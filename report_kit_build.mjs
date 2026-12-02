@@ -17,6 +17,98 @@ const evidencePath = path.join(dir, 'evidence.json');
 const evidenceData = fs.existsSync(evidencePath) ? JSON.parse(fs.readFileSync(evidencePath, 'utf8')) : null;
 const evidenceByIndex = new Map((evidenceData?.findings || []).map((e) => [Number(e.index), e]));
 const LANG = (() => { const i = process.argv.indexOf('--lang'); return i > 0 ? process.argv[i + 1] : 'nl'; })();
+const FORCE = process.argv.includes('--force');
+
+// ---------- second opinion gate (verify_claims.mjs) ----------
+// verify_claims.mjs writes verification.json. Its claims phase is advisory input for
+// report_ai.mjs; only a copy phase audit of content.<lang>.json may unlock the build.
+// A flag is part of the report only when the target itself returned it.
+const verificationPath = path.join(dir, 'verification.json');
+let verification = null;
+try { verification = JSON.parse(fs.readFileSync(verificationPath, 'utf8')); } catch { verification = null; }
+const gateFail = (lines) => {
+  console.error(lines.join('\n'));
+  process.exit(1);
+};
+if (!verification) {
+  if (!FORCE) {
+    gateFail([
+      `report_kit_build: missing ${verificationPath}; the report needs the second opinion first.`,
+      'Run, in order:',
+      `  node evidence_build.mjs ${dir}`,
+      `  node verify_claims.mjs ${dir}`,
+      `  node verify_claims.mjs ${dir} --copy --lang ${LANG}`,
+      'Then build again. Use --force only for an internal rebuild without the gate.',
+    ]);
+  }
+  console.error('report_kit_build: no verification.json; --force given, building with every testflag masked');
+} else if (!FORCE) {
+  const copyLanguages = Array.isArray(verification.copy?.languages) ? verification.copy.languages : [];
+  if (verification.phase !== 'copy' || !copyLanguages.includes(LANG)) {
+    gateFail([
+      `report_kit_build: verification.json has no copy-phase audit for --lang ${LANG} (phase: ${verification.phase || 'unknown'}; audited languages: ${copyLanguages.join(', ') || 'none'}).`,
+      'Run the copy audit after report_ai.mjs, then build again:',
+      `  node verify_claims.mjs ${dir} --copy --lang ${LANG}`,
+      'Use --force only for an internal rebuild without the gate.',
+    ]);
+  }
+  if (verification.copy?.publishable !== true) {
+    const blocking = (verification.issues || []).filter((issue) => issue && issue.level === 'block');
+    gateFail([
+      `report_kit_build: copy audit blocked the report (${blocking.length} blocking issue${blocking.length === 1 ? '' : 's'}).`,
+      ...blocking.slice(0, 10).map((issue) => `  - [${issue.code || 'issue'}]${issue.lang ? ` (${issue.lang})` : ''}${issue.index ? ` #${issue.index}` : ''} ${issue.message || ''}`.trimEnd()),
+      ...(blocking.length > 10 ? [`  ... and ${blocking.length - 10} more, see ${path.join(dir, 'verification.md')}`] : []),
+      'Fix the copy, or use --force only for an internal rebuild.',
+    ]);
+  }
+  // Fail closed: a copy-phase audit must actually contain per-finding verdicts, and the
+  // content it audited must not have been edited afterwards.
+  if ((data.findings || []).length && (!Array.isArray(verification.findings) || !verification.findings.length)) {
+    gateFail([
+      'report_kit_build: verification.json has no per-finding verdicts; the copy audit is incomplete.',
+      `Rerun: node verify_claims.mjs ${dir} --copy --lang ${LANG}`,
+      'Use --force only for an internal rebuild without the gate.',
+    ]);
+  }
+  const contentAudited = [path.join(dir, `content.${LANG}.json`), path.join(dir, 'content.json')].find((file) => fs.existsSync(file));
+  const auditAt = Date.parse(verification.builtAt || '');
+  if (contentAudited && Number.isFinite(auditAt) && fs.statSync(contentAudited).mtimeMs > auditAt + 2000) {
+    gateFail([
+      `report_kit_build: ${path.basename(contentAudited)} changed after the copy audit; the audit is stale.`,
+      `Rerun: node verify_claims.mjs ${dir} --copy --lang ${LANG}`,
+      'Use --force only for an internal rebuild without the gate.',
+    ]);
+  }
+}
+
+// Only flags the second opinion saw the target return may be rendered anywhere below.
+// Findings are matched by their 1-based source index (src_n); a source title is the fallback.
+const earnedByIndex = new Map();
+const earnedByTitle = new Map();
+for (const entry of verification?.findings || []) {
+  const flags = Array.isArray(entry?.earnedFlags) ? entry.earnedFlags : [];
+  const index = Number(entry?.index);
+  if (Number.isFinite(index)) earnedByIndex.set(index, flags);
+  if (entry?.title) earnedByTitle.set(String(entry.title), flags);
+}
+const earnedFlagsFor = (refs, title) => {
+  const earned = new Set();
+  const list = Array.isArray(refs) && refs.length ? refs : null;
+  if (list) {
+    for (const ref of list) {
+      const index = Number(ref);
+      const byIndex = earnedByIndex.get(index);
+      const sourceTitle = data.findings?.[index - 1]?.title;
+      const flags = byIndex || (sourceTitle ? earnedByTitle.get(String(sourceTitle)) : null);
+      (flags || []).forEach((flag) => earned.add(flag));
+    }
+  } else {
+    (earnedByTitle.get(String(title)) || []).forEach((flag) => earned.add(flag));
+  }
+  return [...earned];
+};
+const earnedFlags = new Set((verification?.findings || []).flatMap((entry) => (Array.isArray(entry?.earnedFlags) ? entry.earnedFlags : [])));
+
 const advicePath = path.join(dir, `advice.${LANG}.json`);
 const legacyAdvicePath = path.join(dir, 'advice.json');
 const advice = fs.existsSync(advicePath)
@@ -60,7 +152,10 @@ const sprite = (example.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/) || [''
 const headRaw = example.slice(0, example.indexOf('</head>') + 7);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+// A testflag that the target never returned is not evidence: mask it in raw text.
+const UNEARNED_FLAG = LANG === 'nl' ? '[testflag: niet door het doel teruggegeven]' : '[testflag: not returned by the target]';
 const mask = (s) => String(s || '')
+  .replace(/HMW\{[^}\s]{1,160}\}/g, (flag) => (earnedFlags.has(flag) ? flag : UNEARNED_FLAG))
   .replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*\b/g, '[JWT]')
   .replace(/([?&](?:token|key|secret|code|session)=)[^&\s]+/gi, '$1[REDACTED]')
   .replace(/\b(password|passwd|pwd|secret|token|session|authorization|cookie)\b\s*[:=]\s*["']?[^"'\s,}]+/gi, '$1: [REDACTED]')
@@ -68,6 +163,20 @@ const mask = (s) => String(s || '')
   .replace(/([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, '$1***@$2')
   .replace(/\b(sk|pk|api|tok)[-_][A-Za-z0-9_-]{6,}/gi, '***')
   .replace(/\b[A-Fa-f0-9]{32,}\b/g, '***');
+
+// Report copy is rendered with esc(), not through mask(). Mask the content object once
+// at load so an unearned HMW flag, a secret or an address can never leak through the
+// writer output either.
+const maskDeep = (value) => {
+  if (typeof value === 'string') return mask(value);
+  if (Array.isArray(value)) return value.map(maskDeep);
+  if (value && typeof value === 'object') {
+    for (const key of Object.keys(value)) value[key] = maskDeep(value[key]);
+    return value;
+  }
+  return value;
+};
+maskDeep(c);
 
 // Evidence can be a string, an array or a structured object. Never let JSON print
 // as "[object Object]" in a customer-facing report.
@@ -91,6 +200,42 @@ const textOf = (value, max = 12000) => {
   return String(value).slice(0, max);
 };
 const joinText = (values, max = 12000) => values.map((value) => textOf(value, max)).filter(Boolean).join('\n\n').slice(0, max);
+
+// ---------- second opinion summary (verify_claims.mjs) ----------
+const VERIFY_COPY = {
+  nl: { eyebrow: 'Tweede mening', supported: 'Volledig gestaafd', partial: 'Deels gestaafd', unsupported: 'Onvoldoende gestaafd', checked: 'Laatst gecontroleerd' },
+  en: { eyebrow: 'Second opinion', supported: 'Supported', partial: 'Partially supported', unsupported: 'Unsupported', checked: 'Last checked' },
+};
+const verifyCopy = VERIFY_COPY[LANG] || VERIFY_COPY.en;
+const OVERSEER_COPY = {
+  nl: { label: 'Overseer (eindcontrole)', proven: 'bewezen', partial: 'deels', rejected: 'afgekeurd', unaudited: 'niet beoordeeld', terminated: 'gestraft', failed: 'geen eindcontrole' },
+  en: { label: 'Overseer (final gate)', proven: 'proven', partial: 'partial', rejected: 'rejected', unaudited: 'not audited', terminated: 'terminated', failed: 'no final gate' },
+};
+const overseerCopy = OVERSEER_COPY[LANG] || OVERSEER_COPY.en;
+const overseerState = (scan && typeof scan.overseer === 'object' && scan.overseer) ? scan.overseer : null;
+const overseerLine = (() => {
+  if (!overseerState) return '';
+  const v = overseerState.verdicts || {};
+  const proven = Number(v.proven || 0), partial = Number(v.partial || 0), rejected = Number(v.rejected || 0), unaudited = Number(v.unaudited || 0);
+  const total = proven + partial + rejected + unaudited;
+  const parts = [];
+  if (total > 0) parts.push(`${esc(overseerCopy.proven)}: <strong>${proven}</strong> &middot; ${esc(overseerCopy.partial)}: <strong>${partial}</strong> &middot; ${esc(overseerCopy.rejected)}: <strong>${rejected}</strong> &middot; ${esc(overseerCopy.unaudited)}: <strong>${unaudited}</strong>`);
+  if (Number(overseerState.terminated || 0) > 0) parts.push(`${esc(overseerCopy.terminated)}: <strong>${Number(overseerState.terminated || 0)}</strong>`);
+  if (overseerState.failed) parts.push(`<span style="color:#991B1B;font-weight:700">${esc(overseerCopy.failed)}</span>`);
+  if (!parts.length) return '';
+  return `<p style="margin:0;flex-basis:100%;color:#991B1B"><strong>${esc(overseerCopy.label)}</strong>: ${parts.join(' &middot; ')}</p>`;
+})();
+const verificationDate = (() => {
+  const time = Date.parse(verification?.builtAt || '');
+  return Number.isFinite(time) ? new Date(time).toLocaleString(LOCALE, { dateStyle: 'long', timeStyle: 'short' }) : '';
+})();
+const verificationSummary = verification?.summary ? `
+      <div data-reveal style="border:1px solid #DCE3EC;border-left:4px solid #0056D2;background:#F8FAFC;padding:14px 20px;margin-top:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;font-size:13px;line-height:1.6;color:#526173">
+        <p style="margin:0;font-weight:700;color:#0056D2">${esc(verifyCopy.eyebrow)}</p>
+        <p style="margin:0">${esc(verifyCopy.supported)}: <strong>${Number(verification.summary.supported || 0)}</strong> &middot; ${esc(verifyCopy.partial)}: <strong>${Number(verification.summary.partial || 0)}</strong> &middot; ${esc(verifyCopy.unsupported)}: <strong>${Number(verification.summary.unsupported || 0)}</strong></p>
+        ${overseerLine}
+        ${verificationDate ? `<p style="margin:0;margin-left:auto;color:#7A8797">${esc(verifyCopy.checked)}: ${esc(verificationDate)}</p>` : ''}
+      </div>` : '';
 const SEV_LABEL = { kritiek: 'Kritiek', hoog: 'Hoog', middel: 'Middel', laag: 'Laag', info: 'Info' };
 const SEV_RANK = { kritiek: 0, hoog: 1, middel: 2, laag: 3, info: 4 };
 const clamp = (n) => Math.min(5, Math.max(1, Number(n) || 1));
@@ -168,8 +313,10 @@ const alertBlock = urgent > 0 ? `
 const findingHtml = findings.map((f) => {
   const sevLabel = SEV_LABEL[f.sev] || 'Info';
   const statusRaw = String(f.status || '').toLowerCase();
-  const partial = statusRaw.startsWith('deels') || statusRaw.startsWith('part');
-  const suspected = partial || statusRaw.startsWith('vermoed');
+  const confirmed = statusRaw.startsWith('bevest') || statusRaw.startsWith('confirm');
+  const partial = !confirmed && (statusRaw.startsWith('deels') || statusRaw.startsWith('part'));
+  // Unknown or missing status is a suspected claim, never a confirmed one.
+  const suspected = !confirmed;
   const statusLabel = partial ? ({ nl: 'Deels bevestigd', en: 'Partially confirmed', de: 'Teilweise bestätigt' }[LANG] || 'Partially confirmed') : suspected ? ({ nl: 'Vermoedelijk', en: 'Suspected', de: 'Vermutet' }[LANG] || 'Suspected') : ({ nl: 'Bevestigd', en: 'Confirmed', de: 'Bestätigt' }[LANG] || 'Confirmed');
   const statusIcon = suspected ? 'help' : 'check';
   const raw = f._raw || [];
@@ -177,7 +324,8 @@ const findingHtml = findings.map((f) => {
   const req = esc(mask(joinText([f.request, ...raw.map((x) => x.request || x.endpoint)])));
   const res = esc(mask(joinText([f.response, ...raw.map((x) => x.response)])));
   const proof = esc(mask(joinText(raw.map((x) => x.evidence ?? x.proof))));
-  const flags = [...new Set(raw.map((x) => x.flag).filter(Boolean))];
+  // only flags the second opinion earned for this finding are evidence
+  const flags = earnedFlagsFor(f._refs, f.title);
   const exactHtml = structured.map((item) => `
                 <div><h5>Uitgevoerd door ${esc(item.agent || 'agent')}${item.status ? ` (${esc(item.status)})` : ''}</h5><div class="code-wrap"><pre class="code">${esc(mask(textOf(item.command || '')))}</pre></div></div>
                 ${item.result ? `<div><h5>Serverantwoord</h5><div class="code-wrap"><pre class="code">${esc(mask(textOf(item.result)))}</pre></div></div>` : ''}`).join('');
@@ -325,7 +473,7 @@ const attackDataParts = [];
 if (attackInvoiceRows) attackDataParts.push(`<h3 style="margin:0 0 8px">Facturen</h3><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">Factuur</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">Klant</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">Bedrag</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">Eigenaar</th></tr></thead><tbody>${attackInvoiceRows}</tbody></table>`);
 if (attackPrivateRows) attackDataParts.push(`<h3 style="margin:${attackDataParts.length ? '24px' : '0'} 0 8px">Privébestanden</h3><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">ID</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">Bestand</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">Eigenaar</th></tr></thead><tbody>${attackPrivateRows}</tbody></table>`);
 if (attack && attack.data?.restrictedFile) attackDataParts.push(`<p style="margin:18px 0 0;font-size:13px"><strong>Besloten bestand:</strong> <code>${esc(attack.data.restrictedFile.name)}</code> (HTTP ${esc(attack.data.restrictedFile.status)})</p>`);
-if (attack && attack.data?.secretFile?.flag) attackDataParts.push(`<p style="margin:10px 0 0;font-size:13px"><strong>Geheim bestand:</strong> <code>${esc(attack.data.secretFile.path)}</code> · <code>${esc(attack.data.secretFile.flag)}</code></p>`);
+if (attack && attack.data?.secretFile?.flag) attackDataParts.push(`<p style="margin:10px 0 0;font-size:13px"><strong>Geheim bestand:</strong> <code>${esc(attack.data.secretFile.path)}</code> · <code>${esc(mask(attack.data.secretFile.flag))}</code></p>`);
 if (attackSecrets) attackDataParts.push(`<p style="margin:18px 0 0;font-size:13px"><strong>Secrets uit de database:</strong> <code>${esc(attackSecrets)}</code></p>`);
 const attackData = attackDataParts.join('');
 const attackBannerParts = [
@@ -397,13 +545,19 @@ const dossierFile = (() => {
     }).filter(Boolean);
   } catch { return []; }
 })();
-const agentNames = { mapper: 'Mapper', authz: 'Authz', injector: 'Injector', exploiter: 'Exploiter', chain: 'Chain', reporter: 'Reporter' };
+const agentNames = { mapper: 'Mapper', frontend: 'Frontend', api: 'Api', cloud: 'Cloud', authz: 'Authz', session: 'Session', injector: 'Injector', logic: 'Logic', exploiter: 'Exploiter', chain: 'Chain', overseer: 'Overseer', reporter: 'Reporter' };
 const agentVisuals = {
   mapper: { color: '#0F766E', background: '#F0FDFA', border: '#14B8A6' },
+  frontend: { color: '#0E7490', background: '#ECFEFF', border: '#06B6D4' },
+  api: { color: '#4D7C0F', background: '#F7FEE7', border: '#84CC16' },
+  cloud: { color: '#334155', background: '#F8FAFC', border: '#64748B' },
   authz: { color: '#1D4ED8', background: '#EFF6FF', border: '#3B82F6' },
+  session: { color: '#BE123C', background: '#FFF1F2', border: '#F43F5E' },
   injector: { color: '#B45309', background: '#FFFBEB', border: '#F59E0B' },
+  logic: { color: '#A16207', background: '#FEFCE8', border: '#EAB308' },
   chain: { color: '#A21CAF', background: '#FDF4FF', border: '#D946EF' },
   exploiter: { color: '#6D28D9', background: '#F5F3FF', border: '#8B5CF6' },
+  overseer: { color: '#991B1B', background: '#FEF2F2', border: '#DC2626' },
   reporter: { color: '#C2410C', background: '#FFF7ED', border: '#FB923C' },
   agent: { color: '#475569', background: '#F8FAFC', border: '#94A3B8' },
 };
@@ -523,7 +677,7 @@ const dossierSection = (dossierEntries.length || narrativeLines.length) ? `
 ` : '';
 const dossierNav = (dossierEntries.length || narrativeLines.length) ? '<a href="#dossier">Dossier</a>' : '';
 
-// ---------- raw test flags (lab scans only) ----------
+// ---------- raw test flags (lab scans only; earned by the second opinion only) ----------
 const rawFlagged = (data.findings || [])
   .map((finding, index) => ({ finding, index: index + 1 }))
   .filter(({ finding }) => finding.flag || /HMW\{/.test(String(finding.evidence || '')));
@@ -531,7 +685,7 @@ const seenFlags = new Set();
 const flagRows = [];
 for (const { finding, index } of rawFlagged) {
   const flag = finding.flag || (String(finding.evidence || '').match(/HMW\{[^}]+\}/) || [])[0];
-  if (!flag || seenFlags.has(flag)) continue;
+  if (!flag || seenFlags.has(flag) || !earnedFlags.has(flag)) continue;
   seenFlags.add(flag);
   flagRows.push({ flag, finding, evidenceItems: evidenceByIndex.get(index)?.items || [] });
 }
@@ -688,6 +842,7 @@ ${attackBanner}
           <p class="stat__note">soorten aanvallen lukten niet</p>
         </div>
       </div>
+${verificationSummary}
     </div>
   </section>
 

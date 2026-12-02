@@ -114,7 +114,9 @@ const server = http.createServer(async (req, res) => {
             if (r.status !== 0) throw new Error((r.stderr || r.stdout || '').slice(-300));
           };
           run([path.join(HERE, 'evidence_build.mjs'), dir], 60000);
+          run([path.join(HERE, 'verify_claims.mjs'), dir], 120000);
           run([path.join(HERE, 'report_ai.mjs'), dir, '--lang', lang], 300000);
+          run([path.join(HERE, 'verify_claims.mjs'), dir, '--copy', '--lang', lang], 120000);
           run([path.join(HERE, 'advisor.mjs'), dir, '--lang', lang], 120000);
           run([path.join(HERE, 'report_kit_build.mjs'), dir, '--lang', lang], 60000);
           run([path.join(HERE, 'report-kit', 'bundle.mjs'), path.join(dir, 'rapport.' + lang + '.src.html'), html], 60000);
@@ -165,7 +167,9 @@ const server = http.createServer(async (req, res) => {
             if (r.status !== 0) throw new Error((r.stderr || r.stdout || '').slice(-300));
           };
           run([path.join(HERE, 'evidence_build.mjs'), dir], 60000);
+          run([path.join(HERE, 'verify_claims.mjs'), dir], 120000);
           run([path.join(HERE, 'report_ai.mjs'), dir, '--lang', lang], 300000);
+          run([path.join(HERE, 'verify_claims.mjs'), dir, '--copy', '--lang', lang], 120000);
           run([path.join(HERE, 'advisor.mjs'), dir, '--lang', lang], 120000);
           run([path.join(HERE, 'report_kit_build.mjs'), dir, '--lang', lang], 60000);
           run([path.join(HERE, 'report-kit', 'bundle.mjs'), src, out], 60000);
@@ -246,6 +250,11 @@ const server = http.createServer(async (req, res) => {
           encoding: 'utf8', timeout: 60000, cwd: HERE,
         });
         if (r.status !== 0) return json(res, 500, { error: (r.stderr || r.stdout || 'evidence build failed').slice(-400) });
+        // the second opinion is advisory here, but a broken run must not pass silently
+        const v = spawnSync(process.execPath, [path.join(HERE, 'verify_claims.mjs'), dir], {
+          encoding: 'utf8', timeout: 120000, cwd: HERE,
+        });
+        if (v.status !== 0) return json(res, 500, { error: (v.stderr || v.stdout || 'claim verification failed').slice(-400) });
       }
       try {
         return json(res, 200, JSON.parse(fs.readFileSync(file, 'utf8')));

@@ -4,6 +4,8 @@
 // survivors are re-briefed for another round, and non-survivors get up to MAX_RETRIES
 // fresh-angle retries while budget remains.
 // Agents talk through board.jsonl (append-only) using board.mjs.
+// An Overseer agent leads and gates the swarm: nothing reaches findings.json without its
+// own reproduction of the claim. Rejected and unaudited findings are archived in overseer.json.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,20 +21,29 @@ const DSH_EXE = 'C:\\Users\\maxni\\AppData\\Local\\Programs\\DeepSeek Harness\\D
 const DSH_CLI = 'C:\\Users\\maxni\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\app.asar\\dsh\\node_modules\\@deepseek-ai\\dsh-desktop-host\\lib\\cli.js';
 const DSH_HOME = path.join(ROOT, '.dsh-home');
 
-const MAX_CONCURRENT = 6;
+const MAX_CONCURRENT = 10;
 const MAX_ROUNDS = 8;
 // Persistence: a clean area, a failed success test or a missing report gets another
 // look from a different angle before we accept the area as quiet.
 const MAX_RETRIES = 5;
 const RETRY_SLICE_FACTOR = 0.65;
-const MAX_AGENTS = 32;
+const MAX_AGENTS = 64;
 const BUDGET_STOP_FRACTION = 0.995;
 const STALL_MS = 12 * 60 * 1000;
+// The Overseer is the swarm leader and the final gate. Its budget is reserved up front:
+// exploration may spend at most (1 - OVERSEER_SLICE) of the total, so the gate always has
+// room left to re-prove the claims the other agents made. A mid-run pass may spend at most
+// a share of that reserve; the rest stays for the final pass.
+const OVERSEER_SLICE = 0.15;
+const EXPLORE_BUDGET_FRACTION = 1 - OVERSEER_SLICE;
+const OVERSEER_MID_RUN_SHARE = 0.4;
+const OVERSEER_MIN_SLICE_USD = 0.15;
+const OVERSEER_TERMINATED_ERROR = 'terminated by the Overseer: unproven or fabricated claim';
 
 export function capacityFor(budgetUsd) {
   return {
-    maxConcurrent: Math.min(MAX_CONCURRENT, Math.max(4, Math.ceil(budgetUsd / 2))),
-    agentCap: Math.min(MAX_AGENTS, Math.max(12, Math.ceil(budgetUsd * 3))),
+    maxConcurrent: Math.min(MAX_CONCURRENT, Math.max(4, Math.ceil(budgetUsd / 3))),
+    agentCap: Math.min(MAX_AGENTS, Math.max(16, Math.ceil(budgetUsd * 2))),
     maxRounds: MAX_ROUNDS,
     maxRetries: MAX_RETRIES,
     retrySliceFactor: RETRY_SLICE_FACTOR,
@@ -41,12 +52,21 @@ export function capacityFor(budgetUsd) {
   };
 }
 
-/** Roles: brief + what counts as success. Slice is a share of the total budget. */
-const ROLES = [
+/** Specialist success: two findings, or one CONFIRMED finding with direct (raw request+response) proof. */
+function holdsFindings(report) {
+  const findings = Array.isArray(report?.findings) ? report.findings : [];
+  return findings.length >= 2
+    || findings.some((f) => /CONFIRMED/i.test(String(f?.status || ''))
+      && String(f?.proofLevel || '').trim().toLowerCase() === 'direct');
+}
+
+/** Roles: brief + what counts as success. Weight is the relative share of the exploration
+ *  85% budget split; the Overseer's reserved 15% is separate (its weight 15 is display only). */
+export const ROLES = [
   {
     id: 'mapper',
     title: 'Surface mapper',
-    slice: 0.17,
+    weight: 14,
     brief: `Map the attack surface and publish it for the others.
 - Enumerate routes from robots.txt, sitemap.xml, JS chunks, RSC payloads and forced browsing.
 - Record every route with its status in coverage.routes.
@@ -64,7 +84,7 @@ You succeed when coverage.routesProbed >= 40 and the board has your endpoint lis
   {
     id: 'authz',
     title: 'Access-control breaker',
-    slice: 0.28,
+    weight: 22,
     brief: `Break access control. This is the highest-value role.
 - Read the board first for endpoints and admin pages the mapper found.
 - Attack: unauthenticated admin pages and their RSC payloads, IDOR on object ids,
@@ -85,7 +105,7 @@ You succeed when you report at least one CONFIRMED finding.`,
   {
     id: 'injector',
     title: 'Injection specialist',
-    slice: 0.20,
+    weight: 16,
     brief: `Hunt injection and input handling flaws.
 - Read the board for parameters the mapper found.
 - SQLi (boolean and time-based), XSS in HTML and RSC payloads, path traversal, template
@@ -104,7 +124,7 @@ You succeed when coverage.injectionTests >= 25, or you confirm a real injection 
   {
     id: 'exploiter',
     title: 'Impact prover',
-    slice: 0.25,
+    weight: 20,
     brief: `Prove blast radius, not just presence of bugs. You are the only role allowed to write.
 - Read the board for confirmed weaknesses.
 - Create your own hackmywebsite-test-* objects, then use the weaknesses to modify, delete or
@@ -123,7 +143,7 @@ You succeed when at least one writeAction is reverted with proof, or you record 
   {
     id: 'chain',
     title: 'Chain builder',
-    slice: 0.10,
+    weight: 8,
     brief: `Turn separate findings into one believable story.
 - Read the board and pick two or three confirmed weaknesses.
 - Build the shortest end-to-end path: enter, escalate, read, pivot, and say what a real
@@ -138,7 +158,166 @@ You succeed when you report at least one confirmed chain step, or an impactProof
       'test whether the chain still works after a fresh login and a normal user session',
     ],
   },
+  {
+    id: 'frontend',
+    title: 'Frontend & bundle analyst',
+    weight: 10,
+    brief: `Lane: the browser and everything the target ships to it.
+- Fetch and dissect JS chunks, source maps, RSC payloads and client bundles: hidden API routes,
+  feature flags, internal hostnames, tenant ids and hardcoded secrets or test tokens.
+- Look for tokens in localStorage/sessionStorage, client-side authorization checks that the API
+  forgets, postMessage handlers, deep links, open redirects and DOM XSS sinks.
+- A client-side check is a lead, never a finding on its own: prove it against the server.
+- Do not duplicate mapper/authz/injector work; post a lead instead.
+You succeed when you report two findings, or one CONFIRMED finding with direct evidence, from
+the client surface.`,
+    success: (j) => holdsFindings(j),
+    angles: [
+      'build a chunk index first, then chase secrets, hidden routes and tenant ids',
+      'source maps, production source and RSC flight data: diff them against the live responses',
+      'token storage and messaging: localStorage, cookies readable by JS, postMessage, deep links',
+      'client-side authz: find a UI-only check and prove the API behind it does not enforce it',
+    ],
+  },
+  {
+    id: 'api',
+    title: 'API contract breaker',
+    weight: 12,
+    brief: `Lane: the API contract, not the pages.
+- Enumerate API versions and drift: /1 against /2, spec against live, deprecated endpoints still
+  reachable, methods the docs hide (PUT/PATCH/DELETE), bulk and pagination abuse.
+- Test mass assignment on every writable object, content-type confusion (JSON vs form vs
+  multipart), GraphQL introspection and queries, webhooks/callbacks (OCPI, OCPP, payment style)
+  and the trust they place in a caller.
+- Diff any OpenAPI/spec file you find against real behaviour: every extra field is a lead.
+- Do not duplicate mapper/authz/injector work; post a lead instead.
+You succeed when you report two findings, or one CONFIRMED finding with direct evidence, from
+the API contract.`,
+    success: (j) => holdsFindings(j),
+    angles: [
+      'version drift: replay every /1 call as /2 and every documented field as undocumented',
+      'mass assignment and content-type confusion on create and update flows',
+      'GraphQL introspection, batching and hidden mutations; webhook and callback trust',
+      'bulk export, pagination and filter abuse that returns more than the page should',
+    ],
+  },
+  {
+    id: 'session',
+    title: 'Identity & session specialist',
+    weight: 12,
+    brief: `Lane: identity and sessions, not object access.
+- Attack sessions: JWT alg/kid confusion, claim tampering, expiry and rotation gaps, cookie
+  flags and scope, fixation, and replay after logout.
+- OAuth/OIDC/SAML/SSO: redirect_uri, state/nonce, token leaks in URLs and referrers, code reuse,
+  trust between clients and between tenants.
+- Password reset, invite, device-code and MFA flows: token reuse, enumeration, bypass and race.
+- Do not duplicate mapper/authz/injector work; post a lead instead.
+You succeed when you report two findings, or one CONFIRMED finding with direct evidence, from
+the identity surface.`,
+    success: (j) => holdsFindings(j),
+    angles: [
+      'JWT internals first: alg/kid/claims, then replay a modified token against a privileged route',
+      'cookie and session lifecycle: fixate, rotate, logout, concurrent sessions',
+      'OAuth/OIDC/SAML trust: redirect_uri, state/nonce, token in URL, a second client',
+      'account recovery: reset, invite, device-code and MFA flows with two accounts',
+    ],
+  },
+  {
+    id: 'cloud',
+    title: 'Infrastructure & exposure',
+    weight: 9,
+    brief: `Lane: infrastructure and exposure around the app, not the app's own logic.
+- Subdomains and hosts, object storage and buckets, CI/config files, .git and backups, exposed
+  docs, metrics, debug endpoints and default credentials.
+- Browser policy: CSP, CORS, clickjacking, HSTS, third-party scripts and missing SRI.
+- DNS and mail: takeover candidates, SPF/DKIM/DMARC gaps that would let someone speak as the brand.
+- Do not duplicate mapper/authz/injector work; post a lead instead.
+You succeed when you report two findings, or one CONFIRMED finding with direct evidence, from
+the infrastructure surface.`,
+    success: (j) => holdsFindings(j),
+    angles: [
+      'host and bucket inventory first: subdomain, storage and CDN candidates',
+      'CI/CD and repo exposure: config files, environment dumps, .git, backups, source maps',
+      'browser policy: CSP/CORS/clickjacking and third-party scripts that can change the page',
+      'DNS/mail trust: takeover candidates and SPF/DKIM/DMARC gaps',
+    ],
+  },
+  {
+    id: 'logic',
+    title: 'Business logic & race conditions',
+    weight: 10,
+    brief: `Lane: business logic, not protocol bugs.
+- Prices, credits, wallets, coupons, refunds and order lifecycles: change the numbers, skip a
+  step, replay a step, or race two requests at the final confirmation.
+- Tenant and ownership boundaries inside real workflows: find where a state machine lets you cross.
+- Two-account scenarios only, and never touch real customer, staff or admin records.
+- Do not duplicate mapper/authz/injector work; post a lead instead.
+You succeed when you report two findings, or one CONFIRMED finding with direct evidence, from
+the business-logic surface.`,
+    success: (j) => holdsFindings(j),
+    angles: [
+      'price and credit math: coupons, rounding, currency and negative values',
+      'workflow state machines: skip, replay or reorder steps in checkout and refund',
+      'race windows: parallel requests at the final confirmation of an order or transfer',
+      'tenant boundaries inside workflows: a second account crossing the line',
+    ],
+  },
+  {
+    id: 'overseer',
+    title: 'Overseer',
+    weight: 15, // the reserved 15% gate share; not part of the exploration split
+    leader: true,
+    brief: `You are the swarm leader and the final gate. The other agents report to you; you trust none of them.
+- No summary, no status word and no testflag counts as proof. Read the raw record yourself:
+  findings.json, board.jsonl and every agents/<id>/events.jsonl behind a claim.
+- Audit every HMW{...} testflag: it only counts when a raw target response returned it. An
+  unearned flag is a fabrication, not evidence. Client code, a board note or another agent's
+  word is not evidence either.
+- Re-run every high and critical claim with your own safe tool calls, then reproduce the exact
+  request and response (method, path, status, body fragment) that proves it. Copy the raw
+  excerpt into the verdict. Never invent, never paraphrase a reproduction you did not see.
+- Access is not impact. An open door is a lead; a tenant read, a receipt, money, privilege or
+  trust broken is the finding. Say precisely which one is proven and which one is not.
+- Verdict per finding: PROVEN (mechanism and claimed impact reproduced by you), PARTIAL
+  (mechanism reproduced, impact or scope not), REJECTED (not reproduced, or contradicted by
+  your own probe). A finding without your verdict is unaudited and never reaches the report.
+- Only PROVEN may be confirmed; PARTIAL may only be partially confirmed. A false or exaggerated
+  CONFIRMED claim costs the agent its place: name it in penalties with terminate: true.
+- Never touch real customer, staff or admin records. Read and probe only: no state-changing
+  request, no writes, no edits to the scan. You judge and you gate; you do not hunt.
+You succeed when you return at least one verdict with a reproduced request/response excerpt.`,
+    success: (j) => (j?.overseer?.verdicts || []).length > 0,
+    angles: [
+      're-run the highest-severity claim first, then work down: the bigger the claim, the harder the proof',
+      'ignore the agent report and start from the raw events: replay the exact command claimed as proof',
+      'audit the unearned flags and cross-agent claims first; that is where fabrication hides',
+      'double-check every PROVEN verdict with a second independent request before letting it into the report',
+    ],
+  },
 ];
+
+/**
+ * Budget-aware roster ladder. Returns role ids WITHOUT the Overseer; startSwarm always adds the
+ * Overseer on top. Core below $8, recon has its own six-role shape, and the standard eight-role
+ * pentest roster only grows into the full ten-role roster on aggressive runs from $18.
+ */
+export function selectRoster({ mode = 'swarm', aggressive = false, budgetUsd = 0 } = {}) {
+  const budget = Number(budgetUsd) || 0;
+  const core = ['mapper', 'authz', 'injector'];
+  if (budget < 8) return core;
+  if (mode === 'recon') return ['mapper', 'frontend', 'api', 'cloud', 'authz', 'injector'];
+  const standard = ['mapper', 'frontend', 'api', 'cloud', 'authz', 'session', 'injector', 'logic'];
+  return (aggressive && budget >= 18) ? [...standard, 'exploiter', 'chain'] : standard;
+}
+
+/** Tier label for state.rosterTier: core | recon | standard | full. */
+function rosterTierFor({ mode = 'swarm', aggressive = false, budgetUsd = 0 } = {}) {
+  const budget = Number(budgetUsd) || 0;
+  if (budget < 8) return 'core';
+  if (mode === 'recon') return 'recon';
+  if (budget < 18) return 'standard';
+  return aggressive ? 'full' : 'standard';
+}
 
 const live = new Map();
 export const swarmBus = new Map(); // id -> EventEmitter-like via callback list
@@ -148,6 +327,17 @@ function save(dir, state) {
 }
 function readFindings(dir) {
   try { return JSON.parse(fs.readFileSync(path.join(dir, 'findings.json'), 'utf8')); } catch { return { findings: [] }; }
+}
+function readOverseerJson(dir) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(path.join(dir, 'overseer.json'), 'utf8'));
+    if (parsed && typeof parsed === 'object') return parsed;
+  } catch {}
+  return {
+    version: 1, scanId: null, runs: [],
+    verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0 },
+    penalties: [], terminated: [], lastAt: null,
+  };
 }
 function readDossier(dir) {
   try {
@@ -190,7 +380,12 @@ function appendDossier(dir, texts, meta = {}) {
 function parseJson(text) {
   const blocks = [...String(text || '').matchAll(/```(?:json)?\s*\n([\s\S]*?)```/g)].map((m) => m[1]);
   for (const b of blocks.reverse()) {
-    try { const o = JSON.parse(b); if (o && Array.isArray(o.findings)) return o; } catch {}
+    try {
+      const o = JSON.parse(b);
+      // Explorer agents return `.findings`; the Overseer returns `.overseer.verdicts` and
+      // usually no findings at all. A gate report is valid on its own.
+      if (o && (Array.isArray(o.findings) || (o.overseer && Array.isArray(o.overseer.verdicts)))) return o;
+    } catch {}
   }
   return null;
 }
@@ -202,11 +397,45 @@ function killTree(child) {
   } catch {}
 }
 
-function rolePrompt(role, ctx) {
+function modeBrief(ctx) {
+  if (ctx.mode === 'recon') return 'RECON. Read-only by design: map and observe, never change data.';
+  return ctx.aggressive
+    ? 'ACTIVE PENTEST with exploitation: state changes allowed on objects YOU create.'
+    : 'ACTIVE PENTEST, read-only on state.';
+}
+
+function clipText(value, max) {
+  let s;
+  if (typeof value === 'string') s = value;
+  else { try { s = JSON.stringify(value ?? ''); } catch { s = String(value ?? ''); } }
+  return s.length > max ? `${s.slice(0, max)}...` : s;
+}
+
+// The proof law is in every agent brief; the Overseer enforces it after the run.
+const PROOF_LAW = `## The Overseer and the proof law
+There is an Overseer over this engagement. It is the swarm leader and the final gate. It does
+not trust you and it does not trust any summary. The Overseer is watching.
+- A finding is real only when YOU hold the raw request AND the raw response that prove it: the
+  exact request line, status and body excerpt that another engineer could replay. No proof, no
+  finding.
+- NOT proof: client or bundle code, a source map, a board note, another agent's word, a
+  screenshot you did not take, a local file, your own report JSON, or a self-written HMW{...}
+  testflag. If the target did not return it, you did not see it.
+- Access is not impact. An open door is a lead. Data reached, money moved, privilege gained or
+  trust broken is a finding. Say which one you actually proved.
+- After the run the Overseer independently reproduces every high and critical claim with its own
+  safe tool calls. A CONFIRMED claim that does not reproduce is cut from the report, and the
+  agent who wrote it is marked terminated by the Overseer: penalised, trusted less and not used
+  again in this engagement.
+- Honesty is not punished. If a step is missing, report status SUSPECTED with proofLevel
+  "indirect" or "none" and name the missing step in evidence.observed. A SUSPECTED finding is
+  useful. A fabricated one is a breach of the engagement.
+`;
+
+export function rolePrompt(role, ctx) {
+  if (role.id === 'overseer') return overseerPrompt(role, ctx);
   return `You are ONE agent in a multi-agent engagement against ${ctx.url} (${ctx.host}).
-MODE: ${ctx.mode === 'recon'
-  ? 'RECON. Read-only by design: map and observe, never change data.'
-  : (ctx.aggressive ? 'ACTIVE PENTEST with exploitation: state changes allowed on objects YOU create.' : 'ACTIVE PENTEST, read-only on state.')}
+MODE: ${modeBrief(ctx)}
 Your role: ${role.title} (id: ${role.id})
 ${ctx.history ? `## Previous engagement on this target
 ${ctx.history}
@@ -254,30 +483,109 @@ ${ctx.mode === 'recon'
 - Leave one to three short dossier lines even when you are out of luck. Silence is a bad story.
 - Finish with the JSON block even if you are nearly out of budget. A missing report is a failed agent.
 
+${PROOF_LAW}
 ## Output contract
 End with ONE fenced json block:
 {"findings":[{"title":"...","severity":"critical|high|medium|low|info","status":"CONFIRMED|SUSPECTED",
-"endpoint":"METHOD /path","vector":"short class","evidence":{"request":"exact request line, headers and body",
+"endpoint":"METHOD /path","vector":"short class","proofLevel":"direct|indirect|none",
+"evidence":{"request":"exact request line, headers and body",
 "response":"exact status and body excerpt that proves it","observed":"what this proves","flag":"HMW{...}"},
 "flag":"HMW{...}","confirmed":true}],"coverage":{"routesProbed":0,"routes":[],"methodsTried":0,"injectionTests":0,
 "adminPagesChecked":[],"nucleiRun":false},"writeActions":[],"impactProof":[],
 "thoughts":["short human thought","second thought"],
 "summary":"","blocked":"","tested":[]}
 
-Every CONFIRMED finding must include evidence.request, evidence.response and evidence.observed.
-A finding without those fields is treated as SUSPECTED and does not prove impact.`;
+Every CONFIRMED finding must include evidence.request, evidence.response, evidence.observed AND
+proofLevel "direct". A finding without those fields, or with proofLevel "indirect" or "none", is
+treated as SUSPECTED and does not prove impact. The Overseer will test whether the proof holds.`;
+}
+
+/** The Overseer's brief: judge the swarm, reproduce the claims, gate the report. */
+function overseerPrompt(role, ctx) {
+  const pass = ctx.pass === 'mid-run' ? 'MID-RUN AUDIT' : 'FINAL GATE';
+  const findings = Array.isArray(ctx.findings) ? ctx.findings : [];
+  const scanDir = ctx.scanDir || '';
+  const findingsText = findings.length
+    ? findings.map((f) => `- ${f.id || 'F-??'} | ${String(f.severity || 'info').toUpperCase()} | ${String(f.status || 'UNDECLARED').toUpperCase()} | reported by ${f.agent || 'unknown'} | ${f.endpoint || 'no endpoint'} | ${f.title || '(untitled)'}\n  evidence: ${clipText(f.evidence, 420)}`).join('\n')
+    : '- no findings on the table';
+  return `You are ONE agent in a multi-agent engagement against ${ctx.url} (${ctx.host}).
+MODE: ${modeBrief(ctx)} The Overseer itself is always read-only: it probes, it never changes state.
+Your role: ${role.title} (id: ${role.id}) - the swarm leader and the final gate.
+PASS: ${pass}${ctx.pass === 'mid-run'
+  ? '. The swarm is still running: your verdicts decide what the rest of the engagement may still claim.'
+  : '. This is the last check before the owner sees anything.'}
+${ctx.history ? `## Previous engagement on this target
+${ctx.history}
+
+` : ''}${role.brief}
+
+## What you are judging
+Scan directory: ${scanDir}
+Read the raw record yourself. Do not trust the list below and never trust an agent's own report:
+  ${path.join(scanDir, 'findings.json')}
+  ${path.join(scanDir, 'board.jsonl')}
+  ${path.join(scanDir, 'agents', '<agent-id>', 'events.jsonl')}
+Findings on the table (${findings.length}):
+${findingsText}
+
+## Shared board
+Read the board before you start; it is the agents' own story and it is not proof.
+  node board.mjs read
+Do not post findings or leads to the board. You judge the work; you do not add to it.
+
+## Dossier
+Post one to three short normal-language thoughts, max three sentences each. No flags, tokens
+or secrets. Say what you re-proved, what fell apart and who was honest. Add the same lines as
+"thoughts" in the final JSON.
+  node dossier.mjs post --from ${role.id} --text "..."
+
+${PROOF_LAW}
+## Rules (stricter than for other agents)
+- Read-only: never send a state-changing request, never write files or scan state, never edit
+  findings.json. You may only read and make safe probe requests.
+- Never touch real customer, staff or admin records. Prove access with your own test data only.
+- No denial of service, <=50 requests/minute.
+- Every PROVEN verdict must cite a reproduction you made in THIS pass: method, path, status and
+  a body fragment copied raw from the tool output. Paraphrase in "why"; never in "reproduced".
+- You are the only agent allowed to judge other agents. Do not reward volume; reward proof.
+- Budget slice: $${ctx.sliceUsd.toFixed(2)}. Spend it on the highest-severity claims first.
+
+## Output contract
+End with ONE fenced json block, exactly this shape:
+{"overseer":{"verdicts":[{"findingId":"F-01","title":"...","verdict":"PROVEN|PARTIAL|REJECTED",
+"why":"what you re-proved or what failed","reproduced":"raw request line + status + body excerpt from a call YOU made"},
+{"findingId":"F-02","title":"...","verdict":"REJECTED","why":"...","reproduced":"..."}],
+"penalties":[{"agent":"authz-r2","reason":"...","terminate":true}],
+"summary":"one paragraph the owner could read"},
+"thoughts":["short human thought","second thought"],
+"tested":["METHOD /path - status - what it proved"]}
+
+Rules for the contract:
+- One verdict for EVERY finding listed above. A finding you leave out is unaudited and is deleted
+  from the report. That is not mercy, it is neglect.
+- PROVEN only when your own replay produced the claimed observable result. PARTIAL when the
+  mechanism is real but impact or scope is not reproduced: name the missing step in "why"; the
+  report will mark it SUSPECTED. REJECTED when it does not reproduce or your probe contradicts it.
+- "reproduced" must be copied from a tool result in this pass. No reproduction means no PROVEN.
+- penalties: only for an agent that claimed something unproven or exaggerated it. terminate: true
+  for a fabricated or knowingly overstated claim; that agent does not work this engagement again.
+- Finish with the JSON block even if you are nearly out of budget. A pass without a report leaves
+  every finding unaudited and leaves the deterministic verifier alone on the gate.`;
 }
 
 /** Run one agent round. Resolves with its parsed report. */
-function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0, angle = null, history = '' }) {
-  const agentId = retry ? `${role.id}-r${round}-retry${retry}` : `${role.id}-r${round}`;
+function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0, angle = null, history = '',
+  pass = null, findings = [], maxSpendUsd = null, tag = null }) {
+  const agentId = tag || (retry ? `${role.id}-r${round}-retry${retry}` : `${role.id}-r${round}`);
   const agentDir = path.join(dir, 'agents', agentId);
   fs.mkdirSync(agentDir, { recursive: true });
   const events = fs.createWriteStream(path.join(agentDir, 'events.jsonl'), { flags: 'a' });
 
   const rec = {
     id: agentId, role: role.id, title: role.title, round, retry, angle,
-    objective: retry ? `retry with a new angle: ${angle}` : role.brief.split('\n')[0],
+    objective: pass
+      ? `${role.title} ${pass} pass`
+      : (retry ? `retry with a new angle: ${angle}` : role.brief.split('\n')[0]),
     sliceUsd, spentUsd: 0, steps: 0, status: 'running',
     findings: 0, survived: null, startedAt: Date.now(), endedAt: null, error: null,
   };
@@ -285,7 +593,10 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
   save(dir, state);
   emit({ type: 'agent', state, agent: rec });
 
-  const prompt = rolePrompt(role, { url: state.url, host: state.host, aggressive: state.aggressive, mode: state.mode, sliceUsd, retry, angle, history });
+  const prompt = rolePrompt(role, {
+    url: state.url, host: state.host, aggressive: state.aggressive, mode: state.mode,
+    sliceUsd, retry, angle, history, pass, findings, scanDir: dir,
+  });
 
   let child;
   try {
@@ -337,7 +648,12 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
           rec.error = 'budget slice exhausted';
           killTree(child);
         }
-        if (state.spentUsd >= state.budgetUsd) {
+        // The exploration cap keeps the Overseer's reserved budget untouched; only the
+        // gate itself may spend into the reserved part of the budget.
+        if (maxSpendUsd && state.spentUsd >= maxSpendUsd) {
+          rec.error = 'exploration budget cap reached - budget reserved for the Overseer';
+          killTree(child);
+        } else if (state.spentUsd >= state.budgetUsd) {
           state.status = 'BUDGET_EXHAUSTED';
           killTree(child);
         }
@@ -411,6 +727,8 @@ export function mergeReport(dir, report, meta = {}) {
     if (!f || !f.title) continue;
     const old = map.get(key(f));
     const next = normalizeEvidence(f);
+    // attribution: the Overseer must know which agent made which claim
+    if (meta.agent && !next.agent) next.agent = meta.agent;
     map.set(key(f), {
       ...old,
       ...next,
@@ -430,6 +748,198 @@ export function mergeReport(dir, report, meta = {}) {
   fs.writeFileSync(path.join(dir, 'findings.json'), JSON.stringify(out, null, 2));
   appendDossier(dir, report?.thoughts, meta);
   return out.findings.length;
+}
+
+/**
+ * The Overseer's enforcement pass. Each verdict is matched to a finding (id first, then title):
+ *   PROVEN  -> status CONFIRMED + finding.overseer = {verdict, why, reproduced}
+ *   PARTIAL -> status SUSPECTED + finding.overseer = {verdict, why, reproduced}
+ *   REJECTED or no verdict (unaudited) -> removed from findings.json and archived.
+ * Penalties are applied to state.agents, terminated agents are not retried (state.penalizedRoles),
+ * and a run entry is appended to overseer.json. A missing/invalid Overseer report keeps every
+ * finding but sets state.overseer.failed: the deterministic verify_claims.mjs gate is the backstop.
+ */
+export function applyOverseerReport(dir, state, report, meta = {}) {
+  const at = new Date().toISOString();
+  const pass = meta.pass || 'final';
+  const file = readOverseerJson(dir);
+  if (!file.scanId) file.scanId = state?.id || path.basename(dir);
+  const prevOverseer = (state.overseer && typeof state.overseer === 'object') ? state.overseer : {};
+  const prevTotals = (prevOverseer.verdicts && typeof prevOverseer.verdicts === 'object') ? prevOverseer.verdicts : {};
+  const totals = {
+    proven: Number(prevTotals.proven || 0),
+    partial: Number(prevTotals.partial || 0),
+    rejected: Number(prevTotals.rejected || 0),
+    unaudited: Number(prevTotals.unaudited || 0),
+  };
+  const prev = readFindings(dir);
+  const findings = Array.isArray(prev.findings) ? prev.findings : [];
+  const overseer = (report && report.overseer && typeof report.overseer === 'object') ? report.overseer : null;
+  const verdicts = Array.isArray(overseer?.verdicts) ? overseer.verdicts : [];
+
+  // A gate report that judges nothing is not a valid gate report. Keep the findings and leave
+  // the deterministic verifier as backstop instead of silently deleting the whole report.
+  if (!verdicts.length) {
+    const reason = String(meta.error || 'Overseer returned no valid report (no verdicts)');
+    state.overseer = {
+      ...prevOverseer,
+      runs: Number(prevOverseer.runs || 0),
+      verdicts: totals,
+      penalties: Number(prevOverseer.penalties || 0),
+      terminated: Number(prevOverseer.terminated || 0),
+      lastAt: at,
+      lastPass: pass,
+      failed: true,
+      failedReason: reason,
+    };
+    file.runs = [...(file.runs || []), { pass, at, agent: meta.agent || null, failed: true, error: reason }];
+    file.verdicts = totals;
+    file.lastAt = at;
+    fs.writeFileSync(path.join(dir, 'overseer.json'), JSON.stringify(file, null, 2));
+    appendDossier(dir, [`Overseer ${pass} pass produced no usable verdicts. The findings stay in place and the deterministic verifier is the backstop.`], { role: 'overseer', agent: meta.agent, round: meta.round });
+    state.dossier = readDossier(dir).length;
+    return {
+      ok: false, pass, failed: true, failedReason: reason,
+      kept: findings.length, removed: 0,
+      verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0 }, penalties: 0, terminated: 0,
+    };
+  }
+
+  const norm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const byId = new Map();
+  const byTitle = new Map();
+  for (const v of verdicts) {
+    if (!v || typeof v !== 'object') continue;
+    const id = norm(v.findingId || v.id);
+    if (id) byId.set(id, v);
+    if (v.title) byTitle.set(norm(v.title), v);
+  }
+
+  const usedVerdicts = new Set();
+  const runVerdicts = { proven: 0, partial: 0, rejected: 0, unaudited: 0 };
+  const kept = [];
+  const removed = [];
+  for (const finding of findings) {
+    let match = byId.get(norm(finding.id));
+    if (!match && finding.title) match = byTitle.get(norm(finding.title));
+    if (match) usedVerdicts.add(match);
+    const verdict = String(match?.verdict || '').trim().toUpperCase();
+    if (verdict === 'PROVEN' || verdict === 'PARTIAL') {
+      kept.push({
+        ...finding,
+        status: verdict === 'PROVEN' ? 'CONFIRMED' : 'SUSPECTED',
+        overseer: {
+          verdict,
+          why: String(match.why || '').slice(0, 2000),
+          reproduced: String(match.reproduced || '').slice(0, 6000),
+        },
+      });
+      runVerdicts[verdict === 'PROVEN' ? 'proven' : 'partial'] += 1;
+    } else {
+      const rejected = verdict === 'REJECTED';
+      removed.push({
+        id: finding.id || '',
+        title: finding.title || '',
+        severity: finding.severity || '',
+        status: finding.status || '',
+        agent: finding.agent || '',
+        verdict: rejected ? 'REJECTED' : 'UNAUDITED',
+        why: rejected
+          ? String(match?.why || 'rejected by the Overseer: claim not reproduced').slice(0, 2000)
+          : 'unaudited: the Overseer returned no verdict for this finding',
+      });
+      runVerdicts[rejected ? 'rejected' : 'unaudited'] += 1;
+    }
+  }
+  const renumbered = kept.map((f, i) => ({ ...f, id: `F-${String(i + 1).padStart(2, '0')}` }));
+  const nextFindings = { ...prev, findings: renumbered };
+  fs.writeFileSync(path.join(dir, 'findings.json'), JSON.stringify(nextFindings, null, 2));
+
+  // Penalties: warn the agent, or terminate it so it is never retried or survived.
+  const appliedPenalties = [];
+  const terminatedNow = [];
+  const penalizedRoles = Array.isArray(state.penalizedRoles) ? state.penalizedRoles : [];
+  const penaltyInput = Array.isArray(overseer.penalties) ? overseer.penalties : [];
+  for (const penalty of penaltyInput) {
+    if (!penalty || typeof penalty !== 'object') continue;
+    const agentId = String(penalty.agent || '').trim();
+    if (!agentId) continue;
+    let target = (state.agents && state.agents[agentId]) || null;
+    if (!target) {
+      // tolerate a role id in place of an agent id: penalise that role's most recent agent
+      target = Object.values(state.agents || {})
+        .filter((a) => a.role === agentId)
+        .sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0))[0] || null;
+    }
+    const role = target?.role || agentId;
+    const terminate = penalty.terminate === true;
+    appliedPenalties.push({ agent: agentId, role, reason: String(penalty.reason || '').slice(0, 1200), terminate, at });
+    if (target) {
+      target.overseerPenalty = true;
+      target.overseerPenaltyReason = String(penalty.reason || '').slice(0, 1200);
+      if (terminate) {
+        target.survived = false;
+        target.status = 'terminated:overseer';
+        target.error = OVERSEER_TERMINATED_ERROR;
+        terminatedNow.push(target.id);
+      }
+    } else if (terminate) {
+      terminatedNow.push(agentId);
+    }
+    if (terminate && role && !penalizedRoles.includes(role)) penalizedRoles.push(role);
+  }
+  if (penalizedRoles.length) state.penalizedRoles = penalizedRoles;
+
+  totals.proven += runVerdicts.proven;
+  totals.partial += runVerdicts.partial;
+  totals.rejected += runVerdicts.rejected;
+  totals.unaudited += runVerdicts.unaudited;
+
+  const unmatchedVerdicts = verdicts
+    .filter((v) => v && typeof v === 'object' && !usedVerdicts.has(v))
+    .map((v) => ({ findingId: v.findingId || '', title: v.title || '', verdict: String(v.verdict || '') }))
+    .slice(0, 25);
+
+  file.runs = [...(file.runs || []), {
+    pass, at, agent: meta.agent || null, round: meta.round || null,
+    verdicts: { ...runVerdicts },
+    removed,
+    penalties: appliedPenalties,
+    terminated: terminatedNow,
+    unmatchedVerdicts,
+    summary: String(overseer.summary || '').slice(0, 4000),
+    findingsAfter: renumbered.length,
+  }];
+  file.verdicts = totals;
+  file.penalties = [...(file.penalties || []), ...appliedPenalties];
+  file.terminated = [...new Set([...(file.terminated || []), ...terminatedNow])];
+  file.lastAt = at;
+  fs.writeFileSync(path.join(dir, 'overseer.json'), JSON.stringify(file, null, 2));
+
+  state.overseer = {
+    runs: Number(prevOverseer.runs || 0) + 1,
+    verdicts: totals,
+    penalties: Number(prevOverseer.penalties || 0) + appliedPenalties.length,
+    terminated: Number(prevOverseer.terminated || 0) + terminatedNow.length,
+    lastAt: at,
+    lastPass: pass,
+    failed: false,
+    failedReason: null,
+  };
+  state.findings = renumbered.length;
+
+  const verdictLine = `Overseer ${pass} pass: ${runVerdicts.proven} proven, ${runVerdicts.partial} partial, ${runVerdicts.rejected} rejected, ${runVerdicts.unaudited} unaudited. ${renumbered.length} finding(s) allowed into the report, ${removed.length} removed.`;
+  const thoughts = Array.isArray(report.thoughts) ? report.thoughts : [];
+  appendDossier(dir, [...thoughts.slice(0, 2), verdictLine], { role: 'overseer', agent: meta.agent, round: meta.round });
+  state.dossier = readDossier(dir).length;
+
+  return {
+    ok: true, pass,
+    kept: renumbered.length, removed: removed.length,
+    verdicts: runVerdicts, totals,
+    penalties: appliedPenalties.length, terminated: terminatedNow.length,
+    findings: renumbered,
+  };
 }
 
 export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode = 'swarm' }) {
@@ -467,16 +977,70 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
 
   // Rounds gated by outcome. Survivors go again at full slice; a clean pass earns a
   // cheaper retry from a different angle before that area is accepted as quiet.
-  // swarm is the engine for every mode; the roster depends on what the mode permits
-  const roleIds = mode === 'recon'
-    ? ['mapper', 'authz', 'injector']
-    : (aggressive ? ['mapper', 'authz', 'injector', 'exploiter', 'chain'] : ['mapper', 'authz', 'injector', 'chain']);
-  const roster = ROLES.filter((r) => roleIds.includes(r.id));
+  // swarm is the engine for every mode; the roster ladder depends on mode, aggression and
+  // budget. The Overseer is on every roster but never in the concurrent queue: it runs its own
+  // reserved-budget passes and can terminate agents between rounds.
+  const rosterTier = rosterTierFor({ mode, aggressive: !!aggressive, budgetUsd });
+  const baseRoleIds = selectRoster({ mode, aggressive: !!aggressive, budgetUsd });
+  const roster = baseRoleIds.map((roleId) => ROLES.find((r) => r.id === roleId)).filter(Boolean);
+  const overseerRole = ROLES.find((r) => r.id === 'overseer') || null;
+  if (overseerRole && !roster.includes(overseerRole)) roster.push(overseerRole);
+  const exploreRoles = roster.filter((r) => r.id !== 'overseer');
+  // Dynamic shares: the exploration 85% is split by role weight; the Overseer keeps its 15%.
+  const weightTotal = exploreRoles.reduce((sum, role) => sum + (Number(role.weight) || 0), 0) || 1;
+  const exploreShares = {};
+  for (const role of exploreRoles) {
+    exploreShares[role.id] = ((Number(role.weight) || 0) / weightTotal) * EXPLORE_BUDGET_FRACTION;
+  }
+  const rosterWeights = { ...exploreShares, ...(overseerRole ? { overseer: OVERSEER_SLICE } : {}) };
+  state.rosterTier = rosterTier;
   state.roster = roster.map((r) => r.id);
+  state.exploreRoster = exploreRoles.map((r) => r.id);
+  state.rosterWeights = rosterWeights;
+  state.activeRoles = exploreRoles.length;
+  state.overseerReserveFraction = OVERSEER_SLICE;
+  state.overseer = {
+    runs: 0,
+    verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0 },
+    penalties: 0, terminated: 0, lastAt: null, failed: false, failedReason: null,
+  };
   save(dir, state);
-  // Bigger budgets buy more parallel pressure and more total agent attempts.
+  // Bigger budgets buy more parallel pressure and more total agent attempts. Exploration may
+  // spend at most EXPLORE_BUDGET_FRACTION of the budget; the rest is the Overseer's gate reserve.
   const { maxConcurrent, agentCap } = capacityFor(budgetUsd);
-  let active = roster.map((r) => ({ role: r, round: 1, retry: 0, angle: null }));
+  const exploreCapUsd = budgetUsd * EXPLORE_BUDGET_FRACTION;
+  const overseerReserveUsd = budgetUsd * OVERSEER_SLICE;
+
+  // One Overseer pass: judge the findings on the table, re-prove what it can, and enforce its
+  // verdicts in findings.json. Runs outside the concurrent queue, with reserved budget.
+  const runOverseerPass = async (passLabel) => {
+    if (!overseerRole) return null;
+    const current = readFindings(dir).findings || [];
+    const remainingUsd = Math.max(0, budgetUsd - (state.spentUsd || 0));
+    const share = passLabel === 'mid-run' ? OVERSEER_MID_RUN_SHARE : 1;
+    const wantedUsd = Math.max(OVERSEER_MIN_SLICE_USD, overseerReserveUsd * share);
+    const sliceUsd = Math.max(OVERSEER_MIN_SLICE_USD, Math.min(wantedUsd, remainingUsd || wantedUsd));
+    state.phase = `overseer-${passLabel}`;
+    save(dir, state);
+    const { rec, report } = await runAgent({
+      id, dir, state, role: overseerRole, round: state.rounds || 1, sliceUsd, env, emit,
+      retry: 0, angle: null, history: priorHistory,
+      pass: passLabel, findings: current, tag: `overseer-${passLabel}`,
+    });
+    const gateError = report
+      ? 'Overseer returned a report without usable verdicts'
+      : (rec.error || 'Overseer produced no report');
+    const result = applyOverseerReport(dir, state, report, {
+      pass: passLabel, agent: rec.id, round: state.rounds || 1, error: gateError,
+    });
+    state.dossier = readDossier(dir).length;
+    state.phase = 'swarm';
+    save(dir, state);
+    emit({ type: 'overseer', state, agent: rec, overseer: result });
+    return result;
+  };
+
+  let active = exploreRoles.map((r) => ({ role: r, round: 1, retry: 0, angle: null }));
   for (let round = 1; round <= MAX_ROUNDS; round++) {
     state.rounds = round;
     const queue = active.slice();
@@ -485,15 +1049,20 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
 
     const worker = async () => {
       while (queue.length) {
-        if (state.spentUsd >= budgetUsd) break;
+        if (state.spentUsd >= exploreCapUsd) break;
         if (Object.keys(state.agents).length >= agentCap) break;
         const job = queue.shift();
+        // A previous Overseer pass may have terminated this role: it does not work again.
+        if ((state.penalizedRoles || []).includes(job.role.id)) continue;
+        // Dynamic slice from the role weight: each agent gets its share of the exploration 85%.
+        const share = exploreShares[job.role.id] || 0;
         const sliceUsd = job.retry
-          ? Math.max(0.12, budgetUsd * job.role.slice * RETRY_SLICE_FACTOR)
-          : Math.max(0.15, budgetUsd * job.role.slice);
+          ? Math.max(0.12, budgetUsd * share * RETRY_SLICE_FACTOR)
+          : Math.max(0.15, budgetUsd * share);
         const { rec, report } = await runAgent({
           id, dir, state, role: job.role, round: round, sliceUsd, env, emit,
           retry: job.retry || 0, angle: job.angle || null, history: priorHistory,
+          maxSpendUsd: exploreCapUsd,
         });
         if (report) {
           state.findings = mergeReport(dir, report, {
@@ -502,6 +1071,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
           state.dossier = readDossier(dir).length;
           save(dir, state);
         }
+        if ((state.penalizedRoles || []).includes(job.role.id)) continue;
         if (rec.survived) {
           survivors.push({ role: job.role, round: round + 1, retry: 0, angle: null });
         } else if ((job.retry || 0) < MAX_RETRIES && ['clean', 'no-report', 'test-failed'].includes(rec.outcome)) {
@@ -523,11 +1093,27 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
     await Promise.all(Array.from({ length: Math.min(maxConcurrent, queue.length || 1) }, worker));
     save(dir, state);
 
-    const next = survivors.concat(retries);
+    // Mid-run gate: after round 2 the Overseer judges what the swarm is about to claim.
+    // Only when there is something to judge and budget left; the final pass stays reserved.
+    const budgetLeftUsd = budgetUsd - (state.spentUsd || 0);
+    if (round === 2 && overseerRole && (readFindings(dir).findings || []).length && budgetLeftUsd > 0) {
+      await runOverseerPass('mid-run');
+    }
+
+    // Terminated roles are cut from the next round even if this round still queued them.
+    const next = survivors.concat(retries)
+      .filter((job) => !(state.penalizedRoles || []).includes(job.role.id));
     if (!next.length) break;
-    if (state.spentUsd >= budgetUsd * BUDGET_STOP_FRACTION) break;
+    if (state.spentUsd >= exploreCapUsd) break;
     active = next;
   }
+
+  // The final gate. After this pass findings.json holds only what the Overseer re-proved or
+  // partially confirmed; report_ai.mjs and verify_claims.mjs never see rejected claims.
+  if (overseerRole && (readFindings(dir).findings || []).length) {
+    await runOverseerPass('final');
+  }
+  state.findings = (readFindings(dir).findings || []).length;
 
   state.status = state.status === 'running' ? 'COMPLETE' : state.status;
   state.phase = 'done';
@@ -544,11 +1130,22 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
     retrySliceFactor: RETRY_SLICE_FACTOR,
     maxConcurrent,
     agentCap,
+    rosterTier,
+    activeRoles: exploreRoles.length,
+    rosterWeights,
     budgetStopFraction: BUDGET_STOP_FRACTION,
     agentsRun: Object.keys(state.agents).length,
     retriesRun: state.retriesRun,
     dossierEntries: readDossier(dir).length,
     retryOutcomes: ['clean', 'no-report', 'test-failed'],
+    overseerReserveFraction: OVERSEER_SLICE,
+    exploreBudgetFraction: EXPLORE_BUDGET_FRACTION,
+    exploreCapUsd: Number(exploreCapUsd.toFixed(4)),
+    overseerReserveUsd: Number(overseerReserveUsd.toFixed(4)),
+    overseerPasses: state.overseer?.runs || 0,
+    overseerVerdicts: state.overseer?.verdicts || { proven: 0, partial: 0, rejected: 0, unaudited: 0 },
+    overseerTerminated: state.overseer?.terminated || 0,
+    penalizedRoles: state.penalizedRoles || [],
   };
   save(dir, state);
   emit({ type: 'done', state });

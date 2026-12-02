@@ -7,6 +7,8 @@ This repository contains the web portal, worker API, report pipeline, deployment
 ## Start here
 
 - [Complete instruction set](INSTRUCTIONS.md)
+- [Overseer and the proof law](docs/OVERSEER.md)
+- [Second-opinion verification](docs/VERIFICATION.md)
 - [Launch TODO](docs/TODO.md)
 - [Canonical build plan](docs/HOSTING-PLAN.md)
 - [Linux server TODO](docs/LINUX-SERVER-TODO.md)
@@ -19,12 +21,14 @@ This repository contains the web portal, worker API, report pipeline, deployment
 - Wallet, domain verification and assessment queue
 - Worker API with token auth, leases and encrypted upload
 - Sealed report delivery with a browser-held passphrase
+- In-run Overseer gate over up to ten specialist lanes: every high and critical claim is re-proved before it can reach the report
+- Mandatory second-opinion verification before any report is published
 - Budget advice agent near the top of scan reports
 - Translated reports for Dutch, English, German, French, Spanish, Portuguese, Italian and Chinese
 - Download the complete HTML report as one file or download a PDF
 - Prior-run handoff for swarm reruns
 - DSH launcher for Windows desktop and Linux headless
-- Local scan runner, swarm and report kit
+- Local scan runner and a budget-tiered swarm of up to ten specialist lanes plus the Overseer
 - Docker, Compose, Caddy and migration configuration
 - Local lab applications for controlled testing
 
@@ -55,8 +59,12 @@ demo@hackmywebsite.test
 The local scanner pipeline is:
 
 ```text
-evidence_build.mjs -> report_ai.mjs -> advisor.mjs -> report_kit_build.mjs -> report-kit/bundle.mjs
+evidence_build.mjs -> verify_claims.mjs -> report_ai.mjs -> verify_claims.mjs --copy -> advisor.mjs -> report_kit_build.mjs -> report-kit/bundle.mjs
 ```
+
+`verify_claims.mjs` writes `verification.json` and `verification.md` per scan. The claims phase is advisory input for the report writer; the copy phase is blocking. No report is published without a passing copy-phase verdict for the requested language, and the builder only renders HMW flags that were actually returned by the target. `--force` exists for internal rebuilds only. See [Second-opinion verification](docs/VERIFICATION.md).
+
+The swarm has its own in-run gate before this pipeline: the Overseer re-proves every high and critical claim, and only `PROVEN` or `PARTIAL` findings reach `findings.json`. The roster scales with the budget, from three core lanes up to ten specialist lanes (see `INSTRUCTIONS.md` section 7.6), and the Overseer runs on every tier. A report needs both gates: the in-run Overseer and the deterministic claims/copy verification. See [Overseer and the proof law](docs/OVERSEER.md).
 
 The budget advice is written to `advice.json` and rendered near the top of the report. A rerun on the same target loads previous findings, tested areas and advice through `handoff.mjs`.
 
@@ -74,6 +82,8 @@ This is a security product. Do not commit:
 `scans/`, runtime data and environment files are excluded by `.gitignore`.
 
 Only scan targets for which you have explicit written authorization. Provider AUP approval is required for the worker egress host.
+
+Every claim in a customer report must be independently reproduced. A HMW test flag that the scan agent writes itself, client code, a board note or another agent's word is never proof: the in-run Overseer and the deterministic verifier both exist to keep unsupported claims out of a report.
 
 ## Status
 

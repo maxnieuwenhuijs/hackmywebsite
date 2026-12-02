@@ -20,6 +20,20 @@ There is also an independent community Linux guide:
 
 That guide is not official and only covers the local Web UI. It is useful as a starting point, not as proof that our scan runner works on Linux.
 
+## What changed 2026-11-13: ten-lane swarm and the two-gate report pipeline
+
+The scan and report engine grew, but it stays plain Node 24.9+ and adds no new Linux services:
+
+- `swarm.mjs` now runs **ten specialist lanes** (mapper, frontend, api, cloud, authz, session, injector, logic, exploiter, chain) plus the in-run **Overseer** which independently re-proves claims and removes rejected/unaudited findings. Roster tiers depend on mode and budget: core 3 below $8, recon 6, standard 8, full 10 on aggressive runs from $18. Budget shares are dynamic: 85% of the run budget split by role weight, 15% reserved for the Overseer. Capacity: up to 10 concurrent agents and 64 agent attempts per run (`capacityFor`).
+- The report path is gated by `verify_claims.mjs`: a claims phase (raw evidence vs claim, earned/unearned testflags, double-opinion, recommended status) and a blocking `--copy` phase. `report_ai.mjs` refuses to run without `verification.json`; `report_kit_build.mjs` refuses to publish without a fresh passing copy audit and only renders target-returned flags. The production worker must run the pipeline in this order:
+
+```text
+evidence_build -> verify_claims -> report_ai -> verify_claims --copy --lang -> advisor -> report_kit_build -> bundle
+```
+
+- Consequences for the Linux worker: no `--force`/unverified publish path; a gate failure marks the run unverified/inconclusive for admin review; `verification.json`, `overseer.json` and the dossier are plaintext scan artifacts and must only travel inside the encrypted report bundle, never raw to object storage or the web database.
+- Resource impact: a full-tier run spawns ten DSH child agents plus the Overseer together with Chromium/nuclei, so size the worker for 8 vCPU / 16 GB for one active full-tier run (4 vCPU / 8 GB only for core/standard tiers with monitoring) and watch DeepSeek rate/spend limits. Existing egress, isolation and scope rules are unchanged; the deterministic gate makes no network calls.
+
 ## What is still Windows-specific in our code
 
 - `runner.mjs` launches `DeepSeek Harness.exe` with the desktop host CLI.
@@ -85,7 +99,11 @@ The test container was removed after the check. No API key was written to the wo
 - [ ] Install Chromium, Playwright and nuclei.
 - [ ] Run a controlled scan against a local authorized lab.
 - [x] Port `runner.mjs` and `swarm.mjs` to the shared DSH launcher.
-- [ ] Run a full swarm on Linux.
+- [ ] Run a full swarm on Linux (full ten-lane tier, not the old five roles).
+- [ ] Run `node overseer-selftest.mjs` on Linux (87 passed / 0 failed).
+- [ ] Run the two-gate report pipeline on a fixture: blocked copy → exit 1; clean copy → exit 0; builder refuses without `--force`.
+- [ ] Confirm `overseer.json`, `verification.json` and the dossier are only inside the encrypted bundle.
+- [ ] Soak a full-tier run (10 agents + Chromium/nuclei) and monitor RAM, child processes, DeepSeek rate limits and cost per step.
 - [ ] Route all traffic through WireGuard to the egress gateway.
 - [ ] Run the standalone worker service on Linux with the ported adapter.
 - [ ] Compare a full report against a Windows run.
@@ -95,13 +113,16 @@ The test container was removed after the check. No API key was written to the wo
 
 - Ubuntu 24.04 LTS
 - Node.js 24.9 or newer
-- 4 to 8 vCPU, 8 to 16 GB RAM
+- 8 vCPU, 16 GB RAM for one active full-tier (ten-lane) run; 4 vCPU / 8 GB only for core/standard tiers with monitoring
 - Chromium/Chrome and Playwright dependencies
 - nuclei and templates
+- `verify_claims.mjs`, `overseer-selftest.mjs` and the report pipeline scripts in the checkout
+- `node overseer-selftest.mjs` = 87/0 and the two-gate pipeline verified on a fixture
 - outbound HTTPS only
 - WireGuard to the egress gateway
 - worker token and run directory
 - no database, customer sessions, Stripe secret or report private key
+- no production `--force`/`--allow-unverified` path
 
 A single DigitalOcean droplet could host the worker if CPU and RAM allow. Keep the web app and worker on separate droplets for isolation.
 
@@ -116,4 +137,7 @@ Until then, keep the Windows worker as the supported path.
 - `docs/COMPUTE-DECISION.md`
 - `docs/WINDOWS-VM.md`
 - `docs/WORKER-API.md`
+- `docs/OVERSEER.md`
+- `docs/VERIFICATION.md`
+- `docs/LINUX-SERVER-TODO.md`
 - `worker/README.md`

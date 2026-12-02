@@ -1,5 +1,7 @@
 // report_ai.mjs - write the report content with the DeepSeek API.
-// Usage: node report_ai.mjs <scan-dir> [--budget 0.30] [--model deepseek-flash|deepseek-v4-pro]
+// Usage: node report_ai.mjs <scan-dir> [--budget 0.30] [--model deepseek-flash|deepseek-v4-pro] [--allow-unverified]
+// Requires verification.json from verify_claims.mjs; the per-finding verdicts are
+// binding for status and wording. --allow-unverified is only for backfilling old scans.
 // Writes content.<lang>.json next to findings.json. The HTML builder consumes it.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -67,6 +69,25 @@ function costOfUsage(usage, model = MODEL, at = new Date()) {
 const scan = JSON.parse(fs.readFileSync(path.join(dir, 'scan.json'), 'utf8'));
 const data = JSON.parse(fs.readFileSync(path.join(dir, 'findings.json'), 'utf8'));
 
+// A report is not done without the second opinion. verify_claims.mjs writes the
+// per-finding verdicts; report_ai.mjs uses them as the source of truth for status
+// and wording. --allow-unverified exists only to backfill old scans.
+const verification = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(dir, 'verification.json'), 'utf8')); } catch { return null; }
+})();
+if (!verification) {
+  if (!process.argv.includes('--allow-unverified')) {
+    console.error(`report_ai: verification.json is missing for ${dir}.`);
+    console.error(`Run first: node evidence_build.mjs ${dir} && node verify_claims.mjs ${dir}`);
+    console.error('Or pass --allow-unverified for a backfill run; the copy audit will still block publication.');
+    process.exit(2);
+  }
+  console.warn('report_ai: no verification.json; writing without a second opinion (--allow-unverified)');
+} else if ((data.findings || []).length && (!Array.isArray(verification.findings) || !verification.findings.length)) {
+  console.error('report_ai: verification.json has no per-finding verdicts; rerun verify_claims.mjs');
+  process.exit(2);
+}
+
 function mask(s) {
   return String(s || '')
     .replace(/([A-Za-z0-9._%+-])([A-Za-z0-9._%+-]*)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, (m, a, b, d) => a + '***@' + d)
@@ -91,6 +112,16 @@ const evidence = (data.findings || []).map((f, i) => ({
 const tested = (data.tested || []).slice(0, 60);
 const writes = (data.writeActions || []).map((w) => ({ method: w.method, url: w.url, effect: w.effect, reverted: w.reverted }));
 
+const verifiedByIndex = new Map((verification?.findings || []).map((f) => [Number(f.index), f]));
+const verificationLines = (data.findings || []).map((f, i) => {
+  const v = verifiedByIndex.get(i + 1);
+  if (!v) return `- [${i + 1}] ${f.title}: GEEN TWEEDE MENING; schrijf als vermoedelijk of laat weg`;
+  const flagLine = v.earnedFlags && v.earnedFlags.length
+    ? `; door het doel teruggegeven testflag: ${v.earnedFlags.join(', ')}`
+    : '; geen door het doel teruggegeven testflag (niet als bewijs noemen)';
+  return `- [${i + 1}] ${v.title}: verdict=${v.verdict}; verplichte status=${v.recommendedStatus}${v.verdict !== 'supported' ? '; noem expliciet wat niet is aangetoond' : ''}${flagLine}`;
+}).join('\n');
+
 const prompt = `Je schrijft een beveiligingsrapport in het ${LANG_INFO.ai.toUpperCase()} voor de eigenaar van een website.
 ${LANG === 'nl' ? '' : `CRITICAL LANGUAGE RULE: every string value in the JSON must be written in ${LANG_INFO.ai}. Do not write Dutch in titles, lede, risk, fix, cause, solution, note, plan, good, limits, glossary or next_text. Translate all of it.`}
 De eigenaar is geen beveiligingsexpert. Schrijf op taalniveau B1: korte zinnen (maximaal 20 woorden),
@@ -101,6 +132,9 @@ Scan: ${scan.id}, ${scan.steps} stappen, modus ${scan.mode || 'pentest'}.
 
 BEVINDINGEN (bron, gebruik alleen wat hier staat):
 ${JSON.stringify(evidence, null, 1)}
+
+VERIFICATIE TWEEDE MENING (leidend; onafhankelijke controle op de ruwe tool-output):
+${verificationLines || '- geen verificatie beschikbaar: schrijf alles als vermoedelijk en claim geen resultaat'}
 
 GETEST EN GOED AFGESLAGEN (voor sectie "Wat goed gaat"):
 ${JSON.stringify(tested.slice(0, 30))}
@@ -149,6 +183,16 @@ Regels:
   maar de impact of data-exposure niet. Zet in "status_note" precies wat bevestigd is en
   wat niet. Gebruik "bevestigd" alleen als het hele punt is aangetoond, inclusief impact.
   Gebruik "vermoedelijk" als ook de technische observatie niet is herhaald.
+- De verificatie hierboven is leidend. Gebruik nooit "bevestigd" als de verplichte status
+  anders is. Bij deels_bevestigd en vermoedelijk is status_note verplicht.
+- Claim bij deels_bevestigd/vermoedelijk nooit een resultaat in de lede of risk. Schrijf
+  "kan", "mogelijk" of "niet aangetoond" in dezelfde zin. Nooit "geeft een downloadbare
+  bon terug" of vergelijkbare resultaatclaims als de impact niet is aangetoond.
+- Bij verdict partial: beschrijf alleen wat is aangetoond (toegang of gedrag) en zeg
+  expliciet dat de impact of data-exposure niet is aangetoond. Bij verdict unsupported:
+  status vermoedelijk en geen resultaatclaims.
+- Noem HMW-flags nooit in de tekst. Een flag telt alleen als bewijs als de verificatie
+  hem als earned noemt.
 - Als de bron zegt dat er geen echte klantdata is opgehaald, noem dat in risk en status_note.
 - Rate limiting: als de bron een 429-reeks laat zien, zeg niet dat er geen limiter is.
   Benoem een omzeiling alleen als de bron die laat zien.
@@ -226,6 +270,48 @@ async function runModel(text, extra = '') {
   }
 }
 
+// The writer may still return a stronger status than the verifier allows. The
+// verification is binding, so clamp the status and ensure a status_note exists before
+// the copy audit sees the file. This keeps the gate honest even when the model ignores
+// the prompt.
+const STATUS_RANK = { vermoedelijk: 1, deels_bevestigd: 2, bevestigd: 3 };
+const STATUS_BY_RANK = { 1: 'vermoedelijk', 2: 'deels_bevestigd', 3: 'bevestigd' };
+const CLAMP_NOTES = {
+  nl: { deels_bevestigd: 'De technische route is bevestigd; de impact of data-exposure is niet aangetoond.', vermoedelijk: 'Nog niet bevestigd; alleen een vermoeden.' },
+  en: { deels_bevestigd: 'The technical route is confirmed; the impact or data exposure is not demonstrated.', vermoedelijk: 'Not confirmed yet; only suspected.' },
+  de: { deels_bevestigd: 'Der technische Weg ist bestätigt; die Auswirkung oder Datenexposition ist nicht nachgewiesen.', vermoedelijk: 'Noch nicht bestätigt; nur ein Verdacht.' },
+  fr: { deels_bevestigd: 'La voie technique est confirmée ; l\'impact ou l\'exposition des données n\'est pas démontré.', vermoedelijk: 'Pas encore confirmé ; seulement suspecté.' },
+  es: { deels_bevestigd: 'La vía técnica está confirmada; el impacto o la exposición de datos no está demostrado.', vermoedelijk: 'Aún no confirmado; solo sospechoso.' },
+  pt: { deels_bevestigd: 'A via técnica está confirmada; o impacto ou a exposição de dados não está demonstrado.', vermoedelijk: 'Ainda não confirmado; apenas suspeito.' },
+  it: { deels_bevestigd: 'La via tecnica è confermata; l\'impatto o l\'esposizione dei dati non è dimostrato.', vermoedelijk: 'Non ancora confermato; solo sospetto.' },
+  zh: { deels_bevestigd: '技术路径已确认；影响或数据暴露尚未证实。', vermoedelijk: '尚未确认；仅为推测。' },
+};
+function clampToVerification(json) {
+  const notes = CLAMP_NOTES[LANG] || CLAMP_NOTES.en;
+  const byIndex = new Map((verification?.findings || []).map((f) => [Number(f.index), f]));
+  let changed = 0;
+  for (const item of Array.isArray(json?.findings) ? json.findings : []) {
+    const sources = (Array.isArray(item.src_n) ? item.src_n : [])
+      .map(Number)
+      .map((n) => byIndex.get(n))
+      .filter(Boolean);
+    if (!sources.length) continue;
+    const allowedRank = Math.min(...sources.map((source) => STATUS_RANK[String(source.recommendedStatus || '').toLowerCase()] || 1));
+    const saidRank = STATUS_RANK[String(item.status || '').toLowerCase()] || 0;
+    const nextStatus = STATUS_BY_RANK[Math.min(saidRank || 3, allowedRank)];
+    if (saidRank === 0 || saidRank > allowedRank) {
+      item.status = nextStatus;
+      changed += 1;
+    }
+    if (item.status !== 'bevestigd' && !String(item.status_note || '').trim()) {
+      item.status_note = notes[item.status] || notes.deels_bevestigd;
+      changed += 1;
+    }
+  }
+  if (changed) console.log(`report_ai: clamped status/note fields to the verification (${changed} change${changed === 1 ? '' : 's'})`);
+  return json;
+}
+
 (async () => {
   let result = await runModel(prompt);
   if (!result.json) {
@@ -262,6 +348,7 @@ async function runModel(text, extra = '') {
       console.error(`report translation failed, keeping the source language: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
+  result.json = clampToVerification(result.json);
   save(result.json, result.spent, result.usage, result.model);
 })();
 

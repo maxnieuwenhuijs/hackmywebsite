@@ -55,8 +55,8 @@ function updateScopeHint() {
     : 'MODE: RECON, maps what a logged-out stranger can reach, read-only.';
   const engineLine = engine === 'swarm'
     ? (mode === 'pentest'
-      ? ' ENGINE: SWARM, mapper plus access control, injection and impact agents.'
-      : ' ENGINE: SWARM, mapper plus access control and injection agents, read-only.')
+      ? ' ENGINE: SWARM, up to ten specialist lanes (surface, frontend, API, cloud, access, session, injection, logic, impact, chain). The Overseer re-proves every claim before it can reach the report.'
+      : ' ENGINE: SWARM, up to ten specialist lanes in read-only mode. The Overseer re-proves every claim before it can reach the report.')
     : ' ENGINE: single agent, sequential. Cheaper, less breadth.';
   const writes = local === null
     ? ' Writes: decided by the host once you type a URL.'
