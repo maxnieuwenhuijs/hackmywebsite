@@ -1,150 +1,166 @@
 import Link from "next/link";
+import { Icon } from "@/components/icon";
+import { Explainer } from "@/components/portal/explainer";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { Icon } from "@/components/icon";
-import { addDomainAction, prepareVerificationAction, sendEmailCodeAction, verifyDomainAction } from "./actions";
+import { devFlag } from "@/lib/dev-flags";
+import { BTN_PRIMARY } from "@/lib/ui";
+import { METHOD_NAMES, countAssessments, domainState, domainsOfAccount, formatDay, methodLabel } from "@/lib/verification";
+import { addDomainAction } from "./actions";
+import { errorMessage, noticeMessage } from "./messages";
+import { DomainPanel, isTab } from "./panel";
+import { Flash, INPUT, Label, StateChip } from "./ui";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Domains | hackmywebsite.ai" };
 
-const methodLabel: Record<string, string> = { dns: "DNS TXT", email: "Work email", http: "File or meta", dev: "Local development" };
+const DAY = 24 * 60 * 60 * 1000;
 
-export default async function DomainsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ domain?: string; method?: string; token?: string; devCode?: string; sent?: string; verified?: string; error?: string }>;
-}) {
+export default async function DomainsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const user = await requireUser();
   const params = await searchParams;
-  const domains = await prisma.domain.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" } });
-  const selected = params.domain ? domains.find((domain) => domain.id === params.domain) : null;
-  const method = params.method || "dns";
-  const devVerification = process.env.ALLOW_DEV_VERIFICATION === "1";
+  const one = (key: string) => (typeof params[key] === "string" ? (params[key] as string) : undefined);
+
+  const now = new Date();
+  const [domains, openRequests, parked] = await Promise.all([
+    // A domain the customer removed is gone from the page; its row and records stay (D18).
+    domainsOfAccount(user.id),
+    prisma.domainVerification.findMany({ where: { method: "manual", usedAt: null, domain: { userId: user.id } }, select: { domainId: true } }),
+    // Assessments that wait for a domain to be verified again.
+    prisma.run.findMany({ where: { userId: user.id, status: "PENDING_VERIFICATION" }, select: { domainId: true } }),
+  ]);
+  const inReview = new Set(openRequests.map((request) => request.domainId));
+  const waiting = new Map<string, number>();
+  for (const run of parked) waiting.set(run.domainId, (waiting.get(run.domainId) ?? 0) + 1);
+  const selected = one("domain") ? domains.find((domain) => domain.id === one("domain")) ?? null : null;
+  const requestedMethod = one("method");
+  const method = isTab(requestedMethod) ? requestedMethod : "dns";
+  const error = errorMessage(one("error"));
+  const notice = noticeMessage(one("notice"));
+  const noticeIsWarning = one("notice") === "queued";
+  const anyVerified = domains.some((domain) => domainState(domain, now) === "verified");
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-blue-700">Ownership</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Verified domains.</h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-            Prove control once with DNS, a file or a role inbox. Verification is rechecked when a run starts.
-          </p>
-        </div>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">Ownership</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Your domains.</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
+          We only test what you prove is yours. Prove control of a domain once, with a DNS record, a file on the site, a meta tag, a role mailbox or a signed
+          authorization. A proof is valid for 90 days.
+        </p>
       </div>
 
-      {params.verified ? (
-        <div className="mt-6 flex gap-3 rounded-[2px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-          <Icon name="verified_user" size={18} />
-          Domain verified. You can select it in a new assessment.
-        </div>
-      ) : null}
-      {params.error ? (
-        <div className="mt-6 flex gap-3 rounded-[2px] border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          <Icon name="error" size={18} />
-          {params.error === "host" ? "Enter a valid public domain." : params.error === "dns" ? "The DNS record was not found or is incorrect." : params.error === "http" ? "The verification file was not found or did not match." : params.error === "code" ? "That code is not correct." : params.error === "rate" ? "Too many verification attempts. Try again later." : "Verification could not be completed."}
-        </div>
+      <Explainer
+        title="Five ways to prove control"
+        open={!anyVerified}
+        items={[
+          {
+            icon: "dns",
+            title: METHOD_NAMES.dns,
+            text: "Add a TXT record at _hackmywebsite.<your domain>. Best if you manage the DNS. Changes can take a while to show up.",
+          },
+          {
+            icon: "description",
+            title: METHOD_NAMES.file,
+            text: "Serve a small text file at /.well-known/hackmywebsite-verification.txt. Best if you can deploy to the site.",
+          },
+          {
+            icon: "code",
+            title: METHOD_NAMES.meta,
+            text: "Put one meta tag in the head of the home page. Best if you can edit the page template but not the server.",
+          },
+          {
+            icon: "mail",
+            title: METHOD_NAMES.email,
+            text: "We mail a six-digit code to a role mailbox of the domain, such as security@ or admin@. The code expires after 15 minutes.",
+          },
+          {
+            icon: "draw",
+            title: METHOD_NAMES.manual,
+            text: "Upload a signed statement when the other ways are not possible. Our staff confirm the signer before they approve it.",
+          },
+        ]}
+        note="Why we ask: testing a site you do not control is an attack, not an assessment. One proof is enough. It covers the exact hostname and its www form; other subdomains are separate domains. The value to publish does not change on its own, so you can always come back to it. Keep a DNS record, file or meta tag in place: we look for it again when an assessment starts."
+      />
+
+      {error ? <Flash tone="error">{error}</Flash> : null}
+      {!error && notice ? <Flash tone={noticeIsWarning ? "info" : "ok"}>{notice}</Flash> : null}
+
+      {selected ? (
+        <DomainPanel
+          domain={selected}
+          accountEmail={user.email || ""}
+          method={method}
+          devVerification={devFlag("ALLOW_DEV_VERIFICATION")}
+          confirmRemove={one("remove") === "confirm"}
+        />
       ) : null}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_380px]">
-        <section className="space-y-4">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px]">
+        <section aria-label="Domains in your account" className="space-y-3">
           {domains.length === 0 ? (
             <div className="rounded-[2px] border border-slate-200 bg-white px-6 py-12 text-center">
-              <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-[2px] border border-slate-200 text-slate-400"><Icon name="verified_user" size={22} /></span>
+              <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-[2px] border border-slate-200 text-slate-400">
+                <Icon name="verified_user" size={22} />
+              </span>
               <p className="mt-4 text-sm font-medium text-slate-900">No domains yet</p>
-              <p className="mx-auto mt-1 max-w-sm text-sm leading-6 text-slate-500">Add the domain you want assessed and choose how you want to prove ownership.</p>
+              <p className="mx-auto mt-1 max-w-sm text-sm leading-6 text-slate-500">Add the domain you want assessed. After that you choose how to prove control.</p>
             </div>
           ) : (
-            domains.map((domain) => (
-              <div key={domain.id} className="rounded-[2px] border border-slate-200 bg-white p-5">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className="text-sm font-semibold text-slate-900">{domain.hostname}</h2>
-                    <p className="mt-1 text-xs text-slate-500">
-                      {domain.status === "VERIFIED" && domain.expiresAt
-                        ? `Verified · valid until ${domain.expiresAt.toLocaleDateString("en-GB")}`
-                        : "Not verified yet"}
-                    </p>
+            domains.map((domain) => {
+              const state = domainState(domain, now);
+              const daysLeft = domain.expiresAt ? Math.ceil((domain.expiresAt.getTime() - now.getTime()) / DAY) : null;
+              const isSelected = selected?.id === domain.id;
+              return (
+                <div key={domain.id} className={`rounded-[2px] border bg-white p-5 ${isSelected ? "border-blue-700" : "border-slate-200"}`}>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h2 className="break-all text-sm font-semibold text-slate-900">{domain.hostname}</h2>
+                      <p className="mt-1 text-xs leading-5 text-slate-500">
+                        {state === "verified" && domain.expiresAt
+                          ? `${methodLabel(domain.verifiedMethod)} · valid until ${formatDay(domain.expiresAt)}${daysLeft !== null && daysLeft <= 14 ? ` (${daysLeft} day${daysLeft === 1 ? "" : "s"} left)` : ""}`
+                          : state === "expired"
+                            ? `Expired${domain.expiresAt ? ` on ${formatDay(domain.expiresAt)}` : ""}. Verify again to start new assessments.`
+                            : state === "revoked"
+                              ? "Withdrawn by our staff. You can verify again."
+                              : inReview.has(domain.id)
+                                ? "Signed authorization waiting for review."
+                                : "Not verified yet."}
+                      </p>
+                      {waiting.get(domain.id) ? (
+                        <p data-waiting-runs className="mt-1 text-xs leading-5 text-slate-600">
+                          {`${countAssessments(waiting.get(domain.id) ?? 0)} ${waiting.get(domain.id) === 1 ? "waits" : "wait"} for this domain to be verified again.`}
+                        </p>
+                      ) : null}
+                    </div>
+                    <StateChip state={state === "pending" && inReview.has(domain.id) ? "review" : state} />
                   </div>
-                  <span className={`rounded-[2px] border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] ${domain.status === "VERIFIED" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-700"}`}>{domain.status}</span>
+                  <Link className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline" href={`/domains?domain=${domain.id}`}>
+                    {state === "verified" ? "Proof and renewal" : state === "pending" ? "Verify this domain" : "Verify again"}
+                    <Icon name="arrow_forward" size={14} />
+                  </Link>
                 </div>
-                {domain.status !== "VERIFIED" ? (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {["dns", "email", "http"].map((value) => (
-                      <form key={value} action={prepareVerificationAction}>
-                        <input type="hidden" name="domainId" value={domain.id} />
-                        <input type="hidden" name="method" value={value} />
-                        <button className="rounded-[2px] border border-slate-300 px-3 py-2 text-xs text-slate-700 hover:border-slate-500" type="submit">
-                          Set up {methodLabel[value]}
-                        </button>
-                      </form>
-                    ))}
-                  </div>
-                ) : null}
-                <Link className="mt-3 inline-block text-xs text-blue-700 hover:underline" href={`/domains?domain=${domain.id}`}>View verification details</Link>
-              </div>
-            ))
+              );
+            })
           )}
         </section>
 
-        <aside className="space-y-4">
+        <aside>
           <div className="rounded-[2px] border border-slate-200 bg-white p-5">
             <h2 className="text-sm font-semibold text-slate-900">Add a domain</h2>
             <form action={addDomainAction} className="mt-3">
-              <label className="text-xs font-medium text-slate-700" htmlFor="hostname">Domain or URL</label>
-              <input id="hostname" name="hostname" required placeholder="example.com" className="mt-1.5 w-full rounded-[2px] border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-blue-700" />
-              <button className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-blue-700 px-4 py-2.5 text-sm text-white hover:bg-blue-800" type="submit">Add domain <Icon name="add" size={16} /></button>
+              <Label htmlFor="hostname">Domain or URL</Label>
+              <input id="hostname" name="hostname" required placeholder="example.com" autoComplete="off" autoCapitalize="none" spellCheck={false} className={INPUT} />
+              <button className={`${BTN_PRIMARY} mt-3 w-full px-4 py-2.5 text-sm`} type="submit">
+                Add domain
+                <Icon name="add" size={16} />
+              </button>
+              <p className="mt-3 text-xs leading-5 text-slate-500">
+                Adding a domain starts nothing. We accept public domain names only: no IP addresses, no internal names, no government or military domains.
+              </p>
             </form>
           </div>
-
-          {selected && selected.status !== "VERIFIED" ? (
-            <div className="rounded-[2px] border border-blue-200 bg-blue-50/40 p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-blue-700">Verify {selected.hostname}</p>
-              <h2 className="mt-2 text-sm font-semibold text-slate-900">{methodLabel[method] || "Verification"}</h2>
-              {params.token ? (
-                <>
-                  {method === "dns" ? (
-                    <p className="mt-2 text-xs leading-5 text-slate-600">Add a TXT record at <code className="rounded bg-white px-1 py-0.5">_hackmywebsite.{selected.hostname}</code> with this value:</p>
-                  ) : method === "http" ? (
-                    <p className="mt-2 text-xs leading-5 text-slate-600">Serve this exact text at <code className="rounded bg-white px-1 py-0.5">https://{selected.hostname}/.well-known/hackmywebsite-verification.txt</code>:</p>
-                  ) : (
-                    <p className="mt-2 text-xs leading-5 text-slate-600">Enter this code in the form below, or request a new one.</p>
-                  )}
-                  <pre className="mt-3 overflow-x-auto rounded-[2px] border border-blue-200 bg-white p-3 font-mono text-[11px] text-slate-700">{params.token}</pre>
-                  {method !== "email" ? (
-                    <form action={verifyDomainAction} className="mt-3">
-                      <input type="hidden" name="domainId" value={selected.id} />
-                      <input type="hidden" name="method" value={method} />
-                      <input type="hidden" name="token" value={params.token} />
-                      <button className="inline-flex items-center gap-2 rounded-[2px] bg-slate-900 px-3 py-2 text-xs text-white hover:bg-slate-800" type="submit">Check now <Icon name="sync" size={15} /></button>
-                    </form>
-                  ) : null}
-                </>
-              ) : null}
-              {method === "email" ? (
-                <div className="mt-3 space-y-3">
-                  <form action={sendEmailCodeAction}>
-                    <input type="hidden" name="domainId" value={selected.id} />
-                    <input name="email" type="email" defaultValue={`security@${selected.hostname}`} className="w-full rounded-[2px] border border-slate-300 px-3 py-2.5 text-sm" />
-                    <button className="mt-2 rounded-[2px] border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700 hover:border-slate-500" type="submit">Send code</button>
-                  </form>
-                  {params.devCode ? <p className="rounded-[2px] border border-amber-200 bg-amber-50 p-2 font-mono text-[10px] text-amber-700">Dev code: {params.devCode}</p> : null}
-                  <form action={verifyDomainAction} className="flex gap-2">
-                    <input type="hidden" name="domainId" value={selected.id} />
-                    <input type="hidden" name="method" value="email" />
-                    <input name="code" inputMode="numeric" placeholder="000000" className="min-w-0 flex-1 rounded-[2px] border border-slate-300 px-3 py-2.5 font-mono text-sm" />
-                    <button className="rounded-[2px] bg-slate-900 px-3 py-2 text-xs text-white" type="submit">Verify</button>
-                  </form>
-                </div>
-              ) : null}
-              {devVerification ? (
-                <form action={verifyDomainAction} className="mt-3 border-t border-blue-200 pt-3">
-                  <input type="hidden" name="domainId" value={selected.id} />
-                  <input type="hidden" name="method" value="dev" />
-                  <button className="rounded-[2px] border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-800" type="submit">Dev verify (local)</button>
-                </form>
-              ) : null}
-            </div>
-          ) : null}
         </aside>
       </div>
     </div>

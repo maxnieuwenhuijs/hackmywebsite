@@ -3,12 +3,12 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "hackmywebsite.ai | Security assessments, agent-run",
+  title: "You gotta hack yourself before they wreck yourself",
   description:
     "Choose a budget. We queue specialist security agents against a site you own. Get evidence-backed findings and a sealed report only you can open.",
   metadataBase: new URL("https://hackmywebsite.ai"),
   openGraph: {
-    title: "hackmywebsite.ai | Security assessments, agent-run",
+    title: "You gotta hack yourself before they wreck yourself",
     description:
       "Agent-run security assessments with a prepaid budget, verified ownership and a sealed report delivered by a 48-hour code.",
     url: "https://hackmywebsite.ai",
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
         <link
@@ -49,6 +49,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </Link>
               <Link className="hover:text-slate-900" href="/login">
                 Sign in
+              </Link>
+              <Link className="hover:text-slate-900" href="/abuse">
+                Report abuse
               </Link>
               <a className="hover:text-slate-900" href="mailto:hello@hackmywebsite.ai">
                 Contact

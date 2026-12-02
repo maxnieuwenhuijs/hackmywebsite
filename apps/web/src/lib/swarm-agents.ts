@@ -73,6 +73,78 @@ export const SWARM_AGENTS: SwarmAgentDefinition[] = [
     lightChip: "border-violet-200 bg-violet-50 text-violet-700",
   },
   {
+    id: "frontend",
+    name: "Frontend",
+    role: "Client and bundle analysis",
+    dot: "bg-cyan-400",
+    text: "text-cyan-300",
+    border: "border-cyan-400",
+    chip: "border-cyan-400/30 bg-cyan-400/10 text-cyan-200",
+    lightText: "text-cyan-700",
+    lightBorder: "border-cyan-500",
+    lightChip: "border-cyan-200 bg-cyan-50 text-cyan-700",
+  },
+  {
+    id: "api",
+    name: "Api",
+    role: "API contracts and versions",
+    dot: "bg-lime-400",
+    text: "text-lime-300",
+    border: "border-lime-400",
+    chip: "border-lime-400/30 bg-lime-400/10 text-lime-200",
+    lightText: "text-lime-700",
+    lightBorder: "border-lime-500",
+    lightChip: "border-lime-200 bg-lime-50 text-lime-700",
+  },
+  {
+    id: "cloud",
+    name: "Cloud",
+    role: "Infrastructure and exposure",
+    dot: "bg-slate-400",
+    text: "text-slate-300",
+    border: "border-slate-400",
+    chip: "border-slate-400/30 bg-slate-400/10 text-slate-200",
+    lightText: "text-slate-700",
+    lightBorder: "border-slate-500",
+    lightChip: "border-slate-200 bg-slate-50 text-slate-700",
+  },
+  {
+    id: "session",
+    name: "Session",
+    role: "Identity and sessions",
+    dot: "bg-rose-400",
+    text: "text-rose-300",
+    border: "border-rose-400",
+    chip: "border-rose-400/30 bg-rose-400/10 text-rose-200",
+    lightText: "text-rose-700",
+    lightBorder: "border-rose-500",
+    lightChip: "border-rose-200 bg-rose-50 text-rose-700",
+  },
+  {
+    id: "logic",
+    name: "Logic",
+    role: "Business logic and races",
+    dot: "bg-yellow-400",
+    text: "text-yellow-300",
+    border: "border-yellow-400",
+    chip: "border-yellow-400/30 bg-yellow-400/10 text-yellow-200",
+    lightText: "text-yellow-700",
+    lightBorder: "border-yellow-500",
+    lightChip: "border-yellow-200 bg-yellow-50 text-yellow-800",
+  },
+  {
+    id: "overseer",
+    name: "Overseer",
+    role: "Final gate and proof audit",
+    dot: "bg-red-500",
+    text: "text-red-300",
+    border: "border-red-500",
+    chip: "border-red-500/30 bg-red-500/10 text-red-200",
+    lightText: "text-red-700",
+    lightBorder: "border-red-600",
+    lightChip: "border-red-200 bg-red-50 text-red-700",
+  },
+  {
     id: "reporter",
     name: "Reporter",
     role: "Evidence and narrative",
@@ -86,8 +158,22 @@ export const SWARM_AGENTS: SwarmAgentDefinition[] = [
   },
 ];
 
+/** A note from an agent this page does not know by name is shown as the swarm's, not as another agent's. */
+const UNNAMED_AGENT: SwarmAgentDefinition = {
+  id: "swarm",
+  name: "Swarm",
+  role: "Agent",
+  dot: "bg-slate-400",
+  text: "text-slate-300",
+  border: "border-slate-400",
+  chip: "border-slate-400/30 bg-slate-400/10 text-slate-200",
+  lightText: "text-slate-700",
+  lightBorder: "border-slate-400",
+  lightChip: "border-slate-200 bg-slate-50 text-slate-700",
+};
+
 export function getSwarmAgent(id: string | null | undefined): SwarmAgentDefinition {
-  return SWARM_AGENTS.find((agent) => agent.id === id) ?? SWARM_AGENTS[0];
+  return SWARM_AGENTS.find((agent) => agent.id === id) ?? UNNAMED_AGENT;
 }
 
 export type SwarmThought = {
@@ -100,22 +186,27 @@ export type SwarmThought = {
   createdAt: string;
 };
 
+export const MAX_THOUGHT_CHARS = 2_000;
+export const MAX_TAG_CHARS = 24;
+
 export function thoughtFromEvent(event: {
   id: string;
   seq: number;
   payload: unknown;
   createdAt: Date;
 }): SwarmThought | null {
-  if (!event.payload || typeof event.payload !== "object") return null;
+  if (!event.payload || typeof event.payload !== "object" || Array.isArray(event.payload)) return null;
   const payload = event.payload as Record<string, unknown>;
   if (typeof payload.text !== "string" || !payload.text.trim()) return null;
+  const tag = typeof payload.tag === "string" ? payload.tag.trim().slice(0, MAX_TAG_CHARS) : "";
   return {
     id: event.id,
     seq: event.seq,
-    agent: typeof payload.agent === "string" ? payload.agent : "mapper",
-    text: payload.text.trim(),
+    agent: typeof payload.agent === "string" ? payload.agent.trim().toLowerCase().slice(0, 40) : "swarm",
+    // A note is a short operator remark. Whatever a worker sends, the page shows a remark, not a document.
+    text: payload.text.trim().slice(0, MAX_THOUGHT_CHARS),
     important: payload.important === true,
-    tag: typeof payload.tag === "string" ? payload.tag : null,
+    tag: tag || null,
     createdAt: event.createdAt.toISOString(),
   };
 }

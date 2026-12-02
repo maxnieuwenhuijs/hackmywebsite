@@ -39,10 +39,16 @@ services:
       HOSTNAME: 0.0.0.0
       PORT: 3000
       REPORT_STORAGE_DIR: /app/data/reports
-    ports:
-      - "3000:3000"
+      AUTHORIZATION_STORAGE_DIR: /app/data/authorizations
+    # Not published on the host on purpose. The app trusts the client address that Caddy
+    # reports (x-forwarded-for). If port 3000 were reachable from outside, anyone could send
+    # that header themselves and walk past every per-address limit. Docker also bypasses the
+    # host firewall for published ports, so a firewall rule would not save it.
+    expose:
+      - "3000"
     volumes:
       - report-data:/app/data/reports
+      - authorization-data:/app/data/authorizations
     depends_on:
       db:
         condition: service_healthy
@@ -73,5 +79,6 @@ services:
 volumes:
   db-data:
   report-data:
+  authorization-data:
   caddy-data:
   caddy-config:

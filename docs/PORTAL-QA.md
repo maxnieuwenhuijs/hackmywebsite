@@ -1,0 +1,1488 @@
+# Portal questions and answers
+
+Reference for support. It describes how the hackmywebsite.ai portal behaves on 2 December 2026 (working tree, around 17:15), after the hardening along `apps/web/tests/CONTRACT.md` (decisions D1 to D27) and the round of fixes that followed it the same afternoon.
+
+## How to read this
+
+- Every answer was checked in the source code and against the tests on that date. Nothing is taken from the contract alone. Where code and contract disagree, the code is described and the difference is listed under "Open points".
+- **Proof** names the file and function that implement the behaviour and the test that covers it. Paths are relative to `apps/web`. Every quoted test name was checked to exist in the named file. No test suite was run for this document, so "there is a test" does not mean "it passed today".
+- **Status** is `works` (implemented and it behaves as described), `partly` (implemented, with a gap that is named) or `open` (not implemented, broken or undefined).
+- Everything is judged as production: development switches off, real mail provider, external scanner. The scanner program in `worker/worker.mjs` still runs a stand-in scan, so statements about what a real scan does are marked as not confirmed.
+- What staff can and cannot see. The final report is stored only as a sealed file, and only the customer can open it. What the run page shows live (finding titles with severity, status and endpoint, briefings, agent notes, progress) is stored readable in our database. The staff console shows counts per severity and progress. Never tell a customer that nobody at our end can see anything; the wording to use is in `docs/REPORT-DELIVERY.md` section 1.
+
+## Counts
+
+| Topic | Questions | Works | Partly | Open |
+|---|---|---|---|---|
+| 1. Account and sign-in | 21 | 12 | 5 | 4 |
+| 2. Domain verification | 24 | 19 | 5 | 0 |
+| 3. Balance and payments | 27 | 22 | 5 | 0 |
+| 4. Runs and queue | 31 | 26 | 5 | 0 |
+| 5. Reports and keys | 32 | 25 | 6 | 1 |
+| 6. Mail | 19 | 17 | 1 | 1 |
+| 7. Abuse and staff | 40 | 25 | 13 | 2 |
+| Total | 194 | 146 | 40 | 8 |
+
+The 66 questions of the first audit are all in here, together with the questions the new features raise. The last section, "Open points", lists everything that is still undefined or broken, most serious first.
+
+## 1. Account and sign-in
+
+### A1. I made a typo in my email address when I signed up. Where did the link go?
+The link goes to the address as typed, so whoever owns that mailbox receives it. Asking for a link creates no account; one only appears when somebody opens that mail and presses "Sign in". The page shows the typed address back: "A sign-in link is on its way to <address>, if that address can receive our mail." with "Not your address? Enter the right one below." The address is kept for 15 minutes in a cookie of the sign-in page only, never in the address bar. Ask again with the right address.
+
+Proof: `src/app/login/page.tsx` > `LoginPage`, `loginAction`. Test: `tests/api/mail-signin.test.mjs` > "a new customer signs in with the link from the mail and gets a complete account" (asserts that a request alone creates no account). Showing the address: no test.
+
+Status: works.
+
+### A2. What is created for me the first time I sign in?
+Nothing exists until "Sign in" is pressed on the confirmation page. Then the account is created with the address marked as verified, an empty wallet ($0.00), the customer role (the staff role when the address is on the staff list) and a display name taken from the part before the @. You land on the dashboard with "0 of 4 done". No welcome mail is sent.
+
+Proof: `src/auth.ts` > `bootstrapAccount`. Test: `tests/api/mail-signin.test.mjs` > "a new customer signs in with the link from the mail and gets a complete account".
+
+Status: works.
+
+### A3. How long is a sign-in link valid, and what do I see when it is too old?
+30 minutes from the moment it was requested. The mail says "The link works once and expires in 30 minutes." An older link leads to the sign-in page with "That sign-in link is no longer valid. A link works once and expires after 30 minutes. Ask for a new one below." The form is right underneath.
+
+Proof: `src/lib/email-core.ts` > `SIGN_IN_LINK_MINUTES`; `src/auth.ts` > `signInLinkIsValid`. Test: `tests/api/mail-signin.test.mjs` > "an expired or altered link signs nobody in".
+
+Status: works.
+
+### A4. I clicked the sign-in link twice. What do I see the second time?
+If "Sign in" was not pressed yet, the "Confirm sign-in" page simply opens again: opening the link uses nothing up. After the button was pressed, the same browser goes straight to the dashboard, or to the page that was asked for (A11). Any other browser shows the "no longer valid" message from A3, with the form to ask for a new link.
+
+Proof: `src/app/login/confirm/page.tsx` > `ConfirmSignInPage`; `src/app/login/page.tsx` > `errorMessage`. Test: `tests/e2e/mail-signin.spec.mjs` > "a used link is explained and a new one can be requested from the same page".
+
+Status: works.
+
+### A5. I asked for the link on my laptop and opened it on my phone. Which device is signed in?
+The phone. The browser in which "Sign in" is pressed is the one that is signed in. The laptop keeps showing that the link is on its way and never signs in by itself. If the phone was already signed in to another account, the page says so first. For the laptop, open the mail there or ask for another link.
+
+Proof: `src/app/login/confirm/page.tsx` > `ConfirmSignInPage`. Test: `tests/api/mail-signin.test.mjs` > "the link works once, and only pressing the button uses it".
+
+Status: works.
+
+### A6. Our mail security scanner opens every link before I do. Does that use up my sign-in link?
+No. The link opens a page "Confirm sign-in" that names the account and changes nothing. The link is used up only when the "Sign in" button on that page is pressed, and a scanner that merely opens the link is not signed in either. A scanner that also presses buttons would use the link up; that case could not be checked here.
+
+Proof: `src/auth.ts` > `deliverSignInLink`; `src/app/login/confirm/page.tsx` > `ConfirmSignInPage`. Test: `tests/e2e/mail-signin.spec.mjs` > "the confirmation page names the account, and a scanner that fetched the link did not use it up".
+
+Status: works.
+
+### A7. The sign-in mail does not arrive. What can I do, and what can staff see?
+The page says the link is on its way to the typed address, and "Nothing after a few minutes? Look in the spam folder. One address gets at most 3 links per 15 minutes and 10 per day: a request above that is dropped without a message." The subject is "Your sign-in link for hackmywebsite.ai". A sign-in mail gets one try and is not sent again by itself, so the customer asks again. Staff find each sign-in mail on the Email page by searching the recipient, with its state (Sent, Failed, Bounced or reported) and the provider's error; "Sent" means the provider accepted it, not that it reached the inbox. Staff cannot resend a link, but they can reset the limit of the address (A9).
+
+Proof: `src/app/login/page.tsx` > `LoginPage`; `src/lib/email-sender.ts` > `sendSignInEmail`; `src/app/admin/email/page.tsx` > `AdminEmailPage`. Test: `tests/api/mail-admin.test.mjs` > "the console shows why a mail did not leave, never what was in it" and "the console finds mail and suppressed addresses by recipient".
+
+Status: partly. A request dropped by a limit leaves no row, so the Email page cannot show that the customer asked.
+
+### A8. Your mail provider is down at the moment I ask for a link. What do I see?
+"We could not send the sign-in mail just now. Try again in a minute." It appears at once, or after about ten seconds when the provider does not answer. The mail is not retried in the background, so ask again later. Each try counts toward the limit of 10 requests per 10 minutes per network. Staff see the attempt as Failed with the provider's error.
+
+Proof: `src/lib/email-sender.ts` > `sendSignInEmail`; `src/app/login/page.tsx` > `errorMessage`. Test: `tests/api/mail-signin.test.mjs` > "when the mail cannot be sent the visitor is told, on our own page".
+
+Status: works.
+
+### A9. Somebody keeps entering my address in your sign-in form. What limits exist?
+Nobody gets in without the mail, and unwanted mails can be ignored. Per address at most 3 sign-in mails leave per 15 minutes and 10 per 24 hours; above that nothing is sent, and the notice on the page says so for every request ("a request above that is dropped without a message"). Per network address: 10 requests per 10 minutes, then "Too many sign-in requests from this network. Wait 10 minutes and try again." A stranger can use up the daily 10 of the owner's address. Staff then reset it on the Email page under "Reset the sign-in limit for an address" (the address, a reason of at least 10 characters and a tick, recorded as `email.sign_in_limit.reset`), and the owner can ask for a link at once.
+
+Proof: `src/lib/email-core.ts` > `SIGN_IN_LIMITS`; `src/lib/email-sender.ts` > `sendSignInEmail`, `resetSignInLimit`; `src/app/admin/email/actions.ts` > `resetSignInLimitAction`; `src/auth.ts` > `signInAllowedFrom`. Test: `tests/api/mail-signin.test.mjs` > "an address gets at most three sign-in mails in a quarter of an hour, and the answer never changes" and "one network address can ask for ten links in ten minutes, then it is told to wait"; `tests/api/mail-admin.test.mjs` > "staff reset the sign-in limit of an address: with a reason and a tick, audited, and its owner gets a link at once". The 24-hour cap: no test.
+
+Status: works.
+
+### A10. Does the sign-in form reveal whether an address already has an account?
+No. A known and an unknown address get the same answer, and a mail goes out in both cases. One exception says something about a mailbox, not about an account: an address on our do-not-mail list gets a different message (see L12).
+
+Proof: `src/app/login/page.tsx` > `loginAction`; `src/auth.ts` > `deliverSignInLink`. Test: `tests/api/mail-signin.test.mjs` > "a known and an unknown address get the same answer".
+
+Status: works.
+
+### A11. I was signed out and clicked a link to a run or a notification. Where do I land after signing in?
+On the page you asked for. A signed-out visitor is sent to the sign-in page with that page remembered (`/login?next=...`), and the page travels through the sign-in mail and the confirmation page. The same happens after "Start" on the website (it leads to the new assessment page) and after a button in one of our mails. Only a path on our own site is kept: anything else, and the dashboard itself, leads to the dashboard. One exception: "Sign in to reissue" on a dead delivery link opens plain sign-in, so that click lands on the dashboard (K13).
+
+Proof: `src/proxy.ts` > `proxy`; `src/app/login/return-path.ts` > `safeReturnPath`, `loginPathFor`; `src/app/(portal)/layout.tsx` > `PortalLayout`; `src/app/login/confirm/page.tsx` > `ConfirmSignInPage`; `src/auth.ts` > `callbacks.redirect`. Test: `tests/api/return-path.test.mjs` > "the page that was asked for travels to the login page" and "a client cannot choose the page by sending the header itself"; `tests/unit/mail-return-path.test.mjs` > "another host is refused in every spelling". The landing after the mailed link and the confirmation page: no test.
+
+Status: works.
+
+### A12. How long do I stay signed in? Does signing out on one device sign out my other devices?
+14 days from the sign-in; using the portal does not extend it. Signing out anywhere signs the account out on every device at once. There is no way to sign out a single device.
+
+Proof: `src/auth.ts` > `checkSession`, `events.signOut`; `src/lib/authz.ts` > `loadSessionUser`. Test: `tests/api/mail-signin.test.mjs` > "a session ends 14 days after the sign-in and never outlives its account"; `tests/e2e/mail-signin.spec.mjs` > "signing out ends the session here and in every other browser".
+
+Status: works.
+
+### A13. I am on my phone. Where are the sign-out button and my account address?
+Sign-out is the small icon button in the top bar, after the balance and the bell; it has no visible text. The account address is not shown in the portal frame on a phone: the name and address block exists on wide screens only. It appears only on the Domains page, in a domain's details.
+
+Proof: `src/components/portal/shell.tsx` > `PortalShell`. Test: `tests/e2e/mail-signin.spec.mjs` > "on a phone the customer can sign out too". The address on a phone: no test.
+
+Status: partly. A phone user cannot see which account is signed in.
+
+### A14. My laptop was stolen while it was signed in. Can you end that session or block the account?
+Sign in on another device and press "Sign out": that signs out every device, the stolen one included, and is recorded as `auth.sign_out`. Staff have no button to sign a customer out or to block sign-in; a staff hold only stops runs from being queued or started. Staff can see the last sign-in with its network address and browser on the customer page (A21), which helps to tell whether somebody else signed in. Otherwise the laptop is signed out by itself at most 14 days after it signed in. Reports stay protected by the passphrase.
+
+Proof: `src/auth.ts` > `events.signOut`, `callbacks.jwt`; `src/app/admin/customers/actions.ts` (its only action is `reissueDeliveryAction`). Test: `tests/api/mail-signin.test.mjs` > "signing out ends the session everywhere, also for a copied cookie".
+
+Status: partly. Staff cannot sign a customer out or block sign-in.
+
+### A15. Can I set a password or two-step verification?
+No. The mailed link is the only way in, for customers and for staff. Whoever controls the mailbox controls the account, so protect the mailbox itself with two-step verification.
+
+Proof: `src/auth.ts` > `providers`. Test: no test.
+
+Status: open. There is no second factor, also not for the staff console.
+
+### A16. My work email address changed, or I no longer have access to that mailbox.
+Neither the portal nor the staff console can change an account address. Balance, domains and reports stay on the old account; signing in with a new address opens a separate, empty account. A browser that is still signed in keeps working for at most 14 days after its sign-in. Sign-in links and report codes only go to the old address. Staff can move credit by hand (A19), nothing else.
+
+Proof: `src/app/admin/customers/actions.ts` (only `reissueDeliveryAction`); `src/auth.ts` > `bootstrapAccount` (only role and name are ever updated); `src/lib/report-bundle.ts` > `sendDeliveryMail`. Test: no test.
+
+Status: open. A lost mailbox strands the account with its balance and reports.
+
+### A17. We use a shared inbox, for example security@, as the account address. Who can sign in?
+Anyone who can read that inbox: the mailed link is the only key. Sign-in links, notices and report codes all go to that one address; opening a report still needs the report passphrase. The address gets at most 3 links per 15 minutes and 10 per 24 hours for everybody together (staff can reset that, A9), and one colleague signing out signs everybody out.
+
+Proof: `src/lib/email-sender.ts` > `sendSignInEmail`; `src/lib/report-bundle.ts` > `sendDeliveryMail`; `src/auth.ts` > `events.signOut`. Test: shared use has no test.
+
+Status: partly. There is no per-person access or trail.
+
+### A18. A colleague needs access to the same account. Are there team accounts?
+No. One account is one email address: there are no members, invitations or roles inside an account. A colleague only gets in by reading the account mailbox (A17). A different address is a separate account with its own balance, domains and reports.
+
+Proof: `prisma/schema.prisma` > `User` (no team or member model). Test: no test.
+
+Status: open.
+
+### A19. I have two accounts under two addresses. Can they be merged?
+Accounts cannot be merged, and domains, report keys, runs and reports cannot be moved. Staff can move credit by hand with two entries under "Manual adjustment" on the Payments page: a minus on one address and a plus on the other, each with a reason the customer reads in a notice, a mail and the ledger ("Adjustment by support: <reason>"). Added credit gets a fresh 42 days.
+
+Proof: `src/app/admin/payments/actions.ts` > `adjustWalletAction`; `src/lib/wallet.ts` > `adjustWallet`. Test: `tests/api/money-admin.test.mjs` > "a manual adjustment adds or removes credit, shows its reason to the customer and is audited".
+
+Status: partly. No merge, and no single transfer that books both sides together.
+
+### A20. Please delete my account.
+There is no path: no button in the portal, no action in the staff console and no code that deletes an account. Balance, domains, runs and sealed reports stay as they are; only delivery codes are cleaned up, 90 days after they expired or were locked. A request needs engineering work by hand. Removing the account row directly may be refused by the database, because a run blocks the removal of its domain (not tried). Ownership proofs, run authorizations and abuse tickets are meant to be kept.
+
+Proof: no delete call on an account anywhere in `src`; `src/lib/report-bundle.ts` > `runRetention`; `prisma/schema.prisma` > `OwnershipProof`, `RunAuthorization`. Test: no test.
+
+Status: open. No deletion path and no written procedure.
+
+### A21. Staff: can I see when a customer last signed in, or from which device?
+The last sign-in, yes. Every completed sign-in writes the audit row `auth.sign_in` with the network address and the browser, and every sign-out writes `auth.sign_out`. The customer page shows "Last sign-in: <time> UTC from <address>" with the browser, or "not recorded" for an account that has not signed in since these rows exist. There is no list of devices or open sessions; the audit page filtered on the account lists every sign-in.
+
+Proof: `src/auth.ts` > `callbacks.jwt`, `events.signOut`; `src/app/admin/customers/[id]/page.tsx` > `AdminCustomerPage`. Test: `tests/api/admin-console.test.mjs` > "the customer page shows the last sign-in with its address and browser, and says when none was recorded".
+
+Status: works.
+
+## 2. Domain verification
+
+### D1. In which ways can I prove that a domain is mine, and is one enough?
+Five ways: DNS record, File on the site, Meta tag, Role mailbox, Signed authorization. One is enough; the page says "Not verified yet. Choose one method below. One proof is enough." Each success verifies the domain for 90 days.
+
+Proof: `src/lib/verification.ts` > `METHOD_NAMES`, `completeVerification`. Test: `tests/api/verify-domains.test.mjs` > "the published record verifies the domain and is kept as evidence (D7)".
+
+Status: works.
+
+### D2. Which mailbox can receive the email code? Can I type my own address?
+Only seven role mailboxes at exactly the domain you added: admin, administrator, hostmaster, postmaster, webmaster, security or abuse. Anything else is refused with "The code can only go to a role mailbox: admin, administrator, hostmaster, postmaster, webmaster, security or abuse." or "The mailbox must be at exactly this domain."
+
+Proof: `src/lib/verification-core.ts` > `parseRoleMailbox`. Test: `tests/api/verify-critical.test.mjs` > "hole 2: a code goes to a role mailbox at the exact host and to nobody else (D1)".
+
+Status: works.
+
+### D3. None of those role mailboxes exists at our domain. What then?
+Use one of the other four methods, or create one of the seven mailboxes. A code sent to a mailbox that does not exist still shows as on its way; when the bounce comes back you get a portal notification "Mail to <address> bounced" with "Choose another mailbox or another way to verify." After that the mailbox is refused: "We cannot mail that mailbox: an earlier message to it bounced or was reported as unwanted. Choose another role mailbox or another method."
+
+Proof: `src/lib/verification.ts` > `sendEmailCode`; `src/app/api/webhooks/resend/route.ts` > `tellCustomer`. Test: `tests/api/mail-webhook.test.mjs` > "a hard bounce suppresses the mailbox, tells the customer and leaves an audit row".
+
+Status: works.
+
+### D4. The code mail did not arrive, the code expired, or I typed a wrong code several times.
+A code is valid for 15 minutes and allows 5 tries. A wrong try shows "That code is not correct.", the fifth wrong try "Too many wrong codes. That code is locked. Request a new one.", a late try "That code has expired. Request a new one." "Send code" mails a new code that replaces the old one: 5 per hour per domain in your account ("You requested several codes for this domain in the last hour. Wait before requesting another one.") and 10 per 24 hours per domain name across all accounts ("Too many codes were requested for this domain today. Use the DNS record or the file, or try again tomorrow."). Asking the same mailbox again within 20 seconds sends no second mail. Three codes in a row locked by wrong tries switch the role mailbox off for that domain for seven days, in every account (D23).
+
+Proof: `src/lib/verification.ts` > `sendEmailCode`, `confirmEmailCode`. Test: `tests/api/verify-email.test.mjs` > "five wrong codes lock the code, and then even the right one is refused".
+
+Status: works.
+
+### D5. We receive code mails for our domain that nobody here asked for.
+Any account can add any domain and request a code to its role mailboxes. The mail names the account that asked, and without the code nothing is verified. All accounts together can send 10 such mails per domain per 24 hours. A stranger who uses those up blocks the owner's own mailbox method for that day, and a stranger who locks three codes in a row with wrong tries switches it off for seven days; the other methods keep working.
+
+Proof: `src/lib/verification.ts` > `sendEmailCode`, `noteLockedCode`. Test: `tests/api/verify-email.test.mjs` > "all accounts together can request ten codes per day for one host" and "three locked codes in a row switch the role mailbox off for the host for seven days, in every account (PORTAL-QA D23)".
+
+Status: partly. Hitting either limit alerts nobody: staff see a switch-off only on the Verifications page.
+
+### D6. I added the DNS record and the check says it is not found.
+It must be a TXT record named `_hackmywebsite.<your domain>` (only `_hackmywebsite` if your DNS panel adds the domain itself) whose whole value is the `hmw-verify=...` text on the DNS record tab. The portal asks its own server's DNS resolver, not your name servers, so normal DNS delay applies. Messages: "We found no TXT record at that name yet. DNS changes can take a while. The value stays the same, so you can check again later." or "There is a TXT record at that name, but not with your value. Copy the value exactly as shown." "Check now" is limited to 30 checks per 10 minutes per account; after that: "Too many attempts in a short time. Wait a few minutes and try again."
+
+Proof: `src/lib/verification.ts` > `liveCheck`; `src/app/(portal)/domains/actions.ts` > `verifyDomainAction`. Test: `tests/api/verify-domains.test.mjs` > "no record, a wrong value and a value inside a longer string do not verify". The check limit: no test.
+
+Status: works.
+
+### D7. I came back the next day. Is my value still the same, and is a code ever visible in the address bar?
+Open Domains and follow the link on the domain's card: the DNS record, File and Meta tag tabs show the same value as before. It has no end date. It changes only when staff withdraw a verification of that domain or you remove the domain from your account. The address bar carries the domain's internal id, the tab name and a message key, never the value or a mailbox code.
+
+Proof: `src/lib/verification-core.ts` > `publishValue`; `src/app/(portal)/domains/actions.ts` > `back`. Test: `tests/api/verify-domains.test.mjs` > "it is the same on every tab, on every visit and in a new session, and never in a URL".
+
+Status: works.
+
+### D8. The file method: which address is fetched, and what about a site that only answers on www or only on http?
+The portal fetches `https://<your domain>/.well-known/hackmywebsite-verification.txt` and needs status 200 with your value on a line of its own. It uses HTTPS only, with a valid certificate, and follows up to three redirects within the same name or to its www form. When the bare domain gives no HTTPS answer at all (no address, no connection, no accepted certificate or no answer in time), the www form is fetched instead; a domain that does answer, with any status or redirect, is taken at its word. A site without HTTPS on either name cannot use the file or the meta tag. It reads "We could not connect to the site over HTTPS, on the domain or on its www form.", and the message ends with "If the site has no HTTPS, use the DNS record."
+
+Proof: `src/lib/verification.ts` > `liveCheck`; `src/lib/verification-net.ts` > `fetchSite`, `fetchHttps`. Test: `tests/api/verify-domains.test.mjs` > "when only the www form has an address, the file is fetched there" and "when the domain gives no answer over HTTPS, the file is fetched from its www form"; `tests/unit/verify-net.test.mjs` > "when neither name answers, the name that exists speaks, and tryWww: false asks only once".
+
+Status: works.
+
+### D9. The file is there, but the check still says it is not found.
+The tab shows what we received under the last check: "Last result: ..." followed by, for example, "What we received: <address> answered with status 403." A firewall or bot protection that answers with 401, 403 or 451 gets its own message: "The site refused our request for the file. A firewall or bot protection is probably turning us away. Let our request through, or use the DNS record." A missing file (404 or 410), another status, other content and a redirect we do not follow each have their own message too. Staff see the same line in the domain's attempts list on the Verifications page.
+
+Proof: `src/lib/verification.ts` > `statusFailure`, `liveCheck`; `src/app/(portal)/domains/panel.tsx` > `LastCheck`; `src/app/(portal)/domains/messages.ts` > `ERROR_MESSAGES`. Test: `tests/api/verify-domains.test.mjs` > "the last result says what we received: blocked, not found, other content or a redirect we do not follow".
+
+Status: works.
+
+### D10. The meta tag method: where must the tag be, and what is compared?
+The tag `<meta name="hackmywebsite-verification" content="hmw-verify=...">` must be in the head of the home page at `https://<your domain>/`, in the HTML as the server sends it; when the domain gives no HTTPS answer at all, the home page of the www form is read instead (D8). Its content must equal your value exactly. A tag in the body, in a comment, inside a script or style block, or added later by JavaScript does not count. Messages: "We found no hackmywebsite-verification meta tag in the head of the home page." and "We found the meta tag, but its content is not your value."
+
+Proof: `src/lib/verification-core.ts` > `extractMetaValues`. Test: `tests/api/verify-domains.test.mjs` > "a tag that a visitor could have placed does not count".
+
+Status: works.
+
+### D11. Does a verification of example.com also cover www.example.com and other subdomains?
+It covers the exact name and its www form, nothing else; the page says "Covers <domain> and www.<domain>." A name typed with www is stored without it. Any other subdomain, such as shop.example.com, must be added and verified as a domain of its own.
+
+Proof: `src/lib/verification-core.ts` > `proofScope`, `checkHost`. Test: `tests/unit/verify-core.test.mjs` > "a proof covers the exact host and www for 90 days".
+
+Status: works.
+
+### D12. Can I add an IP address, localhost, an internal name, or a government domain?
+No. An IP address gets "IP addresses are not accepted. Enter a domain name."; localhost or any single word "Enter a full domain name, for example example.com."; names like db.internal or printer.local "Local and internal names are not accepted. Enter a public domain."; .gov, .mil and gov, mil, gob, gouv or govt under a country code "Government and military domains are not accepted." A name whose domain or www form resolves to a private, loopback, link-local or reserved address gets "This host points at a private or reserved address. Only sites on a public address can be verified and tested." That is checked for every method: when you add the domain, at every "Check now" and every HTTPS request and redirect, when a mailbox code is sent and when it is entered, when a signed authorization is uploaded and when staff approve it, and at every run start.
+
+Proof: `src/lib/verification-core.ts` > `checkHost`, `isPublicAddress`; `src/lib/verification.ts` > `hostAddresses`, `publicAddressCheck`, `recheckOwnership`; `src/lib/verification-manual.ts` > `approveManualRequest`. Test: `tests/api/verify-domains.test.mjs` > "hosts that can never be a target are refused with a reason (D5)"; `tests/api/verify-manual.test.mjs` > "an upload and an approval are refused while the host points at a private address (D5)"; `tests/api/verify-lifecycle.test.mjs` > "a role-mailbox proof for a host that now points at a private address fails (D5)".
+
+Status: partly. Government names under other labels (for example go.jp, gc.ca) pass.
+
+### D13. My site is on shared hosting or on a platform subdomain. Can I verify and test it?
+A site on shared hosting with its own domain verifies like any other; nothing looks at who else uses the server. A platform subdomain such as myshop.someplatform.com can be added and verified too, if the platform lets you place the file or the meta tag. Only the bare suffix itself is refused (for example github.io or myshopify.com): "That is a public suffix that many sites share, not a domain of your own. Enter your own domain."
+
+Proof: `src/lib/verification-core.ts` > `isPublicSuffix`. Test: `tests/unit/verify-core.test.mjs` > "bare public suffixes are refused, names under them are not (D5)".
+
+Status: partly. There is no rule, warning or staff review for a host on somebody else's platform, although the provider policy asks us to stay away from shared infrastructure.
+
+### D14. We are an agency and test a client's site. How does the signed authorization work?
+You download a statement that names the site, your account and a reference, have it signed by a person who may authorize testing (for an agency: someone at the client), and upload a scan or photo (PDF, PNG or JPG, at most 10 MB) with the signer's name, job title, organisation, business email and phone. Staff get a mail about the upload and confirm the signer through a separate channel. Meanwhile the domain shows "In review" and the other methods stay available. Approval verifies the domain for 90 days from the approval, as the current statement (version 2) says, and you get a notification and a mail "Signed authorization for <domain> approved". A rejection comes with the reason, the tab shows "The last document was not accepted", and you can upload again. The client can also simply place the DNS record, file or meta tag for you.
+
+Proof: `src/lib/verification-manual.ts` > `submitManualRequest`, `approveManualRequest`, `rejectManualRequest`; `src/lib/verification-core.ts` > `authorizationLetter`. Test: `tests/e2e/verify-domains.spec.mjs` > "a signed authorization is uploaded by the customer and approved by staff"; `tests/api/verify-manual.test.mjs` > "new requests are signed under version 2, which counts the 90 days from the day staff confirm it".
+
+Status: works.
+
+### D15. Staff: how do I approve or reject a signed authorization?
+Open Verifications, pick the request under "Signed authorizations waiting for review" and click Review. You see the signer's details, what the document must name, the statement version and a link that downloads the document. To approve, choose how you confirmed the signer, write a note of at least 10 characters and press "Approve for 90 days"; the domain's address is checked first, and a private address or a failed lookup stops the approval. To reject, choose what you did to check the request ("No contact: the document itself was not acceptable" or a contact channel) and write a reason of at least 10 characters, which the customer reads. A request from your own account is refused: "You cannot decide on a request from your own account. Ask another member of staff." Approval, rejection and every download go to the audit log.
+
+Proof: `src/app/admin/verifications/actions.ts` > `approveRequestAction`, `rejectRequestAction`; `src/lib/verification-manual.ts` > `approveManualRequest`, `rejectManualRequest`, `isRequester`. Test: `tests/api/verify-manual.test.mjs` > "an approval needs a channel and a note, then verifies the domain with a full proof", "a rejection needs a reason, tells the customer and lets them upload again" and "staff cannot decide on a request from their own account"; `tests/unit/verify-core.test.mjs` > "rejection channels add 'no contact' to the review channels, and approval still needs real contact (D6)".
+
+Status: works.
+
+### D16. How long does a verification stay valid, and am I warned before it runs out?
+90 days from the moment the proof succeeds; for a signed authorization, from the staff approval (for an older statement without a version line, from its upload). You are warned once, seven days before the date, by a notification and a mail "Verification of <domain> expires in N days", and the Domains list shows "(N days left)" during the last 14 days. You can renew early: a new proof is valid for 90 days from that day.
+
+Proof: `src/lib/verification-core.ts` > `validUntilFrom`; `src/lib/verification.ts` > `runVerificationJobs`. Test: `tests/api/verify-lifecycle.test.mjs` > "the customer is reminded once, seven days before the date".
+
+Status: works.
+
+### D17. My verification is older than 90 days. What do I see and how do I renew?
+Once the date has passed the domain shows "Expired" ("Expired on <date>. Verify again to start new assessments.") and cannot be chosen for a new assessment. A background job named "verification" runs every hour (first run an hour after a restart), marks the domain expired and sends a notification and a mail "Verification of <domain> has expired". To renew, click "Verify again" and use any method. If your DNS record, file or meta tag is still in place, one press on "Check now" is enough.
+
+Proof: `src/lib/verification.ts` > `runVerificationJobs`; `src/lib/scheduler.ts` > `JOBS`, `startScheduler`. Test: `tests/api/verify-lifecycle.test.mjs` > "the job marks a lapsed verification EXPIRED once and tells the customer".
+
+Status: works.
+
+### D18. Can I remove a domain from my account?
+Yes. The domain's panel has "Remove domain" with a confirmation step. The domain leaves your list and frees its place (an account holds at most 50 domains at a time), its verification ends at once and an open signed authorization request is closed; the ownership proofs stay on record, marked as given up, together with the authorization records of earlier runs. Removal is refused while a run for the domain is open: "This domain has an assessment that is queued, running or waiting. Cancel it or wait until it has finished, then remove the domain." You can add the domain again later and verify it anew with a new value to publish; staff still see a removed domain, marked as removed.
+
+Proof: `src/lib/verification.ts` > `removeDomain`, `addDomain`; `src/app/(portal)/domains/actions.ts` > `removeDomainAction`. Test: `tests/api/verify-remove.test.mjs` > "it leaves the list, its proofs and authorization records stay, and it is audited" and "an open assessment blocks it with a plain message, and once it has ended the domain can go".
+
+Status: works.
+
+### D19. Another account has verified the same domain. Is that allowed, and is anyone told?
+It is allowed: an agency and its client may both hold a proof. Each account adds the domain itself and gets its own value, so both can be verified at the same time. Neither account gets a message. Staff see it on the Verifications page, under "Hosts verified by more than one account" and as "Also verified by ..." on the domain's proof record. Only the role mailbox method reaches the domain's own people, because the code mail names the account that asked.
+
+Proof: `src/lib/verification.ts` > `sharedHosts`, `otherHolders`, `addDomain`; `src/app/admin/verifications/page.tsx` > `AdminVerificationsPage`. Test: `tests/api/verify-domains.test.mjs` > "two accounts get different values for the same host"; `tests/api/verify-lifecycle.test.mjs` > "it shows which other accounts hold a valid proof for the same host, until they remove theirs (PORTAL-QA D19)".
+
+Status: works.
+
+### D20. I sold the domain or lost control of it. Is my old verification still valid?
+Nothing ends by itself: the verification stays valid until its 90 days are over, unless you remove the domain from your account, which ends it at once (D18). DNS record, file and meta tag proofs are looked up again when a run starts, so no run starts once the record, file or tag is gone. Role mailbox and signed authorization proofs are not looked up again: only status, date and the host's address count, so they stay usable until the date. Staff can end a verification too (Verifications page, "Withdraw", with a reason). A verification by the new owner's own account does not end the old one.
+
+Proof: `src/lib/verification.ts` > `recheckOwnership`, `removeDomain`, `revokeDomain`. Test: `tests/api/verify-lifecycle.test.mjs` > "a role-mailbox proof passes on status and date; only the host's address is looked up (D5)"; `tests/api/verify-remove.test.mjs` > "it leaves the list, its proofs and authorization records stay, and it is audited".
+
+Status: partly. Mailbox and signed proofs outlive a loss of control for up to 90 days unless the old owner removes the domain.
+
+### D21. Staff withdrew my verification. What happens to my runs, and can I verify again?
+Queued and waiting runs for that domain are cancelled at no charge and the held budget returns to your balance. A run that is already working gets a stop order and is not charged. You get a notification and a mail "Verification of <domain> was withdrawn" with the reason, and the Domains card says "Withdrawn by our staff. You can verify again." You can verify again with any method, but the value to publish has changed, so an old DNS record, file or tag no longer counts.
+
+Proof: `src/lib/verification.ts` > `revokeDomain`; `src/lib/run-lifecycle.ts` > `cancelRunsForDomain`. Test: `tests/api/verify-runs.test.mjs` > "queued and parked runs are cancelled, the hold comes back and the customer reads why".
+
+Status: works.
+
+### D22. What exactly is stored as proof when a verification succeeds, and can it be changed afterwards?
+Each success writes one new proof record: account, domain name, method, time, valid-until date, the customer's IP address and browser, what it covers, the evidence and a hash of it. The evidence is what was seen: the TXT values, the file's content, the page's tag, the mailbox with send and confirm times (never the code), or the signer, the document's hash and the staff review. The portal has no function that edits or deletes a proof; the only later change is the mark "revoked" with who, when and why, set by a staff withdrawal or when the customer removes the domain. The database itself does not enforce this.
+
+Proof: `src/lib/verification.ts` > `completeVerification`; `prisma/schema.prisma` > `OwnershipProof`. Test: `tests/api/verify-email.test.mjs` > "the right code verifies the domain for 90 days and leaves one complete proof (D7)".
+
+Status: works.
+
+### D23. Could somebody get a domain verified without controlling it?
+The two holes found in the first audit are closed. Opening the Role mailbox tab creates nothing. A code exists only after "Send code", goes to one of the seven role mailboxes at the exact domain, and is never returned to the browser, shown on a page or put in an address. The code is six digits from the server's cryptographic random source; only a keyed hash bound to the domain is stored, and the mail text is wiped once the mail has left. Domains of mail providers (gmail.com, outlook.com and the like), where a role mailbox can belong to anybody, do not get the role mailbox method. Limits: 15 minutes, 5 tries, 5 codes per hour per account and domain, 10 per 24 hours per domain name, and three codes in a row locked by wrong tries switch the method off for that domain for seven days, in every account (staff see the switch-off on the Verifications page). The local development shortcut is ignored on a real host.
+
+Proof: `src/lib/verification.ts` > `sendEmailCode`, `confirmEmailCode`, `noteLockedCode`, `devVerify`; `src/lib/verification-core.ts` > `generateCode`, `hashCode`, `isMailProviderDomain`. Test: `tests/api/verify-critical.test.mjs` > "hole 1: a mailed code never appears in a URL or on the page (D2)"; `tests/api/verify-email.test.mjs` > "a mail-provider domain is not offered the role mailbox, and a request that gets through anyway is refused (PORTAL-QA D23)" and "three locked codes in a row switch the role mailbox off for the host for seven days, in every account (PORTAL-QA D23)".
+
+Status: partly. Blind guessing remains: the switch-off counts only codes locked by five wrong tries, so a guesser who stops at four tries per code and asks for a new one never triggers it. That leaves 40 tries per domain per day, 1 chance in 25,000, and every one of those codes is mailed to the domain's own role mailbox.
+
+### D24. Is ownership checked again when a run starts?
+Yes. A domain that was withdrawn, never verified or is past its date fails for every method. For every method the domain and its www form are then resolved: a private or reserved address is a definite failure, and a host without any address passes this step. For role mailbox and signed authorization proofs that is all. For a DNS record proof the TXT record is read again; for file and meta tag proofs the file or the home page is fetched again. Value found is a pass; value gone or a redirect elsewhere is "proof missing". A failed lookup, a timeout, a certificate or server error decides nothing. What happens to the run is in R13 to R16.
+
+Proof: `src/lib/verification.ts` > `recheckOwnership`, `publicAddressCheck`, called by `src/lib/run-lifecycle.ts` > `checkOwnershipAtStart` (used by `src/lib/worker-service.ts` > `startGate`) and by `src/app/admin/verifications/actions.ts` > `recheckDomainAction`. Test: `tests/api/verify-lifecycle.test.mjs` > "a DNS proof is looked up again: present passes, removed fails, a broken lookup decides nothing" and "a role-mailbox proof for a host that now points at a private address fails (D5)"; `tests/api/runs-ownership.test.mjs` > "the host now points at a private address: the run is parked with a sentence about the address, and returns by itself once the address is public again". Re-check of a meta tag proof: no test.
+
+Status: works.
+
+## 3. Balance and payments
+
+### M1. How do I add balance, and what are the minimum, the maximum and the currency?
+On the wallet page press a button such as "Add $50.00", or fill in "Custom amount (USD)" and press "Add balance". You pay by card on Stripe's page and return to the wallet. A top-up is $50 to $100,000, always in US dollars. Outside that you see "Enter an amount of at least $50." or "A single top-up can be at most $100,000."; after 10 attempts in 10 minutes "Too many top-up attempts. Try again in a few minutes."
+
+Proof: `src/app/(portal)/wallet/actions.ts` > `topUpAction`; `src/lib/pricing.ts` > `parseTopupAmount`. Test: `tests/api/money-topup.test.mjs` > "amounts a client can post: only $50 to $100,000 starts a checkout".
+
+Status: works.
+
+### M2. I left Stripe's payment page without paying. What happens?
+Stripe's back link returns you to the wallet with "Checkout cancelled. Nothing was charged."; that checkout is closed for good and shows "Cancelled". Closing the tab leaves it "Not paid yet" with "Finish payment" until it expires, then "Expired, not paid".
+
+Proof: `src/lib/stripe-payments.ts` > `cancelStripeCheckout`. Test: `tests/api/money-topup.test.mjs` > "cancelling closes the session at Stripe and our payment: it can never be paid or credited later".
+
+Status: works.
+
+### M3. I paid and I am back on the wallet page, but the balance has not changed.
+While the payment is not confirmed the wallet says "Confirming your payment with the payment provider. This page refreshes by itself." and asks Stripe again every 4 seconds. After ten tries it stops with "We are still waiting for the payment provider to confirm this payment. You get a notification as soon as the balance is added. Nothing is added before that." and the payment shows "Not paid yet". Once confirmed: "Balance added. You can start an assessment now." If it stays stuck, staff can press "Re-sync with Stripe" (M8).
+
+Proof: `src/app/(portal)/wallet/page.tsx` > `returnBanner`. Test: `tests/api/money-topup.test.mjs` > "back without having paid: the page says it is confirming, credits nothing and stops asking after ten tries".
+
+Status: works.
+
+### M4. My payment is still pending. When is the balance added, and what if the payment fails afterwards?
+Checkout offers cards only, and a card payment is confirmed when checkout completes, so normally nothing stays pending. If a later-settling method were ever used, nothing is added at checkout: the payment stays "Not paid yet" and the balance is added, with the usual "Balance added" mail, when Stripe reports the money as received. If it fails, the payment is closed as "Not completed"; nothing was added, so nothing is taken back.
+
+Proof: `src/lib/stripe-core.ts` > `buildCheckoutParams`, `evaluateCheckoutSession`. Test: `tests/api/money-webhook.test.mjs` > "completed but not paid waits; the later payment credits it once".
+
+Status: partly. A failed later-settling payment sends no notice or mail. This only matters if a bank method is switched on.
+
+### M5. I clicked the top-up button twice, or I paid twice.
+A second press for the same amount within ten minutes goes back to the checkout that is still open: one checkout, one line under "Payment history". Another amount, a press after ten minutes, or a checkout that is no longer open at Stripe opens a new checkout with its own line. Nothing is charged until you pay on Stripe's page, and one checkout is credited once only. Completing two different checkouts means two charges and two credits: two lines "Paid", each with a "Receipt" link. Support can send an unused second top-up back to the card (M21).
+
+Proof: `src/lib/stripe-payments.ts` > `createStripeTopup`, `openCheckoutUrl`; `src/lib/wallet.ts` > `openTopupPayment`, `creditPayment`. Test: `tests/api/money-topup.test.mjs` > "a second press for the same amount within ten minutes goes back to the checkout that is still open; later, or for another amount, a new one starts"; `tests/e2e/money-wallet.spec.mjs` > "pressing the same top-up button again leads back to the checkout that is still open, and paying it credits once".
+
+Status: works.
+
+### M6. Stripe's confirmation arrives twice, or two arrive at the same moment. Is the balance credited twice, or lost?
+Neither. The first confirmation marks the payment paid and adds the balance in one guarded step; every other copy finds it paid and changes nothing, also when ten arrive together, and you get one "Balance added" mail. If our side fails, Stripe is told to send it again. The return page, the staff re-sync and the hourly job (for payments open longer than 25 hours) each fetch the result from Stripe as well.
+
+Proof: `src/lib/wallet.ts` > `creditPayment`. Test: `tests/api/money-webhook.test.mjs` > "ten signed copies at the same moment credit exactly once".
+
+Status: works.
+
+### M7. Can I see the "Balance added" message without having paid?
+No. "Balance added. You can start an assessment now." appears only when the payment named in the address is yours and is really marked paid. The success address without a payment, with someone else's payment or with a made-up one shows no message and adds nothing.
+
+Proof: `src/app/(portal)/wallet/page.tsx` > `returnBanner`. Test: `tests/api/money-topup.test.mjs` > "the success address alone proves nothing: no banner without a paid payment of this customer".
+
+Status: works.
+
+### M8. Staff: a customer paid, but the balance was never added. What do I do?
+On the admin Payments page, find the payment that says "Not paid yet" and press "Re-sync with Stripe". You get "Stripe reports this payment as paid. It is now credited." or "Nothing changed: Stripe still reports this payment as not paid." Each press is audited.
+
+Proof: `src/app/admin/payments/actions.ts` > `resyncPaymentAction`. Test: `tests/api/money-admin.test.mjs` > "re-sync credits a payment that was paid at Stripe but whose webhook never arrived".
+
+Status: works.
+
+### M9. What are the lowest and highest budget for one run?
+$50 to $10,000, and at least the minimum of the chosen depth: Recon $50, Pentest $200, Deep $500. The form field accepts 50 to 10000; the server checks when the form is sent and again when the money is held. Outside the range you are back on the form with "This budget is below the minimum for the depth you chose." or "A run budget is at most $10,000."; anything that is not an amount gives "Enter the budget as an amount in dollars, for example 200." Nothing is queued or held.
+
+Proof: `src/lib/assessments.ts` > `checkBudget`; `src/lib/wallet.ts` > `createRunWithHold`. Test: `tests/api/runs-gates.test.mjs` > "a budget is $50 to $10,000 and at least the tier minimum: anything else is a friendly refusal, never an error page (D12)".
+
+Status: works.
+
+### M10. What does a run cost, and where do I see the amount?
+The scanner reports only its own cost. The portal multiplies that by 12.5, rounds up to the cent and never goes above your budget cap; a charge figure sent by the scanner is ignored. Complete, partial and cancelled runs are charged for the work done. Failed, inconclusive and never-started runs cost nothing. You see the amount on the run page under "Charged" and in the wallet. The internal cost and the multiplier are not shown to customers.
+
+Proof: `src/lib/wallet.ts` > `settleRun`; `src/lib/pricing.ts` > `computeSettlement`; `src/lib/run-lifecycle.ts` > `finishRun` (the only caller of `settleRun`). Test: `tests/api/money-settlement.test.mjs` > "a completion is charged min(cap, ceil(cost x 12.5)): $30.00 for 240 cents, rounded up to the cent, never above the budget"; `tests/unit/money-wallet-db.test.mjs` > "PARTIAL and CANCELLED are metered, FAILED and INCONCLUSIVE cost nothing".
+
+Status: works.
+
+### M11. The run reached my budget cap. What happens?
+The portal tells the scanner that the budget is used up. The scanner stops exploring, writes the report and hands it in. The scanner program as it stands then reports the run as PARTIAL ("The run ended early with a partial result."). The charge is exactly the cap, never more.
+
+Proof: `src/lib/worker-service.ts` > `workerView`; `../../worker/worker.mjs` > `processRun`. Test: `tests/api/runs-lifecycle.test.mjs` > "the charge never passes the cap, whatever cost the worker reports".
+
+Status: partly. The portal only signals: a scanner that ignores the signal runs on until the time limit, although the charge stays capped, and the name of the result is the scanner's choice.
+
+### M12. The run failed. Do I pay?
+No. The full hold returns. The page shows FAILED with "The run ended before a report could be sealed. Nothing was charged and the hold is back on your balance."; a notification and a mail "Assessment failed for <domain>" say the same. Nothing is retried after a final failure: queue a new run.
+
+Proof: `src/lib/run-lifecycle.ts` > `finishRun`, `announceFinish`. Test: `tests/api/runs-lifecycle.test.mjs` > "a failed run costs nothing and the customer is told, in the portal and by mail"; `tests/api/money-settlement.test.mjs` > "FAILED and INCONCLUSIVE cost nothing, whatever the worker spent".
+
+Status: works.
+
+### M13. Nothing was found. What do I pay?
+At most $15.00: we keep the lower of the charge and $15 and credit the rest back at once. A result counts as clean only when the run is COMPLETE, a sealed report was uploaded, the scanner's closing message says coverage was complete, and its findings hold nothing confirmed at medium or higher and nothing suspected at high or critical (an unknown severity counts as medium, an unknown status as confirmed). The wallet shows the lines Release, Charge and Clean credit, and you get the notice and mail "Clean result: $X credited back".
+
+Proof: `src/lib/pricing.ts` > `isCleanResult`; `src/lib/run-lifecycle.ts` > `finishRun`; `src/lib/wallet.ts` > `settleRun`. Test: `tests/api/money-settlement.test.mjs` > "a clean result under $250: the charge is taken, all but $15.00 comes back at once, and the customer gets one mail about it".
+
+Status: works.
+
+### M14. My clean result credit is above $250. Why is it not on my balance yet?
+A credit above $250 is not applied by itself: the full charge stands and the credit waits under "Clean results waiting for a decision" on the admin Payments page, where a staff member presses "Approve credit" or "Decline" (a decline needs a note). There is no time limit for that decision. Meanwhile you see "Clean result credit is being checked" (notice and mail), a banner on the wallet page and "Credit under review" on the run page. The decision sends "Clean result credit added" or "Clean result credit not applied". An approved credit is added as fresh 42-day credit of the top-ups that paid for the run, so it can also go back to the card (M21).
+
+Proof: `src/lib/wallet.ts` > `settleRun`, `decideCleanCredit`; `src/app/admin/payments/actions.ts` > `decideCleanCreditAction`. Test: `tests/api/money-settlement.test.mjs` > "a clean result with a credit above $250 waits for staff: the full charge stands, approving adds the credit once, declining moves nothing"; `tests/api/runs-money.test.mjs` > "a clean credit above $250 waits for staff, the full charge stands until then, and the run page says the credit is under review".
+
+Status: works.
+
+### M15. Two runs are queued at the same instant. Can they together hold more than my balance?
+No. Checking the balance and holding the budget is one step per customer: the second request waits and then sees what is left. The run that does not fit is refused with "Your available balance is lower than this budget. Add balance or lower the cap." and nothing is held for it.
+
+Proof: `src/lib/wallet.ts` > `createRunWithHold`. Test: `tests/unit/money-wallet-db.test.mjs` > "eight simultaneous runs with money for one: exactly one is queued".
+
+Status: works.
+
+### M16. After a run my balance is below $50. Can I still use it?
+Not on its own. A run needs at least $50 and the whole budget must be available, so the new assessment page shows "Available $40.00. A run needs at least $50." with the link "Add balance" instead of the form. The smallest top-up is $50; after that the leftover is used first. Otherwise the leftover expires 42 days after its own top-up, or support can refund it to the card.
+
+Proof: `src/app/(portal)/assessments/new/page.tsx` > `NewAssessmentPage`. Test: `tests/e2e/runs-customer.spec.mjs` > "what is missing before a run can be queued is named, with the way to fix it".
+
+Status: works.
+
+### M17. The page shows enough balance, but queueing is refused. Why?
+Not because of expired credit: every page that shows the balance (the header, the dashboard, the new assessment page and the wallet) first takes off credit that passed its 42 days, and queueing checks the same figure. "Your available balance is lower than this budget. Add balance or lower the cap." then means the budget is higher than what is available; money held for other open runs does not count. Other refusals have their own message on the form, for example a domain or an account under review (S28).
+
+Proof: `src/lib/wallet.ts` > `walletForDisplay`, `createRunWithHold`; `src/app/(portal)/layout.tsx` > `PortalLayout`; `src/app/(portal)/assessments/actions.ts` > `createAssessmentAction`. Test: `tests/api/money-wallet-page.test.mjs` > "once credit has expired, the wallet page, the dashboard, the new assessment page and the header show the same available balance, whichever is opened first"; `tests/unit/money-wallet-db.test.mjs` > "expired credit cannot pay for a new run".
+
+Status: works.
+
+### M18. When does my credit expire, in which order is it used, and which reminders do I get?
+Each top-up is its own block of credit that expires 42 days after it was added. What is left of it then expires, except the part reserved for an open run. Charges use the credit that expires first. "Credit lots" on the wallet shows "$X left", "expires <date>" and, from 12 days before, a chip such as "4 days left"; expired credit is in the ledger as "Unused credit expired after 42 days". Notices and mails: "Credit expires in 12 days", "Credit expires in 4 days", then "Credit expired"; credit that came back from a run with a new date (M19) gets no reminder. The job is called `credits` and runs every 60 minutes; opening any portal page also removes expired credit.
+
+Proof: `src/lib/wallet.ts` > `expireCreditLots`; `src/lib/scheduler.ts` > `JOBS`. Test: `tests/api/money-credits-job.test.mjs` > "the job reminds once at 12 days and once at 4 days before credit expires".
+
+Status: works.
+
+### M19. My credit reaches its expiry date while a queued or running run holds it. What happens?
+The held amount does not expire while the run is open; the wallet shows it as "past its date since <date>" with the chip "kept for your active run". When the run ends, the charge is paid from that credit first. What the hold gives back from credit whose 42 days are over, or end within 7 days, stays valid for 7 days after the run ended. The wallet shows that lot as "came back from a run, valid 7 days from then", the ledger reads "Hold released: $X of it stays valid until <date>", and the customer gets the notice and mail "Released credit stays valid until <date>". Credit with more time left keeps its own date.
+
+Proof: `src/lib/pricing.ts` > `planLotExpiry`, `planHoldRelease`; `src/lib/wallet.ts` > `settleRun`. Test: `tests/api/money-settlement.test.mjs` > "credit that passes its 42 days while a run holds it is kept for that run; what the run leaves over stays valid for 7 more days (D11)"; `tests/unit/money-wallet-db.test.mjs` > "a run that ends at $0 after the date gives the whole hold back, usable for 7 days".
+
+Status: works.
+
+### M20. What do the lines on my wallet page mean?
+Top-up is money paid in. Hold ("Budget cap held for a run") reserves a run's cap and lowers what is available, not the balance. Release ("Hold released", or "Hold released: $X of it stays valid until <date>" when part of it got a new date, M19) returns the whole hold when the run ends. Charge ("Charged for the run", for a stopped run "Charged for the work done before the run was stopped") is what the run used. Clean credit returns part of a charge. Refund is credit sent back to the card or taken out for a dispute. Expiry is credit past its 42 days. Adjustment is a correction by support, or credit returned after a failed refund or a won dispute. Every hold gets a release line when its run ends; a charge line follows only when something was charged, so a failed run shows hold and release only.
+
+Proof: `src/app/(portal)/wallet/ledger-text.ts` > `describeLedgerEntry`; `src/lib/wallet.ts` > `settleRun`. Test: `tests/unit/money-ledger-text.test.mjs` > "every ledger kind has a plain sentence"; `tests/e2e/money-settlement.spec.mjs` > "four runs with four endings: for each one the wallet's rows add up to what its run page says was charged".
+
+Status: works.
+
+### M21. Can I get my unused balance paid back to my card?
+Only through support: the portal has no refund button. Staff refund per top-up on the admin Payments page ("Refund unused credit": amount, reason, "Send back to card"). Only unused credit of that top-up can go back, never held, spent or expired credit. The credit leaves the balance first (ledger: "Refunded to your card"), the payment shows "Paid, partly refunded" or "Refunded", and the customer gets the notice and mail "Refund sent". If Stripe refuses, the credit returns at once with "Refund could not be sent". Every refund is audited. A clean-result credit approved after review goes back to the top-ups that paid for the run, so it is refunded the same way, as unused credit of such a top-up; only a part that no paid top-up covers (for example when the run was paid with credit from a manual adjustment) is credit of its own and cannot go to a card.
+
+Proof: `src/lib/stripe-payments.ts` > `refundTopup`; `src/lib/wallet.ts` > `refundPayment`, `cleanCreditParts`. Test: `tests/api/money-admin.test.mjs` > "refunding a card payment sends the money back through Stripe, and Stripe's own report adds nothing" and "an approved clean credit is unused credit of the top-up that paid for the run: a normal refund of that top-up sends it back to the card"; `tests/unit/money-wallet-db.test.mjs` > "an approved clean credit without a top-up to go back to is credit of its own".
+
+Status: works.
+
+### M22. My refund never arrived on my card. What now?
+When the bank sends a refund back, the credit returns to the balance with a fresh 42 days and the customer gets the mail "Refund could not be sent". Staff find it under "Card refunds that did not arrive". A second refund to that card is blocked, so staff agree another way with the customer, remove the credit by manual adjustment and press "Mark handled" with a note.
+
+Proof: `src/lib/wallet.ts` > `failRefund`; `src/app/admin/payments/actions.ts` > `handleFailedRefundAction`. Test: `tests/api/money-webhook.test.mjs` > "a refund that fails at the bank later gives the credit back, once, whichever event reports it".
+
+Status: works.
+
+### M23. A refund was made directly in the Stripe dashboard instead of in the staff console. Is the wallet corrected?
+Yes, when Stripe reports it. The part we had not recorded is taken off the available balance (ledger: "Refunded to your card by the payment provider"), the payment turns "Refunded" once all of it went back, and the customer gets the notice and mail "Payment refunded". The balance never goes below zero and held money is not touched: what was already spent or held stays with the customer, and the difference is only in the audit log.
+
+Proof: `src/lib/wallet.ts` > `applyProviderRefund`. Test: `tests/api/money-webhook.test.mjs` > "a refund made at Stripe takes the unused credit back, once per report".
+
+Status: works.
+
+### M24. I asked my bank to reverse the payment (a dispute or chargeback). What does the portal do?
+When the bank opens a dispute, the disputed amount is taken off the available balance at once, as far as it is there (ledger: "Taken out for a card dispute"), with the notice and mail "Card dispute opened". Closed in our favour, the credit returns with a fresh 42 days ("Card dispute closed"). If the cardholder wins it stays out and the payment shows "Refunded". Runs are not touched: queued and running runs go on, held or spent money is not recovered, and the account can still top up and queue. Staff see open and decided disputes under "Card disputes" on the admin Payments page.
+
+Proof: `src/lib/wallet.ts` > `applyDispute`; `src/app/admin/payments/page.tsx` (section "Card disputes"). Test: `tests/api/money-webhook.test.mjs` > "a card dispute takes the credit out; a won dispute returns it; each step once".
+
+Status: partly. A dispute does not pause runs or the account, and nothing alerts staff when one opens.
+
+### M25. Can I get an invoice or a receipt, and what about VAT?
+A receipt, yes: for a card top-up "Payment history" shows a "Receipt" link to Stripe's own receipt once Stripe has reported the charge. An invoice, no: the portal creates none, asks for no company or VAT details and adds no tax at checkout. The top-up is the plain amount in US dollars, and runs appear as ledger lines only. A customer who needs a VAT invoice must ask support, who make one outside the portal.
+
+Proof: `src/lib/stripe-core.ts` > `buildCheckoutParams`; `src/lib/wallet.ts` > `annotatePayment`. Test: `tests/api/money-webhook.test.mjs` > "a charge event adds the receipt, before or after the credit, without losing anything". Invoices and VAT: no test.
+
+Status: partly. No invoice and no VAT handling.
+
+### M26. Does a top-up, a charge or a refund send me an email?
+A top-up: yes, one notice and one mail "Balance added". A refund: yes, "Refund sent", "Refund could not be sent" or, for a refund made at Stripe, "Payment refunded". A charge has no mail of its own: a finished run brings "Sealed report ready for <domain>", which does not state the amount; a stopped run brings "Assessment cancelled for <domain>" with the amount charged; a clean result brings "Clean result: $X credited back". A manual adjustment brings "Support added $X to your balance" or "Support removed $X from your balance" with the reason, and credit that came back from a hold with a new date brings "Released credit stays valid until <date>". Not mailed at all: a failed or expired checkout.
+
+Proof: `src/lib/stripe-payments.ts` > `applyCompletedSession`; `src/lib/wallet.ts` > `tell`, `adjustWallet`, `settleRun`. Test: `tests/api/money-mail.test.mjs` > "a card top-up is announced once, also when Stripe delivers the paid event three times and the customer returns" and "a manual adjustment by staff is announced once, in the portal and by mail, with the reason they gave; a refused one is not".
+
+Status: works.
+
+### M27. Staff: can I correct a customer's balance by hand?
+Yes, on the admin Payments page under "Manual adjustment": customer email, an amount in dollars (a minus removes credit) and a reason of at least 3 characters. One adjustment is at most $100,000 either way; removing is limited to what is available, never money held for a run ("You cannot remove more than the customer has available."). It is audited with staff member, amount and reason. The customer gets a notice and a mail ("Support added $X to your balance" or "Support removed $X from your balance") with the reason, and sees "Adjustment by support: <reason>" in the ledger. Your own account is refused: "You cannot adjust the balance of your own account. Ask another staff member to do it. Nothing changed."
+
+Proof: `src/lib/wallet.ts` > `adjustWallet`; `src/app/admin/payments/actions.ts` > `adjustWalletAction`. Test: `tests/api/money-admin.test.mjs` > "a manual adjustment adds or removes credit, shows its reason to the customer and is audited" and "staff cannot adjust the balance of their own account: the console refuses with a plain message and nothing moves"; `tests/api/money-mail.test.mjs` > "a manual adjustment by staff is announced once, in the portal and by mail, with the reason they gave; a refused one is not".
+
+Status: partly. There is no second approver.
+
+## 4. Runs and queue
+
+The run area finished its last integration shortly before this document was written (settlement through one function, the ownership check when a run is handed to a scanner, one message when a report is ready). The answers below were read from that code. What could not be confirmed is listed at the end of "Open points".
+
+### R1. What must be in place before I can queue a run?
+At least $50 of available balance (and at least the budget you enter), a domain with a valid ownership proof, and a report passphrase. If one is missing, the form is replaced by "Three things are needed before a run can be queued." with a card per item, marked "ready" or "needed", and a link to fix it. An account under an open hold sees "This account is being reviewed. You cannot queue a new assessment until the review is closed." instead of the form, and a domain under a hold cannot be chosen (S28).
+
+Proof: `src/app/(portal)/assessments/new/page.tsx` > `NewAssessmentPage`; `src/app/(portal)/assessments/actions.ts` > `createAssessmentAction`. Test: `tests/e2e/runs-customer.spec.mjs` > "what is missing before a run can be queued is named, with the way to fix it".
+
+Status: works.
+
+### R2. What do I agree to when I queue a run, and what is recorded?
+You confirm that you own the domain or act for its owner, authorize the assessment at the chosen depth and cap, and accept paying for the work done, also after cancelling a running assessment. Kept with the run: account, time, IP address, browser, the statement with its version and hash, depth, target and a copy of the ownership proof. The box is required at every depth; Deep has a second box for tests that change data.
+
+Proof: `src/app/(portal)/assessments/actions.ts` > `createAssessmentAction`; `src/lib/authorization.ts` > `authorizationStatement`. Test: `tests/api/runs-gates.test.mjs` > "every run has one authorization record: who, when, from where, which words, which scope (D7)".
+
+Status: works.
+
+### R3. Which depths exist, and how many briefings do I get?
+Recon from $50, Pentest from $200, Deep from $500; no run above $10,000. Briefings follow the budget, not the depth: under $200 one (at 50% of the budget), $200 to $499.99 two (at 33% and 66%), $500 and up three (at 25%, 50% and 75%).
+
+Proof: `src/lib/assessments.ts` > `ASSESSMENT_TIERS`, `briefingThresholds`. Test: `tests/unit/runs-assessments.test.mjs` > "briefing thresholds follow the budget: 1 below $200, 2 below $500, 3 from $500".
+
+Status: works.
+
+### R4. Can I queue two runs for the same domain at the same time?
+Yes. Only an identical form (same domain, depth and budget) sent again within 30 seconds counts as a double click and opens the first run. Otherwise each run gets its own hold and place in the queue, and with two scanners online both can work on the same site at once.
+
+Proof: `src/app/(portal)/assessments/actions.ts` > `createAssessmentAction`. Test: `tests/api/runs-queue.test.mjs` > "a second click on the form does not queue and hold a second run".
+
+Status: works.
+
+### R5. How long is the queue, and when will my run start?
+The queue is first in, first out and has no maximum. The run page shows, for example, "Position 2 of 4" and "Estimated start: in 1.5 to 3 hours."; the list of assessments and the "Assessment queued" mail say the same. The estimate: runs ahead of you (waiting or being worked on) divided by the scanners online, times the usual duration for those budgets (a fixed table for now), shown as 0.7 to 1.5 times that.
+
+Proof: `src/lib/queue.ts` > `queueViewFrom`. Test: `tests/e2e/queue.spec.mjs` > "13. a queued run shows its position in the queue and an ETA, and moves up without a reload".
+
+Status: works.
+
+### R6. No scanner is online. What do I see, and what happens to my run?
+It stays queued and keeps its place and its held budget. The page shows "Estimated start: not known while the scanner is offline. Your place is kept." and the list shows "scanner offline". Only a scanner that called in within the last two minutes and may be handed a run counts as online: one without a usable source address, or on a quarantined address or range, does not. Nothing cancels the run; you can cancel it yourself at no cost.
+
+Proof: `src/lib/queue.ts` > `liveWorkerCount`, `queueSentence`. Test: `tests/api/runs-reports.test.mjs` > "a scanner that calls in but cannot be handed a run does not count as online for the customer".
+
+Status: partly. Waiting has no maximum, and nothing alerts staff when the queue stands still: the overview only shows a line when runs are queued and no scanner called in for two minutes, and it counts a scanner that cannot take runs as reporting.
+
+### R7. How long can a run wait or run at most?
+Waiting has no limit, except seven days for a run that waits for a new verification or for a passphrase. A scanner that is silent for ten minutes loses the run. One that reports nothing new for an hour is told to stop and the run is tried again. One attempt may last from 9 hours (budgets of $50 to $99) up to 14 days ($5,000 and up); past that it fails at no charge unless a partial report is handed in. A background job called "runs" does this every minute.
+
+Proof: `src/lib/run-lifecycle.ts` > `reconcileRuns`; `src/lib/scheduler.ts` > `JOBS`. Test: `tests/api/runs-recovery.test.mjs` > "a run that passes its time limit is stopped: it may still hand in a partial report, otherwise it fails at no charge".
+
+Status: works.
+
+### R8. Which statuses can I see on a run, and what do they mean?
+Waiting: QUEUED (for a scanner, or paused for a review) and PENDING VERIFICATION (waiting for a new ownership proof). Working: RUNNING and REPORTING. Ended with a report: COMPLETE and PARTIAL (ended early, with a report on what was tested). Ended without one: CANCELLED (stopped, with or without a charge), FAILED and INCONCLUSIVE (both at no charge). The list adds notes such as "scanner offline", "paused for review", "verify the domain again", "set a report passphrase to start", "checking the domain proof" and "stop requested".
+
+Proof: `src/app/(portal)/assessments/[id]/page.tsx` > `statusSentence`. Test: `tests/api/runs-pages.test.mjs` > "the run page has one true sentence for every state of a run, and offers only what is possible in it".
+
+Status: works.
+
+### R9. What does the run page show while the run is active?
+Status, budget cap, "Charged" ("used so far"), a bar "% of cap" (budget used, not site covered), briefings, live findings (title, endpoint, severity and status, never the evidence) and the "Swarm thinking" notes. The page asks for news about every 3.5 seconds and updates itself. It opens with the newest 100 notes and keeps at most 400 ("Showing the latest 400 of 670 notes.").
+
+Proof: `src/components/portal/swarm-thinking.tsx` > `SwarmThinking`; `src/app/api/assessments/[id]/events/route.ts` > `GET`. Test: `tests/e2e/runs-customer.spec.mjs` > "the live notes keep coming, also past the first hundreds, and the page stays light".
+
+Status: works.
+
+### R10. Where are my briefings, and do I get a mail?
+On the run page under "Briefings". The portal creates one each time the reported spend reaches a threshold of the plan (R3), once per threshold; none after a stop was requested. Each brings a notification and a mail "Briefing 1 ready for <domain>", which gives the number of findings but no titles.
+
+Proof: `src/lib/worker-service.ts` > `reportProgress`. Test: `tests/e2e/live-updates.spec.mjs` > "14. a briefing the portal publishes at a budget threshold appears on the open run page"; `tests/api/runs-lifecycle.test.mjs` > "a $200 Pentest run: queued, claimed, two briefings at 33% and 66%, sealed, charged for what it used".
+
+Status: works.
+
+### R11. For which run events do I get a mail as well as a notification in the portal?
+Mail and portal: queued, started (first start only), each briefing, report ready, failed, inconclusive (with its own message), cancelled (also seven-day cancellations and staff stops), a report withdrawn by staff, verification needed, passphrase missing, clean-result credit. Portal only: restarted after an interruption, cancellation requested, paused or stopped for a review, back in the queue. No mail goes to an address on the do-not-mail list.
+
+Proof: `src/lib/run-lifecycle.ts` > `announceFinish`; `src/lib/notifications.ts` > `notify`. Test: `tests/api/runs-lifecycle.test.mjs` > "a failed run costs nothing and the customer is told, in the portal and by mail".
+
+Status: works.
+
+### R12. I had no report passphrase when my run reached the front. What happens?
+Normally you cannot queue without one. If the key is missing when the run reaches the front, the run stays queued and is skipped until a passphrase exists; others are served meanwhile. The run page says "This run cannot start yet: there is no report passphrase on your account, and the report has to be sealed to it. Set a passphrase and the run starts by itself. Without one it is cancelled after 7 days, at no charge." You are told once, in the portal and by mail: "Set a report passphrase to start your assessment of <domain>". After seven days without one the run is cancelled at no charge; the sweep goes through every queued run, a page at a time.
+
+Proof: `src/lib/worker-service.ts` > `startGate`; `src/lib/queue.ts` > `queueSentence`; `src/lib/run-lifecycle.ts` > `cancelOverdueWaiting`. Test: `tests/api/runs-gates.test.mjs` > "no report key: the run cannot be queued, and a queued run waits for one (D8)" and "seven days without a report key: the run is cancelled at $0".
+
+Status: works.
+
+### R13. My verification expired while my run was waiting in the queue. What happens?
+At expiry you get the mail "Verification of <domain> has expired"; the run stays queued. When it reaches the front the proof is checked, the run is set aside as PENDING VERIFICATION with its budget still held, and the next customer is served. You get "Verify <domain> again to start your assessment" and have seven days.
+
+Proof: `src/lib/worker-service.ts` > `startGate`; `src/lib/run-lifecycle.ts` > `parkForVerification`. Test: `tests/api/runs-gates.test.mjs` > "the ownership proof is checked again when the run starts: an expired proof parks the run and the next customer is served (D4)".
+
+Status: works.
+
+### R14. I removed the DNS record, the file or the meta tag after I queued the run. What happens?
+When the run reaches the front the portal looks the proof up again. If it is gone the run is set aside and the mail says: "Put it back and the run returns to the queue by itself within a quarter of an hour." If the lookup itself fails, the run keeps its place and is tried again about once a minute; only after half an hour of failed lookups is it set aside. For role mailbox and signed authorization proofs only status, date and the host's address count. A host that now points at a private address sets the run aside too ("Point <domain> at a public address to start your assessment"), until it points at a public address again.
+
+Proof: `src/lib/worker-service.ts` > `startGate`; `src/lib/run-lifecycle.ts` > `checkOwnershipAtStart`. Test: `tests/api/runs-ownership.test.mjs` > "the record was removed after queueing: the run is parked at claim, the next customer is served, and the run returns when the record is back".
+
+Status: works.
+
+### R15. My run says it waits for verification. What must I do, and how long do I have?
+The ownership proof was not valid when the run was about to start. Verify the domain again; the run page links to it. You have seven days from the moment the run was set aside, and the budget stays held meanwhile. After that the run is cancelled at no charge and the hold returns.
+
+Proof: `src/lib/run-lifecycle.ts` > `parkForVerification`, `cancelOverdueWaiting`. Test: `tests/api/runs-gates.test.mjs` > "a revoked proof parks the run too, and after seven days it is cancelled at $0"; `tests/api/money-settlement.test.mjs` > "a parked run that is not verified again within seven days is cancelled at $0 and its hold comes back".
+
+Status: works.
+
+### R16. I verified again. Does my waiting run go back in the queue by itself?
+Yes, at once and by itself, whichever method you use. It keeps its original queue time, so it stands in front of every run queued later. The portal shows "Your assessment of <domain> is back in the queue".
+
+Proof: `src/lib/run-lifecycle.ts` > `resumeRunsForDomain`. Test: `tests/api/verify-runs.test.mjs` > "the page says what is waiting, and the role-mailbox proof brings it back".
+
+Status: works.
+
+### R17. Can I cancel a run that is still waiting? What does it cost?
+Yes. Tick "Yes, cancel this assessment." and press "Cancel assessment". It ends at once and costs nothing: "The assessment was cancelled before it started. Nothing was charged and the hold is back on your balance." A mail "Assessment cancelled for <domain>" follows.
+
+Proof: `src/lib/run-lifecycle.ts` > `stopRun`; `src/app/(portal)/assessments/actions.ts` > `cancelAssessmentAction`. Test: `tests/e2e/runs-customer.spec.mjs` > "a customer cancels a run that waits: one tick, one click, nothing charged (D17)"; `tests/api/money-settlement.test.mjs` > "a customer who cancels pays nothing while the run waits, and for the work done once it runs".
+
+Status: works.
+
+### R18. Can I cancel a run that is already running? What do I pay?
+Yes. The page states the price first: "The work done so far is charged ($10.00 at this moment) and the rest of the hold is released." After "Stop assessment" the run stays RUNNING until the scanner confirms at its next check-in; if it stays silent the portal ends the run itself after ten minutes. It ends as CANCELLED without a report, and you pay for the work reported up to the stop.
+
+Proof: `src/lib/run-lifecycle.ts` > `stopRun`, `finalizeStop`. Test: `tests/api/runs-stop.test.mjs` > "a customer stops a run that is being worked on: the worker gets a stop order and the work done is charged (D17, D18)".
+
+Status: works.
+
+### R19. I cancelled while the scanner had silently died. What do I pay?
+By reading the code: the cost that scanner had reported before it fell silent. Without the cancel the run would have been restarted and that interrupted attempt would have been free. So the same failure has two outcomes, depending on whether the customer pressed cancel.
+
+Proof: `src/lib/run-lifecycle.ts` > `finalizeStop`. Test: `tests/api/runs-stop.test.mjs` > "a stop for a run whose worker is gone ends it at once and never restarts it" (no cost had been reported in that test).
+
+Status: partly. The charge is not waived when a stop is carried out because the scanner is gone.
+
+### R20. Staff stopped my run. What do I see, what do I pay, and can it start again?
+A stop by the abuse desk shows "This run is being stopped" on the page and "Your assessment of <domain> is stopped for a review" in the portal; the reason and the staff name are not shown. It ends as CANCELLED: at once if it was waiting, otherwise within about ten minutes. You pay for the work done up to the stop unless staff waived the charge; a waiting run costs nothing. A stopped run never starts again. A plain cancel by staff looks and costs like your own cancel.
+
+Proof: `src/lib/run-lifecycle.ts` > `killRuns`, `finalizeStop`. Test: `tests/api/runs-stop.test.mjs` > "the kill switch for one run: no report is accepted, the run ends cancelled, and a waived charge is $0 (D9, D18)"; `tests/api/money-settlement.test.mjs` > "a stop by staff with the charge waived costs nothing, also when the worker reports a finished run".
+
+Status: works.
+
+### R21. My run is paused for a review. What does that mean, and can I cancel it meanwhile?
+No scanner gets the run until staff decide: "This run is paused for a review by our abuse desk. It keeps its hold and is not charged while it waits." A run that was already working is told to stop and goes back to the queue; that attempt costs nothing, and meanwhile the page says "This run is being paused for a review" and "It goes back to the queue as soon as the worker confirms". A release returns it to its old place; a rejection cancels it at no charge. Once it waits in the queue you can cancel it yourself at no cost. A hold has no time limit.
+
+Proof: `src/lib/run-lifecycle.ts` > `placeHold`, `resolveHold`; `src/app/(portal)/assessments/[id]/page.tsx` > `stopSentence`. Test: `tests/api/runs-stop.test.mjs` > "a hold keeps a run out of a worker's hands until staff decide: release puts it back, reject cancels it at $0 (D19)" and "a run that is paused for a review can still be cancelled by its customer, at no cost (R21)".
+
+Status: partly. While a working run is being paused, for up to ten minutes, the page offers no way to cancel it, and a hold has no time limit.
+
+### R22. The scanner crashed or lost its connection in the middle of my run. What happens?
+A scanner that shows no sign of life for ten minutes loses the run. The run returns to the queue at its original place, the interrupted attempt is not charged, and the next attempt starts from the beginning. You get a portal notification only: "Your assessment of <domain> is being restarted". After three attempts the run ends as FAILED at no charge, with a mail.
+
+Proof: `src/lib/run-lifecycle.ts` > `recoverExpiredLeases`, `requeueRun`. Test: `tests/api/runs-recovery.test.mjs` > "a run that keeps losing its worker is tried three times, then it fails at no charge and stops blocking the queue" and "a worker dies in the middle of a run: another worker takes it over, the first one is locked out, and the customer pays once".
+
+Status: works.
+
+### R23. The scanner died after it uploaded the report but before it reported that it was done. What happens?
+The run shows REPORTING until ten minutes pass without a sign of life. Then it returns to the queue: the uploaded report is withdrawn (codes, record and file deleted, with the audit row `report.withdraw`) and never delivered, that attempt is not charged, and the next attempt writes its own report.
+
+Proof: `src/lib/run-lifecycle.ts` > `requeueRun`, `withdrawReport`; `src/lib/report-bundle.ts` > `withdrawReportForRun`. Test: `tests/api/runs-recovery.test.mjs` > "a worker dies after the upload: the half-finished report is dropped and the next attempt delivers its own"; `tests/api/runs-reports.test.mjs` > "a run that is interrupted after the upload goes back to the queue without its report, and the removal is on record".
+
+Status: works.
+
+### R24. My run was restarted. Do I get a new "started" message?
+No. "Your assessment started" is sent for the first start only, also after a release from a review. An interruption brings the portal notice "Your assessment of <domain> is being restarted". The pages promise nothing more: a run that waits again reads "Waiting for a worker. The run was interrupted and starts again from the beginning when it is its turn.", and the release notice says only that the run "starts when it is its turn".
+
+Proof: `src/lib/worker-service.ts` > `claimNextRun`; `src/app/(portal)/assessments/[id]/page.tsx` > `statusSentence`. Test: `tests/api/runs-recovery.test.mjs` > "a worker dies in the middle of a run: another worker takes it over, the first one is locked out, and the customer pays once"; `tests/api/runs-pages.test.mjs` > "the run page has one true sentence for every state of a run, and offers only what is possible in it".
+
+Status: works.
+
+### R25. My website went down during the run, or the scanner could not reach it. How can the run end?
+FAILED (no report) and INCONCLUSIVE (no usable result) cost nothing; an inconclusive run is announced as "Assessment inconclusive for <domain>", with the advice to wait until the site is reachable again. PARTIAL means the run ended early with a sealed report on what was tested; the work done is charged and no clean-result credit applies. The scanner decides which of these it reports; the portal does not test whether your site is reachable.
+
+Proof: `src/lib/worker-service.ts` > `completeRun`; `src/lib/run-lifecycle.ts` > `announceFinish`. Test: `tests/api/runs-lifecycle.test.mjs` > "INCONCLUSIVE costs nothing and is told as what it is, PARTIAL with a sealed report is metered".
+
+Status: partly. The scanner program still runs a stand-in scan and never reports INCONCLUSIVE, so the outcome of a real outage is undefined.
+
+### R26. Can a scanner finish a run as complete without uploading a report?
+No. The portal refuses it ("Upload the sealed report before completing a run as COMPLETE or PARTIAL."). The run stays as it was and nothing is charged.
+
+Proof: `src/lib/worker-service.ts` > `completeRun`. Test: `tests/api/runs-lifecycle.test.mjs` > "a $200 Pentest run: queued, claimed, two briefings at 33% and 66%, sealed, charged for what it used".
+
+Status: works.
+
+### R27. The run finished. How many messages do I get when the report is ready?
+One notification and one mail, both titled "Sealed report ready for <domain>"; the mail carries the 48-hour code and the link. A clean result adds one notification and one mail about the credit. Only when the code could not be issued does the portal show "Run finished for <domain>" instead.
+
+Proof: `src/lib/worker-service.ts` > `completeRun`; `src/lib/report-bundle.ts` > `issueDeliveryCode`. Test: `tests/api/runs-money.test.mjs` > "the moment the report is ready, the customer gets exactly one mail and one notice: the delivery mail with the code".
+
+Status: works.
+
+### R28. The run ended failed, inconclusive or cancelled after the scanner had already uploaded a report. Can the customer open that report?
+No. A report is released only for a run that ended COMPLETE or PARTIAL. Whatever the scanner uploaded before another ending (failed, inconclusive, cancelled, or stopped by staff with or without a charge) is withdrawn at once: the delivery codes, the record and the file are deleted and the audit row `report.withdraw` is written. The customer's message about the ending adds that the uploaded report was removed and cannot be opened, the "Final report" card says "No report", and a new code, the unlock and a staff reissue are all refused. The runs job removes any leftover the same way.
+
+Proof: `src/lib/run-lifecycle.ts` > `finishRun`, `withdrawLeftoverReports`; `src/lib/report-bundle.ts` > `runHasReport`, `withdrawReportForRun`, `unlockDelivery`, `finalReportState`. Test: `tests/api/runs-reports.test.mjs` > "a report that was uploaded before the run failed or ended inconclusive is gone: no card, no code, no file" and "staff stop a run with the charge waived after the upload: the customer pays nothing and no report can be had, not with a borrowed form either".
+
+Status: works.
+
+### R29. The scanner reports another source address than the one assigned to the run. What happens?
+The run ends at once as FAILED, the scanner is told to stop all traffic, nothing is charged, and staff get a record of both addresses. The customer receives "Assessment failed for <domain>" with "A safety check on our side stopped it."
+
+Proof: `src/lib/worker-service.ts` > `heartbeatRun`. Test: `tests/api/runs-worker-api.test.mjs` > "a worker without a usable source address is given no run: no address, an address outside every pool, a quarantined address or pool (D8)".
+
+Status: partly. The check uses the address the scanner states about itself, and only when it states one (see S36).
+
+### R30. A scanner keeps calling for a run that was stopped or paused in the meantime. What does it get back?
+While the order is pending, a check-in is accepted and carries the order with its kind and deadline; the scanner gets no more time on the run. A progress report still counts for the cost, but no briefing is published. An upload is refused after an abuse stop or a pause ("This run was stopped. Do not upload a report for it."). Completing ends the run as the order says: cancelled, back in the queue (pause, no progress) or failed (time limit). Afterwards every call for that run is refused.
+
+Proof: `src/lib/worker-service.ts` > `heartbeatRun`, `uploadReportBundle`, `completeRun`. Test: `tests/api/runs-stop.test.mjs` > "the kill switch for one run: no report is accepted, the run ends cancelled, and a waived charge is $0 (D9, D18)".
+
+Status: works.
+
+### R31. My firewall blocks unknown scanners. Which addresses do I allowlist?
+The public abuse page lists them under "Our scanner addresses". The new assessment form says "Our scans originate from <range>" under "1. Target", the run page names the run's own range and address under "Where the scan comes from", and the "Your assessment started" mail repeats it. While no range is in service the customer reads "The address range our scans come from is published on the abuse page before the first production assessment starts. Until then there is nothing to allowlist."
+
+Proof: `src/app/(portal)/assessments/allowlist-note.tsx` > `AllowlistNote`; `src/app/abuse/page.tsx` > `publishedRanges`. Test: `tests/api/runs-pages.test.mjs` > "the customer is told which range to allowlist, and a documentation range is never shown as ours".
+
+Status: works. No range is provisioned yet, so today the pages show the "nothing to allowlist" text.
+
+## 5. Reports and keys
+
+### K1. What is the report passphrase, when do I set it, and what are the rules?
+A phrase you choose on the Report key page. It locks the key that opens your final reports and never leaves your browser. It must exist before a run can be queued. Rules: at least 12 characters, typed twice, not repetitive, no keyboard or counting sequence, no common word with numbers. The browser makes an RSA-OAEP key pair of 3072 bits and locks the private half with the passphrase.
+
+Proof: `src/app/delivery/_lib/report-crypto.ts` > `passphraseStrength`, `createReportKeyMaterial`. Test: `tests/unit/sealed-crypto.test.mjs` > "a new report key is RSA-OAEP 3072 with 600,000 PBKDF2 rounds, and the passphrase is not in it".
+
+Status: works.
+
+### K2. How can I check that I still know my passphrase?
+On the Report key page, use "Check your passphrase or a recovery kit". It answers "Correct. This passphrase opens key rk_..." or "That is not the passphrase for key rk_...". Nothing is sent to us and no code is used.
+
+Proof: `src/components/portal/report-key-setup.tsx` > `PassphraseCheck`. Test: `tests/e2e/sealed-delivery.spec.mjs` > "the passphrase check and the kit check run in the browser and tell the truth".
+
+Status: works.
+
+### K3. I lost my passphrase. What about my older reports, and can I receive new ones?
+There is no reset: we never receive the passphrase. Reports sealed to that key stay closed for good; only a new run brings that content back. For future reports, replace the key on the Report key page (K4). First try "Check your passphrase or a recovery kit" there: it costs nothing.
+
+Proof: `src/components/portal/report-key-setup.tsx` > `ReplaceKey`; `src/lib/report-bundle.ts` > `saveReportKey`. Test: `tests/api/sealed-key.test.mjs` > "replacing the key retires the old one, and each report opens with the passphrase of its own key".
+
+Status: works.
+
+### K4. Can I change my passphrase or replace my report key?
+The passphrase of an existing key cannot be changed. You can replace the key: Report key page, "Lost the passphrase? Replace the report key". You need to be signed in, a new passphrase typed twice, and a tick at "I understand that reports sealed to the current key cannot be opened with the new passphrase." The old passphrase is not asked. A notice and a mail "Your report key was replaced" follow.
+
+Proof: `src/lib/report-bundle.ts` > `saveReportKey`; `src/app/api/report-key/route.ts` > `POST`. Test: `tests/api/sealed-key.test.mjs` > "a second key is refused unless the customer asks to replace the first".
+
+Status: partly. There is no passphrase change that keeps the same key.
+
+### K5. I replaced my key. Can I still open older reports, and which key do new runs use?
+Yes. Older reports stay sealed to the old key and open only with the old passphrase. The old key stays in the account under "Earlier keys", and the delivery page says "(rk_..., an earlier key: use the passphrase you had for it)". New runs are sealed to the new key.
+
+Proof: `src/lib/report-bundle.ts` > `saveReportKey`, `unlockDelivery`. Test: `tests/api/sealed-key.test.mjs` > "replacing the key retires the old one, and each report opens with the passphrase of its own key".
+
+Status: works.
+
+### K6. I replaced my key while a run was in progress. Which key is that report sealed to?
+The key that is current when the scanner uploads the report, so normally the new one. A scanner that sealed to the old key is refused, receives the new key and seals again. A report uploaded before the replacement stays on the old key. The run page shows the key under "Sealed to key".
+
+Proof: `src/lib/worker-service.ts` > `uploadReportBundle`; `../../worker/worker.mjs` (retry after a stale key answer). Test: `tests/api/runs-worker-api.test.mjs` > "upload: only a sealed bundle for the customer's active key is accepted (D21)".
+
+Status: works.
+
+### K7. What is the recovery kit, what is in it, and when do I need it?
+A file, `hackmywebsite-report-key-<key id>.json`, from "Download recovery kit" on the Report key page. It holds the key id, the public key, the locked private key and the settings to unlock it, not the passphrase. You need it to open a report in a browser where you are not signed in as the account owner. The browser reads the file; it is never uploaded.
+
+Proof: `src/app/delivery/_lib/report-crypto.ts` > `buildRecoveryKit`. Test: `tests/unit/sealed-crypto.test.mjs` > "a recovery kit holds the locked key and no passphrase, and opens a report without the server".
+
+Status: works.
+
+### K8. I lost the recovery kit. Is that a problem?
+Not while you can sign in. The account keeps the locked key, the delivery page uses it for the signed-in owner, and the kit can be downloaded again on the Report key page, also for earlier keys ("Kit for rk_..."). It only matters once you can no longer sign in.
+
+Proof: `src/components/portal/report-key-setup.tsx` > `downloadKit`. Test: `tests/e2e/sealed-delivery.spec.mjs` > "the recovery kit from the page opens a report on a device that is not signed in".
+
+Status: works.
+
+### K9. No report key existed when the run finished. What happens then?
+Normal use cannot get there. A run cannot be queued without a key, and a queued run without one is not started (R12). A key can be replaced but not removed. An upload that still finds no key is refused and nothing is stored; the scanner program then reports the run as failed, at no charge.
+
+Proof: `src/lib/worker-service.ts` > `startGate`, `uploadReportBundle`; `src/lib/report-bundle.ts` > `activeReportKey`. Test: `tests/api/runs-gates.test.mjs` > "no report key: the run cannot be queued, and a queued run waits for one (D8)".
+
+Status: works.
+
+### K10. The notification says my report is ready. How do I open it from the run page?
+"Sealed report ready for <site>" links to the run page and holds no code and no delivery link. On the run page the card "Final report" shows "Code active" and the button "Open sealed report"; then enter the code from the mail and your passphrase. Without that button, use the link in the mail or request a new code.
+
+Proof: `src/lib/report-bundle.ts` > `issueDeliveryCode`, `finalReportState`; `src/components/portal/final-report-card.tsx` > `FinalReportCard`. Test: `tests/e2e/sealed-delivery.spec.mjs` > "the final report card shows the state of the delivery code, the bundle hash and an honest reissue".
+
+Status: works.
+
+### K11. I am on a new computer or phone. What do I need to open a report?
+Signed in as the account owner: the link (from the mail, or "Open sealed report" on the run page), the 48-hour code and your passphrase. Not signed in: link, code, recovery kit file and passphrase. Without a kit you read "Load your recovery kit file first, or sign in as the account owner. Your code has not been used."
+
+Proof: `src/app/delivery/[token]/page.tsx` > `DeliveryPage`; `src/lib/report-bundle.ts` > `unlockDelivery`. Test: `tests/api/sealed-delivery.test.mjs` > "the signed-in owner of the run also gets the wrapped key".
+
+Status: works.
+
+### K12. I typed the wrong passphrase. Does that use up one of my downloads?
+No. The passphrase is tried on your key inside the browser before the code is sent. You see "Wrong passphrase. The report was not decrypted. Your code was not used." and can try again.
+
+Proof: `src/components/delivery-unlock.tsx` > `open`. Test: `tests/e2e/sealed-delivery.spec.mjs` > "passphrase typos are caught in the browser: no request, no unlock used, then one unlock for the right one".
+
+Status: works.
+
+### K13. My code is older than 48 hours. What do I see and what do I do?
+The link shows "This delivery link is not available." with "This delivery code has expired. A code is valid for 48 hours. The sealed report itself is still stored in the account. Its owner can request a new code after signing in." The signed-in owner gets the button "Request a new code", which opens the run; anybody else gets "Sign in to reissue". A page that was still open answers "This delivery code has expired". The report is untouched: open the run and press "Email me a new code".
+
+Proof: `src/app/delivery/[token]/page.tsx` > `DeliveryPage`, `problemText`. Test: `tests/e2e/sealed-delivery.spec.mjs` > "an expired link tells the owner where to get a new code"; `tests/api/sealed-pages.test.mjs` > "a delivery link that cannot be used says why, in its own words, and tells a stranger nothing more than the link already does".
+
+Status: partly. "Sign in to reissue" opens plain sign-in, so after signing in the customer lands on the dashboard, not on the run.
+
+### K14. The page says the download limit is reached. What counts as a download?
+One download is one exchange of the right code for the encrypted file; each code allows 5. The page says so: "A download is one fetch of the encrypted file with this code. Saving or printing the opened report does not count." A wrong passphrase and a wrong code do not count either; reloading the page and opening again does. At the limit an open page answers "This delivery code has reached its download limit", the link shows "This delivery code has been used 5 times, which is its limit.", and the run page shows "Code used up" and offers "Email me a new code".
+
+Proof: `src/lib/report-bundle.ts` > `unlockDelivery`; `src/app/delivery/[token]/page.tsx` > `DeliveryPage`. Test: `tests/api/sealed-delivery.test.mjs` > "a code works exactly five times"; `tests/api/sealed-pages.test.mjs` > "an open link says what a download is: one fetch of the encrypted file with the code".
+
+Status: works.
+
+### K15. I typed a wrong code several times. When is it locked, and what now?
+Each wrong code gives "That delivery code is not correct". The tenth locks the code for good; wrong tries add up over the whole 48 hours. Then you see "This delivery code is locked", and the link shows "This delivery code was locked after too many wrong codes and no longer works." One network address also gets only 8 tries per 10 minutes per link ("Too many requests. Try again shortly."). The owner gets the notice and the mail "Delivery code locked for <site>" and requests a new code on the run page; it comes with a new link.
+
+Proof: `src/lib/report-bundle.ts` > `unlockDelivery`; `src/app/api/delivery/[token]/route.ts` > `POST`. Test: `tests/api/sealed-delivery.test.mjs` > "wrong codes are counted, the tenth locks the code, and the owner is told in the portal and by mail (K19)".
+
+Status: works.
+
+### K16. I asked for a new code. Does the old one still work, and how often can I ask?
+No. The old code and its link stop working at once ("A new delivery code was created. The old code no longer works."); the old link then says "A newer code was issued for this report, so this code and its link no longer work." You can ask 6 times per hour per report; the code that came with the report does not count. After that you read "You requested 6 new codes in the last hour. The next one is possible after <time>."
+
+Proof: `src/lib/report-bundle.ts` > `issueDeliveryCode`, `reissueDeliveryForOwner`. Test: `tests/api/sealed-reissue.test.mjs` > "at most six new codes per hour: the seventh request changes nothing and sends nothing" and "a new code is mailed to the owner, the old code stops working, and nothing secret stays behind".
+
+Status: works.
+
+### K17. The mail with the code did not arrive, or I lost that mailbox. What now?
+The run page says what happened to the mail, for example "The code was mailed to m***@...", "The mail with the code has not left yet" or "came back undelivered". Request a new code there. The code always goes to the account address; nobody can send it elsewhere, and the account address cannot be changed (A16).
+
+Proof: `src/components/portal/final-report-card.tsx` > `MailLine`. Test: `tests/e2e/sealed-delivery.spec.mjs` > "the final report card shows the state of the delivery code, the bundle hash and an honest reissue" (the sent state); `tests/api/sealed-pages.test.mjs` > "the final report card: a code that is gone, a mail that came back, and a run without a report each get a true sentence" (the bounced state).
+
+Status: partly. Without the mailbox there is no code and no sign-in.
+
+### K18. I want to read the report again next week. Do I need a code every time?
+Yes. The opened report lives only in the open browser tab. Every new visit needs a working code (5 uses, 48 hours), after that "Email me a new code". To keep the report, download the HTML or ZIP; the page says that such a copy is no longer protected once it is on your device (K26), so it is yours to protect.
+
+Proof: `src/components/delivery-unlock.tsx` > `DeliveryUnlock`. Test: no test.
+
+Status: works.
+
+### K19. Somebody else has my delivery link, but not the code. What can they do?
+They see which website was tested, when the link expires and how many downloads are left. They cannot get the file. They can type wrong codes, and after 10 the code is locked, so they can lock it on purpose; the owner is then told in the portal and by mail. A new code comes with a new link, so theirs is then dead, and a dead link names no site.
+
+Proof: `src/app/delivery/[token]/page.tsx` > `DeliveryPage`; `src/lib/report-bundle.ts` > `unlockDelivery`. Test: `tests/api/sealed-delivery.test.mjs` > "wrong codes that arrive together are all counted, never pass ten, and the lock is told once (K19)".
+
+Status: partly. A working link alone shows the tested site and allows a deliberate lock.
+
+### K20. Somebody else has the link and the code. What do they get, and what are they still missing?
+The encrypted file, and nothing that opens it. Each fetch uses one of the 5 downloads, visible on the run page ("4 of 5 downloads left"). They still miss your report key (given only to the signed-in owner, or read from your kit) and your passphrase. Request a new code and the leaked pair stops working.
+
+Proof: `src/lib/report-bundle.ts` > `unlockDelivery`. Test: `tests/api/sealed-delivery.test.mjs` > "link plus code returns ciphertext and envelope, and nothing that can open them".
+
+Status: works.
+
+### K21. Can I open the report under a different email address, or without signing in? Can a colleague open it?
+Signed in to another account you are treated as a visitor ("You are signed in to an account that does not own this report."): you need the kit and the passphrase, as when not signed in. The code always goes to the address of the account that owns the run; neither the customer nor staff can send it elsewhere. A colleague needs all four: link, code, kit and passphrase.
+
+Proof: `src/lib/report-bundle.ts` > `issueDeliveryCode`, `unlockDelivery`. Test: `tests/e2e/sealed-delivery.spec.mjs` > "a signed-in customer who does not own the report is treated like any visitor"; `tests/api/sealed-delivery.test.mjs` > "another signed-in account gets the ciphertext but not the key".
+
+Status: works.
+
+### K22. I forwarded the delivery mail to a colleague. What can they do with it?
+Fetch the encrypted file, which uses up your downloads. They cannot read it without your recovery kit and your passphrase. There is no function to share one report with a second person; kit plus passphrase is the key to every report sealed to it, so think before handing those over.
+
+Proof: `src/lib/report-bundle.ts` > `unlockDelivery`. Test: `tests/api/sealed-delivery.test.mjs` > "another signed-in account gets the ciphertext but not the key".
+
+Status: works.
+
+### K23. Somebody got into my mailbox or my account. Can they read my reports?
+They can sign in, request new codes and download the locked key, so only your passphrase still protects the reports. They can also replace the key, so later reports would be sealed to a key they hold; you get the notice and mail "Your report key was replaced". Sign out everywhere (A12) and secure the mailbox first.
+
+Proof: `src/lib/report-bundle.ts` > `saveReportKey`; `src/app/(portal)/report-key/page.tsx` > `ReportKeyPage`. Test: no test.
+
+Status: partly. No fresh sign-in is asked before a key replacement or a kit download.
+
+### K24. Could somebody guess a delivery link or a code?
+Not realistically. The link carries a 256-bit value and the code has 12 random characters from 32 symbols (60 bits). We store only hashes. A code dies after 10 wrong tries, 5 downloads or 48 hours, and one network address gets 8 tries per 10 minutes per link. Requests that arrive together cannot slip past the counters.
+
+Proof: `src/lib/report-delivery.ts` > `createDeliveryCode`, `deriveDeliveryToken`; `src/lib/report-bundle.ts` > `unlockDelivery`. Test: `tests/api/sealed-delivery.test.mjs` > "twelve requests at the same moment still give exactly five unlocks".
+
+Status: works.
+
+### K25. In which formats can I download the report, and is there a size limit?
+HTML (the report exactly as sealed), ZIP (that HTML plus a manifest with the hashes) and Print / PDF through the browser's print dialog. We do not make a separate PDF or data file. A sealed report is one HTML document of at most 25 MB.
+
+Proof: `src/components/delivery-unlock.tsx` > `download`, `downloadZip`, `printPdf`; `src/lib/report-delivery.ts` > `validateBundleUpload`. Test: `tests/unit/sealed-delivery.test.mjs` > "a bundle above the size limit is refused before it is decoded".
+
+Status: works.
+
+### K26. The report contains content taken from the tested website. Is it safe to preview, print and download?
+Preview: yes, it sits in a locked frame that cannot run scripts, send forms or load anything from outside. Print / PDF: yes, from a second locked frame with the same rules; if the browser refuses you read "This browser blocked printing from the page. Download the HTML and print that file." Download (HTML or ZIP): you get the report exactly as it was sealed, without these protections, and the page says so next to the buttons: "A downloaded HTML or ZIP file is no longer protected once it is on your device: it is not encrypted, and the safeguards of this preview do not apply to it."
+
+Proof: `src/app/delivery/_lib/report-crypto.ts` > `hardenReportHtml`; `src/components/delivery-unlock.tsx` > `printPdf`, `download`. Test: `tests/e2e/sealed-delivery.spec.mjs` > "nothing in it runs, loads or submits: not in the preview and not when printing" and "the signed-in owner opens the report with code and passphrase, and sees the hash of the sealed bundle" (the sentence next to the download buttons).
+
+Status: works.
+
+### K27. Can your staff read my report?
+Staff cannot open the final report: we store it as an encrypted file, and the key that opens it is locked with a passphrase we never receive. Staff can see what the portal stores in readable form: finding titles with severity, status and the affected address, briefing summaries, the agents' live notes and the progress of the run. The staff console shows only counts of these, but they sit unencrypted in our database. Our scanner also handles the readable report while writing it, before sealing.
+
+Proof: `prisma/schema.prisma` > `Run.findings`, `RunBriefing`, `RunEvent`; `src/app/admin/runs/dossier.ts` > `loadRunDossier`; `../../docs/REPORT-DELIVERY.md` section 1. Test: `tests/api/admin-console.test.mjs` > "no admin page shows a delivery code, a token, a hash, key material, a mail body or a finding".
+
+Status: works.
+
+### K28. Does a raw code or link stay stored anywhere after it was sent?
+No. The database keeps a keyed hash of the code and a hash of the link. Notices point to the run page. The stored copy of the mail is replaced by "[removed after sending]" as soon as it has left. A mail that has not left yet keeps code and link until it is sent, replaced by a newer one, or the code expires, 48 hours at most.
+
+Proof: `src/lib/report-bundle.ts` > `issueDeliveryCode`; `src/lib/email-sender.ts` > `attemptRow`, `runEmailJobs`. Test: `tests/api/sealed-reissue.test.mjs` > "a new code is mailed to the owner, the old code stops working, and nothing secret stays behind".
+
+Status: works.
+
+### K29. How long do you keep my sealed report, the codes and the access log?
+The sealed report is kept without an end date; nothing deletes a delivered report except a withdrawal from an abuse ticket (S26). Codes and their access log (time, address and browser per attempt) are removed 90 days after the code expired or was locked. The job is called `retention` and runs every six hours. Files without a record, and records without a file, are reported to staff, never deleted.
+
+Proof: `src/lib/report-bundle.ts` > `runRetention`; `src/lib/scheduler.ts` > `JOBS`. Test: `tests/api/sealed-retention.test.mjs` > "codes that expired or were locked more than 90 days ago are purged with their events, nothing newer is".
+
+Status: partly. There is no retention period and no deletion path for the sealed report itself.
+
+### K30. Can you delete my sealed report?
+Not on request. There is no button for the customer and no deletion function for staff; it would be manual work on the record and on the stored file. The only function that deletes a sealed report is the withdrawal from an abuse ticket, meant for a run whose authorization proves invalid (S26), not for a deletion request.
+
+Proof: `src/lib/report-bundle.ts` > `runRetention` (never deletes a report), `withdrawReportForRun`. Test: no test.
+
+Status: open.
+
+### K31. My account was deleted, or the stored file is missing. What does the link show?
+With a missing or damaged file the page opens normally. After the right code you see "The encrypted bundle is not available." or "The stored bundle failed its integrity check and was not sent.", then "Nothing was used up. Contact support and name the tested site, <site>." No download is counted, and staff get an audit entry and a line in the report's access log (K32). Such a report cannot be rebuilt: a new run is needed. The portal has no account deletion (A20); when the delivery record is gone the link shows "This delivery link is not available." with "This link does not lead to a report."
+
+Proof: `src/lib/report-bundle.ts` > `readBundleCiphertext`, `unlockDelivery`. Test: `tests/api/sealed-delivery.test.mjs` > "a bundle whose file is gone is reported, not counted".
+
+Status: works.
+
+### K32. Staff: can I send a customer a new code, and can I see whether a report was opened?
+Yes. Admin, Customers, the customer, table Runs, column "Sealed report": "Send a new code", tick the box, "Send". The code goes to the account address only, you never see the code or the link, and the current code stops working. It is recorded as `delivery.reissue.staff` under your name. The same cell shows the latest code, for example "valid until ..., 2 of 5 unlocks used", and an "Access log": every code issued, every opening, wrong codes, locks and replacements, with time and network address, for the codes that are still stored (the retention job removes old codes with their lines, K29). For a run that did not end with a report no code can be sent.
+
+Proof: `src/app/admin/customers/actions.ts` > `reissueDeliveryAction`; `src/lib/report-bundle.ts` > `reissueDeliveryAsStaff`; `src/components/admin/delivery-log.ts` > `deliveryLog`. Test: `tests/api/sealed-reissue.test.mjs` > "staff can send the owner a new code: past the customer's limit, to the owner only, without seeing code or link"; `tests/api/admin-console.test.mjs` > "per report, the customer page lists when codes were issued, opened and replaced, and never a code or a link".
+
+Status: works.
+
+## 6. Mail
+
+### L1. Which emails do you send me, and which of them also show up inside the portal?
+Everything on the list below is sent as a mail and as a portal notification, except where the table says otherwise. Sign-in links and domain check codes are mail only. For the report, the mail carries the code and the notification does not. "Your assessment started" is sent for the first start only.
+
+| Kind | Subject | Mail | In the portal |
+|---|---|---|---|
+| Queued | Assessment queued | yes | yes |
+| Started | Your assessment started | yes | yes |
+| Briefing | Briefing N ready for <domain> | yes | yes |
+| Report ready | Sealed report ready for <domain>; New delivery code for <domain> | yes, with the code | yes, without the code |
+| Report problems | Delivery code locked for <domain>; Report withdrawn for <domain> | yes | yes |
+| Failed, cancelled | Assessment failed for <domain>; Assessment inconclusive for <domain>; Assessment cancelled for <domain> | yes | yes |
+| Verification needed | Verify <domain> again to start your assessment; Point <domain> at a public address to start your assessment | yes | yes |
+| Passphrase missing | Set a report passphrase to start your assessment of <domain> | yes | yes |
+| Credit | Credit expires in N days; Credit expired; Released credit stays valid until <date> | yes | yes |
+| Payments | Balance added; Refund sent; Payment refunded; Refund could not be sent; Card dispute opened; Card dispute closed | yes | yes |
+| Adjustments | Support added $X to your balance; Support removed $X from your balance | yes | yes |
+| Clean result | Clean result: $X credited back; Clean result credit is being checked; Clean result credit added; Clean result credit not applied | yes | yes |
+| Report key | Your report key was replaced | yes | yes |
+| Verification | Verification of <domain> expires in N days; has expired; was withdrawn; Signed authorization for <domain> approved; was not accepted | yes | yes |
+| Sign-in | Your sign-in link for hackmywebsite.ai | yes | no |
+| Domain check code | Verification code for <domain>, sent to the role mailbox | yes | no |
+
+In the portal only, no mail: run restarted, cancellation requested, stopped or paused for a review, back in the queue, a finished run whose code could not be issued, domain verified by the customer, signed authorization received, and the bounce and spam notices. Staff addresses get mail of their own: a signed authorization that waits for review, and for the abuse desk a new ticket and a reminder before an unacknowledged deadline (S32).
+
+Proof: `src/lib/notifications.ts` > `notify`; `src/lib/email-sender.ts` > `queueEmail`; the senders are `createAssessmentAction`, `claimNextRun`, `reportProgress`, `issueDeliveryCode`, `unlockDelivery`, `withdrawReportAction`, `announceFinish`, `parkForVerification`, `startGate`, `settleRun`, `adjustWallet`, `saveReportKey`, `runVerificationJobs`, `revokeDomain`, `approveManualRequest`, `rejectManualRequest`, `sendSignInEmail` and `sendEmailCode`. Test: `tests/api/runs-lifecycle.test.mjs` > "a $200 Pentest run: queued, claimed, two briefings at 33% and 66%, sealed, charged for what it used".
+
+Status: works.
+
+### L2. Do your emails contain findings, report content or details about my site?
+No finding titles, no evidence and no report content. Mails do name the site, and two kinds say something about the result: the briefing mail gives the number of findings so far, and the clean-result mail says nothing of medium severity or higher was confirmed. The start mail can name the address range the scans come from. Every mail ends with "Evidence and report content are never sent by mail."
+
+Proof: `src/lib/worker-service.ts` > `reportProgress`; `src/lib/wallet.ts` > `settleRun`; `src/lib/email-core.ts` > `ABOUT` (footer). Test: `tests/unit/mail-core.test.mjs` > "the template escapes every value and puts the code first in the text part" (the footer); `tests/e2e/customer-journey.spec.mjs` > "7. worker claims: started mail, live notes, spend and findings, and a briefing at half the budget, all without a reload" (the briefing mail); `tests/api/sealed-reissue.test.mjs` > "a new code is mailed to the owner, the old code stops working, and nothing secret stays behind".
+
+Status: works.
+
+### L3. Which sender address do the mails use, and is there a reply address?
+Unless the server settings say otherwise: sender "hackmywebsite.ai <no-reply@hackmywebsite.ai>", replies go to the support address hello@hackmywebsite.ai. The footer reads "Questions: <support>. Did not expect this mail, or seeing traffic you did not ask for? <abuse contact>". There is no unsubscribe line.
+
+Proof: `src/lib/email-sender.ts` > `mailFrom`, `mailReplyTo`; `src/lib/email-core.ts` > `contactLine`. Test: `tests/api/mail-queue.test.mjs` > "queueEmail sends a house-style mail at once and removes the body afterwards".
+
+Status: works.
+
+### L4. Can I switch notifications or mails off?
+No. There is no setting and no unsubscribe link; "Mark all read" is the only control. Reporting our mail as spam stops everything, sign-in links and codes included (L11), so do not advise that.
+
+Proof: `src/lib/notifications.ts` > `notify` (reads no preference); `prisma/schema.prisma` has no preference field. Test: no test.
+
+Status: open.
+
+### L5. A mail came late or not at all, for example the report-ready mail. How often do you retry?
+A mail is tried at once, then after 1, 5, 15 and 60 minutes: five tries, the last about 81 minutes after the first, never after its code has expired. The notification is in the portal from the start. For a report the run page says "The mail with the code has not left yet. We keep trying to deliver it to <address>." and after giving up "The mail with the code could not be sent to <address>. Request a new code." The customer can always press "Email me a new code". Once the provider has accepted a mail, the portal cannot see whether it reached the inbox.
+
+Proof: `src/lib/email-sender.ts` > `attemptRow`; `src/components/portal/final-report-card.tsx` > `MailLine`. Test: `tests/api/mail-queue.test.mjs` > "a mail the provider refuses outright fails at once, a lasting outage fails after five attempts". The two lines on the run page: no test.
+
+Status: partly. Only the report mail shows its state to the customer.
+
+### L6. The mail provider is down for an hour. What happens to waiting mail, and to codes that expire meanwhile?
+Mail stays queued and is retried after 1, 5, 15 and 60 minutes, so a mail created when the outage began leaves about 81 minutes later; after a fifth failure staff can retry it. A domain check code (15 minutes) runs out first: its mail is dropped and the customer asks for a new one. A delivery code keeps its 48 hours. Sign-in is not queued: "We could not send the sign-in mail just now. Try again in a minute."
+
+Proof: `src/lib/email-sender.ts` > `attemptRow`, `sendSignInEmail`. Test: `tests/api/mail-queue.test.mjs` > "a provider outage leaves the mail pending with backoff, and a later run delivers it once".
+
+Status: works.
+
+### L7. Can a mail with a code still go out after the code has expired?
+No. A code mail carries the end time of its code (15 minutes for a domain check code, 48 hours for a delivery code), and that is checked right before every try. An expired mail is closed and staff cannot retry it: "That mail cannot be retried: what it carried has expired."
+
+Proof: `src/lib/email-sender.ts` > `attemptRow`, `retryOutboxRow`. Test: `tests/api/mail-queue.test.mjs` > "a mail is never sent after expiresAt".
+
+Status: works.
+
+### L8. I asked for a new code twice in a row. Do I get two mails, and which code works?
+Only the newest code works. Each "Email me a new code" locks all earlier delivery codes. If the first mail had already left you get two mails; if it was still waiting it is dropped. After six in an hour: "You requested 6 new codes in the last hour." A domain check code asked again for the same mailbox within 20 seconds counts as a double click: one mail, and the code stays valid. Later requests replace it, five per hour.
+
+Proof: `src/lib/report-bundle.ts` > `issueDeliveryCode`; `src/lib/verification.ts` > `sendEmailCode`. Test: `tests/api/sealed-reissue.test.mjs` > "a new code is mailed to the owner, the old code stops working, and nothing secret stays behind".
+
+Status: works.
+
+### L9. Two web processes or two job runs send at the same moment. Can I get the same mail twice?
+No. A mail is claimed by exactly one sender before it goes out; the others skip it. A send that was cut off by a crash is picked up after two minutes with the same reference, so the provider can recognise a repeat.
+
+Proof: `src/lib/email-sender.ts` > `attemptRow`. Test: `tests/api/mail-outbox.test.mjs` > "two job runs at the same moment do not send a mail twice".
+
+Status: works.
+
+### L10. My mail bounced (mailbox full or address gone). What do you do with my address?
+Address gone: the address goes on the do-not-mail list, waiting mail for it is dropped, and the portal shows "Mail to your address bounced" with "Sign-in links and codes cannot reach you there. Write to <support> from a working address." Mailbox full, when the provider calls it temporary: the address stays usable, the notice says "Mail to <address> was not delivered", and the lost mail is not sent again by itself. Only staff can lift a block: admin Email page, Suppression list, Remove. Until then the customer gets no sign-in link.
+
+Proof: `src/lib/email-sender.ts` > `recordDeliveryEvent`; `src/app/api/webhooks/resend/route.ts` > `tellCustomer`. Test: `tests/api/mail-webhook.test.mjs` > "a hard bounce suppresses the mailbox, tells the customer and leaves an audit row".
+
+Status: works.
+
+### L11. I marked one of your mails as spam. What happens next?
+We stop mailing that address completely, sign-in links and codes included. The portal shows "Our mail to your address was reported as unwanted" and "If that was a mistake, write to <support>." Staff see it on the abuse desk under "Mail reported as spam" as a signal only: nothing is held or stopped. Staff lift it the same way as a bounce.
+
+Proof: `src/lib/email-sender.ts` > `recordDeliveryEvent`; `src/app/admin/abuse/page.tsx` > `AbuseDeskPage`. Test: `tests/api/mail-webhook.test.mjs` > "a spam complaint suppresses the address, and outranks an earlier bounce".
+
+Status: works.
+
+### L12. My address is blocked. Do I still get sign-in links and delivery codes, and how is the block lifted?
+No. The sign-in page says "We do not send mail to this address: earlier mail to it bounced or was reported as unwanted, so no link was sent." and that signing in with another address opens a separate, empty account. A requested delivery code is created and the previous one stops working, but no mail goes out; the run page says "We do not send mail to <address>: earlier mail to this address bounced or was refused. Contact support." Staff find the address with the search on the admin Email page (the list shows the 100 newest, the search finds any) and press Remove under "Suppression list" once the owner confirms the mailbox works; that is recorded as `email.suppression.remove`. Nothing is sent again by itself afterwards, so the customer asks for a new link or code.
+
+Proof: `src/lib/email-sender.ts` > `sendSignInEmail`, `queueEmail`; `src/app/admin/email/actions.ts` > `removeSuppressionAction`; `src/app/admin/email/page.tsx` > `AdminEmailPage`. Test: `tests/api/mail-signin.test.mjs` > "an address that bounced before gets no link and an honest message"; `tests/api/mail-admin.test.mjs` > "an operator can take an address off the suppression list" and "the console finds mail and suppressed addresses by recipient".
+
+Status: works.
+
+### L13. A domain check code went to a role mailbox that does not exist. Do I find out?
+First the page says "The code is on its way. It expires after 15 minutes." When the provider reports the bounce, the mail is marked bounced, the mailbox is blocked for every customer, `email.bounce` is written to the audit log, and the requester gets a portal notification "Mail to <mailbox> bounced" with "Choose another mailbox or another way to verify." No mail is sent about it. Trying that mailbox again answers "We cannot mail that mailbox: an earlier message to it bounced or was reported as unwanted."
+
+Proof: `src/lib/email-sender.ts` > `recordDeliveryEvent`; `src/app/api/webhooks/resend/route.ts` > `tellCustomer`. Test: `tests/api/mail-webhook.test.mjs` > "a hard bounce suppresses the mailbox, tells the customer and leaves an audit row".
+
+Status: works.
+
+### L14. What happens to a code inside a stored mail after it was sent? Can staff read codes on the admin mail page?
+Once a mail has left, its stored text is replaced by "[removed after sending]"; the same happens when it expires, is replaced, blocked or bounces. A sign-in link is never stored. The admin Email page shows address, subject, state and error, never the text. A failed mail keeps its text in the database, out of sight, until its code expires or 7 days pass.
+
+Proof: `src/lib/email-sender.ts` > `attemptRow`, `runEmailJobs`; `src/app/admin/email/page.tsx` > `AdminEmailPage`. Test: `tests/api/mail-admin.test.mjs` > "the console shows why a mail did not leave, never what was in it".
+
+Status: works.
+
+### L15. Can a notification inside the portal contain a secret link or a code?
+No. The report notification links to the run page and only says the code was sent by email. Old notifications that held a delivery link are pointed at the run page by the clean-up job. This rests on every sender keeping the rule, not on a filter.
+
+Proof: `src/lib/report-bundle.ts` > `issueDeliveryCode`, `runRetention`. Test: `tests/api/sealed-retention.test.mjs` > "a notification from before the change stops holding the delivery link".
+
+Status: works.
+
+### L16. Staff: where do I see whether a mail was sent, failed or blocked, and can I send it again?
+On the admin Email page: address, subject, state, "N of 5 attempts", error, next try and the provider reference, filtered by Waiting, Sent, Failed, Bounced or reported, Not sent, and searchable by recipient (the search covers the suppression list too). Retry works for a mail that has not left and still has its text; it is refused when the mail left, expired, was replaced or the address is blocked. Every Retry, also a refused one, is recorded as `email.retry`. For a report mail that already left, send a new code from the customer page (K32).
+
+Proof: `src/app/admin/email/page.tsx` > `AdminEmailPage`; `src/app/admin/email/actions.ts` > `retryEmailAction`; `src/app/admin/customers/actions.ts` > `reissueDeliveryAction`. Test: `tests/api/mail-admin.test.mjs` > "Retry is refused when sending the mail now would be wrong" and "the console finds mail and suppressed addresses by recipient".
+
+Status: works.
+
+### L17. Staff: how are the delivery reports from the mail provider checked, and what happens to a forged one?
+Each report must carry a signature made with a secret shared with the provider, over the exact message and a time at most five minutes old. Anything else is refused with "Invalid signature" and changes nothing. A report about a mail we did not send is ignored, so nobody can get a stranger blocked.
+
+Proof: `src/app/api/webhooks/resend/route.ts` > `POST`; `src/lib/email-core.ts` > `verifyWebhookSignature`. Test: `tests/api/mail-webhook.test.mjs` > "a webhook without a valid signature changes nothing".
+
+Status: works.
+
+### L18. Staff: how do I know that bounce and spam reports from the provider arrive at all?
+The Email page says it under "Bounce and complaint reports": "Configured: yes" when the signing secret is set, or "RESEND_WEBHOOK_SECRET is not set: every report of the mail provider is refused, and no address is ever blocked or flagged." with "Configured: no". It also says when the last report about one of our mails arrived and what it was (a bounce, a spam complaint or a failed delivery), or "No report has arrived yet." The secret itself is never shown.
+
+Proof: `src/app/admin/email/page.tsx` > `AdminEmailPage`; `src/app/api/webhooks/resend/route.ts` > `POST`. Test: `tests/api/mail-admin.test.mjs` > "the console says whether the provider's reports can arrive, when one last did and when the mail job last ran, never the secret".
+
+Status: works.
+
+### L19. Staff: is there a background job for mail, and what if it is switched off?
+Yes. It starts with the server and runs every 30 seconds: it picks up interrupted sends, closes expired mail, retries what is due, removes stored text and deletes log rows after 180 days. Switched off, first tries still happen, but nothing is retried or cleaned until staff press "Run the mail job now" on the admin Email page or an outside timer calls the job address. The Email page shows under "Mail job" whether the timer is on ("Timer on" or "Timer off"), the last run by the timer or an outside timer and whether it worked, and the last run from the page with its counts. Runs by a timer are recorded as the setting `job:email:lastRun`, runs from the page as the audit row `email.flush`.
+
+Proof: `src/lib/scheduler.ts` > `startScheduler`, `runJob`, `lastJobRun`; `src/instrumentation.ts` > `register`; `src/lib/email-sender.ts` > `runEmailJobs`; `src/app/admin/email/page.tsx` > `AdminEmailPage`. Test: `tests/api/mail-outbox.test.mjs` > "the mail job answers with what it did"; `tests/api/mail-admin.test.mjs` > "the console says whether the provider's reports can arrive, when one last did and when the mail job last ran, never the secret". The in-process timer itself: no test.
+
+Status: works.
+
+## 7. Abuse and staff
+
+### Access to the staff console
+
+### S1. Can a customer open an admin page, press a staff button or fetch a staff download?
+No. A signed-in customer gets the site's plain 404 page ("This page could not be found.") on every console address, on every staff form posted with their own session, and on the staff downloads. A signed-out visitor is sent to the sign-in page. Every page, action and download checks the caller itself as its first step: 18 pages plus the layout, 43 actions in 9 files and 4 route handlers were read, and none lacks the check.
+
+Proof: `src/lib/authz.ts` > `requireAdmin`. Test: `tests/api/admin-access.test.mjs` > "every admin server action calls requireAdmin() as its first statement" and "an admin's form, replayed with other cookies, is refused: signed out to /login, a customer gets a 404"; `tests/e2e/admin-console.spec.mjs` > "a customer has no link to the console and gets a plain 404 for every way in".
+
+Status: works.
+
+### S2. What does a signed-out visitor get on /admin, and what does a forged request for only the page part get?
+A signed-out visitor is sent to the sign-in page and receives no console content. A forged request that asks for a page without its surrounding layout gets nothing either, signed out or as a customer, because every page checks the caller itself. The tests first prove that such a request really skips the layout for an admin, then check every console address for leaked data and headings.
+
+Proof: `src/lib/authz.ts` > `requireAdmin`; `src/app/admin/layout.tsx` > `AdminLayout`. Test: `tests/api/admin-access.test.mjs` > "control: a forged partial-render request really renders a page without the admin layout" and, per route, "... gives nothing to a signed-out visitor, a customer or a forged request".
+
+Status: works.
+
+### S3. Can a customer see another customer's run, report, wallet, notifications or domain by changing an id in the address?
+No. Every portal page, action and route looks a record up by its id together with the signed-in account. A foreign run id gives the 404 page, the live feed answers 404 "Not found", a cancel form with a foreign run id changes nothing, and "Email me a new code" issues nothing. A foreign payment id in the wallet address shows no banner. A domain action with a foreign id answers "That domain is not in your account." Wallet and notifications carry no id in the address. A report link and code used from another account return the sealed file without the key.
+
+Proof: `src/app/(portal)/assessments/[id]/page.tsx` > `AssessmentDetailPage`; `src/app/api/assessments/[id]/events/route.ts` > `GET`; `src/app/(portal)/domains/actions.ts` > `ownDomain`; `src/app/(portal)/wallet/page.tsx` > `returnBanner`; `src/lib/report-bundle.ts` > `unlockDelivery`. Test: `tests/api/sealed-reissue.test.mjs` > "a run that is not yours cannot be given a new code"; `tests/api/money-wallet-page.test.mjs` > "a customer only ever sees their own money"; `tests/api/verify-email.test.mjs` > "another account's domain id is useless in a forged request"; `tests/api/sealed-delivery.test.mjs` > "another signed-in account gets the ciphertext but not the key". Notifications: no test.
+
+Status: works.
+
+### S4. I added my address to ADMIN_EMAILS. From which moment am I staff?
+From your first request once the app runs with the new list. With an account and an open session, the console opens on your next page load: no need to sign out and in. Without an account, you are staff from your first sign-in. The list is checked on every request and the stored role is corrected to match. A change to the list most likely needs a restart of the web service, because it receives its settings when it starts (not tried).
+
+Proof: `src/lib/authz.ts` > `loadSessionUser`, `currentAdmin`; `src/auth.ts` > `bootstrapAccount`. Test: `tests/api/admin-access.test.mjs` > "an address on ADMIN_EMAILS is an admin from its first sign-in, even when the stored role says USER"; `tests/api/mail-signin.test.mjs` > "an address in ADMIN_EMAILS is an admin from its very first sign-in".
+
+Status: works.
+
+### S5. An admin was removed from ADMIN_EMAILS. When does the access end?
+On their next request once the app runs with the new list. The open session is not ended: they stay signed in as an ordinary customer, the console answers with the 404 page, and the Admin link disappears from their portal. What they did as staff stays in the audit log under their address.
+
+Proof: `src/lib/authz.ts` > `requireAdmin`, `loadSessionUser`. Test: `tests/api/admin-access.test.mjs` > "an address that is not on ADMIN_EMAILS has no access, even when the stored role says ADMIN".
+
+Status: works.
+
+### S6. How do staff sign in, and how long does a staff session last?
+The same way as customers, with a mailed link that works once. There is no separate staff sign-in and no second step. A session ends 14 days after sign-in at the latest, and "Sign out" ends every session of that account on every device.
+
+Proof: `src/auth.ts` > `checkSession`, `SESSION_MAX_AGE_SECONDS`. Test: `tests/api/mail-signin.test.mjs` > "a session ends 14 days after the sign-in and never outlives its account".
+
+Status: works.
+
+### S7. Can a colleague get read-only or limited staff access?
+No. There is one staff level: every address on the list sees every page and can press every button, including refunds, credit adjustments, the kill switch and worker tokens.
+
+Proof: `src/lib/authz.ts` > `requireAdmin`; `prisma/schema.prisma` > `enum Role`. Test: no test.
+
+Status: open. Keep the staff list short until a read-only role exists.
+
+### S8. A development switch was left on in production. What stops it from working?
+Every switch is read through one check that also asks whether this is a local deployment. Local means: a build that is not a production build, or a production build whose configured site address has the host name localhost, 127.0.0.1 or ::1, or ends in .localhost or .test. An empty or unreadable address, and names such as staging.hackmywebsite.ai, are not local. On a real host the dev sign-in is not offered, a top-up without Stripe answers "Payments are not available right now. Nothing was charged.", and the console shows "Development switches are set but ignored on this host".
+
+Proof: `src/lib/dev-flags.ts` > `isLocalDeployment`, `devFlag`; `src/components/admin/shell.tsx` > `AdminShell`. Test: `tests/unit/dev-flags.test.mjs` > "every switch is ignored in production on a real host" and "a production build is local only on a loopback or reserved test host".
+
+Status: works.
+
+### S9. Do the /dev-login page and the /api/dev routes exist in production?
+The files are part of the app, but on a real host they answer 404: the page shows the not-found page, and both routes return "not found" and set no cookie. A correctly signed dev cookie opens nothing there. They work only on a local deployment with the dev admin switch on and a signing secret of 16 characters or more.
+
+Proof: `src/app/dev-login/page.tsx` > `DevLoginPage`; `src/app/api/dev/login/route.ts` > `POST`; `src/lib/dev-admin.ts` > `devAdminEnabled`. Test: `tests/api/admin-access.test.mjs` > "the dev admin does not exist when its switch is off"; `tests/unit/admin-dev-admin.test.mjs` > "the switch is ignored on a real host, whatever the environment says".
+
+Status: works.
+
+### S10. Can staff sign in as a customer or act on a customer's behalf?
+No. There is no "view as customer" anywhere; "Customer view" in the console opens the staff member's own portal. Staff act for a customer only through the console's own buttons (stop a run, mail a new code, adjust credit), logged under the staff member's address.
+
+Proof: `src/lib/authz.ts` > `currentAdmin`; `src/components/admin/shell.tsx` > `AdminShell`. Test: no test.
+
+Status: works.
+
+### Support tools
+
+### S11. What can staff see about a customer, and what can staff do to an account?
+The list shows address, name, staff or customer, "Under hold", balance, held amount, runs, domains (with how many were removed) and join date. The customer page adds the last sign-in with address and browser, how often staff opened the page, domains with proof and expiry (removed ones marked), runs with money, times, worker, source address, the state of the delivery code and its access log, payments, ledger, credit, holds, abuse tickets, notifications, whether a report key is set, recent audit rows and a link to the account's whole audit trail. Its only button is "Send a new code". Elsewhere staff can adjust credit (not on their own account), refund, reset the sign-in limit of an address, decide on verifications, stop runs, place holds and withdraw a report from an abuse ticket. Staff cannot change an email address, delete an account, replace a report key, block sign-in or sign a customer out.
+
+Proof: `src/app/admin/customers/[id]/page.tsx` > `AdminCustomerPage`; `src/app/admin/customers/actions.ts` > `reissueDeliveryAction`. Test: `tests/api/admin-console.test.mjs` > "the customer page shows what support needs, and nothing that opens a report".
+
+Status: partly. No tool to change an address, delete an account or block sign-in.
+
+### S12. Is there a search for a customer, a run or a domain?
+Yes, three separate ones. Customers: one box that matches part of the address, the name or a domain, or a full account id or run id. Runs: run id, host or customer address, plus source IP, a moment in UTC (runs worked on within 15 minutes of it) and status, at most 100 results. Domains: the box on Verifications matches part of a hostname or customer address, at most 50 results. There is no single search across everything.
+
+Proof: `src/app/admin/customers/page.tsx` > `AdminCustomersPage`; `src/app/admin/runs/page.tsx` > `AdminRunsPage`; `src/app/admin/verifications/page.tsx` > `AdminVerificationsPage`. Test: `tests/api/admin-console.test.mjs` > "a customer is found by email, by domain and by run id"; `tests/api/runs-admin.test.mjs` > "staff find a run by host, customer, run id, status, and by source address at a moment".
+
+Status: works.
+
+### S13. Can staff open the details of a run and see why it failed?
+Yes. The run page shows customer, target, depth, budget, charge and internal cost, the times, attempts, last heartbeat, briefings sent, findings counted per severity, and "Failure reason", the technical reason that the customer's page does not show. Below that: the authorization record, the proof of ownership, worker and source address per attempt, stop orders and holds, the sealed report's id, hash and size, and a timeline. "Export JSON" downloads the same record with the exporter's name, and every export is logged; opening the run file is recorded too (S18).
+
+Proof: `src/app/admin/runs/[id]/page.tsx` > `AdminRunDossierPage`; `src/app/admin/runs/dossier.ts` > `loadRunDossier`; `src/app/admin/runs/[id]/export/route.ts` > `GET`. Test: `tests/api/runs-admin.test.mjs` > "the dossier of a run answers who authorized it, on which proof, who ran it and from where, and exports as JSON". The "Failure reason" field: no test.
+
+Status: works.
+
+### S14. Can staff cancel a run, put it back in the queue or end a stuck one?
+An open run has four controls that each need a reason: "Cancel run" (a waiting run ends at once at no charge, a working run is told to stop and the work done is charged), "Stop this run" under "Stop for abuse" (with a no-charge box), "Stop all runs on this address", and "Place hold" on the run, the customer or the host. Open holds show "Release hold" and "Reject and cancel", which need a reason of at least 10 characters and a tick, as on the Holds page. A stop takes effect when the scanner confirms, after ten minutes at the latest, or at once when the scanner is gone. There is no requeue button and no neutral way to end a stuck run at no charge. Requeueing happens by itself when a scanner goes silent or shows no progress, and when you switch the worker off; after three attempts the run fails at no charge.
+
+Proof: `src/app/admin/runs/actions.ts` > `stopRunAction`, `killRunAction`, `killByIpAction`, `placeHoldAction`, `resolveHoldAction`; `src/lib/run-lifecycle.ts` > `stopRun`, `requeueRun`. Test: `tests/api/runs-admin.test.mjs` > "a control without a reason does nothing, and every control says what it did".
+
+Status: partly. No requeue button and no neutral no-charge end.
+
+### S15. Can staff read a customer's report?
+No. The report is stored only as a sealed file. The console shows its id, hash, size and the number of codes issued, and has no way to open or download it. Of the results it shows numbers only: findings per severity, briefings sent, cost and progress lines. Finding titles, briefing text and the agents' notes are kept in readable form in our database so the customer's run page can show them, so someone at our end with database access can read those. Only the customer can open the final report. See K27 for the wording towards customers.
+
+Proof: `src/app/admin/runs/dossier.ts` > `loadRunDossier`; `src/lib/worker-service.ts` > `reportProgress`, `appendRunEvents`. Test: `tests/api/admin-console.test.mjs` > "no admin page shows a delivery code, a token, a hash, key material, a mail body or a finding".
+
+Status: works.
+
+### S16. What is in the audit log, and can I filter it by run, customer or domain?
+A row has time, actor, action, target, details and the caller's address. Staff actions are logged (stops, holds, worker changes, refunds and adjustments, verification decisions, mail actions, egress changes, abuse tickets, exports, new delivery codes, report withdrawals), and so are staff views of a customer page or a run file, customer actions such as signing in and out, queueing a run, verifying or removing a domain or replacing a report key, plus worker and system events. Filters: actor contains, action starts with, target, from day and to day, "Account" (an address or account id: every row about that account) and "Host" (with or without www: rows whose target is that host or one of its domains, runs, tickets or mailboxes, and rows whose details name it). A run is found with target `run:<id>`, and the customer page links to the account's trail.
+
+Proof: `src/app/admin/audit/page.tsx` > `AdminAuditPage`, `accountFilter`, `hostFilter`, `targetHref`; `src/lib/audit.ts` > `audit`. Test: `tests/api/admin-console.test.mjs` > "the audit page shows actor, action, target and details, and filters on each", "the audit page filters on the account a row is about, by address or by id, and the customer page links to it" and "the audit page filters on a host: targets that are the host or point at what belongs to it, and details that name it".
+
+Status: partly. Run and domain targets have no link to open them; only account, ticket and egress targets do.
+
+### S17. Is every staff action written to the audit log?
+Yes, as far as the code reads. Every staff action that changes something leaves a row: some write it themselves, the rest through the shared function they call (run stops, kills and holds and their release or rejection, the new delivery code, report withdrawals, refunds, credit adjustments and clean-credit decisions, sign-in limit resets, verification approvals, rejections and withdrawals, address quarantine). None was found without one. Two notes: no single test checks all actions at once, and several rows are written just after the change, not together with it, so a failed write there would leave a change without its row.
+
+Proof: `src/lib/run-lifecycle.ts` > `stopRun`, `killRuns`, `placeHold`, `resolveHold`; `src/lib/wallet.ts` > `refundPayment`, `adjustWallet`, `decideCleanCredit`; `src/lib/verification.ts` > `revokeDomain`; `src/lib/verification-manual.ts` > `approveManualRequest`, `rejectManualRequest`; `src/app/admin/egress/quarantine.ts` > `setIpQuarantine`; `src/lib/report-bundle.ts` > `reissueDeliveryAsStaff`, `withdrawReportForRun`; `src/app/admin/email/actions.ts` > `resetSignInLimitAction`. Test: no single test for all actions together.
+
+Status: works.
+
+### S18. Is it recorded when staff only look at a customer or a run?
+Yes, for the page of one customer and the file of one run. Opening it writes `customer.view` or `run.view` with the staff member's address; opening the same page again within 15 minutes adds no second row. The customer page shows "Opened by staff: N times in the last 30 days, last by ..." with a link "Who looked". Lists and searches leave no row. Also logged are the run export, the abuse exports, opening the printable authorization record of an abuse ticket, and downloading a signed authorization document.
+
+Proof: `src/lib/authz.ts` > `recordStaffView`; `src/app/admin/customers/[id]/page.tsx` > `AdminCustomerPage`; `src/app/admin/runs/[id]/page.tsx` > `AdminRunDossierPage`; `src/app/admin/abuse/[id]/record/page.tsx` > `AbuseRecordPage`. Test: no test checks that a view row is written.
+
+Status: works.
+
+### S19. Can a staff member credit their own account or approve their own domain?
+A staff member cannot approve or reject a signed authorization of their own account, cannot adjust the balance of their own account, and cannot approve or decline a clean-result credit on their own account: "You cannot adjust the balance of your own account, or decide a credit on it. Ask another staff member to do it. Nothing changed." The account is recognised by its id and by the address in the staff identity.
+
+Proof: `src/lib/verification-manual.ts` > `isRequester`; `src/lib/wallet.ts` > `adjustWallet`, `decideCleanCredit`. Test: `tests/api/verify-manual.test.mjs` > "staff cannot decide on a request from their own account"; `tests/api/money-admin.test.mjs` > "staff cannot adjust the balance of their own account: the console refuses with a plain message and nothing moves"; `tests/unit/money-wallet-db.test.mjs` > "staff cannot decide a clean credit on their own account, by id or by address".
+
+Status: works.
+
+### S20. A worker token leaked. Can staff disable the worker or give it a new token?
+On Workers, press "New token" for that worker: the old token stops working at once and the new one is shown once ("It is shown once: only its hash is stored here."). "Disable" refuses every request of the worker and puts the runs it held back in the queue; "Enable" switches it on again. A worker is registered at the bottom of the page with a name, source IP and range, and its token appears in the answer. No token can be shown again later, and a worker cannot be deleted. Each step is logged without the token.
+
+Proof: `src/app/admin/workers/actions.ts` > `rotateWorkerTokenAction`, `setWorkerStatusAction`, `registerWorkerAction`; `src/lib/worker-auth.ts` > `withWorker`. Test: `tests/api/runs-admin.test.mjs` > "workers: registered with a token that is shown once, switched off and on, given a new token, and told where to send from".
+
+Status: works.
+
+### S21. I gave a busy worker a new token. What happens to its run?
+The old token is refused at once. The worker keeps its runs, because the token only proves which worker is calling, so the run goes on if the new token is installed before the ten-minute lease runs out. Otherwise the run returns to the queue by itself, the interrupted attempt is not charged, and the customer is told it is being restarted.
+
+Proof: `src/app/admin/workers/actions.ts` > `rotateWorkerTokenAction`; `src/lib/run-lifecycle.ts` > `recoverExpiredLeases`, `requeueRun`. Test: no test for this case.
+
+Status: works.
+
+### Abuse desk and authorization
+
+### S22. The target's own security team, its CDN or the hosting provider complains about our scan traffic. Who can show that run X at time T was authorized, by whom and for which scope?
+Any staff member, as fast as a page opens. The run file shows "Authorization record" and "Proof of ownership": who agreed, when, from which IP address and browser, for which host and depth, the exact statement with its version and fingerprint, how ownership was proven and until when, and the re-check at the start. Linking the run to an abuse ticket freezes that record on the ticket. Export: "Export JSON" on the run file; on the ticket "Printable record" (also with the customer's details hidden) and JSON.
+
+Proof: `src/app/admin/runs/dossier.ts` > `loadRunDossier`; `src/app/admin/abuse/data.ts` > `loadAuthorizationSnapshot`. Test: `tests/api/admin-abuse.test.mjs` > "linking a run freezes its authorization record, and later changes do not touch it".
+
+Status: works.
+
+### S23. The provider gives us a deadline of a few hours. Can staff find the run from a source IP and a time?
+Yes. Step "Find the run" on a ticket searches on source IP, time (UTC), target host or run id, with a clock margin of 5 minutes to 4 hours. The address on record is the one staff registered for the worker, assigned when the run is handed out. The scanner reports its own address at check-in only when that setting is filled in: a different address ends the run, no report means no check. If the real traffic left from another address, the search says "No run of ours matches." and staff must search on target and time.
+
+Proof: `src/app/admin/abuse/data.ts` > `findRuns`; `../../worker/worker.mjs` (sends `egressIp` at check-in only when `HMW_EGRESS_IP` is set). Test: `tests/api/admin-abuse.test.mjs` > "a source IP plus a UTC time finds the run that used it, and only that run".
+
+Status: partly. The address is registered, not measured, and the scanner's own report is optional.
+
+### S24. How does staff stop a run, by run id and by IP address?
+A ticket offers "Stop this run" and "Stop every run on this address"; the run file offers "Stop this run" under "Stop for abuse" and "Stop all runs on this address". A waiting run is cancelled at once at no cost. A scan in progress gets a stop order: the scanner reads it at its next check-in, its time on the run is no longer extended, no report is accepted, and after ten minutes the portal ends the run itself; it never starts again. The customer reads "A stop was requested. The worker is told to stop and the run ends within ten minutes." and gets a mail once it has ended, without the reason or the staff name.
+
+Proof: `src/lib/run-lifecycle.ts` > `killRuns`, `stopRun`, called by `src/app/admin/abuse/containment.ts` > `stopRunNow`, `stopAddressNow` and `src/app/admin/runs/actions.ts` > `killRunAction`, `killByIpAction`. Test: `tests/api/runs-stop.test.mjs` > "the kill switch for an egress address stops every run on that address and no other (D18)".
+
+Status: works.
+
+### S25. A run was stopped for abuse and the authorization turned out to be invalid. What is the customer charged?
+Nothing. A stop from the ticket reads the record at that moment: without a complete record (no authorization, no proof, a revoked or expired proof, or another host) the charge is waived and the ticket says "No valid authorization is on file for it, so the customer is not charged." With a valid record the customer pays for the work done until the stop. On the run file the waiver is a box staff tick ("Do not charge the customer: there was no valid authorization for this traffic."). Rejecting a hold and withdrawing a verification always stop at no charge.
+
+Proof: `src/app/admin/abuse/containment.ts` > `mustWaive`; `src/app/admin/runs/actions.ts` > `killRunAction`, `killByIpAction`; `src/lib/run-lifecycle.ts` > `resolveHold`, `cancelRunsForDomain`. Test: `tests/api/admin-contain.test.mjs` > "an authorized run pays for the work done until the stop, an unauthorized one pays nothing, and a run nobody holds ends at once".
+
+Status: works.
+
+### S26. The run already finished and was charged, and the authorization proves invalid. Does the abuse desk refund it?
+Not on the ticket itself. For a finished run the ticket says "The run has ended. There is nothing left to stop." When the run has a stored report, the ticket offers "Withdraw the report" with a reason the customer reads and a tick: the delivery codes, the sealed file and its record are deleted for good, the customer gets the notice and mail "Report withdrawn for <domain>" with that reason, and the ticket and the audit log record it. For a charged run the ticket points to the customer's payments: the money goes back with a refund or a manual adjustment on the Payments page.
+
+Proof: `src/app/admin/abuse/contain-actions.ts` > `withdrawReportAction`; `src/app/admin/abuse/containment.ts` > `stopRunNow`; `src/lib/report-bundle.ts` > `withdrawReportForRun`. Test: `tests/api/admin-contain.test.mjs` > "the report of a finished run is withdrawn from its ticket: codes, record and file go, the customer is told why, and the ticket and the log say so".
+
+Status: partly. The refund is a separate step on the Payments page.
+
+### S27. What is a hold, what does it block, and how is it lifted or rejected?
+A hold covers one run, a customer (all its runs) or a host (every run against it and its www name, from any customer). It is placed from a ticket, the Holds page or the run file. Runs under it are not handed to a scanner, and a held customer or host cannot queue a new run (S28); a scan in progress is paused, goes back in line, and the interrupted attempt is not charged. "Release the hold" lets the runs go on in their old place; "Reject and stop the runs" stops them for good at no charge; both need a reason and a tick. The customer reads "This run is paused for a review by our abuse desk. It keeps its hold and is not charged while it waits." (a notice in the portal, no mail). Each open hold shows how long it has been open, and a hold open for more than seven days gets its own line on the overview.
+
+Proof: `src/lib/run-lifecycle.ts` > `placeHold`, `resolveHold`; `src/components/admin/hold-forms.tsx`; `src/app/admin/page.tsx` > `AdminOverviewPage`. Test: `tests/api/runs-stop.test.mjs` > "a hold keeps a run out of a worker's hands until staff decide: release puts it back, reject cancels it at $0 (D19)"; `tests/api/admin-contain.test.mjs` > "each open hold shows how long it is open, and a hold open for more than seven days is a line of its own on the overview".
+
+Status: works.
+
+### S28. A customer account is on hold. Can the customer still queue a run, top up or open older reports?
+Top-ups and older reports, yes; a new run, no. The new assessment page shows "This account is being reviewed. You cannot queue a new assessment until the review is closed." instead of the form, and a domain under a host hold is marked "Under review" and cannot be chosen. The server refuses both too, reserves nothing and records `run.queue.refused`. Runs queued before the hold keep their place and their reserved budget, paused, until staff decide. Staff see "Under hold" on the customer page.
+
+Proof: `src/app/(portal)/assessments/actions.ts` > `createAssessmentAction`; `src/app/(portal)/assessments/new/page.tsx` > `NewAssessmentPage`; `src/lib/queue.ts` > `holdIndex`. Test: `tests/api/runs-gates.test.mjs` > "an account or a domain under review cannot queue a new run, nothing is reserved, and what was queued before stays (D8)".
+
+Status: works.
+
+### S29. How long can a run stay on hold, and can the customer get the money back meanwhile?
+Until staff decide: a hold never expires, so the reserved budget stays reserved. The Holds page shows how long each hold is open, and one open for more than seven days gets its own line under "Needs attention" on the overview. The customer can cancel a held run that waits in the queue from its own page at no cost, which frees the budget.
+
+Proof: `src/lib/run-lifecycle.ts` > `cancelOverdueWaiting` (does not cover held runs); `src/app/(portal)/assessments/actions.ts` > `cancelAssessmentAction`; `src/app/admin/page.tsx` > `AdminOverviewPage`. Test: `tests/api/runs-stop.test.mjs` > "a run that is paused for a review can still be cancelled by its customer, at no cost (R21)"; `tests/api/admin-contain.test.mjs` > "each open hold shows how long it is open, and a hold open for more than seven days is a line of its own on the overview".
+
+Status: partly. A hold has no time limit, and the only reminder is the line on the overview.
+
+### S30. How does staff quarantine an IP address, and what does that change?
+On a ticket ("Quarantine this address") or on the Egress page ("Quarantine an address" or "Quarantine the range"), with a reason and a tick. A scanner on that address is then given no new run. A scan that already uses it goes on until staff use "Stop every run on this address". One quarantined address does not change the public page; a quarantined range disappears from the public page and from the customer's allowlist text.
+
+Proof: `src/app/admin/egress/quarantine.ts` > `setIpQuarantine`; `src/lib/worker-service.ts` > `egressFor`. Test: `tests/api/admin-console.test.mjs` > "one address is quarantined and released through EgressIpState, with a reason, a tick and an audit row".
+
+Status: works.
+
+### S31. How is a complaint recorded, how does the deadline work, and how long is a ticket kept?
+"Log a notice" takes sender, notice id, channel, nature, time of receipt, deadline, source IP, target, time of the traffic and the full notice, and gives a reference such as AB-20261202-7K3Q. The clock starts at receipt; without a stated deadline 24 hours are assumed and noted, and the desk sorts by deadline. Statuses are open, acknowledged and closed. Closing needs a resolution, a note and a tick, and "authorized" is refused without a complete record. No step in the app removes a ticket; a closed one shows "Keep until" two years after closing. "Export the log" gives CSV or JSON for a date range; one ticket exports as JSON with the notice, the frozen record and its timeline.
+
+Proof: `src/app/admin/abuse/actions.ts` > `createTicketAction`, `closeTicketAction`; `src/app/admin/abuse/export/route.ts` > `GET`. Test: `tests/api/admin-abuse.test.mjs` > "the log is exported as CSV with neutralised cells, and as JSON".
+
+Status: works.
+
+### S32. Does anything warn us when a notice arrives or a deadline is about to pass?
+Yes, by mail to the abuse address. Notices still reach the mailbox, not the console, and staff log them by hand; logging a ticket mails the desk "New abuse ticket <reference>" at once. An open ticket that nobody acknowledged gets one reminder an hour before its deadline, "Abuse ticket <reference> is due <time>", when it was logged in time for that. Both mails carry the reference, the times and a link, never the notice text or anything about the customer, and each goes once per ticket; a background job named "abuse", every five minutes, sends the reminders and catches an alert that could not be sent at once. The overview and the desk also show "past the deadline" and "Due within 4 hours".
+
+Proof: `src/lib/abuse-alerts.ts` > `alertTicketCreated`, `runAbuseJobs`; `src/lib/abuse.ts` > `dueAlerts`, `alertMail`; `src/lib/scheduler.ts` > `JOBS`. Test: `tests/api/admin-abuse.test.mjs` > "logging a notice opens a ticket with a reference, a deadline and an audit row" (the alert for a new ticket). The reminder before a deadline: no test.
+
+Status: works.
+
+### S33. Is every abuse desk action in the audit log, and can we see the trail per ticket?
+Yes for everything done on the abuse desk: logging, correcting, linking a run, acknowledging, stopping, holds, quarantine, withdrawing a report, closing, reopening, opening the printable record and every export each write a row, and so do the alert mails to the desk. The "Timeline" step on the ticket lists them with who and when. A stop or hold made from the run file is in the run's trail only: the "Ticket reference" typed there is free text, so the ticket's timeline, stop time and "Action taken" stay empty.
+
+Proof: `src/app/admin/abuse/data.ts` > `ticketTimeline`; `src/app/admin/runs/actions.ts` > `killRunAction`. Test: `tests/api/admin-abuse.test.mjs` > "acknowledge, correct the facts, quarantine the source, close and reopen: each step is recorded once".
+
+Status: partly. Actions taken from the run file do not reach the ticket.
+
+### S34. Where does a third party find our abuse contact, and are the promises on the abuse page true?
+Through "Report abuse" at the foot of every page, the public page /abuse and /.well-known/security.txt. Backed by code: stopping or holding the matching run ("We can order a run to stop at once, it then ends within about ten minutes"), the reply with the authorization record (sent by hand), ownership proof re-checked at the start with a record per run, consent for tests that change data, and "Assessments are assigned to the addresses listed on this page". Backed by people only: the contact address, and "We acknowledge your message. Our target is within one hour.", helped by the desk alerts (S32). Partly true: "we confirm that the traffic was not ours" (only by finding no run, and the addresses are registered, not measured, S23). Not backed by anything in this code: the rules "no denial-of-service, no volume testing", which the scanner has to keep.
+
+Proof: `src/app/abuse/page.tsx` > `AbusePage`; `src/app/.well-known/security.txt/route.ts` > `GET`. Test: `tests/api/abuse-contact.test.mjs` > "security.txt is served as plain text with a contact, a policy link and a future expiry"; `tests/api/site-copy.test.mjs` > "money and stop claims say what the code does".
+
+Status: partly. Two promises rest on the scanner and on registered addresses.
+
+### S35. What does our scanner call itself towards the target?
+The scanner program is set to send the user agent "hackmywebsite.ai-scanner/0.3 (+https://hackmywebsite.ai/abuse)", which points to the abuse page; there is no extra header. It reports that text to the portal when it takes a run, and the ticket's record and reply draft quote it. Whether real scan traffic carries it cannot be confirmed: the scanner program here runs a stand-in scan that sends no traffic.
+
+Proof: `../../worker/worker.mjs` > `SCANNER_USER_AGENT`, `runScan`. Test: `tests/api/admin-abuse.test.mjs` > "the reply and the record name the scanner's user agent as the worker reported it, on one line and as plain text".
+
+Status: partly. Nothing proves that the traffic carries the text.
+
+### S36. Is a run refused when there is no source address, or when the scanner's address is outside our ranges?
+Yes at hand-out: a worker with no registered address, an address outside every range, a quarantined address or a range that is not active gets no run. The scanner does not state an address when it asks for work; the registered one is assigned. During the scan a reported address that differs from the assigned one ends the run as failed at no charge; a scanner that reports nothing is never checked.
+
+Proof: `src/lib/worker-service.ts` > `egressFor`, `heartbeatRun`. Test: `tests/api/runs-worker-api.test.mjs` > "a worker without a usable source address is given no run: no address, an address outside every pool, a quarantined address or pool (D8)".
+
+Status: partly. The check during the scan depends on a value the scanner may leave out.
+
+### S37. Can staff export what the scanner actually sent?
+No. The portal receives notes, progress, finding titles and the sealed report from the scanner, and no requests or responses. The Egress page says "No request content is stored here." and has only counters per address, which nothing in the app fills in. On a ticket staff can only note where evidence is kept ("Evidence kept at").
+
+Proof: `src/lib/worker-service.ts` > `appendRunEvents`, `reportProgress`, `uploadReportBundle`. Test: no test.
+
+Status: open. The runbook asks for a log excerpt and a request sample that do not exist.
+
+### S38. A customer verified a host on a shared platform and the platform complains. What can we do?
+Place a hold on the host: it covers every run against that exact host and its www name, from any customer. Withdraw the verification on the Verifications page: the proof stays on record as revoked, open runs for the domain end at no charge, and the customer is told with the reason. A hold on the host also keeps every customer from queueing a new run against it (S28). A hold does not cover other names on the same platform, and the customer can verify the same host again after a withdrawal.
+
+Proof: `src/lib/run-lifecycle.ts` > `placeHold`; `src/lib/verification.ts` > `revokeDomain`. Test: `tests/api/admin-contain.test.mjs` > "the holds page places a hold on a host for every customer, and releasing it leaves the waiting run alone".
+
+Status: partly. No hold or block for a whole platform, and nothing stops a new verification of a withdrawn host.
+
+### S39. A law-enforcement request arrives. What can we produce, and what can we never produce?
+Staff can produce the ticket as JSON (notice, frozen record, timeline), the printable record, the abuse log, and the run file as JSON (customer, source addresses, stops, holds, audit trail). Per run and per ownership proof we hold the account address plus the IP address and browser used; audit rows of the customer's own actions carry both. There is no legal hold and no law-enforcement category: a "hold" only keeps runs from being queued or started, and no step in the app deletes accounts, runs, tickets or authorization records. We can never produce the readable final report: only the encrypted file is kept, and opening it needs the customer's passphrase. Finding titles, briefings and progress are stored readable on our side, and request logs do not exist. The runbook says: answer nothing technical until legal has reviewed.
+
+Proof: `src/app/admin/runs/dossier.ts` > `loadRunDossier`; `prisma/schema.prisma` > `RunAuthorization`, `OwnershipProof`, `AuditLog`; `../../docs/ABUSE-RESPONSE.md`. Test: `tests/api/runs-admin.test.mjs` > "the dossier of a run answers who authorized it, on which proof, who ran it and from where, and exports as JSON".
+
+Status: partly. No "preserve" mark, no law-enforcement category and no single export per customer.
+
+### S40. Is there still a plain report file for a real domain in the public folder?
+No. The public folder holds only `robots.txt`, and a unit test fails as soon as any file outside a short allow list (robots.txt, a favicon, icons, a web manifest, fonts) appears there. The earlier file names are ignored by git, were never committed and are not in the history. The stale copies in the old build output on the development machine (`.next/standalone/public`) are gone. The Docker build has no rule of its own: `.dockerignore` does not name such files and the Dockerfile copies the whole public folder, so the guard is the test.
+
+Proof: `tests/unit/public-folder.test.mjs`; `../../.gitignore` (the line for `apps/web/public/agent101-report.*`); `.dockerignore`; `Dockerfile` (the runner stage copies `/app/public`). Test: `tests/unit/public-folder.test.mjs` > "public/ holds only files that are meant to be public".
+
+Status: partly. Nothing in the image build itself refuses such a file; it relies on the test being run first.
+
+## Open points
+
+Everything that is still undefined or broken, most serious first. Each point names the questions it comes from and one recommendation.
+
+### High
+
+1. **The real scanner is not connected.** `worker/worker.mjs` runs a stand-in scan. Request rate limits, the user agent on real traffic, stopping within ten minutes, the INCONCLUSIVE result, clean results and the public rules "no denial-of-service, no volume testing" are therefore unproven (R25, M11, S35, S34). Recommendation: connect the real scan adapter and repeat the run, stop and cost tests against it before the first customer run.
+2. **The source address of a scan is registered, not measured.** The scanner's own report of its address is optional and no gateway reports to the portal, so "find the run by IP", the public sentence "Assessments are assigned to the addresses listed on this page" and "we confirm that the traffic was not ours" rest on registration (S23, S36, R29, S34). Recommendation: refuse check-ins without an address on a real host and take the address from the egress gateway.
+3. **There is no record of what the scanner sent.** The abuse runbook asks for a log excerpt and a request sample; the portal has neither (S37, S39). Recommendation: keep a request log per run at the gateway or the worker, with an export on the run file.
+4. **An account address cannot be changed, an account cannot be deleted, and a sealed report cannot be deleted on request.** A lost mailbox strands balance, domains and reports; a deletion request needs engineering work by hand; the only function that deletes a report is the withdrawal from an abuse ticket (A16, A20, K17, K29, K30, S11). Recommendation: audited staff actions for a checked address change and for deletion including the stored files, and a decided retention period.
+5. **Role mailbox and signed authorization proofs are not looked up again, and a withdrawn host can be verified again.** Only status, date and the host's address count, so such a proof outlives a loss of control for up to 90 days unless the old owner removes the domain; a host that staff withdrew can be verified again at once (D20, D24, S38). Recommendation: keep a block list that is checked at verification.
+6. **Mailbox codes can still be guessed slowly, and strangers can exhaust or switch off the method.** A guesser who stops at four wrong tries per code never triggers the seven-day switch-off: 40 tries per domain per day, 1 chance in 25,000. A stranger can use up the 10 codes of a day, or lock three codes in a row and switch the method off for a week, and nobody is alerted (D23, D5). Recommendation: use a longer code, cap the wrong tries per domain per day across all codes, and tell staff when a switch-off starts.
+7. **Hosts on somebody else's platform get no review.** A platform subdomain verifies like any site, although the provider policy tells us to stay away from shared infrastructure; government names under labels outside the built-in list (go.jp, gc.ca) pass (D13, D12, S38). Recommendation: decide the policy, flag hosts under a known platform suffix for staff review, and extend the government list.
+8. **Abuse handling still has manual seams.** Actions taken from the run file do not reach the ticket, because the ticket reference there is free text; there is no law-enforcement category or preserve mark; money for a finished run under an invalid authorization goes back through a separate refund on the Payments page (S33, S39, S26). Recommendation: let the run file pick a real ticket, add a ticket nature and a preserve mark, and offer the refund from the ticket.
+
+### Medium
+
+9. **Sign-in gaps.** There is no second factor, also not for staff, and staff cannot sign a customer out or block sign-in (A15, A14, S11). Recommendation: a second factor for staff first, and an audited staff action that ends every session of an account.
+10. **Staff power without a second pair of eyes.** One staff level for everything; a manual adjustment or a clean-credit decision needs no second approver (S7, M27). Recommendation: a read-only role and a second approver above a set amount.
+11. **Report key and delivery gaps.** No fresh sign-in is asked before a key replacement or a kit download; a working delivery link alone shows the tested site and allows a deliberate lock; a passphrase cannot be changed while keeping the key (K23, K19, K4). Recommendation: ask for a new sign-in link before those two actions, leave the site name off the delivery page until the code is entered, and allow re-locking the same key.
+12. **Money gaps.** A dispute neither pauses runs nor alerts staff; there is no invoice or VAT handling; a later-settling payment that fails sends no notice (M24, M25, M4). Recommendation: decide the tax position first, then add a dispute alert and a hold on the account while a dispute is open.
+13. **Run gaps.** The portal only signals the budget cap; a cancel after a silent scanner death charges the reported cost; nothing alerts staff when the queue stands still, and the overview's line about it counts a scanner that cannot take runs (M11, R19, R6). Recommendation: end a run at its cap from the portal side, waive the charge when a stop is carried out because the scanner is gone, and alert on a standing queue with the rule the customer's queue text uses.
+14. **Mail gaps.** No opt-out; only the report mail shows its state to the customer; a temporary bounce loses the mail; a sign-in request dropped by a limit leaves no row for staff (L4, L5, L10, A7). Recommendation: decide which mails are essential, show failed mail on the notifications page, and record dropped sign-in requests.
+15. **Staff console and hold gaps.** No requeue button and no neutral no-charge end for a stuck run; a hold has no time limit, and while a working run is being paused its customer cannot cancel it; run and domain targets in the audit log have no link (S14, S29, R21, S16). Recommendation: add the requeue button and a no-charge end with a reason, decide a time limit for holds, and link run and domain targets.
+16. **No team accounts and no merge.** One account is one address; a shared inbox is the only way to share, without a per-person trail; a phone does not show which account is signed in (A18, A17, A19, A13). Recommendation: build members per account, or publish the shared-inbox workaround with its limits.
+
+### Low
+
+17. **The Docker build has no rule of its own against report files in the public folder**: the guard is a unit test (S40). Recommendation: add the file pattern to `.dockerignore`, or run that test in the image build.
+18. **"Sign in to reissue" on a dead delivery link opens plain sign-in**, so the owner lands on the dashboard instead of the run (K13). Recommendation: let that button remember the delivery link as the page to return to, so the signed-in owner comes back to "Request a new code".
+
+### Where code and contract disagree
+
+- D2 says the value to publish is stable. A staff withdrawal replaces it, and so does removing the domain from the account (D7, D18, D21).
+- D4 says a failing lookup leaves the run queued. The code sets the run aside after 30 minutes of failed lookups, after which the seven-day limit applies (R14).
+- D5 asks to refuse bare public suffixes. The code refuses the suffixes of a built-in list plus a country-code rule, not the full Public Suffix List (D13). Private addresses are now refused after DNS resolution for every method (D12).
+- D11 says a hold pauses expiry. The code keeps the held amount from expiring while its run is open, and credit that comes back from the hold at or near the end of its 42 days stays valid for seven days after the run ends; the clock of the rest of a lot does not stop (M19).
+- D18 says a stopped run is never requeued except by releasing a hold. A run that was stopped for showing no progress goes back in the queue for another attempt; that is intended and tested (R7).
+- D22 says no raw secret at rest. A mail that has not left yet, or that failed, keeps its code until it is sent, the code expires or 7 days pass (L14, K28).
+- D26 is exceeded, not broken: the code adds a confirmation page before a link is used (A6), a session length of 14 days (A12) and a cap of 10 sign-in mails per address per 24 hours (A9).
+
+### Copy that no longer matches the behaviour
+
+Customer-facing first. The quoted text can be searched for in the named file.
+
+All sentences of the earlier list are corrected in the code (the last one, on the login page, on 2 December 2026). The rules "no denial-of-service, no volume testing" on the abuse page are covered by open point 1.
+
+### Not confirmed
+
+- **Test results.** No suite was run for this document. Every quoted test name was checked against the test titles in its file. The full runs of 2 December 2026 (unit, API and browser, on the local test stack) are reported outside this document.
+- **Production settings.** The production settings file was not read, so it is unknown whether the scheduler is on, whether the mail webhook secret, the delivery secret and the staff list are set, and which intervals apply. The Email page now shows whether the mail timer is on and whether the webhook secret is set (L18, L19), but it was not looked at on the server. With the defaults the jobs run every 30 seconds (mail), every minute (runs), every five minutes (abuse), every hour (credits, verification) and every six hours (retention), each for the first time one interval after a restart.
+- **Live Stripe and the live mail provider.** All money tests use a stand-in Stripe and all mail tests a stand-in provider. How the provider labels a full mailbox, and how long a Stripe checkout stays payable, are outside this code.
+- **Runs, cost, cancel, stop and parking.** What a real scan reports when the target goes down; whether clean results occur with the real scanner; how fast a real scan stops; a partial report at the time limit. No test covers a progress report under a stop order, or a customer cancel while a pause or an abuse stop is pending. The DNS re-check tests skip themselves when the test stack's stand-in DNS is not wired; a meta tag proof at run start has no test; the seven-day limit after failed lookups was read, not tested. The run status REFUNDED is still listed but never set.
+- **Smaller points.** Whether a change to ADMIN_EMAILS needs a restart (expected, not tried); what removing an account row directly in the database would do; a mail scanner that presses buttons; the reminder to the abuse desk before a deadline (read, not tested); whether the build on port 3123 runs from the cleaned build folder (no request was sent).
+
+### Questions without any test
+
+A15, A16, A17, A18, A20, K18, K23, K30, L4, S7, S10, S17 (no single test for all staff actions), S18, S21, S37.
+
+Partly untested (the Proof line says which part): A1, A9, A11, A13, D6, D24, M25, R19, K17, L5, L19, S3, S13, S32.

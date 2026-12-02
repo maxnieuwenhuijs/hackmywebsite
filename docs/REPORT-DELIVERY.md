@@ -4,6 +4,8 @@ Requirement: the owner receives an email with a special code valid for 48 hours;
 
 This document is the implementation contract. It is folded into `docs/HOSTING-PLAN.md` as Workstream I.
 
+Status on 2026-12-02: the portal side is implemented in `apps/web` (`src/lib/report-bundle.ts`, `src/lib/report-delivery.ts`, `src/app/delivery`, `src/components/delivery-unlock.tsx`, `src/components/portal/report-key-setup.tsx`, `src/app/api/report-key`, `src/app/api/delivery`). Section 1 stands as written. The sections after it each have an "As built" note. Where the design text and the note differ, the note describes the code. The worker side (building the bundle, deleting plaintext) is described in `docs/WORKER-API.md` and `worker/README.md`.
+
 ## 1. What "even we cannot see the report" means (honest boundary)
 
 The scan and the report are produced by our AI workers, so plaintext exists transiently during the run and during report generation. That is unavoidable without client-side report generation or a confidential-computing enclave, which are out of scope.
@@ -20,6 +22,14 @@ What we must not claim:
 
 If a customer contractually requires zero-knowledge of all scan data, offer **sealed mode**: purge raw findings and transcripts immediately after the encrypted bundle is produced, accepting that support and report regeneration are unavailable.
 
+As built, what the portal adds to this boundary (the wording above is unchanged):
+
+- The private key is made in the customer's browser and reaches the server only in a form that is locked with the report passphrase (section 2). The passphrase never reaches the server, so the server holds the locked key and cannot use it.
+- The delivery link plus the code returns ciphertext only. The locked private key is handed out only to the signed-in owner of the run. Anybody else needs the recovery kit file the customer saved.
+- The portal stores, unsealed, what it shows live during a run: per finding the title, severity, status and endpoint, the briefings, and the swarm notes. These are readable by anyone with database access. The staff console does not display them: it shows how many findings a run has per severity. The sealed report is the full report with its evidence.
+- Mail carries no finding titles, no evidence and no report content. Two kinds of mail say something about the result: a briefing mail gives the number of findings so far, and the mail about a clean result says that nothing of medium severity or higher was confirmed. The domain appears in mail.
+- Sealed mode is not built.
+
 ## 2. Key management (customer-held)
 
 At account setup, before the first paid run:
@@ -30,6 +40,14 @@ At account setup, before the first paid run:
 5. The customer downloads a **recovery kit** (the encrypted private-key blob + key id) and is warned: losing the passphrase makes old reports unrecoverable. Key rotation creates a new key id; old reports keep their old key id.
 
 No server escrow, no master key, no admin decrypt. Support can only re-issue access codes, never read reports.
+
+As built: implemented as described, in `apps/web/src/app/delivery/_lib/report-crypto.ts` (the browser side), `src/components/portal/report-key-setup.tsx`, `POST /api/report-key` and `saveReportKey()` in `src/lib/report-bundle.ts`.
+
+- The server checks what it can without the passphrase. The public key must be RSA with 3072 to 4096 bits. The key derivation must use at least 600,000 rounds and a salt of at least 16 bytes. Anything weaker is refused.
+- The recovery kit is a JSON file with the key id, the public key, the locked private key and the key-derivation settings. It never holds the passphrase. The download is offered as soon as the key exists and stays available on `/report-key`, also for earlier keys. It is recommended, not enforced.
+- The page can check a passphrase, or a recovery kit file, against the key. That check runs in the browser and sends nothing.
+- There is no passphrase change. A lost or unwanted passphrase is handled by replacing the key: the old key is retired, the new one records which key it replaced (`rotatedFrom`), reports sealed before stay sealed to the old key and open with the old passphrase, and the owner gets a mail about the replacement.
+- The locked private key is given only to the signed-in owner of the run, by the delivery page and by `POST /api/delivery/<token>`. Anybody else loads the recovery kit file, which is read in the browser and never uploaded.
 
 ## 3. Artifact envelope
 
@@ -43,43 +61,62 @@ evidence/index.json
 scan-summary.json
 ```
 
+As built: the portal accepts one sealed HTML document per run today (the envelope must say `contentType: text/html`). The ZIP with the PDF, the findings and the evidence index is still the target for the worker. After decryption the customer can save the HTML, make a ZIP in the browser (the HTML plus a manifest) and print to PDF.
+
 Encryption:
 - Random 32-byte AES-256-GCM file key.
 - Encrypt the ZIP with AES-256-GCM (12-byte IV, 16-byte auth tag).
 - Wrap the file key with the customer's RSA-OAEP public key (SHA-256).
-- Store one envelope JSON:
+- Store one envelope JSON. As built, this is the body the worker sends to `POST /api/worker/runs/:id/upload` (the first design had other field names):
 
 ```json
 {
-  "v": 1,
-  "alg": "RSA-OAEP-3072+SHA256/AES-256-GCM",
-  "keyId": "key-...",
-  "wrappedKey": "base64",
-  "iv": "base64",
-  "tag": "base64",
-  "sha256": "hex",
-  "ciphertext": "base64 or object-store key"
+  "keyId": "rk_...",
+  "envelope": {
+    "version": 1,
+    "alg": "AES-256-GCM",
+    "keyAlg": "RSA-OAEP-256",
+    "wrappedKey": "base64",
+    "iv": "base64, 12 bytes",
+    "tag": "base64, 16 bytes",
+    "filename": "report.html",
+    "contentType": "text/html",
+    "plaintextSha256": "hex"
+  },
+  "ciphertext": "base64",
+  "sha256": "hex, of the ciphertext"
 }
 ```
 
-- Verify `sha256` before decrypting. Any failure must show a clean error, not partial output.
-- Bundle size limit defaults to 250 MB; larger reports are split into parts with the same scheme.
-- Encrypted bundles live in object storage with server-side encryption as a second layer. The customer-facing path serves only ciphertext.
+- Verify `sha256` before decrypting. Any failure must show a clean error, not partial output. As built: the server checks the length and the SHA-256 of the stored file on every read and refuses to send a damaged one, and the browser checks the SHA-256 of the download, the authentication tag and `plaintextSha256` before it shows anything.
+- Bundle size limit defaults to 250 MB; larger reports are split into parts with the same scheme. As built: the limit is 25 MB of ciphertext and there are no parts.
+- Encrypted bundles live in object storage with server-side encryption as a second layer. The customer-facing path serves only ciphertext. As built: bundles are files in a directory on the web host (`REPORT_STORAGE_DIR`, a Docker volume in `deploy/`). There is no object storage yet. The customer-facing path serves only ciphertext.
+- As built: the portal refuses an upload that is not a sealed bundle (wrong algorithms, wrong field lengths, a hash that does not match, a "ciphertext" that is readable text) or that is sealed to a key that is not the customer's active key (`validateBundleUpload()` in `src/lib/report-delivery.ts`). `docs/WORKER-API.md` has the full contract.
 
 ## 4. 48-hour delivery code
 
 On report completion:
-1. Generate a 12-character Crockford-base32 code (for example `K7QM-3XPD-9RTA`, 60 bits) and a separate high-entropy URL token.
+1. Generate a 12-character Crockford-base32 code (for example `K7QM-3XPD-9RTA`, 60 bits) and a separate high-entropy URL token. As built the token is not drawn at random: it is derived from the id of the delivery row with the server pepper (HMAC-SHA256), so the run page can show the signed-in owner the same link again without the link ever being stored.
 2. Store only `HMAC-SHA256(server_pepper, code)` and `sha256(token)`; never store or log the raw code.
 3. Set `expires_at = now + 48h`, `max_downloads = 5`, `max_attempts = 10`.
 4. Email the owner a link to `/delivery/<token>` plus the code, the expiry timestamp, and the passphrase reminder. No report content in the email.
 5. The code is single-purpose: it authenticates a download of ciphertext. It does not decrypt anything.
-6. Rate-limit by IP, account and delivery id; constant-time comparison; lock and alert after max attempts. A leaked code exposes only encrypted bytes.
-7. After expiry the code and token stop working. The encrypted report remains in the account; a logged-in owner can issue a new 48-hour code at any time. Support cannot decrypt or preview it.
+6. Rate-limit by IP, account and delivery id; constant-time comparison; lock and alert after max attempts. A leaked code exposes only encrypted bytes. As built: 8 tries per 10 minutes per network address and link, with no separate limit per account. After 10 wrong codes the code is locked and the owner gets a notification in the portal.
+7. After expiry the code and token stop working. The encrypted report remains in the account; a logged-in owner can issue a new 48-hour code at any time (as built: at most 6 times per report per hour). Support cannot decrypt or preview it.
 
 Resend / support path:
 - Logged-in owner: "Email me a new code" (new code, new 48-hour window, old code invalidated).
-- Support: can only trigger a reissue after account verification; audit-logged; cannot read report content.
+- Support: can only trigger a reissue after account verification; audit-logged; cannot read report content. As built: staff trigger it on the customer page of the admin console (`/admin/customers/<id>`). The code and the link are mailed to the address of the account only. Staff never see either of them.
+
+As built, how the counters work (`unlockDelivery()` in `src/lib/report-bundle.ts`, `src/components/delivery-unlock.tsx`):
+
+- An unlock is one correct code exchanged for the ciphertext. A code allows 5 of them. The count moves with one conditional update, so requests that arrive together cannot squeeze in a sixth.
+- The passphrase is tried on the key in the browser before the code is sent. A wrong passphrase therefore uses no unlock and is not counted anywhere. After a correct code the browser keeps the ciphertext, so a later mistake can be retried without another unlock.
+- A wrong code is counted. The tenth locks the code. A locked, expired or used-up code is replaced by requesting a new one, which also ends the old code.
+- Nothing is counted when the stored bundle is missing or fails its hash.
+- The delivery mail expires with its code, and a newer code replaces an older mail that has not left yet. The mail body is removed from the outbox once the mail has left. A notification never holds the code or the link: it points at the run page.
+- On a real host `DELIVERY_CODE_PEPPER` must be set to a real secret of 16 characters or more. Without it no code is issued or accepted. Changing it ends every outstanding code and link.
+- Codes that expired or were locked more than 90 days ago are removed by the `retention` job, with their access events.
 
 ## 5. Customer flow
 
@@ -90,12 +127,25 @@ Resend / support path:
 5. Wrong passphrase or tampered bundle: clear error; no partial file; attempt counter.
 6. If the passphrase is lost: the report is unrecoverable. The UI offers a new run or a new report encrypted to a new key, with the data retention rules explained.
 
+As built, the same six steps read:
+
+1. The mail has the subject "Sealed report ready for `<domain>`" (or "New delivery code for `<domain>`"), the code, the moment it expires in UTC, how often it can be used, a button to `/delivery/<token>` and a reminder that the report passphrase is needed and that support never asks for it.
+2. The customer opens the link. There is no `/delivery` page without a token: the code alone leads nowhere.
+3. The page asks for the code and the passphrase. A signed-in owner already has the locked key in the page. Anybody else first loads the recovery kit file. The browser unlocks the private key with the passphrase, and only then sends the code and receives the ciphertext and the envelope. It unwraps the file key and decrypts the HTML.
+4. Actions: preview the HTML in a sandboxed frame, download the HTML exactly as it was sealed, download a ZIP made in the browser (the HTML and a manifest with the hashes), and Print / PDF from a sandboxed frame. There is no server-made PDF and no download of the encrypted file. The page shows the SHA-256 of the sealed bundle and the id of the report key.
+5. A wrong passphrase gives a clear error before the code is sent and is not counted. A wrong code is counted. A tampered or damaged bundle gives a clear error and no partial output.
+6. If the passphrase is lost, reports sealed to that key stay closed. The UI offers to replace the key for future reports and says what happens to the earlier ones. A new report for an old run means a new run.
+
+The decrypted HTML is treated as hostile input, because it holds content from the scanned site: the preview frame has every sandbox restriction, and a content security policy that forbids scripts, network access and forms is injected in front of the document (`hardenReportHtml()` in `apps/web/src/app/delivery/_lib/report-crypto.ts`). The print copy gets the same policy.
+
 ## 6. Data model additions
 
 - `user_keys(id, user_id, key_id, public_key_spki, encrypted_private_key, kdf_salt, kdf_iters, created_at, rotated_from, revoked_at)`
 - `report_bundles(id, run_id, key_id, envelope_json, storage_key, sha256, bytes, created_at, plaintext_deleted_at)`
 - `delivery_codes(id, bundle_id, user_id, code_hmac, token_hash, expires_at, max_downloads, downloads, attempts, locked_at, created_at, last_used_at, ip, user_agent)`
 - `delivery_events(id, delivery_id, kind, ip, user_agent, created_at)` for audit.
+
+As built: these are the Prisma models `UserKey`, `ReportBundle`, `DeliveryCode` and `DeliveryEvent` in `apps/web/prisma/schema.prisma`, with the fields above. `ReportBundle.storageKey` of a new bundle holds a file name, not a path, so the storage directory can be moved. `DeliveryEvent.kind` is one of `unlock`, `wrong_code`, `locked`, `bundle_missing` or `bundle_damaged`.
 
 ## 7. Email requirements
 
@@ -104,6 +154,14 @@ Resend / support path:
 - Link uses HTTPS; code is text, never a query parameter.
 - Bounce handling: mark the email invalid, show "email bounced" in the account, allow the owner to update the address.
 - Optional encrypted ZIP attachment only if under 10 MB and the customer enables it; the same passphrase is required.
+
+As built (`apps/web/src/lib/email-sender.ts`, `src/app/api/webhooks/resend`):
+
+- The delivery mail carries the domain, the code, the link and the expiry. It carries no findings, no evidence and no severity counts. The code is in the body, never in the link.
+- The link is built from `AUTH_URL`, so it is HTTPS when that is the public https address of the portal.
+- Bounce handling: Resend reports a bounce or a complaint to `/api/webhooks/resend`. The address goes on a suppression list and gets no further mail, the customer gets a notice in the portal, and the final report card on the run page says that the mail with the code did not arrive. This needs `RESEND_WEBHOOK_SECRET` and the webhook registered in Resend. A customer cannot change the address of the account in the portal yet.
+- Attachments are not built.
+- The sending domain with SPF, DKIM and DMARC, and the monitored abuse mailbox, are set up outside the code. They are open items in `docs/TODO.md` and `docs/ABUSE-RESPONSE.md`.
 
 ## 8. Edge cases
 
@@ -121,6 +179,18 @@ Resend / support path:
 | Abuse / brute force | Attempt and rate limits; lock; alert; audit |
 | Legal hold / deletion request | Delete ciphertext and codes; note that we cannot decrypt it either |
 
+As built, per case:
+
+- **Customer has no key at completion.** This cannot happen in the normal path, and there is no `pending_key` state. A run can only be queued with an active report key and is only handed to a worker while one exists. If the key is missing when the run is next in line, the run stays queued, the customer gets a mail that asks for a passphrase, and the run is cancelled at no cost after 7 days. An upload without an active key is refused, and a run cannot end as complete or partial without an uploaded bundle.
+- **Code expired, code leaked, key rotated.** As in the table. A leaked link plus code gives ciphertext and no key.
+- **Passphrase forgotten.** Reports sealed to that key stay closed. The customer can replace the key for future reports. Sealed-mode deletion is not built.
+- **Tampered or truncated bundle.** The server refuses to send it, counts nothing against the code and writes an audit row (`bundle.integrity_failed`). The browser checks again before it shows anything. There is no alert beyond the audit row and the server log.
+- **Very large bundle.** Not built: the limit is 25 MB of ciphertext and there are no parts.
+- **Mobile.** The download is a Blob made in the browser. Nothing is decrypted on the server.
+- **Attachments.** Not built: link and code only.
+- **Abuse / brute force.** Rate limit per address and link, a lock after 10 wrong codes with a notice to the owner, and an access event for every unlock and every wrong code.
+- **Legal hold / deletion request.** There is no tool for this in the portal. The retention job never deletes a report: it removes old codes and reports files without a row and rows without a file.
+
 ## 9. Acceptance tests
 
 - Browser key setup, passphrase change, recovery-kit import.
@@ -131,6 +201,8 @@ Resend / support path:
 - Email content contains no findings/evidence/severity; contains code, expiry and passphrase reminder.
 - Reissue invalidates the old code; audit rows written.
 - Sealed mode deletes raw findings/transcripts after encryption and the report still decrypts.
+
+As built: the portal side of this list is covered by the tests in `apps/web/tests` (`unit/sealed-crypto.test.mjs`, `unit/sealed-delivery.test.mjs`, `api/sealed-delivery.test.mjs`, `api/sealed-key.test.mjs`, `api/sealed-reissue.test.mjs`, `api/sealed-retention.test.mjs`, `e2e/sealed-delivery.spec.mjs`). They cover key setup in a browser, the recovery kit on a device that is not signed in, the encrypt and decrypt round trip, a wrong passphrase, tampered ciphertext, the code counters (correct, wrong, expired, used up, locked), that no raw code or link is stored, reissue with its audit row, key replacement and a report made of hostile HTML. Not covered because not built: a passphrase change, PDF and JSON inside the bundle, and sealed mode. The check of the worker's run directory and logs for plaintext belongs to the worker.
 
 ## 10. Dependencies and phasing
 

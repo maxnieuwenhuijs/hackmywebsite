@@ -1,35 +1,156 @@
+import Link from "next/link";
+import type { Prisma } from "@prisma/client";
+import { requireAdmin } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { formatUsd } from "@/lib/pricing";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
+import { isRemovedDomain } from "@/lib/verification";
+import { CARD, EmptyState, FlashFromParams, INPUT, PageHeader, Pager, StatusChip, TABLE_HEAD, hrefWith, pageFrom, utcDate } from "@/components/admin/ui";
+import { accountsUnderHold } from "../abuse/containment";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminCustomersPage() {
-  const users = await prisma.user.findMany({
-    orderBy: { createdAt: "desc" },
-    take: 50,
-    include: { wallet: true, _count: { select: { runs: true, domains: true } } },
-  });
+const PAGE_SIZE = 50;
+
+const ERROR: Record<string, string> = {
+  run: "That run does not exist.",
+};
+
+export default async function AdminCustomersPage({ searchParams }: { searchParams: Promise<{ q?: string; page?: string; error?: string }> }) {
+  await requireAdmin();
+  const params = await searchParams;
+  const q = (params.q || "").trim().slice(0, 190);
+  const page = pageFrom(params.page);
+
+  // One box finds an account by its address or name, by one of its domains, or by a run id.
+  const where: Prisma.UserWhereInput = q
+    ? {
+        OR: [
+          { email: { contains: q } },
+          { name: { contains: q } },
+          { id: q },
+          { domains: { some: { hostname: { contains: q.toLowerCase() } } } },
+          { runs: { some: { id: q } } },
+        ],
+      }
+    : {};
+
+  const [total, users] = await Promise.all([
+    prisma.user.count({ where }),
+    prisma.user.findMany({
+      where,
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        role: true,
+        createdAt: true,
+        wallet: { select: { balanceCents: true, heldCents: true } },
+        _count: { select: { runs: true, domains: true } },
+      },
+    }),
+  ]);
+  const ids = users.map((user) => user.id);
+  const [held, domainRows] = await Promise.all([
+    // Accounts with an open hold on the account, on one of their runs or on one of their hosts.
+    accountsUnderHold(ids),
+    // A domain the customer removed stays as a row (with its proofs), but is not one of the account's domains any more.
+    ids.length ? prisma.domain.findMany({ where: { userId: { in: ids } }, select: { userId: true, evidence: true } }) : [],
+  ]);
+  const removedOf = new Map<string, number>();
+  for (const row of domainRows) if (isRemovedDomain(row)) removedOf.set(row.userId, (removedOf.get(row.userId) ?? 0) + 1);
+
   return (
     <div>
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Customers</h1>
-      <p className="mt-2 text-sm text-slate-500">Accounts, balance and activity.</p>
-      <div className="mt-6 overflow-x-auto rounded-[2px] border border-slate-200 bg-white">
-        <table className="w-full min-w-[680px] text-left text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500"><tr><th className="px-4 py-3">Email</th><th className="px-4 py-3">Role</th><th className="px-4 py-3">Balance</th><th className="px-4 py-3">Held</th><th className="px-4 py-3">Runs</th><th className="px-4 py-3">Domains</th></tr></thead>
-          <tbody className="divide-y divide-slate-100">
-            {users.map((user) => (
-              <tr key={user.id}>
-                <td className="px-4 py-3 text-slate-700">{user.email}</td>
-                <td className="px-4 py-3 text-xs text-slate-500">{user.role}</td>
-                <td className="px-4 py-3 font-mono text-xs">{formatUsd(user.wallet?.balanceCents || 0)}</td>
-                <td className="px-4 py-3 font-mono text-xs">{formatUsd(user.wallet?.heldCents || 0)}</td>
-                <td className="px-4 py-3 text-xs">{user._count.runs}</td>
-                <td className="px-4 py-3 text-xs">{user._count.domains}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <PageHeader
+        eyebrow="Customers"
+        title="Every account."
+        lead="Find an account by email, name, domain or run id. A customer page shows balance, domains and runs, never report content."
+      />
+
+      <FlashFromParams params={params} ok={{}} error={ERROR} />
+
+      <form method="get" className={`mt-6 flex flex-wrap items-end gap-3 ${CARD} p-5`}>
+        <label className="block min-w-0 flex-1">
+          <span className="text-xs font-medium text-slate-700">Search</span>
+          <input
+            name="q"
+            type="search"
+            defaultValue={q}
+            placeholder="name@company.com, example.com or a run id"
+            className={`${INPUT} mt-1.5`}
+          />
+        </label>
+        <button type="submit" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
+          Search
+        </button>
+        {q ? (
+          <Link href="/admin/customers" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>
+            Clear
+          </Link>
+        ) : null}
+      </form>
+
+      <div className={`mt-6 overflow-hidden ${CARD}`}>
+        {users.length === 0 ? (
+          <EmptyState
+            icon="group"
+            title={q ? "No account matches" : "No accounts yet"}
+            text={q ? "Try part of the address, the bare domain, or the full run id." : "Accounts appear here after their first sign-in."}
+          />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className={TABLE_HEAD}>
+                <tr>
+                  <th className="px-4 py-3">Account</th>
+                  <th className="px-4 py-3">Role</th>
+                  <th className="px-4 py-3">Balance</th>
+                  <th className="px-4 py-3">Held</th>
+                  <th className="px-4 py-3">Runs</th>
+                  <th className="px-4 py-3">Domains</th>
+                  <th className="px-4 py-3">Joined</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {users.map((user) => (
+                  <tr key={user.id} className="hover:bg-slate-50">
+                    <td className="px-4 py-3">
+                      <Link className="font-medium text-slate-900 hover:text-blue-700" href={`/admin/customers/${user.id}`}>
+                        {user.email || "no address"}
+                      </Link>
+                      {user.name ? <p className="mt-0.5 text-xs text-slate-500">{user.name}</p> : null}
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        <StatusChip tone={user.role === "ADMIN" ? "busy" : "neutral"}>{user.role === "ADMIN" ? "Staff" : "Customer"}</StatusChip>
+                        {held.has(user.id) ? (
+                          <span data-under-hold={user.id}>
+                            <StatusChip tone="wait">Under hold</StatusChip>
+                          </span>
+                        ) : null}
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-slate-700">{formatUsd(user.wallet?.balanceCents || 0)}</td>
+                    <td className="px-4 py-3 text-slate-700">{formatUsd(user.wallet?.heldCents || 0)}</td>
+                    <td className="px-4 py-3 text-slate-700">{user._count.runs}</td>
+                    <td className="px-4 py-3 text-slate-700" data-domains={user._count.domains - (removedOf.get(user.id) ?? 0)}>
+                      {user._count.domains - (removedOf.get(user.id) ?? 0)}
+                      {removedOf.get(user.id) ? <p className="mt-0.5 text-xs text-slate-500">{removedOf.get(user.id)} removed</p> : null}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500">{utcDate(user.createdAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
+
+      <Pager page={page} pageSize={PAGE_SIZE} total={total} noun="accounts" hrefFor={(next) => hrefWith("/admin/customers", { q, page: next })} />
     </div>
   );
 }

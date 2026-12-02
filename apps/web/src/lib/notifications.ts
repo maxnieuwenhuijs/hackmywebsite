@@ -1,9 +1,35 @@
+import type { Notification } from "@prisma/client";
 import { prisma } from "@/lib/db";
+import { kickOutboxRow, queueEmail } from "@/lib/email-sender";
 
-export function emailShell(title: string, body: string, href?: string) {
-  return `<!doctype html><html><body style="margin:0;background:#f8fafc;font-family:Arial,sans-serif;color:#0f172a"><div style="max-width:560px;margin:0 auto;padding:32px 20px"><p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#64748b">hackmywebsite.ai</p><h1 style="font-size:24px;line-height:1.2;margin:18px 0">${title}</h1><p style="font-size:15px;line-height:1.7;color:#334155">${body}</p>${href ? `<p style="margin-top:24px"><a href="${href}" style="display:inline-block;background:#1d4ed8;color:#fff;padding:12px 18px;text-decoration:none;border-radius:2px">Open portal</a></p>` : ""}<p style="margin-top:32px;font-size:12px;color:#94a3b8">Authorized assessments only. This message contains no report content.</p></div></body></html>`;
+// In-app notifications, and the same message by mail when the caller asks for it.
+//
+// A notification never carries a secret: no code and no delivery token in title, body or href.
+// Codes travel by mail only, through queueEmail({ code }).
+
+const COLUMN = 190;
+
+function clip(value: string, max = COLUMN) {
+  const text = String(value ?? "").trim();
+  return text.length > max ? `${text.slice(0, max - 3).trimEnd()}...` : text;
 }
 
+/** What the button in the mail says, from where it leads. */
+function ctaLabel(href: string) {
+  if (href.startsWith("/assessments")) return "Open the assessment";
+  if (href.startsWith("/wallet")) return "Open your balance";
+  if (href.startsWith("/domains")) return "Open your domains";
+  if (href.startsWith("/report-key")) return "Open your report key";
+  if (href.startsWith("/delivery")) return "Open the delivery page";
+  if (href.startsWith("/notifications")) return "Open your notifications";
+  return "Open the portal";
+}
+
+/**
+ * Tell a customer something in the portal. With `email: true` the same message is also
+ * mailed to the account address (house template, queued, retried in the background).
+ * The mail never blocks or fails the caller.
+ */
 export async function notify(input: {
   userId: string;
   kind: string;
@@ -11,28 +37,40 @@ export async function notify(input: {
   body?: string;
   href?: string;
   email?: boolean;
-  to?: string;
-}) {
+}): Promise<Notification> {
+  const title = clip(input.title);
+  // A link that does not fit the column would be cut in half: better none than a broken one.
+  const href = input.href && input.href.length <= COLUMN ? input.href : null;
   const notification = await prisma.notification.create({
     data: {
       userId: input.userId,
-      kind: input.kind,
-      title: input.title,
-      body: input.body,
-      href: input.href,
+      kind: clip(input.kind, 60),
+      title,
+      body: input.body ?? null,
+      href,
     },
   });
-  if (input.email && input.to) {
-    await prisma.emailOutbox.create({
-      data: {
-        userId: input.userId,
-        kind: input.kind,
-        toAddress: input.to,
-        subject: input.title,
-        html: emailShell(input.title, input.body || "", input.href ? `${process.env.NEXT_PUBLIC_APP_URL || ""}${input.href}` : undefined),
-        text: `${input.title}\n\n${input.body || ""}\n\n${input.href ? `${process.env.NEXT_PUBLIC_APP_URL || ""}${input.href}` : ""}`,
-      },
-    });
+
+  if (input.email) {
+    try {
+      const user = await prisma.user.findUnique({ where: { id: input.userId }, select: { email: true } });
+      if (user?.email) {
+        const queued = await queueEmail({
+          kind: input.kind,
+          to: user.email,
+          userId: input.userId,
+          subject: title,
+          title,
+          paragraphs: input.body ? [input.body] : [],
+          cta: href ? { label: ctaLabel(href), href } : undefined,
+          // The caller is often a worker call or a webhook: do not make it wait for the mail provider.
+          sendNow: false,
+        });
+        if (queued.status === "pending") kickOutboxRow(queued.id);
+      }
+    } catch (error) {
+      console.error(`[notify] mail for ${input.kind} was not queued:`, error instanceof Error ? error.message : error);
+    }
   }
   return notification;
 }

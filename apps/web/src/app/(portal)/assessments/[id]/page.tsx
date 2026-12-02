@@ -2,21 +2,134 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { formatUsd } from "@/lib/pricing";
-import { briefingCount, briefingThresholds } from "@/lib/assessments";
+import { supportEmail } from "@/lib/email-sender";
+import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, formatUsd } from "@/lib/pricing";
+import { durationBand, isOpenStatus, isWorkingStatus, parseStopReason, planThresholds, spendPct } from "@/lib/assessments";
+import { queueSentence } from "@/lib/queue";
+import { STOP_GRACE_MS } from "@/lib/run-lifecycle";
 import { thoughtFromEvent } from "@/lib/swarm-agents";
 import { Icon } from "@/components/icon";
+import { FinalReportCard } from "@/components/portal/final-report-card";
 import { SwarmThinking } from "@/components/portal/swarm-thinking";
-import { reissueDeliveryCodeAction } from "../actions";
+import { Explainer } from "@/components/portal/explainer";
+import { BTN_SECONDARY } from "@/lib/ui";
+import { cancelAssessmentAction } from "../actions";
+import { AllowlistNote } from "../allowlist-note";
+import { runLive, type RunLive } from "../live";
+import { StatusChip } from "../status-chip";
 
 export const dynamic = "force-dynamic";
 
-function statusTone(status: string) {
-  if (status === "RUNNING") return "border-blue-200 bg-blue-50 text-blue-700";
-  if (status === "QUEUED") return "border-amber-200 bg-amber-50 text-amber-700";
-  if (status === "COMPLETE") return "border-emerald-200 bg-emerald-50 text-emerald-700";
-  if (status === "FAILED" || status === "CANCELLED") return "border-red-200 bg-red-50 text-red-700";
-  return "border-slate-200 bg-slate-50 text-slate-600";
+type RunView = {
+  id: string;
+  host: string;
+  status: string;
+  chargedCents: number;
+  attempts: number;
+  stopRequestedAt: Date | null;
+  stopReason: string | null;
+};
+
+/**
+ * What a stop order means for the customer. A cancel or a stop by staff ends the run.
+ * A pause for a review and a stop for lack of progress send it back to the queue.
+ */
+function stopSentence(run: RunView): string {
+  const kind = parseStopReason(run.stopReason).kind;
+  if (kind === "hold") return "This run is being paused for a review by our abuse desk. The scanner is told to stop, and the run waits in the queue until the review is closed. The interrupted attempt is not charged.";
+  if (kind === "stall") return "The scanner showed no progress and is told to stop. The run goes back to the queue and is tried again. The interrupted attempt is not charged.";
+  if (kind === "timeout") return "This run passed its time limit and is told to stop. If the scanner hands in a report in time you get a partial result, otherwise the run ends at no charge.";
+  return "A stop was requested. The worker is told to stop and the run ends within ten minutes.";
+}
+
+/** One honest sentence about where the run stands. */
+function statusSentence(run: RunView, live: RunLive): string {
+  switch (run.status) {
+    case "QUEUED":
+      if (live.queue?.state === "held") return "This run is paused for a review by our abuse desk. It keeps its hold and is not charged while it waits.";
+      if (live.queue?.state === "blocked") return queueSentence(live.queue);
+      // The start message is sent for the first start only, so it is promised for that one only.
+      return run.attempts === 0
+        ? "Waiting for a worker. You will get a notification when it starts."
+        : "Waiting for a worker. The run was interrupted and starts again from the beginning when it is its turn.";
+    case "PENDING_VERIFICATION":
+      return "This run waits for a new ownership proof of its domain. Verify the domain again and it takes its place in the queue back.";
+    case "RUNNING":
+      if (run.stopRequestedAt) return stopSentence(run);
+      return "The swarm is running. Briefings appear below as the budget thresholds are reached.";
+    case "REPORTING":
+      if (run.stopRequestedAt) return stopSentence(run);
+      return "The scan is done. The findings are checked against the evidence and the report is written and sealed to your key.";
+    case "COMPLETE":
+      return "The final report is sealed. A code and a link to open it were sent to you by email.";
+    case "PARTIAL":
+      return "The run ended early with a partial result. The report covers what was tested. It is sealed, and a code and a link to open it were sent to you by email.";
+    case "CANCELLED":
+      return run.chargedCents > 0
+        ? "The run was cancelled. The work done before the stop was charged and the rest of the hold is back on your balance."
+        : "The run was cancelled. Nothing was charged and the hold is back on your balance.";
+    case "FAILED":
+      return "The run ended before a report could be sealed. Nothing was charged and the hold is back on your balance.";
+    case "INCONCLUSIVE":
+      return "The run ended without a usable result. Nothing was charged and the hold is back on your balance.";
+    default:
+      return "This run is closed.";
+  }
+}
+
+function Notice({ tone, children }: { tone: "ok" | "problem" | "info"; children: React.ReactNode }) {
+  const dot = tone === "ok" ? "bg-emerald-500" : tone === "problem" ? "bg-red-500" : "bg-blue-500";
+  return (
+    <div className="mt-6 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700" role="status">
+      <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} />
+      <div>{children}</div>
+    </div>
+  );
+}
+
+/**
+ * A clean result and what it did to the price (the rule and the amounts are the money
+ * side's: pricing.isCleanResult and wallet.settleRun). A credit above the review
+ * threshold waits for a decision by staff, and this card says so until it is decided.
+ */
+async function CleanResultCard({ runId, chargedCents, support }: { runId: string; chargedCents: number; support: string }) {
+  const [credit, review] = await Promise.all([
+    prisma.ledgerEntry.findFirst({ where: { runId, kind: "CLEAN_CREDIT" }, orderBy: { createdAt: "desc" }, select: { amountCents: true } }),
+    prisma.refund.findFirst({ where: { runId, reason: "clean_result" }, orderBy: { createdAt: "desc" }, select: { amountCents: true, status: true } }),
+  ]);
+  const state = review?.status === "pending_review" ? "review" : review?.status === "declined" ? "declined" : credit ? "credited" : "none";
+  const chip =
+    state === "review"
+      ? { dot: "bg-amber-400", text: "Credit under review" }
+      : state === "declined"
+        ? { dot: "bg-slate-300", text: "Credit not applied" }
+        : state === "credited"
+          ? { dot: "bg-emerald-500", text: "Credited back" }
+          : { dot: "bg-emerald-500", text: "Clean result" };
+  return (
+    <div className="mt-6 rounded-[2px] border border-slate-200 bg-white p-5" data-clean-result={state}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-sm font-semibold text-slate-900">Clean result</h2>
+        <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-slate-700">
+          <span className={`h-1.5 w-1.5 rounded-full ${chip.dot}`} />
+          {chip.text}
+        </span>
+      </div>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+        Coverage was complete and nothing of medium severity or higher was confirmed. For a clean result we keep at most{" "}
+        {formatUsd(CLEAN_FEE_CENTS)} and credit the rest of the charge back.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+        {state === "review" && review
+          ? `The credit of ${formatUsd(review.amountCents)} is under review: a credit above ${formatUsd(CLEAN_REVIEW_THRESHOLD_CENTS)} is checked by our team before it is added. Until that is decided the charge of ${formatUsd(chargedCents)} stands. You get a message when it is decided, and you do not need to do anything.`
+          : state === "declined" && review
+            ? `We checked this result and did not apply the credit of ${formatUsd(review.amountCents)}, so the charge of ${formatUsd(chargedCents)} stands. Email ${support} and we go through it with you.`
+            : state === "credited" && credit
+              ? `We credited ${formatUsd(credit.amountCents)} back to your balance. This run cost you ${formatUsd(chargedCents)}.`
+              : `This run cost ${formatUsd(chargedCents)}, which is not more than what we keep, so there was nothing to credit back.`}
+      </p>
+    </div>
+  );
 }
 
 export default async function AssessmentDetailPage({
@@ -24,33 +137,39 @@ export default async function AssessmentDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ reissued?: string; error?: string }>;
+  searchParams: Promise<{ reissued?: string; reissue?: string; error?: string; cancel?: string }>;
 }) {
   const user = await requireUser();
   const { id } = await params;
   const query = await searchParams;
   const run = await prisma.run.findFirst({
     where: { id, userId: user.id },
-    include: {
-      briefings: { orderBy: { seq: "asc" } },
-      domain: true,
-      events: { where: { type: "thought" }, orderBy: { seq: "asc" }, take: 100 },
-      bundle: true,
-    },
+    include: { briefings: { orderBy: { seq: "asc" } }, domain: true },
   });
   if (!run) notFound();
-  const deliveryNotification = await prisma.notification.findFirst({
-    where: { userId: user.id, kind: "report_ready", body: { contains: run.id } },
-    orderBy: { createdAt: "desc" },
-  });
-  const deliveryHref = deliveryNotification?.href || null;
-  const devDeliveryCode = process.env.ALLOW_DEV_EMAIL === "1" ? process.env.DEV_DELIVERY_CODE : undefined;
-  const findings = Array.isArray(run.findings) ? run.findings as Array<{ title?: string; severity?: string; status?: string; endpoint?: string }> : [];
-  const thoughts = run.events.map(thoughtFromEvent).filter((event): event is NonNullable<typeof event> => Boolean(event));
-  const thresholds = briefingThresholds(run.customerBudgetCents);
-  const expected = briefingCount(run.customerBudgetCents);
-  const spentPct = Math.min(100, Math.round((run.chargedCents / Math.max(1, run.customerBudgetCents)) * 100));
+
+  const [recent, live, authorization] = await Promise.all([
+    // The newest hundred notes, shown oldest first. The page asks for newer ones by itself.
+    prisma.runEvent.findMany({ where: { runId: run.id, type: "thought" }, orderBy: { seq: "desc" }, take: 100 }),
+    runLive(run),
+    prisma.runAuthorization.findUnique({ where: { runId: run.id }, select: { acceptedAt: true, statementVersion: true, aggressive: true } }),
+  ]);
+  const thoughts = recent.reverse().map(thoughtFromEvent).filter((event): event is NonNullable<typeof event> => Boolean(event));
+  const findings = Array.isArray(run.findings)
+    ? (run.findings as Array<{ title?: string; severity?: string; status?: string; endpoint?: string }>)
+    : [];
+  const thresholds = planThresholds(run.briefingPlan, run.customerBudgetCents);
+  const expected = thresholds.length;
+  // Rounded down, like the briefing thresholds: "50% of cap" means the 50% briefing is due.
+  const spentPct = spendPct(run.chargedCents, run.customerBudgetCents);
+  const open = isOpenStatus(run.status);
+  const working = isWorkingStatus(run.status);
+  const waiting = open && !working;
+  const stop = run.stopRequestedAt ? parseStopReason(run.stopReason) : null;
+  const stopDeadline = run.stopRequestedAt ? new Date(run.stopRequestedAt.getTime() + STOP_GRACE_MS) : null;
+  const band = durationBand(run.customerBudgetCents);
   const isImportantFinding = (severity: string | undefined) => severity === "critical" || severity === "high";
+  const support = supportEmail();
 
   return (
     <div>
@@ -60,31 +179,37 @@ export default async function AssessmentDetailPage({
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{run.host}</h1>
           <p className="mt-1 font-mono text-[11px] text-slate-500">{run.id}</p>
         </div>
-        <span className={`rounded-[2px] border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] ${statusTone(run.status)}`}>{run.status.replaceAll("_", " ")}</span>
+        <StatusChip status={run.status} large />
       </div>
 
-      {query.reissued ? (
-        <div className="mt-6 flex gap-3 rounded-[2px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-          <Icon name="mark_email_read" size={18} />
-          A new delivery code was created. The old code no longer works.
-        </div>
+      {query.reissued ? <Notice tone="ok">A new delivery code was created. The old code no longer works.</Notice> : null}
+      {query.reissue === "limited" ? (
+        <Notice tone="problem">No new code was created: the limit of new codes per hour is reached for this report. The card under Final report says when the next one is possible.</Notice>
       ) : null}
-      {query.error === "report" ? (
-        <div className="mt-6 flex gap-3 rounded-[2px] border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          <Icon name="error" size={18} />
-          This run has no sealed report yet.
-        </div>
+      {query.error === "report" ? <Notice tone="problem">This run has no sealed report yet.</Notice> : null}
+      {query.cancel === "done" ? <Notice tone="ok">The assessment was cancelled before it started. Nothing was charged and the hold is back on your balance.</Notice> : null}
+      {query.cancel === "requested" ? <Notice tone="info">The stop is on its way to the worker. The run ends as soon as it confirms, at the latest in ten minutes.</Notice> : null}
+      {query.cancel === "stopped" ? (
+        <Notice tone="ok">
+          The assessment is stopped.{" "}
+          {run.chargedCents > 0
+            ? "The work done before the stop was charged and the rest of the hold is back on your balance."
+            : "Nothing was charged and the hold is back on your balance."}
+        </Notice>
       ) : null}
+      {query.cancel === "confirm" ? <Notice tone="problem">Tick the box to confirm that you want to stop this assessment.</Notice> : null}
+      {query.cancel === "closed" ? <Notice tone="info">This run was already closed. Nothing changed.</Notice> : null}
+      {query.cancel === "rate" ? <Notice tone="problem">Too many requests. Try again in a while.</Notice> : null}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           ["Depth", run.tier, "assessment mode"],
-          ["Budget cap", formatUsd(run.customerBudgetCents), "held while active"],
-          ["Charged", formatUsd(run.chargedCents), "customer view"],
+          ["Budget cap", formatUsd(run.customerBudgetCents), open ? "held while the run is open" : "hold released"],
+          ["Charged", formatUsd(run.chargedCents), waiting ? "nothing yet" : working ? "used so far" : "final amount"],
           ["Briefings", `${run.briefingsSent} / ${expected}`, thresholds.map((pct) => `${pct}%`).join(" · ")],
         ].map(([label, value, note]) => (
           <div key={label} className="rounded-[2px] border border-slate-200 bg-white p-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-500">{label}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{label}</p>
             <p className="mt-2 text-xl font-semibold text-slate-900">{value}</p>
             <p className="mt-1 text-xs text-slate-500">{note}</p>
           </div>
@@ -93,17 +218,79 @@ export default async function AssessmentDetailPage({
 
       <div className="mt-6 rounded-[2px] border border-slate-200 bg-white p-5">
         <div className="flex items-center justify-between text-xs text-slate-500"><span>Progress</span><span>{spentPct}% of cap</span></div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-blue-700 transition-all" style={{ width: `${spentPct}%` }} /></div>
-        <p className="mt-3 text-xs text-slate-500">
-          {run.status === "QUEUED" ? "Waiting for a worker. You will get a notification when it starts." : run.status === "RUNNING" ? "The swarm is running. Briefings appear below as the budget thresholds are reached." : run.status === "COMPLETE" ? "The final report is sealed and will be delivered by email." : "This run is not active."}
-        </p>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-linear-to-r from-blue-600 to-blue-500 transition-all duration-700" style={{ width: `${spentPct}%` }} /></div>
+        <p className="mt-3 text-xs text-slate-500">{statusSentence(run, live)}</p>
       </div>
+
+      {run.status === "COMPLETE" && run.cleanCert === true ? <CleanResultCard runId={run.id} chargedCents={run.chargedCents} support={support} /> : null}
+
+      {waiting && live.queue ? (
+        <div className="mt-6 rounded-[2px] border border-slate-200 bg-white p-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Queue</p>
+          {live.queue.state === "in-line" && live.queue.position !== null ? (
+            <>
+              <p className="mt-2 text-xl font-semibold text-slate-900">
+                Position {live.queue.position} of {live.queue.total}
+              </p>
+              <p className="mt-1 text-sm text-slate-600">
+                {live.queue.workers === 0
+                  ? "Estimated start: not known while the scanner is offline. Your place is kept."
+                  : live.queue.etaText
+                    ? `Estimated start: in ${live.queue.etaText}.`
+                    : "Estimated start: as soon as the worker picks it up, usually within a minute."}
+              </p>
+              <p className="mt-3 text-xs leading-5 text-slate-500">
+                The queue is first in, first out. The estimate is based on how long the runs in front of yours usually take, and it
+                moves as they finish. Once it starts, a {band.label} run usually takes {band.typical}.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="mt-2 text-sm leading-6 text-slate-700">{queueSentence(live.queue)}</p>
+              {live.queue.state === "parked" ? (
+                <Link className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:underline" href="/domains">
+                  Verify the domain again <Icon name="arrow_forward" size={15} />
+                </Link>
+              ) : null}
+              {live.queue.state === "blocked" && live.queue.blocker === "report-key" ? (
+                <Link className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:underline" href="/report-key">
+                  Set a report passphrase <Icon name="arrow_forward" size={15} />
+                </Link>
+              ) : null}
+            </>
+          )}
+        </div>
+      ) : null}
+
+      <Explainer
+        title="What happens during this run"
+        open={run.status === "QUEUED"}
+        items={[
+          {
+            icon: "summarize",
+            title: "Live briefings",
+            text: `At ${thresholds.map((pct) => `${pct}%`).join(", ")} of the budget you get a short update with what has been found so far, here and by email. Briefings are preliminary.`,
+          },
+          {
+            icon: "fact_check",
+            title: "Checked and sealed",
+            text: "When the scan ends, the findings are checked against the evidence. The report is then encrypted to your key.",
+          },
+          {
+            icon: "lock_open",
+            title: "Delivered to you only",
+            text: "We email a 48-hour code. You open the report in your browser with your passphrase.",
+          },
+        ]}
+      />
 
       <div className="mt-6">
         <SwarmThinking
           runId={run.id}
           initialThoughts={thoughts}
           initialStatus={run.status}
+          initialTotal={live.total}
+          initialVersion={live.version}
         />
       </div>
 
@@ -111,30 +298,27 @@ export default async function AssessmentDetailPage({
         <section className="space-y-6">
           <div className="rounded-[2px] border border-slate-200 bg-white">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <div><h2 className="text-sm font-semibold text-slate-900">Live findings</h2><p className="mt-1 text-xs text-slate-500">Current snapshot. The final report contains the evidence.</p></div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500">{findings.length} found</span>
+              <div><h2 className="text-sm font-semibold text-slate-900">Live findings</h2><p className="mt-1 text-xs text-slate-500">Title, endpoint, severity and status. The evidence is in the sealed final report.</p></div>
+              <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{findings.length} found</span>
             </div>
             {findings.length === 0 ? (
-              <p className="px-5 py-8 text-sm text-slate-500">No findings yet. The swarm will publish a briefing when the threshold is reached.</p>
+              <p className="px-5 py-8 text-sm text-slate-500">
+                {open ? "No findings yet. The list fills as the swarm reports them." : "No findings were recorded for this run."}
+              </p>
             ) : (
               <div className="divide-y divide-slate-100">
                 {findings.map((finding, index) => (
-                  <div key={`${finding.title}-${index}`} className={`flex flex-wrap items-start justify-between gap-3 px-5 py-4 ${isImportantFinding(finding.severity) ? "border-l-2 border-red-400 bg-red-50/40" : ""}`}>
+                  <div key={`${finding.title}-${index}`} className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className={`text-sm font-medium ${isImportantFinding(finding.severity) ? "text-red-800 underline decoration-red-300 underline-offset-4" : "text-slate-900"}`}>{finding.title || "Untitled finding"}</p>
-                        {isImportantFinding(finding.severity) ? (
-                          <span className="inline-flex items-center gap-1 rounded-[2px] border border-red-300 bg-red-100 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-red-700">
-                            <Icon name="warning" size={11} />
-                            warning
-                          </span>
-                        ) : null}
-                      </div>
-                      <p className="mt-1 font-mono text-[10px] text-slate-500">{finding.endpoint || "endpoint not recorded"}</p>
+                      <p className="text-sm font-medium text-slate-900">{finding.title || "Untitled finding"}</p>
+                      <p className="mt-1 break-all font-mono text-[11px] text-slate-500">{finding.endpoint || "endpoint not recorded"}</p>
                     </div>
                     <div className="flex gap-2">
-                      <span className={`rounded-[2px] border px-2 py-1 font-mono text-[10px] uppercase ${isImportantFinding(finding.severity) ? "border-red-200 bg-red-50 text-red-700" : "border-slate-200 bg-slate-50 text-slate-600"}`}>{finding.severity || "info"}</span>
-                      <span className="rounded-[2px] border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-[10px] uppercase text-slate-600">{finding.status || "confirmed"}</span>
+                      <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2 py-1 text-xs font-medium capitalize text-slate-700">
+                        <span className={`h-1.5 w-1.5 rounded-full ${isImportantFinding(finding.severity) ? "bg-red-500" : finding.severity === "medium" ? "bg-amber-400" : "bg-slate-300"}`} />
+                        {finding.severity || "info"}
+                      </span>
+                      <span className="rounded-[2px] border border-slate-200 bg-slate-50 px-2 py-1 text-xs capitalize text-slate-600">{(finding.status || "confirmed").toLowerCase()}</span>
                     </div>
                   </div>
                 ))}
@@ -143,7 +327,7 @@ export default async function AssessmentDetailPage({
           </div>
 
           <div className="rounded-[2px] border border-slate-200 bg-white">
-            <div className="border-b border-slate-200 px-5 py-4"><h2 className="text-sm font-semibold text-slate-900">Briefings</h2><p className="mt-1 text-xs text-slate-500">Short updates while the run is active.</p></div>
+            <div className="border-b border-slate-200 px-5 py-4"><h2 className="text-sm font-semibold text-slate-900">Briefings</h2><p className="mt-1 text-xs text-slate-500">Short updates each time the budget passes a threshold.</p></div>
             {run.briefings.length === 0 ? (
               <p className="px-5 py-8 text-sm text-slate-500">No briefing yet.</p>
             ) : (
@@ -152,7 +336,7 @@ export default async function AssessmentDetailPage({
                   <article key={briefing.id} className="rounded-[2px] border border-slate-200 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-sm font-semibold text-slate-900">{briefing.title}</p>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-blue-700">Briefing {briefing.seq} of {expected}</span>
+                      <span className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">Briefing {briefing.seq} of {expected}</span>
                     </div>
                     {briefing.summary ? <p className="mt-2 text-sm leading-6 text-slate-600">{briefing.summary}</p> : null}
                     {Array.isArray(briefing.findings) && briefing.findings.length > 0 ? (
@@ -162,7 +346,7 @@ export default async function AssessmentDetailPage({
                         ))}
                       </div>
                     ) : null}
-                    <p className="mt-3 text-[11px] text-slate-400">Generated {briefing.createdAt.toLocaleString("en-GB")} · preliminary</p>
+                    <p className="mt-3 text-[11px] text-slate-400">At {briefing.thresholdPct}% of the budget · {briefing.createdAt.toLocaleString("en-GB")} · preliminary</p>
                   </article>
                 ))}
               </div>
@@ -175,57 +359,79 @@ export default async function AssessmentDetailPage({
             <h2 className="text-sm font-semibold text-slate-900">Target</h2>
             <p className="mt-2 break-all text-sm text-slate-600">{run.url}</p>
             <p className="mt-2 text-xs text-slate-500">Verified domain: {run.domain.hostname}</p>
-            <p className="mt-1 text-xs text-slate-500">Verification valid until {run.domain.expiresAt?.toLocaleDateString("en-GB") || "not recorded"}</p>
+            <p className="mt-1 text-xs text-slate-500">Ownership proof valid until {run.domain.expiresAt?.toLocaleDateString("en-GB") || "not recorded"}</p>
+            {authorization ? (
+              <p className="mt-1 text-xs text-slate-500">
+                Authorized by you on {authorization.acceptedAt.toLocaleDateString("en-GB")}
+                {authorization.aggressive ? ", including tests that change data" : ""}. We keep this record with the run.
+              </p>
+            ) : null}
           </div>
+
           <div className="rounded-[2px] border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">Final report</h2>
-            {run.bundle ? (
-              <>
+            <h2 className="text-sm font-semibold text-slate-900">Where the scan comes from</h2>
+            <div className="mt-2">
+              <AllowlistNote forRun assignedIp={run.egressIp} assignedRange={run.egressRange} />
+            </div>
+          </div>
+
+          <FinalReportCard runId={run.id} userId={user.id} />
+
+          {open ? (
+            <div className="rounded-[2px] border border-slate-200 bg-white p-5">
+              <h2 className="text-sm font-semibold text-slate-900">Need to stop?</h2>
+              {stop ? (
                 <p className="mt-2 text-sm leading-6 text-slate-500">
-                  The sealed bundle is encrypted to your report key. The server stores ciphertext only.
+                  {stop.kind === "cancel"
+                    ? "A stop was requested"
+                    : stop.kind === "hold"
+                      ? "This run is being paused for a review"
+                      : stop.kind === "stall"
+                        ? "The scanner was told to stop and start over"
+                        : "This run is being stopped"}
+                  {run.stopRequestedAt ? ` at ${run.stopRequestedAt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : ""}.{" "}
+                  {stop.kind === "hold" || stop.kind === "stall" ? "It goes back to the queue" : "It ends"} as soon as the worker
+                  confirms{stopDeadline ? `, at the latest at ${stopDeadline.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : ""}.
                 </p>
-                {deliveryHref ? (
-                  <Link href={deliveryHref} className="mt-4 inline-flex items-center gap-2 rounded-[2px] bg-blue-700 px-3 py-2 text-xs font-medium text-white hover:bg-blue-800">
-                    <Icon name="lock_open" size={15} />
-                    Open sealed report
-                  </Link>
-                ) : (
-                  <p className="mt-3 text-xs text-slate-500">Check your notifications and email for the delivery link.</p>
-                )}
-                {devDeliveryCode ? (
-                  <p className="mt-3 rounded-[2px] border border-amber-200 bg-amber-50 p-2 font-mono text-[10px] text-amber-800">
-                    Local delivery code: {devDeliveryCode}
-                  </p>
-                ) : null}
-                <p className="mt-3 text-[11px] text-slate-400">The delivery code expires after 48 hours. Your passphrase is required to decrypt.</p>
-                <form action={reissueDeliveryCodeAction} className="mt-3">
+              ) : (
+                <form action={cancelAssessmentAction} className="mt-2">
                   <input type="hidden" name="runId" value={run.id} />
-                  <button className="inline-flex items-center gap-2 rounded-[2px] border border-slate-300 px-3 py-2 text-xs text-slate-700 hover:border-slate-500" type="submit">
-                    <Icon name="mail" size={15} />
-                    Email me a new code
+                  <p className="text-sm leading-6 text-slate-500">
+                    {waiting
+                      ? "This run has not started. Cancelling it costs nothing and the full hold goes back to your balance."
+                      : `The worker stops within ten minutes. The work done so far is charged (${formatUsd(run.chargedCents)} at this moment) and the rest of the hold is released.`}
+                  </p>
+                  <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
+                    <input type="checkbox" name="confirm" required className="mt-0.5" />
+                    <span>{waiting ? "Yes, cancel this assessment." : "Yes, stop this assessment and charge the work done."}</span>
+                  </label>
+                  <button className={`${BTN_SECONDARY} mt-3 px-3 py-2 text-xs`} type="submit">
+                    <Icon name="stop_circle" size={15} />
+                    {waiting ? "Cancel assessment" : "Stop assessment"}
                   </button>
                 </form>
-              </>
-            ) : run.status === "COMPLETE" ? (
-              <>
-                <p className="mt-2 text-sm leading-6 text-slate-500">
-                  The run is complete. Set a report passphrase to seal the report if that was not done before the run finished.
-                </p>
-                <Link className="mt-4 inline-flex items-center gap-2 rounded-[2px] border border-slate-300 px-3 py-2 text-xs text-slate-700 hover:border-slate-500" href="/report-key">
-                  <Icon name="key" size={15} />
-                  Set report passphrase
-                </Link>
-              </>
-            ) : (
-              <p className="mt-2 text-sm leading-6 text-slate-500">
-                The report will be sealed and delivered after the run completes. We send a 48-hour code and you decrypt it in the browser.
+              )}
+              <p className="mt-3 text-[11px] leading-5 text-slate-400">
+                Questions about this run? Mail{" "}
+                <a className="text-blue-700 hover:underline" href={`mailto:${support}?subject=Run%20${run.id}`}>
+                  {support}
+                </a>{" "}
+                with the run id.
               </p>
-            )}
-          </div>
-          <div className="rounded-[2px] border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">Need to stop?</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-500">Contact support with the run id. We can cancel between steps and release the remaining hold.</p>
-          </div>
+            </div>
+          ) : null}
+
+          {open ? null : (
+            <div className="rounded-[2px] border border-slate-200 bg-white p-5">
+              <h2 className="text-sm font-semibold text-slate-900">Run again?</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-500">
+                This run is closed. A new assessment of the same domain starts from the form, with its own budget cap.
+              </p>
+              <Link className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:underline" href="/assessments/new">
+                New assessment <Icon name="arrow_forward" size={15} />
+              </Link>
+            </div>
+          )}
         </aside>
       </div>
     </div>

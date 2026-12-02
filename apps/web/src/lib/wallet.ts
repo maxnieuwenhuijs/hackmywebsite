@@ -1,73 +1,532 @@
+import { randomUUID } from "node:crypto";
+import type { Payment, Prisma, Refund, Run, Wallet } from "@prisma/client";
+import { audit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
-import { availableWalletCents } from "@/lib/assessments";
+import {
+  HOLD_RELEASE_GRACE_DAYS,
+  MAX_TOPUP_CENTS,
+  MIN_TOPUP_CENTS,
+  availableCents,
+  budgetProblem,
+  computeSettlement,
+  creditExpiryDate,
+  dueLotReminders,
+  formatUsd,
+  internalCapCents,
+  planHoldRelease,
+  planLotConsumption,
+  planLotExpiry,
+} from "@/lib/pricing";
+import type { SettlementStatus } from "@/lib/pricing";
+
+// The wallet: every cent that moves, moves here.
+//
+// Three rules hold for every function in this file.
+//
+// 1. One writer at a time. Each mutation runs in its own READ COMMITTED transaction
+//    that first locks the customer's wallet row (SELECT ... FOR UPDATE). Whatever it
+//    reads after that is current, and two requests for the same customer queue up
+//    instead of overwriting each other.
+// 2. Increments, never absolute values. The wallet row is only ever changed through
+//    post(), which adds and subtracts.
+// 3. The ledger is the wallet. Every ledger row moves the available amount
+//    (balance minus held) by exactly its amountCents, and balanceAfterCents is the
+//    available amount after that row. So the rows of a customer always add up to
+//    what they can spend, and the remainders of their credit lots add up to the balance.
+//
+// The numbers themselves (what a run costs, which lot is used first, what expires)
+// are decided by the pure functions in pricing.ts.
+
+type Tx = Prisma.TransactionClient;
+
+type LockedWallet = {
+  id: string;
+  userId: string;
+  balanceCents: number;
+  heldCents: number;
+  /** Timestamp of the last ledger row written in this transaction, to keep rows in order. */
+  lastLedgerAt?: number;
+};
+
+type LedgerKind = "TOPUP" | "HOLD" | "CHARGE" | "RELEASE" | "CLEAN_CREDIT" | "REFUND" | "EXPIRY" | "ADJUSTMENT";
+
+type LedgerRow = {
+  kind: LedgerKind;
+  amountCents: number;
+  runId?: string | null;
+  meta?: Record<string, unknown>;
+};
+
+export type WalletErrorCode =
+  | "INVALID_AMOUNT"
+  | "INVALID_COST"
+  | "INSUFFICIENT_BALANCE"
+  | "BUDGET_OUT_OF_RANGE"
+  | "DOMAIN_NOT_VERIFIED"
+  | "DOMAIN_EXPIRED"
+  | "TARGET_MISMATCH"
+  | "RUN_NOT_FOUND"
+  | "USER_NOT_FOUND"
+  | "PAYMENT_NOT_FOUND"
+  | "PAYMENT_MISMATCH"
+  | "PAYMENT_NOT_REFUNDABLE"
+  | "REFUND_FAILED_BEFORE"
+  | "REFUND_EXCEEDS"
+  | "REFUND_NOT_FOUND"
+  | "ALREADY_DECIDED"
+  | "ADJUSTMENT_EXCEEDS"
+  | "OWN_ACCOUNT"
+  | "REASON_REQUIRED";
+
+/** A refusal with a reason the caller can show. Check with isWalletError(), not instanceof. */
+export class WalletError extends Error {
+  code: WalletErrorCode;
+
+  constructor(code: WalletErrorCode, message: string) {
+    super(message);
+    this.name = "WalletError";
+    this.code = code;
+  }
+}
+
+export function isWalletError(error: unknown): error is WalletError {
+  return Boolean(error) && (error as { name?: unknown }).name === "WalletError" && typeof (error as { code?: unknown }).code === "string";
+}
+
+/** Statuses from which a run can still be settled. */
+export const SETTLEABLE_RUN_STATUSES = ["QUEUED", "RUNNING", "REPORTING", "PENDING_VERIFICATION"] as const;
+
+/**
+ * Refund.status values.
+ * Card refunds: pending, then succeeded or not_sent (the provider did not take it when
+ * we sent it; the credit went straight back). A refund the provider took and reports
+ * as failed later becomes failed (it waits in the admin queue), then failed_handled.
+ * Clean credits: pending_review, approved, declined.
+ * Disputes: disputed, dispute_won, dispute_lost.
+ * Only pending and succeeded count as money that went, or is going, back to the card.
+ */
+const CARD_REFUND_STATES = ["pending", "succeeded"];
+
+/** A refund the provider reported as failed after taking it, handled by staff or not yet. */
+const FAILED_REFUND_STATES = ["failed", "failed_handled"];
+
+/** Refund.reason of a refund that was made at the payment provider, not by us. */
+const PROVIDER_REFUND_REASON = "Refunded at the payment provider";
+
+/**
+ * Audit action that marks a credit lot (target `lot:<id>`) whose date was set when a hold
+ * released it. The wallet page explains such a date and the reminders leave the lot alone.
+ */
+export const KEPT_ACTION = "credit.kept";
+
+/** Start of Refund.reason for a failed refund the provider reported that we have no row for. */
+export const UNRECORDED_REFUND_FAILURE = "Failed at the payment provider, not in our records";
+
+const TX_OPTIONS = { isolationLevel: "ReadCommitted" as const, maxWait: 15_000, timeout: 30_000 };
+
+// ------------------------------------------------------------------ plumbing
+
+function asObject(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
+}
+
+/**
+ * Refusals by the database that mean "run the transaction again": a deadlock, a lock
+ * wait that timed out, a write conflict, and MariaDB's "Record has changed since last
+ * read" (a row was changed by someone else after this transaction had read it). The
+ * last one should not happen to a READ COMMITTED transaction at all; it is retried so
+ * that money never depends on that.
+ */
+function retryable(error: unknown): boolean {
+  const code = (error as { code?: unknown } | null)?.code;
+  const message = error instanceof Error ? error.message : String(error);
+  return code === "P2034" || /deadlock|lock wait timeout|write conflict|record has changed since last read/i.test(message);
+}
 
 export async function ensureWallet(userId: string) {
-  return prisma.wallet.upsert({
-    where: { userId },
-    update: {},
-    create: { userId, balanceCents: 0 },
+  const existing = await prisma.wallet.findUnique({ where: { userId } });
+  if (existing) return existing;
+  try {
+    return await prisma.wallet.create({ data: { userId, balanceCents: 0 } });
+  } catch (error) {
+    // Lost a race with another request that created it, or the account does not exist.
+    const again = await prisma.wallet.findUnique({ where: { userId } });
+    if (again) return again;
+    const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
+    if (!user) throw new WalletError("USER_NOT_FOUND", "Account not found");
+    throw error;
+  }
+}
+
+async function lockWallet(tx: Tx, userId: string): Promise<LockedWallet> {
+  const rows = await tx.$queryRaw<Array<{ id: string; userId: string; balanceCents: number | bigint; heldCents: number | bigint }>>`
+    SELECT id, userId, balanceCents, heldCents FROM \`Wallet\` WHERE userId = ${userId} FOR UPDATE`;
+  if (!rows.length) throw new WalletError("USER_NOT_FOUND", "Wallet not found");
+  return {
+    id: rows[0].id,
+    userId: rows[0].userId,
+    balanceCents: Number(rows[0].balanceCents),
+    heldCents: Number(rows[0].heldCents),
+  };
+}
+
+/**
+ * Run `work` alone for this customer: wallet row locked, fresh reads.
+ *
+ * The transaction is READ COMMITTED, so every statement in it sees what is committed
+ * at that moment. That matters on MariaDB, where the default level (REPEATABLE READ
+ * with innodb_snapshot_isolation) refuses to update a row that someone else changed
+ * after the transaction read it: a worker heartbeat on a run row would then fail the
+ * settlement of that run. Here it does not.
+ *
+ * When the database asks for a restart (see retryable), the whole transaction runs
+ * again, up to three times. `work` can therefore run more than once: it must do all
+ * its writing through `tx` and keep nothing from an earlier attempt.
+ */
+async function withWallet<T>(userId: string, work: (tx: Tx, wallet: LockedWallet) => Promise<T>): Promise<T> {
+  await ensureWallet(userId);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await prisma.$transaction(async (tx) => work(tx, await lockWallet(tx, userId)), TX_OPTIONS);
+    } catch (error) {
+      if (attempt >= 3 || !retryable(error)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 40 * attempt));
+    }
+  }
+}
+
+/**
+ * The only place that changes a wallet row. Applies the rows to the locked wallet
+ * with increments and writes them to the ledger, each with the available amount
+ * after it. HOLD and RELEASE move the held amount, every other kind moves the balance.
+ */
+async function post(tx: Tx, wallet: LockedWallet, rows: LedgerRow[]): Promise<void> {
+  const entries = rows.filter((row) => row.amountCents !== 0);
+  if (!entries.length) return;
+  let balanceDelta = 0;
+  let heldDelta = 0;
+  for (const row of entries) {
+    if (!Number.isInteger(row.amountCents)) throw new WalletError("INVALID_AMOUNT", "Ledger amounts are whole cents");
+    if (row.kind === "HOLD" || row.kind === "RELEASE") heldDelta -= row.amountCents;
+    else balanceDelta += row.amountCents;
+  }
+  if (wallet.balanceCents + balanceDelta < 0 || wallet.heldCents + heldDelta < 0) {
+    throw new WalletError("INVALID_AMOUNT", "This would make the wallet negative");
+  }
+  await tx.wallet.update({
+    where: { id: wallet.id },
+    data: { balanceCents: { increment: balanceDelta }, heldCents: { increment: heldDelta } },
+  });
+  let available = wallet.balanceCents - wallet.heldCents;
+  let at = Math.max(Date.now(), (wallet.lastLedgerAt ?? 0) + 1);
+  for (const row of entries) {
+    available += row.amountCents;
+    await tx.ledgerEntry.create({
+      data: {
+        userId: wallet.userId,
+        runId: row.runId ?? null,
+        kind: row.kind,
+        amountCents: row.amountCents,
+        balanceAfterCents: available,
+        meta: (row.meta ?? undefined) as Prisma.InputJsonValue | undefined,
+        createdAt: new Date(at),
+      },
+    });
+    wallet.lastLedgerAt = at;
+    at += 1;
+  }
+  wallet.balanceCents += balanceDelta;
+  wallet.heldCents += heldDelta;
+}
+
+/** Cents taken out of credit lots, by the top-up the lot belongs to (null: credit without a top-up). */
+type LotShare = { paymentId: string | null; cents: number };
+
+/**
+ * Take cents out of the customer's lots, the lot of one payment first when given, then
+ * oldest first. Returns what no lot covered. `taken`, when given, collects where the cents
+ * came from, in the order they were taken.
+ */
+async function takeFromLots(tx: Tx, userId: string, cents: number, firstPaymentId?: string | null, taken?: LotShare[]): Promise<number> {
+  if (cents <= 0) return 0;
+  const lots = await tx.creditLot.findMany({ where: { userId, remainingCents: { gt: 0 } } });
+  const linked = firstPaymentId ? lots.filter((lot) => lot.paymentId === firstPaymentId) : [];
+  const others = firstPaymentId ? lots.filter((lot) => lot.paymentId !== firstPaymentId) : lots;
+  const paymentOf = new Map(lots.map((lot) => [lot.id, lot.paymentId]));
+  let left = cents;
+  for (const group of [linked, others]) {
+    if (left <= 0 || !group.length) continue;
+    const plan = planLotConsumption(group, left);
+    for (const take of plan.takes) {
+      await tx.creditLot.update({ where: { id: take.id }, data: { remainingCents: take.remainingCents } });
+      taken?.push({ paymentId: paymentOf.get(take.id) ?? null, cents: take.takeCents });
+    }
+    left = plan.unallocatedCents;
+  }
+  return left;
+}
+
+/** Shares per top-up, in the order each top-up was first taken from. Credit without a top-up is left out. */
+function sharesByPayment(shares: LotShare[]): Array<{ paymentId: string; cents: number }> {
+  const out: Array<{ paymentId: string; cents: number }> = [];
+  for (const share of shares) {
+    if (!share.paymentId || share.cents <= 0) continue;
+    const known = out.find((entry) => entry.paymentId === share.paymentId);
+    if (known) known.cents += share.cents;
+    else out.push({ paymentId: share.paymentId, cents: share.cents });
+  }
+  return out;
+}
+
+async function addLot(tx: Tx, input: { userId: string; cents: number; source: string; paymentId?: string | null; expiresAt?: Date }) {
+  return tx.creditLot.create({
+    data: {
+      userId: input.userId,
+      cents: input.cents,
+      remainingCents: input.cents,
+      source: input.source,
+      paymentId: input.paymentId ?? null,
+      expiresAt: input.expiresAt ?? creditExpiryDate(),
+    },
   });
 }
 
+async function cardRefundedSoFar(tx: Tx, paymentId: string): Promise<number> {
+  const rows = await tx.refund.findMany({
+    where: { paymentId, status: { in: CARD_REFUND_STATES } },
+    select: { amountCents: true },
+  });
+  return rows.reduce((sum, row) => sum + row.amountCents, 0);
+}
+
+/**
+ * Tell the customer about a money event: a notice in the portal and the same message
+ * by mail. Every caller in this file calls it once per event, after the transaction
+ * that made the event true has committed, so a repeated job run or a second webhook
+ * delivery never mails twice. A notice that cannot be written is logged, never thrown:
+ * the money has already moved.
+ */
+async function tell(input: { userId: string; kind: string; title: string; body?: string; href?: string }) {
+  try {
+    // Loaded here, not at the top: the mail side is not needed to move money.
+    const { notify } = await import("@/lib/notifications");
+    await notify({ ...input, email: true });
+  } catch (error) {
+    console.error("[wallet] notification failed", error instanceof Error ? error.message : error);
+  }
+}
+
+function tellExpired(userId: string, cents: number) {
+  return tell({
+    userId,
+    kind: "credit_expired",
+    title: "Credit expired",
+    body: `${formatUsd(cents)} of unused credit passed its 42 days and was removed from your balance.`,
+    href: "/wallet",
+  });
+}
+
+function dateLabel(value: Date) {
+  return value.toLocaleDateString("en-GB");
+}
+
+function supportAddress() {
+  return (process.env.SUPPORT_EMAIL || "hello@hackmywebsite.ai").trim();
+}
+
+// ------------------------------------------------------------------- top-ups
+
+/**
+ * Credit a payment to its owner, exactly once. The payment row is claimed with a
+ * conditional PENDING to PAID update inside the wallet lock, so a second delivery
+ * of the same webhook, a retry or a concurrent re-sync changes nothing.
+ */
+export async function creditPayment(input: {
+  paymentId: string;
+  paymentIntentId?: string | null;
+  raw?: Record<string, unknown>;
+}): Promise<{ credited: boolean; payment: Payment; availableCents: number }> {
+  const found = await prisma.payment.findUnique({ where: { id: input.paymentId } });
+  if (!found) throw new WalletError("PAYMENT_NOT_FOUND", "Payment not found");
+  if (!Number.isInteger(found.amountCents) || found.amountCents <= 0) {
+    throw new WalletError("INVALID_AMOUNT", "Payment amount is not valid");
+  }
+  return withWallet(found.userId, async (tx, wallet) => {
+    const fresh = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
+    let paymentIntentId = fresh.paymentIntentId ? null : input.paymentIntentId || null;
+    if (paymentIntentId) {
+      const taken = await tx.payment.findFirst({ where: { paymentIntentId, id: { not: found.id } }, select: { id: true } });
+      if (taken) paymentIntentId = null;
+    }
+    const raw = { ...asObject(fresh.raw), ...(input.raw ?? {}) };
+    const claimed = await tx.payment.updateMany({
+      where: { id: found.id, status: "PENDING" },
+      data: {
+        status: "PAID",
+        ...(paymentIntentId ? { paymentIntentId } : {}),
+        raw: raw as Prisma.InputJsonValue,
+      },
+    });
+    if (claimed.count !== 1) {
+      const payment = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
+      return { credited: false, payment, availableCents: availableCents(wallet) };
+    }
+    await addLot(tx, { userId: found.userId, cents: found.amountCents, source: found.provider, paymentId: found.id });
+    await post(tx, wallet, [
+      { kind: "TOPUP", amountCents: found.amountCents, meta: { paymentId: found.id, provider: found.provider } },
+    ]);
+    const payment = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
+    return { credited: true, payment, availableCents: availableCents(wallet) };
+  });
+}
+
+/**
+ * Record a payment and credit it. Safe to repeat: the provider id is unique and a
+ * payment that is already credited is returned as it is.
+ */
 export async function creditTopup(input: {
   userId: string;
   cents: number;
   provider: string;
   providerId: string;
   meta?: Record<string, unknown>;
-}) {
-  if (!Number.isInteger(input.cents) || input.cents < 5_000) throw new Error("Minimum top-up is $50");
+}): Promise<Payment> {
+  if (!Number.isInteger(input.cents) || input.cents < MIN_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Minimum top-up is $50");
+  if (input.cents > MAX_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Maximum top-up is $100,000");
   await ensureWallet(input.userId);
-  const existing = await prisma.payment.findUnique({ where: { providerId: input.providerId } });
-  if (existing?.status === "PAID") return existing;
-  return prisma.$transaction(async (tx) => {
-    const wallet = await tx.wallet.findUniqueOrThrow({ where: { userId: input.userId } });
-    const payment = existing
-      ? await tx.payment.update({ where: { id: existing.id }, data: { status: "PAID", raw: input.meta as object } })
-      : await tx.payment.create({
-          data: {
-            userId: input.userId,
-            provider: input.provider,
-            providerId: input.providerId,
-            amountCents: input.cents,
-            status: "PAID",
-            raw: input.meta as object,
-          },
-        });
-    await tx.creditLot.create({
+  let payment = await prisma.payment.findUnique({ where: { providerId: input.providerId } });
+  if (!payment) {
+    try {
+      payment = await prisma.payment.create({
+        data: {
+          userId: input.userId,
+          provider: input.provider,
+          providerId: input.providerId,
+          amountCents: input.cents,
+          status: "PENDING",
+          raw: (input.meta ?? {}) as Prisma.InputJsonValue,
+        },
+      });
+    } catch (error) {
+      payment = await prisma.payment.findUnique({ where: { providerId: input.providerId } });
+      if (!payment) throw error;
+    }
+  }
+  if (payment.userId !== input.userId || payment.amountCents !== input.cents) {
+    throw new WalletError("PAYMENT_MISMATCH", "This payment is recorded for another account or amount");
+  }
+  if (payment.status !== "PENDING") return payment;
+  return (await creditPayment({ paymentId: payment.id, raw: input.meta })).payment;
+}
+
+/**
+ * The payment row for a checkout that is about to start. Written under the wallet lock,
+ * so two presses on the top-up button at the same moment get the same row: when the
+ * customer already has a payment of this provider for the same amount that is still
+ * PENDING and younger than `reuseWithinMs`, that one is returned (reused: true). The
+ * caller then sends the customer back to the checkout that is already open instead of
+ * opening a second one. With `reuseWithinMs` 0 a new row is always written.
+ */
+export async function openTopupPayment(input: {
+  userId: string;
+  cents: number;
+  provider: string;
+  reuseWithinMs: number;
+}): Promise<{ payment: Payment; reused: boolean }> {
+  if (!Number.isInteger(input.cents) || input.cents < MIN_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Minimum top-up is $50");
+  if (input.cents > MAX_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Maximum top-up is $100,000");
+  return withWallet(input.userId, async (tx) => {
+    if (input.reuseWithinMs > 0) {
+      const recent = await tx.payment.findFirst({
+        where: {
+          userId: input.userId,
+          provider: input.provider,
+          status: "PENDING",
+          amountCents: input.cents,
+          createdAt: { gte: new Date(Date.now() - input.reuseWithinMs) },
+        },
+        orderBy: { createdAt: "desc" },
+      });
+      if (recent) return { payment: recent, reused: true };
+    }
+    const payment = await tx.payment.create({
       data: {
         userId: input.userId,
-        cents: input.cents,
-        remainingCents: input.cents,
-        source: input.provider,
-        expiresAt: new Date(Date.now() + 42 * 24 * 60 * 60 * 1000),
-      },
-    });
-    const balance = wallet.balanceCents + input.cents;
-    await tx.wallet.update({ where: { userId: input.userId }, data: { balanceCents: balance } });
-    await tx.ledgerEntry.create({
-      data: {
-        userId: input.userId,
-        kind: "TOPUP",
+        provider: input.provider,
+        providerId: `pending_${randomUUID()}`,
         amountCents: input.cents,
-        balanceAfterCents: balance - wallet.heldCents,
-        meta: { paymentId: payment.id, provider: input.provider },
+        status: "PENDING",
+        raw: { stage: "creating" },
       },
     });
-    return tx.payment.findUniqueOrThrow({ where: { id: payment.id } });
+    return { payment, reused: false };
   });
 }
 
+/**
+ * Close a payment that will never be paid (checkout expired, cancelled or failed).
+ * Only a PENDING payment changes, and a FAILED payment can never be credited later.
+ */
+export async function failPayment(input: { paymentId: string; reason: string }): Promise<{ changed: boolean }> {
+  const found = await prisma.payment.findUnique({ where: { id: input.paymentId } });
+  if (!found) throw new WalletError("PAYMENT_NOT_FOUND", "Payment not found");
+  return withWallet(found.userId, async (tx) => {
+    const fresh = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
+    const raw = { ...asObject(fresh.raw), checkoutUrl: null, reason: input.reason, closedAt: new Date().toISOString() };
+    const closed = await tx.payment.updateMany({
+      where: { id: found.id, status: "PENDING" },
+      data: { status: "FAILED", raw: raw as Prisma.InputJsonValue },
+    });
+    return { changed: closed.count === 1 };
+  });
+}
+
+/**
+ * Add provider facts to a payment: the payment intent, a receipt link. Runs under
+ * the wallet lock, so a note that arrives together with the credit is never lost.
+ */
+export async function annotatePayment(input: {
+  paymentId: string;
+  paymentIntentId?: string | null;
+  receiptUrl?: string | null;
+  raw?: Record<string, unknown>;
+}): Promise<void> {
+  const found = await prisma.payment.findUnique({ where: { id: input.paymentId } });
+  if (!found) throw new WalletError("PAYMENT_NOT_FOUND", "Payment not found");
+  await withWallet(found.userId, async (tx) => {
+    const fresh = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
+    const data: Prisma.PaymentUncheckedUpdateInput = {
+      raw: { ...asObject(fresh.raw), ...(input.raw ?? {}), ...(input.receiptUrl ? { receiptUrl: input.receiptUrl } : {}) } as Prisma.InputJsonValue,
+    };
+    if (input.receiptUrl && input.receiptUrl.length <= 190) data.invoiceUrl = input.receiptUrl;
+    if (input.paymentIntentId && !fresh.paymentIntentId) {
+      const taken = await tx.payment.findFirst({ where: { paymentIntentId: input.paymentIntentId, id: { not: fresh.id } }, select: { id: true } });
+      if (!taken) data.paymentIntentId = input.paymentIntentId;
+    }
+    await tx.payment.update({ where: { id: fresh.id }, data });
+  });
+}
+
+/** The local payment provider: credit at once, no money involved. Callers gate it with devFlag("ALLOW_DEV_PAYMENTS"). */
 export async function topUpDev(userId: string, cents: number) {
   return creditTopup({
     userId,
     cents,
     provider: "dev",
-    providerId: `dev-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    providerId: `dev-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
     meta: { mode: "local" },
   });
 }
 
+// --------------------------------------------------------------------- holds
+
+/**
+ * Queue a run and hold its budget cap, or refuse. The check and the hold happen
+ * under the wallet lock, so parallel requests cannot hold more than is there.
+ * Credit that has expired is taken off first: it cannot pay for a new run.
+ * `inTx` runs in the same transaction, for rows that must exist with the run. It must
+ * write through its `tx` only: the transaction can be run again after a deadlock.
+ */
 export async function createRunWithHold(input: {
   userId: string;
   domainId: string;
@@ -78,18 +537,25 @@ export async function createRunWithHold(input: {
   aggressive: boolean;
   customerBudgetCents: number;
   internalCapCents: number;
-}) {
-  return prisma.$transaction(async (tx) => {
-    const wallet = await tx.wallet.findUnique({ where: { userId: input.userId } });
-    const available = availableWalletCents(wallet);
-    if (available < input.customerBudgetCents) throw new Error("Insufficient balance");
+  inTx?: (tx: Prisma.TransactionClient, run: Run) => Promise<void>;
+}): Promise<Run> {
+  if (budgetProblem(input.customerBudgetCents)) {
+    throw new WalletError("BUDGET_OUT_OF_RANGE", "The budget must be between $50 and $10,000");
+  }
+  const cap = internalCapCents(input.customerBudgetCents);
+  let expiredCents = 0;
+  const queued = await withWallet(input.userId, async (tx, wallet) => {
+    expiredCents = (await applyExpiry(tx, wallet, new Date())).expiredCents;
+    if (wallet.balanceCents - wallet.heldCents < input.customerBudgetCents) {
+      throw new WalletError("INSUFFICIENT_BALANCE", "Insufficient balance");
+    }
     const domain = await tx.domain.findFirst({
       where: { id: input.domainId, userId: input.userId, status: "VERIFIED" },
     });
-    if (!domain) throw new Error("Domain is not verified");
-    if (domain.expiresAt && domain.expiresAt < new Date()) throw new Error("Domain verification expired");
+    if (!domain) throw new WalletError("DOMAIN_NOT_VERIFIED", "Domain is not verified");
+    if (domain.expiresAt && domain.expiresAt < new Date()) throw new WalletError("DOMAIN_EXPIRED", "Domain verification expired");
     if (domain.hostname !== input.host && domain.hostname !== `www.${input.host}` && `www.${domain.hostname}` !== input.host) {
-      throw new Error("Target does not match verified domain");
+      throw new WalletError("TARGET_MISMATCH", "Target does not match verified domain");
     }
     const run = await tx.run.create({
       data: {
@@ -102,25 +568,1231 @@ export async function createRunWithHold(input: {
         engine: "SWARM",
         status: "QUEUED",
         customerBudgetCents: input.customerBudgetCents,
-        internalCapCents: input.internalCapCents,
+        internalCapCents: cap,
         language: "en",
         briefingPlan: {},
       },
     });
-    await tx.wallet.update({
-      where: { userId: input.userId },
-      data: { heldCents: { increment: input.customerBudgetCents } },
-    });
-    await tx.ledgerEntry.create({
-      data: {
-        userId: input.userId,
-        runId: run.id,
+    await post(tx, wallet, [
+      {
         kind: "HOLD",
         amountCents: -input.customerBudgetCents,
-        balanceAfterCents: available - input.customerBudgetCents,
+        runId: run.id,
         meta: { tier: input.tier, budgetCents: input.customerBudgetCents },
       },
-    });
+    ]);
+    if (input.inTx) await input.inTx(tx, run);
     return run;
   });
+  // Only reached when the hold was placed, so the expiry that went with it is final.
+  if (expiredCents > 0) await tellExpired(input.userId, expiredCents);
+  return queued;
+}
+
+// ---------------------------------------------------------------- settlement
+
+export type SettleRunInput = {
+  runId: string;
+  status: "COMPLETE" | "PARTIAL" | "FAILED" | "CANCELLED" | "INCONCLUSIVE";
+  internalCostCents: number;
+  /** From isCleanResult(), honoured for COMPLETE only. */
+  clean?: boolean;
+  /** An abuse stop without valid authorization costs nothing. */
+  waiveCharge?: boolean;
+  source: "worker" | "admin" | "customer" | "system" | "mock";
+  runData?: { findings?: unknown; coverage?: unknown; error?: string | null };
+  inTx?: (tx: Prisma.TransactionClient, run: Run) => Promise<void>;
+};
+
+export type SettleRunResult = {
+  settled: boolean;
+  run: Run;
+  chargedCents: number;
+  cleanCreditCents: number;
+  releasedCents: number;
+  availableCents: number;
+};
+
+/**
+ * Finish a run and settle its money, exactly once.
+ *
+ * In one transaction: lock the wallet, move the run from QUEUED, RUNNING, REPORTING
+ * or PENDING_VERIFICATION to the final status (a compare-and-set, so a repeat finds
+ * nothing to move), release the hold, charge min(cap, ceil(cost x 12.5)) for a
+ * metered status, apply the clean-result credit, take the charge out of the oldest
+ * credit lots and write RELEASE, CHARGE and CLEAN_CREDIT rows.
+ *
+ * A repeat, or a run that was already finished, returns settled: false and moves no money.
+ *
+ * chargedCents is what the customer pays for the run after a credit that was applied
+ * now. A clean-result credit above $250 is not applied: it becomes a Refund row with
+ * status pending_review and the full charge stands until an admin decides.
+ *
+ * The run row gets: status, chargedCents, internalCostCents, cleanCert (COMPLETE only),
+ * finishedAt, heartbeatAt, leaseExpiresAt null and whatever runData carries. Everything
+ * else about the run (egress, notifications, delivery) belongs to the caller, inside
+ * inTx or after. When inTx throws, the whole settlement is undone. inTx must write
+ * through its `tx` only: the transaction can be run again after a deadlock.
+ *
+ * The run row may be written by others while this runs (a worker heartbeat, progress):
+ * the transaction is READ COMMITTED and the status change is a compare-and-set, so
+ * such a write does not fail the settlement, and the settlement overwrites nothing
+ * but the columns listed above.
+ */
+export async function settleRun(input: SettleRunInput): Promise<SettleRunResult> {
+  const cost = input.internalCostCents;
+  if (typeof cost !== "number" || !Number.isFinite(cost) || cost < 0) {
+    throw new WalletError("INVALID_COST", "internalCostCents must be a number of cents, zero or more");
+  }
+  const internalCost = Math.ceil(cost);
+  const first = await prisma.run.findUnique({ where: { id: input.runId }, select: { userId: true } });
+  if (!first) throw new WalletError("RUN_NOT_FOUND", "Run not found");
+
+  let reviewCents = 0;
+  let kept = { cents: 0, until: new Date(0) };
+  const result = await withWallet(first.userId, async (tx, wallet): Promise<SettleRunResult> => {
+    reviewCents = 0;
+    kept = { cents: 0, until: new Date(0) };
+    const current = await tx.run.findUnique({ where: { id: input.runId } });
+    if (!current) throw new WalletError("RUN_NOT_FOUND", "Run not found");
+    const active = (SETTLEABLE_RUN_STATUSES as readonly string[]).includes(current.status);
+    const unsettled = (run: Run): SettleRunResult => ({
+      settled: false,
+      run,
+      chargedCents: run.chargedCents,
+      cleanCreditCents: 0,
+      releasedCents: 0,
+      availableCents: availableCents(wallet),
+    });
+    if (!active) return unsettled(current);
+
+    const plan = computeSettlement({
+      status: input.status as SettlementStatus,
+      budgetCents: current.customerBudgetCents,
+      internalCostCents: internalCost,
+      clean: input.clean,
+      waiveCharge: input.waiveCharge,
+      maxChargeCents: wallet.balanceCents,
+    });
+    const intended = computeSettlement({
+      status: input.status as SettlementStatus,
+      budgetCents: current.customerBudgetCents,
+      internalCostCents: internalCost,
+      clean: input.clean,
+      waiveCharge: input.waiveCharge,
+    });
+    const released = Math.min(current.customerBudgetCents, wallet.heldCents);
+
+    const finishedAt = new Date();
+    const data: Prisma.RunUncheckedUpdateManyInput = {
+      status: input.status,
+      chargedCents: plan.netChargeCents,
+      internalCostCents: internalCost,
+      cleanCert: input.status === "COMPLETE" ? plan.clean : null,
+      finishedAt,
+      heartbeatAt: finishedAt,
+      leaseExpiresAt: null,
+    };
+    if (input.runData?.findings !== undefined && input.runData.findings !== null) data.findings = input.runData.findings as Prisma.InputJsonValue;
+    if (input.runData?.coverage !== undefined && input.runData.coverage !== null) data.coverage = input.runData.coverage as Prisma.InputJsonValue;
+    if (input.runData?.error !== undefined) data.error = input.runData.error === null ? null : String(input.runData.error).slice(0, 4000);
+
+    const moved = await tx.run.updateMany({
+      where: { id: current.id, status: { in: [...SETTLEABLE_RUN_STATUSES] } },
+      data,
+    });
+    if (moved.count !== 1) return unsettled(await tx.run.findUniqueOrThrow({ where: { id: current.id } }));
+
+    const charged: LotShare[] = [];
+    const unallocated = await takeFromLots(tx, current.userId, plan.netChargeCents, null, charged);
+
+    // What the hold gives back and the charge did not use. Where that credit is at or
+    // past the end of its 42 days it stays valid for a week from now, so a run that
+    // ends after the date never hands the hold back only for it to expire.
+    const backCents = Math.max(0, released - plan.netChargeCents);
+    const lotsNow = backCents > 0 ? await tx.creditLot.findMany({ where: { userId: current.userId, remainingCents: { gt: 0 } } }) : [];
+    const keep = planHoldRelease(lotsNow, { now: finishedAt, stillHeldCents: wallet.heldCents - released, releasedCents: backCents });
+    for (const part of keep.keeps) {
+      const lot = lotsNow.find((entry) => entry.id === part.id);
+      if (!lot) continue;
+      let keptLotId = lot.id;
+      if (part.wholeLot) {
+        await tx.creditLot.update({ where: { id: lot.id }, data: { expiresAt: keep.until } });
+      } else {
+        // Only part of this lot came back from the hold: that part gets a lot of its own
+        // with the new date, the rest keeps the date it had.
+        await tx.creditLot.update({ where: { id: lot.id }, data: { remainingCents: { decrement: part.keepCents } } });
+        const split = await tx.creditLot.create({
+          data: {
+            userId: lot.userId,
+            cents: part.keepCents,
+            remainingCents: part.keepCents,
+            source: lot.source,
+            paymentId: lot.paymentId,
+            expiresAt: keep.until,
+            createdAt: lot.createdAt,
+          },
+        });
+        keptLotId = split.id;
+      }
+      // The mark by which the wallet page and the reminders know this lot's date was set by a release.
+      await audit({
+        actor: "system",
+        action: KEPT_ACTION,
+        target: `lot:${keptLotId}`,
+        userId: current.userId,
+        meta: {
+          runId: current.id,
+          cents: part.keepCents,
+          until: keep.until.toISOString(),
+          was: lot.expiresAt.toISOString(),
+          ...(part.wholeLot ? {} : { splitFrom: lot.id }),
+        },
+        tx,
+        ip: null,
+        userAgent: null,
+      });
+    }
+
+    const meta = { source: input.source, status: input.status };
+    await post(tx, wallet, [
+      {
+        kind: "RELEASE",
+        amountCents: released,
+        runId: current.id,
+        meta: keep.totalCents > 0 ? { ...meta, graceCents: keep.totalCents, graceUntil: keep.until.toISOString() } : meta,
+      },
+      {
+        kind: "CHARGE",
+        amountCents: -plan.grossChargeCents,
+        runId: current.id,
+        meta: { ...meta, ...(input.waiveCharge ? { waived: true } : {}), ...(unallocated ? { unallocatedCents: unallocated } : {}) },
+      },
+      { kind: "CLEAN_CREDIT", amountCents: plan.cleanCreditCents, runId: current.id, meta: { ...meta, keptCents: plan.keepCents } },
+    ]);
+
+    if (plan.reviewCreditCents > 0) {
+      const review = await tx.refund.create({
+        data: {
+          userId: current.userId,
+          runId: current.id,
+          amountCents: plan.reviewCreditCents,
+          reason: "clean_result",
+          status: "pending_review",
+        },
+      });
+      // The top-ups whose credit paid this charge, in the order it was taken. An approved
+      // credit goes back to them (cleanCreditParts), so it is unused credit of those top-ups
+      // and staff can send it to the card with an ordinary refund.
+      const paidFrom = sharesByPayment(charged);
+      await audit({
+        actor: "system",
+        action: "clean_credit.review_needed",
+        target: `refund:${review.id}`,
+        userId: current.userId,
+        meta: {
+          runId: current.id,
+          creditCents: plan.reviewCreditCents,
+          chargeCents: plan.grossChargeCents,
+          ...(paidFrom.length ? { paidFrom } : {}),
+        },
+        tx,
+        ip: null,
+        userAgent: null,
+      });
+    }
+
+    // Books that were already off before this run: say so instead of hiding it.
+    const holdGap = current.customerBudgetCents - released;
+    const chargeGap = intended.grossChargeCents - plan.grossChargeCents;
+    if (holdGap > 0 || chargeGap > 0 || unallocated > 0) {
+      await audit({
+        actor: "system",
+        action: "wallet.shortfall",
+        target: `run:${current.id}`,
+        userId: current.userId,
+        meta: { missingHoldCents: holdGap, unchargedCents: chargeGap, unallocatedLotCents: unallocated },
+        tx,
+        ip: null,
+        userAgent: null,
+      });
+    }
+
+    const run = await tx.run.findUniqueOrThrow({ where: { id: current.id } });
+    if (input.inTx) await input.inTx(tx, run);
+    reviewCents = plan.reviewCreditCents;
+    kept = { cents: keep.totalCents, until: keep.until };
+    return {
+      settled: true,
+      run,
+      chargedCents: plan.netChargeCents,
+      cleanCreditCents: plan.cleanCreditCents,
+      releasedCents: released,
+      availableCents: availableCents(wallet),
+    };
+  });
+
+  // The money side of a clean result, told once: this code is only reached by the one
+  // call that settled the run. Everything else about the run is the caller's to tell.
+  if (result.settled && result.cleanCreditCents > 0) {
+    await tell({
+      userId: result.run.userId,
+      kind: "clean_credit",
+      title: `Clean result: ${formatUsd(result.cleanCreditCents)} credited back`,
+      body: `The assessment of ${result.run.host} came back clean: coverage was complete and nothing of medium severity or higher was confirmed. We kept ${formatUsd(result.chargedCents)} and credited ${formatUsd(result.cleanCreditCents)} back to your balance.`,
+      href: `/assessments/${result.run.id}`,
+    });
+  } else if (result.settled && reviewCents > 0) {
+    await tell({
+      userId: result.run.userId,
+      kind: "clean_credit_review",
+      title: "Clean result credit is being checked",
+      body: `The assessment of ${result.run.host} came back clean. The credit of ${formatUsd(reviewCents)} is above $250, so our team checks it before it is added. You get a message when that is decided, and you do not need to do anything.`,
+      href: `/assessments/${result.run.id}`,
+    });
+  }
+  // Credit that came back from the hold with a new date: the customer is told that date, once.
+  if (result.settled && kept.cents > 0) {
+    await tell({
+      userId: result.run.userId,
+      kind: "credit_kept",
+      title: `Released credit stays valid until ${dateLabel(kept.until)}`,
+      body: `${formatUsd(kept.cents)} came back from the hold for your assessment of ${result.run.host}. The 42 days of that credit were over or nearly over, so it stays valid for ${HOLD_RELEASE_GRACE_DAYS} more days, until ${dateLabel(kept.until)}. Queue an assessment before then to use it.`,
+      href: "/wallet",
+    });
+  }
+  return result;
+}
+
+/**
+ * How an approved clean credit is split over new credit lots. It goes back to the top-ups
+ * whose credit paid the run's charge (settleRun wrote them down when the credit went to
+ * review): the credit taken last first, and never more per top-up than was taken from it.
+ * So the credit counts as unused credit of those top-ups, and when the customer wants it
+ * on their card staff refund it from such a top-up like any other unused credit. Only a
+ * top-up of this customer that is still PAID takes a part. Whatever is left, and the whole
+ * credit when there is no such record, is credit of its own.
+ */
+async function cleanCreditParts(tx: Tx, refund: Refund): Promise<LotShare[]> {
+  const marker = await tx.auditLog.findFirst({
+    where: { target: `refund:${refund.id}`, action: "clean_credit.review_needed" },
+    orderBy: { createdAt: "asc" },
+    select: { meta: true },
+  });
+  const listed = asObject(marker?.meta).paidFrom;
+  const shares: Array<{ paymentId: string; cents: number }> = [];
+  for (const entry of Array.isArray(listed) ? listed : []) {
+    const share = asObject(entry);
+    if (typeof share.paymentId === "string" && typeof share.cents === "number" && Number.isInteger(share.cents) && share.cents > 0) {
+      shares.push({ paymentId: share.paymentId, cents: share.cents });
+    }
+  }
+  const paid = shares.length
+    ? await tx.payment.findMany({
+        where: { id: { in: shares.map((share) => share.paymentId) }, userId: refund.userId, status: "PAID" },
+        select: { id: true },
+      })
+    : [];
+  const usable = new Set(paid.map((payment) => payment.id));
+  const parts: LotShare[] = [];
+  let left = refund.amountCents;
+  for (const share of [...shares].reverse()) {
+    if (left <= 0) break;
+    if (!usable.has(share.paymentId)) continue;
+    const cents = Math.min(left, share.cents);
+    parts.push({ paymentId: share.paymentId, cents });
+    left -= cents;
+  }
+  if (left > 0) parts.push({ paymentId: null, cents: left });
+  return parts;
+}
+
+/**
+ * Decide a clean-result credit that waited for review (Refund.status pending_review).
+ * Approve: the credit is added as fresh 42-day credit of the top-ups that paid for the
+ * run (cleanCreditParts) and the run's charge drops to what we keep. Decline: nothing
+ * moves. Either way the customer is told and the decision is audited. A second decision
+ * is refused.
+ */
+export async function decideCleanCredit(input: {
+  refundId: string;
+  approve: boolean;
+  actor: string;
+  /** The account the staff member is signed in with, when the caller knows it. */
+  actorUserId?: string | null;
+  note?: string;
+}): Promise<{ refund: Refund; creditedCents: number; availableCents: number }> {
+  const found = await prisma.refund.findUnique({ where: { id: input.refundId } });
+  if (!found || found.reason !== "clean_result") throw new WalletError("REFUND_NOT_FOUND", "Review item not found");
+  // Nobody decides a credit on their own account: compared by id and by the address in the actor, as adjustWallet does.
+  const owner = await prisma.user.findUnique({ where: { id: found.userId }, select: { email: true } });
+  const actorEmail = input.actor.startsWith("admin:") ? input.actor.slice("admin:".length).trim().toLowerCase() : "";
+  if ((input.actorUserId && input.actorUserId === found.userId) || (actorEmail && actorEmail === (owner?.email || "").trim().toLowerCase())) {
+    throw new WalletError("OWN_ACCOUNT", "Staff cannot decide a credit on their own account");
+  }
+  const result = await withWallet(found.userId, async (tx, wallet) => {
+    const claimed = await tx.refund.updateMany({
+      where: { id: found.id, status: "pending_review" },
+      data: { status: input.approve ? "approved" : "declined" },
+    });
+    if (claimed.count !== 1) throw new WalletError("ALREADY_DECIDED", "This credit was already decided");
+    if (input.approve) {
+      for (const part of await cleanCreditParts(tx, found)) {
+        await addLot(tx, { userId: found.userId, cents: part.cents, source: "clean_credit", paymentId: part.paymentId });
+      }
+      await post(tx, wallet, [
+        { kind: "CLEAN_CREDIT", amountCents: found.amountCents, runId: found.runId, meta: { refundId: found.id, reviewed: true } },
+      ]);
+      if (found.runId) {
+        await tx.run.updateMany({
+          where: { id: found.runId, chargedCents: { gte: found.amountCents } },
+          data: { chargedCents: { decrement: found.amountCents } },
+        });
+      }
+    }
+    await audit({
+      actor: input.actor,
+      action: input.approve ? "clean_credit.approve" : "clean_credit.decline",
+      target: `refund:${found.id}`,
+      userId: found.userId,
+      meta: { runId: found.runId, cents: found.amountCents, ...(input.note ? { note: input.note.slice(0, 500) } : {}) },
+      tx,
+    });
+    const refund = await tx.refund.findUniqueOrThrow({ where: { id: found.id } });
+    return { refund, creditedCents: input.approve ? found.amountCents : 0, availableCents: availableCents(wallet) };
+  });
+  await tell({
+    userId: found.userId,
+    kind: input.approve ? "clean_credit" : "clean_credit_declined",
+    title: input.approve ? "Clean result credit added" : "Clean result credit not applied",
+    body: input.approve
+      ? `We checked the clean result of your assessment. ${formatUsd(found.amountCents)} was credited back to your balance.`
+      : `We checked the clean result of your assessment and did not apply the credit of ${formatUsd(found.amountCents)}. Email ${supportAddress()} and we will go through it with you.`,
+    href: found.runId ? `/assessments/${found.runId}` : "/wallet",
+  });
+  return result;
+}
+
+// -------------------------------------------------------------------- expiry
+
+async function applyExpiry(tx: Tx, wallet: LockedWallet, now: Date): Promise<{ expiredCents: number; lots: number }> {
+  const lots = await tx.creditLot.findMany({ where: { userId: wallet.userId, remainingCents: { gt: 0 } } });
+  if (!lots.some((lot) => lot.expiresAt.getTime() <= now.getTime())) return { expiredCents: 0, lots: 0 };
+  const plan = planLotExpiry(lots, { now, balanceCents: wallet.balanceCents, heldCents: wallet.heldCents });
+  if (plan.totalCents <= 0) return { expiredCents: 0, lots: 0 };
+  const rows: LedgerRow[] = [];
+  for (const expiry of plan.expiries) {
+    await tx.creditLot.update({ where: { id: expiry.id }, data: { remainingCents: expiry.remainingCents } });
+    rows.push({ kind: "EXPIRY", amountCents: -expiry.expireCents, meta: { lotId: expiry.id } });
+  }
+  await post(tx, wallet, rows);
+  await audit({
+    actor: "system",
+    action: "credit.expire",
+    target: `user:${wallet.userId}`,
+    userId: wallet.userId,
+    meta: { cents: plan.totalCents, lots: plan.expiries.map((expiry) => ({ id: expiry.id, cents: expiry.expireCents })) },
+    tx,
+    ip: null,
+    userAgent: null,
+  });
+  return { expiredCents: plan.totalCents, lots: plan.expiries.length };
+}
+
+/** Take expired credit off one customer's wallet now. Used before the wallet is shown, so the page never shows credit that is gone. */
+export async function expireCreditLotsForUser(userId: string, now: Date = new Date()): Promise<{ expiredCents: number; lots: number }> {
+  const due = await prisma.creditLot.findFirst({
+    where: { userId, remainingCents: { gt: 0 }, expiresAt: { lte: now } },
+    select: { id: true },
+  });
+  if (!due) return { expiredCents: 0, lots: 0 };
+  const result = await withWallet(userId, (tx, wallet) => applyExpiry(tx, wallet, now));
+  // Each cent expires once, under the wallet lock, so this is told once however many
+  // jobs and page views try at the same moment.
+  if (result.expiredCents > 0) await tellExpired(userId, result.expiredCents);
+  return result;
+}
+
+/**
+ * The wallet as a page should show it. Credit that passed its date is taken off first,
+ * as the wallet page has always done, then the row is returned. Every page that shows
+ * "available" reads the wallet through this, so they all show the same figure and none
+ * of them counts credit that is already gone.
+ * A clean-up that fails is logged and the page still gets the row.
+ */
+export async function walletForDisplay(userId: string): Promise<Wallet> {
+  await expireCreditLotsForUser(userId).catch((error) => {
+    console.error("[wallet] expiry before display failed:", error instanceof Error ? error.message : error);
+  });
+  return ensureWallet(userId);
+}
+
+async function remindLot(lotId: string, now: Date): Promise<boolean> {
+  const lot = await prisma.creditLot.findUnique({ where: { id: lotId }, select: { userId: true } });
+  if (!lot) return false;
+  // The reminder is claimed as an audit row written under the wallet lock, so two job
+  // runs at once cannot both send it. The notice itself goes out after the lock is gone.
+  const claim = await withWallet(lot.userId, async (tx) => {
+    const fresh = await tx.creditLot.findUnique({ where: { id: lotId } });
+    if (!fresh) return null;
+    const target = `lot:${lotId}`;
+    // A date that a hold release set was told to the customer then: no reminder for it.
+    const kept = await tx.auditLog.findFirst({ where: { target, action: KEPT_ACTION }, select: { id: true } });
+    const [due] = dueLotReminders([{ ...fresh, kept: Boolean(kept) }], now);
+    if (!due) return null;
+    const action = `credit.reminder.${due.stage}`;
+    const sent = await tx.auditLog.findFirst({ where: { target, action }, select: { id: true } });
+    if (sent) return null;
+    const marker = await audit({
+      actor: "system",
+      action,
+      target,
+      userId: fresh.userId,
+      meta: { daysLeft: due.daysLeft, cents: fresh.remainingCents },
+      tx,
+      ip: null,
+      userAgent: null,
+    });
+    return { markerId: marker.id, userId: fresh.userId, daysLeft: due.daysLeft, cents: fresh.remainingCents, expiresAt: fresh.expiresAt };
+  });
+  if (!claim) return false;
+  try {
+    const { notify } = await import("@/lib/notifications");
+    await notify({
+      userId: claim.userId,
+      kind: "credit_expiring",
+      title: `Credit expires in ${claim.daysLeft} ${claim.daysLeft === 1 ? "day" : "days"}`,
+      body: `${formatUsd(claim.cents)} of your prepaid credit expires on ${dateLabel(claim.expiresAt)}. Queue an assessment before then to use it.`,
+      href: "/wallet",
+      email: true,
+    });
+  } catch (error) {
+    // Not sent: give the claim back so the next run tries again.
+    await prisma.auditLog.deleteMany({ where: { id: claim.markerId } });
+    throw error;
+  }
+  return true;
+}
+
+/**
+ * The `credits` job. Removes credit that passed its 42 days (never credit that is
+ * reserved for a queued or running run), sends the reminders of day 30 and 38, and
+ * closes or credits card payments that are still pending a day after checkout.
+ * Safe to run twice at once and on two instances: all work happens per customer
+ * under the wallet lock.
+ *
+ * The scheduled job passes nothing and covers everyone. With `scope.userIds` a run is
+ * limited to the credit of those customers and leaves card payments alone: for tests
+ * that share a database with other tests.
+ */
+export async function expireCreditLots(scope?: { userIds?: string[] }): Promise<{
+  customers: number;
+  expiredLots: number;
+  expiredCents: number;
+  reminders: number;
+  stalePayments: { checked: number; credited: number; closed: number; errors: number };
+  errors: number;
+}> {
+  const now = new Date();
+  const only = scope?.userIds ? { userId: { in: scope.userIds } } : {};
+  const summary = {
+    customers: 0,
+    expiredLots: 0,
+    expiredCents: 0,
+    reminders: 0,
+    stalePayments: { checked: 0, credited: 0, closed: 0, errors: 0 },
+    errors: 0,
+  };
+
+  const due = await prisma.creditLot.findMany({
+    where: { ...only, remainingCents: { gt: 0 }, expiresAt: { lte: now } },
+    select: { userId: true },
+    distinct: ["userId"],
+    take: 1000,
+  });
+  for (const { userId } of due) {
+    try {
+      const result = await expireCreditLotsForUser(userId, now);
+      if (result.expiredCents > 0) {
+        summary.customers += 1;
+        summary.expiredLots += result.lots;
+        summary.expiredCents += result.expiredCents;
+      }
+    } catch (error) {
+      summary.errors += 1;
+      console.error(`[wallet] expiry failed for user ${userId}`, error instanceof Error ? error.message : error);
+    }
+  }
+
+  const horizon = new Date(now.getTime() + 13 * 24 * 60 * 60 * 1000);
+  const soon = await prisma.creditLot.findMany({
+    where: { ...only, remainingCents: { gt: 0 }, expiresAt: { gt: now, lte: horizon } },
+    orderBy: { expiresAt: "asc" },
+    take: 2000,
+  });
+  const keptRows = soon.length
+    ? await prisma.auditLog.findMany({ where: { action: KEPT_ACTION, target: { in: soon.map((lot) => `lot:${lot.id}`) } }, select: { target: true } })
+    : [];
+  const keptLots = new Set(keptRows.map((row) => row.target));
+  for (const reminder of dueLotReminders(soon.map((lot) => ({ ...lot, kept: keptLots.has(`lot:${lot.id}`) })), now)) {
+    try {
+      if (await remindLot(reminder.id, now)) summary.reminders += 1;
+    } catch (error) {
+      summary.errors += 1;
+      console.error(`[wallet] reminder failed for lot ${reminder.id}`, error instanceof Error ? error.message : error);
+    }
+  }
+
+  if (scope?.userIds) return summary;
+  try {
+    // Loaded here, not at the top: stripe-payments imports this module.
+    const { reconcileStalePayments } = await import("@/lib/stripe-payments");
+    summary.stalePayments = await reconcileStalePayments();
+    summary.errors += summary.stalePayments.errors;
+  } catch (error) {
+    summary.errors += 1;
+    console.error("[wallet] stale payment check failed", error instanceof Error ? error.message : error);
+  }
+  return summary;
+}
+
+// ------------------------------------------------------------------- refunds
+
+/**
+ * How much of a top-up can go back to the card: what is left of its own credit lot,
+ * never more than was paid minus what was already refunded, and never money that is
+ * held for a run.
+ */
+export async function refundableCents(paymentId: string): Promise<number> {
+  const payment = await prisma.payment.findUnique({ where: { id: paymentId } });
+  if (!payment || payment.status !== "PAID") return 0;
+  const [wallet, lots, refunds, failedBefore] = await Promise.all([
+    prisma.wallet.findUnique({ where: { userId: payment.userId } }),
+    prisma.creditLot.findMany({ where: { userId: payment.userId, paymentId: payment.id } }),
+    prisma.refund.findMany({ where: { paymentId: payment.id, status: { in: CARD_REFUND_STATES } }, select: { amountCents: true } }),
+    prisma.refund.findFirst({ where: { paymentId: payment.id, status: { in: FAILED_REFUND_STATES } }, select: { id: true } }),
+  ]);
+  if (failedBefore && payment.provider === "stripe") return 0;
+  const refunded = refunds.reduce((sum, row) => sum + row.amountCents, 0);
+  const lotLeft = lots.length ? lots.reduce((sum, lot) => sum + lot.remainingCents, 0) : Number.MAX_SAFE_INTEGER;
+  return Math.max(0, Math.min(payment.amountCents - refunded, lotLeft, availableCents(wallet)));
+}
+
+/**
+ * Take unused credit of one top-up out of the wallet so it can be returned to the
+ * customer. Writes the REFUND ledger row, the Refund row and the audit row in one
+ * transaction. For a Stripe payment the Refund starts as `pending`: the caller
+ * sends the money back through Stripe and then calls settleRefund(). For any other
+ * provider there is no money to send and the refund is final at once.
+ * Expired credit is never refunded, and a top-up whose card refund failed at the
+ * bank before gets no second card refund.
+ */
+export async function refundPayment(input: {
+  paymentId: string;
+  amountCents?: number;
+  reason: string;
+  actor: string;
+}): Promise<{ refund: Refund; payment: Payment; needsProvider: boolean; availableCents: number }> {
+  const reason = input.reason.trim();
+  if (reason.length < 3) throw new WalletError("REASON_REQUIRED", "Give a reason for the refund");
+  const found = await prisma.payment.findUnique({ where: { id: input.paymentId } });
+  if (!found) throw new WalletError("PAYMENT_NOT_FOUND", "Payment not found");
+  // Credit that passed its 42 days is not there to refund, also when the hourly sweep
+  // has not come by yet. It goes first, on its own, so the books show it even when the
+  // refund is then refused.
+  await expireCreditLotsForUser(found.userId);
+  return withWallet(found.userId, async (tx, wallet) => {
+    const payment = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
+    if (payment.status !== "PAID") throw new WalletError("PAYMENT_NOT_REFUNDABLE", "Only a paid top-up can be refunded");
+    if (payment.provider === "stripe") {
+      // A refund to this card came back once. Sending another is not safe: it can fail
+      // the same way, and the provider's refunded total for the charge is no longer a
+      // figure we can check our own records against. Staff return the money another way.
+      const failedBefore = await tx.refund.findFirst({
+        where: { paymentId: payment.id, status: { in: FAILED_REFUND_STATES } },
+        select: { id: true },
+      });
+      if (failedBefore) {
+        throw new WalletError("REFUND_FAILED_BEFORE", "A card refund of this top-up failed before. Return the money another way");
+      }
+    }
+    const refunded = await cardRefundedSoFar(tx, payment.id);
+    const lots = await tx.creditLot.findMany({ where: { userId: payment.userId, paymentId: payment.id } });
+    const lotLeft = lots.length ? lots.reduce((sum, lot) => sum + lot.remainingCents, 0) : Number.MAX_SAFE_INTEGER;
+    const refundable = Math.max(0, Math.min(payment.amountCents - refunded, lotLeft, availableCents(wallet)));
+    const amount = input.amountCents ?? refundable;
+    if (!Number.isInteger(amount) || amount <= 0 || amount > refundable) {
+      throw new WalletError(
+        "REFUND_EXCEEDS",
+        refundable > 0
+          ? `At most ${formatUsd(refundable)} of this top-up is unused and can be refunded`
+          : "Nothing of this top-up is left to refund",
+      );
+    }
+    const needsProvider = payment.provider === "stripe";
+    const refund = await tx.refund.create({
+      data: {
+        userId: payment.userId,
+        paymentId: payment.id,
+        amountCents: amount,
+        reason: reason.slice(0, 190),
+        status: needsProvider ? "pending" : "succeeded",
+      },
+    });
+    await takeFromLots(tx, payment.userId, amount, payment.id);
+    await post(tx, wallet, [
+      { kind: "REFUND", amountCents: -amount, meta: { paymentId: payment.id, refundId: refund.id, provider: payment.provider } },
+    ]);
+    if (!needsProvider && refunded + amount >= payment.amountCents) {
+      await tx.payment.update({ where: { id: payment.id }, data: { status: "REFUNDED" } });
+    }
+    await audit({
+      actor: input.actor,
+      action: "payment.refund",
+      target: `payment:${payment.id}`,
+      userId: payment.userId,
+      meta: { refundId: refund.id, cents: amount, provider: payment.provider, reason: reason.slice(0, 300) },
+      tx,
+    });
+    return {
+      refund,
+      payment: await tx.payment.findUniqueOrThrow({ where: { id: payment.id } }),
+      needsProvider,
+      availableCents: availableCents(wallet),
+    };
+  });
+}
+
+/**
+ * Close a pending card refund, right after it was sent to the provider. succeeded: the
+ * money is on its way and the payment is marked REFUNDED once all of it went back.
+ * failed: the provider did not take it, the credit returns to the wallet at once and
+ * the refund is recorded as not_sent. Only the first call for a refund does anything.
+ */
+export async function settleRefund(input: {
+  refundId: string;
+  outcome: "succeeded" | "failed";
+  providerRefundId?: string | null;
+  detail?: string;
+  actor: string;
+}): Promise<{ refund: Refund; changed: boolean }> {
+  const found = await prisma.refund.findUnique({ where: { id: input.refundId } });
+  if (!found || !found.paymentId) throw new WalletError("REFUND_NOT_FOUND", "Refund not found");
+  const paymentId = found.paymentId;
+  const result = await withWallet(found.userId, async (tx, wallet) => {
+    const claimed = await tx.refund.updateMany({
+      where: { id: found.id, status: "pending" },
+      data: { status: input.outcome === "succeeded" ? "succeeded" : "not_sent" },
+    });
+    if (claimed.count !== 1) return { refund: await tx.refund.findUniqueOrThrow({ where: { id: found.id } }), changed: false };
+    const payment = await tx.payment.findUnique({ where: { id: paymentId } });
+    if (input.outcome === "succeeded") {
+      if (payment && payment.status === "PAID" && (await cardRefundedSoFar(tx, paymentId)) >= payment.amountCents) {
+        await tx.payment.update({ where: { id: paymentId }, data: { status: "REFUNDED" } });
+      }
+    } else {
+      // Back into the lot it just came out of, with the expiry it had. A top-up can have a
+      // second lot (credit returned after a refund failed later): the youngest one then.
+      const lot = await tx.creditLot.findFirst({ where: { userId: found.userId, paymentId }, orderBy: { expiresAt: "desc" } });
+      if (lot) await tx.creditLot.update({ where: { id: lot.id }, data: { remainingCents: { increment: found.amountCents } } });
+      else await addLot(tx, { userId: found.userId, cents: found.amountCents, source: "refund_reversal" });
+      await post(tx, wallet, [
+        { kind: "ADJUSTMENT", amountCents: found.amountCents, meta: { paymentId, refundId: found.id, reason: "refund_failed" } },
+      ]);
+    }
+    await audit({
+      actor: input.actor,
+      action: input.outcome === "succeeded" ? "payment.refund.settled" : "payment.refund.not_sent",
+      target: `payment:${paymentId}`,
+      userId: found.userId,
+      meta: {
+        refundId: found.id,
+        cents: found.amountCents,
+        ...(input.providerRefundId ? { providerRefundId: input.providerRefundId } : {}),
+        ...(input.detail ? { detail: input.detail.slice(0, 300) } : {}),
+      },
+      tx,
+    });
+    return { refund: await tx.refund.findUniqueOrThrow({ where: { id: found.id } }), changed: true };
+  });
+  if (result.changed && input.outcome === "succeeded") {
+    await tell({
+      userId: found.userId,
+      kind: "refund",
+      title: "Refund sent",
+      body: `${formatUsd(found.amountCents)} of unused credit is on its way back to your card. Your bank decides how fast it shows up.`,
+      href: "/wallet",
+    });
+  }
+  if (result.changed && input.outcome === "failed") await tellRefundFailed(found.userId, found.amountCents, found.amountCents);
+  return result;
+}
+
+function tellRefundFailed(userId: string, refundCents: number, restoredCents: number) {
+  const back = restoredCents > 0 ? ` ${formatUsd(restoredCents)} is back in your balance.` : "";
+  return tell({
+    userId,
+    kind: "refund_failed",
+    title: "Refund could not be sent",
+    body: `${formatUsd(refundCents)} could not be returned to your card.${back} Email ${supportAddress()} and we will arrange another way.`,
+    href: "/wallet",
+  });
+}
+
+/**
+ * A card refund that the provider accepted and reports as failed later: the money
+ * never reached the card. The refund is marked failed, and what it took out of the
+ * wallet comes back as credit with a fresh 42 days and its own ledger row. Staff see
+ * it in the review queue until they mark it handled.
+ *
+ * The refund is found by our own id when the provider's refund carries it. Without
+ * one it is a refund that was made at the provider: then it is the row we wrote for
+ * that, with the same amount. A failed refund we have no row for moves no money: it
+ * is recorded as failed, so staff see it in the same queue.
+ *
+ * Each provider refund is handled once: the audit row written here, in the same
+ * transaction as the change, carries its id, and a second report finds that row.
+ */
+export async function failRefund(input: {
+  paymentId: string;
+  /** The provider's own id of the refund. */
+  providerRefundId: string;
+  /** Our Refund row, when the provider's refund carries its id. */
+  refundId?: string | null;
+  amountCents: number;
+  detail?: string | null;
+}): Promise<{ changed: boolean; matched: boolean; refundId: string | null; restoredCents: number }> {
+  const payment = await prisma.payment.findUnique({ where: { id: input.paymentId } });
+  if (!payment) throw new WalletError("PAYMENT_NOT_FOUND", "Payment not found");
+  const amount = Math.floor(input.amountCents);
+  const providerRefundId = String(input.providerRefundId || "").trim().slice(0, 100);
+  if (!providerRefundId) throw new WalletError("REFUND_NOT_FOUND", "The provider's refund id is missing");
+  const detail = input.detail ? String(input.detail).slice(0, 300) : null;
+  const target = `payment:${payment.id}`;
+  const result = await withWallet(payment.userId, async (tx, wallet) => {
+    const nothing = { changed: false, matched: false, refundId: null as string | null, restoredCents: 0, refundCents: 0 };
+    const reported = await tx.auditLog.findMany({ where: { action: "payment.refund.failed", target }, select: { meta: true } });
+    const before = reported.map((row) => asObject(row.meta)).find((meta) => meta.providerRefundId === providerRefundId);
+    if (before) return { ...nothing, matched: true, refundId: typeof before.refundId === "string" ? before.refundId : null };
+
+    const own = input.refundId ? await tx.refund.findFirst({ where: { id: input.refundId, paymentId: payment.id } }) : null;
+    // Our own row when it still counts as sent. Otherwise the row we wrote when the
+    // provider reported this refund itself (a refund made there, or one of ours that we
+    // had already given up on when the provider turned out to have taken it).
+    const refund =
+      own && CARD_REFUND_STATES.includes(own.status)
+        ? own
+        : await tx.refund.findFirst({
+            where: { paymentId: payment.id, amountCents: amount, reason: PROVIDER_REFUND_REASON, status: { in: CARD_REFUND_STATES } },
+            orderBy: { createdAt: "desc" },
+          });
+
+    if (!refund) {
+      // Ours, and already closed as not sent or failed: its credit is back, nothing to do.
+      if (own) return { ...nothing, matched: true, refundId: own.id };
+      if (!Number.isInteger(amount) || amount <= 0) return nothing;
+      const reason = `${UNRECORDED_REFUND_FAILURE} (${providerRefundId})`;
+      const row = await tx.refund.create({
+        data: { userId: payment.userId, paymentId: payment.id, amountCents: amount, reason, status: "failed" },
+      });
+      await audit({
+        actor: "system",
+        action: "payment.refund.failed",
+        target,
+        userId: payment.userId,
+        meta: { refundId: row.id, cents: amount, restoredCents: 0, providerRefundId, unrecorded: true, ...(detail ? { detail } : {}) },
+        tx,
+        ip: null,
+        userAgent: null,
+      });
+      return { changed: true, matched: false, refundId: row.id, restoredCents: 0, refundCents: amount };
+    }
+
+    const claimed = await tx.refund.updateMany({ where: { id: refund.id, status: { in: CARD_REFUND_STATES } }, data: { status: "failed" } });
+    if (claimed.count !== 1) return { ...nothing, matched: true, refundId: refund.id };
+
+    // Give back exactly what this refund took out of the wallet.
+    const taken = await tx.ledgerEntry.findMany({ where: { userId: payment.userId, kind: "REFUND" }, select: { amountCents: true, meta: true } });
+    const restored = taken.filter((row) => asObject(row.meta).refundId === refund.id).reduce((sum, row) => sum - row.amountCents, 0);
+    if (restored > 0) {
+      await addLot(tx, { userId: payment.userId, cents: restored, source: "refund_reversal", paymentId: payment.id });
+      await post(tx, wallet, [
+        { kind: "ADJUSTMENT", amountCents: restored, meta: { paymentId: payment.id, refundId: refund.id, reason: "refund_failed" } },
+      ]);
+    }
+    // The payment is no longer fully refunded, unless a lost dispute is why it counts as refunded.
+    const current = await tx.payment.findUniqueOrThrow({ where: { id: payment.id } });
+    if (current.status === "REFUNDED" && (await cardRefundedSoFar(tx, payment.id)) < current.amountCents) {
+      const lostDispute = await tx.refund.findFirst({ where: { paymentId: payment.id, status: "dispute_lost" }, select: { id: true } });
+      if (!lostDispute) await tx.payment.update({ where: { id: payment.id }, data: { status: "PAID" } });
+    }
+    await audit({
+      actor: "system",
+      action: "payment.refund.failed",
+      target,
+      userId: payment.userId,
+      meta: { refundId: refund.id, cents: refund.amountCents, restoredCents: restored, providerRefundId, ...(detail ? { detail } : {}) },
+      tx,
+      ip: null,
+      userAgent: null,
+    });
+    return { changed: true, matched: true, refundId: refund.id, restoredCents: restored, refundCents: refund.amountCents };
+  });
+  // The customer hears about a refund they were told about, or whose credit moved.
+  if (result.changed && result.matched) await tellRefundFailed(payment.userId, result.refundCents, result.restoredCents);
+  return { changed: result.changed, matched: result.matched, refundId: result.refundId, restoredCents: result.restoredCents };
+}
+
+/**
+ * Staff have dealt with a failed card refund (contacted the customer, refunded again
+ * or arranged another way): take it out of the review queue. No money moves.
+ */
+export async function acknowledgeFailedRefund(input: { refundId: string; actor: string; note?: string }): Promise<{ refund: Refund }> {
+  const found = await prisma.refund.findUnique({ where: { id: input.refundId } });
+  if (!found || !found.paymentId) throw new WalletError("REFUND_NOT_FOUND", "Refund not found");
+  const paymentId = found.paymentId;
+  return withWallet(found.userId, async (tx) => {
+    const claimed = await tx.refund.updateMany({ where: { id: found.id, status: "failed" }, data: { status: "failed_handled" } });
+    if (claimed.count !== 1) throw new WalletError("ALREADY_DECIDED", "This refund was already handled");
+    await audit({
+      actor: input.actor,
+      action: "payment.refund.handled",
+      target: `payment:${paymentId}`,
+      userId: found.userId,
+      meta: { refundId: found.id, cents: found.amountCents, ...(input.note ? { note: input.note.slice(0, 500) } : {}) },
+      tx,
+    });
+    return { refund: await tx.refund.findUniqueOrThrow({ where: { id: found.id } }) };
+  });
+}
+
+/**
+ * A refund that the payment provider reports (webhook), given as the total refunded
+ * on the payment so far. Whatever we have not recorded yet is taken back out of the
+ * wallet, as far as it is still there. Repeats and our own refunds add nothing.
+ */
+export async function applyProviderRefund(input: {
+  paymentId: string;
+  cumulativeRefundedCents: number;
+  providerRef?: string | null;
+}): Promise<{ appliedCents: number; clawedBackCents: number }> {
+  const found = await prisma.payment.findUnique({ where: { id: input.paymentId } });
+  if (!found) throw new WalletError("PAYMENT_NOT_FOUND", "Payment not found");
+  const cumulative = Math.max(0, Math.floor(input.cumulativeRefundedCents));
+  const result = await withWallet(found.userId, async (tx, wallet) => {
+    const payment = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
+    const confirmed: Array<{ id: string; amountCents: number }> = [];
+    if (payment.status !== "PAID" && payment.status !== "REFUNDED") {
+      // Refunded before we ever credited it: there is nothing of it in the wallet.
+      // Close it, so a late "paid" report cannot credit money that went back.
+      await tx.payment.updateMany({
+        where: { id: payment.id, status: "PENDING" },
+        data: { status: "FAILED", raw: { ...asObject(payment.raw), checkoutUrl: null, reason: "refunded_before_credit" } as Prisma.InputJsonValue },
+      });
+      return { appliedCents: 0, clawedBackCents: 0, confirmed };
+    }
+    const recorded = await cardRefundedSoFar(tx, payment.id);
+    const delta = Math.min(cumulative, payment.amountCents) - recorded;
+    let clawedBack = 0;
+    if (delta > 0) {
+      clawedBack = Math.min(delta, Math.max(0, wallet.balanceCents - wallet.heldCents));
+      const refund = await tx.refund.create({
+        data: {
+          userId: payment.userId,
+          paymentId: payment.id,
+          amountCents: delta,
+          reason: PROVIDER_REFUND_REASON,
+          status: "succeeded",
+        },
+      });
+      await takeFromLots(tx, payment.userId, clawedBack, payment.id);
+      await post(tx, wallet, [
+        { kind: "REFUND", amountCents: -clawedBack, meta: { paymentId: payment.id, refundId: refund.id, source: "provider" } },
+      ]);
+      await audit({
+        actor: "system",
+        action: "payment.refund.provider",
+        target: `payment:${payment.id}`,
+        userId: payment.userId,
+        meta: {
+          refundId: refund.id,
+          cents: delta,
+          clawedBackCents: clawedBack,
+          shortfallCents: delta - clawedBack,
+          ...(input.providerRef ? { providerRef: input.providerRef } : {}),
+        },
+        tx,
+        ip: null,
+        userAgent: null,
+      });
+    } else {
+      // The provider confirms refunds we started ourselves, possibly before our own
+      // call to the provider has returned: close them here, on record, exactly once.
+      const pending = await tx.refund.findMany({ where: { paymentId: payment.id, status: "pending" } });
+      for (const refund of pending) {
+        const claimed = await tx.refund.updateMany({ where: { id: refund.id, status: "pending" }, data: { status: "succeeded" } });
+        if (claimed.count !== 1) continue;
+        confirmed.push({ id: refund.id, amountCents: refund.amountCents });
+        await audit({
+          actor: "system",
+          action: "payment.refund.settled",
+          target: `payment:${payment.id}`,
+          userId: payment.userId,
+          meta: { refundId: refund.id, cents: refund.amountCents, confirmedBy: "provider", ...(input.providerRef ? { providerRef: input.providerRef } : {}) },
+          tx,
+          ip: null,
+          userAgent: null,
+        });
+      }
+    }
+    if (payment.status === "PAID" && cumulative >= payment.amountCents) {
+      await tx.payment.update({ where: { id: payment.id }, data: { status: "REFUNDED" } });
+    }
+    return { appliedCents: Math.max(0, delta), clawedBackCents: clawedBack, confirmed };
+  });
+  for (const refund of result.confirmed) {
+    await tell({
+      userId: found.userId,
+      kind: "refund",
+      title: "Refund sent",
+      body: `${formatUsd(refund.amountCents)} of unused credit is on its way back to your card. Your bank decides how fast it shows up.`,
+      href: "/wallet",
+    });
+  }
+  if (result.appliedCents > 0) {
+    await tell({
+      userId: found.userId,
+      kind: "refund",
+      title: "Payment refunded",
+      body: `${formatUsd(result.appliedCents)} of a top-up was refunded to your card. ${formatUsd(result.clawedBackCents)} of unused credit was removed from your balance.`,
+      href: "/wallet",
+    });
+  }
+  return { appliedCents: result.appliedCents, clawedBackCents: result.clawedBackCents };
+}
+
+/**
+ * A card dispute. Opening one takes the disputed amount out of the wallet, as far as
+ * it is still there, until the bank decides. Won: the credit comes back. Lost: it
+ * stays out and the payment counts as refunded. Each step happens once.
+ */
+export async function applyDispute(input: {
+  paymentId: string;
+  amountCents: number;
+  outcome: "opened" | "won" | "lost";
+  disputeId?: string | null;
+}): Promise<{ changed: boolean; cents: number }> {
+  const found = await prisma.payment.findUnique({ where: { id: input.paymentId } });
+  if (!found) throw new WalletError("PAYMENT_NOT_FOUND", "Payment not found");
+  const result = await withWallet(found.userId, async (tx, wallet): Promise<{ changed: boolean; cents: number }> => {
+    const open = await tx.refund.findFirst({ where: { paymentId: found.id, status: "disputed" } });
+    if (input.outcome === "opened") {
+      // Nothing of a payment that was never credited is in the wallet.
+      const current = await tx.payment.findUniqueOrThrow({ where: { id: found.id }, select: { status: true } });
+      if (current.status !== "PAID" && current.status !== "REFUNDED") return { changed: false, cents: 0 };
+      const known = await tx.refund.findFirst({
+        where: { paymentId: found.id, status: { in: ["disputed", "dispute_won", "dispute_lost"] } },
+        select: { id: true },
+      });
+      if (known) return { changed: false, cents: 0 };
+      const amount = Math.max(0, Math.min(Math.floor(input.amountCents), found.amountCents));
+      const clawedBack = Math.min(amount, Math.max(0, wallet.balanceCents - wallet.heldCents));
+      const refund = await tx.refund.create({
+        data: { userId: found.userId, paymentId: found.id, amountCents: amount, reason: "Card dispute opened", status: "disputed" },
+      });
+      await takeFromLots(tx, found.userId, clawedBack, found.id);
+      await post(tx, wallet, [
+        { kind: "REFUND", amountCents: -clawedBack, meta: { paymentId: found.id, refundId: refund.id, source: "dispute" } },
+      ]);
+      await audit({
+        actor: "system",
+        action: "payment.dispute.opened",
+        target: `payment:${found.id}`,
+        userId: found.userId,
+        meta: { refundId: refund.id, cents: amount, clawedBackCents: clawedBack, ...(input.disputeId ? { disputeId: input.disputeId } : {}) },
+        tx,
+        ip: null,
+        userAgent: null,
+      });
+      return { changed: true, cents: clawedBack };
+    }
+    if (!open) return { changed: false, cents: 0 };
+    await tx.refund.update({ where: { id: open.id }, data: { status: input.outcome === "won" ? "dispute_won" : "dispute_lost" } });
+    let restored = 0;
+    if (input.outcome === "won") {
+      const rows = await tx.ledgerEntry.findMany({ where: { userId: found.userId, kind: "REFUND" }, select: { amountCents: true, meta: true } });
+      const taken = rows.find((row) => asObject(row.meta).refundId === open.id);
+      restored = taken ? -taken.amountCents : 0;
+      if (restored > 0) {
+        await addLot(tx, { userId: found.userId, cents: restored, source: "dispute_won", paymentId: found.id });
+        await post(tx, wallet, [
+          { kind: "ADJUSTMENT", amountCents: restored, meta: { paymentId: found.id, refundId: open.id, reason: "dispute_won" } },
+        ]);
+      }
+    } else if (found.status === "PAID") {
+      await tx.payment.update({ where: { id: found.id }, data: { status: "REFUNDED" } });
+    }
+    await audit({
+      actor: "system",
+      action: input.outcome === "won" ? "payment.dispute.won" : "payment.dispute.lost",
+      target: `payment:${found.id}`,
+      userId: found.userId,
+      meta: { refundId: open.id, restoredCents: restored, ...(input.disputeId ? { disputeId: input.disputeId } : {}) },
+      tx,
+      ip: null,
+      userAgent: null,
+    });
+    return { changed: true, cents: restored };
+  });
+
+  // Each step of a dispute changes the books once (see above), so each is told once.
+  if (result.changed) {
+    const topup = formatUsd(found.amountCents);
+    if (input.outcome === "opened") {
+      const taken = result.cents > 0 ? ` ${formatUsd(result.cents)} of unused credit was taken off your balance until the bank decides.` : "";
+      await tell({
+        userId: found.userId,
+        kind: "dispute",
+        title: "Card dispute opened",
+        body: `Your bank opened a dispute for your top-up of ${topup}.${taken} If you did not mean to dispute this payment, email ${supportAddress()}.`,
+        href: "/wallet",
+      });
+    } else if (input.outcome === "won") {
+      const back = result.cents > 0 ? ` ${formatUsd(result.cents)} is back in your balance.` : "";
+      await tell({
+        userId: found.userId,
+        kind: "dispute",
+        title: "Card dispute closed",
+        body: `The dispute for your top-up of ${topup} was closed and the payment stands.${back}`,
+        href: "/wallet",
+      });
+    } else {
+      await tell({
+        userId: found.userId,
+        kind: "dispute",
+        title: "Card dispute closed",
+        body: `The dispute for your top-up of ${topup} was decided for the cardholder and your bank reversed the payment. Credit that was taken off your balance for this dispute is not returned.`,
+        href: "/wallet",
+      });
+    }
+  }
+  return result;
+}
+
+// --------------------------------------------------------------- adjustments
+
+/**
+ * A manual correction by staff, with a reason the customer sees in the ledger.
+ * Adding credit creates a lot with the usual 42 days. Removing credit takes it from
+ * the oldest lots and never touches money that is held for a run.
+ */
+export async function adjustWallet(input: {
+  userId: string;
+  amountCents: number;
+  reason: string;
+  /** "admin:<email>" as requireAdmin() gives it. */
+  actor: string;
+  /** The account the staff member is signed in with, when the caller knows it. */
+  actorUserId?: string | null;
+}): Promise<{ availableCents: number; amountCents: number }> {
+  const reason = input.reason.trim();
+  if (reason.length < 3) throw new WalletError("REASON_REQUIRED", "Give a reason for the adjustment");
+  const amount = input.amountCents;
+  if (!Number.isInteger(amount) || amount === 0 || Math.abs(amount) > MAX_TOPUP_CENTS) {
+    throw new WalletError("INVALID_AMOUNT", "Enter an amount other than zero, up to $100,000");
+  }
+  const user = await prisma.user.findUnique({ where: { id: input.userId }, select: { id: true, email: true } });
+  if (!user) throw new WalletError("USER_NOT_FOUND", "Account not found");
+  // Nobody adjusts their own balance: the account is compared by id and by the address in the actor.
+  const actorEmail = input.actor.startsWith("admin:") ? input.actor.slice("admin:".length).trim().toLowerCase() : "";
+  if ((input.actorUserId && input.actorUserId === user.id) || (actorEmail && actorEmail === (user.email || "").trim().toLowerCase())) {
+    throw new WalletError("OWN_ACCOUNT", "Staff cannot adjust the balance of their own account");
+  }
+  let expiredCents = 0;
+  const result = await withWallet(input.userId, async (tx, wallet) => {
+    expiredCents = 0;
+    if (amount > 0) {
+      await addLot(tx, { userId: input.userId, cents: amount, source: "adjustment" });
+    } else {
+      expiredCents = (await applyExpiry(tx, wallet, new Date())).expiredCents;
+      if (-amount > wallet.balanceCents - wallet.heldCents) {
+        throw new WalletError("ADJUSTMENT_EXCEEDS", `Only ${formatUsd(Math.max(0, wallet.balanceCents - wallet.heldCents))} is available to remove`);
+      }
+      await takeFromLots(tx, input.userId, -amount);
+    }
+    await post(tx, wallet, [{ kind: "ADJUSTMENT", amountCents: amount, meta: { reason: reason.slice(0, 300) } }]);
+    await audit({
+      actor: input.actor,
+      action: "wallet.adjust",
+      target: `user:${input.userId}`,
+      userId: input.userId,
+      meta: { cents: amount, reason: reason.slice(0, 300) },
+      tx,
+    });
+    return { availableCents: availableCents(wallet), amountCents: amount };
+  });
+  if (expiredCents > 0) await tellExpired(input.userId, expiredCents);
+  // The customer hears about every change staff make to their balance, with the reason staff gave.
+  const said = reason.slice(0, 300);
+  const given = `The reason given: ${said}${/[.!?]$/.test(said) ? "" : "."}`;
+  await tell({
+    userId: input.userId,
+    kind: "adjustment",
+    title: amount > 0 ? `Support added ${formatUsd(amount)} to your balance` : `Support removed ${formatUsd(-amount)} from your balance`,
+    body:
+      amount > 0
+        ? `Our support team added ${formatUsd(amount)} to your balance. It can be used for 42 days. ${given}`
+        : `Our support team removed ${formatUsd(-amount)} from your balance. ${given}`,
+    href: "/wallet",
+  });
+  return result;
+}
+
+// ------------------------------------------------------------------- reading
+
+export type BooksDifference = {
+  userId: string;
+  email: string | null;
+  balanceCents: number;
+  heldCents: number;
+  ledgerCents: number;
+  lotCents: number;
+};
+
+/**
+ * The reconciliation check: wallets whose ledger rows do not add up to the available
+ * amount, or whose credit lots do not add up to the balance. An empty list means the
+ * books are right. With `customerEmail` only the wallets of customers whose address
+ * contains it are checked and counted.
+ */
+export async function walletBooks(limit = 25, customerEmail = ""): Promise<{ wallets: number; differences: BooksDifference[] }> {
+  const take = Math.max(1, Math.min(200, Math.floor(limit)));
+  const email = customerEmail.trim().toLowerCase().slice(0, 190);
+  const [wallets, rows] = await Promise.all([
+    prisma.wallet.count(email ? { where: { user: { email: { contains: email } } } } : undefined),
+    prisma.$queryRaw<
+      Array<{ userId: string; email: string | null; balanceCents: number | bigint; heldCents: number | bigint; ledgerCents: unknown; lotCents: unknown }>
+    >`
+      SELECT books.userId, books.email, books.balanceCents, books.heldCents, books.ledgerCents, books.lotCents FROM (
+        SELECT w.userId AS userId, u.email AS email, w.balanceCents AS balanceCents, w.heldCents AS heldCents, w.updatedAt AS updatedAt,
+          (SELECT COALESCE(SUM(l.amountCents), 0) FROM \`LedgerEntry\` l WHERE l.userId = w.userId) AS ledgerCents,
+          (SELECT COALESCE(SUM(c.remainingCents), 0) FROM \`CreditLot\` c WHERE c.userId = w.userId) AS lotCents
+        FROM \`Wallet\` w JOIN \`User\` u ON u.id = w.userId
+        WHERE ${email} = '' OR INSTR(u.email, ${email}) > 0
+      ) books
+      WHERE books.ledgerCents <> books.balanceCents - books.heldCents OR books.lotCents <> books.balanceCents
+      ORDER BY books.updatedAt DESC
+      LIMIT 200`,
+  ]);
+  return {
+    wallets,
+    differences: rows.slice(0, take).map((row) => ({
+      userId: row.userId,
+      email: row.email,
+      balanceCents: Number(row.balanceCents),
+      heldCents: Number(row.heldCents),
+      ledgerCents: Number(row.ledgerCents),
+      lotCents: Number(row.lotCents),
+    })),
+  };
 }

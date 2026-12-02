@@ -3,42 +3,42 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/authz";
-import { topUpDev } from "@/lib/wallet";
-import { createStripeTopup, stripeEnabled } from "@/lib/stripe-payments";
 import { notify } from "@/lib/notifications";
-import { formatUsd } from "@/lib/pricing";
+import { formatUsd, parseTopupAmount } from "@/lib/pricing";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { createStripeTopup, paymentProvider } from "@/lib/stripe-payments";
+import { topUpDev } from "@/lib/wallet";
 
 export async function topUpAction(formData: FormData) {
   const user = await requireUser();
   const limit = checkRateLimit({ key: `topup:${user.id}`, limit: 10, windowMs: 10 * 60 * 1000 });
   if (!limit.allowed) redirect("/wallet?error=rate");
-  const presetCents = Number(formData.get("amountCents") || 0);
-  const customUsd = Number(formData.get("amountUsd") || 0);
-  const cents = presetCents > 0 ? Math.round(presetCents) : Math.round(customUsd * 100);
-  if (!Number.isInteger(cents) || cents < 5_000 || cents > 100_000_00) {
-    redirect("/wallet?error=amount");
+
+  const amount = parseTopupAmount({ amountCents: formData.get("amountCents"), amountUsd: formData.get("amountUsd") });
+  if (!amount.ok) redirect(`/wallet?error=${amount.reason === "above-maximum" ? "max" : "amount"}`);
+
+  const provider = paymentProvider();
+  if (provider === "stripe") {
+    let checkoutUrl: string | null = null;
+    try {
+      checkoutUrl = await createStripeTopup({ userId: user.id, email: user.email || "", cents: amount.cents });
+    } catch (error) {
+      console.error("[wallet] checkout could not be started:", error instanceof Error ? error.message : error);
+    }
+    redirect(checkoutUrl ?? "/wallet?error=checkout");
   }
-  if (stripeEnabled()) {
-    const url = await createStripeTopup({
-      userId: user.id,
-      email: user.email || "",
-      cents,
-      appUrl: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
-    });
-    redirect(url);
-  }
-  if (process.env.ALLOW_DEV_PAYMENTS !== "1") {
-    redirect("/wallet?error=payments");
-  }
-  await topUpDev(user.id, cents);
+  if (provider !== "dev") redirect("/wallet?error=payments");
+
+  // Local payment provider: no money involved, the credit is added at once.
+  await topUpDev(user.id, amount.cents);
   await notify({
     userId: user.id,
     kind: "topup",
     title: "Balance added",
-    body: `${formatUsd(cents)} was added to your balance. Unused budget stays available for 42 days.`,
+    body: `${formatUsd(amount.cents)} was added to your balance. Unused credit expires after 42 days.`,
     href: "/wallet",
-  });
+    email: true,
+  }).catch((error) => console.error("[wallet] top-up notice failed:", error instanceof Error ? error.message : error));
   revalidatePath("/wallet");
   revalidatePath("/dashboard");
   redirect("/wallet?topup=success");

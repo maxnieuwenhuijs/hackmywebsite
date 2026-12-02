@@ -1,28 +1,31 @@
 # hackmywebsite.ai web portal
 
-Branded SaaS portal and private admin area for hackmywebsite.ai.
+Customer portal and private operations console for hackmywebsite.ai.
 
-This app is the customer-facing product and the operator console. It owns accounts, wallet balances, ownership verification, assessment tiers, queue state, briefings and admin egress controls. The scanner runs on a separate Windows worker and the egress gateway is a separate Linux service. The web app stores report metadata and encrypted bundle references, never plaintext final reports.
+This app owns accounts, the prepaid wallet, domain ownership proof, the run queue, briefings, mail, sealed report delivery and the staff tools. The scanner runs on a separate worker that talks to the worker API over HTTPS. The egress gateway is a separate Linux service. The app stores a final report as ciphertext only and has no way to open it.
 
 Read the wider architecture:
 
 - `../../docs/SAAS-PORTAL.md`
 - `../../docs/WORKER-API.md`
-- `../../deploy/README.md`
+- `../../docs/REPORT-DELIVERY.md`
+- `../../docs/ABUSE-RESPONSE.md`
 - `../../docs/NEXTJS-PORTAL.md`
 - `../../docs/EGRESS-PLAN.md`
-- `../../docs/REPORT-DELIVERY.md`
 - `../../docs/WINDOWS-VM.md`
+- `../../deploy/README.md`
+- `tests/README.md` for the test stack, `tests/CONTRACT.md` for the decisions (D1 to D27) behind the current behaviour
 
 ## Stack
 
-- Next.js 16.2.0 App Router, React 19, TypeScript
+- Next.js 16.2.0 App Router with standalone output, React 19, TypeScript
 - Tailwind CSS v4
 - Prisma 7.5 with the MariaDB driver adapter
-- MariaDB 11 locally (MySQL 8 compatible schema)
-- Auth.js v5 magic links with Resend, plus a local dev sign-in
-- Stripe Checkout and webhook adapter behind `STRIPE_SECRET_KEY`
-- Resend for magic links and work-email verification codes
+- MariaDB 11 locally and in the Compose stack (MySQL 8 compatible schema)
+- Auth.js v5 with the Prisma adapter: magic links, JWT sessions
+- Resend for every mail the app sends
+- Stripe Checkout (hosted by Stripe) and a signed webhook
+- `node:test` and Playwright for the tests
 
 ## Local setup
 
@@ -35,112 +38,256 @@ npm install --ignore-scripts
 npx prisma generate
 npx prisma migrate deploy
 npm run db:seed
-npm run dev
+npm run dev -- -p 3123
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3123.
 
-For the preview used in this workspace:
+`npm run dev` without a port serves on 3000. `AUTH_URL` and `NEXT_PUBLIC_APP_URL` must be the address you open, because sign-in links, links in mail and the Stripe return address are built from them. The example file uses port 3123, so either start on 3123 as above or change both values.
 
-```bash
-cd apps/web
-docker compose up -d db
-npm run db:seed
-npm run dev
-```
+The database container is published on port 3308 (`docker-compose.yml` in this folder), which is the port in the example `DATABASE_URL`.
 
-Local development flags (never enable in production):
+`npm run db:seed` creates:
+
+- the first address in `ADMIN_EMAILS` as an admin (`admin@hackmywebsite.test` when the variable is empty)
+- `demo@hackmywebsite.test`, a customer with $500 of credit and a verified demo domain (`demo.hackmywebsite.test`)
+- a demo egress pool (`203.0.113.0/28`, a documentation range that is never published as ours) with about an hour of traffic samples
+- the worker `local-worker`, whose token is `WORKER_TOKEN` from `.env.local`
+
+With the example file as it is, nobody can sign in: there is no mail provider and every development switch is off. Set `RESEND_API_KEY`, or use the switches below.
+
+### Development switches
 
 ```env
 ALLOW_DEV_LOGIN=1
+ALLOW_DEV_ADMIN=1
 ALLOW_DEV_PAYMENTS=1
-ALLOW_DEV_VERIFICATION=1
 ALLOW_DEV_EMAIL=1
+ALLOW_DEV_VERIFICATION=1
 DEMO_MODE=1
 ADMIN_EMAILS="admin@hackmywebsite.test"
 ```
 
-With `ALLOW_DEV_LOGIN=1`, `/login` accepts an email and signs in without sending mail. `ADMIN_EMAILS` decides who becomes an admin. With `DEMO_MODE=1`, an in-process mock worker picks up queued runs, publishes briefings and completes the run. It also generates mock findings. This is preview data only.
+Every switch is read through `devFlag()` in `src/lib/dev-flags.ts` and works on a local deployment only: a development build, or a production build whose `AUTH_URL` (or `NEXT_PUBLIC_APP_URL`) points at `localhost`, `127.0.0.1`, `::1`, a `.localhost` name or a `.test` name. On a real host a switch that is set to 1 is ignored, the app logs that at startup (`src/instrumentation.ts`) and the admin console shows a notice.
 
-`npm run db:seed` creates:
-
-- `admin@hackmywebsite.test` as an admin.
-- `demo@hackmywebsite.test` as a customer with $500 of credit and a verified demo domain.
-- A demo egress pool and 24 hours of traffic samples.
+| Switch | What it does on a local deployment |
+|---|---|
+| `ALLOW_DEV_LOGIN` | Adds a sign-in that needs no mail. The form on `/login` uses it only when `RESEND_API_KEY` is empty. With a key the form mails a magic link. |
+| `ALLOW_DEV_ADMIN` | `/dev-login` gives a one-click admin session as `dev@hackmywebsite.ai`: a signed cookie that lasts 12 hours. It needs `DEV_ADMIN_SECRET` or `AUTH_SECRET` of 16 characters or more. |
+| `ALLOW_DEV_PAYMENTS` | Without Stripe keys a top-up credits the balance at once, without a card. |
+| `ALLOW_DEV_EMAIL` | Without `RESEND_API_KEY` mail is marked sent with `providerId=dev-log` and only a masked recipient is logged. The switch also makes `DEV_DELIVERY_CODE` the fixed delivery code, shown on the run page and the delivery page. |
+| `ALLOW_DEV_VERIFICATION` | Adds a button on `/domains` that verifies a domain without proof. |
+| `DEMO_MODE` | Starts the in-process demo worker (`src/lib/mock-worker.ts`). It claims queued runs through the same code as a real worker, publishes briefings, makes up findings, completes the run and seals a small demo report. It sends no traffic. |
+| `RATE_LIMIT_DISABLED` | Switches every rate limit off. |
 
 ## Customer flow
 
-1. Sign in with a magic link. The JWT session carries the account id and role.
-2. Top up the prepaid balance. Minimum is $50. Credit expires after 42 days. Stripe Checkout is used when configured; the local dev payment provider is used otherwise.
-3. Verify ownership with DNS TXT, a work email code, or an HTTP file or meta tag. One proof is enough. Verification is valid for 90 days and is checked again when a run is queued.
-4. Set a report passphrase in `/report-key`. The browser generates the RSA key pair and encrypts the private key with the passphrase.
-5. Choose one of three tiers. All budgets are caps and unused balance is released.
-6. The run is queued. The customer gets an in-app notification when it starts.
-7. Depending on budget, the customer gets 1, 2 or 3 live briefings with current findings. The final report is sealed and delivered separately.
-8. The final report is encrypted end to end. A 48-hour code unlocks the ciphertext, and the browser decrypts it with the report passphrase.
+1. **Sign in.** The customer enters an address on `/login` and gets a link by mail. The link is sent by the app's own sender (`src/lib/email-sender.ts`), is valid for 30 minutes and works once. It opens `/login/confirm`, which names the account. The session starts only when the button there is pressed, so a mail scanner that fetches the link does not use it up. The first sign-in creates the account and its wallet.
+2. **Top up.** $50 to $100,000 per top-up. Each top-up is a credit lot that expires after 42 days.
+3. **Verify a domain.** One of five methods proves control of the host. A verification is valid for 90 days.
+4. **Set a report passphrase** on `/report-key`. The browser makes the key pair and locks the private half with the passphrase.
+5. **Queue an assessment.** Choose a verified domain, one of three tiers and a budget cap, and accept the authorization statement. The cap is held on the balance.
+6. **Wait in line.** The queue is first in, first out. The run page shows the position and an estimated start window.
+7. **Follow the run.** The customer gets a mail and a notification when the run starts and at each briefing: one, two or three, depending on the budget.
+8. **Open the report.** The final report is sealed to the customer's key. A 48-hour code and a link arrive by mail. The browser decrypts the report with the passphrase.
 
-The assessment page also shows a live **Swarm thinking** stream. It is collapsed by default with a one-line latest-note preview and uses the same white theme as the rest of the portal. Each agent has its own colour, and important notes use red text, an underline, a red dot, a red border and a `WARNING` label. The agent name and tag keep their own colour so the source stays identifiable. High and critical findings use the same warning treatment. The report dossier uses the same colour and warning language.
+Sessions are signed cookies (JWT) that are checked against the account on every request. A session ends 14 days after the sign-in. Signing out ends every session of the account, on every device (`User.sessionsValidFrom`, `src/auth.ts`). Sign-in mail is limited to 3 links per address in 15 minutes and 10 per day, and to 10 requests per network address in 10 minutes.
 
-### Tiers
+### Tiers and budget
 
-| Tier | Minimum | Mode | Briefings | Consent |
-|---|---|---|---|---|
-| Recon | $50 | recon | 1 | standard authorization |
-| Pentest | $200 | pentest | 2 | standard authorization |
-| Deep | $500 | pentest | 3 | explicit aggressive consent |
+| Tier | Minimum | Mode | Consent |
+|---|---|---|---|
+| Recon | $50 | recon | the authorization statement |
+| Pentest | $200 | pentest | the authorization statement |
+| Deep | $500 | pentest, with tests that change data | the authorization statement and a second box for tests that change data |
 
-Briefing thresholds are based on the budget cap:
+A budget is $50 to $10,000 and at least the minimum of the tier. `src/lib/assessments.ts` is the single source for the tiers.
+
+Briefing thresholds follow the budget cap:
 
 - $50 to $199.99: one briefing at 50%.
 - $200 to $499.99: two briefings at 33% and 66%.
 - $500 and above: three briefings at 25%, 50% and 75%.
 
-The final report is always included.
+The worker reports where the run stands (`POST /api/worker/runs/:id/progress`) and the portal creates each briefing once when its threshold is passed. The final report is always included.
+
+Every run gets one `RunAuthorization` row when it is queued: who accepted, when, from which address and browser, the exact words with their version and hash (`src/lib/authorization.ts`), the tier and a snapshot of the ownership proof.
 
 ### Verification
 
-- **DNS:** TXT record at `_hackmywebsite.<host>` containing the generated token.
-- **Work email:** six-digit code sent to an address on the verified domain. Codes expire after 15 minutes.
-- **HTTP:** exact token at `https://<host>/.well-known/hackmywebsite-verification.txt`, or the strict meta tag equivalent.
+`src/lib/verification*.ts` and `src/app/(portal)/domains`. The five methods:
 
-Only the exact hostname and `www.` are covered. Other subdomains are separate domains.
+- **DNS record:** a TXT record at `_hackmywebsite.<host>` with the value shown on the page.
+- **File on the site:** the value on a line of its own in `https://<host>/.well-known/hackmywebsite-verification.txt`.
+- **Meta tag:** `<meta name="hackmywebsite-verification" content="<value>">` in the head of the home page.
+- **Role mailbox:** a six-digit code mailed to `admin`, `administrator`, `hostmaster`, `postmaster`, `webmaster`, `security` or `abuse` at the exact host. Nothing else is accepted as a recipient. The code expires after 15 minutes and locks after five wrong tries. It is never shown on screen and never put in a URL.
+- **Signed authorization:** the customer uploads a signed document (PDF, PNG or JPG, at most 10 MB) with the signer's name, title, organisation, business email and phone. Staff confirm the signer through a separate channel and approve or reject it on `/admin/verifications`. Staff cannot decide on their own request.
 
-## Admin area
+The value to publish looks like `hmw-verify=` followed by 40 hex characters. It is derived from the domain row, so it stays the same and can be shown again at any time. It changes only after staff revoke a verification.
 
-`/admin` is protected by `ADMIN_EMAILS` / the `ADMIN` role. The local dev admin cookie also works when `ALLOW_DEV_ADMIN=1`.
+Rules:
 
-- `/admin` overview: customers, revenue, queue, verified domains, recent runs.
-- `/admin/runs`: budget and status.
-- `/admin/customers`: balance, hold and activity.
-- `/admin/verifications`: ownership method and expiry.
-- `/admin/payments`: provider and payment state.
-- `/admin/email`: outbox, retry and dev send log.
-- `/admin/workers`: worker status, leases, egress and active runs.
-- `/admin/egress`: pools, assignments, 24-hour request/error/traffic metrics, quarantine and release.
-- `/admin/audit`: audit log.
+- Only the exact hostname and its `www.` form are covered. Other subdomains are separate domains.
+- Refused when a domain is added: IP addresses, hosts with a port, single-label and internal names, `.gov` and `.mil` zones (also `gov`, `mil`, `gob`, `gouv` and `govt` under a country code), public suffixes such as `github.io`, and any name that resolves to a private, loopback, link-local, metadata or reserved address. The DNS, file and meta checks and a code request resolve the host again and refuse it on the same grounds.
+- The HTTPS checks connect only to an address that was resolved and found public, validate the certificate and follow at most three redirects, only to the same host or its `www.` form.
+- Every successful verification writes one `OwnershipProof` row that is never changed, except to mark it revoked.
+- A reminder goes out 7 days before a verification expires. An expired or revoked domain can be verified again from the same page.
+- Ownership is checked again when a worker claims the run: DNS, file and meta proofs are looked up live, the other two by status and expiry. When the proof is gone the run is parked as `PENDING_VERIFICATION`, keeps its hold, and the customer is mailed. It returns to its place in the queue when the domain is verified again, and is cancelled at no cost after 7 days. A lookup that merely fails leaves the run queued and the next customer is served. When the lookup keeps failing for 30 minutes the run is parked as well.
 
-### Email outbox
+### Runs and the queue
 
-Transactional email is queued in `EmailOutbox`. Admin can flush and retry from `/admin/email`. A cron job can call:
+`src/lib/run-lifecycle.ts`, `queue.ts`, `worker-service.ts`.
 
-```text
-POST /api/internal/email/flush
-x-cron-secret: <CRON_SECRET>
-```
+- A run is handed to a worker only with a verified domain, an active report key, its authorization record and no open hold. The worker itself needs a source address inside an active egress pool that is not quarantined.
+- A worker keeps a run through a 10-minute lease that its heartbeat, event, progress and upload calls renew. A run that loses its worker goes back into the queue with its original queue time, so ahead of newer runs, and is tried at most 3 times. The interrupted attempt is not charged. After the third attempt the run fails at no charge.
+- The customer can cancel. A waiting run ends at once and costs nothing. A run that is being worked on gets a stop order and is charged for the work done.
+- Staff can stop one run, or every run that leaves from one egress address. The worker reads a stop order on its next heartbeat or control call. After 10 minutes the portal ends the run itself.
+- A hold on a run, a customer or a host keeps runs away from workers until staff release or reject it.
+- A run that shows no progress for `RUN_STALL_MINUTES` (default 60) is stopped and tried again. A run that passes the time limit of its budget band (`DURATION_BANDS` in `src/lib/assessments.ts`) is stopped.
+- Run statuses: `QUEUED`, `PENDING_VERIFICATION`, `RUNNING`, `REPORTING`, then `COMPLETE`, `PARTIAL`, `INCONCLUSIVE`, `FAILED` or `CANCELLED`.
 
-With `RESEND_API_KEY` set the sender uses Resend. With `ALLOW_DEV_EMAIL=1` messages are marked sent with `providerId=dev-log` and only a masked recipient is logged. Work-email verification codes and final report delivery codes use the same outbox.
+The run page polls `/api/assessments/[id]/events` every few seconds while the run is open. It shows the status, the queue position, the spend against the cap, the briefings, a short list of findings (title, severity, status and endpoint only) and the **Swarm thinking** panel. The panel is collapsed by default with a one-line preview of the latest note. Each agent has its own colour. An important note carries a neutral `warning` chip with a small red dot.
 
-The egress page only shows real data when an `EgressPool` and metrics exist. The local seed creates a clearly marked demo pool. It does not invent gateway statistics in production.
+### Money
+
+`src/lib/wallet.ts`, `pricing.ts`, `stripe-payments.ts`.
+
+- Available balance is balance minus what is held for open runs.
+- Credit lots are used first in, first out and expire 42 days after the top-up. Credit that is held for a queued or running run does not expire. Reminders go out on day 30 and day 38.
+- The charge for a run is `min(cap, ceil(internal cost x 12.5))`. The worker reports cost. A charge sent by the worker is ignored.
+- `COMPLETE`, `PARTIAL` and `CANCELLED` are metered. `FAILED` and `INCONCLUSIVE` cost nothing, and so does a stop for an abuse complaint when no valid authorization is on file.
+- A clean result (complete coverage, no confirmed finding of medium severity or higher, no suspected high or critical one, a sealed report present) keeps `min(charge, $15)` and credits the rest back. A credit above $250 waits for a staff decision on `/admin/payments`.
+- Every movement writes a ledger row (`TOPUP`, `HOLD`, `RELEASE`, `CHARGE`, `CLEAN_CREDIT`, `REFUND`, `EXPIRY`, `ADJUSTMENT`). The rows of a customer add up to what they can spend.
+
+The internal cost and the multiplier are never shown to a customer.
+
+### Sealed reports
+
+`src/lib/report-bundle.ts`, `report-delivery.ts`, `src/app/delivery`, `src/components/delivery-unlock.tsx`.
+
+- The report key is RSA-OAEP 3072, made in the browser. The private half is locked with AES-256-GCM under a key derived from the passphrase (PBKDF2-SHA-256, 600,000 rounds). The server stores the public key and the locked private key. The passphrase never leaves the browser.
+- The customer can download a recovery kit: the locked private key and its settings, without the passphrase.
+- The worker uploads the report as ciphertext with an envelope (`AES-256-GCM`, file key wrapped with `RSA-OAEP-256`). The portal refuses anything that is not a sealed bundle for the customer's active key, and accepts one HTML document of at most 25 MB.
+- The delivery link plus the code returns ciphertext only. The locked private key goes only to the signed-in owner of the run. Anybody else needs the recovery kit file, which is read in the browser and never uploaded.
+- A code is 12 symbols (`XXXX-XXXX-XXXX`), lasts 48 hours and allows 5 unlocks. The passphrase is tried on the key in the browser before the code is sent, so a typo does not use an unlock. 10 wrong codes lock the code.
+- The owner can ask for a new code on the run page, at most 6 times per report per hour. A new code ends the old one. Staff can have a new code sent to the owner from `/admin/customers/<id>` and never see the code or the link.
+- Replacing the key retires the old one. Reports sealed before stay sealed to the old key and open with the old passphrase. There is no passphrase reset.
+- The decrypted HTML is treated as hostile input: it is shown in a sandboxed frame with a content security policy injected in front of it. The same holds for the print copy. The customer can download the HTML, a ZIP with the HTML and a manifest, or print to PDF.
+- Only hashes of codes and links are stored. A notification never carries a link or a code.
+
+## Mail
+
+Every mail goes through `src/lib/email-sender.ts`, in one house template: `queueEmail()` for everything except the sign-in link, which `sendSignInEmail()` sends at once. The outbox (`EmailOutbox`) gives each queued mail five attempts, with waits of 1, 5, 15 and 60 minutes. A mail with an expiry is never sent late. A newer mail with the same dedupe key replaces an older unsent one. The body is removed as soon as the mail has left. The sign-in link is tried once and never stored.
+
+Resend reports bounces, complaints and late failures to `POST /api/webhooks/resend` (signed with `RESEND_WEBHOOK_SECRET`). A hard bounce or a complaint puts the address on the suppression list (`EmailSuppression`), and the customer who caused the mail gets a notice in the portal.
+
+Mail kinds:
+
+| Area | Kinds |
+|---|---|
+| Sign-in and console | `sign_in`, `test` |
+| Ownership | `domain_verification` (to the role mailbox), `staff_authorization_review` (to the addresses in `ADMIN_EMAILS`), `verification_approved`, `verification_rejected`, `verification_revoked`, `verification_expiring`, `verification_expired` |
+| Runs | `queued`, `started`, `briefing`, `cancelled`, `failed`, `verification_needed`, `report_key_missing` |
+| Reports | `report_ready` (carries the delivery code), `report_key_replaced`, `report_key` (demo mode only) |
+| Money | `topup`, `credit_expiring`, `credit_expired`, `clean_credit`, `clean_credit_review`, `clean_credit_declined`, `refund`, `refund_failed`, `dispute` |
+
+Without `RESEND_API_KEY` on a real host there is no sign-in by mail and queued mail waits.
 
 ## Stripe
 
-Set `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` to use Checkout. The webhook endpoint is:
+Checkout is offered only when `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are both set. With the key alone a customer could pay and never be credited. There is no publishable key: Checkout is hosted by Stripe. Without both values the wallet takes no payments, except on a local deployment with `ALLOW_DEV_PAYMENTS=1`.
+
+The webhook endpoint is:
 
 ```text
 POST /api/webhooks/stripe
 ```
 
-It verifies the signature, credits the wallet once, writes a ledger entry and emits an in-app notification. Without keys the local dev provider is used.
+Register it in Stripe for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.succeeded`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed` and `refund.failed`.
+
+The app writes its own `Payment` row before the Checkout Session exists. The webhook verifies the signature and credits that payment exactly once, however often the event arrives. When the customer returns before the webhook, the wallet page asks Stripe itself. Refunds of unused credit, refunds made at Stripe, refunds that fail later and card disputes are handled in `src/lib/wallet.ts`. Staff start a refund, handle a failed one and decide clean-result credits on `/admin/payments`. The address Stripe sends the customer back to is `AUTH_URL`.
+
+## Admin area
+
+`/admin` is for the addresses in `ADMIN_EMAILS`. The role follows that list on every request, whatever role is stored for the account: an address that is not on the list has no access. Every page, server action and route under `/admin` calls `requireAdmin()` itself (`src/lib/authz.ts`). A signed-out visitor is sent to `/login`, a customer gets a 404. Every staff action writes an audit row.
+
+- `/admin`: what needs attention, and the service at a glance.
+- `/admin/abuse`: the abuse desk. A ticket per notice with a deadline, find the run by source address and time, link it, the frozen authorization record as a printable page, reply drafts, stop the run or every run on an address, quarantine the address, close. `/admin/abuse/holds` lists and decides holds. The log exports as CSV or JSON, one ticket as JSON.
+- `/admin/runs`: search by run, host, customer, source address and time. A run file shows the authorization record, the ownership proof, worker and source address per attempt, stops and holds, the timeline and the controls: stop, kill switch by run or by address, hold. The file exports as JSON.
+- `/admin/customers`: accounts, and per account the balance, domains, runs, payments, ledger, credit, holds and recent activity. Staff can have a new delivery code sent to the owner.
+- `/admin/verifications`: signed authorizations waiting for review, with the uploaded document as a download, approve and reject. Per domain: check the proof now, and revoke.
+- `/admin/payments`: top-ups with their state at Stripe, refunds, failed refunds, clean-result credits waiting for a decision, manual adjustments and a check that every wallet adds up.
+- `/admin/email`: the outbox by state, retry, the suppression list, a test mail and a button that runs the mail job. Mail content is never shown.
+- `/admin/workers`: register a worker (the token is shown once, only its hash is stored), give it a new token, switch it off or on, set its source address.
+- `/admin/egress`: address ranges, assignments, the last 24 hours of traffic, quarantine and release per range and per address. Nothing on the page is estimated.
+- `/admin/audit`: the audit log.
+
+No admin page shows report content, finding titles or swarm notes. A run file shows how many findings there are per severity, nothing more.
+
+## Public pages
+
+- `/` (with the pricing section, `/pricing` redirects to it) and `/sample-report`
+- `/abuse`: who to contact about scan traffic, what to send and what happens next. It lists the active egress ranges. A documentation range such as the seeded demo pool is never listed.
+- `/.well-known/security.txt`: the contact from `ABUSE_EMAIL` and `ABUSE_PHONE`, with `/abuse` as the policy.
+- `/delivery/<token>`: the delivery page.
+- `/api/health`
+
+## Background jobs
+
+`src/lib/scheduler.ts` runs five jobs on timers inside the app process. They start from `src/instrumentation.ts`. Each job is safe to run twice at once.
+
+| Job | Default interval | What it does |
+|---|---|---|
+| `email` | 30 seconds | recovers interrupted sends, expires late mail, sends what is due, removes stored bodies, trims the log |
+| `runs` | 1 minute | enforces stop orders, recovers runs whose worker is gone, stops stalled and overdue runs, returns parked runs, cancels runs that waited 7 days |
+| `credits` | 1 hour | expires credit, sends the reminders, settles card payments that are still pending a day after checkout |
+| `verification` | 1 hour | marks lapsed verifications as expired, sends the reminder 7 days before |
+| `retention` | 6 hours | removes delivery codes that expired or were locked more than 90 days ago, reports bundle files without a row and rows without a file. It never deletes a report. |
+
+A job can also be run from outside:
+
+```text
+POST /api/internal/jobs/<email|runs|credits|verification|retention>
+x-cron-secret: <CRON_SECRET>
+```
+
+`POST /api/internal/email/flush` with the same header sends the mail that is due. `CRON_SECRET` must be 16 characters or more. `SCHEDULER_DISABLED=1` switches the timers off. An interval of 0 switches one job off.
+
+## Client address, rate limits and headers
+
+- The client address is read from the right-hand end of `x-forwarded-for`, counted by `TRUSTED_PROXY_HOPS` (default 1, see `src/lib/rate-limit.ts`). It is only trustworthy when the app is reachable through the proxy alone, so the app port must never be published.
+- Rate limits cover sign-in, top-ups, adding and verifying domains, code requests, authorization uploads, queueing and cancelling runs, report key changes and delivery codes. Wrong worker tokens are counted per address: twenty in ten minutes and the address is refused. All counters are in memory per process, so they hold for one web instance only.
+- `next.config.ts` sends `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and a `Content-Security-Policy` with `frame-ancestors 'none'` on every response. Pages under `/delivery` and `/login` send `Referrer-Policy: no-referrer`. There is no full content security policy yet.
+
+## Environment
+
+`.env.example` documents every variable. The ones the app reads:
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL`, `DATABASE_POOL_SIZE` | database connection and pool size (default 5) |
+| `AUTH_SECRET` | the secret behind sessions and sign-in tokens |
+| `AUTH_URL`, `NEXT_PUBLIC_APP_URL` | the public address of the app. `AUTH_URL` is required in production. |
+| `ADMIN_EMAILS` | comma separated staff addresses |
+| `RESEND_API_KEY`, `EMAIL_FROM`, `SUPPORT_EMAIL`, `EMAIL_REPLY_TO` | mail provider, sender, support address in every mail, reply address |
+| `RESEND_WEBHOOK_SECRET` | signing secret of the Resend webhook. Without it the route answers 503. |
+| `EMAIL_LOG_RETENTION_DAYS` | days to keep finished rows of the mail log (default 180, 0 keeps them) |
+| `CRON_SECRET` | secret for the internal job routes |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Stripe Checkout and its webhook |
+| `DELIVERY_CODE_PEPPER` | hashes delivery codes and role-mailbox codes, derives delivery links. Required on a real host, 16 characters or more. Changing it ends every outstanding code and link. |
+| `REPORT_STORAGE_DIR` | where sealed bundles are stored (default `data/reports`) |
+| `AUTHORIZATION_STORAGE_DIR` | where uploaded signed authorizations are stored (default `data/authorizations`) |
+| `WORKER_TOKEN_PEPPER` | hashes worker tokens. Without it on a real host every worker request answers 503. |
+| `ABUSE_EMAIL`, `ABUSE_PHONE`, `ABUSE_OFFICER_NAME` | public abuse contact, and the name on abuse reply drafts |
+| `TRUSTED_PROXY_HOPS` | reverse proxies in front of the app (default 1) |
+| `RUN_STALL_MINUTES` | minutes without progress before a run is stopped and tried again (default 60) |
+| `SCHEDULER_DISABLED`, `EMAIL_FLUSH_INTERVAL_MS`, `RUN_RECONCILE_INTERVAL_MS`, `CREDIT_EXPIRY_INTERVAL_MS`, `VERIFICATION_SWEEP_INTERVAL_MS`, `RETENTION_INTERVAL_MS` | background jobs |
+| `ALLOW_DEV_*`, `DEMO_MODE`, `RATE_LIMIT_DISABLED`, `DEV_ADMIN_SECRET`, `DEV_ADMIN_SECURE`, `DEV_DELIVERY_CODE`, `MOCK_RUN_DURATION_MS` | local development only |
+| `WORKER_TOKEN`, `WORKER_SMOKE_URL` | read by `scripts/seed.mjs` and `scripts/worker-smoke.mjs`, not by the app |
+| `STRIPE_API_BASE`, `RESEND_BASE_URL`, `VERIFY_*`, `HMW_TEST_STACK` | the automated test stack only. They are honoured on a local deployment only. |
+| `NEXT_IGNORE_TYPES` | `1` lets `next build` skip type checking |
+
+`COOKIE_SECURE`, `SCAN_ENGINE`, `SCAN_PORTAL_URL` and the `SPACES_*` variables are in `.env.example` but the app code does not read them today.
 
 ## Database
 
@@ -153,25 +300,46 @@ npm run db:deploy
 npm run db:seed
 ```
 
+## Tests
+
+Three layers run against a local stack that uses its own database (`hmw_test`), a fake Resend server, a fake Stripe server, a fake DNS server and a fake HTTPS site. Nothing in it reaches the real providers.
+
+```bash
+npm run test:db      # once, and after every schema change
+npm run test:stack   # the app on http://localhost:3124 plus the fake servers
+npm run test:unit
+npm run test:api
+npm run test:e2e
+```
+
+`npm test` runs the three layers in that order. See `tests/README.md`.
+
 ## Scripts
 
 | Script | Purpose |
 |---|---|
 | `npm run dev` | Next dev server |
 | `npm run build` | production build |
-| `npm run start` | run the standalone build |
+| `npm run start` | serve the production build with `next start`. The Docker image runs `node server.js` from the standalone output. |
 | `npm run db:generate` | generate the Prisma client |
 | `npm run db:migrate` | create and apply a dev migration |
+| `npm run db:push` | push the schema without a migration (the test database uses this) |
 | `npm run db:deploy` | apply migrations in production |
-| `npm run db:seed` | local demo admin, customer, worker and egress data |
-| `npm run worker:smoke` | claim a queued run through the worker API and test upload and completion |
-| `npm run test:rate` | run the in-memory rate-limit checks |
+| `npm run db:seed` | local admin, demo customer, worker and egress data |
 | `npm run db:studio` | Prisma Studio |
+| `npm run worker:smoke` | walk one queued run through the worker API by hand. It needs `WORKER_SMOKE_URL`, claims a real queued run of that portal and completes it, and the customer is charged $5.00. Never point it at production. |
+| `npm run test:db` | bring `hmw_test` in line with the schema and seed it |
+| `npm run test:stack` | start the test stack |
+| `npm run test:unit`, `test:api`, `test:e2e`, `test` | the test layers |
+| `npm run test:rate` | the rate-limit unit test only (`tests/unit/rate-limit.test.mjs`) |
 
-## Preview limitations
+## What is not built or not configured
 
-- The mock worker is for local preview only. The worker API contract is implemented and tested locally. Production still needs the Windows service wrapper and real scanner integration.
-- The local seal path is now end to end: report key setup, encrypted HTML bundle, 48-hour code, browser decryption, sandboxed preview, ZIP download and Print / Save PDF. It uses mock findings and a local HTML report. The real worker evidence bundle, server-side PDF/ZIP packaging and production object storage are still to be wired.
-- Egress data is seeded demo data locally. The real `/28` procurement and gateway are in `../../docs/EGRESS-PLAN.md` and `../../infra/egress/README.md`.
-- Stripe live keys, Resend sender domain and production object storage are not configured in this workspace.
-- The local delivery code is fixed by `DEV_DELIVERY_CODE` while `ALLOW_DEV_EMAIL=1`. Production generates a random code and emails it.
+- The demo worker is for a local preview only. The worker API is implemented, with tests in `tests/api/runs-*.test.mjs`. The state of the real worker is in `../../worker/README.md` and `../../docs/WORKER-API.md`.
+- The portal accepts one sealed HTML document per run. PDF is the browser's print dialog and the ZIP is made in the browser. A report made of several files, and server-side PDF, are not built.
+- Sealed bundles and signed authorizations are files on local disk. There is no object storage. Both directories must be backed up: they are not in the database dump.
+- Rate limits and sign-in counters live in memory. A second web instance needs a shared store first.
+- Checkout has no tax handling and the app makes no invoices. It keeps the receipt link that Stripe sends.
+- A customer cannot change the address of the account.
+- Egress data is seeded demo data locally. A real range is added on `/admin/egress`. The gateway is described in `../../docs/EGRESS-PLAN.md` and `../../infra/egress/README.md`.
+- Real mail needs `RESEND_API_KEY`, a verified sending domain and the Resend webhook. Real payments need both Stripe values and the Stripe webhook.

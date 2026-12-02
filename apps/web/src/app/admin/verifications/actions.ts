@@ -1,40 +1,83 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { audit } from "@/lib/audit";
 import { requireAdmin } from "@/lib/authz";
-import { getDevAdmin } from "@/lib/dev-admin";
 import { prisma } from "@/lib/db";
-import { notify } from "@/lib/notifications";
+import { requestMeta } from "@/lib/request-meta";
+import { recheckOwnership, revokeDomain } from "@/lib/verification";
+import { approveManualRequest, rejectManualRequest } from "@/lib/verification-manual";
 
-async function guard() {
-  const dev = await getDevAdmin();
-  if (dev) return;
-  await requireAdmin();
+// Staff actions on ownership proofs. Each one starts with requireAdmin() and leaves an
+// audit row (D24). The library functions write the row for approve, reject and revoke
+// inside the same transaction as the change; the re-check is audited here.
+
+function back(params: Record<string, string | undefined>): never {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) if (value) query.set(key, value);
+  const text = query.toString();
+  redirect(text ? `/admin/verifications?${text}` : "/admin/verifications");
 }
 
-export async function approveDomainAction(formData: FormData) {
-  await guard();
-  const id = String(formData.get("id") || "");
-  const domain = await prisma.domain.findUnique({ where: { id } });
-  if (!domain) return;
-  await prisma.domain.update({
-    where: { id },
-    data: {
-      status: "VERIFIED",
-      method: "manual",
-      verifiedMethod: "manual",
-      verifiedAt: new Date(),
-      expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
-      evidence: { mode: "manual-admin-review", reviewedAt: new Date().toISOString() },
-    },
+/** Approve a signed authorization after the signer was confirmed through a separate channel (D6). */
+export async function approveRequestAction(formData: FormData) {
+  const admin = await requireAdmin();
+  const requestId = String(formData.get("requestId") || "");
+  const result = await approveManualRequest({
+    requestId,
+    reviewer: admin,
+    channel: String(formData.get("channel") || ""),
+    note: String(formData.get("note") || ""),
+    meta: await requestMeta(),
   });
-  await notify({
-    userId: domain.userId,
-    kind: "verification",
-    title: `${domain.hostname} verified`,
-    body: "An operator reviewed the ownership proof and approved the domain.",
-    href: "/domains",
-  });
+  if (!result.ok) back({ request: requestId, error: result.error });
   revalidatePath("/admin/verifications");
   revalidatePath("/domains");
+  back({ domain: result.domainId, done: "approved" });
+}
+
+export async function rejectRequestAction(formData: FormData) {
+  const admin = await requireAdmin();
+  const requestId = String(formData.get("requestId") || "");
+  const result = await rejectManualRequest({
+    requestId,
+    reviewer: admin,
+    channel: String(formData.get("channel") || ""),
+    note: String(formData.get("note") || ""),
+    meta: await requestMeta(),
+  });
+  if (!result.ok) back({ request: requestId, error: result.error });
+  revalidatePath("/admin/verifications");
+  revalidatePath("/domains");
+  back({ domain: result.domainId, done: "rejected" });
+}
+
+/** Withdraw a verification. The proof stays on record as revoked. */
+export async function revokeDomainAction(formData: FormData) {
+  const admin = await requireAdmin();
+  const domainId = String(formData.get("domainId") || "");
+  const result = await revokeDomain({ domainId, actor: admin.actor, reason: String(formData.get("reason") || ""), meta: await requestMeta() });
+  if (!result.ok) back({ domain: domainId, error: result.error });
+  revalidatePath("/admin/verifications");
+  revalidatePath("/domains");
+  back({ domain: domainId, done: "revoked" });
+}
+
+/** Look for the proof on the internet right now, exactly as a run start does, and record what was found. */
+export async function recheckDomainAction(formData: FormData) {
+  const admin = await requireAdmin();
+  const domainId = String(formData.get("domainId") || "");
+  const domain = await prisma.domain.findUnique({ where: { id: domainId }, select: { id: true, hostname: true, userId: true } });
+  if (!domain) back({ error: "missing" });
+  const result = await recheckOwnership(domain.id);
+  await audit({
+    actor: admin.actor,
+    action: "domain.recheck",
+    target: `domain:${domain.id}`,
+    userId: domain.userId,
+    meta: { hostname: domain.hostname, result },
+  });
+  revalidatePath("/admin/verifications");
+  back({ domain: domain.id, done: "rechecked" });
 }

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /delivery/
+Disallow: /dashboard
+Disallow: /assessments
+Disallow: /domains
+Disallow: /wallet
+Disallow: /notifications
+Disallow: /report-key
+Disallow: /dev-login

@@ -2,19 +2,74 @@ import { createCipheriv, createHash, createPublicKey, randomBytes, randomUUID, p
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { prisma } from "@/lib/db";
-import { notify, emailShell } from "@/lib/notifications";
-import { processEmailOutbox } from "@/lib/email-sender";
-import { formatUsd } from "@/lib/pricing";
+import { audit, customerActor } from "@/lib/audit";
+import { devFlag, isLocalDeployment } from "@/lib/dev-flags";
+import { SCRUBBED_TEXT } from "@/lib/email-core";
+import { queueEmail } from "@/lib/email-sender";
+import { notify } from "@/lib/notifications";
 import {
-  assertStoragePath,
+  DELIVERY_CODE_TTL_MS,
+  MAX_REISSUES_PER_HOUR,
+  MAX_WRONG_CODES,
+  NEW_KEY_MODULUS_BITS,
+  bundleStorageKey,
   createDeliveryCode,
-  createDeliveryToken,
+  createDeliveryId,
+  deliveryCodeMatches,
+  deriveDeliveryToken,
   hashDeliveryCode,
   hashDeliveryToken,
   reportStorageRoot,
+  resolveDeliveryPepper,
+  resolveStorageKey,
+  validateReportKeyFields,
 } from "@/lib/report-delivery";
 
-const REPORT_FILENAME = "hackmywebsite-report.html";
+// Sealed reports: the customer's report key, the encrypted bundle on disk and the
+// 48-hour delivery code. The rules without a database live in report-delivery.ts.
+//
+// What this module never does: read a report. In production the worker uploads
+// ciphertext and the portal stores it. The one place that builds a readable report on
+// the web server is the demo path at the bottom, and it runs only under DEMO_MODE on a
+// local deployment.
+
+export { validateBundleUpload } from "@/lib/report-delivery";
+export type { BundleEnvelope, BundleUploadResult } from "@/lib/report-delivery";
+
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+
+/**
+ * Limits for the short transactions in this module. Each one is a handful of quick
+ * statements, but on a busy server the default five seconds can pass while they wait
+ * their turn, and a customer would see an error for a request that was fine.
+ */
+const TRANSACTION = { maxWait: 10_000, timeout: 20_000 } as const;
+
+/**
+ * A report is released only for a run that ended COMPLETE or PARTIAL. A run that
+ * failed, was cancelled, was stopped by staff or ended inconclusive has no report,
+ * whatever the scanner uploaded before it ended. Every way to a report checks this:
+ * the run page card, a new code, and the unlock itself.
+ */
+export function runHasReport(status: string): boolean {
+  return status === "COMPLETE" || status === "PARTIAL";
+}
+
+const OPEN_RUN: readonly string[] = ["PENDING_VERIFICATION", "QUEUED", "RUNNING", "REPORTING"];
+
+// ------------------------------------------------------------- configuration
+
+/** The pepper for code hashes and link tokens. Throws on a real host without one. */
+export function deliveryPepper(): string {
+  return resolveDeliveryPepper(process.env.DELIVERY_CODE_PEPPER, isLocalDeployment());
+}
+
+/** The fixed code of a local preview (ALLOW_DEV_EMAIL). Always null on a real host. */
+export function localDeliveryCode(): string | null {
+  if (!devFlag("ALLOW_DEV_EMAIL")) return null;
+  return (process.env.DEV_DELIVERY_CODE || "").trim().toUpperCase() || null;
+}
 
 function escapeHtml(value: unknown) {
   return String(value ?? "")
@@ -23,6 +78,860 @@ function escapeHtml(value: unknown) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
+}
+
+function maskEmail(value: string | null | undefined) {
+  const [name, domain] = String(value || "").split("@");
+  if (!name || !domain) return "your account address";
+  return `${name.slice(0, 1)}***@${domain}`;
+}
+
+/** "4 December 2026, 10:42 UTC": unambiguous for a customer in any time zone. */
+export function formatUtc(date: Date) {
+  const day = date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const time = date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
+  return `${day}, ${time} UTC`;
+}
+
+// --------------------------------------------------------------- report keys
+
+/** The key new reports are sealed to. Null when the customer has not set a passphrase. */
+export async function activeReportKey(userId: string): Promise<{ keyId: string; publicKeySpki: string } | null> {
+  return prisma.userKey.findFirst({
+    where: { userId, revokedAt: null, encryptedPrivateKey: { not: null }, kdfSalt: { not: null }, kdfIters: { not: null } },
+    orderBy: { createdAt: "desc" },
+    select: { keyId: true, publicKeySpki: true },
+  });
+}
+
+export type SaveReportKeyResult =
+  | { ok: true; keyId: string; replaced: string | null; sealedRuns: number }
+  | { ok: false; status: 400 | 409; error: string; keyId?: string };
+
+/**
+ * Register the key a browser made. The first key is simply stored. With `replace: true`
+ * the current key is retired and the new one takes over (D21): reports sealed before
+ * stay sealed to the old key, new runs are sealed to the new one.
+ */
+export async function saveReportKey(input: { user: { id: string; email: string | null }; body: unknown }): Promise<SaveReportKeyResult> {
+  const fields = validateReportKeyFields(input.body);
+  if (!fields.ok) return { ok: false, status: 400, error: fields.error };
+  const replace = (input.body as { replace?: unknown }).replace === true;
+
+  // The server cannot open the private half, but it can insist that the public half is
+  // a real RSA key of the size we promise. A broken key would only show when sealing.
+  try {
+    const publicKey = createPublicKey({ key: fields.spki, format: "der", type: "spki" });
+    const details = publicKey.asymmetricKeyDetails;
+    if (publicKey.asymmetricKeyType !== "rsa" || !details?.modulusLength) throw new Error("not rsa");
+    if (details.modulusLength < NEW_KEY_MODULUS_BITS || details.modulusLength > 4096) {
+      return { ok: false, status: 400, error: "The report key must be RSA with at least 3072 bits. Reload the page and try again." };
+    }
+    if (details.publicExponent !== BigInt(65537)) throw new Error("exponent");
+  } catch {
+    return { ok: false, status: 400, error: "Invalid public key" };
+  }
+
+  const keyId = `rk_${randomBytes(12).toString("hex")}`;
+  const saved = await prisma.$transaction(async (tx) => {
+    // One key change per account at a time: two tabs cannot both become "the" key.
+    await tx.$queryRaw`SELECT id FROM \`User\` WHERE id = ${input.user.id} FOR UPDATE`;
+    const active = await tx.userKey.findMany({
+      where: { userId: input.user.id, revokedAt: null },
+      orderBy: { createdAt: "desc" },
+    });
+    // A row without its locked private half (a leftover from before keys were made in
+    // the browser) cannot open anything. It is retired, it does not block a real key.
+    const current = active.find((key) => key.encryptedPrivateKey && key.kdfSalt && key.kdfIters) ?? null;
+    if (current && !replace) return { conflict: current.keyId };
+    if (active.length) {
+      await tx.userKey.updateMany({ where: { userId: input.user.id, revokedAt: null }, data: { revokedAt: new Date() } });
+    }
+    await tx.userKey.create({
+      data: {
+        userId: input.user.id,
+        keyId,
+        publicKeySpki: fields.key.publicKeySpki,
+        encryptedPrivateKey: fields.key.encryptedPrivateKey,
+        kdfSalt: fields.key.kdfSalt,
+        kdfIters: fields.key.kdfIters,
+        rotatedFrom: current?.keyId ?? null,
+      },
+    });
+    return { replaced: current?.keyId ?? null };
+  }, TRANSACTION);
+  if ("conflict" in saved) return { ok: false, status: 409, error: "already_configured", keyId: saved.conflict };
+
+  await audit({
+    actor: customerActor(input.user.email),
+    action: saved.replaced ? "report_key.replace" : "report_key.create",
+    target: `user:${input.user.id}`,
+    userId: input.user.id,
+    meta: saved.replaced ? { from: saved.replaced, to: keyId } : { keyId },
+  });
+  if (saved.replaced) {
+    await notify({
+      userId: input.user.id,
+      kind: "report_key_replaced",
+      title: "Your report key was replaced",
+      body: "New reports are sealed to the new key. Reports sealed before stay sealed to the old key and open with the old passphrase. If you did not do this, contact support now.",
+      href: "/report-key",
+      email: true,
+    }).catch((error) => console.error("[report-key] notify", error));
+  }
+
+  let sealedRuns = 0;
+  if (devFlag("DEMO_MODE")) {
+    sealedRuns = await sealPendingRunsForUser(input.user.id).catch((error) => {
+      console.error("[report-key] seal pending demo runs", error);
+      return 0;
+    });
+  }
+  return { ok: true, keyId, replaced: saved.replaced, sealedRuns };
+}
+
+// ------------------------------------------------------------ bundle storage
+
+/** Write ciphertext for a new bundle. Returns what belongs in ReportBundle.storageKey: a file name, not a path. */
+export async function writeBundleFile(bundleId: string, ciphertext: Buffer): Promise<{ storageKey: string }> {
+  const root = reportStorageRoot();
+  await fs.mkdir(root, { recursive: true });
+  const storageKey = bundleStorageKey(bundleId);
+  await fs.writeFile(resolveStorageKey(storageKey, root), ciphertext, { mode: 0o600, flag: "wx" });
+  return { storageKey };
+}
+
+export async function removeBundleFile(storageKey: string) {
+  try {
+    await fs.unlink(resolveStorageKey(storageKey));
+  } catch {
+    // Already gone, or never written.
+  }
+}
+
+/**
+ * Read a bundle back and prove it is the one that was stored: same length, same SHA-256.
+ * A damaged or truncated file is never handed to a customer as if it were their report.
+ */
+export async function readBundleCiphertext(bundle: { storageKey: string; sha256: string; bytes: number }): Promise<
+  { ok: true; ciphertext: Buffer } | { ok: false; reason: "missing" | "damaged" }
+> {
+  let ciphertext: Buffer;
+  try {
+    ciphertext = await fs.readFile(resolveStorageKey(bundle.storageKey));
+  } catch {
+    return { ok: false, reason: "missing" };
+  }
+  if (ciphertext.length !== bundle.bytes) return { ok: false, reason: "damaged" };
+  if (createHash("sha256").update(ciphertext).digest("hex") !== bundle.sha256) return { ok: false, reason: "damaged" };
+  return { ok: true, ciphertext };
+}
+
+// ------------------------------------------------------------- delivery mail
+
+/** What became of the mail with the code. "failed" means it could not even be queued. */
+export type MailOutcome = "sent" | "pending" | "suppressed" | "failed" | "no-address";
+
+/**
+ * The one place a delivery code leaves the portal: by mail, through the mail module.
+ * The mail carries the domain, the code, the link and the expiry. It never carries
+ * findings or report content. queueEmail() removes the body from the outbox as soon as
+ * the mail has left, and a newer code for the same report replaces an older unsent mail
+ * (dedupeKey), so no code or link token stays at rest (D22).
+ */
+async function sendDeliveryMail(input: {
+  userId: string;
+  to: string | null;
+  host: string;
+  bundleId: string;
+  code: string;
+  token: string;
+  expiresAt: Date;
+  maxDownloads: number;
+  reissue: boolean;
+}): Promise<MailOutcome> {
+  if (!input.to) return "no-address";
+  const queued = await queueEmail({
+    kind: "report_ready",
+    to: input.to,
+    userId: input.userId,
+    subject: `${input.reissue ? "New delivery code" : "Sealed report ready"} for ${input.host}`,
+    title: input.reissue ? "A new delivery code is ready" : "Your sealed report is ready",
+    paragraphs: [
+      `The assessment for ${input.host} is finished and its report is sealed to your report key.`,
+      `The code in this mail opens the delivery page until ${formatUtc(input.expiresAt)}. It can be used ${input.maxDownloads} times.`,
+      "To read the report you also need your report passphrase and your report key: sign in as the account owner, or load the recovery kit file you saved.",
+      "Support never asks for your report passphrase. Do not share it.",
+    ],
+    code: { label: "48-hour delivery code", value: input.code },
+    cta: { label: "Open the delivery page", href: `/delivery/${input.token}` },
+    expiresAt: input.expiresAt,
+    dedupeKey: deliveryMailKey(input.bundleId),
+    sendNow: true,
+  });
+  return queued.status;
+}
+
+/** One key per report: a newer delivery mail replaces an older one that has not left yet. */
+function deliveryMailKey(bundleId: string) {
+  return `delivery:${bundleId}`;
+}
+
+// ------------------------------------------------------------ delivery codes
+
+type IssueOptions = {
+  /** false: only when the bundle has no code yet. true: replace the current code. */
+  force: boolean;
+  /** Apply the customer's hourly limit. */
+  limited: boolean;
+};
+
+export type IssueResult =
+  | { status: "ok"; deliveryId: string; expiresAt: Date; mail: MailOutcome; runId: string; userId: string }
+  | { status: "exists" }
+  | { status: "missing" }
+  | { status: "limited"; retryAt: Date };
+
+/** New codes a customer asked for in the last hour. The first code of a report, issued when it was sealed, does not count. */
+async function reissuesInLastHour(client: Pick<typeof prisma, "deliveryCode">, bundleId: string, now: Date) {
+  const first = await client.deliveryCode.findFirst({ where: { bundleId }, orderBy: { createdAt: "asc" }, select: { id: true } });
+  const recent = await client.deliveryCode.findMany({
+    where: { bundleId, createdAt: { gt: new Date(now.getTime() - HOUR) } },
+    orderBy: { createdAt: "asc" },
+    select: { id: true, createdAt: true },
+  });
+  const reissues = recent.filter((row) => row.id !== first?.id);
+  const retryAt = reissues.length >= MAX_REISSUES_PER_HOUR
+    ? new Date(reissues[reissues.length - MAX_REISSUES_PER_HOUR].createdAt.getTime() + HOUR)
+    : null;
+  return { count: reissues.length, retryAt };
+}
+
+/**
+ * Issue a 48-hour code for a bundle. One transaction holds a lock on the bundle, kills
+ * every earlier code and creates the new one, so two requests at the same moment can
+ * never leave two working codes or none. Only hashes are stored. The notification and
+ * the mail go out after the commit: a mail problem does not undo the code, it is
+ * reported in the result.
+ */
+async function issueDeliveryCode(bundleId: string, options: IssueOptions): Promise<IssueResult> {
+  const pepper = deliveryPepper();
+  // What never changes is read before the lock is taken, so the lock is held briefly.
+  const bundle = await prisma.reportBundle.findUnique({
+    where: { id: bundleId },
+    select: { run: { select: { id: true, host: true, status: true, userId: true, user: { select: { email: true } } } } },
+  });
+  if (!bundle) return { status: "missing" };
+  const { run } = bundle;
+  // No code, for the owner or through staff, for a run that did not end with a report.
+  if (!runHasReport(run.status)) return { status: "missing" };
+
+  const issued = await prisma.$transaction(async (tx) => {
+    const locked = await tx.$queryRaw<Array<{ id: string }>>`SELECT id FROM \`ReportBundle\` WHERE id = ${bundleId} FOR UPDATE`;
+    if (locked.length === 0) return { status: "missing" as const };
+    const now = new Date();
+    const first = await tx.deliveryCode.findFirst({ where: { bundleId }, select: { id: true } });
+    if (first && !options.force) return { status: "exists" as const };
+    if (first && options.limited) {
+      const used = await reissuesInLastHour(tx, bundleId, now);
+      if (used.retryAt) return { status: "limited" as const, retryAt: used.retryAt };
+    }
+    await tx.deliveryCode.updateMany({ where: { bundleId, lockedAt: null }, data: { lockedAt: now } });
+
+    const id = createDeliveryId();
+    const code = createDeliveryCode({ devCode: localDeliveryCode() });
+    const token = deriveDeliveryToken(id, pepper);
+    const expiresAt = new Date(now.getTime() + DELIVERY_CODE_TTL_MS);
+    const row = await tx.deliveryCode.create({
+      data: {
+        id,
+        bundleId,
+        userId: run.userId,
+        codeHmac: hashDeliveryCode(code, pepper),
+        tokenHash: hashDeliveryToken(token),
+        expiresAt,
+      },
+    });
+    return { status: "ok" as const, id, code, token, expiresAt, maxDownloads: row.maxDownloads, reissue: Boolean(first) };
+  }, TRANSACTION);
+  if (issued.status !== "ok") return issued;
+
+  // The notification points at the run page. The link with the token is never stored (D22):
+  // the run page derives it again for the signed-in owner.
+  await notify({
+    userId: run.userId,
+    kind: "report_ready",
+    title: `${issued.reissue ? "New delivery code" : "Sealed report ready"} for ${run.host}`,
+    body: `Run ${run.id} is sealed. Use the 48-hour code sent by email, then decrypt with your report passphrase.`,
+    href: `/assessments/${run.id}`,
+  }).catch((error) => console.error("[delivery] notify", error));
+
+  const mail = await sendDeliveryMail({
+    userId: run.userId,
+    to: run.user.email,
+    host: run.host,
+    bundleId,
+    code: issued.code,
+    token: issued.token,
+    expiresAt: issued.expiresAt,
+    maxDownloads: issued.maxDownloads,
+    reissue: issued.reissue,
+  }).catch((error): MailOutcome => {
+    console.error("[delivery] mail", error instanceof Error ? error.message : error);
+    return "failed";
+  });
+  return { status: "ok", deliveryId: issued.id, expiresAt: issued.expiresAt, mail, runId: run.id, userId: run.userId };
+}
+
+/** The first code of a sealed bundle. Does nothing when the bundle already has one. */
+export async function createDeliveryForBundle(bundleId: string) {
+  const result = await issueDeliveryCode(bundleId, { force: false, limited: false });
+  return { ...result, token: null };
+}
+
+export type ReissueResult = { status: "ok"; mail: MailOutcome } | { status: "missing" } | { status: "limited"; retryAt: Date };
+
+/** "Email me a new code" by the signed-in owner. Rate limited, kills the old code, audited. */
+export async function reissueDeliveryForOwner(input: { runId: string; userId: string; email: string | null }): Promise<ReissueResult> {
+  const bundle = await prisma.reportBundle.findFirst({
+    where: { runId: input.runId, run: { userId: input.userId } },
+    select: { id: true },
+  });
+  if (!bundle) return { status: "missing" };
+  const result = await issueDeliveryCode(bundle.id, { force: true, limited: true });
+  if (result.status === "limited") return result;
+  if (result.status !== "ok") return { status: "missing" };
+  await audit({
+    actor: customerActor(input.email),
+    action: "delivery.reissue",
+    target: `run:${input.runId}`,
+    userId: input.userId,
+    meta: { bundleId: bundle.id, mail: result.mail },
+  });
+  return { status: "ok", mail: result.mail };
+}
+
+/**
+ * Support path (D27): staff can send the owner a new code, nothing more. The code is
+ * mailed to the account address only; staff never see it. Always audited.
+ */
+export async function reissueDeliveryAsStaff(input: { runId: string; actor: string }): Promise<{ status: "ok" | "missing" }> {
+  const bundle = await prisma.reportBundle.findUnique({
+    where: { runId: input.runId },
+    select: { id: true, run: { select: { userId: true } } },
+  });
+  if (!bundle) return { status: "missing" };
+  const result = await issueDeliveryCode(bundle.id, { force: true, limited: false });
+  if (result.status !== "ok") return { status: "missing" };
+  await audit({
+    actor: input.actor,
+    action: "delivery.reissue.staff",
+    target: `run:${input.runId}`,
+    userId: bundle.run.userId,
+    meta: { bundleId: bundle.id, mail: result.mail },
+  });
+  return { status: "ok" };
+}
+
+// ------------------------------------------------------------------ withdrawal
+
+/**
+ * Take the report of a run away for good: its delivery codes, the bundle row and the
+ * stored ciphertext. For a run that did not end with a report after the scanner had
+ * already uploaded one (failed, cancelled, inconclusive, stopped by staff), and for a
+ * finished run whose authorization proves invalid.
+ *
+ * The audit row report.withdraw, with the reason, is written in the same transaction
+ * as the removal: a report never disappears without its row. Safe to call twice and for
+ * a run that has no bundle: both answer { withdrawn: false } and change nothing.
+ * It does not tell the customer. The caller knows why the run ended and says so.
+ */
+export async function withdrawReportForRun(input: { runId: string; reason: string; actor: string }): Promise<{ withdrawn: boolean }> {
+  const bundle = await prisma.reportBundle.findUnique({
+    where: { runId: input.runId },
+    select: { id: true, storageKey: true, sha256: true, bytes: true, run: { select: { userId: true, status: true } } },
+  });
+  if (!bundle) return { withdrawn: false };
+
+  const removed = await prisma.$transaction(async (tx) => {
+    // Two callers at once: the second finds the row gone and reports that it did nothing.
+    const locked = await tx.$queryRaw<Array<{ id: string }>>`SELECT id FROM \`ReportBundle\` WHERE id = ${bundle.id} FOR UPDATE`;
+    if (locked.length === 0) return false;
+    const codes = await tx.deliveryCode.deleteMany({ where: { bundleId: bundle.id } });
+    await tx.reportBundle.delete({ where: { id: bundle.id } });
+    await audit({
+      tx,
+      actor: input.actor,
+      action: "report.withdraw",
+      target: `run:${input.runId}`,
+      userId: bundle.run.userId,
+      meta: {
+        reason: String(input.reason || "").slice(0, 500),
+        runStatus: bundle.run.status,
+        bundleId: bundle.id,
+        sha256: bundle.sha256,
+        bytes: bundle.bytes,
+        deliveryCodes: codes.count,
+      },
+    });
+    return true;
+  }, TRANSACTION);
+  if (!removed) return { withdrawn: false };
+
+  // After the commit: a file without a row can be opened by nobody (and the retention
+  // job reports it should the removal fail). A row without a file would be a broken report.
+  await removeBundleFile(bundle.storageKey);
+  // A delivery mail that has not left yet would carry a code that no longer exists.
+  await prisma.emailOutbox
+    .updateMany({
+      where: { dedupeKey: deliveryMailKey(bundle.id), status: "pending" },
+      data: { status: "superseded", lockedAt: null, nextAttemptAt: null, error: "The report was withdrawn", html: "", text: SCRUBBED_TEXT },
+    })
+    .catch((error) => console.error("[withdraw] unsent delivery mail", error instanceof Error ? error.message : error));
+  return { withdrawn: true };
+}
+
+// --------------------------------------------------------------------- unlock
+
+export type UnlockBody = {
+  report: { host: string; createdAt: string };
+  envelope: unknown;
+  /** Base64 of the stored ciphertext. */
+  ciphertext: string;
+  /** SHA-256 of the ciphertext, verified against the stored bundle on this read. */
+  sha256: string;
+  bytes: number;
+  /** The report key this bundle was sealed to. */
+  keyId: string;
+  /** The passphrase-wrapped private key. Only for the signed-in owner of the run, otherwise null (D20). */
+  key: { keyId: string; publicKeySpki: string; encryptedPrivateKey: string; kdfSalt: string; kdfIters: number; retired: boolean } | null;
+  delivery: { expiresAt: string; downloads: number; maxDownloads: number };
+};
+
+export type UnlockResult = { ok: true; body: UnlockBody } | { ok: false; status: 400 | 401 | 404 | 410 | 423; error: string };
+
+const UNLOCK_ERRORS = {
+  locked: { status: 423, error: "This delivery code is locked" },
+  expired: { status: 410, error: "This delivery code has expired" },
+  used: { status: 410, error: "This delivery code has reached its download limit" },
+} as const;
+
+/**
+ * Exchange link and code for the ciphertext.
+ *
+ * One correct code is one unlock, whatever happens with the passphrase afterwards:
+ * the browser keeps the ciphertext and retries locally. Both counters move with a
+ * single conditional UPDATE each, so requests that arrive together cannot lose a
+ * wrong attempt or squeeze in a sixth unlock. Nothing is counted when the stored
+ * bundle is missing or fails its hash.
+ */
+export async function unlockDelivery(input: {
+  token: string;
+  code: string;
+  viewerUserId: string | null;
+  ip: string | null;
+  userAgent: string | null;
+}): Promise<UnlockResult> {
+  const refuse = (kind: keyof typeof UNLOCK_ERRORS): UnlockResult => ({ ok: false, ...UNLOCK_ERRORS[kind] });
+  const code = String(input.code || "").trim();
+  if (!code) return { ok: false, status: 400, error: "Enter the delivery code" };
+
+  const delivery = await prisma.deliveryCode.findUnique({
+    where: { tokenHash: hashDeliveryToken(input.token) },
+    include: { bundle: { include: { run: { select: { id: true, host: true, status: true, userId: true } } } } },
+  });
+  if (!delivery) return { ok: false, status: 404, error: "This delivery link is not valid" };
+  // Before anything about the code: a run that did not end with a report has none to hand out.
+  if (!runHasReport(delivery.bundle.run.status)) return { ok: false, status: 410, error: "This report is not available" };
+  if (delivery.lockedAt) return refuse("locked");
+  if (delivery.expiresAt <= new Date()) return refuse("expired");
+  if (delivery.downloads >= delivery.maxDownloads) return refuse("used");
+
+  const meta = { ip: input.ip, userAgent: input.userAgent ? input.userAgent.slice(0, 190) : null };
+  const { bundle } = delivery;
+
+  if (!deliveryCodeMatches(code, delivery.codeHmac, deliveryPepper())) {
+    const counted = await prisma.deliveryCode.updateMany({
+      where: { id: delivery.id, lockedAt: null, attempts: { lt: MAX_WRONG_CODES } },
+      data: { attempts: { increment: 1 } },
+    });
+    if (counted.count === 0) return refuse("locked");
+    const locked = await prisma.deliveryCode.updateMany({
+      where: { id: delivery.id, lockedAt: null, attempts: { gte: MAX_WRONG_CODES } },
+      data: { lockedAt: new Date() },
+    });
+    await prisma.deliveryEvent.create({ data: { deliveryId: delivery.id, kind: "wrong_code", ...meta } });
+    if (locked.count === 1) {
+      await prisma.deliveryEvent.create({ data: { deliveryId: delivery.id, kind: "locked", ...meta } });
+      // Once per lock (the conditional update above succeeds for one request only), in the
+      // portal and by mail: the owner may not be looking at the portal when somebody else
+      // is trying codes on their link.
+      await notify({
+        userId: bundle.run.userId,
+        kind: "delivery_locked",
+        title: `Delivery code locked for ${bundle.run.host}`,
+        body: `The delivery code for the report on ${bundle.run.host} was entered wrongly ${MAX_WRONG_CODES} times and no longer works. The sealed report itself is untouched. Request a new code from the run page: it comes with a new link, so the old link is of no use to anyone. If the wrong codes were not yours, somebody else has the old link. Without the code and your passphrase they could not open anything.`,
+        href: `/assessments/${bundle.run.id}`,
+        email: true,
+      }).catch((error) => console.error("[delivery] notify lock", error));
+    }
+    return { ok: false, status: 401, error: "That delivery code is not correct" };
+  }
+
+  const stored = await readBundleCiphertext(bundle);
+  if (!stored.ok) {
+    await prisma.deliveryEvent.create({ data: { deliveryId: delivery.id, kind: `bundle_${stored.reason}`, ...meta } });
+    await audit({
+      actor: "system",
+      action: "bundle.integrity_failed",
+      target: `run:${bundle.run.id}`,
+      userId: bundle.run.userId,
+      meta: { bundleId: bundle.id, reason: stored.reason },
+      ...meta,
+    }).catch((error) => console.error("[delivery] audit", error));
+    console.error(`[delivery] bundle ${bundle.id} is ${stored.reason}`);
+    return {
+      ok: false,
+      status: 410,
+      // The delivery page shows the tested site, not a run id: that is what support can be told.
+      error:
+        stored.reason === "missing"
+          ? `The encrypted bundle is not available. Nothing was used up. Contact support and name the tested site, ${bundle.run.host}.`
+          : `The stored bundle failed its integrity check and was not sent. Nothing was used up. Contact support and name the tested site, ${bundle.run.host}.`,
+    };
+  }
+
+  // Everything that can fail is done before the unlock is counted.
+  let key: UnlockBody["key"] = null;
+  if (input.viewerUserId && input.viewerUserId === bundle.run.userId) {
+    const owned = await prisma.userKey.findFirst({ where: { keyId: bundle.keyId, userId: input.viewerUserId } });
+    if (owned?.encryptedPrivateKey && owned.kdfSalt && owned.kdfIters) {
+      key = {
+        keyId: owned.keyId,
+        publicKeySpki: owned.publicKeySpki,
+        encryptedPrivateKey: owned.encryptedPrivateKey,
+        kdfSalt: owned.kdfSalt,
+        kdfIters: owned.kdfIters,
+        retired: Boolean(owned.revokedAt),
+      };
+    }
+  }
+
+  const now = new Date();
+  const counted = await prisma.$transaction(async (tx) => {
+    const updated = await tx.deliveryCode.updateMany({
+      where: { id: delivery.id, lockedAt: null, expiresAt: { gt: now }, downloads: { lt: delivery.maxDownloads } },
+      data: { downloads: { increment: 1 }, lastUsedAt: now, ...meta },
+    });
+    if (updated.count !== 1) return null;
+    await tx.deliveryEvent.create({ data: { deliveryId: delivery.id, kind: "unlock", ...meta } });
+    return tx.deliveryCode.findUniqueOrThrow({ where: { id: delivery.id }, select: { downloads: true, maxDownloads: true, expiresAt: true } });
+  }, TRANSACTION);
+  if (!counted) {
+    // Lost a race with another request: say why, from the row as it is now.
+    const current = await prisma.deliveryCode.findUnique({ where: { id: delivery.id } });
+    if (!current || current.lockedAt) return refuse("locked");
+    if (current.expiresAt <= new Date()) return refuse("expired");
+    return refuse("used");
+  }
+
+  return {
+    ok: true,
+    body: {
+      report: { host: bundle.run.host, createdAt: bundle.createdAt.toISOString() },
+      envelope: bundle.envelope,
+      ciphertext: stored.ciphertext.toString("base64"),
+      sha256: bundle.sha256,
+      bytes: bundle.bytes,
+      keyId: bundle.keyId,
+      key,
+      delivery: {
+        expiresAt: counted.expiresAt.toISOString(),
+        downloads: counted.downloads,
+        maxDownloads: counted.maxDownloads,
+      },
+    },
+  };
+}
+
+// ------------------------------------------------- state for the run page card
+
+export type DeliveryState = "active" | "expired" | "used" | "locked";
+
+/** What the outbox says about the mail that carried the current code. */
+export type MailStatus = "sent" | "pending" | "failed" | "bounced" | "suppressed" | "unknown";
+
+function mailStatus(outbox: string | null | undefined): MailStatus {
+  if (outbox === "sent") return "sent";
+  if (outbox === "pending" || outbox === "sending") return "pending";
+  if (outbox === "bounced" || outbox === "complained") return "bounced";
+  if (outbox === "suppressed") return "suppressed";
+  if (outbox === "failed" || outbox === "expired") return "failed";
+  return "unknown";
+}
+
+export type FinalReportState = {
+  run: { id: string; host: string; status: string };
+  /**
+   * Where the run stands for its report: "open" while it is queued or being worked on,
+   * "report" once it ended COMPLETE or PARTIAL, "none" after any other ending.
+   * `bundle` and `delivery` are only ever set under "report".
+   */
+  ending: "open" | "report" | "none";
+  /** When staff withdrew the report of a finished run. Null when that never happened. */
+  withdrawnAt: Date | null;
+  /** The customer has a key that new reports can be sealed to. */
+  hasActiveKey: boolean;
+  /** DEMO_MODE on a local deployment: the web server itself can seal a finished run. */
+  demo: boolean;
+  /** The fixed code of a local preview. Null on a real host. */
+  localCode: string | null;
+  bundle: null | {
+    id: string;
+    keyId: string;
+    sha256: string;
+    bytes: number;
+    createdAt: Date;
+    /** The bundle is sealed to a key that has since been replaced. */
+    keyRetired: boolean;
+  };
+  delivery: null | {
+    state: DeliveryState;
+    createdAt: Date;
+    expiresAt: Date;
+    lockedAt: Date | null;
+    downloads: number;
+    maxDownloads: number;
+    attempts: number;
+    /** /delivery/<token> for the signed-in owner, derived, never stored. Null for a code whose link cannot be derived. */
+    link: string | null;
+    mail: { status: MailStatus; to: string };
+  };
+  reissue: { allowed: boolean; retryAt: Date | null; limit: number };
+};
+
+/** Everything the "Final report" card shows, for the owner of the run. Null when the run is not theirs. */
+export async function finalReportState(runId: string, userId: string): Promise<FinalReportState | null> {
+  const run = await prisma.run.findFirst({
+    where: { id: runId, userId },
+    select: { id: true, host: true, status: true, user: { select: { email: true } }, bundle: true },
+  });
+  if (!run) return null;
+  const active = await activeReportKey(userId);
+  const ending: FinalReportState["ending"] = runHasReport(run.status) ? "report" : OPEN_RUN.includes(run.status) ? "open" : "none";
+  const base = {
+    run: { id: run.id, host: run.host, status: run.status as string },
+    ending,
+    withdrawnAt: null as Date | null,
+    hasActiveKey: Boolean(active),
+    demo: devFlag("DEMO_MODE"),
+    localCode: localDeliveryCode(),
+  };
+  // A bundle row under a run that did not end with a report is never shown or offered,
+  // even if it lingers: the card says the run has no report.
+  if (!run.bundle || ending !== "report") {
+    let withdrawnAt: Date | null = null;
+    if (ending === "report") {
+      const withdrawal = await prisma.auditLog.findFirst({
+        where: { action: "report.withdraw", target: `run:${run.id}` },
+        orderBy: { createdAt: "desc" },
+        select: { createdAt: true },
+      });
+      withdrawnAt = withdrawal?.createdAt ?? null;
+    }
+    return { ...base, withdrawnAt, bundle: null, delivery: null, reissue: { allowed: false, retryAt: null, limit: MAX_REISSUES_PER_HOUR } };
+  }
+
+  const bundle = run.bundle;
+  const now = new Date();
+  const [key, latest, used] = await Promise.all([
+    prisma.userKey.findUnique({ where: { keyId: bundle.keyId }, select: { revokedAt: true } }),
+    prisma.deliveryCode.findFirst({ where: { bundleId: bundle.id }, orderBy: { createdAt: "desc" } }),
+    reissuesInLastHour(prisma, bundle.id, now),
+  ]);
+
+  let delivery: FinalReportState["delivery"] = null;
+  if (latest) {
+    const state: DeliveryState = latest.lockedAt
+      ? "locked"
+      : latest.expiresAt <= now
+        ? "expired"
+        : latest.downloads >= latest.maxDownloads
+          ? "used"
+          : "active";
+    let link: string | null = null;
+    if (state === "active") {
+      try {
+        const token = deriveDeliveryToken(latest.id, deliveryPepper());
+        if (hashDeliveryToken(token) === latest.tokenHash) link = `/delivery/${token}`;
+      } catch (error) {
+        // No pepper on this host: the page still renders, without a link it cannot derive.
+        console.error("[delivery] link", error instanceof Error ? error.message : error);
+      }
+    }
+    // The newest mail for this report that was queued for this code.
+    const mailRow = await prisma.emailOutbox.findFirst({
+      where: {
+        kind: "report_ready",
+        dedupeKey: deliveryMailKey(bundle.id),
+        createdAt: { gte: new Date(latest.createdAt.getTime() - 5_000) },
+      },
+      orderBy: { createdAt: "desc" },
+      select: { status: true, toAddress: true },
+    });
+    const status = mailStatus(mailRow?.status);
+    delivery = {
+      state,
+      createdAt: latest.createdAt,
+      expiresAt: latest.expiresAt,
+      lockedAt: latest.lockedAt,
+      downloads: latest.downloads,
+      maxDownloads: latest.maxDownloads,
+      attempts: latest.attempts,
+      link,
+      mail: { status, to: maskEmail(mailRow?.toAddress ?? run.user.email) },
+    };
+  }
+
+  return {
+    ...base,
+    bundle: {
+      id: bundle.id,
+      keyId: bundle.keyId,
+      sha256: bundle.sha256,
+      bytes: bundle.bytes,
+      createdAt: bundle.createdAt,
+      keyRetired: Boolean(key?.revokedAt),
+    },
+    delivery,
+    reissue: { allowed: !used.retryAt, retryAt: used.retryAt, limit: MAX_REISSUES_PER_HOUR },
+  };
+}
+
+// ------------------------------------------------------------------ retention
+
+export type RetentionResult = {
+  purgedCodes: number;
+  fixedNotifications: number;
+  /** Files in the storage directory that no bundle row points at. Reported, never deleted. */
+  orphanFiles: { count: number; sample: string[] };
+  /** Bundle rows whose ciphertext file is gone. Reported, never deleted. */
+  missingFiles: { count: number; sample: string[] };
+};
+
+const CODE_RETENTION_DAYS = 90;
+
+/**
+ * The retention job (scheduler name "retention"). Safe to run twice at once: every
+ * step is a plain idempotent delete or update.
+ *
+ * It removes what has no use any more: delivery codes that expired or were locked more
+ * than 90 days ago, with their access events, and notification links from before tokens
+ * stopped being stored. Mail bodies are scrubbed by the mail module's own job.
+ *
+ * It never deletes a report. Ciphertext is removed only when a customer or a deletion
+ * request asks for it. Files without a row, and rows without a file, are reported so a
+ * person can look.
+ */
+export async function runRetention(): Promise<RetentionResult> {
+  const now = Date.now();
+
+  let purgedCodes = 0;
+  const cutoff = new Date(now - CODE_RETENTION_DAYS * DAY);
+  for (let round = 0; round < 20; round++) {
+    const stale = await prisma.deliveryCode.findMany({
+      where: { OR: [{ expiresAt: { lt: cutoff } }, { lockedAt: { lt: cutoff } }] },
+      select: { id: true },
+      take: 500,
+    });
+    if (stale.length === 0) break;
+    const removed = await prisma.deliveryCode.deleteMany({ where: { id: { in: stale.map((row) => row.id) } } });
+    purgedCodes += removed.count;
+    if (stale.length < 500) break;
+  }
+
+  // Notifications written before D22 hold the delivery link itself. Point them at the run page.
+  let fixedNotifications = 0;
+  const legacy = await prisma.notification.findMany({
+    where: { kind: "report_ready", href: { startsWith: "/delivery/" } },
+    select: { id: true, body: true },
+    take: 1000,
+  });
+  for (const row of legacy) {
+    const runId = row.body?.match(/\bRun ([a-z0-9]{10,40}) is sealed\b/)?.[1];
+    await prisma.notification.updateMany({
+      where: { id: row.id, href: { startsWith: "/delivery/" } },
+      data: { href: runId ? `/assessments/${runId}` : "/assessments" },
+    });
+    fixedNotifications += 1;
+  }
+
+  const root = reportStorageRoot();
+  let files: string[] = [];
+  try {
+    files = (await fs.readdir(root)).filter((name) => name.endsWith(".bin"));
+  } catch {
+    files = [];
+  }
+  const onDisk = new Set(files);
+  const bundles = await prisma.reportBundle.findMany({ select: { id: true, storageKey: true } });
+  const known = new Set<string>();
+  const missing: string[] = [];
+  for (const bundle of bundles) {
+    let resolved: string;
+    try {
+      resolved = resolveStorageKey(bundle.storageKey, root);
+    } catch {
+      missing.push(bundle.id);
+      continue;
+    }
+    known.add(path.basename(resolved));
+    if (!onDisk.has(path.basename(resolved))) {
+      // Not in this directory listing: an older absolute path may still be valid elsewhere under the root.
+      const exists = await fs.stat(resolved).then(() => true, () => false);
+      if (!exists) missing.push(bundle.id);
+    }
+  }
+  const orphans: string[] = [];
+  for (const name of files) {
+    if (known.has(name)) continue;
+    // A bundle that is being uploaded right now has a file before it has a row.
+    const stat = await fs.stat(path.join(root, name)).catch(() => null);
+    if (stat && now - stat.mtimeMs > HOUR) orphans.push(name);
+  }
+
+  orphans.sort();
+  missing.sort();
+
+  if (orphans.length || missing.length) {
+    console.warn(`[retention] ${orphans.length} bundle file(s) without a row, ${missing.length} bundle row(s) without a file. Nothing was deleted.`);
+    await audit({
+      actor: "system",
+      action: "retention.report",
+      target: null,
+      meta: { orphanFiles: orphans.length, missingFiles: missing.length, orphanSample: orphans.slice(0, 5), missingSample: missing.slice(0, 5) },
+      ip: null,
+      userAgent: null,
+    }).catch((error) => console.error("[retention] audit", error));
+  }
+
+  return {
+    purgedCodes,
+    fixedNotifications,
+    orphanFiles: { count: orphans.length, sample: orphans.slice(0, 20) },
+    missingFiles: { count: missing.length, sample: missing.slice(0, 20) },
+  };
+}
+
+// ------------------------------------------------------------------ demo path
+//
+// DEMO_MODE on a local deployment only. The mock worker has no report of its own, so
+// the web server writes a small HTML report from the run's findings and seals it. A
+// real deployment never reaches this code: devFlag() is false there, and reports come
+// from the worker as ciphertext.
+
+function usd(cents: number) {
+  return `$${(cents / 100).toFixed(2)}`;
 }
 
 function severityClass(severity: string | undefined) {
@@ -43,14 +952,7 @@ function buildReportHtml(run: {
   startedAt: Date | null;
   finishedAt: Date | null;
   findings: unknown;
-  briefings: Array<{
-    seq: number;
-    thresholdPct: number;
-    title: string;
-    summary: string | null;
-    findings: unknown;
-    createdAt: Date;
-  }>;
+  briefings: Array<{ thresholdPct: number; title: string; summary: string | null; createdAt: Date }>;
 }) {
   const findings = Array.isArray(run.findings)
     ? (run.findings as Array<{ title?: string; severity?: string; endpoint?: string; status?: string }>)
@@ -63,15 +965,15 @@ function buildReportHtml(run: {
           <h2>${escapeHtml(finding.title || "Untitled finding")}</h2>
         </div>
         <p class="endpoint">${escapeHtml(finding.endpoint || "Endpoint not recorded")}</p>
-        <p class="status">${escapeHtml(finding.status || "confirmed")}</p>
+        <p class="status">${escapeHtml(finding.status || "status not recorded")}</p>
       </article>`).join("")
     : `<p class="empty">No findings were recorded for this run.</p>`;
   const briefingRows = run.briefings.length
     ? run.briefings.map((briefing) => `
       <section class="briefing">
-        <div class="briefing-head"><h2>${escapeHtml(briefing.title)}</h2><span>${briefing.thresholdPct}% threshold</span></div>
+        <div class="briefing-head"><h2>${escapeHtml(briefing.title)}</h2><span>${escapeHtml(briefing.thresholdPct)}% threshold</span></div>
         <p>${escapeHtml(briefing.summary || "")}</p>
-        <p class="time">${escapeHtml(briefing.createdAt.toLocaleString("en-GB"))}</p>
+        <p class="time">${escapeHtml(formatUtc(briefing.createdAt))}</p>
       </section>`).join("")
     : `<p class="empty">No interim briefings were published.</p>`;
 
@@ -82,7 +984,7 @@ function buildReportHtml(run: {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sealed assessment report | ${escapeHtml(run.host)}</title>
 <style>
-  :root { color-scheme: light; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --blue: #1d4ed8; --red: #b91c1c; --soft: #f8fafc; }
+  :root { color-scheme: light; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --blue: #1d4ed8; --soft: #f8fafc; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #f1f5f9; color: var(--ink); font: 15px/1.65 Arial, Helvetica, sans-serif; }
   main { max-width: 880px; margin: 0 auto; padding: 40px 24px 64px; }
@@ -97,10 +999,9 @@ function buildReportHtml(run: {
   h2 { font-size: 16px; margin: 0; }
   .section-title { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin: 32px 0 14px; }
   .section-title p { margin: 0; color: var(--muted); font-size: 12px; }
-  .finding { border-left: 4px solid #94a3b8; border: 1px solid var(--line); padding: 14px 16px; margin: 0 0 10px; background: #fff; }
-  .finding.critical { border-left-color: #dc2626; background: #fef2f2; }
-  .finding.high { border-left-color: #ea580c; background: #fff7ed; }
-  .finding.medium { border-left-color: #d97706; }
+  .finding { border: 1px solid var(--line); padding: 14px 16px; margin: 0 0 10px; background: #fff; }
+  .finding.critical { background: #fef2f2; }
+  .finding.high { background: #fff7ed; }
   .finding-head { display: flex; gap: 10px; align-items: flex-start; }
   .badge { flex: 0 0 auto; border: 1px solid var(--line); background: var(--soft); padding: 2px 6px; font: 700 10px/1.5 monospace; letter-spacing: .06em; }
   .badge.critical { color: #991b1b; border-color: #fca5a5; background: #fee2e2; }
@@ -114,28 +1015,28 @@ function buildReportHtml(run: {
   .time { color: var(--muted); font-size: 11px; }
   .empty { color: var(--muted); }
   .foot { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 14px; color: var(--muted); font-size: 12px; }
-  .warn { border-left: 4px solid var(--red); background: #fef2f2; padding: 12px 14px; margin-top: 26px; color: #7f1d1d; font-size: 13px; }
+  .note { border: 1px solid var(--line); background: var(--soft); padding: 12px 14px; margin-top: 26px; color: var(--muted); font-size: 13px; }
   @media (max-width: 640px) { .sheet { padding: 24px 18px; } .summary { grid-template-columns: 1fr 1fr; } h1 { font-size: 27px; } }
 </style>
 </head>
 <body>
 <main>
   <div class="sheet">
-    <p class="brand">hackmywebsite.ai / sealed assessment report</p>
+    <p class="brand">hackmywebsite.ai / demo report</p>
     <h1>${escapeHtml(run.host)}</h1>
-    <p class="meta">${escapeHtml(run.url)} · ${escapeHtml(run.tier)} · ${escapeHtml(run.status)}<br>Run ${escapeHtml(run.id)} · ${escapeHtml((run.finishedAt || run.startedAt || new Date()).toLocaleString("en-GB"))}</p>
+    <p class="meta">${escapeHtml(run.url)} · ${escapeHtml(run.tier)} · ${escapeHtml(run.status)}<br>Run ${escapeHtml(run.id)} · ${escapeHtml(formatUtc(run.finishedAt || run.startedAt || new Date()))}</p>
     <div class="summary">
-      <div><b>Budget cap</b><span>${formatUsd(run.customerBudgetCents)}</span></div>
-      <div><b>Charged</b><span>${formatUsd(run.chargedCents)}</span></div>
+      <div><b>Budget cap</b><span>${usd(run.customerBudgetCents)}</span></div>
+      <div><b>Charged</b><span>${usd(run.chargedCents)}</span></div>
       <div><b>Findings</b><span>${findings.length}</span></div>
       <div><b>Briefings</b><span>${run.briefings.length}</span></div>
     </div>
-    <div class="warn">This report is sealed to your report key. The server stores ciphertext only. Decrypt it in the delivery page with your passphrase. Never share the passphrase with support.</div>
-    <div class="section-title"><h2>Findings</h2><p>Current assessment snapshot</p></div>
+    <div class="note">Demo report from the local preview, written from mock findings. It was sealed to your report key and decrypted in your browser with your passphrase.</div>
+    <div class="section-title"><h2>Findings</h2><p>Snapshot at the end of the run</p></div>
     ${findingRows}
     <div class="section-title"><h2>Interim briefings</h2><p>Published during the run</p></div>
     ${briefingRows}
-    <p class="foot">Generated by hackmywebsite.ai. Only the owner of the verified domain should use this report. Raw evidence and the full bundle are delivered separately by the worker in production.</p>
+    <p class="foot">Generated by the hackmywebsite.ai local preview. A real assessment report is written and sealed by the worker and holds the evidence for every finding.</p>
   </div>
 </main>
 </body>
@@ -148,15 +1049,8 @@ function encryptReport(html: string, publicKeySpki: string) {
   const cipher = createCipheriv("aes-256-gcm", fileKey, iv);
   const ciphertext = Buffer.concat([cipher.update(html, "utf8"), cipher.final()]);
   const tag = cipher.getAuthTag();
-  const publicKey = createPublicKey({
-    key: Buffer.from(publicKeySpki, "base64"),
-    format: "der",
-    type: "spki",
-  });
-  const wrappedKey = publicEncrypt(
-    { key: publicKey, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: "sha256" },
-    fileKey,
-  );
+  const publicKey = createPublicKey({ key: Buffer.from(publicKeySpki, "base64"), format: "der", type: "spki" });
+  const wrappedKey = publicEncrypt({ key: publicKey, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: "sha256" }, fileKey);
   return {
     ciphertext,
     envelope: {
@@ -166,7 +1060,7 @@ function encryptReport(html: string, publicKeySpki: string) {
       wrappedKey: wrappedKey.toString("base64"),
       iv: iv.toString("base64"),
       tag: tag.toString("base64"),
-      filename: REPORT_FILENAME,
+      filename: "hackmywebsite-report.html",
       contentType: "text/html",
       plaintextSha256: createHash("sha256").update(html, "utf8").digest("hex"),
     },
@@ -174,41 +1068,43 @@ function encryptReport(html: string, publicKeySpki: string) {
   };
 }
 
+/**
+ * Demo only: write and seal a report for a finished mock run.
+ * Outside DEMO_MODE on a local deployment this refuses, so the web server of a real
+ * deployment cannot be made to build a readable report.
+ */
 export async function createReportBundleForRun(runId: string) {
+  if (!devFlag("DEMO_MODE")) return { status: "disabled" as const };
   const existing = await prisma.reportBundle.findUnique({ where: { runId } });
   if (existing) return { status: "exists" as const, bundleId: existing.id };
 
   const run = await prisma.run.findUnique({
     where: { id: runId },
-    include: { briefings: { orderBy: { seq: "asc" } }, user: true, domain: true },
+    include: { briefings: { orderBy: { seq: "asc" } } },
   });
   if (!run || !["COMPLETE", "PARTIAL"].includes(run.status)) return { status: "not-ready" as const };
 
-  const key = await prisma.userKey.findFirst({
-    where: { userId: run.userId, revokedAt: null },
-    orderBy: { createdAt: "desc" },
-  });
-  if (!key?.encryptedPrivateKey || !key.kdfSalt || !key.kdfIters) {
-    await notify({
-      userId: run.userId,
-      kind: "report_key",
-      title: "Set a report passphrase",
-      body: `The assessment for ${run.host} is complete. Set a report passphrase so the sealed bundle can be delivered.`,
-      href: "/report-key",
-    });
+  const key = await activeReportKey(run.userId);
+  if (!key) {
+    const reminded = await prisma.notification.findFirst({ where: { userId: run.userId, kind: "report_key", readAt: null } });
+    if (!reminded) {
+      await notify({
+        userId: run.userId,
+        kind: "report_key",
+        title: "Set a report passphrase",
+        body: `The assessment for ${run.host} is finished. Set a report passphrase and the report is sealed to your new key right away.`,
+        href: "/report-key",
+        email: true,
+      });
+    }
     return { status: "no-key" as const };
   }
 
-  const html = buildReportHtml(run);
-  const encrypted = encryptReport(html, key.publicKeySpki);
+  const encrypted = encryptReport(buildReportHtml(run), key.publicKeySpki);
   const bundleId = `report_${randomUUID()}`;
-  const root = reportStorageRoot();
-  await fs.mkdir(root, { recursive: true });
-  const storageKey = assertStoragePath(path.join(root, `${bundleId}.bin`));
-  await fs.writeFile(storageKey, encrypted.ciphertext, { mode: 0o600 });
-
+  const { storageKey } = await writeBundleFile(bundleId, encrypted.ciphertext);
   try {
-    const bundle = await prisma.reportBundle.create({
+    await prisma.reportBundle.create({
       data: {
         id: bundleId,
         runId: run.id,
@@ -220,90 +1116,33 @@ export async function createReportBundleForRun(runId: string) {
         plaintextDeletedAt: new Date(),
       },
     });
-    const delivery = await createDeliveryForBundle(bundle.id);
-    return { status: "ok" as const, bundleId: bundle.id, token: delivery.token };
   } catch (error) {
-    await fs.unlink(storageKey).catch(() => undefined);
+    // No row points at the file, so it is safe to remove. Once the row exists the file stays.
+    await removeBundleFile(storageKey);
     throw error;
   }
+  // The bundle is stored. A problem with the code or the mail must not touch it:
+  // the owner can always ask for a new code from the run page.
+  await createDeliveryForBundle(bundleId).catch((error) => console.error("[demo] delivery", error));
+  return { status: "ok" as const, bundleId };
 }
 
-export async function createDeliveryForBundle(bundleId: string) {
-  return issueDeliveryCodeForBundle(bundleId, { force: false });
-}
-
-export async function reissueDeliveryCodeForBundle(bundleId: string, userId: string) {
-  const bundle = await prisma.reportBundle.findUnique({
-    where: { id: bundleId },
-    include: { run: true },
+/** Demo only: seal finished mock runs that were waiting for the customer to set a passphrase. */
+export async function sealPendingRunsForUser(userId: string): Promise<number> {
+  if (!devFlag("DEMO_MODE")) return 0;
+  const waiting = await prisma.run.findMany({
+    where: { userId, status: { in: ["COMPLETE", "PARTIAL"] }, bundle: { is: null } },
+    orderBy: { finishedAt: "asc" },
+    select: { id: true },
+    take: 20,
   });
-  if (!bundle || bundle.run.userId !== userId) return { status: "missing" as const, token: null };
-  const result = await issueDeliveryCodeForBundle(bundleId, { force: true });
-  await prisma.auditLog.create({
-    data: {
-      userId,
-      actor: "customer",
-      action: "delivery.reissue",
-      target: bundleId,
-      meta: { runId: bundle.runId },
-    },
-  });
-  return result;
-}
-
-async function issueDeliveryCodeForBundle(bundleId: string, options: { force: boolean }) {
-  const bundle = await prisma.reportBundle.findUnique({
-    where: { id: bundleId },
-    include: { run: { include: { user: true } } },
-  });
-  if (!bundle) return { status: "missing" as const, token: null };
-  const existing = await prisma.deliveryCode.findFirst({ where: { bundleId }, orderBy: { createdAt: "desc" } });
-  if (existing && !options.force) return { status: "exists" as const, token: null };
-  if (existing && options.force) {
-    await prisma.deliveryCode.updateMany({
-      where: { bundleId, lockedAt: null },
-      data: { lockedAt: new Date() },
+  let sealed = 0;
+  for (const run of waiting) {
+    const result = await createReportBundleForRun(run.id).catch((error) => {
+      console.error("[demo] seal pending run", error);
+      return null;
     });
+    if (result?.status === "ok") sealed += 1;
   }
-
-  const run = bundle.run;
-  const code = createDeliveryCode();
-  const token = createDeliveryToken();
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3123";
-  const deliveryUrl = `${baseUrl}/delivery/${token}`;
-
-  await prisma.deliveryCode.create({
-    data: {
-      bundleId: bundle.id,
-      userId: run.userId,
-      codeHmac: hashDeliveryCode(code),
-      tokenHash: hashDeliveryToken(token),
-      expiresAt: new Date(Date.now() + 48 * 60 * 60 * 1000),
-    },
-  });
-  await notify({
-    userId: run.userId,
-    kind: "report_ready",
-    title: `${options.force ? "New delivery code" : "Sealed report ready"} for ${run.host}`,
-    body: `Run ${run.id} is sealed. Use the 48-hour code sent by email, then decrypt with your report passphrase.`,
-    href: `/delivery/${token}`,
-  });
-  if (run.user.email) {
-    await prisma.emailOutbox.create({
-      data: {
-        userId: run.userId,
-        kind: "report_ready",
-        toAddress: run.user.email,
-        subject: `${options.force ? "New delivery code" : "Sealed report ready"} for ${run.host}`,
-        html: emailShell(
-          options.force ? "A new delivery code is ready" : "Your sealed report is ready",
-          `The assessment for <strong>${escapeHtml(run.host)}</strong> is sealed. Your 48-hour code is <strong>${escapeHtml(code)}</strong>. Open the delivery page and decrypt with your report passphrase.`,
-          deliveryUrl,
-        ),
-        text: `Your sealed report for ${run.host} is ready.\n\n48-hour code: ${code}\nDelivery page: ${deliveryUrl}\n\nYou will need your report passphrase to decrypt it. Do not share it with support.`,
-      },
-    });
-  }
-  await processEmailOutbox(10).catch((error) => console.error("[email] report delivery", error));
-  return { status: "ok" as const, token };
+  return sealed;
 }

@@ -48,6 +48,7 @@ Lease a **static /28 IPv4 block** in the EU and run one Linux egress gateway in 
 
 | Option | What it offers | Use |
 |---|---|---|
+| LeaseWeb Netherlands B.V. | NL VPS/dedicated + additional IPs; Policies `LSWNL_B2B_V.1` reviewed 2026-11-27; abuse notices forwarded with typically 24h deadline | Candidate once written confirmation of authorized outbound scanning is on file; see [`PROVIDER-AUP-LEASEWEB.md`](PROVIDER-AUP-LEASEWEB.md) |
 | OVHcloud Additional IP | EU Additional IP blocks, reverse DNS via control panel/API | Primary candidate after written AUP confirmation |
 | HammerVM Stockholm | /29 GBP 8.45/mo, /28 GBP 17.99/mo, BYOIP | Cheap fallback after AUP and reverse DNS confirmation |
 | X-ZoneServers | /29 EUR 8/mo, /28 EUR 26/mo | Price benchmark only; its own article says no custom reverse DNS |
@@ -60,6 +61,7 @@ References:
 - [HammerVM additional IPs](https://hammervm.com/d/additional-ips)
 - [OVHcloud Additional IP documentation](https://docs.ovhcloud.com/de/guides/public-cloud/network-services/buy-additional-ip.md)
 - [Hetzner IPv4 pricing](https://docs.hetzner.com/general/infrastructure-and-availability/ipv4-pricing/)
+- LeaseWeb Policies `LSWNL_B2B_V.1` (Nov 2026), archived in [`reference/`](reference/)
 
 Estimated monthly cost:
 
@@ -208,14 +210,16 @@ Customer-facing:
 - Monitor Spamhaus, UCEPROTECT and major blocklists daily.
 - Alert on gateway down, WireGuard peer down, egress IP mismatch, blocklist hit, per-IP rate spike, abuse ticket.
 - Quarantine after repeated abuse reports. Do not rotate silently.
-- Keep an abuse runbook: verify authorization, identify run, stop it, preserve logs, reply to provider.
+- Keep an abuse runbook: verify authorization, identify run, stop it, preserve logs, reply to provider. Use [`ABUSE-RESPONSE.md`](ABUSE-RESPONSE.md); provider deadlines are typically 24 hours and can be shorter.
+- Provider requirements from the LeaseWeb review: log each abuse notification for 2 years, provide it on first demand, and answer within the notification's Remedy Period (see [`PROVIDER-AUP-LEASEWEB.md`](PROVIDER-AUP-LEASEWEB.md)).
 - Provider AUP and customer authorization records must be retrievable within minutes.
 
 ## Rollout phases
 
 ### Phase 0: procurement and validation, 1-2 days
 
-- Send AUP questions to OVHcloud and HammerVM.
+- Send AUP questions to OVHcloud, HammerVM and LeaseWeb.
+- LeaseWeb status (2026-12-02): Policies `LSWNL_B2B_V.1` reviewed; compliance cannot confirm anything in writing because it is not contractually binding, so the binding policy is the basis (AUP 5.4(xv) prohibits non-authorized scanning; authorized scanning with per-target authorization is the permitted path). Abuse notices can arrive from several `leaseweb.com` addresses (`noreply_abuse@nl.leaseweb.com`, `abusedesk@global.leaseweb.com`, subject to change); rDNS/PTR is a plus; there is no dedicated escalation contact and deadlines vary. Policy-based acceptance and residual risk are recorded in [`PROVIDER-AUP-LEASEWEB.md`](PROVIDER-AUP-LEASEWEB.md).
 - Confirm reverse DNS, range routing, failover, abuse process and price.
 - Order `/28` if approved; otherwise `/29`.
 - Provision a temporary gateway VPS.

@@ -25,7 +25,7 @@ Working locally:
 - admin portal
 - magic-link foundation and local dev sign-in
 - wallet top-ups and ledger
-- domain verification with DNS, email code and HTTP file/meta tag
+- domain verification with a DNS record, a file on the site, a meta tag, a role-mailbox code or a signed authorization
 - three assessment tiers
 - budget holds and queue
 - 1, 2 or 3 live briefings by budget
@@ -37,6 +37,8 @@ Working locally:
 - recovery kit
 - HTML, ZIP and Print / Save PDF report actions
 - budget advice near the top of local scan reports
+- in-run Overseer gate that re-proves high and critical claims before the report
+- mandatory second-opinion verification of report claims before publish
 - prior-run handoff for a rerun of the same target
 - worker API with token auth
 - standalone Windows worker client with a mock scanner
@@ -74,7 +76,7 @@ Next.js web app on Linux
       | worker API, outbound HTTPS
       v
 Windows worker or Linux worker
-  - DSH agents
+  - DSH agents: up to ten specialist lanes plus the Overseer
   - Chrome and nuclei
   - encrypted report upload
       |
@@ -92,7 +94,7 @@ Important boundaries:
 
 - The worker never connects to MySQL.
 - The worker never receives customer sessions, Stripe secrets or the report private key.
-- The web app stores ciphertext only.
+- The web app stores the final report as ciphertext only. It does store, unsealed, what it shows live during a run: per finding the title, severity, status and endpoint, the briefings and the swarm notes.
 - Customers decrypt reports in the browser.
 - The admin area cannot read report plaintext.
 
@@ -107,8 +109,10 @@ Important boundaries:
 | `worker` | standalone Windows worker client |
 | `runner.mjs` | single-agent scan runner |
 | `swarm.mjs` | multi-agent scan runner |
+| `overseer-selftest.mjs` | deterministic self-test for the Overseer gate |
 | `dsh-runtime.mjs` | Windows desktop or Linux DSH launcher |
 | `report_ai.mjs` | DeepSeek report copy generator |
+| `verify_claims.mjs` | report claim verifier and publish gate |
 | `report_kit_build.mjs` | report HTML builder |
 | `docs` | architecture, delivery, egress, Linux worker and TODO |
 | `infra/egress` | egress gateway runbook |
@@ -180,7 +184,6 @@ CRON_SECRET=local-cron-secret
 
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
 
 DELIVERY_CODE_PEPPER=local-delivery-pepper
 WORKER_TOKEN_PEPPER=local-worker-pepper
@@ -258,7 +261,7 @@ The local preview currently runs at `http://localhost:3123`.
 
 Open `/login`.
 
-Local mode accepts an email and signs in without sending mail.
+Local mode accepts an email and signs in without sending mail. It is active when `ALLOW_DEV_LOGIN=1` on a local deployment and `RESEND_API_KEY` is empty. With a key the form mails a magic link, also locally.
 
 Use:
 
@@ -274,9 +277,9 @@ Use the demo customer:
 demo@hackmywebsite.test
 ```
 
-`ALLOW_DEV_LOGIN` must be `1`. Never enable it in production.
+`ALLOW_DEV_LOGIN` must be `1`. Never enable it in production. On a deployment that is not local the app ignores it, and every other development switch, whatever the environment says.
 
-Production uses Auth.js magic links with Resend.
+Production uses Auth.js magic links with Resend. The link is valid for 30 minutes, works once and opens `/login/confirm`. The session starts when the button on that page is pressed. Signing out ends every session of the account.
 
 ## 7. Customer flow
 
@@ -350,11 +353,11 @@ _hackmywebsite.<host>
 
 Use the generated token as the value.
 
-**Work email**
+**Role mailbox**
 
-Request a code to an address on the same domain.
+Request a code to a role mailbox at exactly that host: `admin`, `administrator`, `hostmaster`, `postmaster`, `webmaster`, `security` or `abuse`. No other address is accepted.
 
-The code is queued through the email outbox and expires after 15 minutes.
+The code is queued through the email outbox and expires after 15 minutes. It is never shown on screen.
 
 **HTTP**
 
@@ -370,7 +373,11 @@ Or add the strict meta tag:
 <meta name="hackmywebsite-verification" content="TOKEN">
 ```
 
-Verification is valid for 90 days.
+**Signed authorization**
+
+Upload a signed document (PDF, PNG or JPG, at most 10 MB) with the name, title, organisation, business email and phone of the signer. Staff confirm the signer and approve or reject the request on `/admin/verifications`.
+
+Verification is valid for 90 days. Ownership is checked again when a worker starts the run.
 
 Only the exact host and `www.` are covered. Other subdomains are separate.
 
@@ -422,9 +429,49 @@ The assessment page has a Swarm thinking panel.
 - latest note visible as a preview
 - white theme
 - per-agent colours
-- important notes in red with underline and WARNING labels
-- high and critical findings also get warning labels
-- live updates while the run is active
+- important notes carry a neutral `warning` chip with a small red dot
+- a finding shows its severity as a chip with a small coloured dot, red for high and critical
+- live updates while the run is open: the page polls every few seconds
+
+The concurrent roster is budget-aware and can hold up to ten specialist lanes. The lanes and their relative budget weight:
+
+| Lane | Weight | Focus |
+|---|---:|---|
+| mapper | 14 | attack surface, routes and endpoint inventory |
+| frontend | 10 | browser, JS chunks, source maps, RSC, tokens, client-side authz |
+| api | 12 | API versions and contracts, mass assignment, content-type, webhooks |
+| cloud | 9 | subdomains, buckets, CI/config, headers/CSP/CORS, DNS and mail |
+| authz | 22 | access control, IDOR and cross-account reads |
+| session | 12 | JWT, cookies, OAuth/OIDC/SAML, MFA and account recovery |
+| injector | 16 | SQLi, XSS, traversal, SSRF, template and prototype injection |
+| logic | 10 | pricing, credits, wallets, tenant boundaries, state machines, races |
+| exploiter | 20 | impact proof with controlled writes (aggressive runs only) |
+| chain | 8 | end-to-end attack chains (aggressive runs only) |
+
+`selectRoster()` in `swarm.mjs` picks the roster from mode, aggression and budget:
+
+| Budget | Mode | Roster |
+|---|---|---|
+| below $8 | any | core: mapper, authz, injector (3 lanes) |
+| $8 and above | recon | mapper, frontend, api, cloud, authz, injector (6 lanes) |
+| $8 and above | swarm, non-aggressive | standard: mapper, frontend, api, cloud, authz, session, injector, logic (8 lanes) |
+| $8 to $17.99 | aggressive swarm | standard (8 lanes) |
+| $18 and above | aggressive swarm | full: standard plus exploiter and chain (10 lanes) |
+
+`startSwarm` always adds the Overseer on top of the selected roster, so the gate runs on every tier. The selected tier is stored in `scan.json` as `rosterTier` (`core`, `recon`, `standard` or `full`), with the active lanes in `roster`/`exploreRoster` and the budget shares in `rosterWeights`.
+
+Budget shares are dynamic:
+
+- exploration gets 85% of the budget, split over the active lanes by weight: `share = weight / sum(active weights) * 0.85`
+- first attempt slice: `max($0.15, budget * share)`
+- retry slice: `max($0.12, 0.65 * budget * share)`
+- the Overseer keeps the other 15% for its gate passes, so more lanes mean smaller slices, not more total exploration spend
+
+Capacity also scales with the budget: up to 10 agents run concurrently and a run can use up to 64 agent attempts (`capacityFor()`). Concurrency is `min(10, max(4, ceil(budget / 3)))`; the agent cap is `min(64, max(16, ceil(budget * 2)))`. For example $20 gives 7 concurrent agents and 40 attempts; $500 gives 10 and 64.
+
+**More agents, same budget.** Adding lanes widens coverage but does not buy extra money: the 85% exploration budget is shared by weight, so on a full ten-lane run the authz lane gets about 14.1% of the budget, mapper 8.9% and chain 5.1%, while the same $20 with the core three-lane roster gives authz about 36%. Small budgets use fewer lanes on purpose; a bigger budget buys both more lanes and more depth.
+
+Every lane has its own colour in the portal; the report dossier and its legend use the same lane labels and colours, including the red Overseer. See `docs/OVERSEER.md` and `docs/SWARM-DOSSIER.md`.
 
 ### 7.7 Final report
 
@@ -434,10 +481,12 @@ When the mock worker (or a real worker) completes:
 2. A 48-hour delivery code is created.
 3. A delivery email is queued.
 4. The run page shows **Open sealed report**.
-5. `/delivery/<token>` asks for the delivery code and the report passphrase.
+5. `/delivery/<token>` asks for the delivery code and the report passphrase. A visitor who is not signed in as the owner of the run also loads the recovery kit file, because the locked report key is only given to the owner.
 6. Decryption happens in the browser.
 7. The report preview is sandboxed.
 8. The customer can download HTML, download a ZIP, or print / save as PDF.
+
+The report is only built after the in-run Overseer pass and the second-opinion verification in sections 7.12 and 7.13.
 
 The server only stores ciphertext.
 
@@ -453,7 +502,9 @@ On a completed run:
 2. Old codes are locked.
 3. A new code and token are created.
 4. An audit row is written.
-5. The latest notification has the new delivery link.
+5. The new code and link are mailed to the account address. The notification points at the run page and never holds the link or the code.
+
+A report takes at most 6 new codes per hour.
 
 ### 7.9 Budget advice and rerun context
 
@@ -503,18 +554,24 @@ nl, en, de, fr, es, pt, it, zh
 
 Pipeline:
 
-1. `report_ai.mjs --lang <code>` writes `content.<code>.json`.
-2. For non-Dutch languages a dedicated translation pass rewrites all human-readable JSON fields and keeps technical evidence untouched.
-3. `advisor.mjs --lang <code>` writes `advice.<code>.json`.
-4. `report_kit_build.mjs --lang <code>` renders the localized page and advice block.
-5. `report-kit/bundle.mjs` writes the self-contained `rapport.<code>.html`.
-6. The PDF route prints that HTML.
+1. `evidence_build.mjs` builds the evidence index.
+2. `verify_claims.mjs` writes the claims-phase verification.
+3. `report_ai.mjs --lang <code>` writes `content.<code>.json`.
+4. For non-Dutch languages a dedicated translation pass rewrites all human-readable JSON fields and keeps technical evidence untouched.
+5. `verify_claims.mjs --copy` audits the content and blocks overclaims.
+6. `advisor.mjs --lang <code>` writes `advice.<code>.json`.
+7. `report_kit_build.mjs --lang <code>` renders the localized page and advice block.
+8. `report-kit/bundle.mjs` writes the self-contained `rapport.<code>.html`.
+9. The PDF route prints that HTML.
 
 Manual rebuild:
 
 ```powershell
 $d = "scans/<scan-id>"
+node evidence_build.mjs $d
+node verify_claims.mjs $d
 node report_ai.mjs $d --lang en
+node verify_claims.mjs $d --copy --lang en
 node advisor.mjs $d --lang en
 node report_kit_build.mjs $d --lang en
 node report-kit/bundle.mjs "$d\rapport.en.src.html" "$d\rapport.en.html"
@@ -550,6 +607,113 @@ Local portal:
 
 The HTML download includes the styling, report data and advice in one file. It does not need the scan folder to open. Webfonts may still load from Google when you are online; the content and layout work without that request.
 
+### 7.12 Second-opinion verification
+
+Every report claim is checked against the scan evidence before the report can be published. The verifier is deterministic, never uses the network and never runs the scan again.
+
+`findings.json` contains only the findings the in-run Overseer approved as `PROVEN` or `PARTIAL`; rejected and unaudited claims never reach this stage (section 7.13). The claims phase re-checks those findings deterministically.
+
+Rules:
+
+- a report is not done without the second opinion
+- every confirmed high or critical claim needs independent reproduction: at least two independent evidence items or agents
+- an impact claim (data retrieval, PII exposure, a write action) needs a positive result from a controlled test; otherwise the finding is reported as partially confirmed or suspected
+- controlled test data only, never real customer records
+- a HMW test flag the scan agent writes itself is not proof; only a flag returned by the target in a real tool response counts
+
+Pipeline for one scan and language:
+
+```text
+evidence_build.mjs -> verify_claims.mjs -> report_ai.mjs -> verify_claims.mjs --copy -> advisor.mjs -> report_kit_build.mjs -> report-kit/bundle.mjs
+```
+
+`verify_claims.mjs` writes `verification.json` and `verification.md` next to `findings.json`:
+
+- claims phase (no `--copy`): per-finding verdict `supported`, `partial` or `unsupported`; `recommendedStatus` `bevestigd`, `deels_bevestigd` or `vermoedelijk`; claim-token reproduction for `NO_*` codes and ratios; independent-agent check; earned vs unearned HMW flags with warnings; issues
+- copy phase (`--copy`): audits `content.<lang>.json`, either every file present or only `--lang <code>`; blocks a status above `recommendedStatus`, a non-`bevestigd` item without `status_note`, an unhedged retrieval or impact claim, a missing content file and stale evidence
+
+Usage:
+
+```text
+node verify_claims.mjs <scan-dir> [--copy] [--lang <code>] [--force] [--json]
+```
+
+`--lang` limits the copy audit to one language; without it every `content.<lang>.json` present is audited. `--json` prints a compact machine-readable summary. Exit codes: `0` pass or advisory, `1` copy phase blocked, `2` usage error or missing `findings.json`/`evidence.json`.
+
+The claims phase is advisory input for the report writer. The copy phase is blocking: exit `1` means the report may not be published. `report_ai.mjs` exits `2` without `verification.json`; `--allow-unverified` bypasses that for a backfill run only, and the writer must follow `recommendedStatus`. `report_kit_build.mjs` refuses unless the copy phase audited the requested `--lang` and passed; it only renders flags the target actually returned. `--force` exists for internal rebuilds only.
+
+A report needs both gates: the in-run Overseer (section 7.13) and this deterministic claims/copy verification.
+
+Full command sequence:
+
+```powershell
+$d = "scans/<scan-id>"
+node evidence_build.mjs $d
+node verify_claims.mjs $d
+node report_ai.mjs $d --lang nl
+node verify_claims.mjs $d --copy --lang nl
+node advisor.mjs $d --lang nl
+node report_kit_build.mjs $d --lang nl
+node report-kit/bundle.mjs "$d\rapport.nl.src.html" "$d\rapport.nl.html"
+```
+
+The local server runs `evidence_build.mjs`, the claims phase, `report_ai.mjs`, `verify_claims.mjs --copy --lang <code>`, `advisor.mjs`, `report_kit_build.mjs` and `report-kit/bundle.mjs` in that order. See `docs/VERIFICATION.md` for the schema, exit codes and troubleshooting.
+
+### 7.13 Overseer and the proof law
+
+The Overseer is the swarm leader and the final gate. Nothing reaches a customer report without its own reproduction of the claim: it reads the raw record, re-proves high and critical claims with its own safe requests and enforces its verdicts before the report pipeline starts.
+
+The Overseer runs on every roster tier, from the three-lane core roster to the full ten-lane roster; the tier is chosen by budget, mode and aggression (section 7.6).
+
+Proof law in every agent brief:
+
+- a finding is real only when the agent holds the raw request and raw response that prove it
+- client code, a source map, a board note, another agent's word, a screenshot, a local file, the agent's own report JSON or a self-written `HMW{...}` testflag is not proof
+- access is not impact; data reached, money moved, privilege gained or trust broken is the finding
+- honesty is not punished: a missing step is reported as `SUSPECTED` with `proofLevel` `indirect` or `none`; a false or exaggerated `CONFIRMED` claim is removed and the agent that wrote it is terminated by the Overseer
+
+Verdicts:
+
+| Verdict | Effect on `findings.json` |
+|---|---|
+| `PROVEN` | kept; status `CONFIRMED`; `finding.overseer = {verdict, why, reproduced}` |
+| `PARTIAL` | kept; status `SUSPECTED`; the missing step is named |
+| `REJECTED` | removed and archived in `overseer.json` |
+| no verdict | unaudited: removed and archived in `overseer.json` |
+
+Budget and schedule:
+
+- the Overseer holds 0.15 of the budget; exploration is hard-capped at 0.85 and split over the active lanes by weight (`weight / sum(active weights) * 0.85`); the Overseer's display weight 15 is not part of that split
+- mid-run pass after round 2 when there are findings and budget left; it may use up to 40% of the reserve
+- mandatory final pass before `COMPLETE` when there are findings; skipped when there are none
+- the Overseer is always read-only: safe probe requests only, no state changes, no writes and never real customer records
+
+Penalties and termination:
+
+- a penalty without `terminate: true` warns the agent and records `overseerPenalty` on its `state.agents` entry
+- a penalty with `terminate: true` sets the agent `status` to `terminated:overseer` and `survived` to `false`; its role goes into `state.penalizedRoles`, so it is never retried and does not return in a later round
+- the penalty, the terminated agent and the rejected finding are archived in `overseer.json` and noted in the dossier
+- only `PROVEN` may be confirmed; `PARTIAL` may at most be partially confirmed
+
+Output and state:
+
+- `overseer.json` holds `version`, `scanId`, `runs[]`, cumulative `verdicts`, `penalties`, `terminated` and `lastAt`; rejected and unaudited findings are archived here, never in `findings.json`
+- `scan.json.state.overseer`: `runs`, `verdicts {proven, partial, rejected, unaudited}`, `penalties`, `terminated`, `lastAt`, `lastPass`, `failed`, `failedReason`
+- additional `scan.json` state: `penalizedRoles`, `rosterTier`, `exploreRoster`, `rosterWeights`, `activeRoles`, `overseerReserveFraction`; totals also appear in `state.persistence.overseerPasses`, `overseerVerdicts`, `overseerTerminated`, `overseerReserveUsd`, `exploreCapUsd`, `rosterTier`, `activeRoles` and `rosterWeights`
+- a failed or empty gate report keeps the findings and sets `state.overseer.failed`; the deterministic `verify_claims.mjs` gate is then the only gate
+- an all-rejected run leaves `findings.json` empty; `report_ai.mjs` accepts a verified zero-findings scan so a clean report is still possible
+- the report "Tweede mening" block shows an `Overseer (eindcontrole)` line (proven, partial, rejected, unaudited, terminated) when `scan.json` has `state.overseer`; a failed gate shows `geen eindcontrole` in red
+- Overseer thoughts and the verdict line appear in the swarm dossier panel under the `Overseer` label in red
+
+Self-test:
+
+```powershell
+node --check swarm.mjs
+node overseer-selftest.mjs
+```
+
+Expected: `overseer-selftest: 87 passed, 0 failed`. Full reference: `docs/OVERSEER.md`.
+
 ## 8. Admin area
 
 Open:
@@ -558,25 +722,26 @@ Open:
 /admin
 ```
 
-The admin account must be in `ADMIN_EMAILS`, or use the local dev admin.
+The admin account must be in `ADMIN_EMAILS`, or use the local dev admin. The role follows `ADMIN_EMAILS` on every request. The local dev admin exists on a local deployment only.
 
 Pages:
 
 | Page | Purpose |
 |---|---|
 | `/admin` | overview, revenue, runs, domains, egress |
-| `/admin/runs` | all runs and cancel control |
+| `/admin/abuse` | abuse desk: tickets with a deadline, find a run by source address and time, authorization record, stop orders, holds (`/admin/abuse/holds`), exports |
+| `/admin/runs` | all runs, with a file per run (`/admin/runs/<id>`) that holds the stop, kill and hold controls |
 | `/admin/customers` | customers, balance, hold, activity |
 | `/admin/verifications` | verification method, status, expiry and manual approval |
 | `/admin/payments` | top-ups and payment state |
 | `/admin/email` | email outbox, flush and retry |
-| `/admin/workers` | worker status, leases, egress and current runs |
+| `/admin/workers` | worker status, leases, egress and current runs, register a worker and replace its token |
 | `/admin/egress` | pool, assignments, traffic, quarantine and release |
 | `/admin/audit` | audit log |
 
 ### Cancel a run
 
-Admin can cancel queued, running or reporting runs from `/admin/runs`.
+Admin can cancel queued, running or reporting runs from the run file, `/admin/runs/<id>`. A reason is required.
 
 - queued runs cancel immediately
 - running runs get a cancellation request
@@ -584,6 +749,8 @@ Admin can cancel queued, running or reporting runs from `/admin/runs`.
 - actual usage is charged
 - user gets a notification
 - action is audit logged
+
+The same page has the kill switch (stop one run, or every run that leaves from one egress address, with or without a charge) and holds. A worker that does not obey a stop order within 10 minutes is overruled: the portal ends the run itself.
 
 ## 9. Worker API
 
@@ -595,7 +762,7 @@ Authentication:
 Authorization: Bearer <WORKER_TOKEN>
 ```
 
-The token must match a `Worker.tokenHash` created with `WORKER_TOKEN_PEPPER`.
+The token must match a `Worker.tokenHash` created with `WORKER_TOKEN_PEPPER`. A worker is registered on `/admin/workers`, where its token is shown once. Locally the seed creates `local-worker` with the token in `WORKER_TOKEN`.
 
 Endpoints:
 
@@ -603,6 +770,7 @@ Endpoints:
 POST /api/worker/claim
 POST /api/worker/runs/:id/heartbeat
 POST /api/worker/runs/:id/events
+POST /api/worker/runs/:id/progress
 GET  /api/worker/runs/:id/control
 POST /api/worker/runs/:id/upload
 POST /api/worker/runs/:id/complete
@@ -610,12 +778,12 @@ POST /api/worker/runs/:id/complete
 
 Lifecycle:
 
-1. Claim returns the oldest queued run and a 10-minute lease.
-2. Heartbeat extends the lease.
-3. Events send thought and progress metadata.
+1. Claim returns the oldest queued run that may start and a 10-minute lease. A run needs a valid ownership proof, an active report key, its authorization record and no open hold, and the worker needs a source address inside an active egress range.
+2. Heartbeat extends the lease and carries a stop order when there is one.
+3. Events send the swarm notes. Progress sends the internal cost, the findings so far and the coverage: the portal derives the spend and the briefings from it.
 4. Control tells the worker if cancellation was requested.
-5. Upload stores only an encrypted envelope and ciphertext.
-6. Complete releases the hold, charges actual usage and creates delivery.
+5. Upload stores only an encrypted envelope and ciphertext, sealed to the customer's active report key.
+6. Complete releases the hold, charges actual usage and creates delivery. The portal computes the charge from the internal cost: a charge sent by the worker is ignored. A run cannot end as `COMPLETE` or `PARTIAL` without an uploaded bundle.
 
 Worker routes reject browser sessions. Missing or wrong tokens return `401`.
 
@@ -635,10 +803,11 @@ Then:
 
 ```powershell
 cd apps/web
+$env:WORKER_SMOKE_URL='http://localhost:3123'
 npm run worker:smoke
 ```
 
-The script claims the run, heartbeats, sends a thought, uploads an encrypted test bundle, completes the run and prints the delivery link.
+The script has no default target: it needs `WORKER_SMOKE_URL`. It claims the run, heartbeats, sends a thought, reports progress, uploads an encrypted test bundle, completes the run and prints what the portal answered. The run is charged $5.00. The delivery link is not printed: the customer gets it by mail and on the run page. Never point the script at production.
 
 ## 10. Standalone worker client
 
@@ -725,14 +894,18 @@ On Windows it uses the desktop host and OrcaRouter.
 - Playwright dependencies
 - nuclei and templates
 - WireGuard to egress
-- 4 to 8 vCPU, 8 to 16 GB RAM
+- 8 vCPU, 16 GB RAM for one active full-tier run (ten specialist lanes plus the Overseer); 4 vCPU / 8 GB only for core/standard tiers with monitoring
+- `verify_claims.mjs`, `overseer-selftest.mjs` and the report pipeline scripts in the checkout
 - outbound HTTPS only
+
+The ten-lane swarm and the two-gate report pipeline are documented in section 7.6/7.12/7.13 and `docs/HOSTING-PLAN.md` section 17; the worker must run the report pipeline in the same order as `server.mjs` and must not expose `--force`/`--allow-unverified` in production.
 
 ### Linux smoke test
 
 ```bash
 export DEEPSEEK_API_KEY=...
 node scripts/linux-dsh-smoke.mjs
+node overseer-selftest.mjs   # expect 87 passed / 0 failed
 ```
 
 Expected output includes:
@@ -746,11 +919,12 @@ Expected output includes:
 
 Still required before production:
 
-- full swarm on Linux
+- full ten-lane swarm on Linux (plus the in-run Overseer)
 - Chromium and nuclei tests
-- controlled lab scan
-- Linux cost calibration
-- worker scan adapter
+- controlled lab scan, including a full-tier run and a two-gate blocked/pass fixture
+- Linux cost calibration for the roster tiers and the 85%/15% exploration/Overseer split
+- worker scan adapter wired to the two-gate report pipeline
+- `overseer.json`/`verification.json` persisted only inside the encrypted bundle
 - egress routing
 
 ## 12. Egress and `/28`
@@ -851,11 +1025,13 @@ Edit every value:
 - database passwords
 - auth secret
 - admin email
-- Resend key
-- Stripe keys
-- worker token
+- Resend key and the secret of the Resend webhook
+- Stripe secret key and the secret of the Stripe webhook
 - peppers
 - cron secret
+- abuse contact
+
+Worker tokens are not set in this file. Register each worker on `/admin/workers`: the page shows its token once.
 
 Production flags:
 
@@ -915,14 +1091,17 @@ Configure:
 ```env
 STRIPE_SECRET_KEY=sk_live_or_test
 STRIPE_WEBHOOK_SECRET=whsec_...
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_live_or_test
 ```
+
+Both values are needed: Checkout is offered only when both are set. There is no publishable key, because Checkout is hosted by Stripe.
 
 Webhook:
 
 ```text
 POST /api/webhooks/stripe
 ```
+
+The events to register are listed in `apps/web/.env.example` and `deploy/README.md`.
 
 Start with test keys.
 
@@ -951,9 +1130,12 @@ Verify the sending domain in Resend.
 
 Email types:
 
-- magic-link sign-in through Auth.js
-- work-email verification code
+- magic-link sign-in through Auth.js, sent by the app's own sender
+- verification code to a role mailbox of the domain
 - final report delivery code
+- notices about a run (queued, started, each briefing, cancelled, failed, verification needed, report key missing), about ownership (approved, rejected, withdrawn, expiring, expired) and about money (top-up, credit expiring or expired, clean-result credit, refund, dispute)
+
+The full list of mail kinds is in `apps/web/README.md`.
 
 The outbox is available at:
 
@@ -968,7 +1150,11 @@ POST /api/internal/email/flush
 x-cron-secret: <CRON_SECRET>
 ```
 
-With `ALLOW_DEV_EMAIL=1`, messages are marked `sent` with `providerId=dev-log` and no real email leaves the system.
+The app also sends and retries queued mail by itself, on a timer inside the web process.
+
+Bounces and complaints: register a webhook in Resend for `https://<your-domain>/api/webhooks/resend` with the events `email.bounced`, `email.complained` and `email.failed`, and put its signing secret in `RESEND_WEBHOOK_SECRET`. An address that bounced or complained goes on the suppression list on `/admin/email`.
+
+With `ALLOW_DEV_EMAIL=1` on a local deployment and no `RESEND_API_KEY`, messages are marked `sent` with `providerId=dev-log` and no real email leaves the system.
 
 ## 16. DeepSeek and report AI
 
@@ -985,8 +1171,11 @@ DEEPSEEK_MAX_TOKENS=16000
 Command:
 
 ```powershell
+node verify_claims.mjs scans/<scan-id>
 node report_ai.mjs scans/<scan-id> --lang nl --budget 0.30 --model deepseek-flash
 ```
+
+The writer requires a claims-phase `verification.json` and refuses without it. `--allow-unverified` bypasses that check for a backfill run only. The copy phase (`verify_claims.mjs <scan-dir> --copy`) must pass after generation before the report builder publishes.
 
 The report writer records:
 
@@ -1020,7 +1209,7 @@ gunzip -c backups/hmw-YYYYMMDDTHHMMSSZ.sql.gz | \
 
 Test the restore on staging.
 
-Encrypted report volume must also be backed up, or moved to object storage.
+Encrypted report volume must also be backed up, or moved to object storage. The same holds for the volume with uploaded signed authorizations (`authorization-data`). Neither is in the database dump: see `deploy/README.md`.
 
 ## 18. Security operations
 
@@ -1043,9 +1232,9 @@ Current limitations:
 
 - rate limiter is in memory
 - move to Redis before multiple web instances
-- worker API rate limits are not applied yet
-- bounce suppression is not implemented
-- full CSRF, IDOR and XSS test pass is still required
+- on the worker API only wrong tokens are rate limited, per address; there is no request limit per worker yet
+- bounce suppression is implemented, and it needs `RESEND_WEBHOOK_SECRET` and the Resend webhook to work
+- full CSRF, IDOR and XSS test pass is still required. The portal tests in `apps/web/tests` cover access to every admin route, other customers' runs, domains, keys, reports and payments, and a report made of hostile HTML
 
 Report passphrase rules:
 
@@ -1064,6 +1253,16 @@ npx tsc --noEmit
 npm run test:rate
 ```
 
+`npm run test:rate` runs the rate-limit unit test only. The portal has a full test suite (unit, API and browser tests) that runs against its own local stack with a separate database and fake Resend, Stripe, DNS and HTTPS servers:
+
+```powershell
+npm run test:db
+npm run test:stack
+npm test
+```
+
+Start `npm run test:stack` in its own terminal and leave it running. See `apps/web/tests/README.md`.
+
 Worker API smoke:
 
 ```powershell
@@ -1074,6 +1273,7 @@ npm run dev -- -p 3123
 Then in another terminal:
 
 ```powershell
+$env:WORKER_SMOKE_URL='http://localhost:3123'
 npm run worker:smoke
 ```
 
@@ -1089,6 +1289,24 @@ Report AI smoke:
 node report_ai.mjs scans/<scan-id> --lang nl --budget 0.30
 ```
 
+Second-opinion verification smoke:
+
+```powershell
+node verify_claims.mjs scans/<scan-id>
+node verify_claims.mjs scans/<scan-id> --copy
+```
+
+Expected: `verification.json` and `verification.md` next to `findings.json`. The claims phase exits `0` (advisory); the copy phase exits `0` when the report may be published and `1` when it blocks; exit `2` on a usage error or missing input. Use `--copy --lang <code>` to audit a single language and `--json` to print a machine-readable summary.
+
+Overseer gate smoke:
+
+```powershell
+node --check swarm.mjs
+node overseer-selftest.mjs
+```
+
+Expected: `overseer-selftest: 87 passed, 0 failed`.
+
 Production container:
 
 ```bash
@@ -1102,12 +1320,14 @@ docker build -f apps/web/Dockerfile --target runner -t hmw-web:test apps/web
 - [ ] customer sign-in works with production Resend
 - [ ] top-up works with Stripe test mode
 - [ ] top-up works with Stripe live mode
-- [ ] all three verification methods work
+- [ ] all five verification methods work (DNS record, file on the site, meta tag, role mailbox, signed authorization)
 - [ ] manual admin verification works
 - [ ] three tiers queue correctly
 - [ ] briefings match budget
 - [ ] start and completion notifications work
 - [ ] final report decrypts in browser
+- [ ] every published report passes the second-opinion verification (claims and copy phase)
+- [ ] every swarm report shows the Overseer verdict counts and every finding passed the in-run gate
 - [ ] ZIP and Print / Save PDF work
 - [ ] reissue code locks the old code
 - [ ] recovery kit downloads
@@ -1160,11 +1380,16 @@ docker build -f apps/web/Dockerfile --target runner -t hmw-web:test apps/web
 | Report key missing | open `/report-key` |
 | Report shows `[object Object]` | report was built before the evidence serializer fix; rebuild it, the builder now refuses to publish that output |
 | Report shows raw `<span class="term">` markup | report was built before the glossary fix; rebuild it, the builder now refuses malformed glossary output |
-| Report will not decrypt | wrong passphrase or wrong code |
+| Report refuses to build: verification missing or blocked | run `node verify_claims.mjs scans/<scan-id>`, then `node verify_claims.mjs scans/<scan-id> --copy` after regenerating content; read `verification.md`; `--force` is for internal rebuilds only |
+| HMW testflags are missing from the report | the verifier marked them unearned; only flags actually returned by the target are rendered |
+| Overseer removed a finding | read `overseer.json`; `REJECTED` and unaudited findings are archived there and intentionally absent from `findings.json` |
+| Report shows no Overseer line | `scan.json` has no `state.overseer` (single-agent scan or a scan from before the Overseer), or the build used `--force` without `verification.json` |
+| Run uses fewer lanes than expected | by design: the roster is budget-aware. Below $8 is the three-lane core roster; the full ten lanes need an aggressive swarm run from $18 (section 7.6) |
+| Report will not decrypt | wrong passphrase or wrong code. A visitor who is not signed in as the owner of the run also needs the recovery kit file. A report sealed to an earlier key opens with the passphrase of that key |
 | Delivery link expired | reissue from the run page |
 | Email pending | `/admin/email`, provider key, `CRON_SECRET` |
-| Worker gets 401 | token and `WORKER_TOKEN_PEPPER` mismatch |
-| Worker never claims | `DEMO_MODE=0`, queued run exists |
+| Worker gets 401 | token and `WORKER_TOKEN_PEPPER` mismatch. `503` means the pepper is not set, `429` too many wrong tokens from that address |
+| Worker never claims | `DEMO_MODE=0`, queued run exists. The claim answer names the reason when the worker is the cause: `egress_not_configured` (no source address inside a range on `/admin/egress`), `egress_quarantined` or `worker_busy`. A run is also skipped while it has no report key, no valid ownership proof or an open hold |
 | Caddy no certificate | DNS points to droplet, ports 80 and 443 open |
 | Docker web unhealthy | database URL reachable from container, migration completed |
 | Egress page empty | no real pool or metrics provisioned |
@@ -1175,6 +1400,8 @@ docker build -f apps/web/Dockerfile --target runner -t hmw-web:test apps/web
 - `docs/WORKER-API.md`
 - `docs/REPORT-DELIVERY.md`
 - `docs/REPORT-AI.md`
+- `docs/OVERSEER.md`
+- `docs/VERIFICATION.md`
 - `docs/EGRESS-PLAN.md`
 - `docs/LINUX-WORKER.md`
 - `docs/WINDOWS-VM.md`
@@ -1193,4 +1420,8 @@ docker build -f apps/web/Dockerfile --target runner -t hmw-web:test apps/web
 - do not expose the worker or egress gateway with inbound ports
 - do not run an open proxy
 - do not promise stealth; targets can see request logs
+- do not let an agent-written HMW flag, client code, a board note or another agent's word pass as proof
+- do not bypass the Overseer gate for a customer report; `--force` on report builds is for internal rebuilds only
+- do not publish a report without a passing second-opinion verification
+- do not use `--force` on verification or report builds for a customer report
 - do not sell a live assessment before the launch checklist is complete

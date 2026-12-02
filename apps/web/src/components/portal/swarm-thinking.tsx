@@ -3,69 +3,121 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icon";
+import { isOpenStatus } from "@/lib/assessments";
 import { getSwarmAgent, SWARM_AGENTS, type SwarmThought } from "@/lib/swarm-agents";
 
+const POLL_MS = 3_500;
+/** After a run ends the page keeps looking a little longer: the delivery code is made a moment later. */
+const SETTLE_POLLS = 6;
+/** Notes kept in the browser. Older ones stay on the server and in the sealed report. */
+const KEEP = 400;
+
+type Feed = {
+  status?: string;
+  version?: string;
+  total?: number;
+  lastSeq?: number;
+  events?: SwarmThought[];
+};
+
+/**
+ * The live feed of a run and the heartbeat of its page. While the run is open it asks
+ * /api/assessments/[id]/events every few seconds for the notes it does not have yet,
+ * and it refreshes the server-rendered page whenever the run's state has changed
+ * (status, queue position, briefings, spend, findings, the sealed report).
+ */
 export function SwarmThinking({
   runId,
   initialThoughts,
   initialStatus,
+  initialTotal,
+  initialVersion,
 }: {
   runId: string;
   initialThoughts: SwarmThought[];
   initialStatus: string;
+  initialTotal: number;
+  initialVersion: string;
 }) {
+  const router = useRouter();
   const [thoughts, setThoughts] = useState(initialThoughts);
-  const [active, setActive] = useState(initialStatus === "QUEUED" || initialStatus === "RUNNING");
+  const [total, setTotal] = useState(initialTotal);
+  const [status, setStatus] = useState(initialStatus);
+  const [polling, setPolling] = useState(isOpenStatus(initialStatus));
   const [open, setOpen] = useState(false);
   const [error, setError] = useState(false);
   const known = useRef(new Set(initialThoughts.map((thought) => thought.id)));
-  const router = useRouter();
-  const lastStatus = useRef<string>(initialStatus);
+  const lastSeq = useRef(initialThoughts.reduce((max, thought) => Math.max(max, thought.seq), 0));
+  const version = useRef(initialVersion);
+  const settleLeft = useRef(SETTLE_POLLS);
+  const live = isOpenStatus(status);
   const latest = thoughts.at(-1);
   const latestAgent = latest ? getSwarmAgent(latest.agent) : null;
 
   useEffect(() => {
-    if (!active) return;
+    if (!polling) return;
     let cancelled = false;
+    let timer: number | undefined;
     const load = async () => {
       try {
-        const response = await fetch(`/api/assessments/${runId}/events`, { cache: "no-store" });
+        // The first request carries no cursor: there is nothing to continue from yet.
+        const cursor = lastSeq.current > 0 ? `?after=${lastSeq.current}` : "";
+        const response = await fetch(`/api/assessments/${runId}/events${cursor}`, {
+          cache: "no-store",
+          // A request that hangs must not hold up the next one for ever.
+          signal: AbortSignal.timeout(15_000),
+        });
+        if (cancelled) return;
         if (!response.ok) {
-          if (!cancelled) setError(true);
+          setError(true);
           return;
         }
-        const data = (await response.json()) as { events?: SwarmThought[]; status?: string };
+        const data = (await response.json()) as Feed;
         if (cancelled) return;
         setError(false);
-        let changed = false;
-        if (Array.isArray(data.events)) {
-          const next = data.events.filter((thought) => !known.current.has(thought.id));
-          if (next.length > 0) {
-            next.forEach((thought) => known.current.add(thought.id));
-            setThoughts((current) => [...current, ...next]);
-            changed = true;
-          }
+        if (Array.isArray(data.events) && data.events.length > 0) {
+          const fresh = data.events.filter((thought) => !known.current.has(thought.id));
+          fresh.forEach((thought) => known.current.add(thought.id));
+          if (fresh.length > 0) setThoughts((current) => [...current, ...fresh].slice(-KEEP));
         }
-        if (data.status && data.status !== lastStatus.current) {
-          lastStatus.current = data.status;
-          changed = true;
-          if (data.status !== "RUNNING" && data.status !== "QUEUED") setActive(false);
+        if (typeof data.lastSeq === "number" && data.lastSeq > lastSeq.current) lastSeq.current = data.lastSeq;
+        if (typeof data.total === "number") setTotal(data.total);
+        if (typeof data.status === "string") setStatus(data.status);
+        if (typeof data.version === "string" && data.version !== version.current) {
+          version.current = data.version;
+          router.refresh();
         }
-        if (changed) router.refresh();
+        if (typeof data.status === "string" && !isOpenStatus(data.status)) {
+          settleLeft.current -= 1;
+          if (settleLeft.current <= 0) setPolling(false);
+        }
       } catch {
         if (!cancelled) setError(true);
       }
     };
-    const timer = window.setInterval(load, 3_500);
-    void load();
+    // One request at a time: the next one is planned when the last one has answered.
+    const loop = async () => {
+      await load();
+      if (!cancelled) timer = window.setTimeout(loop, POLL_MS);
+    };
+    void loop();
     return () => {
       cancelled = true;
-      window.clearInterval(timer);
+      if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [active, runId, router]);
+  }, [polling, runId, router]);
+
+  // The red warning treatment in this panel is intentional and stays as it is: the owner
+  // asked to leave these colours alone when the rest of the portal was calmed down.
+  const warningChip = (
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-red-300 bg-red-50 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-[0.06em] text-red-700">
+      <Icon name="warning" size={12} />
+      warning
+    </span>
+  );
 
   return (
-    <section className="overflow-hidden rounded-[2px] border border-slate-200 bg-white text-slate-900 shadow-sm" aria-label="Swarm thinking">
+    <section className="overflow-hidden rounded-[2px] border border-slate-200 bg-white text-slate-900" aria-label="Swarm thinking">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3.5 sm:px-5">
         <div className="flex items-center gap-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-blue-700">
@@ -77,36 +129,31 @@ export function SwarmThinking({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500">{thoughts.length} notes</span>
-          {active ? (
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-emerald-700">
+          <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
+            {total} note{total === 1 ? "" : "s"}
+          </span>
+          {live ? (
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-slate-600">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
               live
             </span>
           ) : (
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">archive</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">archive</span>
           )}
-          {latest?.important ? (
-            <span className="inline-flex items-center gap-1 rounded-[2px] border border-red-300 bg-red-50 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-red-700">
-              <Icon name="warning" size={11} />
-              warning
-            </span>
-          ) : null}
+          {latest?.important ? warningChip : null}
           <button
             type="button"
-            className="inline-flex h-8 items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2.5 text-[11px] text-slate-600 transition hover:border-slate-400 hover:text-slate-900"
+            className="inline-flex h-8 items-center rounded-[2px] border border-slate-200 bg-white px-2.5 text-[11px] text-slate-600 transition hover:border-slate-400 hover:text-slate-900"
             onClick={() => setOpen((current) => !current)}
             aria-expanded={open}
-            aria-controls={`swarm-notes-${runId}`}
           >
             {open ? "Collapse" : "Expand"}
-            <Icon name={open ? "expand_less" : "expand_more"} size={16} />
           </button>
         </div>
       </div>
 
       {open ? (
-        <div id={`swarm-notes-${runId}`}>
+        <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-100 px-4 py-2.5 text-[10px] sm:px-5">
             {SWARM_AGENTS.map((agent) => (
               <span key={agent.id} className="inline-flex items-center gap-1.5 text-slate-500">
@@ -122,40 +169,42 @@ export function SwarmThinking({
 
           {thoughts.length === 0 ? (
             <div className="px-4 py-10 text-center text-slate-500 sm:px-5">
-              <p className="text-sm">Waiting for the first notes from the swarm.</p>
-              {error ? <p className="mt-2 text-xs text-red-700">Could not refresh the stream. Pull the page to retry.</p> : null}
+              <p className="text-sm">{live ? "Waiting for the first notes from the swarm." : "No notes were recorded for this run."}</p>
             </div>
           ) : (
             <div className="max-h-[420px] divide-y divide-slate-100 overflow-y-auto">
+              {total > thoughts.length ? (
+                <p className="px-4 py-2 text-[11px] text-slate-400 sm:px-5">
+                  Showing the latest {thoughts.length} of {total} notes.
+                </p>
+              ) : null}
               {thoughts.map((thought) => {
                 const agent = getSwarmAgent(thought.agent);
-                const important = thought.important;
                 return (
                   <article
                     key={thought.id}
                     className={`flex gap-3 border-l-2 px-4 py-3.5 sm:px-5 ${
-                      important ? "border-red-500 bg-red-50/70" : `${agent.lightBorder} bg-white`
+                      thought.important ? "border-red-500 bg-red-50/70" : `${agent.lightBorder} bg-white`
                     }`}
                   >
-                    <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${important ? "bg-red-500" : agent.dot}`} />
+                    <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${thought.important ? "bg-red-500" : agent.dot}`} />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className={`font-mono text-[10px] uppercase tracking-[0.1em] ${agent.lightText}`}>{agent.name}</span>
+                        <span className={`text-xs font-semibold uppercase tracking-[0.06em] ${agent.lightText}`}>{agent.name}</span>
                         <span className="font-mono text-[10px] text-slate-500">{agent.role}</span>
-                        {thought.tag && !(important && thought.tag === "warning") ? (
-                          <span className={`rounded-[2px] border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] ${agent.lightChip}`}>{thought.tag}</span>
+                        {thought.tag && !(thought.important && thought.tag === "warning") ? (
+                          <span className={`rounded-[2px] border px-1.5 py-0.5 text-xs font-semibold uppercase tracking-[0.06em] ${agent.lightChip}`}>{thought.tag}</span>
                         ) : null}
-                        {important ? (
-                          <span className="inline-flex items-center gap-1 rounded-[2px] border border-red-300 bg-red-100 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-red-700">
-                            <Icon name="warning" size={11} />
-                            warning
-                          </span>
-                        ) : null}
+                        {thought.important ? warningChip : null}
                         <time className="ml-auto font-mono text-[9px] text-slate-400" dateTime={thought.createdAt}>
                           {new Date(thought.createdAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
                         </time>
                       </div>
-                      <p className={`mt-1.5 text-sm leading-6 ${important ? "font-medium text-red-800 underline decoration-red-400 underline-offset-4" : "text-slate-700"}`}>
+                      <p
+                        className={`mt-1.5 break-words text-sm leading-6 ${
+                          thought.important ? "font-medium text-red-800 underline decoration-red-400 underline-offset-4" : "text-slate-700"
+                        }`}
+                      >
                         {thought.text}
                       </p>
                     </div>
@@ -165,10 +214,7 @@ export function SwarmThinking({
             </div>
           )}
 
-          {error && thoughts.length > 0 ? (
-            <p className="border-t border-slate-100 px-4 py-2 text-[11px] text-red-700 sm:px-5">Stream refresh failed. Pull the page to retry.</p>
-          ) : null}
-          {active ? <p className="border-t border-slate-100 px-4 py-2 text-[10px] text-slate-400 sm:px-5">Updates every few seconds while the run is active.</p> : null}
+          {live ? <p className="border-t border-slate-100 px-4 py-2 text-[10px] text-slate-400 sm:px-5">Updates every few seconds while the run is open.</p> : null}
         </div>
       ) : (
         <button
@@ -176,26 +222,28 @@ export function SwarmThinking({
           className="flex w-full items-center gap-3 border-t border-slate-100 px-4 py-3 text-left transition hover:bg-slate-50 sm:px-5"
           onClick={() => setOpen(true)}
           aria-expanded={false}
-          aria-controls={`swarm-notes-${runId}`}
         >
           {latest && latestAgent ? (
             <>
               <span className={`h-2 w-2 shrink-0 rounded-full ${latest.important ? "bg-red-500" : latestAgent.dot}`} />
-              <span className={`shrink-0 font-mono text-[10px] uppercase tracking-[0.1em] ${latestAgent.lightText}`}>{latestAgent.name}</span>
-              {latest.important ? (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-red-300 bg-red-50 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-red-700">
-                  <Icon name="warning" size={10} />
-                  warning
-                </span>
-              ) : null}
-              <span className={`min-w-0 flex-1 truncate text-xs ${latest.important ? "text-red-800 underline decoration-red-400 underline-offset-2" : "text-slate-600"}`}>{latest.text}</span>
+              <span className={`shrink-0 text-xs font-semibold uppercase tracking-[0.06em] ${latestAgent.lightText}`}>{latestAgent.name}</span>
+              {latest.important ? warningChip : null}
+              <span
+                className={`min-w-0 flex-1 truncate text-xs ${
+                  latest.important ? "text-red-800 underline decoration-red-400 underline-offset-2" : "text-slate-600"
+                }`}
+              >
+                {latest.text}
+              </span>
             </>
           ) : (
-            <span className="flex-1 text-xs text-slate-500">Waiting for the first notes from the swarm.</span>
+            <span className="flex-1 text-xs text-slate-500">{live ? "Waiting for the first notes from the swarm." : "No notes were recorded for this run."}</span>
           )}
-          <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-[11px] text-slate-500">Read notes <Icon name="expand_more" size={15} /></span>
+          <span className="ml-auto shrink-0 text-[11px] text-slate-500">Read notes</span>
         </button>
       )}
+
+      {error ? <p className="border-t border-slate-100 px-4 py-2 text-[11px] text-slate-500 sm:px-5">The live feed could not be refreshed. It tries again by itself.</p> : null}
     </section>
   );
 }

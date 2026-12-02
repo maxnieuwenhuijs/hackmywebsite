@@ -1,0 +1,80 @@
+# Tests
+
+Three layers, all against a local stack that never touches the dev database, the real Resend API or Stripe.
+
+| Layer | Runner | Where | Run |
+|---|---|---|---|
+| Unit | `node:test` | `tests/unit/**/*.test.mjs` | `npm run test:unit` |
+| API | `node:test` | `tests/api/**/*.test.mjs` | `npm run test:api` |
+| Browser | Playwright on installed Chrome | `tests/e2e/**/*.spec.mjs` | `npm run test:e2e` |
+
+`npm test` runs all three in that order.
+
+Test files are named after their area: `admin-`, `mail-`, `money-`, `runs-`, `sealed-` and `verify-`. Files without such a prefix are shared: `smoke`, `site-copy`, `abuse-contact`, `dev-flags`, `rate-limit` and the customer journey specs. The decisions the tests check (D1 to D27) are in `CONTRACT.md`.
+
+## The stack
+
+```bash
+cd apps/web
+npm run test:db      # once, and after every schema change: push schema to hmw_test and seed
+npm run test:stack   # app on http://localhost:3124 plus the fake servers below
+```
+
+`npm run test:db -- --reset` drops all data in `hmw_test` first.
+
+`tests/support/stack.mjs` starts everything in one process tree:
+
+| Part | Address | Stands in for |
+|---|---|---|
+| The app in dev mode (`next dev`) | http://localhost:3124 | |
+| Fake Resend (`fake-resend.mjs`) | http://127.0.0.1:3199 | the Resend API: every mail the app sends is captured here |
+| Fake Stripe (`fake-stripe.mjs`) | http://127.0.0.1:3198 | the Stripe API, the hosted checkout page and signed webhooks |
+| Fake DNS (`fake-dns.mjs`) | udp://127.0.0.1:18053, control on http://127.0.0.1:18054 | the DNS that ownership checks ask |
+| Fake HTTPS site (`fake-site.mjs`) | https on 127.0.0.1:18443, control on http://127.0.0.1:18444 | customer websites, with a throwaway certificate authority |
+
+`tests/support/env.mjs` defines the environment of the app under test. It is production-like on purpose:
+
+- Database `hmw_test` (same MariaDB container as dev, separate database).
+- Mail goes through the real Resend SDK to the fake server (`RESEND_BASE_URL`). `ALLOW_DEV_EMAIL=0`, so there are no dev codes on screen: tests read links and codes from the captured mail.
+- Payments go through Stripe Checkout against the fake Stripe server, which is the production path: a test key, a webhook secret and `STRIPE_API_BASE`. `ALLOW_DEV_PAYMENTS=1` is still set but changes nothing about payments, because the local payment provider is only used when Stripe is not configured. The app refuses to call the real Stripe from the test stack.
+- Ownership checks run for real against the fake DNS server and the fake HTTPS site (`VERIFY_DNS_SERVER`, `VERIFY_HTTPS_PORT`, `VERIFY_ALLOW_ADDRESSES`, `VERIFY_CA_FILE`). The app honours these only on a local deployment that runs with `HMW_TEST_STACK=1`, and only for loopback addresses.
+- `ALLOW_DEV_VERIFICATION=0`, `ALLOW_DEV_ADMIN=0`, `DEMO_MODE=0`. No mock worker: the test plays the worker through the real worker API.
+- `ALLOW_DEV_LOGIN=1` keeps the credentials provider for fast sign-ins in tests. The magic link has its own tests.
+- `ADMIN_EMAILS` holds the seeded `admin@hackmywebsite.test` and `second-admin@e2e.test`, an admin that does not exist until its first sign-in.
+- Background jobs are off (`SCHEDULER_DISABLED=1`), so tests stay deterministic. A test that needs a job runs it with `runJob(name)` from `tests/support/jobs.mjs`, which calls `POST /api/internal/jobs/<name>` the way a production cron would.
+- Rate limiting is on. Each `Client` sends its own `x-forwarded-for`, and each test uses its own customer. The app takes the client address from the right-hand end of that header (`TRUSTED_PROXY_HOPS`, default 1), so send one address, not a list.
+- Every Playwright run writes traces and screenshots to its own folder under `tests/.results/`, so runs for different areas can go at the same time. Folders older than a day are removed at the start of a run.
+- Sealed bundles are written to `data/test-reports`, uploaded signed authorizations to `data/test-authorizations`, and the certificate authority of the fake site to `data/test-verify/ca.pem`.
+- Two routes exist only in this stack and answer 404 everywhere else: `/api/internal/email/contract` (lets mail tests call `queueEmail()` and `notify()`) and `/api/domains/test-hooks` (tells the suite that the fake DNS and site are wired).
+
+The stack prints its log to the terminal. When it is started in the background with its output redirected, the log is `tests/.stack.log`.
+
+## Helpers (`tests/support`)
+
+| File | What it gives you |
+|---|---|
+| `env.mjs` | `TEST` (URLs, secrets read from `.env.local`), `APP_ENV`, the ports |
+| `stack.mjs`, `db-setup.mjs` | What `npm run test:stack` and `npm run test:db` run |
+| `http.mjs` | `Client`: cookie jar, `loginAs(email)`, `get`, `postJson`, `submitActionForm(page, pick, fields)` for server-action forms, `waitForApp()` |
+| `mail.mjs` | `waitForMail({ to, subject, since })`, `inbox`, `expectNoMail`, `linkFrom`, `matchFrom`, `flushOutbox()` |
+| `jobs.mjs` | `runJob(name)`: run one background job now (`email`, `runs`, `credits`, `verification`, `retention`) |
+| `fake-resend.mjs` | The fake Resend server. Recipients `fail-422@`, `fail-500@` and `flaky-N@` simulate provider errors |
+| `fake-stripe.mjs` | The fake Stripe server: Checkout Sessions, a checkout page with buttons to pay or cancel, refunds, signed webhooks, and failures on request |
+| `fake-dns.mjs`, `fake-site.mjs`, `verify-stack.mjs` | The fake DNS server and the fake HTTPS site, their ports, and `publishValueFor(domain)` |
+| `db.mjs` | `prisma` bound to `hmw_test`, `disconnect()` |
+| `factories.mjs` | `uniqueEmail`, `uniqueHost`, `createCustomer`, `addBalance`, `createVerifiedDomain`, `createUserKey`, `createSealedReport` |
+| `crypto.mjs` | The browser's crypto in Node: `createReportKey`, `sealForKey` (worker side), `openDelivery` (customer side), `recoveryKitFor` |
+| `worker.mjs` | `WorkerClient`: claim, heartbeat, events, control, progress, upload, complete |
+| `queue.mjs` | `drainQueue()`, `expireLease(runId)`, `waitForRunStatus(runId, statuses)` |
+| `browser.mjs` | Playwright helpers: `signIn(context, email)`, `trackPageErrors(page)` |
+| `admin.mjs`, `mail-area.mjs`, `money.mjs`, `runs.mjs`, `sealed.mjs`, `verify.mjs`, `journey.mjs` | Helpers of one area: fixtures, form helpers and drivers for the fake servers |
+
+## Rules that keep the suite reliable
+
+1. Every test creates its own customer (`uniqueEmail()`), its own hostnames (`uniqueHost()`) and never changes the seeded `admin@hackmywebsite.test` or `demo@hackmywebsite.test` rows.
+2. The run queue is global. A test that claims runs must first make sure nothing else is queued, and must finish every run it claims. API files run one at a time (`--test-concurrency=1`) and Playwright uses one worker for this reason.
+3. Arrange with factories, assert through HTTP or the UI. A test that only checks rows it inserted itself proves nothing.
+4. Call `disconnect()` in a top-level `after()` hook, or the process will not exit.
+5. Unit tests import TypeScript directly (`--experimental-strip-types`): the module under test must not use the `@/` alias, enums or parameter properties, and must import types with `import type`. The database-backed money tests are the exception: `loadApp()` in `tests/support/money.mjs` registers a resolve hook that handles the alias.
+6. Never run `next build` for tests. The stack runs `next dev`.
+7. A known gap in the app is written as a normal browser test that starts with `test.fixme(!RUN_FIXME, "reason")` (`tests/support/journey.mjs`), so it is skipped by default. Run such tests with `HMW_RUN_FIXME=1 npx playwright test tests/e2e/<file>`.

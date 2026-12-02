@@ -1,16 +1,15 @@
-import { authenticateWorker, workerError } from "@/lib/worker-auth";
+import { readWorkerJson, withWorker } from "@/lib/worker-auth";
 import { claimNextRun } from "@/lib/worker-service";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+// POST /api/worker/claim: the oldest run that may start, or { run: null }.
+// The body is optional: { "scannerUserAgent": "..." } is kept with the run that is handed out.
 export async function POST(request: Request) {
-  const worker = await authenticateWorker(request);
-  if (!worker) return workerError("Invalid worker token");
-  try {
-    const claim = await claimNextRun(worker);
-    return Response.json(claim || { run: null });
-  } catch (error) {
-    return workerError(error instanceof Error ? error.message : "Claim failed", 500);
-  }
+  return withWorker(request, async (worker) => {
+    const body = await readWorkerJson(request, 64 * 1024, { optional: true });
+    const scannerUserAgent = body && typeof body === "object" && !Array.isArray(body) ? (body as Record<string, unknown>).scannerUserAgent : undefined;
+    return claimNextRun(worker, { scannerUserAgent });
+  });
 }

@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaClient } from "@prisma/client";
 
@@ -28,11 +28,75 @@ const demo = await prisma.user.upsert({
   update: { role: "USER", emailVerified: new Date() },
   create: { email: demoEmail, name: "Demo owner", role: "USER", emailVerified: new Date() },
 });
-await prisma.wallet.upsert({
-  where: { userId: demo.id },
-  update: { balanceCents: 50_000 },
-  create: { userId: demo.id, balanceCents: 50_000 },
-});
+await prisma.wallet.upsert({ where: { userId: demo.id }, update: {}, create: { userId: demo.id } });
+const demoCredit = await seedDemoCredit(demo.id);
+
+// The demo customer has $500 to spend. The credit is written the way a real top-up
+// writes it (src/lib/wallet.ts): a paid Payment, a 42-day CreditLot tied to it, a
+// TOPUP ledger row and a wallet increment, so the wallet page, the ledger and the
+// books check agree. Running the seed again only fills the wallet back up to $500.
+async function seedDemoCredit(userId) {
+  const TARGET_CENTS = 50_000;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  return prisma.$transaction(async (tx) => {
+    const [row] = await tx.$queryRaw`SELECT id, balanceCents, heldCents FROM \`Wallet\` WHERE userId = ${userId} FOR UPDATE`;
+    const balance = Number(row.balanceCents);
+    const held = Number(row.heldCents);
+    const inLots = (await tx.creditLot.aggregate({ where: { userId }, _sum: { remainingCents: true } }))._sum.remainingCents ?? 0;
+    const ledgerRows = await tx.ledgerEntry.count({ where: { userId } });
+    const added = { topUpCents: 0, backfilledCents: 0 };
+
+    const credit = async (cents, { increment, ledger, availableBefore }) => {
+      const payment = await tx.payment.create({
+        data: {
+          userId,
+          provider: "seed",
+          providerId: `seed-${randomUUID()}`,
+          amountCents: cents,
+          status: "PAID",
+          raw: { mode: "seed" },
+        },
+      });
+      await tx.creditLot.create({
+        data: {
+          userId,
+          cents,
+          remainingCents: cents,
+          source: "seed",
+          paymentId: payment.id,
+          expiresAt: new Date(Date.now() + 42 * DAY_MS),
+        },
+      });
+      if (ledger) {
+        await tx.ledgerEntry.create({
+          data: {
+            userId,
+            kind: "TOPUP",
+            amountCents: cents,
+            balanceAfterCents: availableBefore + cents,
+            meta: { paymentId: payment.id, provider: "seed" },
+          },
+        });
+      }
+      if (increment) await tx.wallet.update({ where: { userId }, data: { balanceCents: { increment: cents } } });
+    };
+
+    // A balance that an older seed wrote straight onto the wallet gets its payment and lot,
+    // and its ledger row when the ledger is still empty. The balance itself does not change.
+    const untracked = balance - inLots;
+    if (untracked > 0) {
+      await credit(untracked, { increment: false, ledger: ledgerRows === 0, availableBefore: balance - held - untracked });
+      added.backfilledCents = untracked;
+    }
+
+    const shortfall = TARGET_CENTS - (balance - held);
+    if (shortfall > 0) {
+      await credit(shortfall, { increment: true, ledger: true, availableBefore: balance - held });
+      added.topUpCents = shortfall;
+    }
+    return added;
+  });
+}
 
 await prisma.domain.upsert({
   where: { userId_hostname: { userId: demo.id, hostname: "demo.hackmywebsite.test" } },
@@ -98,5 +162,5 @@ const worker = await prisma.worker.upsert({
   },
 });
 
-console.log(JSON.stringify({ admin: admin.email, demo: demo.email, domain: "demo.hackmywebsite.test", pool: pool.cidr, worker: worker.name }, null, 2));
+console.log(JSON.stringify({ admin: admin.email, demo: demo.email, demoCredit, domain: "demo.hackmywebsite.test", pool: pool.cidr, worker: worker.name }, null, 2));
 await prisma.$disconnect();

@@ -1,29 +1,15 @@
-import { authenticateWorker, workerError } from "@/lib/worker-auth";
+import { readWorkerJson, withWorker } from "@/lib/worker-auth";
 import { uploadReportBundle } from "@/lib/worker-service";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+// POST /api/worker/runs/:id/upload: the sealed report, ciphertext only.
+// 25 MB of ciphertext is about 34 MB of base64, plus the envelope.
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const worker = await authenticateWorker(request);
-  if (!worker) return workerError("Invalid worker token");
-  let body: {
-    keyId?: unknown;
-    envelope?: unknown;
-    ciphertext?: unknown;
-    sha256?: unknown;
-  };
-  try {
-    body = await request.json();
-  } catch {
-    return workerError("Invalid upload body", 400);
-  }
-  const { id } = await params;
-  try {
-    const result = await uploadReportBundle(worker.id, id, body);
-    if (!result) return workerError("Run not found for this worker", 404);
-    return Response.json(result);
-  } catch (error) {
-    return workerError(error instanceof Error ? error.message : "Upload failed", 400);
-  }
+  return withWorker(request, async (worker) => {
+    const body = await readWorkerJson(request, 36 * 1024 * 1024);
+    const { id } = await params;
+    return uploadReportBundle(worker, id, body);
+  });
 }

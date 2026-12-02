@@ -1,273 +1,775 @@
-import { createHash, randomUUID } from "node:crypto";
-import { promises as fs } from "node:fs";
-import path from "node:path";
+import { randomUUID } from "node:crypto";
+import type { Prisma, Run, RunAuthorization, RunStatus, Worker } from "@prisma/client";
 import { prisma } from "@/lib/db";
+import { isPublishableRange } from "@/lib/abuse-contact";
+import { audit } from "@/lib/audit";
 import { notify } from "@/lib/notifications";
+import { createDeliveryForBundle, removeBundleFile, validateBundleUpload, writeBundleFile } from "@/lib/report-bundle";
 import {
-  assertStoragePath,
-  reportStorageRoot,
-} from "@/lib/report-delivery";
-import { createDeliveryForBundle } from "@/lib/report-bundle";
+  cleanFindings,
+  dueBriefings,
+  parseStopReason,
+  planThresholds,
+  spendCents,
+  spendPct,
+  type FindingSummary,
+} from "@/lib/assessments";
+import { QUEUE_ORDER, egressTables, egressVerdict, holdFor, holdIndex, type EgressVerdict } from "@/lib/queue";
+import {
+  LEASE_MS,
+  LOOKUP_PATIENCE_MS,
+  STOP_GRACE_MS,
+  appendSystemEvent,
+  checkOwnershipAtStart,
+  cleanScannerUserAgent,
+  enforceStopDeadlines,
+  finalizeStop,
+  finishRun,
+  parkForVerification,
+  recoverExpiredLeases,
+  reportKeyFor,
+  requeueRun,
+  type OwnershipCheck,
+} from "@/lib/run-lifecycle";
+import { WorkerApiError, workerActor } from "@/lib/worker-auth";
 
-const LEASE_MS = 10 * 60 * 1000;
+// What a worker can do to a run, behind /api/worker/**. See docs/WORKER-API.md.
+// Every write is guarded by "this worker still holds this run and the run is still
+// being worked on", so a worker that lost its run cannot touch the next attempt.
 
-function nowIso() {
-  return new Date().toISOString();
+const WORKING: RunStatus[] = ["RUNNING", "REPORTING"];
+const MAX_EVENTS_PER_BATCH = 200;
+const MAX_EVENT_PAYLOAD_CHARS = 12_000;
+const MAX_EVENTS_PER_RUN = 20_000;
+const MAX_INT = 2_147_483_647;
+
+type Json = Record<string, unknown>;
+
+function isPlainObject(value: unknown): value is Json {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
-export async function claimNextRun(worker: { id: string }) {
-  const now = new Date();
-  await prisma.run.updateMany({
-    where: { status: "RUNNING", leaseExpiresAt: { lt: now } },
-    data: { status: "QUEUED", workerId: null, leaseExpiresAt: null },
-  });
+function shortText(value: unknown, max: number): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const text = value.replace(/\s+/g, " ").trim().slice(0, max);
+  return text || undefined;
+}
 
-  const candidate = await prisma.run.findFirst({
-    where: { status: "QUEUED" },
-    orderBy: { queuedAt: "asc" },
-  });
-  if (!candidate) {
-    await prisma.worker.update({ where: { id: worker.id }, data: { status: "ONLINE", lastSeenAt: now } });
-    return null;
+/** An object the worker sent, if it is an object of a sensible size. */
+function smallObject(value: unknown, maxChars: number): Prisma.InputJsonObject | undefined {
+  if (!isPlainObject(value)) return undefined;
+  try {
+    if (JSON.stringify(value).length > maxChars) return undefined;
+  } catch {
+    return undefined;
   }
+  return value as Prisma.InputJsonObject;
+}
 
-  const claimed = await prisma.run.updateMany({
-    where: { id: candidate.id, status: "QUEUED" },
-    data: {
-      status: "RUNNING",
-      workerId: worker.id,
-      startedAt: candidate.startedAt || now,
-      heartbeatAt: now,
-      leaseExpiresAt: new Date(now.getTime() + LEASE_MS),
-    },
-  });
-  if (claimed.count === 0) return null;
+function wholeCents(value: unknown, field: string): number | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0 || value > MAX_INT) {
+    throw new WorkerApiError(400, "invalid_number", `${field} must be a whole number of cents, zero or more.`);
+  }
+  return value;
+}
 
-  const run = await prisma.run.findUnique({
-    where: { id: candidate.id },
-    include: { domain: true },
-  });
-  if (!run) return null;
-  const key = await prisma.userKey.findFirst({
-    where: { userId: run.userId, revokedAt: null },
-    orderBy: { createdAt: "desc" },
-  });
-  await notify({
-    userId: run.userId,
-    kind: "started",
-    title: "Your assessment started",
-    body: `The swarm is now working on ${run.host}. You will get live briefings at the budget thresholds.`,
-    href: `/assessments/${run.id}`,
-  });
+async function tell(input: { userId: string; kind: string; title: string; body?: string; href?: string; email?: boolean }) {
+  try {
+    await notify(input);
+  } catch (error) {
+    console.error(`[worker-api] notification ${input.kind} failed`, error instanceof Error ? error.message : error);
+  }
+}
 
+async function quietly(label: string, work: () => Promise<unknown>) {
+  try {
+    await work();
+  } catch (error) {
+    console.error(`[worker-api] ${label} failed`, error instanceof Error ? error.message : error);
+  }
+}
+
+async function ownedRun(worker: Worker, runId: string): Promise<Run> {
+  const run = await prisma.run.findFirst({ where: { id: runId, workerId: worker.id } });
+  if (!run) throw new WorkerApiError(404, "run_not_found", "Run not found for this worker");
+  return run;
+}
+
+function assertWorking(run: Run) {
+  if (!WORKING.includes(run.status)) {
+    throw new WorkerApiError(409, "run_not_active", "Run is not active", { status: run.status, cancelRequested: true });
+  }
+}
+
+/** The stop order as the worker sees it (contract D18). */
+function stopOrder(run: Run): { kind: string; requestedAt: string; deadlineAt: string } | null {
+  if (!run.stopRequestedAt) return null;
   return {
-    run: {
-      id: run.id,
-      url: run.url,
-      host: run.host,
-      tier: run.tier,
-      mode: run.mode,
-      engine: run.engine,
-      language: run.language,
-      status: run.status,
-      customerBudgetCents: run.customerBudgetCents,
-      internalCapCents: run.internalCapCents,
-      briefingPlan: run.briefingPlan,
-      queuedAt: run.queuedAt.toISOString(),
-      startedAt: run.startedAt?.toISOString() || null,
-    },
-    domain: {
-      hostname: run.domain.hostname,
-      verifiedAt: run.domain.verifiedAt?.toISOString() || null,
-      expiresAt: run.domain.expiresAt?.toISOString() || null,
-    },
-    reportKey: key ? { keyId: key.keyId, publicKeySpki: key.publicKeySpki } : null,
-    leaseExpiresAt: new Date(now.getTime() + LEASE_MS).toISOString(),
+    kind: parseStopReason(run.stopReason).kind,
+    requestedAt: run.stopRequestedAt.toISOString(),
+    deadlineAt: new Date(run.stopRequestedAt.getTime() + STOP_GRACE_MS).toISOString(),
   };
 }
 
-async function ownedRun(workerId: string, runId: string) {
-  return prisma.run.findFirst({ where: { id: runId, workerId } });
+function workerView(run: Run) {
+  const stop = stopOrder(run);
+  return {
+    status: run.status,
+    leaseExpiresAt: run.leaseExpiresAt ? run.leaseExpiresAt.toISOString() : null,
+    cancelRequested: Boolean(stop) || run.cancelRequested,
+    ...(stop ? { stop } : {}),
+    budgetExhausted: spendCents(run.internalCostCents, run.customerBudgetCents) >= run.customerBudgetCents,
+  };
 }
 
-export async function heartbeatRun(workerId: string, runId: string, body: { version?: string; egressIp?: string; egressRange?: string }) {
-  const run = await ownedRun(workerId, runId);
-  if (!run) return null;
+/** Keep the run with this worker a little longer. Never extends a run that has a stop order. */
+async function extendLease(run: Run, worker: Worker, now: Date, extra: Prisma.RunUpdateManyMutationInput = {}): Promise<boolean> {
+  const moved = await prisma.run.updateMany({
+    where: { id: run.id, workerId: worker.id, status: { in: WORKING }, stopRequestedAt: null },
+    data: { heartbeatAt: now, leaseExpiresAt: new Date(now.getTime() + LEASE_MS), ...extra },
+  });
+  return moved.count === 1;
+}
+
+// ------------------------------------------------------------------- claim
+
+/**
+ * The address this worker's scan traffic leaves from. A worker without one gets no
+ * run, and neither does a worker on a quarantined address: the rule itself lives in
+ * queue.ts (egressVerdict), shared with the fleet page and the customer's queue text.
+ */
+async function egressFor(worker: Worker): Promise<EgressVerdict> {
+  return egressVerdict(worker, await egressTables());
+}
+
+function concurrencyLimit(worker: Worker): number {
+  const raw = isPlainObject(worker.capabilities) ? worker.capabilities.maxConcurrentRuns : null;
+  return typeof raw === "number" && Number.isInteger(raw) && raw >= 1 && raw <= 8 ? raw : 1;
+}
+
+/** Write a "this run cannot start because ..." row once per run. True the first time. */
+async function blockOnce(run: Run, action: string): Promise<boolean> {
+  const target = `run:${run.id}`;
+  const seen = await prisma.auditLog.findFirst({ where: { action, target }, select: { id: true } });
+  if (seen) return false;
+  await audit({ actor: "system", action, target, userId: run.userId, ip: null, userAgent: null });
+  return true;
+}
+
+type Gate =
+  | { ok: true; authorization: RunAuthorization; key: { keyId: string; publicKeySpki: string }; ownership: Extract<OwnershipCheck, { ok: true }> }
+  | { ok: false };
+
+/**
+ * Contract D8: a run is handed to a worker only with an authorization record, an
+ * active report key and a valid ownership proof. Holds are checked by the caller.
+ */
+async function startGate(run: Run, now: Date): Promise<Gate> {
+  const authorization = await prisma.runAuthorization.findUnique({ where: { runId: run.id } });
+  if (!authorization) {
+    // The record is written a moment after the run itself. Only a run that stays without one is put on record.
+    if (now.getTime() - run.createdAt.getTime() > 30_000) await blockOnce(run, "run.blocked.no_authorization");
+    return { ok: false };
+  }
+
+  const key = await reportKeyFor(run.userId);
+  if (!key) {
+    if (await blockOnce(run, "run.blocked.report_key")) {
+      await tell({
+        userId: run.userId,
+        kind: "report_key_missing",
+        title: `Set a report passphrase to start your assessment of ${run.host}`,
+        body: "Your run is next in line but cannot start: the report has to be sealed to your report key and there is none. Set a passphrase and the run starts by itself. Without one it is cancelled after 7 days, at no charge.",
+        href: "/report-key",
+        email: true,
+      });
+    }
+    return { ok: false };
+  }
+
+  // A look-up that failed a moment ago is not repeated on every poll of every worker.
+  const last = isPlainObject(authorization.recheck) ? authorization.recheck : null;
+  const failing = last?.transient === true;
+  if (failing && authorization.recheckedAt && now.getTime() - authorization.recheckedAt.getTime() < 60_000) {
+    return { ok: false };
+  }
+
+  const ownership = await checkOwnershipAtStart(run.domainId);
+  if (ownership.ok) {
+    // The look works again: the retry clock stops.
+    if (run.ownershipRetrySince) await prisma.run.updateMany({ where: { id: run.id }, data: { ownershipRetrySince: null } });
+    return { ok: true, authorization, key, ownership };
+  }
+  if (!ownership.transient) {
+    // The proof is gone: the run leaves the line and the customer is told (contract D4).
+    await parkForVerification(run.id, ownership);
+    return { ok: false };
+  }
+
+  // We could not look, which says nothing about the proof. The run keeps its place and
+  // is skipped for this claim, so the worker is given the next customer's run. Only when
+  // looking has failed for half an hour (Run.ownershipRetrySince) is the run parked and
+  // the customer told.
+  const since = run.ownershipRetrySince ?? now;
+  if (now.getTime() - since.getTime() >= LOOKUP_PATIENCE_MS) {
+    await parkForVerification(run.id, { reason: "lookup-failed", detail: ownership.detail });
+    return { ok: false };
+  }
+  if (!run.ownershipRetrySince) {
+    await prisma.run.updateMany({ where: { id: run.id, status: "QUEUED", ownershipRetrySince: null }, data: { ownershipRetrySince: now } });
+  }
+  await prisma.runAuthorization.updateMany({
+    where: { runId: run.id },
+    data: {
+      recheckedAt: now,
+      recheck: { ok: false, transient: true, reason: ownership.reason, detail: ownership.detail.slice(0, 500), checkedAt: now.toISOString(), since: since.toISOString() },
+    },
+  });
+  return { ok: false };
+}
+
+function thresholdWords(thresholds: number[]): string {
+  const parts = thresholds.map((value) => `${value}%`);
+  if (parts.length <= 1) return parts.join("");
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+}
+
+/**
+ * Hand the oldest run that may start to this worker. Answers { run: null } when
+ * there is nothing to do, with a reason when the worker itself is the cause.
+ * `demo` is for the in-process demo worker, which sends no traffic and needs no egress.
+ */
+export async function claimNextRun(worker: Worker, options: { demo?: boolean; scannerUserAgent?: unknown } = {}) {
   const now = new Date();
-  const [updated] = await prisma.$transaction([
-    prisma.run.update({
-      where: { id: runId },
-      data: {
-        heartbeatAt: now,
-        leaseExpiresAt: new Date(now.getTime() + LEASE_MS),
-        ...(body.egressIp ? { egressIp: body.egressIp } : {}),
-        ...(body.egressRange ? { egressRange: body.egressRange } : {}),
+  // The User-Agent this worker's scanner sends. Kept with the run for abuse replies.
+  const scannerUserAgent = cleanScannerUserAgent(options.scannerUserAgent);
+  await enforceStopDeadlines(now);
+  await recoverExpiredLeases(now);
+
+  // One active run per worker, unless the worker is registered for more.
+  const busy = await prisma.run.findMany({
+    where: { workerId: worker.id, status: { in: WORKING } },
+    select: { id: true },
+    orderBy: { startedAt: "asc" },
+  });
+  if (busy.length >= concurrencyLimit(worker)) {
+    return { run: null, reason: "worker_busy", activeRunIds: busy.map((run) => run.id) };
+  }
+
+  const egress = options.demo ? null : await egressFor(worker);
+  if (egress && !egress.ok) return { run: null, reason: egress.reason };
+
+  const holds = await holdIndex();
+  let after: { queuedAt: Date; id: string } | null = null;
+  for (;;) {
+    const candidates: Run[] = await prisma.run.findMany({
+      where: {
+        status: "QUEUED",
+        stopRequestedAt: null,
+        ...(after ? { OR: [{ queuedAt: { gt: after.queuedAt } }, { queuedAt: after.queuedAt, id: { gt: after.id } }] } : {}),
       },
-    }),
-    prisma.worker.update({
-      where: { id: workerId },
-      data: { lastSeenAt: now, status: "ONLINE", ...(body.version ? { version: body.version } : {}) },
-    }),
-  ]);
-  return { status: updated.status, leaseExpiresAt: nowIso(), heartbeatAt: updated.heartbeatAt?.toISOString() || nowIso() };
+      orderBy: QUEUE_ORDER,
+      take: 25,
+    });
+    if (candidates.length === 0) return { run: null };
+
+    for (const candidate of candidates) {
+      after = { queuedAt: candidate.queuedAt, id: candidate.id };
+      if (holdFor(candidate, holds)) continue;
+      const gate = await startGate(candidate, now);
+      if (!gate.ok) continue;
+
+      const claimed = await prisma.run.updateMany({
+        where: { id: candidate.id, status: "QUEUED", stopRequestedAt: null },
+        data: {
+          status: "RUNNING",
+          workerId: worker.id,
+          startedAt: candidate.startedAt ?? now,
+          heartbeatAt: now,
+          leaseExpiresAt: new Date(now.getTime() + LEASE_MS),
+          attempts: { increment: 1 },
+          cancelRequested: false,
+          internalCostCents: 0,
+          chargedCents: 0,
+          egressIp: egress ? egress.ip : null,
+          egressRange: egress ? egress.range : null,
+          egressAssignedAt: now,
+          ownershipRetrySince: null,
+          // The newest user agent a worker reported for this run. A claim without one keeps what is known.
+          ...(scannerUserAgent ? { scannerUserAgent } : {}),
+        },
+      });
+      // Another worker was faster: take the next one instead of going home empty-handed.
+      if (claimed.count === 0) continue;
+
+      // A hold that was placed while we were looking pauses the run again at once.
+      if (holdFor(candidate, await holdIndex())) {
+        await requeueRun(candidate.id, { kind: "hold", reason: "a hold was placed while the run was claimed", actor: "system", expectWorkerId: worker.id });
+        continue;
+      }
+
+      const run = await prisma.run.findUniqueOrThrow({ where: { id: candidate.id }, include: { domain: true } });
+      const thresholds = planThresholds(run.briefingPlan, run.customerBudgetCents);
+      if (egress) {
+        await quietly("egress assignment", async () => {
+          await prisma.egressAssignment.create({
+            data: { poolId: egress.poolId, workerId: worker.id, runId: run.id, ip: egress.ip, status: "ACTIVE", assignedAt: now },
+          });
+          await prisma.egressPool.updateMany({ where: { id: egress.poolId }, data: { lastAssignedAt: now } });
+        });
+      }
+      // The start record of this attempt: the result of the ownership check, and which attempt it was.
+      await quietly("start record", () =>
+        prisma.runAuthorization.updateMany({
+          where: { runId: run.id },
+          data: { recheckedAt: now, recheck: { ...gate.ownership, attempt: run.attempts } },
+        }),
+      );
+      await appendSystemEvent(run.id, "claimed", { attempt: run.attempts, worker: worker.name, egressIp: egress ? egress.ip : null, scannerUserAgent });
+      await quietly("audit", () =>
+        audit({
+          actor: workerActor(worker),
+          action: "run.claim",
+          target: `run:${run.id}`,
+          userId: run.userId,
+          meta: { attempt: run.attempts, egressIp: egress ? egress.ip : null, egressRange: egress ? egress.range : null, demo: Boolean(options.demo) },
+        }),
+      );
+      if (run.attempts <= 1) {
+        const allowlist =
+          egress && isPublishableRange(egress.range)
+            ? ` Our scans for this run originate from ${egress.range}. Allowlist this range at your firewall or WAF.`
+            : "";
+        await tell({
+          userId: run.userId,
+          kind: "started",
+          title: "Your assessment started",
+          body: `The swarm is now working on ${run.host}. You get a live briefing at ${thresholdWords(thresholds)} of the budget.${allowlist}`,
+          href: `/assessments/${run.id}`,
+          email: true,
+        });
+      }
+
+      const lastEvent = await prisma.runEvent.aggregate({ where: { runId: run.id, seq: { gt: 0 } }, _max: { seq: true } });
+      return {
+        run: {
+          id: run.id,
+          url: run.url,
+          host: run.host,
+          tier: run.tier,
+          mode: run.mode,
+          engine: run.engine,
+          language: run.language,
+          status: run.status,
+          aggressive: gate.authorization.aggressive,
+          attempt: run.attempts,
+          customerBudgetCents: run.customerBudgetCents,
+          internalCapCents: run.internalCapCents,
+          briefingPlan: run.briefingPlan,
+          queuedAt: run.queuedAt.toISOString(),
+          startedAt: run.startedAt ? run.startedAt.toISOString() : null,
+        },
+        domain: {
+          hostname: run.domain.hostname,
+          verifiedAt: run.domain.verifiedAt ? run.domain.verifiedAt.toISOString() : null,
+          expiresAt: run.domain.expiresAt ? run.domain.expiresAt.toISOString() : null,
+        },
+        authorization: {
+          version: gate.authorization.statementVersion,
+          acceptedAt: gate.authorization.acceptedAt.toISOString(),
+          aggressive: gate.authorization.aggressive,
+        },
+        reportKey: gate.key,
+        egress: egress ? { ip: egress.ip, range: egress.range, region: egress.region } : null,
+        // Events are numbered per run. After a restart the worker continues from here.
+        nextEventSeq: (lastEvent._max.seq ?? 0) + 1,
+        leaseExpiresAt: run.leaseExpiresAt ? run.leaseExpiresAt.toISOString() : null,
+      };
+    }
+  }
 }
 
-export async function appendRunEvents(workerId: string, runId: string, body: { events?: unknown }) {
-  const run = await ownedRun(workerId, runId);
-  if (!run) return null;
-  if (!Array.isArray(body.events) || body.events.length > 200) {
-    throw new Error("Invalid event batch");
+// --------------------------------------------------------------- heartbeat
+
+export async function heartbeatRun(worker: Worker, runId: string, body: unknown) {
+  const input = isPlainObject(body) ? body : {};
+  const version = shortText(input.version, 100);
+  const observedIp = shortText(input.egressIp, 64);
+  const run = await ownedRun(worker, runId);
+  assertWorking(run);
+  const now = new Date();
+
+  // The traffic must leave from the address this run was given. Anything else stops the run.
+  if (observedIp && run.egressIp && observedIp !== run.egressIp) {
+    await quietly("audit", () =>
+      audit({
+        actor: workerActor(worker),
+        action: "run.egress_mismatch",
+        target: `run:${run.id}`,
+        userId: run.userId,
+        meta: { assigned: run.egressIp, observed: observedIp },
+      }),
+    );
+    await finishRun({
+      runId: run.id,
+      status: "FAILED",
+      source: "system",
+      actor: "system",
+      error: `Egress mismatch: assigned ${run.egressIp}, observed ${observedIp}.`,
+      customerNote: "A safety check on our side stopped it.",
+      expectWorkerId: worker.id,
+    });
+    throw new WorkerApiError(409, "egress_mismatch", "The observed source address is not the assigned one. Stop all traffic for this run.", {
+      status: "FAILED",
+      cancelRequested: true,
+    });
   }
-  const valid = [];
-  for (const raw of body.events) {
-    if (!raw || typeof raw !== "object") throw new Error("Invalid event");
-    const event = raw as { seq?: unknown; type?: unknown; payload?: unknown };
-    const seq = Number(event.seq);
-    const type = String(event.type || "");
-    if (!Number.isInteger(seq) || seq < 1 || !type || type.length > 50) throw new Error("Invalid event shape");
-    if (!event.payload || typeof event.payload !== "object") throw new Error("Invalid event payload");
-    if (JSON.stringify(event.payload).length > 12_000) throw new Error("Event payload too large");
-    valid.push({ runId, seq, type, payload: event.payload as object });
+
+  if (run.stopRequestedAt) {
+    await prisma.run.updateMany({ where: { id: run.id, workerId: worker.id, status: { in: WORKING } }, data: { heartbeatAt: now } });
+  } else {
+    await extendLease(run, worker, now);
   }
-  if (!valid.length) return { accepted: 0 };
-  await prisma.runEvent.createMany({ data: valid, skipDuplicates: true });
-  await prisma.run.update({ where: { id: runId }, data: { heartbeatAt: new Date(), leaseExpiresAt: new Date(Date.now() + LEASE_MS) } });
-  return { accepted: valid.length };
+  await prisma.worker.updateMany({
+    where: { id: worker.id, status: { not: "DISABLED" } },
+    data: { lastSeenAt: now, status: "ONLINE", ...(version ? { version } : {}), ...(observedIp ? { egressLastSeenAt: now } : {}) },
+  });
+
+  const fresh = (await prisma.run.findUnique({ where: { id: run.id } })) ?? run;
+  return { ...workerView(fresh), heartbeatAt: (fresh.heartbeatAt ?? now).toISOString() };
 }
 
-export async function getRunControl(workerId: string, runId: string) {
-  const run = await ownedRun(workerId, runId);
-  if (!run) return null;
-  return { cancelRequested: run.cancelRequested };
+// ----------------------------------------------------------------- control
+
+export async function getRunControl(worker: Worker, runId: string) {
+  const run = await ownedRun(worker, runId);
+  if (!WORKING.includes(run.status)) return { cancelRequested: true, ended: true, status: run.status };
+  const stop = stopOrder(run);
+  return { cancelRequested: Boolean(stop) || run.cancelRequested, ...(stop ? { stop } : {}) };
 }
 
-export async function uploadReportBundle(workerId: string, runId: string, body: {
-  keyId?: unknown;
-  envelope?: unknown;
-  ciphertext?: unknown;
-  sha256?: unknown;
-}) {
-  const run = await prisma.run.findFirst({ where: { id: runId, workerId } });
-  if (!run) return null;
-  if (await prisma.reportBundle.findUnique({ where: { runId } })) {
-    throw new Error("Bundle already uploaded");
-  }
-  if (!["RUNNING", "REPORTING"].includes(run.status)) throw new Error("Run is not accepting a bundle");
+// ------------------------------------------------------------------ events
 
-  const keyId = String(body.keyId || "");
-  const key = await prisma.userKey.findFirst({ where: { keyId, userId: run.userId, revokedAt: null } });
-  if (!key) throw new Error("Report key not found for this run");
-
-  const envelope = body.envelope as Record<string, unknown> | undefined;
-  const required = ["wrappedKey", "iv", "tag", "filename", "contentType", "plaintextSha256"];
-  if (!envelope || typeof envelope !== "object" || required.some((field) => typeof envelope[field] !== "string")) {
-    throw new Error("Invalid envelope");
+export async function appendRunEvents(worker: Worker, runId: string, body: unknown) {
+  const run = await ownedRun(worker, runId);
+  assertWorking(run);
+  const events = isPlainObject(body) ? body.events : null;
+  if (!Array.isArray(events) || events.length > MAX_EVENTS_PER_BATCH) {
+    throw new WorkerApiError(400, "invalid_batch", `Send an "events" array of at most ${MAX_EVENTS_PER_BATCH} events.`);
   }
-  const ciphertextBase64 = String(body.ciphertext || "");
-  if (!/^[A-Za-z0-9+/=]+$/.test(ciphertextBase64)) throw new Error("Invalid ciphertext");
-  const ciphertext = Buffer.from(ciphertextBase64, "base64");
-  if (ciphertext.length < 32 || ciphertext.length > 25 * 1024 * 1024) throw new Error("Bundle size is out of range");
-  const sha256 = createHash("sha256").update(ciphertext).digest("hex");
-  if (String(body.sha256 || "") !== sha256) throw new Error("Ciphertext hash mismatch");
+  const rows: Array<{ runId: string; seq: number; type: string; payload: Prisma.InputJsonObject }> = [];
+  for (const raw of events) {
+    if (!isPlainObject(raw)) throw new WorkerApiError(400, "invalid_event", "Every event is an object with seq, type and payload.");
+    const { seq, type, payload } = raw;
+    if (typeof seq !== "number" || !Number.isInteger(seq) || seq < 1 || seq > MAX_INT) {
+      throw new WorkerApiError(400, "invalid_event", "seq must be a whole number, 1 or higher.");
+    }
+    if (typeof type !== "string" || !/^[a-z][a-z0-9_.-]{0,49}$/i.test(type) || type.toLowerCase().startsWith("system.")) {
+      throw new WorkerApiError(400, "invalid_event", "type must be a short word. The prefix system. is reserved.");
+    }
+    if (!isPlainObject(payload)) throw new WorkerApiError(400, "invalid_event", "payload must be an object.");
+    if (JSON.stringify(payload).length > MAX_EVENT_PAYLOAD_CHARS) {
+      throw new WorkerApiError(400, "event_too_large", `An event payload may be at most ${MAX_EVENT_PAYLOAD_CHARS} characters of JSON.`);
+    }
+    rows.push({ runId, seq, type, payload: payload as Prisma.InputJsonObject });
+  }
+  if (rows.length === 0) return { accepted: 0 };
+
+  const stored = await prisma.runEvent.count({ where: { runId, seq: { gt: 0 } } });
+  if (stored + rows.length > MAX_EVENTS_PER_RUN) {
+    throw new WorkerApiError(409, "event_limit", `A run keeps at most ${MAX_EVENTS_PER_RUN} events.`);
+  }
+  // Events are idempotent by (run, seq): a batch that is sent twice is stored once.
+  const inserted = await prisma.runEvent.createMany({ data: rows, skipDuplicates: true });
+  await extendLease(run, worker, new Date());
+  const duplicates = rows.length - inserted.count;
+  return duplicates > 0 ? { accepted: inserted.count, duplicates } : { accepted: inserted.count };
+}
+
+// ---------------------------------------------------------------- progress
+
+const SEVERITY_ORDER = ["critical", "high", "medium", "low", "info"];
+
+function briefingFindings(findings: FindingSummary[]): Array<{ title: string; severity: string }> {
+  return [...findings]
+    .sort((left, right) => SEVERITY_ORDER.indexOf(left.severity) - SEVERITY_ORDER.indexOf(right.severity))
+    .slice(0, 6)
+    .map((finding) => ({ title: finding.title, severity: finding.severity }));
+}
+
+/**
+ * Contract D15: the worker says where the run stands (internal cost, a snapshot of
+ * the findings, coverage, phase). The portal turns that into the customer's view:
+ * spend against the cap, the live findings list and a briefing each time a budget
+ * threshold is passed. Safe to send twice: a briefing is created once per threshold.
+ */
+export async function reportProgress(worker: Worker, runId: string, body: unknown) {
+  if (!isPlainObject(body)) throw new WorkerApiError(400, "invalid_body", "Send an object with internalCostCents.");
+  const reported = wholeCents(body.internalCostCents, "internalCostCents");
+  if (reported === undefined) throw new WorkerApiError(400, "invalid_number", "internalCostCents is required.");
+  const phase = body.phase === undefined || body.phase === null ? null : String(body.phase).toLowerCase();
+  if (phase !== null && phase !== "scanning" && phase !== "reporting") {
+    throw new WorkerApiError(400, "invalid_phase", 'phase is "scanning" or "reporting".');
+  }
+  const findings = Array.isArray(body.findings) ? cleanFindings(body.findings) : undefined;
+  const coverage = smallObject(body.coverage, 12_000);
+  const agentStats = smallObject(body.agentStats, 4_000);
+  const summary = shortText(body.summary, 2_000);
+  const scannerUserAgent = cleanScannerUserAgent(body.scannerUserAgent);
+
+  const run = await ownedRun(worker, runId);
+  assertWorking(run);
+  const now = new Date();
+  if (scannerUserAgent && scannerUserAgent !== run.scannerUserAgent) {
+    await quietly("scanner user agent", () =>
+      prisma.run.updateMany({ where: { id: run.id, workerId: worker.id, status: { in: WORKING } }, data: { scannerUserAgent } }),
+    );
+  }
+
+  // Cost only goes up: an older report that arrives late cannot lower the meter.
+  const internalCostCents = Math.max(run.internalCostCents, reported);
+  const spentCents = spendCents(internalCostCents, run.customerBudgetCents);
+  const data: Prisma.RunUpdateManyMutationInput = { internalCostCents, chargedCents: spentCents };
+  if (findings) data.findings = findings as unknown as Prisma.InputJsonArray;
+  if (coverage) data.coverage = coverage;
+  const saved = await prisma.run.updateMany({ where: { id: run.id, workerId: worker.id, status: { in: WORKING } }, data });
+  if (saved.count === 0) throw new WorkerApiError(409, "run_not_active", "Run is not active", { cancelRequested: true });
+  await extendLease(run, worker, now);
+
+  let phaseChanged = false;
+  if (phase === "reporting" && run.status === "RUNNING" && !run.stopRequestedAt) {
+    const moved = await prisma.run.updateMany({ where: { id: run.id, workerId: worker.id, status: "RUNNING" }, data: { status: "REPORTING" } });
+    phaseChanged = moved.count === 1;
+  }
+
+  // Briefings. Nothing new is published for a run that is being stopped.
+  const thresholds = planThresholds(run.briefingPlan, run.customerBudgetCents);
+  const created: Array<{ seq: number; thresholdPct: number }> = [];
+  if (!run.stopRequestedAt) {
+    const published = await prisma.runBriefing.findMany({ where: { runId: run.id }, select: { seq: true } });
+    const due = dueBriefings({
+      thresholds,
+      spentCents,
+      capCents: run.customerBudgetCents,
+      publishedSeqs: published.map((briefing) => briefing.seq),
+    });
+    const current = findings ?? cleanFindings(run.findings);
+    for (const item of due) {
+      const inserted = await prisma.runBriefing.createMany({
+        data: [
+          {
+            runId: run.id,
+            seq: item.seq,
+            thresholdPct: item.thresholdPct,
+            status: "SENT",
+            title: `Live briefing ${item.seq} of ${thresholds.length}`,
+            summary:
+              summary ??
+              `${current.length} finding${current.length === 1 ? "" : "s"} so far at ${item.thresholdPct}% of the budget. The swarm is still working, so this snapshot is preliminary.`,
+            findings: briefingFindings(current) as unknown as Prisma.InputJsonArray,
+            coverage: coverage ?? undefined,
+            agentStats: agentStats ?? undefined,
+            deliveredAt: now,
+          },
+        ],
+        skipDuplicates: true,
+      });
+      // Only the request that really created the row announces it.
+      if (inserted.count === 1) created.push(item);
+    }
+    if (created.length > 0) {
+      const total = await prisma.runBriefing.count({ where: { runId: run.id } });
+      await prisma.run.updateMany({ where: { id: run.id }, data: { briefingsSent: total } });
+      for (const item of created) {
+        await tell({
+          userId: run.userId,
+          kind: "briefing",
+          title: `Briefing ${item.seq} ready for ${run.host}`,
+          body: `${current.length} finding${current.length === 1 ? "" : "s"} so far at ${item.thresholdPct}% of the budget. Open the assessment for the current snapshot. Briefings are preliminary.`,
+          href: `/assessments/${run.id}`,
+          email: true,
+        });
+      }
+    }
+  }
+
+  // One line in the run's timeline, at most once a minute unless something happened.
+  const lastNote = await prisma.runEvent.findFirst({
+    where: { runId: run.id, type: "system.progress" },
+    orderBy: { createdAt: "desc" },
+    select: { createdAt: true },
+  });
+  if (created.length > 0 || phaseChanged || !lastNote || now.getTime() - lastNote.createdAt.getTime() >= 60_000) {
+    await appendSystemEvent(run.id, "progress", {
+      internalCostCents,
+      spentPct: spendPct(spentCents, run.customerBudgetCents),
+      phase: phase ?? (run.status === "REPORTING" ? "reporting" : "scanning"),
+      findings: (findings ?? cleanFindings(run.findings)).length,
+      briefings: created.map((item) => item.seq),
+    });
+  }
+
+  const fresh = (await prisma.run.findUnique({ where: { id: run.id } })) ?? run;
+  return {
+    ...workerView(fresh),
+    spentCents,
+    spentPct: spendPct(spentCents, run.customerBudgetCents),
+    briefingsSent: fresh.briefingsSent,
+    briefingsCreated: created.map((item) => item.seq),
+  };
+}
+
+// ------------------------------------------------------------------ upload
+
+async function markReporting(run: Run, worker: Worker): Promise<boolean> {
+  const now = new Date();
+  const moved = await prisma.run.updateMany({
+    where: { id: run.id, workerId: worker.id, status: { in: WORKING } },
+    data: { status: "REPORTING", heartbeatAt: now, ...(run.stopRequestedAt ? {} : { leaseExpiresAt: new Date(now.getTime() + LEASE_MS) }) },
+  });
+  return moved.count === 1;
+}
+
+export async function uploadReportBundle(worker: Worker, runId: string, body: unknown) {
+  const run = await ownedRun(worker, runId);
+  assertWorking(run);
+  const stop = run.stopRequestedAt ? parseStopReason(run.stopReason) : null;
+  if (stop && (stop.kind === "kill" || stop.kind === "hold")) {
+    throw new WorkerApiError(409, "run_stopped", "This run was stopped. Do not upload a report for it.", { cancelRequested: true, stop: stopOrder(run) });
+  }
+
+  const checked = validateBundleUpload(body);
+  if (!checked.ok) throw new WorkerApiError(400, "invalid_bundle", checked.error);
+
+  // Contract D21: a report is sealed to the key that is active now. A worker that
+  // still holds an older key gets the current one back and seals again.
+  const activeKey = await reportKeyFor(run.userId);
+  if (!activeKey) throw new WorkerApiError(409, "no_report_key", "The customer has no active report key.");
+  if (checked.keyId !== activeKey.keyId) {
+    throw new WorkerApiError(409, "stale_key", "The report was sealed to a key that is not the active one. Seal it to the key in this answer and upload again.", {
+      reportKey: activeKey,
+    });
+  }
+
+  const existing = await prisma.reportBundle.findUnique({ where: { runId } });
+  if (existing) {
+    // The same bundle again (the first answer got lost): fine. A different one: no.
+    if (existing.sha256 !== checked.sha256) throw new WorkerApiError(409, "bundle_exists", "A different bundle was already uploaded for this run.");
+    if (!(await markReporting(run, worker))) throw new WorkerApiError(409, "run_not_active", "Run is not active", { cancelRequested: true });
+    return { bundleId: existing.id, bytes: existing.bytes };
+  }
 
   const bundleId = `report_${randomUUID()}`;
-  const root = reportStorageRoot();
-  await fs.mkdir(root, { recursive: true });
-  const storageKey = assertStoragePath(path.join(root, `${bundleId}.bin`));
-  await fs.writeFile(storageKey, ciphertext, { mode: 0o600 });
+  // The file name, not a path: the report area decides where bundles live.
+  const { storageKey } = await writeBundleFile(bundleId, checked.ciphertext);
   try {
     const bundle = await prisma.reportBundle.create({
       data: {
         id: bundleId,
         runId,
-        keyId,
+        keyId: checked.keyId,
         storageKey,
-        envelope: envelope as object,
-        sha256,
-        bytes: ciphertext.length,
+        envelope: checked.envelope as Prisma.InputJsonObject,
+        sha256: checked.sha256,
+        bytes: checked.ciphertext.length,
         plaintextDeletedAt: new Date(),
       },
     });
-    await prisma.run.update({ where: { id: runId }, data: { status: "REPORTING" } });
+    if (!(await markReporting(run, worker))) {
+      await prisma.reportBundle.deleteMany({ where: { id: bundle.id } }).catch(() => undefined);
+      throw new WorkerApiError(409, "run_not_active", "Run is not active", { cancelRequested: true });
+    }
     return { bundleId: bundle.id, bytes: bundle.bytes };
   } catch (error) {
-    await fs.unlink(storageKey).catch(() => undefined);
+    await removeBundleFile(storageKey);
+    if (error instanceof WorkerApiError) throw error;
+    // Two uploads at the same moment: the one that lost answers like a repeat.
+    const winner = await prisma.reportBundle.findUnique({ where: { runId } });
+    if (winner && winner.sha256 === checked.sha256) return { bundleId: winner.id, bytes: winner.bytes };
+    if (winner) throw new WorkerApiError(409, "bundle_exists", "A different bundle was already uploaded for this run.");
     throw error;
   }
 }
 
-export async function completeRun(workerId: string, runId: string, body: {
-  status?: unknown;
-  internalCostCents?: unknown;
-  chargedCents?: unknown;
-  coverage?: unknown;
-  findings?: unknown;
-  error?: unknown;
-}) {
-  const run = await prisma.run.findFirst({ where: { id: runId, workerId } });
-  if (!run) return null;
-  const status = String(body.status || "").toUpperCase();
-  if (!["COMPLETE", "PARTIAL", "FAILED", "CANCELLED"].includes(status)) throw new Error("Invalid run status");
-  if (!["RUNNING", "REPORTING"].includes(run.status)) throw new Error("Run is not active");
+// ---------------------------------------------------------------- complete
 
-  const requestedCharge = Number(body.chargedCents || 0);
-  const charged = status === "COMPLETE" || status === "PARTIAL"
-    ? Math.max(0, Math.min(run.customerBudgetCents, Math.round(requestedCharge)))
-    : 0;
-  const internalCost = Math.max(0, Math.round(Number(body.internalCostCents || 0)));
-  const findings = Array.isArray(body.findings) ? body.findings : undefined;
-  const coverage = body.coverage && typeof body.coverage === "object" ? body.coverage : undefined;
-  const finishedAt = new Date();
+const FINAL = ["COMPLETE", "PARTIAL", "FAILED", "CANCELLED", "INCONCLUSIVE"] as const;
+type WorkerFinal = (typeof FINAL)[number];
 
-  const result = await prisma.$transaction(async (tx) => {
-    const current = await tx.run.findUniqueOrThrow({ where: { id: runId } });
-    if (!["RUNNING", "REPORTING"].includes(current.status)) throw new Error("Run is not active");
-    const wallet = await tx.wallet.findUnique({ where: { userId: current.userId } });
-    if (wallet) {
-      const held = Math.max(0, wallet.heldCents - current.customerBudgetCents);
-      const balance = Math.max(0, wallet.balanceCents - charged);
-      await tx.wallet.update({ where: { userId: current.userId }, data: { heldCents: held, balanceCents: balance } });
-      if (charged > 0) {
-        await tx.ledgerEntry.create({
-          data: {
-            userId: current.userId,
-            runId: current.id,
-            kind: "CHARGE",
-            amountCents: -charged,
-            balanceAfterCents: balance - held,
-            meta: { source: "worker", internalCostCents: internalCost },
-          },
-        });
-      }
-    }
-    return tx.run.update({
-      where: { id: runId },
-      data: {
-        status: status as "COMPLETE" | "PARTIAL" | "FAILED" | "CANCELLED",
-        chargedCents: charged,
-        internalCostCents: internalCost,
-        ...(findings ? { findings } : {}),
-        ...(coverage ? { coverage } : {}),
-        finishedAt,
-        heartbeatAt: finishedAt,
-        leaseExpiresAt: null,
-        ...(typeof body.error === "string" ? { error: body.error.slice(0, 4000) } : {}),
-      },
-    });
-  });
+/**
+ * The worker ends its run. The charge is derived from the internal cost
+ * (contract D9): a chargedCents in the body is ignored.
+ */
+export async function completeRun(worker: Worker, runId: string, body: unknown) {
+  if (!isPlainObject(body)) throw new WorkerApiError(400, "invalid_body", "Send an object with a status.");
+  const status = String(body.status ?? "").toUpperCase() as WorkerFinal;
+  if (!FINAL.includes(status)) {
+    throw new WorkerApiError(400, "invalid_status", `status is one of ${FINAL.join(", ")}.`);
+  }
+  const reportedCost = wholeCents(body.internalCostCents, "internalCostCents");
+  // The list as the worker sent it decides whether the result is clean. The portal keeps the short form.
+  const workerFindings = Array.isArray(body.findings) ? body.findings : undefined;
+  const findings = workerFindings ? cleanFindings(workerFindings) : undefined;
+  const coverage = smallObject(body.coverage, 12_000);
+  const errorText = typeof body.error === "string" ? body.error.slice(0, 4000) : undefined;
+
+  const run = await ownedRun(worker, runId);
+  assertWorking(run);
+  const actor = workerActor(worker);
+  const internalCostCents = Math.max(run.internalCostCents, reportedCost ?? 0);
+  const finished = status === "COMPLETE" || status === "PARTIAL";
+
+  // A stop order decides how the run ends, unless the run was already done when a
+  // plain cancel, stall or time limit arrived: then the finished work stands.
+  const stop = run.stopRequestedAt ? parseStopReason(run.stopReason) : null;
+  if (stop && !(finished && (stop.kind === "cancel" || stop.kind === "stall" || stop.kind === "timeout"))) {
+    const ended = await finalizeStop(run.id, { via: "worker", workerId: worker.id, internalCostCents, actor });
+    if (!ended) throw new WorkerApiError(409, "run_not_active", "Run is not active", { cancelRequested: true });
+    return { status: ended.status, chargedCents: ended.chargedCents, bundleId: null };
+  }
 
   const bundle = await prisma.reportBundle.findUnique({ where: { runId } });
-  if (bundle && (status === "COMPLETE" || status === "PARTIAL")) {
-    await createDeliveryForBundle(bundle.id).catch((error) => console.error("[worker] delivery", error));
+  if (finished && !bundle) {
+    // Contract D8: no sealed report, no completed run. The customer never pays for a report that does not exist.
+    throw new WorkerApiError(409, "bundle_required", "Upload the sealed report before completing a run as COMPLETE or PARTIAL.");
   }
-  await notify({
-    userId: run.userId,
-    kind: status === "COMPLETE" || status === "PARTIAL" ? "complete" : "failed",
-    title: status === "COMPLETE" || status === "PARTIAL" ? `Run finished for ${run.host}` : `Run ended for ${run.host}`,
-    body: status === "COMPLETE" || status === "PARTIAL"
-      ? "The assessment is complete. The sealed report is ready for delivery."
-      : "The run ended before a report was sealed. The remaining hold was released.",
-    href: `/assessments/${run.id}`,
+
+  // A worker that gives up without a stop order has failed the run, whatever it calls it.
+  const finalStatus = status === "CANCELLED" ? "FAILED" : status;
+  const done = await finishRun({
+    runId: run.id,
+    status: finalStatus,
+    source: "worker",
+    actor,
+    internalCostCents,
+    findings: findings as unknown,
+    coverage,
+    workerFindings,
+    error: finished ? undefined : (errorText ?? (status === "CANCELLED" ? "The worker cancelled the run without a stop order." : "The worker reported a failure.")),
+    expectWorkerId: worker.id,
   });
-  return { status: result.status, chargedCents: result.chargedCents, bundleId: bundle?.id || null };
+  if (!done.settled || !done.run) throw new WorkerApiError(409, "run_not_active", "Run is not active", { cancelRequested: true });
+
+  if (finished && bundle) {
+    // The report area tells the customer: one notice in the portal and the one mail with
+    // the delivery code. Only when that could not happen does the customer hear it from here.
+    let announced = false;
+    try {
+      const delivery = await createDeliveryForBundle(bundle.id);
+      announced = delivery.status === "ok" || delivery.status === "exists";
+    } catch (error) {
+      console.error("[worker-api] delivery failed", error instanceof Error ? error.message : error);
+    }
+    if (!announced) {
+      await tell({
+        userId: run.userId,
+        kind: "complete",
+        title: `Run finished for ${run.host}`,
+        body: "The assessment is finished and its report is sealed. The delivery code could not be sent just now. Open the run and choose Email me a new code.",
+        href: `/assessments/${run.id}`,
+      });
+    }
+  }
+  return { status: done.run.status, chargedCents: done.chargedCents, bundleId: finished && bundle ? bundle.id : null };
 }

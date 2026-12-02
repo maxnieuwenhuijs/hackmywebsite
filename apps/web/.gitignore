@@ -9,3 +9,6 @@ out
 src/generated
 data
 tsconfig.tsbuildinfo
+tests/.results
+playwright-report
+tests/.stack.log

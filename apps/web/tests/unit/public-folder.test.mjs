@@ -1,0 +1,38 @@
+// Everything in public/ is served to anyone, and the Docker image copies the whole folder.
+// A report or an export dropped there by accident would be public. This test makes adding
+// a file to public/ a decision: name it here.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const PUBLIC_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public");
+
+const ALLOWED = [
+  /^robots\.txt$/,
+  /^favicon\.ico$/,
+  /^(icon|apple-touch-icon)[\w.-]*\.(png|svg)$/,
+  /^site\.webmanifest$/,
+  /^fonts\/[\w.-]+\.woff2$/,
+];
+
+function filesUnder(dir, prefix = "") {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+    return entry.isDirectory() ? filesUnder(path.join(dir, entry.name), relative) : [relative];
+  });
+}
+
+test("public/ holds only files that are meant to be public", () => {
+  const unexpected = filesUnder(PUBLIC_DIR).filter((file) => !ALLOWED.some((pattern) => pattern.test(file)));
+  assert.deepEqual(unexpected, [], `not on the allow list in tests/unit/public-folder.test.mjs: ${unexpected.join(", ")}`);
+});
+
+test("no report, export or data file can be on the allow list by accident", () => {
+  for (const name of ["agent101-report.html", "agent101-report.pdf", "report.html", "export.csv", "dump.sql", "backup.zip", "notes.md"]) {
+    assert.equal(ALLOWED.some((pattern) => pattern.test(name)), false, name);
+  }
+});

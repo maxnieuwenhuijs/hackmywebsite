@@ -43,23 +43,65 @@ Health check:
 curl -fsS https://app.example.com/api/health
 ```
 
+## How the stack is wired
+
+- Only Caddy is reachable from outside, on ports 80 and 443. The `web` service exposes port 3000 to the Compose network and does not publish it on the host. Keep it that way: the app trusts the client address that Caddy reports in `x-forwarded-for`, and Docker publishes ports past the host firewall. With the app port open, anyone could send that header themselves and walk past every per-address limit.
+- `TRUSTED_PROXY_HOPS=1` fits this stack: one reverse proxy of our own, Caddy. Use `2` when a CDN stands in front of Caddy and Caddy lists it under `trusted_proxies`. The app reads the client address from the right-hand end of `x-forwarded-for`, counted by this number.
+- The app sends its own security headers (`apps/web/next.config.ts`). The `Caddyfile` adds `Strict-Transport-Security`, removes the `Server` header and fills in `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy` only when a response has none.
+- The `migrate` service runs `prisma migrate deploy` before the web container starts.
+- Background jobs run on timers inside the web process: mail retries, stuck runs and stop orders, credit expiry, lapsed verifications and retention. No cron entry is needed. If you want to run a job from outside, call `POST /api/internal/jobs/<email|runs|credits|verification|retention>` with the header `x-cron-secret: <CRON_SECRET>`.
+- Two volumes hold files that are not in the database: `report-data` (the sealed reports, `/app/data/reports`) and `authorization-data` (uploaded signed authorizations, `/app/data/authorizations`). See Backups.
+
 ## Production settings
 
+`.env.production.example` lists every value with a comment. In short:
+
+- `DOMAIN` is the host name. `AUTH_URL` and `NEXT_PUBLIC_APP_URL` are the same address with `https://` in front. `AUTH_URL` is required: sign-in links, links in mail and the address Stripe sends a customer back to are built from it. It also decides whether the deployment counts as local, which is what the development switches look at.
+- Real `AUTH_SECRET`, `DELIVERY_CODE_PEPPER`, `WORKER_TOKEN_PEPPER` and `CRON_SECRET`: long random values, 16 characters or more. The app refuses a `CRON_SECRET` or `DELIVERY_CODE_PEPPER` that is short or still the placeholder. Without `WORKER_TOKEN_PEPPER` every worker request answers 503. Changing `DELIVERY_CODE_PEPPER` later ends every outstanding delivery code and link, and changing `WORKER_TOKEN_PEPPER` ends every worker token.
+- `ADMIN_EMAILS` set to the owner account
+- Resend: `RESEND_API_KEY`, `EMAIL_FROM`, `SUPPORT_EMAIL` and `RESEND_WEBHOOK_SECRET` (see Mail)
+- Stripe: `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`, both (see Stripe). There is no publishable key.
+- `ABUSE_EMAIL`, `ABUSE_PHONE` and `ABUSE_OFFICER_NAME` (see Abuse contact)
+- `TRUSTED_PROXY_HOPS=1`
 - `ALLOW_DEV_LOGIN=0`
 - `ALLOW_DEV_ADMIN=0`
 - `ALLOW_DEV_PAYMENTS=0`
 - `ALLOW_DEV_EMAIL=0`
 - `ALLOW_DEV_VERIFICATION=0`
 - `DEMO_MODE=0`
-- Real `AUTH_SECRET`, `DELIVERY_CODE_PEPPER`, `WORKER_TOKEN_PEPPER` and `CRON_SECRET`
-- Real Stripe and Resend keys
-- `ADMIN_EMAILS` set to the owner account
+- `RATE_LIMIT_DISABLED=0`
 
-Sign in with the admin email after deploy. The account is created on first magic-link sign-in.
+The development switches are ignored on a deployment whose `AUTH_URL` is not a local address, whatever their value. The app logs every switch that is set and ignored when it starts, and the admin console shows the same notice. Set them to 0 anyway.
+
+## First admin
+
+The first admin is the address in `ADMIN_EMAILS`. Sign in with it on `/login` after the deploy: the account is created by the first magic-link sign-in, and it is an admin from that moment. The role follows `ADMIN_EMAILS` on every request: an address that is taken off the list loses access as soon as the web container runs with the new value (`docker compose --env-file .env.production up -d`).
+
+Sign-in needs working mail. Without `RESEND_API_KEY` nobody can sign in, staff included, and there is no dev admin on a real host. Set up Resend first.
+
+## Mail
+
+1. Verify the sending domain in Resend and set `RESEND_API_KEY` and `EMAIL_FROM` to an address on that domain.
+2. Set `SUPPORT_EMAIL` to a mailbox someone reads. It is in the footer of every mail and on the login page. Replies go to `EMAIL_REPLY_TO`, or to `SUPPORT_EMAIL` when that is empty.
+3. Register a webhook in Resend for `https://<your-domain>/api/webhooks/resend` with the events `email.bounced`, `email.complained` and `email.failed`. Put its signing secret (`whsec_...`) in `RESEND_WEBHOOK_SECRET`. Without the secret the route answers 503 and bounces and spam complaints are not processed.
+4. After the first sign-in, open `/admin/email` and use "Send me a test mail".
+
+## Stripe
+
+1. Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. Checkout is offered only when both are set. Without both the wallet takes no payments.
+2. Register a webhook in Stripe for `https://<your-domain>/api/webhooks/stripe` with these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.succeeded`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed` and `refund.failed`.
+3. No product or price has to be created in Stripe: the amount travels with each Checkout Session.
+4. Start with test keys and a test card, and check that the balance appears on `/wallet` and the payment on `/admin/payments`.
+
+## Abuse contact
+
+`ABUSE_EMAIL` (default `abuse@hackmywebsite.ai`) is published on `/abuse`, in `/.well-known/security.txt` and in the footer of every mail the portal sends. The mailbox must exist and be watched before any scan traffic starts: see `docs/ABUSE-RESPONSE.md`. `ABUSE_PHONE` is optional and is shown on `/abuse` and in `security.txt` when set. `ABUSE_OFFICER_NAME` is the name staff sign abuse replies with: it fills the reply drafts in the abuse desk (`/admin/abuse`).
+
+`/abuse` also lists the scanner ranges: every range that is active on `/admin/egress`. A documentation range, such as the demo range of the local seed, is never listed.
 
 ## Worker
 
-The worker runs on Windows outside this droplet:
+The worker runs on Windows or on a validated Linux host outside this droplet:
 
 ```powershell
 $env:HMW_WEB_URL='https://app.example.com'
@@ -68,7 +110,17 @@ $env:HMW_RUNS_DIR='C:\hmw\runs'
 node worker\worker.mjs
 ```
 
-Use the NSSM instructions in `worker/README.md`. Register the same token hash in the portal. The local seed is for development only; production worker registration is still a manual admin task.
+Use the NSSM instructions in `worker/README.md`.
+
+Register the worker in the portal on `/admin/workers`: give it a name and the source address and range its scan traffic leaves from. The page shows the token once. Set it as `HMW_WORKER_TOKEN` on the worker. Only the hash of the token is stored, and the same page makes a new token or switches a worker off. A worker gets runs only when its source address lies inside a range that is active on `/admin/egress` and is not quarantined, so add the range there first. The local seed is for development only, and `WORKER_TOKEN` in an environment file is read by that seed, not by the app.
+
+The worker report path must run the two-gate pipeline in the same order as `server.mjs`:
+
+```text
+evidence_build -> verify_claims -> report_ai -> verify_claims --copy --lang -> advisor -> report_kit_build -> bundle
+```
+
+Do not expose a production `--force` or `--allow-unverified` path. A blocked copy audit or missing verification means the run is unverified/inconclusive and goes to admin review, not to the customer. The in-run Overseer must finish before the report step; `findings.json` must contain only Overseer-approved findings. The ten-lane swarm plus the Overseer needs roughly 8 vCPU / 16 GB for one active full-tier run (see `docs/HOSTING-PLAN.md` section 17 and `docs/LINUX-WORKER.md`).
 
 ## Backups
 
@@ -77,9 +129,26 @@ cd deploy
 ./backup-db.sh
 ```
 
-This keeps 14 daily database dumps. The encrypted report volume is separate. Add a volume backup or move reports to object storage before launch.
+This keeps 14 daily database dumps. The script does not schedule itself: run it from cron once a day.
 
-Manual restore:
+Two volumes are separate from the database and are not in the dump:
+
+| Volume | Path in the web container | What it holds |
+|---|---|---|
+| `report-data` | `/app/data/reports` | the sealed reports (ciphertext). The database holds the envelope, the hash and a file name per report, not the ciphertext. |
+| `authorization-data` | `/app/data/authorizations` | signed authorizations that customers uploaded. They are the evidence behind every signed-authorization proof. |
+
+Add a backup of both volumes, or move the reports to object storage, before launch. A database restore without these files leaves every report undeliverable and every signed authorization without its document. One way to copy both directories out of the running container (an example, test it and its restore on staging first):
+
+```bash
+cd deploy
+mkdir -p backups
+docker compose --env-file .env.production exec -T web \
+  tar -czf - -C /app/data reports authorizations \
+  > "backups/hmw-files-$(date -u +%Y%m%dT%H%M%SZ).tar.gz"
+```
+
+Manual restore of the database:
 
 ```bash
 gunzip -c backups/hmw-YYYYMMDDTHHMMSSZ.sql.gz | \
@@ -103,11 +172,14 @@ The `migrate` service runs `prisma migrate deploy` before the web container star
 
 DigitalOcean does not sell Windows Server droplets. If Windows agents must stay, use a Windows VM from Azure, AWS or a Windows VPS and connect it outbound over HTTPS to this droplet. The worker needs no inbound ports.
 
-A future Linux agent runtime is possible, but the current DSH runtime is Windows-only. That is a separate porting project.
+The DSH CLI itself is cross-platform and the Linux headless path is smoke-tested; the remaining blocker is the full Linux worker validation (ten-lane swarm, Chromium/nuclei, two-gate report pipeline, egress). See `docs/LINUX-WORKER.md`, `docs/LINUX-SERVER-TODO.md` and `docs/HOSTING-PLAN.md` section 17.
 
 ## Not covered yet
 
+- Linux worker validation (full ten-lane swarm, two-gate pipeline, Chromium/nuclei, egress).
+- Persisting `overseer.json`/`verification.json` through the worker upload and portal report path.
 - Managed MySQL and object storage migration.
+- A scheduled backup of the report and authorization volumes (`backup-db.sh` covers the database only).
 - A real /28 egress range.
 - Monitoring and alerting.
 - Automated deploy rollback.

@@ -1,0 +1,481 @@
+// Sealed reports in a real browser (contract D20 to D23): who gets the wrapped key,
+// what a passphrase typo costs, the recovery kit, replacing a key, and a report that
+// was shaped by a hostile website.
+
+import { randomUUID } from "node:crypto";
+import fs from "node:fs";
+import { expect, test } from "@playwright/test";
+import { signIn, trackPageErrors } from "../support/browser.mjs";
+import { disconnect, prisma } from "../support/db.mjs";
+import { TEST } from "../support/env.mjs";
+import { createCustomer, createSealedReport, uniqueEmail } from "../support/factories.mjs";
+import { appErrors, hydrated, reportFrame, submitDeliveryForm } from "../support/journey.mjs";
+import { waitForMail } from "../support/mail.mjs";
+import { customerWithReport, deliveryMail, hostileReportHtml, kitFile } from "../support/sealed.mjs";
+
+test.afterAll(async () => {
+  await disconnect();
+});
+
+/** Every POST to the delivery API this page makes: one per unlock that reached the server. */
+function watchUnlocks(page) {
+  const unlocks = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST" && request.url().includes("/api/delivery/")) unlocks.push(request.url());
+  });
+  return unlocks;
+}
+
+async function fillDelivery(page, { code, passphrase }) {
+  const open = page.getByRole("button", { name: "Open sealed report" });
+  await hydrated(open);
+  await page.getByLabel("48-hour delivery code").fill(code);
+  await page.getByLabel("Report passphrase").fill(passphrase);
+  return open;
+}
+
+test.describe("delivery page", () => {
+  test("the signed-in owner opens the report with code and passphrase, and sees the hash of the sealed bundle", async ({ page, context }) => {
+    const report = await customerWithReport({ prefix: "sealed-owner" });
+    await signIn(context, report.user.email);
+    const errors = trackPageErrors(page);
+    const unlocks = watchUnlocks(page);
+    await page.goto(`/delivery/${report.token}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Open your report.");
+    await expect(page.getByText("You are signed in as the account owner", { exact: false })).toBeVisible();
+    await expect(page.getByLabel("Recovery kit file"), "the owner needs no kit").toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('meta[name="referrer"]')).toHaveAttribute("content", "no-referrer");
+
+    const answer = await submitDeliveryForm(page, { code: report.code, passphrase: report.passphrase });
+    expect(answer.status).toBe(200);
+    expect(answer.request.postDataJSON(), "only the code goes to the server").toEqual({ code: report.code });
+    await expect(page.getByText(`Report decrypted for ${report.domain.hostname}`)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/1 of 5 downloads used/)).toBeVisible();
+    await expect(page.getByTestId("bundle-sha256")).toHaveText(report.bundle.sha256);
+    await expect(reportFrame(page).getByRole("heading", { level: 1 })).toContainText("Sealed test report");
+    await expect(page.locator('iframe[title^="Sealed report for"]')).toHaveAttribute("sandbox", "");
+    expect(unlocks.length).toBe(1);
+    // Next to the download buttons, one plain sentence: the file on the device is no longer protected (K26).
+    await expect(page.getByTestId("download-note")).toHaveText(
+      "A downloaded HTML or ZIP file is no longer protected once it is on your device: it is not encrypted, and the safeguards of this preview do not apply to it.",
+    );
+    await expect(page.getByText("A download is one fetch of the encrypted file with this code.", { exact: false })).toBeVisible();
+
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "HTML", exact: true }).click()]);
+    expect(fs.readFileSync(await download.path(), "utf8"), "the download is the report exactly as it was sealed").toBe(report.plaintext);
+    const [zip] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "ZIP", exact: true }).click()]);
+    expect(zip.suggestedFilename()).toBe("hackmywebsite-report.zip");
+    expect(appErrors(errors)).toEqual([]);
+  });
+
+  test("passphrase typos are caught in the browser: no request, no unlock used, then one unlock for the right one", async ({ page, context }) => {
+    const report = await customerWithReport({ prefix: "sealed-typo" });
+    await signIn(context, report.user.email);
+    const unlocks = watchUnlocks(page);
+    await page.goto(`/delivery/${report.token}`);
+
+    for (const typo of ["not my passphrase at all", `${report.passphrase} `, report.passphrase.toUpperCase()]) {
+      const open = await fillDelivery(page, { code: report.code, passphrase: typo });
+      await open.click();
+      await expect(page.getByText("Wrong passphrase. The report was not decrypted.")).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator("iframe")).toHaveCount(0);
+      await page.getByLabel("Report passphrase").fill("");
+    }
+    expect(unlocks, "three typos, nothing sent").toEqual([]);
+    expect((await prisma.deliveryCode.findUnique({ where: { id: report.delivery.id } })).downloads).toBe(0);
+
+    const answer = await submitDeliveryForm(page, { code: report.code, passphrase: report.passphrase });
+    expect(answer.status).toBe(200);
+    await expect(page.getByText(/1 of 5 downloads used/)).toBeVisible({ timeout: 30_000 });
+    expect(unlocks.length).toBe(1);
+  });
+
+  test("a visitor who is not signed in gets no key from the server and opens the report with the recovery kit", async ({ page }) => {
+    const report = await customerWithReport({ prefix: "sealed-kit" });
+    const other = await createCustomer({ email: uniqueEmail("sealed-otherkit"), reportKeyPassphrase: `other ${randomUUID()}` });
+    const errors = trackPageErrors(page);
+    const unlocks = watchUnlocks(page);
+    await page.goto(`/delivery/${report.token}`);
+    await expect(page.getByLabel("Recovery kit file")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in as the account owner" })).toHaveAttribute("href", "/login");
+    expect(await page.content(), "the wrapped key is not in the page").not.toContain(JSON.parse(report.key.encryptedPrivateKey).ciphertext.slice(0, 40));
+
+    // Without a kit the code is not even sent.
+    const open = await fillDelivery(page, { code: report.code, passphrase: report.passphrase });
+    await open.click();
+    await expect(page.getByText("Load your recovery kit file first", { exact: false })).toBeVisible();
+    expect(unlocks).toEqual([]);
+
+    // A file that is not a kit, and the kit of another key, are refused before anything is sent.
+    await page.getByLabel("Recovery kit file").setInputFiles({ name: "notes.json", mimeType: "application/json", buffer: Buffer.from('{"hello":"world"}') });
+    await expect(page.getByText("This file is not a hackmywebsite.ai recovery kit.")).toBeVisible();
+    await page.getByLabel("Recovery kit file").setInputFiles(kitFile(other.key));
+    await expect(page.getByText(`This recovery kit is for key ${other.key.keyId}.`, { exact: false })).toBeVisible();
+    await open.click();
+    await expect(page.getByText("Load your recovery kit file first", { exact: false })).toBeVisible();
+    expect(unlocks).toEqual([]);
+
+    // The right kit: read in the browser, never uploaded.
+    const uploads = [];
+    page.on("request", (request) => {
+      const body = request.postData() || "";
+      if (body.includes("encryptedPrivateKey") || body.includes("hackmywebsite-ai-report-key")) uploads.push(request.url());
+    });
+    await page.getByLabel("Recovery kit file").setInputFiles(kitFile(report.key));
+    await expect(page.getByText(`Recovery kit for key ${report.key.keyId} loaded. It stays in this browser.`)).toBeVisible();
+    const answer = await submitDeliveryForm(page, { code: report.code, passphrase: report.passphrase });
+    expect(answer.status).toBe(200);
+    expect(answer.body.key, "link plus code never returns the wrapped key to a visitor").toBeNull();
+    await expect(page.getByText(`Report decrypted for ${report.domain.hostname}`)).toBeVisible({ timeout: 30_000 });
+    await expect(reportFrame(page).getByRole("heading", { level: 1 })).toContainText("Sealed test report");
+    expect(uploads, "the kit never left the browser").toEqual([]);
+    expect(unlocks.length).toBe(1);
+    expect(appErrors(errors)).toEqual([]);
+  });
+
+  test("a signed-in customer who does not own the report is treated like any visitor", async ({ page, context }) => {
+    const report = await customerWithReport({ prefix: "sealed-notmine" });
+    await signIn(context, uniqueEmail("sealed-stranger"));
+    await page.goto(`/delivery/${report.token}`);
+    await expect(page.getByLabel("Recovery kit file")).toBeVisible();
+    await expect(page.getByText("You are signed in to an account that does not own this report.", { exact: false })).toBeVisible();
+    expect(await page.content()).not.toContain(JSON.parse(report.key.encryptedPrivateKey).ciphertext.slice(0, 40));
+  });
+
+  test("an expired link tells the owner where to get a new code", async ({ page, context }) => {
+    const report = await customerWithReport({ prefix: "sealed-expired", expiresAt: new Date(Date.now() - 60_000) });
+    await page.goto(`/delivery/${report.token}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("This delivery link is not available.");
+    await expect(page.getByText("This delivery code has expired. A code is valid for 48 hours.", { exact: false })).toBeVisible();
+    await expect(page.getByText(report.domain.hostname)).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Sign in to reissue" })).toHaveAttribute("href", "/login");
+    await signIn(context, report.user.email);
+    await page.reload();
+    await expect(page.getByRole("link", { name: "Request a new code" })).toHaveAttribute("href", `/assessments/${report.run.id}`);
+  });
+});
+
+test.describe("a report shaped by a hostile website", () => {
+  const beacon = "http://hostile-beacon.e2e.invalid";
+
+  test("nothing in it runs, loads or submits: not in the preview and not when printing", async ({ page, context }) => {
+    const marker = `HOSTILE-${randomUUID()}`;
+    const customer = await createCustomer({ email: uniqueEmail("sealed-hostile"), verifiedDomain: true, reportKeyPassphrase: `hostile ${randomUUID()}` });
+    const report = await createSealedReport({ user: customer.user, domain: customer.domain, key: customer.key, plaintext: hostileReportHtml({ marker, beacon }) });
+    await signIn(context, customer.user.email);
+
+    // Two views of the same thing. A route handler only sees a request that really is on
+    // its way to the network. The "request" event also fires for a load the browser
+    // refuses itself, and then says why.
+    const reachedTheNetwork = [];
+    await context.route(`${beacon}/**`, (route) => {
+      reachedTheNetwork.push(route.request().url());
+      return route.abort();
+    });
+    const refusedByTheBrowser = [];
+    context.on("requestfailed", (request) => {
+      if (request.url().startsWith(beacon)) refusedByTheBrowser.push(`${new URL(request.url()).pathname} ${request.failure()?.errorText}`);
+    });
+    const popups = [];
+    context.on("page", (popup) => popups.push(popup.url()));
+    await page.addInitScript(() => {
+      const original = window.open;
+      window.open = (...args) => {
+        window.__windowOpened = true;
+        return original.apply(window, args);
+      };
+    });
+
+    await page.goto(`/delivery/${report.token}`);
+    const title = await page.title();
+    const answer = await submitDeliveryForm(page, { code: report.code, passphrase: customer.passphrase });
+    expect(answer.status).toBe(200);
+    const frame = reportFrame(page);
+    await expect(frame.locator("#marker"), "the report itself is shown").toHaveText(marker);
+
+    // The preview: a sandbox with nothing allowed, and our content policy in front of the report.
+    const preview = page.locator('iframe[title^="Sealed report for"]');
+    await expect(preview).toHaveAttribute("sandbox", "");
+    expect(await preview.getAttribute("srcdoc")).toMatch(/^<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'/);
+    // A click on the form and on the link inside the report goes nowhere.
+    await frame.locator("#send").click({ timeout: 5_000 }).catch(() => undefined);
+    await frame.locator("#out").click({ timeout: 5_000 }).catch(() => undefined);
+    // Longer than the one-second refresh the report asks for.
+    await page.waitForTimeout(2_500);
+    await expect(frame.locator("#marker"), "the frame did not navigate away").toHaveText(marker);
+    expect(new URL(page.url()).pathname).toBe(`/delivery/${report.token}`);
+
+    // Print: a second frame that may open the print dialog and nothing else. No new window.
+    await page.getByRole("button", { name: "Print / PDF" }).click();
+    const printFrame = page.locator("iframe[data-report-print]");
+    await expect(printFrame).toHaveCount(1);
+    await expect(printFrame).toHaveAttribute("sandbox", "allow-same-origin allow-modals");
+    expect(await printFrame.getAttribute("srcdoc")).toMatch(/^<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'/);
+    // The print copy really loaded (the page's own security headers do not block it), and it is the report.
+    await expect
+      .poll(() => page.evaluate(() => document.querySelector("iframe[data-report-print]")?.contentDocument?.getElementById("marker")?.textContent ?? null))
+      .toBe(marker);
+    await page.waitForTimeout(2_500);
+
+    expect(await page.evaluate(() => window.__pwned), "no script or event handler of the report ran").toBeUndefined();
+    expect(await page.evaluate(() => Boolean(window.__windowOpened)), "the report is never written into a new window").toBe(false);
+    expect(await page.title()).toBe(title);
+    expect(popups).toEqual([]);
+    expect(reachedTheNetwork, "no request left the browser for anything in the report").toEqual([]);
+    for (const refusal of refusedByTheBrowser) {
+      expect(refusal, "whatever the report tried to load was stopped by the content policy").toMatch(/csp/i);
+    }
+  });
+});
+
+test.describe("report key page", () => {
+  test("a weak passphrase is refused with a reason before any key is made", async ({ page, context }) => {
+    const email = uniqueEmail("sealed-weak");
+    await signIn(context, email);
+    const posts = [];
+    page.on("request", (request) => {
+      if (request.method() === "POST" && request.url().endsWith("/api/report-key")) posts.push(request.url());
+    });
+    await page.goto("/report-key");
+    const create = page.getByRole("button", { name: "Create report key" });
+    await hydrated(create);
+    const attempt = async (passphrase, repeat = passphrase) => {
+      await page.getByLabel("Passphrase", { exact: true }).fill(passphrase);
+      await page.getByLabel("Repeat passphrase").fill(repeat);
+      await create.click();
+    };
+
+    await attempt("password12345");
+    await expect(page.locator('p[role="alert"]')).toHaveText("Too easy to guess. Use a few unrelated words instead of a common word with numbers.");
+    await attempt("aaaaaaaaaaaaaaaa");
+    await expect(page.locator('p[role="alert"]')).toHaveText("Too repetitive. Use several different words.");
+    await attempt("four unrelated words here", "four unrelated words there");
+    await expect(page.locator('p[role="alert"]')).toHaveText("The two passphrases do not match.");
+    await expect(page.getByText("Strong", { exact: true })).toBeVisible();
+    expect(posts, "nothing was sent for a refused passphrase").toEqual([]);
+    const user = await prisma.user.findUnique({ where: { email } });
+    expect(await prisma.userKey.count({ where: { userId: user.id } })).toBe(0);
+  });
+
+  test("the recovery kit from the page opens a report on a device that is not signed in", async ({ page, context, browser }) => {
+    const report = await customerWithReport({ prefix: "sealed-kitpage" });
+    await signIn(context, report.user.email);
+    await page.goto("/report-key");
+    await expect(page.getByRole("heading", { name: "Report key is ready" })).toBeVisible();
+    await expect(page.getByText(`key id ${report.key.keyId}`)).toBeVisible();
+    await expect(page.getByText("1 report sealed to it", { exact: false })).toBeVisible();
+    const kitButton = page.getByRole("button", { name: "Download recovery kit" });
+    await hydrated(kitButton);
+    const [download] = await Promise.all([page.waitForEvent("download"), kitButton.click()]);
+    expect(download.suggestedFilename()).toBe(`hackmywebsite-report-key-${report.key.keyId}.json`);
+    const kitPath = await download.path();
+    const kit = JSON.parse(fs.readFileSync(kitPath, "utf8"));
+    expect(kit).toMatchObject({ format: "hackmywebsite-ai-report-key", version: 1, keyId: report.key.keyId, kdf: { name: "PBKDF2", hash: "SHA-256", iterations: 600_000 } });
+    expect(JSON.stringify(kit), "the kit does not contain the passphrase").not.toContain(report.passphrase);
+
+    const elsewhere = await browser.newContext();
+    const device = await elsewhere.newPage();
+    await device.goto(`${TEST.appUrl}/delivery/${report.token}`);
+    await device.getByLabel("Recovery kit file").setInputFiles(kitPath);
+    await expect(device.getByText(`Recovery kit for key ${report.key.keyId} loaded.`, { exact: false })).toBeVisible();
+    const answer = await submitDeliveryForm(device, { code: report.code, passphrase: report.passphrase });
+    expect(answer.status).toBe(200);
+    await expect(device.getByText(`Report decrypted for ${report.domain.hostname}`)).toBeVisible({ timeout: 30_000 });
+    await elsewhere.close();
+  });
+
+  test("the passphrase check and the kit check run in the browser and tell the truth", async ({ page, context }) => {
+    const report = await customerWithReport({ prefix: "sealed-check" });
+    const stranger = await createCustomer({ email: uniqueEmail("sealed-strangerkit"), reportKeyPassphrase: `stranger ${randomUUID()}` });
+    await signIn(context, report.user.email);
+    const requests = [];
+    page.on("request", (request) => {
+      // Anything the app itself would send. The dev server's own tooling requests do not count.
+      const { pathname } = new URL(request.url());
+      if (request.method() !== "GET" && !pathname.startsWith("/_next") && !pathname.startsWith("/__nextjs")) requests.push(`${request.method()} ${pathname}`);
+    });
+    await page.goto("/report-key");
+    await page.getByText("Check your passphrase or a recovery kit").click();
+    const check = page.getByRole("button", { name: "Check passphrase" });
+    await hydrated(check);
+
+    await page.getByLabel("Passphrase to check").fill("definitely not it");
+    await check.click();
+    await expect(page.locator('p[role="status"]')).toHaveText(`That is not the passphrase for key ${report.key.keyId}.`, { timeout: 30_000 });
+    await page.getByLabel("Passphrase to check").fill(report.passphrase);
+    await check.click();
+    await expect(page.locator('p[role="status"]')).toHaveText(`Correct. This passphrase opens key ${report.key.keyId}.`, { timeout: 30_000 });
+
+    await page.getByLabel("Recovery kit to check (optional)").setInputFiles(kitFile(report.key));
+    await expect(page.getByText(`This kit belongs to your current key (${report.key.keyId}).`)).toBeVisible();
+    await page.getByLabel("Recovery kit to check (optional)").setInputFiles(kitFile(stranger.key));
+    await expect(page.getByText(`This kit is for key ${stranger.key.keyId}, which is not a key of this account.`)).toBeVisible();
+    expect(requests, "checking sends nothing").toEqual([]);
+  });
+
+  test("replacing the key: the new key takes over, the old one is listed, and the old report opens with the old passphrase", async ({ page, context }) => {
+    test.setTimeout(180_000);
+    const report = await customerWithReport({ prefix: "sealed-replace" });
+    const newPassphrase = `replacement passphrase ${randomUUID()}`;
+    await signIn(context, report.user.email);
+    const errors = trackPageErrors(page);
+    await page.goto("/report-key");
+    await page.getByText("Lost the passphrase? Replace the report key").click();
+    const replace = page.getByRole("button", { name: "Replace report key" });
+    await hydrated(replace);
+    await expect(page.getByText(`The current key (${report.key.keyId}) is`, { exact: false })).toBeVisible();
+
+    await page.getByLabel("New passphrase", { exact: true }).fill(newPassphrase);
+    await page.getByLabel("Repeat new passphrase").fill(newPassphrase);
+    await replace.click();
+    await expect(page.locator('p[role="alert"]')).toContainText("Tick the box");
+    await page.getByRole("checkbox").check();
+    const saving = page.waitForRequest((request) => request.url().endsWith("/api/report-key") && request.method() === "POST");
+    await replace.click();
+    const saved = await saving;
+    expect(saved.postDataJSON().replace).toBe(true);
+    expect(saved.postData(), "neither passphrase leaves the browser").not.toContain(newPassphrase);
+
+    await expect(page.getByText("The report key was replaced.", { exact: false })).toBeVisible({ timeout: 90_000 });
+    const active = await prisma.userKey.findFirst({ where: { userId: report.user.id, revokedAt: null } });
+    expect(active.keyId).not.toBe(report.key.keyId);
+    expect(active.rotatedFrom).toBe(report.key.keyId);
+    await expect(page.getByText(`key id ${active.keyId}`)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Earlier keys" })).toBeVisible();
+    const earlier = page.getByRole("listitem").filter({ hasText: report.key.keyId });
+    await expect(earlier).toContainText("1 report sealed to it");
+    await expect(earlier.getByRole("button", { name: `Kit for ${report.key.keyId}` })).toBeVisible();
+
+    // The report from before the change: still sealed to the old key, still opened by the old passphrase.
+    await page.goto(`/delivery/${report.token}`);
+    await expect(page.getByText(`(${report.key.keyId}, an earlier key: use the passphrase you had for it)`, { exact: false })).toBeVisible();
+    const open = await fillDelivery(page, { code: report.code, passphrase: newPassphrase });
+    await open.click();
+    await expect(page.getByText("Wrong passphrase. The report was not decrypted.")).toBeVisible({ timeout: 30_000 });
+    const answer = await submitDeliveryForm(page, { code: report.code, passphrase: report.passphrase });
+    expect(answer.status).toBe(200);
+    await expect(page.getByText(`Report decrypted for ${report.domain.hostname}`)).toBeVisible({ timeout: 30_000 });
+    expect(appErrors(errors)).toEqual([]);
+  });
+});
+
+test.describe("run page", () => {
+  test("the final report card shows the state of the delivery code, the bundle hash and an honest reissue", async ({ page, context }) => {
+    const report = await customerWithReport({ prefix: "sealed-card" });
+    await signIn(context, report.user.email);
+    await page.goto(`/assessments/${report.run.id}`);
+    const runPage = `/assessments/${report.run.id}`;
+    const card = page.locator("[data-final-report-card]");
+    await expect(card, "the run page renders the card").toHaveCount(1);
+
+    // The fixture's code has a random link token, like codes from before the change:
+    // the card says the code is active but cannot rebuild its link.
+    await expect(card).toHaveAttribute("data-final-report-card", "active");
+    await expect(card.getByText("Code active", { exact: true })).toBeVisible();
+    await expect(card.getByText("5 of 5 downloads left", { exact: false })).toBeVisible();
+    await expect(card.getByText("Open it with the link in the email", { exact: false })).toBeVisible();
+    await expect(card.getByTestId("bundle-sha256")).toHaveText(report.bundle.sha256);
+    await expect(card.getByText(report.key.keyId)).toBeVisible();
+
+    // A new code: mailed, and the card offers the same link the mail carries, derived, not stored.
+    const since = Date.now();
+    await card.getByRole("button", { name: "Email me a new code" }).click();
+    await expect(page).toHaveURL(/reissued=1/);
+    await expect(page.getByText("A new delivery code was created. The old code no longer works.")).toBeVisible();
+    const fresh = deliveryMail(await waitForMail({ to: report.user.email, subject: "New delivery code", since }));
+    const open = card.getByRole("link", { name: "Open sealed report" });
+    await expect(open).toHaveAttribute("href", new URL(fresh.link).pathname);
+    await expect(card.locator("[data-mail-status]")).toHaveAttribute("data-mail-status", "sent");
+    await expect(card.getByText("The code was mailed to", { exact: false })).toBeVisible();
+
+    // The link from the card opens the delivery page for the owner, and the card counts the unlock.
+    await open.click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Open your report.");
+    const answer = await submitDeliveryForm(page, { code: fresh.code, passphrase: report.passphrase });
+    expect(answer.status).toBe(200);
+    await expect(page.getByTestId("bundle-sha256"), "the delivery page shows the same hash as the card").toHaveText(report.bundle.sha256, { timeout: 30_000 });
+    await page.goto(runPage);
+    await expect(card.getByText("4 of 5 downloads left", { exact: false })).toBeVisible();
+
+    // Expired, used up and locked codes are named for what they are, and never offer a link.
+    const latest = await prisma.deliveryCode.findFirst({ where: { bundleId: report.bundle.id }, orderBy: { createdAt: "desc" } });
+    await prisma.deliveryCode.update({ where: { id: latest.id }, data: { expiresAt: new Date(Date.now() - 60_000) } });
+    await page.reload();
+    await expect(card).toHaveAttribute("data-final-report-card", "expired");
+    await expect(card.getByText("Code expired", { exact: true })).toBeVisible();
+    await expect(card.getByRole("link", { name: "Open sealed report" })).toHaveCount(0);
+    await expect(card.getByRole("button", { name: "Email me a new code" })).toBeVisible();
+
+    await prisma.deliveryCode.update({ where: { id: latest.id }, data: { expiresAt: new Date(Date.now() + 3600_000), downloads: 5 } });
+    await page.reload();
+    await expect(card).toHaveAttribute("data-final-report-card", "used");
+    await expect(card.getByText("Code used up", { exact: true })).toBeVisible();
+
+    await prisma.deliveryCode.update({ where: { id: latest.id }, data: { downloads: 0, attempts: 10, lockedAt: new Date() } });
+    await page.reload();
+    await expect(card).toHaveAttribute("data-final-report-card", "locked");
+    await expect(card.getByText("after 10 wrong attempts", { exact: false })).toBeVisible();
+
+    // Six new codes in an hour is the limit: the button gives way to the reason and the time.
+    for (let request = 2; request <= 6; request++) {
+      await page.goto(runPage);
+      await card.getByRole("button", { name: "Email me a new code" }).click();
+      await expect(page).toHaveURL(/reissued=1/);
+    }
+    await page.goto(runPage);
+    await expect(card.locator('[data-reissue="limited"]')).toContainText("You requested 6 new codes in the last hour.");
+    await expect(card.getByRole("button", { name: "Email me a new code" })).toHaveCount(0);
+    await expect(card).toHaveAttribute("data-final-report-card", "active");
+    expect(await prisma.deliveryCode.count({ where: { bundleId: report.bundle.id, lockedAt: null } }), "one working code").toBe(1);
+  });
+
+  test("a finished run without a sealed report says so and offers no code", async ({ page, context }) => {
+    const customer = await createCustomer({ email: uniqueEmail("sealed-nobundle"), verifiedDomain: true });
+    const failed = await prisma.run.create({
+      data: {
+        userId: customer.user.id,
+        domainId: customer.domain.id,
+        url: `https://${customer.domain.hostname}/`,
+        host: customer.domain.hostname,
+        tier: "RECON",
+        mode: "RECON",
+        engine: "SWARM",
+        status: "FAILED",
+        customerBudgetCents: 5000,
+        internalCapCents: 400,
+        finishedAt: new Date(),
+      },
+    });
+    await signIn(context, customer.user.email);
+    await page.goto(`/assessments/${failed.id}`);
+    const card = page.locator("[data-final-report-card]");
+    await expect(card).toHaveAttribute("data-final-report-card", "no-report");
+    await expect(card.getByText("This run ended without a report.")).toBeVisible();
+    await expect(card.getByRole("button", { name: "Email me a new code" })).toHaveCount(0);
+    await expect(card.getByRole("link", { name: "Open sealed report" })).toHaveCount(0);
+  });
+
+  test("a customer cannot request a code for somebody else's report by changing the form", async ({ page, context }) => {
+    const victim = await customerWithReport({ prefix: "sealed-victim" });
+    const attacker = await customerWithReport({ prefix: "sealed-attacker" });
+    await signIn(context, attacker.user.email);
+    await page.goto(`/assessments/${attacker.run.id}`);
+    const card = page.locator("[data-final-report-card]");
+    const button = card.getByRole("button", { name: "Email me a new code" });
+    await expect(button).toBeVisible();
+    await card.locator('input[name="runId"]').evaluate((input, runId) => {
+      input.value = runId;
+    }, victim.run.id);
+    const since = Date.now();
+    await button.click();
+    // The forged run id really was sent: the answer is about the victim's run, and it is a refusal.
+    await page.waitForURL(new RegExp(`/assessments/${victim.run.id}`));
+    expect(new URL(page.url()).searchParams.get("error")).toBe("report");
+    expect(await prisma.deliveryCode.count({ where: { bundleId: victim.bundle.id } }), "the victim's code is untouched").toBe(1);
+    expect((await prisma.deliveryCode.findUnique({ where: { id: victim.delivery.id } })).lockedAt).toBeNull();
+    expect(await prisma.deliveryCode.count({ where: { bundleId: attacker.bundle.id } }), "and nothing was issued for the attacker's own run either").toBe(1);
+    const mails = await prisma.emailOutbox.count({ where: { userId: victim.user.id, kind: "report_ready", createdAt: { gte: new Date(since) } } });
+    expect(mails).toBe(0);
+  });
+});

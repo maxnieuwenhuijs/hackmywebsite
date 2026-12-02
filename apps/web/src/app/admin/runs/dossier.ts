@@ -1,0 +1,212 @@
+import { prisma } from "@/lib/db";
+import { cleanFindings, parseStopReason, planThresholds } from "@/lib/assessments";
+import { holdHost } from "@/lib/queue";
+import { STOP_GRACE_MS } from "@/lib/run-lifecycle";
+
+// Everything staff need to answer "who authorized this traffic, when, and what did we
+// do about it" for one run (docs/ABUSE-RESPONSE.md, steps 3 to 6). Metadata only: no
+// finding titles, no notes of the swarm and no report content.
+//
+// Used by the dossier page and by its JSON export, so both always say the same thing.
+// All times are UTC, in ISO 8601.
+
+function iso(date: Date | null | undefined): string | null {
+  return date ? date.toISOString() : null;
+}
+
+export type RunDossier = NonNullable<Awaited<ReturnType<typeof loadRunDossier>>>;
+
+export async function loadRunDossier(runId: string) {
+  const run = await prisma.run.findUnique({
+    where: { id: runId },
+    include: {
+      user: { select: { id: true, email: true, name: true, createdAt: true } },
+      domain: true,
+      worker: { select: { id: true, name: true, status: true, version: true, egressIp: true, egressRange: true, lastSeenAt: true } },
+      bundle: { select: { id: true, keyId: true, sha256: true, bytes: true, createdAt: true, _count: { select: { deliveryCodes: true } } } },
+      briefings: { orderBy: { seq: "asc" }, select: { seq: true, thresholdPct: true, createdAt: true } },
+      egressAssignments: {
+        orderBy: { assignedAt: "asc" },
+        include: { worker: { select: { name: true } }, pool: { select: { cidr: true, region: true, provider: true } } },
+      },
+    },
+  });
+  if (!run) return null;
+
+  const host = holdHost(run.host);
+  const [authorization, flags, systemEvents, auditRows, notes] = await Promise.all([
+    prisma.runAuthorization.findUnique({ where: { runId } }),
+    prisma.abuseFlag.findMany({
+      where: { OR: [{ runId }, { userId: run.userId }, { host: { in: [host, `www.${host}`] } }] },
+      orderBy: { createdAt: "desc" },
+      take: 50,
+    }),
+    prisma.runEvent.findMany({ where: { runId, type: { startsWith: "system." } }, orderBy: { createdAt: "asc" }, take: 500 }),
+    prisma.auditLog.findMany({ where: { target: `run:${runId}` }, orderBy: { createdAt: "asc" }, take: 500 }),
+    prisma.runEvent.count({ where: { runId, type: "thought" } }),
+  ]);
+  const proof = authorization?.ownershipProofId
+    ? await prisma.ownershipProof.findUnique({ where: { id: authorization.ownershipProofId } })
+    : null;
+
+  const stop = run.stopRequestedAt ? parseStopReason(run.stopReason) : null;
+  const findings = cleanFindings(run.findings);
+  const bySeverity: Record<string, number> = {};
+  for (const finding of findings) bySeverity[finding.severity] = (bySeverity[finding.severity] ?? 0) + 1;
+
+  const timeline = [
+    ...systemEvents.map((event) => ({
+      at: event.createdAt.toISOString(),
+      source: "run" as const,
+      what: event.type.replace(/^system\./, ""),
+      actor: null as string | null,
+      ip: null as string | null,
+      detail: event.payload as Record<string, unknown>,
+    })),
+    ...auditRows.map((row) => ({
+      at: row.createdAt.toISOString(),
+      source: "audit" as const,
+      what: row.action,
+      actor: row.actor as string | null,
+      ip: row.ip,
+      detail: (row.meta ?? {}) as Record<string, unknown>,
+    })),
+  ].sort((left, right) => left.at.localeCompare(right.at));
+
+  return {
+    generatedAt: new Date().toISOString(),
+    run: {
+      id: run.id,
+      status: run.status,
+      url: run.url,
+      host: run.host,
+      tier: run.tier,
+      mode: run.mode,
+      engine: run.engine,
+      language: run.language,
+      budgetCents: run.customerBudgetCents,
+      chargedCents: run.chargedCents,
+      internalCostCents: run.internalCostCents,
+      internalCapCents: run.internalCapCents,
+      attempts: run.attempts,
+      queuedAt: run.queuedAt.toISOString(),
+      startedAt: iso(run.startedAt),
+      finishedAt: iso(run.finishedAt),
+      lastHeartbeatAt: iso(run.heartbeatAt),
+      leaseExpiresAt: iso(run.leaseExpiresAt),
+      error: run.error,
+      briefingThresholds: planThresholds(run.briefingPlan, run.customerBudgetCents),
+      briefings: run.briefings.map((briefing) => ({ seq: briefing.seq, thresholdPct: briefing.thresholdPct, at: briefing.createdAt.toISOString() })),
+      findings: { total: findings.length, bySeverity },
+      swarmNotes: notes,
+    },
+    customer: {
+      userId: run.user.id,
+      email: run.user.email,
+      name: run.user.name,
+      accountSince: run.user.createdAt.toISOString(),
+    },
+    authorization: authorization
+      ? {
+          id: authorization.id,
+          acceptedAt: authorization.acceptedAt.toISOString(),
+          accountEmail: authorization.accountEmail,
+          ip: authorization.ip,
+          userAgent: authorization.userAgent,
+          hostname: authorization.hostname,
+          url: authorization.url,
+          tier: authorization.tier,
+          mode: authorization.mode,
+          aggressive: authorization.aggressive,
+          statementVersion: authorization.statementVersion,
+          statementHash: authorization.statementHash,
+          statement: authorization.statement,
+          ownershipAtQueue: authorization.ownership,
+          recheckedAt: iso(authorization.recheckedAt),
+          recheck: authorization.recheck,
+        }
+      : null,
+    ownership: {
+      proof: proof
+        ? {
+            id: proof.id,
+            method: proof.method,
+            hostname: proof.hostname,
+            accountEmail: proof.accountEmail,
+            verifiedAt: proof.verifiedAt.toISOString(),
+            validUntil: proof.validUntil.toISOString(),
+            evidenceHash: proof.evidenceHash,
+            ip: proof.ip,
+            userAgent: proof.userAgent,
+            revokedAt: iso(proof.revokedAt),
+            revokedBy: proof.revokedBy,
+            revokedReason: proof.revokedReason,
+          }
+        : null,
+      domainNow: {
+        id: run.domain.id,
+        hostname: run.domain.hostname,
+        status: run.domain.status,
+        method: run.domain.verifiedMethod,
+        verifiedAt: iso(run.domain.verifiedAt),
+        validUntil: iso(run.domain.expiresAt),
+      },
+    },
+    worker: run.worker
+      ? { id: run.worker.id, name: run.worker.name, status: run.worker.status, version: run.worker.version, lastSeenAt: iso(run.worker.lastSeenAt) }
+      : null,
+    scanner: {
+      /** The User-Agent the scanner sent its traffic with in the newest attempt, as the worker reported it. */
+      userAgent: run.scannerUserAgent,
+    },
+    egress: {
+      ip: run.egressIp,
+      range: run.egressRange,
+      assignedAt: iso(run.egressAssignedAt),
+      assignments: run.egressAssignments.map((assignment) => ({
+        ip: assignment.ip,
+        range: assignment.pool.cidr,
+        region: assignment.pool.region,
+        provider: assignment.pool.provider,
+        worker: assignment.worker?.name ?? null,
+        from: assignment.assignedAt.toISOString(),
+        until: iso(assignment.releasedAt),
+      })),
+    },
+    stop: run.stopRequestedAt
+      ? {
+          requestedAt: run.stopRequestedAt.toISOString(),
+          deadlineAt: new Date(run.stopRequestedAt.getTime() + STOP_GRACE_MS).toISOString(),
+          kind: stop?.kind ?? "cancel",
+          chargeWaived: Boolean(stop?.waiveCharge),
+          reason: stop?.reason ?? "",
+          orderedBy: run.stopActor,
+          endedAt: iso(run.finishedAt),
+        }
+      : null,
+    holds: flags.map((flag) => ({
+      id: flag.id,
+      status: flag.status,
+      scope: flag.runId ? "run" : flag.userId ? "customer" : "host",
+      host: flag.host,
+      reason: flag.reason,
+      note: flag.note,
+      ticketId: flag.ticketId,
+      placedBy: flag.createdBy,
+      placedAt: flag.createdAt.toISOString(),
+      clearedBy: flag.clearedBy,
+      clearedAt: iso(flag.clearedAt),
+    })),
+    report: run.bundle
+      ? {
+          bundleId: run.bundle.id,
+          keyId: run.bundle.keyId,
+          sha256: run.bundle.sha256,
+          bytes: run.bundle.bytes,
+          uploadedAt: run.bundle.createdAt.toISOString(),
+          deliveryCodesIssued: run.bundle._count.deliveryCodes,
+        }
+      : null,
+    timeline,
+  };
+}

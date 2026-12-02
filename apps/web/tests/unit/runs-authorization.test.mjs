@@ -1,0 +1,61 @@
+// The authorization statement a customer accepts when a run is queued (contract D7).
+
+import { createHash } from "node:crypto";
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  AUTHORIZATION_VERSION,
+  DEEP_AUTHORIZATION,
+  STANDARD_AUTHORIZATION,
+  authorizationStatement,
+  statementHash,
+} from "../../src/lib/authorization.ts";
+
+// The words of each version, by their hash. When the words change, the version must
+// change with them and a new line is added here: a stored record is only worth
+// something if "version 2026-12-02.1" always means the same text.
+const PINNED = {
+  "2026-12-02.1": {
+    standard: "b9466055221237eb12a8a45b855ae0a704d9a5e7047f435236392d11c3c8a868",
+    deep: "675235d8c6ce4a7aa27db9fa00c7ccaf8483c2e2c1c0f04a05d45c80ad9d0d6d",
+  },
+};
+
+test("the statement for Recon and Pentest is the standard clause alone", () => {
+  for (const tier of ["RECON", "PENTEST"]) {
+    const statement = authorizationStatement(tier);
+    assert.equal(statement.version, AUTHORIZATION_VERSION);
+    assert.deepEqual(statement.clauses, [STANDARD_AUTHORIZATION]);
+    assert.equal(statement.text, STANDARD_AUTHORIZATION);
+    assert.equal(statement.aggressive, false);
+    assert.equal(statement.hash, createHash("sha256").update(STANDARD_AUTHORIZATION, "utf8").digest("hex"));
+  }
+});
+
+test("Deep adds the explicit consent for tests that change data, as its own clause", () => {
+  const statement = authorizationStatement("DEEP");
+  assert.deepEqual(statement.clauses, [STANDARD_AUTHORIZATION, DEEP_AUTHORIZATION]);
+  assert.equal(statement.text, `${STANDARD_AUTHORIZATION}\n\n${DEEP_AUTHORIZATION}`);
+  assert.equal(statement.aggressive, true);
+  assert.equal(statement.hash, statementHash(statement.text));
+  assert.notEqual(statement.hash, authorizationStatement("RECON").hash);
+});
+
+test("the statement says what it must say", () => {
+  assert.match(STANDARD_AUTHORIZATION, /own the selected domain or I am authorized to act for its owner/);
+  assert.match(STANDARD_AUTHORIZATION, /I authorize hackmywebsite\.ai/);
+  assert.match(STANDARD_AUTHORIZATION, /up to the cap/);
+  assert.match(STANDARD_AUTHORIZATION, /also when I cancel/);
+  assert.match(DEEP_AUTHORIZATION, /explicitly consent to tests that change data/);
+  for (const text of [STANDARD_AUTHORIZATION, DEEP_AUTHORIZATION]) {
+    assert.ok(!text.includes("—"), "no em dash");
+    assert.doesNotMatch(text, /\p{Extended_Pictographic}/u, "no emoji");
+  }
+});
+
+test("the words of a version never change without a new version", () => {
+  const pinned = PINNED[AUTHORIZATION_VERSION];
+  assert.ok(pinned, `add the hashes of version ${AUTHORIZATION_VERSION} to PINNED in this test`);
+  assert.equal(statementHash(STANDARD_AUTHORIZATION), pinned.standard, "STANDARD_AUTHORIZATION changed: bump AUTHORIZATION_VERSION and pin the new hash");
+  assert.equal(statementHash(DEEP_AUTHORIZATION), pinned.deep, "DEEP_AUTHORIZATION changed: bump AUTHORIZATION_VERSION and pin the new hash");
+});

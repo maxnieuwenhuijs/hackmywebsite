@@ -3,6 +3,28 @@
 Status: proposed 2026-11-04. Supersedes the zero-dependency Node portal for the hosted product.
 Companion docs: `docs/HOSTING-PLAN.md`, `docs/WINDOWS-VM.md`, `docs/REPORT-DELIVERY.md`.
 
+## Status on 2026-12-02
+
+This document is the original plan. The portal now exists in `apps/web`, and several parts were built differently from the plan below. Where the two differ, the code is the source of truth, described in `apps/web/README.md` (the app as it is), `docs/WORKER-API.md` (the worker contract) and `apps/web/tests/CONTRACT.md` (the decisions, D1 to D27). Each section below that differs has a short status note. Paths in the table are relative to `apps/web`.
+
+| Part of this plan | Status | Where |
+|---|---|---|
+| Sign-in (section 7) | Built: a magic link from the app's own sender, a confirmation page, JWT sessions that sign-out revokes | `src/auth.ts`, `src/app/login`, `src/lib/email-sender.ts` |
+| Ownership verification (section 7) | Built: five methods, one immutable proof per verification, a re-check when a worker claims the run | `src/lib/verification*.ts`, `src/app/(portal)/domains`, `src/app/admin/verifications` |
+| Wallet, pricing and Stripe (section 8) | Built, without tax handling and invoices | `src/lib/wallet.ts`, `src/lib/pricing.ts`, `src/lib/stripe-payments.ts`, `src/app/api/webhooks/stripe` |
+| Queue and worker API (section 9) | Built, with a different shape | `src/lib/queue.ts`, `src/lib/run-lifecycle.ts`, `src/lib/worker-service.ts`, `src/app/api/worker`, `docs/WORKER-API.md` |
+| Live updates (section 10) | Built as polling, not SSE | `src/app/api/assessments/[id]/events`, `src/components/portal/swarm-thinking.tsx` |
+| Report delivery (section 11) | Built for one sealed HTML document per run | `src/lib/report-bundle.ts`, `src/lib/report-delivery.ts`, `src/app/delivery` |
+| Mail | Built: outbox with retries, suppression list, Resend webhook | `src/lib/email-sender.ts`, `src/app/api/webhooks/resend`, `src/app/admin/email` |
+| Admin area (section 5) | Built, with an abuse desk that this plan did not have | `src/app/admin`, `src/lib/authz.ts`, `src/lib/abuse.ts` |
+| Background jobs (the cron routes of section 5) | Built as timers inside the app process, also callable over HTTP | `src/lib/scheduler.ts`, `src/app/api/internal/jobs` |
+| Tests (section 15) | Unit, API and browser tests against a local stack | `tests/` |
+| Hosting (section 12) | A Docker Compose stack with Caddy exists in `deploy/`. The hosting choices in this document are unchanged | `../../deploy` |
+
+The local setup and the Compose stack run MariaDB 11 (`mariadb:11`); the Prisma datasource provider is `mysql`. The web image is built on Node 22 (`apps/web/Dockerfile`).
+
+Not built: the `apps/worker` and `packages/shared` layout of section 4, SSE and Redis, object storage, Stripe Tax and invoices, a language choice in the run form, and an admin cost overview (the run file in the console shows the internal cost of one run). The app has no second factor for staff, and nothing in `deploy/` sets up Cloudflare Access.
+
 ## 1. Decision
 
 Build the hosted customer portal as a **self-hosted Next.js 16 application on our own Linux droplet**, with the scan worker on a **self-hosted Windows VM**.
@@ -110,6 +132,8 @@ apps/web/
   package.json
 ```
 
+Status: built with other route names. The customer area is the `(portal)` route group: `/dashboard`, `/assessments`, `/assessments/new`, `/assessments/[id]`, `/domains`, `/wallet`, `/report-key` and `/notifications`. Sign-in is `/login` and `/login/confirm`. Delivery is `/delivery/[token]` with `POST /api/delivery/[token]`. The admin area is `/admin` with `abuse`, `runs`, `customers`, `verifications`, `payments`, `email`, `workers`, `egress` and `audit`. A top-up is a server action on `/wallet` plus `POST /api/webhooks/stripe`. The worker routes are in `docs/WORKER-API.md`. The cron routes became `POST /api/internal/jobs/[name]`. There are no `invoices`, `settings`, `wallet/ledger`, `admin/refunds` or `admin/costs` pages: the ledger is part of `/wallet`, refunds are part of `/admin/payments` and the report passphrase is on `/report-key`.
+
 Conventions follow the existing Next.js/Prisma/Tailwind rules: params are Promises in Next 16, Tailwind v4 uses `@theme` in `globals.css` and no `tailwind.config.ts`, Prisma client is generated and imported from the generated path, no em dashes in user-facing copy, no emoji, border radius from the brand scale.
 
 ## 6. Data model (Prisma / MySQL)
@@ -136,26 +160,30 @@ Portal:
 
 Money is integer cents. Every wallet change writes a ledger row. Report content is not stored in MySQL; only the encrypted bundle reference and hash.
 
+Status: the schema as built is `apps/web/prisma/schema.prisma`. Models added since this list: `OwnershipProof`, `RunAuthorization`, `AbuseTicket`, `EgressIpState`, `EmailSuppression`, `EmailOutbox`, `Notification`, `RunBriefing`, `DeliveryEvent`, `EgressPool`, `EgressAssignment` and `EgressMetric`. Fields added: `User.sessionsValidFrom`, `Wallet.heldCents`, `UserKey.rotatedFrom`, `Payment.paymentIntentId`, `CreditLot.paymentId`, `Run.attempts`, `Run.stopRequestedAt`, `Run.stopReason`, `Run.stopActor` and the hold fields on `AbuseFlag`. The portal does store what it shows live for a run: per finding the title, severity, status and endpoint (`cleanFindings()` in `src/lib/assessments.ts` drops every other field a worker sends), the briefings, and the swarm notes a worker sends as events. The final report is stored as ciphertext only.
+
 ## 7. Auth and ownership verification
 
-- Auth.js email provider (Resend) with single-use magic links; database sessions; secure, HttpOnly cookies; `AUTH_SECRET` in env.
-- Role `ADMIN` for staff; admin routes also behind Cloudflare Access and 2FA.
-- Domain verification methods: DNS TXT `_hackmywebsite.<domain>`, HTTP file `/.well-known/hackmywebsite-verification.txt`, meta tag, email to domain role addresses or WHOIS registrant.
-- Token TTL 7 days, verification valid 90 days, re-checked at run creation; DNS must resolve only to public IPs; block private, loopback, link-local, metadata, `.gov`, `.mil` by default; IP-literal targets by manual review.
-- All verification evidence stored in `DomainVerification` with IP, UA, method and timestamp.
-- Run creation fails closed if the domain is unverified, expired or not public.
+- Auth.js email provider (Resend) with single-use magic links; JWT sessions (not database sessions, as first planned) that are checked against the account on every request, end 14 days after the sign-in and are all revoked by a sign-out (`User.sessionsValidFrom`); secure, HttpOnly cookies; `AUTH_SECRET` in env. The link is sent by the app's own sender, is valid 30 minutes and opens a confirmation page: the session starts when the button there is pressed (`src/auth.ts`, `src/app/login/confirm`).
+- Role `ADMIN` for staff; admin routes also behind Cloudflare Access and 2FA. In the code the role follows `ADMIN_EMAILS` on every request, and every admin page, action and route calls `requireAdmin()` itself (`src/lib/authz.ts`).
+- Domain verification methods: DNS TXT `_hackmywebsite.<domain>`, HTTP file `/.well-known/hackmywebsite-verification.txt`, meta tag, a code mailed to one role mailbox at the exact host (`admin`, `administrator`, `hostmaster`, `postmaster`, `webmaster`, `security` or `abuse`), or a signed authorization that staff review. Mail to a WHOIS registrant was planned here and is not built.
+- The value to publish is stable per domain and does not expire (the planned token TTL of 7 days is gone); a mailbox code lasts 15 minutes. Verification valid 90 days, checked when a run is queued and again, live, when a worker claims it; DNS must resolve only to public IPs; block private, loopback, link-local, metadata, `.gov`, `.mil` by default; IP-literal targets are refused (the plan said manual review).
+- All verification evidence stored in `DomainVerification` with IP, UA, method and timestamp. Every successful verification also writes one immutable `OwnershipProof`.
+- Run creation fails closed if the domain is unverified or expired. Whether the host resolves to public addresses only is checked when the domain is added, at every DNS, file or meta check, when a mailbox code is requested and, for DNS, file and meta proofs, again when a worker claims the run. For role-mailbox and signed-authorization proofs the claim-time check looks at status and expiry only and does not resolve the host again.
 
 ## 8. Wallet, pricing, payments
 
-- Stripe Checkout for top-ups; minimum $50; metadata `userId` and `kind=topup`; success/cancel URLs.
-- Webhook `checkout.session.completed` is idempotent by event id and creates a credit lot plus ledger row.
+- Stripe Checkout for top-ups; minimum $50 (and at most $100,000 per top-up); metadata `kind=hmw_topup`, `paymentId`, `userId` and `topupCents`; success/cancel URLs.
+- Webhook `checkout.session.completed` is idempotent and creates a credit lot plus ledger row. As built it is idempotent through our own `Payment` row, which moves from `PENDING` to `PAID` exactly once under the wallet lock, not by event id.
 - `internalCap = customerBudget / 12.5`; the worker enforces the cap; the web settles after completion.
-- Dirty run: charge = ceil(cost × 12.5). Clean run: credit back the charge and keep the flat $15 assessment fee. Inconclusive: full release. See `docs/HOSTING-PLAN.md`.
-- Credit lots expire after 42 days; active holds and queued runs pause expiry; reminders at day 30 and 38; daily cron.
-- VAT: prices ex-VAT; Stripe Tax; EU VAT ID validation and reverse charge; 21% NL otherwise; invoices stored.
+- Dirty run: charge = min(cap, ceil(cost × 12.5)). Clean run: keep min(charge, $15) and credit back the rest; a credit above $250 waits for a staff decision. Failed and inconclusive: full release. See `docs/HOSTING-PLAN.md`.
+- Credit lots expire after 42 days; active holds and queued runs pause expiry; reminders at day 30 and 38; an hourly job inside the app process (`credits` in `src/lib/scheduler.ts`), not a daily cron.
+- VAT: prices ex-VAT; Stripe Tax; EU VAT ID validation and reverse charge; 21% NL otherwise; invoices stored. Status: not built. Checkout Sessions are created without tax settings and the app stores no invoices, only the receipt link Stripe sends.
 - Internal costs and token counts are admin-only. Customer API responses never include them.
 
 ## 9. Queue and worker API
+
+Status: built, with a different shape. `docs/WORKER-API.md` is the contract, and the text below is the original plan. The main differences: an empty queue answers `200` with `{"run": null}`, not `204`. A run is claimed with a guarded `UPDATE`, not `SKIP LOCKED`. The heartbeat is per run (`POST /api/worker/runs/:id/heartbeat`) and the lease is 10 minutes. The worker reports cost, findings and coverage to `POST /api/worker/runs/:id/progress`, and the portal makes the briefings from that. The upload is JSON with base64 ciphertext. A worker without a source address in an active egress pool gets no run. A stop order (cancel, kill, hold, stall or timeout) travels in the heartbeat and control answers. Tokens are made and replaced on `/admin/workers`; nothing rotates them on a schedule. Wrong tokens are rate limited per address.
 
 Claim:
 ```
@@ -182,6 +210,8 @@ Security: worker tokens are hashed in the database, scoped to one worker, rotate
 
 ## 10. Live updates
 
+Status: not built as SSE. The run page polls `GET /api/assessments/[id]/events` every few seconds while the run is open and refreshes itself when the state of the run changes (`src/components/portal/swarm-thinking.tsx`). There is no in-memory hub and no Redis. The customer sees status, spend in dollars, queue position and an ETA window, never tokens or internal cost. The list below is the original plan.
+
 - `GET /api/runs/:id/stream` is an SSE route handler with `runtime = 'nodejs'`.
 - Worker events are stored in `RunEvent` and published to an in-memory hub keyed by run id.
 - The stream replays the last N events, then goes live; heartbeat comments every 15 s.
@@ -191,6 +221,8 @@ Security: worker tokens are hashed in the database, scoped to one worker, rotate
 ## 11. Report delivery and E2EE
 
 Detailed contract in `docs/REPORT-DELIVERY.md`.
+
+Status: built, and `docs/REPORT-DELIVERY.md` has the details as built. Differences from the list below: the worker uploads one sealed HTML document, not a ZIP. PDF is the browser's print dialog and the ZIP is made in the browser. There is no download of the encrypted file. The passphrase-wrapped private key is given only to the signed-in owner of the run: anybody else needs the recovery kit file. A code allows 5 unlocks and 10 wrong codes lock it.
 
 - The browser creates an RSA-OAEP key pair; the private key is encrypted with the customer's report passphrase and stored as ciphertext.
 - The run claim includes the public key and key id.
@@ -221,6 +253,8 @@ Detailed contract in `docs/REPORT-DELIVERY.md`.
 - Stripe CLI for webhook forwarding; test cards; no live keys.
 - Playwright E2E against a controlled fixture target; no live scans without explicit approval.
 
+Status: there is no `worker:mock` script. `DEMO_MODE=1` on a local deployment starts an in-process demo worker (`apps/web/src/lib/mock-worker.ts`), and the tests play the worker through the real worker API. `docker compose` in `apps/web` starts MariaDB only. The tests use fake Resend, Stripe, DNS and HTTPS servers instead of Mailpit and the Stripe CLI: see `apps/web/tests/README.md`.
+
 ## 14. Migration from the current portal
 
 1. Keep `server.mjs` and `public/` as the local owner portal; do not restart or replace them during the live agent101 run.
@@ -240,6 +274,8 @@ Detailed contract in `docs/REPORT-DELIVERY.md`.
 - Crash: kill mock worker mid-run; lease recovery; no plaintext report in web storage; no double charge.
 - Performance: SSE with 50 concurrent viewers; queue 100 runs.
 
+Status: the tests are in `apps/web/tests` (unit, API and browser). They cover pricing, the ledger adding up, clean settlement, credit expiry, queue position and ETA, the target policy, the crypto envelope in Node and in the browser, Stripe webhooks against a fake Stripe server, ownership checks against a fake DNS server and a fake HTTPS site, the worker API, the customer journey in a browser, access to every admin route, hostile report HTML and a worker that dies in the middle of a run. Not covered: SSE (not built) and the performance tests.
+
 ## 16. Build order
 
 1. Scaffold `apps/web` with Next.js 16, TypeScript, Tailwind v4, Prisma, Auth.js, Stripe, Resend.
@@ -251,6 +287,8 @@ Detailed contract in `docs/REPORT-DELIVERY.md`.
 7. Admin pages, audit, abuse flags, monitoring.
 8. Staging deploy on the Linux droplet; Windows worker VM; end-to-end test.
 9. Production cutover.
+
+Status: steps 1 to 7 are built in `apps/web`, with these exceptions: SSE (step 4, polling instead), invoices (step 5) and monitoring (step 7). In step 6 the worker API, the sealed envelope, delivery codes and mail are built on the portal side; the state of the worker itself is in `worker/README.md` and `docs/WORKER-API.md`. Steps 8 and 9 are open.
 
 ## 17. Costs (web side)
 
@@ -272,6 +310,6 @@ Combined with the Windows worker ($50-200), fixed infrastructure is roughly $80-
 - **MySQL on the web droplet**: simple but a single point of failure; managed MySQL or a replica before paying customers depend on it.
 - **Next.js/Auth.js/Prisma versions**: pin exact versions; Next 16 params are Promises; Prisma 7.5 generated client import path; test upgrades on staging.
 - **Vercel alternative**: easier deploy but constraints on SSE, worker APIs and database; revisit after the MVP if traffic is low.
-- **E2EE key loss**: unrecoverable by design; warn at setup, require a recovery kit download.
+- **E2EE key loss**: unrecoverable by design; warn at setup, require a recovery kit download. As built: the warning is shown at setup and the kit download is offered and recommended, but not enforced. A lost passphrase can be answered by replacing the key for future reports (`/report-key`).
 - **Worker compromise**: no customer data on the VM; rotate model key; phase 2 local proxy.
 - **All-in-one alternative**: Next.js can run on the Windows VM, but it puts customer accounts on the same host as the scanner. Not recommended.

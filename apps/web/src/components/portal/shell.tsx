@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { logoutAction } from "@/app/actions/auth";
+import { BTN_PRIMARY } from "@/lib/ui";
 
 const nav = [
   ["dashboard", "/dashboard", "space_dashboard"],
@@ -34,7 +35,7 @@ export function PortalShell({
     <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:py-10">
       <aside className="lg:w-56 lg:shrink-0">
         <Link className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-slate-900" href="/">
-          <span className="flex h-7 w-7 items-center justify-center rounded-[2px] bg-slate-900 text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-[2px] bg-linear-to-br from-blue-600 to-blue-500 text-white">
             <Icon name="shield" size={16} />
           </span>
           HACKMYWEBSITE.AI
@@ -47,7 +48,9 @@ export function PortalShell({
                 key={key}
                 href={href}
                 className={`inline-flex shrink-0 items-center gap-2 rounded-[2px] px-3 py-2.5 text-sm transition ${
-                  active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-white hover:text-slate-900"
+                  active
+                    ? "bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-[0_10px_24px_-16px_rgba(37,99,235,0.55)]"
+                    : "text-slate-600 hover:bg-white hover:text-slate-900"
                 }`}
               >
                 <Icon name={icon} size={18} />
@@ -65,7 +68,24 @@ export function PortalShell({
             Admin
           </Link>
         ) : null}
-        <div className="mt-8 hidden border-t border-slate-200 pt-5 lg:block">
+        <div className="mt-8 hidden rounded-[2px] border border-slate-200 bg-white p-4 lg:block">
+          <p className="flex items-center gap-2 text-xs font-semibold text-slate-900">
+            <Icon name="shield_person" size={16} className="text-blue-700" />
+            We are on your side
+          </p>
+          <p className="mt-2 text-xs leading-5 text-slate-500">
+            We only test what you prove is yours, and only you can open the report.
+          </p>
+          <div className="mt-3 flex flex-col gap-1.5 text-xs">
+            <Link className="text-blue-700 hover:underline" href="/sample-report">
+              What a report looks like
+            </Link>
+            <a className="text-slate-500 hover:text-slate-900" href="mailto:hello@hackmywebsite.ai">
+              Questions? hello@hackmywebsite.ai
+            </a>
+          </div>
+        </div>
+        <div className="mt-6 hidden border-t border-slate-200 pt-5 lg:block">
           <p className="truncate text-sm font-medium text-slate-900">{name || email}</p>
           <p className="truncate text-xs text-slate-500">{email}</p>
           <form action={logoutAction} className="mt-3">
@@ -89,7 +109,16 @@ export function PortalShell({
               <Icon name="notifications" size={18} />
               {unread > 0 ? <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-blue-700" /> : null}
             </Link>
-            <Link href="/assessments/new" className="inline-flex items-center gap-2 rounded-[2px] bg-blue-700 px-3 py-2 text-sm font-medium text-white hover:bg-blue-800">
+            <form action={logoutAction} className="lg:hidden">
+              <button
+                type="submit"
+                aria-label="Sign out"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 hover:border-slate-400"
+              >
+                <Icon name="logout" size={18} />
+              </button>
+            </form>
+            <Link href="/assessments/new" className={`${BTN_PRIMARY} px-3 py-2 text-sm`}>
               <Icon name="add" size={16} />
               New
             </Link>

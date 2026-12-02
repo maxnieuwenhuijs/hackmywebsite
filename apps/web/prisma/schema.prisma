@@ -99,6 +99,7 @@ model User {
   emailVerified DateTime?
   image         String?
   role          Role      @default(USER)
+  sessionsValidFrom DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
@@ -217,6 +218,7 @@ model CreditLot {
   cents          Int
   remainingCents Int
   source         String
+  paymentId      String?
   expiresAt      DateTime
   createdAt      DateTime  @default(now())
 
@@ -250,6 +252,7 @@ model Payment {
   amountCents Int
   status     PaymentStatus @default(PENDING)
   invoiceUrl String?
+  paymentIntentId String? @unique
   raw        Json?
   createdAt  DateTime      @default(now())
 
@@ -284,6 +287,7 @@ model UserKey {
   encryptedPrivateKey String?   @db.Text
   kdfSalt             String?
   kdfIters            Int?
+  rotatedFrom         String?
   createdAt           DateTime  @default(now())
   revokedAt           DateTime?
 
@@ -295,7 +299,7 @@ model UserKey {
 model Worker {
   id           String       @id @default(cuid())
   name         String       @unique
-  tokenHash    String
+  tokenHash    String       @unique
   status       WorkerStatus @default(OFFLINE)
   version      String?
   capabilities Json?
@@ -338,6 +342,15 @@ model Run {
   leaseExpiresAt      DateTime?
   heartbeatAt         DateTime?
   cancelRequested     Boolean    @default(false)
+  attempts            Int        @default(0)
+  stopRequestedAt     DateTime?
+  stopReason          String?    @db.Text
+  stopActor           String?
+  // What the scanner called itself on the wire, as the worker reported it. Quoted in abuse replies.
+  scannerUserAgent    String?    @db.VarChar(300)
+  // Set when the ownership re-check at claim failed for a passing reason (lookup failed),
+  // cleared when it succeeds. Past 30 minutes the run is parked for verification.
+  ownershipRetrySince DateTime?
   error               String?    @db.Text
   coverage            Json?
   findings            Json?
@@ -359,6 +372,7 @@ model Run {
   @@index([status, queuedAt])
   @@index([userId, createdAt])
   @@index([workerId])
+  @@index([egressIp])
 }
 
 model RunAgent {
@@ -466,20 +480,30 @@ model AuditLog {
 
   @@index([createdAt])
   @@index([actor, action])
+  @@index([target])
 }
 
 model AbuseFlag {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   runId     String?
   userId    String?
+  host      String?
   reason    String
-  status    String   @default("open")
-  createdAt DateTime @default(now())
+  note      String?   @db.Text
+  status    String    @default("open")
+  ticketId  String?
+  createdBy String?
+  createdAt DateTime  @default(now())
+  clearedAt DateTime?
+  clearedBy String?
 
   run  Run?  @relation(fields: [runId], references: [id], onDelete: SetNull)
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   @@index([status, createdAt])
+  @@index([runId, status])
+  @@index([userId, status])
+  @@index([host, status])
 }
 
 model RunBriefing {
@@ -532,10 +556,16 @@ model EmailOutbox {
   error       String?   @db.Text
   createdAt   DateTime  @default(now())
   sentAt      DateTime?
+  lockedAt    DateTime?
+  nextAttemptAt DateTime?
+  expiresAt   DateTime?
+  dedupeKey   String?
 
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   @@index([status, createdAt])
+  @@index([status, nextAttemptAt])
+  @@index([dedupeKey])
   @@index([userId, createdAt])
 }
 
@@ -571,6 +601,7 @@ model EgressAssignment {
   @@index([runId, releasedAt])
   @@index([workerId, status])
   @@index([ip, status])
+  @@index([ip, assignedAt])
 }
 
 model EgressMetric {
@@ -593,4 +624,130 @@ model EgressMetric {
 model Setting {
   key   String @id
   value Json
+}
+
+// Proof that an account controlled a hostname at one moment. Written once when a
+// verification succeeds. Never updated except to revoke, and never deleted with the
+// user or the domain: it is the evidence behind every run (docs/ABUSE-RESPONSE.md).
+model OwnershipProof {
+  id            String    @id @default(cuid())
+  domainId      String?
+  userId        String?
+  accountEmail  String
+  hostname      String
+  method        String
+  evidence      Json
+  evidenceHash  String
+  scope         Json?
+  ip            String?
+  userAgent     String?
+  verifiedAt    DateTime
+  validUntil    DateTime
+  revokedAt     DateTime?
+  revokedBy     String?
+  revokedReason String?   @db.Text
+  createdAt     DateTime  @default(now())
+
+  runAuthorizations RunAuthorization[]
+
+  @@index([hostname, verifiedAt])
+  @@index([domainId, verifiedAt])
+  @@index([userId])
+}
+
+// The customer's authorization for one run: who asked for what, on which proof.
+// One row per run, written when the run is queued. runId is a plain reference on
+// purpose, so the record survives when the run or the account is removed.
+model RunAuthorization {
+  id               String    @id @default(cuid())
+  runId            String    @unique
+  userId           String?
+  accountEmail     String
+  hostname         String
+  url              String    @db.Text
+  tier             String
+  mode             String
+  aggressive       Boolean   @default(false)
+  statementVersion String
+  statementHash    String
+  statement        String    @db.Text
+  ownershipProofId String?
+  ownership        Json
+  ip               String?
+  userAgent        String?
+  acceptedAt       DateTime  @default(now())
+  recheckedAt      DateTime?
+  recheck          Json?
+  createdAt        DateTime  @default(now())
+
+  ownershipProof OwnershipProof? @relation(fields: [ownershipProofId], references: [id], onDelete: SetNull)
+
+  @@index([hostname, acceptedAt])
+  @@index([userId])
+}
+
+// One abuse notice (provider, target, CERT, law enforcement) and how it was handled.
+// Fields follow "Log fields (minimum)" in docs/ABUSE-RESPONSE.md. Kept two years.
+// runId and userId are plain references so a ticket stands on its own.
+model AbuseTicket {
+  id                String    @id @default(cuid())
+  reference         String    @unique
+  status            String    @default("open")
+  receivedAt        DateTime
+  channel           String
+  sender            String
+  senderDomain      String?
+  providerNoticeId  String?
+  deadlineAt        DateTime?
+  sourceIp          String?
+  target            String?
+  occurredAt        DateTime?
+  runId             String?
+  userId            String?
+  nature            String
+  rawMessage        String?   @db.MediumText
+  firstResponseAt   DateTime?
+  actionTaken       String?   @db.Text
+  runStoppedAt      DateTime?
+  authorizationType String?
+  authorizationAt   DateTime?
+  authorization     Json?
+  evidenceRef       String?   @db.Text
+  resolution        String?
+  resolvedAt        DateTime?
+  closedBy          String?
+  providerConfirmed Boolean   @default(false)
+  notes             String?   @db.Text
+  createdBy         String
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([status, deadlineAt])
+  @@index([sourceIp])
+  @@index([runId])
+  @@index([receivedAt])
+}
+
+// Per-address state of a scanner egress IP. A quarantined address is never handed to a run.
+model EgressIpState {
+  ip        String       @id
+  poolId    String?
+  status    EgressStatus @default(ACTIVE)
+  reason    String?      @db.Text
+  ticketId  String?
+  updatedBy String?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([status])
+}
+
+// Addresses we must not mail again: hard bounces, complaints, manual blocks.
+model EmailSuppression {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  reason    String
+  source    String?
+  detail    Json?
+  createdAt DateTime @default(now())
 }
