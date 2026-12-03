@@ -21,7 +21,7 @@ export async function topUpAction(formData: FormData) {
   if (provider === "stripe") {
     let checkoutUrl: string | null = null;
     try {
-      checkoutUrl = await createStripeTopup({ userId: user.id, email: user.email || "", cents: amount.cents });
+      checkoutUrl = await createStripeTopup({ userId: user.id, cents: amount.cents });
     } catch (error) {
       console.error("[wallet] checkout could not be started:", error instanceof Error ? error.message : error);
     }

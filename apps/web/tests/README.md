@@ -10,7 +10,9 @@ Three layers, all against a local stack that never touches the dev database, the
 
 `npm test` runs all three in that order.
 
-Test files are named after their area: `admin-`, `mail-`, `money-`, `runs-`, `sealed-`, `staff-` and `verify-`. Files without such a prefix are shared: `smoke`, `site-copy`, `abuse-contact`, `dev-flags`, `rate-limit` and the customer journey specs. The decisions the tests check (D1 to D27) are in `CONTRACT.md`. Three files check a scenario of `docs/SIMULATION-OPEN-DECISIONS.md`: `staff-2fa` checks S3c (the mandatory second factor for staff), `staff-roles` checks S3d (the three staff roles, the role matrix, the second approver above $100, the refusal of a request's own author, and both names in the audit row; `tests/unit/staff-roles.test.mjs` checks the lists, the matrix and the threshold without the app) and `role-mailbox-hardening` checks S4 (eight-digit role-mailbox codes, the wrong-code cap of 10 per host per 24 hours with its 15-minute pause, the split code quotas, the switch-off by an owner or staff only, and the alerts and audit rows of a pause).
+Test files are named after their area: `admin-`, `mail-`, `money-`, `runs-`, `sealed-`, `staff-` and `verify-`. Files without such a prefix are shared: `smoke`, `site-copy`, `abuse-contact`, `dev-flags`, `rate-limit` and the customer journey specs, and `invoice`, which has the name its scenario gives it. The decisions the tests check (D1 to D27) are in `CONTRACT.md`. Four files check a scenario of `docs/SIMULATION-OPEN-DECISIONS.md`: `staff-2fa` checks S3c (the mandatory second factor for staff), `staff-roles` checks S3d (the three staff roles, the role matrix, the second approver above $100, the refusal of a request's own author, and both names in the audit row; `tests/unit/staff-roles.test.mjs` checks the lists, the matrix and the threshold without the app), `role-mailbox-hardening` checks S4 (eight-digit role-mailbox codes, the wrong-code cap of 10 per host per 24 hours with its 15-minute pause, the split code quotas, the switch-off by an owner or staff only, and the alerts and audit rows of a pause), and `invoice` checks S3f as the owner decided it: VAT, invoices and credit notes through Stripe (Stripe Tax computes the VAT, Stripe issues the invoices and credit notes, the portal records them; `tests/unit/money-invoice-core.test.mjs` checks what is recorded of them without the app).
+
+Since S3f every Checkout top-up belongs to the account's Stripe Customer, asks Stripe Tax for the VAT and gets an invoice from Stripe, and a card refund of such a top-up is a credit note on that invoice. On the fake Stripe server the buyer is chosen when a session is paid: `POST /__sessions/:id/complete` with `buyer: { country, name, businessName, taxId, ... }`, or the fields on its checkout page. Without a buyer it is the address the customer already has, or a buyer in the United States, who pays no VAT: suites that do not test VAT keep their amounts. A Dutch buyer pays 21% VAT; a buyer elsewhere in the EU with a VAT number gets the reverse charge. A paid session with an invoice sends `invoice.finalized` and `invoice.paid` after `checkout.session.completed`, and a credit note sends `credit_note.created` and `charge.refunded`. The card refund that a credit note makes carries no reason (Stripe's credit notes have their own), and the portal puts its reference (`kind`, `paymentId`, `refundId`) on it afterwards; `/__state` lists `customers`, `invoices` and `creditNotes` next to the refunds.
 
 Staff have three roles (S3d, `src/lib/staff-roles.ts`). A test that moves money above $100 as staff asks first and approves second: the form answers `?ok=approval-requested` ("Waiting for a second approver."), the request is a `MoneyApproval` row, and a different admin posts the form marked `data-approval-approve="<id>"` on `/admin/payments` (`approveWaiting` in `tests/api/money-admin.test.mjs`). Up to $100 the action acts at once, as before. A form that a role may not use answers 303 to `/admin/not-allowed?action=<key>` and writes a `staff.refused` audit row.
 
@@ -30,13 +32,15 @@ After a schema change, also regenerate the client (`npx prisma generate`) and re
 
 A change to the app's environment in `env.mjs` (`APP_ENV`, for example a staff list) needs a restart of the whole stack: `stack.mjs` reads `APP_ENV` once when it starts, and `next dev` restarts its server in place with the environment it was started with, so touching `next.config.ts` does not pick up a new variable.
 
+A change to `fake-stripe.mjs` needs no restart: the fake Stripe server keeps its state and loads its behaviour from the file again on the first request after the file changed (`GET /__health` reports the `behaviour` it answers with). A version that does not load is skipped and the previous one keeps answering. The other fake servers are loaded once, when the stack starts.
+
 `tests/support/stack.mjs` starts everything in one process tree:
 
 | Part | Address | Stands in for |
 |---|---|---|
 | The app in dev mode (`next dev`) | http://localhost:3124 | |
 | Fake Resend (`fake-resend.mjs`) | http://127.0.0.1:3199 | the Resend API: every mail the app sends is captured here |
-| Fake Stripe (`fake-stripe.mjs`) | http://127.0.0.1:3198 | the Stripe API, the hosted checkout page and signed webhooks |
+| Fake Stripe (`fake-stripe.mjs`) | http://127.0.0.1:3198 | the Stripe API (customers, Checkout, Stripe Tax, invoices, credit notes, refunds), the hosted checkout page, the invoice PDFs and signed webhooks |
 | Fake DNS (`fake-dns.mjs`) | udp://127.0.0.1:18053, control on http://127.0.0.1:18054 | the DNS that ownership checks ask |
 | Fake HTTPS site (`fake-site.mjs`) | https on 127.0.0.1:18443, control on http://127.0.0.1:18444 | customer websites, with a throwaway certificate authority |
 
@@ -69,7 +73,7 @@ The stack prints its log to the terminal. When it is started in the background w
 | `mail.mjs` | `waitForMail({ to, subject, since })`, `inbox`, `expectNoMail`, `linkFrom`, `matchFrom`, `flushOutbox()` |
 | `jobs.mjs` | `runJob(name)`: run one background job now (`email`, `runs`, `credits`, `verification`, `retention`) |
 | `fake-resend.mjs` | The fake Resend server. Recipients `fail-422@`, `fail-500@` and `flaky-N@` simulate provider errors |
-| `fake-stripe.mjs` | The fake Stripe server: Checkout Sessions, a checkout page with buttons to pay or cancel, refunds, signed webhooks, and failures on request |
+| `fake-stripe.mjs` | The fake Stripe server: customers, Checkout Sessions with automatic tax and invoice creation, a checkout page with buttons to pay or cancel, invoices with numbers and PDFs, credit notes, refunds, signed webhooks, failures on request, and a changed PDF on request (`POST /__pdf/invoices/:id`) |
 | `fake-dns.mjs`, `fake-site.mjs`, `verify-stack.mjs` | The fake DNS server and the fake HTTPS site, their ports, and `publishValueFor(domain)` |
 | `db.mjs` | `prisma` bound to `hmw_test`, `disconnect()` |
 | `factories.mjs` | `uniqueEmail`, `uniqueHost`, `createCustomer`, `addBalance`, `createVerifiedDomain`, `createUserKey`, `createSealedReport` |

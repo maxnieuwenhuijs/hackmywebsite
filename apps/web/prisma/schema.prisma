@@ -104,6 +104,9 @@ model User {
   image         String?
   role          Role      @default(USER)
   sessionsValidFrom DateTime?
+  // The Stripe Customer of this account (S3f): created with the first card top-up and reused for every
+  // later one, so the billing name, address and VAT number entered in Checkout stay with the account.
+  stripeCustomerId String? @unique
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
@@ -277,6 +280,10 @@ model Refund {
   amountCents Int
   reason     String
   status     String
+  // What went back to the card, VAT included, when that differs from amountCents (S3f): a refund of a
+  // top-up with an invoice is a Stripe credit note, which also returns the refunded part's share of the
+  // VAT. Null: the card got amountCents. The wallet and the ledger always move amountCents.
+  cardCents  Int?
   createdAt  DateTime @default(now())
 
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -836,4 +843,80 @@ model MoneyApproval {
   @@index([status, createdAt])
   @@index([userId, status])
   @@index([refundId])
+}
+
+// The Stripe invoice of one paid card top-up (S3f). Stripe computes the VAT (Stripe Tax), numbers,
+// renders and keeps the invoice; this row records what was issued, once: the number, the amounts, the
+// links and the SHA-256 of the PDF as it was first fetched. Nothing in it changes after it is written,
+// except that a PDF hash that could not be taken at first is filled in later. paymentId and userId are
+// plain references on purpose, so the record outlives the payment and the account (D11: 7 years).
+model Invoice {
+  id               String    @id @default(cuid())
+  stripeInvoiceId  String    @unique
+  paymentId        String    @unique
+  userId           String
+  stripeCustomerId String?
+  number           String
+  // Stripe's status when it was recorded: paid.
+  status           String
+  currency         String
+  // Without VAT: what the wallet was credited.
+  subtotalCents    Int
+  taxCents         Int
+  // With VAT: what the card was charged.
+  totalCents       Int
+  // vat | reverse_charge | none
+  taxTreatment     String
+  customerName     String?
+  customerCountry  String?
+  customerTaxId    String?
+  // The invoice line that a credit note credits.
+  lineItemId       String?
+  hostedUrl        String?   @db.Text
+  pdfUrl           String?   @db.Text
+  pdfSha256        String?
+  pdfBytes         Int?
+  pdfHashedAt      DateTime?
+  issuedAt         DateTime
+  createdAt        DateTime  @default(now())
+
+  creditNotes CreditNote[]
+
+  @@index([userId, issuedAt])
+}
+
+// A Stripe credit note on one of those invoices (S3f): unused credit refunded to the card. It credits the
+// refunded amount plus its share of the VAT; the invoice itself does not change. refundId is our Refund
+// row when the portal made it, null for a credit note made in the Stripe Dashboard. Written once, like
+// the invoice, and kept with it.
+model CreditNote {
+  id                 String    @id @default(cuid())
+  stripeCreditNoteId String    @unique
+  invoiceId          String
+  paymentId          String
+  userId             String
+  refundId           String?   @unique
+  number             String
+  status             String
+  currency           String
+  // Without VAT: the credit that left the wallet.
+  subtotalCents      Int
+  taxCents           Int
+  // With VAT: the credit note total.
+  totalCents         Int
+  // What Stripe sent back to the card for it.
+  refundCents        Int
+  stripeRefundId     String?
+  pdfUrl             String?   @db.Text
+  pdfSha256          String?
+  pdfBytes           Int?
+  pdfHashedAt        DateTime?
+  issuedAt           DateTime
+  createdAt          DateTime  @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+
+  @@index([invoiceId])
+  @@index([stripeRefundId])
+  @@index([userId, issuedAt])
 }

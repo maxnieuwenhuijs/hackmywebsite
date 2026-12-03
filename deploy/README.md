@@ -101,9 +101,26 @@ Sign-in needs working mail. Without `RESEND_API_KEY` nobody can sign in, staff i
 ## Stripe
 
 1. Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. Checkout is offered only when both are set. Without both the wallet takes no payments.
-2. Register a webhook in Stripe for `https://<your-domain>/api/webhooks/stripe` with these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.succeeded`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed` and `refund.failed`.
+2. Register a webhook in Stripe for `https://<your-domain>/api/webhooks/stripe` with these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.succeeded`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed`, `refund.failed`, `invoice.finalized`, `invoice.paid` and `credit_note.created`. An endpoint that was registered before the last three were added needs them added.
 3. No product or price has to be created in Stripe: the amount travels with each Checkout Session.
 4. Start with test keys and a test card, and check that the balance appears on `/wallet` and the payment on `/admin/payments`.
+
+### VAT, invoices and credit notes (S3f)
+
+Stripe does all of it; the portal numbers and renders nothing itself.
+
+- Every account gets one Stripe Customer at its first card top-up (`User.stripeCustomerId`), and every later top-up reuses it. Checkout saves the billing address, the name and a business's VAT number on it.
+- Stripe Tax computes the VAT (`automatic_tax`). The top-up price is sent tax-exclusive, so the customer pays the amount plus VAT and the wallet is credited the amount without VAT. A business can enter its VAT number in Checkout (`tax_id_collection`); Stripe checks its format before the payment, and Stripe Tax applies the EU reverse charge to a valid one. A number Stripe refuses never reaches the portal.
+- Stripe issues an invoice for every Checkout top-up (`invoice_creation`), with Stripe's number and PDF. The portal records it (`Invoice`: Stripe's id, the number, the amounts with and without VAT, the links to the hosted invoice and the PDF, and the SHA-256 of the PDF as it was first fetched) from the session, `invoice.finalized` and `invoice.paid`. A recorded invoice is never changed. If one is missing on `/admin/payments`, "Fetch the invoice from Stripe" records it.
+- A refund of unused credit from a top-up with an invoice is a Stripe credit note on that invoice, with `refund_amount`: it credits the refunded amount plus its share of the VAT and refunds that to the card. The wallet and the ledger move the amount without VAT, the invoice does not change, and the portal records the credit note (`CreditNote`) next to its invoice. Above $100 the refund still waits for a second approver, and the credit note is made only when the money moves on approval. A top-up without an invoice (paid before invoices, or through the local dev provider) is refunded as before.
+- Clean-result credits and manual adjustments move wallet balance only. They make no credit note.
+- Stripe keeps the invoices and credit notes; the retention of 7 years (D11) is Stripe's. The portal's `Invoice` and `CreditNote` rows refer to the payment and the account by id only, so they stay when those go.
+
+Only the owner can do the following, in the Stripe Dashboard and with the accountant. Without the first step every checkout fails, because Checkout asks for automatic tax.
+
+1. Switch on Stripe Tax (Settings, Tax): the business (head office) address in the Netherlands, the Dutch VAT registration and any other registrations, the default product tax code for the prepaid balance, and how cross-border sales to consumers are taxed. The portal sends the price as tax-exclusive itself.
+2. Set the invoice details (Settings, Billing, Invoices): the business name and address, the Dutch VAT number as the account tax ID shown on invoices, the invoice numbering (a prefix and a sequence, sequential across the account), a default footer if one is needed, and whether Stripe emails invoices, receipts and credit notes to customers.
+3. Have the accountant confirm the VAT treatment before the first paid invoice: VAT on a prepaid balance at the moment of the top-up, 21% Dutch VAT for consumers, the reverse charge for EU businesses with a valid VAT number (Stripe checks the format, and the registry asynchronously), no VAT outside the EU, and the text Stripe prints on a reverse-charge invoice. Then check one invoice and one credit note made with test keys.
 
 ## Abuse contact
 

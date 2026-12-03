@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
+import { describeTax } from "@/lib/invoice-core";
 import { MIN_TOPUP_CENTS, TOPUP_PRESETS, availableCents, formatSignedUsd, formatUsd } from "@/lib/pricing";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { cancelStripeCheckout, paymentProvider, resyncStripePayment } from "@/lib/stripe-payments";
@@ -145,7 +146,7 @@ export default async function WalletPage({
 
   const page = Math.max(1, Math.min(10_000, Math.floor(Number(params.ledger)) || 1));
   const now = Date.now();
-  const [lots, usedLots, payments, refunds, ledgerCount, ledger, reviews] = await Promise.all([
+  const [lots, usedLots, payments, refunds, ledgerCount, ledger, reviews, invoices] = await Promise.all([
     prisma.creditLot.findMany({
       where: { userId: user.id, remainingCents: { gt: 0 } },
       orderBy: [{ expiresAt: "asc" }, { createdAt: "asc" }],
@@ -165,6 +166,13 @@ export default async function WalletPage({
       include: { run: { select: { id: true, host: true } } },
     }),
     prisma.refund.findMany({ where: { userId: user.id, status: "pending_review" }, select: { amountCents: true } }),
+    // Stripe's invoices of the card top-ups, each with the credit notes of its refunds (S3f).
+    prisma.invoice.findMany({
+      where: { userId: user.id },
+      orderBy: [{ issuedAt: "desc" }, { id: "desc" }],
+      take: 12,
+      include: { creditNotes: { orderBy: { issuedAt: "asc" } } },
+    }),
   ]);
   const available = availableCents(wallet);
   const pages = Math.max(1, Math.ceil(ledgerCount / LEDGER_PAGE_SIZE));
@@ -203,7 +211,11 @@ export default async function WalletPage({
         title="Where your money goes"
         open={!wallet || wallet.balanceCents === 0}
         items={[
-          { icon: "add_card", title: "Top up", text: "Add credit from $50. Each top-up can be used for 42 days. What is left of it after that expires." },
+          {
+            icon: "add_card",
+            title: "Top up",
+            text: "Add credit from $50, excluding VAT. Each top-up can be used for 42 days. What is left of it after that expires.",
+          },
           { icon: "lock_clock", title: "Hold", text: "When you queue a run, its budget cap is held. A run can never cost more than that." },
           {
             icon: "undo",
@@ -266,7 +278,12 @@ export default async function WalletPage({
                 <p className="mt-1">Held {formatUsd(wallet?.heldCents || 0)}</p>
               </div>
             </div>
-            <div className="mt-6 flex flex-wrap gap-2">
+            {provider === "stripe" ? (
+              <p className="mt-6 text-xs leading-5 text-slate-500" data-vat-note>
+                Amounts exclude VAT. Where VAT applies, Stripe adds it at checkout, and your balance gets the amount you choose.
+              </p>
+            ) : null}
+            <div className={`${provider === "stripe" ? "mt-3" : "mt-6"} flex flex-wrap gap-2`}>
               {TOPUP_PRESETS.map((cents) => (
                 <form key={cents} action={topUpAction}>
                   <input type="hidden" name="amountCents" value={cents} />
@@ -282,7 +299,9 @@ export default async function WalletPage({
             </div>
             <form action={topUpAction} className="mt-4 flex flex-wrap items-end gap-2 border-t border-slate-100 pt-4">
               <label className="block">
-                <span className="text-xs font-medium text-slate-700">Custom amount (USD)</span>
+                <span className="text-xs font-medium text-slate-700">
+                  Custom amount (USD){provider === "stripe" ? ", excluding VAT" : ""}
+                </span>
                 <input
                   name="amountUsd"
                   type="number"
@@ -300,6 +319,11 @@ export default async function WalletPage({
               </button>
               <span className="pb-2 text-xs text-slate-500">Minimum $50. {providerNote}</span>
             </form>
+            {provider === "stripe" ? (
+              <p className="mt-3 text-xs leading-5 text-slate-500">
+                Stripe issues an invoice for every top-up, listed under Invoices. A business can enter its VAT number at checkout.
+              </p>
+            ) : null}
           </div>
 
           <div className="rounded-[2px] border border-slate-200 bg-white">
@@ -432,6 +456,62 @@ export default async function WalletPage({
                   );
                 })}
               </div>
+            )}
+          </div>
+          <div className="rounded-[2px] border border-slate-200 bg-white p-5" data-invoices={invoices.length}>
+            <h2 className="text-sm font-semibold text-slate-900">Invoices</h2>
+            <p className="mt-1 text-xs leading-5 text-slate-500">
+              Stripe issues an invoice for every card top-up and a credit note for every refund to your card. The total includes
+              VAT where it applies; your balance shows the amount without it.
+            </p>
+            {invoices.length === 0 ? (
+              <p className="mt-2 text-sm text-slate-500">No invoices yet.</p>
+            ) : (
+              <ul className="mt-3 space-y-3">
+                {invoices.map((invoice) => (
+                  <li key={invoice.id} className="text-xs" data-invoice={invoice.number}>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-slate-700">{invoice.number}</span>
+                      <span className="font-mono text-slate-700">{formatUsd(invoice.totalCents)}</span>
+                    </div>
+                    <p className="mt-0.5 text-slate-500">
+                      {invoice.issuedAt.toLocaleDateString("en-GB")} · {describeTax(invoice)}
+                    </p>
+                    <p className="mt-1 flex gap-3">
+                      {invoice.hostedUrl ? (
+                        <a className="text-blue-700 hover:underline" href={invoice.hostedUrl} target="_blank" rel="noopener noreferrer" aria-label={`View invoice ${invoice.number}`}>
+                          View
+                        </a>
+                      ) : null}
+                      {invoice.pdfUrl ? (
+                        <a className="text-blue-700 hover:underline" href={invoice.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of invoice ${invoice.number}`}>
+                          PDF
+                        </a>
+                      ) : null}
+                    </p>
+                    {invoice.creditNotes.map((note) => (
+                      <div key={note.id} className="mt-2 border-l-2 border-slate-200 pl-2" data-credit-note={note.number}>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="font-mono text-slate-700">{note.number}</span>
+                          <span className="font-mono text-slate-700">{formatUsd(note.totalCents)}</span>
+                        </div>
+                        <p className="mt-0.5 text-slate-500">
+                          Credit note, {note.issuedAt.toLocaleDateString("en-GB")} · {describeTax({ ...note, taxTreatment: invoice.taxTreatment })}, back to
+                          your card
+                          {note.pdfUrl ? (
+                            <>
+                              {" · "}
+                              <a className="text-blue-700 hover:underline" href={note.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of credit note ${note.number}`}>
+                                PDF
+                              </a>
+                            </>
+                          ) : null}
+                        </p>
+                      </div>
+                    ))}
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         </aside>

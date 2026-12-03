@@ -186,6 +186,8 @@ All S3 scenarios share the rule: **no silent data destruction and every staff ac
 
 **Decision:** before the first paid invoice, issue compliant invoices and credit notes. The exact VAT treatment is confirmed by the accountant; the simulation assumes NL VAT 21% and EU B2B reverse charge. Invoices are immutable, numbered sequentially per year (`2026-0001`), and credit notes are linked (`2026-0001-C1`).
 
+**Owner decision, 3 December 2026:** invoices, credit notes and VAT go through Stripe. Stripe Tax computes the VAT, including the EU reverse charge; Stripe issues the invoices and the credit notes; the portal records them and links to Stripe's PDF. Stripe's numbering and PDF replace the own numbering (`2026-0001`, `2026-0001-C1`) and the own PDF described here. Amounts are in US dollars, like the wallet.
+
 **Simulated success transcript**
 
 1. Customer tops up EUR 250. Invoice `2026-0001` contains seller/buyer names and addresses, VAT IDs, line item, VAT amount, total, payment reference and the Stripe payment id.

@@ -10,6 +10,7 @@ import {
   isTopupSession,
   selectPaymentProvider,
   serverAppUrl,
+  sessionInvoiceId,
   sessionPaymentIntentId,
   sessionPaymentRef,
   stripeApiBase,
@@ -70,11 +71,11 @@ test("the return address is read at run time and has no trailing slash", () => {
 });
 
 test("what we ask Checkout for: our payment, cards only, US dollars, the amount in cents", () => {
-  const params = buildCheckoutParams({ paymentId: "pay_1", userId: "user_1", email: "a@b.test", cents: 25_050, appUrl: "https://app.example.com/" });
+  const params = buildCheckoutParams({ paymentId: "pay_1", userId: "user_1", cents: 25_050, appUrl: "https://app.example.com/", customerId: "cus_1" });
   assert.equal(params.mode, "payment");
   assert.deepEqual(params.allowed_payment_method_types, ["card"], "a card payment is final when Checkout completes");
   assert.deepEqual(params.adaptive_pricing, { enabled: false }, "always charged in US dollars");
-  assert.equal(params.customer_email, "a@b.test");
+  assert.equal(params.customer, "cus_1");
   assert.equal(params.client_reference_id, "pay_1");
   assert.equal(params.line_items.length, 1);
   assert.deepEqual(
@@ -88,15 +89,25 @@ test("what we ask Checkout for: our payment, cards only, US dollars, the amount 
   assert.equal(params.cancel_url, "https://app.example.com/wallet?topup=cancelled&payment=pay_1");
 });
 
-test("nothing internal reaches the Checkout page or the receipt", () => {
-  const text = JSON.stringify(buildCheckoutParams({ paymentId: "p", userId: "u", email: "a@b.test", cents: 5000, appUrl: "http://x" }));
+test("nothing internal reaches the Checkout page, the receipt or the invoice", () => {
+  const text = JSON.stringify(buildCheckoutParams({ paymentId: "p", userId: "u", cents: 5000, appUrl: "http://x", customerId: "cus_1" }));
   assert.doesNotMatch(text, /12\.5|markup|internal|cost/i);
   assert.match(text, /expires 42 days after this top-up/);
 });
 
-test("no email, no customer_email", () => {
-  const params = buildCheckoutParams({ paymentId: "p", userId: "u", email: "", cents: 5000, appUrl: "http://x" });
-  assert.equal("customer_email" in params, false);
+test("VAT and the invoice are Stripe's (S3f): the account's customer, tax on top, VAT numbers, an invoice of the payment", () => {
+  const params = buildCheckoutParams({ paymentId: "pay_1", userId: "user_1", cents: 10_000, appUrl: "https://app.example.com", customerId: "cus_1" });
+  const reference = { kind: TOPUP_KIND, paymentId: "pay_1", userId: "user_1", topupCents: "10000" };
+  assert.equal(params.customer, "cus_1", "one Stripe Customer per account, reused");
+  assert.equal("customer_email" in params, false, "Stripe refuses customer_email next to customer");
+  assert.deepEqual(params.customer_update, { address: "auto", name: "auto" }, "the address reaches Stripe Tax and the customer; tax ID collection needs the name");
+  assert.deepEqual(params.automatic_tax, { enabled: true }, "Stripe Tax computes the VAT");
+  assert.deepEqual(params.tax_id_collection, { enabled: true }, "a business can enter its VAT number");
+  assert.equal(params.line_items[0].price_data.tax_behavior, "exclusive", "VAT comes on top: the wallet is credited the amount itself");
+  assert.equal(params.invoice_creation.enabled, true, "Stripe issues the invoice of the payment");
+  assert.deepEqual(params.invoice_creation.invoice_data.metadata, reference, "the invoice carries our reference");
+  assert.deepEqual(params.invoice_creation.invoice_data.custom_fields, [{ name: "Payment reference", value: "pay_1" }]);
+  assert.deepEqual(params.invoice_creation.invoice_data.rendering_options, { amount_tax_display: "exclude_tax" });
 });
 
 test("a paid session that agrees with our payment is credited", () => {
@@ -136,6 +147,9 @@ test("reading our reference and the payment intent from a session", () => {
   assert.equal(sessionPaymentIntentId(paid()), "pi_test_1");
   assert.equal(sessionPaymentIntentId(paid({ payment_intent: { id: "pi_obj" } })), "pi_obj");
   assert.equal(sessionPaymentIntentId(paid({ payment_intent: null })), null);
+  assert.equal(sessionInvoiceId(paid({ invoice: "in_1" })), "in_1");
+  assert.equal(sessionInvoiceId(paid({ invoice: { id: "in_obj" } })), "in_obj");
+  assert.equal(sessionInvoiceId(paid()), null, "a session from before invoices names none");
 });
 
 test("fake Stripe helpers: the form parser and the signature format", () => {

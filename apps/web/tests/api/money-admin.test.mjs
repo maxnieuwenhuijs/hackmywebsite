@@ -269,7 +269,10 @@ test("refunding a card payment sends the money back through Stripe, and Stripe's
   const partly = await postForm(admin, pageFor(user.email), `value="${payment.id}"`, { amountUsd: "20", reason: "Customer asked for it" });
   assert.equal(partly.location, "/admin/payments?ok=refunded");
   const sent = await refundsAtStripe(payment.id);
-  assert.deepEqual(sent.map((refund) => [refund.amount, refund.payment_intent, refund.reason]), [[2000, payment.paymentIntentId, "requested_by_customer"]]);
+  assert.deepEqual(sent.map((refund) => [refund.amount, refund.payment_intent]), [[2000, payment.paymentIntentId]]);
+  // A card top-up has a Stripe invoice since S3f, so the refund is a credit note on it and the card refund is that credit note's.
+  const notes = (await fakeStripe("/__state")).creditNotes.filter((note) => note.metadata?.paymentId === payment.id);
+  assert.deepEqual(notes.map((note) => note.refunds.map((refund) => refund.refund)), [[sent[0].id]]);
 
   await settle(); // Stripe reports the refund back through the webhook as well.
   let state = await assertBooks(user.id);

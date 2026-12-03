@@ -103,7 +103,11 @@ test("starting a top-up creates our payment and a session for exactly that payme
   assert.equal(sent.mode, "payment");
   assert.deepEqual(sent.allowed_payment_method_types, ["card"]);
   assert.deepEqual(sent.adaptive_pricing, { enabled: "false" });
-  assert.equal(sent.customer_email, email);
+  // Since S3f the session belongs to the account's own Stripe Customer, which carries the email: Stripe refuses customer_email next to it.
+  const account = await prisma.user.findUniqueOrThrow({ where: { id: user.id } });
+  assert.equal(sent.customer, account.stripeCustomerId);
+  assert.equal(sent.customer_email, undefined);
+  assert.equal((await fakeStripe("/__state")).customers.find((customer) => customer.id === account.stripeCustomerId)?.email, email);
   assert.equal(sent.client_reference_id, payment.id);
   assert.deepEqual(sent.line_items.map((item) => [item.quantity, item.price_data.currency, item.price_data.unit_amount]), [["1", "usd", "5000"]]);
   const reference = { kind: "hmw_topup", paymentId: payment.id, userId: user.id, topupCents: "5000" };
@@ -126,6 +130,9 @@ test("paying credits the wallet once: balance, a 42-day lot, a TOPUP row, a noti
   assert.deepEqual(done.results.map((result) => [result.type, result.status]), [
     ["charge.succeeded", 200],
     ["checkout.session.completed", 200],
+    // Since S3f Stripe issues the invoice of the payment and reports it too (tests/api/invoice.test.mjs).
+    ["invoice.finalized", 200],
+    ["invoice.paid", 200],
   ]);
   assert.equal(done.results[1].body.result, "credited");
 

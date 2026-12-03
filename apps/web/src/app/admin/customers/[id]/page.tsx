@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { STAFF_VIEW_ACTIONS, recordStaffView, requireAdmin, staffCan, staffRoleOf } from "@/lib/authz";
 import { isOpenRun, methodLabel } from "@/lib/abuse";
 import { prisma } from "@/lib/db";
+import { describeTax } from "@/lib/invoice-core";
 import { formatUsd } from "@/lib/pricing";
 import { runHasReport } from "@/lib/report-bundle";
 import { secondFactorSummary } from "@/lib/staff-2fa";
@@ -220,6 +221,17 @@ export default async function AdminCustomerPage({
         })
       : []
     ).map((row) => [row.target, row] as const),
+  );
+
+  // Stripe's invoice of each card top-up on this page, with the credit notes of its refunds (S3f).
+  const invoices = new Map(
+    (payments.length
+      ? await prisma.invoice.findMany({
+          where: { paymentId: { in: payments.map((payment) => payment.id) } },
+          include: { creditNotes: { orderBy: { issuedAt: "asc" } } },
+        })
+      : []
+    ).map((invoice) => [invoice.paymentId, invoice] as const),
   );
 
   const balance = user.wallet?.balanceCents || 0;
@@ -654,19 +666,44 @@ export default async function AdminCustomerPage({
             <Empty>No payment yet.</Empty>
           ) : (
             <div className="divide-y divide-slate-100">
-              {payments.map((payment) => (
+              {payments.map((payment) => {
+                const invoice = invoices.get(payment.id) ?? null;
+                return (
                 <div key={payment.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-medium text-slate-900">{formatUsd(payment.amountCents)}</p>
                     <p className="text-xs text-slate-500">
                       {payment.provider}, {utc(payment.createdAt)}
                     </p>
+                    {invoice ? (
+                      <div className="mt-1 text-xs leading-5 text-slate-500" data-invoice={invoice.number}>
+                        <p>
+                          Invoice <span className="font-mono text-slate-700">{invoice.number}</span>: {describeTax(invoice)}, {formatUsd(invoice.totalCents)} charged.{" "}
+                          {invoice.pdfUrl ? (
+                            <a className={LINK} href={invoice.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of invoice ${invoice.number}`}>
+                              PDF
+                            </a>
+                          ) : null}
+                        </p>
+                        {invoice.creditNotes.map((note) => (
+                          <p key={note.id} data-credit-note={note.number}>
+                            Credit note <span className="font-mono text-slate-700">{note.number}</span>: {formatUsd(note.refundCents)} back to the card.{" "}
+                            {note.pdfUrl ? (
+                              <a className={LINK} href={note.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of credit note ${note.number}`}>
+                                PDF
+                              </a>
+                            ) : null}
+                          </p>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
                   <StatusChip tone={payment.status === "PAID" ? "good" : payment.status === "PENDING" ? "wait" : payment.status === "FAILED" ? "bad" : "neutral"}>
                     {humanize(payment.status)}
                   </StatusChip>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </Section>

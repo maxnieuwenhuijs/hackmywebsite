@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { requireAdmin, staffCan } from "@/lib/authz";
 import { prisma } from "@/lib/db";
+import { describeTax } from "@/lib/invoice-core";
 import { approvalLapsed, askedBy, waitingApprovals, waitingCreditApprovals } from "@/lib/money-approvals";
 import { availableCents, formatUsd } from "@/lib/pricing";
 import { APPROVAL_LIFETIME_DAYS, STAFF_ROLE_LABELS, WAITING_FOR_APPROVAL, formatThreshold } from "@/lib/staff-roles";
@@ -58,6 +59,7 @@ const OK: Record<string, string> = {
   // The exact sentence of S3d: the money action waits, nothing moved.
   "approval-requested": WAITING_FOR_APPROVAL,
   "approval-rejected": "Rejected. Nothing moved. The rejection and your note are in the audit log.",
+  "invoice-recorded": "Stripe had the invoice of this top-up. It is recorded now and listed with the payment.",
 };
 
 const ERROR: Record<string, string> = {
@@ -84,6 +86,9 @@ const ERROR: Record<string, string> = {
   "approval-pending": "A request to approve this credit already waits for a second approver. Nothing changed.",
   "approved-not-sent": "Approved, but Stripe did not accept the refund. The credit is back in the wallet and no money was sent. Ask for the refund again to try once more.",
   "reject-note": "Write a short note on why, for the audit log.",
+  "invoice-waiting": "Stripe has not issued the invoice of this top-up yet. Nothing changed. Try again in a minute.",
+  "invoice-pending":
+    "Stripe has not finished the invoice of this top-up yet, and a refund to the card is made as a credit note on it. Nothing moved. Try again in a minute.",
   failed: "That did not work. Nothing changed.",
 };
 
@@ -202,15 +207,18 @@ export default async function AdminPaymentsPage({
   const now = new Date();
 
   const ids = payments.map((payment) => payment.id);
-  const [lots, refunds] = ids.length
+  const [lots, refunds, invoiceRows] = ids.length
     ? await Promise.all([
         prisma.creditLot.findMany({ where: { paymentId: { in: ids } }, select: { paymentId: true, remainingCents: true } }),
         prisma.refund.findMany({
           where: { paymentId: { in: ids }, status: { in: ["pending", "succeeded", "failed", "failed_handled"] } },
           select: { paymentId: true, amountCents: true, status: true },
         }),
+        // Stripe's invoice of each card top-up and the credit notes of its refunds (S3f).
+        prisma.invoice.findMany({ where: { paymentId: { in: ids } }, include: { creditNotes: { orderBy: { issuedAt: "asc" } } } }),
       ])
-    : [[], []];
+    : [[], [], []];
+  const invoices = new Map(invoiceRows.map((invoice) => [invoice.paymentId, invoice]));
   const lotLeft = new Map<string, number>();
   for (const lot of lots) if (lot.paymentId) lotLeft.set(lot.paymentId, (lotLeft.get(lot.paymentId) ?? 0) + lot.remainingCents);
   const refunded = new Map<string, number>();
@@ -289,7 +297,7 @@ export default async function AdminPaymentsPage({
       <PageHeader
         eyebrow="Payments"
         title="Money in and out."
-        lead="Top-ups with their state at the payment provider, refunds of unused credit, refunds that did not arrive, card disputes, clean-result credits that wait for a decision and manual corrections. Every action on this page is written to the audit log."
+        lead="Top-ups with their state at the payment provider and Stripe's invoices and credit notes, refunds of unused credit, refunds that did not arrive, card disputes, clean-result credits that wait for a decision and manual corrections. Every action on this page is written to the audit log."
       />
       <FlashFromParams params={params} ok={OK} error={ERROR} />
 
@@ -578,6 +586,10 @@ export default async function AdminPaymentsPage({
                     : 0;
                 const card = payment.provider === "stripe";
                 const noCardRefund = card && failedBefore.has(payment.id);
+                const invoice = invoices.get(payment.id) ?? null;
+                const raw = metaOf(payment.raw);
+                // A Checkout top-up since S3f asks Stripe for an invoice: one that is not recorded yet is shown, with a way to fetch it.
+                const invoiceMissing = !invoice && card && payment.status !== "PENDING" && payment.status !== "FAILED" && raw.invoicing === true;
                 return (
                   <tbody key={payment.id} id={`payment-${payment.id}`} className="scroll-mt-6 border-t border-slate-100 first:border-t-0">
                     <tr className="align-top">
@@ -627,6 +639,9 @@ export default async function AdminPaymentsPage({
                               {card
                                 ? "The credit leaves the wallet first, then Stripe returns the money to the card."
                                 : "This payment did not go through Stripe: the credit is removed, no money is sent."}{" "}
+                              {invoice
+                                ? `Stripe makes the refund a credit note on invoice ${invoice.number}, which also returns the VAT on the refunded amount. The invoice itself does not change. `
+                                : ""}
                               Above {formatThreshold()} the refund waits for a second approver with the Admin role, and nothing moves before that.
                             </p>
                           </details>
@@ -640,6 +655,65 @@ export default async function AdminPaymentsPage({
                             <button type="submit" className={`${BTN_SECONDARY} px-3 py-1.5 text-xs`}>Re-sync with Stripe</button>
                             <span className="text-xs text-slate-500">Asks Stripe whether this checkout was paid or has expired, for a webhook that never arrived.</span>
                           </form>
+                        </td>
+                      </tr>
+                    ) : null}
+                    {invoice ? (
+                      <tr data-invoice-row={invoice.number}>
+                        <td colSpan={7} className="px-4 pb-4 text-xs leading-5 text-slate-600">
+                          <p>
+                            <span className="font-medium text-slate-900">
+                              Invoice <span className="font-mono">{invoice.number}</span>
+                            </span>
+                            : {describeTax(invoice)}, {formatUsd(invoice.totalCents)} charged to the card
+                            {invoice.customerTaxId ? `, VAT number ${invoice.customerTaxId}` : ""}
+                            {invoice.customerCountry ? `, ${invoice.customerCountry}` : ""}. Issued {utc(invoice.issuedAt)}.{" "}
+                            {invoice.pdfUrl ? (
+                              <a className={LINK} href={invoice.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of invoice ${invoice.number}`}>
+                                PDF
+                              </a>
+                            ) : null}
+                            {invoice.pdfUrl && invoice.hostedUrl ? " · " : null}
+                            {invoice.hostedUrl ? (
+                              <a className={LINK} href={invoice.hostedUrl} target="_blank" rel="noopener noreferrer" aria-label={`Invoice ${invoice.number} at Stripe`}>
+                                Stripe page
+                              </a>
+                            ) : null}
+                          </p>
+                          <p className="mt-0.5 break-all text-slate-500" data-invoice-hash={invoice.pdfSha256 ?? ""}>
+                            SHA-256 of the PDF when it was first recorded
+                            {invoice.pdfHashedAt ? ` (${utc(invoice.pdfHashedAt)})` : ""}: <span className="font-mono">{invoice.pdfSha256 ?? "not taken yet, it is taken at the next read"}</span>
+                          </p>
+                          {invoice.creditNotes.map((note) => (
+                            <p key={note.id} className="mt-1" data-credit-note-row={note.number}>
+                              <span className="font-medium text-slate-900">
+                                Credit note <span className="font-mono">{note.number}</span>
+                              </span>
+                              : {describeTax({ ...note, taxTreatment: invoice.taxTreatment })}, {formatUsd(note.refundCents)} back to the card. Issued{" "}
+                              {utc(note.issuedAt)}.{" "}
+                              {note.pdfUrl ? (
+                                <a className={LINK} href={note.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of credit note ${note.number}`}>
+                                  PDF
+                                </a>
+                              ) : null}
+                            </p>
+                          ))}
+                        </td>
+                      </tr>
+                    ) : invoiceMissing ? (
+                      <tr data-invoice-missing={payment.id}>
+                        <td colSpan={7} className="px-4 pb-4">
+                          {can("payment.resync") ? (
+                            <form action={resyncPaymentAction} className="flex flex-wrap items-center gap-3">
+                              <input type="hidden" name="paymentId" value={payment.id} />
+                              <span className="text-xs text-slate-600">The invoice Stripe issues for this top-up is not recorded yet.</span>
+                              <button type="submit" className={`${BTN_SECONDARY} px-3 py-1.5 text-xs`}>
+                                Fetch the invoice from Stripe
+                              </button>
+                            </form>
+                          ) : (
+                            <p className="text-xs text-slate-600">The invoice Stripe issues for this top-up is not recorded yet.</p>
+                          )}
                         </td>
                       </tr>
                     ) : null}

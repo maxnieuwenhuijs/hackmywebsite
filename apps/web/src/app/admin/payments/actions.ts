@@ -86,6 +86,8 @@ function errorCode(error: unknown): string {
       return "no-customer";
     case "APPROVAL_NOT_PENDING":
       return "approval-gone";
+    case "INVOICE_PENDING":
+      return "invoice-pending";
     case "PAYMENT_NOT_FOUND":
     case "REFUND_NOT_FOUND":
       return "not-found";
@@ -130,7 +132,10 @@ export async function refundPaymentAction(formData: FormData) {
   redirect(target);
 }
 
-/** Ask Stripe what became of a payment that is still pending and bring ours in line. */
+/**
+ * Ask Stripe what became of a payment that is still pending and bring ours in line. For a paid top-up
+ * whose invoice is not recorded yet (S3f), the invoice is fetched.
+ */
 export async function resyncPaymentAction(formData: FormData) {
   const admin = await requireAdmin();
   await requireStaffAction(admin, "payment.resync");
@@ -150,7 +155,11 @@ export async function resyncPaymentAction(formData: FormData) {
           ? `${DONE}resync-closed`
           : outcome.result === "rejected"
             ? `${FAILED}resync-rejected`
-            : `${DONE}resync-unchanged`;
+            : outcome.result === "invoice-recorded"
+              ? `${DONE}invoice-recorded`
+              : outcome.result === "invoice-waiting"
+                ? `${FAILED}invoice-waiting`
+                : `${DONE}resync-unchanged`;
   } catch (error) {
     console.error("[admin] re-sync failed:", error instanceof Error ? error.message : error);
   }

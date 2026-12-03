@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { Payment, Prisma, Refund, Run, Wallet } from "@prisma/client";
 import { audit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
+import { chargedCents, walletShareOfCard } from "@/lib/invoice-core";
 import {
   HOLD_RELEASE_GRACE_DAYS,
   MAX_TOPUP_CENTS,
@@ -77,7 +78,8 @@ export type WalletErrorCode =
   | "ADJUSTMENT_EXCEEDS"
   | "OWN_ACCOUNT"
   | "REASON_REQUIRED"
-  | "APPROVAL_NOT_PENDING";
+  | "APPROVAL_NOT_PENDING"
+  | "INVOICE_PENDING";
 
 /** A refusal with a reason the caller can show. Check with isWalletError(), not instanceof. */
 export class WalletError extends Error {
@@ -298,6 +300,25 @@ async function cardRefundedSoFar(tx: Tx, paymentId: string): Promise<number> {
     select: { amountCents: true },
   });
   return rows.reduce((sum, row) => sum + row.amountCents, 0);
+}
+
+/**
+ * What went back to the card of a payment so far, VAT included: the provider's figure to compare with.
+ * A refund through a credit note (S3f) returns more than it took out of the wallet (Refund.cardCents);
+ * every other refund returns what it took (cardRefundedSoFar).
+ */
+async function cardRefundedOnCard(tx: Tx, paymentId: string): Promise<number> {
+  const rows = await tx.refund.findMany({
+    where: { paymentId, status: { in: CARD_REFUND_STATES } },
+    select: { amountCents: true, cardCents: true },
+  });
+  return rows.reduce((sum, row) => sum + (row.cardCents ?? row.amountCents), 0);
+}
+
+/** The notice of a card refund that is on its way: the credit, and what reaches the card when that includes VAT. */
+function refundSentBody(amountCents: number, cardCents: number | null | undefined): string {
+  const withVat = cardCents && cardCents !== amountCents ? `, ${formatUsd(cardCents)} with the VAT you paid on it` : "";
+  return `${formatUsd(amountCents)} of unused credit is on its way back to your card${withVat}. Your bank decides how fast it shows up.`;
 }
 
 /**
@@ -1430,12 +1451,30 @@ export async function settleRefund(input: {
       userId: found.userId,
       kind: "refund",
       title: "Refund sent",
-      body: `${formatUsd(found.amountCents)} of unused credit is on its way back to your card. Your bank decides how fast it shows up.`,
+      body: refundSentBody(found.amountCents, found.cardCents),
       href: "/wallet",
     });
   }
-  if (result.changed && input.outcome === "failed") await tellRefundFailed(found.userId, found.amountCents, found.amountCents);
+  if (result.changed && input.outcome === "failed") await tellRefundFailed(found.userId, found.cardCents ?? found.amountCents, found.amountCents);
   return result;
+}
+
+/**
+ * Write down what a pending card refund returns to the card, VAT included, before the provider is asked
+ * (S3f: a refund through a credit note also returns the refunded part's share of the VAT). A refund report
+ * of the provider that arrives before the answer then finds the figure it reports. Only a refund that is
+ * still pending changes; an amount equal to the credit is stored as null.
+ */
+export async function noteRefundCardAmount(input: { refundId: string; cardCents: number }): Promise<void> {
+  const found = await prisma.refund.findUnique({ where: { id: input.refundId } });
+  if (!found) throw new WalletError("REFUND_NOT_FOUND", "Refund not found");
+  if (!Number.isInteger(input.cardCents) || input.cardCents <= 0) throw new WalletError("INVALID_AMOUNT", "The card amount is whole cents above zero");
+  await withWallet(found.userId, async (tx) => {
+    await tx.refund.updateMany({
+      where: { id: found.id, status: "pending" },
+      data: { cardCents: input.cardCents === found.amountCents ? null : input.cardCents },
+    });
+  });
 }
 
 function tellRefundFailed(userId: string, refundCents: number, restoredCents: number) {
@@ -1489,11 +1528,17 @@ export async function failRefund(input: {
     // Our own row when it still counts as sent. Otherwise the row we wrote when the
     // provider reported this refund itself (a refund made there, or one of ours that we
     // had already given up on when the provider turned out to have taken it).
+    // The provider's amount is what went to the card: with VAT for a top-up with an invoice (cardCents).
     const refund =
       own && CARD_REFUND_STATES.includes(own.status)
         ? own
         : await tx.refund.findFirst({
-            where: { paymentId: payment.id, amountCents: amount, reason: PROVIDER_REFUND_REASON, status: { in: CARD_REFUND_STATES } },
+            where: {
+              paymentId: payment.id,
+              reason: PROVIDER_REFUND_REASON,
+              status: { in: CARD_REFUND_STATES },
+              OR: [{ cardCents: amount }, { cardCents: null, amountCents: amount }],
+            },
             orderBy: { createdAt: "desc" },
           });
 
@@ -1546,7 +1591,7 @@ export async function failRefund(input: {
       ip: null,
       userAgent: null,
     });
-    return { changed: true, matched: true, refundId: refund.id, restoredCents: restored, refundCents: refund.amountCents };
+    return { changed: true, matched: true, refundId: refund.id, restoredCents: restored, refundCents: refund.cardCents ?? refund.amountCents };
   });
   // The customer hears about a refund they were told about, or whose credit moved.
   if (result.changed && result.matched) await tellRefundFailed(payment.userId, result.refundCents, result.restoredCents);
@@ -1580,10 +1625,16 @@ export async function acknowledgeFailedRefund(input: { refundId: string; actor: 
  * A refund that the payment provider reports (webhook), given as the total refunded
  * on the payment so far. Whatever we have not recorded yet is taken back out of the
  * wallet, as far as it is still there. Repeats and our own refunds add nothing.
+ *
+ * The provider counts what went to the card, VAT included (S3f), so that is compared with
+ * what we sent to the card (cardRefundedOnCard). A refund we did not send takes out only its
+ * share of the credit: of a top-up of $100.00 charged $121.00, $48.40 back on the card is $40.00
+ * of credit. `chargeCents` is the charge with VAT as the provider reports it.
  */
 export async function applyProviderRefund(input: {
   paymentId: string;
   cumulativeRefundedCents: number;
+  chargeCents?: number | null;
   providerRef?: string | null;
 }): Promise<{ appliedCents: number; clawedBackCents: number }> {
   const found = await prisma.payment.findUnique({ where: { id: input.paymentId } });
@@ -1591,7 +1642,7 @@ export async function applyProviderRefund(input: {
   const cumulative = Math.max(0, Math.floor(input.cumulativeRefundedCents));
   const result = await withWallet(found.userId, async (tx, wallet) => {
     const payment = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
-    const confirmed: Array<{ id: string; amountCents: number }> = [];
+    const confirmed: Array<{ id: string; amountCents: number; cardCents: number | null }> = [];
     if (payment.status !== "PAID" && payment.status !== "REFUNDED") {
       // Refunded before we ever credited it: there is nothing of it in the wallet.
       // Close it, so a late "paid" report cannot credit money that went back.
@@ -1599,18 +1650,22 @@ export async function applyProviderRefund(input: {
         where: { id: payment.id, status: "PENDING" },
         data: { status: "FAILED", raw: { ...asObject(payment.raw), checkoutUrl: null, reason: "refunded_before_credit" } as Prisma.InputJsonValue },
       });
-      return { appliedCents: 0, clawedBackCents: 0, confirmed };
+      return { appliedCents: 0, cardCents: 0, clawedBackCents: 0, confirmed };
     }
-    const recorded = await cardRefundedSoFar(tx, payment.id);
-    const delta = Math.min(cumulative, payment.amountCents) - recorded;
+    const charged = chargedCents(payment.amountCents, [input.chargeCents]);
+    const cardDelta = Math.min(cumulative, charged) - (await cardRefundedOnCard(tx, payment.id));
+    let delta = 0;
     let clawedBack = 0;
-    if (delta > 0) {
+    if (cardDelta > 0) {
+      const recorded = await cardRefundedSoFar(tx, payment.id);
+      delta = Math.min(walletShareOfCard(cardDelta, payment.amountCents, charged), Math.max(0, payment.amountCents - recorded));
       clawedBack = Math.min(delta, Math.max(0, wallet.balanceCents - wallet.heldCents));
       const refund = await tx.refund.create({
         data: {
           userId: payment.userId,
           paymentId: payment.id,
           amountCents: delta,
+          ...(cardDelta !== delta ? { cardCents: cardDelta } : {}),
           reason: PROVIDER_REFUND_REASON,
           status: "succeeded",
         },
@@ -1627,6 +1682,7 @@ export async function applyProviderRefund(input: {
         meta: {
           refundId: refund.id,
           cents: delta,
+          ...(cardDelta !== delta ? { cardCents: cardDelta } : {}),
           clawedBackCents: clawedBack,
           shortfallCents: delta - clawedBack,
           ...(input.providerRef ? { providerRef: input.providerRef } : {}),
@@ -1642,7 +1698,7 @@ export async function applyProviderRefund(input: {
       for (const refund of pending) {
         const claimed = await tx.refund.updateMany({ where: { id: refund.id, status: "pending" }, data: { status: "succeeded" } });
         if (claimed.count !== 1) continue;
-        confirmed.push({ id: refund.id, amountCents: refund.amountCents });
+        confirmed.push({ id: refund.id, amountCents: refund.amountCents, cardCents: refund.cardCents });
         await audit({
           actor: "system",
           action: "payment.refund.settled",
@@ -1655,26 +1711,26 @@ export async function applyProviderRefund(input: {
         });
       }
     }
-    if (payment.status === "PAID" && cumulative >= payment.amountCents) {
+    if (payment.status === "PAID" && cumulative >= charged) {
       await tx.payment.update({ where: { id: payment.id }, data: { status: "REFUNDED" } });
     }
-    return { appliedCents: Math.max(0, delta), clawedBackCents: clawedBack, confirmed };
+    return { appliedCents: Math.max(0, delta), cardCents: Math.max(0, cardDelta), clawedBackCents: clawedBack, confirmed };
   });
   for (const refund of result.confirmed) {
     await tell({
       userId: found.userId,
       kind: "refund",
       title: "Refund sent",
-      body: `${formatUsd(refund.amountCents)} of unused credit is on its way back to your card. Your bank decides how fast it shows up.`,
+      body: refundSentBody(refund.amountCents, refund.cardCents),
       href: "/wallet",
     });
   }
-  if (result.appliedCents > 0) {
+  if (result.cardCents > 0) {
     await tell({
       userId: found.userId,
       kind: "refund",
       title: "Payment refunded",
-      body: `${formatUsd(result.appliedCents)} of a top-up was refunded to your card. ${formatUsd(result.clawedBackCents)} of unused credit was removed from your balance.`,
+      body: `${formatUsd(result.cardCents)} of a top-up was refunded to your card. ${formatUsd(result.clawedBackCents)} of unused credit was removed from your balance.`,
       href: "/wallet",
     });
   }

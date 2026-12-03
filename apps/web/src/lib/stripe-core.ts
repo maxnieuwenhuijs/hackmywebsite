@@ -68,13 +68,20 @@ export function serverAppUrl(env: Env = process.env): string {
  * Cards only, because a card payment is final when Checkout completes. Adaptive
  * Pricing is switched off so the session is always charged in US dollars and its
  * total can be compared with what we credit.
+ *
+ * VAT and the invoice (S3f) are Stripe's: the session belongs to the account's own Stripe
+ * Customer, Stripe Tax adds the VAT on top of the amount (the price is tax-exclusive, so the
+ * wallet is credited the amount itself), a business can enter its VAT number, and Stripe issues
+ * the invoice of the payment. Checkout saves the address, the name and the VAT number entered
+ * there on the customer, which Stripe Tax needs and the next checkout starts with.
  */
 export function buildCheckoutParams(input: {
   paymentId: string;
   userId: string;
-  email: string;
   cents: number;
   appUrl: string;
+  /** The account's Stripe Customer (User.stripeCustomerId). */
+  customerId: string;
 }): Stripe.Checkout.SessionCreateParams {
   const reference = {
     kind: TOPUP_KIND,
@@ -84,10 +91,34 @@ export function buildCheckoutParams(input: {
   };
   const base = input.appUrl.replace(/\/+$/, "");
   return {
+    // Set in Stripe Checkout Studio.
+    ui_mode: "hosted_page",
+    billing_address_collection: "auto",
+    phone_number_collection: { enabled: false },
+    automatic_tax: { enabled: true },
+    allow_promotion_codes: false,
+    submit_type: "auto",
+    integration_identifier: "hosted_web_0001",
+    origin_context: "web",
     mode: "payment",
     allowed_payment_method_types: ["card"],
     adaptive_pricing: { enabled: false },
-    ...(input.email ? { customer_email: input.email } : {}),
+    // One Stripe Customer per account (S3f). Stripe refuses customer_email next to it: the email is the customer's.
+    customer: input.customerId,
+    customer_update: { address: "auto", name: "auto" },
+    // A business enters its VAT number here. Stripe checks it before the payment, and Stripe Tax applies the
+    // EU reverse charge to a valid one. A number Stripe refuses never reaches us.
+    tax_id_collection: { enabled: true },
+    // Stripe issues the invoice of the payment: its number, its PDF and keeping it are Stripe's.
+    invoice_creation: {
+      enabled: true,
+      invoice_data: {
+        description: "Prepaid balance for security assessments on hackmywebsite.ai.",
+        metadata: reference,
+        custom_fields: [{ name: "Payment reference", value: input.paymentId }],
+        rendering_options: { amount_tax_display: "exclude_tax" },
+      },
+    },
     client_reference_id: input.paymentId,
     line_items: [
       {
@@ -95,6 +126,8 @@ export function buildCheckoutParams(input: {
         price_data: {
           currency: TOPUP_CURRENCY,
           unit_amount: input.cents,
+          // VAT comes on top of the amount, whatever the default of the Stripe account says.
+          tax_behavior: "exclusive",
           product_data: {
             name: "hackmywebsite.ai account balance",
             description: "Prepaid balance for security assessments. Unused credit expires 42 days after this top-up.",
@@ -106,7 +139,7 @@ export function buildCheckoutParams(input: {
     payment_intent_data: { metadata: reference },
     success_url: `${base}/wallet?topup=success&payment=${encodeURIComponent(input.paymentId)}`,
     cancel_url: `${base}/wallet?topup=cancelled&payment=${encodeURIComponent(input.paymentId)}`,
-  };
+  } as Stripe.Checkout.SessionCreateParams;
 }
 
 /** The parts of a Checkout Session we look at. A real Stripe session and the test stand-in both fit. */
@@ -118,6 +151,8 @@ export type SessionLike = {
   client_reference_id?: string | null;
   payment_intent?: string | { id?: string } | null;
   metadata?: Record<string, string | undefined> | null;
+  /** The invoice Stripe issued for the payment (invoice_creation, S3f). */
+  invoice?: string | { id?: string } | null;
 };
 
 export type PaymentLike = { id: string; userId: string; amountCents: number; status: string };
@@ -145,6 +180,14 @@ export function sessionPaymentRef(session: SessionLike): string | null {
 
 export function sessionPaymentIntentId(session: SessionLike): string | null {
   const value = session.payment_intent;
+  if (typeof value === "string" && value) return value;
+  if (value && typeof value === "object" && typeof value.id === "string" && value.id) return value.id;
+  return null;
+}
+
+/** The id of the invoice Stripe issued for a paid session, or null (none yet, or a session from before invoices). */
+export function sessionInvoiceId(session: SessionLike): string | null {
+  const value = session.invoice;
   if (typeof value === "string" && value) return value;
   if (value && typeof value === "object" && typeof value.id === "string" && value.id) return value.id;
   return null;
