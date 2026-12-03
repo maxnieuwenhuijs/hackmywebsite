@@ -13,6 +13,7 @@ const nav = [
   ["wallet", "/wallet", "account_balance_wallet"],
   ["report key", "/report-key", "key"],
   ["notifications", "/notifications", "notifications"],
+  ["account", "/account", "manage_accounts"],
 ] as const;
 
 export function PortalShell({

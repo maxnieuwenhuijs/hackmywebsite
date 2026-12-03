@@ -128,6 +128,7 @@ model User {
   staffTwoFactor     StaffTwoFactor?
   staffRecoveryCodes StaffRecoveryCode[]
   moneyApprovals     MoneyApproval[]
+  emailChangeRequests EmailChangeRequest[]
 }
 
 model Account {
@@ -843,6 +844,51 @@ model MoneyApproval {
   @@index([status, createdAt])
   @@index([userId, status])
   @@index([refundId])
+}
+
+// A change of the sign-in address of an account (S3b), staff-assisted. The customer asks while signed in,
+// which proves the old mailbox, or staff with the Ops role log the request for the customer, and then a
+// link mailed to the old address proves it. A link mailed to the new address proves that one. Once both
+// are proven, staff with the Ops role apply it: the account's address and the address of its Stripe
+// Customer change together and every session of the account ends (src/lib/email-change.ts). The links
+// carry a one-time token that is stored as a SHA-256 hash, and only until it is used. The audit rows
+// account.email.request, .confirm, .change and .cancel (target user:<id>) are its history.
+model EmailChangeRequest {
+  id             String    @id @default(cuid())
+  userId         String
+  // The address of the account when the request was made, and the address it asks for. Lower case.
+  oldEmail       String
+  newEmail       String
+  // pending: a mailbox still has to confirm. ready: both confirmed, waiting for staff.
+  // applied: the address was changed. cancelled: withdrawn, or replaced by a newer request.
+  status         String    @default("pending")
+  // customer: asked from the signed-in account. staff: logged by staff for the customer.
+  source         String
+  // "customer:<old address>", or "admin:<email>" of the member of staff who logged it.
+  requestedBy    String
+  // Why staff logged it. Only for a request that staff logged.
+  note           String?   @db.Text
+  newTokenHash   String?   @unique
+  newConfirmedAt DateTime?
+  oldTokenHash   String?   @unique
+  // How the old mailbox was proven: session (signed in when asking) or link (the link mailed to it).
+  oldProof       String?
+  oldConfirmedAt DateTime?
+  // The links work until this moment. The request itself lapses at expiresAt.
+  linksExpireAt  DateTime
+  expiresAt      DateTime
+  // Who applied or cancelled it, and when.
+  decidedBy      String?
+  decidedAt      DateTime?
+  // What applying did (the Stripe Customer), or why it was cancelled.
+  outcome        Json?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([status, createdAt])
 }
 
 // The Stripe invoice of one paid card top-up (S3f). Stripe computes the VAT (Stripe Tax), numbers,

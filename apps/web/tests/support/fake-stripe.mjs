@@ -5,6 +5,7 @@
 // Stripe surface that is implemented (what the stripe SDK calls):
 //   POST /v1/customers                      -> a Customer (idempotency keys honoured)
 //   GET  /v1/customers/:id
+//   POST /v1/customers/:id                  -> updates email, name, phone, address, preferred_locales, metadata (S3b)
 //   POST /v1/checkout/sessions              -> a Checkout Session whose `url` is a page on this server.
 //                                              Checked like Stripe: customer and customer_email exclude each
 //                                              other, tax ID collection for an existing customer needs
@@ -54,7 +55,7 @@
 //   POST   /__sessions/:id/expire           -> { deliver?: true }
 //   POST   /__events                        -> { type, object, copies?, parallel?, secret?, timestamp? }: sign and deliver any event
 //   POST   /__fail                          -> { route, status?, type?, code?, message?, times? }: fail the next call(s) to
-//                                              "customers.create" | "sessions.create" | "sessions.retrieve" | "sessions.expire" |
+//                                              "customers.create" | "customers.update" | "sessions.create" | "sessions.retrieve" | "sessions.expire" |
 //                                              "refunds.create" | "refunds.update" | "invoices.retrieve" | "credit_notes.preview" |
 //                                              "credit_notes.create" | "credit_notes.retrieve". A queued "refunds.create" failure
 //                                              also refuses the card refund of a credit note, and with it the credit note.
@@ -77,7 +78,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const FAKE_STRIPE_API_VERSION = "2026-10-28.endive";
 /** Which behaviour of this file answers: /__health reports it. */
-export const FAKE_STRIPE_BEHAVIOUR = "s3f-invoices-1";
+export const FAKE_STRIPE_BEHAVIOUR = "s3b-customer-update-1";
 const LATE_MS = 3000;
 const SELF = fileURLToPath(import.meta.url);
 
@@ -1074,6 +1075,20 @@ export async function handleFakeStripeRequest(ctx, req, res) {
         const customer = state.customers.get(segments[2]);
         if (!customer) return apiError(res, 404, { code: "resource_missing", param: "id", message: `No such customer: '${segments[2]}'` });
         return json(res, 200, customer);
+      }
+      if (req.method === "POST" && segments[1] === "customers" && segments[2] && !segments[3]) {
+        if (fail("customers.update")) return;
+        const customer = state.customers.get(segments[2]);
+        if (!customer) return apiError(res, 404, { code: "resource_missing", param: "id", message: `No such customer: '${segments[2]}'` });
+        // Like Stripe: an empty string unsets a field, a field that is not sent stays as it is.
+        for (const field of ["email", "name", "phone"]) {
+          if (params[field] !== undefined) customer[field] = params[field] === "" ? null : String(params[field]);
+        }
+        if (params.address !== undefined) customer.address = params.address === "" ? null : { ...(customer.address || {}), ...params.address };
+        if (Array.isArray(params.preferred_locales)) customer.preferred_locales = params.preferred_locales;
+        if (params.metadata && typeof params.metadata === "object") customer.metadata = { ...customer.metadata, ...params.metadata };
+        ctx.log(`customer ${customer.id} updated: ${Object.keys(params).join(", ") || "nothing"}`);
+        return answer(200, customer);
       }
 
       // ------------------------------------------------ checkout sessions

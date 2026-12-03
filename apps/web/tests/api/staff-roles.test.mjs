@@ -553,7 +553,13 @@ test("every staff action checks its lowest role right after requireAdmin(), and 
       placeHoldAction: "hold.place",
       resolveHoldAction: "hold.resolve",
     },
-    "src/app/admin/customers/actions.ts": { reissueDeliveryAction: "delivery.reissue", resetSecondFactorAction: "staff.2fa.reset" },
+    "src/app/admin/customers/actions.ts": {
+      reissueDeliveryAction: "delivery.reissue",
+      resetSecondFactorAction: "staff.2fa.reset",
+      logEmailChangeAction: "account.email.request",
+      applyEmailChangeAction: "account.email.apply",
+      cancelEmailChangeAction: "account.email.cancel",
+    },
     "src/app/admin/egress/actions.ts": {
       createPoolAction: "egress.pool.create",
       updatePoolAction: "egress.pool.update",
@@ -638,6 +644,10 @@ test("every staff action checks its lowest role right after requireAdmin(), and 
     "payment.refund.handled": "OPS",
     "money.approval.approve": "ADMIN",
     "money.approval.reject": "ADMIN",
+    // S3b: a customer's change of sign-in address. Support stays read-only.
+    "account.email.request": "OPS",
+    "account.email.apply": "OPS",
+    "account.email.cancel": "OPS",
     "staff.2fa.reset": "ADMIN",
   };
 

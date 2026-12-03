@@ -146,6 +146,25 @@ function missingCustomer(error: unknown): boolean {
   return failure?.code === "resource_missing" && failure?.param === "customer";
 }
 
+export type CustomerEmailResult = "updated" | "missing";
+
+/**
+ * Put a new address on an account's Stripe Customer, for a change of the sign-in address (S3b): the
+ * billing profile lives at Stripe, and receipts and the next invoice use this address. An invoice that was
+ * issued keeps what it was issued with. "missing": Stripe no longer knows the customer (removed in the
+ * Dashboard), so there is nothing to update; the next checkout makes a new one. Anything else Stripe
+ * answers is thrown, and the caller changes nothing.
+ */
+export async function setStripeCustomerEmail(customerId: string, email: string): Promise<CustomerEmailResult> {
+  try {
+    await stripeClient().customers.update(customerId, { email });
+    return "updated";
+  } catch (error) {
+    if ((error as { code?: unknown } | null)?.code === "resource_missing") return "missing";
+    throw error;
+  }
+}
+
 // ------------------------------------------------------------------ checkout
 
 /** How long an open checkout of the same amount is offered again instead of a new one. */

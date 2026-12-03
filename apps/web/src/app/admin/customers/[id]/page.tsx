@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { STAFF_VIEW_ACTIONS, recordStaffView, requireAdmin, staffCan, staffRoleOf } from "@/lib/authz";
 import { isOpenRun, methodLabel } from "@/lib/abuse";
 import { prisma } from "@/lib/db";
+import { emailChangesFor } from "@/lib/email-change";
 import { describeTax } from "@/lib/invoice-core";
 import { formatUsd } from "@/lib/pricing";
 import { runHasReport } from "@/lib/report-bundle";
@@ -16,6 +17,7 @@ import { deliveryLog, deliveryLogSummary } from "@/components/admin/delivery-log
 import { CARD, FIELD_LABEL, FlashFromParams, INPUT, LABEL, LINK, PageHeader, Stat, StatusChip, TABLE_HEAD, domainTone, duration, hrefWith, humanize, runTone, utc, utcDate } from "@/components/admin/ui";
 import { bareHost, holdsCoveringCustomer } from "../../abuse/containment";
 import { reissueDeliveryAction, resetSecondFactorAction } from "../actions";
+import { ADDRESS_ERROR, ADDRESS_OK, SignInAddress } from "./sign-in-address";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +27,8 @@ export const dynamic = "force-dynamic";
 // material. Staff cannot open a report, and this page gives them nothing to try with.
 // The one thing staff can do with a report is have a new delivery code mailed to its owner.
 // On a staff account the page also shows its second factor (S3c), and another admin can
-// reset it there; nobody can reset their own.
+// reset it there; nobody can reset their own. The sign-in address section (S3b) shows a
+// change of address the customer asked for, and staff with the Ops role apply it there.
 //
 // Opening this page is itself recorded (customer.view), so looking leaves a trace.
 
@@ -95,7 +98,7 @@ export default async function AdminCustomerPage({
 
   const now = new Date();
   const viewsSince = new Date(now.getTime() - VIEWS_WINDOW_DAYS * 24 * 60 * 60_000);
-  const [domains, runs, payments, ledger, lots, keys, openHolds, pastHolds, tickets, trail, notices, noticeTotal, noticeUnread, lastSignIn, viewCount, lastView, factor] = await Promise.all([
+  const [domains, runs, payments, ledger, lots, keys, openHolds, pastHolds, tickets, trail, notices, noticeTotal, noticeUnread, lastSignIn, viewCount, lastView, factor, addressChanges] = await Promise.all([
     // Every domain row of the account, the removed ones too: staff see what the customer took out.
     // The evidence is read for the removal mark only and never shown.
     prisma.domain.findMany({
@@ -210,6 +213,8 @@ export default async function AdminCustomerPage({
     }),
     // The second factor of a staff account (S3c): when it was set up, codes left, a lock. Never the key.
     secondFactorSummary(id),
+    // A change of the sign-in address (S3b): the open request and the last closed ones. Never a token.
+    emailChangesFor(id),
   ]);
   // A report that staff took away: who, when and why, for the runs on this page.
   const withdrawals = new Map(
@@ -277,6 +282,7 @@ export default async function AdminCustomerPage({
     "2fa-confirm": "Tick the box first.",
     "2fa-none": "This account has no second factor to reset.",
   };
+  const addressFlash = Boolean(query.ok?.startsWith("email-") || query.error?.startsWith("email-"));
 
   return (
     <div>
@@ -384,7 +390,7 @@ export default async function AdminCustomerPage({
         />
       </div>
 
-      {query.run || factorFlash ? null : <FlashFromParams params={query} ok={ok} error={error} />}
+      {query.run || factorFlash || addressFlash ? null : <FlashFromParams params={query} ok={ok} error={error} />}
 
       {staffAccount || factor ? (
         <Section
@@ -462,6 +468,25 @@ export default async function AdminCustomerPage({
           </div>
         </Section>
       ) : null}
+
+      <Section
+        id="sign-in-address"
+        title="Sign-in address"
+        note="Where sign-in links and report codes go"
+        flash={addressFlash ? <FlashFromParams params={query} ok={ADDRESS_OK} error={ADDRESS_ERROR} inStep /> : null}
+      >
+        <SignInAddress
+          user={{ id: user.id, email: user.email, emailVerified: user.emailVerified }}
+          open={addressChanges.open}
+          history={addressChanges.history}
+          canRequest={can("account.email.request")}
+          canApply={can("account.email.apply")}
+          canCancel={can("account.email.cancel")}
+          ownAccount={ownAccount}
+          staffAccount={staffAccount}
+          now={now}
+        />
+      </Section>
 
       <Section
         title="Domains"

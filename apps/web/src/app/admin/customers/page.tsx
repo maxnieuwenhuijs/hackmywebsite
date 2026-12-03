@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { requireAdmin } from "@/lib/authz";
 import { prisma } from "@/lib/db";
+import { readyEmailChanges } from "@/lib/email-change";
 import { formatUsd } from "@/lib/pricing";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { isRemovedDomain } from "@/lib/verification";
@@ -54,11 +55,13 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
     }),
   ]);
   const ids = users.map((user) => user.id);
-  const [held, domainRows] = await Promise.all([
+  const [held, domainRows, readyChanges] = await Promise.all([
     // Accounts with an open hold on the account, on one of their runs or on one of their hosts.
     accountsUnderHold(ids),
     // A domain the customer removed stays as a row (with its proofs), but is not one of the account's domains any more.
     ids.length ? prisma.domain.findMany({ where: { userId: { in: ids } }, select: { userId: true, evidence: true } }) : [],
+    // Changes of sign-in address whose two mailboxes are proven (S3b): they wait for staff. Not part of a search.
+    q || page > 1 ? [] : readyEmailChanges(),
   ]);
   const removedOf = new Map<string, number>();
   for (const row of domainRows) if (isRemovedDomain(row)) removedOf.set(row.userId, (removedOf.get(row.userId) ?? 0) + 1);
@@ -72,6 +75,26 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
       />
 
       <FlashFromParams params={params} ok={{}} error={ERROR} />
+
+      {readyChanges.length > 0 ? (
+        <section className={`mt-6 ${CARD} p-5`} data-email-changes-ready={readyChanges.length}>
+          <p className="flex items-center gap-2 text-sm font-medium text-slate-900">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-blue-500" aria-hidden="true" />
+            {readyChanges.length === 1 ? "A change of sign-in address waits for staff" : `${readyChanges.length} changes of sign-in address wait for staff`}
+          </p>
+          <p className="mt-1 text-xs leading-5 text-slate-500">Both mailboxes are proven. Staff with the Ops role apply the change on the customer page.</p>
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {readyChanges.map((request) => (
+              <li key={request.id} className="break-words">
+                <Link className="font-medium text-slate-900 hover:text-blue-700" href={`/admin/customers/${request.userId}#sign-in-address`}>
+                  {request.user.email || request.oldEmail}
+                </Link>
+                <span className="text-xs text-slate-500">{` to ${request.newEmail}, lapses ${utcDate(request.expiresAt)}`}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <form method="get" className={`mt-6 flex flex-wrap items-end gap-3 ${CARD} p-5`}>
         <label className="block min-w-0 flex-1">

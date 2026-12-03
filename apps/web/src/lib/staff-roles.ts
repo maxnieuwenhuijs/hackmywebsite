@@ -6,8 +6,8 @@
 //   SUPPORT  SUPPORT_EMAILS  reads the whole console and works abuse tickets: log a notice,
 //                            correct its facts, link the run, record the answer, close, reopen
 //   OPS      OPS_EMAILS      also the operational actions (stop runs, holds, quarantine,
-//                            verification decisions, mail, switching a worker off and on) and
-//                            the money actions up to $100
+//                            verification decisions, mail, switching a worker off and on, a
+//                            customer's change of sign-in address) and the money actions up to $100
 //   ADMIN    ADMIN_EMAILS    everything: settings (workers, address ranges), approving money
 //                            actions above $100 and resetting another staff member's second factor
 //
@@ -125,6 +125,12 @@ export const STAFF_ACTIONS = {
   "money.approval.approve": "ADMIN",
   "money.approval.reject": "ADMIN",
 
+  // A customer's sign-in address (S3b): logging a request for the customer, applying a request whose two
+  // mailboxes are proven, and cancelling one. Support stays read-only.
+  "account.email.request": "OPS",
+  "account.email.apply": "OPS",
+  "account.email.cancel": "OPS",
+
   // Staff accounts.
   "staff.2fa.reset": "ADMIN",
 } as const satisfies Record<string, StaffRole>;
@@ -184,6 +190,9 @@ export const STAFF_ACTION_LABELS: Record<StaffAction, string> = {
   "payment.refund.handled": "Marking a failed refund handled",
   "money.approval.approve": "Approving a money action",
   "money.approval.reject": "Rejecting a money action",
+  "account.email.request": "Logging a change of sign-in address for a customer",
+  "account.email.apply": "Changing the sign-in address of an account",
+  "account.email.cancel": "Cancelling a change of sign-in address",
   "staff.2fa.reset": "Resetting the second factor of another staff member",
 };
 
