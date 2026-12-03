@@ -8,18 +8,28 @@ import {
   METHOD_NAMES,
   countAssessments,
   domainState,
+  formatClock,
   formatDay,
   latestAttempts,
-  mailboxLockout,
+  mailboxState,
   methodLabel,
   methodPhrase,
   openRunsOfDomain,
   parkedRuns,
   publishInfo,
 } from "@/lib/verification";
-import { CODE_MAX_ATTEMPTS, CODE_TTL_MINUTES, PARKED_RUN_DAYS, ROLE_MAILBOXES, TXT_LABEL, isMailProviderDomain } from "@/lib/verification-core";
+import {
+  CODE_MAX_ATTEMPTS,
+  CODE_TTL_MINUTES,
+  MAILBOX_PAUSE_MINUTES,
+  MAILBOX_WRONG_TRIES_PER_DAY,
+  PARKED_RUN_DAYS,
+  ROLE_MAILBOXES,
+  TXT_LABEL,
+  isMailProviderDomain,
+} from "@/lib/verification-core";
 import { latestManualRequest, manualEvidence, manualState } from "@/lib/verification-manual";
-import { removeDomainAction, sendEmailCodeAction, verifyDomainAction } from "./actions";
+import { removeDomainAction, sendEmailCodeAction, switchMailboxAction, verifyDomainAction } from "./actions";
 import { errorMessage } from "./messages";
 import { CopyValue, INPUT, Label, StateChip, formatMoment } from "./ui";
 
@@ -144,7 +154,7 @@ export async function DomainPanel({
   const providerDomain = isMailProviderDomain(domain.hostname);
   // The runs the last verification put back in the queue, or the last withdrawal ended.
   const noted = state === "verified" ? runIds(revoked.resumedRuns) : state === "revoked" ? runIds(revoked.cancelledRuns) : [];
-  const [proof, attempts, manual, openCode, parked, notedRuns, openRuns, lockout] = await Promise.all([
+  const [proof, attempts, manual, openCode, parked, notedRuns, openRuns, mailbox] = await Promise.all([
     prisma.ownershipProof.findFirst({ where: { domainId: domain.id }, orderBy: { verifiedAt: "desc" } }),
     latestAttempts(domain.id),
     latestManualRequest(domain.id),
@@ -156,8 +166,14 @@ export async function DomainPanel({
     noted.length ? prisma.run.findMany({ where: { id: { in: noted }, domainId: domain.id }, select: { id: true, status: true, chargedCents: true } }) : [],
     // Assessments that keep the domain in the account: it cannot be removed while one is open.
     openRunsOfDomain(domain.id),
-    method === "email" && !providerDomain ? mailboxLockout(domain.hostname, now) : null,
+    // Paused after wrong codes, or switched off by an owner or by staff: for the host, in every account (S4).
+    method === "email" && !providerDomain ? mailboxState(domain.hostname, now) : null,
   ]);
+  // An owner holds a valid verification of the host. Only an owner (or staff) can switch mailbox codes off.
+  const owner = state === "verified";
+  // The end of a pause as the page shows it, rounded up to the minute; a long pause ends on another day.
+  const pauseEnd = mailbox?.paused ? new Date(Math.ceil(mailbox.paused.until.getTime() / 60_000) * 60_000) : null;
+  const pauseEndsAnotherDay = pauseEnd ? pauseEnd.toISOString().slice(0, 10) !== now.toISOString().slice(0, 10) : false;
   const info = publishInfo(domain);
   const host = domain.hostname;
   const manualOpen = manual && manualState(manual) === "open" ? manual : null;
@@ -326,17 +342,26 @@ export async function DomainPanel({
             </p>
           ) : null}
 
-          {method === "email" && lockout ? (
-            <p data-mailbox-off="lockout" className="text-sm leading-6 text-slate-600">
-              {`The role mailbox is switched off for ${host} until ${formatMoment(lockout.until)}. Wrong codes were entered for this domain too many times in a row, so no code is sent or accepted until then. Use a DNS record, a file on the site, a meta tag or a signed authorization.`}
+          {method === "email" && mailbox?.off ? (
+            <p data-mailbox-off="switched-off" className="text-sm leading-6 text-slate-600">
+              {mailbox.off.by === "staff"
+                ? `Our staff switched mailbox codes off for ${host}. Nobody gets a code for this domain, in any account. Verify with DNS, a file or a meta tag instead.`
+                : `Mailbox codes are switched off for ${host}. Nobody gets a code for this domain, in any account, until a verified owner switches them on again. Verify with DNS, a file or a meta tag instead.`}
             </p>
           ) : null}
 
-          {method === "email" && !providerDomain && !lockout ? (
+          {method === "email" && mailbox?.paused && !mailbox.off ? (
+            <div data-mailbox-off="paused" className="text-sm leading-6 text-slate-600">
+              <p>{`Mailbox codes are paused until ${formatClock(mailbox.paused.until)}. Verify with DNS, a file or a meta tag instead.`}</p>
+              {pauseEnd && pauseEndsAnotherDay ? <p className="mt-1 text-xs leading-5 text-slate-500">{`The pause ends on ${formatDay(pauseEnd)}.`}</p> : null}
+            </div>
+          ) : null}
+
+          {method === "email" && !providerDomain && !mailbox?.paused && !mailbox?.off ? (
             <>
               <p className="text-sm leading-6 text-slate-600">
-                We mail a six-digit code to one role mailbox at {host}: {ROLE_MAILBOXES.map((name) => `${name}@`).join(", ")}. No other address can receive it. The
-                mail names your account ({accountEmail}) and says that the code authorizes security testing of {host}.
+                We mail an eight-digit code to one role mailbox at {host}: {ROLE_MAILBOXES.map((name) => `${name}@`).join(", ")}. No other address can receive it.
+                The mail names your account ({accountEmail}) and says that the code authorizes security testing of {host}.
               </p>
               <form action={sendEmailCodeAction} className="mt-4 flex flex-wrap items-end gap-3">
                 <input type="hidden" name="domainId" value={domain.id} />
@@ -361,7 +386,7 @@ export async function DomainPanel({
                 </p>
               ) : (
                 <p className="mt-3 text-xs leading-5 text-slate-500">
-                  A code expires after {CODE_TTL_MINUTES} minutes and locks after {CODE_MAX_ATTEMPTS} wrong tries. A new code replaces the previous one.
+                  {`A code expires after ${CODE_TTL_MINUTES} minutes and locks after ${CODE_MAX_ATTEMPTS} wrong tries. A new code replaces the previous one. ${MAILBOX_WRONG_TRIES_PER_DAY} wrong codes for this domain within 24 hours, in any account, pause mailbox codes for ${MAILBOX_PAUSE_MINUTES} minutes.`}
                 </p>
               )}
               <form action={verifyDomainAction} className="mt-4 flex flex-wrap items-end gap-3">
@@ -369,7 +394,7 @@ export async function DomainPanel({
                 <input type="hidden" name="method" value="email" />
                 <div>
                   <Label htmlFor="code">Code from the mail</Label>
-                  <input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={7} placeholder="000000" className={`${INPUT} w-40 font-mono`} />
+                  <input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={9} placeholder="00000000" className={`${INPUT} w-44 font-mono`} />
                 </div>
                 <button className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`} type="submit">
                   Verify
@@ -377,6 +402,43 @@ export async function DomainPanel({
                 </button>
               </form>
             </>
+          ) : null}
+
+          {method === "email" && !providerDomain && owner ? (
+            <div data-mailbox-switch={mailbox?.off ? `off-by-${mailbox.off.by}` : "on"} className="mt-6 border-t border-slate-200 pt-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Mailbox codes for this domain</p>
+              {!mailbox?.off ? (
+                <>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                    {`As a verified owner you can switch mailbox codes off for ${host}. Then nobody gets a code for this domain, in any account, until you switch them on again. A DNS record, a file and a meta tag keep working.`}
+                  </p>
+                  <form action={switchMailboxAction} className="mt-3">
+                    <input type="hidden" name="domainId" value={domain.id} />
+                    <input type="hidden" name="switch" value="off" />
+                    <button className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`} type="submit">
+                      Switch mailbox codes off
+                      <Icon name="toggle_off" size={16} />
+                    </button>
+                  </form>
+                </>
+              ) : mailbox.off.by === "owner" ? (
+                <>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                    {`Switched off on ${formatMoment(mailbox.off.since)}. When you switch them on again, any account that holds ${host} can request a code once more, within the usual limits.`}
+                  </p>
+                  <form action={switchMailboxAction} className="mt-3">
+                    <input type="hidden" name="domainId" value={domain.id} />
+                    <input type="hidden" name="switch" value="on" />
+                    <button className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`} type="submit">
+                      Switch mailbox codes on
+                      <Icon name="toggle_on" size={16} />
+                    </button>
+                  </form>
+                </>
+              ) : (
+                <p className="mt-1 text-sm leading-6 text-slate-600">{`Switched off by our staff on ${formatMoment(mailbox.off.since)}. Only our staff can switch them on again: contact support.`}</p>
+              )}
+            </div>
           ) : null}
 
           {method === "manual" ? (

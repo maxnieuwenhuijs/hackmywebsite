@@ -73,7 +73,7 @@ export default async function DomainsPage({ searchParams }: { searchParams: Prom
           {
             icon: "mail",
             title: METHOD_NAMES.email,
-            text: "We mail a six-digit code to a role mailbox of the domain, such as security@ or admin@. The code expires after 15 minutes.",
+            text: "We mail an eight-digit code to a role mailbox of the domain, such as security@ or admin@. The code expires after 15 minutes.",
           },
           {
             icon: "draw",

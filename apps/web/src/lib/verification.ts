@@ -10,6 +10,9 @@
 //   runVerificationJobs()            scheduler job "verification"
 
 import type { Domain, DomainVerification, OwnershipProof, Prisma } from "@prisma/client";
+import { createTicket } from "@/app/admin/abuse/data";
+import { mailboxPauseAlertMail } from "@/lib/abuse";
+import { alertTicketCreated } from "@/lib/abuse-alerts";
 import { abuseEmail } from "@/lib/abuse-contact";
 import { audit, customerActor } from "@/lib/audit";
 import { prisma } from "@/lib/db";
@@ -18,17 +21,16 @@ import { notify } from "@/lib/notifications";
 import type { RequestMeta } from "@/lib/request-meta";
 import {
   CODE_MAX_ATTEMPTS,
-  CODE_SENDS_PER_HOST_PER_DAY,
-  CODE_SENDS_PER_HOUR,
   CODE_TTL_MINUTES,
   EXPIRY_REMINDER_DAYS,
   FILE_MAX_BYTES,
-  MAILBOX_LOCKOUT_CODES,
-  MAILBOX_LOCKOUT_DAYS,
+  MAILBOX_LONG_PAUSE_HOURS,
+  MAILBOX_PAUSE_MINUTES,
   META_NAME,
   PAGE_MAX_BYTES,
   WELL_KNOWN_PATH,
   checkHost,
+  codeRequestRefusal,
   evidenceHash,
   extractMetaValues,
   fileMatches,
@@ -39,6 +41,7 @@ import {
   metaTag,
   normalizeCode,
   parseRoleMailbox,
+  pauseAfterWrongTry,
   proofScope,
   publishValue,
   safeEqual,
@@ -116,6 +119,14 @@ function asRecord(value: unknown): Record<string, unknown> {
 
 export function formatDay(date: Date) {
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/**
+ * "14:32 UTC": the time of day of a moment within the next day. Rounded up to the whole minute, so
+ * that the moment has passed once the clock shows that time.
+ */
+export function formatClock(date: Date) {
+  return `${new Date(Math.ceil(date.getTime() / 60_000) * 60_000).toISOString().slice(11, 16)} UTC`;
 }
 
 // -------------------------------------------------------------------- state
@@ -791,7 +802,8 @@ export type SendCodeResult =
         | "mailbox-host"
         | "mailbox-suppressed"
         | "mailbox-provider"
-        | "mailbox-locked"
+        | "mailbox-paused"
+        | "mailbox-off"
         | "send-cap"
         | "host-cap"
         | "private"
@@ -799,83 +811,457 @@ export type SendCodeResult =
         | "busy";
     };
 
-// ----- three locked codes in a row switch the role mailbox off for a host (D23)
+// ----- the role mailbox of one host: wrong codes, pauses and the switch (S4)
+//
+// Several accounts can hold the same hostname, so these rules belong to the hostname, not to one
+// account's domain row. Each event is an audit row with the target host:<hostname>, and the state
+// is read back from those rows:
+//
+//   domain.code.wrong       one wrong code, with the account and address that entered it
+//   domain.mailbox.pause    a pause: its end (meta.until), its number within 24 hours, its ticket
+//   domain.mailbox.unpause  staff ended a pause before its time
+//   domain.mailbox.off/on   a verified owner or staff switched mailbox codes off, or on again
+//
+// Every change goes through withHostLock(), so wrong codes, pauses, switches and code requests of one
+// host are handled one at a time, whichever account they come from. There is no automatic switch-off.
 
-const LOCKOUT_ACTION = "domain.mailbox.lockout";
+const WRONG_ACTION = "domain.code.wrong";
+const PAUSE_ACTION = "domain.mailbox.pause";
+const UNPAUSE_ACTION = "domain.mailbox.unpause";
+const OFF_ACTION = "domain.mailbox.off";
+const ON_ACTION = "domain.mailbox.on";
 
-/** Every row of one hostname, in any account: the code limits and the lock-out are counted per host. */
-async function rowsOfHost(hostname: string): Promise<{ ids: string[]; targets: string[] }> {
-  const rows = await prisma.domain.findMany({ where: { hostname }, select: { id: true } });
-  return { ids: rows.map((row) => row.id), targets: rows.map((row) => `domain:${row.id}`) };
+/** The audit actions that make up the history of a host's role mailbox, for the staff record. */
+export const MAILBOX_ACTIONS = [WRONG_ACTION, PAUSE_ACTION, UNPAUSE_ACTION, OFF_ACTION, ON_ACTION];
+
+/** The audit target of the role mailbox of a hostname, in every account. */
+export function mailboxTarget(hostname: string) {
+  return `host:${hostname}`;
 }
 
-export type MailboxLockout = { since: Date; until: Date };
+/** A pause that started this long ago is over, the long one included. */
+const PAUSE_LOOKBACK_MS = Math.max(DAY, MAILBOX_LONG_PAUSE_HOURS * HOUR);
 
-/** The lock-out that is in force for a host today, or null. Its record is the audit row that started it. */
-export async function mailboxLockout(hostname: string, now = new Date()): Promise<MailboxLockout | null> {
-  const { targets } = await rowsOfHost(hostname);
-  if (targets.length === 0) return null;
-  const row = await prisma.auditLog.findFirst({
-    where: { action: LOCKOUT_ACTION, target: { in: targets }, createdAt: { gt: new Date(now.getTime() - MAILBOX_LOCKOUT_DAYS * DAY) } },
-    orderBy: { createdAt: "desc" },
-    select: { createdAt: true },
-  });
-  return row ? { since: row.createdAt, until: new Date(row.createdAt.getTime() + MAILBOX_LOCKOUT_DAYS * DAY) } : null;
+export type MailboxPause = { since: Date; until: Date; long: boolean; number: number };
+export type MailboxSwitchOff = { since: Date; by: "owner" | "staff"; actor: string; reason: string | null };
+export type MailboxState = { paused: MailboxPause | null; off: MailboxSwitchOff | null };
+
+type AuditReader = Pick<Prisma.TransactionClient, "auditLog">;
+
+function pauseOf(row: { createdAt: Date; meta: Prisma.JsonValue | null }): MailboxPause {
+  const meta = asRecord(row.meta);
+  const minutes = typeof meta.minutes === "number" && meta.minutes > 0 ? meta.minutes : MAILBOX_PAUSE_MINUTES;
+  const stated = typeof meta.until === "string" ? new Date(meta.until) : null;
+  const until = stated && !Number.isNaN(stated.getTime()) ? stated : new Date(row.createdAt.getTime() + minutes * 60_000);
+  return { since: row.createdAt, until, long: meta.long === true, number: typeof meta.pause === "number" ? meta.pause : 1 };
 }
 
-/** Every lock-out that is in force today, newest first. For the staff page. */
-export async function activeMailboxLockouts(now = new Date()) {
-  const rows = await prisma.auditLog.findMany({
-    where: { action: LOCKOUT_ACTION, createdAt: { gt: new Date(now.getTime() - MAILBOX_LOCKOUT_DAYS * DAY) } },
-    orderBy: { createdAt: "desc" },
-    take: 100,
+function switchOffOf(row: { createdAt: Date; actor: string; meta: Prisma.JsonValue | null }): MailboxSwitchOff {
+  const meta = asRecord(row.meta);
+  return { since: row.createdAt, by: meta.by === "owner" ? "owner" : "staff", actor: row.actor, reason: typeof meta.reason === "string" ? meta.reason : null };
+}
+
+function domainIdIn(meta: Prisma.JsonValue | null): string | null {
+  const value = asRecord(meta).domainId;
+  return typeof value === "string" && value ? value : null;
+}
+
+async function readMailboxState(client: AuditReader, hostname: string, now: Date): Promise<MailboxState> {
+  const target = mailboxTarget(hostname);
+  // The newest pause or lift decides: a lift ends the pause before it.
+  const pauseRow = await client.auditLog.findFirst({
+    where: { target, action: { in: [PAUSE_ACTION, UNPAUSE_ACTION] }, createdAt: { gt: new Date(now.getTime() - PAUSE_LOOKBACK_MS) } },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    select: { action: true, createdAt: true, meta: true },
   });
-  return rows.map((row) => {
-    const meta = asRecord(row.meta);
-    return {
-      id: row.id,
-      hostname: typeof meta.hostname === "string" ? meta.hostname : "unknown host",
-      account: typeof meta.account === "string" ? meta.account : null,
-      address: row.ip,
-      domainId: row.target?.startsWith("domain:") ? row.target.slice(7) : null,
-      since: row.createdAt,
-      until: new Date(row.createdAt.getTime() + MAILBOX_LOCKOUT_DAYS * DAY),
-    };
+  const switchRow = await client.auditLog.findFirst({
+    where: { target, action: { in: [OFF_ACTION, ON_ACTION] } },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    select: { action: true, actor: true, createdAt: true, meta: true },
+  });
+  const pause = pauseRow?.action === PAUSE_ACTION ? pauseOf(pauseRow) : null;
+  return {
+    paused: pause && pause.until.getTime() > now.getTime() ? pause : null,
+    off: switchRow?.action === OFF_ACTION ? switchOffOf(switchRow) : null,
+  };
+}
+
+/** Whether mailbox codes are paused or switched off for a host right now. */
+export async function mailboxState(hostname: string, now = new Date()): Promise<MailboxState> {
+  return readMailboxState(prisma, hostname, now);
+}
+
+/**
+ * Run `fn` in a transaction that first locks every domain row of the host. Wrong codes, pauses,
+ * switches and code requests of one host then happen one at a time, whichever account they come
+ * from, and the counts they read are exact. The rows are locked in index order, so two of these
+ * never wait for each other in a circle; the other writers of a domain row (a verification, a
+ * removal) only ever hold their own row and never wait for this one while holding it.
+ */
+async function withHostLock<T>(hostname: string, fn: (tx: Prisma.TransactionClient) => Promise<T>): Promise<T> {
+  return prisma.$transaction(
+    async (tx) => {
+      await tx.$queryRaw`SELECT id FROM \`Domain\` WHERE hostname = ${hostname} FOR UPDATE`;
+      return fn(tx);
+    },
+    { isolationLevel: "ReadCommitted", maxWait: 15_000, timeout: 30_000 },
+  );
+}
+
+/** The owners of a host today: accounts whose own domain row for it is verified and unexpired (S4). */
+async function hostOwners(hostname: string, now = new Date()) {
+  const rows = await prisma.domain.findMany({ where: { hostname, status: "VERIFIED", expiresAt: { gt: now } }, select: { id: true, userId: true, evidence: true } });
+  return rows.filter((row) => !isRemovedDomain(row));
+}
+
+type StartedPause = MailboxPause & { first: boolean; wrongTries: number; auditId: string; ticket: { id: string; reference: string } | null };
+
+function utcMoment(date: Date) {
+  return `${date.toISOString().slice(0, 16).replace("T", " ")} UTC`;
+}
+
+/**
+ * The third pause within 24 hours opens a ticket on the abuse desk, inside the transaction that
+ * starts the pause. The ticket names the host; the accounts and addresses are on the staff record.
+ */
+async function openPauseTicket(tx: Prisma.TransactionClient, input: { hostname: string; until: Date; wrongTries: number; now: Date }) {
+  const tries = await tx.auditLog.findMany({
+    where: { target: mailboxTarget(input.hostname), action: WRONG_ACTION, createdAt: { gt: new Date(input.now.getTime() - DAY) } },
+    select: { userId: true, ip: true },
+  });
+  const accounts = new Set(tries.map((entry) => entry.userId).filter(Boolean)).size;
+  const addresses = new Set(tries.map((entry) => entry.ip).filter(Boolean)).size;
+  const sender = "hackmywebsite.ai portal (automatic)";
+  const notes = [
+    `Opened by the portal: mailbox codes for ${input.hostname} were paused for the third time within 24 hours, so this pause lasts 24 hours, until ${utcMoment(input.until)}.`,
+    `${input.wrongTries} wrong codes were entered for this host in the last 24 hours, from ${accounts} account${accounts === 1 ? "" : "s"} and ${addresses} address${addresses === 1 ? "" : "es"}. Somebody may be guessing codes for a site that is not theirs.`,
+    "Which accounts and addresses: Verifications page, the record of any domain row of this host. There you can lift the pause or switch mailbox codes off for the host, with a reason. The other ways to verify keep working throughout.",
+  ].join(" ");
+  const ticket = await createTicket(
+    { receivedAt: input.now, channel: "other", sender, senderDomain: null, deadlineAt: input.until, target: input.hostname, nature: "other", notes, createdBy: "system" },
+    tx,
+  );
+  await audit({
+    tx,
+    actor: "system",
+    action: "abuse.ticket.create",
+    target: `abuse:${ticket.reference}`,
+    ip: null,
+    userAgent: null,
+    meta: { channel: "other", nature: "other", sender, target: input.hostname, deadlineAt: input.until.toISOString(), source: "mailbox-pause" },
+  });
+  return { id: ticket.id, reference: ticket.reference };
+}
+
+/**
+ * A wrong code was entered. It is counted for the host, over all codes and accounts, and the count of
+ * the last 24 hours decides whether mailbox codes pause (pauseAfterWrongTry). Returns the pause this
+ * try started, or null. A try that lands just after another one started a pause is counted and starts
+ * nothing more.
+ */
+async function recordWrongTry(input: { domain: Pick<Domain, "id" | "hostname">; user: Account; meta: RequestMeta }): Promise<StartedPause | null> {
+  const { domain, user, meta } = input;
+  const target = mailboxTarget(domain.hostname);
+  const started = await withHostLock(domain.hostname, async (tx): Promise<StartedPause | null> => {
+    const now = new Date();
+    const since = new Date(now.getTime() - DAY);
+    await audit({
+      tx,
+      actor: customerActor(user.email),
+      action: WRONG_ACTION,
+      target,
+      userId: user.id,
+      ip: meta.ip,
+      userAgent: meta.userAgent,
+      meta: { hostname: domain.hostname, domainId: domain.id },
+    });
+    const state = await readMailboxState(tx, domain.hostname, now);
+    if (state.paused || state.off) return null;
+    const wrongTries = await tx.auditLog.count({ where: { target, action: WRONG_ACTION, createdAt: { gt: since } } });
+    const pausesToday = await tx.auditLog.count({ where: { target, action: PAUSE_ACTION, createdAt: { gt: since } } });
+    const decision = pauseAfterWrongTry({ wrongTries, pausesToday });
+    if (!decision) return null;
+    const until = new Date(now.getTime() + decision.minutes * 60_000);
+    const ticket = decision.long ? await openPauseTicket(tx, { hostname: domain.hostname, until, wrongTries, now }) : null;
+    const row = await audit({
+      tx,
+      actor: "system",
+      action: PAUSE_ACTION,
+      target,
+      userId: user.id,
+      ip: meta.ip,
+      userAgent: meta.userAgent,
+      meta: {
+        hostname: domain.hostname,
+        domainId: domain.id,
+        minutes: decision.minutes,
+        until: until.toISOString(),
+        wrongTries,
+        pause: decision.number,
+        long: decision.long,
+        ticket: ticket?.reference ?? null,
+      },
+    });
+    return { since: row.createdAt, until, long: decision.long, number: decision.number, first: decision.first, wrongTries, auditId: row.id, ticket };
+  });
+  if (started) await announcePause(domain, started);
+  return started;
+}
+
+/**
+ * Who hears of a pause. The first pause within 24 hours tells every owner of the host (portal and
+ * mail) and the abuse desk (its alert mail, through the same outbox as the ticket alerts). The third
+ * brought a ticket, and a new ticket alerts the desk by itself. Nothing here undoes the pause.
+ */
+async function announcePause(domain: Pick<Domain, "id" | "hostname">, pause: StartedPause) {
+  if (pause.first) {
+    let owners: Awaited<ReturnType<typeof hostOwners>> = [];
+    try {
+      owners = await hostOwners(domain.hostname);
+      for (const owner of owners) {
+        await tellOwner({
+          userId: owner.userId,
+          kind: "mailbox_paused",
+          title: `Mailbox codes for ${domain.hostname} are paused`,
+          body: `${pause.wrongTries} wrong codes were entered for ${domain.hostname} within 24 hours, so mailbox codes for it are paused until ${formatClock(pause.until)}, in every account. Somebody may be guessing codes. You can still verify with a DNS record, a file or a meta tag, and on the Domains page you can switch mailbox codes off for ${domain.hostname} altogether.`,
+          href: `/domains?domain=${owner.id}&method=email`,
+          email: true,
+        });
+      }
+    } catch (error) {
+      console.error("[verification] the owners of a paused host were not told:", error instanceof Error ? error.message : error);
+    }
+    try {
+      const mail = mailboxPauseAlertMail({
+        pauseId: pause.auditId,
+        recordHref: `/admin/verifications?domain=${domain.id}`,
+        until: pause.until,
+        wrongTries: pause.wrongTries,
+        ownersTold: owners.length,
+        now: new Date(),
+      });
+      const queued = await sendVerificationMail({ kind: "abuse_alert", to: abuseEmail(), ...mail });
+      if (queued.status === "suppressed") console.error(`[verification] the abuse desk address ${abuseEmail()} is on the mail suppression list: the pause alert was not sent.`);
+    } catch (error) {
+      console.error("[verification] the abuse desk was not told of a pause:", error instanceof Error ? error.message : error);
+    }
+  }
+  // Never throws. What cannot be sent now is sent by the abuse job.
+  if (pause.ticket) await alertTicketCreated(pause.ticket.id);
+}
+
+export type MailboxSwitchResult = { ok: true; changed: boolean } | { ok: false; error: "mailbox-owner" | "mailbox-staff-off" | "reason" };
+
+/** Codes that are open for the host when mailbox codes are switched off end there, in every account. */
+async function closeOpenCodes(tx: Prisma.TransactionClient, hostname: string, now: Date): Promise<number> {
+  const rows = await tx.domain.findMany({ where: { hostname }, select: { id: true } });
+  if (rows.length === 0) return 0;
+  const closed = await tx.domainVerification.updateMany({
+    where: { domainId: { in: rows.map((row) => row.id) }, method: "email", usedAt: null },
+    data: { usedAt: now, lastError: "closed: mailbox codes were switched off for this host" },
+  });
+  return closed.count;
+}
+
+function staffReason(value: unknown) {
+  return String(value ?? "").replace(/\s+/g, " ").trim().slice(0, 1000);
+}
+
+/**
+ * A verified owner switches mailbox codes for its host off, or on again (S4). Off holds for every
+ * account that holds the host, and the codes that are open end. An owner cannot switch on what staff
+ * switched off. An account without a valid verification of the host is refused: a stranger can at
+ * most pause mailbox codes, by guessing.
+ */
+export async function switchMailboxByOwner(input: { domain: Pick<Domain, "id" | "hostname">; user: Account; on: boolean; meta: RequestMeta }): Promise<MailboxSwitchResult> {
+  const { domain, user, on, meta } = input;
+  return withHostLock(domain.hostname, async (tx): Promise<MailboxSwitchResult> => {
+    const now = new Date();
+    const current = await tx.domain.findFirst({ where: { id: domain.id, userId: user.id } });
+    if (!current || isRemovedDomain(current) || domainState(current, now) !== "verified") return { ok: false, error: "mailbox-owner" };
+    const state = await readMailboxState(tx, domain.hostname, now);
+    const target = mailboxTarget(domain.hostname);
+    if (!on) {
+      if (state.off) return { ok: true, changed: false };
+      const closedCodes = await closeOpenCodes(tx, domain.hostname, now);
+      await audit({ tx, actor: customerActor(user.email), action: OFF_ACTION, target, userId: user.id, ip: meta.ip, userAgent: meta.userAgent, meta: { hostname: domain.hostname, domainId: domain.id, by: "owner", closedCodes } });
+      return { ok: true, changed: true };
+    }
+    if (!state.off) return { ok: true, changed: false };
+    if (state.off.by === "staff") return { ok: false, error: "mailbox-staff-off" };
+    await audit({
+      tx,
+      actor: customerActor(user.email),
+      action: ON_ACTION,
+      target,
+      userId: user.id,
+      ip: meta.ip,
+      userAgent: meta.userAgent,
+      meta: { hostname: domain.hostname, domainId: domain.id, by: "owner", offSince: state.off.since.toISOString() },
+    });
+    return { ok: true, changed: true };
   });
 }
 
 /**
- * A code was just locked by wrong tries. Three locked codes in a row for one host switch
- * the role mailbox off for that host for seven days: guessing must not become a matter of
- * patience. "In a row" is counted over all accounts, since the last code that was entered
- * correctly and since the last lock-out. Returns true when this lock started a lock-out.
+ * Staff switch mailbox codes for a host off, or on again, after a review (S4). A reason is required
+ * and kept in the audit trail. A staff switch-off replaces an owner's: then only staff switch on.
  */
-async function noteLockedCode(domain: Pick<Domain, "id" | "hostname">, user: Account, meta: RequestMeta): Promise<boolean> {
-  const { ids, targets } = await rowsOfHost(domain.hostname);
-  const [lastLockout, lastSuccess] = await Promise.all([
-    prisma.auditLog.findFirst({ where: { action: LOCKOUT_ACTION, target: { in: targets } }, orderBy: { createdAt: "desc" }, select: { createdAt: true } }),
-    prisma.domainVerification.findFirst({
-      where: { domainId: { in: ids }, method: "email", verifiedAt: { not: null } },
-      orderBy: { verifiedAt: "desc" },
-      select: { verifiedAt: true },
+export async function switchMailboxByStaff(input: {
+  domain: Pick<Domain, "id" | "hostname">;
+  staff: { actor: string; userId: string | null };
+  on: boolean;
+  reason: unknown;
+  meta: RequestMeta;
+}): Promise<MailboxSwitchResult> {
+  const { domain, staff, on, meta } = input;
+  const reason = staffReason(input.reason);
+  if (reason.length < 5) return { ok: false, error: "reason" };
+  return withHostLock(domain.hostname, async (tx): Promise<MailboxSwitchResult> => {
+    const now = new Date();
+    const state = await readMailboxState(tx, domain.hostname, now);
+    const target = mailboxTarget(domain.hostname);
+    if (!on) {
+      if (state.off?.by === "staff") return { ok: true, changed: false };
+      const closedCodes = await closeOpenCodes(tx, domain.hostname, now);
+      await audit({
+        tx,
+        actor: staff.actor,
+        action: OFF_ACTION,
+        target,
+        userId: staff.userId,
+        ip: meta.ip,
+        userAgent: meta.userAgent,
+        meta: { hostname: domain.hostname, domainId: domain.id, by: "staff", reason, closedCodes, replacedOwnerSwitch: state.off?.by === "owner" },
+      });
+      return { ok: true, changed: true };
+    }
+    if (!state.off) return { ok: true, changed: false };
+    await audit({
+      tx,
+      actor: staff.actor,
+      action: ON_ACTION,
+      target,
+      userId: staff.userId,
+      ip: meta.ip,
+      userAgent: meta.userAgent,
+      meta: { hostname: domain.hostname, domainId: domain.id, by: "staff", reason, offBy: state.off.by, offSince: state.off.since.toISOString() },
+    });
+    return { ok: true, changed: true };
+  });
+}
+
+/**
+ * Staff end a pause before its time, with a reason. Wrong codes of the last 24 hours still count,
+ * so the next wrong code pauses mailbox codes again.
+ */
+export async function liftMailboxPause(input: {
+  domain: Pick<Domain, "id" | "hostname">;
+  staff: { actor: string; userId: string | null };
+  reason: unknown;
+  meta: RequestMeta;
+}): Promise<{ ok: true; changed: boolean } | { ok: false; error: "reason" }> {
+  const { domain, staff, meta } = input;
+  const reason = staffReason(input.reason);
+  if (reason.length < 5) return { ok: false, error: "reason" };
+  return withHostLock(domain.hostname, async (tx): Promise<{ ok: true; changed: boolean }> => {
+    const state = await readMailboxState(tx, domain.hostname, new Date());
+    if (!state.paused) return { ok: true, changed: false };
+    await audit({
+      tx,
+      actor: staff.actor,
+      action: UNPAUSE_ACTION,
+      target: mailboxTarget(domain.hostname),
+      userId: staff.userId,
+      ip: meta.ip,
+      userAgent: meta.userAgent,
+      meta: {
+        hostname: domain.hostname,
+        domainId: domain.id,
+        reason,
+        pause: state.paused.number,
+        long: state.paused.long,
+        pausedSince: state.paused.since.toISOString(),
+        pausedUntil: state.paused.until.toISOString(),
+      },
+    });
+    return { ok: true, changed: true };
+  });
+}
+
+export type MailboxGuard = { hostname: string; domainId: string | null; paused: MailboxPause | null; off: MailboxSwitchOff | null };
+
+/** Every host whose mailbox codes are paused or switched off right now, newest first. For the staff page. */
+export async function mailboxGuards(now = new Date()): Promise<MailboxGuard[]> {
+  const select = { target: true, action: true, actor: true, createdAt: true, meta: true } as const;
+  const order = [{ createdAt: "desc" as const }, { id: "desc" as const }];
+  const [pauseRows, switchRows] = await Promise.all([
+    prisma.auditLog.findMany({
+      where: { action: { in: [PAUSE_ACTION, UNPAUSE_ACTION] }, target: { startsWith: "host:" }, createdAt: { gt: new Date(now.getTime() - PAUSE_LOOKBACK_MS) } },
+      orderBy: order,
+      take: 2000,
+      select,
     }),
+    prisma.auditLog.findMany({ where: { action: { in: [OFF_ACTION, ON_ACTION] }, target: { startsWith: "host:" } }, orderBy: order, take: 5000, select }),
   ]);
-  const since = new Date(Math.max(lastLockout?.createdAt.getTime() ?? 0, lastSuccess?.verifiedAt?.getTime() ?? 0));
-  const locked = await prisma.domainVerification.count({
-    where: { domainId: { in: ids }, method: "email", usedAt: { gt: since }, lastError: { startsWith: "locked after" } },
+  // The newest row per host decides, as in readMailboxState.
+  const newest = <T extends { target: string | null }>(rows: T[]) => {
+    const seen = new Map<string, T>();
+    for (const row of rows) if (row.target && !seen.has(row.target)) seen.set(row.target, row);
+    return [...seen.values()];
+  };
+  const guards = new Map<string, MailboxGuard>();
+  for (const row of newest(pauseRows)) {
+    if (row.action !== PAUSE_ACTION || !row.target) continue;
+    const pause = pauseOf(row);
+    if (pause.until.getTime() <= now.getTime()) continue;
+    const hostname = row.target.slice("host:".length);
+    guards.set(hostname, { hostname, domainId: domainIdIn(row.meta), paused: pause, off: null });
+  }
+  for (const row of newest(switchRows)) {
+    if (row.action !== OFF_ACTION || !row.target) continue;
+    const hostname = row.target.slice("host:".length);
+    const known = guards.get(hostname);
+    guards.set(hostname, { hostname, domainId: known?.domainId ?? domainIdIn(row.meta), paused: known?.paused ?? null, off: switchOffOf(row) });
+  }
+  const since = (guard: MailboxGuard) => Math.max(guard.paused?.since.getTime() ?? 0, guard.off?.since.getTime() ?? 0);
+  return [...guards.values()].sort((a, b) => since(b) - since(a)).slice(0, 100);
+}
+
+/** Who asked for a code, which decides the quota it counts against (S4). Kept in the code row's evidence. */
+type RequestedAs = "owner" | "other";
+
+/**
+ * Why no further code may be mailed for this host right now, or null. Counted in the database, so
+ * it holds across restarts, instances and accounts. An owner counts only its own requests of the
+ * last hour; every other account shares the requests that were not made by an owner.
+ */
+async function codeRefusal(
+  client: Pick<Prisma.TransactionClient, "auditLog" | "domainVerification">,
+  domain: Pick<Domain, "id" | "hostname">,
+  owner: boolean,
+  now: Date,
+): Promise<"mailbox-off" | "mailbox-paused" | "send-cap" | "host-cap" | null> {
+  const state = await readMailboxState(client, domain.hostname, now);
+  if (state.off) return "mailbox-off";
+  if (state.paused) return "mailbox-paused";
+  const hourAgo = new Date(now.getTime() - HOUR);
+  if (owner) {
+    const mine = await client.domainVerification.count({ where: { domainId: domain.id, method: "email", createdAt: { gt: hourAgo } } });
+    return codeRequestRefusal({ owner: true, mineLastHour: mine, othersLastHour: 0, othersLastDay: 0 });
+  }
+  const rows = await client.domainVerification.findMany({
+    where: { method: "email", createdAt: { gt: new Date(now.getTime() - DAY) }, domain: { hostname: domain.hostname } },
+    select: { createdAt: true, evidence: true },
   });
-  if (locked < MAILBOX_LOCKOUT_CODES) return false;
-  const until = new Date(Date.now() + MAILBOX_LOCKOUT_DAYS * DAY);
-  await audit({
-    actor: "system",
-    action: LOCKOUT_ACTION,
-    target: `domain:${domain.id}`,
-    userId: user.id,
-    ip: meta.ip,
-    userAgent: meta.userAgent,
-    meta: { hostname: domain.hostname, lockedCodes: locked, days: MAILBOX_LOCKOUT_DAYS, until: until.toISOString(), account: accountEmail(user) },
+  // A request that an owner made counts for that owner only. Rows without the mark count here.
+  const others = rows.filter((row) => asRecord(row.evidence).requestedAs !== "owner");
+  return codeRequestRefusal({
+    owner: false,
+    mineLastHour: 0,
+    othersLastHour: others.filter((row) => row.createdAt.getTime() > hourAgo.getTime()).length,
+    othersLastDay: others.length,
   });
-  return true;
 }
 
 /** The same mailbox asked for again within this time is the same request sent twice, not a new one. */
@@ -891,8 +1277,10 @@ async function justSent(domainId: string, mailbox: string, now: Date): Promise<"
 }
 
 /**
- * Mail a six-digit code to one role mailbox at the exact host (D1). The code is never
+ * Mail an eight-digit code to one role mailbox at the exact host (D1). The code is never
  * returned, shown or put in a URL (D2): the only way to learn it is to read that mailbox.
+ * Nothing is mailed while mailbox codes for the host are paused or switched off, and the
+ * quotas of S4 hold: an owner of the host has its own, every other account shares one.
  */
 export async function sendEmailCode(input: { domain: Domain; user: Account; email: unknown; meta: RequestMeta }, attempt = 0): Promise<SendCodeResult> {
   const { domain, user, meta } = input;
@@ -908,35 +1296,34 @@ export async function sendEmailCode(input: { domain: Domain; user: Account; emai
   const repeated = await justSent(domain.id, parsed.mailbox, now);
   if (repeated) return { ok: true, mailbox: parsed.mailbox, delivery: repeated, duplicate: true };
 
-  // After three locked codes in a row nobody gets a code for this host for seven days.
-  if (await mailboxLockout(domain.hostname, now)) return { ok: false, error: "mailbox-locked" };
-
-  // Send caps are counted in the database, so they hold across restarts, instances and accounts.
-  const [mine, everyone] = await Promise.all([
-    prisma.domainVerification.count({ where: { domainId: domain.id, method: "email", createdAt: { gt: new Date(now.getTime() - HOUR) } } }),
-    prisma.domainVerification.count({ where: { method: "email", createdAt: { gt: new Date(now.getTime() - DAY) }, domain: { hostname: domain.hostname } } }),
-  ]);
-  if (mine >= CODE_SENDS_PER_HOUR) return { ok: false, error: "send-cap" };
-  if (everyone >= CODE_SENDS_PER_HOST_PER_DAY) return { ok: false, error: "host-cap" };
+  // The owner of the host is an account whose own row for it holds a valid verification.
+  const owner = domainState(domain, now) === "verified";
+  // A first look, before the DNS lookup. The count that decides is taken again under the host lock.
+  const refused = await codeRefusal(prisma, domain, owner, now);
+  if (refused) return { ok: false, error: refused };
 
   const resolved = await hostAddresses(domain.hostname, netConfigFromEnv());
   if (!resolved.ok) return { ok: false, error: resolved.error === "private" ? "private" : "lookup" };
 
   const code = generateCode();
   const requester = accountEmail(user);
-  const evidence = { mailbox: parsed.mailbox, requestedBy: requester, addresses: resolved.addresses };
-  const row = await prisma.$transaction(async (tx) => {
+  const requestedAs: RequestedAs = owner ? "owner" : "other";
+  const evidence = { mailbox: parsed.mailbox, requestedBy: requester, requestedAs, addresses: resolved.addresses };
+  const created = await withHostLock(domain.hostname, async (tx) => {
     // Two submits in the same instant both got this far with the same copy of the domain row. This
-    // conditional write lets one of them through. The other waits on the row until the first has
-    // committed its code, then matches nothing and leaves without a code and without a mail.
+    // conditional write lets one of them through. The other waits until the first has committed its
+    // code, then matches nothing and leaves without a code and without a mail.
     const claimed = await tx.domain.updateMany({ where: { id: domain.id, updatedAt: domain.updatedAt }, data: { method: domain.method } });
-    if (claimed.count === 0) return null;
+    if (claimed.count === 0) return { row: null, refused: null };
+    // Requests for this host now wait for each other, so this count is exact, across accounts.
+    const late = await codeRefusal(tx, domain, owner, new Date());
+    if (late) return { row: null, refused: late };
     // Only the newest code counts.
     await tx.domainVerification.updateMany({
       where: { domainId: domain.id, method: "email", usedAt: null },
       data: { usedAt: now, lastError: "superseded by a newer code" },
     });
-    return tx.domainVerification.create({
+    const row = await tx.domainVerification.create({
       data: {
         domainId: domain.id,
         method: "email",
@@ -947,7 +1334,10 @@ export async function sendEmailCode(input: { domain: Domain; user: Account; emai
         evidence,
       },
     });
+    return { row, refused: null };
   });
+  if (created.refused) return { ok: false, error: created.refused };
+  const row = created.row;
   if (!row) {
     const raced = await justSent(domain.id, parsed.mailbox, new Date());
     if (raced) return { ok: true, mailbox: parsed.mailbox, delivery: raced, duplicate: true };
@@ -1003,11 +1393,28 @@ export type ConfirmCodeResult =
   | { ok: true; proofId: string; resumed: number }
   | {
       ok: false;
-      error: "code-format" | "no-code" | "code-expired" | "code-locked" | "code-wrong" | "host" | "mailbox-provider" | "code-host-locked" | "private" | "lookup";
+      error:
+        | "code-format"
+        | "no-code"
+        | "code-expired"
+        | "code-locked"
+        | "code-wrong"
+        | "code-wrong-paused"
+        | "code-paused"
+        | "code-off"
+        | "host"
+        | "mailbox-provider"
+        | "private"
+        | "lookup";
       attemptsLeft?: number;
     };
 
-/** Check a code against the newest unused one. Five wrong tries lock it, counted in the database. */
+/**
+ * Check a code against the newest unused one. Five wrong tries lock it, counted in the database.
+ * Every wrong try also counts for the host, over all codes and accounts: the tenth within 24 hours
+ * pauses mailbox codes for the host ("code-wrong-paused"), and so does every further one while
+ * the count stays at ten or more (S4).
+ */
 export async function confirmEmailCode(input: { domain: Domain; user: Account; code: unknown; meta: RequestMeta }): Promise<ConfirmCodeResult> {
   const { domain, user, meta } = input;
   const code = normalizeCode(input.code);
@@ -1016,16 +1423,18 @@ export async function confirmEmailCode(input: { domain: Domain; user: Account; c
   if (isMailProviderDomain(domain.hostname)) return { ok: false, error: "mailbox-provider" };
 
   const now = new Date();
+  // While mailbox codes for this host are paused or switched off, no code counts: not this account's
+  // and not one that another account still has open. Nothing is spent on the code.
+  const state = await mailboxState(domain.hostname, now);
+  if (state.off) return { ok: false, error: "code-off" };
+  if (state.paused) return { ok: false, error: "code-paused" };
+
   const row = await prisma.domainVerification.findFirst({ where: { domainId: domain.id, method: "email", usedAt: null }, orderBy: { createdAt: "desc" } });
   if (!row) return { ok: false, error: "no-code" };
   if (row.expiresAt <= now) {
     await prisma.domainVerification.updateMany({ where: { id: row.id, usedAt: null }, data: { usedAt: now, lastError: "expired unused" } });
     return { ok: false, error: "code-expired" };
   }
-
-  // While the role mailbox is switched off for this host, no code counts: not this account's and
-  // not one that another account still had open. Nothing is spent on the code.
-  if (await mailboxLockout(domain.hostname, now)) return { ok: false, error: "code-host-locked" };
 
   // The host must not point at a private or reserved address at the moment it is verified (D5).
   // Checked before the try is counted: a lookup that fails right now costs the customer nothing.
@@ -1042,7 +1451,8 @@ export async function confirmEmailCode(input: { domain: Domain; user: Account; c
   if (!safeEqual(row.tokenHash, hashCode(code, domain.id, codePepper()))) {
     const fresh = await prisma.domainVerification.findUnique({ where: { id: row.id }, select: { attempts: true } });
     const attempts = fresh?.attempts ?? CODE_MAX_ATTEMPTS;
-    if (attempts >= CODE_MAX_ATTEMPTS) {
+    const lockedNow = attempts >= CODE_MAX_ATTEMPTS;
+    if (lockedNow) {
       const locked = await prisma.domainVerification.updateMany({
         where: { id: row.id, usedAt: null },
         data: { usedAt: now, lastError: `locked after ${CODE_MAX_ATTEMPTS} wrong codes` },
@@ -1057,11 +1467,14 @@ export async function confirmEmailCode(input: { domain: Domain; user: Account; c
           userAgent: meta.userAgent,
           meta: { hostname: domain.hostname, mailbox: asRecord(row.evidence).mailbox ?? null },
         });
-        await noteLockedCode(domain, user, meta);
       }
-      return { ok: false, error: "code-locked" };
+    } else {
+      await prisma.domainVerification.updateMany({ where: { id: row.id, usedAt: null }, data: { lastError: "wrong code" } });
     }
-    await prisma.domainVerification.updateMany({ where: { id: row.id, usedAt: null }, data: { lastError: "wrong code" } });
+    // The try also counts for the host, whichever code and account it came from.
+    const pause = await recordWrongTry({ domain, user, meta });
+    if (pause) return { ok: false, error: "code-wrong-paused" };
+    if (lockedNow) return { ok: false, error: "code-locked" };
     return { ok: false, error: "code-wrong", attemptsLeft: CODE_MAX_ATTEMPTS - attempts };
   }
 
@@ -1076,6 +1489,8 @@ export async function confirmEmailCode(input: { domain: Domain; user: Account; c
       codeSentAt: row.createdAt.toISOString(),
       codeConfirmedAt: now.toISOString(),
       codeRequestedFrom: { ip: row.ip, userAgent: row.userAgent },
+      // Whether the account already owned the host when it asked: the code row keeps counting against that quota.
+      requestedAs: sent.requestedAs === "owner" || sent.requestedAs === "other" ? sent.requestedAs : null,
       addresses: sent.addresses ?? null,
     },
     meta,

@@ -5,8 +5,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  MAILBOX_LOCKOUT_CODES,
-  MAILBOX_LOCKOUT_DAYS,
+  CODE_DIGITS,
+  MAILBOX_LONG_PAUSE_AT,
+  MAILBOX_LONG_PAUSE_HOURS,
+  MAILBOX_PAUSE_MINUTES,
+  MAILBOX_WRONG_TRIES_PER_DAY,
+  OTHER_CODE_SENDS_PER_DAY,
+  OTHER_CODE_SENDS_PER_HOUR,
+  OWNER_CODE_SENDS_PER_HOUR,
   REJECTION_CHANNELS,
   STATEMENT_VALIDITY,
   STATEMENT_VERSION,
@@ -15,6 +21,7 @@ import {
   canonicalJson,
   checkHost,
   cleanFileName,
+  codeRequestRefusal,
   detectDocumentType,
   evidenceHash,
   extractMetaValues,
@@ -30,6 +37,7 @@ import {
   normalizeCode,
   parseRoleMailbox,
   parseSignerFields,
+  pauseAfterWrongTry,
   proofScope,
   publishValue,
   redirectAllowed,
@@ -261,28 +269,32 @@ test("a redirect is followed only to the same host or its www form over https (D
   }
 });
 
-test("codes are six digits from a cryptographic source and are stored as a keyed hash", () => {
+test("codes are eight digits from a cryptographic source and are stored as a keyed hash (S4)", () => {
+  assert.equal(CODE_DIGITS, 8);
   const seen = new Set();
   for (let index = 0; index < 500; index++) {
     const code = generateCode();
-    assert.match(code, /^\d{6}$/);
+    assert.match(code, /^\d{8}$/);
     seen.add(code);
   }
-  assert.ok(seen.size > 480, "500 codes are almost all different");
+  assert.ok(seen.size > 495, "500 codes are almost all different");
 
-  assert.equal(normalizeCode(" 123 456 "), "123456");
-  assert.equal(normalizeCode("123-456"), "123456");
-  for (const input of ["12345", "1234567", "abcdef", "", null, "12345a"]) assert.equal(normalizeCode(input), null, String(input));
+  assert.equal(normalizeCode(" 1234 5678 "), "12345678");
+  assert.equal(normalizeCode("1234-5678"), "12345678");
+  // Six digits, the old length, are refused like any other wrong length.
+  for (const input of ["123456", "123 456", "1234567", "123456789", "abcdefgh", "", null, "1234567a", "１２３４５６７８"]) assert.equal(normalizeCode(input), null, String(input));
 
-  const hash = hashCode("123456", "domain-1", "pepper");
+  const hash = hashCode("12345678", "domain-1", "pepper");
   assert.match(hash, /^[0-9a-f]{64}$/);
-  assert.equal(hashCode("123456", "domain-1", "pepper"), hash);
-  assert.notEqual(hashCode("123456", "domain-2", "pepper"), hash, "bound to the domain row");
-  assert.notEqual(hashCode("123456", "domain-1", "other"), hash, "keyed");
-  assert.notEqual(hashCode("123457", "domain-1", "pepper"), hash);
+  assert.equal(hashCode("12345678", "domain-1", "pepper"), hash);
+  assert.notEqual(hashCode("12345678", "domain-2", "pepper"), hash, "bound to the domain row");
+  assert.notEqual(hashCode("12345678", "domain-1", "other"), hash, "keyed");
+  assert.notEqual(hashCode("12345679", "domain-1", "pepper"), hash);
   assert.equal(safeEqual(hash, hash), true);
   assert.equal(safeEqual(hash, hash.slice(1)), false);
   assert.equal(safeEqual(hash, `${hash.slice(0, -1)}0`), hash.endsWith("0"));
+  // Constant time: the comparison is crypto.timingSafeEqual, after a length check that reveals only the length of a hash.
+  assert.match(String(safeEqual), /timingSafeEqual\(/);
 });
 
 test("the evidence hash does not depend on key order", () => {
@@ -370,9 +382,36 @@ test("mail-provider domains are recognised, their regional forms too, and ordina
   }
 });
 
-test("three locked codes in a row switch the role mailbox off for seven days", () => {
-  assert.equal(MAILBOX_LOCKOUT_CODES, 3);
-  assert.equal(MAILBOX_LOCKOUT_DAYS, 7);
+test("ten wrong codes in 24 hours pause mailbox codes for 15 minutes, the third pause lasts a day, and nothing lasts a week (S4)", () => {
+  assert.equal(MAILBOX_WRONG_TRIES_PER_DAY, 10);
+  assert.equal(MAILBOX_PAUSE_MINUTES, 15);
+  assert.equal(MAILBOX_LONG_PAUSE_AT, 3);
+  assert.equal(MAILBOX_LONG_PAUSE_HOURS, 24);
+
+  for (let wrongTries = 0; wrongTries < 10; wrongTries++) assert.equal(pauseAfterWrongTry({ wrongTries, pausesToday: 0 }), null, `${wrongTries} wrong codes`);
+  assert.deepEqual(pauseAfterWrongTry({ wrongTries: 10, pausesToday: 0 }), { minutes: 15, long: false, first: true, number: 1 });
+  // While the count stays at ten or more, every further wrong code starts a new pause.
+  assert.deepEqual(pauseAfterWrongTry({ wrongTries: 11, pausesToday: 1 }), { minutes: 15, long: false, first: false, number: 2 });
+  assert.deepEqual(pauseAfterWrongTry({ wrongTries: 12, pausesToday: 2 }), { minutes: 24 * 60, long: true, first: false, number: 3 });
+  assert.deepEqual(pauseAfterWrongTry({ wrongTries: 13, pausesToday: 3 }), { minutes: 24 * 60, long: true, first: false, number: 4 });
+  for (let pausesToday = 0; pausesToday < 10; pausesToday++) {
+    assert.ok(pauseAfterWrongTry({ wrongTries: 10 + pausesToday, pausesToday }).minutes <= 24 * 60, "never longer than a day");
+  }
+});
+
+test("an owner has five codes per hour of its own, everybody else shares three per hour and ten per 24 hours (S4)", () => {
+  assert.equal(OWNER_CODE_SENDS_PER_HOUR, 5);
+  assert.equal(OTHER_CODE_SENDS_PER_HOUR, 3);
+  assert.equal(OTHER_CODE_SENDS_PER_DAY, 10);
+
+  const owner = (mineLastHour, othersLastHour = 0, othersLastDay = 0) => codeRequestRefusal({ owner: true, mineLastHour, othersLastHour, othersLastDay });
+  const other = (othersLastHour, othersLastDay) => codeRequestRefusal({ owner: false, mineLastHour: 0, othersLastHour, othersLastDay });
+  assert.equal(owner(4), null);
+  assert.equal(owner(5), "send-cap");
+  assert.equal(owner(0, 3, 10), null, "what the others asked never counts against an owner");
+  assert.equal(other(2, 9), null);
+  assert.equal(other(3, 3), "host-cap", "three per hour");
+  assert.equal(other(0, 10), "host-cap", "ten per 24 hours");
 });
 
 // ------------------------------------------------------- round C: the statement

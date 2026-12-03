@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { requestMeta } from "@/lib/request-meta";
-import { addDomain, confirmEmailCode, devVerify, findOwnDomain, removeDomain, sendEmailCode, verifyPublished } from "@/lib/verification";
+import { addDomain, confirmEmailCode, devVerify, findOwnDomain, removeDomain, sendEmailCode, switchMailboxByOwner, verifyPublished } from "@/lib/verification";
 
 // Server actions of /domains. Every action answers with a redirect back to the page.
 // The URL carries only the domain id, the open method tab, a step and a message key:
@@ -82,6 +82,23 @@ export async function sendEmailCodeAction(formData: FormData) {
   if (!result.ok) back(domain.id, { method: "email", error: result.error });
   revalidatePath("/domains");
   back(domain.id, { method: "email", notice: result.delivery === "sent" ? "sent" : "queued" });
+}
+
+/**
+ * Switch mailbox codes for the domain off, or on again (S4). Only for an account whose own row for
+ * the host is verified: everybody else gets "mailbox-owner", and a switch-off by staff stays until
+ * staff switch it on. Off holds for every account that holds the host.
+ */
+export async function switchMailboxAction(formData: FormData) {
+  const user = await requireUser();
+  const domain = await ownDomain(user.id, formData);
+  if (!domain) back(null, { error: "domain" });
+  if (!checkRateLimit({ key: `mailbox-switch:${user.id}`, limit: 20, windowMs: TEN_MINUTES }).allowed) back(domain.id, { method: "email", error: "rate" });
+  const on = formData.get("switch") === "on";
+  const result = await switchMailboxByOwner({ domain, user, on, meta: await requestMeta() });
+  if (!result.ok) back(domain.id, { method: "email", error: result.error });
+  revalidatePath("/domains");
+  back(domain.id, { method: "email", notice: on ? "switched-on" : "switched-off" });
 }
 
 /**

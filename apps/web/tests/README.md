@@ -10,7 +10,9 @@ Three layers, all against a local stack that never touches the dev database, the
 
 `npm test` runs all three in that order.
 
-Test files are named after their area: `admin-`, `mail-`, `money-`, `runs-`, `sealed-`, `staff-` and `verify-`. Files without such a prefix are shared: `smoke`, `site-copy`, `abuse-contact`, `dev-flags`, `rate-limit` and the customer journey specs. The decisions the tests check (D1 to D27) are in `CONTRACT.md`. `staff-2fa` checks scenario S3c of `docs/SIMULATION-OPEN-DECISIONS.md` (the mandatory second factor for staff).
+Test files are named after their area: `admin-`, `mail-`, `money-`, `runs-`, `sealed-`, `staff-` and `verify-`. Files without such a prefix are shared: `smoke`, `site-copy`, `abuse-contact`, `dev-flags`, `rate-limit` and the customer journey specs. The decisions the tests check (D1 to D27) are in `CONTRACT.md`. Two files check a scenario of `docs/SIMULATION-OPEN-DECISIONS.md`: `staff-2fa` checks S3c (the mandatory second factor for staff) and `role-mailbox-hardening` checks S4 (eight-digit role-mailbox codes, the wrong-code cap of 10 per host per 24 hours with its 15-minute pause, the split code quotas, the switch-off by an owner or staff only, and the alerts and audit rows of a pause).
+
+Role-mailbox codes are eight digits; `codeFromMail` and `otherCode` in `tests/support/verify.mjs` read and vary them. A code test that must not run into the code quotas uses its own host: all accounts without a valid verification of a host share 3 codes per hour and 10 per 24 hours for it, an owner has 5 per hour of its own, and asking the same mailbox again within 20 seconds is a double submit. The wrong codes, pauses and switches of a host are audit rows with the target `host:<hostname>` (actions `domain.code.wrong`, `domain.mailbox.pause`, `domain.mailbox.unpause`, `domain.mailbox.off`, `domain.mailbox.on`); a test ends a pause by moving `meta.until` of its pause row into the past, and arranges earlier wrong codes as `domain.code.wrong` rows.
 
 ## The stack
 

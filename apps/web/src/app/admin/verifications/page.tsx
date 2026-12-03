@@ -5,10 +5,30 @@ import { Icon } from "@/components/icon";
 import { requireAdmin } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
-import { activeMailboxLockouts, domainState, formatDay, isRemovedDomain, mailboxLockout, methodLabel, otherHolders, publishInfo, sharedHosts } from "@/lib/verification";
-import { MAILBOX_LOCKOUT_CODES, MAILBOX_LOCKOUT_DAYS, REJECTION_CHANNELS, REVIEW_CHANNELS, STATEMENT_VALIDITY, STATEMENT_VERSION } from "@/lib/verification-core";
+import {
+  MAILBOX_ACTIONS,
+  domainState,
+  formatDay,
+  isRemovedDomain,
+  mailboxGuards,
+  mailboxState,
+  mailboxTarget,
+  methodLabel,
+  otherHolders,
+  publishInfo,
+  sharedHosts,
+} from "@/lib/verification";
+import {
+  MAILBOX_LONG_PAUSE_HOURS,
+  MAILBOX_PAUSE_MINUTES,
+  MAILBOX_WRONG_TRIES_PER_DAY,
+  REJECTION_CHANNELS,
+  REVIEW_CHANNELS,
+  STATEMENT_VALIDITY,
+  STATEMENT_VERSION,
+} from "@/lib/verification-core";
 import { manualEvidence, manualState, requestStatementVersion } from "@/lib/verification-manual";
-import { approveRequestAction, recheckDomainAction, rejectRequestAction, revokeDomainAction } from "./actions";
+import { approveRequestAction, mailboxLiftAction, mailboxSwitchAction, recheckDomainAction, rejectRequestAction, revokeDomainAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +37,9 @@ const DONE: Record<string, string> = {
   rejected: "Signed authorization rejected. The customer was told why.",
   revoked: "Verification withdrawn. The proof stays on record as revoked. Waiting runs for this domain are cancelled and running ones are told to stop, all at no charge. The customer was told.",
   rechecked: "Re-check done. The result is recorded below.",
+  "mailbox-off": "Mailbox codes for this host are switched off, in every account. Codes that were open are closed. Only staff can switch them on again.",
+  "mailbox-on": "Mailbox codes for this host are switched on again.",
+  "mailbox-lifted": "The pause is lifted. Wrong codes of the last 24 hours still count, so the next wrong code pauses mailbox codes again.",
 };
 
 function idList(value: unknown): string[] {
@@ -77,7 +100,7 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
   const q = (one("q") || "").trim().toLowerCase().slice(0, 120);
   const now = new Date();
 
-  const [waiting, domains, request, detail, lockouts, shared] = await Promise.all([
+  const [waiting, domains, request, detail, guards, shared] = await Promise.all([
     // Oldest first: the request that has waited longest is handled first.
     prisma.domainVerification.findMany({
       where: { method: "manual", usedAt: null },
@@ -98,8 +121,8 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
         })
       : null,
     one("domain") ? prisma.domain.findUnique({ where: { id: one("domain") }, include: { user: { select: { email: true } } } }) : null,
-    // Hosts for which no role-mailbox code is sent at the moment (D23).
-    activeMailboxLockouts(now),
+    // Hosts for which no role-mailbox code is sent at the moment: paused after wrong codes, or switched off (S4).
+    mailboxGuards(now),
     // Hosts that more than one account has verified (D19).
     sharedHosts(now),
   ]);
@@ -108,10 +131,15 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
     ? await Promise.all([
         prisma.ownershipProof.findMany({ where: { domainId: detail.id }, orderBy: { verifiedAt: "desc" }, take: 10 }),
         prisma.domainVerification.findMany({ where: { domainId: detail.id }, orderBy: { createdAt: "desc" }, take: 20 }),
-        prisma.auditLog.findMany({ where: { target: `domain:${detail.id}` }, orderBy: { createdAt: "desc" }, take: 30 }),
+        // The domain row's own trail, plus what belongs to its host in every account: wrong codes, pauses, switches.
+        prisma.auditLog.findMany({
+          where: { OR: [{ target: `domain:${detail.id}` }, { target: mailboxTarget(detail.hostname), action: { in: MAILBOX_ACTIONS } }] },
+          orderBy: { createdAt: "desc" },
+          take: 40,
+        }),
       ])
     : [[], [], []];
-  const [alsoHeldBy, detailLockout] = detail ? await Promise.all([otherHolders(detail, now), mailboxLockout(detail.hostname, now)]) : [[], null];
+  const [alsoHeldBy, detailMailbox] = detail ? await Promise.all([otherHolders(detail, now), mailboxState(detail.hostname, now)]) : [[], null];
   const detailRemoved = detail && isRemovedDomain(detail) ? (detail.evidence as { removedAt?: string; removedBy?: string }) : null;
 
   const requestEvidence = request ? manualEvidence(request) : null;
@@ -279,11 +307,6 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
                   {`Also verified by ${alsoHeldBy.length === 1 ? "another account" : `${alsoHeldBy.length} other accounts`}: ${alsoHeldBy.map((other) => `${other.user.email} (${methodLabel(other.verifiedMethod)})`).join(", ")}.`}
                 </p>
               ) : null}
-              {detailLockout ? (
-                <p data-testid="mailbox-lockout" className="mt-1 text-sm text-slate-500">
-                  {`No role-mailbox code is sent or accepted for this host until ${formatMoment(detailLockout.until)}: ${MAILBOX_LOCKOUT_CODES} codes in a row were locked by wrong tries.`}
-                </p>
-              ) : null}
             </div>
             <StateChip state={detailRemoved ? "removed" : domainState(detail, now)} />
           </div>
@@ -330,6 +353,49 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
               )}
             </div>
           </div>
+
+          {detailMailbox ? (
+            <div data-testid="mailbox-guard" className="border-b border-slate-200 px-5 py-4">
+              <p className="text-sm font-semibold text-slate-900">Mailbox codes for this host</p>
+              <p data-testid="mailbox-state" className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
+                {detailMailbox.off
+                  ? `Switched off by ${detailMailbox.off.by === "staff" ? "staff" : "a verified owner"} (${detailMailbox.off.actor}) on ${formatMoment(detailMailbox.off.since)}${detailMailbox.off.reason ? `. Reason: ${detailMailbox.off.reason}` : ""}. No code is sent or accepted for ${detail.hostname}, in any account.`
+                  : detailMailbox.paused
+                    ? `Paused until ${formatMoment(detailMailbox.paused.until)}, pause ${detailMailbox.paused.number} within 24 hours${detailMailbox.paused.long ? ", which lasts 24 hours" : ""}. No code is sent or accepted for ${detail.hostname} until then, in any account. Who entered the wrong codes is in the audit trail below.`
+                    : `On. ${MAILBOX_WRONG_TRIES_PER_DAY} wrong codes for the host within 24 hours, in any account, pause them for ${MAILBOX_PAUSE_MINUTES} minutes; a third pause within 24 hours lasts ${MAILBOX_LONG_PAUSE_HOURS} hours and opens a ticket.`}
+              </p>
+              <div className="mt-3 grid gap-6 lg:grid-cols-2">
+                <form action={mailboxSwitchAction}>
+                  <input type="hidden" name="domainId" value={detail.id} />
+                  <input type="hidden" name="switch" value={detailMailbox.off ? "on" : "off"} />
+                  <label className="block text-xs leading-5 text-slate-500" htmlFor="mailbox-switch-reason">
+                    {detailMailbox.off
+                      ? "Switch them on again for every account that holds this host. The reason is kept in the audit trail."
+                      : "Switch them off for every account that holds this host, for example when a verified owner asks or after a review. Open codes are closed. Only staff can switch them on again. The reason is kept in the audit trail."}
+                  </label>
+                  <textarea id="mailbox-switch-reason" name="mailboxReason" required minLength={5} maxLength={1000} rows={2} className={TEXTAREA} />
+                  <button className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`} type="submit">
+                    {detailMailbox.off ? "Switch mailbox codes on" : "Switch mailbox codes off"}
+                    <Icon name={detailMailbox.off ? "toggle_on" : "toggle_off"} size={16} />
+                  </button>
+                </form>
+                {detailMailbox.paused && !detailMailbox.off ? (
+                  <form action={mailboxLiftAction}>
+                    <input type="hidden" name="domainId" value={detail.id} />
+                    <label className="block text-xs leading-5 text-slate-500" htmlFor="mailbox-lift-reason">
+                      End the pause now. Wrong codes of the last 24 hours still count, so the next wrong code pauses mailbox codes again. The reason is kept in the
+                      audit trail.
+                    </label>
+                    <textarea id="mailbox-lift-reason" name="mailboxReason" required minLength={5} maxLength={1000} rows={2} className={TEXTAREA} />
+                    <button className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`} type="submit">
+                      Lift the pause
+                      <Icon name="lock_open" size={16} />
+                    </button>
+                  </form>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
 
           <div className="border-b border-slate-200 px-5 py-4">
             <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Proofs ({proofs.length})</p>
@@ -448,43 +514,52 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
         )}
       </section>
 
-      <section aria-label="Role mailbox switched off" className="mt-8">
-        <h2 className="text-sm font-semibold text-slate-900">Role mailbox switched off ({lockouts.length})</h2>
+      <section aria-label="Mailbox codes paused or switched off" className="mt-8">
+        <h2 className="text-sm font-semibold text-slate-900">Mailbox codes paused or switched off ({guards.length})</h2>
         <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-500">
-          {`After ${MAILBOX_LOCKOUT_CODES} codes in a row are locked by wrong tries, no code is sent or accepted for that host for ${MAILBOX_LOCKOUT_DAYS} days, in any account. The other four methods keep working. Somebody may be guessing codes for a site that is not theirs.`}
+          {`${MAILBOX_WRONG_TRIES_PER_DAY} wrong codes for a host within 24 hours, over all codes and accounts, pause its mailbox codes for ${MAILBOX_PAUSE_MINUTES} minutes. While that count stands every further wrong code pauses them again, and a third pause within 24 hours lasts ${MAILBOX_LONG_PAUSE_HOURS} hours and opens a ticket. Only a verified owner or staff switch them off. The other four methods keep working throughout.`}
         </p>
-        {lockouts.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-500">No host is locked out.</p>
+        {guards.length === 0 ? (
+          <p className="mt-2 text-sm text-slate-500">Mailbox codes are on for every host.</p>
         ) : (
           <div className="mt-3 overflow-x-auto rounded-[2px] border border-slate-200 bg-white">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
                 <tr>
                   <th className={TH}>Host</th>
-                  <th className={TH}>Third locked code by</th>
-                  <th className={TH}>From address</th>
+                  <th className={TH}>State</th>
                   <th className={TH}>Since</th>
-                  <th className={TH}>Until</th>
+                  <th className={TH}>Details</th>
                   <th className={TH}>Record</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {lockouts.map((row) => (
-                  <tr key={row.id} data-lockout={row.hostname}>
-                    <td className={`${TD} font-mono text-xs text-slate-800`}>{row.hostname}</td>
-                    <td className={`${TD} text-xs text-slate-600`}>{row.account || "unknown account"}</td>
-                    <td className={`${TD} text-xs text-slate-600`}>{row.address || "not recorded"}</td>
-                    <td className={`${TD} text-xs text-slate-500`}>{formatMoment(row.since)}</td>
-                    <td className={`${TD} text-xs text-slate-500`}>{formatMoment(row.until)}</td>
-                    <td className={TD}>
-                      {row.domainId ? (
-                        <Link className="text-xs font-medium text-blue-700 hover:underline" href={`/admin/verifications?domain=${row.domainId}`}>
-                          Evidence
-                        </Link>
-                      ) : null}
-                    </td>
-                  </tr>
-                ))}
+                {guards.map((guard) => {
+                  const since = guard.off?.since ?? guard.paused?.since ?? null;
+                  return (
+                    <tr key={guard.hostname} data-mailbox-guard={guard.hostname}>
+                      <td className={`${TD} font-mono text-xs text-slate-800`}>{guard.hostname}</td>
+                      <td className={`${TD} text-xs text-slate-600`}>
+                        {guard.off ? `Switched off by ${guard.off.by === "staff" ? "staff" : "an owner"}` : guard.paused?.long ? "Paused for 24 hours" : "Paused"}
+                      </td>
+                      <td className={`${TD} text-xs text-slate-500`}>{since ? formatMoment(since) : "unknown"}</td>
+                      <td className={`${TD} text-xs text-slate-600`}>
+                        {guard.off
+                          ? `${guard.off.actor}${guard.off.reason ? `: ${guard.off.reason}` : ""}`
+                          : guard.paused
+                            ? `Until ${formatMoment(guard.paused.until)}, pause ${guard.paused.number} within 24 hours`
+                            : ""}
+                      </td>
+                      <td className={TD}>
+                        {guard.domainId ? (
+                          <Link className="text-xs font-medium text-blue-700 hover:underline" href={`/admin/verifications?domain=${guard.domainId}`}>
+                            Evidence
+                          </Link>
+                        ) : null}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

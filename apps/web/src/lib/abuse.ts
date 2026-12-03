@@ -870,6 +870,33 @@ export function alertMail(kind: AlertKind, ticket: AlertTicket): AlertMail {
   };
 }
 
+/**
+ * The desk's mail when mailbox codes for a domain pause for the first time within 24 hours (S4 of
+ * docs/SIMULATION-OPEN-DECISIONS.md). It goes the way of the ticket alerts, and like them it names
+ * no domain and no customer: the link leads to the staff record of the domain, which has both. The
+ * third pause within 24 hours opens a ticket, and that brings the "new ticket" mail.
+ */
+export function mailboxPauseAlertMail(input: { pauseId: string; recordHref: string; until: Date; wrongTries: number; ownersTold: number; now: Date }): AlertMail {
+  const told =
+    input.ownersTold === 0
+      ? "No account holds a valid verification of the domain, so nobody but the desk was told."
+      : input.ownersTold === 1
+        ? "The account that holds a valid verification of the domain was told."
+        : `The ${input.ownersTold} accounts that hold a valid verification of the domain were told.`;
+  return {
+    subject: "Mailbox codes paused for a domain",
+    title: "Mailbox codes for a domain are paused",
+    paragraphs: [
+      `${input.wrongTries} wrong mailbox codes were entered for one domain within 24 hours, so mailbox codes for that domain are paused until ${draftTime(input.until, "the end of the pause")}. Somebody may be guessing codes for a site that is not theirs.`,
+      `The other ways to verify keep working. ${told}`,
+      "Open the record to see which accounts entered the codes and from which addresses. A third pause within 24 hours lasts 24 hours and opens a ticket. This mail leaves out the domain and everything about the customer on purpose.",
+    ],
+    cta: { label: "Open the record", href: input.recordHref },
+    dedupeKey: `mailbox-pause:${input.pauseId}`,
+    expiresAt: new Date(input.now.getTime() + ALERT_WINDOW_MS),
+  };
+}
+
 // ---------------------------------------------------------------------------
 // The provider export
 // ---------------------------------------------------------------------------

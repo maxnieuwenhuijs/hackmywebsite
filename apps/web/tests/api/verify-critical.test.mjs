@@ -58,7 +58,7 @@ test("hole 1: opening the role-mailbox method creates no code, shows none and ma
   assert.ok(!/Enter this code in the form below/i.test(page.html));
 
   // Guessing without a mailed code gets nowhere, whatever is typed.
-  for (const guess of ["000000", "123456", "999999"]) {
+  for (const guess of ["00000000", "12345678", "99999999"]) {
     const tried = await enterCode(client, added.domain, guess);
     assert.equal(tried.error, "no-code", guess);
   }

@@ -1,7 +1,8 @@
 // Mail from the ownership area that does not go to the account itself:
 //   - the verification code, to a role mailbox of the domain
 //   - the "waiting for review" note, to staff
-// Both leave through queueEmail() of the mail area: house template, retries,
+//   - the abuse desk's alert when mailbox codes for a domain pause (S4, abuse.ts > mailboxPauseAlertMail)
+// All of them leave through queueEmail() of the mail area: house template, retries,
 // suppression list, and the body is removed once the mail has left.
 //
 // Notices to the customer (expiring, expired, approved, rejected, withdrawn) do not

@@ -59,18 +59,24 @@ export const ERROR_MESSAGES: Record<string, string> = {
   "mailbox-suppressed": "We cannot mail that mailbox: an earlier message to it bounced or was reported as unwanted. Choose another role mailbox or another method.",
   "mailbox-provider":
     "The role mailbox is not available for this domain. It belongs to a mail provider, where a mailbox such as admin@ can be anybody's. Use a DNS record, a file on the site, a meta tag or a signed authorization.",
-  "mailbox-locked":
-    "No code was sent. Wrong codes were entered for this domain too many times in a row, so the role mailbox is switched off for it for 7 days. Use a DNS record, a file on the site, a meta tag or a signed authorization.",
   busy: "This domain was being changed at the same moment, so no code was sent. Try again.",
+  // An owner's own allowance (S4).
   "send-cap": "You requested several codes for this domain in the last hour. Wait before requesting another one.",
-  "host-cap": "Too many codes were requested for this domain today. Use the DNS record or the file, or try again tomorrow.",
-  "code-format": "Enter the six digits from the mail.",
+  // The allowance that every account without a valid verification of the host shares (S4).
+  "host-cap": "Too many codes were requested for this domain. Try again later.",
+  "code-format": "Enter the eight digits from the mail.",
   "no-code": "There is no open code for this domain. Request a new one.",
   "code-expired": "That code has expired. Request a new one.",
   "code-wrong": "That code is not correct.",
   "code-locked": "Too many wrong codes. That code is locked. Request a new one.",
-  "code-host-locked":
-    "That code was not checked. Wrong codes were entered for this domain too many times in a row, so the role mailbox is switched off for it for 7 days and no code counts. Use a DNS record, a file on the site, a meta tag or a signed authorization.",
+  // Paused or switched off for the host (S4). The tab itself says until when and what to use instead.
+  "code-wrong-paused": "That code is not correct. Too many wrong codes were entered for this domain, so mailbox codes are paused.",
+  "mailbox-paused": "No code was sent: mailbox codes for this domain are paused.",
+  "code-paused": "That code was not checked: mailbox codes for this domain are paused.",
+  "mailbox-off": "No code was sent: mailbox codes are switched off for this domain.",
+  "code-off": "That code was not checked: mailbox codes are switched off for this domain.",
+  "mailbox-owner": "Only a verified owner of this domain, or our staff, can switch mailbox codes off or on.",
+  "mailbox-staff-off": "Our staff switched mailbox codes off for this domain. Contact support to switch them on again.",
 
   // signed authorization
   open: "A signed authorization for this domain is already waiting for review.",
@@ -101,6 +107,8 @@ export const NOTICE_MESSAGES: Record<string, string> = {
   sent: "The code is on its way. It expires after 15 minutes.",
   queued: "The code is queued, but our mail provider did not accept it yet. If it has not arrived in a few minutes, request a new one.",
   submitted: "Document received. Our staff review it and you get a notification and a mail when it is decided.",
+  "switched-off": "Mailbox codes are switched off for this domain. Nobody gets a code for it, in any account, until you switch them on again.",
+  "switched-on": "Mailbox codes are switched on again for this domain.",
   removed: "Domain removed. We keep its ownership proofs and the authorization records of earlier assessments. You can add it again at any time.",
 };
 

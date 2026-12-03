@@ -1,5 +1,6 @@
 // The role-mailbox method end to end: the mail, the proof it leaves behind,
-// wrong codes, lock, expiry, reuse and the send caps (D1, D2, D7).
+// wrong codes, lock, expiry, reuse, the send quotas and the pause (D1, D2, D7, and
+// S4 of docs/SIMULATION-OPEN-DECISIONS.md, which role-mailbox-hardening.test.mjs covers in full).
 
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -23,9 +24,11 @@ import {
   sendCode,
   signedInCustomer,
   submitForged,
+  verifiedDomainFixture,
 } from "../support/verify.mjs";
 
-const DAY = 24 * 60 * 60 * 1000;
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
 
 // Known before the tests are declared, because a test decides at declaration whether it is skipped.
 await waitForApp();
@@ -81,7 +84,7 @@ test("the mail says who asked, for which host, what the code authorizes, and has
   for (const part of [message.text, message.html]) {
     assert.ok(!part.includes("/domains") && !part.includes("/login"), "nothing that leads the reader into the portal");
   }
-  assert.match(code, /^\d{6}$/);
+  assert.match(code, /^\d{8}$/);
 });
 
 test("the right code verifies the domain for 90 days and leaves one complete proof (D7)", async () => {
@@ -176,7 +179,7 @@ test("five wrong codes lock the code, and then even the right one is refused", a
 test("garbage in the code field is refused without spending a try", async () => {
   const customer = await customerWithDomain();
   await requestCode(customer);
-  for (const input of ["", "12345", "1234567", "abcdef", "12 34"]) {
+  for (const input of ["", "123456", "1234567", "123456789", "abcdefgh", "12 34"]) {
     const result = await enterCode(customer.client, customer.domainId, input || " ");
     assert.equal(result.error, "code-format", JSON.stringify(input));
   }
@@ -210,28 +213,51 @@ test("a new code replaces the previous one", async () => {
   assert.equal(proof.evidence.mailbox, `hostmaster@${customer.host}`, "the proof names the mailbox of the code that was used");
 });
 
-test("one account can request five codes per hour for a host, counted in the database", async () => {
+test("accounts that do not own the host share three codes per hour for it, counted in the database (S4)", async () => {
   const customer = await customerWithDomain();
   const since = Date.now();
-  // Five different role mailboxes: asking the same mailbox twice in a row is a double submit, not a new request.
-  const mailboxes = ["admin", "administrator", "hostmaster", "postmaster", "webmaster"].map((role) => `${role}@${customer.host}`);
+  // Three different role mailboxes: asking the same mailbox twice in a row is a double submit, not a new request.
+  const mailboxes = ["admin", "hostmaster", "webmaster"].map((role) => `${role}@${customer.host}`);
   for (const mailbox of mailboxes) {
     const sent = await sendCode(customer.client, customer.domainId, mailbox);
     assert.equal(sent.notice, "sent", mailbox);
   }
-  const sixth = await sendCode(customer.client, customer.domainId, `security@${customer.host}`);
-  assert.equal(sixth.error, "send-cap");
-  await new Promise((resolve) => setTimeout(resolve, 800));
+  const fourth = await sendCode(customer.client, customer.domainId, `security@${customer.host}`);
+  assert.equal(fourth.error, "host-cap");
+  const message = pageText(await (await getPage(customer.client, `/domains?domain=${customer.domainId}&method=email&error=host-cap`)).text());
+  assert.ok(message.includes("Too many codes were requested for this domain. Try again later."), "the sentence of S4");
+  await pause(800);
   for (const mailbox of mailboxes) assert.equal((await inbox({ to: mailbox, since })).length, 1, mailbox);
-  assert.equal((await inbox({ to: `security@${customer.host}`, since })).length, 0, "the sixth request sent nothing");
-  assert.equal((await codeRows(customer.domainId)).length, 5);
+  assert.equal((await inbox({ to: `security@${customer.host}`, since })).length, 0, "the fourth request sent nothing");
+  const rows = await codeRows(customer.domainId);
+  assert.equal(rows.length, 3);
+  assert.ok(rows.every((row) => row.evidence.requestedAs === "other"), "each request is marked as one that does not come from an owner");
 
-  // The cap is a database count: an hour later the customer can ask again.
+  // The quota is a database count: an hour later the customer can ask again.
   await prisma.domainVerification.updateMany({ where: { domainId: customer.domainId }, data: { createdAt: new Date(Date.now() - 61 * 60 * 1000) } });
   assert.equal((await sendCode(customer.client, customer.domainId, `security@${customer.host}`)).notice, "sent");
 });
 
-test("all accounts together can request ten codes per day for one host", async () => {
+test("a verified owner can request five codes per hour for its host, counted in the database (S4)", async () => {
+  const customer = await signedInCustomer(uniqueEmail("owner-cap"));
+  const host = uniqueHost("owner-cap");
+  const { domain } = await verifiedDomainFixture(customer.user, host);
+  const since = Date.now();
+  const mailboxes = ["admin", "administrator", "hostmaster", "postmaster", "webmaster"].map((role) => `${role}@${host}`);
+  for (const mailbox of mailboxes) assert.equal((await sendCode(customer.client, domain.id, mailbox)).notice, "sent", mailbox);
+  const sixth = await sendCode(customer.client, domain.id, `security@${host}`);
+  assert.equal(sixth.error, "send-cap");
+  await pause(800);
+  assert.equal((await inbox({ to: `security@${host}`, since })).length, 0, "the sixth request sent nothing");
+  const rows = await codeRows(domain.id);
+  assert.equal(rows.length, 5);
+  assert.ok(rows.every((row) => row.evidence.requestedAs === "owner"), "each request is marked as the owner's, so it never counts against the others");
+
+  await prisma.domainVerification.updateMany({ where: { domainId: domain.id }, data: { createdAt: new Date(Date.now() - 61 * 60 * 1000) } });
+  assert.equal((await sendCode(customer.client, domain.id, `security@${host}`)).notice, "sent");
+});
+
+test("accounts that do not own the host share ten codes per 24 hours for it (S4)", async () => {
   const host = uniqueHost("shared");
   const customers = [];
   for (let index = 0; index < 3; index++) {
@@ -267,7 +293,7 @@ test("another account's domain id is useless in a forged request", async () => {
   const send = await submitForged(intruder.client, page, 'name="email"', { domainId: owner.domainId, email: `security@${owner.host}` });
   assert.equal(send.status, 303);
   assert.match(send.location, /error=domain/);
-  const verify = await submitForged(intruder.client, page, 'name="code"', { domainId: owner.domainId, method: "email", code: "123456" });
+  const verify = await submitForged(intruder.client, page, 'name="code"', { domainId: owner.domainId, method: "email", code: "12345678" });
   assert.match(verify.location, /error=domain/);
 
   assert.deepEqual(await codeRows(owner.domainId), [], "nothing was created on the owner's domain");
@@ -358,7 +384,7 @@ test("a mail-provider domain is not offered the role mailbox, and a request that
   const since = Date.now();
   const sent = outcome(await submitForged(customer.client, ownTab, 'name="email"', { domainId: provider.domain, email: "admin@gmail.com" }));
   assert.equal(sent.error, "mailbox-provider");
-  const entered = outcome(await submitForged(customer.client, ownTab, 'name="code"', { domainId: provider.domain, method: "email", code: "123456" }));
+  const entered = outcome(await submitForged(customer.client, ownTab, 'name="code"', { domainId: provider.domain, method: "email", code: "12345678" }));
   assert.equal(entered.error, "mailbox-provider");
   assert.deepEqual(await codeRows(provider.domain), [], "no code was made");
   await pause(800);
@@ -373,10 +399,10 @@ test("a mail-provider domain is not offered the role mailbox, and a request that
   assert.match((await domainPage(customer.client, regional.domain, "email")).html, /data-mailbox-off="provider"/);
 });
 
-test("three locked codes in a row switch the role mailbox off for the host for seven days, in every account (PORTAL-QA D23)", async () => {
-  const host = uniqueHost("lockout");
-  const a = await signedInCustomer(uniqueEmail("lockout"));
-  const b = await signedInCustomer(uniqueEmail("lockout"));
+test("ten wrong codes for a host pause mailbox codes for 15 minutes in every account, and forms that were still open get nowhere (S4)", async () => {
+  const host = uniqueHost("pause");
+  const a = await signedInCustomer(uniqueEmail("pause"));
+  const b = await signedInCustomer(uniqueEmail("pause"));
   const domainA = (await addDomain(a.client, host)).domain;
   const domainB = (await addDomain(b.client, host)).domain;
 
@@ -388,11 +414,10 @@ test("three locked codes in a row switch the role mailbox off for the host for s
   const staleCodeFormB = await captureForm(b.client, tabB, 'name="code"');
   const staleSendFormB = await captureForm(b.client, tabB, 'name="email"');
 
-  // Two codes for this host were already locked by wrong tries (arranged directly). The third is locked through the page.
-  const earlier = new Date();
-  for (let index = 0; index < 2; index++) {
-    await prisma.domainVerification.create({
-      data: { domainId: domainA, method: "email", tokenHash: "e".repeat(64), expiresAt: earlier, usedAt: earlier, attempts: 5, lastError: "locked after 5 wrong codes" },
+  // Nine wrong codes for this host were entered earlier today (arranged directly). The tenth comes through the page.
+  for (let index = 0; index < 9; index++) {
+    await prisma.auditLog.create({
+      data: { actor: `customer:${a.email}`, action: "domain.code.wrong", target: `host:${host}`, userId: a.user.id, meta: { hostname: host, domainId: domainA }, createdAt: new Date(Date.now() - (index + 1) * HOUR) },
     });
   }
   const sinceA = Date.now();
@@ -400,63 +425,65 @@ test("three locked codes in a row switch the role mailbox off for the host for s
   const codeA = codeFromMail(await waitForMail({ to: `security@${host}`, since: sinceA }));
   const tabA = `/domains?domain=${domainA}&method=email`;
   const staleSendFormA = await captureForm(a.client, tabA, 'name="email"');
-  for (let attempt = 1; attempt <= 5; attempt++) {
-    const result = await enterCode(a.client, domainA, otherCode(codeA, attempt));
-    assert.equal(result.error, attempt < 5 ? "code-wrong" : "code-locked", `wrong try ${attempt}`);
-  }
+  assert.equal((await enterCode(a.client, domainA, otherCode(codeA))).error, "code-wrong-paused", "the tenth wrong code of the day pauses mailbox codes");
 
-  // The switch-off is recorded once, by the system, with who entered the third locked code.
-  const lockouts = await prisma.auditLog.findMany({ where: { action: "domain.mailbox.lockout", target: { in: [`domain:${domainA}`, `domain:${domainB}`] } } });
-  assert.equal(lockouts.length, 1);
-  const [lockout] = lockouts;
-  assert.equal(lockout.actor, "system");
-  assert.equal(lockout.target, `domain:${domainA}`);
-  assert.equal(lockout.userId, a.user.id);
-  assert.equal(lockout.ip, a.client.ip);
-  assert.deepEqual({ hostname: lockout.meta.hostname, lockedCodes: lockout.meta.lockedCodes, days: lockout.meta.days, account: lockout.meta.account }, { hostname: host, lockedCodes: 3, days: 7, account: a.email });
-  const days = (Date.parse(lockout.meta.until) - lockout.createdAt.getTime()) / DAY;
-  assert.ok(Math.abs(days - 7) < 0.01, `seven days (got ${days})`);
+  // The pause is recorded once, by the system, with who entered the tenth wrong code. It lasts 15 minutes, not seven days.
+  const pauses = await prisma.auditLog.findMany({ where: { action: "domain.mailbox.pause", target: `host:${host}` } });
+  assert.equal(pauses.length, 1);
+  const [paused] = pauses;
+  assert.equal(paused.actor, "system");
+  assert.equal(paused.userId, a.user.id);
+  assert.equal(paused.ip, a.client.ip);
+  assert.deepEqual(
+    { hostname: paused.meta.hostname, domainId: paused.meta.domainId, wrongTries: paused.meta.wrongTries, minutes: paused.meta.minutes, long: paused.meta.long },
+    { hostname: host, domainId: domainA, wrongTries: 10, minutes: 15, long: false },
+  );
+  const minutes = (Date.parse(paused.meta.until) - paused.createdAt.getTime()) / 60_000;
+  assert.ok(Math.abs(minutes - 15) < 0.1, `15 minutes (got ${minutes})`);
+  assert.equal(await prisma.auditLog.count({ where: { action: "domain.mailbox.lockout", target: { in: [`domain:${domainA}`, `domain:${domainB}`] } } }), 0, "no seven-day switch-off");
 
   // The customer reads it on the page, and no form invites a try that cannot work.
   const page = await domainPage(a.client, domainA, "email");
-  assert.match(page.html, /data-mailbox-off="lockout"/);
-  assert.match(pageText(page.html), new RegExp(`The role mailbox is switched off for ${escape(host)} until .+ UTC\\. Wrong codes were entered for this domain too many times in a row, so no code is sent or accepted until then\\.`));
+  assert.match(page.html, /data-mailbox-off="paused"/);
+  assert.match(pageText(page.html), /Mailbox codes are paused until \d\d:\d\d UTC\. Verify with DNS, a file or a meta tag instead\./);
   assert.ok(!page.html.includes('name="email"') && !page.html.includes('name="code"'));
 
   // Forms that were still on screen: no code for this account, nor for the other one.
-  const sinceLock = Date.now();
-  assert.equal((await staleSendFormA({ email: `webmaster@${host}` })).error, "mailbox-locked");
-  assert.equal((await staleSendFormB({ email: `hostmaster@${host}` })).error, "mailbox-locked");
-  const sendMessage = pageText(await (await getPage(a.client, `${tabA}&error=mailbox-locked`)).text());
-  assert.match(sendMessage, /No code was sent\. Wrong codes were entered for this domain too many times in a row, so the role mailbox is switched off for it for 7 days\./);
+  const sincePause = Date.now();
+  assert.equal((await staleSendFormA({ email: `webmaster@${host}` })).error, "mailbox-paused");
+  assert.equal((await staleSendFormB({ email: `hostmaster@${host}` })).error, "mailbox-paused");
+  const sendMessage = pageText(await (await getPage(a.client, `${tabA}&error=mailbox-paused`)).text());
+  assert.match(sendMessage, /No code was sent: mailbox codes for this domain are paused\./);
 
-  // The other account's open code no longer counts, and nothing is spent on it.
+  // The other account's open code is not checked during the pause, and nothing is spent on it.
   const entered = await staleCodeFormB({ code: codeB });
-  assert.equal(entered.error, "code-host-locked");
+  assert.equal(entered.error, "code-paused");
   const [rowB] = await codeRows(domainB);
   assert.equal(rowB.attempts, 0);
   assert.equal(rowB.usedAt, null);
   assert.equal((await domainRow(domainB)).status, "PENDING");
-  const codeMessage = pageText(await (await getPage(b.client, `${tabB}&error=code-host-locked`)).text());
-  assert.match(codeMessage, /That code was not checked\. Wrong codes were entered for this domain too many times in a row, so the role mailbox is switched off for it for 7 days and no code counts\./);
+  const codeMessage = pageText(await (await getPage(b.client, `${tabB}&error=code-paused`)).text());
+  assert.match(codeMessage, /That code was not checked: mailbox codes for this domain are paused\./);
   await pause(800);
-  assert.equal((await inbox({ to: `webmaster@${host}`, since: sinceLock })).length, 0, "nothing was mailed");
-  assert.equal((await inbox({ to: `hostmaster@${host}`, since: sinceLock })).length, 0, "nothing was mailed");
+  assert.equal((await inbox({ to: `webmaster@${host}`, since: sincePause })).length, 0, "nothing was mailed");
+  assert.equal((await inbox({ to: `hostmaster@${host}`, since: sincePause })).length, 0, "nothing was mailed");
 
-  // Staff see the host in the list of switched-off mailboxes and on the record of every account's domain.
+  // Staff see the host in the list and on the record of every account's domain, with the wrong codes on its trail.
   const admin = await adminClient();
   const overview = await (await getPage(admin, "/admin/verifications")).text();
-  const row = overview.match(new RegExp(`<tr[^>]*data-lockout="${escape(host)}"[\\s\\S]*?</tr>`))?.[0];
+  const row = overview.match(new RegExp(`<tr[^>]*data-mailbox-guard="${escape(host)}"[\\s\\S]*?</tr>`))?.[0];
   assert.ok(row, "the host is in the list");
-  assert.ok(row.includes(a.email) && row.includes(a.client.ip), "with who entered the third locked code, and from where");
+  assert.match(pageText(row), /Paused .* pause 1 within 24 hours/);
   const record = pageText(await (await getPage(admin, `/admin/verifications?domain=${domainB}`)).text());
-  assert.match(record, /No role-mailbox code is sent or accepted for this host until .+: 3 codes in a row were locked by wrong tries\./);
+  assert.match(record, /Paused until .+ UTC, pause 1 within 24 hours\. No code is sent or accepted for /);
+  assert.ok(record.includes("domain.code.wrong") && record.includes("domain.mailbox.pause"), "the wrong codes and the pause are on the trail of the other account's record");
 
-  // Seven days later the role mailbox is offered and works again.
-  await prisma.auditLog.update({ where: { id: lockout.id }, data: { createdAt: new Date(Date.now() - 7 * DAY - 60_000) } });
+  // 15 minutes later the role mailbox is offered again, and the other account's code, kept unspent, works.
+  await prisma.auditLog.update({ where: { id: paused.id }, data: { meta: { ...paused.meta, until: new Date(Date.now() - 1000).toISOString() } } });
   const later = await domainPage(a.client, domainA, "email");
-  assert.ok(!/data-mailbox-off/.test(later.html), "no longer switched off");
-  assert.equal((await sendCode(a.client, domainA, `security@${host}`)).notice, "sent");
+  assert.ok(!/data-mailbox-off/.test(later.html), "no longer paused");
+  assert.equal((await staleCodeFormB({ code: codeB })).notice, "verified");
+  assert.equal((await sendCode(a.client, domainA, `postmaster@${host}`)).notice, "sent");
 });
 
 test("a host on a private address gets no code, and a code is not accepted once the host points there (D5)", { skip: needsNetwork() }, async () => {

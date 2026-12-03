@@ -96,7 +96,7 @@ test("the role-mailbox code arrives by mail only and verifies the domain", async
   expect(page.url()).not.toContain(code);
   await expect(panel(page, host)).toContainText(`A code went to security@${host}`);
 
-  await page.getByLabel("Code from the mail").fill("000000" === code ? "111111" : "000000");
+  await page.getByLabel("Code from the mail").fill("00000000" === code ? "11111111" : "00000000");
   await page.getByRole("button", { name: "Verify", exact: true }).click();
   await flashed(page, "That code is not correct");
 

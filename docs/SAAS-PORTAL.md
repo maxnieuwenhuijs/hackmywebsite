@@ -20,7 +20,7 @@ The provider never gets a plaintext final report. The final bundle is end-to-end
    - DNS record: a TXT record at `_hackmywebsite.<host>`.
    - File on the site: `/.well-known/hackmywebsite-verification.txt`.
    - Meta tag: the strict meta tag in the head of the home page.
-   - Role mailbox: a six-digit code mailed to `admin`, `administrator`, `hostmaster`, `postmaster`, `webmaster`, `security` or `abuse` at the exact host, and to no other address.
+   - Role mailbox: an eight-digit code mailed to `admin`, `administrator`, `hostmaster`, `postmaster`, `webmaster`, `security` or `abuse` at the exact host, and to no other address. Ten wrong codes for a host within 24 hours pause mailbox codes for 15 minutes; only a verified owner or staff can switch them off (S4 of `SIMULATION-OPEN-DECISIONS.md`).
    - Signed authorization: a signed document the customer uploads and staff review.
 4. Choose a tier and a budget cap of $50 to $10,000. The tier minimum and the available balance are enforced server-side. The customer accepts the authorization statement for every tier, and a Deep run needs a second, explicit box.
 5. The run is placed in `QUEUED`. The run page shows the position in the queue and an estimated start window. The customer gets a notification and a mail when the run is queued and when a worker starts it.

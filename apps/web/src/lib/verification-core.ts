@@ -19,10 +19,18 @@ export const VALUE_PREFIX = "hmw-verify=";
 
 export const CODE_TTL_MINUTES = 15;
 export const CODE_MAX_ATTEMPTS = 5;
-/** Codes one account may request for one host per hour. */
-export const CODE_SENDS_PER_HOUR = 5;
-/** Codes all accounts together may request for one host per 24 hours. */
-export const CODE_SENDS_PER_HOST_PER_DAY = 10;
+/** Digits of a role-mailbox code: 100,000,000 possible codes (S4). */
+export const CODE_DIGITS = 8;
+
+// Code requests for one host (S4). The owner of a host is an account whose own domain row for it
+// holds a valid verification. Every other account that holds the host shares one quota, and its
+// requests never count against an owner, who has an allowance of its own.
+
+/** Codes an owner may request for its host per hour. */
+export const OWNER_CODE_SENDS_PER_HOUR = 5;
+/** Codes all other accounts together may request for one host per hour, and per 24 hours. */
+export const OTHER_CODE_SENDS_PER_HOUR = 3;
+export const OTHER_CODE_SENDS_PER_DAY = 10;
 
 export const FILE_MAX_BYTES = 64 * 1024;
 export const PAGE_MAX_BYTES = 512 * 1024;
@@ -232,9 +240,42 @@ export function parseRoleMailbox(input: unknown, host: string): MailboxCheck {
   return { ok: true, mailbox: `${role}@${host.toLowerCase()}`, local: role };
 }
 
-/** After this many locked codes in a row for one host, no code is mailed for that host for a while. */
-export const MAILBOX_LOCKOUT_CODES = 3;
-export const MAILBOX_LOCKOUT_DAYS = 7;
+// Wrong codes and pauses (S4). Wrong codes are counted per host over a rolling 24 hours, across all
+// codes and all accounts, the owner's included. Strangers can pause the method, never switch it
+// off: only a verified owner or staff can do that.
+
+/** The wrong code that brings the count of the last 24 hours to this number pauses the method for the host. */
+export const MAILBOX_WRONG_TRIES_PER_DAY = 10;
+export const MAILBOX_PAUSE_MINUTES = 15;
+/** The pause with this number within 24 hours lasts MAILBOX_LONG_PAUSE_HOURS and opens a staff ticket. */
+export const MAILBOX_LONG_PAUSE_AT = 3;
+export const MAILBOX_LONG_PAUSE_HOURS = 24;
+
+export type MailboxPauseDecision = { minutes: number; long: boolean; first: boolean; number: number };
+
+/**
+ * What one more wrong code does to the role mailbox of a host. `wrongTries` counts the wrong codes of
+ * the last 24 hours with this one included, `pausesToday` the pauses that started in the last 24 hours
+ * before it. Null: the method stays open. Otherwise a new pause starts: while the count stays at ten or
+ * more, every further wrong code starts one, and the third within 24 hours is the long one.
+ */
+export function pauseAfterWrongTry(input: { wrongTries: number; pausesToday: number }): MailboxPauseDecision | null {
+  if (input.wrongTries < MAILBOX_WRONG_TRIES_PER_DAY) return null;
+  const number = Math.max(0, input.pausesToday) + 1;
+  const long = number >= MAILBOX_LONG_PAUSE_AT;
+  return { minutes: long ? MAILBOX_LONG_PAUSE_HOURS * 60 : MAILBOX_PAUSE_MINUTES, long, first: number === 1, number };
+}
+
+/**
+ * Whether one more code may be mailed for a host. An owner counts only its own requests of the last
+ * hour ("send-cap"). Everybody else shares the requests of every account that did not own the host
+ * when it asked ("host-cap").
+ */
+export function codeRequestRefusal(input: { owner: boolean; mineLastHour: number; othersLastHour: number; othersLastDay: number }): "send-cap" | "host-cap" | null {
+  if (input.owner) return input.mineLastHour >= OWNER_CODE_SENDS_PER_HOUR ? "send-cap" : null;
+  if (input.othersLastHour >= OTHER_CODE_SENDS_PER_HOUR || input.othersLastDay >= OTHER_CODE_SENDS_PER_DAY) return "host-cap";
+  return null;
+}
 
 // Mail providers: at these domains anybody can open a mailbox, so a role mailbox such
 // as admin@ can belong to an ordinary user and says nothing about who runs the site.
@@ -403,15 +444,15 @@ export function redirectAllowed(next: URL, baseHost: string): boolean {
 
 // -------------------------------------------------------------- email codes
 
-/** Six digits from the system's cryptographic random source. */
+/** Eight digits from the system's cryptographic random source. */
 export function generateCode(): string {
-  return randomInt(0, 1_000_000).toString().padStart(6, "0");
+  return randomInt(0, 10 ** CODE_DIGITS).toString().padStart(CODE_DIGITS, "0");
 }
 
-/** What a customer typed, reduced to six digits, or null. */
+/** What a customer typed, reduced to eight digits, or null. Spaces and dashes are allowed; six digits are not. */
 export function normalizeCode(input: unknown): string | null {
   const digits = String(input ?? "").replace(/[\s-]/g, "");
-  return /^\d{6}$/.test(digits) ? digits : null;
+  return digits.length === CODE_DIGITS && /^\d+$/.test(digits) ? digits : null;
 }
 
 /** Codes are stored as a keyed hash, bound to the domain row they were issued for. */

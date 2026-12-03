@@ -268,16 +268,16 @@ export async function removeDomain(client, domainId) {
   return outcome(await submitForm(client, removePage(domainId), REMOVE_FORM));
 }
 
-/** The six digits in a verification mail. */
+/** The eight digits in a verification mail (S4). */
 export function codeFromMail(message) {
-  const code = `${message.text || ""}`.match(/Verification code: (\d{6})\b/)?.[1];
+  const code = `${message.text || ""}`.match(/Verification code: (\d{8})\b/)?.[1];
   if (!code) throw new Error("The mail has no verification code line");
   return code;
 }
 
-/** A code that is certainly not the given one. */
+/** A code of the same length that is certainly not the given one. */
 export function otherCode(code, offset = 1) {
-  return String((Number(code) + offset) % 1_000_000).padStart(6, "0");
+  return String((Number(code) + offset) % 10 ** code.length).padStart(code.length, "0");
 }
 
 // ------------------------------------------------------ signed authorization

@@ -60,6 +60,6 @@ test("a server-action form works end to end and its mail reaches the fake inbox"
   assert.equal(requested.status, 303, "requesting a code redirects");
 
   const message = await waitForMail({ to: mailbox, since });
-  const code = matchFrom(message, /\b(\d{6})\b/)?.[1];
-  assert.ok(code, "the mail contains a six-digit code");
+  const code = matchFrom(message, /\b(\d{8})\b/)?.[1];
+  assert.ok(code, "the mail contains an eight-digit code");
 });
