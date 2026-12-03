@@ -211,10 +211,22 @@ The app writes its own `Payment` row before the Checkout Session exists. The web
 
 `/admin` is for the addresses in `ADMIN_EMAILS`. The role follows that list on every request, whatever role is stored for the account: an address that is not on the list has no access. Every page, server action and route under `/admin` calls `requireAdmin()` itself (`src/lib/authz.ts`). A signed-out visitor is sent to `/login`, a customer gets a 404. Every staff action writes an audit row.
 
+### Second factor for staff
+
+Every address in `ADMIN_EMAILS` must enter a code from an authenticator app before the console opens (`src/lib/staff-2fa.ts`, `src/app/login/two-factor`). Customers never see any of it.
+
+- First sign-in: every console page sends the staff member to `/login/two-factor/setup`, which shows a setup link (`otpauth://`, issuer `hackmywebsite.ai`) and the key in groups of four. TOTP as in RFC 6238: HMAC-SHA1, 6 digits, 30-second steps. The second factor is turned on only after one valid code; then ten single-use recovery codes are shown once.
+- Every later sign-in: `/login/two-factor` asks "Enter the 6-digit code from your authenticator app." A code is accepted one step either side of now and works once. The passed check is a signed HttpOnly cookie bound to the account and the sign-in time of that session, so a new sign-in needs a new code; it lasts until the session ends, at most 12 hours. Until then pages and server actions send the staff member to the code page (the page asked for is kept in `next`), and the route handlers under `/admin` answer 404, as they do for a customer.
+- Five wrong codes in a row lock the account for 15 minutes (audit row `staff.2fa.lock`). A recovery code opens the console once and says how many are left.
+- Nobody can switch off their own second factor. Another admin resets it on the staff member's page under `/admin/customers` (a reason and a tick, audit row `staff.2fa.reset`); every session of that account ends and its next sign-in sets up a new one (`staff.2fa.enroll`). Ask the person by phone or in person before a reset: whoever holds the mailbox at the moment of the new set-up gets the console.
+- Stored: the key encrypted with AES-256-GCM under a key derived from `AUTH_SECRET` (HKDF), the recovery codes as keyed hashes only. Changing `AUTH_SECRET` makes every stored second factor unreadable: reset each staff account afterwards.
+- Break-glass, when no admin can get in: `npm run staff:reset-2fa -- --email <address> --reason "<why>"` (`scripts/reset-staff-2fa.mjs`) does the same reset from a shell on the server, with the audit actor `cli`. In the deploy stack it runs from the migrate image (`deploy/README.md`).
+- The local dev admin (`ALLOW_DEV_ADMIN`, local deployments only) has no account and no second factor.
+
 - `/admin`: what needs attention, and the service at a glance.
 - `/admin/abuse`: the abuse desk. A ticket per notice with a deadline, find the run by source address and time, link it, the frozen authorization record as a printable page, reply drafts, stop the run or every run on an address, quarantine the address, close. `/admin/abuse/holds` lists and decides holds. The log exports as CSV or JSON, one ticket as JSON.
 - `/admin/runs`: search by run, host, customer, source address and time. A run file shows the authorization record, the ownership proof, worker and source address per attempt, stops and holds, the timeline and the controls: stop, kill switch by run or by address, hold. The file exports as JSON.
-- `/admin/customers`: accounts, and per account the balance, domains, runs, payments, ledger, credit, holds and recent activity. Staff can have a new delivery code sent to the owner.
+- `/admin/customers`: accounts, and per account the balance, domains, runs, payments, ledger, credit, holds and recent activity. Staff can have a new delivery code sent to the owner. On a staff account: its second factor, and the reset by another admin.
 - `/admin/verifications`: signed authorizations waiting for review, with the uploaded document as a download, approve and reject. Per domain: check the proof now, and revoke.
 - `/admin/payments`: top-ups with their state at Stripe, refunds, failed refunds, clean-result credits waiting for a decision, manual adjustments and a check that every wallet adds up.
 - `/admin/email`: the outbox by state, retry, the suppression list, a test mail and a button that runs the mail job. Mail content is never shown.
@@ -266,7 +278,7 @@ x-cron-secret: <CRON_SECRET>
 | Variable | Purpose |
 |---|---|
 | `DATABASE_URL`, `DATABASE_POOL_SIZE` | database connection and pool size (default 5) |
-| `AUTH_SECRET` | the secret behind sessions and sign-in tokens |
+| `AUTH_SECRET` | the secret behind sessions and sign-in tokens, and the keys of the staff second factor. Changing it makes every stored second factor unreadable. |
 | `AUTH_URL`, `NEXT_PUBLIC_APP_URL` | the public address of the app. `AUTH_URL` is required in production. |
 | `ADMIN_EMAILS` | comma separated staff addresses |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `SUPPORT_EMAIL`, `EMAIL_REPLY_TO` | mail provider, sender, support address in every mail, reply address |
@@ -326,6 +338,7 @@ npm run test:e2e
 | `npm run db:push` | push the schema without a migration (the test database uses this) |
 | `npm run db:deploy` | apply migrations in production |
 | `npm run db:seed` | local admin, demo customer, worker and egress data |
+| `npm run staff:reset-2fa -- --email <address> --reason "<why>"` | break-glass: reset the second factor of one staff account, end its sessions and write an audit row with the actor `cli` (`scripts/reset-staff-2fa.mjs`). For when no admin can reset it in the console. |
 | `npm run db:studio` | Prisma Studio |
 | `npm run worker:smoke` | walk one queued run through the worker API by hand. It needs `WORKER_SMOKE_URL`, claims a real queued run of that portal and completes it, and the customer is charged $5.00. Never point it at production. |
 | `npm run test:db` | bring `hmw_test` in line with the schema and seed it |

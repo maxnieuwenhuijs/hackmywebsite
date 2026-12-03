@@ -77,6 +77,16 @@ The development switches are ignored on a deployment whose `AUTH_URL` is not a l
 
 The first admin is the address in `ADMIN_EMAILS`. Sign in with it on `/login` after the deploy: the account is created by the first magic-link sign-in, and it is an admin from that moment. The role follows `ADMIN_EMAILS` on every request: an address that is taken off the list loses access as soon as the web container runs with the new value (`docker compose --env-file .env.production up -d`).
 
+Every staff account needs a second factor before the console opens. Have an authenticator app ready for the first sign-in: the console shows a setup link and a key, turns the second factor on after one valid code and shows ten recovery codes once. Store those offline. After that every sign-in asks for the 6-digit code. A staff member who loses the phone uses a recovery code, or asks another admin to reset the second factor on their page under `/admin/customers`. Nobody can switch off their own. Changing `AUTH_SECRET` makes every stored second factor unreadable, so plan that together with a reset of each staff account.
+
+Break-glass, when no admin can get into the console any more (every phone and every recovery code lost): reset one staff account from the droplet. The migrate image carries the script and a generated client:
+
+```bash
+docker compose --env-file .env.production run --rm migrate node scripts/reset-staff-2fa.mjs --email <staff address> --reason "<why, 10 characters or more>"
+```
+
+It removes that account's key and recovery codes, ends every session of the account and writes an audit row `staff.2fa.reset` with the actor `cli`, the reason, the host name and the system user. Sign in with that address afterwards and set up a new authenticator app at once. It never prints the database address.
+
 Sign-in needs working mail. Without `RESEND_API_KEY` nobody can sign in, staff included, and there is no dev admin on a real host. Set up Resend first.
 
 ## Mail

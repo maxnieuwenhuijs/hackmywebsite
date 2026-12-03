@@ -11,7 +11,7 @@ export const runtime = "nodejs";
 // with its detected type and nosniff, never rendered by this origin. Every download is audited.
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin({ api: true });
   const { id } = await params;
   const row = await prisma.domainVerification.findFirst({ where: { id, method: "manual" }, include: { domain: { select: { id: true, hostname: true, userId: true } } } });
   const evidence = row ? manualEvidence(row) : null;

@@ -16,7 +16,7 @@ export const runtime = "nodejs";
 const MAX_ROWS = 5000;
 
 export async function GET(request: Request) {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin({ api: true });
   const url = new URL(request.url);
   const format = url.searchParams.get("format") === "json" ? "json" : "csv";
   const fromRaw = url.searchParams.get("from");

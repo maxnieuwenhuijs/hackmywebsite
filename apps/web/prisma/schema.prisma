@@ -118,6 +118,8 @@ model User {
   abuseFlags   AbuseFlag[]
   notifications Notification[]
   emailOutbox  EmailOutbox[]
+  staffTwoFactor     StaffTwoFactor?
+  staffRecoveryCodes StaffRecoveryCode[]
 }
 
 model Account {
@@ -750,4 +752,38 @@ model EmailSuppression {
   source    String?
   detail    Json?
   createdAt DateTime @default(now())
+}
+
+// The second factor of a staff account (S3c): the key of an authenticator app (TOTP, RFC 6238),
+// encrypted with a key derived from AUTH_SECRET (src/lib/staff-2fa-core.ts). A row exists only
+// once the staff member entered a valid code; the key that is being set up stays in a cookie of
+// that session until then. Only another admin, or scripts/reset-staff-2fa.mjs, removes it.
+model StaffTwoFactor {
+  userId         String    @id
+  secret         String    @db.Text
+  // The last 30-second step whose code was accepted. A code of that step or an earlier one is refused.
+  lastUsedStep   Int?
+  lastUsedAt     DateTime?
+  // Wrong codes in a row. Five lock the account for 15 minutes (lockedUntil).
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// The ten single-use recovery codes of a staff account, as keyed hashes (HMAC-SHA256) only.
+// They are shown once, when the second factor is set up.
+model StaffRecoveryCode {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, codeHash])
+  @@index([userId, usedAt])
 }

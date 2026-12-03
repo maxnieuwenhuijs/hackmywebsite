@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 // GET /admin/runs/:id/export: the run dossier as a JSON file, for the reply to a
 // provider or a target (docs/ABUSE-RESPONSE.md, step 6). Every export is audited.
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin({ api: true });
   const { id } = await params;
   const dossier = await loadRunDossier(id);
   if (!dossier) return Response.json({ error: "Not found" }, { status: 404 });

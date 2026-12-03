@@ -1,17 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { STAFF_VIEW_ACTIONS, recordStaffView, requireAdmin } from "@/lib/authz";
+import { STAFF_VIEW_ACTIONS, isAdminEmail, recordStaffView, requireAdmin } from "@/lib/authz";
 import { isOpenRun, methodLabel } from "@/lib/abuse";
 import { prisma } from "@/lib/db";
 import { formatUsd } from "@/lib/pricing";
 import { runHasReport } from "@/lib/report-bundle";
+import { secondFactorSummary } from "@/lib/staff-2fa";
+import { MAX_WRONG_CODES, RECOVERY_CODE_COUNT } from "@/lib/staff-2fa-core";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { isRemovedDomain } from "@/lib/verification";
 import { Icon } from "@/components/icon";
 import { deliveryLog, deliveryLogSummary } from "@/components/admin/delivery-log";
-import { CARD, FlashFromParams, LABEL, LINK, PageHeader, Stat, StatusChip, TABLE_HEAD, domainTone, duration, hrefWith, humanize, runTone, utc, utcDate } from "@/components/admin/ui";
+import { CARD, FIELD_LABEL, FlashFromParams, INPUT, LABEL, LINK, PageHeader, Stat, StatusChip, TABLE_HEAD, domainTone, duration, hrefWith, humanize, runTone, utc, utcDate } from "@/components/admin/ui";
 import { bareHost, holdsCoveringCustomer } from "../../abuse/containment";
-import { reissueDeliveryAction } from "../actions";
+import { reissueDeliveryAction, resetSecondFactorAction } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +22,8 @@ export const dynamic = "force-dynamic";
 // opened. No findings, no briefings, no agent notes, no delivery code or link, no key
 // material. Staff cannot open a report, and this page gives them nothing to try with.
 // The one thing staff can do with a report is have a new delivery code mailed to its owner.
+// On a staff account the page also shows its second factor (S3c), and another admin can
+// reset it there; nobody can reset their own.
 //
 // Opening this page is itself recorded (customer.view), so looking leaves a trace.
 
@@ -89,7 +93,7 @@ export default async function AdminCustomerPage({
 
   const now = new Date();
   const viewsSince = new Date(now.getTime() - VIEWS_WINDOW_DAYS * 24 * 60 * 60_000);
-  const [domains, runs, payments, ledger, lots, keys, openHolds, pastHolds, tickets, trail, notices, noticeTotal, noticeUnread, lastSignIn, viewCount, lastView] = await Promise.all([
+  const [domains, runs, payments, ledger, lots, keys, openHolds, pastHolds, tickets, trail, notices, noticeTotal, noticeUnread, lastSignIn, viewCount, lastView, factor] = await Promise.all([
     // Every domain row of the account, the removed ones too: staff see what the customer took out.
     // The evidence is read for the removal mark only and never shown.
     prisma.domain.findMany({
@@ -202,6 +206,8 @@ export default async function AdminCustomerPage({
       orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       select: { actor: true, createdAt: true },
     }),
+    // The second factor of a staff account (S3c): when it was set up, codes left, a lock. Never the key.
+    secondFactorSummary(id),
   ]);
   // A report that staff took away: who, when and why, for the runs on this page.
   const withdrawals = new Map(
@@ -240,6 +246,20 @@ export default async function AdminCustomerPage({
     "reissue-suppressed": `A new code for ${report} is issued, but we do not mail this address: it bounced, reported our mail as spam, or is not a valid mailbox. Nothing was sent, and the old code no longer works.`,
     "reissue-failed": `A new code for ${report} is issued, but its mail could not be handed over. The old code no longer works. Send a new code again in a moment.`,
     "reissue-no-address": `A new code for ${report} is issued, but this account has no address, so nothing was sent. The old code no longer works.`,
+  };
+
+  // The second factor section: staff accounts, and any account that still has one.
+  const staffAccount = user.role === "ADMIN" || isAdminEmail(user.email);
+  const ownAccount = admin.userId === user.id;
+  const factorFlash = Boolean(query.ok?.startsWith("2fa-") || query.error?.startsWith("2fa-"));
+  const factorOk: Record<string, string> = {
+    "2fa-reset": `The second factor of ${user.email || "this account"} is reset and every session of that account has ended. It sets up a new authenticator app at its next sign-in.`,
+  };
+  const factorError: Record<string, string> = {
+    "2fa-self": "You cannot reset your own second factor. Another admin can.",
+    "2fa-reason": "Write down why, in 10 characters or more.",
+    "2fa-confirm": "Tick the box first.",
+    "2fa-none": "This account has no second factor to reset.",
   };
 
   return (
@@ -348,7 +368,80 @@ export default async function AdminCustomerPage({
         />
       </div>
 
-      {query.run ? null : <FlashFromParams params={query} ok={ok} error={error} />}
+      {query.run || factorFlash ? null : <FlashFromParams params={query} ok={ok} error={error} />}
+
+      {staffAccount || factor ? (
+        <Section
+          id="second-factor"
+          title="Second factor"
+          note="Authenticator app for the staff console"
+          flash={factorFlash ? <FlashFromParams params={query} ok={factorOk} error={factorError} inStep /> : null}
+        >
+          <div className="px-5 py-4" data-second-factor={factor ? "on" : "off"} data-recovery-left={factor ? factor.recoveryCodesLeft : undefined}>
+            {factor ? (
+              <>
+                <p className="flex flex-wrap items-center gap-2 text-sm text-slate-900">
+                  <StatusChip tone="good">On</StatusChip>
+                  <span>{`Set up ${utc(factor.setUpAt)}.`}</span>
+                </p>
+                <p className="mt-2 text-xs leading-5 text-slate-500">
+                  {`${factor.recoveryCodesLeft} of ${RECOVERY_CODE_COUNT} recovery codes left. Last code accepted ${utc(factor.lastUsedAt, "never")}.`}
+                </p>
+                {factor.lockedUntil ? (
+                  <p className="mt-1 text-xs leading-5 text-slate-500" data-second-factor-locked>
+                    {`Locked after ${MAX_WRONG_CODES} wrong codes until ${utc(factor.lockedUntil)}.`}
+                  </p>
+                ) : null}
+              </>
+            ) : (
+              <p className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
+                <StatusChip tone="wait">Not set up</StatusChip>
+                <span>The console stays closed to this account until it sets up an authenticator app at its next sign-in.</span>
+              </p>
+            )}
+            {ownAccount ? (
+              <p className="mt-3 text-xs leading-5 text-slate-500" data-own-account>
+                This is your own account: only another admin can reset its second factor.
+              </p>
+            ) : factor ? (
+              <details className="mt-4" data-reset-second-factor>
+                <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-1.5 text-xs [&::-webkit-details-marker]:hidden`}>Reset second factor</summary>
+                <form action={resetSecondFactorAction} className="mt-3 max-w-md rounded-[2px] border border-slate-200 p-4">
+                  <input type="hidden" name="userId" value={user.id} />
+                  <label className={FIELD_LABEL} htmlFor="second-factor-reason">
+                    Reason
+                  </label>
+                  <textarea
+                    id="second-factor-reason"
+                    name="reason"
+                    required
+                    minLength={10}
+                    maxLength={500}
+                    rows={2}
+                    placeholder="Lost phone, confirmed by a call"
+                    className={`mt-1.5 ${INPUT}`}
+                  />
+                  <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
+                    <input type="checkbox" name="confirm" required className="mt-0.5" />
+                    <span>{`Reset the second factor of ${user.email || "this account"}. Every session of this account ends, and it sets up a new authenticator app at its next sign-in.`}</span>
+                  </label>
+                  <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>
+                    Reset second factor
+                  </button>
+                </form>
+                <p className="mt-1.5 max-w-md text-[11px] leading-4 text-slate-500">
+                  Check by phone or in person that the request comes from this member of staff. The reset is written to the audit log under your address.
+                </p>
+              </details>
+            ) : null}
+            <p className="mt-3 text-xs">
+              <Link className={LINK} href={hrefWith("/admin/audit", { action: "staff.2fa", target: `user:${user.id}` })}>
+                Second factor history
+              </Link>
+            </p>
+          </div>
+        </Section>
+      ) : null}
 
       <Section
         title="Domains"

@@ -1,18 +1,22 @@
 import { cache } from "react";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
-import { loginPathFor } from "@/app/login/return-path";
+import { loginPathFor, safeReturnPath } from "@/app/login/return-path";
 import { auth } from "@/auth";
 import { adminActor, audit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { getDevAdmin } from "@/lib/dev-admin";
+import { DEFAULT_STAFF_PATH, challengePath, secondFactorState, setupPath, type SecondFactorState } from "@/lib/staff-2fa";
 
 // Who is calling, and what may they do.
 //
-// getSessionUser()  the signed-in account with its wallet, or null
-// requireUser()     the same, or a redirect to /login
-// requireAdmin()    a staff identity, or /login for a signed-out visitor and a 404 for a customer
-// recordStaffView() the trace that staff opened a customer page or a run file
+// getSessionUser()       the signed-in account with its wallet, or null
+// requireUser()          the same, or a redirect to /login
+// requireAdmin()         a staff identity past its second factor, or /login for a signed-out
+//                        visitor and a 404 for a customer. Staff that have not entered their
+//                        second factor yet are sent to /login/two-factor (src/lib/staff-2fa.ts).
+// requireStaffSession()  for the second-factor pages themselves: the staff member, in any state
+// recordStaffView()      the trace that staff opened a customer page or a run file
 //
 // Every admin page, server action and route handler calls requireAdmin() as its first
 // statement. A check in a layout is not enough: Next.js renders a page without its
@@ -32,8 +36,11 @@ export function isAdminEmail(email: string | null | undefined): boolean {
   return adminEmails().includes(email.trim().toLowerCase());
 }
 
+// One session read per request: auth() checks the session against the account every time.
+const loadSession = cache(async () => auth());
+
 const loadSessionUser = cache(async () => {
-  const session = await auth();
+  const session = await loadSession();
   const email = session?.user?.email?.trim().toLowerCase();
   if (!email) return null;
 
@@ -92,12 +99,56 @@ export type AdminIdentity = {
   dev: boolean;
 };
 
-/** The staff identity behind this request, or null. Never redirects. */
-export async function currentAdmin(): Promise<AdminIdentity | null> {
+export type StaffSession = {
+  userId: string;
+  email: string;
+  /** Epoch milliseconds of the sign-in behind this session. A passed second factor is bound to it. */
+  signedInAt: number;
+  secondFactor: SecondFactorState;
+};
+
+/** The sign-in time the session carries (src/auth.ts sets it on every session), or null. */
+async function sessionSignedInAt(): Promise<number | null> {
+  const session = await loadSession();
+  const value = Number((session?.user as { signedInAt?: unknown } | undefined)?.signedInAt);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+const loadStaffSession = cache(async (): Promise<StaffSession | null> => {
   const user = await getSessionUser();
-  if (user?.email && isAdminEmail(user.email)) {
-    return { email: user.email, actor: adminActor(user.email), userId: user.id, dev: false };
-  }
+  if (!user?.email || !isAdminEmail(user.email)) return null;
+  // Every session carries its sign-in time. Without one there is nothing to bind a second factor to.
+  const signedInAt = await sessionSignedInAt();
+  if (signedInAt === null) return null;
+  return { userId: user.id, email: user.email, signedInAt, secondFactor: await secondFactorState(user.id, signedInAt) };
+});
+
+/** The signed-in staff member and the state of their second factor, or null for anyone else. Never redirects. */
+export async function staffSession(): Promise<StaffSession | null> {
+  return loadStaffSession();
+}
+
+/**
+ * For the second-factor pages and their actions (src/app/login/two-factor): the signed-in staff
+ * member, whatever the state of the second factor. A signed-out visitor goes to the login page
+ * and comes back to `next`; anyone else, a customer included, gets a 404: for them these pages
+ * do not exist.
+ */
+export async function requireStaffSession(next: string): Promise<StaffSession> {
+  const staff = await loadStaffSession();
+  if (staff) return staff;
+  if (!(await getSessionUser())) redirect(loginPathFor(next));
+  notFound();
+}
+
+function staffIdentity(staff: StaffSession): AdminIdentity {
+  return { email: staff.email, actor: adminActor(staff.email), userId: staff.userId, dev: false };
+}
+
+/** The staff identity behind this request, past its second factor, or null. Never redirects. */
+export async function currentAdmin(): Promise<AdminIdentity | null> {
+  const staff = await loadStaffSession();
+  if (staff) return staff.secondFactor === "passed" ? staffIdentity(staff) : null;
   // Only on a local deployment: getDevAdmin() reads its switch through devFlag().
   const dev = await getDevAdmin();
   if (dev) return { email: dev.email, actor: adminActor(dev.email), userId: null, dev: true };
@@ -108,10 +159,22 @@ export async function currentAdmin(): Promise<AdminIdentity | null> {
  * Gate for everything under /admin. Works in pages, server actions and route handlers.
  * Signed-out visitors go to the login page and come back to the page they asked for.
  * A signed-in customer gets a 404, so the console does not confirm that it exists.
+ *
+ * Staff must have passed their second factor in this session (S3c). A page or a server action
+ * sends a staff member who has not to the challenge, or to the set-up when there is no second
+ * factor yet, and remembers the page. Route handlers pass { api: true }: they refuse such a
+ * session with the same 404 a customer gets.
  */
-export async function requireAdmin(): Promise<AdminIdentity> {
-  const admin = await currentAdmin();
-  if (admin) return admin;
+export async function requireAdmin(options: { api?: boolean } = {}): Promise<AdminIdentity> {
+  const staff = await loadStaffSession();
+  if (staff) {
+    if (staff.secondFactor === "passed") return staffIdentity(staff);
+    if (options.api) notFound();
+    const next = safeReturnPath((await headers()).get("x-hmw-path")) ?? DEFAULT_STAFF_PATH;
+    redirect(staff.secondFactor === "enroll" ? setupPath(next) : challengePath(next));
+  }
+  const dev = await getDevAdmin();
+  if (dev) return { email: dev.email, actor: adminActor(dev.email), userId: null, dev: true };
   const user = await getSessionUser();
   if (!user) redirect(await loginPath());
   notFound();

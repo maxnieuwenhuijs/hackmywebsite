@@ -73,8 +73,13 @@ export class Client {
    * Sign in through the Auth.js credentials provider that ALLOW_DEV_LOGIN=1 enables.
    * Creates the user when it does not exist. Emails in ADMIN_EMAILS become ADMIN.
    * The magic-link path is tested separately; this is the fast lane for everything else.
+   *
+   * Staff (an address in ADMIN_EMAILS) must pass a second factor before the console opens.
+   * For them this also enters the code of the known test key on /login/two-factor
+   * (tests/support/staff-2fa.mjs). Pass { secondFactor: false } for a staff session that
+   * has not passed it yet.
    */
-  async loginAs(email) {
+  async loginAs(email, { secondFactor = true } = {}) {
     const csrfResponse = await this.fetch("/api/auth/csrf");
     const { csrfToken } = await csrfResponse.json();
     const response = await this.fetch("/api/auth/callback/dev", {
@@ -86,6 +91,11 @@ export class Client {
     const session = await this.session();
     if (!session?.user?.email || session.user.email.toLowerCase() !== email.toLowerCase()) {
       throw new Error(`loginAs(${email}) failed: status ${response.status}, location ${response.headers.get("location")}`);
+    }
+    if (secondFactor && TEST.staffEmails.includes(email.trim().toLowerCase())) {
+      // Loaded here, so a suite that never signs in staff never opens a database connection for it.
+      const { passSecondFactor } = await import("./staff-2fa.mjs");
+      await passSecondFactor(this, email);
     }
     return session;
   }

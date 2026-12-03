@@ -97,6 +97,13 @@ export const TEST = {
   databaseUrl: APP_ENV.DATABASE_URL,
   adminEmail: "admin@hackmywebsite.test",
   secondAdminEmail: "second-admin@e2e.test",
+  /** Every address on the stack's ADMIN_EMAILS: staff, who must pass a second factor (S3c). */
+  staffEmails: APP_ENV.ADMIN_EMAILS.split(",").map((value) => value.trim().toLowerCase()).filter(Boolean),
+  /**
+   * The authenticator key of the staff test accounts (tests/support/staff-2fa.mjs). A fixed
+   * test value, not a real secret: base32, 160 bits, like the keys the app makes.
+   */
+  staffTotpSecret: "HMWTESTSTAFFTOTPKNOWNSECRET23456",
   resendWebhookSecret: APP_ENV.RESEND_WEBHOOK_SECRET,
   cronSecret: APP_ENV.CRON_SECRET || "",
   workerToken: APP_ENV.WORKER_TOKEN || "local-worker-token-2026",

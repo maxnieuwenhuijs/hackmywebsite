@@ -22,6 +22,10 @@ FROM base AS migrator
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json package-lock.json prisma.config.ts ./
 COPY prisma ./prisma
+# The break-glass reset of a staff second factor runs from this image too (scripts/reset-staff-2fa.mjs):
+# it needs the scripts and a generated client. The URL is only for generate; the real one comes at runtime.
+COPY scripts ./scripts
+RUN DATABASE_URL="mysql://build:build@127.0.0.1:3306/build" npx prisma generate
 CMD ["npx", "prisma", "migrate", "deploy"]
 
 FROM base AS runner

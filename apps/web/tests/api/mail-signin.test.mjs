@@ -10,6 +10,7 @@ import { createCustomer, unique, uniqueEmail } from "../support/factories.mjs";
 import { Client, waitForApp } from "../support/http.mjs";
 import { expectNoMail, inbox, waitForMail } from "../support/mail.mjs";
 import { inboxMatching, openSignInLink, requestSignInLink, signInLinkFrom, signInWithMagicLink } from "../support/mail-area.mjs";
+import { passSecondFactor } from "../support/staff-2fa.mjs";
 
 before(async () => {
   await waitForApp();
@@ -113,8 +114,15 @@ test("an address in ADMIN_EMAILS is an admin from its very first sign-in", async
   const user = await prisma.user.findUnique({ where: { email }, include: { wallet: true } });
   assert.equal(user.role, "ADMIN", `the role is set by the sign-in itself (${existed.count ? "account existed as USER" : "brand new account"})`);
   assert.ok(user.wallet);
+  // Staff enter a second factor before the console opens (S3c): the set-up when the account has
+  // none yet, the challenge otherwise. tests/api/staff-2fa.test.mjs covers both pages.
+  const first = await client.fetch("/admin");
+  await first.arrayBuffer().catch(() => undefined);
+  assert.ok([302, 303, 307].includes(first.status), `GET /admin answered ${first.status}`);
+  assert.match(first.headers.get("location") || "", /^\/login\/two-factor(\/setup)?\?next=%2Fadmin$/, "the console asks for the second factor first");
+  await passSecondFactor(client, email);
   const admin = await client.get("/admin");
-  assert.equal(admin.status, 200, "the console opens right away");
+  assert.equal(admin.status, 200, "the console opens once the second factor is entered");
 });
 
 test("the link works once, and only pressing the button uses it", async () => {

@@ -1,6 +1,7 @@
 // The staff journey from A to Z, as one member of staff in a real browser: the
 // counterpart of the customer journey. A second admin signs in by magic link for the
-// first time and then does a day's work on one customer: finds the account, reviews
+// first time, sets up its second factor on the real set-up page, passes the challenge
+// page in a second browser, and then does a day's work on one customer: finds the account, reviews
 // two signed authorizations, refunds and corrects money, registers a scanner, reads a
 // run's dossier, handles an abuse complaint from notice to closed ticket, quarantines
 // an address, withdraws a verification, has a delivery code sent again, looks after
@@ -43,6 +44,7 @@ import { waitForMail } from "../support/mail.mjs";
 import { bounceEvent, ownNetworkAddress, postResendWebhook, queueEmail, signInLinkFrom } from "../support/mail-area.mjs";
 import { SKIP_NO_CHECKOUT, assertBooks, cleanCreditAwaitingReview, fakeStripe, payFakeCheckout } from "../support/money.mjs";
 import { claimRun, createFastKey, drainQueue } from "../support/runs.mjs";
+import { totpCode, unusedCode } from "../support/staff-2fa.mjs";
 import { PDF_BYTES, SIGNER, addDomain, uploadAuthorization } from "../support/verify.mjs";
 
 // The dev server compiles a route on its first use and restarts itself now and then when it
@@ -188,6 +190,25 @@ test.describe("staff journey", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Confirm sign-in");
     await expect(page.getByText(staff.email, { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Sign in" }).click(SUBMIT);
+
+    // Staff need a second factor before the console opens (S3c). A new member of staff has none
+    // yet, so the sign-in ends on the set-up, with the console remembered as the page to go to.
+    await expect(page).toHaveURL(/\/login\/two-factor\/setup\?next=%2Fadmin$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Set up your second factor");
+    await page.getByRole("button", { name: "Start setup" }).click(SUBMIT);
+    // The key for the authenticator app, in groups of four, and the setup link for a phone.
+    const key = (await page.locator("[data-setup-key]").innerText()).replace(/\s+/g, "");
+    expect(key).toMatch(/^[A-Z2-7]{32}$/);
+    const setupLink = new URL(await page.locator("[data-setup-link]").getAttribute("href"));
+    expect([setupLink.protocol, setupLink.searchParams.get("secret"), setupLink.searchParams.get("issuer")]).toEqual(["otpauth:", key, "hackmywebsite.ai"]);
+    await expect(page.getByText("Enter the 6-digit code from your authenticator app.")).toBeVisible();
+    // What the phone shows now: the second factor is on only after this code.
+    await page.getByLabel("6-digit code").fill(totpCode(key));
+    await page.getByRole("button", { name: "Turn on" }).click(SUBMIT);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Save your recovery codes");
+    const recoveryCodes = await page.locator("[data-recovery-code]").allInnerTexts();
+    expect(recoveryCodes).toHaveLength(10);
+    await page.getByRole("button", { name: "I have saved these codes" }).click(SUBMIT);
     // The page asked for before the sign-in (the console) is where the staff member lands (A11).
     await expect(page).toHaveURL(/\/admin$/);
 
@@ -196,6 +217,28 @@ test.describe("staff journey", () => {
     expect(created.role).toBe("ADMIN");
     expect(created.wallet, "with a wallet, like every account").toBeTruthy();
     state.staffId = created.id;
+    const enrolled = await prisma.auditLog.findFirst({ where: { action: "staff.2fa.enroll", target: `user:${created.id}`, createdAt: { gte: state.startedAt } } });
+    expect(enrolled?.actor, "the set-up is in the audit log").toBe(staff.actor);
+
+    // A second sign-in, in another browser, is challenged for the code from the app before the console opens.
+    const otherBrowser = await browser.newContext();
+    await ownNetworkAddress(otherBrowser);
+    const other = await otherBrowser.newPage();
+    const sinceOther = Date.now();
+    await other.goto("/login?next=%2Fadmin");
+    await other.getByLabel("Work email").fill(staff.email);
+    await other.getByRole("button", { name: "Send magic link" }).click(SUBMIT);
+    await expect(other).toHaveURL(/\/login\?sent=1&next=%2Fadmin$/);
+    await other.goto(signInLinkFrom(await waitForMail({ to: staff.email, since: sinceOther })));
+    await other.getByRole("button", { name: "Sign in" }).click(SUBMIT);
+    await expect(other).toHaveURL(/\/login\/two-factor\?next=%2Fadmin$/);
+    await expect(other.getByText("Enter the 6-digit code from your authenticator app.")).toBeVisible();
+    // A code works once: the one that turned the second factor on is used up, so this is a newer one.
+    await other.getByLabel("6-digit code").fill(await unusedCode(created.id, key));
+    await other.getByRole("button", { name: "Continue" }).click(SUBMIT);
+    await expect(other).toHaveURL(/\/admin$/);
+    await expect(other.getByRole("heading", { level: 1 })).toHaveText("What needs you now.");
+    await otherBrowser.close();
 
     // The portal shows staff the way into the console as well.
     await page.goto("/dashboard");

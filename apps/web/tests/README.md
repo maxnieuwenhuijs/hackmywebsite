@@ -10,7 +10,7 @@ Three layers, all against a local stack that never touches the dev database, the
 
 `npm test` runs all three in that order.
 
-Test files are named after their area: `admin-`, `mail-`, `money-`, `runs-`, `sealed-` and `verify-`. Files without such a prefix are shared: `smoke`, `site-copy`, `abuse-contact`, `dev-flags`, `rate-limit` and the customer journey specs. The decisions the tests check (D1 to D27) are in `CONTRACT.md`.
+Test files are named after their area: `admin-`, `mail-`, `money-`, `runs-`, `sealed-`, `staff-` and `verify-`. Files without such a prefix are shared: `smoke`, `site-copy`, `abuse-contact`, `dev-flags`, `rate-limit` and the customer journey specs. The decisions the tests check (D1 to D27) are in `CONTRACT.md`. `staff-2fa` checks scenario S3c of `docs/SIMULATION-OPEN-DECISIONS.md` (the mandatory second factor for staff).
 
 ## The stack
 
@@ -21,6 +21,8 @@ npm run test:stack   # app on http://localhost:3124 plus the fake servers below
 ```
 
 `npm run test:db -- --reset` drops all data in `hmw_test` first.
+
+After a schema change, also regenerate the client (`npx prisma generate`) and restart the app of the running stack, which keeps the old client in memory. Changing the modification time of `next.config.ts` (for example `touch next.config.ts`) makes `next dev` restart its own server process in place; the fake servers and their captured mail stay. Do not kill the process on port 3124: when the dev server exits, `stack.mjs` stops the whole stack. The stack's watchdog only restarts an app that is still running but no longer answers.
 
 `tests/support/stack.mjs` starts everything in one process tree:
 
@@ -41,6 +43,7 @@ npm run test:stack   # app on http://localhost:3124 plus the fake servers below
 - `ALLOW_DEV_VERIFICATION=0`, `ALLOW_DEV_ADMIN=0`, `DEMO_MODE=0`. No mock worker: the test plays the worker through the real worker API.
 - `ALLOW_DEV_LOGIN=1` keeps the credentials provider for fast sign-ins in tests. The magic link has its own tests.
 - `ADMIN_EMAILS` holds the seeded `admin@hackmywebsite.test` and `second-admin@e2e.test`, an admin that does not exist until its first sign-in.
+- Staff must pass a second factor before the console opens (TOTP, S3c), on the test stack as everywhere else. Staff test accounts use one known authenticator key, `TEST.staffTotpSecret` in `env.mjs` (a test value, not a secret). `Client.loginAs()` and `signIn()` of an address on `ADMIN_EMAILS` give the account that key (written encrypted, the way the app stores it) and enter the current code on `/login/two-factor`, so every suite works with the second factor on. A code works once per 30-second step: the helper enters the code of a step the account has not used yet and waits up to 30 seconds when the current and the next step are both taken. `loginAs(email, { secondFactor: false })` gives a staff session that has not passed it. `tests/api/staff-2fa.test.mjs` enrolls the second admin through the real pages with a key the app makes and gives it the known key back at the end. The browser journey (`admin-journey.spec.mjs`, step 1) goes through the real set-up page and the real challenge page.
 - Background jobs are off (`SCHEDULER_DISABLED=1`), so tests stay deterministic. A test that needs a job runs it with `runJob(name)` from `tests/support/jobs.mjs`, which calls `POST /api/internal/jobs/<name>` the way a production cron would.
 - Rate limiting is on. Each `Client` sends its own `x-forwarded-for`, and each test uses its own customer. The app takes the client address from the right-hand end of that header (`TRUSTED_PROXY_HOPS`, default 1), so send one address, not a list.
 - Every Playwright run writes traces and screenshots to its own folder under `tests/.results/`, so runs for different areas can go at the same time. Folders older than a day are removed at the start of a run.
@@ -55,7 +58,8 @@ The stack prints its log to the terminal. When it is started in the background w
 |---|---|
 | `env.mjs` | `TEST` (URLs, secrets read from `.env.local`), `APP_ENV`, the ports |
 | `stack.mjs`, `db-setup.mjs` | What `npm run test:stack` and `npm run test:db` run |
-| `http.mjs` | `Client`: cookie jar, `loginAs(email)`, `get`, `postJson`, `submitActionForm(page, pick, fields)` for server-action forms, `waitForApp()` |
+| `http.mjs` | `Client`: cookie jar, `loginAs(email, { secondFactor })` (staff pass their second factor unless told not to), `get`, `postJson`, `submitActionForm(page, pick, fields)` for server-action forms, `waitForApp()` |
+| `staff-2fa.mjs` | The staff second factor from the test side: `codeForStep`, `totpCode`, `wrongCode` (RFC 6238, written independently of the app), `ensureStaffFactor(email)`, `unusedCode(userId, key)`, `passSecondFactor(client, email)`, `actionFormFields`, `postActionForm` |
 | `mail.mjs` | `waitForMail({ to, subject, since })`, `inbox`, `expectNoMail`, `linkFrom`, `matchFrom`, `flushOutbox()` |
 | `jobs.mjs` | `runJob(name)`: run one background job now (`email`, `runs`, `credits`, `verification`, `retention`) |
 | `fake-resend.mjs` | The fake Resend server. Recipients `fail-422@`, `fail-500@` and `flaky-N@` simulate provider errors |
@@ -66,12 +70,12 @@ The stack prints its log to the terminal. When it is started in the background w
 | `crypto.mjs` | The browser's crypto in Node: `createReportKey`, `sealForKey` (worker side), `openDelivery` (customer side), `recoveryKitFor` |
 | `worker.mjs` | `WorkerClient`: claim, heartbeat, events, control, progress, upload, complete |
 | `queue.mjs` | `drainQueue()`, `expireLease(runId)`, `waitForRunStatus(runId, statuses)` |
-| `browser.mjs` | Playwright helpers: `signIn(context, email)`, `trackPageErrors(page)` |
+| `browser.mjs` | Playwright helpers: `signIn(context, email, { secondFactor })`, `trackPageErrors(page)` |
 | `admin.mjs`, `mail-area.mjs`, `money.mjs`, `runs.mjs`, `sealed.mjs`, `verify.mjs`, `journey.mjs` | Helpers of one area: fixtures, form helpers and drivers for the fake servers |
 
 ## Rules that keep the suite reliable
 
-1. Every test creates its own customer (`uniqueEmail()`), its own hostnames (`uniqueHost()`) and never changes the seeded `admin@hackmywebsite.test` or `demo@hackmywebsite.test` rows.
+1. Every test creates its own customer (`uniqueEmail()`), its own hostnames (`uniqueHost()`) and never changes the seeded `admin@hackmywebsite.test` or `demo@hackmywebsite.test` rows. The one exception is the second factor of the staff test accounts, which the sign-in helper keeps on the known test key. A test that locks, resets or re-enrolls a staff account uses `second-admin@e2e.test`, never the seeded admin, and gives it the known key back afterwards (`ensureStaffFactor`): a reset ends every session of that account.
 2. The run queue is global. A test that claims runs must first make sure nothing else is queued, and must finish every run it claims. API files run one at a time (`--test-concurrency=1`) and Playwright uses one worker for this reason.
 3. Arrange with factories, assert through HTTP or the UI. A test that only checks rows it inserted itself proves nothing.
 4. Call `disconnect()` in a top-level `after()` hook, or the process will not exit.

@@ -14,7 +14,7 @@ export const runtime = "nodejs";
 // demand". GET /admin/abuse/<id>/export. The guard is the first line.
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin({ api: true });
   const { id } = await params;
   const ticket = await prisma.abuseTicket.findUnique({ where: { id } });
   if (!ticket) return Response.json({ error: "not found" }, { status: 404 });

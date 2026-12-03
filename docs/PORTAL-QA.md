@@ -1,6 +1,6 @@
 # Portal questions and answers
 
-Reference for support. It describes how the hackmywebsite.ai portal behaves on 2 December 2026 (working tree, around 17:15), after the hardening along `apps/web/tests/CONTRACT.md` (decisions D1 to D27) and the round of fixes that followed it the same afternoon.
+Reference for support. It describes how the hackmywebsite.ai portal behaves on 2 December 2026 (working tree, around 17:15), after the hardening along `apps/web/tests/CONTRACT.md` (decisions D1 to D27) and the round of fixes that followed it the same afternoon. On 3 December 2026 the mandatory second factor for staff was added (scenario S3c of [`SIMULATION-OPEN-DECISIONS.md`](SIMULATION-OPEN-DECISIONS.md)); A15, S1, S6, S11 and open point 9 describe it.
 
 ## How to read this
 
@@ -14,14 +14,14 @@ Reference for support. It describes how the hackmywebsite.ai portal behaves on 2
 
 | Topic | Questions | Works | Partly | Open |
 |---|---|---|---|---|
-| 1. Account and sign-in | 21 | 12 | 5 | 4 |
+| 1. Account and sign-in | 21 | 12 | 6 | 3 |
 | 2. Domain verification | 24 | 19 | 5 | 0 |
 | 3. Balance and payments | 27 | 22 | 5 | 0 |
 | 4. Runs and queue | 31 | 26 | 5 | 0 |
 | 5. Reports and keys | 32 | 25 | 6 | 1 |
 | 6. Mail | 19 | 17 | 1 | 1 |
 | 7. Abuse and staff | 40 | 25 | 13 | 2 |
-| Total | 194 | 146 | 40 | 8 |
+| Total | 194 | 146 | 41 | 7 |
 
 The 66 questions of the first audit are all in here, together with the questions the new features raise. The last section, "Open points", lists everything that is still undefined or broken, most serious first.
 
@@ -126,11 +126,11 @@ Proof: `src/auth.ts` > `events.signOut`, `callbacks.jwt`; `src/app/admin/custome
 Status: partly. Staff cannot sign a customer out or block sign-in.
 
 ### A15. Can I set a password or two-step verification?
-No. The mailed link is the only way in, for customers and for staff. Whoever controls the mailbox controls the account, so protect the mailbox itself with two-step verification.
+There is no password: the mailed link is the only way in. Customers cannot turn on two-step verification yet; it is planned as an option after launch. Whoever controls the mailbox controls a customer account, so protect the mailbox itself with two-step verification. Staff accounts are different: every address on the staff list must enter a 6-digit code from an authenticator app before the staff console opens (S6). A customer never sees that step, its pages or its cookie.
 
-Proof: `src/auth.ts` > `providers`. Test: no test.
+Proof: `src/auth.ts` > `providers`; `src/lib/authz.ts` > `requireAdmin`, `requireStaffSession`; `src/lib/staff-2fa.ts`. Test: `tests/api/staff-2fa.test.mjs` > "customers never see any of this: no challenge, no set-up page, no cookie, and the console stays a plain 404".
 
-Status: open. There is no second factor, also not for the staff console.
+Status: partly. Staff have a mandatory second factor; customers have none (decided: optional, after launch).
 
 ### A16. My work email address changed, or I no longer have access to that mailbox.
 Neither the portal nor the staff console can change an account address. Balance, domains and reports stay on the old account; signing in with a new address opens a separate, empty account. A browser that is still signed in keeps working for at most 14 days after its sign-in. Sign-in links and report codes only go to the old address. Staff can move credit by hand (A19), nothing else.
@@ -1143,7 +1143,7 @@ Status: works.
 ### Access to the staff console
 
 ### S1. Can a customer open an admin page, press a staff button or fetch a staff download?
-No. A signed-in customer gets the site's plain 404 page ("This page could not be found.") on every console address, on every staff form posted with their own session, and on the staff downloads. A signed-out visitor is sent to the sign-in page. Every page, action and download checks the caller itself as its first step: 18 pages plus the layout, 43 actions in 9 files and 4 route handlers were read, and none lacks the check.
+No. A signed-in customer gets the site's plain 404 page ("This page could not be found.") on every console address, on every staff form posted with their own session, and on the staff downloads. A signed-out visitor is sent to the sign-in page. Every page, action and download checks the caller itself as its first step: 18 pages plus the layout, 44 actions in 9 files and 4 route handlers were read, and none lacks the check. The same check also holds back staff who have not entered their second factor in this session (S6).
 
 Proof: `src/lib/authz.ts` > `requireAdmin`. Test: `tests/api/admin-access.test.mjs` > "every admin server action calls requireAdmin() as its first statement" and "an admin's form, replayed with other cookies, is refused: signed out to /login, a customer gets a 404"; `tests/e2e/admin-console.spec.mjs` > "a customer has no link to the console and gets a plain 404 for every way in".
 
@@ -1164,7 +1164,7 @@ Proof: `src/app/(portal)/assessments/[id]/page.tsx` > `AssessmentDetailPage`; `s
 Status: works.
 
 ### S4. I added my address to ADMIN_EMAILS. From which moment am I staff?
-From your first request once the app runs with the new list. With an account and an open session, the console opens on your next page load: no need to sign out and in. Without an account, you are staff from your first sign-in. The list is checked on every request and the stored role is corrected to match. A change to the list most likely needs a restart of the web service, because it receives its settings when it starts (not tried).
+From your first request once the app runs with the new list. With an account and an open session, the console is yours on your next page load: no need to sign out and in, but it first asks you to set up a second factor (S6). Without an account, you are staff from your first sign-in, again with the set-up before the console opens. The list is checked on every request and the stored role is corrected to match. A change to the list most likely needs a restart of the web service, because it receives its settings when it starts (not tried).
 
 Proof: `src/lib/authz.ts` > `loadSessionUser`, `currentAdmin`; `src/auth.ts` > `bootstrapAccount`. Test: `tests/api/admin-access.test.mjs` > "an address on ADMIN_EMAILS is an admin from its first sign-in, even when the stored role says USER"; `tests/api/mail-signin.test.mjs` > "an address in ADMIN_EMAILS is an admin from its very first sign-in".
 
@@ -1178,11 +1178,11 @@ Proof: `src/lib/authz.ts` > `requireAdmin`, `loadSessionUser`. Test: `tests/api/
 Status: works.
 
 ### S6. How do staff sign in, and how long does a staff session last?
-The same way as customers, with a mailed link that works once. There is no separate staff sign-in and no second step. A session ends 14 days after sign-in at the latest, and "Sign out" ends every session of that account on every device.
+With the mailed link, like customers, and then a second factor that every address on the staff list must use. The first time, every console page sends the staff member to "Set up your second factor": a setup link and a key for an authenticator app (time-based, 6 digits, a new code every 30 seconds, issuer hackmywebsite.ai). It is turned on only after one valid code, and then ten single-use recovery codes are shown once; only keyed hashes of them are stored, and the key itself is stored encrypted. After every new sign-in the console asks "Enter the 6-digit code from your authenticator app." A code works once. The passed check belongs to that one session (account and sign-in time) and lasts until the session ends, at most 12 hours; then the code is asked again. Until the code is entered, every console page and form sends the staff member to the code page and afterwards back to the page that was asked for, and the console downloads answer 404, as they do for a customer. Five wrong codes in a row lock the account for 15 minutes, with an audit row; the sign-in page and its mail stay the same for every address, so nobody learns from them that an address is staff. A recovery code opens the console once, and the page then says how many are left. Nobody can switch off their own second factor: another admin resets it on the staff member's page in the console, with a reason and a tick, and every session of that account ends; its next sign-in sets up a new one. Set-up, passed checks, locks and resets are in the audit log (`staff.2fa.enroll`, `staff.2fa.verify`, `staff.2fa.lock`, `staff.2fa.reset`). When no admin can get in at all, `scripts/reset-staff-2fa.mjs` resets one account from a shell on the server, recorded with the actor `cli`. A session still ends 14 days after sign-in at the latest, and "Sign out" ends every session of that account on every device.
 
-Proof: `src/auth.ts` > `checkSession`, `SESSION_MAX_AGE_SECONDS`. Test: `tests/api/mail-signin.test.mjs` > "a session ends 14 days after the sign-in and never outlives its account".
+Proof: `src/lib/authz.ts` > `requireAdmin`; `src/lib/staff-2fa.ts` > `checkStaffCode`, `confirmSetup`, `grantPass`, `resetStaffSecondFactor`; `src/lib/staff-2fa-core.ts`; `src/app/login/two-factor/page.tsx`; `src/app/login/two-factor/setup/page.tsx`; `scripts/reset-staff-2fa.mjs`; `src/auth.ts` > `checkSession`, `SESSION_MAX_AGE_SECONDS`. Test: `tests/api/staff-2fa.test.mjs` > "a staff account without a second factor is sent to set one up from every console page, and the page it asked for is kept", "set-up: the key and the setup link are shown, a wrong code turns nothing on, the right code turns it on and shows ten recovery codes once", "a sign-in by magic link is challenged with the 6-digit code, the right code opens the console, and a code works only once", "five wrong codes lock the account for 15 minutes with an audit row, and nothing on the sign-in page tells a stranger the address is staff", "a recovery code works once: it opens the console, says how many are left, and is used up", "nobody can reset their own second factor; another admin can, every session of that account ends, and the new set-up is audited too" and "break-glass: when no admin can get in, a script on the server resets one staff account and writes an audit row with actor cli"; `tests/unit/staff-2fa-core.test.mjs` > "TOTP matches the RFC 6238 test values (SHA-1, the last six of the eight digits)"; `tests/e2e/admin-journey.spec.mjs` > "1. a customer cannot open the console, and the second admin signs in by magic link for the first time and lands as staff" (the set-up page and the code page in a browser); `tests/api/mail-signin.test.mjs` > "a session ends 14 days after the sign-in and never outlives its account".
 
-Status: works.
+Status: works. A new set-up after a reset trusts whoever holds the mailbox at that moment: confirm the reset with the person by phone or in person.
 
 ### S7. Can a colleague get read-only or limited staff access?
 No. There is one staff level: every address on the list sees every page and can press every button, including refunds, credit adjustments, the kill switch and worker tokens.
@@ -1215,7 +1215,7 @@ Status: works.
 ### Support tools
 
 ### S11. What can staff see about a customer, and what can staff do to an account?
-The list shows address, name, staff or customer, "Under hold", balance, held amount, runs, domains (with how many were removed) and join date. The customer page adds the last sign-in with address and browser, how often staff opened the page, domains with proof and expiry (removed ones marked), runs with money, times, worker, source address, the state of the delivery code and its access log, payments, ledger, credit, holds, abuse tickets, notifications, whether a report key is set, recent audit rows and a link to the account's whole audit trail. Its only button is "Send a new code". Elsewhere staff can adjust credit (not on their own account), refund, reset the sign-in limit of an address, decide on verifications, stop runs, place holds and withdraw a report from an abuse ticket. Staff cannot change an email address, delete an account, replace a report key, block sign-in or sign a customer out.
+The list shows address, name, staff or customer, "Under hold", balance, held amount, runs, domains (with how many were removed) and join date. The customer page adds the last sign-in with address and browser, how often staff opened the page, domains with proof and expiry (removed ones marked), runs with money, times, worker, source address, the state of the delivery code and its access log, payments, ledger, credit, holds, abuse tickets, notifications, whether a report key is set, recent audit rows and a link to the account's whole audit trail. On a customer account its only button is "Send a new code". On a staff account the page also shows the second factor (when it was set up, recovery codes left, a lock) and, for every admin but the account itself, "Reset second factor" (S6). Elsewhere staff can adjust credit (not on their own account), refund, reset the sign-in limit of an address, decide on verifications, stop runs, place holds and withdraw a report from an abuse ticket. Staff cannot change an email address, delete an account, replace a report key, block sign-in or sign a customer out.
 
 Proof: `src/app/admin/customers/[id]/page.tsx` > `AdminCustomerPage`; `src/app/admin/customers/actions.ts` > `reissueDeliveryAction`. Test: `tests/api/admin-console.test.mjs` > "the customer page shows what support needs, and nothing that opens a report".
 
@@ -1445,7 +1445,7 @@ Everything that is still undefined or broken, most serious first. Each point nam
 
 ### Medium
 
-9. **Sign-in gaps.** There is no second factor, also not for staff, and staff cannot sign a customer out or block sign-in (A15, A14, S11). Recommendation: a second factor for staff first, and an audited staff action that ends every session of an account.
+9. **Sign-in gaps.** Staff now need a second factor (TOTP with recovery codes, reset only by another admin, S6). Customers have none, as decided (an option after launch), and staff cannot sign a customer out or block sign-in (A15, A14, S11). Recommendation: an audited staff action that ends every session of an account, and the optional customer second factor after launch.
 10. **Staff power without a second pair of eyes.** One staff level for everything; a manual adjustment or a clean-credit decision needs no second approver (S7, M27). Recommendation: a read-only role and a second approver above a set amount.
 11. **Report key and delivery gaps.** No fresh sign-in is asked before a key replacement or a kit download; a working delivery link alone shows the tested site and allows a deliberate lock; a passphrase cannot be changed while keeping the key (K23, K19, K4). Recommendation: ask for a new sign-in link before those two actions, leave the site name off the delivery page until the code is entered, and allow re-locking the same key.
 12. **Money gaps.** A dispute neither pauses runs nor alerts staff; there is no invoice or VAT handling; a later-settling payment that fails sends no notice (M24, M25, M4). Recommendation: decide the tax position first, then add a dispute alert and a hold on the account while a dispute is open.
@@ -1477,7 +1477,7 @@ All sentences of the earlier list are corrected in the code (the last one, on th
 
 ### Not confirmed
 
-- **Test results.** No suite was run for this document. Every quoted test name was checked against the test titles in its file. The full runs of 2 December 2026 (unit, API and browser, on the local test stack) are reported outside this document.
+- **Test results.** No suite was run for this document. Every quoted test name was checked against the test titles in its file. The full runs of 2 December 2026 (unit, API and browser, on the local test stack) are reported outside this document. For the staff second factor (3 December 2026) the three layers were run in full on the local test stack after the change: unit 341 of 341, API 455 passed and 1 skipped, browser 96 of 96.
 - **Production settings.** The production settings file was not read, so it is unknown whether the scheduler is on, whether the mail webhook secret, the delivery secret and the staff list are set, and which intervals apply. The Email page now shows whether the mail timer is on and whether the webhook secret is set (L18, L19), but it was not looked at on the server. With the defaults the jobs run every 30 seconds (mail), every minute (runs), every five minutes (abuse), every hour (credits, verification) and every six hours (retention), each for the first time one interval after a restart.
 - **Live Stripe and the live mail provider.** All money tests use a stand-in Stripe and all mail tests a stand-in provider. How the provider labels a full mailbox, and how long a Stripe checkout stays payable, are outside this code.
 - **Runs, cost, cancel, stop and parking.** What a real scan reports when the target goes down; whether clean results occur with the real scanner; how fast a real scan stops; a partial report at the time limit. No test covers a progress report under a stop order, or a customer cancel while a pause or an abuse stop is pending. The DNS re-check tests skip themselves when the test stack's stand-in DNS is not wired; a meta tag proof at run start has no test; the seven-day limit after failed lookups was read, not tested. The run status REFUNDED is still listed but never set.
@@ -1485,6 +1485,6 @@ All sentences of the earlier list are corrected in the code (the last one, on th
 
 ### Questions without any test
 
-A15, A16, A17, A18, A20, K18, K23, K30, L4, S7, S10, S17 (no single test for all staff actions), S18, S21, S37.
+A16, A17, A18, A20, K18, K23, K30, L4, S7, S10, S17 (no single test for all staff actions), S18, S21, S37.
 
 Partly untested (the Proof line says which part): A1, A9, A11, A13, D6, D24, M25, R19, K17, L5, L19, S3, S13, S32.

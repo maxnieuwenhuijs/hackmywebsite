@@ -6,11 +6,13 @@ import { Client } from "./http.mjs";
 /**
  * Give a browser context a signed-in session without going through the login page.
  * Uses the dev credentials provider. The magic-link flow has its own spec.
+ * Staff pass their second factor on the way (Client.loginAs), unless options say
+ * { secondFactor: false }.
  * Returns the API client that holds the same session, for mixed UI/API tests.
  */
-export async function signIn(context, email) {
+export async function signIn(context, email, options = {}) {
   const client = new Client();
-  await client.loginAs(email);
+  await client.loginAs(email, options);
   const { hostname } = new URL(TEST.appUrl);
   await context.addCookies(
     [...client.cookies].map(([name, value]) => ({
@@ -18,7 +20,7 @@ export async function signIn(context, email) {
       value,
       domain: hostname,
       path: "/",
-      httpOnly: name.includes("session-token") || name.includes("csrf-token"),
+      httpOnly: name.includes("session-token") || name.includes("csrf-token") || name.startsWith("hmw_2fa"),
       sameSite: "Lax",
     })),
   );
