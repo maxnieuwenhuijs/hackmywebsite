@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Prisma } from "@prisma/client";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, staffCan } from "@/lib/authz";
 import {
   ABUSE_RESOLUTIONS,
   CHANNEL_LABELS,
@@ -31,6 +31,7 @@ import { prisma } from "@/lib/db";
 import { formatUsd } from "@/lib/pricing";
 import { runHasReport } from "@/lib/report-bundle";
 import { STOP_GRACE_MS } from "@/lib/run-lifecycle";
+import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { Icon } from "@/components/icon";
 import { DeadlineClock } from "@/components/admin/deadline-clock";
@@ -199,7 +200,10 @@ export default async function AbuseTicketPage({
     find?: string;
   }>;
 }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
+  // Every role works the ticket itself; containment (stops, holds, quarantine, withdrawing a report) needs Ops (S3d).
+  const can = staffCan(admin.role);
+  const contain = can("run.kill");
   const { id } = await params;
   const query = await searchParams;
   const ticket = await prisma.abuseTicket.findUnique({ where: { id } });
@@ -689,6 +693,15 @@ export default async function AbuseTicketPage({
         note="Stop what the notice is about. The time of the stop is written on this ticket, so it is in the reply and in the log. This ticket, the authorization record, the audit log and the traffic samples are always kept. What the scanner uploaded for a run that is stopped, or paused while it was being worked on, is removed, and the report of a finished run can be withdrawn below."
         flash={flashAt("contain")}
       >
+        {contain ? null : (
+          <p data-role-note className="mb-5 flex items-start gap-3 rounded-[2px] border border-slate-200 px-4 py-3 text-xs leading-5 text-slate-600 print:hidden">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
+            <span>
+              You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role: you see what was done here, and you log, link, answer and close the ticket. Stopping a run,
+              placing or deciding a hold, quarantining the address and withdrawing a report need the Ops role or higher.
+            </span>
+          </p>
+        )}
         <div className="grid gap-5 lg:grid-cols-2">
           <div className="rounded-[2px] border border-slate-200 p-4" data-contain="run" data-run-open={runOpen ? "true" : "false"}>
             <p className="text-sm font-medium text-slate-900">The run</p>
@@ -728,7 +741,7 @@ export default async function AbuseTicketPage({
                       : "A valid authorization is on file, so the customer pays for the work done until the stop and the rest of the hold on the balance is released."}
                   </p>
                 )}
-                {!closed && runOpen && !(runWorking && stopOrder?.kind === "kill" && (stopOrder.waiveCharge || !waive)) ? (
+                {contain && !closed && runOpen && !(runWorking && stopOrder?.kind === "kill" && (stopOrder.waiveCharge || !waive)) ? (
                   <details className="mt-3 print:hidden">
                     <summary className={SUMMARY}>Stop this run</summary>
                     <form action={stopRunAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
@@ -752,7 +765,7 @@ export default async function AbuseTicketPage({
                           The sealed report of this run is stored since {utc(liveRun.bundle.createdAt)}, and the customer can open it. When the authorization behind the run
                           proves invalid, withdraw it: its delivery codes, the sealed file and its record are deleted for good, and the customer is told why.
                         </p>
-                        {!closed ? (
+                        {!closed && can("report.withdraw") ? (
                           <details className="mt-3 print:hidden">
                             <summary className={SUMMARY}>Withdraw the report</summary>
                             <form action={withdrawReportAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
@@ -818,20 +831,22 @@ export default async function AbuseTicketPage({
                   <span className="font-mono">{ticket.sourceIp}</span> is in service. Quarantine it when the notice is about the address itself, for example a blocklist entry: no new run
                   then starts from it.
                 </p>
-                <details className="mt-3 print:hidden">
-                  <summary className={SUMMARY}>Quarantine this address</summary>
-                  <form action={quarantineSourceIpAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
-                    <input type="hidden" name="id" value={ticket.id} />
-                    <ConfirmFields
-                      reasonHint="Provider asks us to stop using this address until the notice is closed"
-                      defaultReason={`Abuse ticket ${ticket.reference}: `}
-                      confirmLabel={`Take ${ticket.sourceIp} out of service: no new run starts from it. A run that already uses it is not stopped by this.`}
-                    />
-                    <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                      Quarantine
-                    </button>
-                  </form>
-                </details>
+                {can("egress.ip.quarantine") ? (
+                  <details className="mt-3 print:hidden">
+                    <summary className={SUMMARY}>Quarantine this address</summary>
+                    <form action={quarantineSourceIpAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
+                      <input type="hidden" name="id" value={ticket.id} />
+                      <ConfirmFields
+                        reasonHint="Provider asks us to stop using this address until the notice is closed"
+                        defaultReason={`Abuse ticket ${ticket.reference}: `}
+                        confirmLabel={`Take ${ticket.sourceIp} out of service: no new run starts from it. A run that already uses it is not stopped by this.`}
+                      />
+                      <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
+                        Quarantine
+                      </button>
+                    </form>
+                  </details>
+                ) : null}
               </>
             )}
             {ticket.sourceIp ? (
@@ -860,12 +875,12 @@ export default async function AbuseTicketPage({
                 {addressRuns.length > 0 && addressOrdered ? (
                   <p className="mt-2 text-xs leading-5 text-slate-500">Every run on this address has a stop order from our team.</p>
                 ) : null}
-                {!closed && addressRuns.length > 0 && !addressOrdered ? (
+                {contain && !closed && addressRuns.length > 0 && !addressOrdered ? (
                   <p className="mt-2 text-xs leading-5 text-slate-500" data-quarantine-note="true">
                     Quarantine keeps new runs off this address. It does not stop a run that is already on it: that is what the button below is for.
                   </p>
                 ) : null}
-                {!closed && addressRuns.length > 0 && !addressOrdered ? (
+                {contain && !closed && addressRuns.length > 0 && !addressOrdered ? (
                   <details className="mt-3 print:hidden">
                     <summary className={SUMMARY}>Stop every run on this address</summary>
                     <form action={stopAddressAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
@@ -914,12 +929,12 @@ export default async function AbuseTicketPage({
                     {hold.ticketReference && hold.ticketId !== ticket.id ? `, from ticket ${hold.ticketReference}` : ""}.{" "}
                     {hold.openRuns === 0 ? "No open run is under it right now." : `${runs(hold.openRuns)} under it right now.`}
                   </p>
-                  {closed ? null : <HoldDecision flagId={hold.id} openRuns={hold.openRuns} ticketId={ticket.id} />}
+                  {closed || !can("hold.resolve") ? null : <HoldDecision flagId={hold.id} openRuns={hold.openRuns} ticketId={ticket.id} />}
                 </li>
               ))}
             </ul>
           )}
-          {!closed && holdScopes.length > 0 ? (
+          {!closed && can("hold.place") && holdScopes.length > 0 ? (
             <details className="mt-4 print:hidden">
               <summary className={SUMMARY}>Place a hold</summary>
               <form action={placeHoldAction} className="mt-3 max-w-xl rounded-[2px] border border-slate-200 p-4">
@@ -947,7 +962,7 @@ export default async function AbuseTicketPage({
               </form>
             </details>
           ) : null}
-          {!closed && holdScopes.length === 0 ? (
+          {!closed && can("hold.place") && holdScopes.length === 0 ? (
             <p className="mt-3 text-xs leading-5 text-slate-500">Link the run or add the target to place a hold from this ticket.</p>
           ) : null}
           {decidedHolds.length > 0 ? (

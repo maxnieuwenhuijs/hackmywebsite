@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, staffCan } from "@/lib/authz";
 import { prisma } from "@/lib/db";
+import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { Icon } from "@/components/icon";
-import { FlashFromParams, PageHeader } from "@/components/admin/ui";
+import { CARD, FlashFromParams, PageHeader } from "@/components/admin/ui";
 import { updatePoolAction } from "../../actions";
 import { PoolForm } from "../pool-form";
 
@@ -20,7 +21,9 @@ export default async function EditPoolPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
+  // A range is a setting: the Admin role (S3d).
+  const allowed = staffCan(admin.role)("egress.pool.update");
   const { id } = await params;
   const query = await searchParams;
   const pool = await prisma.egressPool.findUnique({
@@ -39,7 +42,13 @@ export default async function EditPoolPage({
         <PageHeader eyebrow="Egress" title={`Edit ${pool.cidr}.`} lead="Provider details, reverse DNS and whether the range is in service. Every change is written to the audit log." />
       </div>
       <FlashFromParams params={query} ok={{}} error={ERROR} />
-      <PoolForm action={updatePoolAction} pool={pool} submitLabel="Save changes" />
+      {allowed ? (
+        <PoolForm action={updatePoolAction} pool={pool} submitLabel="Save changes" />
+      ) : (
+        <p data-role-note className={`mt-6 ${CARD} p-5 text-sm leading-6 text-slate-700`}>
+          You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role. Editing an address range is a setting for the Admin role.
+        </p>
+      )}
     </div>
   );
 }

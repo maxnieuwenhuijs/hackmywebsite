@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, staffCan } from "@/lib/authz";
+import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { prisma } from "@/lib/db";
 import { WORKER_LIVE_MS, egressTables, egressVerdict, isWorkerLive } from "@/lib/queue";
 import { workerPepperConfigured } from "@/lib/worker-auth";
@@ -58,7 +59,10 @@ export default async function AdminWorkersPage({
 }: {
   searchParams: Promise<{ done?: string; worker?: string; n?: string }>;
 }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
+  // Every role reads the fleet. Switching a worker off or on needs Ops; registering, a new token
+  // and the source address are settings for the Admin role (S3d).
+  const can = staffCan(admin.role);
   const query = await searchParams;
   const now = new Date();
   const [workers, tables] = await Promise.all([
@@ -154,30 +158,42 @@ export default async function AdminWorkersPage({
                     {problem ? <p className="mt-1 text-xs text-slate-600">{problem}</p> : null}
                   </div>
                   <div className="flex flex-wrap items-start gap-2">
-                    <RotateTokenForm workerId={worker.id} name={worker.name} />
-                    <form action={setWorkerStatusAction}>
-                      <input type="hidden" name="workerId" value={worker.id} />
-                      <input type="hidden" name="status" value={disabled ? "enable" : "disable"} />
-                      <button className={`${BTN_SECONDARY} px-3 py-2 text-xs`} type="submit" aria-label={`${disabled ? "Enable" : "Disable"} ${worker.name}`}>
-                        {disabled ? "Enable" : "Disable"}
-                      </button>
-                    </form>
+                    {can("worker.rotate_token") ? <RotateTokenForm workerId={worker.id} name={worker.name} /> : null}
+                    {can("worker.status") ? (
+                      <form action={setWorkerStatusAction}>
+                        <input type="hidden" name="workerId" value={worker.id} />
+                        <input type="hidden" name="status" value={disabled ? "enable" : "disable"} />
+                        <button className={`${BTN_SECONDARY} px-3 py-2 text-xs`} type="submit" aria-label={`${disabled ? "Enable" : "Disable"} ${worker.name}`}>
+                          {disabled ? "Enable" : "Disable"}
+                        </button>
+                      </form>
+                    ) : null}
                   </div>
                 </div>
 
                 <div className="grid gap-6 p-5 lg:grid-cols-2">
-                  <form action={updateWorkerEgressAction} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-                    <input type="hidden" name="workerId" value={worker.id} />
-                    <label className={LABEL}>
-                      Source IP
-                      <input name="egressIp" defaultValue={worker.egressIp ?? ""} maxLength={64} className={INPUT} />
-                    </label>
-                    <label className={LABEL}>
-                      Range
-                      <input name="egressRange" defaultValue={worker.egressRange ?? ""} maxLength={64} className={INPUT} />
-                    </label>
-                    <button className={`${BTN_SECONDARY} px-3 py-2 text-xs`} type="submit">Save</button>
-                  </form>
+                  {can("worker.egress.update") ? (
+                    <form action={updateWorkerEgressAction} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+                      <input type="hidden" name="workerId" value={worker.id} />
+                      <label className={LABEL}>
+                        Source IP
+                        <input name="egressIp" defaultValue={worker.egressIp ?? ""} maxLength={64} className={INPUT} />
+                      </label>
+                      <label className={LABEL}>
+                        Range
+                        <input name="egressRange" defaultValue={worker.egressRange ?? ""} maxLength={64} className={INPUT} />
+                      </label>
+                      <button className={`${BTN_SECONDARY} px-3 py-2 text-xs`} type="submit">Save</button>
+                    </form>
+                  ) : (
+                    <div>
+                      <p className={LABEL}>Source address</p>
+                      <p className="mt-2 font-mono text-xs text-slate-700">
+                        {worker.egressIp ?? "no source IP"}
+                        {worker.egressRange ? ` in ${worker.egressRange}` : ""}
+                      </p>
+                    </div>
+                  )}
 
                   <div>
                     <p className={LABEL}>Runs it holds now</p>
@@ -209,9 +225,16 @@ export default async function AdminWorkersPage({
           from an address that is not ours to publish, and every address answers for one worker. Switching a worker off refuses
           its requests at once and puts its runs back in the queue.
         </p>
-        <div className="mt-4">
-          <RegisterWorkerForm />
-        </div>
+        {can("worker.register") ? (
+          <div className="mt-4">
+            <RegisterWorkerForm />
+          </div>
+        ) : (
+          <p className="mt-4 text-xs leading-5 text-slate-500" data-role-note>
+            You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role. Registering a worker, a new token and the source address are settings for the Admin role
+            {can("worker.status") ? "; you can switch a worker off and on." : "."}
+          </p>
+        )}
       </section>
     </div>
   );

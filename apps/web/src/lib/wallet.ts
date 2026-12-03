@@ -76,7 +76,8 @@ export type WalletErrorCode =
   | "ALREADY_DECIDED"
   | "ADJUSTMENT_EXCEEDS"
   | "OWN_ACCOUNT"
-  | "REASON_REQUIRED";
+  | "REASON_REQUIRED"
+  | "APPROVAL_NOT_PENDING";
 
 /** A refusal with a reason the caller can show. Check with isWalletError(), not instanceof. */
 export class WalletError extends Error {
@@ -332,6 +333,54 @@ function dateLabel(value: Date) {
 
 function supportAddress() {
   return (process.env.SUPPORT_EMAIL || "hello@hackmywebsite.ai").trim();
+}
+
+// ------------------------------------------------------- the second approver
+
+/**
+ * A money action above $100 that a second person approved (S3d, src/lib/money-approvals.ts).
+ * refundPayment, adjustWallet and decideCleanCredit take it as `approval`, with the approver as
+ * `actor`: the request is claimed in the same transaction as the money, so either both happen or
+ * neither does, and only one approval of a request ever moves money.
+ */
+export type ApprovalClaim = {
+  /** MoneyApproval.id */
+  id: string;
+  /** "admin:<email>" of the person who asked. */
+  requestedBy: string;
+};
+
+/**
+ * Move a pending, unlapsed request to approved, inside the caller's transaction, and write the
+ * money.approval.approve row with both names. The approver can never be the person who asked:
+ * that is checked by the caller and again in this one statement.
+ */
+async function claimApproval(tx: Tx, approval: ApprovalClaim, approvedBy: string, approverUserId: string | null | undefined): Promise<void> {
+  const now = new Date();
+  const claimed = await tx.moneyApproval.updateMany({
+    where: { id: approval.id, status: "pending", expiresAt: { gt: now }, requestedBy: { not: approvedBy } },
+    data: { status: "approved", decidedBy: approvedBy, decidedById: approverUserId ?? null, decidedAt: now },
+  });
+  if (claimed.count !== 1) throw new WalletError("APPROVAL_NOT_PENDING", "This request no longer waits for approval");
+  const row = await tx.moneyApproval.findUniqueOrThrow({ where: { id: approval.id } });
+  await audit({
+    actor: approvedBy,
+    action: "money.approval.approve",
+    target: `approval:${row.id}`,
+    userId: row.userId,
+    meta: { kind: row.kind, cents: row.amountCents, requestedBy: row.requestedBy, approvedBy },
+    tx,
+  });
+}
+
+/** The names behind a money row that a second person approved, for its audit row. */
+function approvalMeta(approval: ApprovalClaim | undefined, approvedBy: string): Record<string, unknown> {
+  return approval ? { approvalId: approval.id, requestedBy: approval.requestedBy, approvedBy } : {};
+}
+
+/** The address in an actor "admin:<email>", in lower case, or "". */
+function actorAddress(actor: string): string {
+  return actor.startsWith("admin:") ? actor.slice("admin:".length).trim().toLowerCase() : "";
 }
 
 // ------------------------------------------------------------------- top-ups
@@ -914,6 +963,30 @@ async function cleanCreditParts(tx: Tx, refund: Refund): Promise<LotShare[]> {
  * moves. Either way the customer is told and the decision is audited. A second decision
  * is refused.
  */
+/** The clean credit behind a review item, refused when it is not one or is on the staff member's own account. */
+async function cleanCreditFor(input: { refundId: string; actor: string; actorUserId?: string | null }): Promise<Refund> {
+  const found = await prisma.refund.findUnique({ where: { id: input.refundId } });
+  if (!found || found.reason !== "clean_result") throw new WalletError("REFUND_NOT_FOUND", "Review item not found");
+  // Nobody decides a credit on their own account: compared by id and by the address in the actor, as adjustWallet does.
+  const owner = await prisma.user.findUnique({ where: { id: found.userId }, select: { email: true } });
+  const actorEmail = actorAddress(input.actor);
+  if ((input.actorUserId && input.actorUserId === found.userId) || (actorEmail && actorEmail === (owner?.email || "").trim().toLowerCase())) {
+    throw new WalletError("OWN_ACCOUNT", "Staff cannot decide a credit on their own account");
+  }
+  return found;
+}
+
+/**
+ * What approving a clean credit would credit, without moving anything: for a request to a second
+ * approver (S3d). Throws what decideCleanCredit() would throw, and ALREADY_DECIDED when it no
+ * longer waits for review.
+ */
+export async function previewCleanCredit(input: { refundId: string; actor: string; actorUserId?: string | null }): Promise<{ amountCents: number; userId: string; runId: string | null }> {
+  const found = await cleanCreditFor(input);
+  if (found.status !== "pending_review") throw new WalletError("ALREADY_DECIDED", "This credit was already decided");
+  return { amountCents: found.amountCents, userId: found.userId, runId: found.runId };
+}
+
 export async function decideCleanCredit(input: {
   refundId: string;
   approve: boolean;
@@ -921,16 +994,12 @@ export async function decideCleanCredit(input: {
   /** The account the staff member is signed in with, when the caller knows it. */
   actorUserId?: string | null;
   note?: string;
+  /** An approval by a second person (S3d): `actor` is the approver, and the request is claimed with the credit. */
+  approval?: ApprovalClaim;
 }): Promise<{ refund: Refund; creditedCents: number; availableCents: number }> {
-  const found = await prisma.refund.findUnique({ where: { id: input.refundId } });
-  if (!found || found.reason !== "clean_result") throw new WalletError("REFUND_NOT_FOUND", "Review item not found");
-  // Nobody decides a credit on their own account: compared by id and by the address in the actor, as adjustWallet does.
-  const owner = await prisma.user.findUnique({ where: { id: found.userId }, select: { email: true } });
-  const actorEmail = input.actor.startsWith("admin:") ? input.actor.slice("admin:".length).trim().toLowerCase() : "";
-  if ((input.actorUserId && input.actorUserId === found.userId) || (actorEmail && actorEmail === (owner?.email || "").trim().toLowerCase())) {
-    throw new WalletError("OWN_ACCOUNT", "Staff cannot decide a credit on their own account");
-  }
+  const found = await cleanCreditFor(input);
   const result = await withWallet(found.userId, async (tx, wallet) => {
+    if (input.approval) await claimApproval(tx, input.approval, input.actor, input.actorUserId);
     const claimed = await tx.refund.updateMany({
       where: { id: found.id, status: "pending_review" },
       data: { status: input.approve ? "approved" : "declined" },
@@ -955,7 +1024,12 @@ export async function decideCleanCredit(input: {
       action: input.approve ? "clean_credit.approve" : "clean_credit.decline",
       target: `refund:${found.id}`,
       userId: found.userId,
-      meta: { runId: found.runId, cents: found.amountCents, ...(input.note ? { note: input.note.slice(0, 500) } : {}) },
+      meta: {
+        runId: found.runId,
+        cents: found.amountCents,
+        ...(input.note ? { note: input.note.slice(0, 500) } : {}),
+        ...approvalMeta(input.approval, input.actor),
+      },
       tx,
     });
     const refund = await tx.refund.findUniqueOrThrow({ where: { id: found.id } });
@@ -1179,6 +1253,61 @@ export async function refundableCents(paymentId: string): Promise<number> {
 }
 
 /**
+ * How much of a paid top-up can go back now, read through `db` (the wallet transaction, or the
+ * client for a preview), with the refusals that come before any amount: not paid, or a card
+ * refund of it that failed before. `available` is what the wallet has available.
+ */
+async function refundablePart(db: Tx, payment: Payment, available: number): Promise<{ refundable: number; refunded: number }> {
+  if (payment.status !== "PAID") throw new WalletError("PAYMENT_NOT_REFUNDABLE", "Only a paid top-up can be refunded");
+  if (payment.provider === "stripe") {
+    // A refund to this card came back once. Sending another is not safe: it can fail
+    // the same way, and the provider's refunded total for the charge is no longer a
+    // figure we can check our own records against. Staff return the money another way.
+    const failedBefore = await db.refund.findFirst({
+      where: { paymentId: payment.id, status: { in: FAILED_REFUND_STATES } },
+      select: { id: true },
+    });
+    if (failedBefore) {
+      throw new WalletError("REFUND_FAILED_BEFORE", "A card refund of this top-up failed before. Return the money another way");
+    }
+  }
+  const refunded = await cardRefundedSoFar(db, payment.id);
+  const lots = await db.creditLot.findMany({ where: { userId: payment.userId, paymentId: payment.id } });
+  const lotLeft = lots.length ? lots.reduce((sum, lot) => sum + lot.remainingCents, 0) : Number.MAX_SAFE_INTEGER;
+  return { refundable: Math.max(0, Math.min(payment.amountCents - refunded, lotLeft, available)), refunded };
+}
+
+/** The amount of a refund, all that is unused when none is given; refused when it is not a real part of it. */
+function refundAmount(asked: number | undefined, refundable: number): number {
+  const amount = asked ?? refundable;
+  if (!Number.isInteger(amount) || amount <= 0 || amount > refundable) {
+    throw new WalletError(
+      "REFUND_EXCEEDS",
+      refundable > 0 ? `At most ${formatUsd(refundable)} of this top-up is unused and can be refunded` : "Nothing of this top-up is left to refund",
+    );
+  }
+  return amount;
+}
+
+/**
+ * What a refund of this top-up would be, without moving anything: the amount (all that is unused
+ * when none is given) and whose wallet it is. For a request to a second approver (S3d), and to fix
+ * the amount before a refund that acts at once. Throws what refundPayment() would throw. Credit
+ * that passed its 42 days is taken off first, as refundPayment() does.
+ */
+export async function previewRefund(input: { paymentId: string; amountCents?: number }): Promise<{ amountCents: number; userId: string; provider: string }> {
+  const found = await prisma.payment.findUnique({ where: { id: input.paymentId } });
+  if (!found) throw new WalletError("PAYMENT_NOT_FOUND", "Payment not found");
+  await expireCreditLotsForUser(found.userId);
+  const [payment, wallet] = await Promise.all([
+    prisma.payment.findUniqueOrThrow({ where: { id: found.id } }),
+    prisma.wallet.findUnique({ where: { userId: found.userId } }),
+  ]);
+  const { refundable } = await refundablePart(prisma, payment, availableCents(wallet));
+  return { amountCents: refundAmount(input.amountCents, refundable), userId: payment.userId, provider: payment.provider };
+}
+
+/**
  * Take unused credit of one top-up out of the wallet so it can be returned to the
  * customer. Writes the REFUND ledger row, the Refund row and the audit row in one
  * transaction. For a Stripe payment the Refund starts as `pending`: the caller
@@ -1192,6 +1321,10 @@ export async function refundPayment(input: {
   amountCents?: number;
   reason: string;
   actor: string;
+  /** The account the staff member is signed in with, when the caller knows it. */
+  actorUserId?: string | null;
+  /** An approval by a second person (S3d): `actor` is the approver, and the request is claimed with the refund. */
+  approval?: ApprovalClaim;
 }): Promise<{ refund: Refund; payment: Payment; needsProvider: boolean; availableCents: number }> {
   const reason = input.reason.trim();
   if (reason.length < 3) throw new WalletError("REASON_REQUIRED", "Give a reason for the refund");
@@ -1202,33 +1335,10 @@ export async function refundPayment(input: {
   // refund is then refused.
   await expireCreditLotsForUser(found.userId);
   return withWallet(found.userId, async (tx, wallet) => {
+    if (input.approval) await claimApproval(tx, input.approval, input.actor, input.actorUserId);
     const payment = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
-    if (payment.status !== "PAID") throw new WalletError("PAYMENT_NOT_REFUNDABLE", "Only a paid top-up can be refunded");
-    if (payment.provider === "stripe") {
-      // A refund to this card came back once. Sending another is not safe: it can fail
-      // the same way, and the provider's refunded total for the charge is no longer a
-      // figure we can check our own records against. Staff return the money another way.
-      const failedBefore = await tx.refund.findFirst({
-        where: { paymentId: payment.id, status: { in: FAILED_REFUND_STATES } },
-        select: { id: true },
-      });
-      if (failedBefore) {
-        throw new WalletError("REFUND_FAILED_BEFORE", "A card refund of this top-up failed before. Return the money another way");
-      }
-    }
-    const refunded = await cardRefundedSoFar(tx, payment.id);
-    const lots = await tx.creditLot.findMany({ where: { userId: payment.userId, paymentId: payment.id } });
-    const lotLeft = lots.length ? lots.reduce((sum, lot) => sum + lot.remainingCents, 0) : Number.MAX_SAFE_INTEGER;
-    const refundable = Math.max(0, Math.min(payment.amountCents - refunded, lotLeft, availableCents(wallet)));
-    const amount = input.amountCents ?? refundable;
-    if (!Number.isInteger(amount) || amount <= 0 || amount > refundable) {
-      throw new WalletError(
-        "REFUND_EXCEEDS",
-        refundable > 0
-          ? `At most ${formatUsd(refundable)} of this top-up is unused and can be refunded`
-          : "Nothing of this top-up is left to refund",
-      );
-    }
+    const { refundable, refunded } = await refundablePart(tx, payment, availableCents(wallet));
+    const amount = refundAmount(input.amountCents, refundable);
     const needsProvider = payment.provider === "stripe";
     const refund = await tx.refund.create({
       data: {
@@ -1251,7 +1361,7 @@ export async function refundPayment(input: {
       action: "payment.refund",
       target: `payment:${payment.id}`,
       userId: payment.userId,
-      meta: { refundId: refund.id, cents: amount, provider: payment.provider, reason: reason.slice(0, 300) },
+      meta: { refundId: refund.id, cents: amount, provider: payment.provider, reason: reason.slice(0, 300), ...approvalMeta(input.approval, input.actor) },
       tx,
     });
     return {
@@ -1681,6 +1791,36 @@ export async function applyDispute(input: {
 
 // --------------------------------------------------------------- adjustments
 
+/** The checks of an adjustment that come before the wallet: a real amount, an account, and not one's own. */
+async function checkAdjustment(input: { userId: string; amountCents: number; actor: string; actorUserId?: string | null }): Promise<void> {
+  const amount = input.amountCents;
+  if (!Number.isInteger(amount) || amount === 0 || Math.abs(amount) > MAX_TOPUP_CENTS) {
+    throw new WalletError("INVALID_AMOUNT", "Enter an amount other than zero, up to $100,000");
+  }
+  const user = await prisma.user.findUnique({ where: { id: input.userId }, select: { id: true, email: true } });
+  if (!user) throw new WalletError("USER_NOT_FOUND", "Account not found");
+  // Nobody adjusts their own balance: the account is compared by id and by the address in the actor.
+  const actorEmail = actorAddress(input.actor);
+  if ((input.actorUserId && input.actorUserId === user.id) || (actorEmail && actorEmail === (user.email || "").trim().toLowerCase())) {
+    throw new WalletError("OWN_ACCOUNT", "Staff cannot adjust the balance of their own account");
+  }
+}
+
+/**
+ * Whether an adjustment could be applied now, without moving anything: for a request to a second
+ * approver (S3d). Throws what adjustWallet() would throw, including ADJUSTMENT_EXCEEDS for a removal
+ * of more than is available (after credit that passed its 42 days is taken off, as adjustWallet does).
+ */
+export async function previewAdjustment(input: { userId: string; amountCents: number; actor: string; actorUserId?: string | null }): Promise<{ amountCents: number }> {
+  await checkAdjustment(input);
+  if (input.amountCents < 0) {
+    await expireCreditLotsForUser(input.userId);
+    const available = availableCents(await prisma.wallet.findUnique({ where: { userId: input.userId } }));
+    if (-input.amountCents > available) throw new WalletError("ADJUSTMENT_EXCEEDS", `Only ${formatUsd(available)} is available to remove`);
+  }
+  return { amountCents: input.amountCents };
+}
+
 /**
  * A manual correction by staff, with a reason the customer sees in the ledger.
  * Adding credit creates a lot with the usual 42 days. Removing credit takes it from
@@ -1694,23 +1834,17 @@ export async function adjustWallet(input: {
   actor: string;
   /** The account the staff member is signed in with, when the caller knows it. */
   actorUserId?: string | null;
+  /** An approval by a second person (S3d): `actor` is the approver, and the request is claimed with the adjustment. */
+  approval?: ApprovalClaim;
 }): Promise<{ availableCents: number; amountCents: number }> {
   const reason = input.reason.trim();
   if (reason.length < 3) throw new WalletError("REASON_REQUIRED", "Give a reason for the adjustment");
   const amount = input.amountCents;
-  if (!Number.isInteger(amount) || amount === 0 || Math.abs(amount) > MAX_TOPUP_CENTS) {
-    throw new WalletError("INVALID_AMOUNT", "Enter an amount other than zero, up to $100,000");
-  }
-  const user = await prisma.user.findUnique({ where: { id: input.userId }, select: { id: true, email: true } });
-  if (!user) throw new WalletError("USER_NOT_FOUND", "Account not found");
-  // Nobody adjusts their own balance: the account is compared by id and by the address in the actor.
-  const actorEmail = input.actor.startsWith("admin:") ? input.actor.slice("admin:".length).trim().toLowerCase() : "";
-  if ((input.actorUserId && input.actorUserId === user.id) || (actorEmail && actorEmail === (user.email || "").trim().toLowerCase())) {
-    throw new WalletError("OWN_ACCOUNT", "Staff cannot adjust the balance of their own account");
-  }
+  await checkAdjustment(input);
   let expiredCents = 0;
   const result = await withWallet(input.userId, async (tx, wallet) => {
     expiredCents = 0;
+    if (input.approval) await claimApproval(tx, input.approval, input.actor, input.actorUserId);
     if (amount > 0) {
       await addLot(tx, { userId: input.userId, cents: amount, source: "adjustment" });
     } else {
@@ -1726,7 +1860,7 @@ export async function adjustWallet(input: {
       action: "wallet.adjust",
       target: `user:${input.userId}`,
       userId: input.userId,
-      meta: { cents: amount, reason: reason.slice(0, 300) },
+      meta: { cents: amount, reason: reason.slice(0, 300), ...approvalMeta(input.approval, input.actor) },
       tx,
     });
     return { availableCents: availableCents(wallet), amountCents: amount };

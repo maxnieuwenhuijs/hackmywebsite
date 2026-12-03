@@ -17,19 +17,21 @@ import {
 } from "@/lib/abuse";
 import { alertTicketCreated } from "@/lib/abuse-alerts";
 import { audit } from "@/lib/audit";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, requireStaffAction } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { setIpQuarantine } from "../egress/quarantine";
 import { createTicket, loadAuthorizationSnapshot } from "./data";
 import { LIST, appendLine, back, field, landing, lines, oneOf, stamp, ticketOrBack, ticketPath, ticketTransaction } from "./form";
 
 // The abuse desk's actions on the ticket itself (docs/ABUSE-RESPONSE.md). Each one:
-// requireAdmin() first, validate, change, and write an audit row with target
-// abuse:<reference> in the same transaction. Those rows are the ticket's timeline.
-// Stopping runs and holds are in contain-actions.ts.
+// requireAdmin() first, then the role check (S3d), validate, change, and write an audit row
+// with target abuse:<reference> in the same transaction. Those rows are the ticket's timeline.
+// Working the ticket (log, correct, link, acknowledge, close, reopen) is open to the Support
+// role; quarantining the source address needs Ops. Stopping runs and holds are in contain-actions.ts.
 
 export async function createTicketAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "abuse.ticket.create");
   const form = `${LIST}/new`;
   const sender = field(formData, "sender").slice(0, 320);
   const channel = oneOf(field(formData, "channel"), ABUSE_CHANNELS);
@@ -98,6 +100,7 @@ export async function createTicketAction(formData: FormData) {
 
 export async function updateTicketAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "abuse.ticket.update");
   const ticket = await ticketOrBack(field(formData, "id"));
   const path = ticketPath(ticket.id);
   if (ticket.status === "closed") back(path, "error", "closed");
@@ -160,6 +163,7 @@ export async function updateTicketAction(formData: FormData) {
 
 export async function linkRunAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "abuse.ticket.link_run");
   const ticket = await ticketOrBack(field(formData, "id"));
   const path = ticketPath(ticket.id);
   if (ticket.status === "closed") back(path, "error", "closed");
@@ -197,6 +201,7 @@ export async function linkRunAction(formData: FormData) {
 
 export async function unlinkRunAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "abuse.ticket.unlink_run");
   const ticket = await ticketOrBack(field(formData, "id"));
   const path = ticketPath(ticket.id);
   if (ticket.status === "closed") back(path, "error", "closed");
@@ -221,6 +226,7 @@ export async function unlinkRunAction(formData: FormData) {
 
 export async function acknowledgeTicketAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "abuse.ticket.acknowledge");
   const ticket = await ticketOrBack(field(formData, "id"));
   const path = ticketPath(ticket.id);
   if (ticket.status === "closed") back(path, "error", "closed");
@@ -246,6 +252,7 @@ export async function acknowledgeTicketAction(formData: FormData) {
 
 export async function quarantineSourceIpAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "egress.ip.quarantine");
   const ticket = await ticketOrBack(field(formData, "id"));
   const path = ticketPath(ticket.id);
   if (ticket.status === "closed") back(path, "error", "closed");
@@ -273,6 +280,7 @@ export async function quarantineSourceIpAction(formData: FormData) {
 
 export async function closeTicketAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "abuse.ticket.close");
   const ticket = await ticketOrBack(field(formData, "id"));
   const path = ticketPath(ticket.id);
   if (ticket.status === "closed") back(path, "ok", "already-closed");
@@ -315,6 +323,7 @@ export async function closeTicketAction(formData: FormData) {
 
 export async function reopenTicketAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "abuse.ticket.reopen");
   const ticket = await ticketOrBack(field(formData, "id"));
   const path = ticketPath(ticket.id);
   if (ticket.status !== "closed") back(path, "ok", "unchanged");

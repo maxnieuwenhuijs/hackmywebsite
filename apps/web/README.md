@@ -156,7 +156,7 @@ The run page polls `/api/assessments/[id]/events` every few seconds while the ru
 - Credit lots are used first in, first out and expire 42 days after the top-up. Credit that is held for a queued or running run does not expire. Reminders go out on day 30 and day 38.
 - The charge for a run is `min(cap, ceil(internal cost x 12.5))`. The worker reports cost. A charge sent by the worker is ignored.
 - `COMPLETE`, `PARTIAL` and `CANCELLED` are metered. `FAILED` and `INCONCLUSIVE` cost nothing, and so does a stop for an abuse complaint when no valid authorization is on file.
-- A clean result (complete coverage, no confirmed finding of medium severity or higher, no suspected high or critical one, a sealed report present) keeps `min(charge, $15)` and credits the rest back. A credit above $250 waits for a staff decision on `/admin/payments`.
+- A clean result (complete coverage, no confirmed finding of medium severity or higher, no suspected high or critical one, a sealed report present) keeps `min(charge, $15)` and credits the rest back. A credit above $250 waits for a staff decision on `/admin/payments`; approving it is a money action above $100, so a second member of staff with the Admin role approves it before it is added (S3d).
 - Every movement writes a ledger row (`TOPUP`, `HOLD`, `RELEASE`, `CHARGE`, `CLEAN_CREDIT`, `REFUND`, `EXPIRY`, `ADJUSTMENT`). The rows of a customer add up to what they can spend.
 
 The internal cost and the multiplier are never shown to a customer.
@@ -209,16 +209,30 @@ The app writes its own `Payment` row before the Checkout Session exists. The web
 
 ## Admin area
 
-`/admin` is for the addresses in `ADMIN_EMAILS`. The role follows that list on every request, whatever role is stored for the account: an address that is not on the list has no access. Every page, server action and route under `/admin` calls `requireAdmin()` itself (`src/lib/authz.ts`). A signed-out visitor is sent to `/login`, a customer gets a 404. Every staff action writes an audit row.
+`/admin` is for staff: the addresses in `ADMIN_EMAILS`, `OPS_EMAILS` and `SUPPORT_EMAILS`. The role follows those lists on every request, whatever role is stored for the account: an address that is on no list has no access, and an address on several lists has the highest role. Every page, server action and route under `/admin` calls `requireAdmin()` itself (`src/lib/authz.ts`). A signed-out visitor is sent to `/login`, a customer gets a 404. Every staff action writes an audit row. The lists are read from the environment of the web process, so a change to one needs a restart of the web service.
+
+### Staff roles and the second approver
+
+Three roles (scenario S3d of `docs/SIMULATION-OPEN-DECISIONS.md`, `src/lib/staff-roles.ts`). Every role reads every page of the console, which shows the role under "Signed in as". What a role may change:
+
+| Role | List | May |
+|---|---|---|
+| Support | `SUPPORT_EMAILS` | work abuse tickets: log a notice, correct its facts, link or unlink the run, record the acknowledgement, close, reopen. Nothing else changes anything. |
+| Ops | `OPS_EMAILS` | everything Support may, plus: cancel and stop runs (one run or every run on an address), place and decide holds, withdraw a report, send a new delivery code, quarantine and release addresses and ranges, decide signed authorizations, re-check and withdraw proofs, switch and lift mailbox codes, retry mail, run the mail job, remove a suppression, reset a sign-in limit, send a test mail, switch a worker off or on, re-sync a payment, mark a failed refund handled, decline a clean-result credit, and refund, adjust or approve a clean-result credit up to $100 at once |
+| Admin | `ADMIN_EMAILS` | everything, plus the settings (register a worker, give it a new token, set its source address, add and edit address ranges), approving or rejecting money actions above $100, and resetting another staff member's second factor |
+
+The matrix is `STAFF_ACTIONS` in `src/lib/staff-roles.ts`: every server action names its key right after `requireAdmin()` with `requireStaffAction(admin, "<key>")`, and the pages show a form only to a role that may send it (`staffCan`). A form sent anyway by a role that may not use it changes nothing: the refusal is an audit row `staff.refused` and the staff member lands on `/admin/not-allowed`, which says "Your role does not allow this.", names the role the action needs and leads back.
+
+Money actions above $100, either way, wait for a second person (`src/lib/money-approvals.ts`): a refund of unused credit, a manual adjustment and approving a clean-result credit. The wallet is in US dollars, so the threshold is $100.00; exactly $100.00 still acts at once. Above it the same form writes a request after the same checks as the real action, the page says "Waiting for a second approver.", and nothing moves: no ledger row, no refund, nothing to Stripe. A different member of staff with the Admin role approves or rejects it on `/admin/payments` under "Money actions waiting for a second approver". The approval moves the money through the same wallet function, with the approver as actor, and claims the request (`MoneyApproval`, status `pending` to `approved`) in the same transaction, so the money moves once or not at all. Nobody approves their own request, and nobody approves a money action on their own account. A rejection needs a note and moves nothing. A request that nobody decides lapses after 7 days and can then only be rejected. Audit rows: `money.approval.request`, `money.approval.approve` and `money.approval.reject` with the target `approval:<id>`, and the row of the money itself (`payment.refund`, `wallet.adjust`, `clean_credit.approve`) carries `requestedBy`, `approvedBy` and `approvalId` in its details. The actor of every staff role is `admin:<email>`.
 
 ### Second factor for staff
 
-Every address in `ADMIN_EMAILS` must enter a code from an authenticator app before the console opens (`src/lib/staff-2fa.ts`, `src/app/login/two-factor`). Customers never see any of it.
+Every staff address, whatever its role, must enter a code from an authenticator app before the console opens (`src/lib/staff-2fa.ts`, `src/app/login/two-factor`). Customers never see any of it.
 
 - First sign-in: every console page sends the staff member to `/login/two-factor/setup`, which shows a setup link (`otpauth://`, issuer `hackmywebsite.ai`) and the key in groups of four. TOTP as in RFC 6238: HMAC-SHA1, 6 digits, 30-second steps. The second factor is turned on only after one valid code; then ten single-use recovery codes are shown once.
 - Every later sign-in: `/login/two-factor` asks "Enter the 6-digit code from your authenticator app." A code is accepted one step either side of now and works once. The passed check is a signed HttpOnly cookie bound to the account and the sign-in time of that session, so a new sign-in needs a new code; it lasts until the session ends, at most 12 hours. Until then pages and server actions send the staff member to the code page (the page asked for is kept in `next`), and the route handlers under `/admin` answer 404, as they do for a customer.
 - Five wrong codes in a row lock the account for 15 minutes (audit row `staff.2fa.lock`). A recovery code opens the console once and says how many are left.
-- Nobody can switch off their own second factor. Another admin resets it on the staff member's page under `/admin/customers` (a reason and a tick, audit row `staff.2fa.reset`); every session of that account ends and its next sign-in sets up a new one (`staff.2fa.enroll`). Ask the person by phone or in person before a reset: whoever holds the mailbox at the moment of the new set-up gets the console.
+- Nobody can switch off their own second factor. Another member of staff with the Admin role resets it on the staff member's page under `/admin/customers` (a reason and a tick, audit row `staff.2fa.reset`); every session of that account ends and its next sign-in sets up a new one (`staff.2fa.enroll`). Ask the person by phone or in person before a reset: whoever holds the mailbox at the moment of the new set-up gets the console.
 - Stored: the key encrypted with AES-256-GCM under a key derived from `AUTH_SECRET` (HKDF), the recovery codes as keyed hashes only. Changing `AUTH_SECRET` makes every stored second factor unreadable: reset each staff account afterwards.
 - Break-glass, when no admin can get in: `npm run staff:reset-2fa -- --email <address> --reason "<why>"` (`scripts/reset-staff-2fa.mjs`) does the same reset from a shell on the server, with the audit actor `cli`. In the deploy stack it runs from the migrate image (`deploy/README.md`).
 - The local dev admin (`ALLOW_DEV_ADMIN`, local deployments only) has no account and no second factor.
@@ -228,7 +242,7 @@ Every address in `ADMIN_EMAILS` must enter a code from an authenticator app befo
 - `/admin/runs`: search by run, host, customer, source address and time. A run file shows the authorization record, the ownership proof, worker and source address per attempt, stops and holds, the timeline and the controls: stop, kill switch by run or by address, hold. The file exports as JSON.
 - `/admin/customers`: accounts, and per account the balance, domains, runs, payments, ledger, credit, holds and recent activity. Staff can have a new delivery code sent to the owner. On a staff account: its second factor, and the reset by another admin.
 - `/admin/verifications`: signed authorizations waiting for review, with the uploaded document as a download, approve and reject. Per domain: check the proof now, and revoke.
-- `/admin/payments`: top-ups with their state at Stripe, refunds, failed refunds, clean-result credits waiting for a decision, manual adjustments and a check that every wallet adds up.
+- `/admin/payments`: money actions waiting for a second approver, top-ups with their state at Stripe, refunds, failed refunds, clean-result credits waiting for a decision, manual adjustments and a check that every wallet adds up.
 - `/admin/email`: the outbox by state, retry, the suppression list, a test mail and a button that runs the mail job. Mail content is never shown.
 - `/admin/workers`: register a worker (the token is shown once, only its hash is stored), give it a new token, switch it off or on, set its source address.
 - `/admin/egress`: address ranges, assignments, the last 24 hours of traffic, quarantine and release per range and per address. Nothing on the page is estimated.
@@ -280,7 +294,7 @@ x-cron-secret: <CRON_SECRET>
 | `DATABASE_URL`, `DATABASE_POOL_SIZE` | database connection and pool size (default 5) |
 | `AUTH_SECRET` | the secret behind sessions and sign-in tokens, and the keys of the staff second factor. Changing it makes every stored second factor unreadable. |
 | `AUTH_URL`, `NEXT_PUBLIC_APP_URL` | the public address of the app. `AUTH_URL` is required in production. |
-| `ADMIN_EMAILS` | comma separated staff addresses |
+| `ADMIN_EMAILS`, `OPS_EMAILS`, `SUPPORT_EMAILS` | comma separated staff addresses, one list per role (Admin, Ops, Support). The highest list an address is on decides. |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `SUPPORT_EMAIL`, `EMAIL_REPLY_TO` | mail provider, sender, support address in every mail, reply address |
 | `RESEND_WEBHOOK_SECRET` | signing secret of the Resend webhook. Without it the route answers 503. |
 | `EMAIL_LOG_RETENTION_DAYS` | days to keep finished rows of the mail log (default 180, 0 keeps them) |

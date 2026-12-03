@@ -25,10 +25,11 @@ import {
 
 // The mandatory second factor of staff (S3c, docs/SIMULATION-OPEN-DECISIONS.md).
 //
-// An address on ADMIN_EMAILS signs in with a magic link like everyone else, and then has to
-// enter a 6-digit code from an authenticator app before the console opens (requireAdmin() in
-// src/lib/authz.ts sends it here). The pages are under /login/two-factor, outside the admin
-// layout, so the gate cannot send anyone round in a circle.
+// A staff address, whatever its role (ADMIN_EMAILS, OPS_EMAILS, SUPPORT_EMAILS: S3d), signs in
+// with a magic link like everyone else, and then has to enter a 6-digit code from an
+// authenticator app before the console opens (requireAdmin() in src/lib/authz.ts sends it here).
+// The pages are under /login/two-factor, outside the admin layout, so the gate cannot send anyone
+// round in a circle.
 //
 //   enroll     no second factor yet: /login/two-factor/setup. It is turned on only after one valid
 //              code, and the ten recovery codes are shown once, right then.
@@ -37,9 +38,9 @@ import {
 //              sign-in time). It ends with the session, after 12 hours at the latest.
 //
 // A code works once (the step is remembered). Five wrong codes in a row lock the account for 15
-// minutes, with an audit row. Nobody switches off their own second factor: another admin resets
-// it from the customer page, or scripts/reset-staff-2fa.mjs does on the server. A reset ends
-// every session of that account. Customers never get here.
+// minutes, with an audit row. Nobody switches off their own second factor: another member of
+// staff with the Admin role resets it from the customer page, or scripts/reset-staff-2fa.mjs does
+// on the server. A reset ends every session of that account. Customers never get here.
 
 export const CHALLENGE_PATH = "/login/two-factor";
 export const SETUP_PATH = "/login/two-factor/setup";

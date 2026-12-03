@@ -7,9 +7,10 @@ import { DEFAULT_RETURN_PATH, returnPathFromUrl } from "@/app/login/return-path"
 import { adminActor, audit, customerActor } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { devFlag } from "@/lib/dev-flags";
-import { SIGN_IN_LIMITS, SIGN_IN_LINK_MINUTES, isListedAddress, normalizeAddress } from "@/lib/email-core";
+import { SIGN_IN_LIMITS, SIGN_IN_LINK_MINUTES, normalizeAddress } from "@/lib/email-core";
 import { emailMode, sendSignInEmail } from "@/lib/email-sender";
 import { requestMetaFrom } from "@/lib/request-meta";
+import { staffRoleFor, type StaffRole } from "@/lib/staff-roles";
 
 // Sign-in.
 //
@@ -38,20 +39,21 @@ export class SignInMailError extends AuthError {
 
 // ---------------------------------------------------------------- the account behind a session
 
-type Role = "ADMIN" | "USER";
+type Role = StaffRole | "USER";
 
+/** The role of an address: its staff role from ADMIN_EMAILS, OPS_EMAILS or SUPPORT_EMAILS (S3d), or USER. */
 function roleFor(email: string): Role {
-  return isListedAddress(process.env.ADMIN_EMAILS, email) ? "ADMIN" : "USER";
+  return staffRoleFor(email, process.env) ?? "USER";
 }
 
-/** Who signed in or out, for the audit trail: "admin:<email>" for staff, "customer:<email>" otherwise. */
+/** Who signed in or out, for the audit trail: "admin:<email>" for staff of every role, "customer:<email>" otherwise. */
 function actorFor(email: string | null): string {
-  return email && roleFor(email) === "ADMIN" ? adminActor(email) : customerActor(email);
+  return email && roleFor(email) !== "USER" ? adminActor(email) : customerActor(email);
 }
 
 /**
  * Runs at every sign-in, also the first one: the account gets its wallet, its role from
- * ADMIN_EMAILS and a display name. Safe to repeat.
+ * the staff lists and a display name. Safe to repeat.
  */
 async function bootstrapAccount(id: string, email: string) {
   const role = roleFor(email);

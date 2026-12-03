@@ -1,14 +1,14 @@
 // The second factor of staff accounts (S3c in docs/SIMULATION-OPEN-DECISIONS.md), from the test side.
 //
-// Every address on ADMIN_EMAILS enters a 6-digit code from an authenticator app before the
-// console opens. Test staff use one known authenticator key, TEST.staffTotpSecret (a test
-// value, not a real secret). This file
+// Every staff address, whatever its role (ADMIN_EMAILS, OPS_EMAILS, SUPPORT_EMAILS: S3d), enters
+// a 6-digit code from an authenticator app before the console opens. Test staff use one known
+// authenticator key, TEST.staffTotpSecret (a test value, not a real secret). This file
 //   - computes codes the way an authenticator app does (RFC 6238: HMAC-SHA1, 6 digits, 30-second
 //     steps). It is written again here on purpose, so the app's own code is checked against it;
 //   - gives a staff test account that key (ensureStaffFactor), encrypted exactly the way
 //     src/lib/staff-2fa-core.ts stores it, so a test never needs a phone;
 //   - enters the code on /login/two-factor (passSecondFactor). Client.loginAs() does that for
-//     every address on ADMIN_EMAILS, unless it is called with { secondFactor: false }.
+//     every staff address, unless it is called with { secondFactor: false }.
 //
 // A code works once: the app refuses a 30-second step that this account already used. The
 // helper therefore reads the last used step and enters the code of a step after it, waiting
@@ -21,9 +21,20 @@ import { APP_ENV, TEST } from "./env.mjs";
 const BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 export const STEP_MS = 30_000;
 
-/** True for an address on the test stack's ADMIN_EMAILS. */
+/** True for an address on one of the test stack's staff lists (ADMIN_EMAILS, OPS_EMAILS, SUPPORT_EMAILS). */
 export function isStaffAddress(email) {
   return TEST.staffEmails.includes(String(email || "").trim().toLowerCase());
+}
+
+/** The role the test stack gives an address: "ADMIN", "OPS", "SUPPORT" (the highest list it is on), or null. */
+export function staffRoleOf(email) {
+  const wanted = String(email || "").trim().toLowerCase();
+  const on = (list) => String(list || "").split(",").map((value) => value.trim().toLowerCase()).includes(wanted);
+  if (!wanted) return null;
+  if (on(APP_ENV.ADMIN_EMAILS)) return "ADMIN";
+  if (on(APP_ENV.OPS_EMAILS)) return "OPS";
+  if (on(APP_ENV.SUPPORT_EMAILS)) return "SUPPORT";
+  return null;
 }
 
 export function base32Decode(text) {

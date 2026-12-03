@@ -62,7 +62,7 @@ export function PortalShell({
             );
           })}
         </nav>
-        {role === "ADMIN" ? (
+        {role === "ADMIN" || role === "OPS" || role === "SUPPORT" ? (
           <Link className="mt-2 inline-flex items-center gap-2 rounded-[2px] px-3 py-2.5 text-sm text-blue-700 hover:bg-white" href="/admin">
             <Icon name="admin_panel_settings" size={18} />
             Admin

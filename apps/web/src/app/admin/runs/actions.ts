@@ -2,13 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, requireStaffAction } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { killRuns, placeHold, resolveHold, stopRun } from "@/lib/run-lifecycle";
 
-// Staff controls on a run. Each action starts with requireAdmin(), and each one
-// leaves its audit rows through the lifecycle function it calls (run.stop, run.kill,
-// run.hold.place, run.hold.release, run.hold.reject), with the admin as actor.
+// Staff controls on a run. Each action starts with requireAdmin() and the Ops role (S3d),
+// and each one leaves its audit rows through the lifecycle function it calls (run.stop,
+// run.kill, run.hold.place, run.hold.release, run.hold.reject), with the admin as actor.
 
 function text(formData: FormData, name: string, max = 500): string {
   return String(formData.get(name) || "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -23,6 +23,7 @@ function back(runId: string, code: string): never {
 /** Cancel a run as staff. The work done is charged, like a cancel by the customer. */
 export async function stopRunAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "run.cancel");
   const runId = text(formData, "runId", 64);
   if (!runId) redirect("/admin/runs");
   const reason = text(formData, "reason");
@@ -34,6 +35,7 @@ export async function stopRunAction(formData: FormData) {
 /** The kill switch for one run (contract D18). */
 export async function killRunAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "run.kill");
   const runId = text(formData, "runId", 64);
   if (!runId) redirect("/admin/runs");
   const reason = text(formData, "reason");
@@ -51,6 +53,7 @@ export async function killRunAction(formData: FormData) {
 /** The kill switch for an egress address: every run that leaves from it is stopped. */
 export async function killByIpAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "run.kill_address");
   const runId = text(formData, "runId", 64);
   const egressIp = text(formData, "egressIp", 64);
   if (!runId) redirect("/admin/runs");
@@ -69,6 +72,7 @@ export async function killByIpAction(formData: FormData) {
 /** Place a hold on this run, on its customer or on its host (contract D19). */
 export async function placeHoldAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "hold.place");
   const runId = text(formData, "runId", 64);
   if (!runId) redirect("/admin/runs");
   const reason = text(formData, "reason", 190);
@@ -93,6 +97,7 @@ export async function placeHoldAction(formData: FormData) {
  */
 export async function resolveHoldAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "hold.resolve");
   const runId = text(formData, "runId", 64);
   const flagId = text(formData, "flagId", 64);
   if (!runId) redirect("/admin/runs");

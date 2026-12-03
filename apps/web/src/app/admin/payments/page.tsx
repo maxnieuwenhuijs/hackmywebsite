@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, staffCan } from "@/lib/authz";
 import { prisma } from "@/lib/db";
+import { approvalLapsed, askedBy, waitingApprovals, waitingCreditApprovals } from "@/lib/money-approvals";
 import { availableCents, formatUsd } from "@/lib/pricing";
+import { APPROVAL_LIFETIME_DAYS, STAFF_ROLE_LABELS, WAITING_FOR_APPROVAL, formatThreshold } from "@/lib/staff-roles";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { UNRECORDED_REFUND_FAILURE, walletBooks } from "@/lib/wallet";
 import {
@@ -24,9 +26,11 @@ import {
 import type { Tone } from "@/components/admin/ui";
 import {
   adjustWalletAction,
+  approveMoneyAction,
   decideCleanCreditAction,
   handleFailedRefundAction,
   refundPaymentAction,
+  rejectMoneyAction,
   resyncPaymentAction,
 } from "./actions";
 
@@ -51,6 +55,9 @@ const OK: Record<string, string> = {
   "credit-approved": "Clean result credit approved and added to the wallet. The customer was notified.",
   "credit-declined": "Clean result credit declined. Nothing moved and the customer was notified.",
   "refund-handled": "Marked as handled. Your note is in the audit log.",
+  // The exact sentence of S3d: the money action waits, nothing moved.
+  "approval-requested": WAITING_FOR_APPROVAL,
+  "approval-rejected": "Rejected. Nothing moved. The rejection and your note are in the audit log.",
 };
 
 const ERROR: Record<string, string> = {
@@ -71,8 +78,24 @@ const ERROR: Record<string, string> = {
   "not-found": "That item no longer exists.",
   "resync-failed": "Stripe could not be reached. Nothing changed.",
   "resync-rejected": "The session at Stripe does not match our payment, so it was not credited. The audit log has the details.",
+  "own-request": "You asked for this yourself. A different person with the Admin role approves it. Nothing changed.",
+  "approval-gone": "That request no longer waits for a decision. Nothing changed.",
+  "approval-lapsed": `That request lapsed: nobody decided it within ${APPROVAL_LIFETIME_DAYS} days. It can only be rejected now. Ask for it again if it is still needed.`,
+  "approval-pending": "A request to approve this credit already waits for a second approver. Nothing changed.",
+  "approved-not-sent": "Approved, but Stripe did not accept the refund. The credit is back in the wallet and no money was sent. Ask for the refund again to try once more.",
+  "reject-note": "Write a short note on why, for the audit log.",
   failed: "That did not work. Nothing changed.",
 };
+
+/** One waiting money action in words: what moves, for whom. */
+function approvalTitle(approval: { kind: string; amountCents: number; user: { email: string | null } }): string {
+  const who = approval.user.email || "an account without an address";
+  if (approval.kind === "refund") return `Refund of ${formatUsd(approval.amountCents)} to ${who}`;
+  if (approval.kind === "clean_credit") return `Clean result credit of ${formatUsd(approval.amountCents)} for ${who}`;
+  return approval.amountCents > 0 ? `Add ${formatUsd(approval.amountCents)} to the balance of ${who}` : `Remove ${formatUsd(-approval.amountCents)} from the balance of ${who}`;
+}
+
+const actorAddress = (actor: string) => actor.replace(/^admin:/, "");
 
 /** Decided disputes stay on the page this long. */
 const DISPUTE_DAYS = 90;
@@ -131,7 +154,10 @@ export default async function AdminPaymentsPage({
 }: {
   searchParams: Promise<{ status?: string; q?: string; page?: string; ok?: string; error?: string }>;
 }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
+  // Every role reads this page. The forms are shown to a role that may send them (S3d).
+  const can = staffCan(admin.role);
+  const moneyActions = can("payment.refund");
   const params = await searchParams;
   const status = STATUSES.find((value) => value === params.status);
   const q = (params.q || "").trim().toLowerCase().slice(0, 190);
@@ -141,7 +167,7 @@ export default async function AdminPaymentsPage({
     ...(q ? { user: { email: { contains: q } } } : {}),
   };
 
-  const [total, payments, reviews, failedRefunds, failedTotal, books, paid] = await Promise.all([
+  const [total, payments, reviews, failedRefunds, failedTotal, books, paid, approvals] = await Promise.all([
     prisma.payment.count({ where }),
     prisma.payment.findMany({
       where,
@@ -169,7 +195,11 @@ export default async function AdminPaymentsPage({
     prisma.refund.count({ where: { status: "failed", paymentId: { not: null } } }),
     walletBooks(10, q),
     prisma.payment.aggregate({ where: { status: "PAID" }, _sum: { amountCents: true }, _count: true }),
+    // Money actions above the threshold that wait for a second approver (S3d).
+    waitingApprovals(q),
   ]);
+  const creditApprovals = await waitingCreditApprovals(reviews.map((review) => review.id));
+  const now = new Date();
 
   const ids = payments.map((payment) => payment.id);
   const [lots, refunds] = ids.length
@@ -263,6 +293,78 @@ export default async function AdminPaymentsPage({
       />
       <FlashFromParams params={params} ok={OK} error={ERROR} />
 
+      {moneyActions ? null : (
+        <p data-role-note className={`mt-6 flex items-start gap-3 ${CARD} px-4 py-3 text-xs leading-5 text-slate-600`}>
+          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
+          <span>
+            You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role, which reads this page. Refunds, adjustments, credit decisions and re-syncs need the
+            Ops role or higher.
+          </span>
+        </p>
+      )}
+
+      <section className={`mt-6 ${CARD}`} aria-labelledby="approvals-heading" data-approvals={approvals.length}>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
+          <div>
+            <h2 id="approvals-heading" className="text-sm font-semibold text-slate-900">Money actions waiting for a second approver</h2>
+            <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
+              Above {formatThreshold()}, either way, a refund, a manual adjustment and approving a clean-result credit move only when a second person with the Admin
+              role approves them here. Nothing moves before that. The person who asked cannot approve it, and nobody approves a money action on their own account. A
+              request that nobody decides within {APPROVAL_LIFETIME_DAYS} days lapses and can only be rejected. Up to {formatThreshold()} the Ops and Admin roles
+              act at once.
+            </p>
+          </div>
+          <StatusChip tone={approvals.length ? "wait" : "good"}>{approvals.length ? `${approvals.length} waiting` : "Nothing waiting"}</StatusChip>
+        </div>
+        {approvals.length === 0 ? null : (
+          <ul className="divide-y divide-slate-100">
+            {approvals.map((approval) => {
+              const lapsed = approvalLapsed(approval, now);
+              const own = askedBy(approval, admin);
+              const decider = can("money.approval.approve");
+              return (
+                <li key={approval.id} data-approval={approval.id} data-approval-kind={approval.kind} className="flex flex-wrap items-end justify-between gap-4 px-5 py-4">
+                  <div className="min-w-0 max-w-2xl text-sm">
+                    <p className="flex flex-wrap items-center gap-2 font-medium text-slate-900">
+                      {approvalTitle(approval)}
+                      <StatusChip tone={lapsed ? "neutral" : "wait"}>{lapsed ? "Lapsed" : WAITING_FOR_APPROVAL}</StatusChip>
+                    </p>
+                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                      Asked by {actorAddress(approval.requestedBy)} ({STAFF_ROLE_LABELS[approval.requestedRole as keyof typeof STAFF_ROLE_LABELS] ?? approval.requestedRole} role) on{" "}
+                      {utc(approval.createdAt)}. {lapsed ? `Lapsed on ${utc(approval.expiresAt)}.` : `Lapses on ${utc(approval.expiresAt)}.`}
+                      {approval.reason ? ` Reason: ${approval.reason}` : ""}
+                    </p>
+                    {own ? <p className="mt-1 text-xs leading-5 text-slate-600">You asked for this. A different person with the Admin role approves it.</p> : null}
+                  </div>
+                  {decider ? (
+                    <div className="flex flex-wrap items-end gap-2">
+                      {!own && !lapsed ? (
+                        <form action={approveMoneyAction} data-approval-approve={approval.id}>
+                          <input type="hidden" name="approvalId" value={approval.id} />
+                          <button type="submit" className={`${BTN_PRIMARY} px-3 py-2.5 text-sm`}>
+                            Approve
+                          </button>
+                        </form>
+                      ) : null}
+                      <form action={rejectMoneyAction} data-approval-reject={approval.id} className="flex flex-wrap items-end gap-2">
+                        <input type="hidden" name="approvalId" value={approval.id} />
+                        <label className="block">
+                          <span className={FIELD_LABEL}>{own ? "Note (required to withdraw it)" : "Note (required to reject)"}</span>
+                          <input name="note" maxLength={500} className={`${INPUT} mt-1.5 w-56`} placeholder="Why not" />
+                        </label>
+                        <button type="submit" className={`${BTN_SECONDARY} px-3 py-2.5 text-sm`}>
+                          Reject
+                        </button>
+                      </form>
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
       <section className={`mt-6 ${CARD}`} aria-labelledby="review-heading">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div>
@@ -271,39 +373,49 @@ export default async function AdminPaymentsPage({
               For a clean result we keep the lower of the charge and $15 and credit the rest back. A credit above $250 is not applied
               until someone here approves it. An approved credit becomes unused credit of the top-ups that paid for the run. When the
               customer wants it back on their card, make a normal refund of such a top-up in the list below (Refund unused credit), up
-              to the amount shown there as unused.
+              to the amount shown there as unused. Approving a credit above {formatThreshold()} waits for a second approver, like any money action of that size.
             </p>
           </div>
           <StatusChip tone={reviews.length ? "wait" : "good"}>{reviews.length ? `${reviews.length} waiting` : "Nothing waiting"}</StatusChip>
         </div>
         {reviews.length === 0 ? null : (
           <ul className="divide-y divide-slate-100">
-            {reviews.map((review) => (
-              <li key={review.id} className="flex flex-wrap items-end justify-between gap-4 px-5 py-4">
-                <div className="min-w-0 text-sm">
-                  <p className="font-medium text-slate-900">
-                    {formatUsd(review.amountCents)} credit for {review.run?.host ?? "a removed run"}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    {review.user.email} · charged {formatUsd(review.run?.chargedCents ?? 0)} · since {utc(review.createdAt)}
-                    {review.run ? ` · run ${review.run.id}` : ""}
-                  </p>
-                </div>
-                <form action={decideCleanCreditAction} className="flex flex-wrap items-end gap-2">
-                  <input type="hidden" name="refundId" value={review.id} />
-                  <label className="block">
-                    <span className={FIELD_LABEL}>Note (required to decline)</span>
-                    <input name="note" maxLength={500} className={`${INPUT} mt-1.5 w-64`} placeholder="What you checked" />
-                  </label>
-                  <button type="submit" name="decision" value="approve" className={`${BTN_PRIMARY} px-3 py-2.5 text-sm`}>
-                    Approve credit
-                  </button>
-                  <button type="submit" name="decision" value="decline" className={`${BTN_SECONDARY} px-3 py-2.5 text-sm`}>
-                    Decline
-                  </button>
-                </form>
-              </li>
-            ))}
+            {reviews.map((review) => {
+              const waiting = creditApprovals.get(review.id);
+              return (
+                <li key={review.id} className="flex flex-wrap items-end justify-between gap-4 px-5 py-4">
+                  <div className="min-w-0 text-sm">
+                    <p className="font-medium text-slate-900">
+                      {formatUsd(review.amountCents)} credit for {review.run?.host ?? "a removed run"}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {review.user.email} · charged {formatUsd(review.run?.chargedCents ?? 0)} · since {utc(review.createdAt)}
+                      {review.run ? ` · run ${review.run.id}` : ""}
+                    </p>
+                    {waiting ? (
+                      <p className="mt-1 text-xs leading-5 text-slate-600" data-credit-waiting>
+                        {WAITING_FOR_APPROVAL} Approval asked by {actorAddress(waiting.requestedBy)} on {utc(waiting.createdAt)}, listed above.
+                      </p>
+                    ) : null}
+                  </div>
+                  {!waiting && can("clean_credit.decide") ? (
+                    <form action={decideCleanCreditAction} className="flex flex-wrap items-end gap-2">
+                      <input type="hidden" name="refundId" value={review.id} />
+                      <label className="block">
+                        <span className={FIELD_LABEL}>Note (required to decline)</span>
+                        <input name="note" maxLength={500} className={`${INPUT} mt-1.5 w-64`} placeholder="What you checked" />
+                      </label>
+                      <button type="submit" name="decision" value="approve" className={`${BTN_PRIMARY} px-3 py-2.5 text-sm`}>
+                        Approve credit
+                      </button>
+                      <button type="submit" name="decision" value="decline" className={`${BTN_SECONDARY} px-3 py-2.5 text-sm`}>
+                        Decline
+                      </button>
+                    </form>
+                  ) : null}
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>
@@ -344,23 +456,25 @@ export default async function AdminPaymentsPage({
                       </Link>
                     </p>
                   </div>
-                  <form action={handleFailedRefundAction} className="flex flex-wrap items-end gap-2">
-                    <input type="hidden" name="refundId" value={refund.id} />
-                    <label className="block">
-                      <span className={FIELD_LABEL}>What was done</span>
-                      <input
-                        name="note"
-                        required
-                        minLength={3}
-                        maxLength={500}
-                        className={`${INPUT} mt-1.5 w-64`}
-                        placeholder="Paid back by bank transfer"
-                      />
-                    </label>
-                    <button type="submit" className={`${BTN_SECONDARY} px-3 py-2.5 text-sm`}>
-                      Mark handled
-                    </button>
-                  </form>
+                  {can("payment.refund.handled") ? (
+                    <form action={handleFailedRefundAction} className="flex flex-wrap items-end gap-2">
+                      <input type="hidden" name="refundId" value={refund.id} />
+                      <label className="block">
+                        <span className={FIELD_LABEL}>What was done</span>
+                        <input
+                          name="note"
+                          required
+                          minLength={3}
+                          maxLength={500}
+                          className={`${INPUT} mt-1.5 w-64`}
+                          placeholder="Paid back by bank transfer"
+                        />
+                      </label>
+                      <button type="submit" className={`${BTN_SECONDARY} px-3 py-2.5 text-sm`}>
+                        Mark handled
+                      </button>
+                    </form>
+                  ) : null}
                 </li>
               );
             })}
@@ -475,7 +589,7 @@ export default async function AdminPaymentsPage({
                       <td className="px-4 py-3 font-mono text-xs">{back > 0 ? formatUsd(back) : ""}</td>
                       <td className="px-4 py-3 font-mono text-xs">{payment.status === "PAID" ? formatUsd(refundable) : ""}</td>
                     </tr>
-                    {payment.status === "PAID" && refundable > 0 && noCardRefund ? (
+                    {!moneyActions ? null : payment.status === "PAID" && refundable > 0 && noCardRefund ? (
                       <tr>
                         <td colSpan={7} className="px-4 pb-4 text-xs leading-5 text-slate-500">
                           A refund of this top-up to the card failed before, so it cannot be sent to that card again. Return unused
@@ -512,12 +626,13 @@ export default async function AdminPaymentsPage({
                             <p className="mt-2 text-xs leading-5 text-slate-500">
                               {card
                                 ? "The credit leaves the wallet first, then Stripe returns the money to the card."
-                                : "This payment did not go through Stripe: the credit is removed, no money is sent."}
+                                : "This payment did not go through Stripe: the credit is removed, no money is sent."}{" "}
+                              Above {formatThreshold()} the refund waits for a second approver with the Admin role, and nothing moves before that.
                             </p>
                           </details>
                         </td>
                       </tr>
-                    ) : payment.status === "PENDING" && card ? (
+                    ) : payment.status === "PENDING" && card && can("payment.resync") ? (
                       <tr>
                         <td colSpan={7} className="px-4 pb-4">
                           <form action={resyncPaymentAction} className="flex flex-wrap items-center gap-3">
@@ -542,23 +657,28 @@ export default async function AdminPaymentsPage({
           <h2 id="adjust-heading" className="text-sm font-semibold text-slate-900">Manual adjustment</h2>
           <p className="mt-1 text-xs leading-5 text-slate-500">
             Add credit, or remove credit that is not held for a run. Added credit expires after 42 days like any other. The customer
-            gets a notice and a mail with your reason, and sees it in their ledger. You cannot adjust your own account.
+            gets a notice and a mail with your reason, and sees it in their ledger. You cannot adjust your own account. Above{" "}
+            {formatThreshold()} either way the adjustment waits for a second approver with the Admin role, and the customer hears of it when it is applied.
           </p>
-          <form action={adjustWalletAction} className="mt-4 space-y-3">
-            <label className="block">
-              <span className={FIELD_LABEL}>Customer email</span>
-              <input name="email" type="email" required className={`${INPUT} mt-1.5`} placeholder="name@company.com" />
-            </label>
-            <label className="block">
-              <span className={FIELD_LABEL}>Amount in USD (a minus removes credit)</span>
-              <input name="amountUsd" required pattern="-?[0-9]+(\.[0-9]{1,2})?" className={`${INPUT} mt-1.5`} placeholder="25.00 or -25.00" />
-            </label>
-            <label className="block">
-              <span className={FIELD_LABEL}>Reason, shown to the customer</span>
-              <input name="reason" required minLength={3} maxLength={190} className={`${INPUT} mt-1.5`} placeholder="Goodwill for a delayed run" />
-            </label>
-            <button type="submit" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>Apply adjustment</button>
-          </form>
+          {can("wallet.adjust") ? (
+            <form action={adjustWalletAction} className="mt-4 space-y-3">
+              <label className="block">
+                <span className={FIELD_LABEL}>Customer email</span>
+                <input name="email" type="email" required className={`${INPUT} mt-1.5`} placeholder="name@company.com" />
+              </label>
+              <label className="block">
+                <span className={FIELD_LABEL}>Amount in USD (a minus removes credit)</span>
+                <input name="amountUsd" required pattern="-?[0-9]+(\.[0-9]{1,2})?" className={`${INPUT} mt-1.5`} placeholder="25.00 or -25.00" />
+              </label>
+              <label className="block">
+                <span className={FIELD_LABEL}>Reason, shown to the customer</span>
+                <input name="reason" required minLength={3} maxLength={190} className={`${INPUT} mt-1.5`} placeholder="Goodwill for a delayed run" />
+              </label>
+              <button type="submit" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>Apply adjustment</button>
+            </form>
+          ) : (
+            <p className="mt-4 text-xs leading-5 text-slate-500">Adjustments need the Ops role or higher.</p>
+          )}
         </section>
 
         <section className={`${CARD} p-5`} aria-labelledby="books-heading">

@@ -11,7 +11,7 @@ import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { disconnect, prisma } from "../support/db.mjs";
 import { TEST } from "../support/env.mjs";
-import { waitForApp } from "../support/http.mjs";
+import { Client, waitForApp } from "../support/http.mjs";
 import { runJob } from "../support/jobs.mjs";
 import { inbox, waitForMail } from "../support/mail.mjs";
 import { assertBooks, postForm, readPage } from "../support/money.mjs";
@@ -177,7 +177,16 @@ test("a clean result with a credit above $250 waits for staff: the full charge s
     const queue = await readPage(admin, "/admin/payments");
     assert.match(queue.text, new RegExp(`\\$385\\.00 credit for ${customer.domain.hostname.replaceAll(".", "\\.")}`));
     assert.match(queue.text, new RegExp(`${customer.user.email.replaceAll(".", "\\.")} · charged \\$400\\.00`));
-    const decided = await postForm(admin, "/admin/payments", `value="${review.id}"`, { decision, note: decision === "approve" ? "Coverage report checked" : "Coverage was not complete" });
+    let decided = await postForm(admin, "/admin/payments", `value="${review.id}"`, { decision, note: decision === "approve" ? "Coverage report checked" : "Coverage was not complete" });
+    if (decision === "approve") {
+      // $385 is above $100: the seeded admin asks, the second admin approves (S3d), and only then does the credit move.
+      assert.equal(decided.location, "/admin/payments?ok=approval-requested");
+      await settledBooks(customer, settledLedger, "approve: asked, not yet approved");
+      const approval = await prisma.moneyApproval.findFirstOrThrow({ where: { refundId: review.id, status: "pending" } });
+      const approver = new Client();
+      await approver.loginAs(TEST.secondAdminEmail);
+      decided = await postForm(approver, `/admin/payments?q=${encodeURIComponent(customer.user.email)}`, `data-approval-approve="${approval.id}"`, {});
+    }
     assert.equal(decided.location, `/admin/payments?ok=credit-${decision === "approve" ? "approved" : "declined"}`);
 
     const runPage = textOf(await (await customer.client.get(`/assessments/${customer.runId}`)).text());

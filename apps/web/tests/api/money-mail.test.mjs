@@ -276,7 +276,14 @@ test("the decision on a clean-result credit that waited for review is announced 
   const first = await cleanCreditAwaitingReview({ userId: approved.user.id, domain: approved.domain });
   const second = await cleanCreditAwaitingReview({ userId: declined.user.id, domain: declined.domain });
 
-  const yes = await postForm(admin, "/admin/payments", `value="${first.refund.id}"`, { decision: "approve", note: "Coverage report checked" });
+  // $985 is above $100: the seeded admin asks, the second admin approves (S3d). Nothing is announced before that.
+  const asked = await postForm(admin, "/admin/payments", `value="${first.refund.id}"`, { decision: "approve", note: "Coverage report checked" });
+  assert.equal(asked.location, "/admin/payments?ok=approval-requested");
+  assert.equal(await prisma.notification.count({ where: { userId: approved.user.id, kind: "clean_credit" } }), 0, "not announced before the approval");
+  const approval = await prisma.moneyApproval.findFirstOrThrow({ where: { refundId: first.refund.id, status: "pending" } });
+  const approver = new Client();
+  await approver.loginAs(TEST.secondAdminEmail);
+  const yes = await postForm(approver, pageFor(approved.user.email), `data-approval-approve="${approval.id}"`, {});
   assert.equal(yes.location, "/admin/payments?ok=credit-approved");
   const no = await postForm(admin, "/admin/payments", `value="${second.refund.id}"`, { decision: "decline", note: "Coverage was not complete" });
   assert.equal(no.location, "/admin/payments?ok=credit-declined");

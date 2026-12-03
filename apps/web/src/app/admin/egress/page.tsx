@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, staffCan } from "@/lib/authz";
 import { cidrAddresses, ipInCidr, normalizeIp } from "@/lib/abuse";
 import { isPublishableRange } from "@/lib/abuse-contact";
 import { prisma } from "@/lib/db";
@@ -64,7 +64,9 @@ export default async function EgressAdminPage({
 }: {
   searchParams: Promise<{ ok?: string; error?: string; ip?: string; ticket?: string }>;
 }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
+  // Every role reads this page. Quarantine and release need Ops, adding and editing a range Admin (S3d).
+  const can = staffCan(admin.role);
   const params = await searchParams;
   const now = new Date();
   const since = new Date(now.getTime() - 24 * HOUR);
@@ -147,10 +149,12 @@ export default async function EgressAdminPage({
         title="Where every scan leaves from."
         lead="The address ranges our assessments use, what went out in the last 24 hours, and which addresses are out of service. No request content is stored here."
       >
-        <Link href="/admin/egress/pools/new" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
-          <Icon name="add" size={16} />
-          Add a range
-        </Link>
+        {can("egress.pool.create") ? (
+          <Link href="/admin/egress/pools/new" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
+            <Icon name="add" size={16} />
+            Add a range
+          </Link>
+        ) : null}
       </PageHeader>
 
       <Explainer
@@ -246,20 +250,22 @@ export default async function EgressAdminPage({
                         ) : null}
                       </p>
                     </div>
-                    <details className="w-full sm:w-80">
-                      <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-2 text-sm [&::-webkit-details-marker]:hidden`}>Release this address</summary>
-                      <form action={releaseIpAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
-                        <input type="hidden" name="ip" value={state.ip} />
-                        <ConfirmFields
-                          reasonLabel="Why is it safe to use again?"
-                          reasonHint="Delisted on 2 Dec, provider confirmed the notice is closed"
-                          confirmLabel={`Put ${state.ip} back in service.`}
-                        />
-                        <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                          Release
-                        </button>
-                      </form>
-                    </details>
+                    {can("egress.ip.release") ? (
+                      <details className="w-full sm:w-80">
+                        <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-2 text-sm [&::-webkit-details-marker]:hidden`}>Release this address</summary>
+                        <form action={releaseIpAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
+                          <input type="hidden" name="ip" value={state.ip} />
+                          <ConfirmFields
+                            reasonLabel="Why is it safe to use again?"
+                            reasonHint="Delisted on 2 Dec, provider confirmed the notice is closed"
+                            confirmLabel={`Put ${state.ip} back in service.`}
+                          />
+                          <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
+                            Release
+                          </button>
+                        </form>
+                      </details>
+                    ) : null}
                   </div>
                 </div>
               );
@@ -271,26 +277,29 @@ export default async function EgressAdminPage({
           <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
             A worker on a quarantined address is given no new run. A run that is already using the address goes on: stop it from its abuse ticket, with &quot;Stop every run on this
             address&quot;.
+            {can("egress.ip.quarantine") ? "" : " Quarantine and release need the Ops role or higher."}
           </p>
-          <form action={quarantineIpAction} className="mt-3 grid gap-4 lg:grid-cols-[220px_200px_1fr]">
-            <label className="block">
-              <span className={FIELD_LABEL}>IP address</span>
-              <input name="ip" required defaultValue={prefillIp} placeholder="203.0.113.10" className={`${INPUT} mt-1.5 font-mono`} />
-            </label>
-            <label className="block">
-              <span className={FIELD_LABEL}>Abuse ticket (optional)</span>
-              <input name="ticket" defaultValue={prefillTicket} placeholder="AB-20261202-7K3Q" className={`${INPUT} mt-1.5 font-mono`} />
-            </label>
-            <div>
-              <ConfirmFields
-                reasonHint="Listed on Spamhaus SBL since this morning"
-                confirmLabel="Take this address out of service: no new run starts from it. A run that already uses it is not stopped by this."
-              />
-              <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                Quarantine
-              </button>
-            </div>
-          </form>
+          {can("egress.ip.quarantine") ? (
+            <form action={quarantineIpAction} className="mt-3 grid gap-4 lg:grid-cols-[220px_200px_1fr]">
+              <label className="block">
+                <span className={FIELD_LABEL}>IP address</span>
+                <input name="ip" required defaultValue={prefillIp} placeholder="203.0.113.10" className={`${INPUT} mt-1.5 font-mono`} />
+              </label>
+              <label className="block">
+                <span className={FIELD_LABEL}>Abuse ticket (optional)</span>
+                <input name="ticket" defaultValue={prefillTicket} placeholder="AB-20261202-7K3Q" className={`${INPUT} mt-1.5 font-mono`} />
+              </label>
+              <div>
+                <ConfirmFields
+                  reasonHint="Listed on Spamhaus SBL since this morning"
+                  confirmLabel="Take this address out of service: no new run starts from it. A run that already uses it is not stopped by this."
+                />
+                <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
+                  Quarantine
+                </button>
+              </div>
+            </form>
+          ) : null}
         </div>
       </section>
 
@@ -305,9 +314,11 @@ export default async function EgressAdminPage({
             title="No range yet"
             text="Add the leased range once the provider has assigned it. Traffic figures appear when the gateway reports them. Nothing on this page is estimated."
           >
-            <Link href="/admin/egress/pools/new" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
-              Add a range
-            </Link>
+            {can("egress.pool.create") ? (
+              <Link href="/admin/egress/pools/new" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
+                Add a range
+              </Link>
+            ) : null}
           </EmptyState>
         ) : (
           <div className="divide-y divide-slate-100">
@@ -334,29 +345,33 @@ export default async function EgressAdminPage({
                       {pool.notes ? <p className="mt-2 max-w-2xl whitespace-pre-line text-xs leading-5 text-slate-600">{pool.notes}</p> : null}
                     </div>
                     <div className="flex flex-wrap items-start gap-2">
-                      <Link href={`/admin/egress/pools/${pool.id}`} className={`${BTN_SECONDARY} px-3 py-2 text-sm`}>
-                        Edit
-                      </Link>
-                      <details className="w-full sm:w-80">
-                        <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-2 text-sm [&::-webkit-details-marker]:hidden`}>
-                          {isQuarantined ? "Release the range" : "Quarantine the range"}
-                        </summary>
-                        <form action={isQuarantined ? releasePoolAction : quarantinePoolAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
-                          <input type="hidden" name="id" value={pool.id} />
-                          <ConfirmFields
-                            reasonLabel={isQuarantined ? "Why is it safe to use again?" : "Reason"}
-                            reasonHint={isQuarantined ? "Provider closed the notice, range delisted" : "Provider notice for the whole range, deadline tomorrow 09:00 UTC"}
-                            confirmLabel={
-                              isQuarantined
-                                ? `Put ${pool.cidr} back in service as active.`
-                                : `Take all of ${pool.cidr} out of service: no new run starts from it. Runs that already use it are not stopped by this.`
-                            }
-                          />
-                          <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                            {isQuarantined ? "Release" : "Quarantine"}
-                          </button>
-                        </form>
-                      </details>
+                      {can("egress.pool.update") ? (
+                        <Link href={`/admin/egress/pools/${pool.id}`} className={`${BTN_SECONDARY} px-3 py-2 text-sm`}>
+                          Edit
+                        </Link>
+                      ) : null}
+                      {can("egress.pool.quarantine") ? (
+                        <details className="w-full sm:w-80">
+                          <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-2 text-sm [&::-webkit-details-marker]:hidden`}>
+                            {isQuarantined ? "Release the range" : "Quarantine the range"}
+                          </summary>
+                          <form action={isQuarantined ? releasePoolAction : quarantinePoolAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
+                            <input type="hidden" name="id" value={pool.id} />
+                            <ConfirmFields
+                              reasonLabel={isQuarantined ? "Why is it safe to use again?" : "Reason"}
+                              reasonHint={isQuarantined ? "Provider closed the notice, range delisted" : "Provider notice for the whole range, deadline tomorrow 09:00 UTC"}
+                              confirmLabel={
+                                isQuarantined
+                                  ? `Put ${pool.cidr} back in service as active.`
+                                  : `Take all of ${pool.cidr} out of service: no new run starts from it. Runs that already use it are not stopped by this.`
+                              }
+                            />
+                            <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
+                              {isQuarantined ? "Release" : "Quarantine"}
+                            </button>
+                          </form>
+                        </details>
+                      ) : null}
                     </div>
                   </div>
 
@@ -394,7 +409,7 @@ export default async function EgressAdminPage({
                                   {use ? `${use.run.host}${use.worker ? `, ${use.worker.name}` : ""}` : <span className="text-slate-400">nobody</span>}
                                 </td>
                                 <td className="px-4 py-2.5 text-right text-xs">
-                                  {blocked ? (
+                                  {!can("egress.ip.quarantine") ? null : blocked ? (
                                     <a className={LINK} href="#addresses">
                                       Release
                                     </a>

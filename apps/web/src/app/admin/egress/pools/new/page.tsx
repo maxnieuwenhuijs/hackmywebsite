@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, staffCan } from "@/lib/authz";
+import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { Icon } from "@/components/icon";
-import { FlashFromParams, PageHeader } from "@/components/admin/ui";
+import { CARD, FlashFromParams, PageHeader } from "@/components/admin/ui";
 import { createPoolAction } from "../../actions";
 import { PoolForm } from "../pool-form";
 
@@ -14,7 +15,9 @@ const ERROR: Record<string, string> = {
 };
 
 export default async function NewPoolPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
+  // A range is a setting: the Admin role (S3d).
+  const allowed = staffCan(admin.role)("egress.pool.create");
   const params = await searchParams;
   return (
     <div>
@@ -30,7 +33,13 @@ export default async function NewPoolPage({ searchParams }: { searchParams: Prom
         />
       </div>
       <FlashFromParams params={params} ok={{}} error={ERROR} />
-      <PoolForm action={createPoolAction} pool={null} submitLabel="Add the range" />
+      {allowed ? (
+        <PoolForm action={createPoolAction} pool={null} submitLabel="Add the range" />
+      ) : (
+        <p data-role-note className={`mt-6 ${CARD} p-5 text-sm leading-6 text-slate-700`}>
+          You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role. Adding an address range is a setting for the Admin role.
+        </p>
+      )}
     </div>
   );
 }

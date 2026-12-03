@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { audit } from "@/lib/audit";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, requireStaffAction } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { ipv4InCidr } from "@/lib/assessments";
 import { requeueRun } from "@/lib/run-lifecycle";
@@ -12,7 +12,9 @@ import type { WorkerActionState } from "./state";
 
 // Staff controls on the scanner fleet: register a worker, give it a new token, switch
 // it off and on, set the address its traffic leaves from. Each action starts with
-// requireAdmin() and writes an audit row. A token is returned once and never stored.
+// requireAdmin() and the role check (S3d), and writes an audit row. Switching a worker off
+// or on is an incident tool for the Ops role; registering, a new token and the source
+// address are settings for the Admin role. A token is returned once and never stored.
 
 function text(formData: FormData, name: string, max = 200): string {
   return String(formData.get(name) || "").trim().slice(0, max);
@@ -55,6 +57,7 @@ function back(code: string, workerName?: string, count?: number): never {
 
 export async function registerWorkerAction(_previous: WorkerActionState, formData: FormData): Promise<WorkerActionState> {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "worker.register");
   const name = text(formData, "name", 40).toLowerCase();
   const egressIp = text(formData, "egressIp", 64);
   const egressRange = text(formData, "egressRange", 64);
@@ -84,6 +87,7 @@ export async function registerWorkerAction(_previous: WorkerActionState, formDat
 
 export async function rotateWorkerTokenAction(_previous: WorkerActionState, formData: FormData): Promise<WorkerActionState> {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "worker.rotate_token");
   const workerId = text(formData, "workerId", 64);
   const worker = workerId ? await prisma.worker.findUnique({ where: { id: workerId } }) : null;
   if (!worker) return { ok: false, message: "This worker does not exist any more." };
@@ -100,6 +104,7 @@ export async function rotateWorkerTokenAction(_previous: WorkerActionState, form
 /** Switch a worker off or on. A worker that is switched off loses its runs at once: they go back to the queue. */
 export async function setWorkerStatusAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "worker.status");
   const workerId = text(formData, "workerId", 64);
   const enable = text(formData, "status", 20) === "enable";
   const worker = workerId ? await prisma.worker.findUnique({ where: { id: workerId } }) : null;
@@ -127,6 +132,7 @@ export async function setWorkerStatusAction(formData: FormData) {
 /** Set the address a worker's scan traffic leaves from. Without one the worker gets no runs. */
 export async function updateWorkerEgressAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "worker.egress.update");
   const workerId = text(formData, "workerId", 64);
   const egressIp = text(formData, "egressIp", 64);
   const egressRange = text(formData, "egressRange", 64);

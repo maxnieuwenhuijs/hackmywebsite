@@ -26,6 +26,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <AdminShell
       email={admin.email}
+      role={admin.role}
       dev={admin.dev}
       devFlags={SWITCHES.filter((name) => devFlag(name))}
       ignoredFlags={ignoredDevFlags()}

@@ -278,10 +278,25 @@ export async function submitForm(owner, pagePath, pick, fields = {}) {
 // Identities
 // ---------------------------------------------------------------------------
 
+/**
+ * A staff session past its second factor. The role comes from the stack's lists (S3d):
+ * TEST.adminEmail and TEST.secondAdminEmail are ADMIN, TEST.opsEmail is OPS and
+ * TEST.supportEmail is SUPPORT.
+ */
 export async function adminClient(email = TEST.adminEmail) {
   const client = new Client();
   await client.loginAs(email);
   return client;
+}
+
+/** The staff member with the Ops role, past its second factor. */
+export async function opsClient() {
+  return adminClient(TEST.opsEmail);
+}
+
+/** The staff member with the Support role, past its second factor. */
+export async function supportClient() {
+  return adminClient(TEST.supportEmail);
 }
 
 export async function customerClient(email = uniqueEmail("admin-outsider")) {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { recordStaffView, requireAdmin } from "@/lib/authz";
+import { recordStaffView, requireAdmin, staffCan } from "@/lib/authz";
+import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { formatUsd } from "@/lib/pricing";
 import { isOpenStatus, isWorkingStatus } from "@/lib/assessments";
 import { StatusChip } from "@/app/(portal)/assessments/status-chip";
@@ -69,6 +70,8 @@ export default async function AdminRunDossierPage({
   searchParams: Promise<{ done?: string }>;
 }) {
   const admin = await requireAdmin();
+  // Every role reads the run file; its controls need the Ops role (S3d).
+  const can = staffCan(admin.role);
   const { id } = await params;
   const query = await searchParams;
   const dossier = await loadRunDossier(id);
@@ -256,7 +259,7 @@ export default async function AdminRunDossierPage({
                     </p>
                     {hold.note ? <p className="mt-1 whitespace-pre-line text-xs text-slate-500">{hold.note}</p> : null}
                   </div>
-                  {hold.status === "open" ? (
+                  {hold.status === "open" && can("hold.resolve") ? (
                     <div className="flex w-full flex-wrap items-start gap-3">
                       <details className="open:w-full">
                         <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-2 text-xs [&::-webkit-details-marker]:hidden`}>Release hold</summary>
@@ -295,7 +298,13 @@ export default async function AdminRunDossierPage({
         </div>
       </Section>
 
-      {open ? (
+      {open && !can("run.kill") ? (
+        <Section title="Controls" hint="Stopping, cancelling and holding a run need the Ops role or higher.">
+          <p className="text-sm leading-6 text-slate-600" data-role-note>
+            You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role, which reads this run file. Ask a colleague with the Ops role to stop, cancel or hold the run.
+          </p>
+        </Section>
+      ) : open ? (
         <Section title="Controls" hint="Every control needs a reason and is written to the audit trail with your name. So do releasing and rejecting a hold, above.">
           <div className="grid gap-6 lg:grid-cols-2">
             <form action={stopRunAction} className="space-y-3">

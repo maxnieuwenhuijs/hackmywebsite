@@ -71,13 +71,13 @@ export class Client {
 
   /**
    * Sign in through the Auth.js credentials provider that ALLOW_DEV_LOGIN=1 enables.
-   * Creates the user when it does not exist. Emails in ADMIN_EMAILS become ADMIN.
+   * Creates the user when it does not exist. An address on ADMIN_EMAILS, OPS_EMAILS or
+   * SUPPORT_EMAILS is staff with that role (the highest one when it is on several lists, S3d).
    * The magic-link path is tested separately; this is the fast lane for everything else.
    *
-   * Staff (an address in ADMIN_EMAILS) must pass a second factor before the console opens.
-   * For them this also enters the code of the known test key on /login/two-factor
-   * (tests/support/staff-2fa.mjs). Pass { secondFactor: false } for a staff session that
-   * has not passed it yet.
+   * Staff of every role must pass a second factor before the console opens. For them this
+   * also enters the code of the known test key on /login/two-factor (tests/support/staff-2fa.mjs).
+   * Pass { secondFactor: false } for a staff session that has not passed it yet.
    */
   async loginAs(email, { secondFactor = true } = {}) {
     const csrfResponse = await this.fetch("/api/auth/csrf");

@@ -58,7 +58,7 @@ curl -fsS https://app.example.com/api/health
 
 - `DOMAIN` is the host name. `AUTH_URL` and `NEXT_PUBLIC_APP_URL` are the same address with `https://` in front. `AUTH_URL` is required: sign-in links, links in mail and the address Stripe sends a customer back to are built from it. It also decides whether the deployment counts as local, which is what the development switches look at.
 - Real `AUTH_SECRET`, `DELIVERY_CODE_PEPPER`, `WORKER_TOKEN_PEPPER` and `CRON_SECRET`: long random values, 16 characters or more. The app refuses a `CRON_SECRET` or `DELIVERY_CODE_PEPPER` that is short or still the placeholder. Without `WORKER_TOKEN_PEPPER` every worker request answers 503. Changing `DELIVERY_CODE_PEPPER` later ends every outstanding delivery code and link, and changing `WORKER_TOKEN_PEPPER` ends every worker token.
-- `ADMIN_EMAILS` set to the owner account
+- `ADMIN_EMAILS` set to the owner account, and `OPS_EMAILS` and `SUPPORT_EMAILS` for staff with a narrower role (see First admin)
 - Resend: `RESEND_API_KEY`, `EMAIL_FROM`, `SUPPORT_EMAIL` and `RESEND_WEBHOOK_SECRET` (see Mail)
 - Stripe: `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`, both (see Stripe). There is no publishable key.
 - `ABUSE_EMAIL`, `ABUSE_PHONE` and `ABUSE_OFFICER_NAME` (see Abuse contact)
@@ -75,7 +75,9 @@ The development switches are ignored on a deployment whose `AUTH_URL` is not a l
 
 ## First admin
 
-The first admin is the address in `ADMIN_EMAILS`. Sign in with it on `/login` after the deploy: the account is created by the first magic-link sign-in, and it is an admin from that moment. The role follows `ADMIN_EMAILS` on every request: an address that is taken off the list loses access as soon as the web container runs with the new value (`docker compose --env-file .env.production up -d`).
+The first admin is the address in `ADMIN_EMAILS`. Sign in with it on `/login` after the deploy: the account is created by the first magic-link sign-in, and it is an admin from that moment. The role follows the staff lists on every request: an address that is taken off a list loses that role as soon as the web container runs with the new value (`docker compose --env-file .env.production up -d`).
+
+Staff have one of three roles, each from its own list. `ADMIN_EMAILS`: everything, including workers, address ranges, approving money actions above $100 and resetting another staff member's second factor. `OPS_EMAILS`: stopping runs, holds, quarantine, verification decisions, mail, and refunds, adjustments and clean-result credits up to $100. `SUPPORT_EMAILS`: reading the console and working abuse tickets. An address on more than one list gets the highest role. Above $100 a refund, an adjustment or a clean-result credit waits on `/admin/payments` until a different admin approves it.
 
 Every staff account needs a second factor before the console opens. Have an authenticator app ready for the first sign-in: the console shows a setup link and a key, turns the second factor on after one valid code and shows ten recovery codes once. Store those offline. After that every sign-in asks for the 6-digit code. A staff member who loses the phone uses a recovery code, or asks another admin to reset the second factor on their page under `/admin/customers`. Nobody can switch off their own. Changing `AUTH_SECRET` makes every stored second factor unreadable, so plan that together with a reset of each staff account.
 

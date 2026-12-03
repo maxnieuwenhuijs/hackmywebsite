@@ -2,22 +2,24 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, requireStaffAction } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { reissueDeliveryAsStaff } from "@/lib/report-bundle";
 import { resetStaffSecondFactor } from "@/lib/staff-2fa";
 
-// Support actions on a customer's account. Staff can have a new delivery code sent to
-// the owner of a sealed report (contract D27). The code and the link go to the account
-// address only: this action never sees them and never returns them.
+// Support actions on a customer's account. Staff with the Ops role or higher can have a new
+// delivery code sent to the owner of a sealed report (contract D27). The code and the link go
+// to the account address only: this action never sees them and never returns them.
 //
-// On a staff account, another admin can reset the second factor (S3c): never one's own.
+// On a staff account, another member of staff with the Admin role can reset the second factor
+// (S3c, S3d): never one's own.
 
 const MAIL_LEFT = ["sent", "pending"];
 const MAIL_STUCK = ["suppressed", "failed", "no-address"];
 
 export async function reissueDeliveryAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "delivery.reissue");
   const runId = String(formData.get("runId") ?? "").trim();
   const run = runId ? await prisma.run.findUnique({ where: { id: runId }, select: { id: true, userId: true, bundle: { select: { id: true } } } }) : null;
   if (!run) redirect("/admin/customers?error=run");
@@ -54,6 +56,7 @@ export async function reissueDeliveryAction(formData: FormData) {
  */
 export async function resetSecondFactorAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "staff.2fa.reset");
   const userId = String(formData.get("userId") ?? "").trim();
   const target = userId ? await prisma.user.findUnique({ where: { id: userId }, select: { id: true, email: true } }) : null;
   if (!target) redirect("/admin/customers");

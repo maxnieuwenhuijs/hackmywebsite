@@ -7,33 +7,39 @@ import { adminActor, audit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { getDevAdmin } from "@/lib/dev-admin";
 import { DEFAULT_STAFF_PATH, challengePath, secondFactorState, setupPath, type SecondFactorState } from "@/lib/staff-2fa";
+import { STAFF_ACTIONS, actionAllowed, staffRoleFor, type StaffAction, type StaffRole } from "@/lib/staff-roles";
 
 // Who is calling, and what may they do.
 //
 // getSessionUser()       the signed-in account with its wallet, or null
 // requireUser()          the same, or a redirect to /login
-// requireAdmin()         a staff identity past its second factor, or /login for a signed-out
-//                        visitor and a 404 for a customer. Staff that have not entered their
-//                        second factor yet are sent to /login/two-factor (src/lib/staff-2fa.ts).
+// requireAdmin()         a staff identity past its second factor, with its role, or /login for a
+//                        signed-out visitor and a 404 for a customer. Staff that have not entered
+//                        their second factor yet are sent to /login/two-factor (src/lib/staff-2fa.ts).
+// requireStaffAction()   the role check that follows requireAdmin() in every server action (S3d)
+// staffCan()             the same check for a page that decides which forms to show
 // requireStaffSession()  for the second-factor pages themselves: the staff member, in any state
 // recordStaffView()      the trace that staff opened a customer page or a run file
 //
 // Every admin page, server action and route handler calls requireAdmin() as its first
 // statement. A check in a layout is not enough: Next.js renders a page without its
 // layout when the client claims to have the layout already, and server actions and
-// route handlers never pass through a layout at all.
+// route handlers never pass through a layout at all. Every role may read every page; what a
+// role may change is the matrix in src/lib/staff-roles.ts.
 
-/** The admin allowlist, read on every call so a change needs no code path of its own. */
-function adminEmails(): string[] {
-  return (process.env.ADMIN_EMAILS || "")
-    .split(",")
-    .map((value) => value.trim().toLowerCase())
-    .filter(Boolean);
+/** The staff role of an address (ADMIN_EMAILS, OPS_EMAILS, SUPPORT_EMAILS), read on every call, or null. */
+export function staffRoleOf(email: string | null | undefined): StaffRole | null {
+  return staffRoleFor(email, process.env);
 }
 
+/** True for an address on any staff list, whatever its role. */
+export function isStaffEmail(email: string | null | undefined): boolean {
+  return staffRoleOf(email) !== null;
+}
+
+/** True for an address on ADMIN_EMAILS, the highest role. */
 export function isAdminEmail(email: string | null | undefined): boolean {
-  if (!email) return false;
-  return adminEmails().includes(email.trim().toLowerCase());
+  return staffRoleOf(email) === "ADMIN";
 }
 
 // One session read per request: auth() checks the session against the account every time.
@@ -55,11 +61,11 @@ const loadSessionUser = cache(async () => {
     return null;
   }
 
-  // The role follows ADMIN_EMAILS on every request, not only at sign-in: an address
-  // that was removed from the list loses access at once, and a listed address is an
-  // admin from its first sign-in. The stored role is corrected so every other reader
-  // (the portal's Admin link, the customers table) sees the same answer.
-  const role = isAdminEmail(email) ? "ADMIN" : "USER";
+  // The role follows the staff lists on every request, not only at sign-in: an address
+  // that was removed from its list loses that role at once, and a listed address has it
+  // from its first sign-in. The stored role is corrected so every other reader (the
+  // portal's Admin link, the customers table) sees the same answer.
+  const role = staffRoleOf(email) ?? "USER";
   if (user.role !== role) {
     await prisma.user.updateMany({ where: { id: user.id, role: { not: role } }, data: { role } });
     return { ...user, role } as typeof user;
@@ -91,17 +97,21 @@ export async function requireUser() {
 export type AdminIdentity = {
   /** Address shown in the console. */
   email: string;
-  /** Value for the audit trail: "admin:<email>". */
+  /** Value for the audit trail: "admin:<email>", for every staff role. */
   actor: string;
   /** The staff account, or null for the local dev admin. */
   userId: string | null;
   /** True for the local dev admin (never on a real host). */
   dev: boolean;
+  /** SUPPORT, OPS or ADMIN, from the staff lists of this request (S3d). The local dev admin is ADMIN. */
+  role: StaffRole;
 };
 
 export type StaffSession = {
   userId: string;
   email: string;
+  /** The role from the staff lists, read for this request. */
+  role: StaffRole;
   /** Epoch milliseconds of the sign-in behind this session. A passed second factor is bound to it. */
   signedInAt: number;
   secondFactor: SecondFactorState;
@@ -116,11 +126,13 @@ async function sessionSignedInAt(): Promise<number | null> {
 
 const loadStaffSession = cache(async (): Promise<StaffSession | null> => {
   const user = await getSessionUser();
-  if (!user?.email || !isAdminEmail(user.email)) return null;
+  // Every staff role, not only ADMIN, passes the second factor before the console opens.
+  const role = staffRoleOf(user?.email);
+  if (!user?.email || !role) return null;
   // Every session carries its sign-in time. Without one there is nothing to bind a second factor to.
   const signedInAt = await sessionSignedInAt();
   if (signedInAt === null) return null;
-  return { userId: user.id, email: user.email, signedInAt, secondFactor: await secondFactorState(user.id, signedInAt) };
+  return { userId: user.id, email: user.email, role, signedInAt, secondFactor: await secondFactorState(user.id, signedInAt) };
 });
 
 /** The signed-in staff member and the state of their second factor, or null for anyone else. Never redirects. */
@@ -142,7 +154,7 @@ export async function requireStaffSession(next: string): Promise<StaffSession> {
 }
 
 function staffIdentity(staff: StaffSession): AdminIdentity {
-  return { email: staff.email, actor: adminActor(staff.email), userId: staff.userId, dev: false };
+  return { email: staff.email, actor: adminActor(staff.email), userId: staff.userId, dev: false, role: staff.role };
 }
 
 /** The staff identity behind this request, past its second factor, or null. Never redirects. */
@@ -151,7 +163,7 @@ export async function currentAdmin(): Promise<AdminIdentity | null> {
   if (staff) return staff.secondFactor === "passed" ? staffIdentity(staff) : null;
   // Only on a local deployment: getDevAdmin() reads its switch through devFlag().
   const dev = await getDevAdmin();
-  if (dev) return { email: dev.email, actor: adminActor(dev.email), userId: null, dev: true };
+  if (dev) return { email: dev.email, actor: adminActor(dev.email), userId: null, dev: true, role: "ADMIN" };
   return null;
 }
 
@@ -174,10 +186,43 @@ export async function requireAdmin(options: { api?: boolean } = {}): Promise<Adm
     redirect(staff.secondFactor === "enroll" ? setupPath(next) : challengePath(next));
   }
   const dev = await getDevAdmin();
-  if (dev) return { email: dev.email, actor: adminActor(dev.email), userId: null, dev: true };
+  if (dev) return { email: dev.email, actor: adminActor(dev.email), userId: null, dev: true, role: "ADMIN" };
   const user = await getSessionUser();
   if (!user) redirect(await loginPath());
   notFound();
+}
+
+/** The page that says plainly that a role does not allow an action. */
+export const NOT_ALLOWED_PATH = "/admin/not-allowed";
+
+/**
+ * The role check of a server action (S3d). Every server action under src/app/admin calls it as
+ * its second statement, right after requireAdmin(), before it reads or changes anything:
+ *
+ *   const admin = await requireAdmin();
+ *   await requireStaffAction(admin, "payment.refund");
+ *
+ * A role below the one the action needs (STAFF_ACTIONS in src/lib/staff-roles.ts) changes
+ * nothing: the refusal is written to the audit log (staff.refused) and the staff member lands
+ * on a page that says which role the action needs, with a way back to where they were.
+ */
+export async function requireStaffAction(admin: AdminIdentity, action: StaffAction): Promise<void> {
+  if (actionAllowed(admin.role, action)) return;
+  const from = safeReturnPath((await headers()).get("x-hmw-path"));
+  await audit({
+    actor: admin.actor,
+    action: "staff.refused",
+    target: null,
+    userId: admin.userId,
+    meta: { action, role: admin.role, needs: STAFF_ACTIONS[action], page: from },
+  });
+  const back = from && (from === "/admin" || from.startsWith("/admin/")) ? `&from=${encodeURIComponent(from)}` : "";
+  redirect(`${NOT_ALLOWED_PATH}?action=${encodeURIComponent(action)}${back}`);
+}
+
+/** For a page: which actions this role may use, so a form is only shown to a role that may send it. */
+export function staffCan(role: StaffRole): (action: StaffAction) => boolean {
+  return (action) => actionAllowed(role, action);
 }
 
 /** Opening the same page again within this time is the same visit, not a new row. */

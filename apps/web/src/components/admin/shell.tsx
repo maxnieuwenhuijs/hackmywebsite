@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { logoutAction } from "@/app/actions/auth";
+import { STAFF_ROLE_LABELS, type StaffRole } from "@/lib/staff-roles";
 
 const nav = [
   ["/admin", "Overview", "space_dashboard"],
@@ -49,12 +50,15 @@ function SignOut({ dev, compact }: { dev: boolean; compact: boolean }) {
 
 export function AdminShell({
   email,
+  role,
   dev,
   devFlags,
   ignoredFlags,
   children,
 }: {
   email: string;
+  /** The staff role of this session (S3d). Every role reads every page; the forms follow the role. */
+  role: StaffRole;
   dev: boolean;
   /** Development switches that are on and honoured here. */
   devFlags: string[];
@@ -102,6 +106,9 @@ export function AdminShell({
         <div className="mt-8 hidden border-t border-slate-200 pt-5 lg:block">
           <p className="text-xs text-slate-500">Signed in as</p>
           <p className="mt-1 truncate text-sm font-medium text-slate-900">{email}</p>
+          <p className="mt-1 text-xs text-slate-500" data-staff-role={role}>
+            {STAFF_ROLE_LABELS[role]} role
+          </p>
           {dev ? <p className="mt-1 text-xs text-slate-500">Local dev session</p> : null}
           <SignOut dev={dev} compact={false} />
         </div>

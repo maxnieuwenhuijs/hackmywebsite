@@ -28,6 +28,7 @@ import {
   openTopupPayment,
   refundPayment,
   settleRefund,
+  type ApprovalClaim,
 } from "@/lib/wallet";
 
 // Stripe Checkout for wallet top-ups.
@@ -448,9 +449,18 @@ export type RefundOutcome = { refundId: string; amountCents: number; status: "su
  * Return unused credit of a top-up to the customer. The credit leaves the wallet
  * first; for a Stripe payment the money is then sent back to the card, and if Stripe
  * refuses, the credit returns to the wallet. Throws a WalletError when the request
- * itself is not acceptable (nothing left to refund, no reason given).
+ * itself is not acceptable (nothing left to refund, no reason given). With `approval`
+ * (a refund above $100 that a second person approved, S3d) `actor` is the approver and
+ * nothing reaches Stripe unless the request was still waiting.
  */
-export async function refundTopup(input: { paymentId: string; amountCents?: number; reason: string; actor: string }): Promise<RefundOutcome> {
+export async function refundTopup(input: {
+  paymentId: string;
+  amountCents?: number;
+  reason: string;
+  actor: string;
+  actorUserId?: string | null;
+  approval?: ApprovalClaim;
+}): Promise<RefundOutcome> {
   const taken = await refundPayment(input);
   const base = { refundId: taken.refund.id, amountCents: taken.refund.amountCents };
   if (!taken.needsProvider) {

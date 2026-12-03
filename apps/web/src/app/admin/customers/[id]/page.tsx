@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { STAFF_VIEW_ACTIONS, isAdminEmail, recordStaffView, requireAdmin } from "@/lib/authz";
+import { STAFF_VIEW_ACTIONS, recordStaffView, requireAdmin, staffCan, staffRoleOf } from "@/lib/authz";
 import { isOpenRun, methodLabel } from "@/lib/abuse";
 import { prisma } from "@/lib/db";
 import { formatUsd } from "@/lib/pricing";
 import { runHasReport } from "@/lib/report-bundle";
 import { secondFactorSummary } from "@/lib/staff-2fa";
 import { MAX_WRONG_CODES, RECOVERY_CODE_COUNT } from "@/lib/staff-2fa-core";
+import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { isRemovedDomain } from "@/lib/verification";
 import { Icon } from "@/components/icon";
@@ -248,9 +249,12 @@ export default async function AdminCustomerPage({
     "reissue-no-address": `A new code for ${report} is issued, but this account has no address, so nothing was sent. The old code no longer works.`,
   };
 
-  // The second factor section: staff accounts, and any account that still has one.
-  const staffAccount = user.role === "ADMIN" || isAdminEmail(user.email);
+  // The second factor section: staff accounts of every role, and any account that still has one.
+  const staffRole = staffRoleOf(user.email);
+  const staffAccount = user.role !== "USER" || staffRole !== null;
   const ownAccount = admin.userId === user.id;
+  // Every role reads this page; the forms follow the role (S3d).
+  const can = staffCan(admin.role);
   const factorFlash = Boolean(query.ok?.startsWith("2fa-") || query.error?.startsWith("2fa-"));
   const factorOk: Record<string, string> = {
     "2fa-reset": `The second factor of ${user.email || "this account"} is reset and every session of that account has ended. It sets up a new authenticator app at its next sign-in.`,
@@ -270,7 +274,7 @@ export default async function AdminCustomerPage({
       </Link>
       <div className="mt-3">
         <PageHeader
-          eyebrow={user.role === "ADMIN" ? "Staff account" : "Customer"}
+          eyebrow={staffAccount ? `Staff account${staffRole ? `, ${STAFF_ROLE_LABELS[staffRole]} role` : ""}` : "Customer"}
           title={user.email || "Account without an address"}
           lead={
             <>
@@ -402,6 +406,10 @@ export default async function AdminCustomerPage({
             {ownAccount ? (
               <p className="mt-3 text-xs leading-5 text-slate-500" data-own-account>
                 This is your own account: only another admin can reset its second factor.
+              </p>
+            ) : factor && !can("staff.2fa.reset") ? (
+              <p className="mt-3 text-xs leading-5 text-slate-500" data-role-note>
+                Resetting the second factor of another member of staff needs the Admin role.
               </p>
             ) : factor ? (
               <details className="mt-4" data-reset-second-factor>
@@ -591,6 +599,10 @@ export default async function AdminCustomerPage({
                             {!released ? (
                               <p className="mt-2 max-w-60" data-report-held-back={run.id}>
                                 This run did not end with a report, so the uploaded one is not released: the customer cannot open it and no code can be sent.
+                              </p>
+                            ) : user.email && !can("delivery.reissue") ? (
+                              <p className="mt-2 max-w-60" data-role-note>
+                                A new code can be sent by the Ops role or higher.
                               </p>
                             ) : user.email ? (
                               <div className="mt-2" data-reissue={run.id}>

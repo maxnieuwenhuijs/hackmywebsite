@@ -126,7 +126,7 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-1.5">
-                        <StatusChip tone={user.role === "ADMIN" ? "busy" : "neutral"}>{user.role === "ADMIN" ? "Staff" : "Customer"}</StatusChip>
+                        <StatusChip tone={user.role !== "USER" ? "busy" : "neutral"}>{user.role !== "USER" ? "Staff" : "Customer"}</StatusChip>
                         {held.has(user.id) ? (
                           <span data-under-hold={user.id}>
                             <StatusChip tone="wait">Under hold</StatusChip>

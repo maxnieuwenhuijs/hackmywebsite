@@ -3,16 +3,17 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { audit } from "@/lib/audit";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, requireStaffAction } from "@/lib/authz";
 import { maskAddress, normalizeAddress } from "@/lib/email-core";
 import { queueEmail, removeSuppression, resetSignInLimit, retryOutboxRow, runEmailJobs } from "@/lib/email-sender";
 
-// Operator actions on the mail queue. Each one checks the caller first and leaves an audit row.
-// Nothing here can show or change the content of a mail.
+// Operator actions on the mail queue. Each one checks the caller first, needs the Ops role
+// (S3d) and leaves an audit row. Nothing here can show or change the content of a mail.
 
 /** Run the whole mail job now: recover, expire, send what is due, clean up. */
 export async function flushEmailAction() {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "email.flush");
   const result = await runEmailJobs();
   await audit({
     actor: admin.actor,
@@ -27,6 +28,7 @@ export async function flushEmailAction() {
 /** Try a mail again that did not leave. Refused when sending it now would be wrong. */
 export async function retryEmailAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "email.retry");
   const id = String(formData.get("id") || "").slice(0, 64);
   const result = id ? await retryOutboxRow(id) : ({ status: "refused", reason: "missing" } as const);
   await audit({
@@ -44,6 +46,7 @@ export async function retryEmailAction(formData: FormData) {
 /** Take an address off the suppression list so it can get mail again. */
 export async function removeSuppressionAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "email.suppression.remove");
   const address = normalizeAddress(formData.get("email"));
   const removed = address ? await removeSuppression(address) : false;
   await audit({
@@ -64,6 +67,7 @@ export async function removeSuppressionAction(formData: FormData) {
  */
 export async function resetSignInLimitAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "email.sign_in_limit.reset");
   if (formData.get("confirm") !== "on") redirect("/admin/email?error=confirm");
   const reason = String(formData.get("reason") || "")
     .replace(/\s+/g, " ")
@@ -87,6 +91,7 @@ export async function resetSignInLimitAction(formData: FormData) {
 /** Mail the operator's own address, to check the provider and the sending domain after a deploy. */
 export async function sendTestMailAction() {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "email.test");
   const result = await queueEmail({
     kind: "test",
     to: admin.email,

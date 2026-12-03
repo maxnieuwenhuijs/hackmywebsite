@@ -3,6 +3,10 @@
 // balance for other providers), re-sync of a payment whose webhook never came,
 // manual adjustments, the clean-credit review queue and the books check.
 // Every action must leave an audit row with the admin as actor.
+//
+// Above $100 a refund, an adjustment or approving a clean-result credit waits for a second
+// approver (S3d): the seeded admin asks, the second admin approves. The roles and the
+// threshold themselves are tested in tests/api/staff-roles.test.mjs.
 
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -28,13 +32,31 @@ import {
 } from "../support/money.mjs";
 
 const ADMIN_ACTOR = `admin:${TEST.adminEmail}`;
+const SECOND_ADMIN_ACTOR = `admin:${TEST.secondAdminEmail}`;
 let admin;
+let secondAdminClient = null;
 
 before(async () => {
   await waitForApp();
   admin = new Client();
   await admin.loginAs(TEST.adminEmail);
 });
+
+/** The second admin, who approves what the seeded admin asked for above $100 (S3d). */
+async function secondAdmin() {
+  if (!secondAdminClient) {
+    secondAdminClient = new Client();
+    await secondAdminClient.loginAs(TEST.secondAdminEmail);
+  }
+  return secondAdminClient;
+}
+
+/** The money action of this customer that waits for a second approver, approved by the second admin. Returns the redirect. */
+async function approveWaiting(userId, email) {
+  const approval = await prisma.moneyApproval.findFirstOrThrow({ where: { userId, status: "pending" }, orderBy: { createdAt: "desc" } });
+  const result = await postForm(await secondAdmin(), pageFor(email), `data-approval-approve="${approval.id}"`, {});
+  return { ...result, approval };
+}
 
 after(async () => {
   await disconnect();
@@ -185,13 +207,14 @@ test("payments of a customer who has no wallet row yet are listed, and every act
 // ------------------------------------------------------------------- refunds
 
 test("refunding a top-up that did not go through Stripe removes the unused credit and is audited", async () => {
-  const { user } = await customer({ balanceCents: 20_000 });
+  // $150: both refunds stay at or under $100, so they act at once (above that a second approver decides, S3d).
+  const { user } = await customer({ balanceCents: 15_000 });
   const payment = await prisma.payment.findFirstOrThrow({ where: { userId: user.id } });
 
   const partly = await postForm(admin, pageFor(user.email), `value="${payment.id}"`, { amountUsd: "80", reason: "Customer asked for it" });
   assert.deepEqual([partly.status, partly.location], [303, "/admin/payments?ok=refunded"]);
   let state = await assertBooks(user.id);
-  assert.equal(state.balanceCents, 12_000);
+  assert.equal(state.balanceCents, 7_000);
   assert.deepEqual(state.refunds.map((refund) => [refund.amountCents, refund.status, refund.reason]), [[8000, "succeeded", "Customer asked for it"]]);
   assert.equal(state.payments[0].status, "PAID");
 
@@ -201,20 +224,20 @@ test("refunding a top-up that did not go through Stripe removes the unused credi
   assert.equal(state.balanceCents, 0);
   assert.equal(state.payments[0].status, "REFUNDED");
   assert.deepEqual(state.ledger.map((row) => [row.kind, row.amountCents]), [
-    ["TOPUP", 20_000],
+    ["TOPUP", 15_000],
     ["REFUND", -8000],
-    ["REFUND", -12_000],
+    ["REFUND", -7_000],
   ]);
 
   const rows = await audits(`payment:${payment.id}`, "payment.refund");
   assert.deepEqual(rows.map((row) => [row.actor, row.meta.cents, row.meta.reason]), [
     [ADMIN_ACTOR, 8000, "Customer asked for it"],
-    [ADMIN_ACTOR, 12_000, "And the rest"],
+    [ADMIN_ACTOR, 7_000, "And the rest"],
   ]);
   assert.ok(rows[0].ip, "the audit row carries the caller's address");
 
   const page = await readPage(admin, `${pageFor(user.email)}&ok=refunded`);
-  assert.match(page.text, /\$200\.00 Refunded/);
+  assert.match(page.text, /\$150\.00 Refunded/);
   assert.match(page.text, /Refund done\. The credit left the wallet/, "the result of the last action is shown");
 });
 
@@ -603,14 +626,22 @@ test("a clean credit above $250 waits in the review queue; approving it credits 
   assert.equal((await decide({ decision: "maybe" })).location, "/admin/payments?error=not-found");
   assert.equal((await assertBooks(user.id)).balanceCents, 0);
 
-  const approved = await decide({ decision: "approve", note: "Coverage report checked" });
+  // $985 is above $100: approving it asks a second approver first (S3d), and nothing moves yet.
+  const asked = await decide({ decision: "approve", note: "Coverage report checked" });
+  assert.equal(asked.location, "/admin/payments?ok=approval-requested");
+  assert.equal((await assertBooks(user.id)).balanceCents, 0, "nothing is credited before the second approver");
+  assert.equal((await prisma.refund.findUnique({ where: { id: refund.id } })).status, "pending_review");
+  const approved = await approveWaiting(user.id, user.email);
   assert.equal(approved.location, "/admin/payments?ok=credit-approved");
   const state = await assertBooks(user.id);
   assert.equal(state.balanceCents, 98_500);
   assert.deepEqual([state.ledger.at(-1).kind, state.ledger.at(-1).amountCents, state.ledger.at(-1).runId], ["CLEAN_CREDIT", 98_500, run.id]);
   assert.equal(state.refunds[0].status, "approved");
   assert.equal((await prisma.run.findUnique({ where: { id: run.id } })).chargedCents, 1500);
-  assert.deepEqual((await audits(`refund:${refund.id}`, "clean_credit.approve")).map((row) => [row.actor, row.meta.note]), [[ADMIN_ACTOR, "Coverage report checked"]]);
+  assert.deepEqual(
+    (await audits(`refund:${refund.id}`, "clean_credit.approve")).map((row) => [row.actor, row.meta.note, row.meta.requestedBy, row.meta.approvedBy]),
+    [[SECOND_ADMIN_ACTOR, "Coverage report checked", ADMIN_ACTOR, SECOND_ADMIN_ACTOR]],
+  );
 
   const again = await prisma.refund.findUnique({ where: { id: refund.id } });
   assert.equal(again.status, "approved");
@@ -662,14 +693,20 @@ test("an approved clean credit is unused credit of the top-up that paid for the 
   assert.match(row.text, /\$1,000\.00 Paid .* UTC \$0\.00/, "before the decision nothing of the top-up is unused");
   assert.doesNotMatch(row.text, /Refund unused credit/);
 
-  assert.equal((await postForm(admin, pageFor(user.email), `value="${refund.id}"`, { decision: "approve", note: "Coverage report checked" })).location, "/admin/payments?ok=credit-approved");
+  // Both money actions here are above $100, so each waits for the second admin (S3d).
+  assert.equal((await postForm(admin, pageFor(user.email), `value="${refund.id}"`, { decision: "approve", note: "Coverage report checked" })).location, "/admin/payments?ok=approval-requested");
+  assert.equal((await approveWaiting(user.id, user.email)).location, "/admin/payments?ok=credit-approved");
   row = await paymentRow();
   assert.match(row.text, /\$1,000\.00 Paid .* UTC \$985\.00/, "the approved credit is unused credit of this top-up");
   assert.match(row.text, /Refund unused credit Amount in USD \(empty: all \$985\.00\)/);
   assert.match(row.text, /Send back to card/);
 
-  // The customer asks for it on their card: an ordinary refund of the top-up.
-  const sent = await postForm(admin, pageFor(user.email), `value="${payment.id}"`, { amountUsd: "", reason: "Customer wants the clean credit on the card" });
+  // The customer asks for it on their card: an ordinary refund of the top-up, approved by a second admin.
+  const asked = await postForm(admin, pageFor(user.email), `value="${payment.id}"`, { amountUsd: "", reason: "Customer wants the clean credit on the card" });
+  assert.equal(asked.location, "/admin/payments?ok=approval-requested");
+  assert.equal((await refundsAtStripe(payment.id)).length, 0, "nothing goes to Stripe before the approval");
+  const sent = await approveWaiting(user.id, user.email);
+  assert.deepEqual([sent.approval.kind, sent.approval.amountCents], ["refund", 98_500], "the empty amount was fixed when it was asked for");
   assert.equal(sent.location, "/admin/payments?ok=refunded");
   assert.deepEqual((await refundsAtStripe(payment.id)).map((entry) => [entry.amount, entry.payment_intent]), [[98_500, payment.paymentIntentId]]);
   await settle();

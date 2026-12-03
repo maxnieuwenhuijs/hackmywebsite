@@ -73,8 +73,10 @@ async function main() {
       console.error(`No account has the address ${email}. Nothing was changed.`);
       return 1;
     }
-    const staff = (process.env.ADMIN_EMAILS || "").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean);
-    if (staff.length > 0 && !staff.includes(email)) console.log(`Note: ${email} is not on ADMIN_EMAILS in this environment.`);
+    // Staff of every role have a second factor (S3d): ADMIN_EMAILS, OPS_EMAILS and SUPPORT_EMAILS.
+    const lists = ["ADMIN_EMAILS", "OPS_EMAILS", "SUPPORT_EMAILS"];
+    const staff = lists.flatMap((name) => (process.env[name] || "").split(",")).map((value) => value.trim().toLowerCase()).filter(Boolean);
+    if (staff.length > 0 && !staff.includes(email)) console.log(`Note: ${email} is not on a staff list (${lists.join(", ")}) in this environment.`);
 
     const row = await prisma.$transaction(async (tx) => {
       const factor = await tx.staffTwoFactor.findUnique({ where: { userId: user.id }, select: { createdAt: true } });

@@ -4,14 +4,15 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { audit } from "@/lib/audit";
-import { requireAdmin, type AdminIdentity } from "@/lib/authz";
+import { requireAdmin, requireStaffAction, type AdminIdentity } from "@/lib/authz";
 import { parseCidr } from "@/lib/abuse";
 import { prisma } from "@/lib/db";
 import { setIpQuarantine } from "./quarantine";
 
-// Every action: requireAdmin() first, validate, change, audit in the same transaction,
-// then answer with ?ok= or ?error= so the page can say what happened. Containment
-// (quarantine, release) needs a written reason and an explicit tick.
+// Every action: requireAdmin() first, then the role check (S3d), validate, change, audit in
+// the same transaction, then answer with ?ok= or ?error= so the page can say what happened.
+// Containment (quarantine, release) needs the Ops role, a written reason and an explicit tick.
+// Adding and editing a range are settings: the Admin role.
 
 const HOME = "/admin/egress";
 
@@ -46,6 +47,7 @@ function field(formData: FormData, name: string) {
 
 export async function createPoolAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "egress.pool.create");
   const form = "/admin/egress/pools/new";
   const range = parseCidr(field(formData, "cidr"));
   // A /24 at most: the console lists every address of a range.
@@ -93,6 +95,7 @@ export async function createPoolAction(formData: FormData) {
 
 export async function updatePoolAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "egress.pool.update");
   const id = field(formData, "id");
   const pool = await prisma.egressPool.findUnique({ where: { id } });
   if (!pool) back("error", "missing");
@@ -165,11 +168,13 @@ async function setPoolQuarantine(admin: AdminIdentity, formData: FormData, quara
 
 export async function quarantinePoolAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "egress.pool.quarantine");
   await setPoolQuarantine(admin, formData, true);
 }
 
 export async function releasePoolAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "egress.pool.release");
   await setPoolQuarantine(admin, formData, false);
 }
 
@@ -196,10 +201,12 @@ async function setAddressQuarantine(admin: AdminIdentity, formData: FormData, qu
 
 export async function quarantineIpAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "egress.ip.quarantine");
   await setAddressQuarantine(admin, formData, true);
 }
 
 export async function releaseIpAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "egress.ip.release");
   await setAddressQuarantine(admin, formData, false);
 }

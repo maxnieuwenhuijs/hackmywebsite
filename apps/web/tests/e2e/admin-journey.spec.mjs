@@ -2,7 +2,8 @@
 // counterpart of the customer journey. A second admin signs in by magic link for the
 // first time, sets up its second factor on the real set-up page, passes the challenge
 // page in a second browser, and then does a day's work on one customer: finds the account, reviews
-// two signed authorizations, refunds and corrects money, registers a scanner, reads a
+// two signed authorizations, refunds and corrects money, asks for a clean-result credit above $100
+// that the seeded admin approves as the second approver (S3d), registers a scanner, reads a
 // run's dossier, handles an abuse complaint from notice to closed ticket, quarantines
 // an address, withdraws a verification, has a delivery code sent again, looks after
 // the mail queue, and finds every one of those actions back in the audit log.
@@ -426,7 +427,7 @@ test.describe("staff journey", () => {
     expect(appErrors(errors)).toEqual([]);
   });
 
-  test("5. payments: the top-up is listed, part of it goes back to the card, a correction with a reason is applied, the books add up, and a clean result above $250 is approved", async ({ page, context }) => {
+  test("5. payments: the top-up is listed, part of it goes back to the card, a correction with a reason is applied, the books add up, and a clean result above $250 is approved by a second admin", async ({ page, context, browser }) => {
     await asStaff(context);
     const errors = trackPageErrors(page);
     const filtered = `/admin/payments?q=${encodeURIComponent(customer.email)}`;
@@ -482,9 +483,36 @@ test.describe("staff journey", () => {
     await expect(review).toContainText("charged $1,000.00");
     expect((await walletOf()).balanceCents, "nothing is credited before the decision").toBe(19_500);
     await review.getByRole("button", { name: "Approve credit" }).click(SUBMIT);
-    await expect(page).toHaveURL(/\/admin\/payments\?ok=credit-approved$/);
-    await expect(page.getByRole("status")).toContainText("Clean result credit approved and added to the wallet. The customer was notified.");
-    didAs("clean_credit.approve", `refund:${waitingCredit.refund.id}`);
+    // $985 is above $100: the staff member of the story asks, and a second person with the Admin role approves (S3d).
+    await expect(page).toHaveURL(/\/admin\/payments\?ok=approval-requested$/);
+    await expect(page.getByRole("status")).toHaveText("Waiting for a second approver.");
+    expect((await walletOf()).balanceCents, "nothing is credited before the second approver").toBe(19_500);
+    const approval = await prisma.moneyApproval.findFirstOrThrow({ where: { refundId: waitingCredit.refund.id, status: "pending" } });
+    expect([approval.kind, approval.amountCents, approval.requestedBy]).toEqual(["clean_credit", 98_500, staff.actor]);
+    didAs("money.approval.request", `approval:${approval.id}`);
+    await page.goto(filtered);
+    const approvals = (on) => on.getByRole("region", { name: "Money actions waiting for a second approver" }).getByRole("listitem").filter({ hasText: customer.email });
+    await expect(approvals(page)).toContainText("Waiting for a second approver.");
+    await expect(approvals(page)).toContainText("You asked for this. A different person with the Admin role approves it.");
+    await expect(approvals(page).getByRole("button", { name: "Approve" }), "nobody approves their own request").toHaveCount(0);
+
+    // The seeded admin approves it, in a browser of their own: only now does the credit move.
+    const approverContext = await browser.newContext();
+    await signIn(approverContext, TEST.adminEmail);
+    const approver = await approverContext.newPage();
+    const approverErrors = trackPageErrors(approver);
+    await approver.goto(filtered);
+    await approvals(approver).getByRole("button", { name: "Approve" }).click(SUBMIT);
+    await expect(approver).toHaveURL(/\/admin\/payments\?ok=credit-approved$/);
+    await expect(approver.getByRole("status")).toContainText("Clean result credit approved and added to the wallet. The customer was notified.");
+    expect(appErrors(approverErrors)).toEqual([]);
+    await approverContext.close();
+    const approvedRow = await prisma.auditLog.findFirstOrThrow({ where: { action: "clean_credit.approve", target: `refund:${waitingCredit.refund.id}` } });
+    expect([approvedRow.actor, approvedRow.meta.requestedBy, approvedRow.meta.approvedBy], "both names are in the audit row").toEqual([
+      `admin:${TEST.adminEmail}`,
+      staff.actor,
+      `admin:${TEST.adminEmail}`,
+    ]);
     expect((await walletOf()).balanceCents).toBe(19_500 + 98_500);
     expect(await prisma.notification.count({ where: { userId: state.userId, title: "Clean result credit added" } })).toBe(1);
     await page.goto(filtered);

@@ -6,9 +6,13 @@ datasource db {
   provider = "mysql"
 }
 
+// USER is a customer. The three staff roles follow ADMIN_EMAILS, OPS_EMAILS and SUPPORT_EMAILS on
+// every request (S3d, src/lib/staff-roles.ts); the stored value is corrected to match.
 enum Role {
   USER
   ADMIN
+  OPS
+  SUPPORT
 }
 
 enum DomainStatus {
@@ -120,6 +124,7 @@ model User {
   emailOutbox  EmailOutbox[]
   staffTwoFactor     StaffTwoFactor?
   staffRecoveryCodes StaffRecoveryCode[]
+  moneyApprovals     MoneyApproval[]
 }
 
 model Account {
@@ -786,4 +791,49 @@ model StaffRecoveryCode {
 
   @@unique([userId, codeHash])
   @@index([userId, usedAt])
+}
+
+// A money action above $100 that waits for a second person (S3d): a refund of unused credit, a
+// manual adjustment either way, or approving a clean-result credit. A member of staff with the
+// Ops or Admin role asks for it; a different person with the Admin role approves or rejects it.
+// Nothing moves on the request: the wallet function that moves the money claims this row inside
+// its own transaction, so the money and the approval are written together or not at all. The
+// audit rows money.approval.request, money.approval.approve and money.approval.reject (target
+// approval:<id>) are its history. A request that nobody decided lapses at expiresAt.
+model MoneyApproval {
+  id            String    @id @default(cuid())
+  // refund | adjustment | clean_credit
+  kind          String
+  // pending | approved | rejected
+  status        String    @default("pending")
+  // The customer whose wallet it is about.
+  userId        String
+  // A refund or a credit: positive. An adjustment: signed, a minus removes credit.
+  amountCents   Int
+  // refund: the top-up the credit is refunded from.
+  paymentId     String?
+  // clean_credit: the Refund row of the credit that waits for review.
+  refundId      String?
+  // The reason the requester gave (for a clean credit: the note). The customer reads it for an adjustment.
+  reason        String    @db.Text
+  // "admin:<email>" of the person who asked, their account and their role at that moment.
+  requestedBy   String
+  requestedById String?
+  requestedRole String
+  decidedBy     String?
+  decidedById   String?
+  decidedAt     DateTime?
+  // Why it was rejected.
+  note          String?   @db.Text
+  // What the approval did, for example a card refund that Stripe did not accept.
+  outcome       Json?
+  expiresAt     DateTime
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([userId, status])
+  @@index([refundId])
 }

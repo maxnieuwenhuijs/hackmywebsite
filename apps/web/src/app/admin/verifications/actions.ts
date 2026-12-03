@@ -3,14 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { audit } from "@/lib/audit";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, requireStaffAction } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { requestMeta } from "@/lib/request-meta";
 import { liftMailboxPause, recheckOwnership, revokeDomain, switchMailboxByStaff } from "@/lib/verification";
 import { approveManualRequest, rejectManualRequest } from "@/lib/verification-manual";
 
-// Staff actions on ownership proofs. Each one starts with requireAdmin() and leaves an
-// audit row (D24). The library functions write the row for approve, reject, revoke and the
+// Staff actions on ownership proofs. Each one starts with requireAdmin() and the Ops role
+// (S3d), and leaves an audit row (D24). The library functions write the row for approve, reject, revoke and the
 // mailbox switch and lift inside the same transaction as the change; the re-check is
 // audited here.
 
@@ -24,6 +24,7 @@ function back(params: Record<string, string | undefined>): never {
 /** Approve a signed authorization after the signer was confirmed through a separate channel (D6). */
 export async function approveRequestAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "domain.approve");
   const requestId = String(formData.get("requestId") || "");
   const result = await approveManualRequest({
     requestId,
@@ -40,6 +41,7 @@ export async function approveRequestAction(formData: FormData) {
 
 export async function rejectRequestAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "domain.reject");
   const requestId = String(formData.get("requestId") || "");
   const result = await rejectManualRequest({
     requestId,
@@ -57,6 +59,7 @@ export async function rejectRequestAction(formData: FormData) {
 /** Withdraw a verification. The proof stays on record as revoked. */
 export async function revokeDomainAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "domain.revoke");
   const domainId = String(formData.get("domainId") || "");
   const result = await revokeDomain({ domainId, actor: admin.actor, reason: String(formData.get("reason") || ""), meta: await requestMeta() });
   if (!result.ok) back({ domain: domainId, error: result.error });
@@ -71,6 +74,7 @@ export async function revokeDomainAction(formData: FormData) {
  */
 export async function mailboxSwitchAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "domain.mailbox.switch");
   const domainId = String(formData.get("domainId") || "");
   const domain = await prisma.domain.findUnique({ where: { id: domainId }, select: { id: true, hostname: true } });
   if (!domain) back({ error: "missing" });
@@ -85,6 +89,7 @@ export async function mailboxSwitchAction(formData: FormData) {
 /** End a pause of mailbox codes for the host of this domain before its time, with a reason (S4). */
 export async function mailboxLiftAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "domain.mailbox.lift");
   const domainId = String(formData.get("domainId") || "");
   const domain = await prisma.domain.findUnique({ where: { id: domainId }, select: { id: true, hostname: true } });
   if (!domain) back({ error: "missing" });
@@ -98,6 +103,7 @@ export async function mailboxLiftAction(formData: FormData) {
 /** Look for the proof on the internet right now, exactly as a run start does, and record what was found. */
 export async function recheckDomainAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "domain.recheck");
   const domainId = String(formData.get("domainId") || "");
   const domain = await prisma.domain.findUnique({ where: { id: domainId }, select: { id: true, hostname: true, userId: true } });
   if (!domain) back({ error: "missing" });

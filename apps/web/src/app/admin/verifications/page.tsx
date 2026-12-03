@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { AuditLog, DomainVerification, OwnershipProof } from "@prisma/client";
 import { StateChip, formatMoment } from "@/app/(portal)/domains/ui";
 import { Icon } from "@/components/icon";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, staffCan } from "@/lib/authz";
+import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { prisma } from "@/lib/db";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import {
@@ -94,7 +95,10 @@ function Message({ tone, children }: { tone: "ok" | "error"; children: React.Rea
 }
 
 export default async function AdminVerificationsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
+  // Every role reads the proofs; decisions, re-checks, withdrawals and the mailbox switch need Ops (S3d).
+  const can = staffCan(admin.role);
+  const decide = can("domain.approve");
   const params = await searchParams;
   const one = (key: string) => (typeof params[key] === "string" ? (params[key] as string) : undefined);
   const q = (one("q") || "").trim().toLowerCase().slice(0, 120);
@@ -158,6 +162,15 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
 
       {error ? <Message tone="error">{error}</Message> : null}
       {!error && done ? <Message tone="ok">{done}</Message> : null}
+      {decide ? null : (
+        <p data-role-note className="mt-6 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white px-4 py-3 text-xs leading-5 text-slate-600">
+          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
+          <span>
+            You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role, which reads this page. Approving or rejecting a signed authorization, re-checking or withdrawing a
+            proof and switching mailbox codes need the Ops role or higher.
+          </span>
+        </p>
+      )}
 
       {request && requestEvidence ? (
         <section aria-label="Signed authorization review" className="mt-6 rounded-[2px] border border-slate-200 bg-white">
@@ -214,7 +227,7 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
             </div>
           </div>
 
-          {manualState(request) === "open" ? (
+          {manualState(request) === "open" && decide ? (
             <div className="grid gap-6 border-t border-slate-200 px-5 py-4 lg:grid-cols-2">
               <form action={approveRequestAction}>
                 <input type="hidden" name="requestId" value={request.id} />
@@ -267,6 +280,8 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
                 </button>
               </form>
             </div>
+          ) : manualState(request) === "open" ? (
+            <div className="border-t border-slate-200 px-5 py-4 text-sm leading-6 text-slate-600">Waiting for a decision by staff with the Ops role or higher.</div>
           ) : (
             <div className="border-t border-slate-200 px-5 py-4 text-sm leading-6 text-slate-600">
               {requestEvidence.review
@@ -318,13 +333,15 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
                 The same check a run start does. For every method the host and its www form must not point at a private or reserved address. DNS, file and meta
                 proofs are then looked up on the internet; role-mailbox and signed-authorization proofs are checked for status and date.
               </p>
-              <form action={recheckDomainAction} className="mt-3">
-                <input type="hidden" name="domainId" value={detail.id} />
-                <button className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`} type="submit">
-                  Re-check now
-                  <Icon name="sync" size={16} />
-                </button>
-              </form>
+              {can("domain.recheck") ? (
+                <form action={recheckDomainAction} className="mt-3">
+                  <input type="hidden" name="domainId" value={detail.id} />
+                  <button className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`} type="submit">
+                    Re-check now
+                    <Icon name="sync" size={16} />
+                  </button>
+                </form>
+              ) : null}
               {lastRecheck ? (
                 <div className="mt-3" data-testid="last-recheck">
                   <p className="text-xs text-slate-500">
@@ -336,7 +353,7 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
             </div>
             <div>
               <p className="text-sm font-semibold text-slate-900">Withdraw the verification</p>
-              {domainState(detail, now) === "verified" ? (
+              {domainState(detail, now) === "verified" && can("domain.revoke") ? (
                 <form action={revokeDomainAction} className="mt-1">
                   <input type="hidden" name="domainId" value={detail.id} />
                   <label className="block text-xs leading-5 text-slate-500" htmlFor="reason">
@@ -348,6 +365,8 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
                     <Icon name="block" size={16} />
                   </button>
                 </form>
+              ) : domainState(detail, now) === "verified" ? (
+                <p className="mt-1 text-xs leading-5 text-slate-500">Withdrawing a verification needs the Ops role or higher.</p>
               ) : (
                 <p className="mt-1 text-xs leading-5 text-slate-500">Only a verified domain can be withdrawn.</p>
               )}
@@ -364,36 +383,38 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
                     ? `Paused until ${formatMoment(detailMailbox.paused.until)}, pause ${detailMailbox.paused.number} within 24 hours${detailMailbox.paused.long ? ", which lasts 24 hours" : ""}. No code is sent or accepted for ${detail.hostname} until then, in any account. Who entered the wrong codes is in the audit trail below.`
                     : `On. ${MAILBOX_WRONG_TRIES_PER_DAY} wrong codes for the host within 24 hours, in any account, pause them for ${MAILBOX_PAUSE_MINUTES} minutes; a third pause within 24 hours lasts ${MAILBOX_LONG_PAUSE_HOURS} hours and opens a ticket.`}
               </p>
-              <div className="mt-3 grid gap-6 lg:grid-cols-2">
-                <form action={mailboxSwitchAction}>
-                  <input type="hidden" name="domainId" value={detail.id} />
-                  <input type="hidden" name="switch" value={detailMailbox.off ? "on" : "off"} />
-                  <label className="block text-xs leading-5 text-slate-500" htmlFor="mailbox-switch-reason">
-                    {detailMailbox.off
-                      ? "Switch them on again for every account that holds this host. The reason is kept in the audit trail."
-                      : "Switch them off for every account that holds this host, for example when a verified owner asks or after a review. Open codes are closed. Only staff can switch them on again. The reason is kept in the audit trail."}
-                  </label>
-                  <textarea id="mailbox-switch-reason" name="mailboxReason" required minLength={5} maxLength={1000} rows={2} className={TEXTAREA} />
-                  <button className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`} type="submit">
-                    {detailMailbox.off ? "Switch mailbox codes on" : "Switch mailbox codes off"}
-                    <Icon name={detailMailbox.off ? "toggle_on" : "toggle_off"} size={16} />
-                  </button>
-                </form>
-                {detailMailbox.paused && !detailMailbox.off ? (
-                  <form action={mailboxLiftAction}>
+              {can("domain.mailbox.switch") ? (
+                <div className="mt-3 grid gap-6 lg:grid-cols-2">
+                  <form action={mailboxSwitchAction}>
                     <input type="hidden" name="domainId" value={detail.id} />
-                    <label className="block text-xs leading-5 text-slate-500" htmlFor="mailbox-lift-reason">
-                      End the pause now. Wrong codes of the last 24 hours still count, so the next wrong code pauses mailbox codes again. The reason is kept in the
-                      audit trail.
+                    <input type="hidden" name="switch" value={detailMailbox.off ? "on" : "off"} />
+                    <label className="block text-xs leading-5 text-slate-500" htmlFor="mailbox-switch-reason">
+                      {detailMailbox.off
+                        ? "Switch them on again for every account that holds this host. The reason is kept in the audit trail."
+                        : "Switch them off for every account that holds this host, for example when a verified owner asks or after a review. Open codes are closed. Only staff can switch them on again. The reason is kept in the audit trail."}
                     </label>
-                    <textarea id="mailbox-lift-reason" name="mailboxReason" required minLength={5} maxLength={1000} rows={2} className={TEXTAREA} />
+                    <textarea id="mailbox-switch-reason" name="mailboxReason" required minLength={5} maxLength={1000} rows={2} className={TEXTAREA} />
                     <button className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`} type="submit">
-                      Lift the pause
-                      <Icon name="lock_open" size={16} />
+                      {detailMailbox.off ? "Switch mailbox codes on" : "Switch mailbox codes off"}
+                      <Icon name={detailMailbox.off ? "toggle_on" : "toggle_off"} size={16} />
                     </button>
                   </form>
-                ) : null}
-              </div>
+                  {detailMailbox.paused && !detailMailbox.off ? (
+                    <form action={mailboxLiftAction}>
+                      <input type="hidden" name="domainId" value={detail.id} />
+                      <label className="block text-xs leading-5 text-slate-500" htmlFor="mailbox-lift-reason">
+                        End the pause now. Wrong codes of the last 24 hours still count, so the next wrong code pauses mailbox codes again. The reason is kept in the
+                        audit trail.
+                      </label>
+                      <textarea id="mailbox-lift-reason" name="mailboxReason" required minLength={5} maxLength={1000} rows={2} className={TEXTAREA} />
+                      <button className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`} type="submit">
+                        Lift the pause
+                        <Icon name="lock_open" size={16} />
+                      </button>
+                    </form>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           ) : null}
 

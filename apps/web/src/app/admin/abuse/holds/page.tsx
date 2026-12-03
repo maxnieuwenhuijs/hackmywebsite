@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HOLD_ATTENTION_DAYS, isOldHold, oldHoldCutoff } from "@/lib/abuse";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, staffCan } from "@/lib/authz";
+import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { prisma } from "@/lib/db";
 import { BTN_PRIMARY } from "@/lib/ui";
 import { Icon } from "@/components/icon";
@@ -54,7 +55,9 @@ function HoldLinks({ hold }: { hold: HoldRow }) {
 }
 
 export default async function HoldsPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; n?: string }> }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
+  // Every role reads the holds; placing and deciding one needs Ops (S3d).
+  const can = staffCan(admin.role);
   const params = await searchParams;
   const now = new Date();
   const [open, decided, openTotal, oldTotal] = await Promise.all([
@@ -145,7 +148,7 @@ export default async function HoldsPage({ searchParams }: { searchParams: Promis
                   <div className="mt-2">
                     <HoldLinks hold={hold} />
                   </div>
-                  <HoldDecision flagId={hold.id} openRuns={hold.openRuns} />
+                  {can("hold.resolve") ? <HoldDecision flagId={hold.id} openRuns={hold.openRuns} /> : null}
                 </li>
               );
             })}
@@ -158,32 +161,38 @@ export default async function HoldsPage({ searchParams }: { searchParams: Promis
         <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-500">
           For a matter that has no abuse ticket yet. With a ticket, place the hold from the ticket, so the two stay together.
         </p>
-        <form action={placeHoldAction} className="mt-4 max-w-2xl">
-          <div className="grid gap-4 sm:grid-cols-[14rem_1fr]">
-            <label className="block">
-              <span className={FIELD_LABEL}>What the hold covers</span>
-              <select name="scope" required defaultValue="run" className={`${INPUT} mt-1.5`}>
-                <option value="run">One run</option>
-                <option value="customer">Every run of a customer</option>
-                <option value="host">Every run against a host</option>
-              </select>
-            </label>
-            <label className="block">
-              <span className={FIELD_LABEL}>Run id, account address or host name</span>
-              <input name="value" required maxLength={320} placeholder="shop.example.com" className={`${INPUT} mt-1.5`} />
-            </label>
-          </div>
-          <div className="mt-4">
-            <ConfirmFields
-              reasonHint="The owner of the target disputes the test, waiting for their answer"
-              reasonMaxLength={190}
-              confirmLabel="Place the hold. Runs under it do not start, and a run that is being worked on is paused."
-            />
-          </div>
-          <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2.5 text-sm`}>
-            Place hold
-          </button>
-        </form>
+        {can("hold.place") ? (
+          <form action={placeHoldAction} className="mt-4 max-w-2xl">
+            <div className="grid gap-4 sm:grid-cols-[14rem_1fr]">
+              <label className="block">
+                <span className={FIELD_LABEL}>What the hold covers</span>
+                <select name="scope" required defaultValue="run" className={`${INPUT} mt-1.5`}>
+                  <option value="run">One run</option>
+                  <option value="customer">Every run of a customer</option>
+                  <option value="host">Every run against a host</option>
+                </select>
+              </label>
+              <label className="block">
+                <span className={FIELD_LABEL}>Run id, account address or host name</span>
+                <input name="value" required maxLength={320} placeholder="shop.example.com" className={`${INPUT} mt-1.5`} />
+              </label>
+            </div>
+            <div className="mt-4">
+              <ConfirmFields
+                reasonHint="The owner of the target disputes the test, waiting for their answer"
+                reasonMaxLength={190}
+                confirmLabel="Place the hold. Runs under it do not start, and a run that is being worked on is paused."
+              />
+            </div>
+            <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2.5 text-sm`}>
+              Place hold
+            </button>
+          </form>
+        ) : (
+          <p className="mt-4 text-xs leading-5 text-slate-500" data-role-note>
+            You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role. Placing, releasing and rejecting a hold need the Ops role or higher.
+          </p>
+        )}
       </section>
 
       <section className={`mt-6 overflow-hidden ${CARD}`}>

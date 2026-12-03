@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, staffCan } from "@/lib/authz";
+import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { prisma } from "@/lib/db";
 import { MAX_ATTEMPTS, SIGN_IN_KIND, SIGN_IN_LIMITS, backoffMinutes, effectiveExpiry } from "@/lib/email-core";
 import { emailMode } from "@/lib/email-sender";
@@ -96,7 +97,9 @@ const ERROR: Record<string, string> = {
 };
 
 export default async function AdminEmailPage({ searchParams }: { searchParams: Promise<Search> }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
+  // Every role reads the mail console; its buttons need the Ops role (S3d).
+  const can = staffCan(admin.role);
   const params = await searchParams;
   const filter = FILTERS.find((entry) => entry.key === params.status) ?? null;
   const page = pageFrom(params.page);
@@ -187,21 +190,35 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
         <StatusChip tone={mode === "resend" ? "good" : mode === "dev-log" ? "wait" : "bad"}>
           {mode === "resend" ? "Provider: Resend" : mode === "dev-log" ? "Local log, nothing leaves this machine" : "No mail provider configured"}
         </StatusChip>
-        <form action={sendTestMailAction}>
-          <button type="submit" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>
-            <Icon name="outgoing_mail" size={16} />
-            Send me a test mail
-          </button>
-        </form>
-        <form action={flushEmailAction}>
-          <button type="submit" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
-            <Icon name="send" size={16} />
-            Run the mail job now
-          </button>
-        </form>
+        {can("email.test") ? (
+          <form action={sendTestMailAction}>
+            <button type="submit" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>
+              <Icon name="outgoing_mail" size={16} />
+              Send me a test mail
+            </button>
+          </form>
+        ) : null}
+        {can("email.flush") ? (
+          <form action={flushEmailAction}>
+            <button type="submit" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
+              <Icon name="send" size={16} />
+              Run the mail job now
+            </button>
+          </form>
+        ) : null}
       </PageHeader>
 
       <FlashFromParams params={params} ok={ok} error={ERROR} />
+
+      {can("email.flush") ? null : (
+        <p data-role-note className={`mt-6 flex items-start gap-3 ${CARD} px-4 py-3 text-xs leading-5 text-slate-600`}>
+          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
+          <span>
+            You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role, which reads this page. Retrying mail, the mail job, the suppression list, sign-in limits and test
+            mails need the Ops role or higher.
+          </span>
+        </p>
+      )}
 
       <section className={`mt-6 ${CARD}`} aria-label="Mail status">
         <div className="divide-y divide-slate-100">
@@ -347,7 +364,7 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
                         {expiry && (message.status === "pending" || message.status === "failed") ? <p>{`${expired ? "Its content expired" : "Content expires"} ${utc(expiry)}`}</p> : null}
                       </td>
                       <td className="px-4 py-3">
-                        {canRetry ? (
+                        {canRetry && can("email.retry") ? (
                           <form action={retryEmailAction}>
                             <input type="hidden" name="id" value={message.id} />
                             <button type="submit" className={`${BTN_SECONDARY} px-3 py-1.5 text-xs`}>
@@ -415,12 +432,16 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500">{utc(entry.createdAt)}</td>
                       <td className="px-4 py-3 text-xs text-slate-500">{entry.source || "manual"}</td>
                       <td className="px-4 py-3">
-                        <form action={removeSuppressionAction}>
-                          <input type="hidden" name="email" value={entry.email} />
-                          <button type="submit" className={`${BTN_SECONDARY} px-3 py-1.5 text-xs`}>
-                            Remove
-                          </button>
-                        </form>
+                        {can("email.suppression.remove") ? (
+                          <form action={removeSuppressionAction}>
+                            <input type="hidden" name="email" value={entry.email} />
+                            <button type="submit" className={`${BTN_SECONDARY} px-3 py-1.5 text-xs`}>
+                              Remove
+                            </button>
+                          </form>
+                        ) : (
+                          <span className="text-xs text-slate-400">Ops role</span>
+                        )}
                       </td>
                     </tr>
                   ))}
@@ -440,21 +461,25 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
           hours stop counting for one address, and its owner can ask for a new link at once. Links that were sent keep working until they expire. The limit per network address
           does not change.
         </p>
-        <form action={resetSignInLimitAction} className={`mt-4 max-w-xl ${CARD} p-5`}>
-          <label className="block">
-            <span className={FIELD_LABEL}>Address</span>
-            <input name="email" type="email" required maxLength={190} autoComplete="off" placeholder="owner@example.com" className={`${INPUT} mt-1.5`} />
-          </label>
-          <div className="mt-4">
-            <ConfirmFields
-              reasonHint="The owner wrote to support: somebody keeps asking for links to this address"
-              confirmLabel="Reset the sign-in limit of this address. Its owner can ask for a new link at once."
-            />
-          </div>
-          <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2.5 text-sm`}>
-            Reset the limit
-          </button>
-        </form>
+        {can("email.sign_in_limit.reset") ? (
+          <form action={resetSignInLimitAction} className={`mt-4 max-w-xl ${CARD} p-5`}>
+            <label className="block">
+              <span className={FIELD_LABEL}>Address</span>
+              <input name="email" type="email" required maxLength={190} autoComplete="off" placeholder="owner@example.com" className={`${INPUT} mt-1.5`} />
+            </label>
+            <div className="mt-4">
+              <ConfirmFields
+                reasonHint="The owner wrote to support: somebody keeps asking for links to this address"
+                confirmLabel="Reset the sign-in limit of this address. Its owner can ask for a new link at once."
+              />
+            </div>
+            <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2.5 text-sm`}>
+              Reset the limit
+            </button>
+          </form>
+        ) : (
+          <p className="mt-4 text-xs leading-5 text-slate-500">A reset needs the Ops role or higher.</p>
+        )}
       </section>
     </div>
   );

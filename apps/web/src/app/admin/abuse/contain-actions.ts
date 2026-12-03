@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { normalizeTarget } from "@/lib/abuse";
 import { audit } from "@/lib/audit";
-import { requireAdmin, type AdminIdentity } from "@/lib/authz";
+import { requireAdmin, requireStaffAction, type AdminIdentity } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { supportEmail } from "@/lib/email-sender";
 import { notify } from "@/lib/notifications";
@@ -15,7 +15,7 @@ import { HOLDS, appendLine, back, field, landing, oneOf, stamp, ticketOrBack, ti
 
 // Containment from the abuse desk (docs/ABUSE-RESPONSE.md step 5): stop a run, stop
 // every run on an address, place a hold, lift or reject one, withdraw the report of a
-// finished run. Each action: requireAdmin() first, a written reason and an explicit tick,
+// finished run. Each action: requireAdmin() first and the Ops role (S3d), a written reason and an explicit tick,
 // the change through the module that owns it (which writes its own audit rows), and in
 // the same request the stop time, a line of "action taken" and an audit row on the ticket.
 
@@ -60,6 +60,7 @@ async function recordStops(ticket: Ticket, admin: AdminIdentity, stops: StoppedR
 
 export async function stopRunAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "run.kill");
   const ticket = await ticketOrBack(field(formData, "id"));
   const path = ticketPath(ticket.id);
   if (ticket.status === "closed") back(path, "error", "closed");
@@ -79,6 +80,7 @@ export async function stopRunAction(formData: FormData) {
 
 export async function stopAddressAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "run.kill_address");
   const ticket = await ticketOrBack(field(formData, "id"));
   const path = ticketPath(ticket.id);
   if (ticket.status === "closed") back(path, "error", "closed");
@@ -104,6 +106,7 @@ export async function stopAddressAction(formData: FormData) {
  */
 export async function withdrawReportAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "report.withdraw");
   const ticket = await ticketOrBack(field(formData, "id"));
   const path = ticketPath(ticket.id);
   if (ticket.status === "closed") back(path, "error", "closed");
@@ -172,6 +175,7 @@ export async function withdrawReportAction(formData: FormData) {
 
 export async function placeHoldAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "hold.place");
   // From a ticket the scope comes from the ticket itself. On the holds page staff name it.
   const ticketId = field(formData, "ticketId");
   const ticket = ticketId ? await ticketOrBack(ticketId) : null;
@@ -227,6 +231,7 @@ export async function placeHoldAction(formData: FormData) {
 
 export async function resolveHoldAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "hold.resolve");
   // Decided from a ticket or from the holds page: the answer goes back to where it was asked.
   const ticketId = field(formData, "ticketId");
   const from = ticketId ? await prisma.abuseTicket.findUnique({ where: { id: ticketId }, select: { id: true } }) : null;

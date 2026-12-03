@@ -3,14 +3,30 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { audit } from "@/lib/audit";
-import { requireAdmin } from "@/lib/authz";
+import { requireAdmin, requireStaffAction } from "@/lib/authz";
 import { prisma } from "@/lib/db";
+import { approveMoneyApproval, isApprovalError, rejectMoneyApproval, requestMoneyApproval } from "@/lib/money-approvals";
+import { needsSecondApprover } from "@/lib/staff-roles";
 import { refundTopup, resyncStripePayment } from "@/lib/stripe-payments";
-import { acknowledgeFailedRefund, adjustWallet, decideCleanCredit, isWalletError } from "@/lib/wallet";
+import {
+  acknowledgeFailedRefund,
+  adjustWallet,
+  decideCleanCredit,
+  isWalletError,
+  previewAdjustment,
+  previewCleanCredit,
+  previewRefund,
+} from "@/lib/wallet";
 
-// Staff actions on money. Each one starts with requireAdmin() and leaves an audit row:
-// refunds, adjustments, clean-credit decisions and handled failed refunds write theirs in
-// the same transaction as the change (in wallet.ts), the re-sync writes its own here.
+// Staff actions on money. Each one starts with requireAdmin() and the role check (S3d), and
+// leaves an audit row: refunds, adjustments, clean-credit decisions and handled failed refunds
+// write theirs in the same transaction as the change (in wallet.ts), the re-sync writes its own
+// here, and a request for a second approver writes money.approval.request.
+//
+// Up to $100 the Ops and Admin roles refund, adjust and approve a clean credit at once. Above
+// $100, either way, the same form writes a request instead ("Waiting for a second approver."),
+// after the same checks as the real action, and nothing moves until a different person with the
+// Admin role approves it below (src/lib/money-approvals.ts).
 
 const DONE = "/admin/payments?ok=";
 const FAILED = "/admin/payments?error=";
@@ -28,6 +44,26 @@ function cents(value: string, signed = false): number | null {
 }
 
 function errorCode(error: unknown): string {
+  if (isApprovalError(error)) {
+    switch (error.code) {
+      case "OWN_REQUEST":
+        return "own-request";
+      case "OWN_ACCOUNT":
+        return "own-account";
+      case "LAPSED":
+        return "approval-lapsed";
+      case "ALREADY_REQUESTED":
+        return "approval-pending";
+      case "NOTE_REQUIRED":
+        return "reject-note";
+      case "NOT_FOUND":
+      case "NOT_PENDING":
+      case "ROLE":
+        return "approval-gone";
+      default:
+        return "failed";
+    }
+  }
   if (!isWalletError(error)) return "failed";
   switch (error.code) {
     case "REFUND_EXCEEDS":
@@ -48,6 +84,8 @@ function errorCode(error: unknown): string {
       return "already-decided";
     case "USER_NOT_FOUND":
       return "no-customer";
+    case "APPROVAL_NOT_PENDING":
+      return "approval-gone";
     case "PAYMENT_NOT_FOUND":
     case "REFUND_NOT_FOUND":
       return "not-found";
@@ -56,9 +94,14 @@ function errorCode(error: unknown): string {
   }
 }
 
+function logUnexpected(what: string, error: unknown) {
+  if (!isWalletError(error) && !isApprovalError(error)) console.error(`[admin] ${what} failed:`, error instanceof Error ? error.message : error);
+}
+
 /** Return unused credit of one top-up: to the card for a Stripe payment, off the balance for any other. */
 export async function refundPaymentAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "payment.refund");
   const paymentId = text(formData, "paymentId", 64);
   const reason = text(formData, "reason");
   const typed = text(formData, "amountUsd", 20);
@@ -69,10 +112,18 @@ export async function refundPaymentAction(formData: FormData) {
 
   let target = `${FAILED}failed`;
   try {
-    const outcome = await refundTopup({ paymentId, amountCents, reason, actor: admin.actor });
-    target = outcome.status === "succeeded" ? `${DONE}refunded` : `${FAILED}refund-not-sent`;
+    // The amount is fixed here ("empty" is all that is unused now), so the refund that follows,
+    // or the one a second approver allows, is exactly this amount.
+    const preview = await previewRefund({ paymentId, amountCents });
+    if (needsSecondApprover(preview.amountCents)) {
+      await requestMoneyApproval({ kind: "refund", userId: preview.userId, paymentId, amountCents: preview.amountCents, reason, requester: admin });
+      target = `${DONE}approval-requested`;
+    } else {
+      const outcome = await refundTopup({ paymentId, amountCents: preview.amountCents, reason, actor: admin.actor, actorUserId: admin.userId });
+      target = outcome.status === "succeeded" ? `${DONE}refunded` : `${FAILED}refund-not-sent`;
+    }
   } catch (error) {
-    if (!isWalletError(error)) console.error("[admin] refund failed:", error instanceof Error ? error.message : error);
+    logUnexpected("refund", error);
     target = `${FAILED}${errorCode(error)}`;
   }
   revalidatePath("/admin/payments");
@@ -82,6 +133,7 @@ export async function refundPaymentAction(formData: FormData) {
 /** Ask Stripe what became of a payment that is still pending and bring ours in line. */
 export async function resyncPaymentAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "payment.resync");
   const paymentId = text(formData, "paymentId", 64);
   const payment = paymentId ? await prisma.payment.findUnique({ where: { id: paymentId } }) : null;
   if (!payment) redirect(`${FAILED}not-found`);
@@ -116,6 +168,7 @@ export async function resyncPaymentAction(formData: FormData) {
 /** Add or remove credit by hand. The reason is shown to the customer in their ledger. */
 export async function adjustWalletAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "wallet.adjust");
   const email = text(formData, "email", 200).toLowerCase();
   const amountCents = cents(text(formData, "amountUsd", 20), true);
   const reason = text(formData, "reason");
@@ -126,9 +179,15 @@ export async function adjustWalletAction(formData: FormData) {
 
   let target = `${DONE}adjusted`;
   try {
-    await adjustWallet({ userId: user.id, amountCents, reason, actor: admin.actor, actorUserId: admin.userId });
+    if (needsSecondApprover(amountCents)) {
+      await previewAdjustment({ userId: user.id, amountCents, actor: admin.actor, actorUserId: admin.userId });
+      await requestMoneyApproval({ kind: "adjustment", userId: user.id, amountCents, reason, requester: admin });
+      target = `${DONE}approval-requested`;
+    } else {
+      await adjustWallet({ userId: user.id, amountCents, reason, actor: admin.actor, actorUserId: admin.userId });
+    }
   } catch (error) {
-    if (!isWalletError(error)) console.error("[admin] adjustment failed:", error instanceof Error ? error.message : error);
+    logUnexpected("adjustment", error);
     target = `${FAILED}${errorCode(error)}`;
   }
   revalidatePath("/admin/payments");
@@ -138,6 +197,7 @@ export async function adjustWalletAction(formData: FormData) {
 /** A failed card refund was dealt with (refunded again, or paid another way): take it out of the queue. */
 export async function handleFailedRefundAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "payment.refund.handled");
   const refundId = text(formData, "refundId", 64);
   const note = text(formData, "note", 500);
   if (!refundId) redirect(`${FAILED}not-found`);
@@ -154,9 +214,14 @@ export async function handleFailedRefundAction(formData: FormData) {
   redirect(target);
 }
 
-/** Approve or decline a clean-result credit that is above the review threshold. */
+/**
+ * Approve or decline a clean-result credit that is above the review threshold. Approving moves
+ * money: above $100 it is a request for a second approver. Declining moves nothing and acts at
+ * once, unless a request to approve the credit is waiting: then that request is decided first.
+ */
 export async function decideCleanCreditAction(formData: FormData) {
   const admin = await requireAdmin();
+  await requireStaffAction(admin, "clean_credit.decide");
   const refundId = text(formData, "refundId", 64);
   const decision = text(formData, "decision", 20);
   const note = text(formData, "note", 500);
@@ -165,9 +230,60 @@ export async function decideCleanCreditAction(formData: FormData) {
 
   let target = decision === "approve" ? `${DONE}credit-approved` : `${DONE}credit-declined`;
   try {
-    await decideCleanCredit({ refundId, approve: decision === "approve", actor: admin.actor, actorUserId: admin.userId, note: note || undefined });
+    const preview = await previewCleanCredit({ refundId, actor: admin.actor, actorUserId: admin.userId });
+    const waiting = await prisma.moneyApproval.findFirst({ where: { kind: "clean_credit", refundId, status: "pending", expiresAt: { gt: new Date() } }, select: { id: true } });
+    if (decision === "approve" && needsSecondApprover(preview.amountCents)) {
+      await requestMoneyApproval({ kind: "clean_credit", userId: preview.userId, refundId, amountCents: preview.amountCents, reason: note, requester: admin });
+      target = `${DONE}approval-requested`;
+    } else if (waiting) {
+      target = `${FAILED}approval-pending`;
+    } else {
+      await decideCleanCredit({ refundId, approve: decision === "approve", actor: admin.actor, actorUserId: admin.userId, note: note || undefined });
+    }
   } catch (error) {
-    if (!isWalletError(error)) console.error("[admin] clean credit decision failed:", error instanceof Error ? error.message : error);
+    logUnexpected("clean credit decision", error);
+    target = `${FAILED}${errorCode(error)}`;
+  }
+  revalidatePath("/admin/payments");
+  redirect(target);
+}
+
+/**
+ * A second person approves a money action above $100: the money moves now, with the approver as
+ * actor and both names in the audit row. The person who asked is refused, whatever their role.
+ */
+export async function approveMoneyAction(formData: FormData) {
+  const admin = await requireAdmin();
+  await requireStaffAction(admin, "money.approval.approve");
+  const approvalId = text(formData, "approvalId", 64);
+  if (!approvalId) redirect(`${FAILED}approval-gone`);
+
+  let target = `${FAILED}failed`;
+  try {
+    const { result } = await approveMoneyApproval({ approvalId, approver: admin });
+    target = result === "refund-not-sent" ? `${FAILED}approved-not-sent` : `${DONE}${result}`;
+  } catch (error) {
+    logUnexpected("approval", error);
+    target = `${FAILED}${errorCode(error)}`;
+  }
+  revalidatePath("/admin/payments");
+  redirect(target);
+}
+
+/** Reject a money action that waits for a second approver. Nothing moves. A note is required. */
+export async function rejectMoneyAction(formData: FormData) {
+  const admin = await requireAdmin();
+  await requireStaffAction(admin, "money.approval.reject");
+  const approvalId = text(formData, "approvalId", 64);
+  const note = text(formData, "note", 500);
+  if (!approvalId) redirect(`${FAILED}approval-gone`);
+  if (note.length < 3) redirect(`${FAILED}reject-note`);
+
+  let target = `${DONE}approval-rejected`;
+  try {
+    await rejectMoneyApproval({ approvalId, approver: admin, note });
+  } catch (error) {
+    logUnexpected("rejection", error);
     target = `${FAILED}${errorCode(error)}`;
   }
   revalidatePath("/admin/payments");

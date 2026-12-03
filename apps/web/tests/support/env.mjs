@@ -72,8 +72,11 @@ export const APP_ENV = {
   ALLOW_DEV_ADMIN: "0",
   DEMO_MODE: "0",
   DEV_DELIVERY_CODE: "",
-  // The seeded admin plus one that does not exist until its first sign-in.
+  // Staff, one list per role (S3d). ADMIN: the seeded admin plus one that does not exist until
+  // its first sign-in. OPS and SUPPORT: one account each, created by their first sign-in.
   ADMIN_EMAILS: "admin@hackmywebsite.test,second-admin@e2e.test",
+  OPS_EMAILS: "ops@e2e.test",
+  SUPPORT_EMAILS: "support@e2e.test",
   // Jobs run only when a test asks for them (tests/support/jobs.mjs).
   SCHEDULER_DISABLED: "1",
   // Test-only signing secret for Resend webhooks (svix format). Not a real secret.
@@ -97,8 +100,16 @@ export const TEST = {
   databaseUrl: APP_ENV.DATABASE_URL,
   adminEmail: "admin@hackmywebsite.test",
   secondAdminEmail: "second-admin@e2e.test",
-  /** Every address on the stack's ADMIN_EMAILS: staff, who must pass a second factor (S3c). */
-  staffEmails: APP_ENV.ADMIN_EMAILS.split(",").map((value) => value.trim().toLowerCase()).filter(Boolean),
+  /** The staff account with the Ops role (OPS_EMAILS, S3d). */
+  opsEmail: "ops@e2e.test",
+  /** The staff account with the Support role (SUPPORT_EMAILS, S3d). */
+  supportEmail: "support@e2e.test",
+  /** Every address on one of the stack's staff lists: staff, who must pass a second factor (S3c), whatever their role. */
+  staffEmails: [APP_ENV.ADMIN_EMAILS, APP_ENV.OPS_EMAILS, APP_ENV.SUPPORT_EMAILS]
+    .join(",")
+    .split(",")
+    .map((value) => value.trim().toLowerCase())
+    .filter(Boolean),
   /**
    * The authenticator key of the staff test accounts (tests/support/staff-2fa.mjs). A fixed
    * test value, not a real secret: base32, 160 bits, like the keys the app makes.
