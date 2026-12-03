@@ -19,7 +19,7 @@ register(
 );
 const pricing = await import("../../src/lib/pricing.ts");
 const { MARKUP, MAX_BUDGET_CENTS, MIN_BUDGET_CENTS, budgetProblem, internalCapCents, isCleanResult } = pricing;
-const { ON_REQUEST, PACKAGES, RETEST_DAYS, formatPrice, packageForTier, priceLabel, retestDeadline, testLabel } = await import("../../src/lib/packages.ts");
+const { ON_REQUEST, PACKAGES, RETEST_DAYS, formatPrice, needsExpertReview, packageForTier, priceLabel, retestDeadline, testLabel } = await import("../../src/lib/packages.ts");
 const assessments = await import("../../src/lib/assessments.ts");
 const {
   ASSESSMENT_TIERS,
@@ -105,6 +105,21 @@ test("a Pentest and a Deep test include one free retest for 30 days after comple
   for (const entry of PACKAGES) {
     const named = entry.contents.some((line) => line === "One free retest of the same domain, started within 30 days after the test completes");
     assert.equal(named, entry.retestDays !== null, `${entry.tier}: the card names the retest exactly when the package has one`);
+  }
+});
+
+test("only a Deep test waits for an expert review, and its card says so and names the call", () => {
+  assert.deepEqual(PACKAGES.map((entry) => [entry.tier, entry.expertReview, needsExpertReview(entry.tier)]), [
+    ["RECON", false, false],
+    ["PENTEST", false, false],
+    ["DEEP", true, true],
+  ]);
+  assert.equal(needsExpertReview("deep"), false, "only the exact tier");
+  const deep = packageForTier("DEEP");
+  assert.ok(deep.contents.includes("A person on our team reviews every finding before the report is released to you, also for the retest"));
+  assert.ok(deep.contents.includes("With the released report, a link to plan a call with us about it"));
+  for (const entry of PACKAGES.filter((item) => !item.expertReview)) {
+    assert.ok(!entry.contents.some((line) => /review|call/i.test(line)), `${entry.tier}: no review or call is promised`);
   }
 });
 

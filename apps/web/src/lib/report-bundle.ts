@@ -290,7 +290,8 @@ export type IssueResult =
   | { status: "ok"; deliveryId: string; expiresAt: Date; mail: MailOutcome; runId: string; userId: string }
   | { status: "exists" }
   | { status: "missing" }
-  | { status: "limited"; retryAt: Date };
+  | { status: "limited"; retryAt: Date }
+  | { status: "review" };
 
 /** New codes a customer asked for in the last hour. The first code of a report, issued when it was sealed, does not count. */
 async function reissuesInLastHour(client: Pick<typeof prisma, "deliveryCode">, bundleId: string, now: Date) {
@@ -325,6 +326,9 @@ async function issueDeliveryCode(bundleId: string, options: IssueOptions): Promi
   const { run } = bundle;
   // No code, for the owner or through staff, for a run that did not end with a report.
   if (!runHasReport(run.status)) return { status: "missing" };
+  // Nor for a Deep report whose expert review has not released it yet (src/lib/deep-review.ts).
+  const review = await prisma.runReview.findUnique({ where: { runId: run.id }, select: { status: true } });
+  if (review && review.status !== "released") return { status: "review" };
 
   const issued = await prisma.$transaction(async (tx) => {
     const locked = await tx.$queryRaw<Array<{ id: string }>>`SELECT id FROM \`ReportBundle\` WHERE id = ${bundleId} FOR UPDATE`;
@@ -459,6 +463,8 @@ export async function withdrawReportForRun(input: { runId: string; reason: strin
     if (locked.length === 0) return false;
     const codes = await tx.deliveryCode.deleteMany({ where: { bundleId: bundle.id } });
     await tx.reportBundle.delete({ where: { id: bundle.id } });
+    // An expert review that waits for this report has nothing left to release (src/lib/deep-review.ts).
+    await tx.runReview.updateMany({ where: { runId: input.runId, status: "waiting" }, data: { status: "withdrawn" } });
     await audit({
       tx,
       actor: input.actor,

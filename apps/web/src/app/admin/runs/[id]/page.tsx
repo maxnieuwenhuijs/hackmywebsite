@@ -3,12 +3,14 @@ import { notFound } from "next/navigation";
 import { recordStaffView, requireAdmin, staffCan } from "@/lib/authz";
 import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { formatEur } from "@/lib/pricing";
-import { isOpenStatus, isWorkingStatus } from "@/lib/assessments";
+import { cleanFindings, isOpenStatus, isWorkingStatus } from "@/lib/assessments";
+import { prisma } from "@/lib/db";
+import { needsExpertReview } from "@/lib/packages";
 import { StatusChip } from "@/app/(portal)/assessments/status-chip";
 import { Icon } from "@/components/icon";
 import { ConfirmFields } from "@/components/admin/ui";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
-import { killByIpAction, killRunAction, placeHoldAction, resolveHoldAction, stopRunAction } from "../actions";
+import { killByIpAction, killRunAction, placeHoldAction, releaseReviewAction, resolveHoldAction, stopRunAction } from "../actions";
 import { loadRunDossier } from "../dossier";
 
 export const dynamic = "force-dynamic";
@@ -28,6 +30,13 @@ const DONE: Record<string, string> = {
   "hold-reason": "Nothing was done: write a reason of at least 10 characters. It goes into the audit log.",
   "hold-decided": "That hold was already decided. Nothing changed.",
   "hold-missing": "That hold does not exist any more.",
+  "review-released": "The report is released. The customer gets the code to open it and a mail with a link to plan a call about it.",
+  "review-confirm": "Nothing was released: tick that you reviewed every finding first.",
+  "review-note": "Nothing was released: write what you checked, at least 10 characters. It goes into the audit log.",
+  "review-already": "This review was already released. Nothing changed.",
+  "review-missing": "This run has no review waiting.",
+  "review-own-account": "Nothing was released: this test is on your own account. Ask another member of staff to review it.",
+  "review-no-report": "Nothing was released: the sealed report of this run is gone, so there is nothing to release.",
 };
 
 function utc(value: string | null): string {
@@ -80,6 +89,12 @@ export default async function AdminRunDossierPage({
   await recordStaffView(admin, { kind: "run", id: dossier.run.id, userId: dossier.customer.userId });
 
   const { run, customer, authorization, ownership, worker, scanner, egress, stop, holds, report, timeline } = dossier;
+  // The expert review of a Deep test: the findings for the roles that may release it, while it waits, and the
+  // reviewer's note once released. Neither is part of the dossier, so neither goes into its export.
+  const review = run.review;
+  const reviewRow = review ? await prisma.run.findUnique({ where: { id: run.id }, select: { findings: true, review: { select: { note: true } } } }) : null;
+  const reviewFindings = review?.status === "waiting" && can("run.review") ? cleanFindings(reviewRow?.findings) : [];
+  const reviewNote = reviewRow?.review?.note ?? null;
   const open = isOpenStatus(run.status);
   const working = isWorkingStatus(run.status);
   const openHolds = holds.filter((hold) => hold.status === "open");
@@ -166,6 +181,95 @@ export default async function AdminRunDossierPage({
           ]}
         />
       </Section>
+
+      {needsExpertReview(run.tier) ? (
+        <div id="review">
+          <Section
+            title="Expert review"
+            hint="The report of a Deep test, and of its free retest, goes to the customer only after a member of staff with the Ops or Admin role has reviewed its findings and released it here."
+          >
+            {!review ? (
+              <p className="text-sm text-slate-600" data-review="none">
+                {open ? "When this run ends with a report, the report waits here for its review." : "Nothing to review: this run did not end with a report."}
+              </p>
+            ) : review.status === "waiting" ? (
+              <div className="space-y-4" data-review="waiting">
+                <p className="text-sm leading-6 text-slate-700">
+                  Waiting since {utc(review.waitingSince)}. The customer has been told that a person on our team reviews the findings, and the report is held: no
+                  delivery code can be issued for it until it is released here.
+                </p>
+                {can("run.review") ? (
+                  <>
+                    <div className="overflow-x-auto rounded-[2px] border border-slate-200">
+                      <table className="w-full min-w-[640px] text-left text-sm">
+                        <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
+                          <tr>
+                            <th className="px-4 py-2.5">Severity</th>
+                            <th className="px-4 py-2.5">Status</th>
+                            <th className="px-4 py-2.5">Finding</th>
+                            <th className="px-4 py-2.5">Endpoint</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {reviewFindings.length === 0 ? (
+                            <tr><td className="px-4 py-4 text-sm text-slate-500" colSpan={4}>The scanner reported no findings for this run.</td></tr>
+                          ) : (
+                            reviewFindings.map((finding, index) => (
+                              <tr key={`${finding.title}-${index}`} data-review-finding>
+                                <td className="px-4 py-2.5 text-xs capitalize text-slate-700">{finding.severity}</td>
+                                <td className="px-4 py-2.5 text-xs capitalize text-slate-600">{finding.status}</td>
+                                <td className="px-4 py-2.5 text-slate-800">{finding.title}</td>
+                                <td className="break-all px-4 py-2.5 font-mono text-[11px] text-slate-500">{finding.endpoint || "not recorded"}</td>
+                              </tr>
+                            ))
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="text-xs leading-5 text-slate-500">
+                      Every finding as the scanner reported it, with title, severity, status and endpoint. The evidence is in the sealed report, which only the customer
+                      can open. Compare the findings with the request log of the run before you release.
+                    </p>
+                    <form action={releaseReviewAction} className="space-y-3" data-review-release>
+                      <input type="hidden" name="runId" value={run.id} />
+                      <label className={LABEL}>
+                        What you checked
+                        <textarea name="note" required minLength={10} maxLength={2000} rows={4} className={INPUT} />
+                      </label>
+                      <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
+                        <input type="checkbox" name="confirm" required className="mt-0.5" />
+                        <span>I reviewed every finding of this test, and its report may go to the customer.</span>
+                      </label>
+                      <button className={`${BTN_PRIMARY} px-3 py-2 text-xs`} type="submit">Release the report</button>
+                      <p className="text-xs leading-5 text-slate-500">
+                        The customer then gets the code to open the report and a mail with a link to plan a call about it. Your note stays with staff and in the
+                        audit trail. Nobody releases the review of a test on their own account.
+                      </p>
+                    </form>
+                  </>
+                ) : (
+                  <p className="text-sm text-slate-600">Reviewing and releasing need the Ops role or higher.</p>
+                )}
+              </div>
+            ) : review.status === "withdrawn" ? (
+              <p className="text-sm text-slate-600" data-review="withdrawn">
+                The report was withdrawn while it waited for its review, so there is nothing to release. Waited since {utc(review.waitingSince)}.
+              </p>
+            ) : (
+              <div data-review="released">
+                <Facts
+                  rows={[
+                    ["Released", utc(review.releasedAt)],
+                    ["By", review.releasedBy],
+                    ["Waited since", utc(review.waitingSince)],
+                    ["What was checked", reviewNote],
+                  ]}
+                />
+              </div>
+            )}
+          </Section>
+        </div>
+      ) : null}
 
       <Section
         title="Authorization record"

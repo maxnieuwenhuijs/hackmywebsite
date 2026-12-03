@@ -204,6 +204,24 @@ export function absoluteUrl(base: string, href: string): string | null {
   return `${origin}${target}`;
 }
 
+/**
+ * A mail link to one address, with at most a subject: "mailto:support@example.com?subject=Call%20about%20x".
+ * Returns the link as it may go into a mail, or null for anything else (more addresses, other fields,
+ * line breaks). absoluteUrl() stays http(s) only; this is the one other kind of link a mail may carry.
+ */
+export function mailtoLink(href: string): string | null {
+  const match = String(href ?? "").trim().match(/^mailto:([^\s@?&,;<>"]+@[^\s@?&,;<>"]+)(?:\?subject=([^\s&#]*))?$/i);
+  if (!match) return null;
+  let subject = "";
+  try {
+    subject = match[2] === undefined ? "" : decodeURIComponent(match[2]);
+  } catch {
+    return null;
+  }
+  if (/[\r\n]/.test(subject) || subject.length > 200) return null;
+  return `mailto:${match[1]}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+}
+
 // ---------------------------------------------------------------- template
 
 export type MailContent = {
@@ -268,7 +286,10 @@ export function renderEmail(content: MailContent, brand: MailBrand): { html: str
     : "";
   const ctaHtml = cta
     ? `<p style="margin:24px 0 0"><a href="${escapeHtml(cta.href)}" style="display:inline-block;background:${BUTTON};color:#ffffff;padding:12px 18px;font-size:14px;font-weight:600;text-decoration:none;border-radius:2px">${escapeHtml(cta.label)}</a></p>` +
-      `<p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">Button not working? Copy this link into your browser:<br><span style="word-break:break-all;color:${BODY}">${escapeHtml(cta.href)}</span></p>`
+      // A mail link is not pasted into a browser: the mail that carries one names its address in the text.
+      (/^mailto:/i.test(cta.href)
+        ? ""
+        : `<p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">Button not working? Copy this link into your browser:<br><span style="word-break:break-all;color:${BODY}">${escapeHtml(cta.href)}</span></p>`)
     : "";
 
   const html =

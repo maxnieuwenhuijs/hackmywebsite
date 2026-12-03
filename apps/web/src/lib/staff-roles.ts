@@ -8,7 +8,8 @@
 //   OPS      OPS_EMAILS      also the operational actions (stop runs, holds, quarantine,
 //                            verification decisions, mail, switching a worker off and on, a
 //                            customer's change of sign-in address, the steps of an account
-//                            deletion) and the money actions up to €100
+//                            deletion, releasing a Deep report after its expert review) and the
+//                            money actions up to €100
 //   ADMIN    ADMIN_EMAILS    everything: settings (workers, address ranges), approving money
 //                            actions above €100, overriding the refund rule of a deletion and
 //                            resetting another staff member's second factor
@@ -87,6 +88,8 @@ export const STAFF_ACTIONS = {
   "hold.resolve": "OPS",
   "report.withdraw": "OPS",
   "delivery.reissue": "OPS",
+  // The expert review of a Deep test (src/lib/deep-review.ts): its report is released by Ops or Admin.
+  "run.review": "OPS",
 
   // Source addresses: quarantine and release are containment, ranges are settings.
   "egress.ip.quarantine": "OPS",
@@ -174,6 +177,7 @@ export const STAFF_ACTION_LABELS: Record<StaffAction, string> = {
   "hold.resolve": "Releasing or rejecting a hold",
   "report.withdraw": "Withdrawing a report",
   "delivery.reissue": "Sending a new delivery code",
+  "run.review": "Releasing the report of a Deep test after its expert review",
   "egress.ip.quarantine": "Quarantining an address",
   "egress.ip.release": "Releasing an address",
   "egress.pool.quarantine": "Quarantining a range",

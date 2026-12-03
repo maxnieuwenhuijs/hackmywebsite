@@ -3,7 +3,8 @@
 // One price per test, excluding VAT, and one invoice per test that a business can buy. This file is the
 // single source of the packages: the new-test page, the checkout, the hold, the swarm's internal budget
 // (the price divided by the markup, pricing.ts), the charge at the end and the copy all read it. A Pentest
-// and a Deep test include one free retest (retestDays, src/lib/retests.ts).
+// and a Deep test include one free retest (retestDays, src/lib/retests.ts). The report of a Deep test, its
+// retest included, is released after an expert review by staff (expertReview, src/lib/deep-review.ts).
 //
 // Pure and without imports on purpose: the unit tests load it directly and client components may
 // import it without pulling in server code.
@@ -30,6 +31,11 @@ export type TestPackage = {
    * the same domain and package, nothing held and nothing charged. Null: the package has no retest.
    */
   retestDays: number | null;
+  /**
+   * The report is held until a member of staff with the Ops or Admin role has reviewed the findings and released it,
+   * and the released report comes with a link to plan a call about it (src/lib/deep-review.ts).
+   */
+  expertReview: boolean;
   summary: string;
   contents: string[];
 };
@@ -50,6 +56,7 @@ export const PACKAGES: TestPackage[] = [
     priceCents: 24_900,
     fromPrice: false,
     retestDays: null,
+    expertReview: false,
     summary: "Maps the outside of the site and runs light checks, without exploitation.",
     contents: [
       "A map of the pages, routes and endpoints the site exposes",
@@ -65,6 +72,7 @@ export const PACKAGES: TestPackage[] = [
     priceCents: 99_000,
     fromPrice: false,
     retestDays: RETEST_DAYS,
+    expertReview: false,
     summary: "The swarm actively tests access control, injection, sessions, APIs and business logic, read-only.",
     contents: [
       "The full agent swarm, without changing data on the site",
@@ -80,11 +88,14 @@ export const PACKAGES: TestPackage[] = [
     priceCents: 249_000,
     fromPrice: true,
     retestDays: RETEST_DAYS,
+    expertReview: true,
     summary: "As Pentest, plus proof of impact on test objects the agents create themselves, with your consent.",
     contents: [
       "Everything in the Pentest",
       "Proof of impact: the agents may change objects they create themselves, and revert them",
       "Only with your explicit consent for tests that change data",
+      "A person on our team reviews every finding before the report is released to you, also for the retest",
+      "With the released report, a link to plan a call with us about it",
       RETEST_LINE,
     ],
   },
@@ -131,6 +142,11 @@ export function testLabel(entry: Pick<TestPackage, "testName">, host: string): s
 /** The package name for a run's tier, or the tier itself for a run from before the packages. */
 export function packageName(tier: string): string {
   return packageForTier(tier)?.name ?? tier;
+}
+
+/** Whether the report of a test of this tier waits for an expert review by staff before it is released. */
+export function needsExpertReview(tier: string): boolean {
+  return packageForTier(tier)?.expertReview === true;
 }
 
 /**

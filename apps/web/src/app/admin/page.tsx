@@ -30,6 +30,7 @@ export default async function AdminOverviewPage() {
     workers,
     quarantinedPools,
     quarantinedIps,
+    waitingReviews,
     recent,
   ] = await Promise.all([
     prisma.user.count(),
@@ -47,6 +48,8 @@ export default async function AdminOverviewPage() {
     prisma.worker.findMany({ where: { status: { not: "DISABLED" } }, select: { status: true, lastSeenAt: true } }),
     prisma.egressPool.count({ where: { status: "QUARANTINED" } }),
     prisma.egressIpState.count({ where: { status: "QUARANTINED" } }),
+    // Deep tests whose report is held for its expert review (src/lib/deep-review.ts).
+    prisma.runReview.count({ where: { status: "waiting" } }),
     prisma.run.findMany({
       orderBy: { createdAt: "desc" },
       take: 8,
@@ -84,6 +87,15 @@ export default async function AdminOverviewPage() {
       text: `${plural(openHolds - oldHolds, `${others}hold is`, `${others}holds are`)} waiting for a decision. Held runs do not start.`,
       href: "/admin/abuse/holds",
       action: "Open the holds",
+    });
+  }
+  if (waitingReviews > 0) {
+    attention.push({
+      key: "reviews",
+      tone: "wait",
+      text: `${plural(waitingReviews, "Deep test waits", "Deep tests wait")} for an expert review. ${waitingReviews === 1 ? "Its report goes" : "Their reports go"} to the customer only when someone with the Ops or Admin role releases ${waitingReviews === 1 ? "it" : "them"}.`,
+      href: "/admin/runs?review=waiting",
+      action: "Open the reviews",
     });
   }
   if (stalledRuns > 0) {

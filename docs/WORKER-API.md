@@ -321,6 +321,8 @@ The worker never names a price. It reports its internal cost, and the portal set
 
 All amounts are in euro cents. During the run, `spentCents` in the answer to a progress report is `min(price, ceil(internalCostCents x 12.5))` on the cost so far. It is the meter the customer sees, not a charge. A free retest looks like any run of its package to the worker: the same `customerBudgetCents`, `internalCapCents` and briefing plan as the test it retests, and the claim does not say that it is a retest. Only its charge stays `0`.
 
+The report of a Deep test (and of its retest) is held for an expert review by staff before the customer gets a delivery code (`apps/web/src/lib/deep-review.ts`). Nothing changes for the worker: `complete` answers as for any run, with the charge and the `bundleId`, and the finding titles it sent are what staff review, next to the request log.
+
 A result is clean only when the worker says so in this call, and the portal decides: status `COMPLETE`, an uploaded bundle, `coverage.complete` exactly `true`, and a `findings` array without a confirmed finding of medium severity or higher and without a suspected high or critical one. Findings with status `rejected`, `dismissed`, `false-positive`, `invalid` or `withdrawn` do not count. A finding without a known severity counts as medium, one without a known status as confirmed. Leaving `findings` or `coverage` out of the complete call means: not clean.
 
 ## Stop orders

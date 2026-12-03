@@ -28,7 +28,7 @@ function parseMoment(raw: string): Date | null {
 export default async function AdminRunsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; ip?: string; at?: string; status?: string }>;
+  searchParams: Promise<{ q?: string; ip?: string; at?: string; status?: string; review?: string }>;
 }) {
   await requireAdmin();
   const params = await searchParams;
@@ -37,6 +37,8 @@ export default async function AdminRunsPage({
   const atRaw = (params.at || "").trim().slice(0, 40);
   const at = parseMoment(atRaw);
   const status = (params.status || "").trim().toUpperCase();
+  // Deep tests whose report waits for its expert review (src/lib/deep-review.ts): the overview links here.
+  const reviewWaiting = params.review === "waiting";
 
   const filters: Prisma.RunWhereInput[] = [];
   if (q) {
@@ -62,6 +64,7 @@ export default async function AdminRunsPage({
   }
   if (status === "OPEN") filters.push({ status: { in: [...OPEN_STATUSES] } });
   else if ((STATUSES as string[]).includes(status)) filters.push({ status: status as RunStatus });
+  if (reviewWaiting) filters.push({ review: { status: "waiting" } });
 
   const searching = filters.length > 0;
   const [runs, snapshot] = await Promise.all([
@@ -69,7 +72,7 @@ export default async function AdminRunsPage({
       where: searching ? { AND: filters } : undefined,
       orderBy: { queuedAt: "desc" },
       take: 100,
-      include: { user: { select: { email: true } }, worker: { select: { name: true } } },
+      include: { user: { select: { email: true } }, worker: { select: { name: true } }, review: { select: { status: true } } },
     }),
     queueSnapshot(),
   ]);
@@ -118,6 +121,11 @@ export default async function AdminRunsPage({
           {ip ? `, from ${ip}` : ""}.
         </p>
       ) : null}
+      {reviewWaiting ? (
+        <p className="mt-2 text-xs text-slate-500" data-filter="review-waiting">
+          Deep tests whose report waits for its expert review. Open one to review its findings and release the report.
+        </p>
+      ) : null}
 
       <div className="mt-6 overflow-x-auto rounded-[2px] border border-slate-200 bg-white">
         <table className="w-full min-w-[980px] text-left text-sm">
@@ -160,6 +168,7 @@ export default async function AdminRunsPage({
                           stop && !run.finishedAt ? `stop ordered (${stop.kind})` : null,
                           stop && run.finishedAt ? `stopped (${stop.kind})` : null,
                           run.attempts > 1 ? `attempt ${run.attempts}` : null,
+                          run.review?.status === "waiting" ? "expert review waiting" : null,
                         ]
                           .filter(Boolean)
                           .join(" · ")}

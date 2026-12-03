@@ -749,7 +749,8 @@ export async function completeRun(worker: Worker, runId: string, body: unknown) 
     let announced = false;
     try {
       const delivery = await createDeliveryForBundle(bundle.id);
-      announced = delivery.status === "ok" || delivery.status === "exists";
+      // A Deep report held for its expert review is announced by deep-review.ts, when the run is settled.
+      announced = delivery.status === "ok" || delivery.status === "exists" || delivery.status === "review";
     } catch (error) {
       console.error("[worker-api] delivery failed", error instanceof Error ? error.message : error);
     }

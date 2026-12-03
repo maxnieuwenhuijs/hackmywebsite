@@ -5,6 +5,7 @@ import { notify } from "@/lib/notifications";
 import { formatEur, isCleanResult } from "@/lib/pricing";
 import { supportEmail } from "@/lib/email-sender";
 import { activeReportKey, runHasReport, withdrawReportForRun } from "@/lib/report-bundle";
+import { announceReviewWaiting, openReviewInTx } from "@/lib/deep-review";
 import { currentOwnershipProof, recheckOwnership, type RecheckResult } from "@/lib/verification";
 import { settleRun, type SettleRunInput, type SettleRunResult } from "@/lib/wallet";
 import {
@@ -242,6 +243,8 @@ export async function finishRun(
   // settleRun() refuses a cost that is not a number of cents, zero or more. Callers
   // validate what a worker sends (400), so what arrives here is always acceptable.
   const cost = Number(input.internalCostCents ?? before.internalCostCents);
+  // Set by the settlement transaction: the report of a Deep test waits for its expert review (deep-review.ts).
+  let reviewOpened = false;
   let result: SettleRunResult;
   try {
     result = await settleRun({
@@ -276,6 +279,8 @@ export async function finishRun(
             source: input.source,
           },
         });
+        // With the status change, so a Deep report is never without its review: no code can be issued for it now.
+        reviewOpened = await openReviewInTx(tx, run);
       },
     });
   } catch (error) {
@@ -293,6 +298,8 @@ export async function finishRun(
     reportWithdrawn = await withdrawReport(result.run.id, why, input.actor);
   }
   if (input.notifyCustomer !== false) await announceFinish(result.run, input.customerNote, reportWithdrawn);
+  // The customer hears that a person reviews the findings, and the staff who may release it get a mail.
+  if (reviewOpened) await announceReviewWaiting(result.run, { customer: input.notifyCustomer !== false });
   return { settled: true, run: result.run, chargedCents: result.chargedCents, cleanCreditCents: result.cleanCreditCents };
 }
 

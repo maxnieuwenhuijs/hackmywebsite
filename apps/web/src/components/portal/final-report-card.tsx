@@ -2,6 +2,7 @@ import Link from "next/link";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/authz";
+import { prisma } from "@/lib/db";
 import { finalReportState, formatUtc, reissueDeliveryForOwner, type FinalReportState } from "@/lib/report-bundle";
 import { PARKED_DAYS } from "@/lib/run-lifecycle";
 import { Icon } from "@/components/icon";
@@ -195,6 +196,21 @@ export async function FinalReportCard({ runId, userId }: { runId: string; userId
   const state = await finalReportState(runId, userId);
   if (!state) return null;
   const { bundle, reissue } = state;
+
+  // A Deep report waits for its expert review (src/lib/deep-review.ts): no code exists for it yet, and none can be asked for.
+  const review = await prisma.runReview.findUnique({ where: { runId: state.run.id }, select: { status: true } });
+  if (review?.status === "waiting") {
+    return (
+      <div id="final-report" data-final-report-card="review" className="rounded-[2px] border border-slate-200 bg-white p-5">
+        <h2 className="text-sm font-semibold text-slate-900">Final report</h2>
+        <p className="mt-3"><Chip tone="wait">In expert review</Chip></p>
+        <p className="mt-3 text-sm leading-6 text-slate-500">
+          The report is sealed to your report key. Before it is released to you, a person on our team reviews the findings of this
+          Deep test. You get a message with the code to open the report when it is released.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div

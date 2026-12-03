@@ -552,6 +552,7 @@ test("every staff action checks its lowest role right after requireAdmin(), and 
       killByIpAction: "run.kill_address",
       placeHoldAction: "hold.place",
       resolveHoldAction: "hold.resolve",
+      releaseReviewAction: "run.review",
     },
     "src/app/admin/customers/actions.ts": {
       reissueDeliveryAction: "delivery.reissue",
@@ -620,6 +621,8 @@ test("every staff action checks its lowest role right after requireAdmin(), and 
     "hold.resolve": "OPS",
     "report.withdraw": "OPS",
     "delivery.reissue": "OPS",
+    // Phase 3 of the fixed packages: releasing the report of a Deep test after its expert review.
+    "run.review": "OPS",
     "egress.ip.quarantine": "OPS",
     "egress.ip.release": "OPS",
     "egress.pool.quarantine": "OPS",

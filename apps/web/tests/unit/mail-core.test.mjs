@@ -16,6 +16,7 @@ import {
   effectiveExpiry,
   escapeHtml,
   isListedAddress,
+  mailtoLink,
   maskAddress,
   normalizeAddress,
   renderEmail,
@@ -148,6 +149,29 @@ test("absoluteUrl only ever produces an http(s) link", () => {
   assert.equal(absoluteUrl("", "/wallet"), null, "no base, no link");
   assert.equal(absoluteUrl("ftp://app.example.com", "/wallet"), null);
   assert.equal(absoluteUrl("https://app.example.com", ""), null);
+});
+
+test("mailtoLink allows a mail link to one address with a subject, and nothing else", () => {
+  assert.equal(
+    mailtoLink("mailto:hello@example.com?subject=Call%20about%20the%20report%20for%20example.com"),
+    "mailto:hello@example.com?subject=Call%20about%20the%20report%20for%20example.com",
+  );
+  assert.equal(mailtoLink("mailto:hello@example.com"), "mailto:hello@example.com");
+  assert.equal(mailtoLink("mailto:a@example.com,b@example.com"), null, "one address only");
+  assert.equal(mailtoLink("mailto:a@example.com?subject=x&bcc=b@example.com"), null, "no other fields");
+  assert.equal(mailtoLink("mailto:a@example.com?subject=x%0D%0ABcc:%20b@example.com"), null, "no line breaks in the subject");
+  assert.equal(mailtoLink("mailto:a@example.com?subject=%E0%A4%A"), null, "a subject that does not decode");
+  assert.equal(mailtoLink("javascript:alert(1)"), null);
+  assert.equal(mailtoLink("https://app.example.com/x"), null, "web links stay with absoluteUrl");
+
+  // A mail link is a button and a line in the text part, without the "copy this link into your browser" fallback.
+  const href = "mailto:hello@example.com?subject=Call%20about%20the%20report%20for%20example.com";
+  const mail = renderEmail({ title: "Your report is released", paragraphs: ["Mail us."], cta: { label: "Plan a call about this report", href } }, BRAND);
+  assert.ok(mail.html.includes(`href="${href}"`));
+  assert.ok(!mail.html.includes("Copy this link into your browser"));
+  assert.ok(mail.text.includes(`Plan a call about this report: ${href}`));
+  const web = renderEmail({ title: "Open", paragraphs: [], cta: { label: "Open", href: "https://app.example.com/x" } }, BRAND);
+  assert.ok(web.html.includes("Copy this link into your browser"), "a web link keeps its fallback");
 });
 
 test("the template escapes every value and puts the code first in the text part", () => {

@@ -15,6 +15,16 @@ function iso(date: Date | null | undefined): string | null {
   return date ? date.toISOString() : null;
 }
 
+/**
+ * The facts of an audit row in the timeline. The note of an expert review (run.review.release, src/lib/deep-review.ts)
+ * may name findings, so it stays in the audit log and in the review section of the run file, never in the dossier.
+ */
+function auditDetail(action: string, meta: unknown): Record<string, unknown> {
+  const detail = (meta ?? {}) as Record<string, unknown>;
+  if (action !== "run.review.release") return detail;
+  return Object.fromEntries(Object.entries(detail).filter(([key]) => key !== "note"));
+}
+
 export type RunDossier = NonNullable<Awaited<ReturnType<typeof loadRunDossier>>>;
 
 export async function loadRunDossier(runId: string) {
@@ -28,6 +38,8 @@ export async function loadRunDossier(runId: string) {
       // The free retest (src/lib/retests.ts): the run this one retests, and the retest of this run.
       retestOf: { select: { id: true, status: true, finishedAt: true } },
       retest: { select: { id: true, status: true, queuedAt: true } },
+      // The expert review of a Deep test (src/lib/deep-review.ts). The reviewer's note stays out of the export.
+      review: { select: { status: true, createdAt: true, releasedAt: true, releasedBy: true } },
       briefings: { orderBy: { seq: "asc" }, select: { seq: true, thresholdPct: true, createdAt: true } },
       egressAssignments: {
         orderBy: { assignedAt: "asc" },
@@ -73,7 +85,7 @@ export async function loadRunDossier(runId: string) {
       what: row.action,
       actor: row.actor as string | null,
       ip: row.ip,
-      detail: (row.meta ?? {}) as Record<string, unknown>,
+      detail: auditDetail(row.action, row.meta),
     })),
   ].sort((left, right) => left.at.localeCompare(right.at));
 
@@ -94,6 +106,9 @@ export async function loadRunDossier(runId: string) {
       retestOf: run.retestOf ? { runId: run.retestOf.id, status: run.retestOf.status, finishedAt: iso(run.retestOf.finishedAt) } : null,
       retest: run.retest ? { runId: run.retest.id, status: run.retest.status, queuedAt: run.retest.queuedAt.toISOString() } : null,
       retestUntil: iso(retestDeadline(run.tier, run.status === "COMPLETE" && !run.retestOfRunId ? run.finishedAt : null)),
+      review: run.review
+        ? { status: run.review.status, waitingSince: run.review.createdAt.toISOString(), releasedAt: iso(run.review.releasedAt), releasedBy: run.review.releasedBy }
+        : null,
       internalCostCents: run.internalCostCents,
       internalCapCents: run.internalCapCents,
       attempts: run.attempts,

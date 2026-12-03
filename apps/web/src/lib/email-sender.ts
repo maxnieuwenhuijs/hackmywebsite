@@ -16,6 +16,7 @@ import {
   classifySendError,
   effectiveExpiry,
   legacyLifetimes,
+  mailtoLink,
   maskAddress,
   normalizeAddress,
   renderEmail,
@@ -313,7 +314,8 @@ export async function queueEmail(input: QueueEmailInput): Promise<QueueEmailResu
 
   let cta: { label: string; href: string } | null = null;
   if (input.cta?.href) {
-    const href = absoluteUrl(appBaseUrl(), input.cta.href);
+    // A web link of the app, or a mail link to one address (the call about a Deep report, deep-review.ts).
+    const href = mailtoLink(input.cta.href) ?? absoluteUrl(appBaseUrl(), input.cta.href);
     if (href) cta = { label: String(input.cta.label || "Open").slice(0, 80), href };
     else warnOnce("mail-base", "[email] A mail link was dropped: set AUTH_URL to the public address of the app.");
   }

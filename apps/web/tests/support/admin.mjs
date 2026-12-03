@@ -746,7 +746,7 @@ export const HOLD_ATTENTION_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** The figures of the overview page, counted in the database the way the page defines them. */
 export async function overviewTruth(now = new Date()) {
-  const [accounts, paid, queued, running, verifiedDomains, openTickets, overdueTickets, openHolds, oldHolds, failedMail, stalledRuns, workers, quarantinedPools, quarantinedIps] =
+  const [accounts, paid, queued, running, verifiedDomains, openTickets, overdueTickets, openHolds, oldHolds, failedMail, stalledRuns, workers, quarantinedPools, quarantinedIps, waitingReviews] =
     await Promise.all([
       prisma.user.count(),
       prisma.payment.aggregate({ where: { status: "PAID" }, _sum: { amountCents: true }, _count: true }),
@@ -762,6 +762,8 @@ export async function overviewTruth(now = new Date()) {
       prisma.worker.findMany({ where: { status: { not: "DISABLED" } }, select: { status: true, lastSeenAt: true } }),
       prisma.egressPool.count({ where: { status: "QUARANTINED" } }),
       prisma.egressIpState.count({ where: { status: "QUARANTINED" } }),
+      // Deep tests whose report waits for its expert review (src/lib/deep-review.ts).
+      prisma.runReview.count({ where: { status: "waiting" } }),
     ]);
   return {
     accounts,
@@ -779,6 +781,7 @@ export async function overviewTruth(now = new Date()) {
     liveWorkers: workers.filter((worker) => worker.lastSeenAt && now.getTime() - worker.lastSeenAt.getTime() <= WORKER_LIVE_MS).length,
     quarantinedPools,
     quarantinedIps,
+    waitingReviews,
   };
 }
 
@@ -792,6 +795,7 @@ const ATTENTION = {
   workers: { href: "/admin/workers", counts: (truth) => [truth.liveWorkers === 0 ? truth.queued : 0] },
   mail: { href: "/admin/email", counts: (truth) => [truth.failedMail] },
   egress: { href: "/admin/egress", counts: (truth) => [truth.quarantinedPools, truth.quarantinedIps] },
+  reviews: { href: "/admin/runs?review=waiting", counts: (truth) => [truth.waitingReviews] },
 };
 
 const number = (text) => Number(String(text).replace(/[^0-9.]/g, ""));

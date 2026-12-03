@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin, requireStaffAction } from "@/lib/authz";
 import { prisma } from "@/lib/db";
+import { releaseReview } from "@/lib/deep-review";
 import { killRuns, placeHold, resolveHold, stopRun } from "@/lib/run-lifecycle";
 
 // Staff controls on a run. Each action starts with requireAdmin() and the Ops role (S3d),
@@ -110,4 +111,21 @@ export async function resolveHoldAction(formData: FormData) {
   if (reason.length < 10) back(runId, "hold-reason");
   await resolveHold({ flagId: flag.id, decision, actor: admin.actor, note: reason });
   back(runId, decision === "reject" ? "rejected" : "released");
+}
+
+/**
+ * Release the report of a Deep test after its expert review (src/lib/deep-review.ts). Needs a note on what was
+ * checked (kept for staff and in the audit row run.review.release, never shown to the customer) and a tick that
+ * every finding was reviewed. Nobody releases the review of a test on their own account.
+ */
+export async function releaseReviewAction(formData: FormData) {
+  const admin = await requireAdmin();
+  await requireStaffAction(admin, "run.review");
+  const runId = text(formData, "runId", 64);
+  if (!runId) redirect("/admin/runs");
+  if (formData.get("confirm") !== "on") back(runId, "review-confirm");
+  const note = String(formData.get("note") || "").trim().slice(0, 2000);
+  if (note.length < 10) back(runId, "review-note");
+  const result = await releaseReview({ runId, actor: admin.actor, staffUserId: admin.userId, note });
+  back(runId, result.status === "released" ? "review-released" : `review-${result.status}`);
 }

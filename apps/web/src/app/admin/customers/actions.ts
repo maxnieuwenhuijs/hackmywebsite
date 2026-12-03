@@ -47,6 +47,10 @@ export async function reissueDeliveryAction(formData: FormData) {
   const path = `/admin/customers/${run.userId}`;
   if (formData.get("confirm") !== "on") redirect(`${path}?error=confirm&run=${run.id}#runs`);
   if (!run.bundle) redirect(`${path}?error=reissue-missing&run=${run.id}#runs`);
+  // A Deep report waiting for its expert review gets no code from here either (src/lib/deep-review.ts).
+  if (await prisma.runReview.findFirst({ where: { runId: run.id, status: "waiting" }, select: { id: true } })) {
+    redirect(`${path}?error=reissue-review&run=${run.id}#runs`);
+  }
 
   const started = Date.now();
   // Writes the audit row delivery.reissue.staff itself, in this request.

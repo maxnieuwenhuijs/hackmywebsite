@@ -18,6 +18,7 @@ import { cancelAssessmentAction } from "../actions";
 import { AllowlistNote } from "../allowlist-note";
 import { MeasuredSource } from "../measured-source";
 import { RetestCard, meterCents } from "../retest-card";
+import { ReviewCard } from "../review-card";
 import { runLive, type RunLive } from "../live";
 import { StatusChip } from "../status-chip";
 
@@ -32,6 +33,7 @@ type RunView = {
   stopRequestedAt: Date | null;
   stopReason: string | null;
   retestOfRunId: string | null;
+  review?: { status: string } | null;
 };
 
 /**
@@ -67,9 +69,9 @@ function statusSentence(run: RunView, live: RunLive): string {
       if (run.stopRequestedAt) return stopSentence(run);
       return "The scan is done. The findings are checked against the evidence and the report is written and sealed to your key.";
     case "COMPLETE":
-      return "The final report is sealed. A code and a link to open it were sent to you by email.";
+      return run.review?.status === "waiting" ? "The final report is sealed. A person on our team is reviewing the findings before the report is released to you, and you get a message when it is released." : "The final report is sealed. A code and a link to open it were sent to you by email.";
     case "PARTIAL":
-      return "The run ended early with a partial result. The report covers what was tested. It is sealed, and a code and a link to open it were sent to you by email.";
+      return run.review?.status === "waiting" ? "The run ended early with a partial result. The report covers what was tested and is sealed. A person on our team is reviewing the findings before the report is released to you, and you get a message when it is released." : "The run ended early with a partial result. The report covers what was tested. It is sealed, and a code and a link to open it were sent to you by email.";
     case "CANCELLED":
       return run.chargedCents > 0
         ? "The run was cancelled. The work done before the stop was charged and the rest of the hold is back on your balance."
@@ -152,7 +154,7 @@ export default async function AssessmentDetailPage({
   const query = await searchParams;
   const run = await prisma.run.findFirst({
     where: { id, userId: user.id },
-    include: { briefings: { orderBy: { seq: "asc" } }, domain: true },
+    include: { briefings: { orderBy: { seq: "asc" } }, domain: true, review: { select: { status: true, releasedAt: true } } },
   });
   if (!run) notFound();
 
@@ -232,6 +234,7 @@ export default async function AssessmentDetailPage({
       </div>
 
       {run.status === "COMPLETE" && run.cleanCert === true ? <CleanResultCard runId={run.id} chargedCents={run.chargedCents} support={support} /> : null}
+      <ReviewCard run={run} />
       <RetestCard run={run} userId={user.id} error={query.retest} />
 
       {waiting && live.queue ? (

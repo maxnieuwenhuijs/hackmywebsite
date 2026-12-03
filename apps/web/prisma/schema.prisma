@@ -419,6 +419,7 @@ model Run {
   worker         Worker?        @relation(fields: [workerId], references: [id], onDelete: SetNull)
   retestOf       Run?           @relation("RunRetest", fields: [retestOfRunId], references: [id], onDelete: SetNull)
   retest         Run?           @relation("RunRetest")
+  review         RunReview?
   agents         RunAgent[]
   events         RunEvent[]
   briefings      RunBriefing[]
@@ -1029,6 +1030,29 @@ model TestOrder {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+// The expert review of a Deep test, its free retest included (fixed packages, phase 3; src/lib/deep-review.ts).
+// Written when the run ends with a report (COMPLETE or PARTIAL), in the transaction that settles it. While it is
+// waiting, no delivery code is issued for the report (report-bundle.issueDeliveryCode), so the report does not
+// reach the customer. A member of staff with the Ops or Admin role releases it once, with a note: then the code
+// is issued and mailed. One review per run (runId is unique); a release is a compare-and-set on the status.
+model RunReview {
+  id         String    @id @default(cuid())
+  runId      String    @unique
+  // waiting: the report is held. released: the report went to the customer. withdrawn: the report was withdrawn
+  // while it waited (report-bundle.withdrawReportForRun), so there is nothing to release.
+  status     String    @default("waiting")
+  createdAt  DateTime  @default(now())
+  releasedAt DateTime?
+  // The staff actor who released it (admin:<email>), as in the audit row.
+  releasedBy String?
+  // What the reviewer checked, for staff and the audit trail. Never shown to the customer and never mailed.
+  note       String?   @db.Text
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+
   @@index([status, createdAt])
 }
 

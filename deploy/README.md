@@ -94,7 +94,7 @@ Sign-in needs working mail. Without `RESEND_API_KEY` nobody can sign in, staff i
 ## Mail
 
 1. Verify the sending domain in Resend and set `RESEND_API_KEY` and `EMAIL_FROM` to an address on that domain.
-2. Set `SUPPORT_EMAIL` to a mailbox someone reads. It is in the footer of every mail and on the login page. Replies go to `EMAIL_REPLY_TO`, or to `SUPPORT_EMAIL` when that is empty.
+2. Set `SUPPORT_EMAIL` to a mailbox someone reads. It is in the footer of every mail and on the login page, and the "Plan a call about this report" link of a released Deep report is a mail to it. The addresses on `OPS_EMAILS` and `ADMIN_EMAILS` get a mail each time a Deep test waits for its expert review. Replies go to `EMAIL_REPLY_TO`, or to `SUPPORT_EMAIL` when that is empty.
 3. Register a webhook in Resend for `https://<your-domain>/api/webhooks/resend` with the events `email.bounced`, `email.complained` and `email.failed`. Put its signing secret (`whsec_...`) in `RESEND_WEBHOOK_SECRET`. Without the secret the route answers 503 and bounces and spam complaints are not processed.
 4. After the first sign-in, open `/admin/email` and use "Send me a test mail".
 
@@ -104,7 +104,7 @@ Sign-in needs working mail. Without `RESEND_API_KEY` nobody can sign in, staff i
 2. Register a webhook in Stripe for `https://<your-domain>/api/webhooks/stripe` with these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.succeeded`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed`, `refund.failed`, `invoice.finalized`, `invoice.paid` and `credit_note.created`. An endpoint that was registered before the last three were added needs them added.
 3. No product or price has to be created in Stripe: the amount travels with each Checkout Session. Every session is in euros (EUR). The portal sells fixed packages (`apps/web/src/lib/packages.ts`: Quick scan €249, Pentest €990, Deep €2,490), and a customer whose balance does not cover a package pays for that one test at its own checkout, whose line names the test and which gets an invoice of its own; the payment then queues the test. Top-ups of €50 to €100,000 remain available.
 4. Start with test keys and a test card, and check that the balance appears on `/wallet` and the payment on `/admin/payments`. Then pay for one test from a customer without balance: the checkout must ask for exactly the package price, the return page must lead to the queued run, and the invoice must name the test.
-5. The migration `20261204090000_fixed_packages_eur` switches every existing wallet to EUR without converting its amounts, and adds the `TestOrder` table. The migration `20261204120000_free_retest` adds `Run.retestOfRunId`, the link of a free retest to its test (unique). Apply them with the other migrations (`migrate` service) before the web container starts with this version.
+5. The migration `20261204090000_fixed_packages_eur` switches every existing wallet to EUR without converting its amounts, and adds the `TestOrder` table. The migration `20261204120000_free_retest` adds `Run.retestOfRunId`, the link of a free retest to its test (unique). The migration `20261204150000_deep_review` adds the `RunReview` table: the report of a Deep test waits there until staff with the Ops or Admin role release it. Apply them with the other migrations (`migrate` service) before the web container starts with this version.
 
 ### VAT, invoices and credit notes (S3f)
 

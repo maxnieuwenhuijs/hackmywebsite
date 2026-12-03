@@ -52,7 +52,7 @@ export default async function AssessmentsPage() {
           { icon: "schedule", title: "Queued", text: "Waiting for a worker, first in, first out. You see your position and an estimated start, and we notify you when it starts for the first time." },
           { icon: "radar", title: "Running", text: "The agents map, probe and prove. A briefing arrives each time the budget passes a threshold." },
           { icon: "fact_check", title: "Reporting", text: "The findings are checked against the evidence, then the report is written and sealed to your key." },
-          { icon: "mark_email_read", title: "Complete", text: "We email a 48-hour delivery code. Unused budget goes back to your balance." },
+          { icon: "mark_email_read", title: "Complete", text: "We email a 48-hour delivery code. The report of a Deep test is released first, after a person on our team has reviewed its findings." },
         ]}
       />
 

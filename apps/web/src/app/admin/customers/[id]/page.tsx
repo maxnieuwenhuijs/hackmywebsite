@@ -41,6 +41,7 @@ const VIEW_ACTIONS: string[] = Object.values(STAFF_VIEW_ACTIONS);
 const ERROR: Record<string, string> = {
   confirm: "Tick the box first.",
   "reissue-missing": "This run has no sealed report, so there is no code to send.",
+  "reissue-review": "This Deep report waits for its expert review. No code was sent: it goes to the customer when the review is released in the run file.",
 };
 
 function Section({ id, title, note, flash, children }: { id?: string; title: string; note?: string; flash?: React.ReactNode; children: React.ReactNode }) {
@@ -130,6 +131,8 @@ export default async function AdminCustomerPage({
         egressIp: true,
         stopRequestedAt: true,
         worker: { select: { name: true } },
+        // The expert review of a Deep test: while it waits, no code can be sent (src/lib/deep-review.ts).
+        review: { select: { status: true } },
         bundle: {
           select: {
             createdAt: true,
@@ -666,6 +669,14 @@ export default async function AdminCustomerPage({
                             {!released ? (
                               <p className="mt-2 max-w-60" data-report-held-back={run.id}>
                                 This run did not end with a report, so the uploaded one is not released: the customer cannot open it and no code can be sent.
+                              </p>
+                            ) : run.review?.status === "waiting" ? (
+                              <p className="mt-2 max-w-60" data-report-in-review={run.id}>
+                                This Deep report waits for its expert review, so no code can be sent yet. It goes to the customer when the review is released in the{" "}
+                                <Link className={LINK} href={`/admin/runs/${run.id}#review`}>
+                                  run file
+                                </Link>
+                                .
                               </p>
                             ) : user.email && !can("delivery.reissue") ? (
                               <p className="mt-2 max-w-60" data-role-note>
