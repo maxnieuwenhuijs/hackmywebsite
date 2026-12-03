@@ -1430,6 +1430,8 @@ Status: partly. Nothing in the image build itself refuses such a file; it relies
 
 Everything that is still undefined or broken, most serious first. Each point names the questions it comes from and one recommendation.
 
+> The simulated resolution of the launch-blocking points, with acceptance checks for a coding agent, is in [`SIMULATION-OPEN-DECISIONS.md`](SIMULATION-OPEN-DECISIONS.md).
+
 ### High
 
 1. **The real scanner is not connected.** `worker/worker.mjs` runs a stand-in scan. Request rate limits, the user agent on real traffic, stopping within ten minutes, the INCONCLUSIVE result, clean results and the public rules "no denial-of-service, no volume testing" are therefore unproven (R25, M11, S35, S34). Recommendation: connect the real scan adapter and repeat the run, stop and cost tests against it before the first customer run.
