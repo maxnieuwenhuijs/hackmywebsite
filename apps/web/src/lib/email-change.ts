@@ -136,7 +136,7 @@ export async function readyEmailChanges(take = 20) {
 
 // ------------------------------------------------------------------ request
 
-export type RequestRefusal = "invalid" | "same" | "staff-address" | "staff-account" | "taken" | "limit" | "no-address" | "undeliverable";
+export type RequestRefusal = "invalid" | "same" | "staff-address" | "staff-account" | "taken" | "limit" | "no-address" | "undeliverable" | "closing";
 
 export type RequestResult = { ok: true; request: EmailChangeRequest } | { ok: false; reason: RequestRefusal };
 
@@ -152,9 +152,11 @@ export async function requestEmailChange(input: {
   actor: string;
   note?: string | null;
 }): Promise<RequestResult> {
-  const user = await prisma.user.findUnique({ where: { id: input.userId }, select: { id: true, email: true } });
+  const user = await prisma.user.findUnique({ where: { id: input.userId }, select: { id: true, email: true, status: true } });
   const current = normalizeAddress(user?.email);
   if (!user || !current) return { ok: false, reason: "no-address" };
+  // An account whose deletion is scheduled (S3a) keeps its address until the deletion is cancelled.
+  if (user.status !== "ACTIVE") return { ok: false, reason: "closing" };
   // A staff account follows the staff lists: its address changes there, not here.
   if (staffRoleFor(current)) return { ok: false, reason: "staff-account" };
   const target = normalizeAddress(input.newEmail);
@@ -357,7 +359,7 @@ export async function confirmEmailChange(value: unknown): Promise<ConfirmResult>
 
 // ------------------------------------------------------------------ apply
 
-export type ApplyRefusal = "not-found" | "not-ready" | "lapsed" | "own-account" | "changed" | "taken" | "staff-address" | "stripe";
+export type ApplyRefusal = "not-found" | "not-ready" | "lapsed" | "own-account" | "changed" | "taken" | "staff-address" | "stripe" | "closing";
 
 export type ApplyResult = { ok: true; request: EmailChangeRequest } | { ok: false; reason: ApplyRefusal; detail?: string };
 
@@ -387,8 +389,9 @@ export async function applyEmailChange(input: { requestId: string; staff: { acto
   if (!request) return { ok: false, reason: "not-found" };
   if (request.status !== "ready") return { ok: false, reason: "not-ready" };
   if (!requestIsOpen(request, now)) return { ok: false, reason: "lapsed" };
-  const user = await prisma.user.findUnique({ where: { id: request.userId }, select: { id: true, email: true, stripeCustomerId: true } });
+  const user = await prisma.user.findUnique({ where: { id: request.userId }, select: { id: true, email: true, stripeCustomerId: true, status: true } });
   if (!user) return { ok: false, reason: "not-found" };
+  if (user.status !== "ACTIVE") return { ok: false, reason: "closing" };
   const staffEmail = input.staff.email.trim().toLowerCase();
   if ((input.staff.userId && input.staff.userId === user.id) || staffEmail === request.oldEmail || staffEmail === request.newEmail) {
     return { ok: false, reason: "own-account" };

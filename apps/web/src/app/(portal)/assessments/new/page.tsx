@@ -39,6 +39,7 @@ const ERRORS: Record<string, string> = {
   "hold-domain": "This domain is being reviewed. You cannot queue a new assessment for it until the review is closed.",
   rate: "Too many assessment attempts. Try again later.",
   failed: "The assessment could not be queued and nothing was held. Try again.",
+  deletion: "Your account is scheduled for deletion, so no new assessment can be queued. Cancel the deletion on your Account page first.",
 };
 
 function Requirement({ done, title, text, href, action }: { done: boolean; title: string; text: string; href: string; action: string }) {

@@ -7,9 +7,11 @@
 //                            correct its facts, link the run, record the answer, close, reopen
 //   OPS      OPS_EMAILS      also the operational actions (stop runs, holds, quarantine,
 //                            verification decisions, mail, switching a worker off and on, a
-//                            customer's change of sign-in address) and the money actions up to $100
+//                            customer's change of sign-in address, the steps of an account
+//                            deletion) and the money actions up to $100
 //   ADMIN    ADMIN_EMAILS    everything: settings (workers, address ranges), approving money
-//                            actions above $100 and resetting another staff member's second factor
+//                            actions above $100, overriding the refund rule of a deletion and
+//                            resetting another staff member's second factor
 //
 // Above $100 a refund, a manual adjustment (either way) or a clean-result credit is a request:
 // a member of staff with the Ops or Admin role asks, a different person with the Admin role
@@ -131,6 +133,16 @@ export const STAFF_ACTIONS = {
   "account.email.apply": "OPS",
   "account.email.cancel": "OPS",
 
+  // The deletion of a customer account (S3a): logging a request for the customer, the export of the customer's
+  // data, the checks, the decision about unused credit (a refund above $100 still waits for a second admin) and
+  // cancelling. Only the owner overrides the refund rule: the Admin role.
+  "account.delete.request": "OPS",
+  "account.export": "OPS",
+  "account.delete.verify": "OPS",
+  "account.delete.decide": "OPS",
+  "account.delete.override": "ADMIN",
+  "account.delete.cancel": "OPS",
+
   // Staff accounts.
   "staff.2fa.reset": "ADMIN",
 } as const satisfies Record<string, StaffRole>;
@@ -193,6 +205,12 @@ export const STAFF_ACTION_LABELS: Record<StaffAction, string> = {
   "account.email.request": "Logging a change of sign-in address for a customer",
   "account.email.apply": "Changing the sign-in address of an account",
   "account.email.cancel": "Cancelling a change of sign-in address",
+  "account.delete.request": "Logging a deletion request for a customer",
+  "account.export": "Exporting the data of a customer",
+  "account.delete.verify": "Recording the checks before a deletion",
+  "account.delete.decide": "Deciding about unused credit before a deletion",
+  "account.delete.override": "Overriding the refund rule of a deletion",
+  "account.delete.cancel": "Cancelling a deletion",
   "staff.2fa.reset": "Resetting the second factor of another staff member",
 };
 

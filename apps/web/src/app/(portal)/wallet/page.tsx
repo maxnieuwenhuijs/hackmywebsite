@@ -41,6 +41,7 @@ const ERRORS: Record<string, string> = {
   rate: "Too many top-up attempts. Try again in a few minutes.",
   payments: "Payments are not available right now. Nothing was charged.",
   checkout: "We could not start the checkout. Nothing was charged. Try again in a moment.",
+  deletion: "Your account is scheduled for deletion, so no credit can be added. Cancel the deletion on your Account page to add credit.",
 };
 
 function Chip({ tone, children }: { tone: StatusTone; children: React.ReactNode }) {

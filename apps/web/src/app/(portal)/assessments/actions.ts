@@ -26,6 +26,8 @@ function refuse(code: string): never {
  */
 export async function createAssessmentAction(formData: FormData) {
   const user = await requireUser();
+  // An account whose deletion is scheduled queues no new run (S3a).
+  if (user.status !== "ACTIVE") refuse("deletion");
 
   const tier = getTier(String(formData.get("tier") || ""));
   if (!tier) refuse("tier");
@@ -169,7 +171,9 @@ export async function createAssessmentAction(formData: FormData) {
             ? "domain"
             : code === "BUDGET_OUT_OF_RANGE"
               ? "budget"
-              : "failed",
+              : code === "ACCOUNT_CLOSING"
+                ? "deletion"
+                : "failed",
     );
   }
 

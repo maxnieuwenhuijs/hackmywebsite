@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { deletionState, deletionsFor } from "@/lib/account-deletion";
 import { STAFF_VIEW_ACTIONS, recordStaffView, requireAdmin, staffCan, staffRoleOf } from "@/lib/authz";
 import { isOpenRun, methodLabel } from "@/lib/abuse";
 import { prisma } from "@/lib/db";
@@ -18,6 +19,7 @@ import { CARD, FIELD_LABEL, FlashFromParams, INPUT, LABEL, LINK, PageHeader, Sta
 import { bareHost, holdsCoveringCustomer } from "../../abuse/containment";
 import { reissueDeliveryAction, resetSecondFactorAction } from "../actions";
 import { ADDRESS_ERROR, ADDRESS_OK, SignInAddress } from "./sign-in-address";
+import { DELETION_ERROR, DELETION_OK, Deletion } from "./deletion";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +30,8 @@ export const dynamic = "force-dynamic";
 // The one thing staff can do with a report is have a new delivery code mailed to its owner.
 // On a staff account the page also shows its second factor (S3c), and another admin can
 // reset it there; nobody can reset their own. The sign-in address section (S3b) shows a
-// change of address the customer asked for, and staff with the Ops role apply it there.
+// change of address the customer asked for, and staff with the Ops role apply it there. The
+// deletion section (S3a) carries a deletion request through its export, checks and decision.
 //
 // Opening this page is itself recorded (customer.view), so looking leaves a trace.
 
@@ -88,6 +91,8 @@ export default async function AdminCustomerPage({
       role: true,
       createdAt: true,
       emailVerified: true,
+      status: true,
+      deletedAt: true,
       wallet: { select: { balanceCents: true, heldCents: true } },
       _count: { select: { runs: true, domains: true, payments: true } },
     },
@@ -98,7 +103,7 @@ export default async function AdminCustomerPage({
 
   const now = new Date();
   const viewsSince = new Date(now.getTime() - VIEWS_WINDOW_DAYS * 24 * 60 * 60_000);
-  const [domains, runs, payments, ledger, lots, keys, openHolds, pastHolds, tickets, trail, notices, noticeTotal, noticeUnread, lastSignIn, viewCount, lastView, factor, addressChanges] = await Promise.all([
+  const [domains, runs, payments, ledger, lots, keys, openHolds, pastHolds, tickets, trail, notices, noticeTotal, noticeUnread, lastSignIn, viewCount, lastView, factor, addressChanges, deletions] = await Promise.all([
     // Every domain row of the account, the removed ones too: staff see what the customer took out.
     // The evidence is read for the removal mark only and never shown.
     prisma.domain.findMany({
@@ -215,7 +220,11 @@ export default async function AdminCustomerPage({
     secondFactorSummary(id),
     // A change of the sign-in address (S3b): the open request and the last closed ones. Never a token.
     emailChangesFor(id),
+    // The deletion of the account (S3a): the open request and the earlier ones.
+    deletionsFor(id),
   ]);
+  // An open deletion with the facts staff check and what still holds it back.
+  const deletionView = deletions.open ? await deletionState(deletions.open, now) : null;
   // A report that staff took away: who, when and why, for the runs on this page.
   const withdrawals = new Map(
     (runs.some((run) => !run.bundle)
@@ -283,6 +292,7 @@ export default async function AdminCustomerPage({
     "2fa-none": "This account has no second factor to reset.",
   };
   const addressFlash = Boolean(query.ok?.startsWith("email-") || query.error?.startsWith("email-"));
+  const deletionFlash = Boolean(query.ok?.startsWith("deletion-") || query.error?.startsWith("deletion-"));
 
   return (
     <div>
@@ -292,8 +302,8 @@ export default async function AdminCustomerPage({
       </Link>
       <div className="mt-3">
         <PageHeader
-          eyebrow={staffAccount ? `Staff account${staffRole ? `, ${STAFF_ROLE_LABELS[staffRole]} role` : ""}` : "Customer"}
-          title={user.email || "Account without an address"}
+          eyebrow={user.status === "DELETED" ? "Deleted account" : staffAccount ? `Staff account${staffRole ? `, ${STAFF_ROLE_LABELS[staffRole]} role` : ""}` : "Customer"}
+          title={user.email || (user.status === "DELETED" ? `Deleted ${utcDate(user.deletedAt)}` : "Account without an address")}
           lead={
             <>
               {user.name ? `${user.name}. ` : ""}Joined {utcDate(user.createdAt)}. Account id <span className="font-mono text-xs">{user.id}</span>.
@@ -301,6 +311,7 @@ export default async function AdminCustomerPage({
           }
         >
           {openHolds.length > 0 ? <StatusChip tone="wait">Under hold</StatusChip> : null}
+          {user.status === "DELETE_REQUESTED" && deletions.open ? <StatusChip tone="wait">{`Deletion on ${deletions.open.scheduledFor.toISOString().slice(0, 10)}`}</StatusChip> : null}
           <Link className={`${LINK} text-sm`} href={hrefWith("/admin/audit", { customer: user.id })}>
             Audit trail
           </Link>
@@ -390,7 +401,7 @@ export default async function AdminCustomerPage({
         />
       </div>
 
-      {query.run || factorFlash || addressFlash ? null : <FlashFromParams params={query} ok={ok} error={error} />}
+      {query.run || factorFlash || addressFlash || deletionFlash ? null : <FlashFromParams params={query} ok={ok} error={error} />}
 
       {staffAccount || factor ? (
         <Section
@@ -479,9 +490,28 @@ export default async function AdminCustomerPage({
           user={{ id: user.id, email: user.email, emailVerified: user.emailVerified }}
           open={addressChanges.open}
           history={addressChanges.history}
-          canRequest={can("account.email.request")}
-          canApply={can("account.email.apply")}
+          canRequest={can("account.email.request") && user.status === "ACTIVE"}
+          canApply={can("account.email.apply") && user.status === "ACTIVE"}
           canCancel={can("account.email.cancel")}
+          ownAccount={ownAccount}
+          staffAccount={staffAccount}
+          now={now}
+        />
+      </Section>
+
+      <Section
+        id="deletion"
+        title="Deletion"
+        note="Asked for by the customer or logged by staff, completed after 7 days"
+        flash={deletionFlash ? <FlashFromParams params={query} ok={DELETION_OK} error={DELETION_ERROR} inStep /> : null}
+      >
+        <Deletion
+          user={{ id: user.id, email: user.email, status: user.status, deletedAt: user.deletedAt }}
+          open={deletions.open}
+          history={deletions.history}
+          facts={deletionView?.facts ?? null}
+          blockers={deletionView?.blockers ?? []}
+          can={can}
           ownAccount={ownAccount}
           staffAccount={staffAccount}
           now={now}

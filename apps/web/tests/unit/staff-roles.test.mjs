@@ -53,6 +53,8 @@ test("the matrix: SUPPORT works abuse tickets only, OPS runs the service and mon
     "abuse.ticket.update",
   ]);
   assert.deepEqual(byRole("ADMIN"), [
+    // S3a: only the owner overrides the refund rule of a deletion.
+    "account.delete.override",
     "egress.pool.create",
     "egress.pool.update",
     "money.approval.approve",

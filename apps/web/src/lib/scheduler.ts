@@ -1,5 +1,6 @@
 // Background jobs that keep promises nobody is waiting on: mail retries,
-// stuck runs, credit expiry, lapsed verifications, retention, abuse deadlines.
+// stuck runs, credit expiry, lapsed verifications, retention, abuse deadlines,
+// account deletions after their cooling-off period.
 //
 // Each job is an exported async function in the module that owns the feature.
 // A job must be safe to run twice at once and safe to run on two instances:
@@ -72,6 +73,13 @@ export const JOBS = {
     fn: "runAbuseJobs",
     intervalEnv: "ABUSE_ALERT_INTERVAL_MS",
     defaultMs: 5 * MINUTE,
+  },
+  accounts: {
+    label: "Complete account deletions after their 7 days of cooling-off",
+    load: () => import("@/lib/account-deletion"),
+    fn: "runAccountDeletionJobs",
+    intervalEnv: "ACCOUNT_DELETION_INTERVAL_MS",
+    defaultMs: 60 * MINUTE,
   },
 } satisfies Record<string, JobSpec>;
 

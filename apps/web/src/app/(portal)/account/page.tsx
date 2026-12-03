@@ -1,20 +1,27 @@
+import { openDeletion } from "@/lib/account-deletion";
+import { COOLING_OFF_DAYS, SECURITY_RETENTION_YEARS, TAX_RETENTION_YEARS, scheduledSentence } from "@/lib/account-deletion-core";
 import { requireUser } from "@/lib/authz";
 import { openEmailChange } from "@/lib/email-change";
 import { EMAIL_CHANGE_LINK_HOURS, requestStage, type RequestStage } from "@/lib/email-change-core";
 import { staffRoleFor } from "@/lib/staff-roles";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { Icon } from "@/components/icon";
-import { askEmailChangeAction, withdrawEmailChangeAction } from "./actions";
+import { askDeletionAction, askEmailChangeAction, withdrawDeletionAction, withdrawEmailChangeAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
 // The customer's own account: the sign-in address, and a change of it (S3b). The customer asks here,
 // signed in, which proves the current mailbox. A link mailed to the new address proves that one, and
 // staff complete the change (src/lib/email-change.ts).
+//
+// Deleting the account (S3a, src/lib/account-deletion.ts): "Delete account" schedules the deletion 7 days
+// ahead, and until then this page says when and offers to cancel it.
 
 const OK: Record<string, string> = {
   "email-requested": "We mailed a confirmation link to the new address. Open it to confirm that the address is yours.",
   "email-cancelled": "The change of your sign-in address is cancelled. Nothing was changed.",
+  "delete-requested": "Your account is scheduled for deletion. We mailed the date to your address.",
+  "delete-cancelled": "The deletion is cancelled. Your account stays as it is.",
 };
 
 const ERRORS: Record<string, string> = {
@@ -25,6 +32,11 @@ const ERRORS: Record<string, string> = {
   "email-no-address": "Your account has no address to change.",
   "email-undeliverable": "We do not send mail to that address: earlier mail to it bounced or was reported as unwanted. Choose another address.",
   "email-none": "There is no change of address to cancel.",
+  "email-closing": "Your account is scheduled for deletion, so its address is not changed. Cancel the deletion first.",
+  "delete-confirm": "Tick the box first.",
+  "delete-staff-account": "This is a staff account. It is taken off the staff lists, not deleted here.",
+  "delete-failed": "The deletion could not be scheduled. Try again in a moment.",
+  "delete-none": "There is no deletion to cancel.",
 };
 
 const DATE = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
@@ -61,11 +73,13 @@ function waitingText(stage: RequestStage, request: { oldEmail: string; newEmail:
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
   const user = await requireUser();
   const params = await searchParams;
-  const open = await openEmailChange(user.id);
+  const [open, deletion] = await Promise.all([openEmailChange(user.id), openDeletion(user.id)]);
   const now = new Date();
   const stage = open ? requestStage(open, now) : null;
   const waiting = open && stage ? waitingText(stage, open) : null;
   const staffAccount = staffRoleFor(user.email) !== null;
+  // A deletion is scheduled: the address stays as it is until the deletion is cancelled.
+  const closing = user.status !== "ACTIVE";
   const okText = params.ok && Object.hasOwn(OK, params.ok) ? OK[params.ok] : null;
   const errorText = params.error && Object.hasOwn(ERRORS, params.error) ? ERRORS[params.error] : null;
 
@@ -75,7 +89,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <p className={`${LABEL} text-blue-700`}>Account</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Your account.</h1>
         <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-          The address you sign in with. Sign-in links, notices and report codes go there.
+          The address you sign in with, where sign-in links, notices and report codes go, and the deletion of your account.
         </p>
       </div>
 
@@ -101,6 +115,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
           {staffAccount ? (
             <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600">This is a staff account. Its address follows the staff lists and is not changed here.</p>
+          ) : closing ? (
+            <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600">Your account is scheduled for deletion, so its address is not changed. Cancel the deletion below to change it.</p>
           ) : (
             <>
               {open && waiting ? (
@@ -148,6 +164,60 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                 <li>Invoices that were issued do not change. Your next top-up uses the billing details you enter at checkout.</li>
               </ul>
             </>
+          )}
+        </div>
+      </section>
+
+      <section id="delete-account" className="mt-6 rounded-[2px] border border-slate-200 bg-white">
+        <div className="border-b border-slate-200 px-5 py-4">
+          <h2 className="text-sm font-semibold text-slate-900">Delete account</h2>
+        </div>
+        <div className="px-5 py-5">
+          {staffAccount ? (
+            <p className="max-w-xl text-sm leading-6 text-slate-600">This is a staff account. It is taken off the staff lists, not deleted here.</p>
+          ) : deletion?.status === "completing" ? (
+            <p className="max-w-xl text-sm leading-6 text-slate-600" data-deletion="completing">
+              Your account is being deleted now.
+            </p>
+          ) : deletion ? (
+            <div className="max-w-xl" data-deletion="requested">
+              <p className="flex items-start gap-2 text-sm font-medium leading-6 text-slate-900">
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+                {scheduledSentence(deletion.scheduledFor)}
+              </p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Until then nothing is deleted, and new assessments and top-ups are paused. Our staff check open runs, abuse cases and invoices, and decide
+                about credit you did not use. Download the reports you want to keep before that date.
+              </p>
+              <form action={withdrawDeletionAction} data-cancel-deletion className="mt-4">
+                <button type="submit" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>
+                  Cancel the deletion
+                </button>
+              </form>
+            </div>
+          ) : (
+            <div className="max-w-xl">
+              <p className="text-sm leading-6 text-slate-600">
+                {`Your account is deleted ${COOLING_OFF_DAYS} days after you ask. Until then nothing is deleted, and you can cancel here.`}
+              </p>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs leading-5 text-slate-500">
+                <li>
+                  Before the deletion our staff check open runs, abuse cases and invoices, and decide about credit you did not use: purchased credit of
+                  $50 or more goes back to your card when no abuse case is open, otherwise it is forfeited.
+                </li>
+                <li>Deleted: your domains, runs, reports and report keys, and the personal data of your account. Download the reports you want to keep first.</li>
+                <li>{`Kept: invoices, credit notes and the ledger for ${TAX_RETENTION_YEARS} years for tax law, and security records such as ownership proofs and run authorizations for ${SECURITY_RETENTION_YEARS} years.`}</li>
+              </ul>
+              <form action={askDeletionAction} data-delete-account className="mt-4">
+                <label className="flex items-start gap-2 text-sm leading-6 text-slate-700">
+                  <input type="checkbox" name="confirm" required className="mt-1.5" />
+                  <span>I want my account deleted.</span>
+                </label>
+                <button type="submit" className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`}>
+                  Delete account
+                </button>
+              </form>
+            </div>
           )}
         </div>
       </section>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
+import { openDeletions } from "@/lib/account-deletion";
 import { requireAdmin } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { readyEmailChanges } from "@/lib/email-change";
@@ -48,6 +49,7 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
         email: true,
         name: true,
         role: true,
+        status: true,
         createdAt: true,
         wallet: { select: { balanceCents: true, heldCents: true } },
         _count: { select: { runs: true, domains: true } },
@@ -55,14 +57,17 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
     }),
   ]);
   const ids = users.map((user) => user.id);
-  const [held, domainRows, readyChanges] = await Promise.all([
+  const [held, domainRows, readyChanges, deletions] = await Promise.all([
     // Accounts with an open hold on the account, on one of their runs or on one of their hosts.
     accountsUnderHold(ids),
     // A domain the customer removed stays as a row (with its proofs), but is not one of the account's domains any more.
     ids.length ? prisma.domain.findMany({ where: { userId: { in: ids } }, select: { userId: true, evidence: true } }) : [],
     // Changes of sign-in address whose two mailboxes are proven (S3b): they wait for staff. Not part of a search.
     q || page > 1 ? [] : readyEmailChanges(),
+    // Deletions that are scheduled (S3a): staff check and decide before the date. Not part of a search.
+    q || page > 1 ? [] : openDeletions(),
   ]);
+  const now = new Date();
   const removedOf = new Map<string, number>();
   for (const row of domainRows) if (isRemovedDomain(row)) removedOf.set(row.userId, (removedOf.get(row.userId) ?? 0) + 1);
 
@@ -90,6 +95,32 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
                   {request.user.email || request.oldEmail}
                 </Link>
                 <span className="text-xs text-slate-500">{` to ${request.newEmail}, lapses ${utcDate(request.expiresAt)}`}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {deletions.length > 0 ? (
+        <section className={`mt-6 ${CARD} p-5`} data-deletions-open={deletions.length}>
+          <p className="flex items-center gap-2 text-sm font-medium text-slate-900">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+            {deletions.length === 1 ? "An account deletion is scheduled" : `${deletions.length} account deletions are scheduled`}
+          </p>
+          <p className="mt-1 text-xs leading-5 text-slate-500">
+            Before the date, staff with the Ops role download the data, record the checks and decide about unused credit on the customer page. The accounts job deletes the account after the date, once nothing holds it back.
+          </p>
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {deletions.map((deletion) => (
+              <li key={deletion.id} className="break-words">
+                <Link className="font-medium text-slate-900 hover:text-blue-700" href={`/admin/customers/${deletion.userId}#deletion`}>
+                  {deletion.user.email || deletion.userId}
+                </Link>
+                <span className="text-xs text-slate-500">
+                  {`, deletion on ${deletion.scheduledFor.toISOString().slice(0, 10)}${deletion.scheduledFor <= now ? " (due)" : ""}: ${
+                    !deletion.verifiedAt ? "checks not recorded" : !deletion.decidedAt ? "decision not recorded" : "checked and decided"
+                  }`}
+                </span>
               </li>
             ))}
           </ul>
@@ -150,6 +181,8 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-1.5">
                         <StatusChip tone={user.role !== "USER" ? "busy" : "neutral"}>{user.role !== "USER" ? "Staff" : "Customer"}</StatusChip>
+                        {user.status === "DELETED" ? <StatusChip tone="neutral">Deleted</StatusChip> : null}
+                        {user.status === "DELETE_REQUESTED" ? <StatusChip tone="wait">Deletion scheduled</StatusChip> : null}
                         {held.has(user.id) ? (
                           <span data-under-hold={user.id}>
                             <StatusChip tone="wait">Under hold</StatusChip>

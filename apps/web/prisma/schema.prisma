@@ -96,6 +96,15 @@ enum EgressStatus {
   OFFLINE
 }
 
+// The life of an account (S3a). DELETE_REQUESTED: a deletion is scheduled, the customer can still sign in
+// and cancel it. DELETED: the deletion is complete; the row stays, without personal data, because the
+// records that must be kept (invoices, payments, the ledger, proofs, authorizations) point at it.
+enum AccountStatus {
+  ACTIVE
+  DELETE_REQUESTED
+  DELETED
+}
+
 model User {
   id            String    @id @default(cuid())
   name          String?
@@ -107,6 +116,9 @@ model User {
   // The Stripe Customer of this account (S3f): created with the first card top-up and reused for every
   // later one, so the billing name, address and VAT number entered in Checkout stay with the account.
   stripeCustomerId String? @unique
+  status        AccountStatus @default(ACTIVE)
+  // When the deletion of the account was completed (S3a).
+  deletedAt     DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
@@ -129,6 +141,7 @@ model User {
   staffRecoveryCodes StaffRecoveryCode[]
   moneyApprovals     MoneyApproval[]
   emailChangeRequests EmailChangeRequest[]
+  accountDeletions    AccountDeletion[]
 }
 
 model Account {
@@ -246,6 +259,9 @@ model LedgerEntry {
   amountCents       Int
   balanceAfterCents Int
   meta              Json?
+  // Set when the account is deleted (S3a): kept for tax law ("tax_law") until retainUntil, 7 years.
+  legalBasis        String?
+  retainUntil       DateTime?
   createdAt         DateTime   @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -265,6 +281,9 @@ model Payment {
   invoiceUrl String?
   paymentIntentId String? @unique
   raw        Json?
+  // Set when the account is deleted (S3a): kept for tax law until retainUntil, 7 years.
+  legalBasis String?
+  retainUntil DateTime?
   createdAt  DateTime      @default(now())
 
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -285,6 +304,9 @@ model Refund {
   // top-up with an invoice is a Stripe credit note, which also returns the refunded part's share of the
   // VAT. Null: the card got amountCents. The wallet and the ledger always move amountCents.
   cardCents  Int?
+  // Set when the account is deleted (S3a): kept for tax law until retainUntil, 7 years.
+  legalBasis String?
+  retainUntil DateTime?
   createdAt  DateTime @default(now())
 
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -644,6 +666,8 @@ model Setting {
 // Proof that an account controlled a hostname at one moment. Written once when a
 // verification succeeds. Never updated except to revoke, and never deleted with the
 // user or the domain: it is the evidence behind every run (docs/ABUSE-RESPONSE.md).
+// When its account is deleted (S3a) it stays as a security record: legalBasis
+// "security" until retainUntil, 2 years (D11).
 model OwnershipProof {
   id            String    @id @default(cuid())
   domainId      String?
@@ -661,6 +685,8 @@ model OwnershipProof {
   revokedAt     DateTime?
   revokedBy     String?
   revokedReason String?   @db.Text
+  legalBasis    String?
+  retainUntil   DateTime?
   createdAt     DateTime  @default(now())
 
   runAuthorizations RunAuthorization[]
@@ -672,7 +698,10 @@ model OwnershipProof {
 
 // The customer's authorization for one run: who asked for what, on which proof.
 // One row per run, written when the run is queued. runId is a plain reference on
-// purpose, so the record survives when the run or the account is removed.
+// purpose, so the record survives when the run or the account is removed. When the
+// account is deleted (S3a) it stays as a security record (legalBasis "security" until
+// retainUntil, 2 years), and runRecord keeps what the abuse desk needs of the deleted
+// run: its window, its source address and the scanner's user agent.
 model RunAuthorization {
   id               String    @id @default(cuid())
   runId            String    @unique
@@ -693,6 +722,9 @@ model RunAuthorization {
   acceptedAt       DateTime  @default(now())
   recheckedAt      DateTime?
   recheck          Json?
+  runRecord        Json?
+  legalBasis       String?
+  retainUntil      DateTime?
   createdAt        DateTime  @default(now())
 
   ownershipProof OwnershipProof? @relation(fields: [ownershipProofId], references: [id], onDelete: SetNull)
@@ -891,10 +923,64 @@ model EmailChangeRequest {
   @@index([status, createdAt])
 }
 
+// The deletion of an account (S3a, decisions D4 and D11), staff-assisted. The customer asks on /account
+// or staff with the Ops role log the request: the account is DELETE_REQUESTED and scheduledFor is 7 days
+// later; until then the customer can cancel while signed in. Staff export the customer's data, record
+// their checks (mailbox control, open runs, abuse cases, invoices) and the decision about unused credit:
+// purchased credit of at least $50 goes back to the card unless an abuse case is open, otherwise it is
+// forfeited; the Admin role may override, and a refund above $100 waits for a second admin (S3d). After
+// scheduledFor the accounts job completes it (src/lib/account-deletion.ts). The row is kept with the
+// anonymised account: it is the record that the deletion happened. Audit rows account.delete.request,
+// .verify, .decision, .cancel and .complete (target user:<id>) are its history.
+model AccountDeletion {
+  id              String    @id @default(cuid())
+  userId          String
+  // requested | completing (the accounts job is removing it right now) | cancelled | completed
+  status          String    @default("requested")
+  // customer: asked from the signed-in account. staff: logged by staff for the customer.
+  source          String
+  requestedBy     String
+  // Why staff logged it. Only for a request that staff logged.
+  note            String?   @db.Text
+  requestedAt     DateTime  @default(now())
+  // The end of the cooling-off period: the deletion is completed after this moment, not before.
+  scheduledFor    DateTime
+  // The last export of the customer's data while the request was open.
+  exportedAt      DateTime?
+  // The checks: who recorded them, how mailbox control was verified (session | mail), and the facts then.
+  verifiedBy      String?
+  verifiedAt      DateTime?
+  mailboxCheck    String?
+  checks          Json?
+  // The decision about unused credit: refund | forfeit, what the rule said, why, and whether the rule was overridden.
+  decision        String?
+  ruleDecision    String?
+  decisionReason  String?   @db.Text
+  refundableCents Int?
+  override        Boolean   @default(false)
+  decidedBy       String?
+  decidedAt       DateTime?
+  // The money approvals (S3d) a refund above $100 waits for.
+  approvalIds     Json?
+  cancelledBy     String?
+  cancelledAt     DateTime?
+  completedAt     DateTime?
+  // What the completion did: what was deleted, what was forfeited, until when the kept records stay.
+  outcome         Json?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([status, scheduledFor])
+}
+
 // The Stripe invoice of one paid card top-up (S3f). Stripe computes the VAT (Stripe Tax), numbers,
 // renders and keeps the invoice; this row records what was issued, once: the number, the amounts, the
 // links and the SHA-256 of the PDF as it was first fetched. Nothing in it changes after it is written,
-// except that a PDF hash that could not be taken at first is filled in later. paymentId and userId are
+// except that a PDF hash that could not be taken at first is filled in later, and that the deletion of the
+// account (S3a) flags it for tax law (legalBasis "tax_law" until retainUntil). paymentId and userId are
 // plain references on purpose, so the record outlives the payment and the account (D11: 7 years).
 model Invoice {
   id               String    @id @default(cuid())
@@ -924,6 +1010,8 @@ model Invoice {
   pdfBytes         Int?
   pdfHashedAt      DateTime?
   issuedAt         DateTime
+  legalBasis       String?
+  retainUntil      DateTime?
   createdAt        DateTime  @default(now())
 
   creditNotes CreditNote[]
@@ -958,6 +1046,9 @@ model CreditNote {
   pdfBytes           Int?
   pdfHashedAt        DateTime?
   issuedAt           DateTime
+  // Set when the account is deleted (S3a): kept for tax law until retainUntil, 7 years.
+  legalBasis         String?
+  retainUntil        DateTime?
   createdAt          DateTime  @default(now())
 
   invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Restrict)

@@ -3,7 +3,7 @@
 
 import { TEST } from "./env.mjs";
 
-/** name: "email" | "runs" | "credits" | "verification" | "retention". Returns { status, body }. */
+/** name: "email" | "runs" | "credits" | "verification" | "retention" | "abuse" | "accounts". Returns { status, body }. */
 export async function runJob(name) {
   const response = await fetch(`${TEST.appUrl}/api/internal/jobs/${name}`, {
     method: "POST",

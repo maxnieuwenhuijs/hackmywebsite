@@ -79,7 +79,8 @@ export type WalletErrorCode =
   | "OWN_ACCOUNT"
   | "REASON_REQUIRED"
   | "APPROVAL_NOT_PENDING"
-  | "INVOICE_PENDING";
+  | "INVOICE_PENDING"
+  | "ACCOUNT_CLOSING";
 
 /** A refusal with a reason the caller can show. Check with isWalletError(), not instanceof. */
 export class WalletError extends Error {
@@ -158,6 +159,17 @@ export async function ensureWallet(userId: string) {
     const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
     if (!user) throw new WalletError("USER_NOT_FOUND", "Account not found");
     throw error;
+  }
+}
+
+/**
+ * An account whose deletion is scheduled or done (S3a) takes no new money and no new run: what is on
+ * it is decided by staff before the deletion. Checked under the wallet lock.
+ */
+async function refuseClosingAccount(tx: Tx, userId: string): Promise<void> {
+  const account = await tx.user.findUnique({ where: { id: userId }, select: { status: true } });
+  if (account && account.status !== "ACTIVE") {
+    throw new WalletError("ACCOUNT_CLOSING", "This account is scheduled for deletion: cancel the deletion first");
   }
 }
 
@@ -506,6 +518,7 @@ export async function openTopupPayment(input: {
   if (!Number.isInteger(input.cents) || input.cents < MIN_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Minimum top-up is $50");
   if (input.cents > MAX_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Maximum top-up is $100,000");
   return withWallet(input.userId, async (tx) => {
+    await refuseClosingAccount(tx, input.userId);
     if (input.reuseWithinMs > 0) {
       const recent = await tx.payment.findFirst({
         where: {
@@ -615,6 +628,7 @@ export async function createRunWithHold(input: {
   const cap = internalCapCents(input.customerBudgetCents);
   let expiredCents = 0;
   const queued = await withWallet(input.userId, async (tx, wallet) => {
+    await refuseClosingAccount(tx, input.userId);
     expiredCents = (await applyExpiry(tx, wallet, new Date())).expiredCents;
     if (wallet.balanceCents - wallet.heldCents < input.customerBudgetCents) {
       throw new WalletError("INSUFFICIENT_BALANCE", "Insufficient balance");
@@ -1936,6 +1950,37 @@ export async function adjustWallet(input: {
     href: "/wallet",
   });
   return result;
+}
+
+// --------------------------------------------------------- account deletion
+
+/**
+ * Empty the wallet of an account that is being deleted (S3a), inside the caller's transaction, so the money
+ * and the deletion are written together or not at all. Credit that passed its date expires first, as it
+ * always does; whatever is left leaves the wallet in one ADJUSTMENT row whose meta says why it was forfeited.
+ * The credit lots end at zero. Refused while money is held for a run: the deletion waits for open runs. An
+ * account without a wallet has nothing to forfeit.
+ */
+export async function forfeitCreditInTx(
+  tx: Prisma.TransactionClient,
+  input: { userId: string; reason: string; deletionId: string },
+): Promise<{ expiredCents: number; forfeitedCents: number }> {
+  const exists = await tx.wallet.findUnique({ where: { userId: input.userId }, select: { id: true } });
+  if (!exists) return { expiredCents: 0, forfeitedCents: 0 };
+  const wallet = await lockWallet(tx, input.userId);
+  if (wallet.heldCents > 0) throw new WalletError("INVALID_AMOUNT", "Money is held for a run of this account");
+  const { expiredCents } = await applyExpiry(tx, wallet, new Date());
+  const lots = await tx.creditLot.findMany({ where: { userId: input.userId, remainingCents: { gt: 0 } }, select: { id: true, remainingCents: true } });
+  for (const lot of lots) await tx.creditLot.update({ where: { id: lot.id }, data: { remainingCents: 0 } });
+  const forfeitedCents = wallet.balanceCents;
+  await post(tx, wallet, [
+    {
+      kind: "ADJUSTMENT",
+      amountCents: -forfeitedCents,
+      meta: { reason: input.reason.slice(0, 300), forfeited: true, deletionId: input.deletionId, lots: lots.map((lot) => ({ id: lot.id, cents: lot.remainingCents })) },
+    },
+  ]);
+  return { expiredCents, forfeitedCents };
 }
 
 // ------------------------------------------------------------------- reading

@@ -2,6 +2,15 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import {
+  cancelDeletion,
+  decideDeletion,
+  requestDeletion,
+  verifyDeletion,
+  type DecideRefusal,
+  type RequestRefusal as DeletionRefusal,
+  type VerifyRefusal,
+} from "@/lib/account-deletion";
 import { requireAdmin, requireStaffAction } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { applyEmailChange, cancelEmailChange, requestEmailChange, type ApplyRefusal, type RequestRefusal } from "@/lib/email-change";
@@ -18,6 +27,11 @@ import { resetStaffSecondFactor } from "@/lib/staff-2fa";
 // The sign-in address of a customer (S3b, src/lib/email-change.ts): staff with the Ops role log a
 // request for the customer (both mailboxes then confirm by link), apply a request whose two
 // mailboxes are proven, or cancel one. Support reads the requests and changes nothing.
+//
+// The deletion of a customer account (S3a, src/lib/account-deletion.ts): staff with the Ops role log
+// a request for the customer, record their checks after the export, record the decision about unused
+// credit (a refund above $100 waits for a second admin) and cancel. Only the Admin role overrides the
+// refund rule. The accounts job completes a deletion after its 7 days.
 
 const MAIL_LEFT = ["sent", "pending"];
 const MAIL_STUCK = ["suppressed", "failed", "no-address"];
@@ -92,6 +106,7 @@ const REQUEST_REFUSALS: Record<RequestRefusal, string> = {
   limit: "email-limit",
   "no-address": "email-no-address",
   undeliverable: "email-undeliverable",
+  closing: "email-closing",
 };
 
 const APPLY_REFUSALS: Record<ApplyRefusal, string> = {
@@ -103,6 +118,7 @@ const APPLY_REFUSALS: Record<ApplyRefusal, string> = {
   taken: "email-taken",
   "staff-address": "email-staff",
   stripe: "email-stripe",
+  closing: "email-closing",
 };
 
 /** The account a form names, with the way back to its page. */
@@ -165,4 +181,109 @@ export async function cancelEmailChangeAction(formData: FormData) {
   const result = await cancelEmailChange({ userId: request.userId, requestId: request.id, actor: admin.actor, by: "staff", reason });
   revalidatePath(path);
   redirect(`${path}?${result.ok ? "ok=email-cancelled" : "error=email-not-open"}${ADDRESS}`);
+}
+
+// ------------------------------------------------------------------ the deletion of an account (S3a)
+
+const DELETION = "#deletion";
+
+const DELETION_REQUEST_REFUSALS: Record<DeletionRefusal, string> = {
+  "not-found": "deletion-state",
+  deleted: "deletion-deleted",
+  "no-address": "deletion-no-address",
+  "staff-account": "deletion-staff-account",
+  already: "deletion-already",
+};
+
+const VERIFY_REFUSALS: Record<VerifyRefusal, string> = {
+  "not-found": "deletion-state",
+  own: "deletion-own",
+  mailbox: "deletion-mailbox",
+  export: "deletion-export",
+  "open-runs": "deletion-open-runs",
+};
+
+const DECIDE_REFUSALS: Record<DecideRefusal, string> = {
+  "not-found": "deletion-state",
+  own: "deletion-own",
+  "not-verified": "deletion-not-verified",
+  "approval-pending": "deletion-approval-pending",
+  decision: "deletion-decision",
+  reason: "deletion-reason",
+};
+
+const DECISION_OUTCOMES = { refunded: "ok=deletion-refunded", approval: "ok=deletion-approval", forfeit: "ok=deletion-decided", "refund-failed": "error=deletion-refund-failed" } as const;
+
+/** The deletion a form names, with the way back to its customer page. */
+async function deletionTarget(formData: FormData) {
+  const deletionId = String(formData.get("deletionId") ?? "").trim();
+  const deletion = deletionId ? await prisma.accountDeletion.findUnique({ where: { id: deletionId }, select: { id: true, userId: true } }) : null;
+  if (!deletion) redirect("/admin/customers");
+  return { deletion, path: `/admin/customers/${deletion.userId}` };
+}
+
+/**
+ * Log a deletion request for a customer who asked support, with a note why. The deletion is scheduled 7 days
+ * ahead and the account address is told, with the date and how to cancel by signing in.
+ */
+export async function logDeletionAction(formData: FormData) {
+  const admin = await requireAdmin();
+  await requireStaffAction(admin, "account.delete.request");
+  const { user, path } = await addressTarget(formData);
+  if (admin.userId === user.id || (user.email || "").toLowerCase() === admin.email.toLowerCase()) redirect(`${path}?error=deletion-own${DELETION}`);
+  const reason = String(formData.get("reason") ?? "").replace(/\s+/g, " ").trim().slice(0, 500);
+  if (reason.length < 10) redirect(`${path}?error=deletion-reason${DELETION}`);
+  if (formData.get("confirm") !== "on") redirect(`${path}?error=deletion-confirm${DELETION}`);
+
+  const result = await requestDeletion({ userId: user.id, source: "staff", actor: admin.actor, note: reason });
+  revalidatePath(path);
+  redirect(`${path}?${result.ok ? "ok=deletion-logged" : `error=${DELETION_REQUEST_REFUSALS[result.reason]}`}${DELETION}`);
+}
+
+/** Record the checks before a deletion: how mailbox control was verified, open runs, abuse cases, invoices. After the export only. */
+export async function verifyDeletionAction(formData: FormData) {
+  const admin = await requireAdmin();
+  await requireStaffAction(admin, "account.delete.verify");
+  const { deletion, path } = await deletionTarget(formData);
+  if (formData.get("confirm") !== "on") redirect(`${path}?error=deletion-confirm${DELETION}`);
+
+  const result = await verifyDeletion({ deletionId: deletion.id, staff: admin, mailbox: formData.get("mailbox"), note: String(formData.get("note") ?? "") });
+  revalidatePath(path);
+  redirect(`${path}?${result.ok ? "ok=deletion-verified" : `error=${VERIFY_REFUSALS[result.reason]}`}${DELETION}`);
+}
+
+/**
+ * Record the decision about unused credit: by the rule, or, for the Admin role only, an override with a reason.
+ * A refund up to $100 goes back to the card at once; above $100 it waits for a second admin.
+ */
+export async function decideDeletionAction(formData: FormData) {
+  const admin = await requireAdmin();
+  await requireStaffAction(admin, "account.delete.decide");
+  const overriding = formData.get("override") === "on";
+  // The owner overrides the rule: the Admin role.
+  if (overriding) await requireStaffAction(admin, "account.delete.override");
+  const { deletion, path } = await deletionTarget(formData);
+  if (formData.get("confirm") !== "on") redirect(`${path}?error=deletion-confirm${DELETION}`);
+
+  const result = await decideDeletion({
+    deletionId: deletion.id,
+    staff: admin,
+    override: overriding ? { decision: formData.get("decision"), reason: formData.get("reason") } : null,
+  });
+  revalidatePath(path);
+  redirect(`${path}?${result.ok ? DECISION_OUTCOMES[result.outcome] : `error=${DECIDE_REFUSALS[result.reason]}`}${DELETION}`);
+}
+
+/** Cancel a deletion, with a reason for the audit log. The account is active again. */
+export async function cancelDeletionAction(formData: FormData) {
+  const admin = await requireAdmin();
+  await requireStaffAction(admin, "account.delete.cancel");
+  const { deletion, path } = await deletionTarget(formData);
+  const reason = String(formData.get("reason") ?? "").replace(/\s+/g, " ").trim().slice(0, 500);
+  if (reason.length < 10) redirect(`${path}?error=deletion-reason${DELETION}`);
+  if (formData.get("confirm") !== "on") redirect(`${path}?error=deletion-confirm${DELETION}`);
+
+  const result = await cancelDeletion({ userId: deletion.userId, actor: admin.actor, by: "staff", reason });
+  revalidatePath(path);
+  redirect(`${path}?${result.ok ? "ok=deletion-cancelled" : "error=deletion-state"}${DELETION}`);
 }

@@ -559,6 +559,10 @@ test("every staff action checks its lowest role right after requireAdmin(), and 
       logEmailChangeAction: "account.email.request",
       applyEmailChangeAction: "account.email.apply",
       cancelEmailChangeAction: "account.email.cancel",
+      logDeletionAction: "account.delete.request",
+      verifyDeletionAction: "account.delete.verify",
+      decideDeletionAction: "account.delete.decide",
+      cancelDeletionAction: "account.delete.cancel",
     },
     "src/app/admin/egress/actions.ts": {
       createPoolAction: "egress.pool.create",
@@ -648,6 +652,13 @@ test("every staff action checks its lowest role right after requireAdmin(), and 
     "account.email.request": "OPS",
     "account.email.apply": "OPS",
     "account.email.cancel": "OPS",
+    // S3a: the steps of a deletion, and the export route of the customer page. Only the owner (Admin) overrides the refund rule.
+    "account.delete.request": "OPS",
+    "account.export": "OPS",
+    "account.delete.verify": "OPS",
+    "account.delete.decide": "OPS",
+    "account.delete.override": "ADMIN",
+    "account.delete.cancel": "OPS",
     "staff.2fa.reset": "ADMIN",
   };
 

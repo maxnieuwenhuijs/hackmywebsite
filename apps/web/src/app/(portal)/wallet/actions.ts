@@ -11,6 +11,8 @@ import { topUpDev } from "@/lib/wallet";
 
 export async function topUpAction(formData: FormData) {
   const user = await requireUser();
+  // An account whose deletion is scheduled takes no new money (S3a): staff decide what happens to what is there.
+  if (user.status !== "ACTIVE") redirect("/wallet?error=deletion");
   const limit = checkRateLimit({ key: `topup:${user.id}`, limit: 10, windowMs: 10 * 60 * 1000 });
   if (!limit.allowed) redirect("/wallet?error=rate");
 

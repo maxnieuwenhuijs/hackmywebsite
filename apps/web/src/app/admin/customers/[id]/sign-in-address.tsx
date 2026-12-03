@@ -33,6 +33,7 @@ export const ADDRESS_ERROR: Record<string, string> = {
   "email-changed-meanwhile": "The address of the account changed after the request was made. Nothing was changed. Log a new request.",
   "email-stripe": "Stripe did not accept the new address, so nothing was changed anywhere. Try again in a moment.",
   "email-not-open": "There is no open request to cancel.",
+  "email-closing": "This account is scheduled for deletion or deleted, so its address is not changed.",
 };
 
 const STAGE: Record<RequestStage, { tone: Tone; label: string }> = {

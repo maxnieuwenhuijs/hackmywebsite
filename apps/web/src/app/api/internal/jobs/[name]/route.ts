@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 // Run one background job now. For an external cron and for tests.
-// POST /api/internal/jobs/<email|runs|credits|verification|retention>, header x-cron-secret.
+// POST /api/internal/jobs/<email|runs|credits|verification|retention|abuse|accounts>, header x-cron-secret.
 
 const PLACEHOLDERS = new Set(["replace-with-long-random", "changeme", "secret"]);
 
