@@ -2,7 +2,7 @@ import type { Prisma, Run, RunStatus } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { audit } from "@/lib/audit";
 import { notify } from "@/lib/notifications";
-import { formatUsd, isCleanResult } from "@/lib/pricing";
+import { formatEur, isCleanResult } from "@/lib/pricing";
 import { supportEmail } from "@/lib/email-sender";
 import { activeReportKey, runHasReport, withdrawReportForRun } from "@/lib/report-bundle";
 import { currentOwnershipProof, recheckOwnership, type RecheckResult } from "@/lib/verification";
@@ -25,7 +25,7 @@ import { holdFor, holdHost, holdIndex } from "@/lib/queue";
 //      │                 │  lease lost, stall or hold ──▶ QUEUED (attempts are counted)
 //      │                 └─ stop order ──▶ CANCELLED (metered) | FAILED (time limit)
 //      ├─ ownership proof gone ──▶ PENDING_VERIFICATION ──▶ QUEUED, or CANCELLED after 7 days
-//      └─ cancel ──▶ CANCELLED at $0
+//      └─ cancel ──▶ CANCELLED at €0
 
 /** A worker keeps a run as long as it answers within this time. */
 export const LEASE_MS = 10 * 60_000;
@@ -33,7 +33,7 @@ export const LEASE_MS = 10 * 60_000;
 export const STOP_GRACE_MS = 10 * 60_000;
 /** A run that loses its worker is tried this often, then it fails at no charge. */
 export const MAX_ATTEMPTS = 3;
-/** Contract D4: a run without a valid ownership proof waits this long, then it is cancelled at $0. */
+/** Contract D4: a run without a valid ownership proof waits this long, then it is cancelled at €0. */
 export const PARKED_DAYS = 7;
 const PARKED_MS = PARKED_DAYS * 24 * 60 * 60_000;
 /** Contract D4: a run whose proof could not be looked up for this long is parked too, and the customer is told. */
@@ -332,7 +332,7 @@ async function announceFinish(run: Run, customerNote?: string, reportWithdrawn =
       title: `Assessment cancelled for ${run.host}`,
       body:
         (run.chargedCents > 0
-          ? `The run was stopped. The work done before the stop was charged: ${formatUsd(run.chargedCents)}. The rest of the hold is back on your balance.`
+          ? `The run was stopped. The work done before the stop was charged: ${formatEur(run.chargedCents)}. The rest of the hold is back on your balance.`
           : "The run was cancelled. Nothing was charged and the full hold is back on your balance.") +
         note +
         noReport +
@@ -835,7 +835,7 @@ export async function resumeRunsForDomain(domainId: string): Promise<{ resumed: 
   return { resumed };
 }
 
-/** Contract D6: the proof was revoked. Waiting runs end at $0, working runs are stopped without a charge. */
+/** Contract D6: the proof was revoked. Waiting runs end at €0, working runs are stopped without a charge. */
 export async function cancelRunsForDomain(input: { domainId: string; reason: string; actor: string }): Promise<{ cancelled: string[] }> {
   const open = await prisma.run.findMany({
     where: { domainId: input.domainId, status: { in: OPEN } },

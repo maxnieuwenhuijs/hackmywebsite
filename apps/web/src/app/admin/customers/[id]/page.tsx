@@ -6,7 +6,7 @@ import { isOpenRun, methodLabel } from "@/lib/abuse";
 import { prisma } from "@/lib/db";
 import { emailChangesFor } from "@/lib/email-change";
 import { describeTax } from "@/lib/invoice-core";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { runHasReport } from "@/lib/report-bundle";
 import { secondFactorSummary } from "@/lib/staff-2fa";
 import { MAX_WRONG_CODES, RECOVERY_CODE_COUNT } from "@/lib/staff-2fa-core";
@@ -380,7 +380,7 @@ export default async function AdminCustomerPage({
       ) : null}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Available" value={formatUsd(Math.max(0, balance - held))} note={`Balance ${formatUsd(balance)}, held ${formatUsd(held)}`} icon="account_balance_wallet" />
+        <Stat label="Available" value={formatEur(Math.max(0, balance - held))} note={`Balance ${formatEur(balance)}, held ${formatEur(held)}`} icon="account_balance_wallet" />
         <Stat
           label="Runs"
           value={user._count.runs}
@@ -621,8 +621,8 @@ export default async function AdminCustomerPage({
                           </p>
                         ) : null}
                       </td>
-                      <td className="px-5 py-3 text-slate-700">{formatUsd(run.customerBudgetCents)}</td>
-                      <td className="px-5 py-3 text-slate-700">{formatUsd(run.chargedCents)}</td>
+                      <td className="px-5 py-3 text-slate-700">{formatEur(run.customerBudgetCents)}</td>
+                      <td className="px-5 py-3 text-slate-700">{formatEur(run.chargedCents)}</td>
                       <td className="px-5 py-3 text-xs text-slate-500">
                         <p>Queued {utc(run.queuedAt)}</p>
                         <p>Started {utc(run.startedAt, "not yet")}</p>
@@ -726,14 +726,14 @@ export default async function AdminCustomerPage({
                 return (
                 <div key={payment.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
                   <div className="min-w-0">
-                    <p className="font-medium text-slate-900">{formatUsd(payment.amountCents)}</p>
+                    <p className="font-medium text-slate-900">{formatEur(payment.amountCents)}</p>
                     <p className="text-xs text-slate-500">
                       {payment.provider}, {utc(payment.createdAt)}
                     </p>
                     {invoice ? (
                       <div className="mt-1 text-xs leading-5 text-slate-500" data-invoice={invoice.number}>
                         <p>
-                          Invoice <span className="font-mono text-slate-700">{invoice.number}</span>: {describeTax(invoice)}, {formatUsd(invoice.totalCents)} charged.{" "}
+                          Invoice <span className="font-mono text-slate-700">{invoice.number}</span>: {describeTax(invoice)}, {formatEur(invoice.totalCents)} charged.{" "}
                           {invoice.pdfUrl ? (
                             <a className={LINK} href={invoice.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of invoice ${invoice.number}`}>
                               PDF
@@ -742,7 +742,7 @@ export default async function AdminCustomerPage({
                         </p>
                         {invoice.creditNotes.map((note) => (
                           <p key={note.id} data-credit-note={note.number}>
-                            Credit note <span className="font-mono text-slate-700">{note.number}</span>: {formatUsd(note.refundCents)} back to the card.{" "}
+                            Credit note <span className="font-mono text-slate-700">{note.number}</span>: {formatEur(note.refundCents)} back to the card.{" "}
                             {note.pdfUrl ? (
                               <a className={LINK} href={note.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of credit note ${note.number}`}>
                                 PDF
@@ -780,9 +780,9 @@ export default async function AdminCustomerPage({
                   <div className="text-right">
                     <p className="text-slate-900">
                       {entry.amountCents >= 0 ? "+" : ""}
-                      {formatUsd(entry.amountCents)}
+                      {formatEur(entry.amountCents)}
                     </p>
-                    <p className="text-xs text-slate-500">available after {formatUsd(entry.balanceAfterCents)}</p>
+                    <p className="text-xs text-slate-500">available after {formatEur(entry.balanceAfterCents)}</p>
                   </div>
                 </div>
               ))}
@@ -800,9 +800,9 @@ export default async function AdminCustomerPage({
               {lots.map((lot) => (
                 <div key={lot.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
                   <div>
-                    <p className="font-medium text-slate-900">{formatUsd(lot.remainingCents)} left</p>
+                    <p className="font-medium text-slate-900">{formatEur(lot.remainingCents)} left</p>
                     <p className="text-xs text-slate-500">
-                      of {formatUsd(lot.cents)}, {lot.source}
+                      of {formatEur(lot.cents)}, {lot.source}
                     </p>
                   </div>
                   <p className="text-xs text-slate-500">

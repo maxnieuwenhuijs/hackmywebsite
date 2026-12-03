@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/authz";
 import { unreadNotificationCount } from "@/lib/notifications";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { availableWalletCents } from "@/lib/assessments";
 import { walletForDisplay } from "@/lib/wallet";
 import { PortalShell } from "@/components/portal/shell";
@@ -22,7 +22,7 @@ export default async function PortalLayout({ children }: { children: React.React
       email={user.email || ""}
       name={user.name}
       role={user.role}
-      balance={formatUsd(availableWalletCents(wallet))}
+      balance={formatEur(availableWalletCents(wallet))}
       unread={unread}
     >
       {children}

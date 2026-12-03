@@ -1,6 +1,6 @@
 // What a run needs before it may be queued and before it is handed to a worker
-// (contract D4, D7, D8, D12): consent for every tier with a stored authorization
-// record, a valid ownership proof, an active report key and a budget in range.
+// (contract D4, D7, D8, D13): consent for every tier with a stored authorization
+// record, a valid ownership proof, an active report key and a package that is sold.
 
 import { createHash } from "node:crypto";
 import { after, before, test } from "node:test";
@@ -11,6 +11,7 @@ import { waitForApp } from "../support/http.mjs";
 import { runJob } from "../support/jobs.mjs";
 import { waitForMail } from "../support/mail.mjs";
 import {
+  PRICE,
   adminClient,
   captureForm,
   claimRun,
@@ -48,20 +49,19 @@ const heldOf = async (userId) => (await prisma.wallet.findUniqueOrThrow({ where:
 const runRow = (id) => prisma.run.findUniqueOrThrow({ where: { id } });
 
 test("consent is required for every tier, and Deep needs its own box (D7)", async () => {
-  const customer = await runCustomer({ prefix: "runs-consent", balanceCents: 100_000 });
+  const customer = await runCustomer({ prefix: "runs-consent", balanceCents: PRICE.DEEP });
   const base = { domainId: customer.domain.id };
 
-  for (const [tier, budgetUsd] of [["RECON", 50], ["PENTEST", 200], ["DEEP", 500]]) {
-    const refused = await queueRun(customer.client, { ...base, tier, budgetUsd, consent: false, consentDeep: true });
+  for (const tier of ["RECON", "PENTEST", "DEEP"]) {
+    const refused = await queueRun(customer.client, { ...base, tier, consent: false, consentDeep: true });
     assert.equal(refused.status, 303);
     assert.equal(refused.error, "consent", `${tier} without the authorization box`);
   }
-  const noDeepBox = await queueRun(customer.client, { ...base, tier: "DEEP", budgetUsd: 500, consent: true, consentDeep: false });
+  const noDeepBox = await queueRun(customer.client, { ...base, tier: "DEEP", consent: true, consentDeep: false });
   assert.equal(noDeepBox.error, "consent-deep", "Deep with only the standard box");
-  const stale = await submitForHtml(customer.client, "/assessments/new", 'name="budgetUsd"', {
+  const stale = await submitForHtml(customer.client, "/assessments/new", "data-new-test", {
     ...base,
     tier: "RECON",
-    budgetUsd: 50,
     consent: true,
     statementVersion: "2020-01-01.0",
   });
@@ -73,7 +73,7 @@ test("consent is required for every tier, and Deep needs its own box (D7)", asyn
   assert.match(page, /A Deep assessment needs your explicit consent for tests that change data/);
 
   await drainQueue();
-  const deep = await mustQueue(customer.client, { ...base, tier: "DEEP", budgetUsd: 500, consent: true, consentDeep: true });
+  const deep = await mustQueue(customer.client, { ...base, tier: "DEEP", consent: true, consentDeep: true });
   created.push(deep);
   const record = await prisma.runAuthorization.findUniqueOrThrow({ where: { runId: deep } });
   assert.equal(record.aggressive, true);
@@ -86,10 +86,10 @@ test("consent is required for every tier, and Deep needs its own box (D7)", asyn
 });
 
 test("every run has one authorization record: who, when, from where, which words, which scope (D7)", async () => {
-  const customer = await runCustomer({ prefix: "runs-record", balanceCents: 10_000 });
+  const customer = await runCustomer({ prefix: "runs-record" });
   await drainQueue();
   const before = Date.now();
-  const runId = await mustQueue(customer.client, { domainId: customer.domain.id, tier: "RECON", budgetUsd: 50 });
+  const runId = await mustQueue(customer.client, { domainId: customer.domain.id, tier: "RECON" });
   created.push(runId);
 
   const records = await prisma.runAuthorization.findMany({ where: { runId } });
@@ -162,14 +162,14 @@ test("no report key: the run cannot be queued, and a queued run waits for one (D
   // Without a key the form itself is replaced by the list of what is still needed.
   const page = textOf(await (await customer.client.get("/assessments/new")).text());
   assert.match(page, /Report passphrase/);
-  assert.match(page, /Three things are needed before a run can be queued/);
-  assert.ok(!page.includes("Queue assessment"), "no form to submit");
+  assert.match(page, /Two things are needed before a test can start/);
+  assert.ok(!/Pay €[\d,]+ and start|Start with €[\d,]+ from your balance/.test(page), "no button to start a test");
 
   // The action checks for itself: a form that was open before the key went away is refused.
   const early = await createFastKey(customer.user.id);
-  const form = await captureForm(customer.client, "/assessments/new", 'name="budgetUsd"');
+  const form = await captureForm(customer.client, "/assessments/new", "data-new-test");
   await prisma.userKey.update({ where: { id: early.id }, data: { revokedAt: new Date() } });
-  const refused = await postForm(customer.client, form, { domainId: customer.domain.id, tier: "RECON", budgetUsd: 50, consent: true });
+  const refused = await postForm(customer.client, form, { domainId: customer.domain.id, tier: "RECON", consent: true });
   assert.equal(refused.error, "key");
   assert.equal(await runsOf(customer.user.id), 0);
   assert.equal(await heldOf(customer.user.id), 0);
@@ -221,7 +221,7 @@ test("no report key: the run cannot be queued, and a queued run waits for one (D
   assert.equal((await worker.complete(runId, { status: "FAILED" })).status, 200);
 });
 
-test("seven days without a report key: the run is cancelled at $0", async () => {
+test("seven days without a report key: the run is cancelled at €0", async () => {
   await drainQueue();
   const since = Date.now();
   const customer = await runCustomer({ prefix: "runs-keyweek" });
@@ -274,7 +274,7 @@ test("the ownership proof is checked again when the run starts: an expired proof
   let run = await runRow(parked);
   assert.equal(run.status, "PENDING_VERIFICATION");
   assert.equal(run.workerId, null);
-  assert.equal(await heldOf(lapsed.user.id), 5_000, "the hold is kept while the run is parked");
+  assert.equal(await heldOf(lapsed.user.id), PRICE.RECON, "the hold is kept while the run is parked");
   const record = await prisma.runAuthorization.findUniqueOrThrow({ where: { runId: parked } });
   assert.deepEqual([record.recheck.ok, record.recheck.transient, record.recheck.reason], [false, false, "expired"]);
   const mail = await waitForMail({ to: lapsed.user.email, subject: `Verify ${lapsed.domain.hostname} again to start your assessment`, since });
@@ -303,7 +303,7 @@ test("the ownership proof is checked again when the run starts: an expired proof
   assert.equal((await worker.complete(parked, { status: "FAILED" })).status, 200);
 });
 
-test("a revoked proof parks the run too, and after seven days it is cancelled at $0", async () => {
+test("a revoked proof parks the run too, and after seven days it is cancelled at €0", async () => {
   await drainQueue();
   const since = Date.now();
   const customer = await runCustomer({ prefix: "runs-revoked" });
@@ -330,7 +330,7 @@ test("a revoked proof parks the run too, and after seven days it is cancelled at
   assert.deepEqual([run.status, run.chargedCents], ["CANCELLED", 0]);
   assert.equal(await heldOf(customer.user.id), 0, "the hold is released");
   const wallet = await prisma.wallet.findUniqueOrThrow({ where: { userId: customer.user.id } });
-  assert.equal(wallet.balanceCents, 5_000, "and nothing was charged");
+  assert.equal(wallet.balanceCents, PRICE.RECON, "and nothing was charged");
   const mail = await waitForMail({ to: customer.user.email, subject: `Assessment cancelled for ${customer.domain.hostname}`, since });
   assert.match(mail.text, /not verified again within 7 days/);
 });
@@ -338,7 +338,7 @@ test("a revoked proof parks the run too, and after seven days it is cancelled at
 test("an account or a domain under review cannot queue a new run, nothing is reserved, and what was queued before stays (D8)", async () => {
   await drainQueue();
   const admin = await adminClient();
-  const customer = await runCustomer({ prefix: "runs-underhold", balanceCents: 20_000 });
+  const customer = await runCustomer({ prefix: "runs-underhold", balanceCents: 2 * PRICE.RECON + PRICE.PENTEST });
   const second = await createVerifiedDomain(customer.user.id);
   const earlier = await mustQueue(customer.client, { domainId: customer.domain.id });
   created.push(earlier);
@@ -346,7 +346,7 @@ test("an account or a domain under review cannot queue a new run, nothing is res
   const DOMAIN = "This domain is being reviewed. You cannot queue a new assessment for it until the review is closed.";
 
   // Staff place a hold on the customer, from the file of the run that is already queued.
-  const form = await captureForm(customer.client, "/assessments/new", 'name="budgetUsd"');
+  const form = await captureForm(customer.client, "/assessments/new", "data-new-test");
   const placed = await submitForHtml(admin, `/admin/runs/${earlier}`, 'name="scope"', { scope: "customer", reason: "runs-gates review of the account" });
   assert.match(placed.location, /done=held$/);
   const accountHold = await prisma.abuseFlag.findFirstOrThrow({ where: { userId: customer.user.id, status: "open" } });
@@ -356,12 +356,12 @@ test("an account or a domain under review cannot queue a new run, nothing is res
   const html = await page.text();
   assert.ok(textOf(html).includes(ACCOUNT));
   assert.ok(textOf(html).includes("Assessments you queued before keep their place in the queue and their hold while they wait"));
-  assert.ok(!html.includes('name="budgetUsd"'), "no form to fill in");
-  const refused = await postForm(customer.client, form, { domainId: second.id, tier: "RECON", budgetUsd: 50, consent: true });
+  assert.ok(!html.includes("data-new-test"), "no form to fill in");
+  const refused = await postForm(customer.client, form, { domainId: second.id, tier: "RECON", consent: true });
   assert.equal(refused.status, 303);
   assert.equal(refused.error, "hold");
   assert.equal(await runsOf(customer.user.id), 1, "no run was queued");
-  assert.equal(await heldOf(customer.user.id), 5_000, "and no balance was reserved for one");
+  assert.equal(await heldOf(customer.user.id), PRICE.RECON, "and no balance was reserved for one");
   assert.equal(await prisma.ledgerEntry.count({ where: { userId: customer.user.id, kind: "HOLD" } }), 1);
   const note = await prisma.auditLog.findFirstOrThrow({ where: { action: "run.queue.refused", target: `user:${customer.user.id}` } });
   assert.deepEqual([note.actor, note.meta.reason, note.meta.flagId, note.ip], [`customer:${customer.user.email}`, "account-hold", accountHold.id, customer.client.ip]);
@@ -378,7 +378,7 @@ test("an account or a domain under review cannot queue a new run, nothing is res
     confirm: true,
   });
   assert.match(release.location, /done=released$/);
-  assert.ok((await (await customer.client.get("/assessments/new")).text()).includes('name="budgetUsd"'), "the form is back");
+  assert.ok((await (await customer.client.get("/assessments/new")).text()).includes("data-new-test"), "the form is back");
 
   // A hold on one host: that domain cannot be chosen, the other one can.
   const hostFlag = await prisma.abuseFlag.create({ data: { host: second.hostname, reason: "runs-gates review of the host", status: "open", createdBy: "admin:fixture" } });
@@ -390,9 +390,10 @@ test("an account or a domain under review cannot queue a new run, nothing is res
   assert.ok(textOf(await (await customer.client.get("/assessments/new?error=hold-domain")).text()).includes(DOMAIN));
   assert.equal(await runsOf(customer.user.id), 1);
   assert.equal(await prisma.auditLog.count({ where: { action: "run.queue.refused", target: `user:${customer.user.id}` } }), 2, "both refusals are on record");
-  const other = await mustQueue(customer.client, { domainId: customer.domain.id, budgetUsd: 60 });
+  // Another package for the same domain: the same package again within half a minute would be the same run.
+  const other = await mustQueue(customer.client, { domainId: customer.domain.id, tier: "PENTEST" });
   created.push(other);
-  assert.equal(await heldOf(customer.user.id), 11_000);
+  assert.equal(await heldOf(customer.user.id), PRICE.RECON + PRICE.PENTEST);
 
   await prisma.abuseFlag.update({ where: { id: hostFlag.id }, data: { status: "released", clearedAt: new Date(), clearedBy: "admin:fixture" } });
   const freed = await mustQueue(customer.client, { domainId: second.id });
@@ -401,7 +402,7 @@ test("an account or a domain under review cannot queue a new run, nothing is res
 });
 
 test("a run can only be queued for a domain with a valid proof that is the customer's own", async () => {
-  const customer = await runCustomer({ prefix: "runs-domains", balanceCents: 20_000 });
+  const customer = await runCustomer({ prefix: "runs-domains", balanceCents: PRICE.RECON });
   const other = await runCustomer({ prefix: "runs-otherowner" });
   const expired = await createVerifiedDomain(customer.user.id, uniqueHost("expired"), { expiresInDays: -1 });
   const pending = await prisma.domain.create({ data: { userId: customer.user.id, hostname: uniqueHost("pending"), status: "PENDING" } });
@@ -419,42 +420,33 @@ test("a run can only be queued for a domain with a valid proof that is the custo
   assert.ok(!page.includes(pending.hostname), "nor one that was never verified");
 });
 
-test("a budget is $50 to $10,000 and at least the tier minimum: anything else is a friendly refusal, never an error page (D12)", async () => {
-  const customer = await runCustomer({ prefix: "runs-budget", balanceCents: 20_000 });
+test("only the three packages are sold, at their price: anything else is a friendly refusal, never an error page, and a posted budget changes nothing (D13)", async () => {
+  const customer = await runCustomer({ prefix: "runs-package", balanceCents: PRICE.RECON });
   const base = { domainId: customer.domain.id };
-  const cases = [
-    [{ tier: "RECON", budgetUsd: 49 }, "budget-min"],
-    [{ tier: "RECON", budgetUsd: 49.99 }, "budget-min"],
-    [{ tier: "PENTEST", budgetUsd: 199 }, "budget-min"],
-    [{ tier: "DEEP", budgetUsd: 499, consentDeep: true }, "budget-min"],
-    [{ tier: "RECON", budgetUsd: 10_001 }, "budget-max"],
-    [{ tier: "RECON", budgetUsd: 10_000.01 }, "budget-max"],
-    [{ tier: "RECON", budgetUsd: 1_000_000_000 }, "budget"],
-    [{ tier: "RECON", budgetUsd: "abc" }, "budget"],
-    [{ tier: "RECON", budgetUsd: "-50" }, "budget"],
-    [{ tier: "RECON", budgetUsd: "1e3" }, "budget"],
-    [{ tier: "RECON", budgetUsd: "50.555" }, "budget"],
-    [{ tier: "NOPE", budgetUsd: 50 }, "tier"],
-    [{ tier: "RECON", budgetUsd: 201 }, "balance"],
-  ];
-  for (const [fields, expected] of cases) {
+  for (const [fields, expected] of [
+    [{ tier: "NOPE" }, "tier"],
+    [{ tier: "" }, "tier"],
+    [{ tier: "recon" }, "tier"],
+    [{ tier: "ON_REQUEST" }, "tier"],
+  ]) {
     const answer = await queueRun(customer.client, { ...base, ...fields });
     assert.equal(answer.status, 303, `${JSON.stringify(fields)} answers with a redirect, not an error`);
     assert.equal(answer.error, expected, JSON.stringify(fields));
   }
   assert.equal(await runsOf(customer.user.id), 0);
   assert.equal(await heldOf(customer.user.id), 0);
-  for (const code of ["budget-min", "budget-max", "budget", "balance", "tier", "expired", "key", "failed", "something-unknown"]) {
+  for (const code of ["balance", "tier", "expired", "key", "failed", "checkout", "payments", "something-unknown"]) {
     const response = await customer.client.get(`/assessments/new?error=${code}`);
     assert.equal(response.status, 200, `the form explains ${code}`);
     assert.match(await response.text(), /role="alert"/);
   }
 
-  // The limits themselves are accepted.
-  const rich = await runCustomer({ prefix: "runs-budget-max", balanceCents: 1_000_000 });
-  const top = await mustQueue(rich.client, { domainId: rich.domain.id, tier: "RECON", budgetUsd: 10_000 });
-  created.push(top);
-  const run = await runRow(top);
-  assert.deepEqual([run.customerBudgetCents, run.internalCapCents], [1_000_000, 80_000]);
-  assert.deepEqual(run.briefingPlan, { thresholds: [25, 50, 75], version: 1 });
+  // A client that still posts a budget of its own gets the package price: the hold, the internal budget and the updates follow the package.
+  await drainQueue();
+  const runId = await mustQueue(customer.client, { ...base, tier: "RECON", fields: { budgetUsd: "50", budgetCents: "5000" } });
+  created.push(runId);
+  const run = await runRow(runId);
+  assert.deepEqual([run.customerBudgetCents, run.internalCapCents], [PRICE.RECON, 1_992]);
+  assert.deepEqual(run.briefingPlan, { thresholds: [50], version: 1 });
+  assert.equal(await heldOf(customer.user.id), PRICE.RECON);
 });

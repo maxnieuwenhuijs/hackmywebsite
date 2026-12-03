@@ -12,8 +12,8 @@ import {
   computeSettlement,
   creditExpiryDate,
   dueLotReminders,
-  formatSignedUsd,
-  formatUsd,
+  formatSignedEur,
+  formatEur,
   internalCapCents,
   isCleanResult,
   parseTopupAmount,
@@ -35,30 +35,30 @@ const lot = (id, remainingCents, expiresInDays, createdDaysAgo = 42 - expiresInD
 
 // ---------------------------------------------------------------- formatting
 
-test("formatUsd writes the sign before the dollar sign", () => {
-  assert.equal(formatUsd(5000), "$50.00");
-  assert.equal(formatUsd(-5000), "-$50.00");
-  assert.equal(formatUsd(0), "$0.00");
-  assert.equal(formatUsd(-1), "-$0.01");
-  assert.equal(formatUsd(Number.NaN), "$0.00");
-  assert.equal(formatUsd(-0.4), "$0.00", "less than half a cent is not a negative amount");
+test("formatEur writes the sign before the euro sign", () => {
+  assert.equal(formatEur(5000), "€50.00");
+  assert.equal(formatEur(-5000), "-€50.00");
+  assert.equal(formatEur(0), "€0.00");
+  assert.equal(formatEur(-1), "-€0.01");
+  assert.equal(formatEur(Number.NaN), "€0.00");
+  assert.equal(formatEur(-0.4), "€0.00", "less than half a cent is not a negative amount");
 });
 
-test("formatUsd groups thousands", () => {
-  assert.equal(formatUsd(99_999), "$999.99");
-  assert.equal(formatUsd(100_000), "$1,000.00");
-  assert.equal(formatUsd(250_000), "$2,500.00");
-  assert.equal(formatUsd(-1_000_000), "-$10,000.00");
-  assert.equal(formatUsd(6_422_768), "$64,227.68");
-  assert.equal(formatUsd(123_456_789_012), "$1,234,567,890.12");
+test("formatEur groups thousands", () => {
+  assert.equal(formatEur(99_999), "€999.99");
+  assert.equal(formatEur(100_000), "€1,000.00");
+  assert.equal(formatEur(250_000), "€2,500.00");
+  assert.equal(formatEur(-1_000_000), "-€10,000.00");
+  assert.equal(formatEur(6_422_768), "€64,227.68");
+  assert.equal(formatEur(123_456_789_012), "€1,234,567,890.12");
 });
 
-test("formatSignedUsd marks credits with a plus", () => {
-  assert.equal(formatSignedUsd(5000), "+$50.00");
-  assert.equal(formatSignedUsd(-3000), "-$30.00");
-  assert.equal(formatSignedUsd(0), "$0.00");
-  assert.equal(formatSignedUsd(100_000), "+$1,000.00");
-  assert.equal(formatSignedUsd(-1_000_000), "-$10,000.00");
+test("formatSignedEur marks credits with a plus", () => {
+  assert.equal(formatSignedEur(5000), "+€50.00");
+  assert.equal(formatSignedEur(-3000), "-€30.00");
+  assert.equal(formatSignedEur(0), "€0.00");
+  assert.equal(formatSignedEur(100_000), "+€1,000.00");
+  assert.equal(formatSignedEur(-1_000_000), "-€10,000.00");
 });
 
 test("availableCents is balance minus held and never negative", () => {
@@ -69,7 +69,7 @@ test("availableCents is balance minus held and never negative", () => {
 
 // ------------------------------------------------------------------- budgets
 
-test("a run budget is $50 to $10,000 in whole cents", () => {
+test("a run budget is €50 to €10,000 in whole cents", () => {
   assert.equal(budgetProblem(5000), null);
   assert.equal(budgetProblem(1_000_000), null);
   assert.equal(budgetProblem(4999), "below-minimum");
@@ -93,20 +93,20 @@ test("the internal cap never lets the charge exceed the budget", () => {
 
 // ------------------------------------------------------------------- top-ups
 
-test("top-up amounts: presets in cents, the free field in dollars", () => {
+test("top-up amounts: presets in cents, the free field in euros", () => {
   assert.deepEqual(parseTopupAmount({ amountCents: "5000" }), { ok: true, cents: 5000 });
-  assert.deepEqual(parseTopupAmount({ amountUsd: "50" }), { ok: true, cents: 5000 });
-  assert.deepEqual(parseTopupAmount({ amountUsd: "250.5" }), { ok: true, cents: 25_050 });
-  assert.deepEqual(parseTopupAmount({ amountCents: null, amountUsd: "100000" }), { ok: true, cents: 10_000_000 });
+  assert.deepEqual(parseTopupAmount({ amountEur: "50" }), { ok: true, cents: 5000 });
+  assert.deepEqual(parseTopupAmount({ amountEur: "250.5" }), { ok: true, cents: 25_050 });
+  assert.deepEqual(parseTopupAmount({ amountCents: null, amountEur: "100000" }), { ok: true, cents: 10_000_000 });
 });
 
-test("top-up amounts outside $50 to $100,000 or malformed are refused", () => {
-  assert.deepEqual(parseTopupAmount({ amountUsd: "49.99" }), { ok: false, reason: "below-minimum" });
+test("top-up amounts outside €50 to €100,000 or malformed are refused", () => {
+  assert.deepEqual(parseTopupAmount({ amountEur: "49.99" }), { ok: false, reason: "below-minimum" });
   assert.deepEqual(parseTopupAmount({ amountCents: "1" }), { ok: false, reason: "below-minimum" });
-  assert.deepEqual(parseTopupAmount({ amountUsd: "100000.01" }), { ok: false, reason: "above-maximum" });
+  assert.deepEqual(parseTopupAmount({ amountEur: "100000.01" }), { ok: false, reason: "above-maximum" });
   assert.deepEqual(parseTopupAmount({ amountCents: "10000001" }), { ok: false, reason: "above-maximum" });
   for (const bad of ["", "abc", "-50", "1e5", "50.555", "NaN", "Infinity", " ", "50,00", "0x50"]) {
-    assert.deepEqual(parseTopupAmount({ amountUsd: bad }), { ok: false, reason: "invalid" }, `amountUsd ${JSON.stringify(bad)}`);
+    assert.deepEqual(parseTopupAmount({ amountEur: bad }), { ok: false, reason: "invalid" }, `amountEur ${JSON.stringify(bad)}`);
   }
   for (const bad of ["5000.5", "-5000", "abc", "5e3"]) {
     assert.deepEqual(parseTopupAmount({ amountCents: bad }), { ok: false, reason: "invalid" }, `amountCents ${JSON.stringify(bad)}`);
@@ -115,12 +115,12 @@ test("top-up amounts outside $50 to $100,000 or malformed are refused", () => {
 });
 
 test("a tampered preset wins over the free field and is still validated", () => {
-  assert.deepEqual(parseTopupAmount({ amountCents: "1", amountUsd: "500" }), { ok: false, reason: "below-minimum" });
+  assert.deepEqual(parseTopupAmount({ amountCents: "1", amountEur: "500" }), { ok: false, reason: "below-minimum" });
 });
 
 // ---------------------------------------------------------------- settlement
 
-test("a metered run costs min(cap, ceil(cost x 12.5))", () => {
+test("a partial or stopped run pays the work done: min(price, ceil(cost x 12.5))", () => {
   const cases = [
     { cost: 240, budget: 5000, charge: 3000 },
     { cost: 400, budget: 5000, charge: 5000 },
@@ -130,8 +130,12 @@ test("a metered run costs min(cap, ceil(cost x 12.5))", () => {
     { cost: 0, budget: 5000, charge: 0 },
     { cost: 1600, budget: 20_000, charge: 20_000 },
     { cost: 1599, budget: 20_000, charge: 19_988 },
+    // The packages: a Quick scan of €249 holds 1,992 cents of internal budget.
+    { cost: 1_000, budget: 24_900, charge: 12_500 },
+    { cost: 1_992, budget: 24_900, charge: 24_900 },
+    { cost: 9_000, budget: 99_000, charge: 99_000 },
   ];
-  for (const status of ["COMPLETE", "PARTIAL", "CANCELLED"]) {
+  for (const status of ["PARTIAL", "CANCELLED"]) {
     for (const { cost, budget, charge } of cases) {
       const settled = computeSettlement({ status, budgetCents: budget, internalCostCents: cost });
       assert.equal(settled.grossChargeCents, charge, `${status} cost ${cost} budget ${budget}`);
@@ -139,6 +143,23 @@ test("a metered run costs min(cap, ceil(cost x 12.5))", () => {
       assert.equal(settled.cleanCreditCents, 0);
       assert.equal(settled.clean, false);
     }
+  }
+});
+
+test("a completed run with findings pays its package price, whatever it used", () => {
+  for (const [cost, budget] of [
+    [0, 24_900],
+    [240, 24_900],
+    [1_992, 24_900],
+    [5_000, 99_000],
+    [19_920, 249_000],
+  ]) {
+    const settled = computeSettlement({ status: "COMPLETE", budgetCents: budget, internalCostCents: cost });
+    assert.deepEqual(
+      { gross: settled.grossChargeCents, net: settled.netChargeCents, credit: settled.cleanCreditCents, clean: settled.clean },
+      { gross: budget, net: budget, credit: 0, clean: false },
+      `cost ${cost} budget ${budget}`,
+    );
   }
 });
 
@@ -160,21 +181,21 @@ test("a waived charge costs nothing, also for a run that would be metered", () =
   assert.deepEqual({ gross: clean.grossChargeCents, clean: clean.clean }, { gross: 0, clean: false });
 });
 
-test("a clean result keeps min(charge, $15) and credits the rest", () => {
-  const settled = computeSettlement({ status: "COMPLETE", budgetCents: 5000, internalCostCents: 240, clean: true });
+test("a clean result keeps min(charge, €15) and credits the rest of the price", () => {
+  const settled = computeSettlement({ status: "COMPLETE", budgetCents: 24_900, internalCostCents: 240, clean: true });
   assert.deepEqual(settled, {
-    grossChargeCents: 3000,
+    grossChargeCents: 24_900,
     keepCents: CLEAN_FEE_CENTS,
-    cleanCreditCents: 1500,
+    cleanCreditCents: 23_400,
     reviewCreditCents: 0,
     netChargeCents: 1500,
     clean: true,
   });
+  // The charge of a completed run is its price, so what is kept is €15 also when the run used next to nothing.
   const small = computeSettlement({ status: "COMPLETE", budgetCents: 5000, internalCostCents: 80, clean: true });
   assert.deepEqual(
     { gross: small.grossChargeCents, keep: small.keepCents, credit: small.cleanCreditCents, net: small.netChargeCents },
-    { gross: 1000, keep: 1000, credit: 0, net: 1000 },
-    "a charge below $15 is kept whole",
+    { gross: 5000, keep: 1500, credit: 3500, net: 1500 },
   );
 });
 
@@ -186,19 +207,23 @@ test("the clean rule only applies to COMPLETE", () => {
   }
 });
 
-test("a clean credit of at most $250 is automatic, above that it waits for review", () => {
-  // charge $265.00 -> credit exactly $250.00
-  const edge = computeSettlement({ status: "COMPLETE", budgetCents: 50_000, internalCostCents: 2120, clean: true });
+test("a clean credit of at most €250 is automatic, above that it waits for review", () => {
+  // price €265.00 -> credit exactly €250.00
+  const edge = computeSettlement({ status: "COMPLETE", budgetCents: 26_500, internalCostCents: 2120, clean: true });
   assert.deepEqual(
     { gross: edge.grossChargeCents, credit: edge.cleanCreditCents, review: edge.reviewCreditCents, net: edge.netChargeCents },
     { gross: 26_500, credit: CLEAN_REVIEW_THRESHOLD_CENTS, review: 0, net: 1500 },
   );
-  // charge $265.13 -> credit $250.13: not applied
-  const over = computeSettlement({ status: "COMPLETE", budgetCents: 50_000, internalCostCents: 2121, clean: true });
+  // price €265.13 -> credit €250.13: not applied
+  const over = computeSettlement({ status: "COMPLETE", budgetCents: 26_513, internalCostCents: 2121, clean: true });
   assert.deepEqual(
     { gross: over.grossChargeCents, credit: over.cleanCreditCents, review: over.reviewCreditCents, net: over.netChargeCents, clean: over.clean },
     { gross: 26_513, credit: 0, review: 25_013, net: 26_513, clean: true },
   );
+  // So a clean Quick scan is credited at once, a clean Pentest or Deep test waits for review.
+  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 24_900, internalCostCents: 0, clean: true }).cleanCreditCents, 23_400);
+  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 99_000, internalCostCents: 0, clean: true }).reviewCreditCents, 97_500);
+  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 249_000, internalCostCents: 0, clean: true }).reviewCreditCents, 247_500);
 });
 
 test("settlement refuses nonsense instead of charging it", () => {
@@ -206,7 +231,7 @@ test("settlement refuses nonsense instead of charging it", () => {
     assert.throws(() => computeSettlement({ status: "COMPLETE", budgetCents: 5000, internalCostCents: cost }), RangeError, String(cost));
   }
   assert.throws(() => computeSettlement({ status: "COMPLETE", budgetCents: 50.5, internalCostCents: 1 }), RangeError);
-  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 5000, internalCostCents: 239.2 }).grossChargeCents, 3000, "a fraction of a cent rounds up");
+  assert.equal(computeSettlement({ status: "PARTIAL", budgetCents: 5000, internalCostCents: 239.2 }).grossChargeCents, 3000, "a fraction of a cent rounds up");
 });
 
 test("maxChargeCents never charges more than is there", () => {
@@ -317,10 +342,10 @@ test("expiry: credit that is held for a run does not expire", () => {
 });
 
 test("expiry: a hold is reserved from the oldest lots first, as a charge will use them", () => {
-  // $50 expired, $100 valid, $120 held: the hold reserves the expired $50 and $70 of the valid lot.
+  // €50 expired, €100 valid, €120 held: the hold reserves the expired €50 and €70 of the valid lot.
   const plan = planLotExpiry([lot("old", 5000, -1), lot("new", 10_000, 10)], { now: NOW, balanceCents: 15_000, heldCents: 12_000 });
   assert.deepEqual(plan, { expiries: [], totalCents: 0 });
-  // $30 held: reserved from the expired lot, its other $20 expires, the valid lot is untouched.
+  // €30 held: reserved from the expired lot, its other €20 expires, the valid lot is untouched.
   const partly = planLotExpiry([lot("old", 5000, -1), lot("new", 10_000, 10)], { now: NOW, balanceCents: 15_000, heldCents: 3000 });
   assert.deepEqual(partly, { expiries: [{ id: "old", expireCents: 2000, remainingCents: 3000 }], totalCents: 2000 });
 });
@@ -351,11 +376,11 @@ const released = (lots, stillHeldCents, releasedCents) => planHoldRelease(lots, 
 
 test("credit that comes back from a hold after its date stays valid for 7 days from the release", () => {
   assert.equal(HOLD_RELEASE_GRACE_DAYS, 7);
-  // A run held all of a lot that has since passed its date, and ended at $0.
+  // A run held all of a lot that has since passed its date, and ended at €0.
   const all = released([lot("old", 5000, -3)], 0, 5000);
   assert.equal(all.until.getTime(), NOW.getTime() + 7 * DAY);
   assert.deepEqual([all.keeps, all.totalCents], [[{ id: "old", keepCents: 5000, wholeLot: true }], 5000]);
-  // The run was charged $30.00 first: what is left of the lot is what came back.
+  // The run was charged €30.00 first: what is left of the lot is what came back.
   assert.deepEqual(released([lot("old", 2000, -3)], 0, 2000).keeps, [{ id: "old", keepCents: 2000, wholeLot: true }]);
   // On the day itself, and with less than 7 days to go, the same holds.
   assert.deepEqual(released([lot("today", 5000, 0)], 0, 5000).totalCents, 5000);
@@ -369,7 +394,7 @@ test("credit that has more than 7 days left when it comes back keeps its own dat
 });
 
 test("only the credit that the hold gave back gets the new date: the rest of a lot is split off from it", () => {
-  // $100.00 that expires in 3 days, of which a run held $50.00 and gave all of it back.
+  // €100.00 that expires in 3 days, of which a run held €50.00 and gave all of it back.
   assert.deepEqual(released([lot("a", 10_000, 3)], 0, 5000).keeps, [{ id: "a", keepCents: 5000, wholeLot: false }]);
   // Two lots: the old one is given back whole, the newer one has time enough.
   assert.deepEqual(released([lot("old", 3000, -1), lot("new", 10_000, 20)], 0, 5000).keeps, [{ id: "old", keepCents: 3000, wholeLot: true }]);
@@ -381,7 +406,7 @@ test("only the credit that the hold gave back gets the new date: the rest of a l
 });
 
 test("what other open runs still hold comes first and is not given back", () => {
-  // Two runs held $50.00 each on a lot that has passed its date. One ended at $0.
+  // Two runs held €50.00 each on a lot that has passed its date. One ended at €0.
   const one = released([lot("old", 10_000, -2)], 5000, 5000);
   assert.deepEqual(one.keeps, [{ id: "old", keepCents: 5000, wholeLot: false }], "the part the other run holds keeps waiting under its old date");
   // The other run's hold is in the older lot, this run's credit in the next one.

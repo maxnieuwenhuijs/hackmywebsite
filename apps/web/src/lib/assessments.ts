@@ -1,12 +1,15 @@
-// What a run is sold as and how it is measured: tiers, budget limits, briefing
-// thresholds, spend, queue estimates, stop orders and the status vocabulary.
-// This file is the single source for the tiers (contract D13).
+// What a run is sold as and how it is measured: tiers, briefing thresholds, spend,
+// queue estimates, stop orders and the status vocabulary. The tiers are the technical
+// side of a package (mode, consent); names, prices and contents come from packages.ts
+// (contract D13).
 //
-// Its only import is the money rules in pricing.ts, which has no imports itself: the
-// numbers a run is priced with exist once. Unit tests load both files directly, and
-// client components may import this file without pulling in server code.
+// Its only imports are the money rules in pricing.ts and the packages in packages.ts, which
+// have no imports themselves: the numbers a run is priced with exist once. Unit tests load
+// these files directly, and client components may import this file without pulling in server code.
 
 import { MARKUP, MAX_BUDGET_CENTS, MIN_BUDGET_CENTS, chargeCents } from "./pricing";
+import { formatPrice, packageForTier, packagePriceCents } from "./packages";
+import type { TestPackage } from "./packages";
 
 // The wallet names this module has always exported. They live in pricing.ts.
 export { MIN_TOPUP_CENTS, TOPUP_PRESETS, availableCents as availableWalletCents } from "./pricing";
@@ -17,9 +20,13 @@ export type AssessmentTierId = "RECON" | "PENTEST" | "DEEP";
 
 export type AssessmentTier = {
   id: AssessmentTierId;
+  /** The package name (packages.ts). */
   name: string;
   mode: "RECON" | "PENTEST";
   aggressive: boolean;
+  /** The price of the tier's package in euro cents (packages.ts): what a test holds and costs. */
+  priceCents: number;
+  /** The same price under its old name, kept for the homepage until its pricing section reads packages.ts. */
   minBudgetCents: number;
   briefings: string;
   summary: string;
@@ -27,37 +34,46 @@ export type AssessmentTier = {
   consent: boolean;
 };
 
+function soldAs(tier: AssessmentTierId): TestPackage {
+  const found = packageForTier(tier);
+  if (!found) throw new Error(`no package for tier ${tier}`);
+  return found;
+}
+
 export const ASSESSMENT_TIERS: AssessmentTier[] = [
   {
     id: "RECON",
-    name: "Recon",
+    name: soldAs("RECON").name,
     mode: "RECON",
     aggressive: false,
-    minBudgetCents: 5_000,
+    priceCents: packagePriceCents("RECON"),
+    minBudgetCents: packagePriceCents("RECON"),
     briefings: "1 to 3 live briefings",
-    summary: "Map the attack surface without changing anything.",
+    summary: soldAs("RECON").summary,
     includes: ["Route and endpoint map", "Auth boundaries", "Live briefings as the budget is used", "Sealed final report"],
     consent: false,
   },
   {
     id: "PENTEST",
-    name: "Pentest",
+    name: soldAs("PENTEST").name,
     mode: "PENTEST",
     aggressive: false,
-    minBudgetCents: 20_000,
+    priceCents: packagePriceCents("PENTEST"),
+    minBudgetCents: packagePriceCents("PENTEST"),
     briefings: "2 or 3 live briefings",
-    summary: "Actively probe for access-control and injection flaws.",
+    summary: soldAs("PENTEST").summary,
     includes: ["Recon coverage", "Read-only exploitation", "Live briefings as the budget is used", "Sealed final report"],
     consent: false,
   },
   {
     id: "DEEP",
-    name: "Deep",
+    name: soldAs("DEEP").name,
     mode: "PENTEST",
     aggressive: true,
-    minBudgetCents: 50_000,
+    priceCents: packagePriceCents("DEEP"),
+    minBudgetCents: packagePriceCents("DEEP"),
     briefings: "3 live briefings",
-    summary: "Full swarm with consent-based proof of impact.",
+    summary: soldAs("DEEP").summary,
     includes: ["Full swarm", "Consent-based writes on own objects", "Three live briefings", "Sealed final report"],
     consent: true,
   },
@@ -67,33 +83,19 @@ export function getTier(id: string): AssessmentTier | null {
   return ASSESSMENT_TIERS.find((tier) => tier.id === id) ?? null;
 }
 
+/** A price as the cards show it: "€249", "€2,490" (packages.ts). */
 export function formatBudget(cents: number): string {
-  return `$${(cents / 100).toLocaleString("en-US")}`;
+  return formatPrice(cents);
 }
 
 // ----------------------------------------------------------------- budget
 
-/** A run budget is $50 to $10,000 (contract D12). */
+/**
+ * The range a run's hold must lie in (contract D12): a guard of the money side. A customer no
+ * longer types a budget: a test holds the price of its package, which lies inside this range.
+ */
 export const MIN_RUN_BUDGET_CENTS = MIN_BUDGET_CENTS;
 export const MAX_RUN_BUDGET_CENTS = MAX_BUDGET_CENTS;
-
-export type BudgetCheck =
-  | { ok: true; budgetCents: number }
-  | { ok: false; reason: "invalid" | "below-tier" | "above-maximum" };
-
-/**
- * Read the budget a customer typed, in dollars. Never throws: anything that is not a
- * plain amount inside the allowed range comes back as a reason the form can explain.
- */
-export function checkBudget(rawUsd: unknown, tier: { minBudgetCents: number }): BudgetCheck {
-  const text = typeof rawUsd === "number" ? String(rawUsd) : typeof rawUsd === "string" ? rawUsd.trim() : "";
-  if (!/^\d{1,7}(\.\d{1,2})?$/.test(text)) return { ok: false, reason: "invalid" };
-  const budgetCents = Math.round(Number(text) * 100);
-  if (!Number.isSafeInteger(budgetCents)) return { ok: false, reason: "invalid" };
-  if (budgetCents < Math.max(tier.minBudgetCents, MIN_RUN_BUDGET_CENTS)) return { ok: false, reason: "below-tier" };
-  if (budgetCents > MAX_RUN_BUDGET_CENTS) return { ok: false, reason: "above-maximum" };
-  return { ok: true, budgetCents };
-}
 
 // ------------------------------------------------------------------ spend
 
@@ -118,9 +120,10 @@ export function spendPct(spentCents: number, capCents: number): number {
 
 // -------------------------------------------------------------- briefings
 
+/** One progress update for a Quick scan, two for a Pentest, three for a Deep test: by the price a run holds. */
 export function briefingThresholds(budgetCents: number): number[] {
-  if (budgetCents < 20_000) return [50];
-  if (budgetCents < 50_000) return [33, 66];
+  if (budgetCents < packagePriceCents("PENTEST")) return [50];
+  if (budgetCents < packagePriceCents("DEEP")) return [33, 66];
   return [25, 50, 75];
 }
 
@@ -228,12 +231,12 @@ const HOUR = 60;
 const DAY = 24 * HOUR;
 
 export const DURATION_BANDS: DurationBand[] = [
-  { id: "50-99", fromCents: 5_000, toCents: 9_999, label: "$50 to $99", typical: "1 to 3 hours", medianMinutes: 2 * HOUR, maxMinutes: 9 * HOUR },
-  { id: "100-249", fromCents: 10_000, toCents: 24_999, label: "$100 to $249", typical: "2 to 6 hours", medianMinutes: 4 * HOUR, maxMinutes: 18 * HOUR },
-  { id: "250-499", fromCents: 25_000, toCents: 49_999, label: "$250 to $499", typical: "4 to 12 hours", medianMinutes: 8 * HOUR, maxMinutes: 36 * HOUR },
-  { id: "500-999", fromCents: 50_000, toCents: 99_999, label: "$500 to $999", typical: "12 to 24 hours", medianMinutes: 18 * HOUR, maxMinutes: 3 * DAY },
-  { id: "1000-4999", fromCents: 100_000, toCents: 499_999, label: "$1,000 to $4,999", typical: "1 to 3 working days", medianMinutes: 2 * DAY, maxMinutes: 7 * DAY },
-  { id: "5000+", fromCents: 500_000, toCents: null, label: "$5,000 and up", typical: "5 to 10 working days", medianMinutes: 7.5 * DAY, maxMinutes: 14 * DAY },
+  { id: "50-99", fromCents: 5_000, toCents: 9_999, label: "€50 to €99", typical: "1 to 3 hours", medianMinutes: 2 * HOUR, maxMinutes: 9 * HOUR },
+  { id: "100-249", fromCents: 10_000, toCents: 24_999, label: "€100 to €249", typical: "2 to 6 hours", medianMinutes: 4 * HOUR, maxMinutes: 18 * HOUR },
+  { id: "250-499", fromCents: 25_000, toCents: 49_999, label: "€250 to €499", typical: "4 to 12 hours", medianMinutes: 8 * HOUR, maxMinutes: 36 * HOUR },
+  { id: "500-999", fromCents: 50_000, toCents: 99_999, label: "€500 to €999", typical: "12 to 24 hours", medianMinutes: 18 * HOUR, maxMinutes: 3 * DAY },
+  { id: "1000-4999", fromCents: 100_000, toCents: 499_999, label: "€1,000 to €4,999", typical: "1 to 3 working days", medianMinutes: 2 * DAY, maxMinutes: 7 * DAY },
+  { id: "5000+", fromCents: 500_000, toCents: null, label: "€5,000 and up", typical: "5 to 10 working days", medianMinutes: 7.5 * DAY, maxMinutes: 14 * DAY },
 ];
 
 export function durationBand(budgetCents: number): DurationBand {

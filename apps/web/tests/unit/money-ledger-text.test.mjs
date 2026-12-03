@@ -9,11 +9,13 @@ const entry = (kind, meta, amountCents = 0) => ({ kind, amountCents, meta });
 test("every ledger kind has a plain sentence", () => {
   assert.equal(describeLedgerEntry(entry("TOPUP", { provider: "stripe" })), "Top-up");
   assert.equal(describeLedgerEntry(entry("TOPUP", { provider: "dev" })), "Top-up with the local dev provider");
-  assert.equal(describeLedgerEntry(entry("HOLD")), "Budget cap held for a run");
+  // The payment of one test (fixed packages) names the test.
+  assert.equal(describeLedgerEntry(entry("TOPUP", { provider: "stripe", orderId: "o1", test: "Pentest of example.com" })), "Payment for Pentest of example.com");
+  assert.equal(describeLedgerEntry(entry("HOLD")), "Price held for a run");
   assert.equal(describeLedgerEntry(entry("RELEASE")), "Hold released");
   assert.equal(
     describeLedgerEntry(entry("RELEASE", { status: "FAILED", graceCents: 123_450, graceUntil: "2026-12-09T12:00:00.000Z" })),
-    "Hold released: $1,234.50 of it stays valid until 09/12/2026",
+    "Hold released: €1,234.50 of it stays valid until 09/12/2026",
     "credit that came back at the end of its 42 days, with its new date",
   );
   assert.equal(describeLedgerEntry(entry("RELEASE", { graceCents: 0, graceUntil: "2026-12-09T12:00:00.000Z" })), "Hold released");

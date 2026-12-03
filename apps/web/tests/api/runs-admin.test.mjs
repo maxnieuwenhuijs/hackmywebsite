@@ -217,7 +217,8 @@ test("the dossier of a run answers who authorized it, on which proof, who ran it
   const upload = await uploadReport(worker, customer.runId, claim.reportKey);
   assert.equal(upload.status, 200);
   const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 40, findings: [{ title: secretFinding, severity: "high" }] });
-  assert.deepEqual(done.body, { status: "COMPLETE", chargedCents: 500, bundleId: upload.body.bundleId });
+  // A completed Quick scan with a finding costs its package price.
+  assert.deepEqual(done.body, { status: "COMPLETE", chargedCents: 24_900, bundleId: upload.body.bundleId });
 
   const record = await prisma.runAuthorization.findUniqueOrThrow({ where: { runId: customer.runId } });
   assert.equal(record.statementHash, createHash("sha256").update(record.statement, "utf8").digest("hex"), "the stored hash is the hash of the stored words");
@@ -238,8 +239,8 @@ test("the dossier of a run answers who authorized it, on which proof, who ran it
     `Worker ${worker.name}`,
     "Source IP 203.0.113.5",
     "Range 203.0.113.0/28",
-    "Budget cap $50.00",
-    "Charged $5.00",
+    "Budget cap €249.00",
+    "Charged €249.00",
     "Briefings 0 of 1",
     "Findings 1 high",
     "Sealed report",
@@ -271,7 +272,7 @@ test("the dossier of a run answers who authorized it, on which proof, who ran it
   assert.match(data.generatedAt, isoUtc);
   assert.deepEqual(
     [data.run.id, data.run.status, data.run.budgetCents, data.run.chargedCents, data.run.internalCostCents, data.run.attempts, data.run.swarmNotes],
-    [customer.runId, "COMPLETE", 5000, 500, 40, 1, 1],
+    [customer.runId, "COMPLETE", 24_900, 24_900, 40, 1, 1],
   );
   assert.deepEqual(data.run.findings, { total: 1, bySeverity: { high: 1 } });
   for (const moment of [data.run.queuedAt, data.run.startedAt, data.run.finishedAt]) assert.match(moment, isoUtc);
@@ -344,7 +345,7 @@ test("a control without a reason does nothing, and every control says what it di
   const ended = await runRow(customer.runId);
   assert.deepEqual([ended.status, ended.chargedCents], ["CANCELLED", 0]);
   const wallet = await prisma.wallet.findUniqueOrThrow({ where: { userId: customer.user.id } });
-  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [5000, 0], "the whole hold is back");
+  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [24_900, 0], "the whole hold is back");
   const trail = await prisma.auditLog.findFirstOrThrow({ where: { action: "run.stop", target: `run:${customer.runId}` } });
   assert.deepEqual([trail.actor, trail.ip, trail.userId], [ADMIN_ACTOR, admin.ip, customer.user.id]);
   assert.match(JSON.stringify(trail.meta), /Customer asked by phone/);

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HOLD_ATTENTION_DAYS, oldHoldCutoff } from "@/lib/abuse";
 import { requireAdmin } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { WORKER_LIVE_MS, isWorkerLive } from "@/lib/queue";
 import { Icon } from "@/components/icon";
 import { CARD, LINK, PageHeader, Stat, StatusChip, TABLE_HEAD, type Tone, humanize, runTone, utc } from "@/components/admin/ui";
@@ -140,7 +140,7 @@ export default async function AdminOverviewPage() {
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Accounts" value={customers.toLocaleString("en-GB")} note="Customers and staff" href="/admin/customers" icon="group" />
-        <Stat label="Paid top-ups" value={formatUsd(paid._sum.amountCents || 0)} note={`${paid._count} payment${paid._count === 1 ? "" : "s"}, before refunds`} href="/admin/payments" icon="payments" />
+        <Stat label="Payments" value={formatEur(paid._sum.amountCents || 0)} note={`${paid._count} payment${paid._count === 1 ? "" : "s"}, before refunds`} href="/admin/payments" icon="payments" />
         <Stat label="Runs" value={`${running} running`} note={`${queued} queued, ${liveWorkers} worker${liveWorkers === 1 ? "" : "s"} reporting`} href="/admin/runs" icon="radar" />
         <Stat label="Verified domains" value={verifiedDomains.toLocaleString("en-GB")} note="With a valid ownership proof" href="/admin/verifications" icon="verified_user" />
       </section>
@@ -180,7 +180,7 @@ export default async function AdminOverviewPage() {
                     </td>
                     <td className="px-5 py-3 font-medium text-slate-900">{run.host}</td>
                     <td className="px-5 py-3 text-slate-700">{humanize(run.tier)}</td>
-                    <td className="px-5 py-3 text-slate-700">{formatUsd(run.customerBudgetCents)}</td>
+                    <td className="px-5 py-3 text-slate-700">{formatEur(run.customerBudgetCents)}</td>
                     <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-500">{utc(run.createdAt)}</td>
                     <td className="px-5 py-3">
                       <StatusChip tone={runTone(run.status)}>{humanize(run.status)}</StatusChip>

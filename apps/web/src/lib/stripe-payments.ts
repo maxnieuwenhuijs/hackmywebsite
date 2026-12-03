@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { devFlag, isLocalDeployment } from "@/lib/dev-flags";
 import { chargedCents, creditNoteRecord, documentAddressAllowed, documentRedirectAllowed, idOf, invoiceRecord, walletShareOfCard } from "@/lib/invoice-core";
 import { notify } from "@/lib/notifications";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import {
   TOPUP_KIND,
   buildCheckoutParams,
@@ -20,7 +20,7 @@ import {
   stripeConfigured,
   stripeKeys,
 } from "@/lib/stripe-core";
-import type { PaymentProvider, SessionLike } from "@/lib/stripe-core";
+import type { CheckoutTest, PaymentProvider, SessionLike } from "@/lib/stripe-core";
 import {
   WalletError,
   annotatePayment,
@@ -36,12 +36,18 @@ import {
   type ApprovalClaim,
 } from "@/lib/wallet";
 
-// Stripe Checkout for wallet top-ups.
+// Stripe Checkout for wallet top-ups and for paying one test.
 //
 // A top-up is credited by the webhook, never by the browser coming back. Our own
 // Payment row is written before the session exists and is the source of truth for
 // who is credited and how much: a session only has to agree with it and be paid.
 // Every state change of a payment goes through wallet.ts, under the wallet lock.
+//
+// Paying for one test (fixed packages, decided on 3 December 2026) is the same payment with an order
+// next to it (TestOrder, test-orders.ts): the session charges exactly the package price and its line
+// names the test, so each test has its own invoice. The payment is credited like a top-up; then the
+// test is queued from it, once, by whichever learns of the payment first: this webhook, the return
+// page (which asks Stripe itself) or the credits job.
 //
 // VAT and invoices are Stripe's (scenario S3f of docs/SIMULATION-OPEN-DECISIONS.md, decided on
 // 3 December 2026). Every account has one Stripe Customer; Stripe Tax adds the VAT on top of the
@@ -212,13 +218,35 @@ export async function createStripeTopup(input: { userId: string; cents: number }
     if (open) return open;
     opened = await openTopupPayment({ userId: input.userId, cents: input.cents, provider: "stripe", reuseWithinMs: 0 });
   }
-  const payment = opened.payment;
+  return startSession(stripe, { userId: input.userId, payment: opened.payment });
+}
+
+/**
+ * Start the checkout of one test (test-orders.ts). Its payment and its order exist already (wallet.openTestOrder):
+ * the session charges exactly the payment's amount, the package price, and its one line names the test. Returns
+ * the checkout address. Throws when Stripe refuses or cannot be reached; the payment is then closed and the order
+ * cancelled, and nothing can be charged.
+ */
+export async function createStripeTestCheckout(input: { userId: string; payment: Payment; test: CheckoutTest }): Promise<string> {
+  if (!stripeConfigured()) throw new Error("Stripe is not configured");
+  return startSession(stripeClient(), { userId: input.userId, payment: input.payment, test: input.test });
+}
+
+/** The checkout of a payment that this customer can still pay, or null (paid, cancelled, expired, or none yet). */
+export async function openCheckoutUrlFor(paymentId: string): Promise<string | null> {
+  if (!stripeConfigured()) return null;
+  return openCheckoutUrl(stripeClient(), paymentId);
+}
+
+/** The Checkout Session of one of our payments: created, then written on the payment. Closes the payment when it fails. */
+async function startSession(stripe: Stripe, input: { userId: string; payment: Payment; test?: CheckoutTest }): Promise<string> {
+  const payment = input.payment;
   let session: Stripe.Checkout.Session;
   let customerId: string;
   try {
     customerId = await stripeCustomerFor(stripe, input.userId);
     const params = (customer: string) =>
-      buildCheckoutParams({ paymentId: payment.id, userId: input.userId, cents: input.cents, appUrl: serverAppUrl(), customerId: customer });
+      buildCheckoutParams({ paymentId: payment.id, userId: input.userId, cents: payment.amountCents, appUrl: serverAppUrl(), customerId: customer, test: input.test });
     try {
       session = await stripe.checkout.sessions.create(params(customerId), { idempotencyKey: `hmw-topup-${payment.id}` });
     } catch (error) {
@@ -235,7 +263,16 @@ export async function createStripeTopup(input: { userId: string; cents: number }
   // One statement (updateMany): nothing can get between a read and this write.
   await prisma.payment.updateMany({
     where: { id: payment.id },
-    data: { providerId: session.id, raw: { checkoutUrl: session.url, checkoutExpiresAt: session.expires_at ?? null, invoicing: true, customerId } },
+    data: {
+      providerId: session.id,
+      raw: {
+        checkoutUrl: session.url,
+        checkoutExpiresAt: session.expires_at ?? null,
+        invoicing: true,
+        customerId,
+        ...(input.test ? { purpose: "test", orderId: input.test.orderId } : {}),
+      },
+    },
   });
   return session.url;
 }
@@ -517,6 +554,10 @@ export type SessionOutcome = {
   result: "credited" | "duplicate" | "waiting" | "ignored" | "rejected" | "closed" | "invoice-recorded" | "invoice-waiting";
   reason?: string;
   paymentId?: string;
+  /** The payment of a test: its order, where the order stands now and the run it queued. */
+  orderId?: string;
+  order?: string;
+  runId?: string;
 };
 
 async function paymentForSession(session: SessionLike): Promise<Payment | null> {
@@ -581,6 +622,21 @@ async function applyCompletedSession(session: SessionLike, eventId: string | nul
   });
   // The invoice of the payment (S3f), when the session names it. Also after a repeat, in case the first try could not.
   await recordSessionInvoice(payment, session);
+  // The payment of a test: queue the test now. Also after a repeat, because the first try may have failed
+  // half way; fulfilOrder queues an order once, however many callers learn of its payment at the same moment.
+  // A failure here answers the webhook with a 500, so Stripe delivers it again (the credit stays as it is).
+  const order = await prisma.testOrder.findUnique({ where: { paymentId: payment.id }, select: { id: true } });
+  if (order) {
+    const { fulfilOrder } = await import("@/lib/test-orders");
+    const state = await fulfilOrder(order.id, eventId ? "webhook" : "provider");
+    return {
+      result: credit.credited ? "credited" : "duplicate",
+      paymentId: payment.id,
+      orderId: order.id,
+      order: state.status,
+      ...(state.runId ? { runId: state.runId } : {}),
+    };
+  }
   if (!credit.credited) return { result: "duplicate", paymentId: payment.id };
   // Only the one call that moved the payment from PENDING to PAID gets here, so a second
   // delivery of the webhook, or a re-sync next to it, never tells the customer twice.
@@ -588,7 +644,7 @@ async function applyCompletedSession(session: SessionLike, eventId: string | nul
     userId: payment.userId,
     kind: "topup",
     title: "Balance added",
-    body: `${formatUsd(payment.amountCents)} was added to your balance. Unused credit expires after 42 days.`,
+    body: `${formatEur(payment.amountCents)} was added to your balance. Unused credit expires after 42 days.`,
     href: "/wallet",
     email: true,
   }).catch((error) => console.error(`[stripe] top-up notice failed: ${message(error)}`));
@@ -908,7 +964,7 @@ async function refundThroughCreditNote(stripe: Stripe, taken: { payment: Payment
  * refuses, the credit returns to the wallet. A top-up with an invoice is refunded through
  * a credit note on it, which also returns the VAT share (S3f). Throws a WalletError when the
  * request itself is not acceptable (nothing left to refund, no reason given, an invoice that
- * Stripe has not finished). With `approval` (a refund above $100 that a second person
+ * Stripe has not finished). With `approval` (a refund above €100 that a second person
  * approved, S3d) `actor` is the approver and nothing reaches Stripe unless the request was
  * still waiting.
  */
@@ -929,7 +985,7 @@ export async function refundTopup(input: {
       userId: taken.payment.userId,
       kind: "refund",
       title: "Credit removed",
-      body: `${formatUsd(taken.refund.amountCents)} of unused credit was removed from your balance.`,
+      body: `${formatEur(taken.refund.amountCents)} of unused credit was removed from your balance.`,
       href: "/wallet",
       email: true,
     }).catch(() => undefined);

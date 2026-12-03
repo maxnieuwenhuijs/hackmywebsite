@@ -7,7 +7,7 @@
 /** A deletion is completed this many days after it was asked for, not before. Until then it can be cancelled. */
 export const COOLING_OFF_DAYS = 7;
 
-/** Unused purchased credit goes back to the card from this amount up, when no abuse case is open (US dollars, like the wallet). */
+/** Unused purchased credit goes back to the card from this amount up, when no abuse case is open (euros, like the wallet). */
 export const REFUND_MINIMUM_CENTS = 5_000;
 
 /** What a deletion keeps, how long, and on which legal basis (D11). */
@@ -47,23 +47,23 @@ export function retainUntil(at: Date, years: number): Date {
   return until;
 }
 
-function usd(cents: number): string {
+function eur(cents: number): string {
   const value = Math.round(Math.abs(cents));
   const [whole, fraction] = (value / 100).toFixed(2).split(".");
-  return `${cents < 0 ? "-" : ""}$${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${fraction}`;
+  return `${cents < 0 ? "-" : ""}€${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${fraction}`;
 }
 
 export type CreditDecision = "refund" | "forfeit";
 
 export type RuleOutcome = {
   decision: CreditDecision;
-  /** refund: at least $50 and no abuse case. The others say why the credit is forfeited. */
+  /** refund: at least €50 and no abuse case. The others say why the credit is forfeited. */
   why: "refund" | "below-minimum" | "abuse-case" | "nothing";
 };
 
 /**
  * The refund rule of S3a: unused purchased credit goes back to the original payment method when it is at
- * least $50 and no abuse case is open for the account; otherwise it is forfeited. `refundableCents` is what
+ * least €50 and no abuse case is open for the account; otherwise it is forfeited. `refundableCents` is what
  * of the purchased credit can go back to the card now. The owner may override the outcome.
  */
 export function refundRule(input: { refundableCents: number; openAbuseCase: boolean }): RuleOutcome {
@@ -77,11 +77,11 @@ export function refundRule(input: { refundableCents: number; openAbuseCase: bool
 export function ruleSentence(outcome: RuleOutcome, refundableCents: number): string {
   switch (outcome.why) {
     case "refund":
-      return `The rule: refund ${usd(refundableCents)} to the card. The purchased credit left is at least ${usd(REFUND_MINIMUM_CENTS)} and no abuse case is open.`;
+      return `The rule: refund ${eur(refundableCents)} to the card. The purchased credit left is at least ${eur(REFUND_MINIMUM_CENTS)} and no abuse case is open.`;
     case "below-minimum":
-      return `The rule: forfeit ${usd(refundableCents)}. The purchased credit left is below ${usd(REFUND_MINIMUM_CENTS)}.`;
+      return `The rule: forfeit ${eur(refundableCents)}. The purchased credit left is below ${eur(REFUND_MINIMUM_CENTS)}.`;
     case "abuse-case":
-      return `The rule: forfeit ${usd(refundableCents)}. An abuse case is open for this account.`;
+      return `The rule: forfeit ${eur(refundableCents)}. An abuse case is open for this account.`;
     default:
       return "The rule: nothing to refund. No purchased credit is left.";
   }
@@ -91,7 +91,7 @@ export function ruleSentence(outcome: RuleOutcome, refundableCents: number): str
 export function forfeitReason(input: { decision: CreditDecision | null; why: RuleOutcome["why"] | null; override: boolean; staffReason?: string | null }): string {
   const lead = "Forfeited when the account was deleted:";
   if (input.decision === "forfeit" && input.override && input.staffReason) return `${lead} ${input.staffReason}`;
-  if (input.decision === "forfeit" && input.why === "below-minimum") return `${lead} the purchased credit left was below ${usd(REFUND_MINIMUM_CENTS)}`;
+  if (input.decision === "forfeit" && input.why === "below-minimum") return `${lead} the purchased credit left was below ${eur(REFUND_MINIMUM_CENTS)}`;
   if (input.decision === "forfeit" && input.why === "abuse-case") return `${lead} an abuse case was open for the account`;
   return `${lead} credit that was not bought is not refunded`;
 }

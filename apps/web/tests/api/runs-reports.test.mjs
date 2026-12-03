@@ -14,6 +14,7 @@ import { runJob } from "../support/jobs.mjs";
 import { inbox } from "../support/mail.mjs";
 import { expireLease } from "../support/queue.mjs";
 import {
+  PRICE,
   adminClient,
   cancelAsCustomer,
   captureForm,
@@ -55,7 +56,7 @@ const runRow = (id) => prisma.run.findUniqueOrThrow({ where: { id } });
 const REMOVED = "The scanner had already uploaded a report for this run. A run that ends this way has no report, so that file was removed and cannot be opened.";
 
 /** A run whose scanner has uploaded its sealed report and has not ended yet. */
-async function uploaded(prefix, { balanceCents = 5000 } = {}) {
+async function uploaded(prefix, { balanceCents = PRICE.RECON } = {}) {
   const customer = await runCustomer({ prefix, balanceCents });
   const runId = await mustQueue(customer.client, { domainId: customer.domain.id });
   created.push(runId);
@@ -110,7 +111,7 @@ test("a report that was uploaded before the run failed or ended inconclusive is 
     assert.deepEqual(done.body, { status, chargedCents: 0, bundleId: null }, what);
     await assertNoReport(run, { status, chargedCents: 0, noticeKind, since });
     const wallet = await prisma.wallet.findUniqueOrThrow({ where: { userId: run.user.id } });
-    assert.deepEqual([wallet.balanceCents, wallet.heldCents], [5000, 0], `${what}: nothing was charged`);
+    assert.deepEqual([wallet.balanceCents, wallet.heldCents], [PRICE.RECON, 0], `${what}: nothing was charged`);
   }
 });
 
@@ -131,7 +132,7 @@ test("staff stop a run with the charge waived after the upload: the customer pay
   await drainQueue();
   const since = Date.now();
   // The same customer has a finished run with a real report: its "Email me a new code" form is the one to borrow.
-  const run = await uploaded("runs-rep-waived", { balanceCents: 10_000 });
+  const run = await uploaded("runs-rep-waived", { balanceCents: 2 * PRICE.RECON });
   const stopped = await submitForHtml(admin, `/admin/runs/${run.runId}`, "Stop this run", {
     reason: "runs-reports: the authorization proved invalid",
     waiveCharge: true,
@@ -141,7 +142,7 @@ test("staff stop a run with the charge waived after the upload: the customer pay
   assert.deepEqual(done.body, { status: "CANCELLED", chargedCents: 0, bundleId: null }, "a stopped run does not complete, whatever the scanner says");
   await assertNoReport(run, { status: "CANCELLED", chargedCents: 0, noticeKind: "cancelled", since });
 
-  const good = await mustQueue(run.client, { domainId: run.domain.id, budgetUsd: 60 });
+  const good = await mustQueue(run.client, { domainId: run.domain.id });
   created.push(good);
   const claim = await claimRun(worker, good);
   assert.equal((await uploadReport(worker, good, claim.reportKey)).status, 200);

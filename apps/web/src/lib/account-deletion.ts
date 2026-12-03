@@ -46,10 +46,10 @@ import { forfeitCreditInTx, refundableCents } from "@/lib/wallet";
 //   verify     account.delete.verify    Staff record their checks: how mailbox control was verified, that no
 //                                       run is open, the abuse cases and the invoices. Only after the export.
 //   decision   account.delete.decision  Staff record what happens to unused credit, by the rule of S3a:
-//                                       purchased credit of at least $50 goes back to the card when no abuse
+//                                       purchased credit of at least €50 goes back to the card when no abuse
 //                                       case is open, otherwise it is forfeited. The Admin role may override.
 //                                       A refund goes through the S3f path (a credit note when the top-up has
-//                                       an invoice) and above $100 waits for a second admin (S3d).
+//                                       an invoice) and above €100 waits for a second admin (S3d).
 //   cancel     account.delete.cancel    The customer (signed in) or staff cancel before the deletion.
 //   complete   account.delete.complete  The accounts job, once the 7 days are over and nothing holds it back
 //                                       (deletionBlockers): report files are removed from the disk, then one
@@ -261,7 +261,7 @@ export async function requestDeletion(input: {
     paragraphs: [
       ...(input.source === "staff" ? ["Our support team logged a request to delete your account."] : []),
       sentence,
-      "Until then nothing is deleted, and new assessments and top-ups are paused. Before the deletion our staff check open runs, abuse cases and invoices, and decide about credit you did not use: purchased credit of $50 or more goes back to your card when no abuse case is open, otherwise it is forfeited. Download the reports you want to keep before that date.",
+      "Until then nothing is deleted, and new assessments and top-ups are paused. Before the deletion our staff check open runs, abuse cases and invoices, and decide about credit you did not use: purchased credit of €50 or more goes back to your card when no abuse case is open, otherwise it is forfeited. Download the reports you want to keep before that date.",
       `If you did not ask for this, sign in, cancel the deletion on your Account page and contact ${abuseEmail()}.`,
     ],
     cta: { label: "Open your account", href: "/account" },
@@ -439,8 +439,8 @@ export type DecideResult =
 
 /**
  * Record the decision about unused credit, by the rule or, for the Admin role (the caller checks it), as an
- * override with a reason. A refund moves at once up to $100 (refundTopup: a credit note when the top-up has an
- * invoice); above $100 each top-up's part becomes a request for a second admin (S3d). Forfeiting moves nothing
+ * override with a reason. A refund moves at once up to €100 (refundTopup: a credit note when the top-up has an
+ * invoice); above €100 each top-up's part becomes a request for a second admin (S3d). Forfeiting moves nothing
  * yet: the credit leaves the wallet when the deletion is completed, with the reason in the ledger. A decision can
  * be recorded again while nothing waits for a second approver.
  */

@@ -23,8 +23,8 @@ import {
 // write theirs in the same transaction as the change (in wallet.ts), the re-sync writes its own
 // here, and a request for a second approver writes money.approval.request.
 //
-// Up to $100 the Ops and Admin roles refund, adjust and approve a clean credit at once. Above
-// $100, either way, the same form writes a request instead ("Waiting for a second approver."),
+// Up to €100 the Ops and Admin roles refund, adjust and approve a clean credit at once. Above
+// €100, either way, the same form writes a request instead ("Waiting for a second approver."),
 // after the same checks as the real action, and nothing moves until a different person with the
 // Admin role approves it below (src/lib/money-approvals.ts).
 
@@ -106,7 +106,7 @@ export async function refundPaymentAction(formData: FormData) {
   await requireStaffAction(admin, "payment.refund");
   const paymentId = text(formData, "paymentId", 64);
   const reason = text(formData, "reason");
-  const typed = text(formData, "amountUsd", 20);
+  const typed = text(formData, "amountEur", 20);
   const amountCents = typed === "" ? undefined : cents(typed);
   if (!paymentId) redirect(`${FAILED}not-found`);
   if (amountCents === null || amountCents === 0) redirect(`${FAILED}amount`);
@@ -179,7 +179,7 @@ export async function adjustWalletAction(formData: FormData) {
   const admin = await requireAdmin();
   await requireStaffAction(admin, "wallet.adjust");
   const email = text(formData, "email", 200).toLowerCase();
-  const amountCents = cents(text(formData, "amountUsd", 20), true);
+  const amountCents = cents(text(formData, "amountEur", 20), true);
   const reason = text(formData, "reason");
   if (amountCents === null || amountCents === 0) redirect(`${FAILED}amount`);
   if (reason.length < 3) redirect(`${FAILED}reason`);
@@ -225,7 +225,7 @@ export async function handleFailedRefundAction(formData: FormData) {
 
 /**
  * Approve or decline a clean-result credit that is above the review threshold. Approving moves
- * money: above $100 it is a request for a second approver. Declining moves nothing and acts at
+ * money: above €100 it is a request for a second approver. Declining moves nothing and acts at
  * once, unless a request to approve the credit is waiting: then that request is decided first.
  */
 export async function decideCleanCreditAction(formData: FormData) {
@@ -258,7 +258,7 @@ export async function decideCleanCreditAction(formData: FormData) {
 }
 
 /**
- * A second person approves a money action above $100: the money moves now, with the approver as
+ * A second person approves a money action above €100: the money moves now, with the approver as
  * actor and both names in the audit row. The person who asked is refused, whatever their role.
  */
 export async function approveMoneyAction(formData: FormData) {

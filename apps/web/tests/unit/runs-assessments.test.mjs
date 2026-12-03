@@ -18,7 +18,8 @@ register(
   import.meta.url,
 );
 const pricing = await import("../../src/lib/pricing.ts");
-const { MARKUP, MAX_BUDGET_CENTS, MIN_BUDGET_CENTS, isCleanResult } = pricing;
+const { MARKUP, MAX_BUDGET_CENTS, MIN_BUDGET_CENTS, budgetProblem, internalCapCents, isCleanResult } = pricing;
+const { ON_REQUEST, PACKAGES, formatPrice, packageForTier, priceLabel, testLabel } = await import("../../src/lib/packages.ts");
 const assessments = await import("../../src/lib/assessments.ts");
 const {
   ASSESSMENT_TIERS,
@@ -30,10 +31,10 @@ const {
   STOP_PRIORITY,
   briefingCount,
   briefingThresholds,
-  checkBudget,
   cleanFindings,
   dueBriefings,
   durationBand,
+  formatBudget,
   encodeStopReason,
   etaWindow,
   formatMinutes,
@@ -52,14 +53,45 @@ const {
   statusLabel,
 } = assessments;
 
-test("the three tiers and their minimums (contract D13)", () => {
+test("the three tiers are the three packages, at their prices in euros (contract D13)", () => {
   assert.deepEqual(
-    ASSESSMENT_TIERS.map((tier) => [tier.id, tier.minBudgetCents, tier.consent]),
-    [["RECON", 5_000, false], ["PENTEST", 20_000, false], ["DEEP", 50_000, true]],
+    ASSESSMENT_TIERS.map((tier) => [tier.id, tier.name, tier.priceCents, tier.minBudgetCents, tier.mode, tier.consent]),
+    [
+      ["RECON", "Quick scan", 24_900, 24_900, "RECON", false],
+      ["PENTEST", "Pentest", 99_000, 99_000, "PENTEST", false],
+      ["DEEP", "Deep", 249_000, 249_000, "PENTEST", true],
+    ],
   );
+  assert.deepEqual(
+    PACKAGES.map((entry) => [entry.tier, entry.priceCents, priceLabel(entry)]),
+    [["RECON", 24_900, "€249"], ["PENTEST", 99_000, "€990"], ["DEEP", 249_000, "from €2,490"]],
+  );
+  for (const entry of PACKAGES) {
+    assert.equal(getTier(entry.tier)?.summary, entry.summary, `${entry.tier}: one source for the words`);
+    assert.equal(budgetProblem(entry.priceCents), null, `${entry.tier}: the price is a hold the money side accepts`);
+    // The swarm's internal budget is the price divided by the markup.
+    assert.equal(internalCapCents(entry.priceCents), Math.floor(entry.priceCents / MARKUP));
+  }
+  assert.deepEqual(PACKAGES.map((entry) => internalCapCents(entry.priceCents)), [1_992, 7_920, 19_920]);
+  assert.deepEqual([ON_REQUEST.name, ON_REQUEST.priceLabel], ["Larger or recurring", "On request"]);
+  assert.equal(formatBudget(249_000), "€2,490");
   assert.equal(getTier("DEEP")?.aggressive, true);
   assert.equal(getTier("deep"), null);
   assert.equal(getTier(""), null);
+});
+
+test("the Quick scan is never sold as passive: its copy says read-only checks without exploitation", () => {
+  const quick = PACKAGES.find((entry) => entry.tier === "RECON");
+  const words = [quick.summary, ...quick.contents].join(" ");
+  assert.match(words, /light checks/i);
+  assert.match(words, /read-only requests only \(GET, HEAD and OPTIONS\)/);
+  assert.match(words, /Nothing is exploited and nothing on the site is changed/);
+  assert.doesNotMatch(words, /without attacking|passive|does not touch/i);
+  for (const entry of [...PACKAGES, ON_REQUEST]) {
+    const text = [entry.name, entry.summary, ...entry.contents].join(" ");
+    assert.ok(!text.includes(String.fromCharCode(0x2014)), `${entry.name}: no em dash`);
+    assert.doesNotMatch(text, /\p{Extended_Pictographic}/u, `${entry.name}: no emoji`);
+  }
 });
 
 test("the run side and the money side agree on the multiplier and the budget range", () => {
@@ -73,21 +105,15 @@ test("the run side and the money side agree on the multiplier and the budget ran
   assert.equal(MAX_RUN_BUDGET_CENTS, MAX_BUDGET_CENTS);
 });
 
-test("a budget is $50 to $10,000 and at least the tier minimum, and a bad one never throws (D12)", () => {
-  const recon = getTier("RECON");
-  const deep = getTier("DEEP");
-  assert.deepEqual(checkBudget("50", recon), { ok: true, budgetCents: 5_000 });
-  assert.deepEqual(checkBudget(50, recon), { ok: true, budgetCents: 5_000 });
-  assert.deepEqual(checkBudget(" 199.99 ", recon), { ok: true, budgetCents: 19_999 });
-  assert.deepEqual(checkBudget("10000", recon), { ok: true, budgetCents: 1_000_000 });
-  assert.deepEqual(checkBudget("49.99", recon), { ok: false, reason: "below-tier" });
-  assert.deepEqual(checkBudget("499", deep), { ok: false, reason: "below-tier" });
-  assert.deepEqual(checkBudget("500", deep), { ok: true, budgetCents: 50_000 });
-  assert.deepEqual(checkBudget("10000.01", recon), { ok: false, reason: "above-maximum" });
-  assert.deepEqual(checkBudget("9999999", recon), { ok: false, reason: "above-maximum" });
-  for (const junk of ["", "abc", "-50", "1e3", "50,00", "50.123", "NaN", "Infinity", null, undefined, {}, [], "99999999999"]) {
-    assert.deepEqual(checkBudget(junk, recon), { ok: false, reason: "invalid" }, `budget ${JSON.stringify(junk)}`);
-  }
+test("the package prices format as the cards show them", () => {
+  assert.equal(formatPrice(24_900), "€249");
+  assert.equal(formatPrice(99_000), "€990");
+  assert.equal(formatPrice(249_000), "€2,490");
+  assert.equal(formatPrice(1_250), "€12.50");
+  assert.equal(formatPrice(-500), "-€5");
+  assert.equal(testLabel(PACKAGES[2], "example.com"), "Deep test of example.com");
+  assert.equal(packageForTier("PENTEST")?.name, "Pentest");
+  assert.equal(packageForTier("NOPE"), null);
 });
 
 test("spend is min(cap, ceil(cost x 12.5)) and never negative (D9)", () => {
@@ -108,25 +134,27 @@ test("spend is min(cap, ceil(cost x 12.5)) and never negative (D9)", () => {
   assert.equal(spendPct(10, 0), 0);
 });
 
-test("briefing thresholds follow the budget: 1 below $200, 2 below $500, 3 from $500", () => {
+test("progress updates follow the package: 1 for a Quick scan, 2 for a Pentest, 3 for a Deep test", () => {
   assert.deepEqual(briefingThresholds(5_000), [50]);
-  assert.deepEqual(briefingThresholds(19_999), [50]);
-  assert.deepEqual(briefingThresholds(20_000), [33, 66]);
-  assert.deepEqual(briefingThresholds(49_999), [33, 66]);
-  assert.deepEqual(briefingThresholds(50_000), [25, 50, 75]);
+  assert.deepEqual(briefingThresholds(24_900), [50]);
+  assert.deepEqual(briefingThresholds(98_999), [50]);
+  assert.deepEqual(briefingThresholds(99_000), [33, 66]);
+  assert.deepEqual(briefingThresholds(248_999), [33, 66]);
+  assert.deepEqual(briefingThresholds(249_000), [25, 50, 75]);
   assert.deepEqual(briefingThresholds(1_000_000), [25, 50, 75]);
-  assert.equal(briefingCount(5_000), 1);
-  assert.equal(briefingCount(50_000), 3);
+  assert.equal(briefingCount(24_900), 1);
+  assert.equal(briefingCount(99_000), 2);
+  assert.equal(briefingCount(249_000), 3);
 });
 
 test("the stored plan wins over the budget, unless it is not a plan", () => {
-  assert.deepEqual(planThresholds({ thresholds: [50], version: 1 }, 50_000), [50]);
+  assert.deepEqual(planThresholds({ thresholds: [50], version: 1 }, 249_000), [50]);
   assert.deepEqual(planThresholds({ thresholds: [75, 25, 50, 50] }, 5_000), [25, 50, 75]);
-  assert.deepEqual(planThresholds({}, 20_000), [33, 66]);
+  assert.deepEqual(planThresholds({}, 99_000), [33, 66]);
   assert.deepEqual(planThresholds(null, 5_000), [50]);
   assert.deepEqual(planThresholds({ thresholds: [] }, 5_000), [50]);
   assert.deepEqual(planThresholds({ thresholds: [0, 50] }, 5_000), [50]);
-  assert.deepEqual(planThresholds({ thresholds: ["50"] }, 50_000), [25, 50, 75]);
+  assert.deepEqual(planThresholds({ thresholds: ["50"] }, 249_000), [25, 50, 75]);
   assert.deepEqual(planThresholds({ thresholds: [50, 150] }, 5_000), [50]);
 });
 
@@ -144,7 +172,7 @@ test("a briefing is due exactly when its threshold is reached, once", () => {
   assert.deepEqual(dueBriefings({ ...plan, spentCents: 100_000, publishedSeqs: [1, 2, 3] }), []);
   assert.deepEqual(dueBriefings({ ...plan, spentCents: 0, publishedSeqs: [] }), []);
   assert.deepEqual(dueBriefings({ thresholds: [50], capCents: 0, spentCents: 10, publishedSeqs: [] }), []);
-  // A $50 run: 200 cents of internal cost is exactly half the cap.
+  // A €50 hold: 200 cents of internal cost is exactly half the cap.
   assert.deepEqual(dueBriefings({ thresholds: [50], capCents: 5_000, spentCents: spendCents(199, 5_000), publishedSeqs: [] }), []);
   assert.deepEqual(dueBriefings({ thresholds: [50], capCents: 5_000, spentCents: spendCents(200, 5_000), publishedSeqs: [] }), [{ seq: 1, thresholdPct: 50 }]);
 });

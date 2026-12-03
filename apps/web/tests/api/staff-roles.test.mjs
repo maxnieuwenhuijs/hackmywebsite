@@ -3,10 +3,10 @@
 // Three staff roles, each read from its own list on every request (src/lib/staff-roles.ts):
 //   SUPPORT  (SUPPORT_EMAILS) reads the console and works abuse tickets: log, link, answer, close
 //   OPS      (OPS_EMAILS)     also stops runs, places holds, quarantines, handles mail and
-//                             verifications, and moves money up to $100 at once
+//                             verifications, and moves money up to €100 at once
 //   ADMIN    (ADMIN_EMAILS)   also the settings (workers, address ranges), approving money
-//                             actions above $100 and resetting another staff member's second factor
-// Every role passes the second factor first (S3c). Above $100 a refund, an adjustment (either
+//                             actions above €100 and resetting another staff member's second factor
+// Every role passes the second factor first (S3c). Above €100 a refund, an adjustment (either
 // way) or a clean-result credit is a request: "Waiting for a second approver." A different
 // person with the Admin role approves it, only then does money move, and the audit row names
 // both. Nobody approves their own request. A refused action changes nothing and says plainly
@@ -237,7 +237,7 @@ test("SUPPORT sees no refund button on the payments page, and a forged refund or
   assert.equal(page.status, 200, "SUPPORT reads the payments page");
   assert.match(page.text, /Money in and out\./);
   assert.ok(page.html.includes(user.email), "with the customer's payments");
-  assert.ok(!/name="amountUsd"/.test(page.html), "no refund and no adjustment form");
+  assert.ok(!/name="amountEur"/.test(page.html), "no refund and no adjustment form");
   assert.ok(!/>Refund unused credit<\/summary>/.test(page.html), 'no "Refund unused credit" to open');
   for (const button of ["Send back to card", "Remove credit", "Apply adjustment", "Approve credit", "Mark handled"]) {
     assert.ok(!page.text.includes(button), `no "${button}"`);
@@ -248,9 +248,9 @@ test("SUPPORT sees no refund button on the payments page, and a forged refund or
 
   const since = new Date(Date.now() - 1000);
   const refund = pickForm(await captureForms(admin, pageFor(user.email)), `value="${payment.id}"`);
-  await expectRefused(support, await replayForm(support, refund, { amountUsd: "10", reason: "Forged by the support role" }), { action: "payment.refund", role: "SUPPORT", needs: "OPS" });
+  await expectRefused(support, await replayForm(support, refund, { amountEur: "10", reason: "Forged by the support role" }), { action: "payment.refund", role: "SUPPORT", needs: "OPS" });
   const adjust = pickForm(await captureForms(admin, "/admin/payments"), 'name="email"');
-  await expectRefused(support, await replayForm(support, adjust, { email: user.email, amountUsd: "25", reason: "Forged by the support role" }), {
+  await expectRefused(support, await replayForm(support, adjust, { email: user.email, amountEur: "25", reason: "Forged by the support role" }), {
     action: "wallet.adjust",
     role: "SUPPORT",
     needs: "OPS",
@@ -269,12 +269,12 @@ test("SUPPORT sees no refund button on the payments page, and a forged refund or
 
 // ------------------------------------------------------------------ OPS and the threshold
 
-test("OPS refunds $50 at once with a ledger entry, and up to $100 an adjustment acts at once as well", async () => {
+test("OPS refunds €50 at once with a ledger entry, and up to €100 an adjustment acts at once as well", async () => {
   const ops = await as(OPS);
   const { user } = await customer("roles-ops", { balanceCents: 20_000 });
   const payment = await prisma.payment.findFirstOrThrow({ where: { userId: user.id } });
 
-  const refunded = await postForm(ops, pageFor(user.email), `value="${payment.id}"`, { amountUsd: "50", reason: "Customer asked for part of it back" });
+  const refunded = await postForm(ops, pageFor(user.email), `value="${payment.id}"`, { amountEur: "50", reason: "Customer asked for part of it back" });
   assert.deepEqual([refunded.status, refunded.location], [303, "/admin/payments?ok=refunded"]);
   let state = await assertBooks(user.id);
   assert.equal(state.balanceCents, 15_000);
@@ -287,21 +287,21 @@ test("OPS refunds $50 at once with a ledger entry, and up to $100 an adjustment 
   assert.deepEqual(rows.map((row) => [row.actor, row.meta.cents]), [[actor(OPS), 5_000]]);
   assert.equal(rows[0].meta.approvedBy, undefined, "no second person was needed");
 
-  // Exactly $100 is not above the threshold.
-  const adjusted = await postForm(ops, "/admin/payments", 'name="email"', { email: user.email, amountUsd: "100", reason: "Goodwill, exactly the limit" });
+  // Exactly €100 is not above the threshold.
+  const adjusted = await postForm(ops, "/admin/payments", 'name="email"', { email: user.email, amountEur: "100", reason: "Goodwill, exactly the limit" });
   assert.equal(adjusted.location, "/admin/payments?ok=adjusted");
   state = await assertBooks(user.id);
   assert.equal(state.balanceCents, 25_000);
   assert.equal(await prisma.moneyApproval.count({ where: { userId: user.id } }), 0, "nothing had to wait");
 });
 
-test("OPS asks for a $500 card refund: Waiting for a second approver; an ADMIN approves, only then the ledger and Stripe move, and the audit row names both", { skip: SKIP_NO_CHECKOUT }, async () => {
+test("OPS asks for a €500 card refund: Waiting for a second approver; an ADMIN approves, only then the ledger and Stripe move, and the audit row names both", { skip: SKIP_NO_CHECKOUT }, async () => {
   const ops = await as(OPS);
   const admin = await as(ADMIN);
   const secondAdmin = await as(SECOND_ADMIN);
   const { user, payment } = await paidByCard(100_000);
 
-  const asked = await postForm(ops, pageFor(user.email), `value="${payment.id}"`, { amountUsd: "500", reason: "Customer cancelled the project" });
+  const asked = await postForm(ops, pageFor(user.email), `value="${payment.id}"`, { amountEur: "500", reason: "Customer cancelled the project" });
   assert.deepEqual([asked.status, asked.location], [303, "/admin/payments?ok=approval-requested"]);
   const told = await readPage(ops, asked.location);
   assert.ok(told.text.includes(WAITING), `OPS reads "${WAITING}"`);
@@ -368,8 +368,8 @@ test("nobody approves their own request: the admin who asked is refused, a diffe
   const secondAdmin = await as(SECOND_ADMIN);
   const { user } = await customer("roles-self", { balanceCents: 5_000 });
 
-  const asked = await postForm(admin, "/admin/payments", 'name="email"', { email: user.email, amountUsd: "150", reason: "Goodwill for a lost weekend" });
-  assert.equal(asked.location, "/admin/payments?ok=approval-requested", "an admin asks like everyone else above $100");
+  const asked = await postForm(admin, "/admin/payments", 'name="email"', { email: user.email, amountEur: "150", reason: "Goodwill for a lost weekend" });
+  assert.equal(asked.location, "/admin/payments?ok=approval-requested", "an admin asks like everyone else above €100");
   assert.ok((await readPage(admin, asked.location)).text.includes(WAITING));
   const approval = await prisma.moneyApproval.findFirstOrThrow({ where: { userId: user.id, status: "pending" } });
   assert.deepEqual([approval.kind, approval.amountCents, approval.requestedBy], ["adjustment", 15_000, actor(ADMIN)]);
@@ -398,10 +398,10 @@ test("nobody approves their own request: the admin who asked is refused, a diffe
     [actor(SECOND_ADMIN), 15_000, "Goodwill for a lost weekend", actor(ADMIN), actor(SECOND_ADMIN)],
   );
   const notices = await prisma.notification.findMany({ where: { userId: user.id, kind: "adjustment" } });
-  assert.deepEqual(notices.map((notice) => notice.title), ["Support added $150.00 to your balance"], "the customer is told once, when the money moved");
+  assert.deepEqual(notices.map((notice) => notice.title), ["Support added €150.00 to your balance"], "the customer is told once, when the money moved");
 
-  // A removal above $100 is a money action too.
-  const removal = await postForm(secondAdmin, "/admin/payments", 'name="email"', { email: user.email, amountUsd: "-120", reason: "Correction of a double credit" });
+  // A removal above €100 is a money action too.
+  const removal = await postForm(secondAdmin, "/admin/payments", 'name="email"', { email: user.email, amountEur: "-120", reason: "Correction of a double credit" });
   assert.equal(removal.location, "/admin/payments?ok=approval-requested");
   assert.equal((await assertBooks(user.id)).balanceCents, 20_000);
   const removalApproval = await prisma.moneyApproval.findFirstOrThrow({ where: { userId: user.id, status: "pending" } });
@@ -604,7 +604,7 @@ test("every staff action checks its lowest role right after requireAdmin(), and 
     },
   };
   // The lowest role per key: SUPPORT reads and works abuse tickets, OPS runs the service and
-  // moves money up to $100, ADMIN has the settings, the second approval and staff accounts.
+  // moves money up to €100, ADMIN has the settings, the second approval and staff accounts.
   const ROLES = {
     "abuse.ticket.create": "SUPPORT",
     "abuse.ticket.update": "SUPPORT",

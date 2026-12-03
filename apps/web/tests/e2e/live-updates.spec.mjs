@@ -33,27 +33,27 @@ test("14. a briefing the portal publishes at a budget threshold appears on the o
     await expect(runStatusBadge(page)).toHaveText("RUNNING");
     await expect(page.getByText("No briefing yet.")).toBeVisible();
     await expect(statCard(page, "Briefings")).toContainText("0 / 1");
-    await expect(statCard(page, "Charged")).toContainText("$0.00");
+    await expect(statCard(page, "Charged")).toContainText("€0.00");
     await page.evaluate(() => {
       window.__sameDocument = true;
     });
 
-    // A $50 run has one briefing, at 50% of the budget. The worker does not publish it:
+    // A Quick scan (€249) has one briefing, at 50% of its price. The worker does not publish it:
     // it reports where the run stands (contract D15) and the portal does the rest.
-    // 199 cents of internal cost is $24.88 for the customer: just under the threshold.
+    // 995 cents of internal cost is €124.38 for the customer: just under the threshold.
     const before = await worker.progress(runId, {
-      internalCostCents: 199,
+      internalCostCents: 995,
       findings: [{ title: "Password reset reveals which accounts exist", severity: "medium", status: "confirmed", endpoint: "/api/reset" }],
     });
     expect(before.status).toBe(200);
-    expect(before.body.briefingsCreated, "49.76% of the budget: no briefing yet").toEqual([]);
-    await expect(statCard(page, "Charged"), "the spend shows without a reload").toContainText("$24.88", { timeout: 20_000 });
+    expect(before.body.briefingsCreated, "49.95% of the price: no briefing yet").toEqual([]);
+    await expect(statCard(page, "Charged"), "the spend shows without a reload").toContainText("€124.38", { timeout: 20_000 });
     await expect(page.getByText("Password reset reveals which accounts exist"), "and so does the finding").toBeVisible();
     await expect(page.getByText("No briefing yet.")).toBeVisible();
 
     const summary = `Two findings so far on ${domain.hostname}. The swarm is still working.`;
     const published = await worker.progress(runId, {
-      internalCostCents: 200,
+      internalCostCents: 996,
       summary,
       findings: [
         { title: "Password reset reveals which accounts exist", severity: "medium", status: "confirmed", endpoint: "/api/reset" },
@@ -67,12 +67,12 @@ test("14. a briefing the portal publishes at a budget threshold appears on the o
     await expect(page.getByText("Briefing 1 of 1", { exact: true })).toBeVisible();
     await expect(page.getByText("Live briefing 1 of 1", { exact: true })).toBeVisible();
     await expect(statCard(page, "Briefings")).toContainText("1 / 1");
-    await expect(statCard(page, "Charged")).toContainText("$25.00");
+    await expect(statCard(page, "Charged")).toContainText("€124.50");
     await expect(page.getByText("50% of cap")).toBeVisible();
     expect(await page.evaluate(() => window.__sameDocument), "the page updated itself: it was not reloaded").toBe(true);
 
     // The same report again changes nothing: one threshold, one briefing.
-    const again = await worker.progress(runId, { internalCostCents: 200, summary: "A second summary that must not replace the first." });
+    const again = await worker.progress(runId, { internalCostCents: 996, summary: "A second summary that must not replace the first." });
     expect(again.body.briefingsCreated).toEqual([]);
     expect(again.body.briefingsSent).toBe(1);
 
@@ -86,7 +86,7 @@ test("14. a briefing the portal publishes at a budget threshold appears on the o
 test("8. the open run page follows the run from REPORTING to COMPLETE without a reload", async ({ page, context }) => {
   const { user, domain } = await createCustomer({
     email: uniqueEmail("live"),
-    balanceCents: 5000,
+    balanceCents: 24_900,
     verifiedDomain: true,
     reportKeyPassphrase: `live passphrase ${randomUUID()}`,
   });
@@ -108,15 +108,15 @@ test("8. the open run page follows the run from REPORTING to COMPLETE without a 
     await expect(runStatusBadge(page)).toHaveText("REPORTING", { timeout: 20_000 });
     await expect(page.getByText("The scan is done. The findings are checked against the evidence and the report is written and sealed to your key.")).toBeVisible();
 
-    // The charge follows from the internal cost (contract D9): 240 cents is $30.00.
+    // A completed Quick scan costs its price, €249.00, whatever its internal cost.
     const done = await worker.complete(runId, { status: "COMPLETE", internalCostCents: 240, findings: [] });
     expect(done.status).toBe(200);
-    expect(done.body.chargedCents).toBe(3000);
+    expect(done.body.chargedCents).toBe(24_900);
     await expect(runStatusBadge(page), "the page learns about the result by itself").toHaveText("COMPLETE", { timeout: 20_000 });
     const open = page.getByRole("link", { name: "Open sealed report" });
     await expect(open).toBeVisible({ timeout: 20_000 });
     await expect(open, "the link goes to the delivery page of this report, not back to this page").toHaveAttribute("href", /^\/delivery\/[A-Za-z0-9_-]+$/);
-    await expect(statCard(page, "Charged")).toContainText("$30.00");
+    await expect(statCard(page, "Charged")).toContainText("€249.00");
     expect(await page.evaluate(() => window.__sameDocument), "the page updated itself: it was not reloaded").toBe(true);
   } finally {
     await abandonRun(runId, worker);

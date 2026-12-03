@@ -29,7 +29,7 @@ export function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** "+$50.00", "-$50.00" and "$1,000.00" become signed cents. */
+/** "+€50.00", "-€50.00" and "€1,000.00" become signed cents. */
 export function cents(text) {
   const number = Number(String(text).replace(/[^0-9.-]/g, ""));
   if (!Number.isFinite(number)) throw new Error(`No amount in "${text}"`);
@@ -79,16 +79,16 @@ export function patientWorker(options) {
 
 /**
  * Queue a run through the real server action, without a browser. For tests that
- * only need a queued run as their starting point. The customer needs balance, a
- * verified domain and a report key (runCustomer in runs.mjs). Returns the run id.
+ * only need a queued run as their starting point. The customer needs balance that
+ * covers the package price (a Quick scan is €249), a verified domain and a report key
+ * (runCustomer in runs.mjs). Returns the run id.
  */
-export async function queueRunOverHttp({ email, domainId, tier = "RECON", budgetUsd = 50 }) {
+export async function queueRunOverHttp({ email, domainId, tier = "RECON" }) {
   const client = new Client();
   await client.loginAs(email);
-  const result = await client.submitActionForm("/assessments/new", 'name="budgetUsd"', {
+  const result = await client.submitActionForm("/assessments/new", "data-new-test", {
     domainId,
     tier,
-    budgetUsd,
     consent: true,
   });
   const runId = result.location?.match(/\/assessments\/([a-z0-9]+)$/)?.[1];
@@ -194,8 +194,8 @@ export function requirementCard(page, title) {
 /** The three amounts in the balance card of /wallet, in cents. */
 export async function walletFigures(page) {
   const available = await page.getByText("Available now", { exact: true }).locator("xpath=following-sibling::p[1]").innerText();
-  const balance = await page.getByText(/^Balance \$/).innerText();
-  const held = await page.getByText(/^Held \$/).innerText();
+  const balance = await page.getByText(/^Balance €/).innerText();
+  const held = await page.getByText(/^Held €/).innerText();
   return { availableCents: cents(available), balanceCents: cents(balance), heldCents: cents(held) };
 }
 
@@ -221,7 +221,7 @@ export async function ledgerOfRun(page, runId) {
   const texts = await rows.allInnerTexts();
   return texts.map((text) => {
     const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
-    return [lines[0], lines[1], cents(lines.at(-1)), cents(text.match(/available after (-?\$[\d,.]+)/)[1])];
+    return [lines[0], lines[1], cents(lines.at(-1)), cents(text.match(/available after (-?€[\d,.]+)/)[1])];
   });
 }
 
@@ -244,14 +244,16 @@ export function domainChip(container, state) {
 
 // ---------------------------------------------------------------- run pages
 
-/** Fill the new-assessment form like a customer and queue it. Returns the run id from the run page URL. */
-export async function queueAssessment(page, { host, tier = "RECON", budgetUsd = 50, consent = true }) {
+/**
+ * Fill the new-assessment form like a customer and start the test from the balance, which must cover
+ * the package price. Returns the run id from the run page URL.
+ */
+export async function queueAssessment(page, { host, tier = "RECON", consent = true }) {
   await page.goto("/assessments/new");
   await page.getByRole("radio", { name: new RegExp(escapeRegExp(host)) }).check();
   await page.locator(`input[name="tier"][value="${tier}"]`).check();
-  await page.locator('input[name="budgetUsd"]').fill(String(budgetUsd));
   if (consent) await page.locator('input[name="consent"]').check();
-  await page.getByRole("button", { name: "Queue assessment" }).click();
+  await page.locator(`button[data-start="${tier}"]`).click();
   await page.waitForURL(/\/assessments\/(?!new$)[a-z0-9]+$/);
   return runIdFromUrl(page.url());
 }

@@ -142,6 +142,7 @@ model User {
   moneyApprovals     MoneyApproval[]
   emailChangeRequests EmailChangeRequest[]
   accountDeletions    AccountDeletion[]
+  testOrders          TestOrder[]
 }
 
 model Account {
@@ -225,10 +226,11 @@ model DomainVerification {
   @@index([domainId, expiresAt])
 }
 
+// Every amount is in euro cents (fixed packages in euros, decided on 3 December 2026).
 model Wallet {
   id           String   @id @default(cuid())
   userId       String   @unique
-  currency     String   @default("USD")
+  currency     String   @default("EUR")
   balanceCents Int      @default(0)
   heldCents    Int      @default(0)
   updatedAt    DateTime @updatedAt
@@ -848,7 +850,7 @@ model StaffRecoveryCode {
   @@index([userId, usedAt])
 }
 
-// A money action above $100 that waits for a second person (S3d): a refund of unused credit, a
+// A money action above €100 that waits for a second person (S3d): a refund of unused credit, a
 // manual adjustment either way, or approving a clean-result credit. A member of staff with the
 // Ops or Admin role asks for it; a different person with the Admin role approves or rejects it.
 // Nothing moves on the request: the wallet function that moves the money claims this row inside
@@ -942,8 +944,8 @@ model EmailChangeRequest {
 // or staff with the Ops role log the request: the account is DELETE_REQUESTED and scheduledFor is 7 days
 // later; until then the customer can cancel while signed in. Staff export the customer's data, record
 // their checks (mailbox control, open runs, abuse cases, invoices) and the decision about unused credit:
-// purchased credit of at least $50 goes back to the card unless an abuse case is open, otherwise it is
-// forfeited; the Admin role may override, and a refund above $100 waits for a second admin (S3d). After
+// purchased credit of at least €50 goes back to the card unless an abuse case is open, otherwise it is
+// forfeited; the Admin role may override, and a refund above €100 waits for a second admin (S3d). After
 // scheduledFor the accounts job completes it (src/lib/account-deletion.ts). The row is kept with the
 // anonymised account: it is the record that the deletion happened. Audit rows account.delete.request,
 // .verify, .decision, .cancel and .complete (target user:<id>) are its history.
@@ -975,7 +977,7 @@ model AccountDeletion {
   override        Boolean   @default(false)
   decidedBy       String?
   decidedAt       DateTime?
-  // The money approvals (S3d) a refund above $100 waits for.
+  // The money approvals (S3d) a refund above €100 waits for.
   approvalIds     Json?
   cancelledBy     String?
   cancelledAt     DateTime?
@@ -989,6 +991,39 @@ model AccountDeletion {
 
   @@index([userId, status])
   @@index([status, scheduledFor])
+}
+
+// A test bought with a Checkout of its own (fixed packages, decided by the owner on 3 December 2026): the
+// package, the target and the authorization the customer gave, kept until the payment is in. The payment is
+// credited to the wallet like any other, then the run is queued from that credit and holds the price, exactly
+// once, by whichever comes first: Stripe's webhook, the return page or the credits job (src/lib/test-orders.ts).
+// runId is unique and is claimed under the wallet lock in the transaction that creates the run, so an order
+// never queues twice. domainId is a plain reference: the domain is checked again when the run is queued.
+model TestOrder {
+  id            String         @id @default(cuid())
+  userId        String
+  domainId      String
+  host          String
+  tier          AssessmentTier
+  // The package price in euro cents when the order was made: the amount of its checkout.
+  priceCents    Int
+  // The Payment of its checkout.
+  paymentId     String         @unique
+  // pending: waiting for the payment. queued: the run exists (runId). failed: paid, but no run could be queued
+  // (failReason); the money is on the wallet. cancelled: the checkout was cancelled, expired or failed unpaid.
+  status        String         @default("pending")
+  runId         String?        @unique
+  failReason    String?
+  // What the customer accepted when ordering: the statement (version, hash, words, aggressive), the address and
+  // user agent and the moment. It becomes the run's RunAuthorization when the run is queued.
+  authorization Json
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
 }
 
 // The Stripe invoice of one paid card top-up (S3f). Stripe computes the VAT (Stripe Tax), numbers,

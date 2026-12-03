@@ -113,7 +113,7 @@ test("the customer page shows what support needs, and nothing that opens a repor
   assert.ok(html.includes(fixtures.run.id), "the run id");
   const proofLabel = { dns: "DNS TXT record", email: "Code sent to a mailbox at the domain", http: "File on the site", file: "File on the site", meta: "Meta tag on the site" }[fixtures.customer.domain.verifiedMethod];
   assert.ok(proofLabel && html.includes(proofLabel), "how ownership was proven");
-  assert.match(html, /\$200\.00/, "the top-up");
+  assert.match(html, /€200\.00/, "the top-up");
   assert.match(html, /Sealed /, "that a sealed report exists");
   assert.match(html, /0 of 5 unlocks used/, "the state of the delivery code");
   assert.match(html, /Report key[\s\S]{0,400}Set/, "that a report key is set");

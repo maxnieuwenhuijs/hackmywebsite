@@ -9,6 +9,7 @@ import { runJob } from "../support/jobs.mjs";
 import { waitForMail } from "../support/mail.mjs";
 import { expireLease } from "../support/queue.mjs";
 import {
+  PRICE,
   adminClient,
   cancelAsCustomer,
   captureForm,
@@ -96,7 +97,7 @@ test("a customer cancels a run that waits: it ends at once, costs nothing, and n
   assert.equal(run.stopActor, `customer:${customer.user.email}`);
   assert.ok(run.stopRequestedAt && run.finishedAt);
   const wallet = await walletOf(customer.user.id);
-  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [5_000, 0]);
+  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [PRICE.RECON, 0]);
   const mail = await waitForMail({ to: customer.user.email, subject: `Assessment cancelled for ${customer.domain.hostname}`, since });
   assert.match(mail.text, /Nothing was charged and the full hold is back on your balance/);
   const page = textOf(await (await customer.client.get(`/assessments/${customer.runId}`)).text());
@@ -117,7 +118,7 @@ test("a customer stops a run that is being worked on: the worker gets a stop ord
   const leaseBefore = (await runRow(customer.runId)).leaseExpiresAt;
 
   const page = textOf(await (await customer.client.get(`/assessments/${customer.runId}`)).text());
-  assert.match(page, /The work done so far is charged \(\$15\.00 at this moment\)/, "the customer is told what stopping costs before they confirm");
+  assert.match(page, /The work done so far is charged \(€15\.00 at this moment\)/, "the customer is told what stopping costs before they confirm");
   const stop = await cancelAsCustomer(customer.client, customer.runId);
   assert.match(stop.location, /cancel=requested$/);
 
@@ -147,19 +148,19 @@ test("a customer stops a run that is being worked on: the worker gets a stop ord
   assert.equal(live.body.stopRequested, true);
   assert.match(textOf(await (await customer.client.get(`/assessments/${customer.runId}`)).text()), /A stop was requested\. The worker is told to stop and the run ends within ten minutes\./);
 
-  // The worker confirms with its final cost: 160 cents is $20.00.
+  // The worker confirms with its final cost: 160 cents is €20.00.
   const done = await worker.complete(customer.runId, { status: "CANCELLED", internalCostCents: 160 });
   assert.deepEqual(done.body, { status: "CANCELLED", chargedCents: 2_000, bundleId: null });
   run = await runRow(customer.runId);
   assert.deepEqual([run.status, run.chargedCents], ["CANCELLED", 2_000]);
   const wallet = await walletOf(customer.user.id);
-  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [3_000, 0]);
+  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [PRICE.RECON - 2_000, 0]);
   const mail = await waitForMail({ to: customer.user.email, subject: `Assessment cancelled for ${customer.domain.hostname}`, since });
-  assert.match(mail.text, /The work done before the stop was charged: \$20\.00/);
+  assert.match(mail.text, /The work done before the stop was charged: €20\.00/);
 
   const again = await cancelAsCustomer(customer.client, customer.runId).catch((error) => ({ location: String(error) }));
   assert.ok(!/cancel=(done|requested)$/.test(again.location || ""), "a closed run cannot be cancelled again");
-  assert.equal((await walletOf(customer.user.id)).balanceCents, 3_000, "and is not charged twice");
+  assert.equal((await walletOf(customer.user.id)).balanceCents, PRICE.RECON - 2_000, "and is not charged twice");
 });
 
 test("a worker that ignores the stop order: after ten minutes the portal ends the run itself, and it never comes back (D18)", async () => {
@@ -206,11 +207,11 @@ test("a stop that arrives after the work was finished does not take the report a
   const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 200 });
   assert.equal(done.status, 200);
   assert.equal(done.body.status, "COMPLETE");
-  assert.equal(done.body.chargedCents, 2_500);
+  assert.equal(done.body.chargedCents, PRICE.RECON, "a finished run costs its package price");
   assert.ok(done.body.bundleId);
 });
 
-test("the kill switch for one run: no report is accepted, the run ends cancelled, and a waived charge is $0 (D9, D18)", async () => {
+test("the kill switch for one run: no report is accepted, the run ends cancelled, and a waived charge is €0 (D9, D18)", async () => {
   const customer = await running("runs-kill");
   await worker.progress(customer.runId, { internalCostCents: 300 });
 
@@ -241,7 +242,7 @@ test("the kill switch for one run: no report is accepted, the run ends cancelled
   run = await runRow(customer.runId);
   assert.deepEqual([run.status, run.chargedCents], ["CANCELLED", 0]);
   const wallet = await walletOf(customer.user.id);
-  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [5_000, 0]);
+  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [PRICE.RECON, 0]);
   const kill = await prisma.auditLog.findFirstOrThrow({ where: { action: "run.kill", target: `run:${customer.runId}` } });
   assert.match(kill.actor, /^admin:/);
   assert.equal(kill.meta.ticketId, "LW-4411");
@@ -288,7 +289,7 @@ test("the kill switch for an egress address stops every run on that address and 
   await cancelAsCustomer(waiting.client, waiting.runId);
 });
 
-test("a hold keeps a run out of a worker's hands until staff decide: release puts it back, reject cancels it at $0 (D19)", async () => {
+test("a hold keeps a run out of a worker's hands until staff decide: release puts it back, reject cancels it at €0 (D19)", async () => {
   await drainQueue();
   const held = await queued("runs-hold-held");
   const behind = await queued("runs-hold-behind");
@@ -330,7 +331,7 @@ test("a hold keeps a run out of a worker's hands until staff decide: release put
   assert.equal((await worker.complete(behind.runId, { status: "FAILED" })).status, 200);
   assert.deepEqual((await worker.claim()).body, { run: null });
   assert.equal((await runRow(held.runId)).status, "QUEUED");
-  assert.equal((await walletOf(held.user.id)).heldCents, 5_000, "the budget stays held, nothing is charged");
+  assert.equal((await walletOf(held.user.id)).heldCents, PRICE.RECON, "the price stays held, nothing is charged");
 
   // A decision on a hold needs a written reason and a tick, like on the Holds page of the abuse desk.
   const rejectForm = (html) => html.includes('name="flagId"') && html.includes('value="reject"');
@@ -382,7 +383,7 @@ test("a run that is paused for a review can still be cancelled by its customer, 
   const run = await runRow(held.runId);
   assert.deepEqual([run.status, run.chargedCents], ["CANCELLED", 0]);
   const wallet = await walletOf(held.user.id);
-  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [5_000, 0]);
+  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [PRICE.RECON, 0]);
 });
 
 test("a hold on a run that is being worked on pauses it: the worker is stopped, the run waits in the queue, and a release starts it again", async () => {
@@ -402,7 +403,7 @@ test("a hold on a run that is being worked on pauses it: the worker is stopped, 
   run = await runRow(customer.runId);
   assert.deepEqual([run.status, run.workerId, run.chargedCents, run.internalCostCents, run.stopRequestedAt, run.attempts], ["QUEUED", null, 0, 0, null, 1]);
   assert.equal(await prisma.reportBundle.count({ where: { runId: customer.runId } }), 0, "the report of the interrupted attempt is dropped");
-  assert.equal((await walletOf(customer.user.id)).heldCents, 5_000);
+  assert.equal((await walletOf(customer.user.id)).heldCents, PRICE.RECON);
   await drainQueue({ keepRunIds: [customer.runId] });
   assert.deepEqual((await worker.claim()).body, { run: null }, "held: not handed out");
 

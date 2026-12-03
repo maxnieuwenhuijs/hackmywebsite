@@ -3,9 +3,11 @@
 // purpose, so the unit tests load this file directly and every number the
 // wallet moves can be checked without a database.
 //
-// Amounts are integer cents. The markup and internal cost never reach the customer.
+// Amounts are integer euro cents (the owner's decision of 3 December 2026: fixed packages in
+// euros, src/lib/packages.ts). The markup and internal cost never reach the customer.
 
 export const MARKUP = 12.5;
+/** The range a run's hold must lie in: a guard, the packages of packages.ts all fall inside it. */
 export const MIN_BUDGET_CENTS = 5_000;
 export const MAX_BUDGET_CENTS = 1_000_000;
 export const MIN_TOPUP_CENTS = 5_000;
@@ -18,7 +20,7 @@ export const CREDIT_EXPIRY_DAYS = 42;
 export const CREDIT_REMINDER_DAYS = [30, 38];
 /**
  * Credit that comes back from a hold when its 42 days are over, or nearly over, stays
- * valid this many days after the release. Without it a run that ends at $0 after the
+ * valid this many days after the release. Without it a run that ends at €0 after the
  * date would hand the hold back only for it to expire at once.
  */
 export const HOLD_RELEASE_GRACE_DAYS = 7;
@@ -27,17 +29,17 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 // ---------------------------------------------------------------- formatting
 
-/** "$50.00", "$1,000.00", and "-$50.00" for a negative amount. */
-export function formatUsd(cents: number): string {
+/** "€50.00", "€1,000.00", and "-€50.00" for a negative amount. */
+export function formatEur(cents: number): string {
   const value = Number.isFinite(cents) ? Math.round(cents) : 0;
   const sign = value < 0 ? "-" : "";
   const [whole, fraction] = (Math.abs(value) / 100).toFixed(2).split(".");
-  return `${sign}$${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${fraction}`;
+  return `${sign}€${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${fraction}`;
 }
 
-/** Ledger style: "+$50.00", "-$1,000.00", "$0.00". */
-export function formatSignedUsd(cents: number): string {
-  return cents > 0 ? `+${formatUsd(cents)}` : formatUsd(cents);
+/** Ledger style: "+€50.00", "-€1,000.00", "€0.00". */
+export function formatSignedEur(cents: number): string {
+  return cents > 0 ? `+${formatEur(cents)}` : formatEur(cents);
 }
 
 /** What the customer can spend right now. */
@@ -50,7 +52,7 @@ export function availableCents(wallet: { balanceCents: number; heldCents: number
 
 export type BudgetProblem = "invalid" | "below-minimum" | "above-maximum";
 
-/** Why a run budget is not acceptable, or null when it is ($50 to $10,000, whole cents). */
+/** Why a run's hold is not acceptable, or null when it is (€50 to €10,000, whole cents). */
 export function budgetProblem(cents: number): BudgetProblem | null {
   if (typeof cents !== "number" || !Number.isInteger(cents)) return "invalid";
   if (cents < MIN_BUDGET_CENTS) return "below-minimum";
@@ -59,7 +61,7 @@ export function budgetProblem(cents: number): BudgetProblem | null {
 }
 
 /**
- * The internal cost cap the worker gets for a customer budget.
+ * The internal cost cap the worker gets for a run: the package price divided by the markup.
  * Throws outside the allowed range: check budgetProblem() first and show a friendly error.
  */
 export function internalCapCents(customerBudgetCents: number): number {
@@ -85,12 +87,12 @@ export type TopupAmount = { ok: true; cents: number } | { ok: false; reason: "in
 
 /**
  * The amount of a top-up request. A preset button posts whole cents (amountCents),
- * the free field posts dollars (amountUsd). The browser can post anything, so this
- * is the only place that decides what is accepted: $50 to $100,000.
+ * the free field posts euros (amountEur). The browser can post anything, so this
+ * is the only place that decides what is accepted: €50 to €100,000.
  */
-export function parseTopupAmount(input: { amountCents?: unknown; amountUsd?: unknown }): TopupAmount {
+export function parseTopupAmount(input: { amountCents?: unknown; amountEur?: unknown }): TopupAmount {
   const preset = input.amountCents === null || input.amountCents === undefined ? "" : String(input.amountCents).trim();
-  const custom = input.amountUsd === null || input.amountUsd === undefined ? "" : String(input.amountUsd).trim();
+  const custom = input.amountEur === null || input.amountEur === undefined ? "" : String(input.amountEur).trim();
   let cents: number;
   if (preset !== "") {
     if (!/^\d{1,12}$/.test(preset)) return { ok: false, reason: "invalid" };
@@ -109,12 +111,16 @@ export function parseTopupAmount(input: { amountCents?: unknown; amountUsd?: unk
 
 export type SettlementStatus = "COMPLETE" | "PARTIAL" | "FAILED" | "CANCELLED" | "INCONCLUSIVE";
 
-const METERED: SettlementStatus[] = ["COMPLETE", "PARTIAL", "CANCELLED"];
+/** The statuses that cost money: COMPLETE its price, PARTIAL and CANCELLED the work done. */
+const CHARGED: SettlementStatus[] = ["COMPLETE", "PARTIAL", "CANCELLED"];
 
 export type Settlement = {
-  /** The metered charge before any clean-result credit: min(cap, ceil(cost x 12.5)). */
+  /**
+   * The charge before any clean-result credit: the package price (the hold) for COMPLETE, the work
+   * done for PARTIAL and CANCELLED, min(price, ceil(cost x 12.5)).
+   */
   grossChargeCents: number;
-  /** What we keep of a clean result: min(charge, $15). Equal to the charge when the result is not clean. */
+  /** What we keep of a clean result: min(charge, €15). Equal to the charge when the result is not clean. */
   keepCents: number;
   /** Credited back in the same settlement. */
   cleanCreditCents: number;
@@ -127,12 +133,14 @@ export type Settlement = {
 };
 
 /**
- * What a finished run costs.
+ * What a finished run costs. `budgetCents` is the run's hold: the price of its package.
  *
- * COMPLETE, PARTIAL and CANCELLED are metered. FAILED and INCONCLUSIVE cost nothing,
- * and so does a run whose charge is waived (an abuse stop without valid authorization).
- * A clean COMPLETE result keeps min(charge, $15) and credits the rest: at once when
- * the credit is at most $250, after admin review above that.
+ * A COMPLETE run pays that price. A PARTIAL run, and a run that was stopped while it was being
+ * worked on (CANCELLED), pays the work done: min(price, ceil(cost x 12.5)). A run cancelled
+ * before it started has no cost and pays nothing. FAILED and INCONCLUSIVE cost nothing, and so
+ * does a run whose charge is waived (an abuse stop without valid authorization).
+ * A clean COMPLETE result keeps min(charge, €15) and credits the rest: at once when
+ * the credit is at most €250, after admin review above that.
  *
  * maxChargeCents is a guard for books that are already off: never charge more than is there.
  */
@@ -151,8 +159,8 @@ export function computeSettlement(input: {
   if (!Number.isInteger(input.budgetCents) || input.budgetCents < 0) {
     throw new RangeError("budgetCents must be whole cents, zero or more");
   }
-  const metered = METERED.includes(input.status) && !input.waiveCharge;
-  let gross = metered ? Math.min(input.budgetCents, chargeCents(Math.ceil(cost))) : 0;
+  const charged = CHARGED.includes(input.status) && !input.waiveCharge;
+  let gross = !charged ? 0 : input.status === "COMPLETE" ? input.budgetCents : Math.min(input.budgetCents, chargeCents(Math.ceil(cost)));
   if (typeof input.maxChargeCents === "number") gross = Math.max(0, Math.min(gross, Math.floor(input.maxChargeCents)));
 
   const clean = input.status === "COMPLETE" && input.clean === true && !input.waiveCharge;

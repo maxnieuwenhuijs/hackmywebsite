@@ -5,7 +5,7 @@ import { NATURE_LABELS, methodLabel, readSnapshot, type AbuseNature } from "@/li
 import { abuseEmail } from "@/lib/abuse-contact";
 import { audit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { BTN_SECONDARY } from "@/lib/ui";
 import { Icon } from "@/components/icon";
 import { PrintButton } from "@/components/admin/page-tools";
@@ -119,7 +119,7 @@ export default async function AbuseRecordPage({
             <Row label="Run id">{snapshot.run.id}</Row>
             <Row label="Target">{snapshot.run.url}</Row>
             <Row label="Scope">
-              {snapshot.run.host} only (plus www). {humanize(snapshot.run.tier)} tier, {snapshot.run.mode.toLowerCase()} mode, budget cap {formatUsd(snapshot.run.customerBudgetCents)}.
+              {snapshot.run.host} only (plus www). {humanize(snapshot.run.tier)} tier, {snapshot.run.mode.toLowerCase()} mode, budget cap {formatEur(snapshot.run.customerBudgetCents)}.
             </Row>
             <Row label="Scan window">
               {time(snapshot.run.startedAt, "not started")} to {time(snapshot.run.finishedAt, "not finished")}

@@ -23,24 +23,24 @@ Sources: the owner's docs (`docs/HOSTING-PLAN.md` sections 8 to 10, `docs/SAAS-P
 - D1 Email proof goes to one role mailbox at the exact host: `admin`, `administrator`, `hostmaster`, `postmaster`, `webmaster`, `security`, `abuse`. Nothing else, one recipient, no comma lists.
 - D2 The value a customer must publish is stable per domain and method and can always be shown again. No code or token ever travels in a URL or is shown on screen for the email method.
 - D3 A verification is valid 90 days. A job sets `EXPIRED`. An expired or revoked domain can be verified again from the same page.
-- D4 Ownership is re-checked when a run starts: live for DNS, file and meta; status and expiry for email and manual. A definite failure parks the run as `PENDING_VERIFICATION` (hold kept), mails the customer, and the run is cancelled at $0 after 7 days. A transient lookup failure leaves the run queued and serves the next customer.
+- D4 Ownership is re-checked when a run starts: live for DNS, file and meta; status and expiry for email and manual. A definite failure parks the run as `PENDING_VERIFICATION` (hold kept), mails the customer, and the run is cancelled at €0 after 7 days. A transient lookup failure leaves the run queued and serves the next customer.
 - D5 Refused as targets: IP literals, private, loopback, link-local and metadata addresses (also after DNS resolution), single-label hosts, bare public suffixes, `localhost` variants, `.gov`, `.mil`.
 - D6 "Signed authorization" is a real flow: the customer uploads a signed document (PDF, PNG or JPG, at most 10 MB, stored outside the web root in `AUTHORIZATION_STORAGE_DIR`, default `data/authorizations`) with signer name, title, organisation, business email and phone. Staff approve or reject with a required note and the channel used to confirm the signer. The approver cannot be the requester. Revoking cancels queued runs.
 - D7 Every successful verification writes one immutable `OwnershipProof`. Every run gets one `RunAuthorization` at queue time, for every tier: who, when, IP, user agent, statement text with version and hash, tier, scope and a snapshot of the proof. Consent is required for every tier, with a separate explicit box for Deep.
 - D8 To be queued and to be handed to a worker, a run needs: a verified unexpired domain, an active report key, a `RunAuthorization`, and no open hold.
 
 **Money**
-- D9 `charge = min(cap, ceil(internalCostCents x 12.5))`. COMPLETE, PARTIAL and CANCELLED are metered. FAILED and INCONCLUSIVE cost $0. A stop for abuse without valid authorization costs $0. The worker reports cost; a `chargedCents` sent by the worker is ignored.
-- D10 Clean result = COMPLETE, `coverage.complete === true`, no confirmed medium, high or critical finding, no suspected high or critical, bundle present. We keep `min(charge, $15)` and credit the rest. A credit above $250 waits for admin review.
+- D9 The cap of a run is the price of its package (D13), and all money is in euros (EUR, euro cents). COMPLETE costs the cap, whatever the run used. PARTIAL and CANCELLED (a stop while the run is being worked on) are metered: `charge = min(cap, ceil(internalCostCents x 12.5))`. FAILED and INCONCLUSIVE cost €0, and so does a run cancelled before it started. A stop for abuse without valid authorization costs €0. The worker reports cost; a `chargedCents` sent by the worker is ignored. The swarm's internal cap is `cap / 12.5`. (Until 3 December 2026 COMPLETE was metered too, and the cap was a budget in dollars.)
+- D10 Clean result = COMPLETE, `coverage.complete === true`, no confirmed medium, high or critical finding, no suspected high or critical, bundle present. We keep `min(charge, €15)` and credit the rest. A credit above €250 waits for admin review.
 - D11 Credit lots are consumed first in, first out and expire after 42 days. An active hold or queued run pauses expiry. Reminder mails at day 30 and 38.
-- D12 A run budget is $50 to $10,000. Outside that: a friendly error, never a throw.
-- D13 Tiers are Recon ($50), Pentest ($200), Deep ($500). `src/lib/assessments.ts` is the single source.
+- D12 A run's hold is €50 to €10,000, as a guard of the money side. The customer no longer chooses an amount (D13). Outside that: a friendly error, never a throw.
+- D13 Fixed packages in euros, excluding VAT (owner decision of 3 December 2026): Quick scan (tier `RECON`) €249, Pentest (`PENTEST`) €990, Deep (`DEEP`) from €2,490, held and charged as €2,490; larger or recurring work is on request, by mail. `src/lib/packages.ts` is the single source of names, prices and contents; `src/lib/assessments.ts` holds the technical side of the tiers (mode, consent). A test starts from the balance when the available balance covers the price, otherwise through a Stripe Checkout for exactly the price, after which the payment queues the run exactly once (`TestOrder`, `src/lib/test-orders.ts`). (Until then: Recon from $50, Pentest from $200, Deep from $500, with a budget the customer typed.)
 
 **Runs**
 - D14 The queue is first in, first out. The customer sees a position and an ETA window: `ceil(ahead / workers) x median duration of the budget band`, shown as 0.7x to 1.5x, seeded from `docs/HOSTING-PLAN.md` section 10.
 - D15 The worker reports progress (cost, findings snapshot, coverage, phase). The portal creates briefings at the budget thresholds, idempotently.
 - D16 Mail as well as in-app for: queued (position and window), started, each briefing, report ready, failed, cancelled, verification needed, report key missing, credit about to expire, refund settled.
-- D17 The customer can cancel: queued costs $0, running gets a stop order and is metered.
+- D17 The customer can cancel: queued costs €0, running gets a stop order and is metered.
 - D18 Stop order: by run id or by egress IP. Heartbeat and control return it, the lease is no longer extended, and after 10 minutes the portal finalises the run itself. A stopped run is never requeued, except by releasing a hold.
 - D19 Hold: an open `AbuseFlag` on a run, a customer or a host. Held runs are skipped at claim. Release makes them claimable, reject cancels them.
 

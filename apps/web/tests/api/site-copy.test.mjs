@@ -1,6 +1,6 @@
 // The public site may only promise what the product does.
-// docs/REPORT-DELIVERY.md section 1 lists claims we must not make, and the tiers
-// on the homepage must be the tiers the portal sells.
+// docs/REPORT-DELIVERY.md section 1 lists claims we must not make, and the packages
+// on the homepage must be the packages the portal sells (src/lib/packages.ts).
 
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -34,14 +34,18 @@ test("the hero text is unchanged", () => {
   assert.match(home, /Sounding no alarms/);
 });
 
-test("the homepage sells the three tiers the portal sells, with the same minimums", () => {
-  for (const [name, minimum] of [["Recon", "$50"], ["Pentest", "$200"], ["Deep", "$500"]]) {
-    assert.match(home, new RegExp(`${name}[^$]{0,80}from\\s*\\${minimum}\\b`), `${name} from ${minimum}`);
+test("the homepage sells the packages the portal sells, at the same prices", () => {
+  // Fixed prices for the Quick scan and the Pentest, a "from" price for Deep, and one package on request.
+  for (const [name, price] of [["Quick scan", "€249"], ["Pentest", "€990"], ["Deep", "[Ff]rom €2,490"]]) {
+    assert.match(home, new RegExp(`${name}[^€]{0,80}${price}\\b`), `${name} at ${price}`);
   }
+  assert.match(home, /Larger or recurring[^€]{0,80}On request/, "the package on request");
   for (const stale of ["Starter", "Enterprise", "most chosen"]) {
     assert.ok(!home.includes(stale), `stale tier copy still present: ${stale}`);
   }
-  assert.match(home, /between \$50 and \$10,000/);
+  // Prices are in euros, and there is no budget for a customer to choose any more.
+  assert.doesNotMatch(home, /\$\d/, "no dollar amount");
+  assert.doesNotMatch(home, /between \$50 and \$10,000|budget cap/i, "no budget range");
 });
 
 test("no claim that the report design forbids", () => {
@@ -69,9 +73,9 @@ test("no em dash and no emoji in the public copy", async () => {
 });
 
 test("money and stop claims say what the code does", async () => {
-  // The clean-result rule keeps the lower of the charge and $15: it is not a flat fee.
-  assert.doesNotMatch(home, /flat \$15/i);
-  assert.match(home, /at most \$15/);
+  // The clean-result rule keeps the lower of the charge and €15: it is not a flat fee.
+  assert.doesNotMatch(home, /flat [€$]15/i);
+  assert.match(home, /at most €15/);
   // Unused budget goes back to the balance, which expires: it does not simply "stay".
   assert.doesNotMatch(home, /stays on your account/i);
   assert.match(home, /42 days/);

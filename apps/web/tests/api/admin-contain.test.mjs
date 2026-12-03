@@ -271,7 +271,7 @@ test("stopping a run that is being worked on without a valid authorization order
 });
 
 test("an authorized run pays for the work done until the stop, an unauthorized one pays nothing, and a run nobody holds ends at once", async () => {
-  // Internal cost 100 cents is charged as 100 x 12.5 = $12.50, under the $50 cap (D9).
+  // Internal cost 100 cents is charged as 100 x 12.5 = €12.50, under the €50 cap (D9): a run stopped while running is metered.
   for (const scene of [
     { authorize: true, internalCostCents: 100, result: "ended", charge: "metered", charged: 1_250 },
     { authorize: false, internalCostCents: 300, result: "ended", charge: "waived", charged: 0 },
@@ -770,7 +770,7 @@ test("the report of a finished run is withdrawn from its ticket: codes, record a
   assert.ok(!text(before).includes("Nothing is deleted"), "the old sentence is gone");
   assert.match(before, /data-report-state="stored"/);
   assert.match(text(before), new RegExp(`The sealed report of this run is stored since ${STAMP}, and the customer can open it\\.`));
-  assert.match(text(before), /This run was charged \$30\.00: when that was under an invalid authorization, refund it with a refund or a correction on the payments of /);
+  assert.match(text(before), /This run was charged €30\.00: when that was under an invalid authorization, refund it with a refund or a correction on the payments of /);
   assert.ok(before.includes(`href="/admin/payments?q=${encodeURIComponent(customer.user.email)}"`), "the refund link opens the payments of this customer");
 
   const form = pickForm(await captureForms(admin, path), "Withdraw the report");

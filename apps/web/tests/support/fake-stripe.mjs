@@ -78,7 +78,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const FAKE_STRIPE_API_VERSION = "2026-10-28.endive";
 /** Which behaviour of this file answers: /__health reports it. */
-export const FAKE_STRIPE_BEHAVIOUR = "s3b-customer-update-1";
+export const FAKE_STRIPE_BEHAVIOUR = "packages-eur-1";
 const LATE_MS = 3000;
 const SELF = fileURLToPath(import.meta.url);
 
@@ -284,8 +284,9 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-function money(cents, currency = "usd") {
-  return `${currency === "usd" ? "$" : `${currency.toUpperCase()} `}${(Number(cents || 0) / 100).toFixed(2)}`;
+function money(cents, currency = "eur") {
+  const symbol = { usd: "$", eur: "€" }[String(currency).toLowerCase()];
+  return `${symbol ?? `${String(currency).toUpperCase()} `}${(Number(cents || 0) / 100).toFixed(2)}`;
 }
 
 const truthy = (value) => value === true || value === "true";
@@ -605,7 +606,7 @@ function createInvoice(ctx, session, { buyer, rule, lines, customer }) {
     _paymentIntent: session.payment_intent,
   };
   ctx.state.invoices.set(invoiceId, invoice);
-  ctx.state.pdfs.set(`invoices:${invoiceId}`, pdfBytes([`Invoice ${invoice.number}`, `Customer ${invoice.customer_name}`, `Subtotal ${money(subtotal)}`, `VAT ${money(tax)}`, `Total ${money(total)}`]));
+  ctx.state.pdfs.set(`invoices:${invoiceId}`, pdfBytes([`Invoice ${invoice.number}`, `Customer ${invoice.customer_name}`, `Subtotal ${money(subtotal, invoice.currency)}`, `VAT ${money(tax, invoice.currency)}`, `Total ${money(total, invoice.currency)}`]));
   return invoice;
 }
 
@@ -1185,7 +1186,7 @@ export async function handleFakeStripeRequest(ctx, req, res) {
         figures.invoice.post_payment_credit_notes_amount += figures.total;
         state.pdfs.set(
           `credit_notes:${noteId}`,
-          pdfBytes([`Credit note ${note.number}`, `For invoice ${figures.invoice.number}`, `Subtotal ${money(note.subtotal)}`, `VAT ${money(figures.tax)}`, `Total ${money(note.total)}`]),
+          pdfBytes([`Credit note ${note.number}`, `For invoice ${figures.invoice.number}`, `Subtotal ${money(note.subtotal, figures.invoice.currency)}`, `VAT ${money(figures.tax, figures.invoice.currency)}`, `Total ${money(note.total, figures.invoice.currency)}`]),
         );
         ctx.log(`credit note ${note.number}: ${note.total} on invoice ${figures.invoice.number}`);
         later(ctx, 100, () => deliver(ctx, "credit_note.created", note));

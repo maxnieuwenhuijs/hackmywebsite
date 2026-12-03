@@ -11,7 +11,7 @@ import { createCustomer, createVerifiedDomain, uniqueEmail, uniqueHost } from ".
 import { Client, waitForApp } from "../support/http.mjs";
 import { runJob } from "../support/jobs.mjs";
 import { waitForMail } from "../support/mail.mjs";
-import { claimRun, closeRuns, createFastKey, drainQueue, feed, mustQueue, patient, runCustomer, seededWorker, textOf } from "../support/runs.mjs";
+import { PRICE, claimRun, closeRuns, createFastKey, drainQueue, feed, mustQueue, patient, runCustomer, seededWorker, textOf } from "../support/runs.mjs";
 import { TXT_LABEL, dns, networkReady, publishTxt, publishValueFor, removeTxt } from "../support/verify.mjs";
 
 await waitForApp();
@@ -39,7 +39,7 @@ const heldOf = async (userId) => (await prisma.wallet.findUniqueOrThrow({ where:
 
 /** A customer whose domain is proven by a DNS record that is really published on the fake DNS server. */
 async function dnsCustomer(prefix) {
-  const { user } = await createCustomer({ email: uniqueEmail(prefix), balanceCents: 5000 });
+  const { user } = await createCustomer({ email: uniqueEmail(prefix), balanceCents: PRICE.RECON });
   const host = uniqueHost(prefix);
   hosts.push(host);
   const domain = await createVerifiedDomain(user.id, host, { method: "dns" });
@@ -121,7 +121,7 @@ describe("a proof by DNS record is looked up again when the run starts", { skip:
     assert.equal(claim.body.run?.id, good, "the same claim serves the customer behind");
     let run = await runRow(parked);
     assert.deepEqual([run.status, run.workerId, run.attempts, run.ownershipRetrySince], ["PENDING_VERIFICATION", null, 0, null]);
-    assert.equal(await heldOf(gone.user.id), 5000, "the hold is kept while the run is parked");
+    assert.equal(await heldOf(gone.user.id), PRICE.RECON, "the hold is kept while the run is parked");
     const record = await recordOf(parked);
     assert.deepEqual([record.recheck.ok, record.recheck.transient, record.recheck.reason], [false, false, "proof-missing"]);
     assert.ok(record.recheck.parkedAt, "the moment of parking is on record");
@@ -218,7 +218,7 @@ describe("a proof by DNS record is looked up again when the run starts", { skip:
     assert.match(mail.text, /For half an hour we could not check whether you still control/);
     assert.ok(mail.text.includes("The run returns to the queue by itself, at its old place, as soon as the check works again."), mail.text);
     assert.ok(mail.text.includes("If the check still fails after 7 days, the run is cancelled, the hold is released and nothing is charged."));
-    assert.equal(await heldOf(flaky.user.id), 5000);
+    assert.equal(await heldOf(flaky.user.id), PRICE.RECON);
 
     // The resolver works again: the run returns by itself and starts.
     await recover(flaky);
@@ -249,7 +249,7 @@ describe("a proof by DNS record is looked up again when the run starts", { skip:
     assert.deepEqual([run.status, run.workerId, run.attempts], ["PENDING_VERIFICATION", null, 0]);
     const record = await recordOf(runId);
     assert.deepEqual([record.recheck.ok, record.recheck.transient, record.recheck.reason], [false, false, "private-address"]);
-    assert.equal(await heldOf(customer.user.id), 5000, "the hold is kept while the run is parked");
+    assert.equal(await heldOf(customer.user.id), PRICE.RECON, "the hold is kept while the run is parked");
 
     // The customer is told what is wrong and what fixes it: the address, not a proof to put back or to renew.
     const subject = `Point ${host} at a public address to start your assessment`;

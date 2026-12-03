@@ -128,11 +128,14 @@ export async function createFastKey(userId) {
   });
 }
 
+/** The package prices in euro cents (src/lib/packages.ts): what a run of each tier holds. */
+export const PRICE = { RECON: 24_900, PENTEST: 99_000, DEEP: 249_000 };
+
 /**
- * A customer who can queue a run: balance, a verified domain and a report key.
- * Returns { user, domain, key, client } with `client` signed in as the customer.
+ * A customer who can queue a run from credit: balance (by default exactly the price of a Quick scan),
+ * a verified domain and a report key. Returns { user, domain, key, client } with `client` signed in.
  */
-export async function runCustomer({ prefix = "runs", balanceCents = 5000, key = true, signIn = true } = {}) {
+export async function runCustomer({ prefix = "runs", balanceCents = PRICE.RECON, key = true, signIn = true } = {}) {
   const customer = await createCustomer({ email: uniqueEmail(prefix), balanceCents, verifiedDomain: true });
   const userKey = key ? await createFastKey(customer.user.id) : null;
   let client = null;
@@ -144,14 +147,15 @@ export async function runCustomer({ prefix = "runs", balanceCents = 5000, key = 
 }
 
 /**
- * Submit the new-assessment form as this client. Returns { status, location, runId, error }:
- * runId when the run was queued, error (the ?error= code) when the form was refused.
+ * Submit the new-assessment form as this client: a package (tier) for a domain. Returns
+ * { status, location, runId, error }: runId when the run was queued from credit, error (the
+ * ?error= code) when the form was refused. A package the balance does not cover goes to a
+ * checkout instead: then `location` is that checkout and runId is null.
  */
-export async function queueRun(client, { domainId, tier = "RECON", budgetUsd = 50, consent = true, consentDeep = false, fields = {} } = {}) {
-  const result = await client.submitActionForm("/assessments/new", 'name="budgetUsd"', {
+export async function queueRun(client, { domainId, tier = "RECON", consent = true, consentDeep = false, fields = {} } = {}) {
+  const result = await client.submitActionForm("/assessments/new", "data-new-test", {
     domainId,
     tier,
-    budgetUsd,
     consent,
     consentDeep,
     ...fields,

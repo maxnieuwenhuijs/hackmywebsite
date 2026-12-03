@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { disconnect, prisma } from "../support/db.mjs";
 import { Client, waitForApp } from "../support/http.mjs";
 import {
+  PRICE,
   cancelAsCustomer,
   closeRuns,
   createWorker,
@@ -51,14 +52,14 @@ test("four runs of three customers: everyone sees their own place, the worker ta
   // A worker that polls is live: only then is there an estimate.
   assert.deepEqual((await worker.claim()).body, { run: null });
 
-  const alice = await runCustomer({ prefix: "runs-q-alice", balanceCents: 20_000 });
+  const alice = await runCustomer({ prefix: "runs-q-alice", balanceCents: PRICE.RECON + PRICE.PENTEST });
   const bob = await runCustomer({ prefix: "runs-q-bob" });
   const carol = await runCustomer({ prefix: "runs-q-carol" });
   const a1 = await mustQueue(alice.client, { domainId: alice.domain.id });
   const b1 = await mustQueue(bob.client, { domainId: bob.domain.id });
   const c1 = await mustQueue(carol.client, { domainId: carol.domain.id });
-  // The same form twice within half a minute is one run, not two: Alice's second run has another budget.
-  const a2 = await mustQueue(alice.client, { domainId: alice.domain.id, budgetUsd: 50.5 });
+  // The same form twice within half a minute is one run, not two: Alice's second run is another package.
+  const a2 = await mustQueue(alice.client, { domainId: alice.domain.id, tier: "PENTEST" });
   created.push(a1, b1, c1, a2);
   assert.equal(new Set([a1, b1, c1, a2]).size, 4);
 
@@ -108,13 +109,13 @@ test("four runs of three customers: everyone sees their own place, the worker ta
 
 test("a second click on the form does not queue and hold a second run", async () => {
   await drainQueue();
-  const customer = await runCustomer({ prefix: "runs-q-twice", balanceCents: 10_000 });
+  const customer = await runCustomer({ prefix: "runs-q-twice", balanceCents: 2 * PRICE.RECON });
   const one = await mustQueue(customer.client, { domainId: customer.domain.id });
   const two = await mustQueue(customer.client, { domainId: customer.domain.id });
   created.push(one, two);
   assert.equal(two, one, "the second submit lands on the run of the first");
   assert.equal(await prisma.run.count({ where: { userId: customer.user.id } }), 1);
-  assert.equal((await prisma.wallet.findUniqueOrThrow({ where: { userId: customer.user.id } })).heldCents, 5_000);
+  assert.equal((await prisma.wallet.findUniqueOrThrow({ where: { userId: customer.user.id } })).heldCents, PRICE.RECON);
   await cancelAsCustomer(customer.client, one);
 });
 

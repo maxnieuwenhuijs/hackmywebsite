@@ -12,7 +12,7 @@ import { waitForApp } from "../support/http.mjs";
 import { runJob } from "../support/jobs.mjs";
 import { waitForMail } from "../support/mail.mjs";
 import { expireLease } from "../support/queue.mjs";
-import { claimRun, closeRuns, createWorker, drainQueue, feed, mustQueue, removeWorker, runCustomer, seededWorker, uploadReport } from "../support/runs.mjs";
+import { PRICE, claimRun, closeRuns, createWorker, drainQueue, feed, mustQueue, removeWorker, runCustomer, seededWorker, uploadReport } from "../support/runs.mjs";
 
 const worker = seededWorker();
 const created = [];
@@ -50,8 +50,9 @@ test("a worker dies in the middle of a run: another worker takes it over, the fi
   assert.equal(first.nextEventSeq, 1);
   const startedAt = (await runRow(customer.runId)).startedAt;
   assert.deepEqual((await doomed.events(customer.runId, [1, 2].map((seq) => ({ seq, type: "thought", payload: { agent: "mapper", text: `Attempt one, note ${seq}.` } })))).body, { accepted: 2 });
-  assert.deepEqual((await doomed.progress(customer.runId, { internalCostCents: 200 })).body.briefingsCreated, [1]);
-  assert.equal((await runRow(customer.runId)).chargedCents, 2_500);
+  // A Quick scan holds €249.00: 1,000 cents of cost is €125.00 used, past its one progress update at 50%.
+  assert.deepEqual((await doomed.progress(customer.runId, { internalCostCents: 1_000 })).body.briefingsCreated, [1]);
+  assert.equal((await runRow(customer.runId)).chargedCents, 12_500);
 
   // The worker stops answering. Ten minutes later its lease is over.
   await expireLease(customer.runId);
@@ -81,17 +82,17 @@ test("a worker dies in the middle of a run: another worker takes it over, the fi
 
   // The second attempt passes 50% again: the briefing that was already published is not published twice.
   assert.deepEqual((await worker.events(customer.runId, [{ seq: second.body.nextEventSeq, type: "thought", payload: { agent: "chain", text: "Attempt two, first note." } }])).body, { accepted: 1 });
-  assert.deepEqual((await worker.progress(customer.runId, { internalCostCents: 220 })).body.briefingsCreated, []);
+  assert.deepEqual((await worker.progress(customer.runId, { internalCostCents: 1_100 })).body.briefingsCreated, []);
   assert.equal(await prisma.runBriefing.count({ where: { runId: customer.runId } }), 1);
   const notes = (await feed(customer.client, customer.runId)).body.events.map((event) => event.text);
   assert.deepEqual(notes, ["Attempt one, note 1.", "Attempt one, note 2.", "Attempt two, first note."], "the customer keeps every note, in order");
 
   await uploadReport(worker, customer.runId, second.body.reportKey);
   const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 240 });
-  assert.equal(done.body.chargedCents, 3_000);
+  assert.equal(done.body.chargedCents, PRICE.RECON, "a completed run costs its package price, once");
   assert.equal(await prisma.ledgerEntry.count({ where: { runId: customer.runId, kind: "CHARGE" } }), 1);
   const wallet = await walletOf(customer.user.id);
-  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [2_000, 0]);
+  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [0, 0]);
   assert.equal(await prisma.egressAssignment.count({ where: { runId: customer.runId, releasedAt: null } }), 0);
 });
 
@@ -116,7 +117,7 @@ test("a run that keeps losing its worker is tried three times, then it fails at 
   assert.deepEqual([run.status, run.chargedCents, run.attempts], ["FAILED", 0, 3]);
   assert.match(run.error, /Gave up after 3 attempts/);
   const wallet = await walletOf(cursed.user.id);
-  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [5_000, 0]);
+  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [PRICE.RECON, 0]);
   const mail = await waitForMail({ to: cursed.user.email, subject: `Assessment failed for ${cursed.domain.hostname}`, since });
   assert.match(mail.text, /Nothing was charged/);
   assert.match(mail.text, /We tried several times and could not finish it/);
@@ -137,7 +138,7 @@ test("no worker is asking: the runs job still puts an abandoned run back in the 
   const run = await runRow(customer.runId);
   assert.deepEqual([run.status, run.workerId, run.leaseExpiresAt, run.attempts], ["QUEUED", null, null, 1]);
   assert.equal((await feed(customer.client, customer.runId)).body.status, "QUEUED");
-  assert.equal((await walletOf(customer.user.id)).heldCents, 5_000, "the hold stays while the run waits again");
+  assert.equal((await walletOf(customer.user.id)).heldCents, PRICE.RECON, "the hold stays while the run waits again");
 
   // The runs job needs the cron secret.
   const noSecret = await fetch(`${TEST.appUrl}/api/internal/jobs/runs`, { method: "POST" });
@@ -171,7 +172,7 @@ test("a worker dies after the upload: the half-finished report is dropped and th
   assert.equal(fresh.status, 200);
   assert.notEqual(fresh.body.bundleId, orphan.body.bundleId);
   const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 100 });
-  assert.deepEqual(done.body, { status: "COMPLETE", chargedCents: 1_250, bundleId: fresh.body.bundleId });
+  assert.deepEqual(done.body, { status: "COMPLETE", chargedCents: PRICE.RECON, bundleId: fresh.body.bundleId });
 });
 
 test("a worker that is alive but shows no progress for an hour is told to stop, and the run is tried again", async () => {
@@ -210,10 +211,10 @@ test("a run that passes its time limit is stopped: it may still hand in a partia
   const finisher = await queued("runs-timeout-partial");
   const claim = await claimRun(worker, finisher.runId);
   await worker.progress(finisher.runId, { internalCostCents: 320 });
-  const tooLong = new Date(Date.now() - 10 * HOUR);
+  const tooLong = new Date(Date.now() - 19 * HOUR);
   await prisma.run.update({ where: { id: finisher.runId }, data: { egressAssignedAt: tooLong } });
   let job = await runJob("runs");
-  assert.ok(job.body.result.timedOut.includes(finisher.runId), "a $50 run may take nine hours, not ten");
+  assert.ok(job.body.result.timedOut.includes(finisher.runId), "a Quick scan may take eighteen hours, not nineteen");
   assert.equal((await worker.control(finisher.runId)).body.stop.kind, "timeout");
   await uploadReport(worker, finisher.runId, claim.reportKey);
   const partial = await worker.complete(finisher.runId, { status: "PARTIAL", internalCostCents: 320 });
@@ -234,7 +235,7 @@ test("a run that passes its time limit is stopped: it may still hand in a partia
   const run = await runRow(silent.runId);
   assert.deepEqual([run.status, run.chargedCents], ["FAILED", 0]);
   const wallet = await walletOf(silent.user.id);
-  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [5_000, 0]);
+  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [PRICE.RECON, 0]);
   assert.equal(await prisma.ledgerEntry.count({ where: { runId: silent.runId, kind: "CHARGE" } }), 0);
   const mail = await waitForMail({ to: silent.user.email, subject: `Assessment failed for ${silent.domain.hostname}`, since });
   assert.match(mail.text, /It ran past its time limit/);

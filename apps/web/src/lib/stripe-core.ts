@@ -8,9 +8,13 @@ import type Stripe from "stripe";
 
 type Env = Record<string, string | undefined>;
 
-/** Marks a Checkout Session as a wallet top-up of this portal. */
+/**
+ * Marks a Checkout Session of this portal. Every payment is credited to the wallet first: a top-up, and also
+ * the payment of one test (fixed packages, test-orders.ts), whose session carries the order in `orderId`.
+ */
 export const TOPUP_KIND = "hmw_topup";
-export const TOPUP_CURRENCY = "usd";
+/** Every checkout is in euros (the packages of packages.ts). */
+export const TOPUP_CURRENCY = "eur";
 
 export function stripeKeys(env: Env = process.env): { secretKey: string; webhookSecret: string } {
   return { secretKey: (env.STRIPE_SECRET_KEY || "").trim(), webhookSecret: (env.STRIPE_WEBHOOK_SECRET || "").trim() };
@@ -63,10 +67,20 @@ export function serverAppUrl(env: Env = process.env): string {
   return raw.replace(/\/+$/, "");
 }
 
+/** The test a checkout pays for, when it is not a top-up (test-orders.ts). */
+export type CheckoutTest = {
+  orderId: string;
+  /** "Pentest of example.com": the line item, so the invoice names the test. */
+  label: string;
+  /** The package, for the line's description: "Pentest". */
+  packageName: string;
+  host: string;
+};
+
 /**
- * Everything we ask Stripe for when a customer tops up.
+ * Everything we ask Stripe for when a customer tops up, or pays for one test.
  * Cards only, because a card payment is final when Checkout completes. Adaptive
- * Pricing is switched off so the session is always charged in US dollars and its
+ * Pricing is switched off so the session is always charged in euros and its
  * total can be compared with what we credit.
  *
  * VAT and the invoice (S3f) are Stripe's: the session belongs to the account's own Stripe
@@ -74,6 +88,10 @@ export function serverAppUrl(env: Env = process.env): string {
  * wallet is credited the amount itself), a business can enter its VAT number, and Stripe issues
  * the invoice of the payment. Checkout saves the address, the name and the VAT number entered
  * there on the customer, which Stripe Tax needs and the next checkout starts with.
+ *
+ * With `test` the session pays for exactly one test at its package price: its one line names the
+ * test ("Pentest of example.com"), so each test has an invoice of its own, and the customer comes
+ * back to the page of that order (/orders/<id>), which queues the test when the webhook has not yet.
  */
 export function buildCheckoutParams(input: {
   paymentId: string;
@@ -82,14 +100,35 @@ export function buildCheckoutParams(input: {
   appUrl: string;
   /** The account's Stripe Customer (User.stripeCustomerId). */
   customerId: string;
+  test?: CheckoutTest;
 }): Stripe.Checkout.SessionCreateParams {
-  const reference = {
+  const reference: Record<string, string> = {
     kind: TOPUP_KIND,
     paymentId: input.paymentId,
     userId: input.userId,
     topupCents: String(input.cents),
+    ...(input.test ? { orderId: input.test.orderId } : {}),
   };
   const base = input.appUrl.replace(/\/+$/, "");
+  const test = input.test;
+  const product = test
+    ? {
+        name: test.label,
+        description: `The ${test.packageName} package of hackmywebsite.ai for ${test.host}, one test at a fixed price. It starts as soon as the payment is confirmed.`,
+      }
+    : {
+        name: "hackmywebsite.ai account balance",
+        description: "Prepaid balance for security assessments. Unused credit expires 42 days after this top-up.",
+      };
+  const back = test
+    ? {
+        success_url: `${base}/orders/${encodeURIComponent(test.orderId)}?checkout=success`,
+        cancel_url: `${base}/orders/${encodeURIComponent(test.orderId)}?checkout=cancelled`,
+      }
+    : {
+        success_url: `${base}/wallet?topup=success&payment=${encodeURIComponent(input.paymentId)}`,
+        cancel_url: `${base}/wallet?topup=cancelled&payment=${encodeURIComponent(input.paymentId)}`,
+      };
   return {
     // Set in Stripe Checkout Studio.
     ui_mode: "hosted_page",
@@ -113,7 +152,7 @@ export function buildCheckoutParams(input: {
     invoice_creation: {
       enabled: true,
       invoice_data: {
-        description: "Prepaid balance for security assessments on hackmywebsite.ai.",
+        description: test ? `Security test on hackmywebsite.ai: ${test.label}.` : "Prepaid balance for security assessments on hackmywebsite.ai.",
         metadata: reference,
         custom_fields: [{ name: "Payment reference", value: input.paymentId }],
         rendering_options: { amount_tax_display: "exclude_tax" },
@@ -128,17 +167,13 @@ export function buildCheckoutParams(input: {
           unit_amount: input.cents,
           // VAT comes on top of the amount, whatever the default of the Stripe account says.
           tax_behavior: "exclusive",
-          product_data: {
-            name: "hackmywebsite.ai account balance",
-            description: "Prepaid balance for security assessments. Unused credit expires 42 days after this top-up.",
-          },
+          product_data: product,
         },
       },
     ],
     metadata: reference,
     payment_intent_data: { metadata: reference },
-    success_url: `${base}/wallet?topup=success&payment=${encodeURIComponent(input.paymentId)}`,
-    cancel_url: `${base}/wallet?topup=cancelled&payment=${encodeURIComponent(input.paymentId)}`,
+    ...back,
   } as Stripe.Checkout.SessionCreateParams;
 }
 

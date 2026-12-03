@@ -34,9 +34,9 @@ test.describe("wallet: Checkout", () => {
     await expect(page.getByText("Secure checkout by Stripe.")).toBeVisible();
     expect(await walletFigures(page)).toEqual({ availableCents: 0, balanceCents: 0, heldCents: 0 });
 
-    await page.getByRole("button", { name: "Add $50.00", exact: true }).click();
+    await page.getByRole("button", { name: "Add €50.00", exact: true }).click();
     await page.waitForURL(/\/pay\/cs_test_/);
-    await expect(page.getByTestId("amount")).toHaveText("$50.00");
+    await expect(page.getByTestId("amount")).toHaveText("€50.00");
     await expect(page.getByTestId("product")).toHaveText("hackmywebsite.ai account balance");
     await expect(page.getByTestId("email")).toHaveText(email);
     expect((await assertBooks(user.id)).balanceCents, "nothing is credited while the customer is on the payment page").toBe(0);
@@ -46,10 +46,10 @@ test.describe("wallet: Checkout", () => {
     await expect(page.getByRole("status")).toContainText("Balance added. You can start an assessment now.");
     expect(await walletFigures(page)).toEqual({ availableCents: 5000, balanceCents: 5000, heldCents: 0 });
     expect(await ledgerRows(page)).toEqual([{ kind: "TOPUP", cents: 5000 }]);
-    await expect(lotsCard(page)).toContainText("$50.00 left");
-    await expect(lotsCard(page)).toContainText("from $50.00 · stripe");
+    await expect(lotsCard(page)).toContainText("€50.00 left");
+    await expect(lotsCard(page)).toContainText("from €50.00 · stripe");
     await expect(lotsCard(page)).toContainText(/expires \d{2}\/\d{2}\/\d{4}/);
-    await expect(paymentsCard(page)).toContainText("$50.00");
+    await expect(paymentsCard(page)).toContainText("€50.00");
     await expect(paymentsCard(page)).toContainText("Paid");
     await expect(paymentsCard(page).getByRole("link", { name: "Receipt" })).toHaveAttribute("href", /\/receipts\/cs_test_/);
 
@@ -63,7 +63,7 @@ test.describe("wallet: Checkout", () => {
   test("back before the webhook: the balance is there at once and the late webhook adds nothing", async ({ page, context }) => {
     const { user } = await newCustomer(context);
     await page.goto("/wallet");
-    await page.getByRole("button", { name: "Add $200.00", exact: true }).click();
+    await page.getByRole("button", { name: "Add €200.00", exact: true }).click();
     await payFakeCheckout(page, "Pay, webhook late");
 
     await expect(page.getByRole("status")).toContainText("Balance added. You can start an assessment now.");
@@ -84,7 +84,7 @@ test.describe("wallet: Checkout", () => {
   test("while the payment is not confirmed the page says so, refreshes itself and then shows the balance", async ({ page, context }) => {
     const { user } = await newCustomer(context);
     await page.goto("/wallet");
-    await page.getByRole("button", { name: "Add $50.00", exact: true }).click();
+    await page.getByRole("button", { name: "Add €50.00", exact: true }).click();
     await page.waitForURL(/\/pay\/cs_test_/);
     const payment = await prisma.payment.findFirstOrThrow({ where: { userId: user.id } });
 
@@ -107,7 +107,7 @@ test.describe("wallet: Checkout", () => {
   test("cancelling on the payment page charges nothing and the checkout cannot be paid later", async ({ page, context }) => {
     const { user } = await newCustomer(context);
     await page.goto("/wallet");
-    await page.getByRole("button", { name: "Add $50.00", exact: true }).click();
+    await page.getByRole("button", { name: "Add €50.00", exact: true }).click();
     await page.waitForURL(/\/pay\/cs_test_/);
     const checkoutUrl = page.url();
     await payFakeCheckout(page, "Cancel");
@@ -128,14 +128,14 @@ test.describe("wallet: Checkout", () => {
     const { user } = await newCustomer(context);
     const errors = trackPageErrors(page);
     await page.goto("/wallet");
-    await page.getByRole("button", { name: "Add $50.00", exact: true }).click();
+    await page.getByRole("button", { name: "Add €50.00", exact: true }).click();
     await page.waitForURL(/\/pay\/cs_test_/);
     const checkout = page.url();
 
     // Back to the wallet without paying, and the same button once more.
     await page.goto("/wallet");
     await expect(paymentsCard(page)).toContainText("Not paid yet");
-    await page.getByRole("button", { name: "Add $50.00", exact: true }).click();
+    await page.getByRole("button", { name: "Add €50.00", exact: true }).click();
     await page.waitForURL(/\/pay\/cs_test_/);
     expect(page.url(), "the same checkout, not a second one").toBe(checkout);
     expect(await prisma.payment.count({ where: { userId: user.id } })).toBe(1);
@@ -149,10 +149,10 @@ test.describe("wallet: Checkout", () => {
     expect(errors).toEqual([]);
   });
 
-  test("a custom amount: below $50 the form does not submit, $250 goes to Checkout for $250.00", async ({ page, context }) => {
+  test("a custom amount: below €50 the form does not submit, €250 goes to Checkout for €250.00", async ({ page, context }) => {
     await newCustomer(context);
     await page.goto("/wallet");
-    const amount = page.getByLabel("Custom amount (USD)");
+    const amount = page.getByLabel("Custom amount (EUR)");
     await amount.fill("49");
     await page.getByRole("button", { name: "Add balance" }).click();
     await expect(page).toHaveURL(/\/wallet$/);
@@ -161,7 +161,7 @@ test.describe("wallet: Checkout", () => {
     await amount.fill("250");
     await page.getByRole("button", { name: "Add balance" }).click();
     await page.waitForURL(/\/pay\/cs_test_/);
-    await expect(page.getByTestId("amount")).toHaveText("$250.00");
+    await expect(page.getByTestId("amount")).toHaveText("€250.00");
   });
 });
 
@@ -201,7 +201,7 @@ test.describe("wallet: ledger and refunds", () => {
     await console.goto(`/admin/payments?q=${encodeURIComponent(user.email)}`);
     await expect(console.getByRole("heading", { level: 1 })).toHaveText("Money in and out.");
     const row = console.getByRole("row").filter({ hasText: user.email });
-    await expect(row).toContainText("$200.00");
+    await expect(row).toContainText("€200.00");
     await expect(row).toContainText("Paid");
 
     const refund = console.locator("details").filter({ has: console.getByLabel(`Refund amount for ${user.email}`) });
@@ -223,7 +223,7 @@ test.describe("wallet: ledger and refunds", () => {
       { kind: "TOPUP", cents: 20_000 },
     ]);
     await expect(page.getByText("Unused credit removed")).toBeVisible();
-    await expect(lotsCard(page)).toContainText("$120.00 left");
+    await expect(lotsCard(page)).toContainText("€120.00 left");
     await expect(paymentsCard(page)).toContainText("Paid, partly refunded");
     const state = await assertBooks(user.id);
     expect(state.refunds.map((refund) => [refund.amountCents, refund.status])).toEqual([[8000, "succeeded"]]);
@@ -236,12 +236,12 @@ test.describe("wallet: a card refund that fails later", () => {
   test("the credit returns to the customer and staff close the case from their queue with a note", async ({ page, context, browser }) => {
     const { user, email } = await newCustomer(context);
     await page.goto("/wallet");
-    await page.getByRole("button", { name: "Add $50.00", exact: true }).click();
+    await page.getByRole("button", { name: "Add €50.00", exact: true }).click();
     await payFakeCheckout(page);
     await expect(page.getByRole("status")).toContainText("Balance added.");
     const payment = await prisma.payment.findFirstOrThrow({ where: { userId: user.id } });
 
-    // Staff send $20 back to the card.
+    // Staff send €20 back to the card.
     const staff = await browser.newContext();
     await signIn(staff, TEST.adminEmail);
     const console = await staff.newPage();
@@ -264,9 +264,9 @@ test.describe("wallet: a card refund that fails later", () => {
     await console.goto(filtered);
     const queue = console.getByRole("region", { name: "Card refunds that did not arrive" });
     const item = queue.getByRole("listitem").filter({ hasText: email });
-    await expect(item).toContainText(`$20.00 refund to ${email}`);
+    await expect(item).toContainText(`€20.00 refund to ${email}`);
     await expect(item).toContainText(
-      "Stripe accepted this refund and reported later that it failed. Stripe said: expired or canceled card. $20.00 is back in the wallet and the customer was told.",
+      "Stripe accepted this refund and reported later that it failed. Stripe said: expired or canceled card. €20.00 is back in the wallet and the customer was told.",
     );
     await expect(console.getByText("A refund of this top-up to the card failed before, so it cannot be sent to that card again.")).toBeVisible();
     await expect(console.getByRole("button", { name: "Send back to card" })).toHaveCount(0);

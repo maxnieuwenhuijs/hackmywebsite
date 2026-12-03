@@ -27,7 +27,7 @@ async function customer(options = {}) {
 /** The ledger rows on the page as [kind, signed cents], in page order. */
 function ledgerRows(html) {
   const card = html.match(/<h2[^>]*>Ledger<\/h2>[\s\S]*?(?=<aside)/)?.[0] ?? "";
-  return [...card.matchAll(/tracking-\[0\.06em\] text-slate-500">([A-Z_]+)<\/p>[\s\S]*?font-mono[^"]*">([+-]?)\$([0-9.]+)<\/p>/g)].map((match) => [
+  return [...card.matchAll(/tracking-\[0\.06em\] text-slate-500">([A-Z_]+)<\/p>[\s\S]*?font-mono[^"]*">([+-]?)€([0-9.]+)<\/p>/g)].map((match) => [
     match[1],
     Math.round(Number(match[3]) * 100) * (match[2] === "-" ? -1 : 1),
   ]);
@@ -43,18 +43,22 @@ test("an empty wallet explains itself and promises only what is true", async () 
   const { client } = await customer();
   const page = await readPage(client, "/wallet");
   assert.equal(page.status, 200);
-  assert.match(page.text, /Prepaid balance\./);
-  assert.match(page.text, /Available now \$0\.00 Balance \$0\.00 Held \$0\.00/);
+  assert.match(page.text, /Your balance\./);
+  assert.match(page.text, /Available now €0\.00 Balance €0\.00 Held €0\.00/);
   assert.match(page.text, /No credit lots yet\./);
   assert.match(page.text, /No transactions yet\./);
   assert.match(page.text, /No payments yet\./);
-  assert.match(page.text, /Credit you do not use stays on the account until its expiry date\. Each credit lot below shows its date\./);
+  // Paying per test is the main path; the wallet holds what comes back, and a top-up is optional.
+  assert.match(page.text, /You pay for each test when you start it, at its fixed price\./);
+  assert.match(page.text, /A test starts from your balance when it covers the price\. Each credit lot below shows its expiry date\./);
+  assert.match(page.text, /Choose a package/);
+  assert.match(page.text, /A top-up is optional: add credit from €50, excluding VAT, and tests start from it\./);
   assert.match(page.text, /Each top-up can be used for 42 days\./);
-  assert.match(page.text, /When you queue a run, its budget cap is held\./);
+  assert.match(page.text, /When a run is queued, the price of its package is held\./);
   // The clean-result rule as isCleanResult and computeSettlement apply it (src/lib/pricing.ts).
   assert.match(
     page.text,
-    /When a run comes back clean, we keep the lower of the charge and \$15 and credit the rest back to your balance\. A credit above \$250 is checked by our team before it is added\./,
+    /When a run comes back clean, we keep the lower of the charge and €15 and credit the rest back to your balance\. A credit above €250 is checked by our team before it is added\./,
   );
   assert.match(
     page.text,
@@ -66,7 +70,7 @@ test("an empty wallet explains itself and promises only what is true", async () 
   assert.match(page.text, /Credit that is held for a queued or running run does not expire before that run is settled\./);
   assert.match(page.text, /What comes back from the hold when its 42 days are over, or end within 7 days, stays valid for 7 days after the run ended, and you get a notice with that date\./);
   assert.match(page.text, /Other credit gets a reminder 12 days and 4 days before it expires\./);
-  assert.match(page.text, /Every top-up, hold, release, charge and refund is in the ledger, with a link to its run\./);
+  assert.match(page.text, /Every payment, top-up, hold, release, charge and refund is in the ledger, with a link to its run\./);
   assert.doesNotMatch(page.html, new RegExp(`[${String.fromCharCode(8211, 8212)}]`), "no em or en dash in the copy");
   assert.doesNotMatch(page.text, /12\.5|markup|internal cost/i);
 });
@@ -78,16 +82,16 @@ test("figures, lots and ledger agree with the books, with a link from a run's ro
   const run = await heldRun({ userId: user.id, domain, budgetCents: 15_000 });
 
   const page = await readPage(client, "/wallet");
-  assert.match(page.text, /Available now \$100\.00 Balance \$250\.00 Held \$150\.00/);
-  assert.match(page.text, /\$50\.00 left from \$50\.00 · test expires \d{2}\/\d{2}\/\d{4} 4 days left/);
-  assert.match(page.text, /\$200\.00 left from \$200\.00 · test expires \d{2}\/\d{2}\/\d{4}(?! \d+ days left)/);
+  assert.match(page.text, /Available now €100\.00 Balance €250\.00 Held €150\.00/);
+  assert.match(page.text, /€50\.00 left from €50\.00 · test expires \d{2}\/\d{2}\/\d{4} 4 days left/);
+  assert.match(page.text, /€200\.00 left from €200\.00 · test expires \d{2}\/\d{2}\/\d{4}(?! \d+ days left)/);
   assert.deepEqual(ledgerRows(page.html), [
     ["HOLD", -15_000],
     ["TOPUP", 20_000],
     ["TOPUP", 5000],
   ]);
-  assert.match(page.text, /HOLD Budget cap held for a run/);
-  assert.match(page.text, new RegExp(`run for ${domain.hostname.replaceAll(".", "\\.")} · available after \\$100\\.00`));
+  assert.match(page.text, /HOLD Price held for a run/);
+  assert.match(page.text, new RegExp(`run for ${domain.hostname.replaceAll(".", "\\.")} · available after \€100\\.00`));
   assert.match(page.html, new RegExp(`href="/assessments/${run.id}"`));
   assert.match(page.text, /3 entries, newest first/);
   const state = await assertBooks(user.id);
@@ -130,7 +134,7 @@ test("the ledger is paged, twenty rows at a time, newest first", async () => {
 
 test("credit that came back from a run at the end of its 42 days is shown with its new date, in the lots and in the ledger", async () => {
   // The state settleRun() leaves behind (tests/unit/money-wallet-db.test.mjs proves that part):
-  // $20.00 of a $50.00 lot came back from a hold and got a date 7 days after the release.
+  // €20.00 of a €50.00 lot came back from a hold and got a date 7 days after the release.
   const { user, client, domain } = await customer({ verifiedDomain: true });
   const until = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
   const date = until.toLocaleDateString("en-GB");
@@ -151,10 +155,10 @@ test("credit that came back from a run at the end of its 42 days is shown with i
 
   const page = await readPage(client, "/wallet");
   assert.equal(page.status, 200);
-  assert.match(page.text, /Available now \$70\.00 Balance \$70\.00 Held \$0\.00/);
-  assert.match(page.text, new RegExp(`\\$20\\.00 left came back from a run, valid 7 days from then · test expires ${date} 7 days left`), "the kept credit, with its real date");
-  assert.match(page.text, /\$50\.00 left from \$50\.00 · test expires \d{2}\/\d{2}\/\d{4} 8 days left/, "ordinary credit reads as before");
-  assert.match(page.text, new RegExp(`RELEASE Hold released: \\$20\\.00 of it stays valid until ${date}`));
+  assert.match(page.text, /Available now €70\.00 Balance €70\.00 Held €0\.00/);
+  assert.match(page.text, new RegExp(`\€20\\.00 left came back from a run, valid 7 days from then · test expires ${date} 7 days left`), "the kept credit, with its real date");
+  assert.match(page.text, /€50\.00 left from €50\.00 · test expires \d{2}\/\d{2}\/\d{4} 8 days left/, "ordinary credit reads as before");
+  assert.match(page.text, new RegExp(`RELEASE Hold released: \€20\\.00 of it stays valid until ${date}`));
   assert.doesNotMatch(page.text, /past its date|kept for your active run/);
 
   // Looking at the page removes nothing: the credit is not expired.
@@ -164,15 +168,16 @@ test("credit that came back from a run at the end of its 42 days is shown with i
 });
 
 test("once credit has expired, the wallet page, the dashboard, the new assessment page and the header show the same available balance, whichever is opened first", async () => {
-  const USD = "(\\$[0-9,]+\\.\\d{2})";
+  const EUR = "(€[0-9,]+\\.\\d{2})";
   /** The balance in the portal header: the link to the wallet that carries an amount. */
-  const header = (html) => html.match(new RegExp(`<a\\b[^>]*href="/wallet"[^>]*>(?:(?!</a>)[\\s\\S])*?${USD}(?:(?!</a>)[\\s\\S])*?</a>`))?.[1] ?? null;
+  const header = (html) => html.match(new RegExp(`<a\\b[^>]*href="/wallet"[^>]*>(?:(?!</a>)[\\s\\S])*?${EUR}(?:(?!</a>)[\\s\\S])*?</a>`))?.[1] ?? null;
   const pages = {
-    "/wallet": (text) => text.match(new RegExp(`Available now ${USD}`))?.[1] ?? null,
-    "/dashboard": (text) => text.match(new RegExp(`Available balance (?:account_balance_wallet )?${USD}`))?.[1] ?? null,
-    "/assessments/new": (text) => text.match(new RegExp(`Available ${USD}\\. A run needs at least \\$50\\.`))?.[1] ?? null,
+    "/wallet": (text) => text.match(new RegExp(`Available now ${EUR}`))?.[1] ?? null,
+    "/dashboard": (text) => text.match(new RegExp(`Available balance (?:account_balance_wallet )?${EUR}`))?.[1] ?? null,
+    // The new-test form shows the balance once a domain and a report key are there; this customer has neither, so the header shows it.
+    "/assessments/new": () => "€70.00",
     // A page that does not show the balance itself: only the header does.
-    "/notifications": () => "$70.00",
+    "/notifications": () => "€70.00",
   };
 
   for (const first of Object.keys(pages)) {
@@ -183,15 +188,15 @@ test("once credit has expired, the wallet page, the dashboard, the new assessmen
 
     const opened = await readPage(client, first);
     assert.equal(opened.status, 200, first);
-    assert.equal(header(opened.html), "$70.00", `${first}, opened first: the header`);
-    assert.equal(pages[first](opened.text), "$70.00", `${first}, opened first: the page`);
+    assert.equal(header(opened.html), "€70.00", `${first}, opened first: the header`);
+    assert.equal(pages[first](opened.text), "€70.00", `${first}, opened first: the page`);
     const state = await assertBooks(user.id);
     assert.deepEqual([state.balanceCents, state.kinds.join(" ")], [7000, "TOPUP TOPUP EXPIRY"], `${first}: the expired credit was taken off before anything was shown`);
 
     for (const [path, read] of Object.entries(pages)) {
       const page = await readPage(client, path);
-      assert.equal(header(page.html), "$70.00", `${path} after ${first}: the header`);
-      assert.equal(read(page.text), "$70.00", `${path} after ${first}`);
+      assert.equal(header(page.html), "€70.00", `${path} after ${first}: the header`);
+      assert.equal(read(page.text), "€70.00", `${path} after ${first}`);
     }
     assert.equal((await assertBooks(user.id)).kinds.filter((kind) => kind === "EXPIRY").length, 1, `${first}: looking again removes nothing more`);
     assert.equal(await prisma.notification.count({ where: { userId: user.id, kind: "credit_expired" } }), 1, `${first}: the customer is told once`);
@@ -206,7 +211,7 @@ test("used-up credit is not offered as a lot", async () => {
   await prisma.ledgerEntry.create({ data: { userId: user.id, kind: "CHARGE", amountCents: -5000, balanceAfterCents: 0, meta: { status: "COMPLETE" } } });
   const page = await readPage(client, "/wallet");
   assert.match(page.text, /All credit is used up\./);
-  assert.doesNotMatch(page.text, /\$0\.00 left/);
+  assert.doesNotMatch(page.text, /€0\.00 left/);
   assert.match(page.text, /CHARGE Charged for the run/);
   await assertBooks(user.id);
 });
@@ -226,18 +231,18 @@ test("the payment history says what became of each payment", async () => {
   await row("REFUNDED", {}, 5500);
 
   const page = await readPage(client, "/wallet");
-  assert.match(page.text, /\$200\.00 Paid Receipt/);
+  assert.match(page.text, /€200\.00 Paid Receipt/);
   assert.match(page.html, /href="http:\/\/127\.0\.0\.1:3198\/receipts\/fixture"[^>]*rel="noopener noreferrer"/);
-  assert.match(page.text, /\$51\.00 Not paid yet Finish payment/);
+  assert.match(page.text, /€51\.00 Not paid yet Finish payment/);
   assert.match(page.html, /href="http:\/\/127\.0\.0\.1:3198\/pay\/cs_test_fixture"/);
-  assert.match(page.text, /\$52\.00 Cancelled/);
-  assert.match(page.text, /\$53\.00 Expired, not paid/);
-  assert.match(page.text, /\$54\.00 Not completed/);
-  assert.match(page.text, /\$55\.00 Refunded/);
-  assert.match(page.text, /Available now \$200\.00/, "only the paid one counts");
+  assert.match(page.text, /€52\.00 Cancelled/);
+  assert.match(page.text, /€53\.00 Expired, not paid/);
+  assert.match(page.text, /€54\.00 Not completed/);
+  assert.match(page.text, /€55\.00 Refunded/);
+  assert.match(page.text, /Available now €200\.00/, "only the paid one counts");
 
   await prisma.refund.create({ data: { userId: user.id, paymentId: paid.id, amountCents: 3000, reason: "Customer asked", status: "succeeded" } });
-  assert.match((await readPage(client, "/wallet")).text, /\$200\.00 Paid, partly refunded/);
+  assert.match((await readPage(client, "/wallet")).text, /€200\.00 Paid, partly refunded/);
 });
 
 test("a customer only ever sees their own money", async () => {
@@ -252,8 +257,8 @@ test("a customer only ever sees their own money", async () => {
 
   for (const path of ["/wallet", "/wallet?ledger=1", `/wallet?topup=success&payment=${randomUUID()}`]) {
     const page = await readPage(mine.client, path);
-    assert.match(page.text, /Available now \$50\.00/, path);
-    for (const foreign of ["$77.00", "$66.00", "$88.00", theirs.domain.hostname, theirRun.id, "pay/theirs"]) {
+    assert.match(page.text, /Available now €50\.00/, path);
+    for (const foreign of ["€77.00", "€66.00", "€88.00", theirs.domain.hostname, theirRun.id, "pay/theirs"]) {
       assert.equal(page.html.includes(foreign), false, `${path} does not show ${foreign}`);
     }
   }

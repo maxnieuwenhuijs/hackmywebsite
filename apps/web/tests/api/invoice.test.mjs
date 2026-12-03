@@ -119,7 +119,7 @@ async function invoiceSnapshot(paymentId) {
 
 // ------------------------------------------------------------------ invoices
 
-test("a Dutch consumer's top-up of $100 gives a paid invoice with 21% VAT, $100 in the wallet, and the invoice number on the wallet page and the payments page", { skip }, async () => {
+test("a Dutch consumer's top-up of €100 gives a paid invoice with 21% VAT, €100 in the wallet, and the invoice number on the wallet page and the payments page", { skip }, async () => {
   const { client, user, email } = await signedIn("invoice-nl");
   const { payment, session } = await startCheckout(client, user, 10_000);
   const done = await pay(session, DUTCH_CONSUMER);
@@ -144,7 +144,7 @@ test("a Dutch consumer's top-up of $100 gives a paid invoice with 21% VAT, $100 
 
   // What the wallet did: the top-up without VAT.
   const state = await assertBooks(user.id);
-  assert.equal(state.balanceCents, 10_000, "the wallet is credited $100, not $121");
+  assert.equal(state.balanceCents, 10_000, "the wallet is credited €100, not €121");
   assert.deepEqual(state.ledger.map((row) => [row.kind, row.amountCents]), [["TOPUP", 10_000]]);
   assert.equal(state.lots[0].cents, 10_000);
 
@@ -186,20 +186,20 @@ test("a Dutch consumer's top-up of $100 gives a paid invoice with 21% VAT, $100 
 
   // The customer sees it on the wallet page, with the PDF, and every amount before paying says it excludes VAT.
   const wallet = await readPage(client, "/wallet");
-  assert.match(wallet.text, new RegExp(`Invoices .*${re(invoice.number)} \\$121\\.00 \\d{2}/\\d{2}/\\d{4} · \\$100\\.00 plus \\$21\\.00 VAT`));
+  assert.match(wallet.text, new RegExp(`Invoices .*${re(invoice.number)} \€121\\.00 \\d{2}/\\d{2}/\\d{4} · \€100\\.00 plus \€21\\.00 VAT`));
   assert.ok(wallet.html.includes(`href="${invoice.invoice_pdf}"`), "the customer can open the PDF");
   assert.ok(wallet.html.includes(`href="${invoice.hosted_invoice_url}"`), "and Stripe's invoice page");
   assert.match(wallet.text, /Amounts exclude VAT\. Where VAT applies, Stripe adds it at checkout, and your balance gets the amount you choose\./);
-  assert.match(wallet.text, /Custom amount \(USD\), excluding VAT/);
-  assert.match(wallet.text, /Add credit from \$50, excluding VAT\./);
+  assert.match(wallet.text, /Custom amount \(EUR\), excluding VAT/);
+  assert.match(wallet.text, /A top-up is optional: add credit from €50, excluding VAT, and tests start from it\./);
 
   // Staff see it on the payments page and on the customer page, with the stored hash and the PDF.
   const staff = await readPage(admin, pageFor(email));
-  assert.match(staff.text, new RegExp(`Invoice ${re(invoice.number)}\\s?: \\$100\\.00 plus \\$21\\.00 VAT, \\$121\\.00 charged to the card, NL\\.`));
+  assert.match(staff.text, new RegExp(`Invoice ${re(invoice.number)}\\s?: \€100\\.00 plus \€21\\.00 VAT, \€121\\.00 charged to the card, NL\\.`));
   assert.ok(staff.html.includes(row.pdfSha256), "the stored hash is shown to staff");
   assert.ok(staff.html.includes(`href="${invoice.invoice_pdf}"`), "staff can reach the PDF");
   const account = await readPage(admin, `/admin/customers/${user.id}`);
-  assert.match(account.text, new RegExp(`Invoice ${re(invoice.number)}\\s?: \\$100\\.00 plus \\$21\\.00 VAT, \\$121\\.00 charged\\.`));
+  assert.match(account.text, new RegExp(`Invoice ${re(invoice.number)}\\s?: \€100\\.00 plus \€21\\.00 VAT, \€121\\.00 charged\\.`));
   assert.ok(account.html.includes(`href="${invoice.invoice_pdf}"`));
 });
 
@@ -228,8 +228,8 @@ test("an EU business with a VAT number gets the reverse charge and no VAT", { sk
   const customer = customers.find((entry) => entry.id === row.stripeCustomerId);
   assert.deepEqual([customer.name, customer.address.country, customer.tax_ids.map((entry) => entry.value)], ["Beispiel GmbH", "DE", ["DE123456789"]]);
 
-  assert.match((await readPage(client, "/wallet")).text, new RegExp(`${re(row.number)} \\$100\\.00 \\d{2}/\\d{2}/\\d{4} · \\$100\\.00, VAT reverse charged`));
-  assert.match((await readPage(admin, pageFor(email))).text, /\$100\.00, VAT reverse charged, \$100\.00 charged to the card, VAT number DE123456789, DE\./);
+  assert.match((await readPage(client, "/wallet")).text, new RegExp(`${re(row.number)} \€100\\.00 \\d{2}/\\d{2}/\\d{4} · \€100\\.00, VAT reverse charged`));
+  assert.match((await readPage(admin, pageFor(email))).text, /€100\.00, VAT reverse charged, €100\.00 charged to the card, VAT number DE123456789, DE\./);
 });
 
 test("a VAT number that Stripe refuses never reaches the portal: the checkout stays open and nothing is credited or invoiced", { skip }, async () => {
@@ -302,11 +302,11 @@ test("a refund of part of the unused credit is one credit note on the invoice: t
   const { client, user, email, payment, invoice } = await paidTopup("invoice-refund", 10_000, DUTCH_CONSUMER);
   const before = await invoiceSnapshot(payment.id);
 
-  const refunded = await postForm(admin, pageFor(email), `value="${payment.id}"`, { amountUsd: "40", reason: "Customer asked for part of it back" });
+  const refunded = await postForm(admin, pageFor(email), `value="${payment.id}"`, { amountEur: "40", reason: "Customer asked for part of it back" });
   assert.equal(refunded.location, "/admin/payments?ok=refunded");
   await settle(); // Stripe reports the refund and the credit note back through webhooks.
 
-  // At Stripe: one credit note on the invoice, $40.00 plus $8.40 VAT, refunded to the card.
+  // At Stripe: one credit note on the invoice, €40.00 plus €8.40 VAT, refunded to the card.
   const state = await fakeState();
   const notes = state.creditNotes.filter((note) => note.invoice === invoice.id);
   assert.equal(notes.length, 1, "one credit note");
@@ -353,22 +353,22 @@ test("a refund of part of the unused credit is one credit note on the invoice: t
   // What the customer and staff are shown.
   const notices = await prisma.notification.findMany({ where: { userId: user.id, title: "Refund sent" } });
   assert.deepEqual(notices.map((notice) => notice.body), [
-    "$40.00 of unused credit is on its way back to your card, $48.40 with the VAT you paid on it. Your bank decides how fast it shows up.",
+    "€40.00 of unused credit is on its way back to your card, €48.40 with the VAT you paid on it. Your bank decides how fast it shows up.",
   ]);
   const wallet = await readPage(client, "/wallet");
-  assert.match(wallet.text, new RegExp(`${re(note.number)} \\$48\\.40 Credit note, \\d{2}/\\d{2}/\\d{4} · \\$40\\.00 plus \\$8\\.40 VAT, back to your card`));
+  assert.match(wallet.text, new RegExp(`${re(note.number)} \€48\\.40 Credit note, \\d{2}/\\d{2}/\\d{4} · \€40\\.00 plus \€8\\.40 VAT, back to your card`));
   assert.ok(wallet.html.includes(`href="${note.pdf}"`));
   assert.match(wallet.text, /Paid, partly refunded/);
   const staff = await readPage(admin, pageFor(email));
-  assert.match(staff.text, new RegExp(`Credit note ${re(note.number)}\\s?: \\$40\\.00 plus \\$8\\.40 VAT, \\$48\\.40 back to the card\\.`));
+  assert.match(staff.text, new RegExp(`Credit note ${re(note.number)}\\s?: \€40\\.00 plus \€8\\.40 VAT, \€48\\.40 back to the card\\.`));
   assert.ok(staff.html.includes(`href="${note.pdf}"`), "staff can reach the credit note PDF");
 });
 
-test("above $100 the refund waits for a second admin, and the credit note is only made when the money moves on approval", { skip }, async () => {
+test("above €100 the refund waits for a second admin, and the credit note is only made when the money moves on approval", { skip }, async () => {
   const { user, email, payment, invoice } = await paidTopup("invoice-refund-approval", 50_000, DUTCH_CONSUMER);
   assert.equal(invoice.total, 60_500);
 
-  const asked = await postForm(admin, pageFor(email), `value="${payment.id}"`, { amountUsd: "200", reason: "Customer cancelled the project" });
+  const asked = await postForm(admin, pageFor(email), `value="${payment.id}"`, { amountEur: "200", reason: "Customer cancelled the project" });
   assert.equal(asked.location, "/admin/payments?ok=approval-requested");
   await settle(300);
   let state = await fakeState();
@@ -395,7 +395,7 @@ test("above $100 the refund waits for a second admin, and the credit note is onl
 
 test("a card refund of a credit note that fails at the bank later returns the credit without VAT to the wallet", { skip }, async () => {
   const { user, email, payment, invoice } = await paidTopup("invoice-refund-fails", 10_000, DUTCH_CONSUMER);
-  assert.equal((await postForm(admin, pageFor(email), `value="${payment.id}"`, { amountUsd: "40", reason: "Customer asked for it" })).location, "/admin/payments?ok=refunded");
+  assert.equal((await postForm(admin, pageFor(email), `value="${payment.id}"`, { amountEur: "40", reason: "Customer asked for it" })).location, "/admin/payments?ok=refunded");
   await settle();
   const note = (await fakeState()).creditNotes.find((entry) => entry.invoice === invoice.id);
   const refund = (await fakeState()).refunds.find((entry) => entry.id === note.refunds[0].refund);
@@ -405,17 +405,17 @@ test("a card refund of a credit note that fails at the bank later returns the cr
   const answer = await postStripeWebhook({ event: failure });
   assert.deepEqual([answer.status, answer.body.result, answer.body.restoredCents], [200, "refund-failed", 4_000]);
   const books = await assertBooks(user.id);
-  assert.equal(books.balanceCents, 10_000, "the $40.00 of credit is back; the VAT was never in the wallet");
+  assert.equal(books.balanceCents, 10_000, "the €40.00 of credit is back; the VAT was never in the wallet");
   assert.deepEqual(books.refunds.map((row) => row.status), ["failed"]);
   const told = await prisma.notification.findFirstOrThrow({ where: { userId: user.id, title: "Refund could not be sent" } });
-  assert.match(told.body, /^\$48\.40 could not be returned to your card\. \$40\.00 is back in your balance\./);
+  assert.match(told.body, /^€48\.40 could not be returned to your card\. €40\.00 is back in your balance\./);
 });
 
 test("a refund made in the Stripe Dashboard on a top-up with VAT takes only its share without VAT out of the wallet", { skip }, async () => {
   const { user, payment, done } = await paidTopup("invoice-dashboard-refund", 10_000, DUTCH_CONSUMER);
   assert.equal(done.charge.amount, 12_100);
 
-  // Stripe reports $48.40 back on the card that the portal did not send: $40.00 of credit and $8.40 of VAT.
+  // Stripe reports €48.40 back on the card that the portal did not send: €40.00 of credit and €8.40 of VAT.
   const report = stripeEvent("charge.refunded", { ...done.charge, amount_refunded: 4_840 });
   const first = await postStripeWebhook({ event: report });
   assert.deepEqual([first.status, first.body.result, first.body.appliedCents, first.body.clawedBackCents], [200, "refund", 4_000, 4_000]);
@@ -423,9 +423,9 @@ test("a refund made in the Stripe Dashboard on a top-up with VAT takes only its 
   let books = await assertBooks(user.id);
   assert.equal(books.balanceCents, 6_000);
   assert.deepEqual(books.refunds.map((row) => [row.amountCents, row.cardCents, row.status]), [[4_000, 4_840, "succeeded"]]);
-  assert.equal(books.payments[0].status, "PAID", "$48.40 of $121.00 is not all of it");
+  assert.equal(books.payments[0].status, "PAID", "€48.40 of €121.00 is not all of it");
   const told = await prisma.notification.findFirstOrThrow({ where: { userId: user.id, title: "Payment refunded" } });
-  assert.equal(told.body, "$48.40 of a top-up was refunded to your card. $40.00 of unused credit was removed from your balance.");
+  assert.equal(told.body, "€48.40 of a top-up was refunded to your card. €40.00 of unused credit was removed from your balance.");
 
   // The rest, later: all of the charge is back, so the payment is refunded and the rest of the credit leaves.
   const rest = await postStripeWebhook({ event: stripeEvent("charge.refunded", { ...done.charge, amount_refunded: 12_100, refunded: true }) });
@@ -498,7 +498,7 @@ test("a top-up without an invoice is still refunded the old way: a plain card re
     customer_email: email,
     client_reference_id: pending.id,
     "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
+    "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": "5000",
     "line_items[0][price_data][product_data][name]": "hackmywebsite.ai account balance",
     success_url: `${TEST.appUrl}/wallet?topup=success&payment=${pending.id}`,
@@ -518,7 +518,7 @@ test("a top-up without an invoice is still refunded the old way: a plain card re
   const payment = await prisma.payment.findUniqueOrThrow({ where: { id: pending.id } });
   assert.equal(payment.status, "PAID");
 
-  const refunded = await postForm(admin, pageFor(email), `value="${payment.id}"`, { amountUsd: "20", reason: "Customer asked for it" });
+  const refunded = await postForm(admin, pageFor(email), `value="${payment.id}"`, { amountEur: "20", reason: "Customer asked for it" });
   assert.equal(refunded.location, "/admin/payments?ok=refunded");
   await settle();
   const state = await fakeState();
@@ -535,7 +535,7 @@ test("a top-up without an invoice is still refunded the old way: a plain card re
   const local = await createCustomer({ email: uniqueEmail("invoice-local"), balanceCents: 5_000 });
   const localPayment = await prisma.payment.findFirstOrThrow({ where: { userId: local.user.id } });
   const requestsBefore = (await fakeState()).requests.length;
-  assert.equal((await postForm(admin, pageFor(local.user.email), `value="${localPayment.id}"`, { amountUsd: "10", reason: "Customer asked for it" })).location, "/admin/payments?ok=refunded");
+  assert.equal((await postForm(admin, pageFor(local.user.email), `value="${localPayment.id}"`, { amountEur: "10", reason: "Customer asked for it" })).location, "/admin/payments?ok=refunded");
   assert.equal((await fakeState()).requests.length, requestsBefore, "nothing went to Stripe");
   assert.equal((await assertBooks(local.user.id)).balanceCents, 4_000);
 });
@@ -545,7 +545,7 @@ test("clean-result credits and manual adjustments move only the wallet: no credi
   const before = await invoiceSnapshot(payment.id);
   const requestsBefore = (await fakeState()).requests.length;
 
-  // A clean-result credit of $85.00 for a run paid from this top-up, approved by staff.
+  // A clean-result credit of €85.00 for a run paid from this top-up, approved by staff.
   const domain = await createVerifiedDomain(user.id);
   const { refund, creditCents } = await cleanCreditAwaitingReview({ userId: user.id, domain, budgetCents: 10_000, payment });
   assert.equal(creditCents, 8_500);
@@ -553,8 +553,8 @@ test("clean-result credits and manual adjustments move only the wallet: no credi
   assert.equal(decided.location, "/admin/payments?ok=credit-approved");
 
   // Two manual adjustments, one each way.
-  for (const amountUsd of ["-20", "30"]) {
-    const adjusted = await postForm(admin, "/admin/payments", 'name="email"', { email, amountUsd, reason: "Correction by support" });
+  for (const amountEur of ["-20", "30"]) {
+    const adjusted = await postForm(admin, "/admin/payments", 'name="email"', { email, amountEur, reason: "Correction by support" });
     assert.equal(adjusted.location, "/admin/payments?ok=adjusted");
   }
 

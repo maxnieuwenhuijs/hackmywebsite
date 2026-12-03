@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AccountDeletion } from "@prisma/client";
 import { BLOCKER_TEXT, COOLING_OFF_DAYS, SECURITY_RETENTION_YEARS, TAX_RETENTION_YEARS, isoDay, ruleSentence, type Blocker } from "@/lib/account-deletion-core";
 import type { DeletionFacts } from "@/lib/account-deletion";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { WAITING_FOR_APPROVAL, formatThreshold, needsSecondApprover } from "@/lib/staff-roles";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { FIELD_LABEL, INPUT, LINK, StatusChip, hrefWith, utc } from "@/components/admin/ui";
@@ -42,13 +42,13 @@ export const DELETION_ERROR: Record<string, string> = {
 
 const RULE_WHY: Record<string, string> = {
   refund: "by the rule",
-  "below-minimum": "by the rule: below $50",
+  "below-minimum": "by the rule: below €50",
   "abuse-case": "by the rule: an open abuse case",
   nothing: "by the rule: no purchased credit left",
 };
 
 function decisionLine(deletion: AccountDeletion): string {
-  const amount = deletion.refundableCents ? formatUsd(deletion.refundableCents) : "$0.00";
+  const amount = deletion.refundableCents ? formatEur(deletion.refundableCents) : "€0.00";
   const what = deletion.decision === "refund" ? `refund ${amount} to the card` : "forfeit what is left";
   const why = deletion.override ? `overriding the rule (${deletion.ruleDecision}): ${deletion.decisionReason}` : (RULE_WHY[deletion.decisionReason || ""] ?? "by the rule");
   return `Decided ${utc(deletion.decidedAt)} by ${deletion.decidedBy}: ${what}, ${why}.`;
@@ -184,7 +184,7 @@ export function Deletion({
               {`Abuse cases: ${facts.openTickets.length} open ticket${facts.openTickets.length === 1 ? "" : "s"}${facts.openTickets.length ? ` (${facts.openTickets.map((ticket) => ticket.reference).join(", ")})` : ""}, ${facts.openHolds} open hold${facts.openHolds === 1 ? "" : "s"}.`}
             </li>
             <li>{`Invoices: ${facts.invoices}, kept for ${TAX_RETENTION_YEARS} years.`}</li>
-            <li>{`Balance: ${formatUsd(facts.balanceCents)}, of which ${formatUsd(facts.purchasedLeftCents)} purchased.`}</li>
+            <li>{`Balance: ${formatEur(facts.balanceCents)}, of which ${formatEur(facts.purchasedLeftCents)} purchased.`}</li>
           </ul>
           {open.verifiedAt ? (
             <p className={NOTE} data-deletion-verified>
@@ -252,7 +252,7 @@ export function Deletion({
                     <input type="checkbox" name="confirm" required className="mt-0.5" />
                     <span>
                       {facts.rule.decision === "refund"
-                        ? `Refund ${formatUsd(facts.refundableCents)} to the card${refundAbove ? `. Above ${formatThreshold()} a second admin approves it first.` : " now."} A top-up with an invoice gets a credit note.`
+                        ? `Refund ${formatEur(facts.refundableCents)} to the card${refundAbove ? `. Above ${formatThreshold()} a second admin approves it first.` : " now."} A top-up with an invoice gets a credit note.`
                         : "Forfeit what is left when the account is deleted. The ledger records why."}
                     </span>
                   </label>

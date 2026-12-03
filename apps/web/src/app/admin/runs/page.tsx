@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Prisma, RunStatus } from "@prisma/client";
 import { requireAdmin } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { OPEN_STATUSES, parseStopReason } from "@/lib/assessments";
 import { queueSnapshot, queueViewFrom } from "@/lib/queue";
 import { StatusChip } from "@/app/(portal)/assessments/status-chip";
@@ -149,8 +149,8 @@ export default async function AdminRunsPage({
                       <p className="mt-1 font-mono text-[10px] text-slate-400">{run.id}</p>
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-600">{run.tier}</td>
-                    <td className="px-4 py-3 font-mono text-xs text-slate-700">{formatUsd(run.customerBudgetCents)}</td>
-                    <td className="px-4 py-3 font-mono text-xs text-slate-700">{formatUsd(run.chargedCents)}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-slate-700">{formatEur(run.customerBudgetCents)}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-slate-700">{formatEur(run.chargedCents)}</td>
                     <td className="px-4 py-3">
                       <StatusChip status={run.status} />
                       <p className="mt-1.5 text-xs text-slate-500">

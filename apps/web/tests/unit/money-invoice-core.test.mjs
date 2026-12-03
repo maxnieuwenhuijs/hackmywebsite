@@ -71,9 +71,9 @@ test("the VAT treatment: VAT charged, reverse charged for an EU business, or non
 });
 
 test("the VAT in calm words", () => {
-  assert.equal(describeTax({ taxTreatment: "vat", subtotalCents: 10_000, taxCents: 2_100 }), "$100.00 plus $21.00 VAT");
-  assert.equal(describeTax({ taxTreatment: "reverse_charge", subtotalCents: 10_000, taxCents: 0 }), "$100.00, VAT reverse charged");
-  assert.equal(describeTax({ taxTreatment: "none", subtotalCents: 125_050, taxCents: 0 }), "$1,250.50, no VAT charged");
+  assert.equal(describeTax({ taxTreatment: "vat", subtotalCents: 10_000, taxCents: 2_100 }), "€100.00 plus €21.00 VAT");
+  assert.equal(describeTax({ taxTreatment: "reverse_charge", subtotalCents: 10_000, taxCents: 0 }), "€100.00, VAT reverse charged");
+  assert.equal(describeTax({ taxTreatment: "none", subtotalCents: 125_050, taxCents: 0 }), "€1,250.50, no VAT charged");
   for (const text of [describeTax({ taxTreatment: "vat", subtotalCents: 1, taxCents: 1 }), describeTax({ taxTreatment: "none", subtotalCents: 1, taxCents: 0 })]) {
     assert.doesNotMatch(text, /\u2014/, "no em dash");
   }
@@ -105,7 +105,7 @@ test("what the card was charged, and the wallet's part of an amount on the card"
   assert.equal(chargedCents(10_000, [null, 12_100]), 12_100, "the first known figure");
   assert.equal(chargedCents(10_000, [9_000]), 10_000, "never less than the top-up: VAT only adds");
   assert.equal(chargedCents(10_000, []), 10_000);
-  assert.equal(walletShareOfCard(4_840, 10_000, 12_100), 4_000, "$48.40 back on a card charged $121.00 for $100.00 is $40.00 of credit");
+  assert.equal(walletShareOfCard(4_840, 10_000, 12_100), 4_000, "€48.40 back on a card charged €121.00 for €100.00 is €40.00 of credit");
   assert.equal(walletShareOfCard(12_100, 10_000, 12_100), 10_000);
   assert.equal(walletShareOfCard(2_000, 5_000, 5_000), 2_000, "without VAT the amounts are the same");
   assert.equal(walletShareOfCard(20_000, 10_000, 12_100), 10_000, "never more than the top-up");

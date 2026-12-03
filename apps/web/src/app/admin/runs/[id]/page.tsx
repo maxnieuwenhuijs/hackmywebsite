@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { recordStaffView, requireAdmin, staffCan } from "@/lib/authz";
 import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { isOpenStatus, isWorkingStatus } from "@/lib/assessments";
 import { StatusChip } from "@/app/(portal)/assessments/status-chip";
 import { Icon } from "@/components/icon";
@@ -127,9 +127,9 @@ export default async function AdminRunDossierPage({
             ],
             ["Target", run.url],
             ["Depth", `${run.tier} (${run.mode.toLowerCase()})`],
-            ["Budget cap", formatUsd(run.budgetCents)],
-            [open ? "Used so far" : "Charged", formatUsd(run.chargedCents)],
-            ["Internal cost", `${formatUsd(run.internalCostCents)} of ${formatUsd(run.internalCapCents)}`],
+            ["Budget cap", formatEur(run.budgetCents)],
+            [open ? "Used so far" : "Charged", formatEur(run.chargedCents)],
+            ["Internal cost", `${formatEur(run.internalCostCents)} of ${formatEur(run.internalCapCents)}`],
             ["Queued", utc(run.queuedAt)],
             ["Started", utc(run.startedAt)],
             ["Finished", utc(run.finishedAt)],

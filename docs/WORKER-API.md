@@ -84,12 +84,12 @@ A run:
     "id": "...", "url": "https://example.com/", "host": "example.com",
     "tier": "PENTEST", "mode": "PENTEST", "engine": "SWARM", "language": "en",
     "status": "RUNNING", "aggressive": false, "attempt": 1,
-    "customerBudgetCents": 20000, "internalCapCents": 1600,
+    "customerBudgetCents": 99000, "internalCapCents": 7920,
     "briefingPlan": { "thresholds": [33, 66], "version": 1 },
     "queuedAt": "...", "startedAt": "..."
   },
   "domain": { "hostname": "example.com", "verifiedAt": "...", "expiresAt": "..." },
-  "authorization": { "version": "2026-12-02.1", "acceptedAt": "...", "aggressive": false },
+  "authorization": { "version": "2026-12-03.1", "acceptedAt": "...", "aggressive": false },
   "reportKey": { "keyId": "rk_...", "publicKeySpki": "base64" },
   "egress": { "ip": "203.0.113.10", "range": "203.0.113.0/28", "region": "EU" },
   "nextEventSeq": 1,
@@ -98,7 +98,7 @@ A run:
 ```
 
 - `aggressive` is true only for a Deep run, where the customer gave explicit consent for tests that change data. Without it the worker changes nothing on the target.
-- `internalCapCents` is the budget of the worker. It stops exploring when it is used up.
+- `customerBudgetCents` is the price of the run's package in euro cents (`apps/web/src/lib/packages.ts`: Quick scan 24900, Pentest 99000, Deep 249000); the example is a Pentest. `internalCapCents` is the budget of the worker: that price divided by 12.5. It stops exploring when it is used up.
 - `egress` is the address this run's traffic must leave from. There is no fallback to another address. A run is only handed out with one: a worker without a usable address gets `egress_not_configured` or `egress_quarantined` (the in-process demo worker of a local preview, which sends no traffic, is the only exception).
 - `attempt` counts claims of this run. After a restart the worker numbers its events from `nextEventSeq`.
 
@@ -190,7 +190,7 @@ POST /api/worker/runs/:id/progress
 
 ```json
 {
-  "internalCostCents": 528,
+  "internalCostCents": 2614,
   "findings": [{ "title": "Password reset reveals which accounts exist", "severity": "medium", "status": "confirmed", "endpoint": "/api/reset" }],
   "coverage": { "routesProbed": 12, "complete": false },
   "agentStats": { "active": 3, "completed": 1, "failed": 0 },
@@ -209,7 +209,7 @@ Only `internalCostCents` is required. `scannerUserAgent` is accepted here too (s
 ```json
 {
   "status": "RUNNING", "leaseExpiresAt": "...", "cancelRequested": false, "budgetExhausted": false,
-  "spentCents": 6600, "spentPct": 33, "briefingsSent": 1, "briefingsCreated": [1]
+  "spentCents": 32675, "spentPct": 33, "briefingsSent": 1, "briefingsCreated": [1]
 }
 ```
 
@@ -302,7 +302,7 @@ Statuses: `COMPLETE`, `PARTIAL`, `FAILED`, `INCONCLUSIVE`, and `CANCELLED` to co
 - `internalCostCents` is a whole number of cents, zero or more. Anything else is a `400` and changes nothing.
 - `findings` and `coverage` of this call are the final ones. The portal keeps the short form of the findings (see Progress).
 
-Answer: `{ "status": "COMPLETE", "chargedCents": 15000, "bundleId": "report_..." }`. A second completion answers `409 run_not_active` and moves no money.
+Answer: `{ "status": "COMPLETE", "chargedCents": 99000, "bundleId": "report_..." }` for the Pentest of the claim example: a completed test costs its price, and the credit of this clean result (€975.00) is above €250, so it waits for staff and the full price stands until then. A second completion answers `409 run_not_active` and moves no money.
 
 ### What the customer pays
 
@@ -312,12 +312,13 @@ The worker never names a price. It reports its internal cost, and the portal set
 
 | The run ends as | `chargedCents` |
 |---|---|
-| `COMPLETE`, `PARTIAL` | `min(budget cap, ceil(internalCostCents x 12.5))` |
+| `COMPLETE` | The price of the package (`customerBudgetCents`), whatever the cost |
+| `PARTIAL` | `min(price, ceil(internalCostCents x 12.5))`: the work done, never more than the price |
 | `CANCELLED` after a stop order | The same formula on the cost up to the stop: the work done is charged. `0` when staff waived the charge |
 | `FAILED`, `INCONCLUSIVE` | `0`. The whole hold is released |
-| `COMPLETE` with a clean result | What the portal keeps: at most $15.00. The rest of the charge is credited back in the same settlement. When that credit is above $250.00 it waits for a check by staff, and until then `chargedCents` is the full charge |
+| `COMPLETE` with a clean result | What the portal keeps: at most €15.00. The rest of the price is credited back in the same settlement. When that credit is above €250.00 (with the fixed packages: every clean Pentest and Deep test) it waits for a check by staff, and until then `chargedCents` is the full price |
 
-During the run, `spentCents` in the answer to a progress report is the same formula on the cost so far. It is the meter the customer sees, not a charge.
+All amounts are in euro cents. During the run, `spentCents` in the answer to a progress report is `min(price, ceil(internalCostCents x 12.5))` on the cost so far. It is the meter the customer sees, not a charge.
 
 A result is clean only when the worker says so in this call, and the portal decides: status `COMPLETE`, an uploaded bundle, `coverage.complete` exactly `true`, and a `findings` array without a confirmed finding of medium severity or higher and without a suspected high or critical one. Findings with status `rejected`, `dismissed`, `false-positive`, `invalid` or `withdrawn` do not count. A finding without a known severity counts as medium, one without a known status as confirmed. Leaving `findings` or `coverage` out of the complete call means: not clean.
 
@@ -342,7 +343,7 @@ The `runs` job (`POST /api/internal/jobs/runs` with the cron secret, and every m
 - A run whose lease ran out goes back to the front of the queue. The interrupted attempt is not charged. After three attempts the run fails at no charge.
 - A stop order that is ten minutes old is carried out.
 - A worker that heartbeats but sends no event and no progress for an hour (`RUN_STALL_MINUTES`) gets a `stall` stop order.
-- A run past the time limit of its budget band gets a `timeout` stop order.
+- A run past the time limit of its duration band (which follows the price) gets a `timeout` stop order.
 - A run that waits for a new ownership proof or for a report key is cancelled at no charge after seven days.
 - The proof of a parked run is looked at again every ten minutes. When it is valid again, the run takes its old place in the queue back.
 

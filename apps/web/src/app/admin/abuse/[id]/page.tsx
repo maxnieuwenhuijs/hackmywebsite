@@ -28,7 +28,7 @@ import {
 import { abuseEmail, abusePhone } from "@/lib/abuse-contact";
 import { parseStopReason, type StopKind } from "@/lib/assessments";
 import { prisma } from "@/lib/db";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { runHasReport } from "@/lib/report-bundle";
 import { STOP_GRACE_MS } from "@/lib/run-lifecycle";
 import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
@@ -480,7 +480,7 @@ export default async function AbuseTicketPage({
                   Linked run: {liveRun.host} <span className="font-mono text-xs text-slate-500">{liveRun.id}</span>
                 </p>
                 <p className="mt-1 text-xs leading-5 text-slate-500">
-                  {liveRun.user.email || "account without an address"}, {humanize(liveRun.tier)} tier, budget {formatUsd(liveRun.customerBudgetCents)}. Started {utc(liveRun.startedAt, "not yet")}, finished{" "}
+                  {liveRun.user.email || "account without an address"}, {humanize(liveRun.tier)} tier, budget {formatEur(liveRun.customerBudgetCents)}. Started {utc(liveRun.startedAt, "not yet")}, finished{" "}
                   {utc(liveRun.finishedAt, "not yet")}. Source {liveRun.egressIp || "not recorded"}
                   {liveRun.worker ? `, worker ${liveRun.worker.name}` : ""}.
                 </p>
@@ -643,7 +643,7 @@ export default async function AbuseTicketPage({
               <Fact label="Account">{snapshot.account.email || "not recorded"}</Fact>
               <Fact label="Target of the run">{snapshot.run.host}</Fact>
               <Fact label="Scope">
-                {humanize(snapshot.run.tier)} tier, {snapshot.run.mode.toLowerCase()} mode, cap {formatUsd(snapshot.run.customerBudgetCents)}
+                {humanize(snapshot.run.tier)} tier, {snapshot.run.mode.toLowerCase()} mode, cap {formatEur(snapshot.run.customerBudgetCents)}
               </Fact>
               <Fact label="Ownership proven by">{snapshot.ownership ? methodLabel(snapshot.ownership.method) : "nothing on file"}</Fact>
               <Fact label="Proof recorded">{snapshot.ownership ? utc(new Date(snapshot.ownership.verifiedAt)) : "not on file"}</Fact>
@@ -799,7 +799,7 @@ export default async function AbuseTicketPage({
                     )}
                     {liveRun.chargedCents > 0 ? (
                       <p className="mt-2 text-xs leading-5 text-slate-500" data-refund-hint="true">
-                        This run was charged {formatUsd(liveRun.chargedCents)}: when that was under an invalid authorization, refund it with a refund or a correction on{" "}
+                        This run was charged {formatEur(liveRun.chargedCents)}: when that was under an invalid authorization, refund it with a refund or a correction on{" "}
                         <Link className={LINK} href={hrefWith("/admin/payments", { q: liveRun.user.email })}>
                           the payments of {liveRun.user.email || "this customer"}
                         </Link>

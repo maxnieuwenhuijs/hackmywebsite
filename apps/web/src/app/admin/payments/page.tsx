@@ -4,7 +4,7 @@ import { requireAdmin, staffCan } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { describeTax } from "@/lib/invoice-core";
 import { approvalLapsed, askedBy, waitingApprovals, waitingCreditApprovals } from "@/lib/money-approvals";
-import { availableCents, formatUsd } from "@/lib/pricing";
+import { availableCents, formatEur } from "@/lib/pricing";
 import { APPROVAL_LIFETIME_DAYS, STAFF_ROLE_LABELS, WAITING_FOR_APPROVAL, formatThreshold } from "@/lib/staff-roles";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { UNRECORDED_REFUND_FAILURE, walletBooks } from "@/lib/wallet";
@@ -63,7 +63,7 @@ const OK: Record<string, string> = {
 };
 
 const ERROR: Record<string, string> = {
-  amount: "Enter an amount in dollars, for example 25 or 25.50.",
+  amount: "Enter an amount in euros, for example 25 or 25.50.",
   reason: "Give a reason of at least 3 characters.",
   note: "A decline needs a short note for the audit log.",
   "refund-exceeds": "That is more than is left unused of this top-up. Money that was spent or is held for a run cannot be refunded.",
@@ -95,9 +95,9 @@ const ERROR: Record<string, string> = {
 /** One waiting money action in words: what moves, for whom. */
 function approvalTitle(approval: { kind: string; amountCents: number; user: { email: string | null } }): string {
   const who = approval.user.email || "an account without an address";
-  if (approval.kind === "refund") return `Refund of ${formatUsd(approval.amountCents)} to ${who}`;
-  if (approval.kind === "clean_credit") return `Clean result credit of ${formatUsd(approval.amountCents)} for ${who}`;
-  return approval.amountCents > 0 ? `Add ${formatUsd(approval.amountCents)} to the balance of ${who}` : `Remove ${formatUsd(-approval.amountCents)} from the balance of ${who}`;
+  if (approval.kind === "refund") return `Refund of ${formatEur(approval.amountCents)} to ${who}`;
+  if (approval.kind === "clean_credit") return `Clean result credit of ${formatEur(approval.amountCents)} for ${who}`;
+  return approval.amountCents > 0 ? `Add ${formatEur(approval.amountCents)} to the balance of ${who}` : `Remove ${formatEur(-approval.amountCents)} from the balance of ${who}`;
 }
 
 const actorAddress = (actor: string) => actor.replace(/^admin:/, "");
@@ -127,11 +127,11 @@ function disputeText(
     taken === null
       ? ""
       : taken >= dispute.amountCents
-        ? `${formatUsd(taken)} was taken out of the wallet.`
-        : `${formatUsd(taken)} was taken out of the wallet: the other ${formatUsd(dispute.amountCents - taken)} was no longer there.`;
+        ? `${formatEur(taken)} was taken out of the wallet.`
+        : `${formatEur(taken)} was taken out of the wallet: the other ${formatEur(dispute.amountCents - taken)} was no longer there.`;
   if (dispute.status === "dispute_won") {
     const back = typeof decision?.meta.restoredCents === "number" ? decision.meta.restoredCents : 0;
-    return `${took} The bank decided for us${decision ? ` on ${utc(decision.at)}` : ""}${back > 0 ? ` and ${formatUsd(back)} went back to the wallet` : ""}.`.trim();
+    return `${took} The bank decided for us${decision ? ` on ${utc(decision.at)}` : ""}${back > 0 ? ` and ${formatEur(back)} went back to the wallet` : ""}.`.trim();
   }
   if (dispute.status === "dispute_lost") {
     return `${took} The bank decided for the cardholder${decision ? ` on ${utc(decision.at)}` : ""}: the payment was reversed and the credit stays out.`.trim();
@@ -150,7 +150,7 @@ function failureText(refund: { reason: string }, meta?: Record<string, unknown>)
   if (refund.reason.startsWith(UNRECORDED_REFUND_FAILURE)) {
     return `Stripe reports a failed refund on this payment that is not in our records, so no credit was moved for it.${said} Look the refund up in Stripe. If credit was taken out for it, give it back with a manual adjustment.`;
   }
-  const wallet = meta.restoredCents > 0 ? `${formatUsd(meta.restoredCents)} is back in the wallet` : "No credit had been taken out for it";
+  const wallet = meta.restoredCents > 0 ? `${formatEur(meta.restoredCents)} is back in the wallet` : "No credit had been taken out for it";
   return `Stripe accepted this refund and reported later that it failed.${said} ${wallet} and the customer was told.`;
 }
 
@@ -378,7 +378,7 @@ export default async function AdminPaymentsPage({
           <div>
             <h2 id="review-heading" className="text-sm font-semibold text-slate-900">Clean results waiting for a decision</h2>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
-              For a clean result we keep the lower of the charge and $15 and credit the rest back. A credit above $250 is not applied
+              For a clean result we keep the lower of the charge and €15 and credit the rest back. A credit above €250 is not applied
               until someone here approves it. An approved credit becomes unused credit of the top-ups that paid for the run. When the
               customer wants it back on their card, make a normal refund of such a top-up in the list below (Refund unused credit), up
               to the amount shown there as unused. Approving a credit above {formatThreshold()} waits for a second approver, like any money action of that size.
@@ -394,10 +394,10 @@ export default async function AdminPaymentsPage({
                 <li key={review.id} className="flex flex-wrap items-end justify-between gap-4 px-5 py-4">
                   <div className="min-w-0 text-sm">
                     <p className="font-medium text-slate-900">
-                      {formatUsd(review.amountCents)} credit for {review.run?.host ?? "a removed run"}
+                      {formatEur(review.amountCents)} credit for {review.run?.host ?? "a removed run"}
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
-                      {review.user.email} · charged {formatUsd(review.run?.chargedCents ?? 0)} · since {utc(review.createdAt)}
+                      {review.user.email} · charged {formatEur(review.run?.chargedCents ?? 0)} · since {utc(review.createdAt)}
                       {review.run ? ` · run ${review.run.id}` : ""}
                     </p>
                     {waiting ? (
@@ -453,7 +453,7 @@ export default async function AdminPaymentsPage({
                 <li key={refund.id} className="flex flex-wrap items-end justify-between gap-4 px-5 py-4">
                   <div className="min-w-0 max-w-2xl text-sm">
                     <p className="font-medium text-slate-900">
-                      {formatUsd(refund.amountCents)} refund to {refund.user.email}
+                      {formatEur(refund.amountCents)} refund to {refund.user.email}
                     </p>
                     <p className="mt-1 text-xs leading-5 text-slate-600">{failureText(refund, failure?.meta)}</p>
                     <p className="mt-1 text-xs text-slate-500">
@@ -516,11 +516,11 @@ export default async function AdminPaymentsPage({
                 <li key={dispute.id} className="flex flex-wrap items-start justify-between gap-4 px-5 py-4">
                   <div className="min-w-0 max-w-3xl text-sm">
                     <p className="font-medium text-slate-900">
-                      {formatUsd(dispute.amountCents)} disputed by {dispute.user.email}
+                      {formatEur(dispute.amountCents)} disputed by {dispute.user.email}
                     </p>
                     <p className="mt-1 text-xs leading-5 text-slate-600">{disputeText(dispute, opening, decisions.get(dispute.id))}</p>
                     <p className="mt-1 text-xs text-slate-500">
-                      top-up of {formatUsd(dispute.payment?.amountCents ?? 0)} on {utc(dispute.payment?.createdAt)} · opened{" "}
+                      top-up of {formatEur(dispute.payment?.amountCents ?? 0)} on {utc(dispute.payment?.createdAt)} · opened{" "}
                       {utc(dispute.createdAt)}
                       {stripeDispute ? ` · Stripe dispute ${stripeDispute}` : ""} ·{" "}
                       <Link href={`${hrefWith("/admin/payments", { q: dispute.user.email })}#payment-${dispute.paymentId}`} className={LINK}>
@@ -555,7 +555,7 @@ export default async function AdminPaymentsPage({
           <Link href="/admin/payments" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>Clear</Link>
         ) : null}
         <p className="ml-auto text-xs text-slate-500">
-          {paid._count} paid top-ups, {formatUsd(paid._sum.amountCents ?? 0)} in total
+          {paid._count} paid {paid._count === 1 ? "payment" : "payments"}, {formatEur(paid._sum.amountCents ?? 0)} in total
         </p>
       </form>
 
@@ -595,11 +595,11 @@ export default async function AdminPaymentsPage({
                     <tr className="align-top">
                       <td className="px-4 py-3 text-xs text-slate-700">{payment.user.email}</td>
                       <td className="px-4 py-3 text-xs text-slate-500">{payment.provider}</td>
-                      <td className="px-4 py-3 font-mono text-xs">{formatUsd(payment.amountCents)}</td>
+                      <td className="px-4 py-3 font-mono text-xs">{formatEur(payment.amountCents)}</td>
                       <td className="px-4 py-3"><StatusChip tone={state.tone}>{state.label}</StatusChip></td>
                       <td className="px-4 py-3 text-xs text-slate-500">{utc(payment.createdAt)}</td>
-                      <td className="px-4 py-3 font-mono text-xs">{back > 0 ? formatUsd(back) : ""}</td>
-                      <td className="px-4 py-3 font-mono text-xs">{payment.status === "PAID" ? formatUsd(refundable) : ""}</td>
+                      <td className="px-4 py-3 font-mono text-xs">{back > 0 ? formatEur(back) : ""}</td>
+                      <td className="px-4 py-3 font-mono text-xs">{payment.status === "PAID" ? formatEur(refundable) : ""}</td>
                     </tr>
                     {!moneyActions ? null : payment.status === "PAID" && refundable > 0 && noCardRefund ? (
                       <tr>
@@ -616,9 +616,9 @@ export default async function AdminPaymentsPage({
                             <form action={refundPaymentAction} className="mt-3 flex flex-wrap items-end gap-3">
                               <input type="hidden" name="paymentId" value={payment.id} />
                               <label className="block w-56">
-                                <span className={FIELD_LABEL}>Amount in USD (empty: all {formatUsd(refundable)})</span>
+                                <span className={FIELD_LABEL}>Amount in EUR (empty: all {formatEur(refundable)})</span>
                                 <input
-                                  name="amountUsd"
+                                  name="amountEur"
                                   type="number"
                                   min="0.01"
                                   max={refundable / 100}
@@ -665,7 +665,7 @@ export default async function AdminPaymentsPage({
                             <span className="font-medium text-slate-900">
                               Invoice <span className="font-mono">{invoice.number}</span>
                             </span>
-                            : {describeTax(invoice)}, {formatUsd(invoice.totalCents)} charged to the card
+                            : {describeTax(invoice)}, {formatEur(invoice.totalCents)} charged to the card
                             {invoice.customerTaxId ? `, VAT number ${invoice.customerTaxId}` : ""}
                             {invoice.customerCountry ? `, ${invoice.customerCountry}` : ""}. Issued {utc(invoice.issuedAt)}.{" "}
                             {invoice.pdfUrl ? (
@@ -689,7 +689,7 @@ export default async function AdminPaymentsPage({
                               <span className="font-medium text-slate-900">
                                 Credit note <span className="font-mono">{note.number}</span>
                               </span>
-                              : {describeTax({ ...note, taxTreatment: invoice.taxTreatment })}, {formatUsd(note.refundCents)} back to the card. Issued{" "}
+                              : {describeTax({ ...note, taxTreatment: invoice.taxTreatment })}, {formatEur(note.refundCents)} back to the card. Issued{" "}
                               {utc(note.issuedAt)}.{" "}
                               {note.pdfUrl ? (
                                 <a className={LINK} href={note.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of credit note ${note.number}`}>
@@ -741,8 +741,8 @@ export default async function AdminPaymentsPage({
                 <input name="email" type="email" required className={`${INPUT} mt-1.5`} placeholder="name@company.com" />
               </label>
               <label className="block">
-                <span className={FIELD_LABEL}>Amount in USD (a minus removes credit)</span>
-                <input name="amountUsd" required pattern="-?[0-9]+(\.[0-9]{1,2})?" className={`${INPUT} mt-1.5`} placeholder="25.00 or -25.00" />
+                <span className={FIELD_LABEL}>Amount in EUR (a minus removes credit)</span>
+                <input name="amountEur" required pattern="-?[0-9]+(\.[0-9]{1,2})?" className={`${INPUT} mt-1.5`} placeholder="25.00 or -25.00" />
               </label>
               <label className="block">
                 <span className={FIELD_LABEL}>Reason, shown to the customer</span>
@@ -773,7 +773,7 @@ export default async function AdminPaymentsPage({
                   <p className="font-medium text-slate-900">{row.email ?? row.userId}</p>
                   <p className={`mt-1 ${LABEL} text-slate-400`}>available / ledger / balance / lots</p>
                   <p className="mt-1 font-mono text-slate-600">
-                    {formatUsd(row.balanceCents - row.heldCents)} / {formatUsd(row.ledgerCents)} / {formatUsd(row.balanceCents)} / {formatUsd(row.lotCents)}
+                    {formatEur(row.balanceCents - row.heldCents)} / {formatEur(row.ledgerCents)} / {formatEur(row.balanceCents)} / {formatEur(row.lotCents)}
                   </p>
                 </li>
               ))}

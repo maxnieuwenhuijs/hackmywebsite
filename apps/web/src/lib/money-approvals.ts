@@ -8,12 +8,12 @@ import { adjustWallet, decideCleanCredit, isWalletError } from "@/lib/wallet";
 
 // The second approver for money (scenario S3d of docs/SIMULATION-OPEN-DECISIONS.md).
 //
-// Above $100, either way, a refund of unused credit, a manual adjustment and approving a
+// Above €100, either way, a refund of unused credit, a manual adjustment and approving a
 // clean-result credit do not act at once. The member of staff who asks (Ops or Admin role)
 // writes a request: "Waiting for a second approver." A different person with the Admin role
 // approves or rejects it on /admin/payments. Nothing moves on the request: on approval the wallet
 // function that moves the money claims the request inside its own transaction (ApprovalClaim in
-// src/lib/wallet.ts), so the money and the approval are written together, once. Up to $100 the
+// src/lib/wallet.ts), so the money and the approval are written together, once. Up to €100 the
 // Ops and Admin roles act at once, as before.
 //
 //   request   money.approval.request  (actor: who asked)
@@ -139,7 +139,7 @@ export type ApprovalResult = "refunded" | "refund-not-sent" | "adjusted" | "cred
 
 /**
  * Approve a request: the money moves now, through the same wallet function as an action up to
- * $100, with the approver as actor and the request claimed in the same transaction. Refused for a
+ * €100, with the approver as actor and the request claimed in the same transaction. Refused for a
  * role below Admin, for the person who asked, for the customer whose wallet it is, and for a
  * request that was decided or lapsed. A WalletError (for example: the credit was spent meanwhile)
  * leaves the request waiting, so it can be rejected.

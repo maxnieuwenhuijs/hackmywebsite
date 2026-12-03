@@ -2,10 +2,11 @@ import Link from "next/link";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { describeTax } from "@/lib/invoice-core";
-import { MIN_TOPUP_CENTS, TOPUP_PRESETS, availableCents, formatSignedUsd, formatUsd } from "@/lib/pricing";
+import { packageForTier, testLabel } from "@/lib/packages";
+import { MIN_TOPUP_CENTS, TOPUP_PRESETS, availableCents, formatSignedEur, formatEur } from "@/lib/pricing";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { cancelStripeCheckout, paymentProvider, resyncStripePayment } from "@/lib/stripe-payments";
-import { BTN_PRIMARY } from "@/lib/ui";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { KEPT_ACTION, walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
 import { Explainer } from "@/components/portal/explainer";
@@ -36,8 +37,8 @@ const DOT: Record<StatusTone, string> = {
 };
 
 const ERRORS: Record<string, string> = {
-  amount: "Enter an amount of at least $50.",
-  max: "A single top-up can be at most $100,000.",
+  amount: "Enter an amount of at least €50.",
+  max: "A single top-up can be at most €100,000.",
   rate: "Too many top-up attempts. Try again in a few minutes.",
   payments: "Payments are not available right now. Nothing was charged.",
   checkout: "We could not start the checkout. Nothing was charged. Try again in a moment.",
@@ -167,7 +168,7 @@ export default async function WalletPage({
       include: { run: { select: { id: true, host: true } } },
     }),
     prisma.refund.findMany({ where: { userId: user.id, status: "pending_review" }, select: { amountCents: true } }),
-    // Stripe's invoices of the card top-ups, each with the credit notes of its refunds (S3f).
+    // Stripe's invoices of the card payments, each with the credit notes of its refunds (S3f).
     prisma.invoice.findMany({
       where: { userId: user.id },
       orderBy: [{ issuedAt: "desc" }, { id: "desc" }],
@@ -175,6 +176,17 @@ export default async function WalletPage({
       include: { creditNotes: { orderBy: { issuedAt: "asc" } } },
     }),
   ]);
+  // Payments that paid for one test (test-orders.ts): the history and the invoices name the test.
+  const orders = await prisma.testOrder.findMany({
+    where: { userId: user.id, paymentId: { in: [...payments.map((payment) => payment.id), ...invoices.map((invoice) => invoice.paymentId)] } },
+    select: { paymentId: true, tier: true, host: true },
+  });
+  const testOf = new Map(
+    orders.map((order) => {
+      const sold = packageForTier(order.tier);
+      return [order.paymentId, sold ? testLabel(sold, order.host) : order.host] as const;
+    }),
+  );
   const available = availableCents(wallet);
   const pages = Math.max(1, Math.ceil(ledgerCount / LEDGER_PAGE_SIZE));
   // Lots whose date was set when a run gave the credit back (see settleRun in wallet.ts).
@@ -200,10 +212,11 @@ export default async function WalletPage({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">Wallet</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Prepaid balance.</h1>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Your balance.</h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-            Top up once. A run holds its budget cap and is charged only for what it used. Credit you do not use stays on
-            the account until its expiry date. Each credit lot below shows its date.
+            You pay for each test when you start it, at its fixed price. Your balance holds what comes back: credit from a
+            clean result, what a stopped or partial run did not use, and any top-up. A test starts from your balance when it
+            covers the price. Each credit lot below shows its expiry date.
           </p>
         </div>
       </div>
@@ -213,20 +226,20 @@ export default async function WalletPage({
         open={!wallet || wallet.balanceCents === 0}
         items={[
           {
-            icon: "add_card",
-            title: "Top up",
-            text: "Add credit from $50, excluding VAT. Each top-up can be used for 42 days. What is left of it after that expires.",
+            icon: "shopping_cart",
+            title: "Pay per test",
+            text: "Choose a package on New assessment. When your balance does not cover its price, you pay for that test at checkout, excluding VAT, and it gets an invoice of its own.",
           },
-          { icon: "lock_clock", title: "Hold", text: "When you queue a run, its budget cap is held. A run can never cost more than that." },
+          { icon: "lock_clock", title: "Hold", text: "When a run is queued, the price of its package is held. A run can never cost more than that." },
           {
             icon: "undo",
             title: "Release",
-            text: "When the run ends, the hold is released and only the metered charge is taken. A run that fails on our side costs nothing.",
+            text: "When the run ends, the hold is released and the charge is taken: the price for a completed run, the work done for a partial run or one you stopped. A run that fails on our side costs nothing.",
           },
           {
             icon: "verified",
             title: "Clean result",
-            text: "When a run comes back clean, we keep the lower of the charge and $15 and credit the rest back to your balance. A credit above $250 is checked by our team before it is added.",
+            text: "When a run comes back clean, we keep the lower of the charge and €15 and credit the rest back to your balance. A credit above €250 is checked by our team before it is added.",
           },
         ]}
         note={
@@ -235,6 +248,10 @@ export default async function WalletPage({
               <span className="font-medium text-slate-700">What counts as clean.</span> The run completes with a sealed report,
               coverage is complete, no finding of medium severity or higher is confirmed and no finding of high or critical
               severity is suspected. A finding of unknown severity counts as medium, and one of unknown status as confirmed.
+            </span>
+            <span className="mt-2 block">
+              <span className="font-medium text-slate-700">Topping up.</span> A top-up is optional: add credit from €50, excluding
+              VAT, and tests start from it. Each top-up can be used for 42 days. What is left of it after that expires.
             </span>
             <span className="mt-2 block">
               <span className="font-medium text-slate-700">When credit expires.</span> Credit expires 42 days after it was added,
@@ -262,7 +279,7 @@ export default async function WalletPage({
       {underReview > 0 ? (
         <div className={`mt-6 flex gap-3 rounded-[2px] border p-4 text-sm ${BANNER_STYLE.neutral}`}>
           <Icon name="fact_check" size={18} />
-          <p>A clean result credit of {formatUsd(underReview)} is being checked by our team. You get a notification when it is decided.</p>
+          <p>A clean result credit of {formatEur(underReview)} is being checked by our team. You get a notification when it is decided.</p>
         </div>
       ) : null}
 
@@ -272,19 +289,27 @@ export default async function WalletPage({
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Available now</p>
-                <p className="mt-2 text-4xl font-semibold tracking-tight text-slate-900">{formatUsd(available)}</p>
+                <p className="mt-2 text-4xl font-semibold tracking-tight text-slate-900">{formatEur(available)}</p>
               </div>
               <div className="text-right text-xs text-slate-500">
-                <p>Balance {formatUsd(wallet?.balanceCents || 0)}</p>
-                <p className="mt-1">Held {formatUsd(wallet?.heldCents || 0)}</p>
+                <p>Balance {formatEur(wallet?.balanceCents || 0)}</p>
+                <p className="mt-1">Held {formatEur(wallet?.heldCents || 0)}</p>
               </div>
             </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
+              <Link className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`} href="/assessments/new">
+                Choose a package
+                <Icon name="arrow_forward" size={16} />
+              </Link>
+              <p className="text-xs leading-5 text-slate-500">You pay for a test when you start it. It starts from your balance when that covers the price.</p>
+            </div>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Top up, optional</p>
             {provider === "stripe" ? (
-              <p className="mt-6 text-xs leading-5 text-slate-500" data-vat-note>
+              <p className="mt-2 text-xs leading-5 text-slate-500" data-vat-note>
                 Amounts exclude VAT. Where VAT applies, Stripe adds it at checkout, and your balance gets the amount you choose.
               </p>
             ) : null}
-            <div className={`${provider === "stripe" ? "mt-3" : "mt-6"} flex flex-wrap gap-2`}>
+            <div className="mt-3 flex flex-wrap gap-2">
               {TOPUP_PRESETS.map((cents) => (
                 <form key={cents} action={topUpAction}>
                   <input type="hidden" name="amountCents" value={cents} />
@@ -293,7 +318,7 @@ export default async function WalletPage({
                     type="submit"
                     disabled={provider === "none"}
                   >
-                    Add {formatUsd(cents)}
+                    Add {formatEur(cents)}
                   </button>
                 </form>
               ))}
@@ -301,10 +326,10 @@ export default async function WalletPage({
             <form action={topUpAction} className="mt-4 flex flex-wrap items-end gap-2 border-t border-slate-100 pt-4">
               <label className="block">
                 <span className="text-xs font-medium text-slate-700">
-                  Custom amount (USD){provider === "stripe" ? ", excluding VAT" : ""}
+                  Custom amount (EUR){provider === "stripe" ? ", excluding VAT" : ""}
                 </span>
                 <input
-                  name="amountUsd"
+                  name="amountEur"
                   type="number"
                   min={MIN_TOPUP_CENTS / 100}
                   max={100_000}
@@ -315,14 +340,15 @@ export default async function WalletPage({
                   disabled={provider === "none"}
                 />
               </label>
-              <button className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`} type="submit" disabled={provider === "none"}>
+              <button className={`${BTN_SECONDARY} px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:text-slate-400`} type="submit" disabled={provider === "none"}>
                 Add balance
               </button>
-              <span className="pb-2 text-xs text-slate-500">Minimum $50. {providerNote}</span>
+              <span className="pb-2 text-xs text-slate-500">Minimum €50. {providerNote}</span>
             </form>
             {provider === "stripe" ? (
               <p className="mt-3 text-xs leading-5 text-slate-500">
-                Stripe issues an invoice for every top-up, listed under Invoices. A business can enter its VAT number at checkout.
+                Stripe issues an invoice for every payment, a test or a top-up, listed under Invoices. A business can enter its VAT
+                number at checkout.
               </p>
             ) : null}
           </div>
@@ -343,9 +369,9 @@ export default async function WalletPage({
                   return (
                     <div key={lot.id} className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
                       <div>
-                        <p className="font-medium text-slate-900">{formatUsd(lot.remainingCents)} left</p>
+                        <p className="font-medium text-slate-900">{formatEur(lot.remainingCents)} left</p>
                         <p className="text-xs text-slate-500">
-                          {kept ? "came back from a run, valid 7 days from then" : `from ${formatUsd(lot.cents)}`} · {lot.source}
+                          {kept ? "came back from a run, valid 7 days from then" : `from ${formatEur(lot.cents)}`} · {lot.source}
                         </p>
                       </div>
                       <div className="text-right">
@@ -393,11 +419,11 @@ export default async function WalletPage({
                             </Link>
                           </>
                         ) : null}
-                        {" · "}available after {formatUsd(entry.balanceAfterCents)}
+                        {" · "}available after {formatEur(entry.balanceAfterCents)}
                       </p>
                     </div>
                     <p className={entry.amountCents >= 0 ? "shrink-0 font-mono text-emerald-700" : "shrink-0 font-mono text-slate-600"}>
-                      {formatSignedUsd(entry.amountCents)}
+                      {formatSignedEur(entry.amountCents)}
                     </p>
                   </div>
                 ))}
@@ -424,7 +450,7 @@ export default async function WalletPage({
             <Icon name="help" size={20} className="text-blue-700" />
             <h2 className="mt-3 text-sm font-semibold text-slate-900">Questions about a charge?</h2>
             <p className="mt-2 text-sm leading-6 text-slate-500">
-              Every top-up, hold, release, charge and refund is in the ledger, with a link to its run. The amounts add up to
+              Every payment, top-up, hold, release, charge and refund is in the ledger, with a link to its run. The amounts add up to
               what is available. If something does not add up, email{" "}
               <a className="text-blue-700 hover:underline" href="mailto:hello@hackmywebsite.ai">hello@hackmywebsite.ai</a>{" "}
               and we will look at it with you.
@@ -440,10 +466,13 @@ export default async function WalletPage({
                   const receipt = payment.invoiceUrl || (typeof raw.receiptUrl === "string" ? raw.receiptUrl : null);
                   const checkoutUrl = payment.status === "PENDING" && typeof raw.checkoutUrl === "string" ? raw.checkoutUrl : null;
                   return (
-                    <div key={payment.id} className="text-xs">
+                    <div key={payment.id} className="text-xs" data-payment-for={testOf.get(payment.id) ?? "balance"}>
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-slate-500">{payment.provider} · {payment.createdAt.toLocaleDateString("en-GB")}</span>
-                        <span className="font-mono text-slate-700">{formatUsd(payment.amountCents)}</span>
+                        <span className="text-slate-500">
+                          {testOf.has(payment.id) ? `${testOf.get(payment.id)} · ` : ""}
+                          {payment.provider} · {payment.createdAt.toLocaleDateString("en-GB")}
+                        </span>
+                        <span className="font-mono text-slate-700">{formatEur(payment.amountCents)}</span>
                       </div>
                       <div className="mt-1 flex items-center justify-between gap-3">
                         <Chip tone={status.tone}>{status.label}</Chip>
@@ -462,8 +491,8 @@ export default async function WalletPage({
           <div className="rounded-[2px] border border-slate-200 bg-white p-5" data-invoices={invoices.length}>
             <h2 className="text-sm font-semibold text-slate-900">Invoices</h2>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              Stripe issues an invoice for every card top-up and a credit note for every refund to your card. The total includes
-              VAT where it applies; your balance shows the amount without it.
+              Stripe issues an invoice for every card payment, one per test or top-up, and a credit note for every refund to your
+              card. The total includes VAT where it applies; your balance shows the amount without it.
             </p>
             {invoices.length === 0 ? (
               <p className="mt-2 text-sm text-slate-500">No invoices yet.</p>
@@ -473,9 +502,10 @@ export default async function WalletPage({
                   <li key={invoice.id} className="text-xs" data-invoice={invoice.number}>
                     <div className="flex items-center justify-between gap-3">
                       <span className="font-mono text-slate-700">{invoice.number}</span>
-                      <span className="font-mono text-slate-700">{formatUsd(invoice.totalCents)}</span>
+                      <span className="font-mono text-slate-700">{formatEur(invoice.totalCents)}</span>
                     </div>
                     <p className="mt-0.5 text-slate-500">
+                      {testOf.has(invoice.paymentId) ? `${testOf.get(invoice.paymentId)} · ` : ""}
                       {invoice.issuedAt.toLocaleDateString("en-GB")} · {describeTax(invoice)}
                     </p>
                     <p className="mt-1 flex gap-3">
@@ -494,7 +524,7 @@ export default async function WalletPage({
                       <div key={note.id} className="mt-2 border-l-2 border-slate-200 pl-2" data-credit-note={note.number}>
                         <div className="flex items-center justify-between gap-3">
                           <span className="font-mono text-slate-700">{note.number}</span>
-                          <span className="font-mono text-slate-700">{formatUsd(note.totalCents)}</span>
+                          <span className="font-mono text-slate-700">{formatEur(note.totalCents)}</span>
                         </div>
                         <p className="mt-0.5 text-slate-500">
                           Credit note, {note.issuedAt.toLocaleDateString("en-GB")} · {describeTax({ ...note, taxTreatment: invoice.taxTreatment })}, back to

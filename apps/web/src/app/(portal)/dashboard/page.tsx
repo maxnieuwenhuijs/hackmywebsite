@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { getSessionUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { availableWalletCents, briefingCount } from "@/lib/assessments";
+import { packageName } from "@/lib/packages";
 import { walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
 import { BTN_PRIMARY } from "@/lib/ui";
@@ -22,25 +23,18 @@ export default async function DashboardPage() {
   if (!user) return null;
   // The wallet is read through walletForDisplay, as on the wallet page: credit that passed
   // its date is taken off first, so every page shows the same available balance.
-  const [runs, domains, notifications, totalFindings, keys, paidTopUps, wallet] = await Promise.all([
+  const [runs, domains, notifications, totalFindings, keys, wallet] = await Promise.all([
     prisma.run.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, take: 5 }),
     prisma.domain.count({ where: { userId: user.id, status: "VERIFIED" } }),
     prisma.notification.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, take: 4 }),
     prisma.run.count({ where: { userId: user.id, status: { in: ["COMPLETE", "PARTIAL"] } } }),
     prisma.userKey.count({ where: { userId: user.id, revokedAt: null } }),
-    prisma.payment.count({ where: { userId: user.id, status: "PAID" } }),
     walletForDisplay(user.id),
   ]);
   const available = availableWalletCents(wallet);
   const firstName = (user.name || user.email || "there").split(" ")[0].split("@")[0];
+  // No balance is needed to start: a test is paid for when it starts (fixed packages, packages.ts).
   const checklist = [
-    {
-      href: "/wallet",
-      icon: "add_card",
-      title: "Add balance",
-      text: "Prepaid credit from $50. A run only holds its cap and releases what it does not use.",
-      done: paidTopUps > 0 || (wallet?.balanceCents ?? 0) >= 5_000 || runs.length > 0,
-    },
     {
       href: "/domains",
       icon: "verified_user",
@@ -85,7 +79,7 @@ export default async function DashboardPage() {
 
       <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          ["Available balance", formatUsd(available), wallet?.heldCents ? `${formatUsd(wallet.heldCents)} held` : "No active hold", "account_balance_wallet"],
+          ["Available balance", formatEur(available), wallet?.heldCents ? `${formatEur(wallet.heldCents)} held` : "No active hold", "account_balance_wallet"],
           ["Verified domains", String(domains), "ownership proof on file", "verified_user"],
           ["Completed runs", String(totalFindings), "final reports available", "task_alt"],
           ["Active assessments", String(runs.filter((run) => ["QUEUED", "RUNNING", "REPORTING"].includes(run.status)).length), "queued or running", "radar"],
@@ -117,10 +111,10 @@ export default async function DashboardPage() {
               </span>
               <p className="mt-4 text-sm font-medium text-slate-900">No assessments yet</p>
               <p className="mx-auto mt-1 max-w-sm text-sm leading-6 text-slate-500">
-                Top up your balance, verify a domain, then choose Recon, Pentest or Deep.
+                Verify a domain, then choose a Quick scan, a Pentest or a Deep test. You pay for a test when you start it.
               </p>
-              <Link className={`${BTN_PRIMARY} mt-5 px-4 py-2.5 text-sm`} href="/wallet">
-                Add balance
+              <Link className={`${BTN_PRIMARY} mt-5 px-4 py-2.5 text-sm`} href="/assessments/new">
+                Choose a package
                 <Icon name="arrow_forward" size={16} />
               </Link>
             </div>
@@ -131,7 +125,7 @@ export default async function DashboardPage() {
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-slate-900">{run.host}</p>
                     <p className="mt-1 text-xs text-slate-500">
-                      {run.tier} · {formatUsd(run.customerBudgetCents)} cap · {briefingCount(run.customerBudgetCents)} briefing{briefingCount(run.customerBudgetCents) === 1 ? "" : "s"}
+                      {packageName(run.tier)} · {formatEur(run.customerBudgetCents)} · {briefingCount(run.customerBudgetCents)} briefing{briefingCount(run.customerBudgetCents) === 1 ? "" : "s"}
                     </p>
                   </div>
                   <span className={`rounded-[2px] border px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] ${statusTone(run.status)}`}>
@@ -173,7 +167,7 @@ export default async function DashboardPage() {
           <div>
             <h2 className="text-sm font-semibold text-slate-900">Getting started</h2>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              Four steps from sign-up to a sealed report. We only test what you prove is yours, and only you can
+              Three steps from sign-up to a sealed report. We only test what you prove is yours, and only you can
               open the final report.
             </p>
           </div>

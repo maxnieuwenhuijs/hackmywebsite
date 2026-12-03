@@ -68,7 +68,7 @@ test("the credits job removes credit that passed its 42 days and leaves valid cr
     ["EXPIRY", -5000],
   ]);
   const notice = await prisma.notification.findFirst({ where: { userId: user.id, kind: "credit_expired" } });
-  assert.equal(notice?.body, "$50.00 of unused credit passed its 42 days and was removed from your balance.");
+  assert.equal(notice?.body, "€50.00 of unused credit passed its 42 days and was removed from your balance.");
 
   await runCredits();
   assert.equal((await assertBooks(user.id)).kinds.filter((kind) => kind === "EXPIRY").length, 1, "a second run expires nothing more");
@@ -76,10 +76,10 @@ test("the credits job removes credit that passed its 42 days and leaves valid cr
   const owner = new Client();
   await owner.loginAs(user.email);
   const page = await readPage(owner, "/wallet");
-  assert.match(page.text, /Available now \$70\.00/);
+  assert.match(page.text, /Available now €70\.00/);
   assert.match(page.text, /EXPIRY Unused credit expired after 42 days/);
-  assert.match(page.text, /-\$50\.00/);
-  assert.doesNotMatch(page.text, /\$50\.00 left/, "the expired lot is no longer offered as credit");
+  assert.match(page.text, /-€50\.00/);
+  assert.doesNotMatch(page.text, /€50\.00 left/, "the expired lot is no longer offered as credit");
 });
 
 test("the job does not expire credit that is held for a run", async () => {
@@ -97,7 +97,7 @@ test("the job does not expire credit that is held for a run", async () => {
   const owner = new Client();
   await owner.loginAs(user.email);
   const page = await readPage(owner, "/wallet");
-  assert.match(page.text, /\$50\.00 left from \$50\.00 · test past its date since \d{2}\/\d{2}\/\d{4} kept for your active run/);
+  assert.match(page.text, /€50\.00 left from €50\.00 · test past its date since \d{2}\/\d{2}\/\d{4} kept for your active run/);
 });
 
 test("the job reminds once at 12 days and once at 4 days before credit expires", async () => {
@@ -115,7 +115,7 @@ test("the job reminds once at 12 days and once at 4 days before credit expires",
   await runCredits();
   const sent = await reminders();
   assert.deepEqual(sent.map((notice) => notice.title), ["Credit expires in 12 days", "Credit expires in 4 days"]);
-  assert.match(sent[1].body, /^\$50\.00 of your prepaid credit expires on \d{2}\/\d{2}\/\d{4}\. Queue an assessment before then to use it\.$/);
+  assert.match(sent[1].body, /^€50\.00 of your prepaid credit expires on \d{2}\/\d{2}\/\d{4}\. Queue an assessment before then to use it\.$/);
   assert.equal(sent[1].href, "/wallet");
 
   const owner = new Client();
@@ -138,15 +138,15 @@ test("credit that came back from a hold with a new date gets no reminder from th
   await runCredits();
   const reminders = await prisma.notification.findMany({ where: { userId: user.id, kind: "credit_expiring" } });
   assert.deepEqual(reminders.map((notice) => notice.title), ["Credit expires in 4 days"], "one reminder, for the ordinary credit");
-  assert.match(reminders[0].body, /^\$50\.00 of your prepaid credit expires on /);
+  assert.match(reminders[0].body, /^€50\.00 of your prepaid credit expires on /);
   const marks = await prisma.auditLog.findMany({ where: { action: { startsWith: "credit.reminder." }, target: { in: [`lot:${kept.lot.id}`, `lot:${ordinary.lot.id}`] } } });
   assert.deepEqual(marks.map((mark) => mark.target), [`lot:${ordinary.lot.id}`]);
 
   const owner = new Client();
   await owner.loginAs(user.email);
   const page = await readPage(owner, "/wallet");
-  assert.match(page.text, /\$20\.00 left came back from a run, valid 7 days from then · test expires \d{2}\/\d{2}\/\d{4} 4 days left/);
-  assert.match(page.text, /\$50\.00 left from \$50\.00 · test expires \d{2}\/\d{2}\/\d{4} 4 days left/);
+  assert.match(page.text, /€20\.00 left came back from a run, valid 7 days from then · test expires \d{2}\/\d{2}\/\d{4} 4 days left/);
+  assert.match(page.text, /€50\.00 left from €50\.00 · test expires \d{2}\/\d{2}\/\d{4} 4 days left/);
 
   // Past its date it goes, like any other credit that is not held for a run.
   await prisma.creditLot.update({ where: { id: kept.lot.id }, data: { expiresAt: new Date(Date.now() - 1000) } });
@@ -155,7 +155,7 @@ test("credit that came back from a hold with a new date gets no reminder from th
   assert.equal(state.balanceCents, 5000);
   assert.deepEqual(state.ledger.filter((row) => row.kind === "EXPIRY").map((row) => row.amountCents), [-2000]);
   const expired = await prisma.notification.findMany({ where: { userId: user.id, kind: "credit_expired" } });
-  assert.deepEqual(expired.map((notice) => notice.body), ["$20.00 of unused credit passed its 42 days and was removed from your balance."]);
+  assert.deepEqual(expired.map((notice) => notice.body), ["€20.00 of unused credit passed its 42 days and was removed from your balance."]);
 });
 
 test("the wallet page takes expired credit off before it shows the balance, without waiting for the job", async () => {
@@ -166,8 +166,8 @@ test("the wallet page takes expired credit off before it shows the balance, with
   await owner.loginAs(user.email);
 
   const page = await readPage(owner, "/wallet");
-  assert.match(page.text, /Available now \$60\.00/);
-  assert.match(page.text, /Balance \$60\.00/);
+  assert.match(page.text, /Available now €60\.00/);
+  assert.match(page.text, /Balance €60\.00/);
   const state = await assertBooks(user.id);
   assert.equal(state.balanceCents, 6000);
   assert.deepEqual(state.kinds, ["TOPUP", "TOPUP", "EXPIRY"]);

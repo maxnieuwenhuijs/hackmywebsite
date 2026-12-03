@@ -9,7 +9,7 @@ import { signIn, trackPageErrors } from "../support/browser.mjs";
 import { disconnect, prisma } from "../support/db.mjs";
 import { TEST } from "../support/env.mjs";
 import { appErrors, hydrated, queueRunOverHttp } from "../support/journey.mjs";
-import { claimRun, closeRuns, createWorker, drainQueue, removeWorker, runCustomer } from "../support/runs.mjs";
+import { PRICE, claimRun, closeRuns, createWorker, drainQueue, removeWorker, runCustomer } from "../support/runs.mjs";
 import { WorkerClient } from "../support/worker.mjs";
 
 const runIds = [];
@@ -164,7 +164,7 @@ test("from an abuse notice to a stopped run: found by source address and moment,
   await expect(page.getByText(/^Run ended$/)).toBeVisible();
   await expect(page.locator("form", { hasText: "Stop for abuse" }), "a run that ended has no controls").toHaveCount(0);
   const wallet = await prisma.wallet.findUniqueOrThrow({ where: { userId: user.id } });
-  expect([wallet.balanceCents, wallet.heldCents], "the customer paid nothing").toEqual([5000, 0]);
+  expect([wallet.balanceCents, wallet.heldCents], "the customer paid nothing").toEqual([PRICE.RECON, 0]);
   const trail = await prisma.auditLog.findMany({ where: { target: `run:${runId}`, actor: `admin:${TEST.adminEmail}` }, orderBy: { createdAt: "asc" } });
   expect(trail.map((entry) => entry.action)).toEqual(expect.arrayContaining(["run.export", "run.stop", "run.kill"]));
   expect(appErrors(errors)).toEqual([]);

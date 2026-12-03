@@ -1,4 +1,4 @@
-// S3d: staff roles from three lists, the role matrix and the $100 threshold of the second approver.
+// S3d: staff roles from three lists, the role matrix and the €100 threshold of the second approver.
 // src/lib/staff-roles.ts is pure, so it is loaded here directly.
 
 import { test } from "node:test";
@@ -75,12 +75,12 @@ test("the matrix: SUPPORT works abuse tickets only, OPS runs the service and mon
   assert.ok(actionAllowed("ADMIN", "money.approval.approve") && actionAllowed("ADMIN", "abuse.ticket.create"));
 });
 
-test("above $100, either way, a money action needs a second approver; $100.00 itself does not", () => {
+test("above €100, either way, a money action needs a second approver; €100.00 itself does not", () => {
   assert.equal(needsSecondApprover(5_000), false);
-  assert.equal(needsSecondApprover(10_000), false, "exactly $100 acts at once");
+  assert.equal(needsSecondApprover(10_000), false, "exactly €100 acts at once");
   assert.equal(needsSecondApprover(10_001), true);
   assert.equal(needsSecondApprover(-10_000), false);
   assert.equal(needsSecondApprover(-10_001), true, "a removal counts as well");
   assert.equal(needsSecondApprover(50_000), true);
-  assert.equal(formatThreshold(), "$100");
+  assert.equal(formatThreshold(), "€100");
 });

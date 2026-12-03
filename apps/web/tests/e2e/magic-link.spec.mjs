@@ -41,7 +41,7 @@ test("1. sign in for real: the magic link from the mail opens the dashboard", as
 
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Welcome back");
-  await expect(page.getByText("0 of 4 done")).toBeVisible();
+  await expect(page.getByText("0 of 3 done")).toBeVisible();
   const user = await prisma.user.findUnique({ where: { email }, include: { wallet: true } });
   expect(user?.emailVerified, "the address counts as verified").toBeTruthy();
   expect(user?.wallet, "the wallet exists from the first sign-in").toBeTruthy();

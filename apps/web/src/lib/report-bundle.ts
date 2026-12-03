@@ -930,8 +930,8 @@ export async function runRetention(): Promise<RetentionResult> {
 // real deployment never reaches this code: devFlag() is false there, and reports come
 // from the worker as ciphertext.
 
-function usd(cents: number) {
-  return `$${(cents / 100).toFixed(2)}`;
+function eur(cents: number) {
+  return `€${(cents / 100).toFixed(2)}`;
 }
 
 function severityClass(severity: string | undefined) {
@@ -1026,8 +1026,8 @@ function buildReportHtml(run: {
     <h1>${escapeHtml(run.host)}</h1>
     <p class="meta">${escapeHtml(run.url)} · ${escapeHtml(run.tier)} · ${escapeHtml(run.status)}<br>Run ${escapeHtml(run.id)} · ${escapeHtml(formatUtc(run.finishedAt || run.startedAt || new Date()))}</p>
     <div class="summary">
-      <div><b>Budget cap</b><span>${usd(run.customerBudgetCents)}</span></div>
-      <div><b>Charged</b><span>${usd(run.chargedCents)}</span></div>
+      <div><b>Price</b><span>${eur(run.customerBudgetCents)}</span></div>
+      <div><b>Charged</b><span>${eur(run.chargedCents)}</span></div>
       <div><b>Findings</b><span>${findings.length}</span></div>
       <div><b>Briefings</b><span>${run.briefings.length}</span></div>
     </div>

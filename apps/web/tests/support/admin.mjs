@@ -807,7 +807,7 @@ export async function readOverview(page) {
     };
   };
   const accounts = await stat("Accounts");
-  const paid = await stat("Paid top-ups");
+  const paid = await stat("Payments");
   const runs = await stat("Runs");
   const domains = await stat("Verified domains");
   const attention = {};

@@ -50,7 +50,7 @@ The database container is published on port 3308 (`docker-compose.yml` in this f
 `npm run db:seed` creates:
 
 - the first address in `ADMIN_EMAILS` as an admin (`admin@hackmywebsite.test` when the variable is empty)
-- `demo@hackmywebsite.test`, a customer with $500 of credit and a verified demo domain (`demo.hackmywebsite.test`)
+- `demo@hackmywebsite.test`, a customer with €500 of credit and a verified demo domain (`demo.hackmywebsite.test`)
 - a demo egress pool (`203.0.113.0/28`, a documentation range that is never published as ours) with about an hour of traffic samples
 - the worker `local-worker`, whose token is `WORKER_TOKEN` from `.env.local`
 
@@ -74,7 +74,7 @@ Every switch is read through `devFlag()` in `src/lib/dev-flags.ts` and works on 
 |---|---|
 | `ALLOW_DEV_LOGIN` | Adds a sign-in that needs no mail. The form on `/login` uses it only when `RESEND_API_KEY` is empty. With a key the form mails a magic link. |
 | `ALLOW_DEV_ADMIN` | `/dev-login` gives a one-click admin session as `dev@hackmywebsite.ai`: a signed cookie that lasts 12 hours. It needs `DEV_ADMIN_SECRET` or `AUTH_SECRET` of 16 characters or more. |
-| `ALLOW_DEV_PAYMENTS` | Without Stripe keys a top-up credits the balance at once, without a card. |
+| `ALLOW_DEV_PAYMENTS` | Without Stripe keys a top-up, or the payment for one test, credits the balance at once, without a card; a paid test is then queued at once. |
 | `ALLOW_DEV_EMAIL` | Without `RESEND_API_KEY` mail is marked sent with `providerId=dev-log` and only a masked recipient is logged. The switch also makes `DEV_DELIVERY_CODE` the fixed delivery code, shown on the run page and the delivery page. |
 | `ALLOW_DEV_VERIFICATION` | Adds a button on `/domains` that verifies a domain without proof. |
 | `DEMO_MODE` | Starts the in-process demo worker (`src/lib/mock-worker.ts`). It claims queued runs through the same code as a real worker, publishes briefings, makes up findings, completes the run and seals a small demo report. It sends no traffic. |
@@ -83,31 +83,36 @@ Every switch is read through `devFlag()` in `src/lib/dev-flags.ts` and works on 
 ## Customer flow
 
 1. **Sign in.** The customer enters an address on `/login` and gets a link by mail. The link is sent by the app's own sender (`src/lib/email-sender.ts`), is valid for 30 minutes and works once. It opens `/login/confirm`, which names the account. The session starts only when the button there is pressed, so a mail scanner that fetches the link does not use it up. The first sign-in creates the account and its wallet.
-2. **Top up.** $50 to $100,000 per top-up. Each top-up is a credit lot that expires after 42 days.
-3. **Verify a domain.** One of five methods proves control of the host. A verification is valid for 90 days.
-4. **Set a report passphrase** on `/report-key`. The browser makes the key pair and locks the private half with the passphrase.
-5. **Queue an assessment.** Choose a verified domain, one of three tiers and a budget cap, and accept the authorization statement. The cap is held on the balance.
+2. **Verify a domain.** One of five methods proves control of the host. A verification is valid for 90 days.
+3. **Set a report passphrase** on `/report-key`. The browser makes the key pair and locks the private half with the passphrase.
+4. **Choose a package.** On `/assessments/new` the customer chooses a verified domain and one of three packages, and accepts the authorization statement. When the available balance covers the price, the button reads "Start with €990 from your balance" and the test is queued at once. Otherwise it reads "Pay €990 and start": a Stripe Checkout for exactly that price, whose line names the test, and the payment queues the test exactly once (see Packages and payment). Either way the price is held on the balance while the test is open.
+5. **Top up, optional.** €50 to €100,000 per top-up on `/wallet`, for customers who want credit in advance. Each payment, a top-up or the payment for one test, is a credit lot that expires after 42 days.
 6. **Wait in line.** The queue is first in, first out. The run page shows the position and an estimated start window.
-7. **Follow the run.** The customer gets a mail and a notification when the run starts and at each briefing: one, two or three, depending on the budget.
+7. **Follow the run.** The customer gets a mail and a notification when the run starts and at each briefing: one, two or three, depending on the package.
 8. **Open the report.** The final report is sealed to the customer's key. A 48-hour code and a link arrive by mail. The browser decrypts the report with the passphrase.
 
 Sessions are signed cookies (JWT) that are checked against the account on every request. A session ends 14 days after the sign-in. Signing out ends every session of the account, on every device (`User.sessionsValidFrom`, `src/auth.ts`). Sign-in mail is limited to 3 links per address in 15 minutes and 10 per day, and to 10 requests per network address in 10 minutes.
 
-### Tiers and budget
+### Packages and payment
 
-| Tier | Minimum | Mode | Consent |
-|---|---|---|---|
-| Recon | $50 | recon | the authorization statement |
-| Pentest | $200 | pentest | the authorization statement |
-| Deep | $500 | pentest, with tests that change data | the authorization statement and a second box for tests that change data |
+Fixed packages in euros, excluding VAT (owner decision of 3 December 2026). `src/lib/packages.ts` is the single source of names, prices and contents; the new-assessment page, the checkout, the hold and the swarm's internal budget all read it. `src/lib/assessments.ts` holds the technical side of each tier (mode, consent).
 
-A budget is $50 to $10,000 and at least the minimum of the tier. `src/lib/assessments.ts` is the single source for the tiers.
+| Package | Tier | Price | Mode | Consent |
+|---|---|---|---|---|
+| Quick scan | `RECON` | €249 | recon: a map of the site and light checks with read-only requests, nothing exploited | the authorization statement |
+| Pentest | `PENTEST` | €990 | pentest: the full swarm without changing data | the authorization statement |
+| Deep | `DEEP` | from €2,490 (held and charged as €2,490) | pentest, with tests that change data on objects the agents create themselves | the authorization statement and a second box for tests that change data |
+| Larger or recurring | none | on request | several domains or periodic tests, agreed by mail: the card links to the support address with the subject "Larger or recurring tests" | |
 
-Briefing thresholds follow the budget cap:
+There is no budget to type. A test holds its price when it is queued, and the swarm gets an internal budget of the price divided by the markup (12.5).
 
-- $50 to $199.99: one briefing at 50%.
-- $200 to $499.99: two briefings at 33% and 66%.
-- $500 and above: three briefings at 25%, 50% and 75%.
+When the available balance does not cover the price, the customer pays for exactly that test (`src/lib/test-orders.ts`). The form writes a `TestOrder` with its own `Payment` and the authorization as accepted at that moment, then opens a Stripe Checkout for the price, with one line that names the test ("Pentest of example.com") and an invoice of its own. The payment is credited to the balance like a top-up (ledger: "Payment for Pentest of example.com"), and the test is queued from it at once. Whichever comes first queues it: the webhook, the return page `/orders/<id>` (which asks Stripe itself) or the hourly `credits` job for a paid order that neither reached. The order is claimed with its run under the wallet lock, so a test is queued exactly once. A paid order that cannot be queued any more (the domain lost its proof, a hold was opened, the report key is gone) is closed as failed: the money stays on the balance and the customer is told why. A cancelled checkout queues nothing. Top-ups keep working as before and are optional.
+
+Briefing thresholds follow the package:
+
+- Quick scan: one briefing at 50%.
+- Pentest: two briefings at 33% and 66%.
+- Deep: three briefings at 25%, 50% and 75%.
 
 The worker reports where the run stands (`POST /api/worker/runs/:id/progress`) and the portal creates each briefing once when its threshold is passed. The final report is always included.
 
@@ -143,7 +148,7 @@ Rules:
 - The customer can cancel. A waiting run ends at once and costs nothing. A run that is being worked on gets a stop order and is charged for the work done.
 - Staff can stop one run, or every run that leaves from one egress address. The worker reads a stop order on its next heartbeat or control call. After 10 minutes the portal ends the run itself.
 - A hold on a run, a customer or a host keeps runs away from workers until staff release or reject it.
-- A run that shows no progress for `RUN_STALL_MINUTES` (default 60) is stopped and tried again. A run that passes the time limit of its budget band (`DURATION_BANDS` in `src/lib/assessments.ts`) is stopped.
+- A run that shows no progress for `RUN_STALL_MINUTES` (default 60) is stopped and tried again. A run that passes the time limit of its duration band, which follows the price (`DURATION_BANDS` in `src/lib/assessments.ts`), is stopped.
 - Run statuses: `QUEUED`, `PENDING_VERIFICATION`, `RUNNING`, `REPORTING`, then `COMPLETE`, `PARTIAL`, `INCONCLUSIVE`, `FAILED` or `CANCELLED`.
 
 The run page polls `/api/assessments/[id]/events` every few seconds while the run is open. It shows the status, the queue position, the spend against the cap, the briefings, a short list of findings (title, severity, status and endpoint only) and the **Swarm thinking** panel. The panel is collapsed by default with a one-line preview of the latest note. Each agent has its own colour. An important note carries a neutral `warning` chip with a small red dot.
@@ -154,9 +159,11 @@ The run page polls `/api/assessments/[id]/events` every few seconds while the ru
 
 - Available balance is balance minus what is held for open runs.
 - Credit lots are used first in, first out and expire 42 days after the top-up. Credit that is held for a queued or running run does not expire. Reminders go out on day 30 and day 38.
-- The charge for a run is `min(cap, ceil(internal cost x 12.5))`. The worker reports cost. A charge sent by the worker is ignored.
-- `COMPLETE`, `PARTIAL` and `CANCELLED` are metered. `FAILED` and `INCONCLUSIVE` cost nothing, and so does a stop for an abuse complaint when no valid authorization is on file.
-- A clean result (complete coverage, no confirmed finding of medium severity or higher, no suspected high or critical one, a sealed report present) keeps `min(charge, $15)` and credits the rest back. A credit above $250 waits for a staff decision on `/admin/payments`; approving it is a money action above $100, so a second member of staff with the Admin role approves it before it is added (S3d).
+- All money is in euros (EUR, euro cents): the wallet, Stripe Checkout, invoices, credit notes, mails and every page. Wallets that existed before 3 December 2026 were switched to EUR without converting their amounts.
+- The cap of a run is the price of its package. `COMPLETE` costs the price, whatever the run used. `PARTIAL` and `CANCELLED` (a stop while the run is being worked on) are metered: `min(price, ceil(internal cost x 12.5))`. The worker reports cost. A charge sent by the worker is ignored.
+- `FAILED` and `INCONCLUSIVE` cost nothing, and so do a run cancelled before it started and a stop for an abuse complaint when no valid authorization is on file.
+- A clean result (complete coverage, no confirmed finding of medium severity or higher, no suspected high or critical one, a sealed report present) keeps `min(charge, €15)` and credits the rest back. A credit above €250 waits for a staff decision on `/admin/payments`; approving it is a money action above €100, so a second member of staff with the Admin role approves it before it is added (S3d). With the fixed packages that is every clean Pentest and Deep test.
+- The charge of a test paid at its own checkout is taken from the credit of that payment first.
 - Every movement writes a ledger row (`TOPUP`, `HOLD`, `RELEASE`, `CHARGE`, `CLEAN_CREDIT`, `REFUND`, `EXPIRY`, `ADJUSTMENT`). The rows of a customer add up to what they can spend.
 
 The internal cost and the multiplier are never shown to a customer.
@@ -189,7 +196,7 @@ Mail kinds:
 | Ownership | `domain_verification` (to the role mailbox), `staff_authorization_review` (to the addresses in `ADMIN_EMAILS`), `verification_approved`, `verification_rejected`, `verification_revoked`, `verification_expiring`, `verification_expired` |
 | Runs | `queued`, `started`, `briefing`, `cancelled`, `failed`, `verification_needed`, `report_key_missing` |
 | Reports | `report_ready` (carries the delivery code), `report_key_replaced`, `report_key` (demo mode only) |
-| Money | `topup`, `credit_expiring`, `credit_expired`, `clean_credit`, `clean_credit_review`, `clean_credit_declined`, `refund`, `refund_failed`, `dispute` |
+| Money | `topup`, `order_failed` (a paid test that could not be queued), `credit_expiring`, `credit_expired`, `clean_credit`, `clean_credit_review`, `clean_credit_declined`, `refund`, `refund_failed`, `dispute` |
 
 Without `RESEND_API_KEY` on a real host there is no sign-in by mail and queued mail waits.
 
@@ -205,7 +212,7 @@ POST /api/webhooks/stripe
 
 Register it in Stripe for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.succeeded`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed` and `refund.failed`.
 
-The app writes its own `Payment` row before the Checkout Session exists. The webhook verifies the signature and credits that payment exactly once, however often the event arrives. When the customer returns before the webhook, the wallet page asks Stripe itself. Refunds of unused credit, refunds made at Stripe, refunds that fail later and card disputes are handled in `src/lib/wallet.ts`. Staff start a refund, handle a failed one and decide clean-result credits on `/admin/payments`. The address Stripe sends the customer back to is `AUTH_URL`.
+The app writes its own `Payment` row before the Checkout Session exists. The webhook verifies the signature and credits that payment exactly once, however often the event arrives. When the customer returns before the webhook, the wallet page (or, for the payment of one test, `/orders/<id>`) asks Stripe itself. Every session is in euros; a session in another currency is refused. A session for one test carries the order in its metadata (`orderId`), names the test on its line and returns to `/orders/<id>`; crediting it queues the test (Packages and payment). Refunds of unused credit, refunds made at Stripe, refunds that fail later and card disputes are handled in `src/lib/wallet.ts`. Staff start a refund, handle a failed one and decide clean-result credits on `/admin/payments`. The address Stripe sends the customer back to is `AUTH_URL`.
 
 ## Admin area
 
@@ -218,12 +225,12 @@ Three roles (scenario S3d of `docs/SIMULATION-OPEN-DECISIONS.md`, `src/lib/staff
 | Role | List | May |
 |---|---|---|
 | Support | `SUPPORT_EMAILS` | work abuse tickets: log a notice, correct its facts, link or unlink the run, record the acknowledgement, close, reopen. Nothing else changes anything. |
-| Ops | `OPS_EMAILS` | everything Support may, plus: cancel and stop runs (one run or every run on an address), place and decide holds, withdraw a report, send a new delivery code, quarantine and release addresses and ranges, decide signed authorizations, re-check and withdraw proofs, switch and lift mailbox codes, retry mail, run the mail job, remove a suppression, reset a sign-in limit, send a test mail, switch a worker off or on, re-sync a payment, mark a failed refund handled, decline a clean-result credit, and refund, adjust or approve a clean-result credit up to $100 at once |
-| Admin | `ADMIN_EMAILS` | everything, plus the settings (register a worker, give it a new token, set its source address, add and edit address ranges), approving or rejecting money actions above $100, and resetting another staff member's second factor |
+| Ops | `OPS_EMAILS` | everything Support may, plus: cancel and stop runs (one run or every run on an address), place and decide holds, withdraw a report, send a new delivery code, quarantine and release addresses and ranges, decide signed authorizations, re-check and withdraw proofs, switch and lift mailbox codes, retry mail, run the mail job, remove a suppression, reset a sign-in limit, send a test mail, switch a worker off or on, re-sync a payment, mark a failed refund handled, decline a clean-result credit, and refund, adjust or approve a clean-result credit up to €100 at once |
+| Admin | `ADMIN_EMAILS` | everything, plus the settings (register a worker, give it a new token, set its source address, add and edit address ranges), approving or rejecting money actions above €100, and resetting another staff member's second factor |
 
 The matrix is `STAFF_ACTIONS` in `src/lib/staff-roles.ts`: every server action names its key right after `requireAdmin()` with `requireStaffAction(admin, "<key>")`, and the pages show a form only to a role that may send it (`staffCan`). A form sent anyway by a role that may not use it changes nothing: the refusal is an audit row `staff.refused` and the staff member lands on `/admin/not-allowed`, which says "Your role does not allow this.", names the role the action needs and leads back.
 
-Money actions above $100, either way, wait for a second person (`src/lib/money-approvals.ts`): a refund of unused credit, a manual adjustment and approving a clean-result credit. The wallet is in US dollars, so the threshold is $100.00; exactly $100.00 still acts at once. Above it the same form writes a request after the same checks as the real action, the page says "Waiting for a second approver.", and nothing moves: no ledger row, no refund, nothing to Stripe. A different member of staff with the Admin role approves or rejects it on `/admin/payments` under "Money actions waiting for a second approver". The approval moves the money through the same wallet function, with the approver as actor, and claims the request (`MoneyApproval`, status `pending` to `approved`) in the same transaction, so the money moves once or not at all. Nobody approves their own request, and nobody approves a money action on their own account. A rejection needs a note and moves nothing. A request that nobody decides lapses after 7 days and can then only be rejected. Audit rows: `money.approval.request`, `money.approval.approve` and `money.approval.reject` with the target `approval:<id>`, and the row of the money itself (`payment.refund`, `wallet.adjust`, `clean_credit.approve`) carries `requestedBy`, `approvedBy` and `approvalId` in its details. The actor of every staff role is `admin:<email>`.
+Money actions above €100, either way, wait for a second person (`src/lib/money-approvals.ts`): a refund of unused credit, a manual adjustment and approving a clean-result credit. The wallet is in euros, so the threshold is €100.00; exactly €100.00 still acts at once. Above it the same form writes a request after the same checks as the real action, the page says "Waiting for a second approver.", and nothing moves: no ledger row, no refund, nothing to Stripe. A different member of staff with the Admin role approves or rejects it on `/admin/payments` under "Money actions waiting for a second approver". The approval moves the money through the same wallet function, with the approver as actor, and claims the request (`MoneyApproval`, status `pending` to `approved`) in the same transaction, so the money moves once or not at all. Nobody approves their own request, and nobody approves a money action on their own account. A rejection needs a note and moves nothing. A request that nobody decides lapses after 7 days and can then only be rejected. Audit rows: `money.approval.request`, `money.approval.approve` and `money.approval.reject` with the target `approval:<id>`, and the row of the money itself (`payment.refund`, `wallet.adjust`, `clean_credit.approve`) carries `requestedBy`, `approvedBy` and `approvalId` in its details. The actor of every staff role is `admin:<email>`.
 
 ### Second factor for staff
 
@@ -354,7 +361,7 @@ npm run test:e2e
 | `npm run db:seed` | local admin, demo customer, worker and egress data |
 | `npm run staff:reset-2fa -- --email <address> --reason "<why>"` | break-glass: reset the second factor of one staff account, end its sessions and write an audit row with the actor `cli` (`scripts/reset-staff-2fa.mjs`). For when no admin can reset it in the console. |
 | `npm run db:studio` | Prisma Studio |
-| `npm run worker:smoke` | walk one queued run through the worker API by hand. It needs `WORKER_SMOKE_URL`, claims a real queued run of that portal and completes it, and the customer is charged $5.00. Never point it at production. |
+| `npm run worker:smoke` | walk one queued run through the worker API by hand. It needs `WORKER_SMOKE_URL`, claims a real queued run of that portal and completes it, and the customer is charged the price of the run's package. Never point it at production. |
 | `npm run test:db` | bring `hmw_test` in line with the schema and seed it |
 | `npm run test:stack` | start the test stack |
 | `npm run test:unit`, `test:api`, `test:e2e`, `test` | the test layers |

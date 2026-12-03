@@ -4,7 +4,7 @@ import { openDeletions } from "@/lib/account-deletion";
 import { requireAdmin } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { readyEmailChanges } from "@/lib/email-change";
-import { formatUsd } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { isRemovedDomain } from "@/lib/verification";
 import { CARD, EmptyState, FlashFromParams, INPUT, PageHeader, Pager, StatusChip, TABLE_HEAD, hrefWith, pageFrom, utcDate } from "@/components/admin/ui";
@@ -190,8 +190,8 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
                         ) : null}
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-slate-700">{formatUsd(user.wallet?.balanceCents || 0)}</td>
-                    <td className="px-4 py-3 text-slate-700">{formatUsd(user.wallet?.heldCents || 0)}</td>
+                    <td className="px-4 py-3 text-slate-700">{formatEur(user.wallet?.balanceCents || 0)}</td>
+                    <td className="px-4 py-3 text-slate-700">{formatEur(user.wallet?.heldCents || 0)}</td>
                     <td className="px-4 py-3 text-slate-700">{user._count.runs}</td>
                     <td className="px-4 py-3 text-slate-700" data-domains={user._count.domains - (removedOf.get(user.id) ?? 0)}>
                       {user._count.domains - (removedOf.get(user.id) ?? 0)}

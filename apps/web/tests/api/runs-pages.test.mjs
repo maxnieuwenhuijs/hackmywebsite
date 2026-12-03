@@ -117,9 +117,10 @@ test("the run page has one true sentence for every state of a run, and offers on
       { has: ["Verify the domain again", "Cancel assessment"], lacks: ["Position 1 of", "Run again?"] },
     ],
     [
-      { status: "RUNNING", ...held, chargedCents: 1000, internalCostCents: 80 },
+      // A Quick scan holds €249.00: €49.80 used is 20% of it.
+      { status: "RUNNING", ...held, chargedCents: 4980, internalCostCents: 399 },
       "The swarm is running. Briefings appear below as the budget thresholds are reached.",
-      { has: ["Stop assessment", "The work done so far is charged ($10.00 at this moment) and the rest of the hold is released.", "used so far", "20% of cap", "No findings yet. The list fills as the swarm reports them.", "Title, endpoint, severity and status. The evidence is in the sealed final report."], lacks: ["Run again?", "Cancel assessment", "Position 1 of", "Titles only"] },
+      { has: ["Stop assessment", "The work done so far is charged (€49.80 at this moment) and the rest of the hold is released.", "used so far", "20% of cap", "No findings yet. The list fills as the swarm reports them.", "Title, endpoint, severity and status. The evidence is in the sealed final report."], lacks: ["Run again?", "Cancel assessment", "Position 1 of", "Titles only"] },
     ],
     [
       { status: "RUNNING", ...held, stopRequestedAt: new Date(), stopReason: "[cancel] Cancelled by the customer", stopActor: `customer:${customer.user.email}` },
@@ -155,7 +156,7 @@ test("the run page has one true sentence for every state of a run, and offers on
     [
       { status: "COMPLETE", ...closed, chargedCents: 2500 },
       "The final report is sealed. A code and a link to open it were sent to you by email.",
-      { has: ["Run again?", "final amount", "hold released", "$25.00", "Final report"], lacks: ["Need to stop?"] },
+      { has: ["Run again?", "final amount", "hold released", "€25.00", "Final report"], lacks: ["Need to stop?"] },
     ],
     [
       { status: "PARTIAL", ...closed, chargedCents: 2500 },
@@ -165,12 +166,12 @@ test("the run page has one true sentence for every state of a run, and offers on
     [
       { status: "CANCELLED", ...closed, chargedCents: 1250 },
       "The run was cancelled. The work done before the stop was charged and the rest of the hold is back on your balance.",
-      { has: ["Run again?", "$12.50", "This run ended without a report."], lacks: ["Need to stop?", NO_CHARGE, "Open sealed report"] },
+      { has: ["Run again?", "€12.50", "This run ended without a report."], lacks: ["Need to stop?", NO_CHARGE, "Open sealed report"] },
     ],
     [
       { status: "CANCELLED", ...closed, chargedCents: 0 },
       `The run was cancelled. ${NO_CHARGE}`,
-      { has: ["Run again?", "$0.00"], lacks: ["Need to stop?"] },
+      { has: ["Run again?", "€0.00"], lacks: ["Need to stop?"] },
     ],
     [
       { status: "FAILED", ...closed, chargedCents: 0 },

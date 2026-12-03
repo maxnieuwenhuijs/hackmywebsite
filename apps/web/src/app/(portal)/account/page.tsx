@@ -203,7 +203,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs leading-5 text-slate-500">
                 <li>
                   Before the deletion our staff check open runs, abuse cases and invoices, and decide about credit you did not use: purchased credit of
-                  $50 or more goes back to your card when no abuse case is open, otherwise it is forfeited.
+                  €50 or more goes back to your card when no abuse case is open, otherwise it is forfeited.
                 </li>
                 <li>Deleted: your domains, runs, reports and report keys, and the personal data of your account. Download the reports you want to keep first.</li>
                 <li>{`Kept: invoices, credit notes and the ledger for ${TAX_RETENTION_YEARS} years for tax law, and security records such as ownership proofs and run authorizations for ${SECURITY_RETENTION_YEARS} years.`}</li>

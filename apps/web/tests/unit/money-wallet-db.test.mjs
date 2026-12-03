@@ -137,7 +137,7 @@ test("a failed payment can never be credited", async () => {
   assert.equal(state.payments[0].status, "FAILED");
 });
 
-test("top-ups below $50, above $100,000 or for another account or amount are refused", async () => {
+test("top-ups below €50, above €100,000 or for another account or amount are refused", async () => {
   const { user } = await customer();
   const other = await customer();
   await assert.rejects(topUp(user, 4999), rejectedWith("INVALID_AMOUNT"));
@@ -173,7 +173,7 @@ test("a hold needs the money: one cent short is refused and nothing changes", as
   assert.equal(await prisma.run.count({ where: { userId: user.id } }), 0);
 });
 
-test("a budget outside $50 to $10,000 is refused with a reason, not a crash", async () => {
+test("a budget outside €50 to €10,000 is refused with a reason, not a crash", async () => {
   const { user, domain } = await customer({ balanceCents: 20_000 });
   await assert.rejects(hold(user, domain, 4999), rejectedWith("BUDGET_OUT_OF_RANGE"));
   await assert.rejects(hold(user, domain, 1_000_001), rejectedWith("BUDGET_OUT_OF_RANGE"));
@@ -213,34 +213,34 @@ test("what inTx writes is part of the hold: when it fails, nothing is held", asy
 
 // ---------------------------------------------------------------- settlement
 
-test("COMPLETE: the hold is released, the metered charge deducted, the lot used", async () => {
-  const { user, domain } = await customer({ balanceCents: 5000 });
-  const run = await hold(user, domain, 5000);
+test("COMPLETE: the hold is released and the package price charged, whatever the run used, the lot used", async () => {
+  const { user, domain } = await customer({ balanceCents: 30_000 });
+  const run = await hold(user, domain, 24_900);
   const findings = [{ title: "Reset reveals accounts", severity: "medium", status: "confirmed" }];
   const result = await settle(run, { status: "COMPLETE", internalCostCents: 240, runData: { findings, coverage: { complete: true } } });
 
   assert.deepEqual(
     { settled: result.settled, charged: result.chargedCents, credit: result.cleanCreditCents, released: result.releasedCents, available: result.availableCents },
-    { settled: true, charged: 3000, credit: 0, released: 5000, available: 2000 },
+    { settled: true, charged: 24_900, credit: 0, released: 24_900, available: 5_100 },
   );
   assert.deepEqual(
     { status: result.run.status, charged: result.run.chargedCents, cost: result.run.internalCostCents, clean: result.run.cleanCert, lease: result.run.leaseExpiresAt },
-    { status: "COMPLETE", charged: 3000, cost: 240, clean: false, lease: null },
+    { status: "COMPLETE", charged: 24_900, cost: 240, clean: false, lease: null },
   );
   assert.ok(result.run.finishedAt instanceof Date);
   assert.deepEqual(result.run.findings, findings);
   assert.deepEqual(result.run.coverage, { complete: true });
 
   const state = await assertBooks(user.id);
-  assert.deepEqual({ balance: state.balanceCents, held: state.heldCents }, { balance: 2000, held: 0 });
+  assert.deepEqual({ balance: state.balanceCents, held: state.heldCents }, { balance: 5_100, held: 0 });
   assert.deepEqual(state.ledger.map((row) => [row.kind, row.amountCents]), [
-    ["TOPUP", 5000],
-    ["HOLD", -5000],
-    ["RELEASE", 5000],
-    ["CHARGE", -3000],
+    ["TOPUP", 30_000],
+    ["HOLD", -24_900],
+    ["RELEASE", 24_900],
+    ["CHARGE", -24_900],
   ]);
   assert.equal(state.ledger.at(-1).runId, run.id);
-  assert.equal(state.lots[0].remainingCents, 2000, "the lot shows what is left");
+  assert.equal(state.lots[0].remainingCents, 5_100, "the lot shows what is left");
   assert.equal(JSON.stringify(state.ledger.map((row) => row.meta)).includes("internalCost"), false, "no internal cost in the customer's ledger");
 });
 
@@ -268,7 +268,7 @@ test("PARTIAL and CANCELLED are metered, FAILED and INCONCLUSIVE cost nothing", 
   }
 });
 
-test("a waived charge: a metered status settles at $0", async () => {
+test("a waived charge: a metered status settles at €0", async () => {
   const { user, domain } = await customer({ balanceCents: 5000 });
   const run = await hold(user, domain, 5000);
   const result = await settle(run, { status: "CANCELLED", internalCostCents: 400, waiveCharge: true, source: "admin" });
@@ -281,12 +281,12 @@ test("a waived charge: a metered status settles at $0", async () => {
 test("a run is settled once: a repeat moves no money", async () => {
   const { user, domain } = await customer({ balanceCents: 5000 });
   const run = await hold(user, domain, 5000);
-  const first = await settle(run, { status: "COMPLETE", internalCostCents: 240 });
+  const first = await settle(run, { status: "PARTIAL", internalCostCents: 240 });
   const second = await settle(run, { status: "FAILED", internalCostCents: 0 });
   assert.equal(first.settled, true);
   assert.deepEqual(
     { settled: second.settled, status: second.run.status, charged: second.chargedCents, released: second.releasedCents, credit: second.cleanCreditCents, available: second.availableCents },
-    { settled: false, status: "COMPLETE", charged: 3000, released: 0, credit: 0, available: 2000 },
+    { settled: false, status: "PARTIAL", charged: 3000, released: 0, credit: 0, available: 2000 },
     "the repeat reports the settlement that stands",
   );
   const state = await assertBooks(user.id);
@@ -297,7 +297,7 @@ test("a run is settled once: a repeat moves no money", async () => {
 test("ten simultaneous completions of one run: one settles, the money moves once", async () => {
   const { user, domain } = await customer({ balanceCents: 5000 });
   const run = await hold(user, domain, 5000);
-  const results = await Promise.all(Array.from({ length: 10 }, () => settle(run, { status: "COMPLETE", internalCostCents: 240 })));
+  const results = await Promise.all(Array.from({ length: 10 }, () => settle(run, { status: "PARTIAL", internalCostCents: 240 })));
   assert.equal(results.filter((result) => result.settled).length, 1);
   const state = await assertBooks(user.id);
   assert.deepEqual({ balance: state.balanceCents, held: state.heldCents }, { balance: 2000, held: 0 });
@@ -320,7 +320,7 @@ test("inTx is part of the settlement: when it fails, the run and the money stay 
   const run = await hold(user, domain, 5000);
   await assert.rejects(
     settle(run, {
-      status: "COMPLETE",
+      status: "PARTIAL",
       internalCostCents: 240,
       inTx: async () => {
         throw new Error("egress release failed");
@@ -333,14 +333,14 @@ test("inTx is part of the settlement: when it fails, the run and the money stay 
 
   let seen = null;
   const result = await settle(run, {
-    status: "COMPLETE",
+    status: "PARTIAL",
     internalCostCents: 240,
     inTx: async (tx, settledRun) => {
       seen = { status: settledRun.status, charged: settledRun.chargedCents };
       await tx.run.update({ where: { id: settledRun.id }, data: { cancelRequested: true } });
     },
   });
-  assert.deepEqual(seen, { status: "COMPLETE", charged: 3000 }, "inTx sees the settled run");
+  assert.deepEqual(seen, { status: "PARTIAL", charged: 3000 }, "inTx sees the settled run");
   assert.equal(result.settled, true);
   assert.equal((await prisma.run.findUnique({ where: { id: run.id } })).cancelRequested, true);
 });
@@ -349,7 +349,7 @@ test("a completion, a top-up and a second run at the same moment all land", asyn
   const { user, domain } = await customer({ balanceCents: 20_000 });
   const first = await hold(user, domain, 5000);
   const [settled, payment, second] = await Promise.all([
-    settle(first, { status: "COMPLETE", internalCostCents: 240 }),
+    settle(first, { status: "PARTIAL", internalCostCents: 240 }),
     topUp(user, 5000),
     hold(user, domain, 10_000),
   ]);
@@ -446,7 +446,7 @@ test("runs settle while another connection writes to their rows all the time", a
   const results = [];
   try {
     // Half of them one after the other, the rest all at once.
-    for (const run of runs.slice(0, 6)) results.push(await settle(run, { status: "COMPLETE", internalCostCents: 240 }));
+    for (const run of runs.slice(0, 6)) results.push(await settle(run, { status: "PARTIAL", internalCostCents: 240 }));
     results.push(...(await Promise.all(runs.slice(6).map((run) => settle(run, { status: "PARTIAL", internalCostCents: 240 })))));
   } finally {
     stop = true;
@@ -505,43 +505,43 @@ test("if the database does ask for a restart because a record changed, the settl
 
 // -------------------------------------------------------------- clean result
 
-test("a clean result: we keep $15 and the rest of the charge comes back at once", async () => {
-  const { user, domain } = await customer({ balanceCents: 5000 });
-  const run = await hold(user, domain, 5000);
+test("a clean result: we keep €15 and the rest of the price comes back at once", async () => {
+  const { user, domain } = await customer({ balanceCents: 24_900 });
+  const run = await hold(user, domain, 24_900);
   const result = await settle(run, { status: "COMPLETE", internalCostCents: 240, clean: true });
   assert.deepEqual(
     { charged: result.chargedCents, credit: result.cleanCreditCents, runCharged: result.run.chargedCents, clean: result.run.cleanCert },
-    { charged: 1500, credit: 1500, runCharged: 1500, clean: true },
+    { charged: 1500, credit: 23_400, runCharged: 1500, clean: true },
   );
   const state = await assertBooks(user.id);
-  assert.equal(state.balanceCents, 3500);
+  assert.equal(state.balanceCents, 23_400);
   assert.deepEqual(state.ledger.map((row) => [row.kind, row.amountCents]), [
-    ["TOPUP", 5000],
-    ["HOLD", -5000],
-    ["RELEASE", 5000],
-    ["CHARGE", -3000],
-    ["CLEAN_CREDIT", 1500],
+    ["TOPUP", 24_900],
+    ["HOLD", -24_900],
+    ["RELEASE", 24_900],
+    ["CHARGE", -24_900],
+    ["CLEAN_CREDIT", 23_400],
   ]);
-  assert.equal(state.lots[0].remainingCents, 3500);
-  assert.equal(state.refunds.length, 0, "nothing waits for review");
+  assert.equal(state.lots[0].remainingCents, 23_400);
+  assert.equal(state.refunds.length, 0, "nothing waits for review: €234.00 is not above €250");
 
   await settle(run, { status: "COMPLETE", internalCostCents: 240, clean: true });
   const told = noticesFor(user.id, "clean_credit");
   assert.deepEqual(
     told.map((notice) => [notice.title, notice.email, notice.href]),
-    [["Clean result: $15.00 credited back", true, `/assessments/${run.id}`]],
+    [["Clean result: €234.00 credited back", true, `/assessments/${run.id}`]],
     "the customer is told once, in the portal and by mail, also when the completion is reported twice",
   );
-  assert.ok(told[0].body.endsWith("We kept $15.00 and credited $15.00 back to your balance."), told[0].body);
+  assert.ok(told[0].body.endsWith("We kept €15.00 and credited €234.00 back to your balance."), told[0].body);
 });
 
-test("a clean result that cost less than $15 is kept whole", async () => {
+test("a clean result keeps €15 also when the run used next to nothing: the charge of a completed run is its price", async () => {
   const { user, domain } = await customer({ balanceCents: 5000 });
   const run = await hold(user, domain, 5000);
   const result = await settle(run, { status: "COMPLETE", internalCostCents: 80, clean: true });
-  assert.deepEqual({ charged: result.chargedCents, credit: result.cleanCreditCents, clean: result.run.cleanCert }, { charged: 1000, credit: 0, clean: true });
-  assert.deepEqual((await assertBooks(user.id)).kinds, ["TOPUP", "HOLD", "RELEASE", "CHARGE"]);
-  assert.deepEqual(noticesFor(user.id), [], "no credit, so no notice about one");
+  assert.deepEqual({ charged: result.chargedCents, credit: result.cleanCreditCents, clean: result.run.cleanCert }, { charged: 1500, credit: 3500, clean: true });
+  assert.deepEqual((await assertBooks(user.id)).kinds, ["TOPUP", "HOLD", "RELEASE", "CHARGE", "CLEAN_CREDIT"]);
+  assert.equal(noticesFor(user.id, "clean_credit").length, 1);
 });
 
 test("clean is honoured for COMPLETE only", async () => {
@@ -569,7 +569,7 @@ test("staff cannot decide a clean credit on their own account, by id or by addre
   assert.equal(decided.refund.status, "approved");
 });
 
-test("a clean credit above $250 waits for review: approve adds it, and only once", async () => {
+test("a clean credit above €250 waits for review: approve adds it, and only once", async () => {
   const { user, domain } = await customer({ balanceCents: 100_000 });
   const run = await hold(user, domain, 100_000);
   const result = await settle(run, { status: "COMPLETE", internalCostCents: 8000, clean: true });
@@ -589,7 +589,7 @@ test("a clean credit above $250 waits for review: approve adds it, and only once
   await settle(run, { status: "COMPLETE", internalCostCents: 8000, clean: true });
   const waiting = noticesFor(user.id, "clean_credit_review");
   assert.deepEqual(waiting.map((notice) => [notice.title, notice.email]), [["Clean result credit is being checked", true]], "told once that it waits");
-  assert.ok(waiting[0].body.includes("The credit of $985.00 is above $250, so our team checks it before it is added."), waiting[0].body);
+  assert.ok(waiting[0].body.includes("The credit of €985.00 is above €250, so our team checks it before it is added."), waiting[0].body);
   assert.deepEqual(noticesFor(user.id, "clean_credit"), [], "nothing is called credited before it is");
 
   const decided = await wallet.decideCleanCredit({ refundId: review.id, approve: true, actor: "admin:test@e2e.test", note: "coverage checked" });
@@ -607,7 +607,7 @@ test("a clean credit above $250 waits for review: approve adds it, and only once
   assert.ok(notice, "the customer is told");
   assert.deepEqual(
     noticesFor(user.id, "clean_credit").map((item) => [item.title, item.email, item.body]),
-    [["Clean result credit added", true, "We checked the clean result of your assessment. $985.00 was credited back to your balance."]],
+    [["Clean result credit added", true, "We checked the clean result of your assessment. €985.00 was credited back to your balance."]],
     "one notice for the decision, by mail too, and none for the refused repeats",
   );
 });
@@ -625,7 +625,7 @@ test("a declined clean credit moves nothing", async () => {
   assert.ok(await prisma.auditLog.findFirst({ where: { target: `refund:${review.id}`, action: "clean_credit.decline" } }));
   const told = noticesFor(user.id, "clean_credit_declined");
   assert.deepEqual(told.map((notice) => [notice.title, notice.email]), [["Clean result credit not applied", true]]);
-  assert.match(told[0].body, /did not apply the credit of \$985\.00\. Email \S+@\S+ and we will go through it with you\.$/);
+  assert.match(told[0].body, /did not apply the credit of €985\.00\. Email \S+@\S+ and we will go through it with you\.$/);
   assert.deepEqual(noticesFor(user.id, "clean_credit"), [], "a declined credit is never announced as added");
 });
 
@@ -711,7 +711,7 @@ test("a charge uses the credit that expires first", async () => {
   const later = await addLot(user.id, 5000, { expiresInDays: 30 });
   const sooner = await addLot(user.id, 5000, { expiresInDays: 3 });
   const run = await hold(user, domain, 10_000);
-  await settle(run, { status: "COMPLETE", internalCostCents: 560 }); // $70.00
+  await settle(run, { status: "PARTIAL", internalCostCents: 560 }); // €70.00
   const state = await assertBooks(user.id);
   const left = Object.fromEntries(state.lots.map((lot) => [lot.id, lot.remainingCents]));
   assert.deepEqual(left, { [sooner.lot.id]: 0, [later.lot.id]: 3000 });
@@ -737,7 +737,7 @@ test("credit past its 42 days is removed with an EXPIRY row, and only once", asy
   assert.ok(await prisma.notification.findFirst({ where: { userId: user.id, kind: "credit_expired" } }), "the customer is told");
   assert.deepEqual(
     noticesFor(user.id, "credit_expired").map((notice) => [notice.title, notice.email, notice.body]),
-    [["Credit expired", true, "$50.00 of unused credit passed its 42 days and was removed from your balance."]],
+    [["Credit expired", true, "€50.00 of unused credit passed its 42 days and was removed from your balance."]],
     "once, in the portal and by mail",
   );
 });
@@ -769,11 +769,11 @@ test("credit held for a run does not expire, and what the run leaves over stays 
   let state = await assertBooks(user.id);
   assert.deepEqual({ balance: state.balanceCents, held: state.heldCents }, { balance: 5000, held: 5000 });
 
-  await settle(run, { status: "COMPLETE", internalCostCents: 240 });
+  await settle(run, { status: "PARTIAL", internalCostCents: 240 });
   state = await assertBooks(user.id);
   assert.equal(state.balanceCents, 2000, "the run was paid from the expired lot");
   assert.deepEqual(state.lots.map((entry) => [entry.id, entry.remainingCents]), [[lot.id, 2000]], "what is left stays in its lot");
-  assert.ok(aWeekFromNow(state.lots[0].expiresAt), `the $20.00 that came back is valid for 7 days from the release, not ${state.lots[0].expiresAt.toISOString()}`);
+  assert.ok(aWeekFromNow(state.lots[0].expiresAt), `the €20.00 that came back is valid for 7 days from the release, not ${state.lots[0].expiresAt.toISOString()}`);
 
   // The next sweep leaves it alone, and so does every one after it within the week.
   assert.deepEqual(await wallet.expireCreditLotsForUser(user.id), { expiredCents: 0, lots: 0 });
@@ -789,7 +789,7 @@ test("credit held for a run does not expire, and what the run leaves over stays 
   assert.deepEqual(told.map((notice) => [notice.title, notice.email, notice.href]), [[`Released credit stays valid until ${date}`, true, "/wallet"]], "told once, with the real date");
   assert.equal(
     told[0].body,
-    `$20.00 came back from the hold for your assessment of ${domain.hostname}. The 42 days of that credit were over or nearly over, so it stays valid for 7 more days, until ${date}. Queue an assessment before then to use it.`,
+    `€20.00 came back from the hold for your assessment of ${domain.hostname}. The 42 days of that credit were over or nearly over, so it stays valid for 7 more days, until ${date}. Queue an assessment before then to use it.`,
   );
   assert.deepEqual(noticesFor(user.id, "credit_expiring"), []);
 
@@ -802,7 +802,7 @@ test("credit held for a run does not expire, and what the run leaves over stays 
   assert.equal(noticesFor(user.id, "credit_expired").length, 1);
 });
 
-test("a run that ends at $0 after the date gives the whole hold back, usable for 7 days", async () => {
+test("a run that ends at €0 after the date gives the whole hold back, usable for 7 days", async () => {
   for (const status of ["FAILED", "CANCELLED", "INCONCLUSIVE"]) {
     const { user, domain } = await customer();
     const { lot } = await addLot(user.id, 5000, { expiresInDays: 1 });
@@ -815,7 +815,7 @@ test("a run that ends at $0 after the date gives the whole hold back, usable for
     const state = await assertBooks(user.id, status);
     assert.deepEqual([state.balanceCents, state.heldCents, state.kinds.join(" ")], [5000, 0, "TOPUP HOLD RELEASE"], status);
     assert.ok(aWeekFromNow(state.lots[0].expiresAt), status);
-    assert.match(noticesFor(user.id, "credit_kept")[0].body, /^\$50\.00 came back from the hold for your assessment of /, status);
+    assert.match(noticesFor(user.id, "credit_kept")[0].body, /^€50\.00 came back from the hold for your assessment of /, status);
 
     // It can pay for a new run within that week.
     const again = await hold(user, domain, 5000);
@@ -827,7 +827,7 @@ test("a run that ends at $0 after the date gives the whole hold back, usable for
 
 test("only the credit that the hold gave back gets the 7 days: the rest of the lot keeps its date", async () => {
   const { user, domain } = await customer();
-  // $100.00 with three days to go. A run holds $50.00 of it and fails.
+  // €100.00 with three days to go. A run holds €50.00 of it and fails.
   const { lot, payment } = await addLot(user.id, 10_000, { expiresInDays: 3 });
   const run = await hold(user, domain, 5000);
   await settle(run, { status: "FAILED" });
@@ -885,7 +885,7 @@ test("two runs hold credit that has passed its date: each release keeps its own 
   assert.ok(aWeekFromNow(released.expiresAt) && released.remainingCents === 5000);
   assert.deepEqual(await wallet.expireCreditLotsForUser(user.id), { expiredCents: 0, lots: 0 });
 
-  await settle(second, { status: "COMPLETE", internalCostCents: 240 });
+  await settle(second, { status: "PARTIAL", internalCostCents: 240 });
   state = await assertBooks(user.id);
   assert.deepEqual([state.balanceCents, state.heldCents], [7000, 0]);
   const after = state.lots.find((entry) => entry.id === lot.id);
@@ -905,12 +905,12 @@ test("expired credit cannot pay for a new run", async () => {
 
   const run = await hold(user, domain, 5000);
   const state = await assertBooks(user.id);
-  assert.deepEqual({ balance: state.balanceCents, held: state.heldCents }, { balance: 5000, held: 5000 }, "the expired $50 went before the hold was placed");
+  assert.deepEqual({ balance: state.balanceCents, held: state.heldCents }, { balance: 5000, held: 5000 }, "the expired €50 went before the hold was placed");
   assert.deepEqual(state.kinds.slice(-2), ["EXPIRY", "HOLD"]);
   assert.equal(run.customerBudgetCents, 5000);
   assert.deepEqual(
     noticesFor(user.id).map((notice) => [notice.kind, notice.email, notice.body]),
-    [["credit_expired", true, "$50.00 of unused credit passed its 42 days and was removed from your balance."]],
+    [["credit_expired", true, "€50.00 of unused credit passed its 42 days and was removed from your balance."]],
     "credit that expired while a run was queued is announced like any other",
   );
 });
@@ -928,7 +928,7 @@ test("the credits job sends each reminder once, also when two jobs run at once",
   let sent = await reminders();
   assert.equal(sent.length, 1, "day 30 reminder, once");
   assert.equal(sent[0].title, "Credit expires in 12 days");
-  assert.match(sent[0].body, /^\$50\.00 of your prepaid credit expires on \d{2}\/\d{2}\/\d{4}\./);
+  assert.match(sent[0].body, /^€50\.00 of your prepaid credit expires on \d{2}\/\d{2}\/\d{4}\./);
   assert.equal((await job()).reminders, 0);
   assert.equal((await reminders()).length, 1, "not again on the next run");
 
@@ -972,7 +972,7 @@ test("no reminder for credit that is already used up or far from expiry", async 
   const { user, domain } = await customer();
   await addLot(user.id, 5000, { expiresInDays: 3 });
   const run = await hold(user, domain, 5000);
-  await settle(run, { status: "COMPLETE", internalCostCents: 400 });
+  await settle(run, { status: "PARTIAL", internalCostCents: 400 });
   const fresh = await customer({ balanceCents: 5000 });
   const result = await wallet.expireCreditLots({ userIds: [user.id, fresh.user.id] });
   assert.equal(result.reminders, 0);
@@ -1023,7 +1023,7 @@ test("a refund cannot exceed what is unused, cannot touch held money and needs a
   await assert.rejects(wallet.refundPayment({ paymentId: payment.id, amountCents: 100, reason: " ", actor: "admin:test@e2e.test" }), rejectedWith("REASON_REQUIRED"));
   await assert.rejects(wallet.refundPayment({ paymentId: "nope", reason: "Customer asked", actor: "admin:test@e2e.test" }), rejectedWith("PAYMENT_NOT_FOUND"));
 
-  await settle(run, { status: "COMPLETE", internalCostCents: 1200 }); // $150 charged
+  await settle(run, { status: "PARTIAL", internalCostCents: 1200 }); // €150 charged
   assert.equal(await wallet.refundableCents(payment.id), 5000, "what the run used is gone for good");
   await refund(5000);
   await assert.rejects(refund(1), rejectedWith("REFUND_EXCEEDS"));
@@ -1090,7 +1090,7 @@ test("a card refund stays pending until the provider answers: success closes it,
   assert.deepEqual(await wallet.settleRefund({ refundId: taken.refund.id, outcome: "failed", actor: "admin:test@e2e.test" }).then((r) => r.changed), false);
   const refused = noticesFor(user.id, "refund_failed");
   assert.deepEqual(refused.map((notice) => [notice.title, notice.email]), [["Refund could not be sent", true]], "the customer is told once that it did not go");
-  assert.match(refused[0].body, /^\$50\.00 could not be returned to your card\. \$50\.00 is back in your balance\. Email \S+@\S+ and we will arrange another way\.$/);
+  assert.match(refused[0].body, /^€50\.00 could not be returned to your card\. €50\.00 is back in your balance\. Email \S+@\S+ and we will arrange another way\.$/);
 
   const again = await wallet.refundPayment({ paymentId: first.id, reason: "Second try", actor: "admin:test@e2e.test" });
   const done = await wallet.settleRefund({ refundId: again.refund.id, outcome: "succeeded", providerRefundId: "re_test_1", actor: "admin:test@e2e.test" });
@@ -1155,7 +1155,7 @@ test("a card refund that fails after the provider took it: the credit comes back
     ["Refund sent", true],
     ["Refund could not be sent", true],
   ]);
-  assert.match(noticesFor(user.id, "refund_failed")[0].body, /^\$50\.00 could not be returned to your card\. \$50\.00 is back in your balance\./);
+  assert.match(noticesFor(user.id, "refund_failed")[0].body, /^€50\.00 could not be returned to your card\. €50\.00 is back in your balance\./);
 });
 
 test("after a failed card refund no second one is sent to that card, and staff close it with a note", async () => {
@@ -1202,8 +1202,8 @@ test("a failed refund that was made at the provider gives back what it took; one
   const { user, domain } = await customer();
   const payment = await cardTopUp(user, 10_000);
   const run = await hold(user, domain, 5000);
-  await settle(run, { status: "COMPLETE", internalCostCents: 400 }); // $50 spent, $50 left
-  // $70 refunded in the provider's dashboard: only the $50 that is left can be taken back.
+  await settle(run, { status: "PARTIAL", internalCostCents: 400 }); // €50 spent, €50 left
+  // €70 refunded in the provider's dashboard: only the €50 that is left can be taken back.
   assert.deepEqual(await wallet.applyProviderRefund({ paymentId: payment.id, cumulativeRefundedCents: 7000 }), { appliedCents: 7000, clawedBackCents: 5000 });
   assert.equal((await assertBooks(user.id)).balanceCents, 0);
 
@@ -1212,7 +1212,7 @@ test("a failed refund that was made at the provider gives back what it took; one
   assert.deepEqual(await wallet.failRefund({ paymentId: payment.id, amountCents: 7000, providerRefundId: "re_test_dashboard" }).then((r) => r.changed), false);
   let state = await assertBooks(user.id);
   assert.equal(state.balanceCents, 5000, "exactly what the refund had taken is back");
-  assert.match(noticesFor(user.id, "refund_failed")[0].body, /^\$70\.00 could not be returned to your card\. \$50\.00 is back in your balance\./);
+  assert.match(noticesFor(user.id, "refund_failed")[0].body, /^€70\.00 could not be returned to your card\. €50\.00 is back in your balance\./);
 
   // Another failed refund on the same payment, one we have no record of.
   const unknown = await wallet.failRefund({ paymentId: payment.id, amountCents: 1500, providerRefundId: "re_test_unknown", detail: "unknown" });
@@ -1259,7 +1259,7 @@ test("a refund reported by the provider is taken back once, as far as the credit
   });
   await wallet.creditPayment({ paymentId: payment.id });
   const run = await hold(user, domain, 5000);
-  await settle(run, { status: "COMPLETE", internalCostCents: 400 }); // $50 spent, $50 left
+  await settle(run, { status: "PARTIAL", internalCostCents: 400 }); // €50 spent, €50 left
 
   assert.deepEqual(await wallet.applyProviderRefund({ paymentId: payment.id, cumulativeRefundedCents: 3000 }), { appliedCents: 3000, clawedBackCents: 3000 });
   assert.deepEqual(await wallet.applyProviderRefund({ paymentId: payment.id, cumulativeRefundedCents: 3000 }), { appliedCents: 0, clawedBackCents: 0 }, "the same report again");
@@ -1267,7 +1267,7 @@ test("a refund reported by the provider is taken back once, as far as the credit
   assert.equal(state.balanceCents, 2000);
   assert.equal(state.payments[0].status, "PAID");
 
-  // The whole payment is refunded at the provider, but only $20 of it is still unused.
+  // The whole payment is refunded at the provider, but only €20 of it is still unused.
   assert.deepEqual(await wallet.applyProviderRefund({ paymentId: payment.id, cumulativeRefundedCents: 10_000 }), { appliedCents: 7000, clawedBackCents: 2000 });
   state = await assertBooks(user.id);
   assert.equal(state.balanceCents, 0, "never below zero");
@@ -1342,10 +1342,10 @@ test("a card dispute takes the credit out; winning it brings the credit back", a
       ["Card dispute opened", true],
       ["Card dispute closed", true],
     ]);
-    assert.match(told[0].body, /^Your bank opened a dispute for your top-up of \$50\.00\. \$50\.00 of unused credit was taken off your balance until the bank decides\./);
+    assert.match(told[0].body, /^Your bank opened a dispute for your top-up of €50\.00\. €50\.00 of unused credit was taken off your balance until the bank decides\./);
     assert.match(
       told[1].body,
-      outcome === "won" ? /the payment stands\. \$50\.00 is back in your balance\.$/ : /your bank reversed the payment\. Credit that was taken off your balance for this dispute is not returned\.$/,
+      outcome === "won" ? /the payment stands\. €50\.00 is back in your balance\.$/ : /your bank reversed the payment\. Credit that was taken off your balance for this dispute is not returned\.$/,
     );
   }
 });
@@ -1379,14 +1379,14 @@ test("a manual adjustment adds credit with its own 42-day lot, or removes availa
     noticesFor(user.id, "adjustment").map((notice) => [notice.title, notice.body, notice.email, notice.href]),
     [
       [
-        "Support added $25.00 to your balance",
-        "Our support team added $25.00 to your balance. It can be used for 42 days. The reason given: Goodwill for a delayed run.",
+        "Support added €25.00 to your balance",
+        "Our support team added €25.00 to your balance. It can be used for 42 days. The reason given: Goodwill for a delayed run.",
         true,
         "/wallet",
       ],
       [
-        "Support removed $25.00 from your balance",
-        "Our support team removed $25.00 from your balance. The reason given: Correction of a double credit.",
+        "Support removed €25.00 from your balance",
+        "Our support team removed €25.00 from your balance. The reason given: Correction of a double credit.",
         true,
         "/wallet",
       ],
@@ -1395,7 +1395,7 @@ test("a manual adjustment adds credit with its own 42-day lot, or removes availa
 
   // A reason that already ends a sentence is not given a second full stop.
   await wallet.adjustWallet({ userId: user.id, amountCents: 1000, reason: "Sorry for the wait!", actor: "admin:test@e2e.test" });
-  assert.equal(noticesFor(user.id, "adjustment").at(-1).body, "Our support team added $10.00 to your balance. It can be used for 42 days. The reason given: Sorry for the wait!");
+  assert.equal(noticesFor(user.id, "adjustment").at(-1).body, "Our support team added €10.00 to your balance. It can be used for 42 days. The reason given: Sorry for the wait!");
 });
 
 test("a staff member cannot adjust their own balance, whichever way the account is recognised", async () => {

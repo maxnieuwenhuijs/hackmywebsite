@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { disconnect, prisma } from "../support/db.mjs";
 import { waitForApp } from "../support/http.mjs";
 import { inbox, waitForMail } from "../support/mail.mjs";
-import { claimRun, closeRuns, drainQueue, mustQueue, runCustomer, seededWorker, sleep, textOf, uploadReport } from "../support/runs.mjs";
+import { PRICE, claimRun, closeRuns, drainQueue, mustQueue, runCustomer, seededWorker, sleep, textOf, uploadReport } from "../support/runs.mjs";
 
 const worker = seededWorker();
 const created = [];
@@ -27,10 +27,10 @@ const walletOf = (userId) => prisma.wallet.findUniqueOrThrow({ where: { userId }
 const ledgerOf = (runId) => prisma.ledgerEntry.findMany({ where: { runId }, orderBy: { createdAt: "asc" } });
 const kinds = (rows) => rows.map((row) => [row.kind, row.amountCents]);
 
-/** Queue, claim and seal a run, ready to be completed. */
-async function sealed(prefix, { balanceCents = 5000, tier = "RECON", budgetUsd = 50 } = {}) {
+/** Queue a package from a balance of exactly its price (a Quick scan unless told otherwise), claim and seal it, ready to be completed. */
+async function sealed(prefix, { tier = "RECON", balanceCents = PRICE[tier] } = {}) {
   const customer = await runCustomer({ prefix, balanceCents });
-  const runId = await mustQueue(customer.client, { domainId: customer.domain.id, tier, budgetUsd });
+  const runId = await mustQueue(customer.client, { domainId: customer.domain.id, tier });
   created.push(runId);
   const claim = await claimRun(worker, runId);
   const upload = await uploadReport(worker, runId, claim.reportKey);
@@ -49,7 +49,7 @@ test("a clean result: the customer pays what we keep, the rest is credited back 
   const since = Date.now();
   const customer = await sealed("runs-clean");
 
-  // 240 cents of internal cost is a charge of $30.00. Clean: we keep $15.00.
+  // A completed Quick scan is charged its price, €249.00. Clean: we keep €15.00 and €234.00 comes back.
   const done = await worker.complete(customer.runId, {
     status: "COMPLETE",
     internalCostCents: 240,
@@ -66,22 +66,22 @@ test("a clean result: the customer pays what we keep, the rest is credited back 
   assert.deepEqual([run.status, run.chargedCents, run.internalCostCents, run.cleanCert], ["COMPLETE", 1500, 240, true]);
   assert.equal(run.findings.length, 3, "the short form of the findings is kept");
   const wallet = await walletOf(customer.user.id);
-  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [3500, 0]);
-  assert.deepEqual(kinds(await ledgerOf(customer.runId)), [["HOLD", -5000], ["RELEASE", 5000], ["CHARGE", -3000], ["CLEAN_CREDIT", 1500]]);
+  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [23_400, 0]);
+  assert.deepEqual(kinds(await ledgerOf(customer.runId)), [["HOLD", -24_900], ["RELEASE", 24_900], ["CHARGE", -24_900], ["CLEAN_CREDIT", 23_400]]);
 
   const page = await runPage(customer);
   assert.ok(page.includes("Clean result"), "the run page names the clean result");
   assert.ok(page.includes("Credited back"));
-  assert.ok(page.includes("We credited $15.00 back to your balance. This run cost you $15.00."));
+  assert.ok(page.includes("We credited €234.00 back to your balance. This run cost you €15.00."));
   assert.ok(!page.includes("under review"));
-  const credit = await waitForMail({ to: customer.user.email, subject: "Clean result: $15.00 credited back", since });
-  assert.match(credit.text, /credited \$15\.00 back to your balance/);
+  const credit = await waitForMail({ to: customer.user.email, subject: "Clean result: €234.00 credited back", since });
+  assert.match(credit.text, /credited €234\.00 back to your balance/);
   const audit = await prisma.auditLog.findFirstOrThrow({ where: { action: "run.finish", target: `run:${customer.runId}` } });
   assert.deepEqual([audit.meta.status, audit.meta.chargedCents, audit.meta.clean], ["COMPLETE", 1500, true]);
 });
 
 test("a result is clean only when the worker said so in its completion: complete coverage and its own list of findings", async () => {
-  // Each of these is a finished run with a sealed report and 240 cents of cost: a $30.00 charge unless it is clean.
+  // Each of these is a finished Quick scan with a sealed report: its €249.00 price unless it is clean, then €15.00.
   const cases = [
     ["coverage that is not complete", { coverage: { routesProbed: 12, complete: false }, findings: [] }, false],
     ["no coverage at all", { findings: [] }, false],
@@ -101,12 +101,12 @@ test("a result is clean only when the worker said so in its completion: complete
     assert.equal((await worker.progress(customer.runId, { internalCostCents: 100, findings: [], coverage: { complete: true } })).status, 200);
     const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 240, ...body });
     assert.equal(done.status, 200, what);
-    assert.equal(done.body.chargedCents, clean ? 1500 : 3000, what);
+    assert.equal(done.body.chargedCents, clean ? 1500 : PRICE.RECON, what);
     const run = await runRow(customer.runId);
     assert.equal(run.cleanCert, clean, `${what}: the clean mark on the run`);
     const page = await runPage(customer);
     assert.equal(page.includes("Credited back"), clean, `${what}: the run page`);
-    assert.equal((await walletOf(customer.user.id)).balanceCents, clean ? 3500 : 2000, what);
+    assert.equal((await walletOf(customer.user.id)).balanceCents, clean ? 23_400 : 0, what);
   }
 });
 
@@ -119,29 +119,29 @@ test("a PARTIAL result is never clean: the clean mark and the credit exist for C
   assert.ok(!(await runPage(partial)).includes("Clean result"));
 });
 
-test("a clean credit above $250 waits for staff, the full charge stands until then, and the run page says the credit is under review", async () => {
+test("a clean credit above €250 waits for staff, the full charge stands until then, and the run page says the credit is under review", async () => {
   await drainQueue();
   const since = Date.now();
-  const customer = await sealed("runs-review", { balanceCents: 50_000, tier: "PENTEST", budgetUsd: 400 });
+  const customer = await sealed("runs-review", { tier: "PENTEST" });
 
-  // 3,200 cents of internal cost is a charge of $400.00. Clean would keep $15.00 and credit $385.00: above $250.
+  // A completed Pentest is charged its price, €990.00. Clean would keep €15.00 and credit €975.00: above €250.
   const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 3200, coverage: { complete: true }, findings: [] });
-  assert.deepEqual(done.body, { status: "COMPLETE", chargedCents: 40_000, bundleId: customer.upload.body.bundleId });
+  assert.deepEqual(done.body, { status: "COMPLETE", chargedCents: 99_000, bundleId: customer.upload.body.bundleId });
   const run = await runRow(customer.runId);
-  assert.deepEqual([run.status, run.chargedCents, run.cleanCert], ["COMPLETE", 40_000, true]);
+  assert.deepEqual([run.status, run.chargedCents, run.cleanCert], ["COMPLETE", 99_000, true]);
   const wallet = await walletOf(customer.user.id);
-  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [10_000, 0]);
+  assert.deepEqual([wallet.balanceCents, wallet.heldCents], [0, 0]);
   const review = await prisma.refund.findFirstOrThrow({ where: { runId: customer.runId, reason: "clean_result" } });
-  assert.deepEqual([review.status, review.amountCents], ["pending_review", 38_500]);
-  assert.deepEqual(kinds(await ledgerOf(customer.runId)), [["HOLD", -40_000], ["RELEASE", 40_000], ["CHARGE", -40_000]]);
+  assert.deepEqual([review.status, review.amountCents], ["pending_review", 97_500]);
+  assert.deepEqual(kinds(await ledgerOf(customer.runId)), [["HOLD", -99_000], ["RELEASE", 99_000], ["CHARGE", -99_000]]);
 
   const page = await runPage(customer);
   assert.ok(page.includes("Credit under review"), "the chip");
-  assert.ok(page.includes("The credit of $385.00 is under review: a credit above $250.00 is checked by our team before it is added."));
-  assert.ok(page.includes("Until that is decided the charge of $400.00 stands."));
+  assert.ok(page.includes("The credit of €975.00 is under review: a credit above €250.00 is checked by our team before it is added."));
+  assert.ok(page.includes("Until that is decided the charge of €990.00 stands."));
   assert.ok(!page.includes("Credited back"));
   const mail = await waitForMail({ to: customer.user.email, subject: "Clean result credit is being checked", since });
-  assert.match(mail.text, /\$385\.00/);
+  assert.match(mail.text, /€975\.00/);
 });
 
 test("the moment the report is ready, the customer gets exactly one mail and one notice: the delivery mail with the code", async () => {
@@ -158,7 +158,7 @@ test("the moment the report is ready, the customer gets exactly one mail and one
     coverage: { complete: false },
     findings: [{ title: "Invoice of another account is readable", severity: "high", status: "confirmed", endpoint: "/api/invoices/1005" }],
   });
-  assert.deepEqual([done.body.status, done.body.chargedCents], ["COMPLETE", 3000]);
+  assert.deepEqual([done.body.status, done.body.chargedCents], ["COMPLETE", PRICE.RECON]);
 
   const delivery = await waitForMail({ to: customer.user.email, subject: `Sealed report ready for ${customer.domain.hostname}`, since });
   assert.match(delivery.text, /\b\d{3}[- ]?\d{3}\b|code/i, "the mail carries the delivery code");
@@ -197,22 +197,22 @@ test("heartbeats and progress reports that land in the middle of a settlement br
     ]);
 
     assert.equal(done.status, 200, `round ${round}: complete is answered, got ${done.status} ${JSON.stringify(done.body)}`);
-    assert.deepEqual([done.body.status, done.body.chargedCents], ["COMPLETE", 3000], `round ${round}`);
+    assert.deepEqual([done.body.status, done.body.chargedCents], ["COMPLETE", PRICE.RECON], `round ${round}`);
     const statuses = answers.map((answer) => answer.status);
     assert.ok(statuses.every((status) => status === 200 || status === 409), `round ${round}: no call fails, statuses ${[...new Set(statuses)].join(", ")}`);
 
     const run = await runRow(customer.runId);
-    assert.deepEqual([run.status, run.chargedCents, run.internalCostCents, run.leaseExpiresAt], ["COMPLETE", 3000, 240, null], `round ${round}: the run row is the settled one`);
+    assert.deepEqual([run.status, run.chargedCents, run.internalCostCents, run.leaseExpiresAt], ["COMPLETE", PRICE.RECON, 240, null], `round ${round}: the run row is the settled one`);
     assert.deepEqual(run.findings.map((finding) => finding.title), ["Real one"], `round ${round}: a late progress report does not overwrite the final findings`);
     const wallet = await walletOf(customer.user.id);
-    assert.deepEqual([wallet.balanceCents, wallet.heldCents], [2000, 0], `round ${round}: charged once`);
-    assert.deepEqual(kinds(await ledgerOf(customer.runId)), [["HOLD", -5000], ["RELEASE", 5000], ["CHARGE", -3000]], `round ${round}: one settlement in the ledger`);
+    assert.deepEqual([wallet.balanceCents, wallet.heldCents], [0, 0], `round ${round}: charged once`);
+    assert.deepEqual(kinds(await ledgerOf(customer.runId)), [["HOLD", -24_900], ["RELEASE", 24_900], ["CHARGE", -24_900]], `round ${round}: one settlement in the ledger`);
     assert.equal(await prisma.auditLog.count({ where: { action: "run.finish", target: `run:${customer.runId}` } }), 1, `round ${round}`);
 
     // And a second completion moves nothing.
     const again = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 400 });
     assert.equal(again.status, 409);
-    assert.equal((await walletOf(customer.user.id)).balanceCents, 2000);
+    assert.equal((await walletOf(customer.user.id)).balanceCents, 0);
   }
 });
 
@@ -222,13 +222,13 @@ test("a cost the portal cannot read is refused with 400 and settles nothing", as
   for (const cost of [-1, 12.5, "240", Number.MAX_SAFE_INTEGER, null]) {
     const answer = await worker.complete(customer.runId, { status: "COMPLETE", ...(cost === null ? {} : { internalCostCents: cost }) });
     if (cost === null) {
-      // No cost in the completion: what the run reported so far stands (nothing yet), so it settles at $0.
+      // No cost in the completion: a completed run costs its package price whatever it used.
       assert.equal(answer.status, 200);
-      assert.equal(answer.body.chargedCents, 0);
+      assert.equal(answer.body.chargedCents, PRICE.RECON);
     } else {
       assert.equal(answer.status, 400, `cost ${String(cost)}`);
       assert.equal((await runRow(customer.runId)).status, "REPORTING", "nothing was settled");
     }
   }
-  assert.deepEqual([(await walletOf(customer.user.id)).balanceCents, (await walletOf(customer.user.id)).heldCents], [5000, 0]);
+  assert.deepEqual([(await walletOf(customer.user.id)).balanceCents, (await walletOf(customer.user.id)).heldCents], [0, 0]);
 });

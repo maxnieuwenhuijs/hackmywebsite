@@ -2,8 +2,8 @@
 //
 // It claims a real queued run of the portal you point it at, reports a little
 // progress, uploads a sealed test report and completes the run. The customer is
-// charged for the cost it reports ($5.00). So it needs an explicit target and a
-// run you queued for this purpose:
+// charged the price of the run's package (a completed test costs its price, for a
+// Quick scan €249.00). So it needs an explicit target and a run you queued for this purpose:
 //
 //   WORKER_SMOKE_URL=http://localhost:3124 node --env-file=.env.local scripts/worker-smoke.mjs
 //

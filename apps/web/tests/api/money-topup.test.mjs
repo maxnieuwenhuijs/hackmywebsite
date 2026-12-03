@@ -46,7 +46,7 @@ const paymentsOf = (userId) => prisma.payment.findMany({ where: { userId }, orde
 
 /** Press a top-up button with chosen values and return what happened. */
 async function startCheckout(client, user, values = { amountCents: 5000 }) {
-  const form = "amountUsd" in values && !("amountCents" in values) ? 'name="amountUsd"' : 'name="amountCents"';
+  const form = "amountEur" in values && !("amountCents" in values) ? 'name="amountEur"' : 'name="amountCents"';
   const result = await postForm(client, "/wallet", form, values);
   const payment = (await paymentsOf(user.id)).at(-1) ?? null;
   const session = payment ? await fakeSessionFor(payment.id) : null;
@@ -62,7 +62,7 @@ test("the wallet offers Checkout and says so", { skip }, async () => {
   const { client } = await signedIn();
   const page = await readPage(client, "/wallet");
   assert.equal(page.status, 200);
-  assert.match(page.text, /Minimum \$50\. Secure checkout by Stripe\./);
+  assert.match(page.text, /Minimum €50\. Secure checkout by Stripe\./);
   assert.doesNotMatch(page.text, /Dev payment is enabled/);
   assert.match(page.text, /No transactions yet\./);
 });
@@ -109,7 +109,7 @@ test("starting a top-up creates our payment and a session for exactly that payme
   assert.equal(sent.customer_email, undefined);
   assert.equal((await fakeStripe("/__state")).customers.find((customer) => customer.id === account.stripeCustomerId)?.email, email);
   assert.equal(sent.client_reference_id, payment.id);
-  assert.deepEqual(sent.line_items.map((item) => [item.quantity, item.price_data.currency, item.price_data.unit_amount]), [["1", "usd", "5000"]]);
+  assert.deepEqual(sent.line_items.map((item) => [item.quantity, item.price_data.currency, item.price_data.unit_amount]), [["1", "eur", "5000"]]);
   const reference = { kind: "hmw_topup", paymentId: payment.id, userId: user.id, topupCents: "5000" };
   assert.deepEqual(sent.metadata, reference);
   assert.deepEqual(sent.payment_intent_data.metadata, reference);
@@ -146,11 +146,11 @@ test("paying credits the wallet once: balance, a 42-day lot, a TOPUP row, a noti
   assert.equal(paid.raw.receiptUrl, done.charge.receipt_url);
   assert.equal(paid.raw.checkoutUrl, null, "the checkout address is dropped once it is paid");
   const notices = await prisma.notification.findMany({ where: { userId: user.id, kind: "topup" } });
-  assert.deepEqual(notices.map((notice) => [notice.title, notice.body]), [["Balance added", "$200.00 was added to your balance. Unused credit expires after 42 days."]]);
+  assert.deepEqual(notices.map((notice) => [notice.title, notice.body]), [["Balance added", "€200.00 was added to your balance. Unused credit expires after 42 days."]]);
 
   const page = await readPage(client, "/wallet");
-  assert.match(page.text, /Available now \$200\.00/);
-  assert.match(page.text, /\$200\.00 left from \$200\.00 · stripe expires \d{2}\/\d{2}\/\d{4}/);
+  assert.match(page.text, /Available now €200\.00/);
+  assert.match(page.text, /€200\.00 left from €200\.00 · stripe expires \d{2}\/\d{2}\/\d{4}/);
   assert.match(page.text, /Paid/);
   assert.match(page.html, new RegExp(`href="${done.charge.receipt_url.replaceAll("/", "\\/")}"`), "the payment history links the receipt");
 });
@@ -225,12 +225,12 @@ test("a second press for the same amount within ten minutes goes back to the che
   assert.equal((await sessionsOf()).length, 5, "one session per checkout, none for the press that went back to an open one");
   assert.equal((await paymentsOf(user.id)).length, 5);
   const page = await readPage(client, "/wallet");
-  assert.equal(page.text.match(/\$50\.00 Not paid yet/g)?.length, 4, "the payment history has one line per checkout");
-  assert.equal(page.text.match(/\$200\.00 Not paid yet/g)?.length, 1);
+  assert.equal(page.text.match(/€50\.00 Not paid yet/g)?.length, 4, "the payment history has one line per checkout");
+  assert.equal(page.text.match(/€200\.00 Not paid yet/g)?.length, 1);
   assert.equal((await assertBooks(user.id)).balanceCents, 0, "opening checkouts credits nothing");
 });
 
-test("amounts a client can post: only $50 to $100,000 starts a checkout", { skip }, async () => {
+test("amounts a client can post: only €50 to €100,000 starts a checkout", { skip }, async () => {
   const { client, user } = await signedIn();
   const refused = [
     [{ amountCents: 1 }, "amount"],
@@ -239,9 +239,9 @@ test("amounts a client can post: only $50 to $100,000 starts a checkout", { skip
     [{ amountCents: "5000.5" }, "amount"],
     [{ amountCents: "abc" }, "amount"],
     [{ amountCents: 10_000_001 }, "max"],
-    [{ amountUsd: "49.99" }, "amount"],
-    [{ amountUsd: "1e5" }, "amount"],
-    [{ amountUsd: "100000.01" }, "max"],
+    [{ amountEur: "49.99" }, "amount"],
+    [{ amountEur: "1e5" }, "amount"],
+    [{ amountEur: "100000.01" }, "max"],
   ];
   for (const [values, code] of refused) {
     const result = await startCheckout(client, user, values);
@@ -250,8 +250,8 @@ test("amounts a client can post: only $50 to $100,000 starts a checkout", { skip
   assert.equal((await paymentsOf(user.id)).length, 0, "no payment was written for a refused amount");
 
   const page = await readPage(client, "/wallet?error=amount");
-  assert.match(page.text, /Enter an amount of at least \$50\./);
-  assert.match((await readPage(client, "/wallet?error=max")).text, /A single top-up can be at most \$100,000\./);
+  assert.match(page.text, /Enter an amount of at least €50\./);
+  assert.match((await readPage(client, "/wallet?error=max")).text, /A single top-up can be at most €100,000\./);
 });
 
 test("the eleventh attempt in ten minutes is refused before anything reaches Stripe", { skip }, async () => {
@@ -269,7 +269,7 @@ test("the eleventh attempt in ten minutes is refused before anything reaches Str
 
 test("a custom amount with cents is charged and credited to the cent", { skip }, async () => {
   const { client, user } = await signedIn();
-  const { payment, session } = await startCheckout(client, user, { amountUsd: "250.50" });
+  const { payment, session } = await startCheckout(client, user, { amountEur: "250.50" });
   assert.equal(payment.amountCents, 25_050);
   assert.equal(session.amount_total, 25_050);
   await fakeStripe(`/__sessions/${session.id}/complete`, { method: "POST", body: {} });
@@ -301,7 +301,7 @@ test("back before the webhook: the return page asks Stripe itself and the late w
   const page = await readPage(client, `/wallet?topup=success&payment=${payment.id}`);
   assert.match(page.text, new RegExp(ADDED.replaceAll(".", "\\.")));
   assert.doesNotMatch(page.html, /http-equiv="refresh"/i);
-  assert.match(page.text, /Available now \$50\.00/);
+  assert.match(page.text, /Available now €50\.00/);
   let state = await assertBooks(user.id);
   assert.equal(state.balanceCents, 5000);
 
@@ -339,7 +339,7 @@ test("the success address alone proves nothing: no banner without a paid payment
     assert.equal(page.status, 200, path);
     assert.doesNotMatch(page.text, /Balance added/, path);
     assert.doesNotMatch(page.text, /Confirming your payment/, path);
-    assert.match(page.text, /Available now \$0\.00/, path);
+    assert.match(page.text, /Available now €0\.00/, path);
   }
   assert.equal((await assertBooks(user.id)).balanceCents, 0);
   assert.equal((await assertBooks(other.user.id)).balanceCents, 5000, "the other customer's payment is untouched");

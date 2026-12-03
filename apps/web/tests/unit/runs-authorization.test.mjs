@@ -19,6 +19,11 @@ const PINNED = {
     standard: "b9466055221237eb12a8a45b855ae0a704d9a5e7047f435236392d11c3c8a868",
     deep: "675235d8c6ce4a7aa27db9fa00c7ccaf8483c2e2c1c0f04a05d45c80ad9d0d6d",
   },
+  // Fixed packages in euros: the package and its price replace the budget cap the customer chose.
+  "2026-12-03.1": {
+    standard: "0948f55675ac294620c3218b0417d3c0346e6cb2891cef7de019e580225fb72c",
+    deep: "675235d8c6ce4a7aa27db9fa00c7ccaf8483c2e2c1c0f04a05d45c80ad9d0d6d",
+  },
 };
 
 test("the statement for Recon and Pentest is the standard clause alone", () => {
@@ -44,8 +49,10 @@ test("Deep adds the explicit consent for tests that change data, as its own clau
 test("the statement says what it must say", () => {
   assert.match(STANDARD_AUTHORIZATION, /own the selected domain or I am authorized to act for its owner/);
   assert.match(STANDARD_AUTHORIZATION, /I authorize hackmywebsite\.ai/);
-  assert.match(STANDARD_AUTHORIZATION, /up to the cap/);
-  assert.match(STANDARD_AUTHORIZATION, /also when I cancel/);
+  assert.match(STANDARD_AUTHORIZATION, /in the package I selected/);
+  assert.match(STANDARD_AUTHORIZATION, /a completed assessment costs that price/);
+  assert.match(STANDARD_AUTHORIZATION, /that I cancel while it is running costs the work done, up to that price/);
+  assert.doesNotMatch(STANDARD_AUTHORIZATION, /budget cap/, "no budget is chosen any more");
   assert.match(DEEP_AUTHORIZATION, /explicitly consent to tests that change data/);
   for (const text of [STANDARD_AUTHORIZATION, DEEP_AUTHORIZATION]) {
     assert.ok(!text.includes("—"), "no em dash");

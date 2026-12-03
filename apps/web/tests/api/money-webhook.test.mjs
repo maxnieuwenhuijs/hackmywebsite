@@ -146,8 +146,8 @@ test("the account and the amount come from our payment, not from what the sessio
   const underpaid = await postStripeWebhook({ event: completed(paidSessionFor(victim.payment, { amount_total: 100, amount_subtotal: 100 })) });
   assert.deepEqual([underpaid.body.result, underpaid.body.reason], ["rejected", "underpaid"]);
 
-  const euros = await postStripeWebhook({ event: completed(paidSessionFor(victim.payment, { currency: "eur" })) });
-  assert.deepEqual([euros.body.result, euros.body.reason], ["rejected", "currency"]);
+  const dollars = await postStripeWebhook({ event: completed(paidSessionFor(victim.payment, { currency: "usd" })) });
+  assert.deepEqual([dollars.body.result, dollars.body.reason], ["rejected", "currency"]);
 
   const free = await postStripeWebhook({ event: completed(paidSessionFor(victim.payment, { payment_status: "no_payment_required" })) });
   assert.deepEqual([free.body.result, free.body.reason], ["rejected", "no-payment"]);
@@ -178,7 +178,7 @@ test("sessions that are not ours are acknowledged and left alone", { skip }, asy
   assert.deepEqual([foreign.status, foreign.body], [200, { received: true, result: "ignored", reason: "not-ours" }]);
 
   const noMetadata = await postStripeWebhook({
-    event: completed({ id: `cs_live_${randomUUID()}`, object: "checkout.session", payment_status: "paid", amount_total: 9900, currency: "usd", metadata: null }),
+    event: completed({ id: `cs_live_${randomUUID()}`, object: "checkout.session", payment_status: "paid", amount_total: 9900, currency: "eur", metadata: null }),
   });
   assert.equal(noMetadata.body.reason, "not-ours");
 
@@ -189,7 +189,7 @@ test("sessions that are not ours are acknowledged and left alone", { skip }, asy
       object: "checkout.session",
       payment_status: "paid",
       amount_total: 5000,
-      currency: "usd",
+      currency: "eur",
       metadata: { kind: "hmw_topup", paymentId: "payment-that-does-not-exist", userId: "nobody", topupCents: "5000" },
     }),
   });
@@ -301,7 +301,7 @@ test("a refund made at Stripe takes the unused credit back, once per report", { 
 
 test("a refund that fails at the bank later gives the credit back, once, whichever event reports it", { skip }, async () => {
   const { user, payment } = await paid(10_000);
-  // Refunded in Stripe's dashboard: $40 of unused credit goes.
+  // Refunded in Stripe's dashboard: €40 of unused credit goes.
   await postStripeWebhook({ event: stripeEvent("charge.refunded", chargeFor(payment, { amountRefunded: 4000 })) });
   assert.equal((await assertBooks(user.id)).balanceCents, 6000);
 
@@ -387,7 +387,7 @@ test("refund events that are not failures, not ours or not on record move no mon
 
 test("a card dispute takes the credit out; a won dispute returns it; each step once", { skip }, async () => {
   const { user, payment } = await paid();
-  const dispute = { id: `dp_test_${randomUUID()}`, object: "dispute", amount: 5000, currency: "usd", charge: "ch_test_1", payment_intent: payment.paymentIntentId, status: "needs_response" };
+  const dispute = { id: `dp_test_${randomUUID()}`, object: "dispute", amount: 5000, currency: "eur", charge: "ch_test_1", payment_intent: payment.paymentIntentId, status: "needs_response" };
   const opened = await postStripeWebhook({ event: stripeEvent("charge.dispute.created", dispute) });
   assert.deepEqual([opened.status, opened.body.result, opened.body.changed, opened.body.cents], [200, "dispute-opened", true, 5000]);
   assert.equal((await postStripeWebhook({ event: stripeEvent("charge.dispute.created", dispute) })).body.changed, false);
@@ -407,7 +407,7 @@ test("a card dispute takes the credit out; a won dispute returns it; each step o
 
 test("a lost dispute keeps the credit out and marks the payment refunded", { skip }, async () => {
   const { user, payment } = await paid();
-  const dispute = { id: `dp_test_${randomUUID()}`, object: "dispute", amount: 5000, currency: "usd", charge: "ch_test_1", payment_intent: payment.paymentIntentId, status: "needs_response" };
+  const dispute = { id: `dp_test_${randomUUID()}`, object: "dispute", amount: 5000, currency: "eur", charge: "ch_test_1", payment_intent: payment.paymentIntentId, status: "needs_response" };
   await postStripeWebhook({ event: stripeEvent("charge.dispute.created", dispute) });
   const lost = await postStripeWebhook({ event: stripeEvent("charge.dispute.closed", { ...dispute, status: "lost" }) });
   assert.deepEqual([lost.body.result, lost.body.changed], ["dispute-lost", true]);

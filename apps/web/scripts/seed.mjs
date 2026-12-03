@@ -31,10 +31,10 @@ const demo = await prisma.user.upsert({
 await prisma.wallet.upsert({ where: { userId: demo.id }, update: {}, create: { userId: demo.id } });
 const demoCredit = await seedDemoCredit(demo.id);
 
-// The demo customer has $500 to spend. The credit is written the way a real top-up
+// The demo customer has €500 to spend. The credit is written the way a real top-up
 // writes it (src/lib/wallet.ts): a paid Payment, a 42-day CreditLot tied to it, a
 // TOPUP ledger row and a wallet increment, so the wallet page, the ledger and the
-// books check agree. Running the seed again only fills the wallet back up to $500.
+// books check agree. Running the seed again only fills the wallet back up to €500.
 async function seedDemoCredit(userId) {
   const TARGET_CENTS = 50_000;
   const DAY_MS = 24 * 60 * 60 * 1000;

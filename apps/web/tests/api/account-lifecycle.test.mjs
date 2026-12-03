@@ -15,8 +15,8 @@
 // "Your account is scheduled for deletion on <date 7 days later>. Sign in before then to cancel.", with a
 // button to cancel while signed in. Staff export the customer's data, record their checks (mailbox control,
 // open runs, abuse cases, invoices) and the decision about unused credit: purchased credit goes back to the
-// card when it is at least $50 and no abuse case is open, otherwise it is forfeited and the ledger says why;
-// the owner (the Admin role) may override, and a refund above $100 waits for a second admin. After the 7
+// card when it is at least €50 and no abuse case is open, otherwise it is forfeited and the ledger says why;
+// the owner (the Admin role) may override, and a refund above €100 waits for a second admin. After the 7
 // days the accounts job deletes domains, runs, reports with their files and keys, zeroes the wallet and
 // removes the personal data of the account row, which stays, anonymised, for what must be kept: invoices,
 // credit notes, payments, refunds and ledger rows with a legal-basis flag of 7 years, ownership proofs and
@@ -551,7 +551,7 @@ test(
     const client = new Client();
     await client.loginAs(email);
 
-    // A paid top-up of $80 with its Stripe invoice: purchased credit of at least $50.
+    // A paid top-up of €80 with its Stripe invoice: purchased credit of at least €50.
     const { session } = await startCheckout(client, user, 8_000);
     const paid = await pay(session, DUTCH_CONSUMER);
     assert.equal(paid.results.find((result) => result.type === "checkout.session.completed")?.body?.result, "credited");
@@ -615,8 +615,8 @@ test(
     const verified = await replayForm(ops, verify, { mailbox: "session", note: "Asked from the signed-in account", confirm: true });
     assert.equal(verified.location, `${page}?ok=deletion-verified#deletion`);
 
-    // 3. The decision: $80 of purchased credit and no abuse case, so it goes back to the card.
-    assert.match((await readPage(ops, page)).text, /The rule: refund \$80\.00 to the card\./);
+    // 3. The decision: €80 of purchased credit and no abuse case, so it goes back to the card.
+    assert.match((await readPage(ops, page)).text, /The rule: refund €80\.00 to the card\./);
     const decide = await staffForm(ops, user.id, "data-decide-deletion");
     const decided = await replayForm(ops, decide, { confirm: true });
     assert.equal(decided.location, `${page}?ok=deletion-refunded#deletion`);
@@ -706,8 +706,8 @@ test(
   },
 );
 
-test("S3a: below $50 the credit is forfeited and the ledger says why; an open abuse case forfeits too unless the owner overrides, a refund above $100 waits for a second admin, and the deletion waits for both", async () => {
-  // A staff-logged request for $30 of purchased credit: below $50.
+test("S3a: below €50 the credit is forfeited and the ledger says why; an open abuse case forfeits too unless the owner overrides, a refund above €100 waits for a second admin, and the deletion waits for both", async () => {
+  // A staff-logged request for €30 of purchased credit: below €50.
   const { user: small } = await customer("s3a-small", { balanceCents: 3_000 });
   const since = Date.now();
   const log = await staffForm(ops, small.id, "data-log-deletion");
@@ -719,7 +719,7 @@ test("S3a: below $50 the credit is forfeited and the ledger says why; an open ab
   assert.ok(told.text.includes(scheduledSentence(smallDeletion.scheduledFor)));
 
   await checkAsStaff(small.id, "mail");
-  assert.match((await readPage(ops, customerPage(small.id))).text, /The rule: forfeit \$30\.00\. The purchased credit left is below \$50\./);
+  assert.match((await readPage(ops, customerPage(small.id))).text, /The rule: forfeit €30\.00\. The purchased credit left is below €50\./);
   const decideSmall = await staffForm(ops, small.id, "data-decide-deletion");
   assert.equal((await replayForm(ops, decideSmall, { confirm: true })).location, `${customerPage(small.id)}?ok=deletion-decided#deletion`);
   await coolingOffPassed(smallDeletion.id);
@@ -729,9 +729,9 @@ test("S3a: below $50 the credit is forfeited and the ledger says why; an open ab
   assert.equal(smallBooks.balanceCents, 0);
   const forfeit = smallBooks.ledger.at(-1);
   assert.equal(forfeit.amountCents, -3_000);
-  assert.match(String(forfeit.meta?.reason), /below \$50/, "the ledger records why");
+  assert.match(String(forfeit.meta?.reason), /below €50/, "the ledger records why");
 
-  // $250 of purchased credit with an open abuse case: the rule forfeits it.
+  // €250 of purchased credit with an open abuse case: the rule forfeits it.
   const { user: large } = await customer("s3a-large", { balanceCents: 25_000 });
   const ticket = await prisma.abuseTicket.create({
     data: { reference: unique("AB-S3A").toUpperCase(), receivedAt: new Date(), channel: "email", sender: "soc@reporter.e2e.test", nature: "scan", userId: large.id, createdBy: "admin:fixture" },
@@ -742,7 +742,7 @@ test("S3a: below $50 the credit is forfeited and the ledger says why; an open ab
   assert.equal((await postForm(client, "/account", "data-delete-account", { confirm: "on" })).location, "/account?ok=delete-requested");
   const largeDeletion = await latestDeletion(large.id);
   await checkAsStaff(large.id, "session");
-  assert.match((await readPage(ops, customerPage(large.id))).text, /The rule: forfeit \$250\.00\. An abuse case is open for this account\./);
+  assert.match((await readPage(ops, customerPage(large.id))).text, /The rule: forfeit €250\.00\. An abuse case is open for this account\./);
 
   // Only the owner overrides the rule: Ops is refused, the Admin role overrides it to a refund.
   const admin = await adminClient(TEST.adminEmail);

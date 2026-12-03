@@ -8,12 +8,12 @@
 //   OPS      OPS_EMAILS      also the operational actions (stop runs, holds, quarantine,
 //                            verification decisions, mail, switching a worker off and on, a
 //                            customer's change of sign-in address, the steps of an account
-//                            deletion) and the money actions up to $100
+//                            deletion) and the money actions up to €100
 //   ADMIN    ADMIN_EMAILS    everything: settings (workers, address ranges), approving money
-//                            actions above $100, overriding the refund rule of a deletion and
+//                            actions above €100, overriding the refund rule of a deletion and
 //                            resetting another staff member's second factor
 //
-// Above $100 a refund, a manual adjustment (either way) or a clean-result credit is a request:
+// Above €100 a refund, a manual adjustment (either way) or a clean-result credit is a request:
 // a member of staff with the Ops or Admin role asks, a different person with the Admin role
 // approves, and only then does money move (src/lib/money-approvals.ts). Nobody approves their own
 // request.
@@ -117,7 +117,7 @@ export const STAFF_ACTIONS = {
   "worker.rotate_token": "ADMIN",
   "worker.egress.update": "ADMIN",
 
-  // Money. Refunds, adjustments and approving a clean-result credit act at once up to $100 and
+  // Money. Refunds, adjustments and approving a clean-result credit act at once up to €100 and
   // become a request above it. Re-sync, a handled failed refund and declining a credit move nothing.
   "payment.refund": "OPS",
   "wallet.adjust": "OPS",
@@ -134,7 +134,7 @@ export const STAFF_ACTIONS = {
   "account.email.cancel": "OPS",
 
   // The deletion of a customer account (S3a): logging a request for the customer, the export of the customer's
-  // data, the checks, the decision about unused credit (a refund above $100 still waits for a second admin) and
+  // data, the checks, the decision about unused credit (a refund above €100 still waits for a second admin) and
   // cancelling. Only the owner overrides the refund rule: the Admin role.
   "account.delete.request": "OPS",
   "account.export": "OPS",
@@ -216,17 +216,17 @@ export const STAFF_ACTION_LABELS: Record<StaffAction, string> = {
 
 // ---------------------------------------------------------------- the second approver
 
-/** Money actions above this amount, either way, wait for a second approver. The wallet is in US dollars. */
+/** Money actions above this amount, either way, wait for a second approver. The wallet is in euros. */
 export const SECOND_APPROVER_ABOVE_CENTS = 10_000;
 
-/** True when a money action of this amount needs a second person. $100.00 itself acts at once. */
+/** True when a money action of this amount needs a second person. €100.00 itself acts at once. */
 export function needsSecondApprover(amountCents: number): boolean {
   return Math.abs(amountCents) > SECOND_APPROVER_ABOVE_CENTS;
 }
 
-/** The threshold as the console writes it: "$100". */
+/** The threshold as the console writes it: "€100". */
 export function formatThreshold(): string {
-  return `$${(SECOND_APPROVER_ABOVE_CENTS / 100).toLocaleString("en-US")}`;
+  return `€${(SECOND_APPROVER_ABOVE_CENTS / 100).toLocaleString("en-US")}`;
 }
 
 /** A request that nobody decided within this time lapses: it can no longer be approved. */

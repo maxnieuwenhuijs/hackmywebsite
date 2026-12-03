@@ -8,11 +8,12 @@ import { createHash } from "node:crypto";
 // tests/unit/runs-authorization.test.mjs pins the hash of the current version and
 // fails when the words change without a new version.
 
-export const AUTHORIZATION_VERSION = "2026-12-02.1";
+// 2026-12-03.1: fixed packages in euros (packages.ts) replace the budget cap the customer chose.
+export const AUTHORIZATION_VERSION = "2026-12-03.1";
 
 /** Accepted for every tier. */
 export const STANDARD_AUTHORIZATION =
-  "I own the selected domain or I am authorized to act for its owner. I authorize hackmywebsite.ai to run this security assessment against that domain and its www host, at the depth and within the budget cap I selected. I understand that the test traffic comes from the scanner addresses hackmywebsite.ai publishes, and that I pay for the work done, up to the cap, also when I cancel an assessment that is running.";
+  "I own the selected domain or I am authorized to act for its owner. I authorize hackmywebsite.ai to run this security assessment against that domain and its www host, in the package I selected. I understand that the test traffic comes from the scanner addresses hackmywebsite.ai publishes, and that the price of the package is held when the assessment is queued: a completed assessment costs that price, and one that ends early with a partial result or that I cancel while it is running costs the work done, up to that price.";
 
 /** Accepted on top of the standard statement, in its own box, for a Deep run only. */
 export const DEEP_AUTHORIZATION =

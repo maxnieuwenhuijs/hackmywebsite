@@ -1,8 +1,9 @@
 import { randomUUID } from "node:crypto";
-import type { Payment, Prisma, Refund, Run, Wallet } from "@prisma/client";
+import type { Payment, Prisma, Refund, Run, TestOrder, Wallet } from "@prisma/client";
 import { audit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { chargedCents, walletShareOfCard } from "@/lib/invoice-core";
+import { packageForTier, testLabel } from "@/lib/packages";
 import {
   HOLD_RELEASE_GRACE_DAYS,
   MAX_TOPUP_CENTS,
@@ -12,7 +13,7 @@ import {
   computeSettlement,
   creditExpiryDate,
   dueLotReminders,
-  formatUsd,
+  formatEur,
   internalCapCents,
   planHoldRelease,
   planLotConsumption,
@@ -80,7 +81,9 @@ export type WalletErrorCode =
   | "REASON_REQUIRED"
   | "APPROVAL_NOT_PENDING"
   | "INVOICE_PENDING"
-  | "ACCOUNT_CLOSING";
+  | "ACCOUNT_CLOSING"
+  | "ORDER_NOT_FOUND"
+  | "ORDER_CLOSED";
 
 /** A refusal with a reason the caller can show. Check with isWalletError(), not instanceof. */
 export class WalletError extends Error {
@@ -329,8 +332,8 @@ async function cardRefundedOnCard(tx: Tx, paymentId: string): Promise<number> {
 
 /** The notice of a card refund that is on its way: the credit, and what reaches the card when that includes VAT. */
 function refundSentBody(amountCents: number, cardCents: number | null | undefined): string {
-  const withVat = cardCents && cardCents !== amountCents ? `, ${formatUsd(cardCents)} with the VAT you paid on it` : "";
-  return `${formatUsd(amountCents)} of unused credit is on its way back to your card${withVat}. Your bank decides how fast it shows up.`;
+  const withVat = cardCents && cardCents !== amountCents ? `, ${formatEur(cardCents)} with the VAT you paid on it` : "";
+  return `${formatEur(amountCents)} of unused credit is on its way back to your card${withVat}. Your bank decides how fast it shows up.`;
 }
 
 /**
@@ -355,7 +358,7 @@ function tellExpired(userId: string, cents: number) {
     userId,
     kind: "credit_expired",
     title: "Credit expired",
-    body: `${formatUsd(cents)} of unused credit passed its 42 days and was removed from your balance.`,
+    body: `${formatEur(cents)} of unused credit passed its 42 days and was removed from your balance.`,
     href: "/wallet",
   });
 }
@@ -371,7 +374,7 @@ function supportAddress() {
 // ------------------------------------------------------- the second approver
 
 /**
- * A money action above $100 that a second person approved (S3d, src/lib/money-approvals.ts).
+ * A money action above €100 that a second person approved (S3d, src/lib/money-approvals.ts).
  * refundPayment, adjustWallet and decideCleanCredit take it as `approval`, with the approver as
  * `actor`: the request is claimed in the same transaction as the money, so either both happen or
  * neither does, and only one approval of a request ever moves money.
@@ -453,9 +456,16 @@ export async function creditPayment(input: {
       const payment = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
       return { credited: false, payment, availableCents: availableCents(wallet) };
     }
+    // The payment of a test (test-orders.ts) is credited like a top-up, and its ledger row names the test.
+    const order = await tx.testOrder.findUnique({ where: { paymentId: found.id }, select: { id: true, tier: true, host: true } });
+    const sold = order ? packageForTier(order.tier) : null;
     await addLot(tx, { userId: found.userId, cents: found.amountCents, source: found.provider, paymentId: found.id });
     await post(tx, wallet, [
-      { kind: "TOPUP", amountCents: found.amountCents, meta: { paymentId: found.id, provider: found.provider } },
+      {
+        kind: "TOPUP",
+        amountCents: found.amountCents,
+        meta: { paymentId: found.id, provider: found.provider, ...(order ? { orderId: order.id, test: sold ? testLabel(sold, order.host) : order.host } : {}) },
+      },
     ]);
     const payment = await tx.payment.findUniqueOrThrow({ where: { id: found.id } });
     return { credited: true, payment, availableCents: availableCents(wallet) };
@@ -473,8 +483,8 @@ export async function creditTopup(input: {
   providerId: string;
   meta?: Record<string, unknown>;
 }): Promise<Payment> {
-  if (!Number.isInteger(input.cents) || input.cents < MIN_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Minimum top-up is $50");
-  if (input.cents > MAX_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Maximum top-up is $100,000");
+  if (!Number.isInteger(input.cents) || input.cents < MIN_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Minimum top-up is €50");
+  if (input.cents > MAX_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Maximum top-up is €100,000");
   await ensureWallet(input.userId);
   let payment = await prisma.payment.findUnique({ where: { providerId: input.providerId } });
   if (!payment) {
@@ -515,8 +525,8 @@ export async function openTopupPayment(input: {
   provider: string;
   reuseWithinMs: number;
 }): Promise<{ payment: Payment; reused: boolean }> {
-  if (!Number.isInteger(input.cents) || input.cents < MIN_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Minimum top-up is $50");
-  if (input.cents > MAX_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Maximum top-up is $100,000");
+  if (!Number.isInteger(input.cents) || input.cents < MIN_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Minimum top-up is €50");
+  if (input.cents > MAX_TOPUP_CENTS) throw new WalletError("INVALID_AMOUNT", "Maximum top-up is €100,000");
   return withWallet(input.userId, async (tx) => {
     await refuseClosingAccount(tx, input.userId);
     if (input.reuseWithinMs > 0) {
@@ -530,7 +540,9 @@ export async function openTopupPayment(input: {
         },
         orderBy: { createdAt: "desc" },
       });
-      if (recent) return { payment: recent, reused: true };
+      // The checkout of a test is that test's own (openTestOrder): a top-up never goes back to it.
+      const ofTest = recent ? await tx.testOrder.findUnique({ where: { paymentId: recent.id }, select: { id: true } }) : null;
+      if (recent && !ofTest) return { payment: recent, reused: true };
     }
     const payment = await tx.payment.create({
       data: {
@@ -547,8 +559,53 @@ export async function openTopupPayment(input: {
 }
 
 /**
+ * The payment and the order of a test that is paid with a checkout of its own (test-orders.ts), written
+ * together under the wallet lock: an order never exists without its payment, and a payment of a test never
+ * without its order, so whoever learns first that it was paid (the webhook, the return page, the credits job)
+ * finds the test to queue. The amount is the package price. Refused for an account whose deletion is scheduled.
+ */
+export async function openTestOrder(input: {
+  userId: string;
+  provider: string;
+  cents: number;
+  domainId: string;
+  host: string;
+  tier: "RECON" | "PENTEST" | "DEEP";
+  authorization: Record<string, unknown>;
+}): Promise<{ payment: Payment; order: TestOrder }> {
+  if (budgetProblem(input.cents)) throw new WalletError("BUDGET_OUT_OF_RANGE", "The price of a test must be between €50 and €10,000");
+  return withWallet(input.userId, async (tx) => {
+    await refuseClosingAccount(tx, input.userId);
+    const payment = await tx.payment.create({
+      data: {
+        userId: input.userId,
+        provider: input.provider,
+        providerId: `pending_${randomUUID()}`,
+        amountCents: input.cents,
+        status: "PENDING",
+        raw: { stage: "creating", purpose: "test" },
+      },
+    });
+    const order = await tx.testOrder.create({
+      data: {
+        userId: input.userId,
+        domainId: input.domainId,
+        host: input.host,
+        tier: input.tier,
+        priceCents: input.cents,
+        paymentId: payment.id,
+        status: "pending",
+        authorization: input.authorization as Prisma.InputJsonValue,
+      },
+    });
+    return { payment, order };
+  });
+}
+
+/**
  * Close a payment that will never be paid (checkout expired, cancelled or failed).
  * Only a PENDING payment changes, and a FAILED payment can never be credited later.
+ * The order of a test paid with it is cancelled with it.
  */
 export async function failPayment(input: { paymentId: string; reason: string }): Promise<{ changed: boolean }> {
   const found = await prisma.payment.findUnique({ where: { id: input.paymentId } });
@@ -560,8 +617,14 @@ export async function failPayment(input: { paymentId: string; reason: string }):
       where: { id: found.id, status: "PENDING" },
       data: { status: "FAILED", raw: raw as Prisma.InputJsonValue },
     });
+    if (closed.count === 1) await cancelOrderOf(tx, found.id, input.reason);
     return { changed: closed.count === 1 };
   });
+}
+
+/** The order of a test whose payment will never be paid is cancelled: nothing was taken, nothing is queued. */
+async function cancelOrderOf(tx: Tx, paymentId: string, reason: string): Promise<void> {
+  await tx.testOrder.updateMany({ where: { paymentId, status: "pending", runId: null }, data: { status: "cancelled", failReason: reason.slice(0, 190) } });
 }
 
 /**
@@ -604,11 +667,16 @@ export async function topUpDev(userId: string, cents: number) {
 // --------------------------------------------------------------------- holds
 
 /**
- * Queue a run and hold its budget cap, or refuse. The check and the hold happen
+ * Queue a run and hold the price of its package, or refuse. The check and the hold happen
  * under the wallet lock, so parallel requests cannot hold more than is there.
  * Credit that has expired is taken off first: it cannot pay for a new run.
  * `inTx` runs in the same transaction, for rows that must exist with the run. It must
  * write through its `tx` only: the transaction can be run again after a deadlock.
+ *
+ * With `orderId` the run is the test of a paid order (test-orders.ts) and is claimed for it in the
+ * same transaction: an order that has a run already, or that is no longer pending, is refused
+ * (ORDER_CLOSED) before anything is written. Every claim of an order happens here, under the lock of
+ * its owner's wallet, so two callers that learn of the payment at the same moment queue one run.
  */
 export async function createRunWithHold(input: {
   userId: string;
@@ -620,14 +688,21 @@ export async function createRunWithHold(input: {
   aggressive: boolean;
   customerBudgetCents: number;
   internalCapCents: number;
+  orderId?: string;
   inTx?: (tx: Prisma.TransactionClient, run: Run) => Promise<void>;
 }): Promise<Run> {
   if (budgetProblem(input.customerBudgetCents)) {
-    throw new WalletError("BUDGET_OUT_OF_RANGE", "The budget must be between $50 and $10,000");
+    throw new WalletError("BUDGET_OUT_OF_RANGE", "The price of a test must be between €50 and €10,000");
   }
   const cap = internalCapCents(input.customerBudgetCents);
   let expiredCents = 0;
   const queued = await withWallet(input.userId, async (tx, wallet) => {
+    expiredCents = 0;
+    if (input.orderId) {
+      const order = await tx.testOrder.findUnique({ where: { id: input.orderId }, select: { userId: true, runId: true, status: true } });
+      if (!order || order.userId !== input.userId) throw new WalletError("ORDER_NOT_FOUND", "Order not found");
+      if (order.runId || order.status !== "pending") throw new WalletError("ORDER_CLOSED", "This order has no test left to queue");
+    }
     await refuseClosingAccount(tx, input.userId);
     expiredCents = (await applyExpiry(tx, wallet, new Date())).expiredCents;
     if (wallet.balanceCents - wallet.heldCents < input.customerBudgetCents) {
@@ -662,9 +737,16 @@ export async function createRunWithHold(input: {
         kind: "HOLD",
         amountCents: -input.customerBudgetCents,
         runId: run.id,
-        meta: { tier: input.tier, budgetCents: input.customerBudgetCents },
+        meta: { tier: input.tier, budgetCents: input.customerBudgetCents, ...(input.orderId ? { orderId: input.orderId } : {}) },
       },
     ]);
+    if (input.orderId) {
+      const claimed = await tx.testOrder.updateMany({
+        where: { id: input.orderId, runId: null, status: "pending" },
+        data: { runId: run.id, status: "queued", failReason: null },
+      });
+      if (claimed.count !== 1) throw new WalletError("ORDER_CLOSED", "This order has no test left to queue");
+    }
     if (input.inTx) await input.inTx(tx, run);
     return run;
   });
@@ -702,14 +784,15 @@ export type SettleRunResult = {
  *
  * In one transaction: lock the wallet, move the run from QUEUED, RUNNING, REPORTING
  * or PENDING_VERIFICATION to the final status (a compare-and-set, so a repeat finds
- * nothing to move), release the hold, charge min(cap, ceil(cost x 12.5)) for a
- * metered status, apply the clean-result credit, take the charge out of the oldest
- * credit lots and write RELEASE, CHARGE and CLEAN_CREDIT rows.
+ * nothing to move), release the hold, charge what pricing.computeSettlement says (the
+ * package price for COMPLETE, the work done for PARTIAL and CANCELLED), apply the
+ * clean-result credit, take the charge out of the credit lots (those of the test's own
+ * payment first, then the oldest) and write RELEASE, CHARGE and CLEAN_CREDIT rows.
  *
  * A repeat, or a run that was already finished, returns settled: false and moves no money.
  *
  * chargedCents is what the customer pays for the run after a credit that was applied
- * now. A clean-result credit above $250 is not applied: it becomes a Refund row with
+ * now. A clean-result credit above €250 is not applied: it becomes a Refund row with
  * status pending_review and the full charge stands until an admin decides.
  *
  * The run row gets: status, chargedCents, internalCostCents, cleanCert (COMPLETE only),
@@ -787,8 +870,11 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
     });
     if (moved.count !== 1) return unsettled(await tx.run.findUniqueOrThrow({ where: { id: current.id } }));
 
+    // A test that was paid with a checkout of its own is charged from that payment first, so its invoice
+    // and what is left of it (a refund, a credit note) stay with that test.
+    const order = await tx.testOrder.findUnique({ where: { runId: current.id }, select: { paymentId: true } });
     const charged: LotShare[] = [];
-    const unallocated = await takeFromLots(tx, current.userId, plan.netChargeCents, null, charged);
+    const unallocated = await takeFromLots(tx, current.userId, plan.netChargeCents, order?.paymentId ?? null, charged);
 
     // What the hold gives back and the charge did not use. Where that credit is at or
     // past the end of its 42 days it stays valid for a week from now, so a run that
@@ -922,8 +1008,8 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
     await tell({
       userId: result.run.userId,
       kind: "clean_credit",
-      title: `Clean result: ${formatUsd(result.cleanCreditCents)} credited back`,
-      body: `The assessment of ${result.run.host} came back clean: coverage was complete and nothing of medium severity or higher was confirmed. We kept ${formatUsd(result.chargedCents)} and credited ${formatUsd(result.cleanCreditCents)} back to your balance.`,
+      title: `Clean result: ${formatEur(result.cleanCreditCents)} credited back`,
+      body: `The assessment of ${result.run.host} came back clean: coverage was complete and nothing of medium severity or higher was confirmed. We kept ${formatEur(result.chargedCents)} and credited ${formatEur(result.cleanCreditCents)} back to your balance.`,
       href: `/assessments/${result.run.id}`,
     });
   } else if (result.settled && reviewCents > 0) {
@@ -931,7 +1017,7 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
       userId: result.run.userId,
       kind: "clean_credit_review",
       title: "Clean result credit is being checked",
-      body: `The assessment of ${result.run.host} came back clean. The credit of ${formatUsd(reviewCents)} is above $250, so our team checks it before it is added. You get a message when that is decided, and you do not need to do anything.`,
+      body: `The assessment of ${result.run.host} came back clean. The credit of ${formatEur(reviewCents)} is above €250, so our team checks it before it is added. You get a message when that is decided, and you do not need to do anything.`,
       href: `/assessments/${result.run.id}`,
     });
   }
@@ -941,7 +1027,7 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
       userId: result.run.userId,
       kind: "credit_kept",
       title: `Released credit stays valid until ${dateLabel(kept.until)}`,
-      body: `${formatUsd(kept.cents)} came back from the hold for your assessment of ${result.run.host}. The 42 days of that credit were over or nearly over, so it stays valid for ${HOLD_RELEASE_GRACE_DAYS} more days, until ${dateLabel(kept.until)}. Queue an assessment before then to use it.`,
+      body: `${formatEur(kept.cents)} came back from the hold for your assessment of ${result.run.host}. The 42 days of that credit were over or nearly over, so it stays valid for ${HOLD_RELEASE_GRACE_DAYS} more days, until ${dateLabel(kept.until)}. Queue an assessment before then to use it.`,
       href: "/wallet",
     });
   }
@@ -1075,8 +1161,8 @@ export async function decideCleanCredit(input: {
     kind: input.approve ? "clean_credit" : "clean_credit_declined",
     title: input.approve ? "Clean result credit added" : "Clean result credit not applied",
     body: input.approve
-      ? `We checked the clean result of your assessment. ${formatUsd(found.amountCents)} was credited back to your balance.`
-      : `We checked the clean result of your assessment and did not apply the credit of ${formatUsd(found.amountCents)}. Email ${supportAddress()} and we will go through it with you.`,
+      ? `We checked the clean result of your assessment. ${formatEur(found.amountCents)} was credited back to your balance.`
+      : `We checked the clean result of your assessment and did not apply the credit of ${formatEur(found.amountCents)}. Email ${supportAddress()} and we will go through it with you.`,
     href: found.runId ? `/assessments/${found.runId}` : "/wallet",
   });
   return result;
@@ -1171,7 +1257,7 @@ async function remindLot(lotId: string, now: Date): Promise<boolean> {
       userId: claim.userId,
       kind: "credit_expiring",
       title: `Credit expires in ${claim.daysLeft} ${claim.daysLeft === 1 ? "day" : "days"}`,
-      body: `${formatUsd(claim.cents)} of your prepaid credit expires on ${dateLabel(claim.expiresAt)}. Queue an assessment before then to use it.`,
+      body: `${formatEur(claim.cents)} of your prepaid credit expires on ${dateLabel(claim.expiresAt)}. Queue an assessment before then to use it.`,
       href: "/wallet",
       email: true,
     });
@@ -1185,14 +1271,15 @@ async function remindLot(lotId: string, now: Date): Promise<boolean> {
 
 /**
  * The `credits` job. Removes credit that passed its 42 days (never credit that is
- * reserved for a queued or running run), sends the reminders of day 30 and 38, and
- * closes or credits card payments that are still pending a day after checkout.
+ * reserved for a queued or running run), sends the reminders of day 30 and 38,
+ * closes or credits card payments that are still pending a day after checkout, and
+ * queues the test of a paid order that nobody queued yet (test-orders.ts).
  * Safe to run twice at once and on two instances: all work happens per customer
  * under the wallet lock.
  *
  * The scheduled job passes nothing and covers everyone. With `scope.userIds` a run is
- * limited to the credit of those customers and leaves card payments alone: for tests
- * that share a database with other tests.
+ * limited to the credit of those customers and leaves card payments and orders alone:
+ * for tests that share a database with other tests.
  */
 export async function expireCreditLots(scope?: { userIds?: string[] }): Promise<{
   customers: number;
@@ -1200,6 +1287,7 @@ export async function expireCreditLots(scope?: { userIds?: string[] }): Promise<
   expiredCents: number;
   reminders: number;
   stalePayments: { checked: number; credited: number; closed: number; errors: number };
+  orders: { checked: number; queued: number; failed: number; errors: number };
   errors: number;
 }> {
   const now = new Date();
@@ -1210,6 +1298,7 @@ export async function expireCreditLots(scope?: { userIds?: string[] }): Promise<
     expiredCents: 0,
     reminders: 0,
     stalePayments: { checked: 0, credited: 0, closed: 0, errors: 0 },
+    orders: { checked: 0, queued: 0, failed: 0, errors: 0 },
     errors: 0,
   };
 
@@ -1261,6 +1350,15 @@ export async function expireCreditLots(scope?: { userIds?: string[] }): Promise<
   } catch (error) {
     summary.errors += 1;
     console.error("[wallet] stale payment check failed", error instanceof Error ? error.message : error);
+  }
+  try {
+    // Loaded here, not at the top: test-orders imports this module.
+    const { fulfilPaidOrders } = await import("@/lib/test-orders");
+    summary.orders = await fulfilPaidOrders();
+    summary.errors += summary.orders.errors;
+  } catch (error) {
+    summary.errors += 1;
+    console.error("[wallet] paid order check failed", error instanceof Error ? error.message : error);
   }
   return summary;
 }
@@ -1318,7 +1416,7 @@ function refundAmount(asked: number | undefined, refundable: number): number {
   if (!Number.isInteger(amount) || amount <= 0 || amount > refundable) {
     throw new WalletError(
       "REFUND_EXCEEDS",
-      refundable > 0 ? `At most ${formatUsd(refundable)} of this top-up is unused and can be refunded` : "Nothing of this top-up is left to refund",
+      refundable > 0 ? `At most ${formatEur(refundable)} of this top-up is unused and can be refunded` : "Nothing of this top-up is left to refund",
     );
   }
   return amount;
@@ -1492,12 +1590,12 @@ export async function noteRefundCardAmount(input: { refundId: string; cardCents:
 }
 
 function tellRefundFailed(userId: string, refundCents: number, restoredCents: number) {
-  const back = restoredCents > 0 ? ` ${formatUsd(restoredCents)} is back in your balance.` : "";
+  const back = restoredCents > 0 ? ` ${formatEur(restoredCents)} is back in your balance.` : "";
   return tell({
     userId,
     kind: "refund_failed",
     title: "Refund could not be sent",
-    body: `${formatUsd(refundCents)} could not be returned to your card.${back} Email ${supportAddress()} and we will arrange another way.`,
+    body: `${formatEur(refundCents)} could not be returned to your card.${back} Email ${supportAddress()} and we will arrange another way.`,
     href: "/wallet",
   });
 }
@@ -1642,7 +1740,7 @@ export async function acknowledgeFailedRefund(input: { refundId: string; actor: 
  *
  * The provider counts what went to the card, VAT included (S3f), so that is compared with
  * what we sent to the card (cardRefundedOnCard). A refund we did not send takes out only its
- * share of the credit: of a top-up of $100.00 charged $121.00, $48.40 back on the card is $40.00
+ * share of the credit: of a top-up of €100.00 charged €121.00, €48.40 back on the card is €40.00
  * of credit. `chargeCents` is the charge with VAT as the provider reports it.
  */
 export async function applyProviderRefund(input: {
@@ -1660,10 +1758,11 @@ export async function applyProviderRefund(input: {
     if (payment.status !== "PAID" && payment.status !== "REFUNDED") {
       // Refunded before we ever credited it: there is nothing of it in the wallet.
       // Close it, so a late "paid" report cannot credit money that went back.
-      await tx.payment.updateMany({
+      const closed = await tx.payment.updateMany({
         where: { id: payment.id, status: "PENDING" },
         data: { status: "FAILED", raw: { ...asObject(payment.raw), checkoutUrl: null, reason: "refunded_before_credit" } as Prisma.InputJsonValue },
       });
+      if (closed.count === 1) await cancelOrderOf(tx, payment.id, "refunded_before_credit");
       return { appliedCents: 0, cardCents: 0, clawedBackCents: 0, confirmed };
     }
     const charged = chargedCents(payment.amountCents, [input.chargeCents]);
@@ -1744,7 +1843,7 @@ export async function applyProviderRefund(input: {
       userId: found.userId,
       kind: "refund",
       title: "Payment refunded",
-      body: `${formatUsd(result.cardCents)} of a top-up was refunded to your card. ${formatUsd(result.clawedBackCents)} of unused credit was removed from your balance.`,
+      body: `${formatEur(result.cardCents)} of a top-up was refunded to your card. ${formatEur(result.clawedBackCents)} of unused credit was removed from your balance.`,
       href: "/wallet",
     });
   }
@@ -1827,9 +1926,9 @@ export async function applyDispute(input: {
 
   // Each step of a dispute changes the books once (see above), so each is told once.
   if (result.changed) {
-    const topup = formatUsd(found.amountCents);
+    const topup = formatEur(found.amountCents);
     if (input.outcome === "opened") {
-      const taken = result.cents > 0 ? ` ${formatUsd(result.cents)} of unused credit was taken off your balance until the bank decides.` : "";
+      const taken = result.cents > 0 ? ` ${formatEur(result.cents)} of unused credit was taken off your balance until the bank decides.` : "";
       await tell({
         userId: found.userId,
         kind: "dispute",
@@ -1838,7 +1937,7 @@ export async function applyDispute(input: {
         href: "/wallet",
       });
     } else if (input.outcome === "won") {
-      const back = result.cents > 0 ? ` ${formatUsd(result.cents)} is back in your balance.` : "";
+      const back = result.cents > 0 ? ` ${formatEur(result.cents)} is back in your balance.` : "";
       await tell({
         userId: found.userId,
         kind: "dispute",
@@ -1865,7 +1964,7 @@ export async function applyDispute(input: {
 async function checkAdjustment(input: { userId: string; amountCents: number; actor: string; actorUserId?: string | null }): Promise<void> {
   const amount = input.amountCents;
   if (!Number.isInteger(amount) || amount === 0 || Math.abs(amount) > MAX_TOPUP_CENTS) {
-    throw new WalletError("INVALID_AMOUNT", "Enter an amount other than zero, up to $100,000");
+    throw new WalletError("INVALID_AMOUNT", "Enter an amount other than zero, up to €100,000");
   }
   const user = await prisma.user.findUnique({ where: { id: input.userId }, select: { id: true, email: true } });
   if (!user) throw new WalletError("USER_NOT_FOUND", "Account not found");
@@ -1886,7 +1985,7 @@ export async function previewAdjustment(input: { userId: string; amountCents: nu
   if (input.amountCents < 0) {
     await expireCreditLotsForUser(input.userId);
     const available = availableCents(await prisma.wallet.findUnique({ where: { userId: input.userId } }));
-    if (-input.amountCents > available) throw new WalletError("ADJUSTMENT_EXCEEDS", `Only ${formatUsd(available)} is available to remove`);
+    if (-input.amountCents > available) throw new WalletError("ADJUSTMENT_EXCEEDS", `Only ${formatEur(available)} is available to remove`);
   }
   return { amountCents: input.amountCents };
 }
@@ -1920,7 +2019,7 @@ export async function adjustWallet(input: {
     } else {
       expiredCents = (await applyExpiry(tx, wallet, new Date())).expiredCents;
       if (-amount > wallet.balanceCents - wallet.heldCents) {
-        throw new WalletError("ADJUSTMENT_EXCEEDS", `Only ${formatUsd(Math.max(0, wallet.balanceCents - wallet.heldCents))} is available to remove`);
+        throw new WalletError("ADJUSTMENT_EXCEEDS", `Only ${formatEur(Math.max(0, wallet.balanceCents - wallet.heldCents))} is available to remove`);
       }
       await takeFromLots(tx, input.userId, -amount);
     }
@@ -1942,11 +2041,11 @@ export async function adjustWallet(input: {
   await tell({
     userId: input.userId,
     kind: "adjustment",
-    title: amount > 0 ? `Support added ${formatUsd(amount)} to your balance` : `Support removed ${formatUsd(-amount)} from your balance`,
+    title: amount > 0 ? `Support added ${formatEur(amount)} to your balance` : `Support removed ${formatEur(-amount)} from your balance`,
     body:
       amount > 0
-        ? `Our support team added ${formatUsd(amount)} to your balance. It can be used for 42 days. ${given}`
-        : `Our support team removed ${formatUsd(-amount)} from your balance. ${given}`,
+        ? `Our support team added ${formatEur(amount)} to your balance. It can be used for 42 days. ${given}`
+        : `Our support team removed ${formatEur(-amount)} from your balance. ${given}`,
     href: "/wallet",
   });
   return result;

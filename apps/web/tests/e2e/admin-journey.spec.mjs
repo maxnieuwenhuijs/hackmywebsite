@@ -2,7 +2,7 @@
 // counterpart of the customer journey. A second admin signs in by magic link for the
 // first time, sets up its second factor on the real set-up page, passes the challenge
 // page in a second browser, and then does a day's work on one customer: finds the account, reviews
-// two signed authorizations, refunds and corrects money, asks for a clean-result credit above $100
+// two signed authorizations, refunds and corrects money, asks for a clean-result credit above €100
 // that the seeded admin approves as the second approver (S3d), registers a scanner, reads a
 // run's dossier, handles an abuse complaint from notice to closed ticket, quarantines
 // an address, withdraws a verification, has a delivery code sent again, looks after
@@ -11,7 +11,7 @@
 // Mail is read from the fake Resend server, payments go through the fake Stripe
 // server, and the scanner is played by this test through the real worker API, with
 // the token staff were shown once. The customer acts through the portal's own pages
-// and forms. The one thing arranged in the database is the clean result above $250
+// and forms. The one thing arranged in the database is the clean result above €250
 // that waits for a decision (the money area's fixture).
 //
 // The steps run in one serial chain: a failure shows exactly where the journey breaks
@@ -262,10 +262,10 @@ test.describe("staff journey", () => {
   });
 
   test("2. overview: the figures are the database's, the story's customer and top-up are in them, and every line that needs attention links to its page", async ({ page, context, browser }) => {
-    // The customer pays $200 into the wallet through Checkout.
+    // The customer pays €200 into the wallet through Checkout.
     const shopper = await customerBrowser(browser);
     await shopper.page.goto("/wallet");
-    await shopper.page.getByRole("button", { name: "Add $200.00", exact: true }).click(SUBMIT);
+    await shopper.page.getByRole("button", { name: "Add €200.00", exact: true }).click(SUBMIT);
     await payFakeCheckout(shopper.page);
     await expect(shopper.page).toHaveURL(/\/wallet\?topup=success&payment=[a-z0-9]+$/);
     await expect(shopper.page.getByRole("status")).toContainText("Balance added.");
@@ -286,7 +286,7 @@ test.describe("staff journey", () => {
     if (Object.keys(overview.shown.attention).length === 0) await expect(page.getByText("Nothing is waiting for staff.")).toBeVisible();
 
     // A figure is a way in: the card takes staff to the page behind it.
-    await page.locator('[data-stat="Paid top-ups"]').click();
+    await page.locator('[data-stat="Payments"]').click();
     await expect(page).toHaveURL(/\/admin\/payments$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Money in and out.");
     expect(appErrors(errors)).toEqual([]);
@@ -312,7 +312,7 @@ test.describe("staff journey", () => {
     const row = page.getByRole("row").filter({ hasText: customer.email });
     await expect(row).toHaveCount(1);
     await expect(row).toContainText("Customer");
-    await expect(row).toContainText("$200.00");
+    await expect(row).toContainText("€200.00");
     // And so is one of its domains.
     await page.goto(`/admin/customers?q=${encodeURIComponent(customer.host)}`);
     await expect(page.getByRole("row").filter({ hasText: customer.email })).toHaveCount(1);
@@ -321,14 +321,14 @@ test.describe("staff journey", () => {
     await expect(page).toHaveURL(new RegExp(`/admin/customers/${state.userId}$`));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(customer.email);
     // Wallet.
-    await expect(page.locator('[data-stat="Available"] [data-stat-value]')).toHaveText("$200.00");
-    await expect(page.locator('[data-stat="Available"] [data-stat-note]')).toHaveText("Balance $200.00, held $0.00");
-    await expect(section(page, "Payments")).toContainText("$200.00");
+    await expect(page.locator('[data-stat="Available"] [data-stat-value]')).toHaveText("€200.00");
+    await expect(page.locator('[data-stat="Available"] [data-stat-note]')).toHaveText("Balance €200.00, held €0.00");
+    await expect(section(page, "Payments")).toContainText("€200.00");
     await expect(section(page, "Payments")).toContainText("stripe");
     await expect(section(page, "Payments")).toContainText("Paid");
     await expect(section(page, "Ledger")).toContainText("Topup");
-    await expect(section(page, "Ledger")).toContainText("+$200.00");
-    await expect(section(page, "Credit")).toContainText("$200.00 left");
+    await expect(section(page, "Ledger")).toContainText("+€200.00");
+    await expect(section(page, "Credit")).toContainText("€200.00 left");
     // Domains: both added, neither proven.
     const domains = section(page, "Domains");
     for (const host of [customer.host, customer.refusedHost]) {
@@ -427,17 +427,17 @@ test.describe("staff journey", () => {
     expect(appErrors(errors)).toEqual([]);
   });
 
-  test("5. payments: the top-up is listed, part of it goes back to the card, a correction with a reason is applied, the books add up, and a clean result above $250 is approved by a second admin", async ({ page, context, browser }) => {
+  test("5. payments: the top-up is listed, part of it goes back to the card, a correction with a reason is applied, the books add up, and a clean result above €250 is approved by a second admin", async ({ page, context, browser }) => {
     await asStaff(context);
     const errors = trackPageErrors(page);
     const filtered = `/admin/payments?q=${encodeURIComponent(customer.email)}`;
     await page.goto(filtered);
     const row = page.getByRole("row").filter({ hasText: customer.email });
     await expect(row).toContainText("stripe");
-    await expect(row).toContainText("$200.00");
+    await expect(row).toContainText("€200.00");
     await expect(row).toContainText("Paid");
 
-    // $30 back to the card, through the payment provider.
+    // €30 back to the card, through the payment provider.
     const refund = page.locator("details").filter({ has: page.getByLabel(`Refund amount for ${customer.email}`) });
     await refund.getByText("Refund unused credit", { exact: true }).click();
     await expect(refund).toContainText("The credit leaves the wallet first, then Stripe returns the money to the card.");
@@ -450,14 +450,14 @@ test.describe("staff journey", () => {
     await expect.poll(async () => (await fakeStripe("/__state")).refunds.find((entry) => entry.metadata?.paymentId === state.paymentId)?.amount, { timeout: 20_000 }).toBe(3_000);
     expect((await walletOf()).balanceCents).toBe(17_000);
     await page.goto(filtered);
-    await expect(page.getByRole("row").filter({ hasText: customer.email })).toContainText("$30.00");
-    await expect(page.getByRole("row").filter({ hasText: customer.email })).toContainText("$170.00");
+    await expect(page.getByRole("row").filter({ hasText: customer.email })).toContainText("€30.00");
+    await expect(page.getByRole("row").filter({ hasText: customer.email })).toContainText("€170.00");
 
     // A manual correction: the reason is shown to the customer.
     const goodwill = `Goodwill for the slow review ${tag}`;
     const adjust = page.getByRole("region", { name: "Manual adjustment" });
     await adjust.getByLabel("Customer email").fill(customer.email);
-    await adjust.getByLabel("Amount in USD (a minus removes credit)").fill("25");
+    await adjust.getByLabel("Amount in EUR (a minus removes credit)").fill("25");
     await adjust.getByLabel("Reason, shown to the customer").fill(goodwill);
     await adjust.getByRole("button", { name: "Apply adjustment" }).click(SUBMIT);
     await expect(page).toHaveURL(/\/admin\/payments\?ok=adjusted$/);
@@ -473,17 +473,17 @@ test.describe("staff journey", () => {
     await expect(page.getByRole("region", { name: "Books check" })).toContainText("These wallets add up");
     await assertBooks(state.userId, "after the refund and the correction");
 
-    // A clean result whose credit is above $250 waits for a decision (arranged with the money area's fixture).
+    // A clean result whose credit is above €250 waits for a decision (arranged with the money area's fixture).
     const waitingCredit = await cleanCreditAwaitingReview({ userId: state.userId, domain: state.domain });
     expect(waitingCredit.creditCents).toBe(98_500);
     await page.goto(filtered);
     const reviews = page.getByRole("region", { name: "Clean results waiting for a decision" });
     const review = reviews.getByRole("listitem").filter({ hasText: customer.email });
-    await expect(review).toContainText(`$985.00 credit for ${customer.host}`);
-    await expect(review).toContainText("charged $1,000.00");
+    await expect(review).toContainText(`€985.00 credit for ${customer.host}`);
+    await expect(review).toContainText("charged €1,000.00");
     expect((await walletOf()).balanceCents, "nothing is credited before the decision").toBe(19_500);
     await review.getByRole("button", { name: "Approve credit" }).click(SUBMIT);
-    // $985 is above $100: the staff member of the story asks, and a second person with the Admin role approves (S3d).
+    // €985 is above €100: the staff member of the story asks, and a second person with the Admin role approves (S3d).
     await expect(page).toHaveURL(/\/admin\/payments\?ok=approval-requested$/);
     await expect(page.getByRole("status")).toHaveText("Waiting for a second approver.");
     expect((await walletOf()).balanceCents, "nothing is credited before the second approver").toBe(19_500);
@@ -619,7 +619,8 @@ test.describe("staff journey", () => {
     const sealed = await sealForKey({ ...claim.reportKey, plaintext: reportHtml({ host: customer.host, marker: randomUUID() }) });
     expect((await scanner.upload(runId, sealed)).status).toBe(200);
     const done = await scanner.complete(runId, { status: "COMPLETE", internalCostCents: 240, coverage: { complete: false }, findings: [finding] });
-    expect([done.status, done.body.status, done.body.chargedCents]).toEqual([200, "COMPLETE", 3_000]);
+    // A completed Quick scan with a finding costs its price.
+    expect([done.status, done.body.status, done.body.chargedCents]).toEqual([200, "COMPLETE", 24_900]);
 
     await asStaff(context);
     const errors = trackPageErrors(page);
@@ -632,8 +633,7 @@ test.describe("staff journey", () => {
     const row = page.locator("tr", { hasText: runId });
     await expect(row).toContainText(customer.email);
     await expect(row).toContainText("COMPLETE");
-    await expect(row).toContainText("$50.00");
-    await expect(row).toContainText("$30.00");
+    await expect(row).toContainText("€249.00");
     await expect(row).toContainText(state.worker.name);
     await expect(row).toContainText(state.worker.ip);
     await row.getByRole("link", { name: customer.host }).click();
@@ -767,7 +767,7 @@ test.describe("staff journey", () => {
     const control = await scanner.control(runId);
     expect([control.body.cancelRequested, control.body.stop?.kind]).toEqual([true, "kill"]);
     const ended = await scanner.complete(runId, { status: "CANCELLED", internalCostCents: 120 });
-    expect([ended.status, ended.body.status, ended.body.chargedCents], "the work done until the stop is charged: $1.20 of cost is $15.00").toEqual([200, "CANCELLED", 1_500]);
+    expect([ended.status, ended.body.status, ended.body.chargedCents], "the work done until the stop is charged: €1.20 of cost is €15.00").toEqual([200, "CANCELLED", 1_500]);
     const afterStop = await walletOf();
     expect([afterStop.balanceCents, afterStop.heldCents]).toEqual([balanceBefore - 1_500, 0]);
     await page.goto(ticketPath);
@@ -782,7 +782,7 @@ test.describe("staff journey", () => {
     state.waitingRun = waitingRun;
     expect((await runRow(waitingRun)).status).toBe("QUEUED");
     const tab = await customerClient();
-    const newRunForm = pickForm(await captureForms(tab, "/assessments/new"), (form) => form.isAction && form.html.includes('name="budgetUsd"'));
+    const newRunForm = pickForm(await captureForms(tab, "/assessments/new"), (form) => form.isAction && form.html.includes("data-new-test"));
 
     // A hold on the customer, from the same ticket.
     await contain.locator("summary", { hasText: "Place a hold" }).click();
@@ -806,7 +806,7 @@ test.describe("staff journey", () => {
     const runsOf = () => prisma.run.count({ where: { userId: state.userId } });
     const moneyHoldsOf = () => prisma.ledgerEntry.count({ where: { userId: state.userId, kind: "HOLD" } });
     const [runsBeforeAttempt, moneyHoldsBeforeAttempt] = [await runsOf(), await moneyHoldsOf()];
-    const attempt = await replayForm(tab, newRunForm, { domainId: state.domain.id, tier: "RECON", budgetUsd: 60, consent: true });
+    const attempt = await replayForm(tab, newRunForm, { domainId: state.domain.id, tier: "RECON", consent: true });
     expect(attempt.status, "the attempt is sent back to the form").toBe(303);
     expect(attempt.location).toMatch(/\/assessments\/new\?error=hold$/);
     expect(await runsOf(), "no run is queued").toBe(runsBeforeAttempt);
@@ -816,7 +816,7 @@ test.describe("staff journey", () => {
     const owner = await customerBrowser(browser);
     await owner.page.goto(attempt.location);
     await expect(owner.page.getByText("This account is being reviewed. You cannot queue a new assessment until the review is closed.").first()).toBeVisible();
-    await expect(owner.page.locator('input[name="budgetUsd"]'), "the form is not offered while the review is open").toHaveCount(0);
+    await expect(owner.page.locator("form[data-new-test]"), "the form is not offered while the review is open").toHaveCount(0);
 
     // The run that was queued before the hold keeps its place and its money hold, and waits. The customer is told, and no worker is handed it.
     await owner.page.goto(`/assessments/${waitingRun}`);
@@ -927,7 +927,7 @@ test.describe("staff journey", () => {
     await expect(again.page.getByText("This run is paused for a review by our abuse desk.", { exact: false })).toHaveCount(0);
     // The review is closed, so the new-assessment page no longer turns the customer away.
     await again.page.goto("/assessments/new");
-    await expect(again.page.getByRole("heading", { level: 1 })).toHaveText("Choose the depth.");
+    await expect(again.page.getByRole("heading", { level: 1 })).toHaveText("Choose a package.");
     await expect(again.page.locator("[data-under-review]")).toHaveCount(0);
     await again.context.close();
     await page.goto(ticketPath);
@@ -986,7 +986,7 @@ test.describe("staff journey", () => {
 
   test("4b. later in the story: staff withdraw the verification, and the run that waited in line is cancelled at no charge", async ({ page, context, browser }) => {
     const before = await walletOf();
-    expect(before.heldCents, "the waiting run holds its budget").toBe(5_000);
+    expect(before.heldCents, "the waiting run holds the price of its package").toBe(24_900);
 
     await asStaff(context);
     const errors = trackPageErrors(page);
@@ -1010,7 +1010,7 @@ test.describe("staff journey", () => {
     await expect(proofRecord.locator("[data-proof]").first()).toContainText(`by ${staff.actor}: ${reason}`);
     didAs("domain.revoke", `domain:${state.domain.id}`);
 
-    // The queued run is cancelled at $0 (D6), and the customer is told about both.
+    // The queued run is cancelled at €0 (D6), and the customer is told about both.
     const cancelled = await runRow(state.waitingRun);
     expect([cancelled.status, cancelled.chargedCents]).toEqual(["CANCELLED", 0]);
     const after = await walletOf();

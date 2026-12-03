@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { supportEmail } from "@/lib/email-sender";
-import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, formatUsd } from "@/lib/pricing";
+import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, formatEur } from "@/lib/pricing";
 import { durationBand, isOpenStatus, isWorkingStatus, parseStopReason, planThresholds, spendPct } from "@/lib/assessments";
+import { packageForTier, packageName } from "@/lib/packages";
 import { queueSentence } from "@/lib/queue";
 import { STOP_GRACE_MS } from "@/lib/run-lifecycle";
 import { thoughtFromEvent } from "@/lib/swarm-agents";
@@ -118,16 +119,16 @@ async function CleanResultCard({ runId, chargedCents, support }: { runId: string
       </div>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
         Coverage was complete and nothing of medium severity or higher was confirmed. For a clean result we keep at most{" "}
-        {formatUsd(CLEAN_FEE_CENTS)} and credit the rest of the charge back.
+        {formatEur(CLEAN_FEE_CENTS)} and credit the rest of the charge back.
       </p>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
         {state === "review" && review
-          ? `The credit of ${formatUsd(review.amountCents)} is under review: a credit above ${formatUsd(CLEAN_REVIEW_THRESHOLD_CENTS)} is checked by our team before it is added. Until that is decided the charge of ${formatUsd(chargedCents)} stands. You get a message when it is decided, and you do not need to do anything.`
+          ? `The credit of ${formatEur(review.amountCents)} is under review: a credit above ${formatEur(CLEAN_REVIEW_THRESHOLD_CENTS)} is checked by our team before it is added. Until that is decided the charge of ${formatEur(chargedCents)} stands. You get a message when it is decided, and you do not need to do anything.`
           : state === "declined" && review
-            ? `We checked this result and did not apply the credit of ${formatUsd(review.amountCents)}, so the charge of ${formatUsd(chargedCents)} stands. Email ${support} and we go through it with you.`
+            ? `We checked this result and did not apply the credit of ${formatEur(review.amountCents)}, so the charge of ${formatEur(chargedCents)} stands. Email ${support} and we go through it with you.`
             : state === "credited" && credit
-              ? `We credited ${formatUsd(credit.amountCents)} back to your balance. This run cost you ${formatUsd(chargedCents)}.`
-              : `This run cost ${formatUsd(chargedCents)}, which is not more than what we keep, so there was nothing to credit back.`}
+              ? `We credited ${formatEur(credit.amountCents)} back to your balance. This run cost you ${formatEur(chargedCents)}.`
+              : `This run cost ${formatEur(chargedCents)}, which is not more than what we keep, so there was nothing to credit back.`}
       </p>
     </div>
   );
@@ -169,6 +170,7 @@ export default async function AssessmentDetailPage({
   const stop = run.stopRequestedAt ? parseStopReason(run.stopReason) : null;
   const stopDeadline = run.stopRequestedAt ? new Date(run.stopRequestedAt.getTime() + STOP_GRACE_MS) : null;
   const band = durationBand(run.customerBudgetCents);
+  const sold = packageForTier(run.tier);
   const isImportantFinding = (severity: string | undefined) => severity === "critical" || severity === "high";
   const support = supportEmail();
 
@@ -204,9 +206,9 @@ export default async function AssessmentDetailPage({
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          ["Depth", run.tier, "assessment mode"],
-          ["Budget cap", formatUsd(run.customerBudgetCents), open ? "held while the run is open" : "hold released"],
-          ["Charged", formatUsd(run.chargedCents), waiting ? "nothing yet" : working ? "used so far" : "final amount"],
+          ["Package", packageName(run.tier), `${run.tier.toLowerCase()} mode`],
+          ["Price", formatEur(run.customerBudgetCents), open ? "held while the run is open" : "hold released"],
+          ["Charged", formatEur(run.chargedCents), waiting ? "nothing yet" : working ? "used so far" : "final amount"],
           ["Briefings", `${run.briefingsSent} / ${expected}`, thresholds.map((pct) => `${pct}%`).join(" · ")],
         ].map(([label, value, note]) => (
           <div key={label} className="rounded-[2px] border border-slate-200 bg-white p-5">
@@ -242,7 +244,7 @@ export default async function AssessmentDetailPage({
               </p>
               <p className="mt-3 text-xs leading-5 text-slate-500">
                 The queue is first in, first out. The estimate is based on how long the runs in front of yours usually take, and it
-                moves as they finish. Once it starts, a {band.label} run usually takes {band.typical}.
+                moves as they finish. Once it starts, a {sold ? sold.testName : `${band.label} run`} usually takes {band.typical}.
               </p>
             </>
           ) : (
@@ -401,7 +403,7 @@ export default async function AssessmentDetailPage({
                   <p className="text-sm leading-6 text-slate-500">
                     {waiting
                       ? "This run has not started. Cancelling it costs nothing and the full hold goes back to your balance."
-                      : `The worker stops within ten minutes. The work done so far is charged (${formatUsd(run.chargedCents)} at this moment) and the rest of the hold is released.`}
+                      : `The worker stops within ten minutes. The work done so far is charged (${formatEur(run.chargedCents)} at this moment) and the rest of the hold is released.`}
                   </p>
                   <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
                     <input type="checkbox" name="confirm" required className="mt-0.5" />
@@ -427,7 +429,7 @@ export default async function AssessmentDetailPage({
             <div className="rounded-[2px] border border-slate-200 bg-white p-5">
               <h2 className="text-sm font-semibold text-slate-900">Run again?</h2>
               <p className="mt-2 text-sm leading-6 text-slate-500">
-                This run is closed. A new assessment of the same domain starts from the form, with its own budget cap.
+                This run is closed. A new assessment of the same domain starts from the form, with its own package and price.
               </p>
               <Link className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:underline" href="/assessments/new">
                 New assessment <Icon name="arrow_forward" size={15} />

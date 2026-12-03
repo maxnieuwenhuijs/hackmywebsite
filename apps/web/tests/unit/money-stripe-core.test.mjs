@@ -22,7 +22,7 @@ const payment = { id: "pay_1", userId: "user_1", amountCents: 5000, status: "PEN
 const paid = (overrides = {}) => ({
   id: "cs_test_1",
   payment_status: "paid",
-  currency: "usd",
+  currency: "eur",
   amount_total: 5000,
   client_reference_id: "pay_1",
   payment_intent: "pi_test_1",
@@ -70,23 +70,41 @@ test("the return address is read at run time and has no trailing slash", () => {
   assert.equal(serverAppUrl({}), "http://localhost:3000");
 });
 
-test("what we ask Checkout for: our payment, cards only, US dollars, the amount in cents", () => {
+test("what we ask Checkout for: our payment, cards only, euros, the amount in cents", () => {
   const params = buildCheckoutParams({ paymentId: "pay_1", userId: "user_1", cents: 25_050, appUrl: "https://app.example.com/", customerId: "cus_1" });
   assert.equal(params.mode, "payment");
   assert.deepEqual(params.allowed_payment_method_types, ["card"], "a card payment is final when Checkout completes");
-  assert.deepEqual(params.adaptive_pricing, { enabled: false }, "always charged in US dollars");
+  assert.deepEqual(params.adaptive_pricing, { enabled: false }, "always charged in euros");
   assert.equal(params.customer, "cus_1");
   assert.equal(params.client_reference_id, "pay_1");
   assert.equal(params.line_items.length, 1);
   assert.deepEqual(
     { quantity: params.line_items[0].quantity, currency: params.line_items[0].price_data.currency, amount: params.line_items[0].price_data.unit_amount },
-    { quantity: 1, currency: "usd", amount: 25_050 },
+    { quantity: 1, currency: "eur", amount: 25_050 },
   );
   const reference = { kind: TOPUP_KIND, paymentId: "pay_1", userId: "user_1", topupCents: "25050" };
   assert.deepEqual(params.metadata, reference);
   assert.deepEqual(params.payment_intent_data.metadata, reference, "the charge carries the same reference for refunds");
   assert.equal(params.success_url, "https://app.example.com/wallet?topup=success&payment=pay_1");
   assert.equal(params.cancel_url, "https://app.example.com/wallet?topup=cancelled&payment=pay_1");
+});
+
+test("the checkout of one test: exactly its price in euros, one line that names the test, back to the order", () => {
+  const order = { orderId: "ord_1", label: "Pentest of example.com", packageName: "Pentest", host: "example.com" };
+  const params = buildCheckoutParams({ paymentId: "pay_1", userId: "user_1", cents: 99_000, appUrl: "https://app.example.com/", customerId: "cus_1", test: order });
+  assert.deepEqual(
+    params.line_items.map((item) => [item.quantity, item.price_data.currency, item.price_data.unit_amount, item.price_data.tax_behavior, item.price_data.product_data.name]),
+    [[1, "eur", 99_000, "exclusive", "Pentest of example.com"]],
+  );
+  assert.match(params.line_items[0].price_data.product_data.description, /Pentest package of hackmywebsite\.ai for example\.com/);
+  const reference = { kind: TOPUP_KIND, paymentId: "pay_1", userId: "user_1", topupCents: "99000", orderId: "ord_1" };
+  assert.deepEqual(params.metadata, reference);
+  assert.deepEqual(params.payment_intent_data.metadata, reference);
+  assert.deepEqual(params.invoice_creation.invoice_data.metadata, reference, "the invoice carries the order too");
+  assert.equal(params.invoice_creation.invoice_data.description, "Security test on hackmywebsite.ai: Pentest of example.com.");
+  assert.equal(params.success_url, "https://app.example.com/orders/ord_1?checkout=success");
+  assert.equal(params.cancel_url, "https://app.example.com/orders/ord_1?checkout=cancelled");
+  assert.doesNotMatch(JSON.stringify(params), /12\.5|markup|internal|cost|42 days/i, "nothing internal, and no credit expiry on a test");
 });
 
 test("nothing internal reaches the Checkout page, the receipt or the invoice", () => {
@@ -125,7 +143,7 @@ test("a session that disagrees with our payment is refused", () => {
   refused(paid({ metadata: { ...paid().metadata, userId: "user_2" } }), "user-mismatch");
   refused(paid({ metadata: { ...paid().metadata, topupCents: "500000" } }), "amount-mismatch");
   refused(paid({ amount_total: 100 }), "underpaid");
-  refused(paid({ currency: "eur" }), "currency");
+  refused(paid({ currency: "usd" }), "currency");
   refused(paid({ payment_status: "no_payment_required" }), "no-payment");
 });
 

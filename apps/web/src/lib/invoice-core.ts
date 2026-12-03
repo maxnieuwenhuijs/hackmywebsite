@@ -113,7 +113,7 @@ export function invoiceRecord(invoice: InvoiceLike): InvoiceRecord {
     ready: Boolean(number) && ISSUED_STATES.includes(status),
     number,
     status,
-    currency: (invoice.currency || "usd").toLowerCase(),
+    currency: (invoice.currency || "eur").toLowerCase(),
     subtotalCents,
     taxCents,
     totalCents,
@@ -152,7 +152,7 @@ export function creditNoteRecord(note: CreditNoteLike): CreditNoteRecord {
   return {
     number: (note.number || "").trim(),
     status: (note.status || "issued").trim(),
-    currency: (note.currency || "usd").toLowerCase(),
+    currency: (note.currency || "eur").toLowerCase(),
     stripeInvoiceId: idOf(note.invoice),
     subtotalCents,
     taxCents: taxCentsOf(note.total_taxes, totalCents, subtotalCents),
@@ -176,8 +176,8 @@ export function chargedCents(netCents: number, candidates: Array<number | null |
 }
 
 /**
- * The part of an amount on the card that is wallet credit. A top-up of $100.00 charged $121.00 with VAT:
- * $48.40 back on the card is $40.00 of credit. Rounded to the cent, never below 0 or above the top-up.
+ * The part of an amount on the card that is wallet credit. A top-up of €100.00 charged €121.00 with VAT:
+ * €48.40 back on the card is €40.00 of credit. Rounded to the cent, never below 0 or above the top-up.
  */
 export function walletShareOfCard(cardCents: number, netCents: number, grossCents: number): number {
   const card = Math.max(0, Math.round(cardCents));
@@ -185,17 +185,17 @@ export function walletShareOfCard(cardCents: number, netCents: number, grossCent
   return Math.max(0, Math.min(netCents, Math.round((card * netCents) / grossCents)));
 }
 
-/** "$1,234.50", as formatUsd in pricing.ts writes it (this file has no imports). */
-function usd(cents: number): string {
+/** "€1,234.50", as formatEur in pricing.ts writes it (this file has no imports). */
+function eur(cents: number): string {
   const [whole, fraction] = (Math.abs(Math.round(cents)) / 100).toFixed(2).split(".");
-  return `${cents < 0 ? "-" : ""}$${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${fraction}`;
+  return `${cents < 0 ? "-" : ""}€${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${fraction}`;
 }
 
-/** The VAT of an invoice or credit note in a few calm words: "$100.00 plus $21.00 VAT". */
+/** The VAT of an invoice or credit note in a few calm words: "€100.00 plus €21.00 VAT". */
 export function describeTax(document: { taxTreatment: string; subtotalCents: number; taxCents: number }): string {
-  if (document.taxTreatment === "vat" || document.taxCents > 0) return `${usd(document.subtotalCents)} plus ${usd(document.taxCents)} VAT`;
-  if (document.taxTreatment === "reverse_charge") return `${usd(document.subtotalCents)}, VAT reverse charged`;
-  return `${usd(document.subtotalCents)}, no VAT charged`;
+  if (document.taxTreatment === "vat" || document.taxCents > 0) return `${eur(document.subtotalCents)} plus ${eur(document.taxCents)} VAT`;
+  if (document.taxTreatment === "reverse_charge") return `${eur(document.subtotalCents)}, VAT reverse charged`;
+  return `${eur(document.subtotalCents)}, no VAT charged`;
 }
 
 export type LocalStandIn = { protocol: "http" | "https"; host: string; port: string };

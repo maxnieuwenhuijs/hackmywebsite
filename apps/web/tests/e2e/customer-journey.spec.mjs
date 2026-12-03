@@ -1,10 +1,10 @@
 // The customer journey from A to Z, as one real customer in a real browser:
-// sign-up by magic link, balance through Checkout, a domain verified through its
-// role mailbox, the report key and its recovery kit, a queued Recon run, a worker
-// that does the run (played by this test through the real worker API), the sealed
-// report opened signed in and on another device, the rules of the delivery code,
-// the money afterwards, a second run that ends clean, and the unhappy paths a
-// customer can hit on the way.
+// sign-up by magic link, a top-up through Checkout, a domain verified through its
+// role mailbox, the report key and its recovery kit, a Quick scan paid at Checkout
+// and queued, a worker that does the run (played by this test through the real
+// worker API), the sealed report opened signed in and on another device, the rules
+// of the delivery code, the money afterwards, a second test that starts from the
+// balance and ends clean, and the unhappy paths a customer can hit on the way.
 //
 // Mail is read from the fake Resend server, payments go through the fake Stripe
 // server. Nothing about this customer is arranged in the database except the
@@ -173,22 +173,22 @@ test.describe("customer journey", () => {
     expect(errors).toEqual([]);
   });
 
-  test("2. dashboard: the checklist starts empty, and a run cannot be queued before balance, domain and passphrase are there", async ({ page, context }) => {
+  test("2. dashboard: the checklist starts empty, and a test cannot start before the domain and the passphrase are there", async ({ page, context }) => {
     await asCustomer(context);
     const errors = trackPageErrors(page);
     await page.goto("/dashboard");
 
+    // No balance is needed before the first test: a test is paid for when it starts.
     const checklist = gettingStarted(page);
-    await expect(checklist.progress).toHaveText("0 of 4 done");
-    await expect(checklist.section.getByRole("listitem")).toHaveCount(4);
+    await expect(checklist.progress).toHaveText("0 of 3 done");
+    await expect(checklist.section.getByRole("listitem")).toHaveCount(3);
     await expect(checklist.stepLabel(1)).toHaveText("Step 1 · next");
-    for (const number of [2, 3, 4]) await expect(checklist.stepLabel(number)).toHaveText(`Step ${number}`);
-    await expect(checklist.step(1)).toContainText("Add balance");
-    await expect(checklist.step(2)).toContainText("Verify a domain");
-    await expect(checklist.step(3)).toContainText("Set your report passphrase");
-    await expect(checklist.step(4)).toContainText("Start an assessment");
+    for (const number of [2, 3]) await expect(checklist.stepLabel(number)).toHaveText(`Step ${number}`);
+    await expect(checklist.step(1)).toContainText("Verify a domain");
+    await expect(checklist.step(2)).toContainText("Set your report passphrase");
+    await expect(checklist.step(3)).toContainText("Start an assessment");
 
-    await expect(statCard(page, "Available balance")).toContainText("$0.00");
+    await expect(statCard(page, "Available balance")).toContainText("€0.00");
     await expect(statCard(page, "Available balance")).toContainText("No active hold");
     await expect(statCard(page, "Verified domains")).toContainText(/^Verified domains\D*0\D/);
     await expect(statCard(page, "Completed runs")).toContainText(/^Completed runs\D*0\D/);
@@ -196,13 +196,12 @@ test.describe("customer journey", () => {
     await expect(page.getByText("No assessments yet")).toBeVisible();
     await expect(page.getByText("Nothing yet. We notify you when a run starts and when a briefing is ready.")).toBeVisible();
 
-    // The form for a new assessment names what is missing instead of offering a button.
+    // The form for a new assessment names what is missing instead of offering a button. A balance is not
+    // one of those things: a package the balance does not cover is paid at checkout.
     await page.goto("/assessments/new");
-    await expect(page.getByText("Three things are needed before a run can be queued.", { exact: false })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Queue assessment" })).toHaveCount(0);
-    await expect(requirementCard(page, "Balance")).toContainText("needed");
-    await expect(requirementCard(page, "Balance")).toContainText("Available $0.00. A run needs at least $50.");
-    await expect(requirementCard(page, "Balance").getByRole("link", { name: "Add balance" })).toHaveAttribute("href", "/wallet");
+    await expect(page.getByText("Two things are needed before a test can start.", { exact: false })).toBeVisible();
+    await expect(page.locator("button[data-start]")).toHaveCount(0);
+    await expect(requirementCard(page, "Balance")).toHaveCount(0);
     await expect(requirementCard(page, "Verified domain")).toContainText("needed");
     await expect(requirementCard(page, "Verified domain").getByRole("link", { name: "Verify a domain" })).toHaveAttribute("href", "/domains");
     await expect(requirementCard(page, "Report passphrase")).toContainText("needed");
@@ -210,14 +209,14 @@ test.describe("customer journey", () => {
 
     await page.goto("/dashboard");
     await expect(checklist.callToAction, "exactly one step is the next one").toHaveCount(1);
-    await expect(checklist.step(1).getByRole("link", { name: "Do this now" })).toHaveAttribute("href", "/wallet");
+    await expect(checklist.step(1).getByRole("link", { name: "Do this now" })).toHaveAttribute("href", "/domains");
     await checklist.callToAction.click();
-    await expect(page).toHaveURL(/\/wallet$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Prepaid balance.");
+    await expect(page).toHaveURL(/\/domains$/);
+    await expect(page.getByText("No domains yet")).toBeVisible();
     expect(errors).toEqual([]);
   });
 
-  test("3. wallet: $50 through Checkout arrives as balance, credit lot, ledger row and mail", async ({ page, context }) => {
+  test("3. wallet: a €50 top-up through Checkout arrives as balance, credit lot, ledger row and mail", async ({ page, context }) => {
     await asCustomer(context);
     const errors = trackPageErrors(page);
     await page.goto("/wallet");
@@ -226,9 +225,9 @@ test.describe("customer journey", () => {
     await expect(page.getByText("No transactions yet.")).toBeVisible();
 
     const since = Date.now();
-    await page.getByRole("button", { name: "Add $50.00", exact: true }).click(SUBMIT);
+    await page.getByRole("button", { name: "Add €50.00", exact: true }).click(SUBMIT);
     await page.waitForURL(/\/pay\/cs_test_/);
-    await expect(page.getByTestId("amount")).toHaveText("$50.00");
+    await expect(page.getByTestId("amount")).toHaveText("€50.00");
     await expect(page.getByTestId("email")).toHaveText(customer.email);
     expect((await prisma.wallet.findUnique({ where: { userId: state.userId } })).balanceCents, "nothing is credited while the customer is on the payment page").toBe(0);
 
@@ -239,32 +238,31 @@ test.describe("customer journey", () => {
     expect(await ledgerRows(page)).toEqual([{ kind: "TOPUP", cents: 5000 }]);
     await expect(ledgerCard(page)).toContainText("1 entry, newest first");
     await expect(ledgerCard(page)).toContainText("Top-up");
-    await expect(ledgerCard(page)).toContainText("available after $50.00");
-    await expect(lotsCard(page)).toContainText("$50.00 left");
-    await expect(lotsCard(page)).toContainText("from $50.00 · stripe");
+    await expect(ledgerCard(page)).toContainText("available after €50.00");
+    await expect(lotsCard(page)).toContainText("€50.00 left");
+    await expect(lotsCard(page)).toContainText("from €50.00 · stripe");
     await expect(lotsCard(page)).toContainText(/expires \d{2}\/\d{2}\/\d{4}/);
-    await expect(paymentsCard(page)).toContainText("$50.00");
+    await expect(paymentsCard(page)).toContainText("€50.00");
     await expect(paymentsCard(page)).toContainText("Paid");
     await expect(paymentsCard(page).getByRole("link", { name: "Receipt" })).toHaveAttribute("href", /\/receipts\/cs_test_/);
-    await expect(page.getByRole("link", { name: "$50.00", exact: true }), "the balance in the top bar").toBeVisible();
+    await expect(page.getByRole("link", { name: "€50.00", exact: true }), "the balance in the top bar").toBeVisible();
 
     const mail = await mailFor({ to: customer.email, subject: "Balance added", since });
-    expect(mail.text).toContain("$50.00 was added to your balance.");
+    expect(mail.text).toContain("€50.00 was added to your balance.");
     await assertBooks(state.userId, "after the top-up");
 
+    // A top-up is not a step of the checklist: the domain is still the next one.
     await page.goto("/dashboard");
     const checklist = gettingStarted(page);
-    await expect(checklist.progress).toHaveText("1 of 4 done");
-    await expect(checklist.stepLabel(1)).toHaveText("Step 1 · done");
-    await expect(checklist.stepLabel(2)).toHaveText("Step 2 · next");
+    await expect(checklist.progress).toHaveText("0 of 3 done");
+    await expect(checklist.stepLabel(1)).toHaveText("Step 1 · next");
     await expect(checklist.callToAction).toHaveAttribute("href", "/domains");
     await expect(page.getByText("Balance added", { exact: true }), "the top-up notification").toBeVisible();
 
     // Money alone is not enough: no domain of this account is verified yet.
     await page.goto("/assessments/new");
-    await expect(requirementCard(page, "Balance")).toContainText("ready");
     await expect(requirementCard(page, "Verified domain")).toContainText("needed");
-    await expect(page.getByRole("button", { name: "Queue assessment" })).toHaveCount(0);
+    await expect(page.locator("button[data-start]")).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 
@@ -335,7 +333,7 @@ test.describe("customer journey", () => {
     state.domainId = domain.id;
 
     await page.goto("/dashboard");
-    await expect(gettingStarted(page).progress).toHaveText("2 of 4 done");
+    await expect(gettingStarted(page).progress).toHaveText("1 of 3 done");
     await expect(gettingStarted(page).callToAction).toHaveAttribute("href", "/report-key");
     expect(errors).toEqual([]);
   });
@@ -344,12 +342,11 @@ test.describe("customer journey", () => {
     await asCustomer(context);
     const errors = trackPageErrors(page);
 
-    // Balance and domain are there. The only thing left is the passphrase, and the form says where to set it.
+    // The domain is there. The only thing left is the passphrase, and the form says where to set it.
     await page.goto("/assessments/new");
-    await expect(requirementCard(page, "Balance")).toContainText("ready");
     await expect(requirementCard(page, "Verified domain")).toContainText("ready");
     await expect(requirementCard(page, "Report passphrase")).toContainText("needed");
-    await expect(page.getByRole("button", { name: "Queue assessment" })).toHaveCount(0);
+    await expect(page.locator("button[data-start]")).toHaveCount(0);
     await requirementCard(page, "Report passphrase").getByRole("link", { name: "Set a passphrase" }).click();
     await expect(page).toHaveURL(/\/report-key$/);
     await expect(page.getByRole("heading", { name: "Create your report passphrase" })).toBeVisible();
@@ -400,12 +397,12 @@ test.describe("customer journey", () => {
     await page.reload();
     await expect(page.getByRole("heading", { name: "Report key is ready" })).toBeVisible();
     await page.goto("/dashboard");
-    await expect(gettingStarted(page).progress).toHaveText("3 of 4 done");
+    await expect(gettingStarted(page).progress).toHaveText("2 of 3 done");
     await expect(gettingStarted(page).callToAction).toHaveAttribute("href", "/assessments/new");
     expect(errors).toEqual([]);
   });
 
-  test("6. new assessment: Recon with a $50 budget needs the consent box, holds the budget and shows position and estimate", async ({ page, context }) => {
+  test("6. new test: a Quick scan is paid at checkout, needs the consent box, is queued once the payment is in, holds its price and shows position and estimate", async ({ page, context }) => {
     // An empty line and a scanner that is polling: that is what makes an estimate possible.
     await drainQueue();
     expect((await worker.claim()).body.run).toBeNull();
@@ -413,18 +410,20 @@ test.describe("customer journey", () => {
     await asCustomer(context);
     const errors = trackPageErrors(page);
     await page.goto("/assessments/new");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Choose the depth.");
-    await expect(page.getByText("Available $50.00.", { exact: false })).toBeVisible();
-    const submit = page.getByRole("button", { name: "Queue assessment" });
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Choose a package.");
+    await expect(page.getByText("Your balance: €50.00 available")).toBeVisible();
+    // One button per package, and only the one of the chosen package shows. The €50 balance does not
+    // cover a Quick scan, so its button pays for it at checkout.
+    const submit = page.locator('button[data-start="RECON"]');
     const consent = page.locator('input[name="consent"]');
-    await hydrated(submit);
 
     await page.getByRole("radio", { name: new RegExp(escapeRegExp(customer.host)) }).check();
-    await page.locator("label").filter({ hasText: /^Recon/ }).click();
+    await page.locator('label[data-package="RECON"]').click();
     await expect(page.locator('input[name="tier"][value="RECON"]')).toBeChecked();
-    await page.locator('input[name="budgetUsd"]').fill("50");
+    await hydrated(submit);
+    await expect(submit).toHaveText(/Pay €249 and start/);
     await expect(page.getByText("I own the selected domain or I am authorized to act for its owner.", { exact: false })).toBeVisible();
-    await expect(page.getByRole("checkbox"), "Recon has one consent box").toHaveCount(1);
+    await expect(page.getByRole("checkbox"), "a Quick scan has one consent box").toHaveCount(1);
 
     // Without the box nothing is sent.
     await submit.click();
@@ -432,9 +431,18 @@ test.describe("customer journey", () => {
     await expect(page).toHaveURL(/\/assessments\/new$/);
     expect(await prisma.run.count({ where: { userId: state.userId } })).toBe(0);
 
+    // With the box: Checkout for exactly the price, with the test named on the line.
     await consent.check();
     const since = Date.now();
     await submit.click(SUBMIT);
+    await page.waitForURL(/\/pay\/cs_test_/);
+    await expect(page.getByTestId("amount")).toHaveText("€249.00");
+    await expect(page.getByTestId("product")).toHaveText(`Quick scan of ${customer.host}`);
+    await expect(page.getByTestId("email")).toHaveText(customer.email);
+    expect(await prisma.run.count({ where: { userId: state.userId } }), "nothing is queued while the customer is on the payment page").toBe(0);
+
+    // Paid: the payment queues the run, once, and the return page takes the customer to it.
+    await payFakeCheckout(page);
     await page.waitForURL(/\/assessments\/(?!new$)[a-z0-9]+$/);
     state.runId = runIdFromUrl(page.url());
     cleanup.runIds.push(state.runId);
@@ -442,10 +450,10 @@ test.describe("customer journey", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(customer.host);
     await expect(runStatusBadge(page)).toHaveText("QUEUED");
     await expect(page.getByText("Waiting for a worker. You will get a notification when it starts.")).toBeVisible();
-    await expect(statCard(page, "Depth")).toContainText("RECON");
-    await expect(statCard(page, "Budget cap")).toContainText("$50.00");
-    await expect(statCard(page, "Budget cap")).toContainText("held while the run is open");
-    await expect(statCard(page, "Charged")).toContainText("$0.00");
+    await expect(statCard(page, "Package")).toContainText("Quick scan");
+    await expect(statCard(page, "Price")).toContainText("€249.00");
+    await expect(statCard(page, "Price")).toContainText("held while the run is open");
+    await expect(statCard(page, "Charged")).toContainText("€0.00");
     await expect(statCard(page, "Charged")).toContainText("nothing yet");
     await expect(statCard(page, "Briefings")).toContainText("0 / 1");
     await expect(statCard(page, "Briefings")).toContainText("50%");
@@ -460,34 +468,39 @@ test.describe("customer journey", () => {
       status: "QUEUED",
       tier: "RECON",
       mode: "RECON",
-      budget: 5000,
+      budget: 24_900,
       host: customer.host,
     });
+    const order = await prisma.testOrder.findFirstOrThrow({ where: { userId: state.userId } });
+    expect([order.status, order.runId, order.tier, order.priceCents], "the paid order points at its one run").toEqual(["queued", state.runId, "RECON", 24_900]);
     const record = await prisma.runAuthorization.findUniqueOrThrow({ where: { runId: state.runId } });
     expect([record.accountEmail, record.hostname, record.tier, record.aggressive]).toEqual([customer.email, customer.host, "RECON", false]);
     expect(record.statement).toContain("I own the selected domain or I am authorized to act for its owner.");
 
     const queued = await mailFor({ to: customer.email, subject: "Assessment queued", since });
-    expect(queued.text).toContain(`${customer.host} is in the queue. Position 1 of 1 in the queue.`);
+    expect(queued.text).toContain(`Your payment of €249.00 is in. ${customer.host} is in the queue. Position 1 of 1 in the queue.`);
     expect(queued.text).toContain("Estimated start: as soon as the worker picks it up, usually within a minute.");
 
     await page.goto("/wallet");
-    expect(await walletFigures(page), "the budget is held").toEqual({ availableCents: 0, balanceCents: 5000, heldCents: 5000 });
-    expect(await ledgerOfRun(page, state.runId)).toEqual([["HOLD", "Budget cap held for a run", -5000, 0]]);
+    expect(await walletFigures(page), "the payment is on the balance and the price is held").toEqual({ availableCents: 5_000, balanceCents: 29_900, heldCents: 24_900 });
+    expect(await ledgerOfRun(page, state.runId)).toEqual([["HOLD", "Price held for a run", -24_900, 5_000]]);
     await expect(ledgerCard(page)).toContainText(`run for ${customer.host}`);
-    await assertBooks(state.userId, "while the budget is held");
+    await expect(ledgerCard(page)).toContainText(`Payment for Quick scan of ${customer.host}`);
+    await expect(paymentsCard(page).locator(`[data-payment-for="Quick scan of ${customer.host}"]`)).toContainText("€249.00");
+    await expect(lotsCard(page)).toContainText("from €249.00 · stripe");
+    await assertBooks(state.userId, "while the price is held");
 
     await page.goto("/assessments");
     await expect(page.getByText("position 1 of 1 · next to start")).toBeVisible();
     await page.goto("/notifications");
     await expect(page.getByText("Assessment queued", { exact: true })).toBeVisible();
 
-    // The checklist is complete, and the hold on the whole balance does not undo its first step.
+    // The checklist is complete.
     await page.goto("/dashboard");
-    await expect(gettingStarted(page).progress).toHaveText("4 of 4 done");
+    await expect(gettingStarted(page).progress).toHaveText("3 of 3 done");
     await expect(gettingStarted(page).callToAction).toHaveCount(0);
-    await expect(statCard(page, "Available balance")).toContainText("$0.00");
-    await expect(statCard(page, "Available balance")).toContainText("$50.00 held");
+    await expect(statCard(page, "Available balance")).toContainText("€50.00");
+    await expect(statCard(page, "Available balance")).toContainText("€249.00 held");
     await expect(statCard(page, "Active assessments")).toContainText(/^Active assessments\D*1\D/);
     expect(errors).toEqual([]);
   });
@@ -517,7 +530,7 @@ test.describe("customer journey", () => {
       status: "RUNNING",
       attempt: 1,
       aggressive: false,
-      customerBudgetCents: 5000,
+      customerBudgetCents: 24_900,
       briefingPlan: { thresholds: [50], version: 1 },
     });
     expect(claim.body.domain.hostname).toBe(customer.host);
@@ -544,26 +557,27 @@ test.describe("customer journey", () => {
     for (const thought of thoughts) await expect(swarm.getByText(thought.text)).toBeVisible();
     await expect(swarm.locator("article").filter({ hasText: thoughts[2].text })).toContainText("warning");
 
-    // A quarter of the budget: the spend and the first finding show, no briefing yet.
-    const quarter = await worker.progress(state.runId, { internalCostCents: 100, findings: [withEvidence(findings[0])] });
+    // A quarter of the price: the spend and the first finding show, no update yet.
+    // 498 cents of internal cost is €62.25 for the customer, a quarter of the €249 price.
+    const quarter = await worker.progress(state.runId, { internalCostCents: 498, findings: [withEvidence(findings[0])] });
     expect(quarter.status).toBe(200);
     expect(quarter.body.briefingsCreated).toEqual([]);
-    await expect(statCard(page, "Charged")).toContainText("$12.50", { timeout: 60_000 });
+    await expect(statCard(page, "Charged")).toContainText("€62.25", { timeout: 60_000 });
     await expect(statCard(page, "Charged")).toContainText("used so far");
     await expect(page.getByText("25% of cap")).toBeVisible();
     await expect(findingsCard(page)).toContainText("1 found");
     await expect(findingsCard(page).getByText(findings[0].title, { exact: true })).toBeVisible();
     await expect(briefingsCard(page)).toContainText("No briefing yet.");
 
-    // Half the budget: the portal publishes the one briefing of a $50 run from the progress report.
+    // Half the price: the portal publishes the one progress update of a Quick scan from the progress report.
     const sinceBriefing = Date.now();
     const summary = `Two findings so far on ${customer.host}. The swarm is still working.`;
-    const half = await worker.progress(state.runId, { internalCostCents: 200, summary, findings: [withEvidence(findings[0]), withEvidence(findings[1])] });
-    expect(half.body.briefingsCreated, "exactly half the budget: the briefing is published").toEqual([1]);
+    const half = await worker.progress(state.runId, { internalCostCents: 996, summary, findings: [withEvidence(findings[0]), withEvidence(findings[1])] });
+    expect(half.body.briefingsCreated, "exactly half the price: the update is published").toEqual([1]);
     await expect(briefingsCard(page).getByText(summary), "the open page shows it").toBeVisible({ timeout: 60_000 });
     await expect(briefingsCard(page).getByText("Briefing 1 of 1", { exact: true })).toBeVisible();
     await expect(statCard(page, "Briefings")).toContainText("1 / 1");
-    await expect(statCard(page, "Charged")).toContainText("$25.00");
+    await expect(statCard(page, "Charged")).toContainText("€124.50");
     await expect(page.getByText("50% of cap")).toBeVisible();
     await expect(findingsCard(page)).toContainText("2 found");
     for (const finding of findings.slice(0, 2)) await expect(findingsCard(page).getByText(finding.title, { exact: true })).toBeVisible();
@@ -597,7 +611,7 @@ test.describe("customer journey", () => {
     state.sealed = { sha256: sealed.sha256, plaintext };
 
     // A run cannot be completed before its sealed report is in: the customer never pays for a report that does not exist.
-    const early = await worker.complete(state.runId, { status: "COMPLETE", internalCostCents: 240, findings: findings.map(withEvidence) });
+    const early = await worker.complete(state.runId, { status: "COMPLETE", internalCostCents: 1_200, findings: findings.map(withEvidence) });
     expect(early.status, "COMPLETE without an uploaded report is refused").toBe(409);
     expect((await prisma.run.findUniqueOrThrow({ where: { id: state.runId } })).status).toBe("RUNNING");
 
@@ -609,16 +623,16 @@ test.describe("customer journey", () => {
     expect(sha256(onDisk), "the server stored the ciphertext it was sent").toBe(sealed.sha256);
     expect(onDisk.includes(state.marker), "no plaintext on the server").toBe(false);
 
-    // The worker reports its cost. The price is the portal's: $2.40 of cost is $30.00, whatever charge the worker names.
+    // The worker reports its cost. The price is the portal's: a completed Quick scan costs €249.00, whatever cost or charge the worker names.
     state.completedAt = Date.now();
     const done = await worker.complete(state.runId, {
       status: "COMPLETE",
       chargedCents: 1,
-      internalCostCents: 240,
+      internalCostCents: 1_200,
       coverage: { routesProbed: 12 },
       findings: findings.map(withEvidence),
     });
-    expect(done).toEqual({ status: 200, body: { status: "COMPLETE", chargedCents: 3000, bundleId: upload.body.bundleId } });
+    expect(done).toEqual({ status: 200, body: { status: "COMPLETE", chargedCents: 24_900, bundleId: upload.body.bundleId } });
     expect((await worker.claim()).body.run, "the queue is empty again").toBeNull();
 
     // One mail, with the code and the link, and nothing of the report in it.
@@ -653,7 +667,8 @@ test.describe("customer journey", () => {
     await expect(page).toHaveURL(new RegExp(`/assessments/${state.runId}$`));
     await expect(runStatusBadge(page)).toHaveText("COMPLETE");
     await expect(page.getByText("The final report is sealed. A code and a link to open it were sent to you by email.")).toBeVisible();
-    await expect(page.getByText("60% of cap")).toBeVisible();
+    // A completed test is charged its price: the bar is full.
+    await expect(page.getByText("100% of cap")).toBeVisible();
     await expect(findingsCard(page)).toContainText("3 found");
     for (const finding of findings) await expect(findingsCard(page).getByText(finding.title, { exact: true })).toBeVisible();
     expect(await page.content(), "no evidence in the run page").not.toContain(evidence);
@@ -961,68 +976,75 @@ test.describe("customer journey", () => {
     await second.close();
   });
 
-  test("11a. money after the run: $30.00 charged, the hold released, and the wallet and the run page agree", async ({ page, context }) => {
+  test("11a. money after the run: the €249.00 price charged, the hold released, and the wallet and the run page agree", async ({ page, context }) => {
     await asCustomer(context);
     const errors = trackPageErrors(page);
     await page.goto("/wallet");
-    expect(await walletFigures(page)).toEqual({ availableCents: 2000, balanceCents: 2000, heldCents: 0 });
-    await expect(page.getByRole("link", { name: "$20.00", exact: true }), "the balance in the top bar").toBeVisible();
+    expect(await walletFigures(page)).toEqual({ availableCents: 5_000, balanceCents: 5_000, heldCents: 0 });
+    await expect(page.getByRole("link", { name: "€50.00", exact: true }), "the balance in the top bar").toBeVisible();
     expect(await ledgerRows(page)).toEqual([
-      { kind: "CHARGE", cents: -3000 },
-      { kind: "RELEASE", cents: 5000 },
-      { kind: "HOLD", cents: -5000 },
-      { kind: "TOPUP", cents: 5000 },
+      { kind: "CHARGE", cents: -24_900 },
+      { kind: "RELEASE", cents: 24_900 },
+      { kind: "HOLD", cents: -24_900 },
+      { kind: "TOPUP", cents: 24_900 },
+      { kind: "TOPUP", cents: 5_000 },
     ]);
     expect(await ledgerOfRun(page, state.runId)).toEqual([
-      ["CHARGE", "Charged for the run", -3000, 2000],
-      ["RELEASE", "Hold released", 5000, 5000],
-      ["HOLD", "Budget cap held for a run", -5000, 0],
+      ["CHARGE", "Charged for the run", -24_900, 5_000],
+      ["RELEASE", "Hold released", 24_900, 29_900],
+      ["HOLD", "Price held for a run", -24_900, 5_000],
     ]);
-    await expect(ledgerCard(page)).toContainText("4 entries, newest first");
-    await expect(ledgerCard(page)).toContainText("-$30.00");
-    await expect(lotsCard(page)).toContainText("$20.00 left");
-    await expect(lotsCard(page)).toContainText("from $50.00 · stripe");
+    await expect(ledgerCard(page)).toContainText("5 entries, newest first");
+    await expect(ledgerCard(page)).toContainText("-€249.00");
+    // The charge is taken from the credit of the payment for this test: the top-up of step 3 is untouched.
+    await expect(lotsCard(page)).toContainText("€50.00 left");
+    await expect(lotsCard(page)).toContainText("from €50.00 · stripe");
+    await expect(lotsCard(page)).not.toContainText("from €249.00");
     await assertBooks(state.userId, "after the first run");
 
     await page.goto(`/assessments/${state.runId}`);
-    await expect(statCard(page, "Budget cap")).toContainText("$50.00");
-    await expect(statCard(page, "Budget cap")).toContainText("hold released");
-    await expect(statCard(page, "Charged")).toContainText("$30.00");
+    await expect(statCard(page, "Price")).toContainText("€249.00");
+    await expect(statCard(page, "Price")).toContainText("hold released");
+    await expect(statCard(page, "Charged")).toContainText("€249.00");
     await expect(statCard(page, "Charged")).toContainText("final amount");
     await expect(page.getByRole("heading", { name: "Clean result" }), "a run with a high finding is not a clean result").toHaveCount(0);
     const run = await prisma.run.findUniqueOrThrow({ where: { id: state.runId } });
-    expect({ status: run.status, charged: run.chargedCents, cost: run.internalCostCents }).toEqual({ status: "COMPLETE", charged: 3000, cost: 240 });
+    expect({ status: run.status, charged: run.chargedCents, cost: run.internalCostCents }).toEqual({ status: "COMPLETE", charged: 24_900, cost: 1_200 });
 
     await page.goto("/dashboard");
-    await expect(statCard(page, "Available balance")).toContainText("$20.00");
+    await expect(statCard(page, "Available balance")).toContainText("€50.00");
     await expect(statCard(page, "Available balance")).toContainText("No active hold");
     await expect(statCard(page, "Completed runs")).toContainText(/^Completed runs\D*1\D/);
     await expect(statCard(page, "Active assessments")).toContainText(/^Active assessments\D*0\D/);
-    await expect(gettingStarted(page).progress).toHaveText("4 of 4 done");
+    await expect(gettingStarted(page).progress).toHaveText("3 of 3 done");
 
-    // $20.00 is not enough for another run: the form says so and points at the wallet.
+    // €50.00 does not cover another Quick scan: nothing is missing, and the form offers to pay for it at checkout.
     await page.goto("/assessments/new");
-    await expect(page.getByRole("button", { name: "Queue assessment" })).toHaveCount(0);
-    await expect(requirementCard(page, "Balance")).toContainText("needed");
-    await expect(requirementCard(page, "Balance")).toContainText("Available $20.00. A run needs at least $50.");
-    await expect(requirementCard(page, "Balance").getByRole("link", { name: "Add balance" })).toHaveAttribute("href", "/wallet");
-    await expect(requirementCard(page, "Verified domain")).toContainText("ready");
-    await expect(requirementCard(page, "Report passphrase")).toContainText("ready");
+    await expect(page.getByText("Your balance: €50.00 available")).toBeVisible();
+    await expect(page.getByText("Two things are needed before a test can start.", { exact: false })).toHaveCount(0);
+    await page.locator('label[data-package="RECON"]').click();
+    await expect(page.locator('button[data-start="RECON"]')).toHaveText(/Pay €249 and start/);
     expect(errors).toEqual([]);
   });
 
-  test("11b. a second run that ends clean keeps $15.00, credits the rest back and says so by mail", async ({ page, context }) => {
+  test("11b. a second test starts from the balance and ends clean: it keeps €15.00, credits the rest back and says so by mail", async ({ page, context }) => {
     await asCustomer(context);
     const errors = trackPageErrors(page);
     await page.goto("/wallet");
-    await page.getByRole("button", { name: "Add $50.00", exact: true }).click(SUBMIT);
+    await page.getByRole("button", { name: "Add €500.00", exact: true }).click(SUBMIT);
     await payFakeCheckout(page);
     await expect(page.getByRole("status")).toContainText("Balance added. You can start an assessment now.");
-    expect(await walletFigures(page)).toEqual({ availableCents: 7000, balanceCents: 7000, heldCents: 0 });
+    expect(await walletFigures(page)).toEqual({ availableCents: 55_000, balanceCents: 55_000, heldCents: 0 });
 
+    // The balance covers a Quick scan now: the test starts from it, without a payment.
     await drainQueue();
+    await page.goto("/assessments/new");
+    await page.locator('label[data-package="RECON"]').click();
+    await expect(page.locator('button[data-start="RECON"]')).toHaveText(/Start with €249 from your balance/);
+    const payments = await prisma.payment.count({ where: { userId: state.userId } });
     const runId = await queueAssessment(page, { host: customer.host });
     cleanup.runIds.push(runId);
+    expect(await prisma.payment.count({ where: { userId: state.userId } }), "no payment for a test the balance covers").toBe(payments);
     const claim = await claimRun(worker, runId);
     const sealed = await sealForKey({ ...claim.reportKey, plaintext: reportHtml({ host: customer.host, marker: randomUUID() }) });
     expect((await worker.upload(runId, sealed)).status).toBe(200);
@@ -1035,11 +1057,11 @@ test.describe("customer journey", () => {
       findings: [{ title: "Server banner shows a version", severity: "low", status: "confirmed", endpoint: "/" }],
     });
     expect(done.status).toBe(200);
-    expect(done.body, "a $30.00 charge of which $15.00 is kept").toMatchObject({ status: "COMPLETE", chargedCents: 1500 });
+    expect(done.body, "the €249.00 price of which €15.00 is kept").toMatchObject({ status: "COMPLETE", chargedCents: 1500 });
 
-    const credited = await mailFor({ to: customer.email, subject: "Clean result: $15.00 credited back", since });
+    const credited = await mailFor({ to: customer.email, subject: "Clean result: €234.00 credited back", since });
     expect(credited.text).toContain(`The assessment of ${customer.host} came back clean`);
-    expect(credited.text).toContain("We kept $15.00 and credited $15.00 back to your balance.");
+    expect(credited.text).toContain("We kept €15.00 and credited €234.00 back to your balance.");
     await mailFor({ to: customer.email, subject: `Sealed report ready for ${customer.host}`, since });
 
     await page.goto(`/assessments/${runId}`);
@@ -1048,24 +1070,24 @@ test.describe("customer journey", () => {
     await expect(result).toHaveAttribute("data-clean-result", "credited");
     await expect(page.getByRole("heading", { name: "Clean result" })).toBeVisible();
     await expect(result).toContainText("Coverage was complete and nothing of medium severity or higher was confirmed.");
-    await expect(result).toContainText("We credited $15.00 back to your balance. This run cost you $15.00.");
-    await expect(statCard(page, "Charged")).toContainText("$15.00");
+    await expect(result).toContainText("We credited €234.00 back to your balance. This run cost you €15.00.");
+    await expect(statCard(page, "Charged")).toContainText("€15.00");
     await expect(statCard(page, "Charged")).toContainText("final amount");
     await expect(finalReportCard(page)).toHaveAttribute("data-final-report-card", "active");
 
     await page.goto("/wallet");
-    expect(await walletFigures(page)).toEqual({ availableCents: 5500, balanceCents: 5500, heldCents: 0 });
+    expect(await walletFigures(page)).toEqual({ availableCents: 53_500, balanceCents: 53_500, heldCents: 0 });
     expect(await ledgerOfRun(page, runId)).toEqual([
-      ["CLEAN_CREDIT", "Clean result: charge credited back", 1500, 5500],
-      ["CHARGE", "Charged for the run", -3000, 4000],
-      ["RELEASE", "Hold released", 5000, 7000],
-      ["HOLD", "Budget cap held for a run", -5000, 2000],
+      ["CLEAN_CREDIT", "Clean result: charge credited back", 23_400, 53_500],
+      ["CHARGE", "Charged for the run", -24_900, 30_100],
+      ["RELEASE", "Hold released", 24_900, 55_000],
+      ["HOLD", "Price held for a run", -24_900, 30_100],
     ]);
-    await expect(ledgerCard(page)).toContainText("9 entries, newest first");
-    await expect(ledgerCard(page)).toContainText("+$15.00");
+    await expect(ledgerCard(page)).toContainText("10 entries, newest first");
+    await expect(ledgerCard(page)).toContainText("+€234.00");
     await assertBooks(state.userId, "after the clean run");
     await page.goto("/notifications");
-    await expect(page.getByText("Clean result: $15.00 credited back", { exact: true })).toHaveCount(1);
+    await expect(page.getByText("Clean result: €234.00 credited back", { exact: true })).toHaveCount(1);
     expect(errors).toEqual([]);
   });
 
@@ -1089,8 +1111,8 @@ test.describe("customer journey", () => {
     await expect(page).toHaveURL(new RegExp(`/assessments/${runId}\\?cancel=done$`));
     await expect(page.getByText("The assessment was cancelled before it started. Nothing was charged and the hold is back on your balance.")).toBeVisible();
     await expect(runStatusBadge(page)).toHaveText("CANCELLED");
-    await expect(statCard(page, "Charged")).toContainText("$0.00");
-    await expect(statCard(page, "Budget cap")).toContainText("hold released");
+    await expect(statCard(page, "Charged")).toContainText("€0.00");
+    await expect(statCard(page, "Price")).toContainText("hold released");
     await expect(page.getByRole("heading", { name: "Need to stop?" })).toHaveCount(0);
     expect((await worker.claim()).body.run, "a cancelled run is never handed to a worker").toBeNull();
 
@@ -1098,10 +1120,10 @@ test.describe("customer journey", () => {
     await page.goto("/notifications");
     await expect(page.getByText(`Assessment cancelled for ${customer.host}`, { exact: true })).toHaveCount(1);
     await page.goto("/wallet");
-    expect(await walletFigures(page), "the whole hold is back").toEqual({ availableCents: 5500, balanceCents: 5500, heldCents: 0 });
+    expect(await walletFigures(page), "the whole hold is back").toEqual({ availableCents: 53_500, balanceCents: 53_500, heldCents: 0 });
     expect((await ledgerOfRun(page, runId)).map((row) => [row[0], row[2], row[3]])).toEqual([
-      ["RELEASE", 5000, 5500],
-      ["HOLD", -5000, 500],
+      ["RELEASE", 24_900, 53_500],
+      ["HOLD", -24_900, 28_600],
     ]);
     await assertBooks(state.userId, "after the cancelled run");
     expect(errors).toEqual([]);
@@ -1133,12 +1155,12 @@ test.describe("customer journey", () => {
     await page.goto(`/assessments/${runId}`);
     await expect(runStatusBadge(page)).toHaveText("PENDING VERIFICATION");
     await expect(page.getByText("This run waits for a new ownership proof of its domain. Verify the domain again and it takes its place in the queue back.")).toBeVisible();
-    await expect(statCard(page, "Budget cap"), "the hold is kept while it waits").toContainText("held while the run is open");
-    await expect(statCard(page, "Charged")).toContainText("$0.00");
+    await expect(statCard(page, "Price"), "the hold is kept while it waits").toContainText("held while the run is open");
+    await expect(statCard(page, "Charged")).toContainText("€0.00");
 
     // An expired domain cannot be chosen for a new run either.
     await page.goto("/assessments/new");
-    await expect(page.getByRole("button", { name: "Queue assessment" })).toHaveCount(0);
+    await expect(page.locator("button[data-start]")).toHaveCount(0);
     await expect(requirementCard(page, "Verified domain")).toContainText("needed");
     await expect(requirementCard(page, "Verified domain").getByRole("link", { name: "Verify a domain" })).toHaveAttribute("href", "/domains");
 
@@ -1189,7 +1211,7 @@ test.describe("customer journey", () => {
     await expect(page.getByText(`Your assessment of ${customer.host} is back in the queue`, { exact: true })).toHaveCount(1);
     await expect(page.getByText(`Assessment failed for ${customer.host}`, { exact: true })).toHaveCount(1);
     await page.goto("/wallet");
-    expect(await walletFigures(page)).toEqual({ availableCents: 5500, balanceCents: 5500, heldCents: 0 });
+    expect(await walletFigures(page)).toEqual({ availableCents: 53_500, balanceCents: 53_500, heldCents: 0 });
     await assertBooks(state.userId, "after the parked run");
     expect(errors).toEqual([]);
   });

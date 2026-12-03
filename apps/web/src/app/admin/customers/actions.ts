@@ -30,7 +30,7 @@ import { resetStaffSecondFactor } from "@/lib/staff-2fa";
 //
 // The deletion of a customer account (S3a, src/lib/account-deletion.ts): staff with the Ops role log
 // a request for the customer, record their checks after the export, record the decision about unused
-// credit (a refund above $100 waits for a second admin) and cancel. Only the Admin role overrides the
+// credit (a refund above €100 waits for a second admin) and cancel. Only the Admin role overrides the
 // refund rule. The accounts job completes a deletion after its 7 days.
 
 const MAIL_LEFT = ["sent", "pending"];
@@ -254,7 +254,7 @@ export async function verifyDeletionAction(formData: FormData) {
 
 /**
  * Record the decision about unused credit: by the rule, or, for the Admin role only, an override with a reason.
- * A refund up to $100 goes back to the card at once; above $100 it waits for a second admin.
+ * A refund up to €100 goes back to the card at once; above €100 it waits for a second admin.
  */
 export async function decideDeletionAction(formData: FormData) {
   const admin = await requireAdmin();

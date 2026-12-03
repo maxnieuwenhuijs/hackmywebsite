@@ -147,7 +147,7 @@ test("a card top-up is announced once, also when Stripe delivers the paid event 
   await postStripeWebhook({ event: stripeEvent("checkout.session.completed", { ...(await fakeSessionFor(payment.id)), params: undefined }) });
 
   const told = await assertTold(user, [TOPUP]);
-  assert.equal(bodyOf(told, "Balance added"), "$50.00 was added to your balance. Unused credit expires after 42 days.");
+  assert.equal(bodyOf(told, "Balance added"), "€50.00 was added to your balance. Unused credit expires after 42 days.");
   assert.equal((await assertBooks(user.id)).balanceCents, 5000);
 });
 
@@ -169,7 +169,7 @@ test("credit that is about to expire: one mail 12 days before, one 4 days before
   await runCredits();
   await runCredits();
   let told = await assertTold(user, [["credit_expiring", "Credit expires in 12 days"]], "day 30");
-  assert.match(bodyOf(told, "Credit expires in 12 days"), /^\$50\.00 of your prepaid credit expires on \d{2}\/\d{2}\/\d{4}\. Queue an assessment before then to use it\.$/);
+  assert.match(bodyOf(told, "Credit expires in 12 days"), /^€50\.00 of your prepaid credit expires on \d{2}\/\d{2}\/\d{4}\. Queue an assessment before then to use it\.$/);
 
   await prisma.creditLot.update({ where: { id: lot.id }, data: { expiresAt: new Date(Date.now() + 3.5 * DAY) } });
   await runCredits();
@@ -187,7 +187,7 @@ test("credit that is about to expire: one mail 12 days before, one 4 days before
     [["credit_expiring", "Credit expires in 12 days"], ["credit_expiring", "Credit expires in 4 days"], ["credit_expired", "Credit expired"]],
     "expired",
   );
-  assert.equal(bodyOf(told, "Credit expired"), "$50.00 of unused credit passed its 42 days and was removed from your balance.");
+  assert.equal(bodyOf(told, "Credit expired"), "€50.00 of unused credit passed its 42 days and was removed from your balance.");
   assert.equal((await assertBooks(user.id)).balanceCents, 0);
 });
 
@@ -195,7 +195,7 @@ test("credit that is about to expire: one mail 12 days before, one 4 days before
 
 test("a card refund is announced once; when the bank sends it back later, that is announced once too", { skip: SKIP_NO_CHECKOUT }, async () => {
   const { user, payment } = await paidByCard(5000);
-  const refunded = await postForm(admin, pageFor(user.email), `value="${payment.id}"`, { amountUsd: "20", reason: "Customer asked for it" });
+  const refunded = await postForm(admin, pageFor(user.email), `value="${payment.id}"`, { amountEur: "20", reason: "Customer asked for it" });
   assert.equal(refunded.location, "/admin/payments?ok=refunded");
   await sleep(700); // Stripe reports the refund back through the webhook as well.
   const sent = (await fakeStripe("/__state")).refunds.find((refund) => refund.metadata?.paymentId === payment.id);
@@ -203,25 +203,25 @@ test("a card refund is announced once; when the bank sends it back later, that i
   await postStripeWebhook({ event: stripeEvent("charge.refunded", chargeFor(payment, { amountRefunded: 2000 })) });
 
   let told = await assertTold(user, [TOPUP, ["refund", "Refund sent"]], "sent");
-  assert.equal(bodyOf(told, "Refund sent"), "$20.00 of unused credit is on its way back to your card. Your bank decides how fast it shows up.");
+  assert.equal(bodyOf(told, "Refund sent"), "€20.00 of unused credit is on its way back to your card. Your bank decides how fast it shows up.");
 
   const failure = stripeEvent("refund.failed", { ...sent, status: "failed", failure_reason: "expired_or_canceled_card" });
   await postStripeWebhook({ event: failure });
   await Promise.all([postStripeWebhook({ event: failure }), postStripeWebhook({ event: failure }), postStripeWebhook({ event: stripeEvent("refund.updated", failure.data.object) })]);
 
   told = await assertTold(user, [TOPUP, ["refund", "Refund sent"], ["refund_failed", "Refund could not be sent"]], "failed later");
-  assert.match(bodyOf(told, "Refund could not be sent"), /^\$20\.00 could not be returned to your card\. \$20\.00 is back in your balance\. Email \S+@\S+ and we will arrange another way\.$/);
+  assert.match(bodyOf(told, "Refund could not be sent"), /^€20\.00 could not be returned to your card\. €20\.00 is back in your balance\. Email \S+@\S+ and we will arrange another way\.$/);
   assert.equal((await assertBooks(user.id)).balanceCents, 5000);
 });
 
 test("a refund that Stripe refuses at once is announced as not sent, once", { skip: SKIP_NO_CHECKOUT }, async () => {
   const { user, payment } = await paidByCard(5000);
   await fakeStripe("/__fail", { method: "POST", body: { route: "refunds.create", status: 402, type: "card_error", message: "The card account is closed" } });
-  const result = await postForm(admin, pageFor(user.email), `value="${payment.id}"`, { amountUsd: "50", reason: "Customer asked for it" });
+  const result = await postForm(admin, pageFor(user.email), `value="${payment.id}"`, { amountEur: "50", reason: "Customer asked for it" });
   assert.equal(result.location, "/admin/payments?error=refund-not-sent");
 
   const told = await assertTold(user, [TOPUP, ["refund_failed", "Refund could not be sent"]]);
-  assert.match(bodyOf(told, "Refund could not be sent"), /^\$50\.00 could not be returned to your card\. \$50\.00 is back in your balance\./);
+  assert.match(bodyOf(told, "Refund could not be sent"), /^€50\.00 could not be returned to your card\. €50\.00 is back in your balance\./);
   assert.equal((await assertBooks(user.id)).balanceCents, 5000);
 });
 
@@ -232,24 +232,24 @@ test("a refund made at Stripe is announced once per refund, not once per report"
   await Promise.all([postStripeWebhook({ event: report }), postStripeWebhook({ event: report })]);
 
   const told = await assertTold(user, [TOPUP, ["refund", "Payment refunded"]]);
-  assert.equal(bodyOf(told, "Payment refunded"), "$40.00 of a top-up was refunded to your card. $40.00 of unused credit was removed from your balance.");
+  assert.equal(bodyOf(told, "Payment refunded"), "€40.00 of a top-up was refunded to your card. €40.00 of unused credit was removed from your balance.");
 });
 
 test("removing unused credit of a top-up that did not go through Stripe is announced once", async () => {
   const { user } = await createCustomer({ email: uniqueEmail("money-mail"), balanceCents: 20_000 });
   const payment = await prisma.payment.findFirstOrThrow({ where: { userId: user.id } });
-  const refunded = await postForm(admin, pageFor(user.email), `value="${payment.id}"`, { amountUsd: "80", reason: "Customer asked for it" });
+  const refunded = await postForm(admin, pageFor(user.email), `value="${payment.id}"`, { amountEur: "80", reason: "Customer asked for it" });
   assert.equal(refunded.location, "/admin/payments?ok=refunded");
 
   const told = await assertTold(user, [["refund", "Credit removed"]]);
-  assert.equal(bodyOf(told, "Credit removed"), "$80.00 of unused credit was removed from your balance.");
+  assert.equal(bodyOf(told, "Credit removed"), "€80.00 of unused credit was removed from your balance.");
 });
 
 // ------------------------------------------------------------------ disputes
 
 test("a card dispute is announced when it opens and when the bank decides, each once", { skip: SKIP_NO_WEBHOOK }, async () => {
   const { user, payment } = await paidByWebhook(5000);
-  const dispute = { id: `dp_test_${randomUUID()}`, object: "dispute", amount: 5000, currency: "usd", charge: "ch_test_1", payment_intent: payment.paymentIntentId, status: "needs_response" };
+  const dispute = { id: `dp_test_${randomUUID()}`, object: "dispute", amount: 5000, currency: "eur", charge: "ch_test_1", payment_intent: payment.paymentIntentId, status: "needs_response" };
   const opened = stripeEvent("charge.dispute.created", dispute);
   await postStripeWebhook({ event: opened });
   await Promise.all([postStripeWebhook({ event: opened }), postStripeWebhook({ event: opened })]);
@@ -257,14 +257,14 @@ test("a card dispute is announced when it opens and when the bank decides, each 
   let told = await assertTold(user, [TOPUP, ["dispute", "Card dispute opened"]], "opened");
   assert.match(
     bodyOf(told, "Card dispute opened"),
-    /^Your bank opened a dispute for your top-up of \$50\.00\. \$50\.00 of unused credit was taken off your balance until the bank decides\. If you did not mean to dispute this payment, email \S+@\S+\.$/,
+    /^Your bank opened a dispute for your top-up of €50\.00\. €50\.00 of unused credit was taken off your balance until the bank decides\. If you did not mean to dispute this payment, email \S+@\S+\.$/,
   );
 
   const won = stripeEvent("charge.dispute.closed", { ...dispute, status: "won" });
   await postStripeWebhook({ event: won });
   await Promise.all([postStripeWebhook({ event: won }), postStripeWebhook({ event: won })]);
   told = await assertTold(user, [TOPUP, ["dispute", "Card dispute opened"], ["dispute", "Card dispute closed"]], "closed");
-  assert.equal(bodyOf(told, "Card dispute closed"), "The dispute for your top-up of $50.00 was closed and the payment stands. $50.00 is back in your balance.");
+  assert.equal(bodyOf(told, "Card dispute closed"), "The dispute for your top-up of €50.00 was closed and the payment stands. €50.00 is back in your balance.");
   assert.equal((await assertBooks(user.id)).balanceCents, 5000);
 });
 
@@ -276,7 +276,7 @@ test("the decision on a clean-result credit that waited for review is announced 
   const first = await cleanCreditAwaitingReview({ userId: approved.user.id, domain: approved.domain });
   const second = await cleanCreditAwaitingReview({ userId: declined.user.id, domain: declined.domain });
 
-  // $985 is above $100: the seeded admin asks, the second admin approves (S3d). Nothing is announced before that.
+  // €985 is above €100: the seeded admin asks, the second admin approves (S3d). Nothing is announced before that.
   const asked = await postForm(admin, "/admin/payments", `value="${first.refund.id}"`, { decision: "approve", note: "Coverage report checked" });
   assert.equal(asked.location, "/admin/payments?ok=approval-requested");
   assert.equal(await prisma.notification.count({ where: { userId: approved.user.id, kind: "clean_credit" } }), 0, "not announced before the approval");
@@ -289,11 +289,11 @@ test("the decision on a clean-result credit that waited for review is announced 
   assert.equal(no.location, "/admin/payments?ok=credit-declined");
 
   const added = await assertTold(approved.user, [["clean_credit", "Clean result credit added"]], "approved");
-  assert.equal(bodyOf(added, "Clean result credit added"), "We checked the clean result of your assessment. $985.00 was credited back to your balance.");
+  assert.equal(bodyOf(added, "Clean result credit added"), "We checked the clean result of your assessment. €985.00 was credited back to your balance.");
   assert.ok(added.mails[0].text.includes(`${TEST.appUrl}/assessments/${first.run.id}`), "the mail links to the assessment");
 
   const refused = await assertTold(declined.user, [["clean_credit_declined", "Clean result credit not applied"]], "declined");
-  assert.match(bodyOf(refused, "Clean result credit not applied"), /^We checked the clean result of your assessment and did not apply the credit of \$985\.00\. Email \S+@\S+ and we will go through it with you\.$/);
+  assert.match(bodyOf(refused, "Clean result credit not applied"), /^We checked the clean result of your assessment and did not apply the credit of €985\.00\. Email \S+@\S+ and we will go through it with you\.$/);
 });
 
 // --------------------------------------------------------------- adjustments
@@ -301,15 +301,15 @@ test("the decision on a clean-result credit that waited for review is announced 
 test("a manual adjustment by staff is announced once, in the portal and by mail, with the reason they gave; a refused one is not", async () => {
   const { user } = await createCustomer({ email: uniqueEmail("money-mail"), balanceCents: 5000 });
   const adjust = (values) => postForm(admin, "/admin/payments", 'name="email"', { email: user.email, ...values });
-  assert.equal((await adjust({ amountUsd: "25.50", reason: "Goodwill for a delayed run" })).location, "/admin/payments?ok=adjusted");
-  assert.equal((await adjust({ amountUsd: "-10", reason: "Correction of a double credit." })).location, "/admin/payments?ok=adjusted");
-  assert.equal((await adjust({ amountUsd: "-9999", reason: "More than there is" })).location, "/admin/payments?error=adjust-exceeds");
+  assert.equal((await adjust({ amountEur: "25.50", reason: "Goodwill for a delayed run" })).location, "/admin/payments?ok=adjusted");
+  assert.equal((await adjust({ amountEur: "-10", reason: "Correction of a double credit." })).location, "/admin/payments?ok=adjusted");
+  assert.equal((await adjust({ amountEur: "-9999", reason: "More than there is" })).location, "/admin/payments?error=adjust-exceeds");
 
   const told = await assertTold(user, [
-    ["adjustment", "Support added $25.50 to your balance"],
-    ["adjustment", "Support removed $10.00 from your balance"],
+    ["adjustment", "Support added €25.50 to your balance"],
+    ["adjustment", "Support removed €10.00 from your balance"],
   ]);
-  assert.equal(bodyOf(told, "Support added $25.50 to your balance"), "Our support team added $25.50 to your balance. It can be used for 42 days. The reason given: Goodwill for a delayed run.");
-  assert.equal(bodyOf(told, "Support removed $10.00 from your balance"), "Our support team removed $10.00 from your balance. The reason given: Correction of a double credit.");
+  assert.equal(bodyOf(told, "Support added €25.50 to your balance"), "Our support team added €25.50 to your balance. It can be used for 42 days. The reason given: Goodwill for a delayed run.");
+  assert.equal(bodyOf(told, "Support removed €10.00 from your balance"), "Our support team removed €10.00 from your balance. The reason given: Correction of a double credit.");
   assert.equal((await assertBooks(user.id)).balanceCents, 6550);
 });

@@ -5,15 +5,16 @@ import { redirect } from "next/navigation";
 import { audit, customerActor } from "@/lib/audit";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { availableWalletCents, briefingThresholds, checkBudget, getTier, isOpenStatus } from "@/lib/assessments";
-import { AUTHORIZATION_VERSION, authorizationStatement } from "@/lib/authorization";
-import { notify } from "@/lib/notifications";
-import { internalCapCents } from "@/lib/pricing";
-import { holdHost, holdIndex, queueSentence, queueViewForRun } from "@/lib/queue";
+import { availableWalletCents, getTier, isOpenStatus } from "@/lib/assessments";
+import { AUTHORIZATION_VERSION } from "@/lib/authorization";
+import { packageForTier } from "@/lib/packages";
+import { holdHost, holdIndex } from "@/lib/queue";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { requestMeta } from "@/lib/request-meta";
-import { ownershipSnapshot, reportKeyFor, stopRun } from "@/lib/run-lifecycle";
-import { createRunWithHold, isWalletError, walletForDisplay } from "@/lib/wallet";
+import { reportKeyFor, stopRun } from "@/lib/run-lifecycle";
+import { queueTestRun, startTestOrder, tellQueued, testAuthorization } from "@/lib/test-orders";
+import type { StartedOrder } from "@/lib/test-orders";
+import { isWalletError, walletForDisplay } from "@/lib/wallet";
 
 /** Back to the form with a reason it can explain. Never returns. */
 function refuse(code: string): never {
@@ -21,8 +22,10 @@ function refuse(code: string): never {
 }
 
 /**
- * Queue an assessment (contract D7, D8, D12). Every refusal is a redirect with a
- * reason: nothing in here throws at the customer.
+ * Start a test of one package (fixed packages in euros, contract D7, D8, D13). When the available credit
+ * covers the price, the test is queued from it at once and holds the price. Otherwise the customer pays
+ * for exactly this test: a checkout for the package price, after which the test is queued by itself
+ * (src/lib/test-orders.ts). Every refusal is a redirect with a reason: nothing in here throws at the customer.
  */
 export async function createAssessmentAction(formData: FormData) {
   const user = await requireUser();
@@ -30,17 +33,15 @@ export async function createAssessmentAction(formData: FormData) {
   if (user.status !== "ACTIVE") refuse("deletion");
 
   const tier = getTier(String(formData.get("tier") || ""));
-  if (!tier) refuse("tier");
-  const budget = checkBudget(formData.get("budgetUsd"), tier);
-  if (!budget.ok) refuse(budget.reason === "below-tier" ? "budget-min" : budget.reason === "above-maximum" ? "budget-max" : "budget");
-  const budgetCents = budget.budgetCents;
+  const sold = tier ? packageForTier(tier.id) : null;
+  if (!tier || !sold) refuse("tier");
+  const priceCents = sold.priceCents;
 
   // Consent is required for every tier, and Deep has a box of its own.
   if (String(formData.get("consent") || "") !== "on") refuse("consent");
   if (tier.id === "DEEP" && String(formData.get("consentDeep") || "") !== "on") refuse("consent-deep");
   // The customer must have seen the words we are about to store.
   if (String(formData.get("statementVersion") || "") !== AUTHORIZATION_VERSION) refuse("statement");
-  const statement = authorizationStatement(tier.id);
 
   const limit = checkRateLimit({ key: `assessment:${user.id}`, limit: 10, windowMs: 60 * 60 * 1000 });
   if (!limit.allowed) refuse("rate");
@@ -62,23 +63,20 @@ export async function createAssessmentAction(formData: FormData) {
       action: "run.queue.refused",
       target: `user:${user.id}`,
       userId: user.id,
-      meta: { reason: accountHold ? "account-hold" : "host-hold", flagId: accountHold ?? hostHold, host: domain.hostname, tier: tier.id, budgetCents },
+      meta: { reason: accountHold ? "account-hold" : "host-hold", flagId: accountHold ?? hostHold, host: domain.hostname, tier: tier.id, budgetCents: priceCents },
     }).catch((error: unknown) => console.error("[assessments] refusal was not audited:", error instanceof Error ? error.message : error));
     refuse(accountHold ? "hold" : "hold-domain");
   }
 
   if (!(await reportKeyFor(user.id))) refuse("key");
-  // The balance as the wallet page shows it: credit that passed its date is not counted.
-  const wallet = await walletForDisplay(user.id);
-  if (availableWalletCents(wallet) < budgetCents) refuse("balance");
 
-  // A second click on the button must not queue and hold a second run.
+  // A second click on the button must not queue and hold a second run, nor open a checkout for one.
   const twin = await prisma.run.findFirst({
     where: {
       userId: user.id,
       domainId: domain.id,
       tier: tier.id,
-      customerBudgetCents: budgetCents,
+      customerBudgetCents: priceCents,
       status: "QUEUED",
       createdAt: { gte: new Date(Date.now() - 30_000) },
     },
@@ -86,79 +84,31 @@ export async function createAssessmentAction(formData: FormData) {
   });
   if (twin) redirect(`/assessments/${twin.id}`);
 
-  let capCents: number;
-  try {
-    capCents = internalCapCents(budgetCents);
-  } catch {
-    refuse("budget");
+  // What the customer accepts now is stored with the run: at once from credit, or when the payment is in.
+  const meta = await requestMeta();
+  const authorization = testAuthorization({ tier: tier.id, accountEmail: user.email, ip: meta.ip, userAgent: meta.userAgent });
+
+  // The balance as the wallet page shows it: credit that passed its date is not counted.
+  const wallet = await walletForDisplay(user.id);
+  if (availableWalletCents(wallet) < priceCents) {
+    // Not enough credit: the customer pays for exactly this test, and it starts once the payment is in.
+    let started: StartedOrder;
+    try {
+      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, authorization });
+    } catch (error) {
+      const code = isWalletError(error) ? error.code : null;
+      console.error("[assessments] checkout could not be started:", error instanceof Error ? error.message : error);
+      refuse(code === "ACCOUNT_CLOSING" ? "deletion" : "checkout");
+    }
+    if (started.kind === "unavailable") refuse("payments");
+    redirect(started.kind === "checkout" ? started.url : `/orders/${started.orderId}`);
   }
 
-  // Everything the authorization record needs is read before the money transaction
-  // starts, so nothing slow happens while the wallet row is locked.
-  const meta = await requestMeta();
-  const proof = await ownershipSnapshot(domain.id);
-  const actor = customerActor(user.email);
-
-  let run: { id: string; url: string };
+  let run: { id: string; host: string };
   try {
-    run = await createRunWithHold({
-      userId: user.id,
-      domainId: domain.id,
-      url: `https://${domain.hostname}/`,
-      host: domain.hostname,
-      tier: tier.id,
-      mode: tier.mode,
-      aggressive: tier.aggressive,
-      customerBudgetCents: budgetCents,
-      internalCapCents: capCents,
-      // In the same transaction as the run and its hold (contract D7, D8): a run never
-      // exists without its authorization record. If any of this fails, nothing is
-      // queued and nothing is held.
-      // The money side may run this again when its transaction lost a race and is retried:
-      // every write is inside that transaction and is written so that a repeat changes nothing.
-      inTx: async (tx, created) => {
-        await tx.run.updateMany({
-          where: { id: created.id },
-          data: { briefingPlan: { thresholds: briefingThresholds(budgetCents), version: 1 } },
-        });
-        const record = {
-          userId: user.id,
-          accountEmail: user.email ?? "",
-          hostname: domain.hostname,
-          url: created.url,
-          tier: tier.id,
-          mode: tier.mode,
-          aggressive: statement.aggressive,
-          statementVersion: statement.version,
-          statementHash: statement.hash,
-          statement: statement.text,
-          ownershipProofId: proof.proofId,
-          ownership: proof.snapshot,
-          ip: meta.ip,
-          userAgent: meta.userAgent,
-        };
-        await tx.runAuthorization.upsert({ where: { runId: created.id }, create: { runId: created.id, ...record }, update: {} });
-        await audit({
-          tx,
-          actor,
-          action: "run.queue",
-          target: `run:${created.id}`,
-          userId: user.id,
-          ip: meta.ip,
-          userAgent: meta.userAgent,
-          meta: {
-            host: domain.hostname,
-            tier: tier.id,
-            mode: tier.mode,
-            aggressive: statement.aggressive,
-            budgetCents,
-            statementVersion: statement.version,
-            statementHash: statement.hash,
-            ownershipProofId: proof.proofId,
-          },
-        });
-      },
-    });
+    // The run, the hold of the price, the authorization record and the audit row, in one transaction
+    // (contract D7, D8). If any of it fails, nothing is queued and nothing is held.
+    run = await queueTestRun({ userId: user.id, accountEmail: user.email, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, authorization });
   } catch (error) {
     const code = isWalletError(error) ? error.code : null;
     console.error("[assessments] queueing failed:", error instanceof Error ? error.message : error);
@@ -169,27 +119,13 @@ export async function createAssessmentAction(formData: FormData) {
           ? "expired"
           : code === "DOMAIN_NOT_VERIFIED" || code === "TARGET_MISMATCH"
             ? "domain"
-            : code === "BUDGET_OUT_OF_RANGE"
-              ? "budget"
-              : code === "ACCOUNT_CLOSING"
-                ? "deletion"
-                : "failed",
+            : code === "ACCOUNT_CLOSING"
+              ? "deletion"
+              : "failed",
     );
   }
 
-  try {
-    const view = await queueViewForRun({ id: run.id, status: "QUEUED" }, { fresh: true });
-    await notify({
-      userId: user.id,
-      kind: "queued",
-      title: "Assessment queued",
-      body: `${domain.hostname} is in the queue. ${queueSentence(view)} We notify you when the run starts.`,
-      href: `/assessments/${run.id}`,
-      email: true,
-    });
-  } catch (error) {
-    console.error("[assessments] queued notification failed:", error instanceof Error ? error.message : error);
-  }
+  await tellQueued({ userId: user.id, runId: run.id, host: run.host });
   revalidatePath("/assessments");
   revalidatePath("/dashboard");
   redirect(`/assessments/${run.id}`);
