@@ -262,12 +262,12 @@ describe("withdrawing a proof ends the open assessments at no charge (D6)", () =
 
       const mail = await waitForMail({ to: customer.email, subject: `Verification of ${host} was withdrawn`, since });
       assert.ok(mail.text.includes(reason));
-      assert.match(mail.text, /2 assessments for this domain were cancelled\. Nothing was charged for them and the held budget is back on your balance\./);
+      assert.match(mail.text, /2 assessments for this domain were cancelled\. Nothing was charged for them, and what was held for them is back on your balance\./);
 
       const page = await domainPage(customer.client, domain.id);
       assert.match(page.html, /data-state="revoked"/);
       assert.match(page.html, /data-runs="cancelled"/);
-      assert.match(textOf(page.html), /2 assessments for this domain were cancelled when the verification was withdrawn\. Nothing was charged and the held budget is back on your balance\./);
+      assert.match(textOf(page.html), /2 assessments for this domain were cancelled when the verification was withdrawn\. Nothing was charged, and what was held for them is back on your balance\./);
       for (const run of [queued, parked]) assert.ok(page.html.includes(`/assessments/${run.id}`));
 
       const record = textOf(await (await getPage(admin, `/admin/verifications?domain=${domain.id}`)).text());
@@ -301,7 +301,7 @@ describe("withdrawing a proof ends the open assessments at no charge (D6)", () =
       const page = await domainPage(customer.client, domain.id);
       assert.match(page.html, /data-runs="stopping"/);
       assert.ok(!/data-runs="cancelled"/.test(page.html));
-      assert.match(textOf(page.html), /1 assessment that was running when the verification was withdrawn is being stopped\. Nothing is charged for it, and the held budget returns to your balance when it has stopped\./);
+      assert.match(textOf(page.html), /1 assessment that was running when the verification was withdrawn is being stopped\. Nothing is charged for it, and what is held for it returns to your balance when it has stopped\./);
       assert.ok(page.html.includes(`/assessments/${busy.id}`));
 
       // Once the run has ended at no charge, the same page says that instead.
@@ -311,7 +311,7 @@ describe("withdrawing a proof ends the open assessments at no charge (D6)", () =
       assert.ok(!/data-runs="stopping"/.test(later.html));
 
       const mail = await waitForMail({ to: customer.email, subject: `Verification of ${host} was withdrawn`, since });
-      assert.match(mail.text, /1 assessment that was running is being stopped\. Nothing is charged for it, and the held budget returns to your balance when it has stopped\./);
+      assert.match(mail.text, /1 assessment that was running is being stopped\. Nothing is charged for it, and what is held for it returns to your balance when it has stopped\./);
       assert.ok(!/is back on your balance/.test(mail.text), "the mail does not say the money is back yet");
     }));
 

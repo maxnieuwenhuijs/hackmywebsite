@@ -325,6 +325,10 @@ async function announceFinish(run: Run, customerNote?: string, reportWithdrawn =
   const noReport = reportWithdrawn
     ? " The scanner had already uploaded a report for this run. A run that ends this way has no report, so that file was removed and cannot be opened."
     : "";
+  // A free retest (retests.ts) held nothing: nothing comes back, and it stays the one retest of its test.
+  const free = Boolean(run.retestOfRunId);
+  const nothing = free ? "The retest was free, so nothing was charged, and it was the one retest of its test." : "Nothing was charged and the full hold is back on your balance.";
+  const walletNote = free ? "" : WALLET_NOTE;
   if (run.status === "CANCELLED") {
     await tell({
       userId: run.userId,
@@ -333,10 +337,10 @@ async function announceFinish(run: Run, customerNote?: string, reportWithdrawn =
       body:
         (run.chargedCents > 0
           ? `The run was stopped. The work done before the stop was charged: ${formatEur(run.chargedCents)}. The rest of the hold is back on your balance.`
-          : "The run was cancelled. Nothing was charged and the full hold is back on your balance.") +
+          : `The run was cancelled. ${nothing}`) +
         note +
         noReport +
-        WALLET_NOTE,
+        walletNote,
       href,
       email: true,
     });
@@ -347,7 +351,7 @@ async function announceFinish(run: Run, customerNote?: string, reportWithdrawn =
       userId: run.userId,
       kind: "inconclusive",
       title: `Assessment inconclusive for ${run.host}`,
-      body: `The run ended without a usable result, so there is no report. Nothing was charged and the full hold is back on your balance.${note}${noReport} You can queue a new assessment from the portal. If your site was down or blocked our scanner, wait until it is reachable again first.${WALLET_NOTE}`,
+      body: `The run ended without a usable result, so there is no report. ${nothing}${note}${noReport} You can queue a new assessment from the portal. If your site was down or blocked our scanner, wait until it is reachable again first.${walletNote}`,
       href,
       email: true,
     });
@@ -357,7 +361,7 @@ async function announceFinish(run: Run, customerNote?: string, reportWithdrawn =
     userId: run.userId,
     kind: "failed",
     title: `Assessment failed for ${run.host}`,
-    body: `The run ended before a report could be sealed. Nothing was charged and the full hold is back on your balance.${note}${noReport} You can queue a new assessment from the portal.${WALLET_NOTE}`,
+    body: `The run ended before a report could be sealed. ${nothing}${note}${noReport} You can queue a new assessment from the portal.${walletNote}`,
     href,
     email: true,
   });
@@ -541,7 +545,9 @@ export async function stopRun(runId: string, request: StopRequest, depth = 0): P
       userId: run.userId,
       kind: "cancel_requested",
       title: `Cancellation requested for ${run.host}`,
-      body: "The worker is told to stop. The work done so far is charged and the rest of the hold is released as soon as it confirms, at the latest in ten minutes.",
+      body: run.retestOfRunId
+        ? "The worker is told to stop, and the retest ends as soon as it confirms, at the latest in ten minutes. The retest is free, so nothing is charged."
+        : "The worker is told to stop. The work done so far is charged and the rest of the hold is released as soon as it confirms, at the latest in ten minutes.",
       href: `/assessments/${runId}`,
     });
   } else if (request.kind === "hold") {
@@ -549,7 +555,7 @@ export async function stopRun(runId: string, request: StopRequest, depth = 0): P
       userId: run.userId,
       kind: "review",
       title: `Your assessment of ${run.host} is paused for a review`,
-      body: `Our abuse desk is looking into this run. The scanner is told to stop and the run goes back to the queue, where it waits until the review is closed. The interrupted attempt is not charged and the hold on your balance stays in place. Questions: ${supportEmail()}.`,
+      body: `Our abuse desk is looking into this run. The scanner is told to stop and the run goes back to the queue, where it waits until the review is closed. The interrupted attempt is not charged${run.retestOfRunId ? "" : " and the hold on your balance stays in place"}. Questions: ${supportEmail()}.`,
       href: `/assessments/${runId}`,
     });
   } else if (request.kind === "kill") {
@@ -890,8 +896,10 @@ export async function parkForVerification(runId: string, check: { reason: string
   // public again or a look-up that works again is found by the runs job (resumeReverified,
   // a look per domain every ten minutes), so for those the customer does not need to verify again.
   const host = run.host;
-  const verifyAgain = `Verify the domain again within ${PARKED_DAYS} days and the run keeps its place in the queue. After that it is cancelled, the hold is released and nothing is charged.`;
-  const ending = "the run is cancelled, the hold is released and nothing is charged.";
+  // A free retest (retests.ts) has no hold to release.
+  const released = run.retestOfRunId ? "" : ", the hold is released";
+  const verifyAgain = `Verify the domain again within ${PARKED_DAYS} days and the run keeps its place in the queue. After that it is cancelled${released} and nothing is charged.`;
+  const ending = `the run is cancelled${released} and nothing is charged.`;
   const message =
     check.reason === "expired"
       ? `The ownership proof for ${host} has expired. ${verifyAgain}`

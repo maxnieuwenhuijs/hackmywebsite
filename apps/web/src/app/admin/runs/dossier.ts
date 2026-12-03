@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { cleanFindings, parseStopReason, planThresholds } from "@/lib/assessments";
+import { retestDeadline } from "@/lib/packages";
 import { holdHost } from "@/lib/queue";
 import { STOP_GRACE_MS } from "@/lib/run-lifecycle";
 
@@ -24,6 +25,9 @@ export async function loadRunDossier(runId: string) {
       domain: true,
       worker: { select: { id: true, name: true, status: true, version: true, egressIp: true, egressRange: true, lastSeenAt: true } },
       bundle: { select: { id: true, keyId: true, sha256: true, bytes: true, createdAt: true, _count: { select: { deliveryCodes: true } } } },
+      // The free retest (src/lib/retests.ts): the run this one retests, and the retest of this run.
+      retestOf: { select: { id: true, status: true, finishedAt: true } },
+      retest: { select: { id: true, status: true, queuedAt: true } },
       briefings: { orderBy: { seq: "asc" }, select: { seq: true, thresholdPct: true, createdAt: true } },
       egressAssignments: {
         orderBy: { assignedAt: "asc" },
@@ -86,6 +90,10 @@ export async function loadRunDossier(runId: string) {
       language: run.language,
       budgetCents: run.customerBudgetCents,
       chargedCents: run.chargedCents,
+      // Free retest: nothing was held for this run and nothing is charged (src/lib/retests.ts).
+      retestOf: run.retestOf ? { runId: run.retestOf.id, status: run.retestOf.status, finishedAt: iso(run.retestOf.finishedAt) } : null,
+      retest: run.retest ? { runId: run.retest.id, status: run.retest.status, queuedAt: run.retest.queuedAt.toISOString() } : null,
+      retestUntil: iso(retestDeadline(run.tier, run.status === "COMPLETE" && !run.retestOfRunId ? run.finishedAt : null)),
       internalCostCents: run.internalCostCents,
       internalCapCents: run.internalCapCents,
       attempts: run.attempts,

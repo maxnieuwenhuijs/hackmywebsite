@@ -269,7 +269,8 @@ export async function closeRuns(runIds) {
     await retryLostRace(() =>
       prisma.$transaction(async (tx) => {
         const wallet = await tx.wallet.findUnique({ where: { userId: run.userId } });
-        if (wallet) await tx.wallet.update({ where: { userId: run.userId }, data: { heldCents: Math.max(0, wallet.heldCents - run.customerBudgetCents) } });
+        // A free retest (src/lib/retests.ts) holds nothing, so there is no hold to release.
+        if (wallet && !run.retestOfRunId) await tx.wallet.update({ where: { userId: run.userId }, data: { heldCents: Math.max(0, wallet.heldCents - run.customerBudgetCents) } });
         await tx.run.update({
           where: { id: run.id },
           data: { status: "CANCELLED", cancelRequested: true, finishedAt: new Date(), leaseExpiresAt: null, error: "Closed by the run-lifecycle tests" },

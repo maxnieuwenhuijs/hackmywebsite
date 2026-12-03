@@ -125,7 +125,7 @@ export default async function DashboardPage() {
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-slate-900">{run.host}</p>
                     <p className="mt-1 text-xs text-slate-500">
-                      {packageName(run.tier)} · {formatEur(run.customerBudgetCents)} · {briefingCount(run.customerBudgetCents)} briefing{briefingCount(run.customerBudgetCents) === 1 ? "" : "s"}
+                      {packageName(run.tier)} · {run.retestOfRunId ? "free retest" : formatEur(run.customerBudgetCents)} · {briefingCount(run.customerBudgetCents)} briefing{briefingCount(run.customerBudgetCents) === 1 ? "" : "s"}
                     </p>
                   </div>
                   <span className={`rounded-[2px] border px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] ${statusTone(run.status)}`}>

@@ -19,7 +19,7 @@ register(
 );
 const pricing = await import("../../src/lib/pricing.ts");
 const { MARKUP, MAX_BUDGET_CENTS, MIN_BUDGET_CENTS, budgetProblem, internalCapCents, isCleanResult } = pricing;
-const { ON_REQUEST, PACKAGES, formatPrice, packageForTier, priceLabel, testLabel } = await import("../../src/lib/packages.ts");
+const { ON_REQUEST, PACKAGES, RETEST_DAYS, formatPrice, packageForTier, priceLabel, retestDeadline, testLabel } = await import("../../src/lib/packages.ts");
 const assessments = await import("../../src/lib/assessments.ts");
 const {
   ASSESSMENT_TIERS,
@@ -91,6 +91,20 @@ test("the Quick scan is never sold as passive: its copy says read-only checks wi
     const text = [entry.name, entry.summary, ...entry.contents].join(" ");
     assert.ok(!text.includes(String.fromCharCode(0x2014)), `${entry.name}: no em dash`);
     assert.doesNotMatch(text, /\p{Extended_Pictographic}/u, `${entry.name}: no emoji`);
+  }
+});
+
+test("a Pentest and a Deep test include one free retest for 30 days after completion, a Quick scan none, and the cards say so", () => {
+  assert.equal(RETEST_DAYS, 30);
+  assert.deepEqual(PACKAGES.map((entry) => [entry.tier, entry.retestDays]), [["RECON", null], ["PENTEST", 30], ["DEEP", 30]]);
+  const finished = new Date("2026-12-03T10:15:00.000Z");
+  assert.equal(retestDeadline("PENTEST", finished)?.toISOString(), "2027-01-02T10:15:00.000Z");
+  assert.equal(retestDeadline("DEEP", finished)?.toISOString(), "2027-01-02T10:15:00.000Z");
+  assert.equal(retestDeadline("RECON", finished), null, "a Quick scan has no retest");
+  assert.equal(retestDeadline("PENTEST", null), null, "a test that has not finished has no deadline yet");
+  for (const entry of PACKAGES) {
+    const named = entry.contents.some((line) => line === "One free retest of the same domain, started within 30 days after the test completes");
+    assert.equal(named, entry.retestDays !== null, `${entry.tier}: the card names the retest exactly when the package has one`);
   }
 });
 

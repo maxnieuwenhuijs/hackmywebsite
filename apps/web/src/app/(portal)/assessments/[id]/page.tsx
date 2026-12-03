@@ -17,6 +17,7 @@ import { BTN_SECONDARY } from "@/lib/ui";
 import { cancelAssessmentAction } from "../actions";
 import { AllowlistNote } from "../allowlist-note";
 import { MeasuredSource } from "../measured-source";
+import { RetestCard, meterCents } from "../retest-card";
 import { runLive, type RunLive } from "../live";
 import { StatusChip } from "../status-chip";
 
@@ -30,6 +31,7 @@ type RunView = {
   attempts: number;
   stopRequestedAt: Date | null;
   stopReason: string | null;
+  retestOfRunId: string | null;
 };
 
 /**
@@ -46,9 +48,11 @@ function stopSentence(run: RunView): string {
 
 /** One honest sentence about where the run stands. */
 function statusSentence(run: RunView, live: RunLive): string {
+  // A free retest (src/lib/retests.ts) holds nothing, so nothing of a hold comes back either.
+  const back = run.retestOfRunId ? "" : " and the hold is back on your balance";
   switch (run.status) {
     case "QUEUED":
-      if (live.queue?.state === "held") return "This run is paused for a review by our abuse desk. It keeps its hold and is not charged while it waits.";
+      if (live.queue?.state === "held") return run.retestOfRunId ? "This retest is paused for a review by our abuse desk. It is not charged while it waits." : "This run is paused for a review by our abuse desk. It keeps its hold and is not charged while it waits.";
       if (live.queue?.state === "blocked") return queueSentence(live.queue);
       // The start message is sent for the first start only, so it is promised for that one only.
       return run.attempts === 0
@@ -69,11 +73,11 @@ function statusSentence(run: RunView, live: RunLive): string {
     case "CANCELLED":
       return run.chargedCents > 0
         ? "The run was cancelled. The work done before the stop was charged and the rest of the hold is back on your balance."
-        : "The run was cancelled. Nothing was charged and the hold is back on your balance.";
+        : `The run was cancelled. Nothing was charged${back}.`;
     case "FAILED":
-      return "The run ended before a report could be sealed. Nothing was charged and the hold is back on your balance.";
+      return `The run ended before a report could be sealed. Nothing was charged${back}.`;
     case "INCONCLUSIVE":
-      return "The run ended without a usable result. Nothing was charged and the hold is back on your balance.";
+      return `The run ended without a usable result. Nothing was charged${back}.`;
     default:
       return "This run is closed.";
   }
@@ -128,7 +132,9 @@ async function CleanResultCard({ runId, chargedCents, support }: { runId: string
             ? `We checked this result and did not apply the credit of ${formatEur(review.amountCents)}, so the charge of ${formatEur(chargedCents)} stands. Email ${support} and we go through it with you.`
             : state === "credited" && credit
               ? `We credited ${formatEur(credit.amountCents)} back to your balance. This run cost you ${formatEur(chargedCents)}.`
-              : `This run cost ${formatEur(chargedCents)}, which is not more than what we keep, so there was nothing to credit back.`}
+              : chargedCents === 0
+                ? "Nothing was charged for this run, so there was nothing to credit back."
+                : `This run cost ${formatEur(chargedCents)}, which is not more than what we keep, so there was nothing to credit back.`}
       </p>
     </div>
   );
@@ -139,7 +145,7 @@ export default async function AssessmentDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ reissued?: string; reissue?: string; error?: string; cancel?: string }>;
+  searchParams: Promise<{ reissued?: string; reissue?: string; error?: string; cancel?: string; retest?: string }>;
 }) {
   const user = await requireUser();
   const { id } = await params;
@@ -163,7 +169,7 @@ export default async function AssessmentDetailPage({
   const thresholds = planThresholds(run.briefingPlan, run.customerBudgetCents);
   const expected = thresholds.length;
   // Rounded down, like the briefing thresholds: "50% of cap" means the 50% briefing is due.
-  const spentPct = spendPct(run.chargedCents, run.customerBudgetCents);
+  const spentPct = spendPct(meterCents(run), run.customerBudgetCents);
   const open = isOpenStatus(run.status);
   const working = isWorkingStatus(run.status);
   const waiting = open && !working;
@@ -190,14 +196,14 @@ export default async function AssessmentDetailPage({
         <Notice tone="problem">No new code was created: the limit of new codes per hour is reached for this report. The card under Final report says when the next one is possible.</Notice>
       ) : null}
       {query.error === "report" ? <Notice tone="problem">This run has no sealed report yet.</Notice> : null}
-      {query.cancel === "done" ? <Notice tone="ok">The assessment was cancelled before it started. Nothing was charged and the hold is back on your balance.</Notice> : null}
+      {query.cancel === "done" ? <Notice tone="ok">{run.retestOfRunId ? "The retest was cancelled before it started. Nothing was charged." : "The assessment was cancelled before it started. Nothing was charged and the hold is back on your balance."}</Notice> : null}
       {query.cancel === "requested" ? <Notice tone="info">The stop is on its way to the worker. The run ends as soon as it confirms, at the latest in ten minutes.</Notice> : null}
       {query.cancel === "stopped" ? (
         <Notice tone="ok">
           The assessment is stopped.{" "}
           {run.chargedCents > 0
             ? "The work done before the stop was charged and the rest of the hold is back on your balance."
-            : "Nothing was charged and the hold is back on your balance."}
+            : run.retestOfRunId ? "Nothing was charged." : "Nothing was charged and the hold is back on your balance."}
         </Notice>
       ) : null}
       {query.cancel === "confirm" ? <Notice tone="problem">Tick the box to confirm that you want to stop this assessment.</Notice> : null}
@@ -207,8 +213,8 @@ export default async function AssessmentDetailPage({
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           ["Package", packageName(run.tier), `${run.tier.toLowerCase()} mode`],
-          ["Price", formatEur(run.customerBudgetCents), open ? "held while the run is open" : "hold released"],
-          ["Charged", formatEur(run.chargedCents), waiting ? "nothing yet" : working ? "used so far" : "final amount"],
+          ["Price", run.retestOfRunId ? "Free" : formatEur(run.customerBudgetCents), run.retestOfRunId ? "retest included with an earlier test" : open ? "held while the run is open" : "hold released"],
+          ["Charged", formatEur(run.chargedCents), run.retestOfRunId ? "nothing is charged for a retest" : waiting ? "nothing yet" : working ? "used so far" : "final amount"],
           ["Briefings", `${run.briefingsSent} / ${expected}`, thresholds.map((pct) => `${pct}%`).join(" · ")],
         ].map(([label, value, note]) => (
           <div key={label} className="rounded-[2px] border border-slate-200 bg-white p-5">
@@ -226,6 +232,7 @@ export default async function AssessmentDetailPage({
       </div>
 
       {run.status === "COMPLETE" && run.cleanCert === true ? <CleanResultCard runId={run.id} chargedCents={run.chargedCents} support={support} /> : null}
+      <RetestCard run={run} userId={user.id} error={query.retest} />
 
       {waiting && live.queue ? (
         <div className="mt-6 rounded-[2px] border border-slate-200 bg-white p-5">
@@ -402,12 +409,12 @@ export default async function AssessmentDetailPage({
                   <input type="hidden" name="runId" value={run.id} />
                   <p className="text-sm leading-6 text-slate-500">
                     {waiting
-                      ? "This run has not started. Cancelling it costs nothing and the full hold goes back to your balance."
-                      : `The worker stops within ten minutes. The work done so far is charged (${formatEur(run.chargedCents)} at this moment) and the rest of the hold is released.`}
+                      ? run.retestOfRunId ? "This retest has not started. Cancelling it costs nothing, and it uses the one free retest of its test." : "This run has not started. Cancelling it costs nothing and the full hold goes back to your balance."
+                      : run.retestOfRunId ? "The worker stops within ten minutes. Stopping the retest costs nothing, and it uses the one free retest of its test." : `The worker stops within ten minutes. The work done so far is charged (${formatEur(run.chargedCents)} at this moment) and the rest of the hold is released.`}
                   </p>
                   <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
                     <input type="checkbox" name="confirm" required className="mt-0.5" />
-                    <span>{waiting ? "Yes, cancel this assessment." : "Yes, stop this assessment and charge the work done."}</span>
+                    <span>{waiting ? "Yes, cancel this assessment." : run.retestOfRunId ? "Yes, stop this retest." : "Yes, stop this assessment and charge the work done."}</span>
                   </label>
                   <button className={`${BTN_SECONDARY} mt-3 px-3 py-2 text-xs`} type="submit">
                     <Icon name="stop_circle" size={15} />

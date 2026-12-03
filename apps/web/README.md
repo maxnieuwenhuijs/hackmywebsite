@@ -90,6 +90,7 @@ Every switch is read through `devFlag()` in `src/lib/dev-flags.ts` and works on 
 6. **Wait in line.** The queue is first in, first out. The run page shows the position and an estimated start window.
 7. **Follow the run.** The customer gets a mail and a notification when the run starts and at each briefing: one, two or three, depending on the package.
 8. **Open the report.** The final report is sealed to the customer's key. A 48-hour code and a link arrive by mail. The browser decrypts the report with the passphrase.
+9. **Retest, Pentest and Deep only.** Within 30 days after the test completed, the customer can start its one free retest from the page of that test (see Free retest).
 
 Sessions are signed cookies (JWT) that are checked against the account on every request. A session ends 14 days after the sign-in. Signing out ends every session of the account, on every device (`User.sessionsValidFrom`, `src/auth.ts`). Sign-in mail is limited to 3 links per address in 15 minutes and 10 per day, and to 10 requests per network address in 10 minutes.
 
@@ -107,6 +108,10 @@ Fixed packages in euros, excluding VAT (owner decision of 3 December 2026). `src
 There is no budget to type. A test holds its price when it is queued, and the swarm gets an internal budget of the price divided by the markup (12.5).
 
 When the available balance does not cover the price, the customer pays for exactly that test (`src/lib/test-orders.ts`). The form writes a `TestOrder` with its own `Payment` and the authorization as accepted at that moment, then opens a Stripe Checkout for the price, with one line that names the test ("Pentest of example.com") and an invoice of its own. The payment is credited to the balance like a top-up (ledger: "Payment for Pentest of example.com"), and the test is queued from it at once. Whichever comes first queues it: the webhook, the return page `/orders/<id>` (which asks Stripe itself) or the hourly `credits` job for a paid order that neither reached. The order is claimed with its run under the wallet lock, so a test is queued exactly once. A paid order that cannot be queued any more (the domain lost its proof, a hold was opened, the report key is gone) is closed as failed: the money stays on the balance and the customer is told why. A cancelled checkout queues nothing. Top-ups keep working as before and are optional.
+
+### Free retest
+
+A Pentest and a Deep test include one free retest (`retestDays` in `src/lib/packages.ts`, `src/lib/retests.ts`): the same domain and the same package once more, started by the customer from the page of the completed test within 30 days after it completed. A partial result has none, and neither has a Quick scan. The retest needs what every test needs at that moment: a verified domain whose proof has not expired, a report key and no open hold, and a new authorization with its own words (`RETEST_AUTHORIZATION` in `src/lib/authorization.ts`, plus the Deep clause for a Deep retest). The retest run carries `retestOfRunId`, which is unique, so one test has one retest also when two requests arrive at the same moment; the second request finds the first retest. Nothing is held when it is queued and nothing is charged when it ends, whatever its status (`free` in `pricing.computeSettlement`, `wallet.settleRun`), and no ledger row is written for it; while it runs its charge stays at zero and its page shows the meter from its cost. A cancelled, failed or partial retest is still the one retest of its test, and a retest has no retest of its own. The two runs link to each other on the customer's run pages and in the staff run file and its export.
 
 Briefing thresholds follow the package:
 
@@ -164,6 +169,7 @@ The run page polls `/api/assessments/[id]/events` every few seconds while the ru
 - `FAILED` and `INCONCLUSIVE` cost nothing, and so do a run cancelled before it started and a stop for an abuse complaint when no valid authorization is on file.
 - A clean result (complete coverage, no confirmed finding of medium severity or higher, no suspected high or critical one, a sealed report present) keeps `min(charge, €15)` and credits the rest back. A credit above €250 waits for a staff decision on `/admin/payments`; approving it is a money action above €100, so a second member of staff with the Admin role approves it before it is added (S3d). With the fixed packages that is every clean Pentest and Deep test.
 - The charge of a test paid at its own checkout is taken from the credit of that payment first.
+- The free retest of a Pentest or a Deep test holds nothing and costs nothing, whatever its status (Free retest).
 - Every movement writes a ledger row (`TOPUP`, `HOLD`, `RELEASE`, `CHARGE`, `CLEAN_CREDIT`, `REFUND`, `EXPIRY`, `ADJUSTMENT`). The rows of a customer add up to what they can spend.
 
 The internal cost and the multiplier are never shown to a customer.

@@ -220,12 +220,12 @@ export async function DomainPanel({
       ) : null}
       {cancelledRuns.length > 0 ? (
         <RunsNote kind="cancelled" ids={cancelledRuns}>
-          {`${countAssessments(cancelledRuns.length)} for this domain ${cancelledRuns.length === 1 ? "was" : "were"} cancelled when the verification was withdrawn. Nothing was charged and the held budget is back on your balance.`}
+          {`${countAssessments(cancelledRuns.length)} for this domain ${cancelledRuns.length === 1 ? "was" : "were"} cancelled when the verification was withdrawn. Nothing was charged, and what was held for ${cancelledRuns.length === 1 ? "it" : "them"} is back on your balance.`}
         </RunsNote>
       ) : null}
       {stoppingRuns.length > 0 ? (
         <RunsNote kind="stopping" ids={stoppingRuns}>
-          {`${countAssessments(stoppingRuns.length)} that ${stoppingRuns.length === 1 ? "was" : "were"} running when the verification was withdrawn ${stoppingRuns.length === 1 ? "is" : "are"} being stopped. Nothing is charged for ${stoppingRuns.length === 1 ? "it" : "them"}, and the held budget returns to your balance when ${stoppingRuns.length === 1 ? "it has" : "they have"} stopped.`}
+          {`${countAssessments(stoppingRuns.length)} that ${stoppingRuns.length === 1 ? "was" : "were"} running when the verification was withdrawn ${stoppingRuns.length === 1 ? "is" : "are"} being stopped. Nothing is charged for ${stoppingRuns.length === 1 ? "it" : "them"}, and what is held for ${stoppingRuns.length === 1 ? "it" : "them"} returns to your balance when ${stoppingRuns.length === 1 ? "it has" : "they have"} stopped.`}
         </RunsNote>
       ) : null}
 

@@ -181,6 +181,16 @@ test("a waived charge costs nothing, also for a run that would be metered", () =
   assert.deepEqual({ gross: clean.grossChargeCents, clean: clean.clean }, { gross: 0, clean: false });
 });
 
+test("a free retest costs nothing whatever its status, and a clean one has nothing to credit or review", () => {
+  for (const status of ["COMPLETE", "PARTIAL", "CANCELLED", "FAILED", "INCONCLUSIVE"]) {
+    const settled = computeSettlement({ status, budgetCents: 99_000, internalCostCents: 6_000, free: true });
+    assert.deepEqual([settled.grossChargeCents, settled.netChargeCents, settled.cleanCreditCents, settled.reviewCreditCents], [0, 0, 0, 0], status);
+  }
+  // For a paid Pentest this result is €990.00 with €975.00 waiting for review. For its retest: nothing.
+  const clean = computeSettlement({ status: "COMPLETE", budgetCents: 99_000, internalCostCents: 240, clean: true, free: true });
+  assert.deepEqual(clean, { grossChargeCents: 0, keepCents: 0, cleanCreditCents: 0, reviewCreditCents: 0, netChargeCents: 0, clean: true });
+});
+
 test("a clean result keeps min(charge, €15) and credits the rest of the price", () => {
   const settled = computeSettlement({ status: "COMPLETE", budgetCents: 24_900, internalCostCents: 240, clean: true });
   assert.deepEqual(settled, {

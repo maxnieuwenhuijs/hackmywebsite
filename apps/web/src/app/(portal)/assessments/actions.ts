@@ -11,6 +11,8 @@ import { packageForTier } from "@/lib/packages";
 import { holdHost, holdIndex } from "@/lib/queue";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { requestMeta } from "@/lib/request-meta";
+import { queueRetest, tellRetestQueued } from "@/lib/retests";
+import type { RetestResult } from "@/lib/retests";
 import { reportKeyFor, stopRun } from "@/lib/run-lifecycle";
 import { queueTestRun, startTestOrder, tellQueued, testAuthorization } from "@/lib/test-orders";
 import type { StartedOrder } from "@/lib/test-orders";
@@ -165,4 +167,53 @@ export async function cancelAssessmentAction(formData: FormData) {
           : "requested"
         : "closed";
   redirect(`/assessments/${run.id}?cancel=${outcome}`);
+}
+
+/**
+ * Start the free retest of a completed Pentest or Deep test (src/lib/retests.ts), from the page of that test.
+ * It asks for the authorization again, holds nothing and charges nothing. A second press, also one at the same
+ * moment, opens the retest the first one queued: one test never gets two.
+ */
+export async function startRetestAction(formData: FormData) {
+  const user = await requireUser();
+  const runId = String(formData.get("runId") || "");
+  const original = /^[a-z0-9]{8,40}$/i.test(runId)
+    ? await prisma.run.findFirst({ where: { id: runId, userId: user.id }, select: { id: true, tier: true } })
+    : null;
+  if (!original) redirect("/assessments");
+  const originalId = original.id;
+  // Back to the test, with a reason its retest card can explain. Never returns.
+  const back: (code: string) => never = (code: string) => redirect(`/assessments/${originalId}?retest=${code}#retest`);
+  if (user.status !== "ACTIVE") back("deletion");
+
+  // A new authorization, as for every test: the retest words, and for a Deep test its own box as well.
+  if (String(formData.get("consent") || "") !== "on") back("consent");
+  if (original.tier === "DEEP" && String(formData.get("consentDeep") || "") !== "on") back("consent-deep");
+  if (String(formData.get("statementVersion") || "") !== AUTHORIZATION_VERSION) back("statement");
+  const limit = checkRateLimit({ key: `retest:${user.id}`, limit: 20, windowMs: 60 * 60 * 1000 });
+  if (!limit.allowed) back("rate");
+
+  const meta = await requestMeta();
+  const authorization = testAuthorization({
+    tier: original.tier,
+    accountEmail: user.email,
+    ip: meta.ip,
+    userAgent: meta.userAgent,
+    retest: true,
+  });
+  let result: RetestResult | null = null;
+  try {
+    result = await queueRetest({ userId: user.id, accountEmail: user.email, originalRunId: original.id, authorization });
+  } catch (error) {
+    console.error("[assessments] the retest could not be queued:", error instanceof Error ? error.message : error);
+  }
+  if (!result) back("failed");
+  if (result.kind === "refused") back(result.reason);
+  if (result.kind === "queued") {
+    await tellRetestQueued({ userId: user.id, runId: result.run.id, host: result.run.host, original: result.original });
+    revalidatePath(`/assessments/${original.id}`);
+    revalidatePath("/assessments");
+    revalidatePath("/dashboard");
+  }
+  redirect(`/assessments/${result.kind === "queued" ? result.run.id : result.runId}`);
 }

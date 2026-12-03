@@ -89,7 +89,7 @@ A run:
     "queuedAt": "...", "startedAt": "..."
   },
   "domain": { "hostname": "example.com", "verifiedAt": "...", "expiresAt": "..." },
-  "authorization": { "version": "2026-12-03.1", "acceptedAt": "...", "aggressive": false },
+  "authorization": { "version": "2026-12-03.2", "acceptedAt": "...", "aggressive": false },
   "reportKey": { "keyId": "rk_...", "publicKeySpki": "base64" },
   "egress": { "ip": "203.0.113.10", "range": "203.0.113.0/28", "region": "EU" },
   "nextEventSeq": 1,
@@ -317,8 +317,9 @@ The worker never names a price. It reports its internal cost, and the portal set
 | `CANCELLED` after a stop order | The same formula on the cost up to the stop: the work done is charged. `0` when staff waived the charge |
 | `FAILED`, `INCONCLUSIVE` | `0`. The whole hold is released |
 | `COMPLETE` with a clean result | What the portal keeps: at most €15.00. The rest of the price is credited back in the same settlement. When that credit is above €250.00 (with the fixed packages: every clean Pentest and Deep test) it waits for a check by staff, and until then `chargedCents` is the full price |
+| Any status, for the free retest of a Pentest or a Deep test | `0`. Nothing was held for it, so nothing is released either |
 
-All amounts are in euro cents. During the run, `spentCents` in the answer to a progress report is `min(price, ceil(internalCostCents x 12.5))` on the cost so far. It is the meter the customer sees, not a charge.
+All amounts are in euro cents. During the run, `spentCents` in the answer to a progress report is `min(price, ceil(internalCostCents x 12.5))` on the cost so far. It is the meter the customer sees, not a charge. A free retest looks like any run of its package to the worker: the same `customerBudgetCents`, `internalCapCents` and briefing plan as the test it retests, and the claim does not say that it is a retest. Only its charge stays `0`.
 
 A result is clean only when the worker says so in this call, and the portal decides: status `COMPLETE`, an uploaded bundle, `coverage.complete` exactly `true`, and a `findings` array without a confirmed finding of medium severity or higher and without a suspected high or critical one. Findings with status `rejected`, `dismissed`, `false-positive`, `invalid` or `withdrawn` do not count. A finding without a known severity counts as medium, one without a known status as confirmed. Leaving `findings` or `coverage` out of the complete call means: not clean.
 

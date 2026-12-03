@@ -1,7 +1,7 @@
 import type { Run, TestOrder } from "@prisma/client";
 import { audit, customerActor } from "@/lib/audit";
 import { briefingThresholds, getTier } from "@/lib/assessments";
-import { authorizationStatement } from "@/lib/authorization";
+import { authorizationStatement, retestAuthorizationStatement } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { notify } from "@/lib/notifications";
 import { packageForTier, testLabel } from "@/lib/packages";
@@ -49,8 +49,10 @@ export function testAuthorization(input: {
   ip: string | null;
   userAgent: string | null;
   at?: Date;
+  /** The free retest of a completed test (retests.ts) has a statement of its own. */
+  retest?: boolean;
 }): TestAuthorization {
-  const statement = authorizationStatement(input.tier);
+  const statement = input.retest ? retestAuthorizationStatement(input.tier) : authorizationStatement(input.tier);
   return {
     statementVersion: statement.version,
     statementHash: statement.hash,

@@ -127,8 +127,32 @@ export default async function AdminRunDossierPage({
             ],
             ["Target", run.url],
             ["Depth", `${run.tier} (${run.mode.toLowerCase()})`],
-            ["Budget cap", formatEur(run.budgetCents)],
+            ["Budget cap", run.retestOf ? `Free retest: nothing held or charged. The swarm's cap is that of the test it retests, ${formatEur(run.budgetCents)}.` : formatEur(run.budgetCents)],
             [open ? "Used so far" : "Charged", formatEur(run.chargedCents)],
+            [
+              "Retest",
+              run.retestOf ? (
+                <span key="retest-of" data-retest-of={run.retestOf.runId}>
+                  Free retest of{" "}
+                  <Link className="text-blue-700 hover:underline" href={`/admin/runs/${run.retestOf.runId}`}>
+                    run {run.retestOf.runId}
+                  </Link>{" "}
+                  ({run.retestOf.status.toLowerCase()}, finished {utc(run.retestOf.finishedAt)})
+                </span>
+              ) : run.retest ? (
+                <span key="retest" data-retest-link={run.retest.runId}>
+                  Its free retest is{" "}
+                  <Link className="text-blue-700 hover:underline" href={`/admin/runs/${run.retest.runId}`}>
+                    run {run.retest.runId}
+                  </Link>{" "}
+                  ({run.retest.status.toLowerCase()}, queued {utc(run.retest.queuedAt)})
+                </span>
+              ) : run.retestUntil ? (
+                `Not used. The customer can start the free retest until ${utc(run.retestUntil)}.`
+              ) : (
+                "none"
+              ),
+            ],
             ["Internal cost", `${formatEur(run.internalCostCents)} of ${formatEur(run.internalCapCents)}`],
             ["Queued", utc(run.queuedAt)],
             ["Started", utc(run.startedAt)],

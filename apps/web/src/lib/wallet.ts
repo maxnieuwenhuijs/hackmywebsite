@@ -833,12 +833,16 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
     });
     if (!active) return unsettled(current);
 
+    // The free retest of a Pentest or a Deep test (retests.ts) was queued without a hold: it releases
+    // nothing and costs nothing, so its settlement writes no ledger row and leaves the wallet as it is.
+    const free = Boolean(current.retestOfRunId);
     const plan = computeSettlement({
       status: input.status as SettlementStatus,
       budgetCents: current.customerBudgetCents,
       internalCostCents: internalCost,
       clean: input.clean,
       waiveCharge: input.waiveCharge,
+      free,
       maxChargeCents: wallet.balanceCents,
     });
     const intended = computeSettlement({
@@ -847,8 +851,10 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
       internalCostCents: internalCost,
       clean: input.clean,
       waiveCharge: input.waiveCharge,
+      free,
     });
-    const released = Math.min(current.customerBudgetCents, wallet.heldCents);
+    const held = free ? 0 : current.customerBudgetCents;
+    const released = Math.min(held, wallet.heldCents);
 
     const finishedAt = new Date();
     const data: Prisma.RunUncheckedUpdateManyInput = {
@@ -973,7 +979,7 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
     }
 
     // Books that were already off before this run: say so instead of hiding it.
-    const holdGap = current.customerBudgetCents - released;
+    const holdGap = held - released;
     const chargeGap = intended.grossChargeCents - plan.grossChargeCents;
     if (holdGap > 0 || chargeGap > 0 || unallocated > 0) {
       await audit({

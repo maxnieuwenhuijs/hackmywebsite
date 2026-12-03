@@ -17,7 +17,8 @@ export async function drainQueue({ keepRunIds = [] } = {}) {
   for (const run of runs) {
     await prisma.$transaction(async (tx) => {
       const wallet = await tx.wallet.findUnique({ where: { userId: run.userId } });
-      if (wallet) {
+      // A free retest (src/lib/retests.ts) was queued without a hold: there is nothing to release.
+      if (wallet && !run.retestOfRunId) {
         await tx.wallet.update({
           where: { userId: run.userId },
           data: { heldCents: Math.max(0, wallet.heldCents - run.customerBudgetCents) },

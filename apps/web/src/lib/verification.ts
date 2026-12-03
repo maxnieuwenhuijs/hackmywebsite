@@ -1640,10 +1640,10 @@ export async function revokeDomain(input: { domainId: string; actor: string; rea
   const ended = cancelled.length - stopping;
   const runs =
     (ended
-      ? ` ${countAssessments(ended)} for this domain ${ended === 1 ? "was" : "were"} cancelled. Nothing was charged for ${ended === 1 ? "it" : "them"} and the held budget is back on your balance.`
+      ? ` ${countAssessments(ended)} for this domain ${ended === 1 ? "was" : "were"} cancelled. Nothing was charged for ${ended === 1 ? "it" : "them"}, and what was held for ${ended === 1 ? "it" : "them"} is back on your balance.`
       : "") +
     (stopping
-      ? ` ${countAssessments(stopping)} that ${stopping === 1 ? "was" : "were"} running ${stopping === 1 ? "is" : "are"} being stopped. Nothing is charged for ${stopping === 1 ? "it" : "them"}, and the held budget returns to your balance when ${stopping === 1 ? "it has" : "they have"} stopped.`
+      ? ` ${countAssessments(stopping)} that ${stopping === 1 ? "was" : "were"} running ${stopping === 1 ? "is" : "are"} being stopped. Nothing is charged for ${stopping === 1 ? "it" : "them"}, and what is held for ${stopping === 1 ? "it" : "them"} returns to your balance when ${stopping === 1 ? "it has" : "they have"} stopped.`
       : "");
   await tellOwner({
     userId: domain.userId,

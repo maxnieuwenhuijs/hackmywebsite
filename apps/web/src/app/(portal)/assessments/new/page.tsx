@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION, DEEP_AUTHORIZATION, STANDARD_AUTHORIZATION } from "@/lib/authorization";
-import { ON_REQUEST, PACKAGES, formatPrice, priceLabel } from "@/lib/packages";
+import { ON_REQUEST, PACKAGES, RETEST_DAYS, formatPrice, priceLabel } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
 import { formatEur } from "@/lib/pricing";
 import { supportEmail } from "@/lib/email-sender";
@@ -212,6 +212,10 @@ export default async function NewAssessmentPage({
               A completed test costs its price, a clean result at most €15. A test that ends early or that you stop costs the
               work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid.
               The wallet page shows the dates.
+            </p>
+            <p className="mt-2 text-xs leading-5 text-slate-500">
+              A Pentest and a Deep test include one free retest of the same domain in the same package, to start from the page of
+              the completed test within {RETEST_DAYS} days after it completes. The retest holds nothing and costs nothing.
             </p>
             <div className="mt-4 grid gap-3 lg:grid-cols-2 xl:grid-cols-4">
               {PACKAGES.map((entry) => {

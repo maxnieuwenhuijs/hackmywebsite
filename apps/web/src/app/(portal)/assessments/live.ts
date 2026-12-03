@@ -26,6 +26,8 @@ export async function runLive(run: {
   stopRequestedAt: Date | null;
   briefingsSent: number;
   chargedCents: number;
+  /** The meter of a free retest moves with its cost while its charge stays at zero (retests.ts). */
+  internalCostCents?: number;
   findings: unknown;
 }): Promise<RunLive> {
   const waiting = run.status === "QUEUED" || run.status === "PENDING_VERIFICATION";
@@ -53,6 +55,7 @@ export async function runLive(run: {
     live.stopRequested ? "stop" : "",
     live.briefingsSent,
     live.chargedCents,
+    run.internalCostCents ?? 0,
     live.findingsCount,
     live.hasBundle ? "bundle" : "",
     live.hasDelivery ? "delivery" : "",

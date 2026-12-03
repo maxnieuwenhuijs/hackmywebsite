@@ -407,12 +407,18 @@ model Run {
   error               String?    @db.Text
   coverage            Json?
   findings            Json?
+  // The free retest included with a completed Pentest or Deep test (src/lib/retests.ts): set on the retest, it
+  // names the run it retests. Unique, so one test has one retest, also under races and double clicks. A retest
+  // holds nothing and costs nothing (wallet.settleRun); it cannot be retested itself.
+  retestOfRunId       String?    @unique
   createdAt           DateTime   @default(now())
   updatedAt           DateTime   @updatedAt
 
   user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   domain         Domain         @relation(fields: [domainId], references: [id], onDelete: Restrict)
   worker         Worker?        @relation(fields: [workerId], references: [id], onDelete: SetNull)
+  retestOf       Run?           @relation("RunRetest", fields: [retestOfRunId], references: [id], onDelete: SetNull)
+  retest         Run?           @relation("RunRetest")
   agents         RunAgent[]
   events         RunEvent[]
   briefings      RunBriefing[]

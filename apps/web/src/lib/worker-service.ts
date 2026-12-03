@@ -521,7 +521,8 @@ export async function reportProgress(worker: Worker, runId: string, body: unknow
   // Cost only goes up: an older report that arrives late cannot lower the meter.
   const internalCostCents = Math.max(run.internalCostCents, reported);
   const spentCents = spendCents(internalCostCents, run.customerBudgetCents);
-  const data: Prisma.RunUpdateManyMutationInput = { internalCostCents, chargedCents: spentCents };
+  // A free retest (retests.ts) is never charged: its charge stays at zero while the meter runs on its cost.
+  const data: Prisma.RunUpdateManyMutationInput = { internalCostCents, chargedCents: run.retestOfRunId ? 0 : spentCents };
   if (findings) data.findings = findings as unknown as Prisma.InputJsonArray;
   if (coverage) data.coverage = coverage;
   const saved = await prisma.run.updateMany({ where: { id: run.id, workerId: worker.id, status: { in: WORKING } }, data });

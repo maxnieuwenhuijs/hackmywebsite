@@ -142,6 +142,9 @@ export type Settlement = {
  * A clean COMPLETE result keeps min(charge, €15) and credits the rest: at once when
  * the credit is at most €250, after admin review above that.
  *
+ * `free` is the retest included with a Pentest or a Deep test (retests.ts): it held nothing and
+ * costs nothing, whatever its status, so a clean retest has nothing to credit either.
+ *
  * maxChargeCents is a guard for books that are already off: never charge more than is there.
  */
 export function computeSettlement(input: {
@@ -150,6 +153,7 @@ export function computeSettlement(input: {
   internalCostCents: number;
   clean?: boolean;
   waiveCharge?: boolean;
+  free?: boolean;
   maxChargeCents?: number;
 }): Settlement {
   const cost = input.internalCostCents;
@@ -159,7 +163,7 @@ export function computeSettlement(input: {
   if (!Number.isInteger(input.budgetCents) || input.budgetCents < 0) {
     throw new RangeError("budgetCents must be whole cents, zero or more");
   }
-  const charged = CHARGED.includes(input.status) && !input.waiveCharge;
+  const charged = CHARGED.includes(input.status) && !input.waiveCharge && !input.free;
   let gross = !charged ? 0 : input.status === "COMPLETE" ? input.budgetCents : Math.min(input.budgetCents, chargeCents(Math.ceil(cost)));
   if (typeof input.maxChargeCents === "number") gross = Math.max(0, Math.min(gross, Math.floor(input.maxChargeCents)));
 

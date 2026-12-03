@@ -18,7 +18,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 
   const run = await prisma.run.findFirst({
     where: { id, userId: user.id },
-    select: { id: true, status: true, stopRequestedAt: true, briefingsSent: true, chargedCents: true, findings: true },
+    select: { id: true, status: true, stopRequestedAt: true, briefingsSent: true, chargedCents: true, internalCostCents: true, findings: true },
   });
   if (!run) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
