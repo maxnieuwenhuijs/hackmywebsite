@@ -300,6 +300,10 @@ const toNumber = (ip) => ip.split(".").reduce((sum, part) => sum * 256 + Number(
  * A free block inside the documentation ranges (RFC 5737), which are never published
  * as ours: 192.0.2.0/24 and 198.51.100.0/24. It overlaps no pool that exists now.
  * (203.0.113.0/24 is left alone: the seeded demo pool lives there.)
+ *
+ * It also holds no address that a run, an egress assignment or a worker still names.
+ * Earlier tests and journeys delete their pools but can leave runs behind, and a block
+ * that reused such an address would let a search by address and time find those runs.
  */
 export async function freeFixtureCidr(prefix = 30) {
   const size = 2 ** (32 - prefix);
@@ -308,6 +312,15 @@ export async function freeFixtureCidr(prefix = 30) {
     const start = toNumber(network);
     return [start, start + 2 ** (32 - Number(bits)) - 1];
   });
+  const inRanges = (field) => ({ OR: [{ [field]: { startsWith: "192.0.2." } }, { [field]: { startsWith: "198.51.100." } }] });
+  const [runs, assignments, workers] = await Promise.all([
+    prisma.run.findMany({ where: inRanges("egressIp"), select: { egressIp: true }, distinct: ["egressIp"] }),
+    prisma.egressAssignment.findMany({ where: inRanges("ip"), select: { ip: true }, distinct: ["ip"] }),
+    prisma.worker.findMany({ where: inRanges("egressIp"), select: { egressIp: true } }),
+  ]);
+  for (const ip of [...runs.map((row) => row.egressIp), ...assignments.map((row) => row.ip), ...workers.map((row) => row.egressIp)]) {
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(ip || "")) taken.push([toNumber(ip), toNumber(ip)]);
+  }
   const blocks = [];
   for (const base of ["192.0.2", "198.51.100"]) {
     for (let last = 0; last + size <= 256; last += size) blocks.push(`${base}.${last}`);
