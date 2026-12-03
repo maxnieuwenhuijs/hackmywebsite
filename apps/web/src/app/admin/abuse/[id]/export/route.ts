@@ -4,6 +4,7 @@ import { audit } from "@/lib/audit";
 import { requireAdmin } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { requestMetaFrom } from "@/lib/request-meta";
+import { loadRequestLogSummary } from "@/lib/request-log";
 import { ticketTimeline } from "../../data";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!ticket) return Response.json({ error: "not found" }, { status: 404 });
 
   const timeline = await ticketTimeline(ticket.reference);
+  // The summary of the linked run's request log (S2). The rows have their own export (./request-log).
+  const requestLog = ticket.runId ? await loadRequestLogSummary(ticket.runId) : null;
   await audit({
     actor: admin.actor,
     action: "abuse.ticket.export",
@@ -39,6 +42,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     senderDomain: ticket.senderDomain,
     rawMessage: ticket.rawMessage,
     authorizationRecord: readSnapshot(ticket.authorization),
+    requestLog,
     retainUntil: retainUntil(ticket.resolvedAt)?.toISOString() ?? null,
     timeline: timeline.map((entry) => ({ at: entry.createdAt.toISOString(), actor: entry.actor, action: entry.action, details: entry.meta })),
   };

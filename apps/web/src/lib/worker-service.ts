@@ -15,6 +15,7 @@ import {
   type FindingSummary,
 } from "@/lib/assessments";
 import { QUEUE_ORDER, egressTables, egressVerdict, holdFor, holdIndex, type EgressVerdict } from "@/lib/queue";
+import { checkHeartbeatEgress } from "@/lib/run-egress";
 import {
   LEASE_MS,
   LOOKUP_PATIENCE_MS,
@@ -295,6 +296,10 @@ export async function claimNextRun(worker: Worker, options: { demo?: boolean; sc
           egressIp: egress ? egress.ip : null,
           egressRange: egress ? egress.range : null,
           egressAssignedAt: now,
+          // S2: this attempt's source address is measured afresh, on its own heartbeats.
+          sourceIpMeasured: null,
+          sourceIpMeasuredAt: null,
+          sourceIpUnmeasuredBeats: 0,
           ownershipRetrySince: null,
           // The newest user agent a worker reported for this run. A claim without one keeps what is known.
           ...(scannerUserAgent ? { scannerUserAgent } : {}),
@@ -392,7 +397,13 @@ export async function claimNextRun(worker: Worker, options: { demo?: boolean; sc
 
 // --------------------------------------------------------------- heartbeat
 
-export async function heartbeatRun(worker: Worker, runId: string, body: unknown) {
+/**
+ * Contract D2 (scenario S2): `seen.sourceIp` is the address the portal saw this request come from (the
+ * route measures it, behind our own proxy), `egressIp` in the body the address the worker observes. Both
+ * are compared with the address the run was given (run-egress.ts): another address ends the run at once,
+ * no measured address on two heartbeats in a row ends it too, both INCONCLUSIVE.
+ */
+export async function heartbeatRun(worker: Worker, runId: string, body: unknown, seen: { sourceIp?: string | null } = {}) {
   const input = isPlainObject(body) ? body : {};
   const version = shortText(input.version, 100);
   const observedIp = shortText(input.egressIp, 64);
@@ -400,30 +411,10 @@ export async function heartbeatRun(worker: Worker, runId: string, body: unknown)
   assertWorking(run);
   const now = new Date();
 
-  // The traffic must leave from the address this run was given. Anything else stops the run.
-  if (observedIp && run.egressIp && observedIp !== run.egressIp) {
-    await quietly("audit", () =>
-      audit({
-        actor: workerActor(worker),
-        action: "run.egress_mismatch",
-        target: `run:${run.id}`,
-        userId: run.userId,
-        meta: { assigned: run.egressIp, observed: observedIp },
-      }),
-    );
-    await finishRun({
-      runId: run.id,
-      status: "FAILED",
-      source: "system",
-      actor: "system",
-      error: `Egress mismatch: assigned ${run.egressIp}, observed ${observedIp}.`,
-      customerNote: "A safety check on our side stopped it.",
-      expectWorkerId: worker.id,
-    });
-    throw new WorkerApiError(409, "egress_mismatch", "The observed source address is not the assigned one. Stop all traffic for this run.", {
-      status: "FAILED",
-      cancelRequested: true,
-    });
+  // The traffic must leave from the address this run was given, and the portal must see it do so.
+  const egress = await checkHeartbeatEgress({ run, worker, measuredIp: seen.sourceIp ?? null, reportedIp: observedIp ?? null, now });
+  if (!egress.ok) {
+    throw new WorkerApiError(409, egress.code, egress.message, { status: egress.status, cancelRequested: true, reason: egress.reason });
   }
 
   if (run.stopRequestedAt) {
@@ -433,11 +424,11 @@ export async function heartbeatRun(worker: Worker, runId: string, body: unknown)
   }
   await prisma.worker.updateMany({
     where: { id: worker.id, status: { not: "DISABLED" } },
-    data: { lastSeenAt: now, status: "ONLINE", ...(version ? { version } : {}), ...(observedIp ? { egressLastSeenAt: now } : {}) },
+    data: { lastSeenAt: now, status: "ONLINE", ...(version ? { version } : {}), ...(egress.measured ? { egressLastSeenAt: now } : {}) },
   });
 
   const fresh = (await prisma.run.findUnique({ where: { id: run.id } })) ?? run;
-  return { ...workerView(fresh), heartbeatAt: (fresh.heartbeatAt ?? now).toISOString() };
+  return { ...workerView(fresh), heartbeatAt: (fresh.heartbeatAt ?? now).toISOString(), sourceIpMeasured: fresh.sourceIpMeasured };
 }
 
 // ----------------------------------------------------------------- control

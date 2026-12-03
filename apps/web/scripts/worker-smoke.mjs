@@ -17,11 +17,16 @@ if (!base) {
   process.exit(1);
 }
 const token = process.env.WORKER_TOKEN || "local-worker-token-2026";
+// The portal measures the address every heartbeat comes from and stops a run whose traffic does not
+// leave from its assigned address (S2). A local portal has no egress tunnel in front: after the claim
+// this script says the run's address itself, as the tunnel would. Behind a real proxy the proxy
+// appends the address it saw, and that one counts, not this.
+let sourceIp = null;
 
 async function api(pathname, body) {
   const response = await fetch(`${base}${pathname}`, {
     method: body === undefined ? "GET" : "POST",
-    headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
+    headers: { Authorization: `Bearer ${token}`, "content-type": "application/json", ...(sourceIp ? { "x-forwarded-for": sourceIp } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const text = await response.text();
@@ -37,6 +42,7 @@ if (!claim.run) {
   process.exit(0);
 }
 const run = claim.run;
+sourceIp = claim.egress?.ip ?? null;
 console.log(JSON.stringify({ claimed: run.id, host: run.host, tier: run.tier, attempt: run.attempt, egress: claim.egress }, null, 2));
 
 try {

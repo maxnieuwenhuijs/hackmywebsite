@@ -37,6 +37,7 @@ import { Icon } from "@/components/icon";
 import { DeadlineClock } from "@/components/admin/deadline-clock";
 import { HoldDecision } from "@/components/admin/hold-forms";
 import { CopyButton } from "@/components/admin/page-tools";
+import { RequestLogCard } from "@/components/admin/request-log-card";
 import {
   CARD,
   ConfirmFields,
@@ -505,6 +506,7 @@ export default async function AbuseTicketPage({
             Run <span className="font-mono">{ticket.runId}</span> was linked and no longer exists. Its authorization record is kept below.
           </p>
         ) : null}
+        {ticket.runId ? <RequestLogCard ticketId={ticket.id} runId={ticket.runId} /> : null}
 
         {!closed ? (
           <form method="get" className={`${liveRun || ticket.runId ? "mt-5" : ""} grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto] print:hidden`}>

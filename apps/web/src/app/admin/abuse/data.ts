@@ -107,6 +107,19 @@ export async function findRuns(input: {
     for (const run of reported) {
       add(run, `The worker reported ${input.ip} as the source of this run${at ? ", and the run was active at the reported time" : ""}.`, at ? 50 : 25);
     }
+    // S2: the address the portal measured for the run's traffic, also when it was not the assigned one.
+    const measured = await prisma.run.findMany({
+      where: {
+        sourceIpMeasured: input.ip,
+        ...(from && until ? { startedAt: { lte: until }, OR: [{ finishedAt: null }, { finishedAt: { gte: from } }] } : {}),
+      },
+      orderBy: { startedAt: "desc" },
+      take: 50,
+      select: RUN_FACTS,
+    });
+    for (const run of measured) {
+      add(run, `The portal measured ${input.ip} as the source of this run's traffic${at ? ", and the run was active at the reported time" : ""}.`, at ? 55 : 28);
+    }
   }
 
   if (input.host) {

@@ -194,6 +194,7 @@ export function seededWorker() {
 /**
  * Register an extra worker straight in the database and return its client.
  * `egressIp` must lie inside an egress pool, or the worker is given no runs.
+ * The portal sees the client's requests come from that address (x-forwarded-for, see worker.mjs).
  * Remember to call removeWorker() afterwards.
  */
 export async function createWorker({ egressIp = "203.0.113.11", egressRange = DEMO_RANGE, status = "OFFLINE", capabilities } = {}) {
@@ -208,7 +209,7 @@ export async function createWorker({ egressIp = "203.0.113.11", egressRange = DE
       ...(capabilities ? { capabilities } : {}),
     },
   });
-  const client = steady(new WorkerClient({ token }));
+  const client = steady(new WorkerClient({ token, sourceIp: egressIp ?? null }));
   client.row = row;
   client.id = row.id;
   client.name = row.name;

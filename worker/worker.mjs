@@ -9,12 +9,16 @@
 //   - state.wrapUp          the budget is used up: stop exploring and write the report
 //   - report(progress)      tell the portal where the run stands (cost, findings, coverage, phase)
 //   - userAgent             the User-Agent every request of the scan must carry
+//   - http.fetch(url, init) the logging HTTP helper (request-log.mjs). Every request to the target
+//                           goes through it: it sends userAgent and writes the run's request log,
+//                           one JSONL row per request, which is uploaded at the end of the run
 //
 // The worker never names a price. It reports its internal cost; the portal derives
 // what the customer pays (see "What the customer pays" in docs/WORKER-API.md).
 import { createCipheriv, createHash, createPublicKey, randomBytes, publicEncrypt, constants } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { createRequestLog } from "./request-log.mjs";
 
 const WEB = (process.env.HMW_WEB_URL || "http://localhost:3123").replace(/\/+$/, "");
 const TOKEN = process.env.HMW_WORKER_TOKEN || "local-worker-token-2026";
@@ -22,10 +26,12 @@ const RUNS_DIR = process.env.HMW_RUNS_DIR || path.join(process.cwd(), "worker-ru
 const POLL_MS = Number(process.env.HMW_POLL_MS || 5_000);
 const HEARTBEAT_MS = Number(process.env.HMW_HEARTBEAT_MS || 15_000);
 const MOCK_SCAN_MS = Number(process.env.HMW_MOCK_SCAN_MS || 15_000);
-// The address the egress gateway gives this worker. Reported on every heartbeat:
-// the portal ends the run when it is not the address it assigned.
-const OBSERVED_EGRESS_IP = process.env.HMW_EGRESS_IP || "";
-const VERSION = "worker-service-0.3";
+const VERSION = "worker-service-0.4";
+// The source address is observed (observeEgress below), never taken from configuration. The one use
+// of HMW_EGRESS_IP left is a local test, where no egress tunnel stands in front of the portal: with
+// HMW_WEB_URL on localhost, the worker says that address in x-forwarded-for, as the tunnel and the
+// portal's proxy would. It is never sent to any other portal.
+const LOCAL_SOURCE_IP = ["localhost", "127.0.0.1", "[::1]"].includes(new URL(WEB).hostname) ? (process.env.HMW_EGRESS_IP || "").trim() : "";
 // The User-Agent the scanner sends with its traffic. Reported to the portal with every
 // claim and kept with the run, so staff can quote it when a provider or a target asks
 // whose traffic it was. The scan adapter must send exactly this value.
@@ -52,7 +58,12 @@ async function api(pathname, options = {}) {
   const { timeoutMs = REQUEST_TIMEOUT_MS, ...init } = options;
   const response = await fetch(`${WEB}${pathname}`, {
     ...init,
-    headers: { Authorization: `Bearer ${TOKEN}`, "content-type": "application/json", ...(init.headers || {}) },
+    headers: {
+      Authorization: `Bearer ${TOKEN}`,
+      "content-type": "application/json",
+      ...(LOCAL_SOURCE_IP ? { "x-forwarded-for": LOCAL_SOURCE_IP } : {}),
+      ...(init.headers || {}),
+    },
     signal: AbortSignal.timeout(timeoutMs),
   });
   const text = await response.text();
@@ -67,6 +78,22 @@ const post = (pathname, body, timeoutMs) => api(pathname, { method: "POST", body
 /** The portal took the run away (stopped, requeued, worker disabled): there is nothing left to report. */
 function runIsGone(error) {
   return error instanceof ApiError && [401, 403, 404, 409].includes(error.status);
+}
+
+/**
+ * The address the portal sees this worker's requests come from. Asked through the normal route (the
+ * egress tunnel) before every heartbeat and reported there as egressIp: an observation, not a copy of
+ * the configuration. The portal also measures the heartbeat itself and ends the run when either
+ * address is not the one it assigned. Null when the portal cannot tell.
+ */
+async function observeEgress() {
+  try {
+    const answer = await api("/api/worker/egress");
+    return typeof answer?.sourceIp === "string" && answer.sourceIp ? answer.sourceIp : null;
+  } catch (error) {
+    log("egress observation failed", { error: error instanceof Error ? error.message : String(error) });
+    return null;
+  }
 }
 
 function escapeHtml(value) {
@@ -125,7 +152,8 @@ function pause(ms, signal) {
  * final list of findings it decides whether the portal treats the result as clean, so
  * it must be true only when it is true.
  *
- * The argument also carries `userAgent`. The mock has no use for it.
+ * The argument also carries `userAgent` and `http`, the logging HTTP helper every request
+ * to the target must go through (request-log.mjs). The mock has no use for either.
  */
 async function runScan({ run, signal, state, note, report }) {
   const all = [
@@ -166,6 +194,8 @@ async function processRun(claim) {
   // stop: the order from the portal, if any. gone: the portal no longer lets us touch the run.
   const state = { stop: null, gone: false, wrapUp: false, internalCostCents: 0 };
   let seq = claim.nextEventSeq || 1;
+  // Every request to the target goes through this helper: one JSONL row per request in the run directory.
+  const requests = createRequestLog({ runId: run.id, userAgent: SCANNER_USER_AGENT, file: path.join(runDir, "requests.jsonl") });
 
   /** Whatever the portal answers, it may carry a stop order or the news that the budget is used up. */
   function read(answer) {
@@ -185,14 +215,38 @@ async function processRun(claim) {
     return true;
   }
 
+  /** A heartbeat with the address this worker observes. Returns the portal's answer, or null. */
   async function beat() {
+    const egressIp = await observeEgress();
     try {
-      read(await post(`/api/worker/runs/${run.id}/heartbeat`, { version: VERSION, ...(OBSERVED_EGRESS_IP ? { egressIp: OBSERVED_EGRESS_IP } : {}) }));
+      const answer = await post(`/api/worker/runs/${run.id}/heartbeat`, { version: VERSION, ...(egressIp ? { egressIp } : {}) });
+      read(answer);
+      return answer;
     } catch (error) {
       if (!lost(error)) log("heartbeat failed", { run: run.id, error: error.message });
+      return null;
     }
   }
   const heartbeat = setInterval(() => { void beat(); }, HEARTBEAT_MS);
+
+  /**
+   * The request log goes to the portal at every ending this worker confirms, also after a stop order:
+   * it is evidence for the abuse desk, not a report. A failed upload never holds up the completion.
+   */
+  async function uploadRequestLog() {
+    if (state.gone) return;
+    try {
+      const jsonl = await requests.read();
+      const answer = await post(`/api/worker/runs/${run.id}/request-log`, { format: "jsonl", jsonl }, UPLOAD_TIMEOUT_MS);
+      log("request log uploaded", { run: run.id, rows: answer?.rows ?? 0 });
+    } catch (error) {
+      if (error instanceof ApiError && (error.status === 400 || (error.status === 409 && error.body?.error === "request_log_exists"))) {
+        log("request log refused", { run: run.id, error: error.message });
+      } else if (!lost(error)) {
+        log("request log upload failed", { run: run.id, error: error.message });
+      }
+    }
+  }
 
   const note = async (payload) => {
     if (abort.signal.aborted) return;
@@ -214,16 +268,25 @@ async function processRun(claim) {
   const complete = (body) => post(`/api/worker/runs/${run.id}/complete`, body);
 
   try {
-    await beat();
+    let first = await beat();
     if (state.gone) return;
+    // No scan traffic before the portal has seen this run's requests leave from the assigned address.
+    // A heartbeat it could not measure is asked again at once: a second one ends the run (S2).
+    if (claim.egress?.ip && !state.stop && first?.sourceIpMeasured !== claim.egress.ip) {
+      log("source address not confirmed yet", { run: run.id, assigned: claim.egress.ip, measured: first?.sourceIpMeasured ?? null });
+      first = await beat();
+      if (state.gone) return;
+      if (!state.stop && first?.sourceIpMeasured !== claim.egress.ip) throw new Error("The portal did not confirm the source address of this run. No scan traffic was sent.");
+    }
     const result = state.stop
       ? { findings: [], coverage: {}, internalCostCents: 0 }
-      : await runScan({ run, claim, signal: abort.signal, state, note, report, userAgent: SCANNER_USER_AGENT });
+      : await runScan({ run, claim, signal: abort.signal, state, note, report, userAgent: SCANNER_USER_AGENT, http: requests });
     state.internalCostCents = Math.max(state.internalCostCents, result.internalCostCents || 0);
     if (state.gone) return;
 
     if (state.stop) {
       // Confirm the stop. The portal decides what it means: cancelled, paused or retried.
+      await uploadRequestLog();
       const answer = await complete({ status: "CANCELLED", internalCostCents: state.internalCostCents });
       log("stopped", { run: run.id, kind: state.stop.kind, status: answer?.status });
       return;
@@ -245,6 +308,8 @@ async function processRun(claim) {
         throw error;
       }
     }
+    // The request log goes with the report artifacts.
+    await uploadRequestLog();
     // The charge is derived by the portal from the internal cost. The worker never names a price.
     // The final findings and coverage go with this call: the portal reads them, and only
     // them, to decide whether the result is clean.
@@ -259,6 +324,7 @@ async function processRun(claim) {
     const message = error instanceof Error ? error.message : String(error);
     if (lost(error) || state.gone) return;
     log("failed", { run: run.id, error: message });
+    await uploadRequestLog();
     await complete({ status: "FAILED", internalCostCents: state.internalCostCents, error: message }).catch((completeError) =>
       log("completion failed", { run: run.id, error: completeError.message }),
     );

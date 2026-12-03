@@ -222,16 +222,24 @@ test("a worker without a usable source address is given no run: no address, an a
   const assignment = await prisma.egressAssignment.findFirstOrThrow({ where: { runId: customer.runId, releasedAt: null } });
   assert.deepEqual([assignment.ip, assignment.workerId, assignment.status], ["203.0.113.14", healthy.id, "ACTIVE"]);
 
-  // The traffic must leave from the assigned address: anything else ends the run.
+  // The traffic must leave from the assigned address: anything else ends the run (S2, worker-egress.test.mjs).
+  // Here the portal measures the right address and the worker reports another one.
   const mismatch = await healthy.heartbeat(customer.runId, { egressIp: "198.51.100.77" });
   assert.equal(mismatch.status, 409);
   assert.equal(mismatch.body.error, "egress_mismatch");
   const ended = await runRow(customer.runId);
-  assert.deepEqual([ended.status, ended.chargedCents], ["FAILED", 0]);
-  assert.match(ended.error, /assigned 203\.0\.113\.14, observed 198\.51\.100\.77/);
+  assert.deepEqual([ended.status, ended.chargedCents], ["INCONCLUSIVE", 0]);
+  assert.match(ended.error, /^egress address mismatch: assigned 203\.0\.113\.14, measured 203\.0\.113\.14, reported 198\.51\.100\.77/);
   const audit = await prisma.auditLog.findFirstOrThrow({ where: { action: "run.egress_mismatch", target: `run:${customer.runId}` } });
-  assert.deepEqual(audit.meta, { assigned: "203.0.113.14", observed: "198.51.100.77" });
+  assert.deepEqual(audit.meta, { assigned: "203.0.113.14", measured: "203.0.113.14", reported: "198.51.100.77" });
   assert.equal(await prisma.egressAssignment.count({ where: { runId: customer.runId, releasedAt: null } }), 0);
+  // The abuse desk's alert for it is a ticket of its own. It is this test's to remove.
+  const alert = await prisma.abuseTicket.findFirstOrThrow({ where: { runId: customer.runId, createdBy: "system" } });
+  assert.equal(alert.sourceIp, "198.51.100.77");
+  cleanup.push(async () => {
+    await prisma.auditLog.deleteMany({ where: { target: `abuse:${alert.reference}` } });
+    await prisma.abuseTicket.deleteMany({ where: { id: alert.id } });
+  });
 });
 
 test("events: a batch the portal cannot read is refused whole, and what is stored is shown as plain text", async () => {
@@ -328,7 +336,8 @@ test("progress: only a readable report moves the meter", async () => {
   }
   const noisyBeat = await fetch(`${TEST.appUrl}/api/worker/runs/${customer.runId}/heartbeat`, {
     method: "POST",
-    headers: { authorization: `Bearer ${TEST.workerToken}`, "content-type": "application/json" },
+    // From the run's own address, as every request of the worker (S2, tests/support/worker.mjs).
+    headers: { authorization: `Bearer ${TEST.workerToken}`, "content-type": "application/json", "x-forwarded-for": customer.claim.egress.ip },
     body: "this is not json",
   });
   assert.equal(noisyBeat.status, 200, "a heartbeat is a heartbeat, whatever its body");

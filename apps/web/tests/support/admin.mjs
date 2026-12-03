@@ -328,12 +328,14 @@ export async function freeFixtureCidr(prefix = 30) {
     return [start, start + 2 ** (32 - Number(bits)) - 1];
   });
   const inRanges = (field) => ({ OR: [{ [field]: { startsWith: "192.0.2." } }, { [field]: { startsWith: "198.51.100." } }] });
-  const [runs, assignments, workers] = await Promise.all([
+  const [runs, measured, assignments, workers] = await Promise.all([
     prisma.run.findMany({ where: inRanges("egressIp"), select: { egressIp: true }, distinct: ["egressIp"] }),
+    // S2: an address the portal measured for a run counts as used too (the abuse desk finds runs by it).
+    prisma.run.findMany({ where: inRanges("sourceIpMeasured"), select: { sourceIpMeasured: true }, distinct: ["sourceIpMeasured"] }),
     prisma.egressAssignment.findMany({ where: inRanges("ip"), select: { ip: true }, distinct: ["ip"] }),
     prisma.worker.findMany({ where: inRanges("egressIp"), select: { egressIp: true } }),
   ]);
-  for (const ip of [...runs.map((row) => row.egressIp), ...assignments.map((row) => row.ip), ...workers.map((row) => row.egressIp)]) {
+  for (const ip of [...runs.map((row) => row.egressIp), ...measured.map((row) => row.sourceIpMeasured), ...assignments.map((row) => row.ip), ...workers.map((row) => row.egressIp)]) {
     if (/^\d{1,3}(\.\d{1,3}){3}$/.test(ip || "")) taken.push([toNumber(ip), toNumber(ip)]);
   }
   const blocks = [];

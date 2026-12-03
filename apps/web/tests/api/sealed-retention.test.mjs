@@ -51,7 +51,8 @@ test("the job runs through the scheduler and reports what it did", async () => {
   assert.equal(answer.status, 200);
   assert.equal(answer.body.job, "retention");
   assert.equal(answer.body.ran, true);
-  assert.deepEqual(Object.keys(answer.body.result).sort(), ["fixedNotifications", "missingFiles", "orphanFiles", "purgedCodes"]);
+  // purgedRequestLogs: the request logs of runs, whose full file goes after 90 days (S2, src/lib/request-log.ts).
+  assert.deepEqual(Object.keys(answer.body.result).sort(), ["fixedNotifications", "missingFiles", "orphanFiles", "purgedCodes", "purgedRequestLogs"]);
   assert.equal((await fetch(`${TEST.appUrl}/api/internal/jobs/retention`, { method: "POST" })).status, 401, "not without the cron secret");
 });
 

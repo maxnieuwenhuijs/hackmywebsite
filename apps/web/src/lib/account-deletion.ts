@@ -663,6 +663,9 @@ export async function completeDeletion(deletionId: string, now: Date = new Date(
             egressIp: true,
             egressRange: true,
             scannerUserAgent: true,
+            // S2: the measured source address and the summary of the request log are security records too (D11).
+            sourceIpMeasured: true,
+            requestLogSummary: true,
             worker: { select: { name: true } },
             egressAssignments: { select: { ip: true, assignedAt: true, releasedAt: true }, orderBy: { assignedAt: "asc" } },
           },
@@ -678,6 +681,8 @@ export async function completeDeletion(deletionId: string, now: Date = new Date(
             egressIp: run.egressIp,
             egressRange: run.egressRange,
             scannerUserAgent: run.scannerUserAgent,
+            sourceIpMeasured: run.sourceIpMeasured,
+            requestLog: run.requestLogSummary ?? null,
             worker: run.worker?.name ?? null,
             sourceAddresses: run.egressAssignments.map((entry) => ({ ip: entry.ip, from: entry.assignedAt.toISOString(), to: entry.releasedAt?.toISOString() ?? null })),
             runDeletedAt: now.toISOString(),

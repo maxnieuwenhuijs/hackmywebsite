@@ -61,8 +61,8 @@ export const JOBS = {
     defaultMs: 60 * MINUTE,
   },
   retention: {
-    label: "Remove expired codes and orphaned files",
-    load: () => import("@/lib/report-bundle"),
+    label: "Remove expired codes, request logs past 90 days and orphaned files",
+    load: () => import("@/lib/retention"),
     fn: "runRetention",
     intervalEnv: "RETENTION_INTERVAL_MS",
     defaultMs: 6 * 60 * MINUTE,

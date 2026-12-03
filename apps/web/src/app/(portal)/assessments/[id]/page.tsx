@@ -15,6 +15,7 @@ import { Explainer } from "@/components/portal/explainer";
 import { BTN_SECONDARY } from "@/lib/ui";
 import { cancelAssessmentAction } from "../actions";
 import { AllowlistNote } from "../allowlist-note";
+import { MeasuredSource } from "../measured-source";
 import { runLive, type RunLive } from "../live";
 import { StatusChip } from "../status-chip";
 
@@ -372,6 +373,7 @@ export default async function AssessmentDetailPage({
             <h2 className="text-sm font-semibold text-slate-900">Where the scan comes from</h2>
             <div className="mt-2">
               <AllowlistNote forRun assignedIp={run.egressIp} assignedRange={run.egressRange} />
+              <MeasuredSource measured={run.sourceIpMeasured} assigned={run.egressIp} />
             </div>
           </div>
 

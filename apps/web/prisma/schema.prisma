@@ -388,6 +388,20 @@ model Run {
   // Set when the ownership re-check at claim failed for a passing reason (lookup failed),
   // cleared when it succeeds. Past 30 minutes the run is parked for verification.
   ownershipRetrySince DateTime?
+  // S2 (D2): the source address of this attempt's traffic as the portal measured it on the worker's
+  // heartbeat (the address the request came from, behind our own proxy), and when. It is compared with
+  // egressIp on every heartbeat: another address stops the run at once, no address on two heartbeats in a
+  // row (sourceIpUnmeasuredBeats) stops it too. Cleared when the run is claimed or goes back to the queue.
+  sourceIpMeasured        String?   @db.VarChar(64)
+  sourceIpMeasuredAt      DateTime?
+  sourceIpUnmeasuredBeats Int       @default(0)
+  // S2 (D3): the summary of the request log the worker uploaded with the report (requests, hosts, status
+  // classes, bytes, first and last request, the measured source address, per attempt), kept two years
+  // (D11). The full JSONL is stored on disk for staff and the abuse desk only and removed after 90 days
+  // (src/lib/request-log.ts): requestLogAt is the last upload, requestLogPurgedAt when the file went.
+  requestLogSummary       Json?
+  requestLogAt            DateTime?
+  requestLogPurgedAt      DateTime?
   error               String?    @db.Text
   coverage            Json?
   findings            Json?
@@ -410,6 +424,7 @@ model Run {
   @@index([userId, createdAt])
   @@index([workerId])
   @@index([egressIp])
+  @@index([requestLogAt])
 }
 
 model RunAgent {

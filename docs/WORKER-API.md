@@ -1,6 +1,6 @@
 # Worker API
 
-Status: contract of 2026-12-02. Implemented in `apps/web/src/lib/worker-service.ts` and covered by `apps/web/tests/api/runs-*.test.mjs`, in which the test plays the worker over HTTP. The reference client is `worker/worker.mjs`. The real scanner adapter is still pending.
+Status: contract of 2026-12-02, with the measured source address and the request log of 2026-12-03 (scenario S2). Implemented in `apps/web/src/lib/worker-service.ts`, `run-egress.ts` and `request-log.ts`, and covered by `apps/web/tests/api/runs-*.test.mjs`, `worker-egress.test.mjs` and `request-log.test.mjs`, in which the test plays the worker over HTTP. The reference client is `worker/worker.mjs`. The real scanner adapter is still pending.
 
 The portal and the scanner are separate. The worker never connects to the database. It claims a run, reports where the run stands, uploads only an encrypted bundle and completes the run, all over HTTPS, outbound from the worker.
 
@@ -23,9 +23,11 @@ Only a hash of the token is stored (`Worker.tokenHash`, unique), peppered with `
 
 Browser sessions are not accepted on worker routes. Every refusal has the shape `{ "error": "<code>", "message": "<words>" }`, sometimes with extra fields.
 
-Every route has a body limit (64 kB for a heartbeat, 1 MB for progress, 2 MB for complete, 3 MB for events, 36 MB for an upload). A larger body answers `413 body_too_large`, whether its length was declared or not. When the body was far over the limit the answer carries `Connection: close`: open a new connection for the next request.
+Every route has a body limit (64 kB for a heartbeat, 1 MB for progress, 2 MB for complete, 3 MB for events, 36 MB for an upload, 48 MB for a request log). A larger body answers `413 body_too_large`, whether its length was declared or not. When the body was far over the limit the answer carries `Connection: close`: open a new connection for the next request.
 
-A worker treats `401`, `403`, `404` and `409` on a run as "this run is no longer mine": it stops all traffic for that run at once and reports nothing more about it.
+A worker treats `401`, `403`, `404` and `409` on a run as "this run is no longer mine": it stops all traffic for that run at once and reports nothing more about it. The one exception is `409 request_log_exists` on the request log route, which only says that this attempt's log is already there.
+
+Every request of a worker leaves through the egress tunnel (`docs/EGRESS-PLAN.md`), also its calls to this API. The portal therefore takes the address a request comes from, as its own proxy reports it (`TRUSTED_PROXY_HOPS`, default 1), as the address the worker's traffic leaves from, and measures it on every heartbeat (see Heartbeat).
 
 ## The life of a run
 
@@ -97,8 +99,20 @@ A run:
 
 - `aggressive` is true only for a Deep run, where the customer gave explicit consent for tests that change data. Without it the worker changes nothing on the target.
 - `internalCapCents` is the budget of the worker. It stops exploring when it is used up.
-- `egress` is the address this run's traffic must leave from. There is no fallback to another address.
+- `egress` is the address this run's traffic must leave from. There is no fallback to another address. A run is only handed out with one: a worker without a usable address gets `egress_not_configured` or `egress_quarantined` (the in-process demo worker of a local preview, which sends no traffic, is the only exception).
 - `attempt` counts claims of this run. After a restart the worker numbers its events from `nextEventSeq`.
+
+### Source address
+
+```http
+GET /api/worker/egress
+```
+
+```json
+{ "sourceIp": "203.0.113.10", "measuredAt": "2026-12-03T10:18:34.950Z" }
+```
+
+The address the portal sees this worker's requests come from. The worker asks it through its normal route before every heartbeat and reports the answer there as `egressIp`: an observation, not a copy of its configuration. `sourceIp` is null when the portal cannot tell (no address from a proxy it trusts).
 
 ### Heartbeat
 
@@ -107,10 +121,20 @@ POST /api/worker/runs/:id/heartbeat
 ```
 
 ```json
-{ "version": "worker-service-0.2", "egressIp": "203.0.113.10" }
+{ "version": "worker-service-0.4", "egressIp": "203.0.113.10" }
 ```
 
-The body is optional. `egressIp` is the address the worker observes for its own traffic. When it is not the assigned address, the run ends as failed and the answer is `409 egress_mismatch`: stop all traffic.
+The body is optional. The portal measures the address this request comes from and keeps it with the run (`Run.sourceIpMeasured`, `Run.sourceIpMeasuredAt`). `egressIp` is the address the worker observes itself (see Source address). Both are compared with the run's assigned address, `egress.ip` of the claim (scenario S2, D2):
+
+| The heartbeat shows | What happens |
+|---|---|
+| The measured address is the assigned one, and `egressIp` is too or is left out | The run goes on. The answer carries `sourceIpMeasured`. |
+| No measured address (the proxy reported none, or `unknown`) | Tolerated once: the answer says `sourceIpMeasured: null`. The second heartbeat in a row without one ends the run as `INCONCLUSIVE` with the reason "egress address not measured", and the answer is `409 egress_not_measured`. `egressIp` does not replace the measurement. |
+| The measured address or `egressIp` is another address | The run ends at once as `INCONCLUSIVE` with the reason "egress address mismatch", and the answer is `409 egress_mismatch`. The abuse desk is alerted: the portal opens a ticket with the run linked (and mails the desk), or adds a line to the open ticket about this run or about the same wrong address. |
+
+Both refusals carry `{ "status": "INCONCLUSIVE", "cancelRequested": true, "reason": "..." }`: stop all traffic for the run. An inconclusive run costs nothing, its whole hold is released (a `RELEASE` row in the customer's ledger) and it has no report: what the scanner uploaded is withdrawn. The customer reads on the run page "Measured source: 203.0.113.10 (matches the address assigned to this run).", or "Measured source: not measured." for a run without a measurement.
+
+Send no scan traffic before a heartbeat answer's `sourceIpMeasured` is the assigned address. The reference worker sends its first heartbeat right after the claim, and a second one at once when the first was not measured.
 
 ```json
 {
@@ -118,7 +142,8 @@ The body is optional. `egressIp` is the address the worker observes for its own 
   "leaseExpiresAt": "2026-12-02T10:28:34.950Z",
   "heartbeatAt": "2026-12-02T10:18:34.950Z",
   "cancelRequested": false,
-  "budgetExhausted": false
+  "budgetExhausted": false,
+  "sourceIpMeasured": "203.0.113.10"
 }
 ```
 
@@ -218,6 +243,42 @@ POST /api/worker/runs/:id/upload
 
 Answer: `{ "bundleId": "report_...", "bytes": 12345 }`. The run is `REPORTING`.
 
+### Request log
+
+```http
+POST /api/worker/runs/:id/request-log
+```
+
+```json
+{ "format": "jsonl", "jsonl": "{\"ts\":\"2026-12-03T10:15:01.204Z\",\"method\":\"GET\",\"scheme\":\"https\",\"host\":\"example.com\",\"path\":\"/login\",\"status\":200,\"bytes\":5120,\"ms\":84,\"ua\":\"hackmywebsite.ai-scanner/0.3 (+https://hackmywebsite.ai/abuse)\",\"runId\":\"...\"}\n" }
+```
+
+The request log of this attempt (scenario S2, D3): one JSONL row per outbound request of the scan, `{ ts, method, scheme, host, path, status, bytes, ms, ua, runId }`, as the worker's logging helper writes it (`worker/request-log.mjs`). `status` is 0 when no answer came, `bytes` is the length of the answer's body, `path` has no query string.
+
+- Uploaded once per attempt, at the end, with the report: after the upload and before `complete`, and also before confirming a stop order (`cancel`, `kill`, `hold`, ...): the log is evidence for the abuse desk, not a report. A scan that sent nothing uploads an empty log.
+- Only the holder of the run, while it is `RUNNING` or `REPORTING`.
+- Only the ten fields are kept. Anything else in a row is dropped, and a query string is cut off the path, so bodies, cookies and authorization headers can never be stored. A row that cannot be read (another `runId`, a status that is not a number, no user agent, ...) refuses the whole log: `400 invalid_request_log` with the line number. At most 100,000 rows.
+- The same log again answers the same (`200`). A different log for an attempt that already has one is refused (`409 request_log_exists`).
+
+Answer:
+
+```json
+{
+  "attempt": 1,
+  "rows": 12,
+  "summary": {
+    "version": 1, "requests": 12, "hosts": 1, "hostNames": ["example.com"],
+    "status2xx": 11, "status3xx": 0, "status4xx": 1, "status5xx": 0, "statusOther": 0,
+    "bytes": 61440, "firstAt": "...", "lastAt": "...",
+    "sourceIp": "203.0.113.10", "sourceIps": ["203.0.113.10"], "userAgents": ["..."], "attempts": [ ... ]
+  }
+}
+```
+
+The portal keeps the summary on the run (`Run.requestLogSummary`, two years) and the full log as a file next to the sealed reports, for staff and the abuse desk only, for 90 days after the run's last upload (the retention job removes it, D11). Staff export the rows as CSV, with the attempt and the measured source address, from the abuse ticket of the run. The customer never sees the rows.
+
+A run that the portal ends itself (an egress check, a lost lease, a stop order past its ten minutes) gets no log: the worker hears `409` and reports nothing more.
+
 ### Complete
 
 ```http
@@ -295,16 +356,19 @@ npm run test:stack
 node --test --test-concurrency=1 "tests/api/runs-*.test.mjs"
 ```
 
+The test stack has no egress tunnel. A test worker says the address its requests come from in `x-forwarded-for`, which the app trusts with one proxy hop: the run's assigned address, as through the tunnel (`tests/support/worker.mjs`). A worker started by hand against a local portal is seen from the loopback address, so its first runs end with "egress address mismatch" unless a proxy in front reports the assigned address.
+
 `scripts/worker-smoke.mjs` walks one queued run through the API by hand. It needs `WORKER_SMOKE_URL` and refuses to run without it.
 
 ## Standalone worker service
 
-`worker/worker.mjs` is the reference client: it polls claim with its scanner's user agent, heartbeats, sends notes and progress, obeys stop orders, seals the report in memory, handles `stale_key`, uploads only ciphertext and completes with the internal cost, the final findings and the coverage. Its scan adapter is a mock. See `worker/README.md`.
+`worker/worker.mjs` is the reference client: it polls claim with its scanner's user agent, asks the portal which address it sees and reports that on every heartbeat, sends no scan traffic before the portal has measured the assigned address, sends notes and progress, obeys stop orders, logs every request of the scan through its logging helper (`worker/request-log.mjs`), seals the report in memory, handles `stale_key`, uploads only ciphertext and the request log, and completes with the internal cost, the final findings and the coverage. Its scan adapter is a mock that sends no traffic. See `worker/README.md`.
 
 ## Not done yet
 
-- The real scanner adapter behind `runScan()`, including killing the full process tree on a stop order.
-- The egress gateway. The portal assigns and records the source address per run and ends a run that reports another one, but it cannot yet take the address away at the network level.
+- The real scanner adapter behind `runScan()`, including killing the full process tree on a stop order, and sending all of its target traffic through `http.fetch` (the logging helper) so that the request log is complete.
+- The egress gateway. The portal measures the source address on every heartbeat and ends a run whose traffic leaves from another address, but it cannot take the address away at the network level, and the gateway's own flow logs are not read. The measurement relies on the gateway sending the worker's calls to the portal from the run's assigned address, not from a separate control address.
+- Gateway-side packet capture, full packet storage and request logs for customers are out of scope (S2).
 - Presigned object storage upload instead of JSON base64.
 - Graceful token rotation with an overlap window. A new token replaces the old one at once.
 

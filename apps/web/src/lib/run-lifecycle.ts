@@ -408,6 +408,10 @@ export async function requeueRun(
       egressIp: null,
       egressRange: null,
       egressAssignedAt: null,
+      // S2: the next attempt is measured on its own heartbeats. This one's address stays in the audit log (run.egress_measured).
+      sourceIpMeasured: null,
+      sourceIpMeasuredAt: null,
+      sourceIpUnmeasuredBeats: 0,
     },
   });
   if (moved.count === 0) return null;
