@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
-import { ASSESSMENT_TIERS, DURATION_BANDS, formatBudget } from "@/lib/assessments";
+import { ASSESSMENT_TIERS, durationBand } from "@/lib/assessments";
+import { ON_REQUEST, PACKAGES, RETEST_DAYS, formatPrice, packagePriceCents, priceLabel } from "@/lib/packages";
+import type { PackageTier } from "@/lib/packages";
 import { SwarmRoles } from "@/components/swarm-roles";
 import {
   SAMPLE_FINDINGS,
@@ -40,13 +42,13 @@ const steps = [
   },
   {
     icon: "payments",
-    title: "Set a cap",
-    text: "Pick a budget from $50. The agents stop when it runs out, and what a run does not use goes back to your balance.",
+    title: "Pick a package",
+    text: "Quick scan, Pentest or Deep, each at one fixed price. You pay when you start the test, from your balance or at checkout.",
   },
   {
     icon: "hub",
     title: "Agents run",
-    text: "Specialist agents map your site, probe it and prove what they find on one shared board, with a hard stop at your budget.",
+    text: "Specialist agents map your site, probe it and prove what they find on one shared board. A test never costs more than its price.",
   },
   {
     icon: "lock",
@@ -64,13 +66,19 @@ const ownership = [
   ["badge", "Signed authorization", "A signed statement that our team checks by hand."],
 ];
 
+// Prices and run times come from the packages the portal sells (src/lib/packages.ts), so this page cannot drift from them.
+const priceList = PACKAGES.map((entry) => `${entry.name} ${priceLabel(entry)}`);
+const prices = `${priceList.slice(0, -1).join(", ")} and ${priceList[priceList.length - 1]}`;
+const usually = (tier: PackageTier) => durationBand(packagePriceCents(tier)).typical;
+const quoteHref = `mailto:hello@hackmywebsite.ai?subject=${encodeURIComponent(ON_REQUEST.mailSubject)}`;
+
 const faqs = [
   ["Is this a penetration test?", "It is an authorized, agent-run security assessment. Every finding carries the request and response that proves it. State-changing exploitation only runs with explicit consent on a verified target."],
-  ["What do I need before my first run?", "A balance of at least $50, a verified domain and a report passphrase. The portal shows which one is still missing."],
-  ["What does it cost?", "You choose a budget cap, with a $50 minimum. The budget is a cap, not a fixed fee: you pay for what the run uses and the rest goes back to your balance."],
-  ["What if nothing is found?", "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay at most $15: the rest of the charge is credited back at once, or after a check by our team when it is more than $250."],
+  ["What do I need before my first run?", "A verified domain and a report passphrase. The portal shows which one is still missing. You pay for a test when you start it: from your balance when it covers the price, otherwise at checkout."],
+  ["What does it cost?", `One fixed price per test, excluding VAT: ${prices}. ${ON_REQUEST.name} tests are priced on request. A Pentest and a Deep test include one free retest within ${RETEST_DAYS} days after the test completes.`],
+  ["What if nothing is found?", "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay at most €15: the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."],
   ["What if the run fails?", "A run that fails or ends without a usable result costs nothing, and its hold is released."],
-  ["Can I cancel a run?", "Yes. A waiting run is cancelled at no cost. A working run stops within about ten minutes and you pay for the work done so far."],
+  ["Can I cancel a run?", "Yes. A waiting run is cancelled at no cost. A working run stops within about ten minutes and you pay for the work done so far, never more than the price."],
   ["Does my balance expire, and can I get it back?", "Each top-up is valid for 42 days and we remind you 12 and 4 days before. Support can send the unused part of a top-up back to your card."],
   ["Can you read my report?", "No. The finished report is sealed to your report key, and only your passphrase unlocks that key. Staff and support can download only ciphertext. The run page shows finding titles with their severity and endpoint, and progress, during the run and afterwards. The evidence and the full report are stored only as the sealed bundle."],
   ["How do I open my report?", "We mail a link and a code that is valid for 48 hours. You open the report in your browser with that code and your passphrase: signed in, or on another device with the recovery kit you saved. You can request a new code when you need one."],
@@ -78,7 +86,7 @@ const faqs = [
   ["How do you know I own the site?", "Before a run you prove control with a DNS record, a file on the site, a meta tag, a code sent to a role mailbox at the domain, or a signed authorization. A proof is valid for 90 days and the check is repeated when the run starts."],
   ["Does a verification cover my subdomains?", "It covers the exact name and its www form. Any other subdomain is added and verified on its own."],
   ["Can I test a site I manage for a client?", "Yes, with proof from the owner: the client places the DNS record, file or meta tag, or signs an authorization that you upload and we confirm with the signer."],
-  ["How long will it take?", "A $50 run usually takes 1 to 3 hours once it starts, and bigger budgets run longer. While you wait, the portal shows your place in the queue and an estimated start window, and you get an email when your run starts."],
+  ["How long will it take?", `A Quick scan usually takes ${usually("RECON")} once it starts, a Pentest ${usually("PENTEST")} and a Deep test ${usually("DEEP")}. While you wait, the portal shows your place in the queue and an estimated start window, and you get an email when your run starts. The report of a Deep test follows once our team has reviewed the findings.`],
 ];
 
 function SampleReportPreview() {
@@ -318,29 +326,29 @@ export default function HomePage() {
       <section id="pricing" className="border-b border-slate-200 bg-white py-28 sm:py-36">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
-            <SectionLabel>Budget</SectionLabel>
+            <SectionLabel>Pricing</SectionLabel>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Choose the depth. Set the cap.
+              Three packages. One fixed price each.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-600">
-              Three depths, each with a minimum. On top of that you set a budget cap between $50 and
-              $10,000. It is a cap, not a fixed fee: you pay for what the run uses and the rest goes back
-              to your balance. A higher cap buys more agent time, which means deeper coverage of large or
-              complex sites.
+              One price per test, excluding VAT, and a test never costs more than its price. A Pentest and a
+              Deep test include one free retest of the same domain within {RETEST_DAYS} days after the test
+              completes.
             </p>
           </Reveal>
-          <div className="mt-16 grid gap-6 lg:grid-cols-3">
-            {ASSESSMENT_TIERS.map((tier, index) => {
-              const featured = tier.id === "PENTEST";
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PACKAGES.map((entry, index) => {
+              const tier = ASSESSMENT_TIERS.find((candidate) => candidate.id === entry.tier);
+              const featured = entry.tier === "PENTEST";
               return (
-                <Reveal key={tier.id} delay={index * 60}>
+                <Reveal key={entry.tier} delay={index * 60}>
                   <div
                     className={`flex h-full flex-col rounded-[2px] border p-7 ${
                       featured ? "border-blue-600 bg-blue-50/40" : "border-slate-200"
                     }`}
                   >
-                    <div className="flex items-baseline justify-between">
-                      <h3 className="text-base font-semibold text-slate-900">{tier.name}</h3>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                      <h3 className="text-base font-semibold text-slate-900">{entry.name}</h3>
                       {featured ? (
                         <span className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">
                           good first choice
@@ -348,27 +356,25 @@ export default function HomePage() {
                       ) : null}
                     </div>
                     <p className="mt-6 text-3xl font-semibold tracking-tight text-slate-900">
-                      <span className="mr-2 text-sm font-normal text-slate-500">from</span>
-                      {formatBudget(tier.minBudgetCents)}
+                      {entry.fromPrice ? <span className="mr-2 text-sm font-normal text-slate-500">from</span> : null}
+                      {formatPrice(entry.priceCents)}
                     </p>
-                    <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">
-                      <Icon name="summarize" size={14} />
-                      {tier.briefings}
-                    </p>
-                    <p className="mt-5 text-sm leading-6 text-slate-600">{tier.summary}</p>
+                    <p className="mt-1 text-xs text-slate-500">excluding VAT</p>
+                    {tier ? (
+                      <p className="mt-4 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">
+                        <Icon name="summarize" size={14} />
+                        {tier.briefings}
+                      </p>
+                    ) : null}
+                    <p className="mt-5 text-sm leading-6 text-slate-600">{entry.summary}</p>
                     <ul className="mt-5 space-y-2">
-                      {tier.includes.map((item) => (
+                      {entry.contents.map((item) => (
                         <li key={item} className="flex gap-2 text-sm leading-6 text-slate-500">
                           <Icon name="check" size={16} className="mt-1 shrink-0 text-blue-700" />
                           {item}
                         </li>
                       ))}
                     </ul>
-                    {tier.consent ? (
-                      <p className="mt-5 text-xs leading-5 text-slate-500">
-                        Runs only with your explicit consent for tests that change data.
-                      </p>
-                    ) : null}
                     <Link
                       className={`mt-auto pt-10 text-sm font-medium ${
                         featured ? "text-blue-700" : "text-slate-700"
@@ -381,11 +387,30 @@ export default function HomePage() {
                 </Reveal>
               );
             })}
+            <Reveal delay={PACKAGES.length * 60}>
+              <div className="flex h-full flex-col rounded-[2px] border border-slate-200 p-7">
+                <h3 className="text-base font-semibold text-slate-900">{ON_REQUEST.name}</h3>
+                <p className="mt-6 text-3xl font-semibold tracking-tight text-slate-900">{ON_REQUEST.priceLabel}</p>
+                <p className="mt-5 text-sm leading-6 text-slate-600">{ON_REQUEST.summary}</p>
+                <ul className="mt-5 space-y-2">
+                  {ON_REQUEST.contents.map((item) => (
+                    <li key={item} className="flex gap-2 text-sm leading-6 text-slate-500">
+                      <Icon name="check" size={16} className="mt-1 shrink-0 text-blue-700" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <a className="mt-auto pt-10 text-sm font-medium text-slate-700 hover:underline" href={quoteHref}>
+                  Ask for a quote
+                </a>
+              </div>
+            </Reveal>
           </div>
           <p className="mt-10 max-w-2xl text-sm leading-6 text-slate-500">
-            Minimum $50. Balance you have not used expires 42 days after the top-up. A clean result
-            costs at most $15: the rest of the charge is credited back, and a credit above $250 is
-            checked by our team first.
+            Where VAT applies, Stripe adds it at checkout. A test that ends early or that you stop costs the work
+            done, up to the price. A clean result costs at most €15: the rest of the price is credited back to your
+            balance, and a credit above €250 is checked by our team first. Balance you have not used expires 42 days
+            after it was added.
           </p>
         </div>
       </section>
@@ -469,16 +494,16 @@ export default function HomePage() {
           <Reveal delay={100}>
             <div className="rounded-[2px] border border-slate-200 bg-white p-2">
               <div className="grid grid-cols-2 border-b border-slate-200 px-5 py-4 text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">
-                <span>budget</span>
+                <span>package</span>
                 <span>typical run time</span>
               </div>
-              {DURATION_BANDS.map((band) => (
+              {PACKAGES.map((entry) => (
                 <div
-                  key={band.id}
+                  key={entry.tier}
                   className="grid grid-cols-2 border-b border-slate-100 px-5 py-4 text-sm text-slate-600 last:border-0"
                 >
-                  <span className="font-mono text-slate-900">{band.label}</span>
-                  <span>{band.typical}</span>
+                  <span className="font-medium text-slate-900">{entry.name}</span>
+                  <span>{usually(entry.tier)}</span>
                 </div>
               ))}
             </div>

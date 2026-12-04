@@ -5,12 +5,12 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "You gotta hack yourself before they wreck yourself",
   description:
-    "Choose a budget. We queue specialist security agents against a site you own. Get evidence-backed findings and a sealed report only you can open.",
+    "Fixed-price security tests of a site you own, run by specialist agents. Get evidence-backed findings and a sealed report only you can open.",
   metadataBase: new URL("https://hackmywebsite.ai"),
   openGraph: {
     title: "You gotta hack yourself before they wreck yourself",
     description:
-      "Agent-run security assessments with a prepaid budget, verified ownership and a sealed report delivered by a 48-hour code.",
+      "Agent-run security assessments at a fixed price per package, with verified ownership and a sealed report delivered by a 48-hour code.",
     url: "https://hackmywebsite.ai",
     siteName: "hackmywebsite.ai",
     type: "website",
