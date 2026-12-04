@@ -378,7 +378,7 @@ export default async function AdminPaymentsPage({
           <div>
             <h2 id="review-heading" className="text-sm font-semibold text-slate-900">Clean results waiting for a decision</h2>
             <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
-              For a clean result we keep the lower of the charge and €15 and credit the rest back. A credit above €250 is not applied
+              For a clean result we keep the lower of the charge and €50 and credit the rest back. A credit above €250 is not applied
               until someone here approves it. An approved credit becomes unused credit of the top-ups that paid for the run. When the
               customer wants it back on their card, make a normal refund of such a top-up in the list below (Refund unused credit), up
               to the amount shown there as unused. Approving a credit above {formatThreshold()} waits for a second approver, like any money action of that size.

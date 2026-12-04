@@ -209,7 +209,7 @@ export default async function NewAssessmentPage({
               explicit consent. Prices exclude VAT; where VAT applies, Stripe adds it at checkout.
             </p>
             <p className="mt-2 text-xs leading-5 text-slate-500">
-              A completed test costs its price, a clean result at most €15. A test that ends early or that you stop costs the
+              A completed test costs its price, a clean result at most €50. A test that ends early or that you stop costs the
               work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid.
               The wallet page shows the dates.
             </p>

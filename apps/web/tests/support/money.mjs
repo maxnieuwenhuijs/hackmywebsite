@@ -427,7 +427,7 @@ export async function cleanCreditAwaitingReview({ userId, domain, budgetCents = 
     where: { id: held.id },
     data: { status: "COMPLETE", chargedCents: budgetCents, internalCostCents: Math.floor(budgetCents / 12.5), cleanCert: true, finishedAt: new Date(), findings: [], coverage: { complete: true } },
   });
-  const creditCents = budgetCents - 1500;
+  const creditCents = budgetCents - 5000;
   const refund = await prisma.refund.create({
     data: { userId, runId: run.id, amountCents: creditCents, reason: "clean_result", status: "pending_review" },
   });

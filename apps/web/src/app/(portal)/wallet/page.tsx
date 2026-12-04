@@ -239,7 +239,7 @@ export default async function WalletPage({
           {
             icon: "verified",
             title: "Clean result",
-            text: "When a run comes back clean, we keep the lower of the charge and €15 and credit the rest back to your balance. A credit above €250 is checked by our team before it is added.",
+            text: "When a run comes back clean, we keep the lower of the charge and €50 and credit the rest back to your balance. A credit above €250 is checked by our team before it is added.",
           },
         ]}
         note={

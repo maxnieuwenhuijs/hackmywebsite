@@ -5,7 +5,7 @@
 // starts from the balance when it covers the price. Otherwise the customer pays for exactly that test: one
 // Checkout for the package price whose line names the test, so each test has an invoice of its own, and the
 // run is queued once the payment is in, by the webhook or by the return page, whichever comes first, once.
-// A completed test with findings pays its price, a clean one at most €15, a partial one the work done up to
+// A completed test with findings pays its price, a clean one at most €50, a partial one the work done up to
 // the price, and inconclusive, failed and cancelled runs pay nothing. Every amount is in euros.
 
 import { after, before, test } from "node:test";
@@ -339,16 +339,16 @@ test("a completed test with findings pays its package price, whatever the swarm 
   await assertBooks(customer.user.id);
 });
 
-test("a clean result pays at most €15: the rest of the price comes back to the balance", { skip }, async () => {
+test("a clean result pays at most €50: the rest of the price comes back to the balance", { skip }, async () => {
   await drainQueue();
   const customer = await claimed("pkg-charge-clean");
   const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 240, coverage: { complete: true }, findings: [] });
-  assert.deepEqual([done.body.status, done.body.chargedCents], ["COMPLETE", 1_500]);
-  // The credit of €234.00 is not above €250, so it is added at once.
-  assert.deepEqual(kinds(await ledgerOfRun(customer.runId)), [["HOLD", -24_900], ["RELEASE", 24_900], ["CHARGE", -24_900], ["CLEAN_CREDIT", 23_400]]);
-  assert.equal((await walletOf(customer.user.id)).balanceCents, 23_400);
+  assert.deepEqual([done.body.status, done.body.chargedCents], ["COMPLETE", 5_000]);
+  // The credit of €199.00 is not above €250, so it is added at once.
+  assert.deepEqual(kinds(await ledgerOfRun(customer.runId)), [["HOLD", -24_900], ["RELEASE", 24_900], ["CHARGE", -24_900], ["CLEAN_CREDIT", 19_900]]);
+  assert.equal((await walletOf(customer.user.id)).balanceCents, 19_900);
   const page = textOf(await (await customer.client.get(`/assessments/${customer.runId}`)).text());
-  assert.ok(page.includes("We credited €234.00 back to your balance. This run cost you €15.00."));
+  assert.ok(page.includes("We credited €199.00 back to your balance. This run cost you €50.00."));
   await assertBooks(customer.user.id);
 });
 

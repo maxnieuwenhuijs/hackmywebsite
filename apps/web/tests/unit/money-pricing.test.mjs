@@ -191,21 +191,21 @@ test("a free retest costs nothing whatever its status, and a clean one has nothi
   assert.deepEqual(clean, { grossChargeCents: 0, keepCents: 0, cleanCreditCents: 0, reviewCreditCents: 0, netChargeCents: 0, clean: true });
 });
 
-test("a clean result keeps min(charge, €15) and credits the rest of the price", () => {
+test("a clean result keeps min(charge, €50) and credits the rest of the price", () => {
   const settled = computeSettlement({ status: "COMPLETE", budgetCents: 24_900, internalCostCents: 240, clean: true });
   assert.deepEqual(settled, {
     grossChargeCents: 24_900,
     keepCents: CLEAN_FEE_CENTS,
-    cleanCreditCents: 23_400,
+    cleanCreditCents: 19_900,
     reviewCreditCents: 0,
-    netChargeCents: 1500,
+    netChargeCents: 5000,
     clean: true,
   });
-  // The charge of a completed run is its price, so what is kept is €15 also when the run used next to nothing.
-  const small = computeSettlement({ status: "COMPLETE", budgetCents: 5000, internalCostCents: 80, clean: true });
+  // The charge of a completed run is its price, so what is kept is €50 also when the run used next to nothing.
+  const small = computeSettlement({ status: "COMPLETE", budgetCents: 10_000, internalCostCents: 80, clean: true });
   assert.deepEqual(
     { gross: small.grossChargeCents, keep: small.keepCents, credit: small.cleanCreditCents, net: small.netChargeCents },
-    { gross: 5000, keep: 1500, credit: 3500, net: 1500 },
+    { gross: 10_000, keep: 5000, credit: 5000, net: 5000 },
   );
 });
 
@@ -218,22 +218,22 @@ test("the clean rule only applies to COMPLETE", () => {
 });
 
 test("a clean credit of at most €250 is automatic, above that it waits for review", () => {
-  // price €265.00 -> credit exactly €250.00
-  const edge = computeSettlement({ status: "COMPLETE", budgetCents: 26_500, internalCostCents: 2120, clean: true });
+  // price €300.00 -> credit exactly €250.00
+  const edge = computeSettlement({ status: "COMPLETE", budgetCents: 30_000, internalCostCents: 2400, clean: true });
   assert.deepEqual(
     { gross: edge.grossChargeCents, credit: edge.cleanCreditCents, review: edge.reviewCreditCents, net: edge.netChargeCents },
-    { gross: 26_500, credit: CLEAN_REVIEW_THRESHOLD_CENTS, review: 0, net: 1500 },
+    { gross: 30_000, credit: CLEAN_REVIEW_THRESHOLD_CENTS, review: 0, net: 5000 },
   );
-  // price €265.13 -> credit €250.13: not applied
-  const over = computeSettlement({ status: "COMPLETE", budgetCents: 26_513, internalCostCents: 2121, clean: true });
+  // price €300.13 -> credit €250.13: not applied
+  const over = computeSettlement({ status: "COMPLETE", budgetCents: 30_013, internalCostCents: 2401, clean: true });
   assert.deepEqual(
     { gross: over.grossChargeCents, credit: over.cleanCreditCents, review: over.reviewCreditCents, net: over.netChargeCents, clean: over.clean },
-    { gross: 26_513, credit: 0, review: 25_013, net: 26_513, clean: true },
+    { gross: 30_013, credit: 0, review: 25_013, net: 30_013, clean: true },
   );
   // So a clean Quick scan is credited at once, a clean Pentest or Deep test waits for review.
-  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 24_900, internalCostCents: 0, clean: true }).cleanCreditCents, 23_400);
-  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 99_000, internalCostCents: 0, clean: true }).reviewCreditCents, 97_500);
-  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 249_000, internalCostCents: 0, clean: true }).reviewCreditCents, 247_500);
+  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 24_900, internalCostCents: 0, clean: true }).cleanCreditCents, 19_900);
+  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 99_000, internalCostCents: 0, clean: true }).reviewCreditCents, 94_000);
+  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 249_000, internalCostCents: 0, clean: true }).reviewCreditCents, 244_000);
 });
 
 test("settlement refuses nonsense instead of charging it", () => {

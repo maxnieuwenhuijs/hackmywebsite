@@ -1027,7 +1027,7 @@ test.describe("customer journey", () => {
     expect(errors).toEqual([]);
   });
 
-  test("11b. a second test starts from the balance and ends clean: it keeps €15.00, credits the rest back and says so by mail", async ({ page, context }) => {
+  test("11b. a second test starts from the balance and ends clean: it keeps €50.00, credits the rest back and says so by mail", async ({ page, context }) => {
     await asCustomer(context);
     const errors = trackPageErrors(page);
     await page.goto("/wallet");
@@ -1057,11 +1057,11 @@ test.describe("customer journey", () => {
       findings: [{ title: "Server banner shows a version", severity: "low", status: "confirmed", endpoint: "/" }],
     });
     expect(done.status).toBe(200);
-    expect(done.body, "the €249.00 price of which €15.00 is kept").toMatchObject({ status: "COMPLETE", chargedCents: 1500 });
+    expect(done.body, "the €249.00 price of which €50.00 is kept").toMatchObject({ status: "COMPLETE", chargedCents: 5000 });
 
-    const credited = await mailFor({ to: customer.email, subject: "Clean result: €234.00 credited back", since });
+    const credited = await mailFor({ to: customer.email, subject: "Clean result: €199.00 credited back", since });
     expect(credited.text).toContain(`The assessment of ${customer.host} came back clean`);
-    expect(credited.text).toContain("We kept €15.00 and credited €234.00 back to your balance.");
+    expect(credited.text).toContain("We kept €50.00 and credited €199.00 back to your balance.");
     await mailFor({ to: customer.email, subject: `Sealed report ready for ${customer.host}`, since });
 
     await page.goto(`/assessments/${runId}`);
@@ -1070,24 +1070,24 @@ test.describe("customer journey", () => {
     await expect(result).toHaveAttribute("data-clean-result", "credited");
     await expect(page.getByRole("heading", { name: "Clean result" })).toBeVisible();
     await expect(result).toContainText("Coverage was complete and nothing of medium severity or higher was confirmed.");
-    await expect(result).toContainText("We credited €234.00 back to your balance. This run cost you €15.00.");
-    await expect(statCard(page, "Charged")).toContainText("€15.00");
+    await expect(result).toContainText("We credited €199.00 back to your balance. This run cost you €50.00.");
+    await expect(statCard(page, "Charged")).toContainText("€50.00");
     await expect(statCard(page, "Charged")).toContainText("final amount");
     await expect(finalReportCard(page)).toHaveAttribute("data-final-report-card", "active");
 
     await page.goto("/wallet");
-    expect(await walletFigures(page)).toEqual({ availableCents: 53_500, balanceCents: 53_500, heldCents: 0 });
+    expect(await walletFigures(page)).toEqual({ availableCents: 50_000, balanceCents: 50_000, heldCents: 0 });
     expect(await ledgerOfRun(page, runId)).toEqual([
-      ["CLEAN_CREDIT", "Clean result: charge credited back", 23_400, 53_500],
+      ["CLEAN_CREDIT", "Clean result: charge credited back", 19_900, 50_000],
       ["CHARGE", "Charged for the run", -24_900, 30_100],
       ["RELEASE", "Hold released", 24_900, 55_000],
       ["HOLD", "Price held for a run", -24_900, 30_100],
     ]);
     await expect(ledgerCard(page)).toContainText("10 entries, newest first");
-    await expect(ledgerCard(page)).toContainText("+€234.00");
+    await expect(ledgerCard(page)).toContainText("+€199.00");
     await assertBooks(state.userId, "after the clean run");
     await page.goto("/notifications");
-    await expect(page.getByText("Clean result: €234.00 credited back", { exact: true })).toHaveCount(1);
+    await expect(page.getByText("Clean result: €199.00 credited back", { exact: true })).toHaveCount(1);
     expect(errors).toEqual([]);
   });
 
@@ -1120,9 +1120,9 @@ test.describe("customer journey", () => {
     await page.goto("/notifications");
     await expect(page.getByText(`Assessment cancelled for ${customer.host}`, { exact: true })).toHaveCount(1);
     await page.goto("/wallet");
-    expect(await walletFigures(page), "the whole hold is back").toEqual({ availableCents: 53_500, balanceCents: 53_500, heldCents: 0 });
+    expect(await walletFigures(page), "the whole hold is back").toEqual({ availableCents: 50_000, balanceCents: 50_000, heldCents: 0 });
     expect((await ledgerOfRun(page, runId)).map((row) => [row[0], row[2], row[3]])).toEqual([
-      ["RELEASE", 24_900, 53_500],
+      ["RELEASE", 24_900, 50_000],
       ["HOLD", -24_900, 28_600],
     ]);
     await assertBooks(state.userId, "after the cancelled run");
@@ -1211,7 +1211,7 @@ test.describe("customer journey", () => {
     await expect(page.getByText(`Your assessment of ${customer.host} is back in the queue`, { exact: true })).toHaveCount(1);
     await expect(page.getByText(`Assessment failed for ${customer.host}`, { exact: true })).toHaveCount(1);
     await page.goto("/wallet");
-    expect(await walletFigures(page)).toEqual({ availableCents: 53_500, balanceCents: 53_500, heldCents: 0 });
+    expect(await walletFigures(page)).toEqual({ availableCents: 50_000, balanceCents: 50_000, heldCents: 0 });
     await assertBooks(state.userId, "after the parked run");
     expect(errors).toEqual([]);
   });

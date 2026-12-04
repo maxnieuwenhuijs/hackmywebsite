@@ -279,20 +279,20 @@ test("a clean result: the open run page shows what was kept and what was credite
     coverage: { routesProbed: 38, complete: true },
     findings: [{ title: "Server banner shows a version", severity: "low", status: "confirmed", endpoint: "/" }],
   });
-  expect(done.body, "the €249.00 price of which €15.00 is kept").toEqual({ status: "COMPLETE", chargedCents: 1500, bundleId: done.body.bundleId });
+  expect(done.body, "the €249.00 price of which €50.00 is kept").toEqual({ status: "COMPLETE", chargedCents: 5000, bundleId: done.body.bundleId });
 
   await expect(runStatusBadge(page)).toHaveText("COMPLETE", { timeout: 20_000 });
   const card = page.locator("[data-clean-result]");
   await expect(card).toHaveAttribute("data-clean-result", "credited", { timeout: 20_000 });
   await expect(card).toContainText("Coverage was complete and nothing of medium severity or higher was confirmed.");
-  await expect(card).toContainText("We credited €234.00 back to your balance. This run cost you €15.00.");
-  await expect(statCard(page, "Charged")).toContainText("€15.00");
+  await expect(card).toContainText("We credited €199.00 back to your balance. This run cost you €50.00.");
+  await expect(statCard(page, "Charged")).toContainText("€50.00");
   await expect(page.getByRole("link", { name: "Open sealed report" })).toBeVisible({ timeout: 20_000 });
   expect(await page.evaluate(() => window.__sameDocument), "the page updated itself").toBe(true);
 
   await page.goto("/notifications");
-  await expect(page.getByText("Clean result: €234.00 credited back")).toHaveCount(1);
+  await expect(page.getByText("Clean result: €199.00 credited back")).toHaveCount(1);
   const wallet = await prisma.wallet.findUniqueOrThrow({ where: { userId: user.id } });
-  expect([wallet.balanceCents, wallet.heldCents]).toEqual([23_400, 0]);
+  expect([wallet.balanceCents, wallet.heldCents]).toEqual([19_900, 0]);
   expect(appErrors(errors)).toEqual([]);
 });

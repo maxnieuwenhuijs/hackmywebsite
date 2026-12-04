@@ -58,7 +58,7 @@ test("an empty wallet explains itself and promises only what is true", async () 
   // The clean-result rule as isCleanResult and computeSettlement apply it (src/lib/pricing.ts).
   assert.match(
     page.text,
-    /When a run comes back clean, we keep the lower of the charge and €15 and credit the rest back to your balance\. A credit above €250 is checked by our team before it is added\./,
+    /When a run comes back clean, we keep the lower of the charge and €50 and credit the rest back to your balance\. A credit above €250 is checked by our team before it is added\./,
   );
   assert.match(
     page.text,

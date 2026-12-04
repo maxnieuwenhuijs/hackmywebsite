@@ -122,21 +122,21 @@ test("a completed run with findings pays its package price, whatever it used; a 
   }
 });
 
-test("a clean result under €250: the price is charged, all but €15.00 comes back at once, and the customer gets one mail about it", async () => {
+test("a clean result under €250: the price is charged, all but €50.00 comes back at once, and the customer gets one mail about it", async () => {
   await drainQueue();
   const since = Date.now();
   const customer = await sealed("money-clean");
   const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 240, coverage: { complete: true }, findings: [] });
-  assert.deepEqual([done.status, done.body.chargedCents], [200, 1500]);
+  assert.deepEqual([done.status, done.body.chargedCents], [200, 5000]);
   const run = await runRow(customer.runId);
-  assert.deepEqual([run.status, run.chargedCents, run.cleanCert], ["COMPLETE", 1500, true]);
-  await settledBooks(customer, [TOPUP, HOLD, RELEASE, ["CHARGE", -24_900, 0], ["CLEAN_CREDIT", 23_400, 23_400]], "clean");
+  assert.deepEqual([run.status, run.chargedCents, run.cleanCert], ["COMPLETE", 5000, true]);
+  await settledBooks(customer, [TOPUP, HOLD, RELEASE, ["CHARGE", -24_900, 0], ["CLEAN_CREDIT", 19_900, 19_900]], "clean");
   assert.equal(await prisma.refund.count({ where: { runId: customer.runId } }), 0, "nothing waits for review");
 
-  const mail = await waitForMail({ to: customer.user.email, subject: "Clean result: €234.00 credited back", since });
+  const mail = await waitForMail({ to: customer.user.email, subject: "Clean result: €199.00 credited back", since });
   assert.ok(
     mail.text.includes(
-      `The assessment of ${customer.domain.hostname} came back clean: coverage was complete and nothing of medium severity or higher was confirmed. We kept €15.00 and credited €234.00 back to your balance.`,
+      `The assessment of ${customer.domain.hostname} came back clean: coverage was complete and nothing of medium severity or higher was confirmed. We kept €50.00 and credited €199.00 back to your balance.`,
     ),
     mail.text,
   );
@@ -148,17 +148,17 @@ test("a clean result under €250: the price is charged, all but €15.00 comes 
   assert.equal(await prisma.notification.count({ where: { userId: customer.user.id, kind: "clean_credit" } }), 1);
   assert.equal(await prisma.emailOutbox.count({ where: { userId: customer.user.id, kind: "clean_credit" } }), 1);
 
-  // The charge of a completed run is its price, so a clean run that used next to nothing keeps €15.00 too.
+  // The charge of a completed run is its price, so a clean run that used next to nothing keeps €50.00 too.
   await drainQueue();
   const cheap = await sealed("money-clean-cheap");
   const small = await worker.complete(cheap.runId, { status: "COMPLETE", internalCostCents: 80, coverage: { complete: true }, findings: [] });
-  assert.equal(small.body.chargedCents, 1500);
-  await settledBooks(cheap, [TOPUP, HOLD, RELEASE, ["CHARGE", -24_900, 0], ["CLEAN_CREDIT", 23_400, 23_400]], "clean and cheap");
+  assert.equal(small.body.chargedCents, 5000);
+  await settledBooks(cheap, [TOPUP, HOLD, RELEASE, ["CHARGE", -24_900, 0], ["CLEAN_CREDIT", 19_900, 19_900]], "clean and cheap");
   assert.equal(await prisma.notification.count({ where: { userId: cheap.user.id, kind: "clean_credit" } }), 1);
 });
 
 test("a clean result with a credit above €250 waits for staff: the full charge stands, approving adds the credit once, declining moves nothing", async () => {
-  // A clean Pentest: the €990.00 price is charged and €975.00 of it would come back, above €250.
+  // A clean Pentest: the €990.00 price is charged and €940.00 of it would come back, above €250.
   const BIG = { tier: "PENTEST" };
   const top = ["TOPUP", 99_000, 99_000];
   const settledLedger = [top, ["HOLD", -99_000, 0], ["RELEASE", 99_000, 99_000], ["CHARGE", -99_000, 0]];
@@ -171,21 +171,21 @@ test("a clean result with a credit above €250 waits for staff: the full charge
     assert.deepEqual([done.status, done.body.chargedCents], [200, 99_000], decision);
     await settledBooks(customer, settledLedger, `${decision}: before the decision`);
     const review = await prisma.refund.findFirstOrThrow({ where: { runId: customer.runId, reason: "clean_result" } });
-    assert.deepEqual([review.status, review.amountCents], ["pending_review", 97_500]);
+    assert.deepEqual([review.status, review.amountCents], ["pending_review", 94_000]);
 
     const waiting = await waitForMail({ to: customer.user.email, subject: "Clean result credit is being checked", since });
-    assert.ok(waiting.text.includes("The credit of €975.00 is above €250, so our team checks it before it is added."), waiting.text);
+    assert.ok(waiting.text.includes("The credit of €940.00 is above €250, so our team checks it before it is added."), waiting.text);
     assert.equal(await prisma.emailOutbox.count({ where: { userId: customer.user.id, kind: "clean_credit_review" } }), 1);
     assert.equal(await prisma.notification.count({ where: { userId: customer.user.id, kind: "clean_credit" } }), 0, "nothing is called credited yet");
-    assert.match((await readPage(customer.client, "/wallet")).text, /A clean result credit of €975\.00 is being checked by our team\./);
+    assert.match((await readPage(customer.client, "/wallet")).text, /A clean result credit of €940\.00 is being checked by our team\./);
 
     // Staff find it in the queue and decide.
     const queue = await readPage(admin, "/admin/payments");
-    assert.match(queue.text, new RegExp(`€975\\.00 credit for ${customer.domain.hostname.replaceAll(".", "\\.")}`));
+    assert.match(queue.text, new RegExp(`€940\\.00 credit for ${customer.domain.hostname.replaceAll(".", "\\.")}`));
     assert.match(queue.text, new RegExp(`${customer.user.email.replaceAll(".", "\\.")} · charged €990\\.00`));
     let decided = await postForm(admin, "/admin/payments", `value="${review.id}"`, { decision, note: decision === "approve" ? "Coverage report checked" : "Coverage was not complete" });
     if (decision === "approve") {
-      // €975 is above €100: the seeded admin asks, the second admin approves (S3d), and only then does the credit move.
+      // €940 is above €100: the seeded admin asks, the second admin approves (S3d), and only then does the credit move.
       assert.equal(decided.location, "/admin/payments?ok=approval-requested");
       await settledBooks(customer, settledLedger, "approve: asked, not yet approved");
       const approval = await prisma.moneyApproval.findFirstOrThrow({ where: { refundId: review.id, status: "pending" } });
@@ -197,19 +197,19 @@ test("a clean result with a credit above €250 waits for staff: the full charge
 
     const runPage = textOf(await (await customer.client.get(`/assessments/${customer.runId}`)).text());
     if (decision === "approve") {
-      const state = await settledBooks(customer, [...settledLedger, ["CLEAN_CREDIT", 97_500, 97_500]], "approved");
+      const state = await settledBooks(customer, [...settledLedger, ["CLEAN_CREDIT", 94_000, 94_000]], "approved");
       assert.equal(state.ledger.at(-1).runId, customer.runId);
-      assert.equal((await runRow(customer.runId)).chargedCents, 1500, "the run now shows what we kept");
+      assert.equal((await runRow(customer.runId)).chargedCents, 5000, "the run now shows what we kept");
       const mail = await waitForMail({ to: customer.user.email, subject: "Clean result credit added", since });
-      assert.ok(mail.text.includes("We checked the clean result of your assessment. €975.00 was credited back to your balance."), mail.text);
-      assert.ok(runPage.includes("We credited €975.00 back to your balance. This run cost you €15.00."), runPage.slice(0, 2000));
-      assert.match((await readPage(customer.client, "/wallet")).text, /Available now €975\.00/);
+      assert.ok(mail.text.includes("We checked the clean result of your assessment. €940.00 was credited back to your balance."), mail.text);
+      assert.ok(runPage.includes("We credited €940.00 back to your balance. This run cost you €50.00."), runPage.slice(0, 2000));
+      assert.match((await readPage(customer.client, "/wallet")).text, /Available now €940\.00/);
     } else {
       await settledBooks(customer, settledLedger, "declined");
       assert.equal((await runRow(customer.runId)).chargedCents, 99_000, "the full charge stands");
       const mail = await waitForMail({ to: customer.user.email, subject: "Clean result credit not applied", since });
-      assert.match(mail.text, /did not apply the credit of €975\.00\. Email \S+@\S+ and we will go through it with you\./);
-      assert.ok(runPage.includes("We checked this result and did not apply the credit of €975.00, so the charge of €990.00 stands."), runPage.slice(0, 2000));
+      assert.match(mail.text, /did not apply the credit of €940\.00\. Email \S+@\S+ and we will go through it with you\./);
+      assert.ok(runPage.includes("We checked this result and did not apply the credit of €940.00, so the charge of €990.00 stands."), runPage.slice(0, 2000));
       assert.match((await readPage(customer.client, "/wallet")).text, /Available now €0\.00/);
     }
     assert.equal((await readPage(admin, "/admin/payments")).html.includes(`value="${review.id}"`), false, "it left the queue");

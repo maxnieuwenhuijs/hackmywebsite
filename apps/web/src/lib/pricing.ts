@@ -13,7 +13,7 @@ export const MAX_BUDGET_CENTS = 1_000_000;
 export const MIN_TOPUP_CENTS = 5_000;
 export const MAX_TOPUP_CENTS = 10_000_000;
 export const TOPUP_PRESETS = [5_000, 20_000, 50_000, 100_000, 250_000];
-export const CLEAN_FEE_CENTS = 1_500;
+export const CLEAN_FEE_CENTS = 5_000;
 export const CLEAN_REVIEW_THRESHOLD_CENTS = 25_000;
 export const CREDIT_EXPIRY_DAYS = 42;
 /** Days after a top-up on which we remind the customer that its credit will expire. */
@@ -120,7 +120,7 @@ export type Settlement = {
    * done for PARTIAL and CANCELLED, min(price, ceil(cost x 12.5)).
    */
   grossChargeCents: number;
-  /** What we keep of a clean result: min(charge, €15). Equal to the charge when the result is not clean. */
+  /** What we keep of a clean result: min(charge, €50). Equal to the charge when the result is not clean. */
   keepCents: number;
   /** Credited back in the same settlement. */
   cleanCreditCents: number;
@@ -139,7 +139,7 @@ export type Settlement = {
  * worked on (CANCELLED), pays the work done: min(price, ceil(cost x 12.5)). A run cancelled
  * before it started has no cost and pays nothing. FAILED and INCONCLUSIVE cost nothing, and so
  * does a run whose charge is waived (an abuse stop without valid authorization).
- * A clean COMPLETE result keeps min(charge, €15) and credits the rest: at once when
+ * A clean COMPLETE result keeps min(charge, €50) and credits the rest: at once when
  * the credit is at most €250, after admin review above that.
  *
  * `free` is the retest included with a Pentest or a Deep test (retests.ts): it held nothing and

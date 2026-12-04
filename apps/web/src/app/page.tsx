@@ -76,7 +76,7 @@ const faqs = [
   ["Is this a penetration test?", "It is an authorized, agent-run security assessment. Every finding carries the request and response that proves it. State-changing exploitation only runs with explicit consent on a verified target."],
   ["What do I need before my first run?", "A verified domain and a report passphrase. The portal shows which one is still missing. You pay for a test when you start it: from your balance when it covers the price, otherwise at checkout."],
   ["What does it cost?", `One fixed price per test, excluding VAT: ${prices}. ${ON_REQUEST.name} tests are priced on request. A Pentest and a Deep test include one free retest within ${RETEST_DAYS} days after the test completes.`],
-  ["What if nothing is found?", "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay at most €15: the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."],
+  ["What if nothing is found?", "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay at most €50: the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."],
   ["What if the run fails?", "A run that fails or ends without a usable result costs nothing, and its hold is released."],
   ["Can I cancel a run?", "Yes. A waiting run is cancelled at no cost. A working run stops within about ten minutes and you pay for the work done so far, never more than the price."],
   ["Does my balance expire, and can I get it back?", "Each top-up is valid for 42 days and we remind you 12 and 4 days before. Support can send the unused part of a top-up back to your card."],
@@ -408,7 +408,7 @@ export default function HomePage() {
           </div>
           <p className="mt-10 max-w-2xl text-sm leading-6 text-slate-500">
             Where VAT applies, Stripe adds it at checkout. A test that ends early or that you stop costs the work
-            done, up to the price. A clean result costs at most €15: the rest of the price is credited back to your
+            done, up to the price. A clean result costs at most €50: the rest of the price is credited back to your
             balance, and a credit above €250 is checked by our team first. Balance you have not used expires 42 days
             after it was added.
           </p>

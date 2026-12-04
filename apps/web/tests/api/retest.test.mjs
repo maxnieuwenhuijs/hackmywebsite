@@ -267,7 +267,7 @@ test("a retest is free to the end: the meter runs on its cost, its charge stays 
   assert.ok(working.text.includes("Stopping the retest costs nothing, and it uses the one free retest of its test."));
 
   assert.equal((await uploadReport(worker, runId, claim.reportKey)).status, 200);
-  // Complete coverage and nothing found: for a paid Pentest this would charge €990.00 and send €975.00 to review.
+  // Complete coverage and nothing found: for a paid Pentest this would charge €990.00 and send €940.00 to review.
   const done = await worker.complete(runId, { status: "COMPLETE", internalCostCents: 3_200, coverage: { complete: true }, findings: [] });
   assert.equal(done.status, 200);
   assert.deepEqual([done.body.status, done.body.chargedCents], ["COMPLETE", 0]);

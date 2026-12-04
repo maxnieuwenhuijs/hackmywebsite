@@ -614,14 +614,14 @@ test("staff cannot adjust the balance of their own account: the console refuses 
 test("a clean credit above €250 waits in the review queue; approving it credits the customer once", async () => {
   const { user, domain } = await customer({ verifiedDomain: true });
   const { run, refund, creditCents } = await cleanCreditAwaitingReview({ userId: user.id, domain });
-  assert.equal(creditCents, 98_500);
+  assert.equal(creditCents, 95_000);
 
   const owner = new Client();
   await owner.loginAs(user.email);
-  assert.match((await readPage(owner, "/wallet")).text, /A clean result credit of €985\.00 is being checked by our team\./);
+  assert.match((await readPage(owner, "/wallet")).text, /A clean result credit of €950\.00 is being checked by our team\./);
 
   const queue = await readPage(admin, "/admin/payments");
-  assert.match(queue.text, new RegExp(`\€985\\.00 credit for ${domain.hostname.replaceAll(".", "\\.")}`));
+  assert.match(queue.text, new RegExp(`\€950\\.00 credit for ${domain.hostname.replaceAll(".", "\\.")}`));
   assert.match(queue.text, new RegExp(`${user.email.replaceAll(".", "\\.")} · charged \€1,000\\.00`));
 
   const decide = (values) => postForm(admin, "/admin/payments", `value="${refund.id}"`, values);
@@ -629,7 +629,7 @@ test("a clean credit above €250 waits in the review queue; approving it credit
   assert.equal((await decide({ decision: "maybe" })).location, "/admin/payments?error=not-found");
   assert.equal((await assertBooks(user.id)).balanceCents, 0);
 
-  // €985 is above €100: approving it asks a second approver first (S3d), and nothing moves yet.
+  // €950 is above €100: approving it asks a second approver first (S3d), and nothing moves yet.
   const asked = await decide({ decision: "approve", note: "Coverage report checked" });
   assert.equal(asked.location, "/admin/payments?ok=approval-requested");
   assert.equal((await assertBooks(user.id)).balanceCents, 0, "nothing is credited before the second approver");
@@ -637,10 +637,10 @@ test("a clean credit above €250 waits in the review queue; approving it credit
   const approved = await approveWaiting(user.id, user.email);
   assert.equal(approved.location, "/admin/payments?ok=credit-approved");
   const state = await assertBooks(user.id);
-  assert.equal(state.balanceCents, 98_500);
-  assert.deepEqual([state.ledger.at(-1).kind, state.ledger.at(-1).amountCents, state.ledger.at(-1).runId], ["CLEAN_CREDIT", 98_500, run.id]);
+  assert.equal(state.balanceCents, 95_000);
+  assert.deepEqual([state.ledger.at(-1).kind, state.ledger.at(-1).amountCents, state.ledger.at(-1).runId], ["CLEAN_CREDIT", 95_000, run.id]);
   assert.equal(state.refunds[0].status, "approved");
-  assert.equal((await prisma.run.findUnique({ where: { id: run.id } })).chargedCents, 1500);
+  assert.equal((await prisma.run.findUnique({ where: { id: run.id } })).chargedCents, 5000);
   assert.deepEqual(
     (await audits(`refund:${refund.id}`, "clean_credit.approve")).map((row) => [row.actor, row.meta.note, row.meta.requestedBy, row.meta.approvedBy]),
     [[SECOND_ADMIN_ACTOR, "Coverage report checked", ADMIN_ACTOR, SECOND_ADMIN_ACTOR]],
@@ -653,7 +653,7 @@ test("a clean credit above €250 waits in the review queue; approving it credit
 
   const wallet = await readPage(owner, "/wallet");
   assert.match(wallet.text, /CLEAN_CREDIT Clean result: charge credited back/);
-  assert.match(wallet.text, /Available now €985\.00/);
+  assert.match(wallet.text, /Available now €950\.00/);
   assert.doesNotMatch(wallet.text, /is being checked by our team/);
   assert.ok(await prisma.notification.findFirst({ where: { userId: user.id, title: "Clean result credit added" } }));
 });
@@ -670,7 +670,7 @@ test("declining a clean credit with a note moves nothing and tells the customer"
   assert.deepEqual((await audits(`refund:${refund.id}`, "clean_credit.decline")).map((row) => [row.actor, row.meta.note]), [[ADMIN_ACTOR, "Coverage was not complete"]]);
   const notice = await prisma.notification.findFirst({ where: { userId: user.id, kind: "clean_credit_declined" } });
   assert.equal(notice?.title, "Clean result credit not applied");
-  assert.match(notice.body, /did not apply the credit of €985\.00\. Email \S+@\S+ and we will go through it with you\.$/);
+  assert.match(notice.body, /did not apply the credit of €950\.00\. Email \S+@\S+ and we will go through it with you\.$/);
 });
 
 test("an approved clean credit is unused credit of the top-up that paid for the run: a normal refund of that top-up sends it back to the card", { skip: SKIP_NO_CHECKOUT }, async () => {
@@ -690,7 +690,7 @@ test("an approved clean credit is unused credit of the top-up that paid for the 
   const queue = await readPage(admin, pageFor(user.email));
   assert.match(
     queue.text,
-    /For a clean result we keep the lower of the charge and €15 and credit the rest back\. A credit above €250 is not applied until someone here approves it\. An approved credit becomes unused credit of the top-ups that paid for the run\. When the customer wants it back on their card, make a normal refund of such a top-up in the list below \(Refund unused credit\), up to the amount shown there as unused\./,
+    /For a clean result we keep the lower of the charge and €50 and credit the rest back\. A credit above €250 is not applied until someone here approves it\. An approved credit becomes unused credit of the top-ups that paid for the run\. When the customer wants it back on their card, make a normal refund of such a top-up in the list below \(Refund unused credit\), up to the amount shown there as unused\./,
   );
   let row = await paymentRow();
   assert.match(row.text, /€1,000\.00 Paid .* UTC €0\.00/, "before the decision nothing of the top-up is unused");
@@ -700,8 +700,8 @@ test("an approved clean credit is unused credit of the top-up that paid for the 
   assert.equal((await postForm(admin, pageFor(user.email), `value="${refund.id}"`, { decision: "approve", note: "Coverage report checked" })).location, "/admin/payments?ok=approval-requested");
   assert.equal((await approveWaiting(user.id, user.email)).location, "/admin/payments?ok=credit-approved");
   row = await paymentRow();
-  assert.match(row.text, /€1,000\.00 Paid .* UTC €985\.00/, "the approved credit is unused credit of this top-up");
-  assert.match(row.text, /Refund unused credit Amount in EUR \(empty: all €985\.00\)/);
+  assert.match(row.text, /€1,000\.00 Paid .* UTC €950\.00/, "the approved credit is unused credit of this top-up");
+  assert.match(row.text, /Refund unused credit Amount in EUR \(empty: all €950\.00\)/);
   assert.match(row.text, /Send back to card/);
 
   // The customer asks for it on their card: an ordinary refund of the top-up, approved by a second admin.
@@ -709,18 +709,18 @@ test("an approved clean credit is unused credit of the top-up that paid for the 
   assert.equal(asked.location, "/admin/payments?ok=approval-requested");
   assert.equal((await refundsAtStripe(payment.id)).length, 0, "nothing goes to Stripe before the approval");
   const sent = await approveWaiting(user.id, user.email);
-  assert.deepEqual([sent.approval.kind, sent.approval.amountCents], ["refund", 98_500], "the empty amount was fixed when it was asked for");
+  assert.deepEqual([sent.approval.kind, sent.approval.amountCents], ["refund", 95_000], "the empty amount was fixed when it was asked for");
   assert.equal(sent.location, "/admin/payments?ok=refunded");
-  assert.deepEqual((await refundsAtStripe(payment.id)).map((entry) => [entry.amount, entry.payment_intent]), [[98_500, payment.paymentIntentId]]);
+  assert.deepEqual((await refundsAtStripe(payment.id)).map((entry) => [entry.amount, entry.payment_intent]), [[95_000, payment.paymentIntentId]]);
   await settle();
   const state = await assertBooks(user.id);
   assert.equal(state.balanceCents, 0);
   assert.deepEqual(state.refunds.map((entry) => [entry.reason, entry.amountCents, entry.status]), [
-    ["clean_result", 98_500, "approved"],
-    ["Customer wants the clean credit on the card", 98_500, "succeeded"],
+    ["clean_result", 95_000, "approved"],
+    ["Customer wants the clean credit on the card", 95_000, "succeeded"],
   ]);
-  assert.equal(state.payments[0].status, "PAID", "partly refunded: €15.00 of it paid for the run");
-  assert.ok(await prisma.notification.findFirst({ where: { userId: user.id, title: "Refund sent", body: { startsWith: "€985.00 of unused credit is on its way back to your card." } } }));
+  assert.equal(state.payments[0].status, "PAID", "partly refunded: €50.00 of it paid for the run");
+  assert.ok(await prisma.notification.findFirst({ where: { userId: user.id, title: "Refund sent", body: { startsWith: "€950.00 of unused credit is on its way back to your card." } } }));
   const wallet = await readPage(client, "/wallet");
   assert.match(wallet.text, /REFUND Refunded to your card/);
   assert.match(wallet.text, /Available now €0\.00/);

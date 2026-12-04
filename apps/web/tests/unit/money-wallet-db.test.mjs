@@ -401,8 +401,8 @@ test("control: at the database's default isolation level a heartbeat between rea
 });
 
 test("a heartbeat that lands between settleRun's read of the run and its update does not disturb the settlement", async () => {
-  const { user, domain } = await customer({ balanceCents: 5000 });
-  const run = await hold(user, domain, 5000);
+  const { user, domain } = await customer({ balanceCents: 10_000 });
+  const run = await hold(user, domain, 10_000);
   const beats = [];
   const remove = beforeRunUpdate(appPrisma, async (args) => {
     if (args?.where?.id !== run.id) return;
@@ -416,9 +416,9 @@ test("a heartbeat that lands between settleRun's read of the run and its update 
     remove();
   }
   assert.equal(beats.length, 1, "the row was changed by another connection after it was read and before it was updated");
-  assert.deepEqual({ settled: result.settled, status: result.run.status, charged: result.chargedCents }, { settled: true, status: "COMPLETE", charged: 1500 });
+  assert.deepEqual({ settled: result.settled, status: result.run.status, charged: result.chargedCents }, { settled: true, status: "COMPLETE", charged: 5000 });
   const state = await assertBooks(user.id);
-  assert.deepEqual({ balance: state.balanceCents, held: state.heldCents }, { balance: 3500, held: 0 });
+  assert.deepEqual({ balance: state.balanceCents, held: state.heldCents }, { balance: 5000, held: 0 });
   assert.deepEqual(state.kinds, ["TOPUP", "HOLD", "RELEASE", "CHARGE", "CLEAN_CREDIT"]);
   assert.equal(noticesFor(user.id, "clean_credit").length, 1);
 });
@@ -462,8 +462,8 @@ test("runs settle while another connection writes to their rows all the time", a
 });
 
 test("if the database does ask for a restart because a record changed, the settlement runs again and lands once", async () => {
-  const { user, domain } = await customer({ balanceCents: 5000 });
-  const run = await hold(user, domain, 5000);
+  const { user, domain } = await customer({ balanceCents: 10_000 });
+  const run = await hold(user, domain, 10_000);
   let attempts = 0;
   const remove = beforeRunUpdate(appPrisma, async (args) => {
     if (args?.where?.id !== run.id) return;
@@ -479,7 +479,7 @@ test("if the database does ask for a restart because a record changed, the settl
   assert.equal(attempts, 2, "the first attempt was refused, the second went through");
   assert.equal(result.settled, true);
   const state = await assertBooks(user.id);
-  assert.deepEqual({ balance: state.balanceCents, held: state.heldCents }, { balance: 3500, held: 0 });
+  assert.deepEqual({ balance: state.balanceCents, held: state.heldCents }, { balance: 5000, held: 0 });
   assert.deepEqual(state.kinds, ["TOPUP", "HOLD", "RELEASE", "CHARGE", "CLEAN_CREDIT"], "nothing of the refused attempt stayed behind");
   assert.equal(noticesFor(user.id, "clean_credit").length, 1, "and the customer is told once");
 
@@ -505,41 +505,41 @@ test("if the database does ask for a restart because a record changed, the settl
 
 // -------------------------------------------------------------- clean result
 
-test("a clean result: we keep €15 and the rest of the price comes back at once", async () => {
+test("a clean result: we keep €50 and the rest of the price comes back at once", async () => {
   const { user, domain } = await customer({ balanceCents: 24_900 });
   const run = await hold(user, domain, 24_900);
   const result = await settle(run, { status: "COMPLETE", internalCostCents: 240, clean: true });
   assert.deepEqual(
     { charged: result.chargedCents, credit: result.cleanCreditCents, runCharged: result.run.chargedCents, clean: result.run.cleanCert },
-    { charged: 1500, credit: 23_400, runCharged: 1500, clean: true },
+    { charged: 5000, credit: 19_900, runCharged: 5000, clean: true },
   );
   const state = await assertBooks(user.id);
-  assert.equal(state.balanceCents, 23_400);
+  assert.equal(state.balanceCents, 19_900);
   assert.deepEqual(state.ledger.map((row) => [row.kind, row.amountCents]), [
     ["TOPUP", 24_900],
     ["HOLD", -24_900],
     ["RELEASE", 24_900],
     ["CHARGE", -24_900],
-    ["CLEAN_CREDIT", 23_400],
+    ["CLEAN_CREDIT", 19_900],
   ]);
-  assert.equal(state.lots[0].remainingCents, 23_400);
-  assert.equal(state.refunds.length, 0, "nothing waits for review: €234.00 is not above €250");
+  assert.equal(state.lots[0].remainingCents, 19_900);
+  assert.equal(state.refunds.length, 0, "nothing waits for review: €199.00 is not above €250");
 
   await settle(run, { status: "COMPLETE", internalCostCents: 240, clean: true });
   const told = noticesFor(user.id, "clean_credit");
   assert.deepEqual(
     told.map((notice) => [notice.title, notice.email, notice.href]),
-    [["Clean result: €234.00 credited back", true, `/assessments/${run.id}`]],
+    [["Clean result: €199.00 credited back", true, `/assessments/${run.id}`]],
     "the customer is told once, in the portal and by mail, also when the completion is reported twice",
   );
-  assert.ok(told[0].body.endsWith("We kept €15.00 and credited €234.00 back to your balance."), told[0].body);
+  assert.ok(told[0].body.endsWith("We kept €50.00 and credited €199.00 back to your balance."), told[0].body);
 });
 
-test("a clean result keeps €15 also when the run used next to nothing: the charge of a completed run is its price", async () => {
-  const { user, domain } = await customer({ balanceCents: 5000 });
-  const run = await hold(user, domain, 5000);
+test("a clean result keeps €50 also when the run used next to nothing: the charge of a completed run is its price", async () => {
+  const { user, domain } = await customer({ balanceCents: 10_000 });
+  const run = await hold(user, domain, 10_000);
   const result = await settle(run, { status: "COMPLETE", internalCostCents: 80, clean: true });
-  assert.deepEqual({ charged: result.chargedCents, credit: result.cleanCreditCents, clean: result.run.cleanCert }, { charged: 1500, credit: 3500, clean: true });
+  assert.deepEqual({ charged: result.chargedCents, credit: result.cleanCreditCents, clean: result.run.cleanCert }, { charged: 5000, credit: 5000, clean: true });
   assert.deepEqual((await assertBooks(user.id)).kinds, ["TOPUP", "HOLD", "RELEASE", "CHARGE", "CLEAN_CREDIT"]);
   assert.equal(noticesFor(user.id, "clean_credit").length, 1);
 });
@@ -584,30 +584,30 @@ test("a clean credit above €250 waits for review: approve adds it, and only on
   const review = state.refunds[0];
   assert.deepEqual(
     { status: review.status, reason: review.reason, cents: review.amountCents, runId: review.runId },
-    { status: "pending_review", reason: "clean_result", cents: 98_500, runId: run.id },
+    { status: "pending_review", reason: "clean_result", cents: 95_000, runId: run.id },
   );
   await settle(run, { status: "COMPLETE", internalCostCents: 8000, clean: true });
   const waiting = noticesFor(user.id, "clean_credit_review");
   assert.deepEqual(waiting.map((notice) => [notice.title, notice.email]), [["Clean result credit is being checked", true]], "told once that it waits");
-  assert.ok(waiting[0].body.includes("The credit of €985.00 is above €250, so our team checks it before it is added."), waiting[0].body);
+  assert.ok(waiting[0].body.includes("The credit of €950.00 is above €250, so our team checks it before it is added."), waiting[0].body);
   assert.deepEqual(noticesFor(user.id, "clean_credit"), [], "nothing is called credited before it is");
 
   const decided = await wallet.decideCleanCredit({ refundId: review.id, approve: true, actor: "admin:test@e2e.test", note: "coverage checked" });
-  assert.deepEqual({ status: decided.refund.status, credited: decided.creditedCents, available: decided.availableCents }, { status: "approved", credited: 98_500, available: 98_500 });
+  assert.deepEqual({ status: decided.refund.status, credited: decided.creditedCents, available: decided.availableCents }, { status: "approved", credited: 95_000, available: 95_000 });
   await assert.rejects(wallet.decideCleanCredit({ refundId: review.id, approve: true, actor: "admin:test@e2e.test" }), rejectedWith("ALREADY_DECIDED"));
   await assert.rejects(wallet.decideCleanCredit({ refundId: review.id, approve: false, actor: "admin:test@e2e.test" }), rejectedWith("ALREADY_DECIDED"));
 
   state = await assertBooks(user.id);
-  assert.equal(state.balanceCents, 98_500);
+  assert.equal(state.balanceCents, 95_000);
   assert.deepEqual(state.ledger.at(-1).kind, "CLEAN_CREDIT");
-  assert.equal((await prisma.run.findUnique({ where: { id: run.id } })).chargedCents, 1500, "the run now shows what we kept");
+  assert.equal((await prisma.run.findUnique({ where: { id: run.id } })).chargedCents, 5000, "the run now shows what we kept");
   const audit = await prisma.auditLog.findFirst({ where: { target: `refund:${review.id}`, action: "clean_credit.approve" } });
   assert.equal(audit?.actor, "admin:test@e2e.test");
   const notice = await prisma.notification.findFirst({ where: { userId: user.id, title: "Clean result credit added" } });
   assert.ok(notice, "the customer is told");
   assert.deepEqual(
     noticesFor(user.id, "clean_credit").map((item) => [item.title, item.email, item.body]),
-    [["Clean result credit added", true, "We checked the clean result of your assessment. €985.00 was credited back to your balance."]],
+    [["Clean result credit added", true, "We checked the clean result of your assessment. €950.00 was credited back to your balance."]],
     "one notice for the decision, by mail too, and none for the refused repeats",
   );
 });
@@ -625,7 +625,7 @@ test("a declined clean credit moves nothing", async () => {
   assert.ok(await prisma.auditLog.findFirst({ where: { target: `refund:${review.id}`, action: "clean_credit.decline" } }));
   const told = noticesFor(user.id, "clean_credit_declined");
   assert.deepEqual(told.map((notice) => [notice.title, notice.email]), [["Clean result credit not applied", true]]);
-  assert.match(told[0].body, /did not apply the credit of €985\.00\. Email \S+@\S+ and we will go through it with you\.$/);
+  assert.match(told[0].body, /did not apply the credit of €950\.00\. Email \S+@\S+ and we will go through it with you\.$/);
   assert.deepEqual(noticesFor(user.id, "clean_credit"), [], "a declined credit is never announced as added");
 });
 
@@ -643,15 +643,15 @@ test("an approved clean credit is unused credit of the top-up that paid for the 
   await wallet.decideCleanCredit({ refundId: review.id, approve: true, actor: "admin:test@e2e.test" });
   let state = await assertBooks(user.id);
   const credit = state.lots.find((lot) => lot.source === "clean_credit");
-  assert.deepEqual([credit.cents, credit.remainingCents, credit.paymentId], [98_500, 98_500, payment.id], "the credit belongs to that top-up");
+  assert.deepEqual([credit.cents, credit.remainingCents, credit.paymentId], [95_000, 95_000, payment.id], "the credit belongs to that top-up");
   const lifetime = credit.expiresAt.getTime() - Date.now();
   assert.ok(lifetime > 41.9 * DAY && lifetime <= 42 * DAY, "with a fresh 42 days");
-  assert.equal(await wallet.refundableCents(payment.id), 98_500);
+  assert.equal(await wallet.refundableCents(payment.id), 95_000);
 
   // What staff do when the customer wants it on their card: an ordinary refund of the top-up.
   await assert.rejects(wallet.refundPayment({ paymentId: payment.id, amountCents: 98_501, reason: "One cent too many", actor: "admin:test@e2e.test" }), rejectedWith("REFUND_EXCEEDS"));
   const refunded = await wallet.refundPayment({ paymentId: payment.id, reason: "Customer wants the clean credit on the card", actor: "admin:test@e2e.test" });
-  assert.equal(refunded.refund.amountCents, 98_500);
+  assert.equal(refunded.refund.amountCents, 95_000);
   state = await assertBooks(user.id);
   assert.deepEqual([state.balanceCents, state.lots.find((lot) => lot.id === credit.id).remainingCents], [0, 0]);
   assert.deepEqual(state.kinds, ["TOPUP", "HOLD", "RELEASE", "CHARGE", "CLEAN_CREDIT", "REFUND"]);
@@ -674,11 +674,11 @@ test("a charge paid from two top-ups: the approved credit goes back to them, the
   const state = await assertBooks(user.id);
   const credits = state.lots.filter((lot) => lot.source === "clean_credit").map((lot) => [lot.paymentId, lot.cents]);
   assert.deepEqual(credits.sort((a, b) => b[1] - a[1]), [
-    [first.id, 58_500],
+    [first.id, 55_000],
     [second.id, 40_000],
   ]);
-  assert.deepEqual(state.ledger.filter((row) => row.kind === "CLEAN_CREDIT").map((row) => row.amountCents), [98_500], "one ledger row for the credit");
-  assert.deepEqual([await wallet.refundableCents(first.id), await wallet.refundableCents(second.id)], [58_500, 40_000]);
+  assert.deepEqual(state.ledger.filter((row) => row.kind === "CLEAN_CREDIT").map((row) => row.amountCents), [95_000], "one ledger row for the credit");
+  assert.deepEqual([await wallet.refundableCents(first.id), await wallet.refundableCents(second.id)], [55_000, 40_000]);
 });
 
 test("an approved clean credit without a top-up to go back to is credit of its own", async () => {
@@ -691,7 +691,7 @@ test("an approved clean credit without a top-up to go back to is credit of its o
   await prisma.payment.update({ where: { id: gone.id }, data: { status: "REFUNDED" } });
   const firstReview = (await assertBooks(reversed.user.id)).refunds[0];
   await wallet.decideCleanCredit({ refundId: firstReview.id, approve: true, actor: "admin:test@e2e.test" });
-  assert.deepEqual((await assertBooks(reversed.user.id)).lots.filter((lot) => lot.source === "clean_credit").map((lot) => [lot.paymentId, lot.cents]), [[null, 98_500]]);
+  assert.deepEqual((await assertBooks(reversed.user.id)).lots.filter((lot) => lot.source === "clean_credit").map((lot) => [lot.paymentId, lot.cents]), [[null, 95_000]]);
 
   const older = await customer({ balanceCents: 100_000 });
   const secondRun = await hold(older.user, older.domain, 100_000);
@@ -700,8 +700,8 @@ test("an approved clean credit without a top-up to go back to is credit of its o
   await prisma.auditLog.deleteMany({ where: { target: `refund:${secondReview.id}`, action: "clean_credit.review_needed" } });
   await wallet.decideCleanCredit({ refundId: secondReview.id, approve: true, actor: "admin:test@e2e.test" });
   const state = await assertBooks(older.user.id);
-  assert.deepEqual(state.lots.filter((lot) => lot.source === "clean_credit").map((lot) => [lot.paymentId, lot.cents]), [[null, 98_500]]);
-  assert.equal(state.balanceCents, 98_500);
+  assert.deepEqual(state.lots.filter((lot) => lot.source === "clean_credit").map((lot) => [lot.paymentId, lot.cents]), [[null, 95_000]]);
+  assert.equal(state.balanceCents, 95_000);
 });
 
 // --------------------------------------------------------------- credit lots

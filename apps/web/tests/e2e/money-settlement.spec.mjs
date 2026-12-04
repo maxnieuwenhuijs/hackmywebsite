@@ -93,30 +93,30 @@ test("after a normal completion of a Quick scan the wallet and the run page show
   expect(errors).toEqual([]);
 });
 
-test("after a clean completion of a Quick scan both pages show €15.00 kept and €234.00 credited back", async ({ page, context }) => {
+test("after a clean completion of a Quick scan both pages show €50.00 kept and €199.00 credited back", async ({ page, context }) => {
   const customer = await runCustomer({ prefix: "money-e2e-clean", balanceCents: PRICE.RECON });
   const runId = await settle(customer, "clean");
   await signIn(context, customer.user.email);
   const errors = trackPageErrors(page);
 
   await page.goto("/wallet");
-  expect(await walletFigures(page)).toEqual({ availableCents: 23_400, balanceCents: 23_400, heldCents: 0 });
+  expect(await walletFigures(page)).toEqual({ availableCents: 19_900, balanceCents: 19_900, heldCents: 0 });
   expect(await ledgerOfRun(page, runId)).toEqual([
-    ["CLEAN_CREDIT", "Clean result: charge credited back", 23_400, 23_400],
+    ["CLEAN_CREDIT", "Clean result: charge credited back", 19_900, 19_900],
     ["CHARGE", "Charged for the run", -24_900, 0],
     ["RELEASE", "Hold released", 24_900, 24_900],
     ["HOLD", "Price held for a run", -24_900, 0],
   ]);
   await expect(ledgerCard(page)).toContainText("5 entries, newest first");
-  await expect(ledgerCard(page)).toContainText("+€234.00");
-  await expect(ledgerCard(page)).toContainText("available after €234.00");
-  await expect(lotsCard(page)).toContainText("€234.00 left");
+  await expect(ledgerCard(page)).toContainText("+€199.00");
+  await expect(ledgerCard(page)).toContainText("available after €199.00");
+  await expect(lotsCard(page)).toContainText("€199.00 left");
 
   await page.goto(`/assessments/${runId}`);
-  await expect(statCard(page, "Charged")).toContainText("€15.00");
+  await expect(statCard(page, "Charged")).toContainText("€50.00");
   await expect(statCard(page, "Charged")).toContainText("final amount");
   await expect(page.getByRole("heading", { name: "Clean result" })).toBeVisible();
-  await expect(page.getByText("We credited €234.00 back to your balance. This run cost you €15.00.")).toBeVisible();
+  await expect(page.getByText("We credited €199.00 back to your balance. This run cost you €50.00.")).toBeVisible();
   await assertBooks(customer.user.id);
   expect(errors).toEqual([]);
 });
@@ -129,7 +129,7 @@ test("four runs with four endings: for each one the wallet's rows add up to what
     failed: await settle(customer, "failed"),
     cancelled: await settle(customer, "cancelled"),
   };
-  const expected = { normal: PRICE.RECON, clean: 1500, failed: 0, cancelled: 2500 };
+  const expected = { normal: PRICE.RECON, clean: 5000, failed: 0, cancelled: 2500 };
   await signIn(context, customer.user.email);
 
   await page.goto("/wallet");
