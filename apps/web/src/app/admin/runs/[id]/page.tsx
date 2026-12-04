@@ -8,6 +8,7 @@ import { prisma } from "@/lib/db";
 import { needsExpertReview } from "@/lib/packages";
 import { StatusChip } from "@/app/(portal)/assessments/status-chip";
 import { Icon } from "@/components/icon";
+import { FindingIcon } from "@/components/finding-icon";
 import { ConfirmFields } from "@/components/admin/ui";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { killByIpAction, killRunAction, placeHoldAction, releaseReviewAction, resolveHoldAction, stopRunAction } from "../actions";
@@ -218,7 +219,12 @@ export default async function AdminRunDossierPage({
                               <tr key={`${finding.title}-${index}`} data-review-finding>
                                 <td className="px-4 py-2.5 text-xs capitalize text-slate-700">{finding.severity}</td>
                                 <td className="px-4 py-2.5 text-xs capitalize text-slate-600">{finding.status}</td>
-                                <td className="px-4 py-2.5 text-slate-800">{finding.title}</td>
+                                <td className="px-4 py-2.5 text-slate-800">
+                                  <span className="flex items-center gap-2.5">
+                                    <FindingIcon title={finding.title} endpoint={finding.endpoint} size="sm" />
+                                    {finding.title}
+                                  </span>
+                                </td>
                                 <td className="break-all px-4 py-2.5 font-mono text-[11px] text-slate-500">{finding.endpoint || "not recorded"}</td>
                               </tr>
                             ))

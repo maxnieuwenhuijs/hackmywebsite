@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
+import { FindingIcon } from "@/components/finding-icon";
 import { SiteHeader } from "@/components/site-header";
 import {
   SAMPLE_FINDINGS,
@@ -147,6 +148,7 @@ export default function SampleReportPage() {
               >
                 <summary className="flex cursor-pointer list-none items-start gap-4 p-5 [&::-webkit-details-marker]:hidden">
                   <span className="mt-0.5 font-mono text-[10px] text-slate-400">{finding.id}</span>
+                  <FindingIcon title={finding.title} endpoint={finding.where} />
                   <span className="flex-1">
                     <span className="flex flex-wrap items-center gap-2">
                       <SeverityBadge finding={finding} />

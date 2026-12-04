@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
+import { FindingIcon } from "@/components/finding-icon";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { ASSESSMENT_TIERS, durationBand } from "@/lib/assessments";
@@ -129,6 +130,7 @@ function SampleReportPreview() {
       <ul className="mt-6 divide-y divide-slate-100 border-t border-slate-100">
         {top.map((finding) => (
           <li key={finding.id} className="flex items-center gap-3 py-3">
+            <FindingIcon title={finding.title} endpoint={finding.where} size="sm" />
             <span className={`${SEVERITY_CHIP} shrink-0`}>
               <span className={`h-1.5 w-1.5 rounded-full ${SEVERITY_STYLE[finding.severity].dot}`} />
               {SEVERITY_STYLE[finding.severity].label}

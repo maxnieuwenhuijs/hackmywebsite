@@ -10,6 +10,8 @@ import { queueSentence } from "@/lib/queue";
 import { STOP_GRACE_MS } from "@/lib/run-lifecycle";
 import { thoughtFromEvent } from "@/lib/swarm-agents";
 import { Icon } from "@/components/icon";
+import { FindingIcon } from "@/components/finding-icon";
+import { findingKind } from "@/lib/finding-kinds";
 import { FinalReportCard } from "@/components/portal/final-report-card";
 import { SwarmThinking } from "@/components/portal/swarm-thinking";
 import { Explainer } from "@/components/portal/explainer";
@@ -322,9 +324,13 @@ export default async function AssessmentDetailPage({
               <div className="divide-y divide-slate-100">
                 {findings.map((finding, index) => (
                   <div key={`${finding.title}-${index}`} className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <FindingIcon title={finding.title} endpoint={finding.endpoint} />
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-slate-900">{finding.title || "Untitled finding"}</p>
+                      <p className="mt-0.5 text-[11px] text-slate-500">{findingKind(finding).label}</p>
                       <p className="mt-1 break-all font-mono text-[11px] text-slate-500">{finding.endpoint || "endpoint not recorded"}</p>
+                    </div>
                     </div>
                     <div className="flex gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2 py-1 text-xs font-medium capitalize text-slate-700">
