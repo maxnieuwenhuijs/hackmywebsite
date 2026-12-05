@@ -111,7 +111,7 @@ export default async function DashboardPage() {
               </span>
               <p className="mt-4 text-sm font-medium text-slate-900">No assessments yet</p>
               <p className="mx-auto mt-1 max-w-sm text-sm leading-6 text-slate-500">
-                Verify a domain, then choose a Quick scan, a Pentest or a Deep test. You pay for a test when you start it.
+                Verify a domain, then choose a Quick scan, a Pentest or a Deep test. It starts from your balance, or you pay for it at checkout.
               </p>
               <Link className={`${BTN_PRIMARY} mt-5 px-4 py-2.5 text-sm`} href="/assessments/new">
                 Choose a package

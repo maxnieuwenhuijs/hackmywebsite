@@ -44,7 +44,7 @@ const steps = [
   {
     icon: "payments",
     title: "Pick a package",
-    text: "Quick scan, Pentest or Deep, each at one fixed price. You pay when you start the test, from your balance or at checkout.",
+    text: "Quick scan, Pentest or Deep, each at one fixed price. Top up your balance and start tests from it, or pay per test at checkout.",
   },
   {
     icon: "hub",
@@ -75,7 +75,7 @@ const quoteHref = `mailto:hello@hackmywebsite.ai?subject=${encodeURIComponent(ON
 
 const faqs = [
   ["Is this a penetration test?", "It is an authorized, agent-run security assessment. Every finding carries the request and response that proves it. State-changing exploitation only runs with explicit consent on a verified target."],
-  ["What do I need before my first run?", "A verified domain and a report passphrase. The portal shows which one is still missing. You pay for a test when you start it: from your balance when it covers the price, otherwise at checkout."],
+  ["What do I need before my first run?", "A verified domain and a report passphrase. The portal shows which one is still missing. A test starts from your balance, which you can top up in advance. When your balance does not cover the price, you pay for that test at checkout."],
   ["What does it cost?", `One fixed price per test, excluding VAT: ${prices}. ${ON_REQUEST.name} tests are priced on request. A Pentest and a Deep test include one free retest within ${RETEST_DAYS} days after the test completes.`],
   ["What if nothing is found?", "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay at most €50: the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."],
   ["What if the run fails?", "A run that fails or ends without a usable result costs nothing, and its hold is released."],

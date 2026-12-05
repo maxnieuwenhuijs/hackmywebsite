@@ -48,9 +48,10 @@ test("an empty wallet explains itself and promises only what is true", async () 
   assert.match(page.text, /No credit lots yet\./);
   assert.match(page.text, /No transactions yet\./);
   assert.match(page.text, /No payments yet\./);
-  // Paying per test is the main path; the wallet holds what comes back, and a top-up is optional.
-  assert.match(page.text, /You pay for each test when you start it, at its fixed price\./);
-  assert.match(page.text, /A test starts from your balance when it covers the price\. Each credit lot below shows its expiry date\./);
+  // Topping up the balance comes first. A test the balance does not cover is paid at checkout, so a top-up stays optional.
+  assert.match(page.text, /Top up your balance and start tests from it, each at its fixed price\./);
+  assert.match(page.text, /When your balance does not cover a price, you pay for that test at checkout\. Each credit lot below shows its expiry date\./);
+  assert.match(page.text, /A test starts from your balance when that covers the price\. Otherwise you pay for it at checkout\./);
   assert.match(page.text, /Choose a package/);
   assert.match(page.text, /A top-up is optional: add credit from €50, excluding VAT, and tests start from it\./);
   assert.match(page.text, /Each top-up can be used for 42 days\./);

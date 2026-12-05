@@ -214,9 +214,9 @@ export default async function WalletPage({
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">Wallet</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Your balance.</h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-            You pay for each test when you start it, at its fixed price. Your balance holds what comes back: credit from a
-            clean result, what a stopped or partial run did not use, and any top-up. A test starts from your balance when it
-            covers the price. Each credit lot below shows its expiry date.
+            Top up your balance and start tests from it, each at its fixed price. Your balance also holds what comes back:
+            credit from a clean result and what a stopped or partial run did not use. When your balance does not cover a
+            price, you pay for that test at checkout. Each credit lot below shows its expiry date.
           </p>
         </div>
       </div>
@@ -301,7 +301,7 @@ export default async function WalletPage({
                 Choose a package
                 <Icon name="arrow_forward" size={16} />
               </Link>
-              <p className="text-xs leading-5 text-slate-500">You pay for a test when you start it. It starts from your balance when that covers the price.</p>
+              <p className="text-xs leading-5 text-slate-500">A test starts from your balance when that covers the price. Otherwise you pay for it at checkout.</p>
             </div>
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Top up, optional</p>
             {provider === "stripe" ? (
