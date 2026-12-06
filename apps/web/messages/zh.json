@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "发现来自我们的流量？| hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai 只为已证明拥有域名控制权的所有者测试网站。如果我们的扫描器意外出现在您的日志中，请在此报告，我们会停止该测试。",
+    "principles": {
+      "ownership": {
+        "title": "仅在证明所有权后进行",
+        "text": "只有在域名所有者证明其控制权之后，我们才会评估该域名：可以通过 DNS 记录、网站上的文件、meta 标签、发送到该域名角色邮箱的验证码或签署的授权书。测试开始时我们会再次核查，并为每次测试保留该记录。"
+      },
+      "disruption": {
+        "title": "不造成干扰",
+        "text": "每次评估的规则：不进行拒绝服务攻击，不进行流量压力测试，未经所有者明确同意不更改任何数据。"
+      },
+      "source": {
+        "title": "来源固定，易于识别",
+        "text": "评估流量只来自本页列出的地址，方便您识别、加入白名单或屏蔽我们。"
+      }
+    },
+    "include": {
+      "ip": "您看到的来源 IP 地址",
+      "time": "时间及所在时区",
+      "host": "被访问的主机或 URL",
+      "log": "一两行日志（如方便提供）"
+    },
+    "eyebrow": "滥用举报处理",
+    "title": "发现来自 hackmywebsite.ai 的流量？",
+    "intro": "我们应网站所有者的要求为其测试网站。如果我们的扫描器出现在您的日志中，而您并未预料到，请告诉我们。我们可以立即下令停止测试，测试会在约十分钟内结束，我们还会告诉您该测试依据的是哪项授权。",
+    "whatToSend": "请向我们提供",
+    "whatNext": "接下来会怎样",
+    "step1": "我们会确认收到您的消息，目标是在一小时内回复。",
+    "step2": "在调查期间，我们会停止相应的测试，或在其开始前将其暂停。",
+    "step3": "我们会回复该主机的授权记录和测试时间段，或确认该流量并非来自我们。",
+    "howWeWork": "我们的工作方式",
+    "addresses": "我们的扫描器地址",
+    "rangesIntro": "评估流量只来自以下地址段。是您预订了这次测试吗？请在防火墙或 WAF 中将其加入白名单，以免评估被中断。",
+    "range": "地址段",
+    "reverseDns": "反向 DNS",
+    "region": "地区",
+    "notSet": "未设置",
+    "noRanges": "在首次正式评估开始之前，我们会在本页公布专用扫描器地址段。",
+    "ordered": "是您预订了这次评估吗？",
+    "orderedText": "在门户中实时跟踪测试进度。您可以看到智能体正在做什么，以及报告何时封存。",
+    "openPortal": "打开门户"
+  },
+  "languagePicker": {
+    "label": "语言：{language}",
+    "list": "选择语言",
+    "search": "搜索语言",
+    "none": "未找到语言"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "由专业智能体对您拥有的网站进行固定价格的安全测试。获得有证据支持的发现结果，以及只有您才能打开的封存报告。",
+    "ogDescription": "由智能体执行的安全评估，每个套餐价格固定，所有权经过验证，封存报告凭 48 小时有效的代码交付。"
+  },
+  "footer": {
+    "tagline": "仅进行经授权的评估。测试开始前会验证所有权。",
+    "pricing": "价格",
+    "start": "开始",
+    "signIn": "登录",
+    "reportAbuse": "举报滥用",
+    "contact": "联系我们"
+  },
+  "siteHeader": {
+    "sampleReport": "示例报告",
+    "pricing": "价格",
+    "signIn": "登录",
+    "start": "开始"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "控制台",
+        "assessments": "评估",
+        "domains": "域名",
+        "wallet": "钱包",
+        "reportKey": "报告密钥",
+        "notifications": "通知",
+        "account": "账户"
+      },
+      "admin": "管理",
+      "onYourSide": "我们站在您这一边",
+      "onYourSideBody": "我们只测试您证明属于您的内容，并且只有您能打开报告。",
+      "sampleReport": "报告示例",
+      "questions": "有问题？{email}",
+      "signOut": "退出登录",
+      "authorizedOnly": "仅进行经授权的评估",
+      "notifications": "通知",
+      "new": "新"
+    },
+    "notifications": {
+      "eyebrow": "通知",
+      "title": "有哪些变化。",
+      "intro": "队列更新、简报和报告通知。最重要的消息也会发送到您的账户邮箱。交付代码绝不会在此显示：它只通过电子邮件发送。",
+      "markAllRead": "全部标为已读",
+      "explainer": {
+        "title": "我们会就哪些事项通知您",
+        "queuedTitle": "已排队",
+        "queuedText": "您将测试加入队列时，我们会告诉您在队列中的位置和预计开始时间。",
+        "startedTitle": "测试已开始",
+        "startedText": "一个工作节点已接手您的评估。从那一刻起，您可以实时跟踪智能体团队。",
+        "progressTitle": "进度更新已就绪",
+        "progressText": "每当预算使用超过一个阈值时，发送一份简短的初步更新。",
+        "reportTitle": "报告已就绪",
+        "reportText": "您的封存报告已准备好。用于打开它的 48 小时代码将通过电子邮件发送。",
+        "note": "当测试失败、未产生可用结果或被取消时，以及因域名需要重新验证或缺少报告密码短语而无法开始时，我们也会通知您。"
+      },
+      "emptyTitle": "暂无通知",
+      "emptyText": "测试开始或进度更新就绪时，我们会通知您。"
+    },
+    "reportKey": {
+      "eyebrow": "报告访问",
+      "title": "您的报告密钥。",
+      "intro": "每份最终报告在门户存储之前都会用此密钥加密，并且只在您的浏览器中解密。门户以锁定形式保存封存报告和您的密钥，但不保存您的密码短语。",
+      "explainer": {
+        "title": "为什么需要密码短语，它保护什么",
+        "makeTitle": "由您的浏览器生成密钥",
+        "makeText": "密钥对在此设备上创建。私钥部分绝不会以未加密的形式离开这台设备。",
+        "lockTitle": "用您的密码短语锁定",
+        "lockText": "在存储之前，私钥会用只有您知道的密码短语加密。",
+        "staffTitle": "员工无法打开报告",
+        "staffText": "最终报告使用您的密钥封存。员工和客服可以处理封存文件，但无法阅读。",
+        "note": "封存报告是包含证据的完整报告。您在测试页面上看到的简短实时发现和进度更新不会被封存：门户会存储它们以便向您显示。密码短语无法重置。如果您丢失了它，用此密钥封存的报告将无法打开，您可以为今后的报告更换密钥。"
+      },
+      "dashboard": "控制台",
+      "assessments": "评估",
+      "setup": {
+        "strengthEmpty": "至少 12 个字符。几个互不相关的词效果最好。",
+        "placeholderFirst": "至少 12 个字符",
+        "placeholderSecond": "相同的密码短语",
+        "noMatch": "两次输入的密码短语不一致。",
+        "noWebCrypto": "此浏览器不支持 WebCrypto。请通过 HTTPS 使用最新版浏览器。",
+        "alreadyConfigured": "此账户已有一个报告密钥（{keyId}），是在另一个标签页或另一台设备上创建的。您刚才输入的密码短语未被保存。请使用该密钥的密码短语，或在下方更换密钥。",
+        "couldNotSave": "无法保存报告密钥。",
+        "couldNotCreate": "无法创建报告密钥。",
+        "createTitle": "创建您的报告密码短语",
+        "createIntro": "浏览器会生成一个密钥对。私钥在离开此设备之前会用您的密码短语加密。服务器可以存储加密后的密钥，但无法打开报告。",
+        "passphrase": "密码短语",
+        "repeatPassphrase": "再次输入密码短语",
+        "noReset": "密码短语无法重置。如果您丢失了它，用此密钥封存的报告将无法打开。请将其保存在密码管理器中，并在此步骤后下载恢复包：有了恢复包和密码短语，您可以在任何设备上打开报告。",
+        "generating": "正在生成密钥...",
+        "create": "创建报告密钥",
+        "readyTitle": "报告密钥已就绪",
+        "readyText": "此账户的新最终报告将使用此密钥封存。请妥善保管您的密码短语，我们无法找回它。",
+        "keyId": "密钥 ID {keyId}",
+        "created": "创建于 {date} · 已用其封存 {count, plural, other {# 份报告}}",
+        "downloadKit": "下载恢复包",
+        "kitText": "恢复包包含加密的私钥及其设置，不包含您的密码短语。有了恢复包和密码短语，您可以在未登录的设备上打开报告。请将两者分开保存。",
+        "earlierTitle": "较早的密钥",
+        "earlierText": "用较早密钥封存的报告仍可用该密钥当时的密码短语打开。这些密钥不再用于封存任何内容。",
+        "replaced": "更换于 {date} · 已用其封存 {count, plural, other {# 份报告}}",
+        "kitFor": "{keyId} 的恢复包",
+        "wasReplaced": "报告密钥已更换。新报告将使用 {newKeyId} 封存。之前封存的报告仍使用 {oldKeyId} 封存，需用其密码短语打开。请立即下载新的恢复包。",
+        "kitCurrent": "此恢复包属于您当前的密钥（{keyId}）。",
+        "kitEarlier": "此恢复包属于此账户的一个较早密钥（{keyId}）。",
+        "kitOther": "此恢复包对应密钥 {keyId}，该密钥不属于此账户。",
+        "fileUnreadable": "无法读取该文件。",
+        "typeToCheck": "请输入您要核对的密码短语。",
+        "checkOk": "正确。此密码短语可以打开密钥 {keyId}。",
+        "checkWrong": "这不是密钥 {keyId} 的密码短语。",
+        "checkFailed": "无法在此浏览器中进行核对。",
+        "checkTitle": "核对您的密码短语或恢复包",
+        "checkIntro": "在需要之前，先确认您仍记得密码短语。核对在此浏览器中进行：不会发送任何内容，恢复包文件也不会上传。",
+        "checkPassphrase": "要核对的密码短语",
+        "checkKit": "要核对的恢复包（可选）",
+        "checking": "正在核对...",
+        "checkButton": "核对密码短语",
+        "tickBox": "请勾选此框，确认您了解用当前密钥封存的报告会发生什么。",
+        "couldNotReplace": "无法更换报告密钥。",
+        "replaceTitle": "忘记了密码短语？更换报告密钥",
+        "replaceText1": "从现在起，所有报告都将由一个使用新密码短语的新密钥接管。当前密钥（{keyId}）将停用，并保留在较早的密钥列表中。",
+        "replaceText2": "已用当前密钥封存的报告（{count} 份）不会转移到新密钥。它们只能用当前密钥的密码短语打开。如果该密码短语丢失，这些报告将无法打开：任何人都无法重置它，包括我们。",
+        "activeRuns": "您有 {count, plural, other {# 项评估}}正在排队或进行中。它们的报告将使用测试完成时的当前密钥封存。",
+        "newPassphrase": "新密码短语",
+        "repeatNewPassphrase": "再次输入新密码短语",
+        "understand": "我了解用当前密钥封存的报告无法用新密码短语打开。",
+        "replaceButton": "更换报告密钥",
+        "strength": {
+          "label": {
+            "0": "太弱",
+            "1": "尚可",
+            "2": "良好",
+            "3": "强"
+          },
+          "hint": {
+            "short": "请至少使用 12 个字符。短语越长越好。",
+            "repetitive": "重复太多。请使用几个不同的词。",
+            "pattern": "这在重复一个短模式。请使用几个不同的词。",
+            "guessable": "太容易被猜到。请使用几个互不相关的词，而不是常见词加数字。",
+            "sequence": "这是键盘或数字序列。请使用几个不同的词。",
+            "more": "请增加字符或再加一个词。",
+            "acceptable": "可以使用。再加一个词会强很多。",
+            "good": "长度合适。请将其保存在密码管理器中。",
+            "strong": "这是一个强密码短语。请将其保存在密码管理器中。"
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "我们已向新地址发送确认链接。请打开它以确认该地址属于您。",
+        "emailCancelled": "登录地址的更改已取消。未做任何更改。",
+        "deleteRequested": "您的账户已安排删除。我们已将日期发送到您的邮箱。",
+        "deleteCancelled": "删除已取消。您的账户保持不变。"
+      },
+      "errors": {
+        "emailInvalid": "请输入有效的电子邮件地址。",
+        "emailSame": "这已经是您账户的登录地址。",
+        "emailStaffAccount": "这是员工账户。其地址遵循员工名单，不在此处更改。",
+        "emailLimit": "过去 24 小时内申请更改地址的次数过多。请明天再试。",
+        "emailNoAddress": "您的账户没有可更改的地址。",
+        "emailUndeliverable": "我们不会向该地址发送邮件：之前发往该地址的邮件被退回或被举报为垃圾邮件。请选择其他地址。",
+        "emailNone": "没有可取消的地址更改。",
+        "emailClosing": "您的账户已安排删除，因此不会更改其地址。请先取消删除。",
+        "deleteConfirm": "请先勾选此框。",
+        "deleteStaffAccount": "这是员工账户。它会从员工名单中移除，而不是在此处删除。",
+        "deleteFailed": "无法安排删除。请稍后重试。",
+        "deleteNone": "没有可取消的删除。"
+      },
+      "waiting": {
+        "newTitle": "等待您的新地址确认",
+        "newText": "我们已向 {newEmail} 发送确认链接。请打开它以确认该地址属于您。链接有效期为 {hours} 小时。",
+        "oldTitle": "等待您的当前地址确认",
+        "oldText": "我们的员工已登记更改为 {newEmail}，新地址已确认。请通过我们发送到 {oldEmail} 的链接确认此更改。",
+        "bothTitle": "等待两个地址确认",
+        "bothText": "我们的员工已登记更改为 {newEmail}。请通过我们发送到 {oldEmail} 的链接确认此更改，并通过我们发送到新地址的链接确认新地址。",
+        "readyTitle": "等待我们的员工处理",
+        "readyText": "两个地址均已确认。接下来由我们的员工完成更改。完成后，两个地址都会收到邮件。"
+      },
+      "eyebrow": "账户",
+      "title": "您的账户。",
+      "intro": "您用于登录的地址（登录链接、通知和报告代码都会发送到这里），以及账户删除。",
+      "signInAddress": "登录地址",
+      "youSignInWith": "您的登录地址",
+      "closingAddress": "您的账户已安排删除，因此不会更改其地址。如需更改，请先在下方取消删除。",
+      "lapsesOn": "如果未完成，该申请将于 {date} 失效。",
+      "cancelChange": "取消更改",
+      "lapsed": "您将地址更改为 {newEmail} 的申请在完成前已失效。如果仍需更改，请在下方重新申请。",
+      "useAnother": "改用其他地址",
+      "newAddress": "新登录地址",
+      "sendLink": "发送确认链接",
+      "rules": {
+        "link": "我们会向新地址发送一个链接。打开它并按下“确认”即可证明该地址属于您。链接有效期为 {hours} 小时。",
+        "replaces": "新地址会取代您之前申请的更改，之前的链接将失效。",
+        "staff": "随后由我们的员工完成更改。在此之前不会有任何变化，您仍照常登录。",
+        "sessions": "完成后，您账户的所有会话都会结束，您需要用新地址重新登录。您的余额、域名、测试、报告和发票都会保留在账户中。",
+        "invoices": "已开具的发票不会更改。您下次充值将使用您在结账时输入的账单信息。"
+      },
+      "deleteTitle": "删除账户",
+      "completing": "您的账户正在删除中。",
+      "scheduled": "您的账户已安排于 {date} 删除。如需取消，请在此之前登录。",
+      "untilThen": "在此之前不会删除任何内容，新的评估和充值将暂停。我们的员工会检查进行中的测试、滥用案件和发票，并决定如何处理您未使用的余额。请在该日期之前下载您想保留的报告。",
+      "cancelDeletion": "取消删除",
+      "deletedAfter": "您的账户将在您申请后 {days} 天删除。在此之前不会删除任何内容，您可以在此取消。",
+      "beforeDeletion": "删除前，我们的员工会检查进行中的测试、滥用案件和发票，并决定如何处理您未使用的余额：如果没有未结的滥用案件，{amount} 或以上的已购余额会退回您的银行卡，否则将被没收。",
+      "deleted": "将被删除：您的域名、测试、报告和报告密钥，以及您账户的个人数据。请先下载您想保留的报告。",
+      "kept": "将被保留：根据税法，发票、贷记单和账目保留 {taxYears} 年；所有权证明和测试授权等安全记录保留 {securityYears} 年。",
+      "confirmDelete": "我希望删除我的账户。"
+    },
+    "wallet": {
+      "errors": {
+        "amount": "请输入至少 €50 的金额。",
+        "max": "单次充值最多 €100,000。",
+        "rate": "充值尝试次数过多。请几分钟后重试。",
+        "payments": "目前无法付款。未收取任何费用。",
+        "checkout": "无法开始结账。未收取任何费用。请稍后重试。",
+        "deletion": "您的账户已安排删除，因此无法充值。请在账户页面取消删除后再充值。",
+        "generic": "操作未成功。未收取任何费用。"
+      },
+      "banner": {
+        "added": "余额已充值。您现在可以开始评估了。",
+        "cancelled": "结账已取消。未收取任何费用。",
+        "stillWaiting": "我们仍在等待支付服务商确认此笔付款。余额到账后您会立即收到通知。在此之前不会增加余额。",
+        "confirming": "正在与支付服务商确认您的付款。此页面会自动刷新。",
+        "failed": "此笔付款未完成。您的余额未增加。"
+      },
+      "providerDev": "已启用开发环境付款。",
+      "providerStripe": "由 Stripe 提供安全结账。",
+      "providerNone": "目前无法付款。",
+      "eyebrow": "钱包",
+      "title": "您的余额。",
+      "intro": "充值余额后即可用余额开始测试，每次测试按其固定价格计费。您的余额还会存放退回的款项：无问题结果的退款，以及已停止或部分完成的测试未用完的部分。如果余额不足以支付价格，您需要在结账时为该测试付款。下方每笔余额都显示其到期日期。",
+      "explainer": {
+        "title": "您的钱用在哪里",
+        "payTitle": "按次付费",
+        "payText": "在“新建评估”中选择套餐。如果余额不足以支付其价格，您将在结账时为该测试付款（不含增值税），并获得一张单独的发票。",
+        "holdTitle": "冻结",
+        "holdText": "测试加入队列时，其套餐价格会被冻结。测试费用绝不会超过该金额。",
+        "releaseTitle": "释放",
+        "releaseText": "测试结束时，冻结金额被释放并扣除费用：完成的测试扣除其价格，部分完成或被您停止的测试扣除已完成工作的费用。因我们这边原因失败的测试不收取任何费用。",
+        "cleanTitle": "无问题结果",
+        "cleanText": "当测试结果无问题时，我们收取费用与 €50 中较低的那个，其余部分退回您的余额。超过 €250 的退款需经我们团队核查后才会到账。",
+        "cleanRuleTitle": "什么算无问题。",
+        "cleanRule": "测试完成并生成封存报告，覆盖范围完整，没有确认中危或以上的发现，也没有疑似高危或严重的发现。严重程度未知的发现按中危计算，状态未知的发现按已确认计算。",
+        "topupTitle": "充值。",
+        "topup": "充值是可选的：可充值 €50 起（不含增值税），测试将从中扣款。每次充值可使用 42 天，之后剩余部分将过期。",
+        "expiryTitle": "余额何时过期。",
+        "expiry": "余额在充值 42 天后过期，扣款时优先使用最先过期的余额。为排队中或运行中的测试冻结的余额，在该测试结算前不会过期。如果冻结退回的款项已超过 42 天，或将在 7 天内到期，则在测试结束后再有效 7 天，您会收到一份注明该日期的通知。其他余额会在到期前 12 天和 4 天收到提醒。"
+      },
+      "underReview": "一笔 {amount} 的无问题结果退款正在由我们团队核查。决定后您会收到通知。",
+      "availableNow": "当前可用",
+      "balance": "余额 {amount}",
+      "held": "已冻结 {amount}",
+      "choosePackage": "选择套餐",
+      "payWhenStart": "当余额足够支付价格时，测试将从余额中扣款开始。否则，您需要在结账时为其付款。",
+      "topupOptional": "充值（可选）",
+      "vatNote": "金额不含增值税。如需缴纳增值税，Stripe 会在结账时加上，您的余额将增加您选择的金额。",
+      "add": "充值 {amount}",
+      "customAmount": "自定义金额（EUR）",
+      "customAmountVat": "自定义金额（EUR），不含增值税",
+      "addBalance": "充值余额",
+      "minimum": "最低 {amount}。",
+      "stripeInvoiceNote": "Stripe 会为每笔付款（测试或充值）开具发票，列在“发票”下。企业可以在结账时输入其增值税号。",
+      "creditLots": "余额明细",
+      "expiryLabel": "42 天有效期",
+      "allUsed": "所有余额均已用完。",
+      "noLots": "暂无余额。",
+      "left": "剩余 {amount}",
+      "keptLot": "从测试中退回，自退回起有效 7 天",
+      "fromAmount": "原为 {amount}",
+      "expires": "{date} 到期",
+      "pastDate": "已于 {date} 过期",
+      "keptForRun": "为您进行中的测试保留",
+      "daysLeft": "剩余 {count, plural, other {# 天}}",
+      "ledgerTitle": "账目",
+      "entries": "{count, plural, other {# 条记录}}，最新的在前",
+      "noTransactions": "暂无交易。",
+      "noEntriesPage": "此页没有记录。",
+      "runFor": "{host} 的测试",
+      "availableAfter": "之后可用 {amount}",
+      "ledgerPages": "账目页码",
+      "page": "第 {page} 页，共 {pages} 页",
+      "newer": "较新",
+      "older": "较早",
+      "questionsTitle": "对某笔扣款有疑问？",
+      "questionsBefore": "每笔付款、充值、冻结、释放、扣款和退款都记录在账目中，并附有对应测试的链接。各项金额相加等于可用余额。如有不符，请发送电子邮件至",
+      "questionsAfter": "，我们会与您一起核查。",
+      "paymentHistory": "付款记录",
+      "noPayments": "暂无付款。",
+      "receipt": "收据",
+      "finishPayment": "完成付款",
+      "invoicesTitle": "发票",
+      "invoicesIntro": "Stripe 会为每笔银行卡付款开具发票（每次测试或充值一张），并为每笔退回银行卡的款项开具贷记单。总额在适用时包含增值税；您的余额显示的是不含增值税的金额。",
+      "noInvoices": "暂无发票。",
+      "viewInvoice": "查看发票 {number}",
+      "view": "查看",
+      "pdfInvoice": "发票 {number} 的 PDF",
+      "creditNote": "贷记单，{date} · {tax}，退回您的银行卡",
+      "pdfCreditNote": "贷记单 {number} 的 PDF",
+      "ledger": {
+        "paymentFor": "{test}付款",
+        "topupDev": "通过本地开发服务商充值",
+        "topup": "充值",
+        "hold": "为测试冻结价格",
+        "releaseGrace": "冻结已释放：其中 {amount} 有效期至 {date}",
+        "release": "冻结已释放",
+        "chargeStopped": "按测试停止前已完成的工作扣款",
+        "charge": "测试扣款",
+        "clean": "无问题结果：扣款已退回",
+        "expiry": "未使用的余额在 42 天后过期",
+        "refundDispute": "因银行卡争议扣回",
+        "refundProvider": "由支付服务商退回您的银行卡",
+        "refundRemoved": "未使用的余额已移除",
+        "refund": "已退回您的银行卡",
+        "refundFailed": "退款无法发出：余额已退回",
+        "disputeWon": "银行卡争议以有利于您的结果结案：余额已退回",
+        "adjustmentReason": "客服调整：{reason}",
+        "adjustment": "客服调整",
+        "payment": {
+          "partlyRefunded": "已付款，部分退款",
+          "paid": "已付款",
+          "refunded": "已退款",
+          "pending": "尚未付款",
+          "cancelled": "已取消",
+          "expired": "已过期，未付款",
+          "notCompleted": "未完成"
+        }
+      },
+      "amounts": {
+        "errorAmount": "请输入至少 {min} 的金额。",
+        "errorMax": "单次充值最多为 {max}。",
+        "cleanText": "如果测试结果干净，我们只保留费用与 {keep} 中较低的一项，其余退回您的余额。超过 {review} 的退款在入账前由我们的团队审核。",
+        "topup": "充值是可选的：可从 {min}（不含增值税）起添加额度，测试从中扣款。每笔充值可使用 42 天，之后剩余部分将过期。"
+      },
+      "lotSource": {
+        "stripe": "银行卡支付",
+        "dev": "Dev",
+        "mock": "测试",
+        "clean_credit": "无问题结果抵扣额",
+        "refund_reversal": "退款已撤销",
+        "dispute_won": "争议胜诉",
+        "adjustment": "调整"
+      },
+      "entryKind": {
+        "TOPUP": "充值",
+        "HOLD": "冻结",
+        "CHARGE": "扣款",
+        "RELEASE": "释放",
+        "CLEAN_CREDIT": "无问题结果抵扣额",
+        "REFUND": "退款",
+        "EXPIRY": "过期",
+        "ADJUSTMENT": "调整"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "请输入域名，例如 example.com。",
+        "invalid": "这不是有效的域名。请按 example.com 的格式输入。",
+        "port": "请输入不带端口的域名。评估使用标准端口上的 HTTPS。",
+        "ip": "不接受 IP 地址。请输入域名。",
+        "single-label": "请输入完整的域名，例如 example.com。",
+        "local": "不接受本地和内部名称。请输入公共域名。",
+        "suffix": "这是许多网站共用的公共后缀，而不是您自己的域名。请输入您自己的域名。",
+        "government": "不接受政府和军事域名。",
+        "too-long": "该主机名太长。",
+        "private": "此主机指向私有或保留地址。只有位于公共地址上的网站才能被验证和测试。请将该域名及其 www 形式指向公共地址，然后重试。",
+        "limit": "此账户已达到 50 个域名的上限。请删除不再需要的域名以腾出空间。",
+        "limit-rows": "此账户添加和删除的域名过多。请联系客服，我们会为您腾出空间。",
+        "in-use": "此域名有一项正在排队、运行或等待中的评估。请取消该评估或等待其完成，然后再删除域名。",
+        "domain": "该域名不在您的账户中。",
+        "method": "该验证方式不可用。",
+        "host": "此主机名已不再被接受。如果您认为这有误，请联系客服。",
+        "rate": "短时间内尝试次数过多。请等待几分钟后重试。",
+        "lookup": "目前无法在 DNS 中查询此域名。尚未做出任何决定。请一分钟后重试。",
+        "no-address": "此主机在 DNS 中没有地址，因此没有可检查的网站。请改用 DNS 记录或角色邮箱。",
+        "https-refused": "我们无法通过 HTTPS 连接到该网站（无论是域名本身还是其 www 形式）。文件和 meta 标签方式需要网站能通过 HTTPS 响应并拥有有效证书。如果网站没有 HTTPS，请使用 DNS 记录。",
+        "https-timeout": "该网站未能及时通过 HTTPS 响应（无论是域名本身还是其 www 形式）。如果网站没有 HTTPS，或防火墙拦截了我们的请求，请使用 DNS 记录。",
+        "unreachable": "我们无法通过 HTTPS 访问该网站。如果网站没有 HTTPS，请使用 DNS 记录。",
+        "tls": "该网站的 HTTPS 证书未被接受，因此我们无法进行检查。请修复证书或使用 DNS 记录。",
+        "redirect": "该网站重定向到我们不跟随的地址。我们只跟随通过标准端口 HTTPS 重定向到同一主机或其 www 形式的情况。",
+        "redirect-insecure": "该网站重定向到没有 HTTPS 的地址。我们只跟随保持 HTTPS 的重定向。",
+        "redirect-many": "该网站连续重定向超过三次。我们在此停止。",
+        "redirect-bad": "该网站返回的重定向中没有我们可读取的地址。",
+        "server": "该网站返回了服务器错误。尚未做出任何决定。请一分钟后重试。",
+        "dns-missing": "我们尚未在该名称下找到 TXT 记录。DNS 更改可能需要一段时间才能生效。该值保持不变，您可以稍后再次检查。",
+        "dns-mismatch": "该名称下有 TXT 记录，但值与您的不符。请完全按照显示的内容复制该值。",
+        "file-blocked": "该网站拒绝了我们对文件的请求。可能是防火墙或机器人防护拦截了我们。请放行我们的请求，或使用 DNS 记录。",
+        "file-missing": "该网站回应该地址下没有文件。文件必须通过 HTTPS 提供，并返回状态码 200。",
+        "file-status": "该网站对我们的文件请求未返回状态码 200。",
+        "file-mismatch": "我们找到了文件，但其中没有单独成行的您的值。",
+        "meta-blocked": "该网站拒绝了我们对首页的请求。可能是防火墙或机器人防护拦截了我们。请放行我们的请求，或使用 DNS 记录。",
+        "meta-status": "首页未返回状态码 200。",
+        "meta-missing": "我们在首页的 head 中未找到 hackmywebsite-verification meta 标签。",
+        "meta-mismatch": "我们找到了 meta 标签，但其内容不是您的值。",
+        "mailbox-invalid": "请输入一个邮箱地址，例如 security@ 加上您的域名。",
+        "mailbox-role": "代码只能发送到角色邮箱：admin、administrator、hostmaster、postmaster、webmaster、security 或 abuse。",
+        "mailbox-host": "邮箱必须恰好位于此域名下。",
+        "mailbox-suppressed": "我们无法向该邮箱发送邮件：之前发往该邮箱的邮件被退回或被举报为垃圾邮件。请选择其他角色邮箱或其他方式。",
+        "mailbox-provider": "此域名无法使用角色邮箱方式。该域名属于邮件服务商，像 admin@ 这样的邮箱可能属于任何人。请使用 DNS 记录、网站上的文件、meta 标签或签署的授权书。",
+        "busy": "此域名正在同时被更改，因此未发送代码。请重试。",
+        "send-cap": "您在过去一小时内为此域名申请了多个代码。请稍等后再申请。",
+        "host-cap": "为此域名申请的代码过多。请稍后重试。",
+        "code-format": "请输入邮件中的八位数字。",
+        "no-code": "此域名没有有效的代码。请申请新代码。",
+        "code-expired": "该代码已过期。请申请新代码。",
+        "code-wrong": "该代码不正确。",
+        "code-locked": "错误代码次数过多。该代码已被锁定。请申请新代码。",
+        "code-wrong-paused": "该代码不正确。此域名输入的错误代码过多，因此邮箱代码已暂停。",
+        "mailbox-paused": "未发送代码：此域名的邮箱代码已暂停。",
+        "code-paused": "该代码未被核对：此域名的邮箱代码已暂停。",
+        "mailbox-off": "未发送代码：此域名的邮箱代码已关闭。",
+        "code-off": "该代码未被核对：此域名的邮箱代码已关闭。",
+        "mailbox-owner": "只有此域名的已验证所有者或我们的员工才能关闭或开启邮箱代码。",
+        "mailbox-staff-off": "我们的员工已关闭此域名的邮箱代码。如需重新开启，请联系客服。",
+        "open": "此域名已有一份签署的授权书正在等待审核。",
+        "cap": "今天已为此域名上传了多份文件。请明天再试。",
+        "confirm": "请勾选此框，确认签署人有权授权测试。",
+        "doc-missing": "请选择要上传的已签署文件。",
+        "doc-size": "文件大于 10 MB。",
+        "doc-type": "请以 PDF、PNG 或 JPG 格式上传已签署的文件。",
+        "signer-name": "请输入签署人的全名。",
+        "signer-title": "请输入签署人的职位。",
+        "signer-organisation": "请输入签署人代表签署的组织。",
+        "signer-email": "请输入签署人的一个工作邮箱地址。",
+        "signer-phone": "请输入签署人的电话号码，数字前可加 +。",
+        "upload": "无法读取上传的文件。请重试。",
+        "origin": "该请求并非来自本网站。",
+        "generic": "操作未成功。请重试。"
+      },
+      "notices": {
+        "added": "域名已添加。请选择证明控制权的方式。",
+        "exists": "此域名已在您的账户中。",
+        "verified": "域名已验证。您可以在新评估中选择它。",
+        "verified-resumed": "域名已验证。所有等待此证明的评估都已回到队列中原来的位置。",
+        "sent": "代码正在发送中。它将在 15 分钟后过期。",
+        "queued": "代码已加入发送队列，但我们的邮件服务商尚未接受。如果几分钟后仍未收到，请申请新代码。",
+        "submitted": "文件已收到。我们的员工会进行审核，做出决定后您会收到通知和邮件。",
+        "switched-off": "此域名的邮箱代码已关闭。在您重新开启之前，任何账户中的任何人都不会收到此域名的代码。",
+        "switched-on": "此域名的邮箱代码已重新开启。",
+        "removed": "域名已删除。我们会保留其所有权证明以及之前评估的授权记录。您可以随时重新添加。"
+      },
+      "methods": {
+        "dns": "DNS 记录",
+        "file": "网站上的文件",
+        "meta": "Meta 标签",
+        "email": "角色邮箱",
+        "manual": "签署的授权书",
+        "dev": "本地开发",
+        "unknown": "未知方式"
+      },
+      "phrases": {
+        "dns": "DNS 记录",
+        "file": "网站上的文件",
+        "meta": "meta 标签",
+        "email": "角色邮箱",
+        "manual": "签署的授权书",
+        "dev": "本地开发开关",
+        "unknown": "未知方式"
+      },
+      "state": {
+        "verified": "已验证",
+        "pending": "未验证",
+        "review": "审核中",
+        "rejected": "已拒绝",
+        "expired": "已过期",
+        "revoked": "已撤销",
+        "removed": "已删除"
+      },
+      "eyebrow": "所有权",
+      "title": "您的域名。",
+      "intro": "我们只测试您证明属于您的内容。只需通过 DNS 记录、网站上的文件、meta 标签、角色邮箱或签署的授权书证明一次对域名的控制权。证明有效期为 90 天。",
+      "explainer": {
+        "title": "证明控制权的五种方式",
+        "dns": "在 _hackmywebsite.<您的域名> 处添加一条 TXT 记录。适合由您管理 DNS 的情况。更改可能需要一段时间才能生效。",
+        "file": "在 /.well-known/hackmywebsite-verification.txt 提供一个小文本文件。适合您可以向网站部署文件的情况。",
+        "meta": "在首页的 head 中放置一个 meta 标签。适合您可以编辑页面模板但无法访问服务器的情况。",
+        "email": "我们会向该域名的角色邮箱（如 security@ 或 admin@）发送一个八位数代码。代码在 15 分钟后过期。",
+        "manual": "当其他方式都不可行时，上传一份签署的声明。我们的员工会先确认签署人，再予以批准。",
+        "note": "我们为什么要求证明：测试一个您无法控制的网站属于攻击，而不是评估。一种证明即可。它涵盖确切的主机名及其 www 形式；其他子域名属于单独的域名。需要发布的值不会自行改变，因此您随时可以回来查看。请保留 DNS 记录、文件或 meta 标签：评估开始时我们会再次查找。"
+      },
+      "listLabel": "您账户中的域名",
+      "emptyTitle": "暂无域名",
+      "emptyText": "添加您希望评估的域名。之后再选择证明控制权的方式。",
+      "validUntil": "{method} · 有效期至 {date}",
+      "daysLeft": "（剩余 {count, plural, other {# 天}}）",
+      "expiredOn": "已于 {date} 过期。请重新验证以开始新的评估。",
+      "expired": "已过期。请重新验证以开始新的评估。",
+      "revoked": "已被我们的员工撤销。您可以重新验证。",
+      "inReview": "签署的授权书正在等待审核。",
+      "notVerified": "尚未验证。",
+      "waitingRuns": "有 {count, plural, other {# 项评估}}正在等待此域名重新验证。",
+      "proofAndRenewal": "证明与续期",
+      "verifyThis": "验证此域名",
+      "verifyAgain": "重新验证",
+      "addTitle": "添加域名",
+      "domainOrUrl": "域名或 URL",
+      "addButton": "添加域名",
+      "addNote": "添加域名不会启动任何测试。我们只接受公共域名：不接受 IP 地址、内部名称以及政府或军事域名。",
+      "openAssessment": "打开评估",
+      "assessmentN": "评估 {n}",
+      "checkNow": "立即检查",
+      "lastCheck": "已检查 {count, plural, other {# 次}}。最近结果：{result}",
+      "received": "我们收到的内容：{detail}",
+      "evidence": {
+        "dns": "TXT 记录 {name} 包含您的值。",
+        "file": "{url} 处的文件包含您的值。",
+        "meta": "{url} 处的首页 head 中有您的 meta 标签。",
+        "email": "已输入我们发送到 {mailbox} 的代码。",
+        "manual": "由 {organisation} 的 {title} {name} 签署，并经我们的员工批准。",
+        "dev": "在本地开发系统上未经证明即被接受。",
+        "yourSite": "您的网站",
+        "aRoleMailbox": "角色邮箱",
+        "theSigner": "签署人"
+      },
+      "panel": {
+        "label": "{host} 的验证",
+        "domain": "域名",
+        "proven": "已通过{phrase}证明。有效期至 {date}。涵盖 {host} 和 www.{host}。",
+        "expiredOn": "验证已于 {date} 过期。在您重新验证之前，无法为此域名开始新的评估。",
+        "expired": "验证已过期。在您重新验证之前，无法为此域名开始新的评估。",
+        "revokedReason": "我们的员工撤销了验证。原因：{reason} 您可以在下方重新验证域名。",
+        "revoked": "我们的员工撤销了验证。您可以在下方重新验证域名。",
+        "manualOpen": "您签署的授权书正在等待审核。在此期间，您也可以使用其他方式。",
+        "notVerified": "尚未验证。请在下方选择一种方式。一种证明即可。",
+        "chooseMethod": "选择方式",
+        "fresh90": "新的证明自成功之日起重新计算 90 天有效期。",
+        "methods": "验证方式"
+      },
+      "runs": {
+        "parked": "{count, plural, other {此域名有 # 项评估正在等待有效证明。验证域名后，它们会回到队列中原来的位置。}}等待超过 {days} 天的测试将被取消，且不收取任何费用。",
+        "resumed": "{count, plural, other {# 项等待此证明的评估已回到队列中原来的位置。}}",
+        "cancelled": "{count, plural, other {验证被撤销时，此域名的 # 项评估已被取消。未收取任何费用，为其冻结的金额已退回您的余额。}}",
+        "stopping": "{count, plural, other {验证被撤销时正在运行的 # 项评估正在停止。不收取任何费用，停止后为其冻结的金额将退回您的余额。}}"
+      },
+      "proof": {
+        "title": "已存档的证明",
+        "method": "方式",
+        "verified": "验证时间",
+        "validUntil": "有效期至",
+        "account": "账户",
+        "covers": "涵盖范围",
+        "coversValue": "{host} 和 www.{host}",
+        "reference": "参考编号",
+        "givenUp": "已于 {date} 放弃，当时该域名已从您的账户中删除。",
+        "withdrawn": "已于 {date} 被我们的员工撤销。"
+      },
+      "dns": {
+        "intro": "请在您管理 {host} DNS 的地方添加此 TXT 记录。",
+        "type": "类型",
+        "name": "名称",
+        "value": "值",
+        "noteBefore": "有些服务商会自动补上域名。在这种情况下，名称处只需输入",
+        "noteAfter": "。DNS 更改可能需要一段时间才能生效。该值不会自行改变，因此您可以离开此页面，稍后再来检查。请保留该记录：评估开始时我们会再次查找。"
+      },
+      "file": {
+        "intro": "创建一个恰好包含以下这一行的文本文件：",
+        "serve": "并通过 HTTPS 在以下地址提供：",
+        "note": "该地址必须返回状态码 200。我们只跟随到同一主机 www 形式的重定向，不跟随其他重定向。如果 {host} 完全无法通过 HTTPS 响应，我们会改为从 www.{host} 获取文件。请保留该文件：评估开始时我们会再次获取。"
+      },
+      "meta": {
+        "intro": "请在 {url} 首页的 head 中添加此标签",
+        "note": "该标签必须位于 head 本身中。放在页面正文、注释或脚本中的标签不算数。如果 {host} 完全无法通过 HTTPS 响应，我们会改为读取 www.{host} 的首页。请保留该标签：评估开始时我们会再次获取页面。"
+      },
+      "email": {
+        "offStaff": "我们的员工已关闭 {host} 的邮箱代码。任何账户中的任何人都不会收到此域名的代码。请改用 DNS、文件或 meta 标签进行验证。",
+        "offOwner": "{host} 的邮箱代码已关闭。在已验证的所有者重新开启之前，任何账户中的任何人都不会收到此域名的代码。请改用 DNS、文件或 meta 标签进行验证。",
+        "paused": "邮箱代码已暂停至 {time}。请改用 DNS、文件或 meta 标签进行验证。",
+        "pauseEnds": "暂停将于 {date} 结束。",
+        "intro": "我们会向 {host} 的一个角色邮箱发送一个八位数代码：{mailboxes}。其他地址无法接收。邮件中会注明您的账户（{account}），并说明该代码用于授权对 {host} 进行安全测试。",
+        "send": "发送代码",
+        "codeSent": "代码已于 {sent} 发送至 {mailbox}。它将于 {expires} 过期。已使用 {used}/{max} 次尝试。",
+        "theMailbox": "该邮箱",
+        "rules": "代码在 {ttl} 分钟后过期，输错 {max} 次后锁定。新代码会取代之前的代码。24 小时内任何账户为此域名输入 {wrong} 次错误代码，邮箱代码将暂停 {pause} 分钟。",
+        "codeLabel": "邮件中的代码",
+        "verify": "验证",
+        "switchTitle": "此域名的邮箱代码",
+        "switchOffText": "作为已验证的所有者，您可以关闭 {host} 的邮箱代码。之后在您重新开启之前，任何账户中的任何人都不会收到此域名的代码。DNS 记录、文件和 meta 标签仍然有效。",
+        "switchOff": "关闭邮箱代码",
+        "switchedOffOwner": "已于 {date} 关闭。重新开启后，任何拥有 {host} 的账户都可以在通常的限制内再次申请代码。",
+        "switchOn": "开启邮箱代码",
+        "switchedOffStaff": "已于 {date} 被我们的员工关闭。只有我们的员工才能重新开启：请联系客服。"
+      },
+      "manual": {
+        "intro": "适用于无法使用 DNS 记录、文件和角色邮箱的主机。由有权授权对 {host} 进行安全测试的人签署一份声明，您上传后，我们的员工会先通过其他渠道确认签署人，再做出决定。此方式比其他方式耗时更长。",
+        "waiting": "等待审核",
+        "uploaded": "于 {date} 上传：{file}（{size}），由 {signer} 签署。做出决定后您会收到通知和邮件。",
+        "rejected": "上一份文件未被接受",
+        "download": "下载",
+        "downloadAfter": "{host} 的声明。其中注明了您的账户，并带有属于此域名的参考编号。",
+        "step2": "请有权授权测试的人签署，并注明姓名、职位、组织、工作邮箱和电话。",
+        "step3": "上传已签署声明的扫描件或照片（PDF、PNG 或 JPG，最大 10 MB），并填写相同的信息。",
+        "signerName": "签署人姓名",
+        "signerTitle": "职位",
+        "organisation": "组织",
+        "signerEmail": "签署人的工作邮箱",
+        "signerPhone": "签署人的电话",
+        "document": "已签署的声明",
+        "confirm": "我确认签署人有权授权对 {host} 进行安全测试，并且我了解你们的员工会联系签署人进行核实。",
+        "upload": "上传以供审核"
+      },
+      "devVerify": "无需证明即可验证（仅限本地开发）",
+      "remove": {
+        "title": "删除此域名",
+        "offer": "当您不再需要 {host} 时，可以将其从您的账户中移除。系统会先请您确认。已证明和已授权的记录会被保留。",
+        "button": "删除域名",
+        "blocked": "{count, plural, other {当有 # 项评估正在排队、运行或等待证明时，无法删除 {host}。请取消评估或等待其完成，然后再删除域名。}}",
+        "keep": "保留域名",
+        "confirmButton": "删除 {host}",
+        "confirmTitle": "要从您的账户中删除 {host} 吗？",
+        "confirmText": "该域名将从您的列表中移除并腾出位置：一个账户最多可拥有 {max} 个域名。其验证将立即结束，因此无法再为其开始新的评估。我们会保留所有权证明以及之前评估的授权记录，因为它们显示了谁允许了哪项测试。您以后可以重新添加该域名并再次验证，届时需要发布一个新值。"
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "待验证",
+      "QUEUED": "已排队",
+      "RUNNING": "运行中",
+      "REPORTING": "生成报告中",
+      "COMPLETE": "已完成",
+      "PARTIAL": "部分完成",
+      "INCONCLUSIVE": "无定论",
+      "FAILED": "失败",
+      "CANCELLED": "已取消",
+      "REFUNDED": "已退款"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "验证域名",
+          "text": "通过 DNS 记录、文件、meta 标签、角色邮箱或签署的授权书证明您控制该网站。一种证明即可。"
+        },
+        "key": {
+          "title": "设置您的报告密码短语",
+          "text": "您的最终报告使用此密钥封存。没有它，任何人都无法打开报告，包括我们。"
+        },
+        "start": {
+          "title": "开始评估",
+          "text": "选择测试深度和预算上限。智能体工作期间您会收到进度更新。"
+        }
+      },
+      "overview": "概览",
+      "welcome": "欢迎回来，{name}。",
+      "welcomeAnon": "欢迎回来。",
+      "intro": "您的余额、已验证的域名和评估集中在一处。",
+      "introNew": "初次使用？按照下面的步骤开始您的第一次测试。",
+      "startAssessment": "开始评估",
+      "stats": {
+        "available": "可用余额",
+        "held": "已冻结 {amount}",
+        "noHold": "无冻结金额",
+        "domains": "已验证的域名",
+        "domainsNote": "已存档所有权证明",
+        "completed": "已完成的测试",
+        "completedNote": "可查看最终报告",
+        "active": "进行中的评估",
+        "activeNote": "排队中或运行中"
+      },
+      "recent": "最近的评估",
+      "recentNote": "进度更新和封存报告。",
+      "viewAll": "查看全部",
+      "empty": "暂无评估",
+      "emptyBody": "先验证一个域名，然后选择快速扫描、Pentest 或 Deep 测试。测试从余额中扣款开始，或者您在结账时为其付款。",
+      "choosePackage": "选择套餐",
+      "freeRetest": "免费复测",
+      "briefings": "{count, plural, other {# 份简报}}",
+      "notifications": "通知",
+      "all": "全部",
+      "noNotifications": "暂无通知。测试开始和进度更新就绪时，我们会通知您。",
+      "gettingStarted": "入门",
+      "gettingStartedBody": "从注册到获得封存报告只需三步。我们只测试您证明属于您的内容，并且只有您能打开最终报告。",
+      "doneOf": "已完成 {done}/{total}",
+      "step": "第 {n} 步",
+      "stepDone": " · 已完成",
+      "stepNext": " · 下一步",
+      "doNow": "立即完成",
+      "open": "打开"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "已请求停止",
+        "held": "已暂停以待审核",
+        "parked": "请重新验证域名",
+        "blockedKey": "请设置报告密码短语以开始",
+        "blockedProof": "正在核查域名证明",
+        "position": "第 {position} 位，共 {total} 位",
+        "offline": "{place} · 扫描器离线",
+        "eta": "{place} · 约 {eta} 后开始",
+        "next": "{place} · 下一个开始"
+      },
+      "eyebrow": "评估",
+      "title": "所有测试，集中一处。",
+      "intro": "队列位置、实时发现和封存报告。打开一个测试，跟踪智能体团队的工作。",
+      "new": "新建评估",
+      "explainer": {
+        "title": "测试会经历哪些阶段",
+        "queued": {
+          "title": "已排队",
+          "text": "等待工作节点，先到先得。您可以看到自己的位置和预计开始时间，测试首次开始时我们会通知您。"
+        },
+        "running": {
+          "title": "运行中",
+          "text": "智能体绘制地图、探测并证明问题。每使用一部分预算，您都会收到一份进度更新。"
+        },
+        "reporting": {
+          "title": "生成报告中",
+          "text": "根据证据核查发现，然后撰写报告并用您的密钥封存。"
+        },
+        "complete": {
+          "title": "已完成",
+          "text": "我们会通过电子邮件发送一个 48 小时有效的交付代码。Deep 测试的报告需要先由我们团队的一名成员审核其发现，然后才会发布。"
+        }
+      },
+      "empty": "暂无评估",
+      "emptyBody": "充值余额、验证域名并设置报告密码短语即可开始。想知道您会得到什么？先阅读示例报告。",
+      "start": "开始评估",
+      "sampleReport": "示例报告",
+      "col": {
+        "target": "目标",
+        "depth": "深度",
+        "budget": "预算",
+        "updates": "更新",
+        "status": "状态",
+        "started": "开始时间"
+      },
+      "freeRetest": "免费复测",
+      "notStarted": "未开始"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "请选择套餐。",
+        "consent": "请勾选授权框以将评估加入队列。",
+        "consent-deep": "Deep 评估需要您明确同意进行更改数据的测试。请同时勾选第二个框。",
+        "statement": "此页面打开期间授权文本已更新。请重新阅读并确认。",
+        "balance": "您的可用余额已不足以支付此套餐。请重新选择它并在结账时付款。",
+        "domain": "请选择一个已验证的域名。",
+        "expired": "此域名的所有权证明已过期。请先重新验证域名。",
+        "key": "请先设置报告密码短语。最终报告将用它封存。",
+        "hold": "此账户正在审核中。审核结束前您无法将新评估加入队列。",
+        "hold-domain": "此域名正在审核中。审核结束前您无法为其将新评估加入队列。",
+        "rate": "评估尝试次数过多。请稍后重试。",
+        "failed": "评估无法加入队列，也未冻结任何金额。请重试。",
+        "checkout": "无法开始结账。未收取任何费用。请稍后重试。",
+        "payments": "目前无法付款。未收取任何费用。",
+        "deletion": "您的账户已安排删除，因此无法将新评估加入队列。请先在账户页面取消删除。",
+        "generic": "请检查表单后重试。"
+      },
+      "ready": "已就绪",
+      "needed": "需要完成",
+      "eyebrow": "新建评估",
+      "title": "选择套餐。",
+      "intro": "每次测试一个固定价格，不含增值税。当余额足够支付价格时，测试将从余额中扣款开始。否则，您需要在结账时为此测试付款，付款确认后测试会立即开始，并获得一张单独的发票。最终报告将用您的密钥封存。",
+      "seeReport": "查看报告示例。",
+      "reviewBody": "您之前加入队列的评估在等待期间会保留其队列位置和冻结金额，期间不会收取任何费用。有关审核的问题：",
+      "needsTwo": "测试开始前需要完成两件事。每一件都是为了保护您：域名核查确保没有人能让智能体团队去测试不属于自己的网站，报告密码短语则意味着只有您能打开最终报告。",
+      "reqDomain": {
+        "title": "已验证的域名",
+        "text": "测试目标需要一个拥有有效所有权证明的域名。",
+        "action": "验证域名"
+      },
+      "reqKey": {
+        "title": "报告密码短语",
+        "text": "报告在存储之前会用您的密钥封存。没有密钥，就无法封存报告。",
+        "action": "设置密码短语"
+      },
+      "target": "1. 目标",
+      "targetNote": "仅列出拥有有效所有权证明的域名。测试开始时会再次核查证明，因此请在测试完成前保留 DNS 记录、文件或 meta 标签。",
+      "domainReviewed": "审核中。审核结束前不能为此域名新建评估。",
+      "proofUntil": "证明有效期至 {date}",
+      "furtherNotice": "另行通知",
+      "package": "2. 套餐",
+      "balance": "您的余额：可用 {amount}",
+      "packageNote1": "快速扫描会绘制网站地图，并用只读请求进行检查。Pentest 运行完整的智能体团队，但不更改数据。Deep 测试还可以通过更改其自行创建的对象来证明影响，但仅在您明确同意的情况下进行。价格不含增值税；如需缴纳增值税，Stripe 会在结账时加上。",
+      "packageNote2": "完成的测试按其价格收费，无问题结果最多收取 €50。提前结束或被您停止的测试按已完成的工作收费，最高不超过其价格。测试未用完的部分会在余额有效期内保留在您的余额中。钱包页面会显示相关日期。",
+      "packageNote3": "Pentest 和 Deep 测试包含一次对同一域名、同一套餐的免费复测，可在测试完成后 {days} 天内从已完成测试的页面开始。复测不冻结任何金额，也不收取任何费用。",
+      "usually": "开始后通常需要 {typical}",
+      "quote": "索取报价",
+      "fifo": "测试按先到先得的顺序处理。",
+      "nothingWaiting": "目前没有等待中的测试。",
+      "waiting": "目前有 {count, plural, other {# 个测试}}排在新测试前面。",
+      "afterQueue": "加入队列后，测试页面会显示您的位置和预计开始时间。",
+      "authorization": "3. 授权",
+      "authorizationNote": "我们会为每次测试保留此授权的记录：由谁授权、何时授权、针对哪个域名和套餐。",
+      "fromBalance": "从余额中扣除 {price} 并开始",
+      "pay": "支付 {price} 并开始",
+      "noPayments": "目前无法付款。余额足够支付的套餐仍可开始。",
+      "followLive": "您可以实时跟踪测试。测试开始时我们会立即通知您。"
+    },
+    "orders": {
+      "all": "所有评估",
+      "eyebrow": "订单",
+      "meta": "{price}，不含增值税 · 下单于 {date}",
+      "failedTitle": "测试无法开始。",
+      "failedBody": "您支付的 {price} 已存入您的余额。{reason} 问题解决后，请从“新建评估”重新开始测试：届时将从您的余额扣款，您无需再次付款。",
+      "newAssessment": "新建评估",
+      "cancelledTitle": "结账已取消。未收取任何费用。",
+      "cancelledBody": "未将任何测试加入队列。您可以随时重新选择套餐。",
+      "paidTitle": "您支付的 {price} 已到账。测试正在加入队列。",
+      "paidRefresh": "此页面会自动刷新，测试加入队列后会立即带您进入测试页面。",
+      "paidSlow": "所需时间比预期长。测试加入队列后您会立即收到通知，在此期间款项安全地保存在您的余额中。",
+      "confirming": "正在与支付服务商确认您的付款。此页面会自动刷新。",
+      "stillWaiting": "我们仍在等待支付服务商确认此笔付款。测试加入队列后您会立即收到通知。付款确认之前不会收取任何费用。",
+      "finish": "完成付款",
+      "notPaid": "此订单尚未付款。未收取任何费用。"
+    },
+    "status": {
+      "PENDING_VERIFICATION": "待验证",
+      "QUEUED": "已排队",
+      "RUNNING": "运行中",
+      "REPORTING": "生成报告中",
+      "COMPLETE": "已完成",
+      "PARTIAL": "部分完成",
+      "INCONCLUSIVE": "无定论",
+      "FAILED": "失败",
+      "CANCELLED": "已取消",
+      "REFUNDED": "已退款"
+    },
+    "run": {
+      "measured": {
+        "none": "实测来源：未测量。",
+        "label": "实测来源：",
+        "matches": "（与分配给本次测试的地址一致）。",
+        "mismatch": "（不是分配给本次测试的地址，因此安全检查已停止测试）。",
+        "unassigned": "（本次测试未分配地址）。"
+      },
+      "allowlist": {
+        "and": "和",
+        "comma": "、",
+        "noneBefore": "我们扫描所用的地址段会在首次正式评估开始之前公布在",
+        "noneLink": "滥用举报页面",
+        "noneAfter": "上。在此之前，无需加入白名单。",
+        "originRun": "本次测试的扫描来自 ",
+        "origin": "我们的扫描来自 ",
+        "allowlistRun": "。请在防火墙或 WAF 中将{count, plural, other {这些地址段}}加入白名单。",
+        "allowlist": "。请在加入队列之前，在防火墙或 WAF 中将{count, plural, other {这些地址段}}加入白名单，以免评估被中断。",
+        "usesBefore": "本次测试使用 ",
+        "usesAfter": "。"
+      },
+      "review": {
+        "title": "专家审核",
+        "chipAhead": "测试结束后",
+        "chipWaiting": "审核中",
+        "chipReleased": "已发布",
+        "ahead": "当此 Deep 测试以报告结束时，在报告发布给您之前，我们团队的一名成员会审核每个发现。报告发布时您会收到消息。",
+        "waiting": "在报告发布给您之前，我们团队的一名成员正在审核此 Deep 测试的发现。报告发布时，您会收到一条附有打开代码的消息。",
+        "releasedOn": "我们团队的一名成员已审核此 Deep 测试的发现，并于 {date} 发布了报告。您想与我们一起过一遍报告吗？",
+        "released": "我们团队的一名成员已审核此 Deep 测试的发现，并发布了报告。您想与我们一起过一遍报告吗？",
+        "call": "预约通话讨论此报告"
+      },
+      "retest": {
+        "title": "免费复测",
+        "chipIncluded": "已包含",
+        "chipUsed": "已使用",
+        "chipExpired": "已过期",
+        "moment": "{day} {time} UTC",
+        "test": "测试",
+        "of": "这是您对 {host} 进行的{test}的免费复测。即使被取消或提前结束，也不会冻结或收取任何费用，并且这是该测试唯一的一次复测。",
+        "ofCompleted": "这是您于 {date} 完成的 {host} {test}的免费复测。即使被取消或提前结束，也不会冻结或收取任何费用，并且这是该测试唯一的一次复测。",
+        "openOriginal": "打开被复测的测试",
+        "used": "此测试唯一的一次免费复测已于 {date} 开始。每个测试只有一次复测，即使被取消或提前结束也是如此。",
+        "openRetest": "打开复测",
+        "expired": "此测试的免费复测可开始的截止时间为 {until}。如需对 {host} 进行新测试，请从“新建评估”开始，按其套餐价格收费。",
+        "available": "此{test}包含一次免费复测：对 {host} 再进行一次相同套餐的测试，例如用来检查您的修复。不冻结也不收取任何费用。请在 {until} 之前开始。复测需要该域名的有效所有权证明并再次获得您的授权，并且这是此测试唯一的一次复测。",
+        "blockedDomain": "请重新验证 {host} 以开始复测：该域名的所有权证明目前无效。",
+        "verifyDomain": "验证域名",
+        "blockedKey": "请设置报告密码短语以开始复测：其报告将用您的密钥封存。",
+        "setPassphrase": "设置密码短语",
+        "start": "开始免费复测",
+        "errors": {
+          "consent": "请勾选授权框以开始复测。",
+          "consent-deep": "Deep 复测需要您明确同意进行更改数据的测试。请同时勾选第二个框。",
+          "statement": "此页面打开期间授权文本已更新。请重新阅读并确认。",
+          "rate": "尝试次数过多。请稍后重试。",
+          "expired": "此测试的免费复测期限已过。",
+          "not-included": "此测试不包含免费复测。",
+          "not-complete": "此测试完成后才能开始免费复测。",
+          "domain": "此测试的域名已不再在您的账户中处于验证状态。请先重新验证。",
+          "domain-expired": "此域名的所有权证明已过期。请先重新验证域名。",
+          "hold": "此账户正在审核中。审核结束前您无法开始复测。",
+          "hold-domain": "此域名正在审核中。审核结束前您无法为其开始复测。",
+          "key": "请先设置报告密码短语。最终报告将用它封存。",
+          "deletion": "您的账户已安排删除，因此无法开始复测。请先在账户页面取消删除。",
+          "failed": "复测无法加入队列，但仍然可用。请重试。",
+          "unknown": "复测无法开始。请检查页面后重试。"
+        }
+      },
+      "stopSentence": {
+        "hold": "此测试正被暂停，以便我们的滥用举报处理团队进行审核。扫描器已收到停止指令，测试将在队列中等待，直到审核结束。被中断的尝试不收取费用。",
+        "stall": "扫描器没有显示任何进展，已收到停止指令。测试将回到队列并重新尝试。被中断的尝试不收取费用。",
+        "timeout": "此测试已超过时间限制，已收到停止指令。如果扫描器及时提交报告，您将获得部分结果，否则测试结束且不收取任何费用。",
+        "other": "已请求停止。工作节点已收到停止指令，测试将在十分钟内结束。"
+      },
+      "status": {
+        "heldRetest": "此复测已暂停，以便我们的滥用举报处理团队进行审核。等待期间不收取任何费用。",
+        "held": "此测试已暂停，以便我们的滥用举报处理团队进行审核。等待期间保留其冻结金额，不收取任何费用。",
+        "queued": "正在等待工作节点。测试开始时您会收到通知。",
+        "queuedAgain": "正在等待工作节点。测试曾被中断，轮到它时将从头重新开始。",
+        "pending": "此测试正在等待其域名的新所有权证明。重新验证域名后，它会回到原来的队列位置。",
+        "running": "智能体团队正在运行。随着测试进行，进度更新会显示在下方。",
+        "reporting": "扫描已完成。正在根据证据核查发现，然后撰写报告并用您的密钥封存。",
+        "completeReview": "最终报告已封存。在报告发布给您之前，我们团队的一名成员正在审核发现，报告发布时您会收到消息。",
+        "complete": "最终报告已封存。打开报告的代码和链接已通过电子邮件发送给您。",
+        "partialReview": "测试提前结束，结果为部分完成。报告涵盖已测试的内容，并已封存。在报告发布给您之前，我们团队的一名成员正在审核发现，报告发布时您会收到消息。",
+        "partial": "测试提前结束，结果为部分完成。报告涵盖已测试的内容。报告已封存，打开报告的代码和链接已通过电子邮件发送给您。",
+        "cancelledCharged": "测试已取消。已对停止前完成的工作收费，其余冻结金额已退回您的余额。",
+        "cancelled": "测试已取消。未收取任何费用{back, select, yes {，冻结金额已退回您的余额} other {}}。",
+        "failed": "测试在报告封存前结束。未收取任何费用{back, select, yes {，冻结金额已退回您的余额} other {}}。",
+        "inconclusive": "测试结束时未产生可用结果。未收取任何费用{back, select, yes {，冻结金额已退回您的余额} other {}}。",
+        "closed": "此测试已关闭。"
+      },
+      "clean": {
+        "chipReview": "退款审核中",
+        "chipDeclined": "未予退款",
+        "chipCredited": "已退回",
+        "title": "无问题结果",
+        "intro": "覆盖范围完整，且没有确认中危或以上的问题。对于无问题结果，我们最多收取 {fee}，其余费用退回。",
+        "review": "{credit} 的退款正在审核中：超过 {threshold} 的退款需经我们团队核查后才会到账。在决定之前，{charged} 的扣款保持不变。决定后您会收到消息，您无需进行任何操作。",
+        "declined": "我们核查了此结果，未予退还 {credit}，因此 {charged} 的扣款保持不变。请发送电子邮件至 {support}，我们会与您一起核查。",
+        "credited": "我们已将 {credit} 退回您的余额。此测试共花费 {charged}。",
+        "nothing": "此测试未收取任何费用，因此无需退款。",
+        "small": "此测试花费 {charged}，不超过我们收取的金额，因此无需退款。"
+      },
+      "back": "所有评估",
+      "notice": {
+        "reissued": "已创建新的交付代码。旧代码已失效。",
+        "reissueLimited": "未创建新代码：此报告已达到每小时新代码数量上限。“最终报告”卡片会显示下次可申请的时间。",
+        "noReport": "此测试尚无封存报告。",
+        "cancelDoneRetest": "复测在开始前已取消。未收取任何费用。",
+        "cancelDone": "评估在开始前已取消。未收取任何费用，冻结金额已退回您的余额。",
+        "cancelRequested": "停止指令正在发送给工作节点。工作节点确认后测试会立即结束，最迟在十分钟内。",
+        "stopped": "评估已停止。",
+        "stoppedCharged": "已对停止前完成的工作收费，其余冻结金额已退回您的余额。",
+        "stoppedNothing": "未收取任何费用。",
+        "stoppedNothingHold": "未收取任何费用，冻结金额已退回您的余额。",
+        "cancelConfirm": "请勾选此框，确认您要停止此评估。",
+        "cancelClosed": "此测试已关闭。没有任何变化。",
+        "cancelRate": "请求过多。请稍后重试。"
+      },
+      "stats": {
+        "package": "套餐",
+        "mode": "{mode} 模式",
+        "price": "价格",
+        "free": "免费",
+        "priceRetest": "复测包含在之前的测试中",
+        "priceHeld": "测试进行期间冻结",
+        "priceReleased": "冻结已释放",
+        "charged": "已扣款",
+        "chargedRetest": "复测不收取任何费用",
+        "chargedNothing": "暂无",
+        "chargedSoFar": "目前已使用",
+        "chargedFinal": "最终金额",
+        "updates": "进度更新"
+      },
+      "progress": "进度",
+      "ofCap": "上限的 {pct}%",
+      "queue": {
+        "title": "队列",
+        "position": "第 {position} 位，共 {total} 位",
+        "offline": "预计开始时间：扫描器离线期间无法确定。您的位置会被保留。",
+        "eta": "预计开始时间：{eta}后。",
+        "soon": "预计开始时间：工作节点接手后立即开始，通常在一分钟内。",
+        "fifo": "队列按先到先得的顺序处理。预计时间基于排在您前面的测试通常所需的时长，并会随着它们完成而变化。{test}开始后通常需要 {typical}。",
+        "bandRun": "{band} 的测试",
+        "verify": "重新验证域名",
+        "setKey": "设置报告密码短语"
+      },
+      "explainer": {
+        "title": "本次测试期间会发生什么",
+        "updatesTitle": "进度更新",
+        "updates": "在预算使用到 {thresholds} 时，您会在此处和电子邮件中收到一份简短更新，说明目前发现了什么。简报仅为初步结果。",
+        "checkedTitle": "核查并封存",
+        "checked": "扫描结束后，会根据证据核查发现。然后报告会用您的密钥加密。",
+        "deliveredTitle": "仅交付给您",
+        "delivered": "我们会通过电子邮件发送一个 48 小时有效的代码。您用密码短语在浏览器中打开报告。"
+      },
+      "findings": {
+        "title": "实时发现",
+        "subtitle": "标题、端点、严重程度和状态。证据在封存的最终报告中。",
+        "found": "已发现 {count} 个",
+        "emptyOpen": "暂无发现。智能体团队报告发现后，此列表会逐步填充。",
+        "empty": "此测试未记录任何发现。",
+        "untitled": "无标题发现",
+        "noEndpoint": "未记录端点"
+      },
+      "updates": {
+        "title": "进度更新",
+        "subtitle": "每当预算超过一个阈值时发送简短更新。",
+        "empty": "暂无进度更新。",
+        "seq": "第 {seq} 份更新，共 {total} 份",
+        "meta": "预算使用 {pct}% 时 · {date} · 初步结果"
+      },
+      "target": {
+        "title": "目标",
+        "domain": "已验证的域名：{host}",
+        "proof": "所有权证明有效期至 {date}",
+        "notRecorded": "未记录",
+        "authorized": "您于 {date} 授权{aggressive, select, yes {，包括更改数据的测试} other {}}。我们会随测试保留此记录。"
+      },
+      "source": "扫描来源",
+      "stop": {
+        "title": "需要停止？",
+        "first": "{kind, select, cancel {已请求停止} hold {此测试正被暂停以进行审核} stall {扫描器已收到停止并重新开始的指令} other {此测试正在停止}}{hasTime, select, yes {（{time}）} other {}}。",
+        "second": "工作节点确认后{hasDeadline, select, yes {（最迟在 {deadline}）} other {}}，{back, select, yes {它将回到队列} other {它将结束}}。",
+        "waitingRetest": "此复测尚未开始。取消它不收取任何费用，但会用掉该测试唯一的一次免费复测。",
+        "waiting": "此测试尚未开始。取消它不收取任何费用，全部冻结金额会退回您的余额。",
+        "workingRetest": "工作节点会在十分钟内停止。停止复测不收取任何费用，但会用掉该测试唯一的一次免费复测。",
+        "working": "工作节点会在十分钟内停止。将对目前已完成的工作收费（当前为 {charged}），其余冻结金额会被释放。",
+        "confirmCancel": "是的，取消此评估。",
+        "confirmRetest": "是的，停止此复测。",
+        "confirmStop": "是的，停止此评估并按已完成的工作收费。",
+        "cancel": "取消评估",
+        "stop": "停止评估",
+        "questions": "对本次测试有疑问？请发送邮件至",
+        "withId": "并附上测试 ID。"
+      },
+      "again": {
+        "title": "再次测试？",
+        "body": "此测试已关闭。对同一域名的新评估需从表单开始，有其自己的套餐和价格。",
+        "new": "新建评估"
+      }
+    },
+    "explainer": {
+      "title": "工作原理"
+    },
+    "finalReport": {
+      "title": "最终报告",
+      "utc": "{day}，{time} UTC",
+      "bytes": "{size} 字节",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "设置报告密码短语",
+      "chip": {
+        "keyMissing": "缺少报告密钥",
+        "noReport": "无报告",
+        "withdrawn": "报告已撤回",
+        "noBundle": "无封存报告",
+        "noCode": "无代码",
+        "active": "代码有效",
+        "expired": "代码已过期",
+        "usedUp": "代码已用完",
+        "locked": "代码已锁定",
+        "review": "专家审核中"
+      },
+      "open": "测试完成后，报告将被封存并交付。我们会发送一个 48 小时有效的代码，您可以在浏览器中解密报告。",
+      "parked": "此测试无法开始：其报告必须用您的报告密钥封存，而此账户没有报告密钥。设置报告密码短语后，测试会自动开始。如未设置，测试将在 {days} 天后取消，不收取任何费用。",
+      "noReport": "此测试结束时没有生成报告。只有以完整或部分结果结束的测试才会发布报告，因此没有可打开的内容，也无法申请代码。",
+      "withdrawn": "此测试的报告已于 {date} 撤回。封存文件及其交付代码已被删除，因此无法再打开。如有疑问，请联系客服。",
+      "demoNoKey": "测试已完成，但没有可用于封存报告的报告密钥。设置报告密码短语后，此预览会立即用您的新密钥封存报告。",
+      "noBundle": "此测试完成时没有封存报告。报告无法事后封存，因为门户从不保存可读的副本。请联系客服并提供测试 ID {id}。",
+      "noCode": "目前此报告没有交付代码。封存报告本身已保存。请在下方申请代码。",
+      "active": "代码有效期至 {until}。剩余 {left}/{max} 次下载。一次下载是指使用代码获取一次加密文件。",
+      "openReport": "打开封存报告",
+      "openByMail": "请通过电子邮件中的链接打开，或在下方申请新代码。",
+      "expired": "上一个代码已于 {date} 过期。",
+      "usedUp": "上一个代码已使用 {max} 次，已达上限。",
+      "locked": "上一个代码已被锁定{attempts, select, yes {（连续输错 10 次后）} other {}}。",
+      "lockedOn": "上一个代码已于 {date} 被锁定{attempts, select, yes {（连续输错 10 次后）} other {}}。",
+      "untouched": "封存报告本身未受影响。请在下方申请新代码。",
+      "mail": {
+        "sent": "代码已发送至 {to}。",
+        "pending": "包含代码的邮件尚未发出。我们会继续尝试将其发送至 {to}。",
+        "bounced": "包含代码的邮件已发送至 {to}，但被退回未送达。请联系客服：账户地址无法在门户中更改。",
+        "suppressed": "我们不会向 {to} 发送邮件：之前发往该地址的邮件被退回或拒收。请联系客服。",
+        "failed": "无法将包含代码的邮件发送至 {to}。请申请新代码。如果此问题持续出现，请联系客服。"
+      },
+      "review": "报告已用您的报告密钥封存。在发布给您之前，我们团队的一名成员会审核此 Deep 测试的发现。报告发布时，您会收到一条附有打开代码的消息。",
+      "sealed": "报告已用您的报告密钥封存。门户只存储封存文件，无法打开它。",
+      "sealedToKey": "封存所用密钥",
+      "earlierKey": "一个较早的密钥。此报告需用该密钥当时的密码短语打开。",
+      "sha": "封存数据包 SHA-256",
+      "bundleLine": "{size}，封存于 {date}。交付页面在打开任何内容之前，会用此哈希值核对下载的文件。",
+      "reissue": "通过电子邮件给我发送新代码",
+      "limited": "您在过去一小时内申请了 {limit} 个新代码。下一次可在 {retry}后申请。",
+      "anHour": "一小时",
+      "rules": "交付代码在 48 小时后过期。解密需要您的密码短语。新代码会取代当前代码，并且只发送到账户地址。每小时最多申请 {limit} 个新代码。",
+      "localCode": "本地交付代码：{code}"
+    },
+    "swarm": {
+      "warning": "警告",
+      "title": "智能体团队的思路",
+      "subtitle": "经过整理的操作说明，而非原始模型推理。",
+      "notes": "{count} {count, plural, other {条说明}}",
+      "live": "实时",
+      "archive": "存档",
+      "collapse": "收起",
+      "expand": "展开",
+      "warningLabel": "警告标签",
+      "waiting": "正在等待智能体团队的第一条说明。",
+      "empty": "此测试未记录任何说明。",
+      "showing": "显示最新的 {shown} 条说明，共 {total} 条。",
+      "updates": "测试页面打开期间每隔几秒更新一次。",
+      "read": "阅读说明",
+      "error": "无法刷新实时信息流。它会自动重试。",
+      "roles": {
+        "mapper": "攻击面测绘",
+        "authz": "访问控制",
+        "injector": "输入与注入",
+        "chain": "攻击路径",
+        "exploiter": "影响证明",
+        "frontend": "客户端与打包文件分析",
+        "api": "API 契约与版本",
+        "cloud": "基础设施与暴露面",
+        "session": "身份与会话",
+        "logic": "业务逻辑与竞态条件",
+        "overseer": "最终把关与证据审计",
+        "reporter": "证据与叙述",
+        "swarm": "智能体"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "打开您的封存报告",
+    "stillStored": "封存报告本身仍保存在账户中。账户所有者登录后可以申请新的代码。",
+    "problem": {
+      "replaced": "此报告已签发了更新的代码，因此此代码及其链接已失效。新代码已通过电子邮件发送给账户所有者，并附有单独的链接。",
+      "locked": "由于输错代码次数过多，此交付代码已被锁定，无法再使用。{stillStored}",
+      "expired": "此交付代码已过期。代码有效期为 48 小时。{stillStored}",
+      "used": "此交付代码已使用 {max} 次，已达上限。{stillStored}",
+      "unknown": "此链接无法打开任何报告。链接可能不完整，或其对应的报告已不再提供。如果您是所有者，请登录：测试页面会显示是否有报告。"
+    },
+    "notAvailable": "此交付链接不可用。",
+    "openRun": "打开测试页面",
+    "requestCode": "申请新代码",
+    "signIn": "登录",
+    "signInReissue": "登录以重新签发",
+    "eyebrow": "封存交付",
+    "title": "打开您的报告。",
+    "intro": "{host} 的报告已使用您的报告密钥封存。请输入电子邮件中 48 小时有效的代码以及您的报告密码短语。解密在此浏览器中进行。",
+    "expires": "链接将于 {date} 过期。剩余 {left} {left, plural, other {次下载}}。一次下载是指使用此代码获取一次加密文件。保存或打印已打开的报告不计入次数。",
+    "support": "客服无法解密报告，也无法重置您的密码短语。这是有意为之：封存报告只能用您的报告密钥和密码短语打开。一个代码可使用 {max} 次。输错密码短语不会消耗次数。",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "此浏览器不支持 WebCrypto。请通过 HTTPS 使用最新版浏览器。",
+        "malformedData": "报告数据格式有误，无法读取。",
+        "malformedKey": "报告密钥格式有误，无法读取。",
+        "wrongPassphrase": "密码短语错误。报告未被解密。",
+        "damaged": "下载的文件与存储的报告不一致（SHA-256 不同）。未打开任何内容。请重试。",
+        "wrongKey": "此报告是用另一个报告密钥封存的。请使用封存时所用密钥的密码短语或恢复包。",
+        "integrity": "报告未通过完整性检查，因此未被打开。存储的数据包可能已损坏。",
+        "badKit": "此文件不是 hackmywebsite.ai 恢复包。",
+        "newerKit": "此恢复包的格式比本页面支持的更新。"
+      },
+      "unreachable": "无法连接服务器。请检查网络连接后重试。",
+      "notOpened": "报告无法打开，未显示任何内容。",
+      "kitMismatch": "此恢复包对应密钥 {kitKey}，而此报告是用密钥 {keyId} 封存的。请加载该密钥的恢复包。",
+      "kitLoaded": "已加载密钥 {kitKey} 的恢复包。它只保留在此浏览器中。",
+      "enterCode": "请输入 48 小时有效的交付代码。",
+      "needKit": "请先加载您的恢复包文件，或以账户所有者身份登录。您的代码尚未被使用。",
+      "enterPassphrase": "请输入您的报告密码短语。",
+      "couldNotOpenLink": "无法打开此交付链接。",
+      "codeNotUsed": "{message} 您的代码未被使用。",
+      "printTitle": "报告打印版",
+      "printBlocked": "此浏览器阻止了从页面打印。请下载 HTML 文件后打印该文件。",
+      "decryptedFor": "已为 {host} 解密报告",
+      "downloadsUsed": "已使用 {downloads}/{max} 次下载。代码将于 {date} 过期。",
+      "print": "打印 / PDF",
+      "bundleSha": "封存数据包 SHA-256",
+      "reportKey": "报告密钥",
+      "matched": "封存数据包在打开前与此哈希值一致。下方预览无法运行脚本，也无法从外部加载任何内容。",
+      "downloadNote": "下载的 HTML 或 ZIP 文件一旦保存到您的设备上就不再受保护：它没有加密，此预览的安全措施也不适用于它。",
+      "frameTitle": "{host} 的封存报告",
+      "localCode": "本地交付代码：{code}",
+      "codeLabel": "48 小时交付代码",
+      "ownerKey": "您已以账户所有者身份登录，因此此浏览器已拥有您锁定的报告密钥{retired}。仍需输入您的密码短语。",
+      "retired": "（{keyId}，一个较早的密钥：请使用当时设置的密码短语）",
+      "kitLabel": "恢复包文件",
+      "kitHelp": "创建报告密钥（{keyId}）时您保存的文件。它在此浏览器中读取，绝不会上传。",
+      "noKit": "手边没有恢复包？",
+      "signInOwner": "以账户所有者身份登录",
+      "openAgain": "然后再次打开此链接。",
+      "ownerNoKey": "您的账户已不再保存此报告的锁定密钥，因此恢复包是打开它的唯一方式。",
+      "otherAccount": "您当前登录的账户并不拥有此报告。",
+      "passphraseLabel": "报告密码短语",
+      "passphrasePlaceholder": "您的报告密码短语",
+      "decrypting": "正在解密...",
+      "open": "打开封存报告",
+      "footer": "解密在此浏览器中进行。您的密码短语绝不会发送到服务器。系统会先用您的密钥核对它，因此输错不会消耗代码次数。"
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "先获许可",
+        "text": "我们只测试您已证明属于您的网站。"
+      },
+      "fix": {
+        "title": "重在修复，而非恐吓",
+        "text": "每个问题都附有通俗的解释和修复步骤。"
+      },
+      "yours": {
+        "title": "仅属于您",
+        "text": "您的报告是加密锁定的，只有您能打开。"
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "证明网站属于您",
+        "text": "在您的网站或域名设置中添加一段简短代码，或通过电子邮件确认。这样我们就知道网站属于您。"
+      },
+      "pick": {
+        "title": "选择套餐",
+        "text": "快速扫描、Pentest 或 Deep，每种都是固定价格。充值余额后即可用余额开始测试，也可以在结账时按次付费。"
+      },
+      "test": {
+        "title": "我们进行测试",
+        "text": "我们的智能体测试您的网站。测试费用绝不会超过其价格。"
+      },
+      "read": {
+        "title": "阅读您的报告",
+        "text": "您会收到一份锁定的报告，并通过电子邮件收到一个代码。只有您能打开它。"
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS 记录",
+        "text": "在您域名的 _hackmywebsite 处添加一个 TXT 值。"
+      },
+      "file": {
+        "title": "网站上的文件",
+        "text": "在 /.well-known/ 下放置一个小文本文件。"
+      },
+      "meta": {
+        "title": "Meta 标签",
+        "text": "在首页的 head 中添加一个标签。"
+      },
+      "mail": {
+        "title": "角色邮箱",
+        "text": "向该域名的 admin@、security@ 或其他角色地址发送一个代码。"
+      },
+      "signed": {
+        "title": "签署的授权书",
+        "text": "一份由我们团队人工核查的签署声明。"
+      }
+    },
+    "listJoin": "{list}和{last}",
+    "faq": {
+      "pentest": {
+        "q": "这是渗透测试吗？",
+        "a": "这是一项经授权、由智能体执行的安全评估。每个发现都附有证明它的请求和响应。会改变状态的漏洞利用只有在已验证的目标上获得明确同意后才会进行。"
+      },
+      "firstRun": {
+        "q": "首次测试前我需要准备什么？",
+        "a": "一个已验证的域名和一个报告密码短语。门户会显示还缺少哪一项。测试从您的余额中扣款开始，您可以提前充值余额。如果余额不足以支付价格，您需要在结账时为该测试付款。"
+      },
+      "cost": {
+        "q": "费用是多少？",
+        "a": "每次测试一个固定价格，不含增值税：{prices}。{onRequest}测试按需报价。Pentest 和 Deep 测试包含在测试完成后 {days} 天内免费复测一次。"
+      },
+      "clean": {
+        "q": "如果什么都没发现怎么办？",
+        "a": "当覆盖范围完整、没有确认中危及以上问题、也没有疑似高危或严重问题时，结果视为无问题。此时您最多支付 €50：价格的其余部分会立即退回您的余额；如果超过 €250，则在我们团队核查后退回。"
+      },
+      "fails": {
+        "q": "如果测试失败怎么办？",
+        "a": "失败或未产生可用结果的测试不收取任何费用，其冻结金额也会被释放。"
+      },
+      "cancel": {
+        "q": "我可以取消测试吗？",
+        "a": "可以。等待中的测试可免费取消。进行中的测试会在约十分钟内停止，您只需为已完成的工作付费，绝不超过其价格。"
+      },
+      "expire": {
+        "q": "我的余额会过期吗？可以退回吗？",
+        "a": "每次充值的有效期为 42 天，我们会在到期前 12 天和 4 天提醒您。客服可以将充值中未使用的部分退回到您的银行卡。"
+      },
+      "read": {
+        "q": "你们能阅读我的报告吗？",
+        "a": "不能。完成的报告使用您的报告密钥封存，只有您的密码短语才能解锁该密钥。员工和客服只能下载密文。测试期间及之后，测试页面会显示发现的标题及其严重程度和端点，以及进度。证据和完整报告只以封存数据包的形式存储。"
+      },
+      "open": {
+        "q": "如何打开我的报告？",
+        "a": "我们会通过邮件发送一个链接和一个 48 小时有效的代码。您可以在浏览器中用该代码和您的密码短语打开报告：登录后打开，或在另一台设备上使用您保存的恢复包打开。需要时可以申请新代码。"
+      },
+      "passphrase": {
+        "q": "如果我忘记了密码短语怎么办？",
+        "a": "我们无法重置它，因为我们从未收到过它。用它封存的报告将无法打开。您可以为今后的报告设置新密钥。"
+      },
+      "own": {
+        "q": "你们如何知道网站属于我？",
+        "a": "测试前，您需要通过 DNS 记录、网站上的文件、meta 标签、发送到该域名角色邮箱的代码或签署的授权书来证明控制权。证明有效期为 90 天，测试开始时会再次核查。"
+      },
+      "subdomains": {
+        "q": "一次验证是否涵盖我的子域名？",
+        "a": "它涵盖确切的域名及其 www 形式。其他子域名需要单独添加和验证。"
+      },
+      "client": {
+        "q": "我可以测试我为客户管理的网站吗？",
+        "a": "可以，但需要所有者的证明：由客户添加 DNS 记录、文件或 meta 标签，或签署一份授权书，由您上传，我们再与签署人确认。"
+      },
+      "duration": {
+        "q": "需要多长时间？",
+        "a": "快速扫描开始后通常需要 {recon}，Pentest 需要 {pentest}，Deep 测试需要 {deep}。等待期间，门户会显示您在队列中的位置和预计开始时间段，测试开始时您会收到电子邮件。Deep 测试的报告会在我们团队审核发现后交付。"
+      }
+    },
+    "severity": {
+      "critical": "严重",
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "info": "信息"
+    },
+    "preview": {
+      "verdict": "结论",
+      "more": "另有 {count} 个发现、修复计划以及经受住考验的部分"
+    },
+    "hero": {
+      "start": "开始评估",
+      "how": "工作原理"
+    },
+    "side": {
+      "title": "我们站在您这一边。",
+      "p1": "迟早会有人试图入侵您的网站。最好由您自己先来。",
+      "p2": "我们像黑客一样测试您的网站。只在您许可的情况下进行，只有您能看到结果，每个问题都附有修复方法。",
+      "p3": "我们不是来吓唬您的。我们希望帮助您在别人发现漏洞之前把它们堵上。"
+    },
+    "method": {
+      "title": "四个步骤，了解工作原理。",
+      "text": "您选择我们测试的内容以及最多愿意花费的金额。您可以在账户中跟踪每一步。"
+    },
+    "team": {
+      "title": "一支训练有素的专属智能体团队。",
+      "text": "每个智能体都只为一项工作而训练，不做其他事情。它们同时处理您的网站，互相传递线索，并由一名主智能体在结果交给您之前再次核查每个结果。点击一个智能体来认识它。"
+    },
+    "evidence": {
+      "title": "每个问题都附有证据。",
+      "p1": "对于每个问题，您都能看到我们做了什么、发生了什么、为什么重要以及如何修复。",
+      "p2": "这是一份针对 {target} 测试的真实报告，{target} 是我们特意构建的不安全测试应用。数据是合成的，发现是真实的。",
+      "cta": "阅读示例报告"
+    },
+    "pricing": {
+      "title": "价格。",
+      "text": "每次测试一个固定价格，不含增值税。测试费用绝不会超过其价格。Pentest 和 Deep 测试包含在 {days} 天内免费复测一次。",
+      "featured": "首选推荐",
+      "from": "起价",
+      "exVat": "不含增值税",
+      "start": "开始",
+      "quote": "索取报价",
+      "footnote": "如需缴纳增值税，Stripe 会在结账时加上。未使用的余额有效期为 42 天。如果我们什么都没发现，您最多支付 €50。"
+    },
+    "sealed": {
+      "title": "只有您能阅读您的报告。",
+      "text": "测试完成后，您的报告会用您自己的密钥锁定。您会通过电子邮件收到一个代码。在您的账户中打开它，或在另一台设备上使用您的恢复包打开。我们无法阅读已存储的报告。",
+      "codeValue": "48 小时",
+      "codeLabel": "代码",
+      "keyValue": "您的密钥",
+      "keyLabel": "无主密钥",
+      "atRestValue": "密文",
+      "atRestLabel": "存储状态"
+    },
+    "ownSites": {
+      "title": "我们只测试属于您的网站。",
+      "text": "测试他人的网站是不允许的。因此，您首先需要通过五种简单方式之一向我们证明网站属于您。测试开始前我们会再次核查。"
+    },
+    "live": {
+      "title": "实时观看您的测试。",
+      "text": "没有黑箱。在智能体工作时，您可以在账户中看到它们正在做什么、目前发现了什么，以及目前已使用了多少费用。您可以随时停止测试。",
+      "b1": "测试运行期间的进度更新",
+      "b2": "测试开始时和报告准备好时发送电子邮件",
+      "b3": "随时停止，只需为已使用的部分付费",
+      "running": "测试已运行 1 小时 12 分钟",
+      "badge": "实时",
+      "used": "目前已使用",
+      "usedOf": "{used} / {total}",
+      "e1": "Mapper 找到 148 个页面和 12 个表单",
+      "e2": "Access 正在测试客户登录",
+      "e3": "联系表单中可能存在薄弱点",
+      "e3tag": "核查中",
+      "e4": "已确认：无需登录即可访问管理页面",
+      "e4tag": "高",
+      "e5": "Injector 正在测试搜索框",
+      "e5tag": "进行中"
+    },
+    "reviews": {
+      "title": "他人对我们的评价。",
+      "text": "与我们一起测试过网站的店主、创始人和开发人员。"
+    },
+    "questions": "常见问题。",
+    "final": {
+      "title": "在别人之前找到您的薄弱点。",
+      "text": "选择套餐，证明网站属于您，获取一份附有修复方法的清晰报告。快速扫描的价格为 {price}。",
+      "start": "开始测试",
+      "talk": "联系我们"
+    }
+  },
+  "scrollFilm": {
+    "pause": "暂停",
+    "play": "自动播放",
+    "captions": {
+      "website": {
+        "title": "这是您的网站。",
+        "text": "互联网上的任何人都能访问它，也就是说，任何人都可能尝试入侵。"
+      },
+      "test": {
+        "title": "我们为您测试。",
+        "text": "在您的许可下，我们的智能体会像黑客一样尝试进入。每个智能体负责检查一个部分。"
+      },
+      "us": {
+        "title": "您始终知道是我们。",
+        "text": "我们的测试流量来自一个固定地址，并带有我们的名称。您的主机服务商可以清楚看到我们做了什么。"
+      },
+      "hosted": {
+        "title": "无论托管在哪里。",
+        "text": "您的网站在哪里运行都没关系，我们都可以测试。"
+      },
+      "own": {
+        "title": "只测试您自己的网站。",
+        "text": "您首先要向我们证明网站属于您。我们绝不测试其他任何内容。"
+      },
+      "checked": {
+        "title": "全面检查。",
+        "text": "登录、表单、页面和设置。我们发现的每个问题在写入报告前都会再次核实。"
+      },
+      "advice": {
+        "title": "清晰的建议。",
+        "text": "针对每个问题：它是什么、有多严重，以及如何修复。"
+      },
+      "read": {
+        "title": "只有您能阅读。",
+        "text": "您的报告是加密锁定的，只有您能打开。每次测试都有一个固定价格。"
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "智能体团队",
+    "agents": {
+      "mapper": {
+        "tag": "侦察员",
+        "text": "找出您网站上的每个页面、表单和隐藏入口，让团队其他成员清楚知道该从哪里查看。",
+        "steps": {
+          "0": "抓取页面、脚本和站点地图",
+          "1": "列出表单、参数和 API 路由",
+          "2": "将地图发布到共享看板"
+        }
+      },
+      "access": {
+        "tag": "门锁测试员",
+        "text": "检查是否有人能进入不该进入的地方：其他客户的数据、管理页面或旧会话。",
+        "steps": {
+          "0": "替换账户和记录 ID",
+          "1": "在没有会话的情况下调用受保护的路由",
+          "2": "重放旧的和已过期的令牌"
+        }
+      },
+      "injector": {
+        "tag": "压力测试员",
+        "text": "在每个字段中填入您的网站意料之外的输入，观察它是否出错或泄露过多信息。",
+        "steps": {
+          "0": "测试表单、请求头和查询参数",
+          "1": "检查 SQL、脚本和模板注入",
+          "2": "始终在您给予的同意范围内操作"
+        }
+      },
+      "impact": {
+        "tag": "证据构建者",
+        "text": "展示攻击者利用薄弱点实际能做到什么，让您知道应优先修复哪些问题。",
+        "steps": {
+          "0": "将多个发现串联成攻击路径",
+          "1": "衡量哪些内容被暴露",
+          "2": "附上请求、响应和修复方法"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "所有者",
+      "CTO": "首席技术官",
+      "Founder": "创始人",
+      "Lead developer": "首席开发人员",
+      "Operations": "运营",
+      "Partner": "合伙人"
+    }
+  },
+  "login": {
+    "metaTitle": "登录 | hackmywebsite.ai",
+    "errors": {
+      "email": "请输入有效的电子邮件地址。",
+      "config": "此服务器尚未设置电子邮件登录。",
+      "rate": "来自此网络的登录请求过多。请等待 {minutes} 分钟后重试。",
+      "send": "暂时无法发送登录邮件。请一分钟后重试。",
+      "undeliverable": "我们不会向此地址发送邮件：之前发往该地址的邮件被退回或被举报为垃圾邮件，因此未发送链接。请用该邮箱写信至 {support}，我们会进行调查。使用其他地址登录会开设一个独立的空账户。",
+      "verification": "该登录链接已失效。链接只能使用一次，并在 {minutes} 分钟后过期。请在下方申请新链接。",
+      "accessDenied": "此账户无法登录。",
+      "default": "登录未成功。请重试。"
+    },
+    "eyebrow": "门户",
+    "title": "登录，查看哪些内容存在暴露风险。",
+    "intro": "使用魔法链接，账户保持简单。您的余额、已验证的域名和评估都集中在一处。我们是好人：我们在您许可的情况下测试您拥有的内容，并且只有您能打开最终报告。",
+    "point1": "通过 DNS 记录、文件、meta 标签或角色邮箱验证您拥有的域名。",
+    "point2": "充值一次即可。测试未用完的部分会退回您的余额。",
+    "point3": "在智能体团队开始工作以及进度更新就绪时收到通知。",
+    "sampleReport": "查看报告示例",
+    "signIn": "登录",
+    "localMode": "本地模式",
+    "sentTo": "如果 {email} 能接收我们的邮件，登录链接正在发送至该地址。",
+    "sentAnon": "如果您输入的地址能接收我们的邮件，登录链接正在发送中。",
+    "sentExpiry": "链接只能使用一次，并在 {minutes} 分钟后过期。",
+    "sentWrong": "不是您的地址？请在下方输入正确的地址。",
+    "sentSpam": "几分钟后仍未收到？请查看垃圾邮件文件夹。每个地址每 {minutes} 分钟最多收到 {limit} 个链接，每天最多 {daily} 个：超出的请求会被直接忽略，不会提示。",
+    "workEmail": "工作邮箱",
+    "enterLocal": "进入本地门户",
+    "sendLink": "发送魔法链接",
+    "localNote": "本地模式会立即让您登录。它只存在于本地部署中。",
+    "mailNote": "我们会通过邮件向您发送一个只能使用一次、{minutes} 分钟后过期的链接。我们只将此地址用于您的账户、通知和交付代码。",
+    "continueNote": "登录后，您将继续前往所请求的页面。",
+    "backToSite": "返回网站",
+    "needHelp": "需要帮助？",
+    "confirm": {
+      "metaTitle": "确认登录 | hackmywebsite.ai",
+      "title": "确认登录",
+      "aboutTo": "您即将登录的账户是",
+      "switching": "此浏览器当前登录的是 {current}。继续操作会切换到上方的账户。",
+      "button": "登录",
+      "note": "链接只能使用一次，并在申请后 {minutes} 分钟过期。不是您申请的？请关闭此页面：在按下按钮之前不会发生任何事情。"
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "确认登录地址 | hackmywebsite.ai",
+    "eyebrow": "登录地址",
+    "invalid": "确认链接只能使用一次，有效期为 {hours} 小时，且仅在其请求未关闭时有效。如果您仍需更改，请登录并在账户页面重新申请。",
+    "refused": {
+      "taken": "此地址已属于某个账户，因此不能成为另一个账户的登录地址。未做任何更改。若要在那里使用此地址，必须先关闭其所属的账户。或者选择其他地址。",
+      "staffAddress": "此地址不能成为客户账户的登录地址。未做任何更改。"
+    },
+    "done": {
+      "addressConfirmed": "地址已确认",
+      "changeConfirmed": "更改已确认",
+      "ready": "两个地址均已确认。接下来由我们的员工完成更改。完成后，两个地址都会收到邮件。在此之前，请使用您当前的地址登录。",
+      "new": "此地址已确认。此更改还需要账户当前登录地址的确认：我们已向其发送了链接。",
+      "old": "已从您当前的地址确认此更改。还需要新地址的确认：我们已向其发送了链接。"
+    },
+    "rateTitle": "尝试次数过多",
+    "rateText": "来自此网络的确认尝试过多。请等待几分钟后再次打开链接。",
+    "refusedTitle": "此地址无法使用",
+    "invalidTitle": "此链接已失效",
+    "openAccount": "打开您的账户",
+    "newTitle": "确认您的新登录地址",
+    "newIntro": "您即将确认此地址属于您：",
+    "newBody": "我们的员工完成更改后，它将成为账户 {old} 的登录地址。在此之前不会有任何变化。",
+    "newButton": "确认此地址",
+    "notAsked": "不是您申请的？请关闭此页面：在按下按钮之前不会发生任何事情。",
+    "oldTitle": "确认更改您的登录地址",
+    "oldIntro": "您即将确认您账户的登录地址",
+    "oldBody": "可以更改为 {new}。在新地址也得到确认并由我们的员工完成更改之前，不会有任何变化。",
+    "oldButton": "确认更改",
+    "oldNotAsked": "不是您申请的？请关闭此页面并写信至 {abuse}：在按下按钮之前不会发生任何事情。"
+  },
+  "packages": {
+    "retestLine": "测试完成后 {days} 天内可对同一域名免费复测一次",
+    "from": "{price} 起",
+    "testLabel": "{host} 的{test}",
+    "RECON": {
+      "name": "快速扫描",
+      "testName": "快速扫描",
+      "summary": "绘制网站外部结构并进行轻量检查，不进行漏洞利用。",
+      "contents": {
+        "0": "网站对外暴露的页面、路由和端点地图",
+        "1": "对访问控制和输入处理进行轻量检查，只使用只读请求（GET、HEAD 和 OPTIONS）",
+        "2": "不利用任何漏洞，不更改网站上的任何内容",
+        "3": "封存的最终报告"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "智能体团队以只读方式主动测试访问控制、注入、会话、API 和业务逻辑。",
+      "contents": {
+        "0": "完整的智能体团队，不更改网站上的数据",
+        "1": "经过验证的发现：每个高危和严重结论在写入报告前都会被复现",
+        "2": "封存的最终报告",
+        "3": "测试完成后 {days} 天内可对同一域名免费复测一次"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep 测试",
+      "summary": "包含 Pentest 的全部内容，并在您同意后，在智能体自行创建的测试对象上证明影响。",
+      "contents": {
+        "0": "Pentest 的全部内容",
+        "1": "影响证明：智能体可以更改其自行创建的对象，并将其还原",
+        "2": "仅在您明确同意进行更改数据的测试时",
+        "3": "在报告发布给您之前，我们团队的一名成员会审核每个发现，复测也是如此",
+        "4": "随发布的报告附上一个链接，可预约与我们通话讨论报告",
+        "5": "测试完成后 {days} 天内可对同一域名免费复测一次"
+      }
+    },
+    "onRequest": {
+      "name": "更大规模或定期测试",
+      "priceLabel": "按需报价",
+      "summary": "多个域名或定期测试，需先与我们商定。",
+      "contents": {
+        "0": "多个域名",
+        "1": "定期测试"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "测试期间的进度更新",
+    "RECON": {
+      "includes": {
+        "0": "路由和端点地图",
+        "1": "认证边界",
+        "2": "测试期间的进度更新",
+        "3": "封存的最终报告"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Recon 的全部覆盖范围",
+        "1": "只读漏洞利用",
+        "2": "测试期间的进度更新",
+        "3": "封存的最终报告"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "完整智能体团队",
+        "1": "经同意后对自建对象进行写入",
+        "2": "测试期间的进度更新",
+        "3": "封存的最终报告"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 至 €99",
+        "typical": "1 至 3 小时"
+      },
+      "100-249": {
+        "label": "€100 至 €249",
+        "typical": "2 至 6 小时"
+      },
+      "250-499": {
+        "label": "€250 至 €499",
+        "typical": "4 至 12 小时"
+      },
+      "500-999": {
+        "label": "€500 至 €999",
+        "typical": "12 至 24 小时"
+      },
+      "1000-4999": {
+        "label": "€1,000 至 €4,999",
+        "typical": "1 至 3 个工作日"
+      },
+      "5000+": {
+        "label": "€5,000 及以上",
+        "typical": "5 至 10 个工作日"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "示例报告 | hackmywebsite.ai",
+    "metaDescription": "一份真实的 hackmywebsite.ai 报告，测试对象是 PixelDrop，一个特意构建的不安全测试应用。每个发现都附有证据、通俗的风险说明和修复方法。",
+    "eyebrow": "示例报告",
+    "title": "{target} 安全评估",
+    "date": "日期",
+    "runTime": "运行时长",
+    "agents": "智能体",
+    "agentSteps": "智能体步骤",
+    "disclaimer": "这是一份真实报告，为网页展示做了删减。测试目标是我们特意构建的不安全实验应用，因此其中没有真实的客户数据。密码、令牌和可用的攻击字符串均被有意略去。",
+    "verdict": "结论",
+    "rawNote": "智能体共记录了 {raw} 个原始发现。合并重复项并根据证据核查每项结论后，剩下 {total} 个报告条目。",
+    "findingsLabel": "发现",
+    "findingsTitle": "我们发现了什么",
+    "findingsLead": "每个发现都说明了位置、我们看到了什么、为什么重要以及如何修复。“已确认”表示智能体已通过真实的请求和响应证明了它。“疑似”表示存在迹象，但证据尚不完整。",
+    "status": {
+      "confirmed": "已确认",
+      "suspected": "疑似"
+    },
+    "severity": {
+      "critical": "严重",
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "info": "信息"
+    },
+    "whatWeSaw": "我们看到了什么",
+    "whyItMatters": "为什么重要",
+    "howToFix": "如何修复",
+    "defaultRisk": "单独来看影响不大，但会帮助攻击者找到更大的漏洞。",
+    "proof": "证据（以演示查看者账户登录）",
+    "planLabel": "修复计划",
+    "planTitle": "按顺序要做的事",
+    "planLead": "报告将发现转化为一份计划。列表最前面的事项会堵住可导致网站被完全接管的路径。",
+    "effort": {
+      "small": "工作量小",
+      "medium": "工作量中等",
+      "large": "工作量大"
+    },
+    "heldLabel": "经受住考验的部分",
+    "heldTitle": "已经做得好的地方",
+    "heldLead": "一份好的报告也会告诉您哪些地方不必再担心。以下检查已经尝试并通过。",
+    "limitsLabel": "局限",
+    "limitsTitle": "本报告未涵盖的内容",
+    "ctaTitle": "想为您自己的网站获取这样的报告吗？",
+    "ctaText": "您的报告使用您的密钥封存，只有您能打开。",
+    "ctaButton": "开始评估",
+    "data": {
+      "meta": {
+        "targetNote": "我们特意构建的不安全文件分享应用。仅含合成数据。",
+        "date": "2026 年 11 月 10 日",
+        "duration": "20 分钟"
+      },
+      "verdict": {
+        "title": "严重暴露。不能按现状继续运行。",
+        "lede": "该网站允许陌生人做的事情太多了。一个从未登录的访客就能读取文件和员工密码，并由此接管管理员账户。",
+        "nextTitle": "从这里开始：关闭下载链接",
+        "nextText": "这是最危险的漏洞，因为陌生人只需一个请求就能拿到完整的源代码。请今天就修复，然后用双重编码的路径复测。"
+      },
+      "findings": {
+        "F01": {
+          "title": "任何账户都能读取所有私密文件",
+          "seen": "用普通账户登录，修改链接中的数字，就能打开别人的文件。应用从不检查文件归谁所有。",
+          "risk": "拥有免费账户的陌生人可以读取所有私密文件，包括管理员的文件。如果这些文件包含个人数据，根据 GDPR 这属于需要上报的数据泄露。",
+          "fix": "对每个文件请求检查所有权，否则返回 403 或 404。用两个账户互相尝试打开对方的文件来复测。",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "匿名访客可以读取服务器上的任何文件",
+          "seen": "下载链接接受可以跳出文件夹的路径。无需登录，一个请求就能返回密钥文件和应用源代码。",
+          "risk": "源代码中包含员工密码，因此仅这一个漏洞就能打开管理员账户。",
+          "fix": "只对路径解码一次，正确解析，并且只提供文件夹内的文件。用双重编码的路径和一个普通文件复测。",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "三步从匿名访客变成完全管理员",
+          "seen": "首先，陌生人读取源代码，其中包含明文密码。利用这些密码，他们以管理员身份登录并能看到一切。",
+          "risk": "攻击者以管理员身份行事，可以读取所有文件和审计日志。",
+          "fix": "更换所有密码并将其移出代码。然后确认旧密码已被拒绝。",
+          "where": "/login 和 /admin"
+        },
+        "F04": {
+          "title": "受限文件夹换一种写法就能打开",
+          "seen": "应用以纯文本方式比较文件夹名称，因此同一路径稍作不同的写法就能通过。无需登录。",
+          "risk": "本应仅供安全团队使用的文件被公开，而被拒绝访问的反而是管理员。",
+          "fix": "在访问检查前先规范化路径，有疑问时默认拒绝。用多种写法在登录和未登录状态下复测。",
+          "where": "/download，内部文件夹"
+        },
+        "F05": {
+          "title": "员工密码保存在源代码中",
+          "seen": "三个密码以明文形式存放在一个源文件中，而下载漏洞可以获取该文件。",
+          "risk": "任何读到该文件的人都能以编辑或管理员身份登录。",
+          "fix": "将机密信息移到服务器配置中，并且绝不提供源文件。确认旧值已失效。",
+          "where": "应用源文件"
+        },
+        "F06": {
+          "title": "入侵者不留痕迹，且无法被移除",
+          "seen": "审计日志是一个固定列表，因此登录不会向其中添加任何内容。会话无法集中撤销。",
+          "risk": "您不会察觉到入侵，也无法将入侵者拒之门外，即使更改密码也不行。",
+          "fix": "将每次登录和文件读取写入真正的日志，并增加一次性结束某个账户所有会话的方法。",
+          "where": "审计日志和会话"
+        },
+        "F07": {
+          "title": "有效的登录信息被公开",
+          "seen": "一个公开文件中包含真实的登录信息，公开 API 也重复返回了这些信息。",
+          "fix": "删除该文件并更换密码。确认旧密码已被拒绝。",
+          "where": "一个公开文件和 /api/files"
+        },
+        "F08": {
+          "title": "受限文件的名称对陌生人可见",
+          "seen": "匿名访客可以看到受限文件的名称和大小，而访问检查只比较该名称。",
+          "fix": "在公开响应中排除受限文件，并确认该名称不再出现在 API 中。",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "表单没有防范跨站请求的保护",
+          "seen": "上传表单没有自己的令牌，而注销通过一个普通链接完成，其他网站也可以触发。",
+          "fix": "为每个表单添加令牌，并将注销改为 POST 请求。用复制到其他网站上的表单复测。",
+          "where": "/upload 和 /logout"
+        },
+        "F10": {
+          "title": "会话令牌出现在登录响应中",
+          "seen": "登录后，应用在响应正文中返回会话令牌，这使 HttpOnly Cookie 的保护失效。",
+          "fix": "只在 HttpOnly Cookie 中设置令牌，并确认响应中不再包含它。",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "密码猜测次数不受限制",
+          "seen": "失败尝试后，应用从不减慢或停止，因此可以无限次猜测密码。",
+          "fix": "按账户和按地址限制尝试次数。连续输入十次错误密码进行复测。",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "任何账户都能添加记录，但没人能删除",
+          "seen": "每个账户都能添加行，却无法编辑或删除，因此错误的输入会永远保留。",
+          "fix": "限制谁可以添加，并构建带有适当权限的编辑和删除功能。",
+          "where": "/upload 和管理后台"
+        },
+        "F13": {
+          "title": "robots.txt 暴露了隐藏文件夹",
+          "seen": "robots.txt 列出了内部和机密文件夹以及下载端点。",
+          "fix": "从 robots.txt 中删除内部文件夹。",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "错误消息暴露了哪些文件存在",
+          "seen": "下载失败后的错误消息因情况而异，这让陌生人得知某个文件或文件夹是否存在。",
+          "fix": "返回一条固定的错误消息。用一个存在的文件和一个不存在的文件复测。",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "健康检查页面泄露技术细节",
+          "seen": "健康检查页面会告诉任何人正在运行哪个服务及其版本。",
+          "fix": "将健康检查页面限制为仅供内部监控使用。",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "今天",
+          "items": {
+            "0": "关闭下载链接",
+            "1": "对每个文件检查所有者",
+            "2": "更换所有密码",
+            "3": "真正关闭受限文件夹",
+            "4": "建立真正的日志记录和紧急停止功能"
+          }
+        },
+        "1": {
+          "when": "本周",
+          "items": {
+            "0": "删除已公开的登录信息",
+            "1": "隐藏受限文件的名称",
+            "2": "保护表单免受跨站请求",
+            "3": "从登录响应中移除令牌",
+            "4": "限制登录尝试次数",
+            "5": "限制添加记录并允许清理"
+          }
+        },
+        "2": {
+          "when": "本月",
+          "items": {
+            "0": "清理 robots.txt",
+            "1": "使用一条固定的错误消息",
+            "2": "将健康检查页面限制为仅供内部监控"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "上传时会校验文件名",
+          "proof": "带点或斜杠的名称返回 400"
+        },
+        "1": {
+          "title": "无法通过下载链接注入脚本",
+          "proof": "脚本标签会被编码后返回"
+        },
+        "2": {
+          "title": "登录时会话会被更新",
+          "proof": "登录前的令牌返回 401"
+        },
+        "3": {
+          "title": "注销确实会结束会话",
+          "proof": "重放旧令牌返回 401"
+        },
+        "4": {
+          "title": "通过 API 编辑和删除已被关闭",
+          "proof": "PUT、PATCH 和 DELETE 返回 404"
+        },
+        "5": {
+          "title": "登录表单中不存在 SQL 注入",
+          "proof": "每次注入尝试都得到相同的 401"
+        },
+        "6": {
+          "title": "不信任角色请求头",
+          "proof": "伪造的管理员角色请求头返回 403"
+        },
+        "7": {
+          "title": "简单的路径技巧已被拦截",
+          "proof": "单次编码的路径遍历返回 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "测试环境",
+          "text": "本次测试使用的是含合成数据的实验应用，不涉及任何真实客户数据。"
+        },
+        "1": {
+          "title": "本报告中没有机密信息",
+          "text": "密码和令牌已被略去，因为打印出来会使其再次扩散。"
+        },
+        "2": {
+          "title": "测试上传的文件仍然存在",
+          "text": "实验环境中仍有少量测试文件待处理。"
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai 只为已证明控制其网站的所有者进行安全评估。证据和报告内容绝不会通过邮件发送。",
+      "contact": "如有疑问：{support}。没想到会收到这封邮件，或看到了您未请求的流量？{where}",
+      "contactWhere": "{email} 或 {url}",
+      "buttonHelp": "按钮无法使用？请将此链接复制到浏览器中："
+    },
+    "signIn": {
+      "subject": "您的 hackmywebsite.ai 登录链接",
+      "title": "登录 hackmywebsite.ai",
+      "body": "请使用下面的按钮登录。该链接只能使用一次，{minutes} 分钟后失效。",
+      "ignore": "如果这不是您请求的，请忽略此邮件：没有链接，任何人都无法进入账户。打开链接只会显示一个确认页面。在该页面点击“登录”才会让您登录；如果这是我们首次见到的地址，账户也会在此时创建。",
+      "cta": "登录"
+    },
+    "accountDeletionScheduled": {
+      "subject": "您的账户已安排删除",
+      "title": "您的账户已安排删除",
+      "staffLogged": "我们的支持团队已记录删除您账户的请求。",
+      "whatHappens": "在此之前不会删除任何内容，新的评估和充值将暂停。删除前，我们的工作人员会检查进行中的测试、滥用案件和发票，并决定如何处理您未使用的额度：如果没有未结的滥用案件，{threshold} 或以上的已购额度将退回您的银行卡，否则将被没收。请在该日期前下载您想保留的报告。",
+      "notYou": "如果这不是您请求的，请登录，在“账户”页面取消删除，并联系 {abuse}。",
+      "cta": "打开您的账户"
+    },
+    "accountDeletionCancelled": {
+      "subject": "您账户的删除已取消",
+      "title": "您账户的删除已取消",
+      "body": "您的账户保持不变。新的评估和充值已恢复可用。",
+      "notYou": "如果不是您自己取消的，请联系 {abuse}。",
+      "cta": "打开您的账户"
+    },
+    "accountDeleted": {
+      "subject": "您的账户已被删除",
+      "title": "您的账户已被删除",
+      "body": "您的账户已被删除。发票依税法保留；安全日志保留两年。您的报告已被删除。"
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "确认您在 hackmywebsite.ai 的新登录地址",
+        "title": "确认您的新登录地址",
+        "body": "有人请求将某个 hackmywebsite.ai 账户的登录地址更改为此地址。请使用下面的按钮确认此邮箱属于您。该链接只能使用一次，{hours} 小时后失效。",
+        "next": "目前还没有任何变化：确认后由我们的工作人员完成更改，完成时您会在此收到邮件。如果这不是您请求的，请忽略此邮件。",
+        "cta": "确认此地址"
+      },
+      "confirmOld": {
+        "subject": "确认更改您的登录地址",
+        "title": "确认更改您的登录地址",
+        "body": "我们的支持团队记录了一项请求，要将您 hackmywebsite.ai 账户的登录地址更改为 {address}。请使用下面的按钮确认这是您的请求。该链接只能使用一次，{hours} 小时后失效。",
+        "next": "在您于此处确认且新地址也得到确认之前，不会有任何变化。如果这不是您请求的，请忽略此邮件并联系 {abuse}。",
+        "cta": "确认更改"
+      },
+      "requested": {
+        "subject": "有人请求更改您的登录地址",
+        "title": "有人请求更改您的登录地址",
+        "body": "{date}，一个已登录您账户的浏览器请求将您账户的登录地址更改为 {address}。在新地址得到确认且我们的工作人员完成更改之前，不会有任何变化。",
+        "notYou": "如果不是您本人，请登录，在“账户”页面取消更改并退出登录（这会结束所有会话），然后联系 {abuse}。",
+        "cta": "打开您的账户"
+      },
+      "changed": {
+        "subject": "您账户的登录地址已更改",
+        "title": "您的登录地址已更改",
+        "body": "您账户的登录地址已于 {date} 更改为 {address}。如果不是您本人，请联系 {abuse}。"
+      },
+      "welcome": {
+        "subject": "这现在是您账户的登录地址",
+        "title": "您的登录地址已更改",
+        "body": "自 {date} 起，这是您 hackmywebsite.ai 账户的登录地址。今后登录链接、通知和报告代码都会发送到这里。",
+        "next": "账户的所有会话均已结束：请使用此地址重新登录。您的余额、域名、测试、报告和发票都保留在账户中。已开具的发票不会更改，下次充值将使用您在结账时填写的账单信息。",
+        "cta": "登录"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "报告已在审核后发布：{host}",
+      "title": "您的报告已发布",
+      "reviewed": "我们团队的一名成员已审核{retest, select, yes {您对 {host} 的 {name} 免费复测} other {您对 {host} 的 {name}}}的发现结果，封存报告现已向您发布。",
+      "code": "用于打开报告的 48 小时代码会通过另一封标题为“{host} 的封存报告已就绪”的邮件发送。您可以在浏览器中用报告密码短语打开报告。",
+      "call": "如需与我们一起查看报告，请预约关于此报告的通话：使用下面的按钮，或发送邮件至 {support}，主题为“{subject}”。",
+      "cta": "预约关于此报告的通话"
+    },
+    "verificationCode": {
+      "subject": "{host} 的验证码",
+      "title": "有人请求验证 {host}",
+      "asked": "{requester} 请求 hackmywebsite.ai 验证对 {host} 的控制权。此消息发送到 {mailbox}，因为它是该域名的角色邮箱。",
+      "expires": "验证码将在 {minutes} 分钟后失效。",
+      "meaning": "在 hackmywebsite.ai 门户中输入此验证码，即确认 {requester} 可以订购针对 {host} 的主动安全测试。此类测试包括对网站的真实攻击尝试。",
+      "share": "请勿分享此验证码。只有当 {requester} 有权代表您的组织授权对 {host} 进行安全测试时，才将其提供给对方。",
+      "unexpected": "如果您没有预料到此消息，请不要做任何操作。没有验证码就不会进行任何测试。您可以向 {abuse} 举报。",
+      "codeLabel": "验证码"
+    },
+    "reportReady": {
+      "subject": "{host} 的封存报告已就绪",
+      "subjectReissue": "{host} 的新交付代码",
+      "title": "您的封存报告已就绪",
+      "titleReissue": "新的交付代码已就绪",
+      "sealed": "对 {host} 的评估已完成，其报告已使用您的报告密钥封存。",
+      "codeValid": "此邮件中的代码可在 {until} 之前打开交付页面，可使用 {downloads} 次。",
+      "needKey": "要阅读报告，您还需要报告密码短语和报告密钥：以账户所有者身份登录，或加载您保存的恢复包文件。",
+      "neverShare": "支持人员绝不会向您索要报告密码短语。请勿分享。",
+      "codeLabel": "48 小时交付代码",
+      "cta": "打开交付页面"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "打开评估",
+      "wallet": "打开您的余额",
+      "domains": "打开您的域名",
+      "reportKey": "打开您的报告密钥",
+      "delivery": "打开交付页面",
+      "notifications": "打开您的通知",
+      "portal": "打开门户"
+    },
+    "accountDeletionScheduled": {
+      "title": "已安排删除账户",
+      "body": "您的账户计划于 {date} 删除。请在此之前登录以取消。"
+    },
+    "accountDeletionCancelled": {
+      "title": "账户删除已取消",
+      "body": "您的账户保持不变。"
+    },
+    "emailChangeConfirmed": {
+      "title": "新登录地址已确认",
+      "body": "接下来由我们的工作人员完成登录地址的更改。完成后两个地址都会收到邮件。"
+    },
+    "emailChangeApplied": {
+      "title": "登录地址已更改",
+      "body": "您账户的登录地址现在是 {address}。"
+    },
+    "deepReviewStarted": {
+      "title": "{host} 的专家审核已开始",
+      "body": "{retest, select, yes {您对 {host} 的 {name} 免费复测} other {您对 {host} 的 {name}}}已完成，其报告已使用您的报告密钥封存。我们团队的一名成员正在审核发现结果，之后才会向您发布报告。报告发布时，您会收到附有打开代码的消息。"
+    },
+    "deepReviewReleased": {
+      "title": "报告已在审核后发布：{host}",
+      "body": "我们团队的一名成员已审核{retest, select, yes {您对 {host} 的 {name} 免费复测} other {您对 {host} 的 {name}}}的发现结果，报告已向您发布。打开报告的代码将通过电子邮件发送。如需与我们一起查看报告，请在测试页面预约通话。"
+    },
+    "retestQueued": {
+      "title": "复测已排队",
+      "body": "您对 {host} 的免费复测已在队列中。{queue} 这是您的{hasDay, select, yes {于 {day} 完成的} other {}} {name} 所包含的复测，因此不会冻结或扣费。测试开始时我们会通知您。"
+    },
+    "walletActionTopup": {
+      "title": "余额已充值",
+      "body": "{amount} 已添加到您的余额。未使用的额度将在 42 天后过期。"
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "我们发往您地址的邮件被举报为垃圾邮件",
+      "body": "我们已停止向 {address} 发送邮件：登录链接、验证码和通知将无法送达。如果这是误操作，请写信至 {support}。"
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} 将我们的邮件举报为垃圾邮件",
+      "body": "我们不会再向该地址发送邮件。请仅使用您控制的邮箱来证明域名所有权。"
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "发往您地址的邮件被退回",
+      "body": "发往 {address} 的邮件因无法投递而被退回，因此我们已停止向其发送邮件。登录链接和验证码无法送达该地址。请从可用的地址写信至 {support}。"
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "发往 {address} 的邮件被退回",
+      "body": "该邮箱不接收我们的邮件，因此不会再收到我们的邮件。请选择其他邮箱或其他验证方式。"
+    },
+    "emailDeliveryFailed": {
+      "title": "发往 {address} 的邮件未送达",
+      "body": "接收方邮件服务器这次没有接收该邮件。如果其中包含验证码，请重新获取。"
+    },
+    "orderQueued": {
+      "title": "评估已排队",
+      "body": "{paid, select, yes {您支付的 {amount} 已到账。} other {}}{host} 已在队列中。{queue, select, held {此测试因滥用处理团队的审核而暂停。等待期间冻结金额保持不变，不会扣费。} parked {此测试正在等待其域名的新所有权证明。它在队列中的位置保留 7 天。} blockedKey {此测试尚无法开始：您的账户没有报告密码短语，而报告必须用它封存。设置密码短语后测试会自动开始。如果未设置，7 天后将免费取消。} blockedProof {我们暂时无法检查该域名的所有权证明，会继续尝试。测试保留其位置，检查恢复后即开始。} waiting {正在等待工作节点。} offline {队列中第 {position} 位，共 {total} 位。预计开始时间：扫描器离线期间未知。您的位置会保留。} soon {队列中第 {position} 位，共 {total} 位。预计开始时间：工作节点接手后立即开始，通常在一分钟内。} other {队列中第 {position} 位，共 {total} 位。预计开始时间：{eta}后。}} 测试开始时我们会通知您。"
+    },
+    "orderFailed": {
+      "title": "您对 {host} 的 {test} 无法开始",
+      "body": "您支付的 {amount} 已在您的余额中。{reason, select, domain {该域名已不再为您的账户验证。} expired {该域名的所有权证明已过期。请先重新验证域名。} hold {您的账户或此域名正在接受滥用处理团队的审核，审核结束前无法开始新测试。} key {您的账户没有报告密码短语，因此无法封存报告。请先设置一个。} deletion {您的账户已安排删除。请先在“账户”页面取消删除。} balance {在此测试排队之前，这笔付款的额度已被用于另一项测试。} refunded {在测试排队之前，这笔付款已被退款。} other {排队时我们这边出了问题。}} 问题解决后，请在“新建评估”中重新开始测试：届时将从您的余额扣款，无需再次付款。"
+    },
+    "paymentTopup": {
+      "title": "余额已充值",
+      "body": "{amount} 已添加到您的余额。未使用的额度将在 42 天后过期。"
+    },
+    "paymentCreditRemoved": {
+      "title": "额度已移除",
+      "body": "已从您的余额中移除 {amount} 未使用额度。"
+    },
+    "walletExpired": {
+      "title": "额度已过期",
+      "body": "{amount} 未使用额度已超过 42 天，已从您的余额中移除。"
+    },
+    "walletExpiring": {
+      "title": "{days, plural, other {额度将在 # 天后过期}}",
+      "body": "您预付额度中的 {amount} 将于 {date} 过期。请在此之前排队一项评估以使用它。"
+    },
+    "walletRefundFailed": {
+      "title": "退款无法发送",
+      "body": "{amount} 无法退回您的银行卡。{back, select, yes {{restored} 已退回您的余额。} other {}} 请发送邮件至 {support}，我们会安排其他方式。"
+    },
+    "walletRefundSent": {
+      "title": "退款已发送",
+      "body": "{amount} 未使用额度正在退回您的银行卡{vat, select, yes {，含您支付的增值税共 {card}} other {}}。到账速度由您的银行决定。"
+    },
+    "walletPaymentRefunded": {
+      "title": "付款已退款",
+      "body": "一笔充值中的 {card} 已退回您的银行卡。已从您的余额中移除 {removed} 未使用额度。"
+    },
+    "walletCleanCreditAdded": {
+      "title": "已添加干净结果退款",
+      "body": "我们检查了您评估的干净结果。{amount} 已退回您的余额。"
+    },
+    "walletCleanCreditDeclined": {
+      "title": "未发放干净结果退款",
+      "body": "我们检查了您评估的干净结果，未发放 {amount} 的退款。请发送邮件至 {support}，我们会与您一起查看。"
+    },
+    "walletAdjustmentAdded": {
+      "title": "支持团队向您的余额添加了 {amount}",
+      "body": "我们的支持团队向您的余额添加了 {amount}，可使用 42 天。给出的原因：{reason}{period, select, yes {。} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "支持团队从您的余额中移除了 {amount}",
+      "body": "我们的支持团队从您的余额中移除了 {amount}。给出的原因：{reason}{period, select, yes {。} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "{host} 的报告已撤回",
+      "body": "我们的滥用处理团队撤回了您对 {host} 的评估{finished, select, yes {（完成于 {date}）} other {}}的封存报告。封存文件及其交付代码已删除，因此报告无法再打开。原因：{why} 有关问题请联系：{support}。"
+    },
+    "runCancelled": {
+      "title": "{host} 的评估已取消"
+    },
+    "runInconclusive": {
+      "title": "{host} 的评估无定论"
+    },
+    "runFailed": {
+      "title": "{host} 的评估失败"
+    },
+    "runRestarted": {
+      "title": "您对 {host} 的评估正在重新开始",
+      "body": "您的测试在完成前因我们这边的原因中断。它已回到队列，排在较新的测试之前，并将从头重新开始。中断的那次尝试不收费。"
+    },
+    "runCancelRequested": {
+      "title": "已请求取消 {host}",
+      "body": "已通知工作节点停止。到目前为止完成的工作会收费，其余冻结金额会在其确认后立即释放，最迟十分钟内。"
+    },
+    "runCancelRequestedRetest": {
+      "title": "已请求取消 {host}",
+      "body": "已通知工作节点停止，复测会在其确认后立即结束，最迟十分钟内。复测免费，因此不收取任何费用。"
+    },
+    "runHold": {
+      "title": "您对 {host} 的评估因审核而暂停",
+      "body": "我们的滥用处理团队正在调查此测试。扫描器已被通知停止，测试回到队列，等待审核结束。中断的尝试不收费，您余额上的冻结保持不变。如有疑问：{support}。"
+    },
+    "runHoldRetest": {
+      "title": "您对 {host} 的评估因审核而暂停",
+      "body": "我们的滥用处理团队正在调查此测试。扫描器已被通知停止，测试回到队列，等待审核结束。中断的尝试不收费。如有疑问：{support}。"
+    },
+    "runKill": {
+      "title": "您对 {host} 的评估因审核而停止",
+      "body": "我们的滥用处理团队已停止此测试。它将在十分钟内结束，且不会再次开始。结束后您会收到一条消息，说明收费情况。如有疑问：{support}。"
+    },
+    "runHoldBeforeStart": {
+      "title": "您对 {host} 的评估因审核而暂停",
+      "body": "我们的滥用处理团队正在测试开始前对其进行调查。它保留在队列中的位置和冻结金额，等待期间不收费。您可以免费取消。如有疑问：{support}。"
+    },
+    "runBackAfterReview": {
+      "title": "您对 {host} 的评估已回到队列",
+      "body": "审核已完成，测试保留其排队位置。轮到时即开始。"
+    },
+    "runBackAfterVerification": {
+      "title": "您对 {host} 的评估已回到队列",
+      "body": "域名已重新验证。测试保留了其排队位置，轮到时即开始。"
+    },
+    "runVerificationNeeded": {
+      "title": "请重新验证 {host} 以开始您的评估"
+    },
+    "runPublicAddressNeeded": {
+      "title": "请将 {host} 指向公网地址以开始您的评估"
+    },
+    "runReportKeyMissing": {
+      "title": "请设置报告密码短语以开始您对 {host} 的评估",
+      "body": "您的测试已排到下一个，但无法开始：报告必须用您的报告密钥封存，而您还没有密钥。设置密码短语后测试会自动开始。如果未设置，7 天后将免费取消。"
+    },
+    "runStarted": {
+      "title": "您的评估已开始"
+    },
+    "runBriefing": {
+      "title": "{host} 的进度更新 {seq} 已就绪",
+      "body": "预算用到 {pct}% 时已有 {count, plural, other {# 项发现}}。打开评估查看当前快照。简报为初步结果。"
+    },
+    "runFinishedNoCode": {
+      "title": "{host} 的测试已完成",
+      "body": "评估已完成，报告已封存。交付代码暂时无法发送。请打开测试并选择“通过邮件发送新代码”。"
+    },
+    "verificationVerified": {
+      "title": "{host} 已验证"
+    },
+    "verificationRevoked": {
+      "title": "{host} 的验证已撤销"
+    },
+    "verificationExpired": {
+      "title": "{host} 的验证已过期"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, other {{host} 的验证将在 # 天后过期}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "{host} 的邮箱验证码已暂停",
+      "body": "24 小时内为 {host} 输入了 {tries} 次错误验证码，因此在所有账户中，其邮箱验证码暂停至 {until}。可能有人在猜测验证码。您仍可通过 DNS 记录、文件或 meta 标签进行验证，并可在“域名”页面完全关闭 {host} 的邮箱验证码。"
+    },
+    "verificationManualReceived": {
+      "title": "已收到 {host} 的签署授权书",
+      "body": "我们的工作人员会在做出决定前通过其他渠道确认签署人。做出决定后，您会收到通知和邮件。"
+    },
+    "verificationManualRejected": {
+      "title": "{host} 的签署授权书未被接受",
+      "body": "我们的工作人员审核了您为 {host} 上传的签署授权书，未予接受。原因：{note}{period, select, yes {。} other {}} 您可以上传新文件，或通过 DNS 记录、网站上的文件、meta 标签或角色邮箱证明控制权。"
+    },
+    "reportKeyReplaced": {
+      "title": "您的报告密钥已更换",
+      "body": "新报告将使用新密钥封存。此前封存的报告仍以旧密钥封存，需用旧密码短语打开。如果这不是您操作的，请立即联系支持团队。"
+    },
+    "reportReady": {
+      "title": "{host} 的封存报告已就绪",
+      "body": "测试 {runId} 已封存。请使用通过电子邮件发送的 48 小时代码，然后用您的报告密码短语解密。"
+    },
+    "reportReissued": {
+      "title": "{host} 的新交付代码",
+      "body": "测试 {runId} 已封存。请使用通过电子邮件发送的 48 小时代码，然后用您的报告密码短语解密。"
+    },
+    "deliveryLocked": {
+      "title": "{host} 的交付代码已锁定",
+      "body": "{host} 报告的交付代码已被错误输入 {attempts} 次，现已失效。封存的报告本身未受影响。请在测试页面申请新代码：它会附带新链接，因此旧链接对任何人都没有用处。如果错误的代码不是您输入的，说明有人拥有旧链接。没有代码和您的密码短语，他们无法打开任何内容。"
+    },
+    "reportKeyNeeded": {
+      "title": "设置报告密码短语",
+      "body": "对 {host} 的评估已完成。设置报告密码短语后，报告会立即用您的新密钥封存。"
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "此测试因滥用处理团队的审核而暂停。等待期间冻结金额保持不变，不会扣费。",
+      "parked": "此测试正在等待其域名的新所有权证明。它在队列中的位置保留 7 天。",
+      "blockedKey": "此测试尚无法开始：您的账户没有报告密码短语，而报告必须用它封存。设置密码短语后测试会自动开始。如果未设置，7 天后将免费取消。",
+      "blockedProof": "我们暂时无法检查该域名的所有权证明，会继续尝试。测试保留其位置，检查恢复后即开始。",
+      "waiting": "正在等待工作节点。",
+      "place": "队列中第 {position} 位，共 {total} 位。",
+      "offline": "{place} 预计开始时间：扫描器离线期间未知。您的位置会保留。",
+      "soon": "{place} 预计开始时间：工作节点接手后立即开始，通常在一分钟内。",
+      "eta": "{place} 预计开始时间：{eta}后。"
+    },
+    "duration": {
+      "minute": "{value, plural, other {# 分钟}}",
+      "hour": "{value, plural, other {# 小时}}",
+      "day": "{value, plural, other {# 天}}",
+      "minuteRange": "{low} 至 {value, plural, other {# 分钟}}",
+      "hourRange": "{low} 至 {value, plural, other {# 小时}}",
+      "dayRange": "{low} 至 {value, plural, other {# 天}}",
+      "range": "{low} 至 {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "该域名已不再为您的账户验证。",
+      "expired": "该域名的所有权证明已过期。请先重新验证域名。",
+      "hold": "您的账户或此域名正在接受滥用处理团队的审核，审核结束前无法开始新测试。",
+      "key": "您的账户没有报告密码短语，因此无法封存报告。请先设置一个。",
+      "deletion": "您的账户已安排删除。请先在“账户”页面取消删除。",
+      "balance": "在此测试排队之前，这笔付款的额度已被用于另一项测试。",
+      "refunded": "在测试排队之前，这笔付款已被退款。",
+      "error": "排队时我们这边出了问题。"
+    },
+    "testFallback": "测试"
+  },
+  "tax": {
+    "vat": "{subtotal}，另加增值税 {tax}",
+    "reverseCharge": "{subtotal}，增值税反向征收",
+    "none": "{subtotal}，未收取增值税"
+  },
+  "report": {
+    "untitledFinding": "未命名的发现",
+    "endpointMissing": "未记录端点",
+    "statusMissing": "未记录状态",
+    "noFindings": "此测试未记录任何发现。",
+    "threshold": "{pct}% 阈值",
+    "noBriefings": "未发布任何进度更新。",
+    "htmlTitle": "封存评估报告 | {host}",
+    "brand": "hackmywebsite.ai / 演示报告",
+    "runLine": "测试 {runId}",
+    "price": "价格",
+    "charged": "已扣费",
+    "findings": "发现",
+    "progressUpdates": "进度更新",
+    "demoNote": "这是来自本地预览的演示报告，根据模拟发现编写。它已使用您的报告密钥封存，并在您的浏览器中用您的密码短语解密。",
+    "findingsHint": "测试结束时的快照",
+    "progressHint": "测试期间发布",
+    "foot": "由 hackmywebsite.ai 本地预览生成。真实的评估报告由工作节点编写并封存，包含每项发现的证据。"
+  }
+}

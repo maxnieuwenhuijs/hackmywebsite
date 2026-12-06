@@ -60,8 +60,8 @@ test("no claim that the report design forbids", () => {
 });
 
 test("the honest version of the sealing promise is there", () => {
-  assert.match(home, /only download ciphertext|download only ciphertext|nothing but ciphertext/i);
-  assert.match(home, /passphrase that never leaves your device/i);
+  assert.match(home, /We cannot read stored reports/);
+  assert.match(home, /recovery kit/i);
 });
 
 test("no em dash and no emoji in the public copy", async () => {

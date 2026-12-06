@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Seeing traffic from us? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai only tests websites for owners who proved control of the domain. If our scanner shows up in your logs unexpectedly, report it here and we stop the run.",
+    "principles": {
+      "ownership": {
+        "title": "Only with proof of ownership",
+        "text": "We assess a domain only after its owner has proven control: a DNS record, a file on the site, a meta tag, a code sent to a role mailbox at the domain, or a signed authorization. We check it again when the run starts and keep that record for every run."
+      },
+      "disruption": {
+        "title": "No disruption",
+        "text": "Our rules for every assessment: no denial-of-service, no volume testing, and nothing that changes data without the owner's explicit consent."
+      },
+      "source": {
+        "title": "One recognisable source",
+        "text": "Assessments are assigned to the addresses listed on this page, so you can recognise us, allowlist us or block us."
+      }
+    },
+    "include": {
+      "ip": "The source IP address you saw",
+      "time": "The time, with the time zone",
+      "host": "The host or URL that was hit",
+      "log": "A log line or two, if you can share them"
+    },
+    "eyebrow": "Abuse desk",
+    "title": "Seeing traffic from hackmywebsite.ai?",
+    "intro": "We test websites for their owners, at their request. If our scanner shows up in your logs and you did not expect it, tell us. We can order a run to stop at once, it then ends within about ten minutes, and we tell you under which authorization it ran.",
+    "whatToSend": "What to send us",
+    "whatNext": "What happens next",
+    "step1": "We acknowledge your message. Our target is within one hour.",
+    "step2": "We stop the matching run, or hold it before it starts, while we look into it.",
+    "step3": "We reply with the authorization record for that host and the time window of the test, or we confirm that the traffic was not ours.",
+    "howWeWork": "How we work",
+    "addresses": "Our scanner addresses",
+    "rangesIntro": "Assessment traffic comes from these ranges only. Did you order the test? Allowlist them in your firewall or WAF so the assessment is not cut short.",
+    "range": "Range",
+    "reverseDns": "Reverse DNS",
+    "region": "Region",
+    "notSet": "not set",
+    "noRanges": "Our dedicated scanner range is published on this page before the first production assessment starts.",
+    "ordered": "Did you order this assessment?",
+    "orderedText": "Follow the run live in the portal. You can see what the agents are doing and when the report is sealed.",
+    "openPortal": "Open the portal"
+  },
+  "languagePicker": {
+    "label": "Language: {language}",
+    "list": "Choose a language",
+    "search": "Search language",
+    "none": "No language found"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Fixed-price security tests of a site you own, run by specialist agents. Get evidence-backed findings and a sealed report only you can open.",
+    "ogDescription": "Agent-run security assessments at a fixed price per package, with verified ownership and a sealed report delivered by a 48-hour code."
+  },
+  "footer": {
+    "tagline": "Authorized assessments only. Ownership is verified before a run starts.",
+    "pricing": "Pricing",
+    "start": "Start",
+    "signIn": "Sign in",
+    "reportAbuse": "Report abuse",
+    "contact": "Contact"
+  },
+  "siteHeader": {
+    "sampleReport": "Sample report",
+    "pricing": "Pricing",
+    "signIn": "Sign in",
+    "start": "Start"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "dashboard",
+        "assessments": "assessments",
+        "domains": "domains",
+        "wallet": "wallet",
+        "reportKey": "report key",
+        "notifications": "notifications",
+        "account": "account"
+      },
+      "admin": "Admin",
+      "onYourSide": "We are on your side",
+      "onYourSideBody": "We only test what you prove is yours, and only you can open the report.",
+      "sampleReport": "What a report looks like",
+      "questions": "Questions? {email}",
+      "signOut": "Sign out",
+      "authorizedOnly": "Authorized assessments only",
+      "notifications": "Notifications",
+      "new": "New"
+    },
+    "notifications": {
+      "eyebrow": "Notifications",
+      "title": "What changed.",
+      "intro": "Queue updates, briefings and report notices. The messages that matter most also go to your account email. A delivery code is never shown here: it comes by email only.",
+      "markAllRead": "Mark all read",
+      "explainer": {
+        "title": "What we notify you about",
+        "queuedTitle": "Queued",
+        "queuedText": "Your place in the queue and an estimated start, the moment you queue a run.",
+        "startedTitle": "Run started",
+        "startedText": "A worker picked up your assessment. You can follow the swarm live from that moment.",
+        "progressTitle": "Progress update ready",
+        "progressText": "A short, preliminary update each time the budget passes a threshold.",
+        "reportTitle": "Report ready",
+        "reportText": "Your sealed report is waiting. The 48-hour code to open it arrives by email.",
+        "note": "You also hear from us when a run fails, ends without a usable result or is cancelled, and when it cannot start because a domain needs to be verified again or a report passphrase is missing."
+      },
+      "emptyTitle": "Nothing yet",
+      "emptyText": "We will notify you when a run starts or a progress update is ready."
+    },
+    "reportKey": {
+      "eyebrow": "Report access",
+      "title": "Your report key.",
+      "intro": "Every final report is encrypted to this key before the portal stores it, and decrypted only in your browser. The portal keeps the sealed report and your key in locked form. It does not keep your passphrase.",
+      "explainer": {
+        "title": "Why a passphrase, and what it protects",
+        "makeTitle": "Your browser makes the key",
+        "makeText": "A key pair is created on this device. The private half never leaves it unencrypted.",
+        "lockTitle": "Locked with your passphrase",
+        "lockText": "Before it is stored, the private key is encrypted with a passphrase only you know.",
+        "staffTitle": "Staff cannot open the report",
+        "staffText": "The final report is sealed to your key. Staff and support can handle the sealed file, not read it.",
+        "note": "The sealed report is the full report with its evidence. The short live findings and progress updates you see on a run page are not sealed: the portal stores those to show them to you. There is no passphrase reset. If you lose it, reports sealed to this key stay closed, and you can replace the key for future reports."
+      },
+      "dashboard": "Dashboard",
+      "assessments": "Assessments",
+      "setup": {
+        "strengthEmpty": "At least 12 characters. A few unrelated words work best.",
+        "placeholderFirst": "At least 12 characters",
+        "placeholderSecond": "Same passphrase",
+        "noMatch": "The two passphrases do not match.",
+        "noWebCrypto": "This browser does not support WebCrypto. Use a current browser over HTTPS.",
+        "alreadyConfigured": "This account already has a report key ({keyId}), made in another tab or on another device. The passphrase you just typed was not saved. Use the passphrase of that key, or replace the key below.",
+        "couldNotSave": "Could not save the report key.",
+        "couldNotCreate": "Could not create the report key.",
+        "createTitle": "Create your report passphrase",
+        "createIntro": "The browser generates a key pair. The private key is encrypted with your passphrase before it leaves this device. The server can store the encrypted key, but it cannot open a report.",
+        "passphrase": "Passphrase",
+        "repeatPassphrase": "Repeat passphrase",
+        "noReset": "There is no passphrase reset. If you lose it, reports sealed to this key stay closed. Keep it in a password manager, and download the recovery kit after this step: with the kit and the passphrase you can open a report on any device.",
+        "generating": "Generating key...",
+        "create": "Create report key",
+        "readyTitle": "Report key is ready",
+        "readyText": "New final reports for this account are sealed to this key. Keep your passphrase safe. We cannot recover it.",
+        "keyId": "key id {keyId}",
+        "created": "Created {date} · {count, plural, one {# report} other {# reports}} sealed to it",
+        "downloadKit": "Download recovery kit",
+        "kitText": "The recovery kit holds the encrypted private key and its settings. It does not contain your passphrase. With the kit and the passphrase you can open a report on a device where you are not signed in. Store the two separately.",
+        "earlierTitle": "Earlier keys",
+        "earlierText": "Reports sealed to an earlier key still open with the passphrase that key had. Nothing is sealed to these keys any more.",
+        "replaced": "Replaced {date} · {count, plural, one {# report} other {# reports}} sealed to it",
+        "kitFor": "Kit for {keyId}",
+        "wasReplaced": "The report key was replaced. New reports are sealed to {newKeyId}. Reports sealed before stay sealed to {oldKeyId} and open with its passphrase. Download the new recovery kit now.",
+        "kitCurrent": "This kit belongs to your current key ({keyId}).",
+        "kitEarlier": "This kit belongs to an earlier key of this account ({keyId}).",
+        "kitOther": "This kit is for key {keyId}, which is not a key of this account.",
+        "fileUnreadable": "That file could not be read.",
+        "typeToCheck": "Type the passphrase you want to check.",
+        "checkOk": "Correct. This passphrase opens key {keyId}.",
+        "checkWrong": "That is not the passphrase for key {keyId}.",
+        "checkFailed": "The check could not run in this browser.",
+        "checkTitle": "Check your passphrase or a recovery kit",
+        "checkIntro": "Make sure you still know the passphrase before you need it. The check runs in this browser: nothing is sent, and a recovery kit file is not uploaded.",
+        "checkPassphrase": "Passphrase to check",
+        "checkKit": "Recovery kit to check (optional)",
+        "checking": "Checking...",
+        "checkButton": "Check passphrase",
+        "tickBox": "Tick the box to confirm that you understand what happens to the reports sealed to the current key.",
+        "couldNotReplace": "Could not replace the report key.",
+        "replaceTitle": "Lost the passphrase? Replace the report key",
+        "replaceText1": "A new key with a new passphrase takes over for every report from now on. The current key ({keyId}) is retired and stays listed under earlier keys.",
+        "replaceText2": "Reports already sealed to the current key ({count}) do not move to the new key. They open only with the passphrase of the current key. If that passphrase is lost, those reports stay closed: nobody can reset it, we included.",
+        "activeRuns": "You have {count, plural, one {# assessment} other {# assessments}} queued or in progress. Their reports are sealed to whichever key is current when the run finishes.",
+        "newPassphrase": "New passphrase",
+        "repeatNewPassphrase": "Repeat new passphrase",
+        "understand": "I understand that reports sealed to the current key cannot be opened with the new passphrase.",
+        "replaceButton": "Replace report key",
+        "strength": {
+          "label": {
+            "0": "Too weak",
+            "1": "Acceptable",
+            "2": "Good",
+            "3": "Strong"
+          },
+          "hint": {
+            "short": "Use at least 12 characters. A longer phrase is better.",
+            "repetitive": "Too repetitive. Use several different words.",
+            "pattern": "That repeats one short pattern. Use several different words.",
+            "guessable": "Too easy to guess. Use a few unrelated words instead of a common word with numbers.",
+            "sequence": "That is a keyboard or counting sequence. Use several different words.",
+            "more": "Add more characters or another word.",
+            "acceptable": "It will do. One more word makes it much stronger.",
+            "good": "A good length. Keep it in a password manager.",
+            "strong": "A strong passphrase. Keep it in a password manager."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "We mailed a confirmation link to the new address. Open it to confirm that the address is yours.",
+        "emailCancelled": "The change of your sign-in address is cancelled. Nothing was changed.",
+        "deleteRequested": "Your account is scheduled for deletion. We mailed the date to your address.",
+        "deleteCancelled": "The deletion is cancelled. Your account stays as it is."
+      },
+      "errors": {
+        "emailInvalid": "Enter a valid email address.",
+        "emailSame": "That is already the sign-in address of your account.",
+        "emailStaffAccount": "This is a staff account. Its address follows the staff lists and is not changed here.",
+        "emailLimit": "Too many changes of address were asked for in the last 24 hours. Try again tomorrow.",
+        "emailNoAddress": "Your account has no address to change.",
+        "emailUndeliverable": "We do not send mail to that address: earlier mail to it bounced or was reported as unwanted. Choose another address.",
+        "emailNone": "There is no change of address to cancel.",
+        "emailClosing": "Your account is scheduled for deletion, so its address is not changed. Cancel the deletion first.",
+        "deleteConfirm": "Tick the box first.",
+        "deleteStaffAccount": "This is a staff account. It is taken off the staff lists, not deleted here.",
+        "deleteFailed": "The deletion could not be scheduled. Try again in a moment.",
+        "deleteNone": "There is no deletion to cancel."
+      },
+      "waiting": {
+        "newTitle": "Waiting for your new address",
+        "newText": "We mailed a confirmation link to {newEmail}. Open it to confirm that the address is yours. The link works for {hours} hours.",
+        "oldTitle": "Waiting for your current address",
+        "oldText": "Our staff logged a change to {newEmail}, and the new address is confirmed. Confirm the change from the link we mailed to {oldEmail}.",
+        "bothTitle": "Waiting for both addresses",
+        "bothText": "Our staff logged a change to {newEmail}. Confirm it from the link we mailed to {oldEmail}, and confirm the new address from the link we mailed to it.",
+        "readyTitle": "Waiting for our staff",
+        "readyText": "Both addresses are confirmed. Our staff complete the change next. You get a mail at both addresses when it is done."
+      },
+      "eyebrow": "Account",
+      "title": "Your account.",
+      "intro": "The address you sign in with, where sign-in links, notices and report codes go, and the deletion of your account.",
+      "signInAddress": "Sign-in address",
+      "youSignInWith": "You sign in with",
+      "closingAddress": "Your account is scheduled for deletion, so its address is not changed. Cancel the deletion below to change it.",
+      "lapsesOn": "If it is not completed, the request lapses on {date}.",
+      "cancelChange": "Cancel the change",
+      "lapsed": "Your request to change the address to {newEmail} lapsed before it was completed. Ask again below if you still need the change.",
+      "useAnother": "Use another address instead",
+      "newAddress": "New sign-in address",
+      "sendLink": "Send confirmation link",
+      "rules": {
+        "link": "We mail a link to the new address. Opening it and pressing Confirm proves that the address is yours. The link works for {hours} hours.",
+        "replaces": "A new address replaces the change you asked for before, and its link stops working.",
+        "staff": "Our staff then complete the change. Until then nothing changes, and you sign in as before.",
+        "sessions": "When it is done, every session of your account ends and you sign in again with the new address. Your balance, domains, runs, reports and invoices stay with the account.",
+        "invoices": "Invoices that were issued do not change. Your next top-up uses the billing details you enter at checkout."
+      },
+      "deleteTitle": "Delete account",
+      "completing": "Your account is being deleted now.",
+      "scheduled": "Your account is scheduled for deletion on {date}. Sign in before then to cancel.",
+      "untilThen": "Until then nothing is deleted, and new assessments and top-ups are paused. Our staff check open runs, abuse cases and invoices, and decide about credit you did not use. Download the reports you want to keep before that date.",
+      "cancelDeletion": "Cancel the deletion",
+      "deletedAfter": "Your account is deleted {days} days after you ask. Until then nothing is deleted, and you can cancel here.",
+      "beforeDeletion": "Before the deletion our staff check open runs, abuse cases and invoices, and decide about credit you did not use: purchased credit of {amount} or more goes back to your card when no abuse case is open, otherwise it is forfeited.",
+      "deleted": "Deleted: your domains, runs, reports and report keys, and the personal data of your account. Download the reports you want to keep first.",
+      "kept": "Kept: invoices, credit notes and the ledger for {taxYears} years for tax law, and security records such as ownership proofs and run authorizations for {securityYears} years.",
+      "confirmDelete": "I want my account deleted."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Enter an amount of at least €50.",
+        "max": "A single top-up can be at most €100,000.",
+        "rate": "Too many top-up attempts. Try again in a few minutes.",
+        "payments": "Payments are not available right now. Nothing was charged.",
+        "checkout": "We could not start the checkout. Nothing was charged. Try again in a moment.",
+        "deletion": "Your account is scheduled for deletion, so no credit can be added. Cancel the deletion on your Account page to add credit.",
+        "generic": "That did not work. Nothing was charged."
+      },
+      "banner": {
+        "added": "Balance added. You can start an assessment now.",
+        "cancelled": "Checkout cancelled. Nothing was charged.",
+        "stillWaiting": "We are still waiting for the payment provider to confirm this payment. You get a notification as soon as the balance is added. Nothing is added before that.",
+        "confirming": "Confirming your payment with the payment provider. This page refreshes by itself.",
+        "failed": "This payment was not completed. Nothing was added to your balance."
+      },
+      "providerDev": "Dev payment is enabled.",
+      "providerStripe": "Secure checkout by Stripe.",
+      "providerNone": "Payments are not available right now.",
+      "eyebrow": "Wallet",
+      "title": "Your balance.",
+      "intro": "Top up your balance and start tests from it, each at its fixed price. Your balance also holds what comes back: credit from a clean result and what a stopped or partial run did not use. When your balance does not cover a price, you pay for that test at checkout. Each credit lot below shows its expiry date.",
+      "explainer": {
+        "title": "Where your money goes",
+        "payTitle": "Pay per test",
+        "payText": "Choose a package on New assessment. When your balance does not cover its price, you pay for that test at checkout, excluding VAT, and it gets an invoice of its own.",
+        "holdTitle": "Hold",
+        "holdText": "When a run is queued, the price of its package is held. A run can never cost more than that.",
+        "releaseTitle": "Release",
+        "releaseText": "When the run ends, the hold is released and the charge is taken: the price for a completed run, the work done for a partial run or one you stopped. A run that fails on our side costs nothing.",
+        "cleanTitle": "Clean result",
+        "cleanText": "When a run comes back clean, we keep the lower of the charge and €50 and credit the rest back to your balance. A credit above €250 is checked by our team before it is added.",
+        "cleanRuleTitle": "What counts as clean.",
+        "cleanRule": "The run completes with a sealed report, coverage is complete, no finding of medium severity or higher is confirmed and no finding of high or critical severity is suspected. A finding of unknown severity counts as medium, and one of unknown status as confirmed.",
+        "topupTitle": "Topping up.",
+        "topup": "A top-up is optional: add credit from €50, excluding VAT, and tests start from it. Each top-up can be used for 42 days. What is left of it after that expires.",
+        "expiryTitle": "When credit expires.",
+        "expiry": "Credit expires 42 days after it was added, and a charge uses the credit that expires first. Credit that is held for a queued or running run does not expire before that run is settled. What comes back from the hold when its 42 days are over, or end within 7 days, stays valid for 7 days after the run ended, and you get a notice with that date. Other credit gets a reminder 12 days and 4 days before it expires."
+      },
+      "underReview": "A clean result credit of {amount} is being checked by our team. You get a notification when it is decided.",
+      "availableNow": "Available now",
+      "balance": "Balance {amount}",
+      "held": "Held {amount}",
+      "choosePackage": "Choose a package",
+      "payWhenStart": "A test starts from your balance when that covers the price. Otherwise you pay for it at checkout.",
+      "topupOptional": "Top up, optional",
+      "vatNote": "Amounts exclude VAT. Where VAT applies, Stripe adds it at checkout, and your balance gets the amount you choose.",
+      "add": "Add {amount}",
+      "customAmount": "Custom amount (EUR)",
+      "customAmountVat": "Custom amount (EUR), excluding VAT",
+      "addBalance": "Add balance",
+      "minimum": "Minimum {amount}.",
+      "stripeInvoiceNote": "Stripe issues an invoice for every payment, a test or a top-up, listed under Invoices. A business can enter its VAT number at checkout.",
+      "creditLots": "Credit lots",
+      "expiryLabel": "42 day expiry",
+      "allUsed": "All credit is used up.",
+      "noLots": "No credit lots yet.",
+      "left": "{amount} left",
+      "keptLot": "came back from a run, valid 7 days from then",
+      "fromAmount": "from {amount}",
+      "expires": "expires {date}",
+      "pastDate": "past its date since {date}",
+      "keptForRun": "kept for your active run",
+      "daysLeft": "{count, plural, one {# day} other {# days}} left",
+      "ledgerTitle": "Ledger",
+      "entries": "{count, plural, one {# entry} other {# entries}}, newest first",
+      "noTransactions": "No transactions yet.",
+      "noEntriesPage": "No entries on this page.",
+      "runFor": "run for {host}",
+      "availableAfter": "available after {amount}",
+      "ledgerPages": "Ledger pages",
+      "page": "Page {page} of {pages}",
+      "newer": "Newer",
+      "older": "Older",
+      "questionsTitle": "Questions about a charge?",
+      "questionsBefore": "Every payment, top-up, hold, release, charge and refund is in the ledger, with a link to its run. The amounts add up to what is available. If something does not add up, email",
+      "questionsAfter": "and we will look at it with you.",
+      "paymentHistory": "Payment history",
+      "noPayments": "No payments yet.",
+      "receipt": "Receipt",
+      "finishPayment": "Finish payment",
+      "invoicesTitle": "Invoices",
+      "invoicesIntro": "Stripe issues an invoice for every card payment, one per test or top-up, and a credit note for every refund to your card. The total includes VAT where it applies; your balance shows the amount without it.",
+      "noInvoices": "No invoices yet.",
+      "viewInvoice": "View invoice {number}",
+      "view": "View",
+      "pdfInvoice": "PDF of invoice {number}",
+      "creditNote": "Credit note, {date} · {tax}, back to your card",
+      "pdfCreditNote": "PDF of credit note {number}",
+      "ledger": {
+        "paymentFor": "Payment for {test}",
+        "topupDev": "Top-up with the local dev provider",
+        "topup": "Top-up",
+        "hold": "Price held for a run",
+        "releaseGrace": "Hold released: {amount} of it stays valid until {date}",
+        "release": "Hold released",
+        "chargeStopped": "Charged for the work done before the run was stopped",
+        "charge": "Charged for the run",
+        "clean": "Clean result: charge credited back",
+        "expiry": "Unused credit expired after 42 days",
+        "refundDispute": "Taken out for a card dispute",
+        "refundProvider": "Refunded to your card by the payment provider",
+        "refundRemoved": "Unused credit removed",
+        "refund": "Refunded to your card",
+        "refundFailed": "Refund could not be sent: credit returned",
+        "disputeWon": "Card dispute closed in your favour: credit returned",
+        "adjustmentReason": "Adjustment by support: {reason}",
+        "adjustment": "Adjustment by support",
+        "payment": {
+          "partlyRefunded": "Paid, partly refunded",
+          "paid": "Paid",
+          "refunded": "Refunded",
+          "pending": "Not paid yet",
+          "cancelled": "Cancelled",
+          "expired": "Expired, not paid",
+          "notCompleted": "Not completed"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Enter an amount of at least {min}.",
+        "errorMax": "A single top-up can be at most {max}.",
+        "cleanText": "When a run comes back clean, we keep the lower of the charge and {keep} and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "topup": "A top-up is optional: add credit from {min}, excluding VAT, and tests start from it. Each top-up can be used for 42 days. What is left of it after that expires."
+      },
+      "lotSource": {
+        "stripe": "Card payment",
+        "dev": "Dev",
+        "mock": "Test",
+        "clean_credit": "Credit for a clean result",
+        "refund_reversal": "Refund reversed",
+        "dispute_won": "Dispute won",
+        "adjustment": "Adjustment"
+      },
+      "entryKind": {
+        "TOPUP": "Top-up",
+        "HOLD": "Hold",
+        "CHARGE": "Charge",
+        "RELEASE": "Release",
+        "CLEAN_CREDIT": "Credit for a clean result",
+        "REFUND": "Refund",
+        "EXPIRY": "Expiry",
+        "ADJUSTMENT": "Adjustment"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Enter a domain name, for example example.com.",
+        "invalid": "That is not a valid domain name. Enter it like example.com.",
+        "port": "Enter the domain without a port. Assessments use HTTPS on the standard port.",
+        "ip": "IP addresses are not accepted. Enter a domain name.",
+        "single-label": "Enter a full domain name, for example example.com.",
+        "local": "Local and internal names are not accepted. Enter a public domain.",
+        "suffix": "That is a public suffix that many sites share, not a domain of your own. Enter your own domain.",
+        "government": "Government and military domains are not accepted.",
+        "too-long": "That hostname is too long.",
+        "private": "This host points at a private or reserved address. Only sites on a public address can be verified and tested. Point the domain and its www form at a public address, then try again.",
+        "limit": "This account has reached the maximum of 50 domains. Remove a domain you no longer need to make room.",
+        "limit-rows": "This account has added and removed too many domains. Contact support and we will make room.",
+        "in-use": "This domain has an assessment that is queued, running or waiting. Cancel it or wait until it has finished, then remove the domain.",
+        "domain": "That domain is not in your account.",
+        "method": "That verification method is not available.",
+        "host": "This hostname is no longer accepted. Contact support if you think this is wrong.",
+        "rate": "Too many attempts in a short time. Wait a few minutes and try again.",
+        "lookup": "We could not look this up in the DNS right now. Nothing was decided. Try again in a minute.",
+        "no-address": "This host has no address in the DNS, so there is no site to check. Use the DNS record or a role mailbox instead.",
+        "https-refused": "We could not connect to the site over HTTPS, on the domain or on its www form. The file and the meta tag need a site that answers on HTTPS with a valid certificate. If the site has no HTTPS, use the DNS record.",
+        "https-timeout": "The site did not answer over HTTPS in time, on the domain or on its www form. If the site has no HTTPS, or a firewall keeps our request out, use the DNS record.",
+        "unreachable": "We could not reach the site over HTTPS. If the site has no HTTPS, use the DNS record.",
+        "tls": "The HTTPS certificate of the site was not accepted, so we could not check it. Fix the certificate or use the DNS record.",
+        "redirect": "The site redirects to an address we do not follow. We only follow redirects to the same host or its www form, over HTTPS on the standard port.",
+        "redirect-insecure": "The site redirects to an address without HTTPS. We only follow redirects that stay on HTTPS.",
+        "redirect-many": "The site redirects more than three times in a row. We stop there.",
+        "redirect-bad": "The site answered with a redirect that names no address we can read.",
+        "server": "The site answered with a server error. Nothing was decided. Try again in a minute.",
+        "dns-missing": "We found no TXT record at that name yet. DNS changes can take a while. The value stays the same, so you can check again later.",
+        "dns-mismatch": "There is a TXT record at that name, but not with your value. Copy the value exactly as shown.",
+        "file-blocked": "The site refused our request for the file. A firewall or bot protection is probably turning us away. Let our request through, or use the DNS record.",
+        "file-missing": "The site answered that there is no file at that address. It must be served over HTTPS with status 200.",
+        "file-status": "The site did not answer our request for the file with status 200.",
+        "file-mismatch": "We found the file, but your value is not in it on a line of its own.",
+        "meta-blocked": "The site refused our request for the home page. A firewall or bot protection is probably turning us away. Let our request through, or use the DNS record.",
+        "meta-status": "The home page did not answer with status 200.",
+        "meta-missing": "We found no hackmywebsite-verification meta tag in the head of the home page.",
+        "meta-mismatch": "We found the meta tag, but its content is not your value.",
+        "mailbox-invalid": "Enter one mailbox address, for example security@ followed by your domain.",
+        "mailbox-role": "The code can only go to a role mailbox: admin, administrator, hostmaster, postmaster, webmaster, security or abuse.",
+        "mailbox-host": "The mailbox must be at exactly this domain.",
+        "mailbox-suppressed": "We cannot mail that mailbox: an earlier message to it bounced or was reported as unwanted. Choose another role mailbox or another method.",
+        "mailbox-provider": "The role mailbox is not available for this domain. It belongs to a mail provider, where a mailbox such as admin@ can be anybody's. Use a DNS record, a file on the site, a meta tag or a signed authorization.",
+        "busy": "This domain was being changed at the same moment, so no code was sent. Try again.",
+        "send-cap": "You requested several codes for this domain in the last hour. Wait before requesting another one.",
+        "host-cap": "Too many codes were requested for this domain. Try again later.",
+        "code-format": "Enter the eight digits from the mail.",
+        "no-code": "There is no open code for this domain. Request a new one.",
+        "code-expired": "That code has expired. Request a new one.",
+        "code-wrong": "That code is not correct.",
+        "code-locked": "Too many wrong codes. That code is locked. Request a new one.",
+        "code-wrong-paused": "That code is not correct. Too many wrong codes were entered for this domain, so mailbox codes are paused.",
+        "mailbox-paused": "No code was sent: mailbox codes for this domain are paused.",
+        "code-paused": "That code was not checked: mailbox codes for this domain are paused.",
+        "mailbox-off": "No code was sent: mailbox codes are switched off for this domain.",
+        "code-off": "That code was not checked: mailbox codes are switched off for this domain.",
+        "mailbox-owner": "Only a verified owner of this domain, or our staff, can switch mailbox codes off or on.",
+        "mailbox-staff-off": "Our staff switched mailbox codes off for this domain. Contact support to switch them on again.",
+        "open": "A signed authorization for this domain is already waiting for review.",
+        "cap": "Several documents were uploaded for this domain today. Try again tomorrow.",
+        "confirm": "Tick the box to confirm that the signer may authorize testing.",
+        "doc-missing": "Choose the signed document to upload.",
+        "doc-size": "The document is larger than 10 MB.",
+        "doc-type": "Upload the signed document as a PDF, PNG or JPG file.",
+        "signer-name": "Enter the full name of the signer.",
+        "signer-title": "Enter the job title of the signer.",
+        "signer-organisation": "Enter the organisation the signer signs for.",
+        "signer-email": "Enter one business email address of the signer.",
+        "signer-phone": "Enter a phone number of the signer, digits with an optional + in front.",
+        "upload": "The upload could not be read. Try again.",
+        "origin": "That request did not come from this site.",
+        "generic": "That did not work. Try again."
+      },
+      "notices": {
+        "added": "Domain added. Choose how you want to prove control.",
+        "exists": "This domain is already in your account.",
+        "verified": "Domain verified. You can select it in a new assessment.",
+        "verified-resumed": "Domain verified. Every assessment that waited for this proof is back in the queue, in its old place.",
+        "sent": "The code is on its way. It expires after 15 minutes.",
+        "queued": "The code is queued, but our mail provider did not accept it yet. If it has not arrived in a few minutes, request a new one.",
+        "submitted": "Document received. Our staff review it and you get a notification and a mail when it is decided.",
+        "switched-off": "Mailbox codes are switched off for this domain. Nobody gets a code for it, in any account, until you switch them on again.",
+        "switched-on": "Mailbox codes are switched on again for this domain.",
+        "removed": "Domain removed. We keep its ownership proofs and the authorization records of earlier assessments. You can add it again at any time."
+      },
+      "methods": {
+        "dns": "DNS record",
+        "file": "File on the site",
+        "meta": "Meta tag",
+        "email": "Role mailbox",
+        "manual": "Signed authorization",
+        "dev": "Local development",
+        "unknown": "Unknown method"
+      },
+      "phrases": {
+        "dns": "a DNS record",
+        "file": "a file on the site",
+        "meta": "a meta tag",
+        "email": "a role mailbox",
+        "manual": "a signed authorization",
+        "dev": "the local development switch",
+        "unknown": "an unknown method"
+      },
+      "state": {
+        "verified": "Verified",
+        "pending": "Not verified",
+        "review": "In review",
+        "rejected": "Rejected",
+        "expired": "Expired",
+        "revoked": "Withdrawn",
+        "removed": "Removed"
+      },
+      "eyebrow": "Ownership",
+      "title": "Your domains.",
+      "intro": "We only test what you prove is yours. Prove control of a domain once, with a DNS record, a file on the site, a meta tag, a role mailbox or a signed authorization. A proof is valid for 90 days.",
+      "explainer": {
+        "title": "Five ways to prove control",
+        "dns": "Add a TXT record at _hackmywebsite.<your domain>. Best if you manage the DNS. Changes can take a while to show up.",
+        "file": "Serve a small text file at /.well-known/hackmywebsite-verification.txt. Best if you can deploy to the site.",
+        "meta": "Put one meta tag in the head of the home page. Best if you can edit the page template but not the server.",
+        "email": "We mail an eight-digit code to a role mailbox of the domain, such as security@ or admin@. The code expires after 15 minutes.",
+        "manual": "Upload a signed statement when the other ways are not possible. Our staff confirm the signer before they approve it.",
+        "note": "Why we ask: testing a site you do not control is an attack, not an assessment. One proof is enough. It covers the exact hostname and its www form; other subdomains are separate domains. The value to publish does not change on its own, so you can always come back to it. Keep a DNS record, file or meta tag in place: we look for it again when an assessment starts."
+      },
+      "listLabel": "Domains in your account",
+      "emptyTitle": "No domains yet",
+      "emptyText": "Add the domain you want assessed. After that you choose how to prove control.",
+      "validUntil": "{method} · valid until {date}",
+      "daysLeft": "({count, plural, one {# day} other {# days}} left)",
+      "expiredOn": "Expired on {date}. Verify again to start new assessments.",
+      "expired": "Expired. Verify again to start new assessments.",
+      "revoked": "Withdrawn by our staff. You can verify again.",
+      "inReview": "Signed authorization waiting for review.",
+      "notVerified": "Not verified yet.",
+      "waitingRuns": "{count, plural, one {# assessment waits} other {# assessments wait}} for this domain to be verified again.",
+      "proofAndRenewal": "Proof and renewal",
+      "verifyThis": "Verify this domain",
+      "verifyAgain": "Verify again",
+      "addTitle": "Add a domain",
+      "domainOrUrl": "Domain or URL",
+      "addButton": "Add domain",
+      "addNote": "Adding a domain starts nothing. We accept public domain names only: no IP addresses, no internal names, no government or military domains.",
+      "openAssessment": "Open the assessment",
+      "assessmentN": "Assessment {n}",
+      "checkNow": "Check now",
+      "lastCheck": "Checked {count, plural, one {# time} other {# times}}. Last result: {result}",
+      "received": "What we received: {detail}",
+      "evidence": {
+        "dns": "The TXT record {name} carried your value.",
+        "file": "The file at {url} contained your value.",
+        "meta": "The home page at {url} had your meta tag in its head.",
+        "email": "The code we mailed to {mailbox} was entered.",
+        "manual": "Signed by {name}, {title} at {organisation}, and approved by our staff.",
+        "dev": "Accepted without proof on a local development system.",
+        "yourSite": "your site",
+        "aRoleMailbox": "a role mailbox",
+        "theSigner": "the signer"
+      },
+      "panel": {
+        "label": "Verification of {host}",
+        "domain": "Domain",
+        "proven": "Proven by {phrase}. Valid until {date}. Covers {host} and www.{host}.",
+        "expiredOn": "The verification expired on {date}. New assessments for this domain cannot start until you verify it again.",
+        "expired": "The verification expired. New assessments for this domain cannot start until you verify it again.",
+        "revokedReason": "Our staff withdrew the verification. Reason: {reason} You can verify the domain again below.",
+        "revoked": "Our staff withdrew the verification. You can verify the domain again below.",
+        "manualOpen": "Your signed authorization is waiting for review. You can also use another method in the meantime.",
+        "notVerified": "Not verified yet. Choose one method below. One proof is enough.",
+        "chooseMethod": "Choose a method",
+        "fresh90": "A new proof adds a fresh 90 days from the day it succeeds.",
+        "methods": "Verification methods"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# assessment for this domain waits for a valid proof. Verify the domain and it returns to its place in the queue.} other {# assessments for this domain wait for a valid proof. Verify the domain and they return to their place in the queue.}} A run that waits longer than {days} days is cancelled, and nothing is charged for it.",
+        "resumed": "{count, plural, one {# assessment that waited for this proof is back in the queue, in its old place.} other {# assessments that waited for this proof are back in the queue, in their old place.}}",
+        "cancelled": "{count, plural, one {# assessment for this domain was cancelled when the verification was withdrawn. Nothing was charged, and what was held for it is back on your balance.} other {# assessments for this domain were cancelled when the verification was withdrawn. Nothing was charged, and what was held for them is back on your balance.}}",
+        "stopping": "{count, plural, one {# assessment that was running when the verification was withdrawn is being stopped. Nothing is charged for it, and what is held for it returns to your balance when it has stopped.} other {# assessments that were running when the verification was withdrawn are being stopped. Nothing is charged for them, and what is held for them returns to your balance when they have stopped.}}"
+      },
+      "proof": {
+        "title": "Proof on record",
+        "method": "Method",
+        "verified": "Verified",
+        "validUntil": "Valid until",
+        "account": "Account",
+        "covers": "Covers",
+        "coversValue": "{host} and www.{host}",
+        "reference": "Reference",
+        "givenUp": "Given up on {date}, when the domain was removed from your account.",
+        "withdrawn": "Withdrawn by our staff on {date}."
+      },
+      "dns": {
+        "intro": "Add this TXT record where you manage the DNS of {host}.",
+        "type": "Type",
+        "name": "Name",
+        "value": "Value",
+        "noteBefore": "Some providers add the domain themselves. In that case enter only",
+        "noteAfter": "as the name. DNS changes can take a while to show up. The value never changes on its own, so you can leave this page and check again later. Keep the record in place: we look for it again when an assessment starts."
+      },
+      "file": {
+        "intro": "Create a text file that contains exactly this line:",
+        "serve": "and serve it over HTTPS at this address:",
+        "note": "The address must answer with status 200. We follow a redirect to the www form of the same host and no other redirect. When {host} gives no answer over HTTPS at all, we fetch the file from www.{host} instead. Keep the file in place: we fetch it again when an assessment starts."
+      },
+      "meta": {
+        "intro": "Add this tag inside the head of the home page at {url}",
+        "note": "The tag must be in the head itself. A tag in the page body, in a comment or inside a script does not count. When {host} gives no answer over HTTPS at all, we read the home page of www.{host} instead. Keep it in place: we fetch the page again when an assessment starts."
+      },
+      "email": {
+        "offStaff": "Our staff switched mailbox codes off for {host}. Nobody gets a code for this domain, in any account. Verify with DNS, a file or a meta tag instead.",
+        "offOwner": "Mailbox codes are switched off for {host}. Nobody gets a code for this domain, in any account, until a verified owner switches them on again. Verify with DNS, a file or a meta tag instead.",
+        "paused": "Mailbox codes are paused until {time}. Verify with DNS, a file or a meta tag instead.",
+        "pauseEnds": "The pause ends on {date}.",
+        "intro": "We mail an eight-digit code to one role mailbox at {host}: {mailboxes}. No other address can receive it. The mail names your account ({account}) and says that the code authorizes security testing of {host}.",
+        "send": "Send code",
+        "codeSent": "A code went to {mailbox} on {sent}. It expires on {expires}. {used} of {max} tries used.",
+        "theMailbox": "the mailbox",
+        "rules": "A code expires after {ttl} minutes and locks after {max} wrong tries. A new code replaces the previous one. {wrong} wrong codes for this domain within 24 hours, in any account, pause mailbox codes for {pause} minutes.",
+        "codeLabel": "Code from the mail",
+        "verify": "Verify",
+        "switchTitle": "Mailbox codes for this domain",
+        "switchOffText": "As a verified owner you can switch mailbox codes off for {host}. Then nobody gets a code for this domain, in any account, until you switch them on again. A DNS record, a file and a meta tag keep working.",
+        "switchOff": "Switch mailbox codes off",
+        "switchedOffOwner": "Switched off on {date}. When you switch them on again, any account that holds {host} can request a code once more, within the usual limits.",
+        "switchOn": "Switch mailbox codes on",
+        "switchedOffStaff": "Switched off by our staff on {date}. Only our staff can switch them on again: contact support."
+      },
+      "manual": {
+        "intro": "For hosts where a DNS record, a file and a role mailbox are not possible. A person who may authorize security testing of {host} signs a statement, you upload it, and our staff confirm the signer through a separate channel before they decide. This takes longer than the other methods.",
+        "waiting": "Waiting for review",
+        "uploaded": "Uploaded on {date}: {file} ({size}), signed by {signer}. You get a notification and a mail when it is decided.",
+        "rejected": "The last document was not accepted",
+        "download": "Download the statement",
+        "downloadAfter": "for {host}. It names your account and carries a reference that belongs to this domain.",
+        "step2": "Have it signed by a person who may authorize testing, with name, title, organisation, business email and phone.",
+        "step3": "Upload a scan or photo of the signed statement (PDF, PNG or JPG, at most 10 MB) with the same details.",
+        "signerName": "Name of the signer",
+        "signerTitle": "Job title",
+        "organisation": "Organisation",
+        "signerEmail": "Business email of the signer",
+        "signerPhone": "Phone of the signer",
+        "document": "Signed statement",
+        "confirm": "I confirm that the signer may authorize security testing of {host}, and I understand that your staff will contact the signer to check this.",
+        "upload": "Upload for review"
+      },
+      "devVerify": "Verify without proof (local development only)",
+      "remove": {
+        "title": "Remove this domain",
+        "offer": "Take {host} out of your account when you no longer need it. You are asked to confirm first. What was proven and authorized stays on file.",
+        "button": "Remove domain",
+        "blocked": "{count, plural, one {{host} cannot be removed while # assessment for it is queued, running or waiting for a proof. Cancel it or wait until it has finished, then remove the domain.} other {{host} cannot be removed while # assessments for it are queued, running or waiting for a proof. Cancel them or wait until they have finished, then remove the domain.}}",
+        "keep": "Keep the domain",
+        "confirmButton": "Remove {host}",
+        "confirmTitle": "Remove {host} from your account?",
+        "confirmText": "The domain leaves your list and frees its place: an account can hold {max} domains. Its verification ends now, so no new assessment can be started for it. We keep the ownership proofs and the authorization records of earlier assessments, because they show who allowed which test. You can add the domain again later and verify it once more, with a new value to publish."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "PENDING VERIFICATION",
+      "QUEUED": "QUEUED",
+      "RUNNING": "RUNNING",
+      "REPORTING": "REPORTING",
+      "COMPLETE": "COMPLETE",
+      "PARTIAL": "PARTIAL",
+      "INCONCLUSIVE": "INCONCLUSIVE",
+      "FAILED": "FAILED",
+      "CANCELLED": "CANCELLED",
+      "REFUNDED": "REFUNDED"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Verify a domain",
+          "text": "Prove you control the site with a DNS record, a file, a meta tag, a role mailbox or a signed authorization. One proof is enough."
+        },
+        "key": {
+          "title": "Set your report passphrase",
+          "text": "Your final report is sealed to this key. Without it nobody can open the report, not even us."
+        },
+        "start": {
+          "title": "Start an assessment",
+          "text": "Pick a depth and a budget cap. You get progress updates while the agents work."
+        }
+      },
+      "overview": "Overview",
+      "welcome": "Welcome back, {name}.",
+      "welcomeAnon": "Welcome back.",
+      "intro": "Your balance, verified domains and assessments in one place.",
+      "introNew": " New here? The steps below get your first run going.",
+      "startAssessment": "Start an assessment",
+      "stats": {
+        "available": "Available balance",
+        "held": "{amount} held",
+        "noHold": "No active hold",
+        "domains": "Verified domains",
+        "domainsNote": "ownership proof on file",
+        "completed": "Completed runs",
+        "completedNote": "final reports available",
+        "active": "Active assessments",
+        "activeNote": "queued or running"
+      },
+      "recent": "Recent assessments",
+      "recentNote": "Progress updates and sealed reports.",
+      "viewAll": "View all",
+      "empty": "No assessments yet",
+      "emptyBody": "Verify a domain, then choose a Quick scan, a Pentest or a Deep test. It starts from your balance, or you pay for it at checkout.",
+      "choosePackage": "Choose a package",
+      "freeRetest": "free retest",
+      "briefings": "{count, plural, one {# briefing} other {# briefings}}",
+      "notifications": "Notifications",
+      "all": "All",
+      "noNotifications": "Nothing yet. We notify you when a run starts and when a progress update is ready.",
+      "gettingStarted": "Getting started",
+      "gettingStartedBody": "Three steps from sign-up to a sealed report. We only test what you prove is yours, and only you can open the final report.",
+      "doneOf": "{done} of {total} done",
+      "step": "Step {n}",
+      "stepDone": " · done",
+      "stepNext": " · next",
+      "doNow": "Do this now",
+      "open": "Open"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "stop requested",
+        "held": "paused for review",
+        "parked": "verify the domain again",
+        "blockedKey": "set a report passphrase to start",
+        "blockedProof": "checking the domain proof",
+        "position": "position {position} of {total}",
+        "offline": "{place} · scanner offline",
+        "eta": "{place} · starts in about {eta}",
+        "next": "{place} · next to start"
+      },
+      "eyebrow": "Assessments",
+      "title": "Every run, one place.",
+      "intro": "Queue position, live findings and sealed reports. Open a run to follow the swarm while it works.",
+      "new": "New assessment",
+      "explainer": {
+        "title": "What happens to a run",
+        "queued": {
+          "title": "Queued",
+          "text": "Waiting for a worker, first in, first out. You see your position and an estimated start, and we notify you when it starts for the first time."
+        },
+        "running": {
+          "title": "Running",
+          "text": "The agents map, probe and prove. You get a progress update each time a part of the budget is used."
+        },
+        "reporting": {
+          "title": "Reporting",
+          "text": "The findings are checked against the evidence, then the report is written and sealed to your key."
+        },
+        "complete": {
+          "title": "Complete",
+          "text": "We email a 48-hour delivery code. The report of a Deep test is released first, after a person on our team has reviewed its findings."
+        }
+      },
+      "empty": "No assessments yet",
+      "emptyBody": "Add balance, verify a domain and set a report passphrase to start. Curious what you get back? Read the sample report first.",
+      "start": "Start an assessment",
+      "sampleReport": "Sample report",
+      "col": {
+        "target": "Target",
+        "depth": "Depth",
+        "budget": "Budget",
+        "updates": "Updates",
+        "status": "Status",
+        "started": "Started"
+      },
+      "freeRetest": "free retest",
+      "notStarted": "not started"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Choose a package.",
+        "consent": "Tick the authorization box to queue the assessment.",
+        "consent-deep": "A Deep assessment needs your explicit consent for tests that change data. Tick the second box as well.",
+        "statement": "The authorization text was updated while this page was open. Read it again and confirm.",
+        "balance": "Your available balance no longer covers this package. Choose it again to pay for it at checkout.",
+        "domain": "Choose one of your verified domains.",
+        "expired": "The ownership proof for this domain has expired. Verify the domain again first.",
+        "key": "Set a report passphrase first. The final report is sealed to it.",
+        "hold": "This account is being reviewed. You cannot queue a new assessment until the review is closed.",
+        "hold-domain": "This domain is being reviewed. You cannot queue a new assessment for it until the review is closed.",
+        "rate": "Too many assessment attempts. Try again later.",
+        "failed": "The assessment could not be queued and nothing was held. Try again.",
+        "checkout": "We could not start the checkout. Nothing was charged. Try again in a moment.",
+        "payments": "Payments are not available right now. Nothing was charged.",
+        "deletion": "Your account is scheduled for deletion, so no new assessment can be queued. Cancel the deletion on your Account page first.",
+        "generic": "Check the form and try again."
+      },
+      "ready": "ready",
+      "needed": "needed",
+      "eyebrow": "New assessment",
+      "title": "Choose a package.",
+      "intro": "One fixed price per test, excluding VAT. When your balance covers the price, the test starts from it. Otherwise you pay for this test at checkout and it starts as soon as the payment is confirmed, with an invoice of its own. The final report is sealed for your key.",
+      "seeReport": "See what a report looks like.",
+      "reviewBody": "Assessments you queued before keep their place in the queue and their hold while they wait, and nothing is charged for them meanwhile. Questions about the review:",
+      "needsTwo": "Two things are needed before a test can start. Each one protects you: the domain check makes sure nobody can point the swarm at a site that is not theirs, and the report passphrase means only you can open the final report.",
+      "reqDomain": {
+        "title": "Verified domain",
+        "text": "A target needs a domain with a valid ownership proof.",
+        "action": "Verify a domain"
+      },
+      "reqKey": {
+        "title": "Report passphrase",
+        "text": "The report is sealed to your key before it is stored. Without a key there is nothing to seal it to.",
+        "action": "Set a passphrase"
+      },
+      "target": "1. Target",
+      "targetNote": "Only domains with a valid ownership proof are listed. The proof is checked again when the run starts, so keep the DNS record, file or meta tag in place until the run is done.",
+      "domainReviewed": "Under review. No new assessment for this domain until the review is closed.",
+      "proofUntil": "proof valid until {date}",
+      "furtherNotice": "further notice",
+      "package": "2. Package",
+      "balance": "Your balance: {amount} available",
+      "packageNote1": "The Quick scan maps the site and checks it with read-only requests. The Pentest runs the full swarm without changing data. The Deep test may also prove impact by changing objects it creates itself, only with your explicit consent. Prices exclude VAT; where VAT applies, Stripe adds it at checkout.",
+      "packageNote2": "A completed test costs its price, a clean result at most €50. A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "packageNote3": "A Pentest and a Deep test include one free retest of the same domain in the same package, to start from the page of the completed test within {days} days after it completes. The retest holds nothing and costs nothing.",
+      "usually": "Usually {typical} once it starts",
+      "quote": "Ask for a quote",
+      "fifo": "Runs are handled first in, first out.",
+      "nothingWaiting": "Nothing is waiting right now.",
+      "waiting": "{count, plural, one {# run is} other {# runs are}} in front of a new one right now.",
+      "afterQueue": "After you queue, the run page shows your position and an estimated start.",
+      "authorization": "3. Authorization",
+      "authorizationNote": "We keep a record of this authorization with every run: who gave it, when, and for which domain and package.",
+      "fromBalance": "Start with {price} from your balance",
+      "pay": "Pay {price} and start",
+      "noPayments": "Payments are not available right now. A package your balance covers can still start.",
+      "followLive": "You can follow the run live. We notify you the moment it starts."
+    },
+    "orders": {
+      "all": "All assessments",
+      "eyebrow": "Order",
+      "meta": "{price}, excluding VAT · ordered {date}",
+      "failedTitle": "The test could not start.",
+      "failedBody": "Your payment of {price} is on your balance. {reason} When that is resolved, start the test again from New assessment: it then starts from your balance and you do not pay again.",
+      "newAssessment": "New assessment",
+      "cancelledTitle": "Checkout cancelled. Nothing was charged.",
+      "cancelledBody": "No test was queued. You can choose a package again whenever you like.",
+      "paidTitle": "Your payment of {price} is in. The test is being queued.",
+      "paidRefresh": "This page refreshes by itself and takes you to the run as soon as it is queued.",
+      "paidSlow": "This takes longer than it should. You get a notification as soon as the test is queued, and the payment is safe on your balance meanwhile.",
+      "confirming": "Confirming your payment with the payment provider. This page refreshes by itself.",
+      "stillWaiting": "We are still waiting for the payment provider to confirm this payment. You get a notification as soon as the test is queued. Nothing is charged before the payment is confirmed.",
+      "finish": "Finish payment",
+      "notPaid": "This order is not paid yet. Nothing was charged."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "PENDING VERIFICATION",
+      "QUEUED": "QUEUED",
+      "RUNNING": "RUNNING",
+      "REPORTING": "REPORTING",
+      "COMPLETE": "COMPLETE",
+      "PARTIAL": "PARTIAL",
+      "INCONCLUSIVE": "INCONCLUSIVE",
+      "FAILED": "FAILED",
+      "CANCELLED": "CANCELLED",
+      "REFUNDED": "REFUNDED"
+    },
+    "run": {
+      "measured": {
+        "none": "Measured source: not measured.",
+        "label": "Measured source:",
+        "matches": "(matches the address assigned to this run).",
+        "mismatch": "(not the address assigned to this run, so a safety check stopped the run).",
+        "unassigned": "(no address was assigned to this run)."
+      },
+      "allowlist": {
+        "and": " and ",
+        "comma": ", ",
+        "noneBefore": "The address range our scans come from is published on the",
+        "noneLink": "abuse page",
+        "noneAfter": "before the first production assessment starts. Until then there is nothing to allowlist.",
+        "originRun": "Our scans for this run originate from ",
+        "origin": "Our scans originate from ",
+        "allowlistRun": ". Allowlist {count, plural, one {this range} other {these ranges}} at your firewall or WAF.",
+        "allowlist": ". Allowlist {count, plural, one {this range} other {these ranges}} at your firewall or WAF before you queue, so the assessment is not cut short.",
+        "usesBefore": "This run uses ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Expert review",
+        "chipAhead": "After the run",
+        "chipWaiting": "In review",
+        "chipReleased": "Released",
+        "ahead": "When this Deep test ends with a report, a person on our team reviews every finding before the report is released to you. You get a message when it is released.",
+        "waiting": "A person on our team is reviewing the findings of this Deep test before the report is released to you. You get a message when the report is released, with the code to open it.",
+        "releasedOn": "A person on our team reviewed the findings of this Deep test and released the report on {date}. Would you like to go through it with us?",
+        "released": "A person on our team reviewed the findings of this Deep test and released the report. Would you like to go through it with us?",
+        "call": "Plan a call about this report"
+      },
+      "retest": {
+        "title": "Free retest",
+        "chipIncluded": "Included",
+        "chipUsed": "Used",
+        "chipExpired": "Expired",
+        "moment": "{day} at {time} UTC",
+        "test": "test",
+        "of": "This is the free retest of your {test} of {host}. Nothing is held or charged for it, also when it is cancelled or ends early, and it is the one retest of that test.",
+        "ofCompleted": "This is the free retest of your {test} of {host} that completed on {date}. Nothing is held or charged for it, also when it is cancelled or ends early, and it is the one retest of that test.",
+        "openOriginal": "Open the test it retests",
+        "used": "The one free retest of this test was started on {date}. A test has one retest, also when it is cancelled or ends early.",
+        "openRetest": "Open the retest",
+        "expired": "The free retest of this test could be started until {until}. A new test of {host} starts from New assessment, at the price of its package.",
+        "available": "One free retest is included with this {test}: the same package on {host} once more, for example to check your fixes. Nothing is held and nothing is charged. Start it before {until}. It needs a valid ownership proof of the domain and your authorization again, and it is the one retest of this test.",
+        "blockedDomain": "Verify {host} again to start the retest: the ownership proof of the domain is not valid now.",
+        "verifyDomain": "Verify a domain",
+        "blockedKey": "Set a report passphrase to start the retest: its report is sealed to your key.",
+        "setPassphrase": "Set a passphrase",
+        "start": "Start the free retest",
+        "errors": {
+          "consent": "Tick the authorization box to start the retest.",
+          "consent-deep": "A Deep retest needs your explicit consent for tests that change data. Tick the second box as well.",
+          "statement": "The authorization text was updated while this page was open. Read it again and confirm.",
+          "rate": "Too many attempts. Try again later.",
+          "expired": "The days for the free retest of this test are over.",
+          "not-included": "This test has no free retest.",
+          "not-complete": "The free retest can start once this test has completed.",
+          "domain": "The domain of this test is not verified in your account any more. Verify it again first.",
+          "domain-expired": "The ownership proof of this domain has expired. Verify the domain again first.",
+          "hold": "This account is being reviewed. You cannot start a retest until the review is closed.",
+          "hold-domain": "This domain is being reviewed. You cannot start a retest for it until the review is closed.",
+          "key": "Set a report passphrase first. The final report is sealed to it.",
+          "deletion": "Your account is scheduled for deletion, so no retest can start. Cancel the deletion on your Account page first.",
+          "failed": "The retest could not be queued, and it is still available. Try again.",
+          "unknown": "The retest could not start. Check the page and try again."
+        }
+      },
+      "stopSentence": {
+        "hold": "This run is being paused for a review by our abuse desk. The scanner is told to stop, and the run waits in the queue until the review is closed. The interrupted attempt is not charged.",
+        "stall": "The scanner showed no progress and is told to stop. The run goes back to the queue and is tried again. The interrupted attempt is not charged.",
+        "timeout": "This run passed its time limit and is told to stop. If the scanner hands in a report in time you get a partial result, otherwise the run ends at no charge.",
+        "other": "A stop was requested. The worker is told to stop and the run ends within ten minutes."
+      },
+      "status": {
+        "heldRetest": "This retest is paused for a review by our abuse desk. It is not charged while it waits.",
+        "held": "This run is paused for a review by our abuse desk. It keeps its hold and is not charged while it waits.",
+        "queued": "Waiting for a worker. You will get a notification when it starts.",
+        "queuedAgain": "Waiting for a worker. The run was interrupted and starts again from the beginning when it is its turn.",
+        "pending": "This run waits for a new ownership proof of its domain. Verify the domain again and it takes its place in the queue back.",
+        "running": "The swarm is running. Progress updates appear below as the test goes on.",
+        "reporting": "The scan is done. The findings are checked against the evidence and the report is written and sealed to your key.",
+        "completeReview": "The final report is sealed. A person on our team is reviewing the findings before the report is released to you, and you get a message when it is released.",
+        "complete": "The final report is sealed. A code and a link to open it were sent to you by email.",
+        "partialReview": "The run ended early with a partial result. The report covers what was tested and is sealed. A person on our team is reviewing the findings before the report is released to you, and you get a message when it is released.",
+        "partial": "The run ended early with a partial result. The report covers what was tested. It is sealed, and a code and a link to open it were sent to you by email.",
+        "cancelledCharged": "The run was cancelled. The work done before the stop was charged and the rest of the hold is back on your balance.",
+        "cancelled": "The run was cancelled. Nothing was charged{back, select, yes { and the hold is back on your balance} other {}}.",
+        "failed": "The run ended before a report could be sealed. Nothing was charged{back, select, yes { and the hold is back on your balance} other {}}.",
+        "inconclusive": "The run ended without a usable result. Nothing was charged{back, select, yes { and the hold is back on your balance} other {}}.",
+        "closed": "This run is closed."
+      },
+      "clean": {
+        "chipReview": "Credit under review",
+        "chipDeclined": "Credit not applied",
+        "chipCredited": "Credited back",
+        "title": "Clean result",
+        "intro": "Coverage was complete and nothing of medium severity or higher was confirmed. For a clean result we keep at most {fee} and credit the rest of the charge back.",
+        "review": "The credit of {credit} is under review: a credit above {threshold} is checked by our team before it is added. Until that is decided the charge of {charged} stands. You get a message when it is decided, and you do not need to do anything.",
+        "declined": "We checked this result and did not apply the credit of {credit}, so the charge of {charged} stands. Email {support} and we go through it with you.",
+        "credited": "We credited {credit} back to your balance. This run cost you {charged}.",
+        "nothing": "Nothing was charged for this run, so there was nothing to credit back.",
+        "small": "This run cost {charged}, which is not more than what we keep, so there was nothing to credit back."
+      },
+      "back": "All assessments",
+      "notice": {
+        "reissued": "A new delivery code was created. The old code no longer works.",
+        "reissueLimited": "No new code was created: the limit of new codes per hour is reached for this report. The card under Final report says when the next one is possible.",
+        "noReport": "This run has no sealed report yet.",
+        "cancelDoneRetest": "The retest was cancelled before it started. Nothing was charged.",
+        "cancelDone": "The assessment was cancelled before it started. Nothing was charged and the hold is back on your balance.",
+        "cancelRequested": "The stop is on its way to the worker. The run ends as soon as it confirms, at the latest in ten minutes.",
+        "stopped": "The assessment is stopped.",
+        "stoppedCharged": "The work done before the stop was charged and the rest of the hold is back on your balance.",
+        "stoppedNothing": "Nothing was charged.",
+        "stoppedNothingHold": "Nothing was charged and the hold is back on your balance.",
+        "cancelConfirm": "Tick the box to confirm that you want to stop this assessment.",
+        "cancelClosed": "This run was already closed. Nothing changed.",
+        "cancelRate": "Too many requests. Try again in a while."
+      },
+      "stats": {
+        "package": "Package",
+        "mode": "{mode} mode",
+        "price": "Price",
+        "free": "Free",
+        "priceRetest": "retest included with an earlier test",
+        "priceHeld": "held while the run is open",
+        "priceReleased": "hold released",
+        "charged": "Charged",
+        "chargedRetest": "nothing is charged for a retest",
+        "chargedNothing": "nothing yet",
+        "chargedSoFar": "used so far",
+        "chargedFinal": "final amount",
+        "updates": "Progress updates"
+      },
+      "progress": "Progress",
+      "ofCap": "{pct}% of cap",
+      "queue": {
+        "title": "Queue",
+        "position": "Position {position} of {total}",
+        "offline": "Estimated start: not known while the scanner is offline. Your place is kept.",
+        "eta": "Estimated start: in {eta}.",
+        "soon": "Estimated start: as soon as the worker picks it up, usually within a minute.",
+        "fifo": "The queue is first in, first out. The estimate is based on how long the runs in front of yours usually take, and it moves as they finish. Once it starts, a {test} usually takes {typical}.",
+        "bandRun": "{band} run",
+        "verify": "Verify the domain again",
+        "setKey": "Set a report passphrase"
+      },
+      "explainer": {
+        "title": "What happens during this run",
+        "updatesTitle": "Progress updates",
+        "updates": "At {thresholds} of the budget you get a short update with what has been found so far, here and by email. Briefings are preliminary.",
+        "checkedTitle": "Checked and sealed",
+        "checked": "When the scan ends, the findings are checked against the evidence. The report is then encrypted to your key.",
+        "deliveredTitle": "Delivered to you only",
+        "delivered": "We email a 48-hour code. You open the report in your browser with your passphrase."
+      },
+      "findings": {
+        "title": "Live findings",
+        "subtitle": "Title, endpoint, severity and status. The evidence is in the sealed final report.",
+        "found": "{count} found",
+        "emptyOpen": "No findings yet. The list fills as the swarm reports them.",
+        "empty": "No findings were recorded for this run.",
+        "untitled": "Untitled finding",
+        "noEndpoint": "endpoint not recorded"
+      },
+      "updates": {
+        "title": "Progress updates",
+        "subtitle": "Short updates each time the budget passes a threshold.",
+        "empty": "No progress update yet.",
+        "seq": "Update {seq} of {total}",
+        "meta": "At {pct}% of the budget · {date} · preliminary"
+      },
+      "target": {
+        "title": "Target",
+        "domain": "Verified domain: {host}",
+        "proof": "Ownership proof valid until {date}",
+        "notRecorded": "not recorded",
+        "authorized": "Authorized by you on {date}{aggressive, select, yes {, including tests that change data} other {}}. We keep this record with the run."
+      },
+      "source": "Where the scan comes from",
+      "stop": {
+        "title": "Need to stop?",
+        "first": "{kind, select, cancel {A stop was requested} hold {This run is being paused for a review} stall {The scanner was told to stop and start over} other {This run is being stopped}}{hasTime, select, yes { at {time}} other {}}.",
+        "second": "{back, select, yes {It goes back to the queue} other {It ends}} as soon as the worker confirms{hasDeadline, select, yes {, at the latest at {deadline}} other {}}.",
+        "waitingRetest": "This retest has not started. Cancelling it costs nothing, and it uses the one free retest of its test.",
+        "waiting": "This run has not started. Cancelling it costs nothing and the full hold goes back to your balance.",
+        "workingRetest": "The worker stops within ten minutes. Stopping the retest costs nothing, and it uses the one free retest of its test.",
+        "working": "The worker stops within ten minutes. The work done so far is charged ({charged} at this moment) and the rest of the hold is released.",
+        "confirmCancel": "Yes, cancel this assessment.",
+        "confirmRetest": "Yes, stop this retest.",
+        "confirmStop": "Yes, stop this assessment and charge the work done.",
+        "cancel": "Cancel assessment",
+        "stop": "Stop assessment",
+        "questions": "Questions about this run? Mail",
+        "withId": "with the run id."
+      },
+      "again": {
+        "title": "Run again?",
+        "body": "This run is closed. A new assessment of the same domain starts from the form, with its own package and price.",
+        "new": "New assessment"
+      }
+    },
+    "explainer": {
+      "title": "How this works"
+    },
+    "finalReport": {
+      "title": "Final report",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} bytes",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Set report passphrase",
+      "chip": {
+        "keyMissing": "Report key missing",
+        "noReport": "No report",
+        "withdrawn": "Report withdrawn",
+        "noBundle": "No sealed report",
+        "noCode": "No code",
+        "active": "Code active",
+        "expired": "Code expired",
+        "usedUp": "Code used up",
+        "locked": "Code locked",
+        "review": "In expert review"
+      },
+      "open": "The report will be sealed and delivered after the run completes. We send a 48-hour code and you decrypt it in the browser.",
+      "parked": "This run cannot start: its report has to be sealed to your report key, and this account has none. Set a report passphrase and the run starts by itself. Without one it is cancelled after {days} days, at no charge.",
+      "noReport": "This run ended without a report. A report is released only for a run that ends with a complete or partial result, so there is nothing to open and no code to request.",
+      "withdrawn": "The report of this run was withdrawn on {date}. The sealed file and its delivery codes are deleted, so it can no longer be opened. Contact support if you have questions about this.",
+      "demoNoKey": "The run is finished, but there is no report key to seal the report to. Set a report passphrase and this preview seals the report to your new key right away.",
+      "noBundle": "This run finished without a sealed report. A report cannot be sealed afterwards, because the portal never holds a readable copy. Contact support with the run id {id}.",
+      "noCode": "There is no delivery code for this report at the moment. The sealed report itself is stored. Request a code below.",
+      "active": "The code is valid until {until}. {left} of {max} downloads left. A download is one fetch of the encrypted file with the code.",
+      "openReport": "Open sealed report",
+      "openByMail": "Open it with the link in the email, or request a new code below.",
+      "expired": "The last code expired on {date}.",
+      "usedUp": "The last code was used {max} times, which is its limit.",
+      "locked": "The last code was locked{attempts, select, yes { after 10 wrong attempts} other {}}.",
+      "lockedOn": "The last code was locked on {date}{attempts, select, yes { after 10 wrong attempts} other {}}.",
+      "untouched": "The sealed report itself is untouched. Request a new code below.",
+      "mail": {
+        "sent": "The code was mailed to {to}.",
+        "pending": "The mail with the code has not left yet. We keep trying to deliver it to {to}.",
+        "bounced": "The mail with the code was sent to {to} but came back undelivered. Contact support: the address of an account cannot be changed in the portal.",
+        "suppressed": "We do not send mail to {to}: earlier mail to this address bounced or was refused. Contact support.",
+        "failed": "The mail with the code could not be sent to {to}. Request a new code. If this keeps happening, contact support."
+      },
+      "review": "The report is sealed to your report key. Before it is released to you, a person on our team reviews the findings of this Deep test. You get a message with the code to open the report when it is released.",
+      "sealed": "The report is sealed to your report key. The portal stores the sealed file only and cannot open it.",
+      "sealedToKey": "Sealed to key",
+      "earlierKey": "An earlier key. This report opens with the passphrase that key had.",
+      "sha": "Sealed bundle SHA-256",
+      "bundleLine": "{size}, sealed {date}. The delivery page checks the download against this hash before it opens anything.",
+      "reissue": "Email me a new code",
+      "limited": "You requested {limit} new codes in the last hour. The next one is possible after {retry}.",
+      "anHour": "an hour",
+      "rules": "The delivery code expires after 48 hours. Your passphrase is required to decrypt. A new code replaces the current one and goes to the account address only. At most {limit} new codes per hour.",
+      "localCode": "Local delivery code: {code}"
+    },
+    "swarm": {
+      "warning": "warning",
+      "title": "Swarm thinking",
+      "subtitle": "Curated operator notes, not raw model reasoning.",
+      "notes": "{count} {count, plural, one {note} other {notes}}",
+      "live": "live",
+      "archive": "archive",
+      "collapse": "Collapse",
+      "expand": "Expand",
+      "warningLabel": "warning label",
+      "waiting": "Waiting for the first notes from the swarm.",
+      "empty": "No notes were recorded for this run.",
+      "showing": "Showing the latest {shown} of {total} notes.",
+      "updates": "Updates every few seconds while the run is open.",
+      "read": "Read notes",
+      "error": "The live feed could not be refreshed. It tries again by itself.",
+      "roles": {
+        "mapper": "Surface mapping",
+        "authz": "Access control",
+        "injector": "Input and injection",
+        "chain": "Attack paths",
+        "exploiter": "Impact proof",
+        "frontend": "Client and bundle analysis",
+        "api": "API contracts and versions",
+        "cloud": "Infrastructure and exposure",
+        "session": "Identity and sessions",
+        "logic": "Business logic and races",
+        "overseer": "Final gate and proof audit",
+        "reporter": "Evidence and narrative",
+        "swarm": "Agent"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Open your sealed report",
+    "stillStored": "The sealed report itself is still stored in the account. Its owner can request a new code after signing in.",
+    "problem": {
+      "replaced": "A newer code was issued for this report, so this code and its link no longer work. The newer code goes by email to the account owner, with a link of its own.",
+      "locked": "This delivery code was locked after too many wrong codes and no longer works. {stillStored}",
+      "expired": "This delivery code has expired. A code is valid for 48 hours. {stillStored}",
+      "used": "This delivery code has been used {max} times, which is its limit. {stillStored}",
+      "unknown": "This link does not lead to a report. It may be incomplete, or the report behind it is no longer offered. If you are the owner, sign in: the run page shows whether a report is there."
+    },
+    "notAvailable": "This delivery link is not available.",
+    "openRun": "Open the run page",
+    "requestCode": "Request a new code",
+    "signIn": "Sign in",
+    "signInReissue": "Sign in to reissue",
+    "eyebrow": "Sealed delivery",
+    "title": "Open your report.",
+    "intro": "The report for {host} is sealed to your report key. Enter the 48-hour code from the email and your report passphrase. Decryption happens in this browser.",
+    "expires": "Link expires {date}. {left} {left, plural, one {download} other {downloads}} left. A download is one fetch of the encrypted file with this code. Saving or printing the opened report does not count.",
+    "support": "Support cannot decrypt the report or reset your passphrase. That is on purpose: the sealed report opens only with your report key and your passphrase. A code can be used {max} times. Typing the wrong passphrase does not use one up.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "This browser does not support WebCrypto. Use a current browser over HTTPS.",
+        "malformedData": "The report data is malformed and could not be read.",
+        "malformedKey": "The report key is malformed and could not be read.",
+        "wrongPassphrase": "Wrong passphrase. The report was not decrypted.",
+        "damaged": "The download does not match the stored report (its SHA-256 differs). Nothing was opened. Try again.",
+        "wrongKey": "This report was sealed to a different report key. Use the passphrase or recovery kit of the key it was sealed to.",
+        "integrity": "The report failed its integrity check and was not opened. The stored bundle may be damaged.",
+        "badKit": "This file is not a hackmywebsite.ai recovery kit.",
+        "newerKit": "This recovery kit has a newer format than this page understands."
+      },
+      "unreachable": "Could not reach the server. Check your connection and try again.",
+      "notOpened": "The report could not be opened. Nothing was shown.",
+      "kitMismatch": "This recovery kit is for key {kitKey}. This report is sealed to key {keyId}. Load the kit of that key.",
+      "kitLoaded": "Recovery kit for key {kitKey} loaded. It stays in this browser.",
+      "enterCode": "Enter the 48-hour delivery code.",
+      "needKit": "Load your recovery kit file first, or sign in as the account owner. Your code has not been used.",
+      "enterPassphrase": "Enter your report passphrase.",
+      "couldNotOpenLink": "Could not open this delivery link.",
+      "codeNotUsed": "{message} Your code was not used.",
+      "printTitle": "Print copy of the report",
+      "printBlocked": "This browser blocked printing from the page. Download the HTML and print that file.",
+      "decryptedFor": "Report decrypted for {host}",
+      "downloadsUsed": "{downloads} of {max} downloads used. Code expires {date}.",
+      "print": "Print / PDF",
+      "bundleSha": "Sealed bundle SHA-256",
+      "reportKey": "Report key",
+      "matched": "The sealed bundle matched this hash before it was opened. The preview below cannot run scripts or load anything from outside.",
+      "downloadNote": "A downloaded HTML or ZIP file is no longer protected once it is on your device: it is not encrypted, and the safeguards of this preview do not apply to it.",
+      "frameTitle": "Sealed report for {host}",
+      "localCode": "Local delivery code: {code}",
+      "codeLabel": "48-hour delivery code",
+      "ownerKey": "You are signed in as the account owner, so this browser already has your locked report key{retired}. It still needs your passphrase.",
+      "retired": " ({keyId}, an earlier key: use the passphrase you had for it)",
+      "kitLabel": "Recovery kit file",
+      "kitHelp": "The file you saved when you created your report key ({keyId}). It is read in this browser and never uploaded.",
+      "noKit": "No kit at hand?",
+      "signInOwner": "Sign in as the account owner",
+      "openAgain": "and open this link again.",
+      "ownerNoKey": "Your account no longer holds the locked key for this report, so the kit is the only way to open it.",
+      "otherAccount": "You are signed in to an account that does not own this report.",
+      "passphraseLabel": "Report passphrase",
+      "passphrasePlaceholder": "Your report passphrase",
+      "decrypting": "Decrypting...",
+      "open": "Open sealed report",
+      "footer": "Decryption happens in this browser. Your passphrase is never sent to the server. It is checked against your key first, so a typo does not use up the code."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Permission first",
+        "text": "We only test sites you have shown are yours."
+      },
+      "fix": {
+        "title": "Fix, not fear",
+        "text": "Every problem comes with a plain explanation and the steps to fix it."
+      },
+      "yours": {
+        "title": "Yours alone",
+        "text": "Your report is locked. Only you can open it."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Prove it is yours",
+        "text": "Add a short code to your site or domain settings, or confirm by email. Then we know it is yours."
+      },
+      "pick": {
+        "title": "Pick a package",
+        "text": "Quick scan, Pentest or Deep, each at one fixed price. Top up your balance and start tests from it, or pay per test at checkout."
+      },
+      "test": {
+        "title": "We test",
+        "text": "Our agents test your site. A test never costs more than its price."
+      },
+      "read": {
+        "title": "Read your report",
+        "text": "You get a locked report and a code by email. Only you can open it."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS record",
+        "text": "A TXT value at _hackmywebsite on your domain."
+      },
+      "file": {
+        "title": "File on the site",
+        "text": "A small text file under /.well-known/."
+      },
+      "meta": {
+        "title": "Meta tag",
+        "text": "One tag in the head of your homepage."
+      },
+      "mail": {
+        "title": "Role mailbox",
+        "text": "A code sent to admin@, security@ or another role address at the domain."
+      },
+      "signed": {
+        "title": "Signed authorization",
+        "text": "A signed statement that our team checks by hand."
+      }
+    },
+    "listJoin": "{list} and {last}",
+    "faq": {
+      "pentest": {
+        "q": "Is this a penetration test?",
+        "a": "It is an authorized, agent-run security assessment. Every finding carries the request and response that proves it. State-changing exploitation only runs with explicit consent on a verified target."
+      },
+      "firstRun": {
+        "q": "What do I need before my first run?",
+        "a": "A verified domain and a report passphrase. The portal shows which one is still missing. A test starts from your balance, which you can top up in advance. When your balance does not cover the price, you pay for that test at checkout."
+      },
+      "cost": {
+        "q": "What does it cost?",
+        "a": "One fixed price per test, excluding VAT: {prices}. {onRequest} tests are priced on request. A Pentest and a Deep test include one free retest within {days} days after the test completes."
+      },
+      "clean": {
+        "q": "What if nothing is found?",
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay at most €50: the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+      },
+      "fails": {
+        "q": "What if the run fails?",
+        "a": "A run that fails or ends without a usable result costs nothing, and its hold is released."
+      },
+      "cancel": {
+        "q": "Can I cancel a run?",
+        "a": "Yes. A waiting run is cancelled at no cost. A working run stops within about ten minutes and you pay for the work done so far, never more than the price."
+      },
+      "expire": {
+        "q": "Does my balance expire, and can I get it back?",
+        "a": "Each top-up is valid for 42 days and we remind you 12 and 4 days before. Support can send the unused part of a top-up back to your card."
+      },
+      "read": {
+        "q": "Can you read my report?",
+        "a": "No. The finished report is sealed to your report key, and only your passphrase unlocks that key. Staff and support can download only ciphertext. The run page shows finding titles with their severity and endpoint, and progress, during the run and afterwards. The evidence and the full report are stored only as the sealed bundle."
+      },
+      "open": {
+        "q": "How do I open my report?",
+        "a": "We mail a link and a code that is valid for 48 hours. You open the report in your browser with that code and your passphrase: signed in, or on another device with the recovery kit you saved. You can request a new code when you need one."
+      },
+      "passphrase": {
+        "q": "What if I lose my passphrase?",
+        "a": "We cannot reset it, because we never receive it. Reports sealed with it stay closed. You can set a new key for future reports."
+      },
+      "own": {
+        "q": "How do you know I own the site?",
+        "a": "Before a run you prove control with a DNS record, a file on the site, a meta tag, a code sent to a role mailbox at the domain, or a signed authorization. A proof is valid for 90 days and the check is repeated when the run starts."
+      },
+      "subdomains": {
+        "q": "Does a verification cover my subdomains?",
+        "a": "It covers the exact name and its www form. Any other subdomain is added and verified on its own."
+      },
+      "client": {
+        "q": "Can I test a site I manage for a client?",
+        "a": "Yes, with proof from the owner: the client places the DNS record, file or meta tag, or signs an authorization that you upload and we confirm with the signer."
+      },
+      "duration": {
+        "q": "How long will it take?",
+        "a": "A Quick scan usually takes {recon} once it starts, a Pentest {pentest} and a Deep test {deep}. While you wait, the portal shows your place in the queue and an estimated start window, and you get an email when your run starts. The report of a Deep test follows once our team has reviewed the findings."
+      }
+    },
+    "severity": {
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "info": "Info"
+    },
+    "preview": {
+      "verdict": "Verdict",
+      "more": "{count} more findings, the fix plan and what held up"
+    },
+    "hero": {
+      "start": "Start an assessment",
+      "how": "How it works"
+    },
+    "side": {
+      "title": "We are on your side.",
+      "p1": "Sooner or later someone will try to break into your website. Better that it is you first.",
+      "p2": "We test your site the way a hacker would. Only with your permission, only you see the results, and every problem comes with a fix.",
+      "p3": "We are not here to scare you. We want to help you close the holes before someone else finds them."
+    },
+    "method": {
+      "title": "How it works, in four steps.",
+      "text": "You choose what we test and the most you want to spend. You can follow every step in your account."
+    },
+    "team": {
+      "title": "A dedicated team of trained agents.",
+      "text": "Every agent is trained for one job and does nothing else. They work on your site at the same time, pass each other leads, and a lead agent double-checks every result before it reaches you. Click an agent to meet it."
+    },
+    "evidence": {
+      "title": "Every problem comes with proof.",
+      "p1": "For each problem you see what we did, what happened, why it matters and how to fix it.",
+      "p2": "This is a real report from a run against {target}, a test app we built to be insecure on purpose. Synthetic data, real findings.",
+      "cta": "Read the sample report"
+    },
+    "pricing": {
+      "title": "Prices.",
+      "text": "One fixed price per test, excluding VAT. A test never costs more than its price. A Pentest and a Deep test include one free retest within {days} days.",
+      "featured": "good first choice",
+      "from": "from",
+      "exVat": "excluding VAT",
+      "start": "Start",
+      "quote": "Ask for a quote",
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay at most €50."
+    },
+    "sealed": {
+      "title": "Only you can read your report.",
+      "text": "When the test is done, your report is locked with your own key. You get a code by email. Open it in your account, or on another device with your recovery kit. We cannot read stored reports.",
+      "codeValue": "48h",
+      "codeLabel": "code",
+      "keyValue": "Your key",
+      "keyLabel": "no master",
+      "atRestValue": "Ciphertext",
+      "atRestLabel": "at rest"
+    },
+    "ownSites": {
+      "title": "We only test sites that are yours.",
+      "text": "Testing someone else's site is not allowed. So first you show us the site is yours, in one of five simple ways. We check again just before the test starts."
+    },
+    "live": {
+      "title": "Watch your test as it happens.",
+      "text": "No black box. While the agents work, you see in your account what they are doing, what they found so far and how much of the price is used so far. You can stop the test at any moment.",
+      "b1": "Updates while the test runs",
+      "b2": "An email when it starts and when your report is ready",
+      "b3": "Stop any time, you only pay for what was used",
+      "running": "Test running for 1 h 12 min",
+      "badge": "Live",
+      "used": "Used so far",
+      "usedOf": "{used} of {total}",
+      "e1": "Mapper found 148 pages and 12 forms",
+      "e2": "Access is testing the customer login",
+      "e3": "Possible weak spot in the contact form",
+      "e3tag": "Being checked",
+      "e4": "Confirmed: admin page reachable without login",
+      "e4tag": "High",
+      "e5": "Injector is testing the search field",
+      "e5tag": "Now"
+    },
+    "reviews": {
+      "title": "What others say about us.",
+      "text": "Shop owners, founders and developers who tested their site with us."
+    },
+    "questions": "Questions.",
+    "final": {
+      "title": "Find your weak spots before someone else does.",
+      "text": "Pick a package, prove the site is yours, and get a clear report with fixes. A Quick scan costs {price}.",
+      "start": "Start your test",
+      "talk": "Talk to us"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Pause",
+    "play": "Play automatically",
+    "captions": {
+      "website": {
+        "title": "This is your website.",
+        "text": "Anyone on the internet can reach it. That also means anyone can try to break in."
+      },
+      "test": {
+        "title": "We test it for you.",
+        "text": "With your permission, our agents try to get in, the way a hacker would. Each agent checks one part."
+      },
+      "us": {
+        "title": "You always know it is us.",
+        "text": "Our test traffic comes from one fixed address and carries our name. Your hosting can see exactly what we do."
+      },
+      "hosted": {
+        "title": "Wherever it is hosted.",
+        "text": "It does not matter where your site runs. We can test it."
+      },
+      "own": {
+        "title": "Only your own site.",
+        "text": "First you show us the site is yours. We never test anything else."
+      },
+      "checked": {
+        "title": "Everything is checked.",
+        "text": "Logins, forms, pages and settings. Every problem we find is checked again before it goes in your report."
+      },
+      "advice": {
+        "title": "Clear advice.",
+        "text": "For each problem: what it is, how serious it is, and how to fix it."
+      },
+      "read": {
+        "title": "Only you can read it.",
+        "text": "Your report is locked. Only you can open it. Each test has one fixed price."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Swarm agents",
+    "agents": {
+      "mapper": {
+        "tag": "The scout",
+        "text": "Finds every page, form and hidden entrance on your site, so the rest of the team knows exactly where to look.",
+        "steps": {
+          "0": "Crawls pages, scripts and sitemaps",
+          "1": "Lists forms, parameters and API routes",
+          "2": "Posts the map to the shared board"
+        }
+      },
+      "access": {
+        "tag": "The lock tester",
+        "text": "Checks whether someone can get in where they should not: into other customers' data, admin pages or old sessions.",
+        "steps": {
+          "0": "Swaps account and record IDs",
+          "1": "Calls protected routes without a session",
+          "2": "Replays old and expired tokens"
+        }
+      },
+      "injector": {
+        "tag": "The stress tester",
+        "text": "Fills every field with input your site does not expect, and watches whether it breaks or gives away too much.",
+        "steps": {
+          "0": "Tests forms, headers and query parameters",
+          "1": "Checks for SQL, script and template injection",
+          "2": "Stays within the consent you gave"
+        }
+      },
+      "impact": {
+        "tag": "The proof builder",
+        "text": "Shows what an attacker could really do with a weak spot, so you know which problems to fix first.",
+        "steps": {
+          "0": "Chains findings into an attack path",
+          "1": "Measures what is exposed",
+          "2": "Attaches the request, the response and the fix"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Owner",
+      "CTO": "CTO",
+      "Founder": "Founder",
+      "Lead developer": "Lead developer",
+      "Operations": "Operations",
+      "Partner": "Partner"
+    }
+  },
+  "login": {
+    "metaTitle": "Sign in | hackmywebsite.ai",
+    "errors": {
+      "email": "Enter a valid email address.",
+      "config": "Sign-in by email is not set up on this server yet.",
+      "rate": "Too many sign-in requests from this network. Wait {minutes} minutes and try again.",
+      "send": "We could not send the sign-in mail just now. Try again in a minute.",
+      "undeliverable": "We do not send mail to this address: earlier mail to it bounced or was reported as unwanted, so no link was sent. Write to {support} from that mailbox and we look into it. Signing in with another address opens a separate, empty account.",
+      "verification": "That sign-in link is no longer valid. A link works once and expires after {minutes} minutes. Ask for a new one below.",
+      "accessDenied": "This account cannot sign in.",
+      "default": "Sign-in did not work. Try again."
+    },
+    "eyebrow": "Portal",
+    "title": "Sign in and see what is exposed.",
+    "intro": "A magic link keeps the account simple. Your balance, verified domains and assessments are in one place. We are the good guys: we test what you own, with your permission, and only you can open the final report.",
+    "point1": "Verify a domain you own with a DNS record, a file, a meta tag or a role mailbox.",
+    "point2": "Top up once. What a run does not use goes back to your balance.",
+    "point3": "Get notified when the swarm starts and when a progress update is ready.",
+    "sampleReport": "See what a report looks like",
+    "signIn": "Sign in",
+    "localMode": "local mode",
+    "sentTo": "A sign-in link is on its way to {email}, if that address can receive our mail.",
+    "sentAnon": "A sign-in link is on its way, if the address you entered can receive our mail.",
+    "sentExpiry": "The link works once and expires after {minutes} minutes.",
+    "sentWrong": " Not your address? Enter the right one below.",
+    "sentSpam": "Nothing after a few minutes? Look in the spam folder. One address gets at most {limit} links per {minutes} minutes and {daily} per day: a request above that is dropped without a message.",
+    "workEmail": "Work email",
+    "enterLocal": "Enter local portal",
+    "sendLink": "Send magic link",
+    "localNote": "Local mode signs you in immediately. It only exists on a local deployment.",
+    "mailNote": "We mail you a link that works once and expires after {minutes} minutes. We only use this address for your account, notifications and delivery codes.",
+    "continueNote": "After signing in you continue to the page you asked for.",
+    "backToSite": "Back to the site",
+    "needHelp": "Need help?",
+    "confirm": {
+      "metaTitle": "Confirm sign-in | hackmywebsite.ai",
+      "title": "Confirm sign-in",
+      "aboutTo": "You are about to sign in as",
+      "switching": "This browser is signed in as {current} right now. Continuing switches it to the account above.",
+      "button": "Sign in",
+      "note": "The link works once and expires {minutes} minutes after it was requested. Did you not ask for it? Close this page: nothing happens until the button is pressed."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Confirm a sign-in address | hackmywebsite.ai",
+    "eyebrow": "Sign-in address",
+    "invalid": "A confirmation link works once, for {hours} hours, and only while its request is open. Sign in and ask again on your Account page if you still need the change.",
+    "refused": {
+      "taken": "This address already belongs to an account, so it cannot become the sign-in address of another account. Nothing was changed. To use this address there, the account it belongs to has to be closed first. Or choose another address.",
+      "staffAddress": "This address cannot become the sign-in address of a customer account. Nothing was changed."
+    },
+    "done": {
+      "addressConfirmed": "Address confirmed",
+      "changeConfirmed": "Change confirmed",
+      "ready": "Both addresses are confirmed. Our staff complete the change next. You get a mail at both addresses when it is done. Until then, sign in with your current address.",
+      "new": "This address is confirmed. The change also needs a confirmation from the current sign-in address of the account: we mailed it a link.",
+      "old": "The change is confirmed from your current address. It also needs a confirmation from the new address: we mailed it a link."
+    },
+    "rateTitle": "Too many attempts",
+    "rateText": "Too many confirmations were tried from this network. Wait a few minutes and open the link again.",
+    "refusedTitle": "This address cannot be used",
+    "invalidTitle": "This link no longer works",
+    "openAccount": "Open your account",
+    "newTitle": "Confirm your new sign-in address",
+    "newIntro": "You are about to confirm that this address is yours:",
+    "newBody": "Once our staff complete the change, it becomes the sign-in address of the account {old}. Nothing changes before that.",
+    "newButton": "Confirm this address",
+    "notAsked": "Did you not ask for this? Close this page: nothing happens until the button is pressed.",
+    "oldTitle": "Confirm the change of your sign-in address",
+    "oldIntro": "You are about to confirm that the sign-in address of your account",
+    "oldBody": "may change to {new}. Nothing changes until the new address is confirmed too and our staff complete the change.",
+    "oldButton": "Confirm the change",
+    "oldNotAsked": "Did you not ask for this? Close this page and write to {abuse}: nothing happens until the button is pressed."
+  },
+  "packages": {
+    "retestLine": "One free retest of the same domain, started within {days} days after the test completes",
+    "from": "from {price}",
+    "testLabel": "{test} of {host}",
+    "RECON": {
+      "name": "Quick scan",
+      "testName": "Quick scan",
+      "summary": "Maps the outside of the site and runs light checks, without exploitation.",
+      "contents": {
+        "0": "A map of the pages, routes and endpoints the site exposes",
+        "1": "Light checks of access control and input handling, with read-only requests only (GET, HEAD and OPTIONS)",
+        "2": "Nothing is exploited and nothing on the site is changed",
+        "3": "Sealed final report"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "The swarm actively tests access control, injection, sessions, APIs and business logic, read-only.",
+      "contents": {
+        "0": "The full agent swarm, without changing data on the site",
+        "1": "Verified findings: every high and critical claim is reproduced before it reaches the report",
+        "2": "Sealed final report",
+        "3": "One free retest of the same domain, started within {days} days after the test completes"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep test",
+      "summary": "As Pentest, plus proof of impact on test objects the agents create themselves, with your consent.",
+      "contents": {
+        "0": "Everything in the Pentest",
+        "1": "Proof of impact: the agents may change objects they create themselves, and revert them",
+        "2": "Only with your explicit consent for tests that change data",
+        "3": "A person on our team reviews every finding before the report is released to you, also for the retest",
+        "4": "With the released report, a link to plan a call with us about it",
+        "5": "One free retest of the same domain, started within {days} days after the test completes"
+      }
+    },
+    "onRequest": {
+      "name": "Larger or recurring",
+      "priceLabel": "On request",
+      "summary": "Several domains or periodic tests, agreed with us first.",
+      "contents": {
+        "0": "Several domains",
+        "1": "Periodic tests"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Progress updates during the test",
+    "RECON": {
+      "includes": {
+        "0": "Route and endpoint map",
+        "1": "Auth boundaries",
+        "2": "Progress updates during the test",
+        "3": "Sealed final report"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Recon coverage",
+        "1": "Read-only exploitation",
+        "2": "Progress updates during the test",
+        "3": "Sealed final report"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Full swarm",
+        "1": "Consent-based writes on own objects",
+        "2": "Progress updates during the test",
+        "3": "Sealed final report"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 to €99",
+        "typical": "1 to 3 hours"
+      },
+      "100-249": {
+        "label": "€100 to €249",
+        "typical": "2 to 6 hours"
+      },
+      "250-499": {
+        "label": "€250 to €499",
+        "typical": "4 to 12 hours"
+      },
+      "500-999": {
+        "label": "€500 to €999",
+        "typical": "12 to 24 hours"
+      },
+      "1000-4999": {
+        "label": "€1,000 to €4,999",
+        "typical": "1 to 3 working days"
+      },
+      "5000+": {
+        "label": "€5,000 and up",
+        "typical": "5 to 10 working days"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Sample report | hackmywebsite.ai",
+    "metaDescription": "A real hackmywebsite.ai report from a run against PixelDrop, a test app built to be insecure. Every finding with proof, plain-language risk and the fix.",
+    "eyebrow": "Sample report",
+    "title": "{target} security assessment",
+    "date": "Date",
+    "runTime": "Run time",
+    "agents": "Agents",
+    "agentSteps": "Agent steps",
+    "disclaimer": "This is a real report, shortened for the web. The target is a lab app we built to be insecure, so there is no real customer data in it. Passwords, tokens and working attack strings are left out on purpose.",
+    "verdict": "Verdict",
+    "rawNote": "The agents logged {raw} raw findings. Duplicates were merged and every claim was checked against the evidence, which left {total} report items.",
+    "findingsLabel": "Findings",
+    "findingsTitle": "What we found",
+    "findingsLead": "Each finding says where it is, what we saw, why it matters and how to fix it. Confirmed means the agents proved it with a real request and response. Suspected means the signs are there but the proof is not complete.",
+    "status": {
+      "confirmed": "confirmed",
+      "suspected": "suspected"
+    },
+    "severity": {
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "info": "Info"
+    },
+    "whatWeSaw": "What we saw",
+    "whyItMatters": "Why it matters",
+    "howToFix": "How to fix",
+    "defaultRisk": "Small on its own, but it helps an attacker find the bigger holes.",
+    "proof": "Proof, signed in as the demo viewer account",
+    "planLabel": "Fix plan",
+    "planTitle": "What to do, in order",
+    "planLead": "The report turns the findings into a plan. The top of the list closes the paths that lead to a full takeover.",
+    "effort": {
+      "small": "small effort",
+      "medium": "medium effort",
+      "large": "large effort"
+    },
+    "heldLabel": "What held up",
+    "heldTitle": "What is already done well",
+    "heldLead": "A good report also tells you what you can stop worrying about. These checks were tried and passed.",
+    "limitsLabel": "Limits",
+    "limitsTitle": "What this report does not cover",
+    "ctaTitle": "Want this for your own site?",
+    "ctaText": "Your report is sealed to your key, so only you can open it.",
+    "ctaButton": "Start an assessment",
+    "data": {
+      "meta": {
+        "targetNote": "A file-sharing app we built to be insecure on purpose. Synthetic data only.",
+        "date": "10 November 2026",
+        "duration": "20 minutes"
+      },
+      "verdict": {
+        "title": "Seriously exposed. Not safe to run as is.",
+        "lede": "The site lets strangers do far too much. A visitor who never signs in can read files and staff passwords, and from there take over the admin account.",
+        "nextTitle": "Start here: close the download link",
+        "nextText": "This is the most dangerous flaw, because one request from a stranger returns the full source code. Fix it today, then retest with double-encoded paths."
+      },
+      "findings": {
+        "F01": {
+          "title": "Any account can read every private drop",
+          "seen": "Sign in with an ordinary account, change the number in the link and you open someone else's file. The app never checks who owns it.",
+          "risk": "A stranger with a free account reads every private drop, the admin's included. If those files hold personal data, that is a reportable breach under GDPR.",
+          "fix": "Check ownership on every file request and return 403 or 404 otherwise. Retest with two accounts that try to open each other's files.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "An anonymous visitor can read any file on the server",
+          "seen": "The download link accepts paths that escape the drop folder. Without signing in, one request returns the secret key file and the application source.",
+          "risk": "The source code contains staff passwords, so this single flaw opens the admin account.",
+          "fix": "Decode the path once, resolve it properly and only serve files inside the drop folder. Retest with double-encoded paths and with a normal file.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "From anonymous visitor to full admin in three steps",
+          "seen": "First a stranger reads the source code. It contains plaintext passwords. With those, they sign in as admin and see everything.",
+          "risk": "The attacker acts as the admin, reads every drop and the audit log.",
+          "fix": "Rotate every password and move them out of the code. Then confirm the old passwords are refused.",
+          "where": "/login and /admin"
+        },
+        "F04": {
+          "title": "The restricted folder opens with a different spelling",
+          "seen": "The app compares the folder name as plain text, so a slightly different spelling of the same path gets through. No sign-in needed.",
+          "risk": "Files meant only for the safety team are public, while the admin is the one who gets refused.",
+          "fix": "Normalise the path before the access check and fail closed when in doubt. Retest with several spellings, signed in and signed out.",
+          "where": "/download, internal folder"
+        },
+        "F05": {
+          "title": "Staff passwords are stored in the source code",
+          "seen": "Three passwords sit in plaintext in a source file that the download flaw can fetch.",
+          "risk": "Anyone who reads the file signs in as editor or admin.",
+          "fix": "Move secrets into server configuration and never serve source files. Confirm the old values no longer work.",
+          "where": "Application source file"
+        },
+        "F06": {
+          "title": "An intruder leaves no trace and cannot be removed",
+          "seen": "The audit log is a fixed list, so a sign-in adds nothing to it. Sessions cannot be revoked centrally.",
+          "risk": "You would not notice a break-in, and you could not lock the intruder out, not even by changing the password.",
+          "fix": "Write every sign-in and file read to a real log, and add a way to end all sessions of an account at once.",
+          "where": "Audit log and sessions"
+        },
+        "F07": {
+          "title": "Working sign-in details are published",
+          "seen": "A public drop contains real sign-in details, and the public API repeats them.",
+          "fix": "Remove the drop and rotate the password. Confirm the old password is refused.",
+          "where": "A public drop and /api/files"
+        },
+        "F08": {
+          "title": "The restricted drop is named to strangers",
+          "seen": "Anonymous visitors see the restricted drop's name and size, and the access check only compares that name.",
+          "fix": "Leave restricted drops out of public responses, and confirm the name no longer appears in the API.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Forms have no protection against cross-site requests",
+          "seen": "The upload form has no token of its own, and logging out works through a plain link that another site could trigger.",
+          "fix": "Add a token to every form and make logout a POST. Retest with a copied form on another site.",
+          "where": "/upload and /logout"
+        },
+        "F10": {
+          "title": "The session token appears in the sign-in response",
+          "seen": "After signing in, the app returns the session token in the response body, which undoes the protection of the HttpOnly cookie.",
+          "fix": "Only set the token in the HttpOnly cookie and confirm the response no longer contains it.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Password guessing is unlimited",
+          "seen": "The app never slows down or stops after failed attempts, so passwords can be guessed endlessly.",
+          "fix": "Limit attempts per account and per address. Retest with ten wrong passwords in a row.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Any account can add records, nobody can remove them",
+          "seen": "Every account can add rows and there is no way to edit or delete them, so bad input stays forever.",
+          "fix": "Restrict who can add, and build edit and delete with proper permissions.",
+          "where": "/upload and admin"
+        },
+        "F13": {
+          "title": "robots.txt reveals the hidden folders",
+          "seen": "robots.txt names the internal and secret folders and the download endpoint.",
+          "fix": "Remove internal folders from robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Error messages reveal which files exist",
+          "seen": "The error after a failed download differs per case, which tells a stranger whether a file or folder exists.",
+          "fix": "Return one fixed error message. Retest with an existing and a missing file.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "The health page shares technical details",
+          "seen": "The health page tells anyone which service and version are running.",
+          "fix": "Limit the health page to internal monitoring.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Today",
+          "items": {
+            "0": "Close the download link",
+            "1": "Check the owner on every file",
+            "2": "Rotate all passwords",
+            "3": "Really close the restricted folder",
+            "4": "Build real logging and an emergency stop"
+          }
+        },
+        "1": {
+          "when": "This week",
+          "items": {
+            "0": "Remove the published sign-in details",
+            "1": "Hide the restricted drop's name",
+            "2": "Protect forms against cross-site requests",
+            "3": "Take the token out of the sign-in response",
+            "4": "Limit sign-in attempts",
+            "5": "Restrict adding records and allow clean-up"
+          }
+        },
+        "2": {
+          "when": "This month",
+          "items": {
+            "0": "Clean up robots.txt",
+            "1": "Use one fixed error message",
+            "2": "Limit the health page to internal monitoring"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "File names are validated on upload",
+          "proof": "Names with dots or slashes return 400"
+        },
+        "1": {
+          "title": "No script injection through the download link",
+          "proof": "Script tags come back encoded"
+        },
+        "2": {
+          "title": "The session is renewed at sign-in",
+          "proof": "The pre-login token returns 401"
+        },
+        "3": {
+          "title": "Logging out really ends the session",
+          "proof": "Replaying the old token returns 401"
+        },
+        "4": {
+          "title": "Editing and deleting through the API is closed",
+          "proof": "PUT, PATCH and DELETE return 404"
+        },
+        "5": {
+          "title": "No SQL injection in the sign-in form",
+          "proof": "Every injection attempt gets the same 401"
+        },
+        "6": {
+          "title": "Role headers are not trusted",
+          "proof": "A forged admin role header returns 403"
+        },
+        "7": {
+          "title": "Simple path tricks are blocked",
+          "proof": "Single-encoded traversal returns 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Test environment",
+          "text": "The run used a lab app with synthetic data. No real customer data was involved."
+        },
+        "1": {
+          "title": "No secrets in this report",
+          "text": "Passwords and tokens are left out, because printing them would spread them again."
+        },
+        "2": {
+          "title": "Test uploads remain",
+          "text": "A few test files are still pending in the lab environment."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai runs security assessments only for owners who have proven control of their site. Evidence and report content are never sent by mail.",
+      "contact": "Questions: {support}. Did not expect this mail, or seeing traffic you did not ask for? {where}",
+      "contactWhere": "{email} or {url}",
+      "buttonHelp": "Button not working? Copy this link into your browser:"
+    },
+    "signIn": {
+      "subject": "Your sign-in link for hackmywebsite.ai",
+      "title": "Sign in to hackmywebsite.ai",
+      "body": "Use the button below to sign in. The link works once and expires in {minutes} minutes.",
+      "ignore": "If you did not ask for this, ignore this mail: nobody can enter the account without the link. Opening the link only shows a confirmation page. Pressing Sign in there is what signs you in, and for an address that is new to us that is also when the account is created.",
+      "cta": "Sign in"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Your account is scheduled for deletion",
+      "title": "Your account is scheduled for deletion",
+      "staffLogged": "Our support team logged a request to delete your account.",
+      "whatHappens": "Until then nothing is deleted, and new assessments and top-ups are paused. Before the deletion our staff check open runs, abuse cases and invoices, and decide about credit you did not use: purchased credit of {threshold} or more goes back to your card when no abuse case is open, otherwise it is forfeited. Download the reports you want to keep before that date.",
+      "notYou": "If you did not ask for this, sign in, cancel the deletion on your Account page and contact {abuse}.",
+      "cta": "Open your account"
+    },
+    "accountDeletionCancelled": {
+      "subject": "The deletion of your account is cancelled",
+      "title": "The deletion of your account is cancelled",
+      "body": "Your account stays as it is. New assessments and top-ups work again.",
+      "notYou": "If you did not cancel it yourself, contact {abuse}.",
+      "cta": "Open your account"
+    },
+    "accountDeleted": {
+      "subject": "Your account has been deleted",
+      "title": "Your account has been deleted",
+      "body": "Your account has been deleted. Invoices are kept for tax law; security logs for two years. Your reports are gone."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Confirm your new sign-in address for hackmywebsite.ai",
+        "title": "Confirm your new sign-in address",
+        "body": "A change of the sign-in address of a hackmywebsite.ai account to this address was requested. Use the button below to confirm that this mailbox is yours. The link works once and expires in {hours} hours.",
+        "next": "Nothing changes yet: our staff complete the change after the confirmation, and you get a mail here when it is done. If you did not ask for this, ignore this mail.",
+        "cta": "Confirm this address"
+      },
+      "confirmOld": {
+        "subject": "Confirm the change of your sign-in address",
+        "title": "Confirm the change of your sign-in address",
+        "body": "Our support team logged a request to change the sign-in address of your hackmywebsite.ai account to {address}. Use the button below to confirm that you asked for it. The link works once and expires in {hours} hours.",
+        "next": "Nothing changes until you confirm here and the new address is confirmed too. If you did not ask for this, ignore this mail and contact {abuse}.",
+        "cta": "Confirm the change"
+      },
+      "requested": {
+        "subject": "A change of your sign-in address was requested",
+        "title": "A change of your sign-in address was requested",
+        "body": "On {date} a change of the sign-in address of your account to {address} was requested from a browser that is signed in to your account. Nothing changes until the new address is confirmed and our staff complete the change.",
+        "notYou": "If this was not you, sign in, cancel the change on your Account page and sign out, which ends every session, and contact {abuse}.",
+        "cta": "Open your account"
+      },
+      "changed": {
+        "subject": "The sign-in address of your account was changed",
+        "title": "Your sign-in address was changed",
+        "body": "The sign-in address of your account was changed to {address} on {date}. If this was not you, contact {abuse}."
+      },
+      "welcome": {
+        "subject": "This is now the sign-in address of your account",
+        "title": "Your sign-in address was changed",
+        "body": "Since {date} this is the sign-in address of your hackmywebsite.ai account. Sign-in links, notices and report codes come here from now on.",
+        "next": "Every session of the account has ended: sign in again with this address. Your balance, domains, runs, reports and invoices stay with the account. Invoices that were issued do not change, and your next top-up uses the billing details you enter at checkout.",
+        "cta": "Sign in"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Report released after review: {host}",
+      "title": "Your report is released",
+      "reviewed": "A person on our team has reviewed the findings of {retest, select, yes {the free retest of your {name} of {host}} other {your {name} of {host}}}, and the sealed report is now released to you.",
+      "code": "The 48-hour code to open it comes in a separate mail, \"Sealed report ready for {host}\". You open the report in your browser with your report passphrase.",
+      "call": "To go through the report with us, plan a call about this report: use the button below, or mail {support} with the subject \"{subject}\".",
+      "cta": "Plan a call about this report"
+    },
+    "verificationCode": {
+      "subject": "Verification code for {host}",
+      "title": "Someone asked to verify {host}",
+      "asked": "{requester} asked hackmywebsite.ai to verify control of {host}. This message went to {mailbox} because it is a role mailbox of that domain.",
+      "expires": "The code expires in {minutes} minutes.",
+      "meaning": "Entering this code in the hackmywebsite.ai portal confirms that {requester} may order active security testing of {host}. Such tests include real attack attempts against the site.",
+      "share": "Do not share this code. Give it to {requester} only if that person may authorize security testing of {host} for your organisation.",
+      "unexpected": "If you did not expect this message, do nothing. Without the code nothing is tested. You can report it to {abuse}.",
+      "codeLabel": "Verification code"
+    },
+    "reportReady": {
+      "subject": "Sealed report ready for {host}",
+      "subjectReissue": "New delivery code for {host}",
+      "title": "Your sealed report is ready",
+      "titleReissue": "A new delivery code is ready",
+      "sealed": "The assessment for {host} is finished and its report is sealed to your report key.",
+      "codeValid": "The code in this mail opens the delivery page until {until}. It can be used {downloads} times.",
+      "needKey": "To read the report you also need your report passphrase and your report key: sign in as the account owner, or load the recovery kit file you saved.",
+      "neverShare": "Support never asks for your report passphrase. Do not share it.",
+      "codeLabel": "48-hour delivery code",
+      "cta": "Open the delivery page"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Open the assessment",
+      "wallet": "Open your balance",
+      "domains": "Open your domains",
+      "reportKey": "Open your report key",
+      "delivery": "Open the delivery page",
+      "notifications": "Open your notifications",
+      "portal": "Open the portal"
+    },
+    "accountDeletionScheduled": {
+      "title": "Account deletion scheduled",
+      "body": "Your account is scheduled for deletion on {date}. Sign in before then to cancel."
+    },
+    "accountDeletionCancelled": {
+      "title": "Account deletion cancelled",
+      "body": "Your account stays as it is."
+    },
+    "emailChangeConfirmed": {
+      "title": "New sign-in address confirmed",
+      "body": "Our staff complete the change of your sign-in address next. You get a mail at both addresses when it is done."
+    },
+    "emailChangeApplied": {
+      "title": "Sign-in address changed",
+      "body": "The sign-in address of your account is now {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Expert review of {host} started",
+      "body": "{retest, select, yes {The free retest of your {name} of {host}} other {Your {name} of {host}}} is finished and its report is sealed to your report key. A person on our team is now reviewing its findings before the report is released to you. You get a message with the code to open the report when it is released."
+    },
+    "deepReviewReleased": {
+      "title": "Report released after review: {host}",
+      "body": "A person on our team has reviewed the findings of {retest, select, yes {the free retest of your {name} of {host}} other {your {name} of {host}}}, and the report is released to you. The code to open it comes by email. To go through the report with us, plan a call from the page of the test."
+    },
+    "retestQueued": {
+      "title": "Retest queued",
+      "body": "Your free retest of {host} is in the queue. {queue} It is the retest included with your {name}{hasDay, select, yes { that completed on {day}} other {}}, so nothing is held or charged. We notify you when the run starts."
+    },
+    "walletActionTopup": {
+      "title": "Balance added",
+      "body": "{amount} was added to your balance. Unused credit expires after 42 days."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Our mail to your address was reported as unwanted",
+      "body": "We stopped mailing {address}: sign-in links, codes and notices no longer reach it. If that was a mistake, write to {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} reported our mail as unwanted",
+      "body": "We will not mail that address again. Only use a mailbox you control to prove ownership of a domain."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "Mail to your address bounced",
+      "body": "Mail to {address} came back as undeliverable, so we stopped mailing it. Sign-in links and codes cannot reach you there. Write to {support} from a working address."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "Mail to {address} bounced",
+      "body": "The mailbox does not accept our mail, so it gets no further mail from us. Choose another mailbox or another way to verify."
+    },
+    "emailDeliveryFailed": {
+      "title": "Mail to {address} was not delivered",
+      "body": "The receiving mail server did not take it this time. If it carried a code, ask for a new one."
+    },
+    "orderQueued": {
+      "title": "Assessment queued",
+      "body": "{paid, select, yes {Your payment of {amount} is in. } other {}}{host} is in the queue. {queue, select, held {This run is paused for a review by our abuse desk. It keeps its hold and is not charged while it waits.} parked {This run waits for a new ownership proof of its domain. It keeps its place in the queue for 7 days.} blockedKey {This run cannot start yet: there is no report passphrase on your account, and the report has to be sealed to it. Set a passphrase and the run starts by itself. Without one it is cancelled after 7 days, at no charge.} blockedProof {We could not check the ownership proof of the domain just now and keep trying. The run keeps its place and starts when the check works again.} waiting {Waiting for a worker.} offline {Position {position} of {total} in the queue. Estimated start: not known while the scanner is offline. Your place is kept.} soon {Position {position} of {total} in the queue. Estimated start: as soon as the worker picks it up, usually within a minute.} other {Position {position} of {total} in the queue. Estimated start: in {eta}.}} We notify you when the run starts."
+    },
+    "orderFailed": {
+      "title": "Your {test} of {host} could not start",
+      "body": "Your payment of {amount} is on your balance. {reason, select, domain {The domain is no longer verified for your account.} expired {The ownership proof of the domain has expired. Verify the domain again first.} hold {Your account or this domain is being reviewed by our abuse desk, so no new test can start until the review is closed.} key {Your account has no report passphrase, so there is nothing to seal the report to. Set one first.} deletion {Your account is scheduled for deletion. Cancel the deletion on your Account page first.} balance {The credit of this payment was used for another test before this one could be queued.} refunded {The payment was refunded before the test could be queued.} other {Something went wrong on our side while queueing it.}} When that is resolved, start the test again from New assessment: it then starts from your balance and you do not pay again."
+    },
+    "paymentTopup": {
+      "title": "Balance added",
+      "body": "{amount} was added to your balance. Unused credit expires after 42 days."
+    },
+    "paymentCreditRemoved": {
+      "title": "Credit removed",
+      "body": "{amount} of unused credit was removed from your balance."
+    },
+    "walletExpired": {
+      "title": "Credit expired",
+      "body": "{amount} of unused credit passed its 42 days and was removed from your balance."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Credit expires in # day} other {Credit expires in # days}}",
+      "body": "{amount} of your prepaid credit expires on {date}. Queue an assessment before then to use it."
+    },
+    "walletRefundFailed": {
+      "title": "Refund could not be sent",
+      "body": "{amount} could not be returned to your card.{back, select, yes { {restored} is back in your balance.} other {}} Email {support} and we will arrange another way."
+    },
+    "walletRefundSent": {
+      "title": "Refund sent",
+      "body": "{amount} of unused credit is on its way back to your card{vat, select, yes {, {card} with the VAT you paid on it} other {}}. Your bank decides how fast it shows up."
+    },
+    "walletPaymentRefunded": {
+      "title": "Payment refunded",
+      "body": "{card} of a top-up was refunded to your card. {removed} of unused credit was removed from your balance."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Clean result credit added",
+      "body": "We checked the clean result of your assessment. {amount} was credited back to your balance."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Clean result credit not applied",
+      "body": "We checked the clean result of your assessment and did not apply the credit of {amount}. Email {support} and we will go through it with you."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Support added {amount} to your balance",
+      "body": "Our support team added {amount} to your balance. It can be used for 42 days. The reason given: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Support removed {amount} from your balance",
+      "body": "Our support team removed {amount} from your balance. The reason given: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Report withdrawn for {host}",
+      "body": "Our abuse desk withdrew the sealed report of your assessment of {host}{finished, select, yes {, finished on {date}} other {}}. The sealed file and its delivery codes are deleted, so the report can no longer be opened. The reason: {why} Questions about this: {support}."
+    },
+    "runCancelled": {
+      "title": "Assessment cancelled for {host}"
+    },
+    "runInconclusive": {
+      "title": "Assessment inconclusive for {host}"
+    },
+    "runFailed": {
+      "title": "Assessment failed for {host}"
+    },
+    "runRestarted": {
+      "title": "Your assessment of {host} is being restarted",
+      "body": "Your run was interrupted on our side before it finished. It is back in the queue, ahead of newer runs, and starts again from the beginning. The interrupted attempt is not charged."
+    },
+    "runCancelRequested": {
+      "title": "Cancellation requested for {host}",
+      "body": "The worker is told to stop. The work done so far is charged and the rest of the hold is released as soon as it confirms, at the latest in ten minutes."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Cancellation requested for {host}",
+      "body": "The worker is told to stop, and the retest ends as soon as it confirms, at the latest in ten minutes. The retest is free, so nothing is charged."
+    },
+    "runHold": {
+      "title": "Your assessment of {host} is paused for a review",
+      "body": "Our abuse desk is looking into this run. The scanner is told to stop and the run goes back to the queue, where it waits until the review is closed. The interrupted attempt is not charged and the hold on your balance stays in place. Questions: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Your assessment of {host} is paused for a review",
+      "body": "Our abuse desk is looking into this run. The scanner is told to stop and the run goes back to the queue, where it waits until the review is closed. The interrupted attempt is not charged. Questions: {support}."
+    },
+    "runKill": {
+      "title": "Your assessment of {host} is stopped for a review",
+      "body": "Our abuse desk has stopped this run. It ends within ten minutes and does not start again. You get a message when it has ended, with what was charged. Questions: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Your assessment of {host} is paused for a review",
+      "body": "Our abuse desk is looking into this run before it starts. It keeps its place in the queue and its hold, and nothing is charged while it waits. You can cancel it at no cost. Questions: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Your assessment of {host} is back in the queue",
+      "body": "The review is done and the run keeps its place in line. It starts when it is its turn."
+    },
+    "runBackAfterVerification": {
+      "title": "Your assessment of {host} is back in the queue",
+      "body": "The domain is verified again. The run kept its place in line and starts when it is its turn."
+    },
+    "runVerificationNeeded": {
+      "title": "Verify {host} again to start your assessment"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Point {host} at a public address to start your assessment"
+    },
+    "runReportKeyMissing": {
+      "title": "Set a report passphrase to start your assessment of {host}",
+      "body": "Your run is next in line but cannot start: the report has to be sealed to your report key and there is none. Set a passphrase and the run starts by itself. Without one it is cancelled after 7 days, at no charge."
+    },
+    "runStarted": {
+      "title": "Your assessment started"
+    },
+    "runBriefing": {
+      "title": "Progress update {seq} ready for {host}",
+      "body": "{count, plural, one {# finding} other {# findings}} so far at {pct}% of the budget. Open the assessment for the current snapshot. Briefings are preliminary."
+    },
+    "runFinishedNoCode": {
+      "title": "Run finished for {host}",
+      "body": "The assessment is finished and its report is sealed. The delivery code could not be sent just now. Open the run and choose Email me a new code."
+    },
+    "verificationVerified": {
+      "title": "{host} verified"
+    },
+    "verificationRevoked": {
+      "title": "Verification of {host} was withdrawn"
+    },
+    "verificationExpired": {
+      "title": "Verification of {host} has expired"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {Verification of {host} expires in # day} other {Verification of {host} expires in # days}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Mailbox codes for {host} are paused",
+      "body": "{tries} wrong codes were entered for {host} within 24 hours, so mailbox codes for it are paused until {until}, in every account. Somebody may be guessing codes. You can still verify with a DNS record, a file or a meta tag, and on the Domains page you can switch mailbox codes off for {host} altogether."
+    },
+    "verificationManualReceived": {
+      "title": "Signed authorization for {host} received",
+      "body": "Our staff confirm the signer through a separate channel before deciding. You get a notification and a mail when it is decided."
+    },
+    "verificationManualRejected": {
+      "title": "Signed authorization for {host} was not accepted",
+      "body": "Our staff reviewed the signed authorization you uploaded for {host} and did not accept it. Reason: {note}{period, select, yes {.} other {}} You can upload a new document, or prove control with a DNS record, a file on the site, a meta tag or a role mailbox."
+    },
+    "reportKeyReplaced": {
+      "title": "Your report key was replaced",
+      "body": "New reports are sealed to the new key. Reports sealed before stay sealed to the old key and open with the old passphrase. If you did not do this, contact support now."
+    },
+    "reportReady": {
+      "title": "Sealed report ready for {host}",
+      "body": "Run {runId} is sealed. Use the 48-hour code sent by email, then decrypt with your report passphrase."
+    },
+    "reportReissued": {
+      "title": "New delivery code for {host}",
+      "body": "Run {runId} is sealed. Use the 48-hour code sent by email, then decrypt with your report passphrase."
+    },
+    "deliveryLocked": {
+      "title": "Delivery code locked for {host}",
+      "body": "The delivery code for the report on {host} was entered wrongly {attempts} times and no longer works. The sealed report itself is untouched. Request a new code from the run page: it comes with a new link, so the old link is of no use to anyone. If the wrong codes were not yours, somebody else has the old link. Without the code and your passphrase they could not open anything."
+    },
+    "reportKeyNeeded": {
+      "title": "Set a report passphrase",
+      "body": "The assessment for {host} is finished. Set a report passphrase and the report is sealed to your new key right away."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "This run is paused for a review by our abuse desk. It keeps its hold and is not charged while it waits.",
+      "parked": "This run waits for a new ownership proof of its domain. It keeps its place in the queue for 7 days.",
+      "blockedKey": "This run cannot start yet: there is no report passphrase on your account, and the report has to be sealed to it. Set a passphrase and the run starts by itself. Without one it is cancelled after 7 days, at no charge.",
+      "blockedProof": "We could not check the ownership proof of the domain just now and keep trying. The run keeps its place and starts when the check works again.",
+      "waiting": "Waiting for a worker.",
+      "place": "Position {position} of {total} in the queue.",
+      "offline": "{place} Estimated start: not known while the scanner is offline. Your place is kept.",
+      "soon": "{place} Estimated start: as soon as the worker picks it up, usually within a minute.",
+      "eta": "{place} Estimated start: in {eta}."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minute} other {# minutes}}",
+      "hour": "{value, plural, one {# hour} other {# hours}}",
+      "day": "{value, plural, one {# day} other {# days}}",
+      "minuteRange": "{low} to {value, plural, one {# minute} other {# minutes}}",
+      "hourRange": "{low} to {value, plural, one {# hour} other {# hours}}",
+      "dayRange": "{low} to {value, plural, one {# day} other {# days}}",
+      "range": "{low} to {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "The domain is no longer verified for your account.",
+      "expired": "The ownership proof of the domain has expired. Verify the domain again first.",
+      "hold": "Your account or this domain is being reviewed by our abuse desk, so no new test can start until the review is closed.",
+      "key": "Your account has no report passphrase, so there is nothing to seal the report to. Set one first.",
+      "deletion": "Your account is scheduled for deletion. Cancel the deletion on your Account page first.",
+      "balance": "The credit of this payment was used for another test before this one could be queued.",
+      "refunded": "The payment was refunded before the test could be queued.",
+      "error": "Something went wrong on our side while queueing it."
+    },
+    "testFallback": "test"
+  },
+  "tax": {
+    "vat": "{subtotal} plus {tax} VAT",
+    "reverseCharge": "{subtotal}, VAT reverse charged",
+    "none": "{subtotal}, no VAT charged"
+  },
+  "report": {
+    "untitledFinding": "Untitled finding",
+    "endpointMissing": "Endpoint not recorded",
+    "statusMissing": "status not recorded",
+    "noFindings": "No findings were recorded for this run.",
+    "threshold": "{pct}% threshold",
+    "noBriefings": "No progress updates were published.",
+    "htmlTitle": "Sealed assessment report | {host}",
+    "brand": "hackmywebsite.ai / demo report",
+    "runLine": "Run {runId}",
+    "price": "Price",
+    "charged": "Charged",
+    "findings": "Findings",
+    "progressUpdates": "Progress updates",
+    "demoNote": "Demo report from the local preview, written from mock findings. It was sealed to your report key and decrypted in your browser with your passphrase.",
+    "findingsHint": "Snapshot at the end of the run",
+    "progressHint": "Published during the run",
+    "foot": "Generated by the hackmywebsite.ai local preview. A real assessment report is written and sealed by the worker and holds the evidence for every finding."
+  }
+}

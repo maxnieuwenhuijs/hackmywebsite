@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Tőlünk érkező forgalmat lát? | hackmywebsite.ai",
+    "metaDescription": "A hackmywebsite.ai csak olyan tulajdonosok weboldalait teszteli, akik igazolták, hogy rendelkeznek a domain felett. Ha a szkennerünk váratlanul megjelenik a naplóiban, jelezze itt, és leállítjuk a futtatást.",
+    "principles": {
+      "ownership": {
+        "title": "Csak igazolt tulajdonjoggal",
+        "text": "Egy domaint csak azután vizsgálunk, hogy a tulajdonosa igazolta, hogy rendelkezik felette: DNS-rekorddal, az oldalon elhelyezett fájllal, meta taggel, a domain egy szerepkör-postafiókjába küldött kóddal vagy aláírt meghatalmazással. Ezt a futtatás indulásakor újra ellenőrizzük, és minden futtatáshoz megőrizzük a nyilvántartást."
+      },
+      "disruption": {
+        "title": "Nincs fennakadás",
+        "text": "Minden vizsgálatra vonatkozó szabályaink: nincs szolgáltatásmegtagadásos (DoS) támadás, nincs terheléses teszt, és semmi, ami adatot módosít a tulajdonos kifejezett hozzájárulása nélkül."
+      },
+      "source": {
+        "title": "Egyetlen felismerhető forrás",
+        "text": "A vizsgálatok az ezen az oldalon felsorolt címekről futnak, így felismerhet minket, engedélyezőlistára tehet vagy letilthat."
+      }
+    },
+    "include": {
+      "ip": "A látott forrás IP-cím",
+      "time": "Az időpont, időzónával",
+      "host": "Az érintett host vagy URL",
+      "log": "Egy-két naplósor, ha meg tudja osztani"
+    },
+    "eyebrow": "Visszaélések bejelentése",
+    "title": "A hackmywebsite.ai forgalmát látja?",
+    "intro": "Weboldalakat tesztelünk a tulajdonosaik kérésére. Ha a szkennerünk megjelenik a naplóiban, és nem számított rá, szóljon nekünk. Egy futtatást azonnal leállíthatunk, ilyenkor körülbelül tíz percen belül véget ér, és megmondjuk, milyen meghatalmazás alapján futott.",
+    "whatToSend": "Mit küldjön nekünk",
+    "whatNext": "Mi történik ezután",
+    "step1": "Visszaigazoljuk az üzenetét. Célunk, hogy ez egy órán belül megtörténjen.",
+    "step2": "Leállítjuk az érintett futtatást, vagy visszatartjuk az indulás előtt, amíg utánajárunk.",
+    "step3": "Elküldjük az adott hosthoz tartozó meghatalmazást és a teszt időablakát, vagy megerősítjük, hogy a forgalom nem tőlünk származott.",
+    "howWeWork": "Hogyan dolgozunk",
+    "addresses": "Szkennereink címei",
+    "rangesIntro": "A vizsgálati forgalom kizárólag ezekből a tartományokból érkezik. Ön rendelte meg a tesztet? Tegye őket engedélyezőlistára a tűzfalában vagy WAF-jában, hogy a vizsgálat ne szakadjon meg idő előtt.",
+    "range": "Tartomány",
+    "reverseDns": "Fordított DNS",
+    "region": "Régió",
+    "notSet": "nincs megadva",
+    "noRanges": "Saját szkennertartományunkat az első éles vizsgálat indulása előtt közzétesszük ezen az oldalon.",
+    "ordered": "Ön rendelte meg ezt a vizsgálatot?",
+    "orderedText": "Kövesse élőben a futtatást a portálon. Láthatja, mit csinálnak az ügynökök, és mikor kerül lezárásra a jelentés.",
+    "openPortal": "Portál megnyitása"
+  },
+  "languagePicker": {
+    "label": "Nyelv: {language}",
+    "list": "Válasszon nyelvet",
+    "search": "Nyelv keresése",
+    "none": "Nincs ilyen nyelv"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Fix áras biztonsági tesztek a saját oldalára, szakosodott ügynökök végzik. Bizonyítékokkal alátámasztott eredményeket és lezárt jelentést kap, amelyet csak Ön nyithat meg.",
+    "ogDescription": "Ügynökök által végzett biztonsági vizsgálatok csomagonként fix áron, igazolt tulajdonjoggal és 48 órás kóddal átadott lezárt jelentéssel."
+  },
+  "footer": {
+    "tagline": "Csak engedélyezett vizsgálatok. A tulajdonjogot a futtatás indulása előtt ellenőrizzük.",
+    "pricing": "Árak",
+    "start": "Kezdés",
+    "signIn": "Bejelentkezés",
+    "reportAbuse": "Visszaélés bejelentése",
+    "contact": "Kapcsolat"
+  },
+  "siteHeader": {
+    "sampleReport": "Mintajelentés",
+    "pricing": "Árak",
+    "signIn": "Bejelentkezés",
+    "start": "Kezdés"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "irányítópult",
+        "assessments": "vizsgálatok",
+        "domains": "domainek",
+        "wallet": "pénztárca",
+        "reportKey": "jelentéskulcs",
+        "notifications": "értesítések",
+        "account": "fiók"
+      },
+      "admin": "Admin",
+      "onYourSide": "Az Ön oldalán állunk",
+      "onYourSideBody": "Csak azt teszteljük, amiről igazolja, hogy az Öné, és a jelentést csak Ön nyithatja meg.",
+      "sampleReport": "Hogyan néz ki egy jelentés",
+      "questions": "Kérdése van? {email}",
+      "signOut": "Kijelentkezés",
+      "authorizedOnly": "Csak engedélyezett vizsgálatok",
+      "notifications": "Értesítések",
+      "new": "Új"
+    },
+    "notifications": {
+      "eyebrow": "Értesítések",
+      "title": "Mi változott.",
+      "intro": "Sorállapot, tájékoztatások és jelentésértesítések. A legfontosabb üzenetek a fiókja e-mail-címére is megérkeznek. Átadási kód itt soha nem jelenik meg: az csak e-mailben érkezik.",
+      "markAllRead": "Összes olvasottnak jelölése",
+      "explainer": {
+        "title": "Miről értesítjük",
+        "queuedTitle": "Sorba állítva",
+        "queuedText": "A helye a sorban és a várható indulás, abban a pillanatban, amikor sorba állít egy futtatást.",
+        "startedTitle": "A futtatás elindult",
+        "startedText": "Egy feldolgozó felvette a vizsgálatát. Ettől a pillanattól élőben követheti a rajt.",
+        "progressTitle": "Állapotjelentés elkészült",
+        "progressText": "Rövid, előzetes tájékoztatás minden alkalommal, amikor a keret átlép egy küszöböt.",
+        "reportTitle": "A jelentés elkészült",
+        "reportText": "A lezárt jelentése várja. A megnyitásához szükséges 48 órás kód e-mailben érkezik.",
+        "note": "Akkor is értesítjük, ha egy futtatás meghiúsul, használható eredmény nélkül ér véget vagy törlik, és ha nem tud elindulni, mert egy domaint újra kell igazolni, vagy hiányzik a jelentésjelmondat."
+      },
+      "emptyTitle": "Még semmi",
+      "emptyText": "Értesítjük, amikor egy futtatás elindul, vagy elkészül egy állapotjelentés."
+    },
+    "reportKey": {
+      "eyebrow": "Hozzáférés a jelentéshez",
+      "title": "Az Ön jelentéskulcsa.",
+      "intro": "Minden végső jelentést ezzel a kulccsal titkosítunk, mielőtt a portál eltárolja, és csak az Ön böngészőjében fejtjük vissza. A portál a lezárt jelentést és a kulcsát zárolt formában tárolja. A jelmondatát nem tárolja.",
+      "explainer": {
+        "title": "Miért jelmondat, és mit véd",
+        "makeTitle": "A böngészője hozza létre a kulcsot",
+        "makeText": "Egy kulcspár jön létre ezen az eszközön. A privát fele titkosítatlanul soha nem hagyja el.",
+        "lockTitle": "A jelmondatával zárolva",
+        "lockText": "Tárolás előtt a privát kulcsot egy csak Ön által ismert jelmondattal titkosítjuk.",
+        "staffTitle": "A munkatársak nem tudják megnyitni a jelentést",
+        "staffText": "A végső jelentés az Ön kulcsával van lezárva. A munkatársak és az ügyfélszolgálat kezelhetik a lezárt fájlt, de nem olvashatják.",
+        "note": "A lezárt jelentés a teljes jelentés a bizonyítékokkal. A futtatás oldalán látható rövid élő megállapítások és állapotjelentések nincsenek lezárva: ezeket a portál tárolja, hogy megmutassa Önnek. Jelmondat-visszaállítás nincs. Ha elveszíti, az ezzel a kulccsal lezárt jelentések zárva maradnak, és a jövőbeli jelentésekhez lecserélheti a kulcsot."
+      },
+      "dashboard": "Irányítópult",
+      "assessments": "Vizsgálatok",
+      "setup": {
+        "strengthEmpty": "Legalább 12 karakter. Néhány egymáshoz nem kapcsolódó szó működik a legjobban.",
+        "placeholderFirst": "Legalább 12 karakter",
+        "placeholderSecond": "Ugyanaz a jelmondat",
+        "noMatch": "A két jelmondat nem egyezik.",
+        "noWebCrypto": "Ez a böngésző nem támogatja a WebCryptót. Használjon egy naprakész böngészőt HTTPS-en keresztül.",
+        "alreadyConfigured": "Ennek a fióknak már van jelentéskulcsa ({keyId}), amelyet egy másik lapon vagy eszközön hoztak létre. Az imént beírt jelmondatot nem mentettük. Használja annak a kulcsnak a jelmondatát, vagy cserélje le alább a kulcsot.",
+        "couldNotSave": "A jelentéskulcsot nem sikerült menteni.",
+        "couldNotCreate": "A jelentéskulcsot nem sikerült létrehozni.",
+        "createTitle": "Hozza létre a jelentésjelmondatát",
+        "createIntro": "A böngésző létrehoz egy kulcspárt. A privát kulcsot a jelmondatával titkosítjuk, mielőtt elhagyja ezt az eszközt. A szerver tárolhatja a titkosított kulcsot, de jelentést nem tud megnyitni.",
+        "passphrase": "Jelmondat",
+        "repeatPassphrase": "Jelmondat újra",
+        "noReset": "Jelmondat-visszaállítás nincs. Ha elveszíti, az ezzel a kulccsal lezárt jelentések zárva maradnak. Tárolja jelszókezelőben, és e lépés után töltse le a helyreállítási csomagot: a csomaggal és a jelmondattal bármely eszközön megnyithat egy jelentést.",
+        "generating": "Kulcs létrehozása...",
+        "create": "Jelentéskulcs létrehozása",
+        "readyTitle": "A jelentéskulcs elkészült",
+        "readyText": "A fiók új végső jelentései ezzel a kulccsal lesznek lezárva. Őrizze biztonságban a jelmondatát. Nem tudjuk visszaállítani.",
+        "keyId": "kulcsazonosító: {keyId}",
+        "created": "Létrehozva: {date} · {count, plural, one {# jelentés} other {# jelentés}} van vele lezárva",
+        "downloadKit": "Helyreállítási csomag letöltése",
+        "kitText": "A helyreállítási csomag a titkosított privát kulcsot és a beállításait tartalmazza. A jelmondatát nem tartalmazza. A csomaggal és a jelmondattal olyan eszközön is megnyithat egy jelentést, ahol nincs bejelentkezve. A kettőt tárolja külön.",
+        "earlierTitle": "Korábbi kulcsok",
+        "earlierText": "A korábbi kulccsal lezárt jelentések továbbra is megnyílnak az ahhoz a kulcshoz tartozó jelmondattal. Ezekkel a kulcsokkal már semmit sem zárunk le.",
+        "replaced": "Lecserélve: {date} · {count, plural, one {# jelentés} other {# jelentés}} van vele lezárva",
+        "kitFor": "Csomag ehhez: {keyId}",
+        "wasReplaced": "A jelentéskulcsot lecserélték. Az új jelentések a(z) {newKeyId} kulccsal lesznek lezárva. A korábban lezárt jelentések a(z) {oldKeyId} kulccsal maradnak lezárva, és annak jelmondatával nyílnak meg. Töltse le most az új helyreállítási csomagot.",
+        "kitCurrent": "Ez a csomag a jelenlegi kulcsához ({keyId}) tartozik.",
+        "kitEarlier": "Ez a csomag a fiók egy korábbi kulcsához ({keyId}) tartozik.",
+        "kitOther": "Ez a csomag a(z) {keyId} kulcshoz tartozik, amely nem ennek a fióknak a kulcsa.",
+        "fileUnreadable": "Ezt a fájlt nem sikerült beolvasni.",
+        "typeToCheck": "Írja be az ellenőrizni kívánt jelmondatot.",
+        "checkOk": "Helyes. Ez a jelmondat megnyitja a(z) {keyId} kulcsot.",
+        "checkWrong": "Ez nem a(z) {keyId} kulcs jelmondata.",
+        "checkFailed": "Az ellenőrzés ebben a böngészőben nem tudott lefutni.",
+        "checkTitle": "Ellenőrizze a jelmondatát vagy egy helyreállítási csomagot",
+        "checkIntro": "Győződjön meg róla, hogy még emlékszik a jelmondatra, mielőtt szüksége lenne rá. Az ellenőrzés ebben a böngészőben fut: semmit sem küldünk el, és a helyreállítási csomag fájlját nem töltjük fel.",
+        "checkPassphrase": "Ellenőrizendő jelmondat",
+        "checkKit": "Ellenőrizendő helyreállítási csomag (nem kötelező)",
+        "checking": "Ellenőrzés...",
+        "checkButton": "Jelmondat ellenőrzése",
+        "tickBox": "Jelölje be a négyzetet annak megerősítéséhez, hogy érti, mi történik a jelenlegi kulccsal lezárt jelentésekkel.",
+        "couldNotReplace": "A jelentéskulcsot nem sikerült lecserélni.",
+        "replaceTitle": "Elveszítette a jelmondatot? Cserélje le a jelentéskulcsot",
+        "replaceText1": "Mostantól minden jelentésnél egy új kulcs veszi át a helyét egy új jelmondattal. A jelenlegi kulcs ({keyId}) visszavonultatásra kerül, és a korábbi kulcsok között marad.",
+        "replaceText2": "A jelenlegi kulccsal már lezárt jelentések ({count}) nem kerülnek át az új kulcsra. Csak a jelenlegi kulcs jelmondatával nyílnak meg. Ha ez a jelmondat elveszett, ezek a jelentések zárva maradnak: senki sem tudja visszaállítani, mi sem.",
+        "activeRuns": "{count, plural, one {# vizsgálata} other {# vizsgálata}} sorban áll vagy folyamatban van. Ezek jelentései azzal a kulccsal lesznek lezárva, amely a futtatás befejezésekor az aktuális.",
+        "newPassphrase": "Új jelmondat",
+        "repeatNewPassphrase": "Új jelmondat újra",
+        "understand": "Tudomásul veszem, hogy a jelenlegi kulccsal lezárt jelentések nem nyithatók meg az új jelmondattal.",
+        "replaceButton": "Jelentéskulcs lecserélése",
+        "strength": {
+          "label": {
+            "0": "Túl gyenge",
+            "1": "Elfogadható",
+            "2": "Jó",
+            "3": "Erős"
+          },
+          "hint": {
+            "short": "Használjon legalább 12 karaktert. A hosszabb kifejezés jobb.",
+            "repetitive": "Túl ismétlődő. Használjon több különböző szót.",
+            "pattern": "Ez egyetlen rövid mintát ismétel. Használjon több különböző szót.",
+            "guessable": "Túl könnyen kitalálható. Egy gyakori szó és számok helyett használjon néhány egymáshoz nem kapcsolódó szót.",
+            "sequence": "Ez egy billentyűzet- vagy számsor. Használjon több különböző szót.",
+            "more": "Adjon hozzá több karaktert vagy még egy szót.",
+            "acceptable": "Megfelel. Még egy szó sokkal erősebbé teszi.",
+            "good": "Jó hosszúság. Tárolja jelszókezelőben.",
+            "strong": "Erős jelmondat. Tárolja jelszókezelőben."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Megerősítő linket küldtünk az új címre. Nyissa meg, hogy megerősítse, a cím az Öné.",
+        "emailCancelled": "A bejelentkezési cím módosítását visszavonta. Semmi sem változott.",
+        "deleteRequested": "A fiókja törlésre van ütemezve. A dátumot elküldtük a címére.",
+        "deleteCancelled": "A törlést visszavonta. A fiókja változatlan marad."
+      },
+      "errors": {
+        "emailInvalid": "Adjon meg egy érvényes e-mail-címet.",
+        "emailSame": "Ez már a fiókja bejelentkezési címe.",
+        "emailStaffAccount": "Ez egy munkatársi fiók. A címe a munkatársi listákat követi, és itt nem módosítható.",
+        "emailLimit": "Az elmúlt 24 órában túl sok címmódosítást kértek. Próbálja újra holnap.",
+        "emailNoAddress": "A fiókjához nem tartozik módosítható cím.",
+        "emailUndeliverable": "Erre a címre nem küldünk levelet: a korábbi levelek visszapattantak, vagy kéretlennek jelölték őket. Válasszon másik címet.",
+        "emailNone": "Nincs visszavonható címmódosítás.",
+        "emailClosing": "A fiókja törlésre van ütemezve, ezért a címe nem módosítható. Először vonja vissza a törlést.",
+        "deleteConfirm": "Először jelölje be a négyzetet.",
+        "deleteStaffAccount": "Ez egy munkatársi fiók. A munkatársi listákról kerül le, itt nem törölhető.",
+        "deleteFailed": "A törlést nem sikerült ütemezni. Próbálja újra egy pillanat múlva.",
+        "deleteNone": "Nincs visszavonható törlés."
+      },
+      "waiting": {
+        "newTitle": "Várakozás az új címére",
+        "newText": "Megerősítő linket küldtünk a(z) {newEmail} címre. Nyissa meg, hogy megerősítse, a cím az Öné. A link {hours} óráig működik.",
+        "oldTitle": "Várakozás a jelenlegi címére",
+        "oldText": "Munkatársaink rögzítették a(z) {newEmail} címre történő módosítást, és az új cím meg van erősítve. Erősítse meg a módosítást a(z) {oldEmail} címre küldött linkkel.",
+        "bothTitle": "Várakozás mindkét címre",
+        "bothText": "Munkatársaink rögzítették a(z) {newEmail} címre történő módosítást. Erősítse meg a(z) {oldEmail} címre küldött linkkel, az új címet pedig az oda küldött linkkel.",
+        "readyTitle": "Várakozás munkatársainkra",
+        "readyText": "Mindkét cím meg van erősítve. A módosítást munkatársaink fejezik be. Amikor kész, mindkét címre levelet kap."
+      },
+      "eyebrow": "Fiók",
+      "title": "Az Ön fiókja.",
+      "intro": "A cím, amellyel bejelentkezik, és ahová a bejelentkezési linkek, értesítések és jelentéskódok érkeznek, valamint a fiókja törlése.",
+      "signInAddress": "Bejelentkezési cím",
+      "youSignInWith": "Ezzel jelentkezik be:",
+      "closingAddress": "A fiókja törlésre van ütemezve, ezért a címe nem módosítható. A módosításhoz vonja vissza alább a törlést.",
+      "lapsesOn": "Ha nem fejeződik be, a kérés ekkor megszűnik: {date}.",
+      "cancelChange": "Módosítás visszavonása",
+      "lapsed": "A(z) {newEmail} címre történő módosítási kérése megszűnt, mielőtt befejeződött volna. Kérje újra alább, ha még szüksége van rá.",
+      "useAnother": "Inkább másik címet használok",
+      "newAddress": "Új bejelentkezési cím",
+      "sendLink": "Megerősítő link küldése",
+      "rules": {
+        "link": "Linket küldünk az új címre. Ha megnyitja, és a Megerősítés gombra kattint, igazolja, hogy a cím az Öné. A link {hours} óráig működik.",
+        "replaces": "Egy új cím felváltja a korábban kért módosítást, és annak linkje megszűnik működni.",
+        "staff": "Ezután munkatársaink fejezik be a módosítást. Addig semmi sem változik, és ugyanúgy jelentkezik be, mint eddig.",
+        "sessions": "Amikor kész, a fiókja minden munkamenete véget ér, és az új címmel jelentkezik be újra. Az egyenlege, domainjei, futtatásai, jelentései és számlái a fiókban maradnak.",
+        "invoices": "A már kiállított számlák nem változnak. A következő feltöltésénél a fizetéskor megadott számlázási adatokat használjuk."
+      },
+      "deleteTitle": "Fiók törlése",
+      "completing": "A fiókja törlése most folyamatban van.",
+      "scheduled": "A fiókja törlése erre a napra van ütemezve: {date}. Addig jelentkezzen be, ha vissza szeretné vonni.",
+      "untilThen": "Addig semmit sem törlünk, és az új vizsgálatok és feltöltések szünetelnek. Munkatársaink ellenőrzik a nyitott futtatásokat, visszaélési ügyeket és számlákat, és döntenek a fel nem használt egyenlegről. A megtartani kívánt jelentéseket töltse le e dátum előtt.",
+      "cancelDeletion": "Törlés visszavonása",
+      "deletedAfter": "A fiókját a kérése után {days} nappal töröljük. Addig semmit sem törlünk, és itt visszavonhatja.",
+      "beforeDeletion": "A törlés előtt munkatársaink ellenőrzik a nyitott futtatásokat, visszaélési ügyeket és számlákat, és döntenek a fel nem használt egyenlegről: a vásárolt, legalább {amount} összegű egyenleg visszakerül a kártyájára, ha nincs nyitott visszaélési ügy, egyébként elvész.",
+      "deleted": "Törlésre kerül: a domainjei, futtatásai, jelentései és jelentéskulcsai, valamint a fiókja személyes adatai. A megtartani kívánt jelentéseket előbb töltse le.",
+      "kept": "Megmarad: a számlák, jóváíró számlák és a főkönyv {taxYears} évig az adójogszabályok miatt, a biztonsági nyilvántartások, például a tulajdonjogi igazolások és a futtatási meghatalmazások pedig {securityYears} évig.",
+      "confirmDelete": "Szeretném, ha a fiókomat törölnék."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Adjon meg legalább €50 összeget.",
+        "max": "Egy feltöltés legfeljebb €100 000 lehet.",
+        "rate": "Túl sok feltöltési kísérlet. Próbálja újra néhány perc múlva.",
+        "payments": "A fizetés most nem érhető el. Semmit sem terheltünk.",
+        "checkout": "Nem sikerült elindítani a fizetést. Semmit sem terheltünk. Próbálja újra egy pillanat múlva.",
+        "deletion": "A fiókja törlésre van ütemezve, ezért nem adható hozzá egyenleg. Az egyenlegfeltöltéshez vonja vissza a törlést a Fiók oldalon.",
+        "generic": "Ez nem sikerült. Semmit sem terheltünk."
+      },
+      "banner": {
+        "added": "Egyenleg hozzáadva. Most már indíthat vizsgálatot.",
+        "cancelled": "A fizetés megszakítva. Semmit sem terheltünk.",
+        "stillWaiting": "Még várjuk, hogy a fizetési szolgáltató megerősítse ezt a fizetést. Értesítést kap, amint az egyenleg jóváírásra kerül. Addig semmit sem adunk hozzá.",
+        "confirming": "A fizetését megerősítjük a fizetési szolgáltatóval. Ez az oldal magától frissül.",
+        "failed": "Ez a fizetés nem fejeződött be. Semmi sem került az egyenlegére."
+      },
+      "providerDev": "A fejlesztői fizetés be van kapcsolva.",
+      "providerStripe": "Biztonságos fizetés a Stripe-on keresztül.",
+      "providerNone": "A fizetés most nem érhető el.",
+      "eyebrow": "Pénztárca",
+      "title": "Az Ön egyenlege.",
+      "intro": "Töltse fel az egyenlegét, és abból indítsa a teszteket, mindegyiket a saját fix árán. Az egyenlege azt is tartalmazza, ami visszajön: egy tiszta eredmény jóváírását és azt, amit egy leállított vagy részleges futtatás nem használt fel. Ha az egyenlege nem fedezi egy teszt árát, azért a tesztért a fizetési oldalon fizet. Minden alábbi egyenlegtételnél látható a lejárati dátum.",
+      "explainer": {
+        "title": "Hová megy a pénze",
+        "payTitle": "Fizetés tesztenként",
+        "payText": "Válasszon csomagot az Új vizsgálat oldalon. Ha az egyenlege nem fedezi az árat, a tesztért a fizetési oldalon fizet, áfa nélkül, és külön számlát kap róla.",
+        "holdTitle": "Zárolás",
+        "holdText": "Amikor egy futtatás sorba kerül, a csomag árát zároljuk. Egy futtatás soha nem kerülhet többe ennél.",
+        "releaseTitle": "Feloldás",
+        "releaseText": "Amikor a futtatás véget ér, a zárolást feloldjuk, és levonjuk a díjat: befejezett futtatásnál az árat, részleges vagy Ön által leállított futtatásnál az elvégzett munkát. Egy a mi oldalunkon meghiúsult futtatás semmibe sem kerül.",
+        "cleanTitle": "Tiszta eredmény",
+        "cleanText": "Ha egy futtatás tiszta eredménnyel zárul, a díj és €50 közül az alacsonyabbat tartjuk meg, a többit jóváírjuk az egyenlegén. A €250 feletti jóváírást csapatunk ellenőrzi, mielőtt hozzáadja.",
+        "cleanRuleTitle": "Mi számít tisztának.",
+        "cleanRule": "A futtatás lezárt jelentéssel fejeződik be, a lefedettség teljes, nem igazolódott közepes vagy magasabb súlyosságú megállapítás, és nincs gyanított magas vagy kritikus súlyosságú megállapítás. Az ismeretlen súlyosságú megállapítás közepesnek, az ismeretlen állapotú igazoltnak számít.",
+        "topupTitle": "Feltöltés.",
+        "topup": "A feltöltés nem kötelező: €50-tól adhat hozzá egyenleget, áfa nélkül, és a tesztek abból indulnak. Minden feltöltés 42 napig használható. Ami utána megmarad belőle, lejár.",
+        "expiryTitle": "Mikor jár le az egyenleg.",
+        "expiry": "Az egyenleg a hozzáadása után 42 nappal lejár, és egy díj mindig a leghamarabb lejáró egyenleget használja. A sorban álló vagy futó futtatáshoz zárolt egyenleg nem jár le a futtatás elszámolása előtt. Ami a zárolásból visszajön, ha a 42 napja már letelt vagy 7 napon belül letelik, a futtatás vége után még 7 napig érvényes, és értesítést kap erről a dátumról. A többi egyenlegről a lejárat előtt 12 és 4 nappal emlékeztetőt küldünk."
+      },
+      "underReview": "Egy {amount} összegű, tiszta eredmény utáni jóváírást csapatunk ellenőriz. Értesítést kap a döntésről.",
+      "availableNow": "Most elérhető",
+      "balance": "Egyenleg: {amount}",
+      "held": "Zárolva: {amount}",
+      "choosePackage": "Válasszon csomagot",
+      "payWhenStart": "Egy teszt az egyenlegéből indul, ha az fedezi az árat. Egyébként a fizetési oldalon fizet érte.",
+      "topupOptional": "Feltöltés, nem kötelező",
+      "vatNote": "Az összegek áfa nélkül értendők. Ahol áfa fizetendő, a Stripe a fizetéskor hozzáadja, az egyenlegére pedig a választott összeg kerül.",
+      "add": "{amount} hozzáadása",
+      "customAmount": "Egyéni összeg (EUR)",
+      "customAmountVat": "Egyéni összeg (EUR), áfa nélkül",
+      "addBalance": "Egyenleg hozzáadása",
+      "minimum": "Legalább {amount}.",
+      "stripeInvoiceNote": "A Stripe minden fizetésről, tesztről vagy feltöltésről számlát állít ki, ezek a Számlák alatt láthatók. Egy vállalkozás a fizetéskor megadhatja az adószámát.",
+      "creditLots": "Egyenlegtételek",
+      "expiryLabel": "42 napos lejárat",
+      "allUsed": "Az összes egyenleg elfogyott.",
+      "noLots": "Még nincsenek egyenlegtételek.",
+      "left": "Még {amount}",
+      "keptLot": "egy futtatásból jött vissza, attól számítva 7 napig érvényes",
+      "fromAmount": "eredetileg {amount}",
+      "expires": "lejár: {date}",
+      "pastDate": "lejárt: {date} óta",
+      "keptForRun": "az aktív futtatásához megtartva",
+      "daysLeft": "még {count, plural, one {# nap} other {# nap}}",
+      "ledgerTitle": "Főkönyv",
+      "entries": "{count, plural, one {# tétel} other {# tétel}}, a legújabb elöl",
+      "noTransactions": "Még nincsenek tranzakciók.",
+      "noEntriesPage": "Ezen az oldalon nincsenek tételek.",
+      "runFor": "futtatás: {host}",
+      "availableAfter": "elérhető utána: {amount}",
+      "ledgerPages": "Főkönyv oldalai",
+      "page": "{page}. oldal, összesen {pages}",
+      "newer": "Újabbak",
+      "older": "Régebbiek",
+      "questionsTitle": "Kérdése van egy terheléssel kapcsolatban?",
+      "questionsBefore": "Minden fizetés, feltöltés, zárolás, feloldás, terhelés és visszatérítés szerepel a főkönyvben, a futtatására mutató linkkel. Az összegek kiadják az elérhető egyenleget. Ha valami nem stimmel, írjon a",
+      "questionsAfter": "címre, és együtt átnézzük.",
+      "paymentHistory": "Fizetési előzmények",
+      "noPayments": "Még nincsenek fizetések.",
+      "receipt": "Nyugta",
+      "finishPayment": "Fizetés befejezése",
+      "invoicesTitle": "Számlák",
+      "invoicesIntro": "A Stripe minden kártyás fizetésről számlát állít ki, tesztenként vagy feltöltésenként egyet, és minden kártyára történő visszatérítésről jóváíró számlát. A végösszeg tartalmazza az áfát, ahol az fizetendő; az egyenlege az áfa nélküli összeget mutatja.",
+      "noInvoices": "Még nincsenek számlák.",
+      "viewInvoice": "{number} számla megtekintése",
+      "view": "Megtekintés",
+      "pdfInvoice": "{number} számla PDF-ben",
+      "creditNote": "Jóváíró számla, {date} · {tax}, vissza a kártyájára",
+      "pdfCreditNote": "{number} jóváíró számla PDF-ben",
+      "ledger": {
+        "paymentFor": "Fizetés: {test}",
+        "topupDev": "Feltöltés a helyi fejlesztői szolgáltatóval",
+        "topup": "Feltöltés",
+        "hold": "Egy futtatás ára zárolva",
+        "releaseGrace": "Zárolás feloldva: ebből {amount} eddig érvényes: {date}",
+        "release": "Zárolás feloldva",
+        "chargeStopped": "Terhelés a futtatás leállítása előtt elvégzett munkáért",
+        "charge": "Terhelés a futtatásért",
+        "clean": "Tiszta eredmény: a díj jóváírva",
+        "expiry": "A fel nem használt egyenleg 42 nap után lejárt",
+        "refundDispute": "Kártyás vitatás miatt levonva",
+        "refundProvider": "A fizetési szolgáltató visszatérítette a kártyájára",
+        "refundRemoved": "A fel nem használt egyenleg eltávolítva",
+        "refund": "Visszatérítve a kártyájára",
+        "refundFailed": "A visszatérítést nem sikerült elküldeni: az egyenleg visszakerült",
+        "disputeWon": "A kártyás vitatás az Ön javára zárult: az egyenleg visszakerült",
+        "adjustmentReason": "Az ügyfélszolgálat korrekciója: {reason}",
+        "adjustment": "Az ügyfélszolgálat korrekciója",
+        "payment": {
+          "partlyRefunded": "Fizetve, részben visszatérítve",
+          "paid": "Fizetve",
+          "refunded": "Visszatérítve",
+          "pending": "Még nincs fizetve",
+          "cancelled": "Megszakítva",
+          "expired": "Lejárt, nincs fizetve",
+          "notCompleted": "Nem fejeződött be"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Adjon meg legalább {min} összeget.",
+        "errorMax": "Egy feltöltés legfeljebb {max} lehet.",
+        "cleanText": "Ha egy futtatás tiszta eredménnyel zárul, a díj és a(z) {keep} közül a kisebbet megtartjuk, a többit visszaírjuk az egyenlegére. A(z) {review} feletti jóváírást csapatunk ellenőrzi, mielőtt hozzáadjuk.",
+        "topup": "A feltöltés nem kötelező: adjon hozzá egyenleget {min} összegtől, áfa nélkül, és a tesztek abból indulnak. Minden feltöltés 42 napig használható. Ami utána megmarad belőle, lejár."
+      },
+      "lotSource": {
+        "stripe": "Kártyás fizetés",
+        "dev": "Dev",
+        "mock": "Teszt",
+        "clean_credit": "Jóváírás tiszta eredményért",
+        "refund_reversal": "Visszatérítés visszavonva",
+        "dispute_won": "Vita megnyerve",
+        "adjustment": "Korrekció"
+      },
+      "entryKind": {
+        "TOPUP": "Feltöltés",
+        "HOLD": "Zárolás",
+        "CHARGE": "Terhelés",
+        "RELEASE": "Feloldás",
+        "CLEAN_CREDIT": "Jóváírás tiszta eredményért",
+        "REFUND": "Visszatérítés",
+        "EXPIRY": "Lejárat",
+        "ADJUSTMENT": "Korrekció"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Adjon meg egy domainnevet, például example.com.",
+        "invalid": "Ez nem érvényes domainnév. Így adja meg: example.com.",
+        "port": "A domaint port nélkül adja meg. A vizsgálatok a szabványos porton HTTPS-t használnak.",
+        "ip": "IP-címeket nem fogadunk el. Adjon meg egy domainnevet.",
+        "single-label": "Adjon meg egy teljes domainnevet, például example.com.",
+        "local": "Helyi és belső neveket nem fogadunk el. Adjon meg egy nyilvános domaint.",
+        "suffix": "Ez egy sok oldal által közösen használt nyilvános utótag, nem saját domain. Adja meg a saját domainjét.",
+        "government": "Kormányzati és katonai domaineket nem fogadunk el.",
+        "too-long": "Ez a hostnév túl hosszú.",
+        "private": "Ez a host egy privát vagy fenntartott címre mutat. Csak nyilvános címen elérhető oldalak igazolhatók és tesztelhetők. Irányítsa a domaint és annak www változatát egy nyilvános címre, majd próbálja újra.",
+        "limit": "Ez a fiók elérte a legfeljebb 50 domaint. Távolítson el egy már nem szükséges domaint, hogy helyet csináljon.",
+        "limit-rows": "Ez a fiók túl sok domaint adott hozzá és távolított el. Forduljon az ügyfélszolgálathoz, és helyet csinálunk.",
+        "in-use": "Ehhez a domainhez tartozik egy sorban álló, futó vagy várakozó vizsgálat. Törölje, vagy várja meg, amíg befejeződik, majd távolítsa el a domaint.",
+        "domain": "Ez a domain nincs a fiókjában.",
+        "method": "Ez az igazolási mód nem érhető el.",
+        "host": "Ezt a hostnevet már nem fogadjuk el. Forduljon az ügyfélszolgálathoz, ha úgy gondolja, hogy ez tévedés.",
+        "rate": "Túl sok próbálkozás rövid idő alatt. Várjon néhány percet, majd próbálja újra.",
+        "lookup": "Most nem tudtuk lekérdezni a DNS-ben. Semmilyen döntés nem született. Próbálja újra egy perc múlva.",
+        "no-address": "Ennek a hostnak nincs címe a DNS-ben, így nincs ellenőrizhető oldal. Használja helyette a DNS-rekordot vagy egy szerepkör-postafiókot.",
+        "https-refused": "Nem tudtunk HTTPS-en csatlakozni az oldalhoz, sem a domainen, sem a www változatán. A fájlhoz és a meta taghez olyan oldal kell, amely érvényes tanúsítvánnyal válaszol HTTPS-en. Ha az oldalnak nincs HTTPS-e, használja a DNS-rekordot.",
+        "https-timeout": "Az oldal nem válaszolt időben HTTPS-en, sem a domainen, sem a www változatán. Ha az oldalnak nincs HTTPS-e, vagy egy tűzfal kizárja a kérésünket, használja a DNS-rekordot.",
+        "unreachable": "Nem tudtuk elérni az oldalt HTTPS-en. Ha az oldalnak nincs HTTPS-e, használja a DNS-rekordot.",
+        "tls": "Az oldal HTTPS-tanúsítványát nem fogadtuk el, így nem tudtuk ellenőrizni. Javítsa a tanúsítványt, vagy használja a DNS-rekordot.",
+        "redirect": "Az oldal olyan címre irányít át, amelyet nem követünk. Csak ugyanarra a hostra vagy annak www változatára mutató átirányításokat követünk, HTTPS-en, a szabványos porton.",
+        "redirect-insecure": "Az oldal HTTPS nélküli címre irányít át. Csak a HTTPS-en maradó átirányításokat követjük.",
+        "redirect-many": "Az oldal egymás után háromnál többször irányít át. Ott megállunk.",
+        "redirect-bad": "Az oldal olyan átirányítással válaszolt, amely nem nevez meg általunk olvasható címet.",
+        "server": "Az oldal szerverhibával válaszolt. Semmilyen döntés nem született. Próbálja újra egy perc múlva.",
+        "dns-missing": "Ezen a néven még nem találtunk TXT rekordot. A DNS-változások eltarthatnak egy ideig. Az érték ugyanaz marad, így később újra ellenőrizheti.",
+        "dns-mismatch": "Ezen a néven van TXT rekord, de nem az Ön értékével. Másolja be az értéket pontosan úgy, ahogy látható.",
+        "file-blocked": "Az oldal elutasította a fájlra vonatkozó kérésünket. Valószínűleg egy tűzfal vagy botvédelem utasít el minket. Engedje át a kérésünket, vagy használja a DNS-rekordot.",
+        "file-missing": "Az oldal azt válaszolta, hogy azon a címen nincs fájl. HTTPS-en, 200-as állapotkóddal kell kiszolgálni.",
+        "file-status": "Az oldal nem 200-as állapotkóddal válaszolt a fájlra vonatkozó kérésünkre.",
+        "file-mismatch": "Megtaláltuk a fájlt, de az Ön értéke nincs benne külön sorban.",
+        "meta-blocked": "Az oldal elutasította a kezdőlapra vonatkozó kérésünket. Valószínűleg egy tűzfal vagy botvédelem utasít el minket. Engedje át a kérésünket, vagy használja a DNS-rekordot.",
+        "meta-status": "A kezdőlap nem 200-as állapotkóddal válaszolt.",
+        "meta-missing": "Nem találtunk hackmywebsite-verification meta taget a kezdőlap head részében.",
+        "meta-mismatch": "Megtaláltuk a meta taget, de a tartalma nem az Ön értéke.",
+        "mailbox-invalid": "Adjon meg egy postafiókcímet, például security@ és utána a domainje.",
+        "mailbox-role": "A kód csak szerepkör-postafiókba mehet: admin, administrator, hostmaster, postmaster, webmaster, security vagy abuse.",
+        "mailbox-host": "A postafióknak pontosan ezen a domainen kell lennie.",
+        "mailbox-suppressed": "Erre a postafiókra nem tudunk levelet küldeni: egy korábbi üzenet visszapattant, vagy kéretlennek jelölték. Válasszon másik szerepkör-postafiókot vagy másik módot.",
+        "mailbox-provider": "A szerepkör-postafiók ennél a domainnél nem érhető el. Egy levelezőszolgáltatóhoz tartozik, ahol egy admin@ típusú postafiók bárkié lehet. Használjon DNS-rekordot, az oldalon elhelyezett fájlt, meta taget vagy aláírt meghatalmazást.",
+        "busy": "Ezt a domaint ugyanabban a pillanatban módosították, így nem küldtünk kódot. Próbálja újra.",
+        "send-cap": "Az elmúlt órában több kódot kért ehhez a domainhez. Várjon, mielőtt újat kér.",
+        "host-cap": "Túl sok kódot kértek ehhez a domainhez. Próbálja újra később.",
+        "code-format": "Adja meg a levélben kapott nyolc számjegyet.",
+        "no-code": "Ehhez a domainhez nincs nyitott kód. Kérjen újat.",
+        "code-expired": "Ez a kód lejárt. Kérjen újat.",
+        "code-wrong": "Ez a kód nem helyes.",
+        "code-locked": "Túl sok hibás kód. Ezt a kódot zároltuk. Kérjen újat.",
+        "code-wrong-paused": "Ez a kód nem helyes. Ehhez a domainhez túl sok hibás kódot adtak meg, ezért a postafiókkódok szünetelnek.",
+        "mailbox-paused": "Nem küldtünk kódot: ennél a domainnél a postafiókkódok szünetelnek.",
+        "code-paused": "A kódot nem ellenőriztük: ennél a domainnél a postafiókkódok szünetelnek.",
+        "mailbox-off": "Nem küldtünk kódot: ennél a domainnél a postafiókkódok ki vannak kapcsolva.",
+        "code-off": "A kódot nem ellenőriztük: ennél a domainnél a postafiókkódok ki vannak kapcsolva.",
+        "mailbox-owner": "A postafiókkódokat csak a domain igazolt tulajdonosa vagy munkatársaink kapcsolhatják ki vagy be.",
+        "mailbox-staff-off": "Munkatársaink kikapcsolták a postafiókkódokat ennél a domainnél. Forduljon az ügyfélszolgálathoz az újbóli bekapcsoláshoz.",
+        "open": "Ehhez a domainhez már vár ellenőrzésre egy aláírt meghatalmazás.",
+        "cap": "Ma több dokumentumot töltöttek fel ehhez a domainhez. Próbálja újra holnap.",
+        "confirm": "Jelölje be a négyzetet annak megerősítéséhez, hogy az aláíró engedélyezheti a tesztelést.",
+        "doc-missing": "Válassza ki a feltöltendő aláírt dokumentumot.",
+        "doc-size": "A dokumentum nagyobb 10 MB-nál.",
+        "doc-type": "Az aláírt dokumentumot PDF, PNG vagy JPG fájlként töltse fel.",
+        "signer-name": "Adja meg az aláíró teljes nevét.",
+        "signer-title": "Adja meg az aláíró beosztását.",
+        "signer-organisation": "Adja meg a szervezetet, amelynek nevében az aláíró aláír.",
+        "signer-email": "Adja meg az aláíró egy üzleti e-mail-címét.",
+        "signer-phone": "Adja meg az aláíró telefonszámát, számjegyekkel, elöl opcionális + jellel.",
+        "upload": "A feltöltést nem sikerült beolvasni. Próbálja újra.",
+        "origin": "Ez a kérés nem erről az oldalról érkezett.",
+        "generic": "Ez nem sikerült. Próbálja újra."
+      },
+      "notices": {
+        "added": "Domain hozzáadva. Válassza ki, hogyan szeretné igazolni, hogy rendelkezik felette.",
+        "exists": "Ez a domain már a fiókjában van.",
+        "verified": "Domain igazolva. Kiválaszthatja egy új vizsgálatban.",
+        "verified-resumed": "Domain igazolva. Minden vizsgálat, amely erre az igazolásra várt, visszakerült a sorba, a korábbi helyére.",
+        "sent": "A kód úton van. 15 perc után lejár.",
+        "queued": "A kód sorban áll, de a levelezőszolgáltatónk még nem fogadta el. Ha néhány percen belül nem érkezik meg, kérjen újat.",
+        "submitted": "A dokumentum megérkezett. Munkatársaink átnézik, és értesítést, valamint levelet kap, amikor döntés születik.",
+        "switched-off": "Ennél a domainnél a postafiókkódok ki vannak kapcsolva. Senki sem kap hozzá kódot, egyik fiókban sem, amíg újra be nem kapcsolja őket.",
+        "switched-on": "Ennél a domainnél a postafiókkódok újra be vannak kapcsolva.",
+        "removed": "Domain eltávolítva. A tulajdonjogi igazolásait és a korábbi vizsgálatok meghatalmazási nyilvántartását megőrizzük. Bármikor újra hozzáadhatja."
+      },
+      "methods": {
+        "dns": "DNS-rekord",
+        "file": "Fájl az oldalon",
+        "meta": "Meta tag",
+        "email": "Szerepkör-postafiók",
+        "manual": "Aláírt meghatalmazás",
+        "dev": "Helyi fejlesztés",
+        "unknown": "Ismeretlen mód"
+      },
+      "phrases": {
+        "dns": "DNS-rekorddal",
+        "file": "az oldalon elhelyezett fájllal",
+        "meta": "meta taggel",
+        "email": "szerepkör-postafiókkal",
+        "manual": "aláírt meghatalmazással",
+        "dev": "a helyi fejlesztői kapcsolóval",
+        "unknown": "ismeretlen móddal"
+      },
+      "state": {
+        "verified": "Igazolva",
+        "pending": "Nincs igazolva",
+        "review": "Ellenőrzés alatt",
+        "rejected": "Elutasítva",
+        "expired": "Lejárt",
+        "revoked": "Visszavonva",
+        "removed": "Eltávolítva"
+      },
+      "eyebrow": "Tulajdonjog",
+      "title": "Az Ön domainjei.",
+      "intro": "Csak azt teszteljük, amiről igazolja, hogy az Öné. Igazolja egyszer, hogy rendelkezik egy domain felett: DNS-rekorddal, az oldalon elhelyezett fájllal, meta taggel, szerepkör-postafiókkal vagy aláírt meghatalmazással. Egy igazolás 90 napig érvényes.",
+      "explainer": {
+        "title": "Öt mód az igazolásra",
+        "dns": "Adjon hozzá egy TXT rekordot a _hackmywebsite.<az Ön domainje> néven. Akkor a legjobb, ha Ön kezeli a DNS-t. A változások megjelenése eltarthat egy ideig.",
+        "file": "Szolgáljon ki egy kis szöveges fájlt a /.well-known/hackmywebsite-verification.txt címen. Akkor a legjobb, ha tud telepíteni az oldalra.",
+        "meta": "Helyezzen el egy meta taget a kezdőlap head részében. Akkor a legjobb, ha az oldalsablont tudja szerkeszteni, a szervert viszont nem.",
+        "email": "Nyolcjegyű kódot küldünk a domain egy szerepkör-postafiókjába, például security@ vagy admin@. A kód 15 perc után lejár.",
+        "manual": "Töltsön fel egy aláírt nyilatkozatot, ha a többi mód nem lehetséges. Munkatársaink jóváhagyás előtt egyeztetnek az aláíróval.",
+        "note": "Miért kérjük: egy olyan oldal tesztelése, amely felett nem rendelkezik, támadás, nem vizsgálat. Egy igazolás elég. A pontos hostnévre és annak www változatára vonatkozik; a többi aldomain külön domainnek számít. A közzéteendő érték magától nem változik, így bármikor visszatérhet hozzá. A DNS-rekordot, fájlt vagy meta taget hagyja a helyén: egy vizsgálat indulásakor újra keressük."
+      },
+      "listLabel": "A fiókjában lévő domainek",
+      "emptyTitle": "Még nincsenek domainek",
+      "emptyText": "Adja hozzá a vizsgálandó domaint. Utána kiválasztja, hogyan igazolja, hogy rendelkezik felette.",
+      "validUntil": "{method} · érvényes eddig: {date}",
+      "daysLeft": "(még {count, plural, one {# nap} other {# nap}})",
+      "expiredOn": "Lejárt: {date}. Igazolja újra új vizsgálatok indításához.",
+      "expired": "Lejárt. Igazolja újra új vizsgálatok indításához.",
+      "revoked": "Munkatársaink visszavonták. Újra igazolhatja.",
+      "inReview": "Az aláírt meghatalmazás ellenőrzésre vár.",
+      "notVerified": "Még nincs igazolva.",
+      "waitingRuns": "{count, plural, one {# vizsgálat vár} other {# vizsgálat vár}} arra, hogy ezt a domaint újra igazolják.",
+      "proofAndRenewal": "Igazolás és megújítás",
+      "verifyThis": "Domain igazolása",
+      "verifyAgain": "Újbóli igazolás",
+      "addTitle": "Domain hozzáadása",
+      "domainOrUrl": "Domain vagy URL",
+      "addButton": "Domain hozzáadása",
+      "addNote": "Egy domain hozzáadása semmit sem indít el. Csak nyilvános domainneveket fogadunk el: IP-címeket, belső neveket, kormányzati és katonai domaineket nem.",
+      "openAssessment": "Vizsgálat megnyitása",
+      "assessmentN": "{n}. vizsgálat",
+      "checkNow": "Ellenőrzés most",
+      "lastCheck": "{count, plural, one {# alkalommal} other {# alkalommal}} ellenőrizve. Utolsó eredmény: {result}",
+      "received": "Amit kaptunk: {detail}",
+      "evidence": {
+        "dns": "A(z) {name} TXT rekord tartalmazta az Ön értékét.",
+        "file": "A(z) {url} címen lévő fájl tartalmazta az Ön értékét.",
+        "meta": "A(z) {url} címen lévő kezdőlap head részében ott volt az Ön meta tagje.",
+        "email": "A(z) {mailbox} címre küldött kódot megadták.",
+        "manual": "Aláírta: {name}, {title}, {organisation}, és munkatársaink jóváhagyták.",
+        "dev": "Igazolás nélkül elfogadva egy helyi fejlesztői rendszeren.",
+        "yourSite": "az Ön oldala",
+        "aRoleMailbox": "egy szerepkör-postafiók",
+        "theSigner": "az aláíró"
+      },
+      "panel": {
+        "label": "{host} igazolása",
+        "domain": "Domain",
+        "proven": "Igazolva {phrase}. Érvényes eddig: {date}. Vonatkozik erre: {host} és www.{host}.",
+        "expiredOn": "Az igazolás lejárt: {date}. Ehhez a domainhez új vizsgálat nem indulhat, amíg újra nem igazolja.",
+        "expired": "Az igazolás lejárt. Ehhez a domainhez új vizsgálat nem indulhat, amíg újra nem igazolja.",
+        "revokedReason": "Munkatársaink visszavonták az igazolást. Indok: {reason} Alább újra igazolhatja a domaint.",
+        "revoked": "Munkatársaink visszavonták az igazolást. Alább újra igazolhatja a domaint.",
+        "manualOpen": "Az aláírt meghatalmazása ellenőrzésre vár. Közben más módot is használhat.",
+        "notVerified": "Még nincs igazolva. Válasszon alább egy módot. Egy igazolás elég.",
+        "chooseMethod": "Válasszon módot",
+        "fresh90": "Egy új igazolás a sikeres naptól számítva újabb 90 napot ad.",
+        "methods": "Igazolási módok"
+      },
+      "runs": {
+        "parked": "{count, plural, one {Ehhez a domainhez # vizsgálat vár érvényes igazolásra. Igazolja a domaint, és visszakerül a helyére a sorban.} other {Ehhez a domainhez # vizsgálat vár érvényes igazolásra. Igazolja a domaint, és visszakerülnek a helyükre a sorban.}} A {days} napnál tovább várakozó futtatást töröljük, és semmit sem számolunk fel érte.",
+        "resumed": "{count, plural, one {# vizsgálat, amely erre az igazolásra várt, visszakerült a sorba, a korábbi helyére.} other {# vizsgálat, amely erre az igazolásra várt, visszakerült a sorba, a korábbi helyére.}}",
+        "cancelled": "{count, plural, one {Ehhez a domainhez # vizsgálatot töröltünk, amikor az igazolást visszavonták. Semmit sem számoltunk fel, és az érte zárolt összeg visszakerült az egyenlegére.} other {Ehhez a domainhez # vizsgálatot töröltünk, amikor az igazolást visszavonták. Semmit sem számoltunk fel, és az értük zárolt összeg visszakerült az egyenlegére.}}",
+        "stopping": "{count, plural, one {# vizsgálatot, amely az igazolás visszavonásakor futott, most leállítunk. Semmit sem számolunk fel érte, és az érte zárolt összeg a leállás után visszakerül az egyenlegére.} other {# vizsgálatot, amelyek az igazolás visszavonásakor futottak, most leállítunk. Semmit sem számolunk fel értük, és az értük zárolt összeg a leállásuk után visszakerül az egyenlegére.}}"
+      },
+      "proof": {
+        "title": "Nyilvántartott igazolás",
+        "method": "Mód",
+        "verified": "Igazolva",
+        "validUntil": "Érvényes eddig",
+        "account": "Fiók",
+        "covers": "Vonatkozik",
+        "coversValue": "{host} és www.{host}",
+        "reference": "Hivatkozási szám",
+        "givenUp": "Megszűnt: {date}, amikor a domaint eltávolították a fiókjából.",
+        "withdrawn": "Munkatársaink visszavonták: {date}."
+      },
+      "dns": {
+        "intro": "Adja hozzá ezt a TXT rekordot ott, ahol a(z) {host} DNS-ét kezeli.",
+        "type": "Típus",
+        "name": "Név",
+        "value": "Érték",
+        "noteBefore": "Egyes szolgáltatók maguk adják hozzá a domaint. Ebben az esetben csak ezt adja meg",
+        "noteAfter": "névként. A DNS-változások megjelenése eltarthat egy ideig. Az érték magától soha nem változik, így elhagyhatja ezt az oldalt, és később újra ellenőrizheti. A rekordot hagyja a helyén: egy vizsgálat indulásakor újra keressük."
+      },
+      "file": {
+        "intro": "Hozzon létre egy szöveges fájlt, amely pontosan ezt a sort tartalmazza:",
+        "serve": "és szolgálja ki HTTPS-en ezen a címen:",
+        "note": "A címnek 200-as állapotkóddal kell válaszolnia. Ugyanannak a hostnak a www változatára mutató átirányítást követjük, más átirányítást nem. Ha a(z) {host} egyáltalán nem válaszol HTTPS-en, a fájlt a www.{host} címről kérjük le. A fájlt hagyja a helyén: egy vizsgálat indulásakor újra lekérjük."
+      },
+      "meta": {
+        "intro": "Adja hozzá ezt a taget a kezdőlap head részéhez itt: {url}",
+        "note": "A tagnek magában a head részben kell lennie. Az oldal törzsében, megjegyzésben vagy szkriptben lévő tag nem számít. Ha a(z) {host} egyáltalán nem válaszol HTTPS-en, a www.{host} kezdőlapját olvassuk be. Hagyja a helyén: egy vizsgálat indulásakor újra lekérjük az oldalt."
+      },
+      "email": {
+        "offStaff": "Munkatársaink kikapcsolták a postafiókkódokat a(z) {host} esetében. Senki sem kap kódot ehhez a domainhez, egyik fiókban sem. Igazoljon helyette DNS-sel, fájllal vagy meta taggel.",
+        "offOwner": "A(z) {host} esetében a postafiókkódok ki vannak kapcsolva. Senki sem kap kódot ehhez a domainhez, egyik fiókban sem, amíg egy igazolt tulajdonos újra be nem kapcsolja őket. Igazoljon helyette DNS-sel, fájllal vagy meta taggel.",
+        "paused": "A postafiókkódok eddig szünetelnek: {time}. Igazoljon helyette DNS-sel, fájllal vagy meta taggel.",
+        "pauseEnds": "A szünet vége: {date}.",
+        "intro": "Nyolcjegyű kódot küldünk a(z) {host} egy szerepkör-postafiókjába: {mailboxes}. Más cím nem kaphatja meg. A levél megnevezi a fiókját ({account}), és közli, hogy a kód a(z) {host} biztonsági tesztelését engedélyezi.",
+        "send": "Kód küldése",
+        "codeSent": "Kódot küldtünk a(z) {mailbox} címre ekkor: {sent}. Lejár: {expires}. {max} próbálkozásból {used} felhasználva.",
+        "theMailbox": "a postafiók",
+        "rules": "Egy kód {ttl} perc után lejár, és {max} hibás próbálkozás után zárolódik. Egy új kód felváltja az előzőt. Ha ehhez a domainhez 24 órán belül {wrong} hibás kódot adnak meg, bármely fiókban, a postafiókkódok {pause} percre szünetelnek.",
+        "codeLabel": "A levélben kapott kód",
+        "verify": "Igazolás",
+        "switchTitle": "Postafiókkódok ennél a domainnél",
+        "switchOffText": "Igazolt tulajdonosként kikapcsolhatja a postafiókkódokat a(z) {host} esetében. Ekkor senki sem kap kódot ehhez a domainhez, egyik fiókban sem, amíg újra be nem kapcsolja őket. A DNS-rekord, a fájl és a meta tag továbbra is működik.",
+        "switchOff": "Postafiókkódok kikapcsolása",
+        "switchedOffOwner": "Kikapcsolva: {date}. Ha újra bekapcsolja őket, minden fiók, amelyben a(z) {host} szerepel, ismét kérhet kódot, a szokásos korlátokon belül.",
+        "switchOn": "Postafiókkódok bekapcsolása",
+        "switchedOffStaff": "Munkatársaink kikapcsolták: {date}. Csak munkatársaink kapcsolhatják be újra: forduljon az ügyfélszolgálathoz."
+      },
+      "manual": {
+        "intro": "Olyan hostokhoz, ahol a DNS-rekord, a fájl és a szerepkör-postafiók nem lehetséges. Egy személy, aki engedélyezheti a(z) {host} biztonsági tesztelését, aláír egy nyilatkozatot, Ön feltölti, munkatársaink pedig a döntés előtt külön csatornán egyeztetnek az aláíróval. Ez tovább tart, mint a többi mód.",
+        "waiting": "Ellenőrzésre vár",
+        "uploaded": "Feltöltve: {date}: {file} ({size}), aláírta: {signer}. Értesítést és levelet kap, amikor döntés születik.",
+        "rejected": "Az utolsó dokumentumot nem fogadtuk el",
+        "download": "Töltse le a nyilatkozatot",
+        "downloadAfter": "a(z) {host} számára. Megnevezi a fiókját, és egy ehhez a domainhez tartozó hivatkozási számot tartalmaz.",
+        "step2": "Írassa alá egy olyan személlyel, aki engedélyezheti a tesztelést, névvel, beosztással, szervezettel, üzleti e-mail-címmel és telefonszámmal.",
+        "step3": "Töltse fel az aláírt nyilatkozat szkennelt képét vagy fényképét (PDF, PNG vagy JPG, legfeljebb 10 MB) ugyanezekkel az adatokkal.",
+        "signerName": "Az aláíró neve",
+        "signerTitle": "Beosztás",
+        "organisation": "Szervezet",
+        "signerEmail": "Az aláíró üzleti e-mail-címe",
+        "signerPhone": "Az aláíró telefonszáma",
+        "document": "Aláírt nyilatkozat",
+        "confirm": "Megerősítem, hogy az aláíró engedélyezheti a(z) {host} biztonsági tesztelését, és tudomásul veszem, hogy munkatársaik ennek ellenőrzésére felveszik a kapcsolatot az aláíróval.",
+        "upload": "Feltöltés ellenőrzésre"
+      },
+      "devVerify": "Igazolás bizonyíték nélkül (csak helyi fejlesztéshez)",
+      "remove": {
+        "title": "Domain eltávolítása",
+        "offer": "Vegye ki a(z) {host} domaint a fiókjából, ha már nincs rá szüksége. Előtte megerősítést kérünk. Ami igazolva és engedélyezve lett, nyilvántartásban marad.",
+        "button": "Domain eltávolítása",
+        "blocked": "{count, plural, one {A(z) {host} nem távolítható el, amíg # hozzá tartozó vizsgálat sorban áll, fut vagy igazolásra vár. Törölje, vagy várja meg, amíg befejeződik, majd távolítsa el a domaint.} other {A(z) {host} nem távolítható el, amíg # hozzá tartozó vizsgálat sorban áll, fut vagy igazolásra vár. Törölje őket, vagy várja meg, amíg befejeződnek, majd távolítsa el a domaint.}}",
+        "keep": "Domain megtartása",
+        "confirmButton": "{host} eltávolítása",
+        "confirmTitle": "Eltávolítja a(z) {host} domaint a fiókjából?",
+        "confirmText": "A domain lekerül a listájáról, és felszabadítja a helyét: egy fiókban {max} domain lehet. Az igazolása most megszűnik, így nem indítható hozzá új vizsgálat. A tulajdonjogi igazolásokat és a korábbi vizsgálatok meghatalmazási nyilvántartását megőrizzük, mert ezek mutatják, ki melyik tesztet engedélyezte. A domaint később újra hozzáadhatja és igazolhatja, egy új közzéteendő értékkel."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "IGAZOLÁSRA VÁR",
+      "QUEUED": "SORBAN",
+      "RUNNING": "FUT",
+      "REPORTING": "JELENTÉSKÉSZÍTÉS",
+      "COMPLETE": "KÉSZ",
+      "PARTIAL": "RÉSZLEGES",
+      "INCONCLUSIVE": "EREDMÉNYTELEN",
+      "FAILED": "MEGHIÚSULT",
+      "CANCELLED": "TÖRÖLVE",
+      "REFUNDED": "VISSZATÉRÍTVE"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Igazoljon egy domaint",
+          "text": "Igazolja, hogy rendelkezik az oldal felett: DNS-rekorddal, fájllal, meta taggel, szerepkör-postafiókkal vagy aláírt meghatalmazással. Egy igazolás elég."
+        },
+        "key": {
+          "title": "Állítsa be a jelentésjelmondatát",
+          "text": "A végső jelentése ezzel a kulccsal lesz lezárva. Nélküle senki sem nyithatja meg a jelentést, még mi sem."
+        },
+        "start": {
+          "title": "Indítson vizsgálatot",
+          "text": "Válasszon mélységet és költségkeretet. Az ügynökök munkája közben állapotjelentéseket kap."
+        }
+      },
+      "overview": "Áttekintés",
+      "welcome": "Üdvözöljük újra, {name}.",
+      "welcomeAnon": "Üdv újra itt.",
+      "intro": "Egyenlege, igazolt domainjei és vizsgálatai egy helyen.",
+      "introNew": " Új itt? Az alábbi lépésekkel elindíthatja az első futtatását.",
+      "startAssessment": "Vizsgálat indítása",
+      "stats": {
+        "available": "Elérhető egyenleg",
+        "held": "{amount} zárolva",
+        "noHold": "Nincs aktív zárolás",
+        "domains": "Igazolt domainek",
+        "domainsNote": "tulajdonjogi igazolás nyilvántartva",
+        "completed": "Befejezett futtatások",
+        "completedNote": "végső jelentések elérhetők",
+        "active": "Aktív vizsgálatok",
+        "activeNote": "sorban vagy folyamatban"
+      },
+      "recent": "Legutóbbi vizsgálatok",
+      "recentNote": "Állapotjelentések és lezárt jelentések.",
+      "viewAll": "Összes megtekintése",
+      "empty": "Még nincsenek vizsgálatok",
+      "emptyBody": "Igazoljon egy domaint, majd válasszon Gyors szkennelést, Pentestet vagy Deep tesztet. A teszt az egyenlegéből indul, vagy a fizetési oldalon fizet érte.",
+      "choosePackage": "Válasszon csomagot",
+      "freeRetest": "ingyenes újrateszt",
+      "briefings": "{count, plural, one {# tájékoztatás} other {# tájékoztatás}}",
+      "notifications": "Értesítések",
+      "all": "Összes",
+      "noNotifications": "Még semmi. Értesítjük, amikor egy futtatás elindul, és amikor elkészül egy állapotjelentés.",
+      "gettingStarted": "Első lépések",
+      "gettingStartedBody": "Három lépés a regisztrációtól a lezárt jelentésig. Csak azt teszteljük, amiről igazolja, hogy az Öné, és a végső jelentést csak Ön nyithatja meg.",
+      "doneOf": "{total} lépésből {done} kész",
+      "step": "{n}. lépés",
+      "stepDone": " · kész",
+      "stepNext": " · következő",
+      "doNow": "Tegye meg most",
+      "open": "Megnyitás"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "leállítás kérve",
+        "held": "ellenőrzés miatt szünetel",
+        "parked": "igazolja újra a domaint",
+        "blockedKey": "az indításhoz állítson be jelentésjelmondatot",
+        "blockedProof": "a domain igazolásának ellenőrzése",
+        "position": "{position}. hely, összesen {total}",
+        "offline": "{place} · a szkenner offline",
+        "eta": "{place} · körülbelül {eta} múlva indul",
+        "next": "{place} · következőként indul"
+      },
+      "eyebrow": "Vizsgálatok",
+      "title": "Minden futtatás egy helyen.",
+      "intro": "Helyezés a sorban, élő megállapítások és lezárt jelentések. Nyisson meg egy futtatást, hogy kövesse a raj munkáját.",
+      "new": "Új vizsgálat",
+      "explainer": {
+        "title": "Mi történik egy futtatással",
+        "queued": {
+          "title": "Sorban",
+          "text": "Feldolgozóra vár, érkezési sorrendben. Látja a helyét és a várható indulást, és értesítjük, amikor először elindul."
+        },
+        "running": {
+          "title": "Fut",
+          "text": "Az ügynökök feltérképeznek, vizsgálnak és bizonyítanak. Minden alkalommal állapotjelentést kap, amikor a keret egy része elfogy."
+        },
+        "reporting": {
+          "title": "Jelentéskészítés",
+          "text": "A megállapításokat a bizonyítékokhoz mérjük, majd a jelentést megírjuk, és az Ön kulcsával lezárjuk."
+        },
+        "complete": {
+          "title": "Kész",
+          "text": "E-mailben küldünk egy 48 órás átadási kódot. Egy Deep teszt jelentését azután adjuk ki, hogy csapatunk egy tagja átnézte a megállapításait."
+        }
+      },
+      "empty": "Még nincsenek vizsgálatok",
+      "emptyBody": "Az indításhoz töltse fel az egyenlegét, igazoljon egy domaint, és állítson be jelentésjelmondatot. Kíváncsi, mit kap? Először nézze meg a mintajelentést.",
+      "start": "Vizsgálat indítása",
+      "sampleReport": "Mintajelentés",
+      "col": {
+        "target": "Célpont",
+        "depth": "Mélység",
+        "budget": "Keret",
+        "updates": "Tájékoztatások",
+        "status": "Állapot",
+        "started": "Indult"
+      },
+      "freeRetest": "ingyenes újrateszt",
+      "notStarted": "nem indult el"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Válasszon csomagot.",
+        "consent": "Jelölje be a meghatalmazás négyzetét a vizsgálat sorba állításához.",
+        "consent-deep": "Egy Deep vizsgálathoz kifejezett hozzájárulása szükséges az adatot módosító tesztekhez. Jelölje be a második négyzetet is.",
+        "statement": "A meghatalmazás szövege megváltozott, amíg ez az oldal nyitva volt. Olvassa el újra, és erősítse meg.",
+        "balance": "Az elérhető egyenlege már nem fedezi ezt a csomagot. Válassza ki újra, hogy a fizetési oldalon fizessen érte.",
+        "domain": "Válassza ki valamelyik igazolt domainjét.",
+        "expired": "Ennek a domainnek a tulajdonjogi igazolása lejárt. Először igazolja újra a domaint.",
+        "key": "Először állítson be jelentésjelmondatot. A végső jelentés azzal lesz lezárva.",
+        "hold": "Ez a fiók ellenőrzés alatt áll. Az ellenőrzés lezárásáig nem állíthat sorba új vizsgálatot.",
+        "hold-domain": "Ez a domain ellenőrzés alatt áll. Az ellenőrzés lezárásáig nem állíthat sorba hozzá új vizsgálatot.",
+        "rate": "Túl sok vizsgálati kísérlet. Próbálja újra később.",
+        "failed": "A vizsgálatot nem sikerült sorba állítani, és semmit sem zároltunk. Próbálja újra.",
+        "checkout": "Nem sikerült elindítani a fizetést. Semmit sem terheltünk. Próbálja újra egy pillanat múlva.",
+        "payments": "A fizetés most nem érhető el. Semmit sem terheltünk.",
+        "deletion": "A fiókja törlésre van ütemezve, ezért nem állítható sorba új vizsgálat. Először vonja vissza a törlést a Fiók oldalon.",
+        "generic": "Ellenőrizze az űrlapot, és próbálja újra."
+      },
+      "ready": "kész",
+      "needed": "szükséges",
+      "eyebrow": "Új vizsgálat",
+      "title": "Válasszon csomagot.",
+      "intro": "Tesztenként egy fix ár, áfa nélkül. Ha az egyenlege fedezi az árat, a teszt abból indul. Egyébként a tesztért a fizetési oldalon fizet, és a fizetés megerősítése után azonnal elindul, külön számlával. A végső jelentést az Ön kulcsával zárjuk le.",
+      "seeReport": "Nézze meg, hogyan néz ki egy jelentés.",
+      "reviewBody": "A korábban sorba állított vizsgálatok várakozás közben megtartják a helyüket a sorban és a zárolt összeget, és addig semmit sem számolunk fel értük. Kérdések az ellenőrzéssel kapcsolatban:",
+      "needsTwo": "Egy teszt indítása előtt két dologra van szükség. Mindkettő Önt védi: a domainellenőrzés biztosítja, hogy senki se irányíthassa a rajt egy nem saját oldalra, a jelentésjelmondat pedig azt, hogy a végső jelentést csak Ön nyithatja meg.",
+      "reqDomain": {
+        "title": "Igazolt domain",
+        "text": "A célponthoz érvényes tulajdonjogi igazolással rendelkező domain szükséges.",
+        "action": "Domain igazolása"
+      },
+      "reqKey": {
+        "title": "Jelentésjelmondat",
+        "text": "A jelentést tárolás előtt az Ön kulcsával zárjuk le. Kulcs nélkül nincs mivel lezárni.",
+        "action": "Jelmondat beállítása"
+      },
+      "target": "1. Célpont",
+      "targetNote": "Csak érvényes tulajdonjogi igazolással rendelkező domainek jelennek meg. Az igazolást a futtatás indulásakor újra ellenőrizzük, ezért a DNS-rekordot, fájlt vagy meta taget hagyja a helyén, amíg a futtatás be nem fejeződik.",
+      "domainReviewed": "Ellenőrzés alatt. Ehhez a domainhez az ellenőrzés lezárásáig nem indítható új vizsgálat.",
+      "proofUntil": "az igazolás érvényes eddig: {date}",
+      "furtherNotice": "további értesítésig",
+      "package": "2. Csomag",
+      "balance": "Az Ön egyenlege: {amount} elérhető",
+      "packageNote1": "A Gyors szkennelés feltérképezi az oldalt, és csak olvasó kérésekkel ellenőrzi. A Pentest a teljes rajt futtatja adatmódosítás nélkül. A Deep teszt a hatást is bizonyíthatja az általa létrehozott objektumok módosításával, kizárólag az Ön kifejezett hozzájárulásával. Az árak áfa nélkül értendők; ahol áfa fizetendő, a Stripe a fizetéskor hozzáadja.",
+      "packageNote2": "Egy befejezett teszt az árába kerül, tiszta eredmény esetén legfeljebb €50-ba. Egy korábban véget érő vagy Ön által leállított teszt az elvégzett munkába kerül, legfeljebb az árig. Amit egy futtatás nem használ fel, az egyenlegén marad, amíg az az egyenleg érvényes. A dátumokat a pénztárca oldal mutatja.",
+      "packageNote3": "A Pentest és a Deep teszt egy ingyenes újratesztet tartalmaz ugyanarra a domainre ugyanabban a csomagban, amelyet a befejezett teszt oldaláról indíthat a befejezés után {days} napon belül. Az újrateszt semmit sem zárol, és semmibe sem kerül.",
+      "usually": "Az indulás után általában {typical}",
+      "quote": "Ajánlatkérés",
+      "fifo": "A futtatások érkezési sorrendben kerülnek feldolgozásra.",
+      "nothingWaiting": "Jelenleg semmi sem várakozik.",
+      "waiting": "Jelenleg {count, plural, one {# futtatás áll} other {# futtatás áll}} egy új előtt.",
+      "afterQueue": "A sorba állítás után a futtatás oldala mutatja a helyét és a várható indulást.",
+      "authorization": "3. Meghatalmazás",
+      "authorizationNote": "Minden futtatáshoz megőrizzük ennek a meghatalmazásnak a nyilvántartását: ki adta, mikor, és melyik domainre és csomagra.",
+      "fromBalance": "Indítás {price} összeggel az egyenlegéből",
+      "pay": "{price} kifizetése és indítás",
+      "noPayments": "A fizetés most nem érhető el. Az egyenlege által fedezett csomag így is elindulhat.",
+      "followLive": "A futtatást élőben követheti. Értesítjük, amint elindul."
+    },
+    "orders": {
+      "all": "Összes vizsgálat",
+      "eyebrow": "Rendelés",
+      "meta": "{price}, áfa nélkül · rendelve: {date}",
+      "failedTitle": "A teszt nem tudott elindulni.",
+      "failedBody": "A(z) {price} összegű fizetése az egyenlegén van. {reason} Ha ez megoldódott, indítsa újra a tesztet az Új vizsgálat oldalon: ekkor az egyenlegéből indul, és nem kell újra fizetnie.",
+      "newAssessment": "Új vizsgálat",
+      "cancelledTitle": "A fizetés megszakítva. Semmit sem terheltünk.",
+      "cancelledBody": "Nem állítottunk sorba tesztet. Bármikor újra választhat csomagot.",
+      "paidTitle": "A(z) {price} összegű fizetése megérkezett. A tesztet sorba állítjuk.",
+      "paidRefresh": "Ez az oldal magától frissül, és amint a teszt sorba került, a futtatáshoz visz.",
+      "paidSlow": "Ez tovább tart a szokásosnál. Értesítést kap, amint a teszt sorba került, a fizetése addig biztonságban van az egyenlegén.",
+      "confirming": "A fizetését megerősítjük a fizetési szolgáltatóval. Ez az oldal magától frissül.",
+      "stillWaiting": "Még várjuk, hogy a fizetési szolgáltató megerősítse ezt a fizetést. Értesítést kap, amint a teszt sorba került. A fizetés megerősítése előtt semmit sem terhelünk.",
+      "finish": "Fizetés befejezése",
+      "notPaid": "Ez a rendelés még nincs kifizetve. Semmit sem terheltünk."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "IGAZOLÁSRA VÁR",
+      "QUEUED": "SORBAN",
+      "RUNNING": "FUT",
+      "REPORTING": "JELENTÉSKÉSZÍTÉS",
+      "COMPLETE": "KÉSZ",
+      "PARTIAL": "RÉSZLEGES",
+      "INCONCLUSIVE": "EREDMÉNYTELEN",
+      "FAILED": "MEGHIÚSULT",
+      "CANCELLED": "TÖRÖLVE",
+      "REFUNDED": "VISSZATÉRÍTVE"
+    },
+    "run": {
+      "measured": {
+        "none": "Mért forrás: nem mértük.",
+        "label": "Mért forrás:",
+        "matches": "(egyezik a futtatáshoz rendelt címmel).",
+        "mismatch": "(nem a futtatáshoz rendelt cím, ezért egy biztonsági ellenőrzés leállította a futtatást).",
+        "unassigned": "(a futtatáshoz nem rendeltünk címet)."
+      },
+      "allowlist": {
+        "and": " és ",
+        "comma": ", ",
+        "noneBefore": "A szkenneléseink forrásául szolgáló címtartományt az első éles vizsgálat indulása előtt közzétesszük a",
+        "noneLink": "visszaélési oldalon",
+        "noneAfter": ". Addig nincs mit engedélyezőlistára tenni.",
+        "originRun": "A futtatás szkennelései innen érkeznek: ",
+        "origin": "Szkenneléseink innen érkeznek: ",
+        "allowlistRun": ". Tegye {count, plural, one {ezt a tartományt} other {ezeket a tartományokat}} engedélyezőlistára a tűzfalában vagy WAF-jában.",
+        "allowlist": ". Tegye {count, plural, one {ezt a tartományt} other {ezeket a tartományokat}} engedélyezőlistára a tűzfalában vagy WAF-jában, mielőtt sorba állítja a vizsgálatot, hogy ne szakadjon meg idő előtt.",
+        "usesBefore": "Ez a futtatás ezt használja: ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Szakértői ellenőrzés",
+        "chipAhead": "A futtatás után",
+        "chipWaiting": "Ellenőrzés alatt",
+        "chipReleased": "Kiadva",
+        "ahead": "Ha ez a Deep teszt jelentéssel zárul, csapatunk egy tagja minden megállapítást átnéz, mielőtt a jelentést kiadjuk Önnek. Üzenetet kap, amikor kiadtuk.",
+        "waiting": "Csapatunk egy tagja átnézi ennek a Deep tesztnek a megállapításait, mielőtt a jelentést kiadjuk Önnek. Üzenetet kap, amikor a jelentést kiadtuk, a megnyitásához szükséges kóddal együtt.",
+        "releasedOn": "Csapatunk egy tagja átnézte ennek a Deep tesztnek a megállapításait, és {date} napon kiadta a jelentést. Szeretné velünk együtt átnézni?",
+        "released": "Csapatunk egy tagja átnézte ennek a Deep tesztnek a megállapításait, és kiadta a jelentést. Szeretné velünk együtt átnézni?",
+        "call": "Hívás egyeztetése erről a jelentésről"
+      },
+      "retest": {
+        "title": "Ingyenes újrateszt",
+        "chipIncluded": "Benne van",
+        "chipUsed": "Felhasználva",
+        "chipExpired": "Lejárt",
+        "moment": "{day}, {time} UTC",
+        "test": "teszt",
+        "of": "Ez a(z) {host} oldalon végzett {test} ingyenes újratesztje. Semmit sem zárolunk és nem számolunk fel érte, akkor sem, ha törlik vagy korábban véget ér, és ez az adott teszt egyetlen újratesztje.",
+        "ofCompleted": "Ez a(z) {host} oldalon végzett, {date} napon befejeződött {test} ingyenes újratesztje. Semmit sem zárolunk és nem számolunk fel érte, akkor sem, ha törlik vagy korábban véget ér, és ez az adott teszt egyetlen újratesztje.",
+        "openOriginal": "Az eredeti teszt megnyitása",
+        "used": "Ennek a tesztnek az egyetlen ingyenes újratesztjét {date} napon indították el. Egy tesztnek egy újratesztje van, akkor is, ha törlik vagy korábban véget ér.",
+        "openRetest": "Újrateszt megnyitása",
+        "expired": "Ennek a tesztnek az ingyenes újratesztje eddig volt indítható: {until}. A(z) {host} új tesztje az Új vizsgálat oldalon indítható, a csomag árán.",
+        "available": "Ehhez a(z) {test} csomaghoz egy ingyenes újrateszt tartozik: ugyanaz a csomag még egyszer a(z) {host} oldalon, például a javításai ellenőrzésére. Semmit sem zárolunk és semmit sem számolunk fel. Indítsa el eddig: {until}. Ehhez újra érvényes tulajdonjogi igazolás és az Ön meghatalmazása szükséges, és ez a teszt egyetlen újratesztje.",
+        "blockedDomain": "Igazolja újra a(z) {host} domaint az újrateszt indításához: a domain tulajdonjogi igazolása most nem érvényes.",
+        "verifyDomain": "Domain igazolása",
+        "blockedKey": "Állítson be jelentésjelmondatot az újrateszt indításához: a jelentése az Ön kulcsával lesz lezárva.",
+        "setPassphrase": "Jelmondat beállítása",
+        "start": "Ingyenes újrateszt indítása",
+        "errors": {
+          "consent": "Jelölje be a meghatalmazás négyzetét az újrateszt indításához.",
+          "consent-deep": "Egy Deep újrateszthez kifejezett hozzájárulása szükséges az adatot módosító tesztekhez. Jelölje be a második négyzetet is.",
+          "statement": "A meghatalmazás szövege megváltozott, amíg ez az oldal nyitva volt. Olvassa el újra, és erősítse meg.",
+          "rate": "Túl sok próbálkozás. Próbálja újra később.",
+          "expired": "Ennek a tesztnek az ingyenes újratesztjére rendelkezésre álló napok lejártak.",
+          "not-included": "Ehhez a teszthez nem tartozik ingyenes újrateszt.",
+          "not-complete": "Az ingyenes újrateszt akkor indulhat, ha ez a teszt befejeződött.",
+          "domain": "Ennek a tesztnek a domainje már nincs igazolva a fiókjában. Először igazolja újra.",
+          "domain-expired": "Ennek a domainnek a tulajdonjogi igazolása lejárt. Először igazolja újra a domaint.",
+          "hold": "Ez a fiók ellenőrzés alatt áll. Az ellenőrzés lezárásáig nem indíthat újratesztet.",
+          "hold-domain": "Ez a domain ellenőrzés alatt áll. Az ellenőrzés lezárásáig nem indíthat hozzá újratesztet.",
+          "key": "Először állítson be jelentésjelmondatot. A végső jelentés azzal lesz lezárva.",
+          "deletion": "A fiókja törlésre van ütemezve, ezért nem indulhat újrateszt. Először vonja vissza a törlést a Fiók oldalon.",
+          "failed": "Az újratesztet nem sikerült sorba állítani, és továbbra is elérhető. Próbálja újra.",
+          "unknown": "Az újrateszt nem tudott elindulni. Ellenőrizze az oldalt, és próbálja újra."
+        }
+      },
+      "stopSentence": {
+        "hold": "Ezt a futtatást a visszaélési csoportunk ellenőrzése miatt szüneteltetjük. A szkenner leállítási utasítást kap, és a futtatás a sorban vár, amíg az ellenőrzés le nem zárul. A megszakított kísérletért nem számolunk fel díjat.",
+        "stall": "A szkenner nem mutatott előrehaladást, és leállítási utasítást kap. A futtatás visszakerül a sorba, és újra megpróbáljuk. A megszakított kísérletért nem számolunk fel díjat.",
+        "timeout": "Ez a futtatás túllépte az időkorlátját, és leállítási utasítást kap. Ha a szkenner időben lead egy jelentést, részleges eredményt kap, egyébként a futtatás díjmentesen véget ér.",
+        "other": "Leállítást kértek. A feldolgozó leállítási utasítást kap, és a futtatás tíz percen belül véget ér."
+      },
+      "status": {
+        "heldRetest": "Ez az újrateszt a visszaélési csoportunk ellenőrzése miatt szünetel. Várakozás közben nem számolunk fel díjat.",
+        "held": "Ez a futtatás a visszaélési csoportunk ellenőrzése miatt szünetel. Megtartja a zárolt összeget, és várakozás közben nem számolunk fel díjat.",
+        "queued": "Feldolgozóra vár. Értesítést kap, amikor elindul.",
+        "queuedAgain": "Feldolgozóra vár. A futtatás megszakadt, és amikor sorra kerül, az elejétől újraindul.",
+        "pending": "Ez a futtatás a domainje új tulajdonjogi igazolására vár. Igazolja újra a domaint, és visszakapja a helyét a sorban.",
+        "running": "A raj dolgozik. Az állapotjelentések alább jelennek meg a teszt előrehaladtával.",
+        "reporting": "A szkennelés kész. A megállapításokat a bizonyítékokhoz mérjük, a jelentést megírjuk, és az Ön kulcsával lezárjuk.",
+        "completeReview": "A végső jelentés le van zárva. Csapatunk egy tagja átnézi a megállapításokat, mielőtt a jelentést kiadjuk Önnek, és üzenetet kap, amikor kiadtuk.",
+        "complete": "A végső jelentés le van zárva. A megnyitásához szükséges kódot és linket e-mailben elküldtük.",
+        "partialReview": "A futtatás korábban, részleges eredménnyel ért véget. A jelentés a tesztelt részeket tartalmazza, és le van zárva. Csapatunk egy tagja átnézi a megállapításokat, mielőtt a jelentést kiadjuk Önnek, és üzenetet kap, amikor kiadtuk.",
+        "partial": "A futtatás korábban, részleges eredménnyel ért véget. A jelentés a tesztelt részeket tartalmazza. Le van zárva, és a megnyitásához szükséges kódot és linket e-mailben elküldtük.",
+        "cancelledCharged": "A futtatást törölték. A leállítás előtt elvégzett munkát felszámoltuk, a zárolt összeg többi része visszakerült az egyenlegére.",
+        "cancelled": "A futtatást törölték. Semmit sem számoltunk fel{back, select, yes {, és a zárolt összeg visszakerült az egyenlegére} other {}}.",
+        "failed": "A futtatás véget ért, mielőtt a jelentést le lehetett volna zárni. Semmit sem számoltunk fel{back, select, yes {, és a zárolt összeg visszakerült az egyenlegére} other {}}.",
+        "inconclusive": "A futtatás használható eredmény nélkül ért véget. Semmit sem számoltunk fel{back, select, yes {, és a zárolt összeg visszakerült az egyenlegére} other {}}.",
+        "closed": "Ez a futtatás lezárult."
+      },
+      "clean": {
+        "chipReview": "A jóváírás ellenőrzés alatt",
+        "chipDeclined": "A jóváírás elmaradt",
+        "chipCredited": "Jóváírva",
+        "title": "Tiszta eredmény",
+        "intro": "A lefedettség teljes volt, és semmi sem igazolódott közepes vagy magasabb súlyossággal. Tiszta eredmény esetén legfeljebb {fee} összeget tartunk meg, a díj többi részét jóváírjuk.",
+        "review": "A(z) {credit} jóváírás ellenőrzés alatt áll: a(z) {threshold} feletti jóváírásokat csapatunk ellenőrzi, mielőtt hozzáadja. Amíg döntés nem születik, a(z) {charged} díj érvényben marad. Üzenetet kap a döntésről, és semmit sem kell tennie.",
+        "declined": "Ellenőriztük ezt az eredményt, és a(z) {credit} jóváírást nem alkalmaztuk, így a(z) {charged} díj érvényben marad. Írjon a {support} címre, és együtt átnézzük.",
+        "credited": "{credit} összeget jóváírtunk az egyenlegén. Ez a futtatás {charged} összegbe került.",
+        "nothing": "Ezért a futtatásért semmit sem számoltunk fel, így nem volt mit jóváírni.",
+        "small": "Ez a futtatás {charged} összegbe került, ami nem több annál, amit megtartunk, így nem volt mit jóváírni."
+      },
+      "back": "Összes vizsgálat",
+      "notice": {
+        "reissued": "Új átadási kódot hoztunk létre. A régi kód már nem működik.",
+        "reissueLimited": "Nem jött létre új kód: ennél a jelentésnél elérte az óránkénti új kódok korlátját. A Végső jelentés alatti kártya mutatja, mikor kérhet legközelebb.",
+        "noReport": "Ennek a futtatásnak még nincs lezárt jelentése.",
+        "cancelDoneRetest": "Az újratesztet az indulás előtt törölték. Semmit sem számoltunk fel.",
+        "cancelDone": "A vizsgálatot az indulás előtt törölték. Semmit sem számoltunk fel, és a zárolt összeg visszakerült az egyenlegére.",
+        "cancelRequested": "A leállítási kérés úton van a feldolgozóhoz. A futtatás véget ér, amint megerősíti, legkésőbb tíz percen belül.",
+        "stopped": "A vizsgálat leállt.",
+        "stoppedCharged": "A leállítás előtt elvégzett munkát felszámoltuk, a zárolt összeg többi része visszakerült az egyenlegére.",
+        "stoppedNothing": "Semmit sem számoltunk fel.",
+        "stoppedNothingHold": "Semmit sem számoltunk fel, és a zárolt összeg visszakerült az egyenlegére.",
+        "cancelConfirm": "Jelölje be a négyzetet annak megerősítéséhez, hogy le szeretné állítani ezt a vizsgálatot.",
+        "cancelClosed": "Ez a futtatás már lezárult. Semmi sem változott.",
+        "cancelRate": "Túl sok kérés. Próbálja újra egy kis idő múlva."
+      },
+      "stats": {
+        "package": "Csomag",
+        "mode": "{mode} mód",
+        "price": "Ár",
+        "free": "Ingyenes",
+        "priceRetest": "egy korábbi teszthez tartozó újrateszt",
+        "priceHeld": "zárolva, amíg a futtatás nyitva van",
+        "priceReleased": "zárolás feloldva",
+        "charged": "Felszámolva",
+        "chargedRetest": "újratesztért nem számolunk fel díjat",
+        "chargedNothing": "még semmi",
+        "chargedSoFar": "eddig felhasználva",
+        "chargedFinal": "végleges összeg",
+        "updates": "Állapotjelentések"
+      },
+      "progress": "Haladás",
+      "ofCap": "a keret {pct}%-a",
+      "queue": {
+        "title": "Sor",
+        "position": "{position}. hely, összesen {total}",
+        "offline": "Várható indulás: amíg a szkenner offline, nem ismert. A helyét megtartjuk.",
+        "eta": "Várható indulás: {eta} múlva.",
+        "soon": "Várható indulás: amint a feldolgozó felveszi, általában egy percen belül.",
+        "fifo": "A sor érkezési sorrendben halad. A becslés azon alapul, hogy az Ön előtt lévő futtatások általában mennyi ideig tartanak, és ahogy befejeződnek, változik. Az indulás után egy {test} általában {typical} ideig tart.",
+        "bandRun": "{band} futtatás",
+        "verify": "Igazolja újra a domaint",
+        "setKey": "Állítson be jelentésjelmondatot"
+      },
+      "explainer": {
+        "title": "Mi történik a futtatás során",
+        "updatesTitle": "Állapotjelentések",
+        "updates": "A keret {thresholds} elérésekor rövid tájékoztatást kap az eddigi eredményekről, itt és e-mailben. Ezek előzetes tájékoztatások.",
+        "checkedTitle": "Ellenőrizve és lezárva",
+        "checked": "A szkennelés végén a megállapításokat a bizonyítékokhoz mérjük. Ezután a jelentést az Ön kulcsával titkosítjuk.",
+        "deliveredTitle": "Csak Önnek kézbesítve",
+        "delivered": "E-mailben küldünk egy 48 órás kódot. A jelentést a böngészőjében, a jelmondatával nyitja meg."
+      },
+      "findings": {
+        "title": "Élő megállapítások",
+        "subtitle": "Cím, végpont, súlyosság és állapot. A bizonyítékok a lezárt végső jelentésben vannak.",
+        "found": "{count} találat",
+        "emptyOpen": "Még nincsenek megállapítások. A lista akkor töltődik fel, amikor a raj jelenti őket.",
+        "empty": "Ehhez a futtatáshoz nem rögzítettünk megállapítást.",
+        "untitled": "Cím nélküli megállapítás",
+        "noEndpoint": "végpont nincs rögzítve"
+      },
+      "updates": {
+        "title": "Állapotjelentések",
+        "subtitle": "Rövid tájékoztatás minden alkalommal, amikor a keret átlép egy küszöböt.",
+        "empty": "Még nincs állapotjelentés.",
+        "seq": "{seq}. tájékoztatás, összesen {total}",
+        "meta": "A keret {pct}%-ánál · {date} · előzetes"
+      },
+      "target": {
+        "title": "Célpont",
+        "domain": "Igazolt domain: {host}",
+        "proof": "A tulajdonjogi igazolás érvényes eddig: {date}",
+        "notRecorded": "nincs rögzítve",
+        "authorized": "Ön engedélyezte: {date}{aggressive, select, yes {, az adatot módosító tesztekkel együtt} other {}}. Ezt a nyilvántartást a futtatással együtt megőrizzük."
+      },
+      "source": "Honnan érkezik a szkennelés",
+      "stop": {
+        "title": "Le kell állítania?",
+        "first": "{kind, select, cancel {Leállítást kértek} hold {Ezt a futtatást ellenőrzés miatt szüneteltetjük} stall {A szkenner utasítást kapott a leállásra és az újrakezdésre} other {Ez a futtatás leáll}}{hasTime, select, yes { ekkor: {time}} other {}}.",
+        "second": "{back, select, yes {Visszakerül a sorba} other {Véget ér}}, amint a feldolgozó megerősíti{hasDeadline, select, yes {, legkésőbb ekkor: {deadline}} other {}}.",
+        "waitingRetest": "Ez az újrateszt még nem indult el. A törlése semmibe sem kerül, és felhasználja a teszt egyetlen ingyenes újratesztjét.",
+        "waiting": "Ez a futtatás még nem indult el. A törlése semmibe sem kerül, és a teljes zárolt összeg visszakerül az egyenlegére.",
+        "workingRetest": "A feldolgozó tíz percen belül leáll. Az újrateszt leállítása semmibe sem kerül, és felhasználja a teszt egyetlen ingyenes újratesztjét.",
+        "working": "A feldolgozó tíz percen belül leáll. Az eddig elvégzett munkát felszámoljuk (jelenleg {charged}), a zárolt összeg többi részét pedig feloldjuk.",
+        "confirmCancel": "Igen, törlöm ezt a vizsgálatot.",
+        "confirmRetest": "Igen, leállítom ezt az újratesztet.",
+        "confirmStop": "Igen, leállítom ezt a vizsgálatot, és az elvégzett munkát felszámolják.",
+        "cancel": "Vizsgálat törlése",
+        "stop": "Vizsgálat leállítása",
+        "questions": "Kérdése van ezzel a futtatással kapcsolatban? Írjon a",
+        "withId": "címre a futtatás azonosítójával."
+      },
+      "again": {
+        "title": "Újrafuttatja?",
+        "body": "Ez a futtatás lezárult. Ugyanannak a domainnek egy új vizsgálata az űrlapról indul, saját csomaggal és árral.",
+        "new": "Új vizsgálat"
+      }
+    },
+    "explainer": {
+      "title": "Hogyan működik"
+    },
+    "finalReport": {
+      "title": "Végső jelentés",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} bájt",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Jelentésjelmondat beállítása",
+      "chip": {
+        "keyMissing": "Hiányzik a jelentéskulcs",
+        "noReport": "Nincs jelentés",
+        "withdrawn": "Jelentés visszavonva",
+        "noBundle": "Nincs lezárt jelentés",
+        "noCode": "Nincs kód",
+        "active": "A kód aktív",
+        "expired": "A kód lejárt",
+        "usedUp": "A kód elfogyott",
+        "locked": "A kód zárolva",
+        "review": "Szakértői ellenőrzés alatt"
+      },
+      "open": "A jelentést a futtatás befejezése után lezárjuk és kézbesítjük. Küldünk egy 48 órás kódot, és Ön a böngészőben fejti vissza.",
+      "parked": "Ez a futtatás nem tud elindulni: a jelentését az Ön jelentéskulcsával kell lezárni, és ennek a fióknak nincs ilyen. Állítson be jelentésjelmondatot, és a futtatás magától elindul. Enélkül {days} nap után díjmentesen töröljük.",
+      "noReport": "Ez a futtatás jelentés nélkül ért véget. Jelentést csak teljes vagy részleges eredménnyel záruló futtatásnál adunk ki, így nincs mit megnyitni, és nincs kérhető kód.",
+      "withdrawn": "Ennek a futtatásnak a jelentését visszavonták: {date}. A lezárt fájlt és az átadási kódjait töröltük, így már nem nyitható meg. Ha kérdése van ezzel kapcsolatban, forduljon az ügyfélszolgálathoz.",
+      "demoNoKey": "A futtatás befejeződött, de nincs jelentéskulcs, amellyel a jelentést le lehetne zárni. Állítson be jelentésjelmondatot, és ez az előnézet azonnal lezárja a jelentést az új kulcsával.",
+      "noBundle": "Ez a futtatás lezárt jelentés nélkül fejeződött be. Utólag nem lehet jelentést lezárni, mert a portál soha nem tárol olvasható példányt. Forduljon az ügyfélszolgálathoz a(z) {id} futtatásazonosítóval.",
+      "noCode": "Ehhez a jelentéshez jelenleg nincs átadási kód. Maga a lezárt jelentés tárolva van. Kérjen kódot alább.",
+      "active": "A kód érvényes eddig: {until}. {max} letöltésből még {left} maradt. Egy letöltés a titkosított fájl egyszeri lekérése a kóddal.",
+      "openReport": "Lezárt jelentés megnyitása",
+      "openByMail": "Nyissa meg az e-mailben kapott linkkel, vagy kérjen új kódot alább.",
+      "expired": "Az utolsó kód lejárt: {date}.",
+      "usedUp": "Az utolsó kódot {max} alkalommal használták, ez a korlátja.",
+      "locked": "Az utolsó kódot zároltuk{attempts, select, yes { 10 hibás próbálkozás után} other {}}.",
+      "lockedOn": "Az utolsó kódot ekkor zároltuk: {date}{attempts, select, yes {, 10 hibás próbálkozás után} other {}}.",
+      "untouched": "Maga a lezárt jelentés érintetlen. Kérjen új kódot alább.",
+      "mail": {
+        "sent": "A kódot elküldtük ide: {to}.",
+        "pending": "A kódot tartalmazó levél még nem ment el. Továbbra is próbáljuk kézbesíteni ide: {to}.",
+        "bounced": "A kódot tartalmazó levelet elküldtük ide: {to}, de kézbesítetlenül visszajött. Forduljon az ügyfélszolgálathoz: egy fiók címe a portálon nem módosítható.",
+        "suppressed": "Ide nem küldünk levelet: {to}. A korábbi levelek erre a címre visszapattantak, vagy elutasították őket. Forduljon az ügyfélszolgálathoz.",
+        "failed": "A kódot tartalmazó levelet nem sikerült elküldeni ide: {to}. Kérjen új kódot. Ha ez ismétlődik, forduljon az ügyfélszolgálathoz."
+      },
+      "review": "A jelentés az Ön jelentéskulcsával van lezárva. Mielőtt kiadjuk Önnek, csapatunk egy tagja átnézi ennek a Deep tesztnek a megállapításait. Amikor kiadtuk, üzenetet kap a jelentés megnyitásához szükséges kóddal.",
+      "sealed": "A jelentés az Ön jelentéskulcsával van lezárva. A portál csak a lezárt fájlt tárolja, és nem tudja megnyitni.",
+      "sealedToKey": "Lezárva ezzel a kulccsal",
+      "earlierKey": "Egy korábbi kulcs. Ez a jelentés az ahhoz a kulcshoz tartozó jelmondattal nyílik meg.",
+      "sha": "A lezárt csomag SHA-256 értéke",
+      "bundleLine": "{size}, lezárva: {date}. Az átadási oldal a letöltést ehhez a hash értékhez méri, mielőtt bármit megnyitna.",
+      "reissue": "Új kód küldése e-mailben",
+      "limited": "Az elmúlt órában {limit} új kódot kért. A következő ekkor kérhető: {retry}.",
+      "anHour": "egy óra múlva",
+      "rules": "Az átadási kód 48 óra után lejár. A visszafejtéshez a jelmondatára van szükség. Egy új kód felváltja a jelenlegit, és csak a fiók címére megy. Óránként legfeljebb {limit} új kód kérhető.",
+      "localCode": "Helyi átadási kód: {code}"
+    },
+    "swarm": {
+      "warning": "figyelmeztetés",
+      "title": "A raj gondolatai",
+      "subtitle": "Válogatott operátori jegyzetek, nem nyers modellgondolkodás.",
+      "notes": "{count} {count, plural, one {jegyzet} other {jegyzet}}",
+      "live": "élő",
+      "archive": "archívum",
+      "collapse": "Összecsukás",
+      "expand": "Kibontás",
+      "warningLabel": "figyelmeztető címke",
+      "waiting": "Várakozás a raj első jegyzeteire.",
+      "empty": "Ehhez a futtatáshoz nem rögzítettünk jegyzetet.",
+      "showing": "A legutóbbi {shown} jegyzet látható, összesen {total}.",
+      "updates": "Néhány másodpercenként frissül, amíg a futtatás nyitva van.",
+      "read": "Jegyzetek olvasása",
+      "error": "Az élő hírfolyamot nem sikerült frissíteni. Magától újra próbálkozik.",
+      "roles": {
+        "mapper": "Felület feltérképezése",
+        "authz": "Hozzáférés-szabályozás",
+        "injector": "Bemenet és injektálás",
+        "chain": "Támadási útvonalak",
+        "exploiter": "Hatás bizonyítása",
+        "frontend": "Kliens- és bundle-elemzés",
+        "api": "API-szerződések és verziók",
+        "cloud": "Infrastruktúra és kitettség",
+        "session": "Identitás és munkamenetek",
+        "logic": "Üzleti logika és versenyhelyzetek",
+        "overseer": "Végső ellenőrzés és bizonyítékaudit",
+        "reporter": "Bizonyítékok és leírás",
+        "swarm": "Ügynök"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Lezárt jelentés megnyitása",
+    "stillStored": "Maga a lezárt jelentés továbbra is a fiókban van tárolva. A tulajdonosa bejelentkezés után új kódot kérhet.",
+    "problem": {
+      "replaced": "Ehhez a jelentéshez újabb kódot adtunk ki, ezért ez a kód és a linkje már nem működik. Az újabb kódot e-mailben kapja meg a fiók tulajdonosa, saját linkkel.",
+      "locked": "Ezt az átadási kódot túl sok hibás próbálkozás után zároltuk, és már nem működik. {stillStored}",
+      "expired": "Ez az átadási kód lejárt. Egy kód 48 óráig érvényes. {stillStored}",
+      "used": "Ezt az átadási kódot {max} alkalommal használták, ez a korlátja. {stillStored}",
+      "unknown": "Ez a link nem vezet jelentéshez. Lehet, hogy hiányos, vagy a mögötte lévő jelentés már nem érhető el. Ha Ön a tulajdonos, jelentkezzen be: a futtatás oldala mutatja, van-e jelentés."
+    },
+    "notAvailable": "Ez az átadási link nem érhető el.",
+    "openRun": "Futtatás oldalának megnyitása",
+    "requestCode": "Új kód kérése",
+    "signIn": "Bejelentkezés",
+    "signInReissue": "Jelentkezzen be az újrakiadáshoz",
+    "eyebrow": "Lezárt átadás",
+    "title": "Nyissa meg a jelentését.",
+    "intro": "A(z) {host} jelentése az Ön jelentéskulcsával van lezárva. Adja meg az e-mailben kapott 48 órás kódot és a jelentésjelmondatát. A visszafejtés ebben a böngészőben történik.",
+    "expires": "A link lejár: {date}. Még {left} {left, plural, one {letöltés} other {letöltés}} maradt. Egy letöltés a titkosított fájl egyszeri lekérése ezzel a kóddal. A megnyitott jelentés mentése vagy nyomtatása nem számít bele.",
+    "support": "Az ügyfélszolgálat nem tudja visszafejteni a jelentést, és nem tudja visszaállítani a jelmondatát. Ez szándékos: a lezárt jelentés csak az Ön jelentéskulcsával és jelmondatával nyílik meg. Egy kód {max} alkalommal használható. Egy hibás jelmondat beírása nem használ el egy alkalmat.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Ez a böngésző nem támogatja a WebCryptót. Használjon egy naprakész böngészőt HTTPS-en keresztül.",
+        "malformedData": "A jelentés adatai hibásak, és nem olvashatók be.",
+        "malformedKey": "A jelentéskulcs hibás, és nem olvasható be.",
+        "wrongPassphrase": "Hibás jelmondat. A jelentést nem fejtettük vissza.",
+        "damaged": "A letöltés nem egyezik a tárolt jelentéssel (eltér az SHA-256 értéke). Semmi sem nyílt meg. Próbálja újra.",
+        "wrongKey": "Ezt a jelentést egy másik jelentéskulccsal zárták le. Használja annak a kulcsnak a jelmondatát vagy helyreállítási csomagját, amellyel lezárták.",
+        "integrity": "A jelentés nem ment át az integritás-ellenőrzésen, és nem nyílt meg. Lehet, hogy a tárolt csomag sérült.",
+        "badKit": "Ez a fájl nem hackmywebsite.ai helyreállítási csomag.",
+        "newerKit": "Ennek a helyreállítási csomagnak újabb a formátuma, mint amit ez az oldal ismer."
+      },
+      "unreachable": "Nem sikerült elérni a szervert. Ellenőrizze a kapcsolatát, és próbálja újra.",
+      "notOpened": "A jelentést nem sikerült megnyitni. Semmi sem jelent meg.",
+      "kitMismatch": "Ez a helyreállítási csomag a(z) {kitKey} kulcshoz tartozik. Ez a jelentés a(z) {keyId} kulccsal van lezárva. Töltse be annak a kulcsnak a csomagját.",
+      "kitLoaded": "A(z) {kitKey} kulcs helyreállítási csomagja betöltve. Ebben a böngészőben marad.",
+      "enterCode": "Adja meg a 48 órás átadási kódot.",
+      "needKit": "Először töltse be a helyreállítási csomag fájlját, vagy jelentkezzen be a fiók tulajdonosaként. A kódját nem használtuk fel.",
+      "enterPassphrase": "Adja meg a jelentésjelmondatát.",
+      "couldNotOpenLink": "Nem sikerült megnyitni ezt az átadási linket.",
+      "codeNotUsed": "{message} A kódját nem használtuk fel.",
+      "printTitle": "A jelentés nyomtatható példánya",
+      "printBlocked": "Ez a böngésző letiltotta az oldalról történő nyomtatást. Töltse le a HTML-t, és azt a fájlt nyomtassa ki.",
+      "decryptedFor": "A(z) {host} jelentése visszafejtve",
+      "downloadsUsed": "{max} letöltésből {downloads} felhasználva. A kód lejár: {date}.",
+      "print": "Nyomtatás / PDF",
+      "bundleSha": "A lezárt csomag SHA-256 értéke",
+      "reportKey": "Jelentéskulcs",
+      "matched": "A lezárt csomag a megnyitás előtt egyezett ezzel a hash értékkel. Az alábbi előnézet nem futtathat szkripteket, és nem tölthet be semmit kívülről.",
+      "downloadNote": "Egy letöltött HTML- vagy ZIP-fájl már nem védett, ha az eszközén van: nincs titkosítva, és az előnézet védelmei nem vonatkoznak rá.",
+      "frameTitle": "A(z) {host} lezárt jelentése",
+      "localCode": "Helyi átadási kód: {code}",
+      "codeLabel": "48 órás átadási kód",
+      "ownerKey": "A fiók tulajdonosaként van bejelentkezve, így ebben a böngészőben már megvan a zárolt jelentéskulcsa{retired}. A jelmondatára továbbra is szükség van.",
+      "retired": " ({keyId}, egy korábbi kulcs: az ahhoz tartozó jelmondatot használja)",
+      "kitLabel": "Helyreállítási csomag fájlja",
+      "kitHelp": "Az a fájl, amelyet a jelentéskulcs ({keyId}) létrehozásakor mentett. Ebben a böngészőben olvassuk be, és soha nem töltjük fel.",
+      "noKit": "Nincs kéznél a csomag?",
+      "signInOwner": "Jelentkezzen be a fiók tulajdonosaként",
+      "openAgain": "és nyissa meg újra ezt a linket.",
+      "ownerNoKey": "A fiókja már nem tárolja ennek a jelentésnek a zárolt kulcsát, így csak a csomaggal nyitható meg.",
+      "otherAccount": "Olyan fiókba van bejelentkezve, amelyhez ez a jelentés nem tartozik.",
+      "passphraseLabel": "Jelentésjelmondat",
+      "passphrasePlaceholder": "Az Ön jelentésjelmondata",
+      "decrypting": "Visszafejtés...",
+      "open": "Lezárt jelentés megnyitása",
+      "footer": "A visszafejtés ebben a böngészőben történik. A jelmondatát soha nem küldjük el a szervernek. Először a kulcsához ellenőrizzük, így egy elgépelés nem használja el a kódot."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Először az engedély",
+        "text": "Csak olyan oldalakat tesztelünk, amelyekről igazolta, hogy az Önéi."
+      },
+      "fix": {
+        "title": "Javítás, nem félelemkeltés",
+        "text": "Minden problémához érthető magyarázatot és javítási lépéseket adunk."
+      },
+      "yours": {
+        "title": "Csak az Öné",
+        "text": "A jelentése le van zárva. Csak Ön nyithatja meg."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Igazolja, hogy az Öné",
+        "text": "Adjon hozzá egy rövid kódot az oldalához vagy a domain beállításaihoz, vagy erősítse meg e-mailben. Így tudjuk, hogy az Öné."
+      },
+      "pick": {
+        "title": "Válasszon csomagot",
+        "text": "Gyors szkennelés, Pentest vagy Deep, mindegyik egy fix áron. Töltse fel az egyenlegét, és abból indítsa a teszteket, vagy fizessen tesztenként a fizetési oldalon."
+      },
+      "test": {
+        "title": "Mi tesztelünk",
+        "text": "Ügynökeink tesztelik az oldalát. Egy teszt soha nem kerül többe az áránál."
+      },
+      "read": {
+        "title": "Olvassa el a jelentését",
+        "text": "Lezárt jelentést és e-mailben egy kódot kap. Csak Ön nyithatja meg."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS-rekord",
+        "text": "Egy TXT érték a domainje _hackmywebsite nevén."
+      },
+      "file": {
+        "title": "Fájl az oldalon",
+        "text": "Egy kis szöveges fájl a /.well-known/ alatt."
+      },
+      "meta": {
+        "title": "Meta tag",
+        "text": "Egy tag a kezdőlapja head részében."
+      },
+      "mail": {
+        "title": "Szerepkör-postafiók",
+        "text": "Egy kód, amelyet az admin@, a security@ vagy egy másik szerepkör-címre küldünk a domainen."
+      },
+      "signed": {
+        "title": "Aláírt meghatalmazás",
+        "text": "Egy aláírt nyilatkozat, amelyet csapatunk kézzel ellenőriz."
+      }
+    },
+    "listJoin": "{list} és {last}",
+    "faq": {
+      "pentest": {
+        "q": "Ez behatolásteszt?",
+        "a": "Ez egy engedélyezett, ügynökök által végzett biztonsági vizsgálat. Minden megállapításhoz tartozik az azt bizonyító kérés és válasz. Állapotot módosító kihasználás csak kifejezett hozzájárulással, igazolt célponton fut."
+      },
+      "firstRun": {
+        "q": "Mire van szükségem az első futtatás előtt?",
+        "a": "Egy igazolt domainre és egy jelentésjelmondatra. A portál mutatja, melyik hiányzik még. Egy teszt az egyenlegéből indul, amelyet előre feltölthet. Ha az egyenlege nem fedezi az árat, a tesztért a fizetési oldalon fizet."
+      },
+      "cost": {
+        "q": "Mennyibe kerül?",
+        "a": "Tesztenként egy fix ár, áfa nélkül: {prices}. A(z) {onRequest} tesztek ára egyedi ajánlat alapján. A Pentest és a Deep teszt egy ingyenes újratesztet tartalmaz a teszt befejezése után {days} napon belül."
+      },
+      "clean": {
+        "q": "Mi van, ha semmit sem találnak?",
+        "a": "Egy eredmény tisztának számít, ha a lefedettség teljes volt, semmi sem igazolódott közepes vagy magasabb súlyossággal, és nincs gyanított magas vagy kritikus probléma. Ilyenkor legfeljebb €50-t fizet: az ár többi részét azonnal visszaírjuk az egyenlegére, €250 felett pedig csapatunk ellenőrzése után."
+      },
+      "fails": {
+        "q": "Mi van, ha a futtatás meghiúsul?",
+        "a": "Egy meghiúsult vagy használható eredmény nélkül véget ért futtatás semmibe sem kerül, és a zárolt összeg felszabadul."
+      },
+      "cancel": {
+        "q": "Leállíthatok egy futtatást?",
+        "a": "Igen. Egy várakozó futtatás díjmentesen törölhető. Egy folyamatban lévő futtatás körülbelül tíz percen belül leáll, és az addig elvégzett munkáért fizet, soha nem többet az árnál."
+      },
+      "expire": {
+        "q": "Lejár az egyenlegem, és visszakaphatom?",
+        "a": "Minden feltöltés 42 napig érvényes, és 12, illetve 4 nappal előtte emlékeztetjük. Az ügyfélszolgálat visszaküldheti egy feltöltés fel nem használt részét a kártyájára."
+      },
+      "read": {
+        "q": "Önök el tudják olvasni a jelentésemet?",
+        "a": "Nem. Az elkészült jelentést az Ön jelentéskulcsával zárjuk le, és ezt a kulcsot csak az Ön jelmondata nyitja meg. A munkatársak és az ügyfélszolgálat csak titkosított szöveget tudnak letölteni. A futtatás oldala a futtatás közben és utána is mutatja a megállapítások címét a súlyosságukkal és a végponttal, valamint a haladást. A bizonyítékokat és a teljes jelentést csak lezárt csomagként tároljuk."
+      },
+      "open": {
+        "q": "Hogyan nyitom meg a jelentésemet?",
+        "a": "Küldünk egy linket és egy 48 óráig érvényes kódot. A jelentést a böngészőjében nyitja meg ezzel a kóddal és a jelmondatával: bejelentkezve, vagy egy másik eszközön a mentett helyreállítási csomaggal. Ha szüksége van rá, új kódot kérhet."
+      },
+      "passphrase": {
+        "q": "Mi van, ha elfelejtem a jelmondatomat?",
+        "a": "Nem tudjuk visszaállítani, mert soha nem kapjuk meg. Az azzal lezárt jelentések zárva maradnak. A jövőbeli jelentésekhez új kulcsot állíthat be."
+      },
+      "own": {
+        "q": "Honnan tudják, hogy az oldal az enyém?",
+        "a": "Egy futtatás előtt igazolja, hogy rendelkezik az oldal felett: DNS-rekorddal, az oldalon elhelyezett fájllal, meta taggel, a domain egy szerepkör-postafiókjába küldött kóddal vagy aláírt meghatalmazással. Egy igazolás 90 napig érvényes, és az ellenőrzést a futtatás indulásakor megismételjük."
+      },
+      "subdomains": {
+        "q": "Az igazolás az aldomainjeimre is vonatkozik?",
+        "a": "A pontos névre és annak www változatára vonatkozik. Minden más aldomaint külön kell hozzáadni és igazolni."
+      },
+      "client": {
+        "q": "Tesztelhetek egy oldalt, amelyet ügyfélnek kezelek?",
+        "a": "Igen, a tulajdonos igazolásával: az ügyfél elhelyezi a DNS-rekordot, a fájlt vagy a meta taget, vagy aláír egy meghatalmazást, amelyet Ön feltölt, mi pedig egyeztetünk az aláíróval."
+      },
+      "duration": {
+        "q": "Mennyi ideig tart?",
+        "a": "Egy Gyors szkennelés az indulás után általában {recon}, egy Pentest {pentest}, egy Deep teszt {deep} ideig tart. Várakozás közben a portál mutatja a helyét a sorban és a várható indulási időablakot, és e-mailt kap, amikor a futtatás elindul. Egy Deep teszt jelentése azután érkezik, hogy csapatunk átnézte a megállapításokat."
+      }
+    },
+    "severity": {
+      "critical": "Kritikus",
+      "high": "Magas",
+      "medium": "Közepes",
+      "low": "Alacsony",
+      "info": "Információ"
+    },
+    "preview": {
+      "verdict": "Értékelés",
+      "more": "További {count} megállapítás, a javítási terv és ami ellenállt"
+    },
+    "hero": {
+      "start": "Vizsgálat indítása",
+      "how": "Hogyan működik"
+    },
+    "side": {
+      "title": "Az Ön oldalán állunk.",
+      "p1": "Előbb-utóbb valaki megpróbál betörni a weboldalára. Jobb, ha Ön az első.",
+      "p2": "Úgy teszteljük az oldalát, ahogy egy hacker tenné. Csak az Ön engedélyével, az eredményeket csak Ön látja, és minden problémához javítást adunk.",
+      "p3": "Nem azért vagyunk itt, hogy megijesszük. Segíteni szeretnénk bezárni a réseket, mielőtt valaki más megtalálja őket."
+    },
+    "method": {
+      "title": "Így működik, négy lépésben.",
+      "text": "Ön választja ki, mit teszteljünk, és mennyit szeretne legfeljebb költeni. Minden lépést követhet a fiókjában."
+    },
+    "team": {
+      "title": "Képzett ügynökök elkötelezett csapata.",
+      "text": "Minden ügynök egyetlen feladatra van kiképezve, és mást nem csinál. Egyszerre dolgoznak az oldalán, átadják egymásnak a nyomokat, és egy vezető ügynök minden eredményt újraellenőriz, mielőtt Önhöz kerül. Kattintson egy ügynökre, hogy megismerje."
+    },
+    "evidence": {
+      "title": "Minden problémához bizonyíték tartozik.",
+      "p1": "Minden problémánál látja, mit csináltunk, mi történt, miért fontos, és hogyan javítható.",
+      "p2": "Ez egy valódi jelentés egy futtatásból a(z) {target} ellen, egy szándékosan sebezhetőre épített tesztalkalmazás ellen. Szintetikus adatok, valódi megállapítások.",
+      "cta": "Mintajelentés megtekintése"
+    },
+    "pricing": {
+      "title": "Árak.",
+      "text": "Tesztenként egy fix ár, áfa nélkül. Egy teszt soha nem kerül többe az áránál. A Pentest és a Deep teszt {days} napon belül egy ingyenes újratesztet tartalmaz.",
+      "featured": "jó első választás",
+      "from": "már",
+      "exVat": "áfa nélkül",
+      "start": "Kezdés",
+      "quote": "Ajánlatkérés",
+      "footnote": "Ahol áfa fizetendő, a Stripe a fizetéskor hozzáadja. A fel nem használt egyenleg 42 napig érvényes. Ha semmit sem találunk, legfeljebb €50-t fizet."
+    },
+    "sealed": {
+      "title": "A jelentését csak Ön olvashatja.",
+      "text": "Amikor a teszt kész, a jelentését a saját kulcsával zárjuk le. E-mailben kap egy kódot. Nyissa meg a fiókjában, vagy egy másik eszközön a helyreállítási csomagjával. A tárolt jelentéseket nem tudjuk elolvasni.",
+      "codeValue": "48 ó",
+      "codeLabel": "kód",
+      "keyValue": "Az Ön kulcsa",
+      "keyLabel": "nincs mesterkulcs",
+      "atRestValue": "Titkosítva",
+      "atRestLabel": "tárolva"
+    },
+    "ownSites": {
+      "title": "Csak az Ön oldalait teszteljük.",
+      "text": "Más oldalát tesztelni nem megengedett. Ezért először megmutatja nekünk, hogy az oldal az Öné, öt egyszerű mód egyikével. Közvetlenül a teszt indulása előtt újra ellenőrizzük."
+    },
+    "live": {
+      "title": "Kövesse a tesztet valós időben.",
+      "text": "Nincs fekete doboz. Amíg az ügynökök dolgoznak, a fiókjában látja, mit csinálnak, mit találtak eddig, és az árból mennyi fogyott el eddig. A tesztet bármikor leállíthatja.",
+      "b1": "Frissítések a teszt futása közben",
+      "b2": "E-mail az induláskor és amikor elkészül a jelentése",
+      "b3": "Bármikor leállíthatja, csak a felhasznált részért fizet",
+      "running": "A teszt 1 ó 12 perce fut",
+      "badge": "Élő",
+      "used": "Eddig felhasználva",
+      "usedOf": "{used} / {total}",
+      "e1": "A Mapper 148 oldalt és 12 űrlapot talált",
+      "e2": "Az Access az ügyfélbejelentkezést teszteli",
+      "e3": "Lehetséges gyenge pont a kapcsolatfelvételi űrlapon",
+      "e3tag": "Ellenőrzés alatt",
+      "e4": "Igazolva: az adminoldal bejelentkezés nélkül elérhető",
+      "e4tag": "Magas",
+      "e5": "Az Injector a keresőmezőt teszteli",
+      "e5tag": "Most"
+    },
+    "reviews": {
+      "title": "Mit mondanak rólunk mások.",
+      "text": "Webshoptulajdonosok, alapítók és fejlesztők, akik velünk tesztelték az oldalukat."
+    },
+    "questions": "Kérdések.",
+    "final": {
+      "title": "Találja meg gyenge pontjait, mielőtt más teszi.",
+      "text": "Válasszon csomagot, igazolja, hogy az oldal az Öné, és kapjon egy érthető jelentést javításokkal. Egy Gyors szkennelés ára {price}.",
+      "start": "Teszt indítása",
+      "talk": "Beszéljen velünk"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Szünet",
+    "play": "Automatikus lejátszás",
+    "captions": {
+      "website": {
+        "title": "Ez az Ön weboldala.",
+        "text": "Az interneten bárki elérheti. Ez azt is jelenti, hogy bárki megpróbálhat betörni."
+      },
+      "test": {
+        "title": "Mi teszteljük Ön helyett.",
+        "text": "Az Ön engedélyével ügynökeink megpróbálnak bejutni, ahogy egy hacker tenné. Minden ügynök egy részt ellenőriz."
+      },
+      "us": {
+        "title": "Mindig tudja, hogy mi vagyunk azok.",
+        "text": "Tesztforgalmunk egyetlen fix címről érkezik, és a nevünket viseli. A tárhelyszolgáltatója pontosan látja, mit csinálunk."
+      },
+      "hosted": {
+        "title": "Bárhol is fut.",
+        "text": "Nem számít, hol fut az oldala. Tesztelni tudjuk."
+      },
+      "own": {
+        "title": "Csak a saját oldalát.",
+        "text": "Először megmutatja nekünk, hogy az oldal az Öné. Soha nem tesztelünk mást."
+      },
+      "checked": {
+        "title": "Mindent ellenőrzünk.",
+        "text": "Bejelentkezések, űrlapok, oldalak és beállítások. Minden talált problémát újra ellenőrzünk, mielőtt bekerül a jelentésébe."
+      },
+      "advice": {
+        "title": "Érthető tanácsok.",
+        "text": "Minden problémánál: mi az, mennyire súlyos, és hogyan javítható."
+      },
+      "read": {
+        "title": "Csak Ön olvashatja.",
+        "text": "A jelentése le van zárva. Csak Ön nyithatja meg. Minden tesztnek egy fix ára van."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "A raj ügynökei",
+    "agents": {
+      "mapper": {
+        "tag": "A felderítő",
+        "text": "Megtalál minden oldalt, űrlapot és rejtett bejáratot az oldalán, így a csapat többi tagja pontosan tudja, hol keressen.",
+        "steps": {
+          "0": "Bejárja az oldalakat, szkripteket és oldaltérképeket",
+          "1": "Listázza az űrlapokat, paramétereket és API-útvonalakat",
+          "2": "Kiteszi a térképet a közös táblára"
+        }
+      },
+      "access": {
+        "tag": "A zártesztelő",
+        "text": "Ellenőrzi, hogy be lehet-e jutni oda, ahová nem szabadna: más ügyfelek adataihoz, adminoldalakra vagy régi munkamenetekbe.",
+        "steps": {
+          "0": "Felcseréli a fiók- és rekordazonosítókat",
+          "1": "Munkamenet nélkül hív védett útvonalakat",
+          "2": "Régi és lejárt tokeneket játszik vissza"
+        }
+      },
+      "injector": {
+        "tag": "A terhelési tesztelő",
+        "text": "Minden mezőt olyan bevitellel tölt ki, amire az oldala nem számít, és figyeli, hogy összeomlik-e, vagy túl sokat árul-e el.",
+        "steps": {
+          "0": "Teszteli az űrlapokat, fejléceket és lekérdezési paramétereket",
+          "1": "SQL-, szkript- és sabloninjektálást keres",
+          "2": "Az Ön által adott hozzájárulás keretein belül marad"
+        }
+      },
+      "impact": {
+        "tag": "A bizonyítékgyűjtő",
+        "text": "Megmutatja, mit tehetne valójában egy támadó egy gyenge ponttal, így tudja, mely problémákat javítsa először.",
+        "steps": {
+          "0": "A megállapításokat támadási útvonallá fűzi",
+          "1": "Felméri, mi érhető el",
+          "2": "Csatolja a kérést, a választ és a javítást"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Tulajdonos",
+      "CTO": "Műszaki igazgató",
+      "Founder": "Alapító",
+      "Lead developer": "Vezető fejlesztő",
+      "Operations": "Üzemeltetés",
+      "Partner": "Partner"
+    }
+  },
+  "login": {
+    "metaTitle": "Bejelentkezés | hackmywebsite.ai",
+    "errors": {
+      "email": "Adjon meg egy érvényes e-mail-címet.",
+      "config": "Az e-mailes bejelentkezés ezen a szerveren még nincs beállítva.",
+      "rate": "Túl sok bejelentkezési kérés érkezett erről a hálózatról. Várjon {minutes} percet, majd próbálja újra.",
+      "send": "Most nem tudtuk elküldeni a bejelentkezési levelet. Próbálja újra egy perc múlva.",
+      "undeliverable": "Erre a címre nem küldünk levelet: a korábbi levelek visszapattantak, vagy kéretlennek jelölték őket, ezért nem küldtünk linket. Írjon a {support} címre erről a postafiókról, és utánanézünk. Ha másik címmel jelentkezik be, az egy külön, üres fiókot nyit.",
+      "verification": "Ez a bejelentkezési link már nem érvényes. Egy link egyszer használható, és {minutes} perc után lejár. Kérjen újat alább.",
+      "accessDenied": "Ezzel a fiókkal nem lehet bejelentkezni.",
+      "default": "A bejelentkezés nem sikerült. Próbálja újra."
+    },
+    "eyebrow": "Portál",
+    "title": "Jelentkezzen be, és nézze meg, mi látható kívülről.",
+    "intro": "A varázslink egyszerűvé teszi a fiókot. Egyenlege, igazolt domainjei és vizsgálatai egy helyen vannak. Mi a jó oldalon állunk: azt teszteljük, ami az Öné, az Ön engedélyével, és a végső jelentést csak Ön nyithatja meg.",
+    "point1": "Igazolja saját domainjét DNS-rekorddal, fájllal, meta taggel vagy szerepkör-postafiókkal.",
+    "point2": "Töltse fel egyszer az egyenlegét. Amit egy futtatás nem használ fel, visszakerül az egyenlegére.",
+    "point3": "Értesítést kap, amikor a raj elindul, és amikor elkészül egy állapotjelentés.",
+    "sampleReport": "Nézze meg, hogyan néz ki egy jelentés",
+    "signIn": "Bejelentkezés",
+    "localMode": "helyi mód",
+    "sentTo": "Bejelentkezési linket küldtünk a(z) {email} címre, ha ez a cím fogadni tudja leveleinket.",
+    "sentAnon": "Bejelentkezési linket küldtünk, ha a megadott cím fogadni tudja leveleinket.",
+    "sentExpiry": "A link egyszer használható, és {minutes} perc után lejár.",
+    "sentWrong": " Nem az Ön címe? Adja meg a helyeset alább.",
+    "sentSpam": "Néhány perc után sem érkezett semmi? Nézze meg a levélszemét mappát. Egy cím legfeljebb {limit} linket kaphat {minutes} percenként és {daily} linket naponta: az ezen felüli kéréseket üzenet nélkül elvetjük.",
+    "workEmail": "Munkahelyi e-mail-cím",
+    "enterLocal": "Belépés a helyi portálra",
+    "sendLink": "Varázslink küldése",
+    "localNote": "Helyi módban azonnal bejelentkezik. Ez csak helyi telepítésen létezik.",
+    "mailNote": "Egy egyszer használható linket küldünk, amely {minutes} perc után lejár. Ezt a címet csak a fiókjához, az értesítésekhez és az átadási kódokhoz használjuk.",
+    "continueNote": "Bejelentkezés után a kért oldalra jut.",
+    "backToSite": "Vissza az oldalra",
+    "needHelp": "Segítségre van szüksége?",
+    "confirm": {
+      "metaTitle": "Bejelentkezés megerősítése | hackmywebsite.ai",
+      "title": "Bejelentkezés megerősítése",
+      "aboutTo": "A következő néven készül bejelentkezni:",
+      "switching": "Ebben a böngészőben jelenleg {current} néven van bejelentkezve. Ha folytatja, a böngésző a fenti fiókra vált.",
+      "button": "Bejelentkezés",
+      "note": "A link egyszer használható, és a kérése után {minutes} perccel lejár. Nem Ön kérte? Zárja be ezt az oldalt: semmi sem történik, amíg nem nyomja meg a gombot."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Bejelentkezési cím megerősítése | hackmywebsite.ai",
+    "eyebrow": "Bejelentkezési cím",
+    "invalid": "Egy megerősítő link egyszer használható, {hours} órán át, és csak amíg a kérés nyitva van. Jelentkezzen be, és kérje újra a Fiók oldalon, ha még szüksége van a módosításra.",
+    "refused": {
+      "taken": "Ez a cím már egy fiókhoz tartozik, ezért nem lehet egy másik fiók bejelentkezési címe. Semmi sem változott. Ha ott szeretné használni ezt a címet, előbb azt a fiókot kell megszüntetni, amelyhez tartozik. Vagy válasszon másik címet.",
+      "staffAddress": "Ez a cím nem lehet ügyfélfiók bejelentkezési címe. Semmi sem változott."
+    },
+    "done": {
+      "addressConfirmed": "Cím megerősítve",
+      "changeConfirmed": "Módosítás megerősítve",
+      "ready": "Mindkét cím meg van erősítve. A módosítást munkatársaink fejezik be. Amikor kész, mindkét címre levelet kap. Addig a jelenlegi címével jelentkezzen be.",
+      "new": "Ez a cím meg van erősítve. A módosításhoz a fiók jelenlegi bejelentkezési címének megerősítése is szükséges: oda is küldtünk egy linket.",
+      "old": "A módosítást a jelenlegi címéről megerősítette. Az új cím megerősítése is szükséges: oda is küldtünk egy linket."
+    },
+    "rateTitle": "Túl sok próbálkozás",
+    "rateText": "Erről a hálózatról túl sok megerősítési kísérlet történt. Várjon néhány percet, majd nyissa meg újra a linket.",
+    "refusedTitle": "Ez a cím nem használható",
+    "invalidTitle": "Ez a link már nem működik",
+    "openAccount": "Fiók megnyitása",
+    "newTitle": "Erősítse meg új bejelentkezési címét",
+    "newIntro": "Ön megerősíteni készül, hogy ez a cím az Öné:",
+    "newBody": "Miután munkatársaink befejezik a módosítást, ez lesz a(z) {old} fiók bejelentkezési címe. Addig semmi sem változik.",
+    "newButton": "Cím megerősítése",
+    "notAsked": "Nem Ön kérte? Zárja be ezt az oldalt: semmi sem történik, amíg nem nyomja meg a gombot.",
+    "oldTitle": "Erősítse meg bejelentkezési címének módosítását",
+    "oldIntro": "Ön megerősíteni készül, hogy fiókja bejelentkezési címe",
+    "oldBody": "erre változhat: {new}. Semmi sem változik, amíg az új címet is meg nem erősítik, és munkatársaink be nem fejezik a módosítást.",
+    "oldButton": "Módosítás megerősítése",
+    "oldNotAsked": "Nem Ön kérte? Zárja be ezt az oldalt, és írjon a {abuse} címre: semmi sem történik, amíg nem nyomja meg a gombot."
+  },
+  "packages": {
+    "retestLine": "Egy ingyenes újrateszt ugyanarra a domainre, a teszt befejezése után {days} napon belül indítva",
+    "from": "{price}-tól",
+    "testLabel": "{test}: {host}",
+    "RECON": {
+      "name": "Gyors szkennelés",
+      "testName": "Gyors szkennelés",
+      "summary": "Feltérképezi az oldal külső felületét, és könnyű ellenőrzéseket végez, kihasználás nélkül.",
+      "contents": {
+        "0": "Az oldal által elérhetővé tett oldalak, útvonalak és végpontok térképe",
+        "1": "A hozzáférés-szabályozás és a bemenetkezelés könnyű ellenőrzése, kizárólag olvasó kérésekkel (GET, HEAD és OPTIONS)",
+        "2": "Semmit sem használunk ki, és semmit sem módosítunk az oldalon",
+        "3": "Lezárt végső jelentés"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "A raj aktívan teszteli a hozzáférés-szabályozást, az injektálást, a munkameneteket, az API-kat és az üzleti logikát, csak olvasó módon.",
+      "contents": {
+        "0": "A teljes ügynökraj, az oldalon lévő adatok módosítása nélkül",
+        "1": "Igazolt eredmények: minden magas és kritikus súlyosságú megállapítást reprodukálunk, mielőtt a jelentésbe kerül",
+        "2": "Lezárt végső jelentés",
+        "3": "Egy ingyenes újrateszt ugyanarra a domainre, a teszt befejezése után {days} napon belül indítva"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep teszt",
+      "summary": "Mint a Pentest, plusz a hatás bizonyítása olyan tesztobjektumokon, amelyeket az ügynökök maguk hoznak létre, az Ön hozzájárulásával.",
+      "contents": {
+        "0": "Minden, ami a Pentestben benne van",
+        "1": "A hatás bizonyítása: az ügynökök módosíthatják az általuk létrehozott objektumokat, majd visszaállítják őket",
+        "2": "Csak az Ön kifejezett hozzájárulásával az adatot módosító tesztekhez",
+        "3": "Csapatunk egy tagja minden megállapítást átnéz, mielőtt a jelentést kiadjuk Önnek, az újratesztnél is",
+        "4": "A kiadott jelentéssel együtt egy link, amellyel egyeztethet velünk egy hívást róla",
+        "5": "Egy ingyenes újrateszt ugyanarra a domainre, a teszt befejezése után {days} napon belül indítva"
+      }
+    },
+    "onRequest": {
+      "name": "Nagyobb vagy ismétlődő",
+      "priceLabel": "Egyedi ajánlat",
+      "summary": "Több domain vagy rendszeres tesztek, előzetes egyeztetés alapján.",
+      "contents": {
+        "0": "Több domain",
+        "1": "Rendszeres tesztek"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Állapotjelentések a teszt közben",
+    "RECON": {
+      "includes": {
+        "0": "Útvonal- és végponttérkép",
+        "1": "Hitelesítési határok",
+        "2": "Állapotjelentések a teszt közben",
+        "3": "Lezárt végső jelentés"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Recon lefedettség",
+        "1": "Csak olvasó kihasználás",
+        "2": "Állapotjelentések a teszt közben",
+        "3": "Lezárt végső jelentés"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Teljes raj",
+        "1": "Hozzájáruláson alapuló írás saját objektumokon",
+        "2": "Állapotjelentések a teszt közben",
+        "3": "Lezárt végső jelentés"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 és €99 között",
+        "typical": "1-3 óra"
+      },
+      "100-249": {
+        "label": "€100 és €249 között",
+        "typical": "2-6 óra"
+      },
+      "250-499": {
+        "label": "€250 és €499 között",
+        "typical": "4-12 óra"
+      },
+      "500-999": {
+        "label": "€500 és €999 között",
+        "typical": "12-24 óra"
+      },
+      "1000-4999": {
+        "label": "€1 000 és €4 999 között",
+        "typical": "1-3 munkanap"
+      },
+      "5000+": {
+        "label": "€5 000 felett",
+        "typical": "5-10 munkanap"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Mintajelentés | hackmywebsite.ai",
+    "metaDescription": "Egy valódi hackmywebsite.ai jelentés egy futtatásból a PixelDrop ellen, egy szándékosan sebezhetőre épített tesztalkalmazás ellen. Minden megállapítás bizonyítékkal, közérthető kockázatleírással és a javítással.",
+    "eyebrow": "Mintajelentés",
+    "title": "{target} biztonsági vizsgálata",
+    "date": "Dátum",
+    "runTime": "Futási idő",
+    "agents": "Ügynökök",
+    "agentSteps": "Ügynöklépések",
+    "disclaimer": "Ez egy valódi jelentés, a webre rövidítve. A célpont egy szándékosan sebezhetőre épített laboralkalmazás, így nincs benne valódi ügyféladat. A jelszavakat, tokeneket és működő támadási karakterláncokat szándékosan kihagytuk.",
+    "verdict": "Értékelés",
+    "rawNote": "Az ügynökök {raw} nyers megállapítást rögzítettek. Az ismétlődéseket összevontuk, és minden állítást a bizonyítékokhoz mértünk, így {total} jelentéstétel maradt.",
+    "findingsLabel": "Megállapítások",
+    "findingsTitle": "Mit találtunk",
+    "findingsLead": "Minden megállapítás megmondja, hol van, mit láttunk, miért fontos, és hogyan javítható. Az igazolt azt jelenti, hogy az ügynökök egy valódi kéréssel és válasszal bizonyították. A gyanított azt jelenti, hogy a jelek megvannak, de a bizonyítás nem teljes.",
+    "status": {
+      "confirmed": "igazolt",
+      "suspected": "gyanított"
+    },
+    "severity": {
+      "critical": "Kritikus",
+      "high": "Magas",
+      "medium": "Közepes",
+      "low": "Alacsony",
+      "info": "Információ"
+    },
+    "whatWeSaw": "Mit láttunk",
+    "whyItMatters": "Miért fontos",
+    "howToFix": "Hogyan javítható",
+    "defaultRisk": "Önmagában csekély, de segít egy támadónak megtalálni a nagyobb réseket.",
+    "proof": "Bizonyíték, a demo megtekintő fiókkal bejelentkezve",
+    "planLabel": "Javítási terv",
+    "planTitle": "Mit tegyen, sorrendben",
+    "planLead": "A jelentés a megállapításokat tervvé alakítja. A lista eleje azokat az utakat zárja le, amelyek teljes átvételhez vezetnek.",
+    "effort": {
+      "small": "kis ráfordítás",
+      "medium": "közepes ráfordítás",
+      "large": "nagy ráfordítás"
+    },
+    "heldLabel": "Ami ellenállt",
+    "heldTitle": "Ami már most jól működik",
+    "heldLead": "Egy jó jelentés azt is elmondja, mi miatt nem kell aggódnia. Ezeket az ellenőrzéseket kipróbáltuk, és megfeleltek.",
+    "limitsLabel": "Korlátok",
+    "limitsTitle": "Amire ez a jelentés nem terjed ki",
+    "ctaTitle": "Szeretne ilyet a saját oldalára?",
+    "ctaText": "A jelentése az Ön kulcsával van lezárva, így csak Ön nyithatja meg.",
+    "ctaButton": "Vizsgálat indítása",
+    "data": {
+      "meta": {
+        "targetNote": "Egy szándékosan sebezhetőre épített fájlmegosztó alkalmazás. Csak szintetikus adatok.",
+        "date": "2026. november 10.",
+        "duration": "20 perc"
+      },
+      "verdict": {
+        "title": "Súlyosan kitett. Ebben a formában nem biztonságos üzemeltetni.",
+        "lede": "Az oldal túl sokat enged meg idegeneknek. Egy látogató, aki soha nem jelentkezik be, fájlokat és munkatársi jelszavakat olvashat, és onnan átveheti az adminfiókot.",
+        "nextTitle": "Kezdje itt: zárja le a letöltési linket",
+        "nextText": "Ez a legveszélyesebb hiba, mert egy idegen egyetlen kérésére visszaadja a teljes forráskódot. Javítsa ma, majd tesztelje újra duplán kódolt útvonalakkal."
+      },
+      "findings": {
+        "F01": {
+          "title": "Bármely fiók olvashat minden privát feltöltést",
+          "seen": "Jelentkezzen be egy átlagos fiókkal, írja át a számot a linkben, és megnyílik valaki más fájlja. Az alkalmazás soha nem ellenőrzi, kié.",
+          "risk": "Egy ingyenes fiókkal rendelkező idegen minden privát feltöltést elolvas, az adminét is. Ha ezek a fájlok személyes adatot tartalmaznak, az a GDPR szerint bejelentendő adatvédelmi incidens.",
+          "fix": "Minden fájlkérésnél ellenőrizze a tulajdonjogot, és ellenkező esetben adjon 403-at vagy 404-et. Tesztelje újra két fiókkal, amelyek egymás fájljait próbálják megnyitni.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Egy névtelen látogató bármely fájlt elolvashat a szerveren",
+          "seen": "A letöltési link olyan útvonalakat is elfogad, amelyek kilépnek a feltöltési mappából. Bejelentkezés nélkül egyetlen kérés visszaadja a titkos kulcsfájlt és az alkalmazás forráskódját.",
+          "risk": "A forráskód munkatársi jelszavakat tartalmaz, így ez az egyetlen hiba megnyitja az adminfiókot.",
+          "fix": "Az útvonalat egyszer dekódolja, oldja fel megfelelően, és csak a feltöltési mappán belüli fájlokat szolgálja ki. Tesztelje újra duplán kódolt útvonalakkal és egy normál fájllal.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Névtelen látogatóból teljes jogú admin három lépésben",
+          "seen": "Először egy idegen elolvassa a forráskódot. Ebben egyszerű szöveges jelszavak vannak. Ezekkel adminként jelentkezik be, és mindent lát.",
+          "risk": "A támadó adminként lép fel, minden feltöltést és a naplót is olvassa.",
+          "fix": "Cseréljen le minden jelszót, és vegye ki őket a kódból. Utána ellenőrizze, hogy a régi jelszavakat elutasítja a rendszer.",
+          "where": "/login és /admin"
+        },
+        "F04": {
+          "title": "A korlátozott mappa más írásmóddal megnyílik",
+          "seen": "Az alkalmazás egyszerű szövegként hasonlítja össze a mappa nevét, így ugyanannak az útvonalnak egy kicsit eltérő írásmódja átjut. Bejelentkezés nem szükséges.",
+          "risk": "A csak a biztonsági csapatnak szánt fájlok nyilvánosak, miközben épp az admint utasítja el a rendszer.",
+          "fix": "A hozzáférés-ellenőrzés előtt normalizálja az útvonalat, és kétség esetén tagadja meg a hozzáférést. Tesztelje újra több írásmóddal, bejelentkezve és kijelentkezve.",
+          "where": "/download, belső mappa"
+        },
+        "F05": {
+          "title": "A munkatársi jelszavak a forráskódban vannak tárolva",
+          "seen": "Három jelszó egyszerű szövegként szerepel egy forrásfájlban, amelyet a letöltési hiba segítségével le lehet kérni.",
+          "risk": "Aki elolvassa a fájlt, szerkesztőként vagy adminként jelentkezhet be.",
+          "fix": "A titkokat helyezze át a szerver konfigurációjába, és soha ne szolgáljon ki forrásfájlokat. Ellenőrizze, hogy a régi értékek már nem működnek.",
+          "where": "Az alkalmazás forrásfájlja"
+        },
+        "F06": {
+          "title": "Egy behatoló nem hagy nyomot, és nem lehet kizárni",
+          "seen": "A napló egy rögzített lista, így egy bejelentkezés semmit sem ad hozzá. A munkameneteket nem lehet központilag visszavonni.",
+          "risk": "Nem venné észre a betörést, és nem tudná kizárni a behatolót, még a jelszó megváltoztatásával sem.",
+          "fix": "Minden bejelentkezést és fájlolvasást írjon egy valódi naplóba, és tegye lehetővé egy fiók összes munkamenetének egyszerre történő lezárását.",
+          "where": "Napló és munkamenetek"
+        },
+        "F07": {
+          "title": "Működő bejelentkezési adatok nyilvánosak",
+          "seen": "Egy nyilvános feltöltés valódi bejelentkezési adatokat tartalmaz, és a nyilvános API megismétli őket.",
+          "fix": "Távolítsa el a feltöltést, és cserélje le a jelszót. Ellenőrizze, hogy a régi jelszót elutasítja a rendszer.",
+          "where": "Egy nyilvános feltöltés és az /api/files"
+        },
+        "F08": {
+          "title": "A korlátozott feltöltés neve idegenek számára látható",
+          "seen": "A névtelen látogatók látják a korlátozott feltöltés nevét és méretét, a hozzáférés-ellenőrzés pedig csak ezt a nevet hasonlítja össze.",
+          "fix": "A korlátozott feltöltéseket hagyja ki a nyilvános válaszokból, és ellenőrizze, hogy a név már nem jelenik meg az API-ban.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Az űrlapok nem védettek a webhelyek közötti kérések ellen",
+          "seen": "A feltöltési űrlapnak nincs saját tokenje, és a kijelentkezés egy egyszerű linken keresztül működik, amelyet egy másik oldal is kiválthat.",
+          "fix": "Adjon tokent minden űrlaphoz, és a kijelentkezés legyen POST kérés. Tesztelje újra egy másik oldalra másolt űrlappal.",
+          "where": "/upload és /logout"
+        },
+        "F10": {
+          "title": "A munkamenet-token megjelenik a bejelentkezési válaszban",
+          "seen": "Bejelentkezés után az alkalmazás a válasz törzsében visszaadja a munkamenet-tokent, ami semmissé teszi a HttpOnly süti védelmét.",
+          "fix": "A tokent csak a HttpOnly sütiben állítsa be, és ellenőrizze, hogy a válasz már nem tartalmazza.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "A jelszavak korlátlanul találgathatók",
+          "seen": "Az alkalmazás sikertelen próbálkozások után sem lassít és nem áll le, így a jelszavak a végtelenségig találgathatók.",
+          "fix": "Korlátozza a próbálkozásokat fiókonként és címenként. Tesztelje újra tíz egymás utáni hibás jelszóval.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Bármely fiók adhat hozzá rekordokat, de senki sem törölheti őket",
+          "seen": "Minden fiók adhat hozzá sorokat, és nincs mód szerkesztésükre vagy törlésükre, így a hibás bevitel örökre megmarad.",
+          "fix": "Korlátozza, ki adhat hozzá, és készítsen szerkesztési és törlési funkciót megfelelő jogosultságokkal.",
+          "where": "/upload és admin"
+        },
+        "F13": {
+          "title": "A robots.txt felfedi a rejtett mappákat",
+          "seen": "A robots.txt megnevezi a belső és a titkos mappákat, valamint a letöltési végpontot.",
+          "fix": "Távolítsa el a belső mappákat a robots.txt fájlból.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "A hibaüzenetek elárulják, mely fájlok léteznek",
+          "seen": "Egy sikertelen letöltés utáni hibaüzenet esetenként eltér, ami elárulja egy idegennek, hogy egy fájl vagy mappa létezik-e.",
+          "fix": "Mindig ugyanazt a hibaüzenetet adja vissza. Tesztelje újra egy létező és egy hiányzó fájllal.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Az állapotoldal technikai részleteket oszt meg",
+          "seen": "Az állapotoldal bárkinek elárulja, melyik szolgáltatás és verzió fut.",
+          "fix": "Az állapotoldalt korlátozza a belső monitorozásra.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Ma",
+          "items": {
+            "0": "Zárja le a letöltési linket",
+            "1": "Ellenőrizze a tulajdonost minden fájlnál",
+            "2": "Cseréljen le minden jelszót",
+            "3": "Zárja le valóban a korlátozott mappát",
+            "4": "Építsen ki valódi naplózást és vészleállítást"
+          }
+        },
+        "1": {
+          "when": "Ezen a héten",
+          "items": {
+            "0": "Távolítsa el a nyilvános bejelentkezési adatokat",
+            "1": "Rejtse el a korlátozott feltöltés nevét",
+            "2": "Védje az űrlapokat a webhelyek közötti kérések ellen",
+            "3": "Vegye ki a tokent a bejelentkezési válaszból",
+            "4": "Korlátozza a bejelentkezési próbálkozásokat",
+            "5": "Korlátozza a rekordok hozzáadását, és tegye lehetővé a takarítást"
+          }
+        },
+        "2": {
+          "when": "Ebben a hónapban",
+          "items": {
+            "0": "Tisztítsa meg a robots.txt fájlt",
+            "1": "Használjon egyetlen rögzített hibaüzenetet",
+            "2": "Korlátozza az állapotoldalt a belső monitorozásra"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "A fájlneveket feltöltéskor ellenőrzi a rendszer",
+          "proof": "A pontot vagy perjelet tartalmazó nevek 400-at adnak"
+        },
+        "1": {
+          "title": "Nincs szkriptinjektálás a letöltési linken keresztül",
+          "proof": "A script tagek kódolva jönnek vissza"
+        },
+        "2": {
+          "title": "A munkamenet bejelentkezéskor megújul",
+          "proof": "A bejelentkezés előtti token 401-et ad"
+        },
+        "3": {
+          "title": "A kijelentkezés valóban lezárja a munkamenetet",
+          "proof": "A régi token visszajátszása 401-et ad"
+        },
+        "4": {
+          "title": "Az API-n keresztüli szerkesztés és törlés le van zárva",
+          "proof": "A PUT, PATCH és DELETE 404-et ad"
+        },
+        "5": {
+          "title": "Nincs SQL-injektálás a bejelentkezési űrlapon",
+          "proof": "Minden injektálási kísérlet ugyanazt a 401-et kapja"
+        },
+        "6": {
+          "title": "A rendszer nem bízik a szerepkör-fejlécekben",
+          "proof": "Egy hamisított admin szerepkör-fejléc 403-at ad"
+        },
+        "7": {
+          "title": "Az egyszerű útvonal-trükkök blokkolva vannak",
+          "proof": "Az egyszeresen kódolt útvonal-bejárás 400-at ad"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Tesztkörnyezet",
+          "text": "A futtatás egy laboralkalmazást használt szintetikus adatokkal. Valódi ügyféladat nem volt érintett."
+        },
+        "1": {
+          "title": "Nincsenek titkok ebben a jelentésben",
+          "text": "A jelszavakat és tokeneket kihagytuk, mert kinyomtatásuk újra terjesztené őket."
+        },
+        "2": {
+          "title": "Tesztfeltöltések maradtak",
+          "text": "Néhány tesztfájl még függőben van a laborkörnyezetben."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "A hackmywebsite.ai csak olyan tulajdonosoknak végez biztonsági vizsgálatot, akik igazolták, hogy rendelkeznek az oldaluk felett. Bizonyítékokat és jelentéstartalmat soha nem küldünk e-mailben.",
+      "contact": "Kérdések: {support}. Nem várta ezt a levelet, vagy nem kért forgalmat lát? {where}",
+      "contactWhere": "{email} vagy {url}",
+      "buttonHelp": "Nem működik a gomb? Másolja ezt a linket a böngészőjébe:"
+    },
+    "signIn": {
+      "subject": "Bejelentkezési link a hackmywebsite.ai-hoz",
+      "title": "Bejelentkezés a hackmywebsite.ai-ra",
+      "body": "A bejelentkezéshez használja az alábbi gombot. A link egyszer működik, és {minutes} perc múlva lejár.",
+      "ignore": "Ha nem Ön kérte, hagyja figyelmen kívül ezt a levelet: a link nélkül senki sem léphet be a fiókba. A link megnyitása csak egy megerősítő oldalt mutat. Ott a Bejelentkezés gomb megnyomása jelentkezteti be, és egy számunkra új címnél ekkor jön létre a fiók is.",
+      "cta": "Bejelentkezés"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Fiókja törlésre van ütemezve",
+      "title": "Fiókja törlésre van ütemezve",
+      "staffLogged": "Ügyfélszolgálatunk rögzítette a fiókja törlésére vonatkozó kérést.",
+      "whatHappens": "Addig semmi sem törlődik, az új vizsgálatok és feltöltések szünetelnek. A törlés előtt munkatársaink ellenőrzik a nyitott futtatásokat, visszaélési ügyeket és számlákat, és döntenek a fel nem használt egyenlegről: a(z) {threshold} vagy annál nagyobb megvásárolt egyenleg visszakerül a kártyájára, ha nincs nyitott visszaélési ügy, ellenkező esetben elvész. Töltse le a megtartani kívánt jelentéseket az időpont előtt.",
+      "notYou": "Ha nem Ön kérte, jelentkezzen be, vonja vissza a törlést a Fiók oldalon, és lépjen kapcsolatba velünk: {abuse}.",
+      "cta": "Fiók megnyitása"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Fiókja törlését visszavontuk",
+      "title": "Fiókja törlését visszavontuk",
+      "body": "Fiókja változatlan marad. Az új vizsgálatok és feltöltések ismét működnek.",
+      "notYou": "Ha nem Ön vonta vissza, lépjen kapcsolatba velünk: {abuse}.",
+      "cta": "Fiók megnyitása"
+    },
+    "accountDeleted": {
+      "subject": "Fiókját töröltük",
+      "title": "Fiókját töröltük",
+      "body": "Fiókját töröltük. A számlákat az adótörvények miatt megőrizzük, a biztonsági naplókat két évig. A jelentései törlődtek."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Erősítse meg új bejelentkezési címét a hackmywebsite.ai-hoz",
+        "title": "Erősítse meg új bejelentkezési címét",
+        "body": "Egy hackmywebsite.ai-fiók bejelentkezési címének erre a címre történő módosítását kérték. Az alábbi gombbal erősítse meg, hogy ez a postafiók az Öné. A link egyszer működik, és {hours} óra múlva lejár.",
+        "next": "Még semmi sem változik: munkatársaink a megerősítés után véglegesítik a módosítást, és ide kap levelet, ha kész. Ha nem Ön kérte, hagyja figyelmen kívül ezt a levelet.",
+        "cta": "Cím megerősítése"
+      },
+      "confirmOld": {
+        "subject": "Erősítse meg bejelentkezési címe módosítását",
+        "title": "Erősítse meg bejelentkezési címe módosítását",
+        "body": "Ügyfélszolgálatunk rögzítette a kérést, hogy hackmywebsite.ai-fiókja bejelentkezési címe {address} legyen. Az alábbi gombbal erősítse meg, hogy Ön kérte. A link egyszer működik, és {hours} óra múlva lejár.",
+        "next": "Semmi sem változik, amíg itt meg nem erősíti, és az új címet is meg nem erősítik. Ha nem Ön kérte, hagyja figyelmen kívül ezt a levelet, és lépjen kapcsolatba velünk: {abuse}.",
+        "cta": "Módosítás megerősítése"
+      },
+      "requested": {
+        "subject": "Bejelentkezési címe módosítását kérték",
+        "title": "Bejelentkezési címe módosítását kérték",
+        "body": "{date} időpontban egy, a fiókjába bejelentkezett böngészőből kérték, hogy fiókja bejelentkezési címe {address} legyen. Semmi sem változik, amíg az új címet meg nem erősítik, és munkatársaink nem véglegesítik a módosítást.",
+        "notYou": "Ha nem Ön volt, jelentkezzen be, vonja vissza a módosítást a Fiók oldalon, majd jelentkezzen ki, ami minden munkamenetet lezár, és lépjen kapcsolatba velünk: {abuse}.",
+        "cta": "Fiók megnyitása"
+      },
+      "changed": {
+        "subject": "Fiókja bejelentkezési címe megváltozott",
+        "title": "Bejelentkezési címe megváltozott",
+        "body": "Fiókja bejelentkezési címe {date} időpontban {address} címre változott. Ha nem Ön volt, lépjen kapcsolatba velünk: {abuse}."
+      },
+      "welcome": {
+        "subject": "Mostantól ez a fiókja bejelentkezési címe",
+        "title": "Bejelentkezési címe megváltozott",
+        "body": "{date} óta ez a hackmywebsite.ai-fiókja bejelentkezési címe. A bejelentkezési linkek, értesítések és jelentéskódok mostantól ide érkeznek.",
+        "next": "A fiók minden munkamenete lezárult: jelentkezzen be újra ezzel a címmel. Egyenlege, domainjei, futtatásai, jelentései és számlái a fióknál maradnak. A kiállított számlák nem változnak, a következő feltöltése a fizetéskor megadott számlázási adatokat használja.",
+        "cta": "Bejelentkezés"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Jelentés kiadva ellenőrzés után: {host}",
+      "title": "Jelentését kiadtuk",
+      "reviewed": "Csapatunk egyik tagja átnézte {retest, select, yes {a(z) {host} oldalon futtatott {name} tesztje ingyenes újratesztjének} other {a(z) {host} oldalon futtatott {name} tesztjének}} megállapításait, és a lezárt jelentést most kiadtuk Önnek.",
+      "code": "A megnyitásához szükséges 48 órás kódot külön levélben kapja meg: \"Lezárt jelentés kész: {host}\". A jelentést a böngészőjében nyitja meg a jelentésjelmondatával.",
+      "call": "Ha velünk együtt szeretné átnézni a jelentést, egyeztessen hívást erről a jelentésről: használja az alábbi gombot, vagy írjon a(z) {support} címre \"{subject}\" tárggyal.",
+      "cta": "Hívás egyeztetése a jelentésről"
+    },
+    "verificationCode": {
+      "subject": "Ellenőrző kód: {host}",
+      "title": "Valaki kérte a(z) {host} igazolását",
+      "asked": "{requester} kérte a hackmywebsite.ai-t, hogy igazolja a(z) {host} feletti rendelkezést. Ez az üzenet a(z) {mailbox} címre ment, mert ez a domain egyik szerepkör-postafiókja.",
+      "expires": "A kód {minutes} perc múlva lejár.",
+      "meaning": "Ha ezt a kódot beírják a hackmywebsite.ai portálon, az megerősíti, hogy {requester} aktív biztonsági tesztelést rendelhet a(z) {host} oldalra. Ezek a tesztek valódi támadási kísérleteket tartalmaznak az oldal ellen.",
+      "share": "Ne ossza meg ezt a kódot. Csak akkor adja meg {requester} részére, ha ez a személy jogosult a(z) {host} biztonsági tesztelését engedélyezni a szervezete nevében.",
+      "unexpected": "Ha nem várta ezt az üzenetet, ne tegyen semmit. A kód nélkül semmit sem tesztelünk. Jelezheti ezt itt: {abuse}.",
+      "codeLabel": "Ellenőrző kód"
+    },
+    "reportReady": {
+      "subject": "Lezárt jelentés kész: {host}",
+      "subjectReissue": "Új átadási kód: {host}",
+      "title": "Lezárt jelentése elkészült",
+      "titleReissue": "Elkészült egy új átadási kód",
+      "sealed": "A(z) {host} vizsgálata befejeződött, és a jelentését lezártuk az Ön jelentéskulcsával.",
+      "codeValid": "Az ebben a levélben lévő kód {until} időpontig nyitja meg az átadási oldalt. {downloads} alkalommal használható.",
+      "needKey": "A jelentés elolvasásához szüksége van a jelentésjelmondatára és a jelentéskulcsára is: jelentkezzen be a fiók tulajdonosaként, vagy töltse be az elmentett helyreállítási csomag fájlját.",
+      "neverShare": "Az ügyfélszolgálat soha nem kéri a jelentésjelmondatát. Ne ossza meg.",
+      "codeLabel": "48 órás átadási kód",
+      "cta": "Átadási oldal megnyitása"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Vizsgálat megnyitása",
+      "wallet": "Egyenleg megnyitása",
+      "domains": "Domainek megnyitása",
+      "reportKey": "Jelentéskulcs megnyitása",
+      "delivery": "Átadási oldal megnyitása",
+      "notifications": "Értesítések megnyitása",
+      "portal": "Portál megnyitása"
+    },
+    "accountDeletionScheduled": {
+      "title": "Fióktörlés ütemezve",
+      "body": "Fiókja {date} napon törlésre van ütemezve. A visszavonáshoz jelentkezzen be előtte."
+    },
+    "accountDeletionCancelled": {
+      "title": "Fióktörlés visszavonva",
+      "body": "Fiókja változatlan marad."
+    },
+    "emailChangeConfirmed": {
+      "title": "Új bejelentkezési cím megerősítve",
+      "body": "Munkatársaink ezután véglegesítik bejelentkezési címe módosítását. Mindkét címre levelet kap, ha kész."
+    },
+    "emailChangeApplied": {
+      "title": "Bejelentkezési cím megváltozott",
+      "body": "Fiókja bejelentkezési címe mostantól {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Megkezdődött a(z) {host} szakértői ellenőrzése",
+      "body": "{retest, select, yes {A(z) {host} oldalon futtatott {name} tesztje ingyenes újratesztje} other {A(z) {host} oldalon futtatott {name} tesztje}} befejeződött, és jelentését lezártuk az Ön jelentéskulcsával. Csapatunk egyik tagja most átnézi a megállapításokat, mielőtt a jelentést kiadjuk Önnek. Amikor kiadjuk, üzenetet kap a jelentés megnyitásához szükséges kóddal."
+    },
+    "deepReviewReleased": {
+      "title": "Jelentés kiadva ellenőrzés után: {host}",
+      "body": "Csapatunk egyik tagja átnézte {retest, select, yes {a(z) {host} oldalon futtatott {name} tesztje ingyenes újratesztjének} other {a(z) {host} oldalon futtatott {name} tesztjének}} megállapításait, és a jelentést kiadtuk Önnek. A megnyitáshoz szükséges kódot e-mailben kapja. Ha velünk együtt szeretné átnézni a jelentést, egyeztessen hívást a teszt oldaláról."
+    },
+    "retestQueued": {
+      "title": "Újrateszt sorban áll",
+      "body": "A(z) {host} ingyenes újratesztje sorban áll. {queue} Ez a(z) {name} csomagjához tartozó újrateszt{hasDay, select, yes {, amely {day} napon fejeződött be} other {}}, így semmit sem foglalunk le és nem terhelünk. Értesítjük, amikor a futtatás elindul."
+    },
+    "walletActionTopup": {
+      "title": "Egyenleg hozzáadva",
+      "body": "{amount} jóváírva az egyenlegén. A fel nem használt egyenleg 42 nap után lejár."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "A címére küldött levelünket kéretlennek jelölték",
+      "body": "Leállítottuk a levelezést a(z) {address} címre: bejelentkezési linkek, kódok és értesítések már nem jutnak el oda. Ha ez tévedés volt, írjon ide: {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} kéretlennek jelölte a levelünket",
+      "body": "Erre a címre többé nem küldünk levelet. Domain tulajdonjogának igazolásához csak olyan postafiókot használjon, amely felett Ön rendelkezik."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "A címére küldött levél visszapattant",
+      "body": "A(z) {address} címre küldött levél kézbesíthetetlenként jött vissza, ezért leállítottuk a levelezést oda. Bejelentkezési linkek és kódok ott nem érik el Önt. Írjon ide egy működő címről: {support}."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "A(z) {address} címre küldött levél visszapattant",
+      "body": "A postafiók nem fogadja a leveleinket, ezért többé nem kap tőlünk levelet. Válasszon másik postafiókot vagy másik igazolási módot."
+    },
+    "emailDeliveryFailed": {
+      "title": "A(z) {address} címre küldött levelet nem kézbesítettük",
+      "body": "A fogadó levelezőszerver ezúttal nem vette át. Ha kódot tartalmazott, kérjen újat."
+    },
+    "orderQueued": {
+      "title": "Vizsgálat sorban áll",
+      "body": "{paid, select, yes {{amount} összegű fizetése megérkezett. } other {}}{host} sorban áll. {queue, select, held {Ez a futtatás szünetel, amíg visszaélés-kezelő csapatunk ellenőrzi. A foglalás megmarad, és várakozás közben nem terheljük.} parked {Ez a futtatás a domain új tulajdonjog-igazolására vár. 7 napig megtartja a helyét a sorban.} blockedKey {Ez a futtatás még nem indulhat: a fiókjában nincs jelentésjelmondat, és a jelentést azzal kell lezárni. Állítson be jelmondatot, és a futtatás magától elindul. Enélkül 7 nap után díjmentesen töröljük.} blockedProof {Most nem tudtuk ellenőrizni a domain tulajdonjog-igazolását, és tovább próbálkozunk. A futtatás megtartja a helyét, és elindul, amikor az ellenőrzés újra működik.} waiting {Szabad feldolgozóra vár.} offline {{position}. hely a sorban ({total} közül). Várható indulás: nem ismert, amíg a szkenner offline. A helye megmarad.} soon {{position}. hely a sorban ({total} közül). Várható indulás: amint a feldolgozó felveszi, általában egy percen belül.} other {{position}. hely a sorban ({total} közül). Várható indulás: {eta} múlva.}} Értesítjük, amikor a futtatás elindul."
+    },
+    "orderFailed": {
+      "title": "A(z) {host} {test} tesztje nem tudott elindulni",
+      "body": "{amount} összegű fizetése az egyenlegén van. {reason, select, domain {A domain már nincs igazolva a fiókjához.} expired {A domain tulajdonjog-igazolása lejárt. Először igazolja újra a domaint.} hold {Fiókját vagy ezt a domaint visszaélés-kezelő csapatunk vizsgálja, ezért új teszt nem indulhat, amíg a vizsgálat le nem zárul.} key {Fiókjában nincs jelentésjelmondat, így nincs mivel lezárni a jelentést. Először állítson be egyet.} deletion {Fiókja törlésre van ütemezve. Először vonja vissza a törlést a Fiók oldalon.} balance {E fizetés egyenlegét egy másik tesztre használták fel, mielőtt ez sorba kerülhetett volna.} refunded {A fizetést visszatérítették, mielőtt a teszt sorba kerülhetett volna.} other {Nálunk hiba történt a sorba állítás közben.}} Ha ez megoldódott, indítsa újra a tesztet az Új vizsgálat menüből: akkor az egyenlegéből indul, és nem kell újra fizetnie."
+    },
+    "paymentTopup": {
+      "title": "Egyenleg hozzáadva",
+      "body": "{amount} jóváírva az egyenlegén. A fel nem használt egyenleg 42 nap után lejár."
+    },
+    "paymentCreditRemoved": {
+      "title": "Egyenleg eltávolítva",
+      "body": "{amount} fel nem használt egyenleget eltávolítottunk az egyenlegéből."
+    },
+    "walletExpired": {
+      "title": "Egyenleg lejárt",
+      "body": "{amount} fel nem használt egyenleg túllépte a 42 napot, és eltávolítottuk az egyenlegéből."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Egyenleg lejár # nap múlva} other {Egyenleg lejár # nap múlva}}",
+      "body": "Előre fizetett egyenlegéből {amount} lejár ekkor: {date}. Felhasználásához állítson sorba egy vizsgálatot előtte."
+    },
+    "walletRefundFailed": {
+      "title": "A visszatérítést nem sikerült elküldeni",
+      "body": "{amount} összeget nem sikerült visszaküldeni a kártyájára.{back, select, yes { {restored} visszakerült az egyenlegére.} other {}} Írjon ide: {support}, és más megoldást keresünk."
+    },
+    "walletRefundSent": {
+      "title": "Visszatérítés elküldve",
+      "body": "{amount} fel nem használt egyenleg úton van vissza a kártyájára{vat, select, yes {, {card} a rá fizetett áfával együtt} other {}}. A bankja dönti el, milyen gyorsan jelenik meg."
+    },
+    "walletPaymentRefunded": {
+      "title": "Fizetés visszatérítve",
+      "body": "Egy feltöltésből {card} visszatérítve a kártyájára. {removed} fel nem használt egyenleget eltávolítottunk az egyenlegéből."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Tiszta eredmény jóváírása hozzáadva",
+      "body": "Ellenőriztük vizsgálata tiszta eredményét. {amount} visszaírtunk az egyenlegére."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Tiszta eredmény jóváírása nem alkalmazva",
+      "body": "Ellenőriztük vizsgálata tiszta eredményét, és nem alkalmaztuk a(z) {amount} jóváírást. Írjon ide: {support}, és átnézzük Önnel."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Az ügyfélszolgálat {amount} összeget adott az egyenlegéhez",
+      "body": "Ügyfélszolgálatunk {amount} összeget adott az egyenlegéhez. 42 napig használható. A megadott indok: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Az ügyfélszolgálat {amount} összeget vont le az egyenlegéből",
+      "body": "Ügyfélszolgálatunk {amount} összeget vont le az egyenlegéből. A megadott indok: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Jelentés visszavonva: {host}",
+      "body": "Visszaélés-kezelő csapatunk visszavonta a(z) {host} vizsgálatának lezárt jelentését{finished, select, yes {, befejezve: {date}} other {}}. A lezárt fájlt és átadási kódjait töröltük, így a jelentés már nem nyitható meg. Az indok: {why} Kérdések ezzel kapcsolatban: {support}."
+    },
+    "runCancelled": {
+      "title": "A(z) {host} vizsgálata megszakítva"
+    },
+    "runInconclusive": {
+      "title": "A(z) {host} vizsgálata nem hozott egyértelmű eredményt"
+    },
+    "runFailed": {
+      "title": "A(z) {host} vizsgálata sikertelen"
+    },
+    "runRestarted": {
+      "title": "A(z) {host} vizsgálatát újraindítjuk",
+      "body": "Futtatása a mi oldalunkon megszakadt, mielőtt befejeződött volna. Visszakerült a sorba az újabb futtatások elé, és elölről indul. A megszakadt próbálkozásért nem terhelünk."
+    },
+    "runCancelRequested": {
+      "title": "Megszakítás kérve: {host}",
+      "body": "A feldolgozót leállásra utasítottuk. Az eddig elvégzett munkát kiszámlázzuk, a foglalás többi részét pedig felszabadítjuk, amint megerősíti, legkésőbb tíz percen belül."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Megszakítás kérve: {host}",
+      "body": "A feldolgozót leállásra utasítottuk, és az újrateszt véget ér, amint megerősíti, legkésőbb tíz percen belül. Az újrateszt ingyenes, így semmit sem terhelünk."
+    },
+    "runHold": {
+      "title": "A(z) {host} vizsgálata ellenőrzés miatt szünetel",
+      "body": "Visszaélés-kezelő csapatunk vizsgálja ezt a futtatást. A szkennert leállásra utasítottuk, a futtatás visszakerül a sorba, és ott vár, amíg az ellenőrzés le nem zárul. A megszakadt próbálkozásért nem terhelünk, és az egyenlegén lévő foglalás megmarad. Kérdések: {support}."
+    },
+    "runHoldRetest": {
+      "title": "A(z) {host} vizsgálata ellenőrzés miatt szünetel",
+      "body": "Visszaélés-kezelő csapatunk vizsgálja ezt a futtatást. A szkennert leállásra utasítottuk, a futtatás visszakerül a sorba, és ott vár, amíg az ellenőrzés le nem zárul. A megszakadt próbálkozásért nem terhelünk. Kérdések: {support}."
+    },
+    "runKill": {
+      "title": "A(z) {host} vizsgálatát ellenőrzés miatt leállítottuk",
+      "body": "Visszaélés-kezelő csapatunk leállította ezt a futtatást. Tíz percen belül véget ér, és nem indul újra. Üzenetet kap, amikor véget ért, a terhelt összeggel. Kérdések: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "A(z) {host} vizsgálata ellenőrzés miatt szünetel",
+      "body": "Visszaélés-kezelő csapatunk még az indulás előtt vizsgálja ezt a futtatást. Megtartja a helyét a sorban és a foglalását, és várakozás közben semmit sem terhelünk. Díjmentesen megszakíthatja. Kérdések: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "A(z) {host} vizsgálata ismét sorban áll",
+      "body": "Az ellenőrzés kész, a futtatás megtartja a helyét a sorban. Akkor indul, amikor sorra kerül."
+    },
+    "runBackAfterVerification": {
+      "title": "A(z) {host} vizsgálata ismét sorban áll",
+      "body": "A domain ismét igazolva van. A futtatás megtartotta a helyét a sorban, és akkor indul, amikor sorra kerül."
+    },
+    "runVerificationNeeded": {
+      "title": "Igazolja újra a(z) {host} domaint a vizsgálat indításához"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Irányítsa a(z) {host} domaint nyilvános címre a vizsgálat indításához"
+    },
+    "runReportKeyMissing": {
+      "title": "Állítson be jelentésjelmondatot a(z) {host} vizsgálatának indításához",
+      "body": "Futtatása következik a sorban, de nem indulhat: a jelentést az Ön jelentéskulcsával kell lezárni, és nincs ilyen. Állítson be jelmondatot, és a futtatás magától elindul. Enélkül 7 nap után díjmentesen töröljük."
+    },
+    "runStarted": {
+      "title": "Vizsgálata elindult"
+    },
+    "runBriefing": {
+      "title": "{seq}. állapotjelentés kész: {host}",
+      "body": "Eddig {count, plural, one {# megállapítás} other {# megállapítás}}, a keret {pct}%-ánál. Nyissa meg a vizsgálatot az aktuális pillanatképért. Az állapotjelentések előzetesek."
+    },
+    "runFinishedNoCode": {
+      "title": "Futtatás befejeződött: {host}",
+      "body": "A vizsgálat befejeződött, és jelentését lezártuk. Az átadási kódot most nem sikerült elküldeni. Nyissa meg a futtatást, és válassza az Új kód küldése e-mailben lehetőséget."
+    },
+    "verificationVerified": {
+      "title": "{host} igazolva"
+    },
+    "verificationRevoked": {
+      "title": "A(z) {host} igazolását visszavonták"
+    },
+    "verificationExpired": {
+      "title": "A(z) {host} igazolása lejárt"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {A(z) {host} igazolása # nap múlva lejár} other {A(z) {host} igazolása # nap múlva lejár}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "A(z) {host} postafiókkódjai szünetelnek",
+      "body": "24 órán belül {tries} hibás kódot adtak meg a(z) {host} domainhez, ezért a postafiókkódok {until} időpontig szünetelnek minden fiókban. Lehet, hogy valaki kódokat próbál kitalálni. Továbbra is igazolhat DNS-rekorddal, fájllal vagy meta taggel, és a Domainek oldalon teljesen kikapcsolhatja a postafiókkódokat a(z) {host} számára."
+    },
+    "verificationManualReceived": {
+      "title": "Aláírt meghatalmazás megérkezett: {host}",
+      "body": "Munkatársaink döntés előtt külön csatornán megerősítik az aláíró személyét. Értesítést és levelet kap, amikor döntés született."
+    },
+    "verificationManualRejected": {
+      "title": "A(z) {host} aláírt meghatalmazását nem fogadtuk el",
+      "body": "Munkatársaink átnézték a(z) {host} domainhez feltöltött aláírt meghatalmazást, és nem fogadták el. Indok: {note}{period, select, yes {.} other {}} Feltölthet új dokumentumot, vagy igazolhatja a rendelkezést DNS-rekorddal, az oldalon elhelyezett fájllal, meta taggel vagy szerepkör-postafiókkal."
+    },
+    "reportKeyReplaced": {
+      "title": "Jelentéskulcsát lecserélték",
+      "body": "Az új jelentéseket az új kulccsal zárjuk le. A korábban lezárt jelentések a régi kulccsal lezárva maradnak, és a régi jelmondattal nyílnak. Ha nem Ön tette, azonnal lépjen kapcsolatba az ügyfélszolgálattal."
+    },
+    "reportReady": {
+      "title": "Lezárt jelentés kész: {host}",
+      "body": "A(z) {runId} futtatás lezárva. Használja az e-mailben küldött 48 órás kódot, majd fejtse vissza a jelentésjelmondatával."
+    },
+    "reportReissued": {
+      "title": "Új átadási kód: {host}",
+      "body": "A(z) {runId} futtatás lezárva. Használja az e-mailben küldött 48 órás kódot, majd fejtse vissza a jelentésjelmondatával."
+    },
+    "deliveryLocked": {
+      "title": "Átadási kód zárolva: {host}",
+      "body": "A(z) {host} jelentésének átadási kódját {attempts} alkalommal hibásan adták meg, és már nem működik. Maga a lezárt jelentés érintetlen. Kérjen új kódot a futtatás oldaláról: új linkkel érkezik, így a régi link senkinek sem használ. Ha a hibás kódokat nem Ön adta meg, valaki másnál van a régi link. A kód és az Ön jelmondata nélkül semmit sem nyithatott meg."
+    },
+    "reportKeyNeeded": {
+      "title": "Állítson be jelentésjelmondatot",
+      "body": "A(z) {host} vizsgálata befejeződött. Állítson be jelentésjelmondatot, és a jelentést azonnal lezárjuk az új kulcsával."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Ez a futtatás szünetel, amíg visszaélés-kezelő csapatunk ellenőrzi. A foglalás megmarad, és várakozás közben nem terheljük.",
+      "parked": "Ez a futtatás a domain új tulajdonjog-igazolására vár. 7 napig megtartja a helyét a sorban.",
+      "blockedKey": "Ez a futtatás még nem indulhat: a fiókjában nincs jelentésjelmondat, és a jelentést azzal kell lezárni. Állítson be jelmondatot, és a futtatás magától elindul. Enélkül 7 nap után díjmentesen töröljük.",
+      "blockedProof": "Most nem tudtuk ellenőrizni a domain tulajdonjog-igazolását, és tovább próbálkozunk. A futtatás megtartja a helyét, és elindul, amikor az ellenőrzés újra működik.",
+      "waiting": "Szabad feldolgozóra vár.",
+      "place": "{position}. hely a sorban ({total} közül).",
+      "offline": "{place} Várható indulás: nem ismert, amíg a szkenner offline. A helye megmarad.",
+      "soon": "{place} Várható indulás: amint a feldolgozó felveszi, általában egy percen belül.",
+      "eta": "{place} Várható indulás: {eta} múlva."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# perc} other {# perc}}",
+      "hour": "{value, plural, one {# óra} other {# óra}}",
+      "day": "{value, plural, one {# nap} other {# nap}}",
+      "minuteRange": "{low}–{value, plural, one {# perc} other {# perc}}",
+      "hourRange": "{low}–{value, plural, one {# óra} other {# óra}}",
+      "dayRange": "{low}–{value, plural, one {# nap} other {# nap}}",
+      "range": "{low}–{high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "A domain már nincs igazolva a fiókjához.",
+      "expired": "A domain tulajdonjog-igazolása lejárt. Először igazolja újra a domaint.",
+      "hold": "Fiókját vagy ezt a domaint visszaélés-kezelő csapatunk vizsgálja, ezért új teszt nem indulhat, amíg a vizsgálat le nem zárul.",
+      "key": "Fiókjában nincs jelentésjelmondat, így nincs mivel lezárni a jelentést. Először állítson be egyet.",
+      "deletion": "Fiókja törlésre van ütemezve. Először vonja vissza a törlést a Fiók oldalon.",
+      "balance": "E fizetés egyenlegét egy másik tesztre használták fel, mielőtt ez sorba kerülhetett volna.",
+      "refunded": "A fizetést visszatérítették, mielőtt a teszt sorba kerülhetett volna.",
+      "error": "Nálunk hiba történt a sorba állítás közben."
+    },
+    "testFallback": "teszt"
+  },
+  "tax": {
+    "vat": "{subtotal} + {tax} áfa",
+    "reverseCharge": "{subtotal}, fordított adózás",
+    "none": "{subtotal}, áfa nélkül"
+  },
+  "report": {
+    "untitledFinding": "Cím nélküli megállapítás",
+    "endpointMissing": "Végpont nincs rögzítve",
+    "statusMissing": "állapot nincs rögzítve",
+    "noFindings": "Ehhez a futtatáshoz nem rögzítettek megállapítást.",
+    "threshold": "{pct}%-os küszöb",
+    "noBriefings": "Nem tettek közzé állapotjelentést.",
+    "htmlTitle": "Lezárt vizsgálati jelentés | {host}",
+    "brand": "hackmywebsite.ai / demójelentés",
+    "runLine": "Futtatás: {runId}",
+    "price": "Ár",
+    "charged": "Terhelve",
+    "findings": "Megállapítások",
+    "progressUpdates": "Állapotjelentések",
+    "demoNote": "Demójelentés a helyi előnézetből, minta megállapítások alapján. Az Ön jelentéskulcsával zártuk le, és a böngészőjében fejtettük vissza a jelmondatával.",
+    "findingsHint": "Pillanatkép a futtatás végén",
+    "progressHint": "A futtatás közben közzétéve",
+    "foot": "A hackmywebsite.ai helyi előnézete készítette. Egy valódi vizsgálati jelentést a feldolgozó ír és zár le, és minden megállapításhoz tartalmazza a bizonyítékokat."
+  }
+}

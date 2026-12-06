@@ -4,6 +4,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
+import { useLocale, useT } from "@/i18n/client";
+import { intlLocale } from "@/i18n/config";
+import type { Translate } from "@/i18n/translator";
 import {
   ReportCryptoError,
   buildRecoveryKit,
@@ -29,9 +32,9 @@ export type ReportKeyData = {
 
 const INPUT ="mt-1.5 w-full rounded-[2px] border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-blue-700";
 
-function day(value: string | null | undefined) {
+function day(value: string | null | undefined, intl = "en-GB") {
   if (!value) return "";
-  return new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return new Date(value).toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 function message(error: unknown, fallback: string) {
@@ -65,8 +68,9 @@ async function registerKey(passphrase: string, replace: boolean) {
 }
 
 function StrengthLine({ passphrase, hideHint }: { passphrase: string; hideHint: boolean }) {
+  const t = useT("portal.reportKey.setup");
   if (!passphrase) {
-    return <p className="mt-2 text-xs leading-5 text-slate-500">At least 12 characters. A few unrelated words work best.</p>;
+    return <p className="mt-2 text-xs leading-5 text-slate-500">{t("strengthEmpty")}</p>;
   }
   const strength = passphraseStrength(passphrase);
   const dot = strength.level === 0 ? "bg-amber-400" : strength.level === 1 ? "bg-slate-400" : "bg-emerald-500";
@@ -74,9 +78,9 @@ function StrengthLine({ passphrase, hideHint }: { passphrase: string; hideHint: 
     <p className="mt-2 flex flex-wrap items-center gap-2 text-xs leading-5 text-slate-500">
       <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2 py-0.5 font-medium text-slate-700">
         <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
-        {strength.label}
+        {t(`strength.label.${strength.level}`)}
       </span>
-      {hideHint ? null : <span>{strength.hint}</span>}
+      {hideHint ? null : <span>{t(`strength.hint.${strength.code}`)}</span>}
     </p>
   );
 }
@@ -98,6 +102,7 @@ function PassphraseFields({
   onConfirmation: (value: string) => void;
   error: string | null;
 }) {
+  const t = useT("portal.reportKey.setup");
   return (
     <div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -109,7 +114,7 @@ function PassphraseFields({
             value={passphrase}
             onChange={(event) => onPassphrase(event.target.value)}
             className={INPUT}
-            placeholder="At least 12 characters"
+            placeholder={t("placeholderFirst")}
           />
         </label>
         <label className="block">
@@ -120,21 +125,21 @@ function PassphraseFields({
             value={confirmation}
             onChange={(event) => onConfirmation(event.target.value)}
             className={INPUT}
-            placeholder="Same passphrase"
+            placeholder={t("placeholderSecond")}
           />
         </label>
       </div>
-      <StrengthLine passphrase={passphrase} hideHint={Boolean(error) && error === passphraseStrength(passphrase).hint} />
+      <StrengthLine passphrase={passphrase} hideHint={Boolean(error) && error === t(`strength.hint.${passphraseStrength(passphrase).code}`)} />
     </div>
   );
 }
 
 /** Why a passphrase cannot be used, or null when it can. */
-function refusal(passphrase: string, confirmation: string): string | null {
+function refusal(passphrase: string, confirmation: string, t: Translate): string | null {
   const strength = passphraseStrength(passphrase);
-  if (!strength.ok) return strength.hint;
-  if (passphrase !== confirmation) return "The two passphrases do not match.";
-  if (!globalThis.crypto?.subtle) return "This browser does not support WebCrypto. Use a current browser over HTTPS.";
+  if (!strength.ok) return t(`strength.hint.${strength.code}`);
+  if (passphrase !== confirmation) return t("noMatch");
+  if (!globalThis.crypto?.subtle) return t("noWebCrypto");
   return null;
 }
 
@@ -149,6 +154,8 @@ export function ReportKeySetup({
   activeRuns?: number;
 }) {
   const router = useRouter();
+  const t = useT("portal.reportKey.setup");
+  const intl = intlLocale(useLocale());
   const [passphrase, setPassphrase] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [busy, setBusy] = useState(false);
@@ -162,7 +169,7 @@ export function ReportKeySetup({
 
   async function createKey() {
     setError(null);
-    const refused = refusal(passphrase, confirmation);
+    const refused = refusal(passphrase, confirmation, t);
     if (refused) {
       setError(refused);
       return;
@@ -173,21 +180,21 @@ export function ReportKeySetup({
       if (!saved.ok) {
         if (saved.data.error === "already_configured" && saved.data.keyId) {
           setNotice(
-            `This account already has a report key (${saved.data.keyId}), made in another tab or on another device. The passphrase you just typed was not saved. Use the passphrase of that key, or replace the key below.`,
+            t("alreadyConfigured", { keyId: saved.data.keyId }),
           );
           setPassphrase("");
           setConfirmation("");
           router.refresh();
           return;
         }
-        throw new Error(saved.data.error || "Could not save the report key.");
+        throw new Error(saved.data.error || t("couldNotSave"));
       }
       setFresh({ keyId: saved.data.keyId || "", ...saved.material, createdAt: new Date().toISOString(), reports: 0 });
       setPassphrase("");
       setConfirmation("");
       router.refresh();
     } catch (err) {
-      setError(message(err, "Could not create the report key."));
+      setError(message(err, t("couldNotCreate")));
     } finally {
       setBusy(false);
     }
@@ -196,16 +203,15 @@ export function ReportKeySetup({
   if (!current) {
     return (
       <div className="rounded-[2px] border border-slate-200 bg-white p-6">
-        <h2 className="text-sm font-semibold text-slate-900">Create your report passphrase</h2>
+        <h2 className="text-sm font-semibold text-slate-900">{t("createTitle")}</h2>
         <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-          The browser generates a key pair. The private key is encrypted with your passphrase before it leaves this device.
-          The server can store the encrypted key, but it cannot open a report.
+          {t("createIntro")}
         </p>
         {notice ? <p className="mt-4 rounded-[2px] border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">{notice}</p> : null}
         <div className="mt-5">
           <PassphraseFields
-            first="Passphrase"
-            second="Repeat passphrase"
+            first={t("passphrase")}
+            second={t("repeatPassphrase")}
             passphrase={passphrase}
             confirmation={confirmation}
             onPassphrase={setPassphrase}
@@ -214,13 +220,12 @@ export function ReportKeySetup({
           />
         </div>
         <p className="mt-4 text-xs leading-5 text-slate-500">
-          There is no passphrase reset. If you lose it, reports sealed to this key stay closed. Keep it in a password manager,
-          and download the recovery kit after this step: with the kit and the passphrase you can open a report on any device.
+          {t("noReset")}
         </p>
         {error ? <p role="alert" className="mt-4 rounded-[2px] border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">{error}</p> : null}
         <button type="button" onClick={() => void createKey()} disabled={busy} className={`${BTN_PRIMARY} mt-5 px-4 py-2.5 text-sm`}>
           <Icon name={busy ? "hourglass_top" : "lock"} size={17} />
-          {busy ? "Generating key..." : "Create report key"}
+          {busy ? t("generating") : t("create")}
         </button>
       </div>
     );
@@ -235,22 +240,21 @@ export function ReportKeySetup({
           <div className="min-w-0">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Report key is ready
+              {t("readyTitle")}
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-              New final reports for this account are sealed to this key. Keep your passphrase safe. We cannot recover it.
+              {t("readyText")}
             </p>
-            <p className="mt-3 font-mono text-[11px] text-slate-600">key id {current.keyId}</p>
+            <p className="mt-3 font-mono text-[11px] text-slate-600">{t("keyId", { keyId: current.keyId })}</p>
             <p className="mt-1 text-xs text-slate-500">
-              Created {day(current.createdAt)} · {current.reports} {current.reports === 1 ? "report" : "reports"} sealed to it
+              {t("created", { date: day(current.createdAt, intl), count: current.reports })}
             </p>
             <button type="button" onClick={() => downloadKit(current)} className={`${BTN_SECONDARY} mt-4 px-3 py-2 text-xs font-medium`}>
               <Icon name="download" size={15} />
-              Download recovery kit
+              {t("downloadKit")}
             </button>
             <p className="mt-3 max-w-lg text-xs leading-5 text-slate-500">
-              The recovery kit holds the encrypted private key and its settings. It does not contain your passphrase. With the kit
-              and the passphrase you can open a report on a device where you are not signed in. Store the two separately.
+              {t("kitText")}
             </p>
           </div>
         </div>
@@ -260,9 +264,9 @@ export function ReportKeySetup({
 
       {retiredKeys.length > 0 ? (
         <div className="rounded-[2px] border border-slate-200 bg-white p-6">
-          <h2 className="text-sm font-semibold text-slate-900">Earlier keys</h2>
+          <h2 className="text-sm font-semibold text-slate-900">{t("earlierTitle")}</h2>
           <p className="mt-2 max-w-xl text-xs leading-5 text-slate-500">
-            Reports sealed to an earlier key still open with the passphrase that key had. Nothing is sealed to these keys any more.
+            {t("earlierText")}
           </p>
           <ul className="mt-4 divide-y divide-slate-100">
             {retiredKeys.map((key) => (
@@ -270,12 +274,12 @@ export function ReportKeySetup({
                 <div className="min-w-0">
                   <p className="font-mono text-[11px] text-slate-600">{key.keyId}</p>
                   <p className="mt-0.5 text-xs text-slate-500">
-                    Replaced {day(key.retiredAt)} · {key.reports} {key.reports === 1 ? "report" : "reports"} sealed to it
+                    {t("replaced", { date: day(key.retiredAt, intl), count: key.reports })}
                   </p>
                 </div>
                 <button type="button" onClick={() => downloadKit(key)} className={`${BTN_SECONDARY} px-3 py-2 text-xs font-medium`}>
                   <Icon name="download" size={15} />
-                  Kit for {key.keyId}
+                  {t("kitFor", { keyId: key.keyId })}
                 </button>
               </li>
             ))}
@@ -289,7 +293,7 @@ export function ReportKeySetup({
         onReplaced={(key) => {
           setFresh(key);
           setNotice(
-            `The report key was replaced. New reports are sealed to ${key.keyId}. Reports sealed before stay sealed to ${current.keyId} and open with its passphrase. Download the new recovery kit now.`,
+            t("wasReplaced", { newKeyId: key.keyId, oldKeyId: current.keyId }),
           );
           router.refresh();
         }}
@@ -305,6 +309,7 @@ function PassphraseCheck({ current, retiredKeys }: { current: ReportKeyData; ret
   const [kitNote, setKitNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<{ ok: boolean; text: string } | null>(null);
+  const t = useT("portal.reportKey.setup");
 
   async function loadKit(file: File | undefined) {
     setKit(null);
@@ -314,18 +319,18 @@ function PassphraseCheck({ current, retiredKeys }: { current: ReportKeyData; ret
     try {
       const parsed = parseRecoveryKit(await file.text());
       setKit(parsed);
-      if (parsed.keyId === current.keyId) setKitNote(`This kit belongs to your current key (${parsed.keyId}).`);
-      else if (retiredKeys.some((key) => key.keyId === parsed.keyId)) setKitNote(`This kit belongs to an earlier key of this account (${parsed.keyId}).`);
-      else setKitNote(`This kit is for key ${parsed.keyId}, which is not a key of this account.`);
+      if (parsed.keyId === current.keyId) setKitNote(t("kitCurrent", { keyId: parsed.keyId }));
+      else if (retiredKeys.some((key) => key.keyId === parsed.keyId)) setKitNote(t("kitEarlier", { keyId: parsed.keyId }));
+      else setKitNote(t("kitOther", { keyId: parsed.keyId }));
     } catch (err) {
-      setOutcome({ ok: false, text: message(err, "That file could not be read.") });
+      setOutcome({ ok: false, text: message(err, t("fileUnreadable")) });
     }
   }
 
   async function check() {
     setOutcome(null);
     if (!passphrase) {
-      setOutcome({ ok: false, text: "Type the passphrase you want to check." });
+      setOutcome({ ok: false, text: t("typeToCheck") });
       return;
     }
     setBusy(true);
@@ -334,12 +339,12 @@ function PassphraseCheck({ current, retiredKeys }: { current: ReportKeyData; ret
       const opens = await passphraseOpensKey(target, passphrase);
       setOutcome(
         opens
-          ? { ok: true, text: `Correct. This passphrase opens key ${target.keyId}.` }
-          : { ok: false, text: `That is not the passphrase for key ${target.keyId}.` },
+          ? { ok: true, text: t("checkOk", { keyId: target.keyId }) }
+          : { ok: false, text: t("checkWrong", { keyId: target.keyId }) },
       );
       setPassphrase("");
     } catch (err) {
-      setOutcome({ ok: false, text: message(err, "The check could not run in this browser.") });
+      setOutcome({ ok: false, text: message(err, t("checkFailed")) });
     } finally {
       setBusy(false);
     }
@@ -349,21 +354,20 @@ function PassphraseCheck({ current, retiredKeys }: { current: ReportKeyData; ret
     <details className="group rounded-[2px] border border-slate-200 bg-white">
       <summary className="flex cursor-pointer list-none items-center gap-3 px-6 py-4 [&::-webkit-details-marker]:hidden">
         <Icon name="fact_check" size={18} className="text-slate-500" />
-        <span className="flex-1 text-sm font-semibold text-slate-900">Check your passphrase or a recovery kit</span>
+        <span className="flex-1 text-sm font-semibold text-slate-900">{t("checkTitle")}</span>
         <Icon name="expand_more" size={20} className="text-slate-400 transition-transform duration-300 group-open:rotate-180" />
       </summary>
       <div className="border-t border-slate-100 px-6 pb-6 pt-4">
         <p className="max-w-xl text-xs leading-5 text-slate-500">
-          Make sure you still know the passphrase before you need it. The check runs in this browser: nothing is sent, and a
-          recovery kit file is not uploaded.
+          {t("checkIntro")}
         </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="text-xs font-medium text-slate-700">Passphrase to check</span>
+            <span className="text-xs font-medium text-slate-700">{t("checkPassphrase")}</span>
             <input type="password" autoComplete="off" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} className={INPUT} />
           </label>
           <label className="block">
-            <span className="text-xs font-medium text-slate-700">Recovery kit to check (optional)</span>
+            <span className="text-xs font-medium text-slate-700">{t("checkKit")}</span>
             <input
               type="file"
               accept="application/json,.json"
@@ -381,7 +385,7 @@ function PassphraseCheck({ current, retiredKeys }: { current: ReportKeyData; ret
         ) : null}
         <button type="button" onClick={() => void check()} disabled={busy} className={`${BTN_SECONDARY} mt-4 px-3 py-2 text-xs font-medium`}>
           <Icon name={busy ? "hourglass_top" : "fact_check"} size={15} />
-          {busy ? "Checking..." : "Check passphrase"}
+          {busy ? t("checking") : t("checkButton")}
         </button>
       </div>
     </details>
@@ -403,28 +407,29 @@ function ReplaceKey({
   const [understood, setUnderstood] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const t = useT("portal.reportKey.setup");
 
   async function replace() {
     setError(null);
-    const refused = refusal(passphrase, confirmation);
+    const refused = refusal(passphrase, confirmation, t);
     if (refused) {
       setError(refused);
       return;
     }
     if (!understood) {
-      setError("Tick the box to confirm that you understand what happens to the reports sealed to the current key.");
+      setError(t("tickBox"));
       return;
     }
     setBusy(true);
     try {
       const saved = await registerKey(passphrase, true);
-      if (!saved.ok) throw new Error(saved.data.error || "Could not replace the report key.");
+      if (!saved.ok) throw new Error(saved.data.error || t("couldNotReplace"));
       setPassphrase("");
       setConfirmation("");
       setUnderstood(false);
       onReplaced({ keyId: saved.data.keyId || "", ...saved.material, createdAt: new Date().toISOString(), reports: 0 });
     } catch (err) {
-      setError(message(err, "Could not replace the report key."));
+      setError(message(err, t("couldNotReplace")));
     } finally {
       setBusy(false);
     }
@@ -434,31 +439,27 @@ function ReplaceKey({
     <details className="group rounded-[2px] border border-slate-200 bg-white">
       <summary className="flex cursor-pointer list-none items-center gap-3 px-6 py-4 [&::-webkit-details-marker]:hidden">
         <Icon name="autorenew" size={18} className="text-slate-500" />
-        <span className="flex-1 text-sm font-semibold text-slate-900">Lost the passphrase? Replace the report key</span>
+        <span className="flex-1 text-sm font-semibold text-slate-900">{t("replaceTitle")}</span>
         <Icon name="expand_more" size={20} className="text-slate-400 transition-transform duration-300 group-open:rotate-180" />
       </summary>
       <div className="border-t border-slate-100 px-6 pb-6 pt-4">
         <div className="max-w-xl space-y-2 text-xs leading-5 text-slate-500">
           <p>
-            A new key with a new passphrase takes over for every report from now on. The current key ({current.keyId}) is
-            retired and stays listed under earlier keys.
+            {t("replaceText1", { keyId: current.keyId })}
           </p>
           <p>
-            Reports already sealed to the current key ({current.reports}) do not move to the new key. They open only with the
-            passphrase of the current key. If that passphrase is lost, those reports stay closed: nobody can reset it, we
-            included.
+            {t("replaceText2", { count: current.reports })}
           </p>
           {activeRuns > 0 ? (
             <p>
-              You have {activeRuns} {activeRuns === 1 ? "assessment" : "assessments"} queued or in progress. Their reports are
-              sealed to whichever key is current when the run finishes.
+              {t("activeRuns", { count: activeRuns })}
             </p>
           ) : null}
         </div>
         <div className="mt-4">
           <PassphraseFields
-            first="New passphrase"
-            second="Repeat new passphrase"
+            first={t("newPassphrase")}
+            second={t("repeatNewPassphrase")}
             passphrase={passphrase}
             confirmation={confirmation}
             onPassphrase={setPassphrase}
@@ -468,12 +469,12 @@ function ReplaceKey({
         </div>
         <label className="mt-4 flex items-start gap-3 text-xs leading-5 text-slate-600">
           <input type="checkbox" className="mt-0.5" checked={understood} onChange={(event) => setUnderstood(event.target.checked)} />
-          <span>I understand that reports sealed to the current key cannot be opened with the new passphrase.</span>
+          <span>{t("understand")}</span>
         </label>
         {error ? <p role="alert" className="mt-4 rounded-[2px] border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">{error}</p> : null}
         <button type="button" onClick={() => void replace()} disabled={busy} className={`${BTN_SECONDARY} mt-4 px-3 py-2 text-xs font-medium`}>
           <Icon name={busy ? "hourglass_top" : "autorenew"} size={15} />
-          {busy ? "Generating key..." : "Replace report key"}
+          {busy ? t("generating") : t("replaceButton")}
         </button>
       </div>
     </details>

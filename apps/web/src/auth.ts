@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { isLocale } from "@/i18n/config";
+import { requestLocaleOrNull, saveUserLocale } from "@/lib/user-locale";
 import NextAuth, { AuthError } from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import Credentials from "next-auth/providers/credentials";
@@ -153,7 +155,10 @@ async function deliverSignInLink(params: SignInLinkRequest) {
   const confirm = new URL("/login/confirm", callback.origin);
   confirm.search = callback.search;
 
-  const result = await sendSignInEmail({ to: params.identifier, url: confirm.toString(), expires: params.expires });
+  // The language of the visitor who asked: used for an address without an account or without a choice.
+  const cookieLocale = /(?:^|;\s*)hmw-locale=([^;]+)/.exec(params.request.headers.get("cookie") || "")?.[1];
+  const locale = isLocale(cookieLocale) ? cookieLocale : null;
+  const result = await sendSignInEmail({ to: params.identifier, url: confirm.toString(), expires: params.expires, locale });
   if (result.status === "suppressed") throw new SignInMailError("undeliverable");
   if (result.status === "failed") throw new SignInMailError("send");
   // "limited" is answered like "sent": this address already holds working links, and the
@@ -263,6 +268,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const email = normalizeAddress(user.email);
         if (!id || !email) return null;
         const account = await bootstrapAccount(id, email);
+        // Remember the language this person signed in with (mail and the sealed report use it).
+        const chosen = await requestLocaleOrNull();
+        if (chosen) await saveUserLocale(id, chosen).catch(() => undefined);
         // One row per completed sign-in, with the caller's address and browser (audit() reads them
         // from the request). Written before the session exists: no row, no sign-in.
         await audit({

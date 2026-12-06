@@ -7,6 +7,9 @@ import { devFlag, isLocalDeployment } from "@/lib/dev-flags";
 import { SCRUBBED_TEXT } from "@/lib/email-core";
 import { queueEmail } from "@/lib/email-sender";
 import { notify } from "@/lib/notifications";
+import { i18nFor, type I18n } from "@/i18n/mail";
+import { intlLocale } from "@/i18n/config";
+import { userLocale } from "@/lib/user-locale";
 import {
   DELIVERY_CODE_TTL_MS,
   MAX_REISSUES_PER_HOUR,
@@ -93,6 +96,15 @@ export function formatUtc(date: Date) {
   return `${day}, ${time} UTC`;
 }
 
+/** formatUtc in the reader's locale. English gives exactly formatUtc. */
+export function formatUtcIn(date: Date, i18n: I18n) {
+  if (i18n.locale === "en") return formatUtc(date);
+  const intl = intlLocale(i18n.locale);
+  const day = date.toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const time = date.toLocaleTimeString(intl, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
+  return `${day}, ${time} UTC`;
+}
+
 // --------------------------------------------------------------- report keys
 
 /** The key new reports are sealed to. Null when the customer has not set a passphrase. */
@@ -173,8 +185,7 @@ export async function saveReportKey(input: { user: { id: string; email: string |
     await notify({
       userId: input.user.id,
       kind: "report_key_replaced",
-      title: "Your report key was replaced",
-      body: "New reports are sealed to the new key. Reports sealed before stay sealed to the old key and open with the old passphrase. If you did not do this, contact support now.",
+      key: "reportKeyReplaced",
       href: "/report-key",
       email: true,
     }).catch((error) => console.error("[report-key] notify", error));
@@ -251,20 +262,23 @@ async function sendDeliveryMail(input: {
   reissue: boolean;
 }): Promise<MailOutcome> {
   if (!input.to) return "no-address";
+  const i18n = i18nFor(await userLocale(input.userId), "emails.reportReady");
+  const { t } = i18n;
   const queued = await queueEmail({
     kind: "report_ready",
     to: input.to,
     userId: input.userId,
-    subject: `${input.reissue ? "New delivery code" : "Sealed report ready"} for ${input.host}`,
-    title: input.reissue ? "A new delivery code is ready" : "Your sealed report is ready",
+    locale: i18n.locale,
+    subject: t(input.reissue ? "subjectReissue" : "subject", { host: input.host }),
+    title: t(input.reissue ? "titleReissue" : "title"),
     paragraphs: [
-      `The assessment for ${input.host} is finished and its report is sealed to your report key.`,
-      `The code in this mail opens the delivery page until ${formatUtc(input.expiresAt)}. It can be used ${input.maxDownloads} times.`,
-      "To read the report you also need your report passphrase and your report key: sign in as the account owner, or load the recovery kit file you saved.",
-      "Support never asks for your report passphrase. Do not share it.",
+      t("sealed", { host: input.host }),
+      t("codeValid", { until: formatUtcIn(input.expiresAt, i18n), downloads: String(input.maxDownloads) }),
+      t("needKey"),
+      t("neverShare"),
     ],
-    code: { label: "48-hour delivery code", value: input.code },
-    cta: { label: "Open the delivery page", href: `/delivery/${input.token}` },
+    code: { label: t("codeLabel"), value: input.code },
+    cta: { label: t("cta"), href: `/delivery/${input.token}` },
     expiresAt: input.expiresAt,
     dedupeKey: deliveryMailKey(input.bundleId),
     sendNow: true,
@@ -365,8 +379,8 @@ async function issueDeliveryCode(bundleId: string, options: IssueOptions): Promi
   await notify({
     userId: run.userId,
     kind: "report_ready",
-    title: `${issued.reissue ? "New delivery code" : "Sealed report ready"} for ${run.host}`,
-    body: `Run ${run.id} is sealed. Use the 48-hour code sent by email, then decrypt with your report passphrase.`,
+    key: issued.reissue ? "reportReissued" : "reportReady",
+    params: { host: run.host, runId: run.id },
     href: `/assessments/${run.id}`,
   }).catch((error) => console.error("[delivery] notify", error));
 
@@ -575,8 +589,8 @@ export async function unlockDelivery(input: {
       await notify({
         userId: bundle.run.userId,
         kind: "delivery_locked",
-        title: `Delivery code locked for ${bundle.run.host}`,
-        body: `The delivery code for the report on ${bundle.run.host} was entered wrongly ${MAX_WRONG_CODES} times and no longer works. The sealed report itself is untouched. Request a new code from the run page: it comes with a new link, so the old link is of no use to anyone. If the wrong codes were not yours, somebody else has the old link. Without the code and your passphrase they could not open anything.`,
+        key: "deliveryLocked",
+        params: { host: bundle.run.host, attempts: String(MAX_WRONG_CODES) },
         href: `/assessments/${bundle.run.id}`,
         email: true,
       }).catch((error) => console.error("[delivery] notify lock", error));
@@ -959,7 +973,8 @@ function buildReportHtml(run: {
   finishedAt: Date | null;
   findings: unknown;
   briefings: Array<{ thresholdPct: number; title: string; summary: string | null; createdAt: Date }>;
-}) {
+}, i18n: I18n = i18nFor("en", "report")) {
+  const { t } = i18n;
   const findings = Array.isArray(run.findings)
     ? (run.findings as Array<{ title?: string; severity?: string; endpoint?: string; status?: string }>)
     : [];
@@ -968,27 +983,27 @@ function buildReportHtml(run: {
       <article class="finding ${severityClass(finding.severity)}">
         <div class="finding-head">
           <span class="badge ${severityClass(finding.severity)}">${escapeHtml((finding.severity || "info").toUpperCase())}</span>
-          <h2>${escapeHtml(finding.title || "Untitled finding")}</h2>
+          <h2>${escapeHtml(finding.title || t("untitledFinding"))}</h2>
         </div>
-        <p class="endpoint">${escapeHtml(finding.endpoint || "Endpoint not recorded")}</p>
-        <p class="status">${escapeHtml(finding.status || "status not recorded")}</p>
+        <p class="endpoint">${escapeHtml(finding.endpoint || t("endpointMissing"))}</p>
+        <p class="status">${escapeHtml(finding.status || t("statusMissing"))}</p>
       </article>`).join("")
-    : `<p class="empty">No findings were recorded for this run.</p>`;
+    : `<p class="empty">${escapeHtml(t("noFindings"))}</p>`;
   const briefingRows = run.briefings.length
     ? run.briefings.map((briefing) => `
       <section class="briefing">
-        <div class="briefing-head"><h2>${escapeHtml(briefing.title)}</h2><span>${escapeHtml(briefing.thresholdPct)}% threshold</span></div>
+        <div class="briefing-head"><h2>${escapeHtml(briefing.title)}</h2><span>${escapeHtml(t("threshold", { pct: String(briefing.thresholdPct) }))}</span></div>
         <p>${escapeHtml(briefing.summary || "")}</p>
-        <p class="time">${escapeHtml(formatUtc(briefing.createdAt))}</p>
+        <p class="time">${escapeHtml(formatUtcIn(briefing.createdAt, i18n))}</p>
       </section>`).join("")
-    : `<p class="empty">No interim briefings were published.</p>`;
+    : `<p class="empty">${escapeHtml(t("noBriefings"))}</p>`;
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${escapeHtml(i18n.locale)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sealed assessment report | ${escapeHtml(run.host)}</title>
+<title>${escapeHtml(t("htmlTitle", { host: run.host }))}</title>
 <style>
   :root { color-scheme: light; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --blue: #1d4ed8; --soft: #f8fafc; }
   * { box-sizing: border-box; }
@@ -1028,21 +1043,21 @@ function buildReportHtml(run: {
 <body>
 <main>
   <div class="sheet">
-    <p class="brand">hackmywebsite.ai / demo report</p>
+    <p class="brand">${escapeHtml(t("brand"))}</p>
     <h1>${escapeHtml(run.host)}</h1>
-    <p class="meta">${escapeHtml(run.url)} · ${escapeHtml(run.tier)} · ${escapeHtml(run.status)}<br>Run ${escapeHtml(run.id)} · ${escapeHtml(formatUtc(run.finishedAt || run.startedAt || new Date()))}</p>
+    <p class="meta">${escapeHtml(run.url)} · ${escapeHtml(run.tier)} · ${escapeHtml(run.status)}<br>${escapeHtml(t("runLine", { runId: run.id }))} · ${escapeHtml(formatUtcIn(run.finishedAt || run.startedAt || new Date(), i18n))}</p>
     <div class="summary">
-      <div><b>Price</b><span>${eur(run.customerBudgetCents)}</span></div>
-      <div><b>Charged</b><span>${eur(run.chargedCents)}</span></div>
-      <div><b>Findings</b><span>${findings.length}</span></div>
-      <div><b>Briefings</b><span>${run.briefings.length}</span></div>
+      <div><b>${escapeHtml(t("price"))}</b><span>${i18n.locale === "en" ? eur(run.customerBudgetCents) : i18n.f.eur(run.customerBudgetCents)}</span></div>
+      <div><b>${escapeHtml(t("charged"))}</b><span>${i18n.locale === "en" ? eur(run.chargedCents) : i18n.f.eur(run.chargedCents)}</span></div>
+      <div><b>${escapeHtml(t("findings"))}</b><span>${findings.length}</span></div>
+      <div><b>${escapeHtml(t("progressUpdates"))}</b><span>${run.briefings.length}</span></div>
     </div>
-    <div class="note">Demo report from the local preview, written from mock findings. It was sealed to your report key and decrypted in your browser with your passphrase.</div>
-    <div class="section-title"><h2>Findings</h2><p>Snapshot at the end of the run</p></div>
+    <div class="note">${escapeHtml(t("demoNote"))}</div>
+    <div class="section-title"><h2>${escapeHtml(t("findings"))}</h2><p>${escapeHtml(t("findingsHint"))}</p></div>
     ${findingRows}
-    <div class="section-title"><h2>Interim briefings</h2><p>Published during the run</p></div>
+    <div class="section-title"><h2>${escapeHtml(t("progressUpdates"))}</h2><p>${escapeHtml(t("progressHint"))}</p></div>
     ${briefingRows}
-    <p class="foot">Generated by the hackmywebsite.ai local preview. A real assessment report is written and sealed by the worker and holds the evidence for every finding.</p>
+    <p class="foot">${escapeHtml(t("foot"))}</p>
   </div>
 </main>
 </body>
@@ -1097,8 +1112,8 @@ export async function createReportBundleForRun(runId: string) {
       await notify({
         userId: run.userId,
         kind: "report_key",
-        title: "Set a report passphrase",
-        body: `The assessment for ${run.host} is finished. Set a report passphrase and the report is sealed to your new key right away.`,
+        key: "reportKeyNeeded",
+        params: { host: run.host },
         href: "/report-key",
         email: true,
       });
@@ -1106,7 +1121,7 @@ export async function createReportBundleForRun(runId: string) {
     return { status: "no-key" as const };
   }
 
-  const encrypted = encryptReport(buildReportHtml(run), key.publicKeySpki);
+  const encrypted = encryptReport(buildReportHtml(run, i18nFor(await userLocale(run.userId), "report")), key.publicKeySpki);
   const bundleId = `report_${randomUUID()}`;
   const { storageKey } = await writeBundleFile(bundleId, encrypted.ciphertext);
   try {

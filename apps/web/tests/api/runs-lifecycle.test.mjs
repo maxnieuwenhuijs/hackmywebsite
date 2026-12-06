@@ -70,7 +70,7 @@ test("a €990 Pentest run: queued, claimed, two briefings at 33% and 66%, seale
   assert.ok(leaseMs > 9 * 60_000 && leaseMs <= 10 * 60_000, `the lease is ten minutes (got ${Math.round(leaseMs / 1000)} s)`);
   assert.ok(!JSON.stringify(claim).includes(customer.user.email), "the worker is not given the customer's email");
   const started = await waitForMail({ to: customer.user.email, subject: "Your assessment started", since });
-  assert.match(started.text, /live briefing at 33% and 66% of the budget/);
+  assert.match(started.text, /progress update at 33% and 66% of the budget/);
 
   // Heartbeat: the real end of the lease, and no stop order.
   const beat = await worker.heartbeat(runId, { version: "runs-test-1", egressIp: "203.0.113.10" });
@@ -123,8 +123,8 @@ test("a €990 Pentest run: queued, claimed, two briefings at 33% and 66%, seale
   assert.deepEqual(briefings[0].findings, [{ title: "Reset reveals accounts", severity: "medium" }]);
   assert.equal((await runRow(runId)).briefingsSent, 2);
   const briefingNotes = await prisma.notification.findMany({ where: { userId: customer.user.id, kind: "briefing" }, orderBy: { createdAt: "asc" } });
-  assert.deepEqual(briefingNotes.map((note) => note.title), [`Briefing 1 ready for ${customer.domain.hostname}`, `Briefing 2 ready for ${customer.domain.hostname}`]);
-  await waitForMail({ to: customer.user.email, subject: `Briefing 2 ready for ${customer.domain.hostname}`, since });
+  assert.deepEqual(briefingNotes.map((note) => note.title), [`Progress update 1 ready for ${customer.domain.hostname}`, `Progress update 2 ready for ${customer.domain.hostname}`]);
+  await waitForMail({ to: customer.user.email, subject: `Progress update 2 ready for ${customer.domain.hostname}`, since });
 
   // A late, lower report cannot turn the meter back.
   assert.equal((await worker.progress(runId, { internalCostCents: 100 })).body.spentCents, 65_350);

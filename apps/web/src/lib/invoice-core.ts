@@ -191,10 +191,19 @@ function eur(cents: number): string {
   return `${cents < 0 ? "-" : ""}€${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}.${fraction}`;
 }
 
-/** The VAT of an invoice or credit note in a few calm words: "€100.00 plus €21.00 VAT". */
-export function describeTax(document: { taxTreatment: string; subtotalCents: number; taxCents: number }): string {
-  if (document.taxTreatment === "vat" || document.taxCents > 0) return `${eur(document.subtotalCents)} plus ${eur(document.taxCents)} VAT`;
-  if (document.taxTreatment === "reverse_charge") return `${eur(document.subtotalCents)}, VAT reverse charged`;
+/**
+ * The VAT of an invoice or credit note in a few calm words: "€100.00 plus €21.00 VAT".
+ * Pass `i18n` (t scoped to tax, eur from the locale's formatters) for another language; English by default.
+ */
+export function describeTax(
+  document: { taxTreatment: string; subtotalCents: number; taxCents: number },
+  i18n?: { t: (key: string, values?: Record<string, string>) => string; eur: (cents: number) => string },
+): string {
+  const money = i18n ? i18n.eur : eur;
+  const kind = document.taxTreatment === "vat" || document.taxCents > 0 ? "vat" : document.taxTreatment === "reverse_charge" ? "reverseCharge" : "none";
+  if (i18n) return i18n.t(kind, { subtotal: money(document.subtotalCents), tax: money(document.taxCents) });
+  if (kind === "vat") return `${eur(document.subtotalCents)} plus ${eur(document.taxCents)} VAT`;
+  if (kind === "reverseCharge") return `${eur(document.subtotalCents)}, VAT reverse charged`;
   return `${eur(document.subtotalCents)}, no VAT charged`;
 }
 

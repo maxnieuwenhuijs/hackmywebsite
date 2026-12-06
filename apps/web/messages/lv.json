@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Redzat no mums nākošu trafiku? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai testē vietnes tikai tiem īpašniekiem, kuri ir pierādījuši domēna kontroli. Ja mūsu skeneris negaidīti parādās jūsu žurnālos, ziņojiet par to šeit, un mēs apturēsim testu.",
+    "principles": {
+      "ownership": {
+        "title": "Tikai ar īpašumtiesību pierādījumu",
+        "text": "Mēs vērtējam domēnu tikai pēc tam, kad tā īpašnieks ir pierādījis kontroli: ar DNS ierakstu, failu vietnē, meta tagu, kodu, kas nosūtīts uz domēna lomas pastkastīti, vai parakstītu pilnvarojumu. Mēs to pārbaudām vēlreiz, kad tests sākas, un saglabājam šo ierakstu katram testam."
+      },
+      "disruption": {
+        "title": "Bez traucējumiem",
+        "text": "Mūsu noteikumi katram novērtējumam: nekādas pakalpojuma atteices (DoS) uzbrukumu, nekādas slodzes testēšanas un nekā, kas maina datus bez īpašnieka skaidras piekrišanas."
+      },
+      "source": {
+        "title": "Viens atpazīstams avots",
+        "text": "Novērtējumi notiek no šajā lapā norādītajām adresēm, lai jūs varētu mūs atpazīt, pievienot atļauto sarakstam vai bloķēt."
+      }
+    },
+    "include": {
+      "ip": "Avota IP adrese, ko redzējāt",
+      "time": "Laiks ar laika joslu",
+      "host": "Hosts vai URL, kas tika skarts",
+      "log": "Viena vai divas žurnāla rindas, ja varat tās kopīgot"
+    },
+    "eyebrow": "Ļaunprātīgas izmantošanas dienests",
+    "title": "Redzat trafiku no hackmywebsite.ai?",
+    "intro": "Mēs testējam vietnes to īpašniekiem pēc viņu pieprasījuma. Ja mūsu skeneris parādās jūsu žurnālos un jūs to negaidījāt, pastāstiet mums. Mēs varam nekavējoties apturēt testu, tas beidzas aptuveni desmit minūšu laikā, un mēs pastāstām, uz kāda pilnvarojuma pamata tas notika.",
+    "whatToSend": "Ko mums nosūtīt",
+    "whatNext": "Kas notiek tālāk",
+    "step1": "Mēs apstiprinām jūsu ziņojuma saņemšanu. Mūsu mērķis ir vienas stundas laikā.",
+    "step2": "Kamēr to izskatām, mēs apturam attiecīgo testu vai aizturam to, pirms tas sākas.",
+    "step3": "Mēs atbildam ar šī hosta pilnvarojuma ierakstu un testa laika logu vai apstiprinām, ka trafiks nebija mūsu.",
+    "howWeWork": "Kā mēs strādājam",
+    "addresses": "Mūsu skenera adreses",
+    "rangesIntro": "Novērtējuma trafiks nāk tikai no šiem diapazoniem. Vai jūs pasūtījāt testu? Pievienojiet tos atļauto sarakstam savā ugunsmūrī vai WAF, lai novērtējums netiktu pārtraukts.",
+    "range": "Diapazons",
+    "reverseDns": "Reversais DNS",
+    "region": "Reģions",
+    "notSet": "nav iestatīts",
+    "noRanges": "Mūsu īpašais skenera diapazons tiks publicēts šajā lapā pirms pirmā produkcijas novērtējuma sākuma.",
+    "ordered": "Vai jūs pasūtījāt šo novērtējumu?",
+    "orderedText": "Sekojiet testam tiešraidē portālā. Jūs redzat, ko dara aģenti un kad ziņojums ir aizzīmogots.",
+    "openPortal": "Atvērt portālu"
+  },
+  "languagePicker": {
+    "label": "Valoda: {language}",
+    "list": "Izvēlieties valodu",
+    "search": "Meklēt valodu",
+    "none": "Valoda nav atrasta"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Fiksētas cenas drošības testi jums piederošai vietnei, ko veic specializēti aģenti. Saņemiet ar pierādījumiem pamatotus atradumus un aizzīmogotu ziņojumu, ko varat atvērt tikai jūs.",
+    "ogDescription": "Aģentu veikti drošības novērtējumi par fiksētu cenu katrai paketei, ar pārbaudītām īpašumtiesībām un aizzīmogotu ziņojumu, kas tiek piegādāts ar 48 stundu kodu."
+  },
+  "footer": {
+    "tagline": "Tikai pilnvaroti novērtējumi. Īpašumtiesības tiek pārbaudītas pirms testa sākuma.",
+    "pricing": "Cenas",
+    "start": "Sākt",
+    "signIn": "Pierakstīties",
+    "reportAbuse": "Ziņot par ļaunprātīgu izmantošanu",
+    "contact": "Kontakti"
+  },
+  "siteHeader": {
+    "sampleReport": "Ziņojuma paraugs",
+    "pricing": "Cenas",
+    "signIn": "Pierakstīties",
+    "start": "Sākt"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "pārskats",
+        "assessments": "novērtējumi",
+        "domains": "domēni",
+        "wallet": "maks",
+        "reportKey": "ziņojuma atslēga",
+        "notifications": "paziņojumi",
+        "account": "konts"
+      },
+      "admin": "Administrēšana",
+      "onYourSide": "Mēs esam jūsu pusē",
+      "onYourSideBody": "Mēs testējam tikai to, ko jūs pierādāt kā savu, un tikai jūs varat atvērt ziņojumu.",
+      "sampleReport": "Kā izskatās ziņojums",
+      "questions": "Jautājumi? {email}",
+      "signOut": "Izrakstīties",
+      "authorizedOnly": "Tikai pilnvaroti novērtējumi",
+      "notifications": "Paziņojumi",
+      "new": "Jauns"
+    },
+    "notifications": {
+      "eyebrow": "Paziņojumi",
+      "title": "Kas mainījās.",
+      "intro": "Rindas atjauninājumi, kopsavilkumi un paziņojumi par ziņojumiem. Svarīgākie ziņojumi tiek nosūtīti arī uz jūsu konta e-pastu. Piegādes kods šeit nekad netiek rādīts: tas tiek sūtīts tikai pa e-pastu.",
+      "markAllRead": "Atzīmēt visus kā izlasītus",
+      "explainer": {
+        "title": "Par ko mēs jums paziņojam",
+        "queuedTitle": "Rindā",
+        "queuedText": "Jūsu vieta rindā un aptuvenais sākums, tiklīdz ievietojat testu rindā.",
+        "startedTitle": "Tests sākts",
+        "startedText": "Darbinieks ir paņēmis jūsu novērtējumu. No šī brīža varat sekot spietam tiešraidē.",
+        "progressTitle": "Progresa atjauninājums gatavs",
+        "progressText": "Īss, provizorisks atjauninājums katru reizi, kad budžets pārsniedz kādu slieksni.",
+        "reportTitle": "Ziņojums gatavs",
+        "reportText": "Jūsu aizzīmogotais ziņojums gaida. 48 stundu kods tā atvēršanai pienāk pa e-pastu.",
+        "note": "Mēs jums paziņojam arī tad, ja tests neizdodas, beidzas bez izmantojama rezultāta vai tiek atcelts, un ja tas nevar sākties, jo domēns jāpārbauda atkārtoti vai trūkst ziņojuma paroles frāzes."
+      },
+      "emptyTitle": "Pagaidām nekā",
+      "emptyText": "Mēs jums paziņosim, kad tests sāksies vai būs gatavs progresa atjauninājums."
+    },
+    "reportKey": {
+      "eyebrow": "Piekļuve ziņojumam",
+      "title": "Jūsu ziņojuma atslēga.",
+      "intro": "Katrs gala ziņojums tiek šifrēts ar šo atslēgu, pirms portāls to saglabā, un atšifrēts tikai jūsu pārlūkā. Portāls glabā aizzīmogoto ziņojumu un jūsu atslēgu bloķētā veidā. Tas neglabā jūsu paroles frāzi.",
+      "explainer": {
+        "title": "Kāpēc paroles frāze un ko tā aizsargā",
+        "makeTitle": "Jūsu pārlūks izveido atslēgu",
+        "makeText": "Atslēgu pāris tiek izveidots šajā ierīcē. Privātā daļa nekad to neatstāj nešifrētā veidā.",
+        "lockTitle": "Bloķēta ar jūsu paroles frāzi",
+        "lockText": "Pirms saglabāšanas privātā atslēga tiek šifrēta ar paroles frāzi, ko zināt tikai jūs.",
+        "staffTitle": "Darbinieki nevar atvērt ziņojumu",
+        "staffText": "Gala ziņojums ir aizzīmogots ar jūsu atslēgu. Darbinieki un atbalsts var rīkoties ar aizzīmogoto failu, bet nevar to izlasīt.",
+        "note": "Aizzīmogotais ziņojums ir pilnais ziņojums ar pierādījumiem. Īsie tiešraides atradumi un progresa atjauninājumi, ko redzat testa lapā, nav aizzīmogoti: portāls tos glabā, lai tos jums parādītu. Paroles frāzi nevar atiestatīt. Ja to pazaudējat, ar šo atslēgu aizzīmogotie ziņojumi paliek slēgti, un jūs varat nomainīt atslēgu nākamajiem ziņojumiem."
+      },
+      "dashboard": "Pārskats",
+      "assessments": "Novērtējumi",
+      "setup": {
+        "strengthEmpty": "Vismaz 12 rakstzīmes. Vislabāk der daži nesaistīti vārdi.",
+        "placeholderFirst": "Vismaz 12 rakstzīmes",
+        "placeholderSecond": "Tā pati paroles frāze",
+        "noMatch": "Abas paroles frāzes nesakrīt.",
+        "noWebCrypto": "Šis pārlūks neatbalsta WebCrypto. Izmantojiet jaunāku pārlūku ar HTTPS.",
+        "alreadyConfigured": "Šim kontam jau ir ziņojuma atslēga ({keyId}), kas izveidota citā cilnē vai citā ierīcē. Tikko ievadītā paroles frāze netika saglabāta. Izmantojiet šīs atslēgas paroles frāzi vai nomainiet atslēgu zemāk.",
+        "couldNotSave": "Neizdevās saglabāt ziņojuma atslēgu.",
+        "couldNotCreate": "Neizdevās izveidot ziņojuma atslēgu.",
+        "createTitle": "Izveidojiet savu ziņojuma paroles frāzi",
+        "createIntro": "Pārlūks ģenerē atslēgu pāri. Privātā atslēga tiek šifrēta ar jūsu paroles frāzi, pirms tā atstāj šo ierīci. Serveris var glabāt šifrēto atslēgu, bet nevar atvērt ziņojumu.",
+        "passphrase": "Paroles frāze",
+        "repeatPassphrase": "Atkārtojiet paroles frāzi",
+        "noReset": "Paroles frāzi nevar atiestatīt. Ja to pazaudējat, ar šo atslēgu aizzīmogotie ziņojumi paliek slēgti. Glabājiet to paroļu pārvaldniekā un pēc šī soļa lejupielādējiet atkopšanas komplektu: ar komplektu un paroles frāzi varat atvērt ziņojumu jebkurā ierīcē.",
+        "generating": "Ģenerē atslēgu...",
+        "create": "Izveidot ziņojuma atslēgu",
+        "readyTitle": "Ziņojuma atslēga ir gatava",
+        "readyText": "Jaunie šī konta gala ziņojumi tiek aizzīmogoti ar šo atslēgu. Glabājiet savu paroles frāzi drošībā. Mēs to nevaram atgūt.",
+        "keyId": "atslēgas ID {keyId}",
+        "created": "Izveidota {date} · ar to {count, plural, zero {aizzīmogoti # ziņojumi} one {aizzīmogots # ziņojums} other {aizzīmogoti # ziņojumi}}",
+        "downloadKit": "Lejupielādēt atkopšanas komplektu",
+        "kitText": "Atkopšanas komplektā ir šifrētā privātā atslēga un tās iestatījumi. Tajā nav jūsu paroles frāzes. Ar komplektu un paroles frāzi varat atvērt ziņojumu ierīcē, kurā neesat pierakstījies. Glabājiet tos atsevišķi.",
+        "earlierTitle": "Iepriekšējās atslēgas",
+        "earlierText": "Ziņojumi, kas aizzīmogoti ar iepriekšēju atslēgu, joprojām atveras ar tās atslēgas paroles frāzi. Ar šīm atslēgām vairs nekas netiek aizzīmogots.",
+        "replaced": "Nomainīta {date} · ar to {count, plural, zero {aizzīmogoti # ziņojumi} one {aizzīmogots # ziņojums} other {aizzīmogoti # ziņojumi}}",
+        "kitFor": "Komplekts atslēgai {keyId}",
+        "wasReplaced": "Ziņojuma atslēga tika nomainīta. Jaunie ziņojumi tiek aizzīmogoti ar {newKeyId}. Iepriekš aizzīmogotie ziņojumi paliek aizzīmogoti ar {oldKeyId} un atveras ar tās paroles frāzi. Lejupielādējiet jauno atkopšanas komplektu tagad.",
+        "kitCurrent": "Šis komplekts pieder jūsu pašreizējai atslēgai ({keyId}).",
+        "kitEarlier": "Šis komplekts pieder šī konta iepriekšējai atslēgai ({keyId}).",
+        "kitOther": "Šis komplekts ir atslēgai {keyId}, kas nav šī konta atslēga.",
+        "fileUnreadable": "Šo failu neizdevās nolasīt.",
+        "typeToCheck": "Ievadiet paroles frāzi, kuru vēlaties pārbaudīt.",
+        "checkOk": "Pareizi. Šī paroles frāze atver atslēgu {keyId}.",
+        "checkWrong": "Tā nav atslēgas {keyId} paroles frāze.",
+        "checkFailed": "Pārbaudi šajā pārlūkā nevarēja veikt.",
+        "checkTitle": "Pārbaudiet savu paroles frāzi vai atkopšanas komplektu",
+        "checkIntro": "Pārliecinieties, ka joprojām zināt paroles frāzi, pirms tā jums būs vajadzīga. Pārbaude notiek šajā pārlūkā: nekas netiek nosūtīts, un atkopšanas komplekta fails netiek augšupielādēts.",
+        "checkPassphrase": "Pārbaudāmā paroles frāze",
+        "checkKit": "Pārbaudāmais atkopšanas komplekts (neobligāti)",
+        "checking": "Pārbauda...",
+        "checkButton": "Pārbaudīt paroles frāzi",
+        "tickBox": "Atzīmējiet rūtiņu, lai apstiprinātu, ka saprotat, kas notiek ar ziņojumiem, kas aizzīmogoti ar pašreizējo atslēgu.",
+        "couldNotReplace": "Neizdevās nomainīt ziņojuma atslēgu.",
+        "replaceTitle": "Pazaudējāt paroles frāzi? Nomainiet ziņojuma atslēgu",
+        "replaceText1": "Jauna atslēga ar jaunu paroles frāzi turpmāk pārņem visus ziņojumus. Pašreizējā atslēga ({keyId}) tiek atsaukta un paliek sarakstā zem iepriekšējām atslēgām.",
+        "replaceText2": "Ziņojumi, kas jau aizzīmogoti ar pašreizējo atslēgu ({count}), netiek pārcelti uz jauno atslēgu. Tie atveras tikai ar pašreizējās atslēgas paroles frāzi. Ja šī paroles frāze ir pazaudēta, šie ziņojumi paliek slēgti: neviens to nevar atiestatīt, arī mēs ne.",
+        "activeRuns": "Jums ir {count, plural, zero {# novērtējumu} one {# novērtējums} other {# novērtējumi}} rindā vai procesā. To ziņojumi tiks aizzīmogoti ar to atslēgu, kas būs pašreizējā, kad tests beigsies.",
+        "newPassphrase": "Jaunā paroles frāze",
+        "repeatNewPassphrase": "Atkārtojiet jauno paroles frāzi",
+        "understand": "Es saprotu, ka ziņojumus, kas aizzīmogoti ar pašreizējo atslēgu, nevar atvērt ar jauno paroles frāzi.",
+        "replaceButton": "Nomainīt ziņojuma atslēgu",
+        "strength": {
+          "label": {
+            "0": "Pārāk vāja",
+            "1": "Pieņemama",
+            "2": "Laba",
+            "3": "Spēcīga"
+          },
+          "hint": {
+            "short": "Izmantojiet vismaz 12 rakstzīmes. Garāka frāze ir labāka.",
+            "repetitive": "Pārāk daudz atkārtojumu. Izmantojiet vairākus dažādus vārdus.",
+            "pattern": "Tas atkārto vienu īsu rakstu. Izmantojiet vairākus dažādus vārdus.",
+            "guessable": "Pārāk viegli uzminēt. Izmantojiet dažus nesaistītus vārdus, nevis bieži lietotu vārdu ar cipariem.",
+            "sequence": "Tā ir tastatūras vai skaitīšanas secība. Izmantojiet vairākus dažādus vārdus.",
+            "more": "Pievienojiet vairāk rakstzīmju vai vēl vienu vārdu.",
+            "acceptable": "Derēs. Vēl viens vārds to padarīs daudz spēcīgāku.",
+            "good": "Labs garums. Glabājiet to paroļu pārvaldniekā.",
+            "strong": "Spēcīga paroles frāze. Glabājiet to paroļu pārvaldniekā."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Mēs nosūtījām apstiprinājuma saiti uz jauno adresi. Atveriet to, lai apstiprinātu, ka adrese ir jūsu.",
+        "emailCancelled": "Jūsu pierakstīšanās adreses maiņa ir atcelta. Nekas netika mainīts.",
+        "deleteRequested": "Jūsu konta dzēšana ir ieplānota. Mēs nosūtījām datumu uz jūsu adresi.",
+        "deleteCancelled": "Dzēšana ir atcelta. Jūsu konts paliek kā bijis."
+      },
+      "errors": {
+        "emailInvalid": "Ievadiet derīgu e-pasta adresi.",
+        "emailSame": "Tā jau ir jūsu konta pierakstīšanās adrese.",
+        "emailStaffAccount": "Šis ir darbinieka konts. Tā adrese seko darbinieku sarakstiem un šeit netiek mainīta.",
+        "emailLimit": "Pēdējās 24 stundās pieprasīts pārāk daudz adreses maiņu. Mēģiniet vēlreiz rīt.",
+        "emailNoAddress": "Jūsu kontam nav adreses, ko mainīt.",
+        "emailUndeliverable": "Mēs nesūtām e-pastu uz šo adresi: iepriekšējie e-pasti uz to tika atgriezti vai atzīmēti kā nevēlami. Izvēlieties citu adresi.",
+        "emailNone": "Nav adreses maiņas, ko atcelt.",
+        "emailClosing": "Jūsu konta dzēšana ir ieplānota, tāpēc tā adrese netiek mainīta. Vispirms atceliet dzēšanu.",
+        "deleteConfirm": "Vispirms atzīmējiet rūtiņu.",
+        "deleteStaffAccount": "Šis ir darbinieka konts. Tas tiek izņemts no darbinieku sarakstiem, nevis dzēsts šeit.",
+        "deleteFailed": "Dzēšanu neizdevās ieplānot. Mēģiniet vēlreiz pēc brīža.",
+        "deleteNone": "Nav dzēšanas, ko atcelt."
+      },
+      "waiting": {
+        "newTitle": "Gaida jūsu jauno adresi",
+        "newText": "Mēs nosūtījām apstiprinājuma saiti uz {newEmail}. Atveriet to, lai apstiprinātu, ka adrese ir jūsu. Saite darbojas {hours} stundas.",
+        "oldTitle": "Gaida jūsu pašreizējo adresi",
+        "oldText": "Mūsu darbinieki reģistrēja maiņu uz {newEmail}, un jaunā adrese ir apstiprināta. Apstipriniet maiņu ar saiti, ko nosūtījām uz {oldEmail}.",
+        "bothTitle": "Gaida abas adreses",
+        "bothText": "Mūsu darbinieki reģistrēja maiņu uz {newEmail}. Apstipriniet to ar saiti, ko nosūtījām uz {oldEmail}, un apstipriniet jauno adresi ar saiti, ko uz to nosūtījām.",
+        "readyTitle": "Gaida mūsu darbiniekus",
+        "readyText": "Abas adreses ir apstiprinātas. Tālāk izmaiņu pabeigs mūsu darbinieki. Kad tas būs izdarīts, jūs saņemsiet e-pastu uz abām adresēm."
+      },
+      "eyebrow": "Konts",
+      "title": "Jūsu konts.",
+      "intro": "Adrese, ar kuru pierakstāties un uz kuru tiek sūtītas pierakstīšanās saites, paziņojumi un ziņojumu kodi, kā arī jūsu konta dzēšana.",
+      "signInAddress": "Pierakstīšanās adrese",
+      "youSignInWith": "Jūs pierakstāties ar",
+      "closingAddress": "Jūsu konta dzēšana ir ieplānota, tāpēc tā adrese netiek mainīta. Atceliet dzēšanu zemāk, lai to mainītu.",
+      "lapsesOn": "Ja tas netiks pabeigts, pieprasījums zaudēs spēku {date}.",
+      "cancelChange": "Atcelt maiņu",
+      "lapsed": "Jūsu pieprasījums mainīt adresi uz {newEmail} zaudēja spēku, pirms tika pabeigts. Pieprasiet vēlreiz zemāk, ja maiņa joprojām vajadzīga.",
+      "useAnother": "Izmantot citu adresi",
+      "newAddress": "Jaunā pierakstīšanās adrese",
+      "sendLink": "Sūtīt apstiprinājuma saiti",
+      "rules": {
+        "link": "Mēs nosūtām saiti uz jauno adresi. Tās atvēršana un pogas Apstiprināt nospiešana pierāda, ka adrese ir jūsu. Saite darbojas {hours} stundas.",
+        "replaces": "Jauna adrese aizstāj iepriekš pieprasīto maiņu, un tās saite pārstāj darboties.",
+        "staff": "Pēc tam izmaiņu pabeidz mūsu darbinieki. Līdz tam nekas nemainās, un jūs pierakstāties kā līdz šim.",
+        "sessions": "Kad tas ir izdarīts, visas jūsu konta sesijas beidzas, un jūs pierakstāties vēlreiz ar jauno adresi. Jūsu atlikums, domēni, testi, ziņojumi un rēķini paliek kontā.",
+        "invoices": "Jau izrakstītie rēķini nemainās. Nākamais papildinājums izmanto norēķinu datus, ko ievadāt norēķinoties."
+      },
+      "deleteTitle": "Dzēst kontu",
+      "completing": "Jūsu konts tagad tiek dzēsts.",
+      "scheduled": "Jūsu konta dzēšana ir ieplānota {date}. Pierakstieties pirms tam, lai to atceltu.",
+      "untilThen": "Līdz tam nekas netiek dzēsts, un jauni novērtējumi un papildinājumi ir apturēti. Mūsu darbinieki pārbauda atvērtos testus, ļaunprātīgas izmantošanas gadījumus un rēķinus un lemj par neizmantoto kredītu. Lejupielādējiet ziņojumus, kurus vēlaties saglabāt, pirms šī datuma.",
+      "cancelDeletion": "Atcelt dzēšanu",
+      "deletedAfter": "Jūsu konts tiek dzēsts {days} dienas pēc pieprasījuma. Līdz tam nekas netiek dzēsts, un jūs varat to atcelt šeit.",
+      "beforeDeletion": "Pirms dzēšanas mūsu darbinieki pārbauda atvērtos testus, ļaunprātīgas izmantošanas gadījumus un rēķinus un lemj par neizmantoto kredītu: iegādāts kredīts {amount} vai vairāk tiek atgriezts uz jūsu karti, ja nav atvērta ļaunprātīgas izmantošanas gadījuma, citādi tas tiek zaudēts.",
+      "deleted": "Dzēsts: jūsu domēni, testi, ziņojumi un ziņojumu atslēgas, kā arī jūsu konta personas dati. Vispirms lejupielādējiet ziņojumus, kurus vēlaties saglabāt.",
+      "kept": "Saglabāts: rēķini, kredītrēķini un virsgrāmata {taxYears} gadus nodokļu likuma dēļ, un drošības ieraksti, piemēram, īpašumtiesību pierādījumi un testu pilnvarojumi, {securityYears} gadus.",
+      "confirmDelete": "Es vēlos, lai mans konts tiktu dzēsts."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Ievadiet summu vismaz €50.",
+        "max": "Viens papildinājums var būt ne vairāk kā €100 000.",
+        "rate": "Pārāk daudz papildināšanas mēģinājumu. Mēģiniet vēlreiz pēc dažām minūtēm.",
+        "payments": "Maksājumi pašlaik nav pieejami. Nekas netika iekasēts.",
+        "checkout": "Neizdevās sākt norēķināšanos. Nekas netika iekasēts. Mēģiniet vēlreiz pēc brīža.",
+        "deletion": "Jūsu konta dzēšana ir ieplānota, tāpēc kredītu nevar pievienot. Atceliet dzēšanu savā Konta lapā, lai pievienotu kredītu.",
+        "generic": "Tas neizdevās. Nekas netika iekasēts."
+      },
+      "banner": {
+        "added": "Atlikums pievienots. Tagad varat sākt novērtējumu.",
+        "cancelled": "Norēķināšanās atcelta. Nekas netika iekasēts.",
+        "stillWaiting": "Mēs joprojām gaidām, kad maksājumu pakalpojumu sniedzējs apstiprinās šo maksājumu. Jūs saņemsiet paziņojumu, tiklīdz atlikums būs pievienots. Pirms tam nekas netiek pievienots.",
+        "confirming": "Apstiprinām jūsu maksājumu ar maksājumu pakalpojumu sniedzēju. Šī lapa atsvaidzinās pati.",
+        "failed": "Šis maksājums netika pabeigts. Jūsu atlikumam nekas netika pievienots."
+      },
+      "providerDev": "Izstrādes maksājums ir ieslēgts.",
+      "providerStripe": "Droša norēķināšanās ar Stripe.",
+      "providerNone": "Maksājumi pašlaik nav pieejami.",
+      "eyebrow": "Maks",
+      "title": "Jūsu atlikums.",
+      "intro": "Papildiniet atlikumu un sāciet testus no tā, katru par fiksētu cenu. Jūsu atlikumā ir arī tas, kas atgriežas: kredīts no tīra rezultāta un tas, ko apturēts vai daļējs tests neizmantoja. Ja jūsu atlikums nesedz cenu, par šo testu jūs maksājat norēķinoties. Katrai zemāk norādītajai kredīta daļai ir redzams derīguma termiņš.",
+      "explainer": {
+        "title": "Kur aiziet jūsu nauda",
+        "payTitle": "Maksājiet par katru testu",
+        "payText": "Izvēlieties paketi sadaļā Jauns novērtējums. Ja jūsu atlikums nesedz tās cenu, jūs maksājat par šo testu norēķinoties, bez PVN, un tam ir savs rēķins.",
+        "holdTitle": "Rezervācija",
+        "holdText": "Kad tests tiek ievietots rindā, tā paketes cena tiek rezervēta. Tests nekad nevar maksāt vairāk par to.",
+        "releaseTitle": "Atbrīvošana",
+        "releaseText": "Kad tests beidzas, rezervācija tiek atbrīvota un maksa tiek iekasēta: cena par pabeigtu testu, paveiktais darbs par daļēju vai jūsu apturētu testu. Tests, kas neizdodas mūsu pusē, neko nemaksā.",
+        "cleanTitle": "Tīrs rezultāts",
+        "cleanText": "Kad tests atgriežas tīrs, mēs paturam mazāko no maksas un €50, un pārējo atgriežam jūsu atlikumā. Kredītu virs €250 pirms pievienošanas pārbauda mūsu komanda.",
+        "cleanRuleTitle": "Kas skaitās tīrs.",
+        "cleanRule": "Tests tiek pabeigts ar aizzīmogotu ziņojumu, pārklājums ir pilnīgs, nav apstiprināts neviens vidējas vai augstākas nopietnības atradums un nav aizdomu par augstas vai kritiskas nopietnības atradumu. Nezināmas nopietnības atradums skaitās vidējs, un nezināma statusa atradums skaitās apstiprināts.",
+        "topupTitle": "Papildināšana.",
+        "topup": "Papildināšana nav obligāta: pievienojiet kredītu no €50, bez PVN, un testi sāksies no tā. Katru papildinājumu var izmantot 42 dienas. Tas, kas paliek pāri, pēc tam zaudē derīgumu.",
+        "expiryTitle": "Kad kredīts zaudē derīgumu.",
+        "expiry": "Kredīts zaudē derīgumu 42 dienas pēc pievienošanas, un maksa izmanto to kredītu, kura derīgums beidzas vispirms. Kredīts, kas rezervēts rindā esošam vai notiekošam testam, nezaudē derīgumu, pirms šis tests nav norēķināts. Tas, kas atgriežas no rezervācijas, kad tā 42 dienas ir beigušās vai beidzas 7 dienu laikā, paliek derīgs 7 dienas pēc testa beigām, un jūs saņemat paziņojumu ar šo datumu. Par citu kredītu tiek atgādināts 12 un 4 dienas pirms derīguma beigām."
+      },
+      "underReview": "Tīra rezultāta kredītu {amount} pārbauda mūsu komanda. Jūs saņemsiet paziņojumu, kad būs pieņemts lēmums.",
+      "availableNow": "Pieejams tagad",
+      "balance": "Atlikums {amount}",
+      "held": "Rezervēts {amount}",
+      "choosePackage": "Izvēlēties paketi",
+      "payWhenStart": "Tests sākas no jūsu atlikuma, ja tas sedz cenu. Citādi par testu jūs maksājat norēķinoties.",
+      "topupOptional": "Papildināt, neobligāti",
+      "vatNote": "Summas norādītas bez PVN. Ja piemērojams PVN, Stripe to pievieno norēķinoties, un jūsu atlikumā nonāk jūsu izvēlētā summa.",
+      "add": "Pievienot {amount}",
+      "customAmount": "Cita summa (EUR)",
+      "customAmountVat": "Cita summa (EUR), bez PVN",
+      "addBalance": "Pievienot atlikumu",
+      "minimum": "Minimums {amount}.",
+      "stripeInvoiceNote": "Stripe izraksta rēķinu par katru maksājumu, testu vai papildinājumu, un tie ir redzami sadaļā Rēķini. Uzņēmums var ievadīt savu PVN numuru norēķinoties.",
+      "creditLots": "Kredīta daļas",
+      "expiryLabel": "42 dienu derīgums",
+      "allUsed": "Viss kredīts ir izmantots.",
+      "noLots": "Vēl nav kredīta daļu.",
+      "left": "Atlikuši {amount}",
+      "keptLot": "atgriezās no testa, derīgs 7 dienas no tā brīža",
+      "fromAmount": "no {amount}",
+      "expires": "derīgs līdz {date}",
+      "pastDate": "termiņš pagājis kopš {date}",
+      "keptForRun": "paturēts jūsu aktīvajam testam",
+      "daysLeft": "{count, plural, zero {atlikušas # dienas} one {atlikusi # diena} other {atlikušas # dienas}}",
+      "ledgerTitle": "Virsgrāmata",
+      "entries": "{count, plural, zero {# ierakstu} one {# ieraksts} other {# ieraksti}}, jaunākie vispirms",
+      "noTransactions": "Vēl nav darījumu.",
+      "noEntriesPage": "Šajā lapā nav ierakstu.",
+      "runFor": "tests: {host}",
+      "availableAfter": "pieejams pēc tam: {amount}",
+      "ledgerPages": "Virsgrāmatas lapas",
+      "page": "Lapa {page} no {pages}",
+      "newer": "Jaunāki",
+      "older": "Vecāki",
+      "questionsTitle": "Jautājumi par maksu?",
+      "questionsBefore": "Katrs maksājums, papildinājums, rezervācija, atbrīvošana, maksa un atmaksa ir virsgrāmatā ar saiti uz tā testu. Summas kopā veido pieejamo atlikumu. Ja kaut kas nesakrīt, rakstiet uz",
+      "questionsAfter": "un mēs to izskatīsim kopā ar jums.",
+      "paymentHistory": "Maksājumu vēsture",
+      "noPayments": "Vēl nav maksājumu.",
+      "receipt": "Kvīts",
+      "finishPayment": "Pabeigt maksājumu",
+      "invoicesTitle": "Rēķini",
+      "invoicesIntro": "Stripe izraksta rēķinu par katru karšu maksājumu, vienu par katru testu vai papildinājumu, un kredītrēķinu par katru atmaksu uz jūsu karti. Kopsumma ietver PVN, ja tas piemērojams; jūsu atlikumā redzama summa bez tā.",
+      "noInvoices": "Vēl nav rēķinu.",
+      "viewInvoice": "Skatīt rēķinu {number}",
+      "view": "Skatīt",
+      "pdfInvoice": "Rēķina {number} PDF",
+      "creditNote": "Kredītrēķins, {date} · {tax}, atpakaļ uz jūsu karti",
+      "pdfCreditNote": "Kredītrēķina {number} PDF",
+      "ledger": {
+        "paymentFor": "Maksājums par: {test}",
+        "topupDev": "Papildinājums ar lokālo izstrādes pakalpojumu sniedzēju",
+        "topup": "Papildinājums",
+        "hold": "Cena rezervēta testam",
+        "releaseGrace": "Rezervācija atbrīvota: {amount} no tās paliek derīgi līdz {date}",
+        "release": "Rezervācija atbrīvota",
+        "chargeStopped": "Iekasēts par darbu, kas paveikts pirms testa apturēšanas",
+        "charge": "Iekasēts par testu",
+        "clean": "Tīrs rezultāts: maksa atgriezta",
+        "expiry": "Neizmantotais kredīts zaudēja derīgumu pēc 42 dienām",
+        "refundDispute": "Izņemts kartes strīda dēļ",
+        "refundProvider": "Maksājumu pakalpojumu sniedzējs atmaksāja uz jūsu karti",
+        "refundRemoved": "Neizmantotais kredīts noņemts",
+        "refund": "Atmaksāts uz jūsu karti",
+        "refundFailed": "Atmaksu neizdevās nosūtīt: kredīts atgriezts",
+        "disputeWon": "Kartes strīds slēgts jums par labu: kredīts atgriezts",
+        "adjustmentReason": "Atbalsta dienesta korekcija: {reason}",
+        "adjustment": "Atbalsta dienesta korekcija",
+        "payment": {
+          "partlyRefunded": "Apmaksāts, daļēji atmaksāts",
+          "paid": "Apmaksāts",
+          "refunded": "Atmaksāts",
+          "pending": "Vēl nav apmaksāts",
+          "cancelled": "Atcelts",
+          "expired": "Beidzies, nav apmaksāts",
+          "notCompleted": "Nav pabeigts"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Ievadiet summu vismaz {min}.",
+        "errorMax": "Viens papildinājums var būt ne vairāk kā {max}.",
+        "cleanText": "Ja palaišana atgriežas tīra, mēs paturam mazāko no maksas un {keep} un atlikušo atgriežam jūsu atlikumā. Kredītu virs {review} pirms pievienošanas pārbauda mūsu komanda.",
+        "topup": "Papildinājums nav obligāts: pievienojiet kredītu no {min} bez PVN, un testi sāksies no tā. Katru papildinājumu var izmantot 42 dienas. Pēc tam atlikušais zaudē derīgumu."
+      },
+      "lotSource": {
+        "stripe": "Maksājums ar karti",
+        "dev": "Dev",
+        "mock": "Tests",
+        "clean_credit": "Kredīts par tīru rezultātu",
+        "refund_reversal": "Atmaksa atcelta",
+        "dispute_won": "Strīds uzvarēts",
+        "adjustment": "Korekcija"
+      },
+      "entryKind": {
+        "TOPUP": "Papildināšana",
+        "HOLD": "Rezervācija",
+        "CHARGE": "Norakstīšana",
+        "RELEASE": "Atbrīvošana",
+        "CLEAN_CREDIT": "Kredīts par tīru rezultātu",
+        "REFUND": "Atmaksa",
+        "EXPIRY": "Termiņa beigas",
+        "ADJUSTMENT": "Korekcija"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Ievadiet domēna nosaukumu, piemēram, example.com.",
+        "invalid": "Tas nav derīgs domēna nosaukums. Ievadiet to šādi: example.com.",
+        "port": "Ievadiet domēnu bez porta. Novērtējumi izmanto HTTPS standarta portā.",
+        "ip": "IP adreses netiek pieņemtas. Ievadiet domēna nosaukumu.",
+        "single-label": "Ievadiet pilnu domēna nosaukumu, piemēram, example.com.",
+        "local": "Lokāli un iekšēji nosaukumi netiek pieņemti. Ievadiet publisku domēnu.",
+        "suffix": "Tas ir publisks sufikss, ko koplieto daudzas vietnes, nevis jūsu domēns. Ievadiet savu domēnu.",
+        "government": "Valdības un militārie domēni netiek pieņemti.",
+        "too-long": "Šis hosta nosaukums ir pārāk garš.",
+        "private": "Šis hosts norāda uz privātu vai rezervētu adresi. Pārbaudīt un testēt var tikai vietnes ar publisku adresi. Novirziet domēnu un tā www formu uz publisku adresi, tad mēģiniet vēlreiz.",
+        "limit": "Šis konts ir sasniedzis maksimumu: 50 domēni. Noņemiet domēnu, kas vairs nav vajadzīgs, lai atbrīvotu vietu.",
+        "limit-rows": "Šajā kontā pievienots un noņemts pārāk daudz domēnu. Sazinieties ar atbalstu, un mēs atbrīvosim vietu.",
+        "in-use": "Šim domēnam ir novērtējums, kas ir rindā, notiek vai gaida. Atceliet to vai pagaidiet, līdz tas beidzas, tad noņemiet domēnu.",
+        "domain": "Šis domēns nav jūsu kontā.",
+        "method": "Šī pārbaudes metode nav pieejama.",
+        "host": "Šis hosta nosaukums vairs netiek pieņemts. Sazinieties ar atbalstu, ja domājat, ka tā ir kļūda.",
+        "rate": "Pārāk daudz mēģinājumu īsā laikā. Pagaidiet dažas minūtes un mēģiniet vēlreiz.",
+        "lookup": "Pašlaik nevarējām to atrast DNS. Nekas netika izlemts. Mēģiniet vēlreiz pēc minūtes.",
+        "no-address": "Šim hostam DNS nav adreses, tāpēc nav vietnes, ko pārbaudīt. Tā vietā izmantojiet DNS ierakstu vai lomas pastkastīti.",
+        "https-refused": "Mēs nevarējām izveidot savienojumu ar vietni caur HTTPS ne domēnā, ne tā www formā. Failam un meta tagam vajadzīga vietne, kas atbild caur HTTPS ar derīgu sertifikātu. Ja vietnei nav HTTPS, izmantojiet DNS ierakstu.",
+        "https-timeout": "Vietne laikus neatbildēja caur HTTPS ne domēnā, ne tā www formā. Ja vietnei nav HTTPS vai ugunsmūris neielaiž mūsu pieprasījumu, izmantojiet DNS ierakstu.",
+        "unreachable": "Mēs nevarējām sasniegt vietni caur HTTPS. Ja vietnei nav HTTPS, izmantojiet DNS ierakstu.",
+        "tls": "Vietnes HTTPS sertifikāts netika pieņemts, tāpēc mēs nevarējām to pārbaudīt. Izlabojiet sertifikātu vai izmantojiet DNS ierakstu.",
+        "redirect": "Vietne novirza uz adresi, kurai mēs nesekojam. Mēs sekojam tikai novirzīšanām uz to pašu hostu vai tā www formu, caur HTTPS standarta portā.",
+        "redirect-insecure": "Vietne novirza uz adresi bez HTTPS. Mēs sekojam tikai novirzīšanām, kas paliek HTTPS.",
+        "redirect-many": "Vietne novirza vairāk nekā trīs reizes pēc kārtas. Tur mēs apstājamies.",
+        "redirect-bad": "Vietne atbildēja ar novirzīšanu, kurā nav adreses, ko varam nolasīt.",
+        "server": "Vietne atbildēja ar servera kļūdu. Nekas netika izlemts. Mēģiniet vēlreiz pēc minūtes.",
+        "dns-missing": "Pie šī nosaukuma vēl neatradām TXT ierakstu. DNS izmaiņas var aizņemt kādu laiku. Vērtība paliek tā pati, tāpēc varat pārbaudīt vēlreiz vēlāk.",
+        "dns-mismatch": "Pie šī nosaukuma ir TXT ieraksts, bet ne ar jūsu vērtību. Nokopējiet vērtību precīzi, kā parādīts.",
+        "file-blocked": "Vietne noraidīja mūsu faila pieprasījumu. Visticamāk, ugunsmūris vai botu aizsardzība mūs atraida. Ielaidiet mūsu pieprasījumu vai izmantojiet DNS ierakstu.",
+        "file-missing": "Vietne atbildēja, ka šajā adresē faila nav. Tam jābūt pieejamam caur HTTPS ar statusu 200.",
+        "file-status": "Vietne neatbildēja uz mūsu faila pieprasījumu ar statusu 200.",
+        "file-mismatch": "Mēs atradām failu, bet jūsu vērtība tajā nav atsevišķā rindā.",
+        "meta-blocked": "Vietne noraidīja mūsu sākumlapas pieprasījumu. Visticamāk, ugunsmūris vai botu aizsardzība mūs atraida. Ielaidiet mūsu pieprasījumu vai izmantojiet DNS ierakstu.",
+        "meta-status": "Sākumlapa neatbildēja ar statusu 200.",
+        "meta-missing": "Sākumlapas head sadaļā neatradām hackmywebsite-verification meta tagu.",
+        "meta-mismatch": "Mēs atradām meta tagu, bet tā saturs nav jūsu vērtība.",
+        "mailbox-invalid": "Ievadiet vienu pastkastītes adresi, piemēram, security@ un jūsu domēnu.",
+        "mailbox-role": "Kodu var nosūtīt tikai uz lomas pastkastīti: admin, administrator, hostmaster, postmaster, webmaster, security vai abuse.",
+        "mailbox-host": "Pastkastītei jābūt tieši šajā domēnā.",
+        "mailbox-suppressed": "Mēs nevaram sūtīt uz šo pastkastīti: iepriekšējā ziņa uz to tika atgriezta vai atzīmēta kā nevēlama. Izvēlieties citu lomas pastkastīti vai citu metodi.",
+        "mailbox-provider": "Lomas pastkastīte šim domēnam nav pieejama. Tas pieder e-pasta pakalpojumu sniedzējam, kur pastkastīte, piemēram, admin@, var piederēt jebkuram. Izmantojiet DNS ierakstu, failu vietnē, meta tagu vai parakstītu pilnvarojumu.",
+        "busy": "Šis domēns tajā pašā brīdī tika mainīts, tāpēc kods netika nosūtīts. Mēģiniet vēlreiz.",
+        "send-cap": "Pēdējā stundā jūs pieprasījāt vairākus kodus šim domēnam. Pagaidiet, pirms pieprasāt vēl vienu.",
+        "host-cap": "Šim domēnam pieprasīts pārāk daudz kodu. Mēģiniet vēlāk.",
+        "code-format": "Ievadiet astoņus ciparus no e-pasta.",
+        "no-code": "Šim domēnam nav atvērta koda. Pieprasiet jaunu.",
+        "code-expired": "Šī koda derīgums ir beidzies. Pieprasiet jaunu.",
+        "code-wrong": "Šis kods nav pareizs.",
+        "code-locked": "Pārāk daudz nepareizu kodu. Šis kods ir bloķēts. Pieprasiet jaunu.",
+        "code-wrong-paused": "Šis kods nav pareizs. Šim domēnam ievadīts pārāk daudz nepareizu kodu, tāpēc pastkastītes kodi ir apturēti.",
+        "mailbox-paused": "Kods netika nosūtīts: pastkastītes kodi šim domēnam ir apturēti.",
+        "code-paused": "Kods netika pārbaudīts: pastkastītes kodi šim domēnam ir apturēti.",
+        "mailbox-off": "Kods netika nosūtīts: pastkastītes kodi šim domēnam ir izslēgti.",
+        "code-off": "Kods netika pārbaudīts: pastkastītes kodi šim domēnam ir izslēgti.",
+        "mailbox-owner": "Tikai pārbaudīts šī domēna īpašnieks vai mūsu darbinieki var izslēgt vai ieslēgt pastkastītes kodus.",
+        "mailbox-staff-off": "Mūsu darbinieki izslēdza pastkastītes kodus šim domēnam. Sazinieties ar atbalstu, lai tos atkal ieslēgtu.",
+        "open": "Parakstīts pilnvarojums šim domēnam jau gaida pārskatīšanu.",
+        "cap": "Šodien šim domēnam augšupielādēti vairāki dokumenti. Mēģiniet vēlreiz rīt.",
+        "confirm": "Atzīmējiet rūtiņu, lai apstiprinātu, ka parakstītājs drīkst pilnvarot testēšanu.",
+        "doc-missing": "Izvēlieties augšupielādējamo parakstīto dokumentu.",
+        "doc-size": "Dokuments ir lielāks par 10 MB.",
+        "doc-type": "Augšupielādējiet parakstīto dokumentu kā PDF, PNG vai JPG failu.",
+        "signer-name": "Ievadiet parakstītāja pilnu vārdu.",
+        "signer-title": "Ievadiet parakstītāja amatu.",
+        "signer-organisation": "Ievadiet organizāciju, kuras vārdā parakstītājs paraksta.",
+        "signer-email": "Ievadiet vienu parakstītāja darba e-pasta adresi.",
+        "signer-phone": "Ievadiet parakstītāja tālruņa numuru: cipari, pēc izvēles ar + priekšā.",
+        "upload": "Augšupielādi neizdevās nolasīt. Mēģiniet vēlreiz.",
+        "origin": "Šis pieprasījums nenāca no šīs vietnes.",
+        "generic": "Tas neizdevās. Mēģiniet vēlreiz."
+      },
+      "notices": {
+        "added": "Domēns pievienots. Izvēlieties, kā vēlaties pierādīt kontroli.",
+        "exists": "Šis domēns jau ir jūsu kontā.",
+        "verified": "Domēns pārbaudīts. Varat to izvēlēties jaunā novērtējumā.",
+        "verified-resumed": "Domēns pārbaudīts. Katrs novērtējums, kas gaidīja šo pierādījumu, ir atpakaļ rindā savā vecajā vietā.",
+        "sent": "Kods ir ceļā. Tas beidzas pēc 15 minūtēm.",
+        "queued": "Kods ir rindā, bet mūsu e-pasta pakalpojumu sniedzējs to vēl nav pieņēmis. Ja tas nepienāk dažu minūšu laikā, pieprasiet jaunu.",
+        "submitted": "Dokuments saņemts. Mūsu darbinieki to pārskata, un kad būs pieņemts lēmums, jūs saņemsiet paziņojumu un e-pastu.",
+        "switched-off": "Pastkastītes kodi šim domēnam ir izslēgti. Neviens nesaņem tam kodu nevienā kontā, kamēr jūs tos atkal neieslēdzat.",
+        "switched-on": "Pastkastītes kodi šim domēnam ir atkal ieslēgti.",
+        "removed": "Domēns noņemts. Mēs saglabājam tā īpašumtiesību pierādījumus un iepriekšējo novērtējumu pilnvarojumu ierakstus. Jūs varat to pievienot atkal jebkurā laikā."
+      },
+      "methods": {
+        "dns": "DNS ieraksts",
+        "file": "Fails vietnē",
+        "meta": "Meta tags",
+        "email": "Lomas pastkastīte",
+        "manual": "Parakstīts pilnvarojums",
+        "dev": "Lokālā izstrāde",
+        "unknown": "Nezināma metode"
+      },
+      "phrases": {
+        "dns": "DNS ierakstu",
+        "file": "failu vietnē",
+        "meta": "meta tagu",
+        "email": "lomas pastkastīti",
+        "manual": "parakstītu pilnvarojumu",
+        "dev": "lokālās izstrādes slēdzi",
+        "unknown": "nezināmu metodi"
+      },
+      "state": {
+        "verified": "Pārbaudīts",
+        "pending": "Nav pārbaudīts",
+        "review": "Pārskatīšanā",
+        "rejected": "Noraidīts",
+        "expired": "Beidzies",
+        "revoked": "Atsaukts",
+        "removed": "Noņemts"
+      },
+      "eyebrow": "Īpašumtiesības",
+      "title": "Jūsu domēni.",
+      "intro": "Mēs testējam tikai to, ko jūs pierādāt kā savu. Pierādiet domēna kontroli vienreiz ar DNS ierakstu, failu vietnē, meta tagu, lomas pastkastīti vai parakstītu pilnvarojumu. Pierādījums ir derīgs 90 dienas.",
+      "explainer": {
+        "title": "Pieci veidi, kā pierādīt kontroli",
+        "dns": "Pievienojiet TXT ierakstu pie _hackmywebsite.<your domain>. Vislabāk, ja jūs pārvaldāt DNS. Izmaiņas var parādīties ar kavēšanos.",
+        "file": "Izvietojiet nelielu teksta failu adresē /.well-known/hackmywebsite-verification.txt. Vislabāk, ja varat izvietot failus vietnē.",
+        "meta": "Ievietojiet vienu meta tagu sākumlapas head sadaļā. Vislabāk, ja varat rediģēt lapas veidni, bet ne serveri.",
+        "email": "Mēs nosūtām astoņu ciparu kodu uz domēna lomas pastkastīti, piemēram, security@ vai admin@. Kods beidzas pēc 15 minūtēm.",
+        "manual": "Augšupielādējiet parakstītu apliecinājumu, ja citi veidi nav iespējami. Mūsu darbinieki pārbauda parakstītāju, pirms to apstiprina.",
+        "note": "Kāpēc mēs jautājam: vietnes testēšana, ko jūs nekontrolējat, ir uzbrukums, nevis novērtējums. Pietiek ar vienu pierādījumu. Tas aptver precīzo hosta nosaukumu un tā www formu; citi apakšdomēni ir atsevišķi domēni. Publicējamā vērtība pati nemainās, tāpēc jūs vienmēr varat pie tās atgriezties. Atstājiet DNS ierakstu, failu vai meta tagu vietā: mēs to meklējam vēlreiz, kad novērtējums sākas."
+      },
+      "listLabel": "Domēni jūsu kontā",
+      "emptyTitle": "Vēl nav domēnu",
+      "emptyText": "Pievienojiet domēnu, kuru vēlaties novērtēt. Pēc tam izvēlaties, kā pierādīt kontroli.",
+      "validUntil": "{method} · derīgs līdz {date}",
+      "daysLeft": "({count, plural, zero {atlikušas # dienas} one {atlikusi # diena} other {atlikušas # dienas}})",
+      "expiredOn": "Beidzās {date}. Pārbaudiet vēlreiz, lai sāktu jaunus novērtējumus.",
+      "expired": "Beidzies. Pārbaudiet vēlreiz, lai sāktu jaunus novērtējumus.",
+      "revoked": "Atsaukts mūsu darbinieku. Jūs varat pārbaudīt vēlreiz.",
+      "inReview": "Parakstīts pilnvarojums gaida pārskatīšanu.",
+      "notVerified": "Vēl nav pārbaudīts.",
+      "waitingRuns": "{count, plural, zero {# novērtējumi gaida} one {# novērtējums gaida} other {# novērtējumi gaida}}, kamēr šis domēns tiks pārbaudīts vēlreiz.",
+      "proofAndRenewal": "Pierādījums un atjaunošana",
+      "verifyThis": "Pārbaudīt šo domēnu",
+      "verifyAgain": "Pārbaudīt vēlreiz",
+      "addTitle": "Pievienot domēnu",
+      "domainOrUrl": "Domēns vai URL",
+      "addButton": "Pievienot domēnu",
+      "addNote": "Domēna pievienošana neko nesāk. Mēs pieņemam tikai publiskus domēnu nosaukumus: nekādu IP adrešu, iekšēju nosaukumu, valdības vai militāro domēnu.",
+      "openAssessment": "Atvērt novērtējumu",
+      "assessmentN": "Novērtējums {n}",
+      "checkNow": "Pārbaudīt tagad",
+      "lastCheck": "Pārbaudīts {count, plural, zero {# reižu} one {# reizi} other {# reizes}}. Pēdējais rezultāts: {result}",
+      "received": "Ko mēs saņēmām: {detail}",
+      "evidence": {
+        "dns": "TXT ierakstā {name} bija jūsu vērtība.",
+        "file": "Failā adresē {url} bija jūsu vērtība.",
+        "meta": "Sākumlapas {url} head sadaļā bija jūsu meta tags.",
+        "email": "Tika ievadīts kods, ko nosūtījām uz {mailbox}.",
+        "manual": "Parakstījis {name}, {title}, {organisation}, un apstiprinājuši mūsu darbinieki.",
+        "dev": "Pieņemts bez pierādījuma lokālā izstrādes sistēmā.",
+        "yourSite": "jūsu vietne",
+        "aRoleMailbox": "lomas pastkastīte",
+        "theSigner": "parakstītājs"
+      },
+      "panel": {
+        "label": "{host} pārbaude",
+        "domain": "Domēns",
+        "proven": "Pierādīts ar {phrase}. Derīgs līdz {date}. Aptver {host} un www.{host}.",
+        "expiredOn": "Pārbaudes derīgums beidzās {date}. Jaunus novērtējumus šim domēnam nevar sākt, kamēr jūs to nepārbaudāt vēlreiz.",
+        "expired": "Pārbaudes derīgums ir beidzies. Jaunus novērtējumus šim domēnam nevar sākt, kamēr jūs to nepārbaudāt vēlreiz.",
+        "revokedReason": "Mūsu darbinieki atsauca pārbaudi. Iemesls: {reason} Jūs varat pārbaudīt domēnu vēlreiz zemāk.",
+        "revoked": "Mūsu darbinieki atsauca pārbaudi. Jūs varat pārbaudīt domēnu vēlreiz zemāk.",
+        "manualOpen": "Jūsu parakstītais pilnvarojums gaida pārskatīšanu. Pa to laiku varat izmantot arī citu metodi.",
+        "notVerified": "Vēl nav pārbaudīts. Izvēlieties vienu metodi zemāk. Pietiek ar vienu pierādījumu.",
+        "chooseMethod": "Izvēlieties metodi",
+        "fresh90": "Jauns pierādījums pievieno jaunas 90 dienas no dienas, kad tas izdodas.",
+        "methods": "Pārbaudes metodes"
+      },
+      "runs": {
+        "parked": "{count, plural, zero {# novērtējumi šim domēnam gaida derīgu pierādījumu. Pārbaudiet domēnu, un tie atgriezīsies savā vietā rindā.} one {# novērtējums šim domēnam gaida derīgu pierādījumu. Pārbaudiet domēnu, un tas atgriezīsies savā vietā rindā.} other {# novērtējumi šim domēnam gaida derīgu pierādījumu. Pārbaudiet domēnu, un tie atgriezīsies savā vietā rindā.}} Tests, kas gaida ilgāk par {days} dienām, tiek atcelts, un par to nekas netiek iekasēts.",
+        "resumed": "{count, plural, zero {# novērtējumi, kas gaidīja šo pierādījumu, ir atpakaļ rindā savā vecajā vietā.} one {# novērtējums, kas gaidīja šo pierādījumu, ir atpakaļ rindā savā vecajā vietā.} other {# novērtējumi, kas gaidīja šo pierādījumu, ir atpakaļ rindā savā vecajā vietā.}}",
+        "cancelled": "{count, plural, zero {# novērtējumi šim domēnam tika atcelti, kad pārbaude tika atsaukta. Nekas netika iekasēts, un tiem rezervētais ir atpakaļ jūsu atlikumā.} one {# novērtējums šim domēnam tika atcelts, kad pārbaude tika atsaukta. Nekas netika iekasēts, un tam rezervētais ir atpakaļ jūsu atlikumā.} other {# novērtējumi šim domēnam tika atcelti, kad pārbaude tika atsaukta. Nekas netika iekasēts, un tiem rezervētais ir atpakaļ jūsu atlikumā.}}",
+        "stopping": "{count, plural, zero {# novērtējumi, kas notika, kad pārbaude tika atsaukta, tiek apturēti. Par tiem nekas netiek iekasēts, un tiem rezervētais atgriezīsies jūsu atlikumā, kad tie būs apturēti.} one {# novērtējums, kas notika, kad pārbaude tika atsaukta, tiek apturēts. Par to nekas netiek iekasēts, un tam rezervētais atgriezīsies jūsu atlikumā, kad tas būs apturēts.} other {# novērtējumi, kas notika, kad pārbaude tika atsaukta, tiek apturēti. Par tiem nekas netiek iekasēts, un tiem rezervētais atgriezīsies jūsu atlikumā, kad tie būs apturēti.}}"
+      },
+      "proof": {
+        "title": "Reģistrētais pierādījums",
+        "method": "Metode",
+        "verified": "Pārbaudīts",
+        "validUntil": "Derīgs līdz",
+        "account": "Konts",
+        "covers": "Aptver",
+        "coversValue": "{host} un www.{host}",
+        "reference": "Atsauce",
+        "givenUp": "Atteikts {date}, kad domēns tika noņemts no jūsu konta.",
+        "withdrawn": "Mūsu darbinieki atsauca {date}."
+      },
+      "dns": {
+        "intro": "Pievienojiet šo TXT ierakstu tur, kur pārvaldāt {host} DNS.",
+        "type": "Tips",
+        "name": "Nosaukums",
+        "value": "Vērtība",
+        "noteBefore": "Daži pakalpojumu sniedzēji domēnu pievieno paši. Tādā gadījumā kā nosaukumu ievadiet tikai",
+        "noteAfter": ". DNS izmaiņas var parādīties ar kavēšanos. Vērtība pati nekad nemainās, tāpēc varat atstāt šo lapu un pārbaudīt vēlreiz vēlāk. Atstājiet ierakstu vietā: mēs to meklējam vēlreiz, kad novērtējums sākas."
+      },
+      "file": {
+        "intro": "Izveidojiet teksta failu, kurā ir tieši šī rinda:",
+        "serve": "un izvietojiet to caur HTTPS šajā adresē:",
+        "note": "Adresei jāatbild ar statusu 200. Mēs sekojam novirzīšanai uz tā paša hosta www formu un nevienai citai novirzīšanai. Ja {host} vispār neatbild caur HTTPS, mēs ielādējam failu no www.{host}. Atstājiet failu vietā: mēs to ielādējam vēlreiz, kad novērtējums sākas."
+      },
+      "meta": {
+        "intro": "Pievienojiet šo tagu sākumlapas head sadaļā adresē {url}",
+        "note": "Tagam jābūt pašā head sadaļā. Tags lapas body daļā, komentārā vai skriptā netiek skaitīts. Ja {host} vispār neatbild caur HTTPS, mēs nolasām www.{host} sākumlapu. Atstājiet to vietā: mēs ielādējam lapu vēlreiz, kad novērtējums sākas."
+      },
+      "email": {
+        "offStaff": "Mūsu darbinieki izslēdza pastkastītes kodus domēnam {host}. Neviens nesaņem kodu šim domēnam nevienā kontā. Tā vietā pārbaudiet ar DNS, failu vai meta tagu.",
+        "offOwner": "Pastkastītes kodi domēnam {host} ir izslēgti. Neviens nesaņem kodu šim domēnam nevienā kontā, kamēr pārbaudīts īpašnieks tos atkal neieslēdz. Tā vietā pārbaudiet ar DNS, failu vai meta tagu.",
+        "paused": "Pastkastītes kodi ir apturēti līdz {time}. Tā vietā pārbaudiet ar DNS, failu vai meta tagu.",
+        "pauseEnds": "Apturēšana beidzas {date}.",
+        "intro": "Mēs nosūtām astoņu ciparu kodu uz vienu lomas pastkastīti domēnā {host}: {mailboxes}. Neviena cita adrese to nevar saņemt. E-pastā ir norādīts jūsu konts ({account}) un teikts, ka kods pilnvaro {host} drošības testēšanu.",
+        "send": "Sūtīt kodu",
+        "codeSent": "Kods tika nosūtīts uz {mailbox} {sent}. Tas beidzas {expires}. Izmantoti {used} no {max} mēģinājumiem.",
+        "theMailbox": "pastkastīti",
+        "rules": "Kods beidzas pēc {ttl} minūtēm un tiek bloķēts pēc {max} nepareiziem mēģinājumiem. Jauns kods aizstāj iepriekšējo. {wrong} nepareizi kodi šim domēnam 24 stundu laikā jebkurā kontā aptur pastkastītes kodus uz {pause} minūtēm.",
+        "codeLabel": "Kods no e-pasta",
+        "verify": "Pārbaudīt",
+        "switchTitle": "Pastkastītes kodi šim domēnam",
+        "switchOffText": "Kā pārbaudīts īpašnieks jūs varat izslēgt pastkastītes kodus domēnam {host}. Tad neviens nesaņem kodu šim domēnam nevienā kontā, kamēr jūs tos atkal neieslēdzat. DNS ieraksts, fails un meta tags turpina darboties.",
+        "switchOff": "Izslēgt pastkastītes kodus",
+        "switchedOffOwner": "Izslēgts {date}. Kad tos atkal ieslēgsiet, jebkurš konts, kurā ir {host}, atkal varēs pieprasīt kodu ierastajos limitos.",
+        "switchOn": "Ieslēgt pastkastītes kodus",
+        "switchedOffStaff": "Mūsu darbinieki izslēdza {date}. Tikai mūsu darbinieki var tos atkal ieslēgt: sazinieties ar atbalstu."
+      },
+      "manual": {
+        "intro": "Hostiem, kuriem DNS ieraksts, fails un lomas pastkastīte nav iespējami. Persona, kas drīkst pilnvarot {host} drošības testēšanu, paraksta apliecinājumu, jūs to augšupielādējat, un mūsu darbinieki pirms lēmuma pieņemšanas pārbauda parakstītāju pa atsevišķu kanālu. Tas aizņem ilgāk nekā citas metodes.",
+        "waiting": "Gaida pārskatīšanu",
+        "uploaded": "Augšupielādēts {date}: {file} ({size}), parakstījis {signer}. Kad būs pieņemts lēmums, jūs saņemsiet paziņojumu un e-pastu.",
+        "rejected": "Pēdējais dokuments netika pieņemts",
+        "download": "Lejupielādējiet apliecinājumu",
+        "downloadAfter": "domēnam {host}. Tajā ir norādīts jūsu konts un atsauce, kas pieder šim domēnam.",
+        "step2": "Lieciet to parakstīt personai, kas drīkst pilnvarot testēšanu, norādot vārdu, amatu, organizāciju, darba e-pastu un tālruni.",
+        "step3": "Augšupielādējiet parakstītā apliecinājuma skenējumu vai fotoattēlu (PDF, PNG vai JPG, ne vairāk kā 10 MB) ar tiem pašiem datiem.",
+        "signerName": "Parakstītāja vārds",
+        "signerTitle": "Amats",
+        "organisation": "Organizācija",
+        "signerEmail": "Parakstītāja darba e-pasts",
+        "signerPhone": "Parakstītāja tālrunis",
+        "document": "Parakstīts apliecinājums",
+        "confirm": "Es apstiprinu, ka parakstītājs drīkst pilnvarot {host} drošības testēšanu, un saprotu, ka jūsu darbinieki sazināsies ar parakstītāju, lai to pārbaudītu.",
+        "upload": "Augšupielādēt pārskatīšanai"
+      },
+      "devVerify": "Pārbaudīt bez pierādījuma (tikai lokālai izstrādei)",
+      "remove": {
+        "title": "Noņemt šo domēnu",
+        "offer": "Izņemiet {host} no sava konta, kad tas vairs nav vajadzīgs. Vispirms jums tiks lūgts apstiprināt. Tas, kas tika pierādīts un pilnvarots, paliek saglabāts.",
+        "button": "Noņemt domēnu",
+        "blocked": "{count, plural, zero {{host} nevar noņemt, kamēr # novērtējumi tam ir rindā, notiek vai gaida pierādījumu. Atceliet tos vai pagaidiet, līdz tie beidzas, tad noņemiet domēnu.} one {{host} nevar noņemt, kamēr # novērtējums tam ir rindā, notiek vai gaida pierādījumu. Atceliet to vai pagaidiet, līdz tas beidzas, tad noņemiet domēnu.} other {{host} nevar noņemt, kamēr # novērtējumi tam ir rindā, notiek vai gaida pierādījumu. Atceliet tos vai pagaidiet, līdz tie beidzas, tad noņemiet domēnu.}}",
+        "keep": "Paturēt domēnu",
+        "confirmButton": "Noņemt {host}",
+        "confirmTitle": "Noņemt {host} no jūsu konta?",
+        "confirmText": "Domēns pazūd no jūsu saraksta un atbrīvo savu vietu: kontā var būt {max} domēni. Tā pārbaude beidzas tagad, tāpēc jaunu novērtējumu tam nevar sākt. Mēs saglabājam īpašumtiesību pierādījumus un iepriekšējo novērtējumu pilnvarojumu ierakstus, jo tie parāda, kurš atļāva kuru testu. Jūs varat pievienot domēnu atkal vēlāk un pārbaudīt to vēlreiz ar jaunu publicējamo vērtību."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "GAIDA PĀRBAUDI",
+      "QUEUED": "RINDĀ",
+      "RUNNING": "NOTIEK",
+      "REPORTING": "SAGATAVO ZIŅOJUMU",
+      "COMPLETE": "PABEIGTS",
+      "PARTIAL": "DAĻĒJS",
+      "INCONCLUSIVE": "NEPĀRLIECINOŠS",
+      "FAILED": "NEIZDEVĀS",
+      "CANCELLED": "ATCELTS",
+      "REFUNDED": "ATMAKSĀTS"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Pārbaudiet domēnu",
+          "text": "Pierādiet, ka kontrolējat vietni, ar DNS ierakstu, failu, meta tagu, lomas pastkastīti vai parakstītu pilnvarojumu. Pietiek ar vienu pierādījumu."
+        },
+        "key": {
+          "title": "Iestatiet ziņojuma paroles frāzi",
+          "text": "Jūsu gala ziņojums tiek aizzīmogots ar šo atslēgu. Bez tās neviens nevar atvērt ziņojumu, pat ne mēs."
+        },
+        "start": {
+          "title": "Sāciet novērtējumu",
+          "text": "Izvēlieties dziļumu un budžeta griestus. Kamēr aģenti strādā, jūs saņemat progresa atjauninājumus."
+        }
+      },
+      "overview": "Pārskats",
+      "welcome": "Laipni lūdzam atpakaļ, {name}.",
+      "welcomeAnon": "Laipni lūdzam atpakaļ.",
+      "intro": "Jūsu atlikums, pārbaudītie domēni un novērtējumi vienuviet.",
+      "introNew": " Esat šeit jauns? Zemāk norādītie soļi palīdzēs sākt pirmo testu.",
+      "startAssessment": "Sākt novērtējumu",
+      "stats": {
+        "available": "Pieejamais atlikums",
+        "held": "{amount} rezervēts",
+        "noHold": "Nav aktīvas rezervācijas",
+        "domains": "Pārbaudītie domēni",
+        "domainsNote": "īpašumtiesību pierādījums saglabāts",
+        "completed": "Pabeigtie testi",
+        "completedNote": "gala ziņojumi pieejami",
+        "active": "Aktīvie novērtējumi",
+        "activeNote": "rindā vai notiek"
+      },
+      "recent": "Nesenie novērtējumi",
+      "recentNote": "Progresa atjauninājumi un aizzīmogoti ziņojumi.",
+      "viewAll": "Skatīt visus",
+      "empty": "Vēl nav novērtējumu",
+      "emptyBody": "Pārbaudiet domēnu, tad izvēlieties Ātro skenēšanu, Pentest vai Deep testu. Tests sākas no jūsu atlikuma vai arī jūs par to maksājat norēķinoties.",
+      "choosePackage": "Izvēlēties paketi",
+      "freeRetest": "bezmaksas atkārtots tests",
+      "briefings": "{count, plural, zero {# kopsavilkumu} one {# kopsavilkums} other {# kopsavilkumi}}",
+      "notifications": "Paziņojumi",
+      "all": "Visi",
+      "noNotifications": "Pagaidām nekā. Mēs jums paziņojam, kad tests sākas un kad ir gatavs progresa atjauninājums.",
+      "gettingStarted": "Darba sākšana",
+      "gettingStartedBody": "Trīs soļi no reģistrēšanās līdz aizzīmogotam ziņojumam. Mēs testējam tikai to, ko jūs pierādāt kā savu, un tikai jūs varat atvērt gala ziņojumu.",
+      "doneOf": "Izpildīti {done} no {total}",
+      "step": "{n}. solis",
+      "stepDone": " · izpildīts",
+      "stepNext": " · nākamais",
+      "doNow": "Dariet to tagad",
+      "open": "Atvērt"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "pieprasīta apturēšana",
+        "held": "apturēts pārskatīšanai",
+        "parked": "pārbaudiet domēnu vēlreiz",
+        "blockedKey": "iestatiet ziņojuma paroles frāzi, lai sāktu",
+        "blockedProof": "pārbauda domēna pierādījumu",
+        "position": "vieta {position} no {total}",
+        "offline": "{place} · skeneris bezsaistē",
+        "eta": "{place} · sāksies pēc aptuveni {eta}",
+        "next": "{place} · sāksies nākamais"
+      },
+      "eyebrow": "Novērtējumi",
+      "title": "Katrs tests vienuviet.",
+      "intro": "Vieta rindā, tiešraides atradumi un aizzīmogoti ziņojumi. Atveriet testu, lai sekotu spietam darba laikā.",
+      "new": "Jauns novērtējums",
+      "explainer": {
+        "title": "Kas notiek ar testu",
+        "queued": {
+          "title": "Rindā",
+          "text": "Gaida darbinieku, pēc principa: kurš pirmais ieradās, tas pirmais tiek apkalpots. Jūs redzat savu vietu un aptuveno sākumu, un mēs jums paziņojam, kad tas sākas pirmo reizi."
+        },
+        "running": {
+          "title": "Notiek",
+          "text": "Aģenti kartē, pārbauda un pierāda. Jūs saņemat progresa atjauninājumu katru reizi, kad tiek izmantota daļa budžeta."
+        },
+        "reporting": {
+          "title": "Ziņojuma sagatavošana",
+          "text": "Atradumi tiek pārbaudīti pret pierādījumiem, tad ziņojums tiek uzrakstīts un aizzīmogots ar jūsu atslēgu."
+        },
+        "complete": {
+          "title": "Pabeigts",
+          "text": "Mēs nosūtām 48 stundu piegādes kodu pa e-pastu. Deep testa ziņojums tiek izsniegts tikai pēc tam, kad kāds no mūsu komandas ir pārskatījis tā atradumus."
+        }
+      },
+      "empty": "Vēl nav novērtējumu",
+      "emptyBody": "Papildiniet atlikumu, pārbaudiet domēnu un iestatiet ziņojuma paroles frāzi, lai sāktu. Interesē, ko saņemsiet? Vispirms izlasiet ziņojuma paraugu.",
+      "start": "Sākt novērtējumu",
+      "sampleReport": "Ziņojuma paraugs",
+      "col": {
+        "target": "Mērķis",
+        "depth": "Dziļums",
+        "budget": "Budžets",
+        "updates": "Atjauninājumi",
+        "status": "Statuss",
+        "started": "Sākts"
+      },
+      "freeRetest": "bezmaksas atkārtots tests",
+      "notStarted": "nav sākts"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Izvēlieties paketi.",
+        "consent": "Atzīmējiet pilnvarojuma rūtiņu, lai ievietotu novērtējumu rindā.",
+        "consent-deep": "Deep novērtējumam vajadzīga jūsu skaidra piekrišana testiem, kas maina datus. Atzīmējiet arī otro rūtiņu.",
+        "statement": "Pilnvarojuma teksts tika atjaunināts, kamēr šī lapa bija atvērta. Izlasiet to vēlreiz un apstipriniet.",
+        "balance": "Jūsu pieejamais atlikums vairs nesedz šo paketi. Izvēlieties to vēlreiz, lai par to samaksātu norēķinoties.",
+        "domain": "Izvēlieties vienu no saviem pārbaudītajiem domēniem.",
+        "expired": "Šī domēna īpašumtiesību pierādījuma derīgums ir beidzies. Vispirms pārbaudiet domēnu vēlreiz.",
+        "key": "Vispirms iestatiet ziņojuma paroles frāzi. Gala ziņojums tiek aizzīmogots ar to.",
+        "hold": "Šis konts tiek pārskatīts. Jūs nevarat ievietot rindā jaunu novērtējumu, kamēr pārskatīšana nav slēgta.",
+        "hold-domain": "Šis domēns tiek pārskatīts. Jūs nevarat ievietot rindā jaunu novērtējumu tam, kamēr pārskatīšana nav slēgta.",
+        "rate": "Pārāk daudz novērtējuma mēģinājumu. Mēģiniet vēlāk.",
+        "failed": "Novērtējumu neizdevās ievietot rindā, un nekas netika rezervēts. Mēģiniet vēlreiz.",
+        "checkout": "Neizdevās sākt norēķināšanos. Nekas netika iekasēts. Mēģiniet vēlreiz pēc brīža.",
+        "payments": "Maksājumi pašlaik nav pieejami. Nekas netika iekasēts.",
+        "deletion": "Jūsu konta dzēšana ir ieplānota, tāpēc jaunu novērtējumu nevar ievietot rindā. Vispirms atceliet dzēšanu savā Konta lapā.",
+        "generic": "Pārbaudiet formu un mēģiniet vēlreiz."
+      },
+      "ready": "gatavs",
+      "needed": "vajadzīgs",
+      "eyebrow": "Jauns novērtējums",
+      "title": "Izvēlieties paketi.",
+      "intro": "Viena fiksēta cena par testu, bez PVN. Ja jūsu atlikums sedz cenu, tests sākas no tā. Citādi jūs maksājat par šo testu norēķinoties, un tas sākas, tiklīdz maksājums ir apstiprināts, ar savu rēķinu. Gala ziņojums tiek aizzīmogots ar jūsu atslēgu.",
+      "seeReport": "Skatiet, kā izskatās ziņojums.",
+      "reviewBody": "Iepriekš rindā ievietotie novērtējumi saglabā savu vietu rindā un rezervāciju, kamēr gaida, un pa to laiku par tiem nekas netiek iekasēts. Jautājumi par pārskatīšanu:",
+      "needsTwo": "Pirms testa sākuma vajadzīgas divas lietas. Katra no tām aizsargā jūs: domēna pārbaude nodrošina, ka neviens nevar vērst spietu pret vietni, kas nav viņa, un ziņojuma paroles frāze nozīmē, ka tikai jūs varat atvērt gala ziņojumu.",
+      "reqDomain": {
+        "title": "Pārbaudīts domēns",
+        "text": "Mērķim vajadzīgs domēns ar derīgu īpašumtiesību pierādījumu.",
+        "action": "Pārbaudīt domēnu"
+      },
+      "reqKey": {
+        "title": "Ziņojuma paroles frāze",
+        "text": "Ziņojums tiek aizzīmogots ar jūsu atslēgu, pirms tas tiek saglabāts. Bez atslēgas nav ar ko to aizzīmogot.",
+        "action": "Iestatīt paroles frāzi"
+      },
+      "target": "1. Mērķis",
+      "targetNote": "Sarakstā ir tikai domēni ar derīgu īpašumtiesību pierādījumu. Pierādījums tiek pārbaudīts vēlreiz, kad tests sākas, tāpēc atstājiet DNS ierakstu, failu vai meta tagu vietā, līdz tests ir pabeigts.",
+      "domainReviewed": "Tiek pārskatīts. Nav jaunu novērtējumu šim domēnam, kamēr pārskatīšana nav slēgta.",
+      "proofUntil": "pierādījums derīgs līdz {date}",
+      "furtherNotice": "turpmākam paziņojumam",
+      "package": "2. Pakete",
+      "balance": "Jūsu atlikums: pieejami {amount}",
+      "packageNote1": "Ātrā skenēšana kartē vietni un pārbauda to ar tikai lasīšanas pieprasījumiem. Pentest darbina pilnu spietu, nemainot datus. Deep tests var arī pierādīt ietekmi, mainot paša izveidotus objektus, tikai ar jūsu skaidru piekrišanu. Cenas norādītas bez PVN; ja piemērojams PVN, Stripe to pievieno norēķinoties.",
+      "packageNote2": "Pabeigts tests maksā savu cenu, tīrs rezultāts ne vairāk kā €50. Tests, kas beidzas agri vai ko jūs apturat, maksā paveikto darbu, līdz cenai. Tas, ko tests neizmanto, paliek jūsu atlikumā tik ilgi, kamēr šis kredīts ir derīgs. Maka lapā redzami datumi.",
+      "packageNote3": "Pentest un Deep testā ietilpst viens bezmaksas atkārtots tests tam pašam domēnam tajā pašā paketē, ko var sākt no pabeigtā testa lapas {days} dienu laikā pēc tā pabeigšanas. Atkārtotais tests neko nerezervē un neko nemaksā.",
+      "usually": "Parasti {typical} pēc sākuma",
+      "quote": "Pieprasīt piedāvājumu",
+      "fifo": "Testi tiek apstrādāti secībā, kādā tie ienāk.",
+      "nothingWaiting": "Pašlaik nekas negaida.",
+      "waiting": "{count, plural, zero {Pašlaik # testu ir} one {Pašlaik # tests ir} other {Pašlaik # testi ir}} rindā pirms jauna testa.",
+      "afterQueue": "Pēc ievietošanas rindā testa lapā redzama jūsu vieta un aptuvenais sākums.",
+      "authorization": "3. Pilnvarojums",
+      "authorizationNote": "Mēs saglabājam šī pilnvarojuma ierakstu katram testam: kas to deva, kad un kuram domēnam un paketei.",
+      "fromBalance": "Sākt ar {price} no atlikuma",
+      "pay": "Maksāt {price} un sākt",
+      "noPayments": "Maksājumi pašlaik nav pieejami. Pakete, ko sedz jūsu atlikums, joprojām var sākties.",
+      "followLive": "Jūs varat sekot testam tiešraidē. Mēs jums paziņojam brīdī, kad tas sākas."
+    },
+    "orders": {
+      "all": "Visi novērtējumi",
+      "eyebrow": "Pasūtījums",
+      "meta": "{price}, bez PVN · pasūtīts {date}",
+      "failedTitle": "Testu neizdevās sākt.",
+      "failedBody": "Jūsu maksājums {price} ir jūsu atlikumā. {reason} Kad tas ir atrisināts, sāciet testu vēlreiz no sadaļas Jauns novērtējums: tad tas sāksies no jūsu atlikuma, un jums nav jāmaksā vēlreiz.",
+      "newAssessment": "Jauns novērtējums",
+      "cancelledTitle": "Norēķināšanās atcelta. Nekas netika iekasēts.",
+      "cancelledBody": "Neviens tests netika ievietots rindā. Jūs varat izvēlēties paketi vēlreiz, kad vien vēlaties.",
+      "paidTitle": "Jūsu maksājums {price} ir saņemts. Tests tiek ievietots rindā.",
+      "paidRefresh": "Šī lapa atsvaidzinās pati un aizvedīs jūs uz testu, tiklīdz tas būs rindā.",
+      "paidSlow": "Tas aizņem ilgāk, nekā vajadzētu. Jūs saņemsiet paziņojumu, tiklīdz tests būs rindā, un maksājums pa to laiku ir drošībā jūsu atlikumā.",
+      "confirming": "Apstiprinām jūsu maksājumu ar maksājumu pakalpojumu sniedzēju. Šī lapa atsvaidzinās pati.",
+      "stillWaiting": "Mēs joprojām gaidām, kad maksājumu pakalpojumu sniedzējs apstiprinās šo maksājumu. Jūs saņemsiet paziņojumu, tiklīdz tests būs rindā. Pirms maksājuma apstiprināšanas nekas netiek iekasēts.",
+      "finish": "Pabeigt maksājumu",
+      "notPaid": "Šis pasūtījums vēl nav apmaksāts. Nekas netika iekasēts."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "GAIDA PĀRBAUDI",
+      "QUEUED": "RINDĀ",
+      "RUNNING": "NOTIEK",
+      "REPORTING": "SAGATAVO ZIŅOJUMU",
+      "COMPLETE": "PABEIGTS",
+      "PARTIAL": "DAĻĒJS",
+      "INCONCLUSIVE": "NEPĀRLIECINOŠS",
+      "FAILED": "NEIZDEVĀS",
+      "CANCELLED": "ATCELTS",
+      "REFUNDED": "ATMAKSĀTS"
+    },
+    "run": {
+      "measured": {
+        "none": "Izmērītais avots: nav izmērīts.",
+        "label": "Izmērītais avots:",
+        "matches": "(atbilst šim testam piešķirtajai adresei).",
+        "mismatch": "(nav šim testam piešķirtā adrese, tāpēc drošības pārbaude apturēja testu).",
+        "unassigned": "(šim testam netika piešķirta adrese)."
+      },
+      "allowlist": {
+        "and": " un ",
+        "comma": ", ",
+        "noneBefore": "Adrešu diapazons, no kura nāk mūsu skenēšana, tiek publicēts",
+        "noneLink": "ļaunprātīgas izmantošanas lapā",
+        "noneAfter": "pirms pirmā produkcijas novērtējuma sākuma. Līdz tam nav ko pievienot atļauto sarakstam.",
+        "originRun": "Mūsu skenēšana šim testam nāk no ",
+        "origin": "Mūsu skenēšana nāk no ",
+        "allowlistRun": ". Pievienojiet {count, plural, zero {šos diapazonus} one {šo diapazonu} other {šos diapazonus}} atļauto sarakstam savā ugunsmūrī vai WAF.",
+        "allowlist": ". Pievienojiet {count, plural, zero {šos diapazonus} one {šo diapazonu} other {šos diapazonus}} atļauto sarakstam savā ugunsmūrī vai WAF, pirms ievietojat testu rindā, lai novērtējums netiktu pārtraukts.",
+        "usesBefore": "Šis tests izmanto ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Eksperta pārskatīšana",
+        "chipAhead": "Pēc testa",
+        "chipWaiting": "Pārskatīšanā",
+        "chipReleased": "Izsniegts",
+        "ahead": "Kad šis Deep tests beigsies ar ziņojumu, kāds no mūsu komandas pārskatīs katru atradumu, pirms ziņojums tiks jums izsniegts. Kad tas būs izsniegts, jūs saņemsiet ziņu.",
+        "waiting": "Kāds no mūsu komandas pārskata šī Deep testa atradumus, pirms ziņojums tiek jums izsniegts. Kad ziņojums būs izsniegts, jūs saņemsiet ziņu ar kodu tā atvēršanai.",
+        "releasedOn": "Kāds no mūsu komandas pārskatīja šī Deep testa atradumus un izsniedza ziņojumu {date}. Vai vēlaties to izskatīt kopā ar mums?",
+        "released": "Kāds no mūsu komandas pārskatīja šī Deep testa atradumus un izsniedza ziņojumu. Vai vēlaties to izskatīt kopā ar mums?",
+        "call": "Ieplānot sarunu par šo ziņojumu"
+      },
+      "retest": {
+        "title": "Bezmaksas atkārtots tests",
+        "chipIncluded": "Iekļauts",
+        "chipUsed": "Izmantots",
+        "chipExpired": "Beidzies",
+        "moment": "{day} plkst. {time} UTC",
+        "test": "tests",
+        "of": "Šis ir bezmaksas atkārtotais tests jūsu testam {test} vietnei {host}. Par to nekas netiek rezervēts vai iekasēts, arī ja tas tiek atcelts vai beidzas agri, un tas ir vienīgais šī testa atkārtojums.",
+        "ofCompleted": "Šis ir bezmaksas atkārtotais tests jūsu testam {test} vietnei {host}, kas tika pabeigts {date}. Par to nekas netiek rezervēts vai iekasēts, arī ja tas tiek atcelts vai beidzas agri, un tas ir vienīgais šī testa atkārtojums.",
+        "openOriginal": "Atvērt testu, kas tiek atkārtots",
+        "used": "Šī testa vienīgais bezmaksas atkārtotais tests tika sākts {date}. Testam ir viens atkārtojums, arī ja tas tiek atcelts vai beidzas agri.",
+        "openRetest": "Atvērt atkārtoto testu",
+        "expired": "Šī testa bezmaksas atkārtoto testu varēja sākt līdz {until}. Jauns {host} tests sākas no sadaļas Jauns novērtējums par tā paketes cenu.",
+        "available": "Kopā ar šo testu ({test}) ir iekļauts viens bezmaksas atkārtots tests: tā pati pakete vietnei {host} vēlreiz, piemēram, lai pārbaudītu jūsu labojumus. Nekas netiek rezervēts un nekas netiek iekasēts. Sāciet to pirms {until}. Tam atkal vajadzīgs derīgs domēna īpašumtiesību pierādījums un jūsu pilnvarojums, un tas ir vienīgais šī testa atkārtojums.",
+        "blockedDomain": "Pārbaudiet {host} vēlreiz, lai sāktu atkārtoto testu: domēna īpašumtiesību pierādījums pašlaik nav derīgs.",
+        "verifyDomain": "Pārbaudīt domēnu",
+        "blockedKey": "Iestatiet ziņojuma paroles frāzi, lai sāktu atkārtoto testu: tā ziņojums tiek aizzīmogots ar jūsu atslēgu.",
+        "setPassphrase": "Iestatīt paroles frāzi",
+        "start": "Sākt bezmaksas atkārtoto testu",
+        "errors": {
+          "consent": "Atzīmējiet pilnvarojuma rūtiņu, lai sāktu atkārtoto testu.",
+          "consent-deep": "Deep atkārtotajam testam vajadzīga jūsu skaidra piekrišana testiem, kas maina datus. Atzīmējiet arī otro rūtiņu.",
+          "statement": "Pilnvarojuma teksts tika atjaunināts, kamēr šī lapa bija atvērta. Izlasiet to vēlreiz un apstipriniet.",
+          "rate": "Pārāk daudz mēģinājumu. Mēģiniet vēlāk.",
+          "expired": "Šī testa bezmaksas atkārtotā testa dienas ir beigušās.",
+          "not-included": "Šim testam nav bezmaksas atkārtotā testa.",
+          "not-complete": "Bezmaksas atkārtotais tests var sākties, kad šis tests ir pabeigts.",
+          "domain": "Šī testa domēns vairs nav pārbaudīts jūsu kontā. Vispirms pārbaudiet to vēlreiz.",
+          "domain-expired": "Šī domēna īpašumtiesību pierādījuma derīgums ir beidzies. Vispirms pārbaudiet domēnu vēlreiz.",
+          "hold": "Šis konts tiek pārskatīts. Jūs nevarat sākt atkārtotu testu, kamēr pārskatīšana nav slēgta.",
+          "hold-domain": "Šis domēns tiek pārskatīts. Jūs nevarat sākt tam atkārtotu testu, kamēr pārskatīšana nav slēgta.",
+          "key": "Vispirms iestatiet ziņojuma paroles frāzi. Gala ziņojums tiek aizzīmogots ar to.",
+          "deletion": "Jūsu konta dzēšana ir ieplānota, tāpēc atkārtotu testu nevar sākt. Vispirms atceliet dzēšanu savā Konta lapā.",
+          "failed": "Atkārtoto testu neizdevās ievietot rindā, un tas joprojām ir pieejams. Mēģiniet vēlreiz.",
+          "unknown": "Atkārtotais tests nevarēja sākties. Pārbaudiet lapu un mēģiniet vēlreiz."
+        }
+      },
+      "stopSentence": {
+        "hold": "Šis tests tiek apturēts mūsu ļaunprātīgas izmantošanas dienesta pārskatīšanai. Skenerim tiek likts apstāties, un tests gaida rindā, līdz pārskatīšana ir slēgta. Pārtrauktais mēģinājums netiek iekasēts.",
+        "stall": "Skeneris neuzrādīja progresu, un tam tiek likts apstāties. Tests atgriežas rindā un tiek mēģināts vēlreiz. Pārtrauktais mēģinājums netiek iekasēts.",
+        "timeout": "Šis tests pārsniedza savu laika limitu, un tam tiek likts apstāties. Ja skeneris laikus iesniedz ziņojumu, jūs saņemat daļēju rezultātu, citādi tests beidzas bez maksas.",
+        "other": "Tika pieprasīta apturēšana. Darbiniekam tiek likts apstāties, un tests beidzas desmit minūšu laikā."
+      },
+      "status": {
+        "heldRetest": "Šis atkārtotais tests ir apturēts mūsu ļaunprātīgas izmantošanas dienesta pārskatīšanai. Kamēr tas gaida, par to netiek iekasēts.",
+        "held": "Šis tests ir apturēts mūsu ļaunprātīgas izmantošanas dienesta pārskatīšanai. Tas saglabā savu rezervāciju, un kamēr tas gaida, par to netiek iekasēts.",
+        "queued": "Gaida darbinieku. Kad tas sāksies, jūs saņemsiet paziņojumu.",
+        "queuedAgain": "Gaida darbinieku. Tests tika pārtraukts un sāksies no jauna, kad pienāks tā kārta.",
+        "pending": "Šis tests gaida jaunu sava domēna īpašumtiesību pierādījumu. Pārbaudiet domēnu vēlreiz, un tas atgūs savu vietu rindā.",
+        "running": "Spiets strādā. Progresa atjauninājumi parādās zemāk, testam turpinoties.",
+        "reporting": "Skenēšana ir pabeigta. Atradumi tiek pārbaudīti pret pierādījumiem, un ziņojums tiek uzrakstīts un aizzīmogots ar jūsu atslēgu.",
+        "completeReview": "Gala ziņojums ir aizzīmogots. Kāds no mūsu komandas pārskata atradumus, pirms ziņojums tiek jums izsniegts, un kad tas būs izsniegts, jūs saņemsiet ziņu.",
+        "complete": "Gala ziņojums ir aizzīmogots. Kods un saite tā atvēršanai jums tika nosūtīti pa e-pastu.",
+        "partialReview": "Tests beidzās agri ar daļēju rezultātu. Ziņojums aptver to, kas tika testēts, un ir aizzīmogots. Kāds no mūsu komandas pārskata atradumus, pirms ziņojums tiek jums izsniegts, un kad tas būs izsniegts, jūs saņemsiet ziņu.",
+        "partial": "Tests beidzās agri ar daļēju rezultātu. Ziņojums aptver to, kas tika testēts. Tas ir aizzīmogots, un kods un saite tā atvēršanai jums tika nosūtīti pa e-pastu.",
+        "cancelledCharged": "Tests tika atcelts. Pirms apturēšanas paveiktais darbs tika iekasēts, un pārējā rezervācija ir atpakaļ jūsu atlikumā.",
+        "cancelled": "Tests tika atcelts. Nekas netika iekasēts{back, select, yes {, un rezervācija ir atpakaļ jūsu atlikumā} other {}}.",
+        "failed": "Tests beidzās, pirms ziņojumu varēja aizzīmogot. Nekas netika iekasēts{back, select, yes {, un rezervācija ir atpakaļ jūsu atlikumā} other {}}.",
+        "inconclusive": "Tests beidzās bez izmantojama rezultāta. Nekas netika iekasēts{back, select, yes {, un rezervācija ir atpakaļ jūsu atlikumā} other {}}.",
+        "closed": "Šis tests ir slēgts."
+      },
+      "clean": {
+        "chipReview": "Kredīts tiek pārskatīts",
+        "chipDeclined": "Kredīts nav piemērots",
+        "chipCredited": "Atgriezts",
+        "title": "Tīrs rezultāts",
+        "intro": "Pārklājums bija pilnīgs, un nekas vidējas vai augstākas nopietnības netika apstiprināts. Par tīru rezultātu mēs paturam ne vairāk kā {fee} un atgriežam pārējo maksu.",
+        "review": "Kredīts {credit} tiek pārskatīts: kredītu virs {threshold} pirms pievienošanas pārbauda mūsu komanda. Kamēr tas nav izlemts, maksa {charged} paliek spēkā. Kad būs pieņemts lēmums, jūs saņemsiet ziņu, un jums nekas nav jādara.",
+        "declined": "Mēs pārbaudījām šo rezultātu un nepiemērojām kredītu {credit}, tāpēc maksa {charged} paliek spēkā. Rakstiet uz {support}, un mēs to izskatīsim kopā ar jums.",
+        "credited": "Mēs atgriezām {credit} jūsu atlikumā. Šis tests jums izmaksāja {charged}.",
+        "nothing": "Par šo testu nekas netika iekasēts, tāpēc nebija ko atgriezt.",
+        "small": "Šis tests izmaksāja {charged}, kas nav vairāk par to, ko mēs paturam, tāpēc nebija ko atgriezt."
+      },
+      "back": "Visi novērtējumi",
+      "notice": {
+        "reissued": "Tika izveidots jauns piegādes kods. Vecais kods vairs nedarbojas.",
+        "reissueLimited": "Jauns kods netika izveidots: šim ziņojumam sasniegts jauno kodu limits stundā. Kartītē zem Gala ziņojums redzams, kad būs iespējams nākamais.",
+        "noReport": "Šim testam vēl nav aizzīmogota ziņojuma.",
+        "cancelDoneRetest": "Atkārtotais tests tika atcelts pirms sākuma. Nekas netika iekasēts.",
+        "cancelDone": "Novērtējums tika atcelts pirms sākuma. Nekas netika iekasēts, un rezervācija ir atpakaļ jūsu atlikumā.",
+        "cancelRequested": "Apturēšanas pieprasījums ir ceļā pie darbinieka. Tests beigsies, tiklīdz tas apstiprinās, vēlākais pēc desmit minūtēm.",
+        "stopped": "Novērtējums ir apturēts.",
+        "stoppedCharged": "Pirms apturēšanas paveiktais darbs tika iekasēts, un pārējā rezervācija ir atpakaļ jūsu atlikumā.",
+        "stoppedNothing": "Nekas netika iekasēts.",
+        "stoppedNothingHold": "Nekas netika iekasēts, un rezervācija ir atpakaļ jūsu atlikumā.",
+        "cancelConfirm": "Atzīmējiet rūtiņu, lai apstiprinātu, ka vēlaties apturēt šo novērtējumu.",
+        "cancelClosed": "Šis tests jau bija slēgts. Nekas nemainījās.",
+        "cancelRate": "Pārāk daudz pieprasījumu. Mēģiniet vēlreiz pēc kāda laika."
+      },
+      "stats": {
+        "package": "Pakete",
+        "mode": "Režīms: {mode}",
+        "price": "Cena",
+        "free": "Bez maksas",
+        "priceRetest": "atkārtots tests, kas iekļauts iepriekšējā testā",
+        "priceHeld": "rezervēts, kamēr tests ir atvērts",
+        "priceReleased": "rezervācija atbrīvota",
+        "charged": "Iekasēts",
+        "chargedRetest": "par atkārtotu testu nekas netiek iekasēts",
+        "chargedNothing": "pagaidām nekas",
+        "chargedSoFar": "līdz šim izmantots",
+        "chargedFinal": "galīgā summa",
+        "updates": "Progresa atjauninājumi"
+      },
+      "progress": "Progress",
+      "ofCap": "{pct}% no griestiem",
+      "queue": {
+        "title": "Rinda",
+        "position": "Vieta {position} no {total}",
+        "offline": "Aptuvenais sākums: nav zināms, kamēr skeneris ir bezsaistē. Jūsu vieta tiek saglabāta.",
+        "eta": "Aptuvenais sākums: pēc {eta}.",
+        "soon": "Aptuvenais sākums: tiklīdz darbinieks to paņems, parasti minūtes laikā.",
+        "fifo": "Rinda darbojas secībā, kādā testi ienāk. Novērtējums balstās uz to, cik ilgi parasti aizņem testi pirms jūsējā, un mainās, tiem beidzoties. Pēc sākuma tests {test} parasti aizņem {typical}.",
+        "bandRun": "{band} tests",
+        "verify": "Pārbaudīt domēnu vēlreiz",
+        "setKey": "Iestatīt ziņojuma paroles frāzi"
+      },
+      "explainer": {
+        "title": "Kas notiek šī testa laikā",
+        "updatesTitle": "Progresa atjauninājumi",
+        "updates": "Pie {thresholds} no budžeta jūs saņemat īsu atjauninājumu par līdz šim atrasto, šeit un pa e-pastu. Kopsavilkumi ir provizoriski.",
+        "checkedTitle": "Pārbaudīts un aizzīmogots",
+        "checked": "Kad skenēšana beidzas, atradumi tiek pārbaudīti pret pierādījumiem. Pēc tam ziņojums tiek šifrēts ar jūsu atslēgu.",
+        "deliveredTitle": "Piegādāts tikai jums",
+        "delivered": "Mēs nosūtām 48 stundu kodu pa e-pastu. Jūs atverat ziņojumu savā pārlūkā ar savu paroles frāzi."
+      },
+      "findings": {
+        "title": "Tiešraides atradumi",
+        "subtitle": "Nosaukums, galapunkts, nopietnība un statuss. Pierādījumi ir aizzīmogotajā gala ziņojumā.",
+        "found": "Atrasti: {count}",
+        "emptyOpen": "Vēl nav atradumu. Saraksts piepildās, kad spiets par tiem ziņo.",
+        "empty": "Šim testam netika reģistrēti atradumi.",
+        "untitled": "Atradums bez nosaukuma",
+        "noEndpoint": "galapunkts nav reģistrēts"
+      },
+      "updates": {
+        "title": "Progresa atjauninājumi",
+        "subtitle": "Īsi atjauninājumi katru reizi, kad budžets pārsniedz slieksni.",
+        "empty": "Vēl nav progresa atjauninājumu.",
+        "seq": "Atjauninājums {seq} no {total}",
+        "meta": "Pie {pct}% no budžeta · {date} · provizorisks"
+      },
+      "target": {
+        "title": "Mērķis",
+        "domain": "Pārbaudīts domēns: {host}",
+        "proof": "Īpašumtiesību pierādījums derīgs līdz {date}",
+        "notRecorded": "nav reģistrēts",
+        "authorized": "Jūs to pilnvarojāt {date}{aggressive, select, yes {, ieskaitot testus, kas maina datus} other {}}. Mēs glabājam šo ierakstu kopā ar testu."
+      },
+      "source": "No kurienes nāk skenēšana",
+      "stop": {
+        "title": "Vajag apturēt?",
+        "first": "{kind, select, cancel {Tika pieprasīta apturēšana} hold {Šis tests tiek apturēts pārskatīšanai} stall {Skenerim tika likts apstāties un sākt no jauna} other {Šis tests tiek apturēts}}{hasTime, select, yes { plkst. {time}} other {}}.",
+        "second": "{back, select, yes {Tas atgriežas rindā} other {Tas beidzas}}, tiklīdz darbinieks apstiprina{hasDeadline, select, yes {, vēlākais {deadline}} other {}}.",
+        "waitingRetest": "Šis atkārtotais tests nav sācies. Tā atcelšana neko nemaksā, un tā izmanto testa vienīgo bezmaksas atkārtojumu.",
+        "waiting": "Šis tests nav sācies. Tā atcelšana neko nemaksā, un visa rezervācija atgriežas jūsu atlikumā.",
+        "workingRetest": "Darbinieks apstājas desmit minūšu laikā. Atkārtotā testa apturēšana neko nemaksā, un tā izmanto testa vienīgo bezmaksas atkārtojumu.",
+        "working": "Darbinieks apstājas desmit minūšu laikā. Līdz šim paveiktais darbs tiek iekasēts (šobrīd {charged}), un pārējā rezervācija tiek atbrīvota.",
+        "confirmCancel": "Jā, atcelt šo novērtējumu.",
+        "confirmRetest": "Jā, apturēt šo atkārtoto testu.",
+        "confirmStop": "Jā, apturēt šo novērtējumu un iekasēt paveikto darbu.",
+        "cancel": "Atcelt novērtējumu",
+        "stop": "Apturēt novērtējumu",
+        "questions": "Jautājumi par šo testu? Rakstiet uz",
+        "withId": "norādot testa ID."
+      },
+      "again": {
+        "title": "Testēt vēlreiz?",
+        "body": "Šis tests ir slēgts. Jauns tā paša domēna novērtējums sākas no formas, ar savu paketi un cenu.",
+        "new": "Jauns novērtējums"
+      }
+    },
+    "explainer": {
+      "title": "Kā tas darbojas"
+    },
+    "finalReport": {
+      "title": "Gala ziņojums",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} baiti",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Iestatīt ziņojuma paroles frāzi",
+      "chip": {
+        "keyMissing": "Trūkst ziņojuma atslēgas",
+        "noReport": "Nav ziņojuma",
+        "withdrawn": "Ziņojums atsaukts",
+        "noBundle": "Nav aizzīmogota ziņojuma",
+        "noCode": "Nav koda",
+        "active": "Kods aktīvs",
+        "expired": "Kods beidzies",
+        "usedUp": "Kods izlietots",
+        "locked": "Kods bloķēts",
+        "review": "Eksperta pārskatīšanā"
+      },
+      "open": "Ziņojums tiks aizzīmogots un piegādāts pēc testa pabeigšanas. Mēs nosūtām 48 stundu kodu, un jūs to atšifrējat pārlūkā.",
+      "parked": "Šis tests nevar sākties: tā ziņojums jāaizzīmogo ar jūsu ziņojuma atslēgu, bet šim kontam tādas nav. Iestatiet ziņojuma paroles frāzi, un tests sāksies pats. Bez tās tas tiek atcelts pēc {days} dienām, bez maksas.",
+      "noReport": "Šis tests beidzās bez ziņojuma. Ziņojums tiek izsniegts tikai testam, kas beidzas ar pilnīgu vai daļēju rezultātu, tāpēc nav ko atvērt un nav koda, ko pieprasīt.",
+      "withdrawn": "Šī testa ziņojums tika atsaukts {date}. Aizzīmogotais fails un tā piegādes kodi ir dzēsti, tāpēc to vairs nevar atvērt. Sazinieties ar atbalstu, ja jums ir jautājumi par to.",
+      "demoNoKey": "Tests ir pabeigts, bet nav ziņojuma atslēgas, ar ko aizzīmogot ziņojumu. Iestatiet ziņojuma paroles frāzi, un šis priekšskatījums uzreiz aizzīmogos ziņojumu ar jūsu jauno atslēgu.",
+      "noBundle": "Šis tests beidzās bez aizzīmogota ziņojuma. Ziņojumu nevar aizzīmogot vēlāk, jo portālam nekad nav lasāmas kopijas. Sazinieties ar atbalstu, norādot testa ID {id}.",
+      "noCode": "Pašlaik šim ziņojumam nav piegādes koda. Pats aizzīmogotais ziņojums ir saglabāts. Pieprasiet kodu zemāk.",
+      "active": "Kods ir derīgs līdz {until}. Atlikušas {left} no {max} lejupielādēm. Lejupielāde ir viena šifrētā faila ielāde ar kodu.",
+      "openReport": "Atvērt aizzīmogoto ziņojumu",
+      "openByMail": "Atveriet to ar saiti e-pastā vai pieprasiet jaunu kodu zemāk.",
+      "expired": "Pēdējā koda derīgums beidzās {date}.",
+      "usedUp": "Pēdējais kods tika izmantots {max} reizes, un tas ir tā limits.",
+      "locked": "Pēdējais kods tika bloķēts{attempts, select, yes { pēc 10 nepareiziem mēģinājumiem} other {}}.",
+      "lockedOn": "Pēdējais kods tika bloķēts {date}{attempts, select, yes { pēc 10 nepareiziem mēģinājumiem} other {}}.",
+      "untouched": "Pats aizzīmogotais ziņojums ir neskarts. Pieprasiet jaunu kodu zemāk.",
+      "mail": {
+        "sent": "Kods tika nosūtīts uz {to}.",
+        "pending": "E-pasts ar kodu vēl nav nosūtīts. Mēs turpinām mēģināt to piegādāt uz {to}.",
+        "bounced": "E-pasts ar kodu tika nosūtīts uz {to}, bet atgriezās nepiegādāts. Sazinieties ar atbalstu: konta adresi portālā mainīt nevar.",
+        "suppressed": "Mēs nesūtām e-pastu uz {to}: iepriekšējie e-pasti uz šo adresi tika atgriezti vai noraidīti. Sazinieties ar atbalstu.",
+        "failed": "E-pastu ar kodu neizdevās nosūtīt uz {to}. Pieprasiet jaunu kodu. Ja tas atkārtojas, sazinieties ar atbalstu."
+      },
+      "review": "Ziņojums ir aizzīmogots ar jūsu ziņojuma atslēgu. Pirms tas tiek jums izsniegts, kāds no mūsu komandas pārskata šī Deep testa atradumus. Kad ziņojums tiks izsniegts, jūs saņemsiet ziņu ar kodu tā atvēršanai.",
+      "sealed": "Ziņojums ir aizzīmogots ar jūsu ziņojuma atslēgu. Portāls glabā tikai aizzīmogoto failu un nevar to atvērt.",
+      "sealedToKey": "Aizzīmogots ar atslēgu",
+      "earlierKey": "Iepriekšēja atslēga. Šis ziņojums atveras ar tās atslēgas paroles frāzi.",
+      "sha": "Aizzīmogotās paketes SHA-256",
+      "bundleLine": "{size}, aizzīmogots {date}. Piegādes lapa pārbauda lejupielādi pret šo jaucējvērtību, pirms kaut ko atver.",
+      "reissue": "Nosūtīt man jaunu kodu",
+      "limited": "Pēdējā stundā jūs pieprasījāt {limit} jaunus kodus. Nākamais būs iespējams pēc {retry}.",
+      "anHour": "stundas",
+      "rules": "Piegādes kods beidzas pēc 48 stundām. Atšifrēšanai vajadzīga jūsu paroles frāze. Jauns kods aizstāj pašreizējo un tiek nosūtīts tikai uz konta adresi. Ne vairāk kā {limit} jauni kodi stundā.",
+      "localCode": "Lokālais piegādes kods: {code}"
+    },
+    "swarm": {
+      "warning": "brīdinājums",
+      "title": "Spieta domas",
+      "subtitle": "Atlasītas operatora piezīmes, nevis neapstrādāta modeļa spriešana.",
+      "notes": "{count} {count, plural, zero {piezīmju} one {piezīme} other {piezīmes}}",
+      "live": "tiešraide",
+      "archive": "arhīvs",
+      "collapse": "Sakļaut",
+      "expand": "Izvērst",
+      "warningLabel": "brīdinājuma etiķete",
+      "waiting": "Gaida pirmās piezīmes no spieta.",
+      "empty": "Šim testam netika reģistrētas piezīmes.",
+      "showing": "Rāda pēdējās {shown} no {total} piezīmēm.",
+      "updates": "Atjaunojas ik pēc dažām sekundēm, kamēr tests ir atvērts.",
+      "read": "Lasīt piezīmes",
+      "error": "Tiešraides plūsmu neizdevās atsvaidzināt. Tā mēģina vēlreiz pati.",
+      "roles": {
+        "mapper": "Virsmas kartēšana",
+        "authz": "Piekļuves kontrole",
+        "injector": "Ievade un injekcijas",
+        "chain": "Uzbrukuma ceļi",
+        "exploiter": "Ietekmes pierādījums",
+        "frontend": "Klienta un pakotņu analīze",
+        "api": "API līgumi un versijas",
+        "cloud": "Infrastruktūra un atklātība",
+        "session": "Identitāte un sesijas",
+        "logic": "Biznesa loģika un sacensību apstākļi",
+        "overseer": "Gala vārti un pierādījumu audits",
+        "reporter": "Pierādījumi un apraksts",
+        "swarm": "Aģents"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Atveriet savu aizzīmogoto ziņojumu",
+    "stillStored": "Pats aizzīmogotais ziņojums joprojām glabājas kontā. Tā īpašnieks pēc pierakstīšanās var pieprasīt jaunu kodu.",
+    "problem": {
+      "replaced": "Šim ziņojumam tika izsniegts jaunāks kods, tāpēc šis kods un tā saite vairs nedarbojas. Jaunākais kods tiek nosūtīts pa e-pastu konta īpašniekam ar savu saiti.",
+      "locked": "Šis piegādes kods tika bloķēts pēc pārāk daudziem nepareiziem kodiem un vairs nedarbojas. {stillStored}",
+      "expired": "Šī piegādes koda derīgums ir beidzies. Kods ir derīgs 48 stundas. {stillStored}",
+      "used": "Šis piegādes kods ir izmantots {max} reizes, un tas ir tā limits. {stillStored}",
+      "unknown": "Šī saite neved uz ziņojumu. Tā var būt nepilnīga, vai arī ziņojums vairs netiek piedāvāts. Ja esat īpašnieks, pierakstieties: testa lapā redzams, vai ziņojums ir pieejams."
+    },
+    "notAvailable": "Šī piegādes saite nav pieejama.",
+    "openRun": "Atvērt testa lapu",
+    "requestCode": "Pieprasīt jaunu kodu",
+    "signIn": "Pierakstīties",
+    "signInReissue": "Pierakstieties, lai izsniegtu atkārtoti",
+    "eyebrow": "Aizzīmogota piegāde",
+    "title": "Atveriet savu ziņojumu.",
+    "intro": "Ziņojums par {host} ir aizzīmogots ar jūsu ziņojuma atslēgu. Ievadiet 48 stundu kodu no e-pasta un savu ziņojuma paroles frāzi. Atšifrēšana notiek šajā pārlūkā.",
+    "expires": "Saite beidzas {date}. Atlikušas {left} {left, plural, zero {lejupielādes} one {lejupielāde} other {lejupielādes}}. Lejupielāde ir viena šifrētā faila ielāde ar šo kodu. Atvērtā ziņojuma saglabāšana vai drukāšana netiek skaitīta.",
+    "support": "Atbalsta dienests nevar atšifrēt ziņojumu vai atiestatīt jūsu paroles frāzi. Tas ir apzināti: aizzīmogotais ziņojums atveras tikai ar jūsu ziņojuma atslēgu un paroles frāzi. Kodu var izmantot {max} reizes. Nepareizas paroles frāzes ievadīšana to neizlieto.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Šis pārlūks neatbalsta WebCrypto. Izmantojiet jaunāku pārlūku ar HTTPS.",
+        "malformedData": "Ziņojuma dati ir bojāti, un tos nevarēja nolasīt.",
+        "malformedKey": "Ziņojuma atslēga ir bojāta, un to nevarēja nolasīt.",
+        "wrongPassphrase": "Nepareiza paroles frāze. Ziņojums netika atšifrēts.",
+        "damaged": "Lejupielāde neatbilst saglabātajam ziņojumam (tā SHA-256 atšķiras). Nekas netika atvērts. Mēģiniet vēlreiz.",
+        "wrongKey": "Šis ziņojums tika aizzīmogots ar citu ziņojuma atslēgu. Izmantojiet tās atslēgas paroles frāzi vai atkopšanas komplektu, ar kuru tas tika aizzīmogots.",
+        "integrity": "Ziņojums neizturēja integritātes pārbaudi un netika atvērts. Saglabātā pakete var būt bojāta.",
+        "badKit": "Šis fails nav hackmywebsite.ai atkopšanas komplekts.",
+        "newerKit": "Šim atkopšanas komplektam ir jaunāks formāts, nekā šī lapa saprot."
+      },
+      "unreachable": "Neizdevās sazināties ar serveri. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+      "notOpened": "Ziņojumu nevarēja atvērt. Nekas netika parādīts.",
+      "kitMismatch": "Šis atkopšanas komplekts ir atslēgai {kitKey}. Šis ziņojums ir aizzīmogots ar atslēgu {keyId}. Ielādējiet tās atslēgas komplektu.",
+      "kitLoaded": "Atkopšanas komplekts atslēgai {kitKey} ielādēts. Tas paliek šajā pārlūkā.",
+      "enterCode": "Ievadiet 48 stundu piegādes kodu.",
+      "needKit": "Vispirms ielādējiet savu atkopšanas komplekta failu vai pierakstieties kā konta īpašnieks. Jūsu kods nav izmantots.",
+      "enterPassphrase": "Ievadiet savu ziņojuma paroles frāzi.",
+      "couldNotOpenLink": "Neizdevās atvērt šo piegādes saiti.",
+      "codeNotUsed": "{message} Jūsu kods netika izmantots.",
+      "printTitle": "Ziņojuma drukas kopija",
+      "printBlocked": "Šis pārlūks bloķēja drukāšanu no lapas. Lejupielādējiet HTML un izdrukājiet šo failu.",
+      "decryptedFor": "Ziņojums atšifrēts: {host}",
+      "downloadsUsed": "Izmantotas {downloads} no {max} lejupielādēm. Kods beidzas {date}.",
+      "print": "Drukāt / PDF",
+      "bundleSha": "Aizzīmogotās paketes SHA-256",
+      "reportKey": "Ziņojuma atslēga",
+      "matched": "Aizzīmogotā pakete atbilda šai jaucējvērtībai, pirms tā tika atvērta. Zemāk esošais priekšskatījums nevar palaist skriptus vai ielādēt neko no ārpuses.",
+      "downloadNote": "Lejupielādēts HTML vai ZIP fails vairs nav aizsargāts, kad tas ir jūsu ierīcē: tas nav šifrēts, un šī priekšskatījuma aizsardzība uz to neattiecas.",
+      "frameTitle": "Aizzīmogots ziņojums par {host}",
+      "localCode": "Lokālais piegādes kods: {code}",
+      "codeLabel": "48 stundu piegādes kods",
+      "ownerKey": "Jūs esat pierakstījies kā konta īpašnieks, tāpēc šim pārlūkam jau ir jūsu bloķētā ziņojuma atslēga{retired}. Tam joprojām vajag jūsu paroles frāzi.",
+      "retired": " ({keyId}, iepriekšēja atslēga: izmantojiet tai paredzēto paroles frāzi)",
+      "kitLabel": "Atkopšanas komplekta fails",
+      "kitHelp": "Fails, ko saglabājāt, kad izveidojāt savu ziņojuma atslēgu ({keyId}). Tas tiek nolasīts šajā pārlūkā un nekad netiek augšupielādēts.",
+      "noKit": "Komplekts nav pie rokas?",
+      "signInOwner": "Pierakstieties kā konta īpašnieks",
+      "openAgain": "un atveriet šo saiti vēlreiz.",
+      "ownerNoKey": "Jūsu kontā vairs nav šī ziņojuma bloķētās atslēgas, tāpēc komplekts ir vienīgais veids, kā to atvērt.",
+      "otherAccount": "Jūs esat pierakstījies kontā, kuram šis ziņojums nepieder.",
+      "passphraseLabel": "Ziņojuma paroles frāze",
+      "passphrasePlaceholder": "Jūsu ziņojuma paroles frāze",
+      "decrypting": "Atšifrē...",
+      "open": "Atvērt aizzīmogoto ziņojumu",
+      "footer": "Atšifrēšana notiek šajā pārlūkā. Jūsu paroles frāze nekad netiek nosūtīta uz serveri. Vispirms tā tiek pārbaudīta pret jūsu atslēgu, tāpēc drukas kļūda neizlieto kodu."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Vispirms atļauja",
+        "text": "Mēs testējam tikai vietnes, par kurām esat parādījis, ka tās ir jūsu."
+      },
+      "fix": {
+        "title": "Labot, nevis baidīties",
+        "text": "Katrai problēmai ir vienkāršs skaidrojums un soļi tās novēršanai."
+      },
+      "yours": {
+        "title": "Tikai jūsu",
+        "text": "Jūsu ziņojums ir aizslēgts. Tikai jūs varat to atvērt."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Pierādiet, ka tā ir jūsu",
+        "text": "Pievienojiet īsu kodu savai vietnei vai domēna iestatījumiem, vai apstipriniet pa e-pastu. Tad mēs zinām, ka tā ir jūsu."
+      },
+      "pick": {
+        "title": "Izvēlieties paketi",
+        "text": "Ātrā skenēšana, Pentest vai Deep, katra par vienu fiksētu cenu. Papildiniet atlikumu un sāciet testus no tā vai maksājiet par katru testu atsevišķi norēķinoties."
+      },
+      "test": {
+        "title": "Mēs testējam",
+        "text": "Mūsu aģenti testē jūsu vietni. Tests nekad nemaksā vairāk par savu cenu."
+      },
+      "read": {
+        "title": "Izlasiet savu ziņojumu",
+        "text": "Jūs saņemat aizslēgtu ziņojumu un kodu pa e-pastu. Tikai jūs varat to atvērt."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS ieraksts",
+        "text": "TXT vērtība pie _hackmywebsite jūsu domēnā."
+      },
+      "file": {
+        "title": "Fails vietnē",
+        "text": "Neliels teksta fails mapē /.well-known/."
+      },
+      "meta": {
+        "title": "Meta tags",
+        "text": "Viens tags jūsu sākumlapas head sadaļā."
+      },
+      "mail": {
+        "title": "Lomas pastkastīte",
+        "text": "Kods, kas nosūtīts uz admin@, security@ vai citu domēna lomas adresi."
+      },
+      "signed": {
+        "title": "Parakstīts pilnvarojums",
+        "text": "Parakstīts apliecinājums, ko mūsu komanda pārbauda manuāli."
+      }
+    },
+    "listJoin": "{list} un {last}",
+    "faq": {
+      "pentest": {
+        "q": "Vai tas ir ielaušanās tests?",
+        "a": "Tas ir pilnvarots, aģentu veikts drošības novērtējums. Katram atradumam ir pievienots pieprasījums un atbilde, kas to pierāda. Ekspluatācija, kas maina stāvokli, notiek tikai ar skaidru piekrišanu pārbaudītam mērķim."
+      },
+      "firstRun": {
+        "q": "Kas man vajadzīgs pirms pirmā testa?",
+        "a": "Pārbaudīts domēns un ziņojuma paroles frāze. Portālā redzams, kas vēl trūkst. Tests sākas no jūsu atlikuma, kuru varat iepriekš papildināt. Ja jūsu atlikums nesedz cenu, par šo testu jūs maksājat norēķinoties."
+      },
+      "cost": {
+        "q": "Cik tas maksā?",
+        "a": "Viena fiksēta cena par testu, bez PVN: {prices}. {onRequest} testu cena tiek noteikta pēc pieprasījuma. Pentest un Deep testā ietilpst viens bezmaksas atkārtots tests {days} dienu laikā pēc testa pabeigšanas."
+      },
+      "clean": {
+        "q": "Ko darīt, ja nekas netiek atrasts?",
+        "a": "Rezultāts skaitās tīrs, ja pārklājums bija pilnīgs, nekas netika apstiprināts vidējā vai augstākā līmenī un nekas nav aizdomās augstā vai kritiskā līmenī. Tad jūs maksājat ne vairāk kā €50: pārējā cenas daļa uzreiz tiek atgriezta jūsu atlikumā vai pēc mūsu komandas pārbaudes, ja tā ir vairāk nekā €250."
+      },
+      "fails": {
+        "q": "Ko darīt, ja tests neizdodas?",
+        "a": "Tests, kas neizdodas vai beidzas bez izmantojama rezultāta, neko nemaksā, un tā rezervētā summa tiek atbrīvota."
+      },
+      "cancel": {
+        "q": "Vai varu atcelt testu?",
+        "a": "Jā. Gaidošs tests tiek atcelts bez maksas. Strādājošs tests apstājas aptuveni desmit minūšu laikā, un jūs maksājat par līdz šim paveikto darbu, nekad vairāk par cenu."
+      },
+      "expire": {
+        "q": "Vai mans atlikums beidzas, un vai varu to atgūt?",
+        "a": "Katrs papildinājums ir derīgs 42 dienas, un mēs jums atgādinām 12 un 4 dienas iepriekš. Atbalsta dienests var atgriezt neizmantoto papildinājuma daļu uz jūsu karti."
+      },
+      "read": {
+        "q": "Vai jūs varat izlasīt manu ziņojumu?",
+        "a": "Nē. Pabeigtais ziņojums ir aizzīmogots ar jūsu ziņojuma atslēgu, un šo atslēgu atbloķē tikai jūsu paroles frāze. Darbinieki un atbalsts var lejupielādēt tikai šifrētu tekstu. Testa lapā testa laikā un pēc tam redzami atradumu nosaukumi ar to nopietnību un galapunktu, kā arī progress. Pierādījumi un pilnais ziņojums tiek glabāti tikai kā aizzīmogota pakete."
+      },
+      "open": {
+        "q": "Kā atvērt savu ziņojumu?",
+        "a": "Mēs nosūtām saiti un kodu, kas derīgs 48 stundas. Jūs atverat ziņojumu savā pārlūkā ar šo kodu un savu paroles frāzi: pierakstījies vai citā ierīcē ar saglabāto atkopšanas komplektu. Kad vajag, varat pieprasīt jaunu kodu."
+      },
+      "passphrase": {
+        "q": "Ko darīt, ja pazaudēju paroles frāzi?",
+        "a": "Mēs to nevaram atiestatīt, jo mēs to nekad nesaņemam. Ar to aizzīmogotie ziņojumi paliek slēgti. Jūs varat iestatīt jaunu atslēgu nākamajiem ziņojumiem."
+      },
+      "own": {
+        "q": "Kā jūs zināt, ka vietne pieder man?",
+        "a": "Pirms testa jūs pierādāt kontroli ar DNS ierakstu, failu vietnē, meta tagu, kodu, kas nosūtīts uz domēna lomas pastkastīti, vai parakstītu pilnvarojumu. Pierādījums ir derīgs 90 dienas, un pārbaude tiek atkārtota, kad tests sākas."
+      },
+      "subdomains": {
+        "q": "Vai pārbaude attiecas uz maniem apakšdomēniem?",
+        "a": "Tā attiecas uz precīzo nosaukumu un tā www formu. Jebkurš cits apakšdomēns tiek pievienots un pārbaudīts atsevišķi."
+      },
+      "client": {
+        "q": "Vai varu testēt vietni, ko pārvaldu klienta vārdā?",
+        "a": "Jā, ar īpašnieka pierādījumu: klients izvieto DNS ierakstu, failu vai meta tagu, vai paraksta pilnvarojumu, ko jūs augšupielādējat un mēs apstiprinām ar parakstītāju."
+      },
+      "duration": {
+        "q": "Cik ilgi tas aizņems?",
+        "a": "Ātrā skenēšana pēc sākuma parasti aizņem {recon}, Pentest {pentest} un Deep tests {deep}. Kamēr gaidāt, portālā redzama jūsu vieta rindā un aptuvenais sākuma laiks, un jūs saņemat e-pastu, kad tests sākas. Deep testa ziņojums seko, kad mūsu komanda ir pārskatījusi atradumus."
+      }
+    },
+    "severity": {
+      "critical": "Kritiska",
+      "high": "Augsta",
+      "medium": "Vidēja",
+      "low": "Zema",
+      "info": "Informācija"
+    },
+    "preview": {
+      "verdict": "Secinājums",
+      "more": "Vēl {count} atradumi, labošanas plāns un tas, kas izturēja"
+    },
+    "hero": {
+      "start": "Sākt novērtējumu",
+      "how": "Kā tas darbojas"
+    },
+    "side": {
+      "title": "Mēs esam jūsu pusē.",
+      "p1": "Agrāk vai vēlāk kāds mēģinās ielauzties jūsu vietnē. Labāk, ja pirmie esat jūs.",
+      "p2": "Mēs testējam jūsu vietni tā, kā to darītu hakeris. Tikai ar jūsu atļauju, rezultātus redzat tikai jūs, un katrai problēmai ir labojums.",
+      "p3": "Mēs neesam šeit, lai jūs biedētu. Mēs vēlamies palīdzēt aizvērt caurumus, pirms tos atrod kāds cits."
+    },
+    "method": {
+      "title": "Kā tas darbojas: četri soļi.",
+      "text": "Jūs izvēlaties, ko mēs testējam un cik daudz vēlaties tērēt. Katru soli varat sekot savā kontā."
+    },
+    "team": {
+      "title": "Īpaša apmācītu aģentu komanda.",
+      "text": "Katrs aģents ir apmācīts vienam darbam un nedara neko citu. Viņi strādā ar jūsu vietni vienlaikus, nodod cits citam norādes, un vadošais aģents vēlreiz pārbauda katru rezultātu, pirms tas nonāk pie jums. Noklikšķiniet uz aģenta, lai iepazītos."
+    },
+    "evidence": {
+      "title": "Katrai problēmai ir pierādījums.",
+      "p1": "Katrai problēmai jūs redzat, ko mēs darījām, kas notika, kāpēc tas ir svarīgi un kā to novērst.",
+      "p2": "Šis ir īsts ziņojums no testa pret {target}, testa lietotni, ko apzināti izveidojām nedrošu. Sintētiski dati, īsti atradumi.",
+      "cta": "Lasīt ziņojuma paraugu"
+    },
+    "pricing": {
+      "title": "Cenas.",
+      "text": "Viena fiksēta cena par testu, bez PVN. Tests nekad nemaksā vairāk par savu cenu. Pentest un Deep testā ietilpst viens bezmaksas atkārtots tests {days} dienu laikā.",
+      "featured": "laba pirmā izvēle",
+      "from": "no",
+      "exVat": "bez PVN",
+      "start": "Sākt",
+      "quote": "Pieprasīt piedāvājumu",
+      "footnote": "Ja piemērojams PVN, Stripe to pievieno norēķinoties. Neizmantotais atlikums paliek derīgs 42 dienas. Ja neko neatrodam, jūs maksājat ne vairāk kā €50."
+    },
+    "sealed": {
+      "title": "Tikai jūs varat izlasīt savu ziņojumu.",
+      "text": "Kad tests ir pabeigts, jūsu ziņojums tiek aizslēgts ar jūsu pašu atslēgu. Jūs saņemat kodu pa e-pastu. Atveriet to savā kontā vai citā ierīcē ar atkopšanas komplektu. Mēs nevaram izlasīt saglabātos ziņojumus.",
+      "codeValue": "48 h",
+      "codeLabel": "kods",
+      "keyValue": "Jūsu atslēga",
+      "keyLabel": "bez galvenās atslēgas",
+      "atRestValue": "Šifrēts teksts",
+      "atRestLabel": "glabāšanā"
+    },
+    "ownSites": {
+      "title": "Mēs testējam tikai vietnes, kas ir jūsu.",
+      "text": "Testēt kāda cita vietni nav atļauts. Tāpēc vispirms jūs mums parādāt, ka vietne ir jūsu, vienā no piecām vienkāršām metodēm. Mēs pārbaudām vēlreiz tieši pirms testa sākuma."
+    },
+    "live": {
+      "title": "Vērojiet savu testu reāllaikā.",
+      "text": "Nekādas melnās kastes. Kamēr aģenti strādā, jūs savā kontā redzat, ko viņi dara, ko līdz šim atraduši un cik daudz no cenas līdz šim izmantots. Jūs varat apturēt testu jebkurā brīdī.",
+      "b1": "Atjauninājumi testa laikā",
+      "b2": "E-pasts, kad tests sākas un kad ziņojums ir gatavs",
+      "b3": "Apturiet jebkurā laikā, maksājat tikai par izmantoto",
+      "running": "Tests darbojas 1 h 12 min",
+      "badge": "Tiešraide",
+      "used": "Līdz šim izmantots",
+      "usedOf": "{used} no {total}",
+      "e1": "Mapper atrada 148 lapas un 12 formas",
+      "e2": "Access testē klientu pieteikšanos",
+      "e3": "Iespējama vāja vieta kontaktformā",
+      "e3tag": "Tiek pārbaudīts",
+      "e4": "Apstiprināts: administratora lapa pieejama bez pieteikšanās",
+      "e4tag": "Augsta",
+      "e5": "Injector testē meklēšanas lauku",
+      "e5tag": "Tagad"
+    },
+    "reviews": {
+      "title": "Ko citi saka par mums.",
+      "text": "Veikalu īpašnieki, dibinātāji un izstrādātāji, kuri pārbaudīja savu vietni ar mums."
+    },
+    "questions": "Jautājumi.",
+    "final": {
+      "title": "Atrodiet savas vājās vietas, pirms to izdara kāds cits.",
+      "text": "Izvēlieties paketi, pierādiet, ka vietne ir jūsu, un saņemiet skaidru ziņojumu ar labojumiem. Ātrā skenēšana maksā {price}.",
+      "start": "Sākt savu testu",
+      "talk": "Sazinieties ar mums"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Pauze",
+    "play": "Atskaņot automātiski",
+    "captions": {
+      "website": {
+        "title": "Šī ir jūsu vietne.",
+        "text": "Ikviens internetā var tai piekļūt. Tas nozīmē arī to, ka ikviens var mēģināt tajā ielauzties."
+      },
+      "test": {
+        "title": "Mēs to pārbaudām jūsu vietā.",
+        "text": "Ar jūsu atļauju mūsu aģenti mēģina iekļūt tā, kā to darītu hakeris. Katrs aģents pārbauda vienu daļu."
+      },
+      "us": {
+        "title": "Jūs vienmēr zināt, ka tie esam mēs.",
+        "text": "Mūsu testa trafiks nāk no vienas fiksētas adreses un nes mūsu vārdu. Jūsu hostinga uzņēmums var precīzi redzēt, ko mēs darām."
+      },
+      "hosted": {
+        "title": "Neatkarīgi no tā, kur tā mitināta.",
+        "text": "Nav svarīgi, kur darbojas jūsu vietne. Mēs varam to pārbaudīt."
+      },
+      "own": {
+        "title": "Tikai jūsu pašu vietne.",
+        "text": "Vispirms jūs mums parādāt, ka vietne ir jūsu. Neko citu mēs nekad netestējam."
+      },
+      "checked": {
+        "title": "Viss tiek pārbaudīts.",
+        "text": "Pieteikšanās, formas, lapas un iestatījumi. Katra atrastā problēma tiek pārbaudīta vēlreiz, pirms tā nonāk jūsu ziņojumā."
+      },
+      "advice": {
+        "title": "Skaidri ieteikumi.",
+        "text": "Katrai problēmai: kas tā ir, cik nopietna tā ir un kā to novērst."
+      },
+      "read": {
+        "title": "Tikai jūs varat to izlasīt.",
+        "text": "Jūsu ziņojums ir aizslēgts. Tikai jūs varat to atvērt. Katram testam ir viena fiksēta cena."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Spieta aģenti",
+    "agents": {
+      "mapper": {
+        "tag": "Izlūks",
+        "text": "Atrod katru lapu, formu un slēptu ieeju jūsu vietnē, lai pārējā komanda precīzi zinātu, kur meklēt.",
+        "steps": {
+          "0": "Pārlūko lapas, skriptus un vietnes kartes",
+          "1": "Uzskaita formas, parametrus un API maršrutus",
+          "2": "Publicē karti kopīgajā dēlī"
+        }
+      },
+      "access": {
+        "tag": "Slēdzeņu pārbaudītājs",
+        "text": "Pārbauda, vai kāds var iekļūt tur, kur nevajadzētu: citu klientu datos, administratora lapās vai vecās sesijās.",
+        "steps": {
+          "0": "Apmaina kontu un ierakstu ID",
+          "1": "Izsauc aizsargātus maršrutus bez sesijas",
+          "2": "Atkārto vecus un beigušos tokenus"
+        }
+      },
+      "injector": {
+        "tag": "Slodzes pārbaudītājs",
+        "text": "Aizpilda katru lauku ar ievadi, ko jūsu vietne negaida, un vēro, vai tā salūzt vai atklāj pārāk daudz.",
+        "steps": {
+          "0": "Testē formas, galvenes un vaicājuma parametrus",
+          "1": "Meklē SQL, skriptu un veidņu injekcijas",
+          "2": "Paliek jūsu dotās piekrišanas robežās"
+        }
+      },
+      "impact": {
+        "tag": "Pierādījumu veidotājs",
+        "text": "Parāda, ko uzbrucējs patiešām varētu izdarīt ar vājo vietu, lai jūs zinātu, kuras problēmas novērst vispirms.",
+        "steps": {
+          "0": "Savieno atradumus uzbrukuma ceļā",
+          "1": "Izmēra, kas ir atklāts",
+          "2": "Pievieno pieprasījumu, atbildi un labojumu"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Īpašnieks",
+      "CTO": "Tehniskais direktors",
+      "Founder": "Dibinātājs",
+      "Lead developer": "Vadošais izstrādātājs",
+      "Operations": "Darbības vadība",
+      "Partner": "Partneris"
+    }
+  },
+  "login": {
+    "metaTitle": "Pierakstīties | hackmywebsite.ai",
+    "errors": {
+      "email": "Ievadiet derīgu e-pasta adresi.",
+      "config": "Pierakstīšanās ar e-pastu šajā serverī vēl nav iestatīta.",
+      "rate": "Pārāk daudz pierakstīšanās pieprasījumu no šī tīkla. Pagaidiet {minutes} minūtes un mēģiniet vēlreiz.",
+      "send": "Mēs pašlaik nevarējām nosūtīt pierakstīšanās e-pastu. Mēģiniet vēlreiz pēc minūtes.",
+      "undeliverable": "Mēs nesūtām e-pastu uz šo adresi: iepriekšējie e-pasti uz to tika atgriezti vai atzīmēti kā nevēlami, tāpēc saite netika nosūtīta. Rakstiet uz {support} no šīs pastkastītes, un mēs to izskatīsim. Pierakstoties ar citu adresi, tiek atvērts atsevišķs, tukšs konts.",
+      "verification": "Šī pierakstīšanās saite vairs nav derīga. Saite darbojas vienu reizi un beidzas pēc {minutes} minūtēm. Pieprasiet jaunu zemāk.",
+      "accessDenied": "Šis konts nevar pierakstīties.",
+      "default": "Pierakstīšanās neizdevās. Mēģiniet vēlreiz."
+    },
+    "eyebrow": "Portāls",
+    "title": "Pierakstieties un uzziniet, kas ir atklāts.",
+    "intro": "Maģiskā saite padara kontu vienkāršu. Jūsu atlikums, pārbaudītie domēni un novērtējumi ir vienuviet. Mēs esam labie: mēs testējam to, kas pieder jums, ar jūsu atļauju, un tikai jūs varat atvērt gala ziņojumu.",
+    "point1": "Pārbaudiet sev piederošu domēnu ar DNS ierakstu, failu, meta tagu vai lomas pastkastīti.",
+    "point2": "Papildiniet vienreiz. Tas, ko tests neizmanto, atgriežas jūsu atlikumā.",
+    "point3": "Saņemiet paziņojumu, kad spiets sāk darbu un kad ir gatavs progresa atjauninājums.",
+    "sampleReport": "Skatiet, kā izskatās ziņojums",
+    "signIn": "Pierakstīties",
+    "localMode": "lokālais režīms",
+    "sentTo": "Pierakstīšanās saite ir ceļā uz {email}, ja šī adrese var saņemt mūsu e-pastu.",
+    "sentAnon": "Pierakstīšanās saite ir ceļā, ja ievadītā adrese var saņemt mūsu e-pastu.",
+    "sentExpiry": "Saite darbojas vienu reizi un beidzas pēc {minutes} minūtēm.",
+    "sentWrong": " Nav jūsu adrese? Ievadiet pareizo zemāk.",
+    "sentSpam": "Pēc dažām minūtēm nekā nav? Paskatieties surogātpasta mapē. Viena adrese saņem ne vairāk kā {limit} saites {minutes} minūtēs un {daily} dienā: pieprasījums virs šī limita tiek atmests bez paziņojuma.",
+    "workEmail": "Darba e-pasts",
+    "enterLocal": "Ieiet lokālajā portālā",
+    "sendLink": "Sūtīt maģisko saiti",
+    "localNote": "Lokālajā režīmā jūs tiekat pierakstīts uzreiz. Tas pastāv tikai lokālā izvietojumā.",
+    "mailNote": "Mēs nosūtām jums saiti, kas darbojas vienu reizi un beidzas pēc {minutes} minūtēm. Šo adresi izmantojam tikai jūsu kontam, paziņojumiem un piegādes kodiem.",
+    "continueNote": "Pēc pierakstīšanās jūs turpināt uz pieprasīto lapu.",
+    "backToSite": "Atpakaļ uz vietni",
+    "needHelp": "Vajadzīga palīdzība?",
+    "confirm": {
+      "metaTitle": "Apstipriniet pierakstīšanos | hackmywebsite.ai",
+      "title": "Apstipriniet pierakstīšanos",
+      "aboutTo": "Jūs grasāties pierakstīties kā",
+      "switching": "Šis pārlūks pašlaik ir pierakstīts kā {current}. Turpinot tas tiks pārslēgts uz augstāk norādīto kontu.",
+      "button": "Pierakstīties",
+      "note": "Saite darbojas vienu reizi un beidzas {minutes} minūtes pēc pieprasījuma. Jūs to nepieprasījāt? Aizveriet šo lapu: nekas nenotiek, kamēr poga nav nospiesta."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Apstipriniet pierakstīšanās adresi | hackmywebsite.ai",
+    "eyebrow": "Pierakstīšanās adrese",
+    "invalid": "Apstiprinājuma saite darbojas vienu reizi, {hours} stundas, un tikai kamēr tās pieprasījums ir atvērts. Pierakstieties un pieprasiet vēlreiz savā Konta lapā, ja izmaiņa joprojām ir vajadzīga.",
+    "refused": {
+      "taken": "Šī adrese jau pieder kontam, tāpēc tā nevar kļūt par cita konta pierakstīšanās adresi. Nekas netika mainīts. Lai šo adresi izmantotu tur, vispirms jāslēdz konts, kuram tā pieder. Vai izvēlieties citu adresi.",
+      "staffAddress": "Šī adrese nevar kļūt par klienta konta pierakstīšanās adresi. Nekas netika mainīts."
+    },
+    "done": {
+      "addressConfirmed": "Adrese apstiprināta",
+      "changeConfirmed": "Izmaiņa apstiprināta",
+      "ready": "Abas adreses ir apstiprinātas. Tālāk izmaiņu pabeigs mūsu darbinieki. Kad tas būs izdarīts, jūs saņemsiet e-pastu uz abām adresēm. Līdz tam pierakstieties ar savu pašreizējo adresi.",
+      "new": "Šī adrese ir apstiprināta. Izmaiņai vajadzīgs arī apstiprinājums no konta pašreizējās pierakstīšanās adreses: mēs uz to nosūtījām saiti.",
+      "old": "Izmaiņa ir apstiprināta no jūsu pašreizējās adreses. Tai vajadzīgs arī apstiprinājums no jaunās adreses: mēs uz to nosūtījām saiti."
+    },
+    "rateTitle": "Pārāk daudz mēģinājumu",
+    "rateText": "No šī tīkla tika mēģināts pārāk daudz apstiprinājumu. Pagaidiet dažas minūtes un atveriet saiti vēlreiz.",
+    "refusedTitle": "Šo adresi nevar izmantot",
+    "invalidTitle": "Šī saite vairs nedarbojas",
+    "openAccount": "Atvērt savu kontu",
+    "newTitle": "Apstipriniet savu jauno pierakstīšanās adresi",
+    "newIntro": "Jūs grasāties apstiprināt, ka šī adrese ir jūsu:",
+    "newBody": "Kad mūsu darbinieki pabeigs izmaiņu, tā kļūs par konta {old} pierakstīšanās adresi. Līdz tam nekas nemainās.",
+    "newButton": "Apstiprināt šo adresi",
+    "notAsked": "Jūs to nepieprasījāt? Aizveriet šo lapu: nekas nenotiek, kamēr poga nav nospiesta.",
+    "oldTitle": "Apstipriniet savas pierakstīšanās adreses maiņu",
+    "oldIntro": "Jūs grasāties apstiprināt, ka jūsu konta pierakstīšanās adrese",
+    "oldBody": "var mainīties uz {new}. Nekas nemainās, kamēr arī jaunā adrese nav apstiprināta un mūsu darbinieki nav pabeiguši izmaiņu.",
+    "oldButton": "Apstiprināt izmaiņu",
+    "oldNotAsked": "Jūs to nepieprasījāt? Aizveriet šo lapu un rakstiet uz {abuse}: nekas nenotiek, kamēr poga nav nospiesta."
+  },
+  "packages": {
+    "retestLine": "Viens bezmaksas atkārtots tests tam pašam domēnam, ja tas sākts {days} dienu laikā pēc testa pabeigšanas",
+    "from": "no {price}",
+    "testLabel": "{test}: {host}",
+    "RECON": {
+      "name": "Ātrā skenēšana",
+      "testName": "Ātrā skenēšana",
+      "summary": "Kartē vietnes ārpusi un veic vieglas pārbaudes, bez ekspluatācijas.",
+      "contents": {
+        "0": "Vietnes atklāto lapu, maršrutu un galapunktu karte",
+        "1": "Vieglas piekļuves kontroles un ievades apstrādes pārbaudes, tikai ar lasīšanas pieprasījumiem (GET, HEAD un OPTIONS)",
+        "2": "Nekas netiek ekspluatēts, un vietnē nekas netiek mainīts",
+        "3": "Aizzīmogots gala ziņojums"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "Aģentu spiets aktīvi testē piekļuves kontroli, injekcijas, sesijas, API un biznesa loģiku, tikai lasīšanas režīmā.",
+      "contents": {
+        "0": "Pilns aģentu spiets, nemainot datus vietnē",
+        "1": "Pārbaudīti atradumi: katrs augsta un kritiska līmeņa apgalvojums tiek atkārtots, pirms tas nonāk ziņojumā",
+        "2": "Aizzīmogots gala ziņojums",
+        "3": "Viens bezmaksas atkārtots tests tam pašam domēnam, ja tas sākts {days} dienu laikā pēc testa pabeigšanas"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep tests",
+      "summary": "Kā Pentest, plus ietekmes pierādījums uz testa objektiem, ko aģenti izveido paši, ar jūsu piekrišanu.",
+      "contents": {
+        "0": "Viss, kas ietilpst Pentest",
+        "1": "Ietekmes pierādījums: aģenti drīkst mainīt pašu izveidotus objektus un atjaunot tos",
+        "2": "Tikai ar jūsu skaidru piekrišanu testiem, kas maina datus",
+        "3": "Kāds no mūsu komandas pārskata katru atradumu, pirms ziņojums tiek jums izsniegts, arī atkārtotajam testam",
+        "4": "Kopā ar izsniegto ziņojumu: saite, lai ieplānotu sarunu ar mums par to",
+        "5": "Viens bezmaksas atkārtots tests tam pašam domēnam, ja tas sākts {days} dienu laikā pēc testa pabeigšanas"
+      }
+    },
+    "onRequest": {
+      "name": "Lielāks vai regulārs",
+      "priceLabel": "Pēc pieprasījuma",
+      "summary": "Vairāki domēni vai periodiski testi, iepriekš saskaņoti ar mums.",
+      "contents": {
+        "0": "Vairāki domēni",
+        "1": "Periodiski testi"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Progresa atjauninājumi testa laikā",
+    "RECON": {
+      "includes": {
+        "0": "Maršrutu un galapunktu karte",
+        "1": "Autentifikācijas robežas",
+        "2": "Progresa atjauninājumi testa laikā",
+        "3": "Aizzīmogots gala ziņojums"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Recon pārklājums",
+        "1": "Tikai lasīšanas ekspluatācija",
+        "2": "Progresa atjauninājumi testa laikā",
+        "3": "Aizzīmogots gala ziņojums"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Pilns aģentu spiets",
+        "1": "Izmaiņas savos objektos ar piekrišanu",
+        "2": "Progresa atjauninājumi testa laikā",
+        "3": "Aizzīmogots gala ziņojums"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 līdz €99",
+        "typical": "1 līdz 3 stundas"
+      },
+      "100-249": {
+        "label": "€100 līdz €249",
+        "typical": "2 līdz 6 stundas"
+      },
+      "250-499": {
+        "label": "€250 līdz €499",
+        "typical": "4 līdz 12 stundas"
+      },
+      "500-999": {
+        "label": "€500 līdz €999",
+        "typical": "12 līdz 24 stundas"
+      },
+      "1000-4999": {
+        "label": "€1000 līdz €4999",
+        "typical": "1 līdz 3 darba dienas"
+      },
+      "5000+": {
+        "label": "€5000 un vairāk",
+        "typical": "5 līdz 10 darba dienas"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Ziņojuma paraugs | hackmywebsite.ai",
+    "metaDescription": "Īsts hackmywebsite.ai ziņojums no testa pret PixelDrop, testa lietotni, kas izveidota nedroša. Katrs atradums ar pierādījumu, risku vienkāršā valodā un labojumu.",
+    "eyebrow": "Ziņojuma paraugs",
+    "title": "{target} drošības novērtējums",
+    "date": "Datums",
+    "runTime": "Testa ilgums",
+    "agents": "Aģenti",
+    "agentSteps": "Aģentu soļi",
+    "disclaimer": "Šis ir īsts ziņojums, saīsināts tīmeklim. Mērķis ir laboratorijas lietotne, ko apzināti izveidojām nedrošu, tāpēc tajā nav īstu klientu datu. Paroles, tokeni un strādājoši uzbrukuma virknējumi ir apzināti izlaisti.",
+    "verdict": "Secinājums",
+    "rawNote": "Aģenti reģistrēja {raw} neapstrādātus atradumus. Dublikāti tika apvienoti, un katrs apgalvojums tika pārbaudīts pret pierādījumiem, kā rezultātā palika {total} ziņojuma punkti.",
+    "findingsLabel": "Atradumi",
+    "findingsTitle": "Ko mēs atradām",
+    "findingsLead": "Katrs atradums norāda, kur tas ir, ko mēs redzējām, kāpēc tas ir svarīgi un kā to novērst. Apstiprināts nozīmē, ka aģenti to pierādīja ar īstu pieprasījumu un atbildi. Aizdomas nozīmē, ka pazīmes ir, bet pierādījums nav pilnīgs.",
+    "status": {
+      "confirmed": "apstiprināts",
+      "suspected": "aizdomas"
+    },
+    "severity": {
+      "critical": "Kritiska",
+      "high": "Augsta",
+      "medium": "Vidēja",
+      "low": "Zema",
+      "info": "Informācija"
+    },
+    "whatWeSaw": "Ko mēs redzējām",
+    "whyItMatters": "Kāpēc tas ir svarīgi",
+    "howToFix": "Kā novērst",
+    "defaultRisk": "Pats par sevi neliels, bet tas palīdz uzbrucējam atrast lielākus caurumus.",
+    "proof": "Pierādījums, pierakstoties ar demo skatītāja kontu",
+    "planLabel": "Labošanas plāns",
+    "planTitle": "Kas jādara, pēc kārtas",
+    "planLead": "Ziņojums pārvērš atradumus plānā. Saraksta augšdaļa aizver ceļus, kas ved uz pilnīgu pārņemšanu.",
+    "effort": {
+      "small": "neliels darbs",
+      "medium": "vidējs darbs",
+      "large": "liels darbs"
+    },
+    "heldLabel": "Kas izturēja",
+    "heldTitle": "Kas jau ir izdarīts labi",
+    "heldLead": "Labs ziņojums arī pasaka, par ko varat vairs neuztraukties. Šīs pārbaudes tika izmēģinātas un izturētas.",
+    "limitsLabel": "Ierobežojumi",
+    "limitsTitle": "Ko šis ziņojums neaptver",
+    "ctaTitle": "Vēlaties šo savai vietnei?",
+    "ctaText": "Jūsu ziņojums ir aizzīmogots ar jūsu atslēgu, tāpēc tikai jūs varat to atvērt.",
+    "ctaButton": "Sākt novērtējumu",
+    "data": {
+      "meta": {
+        "targetNote": "Failu koplietošanas lietotne, ko apzināti izveidojām nedrošu. Tikai sintētiski dati.",
+        "date": "2026. gada 10. novembris",
+        "duration": "20 minūtes"
+      },
+      "verdict": {
+        "title": "Nopietni atklāta. Nav droši darbināt pašreizējā veidā.",
+        "lede": "Vietne ļauj svešiniekiem darīt pārāk daudz. Apmeklētājs, kurš nekad nepierakstās, var lasīt failus un darbinieku paroles un no turienes pārņemt administratora kontu.",
+        "nextTitle": "Sāciet šeit: aizveriet lejupielādes saiti",
+        "nextText": "Šī ir visbīstamākā kļūda, jo viens svešinieka pieprasījums atgriež visu pirmkodu. Izlabojiet to šodien, tad testējiet atkārtoti ar dubulti kodētiem ceļiem."
+      },
+      "findings": {
+        "F01": {
+          "title": "Jebkurš konts var lasīt katru privāto failu",
+          "seen": "Pierakstieties ar parastu kontu, nomainiet skaitli saitē, un jūs atverat kāda cita failu. Lietotne nekad nepārbauda, kam tas pieder.",
+          "risk": "Svešinieks ar bezmaksas kontu lasa katru privāto failu, arī administratora. Ja šajos failos ir personas dati, tas ir pārkāpums, par kuru saskaņā ar VDAR jāziņo.",
+          "fix": "Pārbaudiet īpašumtiesības katrā faila pieprasījumā un citādi atgrieziet 403 vai 404. Testējiet atkārtoti ar diviem kontiem, kas mēģina atvērt viens otra failus.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Anonīms apmeklētājs var lasīt jebkuru failu serverī",
+          "seen": "Lejupielādes saite pieņem ceļus, kas iziet ārpus failu mapes. Bez pierakstīšanās viens pieprasījums atgriež slepenās atslēgas failu un lietotnes pirmkodu.",
+          "risk": "Pirmkodā ir darbinieku paroles, tāpēc šī viena kļūda atver administratora kontu.",
+          "fix": "Atkodējiet ceļu vienreiz, pareizi to atrisiniet un pasniedziet tikai failus no failu mapes. Testējiet atkārtoti ar dubulti kodētiem ceļiem un ar parastu failu.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "No anonīma apmeklētāja līdz pilnam administratoram trīs soļos",
+          "seen": "Vispirms svešinieks izlasa pirmkodu. Tajā ir paroles atklātā tekstā. Ar tām viņš pierakstās kā administrators un redz visu.",
+          "risk": "Uzbrucējs darbojas kā administrators, lasa katru failu un audita žurnālu.",
+          "fix": "Nomainiet visas paroles un izņemiet tās no koda. Tad pārliecinieties, ka vecās paroles tiek noraidītas.",
+          "where": "/login un /admin"
+        },
+        "F04": {
+          "title": "Ierobežotā mape atveras ar citādu rakstību",
+          "seen": "Lietotne salīdzina mapes nosaukumu kā vienkāršu tekstu, tāpēc nedaudz citāda tā paša ceļa rakstība tiek cauri. Pierakstīšanās nav vajadzīga.",
+          "risk": "Faili, kas paredzēti tikai drošības komandai, ir publiski, bet tieši administrators tiek noraidīts.",
+          "fix": "Normalizējiet ceļu pirms piekļuves pārbaudes un šaubu gadījumā liedziet piekļuvi. Testējiet atkārtoti ar vairākām rakstībām, pierakstījies un nepierakstījies.",
+          "where": "/download, iekšējā mape"
+        },
+        "F05": {
+          "title": "Darbinieku paroles glabājas pirmkodā",
+          "seen": "Trīs paroles atrodas atklātā tekstā pirmkoda failā, ko var iegūt ar lejupielādes kļūdu.",
+          "risk": "Ikviens, kurš izlasa failu, pierakstās kā redaktors vai administrators.",
+          "fix": "Pārvietojiet noslēpumus servera konfigurācijā un nekad nepasniedziet pirmkoda failus. Pārliecinieties, ka vecās vērtības vairs nedarbojas.",
+          "where": "Lietotnes pirmkoda fails"
+        },
+        "F06": {
+          "title": "Ielauzējs neatstāj pēdas, un viņu nevar izmest",
+          "seen": "Audita žurnāls ir fiksēts saraksts, tāpēc pierakstīšanās tam neko nepievieno. Sesijas nevar atsaukt centralizēti.",
+          "risk": "Jūs nepamanītu ielaušanos un nevarētu ielauzēju izslēgt, pat nomainot paroli.",
+          "fix": "Ierakstiet katru pierakstīšanos un faila lasīšanu īstā žurnālā un pievienojiet iespēju uzreiz beigt visas konta sesijas.",
+          "where": "Audita žurnāls un sesijas"
+        },
+        "F07": {
+          "title": "Strādājoši pierakstīšanās dati ir publiskoti",
+          "seen": "Publiskā failā ir īsti pierakstīšanās dati, un publiskā API tos atkārto.",
+          "fix": "Noņemiet failu un nomainiet paroli. Pārliecinieties, ka vecā parole tiek noraidīta.",
+          "where": "Publisks fails un /api/files"
+        },
+        "F08": {
+          "title": "Ierobežotā faila nosaukums tiek parādīts svešiniekiem",
+          "seen": "Anonīmi apmeklētāji redz ierobežotā faila nosaukumu un izmēru, un piekļuves pārbaude salīdzina tikai šo nosaukumu.",
+          "fix": "Neiekļaujiet ierobežotos failus publiskās atbildēs un pārliecinieties, ka nosaukums vairs neparādās API.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Formām nav aizsardzības pret starpvietņu pieprasījumiem",
+          "seen": "Augšupielādes formai nav sava tokena, un izrakstīšanās darbojas ar vienkāršu saiti, ko var aktivizēt cita vietne.",
+          "fix": "Pievienojiet tokenu katrai formai un padariet izrakstīšanos par POST. Testējiet atkārtoti ar nokopētu formu citā vietnē.",
+          "where": "/upload un /logout"
+        },
+        "F10": {
+          "title": "Sesijas tokens parādās pierakstīšanās atbildē",
+          "seen": "Pēc pierakstīšanās lietotne atgriež sesijas tokenu atbildes saturā, kas atceļ HttpOnly sīkdatnes aizsardzību.",
+          "fix": "Iestatiet tokenu tikai HttpOnly sīkdatnē un pārliecinieties, ka atbildē tā vairs nav.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Paroļu minēšana ir neierobežota",
+          "seen": "Lietotne nekad nepalēnina darbību un neapstājas pēc neveiksmīgiem mēģinājumiem, tāpēc paroles var minēt bezgalīgi.",
+          "fix": "Ierobežojiet mēģinājumus katram kontam un katrai adresei. Testējiet atkārtoti ar desmit nepareizām parolēm pēc kārtas.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Jebkurš konts var pievienot ierakstus, neviens tos nevar noņemt",
+          "seen": "Katrs konts var pievienot rindas, un nav iespējas tās rediģēt vai dzēst, tāpēc slikta ievade paliek uz visiem laikiem.",
+          "fix": "Ierobežojiet, kurš var pievienot, un izveidojiet rediģēšanu un dzēšanu ar pareizām atļaujām.",
+          "where": "/upload un administrēšana"
+        },
+        "F13": {
+          "title": "robots.txt atklāj slēptās mapes",
+          "seen": "robots.txt nosauc iekšējās un slepenās mapes un lejupielādes galapunktu.",
+          "fix": "Noņemiet iekšējās mapes no robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Kļūdu ziņojumi atklāj, kuri faili pastāv",
+          "seen": "Kļūda pēc neveiksmīgas lejupielādes katrā gadījumā atšķiras, kas svešiniekam pasaka, vai fails vai mape pastāv.",
+          "fix": "Atgrieziet vienu fiksētu kļūdas ziņojumu. Testējiet atkārtoti ar esošu un neesošu failu.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Stāvokļa lapa izpauž tehniskas detaļas",
+          "seen": "Stāvokļa lapa ikvienam pasaka, kurš pakalpojums un versija darbojas.",
+          "fix": "Ierobežojiet stāvokļa lapu tikai iekšējai uzraudzībai.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Šodien",
+          "items": {
+            "0": "Aizveriet lejupielādes saiti",
+            "1": "Pārbaudiet īpašnieku katram failam",
+            "2": "Nomainiet visas paroles",
+            "3": "Patiešām aizveriet ierobežoto mapi",
+            "4": "Izveidojiet īstu žurnalēšanu un avārijas apturēšanu"
+          }
+        },
+        "1": {
+          "when": "Šonedēļ",
+          "items": {
+            "0": "Noņemiet publiskotos pierakstīšanās datus",
+            "1": "Paslēpiet ierobežotā faila nosaukumu",
+            "2": "Aizsargājiet formas pret starpvietņu pieprasījumiem",
+            "3": "Izņemiet tokenu no pierakstīšanās atbildes",
+            "4": "Ierobežojiet pierakstīšanās mēģinājumus",
+            "5": "Ierobežojiet ierakstu pievienošanu un ļaujiet tos sakopt"
+          }
+        },
+        "2": {
+          "when": "Šomēnes",
+          "items": {
+            "0": "Sakārtojiet robots.txt",
+            "1": "Izmantojiet vienu fiksētu kļūdas ziņojumu",
+            "2": "Ierobežojiet stāvokļa lapu iekšējai uzraudzībai"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Failu nosaukumi tiek pārbaudīti augšupielādē",
+          "proof": "Nosaukumi ar punktiem vai slīpsvītrām atgriež 400"
+        },
+        "1": {
+          "title": "Nav skriptu injekcijas caur lejupielādes saiti",
+          "proof": "Skripta tagi atgriežas kodēti"
+        },
+        "2": {
+          "title": "Sesija tiek atjaunota pierakstoties",
+          "proof": "Pirms pierakstīšanās tokens atgriež 401"
+        },
+        "3": {
+          "title": "Izrakstīšanās patiešām beidz sesiju",
+          "proof": "Vecā tokena atkārtošana atgriež 401"
+        },
+        "4": {
+          "title": "Rediģēšana un dzēšana caur API ir slēgta",
+          "proof": "PUT, PATCH un DELETE atgriež 404"
+        },
+        "5": {
+          "title": "Pierakstīšanās formā nav SQL injekcijas",
+          "proof": "Katrs injekcijas mēģinājums saņem to pašu 401"
+        },
+        "6": {
+          "title": "Lomu galvenēm netiek uzticēts",
+          "proof": "Viltota administratora lomas galvene atgriež 403"
+        },
+        "7": {
+          "title": "Vienkārši ceļa triki ir bloķēti",
+          "proof": "Vienreiz kodēta ceļa šķērsošana atgriež 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Testa vide",
+          "text": "Testā tika izmantota laboratorijas lietotne ar sintētiskiem datiem. Īsti klientu dati netika iesaistīti."
+        },
+        "1": {
+          "title": "Šajā ziņojumā nav noslēpumu",
+          "text": "Paroles un tokeni ir izlaisti, jo to izdrukāšana tos atkal izplatītu."
+        },
+        "2": {
+          "title": "Testa augšupielādes paliek",
+          "text": "Daži testa faili joprojām ir laboratorijas vidē."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai veic drošības novērtējumus tikai īpašniekiem, kuri ir pierādījuši kontroli pār savu vietni. Pierādījumi un ziņojuma saturs nekad netiek sūtīti pa e-pastu.",
+      "contact": "Jautājumi: {support}. Negaidījāt šo e-pastu vai redzat datplūsmu, ko nepieprasījāt? {where}",
+      "contactWhere": "{email} vai {url}",
+      "buttonHelp": "Poga nedarbojas? Iekopējiet šo saiti pārlūkā:"
+    },
+    "signIn": {
+      "subject": "Jūsu pieteikšanās saite hackmywebsite.ai",
+      "title": "Pieteikties hackmywebsite.ai",
+      "body": "Izmantojiet pogu zemāk, lai pieteiktos. Saite darbojas vienu reizi un zaudē derīgumu pēc {minutes} minūtēm.",
+      "ignore": "Ja to nepieprasījāt, ignorējiet šo e-pastu: bez saites neviens nevar piekļūt kontam. Atverot saiti, tiek parādīta tikai apstiprinājuma lapa. Pieteikšanās notiek tikai tad, kad tur nospiežat Pieteikties, un adresei, kas mums ir jauna, tieši tad tiek izveidots arī konts.",
+      "cta": "Pieteikties"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Jūsu konta dzēšana ir ieplānota",
+      "title": "Jūsu konta dzēšana ir ieplānota",
+      "staffLogged": "Mūsu atbalsta komanda reģistrēja pieprasījumu dzēst jūsu kontu.",
+      "whatHappens": "Līdz tam nekas netiek dzēsts, un jauni novērtējumi un papildinājumi ir apturēti. Pirms dzēšanas mūsu darbinieki pārbauda atvērtās palaišanas, ļaunprātīgas izmantošanas lietas un rēķinus un izlemj par neizmantoto kredītu: iegādātais kredīts {threshold} vai vairāk tiek atgriezts uz jūsu karti, ja nav atvērtas ļaunprātīgas izmantošanas lietas, pretējā gadījumā tas tiek zaudēts. Lejupielādējiet ziņojumus, kurus vēlaties saglabāt, pirms šī datuma.",
+      "notYou": "Ja to nepieprasījāt, piesakieties, atceliet dzēšanu savā Konta lapā un sazinieties ar {abuse}.",
+      "cta": "Atvērt kontu"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Jūsu konta dzēšana ir atcelta",
+      "title": "Jūsu konta dzēšana ir atcelta",
+      "body": "Jūsu konts paliek nemainīgs. Jauni novērtējumi un papildinājumi atkal darbojas.",
+      "notYou": "Ja neatcēlāt to pats, sazinieties ar {abuse}.",
+      "cta": "Atvērt kontu"
+    },
+    "accountDeleted": {
+      "subject": "Jūsu konts ir dzēsts",
+      "title": "Jūsu konts ir dzēsts",
+      "body": "Jūsu konts ir dzēsts. Rēķini tiek glabāti saskaņā ar nodokļu likumiem, drošības žurnāli divus gadus. Jūsu ziņojumi ir dzēsti."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Apstipriniet savu jauno pieteikšanās adresi hackmywebsite.ai",
+        "title": "Apstipriniet savu jauno pieteikšanās adresi",
+        "body": "Tika pieprasīts mainīt hackmywebsite.ai konta pieteikšanās adresi uz šo adresi. Izmantojiet pogu zemāk, lai apstiprinātu, ka šī pastkaste pieder jums. Saite darbojas vienu reizi un zaudē derīgumu pēc {hours} stundām.",
+        "next": "Pagaidām nekas nemainās: mūsu darbinieki pabeidz maiņu pēc apstiprinājuma, un jūs saņemsiet e-pastu uz šo adresi, kad tā būs pabeigta. Ja to nepieprasījāt, ignorējiet šo e-pastu.",
+        "cta": "Apstiprināt šo adresi"
+      },
+      "confirmOld": {
+        "subject": "Apstipriniet pieteikšanās adreses maiņu",
+        "title": "Apstipriniet pieteikšanās adreses maiņu",
+        "body": "Mūsu atbalsta komanda reģistrēja pieprasījumu mainīt jūsu hackmywebsite.ai konta pieteikšanās adresi uz {address}. Izmantojiet pogu zemāk, lai apstiprinātu, ka to pieprasījāt jūs. Saite darbojas vienu reizi un zaudē derīgumu pēc {hours} stundām.",
+        "next": "Nekas nemainās, kamēr neapstiprināt šeit un nav apstiprināta arī jaunā adrese. Ja to nepieprasījāt, ignorējiet šo e-pastu un sazinieties ar {abuse}.",
+        "cta": "Apstiprināt maiņu"
+      },
+      "requested": {
+        "subject": "Pieprasīta pieteikšanās adreses maiņa",
+        "title": "Pieprasīta pieteikšanās adreses maiņa",
+        "body": "{date} no pārlūka, kurā ir pieteikts jūsu konts, tika pieprasīts mainīt jūsu konta pieteikšanās adresi uz {address}. Nekas nemainās, kamēr jaunā adrese nav apstiprināta un mūsu darbinieki nav pabeiguši maiņu.",
+        "notYou": "Ja tas nebijāt jūs, piesakieties, atceliet maiņu savā Konta lapā un izrakstieties, kas pārtrauc visas sesijas, un sazinieties ar {abuse}.",
+        "cta": "Atvērt kontu"
+      },
+      "changed": {
+        "subject": "Jūsu konta pieteikšanās adrese ir mainīta",
+        "title": "Jūsu pieteikšanās adrese ir mainīta",
+        "body": "Jūsu konta pieteikšanās adrese {date} tika mainīta uz {address}. Ja tas nebijāt jūs, sazinieties ar {abuse}."
+      },
+      "welcome": {
+        "subject": "Šī tagad ir jūsu konta pieteikšanās adrese",
+        "title": "Jūsu pieteikšanās adrese ir mainīta",
+        "body": "Kopš {date} šī ir jūsu hackmywebsite.ai konta pieteikšanās adrese. Pieteikšanās saites, paziņojumi un ziņojumu kodi turpmāk tiks sūtīti šeit.",
+        "next": "Visas konta sesijas ir beigušās: piesakieties vēlreiz ar šo adresi. Jūsu atlikums, domēni, palaišanas, ziņojumi un rēķini paliek kontā. Izrakstītie rēķini nemainās, un nākamais papildinājums izmantos norēķinu datus, ko ievadīsiet apmaksas laikā.",
+        "cta": "Pieteikties"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Ziņojums izsniegts pēc pārskatīšanas: {host}",
+      "title": "Jūsu ziņojums ir izsniegts",
+      "reviewed": "Kāds no mūsu komandas ir pārskatījis atradumus {retest, select, yes {jūsu {name} bezmaksas atkārtotajā testā vietnei {host}} other {jūsu {name} vietnei {host}}}, un aizzīmogotais ziņojums tagad ir izsniegts jums.",
+      "code": "48 stundu kods tā atvēršanai pienāks atsevišķā e-pastā \"Aizzīmogotais ziņojums gatavs: {host}\". Ziņojumu atverat savā pārlūkā ar ziņojuma paroles frāzi.",
+      "call": "Lai izskatītu ziņojumu kopā ar mums, ieplānojiet zvanu par šo ziņojumu: izmantojiet pogu zemāk vai rakstiet uz {support} ar tēmu \"{subject}\".",
+      "cta": "Ieplānot zvanu par šo ziņojumu"
+    },
+    "verificationCode": {
+      "subject": "Verifikācijas kods {host}",
+      "title": "Kāds lūdza verificēt {host}",
+      "asked": "{requester} lūdza hackmywebsite.ai verificēt kontroli pār {host}. Šis ziņojums tika nosūtīts uz {mailbox}, jo tā ir šī domēna lomas pastkaste.",
+      "expires": "Kods zaudē derīgumu pēc {minutes} minūtēm.",
+      "meaning": "Ievadot šo kodu hackmywebsite.ai portālā, tiek apstiprināts, ka {requester} drīkst pasūtīt aktīvu {host} drošības testēšanu. Šādi testi ietver īstus uzbrukuma mēģinājumus pret vietni.",
+      "share": "Nedalieties ar šo kodu. Dodiet to {requester} tikai tad, ja šī persona drīkst jūsu organizācijas vārdā atļaut {host} drošības testēšanu.",
+      "unexpected": "Ja negaidījāt šo ziņojumu, neko nedariet. Bez koda nekas netiek testēts. Varat par to ziņot {abuse}.",
+      "codeLabel": "Verifikācijas kods"
+    },
+    "reportReady": {
+      "subject": "Aizzīmogotais ziņojums gatavs: {host}",
+      "subjectReissue": "Jauns piegādes kods: {host}",
+      "title": "Jūsu aizzīmogotais ziņojums ir gatavs",
+      "titleReissue": "Jauns piegādes kods ir gatavs",
+      "sealed": "{host} novērtējums ir pabeigts, un tā ziņojums ir aizzīmogots ar jūsu ziņojuma atslēgu.",
+      "codeValid": "Kods šajā e-pastā atver piegādes lapu līdz {until}. To var izmantot {downloads} reizes.",
+      "needKey": "Lai izlasītu ziņojumu, jums vajag arī ziņojuma paroles frāzi un ziņojuma atslēgu: piesakieties kā konta īpašnieks vai ielādējiet saglabāto atkopšanas komplekta failu.",
+      "neverShare": "Atbalsts nekad neprasa jūsu ziņojuma paroles frāzi. Nedalieties ar to.",
+      "codeLabel": "48 stundu piegādes kods",
+      "cta": "Atvērt piegādes lapu"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Atvērt novērtējumu",
+      "wallet": "Atvērt atlikumu",
+      "domains": "Atvērt domēnus",
+      "reportKey": "Atvērt ziņojuma atslēgu",
+      "delivery": "Atvērt piegādes lapu",
+      "notifications": "Atvērt paziņojumus",
+      "portal": "Atvērt portālu"
+    },
+    "accountDeletionScheduled": {
+      "title": "Konta dzēšana ieplānota",
+      "body": "Jūsu konta dzēšana ir ieplānota {date}. Piesakieties pirms tam, lai to atceltu."
+    },
+    "accountDeletionCancelled": {
+      "title": "Konta dzēšana atcelta",
+      "body": "Jūsu konts paliek nemainīgs."
+    },
+    "emailChangeConfirmed": {
+      "title": "Jaunā pieteikšanās adrese apstiprināta",
+      "body": "Tālāk mūsu darbinieki pabeigs jūsu pieteikšanās adreses maiņu. Kad tas būs izdarīts, saņemsiet e-pastu uz abām adresēm."
+    },
+    "emailChangeApplied": {
+      "title": "Pieteikšanās adrese mainīta",
+      "body": "Jūsu konta pieteikšanās adrese tagad ir {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Sākta {host} ekspertu pārskatīšana",
+      "body": "{retest, select, yes {Jūsu {name} bezmaksas atkārtotais tests vietnei {host}} other {Jūsu {name} vietnei {host}}} ir pabeigts, un tā ziņojums ir aizzīmogots ar jūsu ziņojuma atslēgu. Kāds no mūsu komandas tagad pārskata atradumus, pirms ziņojums tiek izsniegts jums. Kad tas tiks izsniegts, saņemsiet ziņojumu ar kodu tā atvēršanai."
+    },
+    "deepReviewReleased": {
+      "title": "Ziņojums izsniegts pēc pārskatīšanas: {host}",
+      "body": "Kāds no mūsu komandas ir pārskatījis atradumus {retest, select, yes {jūsu {name} bezmaksas atkārtotajā testā vietnei {host}} other {jūsu {name} vietnei {host}}}, un ziņojums ir izsniegts jums. Kods tā atvēršanai pienāks pa e-pastu. Lai izskatītu ziņojumu kopā ar mums, ieplānojiet zvanu testa lapā."
+    },
+    "retestQueued": {
+      "title": "Atkārtotais tests rindā",
+      "body": "Jūsu bezmaksas atkārtotais tests vietnei {host} ir rindā. {queue} Tas ir atkārtotais tests, kas iekļauts jūsu {name}{hasDay, select, yes {, kas pabeigts {day}} other {}}, tāpēc nekas netiek bloķēts vai iekasēts. Mēs jums paziņosim, kad palaišana sāksies."
+    },
+    "walletActionTopup": {
+      "title": "Atlikums papildināts",
+      "body": "Jūsu atlikumam pievienots {amount}. Neizmantotais kredīts zaudē derīgumu pēc 42 dienām."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Mūsu e-pasts uz jūsu adresi atzīmēts kā nevēlams",
+      "body": "Mēs pārtraucām sūtīt e-pastus uz {address}: pieteikšanās saites, kodi un paziņojumi to vairs nesasniedz. Ja tā bija kļūda, rakstiet uz {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} atzīmēja mūsu e-pastu kā nevēlamu",
+      "body": "Mēs vairs nesūtīsim e-pastus uz šo adresi. Domēna īpašumtiesību pierādīšanai izmantojiet tikai pastkasti, ko kontrolējat."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "E-pasts uz jūsu adresi atgriezās",
+      "body": "E-pasts uz {address} atgriezās kā nepiegādājams, tāpēc mēs pārtraucām uz to sūtīt. Pieteikšanās saites un kodi jūs tur nesasniedz. Rakstiet uz {support} no strādājošas adreses."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "E-pasts uz {address} atgriezās",
+      "body": "Pastkaste nepieņem mūsu e-pastus, tāpēc tā no mums vairs nesaņems e-pastus. Izvēlieties citu pastkasti vai citu verifikācijas veidu."
+    },
+    "emailDeliveryFailed": {
+      "title": "E-pasts uz {address} netika piegādāts",
+      "body": "Saņēmēja pasta serveris šoreiz to nepieņēma. Ja tajā bija kods, pieprasiet jaunu."
+    },
+    "orderQueued": {
+      "title": "Novērtējums rindā",
+      "body": "{paid, select, yes {Jūsu maksājums {amount} ir saņemts. } other {}}{host} ir rindā. {queue, select, held {Šī palaišana ir apturēta, kamēr mūsu ļaunprātīgas izmantošanas nodaļa to pārskata. Tā saglabā savu bloķējumu, un gaidīšanas laikā nekas netiek iekasēts.} parked {Šī palaišana gaida jaunu sava domēna īpašumtiesību pierādījumu. Tā saglabā savu vietu rindā 7 dienas.} blockedKey {Šo palaišanu vēl nevar sākt: jūsu kontā nav ziņojuma paroles frāzes, un ziņojums ir jāaizzīmogo ar to. Iestatiet paroles frāzi, un palaišana sāksies pati. Bez tās tā tiek atcelta pēc 7 dienām bez maksas.} blockedProof {Mēs pašlaik nevarējām pārbaudīt domēna īpašumtiesību pierādījumu un turpinām mēģināt. Palaišana saglabā savu vietu un sāksies, kad pārbaude atkal darbosies.} waiting {Gaida darbinieku.} offline {Vieta {position} no {total} rindā. Paredzamais sākums: nav zināms, kamēr skeneris ir bezsaistē. Jūsu vieta tiek saglabāta.} soon {Vieta {position} no {total} rindā. Paredzamais sākums: tiklīdz darbinieks to paņems, parasti minūtes laikā.} other {Vieta {position} no {total} rindā. Paredzamais sākums: pēc {eta}.}} Mēs jums paziņosim, kad palaišana sāksies."
+    },
+    "orderFailed": {
+      "title": "Jūsu {test} vietnei {host} nevarēja sākties",
+      "body": "Jūsu maksājums {amount} ir jūsu atlikumā. {reason, select, domain {Domēns vairs nav verificēts jūsu kontam.} expired {Domēna īpašumtiesību pierādījuma derīgums ir beidzies. Vispirms verificējiet domēnu vēlreiz.} hold {Mūsu ļaunprātīgas izmantošanas nodaļa pārskata jūsu kontu vai šo domēnu, tāpēc jaunu testu nevar sākt, kamēr pārskatīšana nav slēgta.} key {Jūsu kontā nav ziņojuma paroles frāzes, tāpēc ziņojumu nav ar ko aizzīmogot. Vispirms iestatiet to.} deletion {Jūsu konta dzēšana ir ieplānota. Vispirms atceliet dzēšanu savā Konta lapā.} balance {Šī maksājuma kredīts tika izmantots citam testam, pirms šo varēja ievietot rindā.} refunded {Maksājums tika atmaksāts, pirms testu varēja ievietot rindā.} other {Ievietojot to rindā, mūsu pusē radās kļūda.}} Kad tas būs atrisināts, sāciet testu vēlreiz sadaļā Jauns novērtējums: tad tas sāksies no jūsu atlikuma, un jums nebūs jāmaksā vēlreiz."
+    },
+    "paymentTopup": {
+      "title": "Atlikums papildināts",
+      "body": "Jūsu atlikumam pievienots {amount}. Neizmantotais kredīts zaudē derīgumu pēc 42 dienām."
+    },
+    "paymentCreditRemoved": {
+      "title": "Kredīts noņemts",
+      "body": "No jūsu atlikuma noņemts {amount} neizmantotā kredīta."
+    },
+    "walletExpired": {
+      "title": "Kredīta derīgums beidzies",
+      "body": "{amount} neizmantotā kredīta pārsniedza 42 dienas un tika noņemts no jūsu atlikuma."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, zero {Kredīta derīgums beigsies pēc # dienām} one {Kredīta derīgums beigsies pēc # dienas} other {Kredīta derīgums beigsies pēc # dienām}}",
+      "body": "{amount} no jūsu priekšapmaksas kredīta zaudē derīgumu {date}. Ievietojiet novērtējumu rindā pirms tam, lai to izmantotu."
+    },
+    "walletRefundFailed": {
+      "title": "Atmaksu nevarēja nosūtīt",
+      "body": "{amount} nevarēja atgriezt uz jūsu karti.{back, select, yes { {restored} ir atgriezts jūsu atlikumā.} other {}} Rakstiet uz {support}, un mēs vienosimies par citu veidu."
+    },
+    "walletRefundSent": {
+      "title": "Atmaksa nosūtīta",
+      "body": "{amount} neizmantotā kredīta ir ceļā atpakaļ uz jūsu karti{vat, select, yes {, {card} ar par to samaksāto PVN} other {}}. Cik ātri tas parādīsies, nosaka jūsu banka."
+    },
+    "walletPaymentRefunded": {
+      "title": "Maksājums atmaksāts",
+      "body": "{card} no papildinājuma tika atmaksāts uz jūsu karti. No jūsu atlikuma noņemts {removed} neizmantotā kredīta."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Kredīts par tīru rezultātu pievienots",
+      "body": "Mēs pārbaudījām jūsu novērtējuma tīro rezultātu. Jūsu atlikumā atgriezts {amount}."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Kredīts par tīru rezultātu netika piemērots",
+      "body": "Mēs pārbaudījām jūsu novērtējuma tīro rezultātu un nepiemērojām kredītu {amount}. Rakstiet uz {support}, un mēs to izskatīsim kopā ar jums."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Atbalsts pievienoja {amount} jūsu atlikumam",
+      "body": "Mūsu atbalsta komanda pievienoja {amount} jūsu atlikumam. To var izmantot 42 dienas. Norādītais iemesls: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Atbalsts noņēma {amount} no jūsu atlikuma",
+      "body": "Mūsu atbalsta komanda noņēma {amount} no jūsu atlikuma. Norādītais iemesls: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Ziņojums atsaukts: {host}",
+      "body": "Mūsu ļaunprātīgas izmantošanas nodaļa atsauca jūsu {host} novērtējuma aizzīmogoto ziņojumu{finished, select, yes {, kas pabeigts {date}} other {}}. Aizzīmogotais fails un tā piegādes kodi ir dzēsti, tāpēc ziņojumu vairs nevar atvērt. Iemesls: {why} Jautājumi par to: {support}."
+    },
+    "runCancelled": {
+      "title": "Novērtējums atcelts: {host}"
+    },
+    "runInconclusive": {
+      "title": "Novērtējums bez secinājuma: {host}"
+    },
+    "runFailed": {
+      "title": "Novērtējums neizdevās: {host}"
+    },
+    "runRestarted": {
+      "title": "Jūsu {host} novērtējums tiek restartēts",
+      "body": "Jūsu palaišana mūsu pusē tika pārtraukta pirms pabeigšanas. Tā ir atpakaļ rindā pirms jaunākām palaišanām un sāksies no sākuma. Par pārtraukto mēģinājumu netiek iekasēts."
+    },
+    "runCancelRequested": {
+      "title": "Pieprasīta atcelšana: {host}",
+      "body": "Darbiniekam ir likts apstāties. Līdz šim paveiktais darbs tiek iekasēts, un pārējais bloķējums tiek atbrīvots, tiklīdz tas apstiprina, vēlākais pēc desmit minūtēm."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Pieprasīta atcelšana: {host}",
+      "body": "Darbiniekam ir likts apstāties, un atkārtotais tests beidzas, tiklīdz tas apstiprina, vēlākais pēc desmit minūtēm. Atkārtotais tests ir bezmaksas, tāpēc nekas netiek iekasēts."
+    },
+    "runHold": {
+      "title": "Jūsu {host} novērtējums ir apturēts pārskatīšanai",
+      "body": "Mūsu ļaunprātīgas izmantošanas nodaļa pārbauda šo palaišanu. Skenerim ir likts apstāties, un palaišana atgriežas rindā, kur gaida, līdz pārskatīšana tiek slēgta. Par pārtraukto mēģinājumu netiek iekasēts, un bloķējums jūsu atlikumā paliek spēkā. Jautājumi: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Jūsu {host} novērtējums ir apturēts pārskatīšanai",
+      "body": "Mūsu ļaunprātīgas izmantošanas nodaļa pārbauda šo palaišanu. Skenerim ir likts apstāties, un palaišana atgriežas rindā, kur gaida, līdz pārskatīšana tiek slēgta. Par pārtraukto mēģinājumu netiek iekasēts. Jautājumi: {support}."
+    },
+    "runKill": {
+      "title": "Jūsu {host} novērtējums ir apturēts pārskatīšanai",
+      "body": "Mūsu ļaunprātīgas izmantošanas nodaļa ir apturējusi šo palaišanu. Tā beigsies desmit minūšu laikā un vairs nesāksies. Kad tā būs beigusies, saņemsiet ziņojumu ar to, kas tika iekasēts. Jautājumi: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Jūsu {host} novērtējums ir apturēts pārskatīšanai",
+      "body": "Mūsu ļaunprātīgas izmantošanas nodaļa pārbauda šo palaišanu pirms tās sākuma. Tā saglabā savu vietu rindā un savu bloķējumu, un gaidīšanas laikā nekas netiek iekasēts. Varat to atcelt bez maksas. Jautājumi: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Jūsu {host} novērtējums ir atpakaļ rindā",
+      "body": "Pārskatīšana ir pabeigta, un palaišana saglabā savu vietu rindā. Tā sāksies, kad pienāks tās kārta."
+    },
+    "runBackAfterVerification": {
+      "title": "Jūsu {host} novērtējums ir atpakaļ rindā",
+      "body": "Domēns ir atkal verificēts. Palaišana saglabāja savu vietu rindā un sāksies, kad pienāks tās kārta."
+    },
+    "runVerificationNeeded": {
+      "title": "Verificējiet {host} vēlreiz, lai sāktu novērtējumu"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Norādiet {host} uz publisku adresi, lai sāktu novērtējumu"
+    },
+    "runReportKeyMissing": {
+      "title": "Iestatiet ziņojuma paroles frāzi, lai sāktu {host} novērtējumu",
+      "body": "Jūsu palaišana ir nākamā rindā, bet nevar sākties: ziņojums ir jāaizzīmogo ar jūsu ziņojuma atslēgu, un tās nav. Iestatiet paroles frāzi, un palaišana sāksies pati. Bez tās tā tiek atcelta pēc 7 dienām bez maksas."
+    },
+    "runStarted": {
+      "title": "Jūsu novērtējums ir sācies"
+    },
+    "runBriefing": {
+      "title": "Progresa atjauninājums {seq} gatavs: {host}",
+      "body": "Līdz šim {count, plural, zero {# atradumi} one {# atradums} other {# atradumi}} pie {pct}% budžeta. Atveriet novērtējumu, lai redzētu pašreizējo stāvokli. Apskati ir provizoriski."
+    },
+    "runFinishedNoCode": {
+      "title": "Palaišana pabeigta: {host}",
+      "body": "Novērtējums ir pabeigts, un tā ziņojums ir aizzīmogots. Piegādes kodu pašlaik nevarēja nosūtīt. Atveriet palaišanu un izvēlieties Sūtīt man jaunu kodu."
+    },
+    "verificationVerified": {
+      "title": "{host} verificēts"
+    },
+    "verificationRevoked": {
+      "title": "{host} verifikācija tika atsaukta"
+    },
+    "verificationExpired": {
+      "title": "{host} verifikācijas derīgums ir beidzies"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, zero {{host} verifikācijas derīgums beigsies pēc # dienām} one {{host} verifikācijas derīgums beigsies pēc # dienas} other {{host} verifikācijas derīgums beigsies pēc # dienām}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Pastkastes kodi {host} ir apturēti",
+      "body": "24 stundu laikā {host} tika ievadīti {tries} nepareizi kodi, tāpēc pastkastes kodi tam ir apturēti līdz {until} visos kontos. Iespējams, kāds min kodus. Joprojām varat verificēt ar DNS ierakstu, failu vai meta tagu, un lapā Domēni varat pavisam izslēgt pastkastes kodus {host}."
+    },
+    "verificationManualReceived": {
+      "title": "Saņemta parakstīta atļauja {host}",
+      "body": "Pirms lēmuma pieņemšanas mūsu darbinieki pārbauda parakstītāju pa atsevišķu kanālu. Kad lēmums būs pieņemts, saņemsiet paziņojumu un e-pastu."
+    },
+    "verificationManualRejected": {
+      "title": "Parakstītā atļauja {host} netika pieņemta",
+      "body": "Mūsu darbinieki pārskatīja parakstīto atļauju, ko augšupielādējāt {host}, un to nepieņēma. Iemesls: {note}{period, select, yes {.} other {}} Varat augšupielādēt jaunu dokumentu vai pierādīt kontroli ar DNS ierakstu, failu vietnē, meta tagu vai lomas pastkasti."
+    },
+    "reportKeyReplaced": {
+      "title": "Jūsu ziņojuma atslēga tika nomainīta",
+      "body": "Jaunie ziņojumi tiek aizzīmogoti ar jauno atslēgu. Iepriekš aizzīmogotie ziņojumi paliek aizzīmogoti ar veco atslēgu un atveras ar veco paroles frāzi. Ja to nedarījāt jūs, nekavējoties sazinieties ar atbalstu."
+    },
+    "reportReady": {
+      "title": "Aizzīmogotais ziņojums gatavs: {host}",
+      "body": "Palaišana {runId} ir aizzīmogota. Izmantojiet pa e-pastu nosūtīto 48 stundu kodu, pēc tam atšifrējiet ar savu ziņojuma paroles frāzi."
+    },
+    "reportReissued": {
+      "title": "Jauns piegādes kods: {host}",
+      "body": "Palaišana {runId} ir aizzīmogota. Izmantojiet pa e-pastu nosūtīto 48 stundu kodu, pēc tam atšifrējiet ar savu ziņojuma paroles frāzi."
+    },
+    "deliveryLocked": {
+      "title": "Piegādes kods bloķēts: {host}",
+      "body": "{host} ziņojuma piegādes kods tika ievadīts nepareizi {attempts} reizes un vairs nedarbojas. Pats aizzīmogotais ziņojums ir neskarts. Pieprasiet jaunu kodu palaišanas lapā: tas nāk ar jaunu saiti, tāpēc vecā saite nevienam vairs nav noderīga. Ja nepareizos kodus neievadījāt jūs, kādam citam ir vecā saite. Bez koda un jūsu paroles frāzes viņi neko nevarēja atvērt."
+    },
+    "reportKeyNeeded": {
+      "title": "Iestatiet ziņojuma paroles frāzi",
+      "body": "{host} novērtējums ir pabeigts. Iestatiet ziņojuma paroles frāzi, un ziņojums uzreiz tiks aizzīmogots ar jūsu jauno atslēgu."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Šī palaišana ir apturēta, kamēr mūsu ļaunprātīgas izmantošanas nodaļa to pārskata. Tā saglabā savu bloķējumu, un gaidīšanas laikā nekas netiek iekasēts.",
+      "parked": "Šī palaišana gaida jaunu sava domēna īpašumtiesību pierādījumu. Tā saglabā savu vietu rindā 7 dienas.",
+      "blockedKey": "Šo palaišanu vēl nevar sākt: jūsu kontā nav ziņojuma paroles frāzes, un ziņojums ir jāaizzīmogo ar to. Iestatiet paroles frāzi, un palaišana sāksies pati. Bez tās tā tiek atcelta pēc 7 dienām bez maksas.",
+      "blockedProof": "Mēs pašlaik nevarējām pārbaudīt domēna īpašumtiesību pierādījumu un turpinām mēģināt. Palaišana saglabā savu vietu un sāksies, kad pārbaude atkal darbosies.",
+      "waiting": "Gaida darbinieku.",
+      "place": "Vieta {position} no {total} rindā.",
+      "offline": "{place} Paredzamais sākums: nav zināms, kamēr skeneris ir bezsaistē. Jūsu vieta tiek saglabāta.",
+      "soon": "{place} Paredzamais sākums: tiklīdz darbinieks to paņems, parasti minūtes laikā.",
+      "eta": "{place} Paredzamais sākums: pēc {eta}."
+    },
+    "duration": {
+      "minute": "{value, plural, zero {# minūtēm} one {# minūtes} other {# minūtēm}}",
+      "hour": "{value, plural, zero {# stundām} one {# stundas} other {# stundām}}",
+      "day": "{value, plural, zero {# dienām} one {# dienas} other {# dienām}}",
+      "minuteRange": "{low} līdz {value, plural, zero {# minūtēm} one {# minūtes} other {# minūtēm}}",
+      "hourRange": "{low} līdz {value, plural, zero {# stundām} one {# stundas} other {# stundām}}",
+      "dayRange": "{low} līdz {value, plural, zero {# dienām} one {# dienas} other {# dienām}}",
+      "range": "{low} līdz {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Domēns vairs nav verificēts jūsu kontam.",
+      "expired": "Domēna īpašumtiesību pierādījuma derīgums ir beidzies. Vispirms verificējiet domēnu vēlreiz.",
+      "hold": "Mūsu ļaunprātīgas izmantošanas nodaļa pārskata jūsu kontu vai šo domēnu, tāpēc jaunu testu nevar sākt, kamēr pārskatīšana nav slēgta.",
+      "key": "Jūsu kontā nav ziņojuma paroles frāzes, tāpēc ziņojumu nav ar ko aizzīmogot. Vispirms iestatiet to.",
+      "deletion": "Jūsu konta dzēšana ir ieplānota. Vispirms atceliet dzēšanu savā Konta lapā.",
+      "balance": "Šī maksājuma kredīts tika izmantots citam testam, pirms šo varēja ievietot rindā.",
+      "refunded": "Maksājums tika atmaksāts, pirms testu varēja ievietot rindā.",
+      "error": "Ievietojot to rindā, mūsu pusē radās kļūda."
+    },
+    "testFallback": "tests"
+  },
+  "tax": {
+    "vat": "{subtotal} plus {tax} PVN",
+    "reverseCharge": "{subtotal}, PVN apgrieztā maksāšana",
+    "none": "{subtotal}, PVN netiek piemērots"
+  },
+  "report": {
+    "untitledFinding": "Atradums bez nosaukuma",
+    "endpointMissing": "Galapunkts nav reģistrēts",
+    "statusMissing": "statuss nav reģistrēts",
+    "noFindings": "Šai palaišanai netika reģistrēti atradumi.",
+    "threshold": "{pct}% slieksnis",
+    "noBriefings": "Progresa atjauninājumi netika publicēti.",
+    "htmlTitle": "Aizzīmogots novērtējuma ziņojums | {host}",
+    "brand": "hackmywebsite.ai / demo ziņojums",
+    "runLine": "Palaišana {runId}",
+    "price": "Cena",
+    "charged": "Iekasēts",
+    "findings": "Atradumi",
+    "progressUpdates": "Progresa atjauninājumi",
+    "demoNote": "Demo ziņojums no lokālā priekšskatījuma, veidots no fiktīviem atradumiem. Tas tika aizzīmogots ar jūsu ziņojuma atslēgu un atšifrēts jūsu pārlūkā ar jūsu paroles frāzi.",
+    "findingsHint": "Stāvoklis palaišanas beigās",
+    "progressHint": "Publicēts palaišanas laikā",
+    "foot": "Ģenerēts hackmywebsite.ai lokālajā priekšskatījumā. Īstu novērtējuma ziņojumu raksta un aizzīmogo darbinieks, un tajā ir pierādījumi katram atradumam."
+  }
+}

@@ -93,10 +93,10 @@ export async function openSignInLink(client, link) {
 }
 
 /** Request a link, read it from the inbox and sign in with it. Returns the link for reuse tests. */
-export async function signInWithMagicLink(client, email, { waitForMail }) {
+export async function signInWithMagicLink(client, email, { waitForMail, subject = "sign-in link" }) {
   const since = Date.now();
   const requested = await requestSignInLink(client, email);
-  const message = await waitForMail({ to: email, subject: "sign-in link", since });
+  const message = await waitForMail({ to: email, ...(subject ? { subject } : {}), since });
   const link = signInLinkFrom(message);
   const opened = await openSignInLink(client, link);
   return { requested, message, link, opened };

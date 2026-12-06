@@ -119,6 +119,9 @@ model User {
   status        AccountStatus @default(ACTIVE)
   // When the deletion of the account was completed (S3a).
   deletedAt     DateTime?
+  // The language of the portal for this account (one of src/i18n/config.ts), for mail and the sealed report.
+  // Set from the hmw-locale cookie at sign-in and when the language picker changes it. Null: English.
+  locale        String?   @db.VarChar(8)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
@@ -593,6 +596,10 @@ model Notification {
   kind      String
   title     String
   body      String?   @db.Text
+  // Message key under notifications.* and its values: the title and body are rendered from these in the
+  // reader's language. Older rows have none and show title and body as stored (English).
+  messageKey    String? @db.VarChar(120)
+  messageParams Json?
   href      String?
   readAt    DateTime?
   createdAt DateTime  @default(now())

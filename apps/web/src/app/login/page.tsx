@@ -8,9 +8,14 @@ import { devFlag } from "@/lib/dev-flags";
 import { SIGN_IN_LIMITS, SIGN_IN_LINK_MINUTES, normalizeAddress } from "@/lib/email-core";
 import { appBaseUrl, emailMode, supportEmail } from "@/lib/email-sender";
 import { BTN_PRIMARY } from "@/lib/ui";
+import { LanguagePicker } from "@/components/language-picker";
+import { getT } from "@/i18n/server";
+import type { Translate } from "@/i18n/translator";
 import { DEFAULT_RETURN_PATH, returnPathFromUrl, safeReturnPath } from "./return-path";
 
-export const metadata = { title: "Sign in | hackmywebsite.ai" };
+export async function generateMetadata() {
+  return { title: (await getT("login"))("metaTitle") };
+}
 export const dynamic = "force-dynamic";
 
 /** Error codes this page can show. Anything else falls back to a general line. */
@@ -88,25 +93,25 @@ async function loginAction(formData: FormData) {
   redirect(loginUrl({ error: "config" }, next));
 }
 
-function errorMessage(code: string): string {
+function errorMessage(code: string, t: Translate): string {
   switch (code) {
     case "email":
-      return "Enter a valid email address.";
+      return t("errors.email");
     case "config":
-      return "Sign-in by email is not set up on this server yet.";
+      return t("errors.config");
     case "rate":
-      return `Too many sign-in requests from this network. Wait ${Math.round(SIGN_IN_LIMITS.perIp.windowMs / 60_000)} minutes and try again.`;
+      return t("errors.rate", { minutes: Math.round(SIGN_IN_LIMITS.perIp.windowMs / 60_000) });
     case "send":
     case "Configuration":
-      return "We could not send the sign-in mail just now. Try again in a minute.";
+      return t("errors.send");
     case "undeliverable":
-      return `We do not send mail to this address: earlier mail to it bounced or was reported as unwanted, so no link was sent. Write to ${supportEmail()} from that mailbox and we look into it. Signing in with another address opens a separate, empty account.`;
+      return t("errors.undeliverable", { support: supportEmail() });
     case "Verification":
-      return `That sign-in link is no longer valid. A link works once and expires after ${SIGN_IN_LINK_MINUTES} minutes. Ask for a new one below.`;
+      return t("errors.verification", { minutes: SIGN_IN_LINK_MINUTES });
     case "AccessDenied":
-      return "This account cannot sign in.";
+      return t("errors.accessDenied");
     default:
-      return "Sign-in did not work. Try again.";
+      return t("errors.default");
   }
 }
 
@@ -129,6 +134,7 @@ export default async function LoginPage({
   const error = typeof params.error === "string" && params.error ? params.error : null;
   const typed = sent ? normalizeAddress((await cookies()).get(TYPED_ADDRESS_COOKIE)?.value) : null;
   const perAddress = SIGN_IN_LIMITS.perAddress;
+  const t = await getT("login");
 
   return (
     <main className="mx-auto grid min-h-[80vh] max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1fr_420px] lg:items-center">
@@ -137,20 +143,18 @@ export default async function LoginPage({
           <Icon name="arrow_back" size={16} />
           hackmywebsite.ai
         </Link>
-        <p className="mt-16 text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">Portal</p>
+        <p className="mt-16 text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
         <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-[-0.04em] text-slate-900 sm:text-6xl">
-          Sign in and see what is exposed.
+          {t("title")}
         </h1>
         <p className="mt-6 max-w-md text-base leading-7 text-slate-600">
-          A magic link keeps the account simple. Your balance, verified domains and assessments
-          are in one place. We are the good guys: we test what you own, with your permission, and
-          only you can open the final report.
+          {t("intro")}
         </p>
         <div className="mt-10 grid max-w-md gap-4 text-sm text-slate-600">
           {[
-            ["verified_user", "Verify a domain you own with a DNS record, a file, a meta tag or a role mailbox."],
-            ["payments", "Top up once. What a run does not use goes back to your balance."],
-            ["monitoring", "Get notified when the swarm starts and when a briefing is ready."],
+            ["verified_user", t("point1")],
+            ["payments", t("point2")],
+            ["monitoring", t("point3")],
           ].map(([icon, text]) => (
             <div key={text} className="flex items-start gap-3">
               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-500">
@@ -164,19 +168,22 @@ export default async function LoginPage({
           className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:underline"
           href="/sample-report"
         >
-          See what a report looks like
+          {t("sampleReport")}
           <Icon name="arrow_forward" size={16} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       </section>
 
       <section className="rounded-[2px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">Sign in</h2>
-          {dev ? (
-            <span className="rounded-[2px] border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-amber-700">
-              local mode
-            </span>
-          ) : null}
+          <h2 className="text-lg font-semibold text-slate-900">{t("signIn")}</h2>
+          <div className="flex items-center gap-2">
+            {dev ? (
+              <span className="rounded-[2px] border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-amber-700">
+                {t("localMode")}
+              </span>
+            ) : null}
+            <LanguagePicker />
+          </div>
         </div>
         {sent ? (
           <div role="status" className="mt-5 flex gap-3 rounded-[2px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
@@ -184,14 +191,14 @@ export default async function LoginPage({
             <div>
               <p>
                 {typed
-                  ? `A sign-in link is on its way to ${typed}, if that address can receive our mail.`
-                  : "A sign-in link is on its way, if the address you entered can receive our mail."}
+                  ? t("sentTo", { email: typed })
+                  : t("sentAnon")}
               </p>
               <p className="mt-1 text-emerald-700">
-                {`The link works once and expires after ${SIGN_IN_LINK_MINUTES} minutes.${typed ? " Not your address? Enter the right one below." : ""}`}
+                {`${t("sentExpiry", { minutes: SIGN_IN_LINK_MINUTES })}${typed ? t("sentWrong") : ""}`}
               </p>
               <p className="mt-1 text-emerald-700">
-                {`Nothing after a few minutes? Look in the spam folder. One address gets at most ${perAddress.limit} links per ${Math.round(perAddress.windowMs / 60_000)} minutes and ${SIGN_IN_LIMITS.perAddressDaily.limit} per day: a request above that is dropped without a message.`}
+                {t("sentSpam", { limit: perAddress.limit, minutes: Math.round(perAddress.windowMs / 60_000), daily: SIGN_IN_LIMITS.perAddressDaily.limit })}
               </p>
             </div>
           </div>
@@ -199,13 +206,13 @@ export default async function LoginPage({
         {error ? (
           <div role="alert" className="mt-5 flex gap-3 rounded-[2px] border border-red-200 bg-red-50 p-4 text-sm text-red-800">
             <Icon name="error" size={18} />
-            <p>{errorMessage(error)}</p>
+            <p>{errorMessage(error, t)}</p>
           </div>
         ) : null}
         <form action={loginAction} className="mt-6">
           {next ? <input type="hidden" name="next" value={next} /> : null}
           <label className="text-xs font-medium text-slate-700" htmlFor="email">
-            Work email
+            {t("workEmail")}
           </label>
           <input
             id="email"
@@ -221,22 +228,22 @@ export default async function LoginPage({
             type="submit"
             className={`${BTN_PRIMARY} mt-4 w-full px-4 py-3 text-sm`}
           >
-            {dev ? "Enter local portal" : "Send magic link"}
+            {dev ? t("enterLocal") : t("sendLink")}
             <Icon name="arrow_forward" size={18} />
           </button>
         </form>
         <p className="mt-4 text-xs leading-5 text-slate-500">
           {dev
-            ? "Local mode signs you in immediately. It only exists on a local deployment."
-            : `We mail you a link that works once and expires after ${SIGN_IN_LINK_MINUTES} minutes. We only use this address for your account, notifications and delivery codes.`}
+            ? t("localNote")
+            : t("mailNote", { minutes: SIGN_IN_LINK_MINUTES })}
         </p>
-        {next ? <p className="mt-2 text-xs leading-5 text-slate-500">After signing in you continue to the page you asked for.</p> : null}
+        {next ? <p className="mt-2 text-xs leading-5 text-slate-500">{t("continueNote")}</p> : null}
         <div className="mt-6 flex gap-4 border-t border-slate-100 pt-5 text-sm">
           <Link className="text-blue-700 hover:underline" href="/">
-            Back to the site
+            {t("backToSite")}
           </Link>
           <a className="text-slate-500 hover:underline" href={`mailto:${supportEmail()}`}>
-            Need help?
+            {t("needHelp")}
           </a>
         </div>
       </section>

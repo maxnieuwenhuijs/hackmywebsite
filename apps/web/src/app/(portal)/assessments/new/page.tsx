@@ -3,9 +3,11 @@ import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION, DEEP_AUTHORIZATION, STANDARD_AUTHORIZATION } from "@/lib/authorization";
-import { ON_REQUEST, PACKAGES, RETEST_DAYS, formatPrice, priceLabel } from "@/lib/packages";
+import { ON_REQUEST, PACKAGES, RETEST_DAYS } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
-import { formatEur } from "@/lib/pricing";
+import { getI18n } from "@/i18n/server";
+import type { Translate } from "@/i18n/translator";
+import { priceLabelText, priceText } from "../../run-status";
 import { supportEmail } from "@/lib/email-sender";
 import { holdHost, holdIndex, queueSnapshot } from "@/lib/queue";
 import { reportKeyFor } from "@/lib/run-lifecycle";
@@ -18,23 +20,7 @@ import { AllowlistNote } from "../allowlist-note";
 
 export const dynamic = "force-dynamic";
 
-const ERRORS: Record<string, string> = {
-  tier: "Choose a package.",
-  consent: "Tick the authorization box to queue the assessment.",
-  "consent-deep": "A Deep assessment needs your explicit consent for tests that change data. Tick the second box as well.",
-  statement: "The authorization text was updated while this page was open. Read it again and confirm.",
-  balance: "Your available balance no longer covers this package. Choose it again to pay for it at checkout.",
-  domain: "Choose one of your verified domains.",
-  expired: "The ownership proof for this domain has expired. Verify the domain again first.",
-  key: "Set a report passphrase first. The final report is sealed to it.",
-  hold: "This account is being reviewed. You cannot queue a new assessment until the review is closed.",
-  "hold-domain": "This domain is being reviewed. You cannot queue a new assessment for it until the review is closed.",
-  rate: "Too many assessment attempts. Try again later.",
-  failed: "The assessment could not be queued and nothing was held. Try again.",
-  checkout: "We could not start the checkout. Nothing was charged. Try again in a moment.",
-  payments: "Payments are not available right now. Nothing was charged.",
-  deletion: "Your account is scheduled for deletion, so no new assessment can be queued. Cancel the deletion on your Account page first.",
-};
+const ERROR_KEYS = new Set(["tier", "consent", "consent-deep", "statement", "balance", "domain", "expired", "key", "hold", "hold-domain", "rate", "failed", "checkout", "payments", "deletion"]);
 
 /** The radio of each package carries a class, so the form shows the button of the package that is chosen (CSS only). */
 const RADIO_CLASS: Record<PackageTier, string> = { RECON: "pkg-recon", PENTEST: "pkg-pentest", DEEP: "tier-deep" };
@@ -44,12 +30,12 @@ const SHOW_WHEN_CHOSEN: Record<PackageTier, string> = {
   DEEP: "hidden group-has-[.tier-deep:checked]:inline-flex",
 };
 
-function Requirement({ done, title, text, href, action }: { done: boolean; title: string; text: string; href: string; action: string }) {
+function Requirement({ done, title, text, href, action, t }: { done: boolean; title: string; text: string; href: string; action: string; t: Translate }) {
   return (
     <div className="rounded-[2px] border border-slate-200 bg-white p-5">
       <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
         <span className={`h-1.5 w-1.5 rounded-full ${done ? "bg-emerald-500" : "bg-amber-400"}`} />
-        {done ? "ready" : "needed"}
+        {done ? t("ready") : t("needed")}
       </p>
       <p className="mt-3 text-sm font-semibold text-slate-900">{title}</p>
       <p className="mt-1 text-sm leading-6 text-slate-500">{text}</p>
@@ -68,6 +54,8 @@ export default async function NewAssessmentPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const user = await requireUser();
+  const { t, f } = await getI18n("portal.newTest");
+  const tAll = (await getI18n()).t;
   const params = await searchParams;
   const now = new Date();
   const [wallet, domains, key, queue, holds] = await Promise.all([
@@ -90,21 +78,19 @@ export default async function NewAssessmentPage({
   // No balance is needed: a test that the balance does not cover is paid for at checkout.
   const canStart = domains.length > 0 && Boolean(key);
   // An account under review reads the sentence once, in the notice that replaces the form.
-  const error = params.error && !(underReview && params.error === "hold") ? (ERRORS[params.error] ?? "Check the form and try again.") : null;
+  const error = params.error && !(underReview && params.error === "hold") ? (ERROR_KEYS.has(params.error) ? t(`errors.${params.error}`) : t("errors.generic")) : null;
   const waiting = queue.line.length + queue.working.length;
   const support = supportEmail();
   const quoteHref = `mailto:${support}?subject=${encodeURIComponent(ON_REQUEST.mailSubject)}`;
 
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">New assessment</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Choose a package.</h1>
+      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-        One fixed price per test, excluding VAT. When your balance covers the price, the test starts from it. Otherwise you
-        pay for this test at checkout and it starts as soon as the payment is confirmed, with an invoice of its own. The final
-        report is sealed for your key.{" "}
+        {t("intro")}{" "}
         <Link className="text-blue-700 hover:underline" href="/sample-report">
-          See what a report looks like.
+          {t("seeReport")}
         </Link>
       </p>
 
@@ -119,10 +105,9 @@ export default async function NewAssessmentPage({
         <div className="mt-8 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-700" role="status" data-under-review="account">
           <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
           <div>
-            <p className="font-medium text-slate-900">{ERRORS.hold}</p>
+            <p className="font-medium text-slate-900">{t("errors.hold")}</p>
             <p className="mt-1 text-slate-600">
-              Assessments you queued before keep their place in the queue and their hold while they wait, and nothing is
-              charged for them meanwhile. Questions about the review:{" "}
+              {t("reviewBody")}{" "}
               <a className="text-blue-700 hover:underline" href={`mailto:${support}`}>
                 {support}
               </a>
@@ -133,23 +118,24 @@ export default async function NewAssessmentPage({
       ) : !canStart ? (
         <>
           <p className="mt-8 max-w-2xl text-sm leading-6 text-slate-600">
-            Two things are needed before a test can start. Each one protects you: the domain check makes sure nobody can point
-            the swarm at a site that is not theirs, and the report passphrase means only you can open the final report.
+            {t("needsTwo")}
           </p>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <Requirement
               done={domains.length > 0}
-              title="Verified domain"
-              text="A target needs a domain with a valid ownership proof."
+              title={t("reqDomain.title")}
+              text={t("reqDomain.text")}
               href="/domains"
-              action="Verify a domain"
+              action={t("reqDomain.action")}
+              t={t}
             />
             <Requirement
               done={Boolean(key)}
-              title="Report passphrase"
-              text="The report is sealed to your key before it is stored. Without a key there is nothing to seal it to."
+              title={t("reqKey.title")}
+              text={t("reqKey.text")}
               href="/report-key"
-              action="Set a passphrase"
+              action={t("reqKey.action")}
+              t={t}
             />
           </div>
         </>
@@ -158,10 +144,9 @@ export default async function NewAssessmentPage({
           <input type="hidden" name="statementVersion" value={AUTHORIZATION_VERSION} />
 
           <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="text-sm font-semibold text-slate-900">1. Target</h2>
+            <h2 className="text-sm font-semibold text-slate-900">{t("target")}</h2>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              Only domains with a valid ownership proof are listed. The proof is checked again when the run starts, so keep
-              the DNS record, file or meta tag in place until the run is done.
+              {t("targetNote")}
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {domains.map((domain) => {
@@ -183,8 +168,8 @@ export default async function NewAssessmentPage({
                       <span className="block font-medium text-slate-900">{domain.hostname}</span>
                       <span className="block text-xs text-slate-500">
                         {reviewed
-                          ? "Under review. No new assessment for this domain until the review is closed."
-                          : `proof valid until ${domain.expiresAt ? domain.expiresAt.toLocaleDateString("en-GB") : "further notice"}`}
+                          ? t("domainReviewed")
+                          : t("proofUntil", { date: domain.expiresAt ? f.date(domain.expiresAt) : t("furtherNotice") })}
                       </span>
                     </span>
                   </label>
@@ -198,24 +183,19 @@ export default async function NewAssessmentPage({
 
           <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-sm font-semibold text-slate-900">2. Package</h2>
+              <h2 className="text-sm font-semibold text-slate-900">{t("package")}</h2>
               <p className="text-xs text-slate-500" data-available={available}>
-                Your balance: {formatEur(available)} available
+                {t("balance", { amount: f.eur(available) })}
               </p>
             </div>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              The Quick scan maps the site and checks it with read-only requests. The Pentest runs the full swarm without
-              changing data. The Deep test may also prove impact by changing objects it creates itself, only with your
-              explicit consent. Prices exclude VAT; where VAT applies, Stripe adds it at checkout.
+              {t("packageNote1")}
             </p>
             <p className="mt-2 text-xs leading-5 text-slate-500">
-              A completed test costs its price, a clean result at most €50. A test that ends early or that you stop costs the
-              work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid.
-              The wallet page shows the dates.
+              {t("packageNote2")}
             </p>
             <p className="mt-2 text-xs leading-5 text-slate-500">
-              A Pentest and a Deep test include one free retest of the same domain in the same package, to start from the page of
-              the completed test within {RETEST_DAYS} days after it completes. The retest holds nothing and costs nothing.
+              {t("packageNote3", { days: RETEST_DAYS })}
             </p>
             <div className="mt-4 grid gap-3 lg:grid-cols-2 xl:grid-cols-4">
               {PACKAGES.map((entry) => {
@@ -228,33 +208,33 @@ export default async function NewAssessmentPage({
                   >
                     <input type="radio" name="tier" value={entry.tier} required defaultChecked={entry.tier === "PENTEST"} className={RADIO_CLASS[entry.tier]} />
                     <span className="mt-2 flex items-baseline justify-between gap-2">
-                      <span className="text-sm font-semibold text-slate-900">{entry.name}</span>
+                      <span className="text-sm font-semibold text-slate-900">{tAll(`packages.${entry.tier}.name`)}</span>
                       <span className="font-mono text-sm text-slate-900" data-price={entry.priceCents}>
-                        {priceLabel(entry)}
+                        {priceLabelText(tAll, f, entry)}
                       </span>
                     </span>
-                    <span className="mt-2 block text-xs leading-5 text-slate-500">{entry.summary}</span>
+                    <span className="mt-2 block text-xs leading-5 text-slate-500">{tAll(`packages.${entry.tier}.summary`)}</span>
                     <ul className="mt-3 space-y-1.5">
-                      {entry.contents.map((item) => (
+                      {entry.contents.map((_, index) => tAll(`packages.${entry.tier}.contents.${index}`, { days: RETEST_DAYS })).map((item) => (
                         <li key={item} className="flex gap-2 text-[11px] leading-5 text-slate-600">
                           <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-700" />
                           {item}
                         </li>
                       ))}
                     </ul>
-                    {tier ? <span className="mt-3 block text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{tier.briefings}</span> : null}
-                    <span className="mt-2 block text-[11px] text-slate-400">Usually {durationBand(entry.priceCents).typical} once it starts</span>
+                    {tier ? <span className="mt-3 block text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{tAll("tiers.briefings")}</span> : null}
+                    <span className="mt-2 block text-[11px] text-slate-400">{t("usually", { typical: tAll(`tiers.bands.${durationBand(entry.priceCents).id}.typical`) })}</span>
                   </label>
                 );
               })}
               <div className="flex flex-col rounded-[2px] border border-slate-200 p-4" data-package="on-request">
                 <span className="flex items-baseline justify-between gap-2">
-                  <span className="text-sm font-semibold text-slate-900">{ON_REQUEST.name}</span>
-                  <span className="text-sm text-slate-900">{ON_REQUEST.priceLabel}</span>
+                  <span className="text-sm font-semibold text-slate-900">{tAll("packages.onRequest.name")}</span>
+                  <span className="text-sm text-slate-900">{tAll("packages.onRequest.priceLabel")}</span>
                 </span>
-                <span className="mt-2 block text-xs leading-5 text-slate-500">{ON_REQUEST.summary}</span>
+                <span className="mt-2 block text-xs leading-5 text-slate-500">{tAll("packages.onRequest.summary")}</span>
                 <ul className="mt-3 space-y-1.5">
-                  {ON_REQUEST.contents.map((item) => (
+                  {ON_REQUEST.contents.map((_, index) => tAll(`packages.onRequest.contents.${index}`)).map((item) => (
                     <li key={item} className="flex gap-2 text-[11px] leading-5 text-slate-600">
                       <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-700" />
                       {item}
@@ -262,23 +242,21 @@ export default async function NewAssessmentPage({
                   ))}
                 </ul>
                 <a className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-blue-700 hover:underline" href={quoteHref} data-quote>
-                  Ask for a quote <Icon name="arrow_forward" size={15} />
+                  {t("quote")} <Icon name="arrow_forward" size={15} />
                 </a>
               </div>
             </div>
             <p className="mt-4 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">
-              Runs are handled first in, first out.{" "}
-              {waiting === 0
-                ? "Nothing is waiting right now."
-                : `${waiting} run${waiting === 1 ? " is" : "s are"} in front of a new one right now.`}{" "}
-              After you queue, the run page shows your position and an estimated start.
+              {t("fifo")}{" "}
+              {waiting === 0 ? t("nothingWaiting") : t("waiting", { count: waiting })}{" "}
+              {t("afterQueue")}
             </p>
           </section>
 
           <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="text-sm font-semibold text-slate-900">3. Authorization</h2>
+            <h2 className="text-sm font-semibold text-slate-900">{t("authorization")}</h2>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              We keep a record of this authorization with every run: who gave it, when, and for which domain and package.
+              {t("authorizationNote")}
             </p>
             <label className="mt-4 flex items-start gap-3 text-sm leading-6 text-slate-700">
               <input name="consent" type="checkbox" required className="mt-1" />
@@ -303,7 +281,7 @@ export default async function NewAssessmentPage({
                     data-start={entry.tier}
                     data-from-balance={fromBalance ? "1" : "0"}
                   >
-                    {fromBalance ? `Start with ${formatPrice(entry.priceCents)} from your balance` : `Pay ${formatPrice(entry.priceCents)} and start`}
+                    {fromBalance ? t("fromBalance", { price: priceText(f, entry.priceCents) }) : t("pay", { price: priceText(f, entry.priceCents) })}
                     <Icon name="arrow_forward" size={16} />
                   </button>
                 </span>
@@ -311,8 +289,8 @@ export default async function NewAssessmentPage({
             })}
             <p className="text-xs text-slate-500">
               {provider === "none" && PACKAGES.some((entry) => available < entry.priceCents)
-                ? "Payments are not available right now. A package your balance covers can still start."
-                : "You can follow the run live. We notify you the moment it starts."}
+                ? t("noPayments")
+                : t("followLive")}
             </p>
           </div>
         </form>

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { notify } from "@/lib/notifications";
-import { formatEur, parseTopupAmount } from "@/lib/pricing";
+import { parseTopupAmount } from "@/lib/pricing";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { createStripeTopup, paymentProvider } from "@/lib/stripe-payments";
 import { topUpDev } from "@/lib/wallet";
@@ -36,8 +36,8 @@ export async function topUpAction(formData: FormData) {
   await notify({
     userId: user.id,
     kind: "topup",
-    title: "Balance added",
-    body: `${formatEur(amount.cents)} was added to your balance. Unused credit expires after 42 days.`,
+    key: "walletActionTopup",
+    params: { amountCents: amount.cents },
     href: "/wallet",
     email: true,
   }).catch((error) => console.error("[wallet] top-up notice failed:", error instanceof Error ? error.message : error));

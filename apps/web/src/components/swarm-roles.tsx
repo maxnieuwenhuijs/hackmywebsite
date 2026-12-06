@@ -2,61 +2,20 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Icon } from "@/components/icon";
+import { useT } from "@/i18n/client";
 
+// Names stay in English (they are the agents' names); the rest comes from messages (swarmRoles).
 const AGENTS = [
-  {
-    id: "mapper",
-    icon: "travel_explore",
-    name: "Mapper",
-    tag: "Surface mapping",
-    text: "Charts every page, form, script and API the site exposes, so the rest of the swarm knows where to look.",
-    steps: [
-      "Crawls pages, scripts and sitemaps",
-      "Lists forms, parameters and API routes",
-      "Posts the map to the shared board",
-    ],
-  },
-  {
-    id: "access",
-    icon: "key",
-    name: "Access",
-    tag: "Access control",
-    text: "Tries every door with the wrong key: other users' records, admin routes and sessions that should have expired.",
-    steps: [
-      "Swaps account and record IDs",
-      "Calls protected routes without a session",
-      "Replays old and expired tokens",
-    ],
-  },
-  {
-    id: "injector",
-    icon: "bug_report",
-    name: "Injector",
-    tag: "Input and injection",
-    text: "Feeds unexpected input into every field and parameter and watches how the application reacts.",
-    steps: [
-      "Tests forms, headers and query parameters",
-      "Checks for SQL, script and template injection",
-      "Stays within the consent you gave",
-    ],
-  },
-  {
-    id: "impact",
-    icon: "bolt",
-    name: "Impact",
-    tag: "Impact proof",
-    text: "Turns a weakness into proof of what an attacker could actually reach, so you can judge the real risk.",
-    steps: [
-      "Chains findings into an attack path",
-      "Measures what is exposed",
-      "Attaches the request, the response and the fix",
-    ],
-  },
+  { id: "mapper", icon: "travel_explore", name: "Mapper" },
+  { id: "access", icon: "key", name: "Access" },
+  { id: "injector", icon: "bug_report", name: "Injector" },
+  { id: "impact", icon: "bolt", name: "Impact" },
 ];
 
 const STEP_KEYS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 
 export function SwarmRoles() {
+  const t = useT("swarmRoles");
   const [active, setActive] = useState(0);
   const baseId = useId();
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -90,7 +49,7 @@ export function SwarmRoles() {
     <div className="mt-16">
       <div
         role="tablist"
-        aria-label="Swarm agents"
+        aria-label={t("tablist")}
         onKeyDown={onKeyDown}
         className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
       >
@@ -144,12 +103,12 @@ export function SwarmRoles() {
         />
         <div key={agent.id} className="grid gap-8 p-7 sm:p-9 lg:grid-cols-2 lg:items-center lg:gap-12">
           <div className="animate-swarm-in motion-reduce:animate-none">
-            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">{agent.tag}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">{t(`agents.${agent.id}.tag`)}</p>
             <h3 className="mt-3 text-xl font-semibold text-slate-900">{agent.name}</h3>
-            <p className="mt-3 max-w-md text-sm leading-6 text-slate-600">{agent.text}</p>
+            <p className="mt-3 max-w-md text-sm leading-6 text-slate-600">{t(`agents.${agent.id}.text`)}</p>
           </div>
           <ol className="space-y-3">
-            {agent.steps.map((step, index) => (
+            {[0, 1, 2].map((i) => t(`agents.${agent.id}.steps.${i}`)).map((step, index) => (
               <li
                 key={step}
                 style={{ animationDelay: `${140 + index * 120}ms` }}

@@ -85,7 +85,7 @@ const ledgerCard = (page) => page.getByRole("heading", { name: "Ledger", exact: 
 const lotsCard = (page) => page.getByRole("heading", { name: "Credit lots" }).locator("xpath=../..");
 const paymentsCard = (page) => page.getByRole("heading", { name: "Payment history" }).locator("xpath=..");
 const findingsCard = (page) => page.getByRole("heading", { name: "Live findings" }).locator("xpath=../../..");
-const briefingsCard = (page) => page.getByRole("heading", { name: "Briefings", exact: true }).locator("xpath=../..");
+const briefingsCard = (page) => page.getByRole("heading", { name: "Progress updates", exact: true }).locator("xpath=../..");
 const signedInAs = (page) => page.evaluate(async () => (await (await fetch("/api/auth/session")).json())?.user?.email ?? null);
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 
@@ -194,7 +194,7 @@ test.describe("customer journey", () => {
     await expect(statCard(page, "Completed runs")).toContainText(/^Completed runs\D*0\D/);
     await expect(statCard(page, "Active assessments")).toContainText(/^Active assessments\D*0\D/);
     await expect(page.getByText("No assessments yet")).toBeVisible();
-    await expect(page.getByText("Nothing yet. We notify you when a run starts and when a briefing is ready.")).toBeVisible();
+    await expect(page.getByText("Nothing yet. We notify you when a run starts and when a progress update is ready.")).toBeVisible();
 
     // The form for a new assessment names what is missing instead of offering a button. A balance is not
     // one of those things: a package the balance does not cover is paid at checkout.
@@ -455,8 +455,8 @@ test.describe("customer journey", () => {
     await expect(statCard(page, "Price")).toContainText("held while the run is open");
     await expect(statCard(page, "Charged")).toContainText("€0.00");
     await expect(statCard(page, "Charged")).toContainText("nothing yet");
-    await expect(statCard(page, "Briefings")).toContainText("0 / 1");
-    await expect(statCard(page, "Briefings")).toContainText("50%");
+    await expect(statCard(page, "Progress updates")).toContainText("0 / 1");
+    await expect(statCard(page, "Progress updates")).toContainText("50%");
     await expect(page.getByText("Position 1 of 1")).toBeVisible();
     await expect(page.getByText("Estimated start: as soon as the worker picks it up, usually within a minute.")).toBeVisible();
     await expect(page.getByText(/Authorized by you on \d\d\/\d\d\/\d{4}\. We keep this record with the run\./)).toBeVisible();
@@ -539,7 +539,7 @@ test.describe("customer journey", () => {
     state.claim = claim.body;
 
     const started = await mailFor({ to: customer.email, subject: "Your assessment started", since });
-    expect(started.text).toContain(`The swarm is now working on ${customer.host}. You get a live briefing at 50% of the budget.`);
+    expect(started.text).toContain(`The swarm is now working on ${customer.host}. You get a progress update at 50% of the budget.`);
 
     const beat = await worker.heartbeat(state.runId, { version: "e2e-worker-1.0", ...(claim.body.egress ? { egressIp: claim.body.egress.ip } : {}) });
     expect(beat.status).toBe(200);
@@ -550,7 +550,7 @@ test.describe("customer journey", () => {
     expect((await worker.control(state.runId)).body).toEqual({ cancelRequested: false });
 
     await expect(runStatusBadge(page)).toHaveText("RUNNING", { timeout: 60_000 });
-    await expect(page.getByText("The swarm is running. Briefings appear below as the budget thresholds are reached.")).toBeVisible();
+    await expect(page.getByText("The swarm is running. Progress updates appear below as the test goes on.")).toBeVisible();
     await expect(swarm).toContainText("3 notes", { timeout: 60_000 });
     await expect(swarm, "the collapsed panel previews the latest note").toContainText(thoughts[2].text);
     await (await hydrated(swarm.getByRole("button", { name: "Expand" }))).click();
@@ -567,7 +567,7 @@ test.describe("customer journey", () => {
     await expect(page.getByText("25% of cap")).toBeVisible();
     await expect(findingsCard(page)).toContainText("1 found");
     await expect(findingsCard(page).getByText(findings[0].title, { exact: true })).toBeVisible();
-    await expect(briefingsCard(page)).toContainText("No briefing yet.");
+    await expect(briefingsCard(page)).toContainText("No progress update yet.");
 
     // Half the price: the portal publishes the one progress update of a Quick scan from the progress report.
     const sinceBriefing = Date.now();
@@ -575,15 +575,15 @@ test.describe("customer journey", () => {
     const half = await worker.progress(state.runId, { internalCostCents: 996, summary, findings: [withEvidence(findings[0]), withEvidence(findings[1])] });
     expect(half.body.briefingsCreated, "exactly half the price: the update is published").toEqual([1]);
     await expect(briefingsCard(page).getByText(summary), "the open page shows it").toBeVisible({ timeout: 60_000 });
-    await expect(briefingsCard(page).getByText("Briefing 1 of 1", { exact: true })).toBeVisible();
-    await expect(statCard(page, "Briefings")).toContainText("1 / 1");
+    await expect(briefingsCard(page).getByText("Update 1 of 1", { exact: true })).toBeVisible();
+    await expect(statCard(page, "Progress updates")).toContainText("1 / 1");
     await expect(statCard(page, "Charged")).toContainText("€124.50");
     await expect(page.getByText("50% of cap")).toBeVisible();
     await expect(findingsCard(page)).toContainText("2 found");
     for (const finding of findings.slice(0, 2)) await expect(findingsCard(page).getByText(finding.title, { exact: true })).toBeVisible();
     expect(await page.evaluate(() => window.__sameDocument), "the page updated itself: it was not reloaded").toBe(true);
 
-    const briefing = await mailFor({ to: customer.email, subject: `Briefing 1 ready for ${customer.host}`, since: sinceBriefing });
+    const briefing = await mailFor({ to: customer.email, subject: `Progress update 1 ready for ${customer.host}`, since: sinceBriefing });
     expect(briefing.text).toContain("2 findings so far at 50% of the budget.");
 
     // Titles are shown. The evidence the worker sent along is not: not on the page, not in a mail, not in the database.
@@ -599,7 +599,7 @@ test.describe("customer journey", () => {
     expect(await inbox({ to: customer.email, subject: "Your assessment started" }), "one start mail").toHaveLength(1);
     await page.goto("/notifications");
     await expect(page.getByText("Your assessment started", { exact: true })).toHaveCount(1);
-    await expect(page.getByText(`Briefing 1 ready for ${customer.host}`, { exact: true })).toHaveCount(1);
+    await expect(page.getByText(`Progress update 1 ready for ${customer.host}`, { exact: true })).toHaveCount(1);
     expect(errors).toEqual([]);
   });
 

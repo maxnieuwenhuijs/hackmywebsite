@@ -4,6 +4,7 @@ import { cleanFindings } from "@/lib/assessments";
 import { prisma } from "@/lib/db";
 import { queueEmail, supportEmail } from "@/lib/email-sender";
 import { notify } from "@/lib/notifications";
+import { mailI18n } from "@/lib/user-locale";
 import { needsExpertReview, packageForTier } from "@/lib/packages";
 import { createDeliveryForBundle, runHasReport } from "@/lib/report-bundle";
 import { listedAddresses } from "@/lib/staff-roles";
@@ -50,20 +51,15 @@ export function reviewerAddresses(env: Record<string, string | undefined> = proc
   return [...new Set(all)].filter((address) => /^[^\s@,;<>]+@[^\s@,;<>]+$/.test(address)).slice(0, 20);
 }
 
-/** The test in the customer's copy: "your Deep test of example.com", or "the free retest of your Deep test of example.com". */
-function customerWords(run: { tier: string; host: string; retestOfRunId: string | null }): string {
-  const name = packageForTier(run.tier)?.testName ?? "test";
-  return run.retestOfRunId ? `the free retest of your ${name} of ${run.host}` : `your ${name} of ${run.host}`;
-}
-
 /** The test in the staff mail: "Deep test", or "free retest of a Deep test". */
 function staffWords(run: { tier: string; retestOfRunId: string | null }): string {
   const name = packageForTier(run.tier)?.testName ?? "test";
   return run.retestOfRunId ? `free retest of a ${name}` : name;
 }
 
-function capitalized(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
+/** Values for the customer texts (notifications.deepReview*, emails.deepReviewReleased): the test, its host, retest or not. */
+function testParams(run: { tier: string; host: string; retestOfRunId: string | null }) {
+  return { name: packageForTier(run.tier)?.testName ?? "test", host: run.host, retest: run.retestOfRunId ? "yes" : "no" };
 }
 
 /**
@@ -104,8 +100,8 @@ export async function announceReviewWaiting(run: Run, options: { customer?: bool
     await notify({
       userId: run.userId,
       kind: "deep_review",
-      title: `Expert review of ${run.host} started`,
-      body: `${capitalized(customerWords(run))} is finished and its report is sealed to your report key. A person on our team is now reviewing its findings before the report is released to you. You get a message with the code to open the report when it is released.`,
+      key: "deepReviewStarted",
+      params: testParams(run),
       href: `/assessments/${run.id}`,
       email: true,
     }).catch((error: unknown) => console.error("[deep-review] customer notice failed:", error instanceof Error ? error.message : error));
@@ -198,29 +194,30 @@ export async function releaseReview(input: { runId: string; actor: string; staff
 
 /** The release notice and the release mail with "Plan a call about this report". Never throws. */
 async function tellReleased(run: Run): Promise<void> {
-  const what = customerWords(run);
   const support = supportEmail();
   await notify({
     userId: run.userId,
     kind: "deep_review_released",
-    title: `Report released after review: ${run.host}`,
-    body: `A person on our team has reviewed the findings of ${what}, and the report is released to you. The code to open it comes by email. To go through the report with us, plan a call from the page of the test.`,
+    key: "deepReviewReleased",
+    params: testParams(run),
     href: `/assessments/${run.id}`,
   }).catch((error: unknown) => console.error("[deep-review] release notice failed:", error instanceof Error ? error.message : error));
   const owner = await prisma.user.findUnique({ where: { id: run.userId }, select: { email: true } }).catch(() => null);
   if (!owner?.email) return;
+  const { t, locale } = await mailI18n({ userId: run.userId }, "emails.deepReviewReleased");
   await queueEmail({
     kind: "deep_review_released",
     to: owner.email,
     userId: run.userId,
-    subject: `Report released after review: ${run.host}`,
-    title: "Your report is released",
+    subject: t("subject", { host: run.host }),
+    title: t("title"),
     paragraphs: [
-      `A person on our team has reviewed the findings of ${what}, and the sealed report is now released to you.`,
-      `The 48-hour code to open it comes in a separate mail, "Sealed report ready for ${run.host}". You open the report in your browser with your report passphrase.`,
-      `To go through the report with us, plan a call about this report: use the button below, or mail ${support} with the subject "${callSubject(run.host)}".`,
+      t("reviewed", testParams(run)),
+      t("code", { host: run.host }),
+      t("call", { support, subject: callSubject(run.host) }),
     ],
-    cta: { label: "Plan a call about this report", href: callLink(run.host) },
+    cta: { label: t("cta"), href: callLink(run.host) },
+    locale,
     dedupeKey: `deep-review-released:${run.id}`,
   }).catch((error: unknown) => console.error("[deep-review] release mail failed:", error instanceof Error ? error.message : error));
 }

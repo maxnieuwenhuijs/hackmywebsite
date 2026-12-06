@@ -157,8 +157,9 @@ export async function submitManualRequest(input: {
   await tellDomainOwner({
     userId: domain.userId,
     kind: "verification",
-    title: `Signed authorization for ${domain.hostname} received`,
-    body: "Our staff confirm the signer through a separate channel before deciding. You get a notification and a mail when it is decided.",
+    key: "verificationManualReceived",
+    params: { host: domain.hostname },
+    body: "",
     href: `/domains?domain=${domain.id}&method=manual`,
   });
   for (const address of staffAddresses()) {
@@ -315,8 +316,9 @@ export async function rejectManualRequest(input: { requestId: string; reviewer: 
   await tellDomainOwner({
     userId: domain.userId,
     kind: "verification_rejected",
-    title: `Signed authorization for ${domain.hostname} was not accepted`,
-    body: `Our staff reviewed the signed authorization you uploaded for ${domain.hostname} and did not accept it. Reason: ${note}${/[.!?]$/.test(note) ? "" : "."} You can upload a new document, or prove control with a DNS record, a file on the site, a meta tag or a role mailbox.`,
+    key: "verificationManualRejected",
+    params: { host: domain.hostname, note, period: /[.!?]$/.test(note) ? "no" : "yes" },
+    body: "",
     href: `/domains?domain=${domain.id}&method=manual`,
     email: true,
   });

@@ -74,7 +74,7 @@ function stallMs(): number {
 }
 
 /** A notification must never undo a transition that already happened. */
-async function tell(input: { userId: string; kind: string; title: string; body?: string; href?: string; email?: boolean }) {
+async function tell(input: { userId: string; kind: string; title?: string; body?: string; key?: string; params?: Record<string, string | number>; href?: string; email?: boolean }) {
   try {
     await notify(input);
   } catch (error) {
@@ -340,7 +340,8 @@ async function announceFinish(run: Run, customerNote?: string, reportWithdrawn =
     await tell({
       userId: run.userId,
       kind: "cancelled",
-      title: `Assessment cancelled for ${run.host}`,
+      key: "runCancelled",
+      params: { host: run.host },
       body:
         (run.chargedCents > 0
           ? `The run was stopped. The work done before the stop was charged: ${formatEur(run.chargedCents)}. The rest of the hold is back on your balance.`
@@ -357,7 +358,8 @@ async function announceFinish(run: Run, customerNote?: string, reportWithdrawn =
     await tell({
       userId: run.userId,
       kind: "inconclusive",
-      title: `Assessment inconclusive for ${run.host}`,
+      key: "runInconclusive",
+      params: { host: run.host },
       body: `The run ended without a usable result, so there is no report. ${nothing}${note}${noReport} You can queue a new assessment from the portal. If your site was down or blocked our scanner, wait until it is reachable again first.${walletNote}`,
       href,
       email: true,
@@ -367,7 +369,8 @@ async function announceFinish(run: Run, customerNote?: string, reportWithdrawn =
   await tell({
     userId: run.userId,
     kind: "failed",
-    title: `Assessment failed for ${run.host}`,
+    key: "runFailed",
+    params: { host: run.host },
     body: `The run ended before a report could be sealed. ${nothing}${note}${noReport} You can queue a new assessment from the portal.${walletNote}`,
     href,
     email: true,
@@ -442,8 +445,8 @@ export async function requeueRun(
     await tell({
       userId: run.userId,
       kind: "requeued",
-      title: `Your assessment of ${run.host} is being restarted`,
-      body: "Your run was interrupted on our side before it finished. It is back in the queue, ahead of newer runs, and starts again from the beginning. The interrupted attempt is not charged.",
+      key: "runRestarted",
+      params: { host: run.host },
       href: `/assessments/${runId}`,
     });
   }
@@ -551,26 +554,24 @@ export async function stopRun(runId: string, request: StopRequest, depth = 0): P
     await tell({
       userId: run.userId,
       kind: "cancel_requested",
-      title: `Cancellation requested for ${run.host}`,
-      body: run.retestOfRunId
-        ? "The worker is told to stop, and the retest ends as soon as it confirms, at the latest in ten minutes. The retest is free, so nothing is charged."
-        : "The worker is told to stop. The work done so far is charged and the rest of the hold is released as soon as it confirms, at the latest in ten minutes.",
+      key: run.retestOfRunId ? "runCancelRequestedRetest" : "runCancelRequested",
+      params: { host: run.host },
       href: `/assessments/${runId}`,
     });
   } else if (request.kind === "hold") {
     await tell({
       userId: run.userId,
       kind: "review",
-      title: `Your assessment of ${run.host} is paused for a review`,
-      body: `Our abuse desk is looking into this run. The scanner is told to stop and the run goes back to the queue, where it waits until the review is closed. The interrupted attempt is not charged${run.retestOfRunId ? "" : " and the hold on your balance stays in place"}. Questions: ${supportEmail()}.`,
+      key: run.retestOfRunId ? "runHoldRetest" : "runHold",
+      params: { host: run.host, support: supportEmail() },
       href: `/assessments/${runId}`,
     });
   } else if (request.kind === "kill") {
     await tell({
       userId: run.userId,
       kind: "review",
-      title: `Your assessment of ${run.host} is stopped for a review`,
-      body: `Our abuse desk has stopped this run. It ends within ten minutes and does not start again. You get a message when it has ended, with what was charged. Questions: ${supportEmail()}.`,
+      key: "runKill",
+      params: { host: run.host, support: supportEmail() },
       href: `/assessments/${runId}`,
     });
   }
@@ -735,8 +736,8 @@ export async function placeHold(input: {
       await tell({
         userId: run.userId,
         kind: "review",
-        title: `Your assessment of ${run.host} is paused for a review`,
-        body: `Our abuse desk is looking into this run before it starts. It keeps its place in the queue and its hold, and nothing is charged while it waits. You can cancel it at no cost. Questions: ${supportEmail()}.`,
+        key: "runHoldBeforeStart",
+        params: { host: run.host, support: supportEmail() },
         href: `/assessments/${run.id}`,
       });
     }
@@ -803,8 +804,8 @@ export async function resolveHold(input: {
       await tell({
         userId: run.userId,
         kind: "queued",
-        title: `Your assessment of ${run.host} is back in the queue`,
-        body: "The review is done and the run keeps its place in line. It starts when it is its turn.",
+        key: "runBackAfterReview",
+        params: { host: run.host },
         href: `/assessments/${run.id}`,
       });
     } else if (isWorking(run.status) && run.stopRequestedAt && parseStopReason(run.stopReason).kind === "hold") {
@@ -840,8 +841,8 @@ export async function resumeRunsForDomain(domainId: string): Promise<{ resumed: 
     await tell({
       userId: run.userId,
       kind: "queued",
-      title: `Your assessment of ${run.host} is back in the queue`,
-      body: "The domain is verified again. The run kept its place in line and starts when it is its turn.",
+      key: "runBackAfterVerification",
+      params: { host: run.host },
       href: `/assessments/${run.id}`,
     });
   }
@@ -923,7 +924,8 @@ export async function parkForVerification(runId: string, check: { reason: string
     userId: run.userId,
     kind: "verification_needed",
     // The fix for a private address is the address itself: verifying again would not help.
-    title: check.reason === "private-address" ? `Point ${host} at a public address to start your assessment` : `Verify ${host} again to start your assessment`,
+    key: check.reason === "private-address" ? "runPublicAddressNeeded" : "runVerificationNeeded",
+    params: { host },
     body: message,
     href: "/domains",
     email: true,

@@ -18,6 +18,7 @@ import { audit, customerActor } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { devFlag, isLocalDeployment } from "@/lib/dev-flags";
 import { notify } from "@/lib/notifications";
+import { mailI18n } from "@/lib/user-locale";
 import type { RequestMeta } from "@/lib/request-meta";
 import {
   CODE_MAX_ATTEMPTS,
@@ -636,9 +637,9 @@ export async function completeVerification(input: {
  * The body is one self-contained paragraph: the mail shows exactly that text and a
  * button to `href`. A notice that fails never undoes what already happened.
  */
-async function tellOwner(input: { userId: string; kind: string; title: string; body: string; href: string; email?: boolean }) {
+async function tellOwner(input: { userId: string; kind: string; title?: string; body: string; key?: string; params?: Record<string, string | number>; href: string; email?: boolean }) {
   try {
-    await notify({ userId: input.userId, kind: input.kind, title: input.title, body: input.body, href: input.href, email: input.email === true });
+    await notify({ userId: input.userId, kind: input.kind, title: input.title, body: input.body, key: input.key, params: input.params, href: input.href, email: input.email === true });
   } catch (error) {
     console.error("[verification] notification failed:", error instanceof Error ? error.message : error);
   }
@@ -715,7 +716,9 @@ export async function afterVerified(
   await tellOwner({
     userId: domain.userId,
     kind: notice?.kind ?? "verification",
-    title: notice?.title ?? `${domain.hostname} verified`,
+    title: notice?.title,
+    key: notice ? undefined : "verificationVerified",
+    params: { host: domain.hostname },
     body: `${notice?.lead ?? `Proven by ${methodPhrase(proof.method)}.`} The verification is valid until ${formatDay(proof.validUntil)}.${back}`,
     href: `/domains?domain=${domain.id}`,
     email: Boolean(notice),
@@ -1022,8 +1025,9 @@ async function announcePause(domain: Pick<Domain, "id" | "hostname">, pause: Sta
         await tellOwner({
           userId: owner.userId,
           kind: "mailbox_paused",
-          title: `Mailbox codes for ${domain.hostname} are paused`,
-          body: `${pause.wrongTries} wrong codes were entered for ${domain.hostname} within 24 hours, so mailbox codes for it are paused until ${formatClock(pause.until)}, in every account. Somebody may be guessing codes. You can still verify with a DNS record, a file or a meta tag, and on the Domains page you can switch mailbox codes off for ${domain.hostname} altogether.`,
+          key: "verificationMailboxPaused",
+          params: { host: domain.hostname, tries: String(pause.wrongTries), until: formatClock(pause.until) },
+          body: "",
           href: `/domains?domain=${owner.id}&method=email`,
           email: true,
         });
@@ -1346,20 +1350,19 @@ export async function sendEmailCode(input: { domain: Domain; user: Account; emai
     return fresh ? sendEmailCode({ ...input, domain: fresh }, attempt + 1) : { ok: false, error: "busy" };
   }
 
+  // The mailbox belongs to someone without an account here: the mail is written in the language of the
+  // account owner who asked for it (their stored choice, else this request's language).
+  const { t: tm, locale: mailLocaleValue } = await mailI18n({ userId: user.id }, "emails.verificationCode");
+  const values = { requester, host: domain.hostname, mailbox: parsed.mailbox, minutes: String(CODE_TTL_MINUTES), abuse: abuseEmail() };
   const mail = await sendVerificationMail({
     kind: "domain_verification",
     to: parsed.mailbox,
     userId: user.id,
-    subject: `Verification code for ${domain.hostname}`,
-    title: `Someone asked to verify ${domain.hostname}`,
-    paragraphs: [
-      `${requester} asked hackmywebsite.ai to verify control of ${domain.hostname}. This message went to ${parsed.mailbox} because it is a role mailbox of that domain.`,
-      `The code expires in ${CODE_TTL_MINUTES} minutes.`,
-      `Entering this code in the hackmywebsite.ai portal confirms that ${requester} may order active security testing of ${domain.hostname}. Such tests include real attack attempts against the site.`,
-      `Do not share this code. Give it to ${requester} only if that person may authorize security testing of ${domain.hostname} for your organisation.`,
-      `If you did not expect this message, do nothing. Without the code nothing is tested. You can report it to ${abuseEmail()}.`,
-    ],
-    code: { label: "Verification code", value: code },
+    subject: tm("subject", values),
+    title: tm("title", values),
+    paragraphs: [tm("asked", values), tm("expires", values), tm("meaning", values), tm("share", values), tm("unexpected", values)],
+    code: { label: tm("codeLabel"), value: code },
+    locale: mailLocaleValue,
     // Never delivered after the code is dead, and a mail for this domain that has not left yet is replaced by this one.
     expiresAt: row.expiresAt,
     dedupeKey: `domain-code:${domain.id}`,
@@ -1648,7 +1651,8 @@ export async function revokeDomain(input: { domainId: string; actor: string; rea
   await tellOwner({
     userId: domain.userId,
     kind: "verification_revoked",
-    title: `Verification of ${domain.hostname} was withdrawn`,
+    key: "verificationRevoked",
+    params: { host: domain.hostname },
     body: `Our staff withdrew the verification of ${domain.hostname}. Reason: ${reason}${/[.!?]$/.test(reason) ? "" : "."}${runs} New assessments for this domain cannot start until it is verified again. You can do that from the Domains page. The value to publish for a DNS record, a file or a meta tag has changed: the page shows the new one.`,
     href: `/domains?domain=${domain.id}`,
     email: true,
@@ -1697,7 +1701,8 @@ export async function runVerificationJobs(): Promise<{ expired: number; reminded
     await tellOwner({
       userId: domain.userId,
       kind: "verification_expired",
-      title: `Verification of ${domain.hostname} has expired`,
+      key: "verificationExpired",
+      params: { host: domain.hostname },
       body: `The verification of ${domain.hostname} has expired: a verification is valid for 90 days. New assessments for this domain cannot start until you verify it again.${queued} If your DNS record, file or meta tag is still in place, one press on Check now is enough.`,
       href: `/domains?domain=${domain.id}`,
       email: true,
@@ -1726,7 +1731,8 @@ export async function runVerificationJobs(): Promise<{ expired: number; reminded
     await tellOwner({
       userId: domain.userId,
       kind: "verification_expiring",
-      title: `Verification of ${domain.hostname} expires in ${days} day${days === 1 ? "" : "s"}`,
+      key: "verificationExpiring",
+      params: { host: domain.hostname, days },
       body: `The verification of ${domain.hostname} is valid until ${formatDay(domain.expiresAt)}. After that date new assessments for this domain cannot start until you verify it again. You can do that today: it adds a fresh 90 days. If your DNS record, file or meta tag is still in place, one press on Check now is enough.`,
       href: `/domains?domain=${domain.id}`,
       email: true,

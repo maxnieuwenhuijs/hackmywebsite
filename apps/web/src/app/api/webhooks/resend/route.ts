@@ -31,24 +31,15 @@ async function tellCustomer(input: { userId: string; address: string; type: Deli
   const account = await prisma.user.findUnique({ where: { id: input.userId }, select: { email: true } });
   const own = account?.email?.toLowerCase() === input.address.toLowerCase();
   const support = supportEmail();
-  let title: string;
-  let body: string;
-  if (input.type === "complained") {
-    title = own ? "Our mail to your address was reported as unwanted" : `${input.address} reported our mail as unwanted`;
-    body = own
-      ? `We stopped mailing ${input.address}: sign-in links, codes and notices no longer reach it. If that was a mistake, write to ${support}.`
-      : "We will not mail that address again. Only use a mailbox you control to prove ownership of a domain.";
-  } else if (input.type === "bounced" && input.permanent) {
-    title = own ? "Mail to your address bounced" : `Mail to ${input.address} bounced`;
-    body = own
-      ? `Mail to ${input.address} came back as undeliverable, so we stopped mailing it. Sign-in links and codes cannot reach you there. Write to ${support} from a working address.`
-      : "The mailbox does not accept our mail, so it gets no further mail from us. Choose another mailbox or another way to verify.";
-  } else {
-    title = `Mail to ${input.address} was not delivered`;
-    body = "The receiving mail server did not take it this time. If it carried a code, ask for a new one.";
-  }
+  // notifications.emailDelivery*: rendered in the reader's language.
+  const key =
+    input.type === "complained"
+      ? own ? "emailDeliveryComplainedOwn" : "emailDeliveryComplainedOther"
+      : input.type === "bounced" && input.permanent
+        ? own ? "emailDeliveryBouncedOwn" : "emailDeliveryBouncedOther"
+        : "emailDeliveryFailed";
   // In the portal only: mailing an address that just bounced makes no sense, and no code or token is involved.
-  await notify({ userId: input.userId, kind: "email_delivery", title, body, href: own ? "/notifications" : "/domains" });
+  await notify({ userId: input.userId, kind: "email_delivery", key, params: { address: input.address, support }, href: own ? "/notifications" : "/domains" });
 }
 
 export async function POST(request: Request) {

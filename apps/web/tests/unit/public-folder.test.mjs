@@ -16,6 +16,8 @@ const ALLOWED = [
   /^(icon|apple-touch-icon)[\w.-]*\.(png|svg)$/,
   /^site\.webmanifest$/,
   /^fonts\/[\w.-]+\.woff2$/,
+  // Frames of the homepage scroll film: images only, never reports or data.
+  /^scroll\/journey(-mobile)?\/\d{3}\.webp$/,
 ];
 
 function filesUnder(dir, prefix = "") {

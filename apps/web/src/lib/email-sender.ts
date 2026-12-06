@@ -22,9 +22,14 @@ import {
   renderEmail,
   resolveEmailMode,
   signInMail,
+  ENGLISH_CHROME,
   type EmailMode,
   type MailBrand,
+  type MailChrome,
 } from "@/lib/email-core";
+import { DEFAULT_LOCALE, isLocale as isLocaleValue, type Locale } from "@/i18n/config";
+import { i18nFor } from "@/i18n/mail";
+import { requestLocaleOrNull } from "@/lib/user-locale";
 
 // Every mail the app sends goes through this module.
 //
@@ -75,6 +80,22 @@ function mailFrom(): string {
 
 function mailReplyTo(): string {
   return (process.env.EMAIL_REPLY_TO || supportEmail()).trim();
+}
+
+/** The fixed words of the house template in one locale (emails.layout.*). English is the template's own text. */
+export function mailChrome(locale: Locale | null | undefined): MailChrome {
+  if (!locale || locale === DEFAULT_LOCALE) return ENGLISH_CHROME;
+  const { t } = i18nFor(locale, "emails.layout");
+  return {
+    lang: locale,
+    about: t("about"),
+    buttonHelp: t("buttonHelp"),
+    contact: (brand) =>
+      t("contact", {
+        support: brand.supportEmail,
+        where: brand.abuseUrl ? t("contactWhere", { email: brand.abuseEmail, url: brand.abuseUrl }) : brand.abuseEmail,
+      }),
+  };
 }
 
 function mailBrand(): MailBrand {
@@ -257,6 +278,11 @@ export type QueueEmailInput = {
   dedupeKey?: string;
   /** Default true: one inline attempt. */
   sendNow?: boolean;
+  /**
+   * Language of the template's fixed words (emails.layout.*). Pass the recipient's locale together with a
+   * subject, title and paragraphs written in it. Left out: English, as for staff mail.
+   */
+  locale?: Locale | null;
 };
 
 export type QueueEmailResult = { id: string; status: "sent" | "pending" | "suppressed" };
@@ -322,7 +348,7 @@ export async function queueEmail(input: QueueEmailInput): Promise<QueueEmailResu
   const code = input.code?.value
     ? { label: String(input.code.label || "Code").slice(0, 80), value: String(input.code.value).slice(0, 80) }
     : null;
-  const { html, text } = renderEmail({ title: input.title, paragraphs: input.paragraphs, code, cta }, mailBrand());
+  const { html, text } = renderEmail({ title: input.title, paragraphs: input.paragraphs, code, cta }, mailBrand(), mailChrome(input.locale));
 
   const row = await prisma.emailOutbox.create({
     data: { userId, kind, toAddress: to, subject, html, text, status: "pending", expiresAt: input.expiresAt ?? null, dedupeKey },
@@ -482,7 +508,7 @@ export type SignInMailResult =
  * Send the magic link. One attempt, no retry: the visitor is told at once and can ask again.
  * The outbox keeps a row for the operator and for the per-address limit, but never the link.
  */
-export async function sendSignInEmail(input: { to: string; url: string; expires: Date }): Promise<SignInMailResult> {
+export async function sendSignInEmail(input: { to: string; url: string; expires: Date; locale?: Locale | null }): Promise<SignInMailResult> {
   const to = normalizeAddress(input.to);
   if (!to) return { status: "failed", id: null, error: "Not a valid mailbox" };
 
@@ -502,8 +528,11 @@ export async function sendSignInEmail(input: { to: string; url: string; expires:
   if (recent >= SIGN_IN_LIMITS.perAddress.limit || today >= SIGN_IN_LIMITS.perAddressDaily.limit) return { status: "limited" };
 
   const minutes = Math.max(1, Math.round((input.expires.getTime() - now) / 60_000)) || SIGN_IN_LINK_MINUTES;
-  const { subject, content } = signInMail({ url: input.url, minutes });
-  const user = await prisma.user.findUnique({ where: { email: to }, select: { id: true } });
+  const user = await prisma.user.findUnique({ where: { email: to }, select: { id: true, locale: true } });
+  // The account's language; for an address without an account (or without a choice) the language of the
+  // request that asked for the link; else English.
+  const locale = (isLocaleValue(user?.locale) ? user.locale : null) ?? input.locale ?? (await requestLocaleOrNull()) ?? DEFAULT_LOCALE;
+  const { subject, content } = signInMail({ url: input.url, minutes, t: locale === DEFAULT_LOCALE ? undefined : i18nFor(locale, "emails.signIn").t });
   const row = await prisma.emailOutbox.create({
     data: {
       userId: user?.id ?? null,
@@ -521,7 +550,7 @@ export async function sendSignInEmail(input: { to: string; url: string; expires:
 
   let delivery: Delivery;
   try {
-    const { html, text } = renderEmail(content, mailBrand());
+    const { html, text } = renderEmail(content, mailBrand(), mailChrome(locale));
     delivery = await deliver({ kind: SIGN_IN_KIND, to, subject, html, text, idempotencyKey: `hmw-${row.id}` });
   } catch (error) {
     delivery = { ok: false, error: error instanceof Error ? error.message : String(error), permanent: false, throttled: false, retryAfterMs: null, unconfigured: false };

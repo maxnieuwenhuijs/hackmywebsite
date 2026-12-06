@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Näetkö meiltä tulevaa liikennettä? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai testaa vain sivustoja, joiden omistaja on todistanut hallitsevansa verkkotunnusta. Jos skannerimme näkyy lokeissasi odottamatta, ilmoita siitä tässä, niin pysäytämme ajon.",
+    "principles": {
+      "ownership": {
+        "title": "Vain omistajuuden todistuksella",
+        "text": "Arvioimme verkkotunnuksen vasta, kun sen omistaja on todistanut hallitsevansa sitä: DNS-tietueella, tiedostolla sivustolla, meta-tagilla, verkkotunnuksen rooliosoitteeseen lähetetyllä koodilla tai allekirjoitetulla valtuutuksella. Tarkistamme sen uudelleen ajon alkaessa ja säilytämme tiedon jokaisesta ajosta."
+      },
+      "disruption": {
+        "title": "Ei häiriöitä",
+        "text": "Säännöt jokaisessa arvioinnissa: ei palvelunestoa, ei kuormitustestausta eikä mitään, mikä muuttaa tietoja ilman omistajan nimenomaista suostumusta."
+      },
+      "source": {
+        "title": "Yksi tunnistettava lähde",
+        "text": "Arvioinnit tehdään tällä sivulla luetelluista osoitteista, joten voit tunnistaa meidät, sallia meidät tai estää meidät."
+      }
+    },
+    "include": {
+      "ip": "Näkemäsi lähde-IP-osoite",
+      "time": "Ajankohta aikavyöhykkeineen",
+      "host": "Kohteena ollut palvelin tai URL",
+      "log": "Rivi tai pari lokia, jos voit jakaa ne"
+    },
+    "eyebrow": "Väärinkäytösilmoitukset",
+    "title": "Näetkö liikennettä hackmywebsite.ai:lta?",
+    "intro": "Testaamme sivustoja niiden omistajille heidän pyynnöstään. Jos skannerimme näkyy lokeissasi etkä odottanut sitä, kerro meille. Voimme määrätä ajon pysähtymään heti, jolloin se päättyy noin kymmenessä minuutissa, ja kerromme, millä valtuutuksella se ajettiin.",
+    "whatToSend": "Mitä lähettää meille",
+    "whatNext": "Mitä seuraavaksi tapahtuu",
+    "step1": "Kuittaamme viestisi. Tavoitteemme on tunnin sisällä.",
+    "step2": "Pysäytämme vastaavan ajon tai pidätämme sen ennen alkua, kun selvitämme asiaa.",
+    "step3": "Vastaamme kyseisen palvelimen valtuutustiedoilla ja testin aikaikkunalla, tai vahvistamme, ettei liikenne ollut meidän.",
+    "howWeWork": "Miten toimimme",
+    "addresses": "Skannerimme osoitteet",
+    "rangesIntro": "Arviointiliikenne tulee vain näistä osoitealueista. Tilasitko testin? Salli ne palomuurissasi tai WAF:ssa, jotta arviointi ei katkea kesken.",
+    "range": "Osoitealue",
+    "reverseDns": "Käänteinen DNS",
+    "region": "Alue",
+    "notSet": "ei asetettu",
+    "noRanges": "Oma skanneriosoitealueemme julkaistaan tällä sivulla ennen ensimmäisen tuotantoarvioinnin alkua.",
+    "ordered": "Tilasitko tämän arvioinnin?",
+    "orderedText": "Seuraa ajoa reaaliajassa portaalissa. Näet, mitä agentit tekevät ja milloin raportti sinetöidään.",
+    "openPortal": "Avaa portaali"
+  },
+  "languagePicker": {
+    "label": "Kieli: {language}",
+    "list": "Valitse kieli",
+    "search": "Hae kieltä",
+    "none": "Kieltä ei löytynyt"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Kiinteähintaisia tietoturvatestejä omistamallesi sivustolle, erikoistuneiden agenttien tekemänä. Saat todisteisiin perustuvat havainnot ja sinetöidyn raportin, jonka vain sinä voit avata.",
+    "ogDescription": "Agenttien tekemiä tietoturva-arviointeja kiinteään pakettihintaan, varmennetulla omistajuudella ja sinetöidyllä raportilla, joka toimitetaan 48 tuntia voimassa olevalla koodilla."
+  },
+  "footer": {
+    "tagline": "Vain valtuutettuja arviointeja. Omistajuus varmennetaan ennen ajon alkua.",
+    "pricing": "Hinnat",
+    "start": "Aloita",
+    "signIn": "Kirjaudu",
+    "reportAbuse": "Ilmoita väärinkäytöstä",
+    "contact": "Yhteystiedot"
+  },
+  "siteHeader": {
+    "sampleReport": "Esimerkkiraportti",
+    "pricing": "Hinnat",
+    "signIn": "Kirjaudu",
+    "start": "Aloita"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "kojelauta",
+        "assessments": "arvioinnit",
+        "domains": "verkkotunnukset",
+        "wallet": "saldo",
+        "reportKey": "raporttiavain",
+        "notifications": "ilmoitukset",
+        "account": "tili"
+      },
+      "admin": "Ylläpito",
+      "onYourSide": "Olemme sinun puolellasi",
+      "onYourSideBody": "Testaamme vain sen, minkä todistat omaksesi, ja vain sinä voit avata raportin.",
+      "sampleReport": "Miltä raportti näyttää",
+      "questions": "Kysyttävää? {email}",
+      "signOut": "Kirjaudu ulos",
+      "authorizedOnly": "Vain valtuutettuja arviointeja",
+      "notifications": "Ilmoitukset",
+      "new": "Uusi"
+    },
+    "notifications": {
+      "eyebrow": "Ilmoitukset",
+      "title": "Mitä on muuttunut.",
+      "intro": "Jonopäivitykset, tilannekatsaukset ja raporttien ilmoitukset. Tärkeimmät viestit lähetetään myös tilisi sähköpostiin. Toimituskoodia ei koskaan näytetä täällä: se tulee vain sähköpostilla.",
+      "markAllRead": "Merkitse kaikki luetuiksi",
+      "explainer": {
+        "title": "Mistä ilmoitamme sinulle",
+        "queuedTitle": "Jonossa",
+        "queuedText": "Paikkasi jonossa ja arvioitu alkamisaika heti, kun asetat ajon jonoon.",
+        "startedTitle": "Ajo alkoi",
+        "startedText": "Työprosessi otti arviointisi käsittelyyn. Voit seurata parvea reaaliajassa siitä hetkestä lähtien.",
+        "progressTitle": "Tilannepäivitys valmis",
+        "progressText": "Lyhyt, alustava päivitys aina, kun budjetti ylittää kynnyksen.",
+        "reportTitle": "Raportti valmis",
+        "reportText": "Sinetöity raporttisi odottaa. 48 tunnin koodi sen avaamiseen tulee sähköpostilla.",
+        "note": "Kuulet meistä myös, kun ajo epäonnistuu, päättyy ilman käyttökelpoista tulosta tai perutaan, sekä kun se ei voi alkaa, koska verkkotunnus on varmennettava uudelleen tai raportin tunnuslause puuttuu."
+      },
+      "emptyTitle": "Ei vielä mitään",
+      "emptyText": "Ilmoitamme sinulle, kun ajo alkaa tai tilannepäivitys on valmis."
+    },
+    "reportKey": {
+      "eyebrow": "Pääsy raportteihin",
+      "title": "Raporttiavaimesi.",
+      "intro": "Jokainen loppuraportti salataan tälle avaimelle ennen kuin portaali tallentaa sen, ja sen salaus puretaan vain selaimessasi. Portaali säilyttää sinetöidyn raportin ja avaimesi lukitussa muodossa. Se ei säilytä tunnuslausettasi.",
+      "explainer": {
+        "title": "Miksi tunnuslause ja mitä se suojaa",
+        "makeTitle": "Selaimesi luo avaimen",
+        "makeText": "Avainpari luodaan tällä laitteella. Yksityinen puolisko ei koskaan poistu siltä salaamattomana.",
+        "lockTitle": "Lukittu tunnuslauseellasi",
+        "lockText": "Ennen tallennusta yksityinen avain salataan tunnuslauseella, jonka vain sinä tiedät.",
+        "staffTitle": "Henkilökunta ei voi avata raporttia",
+        "staffText": "Loppuraportti sinetöidään avaimellesi. Henkilökunta ja tuki voivat käsitellä sinetöityä tiedostoa, mutta eivät lukea sitä.",
+        "note": "Sinetöity raportti on koko raportti todisteineen. Ajosivulla näkyviä lyhyitä reaaliaikaisia havaintoja ja tilannepäivityksiä ei sinetöidä: portaali tallentaa ne näyttääkseen ne sinulle. Tunnuslausetta ei voi nollata. Jos kadotat sen, tälle avaimelle sinetöidyt raportit pysyvät suljettuina, ja voit vaihtaa avaimen tulevia raportteja varten."
+      },
+      "dashboard": "Kojelauta",
+      "assessments": "Arvioinnit",
+      "setup": {
+        "strengthEmpty": "Vähintään 12 merkkiä. Muutama toisiinsa liittymätön sana toimii parhaiten.",
+        "placeholderFirst": "Vähintään 12 merkkiä",
+        "placeholderSecond": "Sama tunnuslause",
+        "noMatch": "Tunnuslauseet eivät täsmää.",
+        "noWebCrypto": "Tämä selain ei tue WebCryptoa. Käytä ajantasaista selainta HTTPS-yhteydellä.",
+        "alreadyConfigured": "Tällä tilillä on jo raporttiavain ({keyId}), joka on luotu toisessa välilehdessä tai toisella laitteella. Juuri kirjoittamaasi tunnuslausetta ei tallennettu. Käytä sen avaimen tunnuslausetta tai vaihda avain alla.",
+        "couldNotSave": "Raporttiavainta ei voitu tallentaa.",
+        "couldNotCreate": "Raporttiavainta ei voitu luoda.",
+        "createTitle": "Luo raportin tunnuslause",
+        "createIntro": "Selain luo avainparin. Yksityinen avain salataan tunnuslauseellasi ennen kuin se poistuu tältä laitteelta. Palvelin voi tallentaa salatun avaimen, mutta se ei voi avata raporttia.",
+        "passphrase": "Tunnuslause",
+        "repeatPassphrase": "Toista tunnuslause",
+        "noReset": "Tunnuslausetta ei voi nollata. Jos kadotat sen, tälle avaimelle sinetöidyt raportit pysyvät suljettuina. Säilytä se salasanojen hallintaohjelmassa ja lataa palautuspaketti tämän vaiheen jälkeen: paketilla ja tunnuslauseella voit avata raportin millä tahansa laitteella.",
+        "generating": "Luodaan avainta...",
+        "create": "Luo raporttiavain",
+        "readyTitle": "Raporttiavain on valmis",
+        "readyText": "Tämän tilin uudet loppuraportit sinetöidään tälle avaimelle. Pidä tunnuslauseesi tallessa. Emme voi palauttaa sitä.",
+        "keyId": "avaimen tunnus {keyId}",
+        "created": "Luotu {date} · {count, plural, one {# raportti} other {# raporttia}} sinetöity sille",
+        "downloadKit": "Lataa palautuspaketti",
+        "kitText": "Palautuspaketti sisältää salatun yksityisen avaimen ja sen asetukset. Se ei sisällä tunnuslausettasi. Paketilla ja tunnuslauseella voit avata raportin laitteella, jolla et ole kirjautuneena. Säilytä ne erillään.",
+        "earlierTitle": "Aiemmat avaimet",
+        "earlierText": "Aiemmalle avaimelle sinetöidyt raportit aukeavat yhä sen avaimen tunnuslauseella. Näille avaimille ei enää sinetöidä mitään.",
+        "replaced": "Vaihdettu {date} · {count, plural, one {# raportti} other {# raporttia}} sinetöity sille",
+        "kitFor": "Paketti avaimelle {keyId}",
+        "wasReplaced": "Raporttiavain vaihdettiin. Uudet raportit sinetöidään avaimelle {newKeyId}. Aiemmin sinetöidyt raportit pysyvät sinetöityinä avaimelle {oldKeyId} ja aukeavat sen tunnuslauseella. Lataa uusi palautuspaketti nyt.",
+        "kitCurrent": "Tämä paketti kuuluu nykyiselle avaimellesi ({keyId}).",
+        "kitEarlier": "Tämä paketti kuuluu tämän tilin aiemmalle avaimelle ({keyId}).",
+        "kitOther": "Tämä paketti on avaimelle {keyId}, joka ei ole tämän tilin avain.",
+        "fileUnreadable": "Tiedostoa ei voitu lukea.",
+        "typeToCheck": "Kirjoita tunnuslause, jonka haluat tarkistaa.",
+        "checkOk": "Oikein. Tämä tunnuslause avaa avaimen {keyId}.",
+        "checkWrong": "Tämä ei ole avaimen {keyId} tunnuslause.",
+        "checkFailed": "Tarkistusta ei voitu suorittaa tässä selaimessa.",
+        "checkTitle": "Tarkista tunnuslauseesi tai palautuspaketti",
+        "checkIntro": "Varmista, että muistat tunnuslauseen ennen kuin tarvitset sitä. Tarkistus tehdään tässä selaimessa: mitään ei lähetetä, eikä palautuspakettitiedostoa ladata palvelimelle.",
+        "checkPassphrase": "Tarkistettava tunnuslause",
+        "checkKit": "Tarkistettava palautuspaketti (valinnainen)",
+        "checking": "Tarkistetaan...",
+        "checkButton": "Tarkista tunnuslause",
+        "tickBox": "Valitse ruutu vahvistaaksesi, että ymmärrät, mitä nykyiselle avaimelle sinetöidyille raporteille tapahtuu.",
+        "couldNotReplace": "Raporttiavainta ei voitu vaihtaa.",
+        "replaceTitle": "Kadotitko tunnuslauseen? Vaihda raporttiavain",
+        "replaceText1": "Uusi avain uudella tunnuslauseella on käytössä kaikissa raporteissa tästä eteenpäin. Nykyinen avain ({keyId}) poistuu käytöstä ja jää näkyviin aiempien avainten listaan.",
+        "replaceText2": "Nykyiselle avaimelle jo sinetöidyt raportit ({count}) eivät siirry uudelle avaimelle. Ne aukeavat vain nykyisen avaimen tunnuslauseella. Jos se tunnuslause on kadonnut, nuo raportit pysyvät suljettuina: kukaan ei voi nollata sitä, emme mekään.",
+        "activeRuns": "Sinulla on {count, plural, one {# arviointi} other {# arviointia}} jonossa tai käynnissä. Niiden raportit sinetöidään sille avaimelle, joka on käytössä ajon päättyessä.",
+        "newPassphrase": "Uusi tunnuslause",
+        "repeatNewPassphrase": "Toista uusi tunnuslause",
+        "understand": "Ymmärrän, että nykyiselle avaimelle sinetöityjä raportteja ei voi avata uudella tunnuslauseella.",
+        "replaceButton": "Vaihda raporttiavain",
+        "strength": {
+          "label": {
+            "0": "Liian heikko",
+            "1": "Hyväksyttävä",
+            "2": "Hyvä",
+            "3": "Vahva"
+          },
+          "hint": {
+            "short": "Käytä vähintään 12 merkkiä. Pidempi lause on parempi.",
+            "repetitive": "Liian toistuva. Käytä useita eri sanoja.",
+            "pattern": "Siinä toistuu yksi lyhyt kuvio. Käytä useita eri sanoja.",
+            "guessable": "Liian helppo arvata. Käytä muutamaa toisiinsa liittymätöntä sanaa yleisen sanan ja numeroiden sijaan.",
+            "sequence": "Se on näppäimistö- tai numerosarja. Käytä useita eri sanoja.",
+            "more": "Lisää merkkejä tai toinen sana.",
+            "acceptable": "Kelpaa. Yksi sana lisää tekee siitä paljon vahvemman.",
+            "good": "Hyvä pituus. Säilytä se salasanojen hallintaohjelmassa.",
+            "strong": "Vahva tunnuslause. Säilytä se salasanojen hallintaohjelmassa."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Lähetimme vahvistuslinkin uuteen osoitteeseen. Avaa se vahvistaaksesi, että osoite on sinun.",
+        "emailCancelled": "Kirjautumisosoitteesi muutos on peruttu. Mitään ei muutettu.",
+        "deleteRequested": "Tilisi on ajastettu poistettavaksi. Lähetimme päivämäärän osoitteeseesi.",
+        "deleteCancelled": "Poisto on peruttu. Tilisi pysyy ennallaan."
+      },
+      "errors": {
+        "emailInvalid": "Anna kelvollinen sähköpostiosoite.",
+        "emailSame": "Se on jo tilisi kirjautumisosoite.",
+        "emailStaffAccount": "Tämä on henkilökunnan tili. Sen osoite seuraa henkilökuntalistoja, eikä sitä muuteta täällä.",
+        "emailLimit": "Osoitteen muutosta pyydettiin liian monta kertaa viimeisten 24 tunnin aikana. Yritä uudelleen huomenna.",
+        "emailNoAddress": "Tililläsi ei ole muutettavaa osoitetta.",
+        "emailUndeliverable": "Emme lähetä postia tähän osoitteeseen: aiempi posti siihen palautui tai merkittiin ei-toivotuksi. Valitse toinen osoite.",
+        "emailNone": "Peruttavaa osoitteenmuutosta ei ole.",
+        "emailClosing": "Tilisi on ajastettu poistettavaksi, joten sen osoitetta ei muuteta. Peru ensin poisto.",
+        "deleteConfirm": "Valitse ensin ruutu.",
+        "deleteStaffAccount": "Tämä on henkilökunnan tili. Se poistetaan henkilökuntalistoilta, ei täällä.",
+        "deleteFailed": "Poistoa ei voitu ajastaa. Yritä hetken kuluttua uudelleen.",
+        "deleteNone": "Peruttavaa poistoa ei ole."
+      },
+      "waiting": {
+        "newTitle": "Odotetaan uutta osoitettasi",
+        "newText": "Lähetimme vahvistuslinkin osoitteeseen {newEmail}. Avaa se vahvistaaksesi, että osoite on sinun. Linkki toimii {hours} tuntia.",
+        "oldTitle": "Odotetaan nykyistä osoitettasi",
+        "oldText": "Henkilökuntamme kirjasi muutoksen osoitteeseen {newEmail}, ja uusi osoite on vahvistettu. Vahvista muutos linkistä, jonka lähetimme osoitteeseen {oldEmail}.",
+        "bothTitle": "Odotetaan molempia osoitteita",
+        "bothText": "Henkilökuntamme kirjasi muutoksen osoitteeseen {newEmail}. Vahvista se linkistä, jonka lähetimme osoitteeseen {oldEmail}, ja vahvista uusi osoite linkistä, jonka lähetimme sinne.",
+        "readyTitle": "Odotetaan henkilökuntaamme",
+        "readyText": "Molemmat osoitteet on vahvistettu. Henkilökuntamme viimeistelee muutoksen seuraavaksi. Saat viestin molempiin osoitteisiin, kun se on tehty."
+      },
+      "eyebrow": "Tili",
+      "title": "Tilisi.",
+      "intro": "Osoite, jolla kirjaudut ja johon kirjautumislinkit, ilmoitukset ja raporttikoodit lähetetään, sekä tilisi poistaminen.",
+      "signInAddress": "Kirjautumisosoite",
+      "youSignInWith": "Kirjaudut osoitteella",
+      "closingAddress": "Tilisi on ajastettu poistettavaksi, joten sen osoitetta ei muuteta. Peru poisto alla muuttaaksesi sen.",
+      "lapsesOn": "Jos sitä ei viedä loppuun, pyyntö raukeaa {date}.",
+      "cancelChange": "Peru muutos",
+      "lapsed": "Pyyntösi muuttaa osoite muotoon {newEmail} raukesi ennen kuin se vietiin loppuun. Pyydä uudelleen alla, jos tarvitset muutosta yhä.",
+      "useAnother": "Käytä sen sijaan toista osoitetta",
+      "newAddress": "Uusi kirjautumisosoite",
+      "sendLink": "Lähetä vahvistuslinkki",
+      "rules": {
+        "link": "Lähetämme linkin uuteen osoitteeseen. Sen avaaminen ja Vahvista-painikkeen painaminen todistaa, että osoite on sinun. Linkki toimii {hours} tuntia.",
+        "replaces": "Uusi osoite korvaa aiemmin pyytämäsi muutoksen, ja sen linkki lakkaa toimimasta.",
+        "staff": "Sen jälkeen henkilökuntamme viimeistelee muutoksen. Siihen asti mikään ei muutu, ja kirjaudut kuten ennenkin.",
+        "sessions": "Kun se on tehty, tilisi kaikki istunnot päättyvät ja kirjaudut uudelleen uudella osoitteella. Saldosi, verkkotunnuksesi, ajosi, raporttisi ja laskusi pysyvät tilillä.",
+        "invoices": "Jo laaditut laskut eivät muutu. Seuraava latauksesi käyttää kassalla antamiasi laskutustietoja."
+      },
+      "deleteTitle": "Poista tili",
+      "completing": "Tiliäsi poistetaan parhaillaan.",
+      "scheduled": "Tilisi on ajastettu poistettavaksi {date}. Kirjaudu sitä ennen perumista varten.",
+      "untilThen": "Siihen asti mitään ei poisteta, ja uudet arvioinnit ja lataukset ovat tauolla. Henkilökuntamme tarkistaa avoimet ajot, väärinkäytöstapaukset ja laskut sekä päättää käyttämättä jääneestä saldosta. Lataa säilytettävät raportit ennen tätä päivää.",
+      "cancelDeletion": "Peru poisto",
+      "deletedAfter": "Tilisi poistetaan {days} päivää pyyntösi jälkeen. Siihen asti mitään ei poisteta, ja voit perua täällä.",
+      "beforeDeletion": "Ennen poistoa henkilökuntamme tarkistaa avoimet ajot, väärinkäytöstapaukset ja laskut sekä päättää käyttämättä jääneestä saldosta: vähintään {amount} ostettu saldo palautetaan kortillesi, jos väärinkäytöstapausta ei ole avoinna, muuten se menetetään.",
+      "deleted": "Poistetaan: verkkotunnuksesi, ajosi, raporttisi ja raporttiavaimesi sekä tilisi henkilötiedot. Lataa ensin säilytettävät raportit.",
+      "kept": "Säilytetään: laskut, hyvityslaskut ja kirjanpito {taxYears} vuoden ajan verolainsäädännön vuoksi, sekä turvallisuustiedot, kuten omistajuustodistukset ja ajojen valtuutukset, {securityYears} vuoden ajan.",
+      "confirmDelete": "Haluan, että tilini poistetaan."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Anna vähintään 50 €:n summa.",
+        "max": "Yksittäinen lataus voi olla enintään 100 000 €.",
+        "rate": "Liian monta latausyritystä. Yritä uudelleen muutaman minuutin kuluttua.",
+        "payments": "Maksut eivät ole juuri nyt käytettävissä. Mitään ei veloitettu.",
+        "checkout": "Kassaa ei voitu avata. Mitään ei veloitettu. Yritä hetken kuluttua uudelleen.",
+        "deletion": "Tilisi on ajastettu poistettavaksi, joten saldoa ei voi lisätä. Peru poisto Tili-sivulla lisätäksesi saldoa.",
+        "generic": "Se ei onnistunut. Mitään ei veloitettu."
+      },
+      "banner": {
+        "added": "Saldo lisätty. Voit nyt aloittaa arvioinnin.",
+        "cancelled": "Kassa peruttu. Mitään ei veloitettu.",
+        "stillWaiting": "Odotamme yhä, että maksupalvelu vahvistaa tämän maksun. Saat ilmoituksen heti, kun saldo on lisätty. Sitä ennen mitään ei lisätä.",
+        "confirming": "Vahvistetaan maksuasi maksupalvelun kanssa. Tämä sivu päivittyy itsestään.",
+        "failed": "Tätä maksua ei viety loppuun. Saldoosi ei lisätty mitään."
+      },
+      "providerDev": "Kehitysmaksu on käytössä.",
+      "providerStripe": "Turvallinen kassa, Stripe.",
+      "providerNone": "Maksut eivät ole juuri nyt käytettävissä.",
+      "eyebrow": "Saldo",
+      "title": "Saldosi.",
+      "intro": "Lataa saldoa ja aloita testit siitä. Jokaisella testillä on kiinteä hinta. Saldoosi kertyy myös se, mikä palaa: hyvitys puhtaasta tuloksesta ja se, mitä pysäytetty tai osittainen ajo ei käyttänyt. Kun saldosi ei kata testin hintaa, maksat testistä kassalla. Jokainen alla oleva saldoerä näyttää vanhenemispäivänsä.",
+      "explainer": {
+        "title": "Mihin rahasi menevät",
+        "payTitle": "Maksa testikohtaisesti",
+        "payText": "Valitse paketti kohdassa Uusi arviointi. Kun saldosi ei kata sen hintaa, maksat testistä kassalla ilman arvonlisäveroa, ja siitä tulee oma laskunsa.",
+        "holdTitle": "Varaus",
+        "holdText": "Kun ajo asetetaan jonoon, sen paketin hinta varataan. Ajo ei voi koskaan maksaa enempää.",
+        "releaseTitle": "Vapautus",
+        "releaseText": "Kun ajo päättyy, varaus vapautetaan ja veloitus tehdään: hinta valmiista ajosta, tehty työ osittaisesta tai pysäyttämästäsi ajosta. Meidän päässämme epäonnistunut ajo ei maksa mitään.",
+        "cleanTitle": "Puhdas tulos",
+        "cleanText": "Kun ajo palaa puhtaana, pidämme veloituksesta ja 50 eurosta pienemmän ja hyvitämme loput saldoosi. Yli 250 €:n hyvitys tarkistetaan tiimimme toimesta ennen lisäämistä.",
+        "cleanRuleTitle": "Mikä lasketaan puhtaaksi.",
+        "cleanRule": "Ajo valmistuu sinetöidyllä raportilla, kattavuus on täydellinen, yhtään keskitason tai vakavampaa havaintoa ei vahvisteta eikä yhtään korkean tai kriittisen tason havaintoa epäillä. Tuntemattoman vakavuuden havainto lasketaan keskitasoksi ja tuntemattoman tilan havainto vahvistetuksi.",
+        "topupTitle": "Lataaminen.",
+        "topup": "Lataus on vapaaehtoinen: lisää saldoa alkaen 50 €, ilman arvonlisäveroa, ja testit aloitetaan siitä. Jokaista latausta voi käyttää 42 päivää. Mitä siitä jää sen jälkeen, vanhenee.",
+        "expiryTitle": "Milloin saldo vanhenee.",
+        "expiry": "Saldo vanhenee 42 päivää lisäämisen jälkeen, ja veloitus käyttää ensin vanhenevan saldon. Jonossa olevaa tai käynnissä olevaa ajoa varten varattu saldo ei vanhene ennen kuin ajo on selvitetty. Varauksesta palaava osa, jonka 42 päivää ovat kuluneet tai päättyvät 7 päivän sisällä, on voimassa 7 päivää ajon päättymisestä, ja saat ilmoituksen tästä päivämäärästä. Muusta saldosta saat muistutuksen 12 ja 4 päivää ennen vanhenemista."
+      },
+      "underReview": "Tiimimme tarkistaa puhtaan tuloksen hyvitystä {amount}. Saat ilmoituksen, kun asia on päätetty.",
+      "availableNow": "Käytettävissä nyt",
+      "balance": "Saldo {amount}",
+      "held": "Varattu {amount}",
+      "choosePackage": "Valitse paketti",
+      "payWhenStart": "Testi aloitetaan saldostasi, kun saldo kattaa hinnan. Muuten maksat siitä kassalla.",
+      "topupOptional": "Lataa saldoa, vapaaehtoinen",
+      "vatNote": "Summat ovat ilman arvonlisäveroa. Jos arvonlisävero koskee sinua, Stripe lisää sen kassalla, ja saldoosi tulee valitsemasi summa.",
+      "add": "Lisää {amount}",
+      "customAmount": "Oma summa (EUR)",
+      "customAmountVat": "Oma summa (EUR), ilman arvonlisäveroa",
+      "addBalance": "Lisää saldoa",
+      "minimum": "Vähintään {amount}.",
+      "stripeInvoiceNote": "Stripe laatii laskun jokaisesta maksusta, testistä tai latauksesta, ja ne näkyvät kohdassa Laskut. Yritys voi antaa ALV-tunnuksensa kassalla.",
+      "creditLots": "Saldoerät",
+      "expiryLabel": "vanhenee 42 päivässä",
+      "allUsed": "Kaikki saldo on käytetty.",
+      "noLots": "Ei vielä saldoeriä.",
+      "left": "{amount} jäljellä",
+      "keptLot": "palasi ajosta, voimassa 7 päivää siitä",
+      "fromAmount": "alkuperäinen {amount}",
+      "expires": "vanhenee {date}",
+      "pastDate": "vanhentunut {date} lähtien",
+      "keptForRun": "varattu aktiiviselle ajollesi",
+      "daysLeft": "{count, plural, one {# päivä} other {# päivää}} jäljellä",
+      "ledgerTitle": "Tilitapahtumat",
+      "entries": "{count, plural, one {# tapahtuma} other {# tapahtumaa}}, uusin ensin",
+      "noTransactions": "Ei vielä tapahtumia.",
+      "noEntriesPage": "Tällä sivulla ei ole tapahtumia.",
+      "runFor": "ajo kohteelle {host}",
+      "availableAfter": "käytettävissä tämän jälkeen {amount}",
+      "ledgerPages": "Tilitapahtumien sivut",
+      "page": "Sivu {page} / {pages}",
+      "newer": "Uudemmat",
+      "older": "Vanhemmat",
+      "questionsTitle": "Kysyttävää veloituksesta?",
+      "questionsBefore": "Jokainen maksu, lataus, varaus, vapautus, veloitus ja hyvitys näkyy tilitapahtumissa linkkinä ajoonsa. Summat täsmäävät käytettävissä olevaan saldoon. Jos jokin ei täsmää, lähetä sähköpostia osoitteeseen",
+      "questionsAfter": "niin selvitämme asian kanssasi.",
+      "paymentHistory": "Maksuhistoria",
+      "noPayments": "Ei vielä maksuja.",
+      "receipt": "Kuitti",
+      "finishPayment": "Viimeistele maksu",
+      "invoicesTitle": "Laskut",
+      "invoicesIntro": "Stripe laatii laskun jokaisesta korttimaksusta, yhden testiä tai latausta kohden, ja hyvityslaskun jokaisesta kortillesi palautetusta summasta. Loppusumma sisältää arvonlisäveron, jos se koskee sinua; saldosi näyttää summan ilman sitä.",
+      "noInvoices": "Ei vielä laskuja.",
+      "viewInvoice": "Näytä lasku {number}",
+      "view": "Näytä",
+      "pdfInvoice": "Laskun {number} PDF",
+      "creditNote": "Hyvityslasku, {date} · {tax}, palautettu kortillesi",
+      "pdfCreditNote": "Hyvityslaskun {number} PDF",
+      "ledger": {
+        "paymentFor": "Maksu: {test}",
+        "topupDev": "Lataus paikallisella kehitysmaksupalvelulla",
+        "topup": "Lataus",
+        "hold": "Hinta varattu ajoa varten",
+        "releaseGrace": "Varaus vapautettu: siitä {amount} on voimassa {date} asti",
+        "release": "Varaus vapautettu",
+        "chargeStopped": "Veloitettu ennen ajon pysäytystä tehdystä työstä",
+        "charge": "Veloitettu ajosta",
+        "clean": "Puhdas tulos: veloitus hyvitetty",
+        "expiry": "Käyttämätön saldo vanheni 42 päivän jälkeen",
+        "refundDispute": "Otettu pois korttikiistan vuoksi",
+        "refundProvider": "Maksupalvelu palautti kortillesi",
+        "refundRemoved": "Käyttämätön saldo poistettu",
+        "refund": "Palautettu kortillesi",
+        "refundFailed": "Palautusta ei voitu lähettää: saldo palautettu",
+        "disputeWon": "Korttikiista ratkaistu eduksesi: saldo palautettu",
+        "adjustmentReason": "Tuen tekemä oikaisu: {reason}",
+        "adjustment": "Tuen tekemä oikaisu",
+        "payment": {
+          "partlyRefunded": "Maksettu, osittain palautettu",
+          "paid": "Maksettu",
+          "refunded": "Palautettu",
+          "pending": "Ei vielä maksettu",
+          "cancelled": "Peruttu",
+          "expired": "Vanhentunut, ei maksettu",
+          "notCompleted": "Ei viety loppuun"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Anna vähintään {min} summa.",
+        "errorMax": "Yksittäinen lataus voi olla enintään {max}.",
+        "cleanText": "Kun ajo palaa puhtaana, pidämme veloituksesta ja summasta {keep} pienemmän ja hyvitämme loput saldollesi. Tiimimme tarkistaa yli {review} hyvityksen ennen kuin se lisätään.",
+        "topup": "Lataus on vapaaehtoinen: lisää saldoa alkaen {min} ilman ALV:tä, ja testit käyttävät sitä. Jokaista latausta voi käyttää 42 päivän ajan. Sen jälkeen jäljellä oleva osa vanhenee."
+      },
+      "lotSource": {
+        "stripe": "Korttimaksu",
+        "dev": "Dev",
+        "mock": "Testi",
+        "clean_credit": "Hyvitys puhtaasta tuloksesta",
+        "refund_reversal": "Palautus peruttu",
+        "dispute_won": "Kiista voitettu",
+        "adjustment": "Oikaisu"
+      },
+      "entryKind": {
+        "TOPUP": "Lataus",
+        "HOLD": "Varaus",
+        "CHARGE": "Veloitus",
+        "RELEASE": "Vapautus",
+        "CLEAN_CREDIT": "Hyvitys puhtaasta tuloksesta",
+        "REFUND": "Palautus",
+        "EXPIRY": "Vanheneminen",
+        "ADJUSTMENT": "Oikaisu"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Anna verkkotunnus, esimerkiksi example.com.",
+        "invalid": "Tämä ei ole kelvollinen verkkotunnus. Anna se muodossa example.com.",
+        "port": "Anna verkkotunnus ilman porttia. Arvioinnit käyttävät HTTPS:ää vakioportissa.",
+        "ip": "IP-osoitteita ei hyväksytä. Anna verkkotunnus.",
+        "single-label": "Anna koko verkkotunnus, esimerkiksi example.com.",
+        "local": "Paikallisia ja sisäisiä nimiä ei hyväksytä. Anna julkinen verkkotunnus.",
+        "suffix": "Tämä on julkinen pääte, jota monet sivustot jakavat, ei oma verkkotunnuksesi. Anna oma verkkotunnuksesi.",
+        "government": "Valtion ja sotilaallisia verkkotunnuksia ei hyväksytä.",
+        "too-long": "Palvelimen nimi on liian pitkä.",
+        "private": "Tämä palvelin osoittaa yksityiseen tai varattuun osoitteeseen. Vain julkisessa osoitteessa olevia sivustoja voi varmentaa ja testata. Osoita verkkotunnus ja sen www-muoto julkiseen osoitteeseen ja yritä uudelleen.",
+        "limit": "Tällä tilillä on jo enimmäismäärä, 50 verkkotunnusta. Poista verkkotunnus, jota et enää tarvitse, tehdäksesi tilaa.",
+        "limit-rows": "Tälle tilille on lisätty ja siltä on poistettu liian monta verkkotunnusta. Ota yhteyttä tukeen, niin teemme tilaa.",
+        "in-use": "Tällä verkkotunnuksella on arviointi, joka on jonossa, käynnissä tai odottamassa. Peru se tai odota, kunnes se on valmis, ja poista sitten verkkotunnus.",
+        "domain": "Tämä verkkotunnus ei ole tililläsi.",
+        "method": "Tämä varmennustapa ei ole käytettävissä.",
+        "host": "Tätä palvelimen nimeä ei enää hyväksytä. Ota yhteyttä tukeen, jos tämä on mielestäsi virhe.",
+        "rate": "Liian monta yritystä lyhyessä ajassa. Odota muutama minuutti ja yritä uudelleen.",
+        "lookup": "Emme voineet hakea tätä DNS:stä juuri nyt. Mitään ei päätetty. Yritä uudelleen minuutin kuluttua.",
+        "no-address": "Tällä palvelimella ei ole osoitetta DNS:ssä, joten tarkistettavaa sivustoa ei ole. Käytä sen sijaan DNS-tietuetta tai rooliosoitetta.",
+        "https-refused": "Emme saaneet yhteyttä sivustoon HTTPS:llä verkkotunnuksessa emmekä sen www-muodossa. Tiedosto ja meta-tagi vaativat sivuston, joka vastaa HTTPS:llä kelvollisella varmenteella. Jos sivustolla ei ole HTTPS:ää, käytä DNS-tietuetta.",
+        "https-timeout": "Sivusto ei vastannut HTTPS:llä ajoissa verkkotunnuksessa eikä sen www-muodossa. Jos sivustolla ei ole HTTPS:ää tai palomuuri estää pyyntömme, käytä DNS-tietuetta.",
+        "unreachable": "Emme tavoittaneet sivustoa HTTPS:llä. Jos sivustolla ei ole HTTPS:ää, käytä DNS-tietuetta.",
+        "tls": "Sivuston HTTPS-varmennetta ei hyväksytty, joten emme voineet tarkistaa sitä. Korjaa varmenne tai käytä DNS-tietuetta.",
+        "redirect": "Sivusto ohjaa osoitteeseen, jota emme seuraa. Seuraamme vain uudelleenohjauksia samaan palvelimeen tai sen www-muotoon, HTTPS:llä vakioportissa.",
+        "redirect-insecure": "Sivusto ohjaa osoitteeseen ilman HTTPS:ää. Seuraamme vain HTTPS:ssä pysyviä uudelleenohjauksia.",
+        "redirect-many": "Sivusto ohjaa uudelleen yli kolme kertaa peräkkäin. Lopetamme siihen.",
+        "redirect-bad": "Sivusto vastasi uudelleenohjauksella, jossa ei ole luettavaa osoitetta.",
+        "server": "Sivusto vastasi palvelinvirheellä. Mitään ei päätetty. Yritä uudelleen minuutin kuluttua.",
+        "dns-missing": "Emme vielä löytäneet TXT-tietuetta sillä nimellä. DNS-muutokset voivat viedä aikaa. Arvo pysyy samana, joten voit tarkistaa myöhemmin uudelleen.",
+        "dns-mismatch": "Sillä nimellä on TXT-tietue, mutta ei sinun arvollasi. Kopioi arvo täsmälleen näytetyssä muodossa.",
+        "file-blocked": "Sivusto hylkäsi tiedostopyyntömme. Palomuuri tai bottisuojaus todennäköisesti torjuu meidät. Päästä pyyntömme läpi tai käytä DNS-tietuetta.",
+        "file-missing": "Sivusto vastasi, ettei kyseisessä osoitteessa ole tiedostoa. Se on tarjottava HTTPS:llä tilakoodilla 200.",
+        "file-status": "Sivusto ei vastannut tiedostopyyntöömme tilakoodilla 200.",
+        "file-mismatch": "Löysimme tiedoston, mutta arvosi ei ole siinä omalla rivillään.",
+        "meta-blocked": "Sivusto hylkäsi etusivua koskevan pyyntömme. Palomuuri tai bottisuojaus todennäköisesti torjuu meidät. Päästä pyyntömme läpi tai käytä DNS-tietuetta.",
+        "meta-status": "Etusivu ei vastannut tilakoodilla 200.",
+        "meta-missing": "Emme löytäneet hackmywebsite-verification-meta-tagia etusivun head-osiosta.",
+        "meta-mismatch": "Löysimme meta-tagin, mutta sen sisältö ei ole sinun arvosi.",
+        "mailbox-invalid": "Anna yksi postilaatikon osoite, esimerkiksi security@ ja verkkotunnuksesi.",
+        "mailbox-role": "Koodin voi lähettää vain rooliosoitteeseen: admin, administrator, hostmaster, postmaster, webmaster, security tai abuse.",
+        "mailbox-host": "Postilaatikon on oltava täsmälleen tässä verkkotunnuksessa.",
+        "mailbox-suppressed": "Emme voi lähettää postia tähän postilaatikkoon: aiempi viesti siihen palautui tai merkittiin ei-toivotuksi. Valitse toinen rooliosoite tai toinen tapa.",
+        "mailbox-provider": "Rooliosoite ei ole käytettävissä tälle verkkotunnukselle. Se kuuluu sähköpostipalvelulle, jossa postilaatikko kuten admin@ voi olla kenen tahansa. Käytä DNS-tietuetta, tiedostoa sivustolla, meta-tagia tai allekirjoitettua valtuutusta.",
+        "busy": "Tätä verkkotunnusta muutettiin samalla hetkellä, joten koodia ei lähetetty. Yritä uudelleen.",
+        "send-cap": "Pyysit useita koodeja tälle verkkotunnukselle viimeisen tunnin aikana. Odota ennen kuin pyydät uuden.",
+        "host-cap": "Tälle verkkotunnukselle pyydettiin liian monta koodia. Yritä myöhemmin uudelleen.",
+        "code-format": "Anna viestissä olevat kahdeksan numeroa.",
+        "no-code": "Tälle verkkotunnukselle ei ole avointa koodia. Pyydä uusi.",
+        "code-expired": "Koodi on vanhentunut. Pyydä uusi.",
+        "code-wrong": "Koodi ei ole oikein.",
+        "code-locked": "Liian monta väärää koodia. Koodi on lukittu. Pyydä uusi.",
+        "code-wrong-paused": "Koodi ei ole oikein. Tälle verkkotunnukselle annettiin liian monta väärää koodia, joten postilaatikkokoodit ovat tauolla.",
+        "mailbox-paused": "Koodia ei lähetetty: tämän verkkotunnuksen postilaatikkokoodit ovat tauolla.",
+        "code-paused": "Koodia ei tarkistettu: tämän verkkotunnuksen postilaatikkokoodit ovat tauolla.",
+        "mailbox-off": "Koodia ei lähetetty: postilaatikkokoodit on poistettu käytöstä tältä verkkotunnukselta.",
+        "code-off": "Koodia ei tarkistettu: postilaatikkokoodit on poistettu käytöstä tältä verkkotunnukselta.",
+        "mailbox-owner": "Vain tämän verkkotunnuksen varmennettu omistaja tai henkilökuntamme voi ottaa postilaatikkokoodit pois käytöstä tai käyttöön.",
+        "mailbox-staff-off": "Henkilökuntamme poisti postilaatikkokoodit käytöstä tältä verkkotunnukselta. Ota yhteyttä tukeen ottaaksesi ne uudelleen käyttöön.",
+        "open": "Tämän verkkotunnuksen allekirjoitettu valtuutus odottaa jo tarkistusta.",
+        "cap": "Tälle verkkotunnukselle ladattiin tänään useita asiakirjoja. Yritä uudelleen huomenna.",
+        "confirm": "Valitse ruutu vahvistaaksesi, että allekirjoittaja saa valtuuttaa testauksen.",
+        "doc-missing": "Valitse ladattava allekirjoitettu asiakirja.",
+        "doc-size": "Asiakirja on suurempi kuin 10 Mt.",
+        "doc-type": "Lataa allekirjoitettu asiakirja PDF-, PNG- tai JPG-tiedostona.",
+        "signer-name": "Anna allekirjoittajan koko nimi.",
+        "signer-title": "Anna allekirjoittajan tehtävänimike.",
+        "signer-organisation": "Anna organisaatio, jonka puolesta allekirjoittaja allekirjoittaa.",
+        "signer-email": "Anna yksi allekirjoittajan työsähköpostiosoite.",
+        "signer-phone": "Anna allekirjoittajan puhelinnumero, numeroina ja tarvittaessa + alussa.",
+        "upload": "Latausta ei voitu lukea. Yritä uudelleen.",
+        "origin": "Pyyntö ei tullut tältä sivustolta.",
+        "generic": "Se ei onnistunut. Yritä uudelleen."
+      },
+      "notices": {
+        "added": "Verkkotunnus lisätty. Valitse, miten haluat todistaa hallintasi.",
+        "exists": "Tämä verkkotunnus on jo tililläsi.",
+        "verified": "Verkkotunnus varmennettu. Voit valita sen uudessa arvioinnissa.",
+        "verified-resumed": "Verkkotunnus varmennettu. Jokainen tätä todistusta odottanut arviointi on palannut jonoon vanhalle paikalleen.",
+        "sent": "Koodi on matkalla. Se vanhenee 15 minuutin kuluttua.",
+        "queued": "Koodi on jonossa, mutta sähköpostipalvelumme ei ole vielä hyväksynyt sitä. Jos se ei ole saapunut muutamassa minuutissa, pyydä uusi.",
+        "submitted": "Asiakirja vastaanotettu. Henkilökuntamme tarkistaa sen, ja saat ilmoituksen ja viestin, kun asia on päätetty.",
+        "switched-off": "Postilaatikkokoodit on poistettu käytöstä tältä verkkotunnukselta. Kukaan ei saa sille koodia millään tilillä ennen kuin otat ne uudelleen käyttöön.",
+        "switched-on": "Postilaatikkokoodit on otettu uudelleen käyttöön tälle verkkotunnukselle.",
+        "removed": "Verkkotunnus poistettu. Säilytämme sen omistajuustodistukset ja aiempien arviointien valtuutustiedot. Voit lisätä sen uudelleen milloin tahansa."
+      },
+      "methods": {
+        "dns": "DNS-tietue",
+        "file": "Tiedosto sivustolla",
+        "meta": "Meta-tagi",
+        "email": "Rooliosoite",
+        "manual": "Allekirjoitettu valtuutus",
+        "dev": "Paikallinen kehitys",
+        "unknown": "Tuntematon tapa"
+      },
+      "phrases": {
+        "dns": "DNS-tietueella",
+        "file": "tiedostolla sivustolla",
+        "meta": "meta-tagilla",
+        "email": "rooliosoitteella",
+        "manual": "allekirjoitetulla valtuutuksella",
+        "dev": "paikallisen kehityksen kytkimellä",
+        "unknown": "tuntemattomalla tavalla"
+      },
+      "state": {
+        "verified": "Varmennettu",
+        "pending": "Ei varmennettu",
+        "review": "Tarkistuksessa",
+        "rejected": "Hylätty",
+        "expired": "Vanhentunut",
+        "revoked": "Peruttu",
+        "removed": "Poistettu"
+      },
+      "eyebrow": "Omistajuus",
+      "title": "Verkkotunnuksesi.",
+      "intro": "Testaamme vain sen, minkä todistat omaksesi. Todista verkkotunnuksen hallinta kerran DNS-tietueella, tiedostolla sivustolla, meta-tagilla, rooliosoitteella tai allekirjoitetulla valtuutuksella. Todistus on voimassa 90 päivää.",
+      "explainer": {
+        "title": "Viisi tapaa todistaa hallinta",
+        "dns": "Lisää TXT-tietue nimelle _hackmywebsite.<verkkotunnuksesi>. Paras, jos hallinnoit DNS:ää. Muutosten näkyminen voi viedä aikaa.",
+        "file": "Tarjoa pieni tekstitiedosto osoitteessa /.well-known/hackmywebsite-verification.txt. Paras, jos voit julkaista sivustolle.",
+        "meta": "Lisää yksi meta-tagi etusivun head-osioon. Paras, jos voit muokata sivupohjaa mutta et palvelinta.",
+        "email": "Lähetämme kahdeksannumeroisen koodin verkkotunnuksen rooliosoitteeseen, kuten security@ tai admin@. Koodi vanhenee 15 minuutin kuluttua.",
+        "manual": "Lataa allekirjoitettu lausunto, kun muut tavat eivät ole mahdollisia. Henkilökuntamme vahvistaa allekirjoittajan ennen hyväksyntää.",
+        "note": "Miksi kysymme: sellaisen sivuston testaaminen, jota et hallitse, on hyökkäys, ei arviointi. Yksi todistus riittää. Se kattaa täsmälleen kyseisen palvelimen nimen ja sen www-muodon; muut aliverkkotunnukset ovat erillisiä verkkotunnuksia. Julkaistava arvo ei muutu itsestään, joten voit aina palata siihen. Pidä DNS-tietue, tiedosto tai meta-tagi paikallaan: etsimme sitä uudelleen arvioinnin alkaessa."
+      },
+      "listLabel": "Tilisi verkkotunnukset",
+      "emptyTitle": "Ei vielä verkkotunnuksia",
+      "emptyText": "Lisää verkkotunnus, jonka haluat arvioitavan. Sen jälkeen valitset, miten todistat hallintasi.",
+      "validUntil": "{method} · voimassa {date} asti",
+      "daysLeft": "({count, plural, one {# päivä} other {# päivää}} jäljellä)",
+      "expiredOn": "Vanheni {date}. Varmenna uudelleen aloittaaksesi uusia arviointeja.",
+      "expired": "Vanhentunut. Varmenna uudelleen aloittaaksesi uusia arviointeja.",
+      "revoked": "Henkilökuntamme perumana. Voit varmentaa uudelleen.",
+      "inReview": "Allekirjoitettu valtuutus odottaa tarkistusta.",
+      "notVerified": "Ei vielä varmennettu.",
+      "waitingRuns": "{count, plural, one {# arviointi odottaa} other {# arviointia odottaa}}, että tämä verkkotunnus varmennetaan uudelleen.",
+      "proofAndRenewal": "Todistus ja uusiminen",
+      "verifyThis": "Varmenna tämä verkkotunnus",
+      "verifyAgain": "Varmenna uudelleen",
+      "addTitle": "Lisää verkkotunnus",
+      "domainOrUrl": "Verkkotunnus tai URL",
+      "addButton": "Lisää verkkotunnus",
+      "addNote": "Verkkotunnuksen lisääminen ei käynnistä mitään. Hyväksymme vain julkisia verkkotunnuksia: ei IP-osoitteita, ei sisäisiä nimiä, ei valtion tai sotilaallisia verkkotunnuksia.",
+      "openAssessment": "Avaa arviointi",
+      "assessmentN": "Arviointi {n}",
+      "checkNow": "Tarkista nyt",
+      "lastCheck": "Tarkistettu {count, plural, one {# kerran} other {# kertaa}}. Viimeisin tulos: {result}",
+      "received": "Mitä saimme: {detail}",
+      "evidence": {
+        "dns": "TXT-tietue {name} sisälsi arvosi.",
+        "file": "Tiedosto osoitteessa {url} sisälsi arvosi.",
+        "meta": "Etusivun {url} head-osiossa oli meta-tagisi.",
+        "email": "Osoitteeseen {mailbox} lähettämämme koodi annettiin.",
+        "manual": "Allekirjoittanut {name}, {title}, {organisation}, ja henkilökuntamme hyväksymä.",
+        "dev": "Hyväksytty ilman todistusta paikallisessa kehitysjärjestelmässä.",
+        "yourSite": "sivustosi",
+        "aRoleMailbox": "rooliosoite",
+        "theSigner": "allekirjoittaja"
+      },
+      "panel": {
+        "label": "Kohteen {host} varmennus",
+        "domain": "Verkkotunnus",
+        "proven": "Todistettu {phrase}. Voimassa {date} asti. Kattaa {host} ja www.{host}.",
+        "expiredOn": "Varmennus vanheni {date}. Tämän verkkotunnuksen uusia arviointeja ei voi aloittaa ennen kuin varmennat sen uudelleen.",
+        "expired": "Varmennus vanheni. Tämän verkkotunnuksen uusia arviointeja ei voi aloittaa ennen kuin varmennat sen uudelleen.",
+        "revokedReason": "Henkilökuntamme perui varmennuksen. Syy: {reason} Voit varmentaa verkkotunnuksen uudelleen alla.",
+        "revoked": "Henkilökuntamme perui varmennuksen. Voit varmentaa verkkotunnuksen uudelleen alla.",
+        "manualOpen": "Allekirjoitettu valtuutuksesi odottaa tarkistusta. Voit sillä välin käyttää myös toista tapaa.",
+        "notVerified": "Ei vielä varmennettu. Valitse alta yksi tapa. Yksi todistus riittää.",
+        "chooseMethod": "Valitse tapa",
+        "fresh90": "Uusi todistus lisää uudet 90 päivää siitä päivästä, jona se onnistuu.",
+        "methods": "Varmennustavat"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# tämän verkkotunnuksen arviointi odottaa voimassa olevaa todistusta. Varmenna verkkotunnus, niin se palaa paikalleen jonossa.} other {# tämän verkkotunnuksen arviointia odottaa voimassa olevaa todistusta. Varmenna verkkotunnus, niin ne palaavat paikalleen jonossa.}} Yli {days} päivää odottava ajo perutaan, eikä siitä veloiteta mitään.",
+        "resumed": "{count, plural, one {# tätä todistusta odottanut arviointi on palannut jonoon vanhalle paikalleen.} other {# tätä todistusta odottanutta arviointia on palannut jonoon vanhoille paikoilleen.}}",
+        "cancelled": "{count, plural, one {# tämän verkkotunnuksen arviointi peruttiin, kun varmennus peruttiin. Mitään ei veloitettu, ja sille varattu summa on palannut saldoosi.} other {# tämän verkkotunnuksen arviointia peruttiin, kun varmennus peruttiin. Mitään ei veloitettu, ja niille varattu summa on palannut saldoosi.}}",
+        "stopping": "{count, plural, one {# arviointi, joka oli käynnissä varmennuksen perumishetkellä, pysäytetään. Siitä ei veloiteta mitään, ja sille varattu summa palaa saldoosi, kun se on pysähtynyt.} other {# arviointia, jotka olivat käynnissä varmennuksen perumishetkellä, pysäytetään. Niistä ei veloiteta mitään, ja niille varattu summa palaa saldoosi, kun ne ovat pysähtyneet.}}"
+      },
+      "proof": {
+        "title": "Tallennettu todistus",
+        "method": "Tapa",
+        "verified": "Varmennettu",
+        "validUntil": "Voimassa asti",
+        "account": "Tili",
+        "covers": "Kattaa",
+        "coversValue": "{host} ja www.{host}",
+        "reference": "Viite",
+        "givenUp": "Luovuttu {date}, kun verkkotunnus poistettiin tililtäsi.",
+        "withdrawn": "Henkilökuntamme perui {date}."
+      },
+      "dns": {
+        "intro": "Lisää tämä TXT-tietue siellä, missä hallinnoit verkkotunnuksen {host} DNS:ää.",
+        "type": "Tyyppi",
+        "name": "Nimi",
+        "value": "Arvo",
+        "noteBefore": "Jotkin palveluntarjoajat lisäävät verkkotunnuksen itse. Anna siinä tapauksessa nimeksi vain",
+        "noteAfter": ". DNS-muutosten näkyminen voi viedä aikaa. Arvo ei koskaan muutu itsestään, joten voit poistua tältä sivulta ja tarkistaa myöhemmin uudelleen. Pidä tietue paikallaan: etsimme sitä uudelleen arvioinnin alkaessa."
+      },
+      "file": {
+        "intro": "Luo tekstitiedosto, joka sisältää täsmälleen tämän rivin:",
+        "serve": "ja tarjoa se HTTPS:llä tässä osoitteessa:",
+        "note": "Osoitteen on vastattava tilakoodilla 200. Seuraamme uudelleenohjausta saman palvelimen www-muotoon emmekä muita uudelleenohjauksia. Kun {host} ei vastaa HTTPS:llä lainkaan, noudamme tiedoston sen sijaan osoitteesta www.{host}. Pidä tiedosto paikallaan: noudamme sen uudelleen arvioinnin alkaessa."
+      },
+      "meta": {
+        "intro": "Lisää tämä tagi etusivun head-osioon osoitteessa {url}",
+        "note": "Tagin on oltava itse head-osiossa. Sivun rungossa, kommentissa tai skriptin sisällä oleva tagi ei kelpaa. Kun {host} ei vastaa HTTPS:llä lainkaan, luemme sen sijaan osoitteen www.{host} etusivun. Pidä se paikallaan: noudamme sivun uudelleen arvioinnin alkaessa."
+      },
+      "email": {
+        "offStaff": "Henkilökuntamme poisti postilaatikkokoodit käytöstä kohteelta {host}. Kukaan ei saa koodia tälle verkkotunnukselle millään tilillä. Varmenna sen sijaan DNS:llä, tiedostolla tai meta-tagilla.",
+        "offOwner": "Postilaatikkokoodit on poistettu käytöstä kohteelta {host}. Kukaan ei saa koodia tälle verkkotunnukselle millään tilillä ennen kuin varmennettu omistaja ottaa ne uudelleen käyttöön. Varmenna sen sijaan DNS:llä, tiedostolla tai meta-tagilla.",
+        "paused": "Postilaatikkokoodit ovat tauolla {time} asti. Varmenna sen sijaan DNS:llä, tiedostolla tai meta-tagilla.",
+        "pauseEnds": "Tauko päättyy {date}.",
+        "intro": "Lähetämme kahdeksannumeroisen koodin yhteen kohteen {host} rooliosoitteeseen: {mailboxes}. Mikään muu osoite ei voi vastaanottaa sitä. Viestissä mainitaan tilisi ({account}) ja kerrotaan, että koodi valtuuttaa kohteen {host} tietoturvatestauksen.",
+        "send": "Lähetä koodi",
+        "codeSent": "Koodi lähetettiin osoitteeseen {mailbox} {sent}. Se vanhenee {expires}. {used} / {max} yritystä käytetty.",
+        "theMailbox": "postilaatikko",
+        "rules": "Koodi vanhenee {ttl} minuutin kuluttua ja lukittuu {max} väärän yrityksen jälkeen. Uusi koodi korvaa edellisen. {wrong} väärää koodia tälle verkkotunnukselle 24 tunnin sisällä, millä tahansa tilillä, keskeyttää postilaatikkokoodit {pause} minuutiksi.",
+        "codeLabel": "Koodi viestistä",
+        "verify": "Varmenna",
+        "switchTitle": "Tämän verkkotunnuksen postilaatikkokoodit",
+        "switchOffText": "Varmennettuna omistajana voit poistaa postilaatikkokoodit käytöstä kohteelta {host}. Silloin kukaan ei saa koodia tälle verkkotunnukselle millään tilillä ennen kuin otat ne uudelleen käyttöön. DNS-tietue, tiedosto ja meta-tagi toimivat edelleen.",
+        "switchOff": "Poista postilaatikkokoodit käytöstä",
+        "switchedOffOwner": "Poistettu käytöstä {date}. Kun otat ne uudelleen käyttöön, mikä tahansa tili, jolla on {host}, voi taas pyytää koodin tavanomaisissa rajoissa.",
+        "switchOn": "Ota postilaatikkokoodit käyttöön",
+        "switchedOffStaff": "Henkilökuntamme poisti käytöstä {date}. Vain henkilökuntamme voi ottaa ne uudelleen käyttöön: ota yhteyttä tukeen."
+      },
+      "manual": {
+        "intro": "Palvelimille, joille DNS-tietue, tiedosto ja rooliosoite eivät ole mahdollisia. Henkilö, joka saa valtuuttaa kohteen {host} tietoturvatestauksen, allekirjoittaa lausunnon, sinä lataat sen, ja henkilökuntamme vahvistaa allekirjoittajan erillistä kanavaa pitkin ennen päätöstä. Tämä kestää kauemmin kuin muut tavat.",
+        "waiting": "Odottaa tarkistusta",
+        "uploaded": "Ladattu {date}: {file} ({size}), allekirjoittanut {signer}. Saat ilmoituksen ja viestin, kun asia on päätetty.",
+        "rejected": "Viimeisintä asiakirjaa ei hyväksytty",
+        "download": "Lataa lausunto",
+        "downloadAfter": "kohteelle {host}. Siinä mainitaan tilisi, ja siinä on tähän verkkotunnukseen kuuluva viite.",
+        "step2": "Anna se allekirjoitettavaksi henkilölle, joka saa valtuuttaa testauksen, nimen, tehtävänimikkeen, organisaation, työsähköpostin ja puhelinnumeron kera.",
+        "step3": "Lataa skannaus tai valokuva allekirjoitetusta lausunnosta (PDF, PNG tai JPG, enintään 10 Mt) samoin tiedoin.",
+        "signerName": "Allekirjoittajan nimi",
+        "signerTitle": "Tehtävänimike",
+        "organisation": "Organisaatio",
+        "signerEmail": "Allekirjoittajan työsähköposti",
+        "signerPhone": "Allekirjoittajan puhelinnumero",
+        "document": "Allekirjoitettu lausunto",
+        "confirm": "Vahvistan, että allekirjoittaja saa valtuuttaa kohteen {host} tietoturvatestauksen, ja ymmärrän, että henkilökuntanne ottaa yhteyttä allekirjoittajaan tämän tarkistamiseksi.",
+        "upload": "Lataa tarkistettavaksi"
+      },
+      "devVerify": "Varmenna ilman todistusta (vain paikallinen kehitys)",
+      "remove": {
+        "title": "Poista tämä verkkotunnus",
+        "offer": "Poista {host} tililtäsi, kun et enää tarvitse sitä. Sinua pyydetään ensin vahvistamaan. Todistettu ja valtuutettu jää tallennetuksi.",
+        "button": "Poista verkkotunnus",
+        "blocked": "{count, plural, one {Kohdetta {host} ei voi poistaa, kun sen # arviointi on jonossa, käynnissä tai odottaa todistusta. Peru se tai odota, kunnes se on valmis, ja poista sitten verkkotunnus.} other {Kohdetta {host} ei voi poistaa, kun sen # arviointia on jonossa, käynnissä tai odottaa todistusta. Peru ne tai odota, kunnes ne ovat valmiita, ja poista sitten verkkotunnus.}}",
+        "keep": "Säilytä verkkotunnus",
+        "confirmButton": "Poista {host}",
+        "confirmTitle": "Poistetaanko {host} tililtäsi?",
+        "confirmText": "Verkkotunnus poistuu listaltasi ja vapauttaa paikkansa: tilillä voi olla {max} verkkotunnusta. Sen varmennus päättyy nyt, joten sille ei voi aloittaa uusia arviointeja. Säilytämme omistajuustodistukset ja aiempien arviointien valtuutustiedot, koska ne osoittavat, kuka salli minkäkin testin. Voit lisätä verkkotunnuksen myöhemmin uudelleen ja varmentaa sen jälkeen uudestaan uudella julkaistavalla arvolla."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "ODOTTAA VARMENNUSTA",
+      "QUEUED": "JONOSSA",
+      "RUNNING": "KÄYNNISSÄ",
+      "REPORTING": "RAPORTOIDAAN",
+      "COMPLETE": "VALMIS",
+      "PARTIAL": "OSITTAINEN",
+      "INCONCLUSIVE": "EI RATKAISEVA",
+      "FAILED": "EPÄONNISTUI",
+      "CANCELLED": "PERUTTU",
+      "REFUNDED": "HYVITETTY"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Varmenna verkkotunnus",
+          "text": "Todista hallitsevasi sivustoa DNS-tietueella, tiedostolla, meta-tagilla, rooliosoitteella tai allekirjoitetulla valtuutuksella. Yksi todistus riittää."
+        },
+        "key": {
+          "title": "Aseta raportin tunnuslause",
+          "text": "Loppuraporttisi sinetöidään tälle avaimelle. Ilman sitä kukaan ei voi avata raporttia, emme mekään."
+        },
+        "start": {
+          "title": "Aloita arviointi",
+          "text": "Valitse syvyys ja budjettikatto. Saat tilannepäivityksiä agenttien työskennellessä."
+        }
+      },
+      "overview": "Yleiskatsaus",
+      "welcome": "Tervetuloa takaisin, {name}.",
+      "welcomeAnon": "Tervetuloa takaisin.",
+      "intro": "Saldosi, varmennetut verkkotunnuksesi ja arviointisi yhdessä paikassa.",
+      "introNew": " Uusi täällä? Alla olevat vaiheet saavat ensimmäisen ajosi käyntiin.",
+      "startAssessment": "Aloita arviointi",
+      "stats": {
+        "available": "Käytettävissä oleva saldo",
+        "held": "{amount} varattu",
+        "noHold": "Ei aktiivista varausta",
+        "domains": "Varmennetut verkkotunnukset",
+        "domainsNote": "omistajuustodistus tallessa",
+        "completed": "Valmiit ajot",
+        "completedNote": "loppuraportteja saatavilla",
+        "active": "Aktiiviset arvioinnit",
+        "activeNote": "jonossa tai käynnissä"
+      },
+      "recent": "Viimeisimmät arvioinnit",
+      "recentNote": "Tilannepäivitykset ja sinetöidyt raportit.",
+      "viewAll": "Näytä kaikki",
+      "empty": "Ei vielä arviointeja",
+      "emptyBody": "Varmenna verkkotunnus ja valitse sitten Pikaskannaus, Pentest tai Deep-testi. Testi aloitetaan saldostasi tai maksat siitä kassalla.",
+      "choosePackage": "Valitse paketti",
+      "freeRetest": "maksuton uusintatesti",
+      "briefings": "{count, plural, one {# katsaus} other {# katsausta}}",
+      "notifications": "Ilmoitukset",
+      "all": "Kaikki",
+      "noNotifications": "Ei vielä mitään. Ilmoitamme, kun ajo alkaa ja kun tilannepäivitys on valmis.",
+      "gettingStarted": "Aloittaminen",
+      "gettingStartedBody": "Kolme vaihetta rekisteröitymisestä sinetöityyn raporttiin. Testaamme vain sen, minkä todistat omaksesi, ja vain sinä voit avata loppuraportin.",
+      "doneOf": "{done} / {total} tehty",
+      "step": "Vaihe {n}",
+      "stepDone": " · tehty",
+      "stepNext": " · seuraavaksi",
+      "doNow": "Tee tämä nyt",
+      "open": "Avaa"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "pysäytystä pyydetty",
+        "held": "tauolla tarkistusta varten",
+        "parked": "varmenna verkkotunnus uudelleen",
+        "blockedKey": "aseta raportin tunnuslause aloittaaksesi",
+        "blockedProof": "tarkistetaan verkkotunnuksen todistusta",
+        "position": "sija {position} / {total}",
+        "offline": "{place} · skanneri ei ole käytössä",
+        "eta": "{place} · alkaa noin {eta} kuluttua",
+        "next": "{place} · seuraavana vuorossa"
+      },
+      "eyebrow": "Arvioinnit",
+      "title": "Jokainen ajo, yhdessä paikassa.",
+      "intro": "Jonosija, reaaliaikaiset havainnot ja sinetöidyt raportit. Avaa ajo seurataksesi parven työtä.",
+      "new": "Uusi arviointi",
+      "explainer": {
+        "title": "Mitä ajolle tapahtuu",
+        "queued": {
+          "title": "Jonossa",
+          "text": "Odottaa työprosessia, saapumisjärjestyksessä. Näet sijasi ja arvioidun alkamisajan, ja ilmoitamme, kun se alkaa ensimmäistä kertaa."
+        },
+        "running": {
+          "title": "Käynnissä",
+          "text": "Agentit kartoittavat, tutkivat ja todistavat. Saat tilannepäivityksen aina, kun osa budjetista on käytetty."
+        },
+        "reporting": {
+          "title": "Raportoidaan",
+          "text": "Havainnot tarkistetaan todisteita vasten, minkä jälkeen raportti kirjoitetaan ja sinetöidään avaimellesi."
+        },
+        "complete": {
+          "title": "Valmis",
+          "text": "Lähetämme 48 tunnin toimituskoodin sähköpostilla. Deep-testin raportti luovutetaan vasta, kun tiimimme jäsen on käynyt sen havainnot läpi."
+        }
+      },
+      "empty": "Ei vielä arviointeja",
+      "emptyBody": "Lisää saldoa, varmenna verkkotunnus ja aseta raportin tunnuslause aloittaaksesi. Haluatko tietää, mitä saat? Lue ensin esimerkkiraportti.",
+      "start": "Aloita arviointi",
+      "sampleReport": "Esimerkkiraportti",
+      "col": {
+        "target": "Kohde",
+        "depth": "Syvyys",
+        "budget": "Budjetti",
+        "updates": "Päivitykset",
+        "status": "Tila",
+        "started": "Aloitettu"
+      },
+      "freeRetest": "maksuton uusintatesti",
+      "notStarted": "ei aloitettu"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Valitse paketti.",
+        "consent": "Valitse valtuutusruutu asettaaksesi arvioinnin jonoon.",
+        "consent-deep": "Deep-arviointi vaatii nimenomaisen suostumuksesi tietoja muuttaviin testeihin. Valitse myös toinen ruutu.",
+        "statement": "Valtuutusteksti päivitettiin, kun tämä sivu oli auki. Lue se uudelleen ja vahvista.",
+        "balance": "Käytettävissä oleva saldosi ei enää kata tätä pakettia. Valitse se uudelleen maksaaksesi kassalla.",
+        "domain": "Valitse yksi varmennetuista verkkotunnuksistasi.",
+        "expired": "Tämän verkkotunnuksen omistajuustodistus on vanhentunut. Varmenna verkkotunnus ensin uudelleen.",
+        "key": "Aseta ensin raportin tunnuslause. Loppuraportti sinetöidään sille.",
+        "hold": "Tätä tiliä tarkistetaan. Et voi asettaa uutta arviointia jonoon ennen kuin tarkistus on päättynyt.",
+        "hold-domain": "Tätä verkkotunnusta tarkistetaan. Et voi asettaa sille uutta arviointia jonoon ennen kuin tarkistus on päättynyt.",
+        "rate": "Liian monta arviointiyritystä. Yritä myöhemmin uudelleen.",
+        "failed": "Arviointia ei voitu asettaa jonoon, eikä mitään varattu. Yritä uudelleen.",
+        "checkout": "Kassaa ei voitu avata. Mitään ei veloitettu. Yritä hetken kuluttua uudelleen.",
+        "payments": "Maksut eivät ole juuri nyt käytettävissä. Mitään ei veloitettu.",
+        "deletion": "Tilisi on ajastettu poistettavaksi, joten uutta arviointia ei voi asettaa jonoon. Peru ensin poisto Tili-sivulla.",
+        "generic": "Tarkista lomake ja yritä uudelleen."
+      },
+      "ready": "valmis",
+      "needed": "tarvitaan",
+      "eyebrow": "Uusi arviointi",
+      "title": "Valitse paketti.",
+      "intro": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa. Kun saldosi kattaa hinnan, testi aloitetaan siitä. Muuten maksat testistä kassalla, ja se alkaa heti, kun maksu on vahvistettu, omalla laskullaan. Loppuraportti sinetöidään avaimellesi.",
+      "seeReport": "Katso, miltä raportti näyttää.",
+      "reviewBody": "Aiemmin jonoon asettamasi arvioinnit säilyttävät paikkansa jonossa ja varauksensa odottaessaan, eikä niistä veloiteta sillä välin mitään. Kysymykset tarkistuksesta:",
+      "needsTwo": "Ennen kuin testi voi alkaa, tarvitaan kaksi asiaa. Kumpikin suojaa sinua: verkkotunnuksen tarkistus varmistaa, ettei kukaan voi kohdistaa parvea sivustoon, joka ei ole hänen, ja raportin tunnuslause tarkoittaa, että vain sinä voit avata loppuraportin.",
+      "reqDomain": {
+        "title": "Varmennettu verkkotunnus",
+        "text": "Kohde tarvitsee verkkotunnuksen, jolla on voimassa oleva omistajuustodistus.",
+        "action": "Varmenna verkkotunnus"
+      },
+      "reqKey": {
+        "title": "Raportin tunnuslause",
+        "text": "Raportti sinetöidään avaimellesi ennen tallennusta. Ilman avainta ei ole mitään, jolle sen voisi sinetöidä.",
+        "action": "Aseta tunnuslause"
+      },
+      "target": "1. Kohde",
+      "targetNote": "Vain verkkotunnukset, joilla on voimassa oleva omistajuustodistus, näytetään. Todistus tarkistetaan uudelleen ajon alkaessa, joten pidä DNS-tietue, tiedosto tai meta-tagi paikallaan, kunnes ajo on valmis.",
+      "domainReviewed": "Tarkistettavana. Tälle verkkotunnukselle ei uusia arviointeja ennen kuin tarkistus on päättynyt.",
+      "proofUntil": "todistus voimassa {date} asti",
+      "furtherNotice": "toistaiseksi",
+      "package": "2. Paketti",
+      "balance": "Saldosi: {amount} käytettävissä",
+      "packageNote1": "Pikaskannaus kartoittaa sivuston ja tarkistaa sen vain lukevilla pyynnöillä. Pentest ajaa koko parven muuttamatta tietoja. Deep-testi voi lisäksi todistaa vaikutuksen muuttamalla itse luomiaan objekteja, vain nimenomaisella suostumuksellasi. Hinnat ovat ilman arvonlisäveroa; jos se koskee sinua, Stripe lisää sen kassalla.",
+      "packageNote2": "Valmis testi maksaa hintansa, puhdas tulos enintään 50 €. Aikaisin päättyvä tai pysäyttämäsi testi maksaa tehdyn työn, enintään hinnan verran. Mitä ajo ei käytä, jää saldollesi niin kauan kuin saldo on voimassa. Saldosivu näyttää päivämäärät.",
+      "packageNote3": "Pentest- ja Deep-testiin sisältyy yksi maksuton uusintatesti samalle verkkotunnukselle samassa paketissa, aloitettavissa valmiin testin sivulta {days} päivän kuluessa sen valmistumisesta. Uusintatesti ei varaa eikä maksa mitään.",
+      "usually": "Yleensä {typical} alkamisesta",
+      "quote": "Pyydä tarjous",
+      "fifo": "Ajot käsitellään saapumisjärjestyksessä.",
+      "nothingWaiting": "Mitään ei odota juuri nyt.",
+      "waiting": "{count, plural, one {# ajo on} other {# ajoa on}} uuden edellä juuri nyt.",
+      "afterQueue": "Kun olet asettanut ajon jonoon, ajosivu näyttää sijasi ja arvioidun alkamisajan.",
+      "authorization": "3. Valtuutus",
+      "authorizationNote": "Säilytämme tiedon tästä valtuutuksesta jokaisen ajon yhteydessä: kuka sen antoi, milloin ja mille verkkotunnukselle ja paketille.",
+      "fromBalance": "Aloita, {price} saldostasi",
+      "pay": "Maksa {price} ja aloita",
+      "noPayments": "Maksut eivät ole juuri nyt käytettävissä. Saldosi kattama paketti voidaan silti aloittaa.",
+      "followLive": "Voit seurata ajoa reaaliajassa. Ilmoitamme heti, kun se alkaa."
+    },
+    "orders": {
+      "all": "Kaikki arvioinnit",
+      "eyebrow": "Tilaus",
+      "meta": "{price}, ilman arvonlisäveroa · tilattu {date}",
+      "failedTitle": "Testiä ei voitu aloittaa.",
+      "failedBody": "Maksusi {price} on saldollasi. {reason} Kun asia on ratkaistu, aloita testi uudelleen kohdasta Uusi arviointi: se aloitetaan silloin saldostasi, etkä maksa uudelleen.",
+      "newAssessment": "Uusi arviointi",
+      "cancelledTitle": "Kassa peruttu. Mitään ei veloitettu.",
+      "cancelledBody": "Testiä ei asetettu jonoon. Voit valita paketin uudelleen milloin haluat.",
+      "paidTitle": "Maksusi {price} on vastaanotettu. Testiä asetetaan jonoon.",
+      "paidRefresh": "Tämä sivu päivittyy itsestään ja vie sinut ajoon heti, kun se on jonossa.",
+      "paidSlow": "Tämä kestää kauemmin kuin pitäisi. Saat ilmoituksen heti, kun testi on jonossa, ja maksu on sillä välin turvassa saldollasi.",
+      "confirming": "Vahvistetaan maksuasi maksupalvelun kanssa. Tämä sivu päivittyy itsestään.",
+      "stillWaiting": "Odotamme yhä, että maksupalvelu vahvistaa tämän maksun. Saat ilmoituksen heti, kun testi on jonossa. Mitään ei veloiteta ennen kuin maksu on vahvistettu.",
+      "finish": "Viimeistele maksu",
+      "notPaid": "Tätä tilausta ei ole vielä maksettu. Mitään ei veloitettu."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "ODOTTAA VARMENNUSTA",
+      "QUEUED": "JONOSSA",
+      "RUNNING": "KÄYNNISSÄ",
+      "REPORTING": "RAPORTOIDAAN",
+      "COMPLETE": "VALMIS",
+      "PARTIAL": "OSITTAINEN",
+      "INCONCLUSIVE": "EI RATKAISEVA",
+      "FAILED": "EPÄONNISTUI",
+      "CANCELLED": "PERUTTU",
+      "REFUNDED": "HYVITETTY"
+    },
+    "run": {
+      "measured": {
+        "none": "Mitattu lähde: ei mitattu.",
+        "label": "Mitattu lähde:",
+        "matches": "(vastaa tälle ajolle määritettyä osoitetta).",
+        "mismatch": "(ei tälle ajolle määritetty osoite, joten turvatarkistus pysäytti ajon).",
+        "unassigned": "(tälle ajolle ei määritetty osoitetta)."
+      },
+      "allowlist": {
+        "and": " ja ",
+        "comma": ", ",
+        "noneBefore": "Osoitealue, josta skannauksemme tulevat, julkaistaan",
+        "noneLink": "väärinkäytössivulla",
+        "noneAfter": "ennen ensimmäisen tuotantoarvioinnin alkua. Siihen asti sallittavaa ei ole.",
+        "originRun": "Tämän ajon skannaukset tulevat osoitteista ",
+        "origin": "Skannauksemme tulevat osoitteista ",
+        "allowlistRun": ". Salli {count, plural, one {tämä osoitealue} other {nämä osoitealueet}} palomuurissasi tai WAF:ssa.",
+        "allowlist": ". Salli {count, plural, one {tämä osoitealue} other {nämä osoitealueet}} palomuurissasi tai WAF:ssa ennen jonoon asettamista, jotta arviointi ei katkea kesken.",
+        "usesBefore": "Tämä ajo käyttää osoitetta ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Asiantuntijan tarkistus",
+        "chipAhead": "Ajon jälkeen",
+        "chipWaiting": "Tarkistuksessa",
+        "chipReleased": "Luovutettu",
+        "ahead": "Kun tämä Deep-testi päättyy raporttiin, tiimimme jäsen käy läpi jokaisen havainnon ennen kuin raportti luovutetaan sinulle. Saat viestin, kun se on luovutettu.",
+        "waiting": "Tiimimme jäsen käy läpi tämän Deep-testin havaintoja ennen kuin raportti luovutetaan sinulle. Saat viestin, kun raportti on luovutettu, ja siinä on koodi sen avaamiseen.",
+        "releasedOn": "Tiimimme jäsen kävi läpi tämän Deep-testin havainnot ja luovutti raportin {date}. Haluatko käydä sen läpi kanssamme?",
+        "released": "Tiimimme jäsen kävi läpi tämän Deep-testin havainnot ja luovutti raportin. Haluatko käydä sen läpi kanssamme?",
+        "call": "Sovi puhelu tästä raportista"
+      },
+      "retest": {
+        "title": "Maksuton uusintatesti",
+        "chipIncluded": "Sisältyy",
+        "chipUsed": "Käytetty",
+        "chipExpired": "Vanhentunut",
+        "moment": "{day} klo {time} UTC",
+        "test": "testi",
+        "of": "Tämä on maksuton uusintatesti kohteen {host} testistäsi ({test}). Siitä ei varata eikä veloiteta mitään, myöskään jos se perutaan tai päättyy aikaisin, ja se on kyseisen testin ainoa uusintatesti.",
+        "ofCompleted": "Tämä on maksuton uusintatesti kohteen {host} testistäsi ({test}), joka valmistui {date}. Siitä ei varata eikä veloiteta mitään, myöskään jos se perutaan tai päättyy aikaisin, ja se on kyseisen testin ainoa uusintatesti.",
+        "openOriginal": "Avaa testi, jota tämä toistaa",
+        "used": "Tämän testin ainoa maksuton uusintatesti aloitettiin {date}. Testillä on yksi uusintatesti, myös jos se perutaan tai päättyy aikaisin.",
+        "openRetest": "Avaa uusintatesti",
+        "expired": "Tämän testin maksuttoman uusintatestin sai aloittaa {until} asti. Uusi testi kohteelle {host} aloitetaan kohdasta Uusi arviointi paketin hintaan.",
+        "available": "Tähän testiin ({test}) sisältyy yksi maksuton uusintatesti: sama paketti kohteelle {host} vielä kerran, esimerkiksi korjaustesi tarkistamiseksi. Mitään ei varata eikä veloiteta. Aloita se ennen {until}. Se vaatii verkkotunnuksen voimassa olevan omistajuustodistuksen ja valtuutuksesi uudelleen, ja se on tämän testin ainoa uusintatesti.",
+        "blockedDomain": "Varmenna {host} uudelleen aloittaaksesi uusintatestin: verkkotunnuksen omistajuustodistus ei ole nyt voimassa.",
+        "verifyDomain": "Varmenna verkkotunnus",
+        "blockedKey": "Aseta raportin tunnuslause aloittaaksesi uusintatestin: sen raportti sinetöidään avaimellesi.",
+        "setPassphrase": "Aseta tunnuslause",
+        "start": "Aloita maksuton uusintatesti",
+        "errors": {
+          "consent": "Valitse valtuutusruutu aloittaaksesi uusintatestin.",
+          "consent-deep": "Deep-uusintatesti vaatii nimenomaisen suostumuksesi tietoja muuttaviin testeihin. Valitse myös toinen ruutu.",
+          "statement": "Valtuutusteksti päivitettiin, kun tämä sivu oli auki. Lue se uudelleen ja vahvista.",
+          "rate": "Liian monta yritystä. Yritä myöhemmin uudelleen.",
+          "expired": "Tämän testin maksuttoman uusintatestin päivät ovat päättyneet.",
+          "not-included": "Tähän testiin ei sisälly maksutonta uusintatestiä.",
+          "not-complete": "Maksuton uusintatesti voi alkaa, kun tämä testi on valmis.",
+          "domain": "Tämän testin verkkotunnus ei ole enää varmennettu tililläsi. Varmenna se ensin uudelleen.",
+          "domain-expired": "Tämän verkkotunnuksen omistajuustodistus on vanhentunut. Varmenna verkkotunnus ensin uudelleen.",
+          "hold": "Tätä tiliä tarkistetaan. Et voi aloittaa uusintatestiä ennen kuin tarkistus on päättynyt.",
+          "hold-domain": "Tätä verkkotunnusta tarkistetaan. Et voi aloittaa sille uusintatestiä ennen kuin tarkistus on päättynyt.",
+          "key": "Aseta ensin raportin tunnuslause. Loppuraportti sinetöidään sille.",
+          "deletion": "Tilisi on ajastettu poistettavaksi, joten uusintatestiä ei voi aloittaa. Peru ensin poisto Tili-sivulla.",
+          "failed": "Uusintatestiä ei voitu asettaa jonoon, ja se on yhä käytettävissä. Yritä uudelleen.",
+          "unknown": "Uusintatesti ei voinut alkaa. Tarkista sivu ja yritä uudelleen."
+        }
+      },
+      "stopSentence": {
+        "hold": "Tämä ajo keskeytetään väärinkäytöstiimimme tarkistuksen ajaksi. Skanneria pyydetään pysähtymään, ja ajo odottaa jonossa, kunnes tarkistus on päättynyt. Keskeytetystä yrityksestä ei veloiteta.",
+        "stall": "Skanneri ei edistynyt, ja sitä pyydetään pysähtymään. Ajo palaa jonoon ja yritetään uudelleen. Keskeytetystä yrityksestä ei veloiteta.",
+        "timeout": "Tämä ajo ylitti aikarajansa, ja sitä pyydetään pysähtymään. Jos skanneri toimittaa raportin ajoissa, saat osittaisen tuloksen, muuten ajo päättyy maksutta.",
+        "other": "Pysäytystä pyydettiin. Työprosessia pyydetään pysähtymään, ja ajo päättyy kymmenen minuutin sisällä."
+      },
+      "status": {
+        "heldRetest": "Tämä uusintatesti on tauolla väärinkäytöstiimimme tarkistuksen ajan. Siitä ei veloiteta odotuksen aikana.",
+        "held": "Tämä ajo on tauolla väärinkäytöstiimimme tarkistuksen ajan. Se säilyttää varauksensa, eikä siitä veloiteta odotuksen aikana.",
+        "queued": "Odottaa työprosessia. Saat ilmoituksen, kun se alkaa.",
+        "queuedAgain": "Odottaa työprosessia. Ajo keskeytyi ja alkaa alusta, kun on sen vuoro.",
+        "pending": "Tämä ajo odottaa verkkotunnuksensa uutta omistajuustodistusta. Varmenna verkkotunnus uudelleen, niin se saa paikkansa jonossa takaisin.",
+        "running": "Parvi on käynnissä. Tilannepäivitykset näkyvät alla testin edetessä.",
+        "reporting": "Skannaus on valmis. Havainnot tarkistetaan todisteita vasten, ja raportti kirjoitetaan ja sinetöidään avaimellesi.",
+        "completeReview": "Loppuraportti on sinetöity. Tiimimme jäsen käy läpi havaintoja ennen kuin raportti luovutetaan sinulle, ja saat viestin, kun se on luovutettu.",
+        "complete": "Loppuraportti on sinetöity. Koodi ja linkki sen avaamiseen lähetettiin sinulle sähköpostilla.",
+        "partialReview": "Ajo päättyi aikaisin osittaiseen tulokseen. Raportti kattaa sen, mitä testattiin, ja se on sinetöity. Tiimimme jäsen käy läpi havaintoja ennen kuin raportti luovutetaan sinulle, ja saat viestin, kun se on luovutettu.",
+        "partial": "Ajo päättyi aikaisin osittaiseen tulokseen. Raportti kattaa sen, mitä testattiin. Se on sinetöity, ja koodi ja linkki sen avaamiseen lähetettiin sinulle sähköpostilla.",
+        "cancelledCharged": "Ajo peruttiin. Ennen pysäytystä tehty työ veloitettiin, ja loput varauksesta on palannut saldoosi.",
+        "cancelled": "Ajo peruttiin. Mitään ei veloitettu{back, select, yes {, ja varaus on palannut saldoosi} other {}}.",
+        "failed": "Ajo päättyi ennen kuin raportti voitiin sinetöidä. Mitään ei veloitettu{back, select, yes {, ja varaus on palannut saldoosi} other {}}.",
+        "inconclusive": "Ajo päättyi ilman käyttökelpoista tulosta. Mitään ei veloitettu{back, select, yes {, ja varaus on palannut saldoosi} other {}}.",
+        "closed": "Tämä ajo on suljettu."
+      },
+      "clean": {
+        "chipReview": "Hyvitys tarkistettavana",
+        "chipDeclined": "Hyvitystä ei tehty",
+        "chipCredited": "Hyvitetty",
+        "title": "Puhdas tulos",
+        "intro": "Kattavuus oli täydellinen, eikä mitään keskitason tai vakavampaa vahvistettu. Puhtaasta tuloksesta pidämme enintään {fee} ja hyvitämme loput veloituksesta.",
+        "review": "Hyvitys {credit} on tarkistettavana: yli {threshold}:n hyvitys tarkistetaan tiimimme toimesta ennen lisäämistä. Kunnes asia on päätetty, veloitus {charged} on voimassa. Saat viestin, kun asia on päätetty, eikä sinun tarvitse tehdä mitään.",
+        "declined": "Tarkistimme tämän tuloksen emmekä tehneet hyvitystä {credit}, joten veloitus {charged} on voimassa. Lähetä sähköpostia osoitteeseen {support}, niin käymme asian läpi kanssasi.",
+        "credited": "Hyvitimme {credit} saldoosi. Tämä ajo maksoi sinulle {charged}.",
+        "nothing": "Tästä ajosta ei veloitettu mitään, joten hyvitettävää ei ollut.",
+        "small": "Tämä ajo maksoi {charged}, mikä ei ole enempää kuin pidämme, joten hyvitettävää ei ollut."
+      },
+      "back": "Kaikki arvioinnit",
+      "notice": {
+        "reissued": "Uusi toimituskoodi luotiin. Vanha koodi ei enää toimi.",
+        "reissueLimited": "Uutta koodia ei luotu: tämän raportin uusien koodien tuntiraja on täynnä. Loppuraportti-kortti kertoo, milloin seuraava on mahdollinen.",
+        "noReport": "Tällä ajolla ei ole vielä sinetöityä raporttia.",
+        "cancelDoneRetest": "Uusintatesti peruttiin ennen alkamistaan. Mitään ei veloitettu.",
+        "cancelDone": "Arviointi peruttiin ennen alkamistaan. Mitään ei veloitettu, ja varaus on palannut saldoosi.",
+        "cancelRequested": "Pysäytys on matkalla työprosessille. Ajo päättyy heti, kun se vahvistaa, viimeistään kymmenessä minuutissa.",
+        "stopped": "Arviointi on pysäytetty.",
+        "stoppedCharged": "Ennen pysäytystä tehty työ veloitettiin, ja loput varauksesta on palannut saldoosi.",
+        "stoppedNothing": "Mitään ei veloitettu.",
+        "stoppedNothingHold": "Mitään ei veloitettu, ja varaus on palannut saldoosi.",
+        "cancelConfirm": "Valitse ruutu vahvistaaksesi, että haluat pysäyttää tämän arvioinnin.",
+        "cancelClosed": "Tämä ajo oli jo suljettu. Mikään ei muuttunut.",
+        "cancelRate": "Liian monta pyyntöä. Yritä hetken kuluttua uudelleen."
+      },
+      "stats": {
+        "package": "Paketti",
+        "mode": "Tila: {mode}",
+        "price": "Hinta",
+        "free": "Maksuton",
+        "priceRetest": "uusintatesti sisältyy aiempaan testiin",
+        "priceHeld": "varattu, kun ajo on avoinna",
+        "priceReleased": "varaus vapautettu",
+        "charged": "Veloitettu",
+        "chargedRetest": "uusintatestistä ei veloiteta mitään",
+        "chargedNothing": "ei vielä mitään",
+        "chargedSoFar": "käytetty tähän mennessä",
+        "chargedFinal": "lopullinen summa",
+        "updates": "Tilannepäivitykset"
+      },
+      "progress": "Edistyminen",
+      "ofCap": "{pct} % katosta",
+      "queue": {
+        "title": "Jono",
+        "position": "Sija {position} / {total}",
+        "offline": "Arvioitu alkamisaika: ei tiedossa, kun skanneri ei ole käytössä. Paikkasi säilyy.",
+        "eta": "Arvioitu alkamisaika: {eta} kuluttua.",
+        "soon": "Arvioitu alkamisaika: heti, kun työprosessi ottaa sen, yleensä minuutin sisällä.",
+        "fifo": "Jono toimii saapumisjärjestyksessä. Arvio perustuu siihen, kauanko edelläsi olevat ajot yleensä kestävät, ja se muuttuu niiden valmistuessa. Alkamisen jälkeen {test} kestää yleensä {typical}.",
+        "bandRun": "Ajo, {band}",
+        "verify": "Varmenna verkkotunnus uudelleen",
+        "setKey": "Aseta raportin tunnuslause"
+      },
+      "explainer": {
+        "title": "Mitä tämän ajon aikana tapahtuu",
+        "updatesTitle": "Tilannepäivitykset",
+        "updates": "Kun budjetista on käytetty {thresholds}, saat lyhyen päivityksen siihen mennessä löydetystä, täällä ja sähköpostilla. Katsaukset ovat alustavia.",
+        "checkedTitle": "Tarkistettu ja sinetöity",
+        "checked": "Kun skannaus päättyy, havainnot tarkistetaan todisteita vasten. Sen jälkeen raportti salataan avaimellesi.",
+        "deliveredTitle": "Toimitetaan vain sinulle",
+        "delivered": "Lähetämme 48 tunnin koodin sähköpostilla. Avaat raportin selaimessasi tunnuslauseellasi."
+      },
+      "findings": {
+        "title": "Reaaliaikaiset havainnot",
+        "subtitle": "Otsikko, kohde, vakavuus ja tila. Todisteet ovat sinetöidyssä loppuraportissa.",
+        "found": "{count} löydetty",
+        "emptyOpen": "Ei vielä havaintoja. Lista täyttyy, kun parvi raportoi niitä.",
+        "empty": "Tälle ajolle ei kirjattu havaintoja.",
+        "untitled": "Nimetön havainto",
+        "noEndpoint": "kohdetta ei kirjattu"
+      },
+      "updates": {
+        "title": "Tilannepäivitykset",
+        "subtitle": "Lyhyet päivitykset aina, kun budjetti ylittää kynnyksen.",
+        "empty": "Ei vielä tilannepäivitystä.",
+        "seq": "Päivitys {seq} / {total}",
+        "meta": "{pct} % budjetista · {date} · alustava"
+      },
+      "target": {
+        "title": "Kohde",
+        "domain": "Varmennettu verkkotunnus: {host}",
+        "proof": "Omistajuustodistus voimassa {date} asti",
+        "notRecorded": "ei kirjattu",
+        "authorized": "Valtuutit {date}{aggressive, select, yes {, mukaan lukien tietoja muuttavat testit} other {}}. Säilytämme tämän tiedon ajon yhteydessä."
+      },
+      "source": "Mistä skannaus tulee",
+      "stop": {
+        "title": "Pitääkö pysäyttää?",
+        "first": "{kind, select, cancel {Pysäytystä pyydettiin} hold {Tämä ajo keskeytetään tarkistuksen ajaksi} stall {Skanneria pyydettiin pysähtymään ja aloittamaan alusta} other {Tätä ajoa pysäytetään}}{hasTime, select, yes { klo {time}} other {}}.",
+        "second": "{back, select, yes {Se palaa jonoon} other {Se päättyy}} heti, kun työprosessi vahvistaa{hasDeadline, select, yes {, viimeistään klo {deadline}} other {}}.",
+        "waitingRetest": "Tämä uusintatesti ei ole alkanut. Sen peruminen ei maksa mitään, ja se käyttää testin ainoan maksuttoman uusintatestin.",
+        "waiting": "Tämä ajo ei ole alkanut. Sen peruminen ei maksa mitään, ja koko varaus palaa saldoosi.",
+        "workingRetest": "Työprosessi pysähtyy kymmenen minuutin sisällä. Uusintatestin pysäyttäminen ei maksa mitään, ja se käyttää testin ainoan maksuttoman uusintatestin.",
+        "working": "Työprosessi pysähtyy kymmenen minuutin sisällä. Tähän mennessä tehty työ veloitetaan (tällä hetkellä {charged}), ja loput varauksesta vapautetaan.",
+        "confirmCancel": "Kyllä, peru tämä arviointi.",
+        "confirmRetest": "Kyllä, pysäytä tämä uusintatesti.",
+        "confirmStop": "Kyllä, pysäytä tämä arviointi ja veloita tehty työ.",
+        "cancel": "Peru arviointi",
+        "stop": "Pysäytä arviointi",
+        "questions": "Kysyttävää tästä ajosta? Lähetä viesti osoitteeseen",
+        "withId": "ja mainitse ajon tunnus."
+      },
+      "again": {
+        "title": "Ajetaanko uudelleen?",
+        "body": "Tämä ajo on suljettu. Saman verkkotunnuksen uusi arviointi aloitetaan lomakkeelta omalla paketillaan ja hinnallaan.",
+        "new": "Uusi arviointi"
+      }
+    },
+    "explainer": {
+      "title": "Näin tämä toimii"
+    },
+    "finalReport": {
+      "title": "Loppuraportti",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} tavua",
+      "kb": "{size} kt",
+      "mb": "{size} Mt",
+      "setKey": "Aseta raportin tunnuslause",
+      "chip": {
+        "keyMissing": "Raporttiavain puuttuu",
+        "noReport": "Ei raporttia",
+        "withdrawn": "Raportti peruttu",
+        "noBundle": "Ei sinetöityä raporttia",
+        "noCode": "Ei koodia",
+        "active": "Koodi voimassa",
+        "expired": "Koodi vanhentunut",
+        "usedUp": "Koodi käytetty loppuun",
+        "locked": "Koodi lukittu",
+        "review": "Asiantuntijan tarkistuksessa"
+      },
+      "open": "Raportti sinetöidään ja toimitetaan ajon päätyttyä. Lähetämme 48 tunnin koodin, ja purat salauksen selaimessa.",
+      "parked": "Tämä ajo ei voi alkaa: sen raportti on sinetöitävä raporttiavaimellesi, eikä tällä tilillä ole sellaista. Aseta raportin tunnuslause, niin ajo alkaa itsestään. Ilman sitä ajo perutaan {days} päivän kuluttua maksutta.",
+      "noReport": "Tämä ajo päättyi ilman raporttia. Raportti luovutetaan vain ajosta, joka päättyy täydelliseen tai osittaiseen tulokseen, joten avattavaa ei ole eikä koodia voi pyytää.",
+      "withdrawn": "Tämän ajon raportti peruttiin {date}. Sinetöity tiedosto ja sen toimituskoodit on poistettu, joten sitä ei voi enää avata. Ota yhteyttä tukeen, jos sinulla on kysyttävää.",
+      "demoNoKey": "Ajo on valmis, mutta raporttiavainta, jolle raportti sinetöitäisiin, ei ole. Aseta raportin tunnuslause, niin tämä esikatselu sinetöi raportin uudelle avaimellesi heti.",
+      "noBundle": "Tämä ajo päättyi ilman sinetöityä raporttia. Raporttia ei voi sinetöidä jälkikäteen, koska portaalilla ei koskaan ole luettavaa kopiota. Ota yhteyttä tukeen ja kerro ajon tunnus {id}.",
+      "noCode": "Tälle raportille ei tällä hetkellä ole toimituskoodia. Itse sinetöity raportti on tallessa. Pyydä koodi alla.",
+      "active": "Koodi on voimassa {until} asti. {left} / {max} latausta jäljellä. Lataus on salatun tiedoston yksi nouto koodilla.",
+      "openReport": "Avaa sinetöity raportti",
+      "openByMail": "Avaa se sähköpostin linkistä tai pyydä uusi koodi alla.",
+      "expired": "Viimeisin koodi vanheni {date}.",
+      "usedUp": "Viimeisintä koodia käytettiin {max} kertaa, mikä on sen raja.",
+      "locked": "Viimeisin koodi lukittiin{attempts, select, yes { 10 väärän yrityksen jälkeen} other {}}.",
+      "lockedOn": "Viimeisin koodi lukittiin {date}{attempts, select, yes { 10 väärän yrityksen jälkeen} other {}}.",
+      "untouched": "Itse sinetöity raportti on koskematon. Pyydä uusi koodi alla.",
+      "mail": {
+        "sent": "Koodi lähetettiin osoitteeseen {to}.",
+        "pending": "Koodin sisältävä viesti ei ole vielä lähtenyt. Yritämme edelleen toimittaa sen osoitteeseen {to}.",
+        "bounced": "Koodin sisältävä viesti lähetettiin osoitteeseen {to}, mutta se palautui toimittamattomana. Ota yhteyttä tukeen: tilin osoitetta ei voi muuttaa portaalissa.",
+        "suppressed": "Emme lähetä postia osoitteeseen {to}: aiempi posti tähän osoitteeseen palautui tai hylättiin. Ota yhteyttä tukeen.",
+        "failed": "Koodin sisältävää viestiä ei voitu lähettää osoitteeseen {to}. Pyydä uusi koodi. Jos tämä toistuu, ota yhteyttä tukeen."
+      },
+      "review": "Raportti on sinetöity raporttiavaimellesi. Ennen kuin se luovutetaan sinulle, tiimimme jäsen käy läpi tämän Deep-testin havainnot. Saat viestin raportin avauskoodin kera, kun se luovutetaan.",
+      "sealed": "Raportti on sinetöity raporttiavaimellesi. Portaali tallentaa vain sinetöidyn tiedoston eikä voi avata sitä.",
+      "sealedToKey": "Sinetöity avaimelle",
+      "earlierKey": "Aiempi avain. Tämä raportti aukeaa sen avaimen tunnuslauseella.",
+      "sha": "Sinetöidyn paketin SHA-256",
+      "bundleLine": "{size}, sinetöity {date}. Toimitussivu tarkistaa latauksen tätä tiivistettä vasten ennen kuin avaa mitään.",
+      "reissue": "Lähetä minulle uusi koodi",
+      "limited": "Pyysit {limit} uutta koodia viimeisen tunnin aikana. Seuraava on mahdollinen {retry} kuluttua.",
+      "anHour": "tunnin",
+      "rules": "Toimituskoodi vanhenee 48 tunnin kuluttua. Salauksen purkuun tarvitaan tunnuslauseesi. Uusi koodi korvaa nykyisen ja lähetetään vain tilin osoitteeseen. Enintään {limit} uutta koodia tunnissa.",
+      "localCode": "Paikallinen toimituskoodi: {code}"
+    },
+    "swarm": {
+      "warning": "varoitus",
+      "title": "Parven ajatukset",
+      "subtitle": "Valikoituja operaattorimuistiinpanoja, ei mallin raakaa päättelyä.",
+      "notes": "{count} {count, plural, one {muistiinpano} other {muistiinpanoa}}",
+      "live": "live",
+      "archive": "arkisto",
+      "collapse": "Pienennä",
+      "expand": "Laajenna",
+      "warningLabel": "varoitusmerkintä",
+      "waiting": "Odotetaan parven ensimmäisiä muistiinpanoja.",
+      "empty": "Tälle ajolle ei kirjattu muistiinpanoja.",
+      "showing": "Näytetään viimeisimmät {shown} / {total} muistiinpanoa.",
+      "updates": "Päivittyy muutaman sekunnin välein, kun ajo on avoinna.",
+      "read": "Lue muistiinpanot",
+      "error": "Reaaliaikaista syötettä ei voitu päivittää. Se yrittää uudelleen itsestään.",
+      "roles": {
+        "mapper": "Pinnan kartoitus",
+        "authz": "Pääsynhallinta",
+        "injector": "Syötteet ja injektiot",
+        "chain": "Hyökkäyspolut",
+        "exploiter": "Vaikutuksen todistus",
+        "frontend": "Asiakas- ja bundle-analyysi",
+        "api": "API-sopimukset ja versiot",
+        "cloud": "Infrastruktuuri ja altistus",
+        "session": "Identiteetti ja istunnot",
+        "logic": "Liiketoimintalogiikka ja kilpatilanteet",
+        "overseer": "Lopputarkastus ja todisteiden auditointi",
+        "reporter": "Todisteet ja kertomus",
+        "swarm": "Agentti"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Avaa sinetöity raporttisi",
+    "stillStored": "Itse sinetöity raportti on yhä tallessa tilillä. Sen omistaja voi pyytää uuden koodin kirjauduttuaan.",
+    "problem": {
+      "replaced": "Tälle raportille on annettu uudempi koodi, joten tämä koodi ja sen linkki eivät enää toimi. Uudempi koodi lähetetään sähköpostilla tilin omistajalle omalla linkillään.",
+      "locked": "Tämä toimituskoodi lukittiin liian monen väärän koodin jälkeen eikä se enää toimi. {stillStored}",
+      "expired": "Tämä toimituskoodi on vanhentunut. Koodi on voimassa 48 tuntia. {stillStored}",
+      "used": "Tätä toimituskoodia on käytetty {max} kertaa, mikä on sen raja. {stillStored}",
+      "unknown": "Tämä linkki ei johda raporttiin. Se voi olla puutteellinen, tai sen takana olevaa raporttia ei enää tarjota. Jos olet omistaja, kirjaudu: ajosivu näyttää, onko raportti olemassa."
+    },
+    "notAvailable": "Tämä toimituslinkki ei ole käytettävissä.",
+    "openRun": "Avaa ajosivu",
+    "requestCode": "Pyydä uusi koodi",
+    "signIn": "Kirjaudu",
+    "signInReissue": "Kirjaudu pyytääksesi uuden",
+    "eyebrow": "Sinetöity toimitus",
+    "title": "Avaa raporttisi.",
+    "intro": "Kohteen {host} raportti on sinetöity raporttiavaimellesi. Anna sähköpostissa tullut 48 tunnin koodi ja raportin tunnuslause. Salauksen purku tapahtuu tässä selaimessa.",
+    "expires": "Linkki vanhenee {date}. {left} {left, plural, one {lataus} other {latausta}} jäljellä. Lataus on salatun tiedoston yksi nouto tällä koodilla. Avatun raportin tallentaminen tai tulostaminen ei kuluta latauksia.",
+    "support": "Tuki ei voi purkaa raportin salausta eikä nollata tunnuslausettasi. Se on tarkoituksellista: sinetöity raportti avautuu vain raporttiavaimellasi ja tunnuslauseellasi. Koodia voi käyttää {max} kertaa. Väärän tunnuslauseen kirjoittaminen ei kuluta käyttökertaa.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Tämä selain ei tue WebCryptoa. Käytä ajantasaista selainta HTTPS-yhteydellä.",
+        "malformedData": "Raportin data on virheellistä eikä sitä voitu lukea.",
+        "malformedKey": "Raporttiavain on virheellinen eikä sitä voitu lukea.",
+        "wrongPassphrase": "Väärä tunnuslause. Raportin salausta ei purettu.",
+        "damaged": "Lataus ei vastaa tallennettua raporttia (sen SHA-256 poikkeaa). Mitään ei avattu. Yritä uudelleen.",
+        "wrongKey": "Tämä raportti sinetöitiin eri raporttiavaimelle. Käytä sen avaimen tunnuslausetta tai palautuspakettia, jolle se sinetöitiin.",
+        "integrity": "Raportti ei läpäissyt eheystarkistusta eikä sitä avattu. Tallennettu paketti voi olla vaurioitunut.",
+        "badKit": "Tämä tiedosto ei ole hackmywebsite.ai-palautuspaketti.",
+        "newerKit": "Tämän palautuspaketin muoto on uudempi kuin tämä sivu ymmärtää."
+      },
+      "unreachable": "Palvelimeen ei saatu yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
+      "notOpened": "Raporttia ei voitu avata. Mitään ei näytetty.",
+      "kitMismatch": "Tämä palautuspaketti on avaimelle {kitKey}. Tämä raportti on sinetöity avaimelle {keyId}. Lataa sen avaimen paketti.",
+      "kitLoaded": "Avaimen {kitKey} palautuspaketti ladattu. Se pysyy tässä selaimessa.",
+      "enterCode": "Anna 48 tunnin toimituskoodi.",
+      "needKit": "Lataa ensin palautuspakettitiedostosi tai kirjaudu tilin omistajana. Koodiasi ei ole käytetty.",
+      "enterPassphrase": "Anna raportin tunnuslause.",
+      "couldNotOpenLink": "Tätä toimituslinkkiä ei voitu avata.",
+      "codeNotUsed": "{message} Koodiasi ei käytetty.",
+      "printTitle": "Raportin tulostettava kopio",
+      "printBlocked": "Tämä selain esti tulostamisen sivulta. Lataa HTML ja tulosta se tiedosto.",
+      "decryptedFor": "Raportin salaus purettu kohteelle {host}",
+      "downloadsUsed": "{downloads} / {max} latausta käytetty. Koodi vanhenee {date}.",
+      "print": "Tulosta / PDF",
+      "bundleSha": "Sinetöidyn paketin SHA-256",
+      "reportKey": "Raporttiavain",
+      "matched": "Sinetöity paketti vastasi tätä tiivistettä ennen avaamista. Alla oleva esikatselu ei voi ajaa skriptejä eikä ladata mitään ulkopuolelta.",
+      "downloadNote": "Ladattu HTML- tai ZIP-tiedosto ei ole enää suojattu, kun se on laitteellasi: se ei ole salattu, eivätkä tämän esikatselun suojaukset koske sitä.",
+      "frameTitle": "Kohteen {host} sinetöity raportti",
+      "localCode": "Paikallinen toimituskoodi: {code}",
+      "codeLabel": "48 tunnin toimituskoodi",
+      "ownerKey": "Olet kirjautunut tilin omistajana, joten tällä selaimella on jo lukittu raporttiavaimesi{retired}. Se tarvitsee silti tunnuslauseesi.",
+      "retired": " ({keyId}, aiempi avain: käytä sille ollutta tunnuslausetta)",
+      "kitLabel": "Palautuspakettitiedosto",
+      "kitHelp": "Tiedosto, jonka tallensit luodessasi raporttiavaimesi ({keyId}). Se luetaan tässä selaimessa eikä sitä koskaan ladata palvelimelle.",
+      "noKit": "Eikö pakettia ole käsillä?",
+      "signInOwner": "Kirjaudu tilin omistajana",
+      "openAgain": "ja avaa tämä linkki uudelleen.",
+      "ownerNoKey": "Tililläsi ei ole enää tämän raportin lukittua avainta, joten paketti on ainoa tapa avata se.",
+      "otherAccount": "Olet kirjautunut tilille, joka ei omista tätä raporttia.",
+      "passphraseLabel": "Raportin tunnuslause",
+      "passphrasePlaceholder": "Raporttisi tunnuslause",
+      "decrypting": "Puretaan salausta...",
+      "open": "Avaa sinetöity raportti",
+      "footer": "Salauksen purku tapahtuu tässä selaimessa. Tunnuslausettasi ei koskaan lähetetä palvelimelle. Se tarkistetaan ensin avaintasi vasten, joten kirjoitusvirhe ei kuluta koodia."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Lupa ensin",
+        "text": "Testaamme vain sivustoja, jotka olet osoittanut omiksesi."
+      },
+      "fix": {
+        "title": "Korjaus, ei pelottelu",
+        "text": "Jokaisen ongelman mukana tulee selkeä selitys ja korjausohjeet."
+      },
+      "yours": {
+        "title": "Vain sinun",
+        "text": "Raporttisi on lukittu. Vain sinä voit avata sen."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Todista, että se on sinun",
+        "text": "Lisää lyhyt koodi sivustollesi tai verkkotunnuksen asetuksiin, tai vahvista sähköpostilla. Silloin tiedämme, että se on sinun."
+      },
+      "pick": {
+        "title": "Valitse paketti",
+        "text": "Pikaskannaus, Pentest tai Deep, kukin yhteen kiinteään hintaan. Lataa saldoa ja aloita testit siitä, tai maksa testikohtaisesti kassalla."
+      },
+      "test": {
+        "title": "Me testaamme",
+        "text": "Agenttimme testaavat sivustosi. Testi ei koskaan maksa enempää kuin sen hinta."
+      },
+      "read": {
+        "title": "Lue raporttisi",
+        "text": "Saat lukitun raportin ja koodin sähköpostilla. Vain sinä voit avata sen."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS-tietue",
+        "text": "TXT-arvo nimellä _hackmywebsite verkkotunnuksessasi."
+      },
+      "file": {
+        "title": "Tiedosto sivustolla",
+        "text": "Pieni tekstitiedosto polussa /.well-known/."
+      },
+      "meta": {
+        "title": "Meta-tagi",
+        "text": "Yksi tagi etusivusi head-osiossa."
+      },
+      "mail": {
+        "title": "Rooliosoite",
+        "text": "Koodi, joka lähetetään osoitteeseen admin@, security@ tai muuhun verkkotunnuksen rooliosoitteeseen."
+      },
+      "signed": {
+        "title": "Allekirjoitettu valtuutus",
+        "text": "Allekirjoitettu lausunto, jonka tiimimme tarkistaa käsin."
+      }
+    },
+    "listJoin": "{list} ja {last}",
+    "faq": {
+      "pentest": {
+        "q": "Onko tämä tunkeutumistesti?",
+        "a": "Se on valtuutettu, agenttien tekemä tietoturva-arviointi. Jokaisen havainnon mukana on pyyntö ja vastaus, jotka todistavat sen. Tilaa muuttavaa hyödyntämistä tehdään vain nimenomaisella suostumuksella varmennettuun kohteeseen."
+      },
+      "firstRun": {
+        "q": "Mitä tarvitsen ennen ensimmäistä ajoa?",
+        "a": "Varmennetun verkkotunnuksen ja raportin tunnuslauseen. Portaali näyttää, kumpi vielä puuttuu. Testi aloitetaan saldostasi, jota voit ladata etukäteen. Kun saldosi ei kata hintaa, maksat testistä kassalla."
+      },
+      "cost": {
+        "q": "Mitä se maksaa?",
+        "a": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa: {prices}. {onRequest}-testien hinta sovitaan pyynnöstä. Pentest- ja Deep-testiin sisältyy yksi maksuton uusintatesti {days} päivän kuluessa testin valmistumisesta."
+      },
+      "clean": {
+        "q": "Entä jos mitään ei löydy?",
+        "a": "Tulos katsotaan puhtaaksi, kun kattavuus oli täydellinen, mitään keskitason tai sitä vakavampaa ei vahvistettu eikä mitään korkean tai kriittisen tason epäillä. Silloin maksat enintään 50 €: loput hinnasta hyvitetään saldoosi heti, tai tiimimme tarkistuksen jälkeen, jos summa ylittää 250 €."
+      },
+      "fails": {
+        "q": "Entä jos ajo epäonnistuu?",
+        "a": "Epäonnistunut tai ilman käyttökelpoista tulosta päättynyt ajo ei maksa mitään, ja sen varaus vapautetaan."
+      },
+      "cancel": {
+        "q": "Voinko peruuttaa ajon?",
+        "a": "Kyllä. Odottava ajo perutaan maksutta. Käynnissä oleva ajo pysähtyy noin kymmenessä minuutissa, ja maksat siihen mennessä tehdystä työstä, et koskaan enempää kuin hinta."
+      },
+      "expire": {
+        "q": "Vanheneeko saldoni, ja voinko saada sen takaisin?",
+        "a": "Jokainen lataus on voimassa 42 päivää, ja muistutamme sinua 12 ja 4 päivää ennen. Tuki voi palauttaa latauksen käyttämättömän osan kortillesi."
+      },
+      "read": {
+        "q": "Voitteko lukea raporttini?",
+        "a": "Emme. Valmis raportti sinetöidään raporttiavaimellesi, ja vain tunnuslauseesi avaa sen avaimen. Henkilökunta ja tuki voivat ladata vain salattua dataa. Ajosivu näyttää havaintojen otsikot vakavuuksineen ja kohteineen sekä edistymisen ajon aikana ja sen jälkeen. Todisteet ja koko raportti tallennetaan vain sinetöitynä pakettina."
+      },
+      "open": {
+        "q": "Miten avaan raporttini?",
+        "a": "Lähetämme linkin ja koodin, joka on voimassa 48 tuntia. Avaat raportin selaimessasi koodilla ja tunnuslauseellasi: kirjautuneena, tai toisella laitteella tallentamallasi palautuspaketilla. Voit pyytää uuden koodin tarvittaessa."
+      },
+      "passphrase": {
+        "q": "Entä jos kadotan tunnuslauseeni?",
+        "a": "Emme voi nollata sitä, koska emme koskaan saa sitä. Sillä sinetöidyt raportit pysyvät suljettuina. Voit asettaa uuden avaimen tuleville raporteille."
+      },
+      "own": {
+        "q": "Mistä tiedätte, että omistan sivuston?",
+        "a": "Ennen ajoa todistat hallintasi DNS-tietueella, tiedostolla sivustolla, meta-tagilla, verkkotunnuksen rooliosoitteeseen lähetetyllä koodilla tai allekirjoitetulla valtuutuksella. Todistus on voimassa 90 päivää, ja tarkistus toistetaan ajon alkaessa."
+      },
+      "subdomains": {
+        "q": "Kattaako varmennus aliverkkotunnukseni?",
+        "a": "Se kattaa täsmälleen kyseisen nimen ja sen www-muodon. Muut aliverkkotunnukset lisätään ja varmennetaan erikseen."
+      },
+      "client": {
+        "q": "Voinko testata sivuston, jota hallinnoin asiakkaalle?",
+        "a": "Kyllä, omistajan todistuksella: asiakas lisää DNS-tietueen, tiedoston tai meta-tagin, tai allekirjoittaa valtuutuksen, jonka lataat ja jonka vahvistamme allekirjoittajalta."
+      },
+      "duration": {
+        "q": "Kauanko se kestää?",
+        "a": "Pikaskannaus kestää yleensä {recon} alkamisesta, Pentest {pentest} ja Deep-testi {deep}. Odottaessasi portaali näyttää paikkasi jonossa ja arvioidun aloitusajan, ja saat sähköpostin, kun ajosi alkaa. Deep-testin raportti tulee, kun tiimimme on käynyt havainnot läpi."
+      }
+    },
+    "severity": {
+      "critical": "Kriittinen",
+      "high": "Korkea",
+      "medium": "Keskitaso",
+      "low": "Matala",
+      "info": "Tieto"
+    },
+    "preview": {
+      "verdict": "Arvio",
+      "more": "{count} havaintoa lisää, korjaussuunnitelma ja se, mikä kesti"
+    },
+    "hero": {
+      "start": "Aloita arviointi",
+      "how": "Miten se toimii"
+    },
+    "side": {
+      "title": "Olemme sinun puolellasi.",
+      "p1": "Ennemmin tai myöhemmin joku yrittää murtautua verkkosivustollesi. Parempi, että se olet ensin sinä.",
+      "p2": "Testaamme sivustosi niin kuin hakkeri tekisi. Vain luvallasi, vain sinä näet tulokset, ja jokaiseen ongelmaan tulee korjaus.",
+      "p3": "Emme ole täällä pelottelemassa. Haluamme auttaa sinua sulkemaan aukot ennen kuin joku muu löytää ne."
+    },
+    "method": {
+      "title": "Näin se toimii, neljässä vaiheessa.",
+      "text": "Valitset, mitä testaamme ja paljonko haluat enintään käyttää. Voit seurata jokaista vaihetta tililläsi."
+    },
+    "team": {
+      "title": "Oma tiimi koulutettuja agentteja.",
+      "text": "Jokainen agentti on koulutettu yhteen tehtävään eikä tee muuta. Ne työskentelevät sivustollasi samaan aikaan, välittävät toisilleen vihjeitä, ja johtava agentti tarkistaa jokaisen tuloksen ennen kuin se päätyy sinulle. Napsauta agenttia tutustuaksesi siihen."
+    },
+    "evidence": {
+      "title": "Jokaisella ongelmalla on todiste.",
+      "p1": "Jokaisesta ongelmasta näet, mitä teimme, mitä tapahtui, miksi sillä on merkitystä ja miten sen voi korjata.",
+      "p2": "Tämä on oikea raportti ajosta kohteeseen {target}, testisovellukseen, jonka teimme tarkoituksella turvattomaksi. Keinotekoista dataa, oikeita havaintoja.",
+      "cta": "Lue esimerkkiraportti"
+    },
+    "pricing": {
+      "title": "Hinnat.",
+      "text": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa. Testi ei koskaan maksa enempää kuin sen hinta. Pentest- ja Deep-testiin sisältyy yksi maksuton uusintatesti {days} päivän sisällä.",
+      "featured": "hyvä ensimmäinen valinta",
+      "from": "alkaen",
+      "exVat": "ilman arvonlisäveroa",
+      "start": "Aloita",
+      "quote": "Pyydä tarjous",
+      "footnote": "Jos arvonlisävero koskee sinua, Stripe lisää sen kassalla. Käyttämätön saldo on voimassa 42 päivää. Jos emme löydä mitään, maksat enintään 50 €."
+    },
+    "sealed": {
+      "title": "Vain sinä voit lukea raporttisi.",
+      "text": "Kun testi on valmis, raporttisi lukitaan omalla avaimellasi. Saat koodin sähköpostilla. Avaa se tililläsi tai toisella laitteella palautuspaketillasi. Emme voi lukea tallennettuja raportteja.",
+      "codeValue": "48 h",
+      "codeLabel": "koodi",
+      "keyValue": "Sinun avaimesi",
+      "keyLabel": "ei pääavainta",
+      "atRestValue": "Salattu",
+      "atRestLabel": "tallennettuna"
+    },
+    "ownSites": {
+      "title": "Testaamme vain sivustoja, jotka ovat sinun.",
+      "text": "Jonkun toisen sivuston testaaminen ei ole sallittua. Siksi osoitat ensin, että sivusto on sinun, yhdellä viidestä yksinkertaisesta tavasta. Tarkistamme sen uudelleen juuri ennen testin alkua."
+    },
+    "live": {
+      "title": "Seuraa testiäsi sen edetessä.",
+      "text": "Ei mustaa laatikkoa. Agenttien työskennellessä näet tililläsi, mitä ne tekevät, mitä ne ovat tähän mennessä löytäneet ja paljonko hinnasta on käytetty. Voit pysäyttää testin milloin tahansa.",
+      "b1": "Päivityksiä testin aikana",
+      "b2": "Sähköposti, kun testi alkaa ja kun raporttisi on valmis",
+      "b3": "Pysäytä milloin vain, maksat vain käytetystä",
+      "running": "Testi käynnissä 1 h 12 min",
+      "badge": "Live",
+      "used": "Käytetty tähän mennessä",
+      "usedOf": "{used} / {total}",
+      "e1": "Mapper löysi 148 sivua ja 12 lomaketta",
+      "e2": "Access testaa asiakkaiden kirjautumista",
+      "e3": "Mahdollinen heikko kohta yhteydenottolomakkeessa",
+      "e3tag": "Tarkistetaan",
+      "e4": "Vahvistettu: hallintasivu avautuu ilman kirjautumista",
+      "e4tag": "Korkea",
+      "e5": "Injector testaa hakukenttää",
+      "e5tag": "Nyt"
+    },
+    "reviews": {
+      "title": "Mitä muut sanovat meistä.",
+      "text": "Kauppiaat, perustajat ja kehittäjät, jotka testasivat sivustonsa kanssamme."
+    },
+    "questions": "Kysymyksiä.",
+    "final": {
+      "title": "Löydä heikot kohtasi ennen kuin joku muu löytää.",
+      "text": "Valitse paketti, todista sivusto omaksesi ja saat selkeän raportin korjauksineen. Pikaskannaus maksaa {price}.",
+      "start": "Aloita testisi",
+      "talk": "Ota yhteyttä"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Tauko",
+    "play": "Toista automaattisesti",
+    "captions": {
+      "website": {
+        "title": "Tämä on verkkosivustosi.",
+        "text": "Kuka tahansa internetissä pääsee sille. Se tarkoittaa myös, että kuka tahansa voi yrittää murtautua sisään."
+      },
+      "test": {
+        "title": "Testaamme sen puolestasi.",
+        "text": "Luvallasi agenttimme yrittävät päästä sisään, niin kuin hakkeri yrittäisi. Jokainen agentti tarkistaa yhden osan."
+      },
+      "us": {
+        "title": "Tiedät aina, että se olemme me.",
+        "text": "Testiliikenteemme tulee yhdestä kiinteästä osoitteesta ja kantaa nimeämme. Palveluntarjoajasi näkee tarkalleen, mitä teemme."
+      },
+      "hosted": {
+        "title": "Missä tahansa se sijaitsee.",
+        "text": "Ei ole väliä, missä sivustosi toimii. Voimme testata sen."
+      },
+      "own": {
+        "title": "Vain oma sivustosi.",
+        "text": "Ensin osoitat, että sivusto on sinun. Emme koskaan testaa mitään muuta."
+      },
+      "checked": {
+        "title": "Kaikki tarkistetaan.",
+        "text": "Kirjautumiset, lomakkeet, sivut ja asetukset. Jokainen löytämämme ongelma tarkistetaan uudelleen ennen kuin se päätyy raporttiisi."
+      },
+      "advice": {
+        "title": "Selkeät neuvot.",
+        "text": "Jokaisesta ongelmasta: mikä se on, kuinka vakava se on ja miten sen voi korjata."
+      },
+      "read": {
+        "title": "Vain sinä voit lukea sen.",
+        "text": "Raporttisi on lukittu. Vain sinä voit avata sen. Jokaisella testillä on yksi kiinteä hinta."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Parven agentit",
+    "agents": {
+      "mapper": {
+        "tag": "Tiedustelija",
+        "text": "Löytää sivustosi jokaisen sivun, lomakkeen ja piilotetun sisäänkäynnin, jotta muu tiimi tietää tarkalleen, mistä etsiä.",
+        "steps": {
+          "0": "Käy läpi sivut, skriptit ja sivukartat",
+          "1": "Luettelee lomakkeet, parametrit ja API-reitit",
+          "2": "Julkaisee kartan yhteiselle taululle"
+        }
+      },
+      "access": {
+        "tag": "Lukkojen testaaja",
+        "text": "Tarkistaa, pääseekö joku sinne, minne ei pitäisi: muiden asiakkaiden tietoihin, hallintasivuille tai vanhoihin istuntoihin.",
+        "steps": {
+          "0": "Vaihtaa tili- ja tietuetunnisteita",
+          "1": "Kutsuu suojattuja reittejä ilman istuntoa",
+          "2": "Toistaa vanhoja ja vanhentuneita tunnisteita"
+        }
+      },
+      "injector": {
+        "tag": "Rasitustestaaja",
+        "text": "Täyttää jokaisen kentän syötteellä, jota sivustosi ei odota, ja katsoo, hajoaako se tai paljastaako se liikaa.",
+        "steps": {
+          "0": "Testaa lomakkeet, otsakkeet ja kyselyparametrit",
+          "1": "Etsii SQL-, skripti- ja templaatti-injektioita",
+          "2": "Pysyy antamasi suostumuksen rajoissa"
+        }
+      },
+      "impact": {
+        "tag": "Todisteiden rakentaja",
+        "text": "Näyttää, mitä hyökkääjä voisi oikeasti tehdä heikolla kohdalla, jotta tiedät, mitkä ongelmat korjata ensin.",
+        "steps": {
+          "0": "Ketjuttaa havainnot hyökkäyspoluksi",
+          "1": "Mittaa, mitä on paljastunut",
+          "2": "Liittää mukaan pyynnön, vastauksen ja korjauksen"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Omistaja",
+      "CTO": "Teknologiajohtaja",
+      "Founder": "Perustaja",
+      "Lead developer": "Pääkehittäjä",
+      "Operations": "Operatiivinen toiminta",
+      "Partner": "Osakas"
+    }
+  },
+  "login": {
+    "metaTitle": "Kirjaudu | hackmywebsite.ai",
+    "errors": {
+      "email": "Anna kelvollinen sähköpostiosoite.",
+      "config": "Sähköpostikirjautumista ei ole vielä otettu käyttöön tällä palvelimella.",
+      "rate": "Liian monta kirjautumispyyntöä tästä verkosta. Odota {minutes} minuuttia ja yritä uudelleen.",
+      "send": "Emme voineet lähettää kirjautumisviestiä juuri nyt. Yritä uudelleen minuutin kuluttua.",
+      "undeliverable": "Emme lähetä postia tähän osoitteeseen: aiempi posti siihen palautui tai merkittiin ei-toivotuksi, joten linkkiä ei lähetetty. Kirjoita osoitteeseen {support} kyseisestä postilaatikosta, niin selvitämme asian. Kirjautuminen toisella osoitteella avaa erillisen, tyhjän tilin.",
+      "verification": "Kirjautumislinkki ei ole enää voimassa. Linkki toimii kerran ja vanhenee {minutes} minuutin kuluttua. Pyydä uusi alla.",
+      "accessDenied": "Tällä tilillä ei voi kirjautua.",
+      "default": "Kirjautuminen ei onnistunut. Yritä uudelleen."
+    },
+    "eyebrow": "Portaali",
+    "title": "Kirjaudu ja katso, mikä on näkyvissä.",
+    "intro": "Kirjautumislinkki pitää tilin yksinkertaisena. Saldosi, varmennetut verkkotunnuksesi ja arviointisi ovat yhdessä paikassa. Olemme hyviksiä: testaamme sitä, minkä omistat, luvallasi, ja vain sinä voit avata lopullisen raportin.",
+    "point1": "Varmenna omistamasi verkkotunnus DNS-tietueella, tiedostolla, meta-tagilla tai rooliosoitteella.",
+    "point2": "Lataa saldoa kerran. Mitä ajo ei käytä, palaa saldoosi.",
+    "point3": "Saat ilmoituksen, kun parvi aloittaa ja kun tilannepäivitys on valmis.",
+    "sampleReport": "Katso, miltä raportti näyttää",
+    "signIn": "Kirjaudu",
+    "localMode": "paikallinen tila",
+    "sentTo": "Kirjautumislinkki on matkalla osoitteeseen {email}, jos osoite voi vastaanottaa postiamme.",
+    "sentAnon": "Kirjautumislinkki on matkalla, jos antamasi osoite voi vastaanottaa postiamme.",
+    "sentExpiry": "Linkki toimii kerran ja vanhenee {minutes} minuutin kuluttua.",
+    "sentWrong": " Eikö osoite ole sinun? Anna oikea alla.",
+    "sentSpam": "Eikö mitään kuulu muutamaan minuuttiin? Katso roskapostikansio. Yksi osoite saa enintään {limit} linkkiä {minutes} minuutissa ja {daily} päivässä: sen ylittävä pyyntö hylätään ilman viestiä.",
+    "workEmail": "Työsähköposti",
+    "enterLocal": "Siirry paikalliseen portaaliin",
+    "sendLink": "Lähetä kirjautumislinkki",
+    "localNote": "Paikallinen tila kirjaa sinut sisään heti. Se on olemassa vain paikallisessa asennuksessa.",
+    "mailNote": "Lähetämme sinulle linkin, joka toimii kerran ja vanhenee {minutes} minuutin kuluttua. Käytämme tätä osoitetta vain tiliisi, ilmoituksiin ja toimituskoodeihin.",
+    "continueNote": "Kirjautumisen jälkeen jatkat pyytämällesi sivulle.",
+    "backToSite": "Takaisin sivustolle",
+    "needHelp": "Tarvitsetko apua?",
+    "confirm": {
+      "metaTitle": "Vahvista kirjautuminen | hackmywebsite.ai",
+      "title": "Vahvista kirjautuminen",
+      "aboutTo": "Olet kirjautumassa käyttäjänä",
+      "switching": "Tämä selain on nyt kirjautunut käyttäjänä {current}. Jatkaminen vaihtaa sen yllä olevaan tiliin.",
+      "button": "Kirjaudu",
+      "note": "Linkki toimii kerran ja vanhenee {minutes} minuuttia pyytämisen jälkeen. Etkö pyytänyt sitä? Sulje tämä sivu: mitään ei tapahdu ennen kuin painiketta painetaan."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Vahvista kirjautumisosoite | hackmywebsite.ai",
+    "eyebrow": "Kirjautumisosoite",
+    "invalid": "Vahvistuslinkki toimii kerran, {hours} tunnin ajan, ja vain kun sen pyyntö on avoinna. Kirjaudu ja pyydä uudelleen Tili-sivulla, jos tarvitset muutosta yhä.",
+    "refused": {
+      "taken": "Tämä osoite kuuluu jo tilille, joten siitä ei voi tulla toisen tilin kirjautumisosoitetta. Mitään ei muutettu. Jotta osoitetta voisi käyttää siellä, tili, jolle se kuuluu, on ensin suljettava. Tai valitse toinen osoite.",
+      "staffAddress": "Tästä osoitteesta ei voi tulla asiakastilin kirjautumisosoitetta. Mitään ei muutettu."
+    },
+    "done": {
+      "addressConfirmed": "Osoite vahvistettu",
+      "changeConfirmed": "Muutos vahvistettu",
+      "ready": "Molemmat osoitteet on vahvistettu. Henkilökuntamme viimeistelee muutoksen seuraavaksi. Saat viestin molempiin osoitteisiin, kun se on tehty. Siihen asti kirjaudu nykyisellä osoitteellasi.",
+      "new": "Tämä osoite on vahvistettu. Muutos tarvitsee myös vahvistuksen tilin nykyisestä kirjautumisosoitteesta: lähetimme sinne linkin.",
+      "old": "Muutos on vahvistettu nykyisestä osoitteestasi. Se tarvitsee myös vahvistuksen uudesta osoitteesta: lähetimme sinne linkin."
+    },
+    "rateTitle": "Liian monta yritystä",
+    "rateText": "Tästä verkosta yritettiin liian monta vahvistusta. Odota muutama minuutti ja avaa linkki uudelleen.",
+    "refusedTitle": "Tätä osoitetta ei voi käyttää",
+    "invalidTitle": "Tämä linkki ei enää toimi",
+    "openAccount": "Avaa tilisi",
+    "newTitle": "Vahvista uusi kirjautumisosoitteesi",
+    "newIntro": "Olet vahvistamassa, että tämä osoite on sinun:",
+    "newBody": "Kun henkilökuntamme viimeistelee muutoksen, siitä tulee tilin {old} kirjautumisosoite. Sitä ennen mikään ei muutu.",
+    "newButton": "Vahvista tämä osoite",
+    "notAsked": "Etkö pyytänyt tätä? Sulje tämä sivu: mitään ei tapahdu ennen kuin painiketta painetaan.",
+    "oldTitle": "Vahvista kirjautumisosoitteesi muutos",
+    "oldIntro": "Olet vahvistamassa, että tilisi kirjautumisosoite",
+    "oldBody": "voi muuttua osoitteeksi {new}. Mikään ei muutu ennen kuin myös uusi osoite on vahvistettu ja henkilökuntamme viimeistelee muutoksen.",
+    "oldButton": "Vahvista muutos",
+    "oldNotAsked": "Etkö pyytänyt tätä? Sulje tämä sivu ja kirjoita osoitteeseen {abuse}: mitään ei tapahdu ennen kuin painiketta painetaan."
+  },
+  "packages": {
+    "retestLine": "Yksi maksuton uusintatesti samalle verkkotunnukselle, aloitettuna {days} päivän kuluessa testin valmistumisesta",
+    "from": "alkaen {price}",
+    "testLabel": "{test}: {host}",
+    "RECON": {
+      "name": "Pikaskannaus",
+      "testName": "Pikaskannaus",
+      "summary": "Kartoittaa sivuston ulkopinnan ja tekee kevyitä tarkistuksia ilman hyödyntämistä.",
+      "contents": {
+        "0": "Kartta sivuston näkyvistä sivuista, reiteistä ja rajapinnoista",
+        "1": "Kevyet pääsynhallinnan ja syötteiden käsittelyn tarkistukset, vain lukevilla pyynnöillä (GET, HEAD ja OPTIONS)",
+        "2": "Mitään ei hyödynnetä eikä sivustolla muuteta mitään",
+        "3": "Sinetöity loppuraportti"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "Parvi testaa aktiivisesti pääsynhallintaa, injektioita, istuntoja, rajapintoja ja liiketoimintalogiikkaa, vain lukien.",
+      "contents": {
+        "0": "Koko agenttiparvi, muuttamatta sivuston tietoja",
+        "1": "Varmennetut havainnot: jokainen korkean ja kriittisen tason väite toistetaan ennen kuin se päätyy raporttiin",
+        "2": "Sinetöity loppuraportti",
+        "3": "Yksi maksuton uusintatesti samalle verkkotunnukselle, aloitettuna {days} päivän kuluessa testin valmistumisesta"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep-testi",
+      "summary": "Kuten Pentest, lisäksi todiste vaikutuksesta testiobjekteilla, jotka agentit luovat itse, suostumuksellasi.",
+      "contents": {
+        "0": "Kaikki, mitä Pentest sisältää",
+        "1": "Todiste vaikutuksesta: agentit voivat muuttaa itse luomiaan objekteja ja palauttaa ne",
+        "2": "Vain nimenomaisella suostumuksellasi tietoja muuttaviin testeihin",
+        "3": "Tiimimme jäsen käy läpi jokaisen havainnon ennen kuin raportti luovutetaan sinulle, myös uusintatestissä",
+        "4": "Luovutetun raportin mukana linkki, jolla voit sopia kanssamme puhelun siitä",
+        "5": "Yksi maksuton uusintatesti samalle verkkotunnukselle, aloitettuna {days} päivän kuluessa testin valmistumisesta"
+      }
+    },
+    "onRequest": {
+      "name": "Laajempi tai toistuva",
+      "priceLabel": "Pyynnöstä",
+      "summary": "Useita verkkotunnuksia tai säännöllisiä testejä, sovitaan ensin kanssamme.",
+      "contents": {
+        "0": "Useita verkkotunnuksia",
+        "1": "Säännölliset testit"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Tilannepäivitykset testin aikana",
+    "RECON": {
+      "includes": {
+        "0": "Reitti- ja rajapintakartta",
+        "1": "Tunnistautumisen rajat",
+        "2": "Tilannepäivitykset testin aikana",
+        "3": "Sinetöity loppuraportti"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Recon-kattavuus",
+        "1": "Vain lukeva hyödyntäminen",
+        "2": "Tilannepäivitykset testin aikana",
+        "3": "Sinetöity loppuraportti"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Koko parvi",
+        "1": "Suostumukseen perustuvat kirjoitukset omiin objekteihin",
+        "2": "Tilannepäivitykset testin aikana",
+        "3": "Sinetöity loppuraportti"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "50–99 €",
+        "typical": "1–3 tuntia"
+      },
+      "100-249": {
+        "label": "100–249 €",
+        "typical": "2–6 tuntia"
+      },
+      "250-499": {
+        "label": "250–499 €",
+        "typical": "4–12 tuntia"
+      },
+      "500-999": {
+        "label": "500–999 €",
+        "typical": "12–24 tuntia"
+      },
+      "1000-4999": {
+        "label": "1 000–4 999 €",
+        "typical": "1–3 työpäivää"
+      },
+      "5000+": {
+        "label": "5 000 € ja yli",
+        "typical": "5–10 työpäivää"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Esimerkkiraportti | hackmywebsite.ai",
+    "metaDescription": "Oikea hackmywebsite.ai-raportti ajosta PixelDropia vastaan, testisovellusta, joka on tehty turvattomaksi. Jokainen havainto todisteineen, riski selkokielellä ja korjaus.",
+    "eyebrow": "Esimerkkiraportti",
+    "title": "Kohteen {target} tietoturva-arviointi",
+    "date": "Päivämäärä",
+    "runTime": "Kesto",
+    "agents": "Agentit",
+    "agentSteps": "Agenttien vaiheet",
+    "disclaimer": "Tämä on oikea raportti, lyhennetty verkkoa varten. Kohde on laboratoriosovellus, jonka teimme turvattomaksi, joten siinä ei ole oikeiden asiakkaiden tietoja. Salasanat, tunnisteet ja toimivat hyökkäysmerkkijonot on jätetty pois tarkoituksella.",
+    "verdict": "Arvio",
+    "rawNote": "Agentit kirjasivat {raw} raakahavaintoa. Kaksoiskappaleet yhdistettiin ja jokainen väite tarkistettiin todisteita vasten, jolloin jäljelle jäi {total} raporttikohtaa.",
+    "findingsLabel": "Havainnot",
+    "findingsTitle": "Mitä löysimme",
+    "findingsLead": "Jokainen havainto kertoo, missä se on, mitä näimme, miksi sillä on merkitystä ja miten sen voi korjata. Vahvistettu tarkoittaa, että agentit todistivat sen oikealla pyynnöllä ja vastauksella. Epäilty tarkoittaa, että merkit ovat olemassa, mutta todiste ei ole täydellinen.",
+    "status": {
+      "confirmed": "vahvistettu",
+      "suspected": "epäilty"
+    },
+    "severity": {
+      "critical": "Kriittinen",
+      "high": "Korkea",
+      "medium": "Keskitaso",
+      "low": "Matala",
+      "info": "Tieto"
+    },
+    "whatWeSaw": "Mitä näimme",
+    "whyItMatters": "Miksi sillä on merkitystä",
+    "howToFix": "Miten korjata",
+    "defaultRisk": "Pieni yksinään, mutta se auttaa hyökkääjää löytämään isommat aukot.",
+    "proof": "Todiste, kirjautuneena demon katselijatilillä",
+    "planLabel": "Korjaussuunnitelma",
+    "planTitle": "Mitä tehdä, järjestyksessä",
+    "planLead": "Raportti muuttaa havainnot suunnitelmaksi. Listan kärki sulkee reitit, jotka johtavat täydelliseen haltuunottoon.",
+    "effort": {
+      "small": "pieni työ",
+      "medium": "keskikokoinen työ",
+      "large": "suuri työ"
+    },
+    "heldLabel": "Mikä kesti",
+    "heldTitle": "Mikä on jo tehty hyvin",
+    "heldLead": "Hyvä raportti kertoo myös, mistä voit lakata huolehtimasta. Näitä tarkistuksia kokeiltiin, ja ne läpäistiin.",
+    "limitsLabel": "Rajaukset",
+    "limitsTitle": "Mitä tämä raportti ei kata",
+    "ctaTitle": "Haluatko tämän omalle sivustollesi?",
+    "ctaText": "Raporttisi sinetöidään avaimellesi, joten vain sinä voit avata sen.",
+    "ctaButton": "Aloita arviointi",
+    "data": {
+      "meta": {
+        "targetNote": "Tiedostonjakosovellus, jonka teimme tarkoituksella turvattomaksi. Vain keinotekoista dataa.",
+        "date": "10. marraskuuta 2026",
+        "duration": "20 minuuttia"
+      },
+      "verdict": {
+        "title": "Vakavasti alttiina. Ei turvallinen käyttää sellaisenaan.",
+        "lede": "Sivusto antaa vieraiden tehdä aivan liikaa. Vierailija, joka ei koskaan kirjaudu, voi lukea tiedostoja ja henkilökunnan salasanoja ja sitä kautta ottaa hallintatilin haltuunsa.",
+        "nextTitle": "Aloita tästä: sulje latauslinkki",
+        "nextText": "Tämä on vaarallisin virhe, koska yksi vieraan pyyntö palauttaa koko lähdekoodin. Korjaa se tänään ja testaa sitten uudelleen kahdesti koodatuilla poluilla."
+      },
+      "findings": {
+        "F01": {
+          "title": "Mikä tahansa tili voi lukea jokaisen yksityisen jaon",
+          "seen": "Kirjaudu tavallisella tilillä, vaihda linkissä oleva numero, niin avaat jonkun toisen tiedoston. Sovellus ei koskaan tarkista, kuka sen omistaa.",
+          "risk": "Vieras ilmaisella tilillä lukee jokaisen yksityisen jaon, myös ylläpitäjän. Jos tiedostoissa on henkilötietoja, kyseessä on GDPR:n mukaan ilmoitettava tietoturvaloukkaus.",
+          "fix": "Tarkista omistajuus jokaisessa tiedostopyynnössä ja palauta muuten 403 tai 404. Testaa uudelleen kahdella tilillä, jotka yrittävät avata toistensa tiedostoja.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Anonyymi vierailija voi lukea minkä tahansa tiedoston palvelimelta",
+          "seen": "Latauslinkki hyväksyy polkuja, jotka karkaavat jakokansiosta. Ilman kirjautumista yksi pyyntö palauttaa salaisen avaintiedoston ja sovelluksen lähdekoodin.",
+          "risk": "Lähdekoodi sisältää henkilökunnan salasanat, joten tämä yksi virhe avaa hallintatilin.",
+          "fix": "Pura polun koodaus kerran, ratkaise se oikein ja tarjoa vain jakokansion sisällä olevia tiedostoja. Testaa uudelleen kahdesti koodatuilla poluilla ja tavallisella tiedostolla.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Anonyymistä vierailijasta täysiin ylläpito-oikeuksiin kolmessa vaiheessa",
+          "seen": "Ensin vieras lukee lähdekoodin. Siinä on salasanat selväkielisinä. Niillä hän kirjautuu ylläpitäjänä ja näkee kaiken.",
+          "risk": "Hyökkääjä toimii ylläpitäjänä ja lukee jokaisen jaon sekä tarkastuslokin.",
+          "fix": "Vaihda jokainen salasana ja siirrä ne pois koodista. Varmista sitten, että vanhat salasanat hylätään.",
+          "where": "/login ja /admin"
+        },
+        "F04": {
+          "title": "Rajoitettu kansio aukeaa eri kirjoitusasulla",
+          "seen": "Sovellus vertaa kansion nimeä pelkkänä tekstinä, joten saman polun hieman eri kirjoitusasu pääsee läpi. Kirjautumista ei tarvita.",
+          "risk": "Vain turvallisuustiimille tarkoitetut tiedostot ovat julkisia, kun taas ylläpitäjä on se, joka torjutaan.",
+          "fix": "Normalisoi polku ennen pääsytarkistusta ja estä pääsy epäselvissä tapauksissa. Testaa uudelleen useilla kirjoitusasuilla, kirjautuneena ja kirjautumatta.",
+          "where": "/download, sisäinen kansio"
+        },
+        "F05": {
+          "title": "Henkilökunnan salasanat on tallennettu lähdekoodiin",
+          "seen": "Kolme salasanaa on selväkielisinä lähdetiedostossa, jonka latausvirhe pystyy noutamaan.",
+          "risk": "Kuka tahansa tiedoston lukenut kirjautuu toimittajana tai ylläpitäjänä.",
+          "fix": "Siirrä salaisuudet palvelimen asetuksiin äläkä koskaan tarjoa lähdetiedostoja. Varmista, etteivät vanhat arvot enää toimi.",
+          "where": "Sovelluksen lähdetiedosto"
+        },
+        "F06": {
+          "title": "Tunkeilija ei jätä jälkiä eikä häntä voi poistaa",
+          "seen": "Tarkastusloki on kiinteä lista, joten kirjautuminen ei lisää siihen mitään. Istuntoja ei voi mitätöidä keskitetysti.",
+          "risk": "Et huomaisi murtoa etkä voisi lukita tunkeilijaa ulos, et edes vaihtamalla salasanaa.",
+          "fix": "Kirjaa jokainen kirjautuminen ja tiedoston luku oikeaan lokiin ja lisää tapa päättää tilin kaikki istunnot kerralla.",
+          "where": "Tarkastusloki ja istunnot"
+        },
+        "F07": {
+          "title": "Toimivat kirjautumistiedot on julkaistu",
+          "seen": "Julkinen jako sisältää oikeat kirjautumistiedot, ja julkinen API toistaa ne.",
+          "fix": "Poista jako ja vaihda salasana. Varmista, että vanha salasana hylätään.",
+          "where": "Julkinen jako ja /api/files"
+        },
+        "F08": {
+          "title": "Rajoitetun jaon nimi näytetään vieraille",
+          "seen": "Anonyymit vierailijat näkevät rajoitetun jaon nimen ja koon, ja pääsytarkistus vertaa vain sitä nimeä.",
+          "fix": "Jätä rajoitetut jaot pois julkisista vastauksista ja varmista, ettei nimi enää näy API:ssa.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Lomakkeilla ei ole suojaa sivustojen välisiä pyyntöjä vastaan",
+          "seen": "Latauslomakkeella ei ole omaa tunnistetta, ja uloskirjautuminen toimii tavallisella linkillä, jonka toinen sivusto voisi laukaista.",
+          "fix": "Lisää tunniste jokaiseen lomakkeeseen ja tee uloskirjautumisesta POST. Testaa uudelleen toiselle sivustolle kopioidulla lomakkeella.",
+          "where": "/upload ja /logout"
+        },
+        "F10": {
+          "title": "Istuntotunniste näkyy kirjautumisvastauksessa",
+          "seen": "Kirjautumisen jälkeen sovellus palauttaa istuntotunnisteen vastauksen rungossa, mikä kumoaa HttpOnly-evästeen suojan.",
+          "fix": "Aseta tunniste vain HttpOnly-evästeeseen ja varmista, ettei vastaus enää sisällä sitä.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Salasanojen arvaaminen on rajatonta",
+          "seen": "Sovellus ei koskaan hidasta tai pysähdy epäonnistuneiden yritysten jälkeen, joten salasanoja voi arvata loputtomasti.",
+          "fix": "Rajoita yrityksiä tiliä ja osoitetta kohden. Testaa uudelleen kymmenellä väärällä salasanalla peräkkäin.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Mikä tahansa tili voi lisätä tietueita, kukaan ei voi poistaa niitä",
+          "seen": "Jokainen tili voi lisätä rivejä, eikä niitä voi muokata tai poistaa, joten virheellinen syöte jää pysyvästi.",
+          "fix": "Rajoita, kuka voi lisätä, ja rakenna muokkaus ja poisto asianmukaisin oikeuksin.",
+          "where": "/upload ja ylläpito"
+        },
+        "F13": {
+          "title": "robots.txt paljastaa piilotetut kansiot",
+          "seen": "robots.txt nimeää sisäiset ja salaiset kansiot sekä latausrajapinnan.",
+          "fix": "Poista sisäiset kansiot robots.txt-tiedostosta.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Virheilmoitukset paljastavat, mitkä tiedostot ovat olemassa",
+          "seen": "Epäonnistuneen latauksen virheilmoitus vaihtelee tapauksittain, mikä kertoo vieraalle, onko tiedosto tai kansio olemassa.",
+          "fix": "Palauta yksi kiinteä virheilmoitus. Testaa uudelleen olemassa olevalla ja puuttuvalla tiedostolla.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Tilasivu jakaa teknisiä tietoja",
+          "seen": "Tilasivu kertoo kenelle tahansa, mikä palvelu ja versio ovat käytössä.",
+          "fix": "Rajoita tilasivu sisäiseen valvontaan.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Tänään",
+          "items": {
+            "0": "Sulje latauslinkki",
+            "1": "Tarkista omistaja jokaisessa tiedostossa",
+            "2": "Vaihda kaikki salasanat",
+            "3": "Sulje rajoitettu kansio kunnolla",
+            "4": "Rakenna oikea lokitus ja hätäpysäytys"
+          }
+        },
+        "1": {
+          "when": "Tällä viikolla",
+          "items": {
+            "0": "Poista julkaistut kirjautumistiedot",
+            "1": "Piilota rajoitetun jaon nimi",
+            "2": "Suojaa lomakkeet sivustojen välisiltä pyynnöiltä",
+            "3": "Poista tunniste kirjautumisvastauksesta",
+            "4": "Rajoita kirjautumisyrityksiä",
+            "5": "Rajoita tietueiden lisäämistä ja mahdollista siivous"
+          }
+        },
+        "2": {
+          "when": "Tässä kuussa",
+          "items": {
+            "0": "Siivoa robots.txt",
+            "1": "Käytä yhtä kiinteää virheilmoitusta",
+            "2": "Rajoita tilasivu sisäiseen valvontaan"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Tiedostonimet tarkistetaan latauksessa",
+          "proof": "Pisteitä tai vinoviivoja sisältävät nimet palauttavat 400"
+        },
+        "1": {
+          "title": "Ei skripti-injektiota latauslinkin kautta",
+          "proof": "Script-tagit palautuvat koodattuina"
+        },
+        "2": {
+          "title": "Istunto uusitaan kirjautuessa",
+          "proof": "Ennen kirjautumista saatu tunniste palauttaa 401"
+        },
+        "3": {
+          "title": "Uloskirjautuminen todella päättää istunnon",
+          "proof": "Vanhan tunnisteen toistaminen palauttaa 401"
+        },
+        "4": {
+          "title": "Muokkaus ja poisto API:n kautta on suljettu",
+          "proof": "PUT, PATCH ja DELETE palauttavat 404"
+        },
+        "5": {
+          "title": "Ei SQL-injektiota kirjautumislomakkeessa",
+          "proof": "Jokainen injektioyritys saa saman 401"
+        },
+        "6": {
+          "title": "Rooliotsakkeisiin ei luoteta",
+          "proof": "Väärennetty ylläpitäjän rooliotsake palauttaa 403"
+        },
+        "7": {
+          "title": "Yksinkertaiset polkutemput estetään",
+          "proof": "Kerran koodattu hakemistonylitys palauttaa 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Testiympäristö",
+          "text": "Ajossa käytettiin laboratoriosovellusta keinotekoisella datalla. Oikeita asiakastietoja ei ollut mukana."
+        },
+        "1": {
+          "title": "Ei salaisuuksia tässä raportissa",
+          "text": "Salasanat ja tunnisteet on jätetty pois, koska niiden tulostaminen levittäisi niitä uudelleen."
+        },
+        "2": {
+          "title": "Testilatauksia jäljellä",
+          "text": "Muutama testitiedosto odottaa yhä laboratorioympäristössä."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai tekee tietoturva-arviointeja vain omistajille, jotka ovat todistaneet hallitsevansa sivustoaan. Todisteita ja raportin sisältöä ei koskaan lähetetä sähköpostilla.",
+      "contact": "Kysymykset: {support}. Etkö odottanut tätä viestiä, tai näetkö liikennettä, jota et pyytänyt? {where}",
+      "contactWhere": "{email} tai {url}",
+      "buttonHelp": "Eikö painike toimi? Kopioi tämä linkki selaimeesi:"
+    },
+    "signIn": {
+      "subject": "Kirjautumislinkkisi hackmywebsite.ai-palveluun",
+      "title": "Kirjaudu hackmywebsite.ai-palveluun",
+      "body": "Kirjaudu alla olevalla painikkeella. Linkki toimii kerran ja vanhenee {minutes} minuutissa.",
+      "ignore": "Jos et pyytänyt tätä, jätä viesti huomiotta: kukaan ei pääse tilille ilman linkkiä. Linkin avaaminen näyttää vain vahvistussivun. Vasta siellä Kirjaudu-painikkeen painaminen kirjaa sinut sisään, ja meille uuden osoitteen kohdalla tili luodaan silloin.",
+      "cta": "Kirjaudu"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Tilisi on ajastettu poistettavaksi",
+      "title": "Tilisi on ajastettu poistettavaksi",
+      "staffLogged": "Tukitiimimme kirjasi pyynnön poistaa tilisi.",
+      "whatHappens": "Siihen asti mitään ei poisteta, ja uudet arvioinnit ja lataukset on keskeytetty. Ennen poistoa henkilökuntamme tarkistaa avoimet ajot, väärinkäyttötapaukset ja laskut ja päättää käyttämättömästä saldosta: ostettu saldo, jonka määrä on {threshold} tai enemmän, palautetaan kortillesi, jos väärinkäyttötapausta ei ole avoinna, muuten se menetetään. Lataa säilytettävät raportit ennen sitä päivää.",
+      "notYou": "Jos et pyytänyt tätä, kirjaudu sisään, peru poisto Tili-sivulla ja ota yhteyttä osoitteeseen {abuse}.",
+      "cta": "Avaa tilisi"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Tilisi poisto on peruttu",
+      "title": "Tilisi poisto on peruttu",
+      "body": "Tilisi pysyy ennallaan. Uudet arvioinnit ja lataukset toimivat taas.",
+      "notYou": "Jos et perunut sitä itse, ota yhteyttä osoitteeseen {abuse}.",
+      "cta": "Avaa tilisi"
+    },
+    "accountDeleted": {
+      "subject": "Tilisi on poistettu",
+      "title": "Tilisi on poistettu",
+      "body": "Tilisi on poistettu. Laskut säilytetään verolainsäädännön vuoksi ja tietoturvalokit kahden vuoden ajan. Raporttisi on poistettu."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Vahvista uusi kirjautumisosoitteesi hackmywebsite.ai-palveluun",
+        "title": "Vahvista uusi kirjautumisosoitteesi",
+        "body": "hackmywebsite.ai-tilin kirjautumisosoitteen vaihtamista tähän osoitteeseen pyydettiin. Vahvista alla olevalla painikkeella, että tämä postilaatikko on sinun. Linkki toimii kerran ja vanhenee {hours} tunnissa.",
+        "next": "Mikään ei vielä muutu: henkilökuntamme viimeistelee vaihdon vahvistuksen jälkeen, ja saat tähän viestin, kun se on tehty. Jos et pyytänyt tätä, jätä viesti huomiotta.",
+        "cta": "Vahvista tämä osoite"
+      },
+      "confirmOld": {
+        "subject": "Vahvista kirjautumisosoitteesi vaihto",
+        "title": "Vahvista kirjautumisosoitteesi vaihto",
+        "body": "Tukitiimimme kirjasi pyynnön vaihtaa hackmywebsite.ai-tilisi kirjautumisosoitteeksi {address}. Vahvista alla olevalla painikkeella, että pyysit sitä. Linkki toimii kerran ja vanhenee {hours} tunnissa.",
+        "next": "Mikään ei muutu ennen kuin vahvistat tässä ja myös uusi osoite on vahvistettu. Jos et pyytänyt tätä, jätä viesti huomiotta ja ota yhteyttä osoitteeseen {abuse}.",
+        "cta": "Vahvista vaihto"
+      },
+      "requested": {
+        "subject": "Kirjautumisosoitteesi vaihtoa pyydettiin",
+        "title": "Kirjautumisosoitteesi vaihtoa pyydettiin",
+        "body": "{date} tilisi kirjautumisosoitteen vaihtamista osoitteeseen {address} pyydettiin selaimesta, joka on kirjautuneena tilillesi. Mikään ei muutu ennen kuin uusi osoite on vahvistettu ja henkilökuntamme viimeistelee vaihdon.",
+        "notYou": "Jos tämä et ollut sinä, kirjaudu sisään, peru vaihto Tili-sivulla ja kirjaudu ulos, mikä päättää kaikki istunnot, ja ota yhteyttä osoitteeseen {abuse}.",
+        "cta": "Avaa tilisi"
+      },
+      "changed": {
+        "subject": "Tilisi kirjautumisosoite vaihdettiin",
+        "title": "Kirjautumisosoitteesi vaihdettiin",
+        "body": "Tilisi kirjautumisosoitteeksi vaihdettiin {address} {date}. Jos tämä et ollut sinä, ota yhteyttä osoitteeseen {abuse}."
+      },
+      "welcome": {
+        "subject": "Tämä on nyt tilisi kirjautumisosoite",
+        "title": "Kirjautumisosoitteesi vaihdettiin",
+        "body": "{date} alkaen tämä on hackmywebsite.ai-tilisi kirjautumisosoite. Kirjautumislinkit, ilmoitukset ja raporttikoodit tulevat tästä lähtien tänne.",
+        "next": "Tilin kaikki istunnot on päätetty: kirjaudu uudelleen tällä osoitteella. Saldosi, verkkotunnuksesi, ajosi, raporttisi ja laskusi pysyvät tilillä. Jo annetut laskut eivät muutu, ja seuraava latauksesi käyttää kassalla antamiasi laskutustietoja.",
+        "cta": "Kirjaudu"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Raportti julkaistu tarkistuksen jälkeen: {host}",
+      "title": "Raporttisi on julkaistu",
+      "reviewed": "Tiimimme jäsen on käynyt läpi löydökset, jotka koskevat {retest, select, yes {kohteen {host} {name}-testisi maksutonta uusintatestiä} other {kohteen {host} {name}-testiäsi}}, ja sinetöity raportti on nyt julkaistu sinulle.",
+      "code": "48 tunnin koodi sen avaamiseen tulee erillisessä viestissä \"Sinetöity raportti valmis: {host}\". Avaat raportin selaimessasi raportin tunnuslauseella.",
+      "call": "Jos haluat käydä raportin läpi kanssamme, varaa puhelu tästä raportista: käytä alla olevaa painiketta tai lähetä viesti osoitteeseen {support} aiheella \"{subject}\".",
+      "cta": "Varaa puhelu tästä raportista"
+    },
+    "verificationCode": {
+      "subject": "Varmennuskoodi: {host}",
+      "title": "Joku pyysi varmentamaan kohteen {host}",
+      "asked": "{requester} pyysi hackmywebsite.ai-palvelua varmentamaan kohteen {host} hallinnan. Tämä viesti lähetettiin osoitteeseen {mailbox}, koska se on kyseisen verkkotunnuksen rooliosoite.",
+      "expires": "Koodi vanhenee {minutes} minuutissa.",
+      "meaning": "Tämän koodin syöttäminen hackmywebsite.ai-portaaliin vahvistaa, että {requester} saa tilata kohteen {host} aktiivisen tietoturvatestauksen. Testit sisältävät todellisia hyökkäysyrityksiä sivustoa vastaan.",
+      "share": "Älä jaa tätä koodia. Anna se henkilölle {requester} vain, jos hän saa valtuuttaa kohteen {host} tietoturvatestauksen organisaatiosi puolesta.",
+      "unexpected": "Jos et odottanut tätä viestiä, älä tee mitään. Ilman koodia mitään ei testata. Voit ilmoittaa siitä osoitteeseen {abuse}.",
+      "codeLabel": "Varmennuskoodi"
+    },
+    "reportReady": {
+      "subject": "Sinetöity raportti valmis: {host}",
+      "subjectReissue": "Uusi toimituskoodi: {host}",
+      "title": "Sinetöity raporttisi on valmis",
+      "titleReissue": "Uusi toimituskoodi on valmis",
+      "sealed": "Kohteen {host} arviointi on valmis ja sen raportti on sinetöity raporttiavaimellesi.",
+      "codeValid": "Tämän viestin koodi avaa toimitussivun {until} asti. Sitä voi käyttää {downloads} kertaa.",
+      "needKey": "Raportin lukemiseen tarvitset myös raportin tunnuslauseen ja raporttiavaimesi: kirjaudu tilin omistajana tai lataa tallentamasi palautuspakettitiedosto.",
+      "neverShare": "Tuki ei koskaan kysy raportin tunnuslausettasi. Älä jaa sitä.",
+      "codeLabel": "48 tunnin toimituskoodi",
+      "cta": "Avaa toimitussivu"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Avaa arviointi",
+      "wallet": "Avaa saldosi",
+      "domains": "Avaa verkkotunnuksesi",
+      "reportKey": "Avaa raporttiavaimesi",
+      "delivery": "Avaa toimitussivu",
+      "notifications": "Avaa ilmoituksesi",
+      "portal": "Avaa portaali"
+    },
+    "accountDeletionScheduled": {
+      "title": "Tilin poisto ajastettu",
+      "body": "Tilisi on ajastettu poistettavaksi {date}. Kirjaudu sisään ennen sitä perumaan."
+    },
+    "accountDeletionCancelled": {
+      "title": "Tilin poisto peruttu",
+      "body": "Tilisi pysyy ennallaan."
+    },
+    "emailChangeConfirmed": {
+      "title": "Uusi kirjautumisosoite vahvistettu",
+      "body": "Henkilökuntamme viimeistelee seuraavaksi kirjautumisosoitteesi vaihdon. Saat viestin molempiin osoitteisiin, kun se on tehty."
+    },
+    "emailChangeApplied": {
+      "title": "Kirjautumisosoite vaihdettu",
+      "body": "Tilisi kirjautumisosoite on nyt {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Kohteen {host} asiantuntijatarkistus alkoi",
+      "body": "{retest, select, yes {Kohteen {host} {name}-testisi maksuton uusintatesti} other {Kohteen {host} {name}-testisi}} on valmis ja sen raportti on sinetöity raporttiavaimellesi. Tiimimme jäsen käy nyt läpi löydöksiä ennen kuin raportti julkaistaan sinulle. Saat viestin raportin avauskoodilla, kun se julkaistaan."
+    },
+    "deepReviewReleased": {
+      "title": "Raportti julkaistu tarkistuksen jälkeen: {host}",
+      "body": "Tiimimme jäsen on käynyt läpi löydökset, jotka koskevat {retest, select, yes {kohteen {host} {name}-testisi maksutonta uusintatestiä} other {kohteen {host} {name}-testiäsi}}, ja raportti on julkaistu sinulle. Avauskoodi tulee sähköpostilla. Jos haluat käydä raportin läpi kanssamme, varaa puhelu testin sivulta."
+    },
+    "retestQueued": {
+      "title": "Uusintatesti jonossa",
+      "body": "Kohteen {host} maksuton uusintatestisi on jonossa. {queue} Se on {name}-testiisi sisältyvä uusintatesti{hasDay, select, yes {, joka valmistui {day}} other {}}, joten mitään ei varata eikä veloiteta. Ilmoitamme, kun ajo alkaa."
+    },
+    "walletActionTopup": {
+      "title": "Saldo lisätty",
+      "body": "Saldollesi lisättiin {amount}. Käyttämätön saldo vanhenee 42 päivän jälkeen."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Osoitteeseesi lähettämämme viesti ilmoitettiin ei-toivotuksi",
+      "body": "Lopetimme viestien lähettämisen osoitteeseen {address}: kirjautumislinkit, koodit ja ilmoitukset eivät enää tavoita sitä. Jos se oli virhe, kirjoita osoitteeseen {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} ilmoitti viestimme ei-toivotuksi",
+      "body": "Emme lähetä siihen osoitteeseen enää viestejä. Käytä verkkotunnuksen omistajuuden todistamiseen vain hallitsemaasi postilaatikkoa."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "Osoitteeseesi lähetetty viesti palautui",
+      "body": "Osoitteeseen {address} lähetetty viesti palautui perillemenemättömänä, joten lopetimme lähettämisen sinne. Kirjautumislinkit ja koodit eivät tavoita sinua siellä. Kirjoita osoitteeseen {support} toimivasta osoitteesta."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "Osoitteeseen {address} lähetetty viesti palautui",
+      "body": "Postilaatikko ei hyväksy viestejämme, joten se ei saa meiltä enää viestejä. Valitse toinen postilaatikko tai muu varmennustapa."
+    },
+    "emailDeliveryFailed": {
+      "title": "Viestiä osoitteeseen {address} ei toimitettu",
+      "body": "Vastaanottava postipalvelin ei ottanut sitä vastaan tällä kertaa. Jos siinä oli koodi, pyydä uusi."
+    },
+    "orderQueued": {
+      "title": "Arviointi jonossa",
+      "body": "{paid, select, yes {Maksusi {amount} on vastaanotettu. } other {}}{host} on jonossa. {queue, select, held {Tämä ajo on keskeytetty väärinkäyttötiimimme tarkistuksen ajaksi. Se säilyttää varauksensa eikä sitä veloiteta odotuksen aikana.} parked {Tämä ajo odottaa verkkotunnuksensa uutta omistajuustodistusta. Se säilyttää paikkansa jonossa 7 päivän ajan.} blockedKey {Tämä ajo ei voi vielä alkaa: tililläsi ei ole raportin tunnuslausetta, ja raportti on sinetöitävä sille. Aseta tunnuslause, niin ajo alkaa itsestään. Ilman sitä ajo perutaan 7 päivän kuluttua veloituksetta.} blockedProof {Emme juuri nyt voineet tarkistaa verkkotunnuksen omistajuustodistusta ja yritämme uudelleen. Ajo säilyttää paikkansa ja alkaa, kun tarkistus taas toimii.} waiting {Odotetaan työprosessia.} offline {Sijainti {position}/{total} jonossa. Arvioitu alku: ei tiedossa, kun skanneri on offline-tilassa. Paikkasi säilyy.} soon {Sijainti {position}/{total} jonossa. Arvioitu alku: heti kun työprosessi ottaa sen, yleensä minuutin sisällä.} other {Sijainti {position}/{total} jonossa. Arvioitu alku: {eta} kuluttua.}} Ilmoitamme, kun ajo alkaa."
+    },
+    "orderFailed": {
+      "title": "Kohteen {host} {test}-testiä ei voitu aloittaa",
+      "body": "Maksusi {amount} on saldollasi. {reason, select, domain {Verkkotunnus ei ole enää varmennettu tilillesi.} expired {Verkkotunnuksen omistajuustodistus on vanhentunut. Varmenna verkkotunnus ensin uudelleen.} hold {Väärinkäyttötiimimme tarkistaa tiliäsi tai tätä verkkotunnusta, joten uutta testiä ei voi aloittaa ennen kuin tarkistus on päättynyt.} key {Tililläsi ei ole raportin tunnuslausetta, joten raporttia ei ole mille sinetöidä. Aseta se ensin.} deletion {Tilisi on ajastettu poistettavaksi. Peru poisto ensin Tili-sivulla.} balance {Tämän maksun saldo käytettiin toiseen testiin ennen kuin tämä ehdittiin asettaa jonoon.} refunded {Maksu hyvitettiin ennen kuin testi ehdittiin asettaa jonoon.} other {Jokin meni vikaan meidän päässämme jonoon asettamisessa.}} Kun asia on ratkaistu, aloita testi uudelleen kohdasta Uusi arviointi: se käyttää silloin saldoasi, etkä maksa uudelleen."
+    },
+    "paymentTopup": {
+      "title": "Saldo lisätty",
+      "body": "Saldollesi lisättiin {amount}. Käyttämätön saldo vanhenee 42 päivän jälkeen."
+    },
+    "paymentCreditRemoved": {
+      "title": "Saldoa poistettu",
+      "body": "Saldostasi poistettiin {amount} käyttämätöntä saldoa."
+    },
+    "walletExpired": {
+      "title": "Saldo vanhentui",
+      "body": "{amount} käyttämätöntä saldoa ylitti 42 päivää ja poistettiin saldostasi."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Saldo vanhenee # päivässä} other {Saldo vanhenee # päivässä}}",
+      "body": "{amount} ennakkoon maksetusta saldostasi vanhenee {date}. Aseta arviointi jonoon ennen sitä käyttääksesi sen."
+    },
+    "walletRefundFailed": {
+      "title": "Hyvitystä ei voitu lähettää",
+      "body": "Summaa {amount} ei voitu palauttaa kortillesi.{back, select, yes { {restored} on palautettu saldollesi.} other {}} Lähetä sähköpostia osoitteeseen {support}, niin järjestämme toisen tavan."
+    },
+    "walletRefundSent": {
+      "title": "Hyvitys lähetetty",
+      "body": "{amount} käyttämätöntä saldoa on matkalla takaisin kortillesi{vat, select, yes {, {card} siitä maksamasi ALV mukaan lukien} other {}}. Pankkisi päättää, kuinka nopeasti se näkyy."
+    },
+    "walletPaymentRefunded": {
+      "title": "Maksu hyvitetty",
+      "body": "Latauksesta hyvitettiin kortillesi {card}. Saldostasi poistettiin {removed} käyttämätöntä saldoa."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Puhtaan tuloksen hyvitys lisätty",
+      "body": "Tarkistimme arviointisi puhtaan tuloksen. {amount} hyvitettiin takaisin saldollesi."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Puhtaan tuloksen hyvitystä ei myönnetty",
+      "body": "Tarkistimme arviointisi puhtaan tuloksen emmekä myöntäneet {amount} hyvitystä. Lähetä sähköpostia osoitteeseen {support}, niin käymme sen läpi kanssasi."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Tuki lisäsi saldollesi {amount}",
+      "body": "Tukitiimimme lisäsi saldollesi {amount}. Sitä voi käyttää 42 päivän ajan. Annettu syy: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Tuki poisti saldostasi {amount}",
+      "body": "Tukitiimimme poisti saldostasi {amount}. Annettu syy: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Raportti vedetty pois: {host}",
+      "body": "Väärinkäyttötiimimme veti pois kohteen {host} arviointisi sinetöidyn raportin{finished, select, yes {, valmistunut {date}} other {}}. Sinetöity tiedosto ja sen toimituskoodit on poistettu, joten raporttia ei voi enää avata. Syy: {why} Kysymykset tästä: {support}."
+    },
+    "runCancelled": {
+      "title": "Kohteen {host} arviointi peruttu"
+    },
+    "runInconclusive": {
+      "title": "Kohteen {host} arviointi ei tuottanut selvää tulosta"
+    },
+    "runFailed": {
+      "title": "Kohteen {host} arviointi epäonnistui"
+    },
+    "runRestarted": {
+      "title": "Kohteen {host} arviointisi käynnistetään uudelleen",
+      "body": "Ajosi keskeytyi meidän päässämme ennen kuin se valmistui. Se on takaisin jonossa uudempien ajojen edellä ja alkaa alusta. Keskeytynyttä yritystä ei veloiteta."
+    },
+    "runCancelRequested": {
+      "title": "Peruutusta pyydetty: {host}",
+      "body": "Työprosessia on pyydetty pysähtymään. Tähän mennessä tehty työ veloitetaan, ja loput varauksesta vapautetaan heti, kun se vahvistaa, viimeistään kymmenessä minuutissa."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Peruutusta pyydetty: {host}",
+      "body": "Työprosessia on pyydetty pysähtymään, ja uusintatesti päättyy heti, kun se vahvistaa, viimeistään kymmenessä minuutissa. Uusintatesti on maksuton, joten mitään ei veloiteta."
+    },
+    "runHold": {
+      "title": "Kohteen {host} arviointisi on keskeytetty tarkistuksen ajaksi",
+      "body": "Väärinkäyttötiimimme selvittää tätä ajoa. Skanneria on pyydetty pysähtymään, ja ajo palaa jonoon, jossa se odottaa tarkistuksen päättymistä. Keskeytynyttä yritystä ei veloiteta, ja saldosi varaus pysyy voimassa. Kysymykset: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Kohteen {host} arviointisi on keskeytetty tarkistuksen ajaksi",
+      "body": "Väärinkäyttötiimimme selvittää tätä ajoa. Skanneria on pyydetty pysähtymään, ja ajo palaa jonoon, jossa se odottaa tarkistuksen päättymistä. Keskeytynyttä yritystä ei veloiteta. Kysymykset: {support}."
+    },
+    "runKill": {
+      "title": "Kohteen {host} arviointisi on pysäytetty tarkistusta varten",
+      "body": "Väärinkäyttötiimimme on pysäyttänyt tämän ajon. Se päättyy kymmenen minuutin kuluessa eikä ala uudelleen. Saat viestin, kun se on päättynyt, ja siinä veloitettu summa. Kysymykset: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Kohteen {host} arviointisi on keskeytetty tarkistuksen ajaksi",
+      "body": "Väärinkäyttötiimimme selvittää tätä ajoa ennen sen alkamista. Se säilyttää paikkansa jonossa ja varauksensa, eikä mitään veloiteta odotuksen aikana. Voit perua sen maksutta. Kysymykset: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Kohteen {host} arviointisi on taas jonossa",
+      "body": "Tarkistus on valmis ja ajo säilyttää paikkansa jonossa. Se alkaa, kun on sen vuoro."
+    },
+    "runBackAfterVerification": {
+      "title": "Kohteen {host} arviointisi on taas jonossa",
+      "body": "Verkkotunnus on taas varmennettu. Ajo säilytti paikkansa jonossa ja alkaa, kun on sen vuoro."
+    },
+    "runVerificationNeeded": {
+      "title": "Varmenna {host} uudelleen aloittaaksesi arvioinnin"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Ohjaa {host} julkiseen osoitteeseen aloittaaksesi arvioinnin"
+    },
+    "runReportKeyMissing": {
+      "title": "Aseta raportin tunnuslause aloittaaksesi kohteen {host} arvioinnin",
+      "body": "Ajosi on seuraavana vuorossa, mutta se ei voi alkaa: raportti on sinetöitävä raporttiavaimellesi, eikä sellaista ole. Aseta tunnuslause, niin ajo alkaa itsestään. Ilman sitä ajo perutaan 7 päivän kuluttua veloituksetta."
+    },
+    "runStarted": {
+      "title": "Arviointisi alkoi"
+    },
+    "runBriefing": {
+      "title": "Tilannepäivitys {seq} valmis: {host}",
+      "body": "{count, plural, one {# löydös} other {# löydöstä}} tähän mennessä, {pct} % budjetista käytetty. Avaa arviointi nähdäksesi nykyisen tilannekuvan. Tilannepäivitykset ovat alustavia."
+    },
+    "runFinishedNoCode": {
+      "title": "Ajo valmis: {host}",
+      "body": "Arviointi on valmis ja sen raportti on sinetöity. Toimituskoodia ei voitu juuri nyt lähettää. Avaa ajo ja valitse Lähetä minulle uusi koodi."
+    },
+    "verificationVerified": {
+      "title": "{host} varmennettu"
+    },
+    "verificationRevoked": {
+      "title": "Kohteen {host} varmennus peruttiin"
+    },
+    "verificationExpired": {
+      "title": "Kohteen {host} varmennus on vanhentunut"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {Kohteen {host} varmennus vanhenee # päivässä} other {Kohteen {host} varmennus vanhenee # päivässä}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Kohteen {host} postilaatikkokoodit on keskeytetty",
+      "body": "Kohteelle {host} syötettiin {tries} väärää koodia 24 tunnin sisällä, joten sen postilaatikkokoodit on keskeytetty {until} asti kaikilla tileillä. Joku saattaa arvata koodeja. Voit edelleen varmentaa DNS-tietueella, tiedostolla tai meta-tagilla, ja Verkkotunnukset-sivulla voit poistaa postilaatikkokoodit kokonaan käytöstä kohteelta {host}."
+    },
+    "verificationManualReceived": {
+      "title": "Allekirjoitettu valtuutus vastaanotettu: {host}",
+      "body": "Henkilökuntamme vahvistaa allekirjoittajan erillisen kanavan kautta ennen päätöstä. Saat ilmoituksen ja sähköpostin, kun asia on päätetty."
+    },
+    "verificationManualRejected": {
+      "title": "Kohteen {host} allekirjoitettua valtuutusta ei hyväksytty",
+      "body": "Henkilökuntamme tarkisti kohteelle {host} lataamasi allekirjoitetun valtuutuksen eikä hyväksynyt sitä. Syy: {note}{period, select, yes {.} other {}} Voit ladata uuden asiakirjan tai todistaa hallinnan DNS-tietueella, sivuston tiedostolla, meta-tagilla tai rooliosoitteella."
+    },
+    "reportKeyReplaced": {
+      "title": "Raporttiavaimesi vaihdettiin",
+      "body": "Uudet raportit sinetöidään uudelle avaimelle. Aiemmin sinetöidyt raportit pysyvät sinetöityinä vanhalle avaimelle ja aukeavat vanhalla tunnuslauseella. Jos et tehnyt tätä, ota heti yhteyttä tukeen."
+    },
+    "reportReady": {
+      "title": "Sinetöity raportti valmis: {host}",
+      "body": "Ajo {runId} on sinetöity. Käytä sähköpostilla lähetettyä 48 tunnin koodia ja pura sitten salaus raportin tunnuslauseella."
+    },
+    "reportReissued": {
+      "title": "Uusi toimituskoodi: {host}",
+      "body": "Ajo {runId} on sinetöity. Käytä sähköpostilla lähetettyä 48 tunnin koodia ja pura sitten salaus raportin tunnuslauseella."
+    },
+    "deliveryLocked": {
+      "title": "Toimituskoodi lukittu: {host}",
+      "body": "Kohteen {host} raportin toimituskoodi syötettiin väärin {attempts} kertaa, eikä se enää toimi. Itse sinetöity raportti on koskematon. Pyydä uusi koodi ajon sivulta: se tulee uuden linkin kanssa, joten vanhasta linkistä ei ole kenellekään hyötyä. Jos väärät koodit eivät olleet sinun, jollakulla muulla on vanha linkki. Ilman koodia ja tunnuslausettasi hän ei voinut avata mitään."
+    },
+    "reportKeyNeeded": {
+      "title": "Aseta raportin tunnuslause",
+      "body": "Kohteen {host} arviointi on valmis. Aseta raportin tunnuslause, niin raportti sinetöidään heti uudelle avaimellesi."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Tämä ajo on keskeytetty väärinkäyttötiimimme tarkistuksen ajaksi. Se säilyttää varauksensa eikä sitä veloiteta odotuksen aikana.",
+      "parked": "Tämä ajo odottaa verkkotunnuksensa uutta omistajuustodistusta. Se säilyttää paikkansa jonossa 7 päivän ajan.",
+      "blockedKey": "Tämä ajo ei voi vielä alkaa: tililläsi ei ole raportin tunnuslausetta, ja raportti on sinetöitävä sille. Aseta tunnuslause, niin ajo alkaa itsestään. Ilman sitä ajo perutaan 7 päivän kuluttua veloituksetta.",
+      "blockedProof": "Emme juuri nyt voineet tarkistaa verkkotunnuksen omistajuustodistusta ja yritämme uudelleen. Ajo säilyttää paikkansa ja alkaa, kun tarkistus taas toimii.",
+      "waiting": "Odotetaan työprosessia.",
+      "place": "Sijainti {position}/{total} jonossa.",
+      "offline": "{place} Arvioitu alku: ei tiedossa, kun skanneri on offline-tilassa. Paikkasi säilyy.",
+      "soon": "{place} Arvioitu alku: heti kun työprosessi ottaa sen, yleensä minuutin sisällä.",
+      "eta": "{place} Arvioitu alku: {eta} kuluttua."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minuutti} other {# minuuttia}}",
+      "hour": "{value, plural, one {# tunti} other {# tuntia}}",
+      "day": "{value, plural, one {# päivä} other {# päivää}}",
+      "minuteRange": "{low}–{value, plural, one {# minuutti} other {# minuuttia}}",
+      "hourRange": "{low}–{value, plural, one {# tunti} other {# tuntia}}",
+      "dayRange": "{low}–{value, plural, one {# päivä} other {# päivää}}",
+      "range": "{low}–{high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Verkkotunnus ei ole enää varmennettu tilillesi.",
+      "expired": "Verkkotunnuksen omistajuustodistus on vanhentunut. Varmenna verkkotunnus ensin uudelleen.",
+      "hold": "Väärinkäyttötiimimme tarkistaa tiliäsi tai tätä verkkotunnusta, joten uutta testiä ei voi aloittaa ennen kuin tarkistus on päättynyt.",
+      "key": "Tililläsi ei ole raportin tunnuslausetta, joten raporttia ei ole mille sinetöidä. Aseta se ensin.",
+      "deletion": "Tilisi on ajastettu poistettavaksi. Peru poisto ensin Tili-sivulla.",
+      "balance": "Tämän maksun saldo käytettiin toiseen testiin ennen kuin tämä ehdittiin asettaa jonoon.",
+      "refunded": "Maksu hyvitettiin ennen kuin testi ehdittiin asettaa jonoon.",
+      "error": "Jokin meni vikaan meidän päässämme jonoon asettamisessa."
+    },
+    "testFallback": "testi"
+  },
+  "tax": {
+    "vat": "{subtotal} + ALV {tax}",
+    "reverseCharge": "{subtotal}, ALV käännetty verovelvollisuus",
+    "none": "{subtotal}, ei ALV:tä"
+  },
+  "report": {
+    "untitledFinding": "Nimetön löydös",
+    "endpointMissing": "Päätepistettä ei kirjattu",
+    "statusMissing": "tilaa ei kirjattu",
+    "noFindings": "Tälle ajolle ei kirjattu löydöksiä.",
+    "threshold": "{pct} %:n kynnys",
+    "noBriefings": "Tilannepäivityksiä ei julkaistu.",
+    "htmlTitle": "Sinetöity arviointiraportti | {host}",
+    "brand": "hackmywebsite.ai / demoraportti",
+    "runLine": "Ajo {runId}",
+    "price": "Hinta",
+    "charged": "Veloitettu",
+    "findings": "Löydökset",
+    "progressUpdates": "Tilannepäivitykset",
+    "demoNote": "Demoraportti paikallisesta esikatselusta, kirjoitettu testilöydöksistä. Se sinetöitiin raporttiavaimellesi ja sen salaus purettiin selaimessasi tunnuslauseellasi.",
+    "findingsHint": "Tilannekuva ajon lopussa",
+    "progressHint": "Julkaistu ajon aikana",
+    "foot": "Luotu hackmywebsite.ai:n paikallisessa esikatselussa. Oikean arviointiraportin kirjoittaa ja sinetöi työprosessi, ja se sisältää todisteet jokaisesta löydöksestä."
+  }
+}

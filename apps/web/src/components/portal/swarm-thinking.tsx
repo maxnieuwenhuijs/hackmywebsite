@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { isOpenStatus } from "@/lib/assessments";
 import { getSwarmAgent, SWARM_AGENTS, type SwarmThought } from "@/lib/swarm-agents";
+import { useFormat, useT } from "@/i18n/client";
 
 const POLL_MS = 3_500;
 /** After a run ends the page keeps looking a little longer: the delivery code is made a moment later. */
@@ -40,6 +41,8 @@ export function SwarmThinking({
   initialVersion: string;
 }) {
   const router = useRouter();
+  const t = useT("portal.swarm");
+  const f = useFormat();
   const [thoughts, setThoughts] = useState(initialThoughts);
   const [total, setTotal] = useState(initialTotal);
   const [status, setStatus] = useState(initialStatus);
@@ -112,33 +115,33 @@ export function SwarmThinking({
   const warningChip = (
     <span className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-red-300 bg-red-50 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-[0.06em] text-red-700">
       <Icon name="warning" size={12} />
-      warning
+      {t("warning")}
     </span>
   );
 
   return (
-    <section className="overflow-hidden rounded-[2px] border border-slate-200 bg-white text-slate-900" aria-label="Swarm thinking">
+    <section className="overflow-hidden rounded-[2px] border border-slate-200 bg-white text-slate-900" aria-label={t("title")}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3.5 sm:px-5">
         <div className="flex items-center gap-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-blue-700">
             <Icon name="psychology" size={18} />
           </span>
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Swarm thinking</h2>
-            <p className="mt-0.5 text-[11px] text-slate-500">Curated operator notes, not raw model reasoning.</p>
+            <h2 className="text-sm font-semibold text-slate-900">{t("title")}</h2>
+            <p className="mt-0.5 text-[11px] text-slate-500">{t("subtitle")}</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
-            {total} note{total === 1 ? "" : "s"}
+            {t("notes", { count: total })}
           </span>
           {live ? (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-slate-600">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-              live
+              {t("live")}
             </span>
           ) : (
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">archive</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">{t("archive")}</span>
           )}
           {latest?.important ? warningChip : null}
           <button
@@ -147,7 +150,7 @@ export function SwarmThinking({
             onClick={() => setOpen((current) => !current)}
             aria-expanded={open}
           >
-            {open ? "Collapse" : "Expand"}
+            {open ? t("collapse") : t("expand")}
           </button>
         </div>
       </div>
@@ -163,19 +166,19 @@ export function SwarmThinking({
             ))}
             <span className="ml-auto inline-flex items-center gap-1.5 text-red-700">
               <Icon name="warning" size={12} />
-              warning label
+              {t("warningLabel")}
             </span>
           </div>
 
           {thoughts.length === 0 ? (
             <div className="px-4 py-10 text-center text-slate-500 sm:px-5">
-              <p className="text-sm">{live ? "Waiting for the first notes from the swarm." : "No notes were recorded for this run."}</p>
+              <p className="text-sm">{live ? t("waiting") : t("empty")}</p>
             </div>
           ) : (
             <div className="max-h-[420px] divide-y divide-slate-100 overflow-y-auto">
               {total > thoughts.length ? (
                 <p className="px-4 py-2 text-[11px] text-slate-400 sm:px-5">
-                  Showing the latest {thoughts.length} of {total} notes.
+                  {t("showing", { shown: thoughts.length, total })}
                 </p>
               ) : null}
               {thoughts.map((thought) => {
@@ -191,13 +194,13 @@ export function SwarmThinking({
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className={`text-xs font-semibold uppercase tracking-[0.06em] ${agent.lightText}`}>{agent.name}</span>
-                        <span className="font-mono text-[10px] text-slate-500">{agent.role}</span>
+                        <span className="font-mono text-[10px] text-slate-500">{t(`roles.${agent.id}`)}</span>
                         {thought.tag && !(thought.important && thought.tag === "warning") ? (
                           <span className={`rounded-[2px] border px-1.5 py-0.5 text-xs font-semibold uppercase tracking-[0.06em] ${agent.lightChip}`}>{thought.tag}</span>
                         ) : null}
                         {thought.important ? warningChip : null}
                         <time className="ml-auto font-mono text-[9px] text-slate-400" dateTime={thought.createdAt}>
-                          {new Date(thought.createdAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+                          {f.time(thought.createdAt, { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
                         </time>
                       </div>
                       <p
@@ -214,7 +217,7 @@ export function SwarmThinking({
             </div>
           )}
 
-          {live ? <p className="border-t border-slate-100 px-4 py-2 text-[10px] text-slate-400 sm:px-5">Updates every few seconds while the run is open.</p> : null}
+          {live ? <p className="border-t border-slate-100 px-4 py-2 text-[10px] text-slate-400 sm:px-5">{t("updates")}</p> : null}
         </div>
       ) : (
         <button
@@ -237,13 +240,13 @@ export function SwarmThinking({
               </span>
             </>
           ) : (
-            <span className="flex-1 text-xs text-slate-500">{live ? "Waiting for the first notes from the swarm." : "No notes were recorded for this run."}</span>
+            <span className="flex-1 text-xs text-slate-500">{live ? t("waiting") : t("empty")}</span>
           )}
-          <span className="ml-auto shrink-0 text-[11px] text-slate-500">Read notes</span>
+          <span className="ml-auto shrink-0 text-[11px] text-slate-500">{t("read")}</span>
         </button>
       )}
 
-      {error ? <p className="border-t border-slate-100 px-4 py-2 text-[11px] text-slate-500 sm:px-5">The live feed could not be refreshed. It tries again by itself.</p> : null}
+      {error ? <p className="border-t border-slate-100 px-4 py-2 text-[11px] text-slate-500 sm:px-5">{t("error")}</p> : null}
     </section>
   );
 }

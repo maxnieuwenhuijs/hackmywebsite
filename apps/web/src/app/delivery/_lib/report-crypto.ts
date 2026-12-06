@@ -249,6 +249,8 @@ export type PassphraseStrength = {
   ok: boolean;
   /** 0 too weak, 1 acceptable, 2 good, 3 strong. */
   level: 0 | 1 | 2 | 3;
+  /** Which hint applies, for a translated one (portal.reportKey.setup.strength.hint.<code>). */
+  code: "short" | "repetitive" | "pattern" | "guessable" | "sequence" | "more" | "acceptable" | "good" | "strong";
   label: string;
   hint: string;
 };
@@ -261,26 +263,26 @@ const WEAK_WORDS = ["password", "passphrase", "passwort", "wachtwoord", "qwerty"
  * The check runs in the browser only. The server never sees the passphrase.
  */
 export function passphraseStrength(passphrase: string): PassphraseStrength {
-  const weak = (hint: string): PassphraseStrength => ({ ok: false, level: 0, label: "Too weak", hint });
+  const weak = (hint: string, code: PassphraseStrength["code"]): PassphraseStrength => ({ ok: false, level: 0, label: "Too weak", hint, code });
   const characters = [...passphrase];
-  if (characters.length < MIN_PASSPHRASE_LENGTH) return weak("Use at least 12 characters. A longer phrase is better.");
+  if (characters.length < MIN_PASSPHRASE_LENGTH) return weak("Use at least 12 characters. A longer phrase is better.", "short");
   if (new Set(characters.map((character) => character.toLowerCase())).size < 6) {
-    return weak("Too repetitive. Use several different words.");
+    return weak("Too repetitive. Use several different words.", "repetitive");
   }
-  if (/^(.{1,10})\1+$/s.test(passphrase)) return weak("That repeats one short pattern. Use several different words.");
+  if (/^(.{1,10})\1+$/s.test(passphrase)) return weak("That repeats one short pattern. Use several different words.", "pattern");
 
   // What is left once the obvious words, digits and punctuation are taken away?
   let rest = passphrase.toLowerCase();
   for (const word of WEAK_WORDS) rest = rest.split(word).join("");
   rest = rest.replace(/[^a-z\u00c0-\uffff]/g, "");
-  if (rest.length < 6) return weak("Too easy to guess. Use a few unrelated words instead of a common word with numbers.");
+  if (rest.length < 6) return weak("Too easy to guess. Use a few unrelated words instead of a common word with numbers.", "guessable");
 
   let steps = 0;
   for (let index = 1; index < characters.length; index++) {
     const distance = Math.abs(characters[index].charCodeAt(0) - characters[index - 1].charCodeAt(0));
     if (distance <= 1) steps += 1;
   }
-  if (steps / (characters.length - 1) > 0.6) return weak("That is a keyboard or counting sequence. Use several different words.");
+  if (steps / (characters.length - 1) > 0.6) return weak("That is a keyboard or counting sequence. Use several different words.", "sequence");
 
   // A rough upper bound: the size of the alphabet in use, per character. A space
   // between words counts as one more symbol, not as "uses punctuation".
@@ -291,10 +293,10 @@ export function passphraseStrength(passphrase: string): PassphraseStrength {
   if (/ /.test(passphrase)) pool += 1;
   if (/[^a-zA-Z0-9 ]/.test(passphrase)) pool += 32;
   const bits = characters.length * Math.log2(Math.max(pool, 2));
-  if (bits < 60) return weak("Add more characters or another word.");
-  if (bits < 80) return { ok: true, level: 1, label: "Acceptable", hint: "It will do. One more word makes it much stronger." };
-  if (bits < 110) return { ok: true, level: 2, label: "Good", hint: "A good length. Keep it in a password manager." };
-  return { ok: true, level: 3, label: "Strong", hint: "A strong passphrase. Keep it in a password manager." };
+  if (bits < 60) return weak("Add more characters or another word.", "more");
+  if (bits < 80) return { ok: true, level: 1, label: "Acceptable", hint: "It will do. One more word makes it much stronger.", code: "acceptable" };
+  if (bits < 110) return { ok: true, level: 2, label: "Good", hint: "A good length. Keep it in a password manager.", code: "good" };
+  return { ok: true, level: 3, label: "Strong", hint: "A strong passphrase. Keep it in a password manager.", code: "strong" };
 }
 
 // ---------------------------------------------------------------- recovery kit

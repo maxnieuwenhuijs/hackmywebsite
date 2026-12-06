@@ -262,13 +262,35 @@ function cleanParagraphs(paragraphs: string[]): string[] {
     .filter(Boolean);
 }
 
+/**
+ * The fixed words of the house template, in the recipient's language. English is the default, so the
+ * unit tests and staff mail need nothing. email-sender.ts fills these from messages (emails.layout.*).
+ */
+export type MailChrome = {
+  /** The html lang attribute. */
+  lang: string;
+  about: string;
+  /** The contact line, already filled in. */
+  contact: (brand: MailBrand) => string;
+  buttonHelp: string;
+};
+
 function contactLine(brand: MailBrand): string {
   const where = brand.abuseUrl ? `${brand.abuseEmail} or ${brand.abuseUrl}` : brand.abuseEmail;
   return `Questions: ${brand.supportEmail}. Did not expect this mail, or seeing traffic you did not ask for? ${where}`;
 }
 
+export const ENGLISH_CHROME: MailChrome = {
+  lang: "en",
+  about: ABOUT,
+  contact: contactLine,
+  buttonHelp: "Button not working? Copy this link into your browser:",
+};
+
 /** The house template. Returns both parts; every dynamic value is escaped. */
-export function renderEmail(content: MailContent, brand: MailBrand): { html: string; text: string } {
+export function renderEmail(content: MailContent, brand: MailBrand, chrome: MailChrome = ENGLISH_CHROME): { html: string; text: string } {
+  const about = chrome.about;
+  const contact = chrome.contact(brand);
   const title = String(content.title ?? "").trim();
   const paragraphs = cleanParagraphs(content.paragraphs);
   const code = content.code && String(content.code.value ?? "").trim() ? content.code : null;
@@ -289,11 +311,11 @@ export function renderEmail(content: MailContent, brand: MailBrand): { html: str
       // A mail link is not pasted into a browser: the mail that carries one names its address in the text.
       (/^mailto:/i.test(cta.href)
         ? ""
-        : `<p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">Button not working? Copy this link into your browser:<br><span style="word-break:break-all;color:${BODY}">${escapeHtml(cta.href)}</span></p>`)
+        : `<p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">${escapeHtml(chrome.buttonHelp)}<br><span style="word-break:break-all;color:${BODY}">${escapeHtml(cta.href)}</span></p>`)
     : "";
 
   const html =
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title></head>` +
+    `<!doctype html><html lang="${escapeHtml(chrome.lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title></head>` +
     `<body style="margin:0;padding:0;background:${SURFACE};font-family:${FONT};color:${INK}">` +
     `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:${SURFACE}"><tr><td align="center" style="padding:32px 16px">` +
     `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px"><tr><td style="text-align:left">` +
@@ -305,8 +327,8 @@ export function renderEmail(content: MailContent, brand: MailBrand): { html: str
     rest.map(paragraphHtml).join("") +
     ctaHtml +
     `</div>` +
-    `<p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">${escapeHtml(ABOUT)}</p>` +
-    `<p style="margin:8px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">${escapeHtml(contactLine(brand))}</p>` +
+    `<p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">${escapeHtml(about)}</p>` +
+    `<p style="margin:8px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">${escapeHtml(contact)}</p>` +
     `</td></tr></table></td></tr></table></body></html>`;
 
   const lines: string[] = [];
@@ -315,15 +337,27 @@ export function renderEmail(content: MailContent, brand: MailBrand): { html: str
   lines.push(title, "");
   for (const paragraph of paragraphs) lines.push(paragraph, "");
   if (cta) lines.push(`${cta.label}: ${cta.href}`, "");
-  lines.push("--", ABOUT, contactLine(brand));
+  lines.push("--", about, contact);
   const text = lines.join("\n");
 
   return { html, text };
 }
 
 /** The sign-in mail. The link is the only secret in it and is never stored. */
-export function signInMail(input: { url: string; minutes?: number }): { subject: string; content: MailContent } {
+export function signInMail(input: {
+  url: string;
+  minutes?: number;
+  /** Translator scoped to emails.signIn for another language. Left out: the English text below. */
+  t?: (key: string, values?: Record<string, string | number>) => string;
+}): { subject: string; content: MailContent } {
   const minutes = input.minutes ?? SIGN_IN_LINK_MINUTES;
+  const t = input.t;
+  if (t) {
+    return {
+      subject: t("subject"),
+      content: { title: t("title"), paragraphs: [t("body", { minutes }), t("ignore")], cta: { label: t("cta"), href: input.url } },
+    };
+  }
   return {
     subject: "Your sign-in link for hackmywebsite.ai",
     content: {

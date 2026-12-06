@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Matote mūsų srautą? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai testuoja svetaines tik tiems savininkams, kurie įrodė, kad valdo domeną. Jei mūsų skeneris netikėtai pasirodo jūsų žurnaluose, praneškite čia ir mes sustabdysime testą.",
+    "principles": {
+      "ownership": {
+        "title": "Tik su nuosavybės įrodymu",
+        "text": "Domeną vertiname tik tada, kai jo savininkas įrodo, kad jį valdo: DNS įrašu, failu svetainėje, meta žyma, kodu, išsiųstu į domeno funkcinę pašto dėžutę, arba pasirašytu leidimu. Tai dar kartą patikriname testui prasidedant ir saugome šį įrašą apie kiekvieną testą."
+      },
+      "disruption": {
+        "title": "Jokių trikdžių",
+        "text": "Mūsų taisyklės kiekvienam vertinimui: jokių paslaugos trikdymo atakų, jokių apkrovos testų ir nieko, kas keistų duomenis be aiškaus savininko sutikimo."
+      },
+      "source": {
+        "title": "Vienas atpažįstamas šaltinis",
+        "text": "Vertinimams priskiriami šiame puslapyje nurodyti adresai, todėl galite mus atpažinti, įtraukti į leidžiamųjų sąrašą arba užblokuoti."
+      }
+    },
+    "include": {
+      "ip": "Matytas šaltinio IP adresas",
+      "time": "Laikas, su laiko juosta",
+      "host": "Pasiektas serveris arba URL",
+      "log": "Viena ar dvi žurnalo eilutės, jei galite jomis pasidalyti"
+    },
+    "eyebrow": "Piktnaudžiavimo tarnyba",
+    "title": "Matote srautą iš hackmywebsite.ai?",
+    "intro": "Testuojame svetaines jų savininkų prašymu. Jei mūsų skeneris pasirodo jūsų žurnaluose ir to nesitikėjote, praneškite mums. Galime nedelsiant liepti testą sustabdyti, tada jis baigiasi maždaug per dešimt minučių, ir pasakome, pagal kokį leidimą jis vyko.",
+    "whatToSend": "Ką mums atsiųsti",
+    "whatNext": "Kas bus toliau",
+    "step1": "Patvirtiname, kad gavome jūsų žinutę. Mūsų tikslas: per vieną valandą.",
+    "step2": "Kol aiškinamės, sustabdome atitinkamą testą arba sulaikome jį prieš pradedant.",
+    "step3": "Atsakome pateikdami to serverio leidimo įrašą ir testo laiko langą arba patvirtiname, kad srautas buvo ne mūsų.",
+    "howWeWork": "Kaip dirbame",
+    "addresses": "Mūsų skenerio adresai",
+    "rangesIntro": "Vertinimo srautas ateina tik iš šių diapazonų. Ar užsakėte testą? Įtraukite juos į savo ugniasienės ar WAF leidžiamųjų sąrašą, kad vertinimas nebūtų nutrauktas.",
+    "range": "Diapazonas",
+    "reverseDns": "Atvirkštinis DNS",
+    "region": "Regionas",
+    "notSet": "nenustatyta",
+    "noRanges": "Mūsų dedikuotas skenerio diapazonas bus paskelbtas šiame puslapyje prieš prasidedant pirmajam gamybiniam vertinimui.",
+    "ordered": "Ar užsakėte šį vertinimą?",
+    "orderedText": "Stebėkite testą tiesiogiai portale. Matysite, ką daro agentai ir kada ataskaita užantspauduojama.",
+    "openPortal": "Atidaryti portalą"
+  },
+  "languagePicker": {
+    "label": "Kalba: {language}",
+    "list": "Pasirinkite kalbą",
+    "search": "Ieškoti kalbos",
+    "none": "Kalba nerasta"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Fiksuotos kainos jums priklausančios svetainės saugumo testai, kuriuos atlieka specializuoti agentai. Gaukite įrodymais pagrįstas išvadas ir užantspauduotą ataskaitą, kurią galite atidaryti tik jūs.",
+    "ogDescription": "Agentų atliekami saugumo vertinimai už fiksuotą paketo kainą, su patvirtinta nuosavybe ir užantspauduota ataskaita, pristatoma su 48 valandų kodu."
+  },
+  "footer": {
+    "tagline": "Tik leistini vertinimai. Nuosavybė patikrinama prieš pradedant testą.",
+    "pricing": "Kainos",
+    "start": "Pradėti",
+    "signIn": "Prisijungti",
+    "reportAbuse": "Pranešti apie piktnaudžiavimą",
+    "contact": "Kontaktai"
+  },
+  "siteHeader": {
+    "sampleReport": "Ataskaitos pavyzdys",
+    "pricing": "Kainos",
+    "signIn": "Prisijungti",
+    "start": "Pradėti"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "suvestinė",
+        "assessments": "vertinimai",
+        "domains": "domenai",
+        "wallet": "piniginė",
+        "reportKey": "ataskaitos raktas",
+        "notifications": "pranešimai",
+        "account": "paskyra"
+      },
+      "admin": "Administravimas",
+      "onYourSide": "Mes jūsų pusėje",
+      "onYourSideBody": "Testuojame tik tai, ką įrodote esant jūsų, ir ataskaitą galite atidaryti tik jūs.",
+      "sampleReport": "Kaip atrodo ataskaita",
+      "questions": "Klausimų? {email}",
+      "signOut": "Atsijungti",
+      "authorizedOnly": "Tik leistini vertinimai",
+      "notifications": "Pranešimai",
+      "new": "Nauja"
+    },
+    "notifications": {
+      "eyebrow": "Pranešimai",
+      "title": "Kas pasikeitė.",
+      "intro": "Eilės atnaujinimai, eigos santraukos ir pranešimai apie ataskaitas. Svarbiausi pranešimai taip pat siunčiami jūsų paskyros el. paštu. Pristatymo kodas čia niekada nerodomas: jis siunčiamas tik el. paštu.",
+      "markAllRead": "Pažymėti visus kaip perskaitytus",
+      "explainer": {
+        "title": "Apie ką jus informuojame",
+        "queuedTitle": "Eilėje",
+        "queuedText": "Jūsų vieta eilėje ir numatomas pradžios laikas, vos tik įtraukiate testą į eilę.",
+        "startedTitle": "Testas pradėtas",
+        "startedText": "Darbuotojas pradėjo jūsų vertinimą. Nuo tos akimirkos galite tiesiogiai stebėti spiečių.",
+        "progressTitle": "Eigos atnaujinimas paruoštas",
+        "progressText": "Trumpas preliminarus atnaujinimas kaskart, kai biudžetas peržengia tam tikrą ribą.",
+        "reportTitle": "Ataskaita paruošta",
+        "reportText": "Jūsų užantspauduota ataskaita laukia. 48 valandų kodas jai atidaryti atsiunčiamas el. paštu.",
+        "note": "Taip pat jums pranešame, kai testas nepavyksta, baigiasi be naudingo rezultato ar yra atšaukiamas, ir kai jo negalima pradėti, nes domeną reikia patvirtinti iš naujo arba trūksta ataskaitos slaptafrazės."
+      },
+      "emptyTitle": "Kol kas nieko",
+      "emptyText": "Pranešime jums, kai testas prasidės arba bus paruoštas eigos atnaujinimas."
+    },
+    "reportKey": {
+      "eyebrow": "Prieiga prie ataskaitų",
+      "title": "Jūsų ataskaitos raktas.",
+      "intro": "Kiekviena galutinė ataskaita užšifruojama šiuo raktu prieš portalui ją išsaugant ir iššifruojama tik jūsų naršyklėje. Portalas saugo užantspauduotą ataskaitą ir jūsų raktą užrakintu pavidalu. Jūsų slaptafrazės jis nesaugo.",
+      "explainer": {
+        "title": "Kodėl slaptafrazė ir ką ji saugo",
+        "makeTitle": "Raktą sukuria jūsų naršyklė",
+        "makeText": "Šiame įrenginyje sukuriama raktų pora. Privačioji dalis niekada jo nepalieka neužšifruota.",
+        "lockTitle": "Užrakinta jūsų slaptafraze",
+        "lockText": "Prieš išsaugant privatusis raktas užšifruojamas slaptafraze, kurią žinote tik jūs.",
+        "staffTitle": "Darbuotojai negali atidaryti ataskaitos",
+        "staffText": "Galutinė ataskaita užantspauduojama jūsų raktu. Darbuotojai ir pagalbos tarnyba gali tvarkyti užantspauduotą failą, bet ne jį skaityti.",
+        "note": "Užantspauduota ataskaita yra visa ataskaita su įrodymais. Trumpi tiesioginiai radiniai ir eigos atnaujinimai, kuriuos matote testo puslapyje, neužantspauduojami: portalas juos saugo, kad galėtų jums parodyti. Slaptafrazės atkurti negalima. Jei ją prarasite, šiuo raktu užantspauduotos ataskaitos liks uždarytos, o būsimoms ataskaitoms raktą galėsite pakeisti."
+      },
+      "dashboard": "Suvestinė",
+      "assessments": "Vertinimai",
+      "setup": {
+        "strengthEmpty": "Ne mažiau kaip 12 simbolių. Geriausiai tinka keli nesusiję žodžiai.",
+        "placeholderFirst": "Ne mažiau kaip 12 simbolių",
+        "placeholderSecond": "Ta pati slaptafrazė",
+        "noMatch": "Abi slaptafrazės nesutampa.",
+        "noWebCrypto": "Ši naršyklė nepalaiko WebCrypto. Naudokite naujausią naršyklę per HTTPS.",
+        "alreadyConfigured": "Ši paskyra jau turi ataskaitos raktą ({keyId}), sukurtą kitame skirtuke ar kitame įrenginyje. Ką tik įvesta slaptafrazė neišsaugota. Naudokite to rakto slaptafrazę arba pakeiskite raktą žemiau.",
+        "couldNotSave": "Nepavyko išsaugoti ataskaitos rakto.",
+        "couldNotCreate": "Nepavyko sukurti ataskaitos rakto.",
+        "createTitle": "Sukurkite ataskaitos slaptafrazę",
+        "createIntro": "Naršyklė sugeneruoja raktų porą. Privatusis raktas užšifruojamas jūsų slaptafraze prieš paliekant šį įrenginį. Serveris gali saugoti užšifruotą raktą, bet negali atidaryti ataskaitos.",
+        "passphrase": "Slaptafrazė",
+        "repeatPassphrase": "Pakartokite slaptafrazę",
+        "noReset": "Slaptafrazės atkurti negalima. Jei ją prarasite, šiuo raktu užantspauduotos ataskaitos liks uždarytos. Laikykite ją slaptažodžių tvarkyklėje ir po šio žingsnio atsisiųskite atkūrimo rinkinį: su rinkiniu ir slaptafraze ataskaitą galite atidaryti bet kuriame įrenginyje.",
+        "generating": "Generuojamas raktas...",
+        "create": "Sukurti ataskaitos raktą",
+        "readyTitle": "Ataskaitos raktas paruoštas",
+        "readyText": "Naujos šios paskyros galutinės ataskaitos užantspauduojamos šiuo raktu. Saugokite savo slaptafrazę. Mes negalime jos atkurti.",
+        "keyId": "rakto ID {keyId}",
+        "created": "Sukurta {date} · juo {count, plural, one {užantspauduota # ataskaita} few {užantspauduotos # ataskaitos} many {užantspauduota # ataskaitos} other {užantspauduota # ataskaitų}}",
+        "downloadKit": "Atsisiųsti atkūrimo rinkinį",
+        "kitText": "Atkūrimo rinkinyje yra užšifruotas privatusis raktas ir jo nustatymai. Jūsų slaptafrazės jame nėra. Su rinkiniu ir slaptafraze ataskaitą galite atidaryti įrenginyje, kuriame nesate prisijungę. Laikykite juos atskirai.",
+        "earlierTitle": "Ankstesni raktai",
+        "earlierText": "Ankstesniu raktu užantspauduotos ataskaitos vis dar atidaromos su to rakto slaptafraze. Šiais raktais daugiau niekas neužantspauduojama.",
+        "replaced": "Pakeista {date} · juo {count, plural, one {užantspauduota # ataskaita} few {užantspauduotos # ataskaitos} many {užantspauduota # ataskaitos} other {užantspauduota # ataskaitų}}",
+        "kitFor": "Rinkinys raktui {keyId}",
+        "wasReplaced": "Ataskaitos raktas pakeistas. Naujos ataskaitos užantspauduojamos raktu {newKeyId}. Anksčiau užantspauduotos ataskaitos lieka užantspauduotos raktu {oldKeyId} ir atidaromos su jo slaptafraze. Atsisiųskite naują atkūrimo rinkinį dabar.",
+        "kitCurrent": "Šis rinkinys priklauso jūsų dabartiniam raktui ({keyId}).",
+        "kitEarlier": "Šis rinkinys priklauso ankstesniam šios paskyros raktui ({keyId}).",
+        "kitOther": "Šis rinkinys skirtas raktui {keyId}, kuris nėra šios paskyros raktas.",
+        "fileUnreadable": "To failo nepavyko nuskaityti.",
+        "typeToCheck": "Įveskite slaptafrazę, kurią norite patikrinti.",
+        "checkOk": "Teisinga. Ši slaptafrazė atidaro raktą {keyId}.",
+        "checkWrong": "Tai ne rakto {keyId} slaptafrazė.",
+        "checkFailed": "Šioje naršyklėje patikrinti nepavyko.",
+        "checkTitle": "Patikrinkite slaptafrazę arba atkūrimo rinkinį",
+        "checkIntro": "Įsitikinkite, kad vis dar žinote slaptafrazę, dar prieš jos prireikiant. Patikra vyksta šioje naršyklėje: niekas nesiunčiama, o atkūrimo rinkinio failas neįkeliamas.",
+        "checkPassphrase": "Tikrinama slaptafrazė",
+        "checkKit": "Tikrinamas atkūrimo rinkinys (neprivaloma)",
+        "checking": "Tikrinama...",
+        "checkButton": "Tikrinti slaptafrazę",
+        "tickBox": "Pažymėkite langelį, kad patvirtintumėte, jog suprantate, kas nutiks dabartiniu raktu užantspauduotoms ataskaitoms.",
+        "couldNotReplace": "Nepavyko pakeisti ataskaitos rakto.",
+        "replaceTitle": "Pamiršote slaptafrazę? Pakeiskite ataskaitos raktą",
+        "replaceText1": "Nuo šiol visoms ataskaitoms naudojamas naujas raktas su nauja slaptafraze. Dabartinis raktas ({keyId}) nebenaudojamas ir lieka sąraše tarp ankstesnių raktų.",
+        "replaceText2": "Jau dabartiniu raktu užantspauduotos ataskaitos ({count}) nepereina prie naujo rakto. Jos atidaromos tik su dabartinio rakto slaptafraze. Jei ta slaptafrazė prarasta, tos ataskaitos lieka uždarytos: niekas negali jos atkurti, įskaitant mus.",
+        "activeRuns": "Turite {count, plural, one {# vertinimą} few {# vertinimus} many {# vertinimo} other {# vertinimų}} eilėje arba vykdomų. Jų ataskaitos užantspauduojamos tuo raktu, kuris bus dabartinis testui baigiantis.",
+        "newPassphrase": "Nauja slaptafrazė",
+        "repeatNewPassphrase": "Pakartokite naują slaptafrazę",
+        "understand": "Suprantu, kad dabartiniu raktu užantspauduotų ataskaitų negalima atidaryti su nauja slaptafraze.",
+        "replaceButton": "Pakeisti ataskaitos raktą",
+        "strength": {
+          "label": {
+            "0": "Per silpna",
+            "1": "Priimtina",
+            "2": "Gera",
+            "3": "Stipri"
+          },
+          "hint": {
+            "short": "Naudokite bent 12 simbolių. Ilgesnė frazė geriau.",
+            "repetitive": "Per daug pasikartojimų. Naudokite kelis skirtingus žodžius.",
+            "pattern": "Kartojamas vienas trumpas šablonas. Naudokite kelis skirtingus žodžius.",
+            "guessable": "Per lengva atspėti. Vietoj įprasto žodžio su skaičiais naudokite kelis nesusijusius žodžius.",
+            "sequence": "Tai klaviatūros arba skaičiavimo seka. Naudokite kelis skirtingus žodžius.",
+            "more": "Pridėkite daugiau simbolių arba dar vieną žodį.",
+            "acceptable": "Tiks. Dar vienas žodis ją padarys daug stipresnę.",
+            "good": "Geras ilgis. Laikykite ją slaptažodžių tvarkyklėje.",
+            "strong": "Stipri slaptafrazė. Laikykite ją slaptažodžių tvarkyklėje."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Naujuoju adresu išsiuntėme patvirtinimo nuorodą. Atidarykite ją, kad patvirtintumėte, jog adresas jūsų.",
+        "emailCancelled": "Prisijungimo adreso pakeitimas atšauktas. Niekas nepakeista.",
+        "deleteRequested": "Jūsų paskyra suplanuota ištrinti. Datą išsiuntėme jūsų adresu.",
+        "deleteCancelled": "Ištrynimas atšauktas. Jūsų paskyra lieka tokia, kokia yra."
+      },
+      "errors": {
+        "emailInvalid": "Įveskite galiojantį el. pašto adresą.",
+        "emailSame": "Tai jau yra jūsų paskyros prisijungimo adresas.",
+        "emailStaffAccount": "Tai darbuotojo paskyra. Jos adresas atitinka darbuotojų sąrašus ir čia nekeičiamas.",
+        "emailLimit": "Per pastarąsias 24 valandas paprašyta per daug adreso pakeitimų. Bandykite rytoj.",
+        "emailNoAddress": "Jūsų paskyra neturi adreso, kurį būtų galima pakeisti.",
+        "emailUndeliverable": "Tuo adresu laiškų nesiunčiame: ankstesni laiškai buvo atmesti arba pažymėti kaip nepageidaujami. Pasirinkite kitą adresą.",
+        "emailNone": "Nėra adreso pakeitimo, kurį būtų galima atšaukti.",
+        "emailClosing": "Jūsų paskyra suplanuota ištrinti, todėl jos adresas nekeičiamas. Pirmiausia atšaukite ištrynimą.",
+        "deleteConfirm": "Pirmiausia pažymėkite langelį.",
+        "deleteStaffAccount": "Tai darbuotojo paskyra. Ji pašalinama iš darbuotojų sąrašų, o ne ištrinama čia.",
+        "deleteFailed": "Ištrynimo suplanuoti nepavyko. Bandykite po akimirkos.",
+        "deleteNone": "Nėra ištrynimo, kurį būtų galima atšaukti."
+      },
+      "waiting": {
+        "newTitle": "Laukiama jūsų naujojo adreso",
+        "newText": "Adresu {newEmail} išsiuntėme patvirtinimo nuorodą. Atidarykite ją, kad patvirtintumėte, jog adresas jūsų. Nuoroda galioja {hours} val.",
+        "oldTitle": "Laukiama jūsų dabartinio adreso",
+        "oldText": "Mūsų darbuotojai užregistravo pakeitimą į {newEmail}, o naujasis adresas patvirtintas. Patvirtinkite pakeitimą nuoroda, kurią išsiuntėme adresu {oldEmail}.",
+        "bothTitle": "Laukiama abiejų adresų",
+        "bothText": "Mūsų darbuotojai užregistravo pakeitimą į {newEmail}. Patvirtinkite jį nuoroda, kurią išsiuntėme adresu {oldEmail}, ir patvirtinkite naująjį adresą nuoroda, kurią išsiuntėme jam.",
+        "readyTitle": "Laukiama mūsų darbuotojų",
+        "readyText": "Abu adresai patvirtinti. Toliau pakeitimą užbaigs mūsų darbuotojai. Kai tai bus padaryta, gausite laišką abiem adresais."
+      },
+      "eyebrow": "Paskyra",
+      "title": "Jūsų paskyra.",
+      "intro": "Adresas, kuriuo prisijungiate ir kuriuo siunčiamos prisijungimo nuorodos, pranešimai ir ataskaitų kodai, bei jūsų paskyros ištrynimas.",
+      "signInAddress": "Prisijungimo adresas",
+      "youSignInWith": "Prisijungiate su",
+      "closingAddress": "Jūsų paskyra suplanuota ištrinti, todėl jos adresas nekeičiamas. Norėdami jį pakeisti, atšaukite ištrynimą žemiau.",
+      "lapsesOn": "Jei pakeitimas nebus užbaigtas, užklausa nustos galioti {date}.",
+      "cancelChange": "Atšaukti pakeitimą",
+      "lapsed": "Jūsų užklausa pakeisti adresą į {newEmail} nustojo galioti prieš ją užbaigiant. Jei pakeitimo vis dar reikia, paprašykite dar kartą žemiau.",
+      "useAnother": "Naudoti kitą adresą",
+      "newAddress": "Naujas prisijungimo adresas",
+      "sendLink": "Siųsti patvirtinimo nuorodą",
+      "rules": {
+        "link": "Naujuoju adresu išsiunčiame nuorodą. Ją atidarę ir paspaudę „Patvirtinti“ įrodote, kad adresas jūsų. Nuoroda galioja {hours} val.",
+        "replaces": "Naujas adresas pakeičia anksčiau prašytą pakeitimą, o jo nuoroda nustoja veikti.",
+        "staff": "Tada pakeitimą užbaigia mūsų darbuotojai. Iki tol niekas nesikeičia ir prisijungiate kaip anksčiau.",
+        "sessions": "Kai tai padaroma, visos jūsų paskyros sesijos baigiasi ir jūs vėl prisijungiate nauju adresu. Jūsų balansas, domenai, testai, ataskaitos ir sąskaitos faktūros lieka paskyroje.",
+        "invoices": "Išrašytos sąskaitos faktūros nesikeičia. Kitam papildymui naudojami atsiskaitymo duomenys, kuriuos įvesite apmokėjimo metu."
+      },
+      "deleteTitle": "Ištrinti paskyrą",
+      "completing": "Jūsų paskyra šiuo metu trinama.",
+      "scheduled": "Jūsų paskyra suplanuota ištrinti {date}. Prisijunkite iki tol, jei norite atšaukti.",
+      "untilThen": "Iki tol niekas netrinama, o nauji vertinimai ir papildymai pristabdomi. Mūsų darbuotojai patikrina atvirus testus, piktnaudžiavimo atvejus ir sąskaitas faktūras bei nusprendžia dėl nepanaudoto kredito. Iki tos datos atsisiųskite ataskaitas, kurias norite išsaugoti.",
+      "cancelDeletion": "Atšaukti ištrynimą",
+      "deletedAfter": "Jūsų paskyra ištrinama praėjus {days} d. nuo prašymo. Iki tol niekas netrinama ir galite atšaukti čia.",
+      "beforeDeletion": "Prieš ištrynimą mūsų darbuotojai patikrina atvirus testus, piktnaudžiavimo atvejus ir sąskaitas faktūras bei nusprendžia dėl nepanaudoto kredito: įsigytas {amount} ar didesnis kreditas grąžinamas į jūsų kortelę, jei nėra atviro piktnaudžiavimo atvejo, kitu atveju jis prarandamas.",
+      "deleted": "Ištrinama: jūsų domenai, testai, ataskaitos ir ataskaitų raktai bei asmens duomenys. Pirmiausia atsisiųskite ataskaitas, kurias norite išsaugoti.",
+      "kept": "Saugoma: sąskaitos faktūros, kreditinės sąskaitos ir operacijų žurnalas {taxYears} m. pagal mokesčių įstatymus, o saugumo įrašai, pavyzdžiui, nuosavybės įrodymai ir testų leidimai, {securityYears} m.",
+      "confirmDelete": "Noriu, kad mano paskyra būtų ištrinta."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Įveskite ne mažesnę nei 50 € sumą.",
+        "max": "Vienas papildymas gali būti ne didesnis nei 100 000 €.",
+        "rate": "Per daug bandymų papildyti. Bandykite po kelių minučių.",
+        "payments": "Mokėjimai šiuo metu negalimi. Nieko nenuskaičiuota.",
+        "checkout": "Nepavyko pradėti apmokėjimo. Nieko nenuskaičiuota. Bandykite po akimirkos.",
+        "deletion": "Jūsų paskyra suplanuota ištrinti, todėl kredito pridėti negalima. Norėdami pridėti kreditą, atšaukite ištrynimą savo paskyros puslapyje.",
+        "generic": "Nepavyko. Nieko nenuskaičiuota."
+      },
+      "banner": {
+        "added": "Balansas papildytas. Dabar galite pradėti vertinimą.",
+        "cancelled": "Apmokėjimas atšauktas. Nieko nenuskaičiuota.",
+        "stillWaiting": "Vis dar laukiame, kol mokėjimų paslaugų teikėjas patvirtins šį mokėjimą. Gausite pranešimą, kai tik balansas bus papildytas. Iki tol niekas nepridedama.",
+        "confirming": "Tikriname jūsų mokėjimą su mokėjimų paslaugų teikėju. Šis puslapis atsinaujina automatiškai.",
+        "failed": "Šis mokėjimas neužbaigtas. Į jūsų balansą nieko nepridėta."
+      },
+      "providerDev": "Įjungtas bandomasis mokėjimas.",
+      "providerStripe": "Saugus apmokėjimas per Stripe.",
+      "providerNone": "Mokėjimai šiuo metu negalimi.",
+      "eyebrow": "Piniginė",
+      "title": "Jūsų balansas.",
+      "intro": "Papildykite balansą ir pradėkite testus iš jo, kiekvieną už fiksuotą kainą. Jūsų balanse kaupiama ir tai, kas grįžta: kreditas už švarų rezultatą ir tai, ko nesunaudojo sustabdytas ar dalinis testas. Jei jūsų balanso neužtenka kainai padengti, už tą testą sumokate apmokėjimo metu. Kiekviena toliau nurodyta kredito dalis rodo savo galiojimo pabaigos datą.",
+      "explainer": {
+        "title": "Kur keliauja jūsų pinigai",
+        "payTitle": "Mokėjimas už testą",
+        "payText": "Pasirinkite paketą skiltyje „Naujas vertinimas“. Jei jūsų balanso neužtenka kainai padengti, už tą testą sumokate apmokėjimo metu, be PVM, ir jis gauna atskirą sąskaitą faktūrą.",
+        "holdTitle": "Rezervavimas",
+        "holdText": "Kai testas įtraukiamas į eilę, jo paketo kaina rezervuojama. Testas niekada negali kainuoti daugiau.",
+        "releaseTitle": "Atlaisvinimas",
+        "releaseText": "Kai testas baigiasi, rezervavimas atlaisvinamas ir nuskaičiuojamas mokestis: kaina už užbaigtą testą, atlikto darbo vertė už dalinį ar jūsų sustabdytą testą. Testas, kuris nepavyksta dėl mūsų kaltės, nieko nekainuoja.",
+        "cleanTitle": "Švarus rezultatas",
+        "cleanText": "Kai testas grįžta švarus, pasiliekame mažesnę sumą iš mokesčio ir 50 €, o likutį grąžiname į jūsų balansą. Didesnį nei 250 € kreditą prieš pridedant patikrina mūsų komanda.",
+        "cleanRuleTitle": "Kas laikoma švariu.",
+        "cleanRule": "Testas baigiasi užantspauduota ataskaita, apimtis pilna, nepatvirtintas joks vidutinio ar aukštesnio lygio radinys ir neįtariamas joks aukšto ar kritinio lygio radinys. Nežinomo lygio radinys laikomas vidutiniu, o nežinomos būsenos radinys laikomas patvirtintu.",
+        "topupTitle": "Papildymas.",
+        "topup": "Papildymas neprivalomas: pridėkite kreditą nuo 50 €, be PVM, ir testai bus pradedami iš jo. Kiekvieną papildymą galima naudoti 42 dienas. Kas po to lieka, nustoja galioti.",
+        "expiryTitle": "Kada kreditas nustoja galioti.",
+        "expiry": "Kreditas nustoja galioti praėjus 42 dienoms nuo pridėjimo, o mokestis pirmiausia naudoja anksčiausiai nustojantį galioti kreditą. Kreditas, rezervuotas eilėje laukiančiam ar vykdomam testui, nenustoja galioti, kol tas testas neatsiskaitytas. Kas grįžta iš rezervavimo, kai jo 42 dienos jau baigėsi arba baigiasi per 7 dienas, galioja 7 dienas po testo pabaigos, ir gaunate pranešimą su ta data. Apie kitą kreditą primename likus 12 ir 4 dienoms iki galiojimo pabaigos."
+      },
+      "underReview": "Mūsų komanda tikrina {amount} kreditą už švarų rezultatą. Gausite pranešimą, kai bus priimtas sprendimas.",
+      "availableNow": "Turima dabar",
+      "balance": "Balansas {amount}",
+      "held": "Rezervuota {amount}",
+      "choosePackage": "Pasirinkti paketą",
+      "payWhenStart": "Testas pradedamas iš balanso, kai jo užtenka kainai padengti. Kitu atveju už testą sumokate apmokėjimo metu.",
+      "topupOptional": "Papildymas, neprivaloma",
+      "vatNote": "Sumos nurodytos be PVM. Kai taikomas PVM, Stripe jį prideda apmokėjimo metu, o į jūsų balansą įskaitoma jūsų pasirinkta suma.",
+      "add": "Pridėti {amount}",
+      "customAmount": "Kita suma (EUR)",
+      "customAmountVat": "Kita suma (EUR), be PVM",
+      "addBalance": "Papildyti balansą",
+      "minimum": "Mažiausiai {amount}.",
+      "stripeInvoiceNote": "Stripe išrašo sąskaitą faktūrą už kiekvieną mokėjimą, testą ar papildymą, jos pateikiamos skiltyje „Sąskaitos faktūros“. Įmonė apmokėjimo metu gali įvesti savo PVM mokėtojo kodą.",
+      "creditLots": "Kredito dalys",
+      "expiryLabel": "Galioja 42 dienas",
+      "allUsed": "Visas kreditas panaudotas.",
+      "noLots": "Kredito dalių dar nėra.",
+      "left": "Liko {amount}",
+      "keptLot": "grįžo iš testo, galioja 7 dienas nuo to laiko",
+      "fromAmount": "iš {amount}",
+      "expires": "galioja iki {date}",
+      "pastDate": "nebegalioja nuo {date}",
+      "keptForRun": "rezervuota jūsų aktyviam testui",
+      "daysLeft": "Liko {count, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}}",
+      "ledgerTitle": "Operacijų žurnalas",
+      "entries": "{count, plural, one {# įrašas} few {# įrašai} many {# įrašo} other {# įrašų}}, naujausi viršuje",
+      "noTransactions": "Operacijų dar nėra.",
+      "noEntriesPage": "Šiame puslapyje įrašų nėra.",
+      "runFor": "{host} testas",
+      "availableAfter": "turima po operacijos: {amount}",
+      "ledgerPages": "Žurnalo puslapiai",
+      "page": "Puslapis {page} iš {pages}",
+      "newer": "Naujesni",
+      "older": "Senesni",
+      "questionsTitle": "Klausimų dėl mokesčio?",
+      "questionsBefore": "Kiekvienas mokėjimas, papildymas, rezervavimas, atlaisvinimas, mokestis ir grąžinimas yra žurnale, su nuoroda į jo testą. Sumos sudaro turimą balansą. Jei kažkas nesutampa, rašykite",
+      "questionsAfter": "ir kartu tai peržiūrėsime.",
+      "paymentHistory": "Mokėjimų istorija",
+      "noPayments": "Mokėjimų dar nėra.",
+      "receipt": "Kvitas",
+      "finishPayment": "Užbaigti mokėjimą",
+      "invoicesTitle": "Sąskaitos faktūros",
+      "invoicesIntro": "Stripe išrašo sąskaitą faktūrą už kiekvieną mokėjimą kortele, po vieną už testą ar papildymą, ir kreditinę sąskaitą už kiekvieną grąžinimą į kortelę. Bendra suma apima PVM, kai jis taikomas; jūsų balanse rodoma suma be jo.",
+      "noInvoices": "Sąskaitų faktūrų dar nėra.",
+      "viewInvoice": "Peržiūrėti sąskaitą faktūrą {number}",
+      "view": "Peržiūrėti",
+      "pdfInvoice": "Sąskaitos faktūros {number} PDF",
+      "creditNote": "Kreditinė sąskaita, {date} · {tax}, grąžinta į jūsų kortelę",
+      "pdfCreditNote": "Kreditinės sąskaitos {number} PDF",
+      "ledger": {
+        "paymentFor": "Mokėjimas už {test}",
+        "topupDev": "Papildymas per vietinį bandomąjį teikėją",
+        "topup": "Papildymas",
+        "hold": "Testui rezervuota kaina",
+        "releaseGrace": "Rezervavimas atlaisvintas: {amount} iš jo galioja iki {date}",
+        "release": "Rezervavimas atlaisvintas",
+        "chargeStopped": "Nuskaičiuota už darbą, atliktą prieš sustabdant testą",
+        "charge": "Nuskaičiuota už testą",
+        "clean": "Švarus rezultatas: mokestis grąžintas",
+        "expiry": "Nepanaudotas kreditas nustojo galioti po 42 dienų",
+        "refundDispute": "Išskaičiuota dėl ginčo dėl kortelės mokėjimo",
+        "refundProvider": "Mokėjimų paslaugų teikėjas grąžino į jūsų kortelę",
+        "refundRemoved": "Nepanaudotas kreditas pašalintas",
+        "refund": "Grąžinta į jūsų kortelę",
+        "refundFailed": "Grąžinimo išsiųsti nepavyko: kreditas sugrąžintas",
+        "disputeWon": "Ginčas dėl kortelės mokėjimo išspręstas jūsų naudai: kreditas sugrąžintas",
+        "adjustmentReason": "Pagalbos tarnybos koregavimas: {reason}",
+        "adjustment": "Pagalbos tarnybos koregavimas",
+        "payment": {
+          "partlyRefunded": "Apmokėta, iš dalies grąžinta",
+          "paid": "Apmokėta",
+          "refunded": "Grąžinta",
+          "pending": "Dar neapmokėta",
+          "cancelled": "Atšaukta",
+          "expired": "Nebegalioja, neapmokėta",
+          "notCompleted": "Neužbaigta"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Įveskite ne mažesnę nei {min} sumą.",
+        "errorMax": "Vienas papildymas gali būti ne didesnis nei {max}.",
+        "cleanText": "Kai testas grįžta švarus, pasiliekame mažesnę sumą iš mokesčio ir {keep}, o likutį grąžiname į jūsų balansą. Didesnį nei {review} kreditą prieš pridedant patikrina mūsų komanda.",
+        "topup": "Papildymas neprivalomas: pridėkite kredito nuo {min} be PVM, ir testai prasidės iš jo. Kiekvienu papildymu galima naudotis 42 dienas. Po to likutis nustoja galioti."
+      },
+      "lotSource": {
+        "stripe": "Mokėjimas kortele",
+        "dev": "Dev",
+        "mock": "Testas",
+        "clean_credit": "Kreditas už švarų rezultatą",
+        "refund_reversal": "Grąžinimas atšauktas",
+        "dispute_won": "Ginčas laimėtas",
+        "adjustment": "Koregavimas"
+      },
+      "entryKind": {
+        "TOPUP": "Papildymas",
+        "HOLD": "Rezervavimas",
+        "CHARGE": "Nurašymas",
+        "RELEASE": "Atlaisvinimas",
+        "CLEAN_CREDIT": "Kreditas už švarų rezultatą",
+        "REFUND": "Grąžinimas",
+        "EXPIRY": "Galiojimo pabaiga",
+        "ADJUSTMENT": "Koregavimas"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Įveskite domeno vardą, pavyzdžiui, example.com.",
+        "invalid": "Tai netinkamas domeno vardas. Įveskite jį taip: example.com.",
+        "port": "Įveskite domeną be prievado. Vertinimai naudoja HTTPS standartiniu prievadu.",
+        "ip": "IP adresai nepriimami. Įveskite domeno vardą.",
+        "single-label": "Įveskite visą domeno vardą, pavyzdžiui, example.com.",
+        "local": "Vietiniai ir vidiniai vardai nepriimami. Įveskite viešą domeną.",
+        "suffix": "Tai viešoji priesaga, kuria dalijasi daug svetainių, o ne jūsų domenas. Įveskite savo domeną.",
+        "government": "Valstybės institucijų ir kariniai domenai nepriimami.",
+        "too-long": "Šis serverio vardas per ilgas.",
+        "private": "Šis serveris nukreiptas į privatų ar rezervuotą adresą. Patvirtinti ir testuoti galima tik viešu adresu veikiančias svetaines. Nukreipkite domeną ir jo www formą į viešą adresą, tada bandykite dar kartą.",
+        "limit": "Ši paskyra pasiekė didžiausią 50 domenų skaičių. Pašalinkite nebereikalingą domeną, kad atsirastų vietos.",
+        "limit-rows": "Ši paskyra pridėjo ir pašalino per daug domenų. Susisiekite su pagalbos tarnyba ir mes atlaisvinsime vietos.",
+        "in-use": "Šis domenas turi vertinimą, kuris yra eilėje, vykdomas arba laukia. Atšaukite jį arba palaukite, kol baigsis, tada pašalinkite domeną.",
+        "domain": "Šio domeno jūsų paskyroje nėra.",
+        "method": "Šis patvirtinimo būdas neprieinamas.",
+        "host": "Šis serverio vardas nebepriimamas. Jei manote, kad tai klaida, susisiekite su pagalbos tarnyba.",
+        "rate": "Per daug bandymų per trumpą laiką. Palaukite kelias minutes ir bandykite dar kartą.",
+        "lookup": "Šiuo metu nepavyko to patikrinti DNS sistemoje. Niekas nenuspręsta. Bandykite po minutės.",
+        "no-address": "Šis serveris neturi adreso DNS sistemoje, todėl nėra svetainės, kurią būtų galima patikrinti. Naudokite DNS įrašą arba funkcinę pašto dėžutę.",
+        "https-refused": "Nepavyko prisijungti prie svetainės per HTTPS nei domene, nei jo www formoje. Failui ir meta žymai reikia svetainės, kuri atsako per HTTPS su galiojančiu sertifikatu. Jei svetainė neturi HTTPS, naudokite DNS įrašą.",
+        "https-timeout": "Svetainė laiku neatsakė per HTTPS nei domene, nei jo www formoje. Jei svetainė neturi HTTPS arba ugniasienė blokuoja mūsų užklausą, naudokite DNS įrašą.",
+        "unreachable": "Nepavyko pasiekti svetainės per HTTPS. Jei svetainė neturi HTTPS, naudokite DNS įrašą.",
+        "tls": "Svetainės HTTPS sertifikatas nepriimtas, todėl negalėjome jos patikrinti. Sutvarkykite sertifikatą arba naudokite DNS įrašą.",
+        "redirect": "Svetainė nukreipia į adresą, kuriuo nesekame. Sekame tik nukreipimais į tą patį serverį ar jo www formą, per HTTPS standartiniu prievadu.",
+        "redirect-insecure": "Svetainė nukreipia į adresą be HTTPS. Sekame tik nukreipimais, kurie lieka HTTPS.",
+        "redirect-many": "Svetainė nukreipia daugiau nei tris kartus iš eilės. Ten sustojame.",
+        "redirect-bad": "Svetainė atsakė nukreipimu, kuriame nenurodytas mums suprantamas adresas.",
+        "server": "Svetainė atsakė serverio klaida. Niekas nenuspręsta. Bandykite po minutės.",
+        "dns-missing": "Šiuo vardu TXT įrašo dar neradome. DNS pakeitimai gali užtrukti. Reikšmė nesikeičia, todėl galite patikrinti vėliau.",
+        "dns-mismatch": "Šiuo vardu yra TXT įrašas, bet ne su jūsų reikšme. Nukopijuokite reikšmę tiksliai taip, kaip parodyta.",
+        "file-blocked": "Svetainė atmetė mūsų užklausą failui gauti. Tikriausiai mus atmeta ugniasienė arba apsauga nuo robotų. Praleiskite mūsų užklausą arba naudokite DNS įrašą.",
+        "file-missing": "Svetainė atsakė, kad tuo adresu failo nėra. Jis turi būti pateikiamas per HTTPS su būsena 200.",
+        "file-status": "Svetainė į mūsų užklausą failui gauti neatsakė būsena 200.",
+        "file-mismatch": "Failą radome, bet jūsų reikšmės jame nėra atskiroje eilutėje.",
+        "meta-blocked": "Svetainė atmetė mūsų užklausą pagrindiniam puslapiui gauti. Tikriausiai mus atmeta ugniasienė arba apsauga nuo robotų. Praleiskite mūsų užklausą arba naudokite DNS įrašą.",
+        "meta-status": "Pagrindinis puslapis neatsakė būsena 200.",
+        "meta-missing": "Pagrindinio puslapio head dalyje neradome hackmywebsite-verification meta žymos.",
+        "meta-mismatch": "Meta žymą radome, bet jos turinys nėra jūsų reikšmė.",
+        "mailbox-invalid": "Įveskite vieną pašto dėžutės adresą, pavyzdžiui, security@ ir jūsų domeną.",
+        "mailbox-role": "Kodas gali būti siunčiamas tik į funkcinę pašto dėžutę: admin, administrator, hostmaster, postmaster, webmaster, security arba abuse.",
+        "mailbox-host": "Pašto dėžutė turi būti būtent šiame domene.",
+        "mailbox-suppressed": "Negalime siųsti laiško į šią pašto dėžutę: ankstesnė žinutė buvo atmesta arba pažymėta kaip nepageidaujama. Pasirinkite kitą funkcinę pašto dėžutę ar kitą būdą.",
+        "mailbox-provider": "Funkcinė pašto dėžutė šiam domenui negalima. Jis priklauso el. pašto paslaugų teikėjui, kur tokia dėžutė kaip admin@ gali priklausyti bet kam. Naudokite DNS įrašą, failą svetainėje, meta žymą arba pasirašytą leidimą.",
+        "busy": "Šis domenas tuo pačiu metu buvo keičiamas, todėl kodas neišsiųstas. Bandykite dar kartą.",
+        "send-cap": "Per pastarąją valandą šiam domenui paprašėte kelių kodų. Palaukite prieš prašydami kito.",
+        "host-cap": "Šiam domenui paprašyta per daug kodų. Bandykite vėliau.",
+        "code-format": "Įveskite aštuonis skaitmenis iš laiško.",
+        "no-code": "Šiam domenui nėra atviro kodo. Paprašykite naujo.",
+        "code-expired": "Šis kodas nebegalioja. Paprašykite naujo.",
+        "code-wrong": "Šis kodas neteisingas.",
+        "code-locked": "Per daug neteisingų kodų. Šis kodas užrakintas. Paprašykite naujo.",
+        "code-wrong-paused": "Šis kodas neteisingas. Šiam domenui įvesta per daug neteisingų kodų, todėl pašto dėžutės kodai pristabdyti.",
+        "mailbox-paused": "Kodas neišsiųstas: šio domeno pašto dėžutės kodai pristabdyti.",
+        "code-paused": "Kodas nepatikrintas: šio domeno pašto dėžutės kodai pristabdyti.",
+        "mailbox-off": "Kodas neišsiųstas: šiam domenui pašto dėžutės kodai išjungti.",
+        "code-off": "Kodas nepatikrintas: šiam domenui pašto dėžutės kodai išjungti.",
+        "mailbox-owner": "Pašto dėžutės kodus išjungti ar įjungti gali tik patvirtintas šio domeno savininkas arba mūsų darbuotojai.",
+        "mailbox-staff-off": "Mūsų darbuotojai išjungė pašto dėžutės kodus šiam domenui. Norėdami juos vėl įjungti, susisiekite su pagalbos tarnyba.",
+        "open": "Pasirašytas šio domeno leidimas jau laukia peržiūros.",
+        "cap": "Šiandien šiam domenui įkelta keletas dokumentų. Bandykite rytoj.",
+        "confirm": "Pažymėkite langelį, kad patvirtintumėte, jog pasirašantysis gali leisti testuoti.",
+        "doc-missing": "Pasirinkite įkeliamą pasirašytą dokumentą.",
+        "doc-size": "Dokumentas didesnis nei 10 MB.",
+        "doc-type": "Įkelkite pasirašytą dokumentą PDF, PNG arba JPG formatu.",
+        "signer-name": "Įveskite pasirašančiojo vardą ir pavardę.",
+        "signer-title": "Įveskite pasirašančiojo pareigas.",
+        "signer-organisation": "Įveskite organizaciją, kurios vardu pasirašoma.",
+        "signer-email": "Įveskite vieną pasirašančiojo darbo el. pašto adresą.",
+        "signer-phone": "Įveskite pasirašančiojo telefono numerį, skaitmenimis, prieš juos galima +.",
+        "upload": "Įkelto failo nepavyko nuskaityti. Bandykite dar kartą.",
+        "origin": "Ši užklausa atėjo ne iš šios svetainės.",
+        "generic": "Nepavyko. Bandykite dar kartą."
+      },
+      "notices": {
+        "added": "Domenas pridėtas. Pasirinkite, kaip norite įrodyti, kad jį valdote.",
+        "exists": "Šis domenas jau yra jūsų paskyroje.",
+        "verified": "Domenas patvirtintas. Galite jį pasirinkti naujame vertinime.",
+        "verified-resumed": "Domenas patvirtintas. Kiekvienas šio įrodymo laukęs vertinimas grįžo į eilę, į savo ankstesnę vietą.",
+        "sent": "Kodas siunčiamas. Jis nustoja galioti po 15 minučių.",
+        "queued": "Kodas įtrauktas į eilę, bet mūsų el. pašto paslaugų teikėjas jo dar nepriėmė. Jei po kelių minučių jo negavote, paprašykite naujo.",
+        "submitted": "Dokumentas gautas. Mūsų darbuotojai jį peržiūri, o kai bus nuspręsta, gausite pranešimą ir laišką.",
+        "switched-off": "Šiam domenui pašto dėžutės kodai išjungti. Niekas jokioje paskyroje negauna jo kodo, kol jų vėl neįjungsite.",
+        "switched-on": "Šiam domenui pašto dėžutės kodai vėl įjungti.",
+        "removed": "Domenas pašalintas. Saugome jo nuosavybės įrodymus ir ankstesnių vertinimų leidimų įrašus. Galite jį vėl pridėti bet kada."
+      },
+      "methods": {
+        "dns": "DNS įrašas",
+        "file": "Failas svetainėje",
+        "meta": "Meta žyma",
+        "email": "Funkcinė pašto dėžutė",
+        "manual": "Pasirašytas leidimas",
+        "dev": "Vietinė plėtra",
+        "unknown": "Nežinomas būdas"
+      },
+      "phrases": {
+        "dns": "DNS įrašu",
+        "file": "failu svetainėje",
+        "meta": "meta žyma",
+        "email": "funkcine pašto dėžute",
+        "manual": "pasirašytu leidimu",
+        "dev": "vietinės plėtros jungikliu",
+        "unknown": "nežinomu būdu"
+      },
+      "state": {
+        "verified": "Patvirtintas",
+        "pending": "Nepatvirtintas",
+        "review": "Peržiūrimas",
+        "rejected": "Atmestas",
+        "expired": "Nebegalioja",
+        "revoked": "Atšauktas",
+        "removed": "Pašalintas"
+      },
+      "eyebrow": "Nuosavybė",
+      "title": "Jūsų domenai.",
+      "intro": "Testuojame tik tai, ką įrodote esant jūsų. Vieną kartą įrodykite, kad valdote domeną, DNS įrašu, failu svetainėje, meta žyma, funkcine pašto dėžute arba pasirašytu leidimu. Įrodymas galioja 90 dienų.",
+      "explainer": {
+        "title": "Penki būdai įrodyti, kad valdote domeną",
+        "dns": "Pridėkite TXT įrašą adresu _hackmywebsite.<jūsų domenas>. Geriausia, jei patys tvarkote DNS. Pakeitimai gali pasirodyti ne iš karto.",
+        "file": "Pateikite nedidelį tekstinį failą adresu /.well-known/hackmywebsite-verification.txt. Geriausia, jei galite diegti į svetainę.",
+        "meta": "Įdėkite vieną meta žymą į pagrindinio puslapio head dalį. Geriausia, jei galite redaguoti puslapio šabloną, bet ne serverį.",
+        "email": "Į funkcinę domeno pašto dėžutę, pavyzdžiui, security@ ar admin@, atsiunčiame aštuonių skaitmenų kodą. Kodas nustoja galioti po 15 minučių.",
+        "manual": "Įkelkite pasirašytą pareiškimą, kai kiti būdai neįmanomi. Prieš patvirtindami mūsų darbuotojai patikrina pasirašiusįjį.",
+        "note": "Kodėl to prašome: svetainės, kurios nevaldote, testavimas yra ataka, o ne vertinimas. Užtenka vieno įrodymo. Jis apima tikslų serverio vardą ir jo www formą; kiti subdomenai yra atskiri domenai. Skelbiama reikšmė savaime nesikeičia, todėl prie jos visada galite grįžti. Palikite DNS įrašą, failą ar meta žymą: jų vėl ieškome, kai prasideda vertinimas."
+      },
+      "listLabel": "Jūsų paskyros domenai",
+      "emptyTitle": "Domenų dar nėra",
+      "emptyText": "Pridėkite domeną, kurį norite įvertinti. Po to pasirinksite, kaip įrodyti, kad jį valdote.",
+      "validUntil": "{method} · galioja iki {date}",
+      "daysLeft": "(liko {count, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}})",
+      "expiredOn": "Nebegalioja nuo {date}. Patvirtinkite dar kartą, kad galėtumėte pradėti naujus vertinimus.",
+      "expired": "Nebegalioja. Patvirtinkite dar kartą, kad galėtumėte pradėti naujus vertinimus.",
+      "revoked": "Atšaukė mūsų darbuotojai. Galite patvirtinti dar kartą.",
+      "inReview": "Pasirašytas leidimas laukia peržiūros.",
+      "notVerified": "Dar nepatvirtintas.",
+      "waitingRuns": "{count, plural, one {# vertinimas laukia} few {# vertinimai laukia} many {# vertinimo laukia} other {# vertinimų laukia}}, kol šis domenas bus patvirtintas dar kartą.",
+      "proofAndRenewal": "Įrodymas ir atnaujinimas",
+      "verifyThis": "Patvirtinti šį domeną",
+      "verifyAgain": "Patvirtinti dar kartą",
+      "addTitle": "Pridėti domeną",
+      "domainOrUrl": "Domenas arba URL",
+      "addButton": "Pridėti domeną",
+      "addNote": "Domeno pridėjimas nieko nepradeda. Priimame tik viešus domenų vardus: jokių IP adresų, vidinių vardų, valstybės institucijų ar karinių domenų.",
+      "openAssessment": "Atidaryti vertinimą",
+      "assessmentN": "Vertinimas {n}",
+      "checkNow": "Tikrinti dabar",
+      "lastCheck": "Patikrinta {count, plural, one {# kartą} few {# kartus} many {# karto} other {# kartų}}. Paskutinis rezultatas: {result}",
+      "received": "Ką gavome: {detail}",
+      "evidence": {
+        "dns": "TXT įraše {name} buvo jūsų reikšmė.",
+        "file": "Faile adresu {url} buvo jūsų reikšmė.",
+        "meta": "Pagrindinio puslapio {url} head dalyje buvo jūsų meta žyma.",
+        "email": "Buvo įvestas kodas, kurį išsiuntėme į {mailbox}.",
+        "manual": "Pasirašė {name}, {title}, {organisation}, ir patvirtino mūsų darbuotojai.",
+        "dev": "Priimta be įrodymo vietinėje plėtros sistemoje.",
+        "yourSite": "jūsų svetainė",
+        "aRoleMailbox": "funkcinė pašto dėžutė",
+        "theSigner": "pasirašantysis"
+      },
+      "panel": {
+        "label": "{host} patvirtinimas",
+        "domain": "Domenas",
+        "proven": "Įrodyta {phrase}. Galioja iki {date}. Apima {host} ir www.{host}.",
+        "expiredOn": "Patvirtinimas nustojo galioti {date}. Nauji šio domeno vertinimai negali prasidėti, kol jo dar kartą nepatvirtinsite.",
+        "expired": "Patvirtinimas nebegalioja. Nauji šio domeno vertinimai negali prasidėti, kol jo dar kartą nepatvirtinsite.",
+        "revokedReason": "Mūsų darbuotojai atšaukė patvirtinimą. Priežastis: {reason} Domeną galite dar kartą patvirtinti žemiau.",
+        "revoked": "Mūsų darbuotojai atšaukė patvirtinimą. Domeną galite dar kartą patvirtinti žemiau.",
+        "manualOpen": "Jūsų pasirašytas leidimas laukia peržiūros. Tuo metu galite naudoti ir kitą būdą.",
+        "notVerified": "Dar nepatvirtintas. Pasirinkite vieną iš toliau nurodytų būdų. Užtenka vieno įrodymo.",
+        "chooseMethod": "Pasirinkite būdą",
+        "fresh90": "Naujas įrodymas suteikia naujas 90 dienų nuo jo sėkmės dienos.",
+        "methods": "Patvirtinimo būdai"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# šio domeno vertinimas laukia galiojančio įrodymo. Patvirtinkite domeną ir jis grįš į savo vietą eilėje.} few {# šio domeno vertinimai laukia galiojančio įrodymo. Patvirtinkite domeną ir jie grįš į savo vietą eilėje.} many {# šio domeno vertinimo laukia galiojančio įrodymo. Patvirtinkite domeną ir jie grįš į savo vietą eilėje.} other {# šio domeno vertinimų laukia galiojančio įrodymo. Patvirtinkite domeną ir jie grįš į savo vietą eilėje.}} Testas, laukiantis ilgiau nei {days} d., atšaukiamas, o už jį nieko nenuskaičiuojama.",
+        "resumed": "{count, plural, one {# šio įrodymo laukęs vertinimas grįžo į eilę, į savo ankstesnę vietą.} few {# šio įrodymo laukę vertinimai grįžo į eilę, į savo ankstesnes vietas.} many {# šio įrodymo laukusio vertinimo grįžo į eilę, į savo ankstesnes vietas.} other {# šio įrodymo laukusių vertinimų grįžo į eilę, į savo ankstesnes vietas.}}",
+        "cancelled": "{count, plural, one {# šio domeno vertinimas buvo atšauktas, kai patvirtinimas buvo atšauktas. Nieko nenuskaičiuota, o jam rezervuota suma grąžinta į jūsų balansą.} few {# šio domeno vertinimai buvo atšaukti, kai patvirtinimas buvo atšauktas. Nieko nenuskaičiuota, o jiems rezervuota suma grąžinta į jūsų balansą.} many {# šio domeno vertinimo buvo atšaukta, kai patvirtinimas buvo atšauktas. Nieko nenuskaičiuota, o jiems rezervuota suma grąžinta į jūsų balansą.} other {# šio domeno vertinimų buvo atšaukta, kai patvirtinimas buvo atšauktas. Nieko nenuskaičiuota, o jiems rezervuota suma grąžinta į jūsų balansą.}}",
+        "stopping": "{count, plural, one {# vertinimas, vykęs tuo metu, kai patvirtinimas buvo atšauktas, stabdomas. Už jį nieko nenuskaičiuojama, o jam rezervuota suma grįš į jūsų balansą, kai jis sustos.} few {# vertinimai, vykę tuo metu, kai patvirtinimas buvo atšauktas, stabdomi. Už juos nieko nenuskaičiuojama, o jiems rezervuota suma grįš į jūsų balansą, kai jie sustos.} many {# vertinimo, vykusio tuo metu, kai patvirtinimas buvo atšauktas, stabdoma. Už juos nieko nenuskaičiuojama, o jiems rezervuota suma grįš į jūsų balansą, kai jie sustos.} other {# vertinimų, vykusių tuo metu, kai patvirtinimas buvo atšauktas, stabdoma. Už juos nieko nenuskaičiuojama, o jiems rezervuota suma grįš į jūsų balansą, kai jie sustos.}}"
+      },
+      "proof": {
+        "title": "Užregistruotas įrodymas",
+        "method": "Būdas",
+        "verified": "Patvirtinta",
+        "validUntil": "Galioja iki",
+        "account": "Paskyra",
+        "covers": "Apima",
+        "coversValue": "{host} ir www.{host}",
+        "reference": "Nuoroda",
+        "givenUp": "Atsisakyta {date}, kai domenas buvo pašalintas iš jūsų paskyros.",
+        "withdrawn": "Mūsų darbuotojai atšaukė {date}."
+      },
+      "dns": {
+        "intro": "Pridėkite šį TXT įrašą ten, kur tvarkote {host} DNS.",
+        "type": "Tipas",
+        "name": "Vardas",
+        "value": "Reikšmė",
+        "noteBefore": "Kai kurie teikėjai domeną prideda patys. Tokiu atveju kaip vardą įveskite tik",
+        "noteAfter": ". DNS pakeitimai gali pasirodyti ne iš karto. Reikšmė savaime niekada nesikeičia, todėl galite palikti šį puslapį ir patikrinti vėliau. Palikite įrašą: jo vėl ieškome, kai prasideda vertinimas."
+      },
+      "file": {
+        "intro": "Sukurkite tekstinį failą, kuriame būtų tiksliai ši eilutė:",
+        "serve": "ir pateikite jį per HTTPS šiuo adresu:",
+        "note": "Adresas turi atsakyti būsena 200. Sekame nukreipimu į to paties serverio www formą ir jokiu kitu nukreipimu. Jei {host} visai neatsako per HTTPS, failą gauname iš www.{host}. Palikite failą: jį vėl gauname, kai prasideda vertinimas."
+      },
+      "meta": {
+        "intro": "Pridėkite šią žymą pagrindinio puslapio {url} head dalyje",
+        "note": "Žyma turi būti pačioje head dalyje. Žyma puslapio turinyje, komentare ar scenarijuje neskaičiuojama. Jei {host} visai neatsako per HTTPS, skaitome www.{host} pagrindinį puslapį. Palikite ją: puslapį vėl gauname, kai prasideda vertinimas."
+      },
+      "email": {
+        "offStaff": "Mūsų darbuotojai išjungė pašto dėžutės kodus domenui {host}. Niekas jokioje paskyroje negauna šio domeno kodo. Patvirtinkite DNS įrašu, failu ar meta žyma.",
+        "offOwner": "Domenui {host} pašto dėžutės kodai išjungti. Niekas jokioje paskyroje negauna šio domeno kodo, kol patvirtintas savininkas jų vėl neįjungs. Patvirtinkite DNS įrašu, failu ar meta žyma.",
+        "paused": "Pašto dėžutės kodai pristabdyti iki {time}. Patvirtinkite DNS įrašu, failu ar meta žyma.",
+        "pauseEnds": "Pristabdymas baigsis {date}.",
+        "intro": "Aštuonių skaitmenų kodą siunčiame į vieną funkcinę domeno {host} pašto dėžutę: {mailboxes}. Joks kitas adresas jo gauti negali. Laiške nurodyta jūsų paskyra ({account}) ir tai, kad kodas leidžia atlikti {host} saugumo testavimą.",
+        "send": "Siųsti kodą",
+        "codeSent": "Kodas išsiųstas į {mailbox} {sent}. Jis nustoja galioti {expires}. Panaudota bandymų: {used} iš {max}.",
+        "theMailbox": "pašto dėžutę",
+        "rules": "Kodas nustoja galioti po {ttl} min. ir užrakinamas po {max} neteisingų bandymų. Naujas kodas pakeičia ankstesnį. {wrong} neteisingi šio domeno kodai per 24 valandas bet kurioje paskyroje pristabdo pašto dėžutės kodus {pause} min.",
+        "codeLabel": "Kodas iš laiško",
+        "verify": "Patvirtinti",
+        "switchTitle": "Šio domeno pašto dėžutės kodai",
+        "switchOffText": "Kaip patvirtintas savininkas galite išjungti pašto dėžutės kodus domenui {host}. Tada niekas jokioje paskyroje negaus šio domeno kodo, kol jų vėl neįjungsite. DNS įrašas, failas ir meta žyma toliau veikia.",
+        "switchOff": "Išjungti pašto dėžutės kodus",
+        "switchedOffOwner": "Išjungta {date}. Kai juos vėl įjungsite, bet kuri paskyra, turinti {host}, vėl galės prašyti kodo, laikantis įprastų apribojimų.",
+        "switchOn": "Įjungti pašto dėžutės kodus",
+        "switchedOffStaff": "Mūsų darbuotojai išjungė {date}. Vėl įjungti juos gali tik mūsų darbuotojai: susisiekite su pagalbos tarnyba."
+      },
+      "manual": {
+        "intro": "Serveriams, kuriems DNS įrašas, failas ir funkcinė pašto dėžutė neįmanomi. Asmuo, galintis leisti {host} saugumo testavimą, pasirašo pareiškimą, jūs jį įkeliate, o mūsų darbuotojai, prieš priimdami sprendimą, patvirtina pasirašiusįjį atskiru kanalu. Tai užtrunka ilgiau nei kiti būdai.",
+        "waiting": "Laukiama peržiūros",
+        "uploaded": "Įkelta {date}: {file} ({size}), pasirašė {signer}. Kai bus nuspręsta, gausite pranešimą ir laišką.",
+        "rejected": "Paskutinis dokumentas nepriimtas",
+        "download": "Atsisiųskite pareiškimą",
+        "downloadAfter": "domenui {host}. Jame nurodyta jūsų paskyra ir šiam domenui priklausantis nuorodos numeris.",
+        "step2": "Paprašykite, kad jį pasirašytų asmuo, galintis leisti testuoti, nurodydamas vardą, pareigas, organizaciją, darbo el. paštą ir telefoną.",
+        "step3": "Įkelkite pasirašyto pareiškimo skenuotą kopiją ar nuotrauką (PDF, PNG arba JPG, ne daugiau kaip 10 MB) su tais pačiais duomenimis.",
+        "signerName": "Pasirašančiojo vardas ir pavardė",
+        "signerTitle": "Pareigos",
+        "organisation": "Organizacija",
+        "signerEmail": "Pasirašančiojo darbo el. paštas",
+        "signerPhone": "Pasirašančiojo telefonas",
+        "document": "Pasirašytas pareiškimas",
+        "confirm": "Patvirtinu, kad pasirašantysis gali leisti {host} saugumo testavimą, ir suprantu, kad jūsų darbuotojai susisieks su pasirašančiuoju tai patikrinti.",
+        "upload": "Įkelti peržiūrai"
+      },
+      "devVerify": "Patvirtinti be įrodymo (tik vietinei plėtrai)",
+      "remove": {
+        "title": "Pašalinti šį domeną",
+        "offer": "Pašalinkite {host} iš savo paskyros, kai jo nebereikia. Pirmiausia būsite paprašyti patvirtinti. Kas buvo įrodyta ir leista, lieka išsaugota.",
+        "button": "Pašalinti domeną",
+        "blocked": "{count, plural, one {{host} negalima pašalinti, kol # jo vertinimas yra eilėje, vykdomas arba laukia įrodymo. Atšaukite jį arba palaukite, kol baigsis, tada pašalinkite domeną.} few {{host} negalima pašalinti, kol # jo vertinimai yra eilėje, vykdomi arba laukia įrodymo. Atšaukite juos arba palaukite, kol baigsis, tada pašalinkite domeną.} many {{host} negalima pašalinti, kol # jo vertinimo yra eilėje, vykdoma arba laukia įrodymo. Atšaukite juos arba palaukite, kol baigsis, tada pašalinkite domeną.} other {{host} negalima pašalinti, kol # jo vertinimų yra eilėje, vykdoma arba laukia įrodymo. Atšaukite juos arba palaukite, kol baigsis, tada pašalinkite domeną.}}",
+        "keep": "Palikti domeną",
+        "confirmButton": "Pašalinti {host}",
+        "confirmTitle": "Pašalinti {host} iš jūsų paskyros?",
+        "confirmText": "Domenas pašalinamas iš jūsų sąrašo ir atlaisvina vietą: paskyroje gali būti {max} domenų. Jo patvirtinimas baigiasi dabar, todėl naujo vertinimo jam pradėti negalima. Saugome nuosavybės įrodymus ir ankstesnių vertinimų leidimų įrašus, nes jie rodo, kas leido kurį testą. Vėliau galite domeną vėl pridėti ir dar kartą patvirtinti, su nauja skelbiama reikšme."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "LAUKIAMA PATVIRTINIMO",
+      "QUEUED": "EILĖJE",
+      "RUNNING": "VYKDOMA",
+      "REPORTING": "RENGIAMA ATASKAITA",
+      "COMPLETE": "BAIGTA",
+      "PARTIAL": "IŠ DALIES",
+      "INCONCLUSIVE": "NEAIŠKUS REZULTATAS",
+      "FAILED": "NEPAVYKO",
+      "CANCELLED": "ATŠAUKTA",
+      "REFUNDED": "GRĄŽINTA"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Patvirtinkite domeną",
+          "text": "Įrodykite, kad valdote svetainę, DNS įrašu, failu, meta žyma, funkcine pašto dėžute arba pasirašytu leidimu. Užtenka vieno įrodymo."
+        },
+        "key": {
+          "title": "Nustatykite ataskaitos slaptafrazę",
+          "text": "Jūsų galutinė ataskaita užantspauduojama šiuo raktu. Be jo niekas negali atidaryti ataskaitos, net mes."
+        },
+        "start": {
+          "title": "Pradėkite vertinimą",
+          "text": "Pasirinkite gylį ir biudžeto ribą. Kol agentai dirba, gaunate eigos atnaujinimus."
+        }
+      },
+      "overview": "Apžvalga",
+      "welcome": "Sveiki sugrįžę, {name}.",
+      "welcomeAnon": "Sveiki sugrįžę.",
+      "intro": "Jūsų balansas, patvirtinti domenai ir vertinimai vienoje vietoje.",
+      "introNew": " Esate čia naujas? Toliau pateikti žingsniai padės pradėti pirmąjį testą.",
+      "startAssessment": "Pradėti vertinimą",
+      "stats": {
+        "available": "Turimas balansas",
+        "held": "{amount} rezervuota",
+        "noHold": "Aktyvių rezervavimų nėra",
+        "domains": "Patvirtinti domenai",
+        "domainsNote": "nuosavybės įrodymas pateiktas",
+        "completed": "Baigti testai",
+        "completedNote": "galutinės ataskaitos prieinamos",
+        "active": "Aktyvūs vertinimai",
+        "activeNote": "eilėje arba vykdomi"
+      },
+      "recent": "Naujausi vertinimai",
+      "recentNote": "Eigos atnaujinimai ir užantspauduotos ataskaitos.",
+      "viewAll": "Žiūrėti visus",
+      "empty": "Vertinimų dar nėra",
+      "emptyBody": "Patvirtinkite domeną, tada pasirinkite greitąjį skenavimą, Pentest arba Deep testą. Testas pradedamas iš balanso arba už jį sumokate apmokėjimo metu.",
+      "choosePackage": "Pasirinkti paketą",
+      "freeRetest": "nemokamas pakartotinis testas",
+      "briefings": "{count, plural, one {# santrauka} few {# santraukos} many {# santraukos} other {# santraukų}}",
+      "notifications": "Pranešimai",
+      "all": "Visi",
+      "noNotifications": "Kol kas nieko. Pranešame, kai testas prasideda ir kai paruoštas eigos atnaujinimas.",
+      "gettingStarted": "Pradžia",
+      "gettingStartedBody": "Trys žingsniai nuo registracijos iki užantspauduotos ataskaitos. Testuojame tik tai, ką įrodote esant jūsų, ir galutinę ataskaitą galite atidaryti tik jūs.",
+      "doneOf": "Atlikta {done} iš {total}",
+      "step": "{n} žingsnis",
+      "stepDone": " · atlikta",
+      "stepNext": " · kitas",
+      "doNow": "Atlikite tai dabar",
+      "open": "Atidaryti"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "paprašyta sustabdyti",
+        "held": "pristabdyta peržiūrai",
+        "parked": "dar kartą patvirtinkite domeną",
+        "blockedKey": "nustatykite ataskaitos slaptafrazę, kad pradėtumėte",
+        "blockedProof": "tikrinamas domeno įrodymas",
+        "position": "vieta {position} iš {total}",
+        "offline": "{place} · skeneris neprisijungęs",
+        "eta": "{place} · prasidės maždaug po {eta}",
+        "next": "{place} · bus pradėtas kitas"
+      },
+      "eyebrow": "Vertinimai",
+      "title": "Visi testai vienoje vietoje.",
+      "intro": "Vieta eilėje, tiesioginiai radiniai ir užantspauduotos ataskaitos. Atidarykite testą, kad stebėtumėte spiečių jam dirbant.",
+      "new": "Naujas vertinimas",
+      "explainer": {
+        "title": "Kas vyksta su testu",
+        "queued": {
+          "title": "Eilėje",
+          "text": "Laukiama darbuotojo, eilės tvarka. Matote savo vietą ir numatomą pradžios laiką, o mes pranešame, kai testas prasideda pirmą kartą."
+        },
+        "running": {
+          "title": "Vykdoma",
+          "text": "Agentai kuria žemėlapį, tikrina ir įrodo. Gaunate eigos atnaujinimą kaskart, kai sunaudojama dalis biudžeto."
+        },
+        "reporting": {
+          "title": "Rengiama ataskaita",
+          "text": "Radiniai patikrinami pagal įrodymus, tada ataskaita parašoma ir užantspauduojama jūsų raktu."
+        },
+        "complete": {
+          "title": "Baigta",
+          "text": "El. paštu atsiunčiame 48 valandų pristatymo kodą. Deep testo ataskaita išleidžiama tik tada, kai jos radinius peržiūri mūsų komandos narys."
+        }
+      },
+      "empty": "Vertinimų dar nėra",
+      "emptyBody": "Papildykite balansą, patvirtinkite domeną ir nustatykite ataskaitos slaptafrazę, kad pradėtumėte. Įdomu, ką gausite? Pirmiausia perskaitykite ataskaitos pavyzdį.",
+      "start": "Pradėti vertinimą",
+      "sampleReport": "Ataskaitos pavyzdys",
+      "col": {
+        "target": "Taikinys",
+        "depth": "Gylis",
+        "budget": "Biudžetas",
+        "updates": "Atnaujinimai",
+        "status": "Būsena",
+        "started": "Pradėta"
+      },
+      "freeRetest": "nemokamas pakartotinis testas",
+      "notStarted": "nepradėta"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Pasirinkite paketą.",
+        "consent": "Pažymėkite leidimo langelį, kad įtrauktumėte vertinimą į eilę.",
+        "consent-deep": "Deep vertinimui reikia jūsų aiškaus sutikimo testams, kurie keičia duomenis. Pažymėkite ir antrą langelį.",
+        "statement": "Kol šis puslapis buvo atidarytas, leidimo tekstas buvo atnaujintas. Perskaitykite jį dar kartą ir patvirtinkite.",
+        "balance": "Jūsų turimo balanso nebeužtenka šiam paketui. Pasirinkite jį dar kartą, kad sumokėtumėte apmokėjimo metu.",
+        "domain": "Pasirinkite vieną iš savo patvirtintų domenų.",
+        "expired": "Šio domeno nuosavybės įrodymas nebegalioja. Pirmiausia dar kartą patvirtinkite domeną.",
+        "key": "Pirmiausia nustatykite ataskaitos slaptafrazę. Galutinė ataskaita užantspauduojama ja.",
+        "hold": "Ši paskyra peržiūrima. Negalite įtraukti naujo vertinimo į eilę, kol peržiūra nebaigta.",
+        "hold-domain": "Šis domenas peržiūrimas. Negalite įtraukti naujo vertinimo jam į eilę, kol peržiūra nebaigta.",
+        "rate": "Per daug bandymų pradėti vertinimą. Bandykite vėliau.",
+        "failed": "Vertinimo nepavyko įtraukti į eilę ir niekas nebuvo rezervuota. Bandykite dar kartą.",
+        "checkout": "Nepavyko pradėti apmokėjimo. Nieko nenuskaičiuota. Bandykite po akimirkos.",
+        "payments": "Mokėjimai šiuo metu negalimi. Nieko nenuskaičiuota.",
+        "deletion": "Jūsų paskyra suplanuota ištrinti, todėl naujo vertinimo įtraukti į eilę negalima. Pirmiausia atšaukite ištrynimą savo paskyros puslapyje.",
+        "generic": "Patikrinkite formą ir bandykite dar kartą."
+      },
+      "ready": "paruošta",
+      "needed": "reikia",
+      "eyebrow": "Naujas vertinimas",
+      "title": "Pasirinkite paketą.",
+      "intro": "Viena fiksuota kaina už testą, be PVM. Jei jūsų balanso užtenka, testas pradedamas iš jo. Kitu atveju už šį testą sumokate apmokėjimo metu, o jis prasideda, kai tik mokėjimas patvirtinamas, su atskira sąskaita faktūra. Galutinė ataskaita užantspauduojama jūsų raktu.",
+      "seeReport": "Pažiūrėkite, kaip atrodo ataskaita.",
+      "reviewBody": "Anksčiau į eilę įtraukti vertinimai laukdami išlaiko savo vietą eilėje ir rezervavimą, o už juos tuo metu nieko nenuskaičiuojama. Klausimai apie peržiūrą:",
+      "needsTwo": "Prieš pradedant testą reikia dviejų dalykų. Kiekvienas jų jus apsaugo: domeno patikrinimas užtikrina, kad niekas negalėtų nukreipti spiečiaus į ne savo svetainę, o ataskaitos slaptafrazė reiškia, kad galutinę ataskaitą galite atidaryti tik jūs.",
+      "reqDomain": {
+        "title": "Patvirtintas domenas",
+        "text": "Taikiniui reikia domeno su galiojančiu nuosavybės įrodymu.",
+        "action": "Patvirtinti domeną"
+      },
+      "reqKey": {
+        "title": "Ataskaitos slaptafrazė",
+        "text": "Prieš išsaugant ataskaita užantspauduojama jūsų raktu. Be rakto nėra kuo jos užantspauduoti.",
+        "action": "Nustatyti slaptafrazę"
+      },
+      "target": "1. Taikinys",
+      "targetNote": "Rodomi tik domenai su galiojančiu nuosavybės įrodymu. Įrodymas dar kartą patikrinamas testui prasidedant, todėl palikite DNS įrašą, failą ar meta žymą, kol testas baigsis.",
+      "domainReviewed": "Peržiūrima. Naujų vertinimų šiam domenui nebus, kol peržiūra nebaigta.",
+      "proofUntil": "įrodymas galioja iki {date}",
+      "furtherNotice": "kol bus pranešta kitaip",
+      "package": "2. Paketas",
+      "balance": "Jūsų balansas: turima {amount}",
+      "packageNote1": "Greitasis skenavimas sudaro svetainės žemėlapį ir tikrina ją tik skaitymo užklausomis. Pentest paleidžia visą spiečių nekeičiant duomenų. Deep testas taip pat gali įrodyti poveikį keisdamas pačių sukurtus objektus, tik su jūsų aiškiu sutikimu. Kainos nurodytos be PVM; kai taikomas PVM, Stripe jį prideda apmokėjimo metu.",
+      "packageNote2": "Užbaigtas testas kainuoja jo kainą, švarus rezultatas daugiausia 50 €. Anksčiau pasibaigęs ar jūsų sustabdytas testas kainuoja atlikto darbo vertę, bet ne daugiau nei kaina. Ko testas nesunaudoja, lieka jūsų balanse tol, kol galioja tas kreditas. Datos rodomos piniginės puslapyje.",
+      "packageNote3": "Pentest ir Deep testas apima vieną nemokamą pakartotinį to paties domeno testą tame pačiame pakete, kurį galima pradėti iš užbaigto testo puslapio per {days} d. po jo pabaigos. Pakartotinis testas nieko nerezervuoja ir nieko nekainuoja.",
+      "usually": "Paprastai {typical} nuo pradžios",
+      "quote": "Prašyti pasiūlymo",
+      "fifo": "Testai vykdomi eilės tvarka.",
+      "nothingWaiting": "Šiuo metu niekas nelaukia.",
+      "waiting": "Šiuo metu prieš naują testą {count, plural, one {yra # testas} few {yra # testai} many {yra # testo} other {yra # testų}}.",
+      "afterQueue": "Įtraukus į eilę, testo puslapyje rodoma jūsų vieta ir numatomas pradžios laikas.",
+      "authorization": "3. Leidimas",
+      "authorizationNote": "Su kiekvienu testu saugome šio leidimo įrašą: kas jį davė, kada ir kuriam domenui bei paketui.",
+      "fromBalance": "Pradėti su {price} iš balanso",
+      "pay": "Sumokėti {price} ir pradėti",
+      "noPayments": "Mokėjimai šiuo metu negalimi. Paketą, kurį padengia jūsų balansas, vis tiek galima pradėti.",
+      "followLive": "Testą galite stebėti tiesiogiai. Pranešime, vos tik jis prasidės."
+    },
+    "orders": {
+      "all": "Visi vertinimai",
+      "eyebrow": "Užsakymas",
+      "meta": "{price}, be PVM · užsakyta {date}",
+      "failedTitle": "Testo pradėti nepavyko.",
+      "failedBody": "Jūsų {price} mokėjimas yra jūsų balanse. {reason} Kai tai bus išspręsta, pradėkite testą iš naujo skiltyje „Naujas vertinimas“: jis bus pradėtas iš jūsų balanso ir mokėti dar kartą nereikės.",
+      "newAssessment": "Naujas vertinimas",
+      "cancelledTitle": "Apmokėjimas atšauktas. Nieko nenuskaičiuota.",
+      "cancelledBody": "Joks testas neįtrauktas į eilę. Paketą galite vėl pasirinkti bet kada.",
+      "paidTitle": "Jūsų {price} mokėjimas gautas. Testas įtraukiamas į eilę.",
+      "paidRefresh": "Šis puslapis atsinaujina automatiškai ir nukreips jus į testą, vos tik jis bus įtrauktas į eilę.",
+      "paidSlow": "Tai užtrunka ilgiau nei turėtų. Gausite pranešimą, kai tik testas bus įtrauktas į eilę, o mokėjimas tuo metu saugiai lieka jūsų balanse.",
+      "confirming": "Tikriname jūsų mokėjimą su mokėjimų paslaugų teikėju. Šis puslapis atsinaujina automatiškai.",
+      "stillWaiting": "Vis dar laukiame, kol mokėjimų paslaugų teikėjas patvirtins šį mokėjimą. Gausite pranešimą, kai tik testas bus įtrauktas į eilę. Kol mokėjimas nepatvirtintas, nieko nenuskaičiuojama.",
+      "finish": "Užbaigti mokėjimą",
+      "notPaid": "Šis užsakymas dar neapmokėtas. Nieko nenuskaičiuota."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "LAUKIAMA PATVIRTINIMO",
+      "QUEUED": "EILĖJE",
+      "RUNNING": "VYKDOMA",
+      "REPORTING": "RENGIAMA ATASKAITA",
+      "COMPLETE": "BAIGTA",
+      "PARTIAL": "IŠ DALIES",
+      "INCONCLUSIVE": "NEAIŠKUS REZULTATAS",
+      "FAILED": "NEPAVYKO",
+      "CANCELLED": "ATŠAUKTA",
+      "REFUNDED": "GRĄŽINTA"
+    },
+    "run": {
+      "measured": {
+        "none": "Išmatuotas šaltinis: neišmatuota.",
+        "label": "Išmatuotas šaltinis:",
+        "matches": "(atitinka šiam testui priskirtą adresą).",
+        "mismatch": "(ne šiam testui priskirtas adresas, todėl saugos patikra sustabdė testą).",
+        "unassigned": "(šiam testui adresas nepriskirtas)."
+      },
+      "allowlist": {
+        "and": " ir ",
+        "comma": ", ",
+        "noneBefore": "Adresų diapazonas, iš kurio vykdomi mūsų skenavimai, bus paskelbtas",
+        "noneLink": "piktnaudžiavimo puslapyje",
+        "noneAfter": "prieš prasidedant pirmajam gamybiniam vertinimui. Iki tol nėra ką įtraukti į leidžiamųjų sąrašą.",
+        "originRun": "Mūsų šio testo skenavimai vykdomi iš ",
+        "origin": "Mūsų skenavimai vykdomi iš ",
+        "allowlistRun": ". Įtraukite {count, plural, one {šį diapazoną} few {šiuos diapazonus} many {šiuos diapazonus} other {šiuos diapazonus}} į savo ugniasienės ar WAF leidžiamųjų sąrašą.",
+        "allowlist": ". Prieš įtraukdami į eilę, įtraukite {count, plural, one {šį diapazoną} few {šiuos diapazonus} many {šiuos diapazonus} other {šiuos diapazonus}} į savo ugniasienės ar WAF leidžiamųjų sąrašą, kad vertinimas nebūtų nutrauktas.",
+        "usesBefore": "Šis testas naudoja ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Eksperto peržiūra",
+        "chipAhead": "Po testo",
+        "chipWaiting": "Peržiūrima",
+        "chipReleased": "Išleista",
+        "ahead": "Kai šis Deep testas baigsis ataskaita, mūsų komandos narys peržiūrės kiekvieną radinį prieš išleidžiant jums ataskaitą. Kai ji bus išleista, gausite žinutę.",
+        "waiting": "Mūsų komandos narys peržiūri šio Deep testo radinius prieš išleidžiant jums ataskaitą. Kai ataskaita bus išleista, gausite žinutę su kodu jai atidaryti.",
+        "releasedOn": "Mūsų komandos narys peržiūrėjo šio Deep testo radinius ir {date} išleido ataskaitą. Ar norėtumėte ją aptarti su mumis?",
+        "released": "Mūsų komandos narys peržiūrėjo šio Deep testo radinius ir išleido ataskaitą. Ar norėtumėte ją aptarti su mumis?",
+        "call": "Suplanuoti pokalbį apie šią ataskaitą"
+      },
+      "retest": {
+        "title": "Nemokamas pakartotinis testas",
+        "chipIncluded": "Įskaičiuota",
+        "chipUsed": "Panaudota",
+        "chipExpired": "Nebegalioja",
+        "moment": "{day}, {time} UTC",
+        "test": "testas",
+        "of": "Tai nemokamas pakartotinis jūsų {test} testas ({host}). Už jį niekas nerezervuojama ir nenuskaičiuojama, net jei jis atšaukiamas ar baigiasi anksčiau, ir tai vienintelis to testo pakartojimas.",
+        "ofCompleted": "Tai nemokamas pakartotinis jūsų {test} testas ({host}), užbaigtas {date}. Už jį niekas nerezervuojama ir nenuskaičiuojama, net jei jis atšaukiamas ar baigiasi anksčiau, ir tai vienintelis to testo pakartojimas.",
+        "openOriginal": "Atidaryti pakartojamą testą",
+        "used": "Vienintelis nemokamas šio testo pakartojimas pradėtas {date}. Testas turi vieną pakartojimą, net jei jis atšaukiamas ar baigiasi anksčiau.",
+        "openRetest": "Atidaryti pakartotinį testą",
+        "expired": "Nemokamą šio testo pakartojimą buvo galima pradėti iki {until}. Naujas {host} testas pradedamas skiltyje „Naujas vertinimas“, už jo paketo kainą.",
+        "available": "Su šiuo {test} įskaičiuotas vienas nemokamas pakartotinis testas: tas pats paketas {host} dar kartą, pavyzdžiui, pataisymams patikrinti. Niekas nerezervuojama ir nenuskaičiuojama. Pradėkite jį iki {until}. Jam vėl reikia galiojančio domeno nuosavybės įrodymo ir jūsų leidimo, ir tai vienintelis šio testo pakartojimas.",
+        "blockedDomain": "Dar kartą patvirtinkite {host}, kad pradėtumėte pakartotinį testą: domeno nuosavybės įrodymas šiuo metu negalioja.",
+        "verifyDomain": "Patvirtinti domeną",
+        "blockedKey": "Nustatykite ataskaitos slaptafrazę, kad pradėtumėte pakartotinį testą: jo ataskaita užantspauduojama jūsų raktu.",
+        "setPassphrase": "Nustatyti slaptafrazę",
+        "start": "Pradėti nemokamą pakartotinį testą",
+        "errors": {
+          "consent": "Pažymėkite leidimo langelį, kad pradėtumėte pakartotinį testą.",
+          "consent-deep": "Deep pakartotiniam testui reikia jūsų aiškaus sutikimo testams, kurie keičia duomenis. Pažymėkite ir antrą langelį.",
+          "statement": "Kol šis puslapis buvo atidarytas, leidimo tekstas buvo atnaujintas. Perskaitykite jį dar kartą ir patvirtinkite.",
+          "rate": "Per daug bandymų. Bandykite vėliau.",
+          "expired": "Nemokamo šio testo pakartojimo laikotarpis baigėsi.",
+          "not-included": "Šis testas neturi nemokamo pakartojimo.",
+          "not-complete": "Nemokamą pakartotinį testą galima pradėti, kai šis testas bus užbaigtas.",
+          "domain": "Šio testo domenas jūsų paskyroje nebepatvirtintas. Pirmiausia patvirtinkite jį dar kartą.",
+          "domain-expired": "Šio domeno nuosavybės įrodymas nebegalioja. Pirmiausia dar kartą patvirtinkite domeną.",
+          "hold": "Ši paskyra peržiūrima. Negalite pradėti pakartotinio testo, kol peržiūra nebaigta.",
+          "hold-domain": "Šis domenas peržiūrimas. Negalite pradėti jo pakartotinio testo, kol peržiūra nebaigta.",
+          "key": "Pirmiausia nustatykite ataskaitos slaptafrazę. Galutinė ataskaita užantspauduojama ja.",
+          "deletion": "Jūsų paskyra suplanuota ištrinti, todėl pakartotinio testo pradėti negalima. Pirmiausia atšaukite ištrynimą savo paskyros puslapyje.",
+          "failed": "Pakartotinio testo nepavyko įtraukti į eilę, bet jis vis dar prieinamas. Bandykite dar kartą.",
+          "unknown": "Pakartotinio testo pradėti nepavyko. Patikrinkite puslapį ir bandykite dar kartą."
+        }
+      },
+      "stopSentence": {
+        "hold": "Šis testas pristabdomas mūsų piktnaudžiavimo tarnybos peržiūrai. Skeneriui liepiama sustoti, o testas laukia eilėje, kol peržiūra bus baigta. Už nutrauktą bandymą nemokama.",
+        "stall": "Skeneris nerodė jokios pažangos, todėl jam liepiama sustoti. Testas grįžta į eilę ir bandomas iš naujo. Už nutrauktą bandymą nemokama.",
+        "timeout": "Šis testas viršijo laiko ribą, todėl jam liepiama sustoti. Jei skeneris laiku pateiks ataskaitą, gausite dalinį rezultatą, kitu atveju testas baigsis be mokesčio.",
+        "other": "Paprašyta sustabdyti. Darbuotojui liepiama sustoti, o testas baigsis per dešimt minučių."
+      },
+      "status": {
+        "heldRetest": "Šis pakartotinis testas pristabdytas mūsų piktnaudžiavimo tarnybos peržiūrai. Kol jis laukia, mokestis neskaičiuojamas.",
+        "held": "Šis testas pristabdytas mūsų piktnaudžiavimo tarnybos peržiūrai. Kol jis laukia, rezervavimas išlieka, o mokestis neskaičiuojamas.",
+        "queued": "Laukiama darbuotojo. Gausite pranešimą, kai testas prasidės.",
+        "queuedAgain": "Laukiama darbuotojo. Testas buvo nutrauktas ir, atėjus jo eilei, prasidės iš naujo.",
+        "pending": "Šis testas laukia naujo savo domeno nuosavybės įrodymo. Dar kartą patvirtinkite domeną ir testas atgaus savo vietą eilėje.",
+        "running": "Spiečius dirba. Testui vykstant, eigos atnaujinimai pasirodo žemiau.",
+        "reporting": "Skenavimas baigtas. Radiniai tikrinami pagal įrodymus, o ataskaita rašoma ir užantspauduojama jūsų raktu.",
+        "completeReview": "Galutinė ataskaita užantspauduota. Mūsų komandos narys peržiūri radinius prieš išleidžiant jums ataskaitą, o jai išleidus gausite žinutę.",
+        "complete": "Galutinė ataskaita užantspauduota. Kodas ir nuoroda jai atidaryti išsiųsti jums el. paštu.",
+        "partialReview": "Testas baigėsi anksčiau su daliniu rezultatu. Ataskaita apima tai, kas buvo ištestuota, ir yra užantspauduota. Mūsų komandos narys peržiūri radinius prieš išleidžiant jums ataskaitą, o jai išleidus gausite žinutę.",
+        "partial": "Testas baigėsi anksčiau su daliniu rezultatu. Ataskaita apima tai, kas buvo ištestuota. Ji užantspauduota, o kodas ir nuoroda jai atidaryti išsiųsti jums el. paštu.",
+        "cancelledCharged": "Testas atšauktas. Už iki sustabdymo atliktą darbą nuskaičiuota, o likusi rezervavimo dalis grąžinta į jūsų balansą.",
+        "cancelled": "Testas atšauktas. Nieko nenuskaičiuota{back, select, yes {, o rezervavimas grąžintas į jūsų balansą} other {}}.",
+        "failed": "Testas baigėsi anksčiau, nei buvo galima užantspauduoti ataskaitą. Nieko nenuskaičiuota{back, select, yes {, o rezervavimas grąžintas į jūsų balansą} other {}}.",
+        "inconclusive": "Testas baigėsi be naudingo rezultato. Nieko nenuskaičiuota{back, select, yes {, o rezervavimas grąžintas į jūsų balansą} other {}}.",
+        "closed": "Šis testas uždarytas."
+      },
+      "clean": {
+        "chipReview": "Kreditas peržiūrimas",
+        "chipDeclined": "Kreditas nepritaikytas",
+        "chipCredited": "Grąžinta",
+        "title": "Švarus rezultatas",
+        "intro": "Apimtis buvo pilna ir nepatvirtinta nieko vidutinio ar aukštesnio lygio. Už švarų rezultatą pasiliekame daugiausia {fee}, o likusią mokesčio dalį grąžiname.",
+        "review": "{credit} kreditas peržiūrimas: didesnį nei {threshold} kreditą prieš pridedant patikrina mūsų komanda. Kol sprendimas nepriimtas, galioja {charged} mokestis. Kai bus nuspręsta, gausite žinutę, o jums nieko daryti nereikia.",
+        "declined": "Patikrinome šį rezultatą ir {credit} kredito nepritaikėme, todėl galioja {charged} mokestis. Parašykite {support} ir kartu tai aptarsime.",
+        "credited": "Į jūsų balansą grąžinome {credit}. Šis testas jums kainavo {charged}.",
+        "nothing": "Už šį testą nieko nenuskaičiuota, todėl nebuvo ką grąžinti.",
+        "small": "Šis testas kainavo {charged}, tai ne daugiau nei pasiliekame, todėl nebuvo ką grąžinti."
+      },
+      "back": "Visi vertinimai",
+      "notice": {
+        "reissued": "Sukurtas naujas pristatymo kodas. Senasis kodas nebeveikia.",
+        "reissueLimited": "Naujas kodas nesukurtas: šiai ataskaitai pasiekta naujų kodų per valandą riba. Kortelėje „Galutinė ataskaita“ nurodyta, kada bus galima gauti kitą.",
+        "noReport": "Šis testas dar neturi užantspauduotos ataskaitos.",
+        "cancelDoneRetest": "Pakartotinis testas atšauktas prieš jam prasidedant. Nieko nenuskaičiuota.",
+        "cancelDone": "Vertinimas atšauktas prieš jam prasidedant. Nieko nenuskaičiuota, o rezervavimas grąžintas į jūsų balansą.",
+        "cancelRequested": "Sustabdymo komanda siunčiama darbuotojui. Testas baigsis, kai tik jis patvirtins, ne vėliau kaip per dešimt minučių.",
+        "stopped": "Vertinimas sustabdytas.",
+        "stoppedCharged": "Už iki sustabdymo atliktą darbą nuskaičiuota, o likusi rezervavimo dalis grąžinta į jūsų balansą.",
+        "stoppedNothing": "Nieko nenuskaičiuota.",
+        "stoppedNothingHold": "Nieko nenuskaičiuota, o rezervavimas grąžintas į jūsų balansą.",
+        "cancelConfirm": "Pažymėkite langelį, kad patvirtintumėte, jog norite sustabdyti šį vertinimą.",
+        "cancelClosed": "Šis testas jau buvo uždarytas. Niekas nepasikeitė.",
+        "cancelRate": "Per daug užklausų. Bandykite po kurio laiko."
+      },
+      "stats": {
+        "package": "Paketas",
+        "mode": "Režimas: {mode}",
+        "price": "Kaina",
+        "free": "Nemokamai",
+        "priceRetest": "pakartotinis testas įskaičiuotas į ankstesnį testą",
+        "priceHeld": "rezervuota, kol testas atviras",
+        "priceReleased": "rezervavimas atlaisvintas",
+        "charged": "Nuskaičiuota",
+        "chargedRetest": "už pakartotinį testą nieko nenuskaičiuojama",
+        "chargedNothing": "kol kas nieko",
+        "chargedSoFar": "sunaudota iki šiol",
+        "chargedFinal": "galutinė suma",
+        "updates": "Eigos atnaujinimai"
+      },
+      "progress": "Eiga",
+      "ofCap": "{pct}% ribos",
+      "queue": {
+        "title": "Eilė",
+        "position": "Vieta {position} iš {total}",
+        "offline": "Numatoma pradžia: nežinoma, kol skeneris neprisijungęs. Jūsų vieta išsaugoma.",
+        "eta": "Numatoma pradžia: po {eta}.",
+        "soon": "Numatoma pradžia: vos tik darbuotojas jį paims, paprastai per minutę.",
+        "fifo": "Eilė vykdoma eilės tvarka. Įvertis pagrįstas tuo, kiek paprastai trunka prieš jūsų esantys testai, ir keičiasi jiems baigiantis. Prasidėjęs {test} paprastai trunka {typical}.",
+        "bandRun": "{band} testas",
+        "verify": "Dar kartą patvirtinti domeną",
+        "setKey": "Nustatyti ataskaitos slaptafrazę"
+      },
+      "explainer": {
+        "title": "Kas vyksta šio testo metu",
+        "updatesTitle": "Eigos atnaujinimai",
+        "updates": "Pasiekus {thresholds} biudžeto gaunate trumpą atnaujinimą apie tai, kas rasta iki šiol, čia ir el. paštu. Santraukos yra preliminarios.",
+        "checkedTitle": "Patikrinta ir užantspauduota",
+        "checked": "Kai skenavimas baigiasi, radiniai patikrinami pagal įrodymus. Tada ataskaita užšifruojama jūsų raktu.",
+        "deliveredTitle": "Pristatoma tik jums",
+        "delivered": "El. paštu atsiunčiame 48 valandų kodą. Ataskaitą atidarote naršyklėje su savo slaptafraze."
+      },
+      "findings": {
+        "title": "Tiesioginiai radiniai",
+        "subtitle": "Pavadinimas, galinis taškas, lygis ir būsena. Įrodymai yra užantspauduotoje galutinėje ataskaitoje.",
+        "found": "Rasta: {count}",
+        "emptyOpen": "Radinių dar nėra. Sąrašas pildosi, kai spiečius apie juos praneša.",
+        "empty": "Šiam testui radinių neužfiksuota.",
+        "untitled": "Radinys be pavadinimo",
+        "noEndpoint": "galinis taškas neužfiksuotas"
+      },
+      "updates": {
+        "title": "Eigos atnaujinimai",
+        "subtitle": "Trumpi atnaujinimai kaskart, kai biudžetas peržengia ribą.",
+        "empty": "Eigos atnaujinimų dar nėra.",
+        "seq": "Atnaujinimas {seq} iš {total}",
+        "meta": "Pasiekus {pct}% biudžeto · {date} · preliminarus"
+      },
+      "target": {
+        "title": "Taikinys",
+        "domain": "Patvirtintas domenas: {host}",
+        "proof": "Nuosavybės įrodymas galioja iki {date}",
+        "notRecorded": "neužfiksuota",
+        "authorized": "Jūsų leista {date}{aggressive, select, yes {, įskaitant duomenis keičiančius testus} other {}}. Šį įrašą saugome kartu su testu."
+      },
+      "source": "Iš kur vykdomas skenavimas",
+      "stop": {
+        "title": "Reikia sustabdyti?",
+        "first": "{kind, select, cancel {Paprašyta sustabdyti} hold {Šis testas pristabdomas peržiūrai} stall {Skeneriui liepta sustoti ir pradėti iš naujo} other {Šis testas stabdomas}}{hasTime, select, yes { {time}} other {}}.",
+        "second": "{back, select, yes {Jis grįš į eilę} other {Jis baigsis}}, kai tik darbuotojas patvirtins{hasDeadline, select, yes {, ne vėliau kaip {deadline}} other {}}.",
+        "waitingRetest": "Šis pakartotinis testas dar neprasidėjo. Jo atšaukimas nieko nekainuoja, bet sunaudoja vienintelį nemokamą jo testo pakartojimą.",
+        "waiting": "Šis testas dar neprasidėjo. Jo atšaukimas nieko nekainuoja, o visas rezervavimas grąžinamas į jūsų balansą.",
+        "workingRetest": "Darbuotojas sustos per dešimt minučių. Pakartotinio testo sustabdymas nieko nekainuoja, bet sunaudoja vienintelį nemokamą jo testo pakartojimą.",
+        "working": "Darbuotojas sustos per dešimt minučių. Už iki šiol atliktą darbą nuskaičiuojama (šiuo metu {charged}), o likusi rezervavimo dalis atlaisvinama.",
+        "confirmCancel": "Taip, atšaukti šį vertinimą.",
+        "confirmRetest": "Taip, sustabdyti šį pakartotinį testą.",
+        "confirmStop": "Taip, sustabdyti šį vertinimą ir nuskaičiuoti už atliktą darbą.",
+        "cancel": "Atšaukti vertinimą",
+        "stop": "Sustabdyti vertinimą",
+        "questions": "Klausimų apie šį testą? Rašykite",
+        "withId": "nurodydami testo ID."
+      },
+      "again": {
+        "title": "Testuoti dar kartą?",
+        "body": "Šis testas uždarytas. Naujas to paties domeno vertinimas pradedamas per formą, su savo paketu ir kaina.",
+        "new": "Naujas vertinimas"
+      }
+    },
+    "explainer": {
+      "title": "Kaip tai veikia"
+    },
+    "finalReport": {
+      "title": "Galutinė ataskaita",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} B",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Nustatyti ataskaitos slaptafrazę",
+      "chip": {
+        "keyMissing": "Trūksta ataskaitos rakto",
+        "noReport": "Ataskaitos nėra",
+        "withdrawn": "Ataskaita atšaukta",
+        "noBundle": "Užantspauduotos ataskaitos nėra",
+        "noCode": "Kodo nėra",
+        "active": "Kodas aktyvus",
+        "expired": "Kodas nebegalioja",
+        "usedUp": "Kodas išnaudotas",
+        "locked": "Kodas užrakintas",
+        "review": "Eksperto peržiūroje"
+      },
+      "open": "Ataskaita bus užantspauduota ir pristatyta, kai testas baigsis. Atsiunčiame 48 valandų kodą, o jūs ją iššifruojate naršyklėje.",
+      "parked": "Šio testo pradėti negalima: jo ataskaita turi būti užantspauduota jūsų ataskaitos raktu, o ši paskyra jo neturi. Nustatykite ataskaitos slaptafrazę ir testas prasidės automatiškai. Be jos jis bus atšauktas po {days} d., be jokio mokesčio.",
+      "noReport": "Šis testas baigėsi be ataskaitos. Ataskaita išleidžiama tik testui, kuris baigiasi visu arba daliniu rezultatu, todėl nėra ko atidaryti ir nėra kodo, kurio galima paprašyti.",
+      "withdrawn": "Šio testo ataskaita buvo atšaukta {date}. Užantspauduotas failas ir jo pristatymo kodai ištrinti, todėl jo nebegalima atidaryti. Jei turite klausimų, susisiekite su pagalbos tarnyba.",
+      "demoNoKey": "Testas baigtas, bet nėra ataskaitos rakto, kuriuo būtų galima užantspauduoti ataskaitą. Nustatykite ataskaitos slaptafrazę ir ši peržiūra iš karto užantspauduos ataskaitą jūsų nauju raktu.",
+      "noBundle": "Šis testas baigėsi be užantspauduotos ataskaitos. Ataskaitos negalima užantspauduoti vėliau, nes portalas niekada neturi skaitomos jos kopijos. Susisiekite su pagalbos tarnyba nurodydami testo ID {id}.",
+      "noCode": "Šiuo metu šiai ataskaitai nėra pristatymo kodo. Pati užantspauduota ataskaita saugoma. Paprašykite kodo žemiau.",
+      "active": "Kodas galioja iki {until}. Liko {left} iš {max} atsisiuntimų. Atsisiuntimas yra vienas užšifruoto failo gavimas su kodu.",
+      "openReport": "Atidaryti užantspauduotą ataskaitą",
+      "openByMail": "Atidarykite ją laiške esančia nuoroda arba paprašykite naujo kodo žemiau.",
+      "expired": "Paskutinis kodas nustojo galioti {date}.",
+      "usedUp": "Paskutinis kodas panaudotas {max} kartus, tai jo riba.",
+      "locked": "Paskutinis kodas buvo užrakintas{attempts, select, yes { po 10 neteisingų bandymų} other {}}.",
+      "lockedOn": "Paskutinis kodas buvo užrakintas {date}{attempts, select, yes { po 10 neteisingų bandymų} other {}}.",
+      "untouched": "Pati užantspauduota ataskaita nepaliesta. Paprašykite naujo kodo žemiau.",
+      "mail": {
+        "sent": "Kodas išsiųstas adresu {to}.",
+        "pending": "Laiškas su kodu dar neišsiųstas. Toliau bandome jį pristatyti adresu {to}.",
+        "bounced": "Laiškas su kodu buvo išsiųstas adresu {to}, bet grįžo nepristatytas. Susisiekite su pagalbos tarnyba: paskyros adreso portale pakeisti negalima.",
+        "suppressed": "Adresu {to} laiškų nesiunčiame: ankstesni laiškai šiuo adresu buvo atmesti arba nepriimti. Susisiekite su pagalbos tarnyba.",
+        "failed": "Laiško su kodu nepavyko išsiųsti adresu {to}. Paprašykite naujo kodo. Jei tai kartojasi, susisiekite su pagalbos tarnyba."
+      },
+      "review": "Ataskaita užantspauduota jūsų ataskaitos raktu. Prieš ją išleidžiant jums, mūsų komandos narys peržiūri šio Deep testo radinius. Kai ataskaita bus išleista, gausite žinutę su kodu jai atidaryti.",
+      "sealed": "Ataskaita užantspauduota jūsų ataskaitos raktu. Portalas saugo tik užantspauduotą failą ir negali jo atidaryti.",
+      "sealedToKey": "Užantspauduota raktu",
+      "earlierKey": "Ankstesnis raktas. Ši ataskaita atidaroma su slaptafraze, kurią turėjo tas raktas.",
+      "sha": "Užantspauduoto paketo SHA-256",
+      "bundleLine": "{size}, užantspauduota {date}. Pristatymo puslapis patikrina atsisiuntimą pagal šią maišos reikšmę prieš ką nors atidarydamas.",
+      "reissue": "Atsiųsti man naują kodą el. paštu",
+      "limited": "Per pastarąją valandą paprašėte {limit} naujų kodų. Kito galėsite paprašyti po {retry}.",
+      "anHour": "valandos",
+      "rules": "Pristatymo kodas nustoja galioti po 48 valandų. Iššifruoti reikia jūsų slaptafrazės. Naujas kodas pakeičia dabartinį ir siunčiamas tik paskyros adresu. Ne daugiau kaip {limit} nauji kodai per valandą.",
+      "localCode": "Vietinis pristatymo kodas: {code}"
+    },
+    "swarm": {
+      "warning": "įspėjimas",
+      "title": "Spiečiaus mąstymas",
+      "subtitle": "Atrinktos operatoriaus pastabos, o ne neapdorotas modelio samprotavimas.",
+      "notes": "{count} {count, plural, one {pastaba} few {pastabos} many {pastabos} other {pastabų}}",
+      "live": "tiesiogiai",
+      "archive": "archyvas",
+      "collapse": "Suskleisti",
+      "expand": "Išskleisti",
+      "warningLabel": "įspėjimo žyma",
+      "waiting": "Laukiama pirmųjų spiečiaus pastabų.",
+      "empty": "Šiam testui pastabų neužfiksuota.",
+      "showing": "Rodomos naujausios {shown} iš {total} pastabų.",
+      "updates": "Atnaujinama kas kelias sekundes, kol testas vyksta.",
+      "read": "Skaityti pastabas",
+      "error": "Nepavyko atnaujinti tiesioginio srauto. Bandoma dar kartą automatiškai.",
+      "roles": {
+        "mapper": "Paviršiaus žemėlapis",
+        "authz": "Prieigos kontrolė",
+        "injector": "Įvestis ir injekcijos",
+        "chain": "Atakos keliai",
+        "exploiter": "Poveikio įrodymas",
+        "frontend": "Kliento ir paketų analizė",
+        "api": "API sutartys ir versijos",
+        "cloud": "Infrastruktūra ir atvirumas",
+        "session": "Tapatybė ir sesijos",
+        "logic": "Verslo logika ir lenktynių sąlygos",
+        "overseer": "Galutiniai vartai ir įrodymų auditas",
+        "reporter": "Įrodymai ir aprašymas",
+        "swarm": "Agentas"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Atidarykite užantspauduotą ataskaitą",
+    "stillStored": "Pati užantspauduota ataskaita vis dar saugoma paskyroje. Jos savininkas, prisijungęs, gali paprašyti naujo kodo.",
+    "problem": {
+      "replaced": "Šiai ataskaitai buvo išduotas naujesnis kodas, todėl šis kodas ir jo nuoroda nebeveikia. Naujesnis kodas siunčiamas paskyros savininkui el. paštu, su atskira nuoroda.",
+      "locked": "Šis pristatymo kodas buvo užrakintas po per daug neteisingų kodų ir nebeveikia. {stillStored}",
+      "expired": "Šis pristatymo kodas nebegalioja. Kodas galioja 48 valandas. {stillStored}",
+      "used": "Šis pristatymo kodas panaudotas {max} kartus, tai jo riba. {stillStored}",
+      "unknown": "Ši nuoroda neveda į ataskaitą. Ji gali būti nepilna arba už jos esanti ataskaita nebesiūloma. Jei esate savininkas, prisijunkite: testo puslapyje matysite, ar ataskaita yra."
+    },
+    "notAvailable": "Ši pristatymo nuoroda neprieinama.",
+    "openRun": "Atidaryti testo puslapį",
+    "requestCode": "Prašyti naujo kodo",
+    "signIn": "Prisijungti",
+    "signInReissue": "Prisijunkite, kad gautumėte naują kodą",
+    "eyebrow": "Užantspauduotas pristatymas",
+    "title": "Atidarykite savo ataskaitą.",
+    "intro": "{host} ataskaita užantspauduota jūsų ataskaitos raktu. Įveskite 48 valandų kodą iš laiško ir ataskaitos slaptafrazę. Iššifravimas vyksta šioje naršyklėje.",
+    "expires": "Nuoroda nustoja galioti {date}. Liko {left} {left, plural, one {atsisiuntimas} few {atsisiuntimai} many {atsisiuntimo} other {atsisiuntimų}}. Atsisiuntimas yra vienas užšifruoto failo gavimas su šiuo kodu. Atidarytos ataskaitos išsaugojimas ar spausdinimas neskaičiuojamas.",
+    "support": "Pagalbos tarnyba negali iššifruoti ataskaitos ar atkurti jūsų slaptafrazės. Taip yra tyčia: užantspauduota ataskaita atsidaro tik su jūsų ataskaitos raktu ir slaptafraze. Kodą galima naudoti {max} kartus. Neteisingai įvesta slaptafrazė bandymo nesunaudoja.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Ši naršyklė nepalaiko WebCrypto. Naudokite naujausią naršyklę per HTTPS.",
+        "malformedData": "Ataskaitos duomenys sugadinti ir jų nepavyko nuskaityti.",
+        "malformedKey": "Ataskaitos raktas sugadintas ir jo nepavyko nuskaityti.",
+        "wrongPassphrase": "Neteisinga slaptafrazė. Ataskaita neiššifruota.",
+        "damaged": "Atsisiųstas failas neatitinka saugomos ataskaitos (skiriasi jo SHA-256). Niekas neatidaryta. Bandykite dar kartą.",
+        "wrongKey": "Ši ataskaita užantspauduota kitu ataskaitos raktu. Naudokite to rakto, kuriuo ji užantspauduota, slaptafrazę arba atkūrimo rinkinį.",
+        "integrity": "Ataskaita nepraėjo vientisumo patikros ir nebuvo atidaryta. Saugomas paketas gali būti sugadintas.",
+        "badKit": "Šis failas nėra hackmywebsite.ai atkūrimo rinkinys.",
+        "newerKit": "Šio atkūrimo rinkinio formatas naujesnis, nei šis puslapis supranta."
+      },
+      "unreachable": "Nepavyko pasiekti serverio. Patikrinkite ryšį ir bandykite dar kartą.",
+      "notOpened": "Ataskaitos atidaryti nepavyko. Niekas neparodyta.",
+      "kitMismatch": "Šis atkūrimo rinkinys skirtas raktui {kitKey}. Ši ataskaita užantspauduota raktu {keyId}. Įkelkite to rakto rinkinį.",
+      "kitLoaded": "Rakto {kitKey} atkūrimo rinkinys įkeltas. Jis lieka šioje naršyklėje.",
+      "enterCode": "Įveskite 48 valandų pristatymo kodą.",
+      "needKit": "Pirmiausia įkelkite atkūrimo rinkinio failą arba prisijunkite kaip paskyros savininkas. Jūsų kodas nepanaudotas.",
+      "enterPassphrase": "Įveskite ataskaitos slaptafrazę.",
+      "couldNotOpenLink": "Nepavyko atidaryti šios pristatymo nuorodos.",
+      "codeNotUsed": "{message} Jūsų kodas nepanaudotas.",
+      "printTitle": "Ataskaitos spausdinimo kopija",
+      "printBlocked": "Ši naršyklė užblokavo spausdinimą iš puslapio. Atsisiųskite HTML ir išspausdinkite tą failą.",
+      "decryptedFor": "{host} ataskaita iššifruota",
+      "downloadsUsed": "Panaudota atsisiuntimų: {downloads} iš {max}. Kodas nustoja galioti {date}.",
+      "print": "Spausdinti / PDF",
+      "bundleSha": "Užantspauduoto paketo SHA-256",
+      "reportKey": "Ataskaitos raktas",
+      "matched": "Prieš atidarant užantspauduotas paketas atitiko šią maišos reikšmę. Toliau pateikta peržiūra negali vykdyti scenarijų ar įkelti nieko iš išorės.",
+      "downloadNote": "Atsisiųstas HTML ar ZIP failas jūsų įrenginyje nebėra apsaugotas: jis neužšifruotas, o šios peržiūros apsaugos jam netaikomos.",
+      "frameTitle": "{host} užantspauduota ataskaita",
+      "localCode": "Vietinis pristatymo kodas: {code}",
+      "codeLabel": "48 valandų pristatymo kodas",
+      "ownerKey": "Esate prisijungę kaip paskyros savininkas, todėl ši naršyklė jau turi jūsų užrakintą ataskaitos raktą{retired}. Vis dar reikia jūsų slaptafrazės.",
+      "retired": " ({keyId}, ankstesnis raktas: naudokite jam turėtą slaptafrazę)",
+      "kitLabel": "Atkūrimo rinkinio failas",
+      "kitHelp": "Failas, kurį išsaugojote kurdami ataskaitos raktą ({keyId}). Jis nuskaitomas šioje naršyklėje ir niekada neįkeliamas.",
+      "noKit": "Neturite rinkinio po ranka?",
+      "signInOwner": "Prisijunkite kaip paskyros savininkas",
+      "openAgain": "ir vėl atidarykite šią nuorodą.",
+      "ownerNoKey": "Jūsų paskyra nebeturi užrakinto šios ataskaitos rakto, todėl atidaryti ją galima tik su rinkiniu.",
+      "otherAccount": "Esate prisijungę prie paskyros, kuriai ši ataskaita nepriklauso.",
+      "passphraseLabel": "Ataskaitos slaptafrazė",
+      "passphrasePlaceholder": "Jūsų ataskaitos slaptafrazė",
+      "decrypting": "Iššifruojama...",
+      "open": "Atidaryti užantspauduotą ataskaitą",
+      "footer": "Iššifravimas vyksta šioje naršyklėje. Jūsų slaptafrazė niekada nesiunčiama į serverį. Pirmiausia ji patikrinama pagal jūsų raktą, todėl rašybos klaida kodo nesunaudoja."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Pirmiausia leidimas",
+        "text": "Testuojame tik tas svetaines, kurias parodėte esant jūsų."
+      },
+      "fix": {
+        "title": "Sprendimai, o ne baimė",
+        "text": "Kiekviena problema pateikiama su paprastu paaiškinimu ir taisymo žingsniais."
+      },
+      "yours": {
+        "title": "Tik jūsų",
+        "text": "Jūsų ataskaita užrakinta. Atidaryti ją galite tik jūs."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Įrodykite, kad ji jūsų",
+        "text": "Įrašykite trumpą kodą į savo svetainę ar domeno nustatymus arba patvirtinkite el. paštu. Tada žinosime, kad ji jūsų."
+      },
+      "pick": {
+        "title": "Pasirinkite paketą",
+        "text": "Greitasis skenavimas, Pentest arba Deep, kiekvienas už vieną fiksuotą kainą. Papildykite balansą ir pradėkite testus iš jo arba mokėkite už kiekvieną testą atskirai apmokėjimo metu."
+      },
+      "test": {
+        "title": "Mes testuojame",
+        "text": "Mūsų agentai testuoja jūsų svetainę. Testas niekada nekainuoja daugiau nei jo kaina."
+      },
+      "read": {
+        "title": "Perskaitykite ataskaitą",
+        "text": "Gaunate užrakintą ataskaitą ir kodą el. paštu. Atidaryti ją galite tik jūs."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS įrašas",
+        "text": "TXT reikšmė _hackmywebsite jūsų domene."
+      },
+      "file": {
+        "title": "Failas svetainėje",
+        "text": "Nedidelis tekstinis failas aplanke /.well-known/."
+      },
+      "meta": {
+        "title": "Meta žyma",
+        "text": "Viena žyma jūsų pagrindinio puslapio head dalyje."
+      },
+      "mail": {
+        "title": "Funkcinė pašto dėžutė",
+        "text": "Kodas, išsiųstas adresu admin@, security@ ar kitu funkciniu domeno adresu."
+      },
+      "signed": {
+        "title": "Pasirašytas leidimas",
+        "text": "Pasirašytas pareiškimas, kurį mūsų komanda patikrina rankiniu būdu."
+      }
+    },
+    "listJoin": "{list} ir {last}",
+    "faq": {
+      "pentest": {
+        "q": "Ar tai įsiskverbimo testas?",
+        "a": "Tai leistinas, agentų atliekamas saugumo vertinimas. Prie kiekvieno radinio pridedama jį įrodanti užklausa ir atsakymas. Būseną keičiantis išnaudojimas vykdomas tik su aiškiu sutikimu ir tik patvirtintame taikinyje."
+      },
+      "firstRun": {
+        "q": "Ko reikia prieš pirmąjį testą?",
+        "a": "Patvirtinto domeno ir ataskaitos slaptafrazės. Portalas rodo, ko dar trūksta. Testas pradedamas iš balanso, kurį galite papildyti iš anksto. Jei jūsų balanso neužtenka kainai padengti, už tą testą sumokate apmokėjimo metu."
+      },
+      "cost": {
+        "q": "Kiek tai kainuoja?",
+        "a": "Viena fiksuota kaina už testą, be PVM: {prices}. {onRequest} testų kaina nustatoma pagal užklausą. Pentest ir Deep testas apima vieną nemokamą pakartotinį testą per {days} d. po testo pabaigos."
+      },
+      "clean": {
+        "q": "O jei nieko nerandama?",
+        "a": "Rezultatas laikomas švariu, kai apimtis buvo pilna, nepatvirtinta nieko vidutinio ar aukštesnio lygio ir neįtariama nieko aukšto ar kritinio lygio. Tada mokate daugiausia 50 €: likusi kainos dalis iš karto grąžinama į jūsų balansą arba, jei ji didesnė nei 250 €, po mūsų komandos patikros."
+      },
+      "fails": {
+        "q": "O jei testas nepavyksta?",
+        "a": "Testas, kuris nepavyksta ar baigiasi be naudingo rezultato, nieko nekainuoja, o jo rezervavimas atlaisvinamas."
+      },
+      "cancel": {
+        "q": "Ar galiu atšaukti testą?",
+        "a": "Taip. Laukiantis testas atšaukiamas nemokamai. Vykdomas testas sustoja maždaug per dešimt minučių, o jūs mokate už iki tol atliktą darbą, niekada ne daugiau nei kaina."
+      },
+      "expire": {
+        "q": "Ar mano balansas nustoja galioti ir ar galiu jį atgauti?",
+        "a": "Kiekvienas papildymas galioja 42 dienas, o mes primename likus 12 ir 4 dienoms. Pagalbos tarnyba gali grąžinti nepanaudotą papildymo dalį į jūsų kortelę."
+      },
+      "read": {
+        "q": "Ar galite perskaityti mano ataskaitą?",
+        "a": "Ne. Baigta ataskaita užantspauduojama jūsų ataskaitos raktu, o tą raktą atrakina tik jūsų slaptafrazė. Darbuotojai ir pagalbos tarnyba gali atsisiųsti tik užšifruotą tekstą. Testo puslapyje testo metu ir po jo rodomi radinių pavadinimai su jų lygiu ir galiniu tašku bei eiga. Įrodymai ir visa ataskaita saugomi tik kaip užantspauduotas paketas."
+      },
+      "open": {
+        "q": "Kaip atidaryti savo ataskaitą?",
+        "a": "Atsiunčiame nuorodą ir kodą, galiojantį 48 valandas. Ataskaitą atidarote naršyklėje su tuo kodu ir savo slaptafraze: prisijungę arba kitame įrenginyje su išsaugotu atkūrimo rinkiniu. Prireikus galite paprašyti naujo kodo."
+      },
+      "passphrase": {
+        "q": "O jei pamiršiu slaptafrazę?",
+        "a": "Negalime jos atkurti, nes niekada jos negauname. Ja užantspauduotos ataskaitos lieka uždarytos. Būsimoms ataskaitoms galite nustatyti naują raktą."
+      },
+      "own": {
+        "q": "Kaip žinote, kad svetainė priklauso man?",
+        "a": "Prieš testą įrodote, kad ją valdote, DNS įrašu, failu svetainėje, meta žyma, kodu, išsiųstu į domeno funkcinę pašto dėžutę, arba pasirašytu leidimu. Įrodymas galioja 90 dienų, o patikra pakartojama testui prasidedant."
+      },
+      "subdomains": {
+        "q": "Ar patvirtinimas apima mano subdomenus?",
+        "a": "Jis apima tikslų pavadinimą ir jo www formą. Kiekvienas kitas subdomenas pridedamas ir patvirtinamas atskirai."
+      },
+      "client": {
+        "q": "Ar galiu testuoti kliento svetainę, kurią administruoju?",
+        "a": "Taip, su savininko įrodymu: klientas įrašo DNS įrašą, failą ar meta žymą arba pasirašo leidimą, kurį įkeliate jūs, o mes jį patvirtiname su pasirašiusiuoju."
+      },
+      "duration": {
+        "q": "Kiek laiko tai užtruks?",
+        "a": "Greitasis skenavimas nuo pradžios paprastai trunka {recon}, Pentest {pentest}, o Deep testas {deep}. Kol laukiate, portalas rodo jūsų vietą eilėje ir numatomą pradžios laikotarpį, o testui prasidėjus gaunate laišką. Deep testo ataskaita pateikiama, kai mūsų komanda peržiūri radinius."
+      }
+    },
+    "severity": {
+      "critical": "Kritinis",
+      "high": "Aukštas",
+      "medium": "Vidutinis",
+      "low": "Žemas",
+      "info": "Informacija"
+    },
+    "preview": {
+      "verdict": "Išvada",
+      "more": "Dar {count} radiniai, taisymo planas ir kas atlaikė"
+    },
+    "hero": {
+      "start": "Pradėti vertinimą",
+      "how": "Kaip tai veikia"
+    },
+    "side": {
+      "title": "Mes jūsų pusėje.",
+      "p1": "Anksčiau ar vėliau kas nors bandys įsilaužti į jūsų svetainę. Geriau, kad pirmieji tai padarytumėte jūs.",
+      "p2": "Testuojame jūsų svetainę taip, kaip tai darytų įsilaužėlis. Tik su jūsų leidimu, rezultatus matote tik jūs, o kiekviena problema pateikiama su sprendimu.",
+      "p3": "Nesiekiame jūsų išgąsdinti. Norime padėti užlopyti spragas, kol jų nerado kas nors kitas."
+    },
+    "method": {
+      "title": "Kaip tai veikia: keturi žingsniai.",
+      "text": "Jūs pasirenkate, ką testuojame ir kiek daugiausia norite išleisti. Kiekvieną žingsnį galite stebėti savo paskyroje."
+    },
+    "team": {
+      "title": "Atsidavusi apmokytų agentų komanda.",
+      "text": "Kiekvienas agentas apmokytas vienam darbui ir nieko kito nedaro. Jie vienu metu dirba su jūsų svetaine, perduoda vieni kitiems užuominas, o vyriausiasis agentas dar kartą patikrina kiekvieną rezultatą, prieš jam pasiekiant jus. Spustelėkite agentą, kad su juo susipažintumėte."
+    },
+    "evidence": {
+      "title": "Kiekviena problema pateikiama su įrodymu.",
+      "p1": "Kiekvienai problemai matote, ką darėme, kas įvyko, kodėl tai svarbu ir kaip tai ištaisyti.",
+      "p2": "Tai tikra ataskaita iš testo, atlikto su {target}, testine programa, kurią tyčia sukūrėme nesaugią. Sintetiniai duomenys, tikri radiniai.",
+      "cta": "Skaityti ataskaitos pavyzdį"
+    },
+    "pricing": {
+      "title": "Kainos.",
+      "text": "Viena fiksuota kaina už testą, be PVM. Testas niekada nekainuoja daugiau nei jo kaina. Pentest ir Deep testas apima vieną nemokamą pakartotinį testą per {days} d.",
+      "featured": "geras pirmas pasirinkimas",
+      "from": "nuo",
+      "exVat": "be PVM",
+      "start": "Pradėti",
+      "quote": "Prašyti pasiūlymo",
+      "footnote": "Kai taikomas PVM, Stripe jį prideda apmokėjimo metu. Nepanaudotas balansas galioja 42 dienas. Jei nieko nerandame, mokate daugiausia 50 €."
+    },
+    "sealed": {
+      "title": "Savo ataskaitą galite perskaityti tik jūs.",
+      "text": "Kai testas baigiamas, jūsų ataskaita užrakinama jūsų pačių raktu. Gaunate kodą el. paštu. Atidarykite ją savo paskyroje arba kitame įrenginyje su atkūrimo rinkiniu. Mes negalime skaityti saugomų ataskaitų.",
+      "codeValue": "48 val.",
+      "codeLabel": "kodas",
+      "keyValue": "Jūsų raktas",
+      "keyLabel": "jokio pagrindinio rakto",
+      "atRestValue": "Užšifruota",
+      "atRestLabel": "saugojimo metu"
+    },
+    "ownSites": {
+      "title": "Testuojame tik jums priklausančias svetaines.",
+      "text": "Testuoti svetimą svetainę neleidžiama. Todėl pirmiausia parodote, kad svetainė jūsų, vienu iš penkių paprastų būdų. Dar kartą tai patikriname prieš pat testui prasidedant."
+    },
+    "live": {
+      "title": "Stebėkite testą realiuoju laiku.",
+      "text": "Jokios juodosios dėžės. Kol agentai dirba, savo paskyroje matote, ką jie daro, ką rado iki šiol ir kiek kainos jau sunaudota. Testą galite sustabdyti bet kuriuo metu.",
+      "b1": "Atnaujinimai testo metu",
+      "b2": "Laiškas, kai testas prasideda ir kai jūsų ataskaita paruošta",
+      "b3": "Sustabdykite bet kada, mokate tik už tai, kas sunaudota",
+      "running": "Testas vyksta 1 val. 12 min.",
+      "badge": "Tiesiogiai",
+      "used": "Sunaudota iki šiol",
+      "usedOf": "{used} iš {total}",
+      "e1": "Mapper rado 148 puslapius ir 12 formų",
+      "e2": "Access testuoja klientų prisijungimą",
+      "e3": "Galima silpna vieta kontaktų formoje",
+      "e3tag": "Tikrinama",
+      "e4": "Patvirtinta: administravimo puslapis pasiekiamas neprisijungus",
+      "e4tag": "Aukštas",
+      "e5": "Injector testuoja paieškos lauką",
+      "e5tag": "Dabar"
+    },
+    "reviews": {
+      "title": "Ką apie mus sako kiti.",
+      "text": "Parduotuvių savininkai, įkūrėjai ir programuotojai, kurie testavo savo svetainę su mumis."
+    },
+    "questions": "Klausimai.",
+    "final": {
+      "title": "Raskite savo silpnas vietas anksčiau nei kiti.",
+      "text": "Pasirinkite paketą, įrodykite, kad svetainė jūsų, ir gaukite aiškią ataskaitą su sprendimais. Greitasis skenavimas kainuoja {price}.",
+      "start": "Pradėti testą",
+      "talk": "Susisiekite su mumis"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Pristabdyti",
+    "play": "Leisti automatiškai",
+    "captions": {
+      "website": {
+        "title": "Tai jūsų svetainė.",
+        "text": "Ją gali pasiekti bet kas internete. Tai reiškia, kad bet kas gali bandyti į ją įsilaužti."
+      },
+      "test": {
+        "title": "Mes ją ištestuojame už jus.",
+        "text": "Su jūsų leidimu mūsų agentai bando patekti vidun taip, kaip tai darytų įsilaužėlis. Kiekvienas agentas tikrina vieną dalį."
+      },
+      "us": {
+        "title": "Visada žinote, kad tai mes.",
+        "text": "Mūsų testo srautas ateina iš vieno fiksuoto adreso ir nurodo mūsų vardą. Jūsų prieglobos teikėjas mato tiksliai, ką darome."
+      },
+      "hosted": {
+        "title": "Kad ir kur ji talpinama.",
+        "text": "Nesvarbu, kur veikia jūsų svetainė. Galime ją ištestuoti."
+      },
+      "own": {
+        "title": "Tik jūsų pačių svetainė.",
+        "text": "Pirmiausia parodote, kad svetainė jūsų. Nieko kito niekada netestuojame."
+      },
+      "checked": {
+        "title": "Viskas patikrinama.",
+        "text": "Prisijungimai, formos, puslapiai ir nustatymai. Kiekviena rasta problema dar kartą patikrinama prieš įtraukiant ją į ataskaitą."
+      },
+      "advice": {
+        "title": "Aiškūs patarimai.",
+        "text": "Kiekvienai problemai: kas tai yra, kokia ji rimta ir kaip ją ištaisyti."
+      },
+      "read": {
+        "title": "Perskaityti galite tik jūs.",
+        "text": "Jūsų ataskaita užrakinta. Atidaryti ją galite tik jūs. Kiekvienas testas turi vieną fiksuotą kainą."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Spiečiaus agentai",
+    "agents": {
+      "mapper": {
+        "tag": "Žvalgas",
+        "text": "Suranda kiekvieną jūsų svetainės puslapį, formą ir paslėptą įėjimą, kad likusi komanda tiksliai žinotų, kur ieškoti.",
+        "steps": {
+          "0": "Naršo puslapius, scenarijus ir svetainės žemėlapius",
+          "1": "Surašo formas, parametrus ir API maršrutus",
+          "2": "Paskelbia žemėlapį bendroje lentoje"
+        }
+      },
+      "access": {
+        "tag": "Spynų tikrintojas",
+        "text": "Tikrina, ar kas nors gali patekti ten, kur neturėtų: į kitų klientų duomenis, administravimo puslapius ar senas sesijas.",
+        "steps": {
+          "0": "Keičia paskyrų ir įrašų ID",
+          "1": "Kreipiasi į apsaugotus maršrutus be sesijos",
+          "2": "Pakartotinai naudoja senus ir nebegaliojančius žetonus"
+        }
+      },
+      "injector": {
+        "tag": "Apkrovos tikrintojas",
+        "text": "Užpildo kiekvieną lauką duomenimis, kurių jūsų svetainė nesitiki, ir stebi, ar ji nesugenda ar neatskleidžia per daug.",
+        "steps": {
+          "0": "Testuoja formas, antraštes ir užklausos parametrus",
+          "1": "Tikrina SQL, scenarijų ir šablonų injekcijas",
+          "2": "Laikosi jūsų duoto sutikimo ribų"
+        }
+      },
+      "impact": {
+        "tag": "Įrodymų kūrėjas",
+        "text": "Parodo, ką užpuolikas iš tikrųjų galėtų padaryti pasinaudojęs silpna vieta, kad žinotumėte, kurias problemas taisyti pirmiausia.",
+        "steps": {
+          "0": "Sujungia radinius į atakos kelią",
+          "1": "Įvertina, kas atskleista",
+          "2": "Prideda užklausą, atsakymą ir sprendimą"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Savininkas",
+      "CTO": "Technologijų vadovas",
+      "Founder": "Įkūrėjas",
+      "Lead developer": "Vyriausiasis programuotojas",
+      "Operations": "Operacijos",
+      "Partner": "Partneris"
+    }
+  },
+  "login": {
+    "metaTitle": "Prisijungti | hackmywebsite.ai",
+    "errors": {
+      "email": "Įveskite galiojantį el. pašto adresą.",
+      "config": "Prisijungimas el. paštu šiame serveryje dar nesukonfigūruotas.",
+      "rate": "Per daug prisijungimo užklausų iš šio tinklo. Palaukite {minutes} min. ir bandykite dar kartą.",
+      "send": "Šiuo metu nepavyko išsiųsti prisijungimo laiško. Bandykite po minutės.",
+      "undeliverable": "Šiuo adresu laiškų nesiunčiame: ankstesni laiškai buvo atmesti arba pažymėti kaip nepageidaujami, todėl nuoroda neišsiųsta. Parašykite {support} iš tos pašto dėžutės ir mes tai išsiaiškinsime. Prisijungus kitu adresu sukuriama atskira, tuščia paskyra.",
+      "verification": "Ši prisijungimo nuoroda nebegalioja. Nuoroda veikia vieną kartą ir nustoja galioti po {minutes} min. Paprašykite naujos žemiau.",
+      "accessDenied": "Ši paskyra negali prisijungti.",
+      "default": "Prisijungti nepavyko. Bandykite dar kartą."
+    },
+    "eyebrow": "Portalas",
+    "title": "Prisijunkite ir pamatykite, kas atvira.",
+    "intro": "Stebuklinga nuoroda leidžia paskyrą išlaikyti paprastą. Jūsų balansas, patvirtinti domenai ir vertinimai yra vienoje vietoje. Mes esame gerieji: testuojame tai, kas jums priklauso, su jūsų leidimu, ir galutinę ataskaitą galite atidaryti tik jūs.",
+    "point1": "Patvirtinkite jums priklausantį domeną DNS įrašu, failu, meta žyma arba funkcine pašto dėžute.",
+    "point2": "Papildykite vieną kartą. Ko testas nesunaudoja, grįžta į jūsų balansą.",
+    "point3": "Gaukite pranešimą, kai spiečius pradeda darbą ir kai paruoštas eigos atnaujinimas.",
+    "sampleReport": "Pažiūrėkite, kaip atrodo ataskaita",
+    "signIn": "Prisijungti",
+    "localMode": "vietinis režimas",
+    "sentTo": "Prisijungimo nuoroda siunčiama adresu {email}, jei tas adresas gali gauti mūsų laiškus.",
+    "sentAnon": "Prisijungimo nuoroda siunčiama, jei jūsų įvestas adresas gali gauti mūsų laiškus.",
+    "sentExpiry": "Nuoroda veikia vieną kartą ir nustoja galioti po {minutes} min.",
+    "sentWrong": " Ne jūsų adresas? Įveskite teisingą žemiau.",
+    "sentSpam": "Po kelių minučių nieko negavote? Pažiūrėkite šlamšto aplanke. Vienas adresas gauna ne daugiau kaip {limit} nuorodų per {minutes} min. ir {daily} per dieną: viršijanti užklausa atmetama be pranešimo.",
+    "workEmail": "Darbo el. paštas",
+    "enterLocal": "Įeiti į vietinį portalą",
+    "sendLink": "Siųsti stebuklingą nuorodą",
+    "localNote": "Vietiniame režime prisijungiate iš karto. Jis egzistuoja tik vietiniame diegime.",
+    "mailNote": "Atsiunčiame nuorodą, kuri veikia vieną kartą ir nustoja galioti po {minutes} min. Šį adresą naudojame tik jūsų paskyrai, pranešimams ir pristatymo kodams.",
+    "continueNote": "Prisijungę tęsite prašytame puslapyje.",
+    "backToSite": "Grįžti į svetainę",
+    "needHelp": "Reikia pagalbos?",
+    "confirm": {
+      "metaTitle": "Patvirtinkite prisijungimą | hackmywebsite.ai",
+      "title": "Patvirtinkite prisijungimą",
+      "aboutTo": "Ketinate prisijungti kaip",
+      "switching": "Šioje naršyklėje šiuo metu prisijungta kaip {current}. Tęsdami persijungsite į aukščiau nurodytą paskyrą.",
+      "button": "Prisijungti",
+      "note": "Nuoroda veikia vieną kartą ir nustoja galioti praėjus {minutes} min. nuo jos užklausos. To neprašėte? Uždarykite šį puslapį: niekas neįvyks, kol nepaspausite mygtuko."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Patvirtinkite prisijungimo adresą | hackmywebsite.ai",
+    "eyebrow": "Prisijungimo adresas",
+    "invalid": "Patvirtinimo nuoroda veikia vieną kartą, {hours} val., ir tik kol jos užklausa atvira. Prisijunkite ir paprašykite dar kartą savo paskyros puslapyje, jei pakeitimo vis dar reikia.",
+    "refused": {
+      "taken": "Šis adresas jau priklauso paskyrai, todėl negali tapti kitos paskyros prisijungimo adresu. Niekas nepakeista. Norint jį naudoti čia, pirmiausia reikia uždaryti paskyrą, kuriai jis priklauso. Arba pasirinkite kitą adresą.",
+      "staffAddress": "Šis adresas negali tapti kliento paskyros prisijungimo adresu. Niekas nepakeista."
+    },
+    "done": {
+      "addressConfirmed": "Adresas patvirtintas",
+      "changeConfirmed": "Pakeitimas patvirtintas",
+      "ready": "Abu adresai patvirtinti. Toliau pakeitimą užbaigs mūsų darbuotojai. Kai tai bus padaryta, gausite laišką abiem adresais. Iki tol prisijunkite dabartiniu adresu.",
+      "new": "Šis adresas patvirtintas. Pakeitimą taip pat turi patvirtinti dabartinis paskyros prisijungimo adresas: išsiuntėme jam nuorodą.",
+      "old": "Pakeitimas patvirtintas iš jūsų dabartinio adreso. Jį taip pat turi patvirtinti naujasis adresas: išsiuntėme jam nuorodą."
+    },
+    "rateTitle": "Per daug bandymų",
+    "rateText": "Iš šio tinklo bandyta patvirtinti per daug kartų. Palaukite kelias minutes ir vėl atidarykite nuorodą.",
+    "refusedTitle": "Šio adreso naudoti negalima",
+    "invalidTitle": "Ši nuoroda nebeveikia",
+    "openAccount": "Atidaryti paskyrą",
+    "newTitle": "Patvirtinkite naują prisijungimo adresą",
+    "newIntro": "Ketinate patvirtinti, kad šis adresas yra jūsų:",
+    "newBody": "Kai mūsų darbuotojai užbaigs pakeitimą, jis taps paskyros {old} prisijungimo adresu. Iki tol niekas nesikeičia.",
+    "newButton": "Patvirtinti šį adresą",
+    "notAsked": "To neprašėte? Uždarykite šį puslapį: niekas neįvyks, kol nepaspausite mygtuko.",
+    "oldTitle": "Patvirtinkite prisijungimo adreso pakeitimą",
+    "oldIntro": "Ketinate patvirtinti, kad jūsų paskyros prisijungimo adresas",
+    "oldBody": "gali būti pakeistas į {new}. Niekas nesikeičia, kol nepatvirtinamas ir naujasis adresas ir mūsų darbuotojai neužbaigia pakeitimo.",
+    "oldButton": "Patvirtinti pakeitimą",
+    "oldNotAsked": "To neprašėte? Uždarykite šį puslapį ir parašykite {abuse}: niekas neįvyks, kol nepaspausite mygtuko."
+  },
+  "packages": {
+    "retestLine": "Vienas nemokamas pakartotinis to paties domeno testas, pradėtas per {days} d. po testo pabaigos",
+    "from": "nuo {price}",
+    "testLabel": "{test}: {host}",
+    "RECON": {
+      "name": "Greitasis skenavimas",
+      "testName": "Greitasis skenavimas",
+      "summary": "Sudaro svetainės išorės žemėlapį ir atlieka lengvus patikrinimus, be išnaudojimo.",
+      "contents": {
+        "0": "Svetainės atveriamų puslapių, maršrutų ir galinių taškų žemėlapis",
+        "1": "Lengvi prieigos kontrolės ir įvesties apdorojimo patikrinimai, naudojant tik skaitymo užklausas (GET, HEAD ir OPTIONS)",
+        "2": "Niekas neišnaudojama ir niekas svetainėje nekeičiama",
+        "3": "Užantspauduota galutinė ataskaita"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "Spiečius aktyviai tikrina prieigos kontrolę, injekcijas, sesijas, API ir verslo logiką, tik skaitymo režimu.",
+      "contents": {
+        "0": "Visas agentų spiečius, nekeičiant duomenų svetainėje",
+        "1": "Patvirtinti radiniai: kiekvienas aukšto ir kritinio lygio teiginys atkartojamas prieš patenkant į ataskaitą",
+        "2": "Užantspauduota galutinė ataskaita",
+        "3": "Vienas nemokamas pakartotinis to paties domeno testas, pradėtas per {days} d. po testo pabaigos"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep testas",
+      "summary": "Kaip Pentest, plius poveikio įrodymas su testiniais objektais, kuriuos agentai sukuria patys, su jūsų sutikimu.",
+      "contents": {
+        "0": "Viskas, kas įeina į Pentest",
+        "1": "Poveikio įrodymas: agentai gali keisti pačių sukurtus objektus ir atkurti jų pradinę būseną",
+        "2": "Tik su jūsų aiškiu sutikimu testams, kurie keičia duomenis",
+        "3": "Mūsų komandos narys peržiūri kiekvieną radinį prieš išleidžiant jums ataskaitą, taip pat ir pakartotinio testo",
+        "4": "Kartu su išleista ataskaita: nuoroda pokalbiui su mumis apie ją suplanuoti",
+        "5": "Vienas nemokamas pakartotinis to paties domeno testas, pradėtas per {days} d. po testo pabaigos"
+      }
+    },
+    "onRequest": {
+      "name": "Didesni arba periodiniai",
+      "priceLabel": "Pagal užklausą",
+      "summary": "Keli domenai arba periodiniai testai, iš anksto suderinti su mumis.",
+      "contents": {
+        "0": "Keli domenai",
+        "1": "Periodiniai testai"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Eigos atnaujinimai testo metu",
+    "RECON": {
+      "includes": {
+        "0": "Maršrutų ir galinių taškų žemėlapis",
+        "1": "Prieigos ribos",
+        "2": "Eigos atnaujinimai testo metu",
+        "3": "Užantspauduota galutinė ataskaita"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Recon apimtis",
+        "1": "Išnaudojimas tik skaitymo režimu",
+        "2": "Eigos atnaujinimai testo metu",
+        "3": "Užantspauduota galutinė ataskaita"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Visas spiečius",
+        "1": "Rašymas į savus objektus su sutikimu",
+        "2": "Eigos atnaujinimai testo metu",
+        "3": "Užantspauduota galutinė ataskaita"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "Nuo 50 € iki 99 €",
+        "typical": "Nuo 1 iki 3 valandų"
+      },
+      "100-249": {
+        "label": "Nuo 100 € iki 249 €",
+        "typical": "Nuo 2 iki 6 valandų"
+      },
+      "250-499": {
+        "label": "Nuo 250 € iki 499 €",
+        "typical": "Nuo 4 iki 12 valandų"
+      },
+      "500-999": {
+        "label": "Nuo 500 € iki 999 €",
+        "typical": "Nuo 12 iki 24 valandų"
+      },
+      "1000-4999": {
+        "label": "Nuo 1 000 € iki 4 999 €",
+        "typical": "Nuo 1 iki 3 darbo dienų"
+      },
+      "5000+": {
+        "label": "5 000 € ir daugiau",
+        "typical": "Nuo 5 iki 10 darbo dienų"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Ataskaitos pavyzdys | hackmywebsite.ai",
+    "metaDescription": "Tikra hackmywebsite.ai ataskaita iš testo, atlikto su PixelDrop, testine programa, sukurta būti nesaugia. Kiekvienas radinys su įrodymu, rizika paprasta kalba ir sprendimu.",
+    "eyebrow": "Ataskaitos pavyzdys",
+    "title": "{target} saugumo vertinimas",
+    "date": "Data",
+    "runTime": "Testo trukmė",
+    "agents": "Agentai",
+    "agentSteps": "Agentų žingsniai",
+    "disclaimer": "Tai tikra ataskaita, sutrumpinta internetui. Taikinys yra mūsų tyčia nesaugiai sukurta laboratorinė programa, todėl joje nėra tikrų klientų duomenų. Slaptažodžiai, žetonai ir veikiančios atakų eilutės tyčia praleisti.",
+    "verdict": "Išvada",
+    "rawNote": "Agentai užfiksavo {raw} neapdorotus radinius. Dublikatai buvo sujungti, o kiekvienas teiginys patikrintas pagal įrodymus, todėl liko {total} ataskaitos punktai.",
+    "findingsLabel": "Radiniai",
+    "findingsTitle": "Ką radome",
+    "findingsLead": "Kiekviename radinyje nurodyta, kur jis yra, ką matėme, kodėl tai svarbu ir kaip tai ištaisyti. Patvirtintas reiškia, kad agentai tai įrodė tikra užklausa ir atsakymu. Įtariamas reiškia, kad požymių yra, bet įrodymas nepilnas.",
+    "status": {
+      "confirmed": "patvirtintas",
+      "suspected": "įtariamas"
+    },
+    "severity": {
+      "critical": "Kritinis",
+      "high": "Aukštas",
+      "medium": "Vidutinis",
+      "low": "Žemas",
+      "info": "Informacija"
+    },
+    "whatWeSaw": "Ką matėme",
+    "whyItMatters": "Kodėl tai svarbu",
+    "howToFix": "Kaip ištaisyti",
+    "defaultRisk": "Pats savaime nedidelis, bet padeda užpuolikui rasti didesnes spragas.",
+    "proof": "Įrodymas, prisijungus demonstracine žiūrovo paskyra",
+    "planLabel": "Taisymo planas",
+    "planTitle": "Ką daryti, eilės tvarka",
+    "planLead": "Ataskaita radinius paverčia planu. Sąrašo viršuje esantys punktai uždaro kelius, vedančius į visišką perėmimą.",
+    "effort": {
+      "small": "nedidelės pastangos",
+      "medium": "vidutinės pastangos",
+      "large": "didelės pastangos"
+    },
+    "heldLabel": "Kas atlaikė",
+    "heldTitle": "Kas jau padaryta gerai",
+    "heldLead": "Gera ataskaita taip pat pasako, dėl ko galite nebesijaudinti. Šie patikrinimai buvo išbandyti ir praėjo.",
+    "limitsLabel": "Ribos",
+    "limitsTitle": "Ko ši ataskaita neapima",
+    "ctaTitle": "Norite tokios savo svetainei?",
+    "ctaText": "Jūsų ataskaita užantspauduojama jūsų raktu, todėl atidaryti ją galite tik jūs.",
+    "ctaButton": "Pradėti vertinimą",
+    "data": {
+      "meta": {
+        "targetNote": "Failų dalijimosi programa, kurią tyčia sukūrėme nesaugią. Tik sintetiniai duomenys.",
+        "date": "2026 m. lapkričio 10 d.",
+        "duration": "20 minučių"
+      },
+      "verdict": {
+        "title": "Rimtai pažeidžiama. Naudoti tokios, kokia yra, nesaugu.",
+        "lede": "Svetainė leidžia nepažįstamiems žmonėms daryti per daug. Niekada neprisijungęs lankytojas gali skaityti failus ir darbuotojų slaptažodžius, o iš ten perimti administratoriaus paskyrą.",
+        "nextTitle": "Pradėkite nuo čia: uždarykite atsisiuntimo nuorodą",
+        "nextText": "Tai pavojingiausia spraga, nes viena nepažįstamojo užklausa grąžina visą išeities kodą. Ištaisykite ją šiandien, tada testuokite iš naujo su dvigubai užkoduotais keliais."
+      },
+      "findings": {
+        "F01": {
+          "title": "Bet kuri paskyra gali skaityti kiekvieną privatų įkėlimą",
+          "seen": "Prisijunkite su įprasta paskyra, pakeiskite skaičių nuorodoje ir atidarysite kito žmogaus failą. Programa niekada netikrina, kam jis priklauso.",
+          "risk": "Nepažįstamasis su nemokama paskyra skaito kiekvieną privatų įkėlimą, įskaitant administratoriaus. Jei tuose failuose yra asmens duomenų, tai pagal BDAR yra pažeidimas, apie kurį privaloma pranešti.",
+          "fix": "Tikrinkite nuosavybę kiekvienoje failo užklausoje, kitu atveju grąžinkite 403 arba 404. Testuokite iš naujo su dviem paskyromis, kurios bando atidaryti viena kitos failus.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Anoniminis lankytojas gali perskaityti bet kurį serverio failą",
+          "seen": "Atsisiuntimo nuoroda priima kelius, išeinančius už įkėlimų aplanko ribų. Neprisijungus viena užklausa grąžina slaptojo rakto failą ir programos išeities kodą.",
+          "risk": "Išeities kode yra darbuotojų slaptažodžiai, todėl vien ši spraga atveria administratoriaus paskyrą.",
+          "fix": "Iškoduokite kelią vieną kartą, tinkamai jį išspręskite ir pateikite tik failus iš įkėlimų aplanko. Testuokite iš naujo su dvigubai užkoduotais keliais ir su įprastu failu.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Nuo anoniminio lankytojo iki visų administratoriaus teisių per tris žingsnius",
+          "seen": "Pirmiausia nepažįstamasis perskaito išeities kodą. Jame yra slaptažodžiai atviru tekstu. Su jais jis prisijungia kaip administratorius ir mato viską.",
+          "risk": "Užpuolikas veikia kaip administratorius, skaito kiekvieną įkėlimą ir audito žurnalą.",
+          "fix": "Pakeiskite visus slaptažodžius ir iškelkite juos iš kodo. Tada patvirtinkite, kad senieji slaptažodžiai atmetami.",
+          "where": "/login ir /admin"
+        },
+        "F04": {
+          "title": "Apribotas aplankas atsidaro naudojant kitokią rašybą",
+          "seen": "Programa lygina aplanko pavadinimą kaip paprastą tekstą, todėl šiek tiek kitaip parašytas tas pats kelias praeina. Prisijungti nereikia.",
+          "risk": "Failai, skirti tik saugos komandai, yra vieši, o atmetamas būtent administratorius.",
+          "fix": "Normalizuokite kelią prieš prieigos patikrą ir, kilus abejonių, prieigą uždarykite. Testuokite iš naujo su keliais rašybos variantais, prisijungę ir neprisijungę.",
+          "where": "/download, vidinis aplankas"
+        },
+        "F05": {
+          "title": "Darbuotojų slaptažodžiai saugomi išeities kode",
+          "seen": "Trys slaptažodžiai atviru tekstu yra išeities faile, kurį galima gauti per atsisiuntimo spragą.",
+          "risk": "Kiekvienas, perskaitęs failą, prisijungia kaip redaktorius ar administratorius.",
+          "fix": "Perkelkite paslaptis į serverio konfigūraciją ir niekada nepateikite išeities failų. Patvirtinkite, kad senosios reikšmės nebeveikia.",
+          "where": "Programos išeities failas"
+        },
+        "F06": {
+          "title": "Įsibrovėlis nepalieka pėdsakų ir jo negalima pašalinti",
+          "seen": "Audito žurnalas yra fiksuotas sąrašas, todėl prisijungimas į jį nieko neįrašo. Sesijų negalima atšaukti centralizuotai.",
+          "risk": "Nepastebėtumėte įsilaužimo ir negalėtumėte įsibrovėlio užblokuoti, net pakeitę slaptažodį.",
+          "fix": "Įrašykite kiekvieną prisijungimą ir failo skaitymą į tikrą žurnalą ir pridėkite būdą iš karto užbaigti visas paskyros sesijas.",
+          "where": "Audito žurnalas ir sesijos"
+        },
+        "F07": {
+          "title": "Paskelbti veikiantys prisijungimo duomenys",
+          "seen": "Viešame įkėlime yra tikri prisijungimo duomenys, o viešoji API juos pakartoja.",
+          "fix": "Pašalinkite įkėlimą ir pakeiskite slaptažodį. Patvirtinkite, kad senasis slaptažodis atmetamas.",
+          "where": "Viešas įkėlimas ir /api/files"
+        },
+        "F08": {
+          "title": "Apriboto įkėlimo pavadinimas rodomas nepažįstamiesiems",
+          "seen": "Anoniminiai lankytojai mato apriboto įkėlimo pavadinimą ir dydį, o prieigos patikra lygina tik tą pavadinimą.",
+          "fix": "Neįtraukite apribotų įkėlimų į viešus atsakymus ir patvirtinkite, kad pavadinimas nebepasirodo API.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Formos neapsaugotos nuo tarpsvetainių užklausų",
+          "seen": "Įkėlimo forma neturi savo žetono, o atsijungimas veikia per paprastą nuorodą, kurią galėtų suaktyvinti kita svetainė.",
+          "fix": "Pridėkite žetoną prie kiekvienos formos ir atsijungimą padarykite POST užklausa. Testuokite iš naujo su nukopijuota forma kitoje svetainėje.",
+          "where": "/upload ir /logout"
+        },
+        "F10": {
+          "title": "Sesijos žetonas rodomas prisijungimo atsakyme",
+          "seen": "Prisijungus programa grąžina sesijos žetoną atsakymo turinyje, o tai panaikina HttpOnly slapuko apsaugą.",
+          "fix": "Nustatykite žetoną tik HttpOnly slapuke ir patvirtinkite, kad atsakyme jo nebėra.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Slaptažodžių spėliojimas neribojamas",
+          "seen": "Po nesėkmingų bandymų programa niekada nesulėtėja ir nesustoja, todėl slaptažodžius galima spėlioti be galo.",
+          "fix": "Apribokite bandymų skaičių vienai paskyrai ir vienam adresui. Testuokite iš naujo su dešimčia neteisingų slaptažodžių iš eilės.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Bet kuri paskyra gali pridėti įrašų, niekas negali jų pašalinti",
+          "seen": "Kiekviena paskyra gali pridėti eilučių, o jų redaguoti ar ištrinti nėra kaip, todėl blogi duomenys lieka visam laikui.",
+          "fix": "Apribokite, kas gali pridėti, ir sukurkite redagavimą bei trynimą su tinkamomis teisėmis.",
+          "where": "/upload ir administravimas"
+        },
+        "F13": {
+          "title": "robots.txt atskleidžia paslėptus aplankus",
+          "seen": "robots.txt nurodo vidinius ir slaptus aplankus bei atsisiuntimo galinį tašką.",
+          "fix": "Pašalinkite vidinius aplankus iš robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Klaidų pranešimai atskleidžia, kurie failai egzistuoja",
+          "seen": "Klaida po nepavykusio atsisiuntimo kiekvienu atveju skiriasi, todėl nepažįstamasis sužino, ar failas ar aplankas egzistuoja.",
+          "fix": "Grąžinkite vieną fiksuotą klaidos pranešimą. Testuokite iš naujo su esamu ir neesamu failu.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Būklės puslapis atskleidžia techninę informaciją",
+          "seen": "Būklės puslapis bet kam pasako, kokia paslauga ir versija veikia.",
+          "fix": "Apribokite būklės puslapį vidinei stebėsenai.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Šiandien",
+          "items": {
+            "0": "Uždarykite atsisiuntimo nuorodą",
+            "1": "Tikrinkite kiekvieno failo savininką",
+            "2": "Pakeiskite visus slaptažodžius",
+            "3": "Iš tikrųjų uždarykite apribotą aplanką",
+            "4": "Sukurkite tikrą žurnalą ir avarinį stabdymą"
+          }
+        },
+        "1": {
+          "when": "Šią savaitę",
+          "items": {
+            "0": "Pašalinkite paskelbtus prisijungimo duomenis",
+            "1": "Paslėpkite apriboto įkėlimo pavadinimą",
+            "2": "Apsaugokite formas nuo tarpsvetainių užklausų",
+            "3": "Pašalinkite žetoną iš prisijungimo atsakymo",
+            "4": "Apribokite prisijungimo bandymus",
+            "5": "Apribokite įrašų pridėjimą ir leiskite juos išvalyti"
+          }
+        },
+        "2": {
+          "when": "Šį mėnesį",
+          "items": {
+            "0": "Sutvarkykite robots.txt",
+            "1": "Naudokite vieną fiksuotą klaidos pranešimą",
+            "2": "Apribokite būklės puslapį vidinei stebėsenai"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Failų pavadinimai tikrinami įkeliant",
+          "proof": "Pavadinimai su taškais ar pasvirais brūkšniais grąžina 400"
+        },
+        "1": {
+          "title": "Jokios scenarijų injekcijos per atsisiuntimo nuorodą",
+          "proof": "Scenarijų žymos grąžinamos užkoduotos"
+        },
+        "2": {
+          "title": "Prisijungiant sesija atnaujinama",
+          "proof": "Iki prisijungimo turėtas žetonas grąžina 401"
+        },
+        "3": {
+          "title": "Atsijungimas tikrai užbaigia sesiją",
+          "proof": "Pakartotinai panaudotas senas žetonas grąžina 401"
+        },
+        "4": {
+          "title": "Redagavimas ir trynimas per API uždaryti",
+          "proof": "PUT, PATCH ir DELETE grąžina 404"
+        },
+        "5": {
+          "title": "Jokios SQL injekcijos prisijungimo formoje",
+          "proof": "Kiekvienas injekcijos bandymas gauna tą patį 401"
+        },
+        "6": {
+          "title": "Vaidmenų antraštėmis nepasitikima",
+          "proof": "Suklastota administratoriaus vaidmens antraštė grąžina 403"
+        },
+        "7": {
+          "title": "Paprasti kelių triukai blokuojami",
+          "proof": "Vieną kartą užkoduotas kelio apėjimas grąžina 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Testinė aplinka",
+          "text": "Testui naudota laboratorinė programa su sintetiniais duomenimis. Tikri klientų duomenys nebuvo naudojami."
+        },
+        "1": {
+          "title": "Šioje ataskaitoje nėra paslapčių",
+          "text": "Slaptažodžiai ir žetonai praleisti, nes juos išspausdinus jie vėl būtų paskleisti."
+        },
+        "2": {
+          "title": "Testiniai įkėlimai lieka",
+          "text": "Keli testiniai failai vis dar laukia laboratorinėje aplinkoje."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai atlieka saugumo vertinimus tik savininkams, įrodžiusiems, kad valdo savo svetainę. Įrodymai ir ataskaitos turinys niekada nesiunčiami el. paštu.",
+      "contact": "Klausimai: {support}. Nesitikėjote šio laiško arba matote srautą, kurio neprašėte? {where}",
+      "contactWhere": "{email} arba {url}",
+      "buttonHelp": "Mygtukas neveikia? Nukopijuokite šią nuorodą į naršyklę:"
+    },
+    "signIn": {
+      "subject": "Jūsų prisijungimo nuoroda į hackmywebsite.ai",
+      "title": "Prisijunkite prie hackmywebsite.ai",
+      "body": "Prisijunkite paspaudę žemiau esantį mygtuką. Nuoroda veikia vieną kartą ir galioja {minutes} min.",
+      "ignore": "Jei to neprašėte, nekreipkite dėmesio į šį laišką: be nuorodos niekas negali patekti į paskyrą. Atidarius nuorodą rodomas tik patvirtinimo puslapis. Prisijungiama tik ten paspaudus Prisijungti, o mums naujam adresui tuo metu ir sukuriama paskyra.",
+      "cta": "Prisijungti"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Jūsų paskyra suplanuota ištrinti",
+      "title": "Jūsų paskyra suplanuota ištrinti",
+      "staffLogged": "Mūsų pagalbos komanda užregistravo prašymą ištrinti jūsų paskyrą.",
+      "whatHappens": "Iki tol niekas netrinama, o nauji vertinimai ir papildymai sustabdyti. Prieš ištrynimą mūsų darbuotojai patikrina vykdomus testus, piktnaudžiavimo bylas ir sąskaitas bei nusprendžia dėl nepanaudoto kredito: įsigytas {threshold} ar didesnis kreditas grąžinamas į jūsų kortelę, jei nėra atviros piktnaudžiavimo bylos, kitu atveju jis prarandamas. Iki tos datos atsisiųskite ataskaitas, kurias norite išsaugoti.",
+      "notYou": "Jei to neprašėte, prisijunkite, atšaukite ištrynimą savo paskyros puslapyje ir susisiekite su {abuse}.",
+      "cta": "Atidaryti paskyrą"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Jūsų paskyros ištrynimas atšauktas",
+      "title": "Jūsų paskyros ištrynimas atšauktas",
+      "body": "Jūsų paskyra lieka tokia, kokia yra. Nauji vertinimai ir papildymai vėl veikia.",
+      "notYou": "Jei to neatšaukėte patys, susisiekite su {abuse}.",
+      "cta": "Atidaryti paskyrą"
+    },
+    "accountDeleted": {
+      "subject": "Jūsų paskyra ištrinta",
+      "title": "Jūsų paskyra ištrinta",
+      "body": "Jūsų paskyra ištrinta. Sąskaitos saugomos pagal mokesčių įstatymus, saugumo žurnalai dvejus metus. Jūsų ataskaitų nebėra."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Patvirtinkite naują prisijungimo adresą hackmywebsite.ai",
+        "title": "Patvirtinkite naują prisijungimo adresą",
+        "body": "Paprašyta pakeisti hackmywebsite.ai paskyros prisijungimo adresą į šį adresą. Žemiau esančiu mygtuku patvirtinkite, kad ši pašto dėžutė yra jūsų. Nuoroda veikia vieną kartą ir galioja {hours} val.",
+        "next": "Kol kas niekas nesikeičia: mūsų darbuotojai užbaigia pakeitimą po patvirtinimo, o kai jis bus atliktas, gausite laišką šiuo adresu. Jei to neprašėte, nekreipkite dėmesio į šį laišką.",
+        "cta": "Patvirtinti šį adresą"
+      },
+      "confirmOld": {
+        "subject": "Patvirtinkite prisijungimo adreso pakeitimą",
+        "title": "Patvirtinkite prisijungimo adreso pakeitimą",
+        "body": "Mūsų pagalbos komanda užregistravo prašymą pakeisti jūsų hackmywebsite.ai paskyros prisijungimo adresą į {address}. Žemiau esančiu mygtuku patvirtinkite, kad to prašėte jūs. Nuoroda veikia vieną kartą ir galioja {hours} val.",
+        "next": "Niekas nesikeičia, kol nepatvirtinsite čia ir kol nebus patvirtintas ir naujasis adresas. Jei to neprašėte, nekreipkite dėmesio į šį laišką ir susisiekite su {abuse}.",
+        "cta": "Patvirtinti pakeitimą"
+      },
+      "requested": {
+        "subject": "Paprašyta pakeisti jūsų prisijungimo adresą",
+        "title": "Paprašyta pakeisti jūsų prisijungimo adresą",
+        "body": "{date} iš naršyklės, kurioje esate prisijungę prie savo paskyros, paprašyta pakeisti jūsų paskyros prisijungimo adresą į {address}. Niekas nesikeičia, kol naujasis adresas nepatvirtintas ir mūsų darbuotojai neužbaigė pakeitimo.",
+        "notYou": "Jei tai buvote ne jūs, prisijunkite, atšaukite pakeitimą savo paskyros puslapyje ir atsijunkite (tai užbaigia visas sesijas), tada susisiekite su {abuse}.",
+        "cta": "Atidaryti paskyrą"
+      },
+      "changed": {
+        "subject": "Jūsų paskyros prisijungimo adresas pakeistas",
+        "title": "Jūsų prisijungimo adresas pakeistas",
+        "body": "{date} jūsų paskyros prisijungimo adresas pakeistas į {address}. Jei tai buvote ne jūs, susisiekite su {abuse}."
+      },
+      "welcome": {
+        "subject": "Dabar tai jūsų paskyros prisijungimo adresas",
+        "title": "Jūsų prisijungimo adresas pakeistas",
+        "body": "Nuo {date} tai jūsų hackmywebsite.ai paskyros prisijungimo adresas. Prisijungimo nuorodos, pranešimai ir ataskaitų kodai nuo šiol bus siunčiami čia.",
+        "next": "Visos paskyros sesijos baigtos: prisijunkite iš naujo šiuo adresu. Jūsų balansas, domenai, testai, ataskaitos ir sąskaitos lieka paskyroje. Jau išrašytos sąskaitos nesikeičia, o kitam papildymui bus naudojami atsiskaitymo duomenys, kuriuos įvesite apmokėdami.",
+        "cta": "Prisijungti"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Ataskaita išleista po peržiūros: {host}",
+      "title": "Jūsų ataskaita išleista",
+      "reviewed": "Mūsų komandos narys peržiūrėjo {retest, select, yes {jūsų {name} nemokamo pakartotinio {host} testo} other {jūsų {name} {host}}} radinius, ir užantspauduota ataskaita dabar jums išleista.",
+      "code": "48 valandų kodas jai atidaryti ateis atskiru laišku \"Užantspauduota ataskaita paruošta: {host}\". Ataskaitą atidarote naršyklėje su savo ataskaitos slaptafraze.",
+      "call": "Norėdami aptarti ataskaitą su mumis, suplanuokite pokalbį apie šią ataskaitą: naudokite žemiau esantį mygtuką arba parašykite {support} su tema \"{subject}\".",
+      "cta": "Suplanuoti pokalbį apie šią ataskaitą"
+    },
+    "verificationCode": {
+      "subject": "Patvirtinimo kodas {host}",
+      "title": "Kažkas paprašė patvirtinti {host}",
+      "asked": "{requester} paprašė hackmywebsite.ai patvirtinti {host} valdymą. Šis laiškas išsiųstas į {mailbox}, nes tai šio domeno vaidmens pašto dėžutė.",
+      "expires": "Kodas galioja {minutes} min.",
+      "meaning": "Įvedus šį kodą hackmywebsite.ai portale patvirtinama, kad {requester} gali užsakyti aktyvų {host} saugumo testavimą. Tokie testai apima tikrus atakų bandymus prieš svetainę.",
+      "share": "Niekam neatskleiskite šio kodo. Perduokite jį {requester} tik tuo atveju, jei šis asmuo gali jūsų organizacijos vardu leisti {host} saugumo testavimą.",
+      "unexpected": "Jei nesitikėjote šio laiško, nieko nedarykite. Be kodo niekas netestuojama. Galite apie tai pranešti {abuse}.",
+      "codeLabel": "Patvirtinimo kodas"
+    },
+    "reportReady": {
+      "subject": "Užantspauduota ataskaita paruošta: {host}",
+      "subjectReissue": "Naujas pristatymo kodas: {host}",
+      "title": "Jūsų užantspauduota ataskaita paruošta",
+      "titleReissue": "Naujas pristatymo kodas paruoštas",
+      "sealed": "{host} vertinimas baigtas, o jo ataskaita užantspauduota jūsų ataskaitos raktu.",
+      "codeValid": "Šiame laiške esantis kodas atidaro pristatymo puslapį iki {until}. Jį galima panaudoti {downloads} k.",
+      "needKey": "Norėdami perskaityti ataskaitą, jums taip pat reikia ataskaitos slaptafrazės ir ataskaitos rakto: prisijunkite kaip paskyros savininkas arba įkelkite išsaugotą atkūrimo rinkinio failą.",
+      "neverShare": "Pagalbos tarnyba niekada neprašo jūsų ataskaitos slaptafrazės. Niekam jos neatskleiskite.",
+      "codeLabel": "48 valandų pristatymo kodas",
+      "cta": "Atidaryti pristatymo puslapį"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Atidaryti vertinimą",
+      "wallet": "Atidaryti balansą",
+      "domains": "Atidaryti domenus",
+      "reportKey": "Atidaryti ataskaitos raktą",
+      "delivery": "Atidaryti pristatymo puslapį",
+      "notifications": "Atidaryti pranešimus",
+      "portal": "Atidaryti portalą"
+    },
+    "accountDeletionScheduled": {
+      "title": "Paskyros ištrynimas suplanuotas",
+      "body": "Jūsų paskyra suplanuota ištrinti {date}. Norėdami atšaukti, prisijunkite iki tol."
+    },
+    "accountDeletionCancelled": {
+      "title": "Paskyros ištrynimas atšauktas",
+      "body": "Jūsų paskyra lieka tokia, kokia yra."
+    },
+    "emailChangeConfirmed": {
+      "title": "Naujas prisijungimo adresas patvirtintas",
+      "body": "Toliau mūsų darbuotojai užbaigs jūsų prisijungimo adreso pakeitimą. Kai tai bus atlikta, gausite laišką abiem adresais."
+    },
+    "emailChangeApplied": {
+      "title": "Prisijungimo adresas pakeistas",
+      "body": "Jūsų paskyros prisijungimo adresas dabar yra {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Pradėta {host} eksperto peržiūra",
+      "body": "{retest, select, yes {Jūsų {name} nemokamas pakartotinis {host} testas} other {Jūsų {name} {host}}} baigtas, o jo ataskaita užantspauduota jūsų ataskaitos raktu. Mūsų komandos narys dabar peržiūri radinius, prieš išleidžiant ataskaitą jums. Kai ataskaita bus išleista, gausite pranešimą su kodu jai atidaryti."
+    },
+    "deepReviewReleased": {
+      "title": "Ataskaita išleista po peržiūros: {host}",
+      "body": "Mūsų komandos narys peržiūrėjo {retest, select, yes {jūsų {name} nemokamo pakartotinio {host} testo} other {jūsų {name} {host}}} radinius, ir ataskaita jums išleista. Kodas jai atidaryti ateis el. paštu. Norėdami aptarti ataskaitą su mumis, suplanuokite pokalbį testo puslapyje."
+    },
+    "retestQueued": {
+      "title": "Pakartotinis testas eilėje",
+      "body": "Jūsų nemokamas pakartotinis {host} testas yra eilėje. {queue} Tai pakartotinis testas, įtrauktas į jūsų {name}{hasDay, select, yes {, baigtą {day}} other {}}, todėl niekas neblokuojama ir nenuskaičiuojama. Pranešime, kai testas prasidės."
+    },
+    "walletActionTopup": {
+      "title": "Balansas papildytas",
+      "body": "Jūsų balansas papildytas {amount}. Nepanaudotas kreditas nustoja galioti po 42 dienų."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Mūsų laiškas jūsų adresu pažymėtas kaip nepageidaujamas",
+      "body": "Nustojome siųsti laiškus adresu {address}: prisijungimo nuorodos, kodai ir pranešimai jo nebepasiekia. Jei tai klaida, rašykite {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} pažymėjo mūsų laišką kaip nepageidaujamą",
+      "body": "Šiuo adresu daugiau laiškų nesiųsime. Domeno nuosavybei įrodyti naudokite tik jūsų valdomą pašto dėžutę."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "Laiškas jūsų adresu grįžo",
+      "body": "Laiškas adresu {address} grįžo kaip nepristatomas, todėl nustojome juo siųsti. Prisijungimo nuorodos ir kodai jūsų ten nepasieks. Parašykite {support} iš veikiančio adreso."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "Laiškas adresu {address} grįžo",
+      "body": "Pašto dėžutė nepriima mūsų laiškų, todėl daugiau laiškų iš mūsų negaus. Pasirinkite kitą pašto dėžutę arba kitą patvirtinimo būdą."
+    },
+    "emailDeliveryFailed": {
+      "title": "Laiškas adresu {address} nepristatytas",
+      "body": "Gavėjo pašto serveris šį kartą jo nepriėmė. Jei jame buvo kodas, paprašykite naujo."
+    },
+    "orderQueued": {
+      "title": "Vertinimas eilėje",
+      "body": "{paid, select, yes {Jūsų {amount} mokėjimas gautas. } other {}}{host} yra eilėje. {queue, select, held {Šis testas pristabdytas, kol jį peržiūri mūsų piktnaudžiavimo tarnyba. Jis išlaiko savo blokavimą, o laukiant nieko nenuskaičiuojama.} parked {Šis testas laukia naujo savo domeno nuosavybės įrodymo. Jis išlaiko vietą eilėje 7 dienas.} blockedKey {Šio testo dar negalima pradėti: jūsų paskyroje nėra ataskaitos slaptafrazės, o ataskaita turi būti ja užantspauduota. Nustatykite slaptafrazę ir testas prasidės savaime. Be jos jis atšaukiamas po 7 dienų, nemokamai.} blockedProof {Šiuo metu nepavyko patikrinti domeno nuosavybės įrodymo, bandome toliau. Testas išlaiko vietą ir prasidės, kai patikra vėl veiks.} waiting {Laukiama darbuotojo.} offline {Vieta {position} iš {total} eilėje. Numatoma pradžia: nežinoma, kol skeneris neprisijungęs. Jūsų vieta išsaugoma.} soon {Vieta {position} iš {total} eilėje. Numatoma pradžia: kai tik darbuotojas jį paims, paprastai per minutę.} other {Vieta {position} iš {total} eilėje. Numatoma pradžia: po {eta}.}} Pranešime, kai testas prasidės."
+    },
+    "orderFailed": {
+      "title": "Jūsų {test} ({host}) nepavyko pradėti",
+      "body": "Jūsų {amount} mokėjimas yra jūsų balanse. {reason, select, domain {Domenas jūsų paskyrai nebėra patvirtintas.} expired {Domeno nuosavybės įrodymo galiojimas baigėsi. Pirmiausia dar kartą patvirtinkite domeną.} hold {Jūsų paskyrą arba šį domeną peržiūri mūsų piktnaudžiavimo tarnyba, todėl naujo testo negalima pradėti, kol peržiūra neužbaigta.} key {Jūsų paskyroje nėra ataskaitos slaptafrazės, todėl nėra kuo užantspauduoti ataskaitos. Pirmiausia ją nustatykite.} deletion {Jūsų paskyra suplanuota ištrinti. Pirmiausia atšaukite ištrynimą savo paskyros puslapyje.} balance {Šio mokėjimo kreditas buvo panaudotas kitam testui, kol šio dar nepavyko įtraukti į eilę.} refunded {Mokėjimas buvo grąžintas, kol testo dar nepavyko įtraukti į eilę.} other {Įtraukiant į eilę mūsų pusėje įvyko klaida.}} Kai tai bus išspręsta, vėl pradėkite testą skiltyje Naujas vertinimas: tada jis prasidės iš jūsų balanso ir mokėti iš naujo nereikės."
+    },
+    "paymentTopup": {
+      "title": "Balansas papildytas",
+      "body": "Jūsų balansas papildytas {amount}. Nepanaudotas kreditas nustoja galioti po 42 dienų."
+    },
+    "paymentCreditRemoved": {
+      "title": "Kreditas pašalintas",
+      "body": "Iš jūsų balanso pašalinta {amount} nepanaudoto kredito."
+    },
+    "walletExpired": {
+      "title": "Kredito galiojimas baigėsi",
+      "body": "{amount} nepanaudoto kredito viršijo 42 dienas ir buvo pašalinta iš jūsų balanso."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Kreditas nustos galioti po # dienos} few {Kreditas nustos galioti po # dienų} many {Kreditas nustos galioti po # dienos} other {Kreditas nustos galioti po # dienų}}",
+      "body": "{amount} jūsų išankstinio kredito nustoja galioti {date}. Kad jį panaudotumėte, iki tol įtraukite vertinimą į eilę."
+    },
+    "walletRefundFailed": {
+      "title": "Grąžinimo nepavyko išsiųsti",
+      "body": "{amount} nepavyko grąžinti į jūsų kortelę.{back, select, yes { {restored} grąžinta į jūsų balansą.} other {}} Parašykite {support} ir susitarsime dėl kito būdo."
+    },
+    "walletRefundSent": {
+      "title": "Grąžinimas išsiųstas",
+      "body": "{amount} nepanaudoto kredito grąžinama į jūsų kortelę{vat, select, yes {, {card} kartu su už jį sumokėtu PVM} other {}}. Kaip greitai ji pasirodys, priklauso nuo jūsų banko."
+    },
+    "walletPaymentRefunded": {
+      "title": "Mokėjimas grąžintas",
+      "body": "{card} iš papildymo grąžinta į jūsų kortelę. Iš jūsų balanso pašalinta {removed} nepanaudoto kredito."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Pridėtas kreditas už švarų rezultatą",
+      "body": "Patikrinome jūsų vertinimo švarų rezultatą. {amount} grąžinta į jūsų balansą."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Kreditas už švarų rezultatą nepritaikytas",
+      "body": "Patikrinome jūsų vertinimo švarų rezultatą ir nepritaikėme {amount} kredito. Parašykite {support} ir aptarsime tai su jumis."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Pagalbos tarnyba pridėjo {amount} prie jūsų balanso",
+      "body": "Mūsų pagalbos komanda pridėjo {amount} prie jūsų balanso. Juo galima naudotis 42 dienas. Nurodyta priežastis: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Pagalbos tarnyba pašalino {amount} iš jūsų balanso",
+      "body": "Mūsų pagalbos komanda pašalino {amount} iš jūsų balanso. Nurodyta priežastis: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Ataskaita atšaukta: {host}",
+      "body": "Mūsų piktnaudžiavimo tarnyba atšaukė jūsų {host} vertinimo užantspauduotą ataskaitą{finished, select, yes {, baigtą {date}} other {}}. Užantspauduotas failas ir jo pristatymo kodai ištrinti, todėl ataskaitos nebegalima atidaryti. Priežastis: {why} Klausimai apie tai: {support}."
+    },
+    "runCancelled": {
+      "title": "Vertinimas atšauktas: {host}"
+    },
+    "runInconclusive": {
+      "title": "Vertinimas be išvados: {host}"
+    },
+    "runFailed": {
+      "title": "Vertinimas nepavyko: {host}"
+    },
+    "runRestarted": {
+      "title": "Jūsų {host} vertinimas paleidžiamas iš naujo",
+      "body": "Jūsų testas buvo nutrauktas mūsų pusėje, kol nebuvo baigtas. Jis grąžintas į eilę prieš naujesnius testus ir prasidės iš pradžių. Už nutrauktą bandymą nenuskaičiuojama."
+    },
+    "runCancelRequested": {
+      "title": "Paprašyta atšaukti: {host}",
+      "body": "Darbuotojui nurodyta sustoti. Iki šiol atliktas darbas nuskaičiuojamas, o likęs blokavimas atlaisvinamas, kai tik jis patvirtina, ne vėliau kaip per dešimt minučių."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Paprašyta atšaukti: {host}",
+      "body": "Darbuotojui nurodyta sustoti, ir pakartotinis testas baigiasi, kai tik jis patvirtina, ne vėliau kaip per dešimt minučių. Pakartotinis testas nemokamas, todėl nieko nenuskaičiuojama."
+    },
+    "runHold": {
+      "title": "Jūsų {host} vertinimas pristabdytas peržiūrai",
+      "body": "Mūsų piktnaudžiavimo tarnyba tiria šį testą. Skeneriui nurodyta sustoti, o testas grįžta į eilę, kur laukia, kol peržiūra bus užbaigta. Už nutrauktą bandymą nenuskaičiuojama, o blokavimas jūsų balanse lieka. Klausimai: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Jūsų {host} vertinimas pristabdytas peržiūrai",
+      "body": "Mūsų piktnaudžiavimo tarnyba tiria šį testą. Skeneriui nurodyta sustoti, o testas grįžta į eilę, kur laukia, kol peržiūra bus užbaigta. Už nutrauktą bandymą nenuskaičiuojama. Klausimai: {support}."
+    },
+    "runKill": {
+      "title": "Jūsų {host} vertinimas sustabdytas peržiūrai",
+      "body": "Mūsų piktnaudžiavimo tarnyba sustabdė šį testą. Jis baigsis per dešimt minučių ir daugiau neprasidės. Kai jis baigsis, gausite pranešimą su informacija, kas buvo nuskaičiuota. Klausimai: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Jūsų {host} vertinimas pristabdytas peržiūrai",
+      "body": "Mūsų piktnaudžiavimo tarnyba tiria šį testą prieš jam prasidedant. Jis išlaiko vietą eilėje ir savo blokavimą, o laukiant nieko nenuskaičiuojama. Galite jį nemokamai atšaukti. Klausimai: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Jūsų {host} vertinimas vėl eilėje",
+      "body": "Peržiūra baigta, ir testas išlaiko savo vietą eilėje. Jis prasidės, kai ateis jo eilė."
+    },
+    "runBackAfterVerification": {
+      "title": "Jūsų {host} vertinimas vėl eilėje",
+      "body": "Domenas vėl patvirtintas. Testas išlaikė savo vietą eilėje ir prasidės, kai ateis jo eilė."
+    },
+    "runVerificationNeeded": {
+      "title": "Dar kartą patvirtinkite {host}, kad pradėtumėte vertinimą"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Nukreipkite {host} į viešą adresą, kad pradėtumėte vertinimą"
+    },
+    "runReportKeyMissing": {
+      "title": "Nustatykite ataskaitos slaptafrazę, kad pradėtumėte {host} vertinimą",
+      "body": "Jūsų testas yra kitas eilėje, bet negali prasidėti: ataskaita turi būti užantspauduota jūsų ataskaitos raktu, o jo nėra. Nustatykite slaptafrazę ir testas prasidės savaime. Be jos jis atšaukiamas po 7 dienų, nemokamai."
+    },
+    "runStarted": {
+      "title": "Jūsų vertinimas prasidėjo"
+    },
+    "runBriefing": {
+      "title": "Eigos ataskaita {seq} paruošta: {host}",
+      "body": "Kol kas {count, plural, one {# radinys} few {# radiniai} many {# radinio} other {# radinių}}, panaudota {pct}% biudžeto. Atidarykite vertinimą, kad pamatytumėte dabartinę būklę. Eigos ataskaitos yra preliminarios."
+    },
+    "runFinishedNoCode": {
+      "title": "Testas baigtas: {host}",
+      "body": "Vertinimas baigtas, o jo ataskaita užantspauduota. Šiuo metu nepavyko išsiųsti pristatymo kodo. Atidarykite testą ir pasirinkite Atsiųsti man naują kodą."
+    },
+    "verificationVerified": {
+      "title": "{host} patvirtintas"
+    },
+    "verificationRevoked": {
+      "title": "{host} patvirtinimas atšauktas"
+    },
+    "verificationExpired": {
+      "title": "{host} patvirtinimo galiojimas baigėsi"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {{host} patvirtinimas nustos galioti po # dienos} few {{host} patvirtinimas nustos galioti po # dienų} many {{host} patvirtinimas nustos galioti po # dienos} other {{host} patvirtinimas nustos galioti po # dienų}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Pašto dėžutės kodai {host} sustabdyti",
+      "body": "Per 24 valandas {host} buvo įvesta {tries} neteisingų kodų, todėl pašto dėžutės kodai jam sustabdyti iki {until} visose paskyrose. Gali būti, kad kažkas spėlioja kodus. Vis dar galite patvirtinti DNS įrašu, failu arba meta žyme, o puslapyje Domenai galite visiškai išjungti pašto dėžutės kodus {host}."
+    },
+    "verificationManualReceived": {
+      "title": "Gautas pasirašytas {host} leidimas",
+      "body": "Prieš priimdami sprendimą, mūsų darbuotojai patvirtina pasirašiusį asmenį atskiru kanalu. Kai sprendimas bus priimtas, gausite pranešimą ir laišką."
+    },
+    "verificationManualRejected": {
+      "title": "Pasirašytas {host} leidimas nepriimtas",
+      "body": "Mūsų darbuotojai peržiūrėjo jūsų įkeltą pasirašytą {host} leidimą ir jo nepriėmė. Priežastis: {note}{period, select, yes {.} other {}} Galite įkelti naują dokumentą arba įrodyti valdymą DNS įrašu, failu svetainėje, meta žyme arba vaidmens pašto dėžute."
+    },
+    "reportKeyReplaced": {
+      "title": "Jūsų ataskaitos raktas pakeistas",
+      "body": "Naujos ataskaitos užantspauduojamos nauju raktu. Anksčiau užantspauduotos ataskaitos lieka užantspauduotos senuoju raktu ir atidaromos senąja slaptafraze. Jei to nedarėte jūs, nedelsdami susisiekite su pagalbos tarnyba."
+    },
+    "reportReady": {
+      "title": "Užantspauduota ataskaita paruošta: {host}",
+      "body": "Testas {runId} užantspauduotas. Naudokite el. paštu atsiųstą 48 valandų kodą, tada iššifruokite savo ataskaitos slaptafraze."
+    },
+    "reportReissued": {
+      "title": "Naujas pristatymo kodas: {host}",
+      "body": "Testas {runId} užantspauduotas. Naudokite el. paštu atsiųstą 48 valandų kodą, tada iššifruokite savo ataskaitos slaptafraze."
+    },
+    "deliveryLocked": {
+      "title": "Pristatymo kodas užrakintas: {host}",
+      "body": "{host} ataskaitos pristatymo kodas buvo neteisingai įvestas {attempts} k. ir nebeveikia. Pati užantspauduota ataskaita nepaliesta. Paprašykite naujo kodo testo puslapyje: jis ateina su nauja nuoroda, todėl senoji nuoroda niekam nebenaudinga. Jei neteisingus kodus įvedėte ne jūs, kažkas kitas turi senąją nuorodą. Be kodo ir jūsų slaptafrazės jie nieko negalėjo atidaryti."
+    },
+    "reportKeyNeeded": {
+      "title": "Nustatykite ataskaitos slaptafrazę",
+      "body": "{host} vertinimas baigtas. Nustatykite ataskaitos slaptafrazę ir ataskaita iškart bus užantspauduota jūsų nauju raktu."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Šis testas pristabdytas, kol jį peržiūri mūsų piktnaudžiavimo tarnyba. Jis išlaiko savo blokavimą, o laukiant nieko nenuskaičiuojama.",
+      "parked": "Šis testas laukia naujo savo domeno nuosavybės įrodymo. Jis išlaiko vietą eilėje 7 dienas.",
+      "blockedKey": "Šio testo dar negalima pradėti: jūsų paskyroje nėra ataskaitos slaptafrazės, o ataskaita turi būti ja užantspauduota. Nustatykite slaptafrazę ir testas prasidės savaime. Be jos jis atšaukiamas po 7 dienų, nemokamai.",
+      "blockedProof": "Šiuo metu nepavyko patikrinti domeno nuosavybės įrodymo, bandome toliau. Testas išlaiko vietą ir prasidės, kai patikra vėl veiks.",
+      "waiting": "Laukiama darbuotojo.",
+      "place": "Vieta {position} iš {total} eilėje.",
+      "offline": "{place} Numatoma pradžia: nežinoma, kol skeneris neprisijungęs. Jūsų vieta išsaugoma.",
+      "soon": "{place} Numatoma pradžia: kai tik darbuotojas jį paims, paprastai per minutę.",
+      "eta": "{place} Numatoma pradžia: po {eta}."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minutės} few {# minučių} many {# minutės} other {# minučių}}",
+      "hour": "{value, plural, one {# valandos} few {# valandų} many {# valandos} other {# valandų}}",
+      "day": "{value, plural, one {# dienos} few {# dienų} many {# dienos} other {# dienų}}",
+      "minuteRange": "{low}–{value, plural, one {# minutės} few {# minučių} many {# minutės} other {# minučių}}",
+      "hourRange": "{low}–{value, plural, one {# valandos} few {# valandų} many {# valandos} other {# valandų}}",
+      "dayRange": "{low}–{value, plural, one {# dienos} few {# dienų} many {# dienos} other {# dienų}}",
+      "range": "{low}–{high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Domenas jūsų paskyrai nebėra patvirtintas.",
+      "expired": "Domeno nuosavybės įrodymo galiojimas baigėsi. Pirmiausia dar kartą patvirtinkite domeną.",
+      "hold": "Jūsų paskyrą arba šį domeną peržiūri mūsų piktnaudžiavimo tarnyba, todėl naujo testo negalima pradėti, kol peržiūra neužbaigta.",
+      "key": "Jūsų paskyroje nėra ataskaitos slaptafrazės, todėl nėra kuo užantspauduoti ataskaitos. Pirmiausia ją nustatykite.",
+      "deletion": "Jūsų paskyra suplanuota ištrinti. Pirmiausia atšaukite ištrynimą savo paskyros puslapyje.",
+      "balance": "Šio mokėjimo kreditas buvo panaudotas kitam testui, kol šio dar nepavyko įtraukti į eilę.",
+      "refunded": "Mokėjimas buvo grąžintas, kol testo dar nepavyko įtraukti į eilę.",
+      "error": "Įtraukiant į eilę mūsų pusėje įvyko klaida."
+    },
+    "testFallback": "testas"
+  },
+  "tax": {
+    "vat": "{subtotal} plius {tax} PVM",
+    "reverseCharge": "{subtotal}, PVM atvirkštinis apmokestinimas",
+    "none": "{subtotal}, PVM netaikomas"
+  },
+  "report": {
+    "untitledFinding": "Radinys be pavadinimo",
+    "endpointMissing": "Galinis taškas neužfiksuotas",
+    "statusMissing": "būsena neužfiksuota",
+    "noFindings": "Šiam testui radinių neužfiksuota.",
+    "threshold": "{pct}% riba",
+    "noBriefings": "Eigos ataskaitų nepaskelbta.",
+    "htmlTitle": "Užantspauduota vertinimo ataskaita | {host}",
+    "brand": "hackmywebsite.ai / demonstracinė ataskaita",
+    "runLine": "Testas {runId}",
+    "price": "Kaina",
+    "charged": "Nuskaičiuota",
+    "findings": "Radiniai",
+    "progressUpdates": "Eigos ataskaitos",
+    "demoNote": "Demonstracinė ataskaita iš vietinės peržiūros, parašyta pagal išgalvotus radinius. Ji buvo užantspauduota jūsų ataskaitos raktu ir iššifruota jūsų naršyklėje jūsų slaptafraze.",
+    "findingsHint": "Būklė testo pabaigoje",
+    "progressHint": "Paskelbta testo metu",
+    "foot": "Sugeneruota hackmywebsite.ai vietinėje peržiūroje. Tikrą vertinimo ataskaitą parašo ir užantspauduoja darbuotojas, ir joje yra kiekvieno radinio įrodymai."
+  }
+}

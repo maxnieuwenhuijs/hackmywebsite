@@ -5,13 +5,15 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { logoutAction } from "@/app/actions/auth";
 import { BTN_PRIMARY } from "@/lib/ui";
+import { useT } from "@/i18n/client";
+import { LanguagePicker } from "@/components/language-picker";
 
 const nav = [
   ["dashboard", "/dashboard", "space_dashboard"],
   ["assessments", "/assessments", "radar"],
   ["domains", "/domains", "verified_user"],
   ["wallet", "/wallet", "account_balance_wallet"],
-  ["report key", "/report-key", "key"],
+  ["reportKey", "/report-key", "key"],
   ["notifications", "/notifications", "notifications"],
   ["account", "/account", "manage_accounts"],
 ] as const;
@@ -32,6 +34,7 @@ export function PortalShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const t = useT("portal.shell");
   return (
     <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:py-10">
       <aside className="lg:w-56 lg:shrink-0">
@@ -55,7 +58,7 @@ export function PortalShell({
                 }`}
               >
                 <Icon name={icon} size={18} />
-                <span className="capitalize">{key}</span>
+                <span className="capitalize">{t(`nav.${key}`)}</span>
                 {key === "notifications" && unread > 0 ? (
                   <span className="ml-auto rounded-full bg-blue-700 px-1.5 py-0.5 font-mono text-[10px] text-white">{unread}</span>
                 ) : null}
@@ -66,23 +69,23 @@ export function PortalShell({
         {role === "ADMIN" || role === "OPS" || role === "SUPPORT" ? (
           <Link className="mt-2 inline-flex items-center gap-2 rounded-[2px] px-3 py-2.5 text-sm text-blue-700 hover:bg-white" href="/admin">
             <Icon name="admin_panel_settings" size={18} />
-            Admin
+            {t("admin")}
           </Link>
         ) : null}
         <div className="mt-8 hidden rounded-[2px] border border-slate-200 bg-white p-4 lg:block">
           <p className="flex items-center gap-2 text-xs font-semibold text-slate-900">
             <Icon name="shield_person" size={16} className="text-blue-700" />
-            We are on your side
+            {t("onYourSide")}
           </p>
           <p className="mt-2 text-xs leading-5 text-slate-500">
-            We only test what you prove is yours, and only you can open the report.
+            {t("onYourSideBody")}
           </p>
           <div className="mt-3 flex flex-col gap-1.5 text-xs">
             <Link className="text-blue-700 hover:underline" href="/sample-report">
-              What a report looks like
+              {t("sampleReport")}
             </Link>
             <a className="text-slate-500 hover:text-slate-900" href="mailto:hello@hackmywebsite.ai">
-              Questions? hello@hackmywebsite.ai
+              {t("questions", { email: "hello@hackmywebsite.ai" })}
             </a>
           </div>
         </div>
@@ -90,7 +93,7 @@ export function PortalShell({
           <p className="truncate text-sm font-medium text-slate-900">{name || email}</p>
           <p className="truncate text-xs text-slate-500">{email}</p>
           <form action={logoutAction} className="mt-3">
-            <button className="text-xs text-slate-500 hover:text-slate-900" type="submit">Sign out</button>
+            <button className="text-xs text-slate-500 hover:text-slate-900" type="submit">{t("signOut")}</button>
           </form>
         </div>
       </aside>
@@ -99,21 +102,22 @@ export function PortalShell({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <Icon name="lock" size={15} />
-            Authorized assessments only
+            {t("authorizedOnly")}
           </div>
           <div className="flex items-center gap-3">
+            <LanguagePicker />
             <Link href="/wallet" className="inline-flex items-center gap-2 rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 hover:border-slate-400">
               <Icon name="account_balance_wallet" size={16} />
               {balance}
             </Link>
-            <Link href="/notifications" className="relative inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 hover:border-slate-400" aria-label="Notifications">
+            <Link href="/notifications" className="relative inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 hover:border-slate-400" aria-label={t("notifications")}>
               <Icon name="notifications" size={18} />
               {unread > 0 ? <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-blue-700" /> : null}
             </Link>
             <form action={logoutAction} className="lg:hidden">
               <button
                 type="submit"
-                aria-label="Sign out"
+                aria-label={t("signOut")}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 hover:border-slate-400"
               >
                 <Icon name="logout" size={18} />
@@ -121,7 +125,7 @@ export function PortalShell({
             </form>
             <Link href="/assessments/new" className={`${BTN_PRIMARY} px-3 py-2 text-sm`}>
               <Icon name="add" size={16} />
-              New
+              {t("new")}
             </Link>
           </div>
         </div>

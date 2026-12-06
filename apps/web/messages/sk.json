@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Vidíte prevádzku od nás? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai testuje weby len pre vlastníkov, ktorí preukázali kontrolu nad doménou. Ak sa náš skener nečakane objaví vo vašich logoch, nahláste to tu a test zastavíme.",
+    "principles": {
+      "ownership": {
+        "title": "Len s dôkazom vlastníctva",
+        "text": "Doménu testujeme až potom, čo jej vlastník preukázal kontrolu: DNS záznamom, súborom na webe, meta značkou, kódom zaslaným na rolovú schránku v doméne alebo podpísaným oprávnením. Pri spustení testu to overíme znova a tento záznam uchovávame pri každom teste."
+      },
+      "disruption": {
+        "title": "Žiadne narušenie",
+        "text": "Naše pravidlá pre každý test: žiadne odopretie služby, žiadne záťažové testy a nič, čo mení dáta bez výslovného súhlasu vlastníka."
+      },
+      "source": {
+        "title": "Jeden rozpoznateľný zdroj",
+        "text": "Testy prebiehajú z adries uvedených na tejto stránke, takže nás môžete rozpoznať, povoliť alebo zablokovať."
+      }
+    },
+    "include": {
+      "ip": "Zdrojovú IP adresu, ktorú ste videli",
+      "time": "Čas aj s časovým pásmom",
+      "host": "Host alebo URL, na ktoré prišli požiadavky",
+      "log": "Riadok alebo dva z logu, ak ich môžete zdieľať"
+    },
+    "eyebrow": "Hlásenie zneužitia",
+    "title": "Vidíte prevádzku od hackmywebsite.ai?",
+    "intro": "Weby testujeme pre ich vlastníkov, na ich žiadosť. Ak sa náš skener objaví vo vašich logoch a nečakali ste to, dajte nám vedieť. Test vieme okamžite zastaviť, skončí potom približne do desiatich minút, a povieme vám, na základe akého oprávnenia prebiehal.",
+    "whatToSend": "Čo nám poslať",
+    "whatNext": "Čo bude ďalej",
+    "step1": "Potvrdíme prijatie vašej správy. Snažíme sa do jednej hodiny.",
+    "step2": "Príslušný test zastavíme, alebo ho pozdržíme pred spustením, kým vec preveríme.",
+    "step3": "Pošleme vám záznam o oprávnení pre daný host a časové okno testu, alebo potvrdíme, že prevádzka nebola naša.",
+    "howWeWork": "Ako pracujeme",
+    "addresses": "Adresy nášho skenera",
+    "rangesIntro": "Prevádzka testov prichádza len z týchto rozsahov. Objednali ste si test? Povoľte ich vo firewalle alebo WAF, aby sa test predčasne neprerušil.",
+    "range": "Rozsah",
+    "reverseDns": "Reverzné DNS",
+    "region": "Región",
+    "notSet": "nenastavené",
+    "noRanges": "Vyhradený rozsah nášho skenera zverejníme na tejto stránke pred spustením prvého ostrého testu.",
+    "ordered": "Objednali ste si tento test?",
+    "orderedText": "Sledujte test naživo v portáli. Uvidíte, čo agenti robia a kedy je správa zapečatená.",
+    "openPortal": "Otvoriť portál"
+  },
+  "languagePicker": {
+    "label": "Jazyk: {language}",
+    "list": "Vyberte jazyk",
+    "search": "Hľadať jazyk",
+    "none": "Žiadny jazyk sa nenašiel"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Bezpečnostné testy vášho webu za pevnú cenu, ktoré vykonávajú špecializovaní agenti. Získajte zistenia podložené dôkazmi a zapečatenú správu, ktorú otvoríte len vy.",
+    "ogDescription": "Bezpečnostné testy vykonávané agentmi za pevnú cenu za balík, s overeným vlastníctvom a zapečatenou správou doručenou pomocou kódu platného 48 hodín."
+  },
+  "footer": {
+    "tagline": "Len oprávnené testy. Vlastníctvo overujeme pred spustením testu.",
+    "pricing": "Cenník",
+    "start": "Začať",
+    "signIn": "Prihlásiť sa",
+    "reportAbuse": "Nahlásiť zneužitie",
+    "contact": "Kontakt"
+  },
+  "siteHeader": {
+    "sampleReport": "Ukážková správa",
+    "pricing": "Cenník",
+    "signIn": "Prihlásiť sa",
+    "start": "Začať"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "prehľad",
+        "assessments": "testy",
+        "domains": "domény",
+        "wallet": "peňaženka",
+        "reportKey": "kľúč k správam",
+        "notifications": "upozornenia",
+        "account": "účet"
+      },
+      "admin": "Administrácia",
+      "onYourSide": "Sme na vašej strane",
+      "onYourSideBody": "Testujeme len to, o čom preukážete, že je vaše, a správu otvoríte len vy.",
+      "sampleReport": "Ako vyzerá správa",
+      "questions": "Otázky? {email}",
+      "signOut": "Odhlásiť sa",
+      "authorizedOnly": "Len oprávnené testy",
+      "notifications": "Upozornenia",
+      "new": "Nové"
+    },
+    "notifications": {
+      "eyebrow": "Upozornenia",
+      "title": "Čo sa zmenilo.",
+      "intro": "Aktualizácie poradia, priebežné správy a oznámenia o správach. Najdôležitejšie správy chodia aj na e-mail vášho účtu. Doručovací kód sa tu nikdy nezobrazuje: príde len e-mailom.",
+      "markAllRead": "Označiť všetko ako prečítané",
+      "explainer": {
+        "title": "O čom vás upozorňujeme",
+        "queuedTitle": "V poradí",
+        "queuedText": "Vaše miesto v poradí a odhadovaný začiatok, hneď ako test zaradíte do poradia.",
+        "startedTitle": "Test spustený",
+        "startedText": "Váš test prevzal pracovný server. Od tej chvíle môžete roj sledovať naživo.",
+        "progressTitle": "Priebežná správa pripravená",
+        "progressText": "Krátka predbežná správa vždy, keď rozpočet prekročí určitú hranicu.",
+        "reportTitle": "Správa pripravená",
+        "reportText": "Vaša zapečatená správa čaká. 48-hodinový kód na jej otvorenie príde e-mailom.",
+        "note": "Ozveme sa aj vtedy, keď test zlyhá, skončí bez použiteľného výsledku alebo je zrušený, a keď sa nemôže spustiť, pretože doménu treba znova overiť alebo chýba heslo k správe."
+      },
+      "emptyTitle": "Zatiaľ nič",
+      "emptyText": "Upozorníme vás, keď sa test spustí alebo keď bude pripravená priebežná správa."
+    },
+    "reportKey": {
+      "eyebrow": "Prístup k správam",
+      "title": "Váš kľúč k správam.",
+      "intro": "Každá záverečná správa sa zašifruje týmto kľúčom skôr, než ju portál uloží, a dešifruje sa len vo vašom prehliadači. Portál uchováva zapečatenú správu a váš kľúč v zamknutej podobe. Vaše heslo neuchováva.",
+      "explainer": {
+        "title": "Prečo heslo a čo chráni",
+        "makeTitle": "Kľúč vytvorí váš prehliadač",
+        "makeText": "Pár kľúčov sa vytvorí na tomto zariadení. Súkromná polovica ho nikdy neopustí nezašifrovaná.",
+        "lockTitle": "Zamknutý vaším heslom",
+        "lockText": "Pred uložením sa súkromný kľúč zašifruje heslom, ktoré poznáte len vy.",
+        "staffTitle": "Náš tím správu otvoriť nemôže",
+        "staffText": "Záverečná správa je zapečatená vaším kľúčom. Náš tím a podpora môžu so zapečateným súborom manipulovať, nie ho čítať.",
+        "note": "Zapečatená správa je celá správa aj s dôkazmi. Krátke živé zistenia a priebežné správy, ktoré vidíte na stránke testu, zapečatené nie sú: portál ich ukladá, aby vám ich mohol ukázať. Heslo sa nedá obnoviť. Ak ho stratíte, správy zapečatené týmto kľúčom zostanú zatvorené a pre budúce správy môžete kľúč nahradiť."
+      },
+      "dashboard": "Prehľad",
+      "assessments": "Testy",
+      "setup": {
+        "strengthEmpty": "Aspoň 12 znakov. Najlepšie funguje niekoľko nesúvisiacich slov.",
+        "placeholderFirst": "Aspoň 12 znakov",
+        "placeholderSecond": "Rovnaké heslo",
+        "noMatch": "Heslá sa nezhodujú.",
+        "noWebCrypto": "Tento prehliadač nepodporuje WebCrypto. Použite aktuálny prehliadač cez HTTPS.",
+        "alreadyConfigured": "Tento účet už má kľúč k správam ({keyId}), vytvorený v inej karte alebo na inom zariadení. Heslo, ktoré ste práve zadali, sa neuložilo. Použite heslo tohto kľúča alebo kľúč nižšie nahraďte.",
+        "couldNotSave": "Kľúč k správam sa nepodarilo uložiť.",
+        "couldNotCreate": "Kľúč k správam sa nepodarilo vytvoriť.",
+        "createTitle": "Vytvorte si heslo k správam",
+        "createIntro": "Prehliadač vygeneruje pár kľúčov. Súkromný kľúč sa zašifruje vaším heslom skôr, než opustí toto zariadenie. Server môže uložiť zašifrovaný kľúč, ale správu otvoriť nemôže.",
+        "passphrase": "Heslo",
+        "repeatPassphrase": "Zopakujte heslo",
+        "noReset": "Heslo sa nedá obnoviť. Ak ho stratíte, správy zapečatené týmto kľúčom zostanú zatvorené. Uložte si ho do správcu hesiel a po tomto kroku si stiahnite záchrannú sadu: so sadou a heslom otvoríte správu na akomkoľvek zariadení.",
+        "generating": "Generuje sa kľúč...",
+        "create": "Vytvoriť kľúč k správam",
+        "readyTitle": "Kľúč k správam je pripravený",
+        "readyText": "Nové záverečné správy pre tento účet sa zapečatia týmto kľúčom. Heslo si dobre uschovajte. Obnoviť ho nevieme.",
+        "keyId": "ID kľúča {keyId}",
+        "created": "Vytvorený {date} · {count, plural, one {# správa zapečatená} few {# správy zapečatené} many {# správy zapečatenej} other {# správ zapečatených}} týmto kľúčom",
+        "downloadKit": "Stiahnuť záchrannú sadu",
+        "kitText": "Záchranná sada obsahuje zašifrovaný súkromný kľúč a jeho nastavenia. Neobsahuje vaše heslo. So sadou a heslom otvoríte správu na zariadení, kde nie ste prihlásený. Uchovávajte ich oddelene.",
+        "earlierTitle": "Staršie kľúče",
+        "earlierText": "Správy zapečatené starším kľúčom sa stále otvoria heslom, ktoré mal ten kľúč. Týmito kľúčmi sa už nič nezapečatí.",
+        "replaced": "Nahradený {date} · {count, plural, one {# správa zapečatená} few {# správy zapečatené} many {# správy zapečatenej} other {# správ zapečatených}} týmto kľúčom",
+        "kitFor": "Sada pre {keyId}",
+        "wasReplaced": "Kľúč k správam bol nahradený. Nové správy sa zapečatia kľúčom {newKeyId}. Skôr zapečatené správy zostanú zapečatené kľúčom {oldKeyId} a otvoria sa jeho heslom. Stiahnite si teraz novú záchrannú sadu.",
+        "kitCurrent": "Táto sada patrí k vášmu súčasnému kľúču ({keyId}).",
+        "kitEarlier": "Táto sada patrí k staršiemu kľúču tohto účtu ({keyId}).",
+        "kitOther": "Táto sada je pre kľúč {keyId}, ktorý nie je kľúčom tohto účtu.",
+        "fileUnreadable": "Tento súbor sa nepodarilo prečítať.",
+        "typeToCheck": "Zadajte heslo, ktoré chcete overiť.",
+        "checkOk": "Správne. Toto heslo otvára kľúč {keyId}.",
+        "checkWrong": "Toto nie je heslo ku kľúču {keyId}.",
+        "checkFailed": "Kontrola sa v tomto prehliadači nedala spustiť.",
+        "checkTitle": "Overte si heslo alebo záchrannú sadu",
+        "checkIntro": "Uistite sa, že heslo stále poznáte, skôr než ho budete potrebovať. Kontrola prebieha v tomto prehliadači: nič sa neposiela a súbor so záchrannou sadou sa nenahráva.",
+        "checkPassphrase": "Heslo na overenie",
+        "checkKit": "Záchranná sada na overenie (nepovinné)",
+        "checking": "Overuje sa...",
+        "checkButton": "Overiť heslo",
+        "tickBox": "Zaškrtnite políčko a potvrďte, že rozumiete, čo sa stane so správami zapečatenými súčasným kľúčom.",
+        "couldNotReplace": "Kľúč k správam sa nepodarilo nahradiť.",
+        "replaceTitle": "Stratili ste heslo? Nahraďte kľúč k správam",
+        "replaceText1": "Nový kľúč s novým heslom preberie odteraz všetky správy. Súčasný kľúč ({keyId}) sa vyradí a zostane uvedený medzi staršími kľúčmi.",
+        "replaceText2": "Správy už zapečatené súčasným kľúčom ({count}) sa na nový kľúč nepresunú. Otvoria sa len heslom súčasného kľúča. Ak je toto heslo stratené, tieto správy zostanú zatvorené: nikto ho nemôže obnoviť, ani my.",
+        "activeRuns": "{count, plural, one {Máte # test} few {Máte # testy} many {Máte # testu} other {Máte # testov}} v poradí alebo v priebehu. Ich správy sa zapečatia tým kľúčom, ktorý bude aktuálny pri dokončení testu.",
+        "newPassphrase": "Nové heslo",
+        "repeatNewPassphrase": "Zopakujte nové heslo",
+        "understand": "Rozumiem, že správy zapečatené súčasným kľúčom sa nedajú otvoriť novým heslom.",
+        "replaceButton": "Nahradiť kľúč k správam",
+        "strength": {
+          "label": {
+            "0": "Príliš slabé",
+            "1": "Prijateľné",
+            "2": "Dobré",
+            "3": "Silné"
+          },
+          "hint": {
+            "short": "Použite aspoň 12 znakov. Dlhšia fráza je lepšia.",
+            "repetitive": "Príliš sa opakuje. Použite niekoľko rôznych slov.",
+            "pattern": "Opakuje sa jeden krátky vzor. Použite niekoľko rôznych slov.",
+            "guessable": "Príliš ľahko uhádnuteľné. Namiesto bežného slova s číslami použite niekoľko nesúvisiacich slov.",
+            "sequence": "Ide o postupnosť na klávesnici alebo pri počítaní. Použite niekoľko rôznych slov.",
+            "more": "Pridajte viac znakov alebo ďalšie slovo.",
+            "acceptable": "Postačí. Ešte jedno slovo ho výrazne posilní.",
+            "good": "Dobrá dĺžka. Uložte si ho do správcu hesiel.",
+            "strong": "Silné heslo. Uložte si ho do správcu hesiel."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Na novú adresu sme poslali potvrdzovací odkaz. Otvorte ho a potvrďte, že adresa je vaša.",
+        "emailCancelled": "Zmena vašej prihlasovacej adresy je zrušená. Nič sa nezmenilo.",
+        "deleteRequested": "Váš účet je naplánovaný na zmazanie. Dátum sme vám poslali e-mailom.",
+        "deleteCancelled": "Zmazanie je zrušené. Váš účet zostáva tak, ako je."
+      },
+      "errors": {
+        "emailInvalid": "Zadajte platnú e-mailovú adresu.",
+        "emailSame": "Toto už je prihlasovacia adresa vášho účtu.",
+        "emailStaffAccount": "Toto je účet zamestnanca. Jeho adresa sa riadi zoznamami zamestnancov a tu sa nemení.",
+        "emailLimit": "Za posledných 24 hodín ste požiadali o priveľa zmien adresy. Skúste to znova zajtra.",
+        "emailNoAddress": "Váš účet nemá adresu, ktorú by bolo možné zmeniť.",
+        "emailUndeliverable": "Na túto adresu neposielame e-maily: predchádzajúca pošta sa vrátila alebo bola nahlásená ako nevyžiadaná. Vyberte inú adresu.",
+        "emailNone": "Nie je žiadna zmena adresy, ktorú by bolo možné zrušiť.",
+        "emailClosing": "Váš účet je naplánovaný na zmazanie, preto sa jeho adresa nemení. Najprv zrušte zmazanie.",
+        "deleteConfirm": "Najprv zaškrtnite políčko.",
+        "deleteStaffAccount": "Toto je účet zamestnanca. Odstraňuje sa zo zoznamov zamestnancov, tu sa nemaže.",
+        "deleteFailed": "Zmazanie sa nepodarilo naplánovať. Skúste to znova o chvíľu.",
+        "deleteNone": "Nie je žiadne zmazanie, ktoré by bolo možné zrušiť."
+      },
+      "waiting": {
+        "newTitle": "Čaká sa na vašu novú adresu",
+        "newText": "Na {newEmail} sme poslali potvrdzovací odkaz. Otvorte ho a potvrďte, že adresa je vaša. Odkaz funguje {hours} hodín.",
+        "oldTitle": "Čaká sa na vašu súčasnú adresu",
+        "oldText": "Náš tím zaznamenal zmenu na {newEmail} a nová adresa je potvrdená. Potvrďte zmenu odkazom, ktorý sme poslali na {oldEmail}.",
+        "bothTitle": "Čaká sa na obe adresy",
+        "bothText": "Náš tím zaznamenal zmenu na {newEmail}. Potvrďte ju odkazom, ktorý sme poslali na {oldEmail}, a novú adresu potvrďte odkazom, ktorý sme na ňu poslali.",
+        "readyTitle": "Čaká sa na náš tím",
+        "readyText": "Obe adresy sú potvrdené. Zmenu teraz dokončí náš tím. Keď bude hotová, dostanete e-mail na obe adresy."
+      },
+      "eyebrow": "Účet",
+      "title": "Váš účet.",
+      "intro": "Adresa, ktorou sa prihlasujete, kam chodia prihlasovacie odkazy, oznámenia a kódy k správam, a zmazanie vášho účtu.",
+      "signInAddress": "Prihlasovacia adresa",
+      "youSignInWith": "Prihlasujete sa adresou",
+      "closingAddress": "Váš účet je naplánovaný na zmazanie, preto sa jeho adresa nemení. Ak ju chcete zmeniť, nižšie zrušte zmazanie.",
+      "lapsesOn": "Ak sa nedokončí, žiadosť prepadne {date}.",
+      "cancelChange": "Zrušiť zmenu",
+      "lapsed": "Vaša žiadosť o zmenu adresy na {newEmail} prepadla skôr, než sa dokončila. Ak zmenu stále potrebujete, požiadajte znova nižšie.",
+      "useAnother": "Použiť namiesto toho inú adresu",
+      "newAddress": "Nová prihlasovacia adresa",
+      "sendLink": "Poslať potvrdzovací odkaz",
+      "rules": {
+        "link": "Na novú adresu pošleme odkaz. Jeho otvorením a stlačením Potvrdiť preukážete, že adresa je vaša. Odkaz funguje {hours} hodín.",
+        "replaces": "Nová adresa nahradí zmenu, o ktorú ste žiadali predtým, a jej odkaz prestane fungovať.",
+        "staff": "Potom zmenu dokončí náš tím. Dovtedy sa nič nemení a prihlasujete sa ako doteraz.",
+        "sessions": "Keď bude hotová, všetky relácie vášho účtu skončia a prihlásite sa znova novou adresou. Váš zostatok, domény, testy, správy a faktúry zostanú pri účte.",
+        "invoices": "Vystavené faktúry sa nemenia. Vaše ďalšie dobitie použije fakturačné údaje, ktoré zadáte pri platbe."
+      },
+      "deleteTitle": "Zmazať účet",
+      "completing": "Váš účet sa práve maže.",
+      "scheduled": "Váš účet je naplánovaný na zmazanie {date}. Ak ho chcete zrušiť, prihláste sa pred týmto dátumom.",
+      "untilThen": "Dovtedy sa nič nemaže a nové testy aj dobitia sú pozastavené. Náš tím skontroluje otvorené testy, prípady zneužitia a faktúry a rozhodne o kredite, ktorý ste nevyužili. Správy, ktoré si chcete ponechať, si stiahnite pred týmto dátumom.",
+      "cancelDeletion": "Zrušiť zmazanie",
+      "deletedAfter": "Váš účet sa zmaže {days} dní po vašej žiadosti. Dovtedy sa nič nemaže a tu to môžete zrušiť.",
+      "beforeDeletion": "Pred zmazaním náš tím skontroluje otvorené testy, prípady zneužitia a faktúry a rozhodne o kredite, ktorý ste nevyužili: zakúpený kredit vo výške {amount} alebo viac sa vráti na vašu kartu, ak nie je otvorený žiadny prípad zneužitia, inak prepadá.",
+      "deleted": "Zmaže sa: vaše domény, testy, správy a kľúče k správam a osobné údaje vášho účtu. Správy, ktoré si chcete ponechať, si najprv stiahnite.",
+      "kept": "Ponechá sa: faktúry, dobropisy a účtovná kniha na {taxYears} rokov podľa daňových predpisov a bezpečnostné záznamy, ako sú dôkazy vlastníctva a oprávnenia testov, na {securityYears} rokov.",
+      "confirmDelete": "Chcem, aby bol môj účet zmazaný."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Zadajte sumu aspoň €50.",
+        "max": "Jedno dobitie môže byť najviac €100 000.",
+        "rate": "Priveľa pokusov o dobitie. Skúste to znova o pár minút.",
+        "payments": "Platby teraz nie sú k dispozícii. Nič sa nestrhlo.",
+        "checkout": "Platbu sa nám nepodarilo spustiť. Nič sa nestrhlo. Skúste to znova o chvíľu.",
+        "deletion": "Váš účet je naplánovaný na zmazanie, takže nemožno pridať kredit. Ak chcete pridať kredit, zrušte zmazanie na stránke Účet.",
+        "generic": "To sa nepodarilo. Nič sa nestrhlo."
+      },
+      "banner": {
+        "added": "Zostatok pridaný. Teraz môžete spustiť test.",
+        "cancelled": "Platba zrušená. Nič sa nestrhlo.",
+        "stillWaiting": "Stále čakáme, kým poskytovateľ platieb túto platbu potvrdí. Hneď ako sa zostatok pridá, dostanete upozornenie. Dovtedy sa nič nepridá.",
+        "confirming": "Potvrdzujeme vašu platbu u poskytovateľa platieb. Táto stránka sa obnovuje sama.",
+        "failed": "Táto platba nebola dokončená. Na váš zostatok sa nič nepridalo."
+      },
+      "providerDev": "Vývojárska platba je zapnutá.",
+      "providerStripe": "Bezpečná platba cez Stripe.",
+      "providerNone": "Platby teraz nie sú k dispozícii.",
+      "eyebrow": "Peňaženka",
+      "title": "Váš zostatok.",
+      "intro": "Dobite si zostatok a spúšťajte z neho testy, každý za svoju pevnú cenu. Na zostatku je aj to, čo sa vráti: kredit z čistého výsledku a to, čo zastavený alebo čiastočný test nevyužil. Keď zostatok nepokryje cenu, za test zaplatíte pri platbe. Každá položka kreditu nižšie ukazuje dátum platnosti.",
+      "explainer": {
+        "title": "Kam idú vaše peniaze",
+        "payTitle": "Platba za test",
+        "payText": "Vyberte balík v časti Nový test. Keď váš zostatok nepokryje jeho cenu, za test zaplatíte pri platbe, bez DPH, a dostane vlastnú faktúru.",
+        "holdTitle": "Blokácia",
+        "holdText": "Keď sa test zaradí do poradia, cena jeho balíka sa zablokuje. Test nikdy nemôže stáť viac.",
+        "releaseTitle": "Uvoľnenie",
+        "releaseText": "Keď test skončí, blokácia sa uvoľní a strhne sa poplatok: cena za dokončený test, vykonaná práca za čiastočný test alebo test, ktorý ste zastavili. Test, ktorý zlyhá na našej strane, nestojí nič.",
+        "cleanTitle": "Čistý výsledok",
+        "cleanText": "Keď test dopadne čisto, ponecháme si nižšiu zo súm poplatku a €50 a zvyšok vám vrátime na zostatok. Kredit nad €250 pred pridaním skontroluje náš tím.",
+        "cleanRuleTitle": "Čo sa počíta ako čisté.",
+        "cleanRule": "Test sa dokončí so zapečatenou správou, pokrytie je úplné, nie je potvrdené žiadne zistenie strednej alebo vyššej závažnosti a nie je podozrenie na žiadne zistenie vysokej alebo kritickej závažnosti. Zistenie neznámej závažnosti sa počíta ako stredné a zistenie neznámeho stavu ako potvrdené.",
+        "topupTitle": "Dobitie.",
+        "topup": "Dobitie je nepovinné: pridajte kredit od €50, bez DPH, a testy sa spustia z neho. Každé dobitie môžete využiť 42 dní. Čo z neho potom zostane, prepadne.",
+        "expiryTitle": "Kedy kredit prepadne.",
+        "expiry": "Kredit prepadne 42 dní po pridaní a poplatok využije najprv kredit, ktorý prepadne najskôr. Kredit zablokovaný pre test v poradí alebo prebiehajúci test neprepadne skôr, než sa test vyúčtuje. Čo sa vráti z blokácie, keď jej 42 dní uplynulo alebo uplynie do 7 dní, platí ešte 7 dní po skončení testu a dostanete oznámenie s týmto dátumom. Pri ostatnom kredite dostanete pripomienku 12 dní a 4 dni pred jeho prepadnutím."
+      },
+      "underReview": "Kredit z čistého výsledku vo výške {amount} práve kontroluje náš tím. Keď sa rozhodne, dostanete upozornenie.",
+      "availableNow": "Dostupné teraz",
+      "balance": "Zostatok {amount}",
+      "held": "Blokované {amount}",
+      "choosePackage": "Vybrať balík",
+      "payWhenStart": "Test sa spustí zo zostatku, keď pokryje cenu. Inak za test zaplatíte pri platbe.",
+      "topupOptional": "Dobitie, nepovinné",
+      "vatNote": "Sumy sú bez DPH. Kde sa uplatňuje DPH, Stripe ju pripočíta pri platbe a na zostatok dostanete sumu, ktorú si vyberiete.",
+      "add": "Pridať {amount}",
+      "customAmount": "Vlastná suma (EUR)",
+      "customAmountVat": "Vlastná suma (EUR), bez DPH",
+      "addBalance": "Pridať zostatok",
+      "minimum": "Minimum {amount}.",
+      "stripeInvoiceNote": "Stripe vystaví faktúru za každú platbu, test aj dobitie, uvedenú v časti Faktúry. Firma môže pri platbe zadať svoje IČ DPH.",
+      "creditLots": "Položky kreditu",
+      "expiryLabel": "platnosť 42 dní",
+      "allUsed": "Všetok kredit je vyčerpaný.",
+      "noLots": "Zatiaľ žiadne položky kreditu.",
+      "left": "Zostáva {amount}",
+      "keptLot": "vrátené z testu, platí 7 dní odvtedy",
+      "fromAmount": "z {amount}",
+      "expires": "platí do {date}",
+      "pastDate": "po platnosti od {date}",
+      "keptForRun": "ponechané pre váš aktívny test",
+      "daysLeft": "{count, plural, one {Zostáva # deň} few {Zostávajú # dni} many {Zostáva # dňa} other {Zostáva # dní}}",
+      "ledgerTitle": "Účtovná kniha",
+      "entries": "{count, plural, one {# záznam} few {# záznamy} many {# záznamu} other {# záznamov}}, najnovšie prvé",
+      "noTransactions": "Zatiaľ žiadne transakcie.",
+      "noEntriesPage": "Na tejto stránke nie sú žiadne záznamy.",
+      "runFor": "test pre {host}",
+      "availableAfter": "dostupné potom: {amount}",
+      "ledgerPages": "Stránky účtovnej knihy",
+      "page": "Stránka {page} z {pages}",
+      "newer": "Novšie",
+      "older": "Staršie",
+      "questionsTitle": "Otázky k poplatku?",
+      "questionsBefore": "Každá platba, dobitie, blokácia, uvoľnenie, poplatok a vrátenie je v účtovnej knihe, s odkazom na príslušný test. Sumy dávajú dokopy to, čo je dostupné. Ak niečo nesedí, napíšte na",
+      "questionsAfter": "a pozrieme sa na to spolu s vami.",
+      "paymentHistory": "História platieb",
+      "noPayments": "Zatiaľ žiadne platby.",
+      "receipt": "Potvrdenie",
+      "finishPayment": "Dokončiť platbu",
+      "invoicesTitle": "Faktúry",
+      "invoicesIntro": "Stripe vystaví faktúru za každú platbu kartou, jednu za test alebo dobitie, a dobropis za každé vrátenie na kartu. Celková suma zahŕňa DPH, kde sa uplatňuje; váš zostatok ukazuje sumu bez nej.",
+      "noInvoices": "Zatiaľ žiadne faktúry.",
+      "viewInvoice": "Zobraziť faktúru {number}",
+      "view": "Zobraziť",
+      "pdfInvoice": "PDF faktúry {number}",
+      "creditNote": "Dobropis, {date} · {tax}, vrátené na kartu",
+      "pdfCreditNote": "PDF dobropisu {number}",
+      "ledger": {
+        "paymentFor": "Platba za {test}",
+        "topupDev": "Dobitie cez lokálneho vývojárskeho poskytovateľa",
+        "topup": "Dobitie",
+        "hold": "Cena zablokovaná pre test",
+        "releaseGrace": "Blokácia uvoľnená: {amount} z nej platí do {date}",
+        "release": "Blokácia uvoľnená",
+        "chargeStopped": "Strhnuté za prácu vykonanú pred zastavením testu",
+        "charge": "Strhnuté za test",
+        "clean": "Čistý výsledok: poplatok vrátený",
+        "expiry": "Nevyužitý kredit prepadol po 42 dňoch",
+        "refundDispute": "Odobraté pre reklamáciu karty",
+        "refundProvider": "Vrátené na kartu poskytovateľom platieb",
+        "refundRemoved": "Nevyužitý kredit odstránený",
+        "refund": "Vrátené na kartu",
+        "refundFailed": "Vrátenie sa nepodarilo odoslať: kredit vrátený",
+        "disputeWon": "Reklamácia karty uzavretá vo váš prospech: kredit vrátený",
+        "adjustmentReason": "Úprava podporou: {reason}",
+        "adjustment": "Úprava podporou",
+        "payment": {
+          "partlyRefunded": "Zaplatené, čiastočne vrátené",
+          "paid": "Zaplatené",
+          "refunded": "Vrátené",
+          "pending": "Ešte nezaplatené",
+          "cancelled": "Zrušené",
+          "expired": "Vypršané, nezaplatené",
+          "notCompleted": "Nedokončené"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Zadajte sumu aspoň {min}.",
+        "errorMax": "Jedno dobitie môže byť najviac {max}.",
+        "cleanText": "Keď test skončí s čistým výsledkom, ponecháme si nižšiu z cien testu a {keep} a zvyšok vrátime na váš zostatok. Kredit nad {review} pred pridaním skontroluje náš tím.",
+        "topup": "Dobitie je nepovinné: pridajte kredit od {min} bez DPH a testy sa spúšťajú z neho. Každé dobitie môžete využiť 42 dní. Čo z neho potom zostane, vyprší."
+      },
+      "lotSource": {
+        "stripe": "Platba kartou",
+        "dev": "Dev",
+        "mock": "Test",
+        "clean_credit": "Kredit za čistý výsledok",
+        "refund_reversal": "Vrátenie zrušené",
+        "dispute_won": "Spor vyhraný",
+        "adjustment": "Úprava"
+      },
+      "entryKind": {
+        "TOPUP": "Dobitie",
+        "HOLD": "Blokácia",
+        "CHARGE": "Stiahnutie",
+        "RELEASE": "Uvoľnenie",
+        "CLEAN_CREDIT": "Kredit za čistý výsledok",
+        "REFUND": "Vrátenie peňazí",
+        "EXPIRY": "Vypršanie",
+        "ADJUSTMENT": "Úprava"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Zadajte názov domény, napríklad example.com.",
+        "invalid": "Toto nie je platný názov domény. Zadajte ho v tvare example.com.",
+        "port": "Zadajte doménu bez portu. Testy používajú HTTPS na štandardnom porte.",
+        "ip": "IP adresy sa neprijímajú. Zadajte názov domény.",
+        "single-label": "Zadajte celý názov domény, napríklad example.com.",
+        "local": "Lokálne a interné názvy sa neprijímajú. Zadajte verejnú doménu.",
+        "suffix": "Toto je verejná prípona, ktorú zdieľa veľa webov, nie vaša vlastná doména. Zadajte svoju vlastnú doménu.",
+        "government": "Vládne a vojenské domény sa neprijímajú.",
+        "too-long": "Tento názov hostiteľa je príliš dlhý.",
+        "private": "Tento host smeruje na súkromnú alebo rezervovanú adresu. Overiť a otestovať možno len weby na verejnej adrese. Nasmerujte doménu a jej tvar s www na verejnú adresu a skúste to znova.",
+        "limit": "Tento účet dosiahol maximum 50 domén. Odstráňte doménu, ktorú už nepotrebujete, aby sa uvoľnilo miesto.",
+        "limit-rows": "Tento účet pridal a odstránil priveľa domén. Kontaktujte podporu a uvoľníme miesto.",
+        "in-use": "Táto doména má test, ktorý je v poradí, prebieha alebo čaká. Zrušte ho alebo počkajte, kým skončí, a potom doménu odstráňte.",
+        "domain": "Táto doména nie je vo vašom účte.",
+        "method": "Tento spôsob overenia nie je k dispozícii.",
+        "host": "Tento názov hostiteľa sa už neprijíma. Ak si myslíte, že ide o chybu, kontaktujte podporu.",
+        "rate": "Priveľa pokusov v krátkom čase. Počkajte pár minút a skúste to znova.",
+        "lookup": "V DNS sme to teraz nedokázali vyhľadať. Nič sa nerozhodlo. Skúste to znova o minútu.",
+        "no-address": "Tento host nemá v DNS žiadnu adresu, takže nie je čo kontrolovať. Použite namiesto toho DNS záznam alebo rolovú schránku.",
+        "https-refused": "K webu sme sa nedokázali pripojiť cez HTTPS, ani na doméne, ani na jej tvare s www. Súbor a meta značka potrebujú web, ktorý odpovedá cez HTTPS s platným certifikátom. Ak web nemá HTTPS, použite DNS záznam.",
+        "https-timeout": "Web neodpovedal cez HTTPS včas, ani na doméne, ani na jej tvare s www. Ak web nemá HTTPS alebo našu požiadavku blokuje firewall, použite DNS záznam.",
+        "unreachable": "Web sme cez HTTPS nedokázali zastihnúť. Ak web nemá HTTPS, použite DNS záznam.",
+        "tls": "HTTPS certifikát webu nebol prijatý, preto sme ho nemohli skontrolovať. Opravte certifikát alebo použite DNS záznam.",
+        "redirect": "Web presmerúva na adresu, ktorú nesledujeme. Sledujeme len presmerovania na rovnaký host alebo jeho tvar s www, cez HTTPS na štandardnom porte.",
+        "redirect-insecure": "Web presmerúva na adresu bez HTTPS. Sledujeme len presmerovania, ktoré zostávajú na HTTPS.",
+        "redirect-many": "Web presmerúva viac ako trikrát za sebou. Tam sa zastavíme.",
+        "redirect-bad": "Web odpovedal presmerovaním, ktoré neuvádza adresu, ktorú vieme prečítať.",
+        "server": "Web odpovedal chybou servera. Nič sa nerozhodlo. Skúste to znova o minútu.",
+        "dns-missing": "Pod týmto názvom sme zatiaľ nenašli žiadny TXT záznam. Zmeny v DNS môžu chvíľu trvať. Hodnota zostáva rovnaká, takže to môžete skontrolovať neskôr.",
+        "dns-mismatch": "Pod týmto názvom je TXT záznam, ale nie s vašou hodnotou. Skopírujte hodnotu presne tak, ako je zobrazená.",
+        "file-blocked": "Web odmietol našu požiadavku na súbor. Pravdepodobne nás odmieta firewall alebo ochrana proti botom. Prepustite našu požiadavku alebo použite DNS záznam.",
+        "file-missing": "Web odpovedal, že na tejto adrese nie je žiadny súbor. Musí byť dostupný cez HTTPS so stavom 200.",
+        "file-status": "Web na našu požiadavku na súbor neodpovedal stavom 200.",
+        "file-mismatch": "Súbor sme našli, ale vaša hodnota v ňom nie je na samostatnom riadku.",
+        "meta-blocked": "Web odmietol našu požiadavku na domovskú stránku. Pravdepodobne nás odmieta firewall alebo ochrana proti botom. Prepustite našu požiadavku alebo použite DNS záznam.",
+        "meta-status": "Domovská stránka neodpovedala stavom 200.",
+        "meta-missing": "V hlavičke domovskej stránky sme nenašli meta značku hackmywebsite-verification.",
+        "meta-mismatch": "Meta značku sme našli, ale jej obsah nie je vaša hodnota.",
+        "mailbox-invalid": "Zadajte jednu adresu schránky, napríklad security@ a za tým vašu doménu.",
+        "mailbox-role": "Kód môže ísť len na rolovú schránku: admin, administrator, hostmaster, postmaster, webmaster, security alebo abuse.",
+        "mailbox-host": "Schránka musí byť presne v tejto doméne.",
+        "mailbox-suppressed": "Na túto schránku nemôžeme poslať e-mail: predchádzajúca správa sa vrátila alebo bola nahlásená ako nevyžiadaná. Vyberte inú rolovú schránku alebo iný spôsob.",
+        "mailbox-provider": "Rolová schránka nie je pre túto doménu k dispozícii. Doména patrí poskytovateľovi pošty, kde schránka ako admin@ môže patriť komukoľvek. Použite DNS záznam, súbor na webe, meta značku alebo podpísané oprávnenie.",
+        "busy": "Táto doména sa v tej istej chvíli menila, preto sa žiadny kód neposlal. Skúste to znova.",
+        "send-cap": "Za poslednú hodinu ste pre túto doménu vyžiadali viacero kódov. Pred ďalšou žiadosťou počkajte.",
+        "host-cap": "Pre túto doménu bolo vyžiadaných priveľa kódov. Skúste to znova neskôr.",
+        "code-format": "Zadajte osem číslic z e-mailu.",
+        "no-code": "Pre túto doménu nie je žiadny otvorený kód. Vyžiadajte si nový.",
+        "code-expired": "Platnosť kódu vypršala. Vyžiadajte si nový.",
+        "code-wrong": "Tento kód nie je správny.",
+        "code-locked": "Priveľa nesprávnych kódov. Tento kód je zablokovaný. Vyžiadajte si nový.",
+        "code-wrong-paused": "Tento kód nie je správny. Pre túto doménu bolo zadaných priveľa nesprávnych kódov, preto sú kódy na schránku pozastavené.",
+        "mailbox-paused": "Žiadny kód sa neposlal: kódy na schránku sú pre túto doménu pozastavené.",
+        "code-paused": "Kód sa neoveroval: kódy na schránku sú pre túto doménu pozastavené.",
+        "mailbox-off": "Žiadny kód sa neposlal: kódy na schránku sú pre túto doménu vypnuté.",
+        "code-off": "Kód sa neoveroval: kódy na schránku sú pre túto doménu vypnuté.",
+        "mailbox-owner": "Kódy na schránku môže vypnúť alebo zapnúť len overený vlastník tejto domény alebo náš tím.",
+        "mailbox-staff-off": "Náš tím vypol kódy na schránku pre túto doménu. Ak ich chcete znova zapnúť, kontaktujte podporu.",
+        "open": "Podpísané oprávnenie pre túto doménu už čaká na kontrolu.",
+        "cap": "Pre túto doménu bolo dnes nahraných viacero dokumentov. Skúste to znova zajtra.",
+        "confirm": "Zaškrtnite políčko a potvrďte, že podpisujúci môže testovanie povoliť.",
+        "doc-missing": "Vyberte podpísaný dokument na nahranie.",
+        "doc-size": "Dokument je väčší ako 10 MB.",
+        "doc-type": "Nahrajte podpísaný dokument ako súbor PDF, PNG alebo JPG.",
+        "signer-name": "Zadajte celé meno podpisujúceho.",
+        "signer-title": "Zadajte pracovnú pozíciu podpisujúceho.",
+        "signer-organisation": "Zadajte organizáciu, za ktorú podpisujúci podpisuje.",
+        "signer-email": "Zadajte jednu pracovnú e-mailovú adresu podpisujúceho.",
+        "signer-phone": "Zadajte telefónne číslo podpisujúceho, číslice s nepovinným + na začiatku.",
+        "upload": "Nahraný súbor sa nepodarilo prečítať. Skúste to znova.",
+        "origin": "Táto požiadavka neprišla z tohto webu.",
+        "generic": "To sa nepodarilo. Skúste to znova."
+      },
+      "notices": {
+        "added": "Doména pridaná. Vyberte, ako chcete preukázať kontrolu.",
+        "exists": "Táto doména už je vo vašom účte.",
+        "verified": "Doména overená. Môžete ju vybrať v novom teste.",
+        "verified-resumed": "Doména overená. Každý test, ktorý čakal na tento dôkaz, je späť v poradí, na svojom pôvodnom mieste.",
+        "sent": "Kód je na ceste. Vyprší po 15 minútach.",
+        "queued": "Kód čaká na odoslanie, ale náš poskytovateľ pošty ho zatiaľ neprijal. Ak nepríde do pár minút, vyžiadajte si nový.",
+        "submitted": "Dokument prijatý. Náš tím ho skontroluje a keď sa rozhodne, dostanete upozornenie a e-mail.",
+        "switched-off": "Kódy na schránku sú pre túto doménu vypnuté. Nikto preň nedostane kód, v žiadnom účte, kým ich znova nezapnete.",
+        "switched-on": "Kódy na schránku sú pre túto doménu znova zapnuté.",
+        "removed": "Doména odstránená. Jej dôkazy vlastníctva a záznamy o oprávnení skorších testov uchovávame. Kedykoľvek ju môžete pridať znova."
+      },
+      "methods": {
+        "dns": "DNS záznam",
+        "file": "Súbor na webe",
+        "meta": "Meta značka",
+        "email": "Rolová schránka",
+        "manual": "Podpísané oprávnenie",
+        "dev": "Lokálny vývoj",
+        "unknown": "Neznámy spôsob"
+      },
+      "phrases": {
+        "dns": "DNS záznamom",
+        "file": "súborom na webe",
+        "meta": "meta značkou",
+        "email": "rolovou schránkou",
+        "manual": "podpísaným oprávnením",
+        "dev": "lokálnym vývojárskym prepínačom",
+        "unknown": "neznámym spôsobom"
+      },
+      "state": {
+        "verified": "Overená",
+        "pending": "Neoverená",
+        "review": "Na kontrole",
+        "rejected": "Zamietnutá",
+        "expired": "Vypršala",
+        "revoked": "Odvolaná",
+        "removed": "Odstránená"
+      },
+      "eyebrow": "Vlastníctvo",
+      "title": "Vaše domény.",
+      "intro": "Testujeme len to, o čom preukážete, že je vaše. Kontrolu nad doménou preukážete raz, DNS záznamom, súborom na webe, meta značkou, rolovou schránkou alebo podpísaným oprávnením. Dôkaz platí 90 dní.",
+      "explainer": {
+        "title": "Päť spôsobov, ako preukázať kontrolu",
+        "dns": "Pridajte TXT záznam na _hackmywebsite.<vaša doména>. Najlepšie, ak spravujete DNS. Zmeny sa môžu prejaviť až po chvíli.",
+        "file": "Sprístupnite malý textový súbor na /.well-known/hackmywebsite-verification.txt. Najlepšie, ak môžete na web nasadzovať.",
+        "meta": "Vložte jednu meta značku do hlavičky domovskej stránky. Najlepšie, ak môžete upraviť šablónu stránky, ale nie server.",
+        "email": "Pošleme osemmiestny kód na rolovú schránku domény, napríklad security@ alebo admin@. Kód vyprší po 15 minútach.",
+        "manual": "Nahrajte podpísané vyhlásenie, keď iné spôsoby nie sú možné. Náš tím pred schválením overí podpisujúceho.",
+        "note": "Prečo sa pýtame: testovanie webu, ktorý nemáte pod kontrolou, je útok, nie test. Stačí jeden dôkaz. Pokrýva presný názov hostiteľa a jeho tvar s www; iné subdomény sú samostatné domény. Hodnota na zverejnenie sa sama nemení, takže sa k nej môžete kedykoľvek vrátiť. DNS záznam, súbor alebo meta značku nechajte na mieste: pri spustení testu ich hľadáme znova."
+      },
+      "listLabel": "Domény vo vašom účte",
+      "emptyTitle": "Zatiaľ žiadne domény",
+      "emptyText": "Pridajte doménu, ktorú chcete otestovať. Potom si vyberiete, ako preukážete kontrolu.",
+      "validUntil": "{method} · platí do {date}",
+      "daysLeft": "({count, plural, one {zostáva # deň} few {zostávajú # dni} many {zostáva # dňa} other {zostáva # dní}})",
+      "expiredOn": "Vypršala {date}. Na spustenie nových testov ju znova overte.",
+      "expired": "Vypršala. Na spustenie nových testov ju znova overte.",
+      "revoked": "Odvolaná naším tímom. Môžete ju znova overiť.",
+      "inReview": "Podpísané oprávnenie čaká na kontrolu.",
+      "notVerified": "Zatiaľ neoverená.",
+      "waitingRuns": "{count, plural, one {# test čaká} few {# testy čakajú} many {# testu čaká} other {# testov čaká}}, kým sa táto doména znova overí.",
+      "proofAndRenewal": "Dôkaz a obnovenie",
+      "verifyThis": "Overiť túto doménu",
+      "verifyAgain": "Overiť znova",
+      "addTitle": "Pridať doménu",
+      "domainOrUrl": "Doména alebo URL",
+      "addButton": "Pridať doménu",
+      "addNote": "Pridaním domény sa nič nespustí. Prijímame len verejné názvy domén: žiadne IP adresy, žiadne interné názvy, žiadne vládne ani vojenské domény.",
+      "openAssessment": "Otvoriť test",
+      "assessmentN": "Test {n}",
+      "checkNow": "Skontrolovať teraz",
+      "lastCheck": "Skontrolované {count, plural, one {# raz} few {# razy} many {# razu} other {# razy}}. Posledný výsledok: {result}",
+      "received": "Čo sme dostali: {detail}",
+      "evidence": {
+        "dns": "TXT záznam {name} obsahoval vašu hodnotu.",
+        "file": "Súbor na {url} obsahoval vašu hodnotu.",
+        "meta": "Domovská stránka na {url} mala vo svojej hlavičke vašu meta značku.",
+        "email": "Kód, ktorý sme poslali na {mailbox}, bol zadaný.",
+        "manual": "Podpísal {name}, {title} v {organisation}, a schválil náš tím.",
+        "dev": "Prijaté bez dôkazu na lokálnom vývojárskom systéme.",
+        "yourSite": "váš web",
+        "aRoleMailbox": "rolovú schránku",
+        "theSigner": "podpisujúci"
+      },
+      "panel": {
+        "label": "Overenie {host}",
+        "domain": "Doména",
+        "proven": "Preukázané {phrase}. Platí do {date}. Pokrýva {host} a www.{host}.",
+        "expiredOn": "Overenie vypršalo {date}. Nové testy pre túto doménu sa nemôžu spustiť, kým ju znova neoveríte.",
+        "expired": "Overenie vypršalo. Nové testy pre túto doménu sa nemôžu spustiť, kým ju znova neoveríte.",
+        "revokedReason": "Náš tím overenie odvolal. Dôvod: {reason} Doménu môžete znova overiť nižšie.",
+        "revoked": "Náš tím overenie odvolal. Doménu môžete znova overiť nižšie.",
+        "manualOpen": "Vaše podpísané oprávnenie čaká na kontrolu. Medzitým môžete použiť aj iný spôsob.",
+        "notVerified": "Zatiaľ neoverená. Nižšie vyberte jeden spôsob. Stačí jeden dôkaz.",
+        "chooseMethod": "Vyberte spôsob",
+        "fresh90": "Nový dôkaz pridá nových 90 dní odo dňa, keď uspeje.",
+        "methods": "Spôsoby overenia"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# test pre túto doménu čaká na platný dôkaz. Overte doménu a vráti sa na svoje miesto v poradí.} few {# testy pre túto doménu čakajú na platný dôkaz. Overte doménu a vrátia sa na svoje miesto v poradí.} many {# testu pre túto doménu čaká na platný dôkaz. Overte doménu a vrátia sa na svoje miesto v poradí.} other {# testov pre túto doménu čaká na platný dôkaz. Overte doménu a vrátia sa na svoje miesto v poradí.}} Test, ktorý čaká dlhšie ako {days} dní, sa zruší a nič sa zaň nestrhne.",
+        "resumed": "{count, plural, one {# test, ktorý čakal na tento dôkaz, je späť v poradí, na svojom pôvodnom mieste.} few {# testy, ktoré čakali na tento dôkaz, sú späť v poradí, na svojich pôvodných miestach.} many {# testu, ktoré čakali na tento dôkaz, je späť v poradí, na svojich pôvodných miestach.} other {# testov, ktoré čakali na tento dôkaz, je späť v poradí, na svojich pôvodných miestach.}}",
+        "cancelled": "{count, plural, one {# test pre túto doménu bol zrušený, keď bolo overenie odvolané. Nič sa nestrhlo a to, čo bolo preň zablokované, je späť na vašom zostatku.} few {# testy pre túto doménu boli zrušené, keď bolo overenie odvolané. Nič sa nestrhlo a to, čo bolo pre ne zablokované, je späť na vašom zostatku.} many {# testu pre túto doménu bolo zrušených, keď bolo overenie odvolané. Nič sa nestrhlo a to, čo bolo pre ne zablokované, je späť na vašom zostatku.} other {# testov pre túto doménu bolo zrušených, keď bolo overenie odvolané. Nič sa nestrhlo a to, čo bolo pre ne zablokované, je späť na vašom zostatku.}}",
+        "stopping": "{count, plural, one {# test, ktorý prebiehal pri odvolaní overenia, sa zastavuje. Nič sa zaň nestrháva a to, čo je preň zablokované, sa po zastavení vráti na váš zostatok.} few {# testy, ktoré prebiehali pri odvolaní overenia, sa zastavujú. Nič sa za ne nestrháva a to, čo je pre ne zablokované, sa po ich zastavení vráti na váš zostatok.} many {# testu, ktoré prebiehali pri odvolaní overenia, sa zastavuje. Nič sa za ne nestrháva a to, čo je pre ne zablokované, sa po ich zastavení vráti na váš zostatok.} other {# testov, ktoré prebiehali pri odvolaní overenia, sa zastavuje. Nič sa za ne nestrháva a to, čo je pre ne zablokované, sa po ich zastavení vráti na váš zostatok.}}"
+      },
+      "proof": {
+        "title": "Zaznamenaný dôkaz",
+        "method": "Spôsob",
+        "verified": "Overené",
+        "validUntil": "Platí do",
+        "account": "Účet",
+        "covers": "Pokrýva",
+        "coversValue": "{host} a www.{host}",
+        "reference": "Referencia",
+        "givenUp": "Zrušené {date}, keď bola doména odstránená z vášho účtu.",
+        "withdrawn": "Odvolané naším tímom {date}."
+      },
+      "dns": {
+        "intro": "Pridajte tento TXT záznam tam, kde spravujete DNS pre {host}.",
+        "type": "Typ",
+        "name": "Názov",
+        "value": "Hodnota",
+        "noteBefore": "Niektorí poskytovatelia pridávajú doménu sami. V takom prípade zadajte ako názov len",
+        "noteAfter": ". Zmeny v DNS sa môžu prejaviť až po chvíli. Hodnota sa nikdy sama nezmení, takže môžete túto stránku opustiť a skontrolovať to neskôr. Záznam nechajte na mieste: pri spustení testu ho hľadáme znova."
+      },
+      "file": {
+        "intro": "Vytvorte textový súbor, ktorý obsahuje presne tento riadok:",
+        "serve": "a sprístupnite ho cez HTTPS na tejto adrese:",
+        "note": "Adresa musí odpovedať stavom 200. Sledujeme presmerovanie na tvar s www rovnakého hostu a žiadne iné presmerovanie. Keď {host} cez HTTPS vôbec neodpovedá, súbor načítame z www.{host}. Súbor nechajte na mieste: pri spustení testu ho načítame znova."
+      },
+      "meta": {
+        "intro": "Pridajte túto značku do hlavičky domovskej stránky na {url}",
+        "note": "Značka musí byť priamo v hlavičke. Značka v tele stránky, v komentári alebo v skripte sa nepočíta. Keď {host} cez HTTPS vôbec neodpovedá, prečítame domovskú stránku www.{host}. Nechajte ju na mieste: pri spustení testu stránku načítame znova."
+      },
+      "email": {
+        "offStaff": "Náš tím vypol kódy na schránku pre {host}. Nikto pre túto doménu nedostane kód, v žiadnom účte. Overte namiesto toho DNS, súborom alebo meta značkou.",
+        "offOwner": "Kódy na schránku sú pre {host} vypnuté. Nikto pre túto doménu nedostane kód, v žiadnom účte, kým ich overený vlastník znova nezapne. Overte namiesto toho DNS, súborom alebo meta značkou.",
+        "paused": "Kódy na schránku sú pozastavené do {time}. Overte namiesto toho DNS, súborom alebo meta značkou.",
+        "pauseEnds": "Pozastavenie končí {date}.",
+        "intro": "Pošleme osemmiestny kód na jednu rolovú schránku v {host}: {mailboxes}. Žiadna iná adresa ho nemôže dostať. E-mail uvádza váš účet ({account}) a hovorí, že kód oprávňuje bezpečnostné testovanie {host}.",
+        "send": "Poslať kód",
+        "codeSent": "Kód odišiel na {mailbox} {sent}. Vyprší {expires}. Využité pokusy: {used} z {max}.",
+        "theMailbox": "schránku",
+        "rules": "Kód vyprší po {ttl} minútach a po {max} nesprávnych pokusoch sa zablokuje. Nový kód nahradí predchádzajúci. {wrong} nesprávnych kódov pre túto doménu do 24 hodín, v akomkoľvek účte, pozastaví kódy na schránku na {pause} minút.",
+        "codeLabel": "Kód z e-mailu",
+        "verify": "Overiť",
+        "switchTitle": "Kódy na schránku pre túto doménu",
+        "switchOffText": "Ako overený vlastník môžete vypnúť kódy na schránku pre {host}. Potom nikto pre túto doménu nedostane kód, v žiadnom účte, kým ich znova nezapnete. DNS záznam, súbor a meta značka fungujú ďalej.",
+        "switchOff": "Vypnúť kódy na schránku",
+        "switchedOffOwner": "Vypnuté {date}. Keď ich znova zapnete, každý účet, ktorý má {host}, si môže znova vyžiadať kód, v rámci bežných limitov.",
+        "switchOn": "Zapnúť kódy na schránku",
+        "switchedOffStaff": "Vypnuté naším tímom {date}. Znova ich môže zapnúť len náš tím: kontaktujte podporu."
+      },
+      "manual": {
+        "intro": "Pre hostiteľov, kde DNS záznam, súbor ani rolová schránka nie sú možné. Osoba, ktorá môže povoliť bezpečnostné testovanie {host}, podpíše vyhlásenie, vy ho nahráte a náš tím pred rozhodnutím overí podpisujúceho cez samostatný kanál. Trvá to dlhšie ako iné spôsoby.",
+        "waiting": "Čaká na kontrolu",
+        "uploaded": "Nahrané {date}: {file} ({size}), podpísal {signer}. Keď sa rozhodne, dostanete upozornenie a e-mail.",
+        "rejected": "Posledný dokument nebol prijatý",
+        "download": "Stiahnite si vyhlásenie",
+        "downloadAfter": "pre {host}. Uvádza váš účet a nesie referenciu, ktorá patrí k tejto doméne.",
+        "step2": "Nechajte ho podpísať osobou, ktorá môže testovanie povoliť, s menom, pozíciou, organizáciou, pracovným e-mailom a telefónom.",
+        "step3": "Nahrajte sken alebo fotografiu podpísaného vyhlásenia (PDF, PNG alebo JPG, najviac 10 MB) s rovnakými údajmi.",
+        "signerName": "Meno podpisujúceho",
+        "signerTitle": "Pracovná pozícia",
+        "organisation": "Organizácia",
+        "signerEmail": "Pracovný e-mail podpisujúceho",
+        "signerPhone": "Telefón podpisujúceho",
+        "document": "Podpísané vyhlásenie",
+        "confirm": "Potvrdzujem, že podpisujúci môže povoliť bezpečnostné testovanie {host}, a rozumiem, že váš tím podpisujúceho kontaktuje, aby to overil.",
+        "upload": "Nahrať na kontrolu"
+      },
+      "devVerify": "Overiť bez dôkazu (len lokálny vývoj)",
+      "remove": {
+        "title": "Odstrániť túto doménu",
+        "offer": "Odstráňte {host} zo svojho účtu, keď ho už nepotrebujete. Najprv budete požiadaný o potvrdenie. Čo bolo preukázané a povolené, zostáva v záznamoch.",
+        "button": "Odstrániť doménu",
+        "blocked": "{count, plural, one {{host} nemožno odstrániť, kým je preň # test v poradí, prebieha alebo čaká na dôkaz. Zrušte ho alebo počkajte, kým skončí, a potom doménu odstráňte.} few {{host} nemožno odstrániť, kým sú preň # testy v poradí, prebiehajú alebo čakajú na dôkaz. Zrušte ich alebo počkajte, kým skončia, a potom doménu odstráňte.} many {{host} nemožno odstrániť, kým je preň # testu v poradí, prebieha alebo čaká na dôkaz. Zrušte ich alebo počkajte, kým skončia, a potom doménu odstráňte.} other {{host} nemožno odstrániť, kým je preň # testov v poradí, prebieha alebo čaká na dôkaz. Zrušte ich alebo počkajte, kým skončia, a potom doménu odstráňte.}}",
+        "keep": "Ponechať doménu",
+        "confirmButton": "Odstrániť {host}",
+        "confirmTitle": "Odstrániť {host} z vášho účtu?",
+        "confirmText": "Doména zmizne z vášho zoznamu a uvoľní svoje miesto: účet môže mať {max} domén. Jej overenie teraz končí, takže pre ňu nemožno spustiť nový test. Dôkazy vlastníctva a záznamy o oprávnení skorších testov uchovávame, pretože ukazujú, kto povolil ktorý test. Doménu môžete neskôr pridať znova a overiť ju ešte raz, s novou hodnotou na zverejnenie."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "ČAKÁ NA OVERENIE",
+      "QUEUED": "V PORADÍ",
+      "RUNNING": "PREBIEHA",
+      "REPORTING": "PRÍPRAVA SPRÁVY",
+      "COMPLETE": "DOKONČENÝ",
+      "PARTIAL": "ČIASTOČNÝ",
+      "INCONCLUSIVE": "NEPRESVEDČIVÝ",
+      "FAILED": "ZLYHAL",
+      "CANCELLED": "ZRUŠENÝ",
+      "REFUNDED": "VRÁTENÝ"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Overte doménu",
+          "text": "Preukážte kontrolu nad webom DNS záznamom, súborom, meta značkou, rolovou schránkou alebo podpísaným oprávnením. Stačí jeden dôkaz."
+        },
+        "key": {
+          "title": "Nastavte si heslo k správam",
+          "text": "Vaša záverečná správa sa zapečatí týmto kľúčom. Bez neho správu nikto neotvorí, ani my."
+        },
+        "start": {
+          "title": "Spustite test",
+          "text": "Vyberte hĺbku a strop rozpočtu. Kým agenti pracujú, dostávate priebežné správy."
+        }
+      },
+      "overview": "Prehľad",
+      "welcome": "Vitajte späť, {name}.",
+      "welcomeAnon": "Vitajte späť.",
+      "intro": "Váš zostatok, overené domény a testy na jednom mieste.",
+      "introNew": " Ste tu nový? Nasledujúce kroky spustia váš prvý test.",
+      "startAssessment": "Spustiť test",
+      "stats": {
+        "available": "Dostupný zostatok",
+        "held": "Blokované: {amount}",
+        "noHold": "Žiadna aktívna blokácia",
+        "domains": "Overené domény",
+        "domainsNote": "dôkaz vlastníctva uložený",
+        "completed": "Dokončené testy",
+        "completedNote": "dostupné záverečné správy",
+        "active": "Aktívne testy",
+        "activeNote": "v poradí alebo prebieha"
+      },
+      "recent": "Nedávne testy",
+      "recentNote": "Priebežné správy a zapečatené správy.",
+      "viewAll": "Zobraziť všetko",
+      "empty": "Zatiaľ žiadne testy",
+      "emptyBody": "Overte doménu a potom si vyberte Rýchly sken, Pentest alebo Deep test. Test sa spustí zo zostatku alebo zaň zaplatíte pri platbe.",
+      "choosePackage": "Vybrať balík",
+      "freeRetest": "bezplatný opakovaný test",
+      "briefings": "{count, plural, one {# priebežná správa} few {# priebežné správy} many {# priebežnej správy} other {# priebežných správ}}",
+      "notifications": "Upozornenia",
+      "all": "Všetky",
+      "noNotifications": "Zatiaľ nič. Upozorníme vás, keď sa test spustí a keď bude pripravená priebežná správa.",
+      "gettingStarted": "Začíname",
+      "gettingStartedBody": "Tri kroky od registrácie po zapečatenú správu. Testujeme len to, o čom preukážete, že je vaše, a záverečnú správu otvoríte len vy.",
+      "doneOf": "Hotovo {done} z {total}",
+      "step": "Krok {n}",
+      "stepDone": " · hotovo",
+      "stepNext": " · ďalší",
+      "doNow": "Urobte to teraz",
+      "open": "Otvoriť"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "požiadané o zastavenie",
+        "held": "pozastavené na kontrolu",
+        "parked": "znova overte doménu",
+        "blockedKey": "na spustenie nastavte heslo k správam",
+        "blockedProof": "overuje sa dôkaz domény",
+        "position": "pozícia {position} z {total}",
+        "offline": "{place} · skener je offline",
+        "eta": "{place} · začne približne o {eta}",
+        "next": "{place} · začne ako ďalší"
+      },
+      "eyebrow": "Testy",
+      "title": "Všetky testy na jednom mieste.",
+      "intro": "Pozícia v poradí, živé zistenia a zapečatené správy. Otvorte test a sledujte roj pri práci.",
+      "new": "Nový test",
+      "explainer": {
+        "title": "Čo sa deje s testom",
+        "queued": {
+          "title": "V poradí",
+          "text": "Čaká na pracovný server, v poradí podľa príchodu. Vidíte svoju pozíciu a odhadovaný začiatok a pri prvom spustení vás upozorníme."
+        },
+        "running": {
+          "title": "Prebieha",
+          "text": "Agenti mapujú, skúšajú a dokazujú. Priebežnú správu dostanete vždy, keď sa využije časť rozpočtu."
+        },
+        "reporting": {
+          "title": "Príprava správy",
+          "text": "Zistenia sa overia voči dôkazom, potom sa správa napíše a zapečatí vaším kľúčom."
+        },
+        "complete": {
+          "title": "Dokončený",
+          "text": "Pošleme vám e-mailom 48-hodinový doručovací kód. Správa z Deep testu sa uvoľní až po tom, čo človek z nášho tímu skontroluje jej zistenia."
+        }
+      },
+      "empty": "Zatiaľ žiadne testy",
+      "emptyBody": "Na spustenie si dobite zostatok, overte doménu a nastavte heslo k správam. Zaujíma vás, čo dostanete? Najprv si prečítajte ukážkovú správu.",
+      "start": "Spustiť test",
+      "sampleReport": "Ukážková správa",
+      "col": {
+        "target": "Cieľ",
+        "depth": "Hĺbka",
+        "budget": "Rozpočet",
+        "updates": "Aktualizácie",
+        "status": "Stav",
+        "started": "Spustený"
+      },
+      "freeRetest": "bezplatný opakovaný test",
+      "notStarted": "nespustený"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Vyberte balík.",
+        "consent": "Na zaradenie testu do poradia zaškrtnite políčko s oprávnením.",
+        "consent-deep": "Test Deep potrebuje váš výslovný súhlas s testami, ktoré menia dáta. Zaškrtnite aj druhé políčko.",
+        "statement": "Text oprávnenia sa zmenil, kým bola táto stránka otvorená. Prečítajte si ho znova a potvrďte.",
+        "balance": "Váš dostupný zostatok už nepokrýva tento balík. Vyberte ho znova a zaplaťte zaň pri platbe.",
+        "domain": "Vyberte jednu zo svojich overených domén.",
+        "expired": "Dôkaz vlastníctva tejto domény vypršal. Najprv doménu znova overte.",
+        "key": "Najprv nastavte heslo k správam. Záverečná správa sa zapečatí týmto kľúčom.",
+        "hold": "Tento účet sa preveruje. Kým sa preverovanie neuzavrie, nový test nemôžete zaradiť do poradia.",
+        "hold-domain": "Táto doména sa preveruje. Kým sa preverovanie neuzavrie, nový test pre ňu nemôžete zaradiť do poradia.",
+        "rate": "Priveľa pokusov o test. Skúste to znova neskôr.",
+        "failed": "Test sa nepodarilo zaradiť do poradia a nič sa nezablokovalo. Skúste to znova.",
+        "checkout": "Platbu sa nám nepodarilo spustiť. Nič sa nestrhlo. Skúste to znova o chvíľu.",
+        "payments": "Platby teraz nie sú k dispozícii. Nič sa nestrhlo.",
+        "deletion": "Váš účet je naplánovaný na zmazanie, takže nový test nemožno zaradiť do poradia. Najprv zrušte zmazanie na stránke Účet.",
+        "generic": "Skontrolujte formulár a skúste to znova."
+      },
+      "ready": "pripravené",
+      "needed": "potrebné",
+      "eyebrow": "Nový test",
+      "title": "Vyberte balík.",
+      "intro": "Jedna pevná cena za test, bez DPH. Keď váš zostatok pokryje cenu, test sa spustí z neho. Inak za tento test zaplatíte pri platbe a spustí sa hneď po potvrdení platby, s vlastnou faktúrou. Záverečná správa sa zapečatí vaším kľúčom.",
+      "seeReport": "Pozrite sa, ako vyzerá správa.",
+      "reviewBody": "Testy, ktoré ste zaradili predtým, si počas čakania ponechajú svoje miesto v poradí aj blokáciu a medzitým sa za ne nič nestrhne. Otázky k preverovaniu:",
+      "needsTwo": "Pred spustením testu sú potrebné dve veci. Každá vás chráni: kontrola domény zabezpečí, že nikto nemôže nasmerovať roj na web, ktorý nie je jeho, a heslo k správam znamená, že záverečnú správu otvoríte len vy.",
+      "reqDomain": {
+        "title": "Overená doména",
+        "text": "Cieľ potrebuje doménu s platným dôkazom vlastníctva.",
+        "action": "Overiť doménu"
+      },
+      "reqKey": {
+        "title": "Heslo k správam",
+        "text": "Správa sa pred uložením zapečatí vaším kľúčom. Bez kľúča ju nie je čím zapečatiť.",
+        "action": "Nastaviť heslo"
+      },
+      "target": "1. Cieľ",
+      "targetNote": "Uvedené sú len domény s platným dôkazom vlastníctva. Dôkaz sa znova overí pri spustení testu, preto nechajte DNS záznam, súbor alebo meta značku na mieste, kým test neskončí.",
+      "domainReviewed": "Preveruje sa. Kým sa preverovanie neuzavrie, pre túto doménu nie je možný nový test.",
+      "proofUntil": "dôkaz platí do {date}",
+      "furtherNotice": "odvolania",
+      "package": "2. Balík",
+      "balance": "Váš zostatok: dostupné {amount}",
+      "packageNote1": "Rýchly sken zmapuje web a skontroluje ho požiadavkami len na čítanie. Pentest spustí celý roj bez zmeny dát. Deep test môže navyše dokázať dopad zmenou objektov, ktoré sám vytvorí, len s vaším výslovným súhlasom. Ceny sú bez DPH; kde sa uplatňuje DPH, Stripe ju pripočíta pri platbe.",
+      "packageNote2": "Dokončený test stojí svoju cenu, čistý výsledok najviac €50. Test, ktorý skončí predčasne alebo ktorý zastavíte, stojí vykonanú prácu, najviac jeho cenu. Čo test nevyužije, zostane na vašom zostatku, kým je tento kredit platný. Dátumy ukazuje stránka peňaženky.",
+      "packageNote3": "Pentest a Deep test zahŕňajú jeden bezplatný opakovaný test tej istej domény v rovnakom balíku, ktorý spustíte zo stránky dokončeného testu do {days} dní po jeho dokončení. Opakovaný test nič neblokuje a nič nestojí.",
+      "usually": "Po spustení zvyčajne {typical}",
+      "quote": "Vyžiadať cenovú ponuku",
+      "fifo": "Testy sa spracúvajú v poradí podľa príchodu.",
+      "nothingWaiting": "Momentálne nič nečaká.",
+      "waiting": "{count, plural, one {Pred novým testom je teraz # test} few {Pred novým testom sú teraz # testy} many {Pred novým testom je teraz # testu} other {Pred novým testom je teraz # testov}}.",
+      "afterQueue": "Po zaradení do poradia ukáže stránka testu vašu pozíciu a odhadovaný začiatok.",
+      "authorization": "3. Oprávnenie",
+      "authorizationNote": "Pri každom teste uchovávame záznam o tomto oprávnení: kto ho dal, kedy a pre akú doménu a balík.",
+      "fromBalance": "Spustiť za {price} zo zostatku",
+      "pay": "Zaplatiť {price} a spustiť",
+      "noPayments": "Platby teraz nie sú k dispozícii. Balík, ktorý váš zostatok pokryje, sa stále dá spustiť.",
+      "followLive": "Test môžete sledovať naživo. Hneď ako sa spustí, upozorníme vás."
+    },
+    "orders": {
+      "all": "Všetky testy",
+      "eyebrow": "Objednávka",
+      "meta": "{price}, bez DPH · objednané {date}",
+      "failedTitle": "Test sa nepodarilo spustiť.",
+      "failedBody": "Vaša platba {price} je na vašom zostatku. {reason} Keď sa to vyrieši, spustite test znova cez Nový test: spustí sa zo zostatku a znova neplatíte.",
+      "newAssessment": "Nový test",
+      "cancelledTitle": "Platba zrušená. Nič sa nestrhlo.",
+      "cancelledBody": "Žiadny test nebol zaradený do poradia. Balík si môžete znova vybrať, kedykoľvek budete chcieť.",
+      "paidTitle": "Vaša platba {price} prišla. Test sa zaraďuje do poradia.",
+      "paidRefresh": "Táto stránka sa obnovuje sama a presmeruje vás na test, hneď ako bude v poradí.",
+      "paidSlow": "Trvá to dlhšie, než by malo. Hneď ako bude test v poradí, dostanete upozornenie, a platba je medzitým bezpečne na vašom zostatku.",
+      "confirming": "Potvrdzujeme vašu platbu u poskytovateľa platieb. Táto stránka sa obnovuje sama.",
+      "stillWaiting": "Stále čakáme, kým poskytovateľ platieb túto platbu potvrdí. Hneď ako bude test v poradí, dostanete upozornenie. Pred potvrdením platby sa nič nestrhne.",
+      "finish": "Dokončiť platbu",
+      "notPaid": "Táto objednávka ešte nie je zaplatená. Nič sa nestrhlo."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "ČAKÁ NA OVERENIE",
+      "QUEUED": "V PORADÍ",
+      "RUNNING": "PREBIEHA",
+      "REPORTING": "PRÍPRAVA SPRÁVY",
+      "COMPLETE": "DOKONČENÝ",
+      "PARTIAL": "ČIASTOČNÝ",
+      "INCONCLUSIVE": "NEPRESVEDČIVÝ",
+      "FAILED": "ZLYHAL",
+      "CANCELLED": "ZRUŠENÝ",
+      "REFUNDED": "VRÁTENÝ"
+    },
+    "run": {
+      "measured": {
+        "none": "Nameraný zdroj: nenameraný.",
+        "label": "Nameraný zdroj:",
+        "matches": "(zhoduje sa s adresou pridelenou tomuto testu).",
+        "mismatch": "(nie je to adresa pridelená tomuto testu, preto bezpečnostná kontrola test zastavila).",
+        "unassigned": "(tomuto testu nebola pridelená žiadna adresa)."
+      },
+      "allowlist": {
+        "and": " a ",
+        "comma": ", ",
+        "noneBefore": "Rozsah adries, z ktorého prichádzajú naše skeny, zverejníme na",
+        "noneLink": "stránke hlásenia zneužitia",
+        "noneAfter": "pred spustením prvého ostrého testu. Dovtedy nie je čo povoliť.",
+        "originRun": "Naše skeny pre tento test prichádzajú z ",
+        "origin": "Naše skeny prichádzajú z ",
+        "allowlistRun": ". Povoľte {count, plural, one {tento rozsah} few {tieto rozsahy} many {tieto rozsahy} other {tieto rozsahy}} vo firewalle alebo WAF.",
+        "allowlist": ". Povoľte {count, plural, one {tento rozsah} few {tieto rozsahy} many {tieto rozsahy} other {tieto rozsahy}} vo firewalle alebo WAF ešte pred zaradením do poradia, aby sa test predčasne neprerušil.",
+        "usesBefore": "Tento test používa ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Kontrola odborníkom",
+        "chipAhead": "Po teste",
+        "chipWaiting": "Na kontrole",
+        "chipReleased": "Uvoľnené",
+        "ahead": "Keď tento Deep test skončí so správou, človek z nášho tímu skontroluje každé zistenie skôr, než vám správu uvoľníme. Keď sa uvoľní, dostanete správu.",
+        "waiting": "Človek z nášho tímu kontroluje zistenia tohto Deep testu skôr, než vám správu uvoľníme. Keď sa správa uvoľní, dostanete správu s kódom na jej otvorenie.",
+        "releasedOn": "Človek z nášho tímu skontroloval zistenia tohto Deep testu a uvoľnil správu {date}. Chcete si ju s nami prejsť?",
+        "released": "Človek z nášho tímu skontroloval zistenia tohto Deep testu a uvoľnil správu. Chcete si ju s nami prejsť?",
+        "call": "Naplánovať hovor o tejto správe"
+      },
+      "retest": {
+        "title": "Bezplatný opakovaný test",
+        "chipIncluded": "V cene",
+        "chipUsed": "Využitý",
+        "chipExpired": "Vypršal",
+        "moment": "{day} o {time} UTC",
+        "test": "test",
+        "of": "Toto je bezplatný opakovaný test vášho testu {test} pre {host}. Nič sa zaň neblokuje ani nestrháva, aj keď sa zruší alebo skončí predčasne, a je to jediný opakovaný test tohto testu.",
+        "ofCompleted": "Toto je bezplatný opakovaný test vášho testu {test} pre {host}, ktorý sa dokončil {date}. Nič sa zaň neblokuje ani nestrháva, aj keď sa zruší alebo skončí predčasne, a je to jediný opakovaný test tohto testu.",
+        "openOriginal": "Otvoriť pôvodný test",
+        "used": "Jediný bezplatný opakovaný test tohto testu bol spustený {date}. Test má jeden opakovaný test, aj keď sa zruší alebo skončí predčasne.",
+        "openRetest": "Otvoriť opakovaný test",
+        "expired": "Bezplatný opakovaný test tohto testu sa dal spustiť do {until}. Nový test pre {host} spustíte cez Nový test, za cenu jeho balíka.",
+        "available": "K tomuto testu {test} patrí jeden bezplatný opakovaný test: rovnaký balík na {host} ešte raz, napríklad na kontrolu vašich opráv. Nič sa neblokuje a nič sa nestrháva. Spustite ho pred {until}. Potrebuje platný dôkaz vlastníctva domény a znova vaše oprávnenie a je to jediný opakovaný test tohto testu.",
+        "blockedDomain": "Na spustenie opakovaného testu znova overte {host}: dôkaz vlastníctva domény teraz nie je platný.",
+        "verifyDomain": "Overiť doménu",
+        "blockedKey": "Na spustenie opakovaného testu nastavte heslo k správam: jeho správa sa zapečatí vaším kľúčom.",
+        "setPassphrase": "Nastaviť heslo",
+        "start": "Spustiť bezplatný opakovaný test",
+        "errors": {
+          "consent": "Na spustenie opakovaného testu zaškrtnite políčko s oprávnením.",
+          "consent-deep": "Opakovaný test Deep potrebuje váš výslovný súhlas s testami, ktoré menia dáta. Zaškrtnite aj druhé políčko.",
+          "statement": "Text oprávnenia sa zmenil, kým bola táto stránka otvorená. Prečítajte si ho znova a potvrďte.",
+          "rate": "Priveľa pokusov. Skúste to znova neskôr.",
+          "expired": "Dni na bezplatný opakovaný test tohto testu uplynuli.",
+          "not-included": "Tento test nemá bezplatný opakovaný test.",
+          "not-complete": "Bezplatný opakovaný test sa dá spustiť, keď sa tento test dokončí.",
+          "domain": "Doména tohto testu už vo vašom účte nie je overená. Najprv ju znova overte.",
+          "domain-expired": "Dôkaz vlastníctva tejto domény vypršal. Najprv doménu znova overte.",
+          "hold": "Tento účet sa preveruje. Kým sa preverovanie neuzavrie, opakovaný test nemôžete spustiť.",
+          "hold-domain": "Táto doména sa preveruje. Kým sa preverovanie neuzavrie, opakovaný test pre ňu nemôžete spustiť.",
+          "key": "Najprv nastavte heslo k správam. Záverečná správa sa zapečatí týmto kľúčom.",
+          "deletion": "Váš účet je naplánovaný na zmazanie, takže opakovaný test sa nemôže spustiť. Najprv zrušte zmazanie na stránke Účet.",
+          "failed": "Opakovaný test sa nepodarilo zaradiť do poradia a je stále k dispozícii. Skúste to znova.",
+          "unknown": "Opakovaný test sa nepodarilo spustiť. Skontrolujte stránku a skúste to znova."
+        }
+      },
+      "stopSentence": {
+        "hold": "Tento test sa pozastavuje na kontrolu naším oddelením pre zneužitia. Skener dostal pokyn zastaviť a test čaká v poradí, kým sa kontrola neuzavrie. Prerušený pokus sa neúčtuje.",
+        "stall": "Skener nevykazoval žiadny postup a dostal pokyn zastaviť. Test sa vráti do poradia a skúsi sa znova. Prerušený pokus sa neúčtuje.",
+        "timeout": "Tento test prekročil časový limit a dostal pokyn zastaviť. Ak skener včas odovzdá správu, dostanete čiastočný výsledok, inak test skončí bez poplatku.",
+        "other": "Bolo požiadané o zastavenie. Pracovný server dostal pokyn zastaviť a test skončí do desiatich minút."
+      },
+      "status": {
+        "heldRetest": "Tento opakovaný test je pozastavený na kontrolu naším oddelením pre zneužitia. Počas čakania sa neúčtuje.",
+        "held": "Tento test je pozastavený na kontrolu naším oddelením pre zneužitia. Ponecháva si blokáciu a počas čakania sa neúčtuje.",
+        "queued": "Čaká na pracovný server. Keď sa spustí, dostanete upozornenie.",
+        "queuedAgain": "Čaká na pracovný server. Test bol prerušený a keď príde na rad, začne znova od začiatku.",
+        "pending": "Tento test čaká na nový dôkaz vlastníctva svojej domény. Znova overte doménu a test sa vráti na svoje miesto v poradí.",
+        "running": "Roj pracuje. Priebežné správy sa zobrazujú nižšie, ako test postupuje.",
+        "reporting": "Sken je hotový. Zistenia sa overujú voči dôkazom a správa sa píše a zapečatí vaším kľúčom.",
+        "completeReview": "Záverečná správa je zapečatená. Človek z nášho tímu kontroluje zistenia skôr, než vám správu uvoľníme, a keď sa uvoľní, dostanete správu.",
+        "complete": "Záverečná správa je zapečatená. Kód a odkaz na jej otvorenie sme vám poslali e-mailom.",
+        "partialReview": "Test skončil predčasne s čiastočným výsledkom. Správa pokrýva to, čo bolo otestované, a je zapečatená. Človek z nášho tímu kontroluje zistenia skôr, než vám správu uvoľníme, a keď sa uvoľní, dostanete správu.",
+        "partial": "Test skončil predčasne s čiastočným výsledkom. Správa pokrýva to, čo bolo otestované. Je zapečatená a kód a odkaz na jej otvorenie sme vám poslali e-mailom.",
+        "cancelledCharged": "Test bol zrušený. Práca vykonaná pred zastavením bola účtovaná a zvyšok blokácie je späť na vašom zostatku.",
+        "cancelled": "Test bol zrušený. Nič sa nestrhlo{back, select, yes { a blokácia je späť na vašom zostatku} other {}}.",
+        "failed": "Test skončil skôr, než sa dala zapečatiť správa. Nič sa nestrhlo{back, select, yes { a blokácia je späť na vašom zostatku} other {}}.",
+        "inconclusive": "Test skončil bez použiteľného výsledku. Nič sa nestrhlo{back, select, yes { a blokácia je späť na vašom zostatku} other {}}.",
+        "closed": "Tento test je uzavretý."
+      },
+      "clean": {
+        "chipReview": "Kredit sa kontroluje",
+        "chipDeclined": "Kredit neuplatnený",
+        "chipCredited": "Vrátené",
+        "title": "Čistý výsledok",
+        "intro": "Pokrytie bolo úplné a nič strednej alebo vyššej závažnosti nebolo potvrdené. Pri čistom výsledku si ponecháme najviac {fee} a zvyšok poplatku vám vrátime.",
+        "review": "Kredit {credit} sa kontroluje: kredit nad {threshold} pred pridaním kontroluje náš tím. Kým sa nerozhodne, platí poplatok {charged}. Keď sa rozhodne, dostanete správu a nemusíte nič robiť.",
+        "declined": "Tento výsledok sme skontrolovali a kredit {credit} sme neuplatnili, takže platí poplatok {charged}. Napíšte na {support} a prejdeme si to s vami.",
+        "credited": "Na váš zostatok sme vrátili {credit}. Tento test vás stál {charged}.",
+        "nothing": "Za tento test sa nič nestrhlo, takže nebolo čo vrátiť.",
+        "small": "Tento test stál {charged}, čo nie je viac, než si ponechávame, takže nebolo čo vrátiť."
+      },
+      "back": "Všetky testy",
+      "notice": {
+        "reissued": "Bol vytvorený nový doručovací kód. Starý kód už nefunguje.",
+        "reissueLimited": "Nový kód nebol vytvorený: pre túto správu bol dosiahnutý limit nových kódov za hodinu. Karta v časti Záverečná správa ukazuje, kedy bude možný ďalší.",
+        "noReport": "Tento test ešte nemá zapečatenú správu.",
+        "cancelDoneRetest": "Opakovaný test bol zrušený pred spustením. Nič sa nestrhlo.",
+        "cancelDone": "Test bol zrušený pred spustením. Nič sa nestrhlo a blokácia je späť na vašom zostatku.",
+        "cancelRequested": "Pokyn na zastavenie je na ceste k pracovnému serveru. Test skončí hneď, ako to potvrdí, najneskôr o desať minút.",
+        "stopped": "Test je zastavený.",
+        "stoppedCharged": "Práca vykonaná pred zastavením bola účtovaná a zvyšok blokácie je späť na vašom zostatku.",
+        "stoppedNothing": "Nič sa nestrhlo.",
+        "stoppedNothingHold": "Nič sa nestrhlo a blokácia je späť na vašom zostatku.",
+        "cancelConfirm": "Zaškrtnite políčko a potvrďte, že chcete tento test zastaviť.",
+        "cancelClosed": "Tento test už bol uzavretý. Nič sa nezmenilo.",
+        "cancelRate": "Priveľa požiadaviek. Skúste to znova o chvíľu."
+      },
+      "stats": {
+        "package": "Balík",
+        "mode": "Režim {mode}",
+        "price": "Cena",
+        "free": "Zadarmo",
+        "priceRetest": "opakovaný test v cene skoršieho testu",
+        "priceHeld": "blokované, kým je test otvorený",
+        "priceReleased": "blokácia uvoľnená",
+        "charged": "Strhnuté",
+        "chargedRetest": "za opakovaný test sa nič nestrháva",
+        "chargedNothing": "zatiaľ nič",
+        "chargedSoFar": "zatiaľ využité",
+        "chargedFinal": "konečná suma",
+        "updates": "Priebežné správy"
+      },
+      "progress": "Priebeh",
+      "ofCap": "{pct} % stropu",
+      "queue": {
+        "title": "Poradie",
+        "position": "Pozícia {position} z {total}",
+        "offline": "Odhadovaný začiatok: neznámy, kým je skener offline. Vaše miesto zostáva zachované.",
+        "eta": "Odhadovaný začiatok: o {eta}.",
+        "soon": "Odhadovaný začiatok: hneď ako ho pracovný server prevezme, zvyčajne do minúty.",
+        "fifo": "Poradie ide podľa príchodu. Odhad vychádza z toho, ako dlho zvyčajne trvajú testy pred vaším, a mení sa, ako sa dokončujú. Po spustení {test} zvyčajne trvá {typical}.",
+        "bandRun": "Test v pásme {band}",
+        "verify": "Znova overiť doménu",
+        "setKey": "Nastaviť heslo k správam"
+      },
+      "explainer": {
+        "title": "Čo sa deje počas tohto testu",
+        "updatesTitle": "Priebežné správy",
+        "updates": "Pri {thresholds} rozpočtu dostanete krátku správu o tom, čo sa zatiaľ našlo, tu aj e-mailom. Priebežné správy sú predbežné.",
+        "checkedTitle": "Overené a zapečatené",
+        "checked": "Keď sken skončí, zistenia sa overia voči dôkazom. Správa sa potom zašifruje vaším kľúčom.",
+        "deliveredTitle": "Doručené len vám",
+        "delivered": "Pošleme vám e-mailom 48-hodinový kód. Správu otvoríte v prehliadači svojím heslom."
+      },
+      "findings": {
+        "title": "Živé zistenia",
+        "subtitle": "Názov, koncový bod, závažnosť a stav. Dôkazy sú v zapečatenej záverečnej správe.",
+        "found": "Nájdené: {count}",
+        "emptyOpen": "Zatiaľ žiadne zistenia. Zoznam sa plní, ako ich roj hlási.",
+        "empty": "Pre tento test neboli zaznamenané žiadne zistenia.",
+        "untitled": "Zistenie bez názvu",
+        "noEndpoint": "koncový bod nezaznamenaný"
+      },
+      "updates": {
+        "title": "Priebežné správy",
+        "subtitle": "Krátke správy vždy, keď rozpočet prekročí hranicu.",
+        "empty": "Zatiaľ žiadna priebežná správa.",
+        "seq": "Správa {seq} z {total}",
+        "meta": "Pri {pct} % rozpočtu · {date} · predbežné"
+      },
+      "target": {
+        "title": "Cieľ",
+        "domain": "Overená doména: {host}",
+        "proof": "Dôkaz vlastníctva platí do {date}",
+        "notRecorded": "nezaznamenané",
+        "authorized": "Oprávnené vami {date}{aggressive, select, yes {, vrátane testov, ktoré menia dáta} other {}}. Tento záznam uchovávame pri teste."
+      },
+      "source": "Odkiaľ sken prichádza",
+      "stop": {
+        "title": "Potrebujete zastaviť?",
+        "first": "{kind, select, cancel {Bolo požiadané o zastavenie} hold {Tento test sa pozastavuje na kontrolu} stall {Skener dostal pokyn zastaviť a začať odznova} other {Tento test sa zastavuje}}{hasTime, select, yes { o {time}} other {}}.",
+        "second": "{back, select, yes {Vráti sa do poradia} other {Skončí}} hneď, ako to pracovný server potvrdí{hasDeadline, select, yes {, najneskôr o {deadline}} other {}}.",
+        "waitingRetest": "Tento opakovaný test sa ešte nespustil. Zrušenie nič nestojí a spotrebuje jediný bezplatný opakovaný test jeho testu.",
+        "waiting": "Tento test sa ešte nespustil. Zrušenie nič nestojí a celá blokácia sa vráti na váš zostatok.",
+        "workingRetest": "Pracovný server sa zastaví do desiatich minút. Zastavenie opakovaného testu nič nestojí a spotrebuje jediný bezplatný opakovaný test jeho testu.",
+        "working": "Pracovný server sa zastaví do desiatich minút. Doterajšia práca sa účtuje (momentálne {charged}) a zvyšok blokácie sa uvoľní.",
+        "confirmCancel": "Áno, zrušiť tento test.",
+        "confirmRetest": "Áno, zastaviť tento opakovaný test.",
+        "confirmStop": "Áno, zastaviť tento test a účtovať vykonanú prácu.",
+        "cancel": "Zrušiť test",
+        "stop": "Zastaviť test",
+        "questions": "Otázky k tomuto testu? Napíšte na",
+        "withId": "s ID testu."
+      },
+      "again": {
+        "title": "Spustiť znova?",
+        "body": "Tento test je uzavretý. Nový test tej istej domény spustíte z formulára, s vlastným balíkom a cenou.",
+        "new": "Nový test"
+      }
+    },
+    "explainer": {
+      "title": "Ako to funguje"
+    },
+    "finalReport": {
+      "title": "Záverečná správa",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} bajtov",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Nastaviť heslo k správam",
+      "chip": {
+        "keyMissing": "Chýba kľúč k správam",
+        "noReport": "Žiadna správa",
+        "withdrawn": "Správa stiahnutá",
+        "noBundle": "Žiadna zapečatená správa",
+        "noCode": "Žiadny kód",
+        "active": "Kód aktívny",
+        "expired": "Kód vypršal",
+        "usedUp": "Kód vyčerpaný",
+        "locked": "Kód zablokovaný",
+        "review": "U odborníka na kontrole"
+      },
+      "open": "Správa sa zapečatí a doručí po dokončení testu. Pošleme vám 48-hodinový kód a správu dešifrujete v prehliadači.",
+      "parked": "Tento test sa nemôže spustiť: jeho správa musí byť zapečatená vaším kľúčom k správam a tento účet žiadny nemá. Nastavte heslo k správam a test sa spustí sám. Bez neho sa po {days} dňoch zruší, bez poplatku.",
+      "noReport": "Tento test skončil bez správy. Správa sa uvoľňuje len pre test, ktorý skončí s úplným alebo čiastočným výsledkom, takže nie je čo otvoriť ani o aký kód požiadať.",
+      "withdrawn": "Správa z tohto testu bola stiahnutá {date}. Zapečatený súbor a jeho doručovacie kódy sú zmazané, takže sa už nedá otvoriť. Ak máte k tomu otázky, kontaktujte podporu.",
+      "demoNoKey": "Test je hotový, ale nie je k dispozícii kľúč k správam, ktorým by sa správa zapečatila. Nastavte heslo k správam a tento náhľad správu hneď zapečatí vaším novým kľúčom.",
+      "noBundle": "Tento test skončil bez zapečatenej správy. Správu nemožno zapečatiť dodatočne, pretože portál nikdy nemá jej čitateľnú kópiu. Kontaktujte podporu s ID testu {id}.",
+      "noCode": "Pre túto správu momentálne neexistuje doručovací kód. Samotná zapečatená správa je uložená. Nižšie si vyžiadajte kód.",
+      "active": "Kód platí do {until}. Zostáva {left} z {max} stiahnutí. Stiahnutie je jedno načítanie zašifrovaného súboru s kódom.",
+      "openReport": "Otvoriť zapečatenú správu",
+      "openByMail": "Otvorte ju odkazom v e-maile alebo si nižšie vyžiadajte nový kód.",
+      "expired": "Posledný kód vypršal {date}.",
+      "usedUp": "Posledný kód bol použitý {max}-krát, čo je jeho limit.",
+      "locked": "Posledný kód bol zablokovaný{attempts, select, yes { po 10 nesprávnych pokusoch} other {}}.",
+      "lockedOn": "Posledný kód bol zablokovaný {date}{attempts, select, yes { po 10 nesprávnych pokusoch} other {}}.",
+      "untouched": "Samotná zapečatená správa je nedotknutá. Nižšie si vyžiadajte nový kód.",
+      "mail": {
+        "sent": "Kód bol odoslaný na {to}.",
+        "pending": "E-mail s kódom ešte neodišiel. Stále sa ho snažíme doručiť na {to}.",
+        "bounced": "E-mail s kódom bol odoslaný na {to}, ale vrátil sa nedoručený. Kontaktujte podporu: adresu účtu nemožno zmeniť v portáli.",
+        "suppressed": "Na {to} neposielame e-maily: predchádzajúca pošta na túto adresu sa vrátila alebo bola odmietnutá. Kontaktujte podporu.",
+        "failed": "E-mail s kódom sa nepodarilo odoslať na {to}. Vyžiadajte si nový kód. Ak sa to opakuje, kontaktujte podporu."
+      },
+      "review": "Správa je zapečatená vaším kľúčom k správam. Pred uvoľnením skontroluje zistenia tohto Deep testu človek z nášho tímu. Keď sa správa uvoľní, dostanete správu s kódom na jej otvorenie.",
+      "sealed": "Správa je zapečatená vaším kľúčom k správam. Portál uchováva len zapečatený súbor a nemôže ho otvoriť.",
+      "sealedToKey": "Zapečatené kľúčom",
+      "earlierKey": "Starší kľúč. Táto správa sa otvorí heslom, ktoré mal tento kľúč.",
+      "sha": "SHA-256 zapečateného balíka",
+      "bundleLine": "{size}, zapečatené {date}. Stránka doručenia pred otvorením overí stiahnutý súbor voči tomuto hašu.",
+      "reissue": "Poslať mi nový kód e-mailom",
+      "limited": "Za poslednú hodinu ste si vyžiadali {limit} nových kódov. Ďalší bude možný po {retry}.",
+      "anHour": "hodine",
+      "rules": "Doručovací kód vyprší po 48 hodinách. Na dešifrovanie je potrebné vaše heslo. Nový kód nahradí súčasný a príde len na adresu účtu. Najviac {limit} nových kódov za hodinu.",
+      "localCode": "Lokálny doručovací kód: {code}"
+    },
+    "swarm": {
+      "warning": "upozornenie",
+      "title": "Uvažovanie roja",
+      "subtitle": "Vybrané poznámky operátora, nie surové uvažovanie modelu.",
+      "notes": "{count} {count, plural, one {poznámka} few {poznámky} many {poznámky} other {poznámok}}",
+      "live": "naživo",
+      "archive": "archív",
+      "collapse": "Zbaliť",
+      "expand": "Rozbaliť",
+      "warningLabel": "označenie upozornenia",
+      "waiting": "Čaká sa na prvé poznámky od roja.",
+      "empty": "Pre tento test neboli zaznamenané žiadne poznámky.",
+      "showing": "Zobrazuje sa posledných {shown} z {total} poznámok.",
+      "updates": "Kým je test otvorený, aktualizuje sa každých pár sekúnd.",
+      "read": "Prečítať poznámky",
+      "error": "Živý kanál sa nepodarilo obnoviť. Skúsi to znova sám.",
+      "roles": {
+        "mapper": "Mapovanie povrchu",
+        "authz": "Riadenie prístupu",
+        "injector": "Vstupy a injekcie",
+        "chain": "Cesty útoku",
+        "exploiter": "Dôkaz dopadu",
+        "frontend": "Analýza klienta a balíkov",
+        "api": "API kontrakty a verzie",
+        "cloud": "Infraštruktúra a expozícia",
+        "session": "Identita a relácie",
+        "logic": "Biznis logika a súbehy",
+        "overseer": "Záverečná brána a audit dôkazov",
+        "reporter": "Dôkazy a popis",
+        "swarm": "Agent"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Otvorte svoju zapečatenú správu",
+    "stillStored": "Samotná zapečatená správa je stále uložená v účte. Jej vlastník si po prihlásení môže vyžiadať nový kód.",
+    "problem": {
+      "replaced": "Pre túto správu bol vydaný novší kód, takže tento kód a jeho odkaz už nefungujú. Novší kód príde e-mailom vlastníkovi účtu, s vlastným odkazom.",
+      "locked": "Tento doručovací kód bol po priveľa nesprávnych kódoch zablokovaný a už nefunguje. {stillStored}",
+      "expired": "Platnosť tohto doručovacieho kódu vypršala. Kód platí 48 hodín. {stillStored}",
+      "used": "Tento doručovací kód bol použitý {max}-krát, čo je jeho limit. {stillStored}",
+      "unknown": "Tento odkaz nevedie k žiadnej správe. Môže byť neúplný, alebo správa za ním už nie je k dispozícii. Ak ste vlastník, prihláste sa: stránka testu ukáže, či tam správa je."
+    },
+    "notAvailable": "Tento doručovací odkaz nie je k dispozícii.",
+    "openRun": "Otvoriť stránku testu",
+    "requestCode": "Vyžiadať nový kód",
+    "signIn": "Prihlásiť sa",
+    "signInReissue": "Prihláste sa pre nový kód",
+    "eyebrow": "Zapečatené doručenie",
+    "title": "Otvorte svoju správu.",
+    "intro": "Správa pre {host} je zapečatená vaším kľúčom k správam. Zadajte 48-hodinový kód z e-mailu a heslo k správe. Dešifrovanie prebieha v tomto prehliadači.",
+    "expires": "Odkaz vyprší {date}. {left, plural, one {Zostáva # stiahnutie} few {Zostávajú # stiahnutia} many {Zostáva # stiahnutia} other {Zostáva # stiahnutí}}. Stiahnutie je jedno načítanie zašifrovaného súboru s týmto kódom. Uloženie alebo tlač otvorenej správy sa nepočíta.",
+    "support": "Podpora nemôže správu dešifrovať ani obnoviť vaše heslo. Je to zámer: zapečatená správa sa otvorí len vaším kľúčom k správam a vaším heslom. Kód možno použiť {max}-krát. Zadanie nesprávneho hesla ho nespotrebuje.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Tento prehliadač nepodporuje WebCrypto. Použite aktuálny prehliadač cez HTTPS.",
+        "malformedData": "Dáta správy sú poškodené a nedali sa prečítať.",
+        "malformedKey": "Kľúč k správe je poškodený a nedal sa prečítať.",
+        "wrongPassphrase": "Nesprávne heslo. Správa nebola dešifrovaná.",
+        "damaged": "Stiahnutý súbor sa nezhoduje s uloženou správou (jeho SHA-256 sa líši). Nič sa neotvorilo. Skúste to znova.",
+        "wrongKey": "Táto správa bola zapečatená iným kľúčom k správam. Použite heslo alebo záchrannú sadu kľúča, ktorým bola zapečatená.",
+        "integrity": "Správa neprešla kontrolou integrity a nebola otvorená. Uložený balík môže byť poškodený.",
+        "badKit": "Tento súbor nie je záchranná sada hackmywebsite.ai.",
+        "newerKit": "Táto záchranná sada má novší formát, než akému táto stránka rozumie."
+      },
+      "unreachable": "Server sa nepodarilo kontaktovať. Skontrolujte pripojenie a skúste to znova.",
+      "notOpened": "Správu sa nepodarilo otvoriť. Nič sa nezobrazilo.",
+      "kitMismatch": "Táto záchranná sada je pre kľúč {kitKey}. Táto správa je zapečatená kľúčom {keyId}. Načítajte sadu toho kľúča.",
+      "kitLoaded": "Záchranná sada pre kľúč {kitKey} je načítaná. Zostáva v tomto prehliadači.",
+      "enterCode": "Zadajte 48-hodinový doručovací kód.",
+      "needKit": "Najprv načítajte súbor so záchrannou sadou, alebo sa prihláste ako vlastník účtu. Váš kód nebol použitý.",
+      "enterPassphrase": "Zadajte heslo k správe.",
+      "couldNotOpenLink": "Tento doručovací odkaz sa nepodarilo otvoriť.",
+      "codeNotUsed": "{message} Váš kód nebol použitý.",
+      "printTitle": "Tlačová kópia správy",
+      "printBlocked": "Tento prehliadač zablokoval tlač zo stránky. Stiahnite si HTML a vytlačte ten súbor.",
+      "decryptedFor": "Správa dešifrovaná pre {host}",
+      "downloadsUsed": "Využité stiahnutia: {downloads} z {max}. Kód vyprší {date}.",
+      "print": "Tlač / PDF",
+      "bundleSha": "SHA-256 zapečateného balíka",
+      "reportKey": "Kľúč k správam",
+      "matched": "Zapečatený balík sa pred otvorením zhodoval s týmto hašom. Náhľad nižšie nemôže spúšťať skripty ani načítať nič zvonka.",
+      "downloadNote": "Stiahnutý súbor HTML alebo ZIP už vo vašom zariadení nie je chránený: nie je zašifrovaný a ochrany tohto náhľadu sa naň nevzťahujú.",
+      "frameTitle": "Zapečatená správa pre {host}",
+      "localCode": "Lokálny doručovací kód: {code}",
+      "codeLabel": "48-hodinový doručovací kód",
+      "ownerKey": "Ste prihlásený ako vlastník účtu, takže tento prehliadač už má váš zamknutý kľúč k správam{retired}. Stále však potrebuje vaše heslo.",
+      "retired": " ({keyId}, starší kľúč: použite heslo, ktoré ste k nemu mali)",
+      "kitLabel": "Súbor so záchrannou sadou",
+      "kitHelp": "Súbor, ktorý ste si uložili pri vytvorení kľúča k správam ({keyId}). Číta sa v tomto prehliadači a nikdy sa nenahráva.",
+      "noKit": "Nemáte sadu poruke?",
+      "signInOwner": "Prihláste sa ako vlastník účtu",
+      "openAgain": "a otvorte tento odkaz znova.",
+      "ownerNoKey": "Váš účet už nemá zamknutý kľúč k tejto správe, takže sada je jediný spôsob, ako ju otvoriť.",
+      "otherAccount": "Ste prihlásený do účtu, ktorému táto správa nepatrí.",
+      "passphraseLabel": "Heslo k správe",
+      "passphrasePlaceholder": "Vaše heslo k správe",
+      "decrypting": "Dešifruje sa...",
+      "open": "Otvoriť zapečatenú správu",
+      "footer": "Dešifrovanie prebieha v tomto prehliadači. Vaše heslo sa nikdy neposiela na server. Najprv sa overí voči vášmu kľúču, takže preklep kód nespotrebuje."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Najprv povolenie",
+        "text": "Testujeme len weby, o ktorých ste ukázali, že sú vaše."
+      },
+      "fix": {
+        "title": "Oprava, nie strach",
+        "text": "Ku každému problému dostanete jednoduché vysvetlenie a kroky na opravu."
+      },
+      "yours": {
+        "title": "Len pre vás",
+        "text": "Vaša správa je zamknutá. Otvoriť ju môžete len vy."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Preukážte, že je váš",
+        "text": "Pridajte krátky kód na svoj web alebo do nastavení domény, prípadne potvrďte e-mailom. Potom vieme, že je váš."
+      },
+      "pick": {
+        "title": "Vyberte si balík",
+        "text": "Rýchly sken, Pentest alebo Deep, každý za jednu pevnú cenu. Dobite si zostatok a spúšťajte z neho testy alebo plaťte za každý test zvlášť pri platbe."
+      },
+      "test": {
+        "title": "Testujeme",
+        "text": "Naši agenti otestujú váš web. Test nikdy nestojí viac, než je jeho cena."
+      },
+      "read": {
+        "title": "Prečítajte si správu",
+        "text": "Dostanete zamknutú správu a kód e-mailom. Otvoriť ju môžete len vy."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS záznam",
+        "text": "Hodnota TXT pri _hackmywebsite vo vašej doméne."
+      },
+      "file": {
+        "title": "Súbor na webe",
+        "text": "Malý textový súbor v /.well-known/."
+      },
+      "meta": {
+        "title": "Meta značka",
+        "text": "Jedna značka v hlavičke vašej domovskej stránky."
+      },
+      "mail": {
+        "title": "Rolová schránka",
+        "text": "Kód zaslaný na admin@, security@ alebo inú rolovú adresu v doméne."
+      },
+      "signed": {
+        "title": "Podpísané oprávnenie",
+        "text": "Podpísané vyhlásenie, ktoré náš tím skontroluje ručne."
+      }
+    },
+    "listJoin": "{list} a {last}",
+    "faq": {
+      "pentest": {
+        "q": "Je to penetračný test?",
+        "a": "Je to oprávnený bezpečnostný test vykonávaný agentmi. Každé zistenie obsahuje požiadavku a odpoveď, ktoré ho dokazujú. Zneužitie, ktoré mení stav, prebieha len s výslovným súhlasom na overenom cieli."
+      },
+      "firstRun": {
+        "q": "Čo potrebujem pred prvým testom?",
+        "a": "Overenú doménu a heslo k správe. Portál ukazuje, čo ešte chýba. Test sa spustí zo zostatku, ktorý si môžete vopred dobiť. Keď zostatok nepokryje cenu, za test zaplatíte pri platbe."
+      },
+      "cost": {
+        "q": "Koľko to stojí?",
+        "a": "Jedna pevná cena za test, bez DPH: {prices}. Testy {onRequest} oceňujeme na vyžiadanie. Pentest a Deep test zahŕňajú jeden bezplatný opakovaný test do {days} dní po dokončení testu."
+      },
+      "clean": {
+        "q": "Čo ak sa nič nenájde?",
+        "a": "Výsledok sa počíta ako čistý, keď bolo pokrytie úplné, nič nebolo potvrdené na strednej alebo vyššej úrovni a nič nie je podozrivé na vysokej alebo kritickej úrovni. Vtedy zaplatíte najviac €50: zvyšok ceny sa vám hneď vráti na zostatok, alebo po kontrole naším tímom, ak ide o viac ako €250."
+      },
+      "fails": {
+        "q": "Čo ak test zlyhá?",
+        "a": "Test, ktorý zlyhá alebo skončí bez použiteľného výsledku, nestojí nič a jeho blokovaná suma sa uvoľní."
+      },
+      "cancel": {
+        "q": "Môžem test zrušiť?",
+        "a": "Áno. Čakajúci test sa zruší bez poplatku. Prebiehajúci test sa zastaví približne do desiatich minút a zaplatíte za doterajšiu prácu, nikdy viac, než je cena."
+      },
+      "expire": {
+        "q": "Vyprší môj zostatok a môžem ho dostať späť?",
+        "a": "Každé dobitie platí 42 dní a pripomenieme vám to 12 a 4 dni vopred. Podpora vám môže nevyužitú časť dobitia vrátiť na kartu."
+      },
+      "read": {
+        "q": "Môžete si prečítať moju správu?",
+        "a": "Nie. Hotová správa je zapečatená vaším kľúčom k správam a ten kľúč odomkne len vaše heslo. Náš tím a podpora si môžu stiahnuť len zašifrovaný obsah. Stránka testu ukazuje názvy zistení s ich závažnosťou a koncovým bodom a priebeh, počas testu aj potom. Dôkazy a celá správa sú uložené len ako zapečatený balík."
+      },
+      "open": {
+        "q": "Ako otvorím svoju správu?",
+        "a": "Pošleme vám odkaz a kód platný 48 hodín. Správu otvoríte v prehliadači týmto kódom a svojím heslom: po prihlásení, alebo na inom zariadení s uloženou záchrannou sadou. Keď potrebujete, môžete si vyžiadať nový kód."
+      },
+      "passphrase": {
+        "q": "Čo ak stratím heslo?",
+        "a": "Nemôžeme ho obnoviť, pretože ho nikdy nedostávame. Správy zapečatené s ním zostanú zatvorené. Pre budúce správy si môžete nastaviť nový kľúč."
+      },
+      "own": {
+        "q": "Ako viete, že web vlastním?",
+        "a": "Pred testom preukážete kontrolu DNS záznamom, súborom na webe, meta značkou, kódom zaslaným na rolovú schránku v doméne alebo podpísaným oprávnením. Dôkaz platí 90 dní a kontrola sa zopakuje pri spustení testu."
+      },
+      "subdomains": {
+        "q": "Pokrýva overenie aj moje subdomény?",
+        "a": "Pokrýva presný názov a jeho tvar s www. Každú inú subdoménu pridáte a overíte samostatne."
+      },
+      "client": {
+        "q": "Môžem otestovať web, ktorý spravujem pre klienta?",
+        "a": "Áno, s dôkazom od vlastníka: klient umiestni DNS záznam, súbor alebo meta značku, alebo podpíše oprávnenie, ktoré nahráte, a my ho potvrdíme u podpisujúceho."
+      },
+      "duration": {
+        "q": "Ako dlho to bude trvať?",
+        "a": "Rýchly sken po spustení zvyčajne trvá {recon}, Pentest {pentest} a Deep test {deep}. Kým čakáte, portál ukazuje vaše miesto v poradí a odhadované okno spustenia, a keď sa test spustí, dostanete e-mail. Správa z Deep testu príde, keď náš tím skontroluje zistenia."
+      }
+    },
+    "severity": {
+      "critical": "Kritická",
+      "high": "Vysoká",
+      "medium": "Stredná",
+      "low": "Nízka",
+      "info": "Info"
+    },
+    "preview": {
+      "verdict": "Verdikt",
+      "more": "{count, plural, one {Ešte # zistenie} few {Ešte # zistenia} many {Ešte # zistenia} other {Ešte # zistení}}, plán opráv a čo obstálo"
+    },
+    "hero": {
+      "start": "Spustiť test",
+      "how": "Ako to funguje"
+    },
+    "side": {
+      "title": "Sme na vašej strane.",
+      "p1": "Skôr či neskôr sa niekto pokúsi vlámať na váš web. Je lepšie, keď to budete najprv vy.",
+      "p2": "Testujeme váš web tak, ako by to urobil hacker. Len s vaším povolením, výsledky vidíte len vy a ku každému problému dostanete opravu.",
+      "p3": "Nechceme vás strašiť. Chceme vám pomôcť zavrieť diery skôr, než ich nájde niekto iný."
+    },
+    "method": {
+      "title": "Ako to funguje, v štyroch krokoch.",
+      "text": "Vyberiete si, čo otestujeme a koľko najviac chcete minúť. Každý krok môžete sledovať vo svojom účte."
+    },
+    "team": {
+      "title": "Vyhradený tím vyškolených agentov.",
+      "text": "Každý agent je vyškolený na jednu úlohu a nič iné nerobí. Pracujú na vašom webe súčasne, odovzdávajú si stopy a hlavný agent každý výsledok skontroluje, než sa dostane k vám. Kliknite na agenta a spoznajte ho."
+    },
+    "evidence": {
+      "title": "Každý problém má dôkaz.",
+      "p1": "Pri každom probléme vidíte, čo sme urobili, čo sa stalo, prečo na tom záleží a ako to opraviť.",
+      "p2": "Toto je skutočná správa z testu proti {target}, testovacej aplikácii, ktorú sme zámerne postavili ako nezabezpečenú. Umelé dáta, skutočné zistenia.",
+      "cta": "Prečítať ukážkovú správu"
+    },
+    "pricing": {
+      "title": "Ceny.",
+      "text": "Jedna pevná cena za test, bez DPH. Test nikdy nestojí viac, než je jeho cena. Pentest a Deep test zahŕňajú jeden bezplatný opakovaný test do {days} dní.",
+      "featured": "dobrá prvá voľba",
+      "from": "od",
+      "exVat": "bez DPH",
+      "start": "Začať",
+      "quote": "Vyžiadať cenovú ponuku",
+      "footnote": "Kde sa uplatňuje DPH, Stripe ju pripočíta pri platbe. Nevyužitý zostatok platí 42 dní. Ak nič nenájdeme, zaplatíte najviac €50."
+    },
+    "sealed": {
+      "title": "Vašu správu si môžete prečítať len vy.",
+      "text": "Keď je test hotový, vaša správa sa zamkne vaším vlastným kľúčom. E-mailom dostanete kód. Otvorte ju vo svojom účte alebo na inom zariadení so záchrannou sadou. Uložené správy čítať nemôžeme.",
+      "codeValue": "48 h",
+      "codeLabel": "kód",
+      "keyValue": "Váš kľúč",
+      "keyLabel": "bez hlavného kľúča",
+      "atRestValue": "Šifrované",
+      "atRestLabel": "pri uložení"
+    },
+    "ownSites": {
+      "title": "Testujeme len weby, ktoré sú vaše.",
+      "text": "Testovať cudzí web nie je dovolené. Preto nám najprv ukážete, že web je váš, jedným z piatich jednoduchých spôsobov. Tesne pred spustením testu to overíme znova."
+    },
+    "live": {
+      "title": "Sledujte svoj test naživo.",
+      "text": "Žiadna čierna skrinka. Kým agenti pracujú, vo svojom účte vidíte, čo robia, čo zatiaľ našli a koľko z ceny sa zatiaľ využilo. Test môžete kedykoľvek zastaviť.",
+      "b1": "Aktualizácie počas testu",
+      "b2": "E-mail pri spustení a keď je správa pripravená",
+      "b3": "Zastavte kedykoľvek, platíte len za využité",
+      "running": "Test beží 1 h 12 min",
+      "badge": "Naživo",
+      "used": "Zatiaľ využité",
+      "usedOf": "{used} z {total}",
+      "e1": "Mapper našiel 148 stránok a 12 formulárov",
+      "e2": "Access testuje prihlásenie zákazníkov",
+      "e3": "Možné slabé miesto v kontaktnom formulári",
+      "e3tag": "Overuje sa",
+      "e4": "Potvrdené: administrácia je dostupná bez prihlásenia",
+      "e4tag": "Vysoká",
+      "e5": "Injector testuje vyhľadávacie pole",
+      "e5tag": "Teraz"
+    },
+    "reviews": {
+      "title": "Čo o nás hovoria iní.",
+      "text": "Majitelia e-shopov, zakladatelia a vývojári, ktorí s nami otestovali svoj web."
+    },
+    "questions": "Otázky.",
+    "final": {
+      "title": "Nájdite svoje slabé miesta skôr, než to urobí niekto iný.",
+      "text": "Vyberte si balík, preukážte, že web je váš, a získajte jasnú správu s opravami. Rýchly sken stojí {price}.",
+      "start": "Spustiť test",
+      "talk": "Napíšte nám"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Pozastaviť",
+    "play": "Prehrávať automaticky",
+    "captions": {
+      "website": {
+        "title": "Toto je váš web.",
+        "text": "Môže sa k nemu dostať ktokoľvek na internete. To tiež znamená, že sa doň ktokoľvek môže pokúsiť vlámať."
+      },
+      "test": {
+        "title": "Otestujeme ho za vás.",
+        "text": "S vaším povolením sa naši agenti pokúsia dostať dnu, tak ako by to urobil hacker. Každý agent kontroluje jednu časť."
+      },
+      "us": {
+        "title": "Vždy viete, že sme to my.",
+        "text": "Naša testovacia prevádzka prichádza z jednej pevnej adresy a nesie naše meno. Váš hosting presne vidí, čo robíme."
+      },
+      "hosted": {
+        "title": "Nech je hostovaný kdekoľvek.",
+        "text": "Nezáleží na tom, kde váš web beží. Otestovať ho vieme."
+      },
+      "own": {
+        "title": "Len váš vlastný web.",
+        "text": "Najprv nám ukážete, že web je váš. Nič iné nikdy netestujeme."
+      },
+      "checked": {
+        "title": "Všetko je skontrolované.",
+        "text": "Prihlásenia, formuláre, stránky a nastavenia. Každý nájdený problém pred zaradením do správy znova overíme."
+      },
+      "advice": {
+        "title": "Jasné rady.",
+        "text": "Pri každom probléme: čo to je, aké je to vážne a ako to opraviť."
+      },
+      "read": {
+        "title": "Prečítať si ju môžete len vy.",
+        "text": "Vaša správa je zamknutá. Otvoriť ju môžete len vy. Každý test má jednu pevnú cenu."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Agenti roja",
+    "agents": {
+      "mapper": {
+        "tag": "Prieskumník",
+        "text": "Nájde každú stránku, formulár a skrytý vstup na vašom webe, aby zvyšok tímu presne vedel, kam sa pozrieť.",
+        "steps": {
+          "0": "Prechádza stránky, skripty a sitemapy",
+          "1": "Spisuje formuláre, parametre a API cesty",
+          "2": "Zverejní mapu na spoločnej nástenke"
+        }
+      },
+      "access": {
+        "tag": "Tester zámkov",
+        "text": "Kontroluje, či sa niekto nedostane tam, kam nemá: k dátam iných zákazníkov, na administrátorské stránky alebo do starých relácií.",
+        "steps": {
+          "0": "Zamieňa ID účtov a záznamov",
+          "1": "Volá chránené cesty bez relácie",
+          "2": "Znova použije staré a expirované tokeny"
+        }
+      },
+      "injector": {
+        "tag": "Záťažový tester",
+        "text": "Vyplní každé pole vstupom, ktorý váš web nečaká, a sleduje, či sa niečo nepokazí alebo neprezradí priveľa.",
+        "steps": {
+          "0": "Testuje formuláre, hlavičky a parametre dotazu",
+          "1": "Hľadá SQL, skriptovú a šablónovú injekciu",
+          "2": "Drží sa v rámci súhlasu, ktorý ste dali"
+        }
+      },
+      "impact": {
+        "tag": "Tvorca dôkazov",
+        "text": "Ukáže, čo by útočník so slabým miestom naozaj dokázal, aby ste vedeli, ktoré problémy opraviť najskôr.",
+        "steps": {
+          "0": "Spája zistenia do cesty útoku",
+          "1": "Meria, čo je odhalené",
+          "2": "Pripojí požiadavku, odpoveď a opravu"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Majiteľ",
+      "CTO": "CTO",
+      "Founder": "Zakladateľ",
+      "Lead developer": "Hlavný vývojár",
+      "Operations": "Prevádzka",
+      "Partner": "Partner"
+    }
+  },
+  "login": {
+    "metaTitle": "Prihlásenie | hackmywebsite.ai",
+    "errors": {
+      "email": "Zadajte platnú e-mailovú adresu.",
+      "config": "Prihlásenie e-mailom na tomto serveri ešte nie je nastavené.",
+      "rate": "Z tejto siete prišlo priveľa žiadostí o prihlásenie. Počkajte {minutes} minút a skúste to znova.",
+      "send": "E-mail na prihlásenie sa nám teraz nepodarilo odoslať. Skúste to znova o minútu.",
+      "undeliverable": "Na túto adresu neposielame e-maily: predchádzajúca pošta sa vrátila alebo bola nahlásená ako nevyžiadaná, preto sme odkaz neposlali. Napíšte na {support} z tejto schránky a pozrieme sa na to. Prihlásenie inou adresou otvorí samostatný, prázdny účet.",
+      "verification": "Tento prihlasovací odkaz už nie je platný. Odkaz funguje raz a vyprší po {minutes} minútach. Nižšie si vyžiadajte nový.",
+      "accessDenied": "Tento účet sa nemôže prihlásiť.",
+      "default": "Prihlásenie sa nepodarilo. Skúste to znova."
+    },
+    "eyebrow": "Portál",
+    "title": "Prihláste sa a pozrite sa, čo je odhalené.",
+    "intro": "Magický odkaz robí účet jednoduchým. Váš zostatok, overené domény a testy sú na jednom mieste. Sme tí dobrí: testujeme to, čo vlastníte, s vaším povolením, a záverečnú správu otvoríte len vy.",
+    "point1": "Overte doménu, ktorú vlastníte, pomocou DNS záznamu, súboru, meta značky alebo rolovej schránky.",
+    "point2": "Dobite si kredit raz. Čo test nevyužije, vráti sa na váš zostatok.",
+    "point3": "Dostanete upozornenie, keď roj začne a keď je pripravená priebežná správa.",
+    "sampleReport": "Pozrite sa, ako vyzerá správa",
+    "signIn": "Prihlásiť sa",
+    "localMode": "lokálny režim",
+    "sentTo": "Prihlasovací odkaz je na ceste na {email}, ak táto adresa môže prijímať našu poštu.",
+    "sentAnon": "Prihlasovací odkaz je na ceste, ak zadaná adresa môže prijímať našu poštu.",
+    "sentExpiry": "Odkaz funguje raz a vyprší po {minutes} minútach.",
+    "sentWrong": " Nie je to vaša adresa? Nižšie zadajte správnu.",
+    "sentSpam": "Po pár minútach nič neprišlo? Pozrite sa do priečinka so spamom. Jedna adresa dostane najviac {limit} odkazov za {minutes} minút a {daily} za deň: žiadosť nad tento limit sa zahodí bez správy.",
+    "workEmail": "Pracovný e-mail",
+    "enterLocal": "Vstúpiť do lokálneho portálu",
+    "sendLink": "Poslať magický odkaz",
+    "localNote": "Lokálny režim vás prihlási okamžite. Existuje len na lokálnom nasadení.",
+    "mailNote": "Pošleme vám odkaz, ktorý funguje raz a vyprší po {minutes} minútach. Túto adresu používame len pre váš účet, upozornenia a doručovacie kódy.",
+    "continueNote": "Po prihlásení pokračujete na stránku, ktorú ste chceli otvoriť.",
+    "backToSite": "Späť na web",
+    "needHelp": "Potrebujete pomoc?",
+    "confirm": {
+      "metaTitle": "Potvrdenie prihlásenia | hackmywebsite.ai",
+      "title": "Potvrďte prihlásenie",
+      "aboutTo": "Chystáte sa prihlásiť ako",
+      "switching": "Tento prehliadač je práve prihlásený ako {current}. Pokračovaním ho prepnete na účet uvedený vyššie.",
+      "button": "Prihlásiť sa",
+      "note": "Odkaz funguje raz a vyprší {minutes} minút po vyžiadaní. Nežiadali ste oň? Zatvorte túto stránku: kým nestlačíte tlačidlo, nič sa nestane."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Potvrdenie prihlasovacej adresy | hackmywebsite.ai",
+    "eyebrow": "Prihlasovacia adresa",
+    "invalid": "Potvrdzovací odkaz funguje raz, {hours} hodín, a len kým je žiadosť otvorená. Ak zmenu stále potrebujete, prihláste sa a požiadajte znova na stránke Účet.",
+    "refused": {
+      "taken": "Táto adresa už patrí k účtu, takže sa nemôže stať prihlasovacou adresou iného účtu. Nič sa nezmenilo. Ak ju chcete použiť tam, účet, ku ktorému patrí, treba najprv zrušiť. Alebo si vyberte inú adresu.",
+      "staffAddress": "Táto adresa sa nemôže stať prihlasovacou adresou zákazníckeho účtu. Nič sa nezmenilo."
+    },
+    "done": {
+      "addressConfirmed": "Adresa potvrdená",
+      "changeConfirmed": "Zmena potvrdená",
+      "ready": "Obe adresy sú potvrdené. Zmenu teraz dokončí náš tím. Keď bude hotová, dostanete e-mail na obe adresy. Dovtedy sa prihlasujte súčasnou adresou.",
+      "new": "Táto adresa je potvrdená. Zmenu musí potvrdiť aj súčasná prihlasovacia adresa účtu: poslali sme na ňu odkaz.",
+      "old": "Zmena je potvrdená z vašej súčasnej adresy. Potvrdiť ju musí aj nová adresa: poslali sme na ňu odkaz."
+    },
+    "rateTitle": "Priveľa pokusov",
+    "rateText": "Z tejto siete prišlo priveľa pokusov o potvrdenie. Počkajte pár minút a otvorte odkaz znova.",
+    "refusedTitle": "Túto adresu nemožno použiť",
+    "invalidTitle": "Tento odkaz už nefunguje",
+    "openAccount": "Otvoriť účet",
+    "newTitle": "Potvrďte novú prihlasovaciu adresu",
+    "newIntro": "Chystáte sa potvrdiť, že táto adresa je vaša:",
+    "newBody": "Keď náš tím zmenu dokončí, stane sa prihlasovacou adresou účtu {old}. Dovtedy sa nič nemení.",
+    "newButton": "Potvrdiť túto adresu",
+    "notAsked": "Nežiadali ste o to? Zatvorte túto stránku: kým nestlačíte tlačidlo, nič sa nestane.",
+    "oldTitle": "Potvrďte zmenu prihlasovacej adresy",
+    "oldIntro": "Chystáte sa potvrdiť, že prihlasovacia adresa vášho účtu",
+    "oldBody": "sa môže zmeniť na {new}. Nič sa nezmení, kým nebude potvrdená aj nová adresa a náš tím zmenu nedokončí.",
+    "oldButton": "Potvrdiť zmenu",
+    "oldNotAsked": "Nežiadali ste o to? Zatvorte túto stránku a napíšte na {abuse}: kým nestlačíte tlačidlo, nič sa nestane."
+  },
+  "packages": {
+    "retestLine": "Jeden bezplatný opakovaný test tej istej domény, spustený do {days} dní po dokončení testu",
+    "from": "od {price}",
+    "testLabel": "{test} pre {host}",
+    "RECON": {
+      "name": "Rýchly sken",
+      "testName": "Rýchly sken",
+      "summary": "Zmapuje vonkajšiu časť webu a spustí ľahké kontroly, bez zneužitia.",
+      "contents": {
+        "0": "Mapa stránok, ciest a koncových bodov, ktoré web sprístupňuje",
+        "1": "Ľahké kontroly riadenia prístupu a spracovania vstupov, len s požiadavkami na čítanie (GET, HEAD a OPTIONS)",
+        "2": "Nič sa nezneužíva a na webe sa nič nemení",
+        "3": "Zapečatená záverečná správa"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "Roj aktívne testuje riadenie prístupu, injekcie, relácie, API a obchodnú logiku, len na čítanie.",
+      "contents": {
+        "0": "Celý roj agentov, bez zmeny dát na webe",
+        "1": "Overené zistenia: každé vysoké a kritické tvrdenie sa zopakuje skôr, než sa dostane do správy",
+        "2": "Zapečatená záverečná správa",
+        "3": "Jeden bezplatný opakovaný test tej istej domény, spustený do {days} dní po dokončení testu"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep test",
+      "summary": "Ako Pentest, plus dôkaz dopadu na testovacích objektoch, ktoré si agenti sami vytvoria, s vaším súhlasom.",
+      "contents": {
+        "0": "Všetko z Pentestu",
+        "1": "Dôkaz dopadu: agenti môžu meniť objekty, ktoré sami vytvorili, a vrátiť ich späť",
+        "2": "Len s vaším výslovným súhlasom s testami, ktoré menia dáta",
+        "3": "Človek z nášho tímu skontroluje každé zistenie, kým vám správu uvoľníme, aj pri opakovanom teste",
+        "4": "S uvoľnenou správou dostanete odkaz na naplánovanie hovoru s nami o nej",
+        "5": "Jeden bezplatný opakovaný test tej istej domény, spustený do {days} dní po dokončení testu"
+      }
+    },
+    "onRequest": {
+      "name": "Väčší alebo opakovaný",
+      "priceLabel": "Na vyžiadanie",
+      "summary": "Viacero domén alebo pravidelné testy, vopred dohodnuté s nami.",
+      "contents": {
+        "0": "Viacero domén",
+        "1": "Pravidelné testy"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Priebežné správy počas testu",
+    "RECON": {
+      "includes": {
+        "0": "Mapa ciest a koncových bodov",
+        "1": "Hranice autentifikácie",
+        "2": "Priebežné správy počas testu",
+        "3": "Zapečatená záverečná správa"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Rozsah ako Recon",
+        "1": "Zneužitie len na čítanie",
+        "2": "Priebežné správy počas testu",
+        "3": "Zapečatená záverečná správa"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Celý roj",
+        "1": "Zápisy na vlastných objektoch so súhlasom",
+        "2": "Priebežné správy počas testu",
+        "3": "Zapečatená záverečná správa"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 až €99",
+        "typical": "1 až 3 hodiny"
+      },
+      "100-249": {
+        "label": "€100 až €249",
+        "typical": "2 až 6 hodín"
+      },
+      "250-499": {
+        "label": "€250 až €499",
+        "typical": "4 až 12 hodín"
+      },
+      "500-999": {
+        "label": "€500 až €999",
+        "typical": "12 až 24 hodín"
+      },
+      "1000-4999": {
+        "label": "€1 000 až €4 999",
+        "typical": "1 až 3 pracovné dni"
+      },
+      "5000+": {
+        "label": "€5 000 a viac",
+        "typical": "5 až 10 pracovných dní"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Ukážková správa | hackmywebsite.ai",
+    "metaDescription": "Skutočná správa hackmywebsite.ai z testu proti PixelDrop, testovacej aplikácii postavenej ako nezabezpečenej. Každé zistenie s dôkazom, riziko vysvetlené zrozumiteľne a oprava.",
+    "eyebrow": "Ukážková správa",
+    "title": "Bezpečnostný test {target}",
+    "date": "Dátum",
+    "runTime": "Trvanie testu",
+    "agents": "Agenti",
+    "agentSteps": "Kroky agentov",
+    "disclaimer": "Toto je skutočná správa, skrátená pre web. Cieľom je laboratórna aplikácia, ktorú sme postavili ako nezabezpečenú, takže v nej nie sú žiadne skutočné zákaznícke dáta. Heslá, tokeny a funkčné útočné reťazce sú zámerne vynechané.",
+    "verdict": "Verdikt",
+    "rawNote": "Agenti zaznamenali {raw} surových zistení. Duplikáty sa zlúčili a každé tvrdenie sa overilo voči dôkazom, čím zostalo {total} položiek správy.",
+    "findingsLabel": "Zistenia",
+    "findingsTitle": "Čo sme našli",
+    "findingsLead": "Každé zistenie uvádza, kde je, čo sme videli, prečo na tom záleží a ako to opraviť. Potvrdené znamená, že ho agenti dokázali skutočnou požiadavkou a odpoveďou. Podozrivé znamená, že náznaky tam sú, ale dôkaz nie je úplný.",
+    "status": {
+      "confirmed": "potvrdené",
+      "suspected": "podozrivé"
+    },
+    "severity": {
+      "critical": "Kritická",
+      "high": "Vysoká",
+      "medium": "Stredná",
+      "low": "Nízka",
+      "info": "Info"
+    },
+    "whatWeSaw": "Čo sme videli",
+    "whyItMatters": "Prečo na tom záleží",
+    "howToFix": "Ako to opraviť",
+    "defaultRisk": "Samo osebe malé, ale útočníkovi pomáha nájsť väčšie diery.",
+    "proof": "Dôkaz, prihlásený ako demo účet na prezeranie",
+    "planLabel": "Plán opráv",
+    "planTitle": "Čo urobiť, v tomto poradí",
+    "planLead": "Správa premení zistenia na plán. Vrch zoznamu uzatvára cesty, ktoré vedú k úplnému prevzatiu.",
+    "effort": {
+      "small": "malá námaha",
+      "medium": "stredná námaha",
+      "large": "veľká námaha"
+    },
+    "heldLabel": "Čo obstálo",
+    "heldTitle": "Čo je už urobené dobre",
+    "heldLead": "Dobrá správa vám povie aj to, s čím si už nemusíte robiť starosti. Tieto kontroly sme vyskúšali a prešli.",
+    "limitsLabel": "Obmedzenia",
+    "limitsTitle": "Čo táto správa nepokrýva",
+    "ctaTitle": "Chcete to aj pre svoj web?",
+    "ctaText": "Vaša správa je zapečatená vaším kľúčom, takže ju otvoríte len vy.",
+    "ctaButton": "Spustiť test",
+    "data": {
+      "meta": {
+        "targetNote": "Aplikácia na zdieľanie súborov, ktorú sme zámerne postavili ako nezabezpečenú. Len umelé dáta.",
+        "date": "10. novembra 2026",
+        "duration": "20 minút"
+      },
+      "verdict": {
+        "title": "Vážne odhalené. V tomto stave nie je bezpečné prevádzkovať.",
+        "lede": "Web dovoľuje cudzím ľuďom oveľa priveľa. Návštevník, ktorý sa nikdy neprihlási, si môže čítať súbory a heslá zamestnancov a odtiaľ prevziať administrátorský účet.",
+        "nextTitle": "Začnite tu: zavrite odkaz na sťahovanie",
+        "nextText": "Toto je najnebezpečnejšia chyba, pretože jedna požiadavka od cudzieho človeka vráti celý zdrojový kód. Opravte to ešte dnes a potom otestujte znova s dvojito kódovanými cestami."
+      },
+      "findings": {
+        "F01": {
+          "title": "Akýkoľvek účet môže čítať všetky súkromné súbory",
+          "seen": "Prihláste sa bežným účtom, zmeňte číslo v odkaze a otvoríte súbor niekoho iného. Aplikácia nikdy nekontroluje, komu patrí.",
+          "risk": "Cudzí človek s bezplatným účtom si prečíta všetky súkromné súbory, aj tie administrátorove. Ak obsahujú osobné údaje, ide o únik, ktorý treba nahlásiť podľa GDPR.",
+          "fix": "Pri každej požiadavke na súbor kontrolujte vlastníctvo a inak vráťte 403 alebo 404. Otestujte znova s dvoma účtami, ktoré sa pokúsia otvoriť súbory toho druhého.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Anonymný návštevník môže čítať akýkoľvek súbor na serveri",
+          "seen": "Odkaz na sťahovanie prijíma cesty, ktoré uniknú z priečinka so súbormi. Bez prihlásenia vráti jedna požiadavka súbor s tajným kľúčom a zdrojový kód aplikácie.",
+          "risk": "Zdrojový kód obsahuje heslá zamestnancov, takže táto jediná chyba otvorí administrátorský účet.",
+          "fix": "Cestu dekódujte raz, správne ju vyhodnoťte a sprístupňujte len súbory v priečinku so súbormi. Otestujte znova s dvojito kódovanými cestami a s bežným súborom.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Od anonymného návštevníka k plnému administrátorovi v troch krokoch",
+          "seen": "Najprv si cudzí človek prečíta zdrojový kód. Obsahuje heslá v čitateľnej podobe. S nimi sa prihlási ako administrátor a vidí všetko.",
+          "risk": "Útočník koná ako administrátor, číta všetky súbory aj auditný log.",
+          "fix": "Zmeňte všetky heslá a presuňte ich mimo kódu. Potom overte, že staré heslá sú odmietnuté.",
+          "where": "/login a /admin"
+        },
+        "F04": {
+          "title": "Obmedzený priečinok sa otvorí pri inom zápise",
+          "seen": "Aplikácia porovnáva názov priečinka ako obyčajný text, takže mierne odlišný zápis tej istej cesty prejde. Prihlásenie nie je potrebné.",
+          "risk": "Súbory určené len pre bezpečnostný tím sú verejné, zatiaľ čo odmietnutý je práve administrátor.",
+          "fix": "Pred kontrolou prístupu cestu normalizujte a v prípade pochybností prístup zamietnite. Otestujte znova s viacerými zápismi, prihlásený aj odhlásený.",
+          "where": "/download, interný priečinok"
+        },
+        "F05": {
+          "title": "Heslá zamestnancov sú uložené v zdrojovom kóde",
+          "seen": "Tri heslá sú v čitateľnej podobe v zdrojovom súbore, ktorý sa dá stiahnuť cez chybu v sťahovaní.",
+          "risk": "Ktokoľvek, kto si súbor prečíta, sa prihlási ako editor alebo administrátor.",
+          "fix": "Presuňte tajomstvá do konfigurácie servera a nikdy nesprístupňujte zdrojové súbory. Overte, že staré hodnoty už nefungujú.",
+          "where": "Zdrojový súbor aplikácie"
+        },
+        "F06": {
+          "title": "Votrelec nezanechá stopu a nedá sa odstrániť",
+          "seen": "Auditný log je pevný zoznam, takže prihlásenie doň nič nepridá. Relácie sa nedajú centrálne zrušiť.",
+          "risk": "Vlámanie by ste si nevšimli a votrelca by ste nedokázali vymknúť, ani zmenou hesla.",
+          "fix": "Zapisujte každé prihlásenie a čítanie súboru do skutočného logu a pridajte spôsob, ako naraz ukončiť všetky relácie účtu.",
+          "where": "Auditný log a relácie"
+        },
+        "F07": {
+          "title": "Funkčné prihlasovacie údaje sú zverejnené",
+          "seen": "Verejný súbor obsahuje skutočné prihlasovacie údaje a verejné API ich opakuje.",
+          "fix": "Odstráňte súbor a zmeňte heslo. Overte, že staré heslo je odmietnuté.",
+          "where": "Verejný súbor a /api/files"
+        },
+        "F08": {
+          "title": "Názov obmedzeného súboru vidia cudzí ľudia",
+          "seen": "Anonymní návštevníci vidia názov a veľkosť obmedzeného súboru a kontrola prístupu porovnáva len tento názov.",
+          "fix": "Vynechajte obmedzené súbory z verejných odpovedí a overte, že názov sa už v API neobjavuje.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Formuláre nemajú ochranu proti požiadavkám z iných webov",
+          "seen": "Formulár na nahrávanie nemá vlastný token a odhlásenie funguje cez obyčajný odkaz, ktorý by mohol spustiť iný web.",
+          "fix": "Pridajte token do každého formulára a odhlásenie urobte cez POST. Otestujte znova so skopírovaným formulárom na inom webe.",
+          "where": "/upload a /logout"
+        },
+        "F10": {
+          "title": "Token relácie sa objavuje v odpovedi na prihlásenie",
+          "seen": "Po prihlásení aplikácia vráti token relácie v tele odpovede, čím ruší ochranu cookie s HttpOnly.",
+          "fix": "Token nastavujte len v cookie s HttpOnly a overte, že ho odpoveď už neobsahuje.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Hádanie hesiel nemá obmedzenie",
+          "seen": "Aplikácia po neúspešných pokusoch nikdy nespomalí ani nezastaví, takže heslá sa dajú hádať donekonečna.",
+          "fix": "Obmedzte pokusy na účet a na adresu. Otestujte znova s desiatimi nesprávnymi heslami za sebou.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Akýkoľvek účet môže pridávať záznamy, nikto ich nemôže odstrániť",
+          "seen": "Každý účet môže pridávať riadky a neexistuje spôsob, ako ich upraviť alebo zmazať, takže zlé údaje zostanú navždy.",
+          "fix": "Obmedzte, kto môže pridávať, a vytvorte úpravu a mazanie so správnymi oprávneniami.",
+          "where": "/upload a administrácia"
+        },
+        "F13": {
+          "title": "robots.txt prezrádza skryté priečinky",
+          "seen": "robots.txt uvádza interné a tajné priečinky aj koncový bod na sťahovanie.",
+          "fix": "Odstráňte interné priečinky z robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Chybové hlásenia prezrádzajú, ktoré súbory existujú",
+          "seen": "Chyba po neúspešnom stiahnutí sa líši podľa prípadu, čo cudziemu človeku prezradí, či súbor alebo priečinok existuje.",
+          "fix": "Vracajte jedno pevné chybové hlásenie. Otestujte znova s existujúcim a chýbajúcim súborom.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Stránka stavu zdieľa technické podrobnosti",
+          "seen": "Stránka stavu každému prezradí, aká služba a verzia beží.",
+          "fix": "Obmedzte stránku stavu na interné monitorovanie.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Dnes",
+          "items": {
+            "0": "Zavrieť odkaz na sťahovanie",
+            "1": "Kontrolovať vlastníka pri každom súbore",
+            "2": "Zmeniť všetky heslá",
+            "3": "Naozaj zavrieť obmedzený priečinok",
+            "4": "Vytvoriť skutočné logovanie a núdzové zastavenie"
+          }
+        },
+        "1": {
+          "when": "Tento týždeň",
+          "items": {
+            "0": "Odstrániť zverejnené prihlasovacie údaje",
+            "1": "Skryť názov obmedzeného súboru",
+            "2": "Chrániť formuláre pred požiadavkami z iných webov",
+            "3": "Odstrániť token z odpovede na prihlásenie",
+            "4": "Obmedziť pokusy o prihlásenie",
+            "5": "Obmedziť pridávanie záznamov a umožniť upratovanie"
+          }
+        },
+        "2": {
+          "when": "Tento mesiac",
+          "items": {
+            "0": "Upratať robots.txt",
+            "1": "Používať jedno pevné chybové hlásenie",
+            "2": "Obmedziť stránku stavu na interné monitorovanie"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Názvy súborov sa pri nahrávaní overujú",
+          "proof": "Názvy s bodkami alebo lomkami vrátia 400"
+        },
+        "1": {
+          "title": "Žiadna injekcia skriptu cez odkaz na sťahovanie",
+          "proof": "Značky script sa vracajú zakódované"
+        },
+        "2": {
+          "title": "Relácia sa pri prihlásení obnoví",
+          "proof": "Token spred prihlásenia vráti 401"
+        },
+        "3": {
+          "title": "Odhlásenie naozaj ukončí reláciu",
+          "proof": "Opätovné použitie starého tokenu vráti 401"
+        },
+        "4": {
+          "title": "Úpravy a mazanie cez API sú zavreté",
+          "proof": "PUT, PATCH a DELETE vrátia 404"
+        },
+        "5": {
+          "title": "Žiadna SQL injekcia v prihlasovacom formulári",
+          "proof": "Každý pokus o injekciu dostane rovnaké 401"
+        },
+        "6": {
+          "title": "Hlavičkám s rolou sa nedôveruje",
+          "proof": "Podvrhnutá hlavička s rolou admin vráti 403"
+        },
+        "7": {
+          "title": "Jednoduché triky s cestou sú zablokované",
+          "proof": "Jednoducho kódovaný prechod adresármi vráti 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Testovacie prostredie",
+          "text": "Test použil laboratórnu aplikáciu s umelými dátami. Neboli zapojené žiadne skutočné zákaznícke dáta."
+        },
+        "1": {
+          "title": "V tejto správe nie sú žiadne tajomstvá",
+          "text": "Heslá a tokeny sú vynechané, pretože ich vytlačenie by ich znova šírilo."
+        },
+        "2": {
+          "title": "Testovacie nahrávky zostávajú",
+          "text": "V laboratórnom prostredí stále čaká niekoľko testovacích súborov."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai vykonáva bezpečnostné testy len pre vlastníkov, ktorí preukázali kontrolu nad svojím webom. Dôkazy ani obsah správ sa nikdy neposielajú e-mailom.",
+      "contact": "Otázky: {support}. Nečakali ste tento e-mail alebo vidíte prevádzku, o ktorú ste nežiadali? {where}",
+      "contactWhere": "{email} alebo {url}",
+      "buttonHelp": "Tlačidlo nefunguje? Skopírujte tento odkaz do prehliadača:"
+    },
+    "signIn": {
+      "subject": "Váš prihlasovací odkaz do hackmywebsite.ai",
+      "title": "Prihláste sa do hackmywebsite.ai",
+      "body": "Prihláste sa tlačidlom nižšie. Odkaz funguje raz a jeho platnosť vyprší o {minutes} min.",
+      "ignore": "Ak ste o to nežiadali, tento e-mail ignorujte: bez odkazu sa do účtu nikto nedostane. Otvorením odkazu sa zobrazí len potvrdzovacia stránka. Prihlásite sa až stlačením tlačidla Prihlásiť sa na nej a pre adresu, ktorá je pre nás nová, sa vtedy aj vytvorí účet.",
+      "cta": "Prihlásiť sa"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Váš účet je naplánovaný na zmazanie",
+      "title": "Váš účet je naplánovaný na zmazanie",
+      "staffLogged": "Náš tím podpory zaznamenal žiadosť o zmazanie vášho účtu.",
+      "whatHappens": "Dovtedy sa nič nezmaže a nové testy aj dobitia sú pozastavené. Pred zmazaním náš tím skontroluje otvorené testy, prípady zneužitia a faktúry a rozhodne o nevyužitom kredite: zakúpený kredit vo výške {threshold} alebo viac sa vráti na vašu kartu, ak nie je otvorený žiadny prípad zneužitia, inak prepadá. Pred týmto dátumom si stiahnite správy, ktoré si chcete ponechať.",
+      "notYou": "Ak ste o to nežiadali, prihláste sa, zrušte zmazanie na stránke Účet a kontaktujte {abuse}.",
+      "cta": "Otvoriť účet"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Zmazanie vášho účtu bolo zrušené",
+      "title": "Zmazanie vášho účtu bolo zrušené",
+      "body": "Váš účet zostáva tak, ako je. Nové testy a dobitia opäť fungujú.",
+      "notYou": "Ak ste ho nezrušili sami, kontaktujte {abuse}.",
+      "cta": "Otvoriť účet"
+    },
+    "accountDeleted": {
+      "subject": "Váš účet bol zmazaný",
+      "title": "Váš účet bol zmazaný",
+      "body": "Váš účet bol zmazaný. Faktúry uchovávame podľa daňových predpisov, bezpečnostné záznamy dva roky. Vaše správy sú preč."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Potvrďte svoju novú prihlasovaciu adresu pre hackmywebsite.ai",
+        "title": "Potvrďte svoju novú prihlasovaciu adresu",
+        "body": "Bola podaná žiadosť o zmenu prihlasovacej adresy účtu hackmywebsite.ai na túto adresu. Tlačidlom nižšie potvrďte, že táto schránka patrí vám. Odkaz funguje raz a jeho platnosť vyprší o {hours} h.",
+        "next": "Zatiaľ sa nič nemení: náš tím dokončí zmenu po potvrdení a keď bude hotová, dostanete sem e-mail. Ak ste o to nežiadali, tento e-mail ignorujte.",
+        "cta": "Potvrdiť túto adresu"
+      },
+      "confirmOld": {
+        "subject": "Potvrďte zmenu svojej prihlasovacej adresy",
+        "title": "Potvrďte zmenu svojej prihlasovacej adresy",
+        "body": "Náš tím podpory zaznamenal žiadosť o zmenu prihlasovacej adresy vášho účtu hackmywebsite.ai na {address}. Tlačidlom nižšie potvrďte, že ste o to žiadali vy. Odkaz funguje raz a jeho platnosť vyprší o {hours} h.",
+        "next": "Nič sa nezmení, kým to nepotvrdíte tu a kým nebude potvrdená aj nová adresa. Ak ste o to nežiadali, tento e-mail ignorujte a kontaktujte {abuse}.",
+        "cta": "Potvrdiť zmenu"
+      },
+      "requested": {
+        "subject": "Bola podaná žiadosť o zmenu vašej prihlasovacej adresy",
+        "title": "Bola podaná žiadosť o zmenu vašej prihlasovacej adresy",
+        "body": "Dňa {date} bola z prehliadača prihláseného do vášho účtu podaná žiadosť o zmenu prihlasovacej adresy vášho účtu na {address}. Nič sa nezmení, kým nebude nová adresa potvrdená a náš tím zmenu nedokončí.",
+        "notYou": "Ak ste to neboli vy, prihláste sa, zrušte zmenu na stránke Účet, odhláste sa, čím sa ukončia všetky relácie, a kontaktujte {abuse}.",
+        "cta": "Otvoriť účet"
+      },
+      "changed": {
+        "subject": "Prihlasovacia adresa vášho účtu bola zmenená",
+        "title": "Vaša prihlasovacia adresa bola zmenená",
+        "body": "Prihlasovacia adresa vášho účtu bola dňa {date} zmenená na {address}. Ak ste to neboli vy, kontaktujte {abuse}."
+      },
+      "welcome": {
+        "subject": "Toto je teraz prihlasovacia adresa vášho účtu",
+        "title": "Vaša prihlasovacia adresa bola zmenená",
+        "body": "Od {date} je toto prihlasovacia adresa vášho účtu hackmywebsite.ai. Prihlasovacie odkazy, upozornenia a kódy k správam budú odteraz chodiť sem.",
+        "next": "Všetky relácie účtu boli ukončené: prihláste sa znova s touto adresou. Váš zostatok, domény, testy, správy a faktúry zostávajú v účte. Vystavené faktúry sa nemenia a ďalšie dobitie použije fakturačné údaje, ktoré zadáte pri platbe.",
+        "cta": "Prihlásiť sa"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Správa uvoľnená po kontrole: {host}",
+      "title": "Vaša správa je uvoľnená",
+      "reviewed": "Človek z nášho tímu skontroloval zistenia {retest, select, yes {bezplatného opakovaného testu vášho {name} pre {host}} other {vášho {name} pre {host}}} a zapečatená správa je vám teraz uvoľnená.",
+      "code": "Kód na jej otvorenie s platnosťou 48 hodín príde v samostatnom e-maile \"Zapečatená správa pre {host} je pripravená\". Správu otvoríte v prehliadači svojím heslom k správam.",
+      "call": "Ak chcete správu prejsť s nami, naplánujte si hovor o tejto správe: použite tlačidlo nižšie alebo napíšte na {support} s predmetom \"{subject}\".",
+      "cta": "Naplánovať hovor o tejto správe"
+    },
+    "verificationCode": {
+      "subject": "Overovací kód pre {host}",
+      "title": "Niekto požiadal o overenie {host}",
+      "asked": "{requester} požiadal hackmywebsite.ai o overenie kontroly nad {host}. Táto správa prišla na {mailbox}, pretože je to rolová schránka tejto domény.",
+      "expires": "Platnosť kódu vyprší o {minutes} min.",
+      "meaning": "Zadaním tohto kódu v portáli hackmywebsite.ai potvrdzujete, že {requester} môže objednať aktívne bezpečnostné testovanie {host}. Takéto testy zahŕňajú skutočné pokusy o útok na web.",
+      "share": "Tento kód nikomu neposkytujte. Dajte ho {requester} len vtedy, ak táto osoba môže za vašu organizáciu povoliť bezpečnostné testovanie {host}.",
+      "unexpected": "Ak ste túto správu nečakali, nerobte nič. Bez kódu sa nič netestuje. Môžete to nahlásiť na {abuse}.",
+      "codeLabel": "Overovací kód"
+    },
+    "reportReady": {
+      "subject": "Zapečatená správa pre {host} je pripravená",
+      "subjectReissue": "Nový kód na doručenie pre {host}",
+      "title": "Vaša zapečatená správa je pripravená",
+      "titleReissue": "Nový kód na doručenie je pripravený",
+      "sealed": "Test pre {host} je dokončený a jeho správa je zapečatená vaším kľúčom k správam.",
+      "codeValid": "Kód v tomto e-maile otvára stránku doručenia do {until}. Môžete ho použiť {downloads}-krát.",
+      "needKey": "Na prečítanie správy potrebujete aj heslo k správam a kľúč k správam: prihláste sa ako vlastník účtu alebo načítajte uložený súbor obnovovacej sady.",
+      "neverShare": "Podpora od vás nikdy nežiada heslo k správam. Nikomu ho neposkytujte.",
+      "codeLabel": "Kód na doručenie (48 hodín)",
+      "cta": "Otvoriť stránku doručenia"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Otvoriť test",
+      "wallet": "Otvoriť zostatok",
+      "domains": "Otvoriť domény",
+      "reportKey": "Otvoriť kľúč k správam",
+      "delivery": "Otvoriť stránku doručenia",
+      "notifications": "Otvoriť upozornenia",
+      "portal": "Otvoriť portál"
+    },
+    "accountDeletionScheduled": {
+      "title": "Zmazanie účtu naplánované",
+      "body": "Váš účet je naplánovaný na zmazanie dňa {date}. Ak ho chcete zrušiť, prihláste sa pred týmto dátumom."
+    },
+    "accountDeletionCancelled": {
+      "title": "Zmazanie účtu zrušené",
+      "body": "Váš účet zostáva tak, ako je."
+    },
+    "emailChangeConfirmed": {
+      "title": "Nová prihlasovacia adresa potvrdená",
+      "body": "Náš tím teraz dokončí zmenu vašej prihlasovacej adresy. Keď bude hotová, dostanete e-mail na obe adresy."
+    },
+    "emailChangeApplied": {
+      "title": "Prihlasovacia adresa zmenená",
+      "body": "Prihlasovacia adresa vášho účtu je teraz {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Odborná kontrola {host} sa začala",
+      "body": "{retest, select, yes {Bezplatný opakovaný test vášho {name} pre {host}} other {Váš {name} pre {host}}} je dokončený a jeho správa je zapečatená vaším kľúčom k správam. Človek z nášho tímu teraz kontroluje zistenia, kým vám správu uvoľníme. Keď bude uvoľnená, dostanete správu s kódom na jej otvorenie."
+    },
+    "deepReviewReleased": {
+      "title": "Správa uvoľnená po kontrole: {host}",
+      "body": "Človek z nášho tímu skontroloval zistenia {retest, select, yes {bezplatného opakovaného testu vášho {name} pre {host}} other {vášho {name} pre {host}}} a správa je vám uvoľnená. Kód na jej otvorenie príde e-mailom. Ak chcete správu prejsť s nami, naplánujte si hovor na stránke testu."
+    },
+    "retestQueued": {
+      "title": "Opakovaný test v poradí",
+      "body": "Váš bezplatný opakovaný test {host} je v poradí. {queue} Ide o opakovaný test zahrnutý vo vašom {name}{hasDay, select, yes {, ktorý bol dokončený {day}} other {}}, takže sa nič neblokuje ani nestrháva. Keď sa test spustí, upozorníme vás."
+    },
+    "walletActionTopup": {
+      "title": "Zostatok pridaný",
+      "body": "K vášmu zostatku bolo pridaných {amount}. Nevyužitý kredit vyprší po 42 dňoch."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Náš e-mail na vašu adresu bol nahlásený ako nevyžiadaný",
+      "body": "Prestali sme posielať e-maily na {address}: prihlasovacie odkazy, kódy a upozornenia sa tam už nedostanú. Ak išlo o omyl, napíšte na {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} nahlásila náš e-mail ako nevyžiadaný",
+      "body": "Na túto adresu už e-maily posielať nebudeme. Na preukázanie vlastníctva domény používajte len schránku, ktorú ovládate."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "E-mail na vašu adresu sa vrátil",
+      "body": "E-mail na {address} sa vrátil ako nedoručiteľný, takže sme naň prestali posielať. Prihlasovacie odkazy a kódy sa k vám tam nedostanú. Napíšte na {support} z funkčnej adresy."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "E-mail na {address} sa vrátil",
+      "body": "Schránka neprijíma naše e-maily, takže od nás už ďalšie nedostane. Vyberte inú schránku alebo iný spôsob overenia."
+    },
+    "emailDeliveryFailed": {
+      "title": "E-mail na {address} nebol doručený",
+      "body": "Prijímajúci poštový server ho tentoraz neprevzal. Ak obsahoval kód, požiadajte o nový."
+    },
+    "orderQueued": {
+      "title": "Test v poradí",
+      "body": "{paid, select, yes {Vaša platba {amount} je prijatá. } other {}}{host} je v poradí. {queue, select, held {Tento test je pozastavený na kontrolu naším oddelením pre zneužitie. Ponecháva si blokáciu a počas čakania sa nič nestrháva.} parked {Tento test čaká na nový dôkaz vlastníctva svojej domény. Miesto v poradí si ponecháva 7 dní.} blockedKey {Tento test sa zatiaľ nemôže spustiť: vo vašom účte nie je heslo k správam a správa musí byť ním zapečatená. Nastavte heslo a test sa spustí sám. Bez neho sa po 7 dňoch bezplatne zruší.} blockedProof {Dôkaz vlastníctva domény sa nám práve nepodarilo overiť a skúšame to ďalej. Test si ponecháva miesto a spustí sa, keď overenie opäť zafunguje.} waiting {Čaká sa na pracovný server.} offline {Pozícia {position} z {total} v poradí. Odhadovaný začiatok: neznámy, kým je skener offline. Vaše miesto zostáva zachované.} soon {Pozícia {position} z {total} v poradí. Odhadovaný začiatok: hneď ako ho pracovný server prevezme, zvyčajne do minúty.} other {Pozícia {position} z {total} v poradí. Odhadovaný začiatok: o {eta}.}} Keď sa test spustí, upozorníme vás."
+    },
+    "orderFailed": {
+      "title": "Váš {test} pre {host} sa nepodarilo spustiť",
+      "body": "Vaša platba {amount} je na vašom zostatku. {reason, select, domain {Doména už nie je pre váš účet overená.} expired {Platnosť dôkazu vlastníctva domény vypršala. Najprv doménu znova overte.} hold {Váš účet alebo táto doména je v kontrole nášho oddelenia pre zneužitie, takže žiadny nový test sa nemôže spustiť, kým sa kontrola neuzavrie.} key {Váš účet nemá heslo k správam, takže nie je čím správu zapečatiť. Najprv ho nastavte.} deletion {Váš účet je naplánovaný na zmazanie. Najprv zrušte zmazanie na stránke Účet.} balance {Kredit z tejto platby bol použitý na iný test skôr, ako sa tento mohol zaradiť do poradia.} refunded {Platba bola vrátená skôr, ako sa test mohol zaradiť do poradia.} other {Pri zaraďovaní do poradia sa na našej strane niečo pokazilo.}} Keď sa to vyrieši, spustite test znova v sekcii Nový test: spustí sa z vášho zostatku a nebudete platiť znova."
+    },
+    "paymentTopup": {
+      "title": "Zostatok pridaný",
+      "body": "K vášmu zostatku bolo pridaných {amount}. Nevyužitý kredit vyprší po 42 dňoch."
+    },
+    "paymentCreditRemoved": {
+      "title": "Kredit odobratý",
+      "body": "Z vášho zostatku bolo odobratých {amount} nevyužitého kreditu."
+    },
+    "walletExpired": {
+      "title": "Platnosť kreditu vypršala",
+      "body": "{amount} nevyužitého kreditu prekročilo 42 dní a bolo odobratých z vášho zostatku."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Platnosť kreditu vyprší o # deň} few {Platnosť kreditu vyprší o # dni} many {Platnosť kreditu vyprší o # dňa} other {Platnosť kreditu vyprší o # dní}}",
+      "body": "{amount} vášho predplateného kreditu vyprší {date}. Ak ho chcete využiť, zaraďte do poradia test ešte predtým."
+    },
+    "walletRefundFailed": {
+      "title": "Vrátenie peňazí sa nepodarilo odoslať",
+      "body": "{amount} sa nepodarilo vrátiť na vašu kartu.{back, select, yes { {restored} je späť na vašom zostatku.} other {}} Napíšte na {support} a dohodneme iný spôsob."
+    },
+    "walletRefundSent": {
+      "title": "Vrátenie peňazí odoslané",
+      "body": "{amount} nevyužitého kreditu je na ceste späť na vašu kartu{vat, select, yes {, {card} spolu so zaplatenou DPH} other {}}. Ako rýchlo sa zobrazí, rozhoduje vaša banka."
+    },
+    "walletPaymentRefunded": {
+      "title": "Platba vrátená",
+      "body": "{card} z dobitia bolo vrátených na vašu kartu. Z vášho zostatku bolo odobratých {removed} nevyužitého kreditu."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Kredit za čistý výsledok pridaný",
+      "body": "Skontrolovali sme čistý výsledok vášho testu. Na váš zostatok sme vrátili {amount}."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Kredit za čistý výsledok nebol uplatnený",
+      "body": "Skontrolovali sme čistý výsledok vášho testu a kredit {amount} sme neuplatnili. Napíšte na {support} a prejdeme to spolu."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Podpora pridala {amount} k vášmu zostatku",
+      "body": "Náš tím podpory pridal {amount} k vášmu zostatku. Môžete ho využiť 42 dní. Uvedený dôvod: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Podpora odobrala {amount} z vášho zostatku",
+      "body": "Náš tím podpory odobral {amount} z vášho zostatku. Uvedený dôvod: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Správa pre {host} bola stiahnutá",
+      "body": "Naše oddelenie pre zneužitie stiahlo zapečatenú správu vášho testu {host}{finished, select, yes {, dokončeného {date}} other {}}. Zapečatený súbor a jeho kódy na doručenie sú zmazané, takže správu už nemožno otvoriť. Dôvod: {why} Otázky k tomu: {support}."
+    },
+    "runCancelled": {
+      "title": "Test pre {host} bol zrušený"
+    },
+    "runInconclusive": {
+      "title": "Test pre {host} je nepreukázateľný"
+    },
+    "runFailed": {
+      "title": "Test pre {host} zlyhal"
+    },
+    "runRestarted": {
+      "title": "Váš test {host} sa reštartuje",
+      "body": "Váš test bol na našej strane prerušený pred dokončením. Je späť v poradí, pred novšími testami, a spustí sa znova od začiatku. Prerušený pokus sa nestrháva."
+    },
+    "runCancelRequested": {
+      "title": "Požiadané o zrušenie pre {host}",
+      "body": "Pracovný server dostal pokyn zastaviť. Doteraz vykonaná práca sa strhne a zvyšok blokácie sa uvoľní hneď, ako to potvrdí, najneskôr do desiatich minút."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Požiadané o zrušenie pre {host}",
+      "body": "Pracovný server dostal pokyn zastaviť a opakovaný test skončí hneď, ako to potvrdí, najneskôr do desiatich minút. Opakovaný test je bezplatný, takže sa nič nestrháva."
+    },
+    "runHold": {
+      "title": "Váš test {host} je pozastavený na kontrolu",
+      "body": "Naše oddelenie pre zneužitie preveruje tento test. Skener dostal pokyn zastaviť a test sa vracia do poradia, kde čaká, kým sa kontrola neuzavrie. Prerušený pokus sa nestrháva a blokácia na vašom zostatku zostáva. Otázky: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Váš test {host} je pozastavený na kontrolu",
+      "body": "Naše oddelenie pre zneužitie preveruje tento test. Skener dostal pokyn zastaviť a test sa vracia do poradia, kde čaká, kým sa kontrola neuzavrie. Prerušený pokus sa nestrháva. Otázky: {support}."
+    },
+    "runKill": {
+      "title": "Váš test {host} je zastavený na kontrolu",
+      "body": "Naše oddelenie pre zneužitie zastavilo tento test. Skončí do desiatich minút a znova sa nespustí. Keď skončí, dostanete správu s informáciou, čo sa strhlo. Otázky: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Váš test {host} je pozastavený na kontrolu",
+      "body": "Naše oddelenie pre zneužitie preveruje tento test pred jeho spustením. Ponecháva si miesto v poradí aj blokáciu a počas čakania sa nič nestrháva. Môžete ho bezplatne zrušiť. Otázky: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Váš test {host} je späť v poradí",
+      "body": "Kontrola je hotová a test si ponecháva miesto v poradí. Spustí sa, keď príde na rad."
+    },
+    "runBackAfterVerification": {
+      "title": "Váš test {host} je späť v poradí",
+      "body": "Doména je znova overená. Test si ponechal miesto v poradí a spustí sa, keď príde na rad."
+    },
+    "runVerificationNeeded": {
+      "title": "Znova overte {host}, aby sa mohol váš test spustiť"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Nasmerujte {host} na verejnú adresu, aby sa mohol váš test spustiť"
+    },
+    "runReportKeyMissing": {
+      "title": "Nastavte heslo k správam, aby sa mohol spustiť váš test {host}",
+      "body": "Váš test je na rade, ale nemôže sa spustiť: správa musí byť zapečatená vaším kľúčom k správam a žiadny nemáte. Nastavte heslo a test sa spustí sám. Bez neho sa po 7 dňoch bezplatne zruší."
+    },
+    "runStarted": {
+      "title": "Váš test sa spustil"
+    },
+    "runBriefing": {
+      "title": "Priebežná správa {seq} pre {host} je pripravená",
+      "body": "Zatiaľ {count, plural, one {# zistenie} few {# zistenia} many {# zistenia} other {# zistení}} pri {pct} % rozpočtu. Otvorte test a pozrite si aktuálny stav. Priebežné správy sú predbežné."
+    },
+    "runFinishedNoCode": {
+      "title": "Test pre {host} je dokončený",
+      "body": "Test je dokončený a jeho správa je zapečatená. Kód na doručenie sa práve nepodarilo odoslať. Otvorte test a zvoľte Poslať mi nový kód e-mailom."
+    },
+    "verificationVerified": {
+      "title": "{host} je overený"
+    },
+    "verificationRevoked": {
+      "title": "Overenie {host} bolo odvolané"
+    },
+    "verificationExpired": {
+      "title": "Platnosť overenia {host} vypršala"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {Platnosť overenia {host} vyprší o # deň} few {Platnosť overenia {host} vyprší o # dni} many {Platnosť overenia {host} vyprší o # dňa} other {Platnosť overenia {host} vyprší o # dní}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Kódy cez schránku pre {host} sú pozastavené",
+      "body": "Pre {host} bolo za 24 hodín zadaných {tries} nesprávnych kódov, preto sú kódy cez schránku pozastavené do {until}, vo všetkých účtoch. Niekto možno háda kódy. Stále môžete overiť pomocou DNS záznamu, súboru alebo meta značky a na stránke Domény môžete kódy cez schránku pre {host} úplne vypnúť."
+    },
+    "verificationManualReceived": {
+      "title": "Podpísané oprávnenie pre {host} prijaté",
+      "body": "Pred rozhodnutím náš tím overí podpisujúceho cez samostatný kanál. Keď bude rozhodnuté, dostanete upozornenie a e-mail."
+    },
+    "verificationManualRejected": {
+      "title": "Podpísané oprávnenie pre {host} nebolo prijaté",
+      "body": "Náš tím skontroloval podpísané oprávnenie, ktoré ste nahrali pre {host}, a neprijal ho. Dôvod: {note}{period, select, yes {.} other {}} Môžete nahrať nový dokument alebo preukázať kontrolu DNS záznamom, súborom na webe, meta značkou alebo rolovou schránkou."
+    },
+    "reportKeyReplaced": {
+      "title": "Váš kľúč k správam bol vymenený",
+      "body": "Nové správy sa pečatia novým kľúčom. Skôr zapečatené správy zostávajú zapečatené starým kľúčom a otvárajú sa starým heslom. Ak ste to neurobili vy, ihneď kontaktujte podporu."
+    },
+    "reportReady": {
+      "title": "Zapečatená správa pre {host} je pripravená",
+      "body": "Test {runId} je zapečatený. Použite 48-hodinový kód zaslaný e-mailom a potom dešifrujte svojím heslom k správam."
+    },
+    "reportReissued": {
+      "title": "Nový kód na doručenie pre {host}",
+      "body": "Test {runId} je zapečatený. Použite 48-hodinový kód zaslaný e-mailom a potom dešifrujte svojím heslom k správam."
+    },
+    "deliveryLocked": {
+      "title": "Kód na doručenie pre {host} je zablokovaný",
+      "body": "Kód na doručenie správy pre {host} bol {attempts}-krát zadaný nesprávne a už nefunguje. Samotná zapečatená správa je nedotknutá. Požiadajte o nový kód na stránke testu: príde s novým odkazom, takže starý odkaz už nikomu nie je na nič. Ak nesprávne kódy nezadali vy, niekto iný má starý odkaz. Bez kódu a vášho hesla nemohol nič otvoriť."
+    },
+    "reportKeyNeeded": {
+      "title": "Nastavte heslo k správam",
+      "body": "Test pre {host} je dokončený. Nastavte heslo k správam a správa sa hneď zapečatí vaším novým kľúčom."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Tento test je pozastavený na kontrolu naším oddelením pre zneužitie. Ponecháva si blokáciu a počas čakania sa nič nestrháva.",
+      "parked": "Tento test čaká na nový dôkaz vlastníctva svojej domény. Miesto v poradí si ponecháva 7 dní.",
+      "blockedKey": "Tento test sa zatiaľ nemôže spustiť: vo vašom účte nie je heslo k správam a správa musí byť ním zapečatená. Nastavte heslo a test sa spustí sám. Bez neho sa po 7 dňoch bezplatne zruší.",
+      "blockedProof": "Dôkaz vlastníctva domény sa nám práve nepodarilo overiť a skúšame to ďalej. Test si ponecháva miesto a spustí sa, keď overenie opäť zafunguje.",
+      "waiting": "Čaká sa na pracovný server.",
+      "place": "Pozícia {position} z {total} v poradí.",
+      "offline": "{place} Odhadovaný začiatok: neznámy, kým je skener offline. Vaše miesto zostáva zachované.",
+      "soon": "{place} Odhadovaný začiatok: hneď ako ho pracovný server prevezme, zvyčajne do minúty.",
+      "eta": "{place} Odhadovaný začiatok: o {eta}."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}",
+      "hour": "{value, plural, one {# hodinu} few {# hodiny} many {# hodiny} other {# hodín}}",
+      "day": "{value, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}",
+      "minuteRange": "{low} až {value, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}",
+      "hourRange": "{low} až {value, plural, one {# hodinu} few {# hodiny} many {# hodiny} other {# hodín}}",
+      "dayRange": "{low} až {value, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}",
+      "range": "{low} až {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Doména už nie je pre váš účet overená.",
+      "expired": "Platnosť dôkazu vlastníctva domény vypršala. Najprv doménu znova overte.",
+      "hold": "Váš účet alebo táto doména je v kontrole nášho oddelenia pre zneužitie, takže žiadny nový test sa nemôže spustiť, kým sa kontrola neuzavrie.",
+      "key": "Váš účet nemá heslo k správam, takže nie je čím správu zapečatiť. Najprv ho nastavte.",
+      "deletion": "Váš účet je naplánovaný na zmazanie. Najprv zrušte zmazanie na stránke Účet.",
+      "balance": "Kredit z tejto platby bol použitý na iný test skôr, ako sa tento mohol zaradiť do poradia.",
+      "refunded": "Platba bola vrátená skôr, ako sa test mohol zaradiť do poradia.",
+      "error": "Pri zaraďovaní do poradia sa na našej strane niečo pokazilo."
+    },
+    "testFallback": "test"
+  },
+  "tax": {
+    "vat": "{subtotal} plus {tax} DPH",
+    "reverseCharge": "{subtotal}, prenesenie daňovej povinnosti",
+    "none": "{subtotal}, bez DPH"
+  },
+  "report": {
+    "untitledFinding": "Zistenie bez názvu",
+    "endpointMissing": "Endpoint nebol zaznamenaný",
+    "statusMissing": "stav nebol zaznamenaný",
+    "noFindings": "Pre tento test neboli zaznamenané žiadne zistenia.",
+    "threshold": "prah {pct} %",
+    "noBriefings": "Neboli zverejnené žiadne priebežné správy.",
+    "htmlTitle": "Zapečatená správa z testu | {host}",
+    "brand": "hackmywebsite.ai / ukážková správa",
+    "runLine": "Test {runId}",
+    "price": "Cena",
+    "charged": "Strhnuté",
+    "findings": "Zistenia",
+    "progressUpdates": "Priebežné správy",
+    "demoNote": "Ukážková správa z lokálneho náhľadu, napísaná z fiktívnych zistení. Bola zapečatená vaším kľúčom k správam a dešifrovaná vo vašom prehliadači vaším heslom.",
+    "findingsHint": "Stav na konci testu",
+    "progressHint": "Zverejnené počas testu",
+    "foot": "Vygenerované lokálnym náhľadom hackmywebsite.ai. Skutočnú správu z testu píše a pečatí pracovný server a obsahuje dôkazy ku každému zisteniu."
+  }
+}

@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Está a ver tráfego nosso? | hackmywebsite.ai",
+    "metaDescription": "A hackmywebsite.ai só testa sites de proprietários que provaram o controlo do domínio. Se o nosso scanner aparecer inesperadamente nos seus registos, comunique-o aqui e paramos a execução.",
+    "principles": {
+      "ownership": {
+        "title": "Só com prova de propriedade",
+        "text": "Só avaliamos um domínio depois de o proprietário provar que o controla: um registo DNS, um ficheiro no site, uma meta tag, um código enviado para uma caixa de correio funcional do domínio ou uma autorização assinada. Voltamos a verificar quando a execução começa e guardamos esse registo para cada execução."
+      },
+      "disruption": {
+        "title": "Sem perturbações",
+        "text": "As nossas regras para cada avaliação: sem negação de serviço, sem testes de volume e nada que altere dados sem o consentimento explícito do proprietário."
+      },
+      "source": {
+        "title": "Uma origem reconhecível",
+        "text": "As avaliações saem dos endereços indicados nesta página, para que nos possa reconhecer, colocar na lista de permissões ou bloquear."
+      }
+    },
+    "include": {
+      "ip": "O endereço IP de origem que viu",
+      "time": "A hora, com o fuso horário",
+      "host": "O host ou URL que foi atingido",
+      "log": "Uma ou duas linhas de registo, se as puder partilhar"
+    },
+    "eyebrow": "Abusos",
+    "title": "Está a ver tráfego da hackmywebsite.ai?",
+    "intro": "Testamos sites para os seus proprietários, a pedido deles. Se o nosso scanner aparecer nos seus registos e não estava à espera, diga-nos. Podemos mandar parar uma execução de imediato, que termina então em cerca de dez minutos, e dizemos-lhe ao abrigo de que autorização decorreu.",
+    "whatToSend": "O que nos deve enviar",
+    "whatNext": "O que acontece a seguir",
+    "step1": "Confirmamos a receção da sua mensagem. O nosso objetivo é fazê-lo no prazo de uma hora.",
+    "step2": "Paramos a execução correspondente, ou retemo-la antes de começar, enquanto analisamos o caso.",
+    "step3": "Respondemos com o registo de autorização desse host e o período do teste, ou confirmamos que o tráfego não era nosso.",
+    "howWeWork": "Como trabalhamos",
+    "addresses": "Os endereços do nosso scanner",
+    "rangesIntro": "O tráfego das avaliações vem apenas destes intervalos. Encomendou o teste? Coloque-os na lista de permissões da sua firewall ou WAF para que a avaliação não seja interrompida.",
+    "range": "Intervalo",
+    "reverseDns": "DNS inverso",
+    "region": "Região",
+    "notSet": "não definido",
+    "noRanges": "O intervalo dedicado do nosso scanner é publicado nesta página antes do início da primeira avaliação em produção.",
+    "ordered": "Encomendou esta avaliação?",
+    "orderedText": "Acompanhe a execução em direto no portal. Pode ver o que os agentes estão a fazer e quando o relatório é selado.",
+    "openPortal": "Abrir o portal"
+  },
+  "languagePicker": {
+    "label": "Idioma: {language}",
+    "list": "Escolha um idioma",
+    "search": "Procurar idioma",
+    "none": "Nenhum idioma encontrado"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Testes de segurança a preço fixo de um site que é seu, feitos por agentes especializados. Receba conclusões fundamentadas em provas e um relatório selado que só o senhor pode abrir.",
+    "ogDescription": "Avaliações de segurança feitas por agentes, a preço fixo por pacote, com propriedade verificada e um relatório selado entregue através de um código válido por 48 horas."
+  },
+  "footer": {
+    "tagline": "Apenas avaliações autorizadas. A propriedade é verificada antes de uma execução começar.",
+    "pricing": "Preços",
+    "start": "Começar",
+    "signIn": "Iniciar sessão",
+    "reportAbuse": "Comunicar abuso",
+    "contact": "Contacto"
+  },
+  "siteHeader": {
+    "sampleReport": "Relatório de exemplo",
+    "pricing": "Preços",
+    "signIn": "Iniciar sessão",
+    "start": "Começar"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "painel",
+        "assessments": "avaliações",
+        "domains": "domínios",
+        "wallet": "carteira",
+        "reportKey": "chave de relatório",
+        "notifications": "notificações",
+        "account": "conta"
+      },
+      "admin": "Administração",
+      "onYourSide": "Estamos do seu lado",
+      "onYourSideBody": "Só testamos o que prova ser seu, e só o senhor pode abrir o relatório.",
+      "sampleReport": "Como é um relatório",
+      "questions": "Dúvidas? {email}",
+      "signOut": "Terminar sessão",
+      "authorizedOnly": "Apenas avaliações autorizadas",
+      "notifications": "Notificações",
+      "new": "Nova"
+    },
+    "notifications": {
+      "eyebrow": "Notificações",
+      "title": "O que mudou.",
+      "intro": "Atualizações da fila, resumos e avisos de relatório. As mensagens mais importantes também seguem para o e-mail da sua conta. Um código de entrega nunca aparece aqui: chega apenas por e-mail.",
+      "markAllRead": "Marcar todas como lidas",
+      "explainer": {
+        "title": "Sobre o que o notificamos",
+        "queuedTitle": "Em fila",
+        "queuedText": "A sua posição na fila e um início estimado, no momento em que coloca uma execução em fila.",
+        "startedTitle": "Execução iniciada",
+        "startedText": "Um worker pegou na sua avaliação. A partir desse momento pode acompanhar o enxame em direto.",
+        "progressTitle": "Atualização de progresso pronta",
+        "progressText": "Uma atualização curta e preliminar sempre que o orçamento passa um limiar.",
+        "reportTitle": "Relatório pronto",
+        "reportText": "O seu relatório selado está à espera. O código de 48 horas para o abrir chega por e-mail.",
+        "note": "Também recebe notícias nossas quando uma execução falha, termina sem resultado utilizável ou é cancelada, e quando não pode começar porque um domínio tem de ser verificado novamente ou falta uma frase-passe do relatório."
+      },
+      "emptyTitle": "Ainda nada",
+      "emptyText": "Notificamo-lo quando uma execução começar ou houver uma atualização de progresso."
+    },
+    "reportKey": {
+      "eyebrow": "Acesso ao relatório",
+      "title": "A sua chave de relatório.",
+      "intro": "Cada relatório final é encriptado com esta chave antes de o portal o guardar, e só é desencriptado no seu navegador. O portal guarda o relatório selado e a sua chave de forma bloqueada. Não guarda a sua frase-passe.",
+      "explainer": {
+        "title": "Porquê uma frase-passe, e o que protege",
+        "makeTitle": "O seu navegador cria a chave",
+        "makeText": "É criado um par de chaves neste dispositivo. A metade privada nunca sai dele sem estar encriptada.",
+        "lockTitle": "Bloqueada com a sua frase-passe",
+        "lockText": "Antes de ser guardada, a chave privada é encriptada com uma frase-passe que só o senhor conhece.",
+        "staffTitle": "A equipa não consegue abrir o relatório",
+        "staffText": "O relatório final é selado com a sua chave. A equipa e o apoio ao cliente podem manusear o ficheiro selado, mas não o podem ler.",
+        "note": "O relatório selado é o relatório completo com as provas. As conclusões curtas em direto e as atualizações de progresso que vê na página de uma execução não são seladas: o portal guarda-as para lhas mostrar. Não há reposição da frase-passe. Se a perder, os relatórios selados com esta chave ficam fechados, e pode substituir a chave para relatórios futuros."
+      },
+      "dashboard": "Painel",
+      "assessments": "Avaliações",
+      "setup": {
+        "strengthEmpty": "Pelo menos 12 caracteres. Algumas palavras sem relação entre si funcionam melhor.",
+        "placeholderFirst": "Pelo menos 12 caracteres",
+        "placeholderSecond": "A mesma frase-passe",
+        "noMatch": "As duas frases-passe não coincidem.",
+        "noWebCrypto": "Este navegador não suporta WebCrypto. Use um navegador atual através de HTTPS.",
+        "alreadyConfigured": "Esta conta já tem uma chave de relatório ({keyId}), criada noutro separador ou noutro dispositivo. A frase-passe que acabou de escrever não foi guardada. Use a frase-passe dessa chave, ou substitua a chave abaixo.",
+        "couldNotSave": "Não foi possível guardar a chave de relatório.",
+        "couldNotCreate": "Não foi possível criar a chave de relatório.",
+        "createTitle": "Crie a sua frase-passe do relatório",
+        "createIntro": "O navegador gera um par de chaves. A chave privada é encriptada com a sua frase-passe antes de sair deste dispositivo. O servidor pode guardar a chave encriptada, mas não consegue abrir um relatório.",
+        "passphrase": "Frase-passe",
+        "repeatPassphrase": "Repita a frase-passe",
+        "noReset": "Não há reposição da frase-passe. Se a perder, os relatórios selados com esta chave ficam fechados. Guarde-a num gestor de palavras-passe e transfira o kit de recuperação depois deste passo: com o kit e a frase-passe pode abrir um relatório em qualquer dispositivo.",
+        "generating": "A gerar a chave...",
+        "create": "Criar chave de relatório",
+        "readyTitle": "A chave de relatório está pronta",
+        "readyText": "Os novos relatórios finais desta conta são selados com esta chave. Guarde bem a sua frase-passe. Não a conseguimos recuperar.",
+        "keyId": "id da chave {keyId}",
+        "created": "Criada em {date} · {count, plural, one {# relatório selado} other {# relatórios selados}} com ela",
+        "downloadKit": "Transferir kit de recuperação",
+        "kitText": "O kit de recuperação contém a chave privada encriptada e as respetivas definições. Não contém a sua frase-passe. Com o kit e a frase-passe pode abrir um relatório num dispositivo onde não tem sessão iniciada. Guarde os dois em separado.",
+        "earlierTitle": "Chaves anteriores",
+        "earlierText": "Os relatórios selados com uma chave anterior continuam a abrir com a frase-passe dessa chave. Já nada é selado com estas chaves.",
+        "replaced": "Substituída em {date} · {count, plural, one {# relatório selado} other {# relatórios selados}} com ela",
+        "kitFor": "Kit de {keyId}",
+        "wasReplaced": "A chave de relatório foi substituída. Os novos relatórios são selados com {newKeyId}. Os relatórios selados antes continuam selados com {oldKeyId} e abrem com a respetiva frase-passe. Transfira já o novo kit de recuperação.",
+        "kitCurrent": "Este kit pertence à sua chave atual ({keyId}).",
+        "kitEarlier": "Este kit pertence a uma chave anterior desta conta ({keyId}).",
+        "kitOther": "Este kit é da chave {keyId}, que não é uma chave desta conta.",
+        "fileUnreadable": "Não foi possível ler esse ficheiro.",
+        "typeToCheck": "Escreva a frase-passe que quer verificar.",
+        "checkOk": "Correto. Esta frase-passe abre a chave {keyId}.",
+        "checkWrong": "Essa não é a frase-passe da chave {keyId}.",
+        "checkFailed": "Não foi possível fazer a verificação neste navegador.",
+        "checkTitle": "Verifique a sua frase-passe ou um kit de recuperação",
+        "checkIntro": "Certifique-se de que ainda sabe a frase-passe antes de precisar dela. A verificação é feita neste navegador: nada é enviado, e um ficheiro de kit de recuperação não é carregado.",
+        "checkPassphrase": "Frase-passe a verificar",
+        "checkKit": "Kit de recuperação a verificar (opcional)",
+        "checking": "A verificar...",
+        "checkButton": "Verificar frase-passe",
+        "tickBox": "Assinale a caixa para confirmar que compreende o que acontece aos relatórios selados com a chave atual.",
+        "couldNotReplace": "Não foi possível substituir a chave de relatório.",
+        "replaceTitle": "Perdeu a frase-passe? Substitua a chave de relatório",
+        "replaceText1": "Uma nova chave com uma nova frase-passe passa a ser usada em todos os relatórios a partir de agora. A chave atual ({keyId}) é retirada e continua listada nas chaves anteriores.",
+        "replaceText2": "Os relatórios já selados com a chave atual ({count}) não passam para a nova chave. Só abrem com a frase-passe da chave atual. Se essa frase-passe se perder, esses relatórios ficam fechados: ninguém a pode repor, nem nós.",
+        "activeRuns": "Tem {count, plural, one {# avaliação} other {# avaliações}} em fila ou em curso. Os respetivos relatórios são selados com a chave que estiver em vigor quando a execução terminar.",
+        "newPassphrase": "Nova frase-passe",
+        "repeatNewPassphrase": "Repita a nova frase-passe",
+        "understand": "Compreendo que os relatórios selados com a chave atual não podem ser abertos com a nova frase-passe.",
+        "replaceButton": "Substituir chave de relatório",
+        "strength": {
+          "label": {
+            "0": "Demasiado fraca",
+            "1": "Aceitável",
+            "2": "Boa",
+            "3": "Forte"
+          },
+          "hint": {
+            "short": "Use pelo menos 12 caracteres. Uma frase mais longa é melhor.",
+            "repetitive": "Demasiado repetitiva. Use várias palavras diferentes.",
+            "pattern": "Isso repete um padrão curto. Use várias palavras diferentes.",
+            "guessable": "Demasiado fácil de adivinhar. Use algumas palavras sem relação entre si em vez de uma palavra comum com números.",
+            "sequence": "Isso é uma sequência de teclado ou de contagem. Use várias palavras diferentes.",
+            "more": "Acrescente mais caracteres ou outra palavra.",
+            "acceptable": "Serve. Mais uma palavra torna-a muito mais forte.",
+            "good": "Um bom comprimento. Guarde-a num gestor de palavras-passe.",
+            "strong": "Uma frase-passe forte. Guarde-a num gestor de palavras-passe."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Enviámos uma ligação de confirmação para o novo endereço. Abra-a para confirmar que o endereço é seu.",
+        "emailCancelled": "A alteração do seu endereço de início de sessão foi cancelada. Nada foi alterado.",
+        "deleteRequested": "A eliminação da sua conta está agendada. Enviámos a data para o seu endereço.",
+        "deleteCancelled": "A eliminação foi cancelada. A sua conta fica como está."
+      },
+      "errors": {
+        "emailInvalid": "Introduza um endereço de e-mail válido.",
+        "emailSame": "Esse já é o endereço de início de sessão da sua conta.",
+        "emailStaffAccount": "Esta é uma conta da equipa. O endereço segue as listas da equipa e não é alterado aqui.",
+        "emailLimit": "Foram pedidas demasiadas alterações de endereço nas últimas 24 horas. Tente novamente amanhã.",
+        "emailNoAddress": "A sua conta não tem nenhum endereço para alterar.",
+        "emailUndeliverable": "Não enviamos e-mails para esse endereço: e-mails anteriores foram devolvidos ou marcados como indesejados. Escolha outro endereço.",
+        "emailNone": "Não há nenhuma alteração de endereço para cancelar.",
+        "emailClosing": "A eliminação da sua conta está agendada, por isso o endereço não é alterado. Cancele primeiro a eliminação.",
+        "deleteConfirm": "Assinale primeiro a caixa.",
+        "deleteStaffAccount": "Esta é uma conta da equipa. É retirada das listas da equipa, não é eliminada aqui.",
+        "deleteFailed": "Não foi possível agendar a eliminação. Tente novamente daqui a pouco.",
+        "deleteNone": "Não há nenhuma eliminação para cancelar."
+      },
+      "waiting": {
+        "newTitle": "À espera do seu novo endereço",
+        "newText": "Enviámos uma ligação de confirmação para {newEmail}. Abra-a para confirmar que o endereço é seu. A ligação funciona durante {hours} horas.",
+        "oldTitle": "À espera do seu endereço atual",
+        "oldText": "A nossa equipa registou uma alteração para {newEmail}, e o novo endereço está confirmado. Confirme a alteração através da ligação que enviámos para {oldEmail}.",
+        "bothTitle": "À espera de ambos os endereços",
+        "bothText": "A nossa equipa registou uma alteração para {newEmail}. Confirme-a através da ligação que enviámos para {oldEmail}, e confirme o novo endereço através da ligação que lhe enviámos.",
+        "readyTitle": "À espera da nossa equipa",
+        "readyText": "Ambos os endereços estão confirmados. A nossa equipa conclui a alteração a seguir. Recebe um e-mail em ambos os endereços quando estiver feita."
+      },
+      "eyebrow": "Conta",
+      "title": "A sua conta.",
+      "intro": "O endereço com que inicia sessão, para onde seguem as ligações de início de sessão, avisos e códigos de relatório, e a eliminação da sua conta.",
+      "signInAddress": "Endereço de início de sessão",
+      "youSignInWith": "Inicia sessão com",
+      "closingAddress": "A eliminação da sua conta está agendada, por isso o endereço não é alterado. Cancele a eliminação abaixo para o alterar.",
+      "lapsesOn": "Se não for concluído, o pedido caduca em {date}.",
+      "cancelChange": "Cancelar a alteração",
+      "lapsed": "O seu pedido para alterar o endereço para {newEmail} caducou antes de ser concluído. Peça novamente abaixo se ainda precisar da alteração.",
+      "useAnother": "Usar antes outro endereço",
+      "newAddress": "Novo endereço de início de sessão",
+      "sendLink": "Enviar ligação de confirmação",
+      "rules": {
+        "link": "Enviamos uma ligação para o novo endereço. Abri-la e carregar em Confirmar prova que o endereço é seu. A ligação funciona durante {hours} horas.",
+        "replaces": "Um novo endereço substitui a alteração que pediu antes, e a respetiva ligação deixa de funcionar.",
+        "staff": "Depois, a nossa equipa conclui a alteração. Até lá nada muda e inicia sessão como antes.",
+        "sessions": "Quando estiver feita, todas as sessões da sua conta terminam e volta a iniciar sessão com o novo endereço. O seu saldo, domínios, execuções, relatórios e faturas ficam na conta.",
+        "invoices": "As faturas já emitidas não mudam. O seu próximo carregamento usa os dados de faturação que introduzir no pagamento."
+      },
+      "deleteTitle": "Eliminar conta",
+      "completing": "A sua conta está a ser eliminada agora.",
+      "scheduled": "A eliminação da sua conta está agendada para {date}. Inicie sessão antes dessa data para cancelar.",
+      "untilThen": "Até lá nada é eliminado, e as novas avaliações e carregamentos ficam em pausa. A nossa equipa verifica execuções em aberto, casos de abuso e faturas, e decide sobre o crédito que não usou. Transfira os relatórios que quer guardar antes dessa data.",
+      "cancelDeletion": "Cancelar a eliminação",
+      "deletedAfter": "A sua conta é eliminada {days} dias depois do seu pedido. Até lá nada é eliminado, e pode cancelar aqui.",
+      "beforeDeletion": "Antes da eliminação, a nossa equipa verifica execuções em aberto, casos de abuso e faturas, e decide sobre o crédito que não usou: o crédito comprado de {amount} ou mais volta para o seu cartão quando não há nenhum caso de abuso em aberto, caso contrário é perdido.",
+      "deleted": "Eliminado: os seus domínios, execuções, relatórios e chaves de relatório, e os dados pessoais da sua conta. Transfira primeiro os relatórios que quer guardar.",
+      "kept": "Guardado: faturas, notas de crédito e o registo de movimentos durante {taxYears} anos por obrigação fiscal, e registos de segurança como provas de propriedade e autorizações de execução durante {securityYears} anos.",
+      "confirmDelete": "Quero que a minha conta seja eliminada."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Introduza um valor de pelo menos €50.",
+        "max": "Um único carregamento pode ser no máximo €100,000.",
+        "rate": "Demasiadas tentativas de carregamento. Tente novamente dentro de alguns minutos.",
+        "payments": "Os pagamentos não estão disponíveis neste momento. Nada foi cobrado.",
+        "checkout": "Não conseguimos iniciar o pagamento. Nada foi cobrado. Tente novamente daqui a pouco.",
+        "deletion": "A eliminação da sua conta está agendada, por isso não pode ser adicionado crédito. Cancele a eliminação na página Conta para adicionar crédito.",
+        "generic": "Isso não funcionou. Nada foi cobrado."
+      },
+      "banner": {
+        "added": "Saldo adicionado. Já pode iniciar uma avaliação.",
+        "cancelled": "Pagamento cancelado. Nada foi cobrado.",
+        "stillWaiting": "Ainda estamos à espera de que o prestador de pagamentos confirme este pagamento. Recebe uma notificação assim que o saldo for adicionado. Nada é adicionado antes disso.",
+        "confirming": "A confirmar o seu pagamento com o prestador de pagamentos. Esta página atualiza-se sozinha.",
+        "failed": "Este pagamento não foi concluído. Nada foi adicionado ao seu saldo."
+      },
+      "providerDev": "O pagamento de desenvolvimento está ativo.",
+      "providerStripe": "Pagamento seguro através da Stripe.",
+      "providerNone": "Os pagamentos não estão disponíveis neste momento.",
+      "eyebrow": "Carteira",
+      "title": "O seu saldo.",
+      "intro": "Carregue o seu saldo e inicie os testes a partir dele, cada um pelo seu preço fixo. O seu saldo também guarda o que volta: crédito de um resultado limpo e o que uma execução parada ou parcial não usou. Quando o seu saldo não cobre o preço de um teste, paga-o no pagamento. Cada lote de crédito abaixo mostra a data de validade.",
+      "explainer": {
+        "title": "Para onde vai o seu dinheiro",
+        "payTitle": "Pague por teste",
+        "payText": "Escolha um pacote em Nova avaliação. Quando o seu saldo não cobre o preço, paga esse teste no pagamento, sem IVA, e recebe uma fatura própria.",
+        "holdTitle": "Retenção",
+        "holdText": "Quando uma execução entra na fila, o preço do pacote fica retido. Uma execução nunca pode custar mais do que isso.",
+        "releaseTitle": "Libertação",
+        "releaseText": "Quando a execução termina, a retenção é libertada e é feita a cobrança: o preço para uma execução concluída, o trabalho feito para uma execução parcial ou que parou. Uma execução que falha do nosso lado não custa nada.",
+        "cleanTitle": "Resultado limpo",
+        "cleanText": "Quando uma execução volta limpa, ficamos com o menor valor entre a cobrança e €50 e devolvemos o resto ao seu saldo. Um crédito acima de €250 é verificado pela nossa equipa antes de ser adicionado.",
+        "cleanRuleTitle": "O que conta como limpo.",
+        "cleanRule": "A execução termina com um relatório selado, a cobertura é completa, nenhuma conclusão de gravidade média ou superior é confirmada e nenhuma conclusão de gravidade alta ou crítica é suspeita. Uma conclusão de gravidade desconhecida conta como média, e uma de estado desconhecido como confirmada.",
+        "topupTitle": "Carregar saldo.",
+        "topup": "Um carregamento é opcional: adicione crédito a partir de €50, sem IVA, e os testes começam a partir dele. Cada carregamento pode ser usado durante 42 dias. O que restar depois disso expira.",
+        "expiryTitle": "Quando o crédito expira.",
+        "expiry": "O crédito expira 42 dias depois de ser adicionado, e uma cobrança usa primeiro o crédito que expira mais cedo. O crédito retido para uma execução em fila ou em curso não expira antes de essa execução ser liquidada. O que volta da retenção quando os seus 42 dias já passaram, ou terminam dentro de 7 dias, mantém-se válido durante 7 dias após o fim da execução, e recebe um aviso com essa data. O restante crédito recebe um lembrete 12 dias e 4 dias antes de expirar."
+      },
+      "underReview": "Um crédito de resultado limpo de {amount} está a ser verificado pela nossa equipa. Recebe uma notificação quando for decidido.",
+      "availableNow": "Disponível agora",
+      "balance": "Saldo {amount}",
+      "held": "Retido {amount}",
+      "choosePackage": "Escolha um pacote",
+      "payWhenStart": "Um teste começa a partir do seu saldo quando este cobre o preço. Caso contrário, paga-o no pagamento.",
+      "topupOptional": "Carregar saldo, opcional",
+      "vatNote": "Os valores não incluem IVA. Quando se aplica IVA, a Stripe adiciona-o no pagamento, e o seu saldo recebe o valor que escolher.",
+      "add": "Adicionar {amount}",
+      "customAmount": "Outro valor (EUR)",
+      "customAmountVat": "Outro valor (EUR), sem IVA",
+      "addBalance": "Adicionar saldo",
+      "minimum": "Mínimo {amount}.",
+      "stripeInvoiceNote": "A Stripe emite uma fatura por cada pagamento, de um teste ou de um carregamento, listada em Faturas. Uma empresa pode introduzir o seu número de IVA no pagamento.",
+      "creditLots": "Lotes de crédito",
+      "expiryLabel": "Validade de 42 dias",
+      "allUsed": "Todo o crédito foi usado.",
+      "noLots": "Ainda não há lotes de crédito.",
+      "left": "Restam {amount}",
+      "keptLot": "voltou de uma execução, válido 7 dias a partir daí",
+      "fromAmount": "de {amount}",
+      "expires": "expira em {date}",
+      "pastDate": "fora de prazo desde {date}",
+      "keptForRun": "reservado para a sua execução ativa",
+      "daysLeft": "{count, plural, one {Resta # dia} other {Restam # dias}}",
+      "ledgerTitle": "Registo de movimentos",
+      "entries": "{count, plural, one {# movimento} other {# movimentos}}, os mais recentes primeiro",
+      "noTransactions": "Ainda não há transações.",
+      "noEntriesPage": "Não há movimentos nesta página.",
+      "runFor": "execução para {host}",
+      "availableAfter": "disponível depois: {amount}",
+      "ledgerPages": "Páginas do registo",
+      "page": "Página {page} de {pages}",
+      "newer": "Mais recentes",
+      "older": "Mais antigos",
+      "questionsTitle": "Dúvidas sobre uma cobrança?",
+      "questionsBefore": "Cada pagamento, carregamento, retenção, libertação, cobrança e reembolso está no registo, com uma ligação para a respetiva execução. Os valores somam o que está disponível. Se algo não bater certo, envie um e-mail para",
+      "questionsAfter": "e analisamos o caso consigo.",
+      "paymentHistory": "Histórico de pagamentos",
+      "noPayments": "Ainda não há pagamentos.",
+      "receipt": "Recibo",
+      "finishPayment": "Concluir pagamento",
+      "invoicesTitle": "Faturas",
+      "invoicesIntro": "A Stripe emite uma fatura por cada pagamento com cartão, uma por teste ou carregamento, e uma nota de crédito por cada reembolso para o seu cartão. O total inclui IVA quando se aplica; o seu saldo mostra o valor sem IVA.",
+      "noInvoices": "Ainda não há faturas.",
+      "viewInvoice": "Ver fatura {number}",
+      "view": "Ver",
+      "pdfInvoice": "PDF da fatura {number}",
+      "creditNote": "Nota de crédito, {date} · {tax}, devolvido ao seu cartão",
+      "pdfCreditNote": "PDF da nota de crédito {number}",
+      "ledger": {
+        "paymentFor": "Pagamento de {test}",
+        "topupDev": "Carregamento com o prestador de desenvolvimento local",
+        "topup": "Carregamento",
+        "hold": "Preço retido para uma execução",
+        "releaseGrace": "Retenção libertada: {amount} mantém-se válido até {date}",
+        "release": "Retenção libertada",
+        "chargeStopped": "Cobrado o trabalho feito antes de a execução ser parada",
+        "charge": "Cobrada a execução",
+        "clean": "Resultado limpo: cobrança devolvida",
+        "expiry": "Crédito não usado expirou ao fim de 42 dias",
+        "refundDispute": "Retirado devido a uma disputa do cartão",
+        "refundProvider": "Reembolsado para o seu cartão pelo prestador de pagamentos",
+        "refundRemoved": "Crédito não usado removido",
+        "refund": "Reembolsado para o seu cartão",
+        "refundFailed": "Não foi possível enviar o reembolso: crédito devolvido",
+        "disputeWon": "Disputa do cartão encerrada a seu favor: crédito devolvido",
+        "adjustmentReason": "Ajuste pelo apoio ao cliente: {reason}",
+        "adjustment": "Ajuste pelo apoio ao cliente",
+        "payment": {
+          "partlyRefunded": "Pago, parcialmente reembolsado",
+          "paid": "Pago",
+          "refunded": "Reembolsado",
+          "pending": "Ainda não pago",
+          "cancelled": "Cancelado",
+          "expired": "Expirado, não pago",
+          "notCompleted": "Não concluído"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Introduza um montante de pelo menos {min}.",
+        "errorMax": "Um único carregamento pode ser no máximo de {max}.",
+        "cleanText": "Quando uma execução termina sem resultados, ficamos com o menor valor entre o custo e {keep} e devolvemos o resto ao seu saldo. Um crédito acima de {review} é verificado pela nossa equipa antes de ser adicionado.",
+        "topup": "Um carregamento é opcional: adicione crédito a partir de {min}, sem IVA, e as avaliações começam a partir dele. Cada carregamento pode ser usado durante 42 dias. O que restar depois disso expira."
+      },
+      "lotSource": {
+        "stripe": "Pagamento com cartão",
+        "dev": "Dev",
+        "mock": "Teste",
+        "clean_credit": "Crédito por resultado limpo",
+        "refund_reversal": "Reembolso revertido",
+        "dispute_won": "Contestação ganha",
+        "adjustment": "Ajuste"
+      },
+      "entryKind": {
+        "TOPUP": "Carregamento",
+        "HOLD": "Reserva",
+        "CHARGE": "Débito",
+        "RELEASE": "Libertação",
+        "CLEAN_CREDIT": "Crédito por resultado limpo",
+        "REFUND": "Reembolso",
+        "EXPIRY": "Expiração",
+        "ADJUSTMENT": "Ajuste"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Introduza um nome de domínio, por exemplo example.com.",
+        "invalid": "Esse não é um nome de domínio válido. Introduza-o como example.com.",
+        "port": "Introduza o domínio sem porta. As avaliações usam HTTPS na porta padrão.",
+        "ip": "Não são aceites endereços IP. Introduza um nome de domínio.",
+        "single-label": "Introduza um nome de domínio completo, por exemplo example.com.",
+        "local": "Não são aceites nomes locais e internos. Introduza um domínio público.",
+        "suffix": "Isso é um sufixo público que muitos sites partilham, não um domínio seu. Introduza o seu próprio domínio.",
+        "government": "Não são aceites domínios governamentais e militares.",
+        "too-long": "Esse nome de host é demasiado longo.",
+        "private": "Este host aponta para um endereço privado ou reservado. Só podem ser verificados e testados sites com endereço público. Aponte o domínio e a sua forma com www para um endereço público e tente novamente.",
+        "limit": "Esta conta atingiu o máximo de 50 domínios. Remova um domínio de que já não precisa para libertar espaço.",
+        "limit-rows": "Esta conta adicionou e removeu demasiados domínios. Contacte o apoio ao cliente e libertamos espaço.",
+        "in-use": "Este domínio tem uma avaliação em fila, em curso ou à espera. Cancele-a ou aguarde até terminar, e depois remova o domínio.",
+        "domain": "Esse domínio não está na sua conta.",
+        "method": "Esse método de verificação não está disponível.",
+        "host": "Este nome de host já não é aceite. Contacte o apoio ao cliente se achar que isto está errado.",
+        "rate": "Demasiadas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.",
+        "lookup": "Não conseguimos consultar isto no DNS neste momento. Nada foi decidido. Tente novamente dentro de um minuto.",
+        "no-address": "Este host não tem endereço no DNS, por isso não há site para verificar. Use antes o registo DNS ou uma caixa de correio funcional.",
+        "https-refused": "Não conseguimos ligar ao site por HTTPS, nem no domínio nem na sua forma com www. O ficheiro e a meta tag precisam de um site que responda por HTTPS com um certificado válido. Se o site não tiver HTTPS, use o registo DNS.",
+        "https-timeout": "O site não respondeu a tempo por HTTPS, nem no domínio nem na sua forma com www. Se o site não tiver HTTPS, ou se uma firewall bloquear o nosso pedido, use o registo DNS.",
+        "unreachable": "Não conseguimos contactar o site por HTTPS. Se o site não tiver HTTPS, use o registo DNS.",
+        "tls": "O certificado HTTPS do site não foi aceite, por isso não o conseguimos verificar. Corrija o certificado ou use o registo DNS.",
+        "redirect": "O site redireciona para um endereço que não seguimos. Só seguimos redirecionamentos para o mesmo host ou a sua forma com www, por HTTPS na porta padrão.",
+        "redirect-insecure": "O site redireciona para um endereço sem HTTPS. Só seguimos redirecionamentos que se mantêm em HTTPS.",
+        "redirect-many": "O site redireciona mais de três vezes seguidas. Paramos aí.",
+        "redirect-bad": "O site respondeu com um redirecionamento que não indica nenhum endereço que consigamos ler.",
+        "server": "O site respondeu com um erro de servidor. Nada foi decidido. Tente novamente dentro de um minuto.",
+        "dns-missing": "Ainda não encontrámos nenhum registo TXT com esse nome. As alterações de DNS podem demorar algum tempo. O valor mantém-se igual, por isso pode verificar novamente mais tarde.",
+        "dns-mismatch": "Existe um registo TXT com esse nome, mas não com o seu valor. Copie o valor exatamente como é mostrado.",
+        "file-blocked": "O site recusou o nosso pedido do ficheiro. Provavelmente, uma firewall ou proteção contra bots está a bloquear-nos. Deixe passar o nosso pedido, ou use o registo DNS.",
+        "file-missing": "O site respondeu que não existe nenhum ficheiro nesse endereço. Tem de ser servido por HTTPS com o estado 200.",
+        "file-status": "O site não respondeu ao nosso pedido do ficheiro com o estado 200.",
+        "file-mismatch": "Encontrámos o ficheiro, mas o seu valor não está nele numa linha própria.",
+        "meta-blocked": "O site recusou o nosso pedido da página inicial. Provavelmente, uma firewall ou proteção contra bots está a bloquear-nos. Deixe passar o nosso pedido, ou use o registo DNS.",
+        "meta-status": "A página inicial não respondeu com o estado 200.",
+        "meta-missing": "Não encontrámos nenhuma meta tag hackmywebsite-verification no head da página inicial.",
+        "meta-mismatch": "Encontrámos a meta tag, mas o conteúdo não é o seu valor.",
+        "mailbox-invalid": "Introduza um endereço de caixa de correio, por exemplo security@ seguido do seu domínio.",
+        "mailbox-role": "O código só pode ir para uma caixa de correio funcional: admin, administrator, hostmaster, postmaster, webmaster, security ou abuse.",
+        "mailbox-host": "A caixa de correio tem de estar exatamente neste domínio.",
+        "mailbox-suppressed": "Não podemos enviar e-mails para essa caixa de correio: uma mensagem anterior foi devolvida ou marcada como indesejada. Escolha outra caixa de correio funcional ou outro método.",
+        "mailbox-provider": "A caixa de correio funcional não está disponível para este domínio. Pertence a um fornecedor de e-mail, onde uma caixa como admin@ pode ser de qualquer pessoa. Use um registo DNS, um ficheiro no site, uma meta tag ou uma autorização assinada.",
+        "busy": "Este domínio estava a ser alterado no mesmo momento, por isso não foi enviado nenhum código. Tente novamente.",
+        "send-cap": "Pediu vários códigos para este domínio na última hora. Aguarde antes de pedir outro.",
+        "host-cap": "Foram pedidos demasiados códigos para este domínio. Tente novamente mais tarde.",
+        "code-format": "Introduza os oito dígitos do e-mail.",
+        "no-code": "Não há nenhum código em aberto para este domínio. Peça um novo.",
+        "code-expired": "Esse código expirou. Peça um novo.",
+        "code-wrong": "Esse código não está correto.",
+        "code-locked": "Demasiados códigos errados. Esse código está bloqueado. Peça um novo.",
+        "code-wrong-paused": "Esse código não está correto. Foram introduzidos demasiados códigos errados para este domínio, por isso os códigos por caixa de correio estão em pausa.",
+        "mailbox-paused": "Não foi enviado nenhum código: os códigos por caixa de correio para este domínio estão em pausa.",
+        "code-paused": "Esse código não foi verificado: os códigos por caixa de correio para este domínio estão em pausa.",
+        "mailbox-off": "Não foi enviado nenhum código: os códigos por caixa de correio estão desligados para este domínio.",
+        "code-off": "Esse código não foi verificado: os códigos por caixa de correio estão desligados para este domínio.",
+        "mailbox-owner": "Só um proprietário verificado deste domínio, ou a nossa equipa, pode desligar ou ligar os códigos por caixa de correio.",
+        "mailbox-staff-off": "A nossa equipa desligou os códigos por caixa de correio para este domínio. Contacte o apoio ao cliente para os voltar a ligar.",
+        "open": "Já existe uma autorização assinada para este domínio à espera de análise.",
+        "cap": "Foram carregados vários documentos para este domínio hoje. Tente novamente amanhã.",
+        "confirm": "Assinale a caixa para confirmar que o signatário pode autorizar os testes.",
+        "doc-missing": "Escolha o documento assinado a carregar.",
+        "doc-size": "O documento tem mais de 10 MB.",
+        "doc-type": "Carregue o documento assinado como ficheiro PDF, PNG ou JPG.",
+        "signer-name": "Introduza o nome completo do signatário.",
+        "signer-title": "Introduza o cargo do signatário.",
+        "signer-organisation": "Introduza a organização em nome da qual o signatário assina.",
+        "signer-email": "Introduza um endereço de e-mail profissional do signatário.",
+        "signer-phone": "Introduza um número de telefone do signatário, com dígitos e um + opcional à frente.",
+        "upload": "Não foi possível ler o ficheiro carregado. Tente novamente.",
+        "origin": "Esse pedido não veio deste site.",
+        "generic": "Isso não funcionou. Tente novamente."
+      },
+      "notices": {
+        "added": "Domínio adicionado. Escolha como quer provar o controlo.",
+        "exists": "Este domínio já está na sua conta.",
+        "verified": "Domínio verificado. Pode selecioná-lo numa nova avaliação.",
+        "verified-resumed": "Domínio verificado. Todas as avaliações que esperavam por esta prova voltaram para a fila, no seu lugar anterior.",
+        "sent": "O código vai a caminho. Expira ao fim de 15 minutos.",
+        "queued": "O código está em fila, mas o nosso fornecedor de e-mail ainda não o aceitou. Se não chegar dentro de alguns minutos, peça um novo.",
+        "submitted": "Documento recebido. A nossa equipa analisa-o e recebe uma notificação e um e-mail quando for decidido.",
+        "switched-off": "Os códigos por caixa de correio estão desligados para este domínio. Ninguém recebe um código para ele, em nenhuma conta, até os voltar a ligar.",
+        "switched-on": "Os códigos por caixa de correio voltaram a estar ligados para este domínio.",
+        "removed": "Domínio removido. Guardamos as provas de propriedade e os registos de autorização de avaliações anteriores. Pode adicioná-lo novamente a qualquer momento."
+      },
+      "methods": {
+        "dns": "Registo DNS",
+        "file": "Ficheiro no site",
+        "meta": "Meta tag",
+        "email": "Caixa de correio funcional",
+        "manual": "Autorização assinada",
+        "dev": "Desenvolvimento local",
+        "unknown": "Método desconhecido"
+      },
+      "phrases": {
+        "dns": "um registo DNS",
+        "file": "um ficheiro no site",
+        "meta": "uma meta tag",
+        "email": "uma caixa de correio funcional",
+        "manual": "uma autorização assinada",
+        "dev": "o interruptor de desenvolvimento local",
+        "unknown": "um método desconhecido"
+      },
+      "state": {
+        "verified": "Verificado",
+        "pending": "Não verificado",
+        "review": "Em análise",
+        "rejected": "Rejeitado",
+        "expired": "Expirado",
+        "revoked": "Retirado",
+        "removed": "Removido"
+      },
+      "eyebrow": "Propriedade",
+      "title": "Os seus domínios.",
+      "intro": "Só testamos o que prova ser seu. Prove o controlo de um domínio uma vez, com um registo DNS, um ficheiro no site, uma meta tag, uma caixa de correio funcional ou uma autorização assinada. Uma prova é válida durante 90 dias.",
+      "explainer": {
+        "title": "Cinco formas de provar o controlo",
+        "dns": "Adicione um registo TXT em _hackmywebsite.<o seu domínio>. Ideal se gere o DNS. As alterações podem demorar algum tempo a aparecer.",
+        "file": "Sirva um pequeno ficheiro de texto em /.well-known/hackmywebsite-verification.txt. Ideal se consegue publicar no site.",
+        "meta": "Coloque uma meta tag no head da página inicial. Ideal se consegue editar o modelo da página mas não o servidor.",
+        "email": "Enviamos um código de oito dígitos para uma caixa de correio funcional do domínio, como security@ ou admin@. O código expira ao fim de 15 minutos.",
+        "manual": "Carregue uma declaração assinada quando as outras formas não forem possíveis. A nossa equipa confirma o signatário antes de a aprovar.",
+        "note": "Porque pedimos: testar um site que não controla é um ataque, não uma avaliação. Basta uma prova. Abrange o nome de host exato e a sua forma com www; outros subdomínios são domínios separados. O valor a publicar não muda sozinho, por isso pode sempre voltar a ele. Mantenha o registo DNS, o ficheiro ou a meta tag no lugar: voltamos a procurá-lo quando uma avaliação começa."
+      },
+      "listLabel": "Domínios na sua conta",
+      "emptyTitle": "Ainda não há domínios",
+      "emptyText": "Adicione o domínio que quer avaliar. Depois escolhe como provar o controlo.",
+      "validUntil": "{method} · válido até {date}",
+      "daysLeft": "({count, plural, one {resta # dia} other {restam # dias}})",
+      "expiredOn": "Expirou em {date}. Verifique novamente para iniciar novas avaliações.",
+      "expired": "Expirado. Verifique novamente para iniciar novas avaliações.",
+      "revoked": "Retirado pela nossa equipa. Pode verificar novamente.",
+      "inReview": "Autorização assinada à espera de análise.",
+      "notVerified": "Ainda não verificado.",
+      "waitingRuns": "{count, plural, one {# avaliação espera} other {# avaliações esperam}} que este domínio seja verificado novamente.",
+      "proofAndRenewal": "Prova e renovação",
+      "verifyThis": "Verificar este domínio",
+      "verifyAgain": "Verificar novamente",
+      "addTitle": "Adicionar um domínio",
+      "domainOrUrl": "Domínio ou URL",
+      "addButton": "Adicionar domínio",
+      "addNote": "Adicionar um domínio não inicia nada. Só aceitamos nomes de domínio públicos: sem endereços IP, sem nomes internos, sem domínios governamentais ou militares.",
+      "openAssessment": "Abrir a avaliação",
+      "assessmentN": "Avaliação {n}",
+      "checkNow": "Verificar agora",
+      "lastCheck": "Verificado {count, plural, one {# vez} other {# vezes}}. Último resultado: {result}",
+      "received": "O que recebemos: {detail}",
+      "evidence": {
+        "dns": "O registo TXT {name} continha o seu valor.",
+        "file": "O ficheiro em {url} continha o seu valor.",
+        "meta": "A página inicial em {url} tinha a sua meta tag no head.",
+        "email": "O código que enviámos para {mailbox} foi introduzido.",
+        "manual": "Assinado por {name}, {title} em {organisation}, e aprovado pela nossa equipa.",
+        "dev": "Aceite sem prova num sistema de desenvolvimento local.",
+        "yourSite": "o seu site",
+        "aRoleMailbox": "uma caixa de correio funcional",
+        "theSigner": "o signatário"
+      },
+      "panel": {
+        "label": "Verificação de {host}",
+        "domain": "Domínio",
+        "proven": "Provado através de {phrase}. Válido até {date}. Abrange {host} e www.{host}.",
+        "expiredOn": "A verificação expirou em {date}. Não podem começar novas avaliações para este domínio até o verificar novamente.",
+        "expired": "A verificação expirou. Não podem começar novas avaliações para este domínio até o verificar novamente.",
+        "revokedReason": "A nossa equipa retirou a verificação. Motivo: {reason} Pode verificar novamente o domínio abaixo.",
+        "revoked": "A nossa equipa retirou a verificação. Pode verificar novamente o domínio abaixo.",
+        "manualOpen": "A sua autorização assinada está à espera de análise. Entretanto, também pode usar outro método.",
+        "notVerified": "Ainda não verificado. Escolha um método abaixo. Basta uma prova.",
+        "chooseMethod": "Escolha um método",
+        "fresh90": "Uma nova prova acrescenta 90 dias a contar do dia em que for bem-sucedida.",
+        "methods": "Métodos de verificação"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# avaliação para este domínio espera por uma prova válida. Verifique o domínio e ela volta ao seu lugar na fila.} other {# avaliações para este domínio esperam por uma prova válida. Verifique o domínio e elas voltam ao seu lugar na fila.}} Uma execução que espere mais de {days} dias é cancelada, e nada é cobrado por ela.",
+        "resumed": "{count, plural, one {# avaliação que esperava por esta prova voltou para a fila, no seu lugar anterior.} other {# avaliações que esperavam por esta prova voltaram para a fila, no seu lugar anterior.}}",
+        "cancelled": "{count, plural, one {# avaliação para este domínio foi cancelada quando a verificação foi retirada. Nada foi cobrado, e o que estava retido para ela voltou para o seu saldo.} other {# avaliações para este domínio foram canceladas quando a verificação foi retirada. Nada foi cobrado, e o que estava retido para elas voltou para o seu saldo.}}",
+        "stopping": "{count, plural, one {# avaliação que estava em curso quando a verificação foi retirada está a ser parada. Nada é cobrado por ela, e o que está retido para ela volta para o seu saldo quando parar.} other {# avaliações que estavam em curso quando a verificação foi retirada estão a ser paradas. Nada é cobrado por elas, e o que está retido para elas volta para o seu saldo quando pararem.}}"
+      },
+      "proof": {
+        "title": "Prova registada",
+        "method": "Método",
+        "verified": "Verificado",
+        "validUntil": "Válido até",
+        "account": "Conta",
+        "covers": "Abrange",
+        "coversValue": "{host} e www.{host}",
+        "reference": "Referência",
+        "givenUp": "Abandonada em {date}, quando o domínio foi removido da sua conta.",
+        "withdrawn": "Retirada pela nossa equipa em {date}."
+      },
+      "dns": {
+        "intro": "Adicione este registo TXT onde gere o DNS de {host}.",
+        "type": "Tipo",
+        "name": "Nome",
+        "value": "Valor",
+        "noteBefore": "Alguns fornecedores acrescentam o domínio automaticamente. Nesse caso, introduza apenas",
+        "noteAfter": "como nome. As alterações de DNS podem demorar algum tempo a aparecer. O valor nunca muda sozinho, por isso pode sair desta página e verificar novamente mais tarde. Mantenha o registo no lugar: voltamos a procurá-lo quando uma avaliação começa."
+      },
+      "file": {
+        "intro": "Crie um ficheiro de texto que contenha exatamente esta linha:",
+        "serve": "e sirva-o por HTTPS neste endereço:",
+        "note": "O endereço tem de responder com o estado 200. Seguimos um redirecionamento para a forma com www do mesmo host e mais nenhum. Quando {host} não responde de todo por HTTPS, obtemos o ficheiro de www.{host}. Mantenha o ficheiro no lugar: voltamos a obtê-lo quando uma avaliação começa."
+      },
+      "meta": {
+        "intro": "Adicione esta tag dentro do head da página inicial em {url}",
+        "note": "A tag tem de estar no próprio head. Uma tag no corpo da página, num comentário ou dentro de um script não conta. Quando {host} não responde de todo por HTTPS, lemos a página inicial de www.{host}. Mantenha-a no lugar: voltamos a obter a página quando uma avaliação começa."
+      },
+      "email": {
+        "offStaff": "A nossa equipa desligou os códigos por caixa de correio para {host}. Ninguém recebe um código para este domínio, em nenhuma conta. Verifique antes com DNS, um ficheiro ou uma meta tag.",
+        "offOwner": "Os códigos por caixa de correio estão desligados para {host}. Ninguém recebe um código para este domínio, em nenhuma conta, até um proprietário verificado os voltar a ligar. Verifique antes com DNS, um ficheiro ou uma meta tag.",
+        "paused": "Os códigos por caixa de correio estão em pausa até {time}. Verifique antes com DNS, um ficheiro ou uma meta tag.",
+        "pauseEnds": "A pausa termina em {date}.",
+        "intro": "Enviamos um código de oito dígitos para uma caixa de correio funcional em {host}: {mailboxes}. Nenhum outro endereço o pode receber. O e-mail indica a sua conta ({account}) e diz que o código autoriza testes de segurança de {host}.",
+        "send": "Enviar código",
+        "codeSent": "Foi enviado um código para {mailbox} em {sent}. Expira em {expires}. {used} de {max} tentativas usadas.",
+        "theMailbox": "a caixa de correio",
+        "rules": "Um código expira ao fim de {ttl} minutos e bloqueia após {max} tentativas erradas. Um novo código substitui o anterior. {wrong} códigos errados para este domínio em 24 horas, em qualquer conta, colocam os códigos por caixa de correio em pausa durante {pause} minutos.",
+        "codeLabel": "Código do e-mail",
+        "verify": "Verificar",
+        "switchTitle": "Códigos por caixa de correio para este domínio",
+        "switchOffText": "Como proprietário verificado, pode desligar os códigos por caixa de correio para {host}. Assim, ninguém recebe um código para este domínio, em nenhuma conta, até os voltar a ligar. Um registo DNS, um ficheiro e uma meta tag continuam a funcionar.",
+        "switchOff": "Desligar códigos por caixa de correio",
+        "switchedOffOwner": "Desligados em {date}. Quando os voltar a ligar, qualquer conta que tenha {host} pode pedir novamente um código, dentro dos limites habituais.",
+        "switchOn": "Ligar códigos por caixa de correio",
+        "switchedOffStaff": "Desligados pela nossa equipa em {date}. Só a nossa equipa os pode voltar a ligar: contacte o apoio ao cliente."
+      },
+      "manual": {
+        "intro": "Para hosts em que um registo DNS, um ficheiro e uma caixa de correio funcional não são possíveis. Uma pessoa que pode autorizar testes de segurança de {host} assina uma declaração, o senhor carrega-a, e a nossa equipa confirma o signatário por um canal separado antes de decidir. Isto demora mais do que os outros métodos.",
+        "waiting": "À espera de análise",
+        "uploaded": "Carregado em {date}: {file} ({size}), assinado por {signer}. Recebe uma notificação e um e-mail quando for decidido.",
+        "rejected": "O último documento não foi aceite",
+        "download": "Transfira a declaração",
+        "downloadAfter": "para {host}. Indica a sua conta e contém uma referência que pertence a este domínio.",
+        "step2": "Peça que seja assinada por uma pessoa que pode autorizar os testes, com nome, cargo, organização, e-mail profissional e telefone.",
+        "step3": "Carregue uma digitalização ou fotografia da declaração assinada (PDF, PNG ou JPG, no máximo 10 MB) com os mesmos dados.",
+        "signerName": "Nome do signatário",
+        "signerTitle": "Cargo",
+        "organisation": "Organização",
+        "signerEmail": "E-mail profissional do signatário",
+        "signerPhone": "Telefone do signatário",
+        "document": "Declaração assinada",
+        "confirm": "Confirmo que o signatário pode autorizar testes de segurança de {host}, e compreendo que a vossa equipa vai contactar o signatário para o verificar.",
+        "upload": "Carregar para análise"
+      },
+      "devVerify": "Verificar sem prova (apenas desenvolvimento local)",
+      "remove": {
+        "title": "Remover este domínio",
+        "offer": "Retire {host} da sua conta quando já não precisar dele. É-lhe pedido que confirme primeiro. O que foi provado e autorizado fica registado.",
+        "button": "Remover domínio",
+        "blocked": "{count, plural, one {{host} não pode ser removido enquanto # avaliação para ele estiver em fila, em curso ou à espera de uma prova. Cancele-a ou aguarde até terminar, e depois remova o domínio.} other {{host} não pode ser removido enquanto # avaliações para ele estiverem em fila, em curso ou à espera de uma prova. Cancele-as ou aguarde até terminarem, e depois remova o domínio.}}",
+        "keep": "Manter o domínio",
+        "confirmButton": "Remover {host}",
+        "confirmTitle": "Remover {host} da sua conta?",
+        "confirmText": "O domínio sai da sua lista e liberta o seu lugar: uma conta pode ter {max} domínios. A verificação termina agora, por isso não pode ser iniciada nenhuma nova avaliação para ele. Guardamos as provas de propriedade e os registos de autorização de avaliações anteriores, porque mostram quem permitiu que teste. Pode adicionar o domínio novamente mais tarde e verificá-lo outra vez, com um novo valor a publicar."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "A AGUARDAR VERIFICAÇÃO",
+      "QUEUED": "EM FILA",
+      "RUNNING": "EM CURSO",
+      "REPORTING": "A ELABORAR RELATÓRIO",
+      "COMPLETE": "CONCLUÍDA",
+      "PARTIAL": "PARCIAL",
+      "INCONCLUSIVE": "INCONCLUSIVA",
+      "FAILED": "FALHOU",
+      "CANCELLED": "CANCELADA",
+      "REFUNDED": "REEMBOLSADA"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Verifique um domínio",
+          "text": "Prove que controla o site com um registo DNS, um ficheiro, uma meta tag, uma caixa de correio funcional ou uma autorização assinada. Basta uma prova."
+        },
+        "key": {
+          "title": "Defina a sua frase-passe do relatório",
+          "text": "O seu relatório final é selado com esta chave. Sem ela, ninguém consegue abrir o relatório, nem nós."
+        },
+        "start": {
+          "title": "Inicie uma avaliação",
+          "text": "Escolha uma profundidade e um limite de orçamento. Recebe atualizações de progresso enquanto os agentes trabalham."
+        }
+      },
+      "overview": "Visão geral",
+      "welcome": "Bem-vindo de volta, {name}.",
+      "welcomeAnon": "Bem-vindo de volta.",
+      "intro": "O seu saldo, domínios verificados e avaliações num só lugar.",
+      "introNew": " É novo por cá? Os passos abaixo põem a sua primeira execução a andar.",
+      "startAssessment": "Iniciar uma avaliação",
+      "stats": {
+        "available": "Saldo disponível",
+        "held": "{amount} retido",
+        "noHold": "Nenhuma retenção ativa",
+        "domains": "Domínios verificados",
+        "domainsNote": "prova de propriedade registada",
+        "completed": "Execuções concluídas",
+        "completedNote": "relatórios finais disponíveis",
+        "active": "Avaliações ativas",
+        "activeNote": "em fila ou em curso"
+      },
+      "recent": "Avaliações recentes",
+      "recentNote": "Atualizações de progresso e relatórios selados.",
+      "viewAll": "Ver todas",
+      "empty": "Ainda não há avaliações",
+      "emptyBody": "Verifique um domínio e depois escolha uma Análise rápida, um Pentest ou um teste Deep. O teste começa a partir do seu saldo, ou paga-o no pagamento.",
+      "choosePackage": "Escolha um pacote",
+      "freeRetest": "novo teste gratuito",
+      "briefings": "{count, plural, one {# resumo} other {# resumos}}",
+      "notifications": "Notificações",
+      "all": "Todas",
+      "noNotifications": "Ainda nada. Notificamo-lo quando uma execução começa e quando há uma atualização de progresso.",
+      "gettingStarted": "Primeiros passos",
+      "gettingStartedBody": "Três passos do registo até um relatório selado. Só testamos o que prova ser seu, e só o senhor pode abrir o relatório final.",
+      "doneOf": "{done} de {total} feitos",
+      "step": "Passo {n}",
+      "stepDone": " · feito",
+      "stepNext": " · a seguir",
+      "doNow": "Faça isto agora",
+      "open": "Abrir"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "paragem pedida",
+        "held": "em pausa para revisão",
+        "parked": "verifique novamente o domínio",
+        "blockedKey": "defina uma frase-passe do relatório para começar",
+        "blockedProof": "a verificar a prova do domínio",
+        "position": "posição {position} de {total}",
+        "offline": "{place} · scanner offline",
+        "eta": "{place} · começa daqui a cerca de {eta}",
+        "next": "{place} · é a próxima a começar"
+      },
+      "eyebrow": "Avaliações",
+      "title": "Todas as execuções, num só lugar.",
+      "intro": "Posição na fila, conclusões em direto e relatórios selados. Abra uma execução para acompanhar o enxame enquanto trabalha.",
+      "new": "Nova avaliação",
+      "explainer": {
+        "title": "O que acontece a uma execução",
+        "queued": {
+          "title": "Em fila",
+          "text": "À espera de um worker, por ordem de chegada. Vê a sua posição e um início estimado, e notificamo-lo quando começa pela primeira vez."
+        },
+        "running": {
+          "title": "Em curso",
+          "text": "Os agentes mapeiam, sondam e provam. Recebe uma atualização de progresso sempre que uma parte do orçamento é usada."
+        },
+        "reporting": {
+          "title": "Relatório",
+          "text": "As conclusões são verificadas com as provas, depois o relatório é escrito e selado com a sua chave."
+        },
+        "complete": {
+          "title": "Concluída",
+          "text": "Enviamos por e-mail um código de entrega de 48 horas. O relatório de um teste Deep só é entregue depois de uma pessoa da nossa equipa rever as conclusões."
+        }
+      },
+      "empty": "Ainda não há avaliações",
+      "emptyBody": "Adicione saldo, verifique um domínio e defina uma frase-passe do relatório para começar. Tem curiosidade sobre o que recebe? Leia primeiro o relatório de exemplo.",
+      "start": "Iniciar uma avaliação",
+      "sampleReport": "Relatório de exemplo",
+      "col": {
+        "target": "Alvo",
+        "depth": "Profundidade",
+        "budget": "Orçamento",
+        "updates": "Atualizações",
+        "status": "Estado",
+        "started": "Iniciada"
+      },
+      "freeRetest": "novo teste gratuito",
+      "notStarted": "não iniciada"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Escolha um pacote.",
+        "consent": "Assinale a caixa de autorização para colocar a avaliação em fila.",
+        "consent-deep": "Uma avaliação Deep precisa do seu consentimento explícito para testes que alteram dados. Assinale também a segunda caixa.",
+        "statement": "O texto da autorização foi atualizado enquanto esta página estava aberta. Leia-o novamente e confirme.",
+        "balance": "O seu saldo disponível já não cobre este pacote. Escolha-o novamente para o pagar no pagamento.",
+        "domain": "Escolha um dos seus domínios verificados.",
+        "expired": "A prova de propriedade deste domínio expirou. Verifique primeiro o domínio novamente.",
+        "key": "Defina primeiro uma frase-passe do relatório. O relatório final é selado com ela.",
+        "hold": "Esta conta está a ser analisada. Não pode colocar uma nova avaliação em fila até a análise estar encerrada.",
+        "hold-domain": "Este domínio está a ser analisado. Não pode colocar uma nova avaliação em fila para ele até a análise estar encerrada.",
+        "rate": "Demasiadas tentativas de avaliação. Tente novamente mais tarde.",
+        "failed": "Não foi possível colocar a avaliação em fila e nada foi retido. Tente novamente.",
+        "checkout": "Não conseguimos iniciar o pagamento. Nada foi cobrado. Tente novamente daqui a pouco.",
+        "payments": "Os pagamentos não estão disponíveis neste momento. Nada foi cobrado.",
+        "deletion": "A eliminação da sua conta está agendada, por isso não pode ser colocada nenhuma nova avaliação em fila. Cancele primeiro a eliminação na página Conta.",
+        "generic": "Verifique o formulário e tente novamente."
+      },
+      "ready": "pronto",
+      "needed": "em falta",
+      "eyebrow": "Nova avaliação",
+      "title": "Escolha um pacote.",
+      "intro": "Um preço fixo por teste, sem IVA. Quando o seu saldo cobre o preço, o teste começa a partir dele. Caso contrário, paga este teste no pagamento e ele começa assim que o pagamento for confirmado, com uma fatura própria. O relatório final é selado com a sua chave.",
+      "seeReport": "Veja como é um relatório.",
+      "reviewBody": "As avaliações que colocou em fila antes mantêm o lugar na fila e a retenção enquanto esperam, e entretanto nada é cobrado por elas. Dúvidas sobre a análise:",
+      "needsTwo": "São precisas duas coisas antes de um teste poder começar. Cada uma protege-o: a verificação do domínio garante que ninguém pode apontar o enxame a um site que não é seu, e a frase-passe do relatório faz com que só o senhor possa abrir o relatório final.",
+      "reqDomain": {
+        "title": "Domínio verificado",
+        "text": "Um alvo precisa de um domínio com uma prova de propriedade válida.",
+        "action": "Verificar um domínio"
+      },
+      "reqKey": {
+        "title": "Frase-passe do relatório",
+        "text": "O relatório é selado com a sua chave antes de ser guardado. Sem chave, não há com que o selar.",
+        "action": "Definir uma frase-passe"
+      },
+      "target": "1. Alvo",
+      "targetNote": "Só aparecem domínios com uma prova de propriedade válida. A prova é verificada novamente quando a execução começa, por isso mantenha o registo DNS, o ficheiro ou a meta tag no lugar até a execução terminar.",
+      "domainReviewed": "Em análise. Nenhuma nova avaliação para este domínio até a análise estar encerrada.",
+      "proofUntil": "prova válida até {date}",
+      "furtherNotice": "novo aviso",
+      "package": "2. Pacote",
+      "balance": "O seu saldo: {amount} disponível",
+      "packageNote1": "A Análise rápida mapeia o site e verifica-o com pedidos só de leitura. O Pentest usa o enxame completo sem alterar dados. O teste Deep também pode provar impacto alterando objetos que ele próprio cria, apenas com o seu consentimento explícito. Os preços não incluem IVA; quando se aplica IVA, a Stripe adiciona-o no pagamento.",
+      "packageNote2": "Um teste concluído custa o seu preço, um resultado limpo no máximo €50. Um teste que termina mais cedo ou que o senhor para custa o trabalho feito, até ao preço. O que uma execução não usa fica no seu saldo enquanto esse crédito for válido. A página da carteira mostra as datas.",
+      "packageNote3": "Um Pentest e um teste Deep incluem um novo teste gratuito do mesmo domínio no mesmo pacote, a iniciar a partir da página do teste concluído até {days} dias após a sua conclusão. O novo teste não retém nada e não custa nada.",
+      "usually": "Normalmente {typical} depois de começar",
+      "quote": "Pedir orçamento",
+      "fifo": "As execuções são tratadas por ordem de chegada.",
+      "nothingWaiting": "Neste momento não há nada à espera.",
+      "waiting": "{count, plural, one {Neste momento está # execução} other {Neste momento estão # execuções}} à frente de uma nova.",
+      "afterQueue": "Depois de colocar em fila, a página da execução mostra a sua posição e um início estimado.",
+      "authorization": "3. Autorização",
+      "authorizationNote": "Guardamos um registo desta autorização com cada execução: quem a deu, quando, e para que domínio e pacote.",
+      "fromBalance": "Começar com {price} do seu saldo",
+      "pay": "Pagar {price} e começar",
+      "noPayments": "Os pagamentos não estão disponíveis neste momento. Um pacote coberto pelo seu saldo pode ainda assim começar.",
+      "followLive": "Pode acompanhar a execução em direto. Notificamo-lo no momento em que começa."
+    },
+    "orders": {
+      "all": "Todas as avaliações",
+      "eyebrow": "Encomenda",
+      "meta": "{price}, sem IVA · encomendado em {date}",
+      "failedTitle": "Não foi possível iniciar o teste.",
+      "failedBody": "O seu pagamento de {price} está no seu saldo. {reason} Quando isso estiver resolvido, inicie novamente o teste em Nova avaliação: começa então a partir do seu saldo e não paga outra vez.",
+      "newAssessment": "Nova avaliação",
+      "cancelledTitle": "Pagamento cancelado. Nada foi cobrado.",
+      "cancelledBody": "Nenhum teste foi colocado em fila. Pode escolher um pacote novamente quando quiser.",
+      "paidTitle": "Recebemos o seu pagamento de {price}. O teste está a ser colocado em fila.",
+      "paidRefresh": "Esta página atualiza-se sozinha e leva-o à execução assim que estiver em fila.",
+      "paidSlow": "Isto está a demorar mais do que devia. Recebe uma notificação assim que o teste estiver em fila, e entretanto o pagamento está seguro no seu saldo.",
+      "confirming": "A confirmar o seu pagamento com o prestador de pagamentos. Esta página atualiza-se sozinha.",
+      "stillWaiting": "Ainda estamos à espera de que o prestador de pagamentos confirme este pagamento. Recebe uma notificação assim que o teste estiver em fila. Nada é cobrado antes de o pagamento ser confirmado.",
+      "finish": "Concluir pagamento",
+      "notPaid": "Esta encomenda ainda não está paga. Nada foi cobrado."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "A AGUARDAR VERIFICAÇÃO",
+      "QUEUED": "EM FILA",
+      "RUNNING": "EM CURSO",
+      "REPORTING": "A ELABORAR RELATÓRIO",
+      "COMPLETE": "CONCLUÍDA",
+      "PARTIAL": "PARCIAL",
+      "INCONCLUSIVE": "INCONCLUSIVA",
+      "FAILED": "FALHOU",
+      "CANCELLED": "CANCELADA",
+      "REFUNDED": "REEMBOLSADA"
+    },
+    "run": {
+      "measured": {
+        "none": "Origem medida: não medida.",
+        "label": "Origem medida:",
+        "matches": "(corresponde ao endereço atribuído a esta execução).",
+        "mismatch": "(não é o endereço atribuído a esta execução, por isso uma verificação de segurança parou a execução).",
+        "unassigned": "(não foi atribuído nenhum endereço a esta execução)."
+      },
+      "allowlist": {
+        "and": " e ",
+        "comma": ", ",
+        "noneBefore": "O intervalo de endereços de onde vêm as nossas análises é publicado na",
+        "noneLink": "página de abusos",
+        "noneAfter": "antes do início da primeira avaliação em produção. Até lá, não há nada para colocar na lista de permissões.",
+        "originRun": "As nossas análises para esta execução vêm de ",
+        "origin": "As nossas análises vêm de ",
+        "allowlistRun": ". Coloque {count, plural, one {este intervalo} other {estes intervalos}} na lista de permissões da sua firewall ou WAF.",
+        "allowlist": ". Coloque {count, plural, one {este intervalo} other {estes intervalos}} na lista de permissões da sua firewall ou WAF antes de colocar em fila, para que a avaliação não seja interrompida.",
+        "usesBefore": "Esta execução usa ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Revisão por especialista",
+        "chipAhead": "Depois da execução",
+        "chipWaiting": "Em revisão",
+        "chipReleased": "Entregue",
+        "ahead": "Quando este teste Deep terminar com um relatório, uma pessoa da nossa equipa revê cada conclusão antes de o relatório lhe ser entregue. Recebe uma mensagem quando for entregue.",
+        "waiting": "Uma pessoa da nossa equipa está a rever as conclusões deste teste Deep antes de o relatório lhe ser entregue. Recebe uma mensagem quando o relatório for entregue, com o código para o abrir.",
+        "releasedOn": "Uma pessoa da nossa equipa reviu as conclusões deste teste Deep e entregou o relatório em {date}. Gostaria de o analisar connosco?",
+        "released": "Uma pessoa da nossa equipa reviu as conclusões deste teste Deep e entregou o relatório. Gostaria de o analisar connosco?",
+        "call": "Marcar uma chamada sobre este relatório"
+      },
+      "retest": {
+        "title": "Novo teste gratuito",
+        "chipIncluded": "Incluído",
+        "chipUsed": "Usado",
+        "chipExpired": "Expirado",
+        "moment": "{day} às {time} UTC",
+        "test": "teste",
+        "of": "Este é o novo teste gratuito do seu {test} de {host}. Nada é retido nem cobrado por ele, mesmo que seja cancelado ou termine mais cedo, e é o único novo teste desse teste.",
+        "ofCompleted": "Este é o novo teste gratuito do seu {test} de {host} concluído em {date}. Nada é retido nem cobrado por ele, mesmo que seja cancelado ou termine mais cedo, e é o único novo teste desse teste.",
+        "openOriginal": "Abrir o teste original",
+        "used": "O único novo teste gratuito deste teste foi iniciado em {date}. Um teste tem um novo teste, mesmo que seja cancelado ou termine mais cedo.",
+        "openRetest": "Abrir o novo teste",
+        "expired": "O novo teste gratuito deste teste podia ser iniciado até {until}. Um novo teste de {host} começa em Nova avaliação, ao preço do respetivo pacote.",
+        "available": "Está incluído um novo teste gratuito com este {test}: o mesmo pacote em {host} mais uma vez, por exemplo para verificar as suas correções. Nada é retido e nada é cobrado. Inicie-o antes de {until}. Precisa novamente de uma prova de propriedade válida do domínio e da sua autorização, e é o único novo teste deste teste.",
+        "blockedDomain": "Verifique novamente {host} para iniciar o novo teste: a prova de propriedade do domínio não é válida neste momento.",
+        "verifyDomain": "Verificar um domínio",
+        "blockedKey": "Defina uma frase-passe do relatório para iniciar o novo teste: o relatório é selado com a sua chave.",
+        "setPassphrase": "Definir uma frase-passe",
+        "start": "Iniciar o novo teste gratuito",
+        "errors": {
+          "consent": "Assinale a caixa de autorização para iniciar o novo teste.",
+          "consent-deep": "Um novo teste Deep precisa do seu consentimento explícito para testes que alteram dados. Assinale também a segunda caixa.",
+          "statement": "O texto da autorização foi atualizado enquanto esta página estava aberta. Leia-o novamente e confirme.",
+          "rate": "Demasiadas tentativas. Tente novamente mais tarde.",
+          "expired": "O prazo para o novo teste gratuito deste teste terminou.",
+          "not-included": "Este teste não tem novo teste gratuito.",
+          "not-complete": "O novo teste gratuito pode começar quando este teste estiver concluído.",
+          "domain": "O domínio deste teste já não está verificado na sua conta. Verifique-o primeiro novamente.",
+          "domain-expired": "A prova de propriedade deste domínio expirou. Verifique primeiro o domínio novamente.",
+          "hold": "Esta conta está a ser analisada. Não pode iniciar um novo teste até a análise estar encerrada.",
+          "hold-domain": "Este domínio está a ser analisado. Não pode iniciar um novo teste para ele até a análise estar encerrada.",
+          "key": "Defina primeiro uma frase-passe do relatório. O relatório final é selado com ela.",
+          "deletion": "A eliminação da sua conta está agendada, por isso nenhum novo teste pode começar. Cancele primeiro a eliminação na página Conta.",
+          "failed": "Não foi possível colocar o novo teste em fila, e continua disponível. Tente novamente.",
+          "unknown": "Não foi possível iniciar o novo teste. Verifique a página e tente novamente."
+        }
+      },
+      "stopSentence": {
+        "hold": "Esta execução está a ser colocada em pausa para uma análise pela nossa equipa de abusos. O scanner recebe ordem para parar, e a execução espera na fila até a análise estar encerrada. A tentativa interrompida não é cobrada.",
+        "stall": "O scanner não mostrou progresso e recebe ordem para parar. A execução volta para a fila e é tentada novamente. A tentativa interrompida não é cobrada.",
+        "timeout": "Esta execução ultrapassou o limite de tempo e recebe ordem para parar. Se o scanner entregar um relatório a tempo, recebe um resultado parcial; caso contrário, a execução termina sem custos.",
+        "other": "Foi pedida uma paragem. O worker recebe ordem para parar e a execução termina em dez minutos."
+      },
+      "status": {
+        "heldRetest": "Este novo teste está em pausa para uma análise pela nossa equipa de abusos. Não é cobrado enquanto espera.",
+        "held": "Esta execução está em pausa para uma análise pela nossa equipa de abusos. Mantém a retenção e não é cobrada enquanto espera.",
+        "queued": "À espera de um worker. Recebe uma notificação quando começar.",
+        "queuedAgain": "À espera de um worker. A execução foi interrompida e recomeça do início quando chegar a sua vez.",
+        "pending": "Esta execução espera por uma nova prova de propriedade do domínio. Verifique novamente o domínio e ela recupera o seu lugar na fila.",
+        "running": "O enxame está em curso. As atualizações de progresso aparecem abaixo à medida que o teste avança.",
+        "reporting": "A análise terminou. As conclusões são verificadas com as provas e o relatório é escrito e selado com a sua chave.",
+        "completeReview": "O relatório final está selado. Uma pessoa da nossa equipa está a rever as conclusões antes de o relatório lhe ser entregue, e recebe uma mensagem quando for entregue.",
+        "complete": "O relatório final está selado. Foram-lhe enviados por e-mail um código e uma ligação para o abrir.",
+        "partialReview": "A execução terminou mais cedo com um resultado parcial. O relatório abrange o que foi testado e está selado. Uma pessoa da nossa equipa está a rever as conclusões antes de o relatório lhe ser entregue, e recebe uma mensagem quando for entregue.",
+        "partial": "A execução terminou mais cedo com um resultado parcial. O relatório abrange o que foi testado. Está selado, e foram-lhe enviados por e-mail um código e uma ligação para o abrir.",
+        "cancelledCharged": "A execução foi cancelada. O trabalho feito antes da paragem foi cobrado e o resto da retenção voltou para o seu saldo.",
+        "cancelled": "A execução foi cancelada. Nada foi cobrado{back, select, yes { e a retenção voltou para o seu saldo} other {}}.",
+        "failed": "A execução terminou antes de um relatório poder ser selado. Nada foi cobrado{back, select, yes { e a retenção voltou para o seu saldo} other {}}.",
+        "inconclusive": "A execução terminou sem resultado utilizável. Nada foi cobrado{back, select, yes { e a retenção voltou para o seu saldo} other {}}.",
+        "closed": "Esta execução está encerrada."
+      },
+      "clean": {
+        "chipReview": "Crédito em análise",
+        "chipDeclined": "Crédito não aplicado",
+        "chipCredited": "Devolvido",
+        "title": "Resultado limpo",
+        "intro": "A cobertura foi completa e nada de gravidade média ou superior foi confirmado. Para um resultado limpo, ficamos com no máximo {fee} e devolvemos o resto da cobrança.",
+        "review": "O crédito de {credit} está em análise: um crédito acima de {threshold} é verificado pela nossa equipa antes de ser adicionado. Até haver decisão, mantém-se a cobrança de {charged}. Recebe uma mensagem quando for decidido, e não precisa de fazer nada.",
+        "declined": "Verificámos este resultado e não aplicámos o crédito de {credit}, por isso mantém-se a cobrança de {charged}. Envie um e-mail para {support} e analisamos o caso consigo.",
+        "credited": "Devolvemos {credit} ao seu saldo. Esta execução custou-lhe {charged}.",
+        "nothing": "Nada foi cobrado por esta execução, por isso não havia nada a devolver.",
+        "small": "Esta execução custou {charged}, que não é mais do que aquilo com que ficamos, por isso não havia nada a devolver."
+      },
+      "back": "Todas as avaliações",
+      "notice": {
+        "reissued": "Foi criado um novo código de entrega. O código antigo já não funciona.",
+        "reissueLimited": "Não foi criado nenhum novo código: foi atingido o limite de novos códigos por hora para este relatório. O cartão em Relatório final indica quando é possível o próximo.",
+        "noReport": "Esta execução ainda não tem relatório selado.",
+        "cancelDoneRetest": "O novo teste foi cancelado antes de começar. Nada foi cobrado.",
+        "cancelDone": "A avaliação foi cancelada antes de começar. Nada foi cobrado e a retenção voltou para o seu saldo.",
+        "cancelRequested": "A ordem de paragem está a caminho do worker. A execução termina assim que ele confirmar, no máximo em dez minutos.",
+        "stopped": "A avaliação está parada.",
+        "stoppedCharged": "O trabalho feito antes da paragem foi cobrado e o resto da retenção voltou para o seu saldo.",
+        "stoppedNothing": "Nada foi cobrado.",
+        "stoppedNothingHold": "Nada foi cobrado e a retenção voltou para o seu saldo.",
+        "cancelConfirm": "Assinale a caixa para confirmar que quer parar esta avaliação.",
+        "cancelClosed": "Esta execução já estava encerrada. Nada mudou.",
+        "cancelRate": "Demasiados pedidos. Tente novamente daqui a algum tempo."
+      },
+      "stats": {
+        "package": "Pacote",
+        "mode": "Modo {mode}",
+        "price": "Preço",
+        "free": "Grátis",
+        "priceRetest": "novo teste incluído num teste anterior",
+        "priceHeld": "retido enquanto a execução está aberta",
+        "priceReleased": "retenção libertada",
+        "charged": "Cobrado",
+        "chargedRetest": "um novo teste não é cobrado",
+        "chargedNothing": "ainda nada",
+        "chargedSoFar": "usado até agora",
+        "chargedFinal": "valor final",
+        "updates": "Atualizações de progresso"
+      },
+      "progress": "Progresso",
+      "ofCap": "{pct}% do limite",
+      "queue": {
+        "title": "Fila",
+        "position": "Posição {position} de {total}",
+        "offline": "Início estimado: desconhecido enquanto o scanner estiver offline. O seu lugar é mantido.",
+        "eta": "Início estimado: daqui a {eta}.",
+        "soon": "Início estimado: assim que o worker pegar nela, normalmente em menos de um minuto.",
+        "fifo": "A fila funciona por ordem de chegada. A estimativa baseia-se no tempo que as execuções à frente da sua costumam demorar, e muda à medida que terminam. Depois de começar, um {test} demora normalmente {typical}.",
+        "bandRun": "Execução de {band}",
+        "verify": "Verificar novamente o domínio",
+        "setKey": "Definir uma frase-passe do relatório"
+      },
+      "explainer": {
+        "title": "O que acontece durante esta execução",
+        "updatesTitle": "Atualizações de progresso",
+        "updates": "Aos {thresholds} do orçamento recebe uma atualização curta com o que foi encontrado até então, aqui e por e-mail. Os resumos são preliminares.",
+        "checkedTitle": "Verificado e selado",
+        "checked": "Quando a análise termina, as conclusões são verificadas com as provas. Depois, o relatório é encriptado com a sua chave.",
+        "deliveredTitle": "Entregue apenas a si",
+        "delivered": "Enviamos por e-mail um código de 48 horas. Abre o relatório no navegador com a sua frase-passe."
+      },
+      "findings": {
+        "title": "Conclusões em direto",
+        "subtitle": "Título, endpoint, gravidade e estado. As provas estão no relatório final selado.",
+        "found": "{count} encontradas",
+        "emptyOpen": "Ainda não há conclusões. A lista vai-se preenchendo à medida que o enxame as comunica.",
+        "empty": "Não foram registadas conclusões para esta execução.",
+        "untitled": "Conclusão sem título",
+        "noEndpoint": "endpoint não registado"
+      },
+      "updates": {
+        "title": "Atualizações de progresso",
+        "subtitle": "Atualizações curtas sempre que o orçamento passa um limiar.",
+        "empty": "Ainda não há atualizações de progresso.",
+        "seq": "Atualização {seq} de {total}",
+        "meta": "Aos {pct}% do orçamento · {date} · preliminar"
+      },
+      "target": {
+        "title": "Alvo",
+        "domain": "Domínio verificado: {host}",
+        "proof": "Prova de propriedade válida até {date}",
+        "notRecorded": "não registado",
+        "authorized": "Autorizado pelo senhor em {date}{aggressive, select, yes {, incluindo testes que alteram dados} other {}}. Guardamos este registo com a execução."
+      },
+      "source": "De onde vem a análise",
+      "stop": {
+        "title": "Precisa de parar?",
+        "first": "{kind, select, cancel {Foi pedida uma paragem} hold {Esta execução está a ser colocada em pausa para uma análise} stall {O scanner recebeu ordem para parar e recomeçar} other {Esta execução está a ser parada}}{hasTime, select, yes { às {time}} other {}}.",
+        "second": "{back, select, yes {Volta para a fila} other {Termina}} assim que o worker confirmar{hasDeadline, select, yes {, no máximo às {deadline}} other {}}.",
+        "waitingRetest": "Este novo teste ainda não começou. Cancelá-lo não custa nada, e gasta o único novo teste gratuito do respetivo teste.",
+        "waiting": "Esta execução ainda não começou. Cancelá-la não custa nada e toda a retenção volta para o seu saldo.",
+        "workingRetest": "O worker para em dez minutos. Parar o novo teste não custa nada, e gasta o único novo teste gratuito do respetivo teste.",
+        "working": "O worker para em dez minutos. O trabalho feito até agora é cobrado ({charged} neste momento) e o resto da retenção é libertado.",
+        "confirmCancel": "Sim, cancelar esta avaliação.",
+        "confirmRetest": "Sim, parar este novo teste.",
+        "confirmStop": "Sim, parar esta avaliação e cobrar o trabalho feito.",
+        "cancel": "Cancelar avaliação",
+        "stop": "Parar avaliação",
+        "questions": "Dúvidas sobre esta execução? Envie um e-mail para",
+        "withId": "com o id da execução."
+      },
+      "again": {
+        "title": "Executar novamente?",
+        "body": "Esta execução está encerrada. Uma nova avaliação do mesmo domínio começa no formulário, com o seu próprio pacote e preço.",
+        "new": "Nova avaliação"
+      }
+    },
+    "explainer": {
+      "title": "Como funciona"
+    },
+    "finalReport": {
+      "title": "Relatório final",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} bytes",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Definir frase-passe do relatório",
+      "chip": {
+        "keyMissing": "Chave de relatório em falta",
+        "noReport": "Sem relatório",
+        "withdrawn": "Relatório retirado",
+        "noBundle": "Sem relatório selado",
+        "noCode": "Sem código",
+        "active": "Código ativo",
+        "expired": "Código expirado",
+        "usedUp": "Código esgotado",
+        "locked": "Código bloqueado",
+        "review": "Em revisão por especialista"
+      },
+      "open": "O relatório será selado e entregue depois de a execução terminar. Enviamos um código de 48 horas e o senhor desencripta-o no navegador.",
+      "parked": "Esta execução não pode começar: o relatório tem de ser selado com a sua chave de relatório, e esta conta não tem nenhuma. Defina uma frase-passe do relatório e a execução começa sozinha. Sem ela, é cancelada ao fim de {days} dias, sem custos.",
+      "noReport": "Esta execução terminou sem relatório. Só é entregue um relatório para uma execução que termina com um resultado completo ou parcial, por isso não há nada para abrir nem código para pedir.",
+      "withdrawn": "O relatório desta execução foi retirado em {date}. O ficheiro selado e os respetivos códigos de entrega foram eliminados, por isso já não pode ser aberto. Contacte o apoio ao cliente se tiver dúvidas sobre isto.",
+      "demoNoKey": "A execução terminou, mas não há chave de relatório com que selar o relatório. Defina uma frase-passe do relatório e esta pré-visualização sela o relatório com a sua nova chave de imediato.",
+      "noBundle": "Esta execução terminou sem relatório selado. Um relatório não pode ser selado depois, porque o portal nunca guarda uma cópia legível. Contacte o apoio ao cliente com o id da execução {id}.",
+      "noCode": "De momento não há código de entrega para este relatório. O relatório selado está guardado. Peça um código abaixo.",
+      "active": "O código é válido até {until}. Restam {left} de {max} transferências. Uma transferência é uma obtenção do ficheiro encriptado com o código.",
+      "openReport": "Abrir relatório selado",
+      "openByMail": "Abra-o com a ligação do e-mail, ou peça um novo código abaixo.",
+      "expired": "O último código expirou em {date}.",
+      "usedUp": "O último código foi usado {max} vezes, que é o seu limite.",
+      "locked": "O último código foi bloqueado{attempts, select, yes { após 10 tentativas erradas} other {}}.",
+      "lockedOn": "O último código foi bloqueado em {date}{attempts, select, yes { após 10 tentativas erradas} other {}}.",
+      "untouched": "O relatório selado está intacto. Peça um novo código abaixo.",
+      "mail": {
+        "sent": "O código foi enviado por e-mail para {to}.",
+        "pending": "O e-mail com o código ainda não saiu. Continuamos a tentar entregá-lo em {to}.",
+        "bounced": "O e-mail com o código foi enviado para {to}, mas voltou sem ser entregue. Contacte o apoio ao cliente: o endereço de uma conta não pode ser alterado no portal.",
+        "suppressed": "Não enviamos e-mails para {to}: e-mails anteriores para este endereço foram devolvidos ou recusados. Contacte o apoio ao cliente.",
+        "failed": "Não foi possível enviar o e-mail com o código para {to}. Peça um novo código. Se isto continuar a acontecer, contacte o apoio ao cliente."
+      },
+      "review": "O relatório está selado com a sua chave de relatório. Antes de lhe ser entregue, uma pessoa da nossa equipa revê as conclusões deste teste Deep. Recebe uma mensagem com o código para abrir o relatório quando for entregue.",
+      "sealed": "O relatório está selado com a sua chave de relatório. O portal só guarda o ficheiro selado e não o consegue abrir.",
+      "sealedToKey": "Selado com a chave",
+      "earlierKey": "Uma chave anterior. Este relatório abre com a frase-passe que essa chave tinha.",
+      "sha": "SHA-256 do pacote selado",
+      "bundleLine": "{size}, selado em {date}. A página de entrega verifica a transferência com este hash antes de abrir o que quer que seja.",
+      "reissue": "Enviar-me um novo código por e-mail",
+      "limited": "Pediu {limit} novos códigos na última hora. O próximo é possível depois de {retry}.",
+      "anHour": "uma hora",
+      "rules": "O código de entrega expira ao fim de 48 horas. A sua frase-passe é necessária para desencriptar. Um novo código substitui o atual e segue apenas para o endereço da conta. No máximo {limit} novos códigos por hora.",
+      "localCode": "Código de entrega local: {code}"
+    },
+    "swarm": {
+      "warning": "aviso",
+      "title": "Raciocínio do enxame",
+      "subtitle": "Notas de operador selecionadas, não o raciocínio em bruto do modelo.",
+      "notes": "{count} {count, plural, one {nota} other {notas}}",
+      "live": "em direto",
+      "archive": "arquivo",
+      "collapse": "Recolher",
+      "expand": "Expandir",
+      "warningLabel": "etiqueta de aviso",
+      "waiting": "À espera das primeiras notas do enxame.",
+      "empty": "Não foram registadas notas para esta execução.",
+      "showing": "A mostrar as últimas {shown} de {total} notas.",
+      "updates": "Atualiza-se a cada poucos segundos enquanto a execução está aberta.",
+      "read": "Ler notas",
+      "error": "Não foi possível atualizar o feed em direto. Volta a tentar sozinho.",
+      "roles": {
+        "mapper": "Mapeamento da superfície",
+        "authz": "Controlo de acessos",
+        "injector": "Entradas e injeção",
+        "chain": "Caminhos de ataque",
+        "exploiter": "Prova de impacto",
+        "frontend": "Análise do cliente e do bundle",
+        "api": "Contratos e versões da API",
+        "cloud": "Infraestrutura e exposição",
+        "session": "Identidade e sessões",
+        "logic": "Lógica de negócio e condições de corrida",
+        "overseer": "Controlo final e auditoria das provas",
+        "reporter": "Provas e narrativa",
+        "swarm": "Agente"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Abra o seu relatório selado",
+    "stillStored": "O relatório selado continua guardado na conta. O titular pode pedir um novo código depois de iniciar sessão.",
+    "problem": {
+      "replaced": "Foi emitido um código mais recente para este relatório, por isso este código e a respetiva ligação deixaram de funcionar. O código mais recente segue por e-mail para o titular da conta, com uma ligação própria.",
+      "locked": "Este código de entrega foi bloqueado depois de demasiados códigos errados e já não funciona. {stillStored}",
+      "expired": "Este código de entrega expirou. Um código é válido durante 48 horas. {stillStored}",
+      "used": "Este código de entrega foi usado {max} vezes, que é o seu limite. {stillStored}",
+      "unknown": "Esta ligação não leva a nenhum relatório. Pode estar incompleta, ou o relatório já não está disponível. Se for o titular, inicie sessão: a página da execução mostra se existe um relatório."
+    },
+    "notAvailable": "Esta ligação de entrega não está disponível.",
+    "openRun": "Abrir a página da execução",
+    "requestCode": "Pedir um novo código",
+    "signIn": "Iniciar sessão",
+    "signInReissue": "Inicie sessão para reemitir",
+    "eyebrow": "Entrega selada",
+    "title": "Abra o seu relatório.",
+    "intro": "O relatório de {host} está selado com a sua chave de relatório. Introduza o código de 48 horas do e-mail e a sua frase-passe do relatório. A desencriptação acontece neste navegador.",
+    "expires": "A ligação expira em {date}. {left, plural, one {Resta {left} transferência} other {Restam {left} transferências}}. Uma transferência é uma obtenção do ficheiro encriptado com este código. Guardar ou imprimir o relatório aberto não conta.",
+    "support": "O apoio ao cliente não consegue desencriptar o relatório nem repor a sua frase-passe. É propositado: o relatório selado só abre com a sua chave de relatório e a sua frase-passe. Um código pode ser usado {max} vezes. Escrever a frase-passe errada não gasta nenhuma utilização.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Este navegador não suporta WebCrypto. Use um navegador atual através de HTTPS.",
+        "malformedData": "Os dados do relatório estão mal formados e não puderam ser lidos.",
+        "malformedKey": "A chave de relatório está mal formada e não pôde ser lida.",
+        "wrongPassphrase": "Frase-passe errada. O relatório não foi desencriptado.",
+        "damaged": "A transferência não corresponde ao relatório guardado (o SHA-256 é diferente). Nada foi aberto. Tente novamente.",
+        "wrongKey": "Este relatório foi selado com outra chave de relatório. Use a frase-passe ou o kit de recuperação da chave com que foi selado.",
+        "integrity": "O relatório falhou a verificação de integridade e não foi aberto. O pacote guardado pode estar danificado.",
+        "badKit": "Este ficheiro não é um kit de recuperação da hackmywebsite.ai.",
+        "newerKit": "Este kit de recuperação tem um formato mais recente do que esta página compreende."
+      },
+      "unreachable": "Não foi possível contactar o servidor. Verifique a sua ligação e tente novamente.",
+      "notOpened": "Não foi possível abrir o relatório. Nada foi mostrado.",
+      "kitMismatch": "Este kit de recuperação é da chave {kitKey}. Este relatório está selado com a chave {keyId}. Carregue o kit dessa chave.",
+      "kitLoaded": "Kit de recuperação da chave {kitKey} carregado. Fica neste navegador.",
+      "enterCode": "Introduza o código de entrega de 48 horas.",
+      "needKit": "Carregue primeiro o ficheiro do seu kit de recuperação, ou inicie sessão como titular da conta. O seu código não foi usado.",
+      "enterPassphrase": "Introduza a sua frase-passe do relatório.",
+      "couldNotOpenLink": "Não foi possível abrir esta ligação de entrega.",
+      "codeNotUsed": "{message} O seu código não foi usado.",
+      "printTitle": "Cópia para impressão do relatório",
+      "printBlocked": "Este navegador bloqueou a impressão a partir da página. Transfira o HTML e imprima esse ficheiro.",
+      "decryptedFor": "Relatório desencriptado para {host}",
+      "downloadsUsed": "{downloads} de {max} transferências usadas. O código expira em {date}.",
+      "print": "Imprimir / PDF",
+      "bundleSha": "SHA-256 do pacote selado",
+      "reportKey": "Chave de relatório",
+      "matched": "O pacote selado correspondia a este hash antes de ser aberto. A pré-visualização abaixo não pode executar scripts nem carregar nada do exterior.",
+      "downloadNote": "Um ficheiro HTML ou ZIP transferido deixa de estar protegido quando está no seu dispositivo: não está encriptado e as salvaguardas desta pré-visualização não se aplicam.",
+      "frameTitle": "Relatório selado de {host}",
+      "localCode": "Código de entrega local: {code}",
+      "codeLabel": "Código de entrega de 48 horas",
+      "ownerKey": "Tem sessão iniciada como titular da conta, por isso este navegador já tem a sua chave de relatório bloqueada{retired}. Continua a precisar da sua frase-passe.",
+      "retired": " ({keyId}, uma chave anterior: use a frase-passe que tinha para ela)",
+      "kitLabel": "Ficheiro do kit de recuperação",
+      "kitHelp": "O ficheiro que guardou quando criou a sua chave de relatório ({keyId}). É lido neste navegador e nunca é enviado.",
+      "noKit": "Não tem o kit à mão?",
+      "signInOwner": "Inicie sessão como titular da conta",
+      "openAgain": "e abra esta ligação novamente.",
+      "ownerNoKey": "A sua conta já não guarda a chave bloqueada deste relatório, por isso o kit é a única forma de o abrir.",
+      "otherAccount": "Tem sessão iniciada numa conta que não é a titular deste relatório.",
+      "passphraseLabel": "Frase-passe do relatório",
+      "passphrasePlaceholder": "A sua frase-passe do relatório",
+      "decrypting": "A desencriptar...",
+      "open": "Abrir relatório selado",
+      "footer": "A desencriptação acontece neste navegador. A sua frase-passe nunca é enviada para o servidor. Primeiro é verificada com a sua chave, por isso um erro de escrita não gasta o código."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Primeiro, a autorização",
+        "text": "Só testamos sites que nos mostrou serem seus."
+      },
+      "fix": {
+        "title": "Corrigir, não assustar",
+        "text": "Cada problema vem com uma explicação simples e os passos para o corrigir."
+      },
+      "yours": {
+        "title": "Só seu",
+        "text": "O seu relatório está trancado. Só o senhor o pode abrir."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Prove que é seu",
+        "text": "Adicione um pequeno código ao seu site ou às definições do domínio, ou confirme por e-mail. Assim sabemos que é seu."
+      },
+      "pick": {
+        "title": "Escolha um pacote",
+        "text": "Análise rápida, Pentest ou Deep, cada um por um preço fixo. Carregue o seu saldo e inicie os testes a partir dele, ou pague cada teste no pagamento."
+      },
+      "test": {
+        "title": "Nós testamos",
+        "text": "Os nossos agentes testam o seu site. Um teste nunca custa mais do que o seu preço."
+      },
+      "read": {
+        "title": "Leia o seu relatório",
+        "text": "Recebe um relatório trancado e um código por e-mail. Só o senhor o pode abrir."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "Registo DNS",
+        "text": "Um valor TXT em _hackmywebsite no seu domínio."
+      },
+      "file": {
+        "title": "Ficheiro no site",
+        "text": "Um pequeno ficheiro de texto em /.well-known/."
+      },
+      "meta": {
+        "title": "Meta tag",
+        "text": "Uma tag no head da sua página inicial."
+      },
+      "mail": {
+        "title": "Caixa de correio funcional",
+        "text": "Um código enviado para admin@, security@ ou outro endereço funcional do domínio."
+      },
+      "signed": {
+        "title": "Autorização assinada",
+        "text": "Uma declaração assinada que a nossa equipa verifica manualmente."
+      }
+    },
+    "listJoin": "{list} e {last}",
+    "faq": {
+      "pentest": {
+        "q": "Isto é um teste de intrusão?",
+        "a": "É uma avaliação de segurança autorizada, feita por agentes. Cada conclusão inclui o pedido e a resposta que a provam. A exploração que altera o estado só é feita com consentimento explícito num alvo verificado."
+      },
+      "firstRun": {
+        "q": "De que preciso antes da minha primeira execução?",
+        "a": "Um domínio verificado e uma frase-passe do relatório. O portal mostra o que ainda falta. Um teste começa a partir do seu saldo, que pode carregar com antecedência. Quando o seu saldo não cobre o preço, paga esse teste no pagamento."
+      },
+      "cost": {
+        "q": "Quanto custa?",
+        "a": "Um preço fixo por teste, sem IVA: {prices}. Os testes {onRequest} têm preço sob pedido. Um Pentest e um teste Deep incluem um novo teste gratuito até {days} dias após a conclusão do teste."
+      },
+      "clean": {
+        "q": "E se não for encontrado nada?",
+        "a": "Um resultado conta como limpo quando a cobertura foi completa, nada foi confirmado com gravidade média ou superior e nada é suspeito com gravidade alta ou crítica. Nesse caso paga no máximo €50: o resto do preço volta de imediato para o seu saldo, ou depois de uma verificação da nossa equipa quando for mais de €250."
+      },
+      "fails": {
+        "q": "E se a execução falhar?",
+        "a": "Uma execução que falha ou termina sem resultado utilizável não custa nada, e a respetiva retenção é libertada."
+      },
+      "cancel": {
+        "q": "Posso cancelar uma execução?",
+        "a": "Sim. Uma execução em espera é cancelada sem custos. Uma execução em curso para em cerca de dez minutos e paga o trabalho feito até aí, nunca mais do que o preço."
+      },
+      "expire": {
+        "q": "O meu saldo expira, e posso recuperá-lo?",
+        "a": "Cada carregamento é válido durante 42 dias e lembramo-lo 12 e 4 dias antes. O apoio ao cliente pode devolver a parte não usada de um carregamento para o seu cartão."
+      },
+      "read": {
+        "q": "Conseguem ler o meu relatório?",
+        "a": "Não. O relatório final está selado com a sua chave de relatório, e só a sua frase-passe desbloqueia essa chave. A equipa e o apoio ao cliente só conseguem transferir texto cifrado. A página da execução mostra os títulos das conclusões com a gravidade e o endpoint, e o progresso, durante a execução e depois. As provas e o relatório completo só ficam guardados como pacote selado."
+      },
+      "open": {
+        "q": "Como abro o meu relatório?",
+        "a": "Enviamos por e-mail uma ligação e um código válido durante 48 horas. Abre o relatório no navegador com esse código e a sua frase-passe: com sessão iniciada, ou noutro dispositivo com o kit de recuperação que guardou. Pode pedir um novo código quando precisar."
+      },
+      "passphrase": {
+        "q": "E se perder a minha frase-passe?",
+        "a": "Não a podemos repor, porque nunca a recebemos. Os relatórios selados com ela ficam fechados. Pode definir uma nova chave para relatórios futuros."
+      },
+      "own": {
+        "q": "Como sabem que o site é meu?",
+        "a": "Antes de uma execução prova o controlo com um registo DNS, um ficheiro no site, uma meta tag, um código enviado para uma caixa de correio funcional do domínio ou uma autorização assinada. Uma prova é válida durante 90 dias e a verificação é repetida quando a execução começa."
+      },
+      "subdomains": {
+        "q": "Uma verificação abrange os meus subdomínios?",
+        "a": "Abrange o nome exato e a sua forma com www. Qualquer outro subdomínio é adicionado e verificado separadamente."
+      },
+      "client": {
+        "q": "Posso testar um site que giro para um cliente?",
+        "a": "Sim, com prova do proprietário: o cliente coloca o registo DNS, o ficheiro ou a meta tag, ou assina uma autorização que o senhor carrega e que confirmamos com o signatário."
+      },
+      "duration": {
+        "q": "Quanto tempo demora?",
+        "a": "Uma Análise rápida demora normalmente {recon} depois de começar, um Pentest {pentest} e um teste Deep {deep}. Enquanto espera, o portal mostra a sua posição na fila e uma janela de início estimada, e recebe um e-mail quando a execução começa. O relatório de um teste Deep segue depois de a nossa equipa rever as conclusões."
+      }
+    },
+    "severity": {
+      "critical": "Crítica",
+      "high": "Alta",
+      "medium": "Média",
+      "low": "Baixa",
+      "info": "Info"
+    },
+    "preview": {
+      "verdict": "Veredicto",
+      "more": "Mais {count} conclusões, o plano de correção e o que resistiu"
+    },
+    "hero": {
+      "start": "Iniciar uma avaliação",
+      "how": "Como funciona"
+    },
+    "side": {
+      "title": "Estamos do seu lado.",
+      "p1": "Mais cedo ou mais tarde, alguém vai tentar entrar no seu site. Mais vale ser o senhor primeiro.",
+      "p2": "Testamos o seu site como faria um hacker. Só com a sua autorização, só o senhor vê os resultados, e cada problema vem com uma correção.",
+      "p3": "Não estamos aqui para o assustar. Queremos ajudá-lo a fechar as falhas antes que outra pessoa as encontre."
+    },
+    "method": {
+      "title": "Como funciona, em quatro passos.",
+      "text": "Escolhe o que testamos e o máximo que quer gastar. Pode acompanhar cada passo na sua conta."
+    },
+    "team": {
+      "title": "Uma equipa dedicada de agentes treinados.",
+      "text": "Cada agente é treinado para uma tarefa e não faz mais nada. Trabalham no seu site ao mesmo tempo, passam pistas uns aos outros, e um agente principal verifica cada resultado antes de chegar até si. Clique num agente para o conhecer."
+    },
+    "evidence": {
+      "title": "Cada problema vem com prova.",
+      "p1": "Para cada problema vê o que fizemos, o que aconteceu, porque é importante e como o corrigir.",
+      "p2": "Este é um relatório real de uma execução contra {target}, uma aplicação de teste que construímos de propósito para ser insegura. Dados sintéticos, conclusões reais.",
+      "cta": "Ler o relatório de exemplo"
+    },
+    "pricing": {
+      "title": "Preços.",
+      "text": "Um preço fixo por teste, sem IVA. Um teste nunca custa mais do que o seu preço. Um Pentest e um teste Deep incluem um novo teste gratuito até {days} dias.",
+      "featured": "boa primeira escolha",
+      "from": "desde",
+      "exVat": "sem IVA",
+      "start": "Começar",
+      "quote": "Pedir orçamento",
+      "footnote": "Quando se aplica IVA, a Stripe adiciona-o no pagamento. O saldo não usado mantém-se válido durante 42 dias. Se não encontrarmos nada, paga no máximo €50."
+    },
+    "sealed": {
+      "title": "Só o senhor pode ler o seu relatório.",
+      "text": "Quando o teste termina, o seu relatório é trancado com a sua própria chave. Recebe um código por e-mail. Abra-o na sua conta, ou noutro dispositivo com o seu kit de recuperação. Não conseguimos ler os relatórios guardados.",
+      "codeValue": "48h",
+      "codeLabel": "código",
+      "keyValue": "A sua chave",
+      "keyLabel": "sem chave mestra",
+      "atRestValue": "Cifrado",
+      "atRestLabel": "em repouso"
+    },
+    "ownSites": {
+      "title": "Só testamos sites que são seus.",
+      "text": "Testar o site de outra pessoa não é permitido. Por isso, primeiro mostra-nos que o site é seu, de uma de cinco formas simples. Voltamos a verificar mesmo antes de o teste começar."
+    },
+    "live": {
+      "title": "Acompanhe o seu teste enquanto decorre.",
+      "text": "Nada de caixa negra. Enquanto os agentes trabalham, vê na sua conta o que estão a fazer, o que encontraram até agora e quanto do preço já foi usado. Pode parar o teste a qualquer momento.",
+      "b1": "Atualizações enquanto o teste decorre",
+      "b2": "Um e-mail quando começa e quando o seu relatório está pronto",
+      "b3": "Pare quando quiser, paga apenas o que foi usado",
+      "running": "Teste em curso há 1 h 12 min",
+      "badge": "Em direto",
+      "used": "Usado até agora",
+      "usedOf": "{used} de {total}",
+      "e1": "O Mapper encontrou 148 páginas e 12 formulários",
+      "e2": "O Access está a testar o início de sessão de clientes",
+      "e3": "Possível ponto fraco no formulário de contacto",
+      "e3tag": "Em verificação",
+      "e4": "Confirmado: página de administração acessível sem início de sessão",
+      "e4tag": "Alta",
+      "e5": "O Injector está a testar o campo de pesquisa",
+      "e5tag": "Agora"
+    },
+    "reviews": {
+      "title": "O que dizem sobre nós.",
+      "text": "Donos de lojas, fundadores e programadores que testaram o seu site connosco."
+    },
+    "questions": "Perguntas.",
+    "final": {
+      "title": "Encontre os seus pontos fracos antes de outra pessoa.",
+      "text": "Escolha um pacote, prove que o site é seu e receba um relatório claro com correções. Uma Análise rápida custa {price}.",
+      "start": "Iniciar o seu teste",
+      "talk": "Fale connosco"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Pausa",
+    "play": "Reproduzir automaticamente",
+    "captions": {
+      "website": {
+        "title": "Este é o seu site.",
+        "text": "Qualquer pessoa na internet lhe pode aceder. Isso também significa que qualquer pessoa pode tentar entrar."
+      },
+      "test": {
+        "title": "Nós testamo-lo por si.",
+        "text": "Com a sua autorização, os nossos agentes tentam entrar, como faria um hacker. Cada agente verifica uma parte."
+      },
+      "us": {
+        "title": "Sabe sempre que somos nós.",
+        "text": "O nosso tráfego de teste vem de um endereço fixo e leva o nosso nome. O seu alojamento consegue ver exatamente o que fazemos."
+      },
+      "hosted": {
+        "title": "Onde quer que esteja alojado.",
+        "text": "Não importa onde o seu site corre. Podemos testá-lo."
+      },
+      "own": {
+        "title": "Só o seu próprio site.",
+        "text": "Primeiro mostra-nos que o site é seu. Nunca testamos mais nada."
+      },
+      "checked": {
+        "title": "Tudo é verificado.",
+        "text": "Inícios de sessão, formulários, páginas e definições. Cada problema que encontramos é verificado novamente antes de entrar no seu relatório."
+      },
+      "advice": {
+        "title": "Conselhos claros.",
+        "text": "Para cada problema: o que é, quão grave é e como o corrigir."
+      },
+      "read": {
+        "title": "Só o senhor o pode ler.",
+        "text": "O seu relatório está trancado. Só o senhor o pode abrir. Cada teste tem um preço fixo."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Agentes do enxame",
+    "agents": {
+      "mapper": {
+        "tag": "O batedor",
+        "text": "Encontra todas as páginas, formulários e entradas escondidas do seu site, para que o resto da equipa saiba exatamente onde procurar.",
+        "steps": {
+          "0": "Percorre páginas, scripts e sitemaps",
+          "1": "Lista formulários, parâmetros e rotas de API",
+          "2": "Publica o mapa no quadro partilhado"
+        }
+      },
+      "access": {
+        "tag": "O testador de fechaduras",
+        "text": "Verifica se alguém consegue entrar onde não devia: nos dados de outros clientes, em páginas de administração ou em sessões antigas.",
+        "steps": {
+          "0": "Troca IDs de contas e de registos",
+          "1": "Chama rotas protegidas sem sessão",
+          "2": "Reutiliza tokens antigos e expirados"
+        }
+      },
+      "injector": {
+        "tag": "O testador de esforço",
+        "text": "Preenche cada campo com dados que o seu site não espera e observa se falha ou revela demasiado.",
+        "steps": {
+          "0": "Testa formulários, cabeçalhos e parâmetros de consulta",
+          "1": "Procura injeção de SQL, scripts e templates",
+          "2": "Fica dentro do consentimento que deu"
+        }
+      },
+      "impact": {
+        "tag": "O construtor de provas",
+        "text": "Mostra o que um atacante poderia realmente fazer com um ponto fraco, para que saiba que problemas corrigir primeiro.",
+        "steps": {
+          "0": "Encadeia conclusões num caminho de ataque",
+          "1": "Mede o que está exposto",
+          "2": "Anexa o pedido, a resposta e a correção"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Proprietário",
+      "CTO": "CTO",
+      "Founder": "Fundador",
+      "Lead developer": "Programador principal",
+      "Operations": "Operações",
+      "Partner": "Sócio"
+    }
+  },
+  "login": {
+    "metaTitle": "Iniciar sessão | hackmywebsite.ai",
+    "errors": {
+      "email": "Introduza um endereço de e-mail válido.",
+      "config": "O início de sessão por e-mail ainda não está configurado neste servidor.",
+      "rate": "Demasiados pedidos de início de sessão a partir desta rede. Aguarde {minutes} minutos e tente novamente.",
+      "send": "Não conseguimos enviar o e-mail de início de sessão neste momento. Tente novamente dentro de um minuto.",
+      "undeliverable": "Não enviamos e-mails para este endereço: e-mails anteriores foram devolvidos ou marcados como indesejados, por isso não foi enviada nenhuma ligação. Escreva para {support} a partir dessa caixa de correio e analisamos o caso. Iniciar sessão com outro endereço abre uma conta separada e vazia.",
+      "verification": "Essa ligação de início de sessão já não é válida. Uma ligação funciona uma vez e expira ao fim de {minutes} minutos. Peça uma nova abaixo.",
+      "accessDenied": "Esta conta não pode iniciar sessão.",
+      "default": "O início de sessão não funcionou. Tente novamente."
+    },
+    "eyebrow": "Portal",
+    "title": "Inicie sessão e veja o que está exposto.",
+    "intro": "Uma ligação mágica mantém a conta simples. O seu saldo, os domínios verificados e as avaliações estão num só lugar. Somos os bons da fita: testamos o que é seu, com a sua autorização, e só o senhor pode abrir o relatório final.",
+    "point1": "Verifique um domínio que é seu com um registo DNS, um ficheiro, uma meta tag ou uma caixa de correio funcional.",
+    "point2": "Carregue saldo uma vez. O que uma execução não usar volta para o seu saldo.",
+    "point3": "Receba uma notificação quando o enxame começa e quando há uma atualização de progresso.",
+    "sampleReport": "Veja como é um relatório",
+    "signIn": "Iniciar sessão",
+    "localMode": "modo local",
+    "sentTo": "Vai a caminho uma ligação de início de sessão para {email}, se esse endereço puder receber os nossos e-mails.",
+    "sentAnon": "Vai a caminho uma ligação de início de sessão, se o endereço que introduziu puder receber os nossos e-mails.",
+    "sentExpiry": "A ligação funciona uma vez e expira ao fim de {minutes} minutos.",
+    "sentWrong": " Não é o seu endereço? Introduza o correto abaixo.",
+    "sentSpam": "Nada ao fim de alguns minutos? Veja na pasta de spam. Um endereço recebe no máximo {limit} ligações por {minutes} minutos e {daily} por dia: um pedido acima disso é ignorado sem mensagem.",
+    "workEmail": "E-mail profissional",
+    "enterLocal": "Entrar no portal local",
+    "sendLink": "Enviar ligação mágica",
+    "localNote": "O modo local inicia sessão de imediato. Só existe numa instalação local.",
+    "mailNote": "Enviamos-lhe por e-mail uma ligação que funciona uma vez e expira ao fim de {minutes} minutos. Só usamos este endereço para a sua conta, notificações e códigos de entrega.",
+    "continueNote": "Depois de iniciar sessão, continua para a página que pediu.",
+    "backToSite": "Voltar ao site",
+    "needHelp": "Precisa de ajuda?",
+    "confirm": {
+      "metaTitle": "Confirmar início de sessão | hackmywebsite.ai",
+      "title": "Confirmar início de sessão",
+      "aboutTo": "Está prestes a iniciar sessão como",
+      "switching": "Este navegador tem neste momento sessão iniciada como {current}. Se continuar, muda para a conta acima.",
+      "button": "Iniciar sessão",
+      "note": "A ligação funciona uma vez e expira {minutes} minutos depois de ter sido pedida. Não a pediu? Feche esta página: nada acontece até carregar no botão."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Confirmar um endereço de início de sessão | hackmywebsite.ai",
+    "eyebrow": "Endereço de início de sessão",
+    "invalid": "Uma ligação de confirmação funciona uma vez, durante {hours} horas, e apenas enquanto o pedido estiver aberto. Inicie sessão e peça novamente na página Conta se ainda precisar da alteração.",
+    "refused": {
+      "taken": "Este endereço já pertence a uma conta, por isso não pode tornar-se o endereço de início de sessão de outra conta. Nada foi alterado. Para usar este endereço aí, a conta a que pertence tem de ser encerrada primeiro. Ou escolha outro endereço.",
+      "staffAddress": "Este endereço não pode tornar-se o endereço de início de sessão de uma conta de cliente. Nada foi alterado."
+    },
+    "done": {
+      "addressConfirmed": "Endereço confirmado",
+      "changeConfirmed": "Alteração confirmada",
+      "ready": "Ambos os endereços estão confirmados. A nossa equipa conclui a alteração a seguir. Recebe um e-mail em ambos os endereços quando estiver feita. Até lá, inicie sessão com o seu endereço atual.",
+      "new": "Este endereço está confirmado. A alteração também precisa de uma confirmação do endereço de início de sessão atual da conta: enviámos-lhe uma ligação.",
+      "old": "A alteração está confirmada a partir do seu endereço atual. Também precisa de uma confirmação do novo endereço: enviámos-lhe uma ligação."
+    },
+    "rateTitle": "Demasiadas tentativas",
+    "rateText": "Foram tentadas demasiadas confirmações a partir desta rede. Aguarde alguns minutos e abra a ligação novamente.",
+    "refusedTitle": "Este endereço não pode ser usado",
+    "invalidTitle": "Esta ligação já não funciona",
+    "openAccount": "Abrir a sua conta",
+    "newTitle": "Confirme o seu novo endereço de início de sessão",
+    "newIntro": "Está prestes a confirmar que este endereço é seu:",
+    "newBody": "Quando a nossa equipa concluir a alteração, passa a ser o endereço de início de sessão da conta {old}. Nada muda antes disso.",
+    "newButton": "Confirmar este endereço",
+    "notAsked": "Não pediu isto? Feche esta página: nada acontece até carregar no botão.",
+    "oldTitle": "Confirme a alteração do seu endereço de início de sessão",
+    "oldIntro": "Está prestes a confirmar que o endereço de início de sessão da sua conta",
+    "oldBody": "pode mudar para {new}. Nada muda até o novo endereço também ser confirmado e a nossa equipa concluir a alteração.",
+    "oldButton": "Confirmar a alteração",
+    "oldNotAsked": "Não pediu isto? Feche esta página e escreva para {abuse}: nada acontece até carregar no botão."
+  },
+  "packages": {
+    "retestLine": "Um novo teste gratuito do mesmo domínio, iniciado até {days} dias após a conclusão do teste",
+    "from": "desde {price}",
+    "testLabel": "{test} de {host}",
+    "RECON": {
+      "name": "Análise rápida",
+      "testName": "Análise rápida",
+      "summary": "Mapeia o exterior do site e faz verificações ligeiras, sem exploração.",
+      "contents": {
+        "0": "Um mapa das páginas, rotas e endpoints que o site expõe",
+        "1": "Verificações ligeiras do controlo de acesso e do tratamento de dados, apenas com pedidos de leitura (GET, HEAD e OPTIONS)",
+        "2": "Nada é explorado e nada no site é alterado",
+        "3": "Relatório final selado"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "O enxame testa ativamente o controlo de acesso, injeções, sessões, APIs e lógica de negócio, só em leitura.",
+      "contents": {
+        "0": "O enxame completo de agentes, sem alterar dados no site",
+        "1": "Conclusões verificadas: cada alegação alta e crítica é reproduzida antes de chegar ao relatório",
+        "2": "Relatório final selado",
+        "3": "Um novo teste gratuito do mesmo domínio, iniciado até {days} dias após a conclusão do teste"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Teste Deep",
+      "summary": "Como o Pentest, mais prova de impacto em objetos de teste que os próprios agentes criam, com o seu consentimento.",
+      "contents": {
+        "0": "Tudo o que está no Pentest",
+        "1": "Prova de impacto: os agentes podem alterar objetos que eles próprios criam, e revertê-los",
+        "2": "Apenas com o seu consentimento explícito para testes que alteram dados",
+        "3": "Uma pessoa da nossa equipa revê cada conclusão antes de o relatório lhe ser entregue, também no novo teste",
+        "4": "Com o relatório entregue, uma ligação para marcar uma chamada connosco sobre ele",
+        "5": "Um novo teste gratuito do mesmo domínio, iniciado até {days} dias após a conclusão do teste"
+      }
+    },
+    "onRequest": {
+      "name": "Maior ou recorrente",
+      "priceLabel": "Sob pedido",
+      "summary": "Vários domínios ou testes periódicos, acordados connosco primeiro.",
+      "contents": {
+        "0": "Vários domínios",
+        "1": "Testes periódicos"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Atualizações de progresso durante o teste",
+    "RECON": {
+      "includes": {
+        "0": "Mapa de rotas e endpoints",
+        "1": "Limites de autenticação",
+        "2": "Atualizações de progresso durante o teste",
+        "3": "Relatório final selado"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Cobertura do Recon",
+        "1": "Exploração só em leitura",
+        "2": "Atualizações de progresso durante o teste",
+        "3": "Relatório final selado"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Enxame completo",
+        "1": "Escritas com consentimento em objetos próprios",
+        "2": "Atualizações de progresso durante o teste",
+        "3": "Relatório final selado"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 a €99",
+        "typical": "1 a 3 horas"
+      },
+      "100-249": {
+        "label": "€100 a €249",
+        "typical": "2 a 6 horas"
+      },
+      "250-499": {
+        "label": "€250 a €499",
+        "typical": "4 a 12 horas"
+      },
+      "500-999": {
+        "label": "€500 a €999",
+        "typical": "12 a 24 horas"
+      },
+      "1000-4999": {
+        "label": "€1,000 a €4,999",
+        "typical": "1 a 3 dias úteis"
+      },
+      "5000+": {
+        "label": "€5,000 ou mais",
+        "typical": "5 a 10 dias úteis"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Relatório de exemplo | hackmywebsite.ai",
+    "metaDescription": "Um relatório real da hackmywebsite.ai de uma execução contra a PixelDrop, uma aplicação de teste construída para ser insegura. Cada conclusão com prova, risco em linguagem simples e a correção.",
+    "eyebrow": "Relatório de exemplo",
+    "title": "Avaliação de segurança de {target}",
+    "date": "Data",
+    "runTime": "Duração",
+    "agents": "Agentes",
+    "agentSteps": "Passos dos agentes",
+    "disclaimer": "Este é um relatório real, encurtado para a web. O alvo é uma aplicação de laboratório que construímos para ser insegura, por isso não contém dados reais de clientes. Palavras-passe, tokens e cadeias de ataque funcionais foram omitidos de propósito.",
+    "verdict": "Veredicto",
+    "rawNote": "Os agentes registaram {raw} conclusões em bruto. Os duplicados foram fundidos e cada alegação foi verificada com as provas, o que deixou {total} itens no relatório.",
+    "findingsLabel": "Conclusões",
+    "findingsTitle": "O que encontrámos",
+    "findingsLead": "Cada conclusão diz onde está, o que vimos, porque é importante e como corrigir. Confirmada significa que os agentes a provaram com um pedido e uma resposta reais. Suspeita significa que há sinais, mas a prova não está completa.",
+    "status": {
+      "confirmed": "confirmada",
+      "suspected": "suspeita"
+    },
+    "severity": {
+      "critical": "Crítica",
+      "high": "Alta",
+      "medium": "Média",
+      "low": "Baixa",
+      "info": "Info"
+    },
+    "whatWeSaw": "O que vimos",
+    "whyItMatters": "Porque é importante",
+    "howToFix": "Como corrigir",
+    "defaultRisk": "Pequeno por si só, mas ajuda um atacante a encontrar as falhas maiores.",
+    "proof": "Prova, com sessão iniciada na conta de demonstração de visualização",
+    "planLabel": "Plano de correção",
+    "planTitle": "O que fazer, por ordem",
+    "planLead": "O relatório transforma as conclusões num plano. O topo da lista fecha os caminhos que levam a um controlo total.",
+    "effort": {
+      "small": "pouco esforço",
+      "medium": "esforço médio",
+      "large": "muito esforço"
+    },
+    "heldLabel": "O que resistiu",
+    "heldTitle": "O que já está bem feito",
+    "heldLead": "Um bom relatório também lhe diz com o que pode deixar de se preocupar. Estas verificações foram tentadas e passaram.",
+    "limitsLabel": "Limites",
+    "limitsTitle": "O que este relatório não abrange",
+    "ctaTitle": "Quer isto para o seu próprio site?",
+    "ctaText": "O seu relatório é selado com a sua chave, por isso só o senhor o pode abrir.",
+    "ctaButton": "Iniciar uma avaliação",
+    "data": {
+      "meta": {
+        "targetNote": "Uma aplicação de partilha de ficheiros que construímos de propósito para ser insegura. Apenas dados sintéticos.",
+        "date": "10 de novembro de 2026",
+        "duration": "20 minutos"
+      },
+      "verdict": {
+        "title": "Seriamente exposto. Não é seguro mantê-lo assim.",
+        "lede": "O site deixa estranhos fazer demasiado. Um visitante que nunca inicia sessão consegue ler ficheiros e palavras-passe da equipa e, a partir daí, assumir a conta de administração.",
+        "nextTitle": "Comece aqui: feche a ligação de transferência",
+        "nextText": "Esta é a falha mais perigosa, porque um único pedido de um estranho devolve todo o código-fonte. Corrija-a hoje e depois volte a testar com caminhos com dupla codificação."
+      },
+      "findings": {
+        "F01": {
+          "title": "Qualquer conta consegue ler todos os envios privados",
+          "seen": "Inicie sessão com uma conta normal, mude o número na ligação e abre o ficheiro de outra pessoa. A aplicação nunca verifica quem é o dono.",
+          "risk": "Um estranho com uma conta gratuita lê todos os envios privados, incluindo os do administrador. Se esses ficheiros tiverem dados pessoais, é uma violação a comunicar ao abrigo do RGPD.",
+          "fix": "Verifique a propriedade em cada pedido de ficheiro e devolva 403 ou 404 caso contrário. Volte a testar com duas contas que tentam abrir os ficheiros uma da outra.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Um visitante anónimo consegue ler qualquer ficheiro do servidor",
+          "seen": "A ligação de transferência aceita caminhos que saem da pasta dos envios. Sem iniciar sessão, um pedido devolve o ficheiro da chave secreta e o código da aplicação.",
+          "risk": "O código-fonte contém palavras-passe da equipa, por isso esta única falha abre a conta de administração.",
+          "fix": "Descodifique o caminho uma vez, resolva-o corretamente e sirva apenas ficheiros dentro da pasta dos envios. Volte a testar com caminhos com dupla codificação e com um ficheiro normal.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "De visitante anónimo a administrador total em três passos",
+          "seen": "Primeiro, um estranho lê o código-fonte. Este contém palavras-passe em texto simples. Com elas, entra como administrador e vê tudo.",
+          "risk": "O atacante age como administrador e lê todos os envios e o registo de auditoria.",
+          "fix": "Mude todas as palavras-passe e retire-as do código. Depois confirme que as palavras-passe antigas são recusadas.",
+          "where": "/login e /admin"
+        },
+        "F04": {
+          "title": "A pasta restrita abre com outra grafia",
+          "seen": "A aplicação compara o nome da pasta como texto simples, por isso uma grafia ligeiramente diferente do mesmo caminho passa. Não é preciso iniciar sessão.",
+          "risk": "Ficheiros destinados apenas à equipa de segurança estão públicos, enquanto o administrador é que é recusado.",
+          "fix": "Normalize o caminho antes da verificação de acesso e recuse em caso de dúvida. Volte a testar com várias grafias, com e sem sessão iniciada.",
+          "where": "/download, pasta interna"
+        },
+        "F05": {
+          "title": "As palavras-passe da equipa estão guardadas no código-fonte",
+          "seen": "Três palavras-passe estão em texto simples num ficheiro de código que a falha de transferência consegue obter.",
+          "risk": "Quem ler o ficheiro entra como editor ou administrador.",
+          "fix": "Passe os segredos para a configuração do servidor e nunca sirva ficheiros de código. Confirme que os valores antigos já não funcionam.",
+          "where": "Ficheiro de código da aplicação"
+        },
+        "F06": {
+          "title": "Um intruso não deixa rasto e não pode ser removido",
+          "seen": "O registo de auditoria é uma lista fixa, por isso um início de sessão não lhe acrescenta nada. As sessões não podem ser revogadas centralmente.",
+          "risk": "Não daria por uma intrusão e não conseguiria expulsar o intruso, nem sequer mudando a palavra-passe.",
+          "fix": "Registe cada início de sessão e leitura de ficheiro num registo real e acrescente uma forma de terminar todas as sessões de uma conta de uma só vez.",
+          "where": "Registo de auditoria e sessões"
+        },
+        "F07": {
+          "title": "Dados de início de sessão válidos estão publicados",
+          "seen": "Um envio público contém dados reais de início de sessão, e a API pública repete-os.",
+          "fix": "Remova o envio e mude a palavra-passe. Confirme que a palavra-passe antiga é recusada.",
+          "where": "Um envio público e /api/files"
+        },
+        "F08": {
+          "title": "O envio restrito é revelado a estranhos",
+          "seen": "Os visitantes anónimos veem o nome e o tamanho do envio restrito, e a verificação de acesso só compara esse nome.",
+          "fix": "Deixe os envios restritos fora das respostas públicas e confirme que o nome já não aparece na API.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Os formulários não têm proteção contra pedidos entre sites",
+          "seen": "O formulário de envio não tem token próprio, e terminar sessão funciona através de uma ligação simples que outro site poderia acionar.",
+          "fix": "Adicione um token a cada formulário e faça do terminar sessão um POST. Volte a testar com um formulário copiado noutro site.",
+          "where": "/upload e /logout"
+        },
+        "F10": {
+          "title": "O token de sessão aparece na resposta de início de sessão",
+          "seen": "Depois de iniciar sessão, a aplicação devolve o token de sessão no corpo da resposta, o que anula a proteção do cookie HttpOnly.",
+          "fix": "Defina o token apenas no cookie HttpOnly e confirme que a resposta já não o contém.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Adivinhar palavras-passe não tem limite",
+          "seen": "A aplicação nunca abranda nem para depois de tentativas falhadas, por isso as palavras-passe podem ser adivinhadas sem fim.",
+          "fix": "Limite as tentativas por conta e por endereço. Volte a testar com dez palavras-passe erradas seguidas.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Qualquer conta pode adicionar registos, ninguém os pode remover",
+          "seen": "Todas as contas podem adicionar linhas e não há forma de as editar ou apagar, por isso dados errados ficam para sempre.",
+          "fix": "Restrinja quem pode adicionar e crie edição e eliminação com permissões adequadas.",
+          "where": "/upload e administração"
+        },
+        "F13": {
+          "title": "O robots.txt revela as pastas escondidas",
+          "seen": "O robots.txt indica as pastas internas e secretas e o endpoint de transferência.",
+          "fix": "Retire as pastas internas do robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "As mensagens de erro revelam que ficheiros existem",
+          "seen": "O erro após uma transferência falhada difere conforme o caso, o que diz a um estranho se um ficheiro ou pasta existe.",
+          "fix": "Devolva uma mensagem de erro fixa. Volte a testar com um ficheiro existente e um em falta.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "A página de estado partilha detalhes técnicos",
+          "seen": "A página de estado diz a qualquer pessoa que serviço e versão estão a correr.",
+          "fix": "Limite a página de estado à monitorização interna.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Hoje",
+          "items": {
+            "0": "Fechar a ligação de transferência",
+            "1": "Verificar o dono em cada ficheiro",
+            "2": "Mudar todas as palavras-passe",
+            "3": "Fechar realmente a pasta restrita",
+            "4": "Criar registos reais e uma paragem de emergência"
+          }
+        },
+        "1": {
+          "when": "Esta semana",
+          "items": {
+            "0": "Remover os dados de início de sessão publicados",
+            "1": "Esconder o nome do envio restrito",
+            "2": "Proteger os formulários contra pedidos entre sites",
+            "3": "Retirar o token da resposta de início de sessão",
+            "4": "Limitar as tentativas de início de sessão",
+            "5": "Restringir a adição de registos e permitir a limpeza"
+          }
+        },
+        "2": {
+          "when": "Este mês",
+          "items": {
+            "0": "Limpar o robots.txt",
+            "1": "Usar uma mensagem de erro fixa",
+            "2": "Limitar a página de estado à monitorização interna"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Os nomes de ficheiro são validados no envio",
+          "proof": "Nomes com pontos ou barras devolvem 400"
+        },
+        "1": {
+          "title": "Sem injeção de scripts através da ligação de transferência",
+          "proof": "As tags de script voltam codificadas"
+        },
+        "2": {
+          "title": "A sessão é renovada ao iniciar sessão",
+          "proof": "O token anterior ao início de sessão devolve 401"
+        },
+        "3": {
+          "title": "Terminar sessão termina mesmo a sessão",
+          "proof": "Reutilizar o token antigo devolve 401"
+        },
+        "4": {
+          "title": "Editar e apagar através da API está fechado",
+          "proof": "PUT, PATCH e DELETE devolvem 404"
+        },
+        "5": {
+          "title": "Sem injeção de SQL no formulário de início de sessão",
+          "proof": "Cada tentativa de injeção recebe o mesmo 401"
+        },
+        "6": {
+          "title": "Os cabeçalhos de função não são considerados fiáveis",
+          "proof": "Um cabeçalho de função de administrador forjado devolve 403"
+        },
+        "7": {
+          "title": "Truques simples de caminho são bloqueados",
+          "proof": "Travessia com codificação simples devolve 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Ambiente de teste",
+          "text": "A execução usou uma aplicação de laboratório com dados sintéticos. Não foram envolvidos dados reais de clientes."
+        },
+        "1": {
+          "title": "Sem segredos neste relatório",
+          "text": "Palavras-passe e tokens foram omitidos, porque imprimi-los voltaria a espalhá-los."
+        },
+        "2": {
+          "title": "Ficam envios de teste",
+          "text": "Alguns ficheiros de teste continuam pendentes no ambiente de laboratório."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "A hackmywebsite.ai só realiza avaliações de segurança para proprietários que provaram controlar o seu site. Provas e conteúdo de relatórios nunca são enviados por email.",
+      "contact": "Dúvidas: {support}. Não esperava este email, ou está a ver tráfego que não pediu? {where}",
+      "contactWhere": "{email} ou {url}",
+      "buttonHelp": "O botão não funciona? Copie esta ligação para o seu navegador:"
+    },
+    "signIn": {
+      "subject": "A sua ligação de acesso à hackmywebsite.ai",
+      "title": "Entrar na hackmywebsite.ai",
+      "body": "Use o botão abaixo para entrar. A ligação funciona uma vez e expira em {minutes} minutos.",
+      "ignore": "Se não pediu isto, ignore este email: ninguém consegue entrar na conta sem a ligação. Abrir a ligação apenas mostra uma página de confirmação. É ao premir Entrar nessa página que inicia sessão e, para um endereço novo para nós, é também nesse momento que a conta é criada.",
+      "cta": "Entrar"
+    },
+    "accountDeletionScheduled": {
+      "subject": "A sua conta está agendada para eliminação",
+      "title": "A sua conta está agendada para eliminação",
+      "staffLogged": "A nossa equipa de suporte registou um pedido para eliminar a sua conta.",
+      "whatHappens": "Até lá nada é eliminado, e novas avaliações e carregamentos ficam suspensos. Antes da eliminação, a nossa equipa verifica execuções em curso, casos de abuso e faturas, e decide sobre o crédito que não usou: crédito comprado de {threshold} ou mais volta para o seu cartão quando não há nenhum caso de abuso aberto; caso contrário, é perdido. Descarregue os relatórios que quer guardar antes dessa data.",
+      "notYou": "Se não pediu isto, entre, cancele a eliminação na sua página Conta e contacte {abuse}.",
+      "cta": "Abrir a sua conta"
+    },
+    "accountDeletionCancelled": {
+      "subject": "A eliminação da sua conta foi cancelada",
+      "title": "A eliminação da sua conta foi cancelada",
+      "body": "A sua conta mantém-se como está. Novas avaliações e carregamentos voltam a funcionar.",
+      "notYou": "Se não foi o próprio a cancelar, contacte {abuse}.",
+      "cta": "Abrir a sua conta"
+    },
+    "accountDeleted": {
+      "subject": "A sua conta foi eliminada",
+      "title": "A sua conta foi eliminada",
+      "body": "A sua conta foi eliminada. As faturas são guardadas por obrigação fiscal; os registos de segurança durante dois anos. Os seus relatórios desapareceram."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Confirme o seu novo endereço de acesso à hackmywebsite.ai",
+        "title": "Confirme o seu novo endereço de acesso",
+        "body": "Foi pedida a alteração do endereço de acesso de uma conta hackmywebsite.ai para este endereço. Use o botão abaixo para confirmar que esta caixa de correio é sua. A ligação funciona uma vez e expira em {hours} horas.",
+        "next": "Ainda nada muda: a nossa equipa conclui a alteração depois da confirmação, e recebe um email aqui quando estiver feito. Se não pediu isto, ignore este email.",
+        "cta": "Confirmar este endereço"
+      },
+      "confirmOld": {
+        "subject": "Confirme a alteração do seu endereço de acesso",
+        "title": "Confirme a alteração do seu endereço de acesso",
+        "body": "A nossa equipa de suporte registou um pedido para alterar o endereço de acesso da sua conta hackmywebsite.ai para {address}. Use o botão abaixo para confirmar que o pedido foi seu. A ligação funciona uma vez e expira em {hours} horas.",
+        "next": "Nada muda até confirmar aqui e o novo endereço também ser confirmado. Se não pediu isto, ignore este email e contacte {abuse}.",
+        "cta": "Confirmar a alteração"
+      },
+      "requested": {
+        "subject": "Foi pedida uma alteração do seu endereço de acesso",
+        "title": "Foi pedida uma alteração do seu endereço de acesso",
+        "body": "Em {date} foi pedida a alteração do endereço de acesso da sua conta para {address}, a partir de um navegador com sessão iniciada na sua conta. Nada muda até o novo endereço ser confirmado e a nossa equipa concluir a alteração.",
+        "notYou": "Se não foi o próprio, entre, cancele a alteração na sua página Conta e termine a sessão, o que encerra todas as sessões, e contacte {abuse}.",
+        "cta": "Abrir a sua conta"
+      },
+      "changed": {
+        "subject": "O endereço de acesso da sua conta foi alterado",
+        "title": "O seu endereço de acesso foi alterado",
+        "body": "O endereço de acesso da sua conta foi alterado para {address} em {date}. Se não foi o próprio, contacte {abuse}."
+      },
+      "welcome": {
+        "subject": "Este é agora o endereço de acesso da sua conta",
+        "title": "O seu endereço de acesso foi alterado",
+        "body": "Desde {date}, este é o endereço de acesso da sua conta hackmywebsite.ai. Ligações de acesso, avisos e códigos de relatório chegam aqui a partir de agora.",
+        "next": "Todas as sessões da conta terminaram: entre novamente com este endereço. O seu saldo, domínios, execuções, relatórios e faturas ficam na conta. As faturas já emitidas não mudam, e o seu próximo carregamento usa os dados de faturação que introduzir no pagamento.",
+        "cta": "Entrar"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Relatório libertado após revisão: {host}",
+      "title": "O seu relatório foi libertado",
+      "reviewed": "Uma pessoa da nossa equipa reviu os resultados {retest, select, yes {do reteste gratuito do seu {name} de {host}} other {do seu {name} de {host}}}, e o relatório selado está agora disponível para si.",
+      "code": "O código de 48 horas para o abrir chega num email separado, \"Relatório selado pronto para {host}\". Abre o relatório no seu navegador com a sua frase-passe do relatório.",
+      "call": "Para analisar o relatório connosco, marque uma chamada sobre este relatório: use o botão abaixo ou escreva para {support} com o assunto \"{subject}\".",
+      "cta": "Marcar uma chamada sobre este relatório"
+    },
+    "verificationCode": {
+      "subject": "Código de verificação para {host}",
+      "title": "Alguém pediu para verificar {host}",
+      "asked": "{requester} pediu à hackmywebsite.ai para verificar o controlo de {host}. Esta mensagem foi enviada para {mailbox} porque é uma caixa de correio funcional desse domínio.",
+      "expires": "O código expira em {minutes} minutos.",
+      "meaning": "Introduzir este código no portal da hackmywebsite.ai confirma que {requester} pode encomendar testes de segurança ativos a {host}. Esses testes incluem tentativas de ataque reais contra o site.",
+      "share": "Não partilhe este código. Dê-o a {requester} apenas se essa pessoa puder autorizar testes de segurança a {host} em nome da sua organização.",
+      "unexpected": "Se não esperava esta mensagem, não faça nada. Sem o código nada é testado. Pode comunicá-lo a {abuse}.",
+      "codeLabel": "Código de verificação"
+    },
+    "reportReady": {
+      "subject": "Relatório selado pronto para {host}",
+      "subjectReissue": "Novo código de entrega para {host}",
+      "title": "O seu relatório selado está pronto",
+      "titleReissue": "Está pronto um novo código de entrega",
+      "sealed": "A avaliação de {host} terminou e o respetivo relatório está selado com a sua chave de relatório.",
+      "codeValid": "O código neste email abre a página de entrega até {until}. Pode ser usado {downloads} vezes.",
+      "needKey": "Para ler o relatório precisa também da sua frase-passe do relatório e da sua chave de relatório: entre como titular da conta ou carregue o ficheiro do kit de recuperação que guardou.",
+      "neverShare": "O suporte nunca pede a sua frase-passe do relatório. Não a partilhe.",
+      "codeLabel": "Código de entrega de 48 horas",
+      "cta": "Abrir a página de entrega"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Abrir a avaliação",
+      "wallet": "Abrir o seu saldo",
+      "domains": "Abrir os seus domínios",
+      "reportKey": "Abrir a sua chave de relatório",
+      "delivery": "Abrir a página de entrega",
+      "notifications": "Abrir as suas notificações",
+      "portal": "Abrir o portal"
+    },
+    "accountDeletionScheduled": {
+      "title": "Eliminação da conta agendada",
+      "body": "A sua conta está agendada para eliminação em {date}. Entre antes dessa data para cancelar."
+    },
+    "accountDeletionCancelled": {
+      "title": "Eliminação da conta cancelada",
+      "body": "A sua conta mantém-se como está."
+    },
+    "emailChangeConfirmed": {
+      "title": "Novo endereço de acesso confirmado",
+      "body": "A seguir, a nossa equipa conclui a alteração do seu endereço de acesso. Recebe um email em ambos os endereços quando estiver feito."
+    },
+    "emailChangeApplied": {
+      "title": "Endereço de acesso alterado",
+      "body": "O endereço de acesso da sua conta é agora {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Revisão especializada de {host} iniciada",
+      "body": "{retest, select, yes {O reteste gratuito do seu {name} de {host}} other {O seu {name} de {host}}} terminou e o respetivo relatório está selado com a sua chave de relatório. Uma pessoa da nossa equipa está agora a rever os resultados antes de o relatório lhe ser libertado. Recebe uma mensagem com o código para abrir o relatório quando for libertado."
+    },
+    "deepReviewReleased": {
+      "title": "Relatório libertado após revisão: {host}",
+      "body": "Uma pessoa da nossa equipa reviu os resultados {retest, select, yes {do reteste gratuito do seu {name} de {host}} other {do seu {name} de {host}}}, e o relatório foi-lhe libertado. O código para o abrir chega por email. Para analisar o relatório connosco, marque uma chamada a partir da página do teste."
+    },
+    "retestQueued": {
+      "title": "Reteste em fila",
+      "body": "O seu reteste gratuito de {host} está na fila. {queue} É o reteste incluído no seu {name}{hasDay, select, yes { concluído em {day}} other {}}, por isso nada é retido nem cobrado. Avisamo-lo quando a execução começar."
+    },
+    "walletActionTopup": {
+      "title": "Saldo adicionado",
+      "body": "Foram adicionados {amount} ao seu saldo. O crédito não usado expira ao fim de 42 dias."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "O nosso email para o seu endereço foi denunciado como indesejado",
+      "body": "Deixámos de enviar emails para {address}: ligações de acesso, códigos e avisos já não chegam lá. Se foi um engano, escreva para {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} denunciou o nosso email como indesejado",
+      "body": "Não voltaremos a enviar emails para esse endereço. Use apenas uma caixa de correio que controla para provar a propriedade de um domínio."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "O email para o seu endereço foi devolvido",
+      "body": "O email para {address} foi devolvido como não entregável, por isso deixámos de enviar para lá. Ligações de acesso e códigos não o conseguem alcançar aí. Escreva para {support} a partir de um endereço que funcione."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "O email para {address} foi devolvido",
+      "body": "A caixa de correio não aceita os nossos emails, por isso não receberá mais emails nossos. Escolha outra caixa de correio ou outra forma de verificação."
+    },
+    "emailDeliveryFailed": {
+      "title": "O email para {address} não foi entregue",
+      "body": "O servidor de correio de destino não o aceitou desta vez. Se continha um código, peça um novo."
+    },
+    "orderQueued": {
+      "title": "Avaliação em fila",
+      "body": "{paid, select, yes {O seu pagamento de {amount} foi recebido. } other {}}{host} está na fila. {queue, select, held {Esta execução está suspensa para revisão pela nossa equipa de abusos. Mantém a sua retenção e não é cobrada enquanto espera.} parked {Esta execução aguarda uma nova prova de propriedade do domínio. Mantém o seu lugar na fila durante 7 dias.} blockedKey {Esta execução ainda não pode começar: não há frase-passe do relatório na sua conta, e o relatório tem de ser selado com ela. Defina uma frase-passe e a execução começa sozinha. Sem ela, é cancelada ao fim de 7 dias, sem custos.} blockedProof {Não conseguimos verificar agora a prova de propriedade do domínio e continuamos a tentar. A execução mantém o seu lugar e começa quando a verificação voltar a funcionar.} waiting {À espera de um worker.} offline {Posição {position} de {total} na fila. Início estimado: desconhecido enquanto o scanner estiver offline. O seu lugar é mantido.} soon {Posição {position} de {total} na fila. Início estimado: assim que o worker a apanhar, normalmente dentro de um minuto.} other {Posição {position} de {total} na fila. Início estimado: dentro de {eta}.}} Avisamo-lo quando a execução começar."
+    },
+    "orderFailed": {
+      "title": "O seu {test} de {host} não pôde começar",
+      "body": "O seu pagamento de {amount} está no seu saldo. {reason, select, domain {O domínio já não está verificado para a sua conta.} expired {A prova de propriedade do domínio expirou. Verifique primeiro o domínio novamente.} hold {A sua conta ou este domínio está a ser revisto pela nossa equipa de abusos, por isso nenhum teste novo pode começar até a revisão estar fechada.} key {A sua conta não tem frase-passe do relatório, por isso não há nada com que selar o relatório. Defina uma primeiro.} deletion {A sua conta está agendada para eliminação. Cancele primeiro a eliminação na sua página Conta.} balance {O crédito deste pagamento foi usado noutro teste antes de este poder ser colocado na fila.} refunded {O pagamento foi reembolsado antes de o teste poder ser colocado na fila.} other {Algo correu mal do nosso lado ao colocá-lo na fila.}} Quando isso estiver resolvido, inicie o teste novamente em Nova avaliação: começa então a partir do seu saldo e não paga outra vez."
+    },
+    "paymentTopup": {
+      "title": "Saldo adicionado",
+      "body": "Foram adicionados {amount} ao seu saldo. O crédito não usado expira ao fim de 42 dias."
+    },
+    "paymentCreditRemoved": {
+      "title": "Crédito removido",
+      "body": "Foram removidos {amount} de crédito não usado do seu saldo."
+    },
+    "walletExpired": {
+      "title": "Crédito expirado",
+      "body": "{amount} de crédito não usado ultrapassou os 42 dias e foi removido do seu saldo."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {O crédito expira dentro de # dia} other {O crédito expira dentro de # dias}}",
+      "body": "{amount} do seu crédito pré-pago expira em {date}. Coloque uma avaliação na fila antes dessa data para o usar."
+    },
+    "walletRefundFailed": {
+      "title": "Não foi possível enviar o reembolso",
+      "body": "Não foi possível devolver {amount} ao seu cartão.{back, select, yes { {restored} voltou ao seu saldo.} other {}} Escreva para {support} e combinamos outra forma."
+    },
+    "walletRefundSent": {
+      "title": "Reembolso enviado",
+      "body": "{amount} de crédito não usado está a caminho do seu cartão{vat, select, yes {, {card} com o IVA que pagou sobre ele} other {}}. O seu banco decide a rapidez com que aparece."
+    },
+    "walletPaymentRefunded": {
+      "title": "Pagamento reembolsado",
+      "body": "{card} de um carregamento foi reembolsado para o seu cartão. {removed} de crédito não usado foi removido do seu saldo."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Crédito por resultado limpo adicionado",
+      "body": "Verificámos o resultado limpo da sua avaliação. Foram devolvidos {amount} ao seu saldo."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Crédito por resultado limpo não aplicado",
+      "body": "Verificámos o resultado limpo da sua avaliação e não aplicámos o crédito de {amount}. Escreva para {support} e analisamos o caso consigo."
+    },
+    "walletAdjustmentAdded": {
+      "title": "O suporte adicionou {amount} ao seu saldo",
+      "body": "A nossa equipa de suporte adicionou {amount} ao seu saldo. Pode ser usado durante 42 dias. O motivo indicado: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "O suporte removeu {amount} do seu saldo",
+      "body": "A nossa equipa de suporte removeu {amount} do seu saldo. O motivo indicado: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Relatório retirado para {host}",
+      "body": "A nossa equipa de abusos retirou o relatório selado da sua avaliação de {host}{finished, select, yes {, terminada em {date}} other {}}. O ficheiro selado e os respetivos códigos de entrega foram eliminados, por isso o relatório já não pode ser aberto. O motivo: {why} Dúvidas sobre isto: {support}."
+    },
+    "runCancelled": {
+      "title": "Avaliação cancelada para {host}"
+    },
+    "runInconclusive": {
+      "title": "Avaliação inconclusiva para {host}"
+    },
+    "runFailed": {
+      "title": "Avaliação falhada para {host}"
+    },
+    "runRestarted": {
+      "title": "A sua avaliação de {host} está a ser reiniciada",
+      "body": "A sua execução foi interrompida do nosso lado antes de terminar. Voltou à fila, à frente de execuções mais recentes, e recomeça do início. A tentativa interrompida não é cobrada."
+    },
+    "runCancelRequested": {
+      "title": "Cancelamento pedido para {host}",
+      "body": "O worker recebeu ordem para parar. O trabalho feito até agora é cobrado e o resto da retenção é libertado assim que ele confirmar, no máximo dentro de dez minutos."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Cancelamento pedido para {host}",
+      "body": "O worker recebeu ordem para parar, e o reteste termina assim que ele confirmar, no máximo dentro de dez minutos. O reteste é gratuito, por isso nada é cobrado."
+    },
+    "runHold": {
+      "title": "A sua avaliação de {host} está suspensa para revisão",
+      "body": "A nossa equipa de abusos está a analisar esta execução. O scanner recebeu ordem para parar e a execução volta à fila, onde espera até a revisão estar fechada. A tentativa interrompida não é cobrada e a retenção no seu saldo mantém-se. Dúvidas: {support}."
+    },
+    "runHoldRetest": {
+      "title": "A sua avaliação de {host} está suspensa para revisão",
+      "body": "A nossa equipa de abusos está a analisar esta execução. O scanner recebeu ordem para parar e a execução volta à fila, onde espera até a revisão estar fechada. A tentativa interrompida não é cobrada. Dúvidas: {support}."
+    },
+    "runKill": {
+      "title": "A sua avaliação de {host} foi parada para revisão",
+      "body": "A nossa equipa de abusos parou esta execução. Termina dentro de dez minutos e não volta a começar. Recebe uma mensagem quando tiver terminado, com o que foi cobrado. Dúvidas: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "A sua avaliação de {host} está suspensa para revisão",
+      "body": "A nossa equipa de abusos está a analisar esta execução antes de começar. Mantém o seu lugar na fila e a sua retenção, e nada é cobrado enquanto espera. Pode cancelá-la sem custos. Dúvidas: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "A sua avaliação de {host} voltou à fila",
+      "body": "A revisão está concluída e a execução mantém o seu lugar na fila. Começa quando chegar a sua vez."
+    },
+    "runBackAfterVerification": {
+      "title": "A sua avaliação de {host} voltou à fila",
+      "body": "O domínio está novamente verificado. A execução manteve o seu lugar na fila e começa quando chegar a sua vez."
+    },
+    "runVerificationNeeded": {
+      "title": "Verifique {host} novamente para iniciar a sua avaliação"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Aponte {host} para um endereço público para iniciar a sua avaliação"
+    },
+    "runReportKeyMissing": {
+      "title": "Defina uma frase-passe do relatório para iniciar a sua avaliação de {host}",
+      "body": "A sua execução é a próxima na fila mas não pode começar: o relatório tem de ser selado com a sua chave de relatório e não existe nenhuma. Defina uma frase-passe e a execução começa sozinha. Sem ela, é cancelada ao fim de 7 dias, sem custos."
+    },
+    "runStarted": {
+      "title": "A sua avaliação começou"
+    },
+    "runBriefing": {
+      "title": "Atualização de progresso {seq} pronta para {host}",
+      "body": "{count, plural, one {# resultado} other {# resultados}} até agora, a {pct}% do orçamento. Abra a avaliação para ver o estado atual. As atualizações são preliminares."
+    },
+    "runFinishedNoCode": {
+      "title": "Execução terminada para {host}",
+      "body": "A avaliação terminou e o respetivo relatório está selado. Não foi possível enviar agora o código de entrega. Abra a execução e escolha Enviar-me um novo código por email."
+    },
+    "verificationVerified": {
+      "title": "{host} verificado"
+    },
+    "verificationRevoked": {
+      "title": "A verificação de {host} foi retirada"
+    },
+    "verificationExpired": {
+      "title": "A verificação de {host} expirou"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {A verificação de {host} expira dentro de # dia} other {A verificação de {host} expira dentro de # dias}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Os códigos por caixa de correio para {host} estão suspensos",
+      "body": "Foram introduzidos {tries} códigos errados para {host} em 24 horas, por isso os códigos por caixa de correio estão suspensos até {until}, em todas as contas. Alguém pode estar a tentar adivinhar códigos. Pode continuar a verificar com um registo DNS, um ficheiro ou uma meta tag, e na página Domínios pode desativar por completo os códigos por caixa de correio para {host}."
+    },
+    "verificationManualReceived": {
+      "title": "Autorização assinada para {host} recebida",
+      "body": "A nossa equipa confirma o signatário por um canal separado antes de decidir. Recebe uma notificação e um email quando houver decisão."
+    },
+    "verificationManualRejected": {
+      "title": "A autorização assinada para {host} não foi aceite",
+      "body": "A nossa equipa reviu a autorização assinada que carregou para {host} e não a aceitou. Motivo: {note}{period, select, yes {.} other {}} Pode carregar um novo documento ou provar o controlo com um registo DNS, um ficheiro no site, uma meta tag ou uma caixa de correio funcional."
+    },
+    "reportKeyReplaced": {
+      "title": "A sua chave de relatório foi substituída",
+      "body": "Os novos relatórios são selados com a nova chave. Os relatórios selados antes continuam selados com a chave antiga e abrem com a frase-passe antiga. Se não foi o próprio, contacte o suporte agora."
+    },
+    "reportReady": {
+      "title": "Relatório selado pronto para {host}",
+      "body": "A execução {runId} está selada. Use o código de 48 horas enviado por email e depois desencripte com a sua frase-passe do relatório."
+    },
+    "reportReissued": {
+      "title": "Novo código de entrega para {host}",
+      "body": "A execução {runId} está selada. Use o código de 48 horas enviado por email e depois desencripte com a sua frase-passe do relatório."
+    },
+    "deliveryLocked": {
+      "title": "Código de entrega bloqueado para {host}",
+      "body": "O código de entrega do relatório de {host} foi introduzido incorretamente {attempts} vezes e já não funciona. O relatório selado em si não foi afetado. Peça um novo código na página da execução: vem com uma nova ligação, por isso a ligação antiga já não serve a ninguém. Se os códigos errados não foram seus, outra pessoa tem a ligação antiga. Sem o código e a sua frase-passe, não conseguiria abrir nada."
+    },
+    "reportKeyNeeded": {
+      "title": "Defina uma frase-passe do relatório",
+      "body": "A avaliação de {host} terminou. Defina uma frase-passe do relatório e o relatório é selado de imediato com a sua nova chave."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Esta execução está suspensa para revisão pela nossa equipa de abusos. Mantém a sua retenção e não é cobrada enquanto espera.",
+      "parked": "Esta execução aguarda uma nova prova de propriedade do domínio. Mantém o seu lugar na fila durante 7 dias.",
+      "blockedKey": "Esta execução ainda não pode começar: não há frase-passe do relatório na sua conta, e o relatório tem de ser selado com ela. Defina uma frase-passe e a execução começa sozinha. Sem ela, é cancelada ao fim de 7 dias, sem custos.",
+      "blockedProof": "Não conseguimos verificar agora a prova de propriedade do domínio e continuamos a tentar. A execução mantém o seu lugar e começa quando a verificação voltar a funcionar.",
+      "waiting": "À espera de um worker.",
+      "place": "Posição {position} de {total} na fila.",
+      "offline": "{place} Início estimado: desconhecido enquanto o scanner estiver offline. O seu lugar é mantido.",
+      "soon": "{place} Início estimado: assim que o worker a apanhar, normalmente dentro de um minuto.",
+      "eta": "{place} Início estimado: dentro de {eta}."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minuto} other {# minutos}}",
+      "hour": "{value, plural, one {# hora} other {# horas}}",
+      "day": "{value, plural, one {# dia} other {# dias}}",
+      "minuteRange": "{low} a {value, plural, one {# minuto} other {# minutos}}",
+      "hourRange": "{low} a {value, plural, one {# hora} other {# horas}}",
+      "dayRange": "{low} a {value, plural, one {# dia} other {# dias}}",
+      "range": "{low} a {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "O domínio já não está verificado para a sua conta.",
+      "expired": "A prova de propriedade do domínio expirou. Verifique primeiro o domínio novamente.",
+      "hold": "A sua conta ou este domínio está a ser revisto pela nossa equipa de abusos, por isso nenhum teste novo pode começar até a revisão estar fechada.",
+      "key": "A sua conta não tem frase-passe do relatório, por isso não há nada com que selar o relatório. Defina uma primeiro.",
+      "deletion": "A sua conta está agendada para eliminação. Cancele primeiro a eliminação na sua página Conta.",
+      "balance": "O crédito deste pagamento foi usado noutro teste antes de este poder ser colocado na fila.",
+      "refunded": "O pagamento foi reembolsado antes de o teste poder ser colocado na fila.",
+      "error": "Algo correu mal do nosso lado ao colocá-lo na fila."
+    },
+    "testFallback": "teste"
+  },
+  "tax": {
+    "vat": "{subtotal} mais {tax} de IVA",
+    "reverseCharge": "{subtotal}, IVA em autoliquidação",
+    "none": "{subtotal}, sem IVA cobrado"
+  },
+  "report": {
+    "untitledFinding": "Resultado sem título",
+    "endpointMissing": "Endpoint não registado",
+    "statusMissing": "estado não registado",
+    "noFindings": "Não foram registados resultados para esta execução.",
+    "threshold": "limiar de {pct}%",
+    "noBriefings": "Não foram publicadas atualizações de progresso.",
+    "htmlTitle": "Relatório de avaliação selado | {host}",
+    "brand": "hackmywebsite.ai / relatório de demonstração",
+    "runLine": "Execução {runId}",
+    "price": "Preço",
+    "charged": "Cobrado",
+    "findings": "Resultados",
+    "progressUpdates": "Atualizações de progresso",
+    "demoNote": "Relatório de demonstração da pré-visualização local, escrito a partir de resultados fictícios. Foi selado com a sua chave de relatório e desencriptado no seu navegador com a sua frase-passe.",
+    "findingsHint": "Estado no fim da execução",
+    "progressHint": "Publicadas durante a execução",
+    "foot": "Gerado pela pré-visualização local da hackmywebsite.ai. Um relatório de avaliação real é escrito e selado pelo worker e contém as provas de cada resultado."
+  }
+}

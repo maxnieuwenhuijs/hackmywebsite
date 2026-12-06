@@ -331,7 +331,12 @@ async function cardRefundedOnCard(tx: Tx, paymentId: string): Promise<number> {
 }
 
 /** The notice of a card refund that is on its way: the credit, and what reaches the card when that includes VAT. */
-function refundSentBody(amountCents: number, cardCents: number | null | undefined): string {
+function refundSentParams(amountCents: number, cardCents: number | null | undefined): Record<string, string | number> {
+  const vat = Boolean(cardCents && cardCents !== amountCents);
+  return { amountCents, cardCents: cardCents ?? 0, vat: vat ? "yes" : "no" };
+}
+
+export function refundSentBody(amountCents: number, cardCents: number | null | undefined): string {
   const withVat = cardCents && cardCents !== amountCents ? `, ${formatEur(cardCents)} with the VAT you paid on it` : "";
   return `${formatEur(amountCents)} of unused credit is on its way back to your card${withVat}. Your bank decides how fast it shows up.`;
 }
@@ -343,7 +348,7 @@ function refundSentBody(amountCents: number, cardCents: number | null | undefine
  * delivery never mails twice. A notice that cannot be written is logged, never thrown:
  * the money has already moved.
  */
-async function tell(input: { userId: string; kind: string; title: string; body?: string; href?: string }) {
+async function tell(input: { userId: string; kind: string; title?: string; body?: string; key?: string; params?: Record<string, string | number>; href?: string }) {
   try {
     // Loaded here, not at the top: the mail side is not needed to move money.
     const { notify } = await import("@/lib/notifications");
@@ -357,8 +362,8 @@ function tellExpired(userId: string, cents: number) {
   return tell({
     userId,
     kind: "credit_expired",
-    title: "Credit expired",
-    body: `${formatEur(cents)} of unused credit passed its 42 days and was removed from your balance.`,
+    key: "walletExpired",
+    params: { amountCents: cents },
     href: "/wallet",
   });
 }
@@ -1165,10 +1170,8 @@ export async function decideCleanCredit(input: {
   await tell({
     userId: found.userId,
     kind: input.approve ? "clean_credit" : "clean_credit_declined",
-    title: input.approve ? "Clean result credit added" : "Clean result credit not applied",
-    body: input.approve
-      ? `We checked the clean result of your assessment. ${formatEur(found.amountCents)} was credited back to your balance.`
-      : `We checked the clean result of your assessment and did not apply the credit of ${formatEur(found.amountCents)}. Email ${supportAddress()} and we will go through it with you.`,
+    key: input.approve ? "walletCleanCreditAdded" : "walletCleanCreditDeclined",
+    params: { amountCents: found.amountCents, support: supportAddress() },
     href: found.runId ? `/assessments/${found.runId}` : "/wallet",
   });
   return result;
@@ -1262,8 +1265,8 @@ async function remindLot(lotId: string, now: Date): Promise<boolean> {
     await notify({
       userId: claim.userId,
       kind: "credit_expiring",
-      title: `Credit expires in ${claim.daysLeft} ${claim.daysLeft === 1 ? "day" : "days"}`,
-      body: `${formatEur(claim.cents)} of your prepaid credit expires on ${dateLabel(claim.expiresAt)}. Queue an assessment before then to use it.`,
+      key: "walletExpiring",
+      params: { days: claim.daysLeft, amountCents: claim.cents, date: dateLabel(claim.expiresAt) },
       href: "/wallet",
       email: true,
     });
@@ -1568,8 +1571,8 @@ export async function settleRefund(input: {
     await tell({
       userId: found.userId,
       kind: "refund",
-      title: "Refund sent",
-      body: refundSentBody(found.amountCents, found.cardCents),
+      key: "walletRefundSent",
+      params: refundSentParams(found.amountCents, found.cardCents),
       href: "/wallet",
     });
   }
@@ -1596,12 +1599,11 @@ export async function noteRefundCardAmount(input: { refundId: string; cardCents:
 }
 
 function tellRefundFailed(userId: string, refundCents: number, restoredCents: number) {
-  const back = restoredCents > 0 ? ` ${formatEur(restoredCents)} is back in your balance.` : "";
   return tell({
     userId,
     kind: "refund_failed",
-    title: "Refund could not be sent",
-    body: `${formatEur(refundCents)} could not be returned to your card.${back} Email ${supportAddress()} and we will arrange another way.`,
+    key: "walletRefundFailed",
+    params: { amountCents: refundCents, restoredCents, back: restoredCents > 0 ? "yes" : "no", support: supportAddress() },
     href: "/wallet",
   });
 }
@@ -1839,8 +1841,8 @@ export async function applyProviderRefund(input: {
     await tell({
       userId: found.userId,
       kind: "refund",
-      title: "Refund sent",
-      body: refundSentBody(refund.amountCents, refund.cardCents),
+      key: "walletRefundSent",
+      params: refundSentParams(refund.amountCents, refund.cardCents),
       href: "/wallet",
     });
   }
@@ -1848,8 +1850,8 @@ export async function applyProviderRefund(input: {
     await tell({
       userId: found.userId,
       kind: "refund",
-      title: "Payment refunded",
-      body: `${formatEur(result.cardCents)} of a top-up was refunded to your card. ${formatEur(result.clawedBackCents)} of unused credit was removed from your balance.`,
+      key: "walletPaymentRefunded",
+      params: { cardCents: result.cardCents, removedCents: result.clawedBackCents },
       href: "/wallet",
     });
   }
@@ -2043,15 +2045,11 @@ export async function adjustWallet(input: {
   if (expiredCents > 0) await tellExpired(input.userId, expiredCents);
   // The customer hears about every change staff make to their balance, with the reason staff gave.
   const said = reason.slice(0, 300);
-  const given = `The reason given: ${said}${/[.!?]$/.test(said) ? "" : "."}`;
   await tell({
     userId: input.userId,
     kind: "adjustment",
-    title: amount > 0 ? `Support added ${formatEur(amount)} to your balance` : `Support removed ${formatEur(-amount)} from your balance`,
-    body:
-      amount > 0
-        ? `Our support team added ${formatEur(amount)} to your balance. It can be used for 42 days. ${given}`
-        : `Our support team removed ${formatEur(-amount)} from your balance. ${given}`,
+    key: amount > 0 ? "walletAdjustmentAdded" : "walletAdjustmentRemoved",
+    params: { amountCents: Math.abs(amount), reason: said, period: /[.!?]$/.test(said) ? "no" : "yes" },
     href: "/wallet",
   });
   return result;

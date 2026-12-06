@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { getSessionUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { formatEur } from "@/lib/pricing";
 import { availableWalletCents, briefingCount } from "@/lib/assessments";
-import { packageName } from "@/lib/packages";
+import { getI18n } from "@/i18n/server";
+import { i18nFor } from "@/i18n/mail";
+import { renderNotification } from "@/lib/notifications";
+import { packageLabel, runStatusLabel } from "@/app/(portal)/run-status";
 import { walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
 import { BTN_PRIMARY } from "@/lib/ui";
@@ -21,6 +23,9 @@ function statusTone(status: string) {
 export default async function DashboardPage() {
   const user = await getSessionUser();
   if (!user) return null;
+  const { t, f, locale } = await getI18n("portal.dashboard");
+  const reader = i18nFor(locale);
+  const tAll = (await getI18n()).t;
   // The wallet is read through walletForDisplay, as on the wallet page: credit that passed
   // its date is taken off first, so every page shows the same available balance.
   const [runs, domains, notifications, totalFindings, keys, wallet] = await Promise.all([
@@ -32,28 +37,28 @@ export default async function DashboardPage() {
     walletForDisplay(user.id),
   ]);
   const available = availableWalletCents(wallet);
-  const firstName = (user.name || user.email || "there").split(" ")[0].split("@")[0];
+  const firstName = (user.name || user.email || "").split(" ")[0].split("@")[0];
   // No balance is needed to start: a test is paid for when it starts (fixed packages, packages.ts).
   const checklist = [
     {
       href: "/domains",
       icon: "verified_user",
-      title: "Verify a domain",
-      text: "Prove you control the site with a DNS record, a file, a meta tag, a role mailbox or a signed authorization. One proof is enough.",
+      title: t("steps.domain.title"),
+      text: t("steps.domain.text"),
       done: domains > 0,
     },
     {
       href: "/report-key",
       icon: "key",
-      title: "Set your report passphrase",
-      text: "Your final report is sealed to this key. Without it nobody can open the report, not even us.",
+      title: t("steps.key.title"),
+      text: t("steps.key.text"),
       done: keys > 0,
     },
     {
       href: "/assessments/new",
       icon: "tune",
-      title: "Start an assessment",
-      text: "Pick a depth and a budget cap. You get live briefings while the swarm works.",
+      title: t("steps.start.title"),
+      text: t("steps.start.text"),
       done: runs.length > 0,
     },
   ];
@@ -64,25 +69,25 @@ export default async function DashboardPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">Overview</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Welcome back, {firstName}.</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("overview")}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{firstName ? t("welcome", { name: firstName }) : t("welcomeAnon")}</h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-            Your balance, verified domains and assessments in one place.
-            {doneCount < checklist.length ? " New here? The steps below get your first run going." : ""}
+            {t("intro")}
+            {doneCount < checklist.length ? t("introNew") : ""}
           </p>
         </div>
         <Link className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`} href="/assessments/new">
-          Start an assessment
+          {t("startAssessment")}
           <Icon name="arrow_forward" size={16} />
         </Link>
       </div>
 
       <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          ["Available balance", formatEur(available), wallet?.heldCents ? `${formatEur(wallet.heldCents)} held` : "No active hold", "account_balance_wallet"],
-          ["Verified domains", String(domains), "ownership proof on file", "verified_user"],
-          ["Completed runs", String(totalFindings), "final reports available", "task_alt"],
-          ["Active assessments", String(runs.filter((run) => ["QUEUED", "RUNNING", "REPORTING"].includes(run.status)).length), "queued or running", "radar"],
+          [t("stats.available"), f.eur(available), wallet?.heldCents ? t("stats.held", { amount: f.eur(wallet.heldCents) }) : t("stats.noHold"), "account_balance_wallet"],
+          [t("stats.domains"), f.number(domains), t("stats.domainsNote"), "verified_user"],
+          [t("stats.completed"), f.number(totalFindings), t("stats.completedNote"), "task_alt"],
+          [t("stats.active"), f.number(runs.filter((run) => ["QUEUED", "RUNNING", "REPORTING"].includes(run.status)).length), t("stats.activeNote"), "radar"],
         ].map(([label, value, note, icon]) => (
           <div key={label} className="rounded-[2px] border border-slate-200 bg-white p-5">
             <div className="flex items-center justify-between">
@@ -99,22 +104,22 @@ export default async function DashboardPage() {
         <section className="rounded-[2px] border border-slate-200 bg-white">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Recent assessments</h2>
-              <p className="mt-1 text-xs text-slate-500">Live briefings and sealed reports.</p>
+              <h2 className="text-sm font-semibold text-slate-900">{t("recent")}</h2>
+              <p className="mt-1 text-xs text-slate-500">{t("recentNote")}</p>
             </div>
-            <Link className="text-sm text-blue-700 hover:underline" href="/assessments">View all</Link>
+            <Link className="text-sm text-blue-700 hover:underline" href="/assessments">{t("viewAll")}</Link>
           </div>
           {runs.length === 0 ? (
             <div className="px-5 py-12 text-center">
               <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-[2px] border border-slate-200 text-slate-400">
                 <Icon name="radar" size={22} />
               </span>
-              <p className="mt-4 text-sm font-medium text-slate-900">No assessments yet</p>
+              <p className="mt-4 text-sm font-medium text-slate-900">{t("empty")}</p>
               <p className="mx-auto mt-1 max-w-sm text-sm leading-6 text-slate-500">
-                Verify a domain, then choose a Quick scan, a Pentest or a Deep test. It starts from your balance, or you pay for it at checkout.
+                {t("emptyBody")}
               </p>
               <Link className={`${BTN_PRIMARY} mt-5 px-4 py-2.5 text-sm`} href="/assessments/new">
-                Choose a package
+                {t("choosePackage")}
                 <Icon name="arrow_forward" size={16} />
               </Link>
             </div>
@@ -125,11 +130,11 @@ export default async function DashboardPage() {
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-slate-900">{run.host}</p>
                     <p className="mt-1 text-xs text-slate-500">
-                      {packageName(run.tier)} · {run.retestOfRunId ? "free retest" : formatEur(run.customerBudgetCents)} · {briefingCount(run.customerBudgetCents)} briefing{briefingCount(run.customerBudgetCents) === 1 ? "" : "s"}
+                      {packageLabel(tAll, run.tier)} · {run.retestOfRunId ? t("freeRetest") : f.eur(run.customerBudgetCents)} · {t("briefings", { count: briefingCount(run.customerBudgetCents) })}
                     </p>
                   </div>
                   <span className={`rounded-[2px] border px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] ${statusTone(run.status)}`}>
-                    {run.status.replaceAll("_", " ")}
+                    {runStatusLabel(tAll, run.status)}
                   </span>
                 </Link>
               ))}
@@ -139,11 +144,11 @@ export default async function DashboardPage() {
 
         <section className="rounded-[2px] border border-slate-200 bg-white">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-            <h2 className="text-sm font-semibold text-slate-900">Notifications</h2>
-            <Link className="text-sm text-blue-700 hover:underline" href="/notifications">All</Link>
+            <h2 className="text-sm font-semibold text-slate-900">{t("notifications")}</h2>
+            <Link className="text-sm text-blue-700 hover:underline" href="/notifications">{t("all")}</Link>
           </div>
           {notifications.length === 0 ? (
-            <p className="px-5 py-10 text-sm text-slate-500">Nothing yet. We notify you when a run starts and when a briefing is ready.</p>
+            <p className="px-5 py-10 text-sm text-slate-500">{t("noNotifications")}</p>
           ) : (
             <div className="divide-y divide-slate-100">
               {notifications.map((notification) => (
@@ -151,8 +156,8 @@ export default async function DashboardPage() {
                   <div className="flex items-start gap-3">
                     <Icon name={notification.readAt ? "notifications_none" : "notifications_active"} size={17} className={notification.readAt ? "mt-0.5 text-slate-400" : "mt-0.5 text-blue-700"} />
                     <div>
-                      <p className="text-sm font-medium text-slate-900">{notification.title}</p>
-                      {notification.body ? <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-500">{notification.body}</p> : null}
+                      <p className="text-sm font-medium text-slate-900">{renderNotification(notification, reader).title}</p>
+                      {renderNotification(notification, reader).body ? <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-500">{renderNotification(notification, reader).body}</p> : null}
                     </div>
                   </div>
                 </Link>
@@ -165,10 +170,9 @@ export default async function DashboardPage() {
       <section className="mt-8 rounded-[2px] border border-slate-200 bg-white">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Getting started</h2>
+            <h2 className="text-sm font-semibold text-slate-900">{t("gettingStarted")}</h2>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              Three steps from sign-up to a sealed report. We only test what you prove is yours, and only you can
-              open the final report.
+              {t("gettingStartedBody")}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -179,7 +183,7 @@ export default async function DashboardPage() {
               />
             </div>
             <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
-              {doneCount} of {checklist.length} done
+              {t("doneOf", { done: doneCount, total: checklist.length })}
             </span>
           </div>
         </div>
@@ -201,8 +205,8 @@ export default async function DashboardPage() {
                     <Icon name={item.done ? "check" : item.icon} size={18} />
                   </span>
                   <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">
-                    Step {index + 1}
-                    {item.done ? " · done" : isNext ? " · next" : ""}
+                    {t("step", { n: index + 1 })}
+                    {item.done ? t("stepDone") : isNext ? t("stepNext") : ""}
                   </span>
                 </div>
                 <p className={`mt-4 text-sm font-semibold ${item.done ? "text-slate-500" : "text-slate-900"}`}>{item.title}</p>
@@ -216,7 +220,7 @@ export default async function DashboardPage() {
                         : "mt-4 inline-flex items-center gap-1 self-start text-xs font-medium text-blue-700 hover:underline"
                     }
                   >
-                    {isNext ? "Do this now" : "Open"}
+                    {isNext ? t("doNow") : t("open")}
                     <Icon name="arrow_forward" size={14} />
                   </Link>
                 )}

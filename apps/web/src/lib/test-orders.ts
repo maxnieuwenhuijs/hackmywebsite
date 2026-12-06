@@ -6,8 +6,11 @@ import { prisma } from "@/lib/db";
 import { notify } from "@/lib/notifications";
 import { packageForTier, testLabel } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
-import { formatEur, internalCapCents } from "@/lib/pricing";
-import { holdHost, holdIndex, queueSentence, queueViewForRun } from "@/lib/queue";
+import { internalCapCents } from "@/lib/pricing";
+import { etaTextIn, holdHost, holdIndex, queueViewForRun, type QueueView } from "@/lib/queue";
+import { i18nFor } from "@/i18n/mail";
+import type { Translate } from "@/i18n/translator";
+import { userLocale } from "@/lib/user-locale";
 import { ownershipSnapshot, reportKeyFor } from "@/lib/run-lifecycle";
 import { createStripeTestCheckout, openCheckoutUrlFor, paymentProvider } from "@/lib/stripe-payments";
 import { createRunWithHold, creditPayment, isWalletError, openTestOrder } from "@/lib/wallet";
@@ -172,16 +175,37 @@ export async function queueTestRun(input: {
   });
 }
 
+/**
+ * The facts of a queue view as notification values (notifications.orderQueued): the queue sentence is an
+ * ICU select on `queue`, so the portal renders it in the reader's language. The estimate is written in
+ * the account's language at notify time.
+ */
+function queueParams(view: QueueView, t: Translate): Record<string, string> {
+  const queue =
+    view.state === "held" ? "held"
+    : view.state === "parked" ? "parked"
+    : view.state === "blocked" ? (view.blocker === "report-key" ? "blockedKey" : "blockedProof")
+    : view.state !== "in-line" || view.position === null ? "waiting"
+    : view.workers === 0 ? "offline"
+    : view.etaText ? "eta" : "soon";
+  return {
+    queue,
+    position: String(view.position ?? ""),
+    total: String(view.total),
+    eta: queue === "eta" ? etaTextIn(view.eta, t) ?? view.etaText ?? "" : "",
+  };
+}
+
 /** The queued notice, in the portal and by mail. For a paid order it says the payment came in. */
 export async function tellQueued(input: { userId: string; runId: string; host: string; paidCents?: number }): Promise<void> {
   try {
     const view = await queueViewForRun({ id: input.runId, status: "QUEUED" }, { fresh: true });
-    const paid = input.paidCents ? `Your payment of ${formatEur(input.paidCents)} is in. ` : "";
+    const { t } = i18nFor(await userLocale(input.userId), "queue");
     await notify({
       userId: input.userId,
       kind: "queued",
-      title: "Assessment queued",
-      body: `${paid}${input.host} is in the queue. ${queueSentence(view)} We notify you when the run starts.`,
+      key: "orderQueued",
+      params: { paid: input.paidCents ? "yes" : "no", amountCents: input.paidCents ?? 0, host: input.host, ...queueParams(view, t) },
       href: `/assessments/${input.runId}`,
       email: true,
     });
@@ -205,9 +229,10 @@ const FAILURE_SENTENCES: Record<OrderFailure, string> = {
   error: "Something went wrong on our side while queueing it.",
 };
 
-/** One sentence about why a paid order could not be queued. */
-export function orderFailureSentence(reason: string | null | undefined): string {
-  return FAILURE_SENTENCES[(reason ?? "error") as OrderFailure] ?? FAILURE_SENTENCES.error;
+/** One sentence about why a paid order could not be queued. With `t` (scoped to orders.failure) in that language. */
+export function orderFailureSentence(reason: string | null | undefined, t?: Translate): string {
+  const known = (reason ?? "error") in FAILURE_SENTENCES ? ((reason ?? "error") as OrderFailure) : "error";
+  return t ? t(known) : FAILURE_SENTENCES[known];
 }
 
 export type OrderState = {
@@ -240,11 +265,13 @@ async function failOrder(order: TestOrder, reason: OrderFailure, detail?: string
       ip: null,
       userAgent: null,
     }).catch((error: unknown) => console.error("[test-orders] failure was not audited:", error instanceof Error ? error.message : error));
+    // The test name is written in the account's language at notify time; the rest renders per reader.
+    const { t: root } = i18nFor(await userLocale(order.userId).catch(() => "en"));
     await notify({
       userId: order.userId,
       kind: "order_failed",
-      title: `Your ${sold?.testName ?? "test"} of ${order.host} could not start`,
-      body: `Your payment of ${formatEur(order.priceCents)} is on your balance. ${orderFailureSentence(reason)} When that is resolved, start the test again from New assessment: it then starts from your balance and you do not pay again.`,
+      key: "orderFailed",
+      params: { test: sold ? root(`packages.${order.tier}.testName`) : root("orders.testFallback"), host: order.host, amountCents: order.priceCents, reason },
       href: "/assessments/new",
       email: true,
     }).catch((error: unknown) => console.error("[test-orders] failure notice failed:", error instanceof Error ? error.message : error));

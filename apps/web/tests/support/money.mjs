@@ -225,8 +225,26 @@ export async function loadApp() {
   const src = pathToFileURL(path.join(WEB_ROOT, "src") + path.sep).href;
   const notifications = `
     import { prisma } from "@/lib/db";
+    import { formatEur } from "@/lib/pricing";
+    import fs from "node:fs";
+    import { createRequire } from "node:module";
+    const { IntlMessageFormat } = createRequire(${JSON.stringify(path.join(WEB_ROOT, "package.json"))})("intl-messageformat");
     const calls = (globalThis.__hmwMoneyNotices ??= []);
-    export async function notify(input) {
+    // A notice with a message key gets its English title and body from messages/en.json, like the real module.
+    const EN = JSON.parse(fs.readFileSync(${JSON.stringify(path.join(WEB_ROOT, "messages", "en.json"))}, "utf8"));
+    function english(key, part, params) {
+      const message = EN.notifications?.[key]?.[part];
+      if (typeof message !== "string") return undefined;
+      const values = { ...(params || {}) };
+      for (const [name, value] of Object.entries(params || {})) if (name.endsWith("Cents") && typeof value === "number") values[name.slice(0, -5)] ??= formatEur(value);
+      return String(new IntlMessageFormat(message, "en-GB", undefined, { ignoreTag: true }).format(values));
+    }
+    export async function notify(original) {
+      const input = { ...original };
+      if (input.key) {
+        input.title = english(input.key, "title", input.params) ?? input.title;
+        input.body = english(input.key, "body", input.params) ?? input.body;
+      }
       calls.push({ userId: input.userId, kind: input.kind, title: input.title, body: input.body ?? null, href: input.href ?? null, email: input.email === true });
       return prisma.notification.create({
         data: { userId: input.userId, kind: input.kind, title: input.title, body: input.body ?? null, href: input.href ?? null },

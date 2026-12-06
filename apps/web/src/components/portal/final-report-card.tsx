@@ -3,7 +3,9 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { finalReportState, formatUtc, reissueDeliveryForOwner, type FinalReportState } from "@/lib/report-bundle";
+import { finalReportState, reissueDeliveryForOwner, type FinalReportState } from "@/lib/report-bundle";
+import { getI18n } from "@/i18n/server";
+import type { Formatters, Translate } from "@/i18n/translator";
 import { PARKED_DAYS } from "@/lib/run-lifecycle";
 import { Icon } from "@/components/icon";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
@@ -40,13 +42,22 @@ function Chip({ tone, children }: { tone: "ok" | "wait" | "off"; children: React
   );
 }
 
-function size(bytes: number) {
-  if (bytes < 1024) return `${bytes} bytes`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} kB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+type I = { t: Translate; f: Formatters };
+
+/** "4 December 2026, 10:42 UTC" in English, the same parts in the visitor's language. */
+function utc(f: Formatters, t: Translate, date: Date) {
+  const day = f.date(date, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const time = f.time(date, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
+  return t("utc", { day, time });
 }
 
-function KeyLink({ label = "Set report passphrase" }: { label?: string }) {
+function size(bytes: number, t: Translate, f: Formatters) {
+  if (bytes < 1024) return t("bytes", { size: bytes });
+  if (bytes < 1024 * 1024) return t("kb", { size: f.locale === "en" ? (bytes / 1024).toFixed(1) : f.number(bytes / 1024, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+  return t("mb", { size: f.locale === "en" ? (bytes / (1024 * 1024)).toFixed(1) : f.number(bytes / (1024 * 1024), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+}
+
+function KeyLink({ label }: { label: string }) {
   return (
     <Link className={`${BTN_SECONDARY} mt-4 px-3 py-2 text-xs`} href="/report-key">
       <Icon name="key" size={15} />
@@ -55,24 +66,23 @@ function KeyLink({ label = "Set report passphrase" }: { label?: string }) {
   );
 }
 
-function WithoutBundle({ state }: { state: FinalReportState }) {
+function WithoutBundle({ state, t, f }: { state: FinalReportState } & I) {
   const { run } = state;
   if (state.ending === "open") {
     if (state.hasActiveKey) {
       return (
         <p className="mt-2 text-sm leading-6 text-slate-500">
-          The report will be sealed and delivered after the run completes. We send a 48-hour code and you decrypt it in the browser.
+          {t("open")}
         </p>
       );
     }
     return (
       <>
-        <p className="mt-3"><Chip tone="wait">Report key missing</Chip></p>
+        <p className="mt-3"><Chip tone="wait">{t("chip.keyMissing")}</Chip></p>
         <p className="mt-3 text-sm leading-6 text-slate-500">
-          This run cannot start: its report has to be sealed to your report key, and this account has none. Set a report
-          passphrase and the run starts by itself. Without one it is cancelled after {PARKED_DAYS} days, at no charge.
+          {t("parked", { days: PARKED_DAYS })}
         </p>
-        <KeyLink />
+        <KeyLink label={t("setKey")} />
       </>
     );
   }
@@ -80,10 +90,9 @@ function WithoutBundle({ state }: { state: FinalReportState }) {
     // Whatever the scanner uploaded before the run ended, it is not a report and is not offered.
     return (
       <>
-        <p className="mt-3"><Chip tone="off">No report</Chip></p>
+        <p className="mt-3"><Chip tone="off">{t("chip.noReport")}</Chip></p>
         <p className="mt-3 text-sm leading-6 text-slate-500">
-          This run ended without a report. A report is released only for a run that ends with a complete or partial
-          result, so there is nothing to open and no code to request.
+          {t("noReport")}
         </p>
       </>
     );
@@ -91,10 +100,9 @@ function WithoutBundle({ state }: { state: FinalReportState }) {
   if (state.withdrawnAt) {
     return (
       <>
-        <p className="mt-3"><Chip tone="off">Report withdrawn</Chip></p>
+        <p className="mt-3"><Chip tone="off">{t("chip.withdrawn")}</Chip></p>
         <p className="mt-3 text-sm leading-6 text-slate-500">
-          The report of this run was withdrawn on {formatUtc(state.withdrawnAt)}. The sealed file and its delivery codes
-          are deleted, so it can no longer be opened. Contact support if you have questions about this.
+          {t("withdrawn", { date: utc(f, t, state.withdrawnAt) })}
         </p>
       </>
     );
@@ -102,34 +110,32 @@ function WithoutBundle({ state }: { state: FinalReportState }) {
   if (state.demo && !state.hasActiveKey) {
     return (
       <>
-        <p className="mt-3"><Chip tone="wait">Report key missing</Chip></p>
+        <p className="mt-3"><Chip tone="wait">{t("chip.keyMissing")}</Chip></p>
         <p className="mt-3 text-sm leading-6 text-slate-500">
-          The run is finished, but there is no report key to seal the report to. Set a report passphrase and this preview
-          seals the report to your new key right away.
+          {t("demoNoKey")}
         </p>
-        <KeyLink />
+        <KeyLink label={t("setKey")} />
       </>
     );
   }
   return (
     <>
-      <p className="mt-3"><Chip tone="off">No sealed report</Chip></p>
+      <p className="mt-3"><Chip tone="off">{t("chip.noBundle")}</Chip></p>
       <p className="mt-3 text-sm leading-6 text-slate-500">
-        This run finished without a sealed report. A report cannot be sealed afterwards, because the portal never holds a
-        readable copy. Contact support with the run id {run.id}.
+        {t("noBundle", { id: run.id })}
       </p>
     </>
   );
 }
 
-function DeliveryLine({ state }: { state: FinalReportState }) {
+function DeliveryLine({ state, t, f }: { state: FinalReportState } & I) {
   const delivery = state.delivery;
   if (!delivery) {
     return (
       <>
-        <p className="mt-3"><Chip tone="off">No code</Chip></p>
+        <p className="mt-3"><Chip tone="off">{t("chip.noCode")}</Chip></p>
         <p className="mt-3 text-sm leading-6 text-slate-500">
-          There is no delivery code for this report at the moment. The sealed report itself is stored. Request a code below.
+          {t("noCode")}
         </p>
       </>
     );
@@ -138,53 +144,52 @@ function DeliveryLine({ state }: { state: FinalReportState }) {
   if (delivery.state === "active") {
     return (
       <>
-        <p className="mt-3"><Chip tone="ok">Code active</Chip></p>
+        <p className="mt-3"><Chip tone="ok">{t("chip.active")}</Chip></p>
         <p className="mt-3 text-sm leading-6 text-slate-500">
-          The code is valid until {formatUtc(delivery.expiresAt)}. {left} of {delivery.maxDownloads} downloads left. A
-          download is one fetch of the encrypted file with the code.
+          {t("active", { until: utc(f, t, delivery.expiresAt), left, max: delivery.maxDownloads })}
         </p>
         {delivery.link ? (
           <Link href={delivery.link} className={`${BTN_PRIMARY} mt-4 px-3 py-2 text-xs`}>
             <Icon name="lock_open" size={15} />
-            Open sealed report
+            {t("openReport")}
           </Link>
         ) : (
-          <p className="mt-2 text-xs leading-5 text-slate-500">Open it with the link in the email, or request a new code below.</p>
+          <p className="mt-2 text-xs leading-5 text-slate-500">{t("openByMail")}</p>
         )}
       </>
     );
   }
   const text =
     delivery.state === "expired"
-      ? `The last code expired on ${formatUtc(delivery.expiresAt)}.`
+      ? t("expired", { date: utc(f, t, delivery.expiresAt) })
       : delivery.state === "used"
-        ? `The last code was used ${delivery.maxDownloads} times, which is its limit.`
-        : `The last code was locked${delivery.lockedAt ? ` on ${formatUtc(delivery.lockedAt)}` : ""}${delivery.attempts >= 10 ? " after 10 wrong attempts" : ""}.`;
+        ? t("usedUp", { max: delivery.maxDownloads })
+        : t(delivery.lockedAt ? "lockedOn" : "locked", { date: delivery.lockedAt ? utc(f, t, delivery.lockedAt) : "", attempts: delivery.attempts >= 10 ? "yes" : "no" });
   return (
     <>
       <p className="mt-3">
         <Chip tone={delivery.state === "locked" ? "wait" : "off"}>
-          {delivery.state === "expired" ? "Code expired" : delivery.state === "used" ? "Code used up" : "Code locked"}
+          {delivery.state === "expired" ? t("chip.expired") : delivery.state === "used" ? t("chip.usedUp") : t("chip.locked")}
         </Chip>
       </p>
-      <p className="mt-3 text-sm leading-6 text-slate-500">{text} The sealed report itself is untouched. Request a new code below.</p>
+      <p className="mt-3 text-sm leading-6 text-slate-500">{text} {t("untouched")}</p>
     </>
   );
 }
 
-function MailLine({ state }: { state: FinalReportState }) {
+function MailLine({ state, t }: { state: FinalReportState; t: Translate }) {
   const mail = state.delivery?.mail;
   if (!mail || mail.status === "unknown") return null;
   const text =
     mail.status === "sent"
-      ? `The code was mailed to ${mail.to}.`
+      ? t("mail.sent", { to: mail.to })
       : mail.status === "pending"
-        ? `The mail with the code has not left yet. We keep trying to deliver it to ${mail.to}.`
+        ? t("mail.pending", { to: mail.to })
         : mail.status === "bounced"
-          ? `The mail with the code was sent to ${mail.to} but came back undelivered. Contact support: the address of an account cannot be changed in the portal.`
+          ? t("mail.bounced", { to: mail.to })
           : mail.status === "suppressed"
-            ? `We do not send mail to ${mail.to}: earlier mail to this address bounced or was refused. Contact support.`
-            : `The mail with the code could not be sent to ${mail.to}. Request a new code. If this keeps happening, contact support.`;
+            ? t("mail.suppressed", { to: mail.to })
+            : t("mail.failed", { to: mail.to });
   return (
     <p className="mt-2 text-xs leading-5 text-slate-500" data-mail-status={mail.status}>
       {text}
@@ -196,17 +201,17 @@ export async function FinalReportCard({ runId, userId }: { runId: string; userId
   const state = await finalReportState(runId, userId);
   if (!state) return null;
   const { bundle, reissue } = state;
+  const { t, f } = await getI18n("portal.finalReport");
 
   // A Deep report waits for its expert review (src/lib/deep-review.ts): no code exists for it yet, and none can be asked for.
   const review = await prisma.runReview.findUnique({ where: { runId: state.run.id }, select: { status: true } });
   if (review?.status === "waiting") {
     return (
       <div id="final-report" data-final-report-card="review" className="rounded-[2px] border border-slate-200 bg-white p-5">
-        <h2 className="text-sm font-semibold text-slate-900">Final report</h2>
-        <p className="mt-3"><Chip tone="wait">In expert review</Chip></p>
+        <h2 className="text-sm font-semibold text-slate-900">{t("title")}</h2>
+        <p className="mt-3"><Chip tone="wait">{t("chip.review")}</Chip></p>
         <p className="mt-3 text-sm leading-6 text-slate-500">
-          The report is sealed to your report key. Before it is released to you, a person on our team reviews the findings of this
-          Deep test. You get a message with the code to open the report when it is released.
+          {t("review")}
         </p>
       </div>
     );
@@ -228,30 +233,30 @@ export async function FinalReportCard({ runId, userId }: { runId: string; userId
       }
       className="rounded-[2px] border border-slate-200 bg-white p-5"
     >
-      <h2 className="text-sm font-semibold text-slate-900">Final report</h2>
+      <h2 className="text-sm font-semibold text-slate-900">{t("title")}</h2>
       {!bundle ? (
-        <WithoutBundle state={state} />
+        <WithoutBundle state={state} t={t} f={f} />
       ) : (
         <>
           <p className="mt-2 text-sm leading-6 text-slate-500">
-            The report is sealed to your report key. The portal stores the sealed file only and cannot open it.
+            {t("sealed")}
           </p>
-          <DeliveryLine state={state} />
-          <MailLine state={state} />
+          <DeliveryLine state={state} t={t} f={f} />
+          <MailLine state={state} t={t} />
 
           <dl className="mt-4 space-y-3 border-t border-slate-100 pt-4 text-xs">
             <div>
-              <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">Sealed to key</dt>
+              <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("sealedToKey")}</dt>
               <dd className="mt-1 font-mono text-[11px] text-slate-600">{bundle.keyId}</dd>
               {bundle.keyRetired ? (
-                <dd className="mt-1 leading-5 text-slate-500">An earlier key. This report opens with the passphrase that key had.</dd>
+                <dd className="mt-1 leading-5 text-slate-500">{t("earlierKey")}</dd>
               ) : null}
             </div>
             <div>
-              <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">Sealed bundle SHA-256</dt>
+              <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("sha")}</dt>
               <dd className="mt-1 break-all font-mono text-[11px] text-slate-600" data-testid="bundle-sha256">{bundle.sha256}</dd>
               <dd className="mt-1 leading-5 text-slate-500">
-                {size(bundle.bytes)}, sealed {formatUtc(bundle.createdAt)}. The delivery page checks the download against this hash before it opens anything.
+                {t("bundleLine", { size: size(bundle.bytes, t, f), date: utc(f, t, bundle.createdAt) })}
               </dd>
             </div>
           </dl>
@@ -262,21 +267,20 @@ export async function FinalReportCard({ runId, userId }: { runId: string; userId
                 <input type="hidden" name="runId" value={state.run.id} />
                 <button className={`${BTN_SECONDARY} px-3 py-2 text-xs`} type="submit">
                   <Icon name="mail" size={15} />
-                  Email me a new code
+                  {t("reissue")}
                 </button>
               </form>
             ) : (
               <p className="text-xs leading-5 text-slate-500" data-reissue="limited">
-                You requested {reissue.limit} new codes in the last hour. The next one is possible after {reissue.retryAt ? formatUtc(reissue.retryAt) : "an hour"}.
+                {t("limited", { limit: reissue.limit, retry: reissue.retryAt ? utc(f, t, reissue.retryAt) : t("anHour") })}
               </p>
             )}
             <p className="mt-3 text-[11px] leading-5 text-slate-400">
-              The delivery code expires after 48 hours. Your passphrase is required to decrypt. A new code replaces the
-              current one and goes to the account address only. At most {reissue.limit} new codes per hour.
+              {t("rules", { limit: reissue.limit })}
             </p>
             {state.localCode ? (
               <p className="mt-3 rounded-[2px] border border-slate-200 bg-slate-50 p-2 font-mono text-[10px] text-slate-600">
-                Local delivery code: {state.localCode}
+                {t("localCode", { code: state.localCode })}
               </p>
             ) : null}
           </div>

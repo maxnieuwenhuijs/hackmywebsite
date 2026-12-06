@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Ser du trafik fra os? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai tester kun websites for ejere, der har bevist, at de har kontrol over domænet. Dukker vores scanner uventet op i dine logs, så anmeld det her, og vi stopper kørslen.",
+    "principles": {
+      "ownership": {
+        "title": "Kun med bevis for ejerskab",
+        "text": "Vi vurderer kun et domæne, når ejeren har bevist kontrol: en DNS-post, en fil på sitet, et meta-tag, en kode sendt til en rollepostkasse på domænet eller en underskrevet tilladelse. Vi tjekker det igen, når kørslen starter, og gemmer dokumentationen for hver kørsel."
+      },
+      "disruption": {
+        "title": "Ingen forstyrrelser",
+        "text": "Vores regler for hver test: ingen denial-of-service, ingen belastningstest og intet, der ændrer data uden ejerens udtrykkelige samtykke."
+      },
+      "source": {
+        "title": "Én genkendelig kilde",
+        "text": "Testene køres fra de adresser, der står på denne side, så du kan genkende os, tillade os eller blokere os."
+      }
+    },
+    "include": {
+      "ip": "Den kilde-IP-adresse, du så",
+      "time": "Tidspunktet, med tidszone",
+      "host": "Den host eller URL, der blev ramt",
+      "log": "En logline eller to, hvis du kan dele dem"
+    },
+    "eyebrow": "Misbrug",
+    "title": "Ser du trafik fra hackmywebsite.ai?",
+    "intro": "Vi tester websites for deres ejere, på deres anmodning. Dukker vores scanner op i dine logs, uden at du ventede det, så sig det til os. Vi kan stoppe en kørsel med det samme, den slutter så inden for cirka ti minutter, og vi fortæller dig, under hvilken tilladelse den kørte.",
+    "whatToSend": "Hvad du skal sende os",
+    "whatNext": "Hvad der sker bagefter",
+    "step1": "Vi bekræfter din besked. Vores mål er inden for en time.",
+    "step2": "Vi stopper den pågældende kørsel, eller holder den tilbage før start, mens vi undersøger sagen.",
+    "step3": "Vi svarer med tilladelsen for den host og testens tidsrum, eller vi bekræfter, at trafikken ikke kom fra os.",
+    "howWeWork": "Sådan arbejder vi",
+    "addresses": "Vores scanneradresser",
+    "rangesIntro": "Testtrafik kommer kun fra disse adresseområder. Har du bestilt testen? Tillad dem i din firewall eller WAF, så testen ikke bliver afbrudt.",
+    "range": "Område",
+    "reverseDns": "Reverse DNS",
+    "region": "Region",
+    "notSet": "ikke angivet",
+    "noRanges": "Vores faste scannerområde offentliggøres på denne side, før den første rigtige test starter.",
+    "ordered": "Har du bestilt denne test?",
+    "orderedText": "Følg kørslen live i portalen. Du kan se, hvad agenterne laver, og hvornår rapporten forsegles.",
+    "openPortal": "Åbn portalen"
+  },
+  "languagePicker": {
+    "label": "Sprog: {language}",
+    "list": "Vælg et sprog",
+    "search": "Søg sprog",
+    "none": "Intet sprog fundet"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Sikkerhedstest til fast pris af et site, du ejer, udført af specialiserede agenter. Få dokumenterede fund og en forseglet rapport, som kun du kan åbne.",
+    "ogDescription": "Sikkerhedstest udført af agenter til fast pris pr. pakke, med bekræftet ejerskab og en forseglet rapport, der leveres med en kode, som gælder i 48 timer."
+  },
+  "footer": {
+    "tagline": "Kun godkendte test. Ejerskab bekræftes, før en kørsel starter.",
+    "pricing": "Priser",
+    "start": "Start",
+    "signIn": "Log ind",
+    "reportAbuse": "Anmeld misbrug",
+    "contact": "Kontakt"
+  },
+  "siteHeader": {
+    "sampleReport": "Eksempelrapport",
+    "pricing": "Priser",
+    "signIn": "Log ind",
+    "start": "Start"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "oversigt",
+        "assessments": "test",
+        "domains": "domæner",
+        "wallet": "saldo",
+        "reportKey": "rapportnøgle",
+        "notifications": "notifikationer",
+        "account": "konto"
+      },
+      "admin": "Admin",
+      "onYourSide": "Vi er på din side",
+      "onYourSideBody": "Vi tester kun det, du beviser er dit, og kun du kan åbne rapporten.",
+      "sampleReport": "Sådan ser en rapport ud",
+      "questions": "Spørgsmål? {email}",
+      "signOut": "Log ud",
+      "authorizedOnly": "Kun godkendte test",
+      "notifications": "Notifikationer",
+      "new": "Ny"
+    },
+    "notifications": {
+      "eyebrow": "Notifikationer",
+      "title": "Hvad der er ændret.",
+      "intro": "Køopdateringer, statusopdateringer og rapportbeskeder. De vigtigste beskeder sendes også til din kontos e-mail. En leveringskode vises aldrig her: den kommer kun via e-mail.",
+      "markAllRead": "Markér alle som læst",
+      "explainer": {
+        "title": "Hvad vi giver dig besked om",
+        "queuedTitle": "I kø",
+        "queuedText": "Din plads i køen og et forventet starttidspunkt, så snart du sætter en kørsel i kø.",
+        "startedTitle": "Kørsel startet",
+        "startedText": "En worker har taget din test. Fra det øjeblik kan du følge sværmen live.",
+        "progressTitle": "Statusopdatering klar",
+        "progressText": "En kort, foreløbig opdatering, hver gang budgettet passerer en grænse.",
+        "reportTitle": "Rapport klar",
+        "reportText": "Din forseglede rapport venter. Koden til at åbne den, der gælder i 48 timer, kommer via e-mail.",
+        "note": "Du hører også fra os, når en kørsel fejler, slutter uden et brugbart resultat eller annulleres, og når den ikke kan starte, fordi et domæne skal bekræftes igen, eller en rapportadgangssætning mangler."
+      },
+      "emptyTitle": "Intet endnu",
+      "emptyText": "Vi giver dig besked, når en kørsel starter, eller en statusopdatering er klar."
+    },
+    "reportKey": {
+      "eyebrow": "Adgang til rapporter",
+      "title": "Din rapportnøgle.",
+      "intro": "Hver endelig rapport krypteres med denne nøgle, før portalen gemmer den, og dekrypteres kun i din browser. Portalen gemmer den forseglede rapport og din nøgle i låst form. Den gemmer ikke din adgangssætning.",
+      "explainer": {
+        "title": "Hvorfor en adgangssætning, og hvad den beskytter",
+        "makeTitle": "Din browser laver nøglen",
+        "makeText": "Et nøglepar oprettes på denne enhed. Den private halvdel forlader den aldrig ukrypteret.",
+        "lockTitle": "Låst med din adgangssætning",
+        "lockText": "Før den gemmes, krypteres den private nøgle med en adgangssætning, som kun du kender.",
+        "staffTitle": "Medarbejdere kan ikke åbne rapporten",
+        "staffText": "Den endelige rapport forsegles med din nøgle. Medarbejdere og support kan håndtere den forseglede fil, ikke læse den.",
+        "note": "Den forseglede rapport er den fulde rapport med beviser. De korte live-fund og statusopdateringer, du ser på en kørselsside, er ikke forseglet: portalen gemmer dem for at vise dem til dig. Adgangssætningen kan ikke nulstilles. Mister du den, forbliver rapporter forseglet med denne nøgle lukkede, og du kan erstatte nøglen til fremtidige rapporter."
+      },
+      "dashboard": "Oversigt",
+      "assessments": "Test",
+      "setup": {
+        "strengthEmpty": "Mindst 12 tegn. Nogle få ord uden sammenhæng virker bedst.",
+        "placeholderFirst": "Mindst 12 tegn",
+        "placeholderSecond": "Samme adgangssætning",
+        "noMatch": "De to adgangssætninger er ikke ens.",
+        "noWebCrypto": "Denne browser understøtter ikke WebCrypto. Brug en opdateret browser over HTTPS.",
+        "alreadyConfigured": "Denne konto har allerede en rapportnøgle ({keyId}), lavet i en anden fane eller på en anden enhed. Den adgangssætning, du lige har skrevet, blev ikke gemt. Brug den nøgles adgangssætning, eller erstat nøglen nedenfor.",
+        "couldNotSave": "Kunne ikke gemme rapportnøglen.",
+        "couldNotCreate": "Kunne ikke oprette rapportnøglen.",
+        "createTitle": "Opret din rapportadgangssætning",
+        "createIntro": "Browseren genererer et nøglepar. Den private nøgle krypteres med din adgangssætning, før den forlader denne enhed. Serveren kan gemme den krypterede nøgle, men den kan ikke åbne en rapport.",
+        "passphrase": "Adgangssætning",
+        "repeatPassphrase": "Gentag adgangssætning",
+        "noReset": "Adgangssætningen kan ikke nulstilles. Mister du den, forbliver rapporter forseglet med denne nøgle lukkede. Gem den i en adgangskodeadministrator, og download gendannelsessættet efter dette trin: med sættet og adgangssætningen kan du åbne en rapport på enhver enhed.",
+        "generating": "Genererer nøgle...",
+        "create": "Opret rapportnøgle",
+        "readyTitle": "Rapportnøglen er klar",
+        "readyText": "Nye endelige rapporter for denne konto forsegles med denne nøgle. Pas godt på din adgangssætning. Vi kan ikke gendanne den.",
+        "keyId": "nøgle-id {keyId}",
+        "created": "Oprettet {date} · {count, plural, one {# rapport} other {# rapporter}} forseglet med den",
+        "downloadKit": "Download gendannelsessæt",
+        "kitText": "Gendannelsessættet indeholder den krypterede private nøgle og dens indstillinger. Det indeholder ikke din adgangssætning. Med sættet og adgangssætningen kan du åbne en rapport på en enhed, hvor du ikke er logget ind. Opbevar de to hver for sig.",
+        "earlierTitle": "Tidligere nøgler",
+        "earlierText": "Rapporter forseglet med en tidligere nøgle åbner stadig med den adgangssætning, den nøgle havde. Der forsegles ikke længere noget med disse nøgler.",
+        "replaced": "Erstattet {date} · {count, plural, one {# rapport} other {# rapporter}} forseglet med den",
+        "kitFor": "Sæt til {keyId}",
+        "wasReplaced": "Rapportnøglen blev erstattet. Nye rapporter forsegles med {newKeyId}. Rapporter forseglet før forbliver forseglet med {oldKeyId} og åbner med dens adgangssætning. Download det nye gendannelsessæt nu.",
+        "kitCurrent": "Dette sæt hører til din nuværende nøgle ({keyId}).",
+        "kitEarlier": "Dette sæt hører til en tidligere nøgle på denne konto ({keyId}).",
+        "kitOther": "Dette sæt er til nøgle {keyId}, som ikke er en nøgle på denne konto.",
+        "fileUnreadable": "Den fil kunne ikke læses.",
+        "typeToCheck": "Skriv den adgangssætning, du vil tjekke.",
+        "checkOk": "Korrekt. Denne adgangssætning åbner nøgle {keyId}.",
+        "checkWrong": "Det er ikke adgangssætningen til nøgle {keyId}.",
+        "checkFailed": "Tjekket kunne ikke køre i denne browser.",
+        "checkTitle": "Tjek din adgangssætning eller et gendannelsessæt",
+        "checkIntro": "Sørg for, at du stadig kender adgangssætningen, før du får brug for den. Tjekket kører i denne browser: intet sendes, og en gendannelsessætfil uploades ikke.",
+        "checkPassphrase": "Adgangssætning, der skal tjekkes",
+        "checkKit": "Gendannelsessæt, der skal tjekkes (valgfrit)",
+        "checking": "Tjekker...",
+        "checkButton": "Tjek adgangssætning",
+        "tickBox": "Sæt kryds i feltet for at bekræfte, at du forstår, hvad der sker med de rapporter, der er forseglet med den nuværende nøgle.",
+        "couldNotReplace": "Kunne ikke erstatte rapportnøglen.",
+        "replaceTitle": "Mistet adgangssætningen? Erstat rapportnøglen",
+        "replaceText1": "En ny nøgle med en ny adgangssætning overtager for alle rapporter fra nu af. Den nuværende nøgle ({keyId}) udfases og står fortsat under tidligere nøgler.",
+        "replaceText2": "Rapporter, der allerede er forseglet med den nuværende nøgle ({count}), flyttes ikke til den nye nøgle. De åbner kun med den nuværende nøgles adgangssætning. Er den adgangssætning mistet, forbliver de rapporter lukkede: ingen kan nulstille den, heller ikke vi.",
+        "activeRuns": "Du har {count, plural, one {# test} other {# test}} i kø eller i gang. Deres rapporter forsegles med den nøgle, der er aktuel, når kørslen afsluttes.",
+        "newPassphrase": "Ny adgangssætning",
+        "repeatNewPassphrase": "Gentag ny adgangssætning",
+        "understand": "Jeg forstår, at rapporter forseglet med den nuværende nøgle ikke kan åbnes med den nye adgangssætning.",
+        "replaceButton": "Erstat rapportnøgle",
+        "strength": {
+          "label": {
+            "0": "For svag",
+            "1": "Acceptabel",
+            "2": "God",
+            "3": "Stærk"
+          },
+          "hint": {
+            "short": "Brug mindst 12 tegn. En længere sætning er bedre.",
+            "repetitive": "For mange gentagelser. Brug flere forskellige ord.",
+            "pattern": "Det gentager et kort mønster. Brug flere forskellige ord.",
+            "guessable": "For let at gætte. Brug nogle ord uden sammenhæng i stedet for et almindeligt ord med tal.",
+            "sequence": "Det er en tastatur- eller talrække. Brug flere forskellige ord.",
+            "more": "Tilføj flere tegn eller et ord mere.",
+            "acceptable": "Den kan bruges. Et ord mere gør den meget stærkere.",
+            "good": "En god længde. Gem den i en adgangskodeadministrator.",
+            "strong": "En stærk adgangssætning. Gem den i en adgangskodeadministrator."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Vi har mailet et bekræftelseslink til den nye adresse. Åbn det for at bekræfte, at adressen er din.",
+        "emailCancelled": "Ændringen af din loginadresse er annulleret. Intet blev ændret.",
+        "deleteRequested": "Din konto er planlagt til sletning. Vi har mailet datoen til din adresse.",
+        "deleteCancelled": "Sletningen er annulleret. Din konto forbliver som den er."
+      },
+      "errors": {
+        "emailInvalid": "Indtast en gyldig e-mailadresse.",
+        "emailSame": "Det er allerede din kontos loginadresse.",
+        "emailStaffAccount": "Dette er en medarbejderkonto. Dens adresse følger medarbejderlisterne og ændres ikke her.",
+        "emailLimit": "Der blev bedt om for mange adresseændringer de seneste 24 timer. Prøv igen i morgen.",
+        "emailNoAddress": "Din konto har ingen adresse at ændre.",
+        "emailUndeliverable": "Vi sender ikke mail til den adresse: tidligere mail til den kom retur eller blev markeret som uønsket. Vælg en anden adresse.",
+        "emailNone": "Der er ingen adresseændring at annullere.",
+        "emailClosing": "Din konto er planlagt til sletning, så adressen ændres ikke. Annuller først sletningen.",
+        "deleteConfirm": "Sæt først kryds i feltet.",
+        "deleteStaffAccount": "Dette er en medarbejderkonto. Den fjernes fra medarbejderlisterne, den slettes ikke her.",
+        "deleteFailed": "Sletningen kunne ikke planlægges. Prøv igen om et øjeblik.",
+        "deleteNone": "Der er ingen sletning at annullere."
+      },
+      "waiting": {
+        "newTitle": "Venter på din nye adresse",
+        "newText": "Vi har mailet et bekræftelseslink til {newEmail}. Åbn det for at bekræfte, at adressen er din. Linket virker i {hours} timer.",
+        "oldTitle": "Venter på din nuværende adresse",
+        "oldText": "Vores medarbejdere har registreret en ændring til {newEmail}, og den nye adresse er bekræftet. Bekræft ændringen via det link, vi mailede til {oldEmail}.",
+        "bothTitle": "Venter på begge adresser",
+        "bothText": "Vores medarbejdere har registreret en ændring til {newEmail}. Bekræft den via det link, vi mailede til {oldEmail}, og bekræft den nye adresse via det link, vi mailede til den.",
+        "readyTitle": "Venter på vores medarbejdere",
+        "readyText": "Begge adresser er bekræftet. Vores medarbejdere gennemfører ændringen som det næste. Du får en mail på begge adresser, når det er gjort."
+      },
+      "eyebrow": "Konto",
+      "title": "Din konto.",
+      "intro": "Den adresse, du logger ind med, hvor loginlinks, beskeder og rapportkoder sendes hen, og sletning af din konto.",
+      "signInAddress": "Loginadresse",
+      "youSignInWith": "Du logger ind med",
+      "closingAddress": "Din konto er planlagt til sletning, så adressen ændres ikke. Annuller sletningen nedenfor for at ændre den.",
+      "lapsesOn": "Hvis den ikke gennemføres, bortfalder anmodningen den {date}.",
+      "cancelChange": "Annuller ændringen",
+      "lapsed": "Din anmodning om at ændre adressen til {newEmail} bortfaldt, før den blev gennemført. Spørg igen nedenfor, hvis du stadig har brug for ændringen.",
+      "useAnother": "Brug en anden adresse i stedet",
+      "newAddress": "Ny loginadresse",
+      "sendLink": "Send bekræftelseslink",
+      "rules": {
+        "link": "Vi mailer et link til den nye adresse. Når du åbner det og trykker på Bekræft, beviser du, at adressen er din. Linket virker i {hours} timer.",
+        "replaces": "En ny adresse erstatter den ændring, du bad om før, og dens link holder op med at virke.",
+        "staff": "Vores medarbejdere gennemfører derefter ændringen. Indtil da ændres intet, og du logger ind som før.",
+        "sessions": "Når det er gjort, afsluttes alle sessioner på din konto, og du logger ind igen med den nye adresse. Din saldo, dine domæner, kørsler, rapporter og fakturaer bliver på kontoen.",
+        "invoices": "Udstedte fakturaer ændres ikke. Din næste indbetaling bruger de faktureringsoplysninger, du indtaster ved betalingen."
+      },
+      "deleteTitle": "Slet konto",
+      "completing": "Din konto bliver slettet nu.",
+      "scheduled": "Din konto er planlagt til sletning den {date}. Log ind inden da for at annullere.",
+      "untilThen": "Indtil da slettes intet, og nye test og indbetalinger er sat på pause. Vores medarbejdere tjekker åbne kørsler, misbrugssager og fakturaer og tager stilling til kredit, du ikke har brugt. Download de rapporter, du vil beholde, før den dato.",
+      "cancelDeletion": "Annuller sletningen",
+      "deletedAfter": "Din konto slettes {days} dage efter, at du beder om det. Indtil da slettes intet, og du kan annullere her.",
+      "beforeDeletion": "Før sletningen tjekker vores medarbejdere åbne kørsler, misbrugssager og fakturaer og tager stilling til kredit, du ikke har brugt: købt kredit på {amount} eller mere går tilbage til dit kort, når der ikke er en åben misbrugssag, ellers bortfalder den.",
+      "deleted": "Slettes: dine domæner, kørsler, rapporter og rapportnøgler samt kontoens persondata. Download først de rapporter, du vil beholde.",
+      "kept": "Gemmes: fakturaer, kreditnotaer og posteringer i {taxYears} år af skattehensyn samt sikkerhedsoptegnelser som ejerskabsbeviser og kørselstilladelser i {securityYears} år.",
+      "confirmDelete": "Jeg vil have min konto slettet."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Indtast et beløb på mindst €50.",
+        "max": "En enkelt indbetaling kan højst være €100,000.",
+        "rate": "For mange indbetalingsforsøg. Prøv igen om et par minutter.",
+        "payments": "Betalinger er ikke tilgængelige lige nu. Der blev ikke trukket noget.",
+        "checkout": "Vi kunne ikke starte betalingen. Der blev ikke trukket noget. Prøv igen om et øjeblik.",
+        "deletion": "Din konto er planlagt til sletning, så der kan ikke tilføjes kredit. Annuller sletningen på siden Konto for at tilføje kredit.",
+        "generic": "Det lykkedes ikke. Der blev ikke trukket noget."
+      },
+      "banner": {
+        "added": "Saldo tilføjet. Du kan starte en test nu.",
+        "cancelled": "Betalingen blev annulleret. Der blev ikke trukket noget.",
+        "stillWaiting": "Vi venter stadig på, at betalingsudbyderen bekræfter denne betaling. Du får en notifikation, så snart saldoen er tilføjet. Intet tilføjes før da.",
+        "confirming": "Bekræfter din betaling hos betalingsudbyderen. Denne side opdaterer sig selv.",
+        "failed": "Denne betaling blev ikke gennemført. Intet blev tilføjet din saldo."
+      },
+      "providerDev": "Udviklingsbetaling er slået til.",
+      "providerStripe": "Sikker betaling via Stripe.",
+      "providerNone": "Betalinger er ikke tilgængelige lige nu.",
+      "eyebrow": "Saldo",
+      "title": "Din saldo.",
+      "intro": "Indbetal til din saldo, og start dine tests fra den, hver til sin faste pris. Din saldo rummer også det, der kommer tilbage: kredit fra et rent resultat og det, en stoppet eller delvis kørsel ikke brugte. Dækker din saldo ikke prisen for en test, betaler du for testen ved betalingen. Hver kreditpost nedenfor viser sin udløbsdato.",
+      "explainer": {
+        "title": "Hvor dine penge går hen",
+        "payTitle": "Betal pr. test",
+        "payText": "Vælg en pakke under Ny test. Dækker din saldo ikke prisen, betaler du for testen ved betalingen, ekskl. moms, og den får sin egen faktura.",
+        "holdTitle": "Reservation",
+        "holdText": "Når en kørsel sættes i kø, reserveres prisen for dens pakke. En kørsel kan aldrig koste mere end det.",
+        "releaseTitle": "Frigivelse",
+        "releaseText": "Når kørslen slutter, frigives reservationen, og beløbet trækkes: prisen for en færdig kørsel, det udførte arbejde for en delvis kørsel eller en, du stoppede. En kørsel, der fejler hos os, koster intet.",
+        "cleanTitle": "Rent resultat",
+        "cleanText": "Når en kørsel kommer tilbage ren, beholder vi det laveste af beløbet og €50 og krediterer resten tilbage til din saldo. En kredit over €250 tjekkes af vores team, før den tilføjes.",
+        "cleanRuleTitle": "Hvad der tæller som rent.",
+        "cleanRule": "Kørslen afsluttes med en forseglet rapport, dækningen er fuld, intet fund på mellem alvorlighed eller højere er bekræftet, og intet fund på høj eller kritisk alvorlighed er mistænkt. Et fund med ukendt alvorlighed tæller som mellem, og et med ukendt status som bekræftet.",
+        "topupTitle": "Indbetaling.",
+        "topup": "En indbetaling er valgfri: tilføj kredit fra €50, ekskl. moms, og test starter fra den. Hver indbetaling kan bruges i 42 dage. Det, der er tilbage derefter, udløber.",
+        "expiryTitle": "Hvornår kredit udløber.",
+        "expiry": "Kredit udløber 42 dage efter, at den blev tilføjet, og et træk bruger den kredit, der udløber først. Kredit, der er reserveret til en kørsel i kø eller i gang, udløber ikke, før kørslen er afregnet. Det, der kommer tilbage fra reservationen, når dens 42 dage er gået eller slutter inden for 7 dage, gælder i 7 dage efter, at kørslen sluttede, og du får en besked med den dato. Anden kredit får en påmindelse 12 dage og 4 dage før, den udløber."
+      },
+      "underReview": "En kredit fra et rent resultat på {amount} tjekkes af vores team. Du får en notifikation, når der er truffet en afgørelse.",
+      "availableNow": "Tilgængelig nu",
+      "balance": "Saldo {amount}",
+      "held": "Reserveret {amount}",
+      "choosePackage": "Vælg en pakke",
+      "payWhenStart": "En test starter fra din saldo, når saldoen dækker prisen. Ellers betaler du for den ved betalingen.",
+      "topupOptional": "Indbetal, valgfrit",
+      "vatNote": "Beløb er ekskl. moms. Hvor der skal betales moms, lægger Stripe den til ved betalingen, og din saldo får det beløb, du vælger.",
+      "add": "Tilføj {amount}",
+      "customAmount": "Valgfrit beløb (EUR)",
+      "customAmountVat": "Valgfrit beløb (EUR), ekskl. moms",
+      "addBalance": "Tilføj saldo",
+      "minimum": "Mindst {amount}.",
+      "stripeInvoiceNote": "Stripe udsteder en faktura for hver betaling, en test eller en indbetaling, vist under Fakturaer. En virksomhed kan angive sit momsnummer ved betalingen.",
+      "creditLots": "Kreditposter",
+      "expiryLabel": "Udløber efter 42 dage",
+      "allUsed": "Al kredit er brugt.",
+      "noLots": "Ingen kreditposter endnu.",
+      "left": "{amount} tilbage",
+      "keptLot": "kom tilbage fra en kørsel, gælder 7 dage fra da",
+      "fromAmount": "af {amount}",
+      "expires": "udløber {date}",
+      "pastDate": "overskredet siden {date}",
+      "keptForRun": "holdt til din aktive kørsel",
+      "daysLeft": "{count, plural, one {# dag} other {# dage}} tilbage",
+      "ledgerTitle": "Posteringer",
+      "entries": "{count, plural, one {# postering} other {# posteringer}}, nyeste først",
+      "noTransactions": "Ingen transaktioner endnu.",
+      "noEntriesPage": "Ingen posteringer på denne side.",
+      "runFor": "kørsel for {host}",
+      "availableAfter": "tilgængeligt bagefter {amount}",
+      "ledgerPages": "Sider med posteringer",
+      "page": "Side {page} af {pages}",
+      "newer": "Nyere",
+      "older": "Ældre",
+      "questionsTitle": "Spørgsmål om et træk?",
+      "questionsBefore": "Hver betaling, indbetaling, reservation, frigivelse, træk og refusion står i posteringerne, med et link til den tilhørende kørsel. Beløbene summerer til det tilgængelige. Hvis noget ikke stemmer, så skriv til",
+      "questionsAfter": "så ser vi på det sammen med dig.",
+      "paymentHistory": "Betalingshistorik",
+      "noPayments": "Ingen betalinger endnu.",
+      "receipt": "Kvittering",
+      "finishPayment": "Gennemfør betalingen",
+      "invoicesTitle": "Fakturaer",
+      "invoicesIntro": "Stripe udsteder en faktura for hver kortbetaling, én pr. test eller indbetaling, og en kreditnota for hver refusion til dit kort. Totalen inkluderer moms, hvor det gælder; din saldo viser beløbet uden moms.",
+      "noInvoices": "Ingen fakturaer endnu.",
+      "viewInvoice": "Se faktura {number}",
+      "view": "Se",
+      "pdfInvoice": "PDF af faktura {number}",
+      "creditNote": "Kreditnota, {date} · {tax}, tilbage til dit kort",
+      "pdfCreditNote": "PDF af kreditnota {number}",
+      "ledger": {
+        "paymentFor": "Betaling for {test}",
+        "topupDev": "Indbetaling via den lokale udviklingsudbyder",
+        "topup": "Indbetaling",
+        "hold": "Pris reserveret til en kørsel",
+        "releaseGrace": "Reservation frigivet: {amount} af den gælder til {date}",
+        "release": "Reservation frigivet",
+        "chargeStopped": "Trukket for det arbejde, der blev udført, før kørslen blev stoppet",
+        "charge": "Trukket for kørslen",
+        "clean": "Rent resultat: beløb krediteret tilbage",
+        "expiry": "Ubrugt kredit udløb efter 42 dage",
+        "refundDispute": "Trukket ud på grund af en kortindsigelse",
+        "refundProvider": "Refunderet til dit kort af betalingsudbyderen",
+        "refundRemoved": "Ubrugt kredit fjernet",
+        "refund": "Refunderet til dit kort",
+        "refundFailed": "Refusionen kunne ikke sendes: kredit returneret",
+        "disputeWon": "Kortindsigelse afgjort til din fordel: kredit returneret",
+        "adjustmentReason": "Justering fra support: {reason}",
+        "adjustment": "Justering fra support",
+        "payment": {
+          "partlyRefunded": "Betalt, delvist refunderet",
+          "paid": "Betalt",
+          "refunded": "Refunderet",
+          "pending": "Ikke betalt endnu",
+          "cancelled": "Annulleret",
+          "expired": "Udløbet, ikke betalt",
+          "notCompleted": "Ikke gennemført"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Angiv et beløb på mindst {min}.",
+        "errorMax": "En enkelt optankning kan højst være {max}.",
+        "cleanText": "Når en test kommer rent tilbage, beholder vi det laveste af beløbet og {keep} og krediterer resten tilbage til din saldo. En kredit over {review} kontrolleres af vores team, før den lægges til.",
+        "topup": "En optankning er valgfri: tilføj kredit fra {min} ekskl. moms, og tests starter fra den. Hver optankning kan bruges i 42 dage. Det, der er tilbage derefter, udløber."
+      },
+      "lotSource": {
+        "stripe": "Kortbetaling",
+        "dev": "Dev",
+        "mock": "Test",
+        "clean_credit": "Kredit for rent resultat",
+        "refund_reversal": "Refusion tilbageført",
+        "dispute_won": "Indsigelse vundet",
+        "adjustment": "Justering"
+      },
+      "entryKind": {
+        "TOPUP": "Optankning",
+        "HOLD": "Reservation",
+        "CHARGE": "Træk",
+        "RELEASE": "Frigivelse",
+        "CLEAN_CREDIT": "Kredit for rent resultat",
+        "REFUND": "Refusion",
+        "EXPIRY": "Udløb",
+        "ADJUSTMENT": "Justering"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Indtast et domænenavn, for eksempel example.com.",
+        "invalid": "Det er ikke et gyldigt domænenavn. Indtast det som example.com.",
+        "port": "Indtast domænet uden port. Test bruger HTTPS på standardporten.",
+        "ip": "IP-adresser accepteres ikke. Indtast et domænenavn.",
+        "single-label": "Indtast et fuldt domænenavn, for eksempel example.com.",
+        "local": "Lokale og interne navne accepteres ikke. Indtast et offentligt domæne.",
+        "suffix": "Det er et offentligt suffiks, som mange sites deler, ikke dit eget domæne. Indtast dit eget domæne.",
+        "government": "Offentlige og militære domæner accepteres ikke.",
+        "too-long": "Det hostnavn er for langt.",
+        "private": "Denne host peger på en privat eller reserveret adresse. Kun sites på en offentlig adresse kan bekræftes og testes. Peg domænet og dets www-form på en offentlig adresse, og prøv igen.",
+        "limit": "Denne konto har nået grænsen på 50 domæner. Fjern et domæne, du ikke længere har brug for, for at gøre plads.",
+        "limit-rows": "Denne konto har tilføjet og fjernet for mange domæner. Kontakt support, så gør vi plads.",
+        "in-use": "Dette domæne har en test, der er i kø, kører eller venter. Annuller den, eller vent til den er færdig, og fjern så domænet.",
+        "domain": "Det domæne er ikke på din konto.",
+        "method": "Den bekræftelsesmetode er ikke tilgængelig.",
+        "host": "Dette hostnavn accepteres ikke længere. Kontakt support, hvis du mener, det er forkert.",
+        "rate": "For mange forsøg på kort tid. Vent et par minutter, og prøv igen.",
+        "lookup": "Vi kunne ikke slå dette op i DNS lige nu. Intet blev afgjort. Prøv igen om et minut.",
+        "no-address": "Denne host har ingen adresse i DNS, så der er intet site at tjekke. Brug DNS-posten eller en rollepostkasse i stedet.",
+        "https-refused": "Vi kunne ikke forbinde til sitet over HTTPS, hverken på domænet eller dets www-form. Filen og meta-tagget kræver et site, der svarer på HTTPS med et gyldigt certifikat. Har sitet ikke HTTPS, så brug DNS-posten.",
+        "https-timeout": "Sitet svarede ikke over HTTPS i tide, hverken på domænet eller dets www-form. Har sitet ikke HTTPS, eller holder en firewall vores forespørgsel ude, så brug DNS-posten.",
+        "unreachable": "Vi kunne ikke nå sitet over HTTPS. Har sitet ikke HTTPS, så brug DNS-posten.",
+        "tls": "Sitets HTTPS-certifikat blev ikke accepteret, så vi kunne ikke tjekke det. Ret certifikatet, eller brug DNS-posten.",
+        "redirect": "Sitet viderestiller til en adresse, vi ikke følger. Vi følger kun viderestillinger til samme host eller dens www-form, over HTTPS på standardporten.",
+        "redirect-insecure": "Sitet viderestiller til en adresse uden HTTPS. Vi følger kun viderestillinger, der bliver på HTTPS.",
+        "redirect-many": "Sitet viderestiller mere end tre gange i træk. Der stopper vi.",
+        "redirect-bad": "Sitet svarede med en viderestilling, der ikke angiver en adresse, vi kan læse.",
+        "server": "Sitet svarede med en serverfejl. Intet blev afgjort. Prøv igen om et minut.",
+        "dns-missing": "Vi har endnu ikke fundet en TXT-post på det navn. DNS-ændringer kan tage et stykke tid. Værdien forbliver den samme, så du kan tjekke igen senere.",
+        "dns-mismatch": "Der er en TXT-post på det navn, men ikke med din værdi. Kopiér værdien præcis, som den vises.",
+        "file-blocked": "Sitet afviste vores forespørgsel efter filen. En firewall eller botbeskyttelse afviser os sandsynligvis. Lad vores forespørgsel komme igennem, eller brug DNS-posten.",
+        "file-missing": "Sitet svarede, at der ikke er nogen fil på den adresse. Den skal serveres over HTTPS med status 200.",
+        "file-status": "Sitet svarede ikke på vores forespørgsel efter filen med status 200.",
+        "file-mismatch": "Vi fandt filen, men din værdi står ikke i den på en linje for sig.",
+        "meta-blocked": "Sitet afviste vores forespørgsel efter forsiden. En firewall eller botbeskyttelse afviser os sandsynligvis. Lad vores forespørgsel komme igennem, eller brug DNS-posten.",
+        "meta-status": "Forsiden svarede ikke med status 200.",
+        "meta-missing": "Vi fandt intet hackmywebsite-verification meta-tag i forsidens head.",
+        "meta-mismatch": "Vi fandt meta-tagget, men dets indhold er ikke din værdi.",
+        "mailbox-invalid": "Indtast én postkasseadresse, for eksempel security@ efterfulgt af dit domæne.",
+        "mailbox-role": "Koden kan kun sendes til en rollepostkasse: admin, administrator, hostmaster, postmaster, webmaster, security eller abuse.",
+        "mailbox-host": "Postkassen skal være på præcis dette domæne.",
+        "mailbox-suppressed": "Vi kan ikke maile til den postkasse: en tidligere besked til den kom retur eller blev markeret som uønsket. Vælg en anden rollepostkasse eller en anden metode.",
+        "mailbox-provider": "Rollepostkassen er ikke tilgængelig for dette domæne. Det tilhører en mailudbyder, hvor en postkasse som admin@ kan tilhøre hvem som helst. Brug en DNS-post, en fil på sitet, et meta-tag eller en underskrevet tilladelse.",
+        "busy": "Dette domæne blev ændret i samme øjeblik, så der blev ikke sendt nogen kode. Prøv igen.",
+        "send-cap": "Du har bedt om flere koder til dette domæne inden for den seneste time. Vent, før du beder om en ny.",
+        "host-cap": "Der er bedt om for mange koder til dette domæne. Prøv igen senere.",
+        "code-format": "Indtast de otte cifre fra mailen.",
+        "no-code": "Der er ingen åben kode til dette domæne. Bed om en ny.",
+        "code-expired": "Den kode er udløbet. Bed om en ny.",
+        "code-wrong": "Den kode er ikke korrekt.",
+        "code-locked": "For mange forkerte koder. Koden er låst. Bed om en ny.",
+        "code-wrong-paused": "Den kode er ikke korrekt. Der er indtastet for mange forkerte koder til dette domæne, så postkassekoder er sat på pause.",
+        "mailbox-paused": "Der blev ikke sendt nogen kode: postkassekoder for dette domæne er sat på pause.",
+        "code-paused": "Koden blev ikke tjekket: postkassekoder for dette domæne er sat på pause.",
+        "mailbox-off": "Der blev ikke sendt nogen kode: postkassekoder er slået fra for dette domæne.",
+        "code-off": "Koden blev ikke tjekket: postkassekoder er slået fra for dette domæne.",
+        "mailbox-owner": "Kun en bekræftet ejer af dette domæne, eller vores medarbejdere, kan slå postkassekoder fra eller til.",
+        "mailbox-staff-off": "Vores medarbejdere har slået postkassekoder fra for dette domæne. Kontakt support for at slå dem til igen.",
+        "open": "En underskrevet tilladelse for dette domæne venter allerede på gennemgang.",
+        "cap": "Der er uploadet flere dokumenter for dette domæne i dag. Prøv igen i morgen.",
+        "confirm": "Sæt kryds i feltet for at bekræfte, at underskriveren må give tilladelse til test.",
+        "doc-missing": "Vælg det underskrevne dokument, der skal uploades.",
+        "doc-size": "Dokumentet er større end 10 MB.",
+        "doc-type": "Upload det underskrevne dokument som en PDF-, PNG- eller JPG-fil.",
+        "signer-name": "Indtast underskriverens fulde navn.",
+        "signer-title": "Indtast underskriverens stillingsbetegnelse.",
+        "signer-organisation": "Indtast den organisation, underskriveren skriver under for.",
+        "signer-email": "Indtast én arbejdsmailadresse for underskriveren.",
+        "signer-phone": "Indtast et telefonnummer for underskriveren, cifre med et valgfrit + foran.",
+        "upload": "Uploaden kunne ikke læses. Prøv igen.",
+        "origin": "Den forespørgsel kom ikke fra dette site.",
+        "generic": "Det lykkedes ikke. Prøv igen."
+      },
+      "notices": {
+        "added": "Domæne tilføjet. Vælg, hvordan du vil bevise kontrol.",
+        "exists": "Dette domæne er allerede på din konto.",
+        "verified": "Domæne bekræftet. Du kan vælge det i en ny test.",
+        "verified-resumed": "Domæne bekræftet. Alle test, der ventede på dette bevis, er tilbage i køen på deres gamle plads.",
+        "sent": "Koden er på vej. Den udløber efter 15 minutter.",
+        "queued": "Koden er sat i kø, men vores mailudbyder har ikke accepteret den endnu. Er den ikke kommet om et par minutter, så bed om en ny.",
+        "submitted": "Dokument modtaget. Vores medarbejdere gennemgår det, og du får en notifikation og en mail, når der er truffet en afgørelse.",
+        "switched-off": "Postkassekoder er slået fra for dette domæne. Ingen får en kode til det, på nogen konto, før du slår dem til igen.",
+        "switched-on": "Postkassekoder er slået til igen for dette domæne.",
+        "removed": "Domæne fjernet. Vi gemmer dets ejerskabsbeviser og tilladelserne for tidligere test. Du kan tilføje det igen når som helst."
+      },
+      "methods": {
+        "dns": "DNS-post",
+        "file": "Fil på sitet",
+        "meta": "Meta-tag",
+        "email": "Rollepostkasse",
+        "manual": "Underskrevet tilladelse",
+        "dev": "Lokal udvikling",
+        "unknown": "Ukendt metode"
+      },
+      "phrases": {
+        "dns": "en DNS-post",
+        "file": "en fil på sitet",
+        "meta": "et meta-tag",
+        "email": "en rollepostkasse",
+        "manual": "en underskrevet tilladelse",
+        "dev": "den lokale udviklingskontakt",
+        "unknown": "en ukendt metode"
+      },
+      "state": {
+        "verified": "Bekræftet",
+        "pending": "Ikke bekræftet",
+        "review": "Under gennemgang",
+        "rejected": "Afvist",
+        "expired": "Udløbet",
+        "revoked": "Trukket tilbage",
+        "removed": "Fjernet"
+      },
+      "eyebrow": "Ejerskab",
+      "title": "Dine domæner.",
+      "intro": "Vi tester kun det, du beviser er dit. Bevis kontrol over et domæne én gang, med en DNS-post, en fil på sitet, et meta-tag, en rollepostkasse eller en underskrevet tilladelse. Et bevis gælder i 90 dage.",
+      "explainer": {
+        "title": "Fem måder at bevise kontrol på",
+        "dns": "Tilføj en TXT-post på _hackmywebsite.<dit domæne>. Bedst, hvis du administrerer DNS. Ændringer kan tage et stykke tid om at slå igennem.",
+        "file": "Server en lille tekstfil på /.well-known/hackmywebsite-verification.txt. Bedst, hvis du kan udgive på sitet.",
+        "meta": "Sæt ét meta-tag i forsidens head. Bedst, hvis du kan redigere sideskabelonen, men ikke serveren.",
+        "email": "Vi mailer en ottecifret kode til en rollepostkasse på domænet, som security@ eller admin@. Koden udløber efter 15 minutter.",
+        "manual": "Upload en underskrevet erklæring, når de andre måder ikke er mulige. Vores medarbejdere bekræfter underskriveren, før de godkender den.",
+        "note": "Hvorfor vi spørger: at teste et site, du ikke har kontrol over, er et angreb, ikke en test. Ét bevis er nok. Det dækker præcis det hostnavn og dets www-form; andre subdomæner er separate domæner. Værdien, der skal offentliggøres, ændrer sig ikke af sig selv, så du kan altid vende tilbage til den. Lad en DNS-post, fil eller et meta-tag blive: vi kigger efter det igen, når en test starter."
+      },
+      "listLabel": "Domæner på din konto",
+      "emptyTitle": "Ingen domæner endnu",
+      "emptyText": "Tilføj det domæne, du vil have testet. Derefter vælger du, hvordan du vil bevise kontrol.",
+      "validUntil": "{method} · gyldigt til {date}",
+      "daysLeft": "({count, plural, one {# dag} other {# dage}} tilbage)",
+      "expiredOn": "Udløb den {date}. Bekræft igen for at starte nye test.",
+      "expired": "Udløbet. Bekræft igen for at starte nye test.",
+      "revoked": "Trukket tilbage af vores medarbejdere. Du kan bekræfte igen.",
+      "inReview": "Underskrevet tilladelse venter på gennemgang.",
+      "notVerified": "Ikke bekræftet endnu.",
+      "waitingRuns": "{count, plural, one {# test venter} other {# test venter}} på, at dette domæne bekræftes igen.",
+      "proofAndRenewal": "Bevis og fornyelse",
+      "verifyThis": "Bekræft dette domæne",
+      "verifyAgain": "Bekræft igen",
+      "addTitle": "Tilføj et domæne",
+      "domainOrUrl": "Domæne eller URL",
+      "addButton": "Tilføj domæne",
+      "addNote": "At tilføje et domæne starter ingenting. Vi accepterer kun offentlige domænenavne: ingen IP-adresser, ingen interne navne, ingen offentlige eller militære domæner.",
+      "openAssessment": "Åbn testen",
+      "assessmentN": "Test {n}",
+      "checkNow": "Tjek nu",
+      "lastCheck": "Tjekket {count, plural, one {# gang} other {# gange}}. Seneste resultat: {result}",
+      "received": "Hvad vi modtog: {detail}",
+      "evidence": {
+        "dns": "TXT-posten {name} indeholdt din værdi.",
+        "file": "Filen på {url} indeholdt din værdi.",
+        "meta": "Forsiden på {url} havde dit meta-tag i sit head.",
+        "email": "Koden, vi mailede til {mailbox}, blev indtastet.",
+        "manual": "Underskrevet af {name}, {title} hos {organisation}, og godkendt af vores medarbejdere.",
+        "dev": "Accepteret uden bevis på et lokalt udviklingssystem.",
+        "yourSite": "dit site",
+        "aRoleMailbox": "en rollepostkasse",
+        "theSigner": "underskriveren"
+      },
+      "panel": {
+        "label": "Bekræftelse af {host}",
+        "domain": "Domæne",
+        "proven": "Bevist med {phrase}. Gyldigt til {date}. Dækker {host} og www.{host}.",
+        "expiredOn": "Bekræftelsen udløb den {date}. Nye test for dette domæne kan ikke starte, før du bekræfter det igen.",
+        "expired": "Bekræftelsen er udløbet. Nye test for dette domæne kan ikke starte, før du bekræfter det igen.",
+        "revokedReason": "Vores medarbejdere har trukket bekræftelsen tilbage. Årsag: {reason} Du kan bekræfte domænet igen nedenfor.",
+        "revoked": "Vores medarbejdere har trukket bekræftelsen tilbage. Du kan bekræfte domænet igen nedenfor.",
+        "manualOpen": "Din underskrevne tilladelse venter på gennemgang. Du kan også bruge en anden metode imens.",
+        "notVerified": "Ikke bekræftet endnu. Vælg én metode nedenfor. Ét bevis er nok.",
+        "chooseMethod": "Vælg en metode",
+        "fresh90": "Et nyt bevis giver 90 nye dage fra den dag, det lykkes.",
+        "methods": "Bekræftelsesmetoder"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# test for dette domæne venter på et gyldigt bevis. Bekræft domænet, så vender den tilbage til sin plads i køen.} other {# test for dette domæne venter på et gyldigt bevis. Bekræft domænet, så vender de tilbage til deres plads i køen.}} En kørsel, der venter længere end {days} dage, annulleres, og der trækkes intet for den.",
+        "resumed": "{count, plural, one {# test, der ventede på dette bevis, er tilbage i køen på sin gamle plads.} other {# test, der ventede på dette bevis, er tilbage i køen på deres gamle plads.}}",
+        "cancelled": "{count, plural, one {# test for dette domæne blev annulleret, da bekræftelsen blev trukket tilbage. Der blev ikke trukket noget, og det reserverede beløb er tilbage på din saldo.} other {# test for dette domæne blev annulleret, da bekræftelsen blev trukket tilbage. Der blev ikke trukket noget, og de reserverede beløb er tilbage på din saldo.}}",
+        "stopping": "{count, plural, one {# test, der kørte, da bekræftelsen blev trukket tilbage, bliver stoppet. Der trækkes intet for den, og det reserverede beløb går tilbage til din saldo, når den er stoppet.} other {# test, der kørte, da bekræftelsen blev trukket tilbage, bliver stoppet. Der trækkes intet for dem, og de reserverede beløb går tilbage til din saldo, når de er stoppet.}}"
+      },
+      "proof": {
+        "title": "Registreret bevis",
+        "method": "Metode",
+        "verified": "Bekræftet",
+        "validUntil": "Gyldigt til",
+        "account": "Konto",
+        "covers": "Dækker",
+        "coversValue": "{host} og www.{host}",
+        "reference": "Reference",
+        "givenUp": "Opgivet den {date}, da domænet blev fjernet fra din konto.",
+        "withdrawn": "Trukket tilbage af vores medarbejdere den {date}."
+      },
+      "dns": {
+        "intro": "Tilføj denne TXT-post der, hvor du administrerer DNS for {host}.",
+        "type": "Type",
+        "name": "Navn",
+        "value": "Værdi",
+        "noteBefore": "Nogle udbydere tilføjer selv domænet. I så fald skal du kun indtaste",
+        "noteAfter": "som navn. DNS-ændringer kan tage et stykke tid om at slå igennem. Værdien ændrer sig aldrig af sig selv, så du kan forlade siden og tjekke igen senere. Lad posten blive: vi kigger efter den igen, når en test starter."
+      },
+      "file": {
+        "intro": "Opret en tekstfil, der indeholder præcis denne linje:",
+        "serve": "og server den over HTTPS på denne adresse:",
+        "note": "Adressen skal svare med status 200. Vi følger en viderestilling til www-formen af samme host og ingen anden viderestilling. Når {host} slet ikke svarer over HTTPS, henter vi filen fra www.{host} i stedet. Lad filen blive: vi henter den igen, når en test starter."
+      },
+      "meta": {
+        "intro": "Tilføj dette tag i head på forsiden på {url}",
+        "note": "Tagget skal stå i selve head. Et tag i sidens body, i en kommentar eller i et script tæller ikke. Når {host} slet ikke svarer over HTTPS, læser vi forsiden på www.{host} i stedet. Lad det blive: vi henter siden igen, når en test starter."
+      },
+      "email": {
+        "offStaff": "Vores medarbejdere har slået postkassekoder fra for {host}. Ingen får en kode til dette domæne, på nogen konto. Bekræft med DNS, en fil eller et meta-tag i stedet.",
+        "offOwner": "Postkassekoder er slået fra for {host}. Ingen får en kode til dette domæne, på nogen konto, før en bekræftet ejer slår dem til igen. Bekræft med DNS, en fil eller et meta-tag i stedet.",
+        "paused": "Postkassekoder er sat på pause indtil {time}. Bekræft med DNS, en fil eller et meta-tag i stedet.",
+        "pauseEnds": "Pausen slutter den {date}.",
+        "intro": "Vi mailer en ottecifret kode til én rollepostkasse på {host}: {mailboxes}. Ingen anden adresse kan modtage den. Mailen nævner din konto ({account}) og siger, at koden giver tilladelse til sikkerhedstest af {host}.",
+        "send": "Send kode",
+        "codeSent": "En kode blev sendt til {mailbox} den {sent}. Den udløber den {expires}. {used} af {max} forsøg brugt.",
+        "theMailbox": "postkassen",
+        "rules": "En kode udløber efter {ttl} minutter og låses efter {max} forkerte forsøg. En ny kode erstatter den forrige. {wrong} forkerte koder for dette domæne inden for 24 timer, på en hvilken som helst konto, sætter postkassekoder på pause i {pause} minutter.",
+        "codeLabel": "Kode fra mailen",
+        "verify": "Bekræft",
+        "switchTitle": "Postkassekoder for dette domæne",
+        "switchOffText": "Som bekræftet ejer kan du slå postkassekoder fra for {host}. Så får ingen en kode til dette domæne, på nogen konto, før du slår dem til igen. En DNS-post, en fil og et meta-tag virker fortsat.",
+        "switchOff": "Slå postkassekoder fra",
+        "switchedOffOwner": "Slået fra den {date}. Når du slår dem til igen, kan enhver konto, der har {host}, igen bede om en kode inden for de sædvanlige grænser.",
+        "switchOn": "Slå postkassekoder til",
+        "switchedOffStaff": "Slået fra af vores medarbejdere den {date}. Kun vores medarbejdere kan slå dem til igen: kontakt support."
+      },
+      "manual": {
+        "intro": "Til hosts, hvor en DNS-post, en fil og en rollepostkasse ikke er mulige. En person, der må give tilladelse til sikkerhedstest af {host}, underskriver en erklæring, du uploader den, og vores medarbejdere bekræfter underskriveren via en separat kanal, før de træffer en afgørelse. Det tager længere tid end de andre metoder.",
+        "waiting": "Venter på gennemgang",
+        "uploaded": "Uploadet den {date}: {file} ({size}), underskrevet af {signer}. Du får en notifikation og en mail, når der er truffet en afgørelse.",
+        "rejected": "Det seneste dokument blev ikke accepteret",
+        "download": "Download erklæringen",
+        "downloadAfter": "for {host}. Den nævner din konto og har en reference, der hører til dette domæne.",
+        "step2": "Få den underskrevet af en person, der må give tilladelse til test, med navn, titel, organisation, arbejdsmail og telefon.",
+        "step3": "Upload en scanning eller et foto af den underskrevne erklæring (PDF, PNG eller JPG, højst 10 MB) med de samme oplysninger.",
+        "signerName": "Underskriverens navn",
+        "signerTitle": "Stillingsbetegnelse",
+        "organisation": "Organisation",
+        "signerEmail": "Underskriverens arbejdsmail",
+        "signerPhone": "Underskriverens telefon",
+        "document": "Underskrevet erklæring",
+        "confirm": "Jeg bekræfter, at underskriveren må give tilladelse til sikkerhedstest af {host}, og jeg forstår, at jeres medarbejdere vil kontakte underskriveren for at tjekke dette.",
+        "upload": "Upload til gennemgang"
+      },
+      "devVerify": "Bekræft uden bevis (kun lokal udvikling)",
+      "remove": {
+        "title": "Fjern dette domæne",
+        "offer": "Fjern {host} fra din konto, når du ikke længere har brug for det. Du bliver bedt om at bekræfte først. Det, der er bevist og godkendt, forbliver registreret.",
+        "button": "Fjern domæne",
+        "blocked": "{count, plural, one {{host} kan ikke fjernes, mens # test for det er i kø, kører eller venter på et bevis. Annuller den, eller vent til den er færdig, og fjern så domænet.} other {{host} kan ikke fjernes, mens # test for det er i kø, kører eller venter på et bevis. Annuller dem, eller vent til de er færdige, og fjern så domænet.}}",
+        "keep": "Behold domænet",
+        "confirmButton": "Fjern {host}",
+        "confirmTitle": "Fjern {host} fra din konto?",
+        "confirmText": "Domænet forsvinder fra din liste og frigør sin plads: en konto kan have {max} domæner. Dets bekræftelse slutter nu, så der kan ikke startes en ny test for det. Vi gemmer ejerskabsbeviserne og tilladelserne for tidligere test, fordi de viser, hvem der tillod hvilken test. Du kan tilføje domænet igen senere og bekræfte det igen, med en ny værdi at offentliggøre."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "AFVENTER BEKRÆFTELSE",
+      "QUEUED": "I KØ",
+      "RUNNING": "KØRER",
+      "REPORTING": "RAPPORTERER",
+      "COMPLETE": "FÆRDIG",
+      "PARTIAL": "DELVIS",
+      "INCONCLUSIVE": "UAFKLARET",
+      "FAILED": "FEJLET",
+      "CANCELLED": "ANNULLERET",
+      "REFUNDED": "REFUNDERET"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Bekræft et domæne",
+          "text": "Bevis, at du har kontrol over sitet, med en DNS-post, en fil, et meta-tag, en rollepostkasse eller en underskrevet tilladelse. Ét bevis er nok."
+        },
+        "key": {
+          "title": "Opret din rapportadgangssætning",
+          "text": "Din endelige rapport forsegles med denne nøgle. Uden den kan ingen åbne rapporten, heller ikke vi."
+        },
+        "start": {
+          "title": "Start en test",
+          "text": "Vælg en dybde og et budgetloft. Du får statusopdateringer, mens agenterne arbejder."
+        }
+      },
+      "overview": "Oversigt",
+      "welcome": "Velkommen tilbage, {name}.",
+      "welcomeAnon": "Velkommen tilbage.",
+      "intro": "Din saldo, dine bekræftede domæner og dine test ét sted.",
+      "introNew": " Ny her? Trinene nedenfor får din første kørsel i gang.",
+      "startAssessment": "Start en test",
+      "stats": {
+        "available": "Tilgængelig saldo",
+        "held": "{amount} reserveret",
+        "noHold": "Intet reserveret",
+        "domains": "Bekræftede domæner",
+        "domainsNote": "ejerskabsbevis registreret",
+        "completed": "Færdige kørsler",
+        "completedNote": "endelige rapporter tilgængelige",
+        "active": "Aktive test",
+        "activeNote": "i kø eller kører"
+      },
+      "recent": "Seneste test",
+      "recentNote": "Statusopdateringer og forseglede rapporter.",
+      "viewAll": "Se alle",
+      "empty": "Ingen test endnu",
+      "emptyBody": "Bekræft et domæne, og vælg derefter en Hurtig scanning, en Pentest eller en Deep-test. Testen starter fra din saldo, eller du betaler for den ved betalingen.",
+      "choosePackage": "Vælg en pakke",
+      "freeRetest": "gratis gentest",
+      "briefings": "{count, plural, one {# statusopdatering} other {# statusopdateringer}}",
+      "notifications": "Notifikationer",
+      "all": "Alle",
+      "noNotifications": "Intet endnu. Vi giver dig besked, når en kørsel starter, og når en statusopdatering er klar.",
+      "gettingStarted": "Kom i gang",
+      "gettingStartedBody": "Tre trin fra tilmelding til en forseglet rapport. Vi tester kun det, du beviser er dit, og kun du kan åbne den endelige rapport.",
+      "doneOf": "{done} af {total} færdige",
+      "step": "Trin {n}",
+      "stepDone": " · færdig",
+      "stepNext": " · næste",
+      "doNow": "Gør det nu",
+      "open": "Åbn"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "stop anmodet",
+        "held": "sat på pause til gennemgang",
+        "parked": "bekræft domænet igen",
+        "blockedKey": "opret en rapportadgangssætning for at starte",
+        "blockedProof": "tjekker domænebeviset",
+        "position": "nummer {position} af {total}",
+        "offline": "{place} · scanner offline",
+        "eta": "{place} · starter om cirka {eta}",
+        "next": "{place} · starter som den næste"
+      },
+      "eyebrow": "Test",
+      "title": "Alle kørsler, ét sted.",
+      "intro": "Køplads, live-fund og forseglede rapporter. Åbn en kørsel for at følge sværmen, mens den arbejder.",
+      "new": "Ny test",
+      "explainer": {
+        "title": "Hvad der sker med en kørsel",
+        "queued": {
+          "title": "I kø",
+          "text": "Venter på en worker, først til mølle. Du ser din plads og et forventet starttidspunkt, og vi giver besked, når den starter første gang."
+        },
+        "running": {
+          "title": "Kører",
+          "text": "Agenterne kortlægger, undersøger og beviser. Du får en statusopdatering, hver gang en del af budgettet er brugt."
+        },
+        "reporting": {
+          "title": "Rapporterer",
+          "text": "Fundene tjekkes mod beviserne, derefter skrives rapporten og forsegles med din nøgle."
+        },
+        "complete": {
+          "title": "Færdig",
+          "text": "Vi e-mailer en leveringskode, der gælder i 48 timer. Rapporten for en Deep-test frigives først, når en person fra vores team har gennemgået fundene."
+        }
+      },
+      "empty": "Ingen test endnu",
+      "emptyBody": "Indbetal saldo, bekræft et domæne, og opret en rapportadgangssætning for at starte. Nysgerrig efter, hvad du får? Læs eksempelrapporten først.",
+      "start": "Start en test",
+      "sampleReport": "Eksempelrapport",
+      "col": {
+        "target": "Mål",
+        "depth": "Dybde",
+        "budget": "Budget",
+        "updates": "Opdateringer",
+        "status": "Status",
+        "started": "Startet"
+      },
+      "freeRetest": "gratis gentest",
+      "notStarted": "ikke startet"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Vælg en pakke.",
+        "consent": "Sæt kryds i tilladelsesfeltet for at sætte testen i kø.",
+        "consent-deep": "En Deep-test kræver dit udtrykkelige samtykke til test, der ændrer data. Sæt også kryds i det andet felt.",
+        "statement": "Tilladelsesteksten blev opdateret, mens denne side var åben. Læs den igen, og bekræft.",
+        "balance": "Din tilgængelige saldo dækker ikke længere denne pakke. Vælg den igen for at betale for den ved betalingen.",
+        "domain": "Vælg et af dine bekræftede domæner.",
+        "expired": "Ejerskabsbeviset for dette domæne er udløbet. Bekræft domænet igen først.",
+        "key": "Opret først en rapportadgangssætning. Den endelige rapport forsegles med den.",
+        "hold": "Denne konto er under gennemgang. Du kan ikke sætte en ny test i kø, før gennemgangen er afsluttet.",
+        "hold-domain": "Dette domæne er under gennemgang. Du kan ikke sætte en ny test i kø for det, før gennemgangen er afsluttet.",
+        "rate": "For mange testforsøg. Prøv igen senere.",
+        "failed": "Testen kunne ikke sættes i kø, og intet blev reserveret. Prøv igen.",
+        "checkout": "Vi kunne ikke starte betalingen. Der blev ikke trukket noget. Prøv igen om et øjeblik.",
+        "payments": "Betalinger er ikke tilgængelige lige nu. Der blev ikke trukket noget.",
+        "deletion": "Din konto er planlagt til sletning, så der kan ikke sættes en ny test i kø. Annuller først sletningen på siden Konto.",
+        "generic": "Tjek formularen, og prøv igen."
+      },
+      "ready": "klar",
+      "needed": "mangler",
+      "eyebrow": "Ny test",
+      "title": "Vælg en pakke.",
+      "intro": "Én fast pris pr. test, ekskl. moms. Når din saldo dækker prisen, starter testen fra den. Ellers betaler du for testen ved betalingen, og den starter, så snart betalingen er bekræftet, med sin egen faktura. Den endelige rapport forsegles med din nøgle.",
+      "seeReport": "Se, hvordan en rapport ser ud.",
+      "reviewBody": "Test, du satte i kø før, beholder deres plads i køen og deres reservation, mens de venter, og der trækkes intet for dem imens. Spørgsmål om gennemgangen:",
+      "needsTwo": "Der skal to ting til, før en test kan starte. Begge beskytter dig: domænetjekket sikrer, at ingen kan rette sværmen mod et site, der ikke er deres, og rapportadgangssætningen betyder, at kun du kan åbne den endelige rapport.",
+      "reqDomain": {
+        "title": "Bekræftet domæne",
+        "text": "Et mål kræver et domæne med et gyldigt ejerskabsbevis.",
+        "action": "Bekræft et domæne"
+      },
+      "reqKey": {
+        "title": "Rapportadgangssætning",
+        "text": "Rapporten forsegles med din nøgle, før den gemmes. Uden en nøgle er der intet at forsegle den med.",
+        "action": "Opret en adgangssætning"
+      },
+      "target": "1. Mål",
+      "targetNote": "Kun domæner med et gyldigt ejerskabsbevis vises. Beviset tjekkes igen, når kørslen starter, så lad DNS-posten, filen eller meta-tagget blive, til kørslen er færdig.",
+      "domainReviewed": "Under gennemgang. Ingen ny test for dette domæne, før gennemgangen er afsluttet.",
+      "proofUntil": "bevis gyldigt til {date}",
+      "furtherNotice": "indtil videre",
+      "package": "2. Pakke",
+      "balance": "Din saldo: {amount} tilgængelig",
+      "packageNote1": "Hurtig scanning kortlægger sitet og tjekker det med læsende forespørgsler. Pentest kører hele sværmen uden at ændre data. Deep-testen må også bevise konsekvens ved at ændre objekter, den selv opretter, kun med dit udtrykkelige samtykke. Priserne er ekskl. moms; hvor der skal betales moms, lægger Stripe den til ved betalingen.",
+      "packageNote2": "En færdig test koster sin pris, et rent resultat højst €50. En test, der slutter tidligt, eller som du stopper, koster det udførte arbejde, op til prisen. Det, en kørsel ikke bruger, bliver på din saldo, så længe kreditten gælder. Saldosiden viser datoerne.",
+      "packageNote3": "En Pentest og en Deep-test inkluderer én gratis gentest af samme domæne i samme pakke, som startes fra siden for den færdige test inden for {days} dage efter, at den er færdig. Gentesten reserverer intet og koster intet.",
+      "usually": "Normalt {typical}, når den er startet",
+      "quote": "Bed om et tilbud",
+      "fifo": "Kørsler håndteres efter først til mølle.",
+      "nothingWaiting": "Intet venter lige nu.",
+      "waiting": "{count, plural, one {# kørsel er} other {# kørsler er}} foran en ny lige nu.",
+      "afterQueue": "Når du har sat den i kø, viser kørselssiden din plads og et forventet starttidspunkt.",
+      "authorization": "3. Tilladelse",
+      "authorizationNote": "Vi gemmer denne tilladelse med hver kørsel: hvem der gav den, hvornår, og for hvilket domæne og hvilken pakke.",
+      "fromBalance": "Start med {price} fra din saldo",
+      "pay": "Betal {price}, og start",
+      "noPayments": "Betalinger er ikke tilgængelige lige nu. En pakke, som din saldo dækker, kan stadig starte.",
+      "followLive": "Du kan følge kørslen live. Vi giver dig besked, så snart den starter."
+    },
+    "orders": {
+      "all": "Alle test",
+      "eyebrow": "Ordre",
+      "meta": "{price}, ekskl. moms · bestilt {date}",
+      "failedTitle": "Testen kunne ikke starte.",
+      "failedBody": "Din betaling på {price} står på din saldo. {reason} Når det er løst, så start testen igen fra Ny test: den starter så fra din saldo, og du betaler ikke igen.",
+      "newAssessment": "Ny test",
+      "cancelledTitle": "Betalingen blev annulleret. Der blev ikke trukket noget.",
+      "cancelledBody": "Der blev ikke sat nogen test i kø. Du kan vælge en pakke igen, når du vil.",
+      "paidTitle": "Din betaling på {price} er modtaget. Testen sættes i kø.",
+      "paidRefresh": "Denne side opdaterer sig selv og fører dig til kørslen, så snart den er i kø.",
+      "paidSlow": "Det tager længere tid, end det burde. Du får en notifikation, så snart testen er i kø, og betalingen er sikker på din saldo imens.",
+      "confirming": "Bekræfter din betaling hos betalingsudbyderen. Denne side opdaterer sig selv.",
+      "stillWaiting": "Vi venter stadig på, at betalingsudbyderen bekræfter denne betaling. Du får en notifikation, så snart testen er i kø. Der trækkes intet, før betalingen er bekræftet.",
+      "finish": "Gennemfør betalingen",
+      "notPaid": "Denne ordre er ikke betalt endnu. Der blev ikke trukket noget."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "AFVENTER BEKRÆFTELSE",
+      "QUEUED": "I KØ",
+      "RUNNING": "KØRER",
+      "REPORTING": "RAPPORTERER",
+      "COMPLETE": "FÆRDIG",
+      "PARTIAL": "DELVIS",
+      "INCONCLUSIVE": "UAFKLARET",
+      "FAILED": "FEJLET",
+      "CANCELLED": "ANNULLERET",
+      "REFUNDED": "REFUNDERET"
+    },
+    "run": {
+      "measured": {
+        "none": "Målt kilde: ikke målt.",
+        "label": "Målt kilde:",
+        "matches": "(svarer til den adresse, der er tildelt denne kørsel).",
+        "mismatch": "(ikke den adresse, der er tildelt denne kørsel, så et sikkerhedstjek stoppede kørslen).",
+        "unassigned": "(der blev ikke tildelt nogen adresse til denne kørsel)."
+      },
+      "allowlist": {
+        "and": " og ",
+        "comma": ", ",
+        "noneBefore": "Det adresseområde, vores scanninger kommer fra, offentliggøres på",
+        "noneLink": "siden om misbrug",
+        "noneAfter": "før den første rigtige test starter. Indtil da er der intet at tillade.",
+        "originRun": "Vores scanninger for denne kørsel kommer fra ",
+        "origin": "Vores scanninger kommer fra ",
+        "allowlistRun": ". Tillad {count, plural, one {dette område} other {disse områder}} i din firewall eller WAF.",
+        "allowlist": ". Tillad {count, plural, one {dette område} other {disse områder}} i din firewall eller WAF, før du sætter testen i kø, så den ikke bliver afbrudt.",
+        "usesBefore": "Denne kørsel bruger ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Ekspertgennemgang",
+        "chipAhead": "Efter kørslen",
+        "chipWaiting": "Under gennemgang",
+        "chipReleased": "Frigivet",
+        "ahead": "Når denne Deep-test slutter med en rapport, gennemgår en person fra vores team hvert fund, før rapporten frigives til dig. Du får en besked, når den frigives.",
+        "waiting": "En person fra vores team gennemgår fundene i denne Deep-test, før rapporten frigives til dig. Du får en besked, når rapporten frigives, med koden til at åbne den.",
+        "releasedOn": "En person fra vores team har gennemgået fundene i denne Deep-test og frigav rapporten den {date}. Vil du gå den igennem sammen med os?",
+        "released": "En person fra vores team har gennemgået fundene i denne Deep-test og frigivet rapporten. Vil du gå den igennem sammen med os?",
+        "call": "Planlæg et opkald om denne rapport"
+      },
+      "retest": {
+        "title": "Gratis gentest",
+        "chipIncluded": "Inkluderet",
+        "chipUsed": "Brugt",
+        "chipExpired": "Udløbet",
+        "moment": "{day} kl. {time} UTC",
+        "test": "test",
+        "of": "Dette er den gratis gentest af din {test} af {host}. Der reserveres og trækkes intet for den, heller ikke hvis den annulleres eller slutter tidligt, og det er den ene gentest af den test.",
+        "ofCompleted": "Dette er den gratis gentest af din {test} af {host}, der blev færdig den {date}. Der reserveres og trækkes intet for den, heller ikke hvis den annulleres eller slutter tidligt, og det er den ene gentest af den test.",
+        "openOriginal": "Åbn den test, den gentester",
+        "used": "Den ene gratis gentest af denne test blev startet den {date}. En test har én gentest, også hvis den annulleres eller slutter tidligt.",
+        "openRetest": "Åbn gentesten",
+        "expired": "Den gratis gentest af denne test kunne startes indtil {until}. En ny test af {host} startes fra Ny test, til prisen for dens pakke.",
+        "available": "Én gratis gentest er inkluderet i denne {test}: samme pakke på {host} én gang til, for eksempel for at tjekke dine rettelser. Der reserveres intet, og der trækkes intet. Start den før {until}. Den kræver igen et gyldigt ejerskabsbevis for domænet og din tilladelse, og det er den ene gentest af denne test.",
+        "blockedDomain": "Bekræft {host} igen for at starte gentesten: domænets ejerskabsbevis er ikke gyldigt nu.",
+        "verifyDomain": "Bekræft et domæne",
+        "blockedKey": "Opret en rapportadgangssætning for at starte gentesten: dens rapport forsegles med din nøgle.",
+        "setPassphrase": "Opret en adgangssætning",
+        "start": "Start den gratis gentest",
+        "errors": {
+          "consent": "Sæt kryds i tilladelsesfeltet for at starte gentesten.",
+          "consent-deep": "En Deep-gentest kræver dit udtrykkelige samtykke til test, der ændrer data. Sæt også kryds i det andet felt.",
+          "statement": "Tilladelsesteksten blev opdateret, mens denne side var åben. Læs den igen, og bekræft.",
+          "rate": "For mange forsøg. Prøv igen senere.",
+          "expired": "Dagene til den gratis gentest af denne test er gået.",
+          "not-included": "Denne test har ingen gratis gentest.",
+          "not-complete": "Den gratis gentest kan starte, når denne test er færdig.",
+          "domain": "Domænet for denne test er ikke længere bekræftet på din konto. Bekræft det igen først.",
+          "domain-expired": "Ejerskabsbeviset for dette domæne er udløbet. Bekræft domænet igen først.",
+          "hold": "Denne konto er under gennemgang. Du kan ikke starte en gentest, før gennemgangen er afsluttet.",
+          "hold-domain": "Dette domæne er under gennemgang. Du kan ikke starte en gentest for det, før gennemgangen er afsluttet.",
+          "key": "Opret først en rapportadgangssætning. Den endelige rapport forsegles med den.",
+          "deletion": "Din konto er planlagt til sletning, så ingen gentest kan starte. Annuller først sletningen på siden Konto.",
+          "failed": "Gentesten kunne ikke sættes i kø, og den er stadig tilgængelig. Prøv igen.",
+          "unknown": "Gentesten kunne ikke starte. Tjek siden, og prøv igen."
+        }
+      },
+      "stopSentence": {
+        "hold": "Denne kørsel sættes på pause til gennemgang hos vores misbrugsafdeling. Scanneren får besked på at stoppe, og kørslen venter i køen, til gennemgangen er afsluttet. Det afbrudte forsøg koster intet.",
+        "stall": "Scanneren viste ingen fremdrift og får besked på at stoppe. Kørslen går tilbage i køen og forsøges igen. Det afbrudte forsøg koster intet.",
+        "timeout": "Denne kørsel har overskredet sin tidsgrænse og får besked på at stoppe. Afleverer scanneren en rapport i tide, får du et delvist resultat, ellers slutter kørslen uden beregning.",
+        "other": "Der blev anmodet om et stop. Workeren får besked på at stoppe, og kørslen slutter inden for ti minutter."
+      },
+      "status": {
+        "heldRetest": "Denne gentest er sat på pause til gennemgang hos vores misbrugsafdeling. Den koster intet, mens den venter.",
+        "held": "Denne kørsel er sat på pause til gennemgang hos vores misbrugsafdeling. Den beholder sin reservation og koster intet, mens den venter.",
+        "queued": "Venter på en worker. Du får en notifikation, når den starter.",
+        "queuedAgain": "Venter på en worker. Kørslen blev afbrudt og starter forfra, når det er dens tur.",
+        "pending": "Denne kørsel venter på et nyt ejerskabsbevis for sit domæne. Bekræft domænet igen, så får den sin plads i køen tilbage.",
+        "running": "Sværmen kører. Statusopdateringer vises nedenfor, efterhånden som testen skrider frem.",
+        "reporting": "Scanningen er færdig. Fundene tjekkes mod beviserne, og rapporten skrives og forsegles med din nøgle.",
+        "completeReview": "Den endelige rapport er forseglet. En person fra vores team gennemgår fundene, før rapporten frigives til dig, og du får en besked, når den frigives.",
+        "complete": "Den endelige rapport er forseglet. En kode og et link til at åbne den er sendt til dig via e-mail.",
+        "partialReview": "Kørslen sluttede tidligt med et delvist resultat. Rapporten dækker det, der blev testet, og er forseglet. En person fra vores team gennemgår fundene, før rapporten frigives til dig, og du får en besked, når den frigives.",
+        "partial": "Kørslen sluttede tidligt med et delvist resultat. Rapporten dækker det, der blev testet. Den er forseglet, og en kode og et link til at åbne den er sendt til dig via e-mail.",
+        "cancelledCharged": "Kørslen blev annulleret. Det arbejde, der blev udført før stoppet, er trukket, og resten af reservationen er tilbage på din saldo.",
+        "cancelled": "Kørslen blev annulleret. Der blev ikke trukket noget{back, select, yes {, og reservationen er tilbage på din saldo} other {}}.",
+        "failed": "Kørslen sluttede, før en rapport kunne forsegles. Der blev ikke trukket noget{back, select, yes {, og reservationen er tilbage på din saldo} other {}}.",
+        "inconclusive": "Kørslen sluttede uden et brugbart resultat. Der blev ikke trukket noget{back, select, yes {, og reservationen er tilbage på din saldo} other {}}.",
+        "closed": "Denne kørsel er lukket."
+      },
+      "clean": {
+        "chipReview": "Kredit under gennemgang",
+        "chipDeclined": "Kredit ikke givet",
+        "chipCredited": "Krediteret tilbage",
+        "title": "Rent resultat",
+        "intro": "Dækningen var fuld, og intet på mellem alvorlighed eller højere blev bekræftet. For et rent resultat beholder vi højst {fee} og krediterer resten af beløbet tilbage.",
+        "review": "Kreditten på {credit} er under gennemgang: en kredit over {threshold} tjekkes af vores team, før den tilføjes. Indtil der er truffet en afgørelse, står trækket på {charged} ved magt. Du får en besked, når der er truffet en afgørelse, og du behøver ikke gøre noget.",
+        "declined": "Vi har tjekket dette resultat og har ikke givet kreditten på {credit}, så trækket på {charged} står ved magt. Skriv til {support}, så gennemgår vi det sammen med dig.",
+        "credited": "Vi har krediteret {credit} tilbage til din saldo. Denne kørsel kostede dig {charged}.",
+        "nothing": "Der blev ikke trukket noget for denne kørsel, så der var intet at kreditere tilbage.",
+        "small": "Denne kørsel kostede {charged}, hvilket ikke er mere end det, vi beholder, så der var intet at kreditere tilbage."
+      },
+      "back": "Alle test",
+      "notice": {
+        "reissued": "Der er oprettet en ny leveringskode. Den gamle kode virker ikke længere.",
+        "reissueLimited": "Der blev ikke oprettet en ny kode: grænsen for nye koder pr. time er nået for denne rapport. Kortet under Endelig rapport viser, hvornår den næste er mulig.",
+        "noReport": "Denne kørsel har endnu ingen forseglet rapport.",
+        "cancelDoneRetest": "Gentesten blev annulleret, før den startede. Der blev ikke trukket noget.",
+        "cancelDone": "Testen blev annulleret, før den startede. Der blev ikke trukket noget, og reservationen er tilbage på din saldo.",
+        "cancelRequested": "Stoppet er på vej til workeren. Kørslen slutter, så snart den bekræfter, senest om ti minutter.",
+        "stopped": "Testen er stoppet.",
+        "stoppedCharged": "Det arbejde, der blev udført før stoppet, er trukket, og resten af reservationen er tilbage på din saldo.",
+        "stoppedNothing": "Der blev ikke trukket noget.",
+        "stoppedNothingHold": "Der blev ikke trukket noget, og reservationen er tilbage på din saldo.",
+        "cancelConfirm": "Sæt kryds i feltet for at bekræfte, at du vil stoppe denne test.",
+        "cancelClosed": "Denne kørsel var allerede lukket. Intet blev ændret.",
+        "cancelRate": "For mange anmodninger. Prøv igen om lidt."
+      },
+      "stats": {
+        "package": "Pakke",
+        "mode": "{mode}-tilstand",
+        "price": "Pris",
+        "free": "Gratis",
+        "priceRetest": "gentest inkluderet i en tidligere test",
+        "priceHeld": "reserveret, mens kørslen er åben",
+        "priceReleased": "reservation frigivet",
+        "charged": "Trukket",
+        "chargedRetest": "der trækkes intet for en gentest",
+        "chargedNothing": "intet endnu",
+        "chargedSoFar": "brugt indtil nu",
+        "chargedFinal": "endeligt beløb",
+        "updates": "Statusopdateringer"
+      },
+      "progress": "Fremdrift",
+      "ofCap": "{pct}% af loftet",
+      "queue": {
+        "title": "Kø",
+        "position": "Nummer {position} af {total}",
+        "offline": "Forventet start: ukendt, mens scanneren er offline. Din plads bevares.",
+        "eta": "Forventet start: om {eta}.",
+        "soon": "Forventet start: så snart workeren tager den, som regel inden for et minut.",
+        "fifo": "Køen kører efter først til mølle. Estimatet bygger på, hvor lang tid kørslerne foran din plejer at tage, og det ændrer sig, efterhånden som de bliver færdige. Når den er startet, tager en {test} normalt {typical}.",
+        "bandRun": "Kørsel på {band}",
+        "verify": "Bekræft domænet igen",
+        "setKey": "Opret en rapportadgangssætning"
+      },
+      "explainer": {
+        "title": "Hvad der sker under denne kørsel",
+        "updatesTitle": "Statusopdateringer",
+        "updates": "Ved {thresholds} af budgettet får du en kort opdatering med det, der er fundet indtil nu, her og via e-mail. Statusopdateringer er foreløbige.",
+        "checkedTitle": "Tjekket og forseglet",
+        "checked": "Når scanningen slutter, tjekkes fundene mod beviserne. Rapporten krypteres derefter med din nøgle.",
+        "deliveredTitle": "Leveret kun til dig",
+        "delivered": "Vi e-mailer en kode, der gælder i 48 timer. Du åbner rapporten i din browser med din adgangssætning."
+      },
+      "findings": {
+        "title": "Live-fund",
+        "subtitle": "Titel, endpoint, alvorlighed og status. Beviserne står i den forseglede endelige rapport.",
+        "found": "{count} fundet",
+        "emptyOpen": "Ingen fund endnu. Listen fyldes, efterhånden som sværmen rapporterer dem.",
+        "empty": "Der blev ikke registreret fund for denne kørsel.",
+        "untitled": "Fund uden titel",
+        "noEndpoint": "endpoint ikke registreret"
+      },
+      "updates": {
+        "title": "Statusopdateringer",
+        "subtitle": "Korte opdateringer, hver gang budgettet passerer en grænse.",
+        "empty": "Ingen statusopdatering endnu.",
+        "seq": "Opdatering {seq} af {total}",
+        "meta": "Ved {pct}% af budgettet · {date} · foreløbig"
+      },
+      "target": {
+        "title": "Mål",
+        "domain": "Bekræftet domæne: {host}",
+        "proof": "Ejerskabsbevis gyldigt til {date}",
+        "notRecorded": "ikke registreret",
+        "authorized": "Godkendt af dig den {date}{aggressive, select, yes {, inklusive test, der ændrer data} other {}}. Vi gemmer denne dokumentation sammen med kørslen."
+      },
+      "source": "Hvor scanningen kommer fra",
+      "stop": {
+        "title": "Skal du stoppe?",
+        "first": "{kind, select, cancel {Der blev anmodet om et stop} hold {Denne kørsel sættes på pause til gennemgang} stall {Scanneren fik besked på at stoppe og starte forfra} other {Denne kørsel bliver stoppet}}{hasTime, select, yes { kl. {time}} other {}}.",
+        "second": "{back, select, yes {Den går tilbage i køen} other {Den slutter}}, så snart workeren bekræfter{hasDeadline, select, yes {, senest kl. {deadline}} other {}}.",
+        "waitingRetest": "Denne gentest er ikke startet. Det koster intet at annullere den, og den bruger testens ene gratis gentest.",
+        "waiting": "Denne kørsel er ikke startet. Det koster intet at annullere den, og hele reservationen går tilbage til din saldo.",
+        "workingRetest": "Workeren stopper inden for ti minutter. Det koster intet at stoppe gentesten, og den bruger testens ene gratis gentest.",
+        "working": "Workeren stopper inden for ti minutter. Det udførte arbejde trækkes ({charged} i øjeblikket), og resten af reservationen frigives.",
+        "confirmCancel": "Ja, annuller denne test.",
+        "confirmRetest": "Ja, stop denne gentest.",
+        "confirmStop": "Ja, stop denne test, og træk for det udførte arbejde.",
+        "cancel": "Annuller test",
+        "stop": "Stop test",
+        "questions": "Spørgsmål om denne kørsel? Skriv til",
+        "withId": "med kørsels-id'et."
+      },
+      "again": {
+        "title": "Kør igen?",
+        "body": "Denne kørsel er lukket. En ny test af samme domæne startes fra formularen, med sin egen pakke og pris.",
+        "new": "Ny test"
+      }
+    },
+    "explainer": {
+      "title": "Sådan virker det"
+    },
+    "finalReport": {
+      "title": "Endelig rapport",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} bytes",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Opret rapportadgangssætning",
+      "chip": {
+        "keyMissing": "Rapportnøgle mangler",
+        "noReport": "Ingen rapport",
+        "withdrawn": "Rapport trukket tilbage",
+        "noBundle": "Ingen forseglet rapport",
+        "noCode": "Ingen kode",
+        "active": "Kode aktiv",
+        "expired": "Kode udløbet",
+        "usedUp": "Kode brugt op",
+        "locked": "Kode låst",
+        "review": "Til ekspertgennemgang"
+      },
+      "open": "Rapporten forsegles og leveres, når kørslen er færdig. Vi sender en kode, der gælder i 48 timer, og du dekrypterer den i browseren.",
+      "parked": "Denne kørsel kan ikke starte: rapporten skal forsegles med din rapportnøgle, og denne konto har ingen. Opret en rapportadgangssætning, så starter kørslen af sig selv. Uden en annulleres den efter {days} dage, uden beregning.",
+      "noReport": "Denne kørsel sluttede uden en rapport. En rapport frigives kun for en kørsel, der slutter med et fuldt eller delvist resultat, så der er intet at åbne og ingen kode at bede om.",
+      "withdrawn": "Rapporten for denne kørsel blev trukket tilbage den {date}. Den forseglede fil og dens leveringskoder er slettet, så den kan ikke længere åbnes. Kontakt support, hvis du har spørgsmål om dette.",
+      "demoNoKey": "Kørslen er færdig, men der er ingen rapportnøgle at forsegle rapporten med. Opret en rapportadgangssætning, så forsegler denne forhåndsvisning rapporten med din nye nøgle med det samme.",
+      "noBundle": "Denne kørsel sluttede uden en forseglet rapport. En rapport kan ikke forsegles bagefter, fordi portalen aldrig har en læsbar kopi. Kontakt support med kørsels-id {id}.",
+      "noCode": "Der er ingen leveringskode til denne rapport i øjeblikket. Selve den forseglede rapport er gemt. Bed om en kode nedenfor.",
+      "active": "Koden gælder til {until}. {left} af {max} downloads tilbage. En download er én hentning af den krypterede fil med koden.",
+      "openReport": "Åbn forseglet rapport",
+      "openByMail": "Åbn den med linket i e-mailen, eller bed om en ny kode nedenfor.",
+      "expired": "Den seneste kode udløb den {date}.",
+      "usedUp": "Den seneste kode blev brugt {max} gange, hvilket er grænsen.",
+      "locked": "Den seneste kode blev låst{attempts, select, yes { efter 10 forkerte forsøg} other {}}.",
+      "lockedOn": "Den seneste kode blev låst den {date}{attempts, select, yes { efter 10 forkerte forsøg} other {}}.",
+      "untouched": "Selve den forseglede rapport er urørt. Bed om en ny kode nedenfor.",
+      "mail": {
+        "sent": "Koden blev mailet til {to}.",
+        "pending": "Mailen med koden er ikke sendt endnu. Vi bliver ved med at forsøge at levere den til {to}.",
+        "bounced": "Mailen med koden blev sendt til {to}, men kom retur uden at blive leveret. Kontakt support: en kontos adresse kan ikke ændres i portalen.",
+        "suppressed": "Vi sender ikke mail til {to}: tidligere mail til denne adresse kom retur eller blev afvist. Kontakt support.",
+        "failed": "Mailen med koden kunne ikke sendes til {to}. Bed om en ny kode. Sker det igen, så kontakt support."
+      },
+      "review": "Rapporten er forseglet med din rapportnøgle. Før den frigives til dig, gennemgår en person fra vores team fundene i denne Deep-test. Du får en besked med koden til at åbne rapporten, når den frigives.",
+      "sealed": "Rapporten er forseglet med din rapportnøgle. Portalen gemmer kun den forseglede fil og kan ikke åbne den.",
+      "sealedToKey": "Forseglet med nøgle",
+      "earlierKey": "En tidligere nøgle. Denne rapport åbner med den adgangssætning, den nøgle havde.",
+      "sha": "SHA-256 for forseglet pakke",
+      "bundleLine": "{size}, forseglet {date}. Leveringssiden tjekker downloaden mod denne hash, før den åbner noget.",
+      "reissue": "Send mig en ny kode",
+      "limited": "Du har bedt om {limit} nye koder inden for den seneste time. Den næste er mulig efter {retry}.",
+      "anHour": "en time",
+      "rules": "Leveringskoden udløber efter 48 timer. Din adgangssætning kræves for at dekryptere. En ny kode erstatter den nuværende og sendes kun til kontoens adresse. Højst {limit} nye koder pr. time.",
+      "localCode": "Lokal leveringskode: {code}"
+    },
+    "swarm": {
+      "warning": "advarsel",
+      "title": "Sværmens tanker",
+      "subtitle": "Udvalgte operatørnoter, ikke modellens rå ræsonnementer.",
+      "notes": "{count} {count, plural, one {note} other {noter}}",
+      "live": "live",
+      "archive": "arkiv",
+      "collapse": "Fold sammen",
+      "expand": "Fold ud",
+      "warningLabel": "advarselsmærke",
+      "waiting": "Venter på de første noter fra sværmen.",
+      "empty": "Der blev ikke registreret noter for denne kørsel.",
+      "showing": "Viser de seneste {shown} af {total} noter.",
+      "updates": "Opdateres med få sekunders mellemrum, mens kørslen er åben.",
+      "read": "Læs noter",
+      "error": "Live-feedet kunne ikke opdateres. Det prøver igen af sig selv.",
+      "roles": {
+        "mapper": "Kortlægning af overfladen",
+        "authz": "Adgangskontrol",
+        "injector": "Input og injektion",
+        "chain": "Angrebsveje",
+        "exploiter": "Bevis for konsekvens",
+        "frontend": "Klient- og bundleanalyse",
+        "api": "API-kontrakter og versioner",
+        "cloud": "Infrastruktur og eksponering",
+        "session": "Identitet og sessioner",
+        "logic": "Forretningslogik og race conditions",
+        "overseer": "Sidste kontrol og bevisaudit",
+        "reporter": "Beviser og fortælling",
+        "swarm": "Agent"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Åbn din forseglede rapport",
+    "stillStored": "Selve den forseglede rapport er stadig gemt på kontoen. Ejeren kan bede om en ny kode efter at have logget ind.",
+    "problem": {
+      "replaced": "Der er udstedt en nyere kode til denne rapport, så denne kode og dens link virker ikke længere. Den nyere kode sendes via e-mail til kontoens ejer, med sit eget link.",
+      "locked": "Denne leveringskode blev låst efter for mange forkerte koder og virker ikke længere. {stillStored}",
+      "expired": "Denne leveringskode er udløbet. En kode gælder i 48 timer. {stillStored}",
+      "used": "Denne leveringskode er brugt {max} gange, hvilket er grænsen. {stillStored}",
+      "unknown": "Dette link fører ikke til en rapport. Det er måske ufuldstændigt, eller rapporten bag det tilbydes ikke længere. Er du ejeren, så log ind: kørselssiden viser, om der er en rapport."
+    },
+    "notAvailable": "Dette leveringslink er ikke tilgængeligt.",
+    "openRun": "Åbn kørselssiden",
+    "requestCode": "Bed om en ny kode",
+    "signIn": "Log ind",
+    "signInReissue": "Log ind for at få en ny",
+    "eyebrow": "Forseglet levering",
+    "title": "Åbn din rapport.",
+    "intro": "Rapporten for {host} er forseglet med din rapportnøgle. Indtast koden fra e-mailen, der gælder i 48 timer, og din rapportadgangssætning. Dekrypteringen sker i denne browser.",
+    "expires": "Linket udløber {date}. {left} {left, plural, one {download} other {downloads}} tilbage. En download er én hentning af den krypterede fil med denne kode. At gemme eller udskrive den åbnede rapport tæller ikke.",
+    "support": "Support kan ikke dekryptere rapporten eller nulstille din adgangssætning. Det er med vilje: den forseglede rapport åbner kun med din rapportnøgle og din adgangssætning. En kode kan bruges {max} gange. En forkert adgangssætning bruger ikke et forsøg.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Denne browser understøtter ikke WebCrypto. Brug en opdateret browser over HTTPS.",
+        "malformedData": "Rapportdataene er beskadigede og kunne ikke læses.",
+        "malformedKey": "Rapportnøglen er beskadiget og kunne ikke læses.",
+        "wrongPassphrase": "Forkert adgangssætning. Rapporten blev ikke dekrypteret.",
+        "damaged": "Downloaden svarer ikke til den gemte rapport (dens SHA-256 er anderledes). Intet blev åbnet. Prøv igen.",
+        "wrongKey": "Denne rapport blev forseglet med en anden rapportnøgle. Brug adgangssætningen eller gendannelsessættet for den nøgle, den blev forseglet med.",
+        "integrity": "Rapporten bestod ikke integritetstjekket og blev ikke åbnet. Den gemte pakke kan være beskadiget.",
+        "badKit": "Denne fil er ikke et gendannelsessæt fra hackmywebsite.ai.",
+        "newerKit": "Dette gendannelsessæt har et nyere format, end denne side forstår."
+      },
+      "unreachable": "Kunne ikke nå serveren. Tjek din forbindelse, og prøv igen.",
+      "notOpened": "Rapporten kunne ikke åbnes. Intet blev vist.",
+      "kitMismatch": "Dette gendannelsessæt er til nøgle {kitKey}. Denne rapport er forseglet med nøgle {keyId}. Indlæs sættet for den nøgle.",
+      "kitLoaded": "Gendannelsessæt til nøgle {kitKey} indlæst. Det bliver i denne browser.",
+      "enterCode": "Indtast leveringskoden, der gælder i 48 timer.",
+      "needKit": "Indlæs først din gendannelsessætfil, eller log ind som kontoens ejer. Din kode er ikke brugt.",
+      "enterPassphrase": "Indtast din rapportadgangssætning.",
+      "couldNotOpenLink": "Kunne ikke åbne dette leveringslink.",
+      "codeNotUsed": "{message} Din kode blev ikke brugt.",
+      "printTitle": "Udskriftskopi af rapporten",
+      "printBlocked": "Denne browser blokerede udskrivning fra siden. Download HTML-filen, og udskriv den.",
+      "decryptedFor": "Rapport dekrypteret for {host}",
+      "downloadsUsed": "{downloads} af {max} downloads brugt. Koden udløber {date}.",
+      "print": "Udskriv / PDF",
+      "bundleSha": "SHA-256 for forseglet pakke",
+      "reportKey": "Rapportnøgle",
+      "matched": "Den forseglede pakke svarede til denne hash, før den blev åbnet. Forhåndsvisningen nedenfor kan ikke køre scripts eller hente noget udefra.",
+      "downloadNote": "En downloadet HTML- eller ZIP-fil er ikke længere beskyttet, når den ligger på din enhed: den er ikke krypteret, og denne forhåndsvisnings sikringer gælder ikke for den.",
+      "frameTitle": "Forseglet rapport for {host}",
+      "localCode": "Lokal leveringskode: {code}",
+      "codeLabel": "Leveringskode (48 timer)",
+      "ownerKey": "Du er logget ind som kontoens ejer, så denne browser har allerede din låste rapportnøgle{retired}. Den mangler stadig din adgangssætning.",
+      "retired": " ({keyId}, en tidligere nøgle: brug den adgangssætning, du havde til den)",
+      "kitLabel": "Gendannelsessætfil",
+      "kitHelp": "Den fil, du gemte, da du oprettede din rapportnøgle ({keyId}). Den læses i denne browser og uploades aldrig.",
+      "noKit": "Har du ikke sættet ved hånden?",
+      "signInOwner": "Log ind som kontoens ejer",
+      "openAgain": "og åbn dette link igen.",
+      "ownerNoKey": "Din konto har ikke længere den låste nøgle til denne rapport, så sættet er den eneste måde at åbne den på.",
+      "otherAccount": "Du er logget ind på en konto, der ikke ejer denne rapport.",
+      "passphraseLabel": "Rapportadgangssætning",
+      "passphrasePlaceholder": "Din rapportadgangssætning",
+      "decrypting": "Dekrypterer...",
+      "open": "Åbn forseglet rapport",
+      "footer": "Dekrypteringen sker i denne browser. Din adgangssætning sendes aldrig til serveren. Den tjekkes først mod din nøgle, så en tastefejl bruger ikke koden."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Tilladelse først",
+        "text": "Vi tester kun sites, du har vist er dine."
+      },
+      "fix": {
+        "title": "Løsninger, ikke frygt",
+        "text": "Hvert problem kommer med en enkel forklaring og trinene til at løse det."
+      },
+      "yours": {
+        "title": "Kun din",
+        "text": "Din rapport er låst. Kun du kan åbne den."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Bevis, at det er dit",
+        "text": "Tilføj en kort kode til dit site eller dine domæneindstillinger, eller bekræft via e-mail. Så ved vi, at det er dit."
+      },
+      "pick": {
+        "title": "Vælg en pakke",
+        "text": "Hurtig scanning, Pentest eller Deep, hver til én fast pris. Indbetal til din saldo, og start dine tests fra den, eller betal pr. test ved betalingen."
+      },
+      "test": {
+        "title": "Vi tester",
+        "text": "Vores agenter tester dit site. En test koster aldrig mere end prisen."
+      },
+      "read": {
+        "title": "Læs din rapport",
+        "text": "Du får en låst rapport og en kode via e-mail. Kun du kan åbne den."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS-post",
+        "text": "En TXT-værdi på _hackmywebsite på dit domæne."
+      },
+      "file": {
+        "title": "Fil på sitet",
+        "text": "En lille tekstfil under /.well-known/."
+      },
+      "meta": {
+        "title": "Meta-tag",
+        "text": "Ét tag i head på din forside."
+      },
+      "mail": {
+        "title": "Rollepostkasse",
+        "text": "En kode sendt til admin@, security@ eller en anden rolleadresse på domænet."
+      },
+      "signed": {
+        "title": "Underskrevet tilladelse",
+        "text": "En underskrevet erklæring, som vores team tjekker manuelt."
+      }
+    },
+    "listJoin": "{list} og {last}",
+    "faq": {
+      "pentest": {
+        "q": "Er det en penetrationstest?",
+        "a": "Det er en godkendt sikkerhedstest udført af agenter. Hvert fund har den forespørgsel og det svar, der beviser det. Udnyttelse, der ændrer data, kører kun med udtrykkeligt samtykke på et bekræftet mål."
+      },
+      "firstRun": {
+        "q": "Hvad skal jeg have, før min første kørsel?",
+        "a": "Et bekræftet domæne og en rapportadgangssætning. Portalen viser, hvad der stadig mangler. En test starter fra din saldo, som du kan indbetale til på forhånd. Dækker din saldo ikke prisen, betaler du for testen ved betalingen."
+      },
+      "cost": {
+        "q": "Hvad koster det?",
+        "a": "Én fast pris pr. test, ekskl. moms: {prices}. {onRequest} test prissættes efter aftale. En Pentest og en Deep-test inkluderer én gratis gentest inden for {days} dage efter, at testen er færdig."
+      },
+      "clean": {
+        "q": "Hvad hvis der ikke findes noget?",
+        "a": "Et resultat regnes som rent, når dækningen var fuld, intet blev bekræftet på mellem eller højere, og intet mistænkes på høj eller kritisk. Så betaler du højst €50: resten af prisen krediteres din saldo med det samme, eller efter et tjek fra vores team, når det er mere end €250."
+      },
+      "fails": {
+        "q": "Hvad hvis kørslen fejler?",
+        "a": "En kørsel, der fejler eller slutter uden et brugbart resultat, koster intet, og det reserverede beløb frigives."
+      },
+      "cancel": {
+        "q": "Kan jeg annullere en kørsel?",
+        "a": "Ja. En ventende kørsel annulleres uden omkostninger. En aktiv kørsel stopper inden for cirka ti minutter, og du betaler for det udførte arbejde, aldrig mere end prisen."
+      },
+      "expire": {
+        "q": "Udløber min saldo, og kan jeg få den tilbage?",
+        "a": "Hver indbetaling gælder i 42 dage, og vi minder dig om det 12 og 4 dage før. Support kan sende den ubrugte del af en indbetaling tilbage til dit kort."
+      },
+      "read": {
+        "q": "Kan I læse min rapport?",
+        "a": "Nej. Den færdige rapport forsegles med din rapportnøgle, og kun din adgangssætning låser den nøgle op. Medarbejdere og support kan kun downloade krypteret tekst. Kørselssiden viser fundenes titler med alvorlighed og endpoint samt fremdrift, under kørslen og bagefter. Beviserne og den fulde rapport gemmes kun som den forseglede pakke."
+      },
+      "open": {
+        "q": "Hvordan åbner jeg min rapport?",
+        "a": "Vi mailer et link og en kode, der gælder i 48 timer. Du åbner rapporten i din browser med koden og din adgangssætning: logget ind, eller på en anden enhed med det gendannelsessæt, du gemte. Du kan bede om en ny kode, når du har brug for det."
+      },
+      "passphrase": {
+        "q": "Hvad hvis jeg mister min adgangssætning?",
+        "a": "Vi kan ikke nulstille den, fordi vi aldrig modtager den. Rapporter, der er forseglet med den, forbliver lukkede. Du kan oprette en ny nøgle til fremtidige rapporter."
+      },
+      "own": {
+        "q": "Hvordan ved I, at jeg ejer sitet?",
+        "a": "Før en kørsel beviser du kontrol med en DNS-post, en fil på sitet, et meta-tag, en kode sendt til en rollepostkasse på domænet eller en underskrevet tilladelse. Et bevis gælder i 90 dage, og tjekket gentages, når kørslen starter."
+      },
+      "subdomains": {
+        "q": "Dækker en bekræftelse mine subdomæner?",
+        "a": "Den dækker præcis det navn og dets www-form. Alle andre subdomæner tilføjes og bekræftes hver for sig."
+      },
+      "client": {
+        "q": "Kan jeg teste et site, jeg administrerer for en kunde?",
+        "a": "Ja, med bevis fra ejeren: kunden placerer DNS-posten, filen eller meta-tagget, eller underskriver en tilladelse, som du uploader, og som vi bekræfter med underskriveren."
+      },
+      "duration": {
+        "q": "Hvor lang tid tager det?",
+        "a": "En Hurtig scanning tager som regel {recon}, når den er startet, en Pentest {pentest} og en Deep-test {deep}. Mens du venter, viser portalen din plads i køen og et forventet starttidspunkt, og du får en e-mail, når din kørsel starter. Rapporten for en Deep-test følger, når vores team har gennemgået fundene."
+      }
+    },
+    "severity": {
+      "critical": "Kritisk",
+      "high": "Høj",
+      "medium": "Mellem",
+      "low": "Lav",
+      "info": "Info"
+    },
+    "preview": {
+      "verdict": "Konklusion",
+      "more": "{count} fund mere, løsningsplanen og det, der holdt"
+    },
+    "hero": {
+      "start": "Start en test",
+      "how": "Sådan virker det"
+    },
+    "side": {
+      "title": "Vi er på din side.",
+      "p1": "Før eller siden vil nogen forsøge at bryde ind på dit website. Det er bedre, at det er dig først.",
+      "p2": "Vi tester dit site, sådan som en hacker ville. Kun med din tilladelse, kun du ser resultaterne, og hvert problem kommer med en løsning.",
+      "p3": "Vi er ikke her for at skræmme dig. Vi vil hjælpe dig med at lukke hullerne, før en anden finder dem."
+    },
+    "method": {
+      "title": "Sådan virker det, i fire trin.",
+      "text": "Du vælger, hvad vi tester, og det højeste beløb, du vil bruge. Du kan følge hvert trin på din konto."
+    },
+    "team": {
+      "title": "Et dedikeret team af trænede agenter.",
+      "text": "Hver agent er trænet til én opgave og laver intet andet. De arbejder på dit site samtidig, giver hinanden spor, og en ledende agent dobbelttjekker hvert resultat, før det når dig. Klik på en agent for at møde den."
+    },
+    "evidence": {
+      "title": "Hvert problem kommer med bevis.",
+      "p1": "For hvert problem ser du, hvad vi gjorde, hvad der skete, hvorfor det betyder noget, og hvordan du løser det.",
+      "p2": "Dette er en rigtig rapport fra en kørsel mod {target}, en testapp, vi med vilje har bygget usikker. Syntetiske data, rigtige fund.",
+      "cta": "Læs eksempelrapporten"
+    },
+    "pricing": {
+      "title": "Priser.",
+      "text": "Én fast pris pr. test, ekskl. moms. En test koster aldrig mere end prisen. En Pentest og en Deep-test inkluderer én gratis gentest inden for {days} dage.",
+      "featured": "godt første valg",
+      "from": "fra",
+      "exVat": "ekskl. moms",
+      "start": "Start",
+      "quote": "Bed om et tilbud",
+      "footnote": "Hvor der skal betales moms, lægger Stripe den til ved betalingen. Ubrugt saldo gælder i 42 dage. Finder vi intet, betaler du højst €50."
+    },
+    "sealed": {
+      "title": "Kun du kan læse din rapport.",
+      "text": "Når testen er færdig, låses din rapport med din egen nøgle. Du får en kode via e-mail. Åbn den på din konto, eller på en anden enhed med dit gendannelsessæt. Vi kan ikke læse gemte rapporter.",
+      "codeValue": "48 t",
+      "codeLabel": "kode",
+      "keyValue": "Din nøgle",
+      "keyLabel": "ingen hovednøgle",
+      "atRestValue": "Krypteret",
+      "atRestLabel": "ved lagring"
+    },
+    "ownSites": {
+      "title": "Vi tester kun sites, der er dine.",
+      "text": "Det er ikke tilladt at teste en andens site. Derfor viser du os først, at sitet er dit, på en af fem enkle måder. Vi tjekker igen lige før testen starter."
+    },
+    "live": {
+      "title": "Følg din test, mens den kører.",
+      "text": "Ingen sort boks. Mens agenterne arbejder, ser du på din konto, hvad de laver, hvad de har fundet indtil nu, og hvor meget af prisen der er brugt. Du kan stoppe testen når som helst.",
+      "b1": "Opdateringer, mens testen kører",
+      "b2": "En e-mail, når den starter, og når din rapport er klar",
+      "b3": "Stop når som helst, du betaler kun for det brugte",
+      "running": "Testen har kørt i 1 t 12 min",
+      "badge": "Live",
+      "used": "Brugt indtil nu",
+      "usedOf": "{used} af {total}",
+      "e1": "Mapper fandt 148 sider og 12 formularer",
+      "e2": "Access tester kundelogin",
+      "e3": "Muligt svagt punkt i kontaktformularen",
+      "e3tag": "Tjekkes",
+      "e4": "Bekræftet: admin-side tilgængelig uden login",
+      "e4tag": "Høj",
+      "e5": "Injector tester søgefeltet",
+      "e5tag": "Nu"
+    },
+    "reviews": {
+      "title": "Hvad andre siger om os.",
+      "text": "Butiksejere, stiftere og udviklere, der har testet deres site hos os."
+    },
+    "questions": "Spørgsmål.",
+    "final": {
+      "title": "Find dine svage punkter, før en anden gør det.",
+      "text": "Vælg en pakke, bevis at sitet er dit, og få en klar rapport med løsninger. En Hurtig scanning koster {price}.",
+      "start": "Start din test",
+      "talk": "Tal med os"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Pause",
+    "play": "Afspil automatisk",
+    "captions": {
+      "website": {
+        "title": "Dette er dit website.",
+        "text": "Alle på internettet kan nå det. Det betyder også, at alle kan forsøge at bryde ind."
+      },
+      "test": {
+        "title": "Vi tester det for dig.",
+        "text": "Med din tilladelse forsøger vores agenter at komme ind, sådan som en hacker ville. Hver agent tjekker én del."
+      },
+      "us": {
+        "title": "Du ved altid, at det er os.",
+        "text": "Vores testtrafik kommer fra én fast adresse og bærer vores navn. Din hosting kan se præcis, hvad vi gør."
+      },
+      "hosted": {
+        "title": "Uanset hvor det er hostet.",
+        "text": "Det er ligegyldigt, hvor dit site kører. Vi kan teste det."
+      },
+      "own": {
+        "title": "Kun dit eget site.",
+        "text": "Først viser du os, at sitet er dit. Vi tester aldrig andet."
+      },
+      "checked": {
+        "title": "Alt bliver tjekket.",
+        "text": "Logins, formularer, sider og indstillinger. Hvert problem, vi finder, tjekkes igen, før det kommer i din rapport."
+      },
+      "advice": {
+        "title": "Klare råd.",
+        "text": "For hvert problem: hvad det er, hvor alvorligt det er, og hvordan du løser det."
+      },
+      "read": {
+        "title": "Kun du kan læse den.",
+        "text": "Din rapport er låst. Kun du kan åbne den. Hver test har én fast pris."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Agenter i sværmen",
+    "agents": {
+      "mapper": {
+        "tag": "Spejderen",
+        "text": "Finder alle sider, formularer og skjulte indgange på dit site, så resten af holdet ved præcis, hvor de skal kigge.",
+        "steps": {
+          "0": "Gennemgår sider, scripts og sitemaps",
+          "1": "Lister formularer, parametre og API-ruter",
+          "2": "Lægger kortet op på den fælles tavle"
+        }
+      },
+      "access": {
+        "tag": "Låsetesteren",
+        "text": "Tjekker, om nogen kan komme ind, hvor de ikke burde: i andre kunders data, admin-sider eller gamle sessioner.",
+        "steps": {
+          "0": "Bytter konto- og post-ID'er",
+          "1": "Kalder beskyttede ruter uden session",
+          "2": "Genafspiller gamle og udløbne tokens"
+        }
+      },
+      "injector": {
+        "tag": "Stresstesteren",
+        "text": "Udfylder hvert felt med input, dit site ikke forventer, og ser, om det går i stykker eller afslører for meget.",
+        "steps": {
+          "0": "Tester formularer, headers og query-parametre",
+          "1": "Tjekker for SQL-, script- og template-injection",
+          "2": "Holder sig inden for det samtykke, du gav"
+        }
+      },
+      "impact": {
+        "tag": "Bevisbyggeren",
+        "text": "Viser, hvad en angriber reelt kunne gøre med et svagt punkt, så du ved, hvilke problemer du skal løse først.",
+        "steps": {
+          "0": "Kæder fund sammen til en angrebsvej",
+          "1": "Måler, hvad der er eksponeret",
+          "2": "Vedhæfter forespørgslen, svaret og løsningen"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Ejer",
+      "CTO": "CTO",
+      "Founder": "Stifter",
+      "Lead developer": "Ledende udvikler",
+      "Operations": "Drift",
+      "Partner": "Partner"
+    }
+  },
+  "login": {
+    "metaTitle": "Log ind | hackmywebsite.ai",
+    "errors": {
+      "email": "Indtast en gyldig e-mailadresse.",
+      "config": "Login via e-mail er endnu ikke sat op på denne server.",
+      "rate": "For mange loginforsøg fra dette netværk. Vent {minutes} minutter, og prøv igen.",
+      "send": "Vi kunne ikke sende login-mailen lige nu. Prøv igen om et minut.",
+      "undeliverable": "Vi sender ikke mail til denne adresse: tidligere mail til den kom retur eller blev markeret som uønsket, så der blev ikke sendt noget link. Skriv til {support} fra den postkasse, så ser vi på det. Logger du ind med en anden adresse, åbner du en separat, tom konto.",
+      "verification": "Det loginlink er ikke længere gyldigt. Et link virker én gang og udløber efter {minutes} minutter. Bed om et nyt nedenfor.",
+      "accessDenied": "Denne konto kan ikke logge ind.",
+      "default": "Login lykkedes ikke. Prøv igen."
+    },
+    "eyebrow": "Portal",
+    "title": "Log ind, og se, hvad der er eksponeret.",
+    "intro": "Et magisk link gør kontoen enkel. Din saldo, dine bekræftede domæner og dine test er samlet ét sted. Vi er de gode: vi tester det, du ejer, med din tilladelse, og kun du kan åbne den endelige rapport.",
+    "point1": "Bekræft et domæne, du ejer, med en DNS-post, en fil, et meta-tag eller en rollepostkasse.",
+    "point2": "Indbetal én gang. Det, en kørsel ikke bruger, går tilbage til din saldo.",
+    "point3": "Få besked, når sværmen starter, og når en statusopdatering er klar.",
+    "sampleReport": "Se, hvordan en rapport ser ud",
+    "signIn": "Log ind",
+    "localMode": "lokal tilstand",
+    "sentTo": "Et loginlink er på vej til {email}, hvis den adresse kan modtage vores mail.",
+    "sentAnon": "Et loginlink er på vej, hvis den adresse, du indtastede, kan modtage vores mail.",
+    "sentExpiry": "Linket virker én gang og udløber efter {minutes} minutter.",
+    "sentWrong": " Ikke din adresse? Indtast den rigtige nedenfor.",
+    "sentSpam": "Intet efter et par minutter? Kig i spammappen. Én adresse får højst {limit} links pr. {minutes} minutter og {daily} pr. dag: en anmodning ud over det droppes uden besked.",
+    "workEmail": "Arbejdsmail",
+    "enterLocal": "Gå til lokal portal",
+    "sendLink": "Send magisk link",
+    "localNote": "Lokal tilstand logger dig ind med det samme. Den findes kun på en lokal installation.",
+    "mailNote": "Vi mailer dig et link, der virker én gang og udløber efter {minutes} minutter. Vi bruger kun denne adresse til din konto, notifikationer og leveringskoder.",
+    "continueNote": "Når du har logget ind, fortsætter du til den side, du bad om.",
+    "backToSite": "Tilbage til sitet",
+    "needHelp": "Brug for hjælp?",
+    "confirm": {
+      "metaTitle": "Bekræft login | hackmywebsite.ai",
+      "title": "Bekræft login",
+      "aboutTo": "Du er ved at logge ind som",
+      "switching": "Denne browser er lige nu logget ind som {current}. Fortsætter du, skifter den til kontoen ovenfor.",
+      "button": "Log ind",
+      "note": "Linket virker én gang og udløber {minutes} minutter efter, at det blev anmodet. Har du ikke bedt om det? Luk denne side: der sker intet, før der trykkes på knappen."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Bekræft en loginadresse | hackmywebsite.ai",
+    "eyebrow": "Loginadresse",
+    "invalid": "Et bekræftelseslink virker én gang, i {hours} timer, og kun mens anmodningen er åben. Log ind, og spørg igen på siden Konto, hvis du stadig har brug for ændringen.",
+    "refused": {
+      "taken": "Denne adresse tilhører allerede en konto, så den kan ikke blive loginadresse for en anden konto. Intet blev ændret. For at bruge adressen der skal den konto, den tilhører, først lukkes. Eller vælg en anden adresse.",
+      "staffAddress": "Denne adresse kan ikke blive loginadresse for en kundekonto. Intet blev ændret."
+    },
+    "done": {
+      "addressConfirmed": "Adresse bekræftet",
+      "changeConfirmed": "Ændring bekræftet",
+      "ready": "Begge adresser er bekræftet. Vores medarbejdere gennemfører ændringen som det næste. Du får en mail på begge adresser, når det er gjort. Indtil da logger du ind med din nuværende adresse.",
+      "new": "Denne adresse er bekræftet. Ændringen kræver også en bekræftelse fra kontoens nuværende loginadresse: vi har mailet et link til den.",
+      "old": "Ændringen er bekræftet fra din nuværende adresse. Den kræver også en bekræftelse fra den nye adresse: vi har mailet et link til den."
+    },
+    "rateTitle": "For mange forsøg",
+    "rateText": "Der blev forsøgt for mange bekræftelser fra dette netværk. Vent et par minutter, og åbn linket igen.",
+    "refusedTitle": "Denne adresse kan ikke bruges",
+    "invalidTitle": "Dette link virker ikke længere",
+    "openAccount": "Åbn din konto",
+    "newTitle": "Bekræft din nye loginadresse",
+    "newIntro": "Du er ved at bekræfte, at denne adresse er din:",
+    "newBody": "Når vores medarbejdere har gennemført ændringen, bliver den loginadresse for kontoen {old}. Intet ændres før da.",
+    "newButton": "Bekræft denne adresse",
+    "notAsked": "Har du ikke bedt om dette? Luk denne side: der sker intet, før der trykkes på knappen.",
+    "oldTitle": "Bekræft ændringen af din loginadresse",
+    "oldIntro": "Du er ved at bekræfte, at loginadressen for din konto",
+    "oldBody": "må ændres til {new}. Intet ændres, før den nye adresse også er bekræftet, og vores medarbejdere har gennemført ændringen.",
+    "oldButton": "Bekræft ændringen",
+    "oldNotAsked": "Har du ikke bedt om dette? Luk denne side, og skriv til {abuse}: der sker intet, før der trykkes på knappen."
+  },
+  "packages": {
+    "retestLine": "Én gratis gentest af samme domæne, startet inden for {days} dage efter, at testen er færdig",
+    "from": "fra {price}",
+    "testLabel": "{test} af {host}",
+    "RECON": {
+      "name": "Hurtig scanning",
+      "testName": "Hurtig scanning",
+      "summary": "Kortlægger sitets yderside og kører lette tjek, uden udnyttelse.",
+      "contents": {
+        "0": "Et kort over de sider, ruter og endpoints, sitet eksponerer",
+        "1": "Lette tjek af adgangskontrol og inputhåndtering, kun med læsende forespørgsler (GET, HEAD og OPTIONS)",
+        "2": "Intet udnyttes, og intet på sitet ændres",
+        "3": "Forseglet endelig rapport"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "Sværmen tester aktivt adgangskontrol, injection, sessioner, API'er og forretningslogik, kun læsende.",
+      "contents": {
+        "0": "Hele agentsværmen, uden at ændre data på sitet",
+        "1": "Bekræftede fund: hver høj og kritisk påstand genskabes, før den kommer i rapporten",
+        "2": "Forseglet endelig rapport",
+        "3": "Én gratis gentest af samme domæne, startet inden for {days} dage efter, at testen er færdig"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep-test",
+      "summary": "Som Pentest, plus bevis for konsekvens på testobjekter, som agenterne selv opretter, med dit samtykke.",
+      "contents": {
+        "0": "Alt i Pentest",
+        "1": "Bevis for konsekvens: agenterne må ændre objekter, de selv opretter, og sætte dem tilbage",
+        "2": "Kun med dit udtrykkelige samtykke til test, der ændrer data",
+        "3": "En person fra vores team gennemgår hvert fund, før rapporten frigives til dig, også ved gentesten",
+        "4": "Sammen med den frigivne rapport et link til at planlægge et opkald med os om den",
+        "5": "Én gratis gentest af samme domæne, startet inden for {days} dage efter, at testen er færdig"
+      }
+    },
+    "onRequest": {
+      "name": "Større eller tilbagevendende",
+      "priceLabel": "Efter aftale",
+      "summary": "Flere domæner eller periodiske test, aftalt med os på forhånd.",
+      "contents": {
+        "0": "Flere domæner",
+        "1": "Periodiske test"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Statusopdateringer under testen",
+    "RECON": {
+      "includes": {
+        "0": "Kort over ruter og endpoints",
+        "1": "Grænser for adgang",
+        "2": "Statusopdateringer under testen",
+        "3": "Forseglet endelig rapport"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Alt fra Recon",
+        "1": "Læsende udnyttelse",
+        "2": "Statusopdateringer under testen",
+        "3": "Forseglet endelig rapport"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Hele sværmen",
+        "1": "Skrivning på egne objekter med samtykke",
+        "2": "Statusopdateringer under testen",
+        "3": "Forseglet endelig rapport"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 til €99",
+        "typical": "1 til 3 timer"
+      },
+      "100-249": {
+        "label": "€100 til €249",
+        "typical": "2 til 6 timer"
+      },
+      "250-499": {
+        "label": "€250 til €499",
+        "typical": "4 til 12 timer"
+      },
+      "500-999": {
+        "label": "€500 til €999",
+        "typical": "12 til 24 timer"
+      },
+      "1000-4999": {
+        "label": "€1,000 til €4,999",
+        "typical": "1 til 3 arbejdsdage"
+      },
+      "5000+": {
+        "label": "€5,000 og op",
+        "typical": "5 til 10 arbejdsdage"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Eksempelrapport | hackmywebsite.ai",
+    "metaDescription": "En rigtig rapport fra hackmywebsite.ai fra en kørsel mod PixelDrop, en testapp bygget til at være usikker. Hvert fund med bevis, risiko i et enkelt sprog og løsningen.",
+    "eyebrow": "Eksempelrapport",
+    "title": "Sikkerhedstest af {target}",
+    "date": "Dato",
+    "runTime": "Kørselstid",
+    "agents": "Agenter",
+    "agentSteps": "Agenttrin",
+    "disclaimer": "Dette er en rigtig rapport, forkortet til nettet. Målet er en laboratorieapp, vi har bygget til at være usikker, så der er ingen rigtige kundedata i den. Adgangskoder, tokens og fungerende angrebsstrenge er udeladt med vilje.",
+    "verdict": "Konklusion",
+    "rawNote": "Agenterne registrerede {raw} rå fund. Dubletter blev slået sammen, og hver påstand blev tjekket mod beviserne, hvilket gav {total} punkter i rapporten.",
+    "findingsLabel": "Fund",
+    "findingsTitle": "Hvad vi fandt",
+    "findingsLead": "Hvert fund siger, hvor det er, hvad vi så, hvorfor det betyder noget, og hvordan du løser det. Bekræftet betyder, at agenterne beviste det med en rigtig forespørgsel og et rigtigt svar. Mistænkt betyder, at tegnene er der, men beviset ikke er fuldstændigt.",
+    "status": {
+      "confirmed": "bekræftet",
+      "suspected": "mistænkt"
+    },
+    "severity": {
+      "critical": "Kritisk",
+      "high": "Høj",
+      "medium": "Mellem",
+      "low": "Lav",
+      "info": "Info"
+    },
+    "whatWeSaw": "Hvad vi så",
+    "whyItMatters": "Hvorfor det betyder noget",
+    "howToFix": "Sådan løser du det",
+    "defaultRisk": "Lille i sig selv, men det hjælper en angriber med at finde de større huller.",
+    "proof": "Bevis, logget ind som demo-seerkontoen",
+    "planLabel": "Løsningsplan",
+    "planTitle": "Hvad du skal gøre, i rækkefølge",
+    "planLead": "Rapporten omsætter fundene til en plan. Toppen af listen lukker de veje, der fører til en fuld overtagelse.",
+    "effort": {
+      "small": "lille indsats",
+      "medium": "middel indsats",
+      "large": "stor indsats"
+    },
+    "heldLabel": "Det, der holdt",
+    "heldTitle": "Det, der allerede er gjort godt",
+    "heldLead": "En god rapport fortæller dig også, hvad du kan holde op med at bekymre dig om. Disse tjek blev forsøgt og bestået.",
+    "limitsLabel": "Begrænsninger",
+    "limitsTitle": "Hvad denne rapport ikke dækker",
+    "ctaTitle": "Vil du have dette for dit eget site?",
+    "ctaText": "Din rapport forsegles med din nøgle, så kun du kan åbne den.",
+    "ctaButton": "Start en test",
+    "data": {
+      "meta": {
+        "targetNote": "En fildelingsapp, vi med vilje har bygget usikker. Kun syntetiske data.",
+        "date": "10. november 2026",
+        "duration": "20 minutter"
+      },
+      "verdict": {
+        "title": "Alvorligt eksponeret. Ikke sikkert at køre som det er.",
+        "lede": "Sitet lader fremmede gøre alt for meget. En besøgende, der aldrig logger ind, kan læse filer og medarbejderes adgangskoder og derfra overtage admin-kontoen.",
+        "nextTitle": "Start her: luk downloadlinket",
+        "nextText": "Dette er den farligste fejl, fordi én forespørgsel fra en fremmed returnerer hele kildekoden. Løs det i dag, og test så igen med dobbeltkodede stier."
+      },
+      "findings": {
+        "F01": {
+          "title": "Enhver konto kan læse alle private drops",
+          "seen": "Log ind med en almindelig konto, ændr tallet i linket, og du åbner en andens fil. Appen tjekker aldrig, hvem der ejer den.",
+          "risk": "En fremmed med en gratis konto læser alle private drops, også administratorens. Indeholder filerne persondata, er det et brud, der skal anmeldes efter GDPR.",
+          "fix": "Tjek ejerskab ved hver filforespørgsel, og returner ellers 403 eller 404. Test igen med to konti, der forsøger at åbne hinandens filer.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "En anonym besøgende kan læse enhver fil på serveren",
+          "seen": "Downloadlinket accepterer stier, der går ud af drop-mappen. Uden login returnerer én forespørgsel den hemmelige nøglefil og applikationens kildekode.",
+          "risk": "Kildekoden indeholder medarbejderes adgangskoder, så denne ene fejl åbner admin-kontoen.",
+          "fix": "Afkod stien én gang, opløs den korrekt, og server kun filer inde i drop-mappen. Test igen med dobbeltkodede stier og med en normal fil.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Fra anonym besøgende til fuld admin i tre trin",
+          "seen": "Først læser en fremmed kildekoden. Den indeholder adgangskoder i klartekst. Med dem logger personen ind som admin og ser alt.",
+          "risk": "Angriberen optræder som administratoren og læser alle drops og revisionsloggen.",
+          "fix": "Skift alle adgangskoder, og flyt dem ud af koden. Bekræft derefter, at de gamle adgangskoder afvises.",
+          "where": "/login og /admin"
+        },
+        "F04": {
+          "title": "Den begrænsede mappe åbner med en anden stavemåde",
+          "seen": "Appen sammenligner mappenavnet som ren tekst, så en lidt anderledes stavemåde af samme sti slipper igennem. Intet login nødvendigt.",
+          "risk": "Filer, der kun er til sikkerhedsteamet, er offentlige, mens det er administratoren, der bliver afvist.",
+          "fix": "Normaliser stien før adgangstjekket, og afvis i tvivlstilfælde. Test igen med flere stavemåder, logget ind og logget ud.",
+          "where": "/download, intern mappe"
+        },
+        "F05": {
+          "title": "Medarbejderes adgangskoder er gemt i kildekoden",
+          "seen": "Tre adgangskoder står i klartekst i en kildefil, som downloadfejlen kan hente.",
+          "risk": "Alle, der læser filen, kan logge ind som redaktør eller admin.",
+          "fix": "Flyt hemmeligheder til serverkonfigurationen, og server aldrig kildefiler. Bekræft, at de gamle værdier ikke længere virker.",
+          "where": "Applikationens kildefil"
+        },
+        "F06": {
+          "title": "En ubuden gæst efterlader ingen spor og kan ikke fjernes",
+          "seen": "Revisionsloggen er en fast liste, så et login tilføjer intet til den. Sessioner kan ikke tilbagekaldes centralt.",
+          "risk": "Du ville ikke opdage et indbrud, og du kunne ikke lukke den ubudne gæst ude, heller ikke ved at skifte adgangskode.",
+          "fix": "Skriv hvert login og hver fillæsning til en rigtig log, og tilføj en måde at afslutte alle sessioner for en konto på én gang.",
+          "where": "Revisionslog og sessioner"
+        },
+        "F07": {
+          "title": "Fungerende logindata er offentliggjort",
+          "seen": "Et offentligt drop indeholder rigtige logindata, og det offentlige API gentager dem.",
+          "fix": "Fjern droppet, og skift adgangskoden. Bekræft, at den gamle adgangskode afvises.",
+          "where": "Et offentligt drop og /api/files"
+        },
+        "F08": {
+          "title": "Det begrænsede drop vises ved navn for fremmede",
+          "seen": "Anonyme besøgende ser det begrænsede drops navn og størrelse, og adgangstjekket sammenligner kun det navn.",
+          "fix": "Udelad begrænsede drops fra offentlige svar, og bekræft, at navnet ikke længere vises i API'et.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Formularer har ingen beskyttelse mod forespørgsler fra andre sites",
+          "seen": "Uploadformularen har intet eget token, og log ud virker via et almindeligt link, som et andet site kunne udløse.",
+          "fix": "Tilføj et token til hver formular, og gør log ud til en POST. Test igen med en kopieret formular på et andet site.",
+          "where": "/upload og /logout"
+        },
+        "F10": {
+          "title": "Sessionstokenet vises i login-svaret",
+          "seen": "Efter login returnerer appen sessionstokenet i svarets indhold, hvilket ophæver beskyttelsen fra HttpOnly-cookien.",
+          "fix": "Sæt kun tokenet i HttpOnly-cookien, og bekræft, at svaret ikke længere indeholder det.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Gætning af adgangskoder er ubegrænset",
+          "seen": "Appen bliver aldrig langsommere og stopper aldrig efter mislykkede forsøg, så adgangskoder kan gættes i det uendelige.",
+          "fix": "Begræns forsøg pr. konto og pr. adresse. Test igen med ti forkerte adgangskoder i træk.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Enhver konto kan tilføje poster, ingen kan fjerne dem",
+          "seen": "Alle konti kan tilføje rækker, og der er ingen måde at redigere eller slette dem på, så dårligt input bliver for evigt.",
+          "fix": "Begræns, hvem der kan tilføje, og byg redigering og sletning med korrekte rettigheder.",
+          "where": "/upload og admin"
+        },
+        "F13": {
+          "title": "robots.txt afslører de skjulte mapper",
+          "seen": "robots.txt nævner de interne og hemmelige mapper og download-endpointet.",
+          "fix": "Fjern interne mapper fra robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Fejlbeskeder afslører, hvilke filer der findes",
+          "seen": "Fejlen efter en mislykket download er forskellig fra sag til sag, hvilket fortæller en fremmed, om en fil eller mappe findes.",
+          "fix": "Returner én fast fejlbesked. Test igen med en eksisterende og en manglende fil.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Statussiden deler tekniske detaljer",
+          "seen": "Statussiden fortæller alle, hvilken tjeneste og version der kører.",
+          "fix": "Begræns statussiden til intern overvågning.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "I dag",
+          "items": {
+            "0": "Luk downloadlinket",
+            "1": "Tjek ejeren for hver fil",
+            "2": "Skift alle adgangskoder",
+            "3": "Luk den begrænsede mappe helt",
+            "4": "Byg rigtig logning og et nødstop"
+          }
+        },
+        "1": {
+          "when": "Denne uge",
+          "items": {
+            "0": "Fjern de offentliggjorte logindata",
+            "1": "Skjul det begrænsede drops navn",
+            "2": "Beskyt formularer mod forespørgsler fra andre sites",
+            "3": "Fjern tokenet fra login-svaret",
+            "4": "Begræns loginforsøg",
+            "5": "Begræns tilføjelse af poster, og gør oprydning mulig"
+          }
+        },
+        "2": {
+          "when": "Denne måned",
+          "items": {
+            "0": "Ryd op i robots.txt",
+            "1": "Brug én fast fejlbesked",
+            "2": "Begræns statussiden til intern overvågning"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Filnavne valideres ved upload",
+          "proof": "Navne med punktummer eller skråstreger returnerer 400"
+        },
+        "1": {
+          "title": "Ingen script-injection via downloadlinket",
+          "proof": "Script-tags kommer tilbage kodet"
+        },
+        "2": {
+          "title": "Sessionen fornyes ved login",
+          "proof": "Tokenet fra før login returnerer 401"
+        },
+        "3": {
+          "title": "Log ud afslutter virkelig sessionen",
+          "proof": "Genafspilning af det gamle token returnerer 401"
+        },
+        "4": {
+          "title": "Redigering og sletning via API'et er lukket",
+          "proof": "PUT, PATCH og DELETE returnerer 404"
+        },
+        "5": {
+          "title": "Ingen SQL-injection i loginformularen",
+          "proof": "Hvert injection-forsøg får samme 401"
+        },
+        "6": {
+          "title": "Rolle-headers stoles ikke på",
+          "proof": "En forfalsket admin-rolle-header returnerer 403"
+        },
+        "7": {
+          "title": "Simple stitricks blokeres",
+          "proof": "Enkeltkodet traversal returnerer 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Testmiljø",
+          "text": "Kørslen brugte en laboratorieapp med syntetiske data. Ingen rigtige kundedata var involveret."
+        },
+        "1": {
+          "title": "Ingen hemmeligheder i denne rapport",
+          "text": "Adgangskoder og tokens er udeladt, fordi en udskrivning ville sprede dem igen."
+        },
+        "2": {
+          "title": "Testuploads er tilbage",
+          "text": "Nogle få testfiler afventer stadig i laboratoriemiljøet."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai udfører kun sikkerhedsvurderinger for ejere, der har bevist kontrol over deres site. Beviser og rapportindhold sendes aldrig med mail.",
+      "contact": "Spørgsmål: {support}. Ventede du ikke denne mail, eller ser du trafik, du ikke har bedt om? {where}",
+      "contactWhere": "{email} eller {url}",
+      "buttonHelp": "Virker knappen ikke? Kopiér dette link ind i din browser:"
+    },
+    "signIn": {
+      "subject": "Dit loginlink til hackmywebsite.ai",
+      "title": "Log ind på hackmywebsite.ai",
+      "body": "Brug knappen nedenfor til at logge ind. Linket virker én gang og udløber om {minutes} minutter.",
+      "ignore": "Hvis du ikke har bedt om dette, så ignorer denne mail: ingen kan komme ind på kontoen uden linket. Når du åbner linket, vises kun en bekræftelsesside. Det er, når du trykker Log ind der, at du bliver logget ind, og for en adresse, der er ny for os, er det også her, kontoen oprettes.",
+      "cta": "Log ind"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Din konto er planlagt til sletning",
+      "title": "Din konto er planlagt til sletning",
+      "staffLogged": "Vores supportteam har registreret en anmodning om at slette din konto.",
+      "whatHappens": "Indtil da slettes intet, og nye vurderinger og optankninger er sat på pause. Før sletningen tjekker vores medarbejdere igangværende tests, misbrugssager og fakturaer og beslutter, hvad der sker med kredit, du ikke har brugt: købt kredit på {threshold} eller mere går tilbage til dit kort, når ingen misbrugssag er åben, ellers fortabes den. Download de rapporter, du vil beholde, før den dato.",
+      "notYou": "Hvis du ikke har bedt om dette, så log ind, annuller sletningen på din Konto-side og kontakt {abuse}.",
+      "cta": "Åbn din konto"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Sletningen af din konto er annulleret",
+      "title": "Sletningen af din konto er annulleret",
+      "body": "Din konto forbliver som den er. Nye vurderinger og optankninger virker igen.",
+      "notYou": "Hvis du ikke selv har annulleret den, så kontakt {abuse}.",
+      "cta": "Åbn din konto"
+    },
+    "accountDeleted": {
+      "subject": "Din konto er slettet",
+      "title": "Din konto er slettet",
+      "body": "Din konto er slettet. Fakturaer opbevares af hensyn til skattelovgivningen, sikkerhedslogs i to år. Dine rapporter er væk."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Bekræft din nye loginadresse til hackmywebsite.ai",
+        "title": "Bekræft din nye loginadresse",
+        "body": "Der er anmodet om at ændre loginadressen på en hackmywebsite.ai-konto til denne adresse. Brug knappen nedenfor til at bekræfte, at denne postkasse er din. Linket virker én gang og udløber om {hours} timer.",
+        "next": "Intet ændres endnu: vores medarbejdere gennemfører ændringen efter bekræftelsen, og du får en mail her, når den er gennemført. Hvis du ikke har bedt om dette, så ignorer denne mail.",
+        "cta": "Bekræft denne adresse"
+      },
+      "confirmOld": {
+        "subject": "Bekræft ændringen af din loginadresse",
+        "title": "Bekræft ændringen af din loginadresse",
+        "body": "Vores supportteam har registreret en anmodning om at ændre loginadressen på din hackmywebsite.ai-konto til {address}. Brug knappen nedenfor til at bekræfte, at du har bedt om det. Linket virker én gang og udløber om {hours} timer.",
+        "next": "Intet ændres, før du bekræfter her, og den nye adresse også er bekræftet. Hvis du ikke har bedt om dette, så ignorer denne mail og kontakt {abuse}.",
+        "cta": "Bekræft ændringen"
+      },
+      "requested": {
+        "subject": "Der er anmodet om en ændring af din loginadresse",
+        "title": "Der er anmodet om en ændring af din loginadresse",
+        "body": "Den {date} blev der fra en browser, der er logget ind på din konto, anmodet om at ændre kontoens loginadresse til {address}. Intet ændres, før den nye adresse er bekræftet, og vores medarbejdere har gennemført ændringen.",
+        "notYou": "Hvis det ikke var dig, så log ind, annuller ændringen på din Konto-side og log ud, hvilket afslutter alle sessioner, og kontakt {abuse}.",
+        "cta": "Åbn din konto"
+      },
+      "changed": {
+        "subject": "Loginadressen på din konto er ændret",
+        "title": "Din loginadresse er ændret",
+        "body": "Loginadressen på din konto blev ændret til {address} den {date}. Hvis det ikke var dig, så kontakt {abuse}."
+      },
+      "welcome": {
+        "subject": "Dette er nu loginadressen på din konto",
+        "title": "Din loginadresse er ændret",
+        "body": "Siden {date} er dette loginadressen på din hackmywebsite.ai-konto. Loginlinks, meddelelser og rapportkoder kommer hertil fremover.",
+        "next": "Alle kontoens sessioner er afsluttet: log ind igen med denne adresse. Din saldo, dine domæner, tests, rapporter og fakturaer bliver på kontoen. Udstedte fakturaer ændres ikke, og din næste optankning bruger de faktureringsoplysninger, du angiver ved betalingen.",
+        "cta": "Log ind"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Rapport frigivet efter gennemgang: {host}",
+      "title": "Din rapport er frigivet",
+      "reviewed": "En person fra vores team har gennemgået fundene fra {retest, select, yes {den gratis gentest af din {name} af {host}} other {din {name} af {host}}}, og den forseglede rapport er nu frigivet til dig.",
+      "code": "Koden, der gælder i 48 timer og åbner den, kommer i en separat mail, \"Forseglet rapport klar for {host}\". Du åbner rapporten i din browser med din rapportadgangssætning.",
+      "call": "Vil du gennemgå rapporten med os, så book et opkald om denne rapport: brug knappen nedenfor, eller skriv til {support} med emnet \"{subject}\".",
+      "cta": "Book et opkald om denne rapport"
+    },
+    "verificationCode": {
+      "subject": "Bekræftelseskode for {host}",
+      "title": "Nogen har bedt om at bekræfte {host}",
+      "asked": "{requester} har bedt hackmywebsite.ai om at bekræfte kontrol over {host}. Denne besked gik til {mailbox}, fordi det er en rollepostkasse på det domæne.",
+      "expires": "Koden udløber om {minutes} minutter.",
+      "meaning": "Når denne kode indtastes i hackmywebsite.ai-portalen, bekræftes det, at {requester} må bestille aktiv sikkerhedstest af {host}. Sådanne tests omfatter rigtige angrebsforsøg mod sitet.",
+      "share": "Del ikke denne kode. Giv den kun til {requester}, hvis den person må godkende sikkerhedstest af {host} for din organisation.",
+      "unexpected": "Hvis du ikke ventede denne besked, så gør ingenting. Uden koden testes intet. Du kan anmelde det til {abuse}.",
+      "codeLabel": "Bekræftelseskode"
+    },
+    "reportReady": {
+      "subject": "Forseglet rapport klar for {host}",
+      "subjectReissue": "Ny leveringskode for {host}",
+      "title": "Din forseglede rapport er klar",
+      "titleReissue": "En ny leveringskode er klar",
+      "sealed": "Vurderingen af {host} er færdig, og rapporten er forseglet med din rapportnøgle.",
+      "codeValid": "Koden i denne mail åbner leveringssiden indtil {until}. Den kan bruges {downloads} gange.",
+      "needKey": "For at læse rapporten skal du også bruge din rapportadgangssætning og din rapportnøgle: log ind som kontoejer, eller indlæs den gendannelsesfil, du har gemt.",
+      "neverShare": "Support beder aldrig om din rapportadgangssætning. Del den ikke.",
+      "codeLabel": "Leveringskode gyldig i 48 timer",
+      "cta": "Åbn leveringssiden"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Åbn vurderingen",
+      "wallet": "Åbn din saldo",
+      "domains": "Åbn dine domæner",
+      "reportKey": "Åbn din rapportnøgle",
+      "delivery": "Åbn leveringssiden",
+      "notifications": "Åbn dine notifikationer",
+      "portal": "Åbn portalen"
+    },
+    "accountDeletionScheduled": {
+      "title": "Sletning af konto planlagt",
+      "body": "Din konto er planlagt til sletning den {date}. Log ind inden da for at annullere."
+    },
+    "accountDeletionCancelled": {
+      "title": "Sletning af konto annulleret",
+      "body": "Din konto forbliver som den er."
+    },
+    "emailChangeConfirmed": {
+      "title": "Ny loginadresse bekræftet",
+      "body": "Vores medarbejdere gennemfører nu ændringen af din loginadresse. Du får en mail på begge adresser, når den er gennemført."
+    },
+    "emailChangeApplied": {
+      "title": "Loginadresse ændret",
+      "body": "Loginadressen på din konto er nu {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Ekspertgennemgang af {host} startet",
+      "body": "{retest, select, yes {Den gratis gentest af din {name} af {host}} other {Din {name} af {host}}} er færdig, og rapporten er forseglet med din rapportnøgle. En person fra vores team gennemgår nu fundene, før rapporten frigives til dig. Du får en besked med koden til at åbne rapporten, når den frigives."
+    },
+    "deepReviewReleased": {
+      "title": "Rapport frigivet efter gennemgang: {host}",
+      "body": "En person fra vores team har gennemgået fundene fra {retest, select, yes {den gratis gentest af din {name} af {host}} other {din {name} af {host}}}, og rapporten er frigivet til dig. Koden til at åbne den kommer med mail. Vil du gennemgå rapporten med os, så book et opkald fra testens side."
+    },
+    "retestQueued": {
+      "title": "Gentest i kø",
+      "body": "Din gratis gentest af {host} er i køen. {queue} Det er den gentest, der er inkluderet i din {name}{hasDay, select, yes {, der blev afsluttet {day}} other {}}, så intet reserveres eller opkræves. Vi giver dig besked, når testen starter."
+    },
+    "walletActionTopup": {
+      "title": "Saldo tilføjet",
+      "body": "{amount} er lagt til din saldo. Ubrugt kredit udløber efter 42 dage."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Vores mail til din adresse blev anmeldt som uønsket",
+      "body": "Vi er holdt op med at sende mail til {address}: loginlinks, koder og meddelelser når ikke længere frem dertil. Hvis det var en fejl, så skriv til {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} anmeldte vores mail som uønsket",
+      "body": "Vi sender ikke mail til den adresse igen. Brug kun en postkasse, du har kontrol over, til at bevise ejerskab af et domæne."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "Mail til din adresse blev afvist",
+      "body": "Mail til {address} kom tilbage som ikke-leverbar, så vi er holdt op med at sende dertil. Loginlinks og koder kan ikke nå dig der. Skriv til {support} fra en adresse, der virker."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "Mail til {address} blev afvist",
+      "body": "Postkassen modtager ikke vores mail, så den får ikke flere mails fra os. Vælg en anden postkasse eller en anden måde at bekræfte på."
+    },
+    "emailDeliveryFailed": {
+      "title": "Mail til {address} blev ikke leveret",
+      "body": "Den modtagende mailserver tog ikke imod den denne gang. Hvis den indeholdt en kode, så bed om en ny."
+    },
+    "orderQueued": {
+      "title": "Vurdering i kø",
+      "body": "{paid, select, yes {Din betaling på {amount} er modtaget. } other {}}{host} er i køen. {queue, select, held {Denne test er sat på pause til gennemgang af vores misbrugsafdeling. Den beholder sin reservation og opkræves ikke, mens den venter.} parked {Denne test venter på et nyt ejerskabsbevis for sit domæne. Den beholder sin plads i køen i 7 dage.} blockedKey {Denne test kan ikke starte endnu: der er ingen rapportadgangssætning på din konto, og rapporten skal forsegles med den. Opret en adgangssætning, så starter testen af sig selv. Uden en annulleres den efter 7 dage uden beregning.} blockedProof {Vi kunne ikke tjekke domænets ejerskabsbevis lige nu og bliver ved med at prøve. Testen beholder sin plads og starter, når tjekket virker igen.} waiting {Venter på en worker.} offline {Plads {position} af {total} i køen. Forventet start: ukendt, mens scanneren er offline. Din plads bevares.} soon {Plads {position} af {total} i køen. Forventet start: så snart workeren tager den, som regel inden for et minut.} other {Plads {position} af {total} i køen. Forventet start: om {eta}.}} Vi giver dig besked, når testen starter."
+    },
+    "orderFailed": {
+      "title": "Din {test} af {host} kunne ikke starte",
+      "body": "Din betaling på {amount} står på din saldo. {reason, select, domain {Domænet er ikke længere bekræftet for din konto.} expired {Domænets ejerskabsbevis er udløbet. Bekræft domænet igen først.} hold {Din konto eller dette domæne gennemgås af vores misbrugsafdeling, så ingen ny test kan starte, før gennemgangen er afsluttet.} key {Din konto har ingen rapportadgangssætning, så der er intet at forsegle rapporten med. Opret en først.} deletion {Din konto er planlagt til sletning. Annuller sletningen på din Konto-side først.} balance {Kreditten fra denne betaling blev brugt til en anden test, før denne kunne sættes i kø.} refunded {Betalingen blev refunderet, før testen kunne sættes i kø.} other {Noget gik galt hos os, da den skulle sættes i kø.}} Når det er løst, så start testen igen fra Ny vurdering: den starter så fra din saldo, og du betaler ikke igen."
+    },
+    "paymentTopup": {
+      "title": "Saldo tilføjet",
+      "body": "{amount} er lagt til din saldo. Ubrugt kredit udløber efter 42 dage."
+    },
+    "paymentCreditRemoved": {
+      "title": "Kredit fjernet",
+      "body": "{amount} ubrugt kredit er fjernet fra din saldo."
+    },
+    "walletExpired": {
+      "title": "Kredit udløbet",
+      "body": "{amount} ubrugt kredit passerede sine 42 dage og er fjernet fra din saldo."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Kredit udløber om # dag} other {Kredit udløber om # dage}}",
+      "body": "{amount} af din forudbetalte kredit udløber den {date}. Sæt en vurdering i kø inden da for at bruge den."
+    },
+    "walletRefundFailed": {
+      "title": "Refusionen kunne ikke sendes",
+      "body": "{amount} kunne ikke føres tilbage til dit kort.{back, select, yes { {restored} er tilbage på din saldo.} other {}} Skriv til {support}, så finder vi en anden måde."
+    },
+    "walletRefundSent": {
+      "title": "Refusion sendt",
+      "body": "{amount} ubrugt kredit er på vej tilbage til dit kort{vat, select, yes {, {card} inklusive den moms, du betalte af det} other {}}. Din bank bestemmer, hvor hurtigt det dukker op."
+    },
+    "walletPaymentRefunded": {
+      "title": "Betaling refunderet",
+      "body": "{card} af en optankning er refunderet til dit kort. {removed} ubrugt kredit er fjernet fra din saldo."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Kredit for rent resultat tilføjet",
+      "body": "Vi har tjekket det rene resultat af din vurdering. {amount} er krediteret tilbage til din saldo."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Kredit for rent resultat ikke givet",
+      "body": "Vi har tjekket det rene resultat af din vurdering og har ikke givet kreditten på {amount}. Skriv til {support}, så gennemgår vi det med dig."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Support har lagt {amount} til din saldo",
+      "body": "Vores supportteam har lagt {amount} til din saldo. Det kan bruges i 42 dage. Den angivne årsag: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Support har fjernet {amount} fra din saldo",
+      "body": "Vores supportteam har fjernet {amount} fra din saldo. Den angivne årsag: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Rapport trukket tilbage for {host}",
+      "body": "Vores misbrugsafdeling har trukket den forseglede rapport fra din vurdering af {host}{finished, select, yes {, afsluttet {date}} other {}} tilbage. Den forseglede fil og dens leveringskoder er slettet, så rapporten kan ikke længere åbnes. Årsagen: {why} Spørgsmål om dette: {support}."
+    },
+    "runCancelled": {
+      "title": "Vurdering annulleret for {host}"
+    },
+    "runInconclusive": {
+      "title": "Vurdering uden entydigt resultat for {host}"
+    },
+    "runFailed": {
+      "title": "Vurdering mislykkedes for {host}"
+    },
+    "runRestarted": {
+      "title": "Din vurdering af {host} genstartes",
+      "body": "Din test blev afbrudt hos os, før den var færdig. Den er tilbage i køen, foran nyere tests, og starter forfra. Det afbrudte forsøg opkræves ikke."
+    },
+    "runCancelRequested": {
+      "title": "Annullering anmodet for {host}",
+      "body": "Workeren har fået besked på at stoppe. Det udførte arbejde opkræves, og resten af reservationen frigives, så snart den bekræfter, senest om ti minutter."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Annullering anmodet for {host}",
+      "body": "Workeren har fået besked på at stoppe, og gentesten slutter, så snart den bekræfter, senest om ti minutter. Gentesten er gratis, så intet opkræves."
+    },
+    "runHold": {
+      "title": "Din vurdering af {host} er sat på pause til gennemgang",
+      "body": "Vores misbrugsafdeling undersøger denne test. Scanneren har fået besked på at stoppe, og testen går tilbage i køen, hvor den venter, til gennemgangen er afsluttet. Det afbrudte forsøg opkræves ikke, og reservationen på din saldo bliver stående. Spørgsmål: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Din vurdering af {host} er sat på pause til gennemgang",
+      "body": "Vores misbrugsafdeling undersøger denne test. Scanneren har fået besked på at stoppe, og testen går tilbage i køen, hvor den venter, til gennemgangen er afsluttet. Det afbrudte forsøg opkræves ikke. Spørgsmål: {support}."
+    },
+    "runKill": {
+      "title": "Din vurdering af {host} er stoppet til gennemgang",
+      "body": "Vores misbrugsafdeling har stoppet denne test. Den slutter inden for ti minutter og starter ikke igen. Du får en besked, når den er afsluttet, med hvad der blev opkrævet. Spørgsmål: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Din vurdering af {host} er sat på pause til gennemgang",
+      "body": "Vores misbrugsafdeling undersøger denne test, før den starter. Den beholder sin plads i køen og sin reservation, og intet opkræves, mens den venter. Du kan annullere den uden omkostninger. Spørgsmål: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Din vurdering af {host} er tilbage i køen",
+      "body": "Gennemgangen er færdig, og testen beholder sin plads i køen. Den starter, når det bliver dens tur."
+    },
+    "runBackAfterVerification": {
+      "title": "Din vurdering af {host} er tilbage i køen",
+      "body": "Domænet er bekræftet igen. Testen beholdt sin plads i køen og starter, når det bliver dens tur."
+    },
+    "runVerificationNeeded": {
+      "title": "Bekræft {host} igen for at starte din vurdering"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Peg {host} mod en offentlig adresse for at starte din vurdering"
+    },
+    "runReportKeyMissing": {
+      "title": "Opret en rapportadgangssætning for at starte din vurdering af {host}",
+      "body": "Din test er den næste i køen, men kan ikke starte: rapporten skal forsegles med din rapportnøgle, og der er ingen. Opret en adgangssætning, så starter testen af sig selv. Uden en annulleres den efter 7 dage uden beregning."
+    },
+    "runStarted": {
+      "title": "Din vurdering er startet"
+    },
+    "runBriefing": {
+      "title": "Statusopdatering {seq} klar for {host}",
+      "body": "{count, plural, one {# fund} other {# fund}} indtil videre ved {pct} % af budgettet. Åbn vurderingen for det aktuelle øjebliksbillede. Opdateringer er foreløbige."
+    },
+    "runFinishedNoCode": {
+      "title": "Test færdig for {host}",
+      "body": "Vurderingen er færdig, og rapporten er forseglet. Leveringskoden kunne ikke sendes lige nu. Åbn testen, og vælg Send mig en ny kode."
+    },
+    "verificationVerified": {
+      "title": "{host} bekræftet"
+    },
+    "verificationRevoked": {
+      "title": "Bekræftelsen af {host} er trukket tilbage"
+    },
+    "verificationExpired": {
+      "title": "Bekræftelsen af {host} er udløbet"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {Bekræftelsen af {host} udløber om # dag} other {Bekræftelsen af {host} udløber om # dage}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Postkassekoder for {host} er sat på pause",
+      "body": "Der blev indtastet {tries} forkerte koder for {host} inden for 24 timer, så postkassekoder for domænet er sat på pause indtil {until} på alle konti. Nogen gætter måske koder. Du kan stadig bekræfte med en DNS-post, en fil eller et meta-tag, og på siden Domæner kan du slå postkassekoder helt fra for {host}."
+    },
+    "verificationManualReceived": {
+      "title": "Underskrevet tilladelse for {host} modtaget",
+      "body": "Vores medarbejdere bekræfter underskriveren via en separat kanal, før der træffes en beslutning. Du får en notifikation og en mail, når der er truffet en beslutning."
+    },
+    "verificationManualRejected": {
+      "title": "Underskrevet tilladelse for {host} blev ikke godkendt",
+      "body": "Vores medarbejdere har gennemgået den underskrevne tilladelse, du uploadede for {host}, og har ikke godkendt den. Årsag: {note}{period, select, yes {.} other {}} Du kan uploade et nyt dokument eller bevise kontrol med en DNS-post, en fil på sitet, et meta-tag eller en rollepostkasse."
+    },
+    "reportKeyReplaced": {
+      "title": "Din rapportnøgle er udskiftet",
+      "body": "Nye rapporter forsegles med den nye nøgle. Rapporter, der er forseglet før, forbliver forseglet med den gamle nøgle og åbnes med den gamle adgangssætning. Hvis det ikke var dig, så kontakt support nu."
+    },
+    "reportReady": {
+      "title": "Forseglet rapport klar for {host}",
+      "body": "Test {runId} er forseglet. Brug koden, der gælder i 48 timer og er sendt med mail, og dekrypter derefter med din rapportadgangssætning."
+    },
+    "reportReissued": {
+      "title": "Ny leveringskode for {host}",
+      "body": "Test {runId} er forseglet. Brug koden, der gælder i 48 timer og er sendt med mail, og dekrypter derefter med din rapportadgangssætning."
+    },
+    "deliveryLocked": {
+      "title": "Leveringskode låst for {host}",
+      "body": "Leveringskoden til rapporten om {host} blev indtastet forkert {attempts} gange og virker ikke længere. Selve den forseglede rapport er urørt. Bed om en ny kode fra testens side: den kommer med et nyt link, så det gamle link er værdiløst for alle. Hvis de forkerte koder ikke var dine, har en anden det gamle link. Uden koden og din adgangssætning kunne vedkommende ikke åbne noget."
+    },
+    "reportKeyNeeded": {
+      "title": "Opret en rapportadgangssætning",
+      "body": "Vurderingen af {host} er færdig. Opret en rapportadgangssætning, så forsegles rapporten straks med din nye nøgle."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Denne test er sat på pause til gennemgang af vores misbrugsafdeling. Den beholder sin reservation og opkræves ikke, mens den venter.",
+      "parked": "Denne test venter på et nyt ejerskabsbevis for sit domæne. Den beholder sin plads i køen i 7 dage.",
+      "blockedKey": "Denne test kan ikke starte endnu: der er ingen rapportadgangssætning på din konto, og rapporten skal forsegles med den. Opret en adgangssætning, så starter testen af sig selv. Uden en annulleres den efter 7 dage uden beregning.",
+      "blockedProof": "Vi kunne ikke tjekke domænets ejerskabsbevis lige nu og bliver ved med at prøve. Testen beholder sin plads og starter, når tjekket virker igen.",
+      "waiting": "Venter på en worker.",
+      "place": "Plads {position} af {total} i køen.",
+      "offline": "{place} Forventet start: ukendt, mens scanneren er offline. Din plads bevares.",
+      "soon": "{place} Forventet start: så snart workeren tager den, som regel inden for et minut.",
+      "eta": "{place} Forventet start: om {eta}."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minut} other {# minutter}}",
+      "hour": "{value, plural, one {# time} other {# timer}}",
+      "day": "{value, plural, one {# dag} other {# dage}}",
+      "minuteRange": "{low} til {value, plural, one {# minut} other {# minutter}}",
+      "hourRange": "{low} til {value, plural, one {# time} other {# timer}}",
+      "dayRange": "{low} til {value, plural, one {# dag} other {# dage}}",
+      "range": "{low} til {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Domænet er ikke længere bekræftet for din konto.",
+      "expired": "Domænets ejerskabsbevis er udløbet. Bekræft domænet igen først.",
+      "hold": "Din konto eller dette domæne gennemgås af vores misbrugsafdeling, så ingen ny test kan starte, før gennemgangen er afsluttet.",
+      "key": "Din konto har ingen rapportadgangssætning, så der er intet at forsegle rapporten med. Opret en først.",
+      "deletion": "Din konto er planlagt til sletning. Annuller sletningen på din Konto-side først.",
+      "balance": "Kreditten fra denne betaling blev brugt til en anden test, før denne kunne sættes i kø.",
+      "refunded": "Betalingen blev refunderet, før testen kunne sættes i kø.",
+      "error": "Noget gik galt hos os, da den skulle sættes i kø."
+    },
+    "testFallback": "test"
+  },
+  "tax": {
+    "vat": "{subtotal} plus {tax} moms",
+    "reverseCharge": "{subtotal}, moms efter omvendt betalingspligt",
+    "none": "{subtotal}, ingen moms opkrævet"
+  },
+  "report": {
+    "untitledFinding": "Fund uden titel",
+    "endpointMissing": "Endpoint ikke registreret",
+    "statusMissing": "status ikke registreret",
+    "noFindings": "Der blev ikke registreret fund for denne test.",
+    "threshold": "{pct} % tærskel",
+    "noBriefings": "Der blev ikke offentliggjort statusopdateringer.",
+    "htmlTitle": "Forseglet vurderingsrapport | {host}",
+    "brand": "hackmywebsite.ai / demorapport",
+    "runLine": "Test {runId}",
+    "price": "Pris",
+    "charged": "Opkrævet",
+    "findings": "Fund",
+    "progressUpdates": "Statusopdateringer",
+    "demoNote": "Demorapport fra den lokale forhåndsvisning, skrevet ud fra fiktive fund. Den blev forseglet med din rapportnøgle og dekrypteret i din browser med din adgangssætning.",
+    "findingsHint": "Øjebliksbillede ved testens afslutning",
+    "progressHint": "Offentliggjort under testen",
+    "foot": "Genereret af den lokale forhåndsvisning af hackmywebsite.ai. En rigtig vurderingsrapport skrives og forsegles af workeren og indeholder beviserne for hvert fund."
+  }
+}

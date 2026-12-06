@@ -643,8 +643,8 @@ async function applyCompletedSession(session: SessionLike, eventId: string | nul
   await notify({
     userId: payment.userId,
     kind: "topup",
-    title: "Balance added",
-    body: `${formatEur(payment.amountCents)} was added to your balance. Unused credit expires after 42 days.`,
+    key: "paymentTopup",
+    params: { amountCents: payment.amountCents },
     href: "/wallet",
     email: true,
   }).catch((error) => console.error(`[stripe] top-up notice failed: ${message(error)}`));
@@ -984,8 +984,8 @@ export async function refundTopup(input: {
     await notify({
       userId: taken.payment.userId,
       kind: "refund",
-      title: "Credit removed",
-      body: `${formatEur(taken.refund.amountCents)} of unused credit was removed from your balance.`,
+      key: "paymentCreditRemoved",
+      params: { amountCents: taken.refund.amountCents },
       href: "/wallet",
       email: true,
     }).catch(() => undefined);

@@ -94,8 +94,12 @@ export const ERROR_MESSAGES: Record<string, string> = {
   origin: "That request did not come from this site.",
 };
 
-export function errorMessage(code: string | undefined): string | null {
+type T = (key: string, values?: Record<string, string | number>) => string;
+
+/** With a translator scoped to portal.domains, the text comes from messages/<locale>.json (same keys as here). */
+export function errorMessage(code: string | undefined, t?: T): string | null {
   if (!code) return null;
+  if (t) return Object.hasOwn(ERROR_MESSAGES, code) ? t(`errors.${code}`) : t("errors.generic");
   return ERROR_MESSAGES[code] ?? "That did not work. Try again.";
 }
 
@@ -112,7 +116,8 @@ export const NOTICE_MESSAGES: Record<string, string> = {
   removed: "Domain removed. We keep its ownership proofs and the authorization records of earlier assessments. You can add it again at any time.",
 };
 
-export function noticeMessage(code: string | undefined): string | null {
+export function noticeMessage(code: string | undefined, t?: T): string | null {
   if (!code) return null;
+  if (t) return Object.hasOwn(NOTICE_MESSAGES, code) ? t(`notices.${code}`) : null;
   return NOTICE_MESSAGES[code] ?? null;
 }

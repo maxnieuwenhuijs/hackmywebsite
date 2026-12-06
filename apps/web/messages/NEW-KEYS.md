@@ -1,0 +1,127 @@
+# New keys of phase 1b (mail, notifications, sealed report, leftover sentences)
+
+271 new keys, all added to `en.json` and copied in English into the 30 other locale files. Translate these
+values in place in every locale file; keep every `{placeholder}` and ICU `plural`/`select` structure exactly
+as in English (`tests/unit/i18n-messages.test.mjs` and `tests/unit/i18n-emails.test.mjs` check this).
+
+## New top-level namespaces
+
+| Namespace | Keys | What it is |
+|---|---|---|
+| `emails` | 70 | Customer mail: subject, title, paragraphs, code labels and buttons. `emails.layout.*` is the fixed footer of every mail. |
+| `notifications` | 111 | Portal notifications (title and body), also the mail that repeats them; `notifications.cta.*` are the mail buttons. |
+| `report` | 17 | Fixed labels and headings of the sealed HTML report. |
+| `queue` | 16 | Queue position sentences and the time estimate. |
+| `orders` | 9 | Why a test order failed. |
+| `tax` | 3 | The VAT line of invoices and credit notes. |
+
+## New keys inside existing namespaces (45)
+
+`portal.wallet.amounts`, `portal.wallet.lotSource`, `portal.wallet.entryKind`, `portal.swarm.roles`,
+`portal.reportKey.setup.strength`.
+
+Note: `portal.wallet.amounts.*` replace the wallet sentences with a literal "€50"
+(`portal.wallet.errors.amount`, `errors.max`, `explainer.cleanText`, `explainer.topup`), which are no longer used.
+
+Amounts and dates arrive already formatted for the locale; do not write a currency sign next to `{amount}`.
+
+## Per group
+
+| Group | Keys |
+|---|---|
+| `emails.accountDeleted.*` | 3 |
+| `emails.accountDeletionCancelled.*` | 5 |
+| `emails.accountDeletionScheduled.*` | 6 |
+| `emails.deepReviewReleased.*` | 6 |
+| `emails.emailChange.*` | 23 |
+| `emails.layout.*` | 4 |
+| `emails.reportReady.*` | 10 |
+| `emails.signIn.*` | 5 |
+| `emails.verificationCode.*` | 8 |
+| `notifications.accountDeletionCancelled.*` | 2 |
+| `notifications.accountDeletionScheduled.*` | 2 |
+| `notifications.cta.*` | 7 |
+| `notifications.deepReviewReleased.*` | 2 |
+| `notifications.deepReviewStarted.*` | 2 |
+| `notifications.deliveryLocked.*` | 2 |
+| `notifications.emailChangeApplied.*` | 2 |
+| `notifications.emailChangeConfirmed.*` | 2 |
+| `notifications.emailDeliveryBouncedOther.*` | 2 |
+| `notifications.emailDeliveryBouncedOwn.*` | 2 |
+| `notifications.emailDeliveryComplainedOther.*` | 2 |
+| `notifications.emailDeliveryComplainedOwn.*` | 2 |
+| `notifications.emailDeliveryFailed.*` | 2 |
+| `notifications.orderFailed.*` | 2 |
+| `notifications.orderQueued.*` | 2 |
+| `notifications.paymentCreditRemoved.*` | 2 |
+| `notifications.paymentTopup.*` | 2 |
+| `notifications.reportKeyNeeded.*` | 2 |
+| `notifications.reportKeyReplaced.*` | 2 |
+| `notifications.reportReady.*` | 2 |
+| `notifications.reportReissued.*` | 2 |
+| `notifications.reportWithdrawn.*` | 2 |
+| `notifications.retestQueued.*` | 2 |
+| `notifications.runBackAfterReview.*` | 2 |
+| `notifications.runBackAfterVerification.*` | 2 |
+| `notifications.runBriefing.*` | 2 |
+| `notifications.runCancelRequested.*` | 2 |
+| `notifications.runCancelRequestedRetest.*` | 2 |
+| `notifications.runCancelled.*` | 1 |
+| `notifications.runFailed.*` | 1 |
+| `notifications.runFinishedNoCode.*` | 2 |
+| `notifications.runHold.*` | 2 |
+| `notifications.runHoldBeforeStart.*` | 2 |
+| `notifications.runHoldRetest.*` | 2 |
+| `notifications.runInconclusive.*` | 1 |
+| `notifications.runKill.*` | 2 |
+| `notifications.runPublicAddressNeeded.*` | 1 |
+| `notifications.runReportKeyMissing.*` | 2 |
+| `notifications.runRestarted.*` | 2 |
+| `notifications.runStarted.*` | 1 |
+| `notifications.runVerificationNeeded.*` | 1 |
+| `notifications.verificationExpired.*` | 1 |
+| `notifications.verificationExpiring.*` | 1 |
+| `notifications.verificationMailboxPaused.*` | 2 |
+| `notifications.verificationManualReceived.*` | 2 |
+| `notifications.verificationManualRejected.*` | 2 |
+| `notifications.verificationRevoked.*` | 1 |
+| `notifications.verificationVerified.*` | 1 |
+| `notifications.walletActionTopup.*` | 2 |
+| `notifications.walletAdjustmentAdded.*` | 2 |
+| `notifications.walletAdjustmentRemoved.*` | 2 |
+| `notifications.walletCleanCreditAdded.*` | 2 |
+| `notifications.walletCleanCreditDeclined.*` | 2 |
+| `notifications.walletExpired.*` | 2 |
+| `notifications.walletExpiring.*` | 2 |
+| `notifications.walletPaymentRefunded.*` | 2 |
+| `notifications.walletRefundFailed.*` | 2 |
+| `notifications.walletRefundSent.*` | 2 |
+| `orders.failure.*` | 8 |
+| `orders.testFallback.*` | 1 |
+| `portal.reportKey.setup.*` | 13 |
+| `portal.swarm.roles.*` | 13 |
+| `portal.wallet.amounts.*` | 4 |
+| `portal.wallet.entryKind.*` | 8 |
+| `portal.wallet.lotSource.*` | 7 |
+| `queue.duration.*` | 7 |
+| `queue.sentence.*` | 9 |
+| `report.brand.*` | 1 |
+| `report.charged.*` | 1 |
+| `report.demoNote.*` | 1 |
+| `report.endpointMissing.*` | 1 |
+| `report.findings.*` | 1 |
+| `report.findingsHint.*` | 1 |
+| `report.foot.*` | 1 |
+| `report.htmlTitle.*` | 1 |
+| `report.noBriefings.*` | 1 |
+| `report.noFindings.*` | 1 |
+| `report.price.*` | 1 |
+| `report.progressHint.*` | 1 |
+| `report.progressUpdates.*` | 1 |
+| `report.runLine.*` | 1 |
+| `report.statusMissing.*` | 1 |
+| `report.threshold.*` | 1 |
+| `report.untitledFinding.*` | 1 |
+| `tax.none.*` | 1 |
+| `tax.reverseCharge.*` | 1 |
+| `tax.vat.*` | 1 |

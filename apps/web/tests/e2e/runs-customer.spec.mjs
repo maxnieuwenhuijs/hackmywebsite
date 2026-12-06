@@ -77,7 +77,7 @@ test("the form asks for the authorization for every package and for a second con
   await expect(runStatusBadge(page)).toHaveText("QUEUED");
   await expect(statCard(page, "Package")).toContainText("Deep");
   await expect(statCard(page, "Price")).toContainText("€2,490.00");
-  await expect(statCard(page, "Briefings")).toContainText("0 / 3");
+  await expect(statCard(page, "Progress updates")).toContainText("0 / 3");
   await expect(page.getByText(/Authorized by you on \d\d\/\d\d\/\d{4}, including tests that change data\. We keep this record with the run\./)).toBeVisible();
   const record = await prisma.runAuthorization.findUniqueOrThrow({ where: { runId } });
   expect([record.aggressive, record.hostname, record.tier, record.accountEmail]).toEqual([true, domain.hostname, "DEEP", user.email]);

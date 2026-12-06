@@ -16,7 +16,6 @@ import {
   isoDay,
   refundRule,
   retainUntil,
-  scheduledSentence,
   type Blocker,
   type CreditDecision,
   type MailboxCheck,
@@ -28,6 +27,8 @@ import { cancelEmailChange } from "@/lib/email-change";
 import { queueEmail } from "@/lib/email-sender";
 import { requestMoneyApproval } from "@/lib/money-approvals";
 import { notify } from "@/lib/notifications";
+import { i18nFor } from "@/i18n/mail";
+import { mailI18n } from "@/lib/user-locale";
 import { holdHost } from "@/lib/queue";
 import { resolveStorageKey } from "@/lib/report-delivery";
 import { needsSecondApprover, staffRoleFor, type StaffRole } from "@/lib/staff-roles";
@@ -251,22 +252,24 @@ export async function requestDeletion(input: {
   if (!created) return { ok: false, reason: "already" };
 
   await cancelEmailChange({ userId: user.id, actor: "system", by: "system", reason: "The account is scheduled for deletion" }).catch(() => undefined);
-  const sentence = scheduledSentence(created.scheduledFor);
+  const day = isoDay(created.scheduledFor);
+  const { t, f, locale } = await mailI18n({ userId: user.id }, "emails.accountDeletionScheduled");
   await queueEmail({
     kind: DELETION_MAIL_KINDS.scheduled,
     to: user.email,
     userId: user.id,
-    subject: "Your account is scheduled for deletion",
-    title: "Your account is scheduled for deletion",
+    subject: t("subject"),
+    title: t("title"),
     paragraphs: [
-      ...(input.source === "staff" ? ["Our support team logged a request to delete your account."] : []),
-      sentence,
-      "Until then nothing is deleted, and new assessments and top-ups are paused. Before the deletion our staff check open runs, abuse cases and invoices, and decide about credit you did not use: purchased credit of €50 or more goes back to your card when no abuse case is open, otherwise it is forfeited. Download the reports you want to keep before that date.",
-      `If you did not ask for this, sign in, cancel the deletion on your Account page and contact ${abuseEmail()}.`,
+      ...(input.source === "staff" ? [t("staffLogged")] : []),
+      i18nFor(locale).t("notifications.accountDeletionScheduled.body", { date: day }),
+      t("whatHappens", { threshold: locale === "en" ? "€50" : f.eur(5000) }),
+      t("notYou", { abuse: abuseEmail() }),
     ],
-    cta: { label: "Open your account", href: "/account" },
+    cta: { label: t("cta"), href: "/account" },
+    locale,
   }).catch((error) => console.error(`[account-deletion] the scheduled mail was not queued: ${message(error)}`));
-  await notify({ userId: user.id, kind: "account", title: "Account deletion scheduled", body: sentence, href: "/account" }).catch(() => undefined);
+  await notify({ userId: user.id, kind: "account", key: "accountDeletionScheduled", params: { date: day }, href: "/account" }).catch(() => undefined);
   return { ok: true, deletion: created };
 }
 
@@ -310,20 +313,19 @@ export async function cancelDeletion(input: { userId: string; actor: string; by:
 
   const user = await prisma.user.findUnique({ where: { id: input.userId }, select: { email: true } });
   if (user?.email) {
+    const { t, locale } = await mailI18n({ userId: input.userId }, "emails.accountDeletionCancelled");
     await queueEmail({
       kind: DELETION_MAIL_KINDS.cancelled,
       to: user.email,
       userId: input.userId,
-      subject: "The deletion of your account is cancelled",
-      title: "The deletion of your account is cancelled",
-      paragraphs: [
-        "Your account stays as it is. New assessments and top-ups work again.",
-        `If you did not cancel it yourself, contact ${abuseEmail()}.`,
-      ],
-      cta: { label: "Open your account", href: "/account" },
+      subject: t("subject"),
+      title: t("title"),
+      paragraphs: [t("body"), t("notYou", { abuse: abuseEmail() })],
+      cta: { label: t("cta"), href: "/account" },
+      locale,
     }).catch((error) => console.error(`[account-deletion] the cancel mail was not queued: ${message(error)}`));
   }
-  await notify({ userId: input.userId, kind: "account", title: "Account deletion cancelled", body: "Your account stays as it is.", href: "/account" }).catch(() => undefined);
+  await notify({ userId: input.userId, kind: "account", key: "accountDeletionCancelled", href: "/account" }).catch(() => undefined);
   return { ok: true };
 }
 
@@ -615,7 +617,7 @@ export async function completeDeletion(deletionId: string, now: Date = new Date(
   const release = (waitingFor: Blocker[]) =>
     prisma.accountDeletion.updateMany({ where: { id: deletion.id, status: "completing" }, data: { status: "requested", outcome: { waitingFor, checkedAt: now.toISOString() } } });
 
-  const user = await prisma.user.findUnique({ where: { id: deletion.userId }, select: { id: true, email: true } });
+  const user = await prisma.user.findUnique({ where: { id: deletion.userId }, select: { id: true, email: true, locale: true } });
   if (!user) {
     await release([]);
     return { completed: false, blockers: [] };
@@ -760,13 +762,16 @@ export async function completeDeletion(deletionId: string, now: Date = new Date(
 
   if (address) {
     // The account row no longer knows the address: the mail is not linked to it.
+    // The language was read before the row was cleared.
+    const { t, locale } = i18nFor(user.locale, "emails.accountDeleted");
     await queueEmail({
       kind: DELETION_MAIL_KINDS.deleted,
       to: address,
       userId: null,
-      subject: "Your account has been deleted",
-      title: "Your account has been deleted",
-      paragraphs: [DELETED_TEXT],
+      subject: t("subject"),
+      title: t("title"),
+      paragraphs: [locale === "en" ? DELETED_TEXT : t("body")],
+      locale,
     }).catch((error) => console.error(`[account-deletion] the confirmation mail was not queued: ${message(error)}`));
   }
   return { completed: true };
@@ -809,3 +814,4 @@ export function daysUntil(date: Date, now: Date = new Date()): number {
 }
 
 export type { Blocker, CreditDecision };
+

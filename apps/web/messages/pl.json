@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Widzisz ruch od nas? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai testuje strony tylko dla właścicieli, którzy udowodnili kontrolę nad domeną. Jeśli nasz skaner nieoczekiwanie pojawia się w Twoich logach, zgłoś to tutaj, a zatrzymamy test.",
+    "principles": {
+      "ownership": {
+        "title": "Tylko z dowodem własności",
+        "text": "Testujemy domenę dopiero wtedy, gdy jej właściciel udowodni kontrolę nad nią: rekordem DNS, plikiem na stronie, tagiem meta, kodem wysłanym na skrzynkę funkcyjną w domenie lub podpisanym upoważnieniem. Sprawdzamy to ponownie przy starcie testu i przechowujemy ten zapis dla każdego testu."
+      },
+      "disruption": {
+        "title": "Bez zakłóceń",
+        "text": "Nasze zasady dla każdego testu: żadnych ataków typu odmowa usługi, żadnych testów obciążeniowych i nic, co zmienia dane bez wyraźnej zgody właściciela."
+      },
+      "source": {
+        "title": "Jedno rozpoznawalne źródło",
+        "text": "Testy są przypisane do adresów podanych na tej stronie, więc możesz nas rozpoznać, dodać do listy dozwolonych albo zablokować."
+      }
+    },
+    "include": {
+      "ip": "Źródłowy adres IP, który widzisz",
+      "time": "Godzinę, ze strefą czasową",
+      "host": "Host lub adres URL, którego dotyczył ruch",
+      "log": "Jedną lub dwie linie z logów, jeśli możesz je udostępnić"
+    },
+    "eyebrow": "Zgłoszenia nadużyć",
+    "title": "Widzisz ruch od hackmywebsite.ai?",
+    "intro": "Testujemy strony dla ich właścicieli, na ich prośbę. Jeśli nasz skaner pojawia się w Twoich logach, a się tego nie spodziewasz, daj nam znać. Możemy od razu zlecić zatrzymanie testu, który kończy się wtedy w ciągu około dziesięciu minut, i powiemy Ci, na podstawie jakiego upoważnienia był prowadzony.",
+    "whatToSend": "Co nam wysłać",
+    "whatNext": "Co dzieje się dalej",
+    "step1": "Potwierdzamy otrzymanie wiadomości. Staramy się zrobić to w ciągu godziny.",
+    "step2": "Zatrzymujemy pasujący test albo wstrzymujemy go przed startem, dopóki to sprawdzamy.",
+    "step3": "Odpowiadamy, podając zapis upoważnienia dla tego hosta i okno czasowe testu, albo potwierdzamy, że ruch nie pochodził od nas.",
+    "howWeWork": "Jak pracujemy",
+    "addresses": "Adresy naszego skanera",
+    "rangesIntro": "Ruch testowy pochodzi wyłącznie z tych zakresów. Zamówiłeś test? Dodaj je do listy dozwolonych w zaporze lub WAF, aby test nie został przerwany.",
+    "range": "Zakres",
+    "reverseDns": "Odwrotny DNS",
+    "region": "Region",
+    "notSet": "nie ustawiono",
+    "noRanges": "Nasz dedykowany zakres adresów skanera zostanie opublikowany na tej stronie przed rozpoczęciem pierwszego testu produkcyjnego.",
+    "ordered": "Czy to Ty zamówiłeś ten test?",
+    "orderedText": "Śledź test na żywo w portalu. Widzisz, co robią agenci i kiedy raport zostanie zapieczętowany.",
+    "openPortal": "Otwórz portal"
+  },
+  "languagePicker": {
+    "label": "Język: {language}",
+    "list": "Wybierz język",
+    "search": "Szukaj języka",
+    "none": "Nie znaleziono języka"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Testy bezpieczeństwa Twojej strony w stałej cenie, prowadzone przez wyspecjalizowanych agentów. Otrzymasz ustalenia poparte dowodami i zapieczętowany raport, który tylko Ty możesz otworzyć.",
+    "ogDescription": "Testy bezpieczeństwa prowadzone przez agentów, w stałej cenie za pakiet, ze zweryfikowaną własnością i zapieczętowanym raportem dostarczanym z kodem ważnym 48 godzin."
+  },
+  "footer": {
+    "tagline": "Tylko autoryzowane testy. Własność jest weryfikowana przed rozpoczęciem testu.",
+    "pricing": "Cennik",
+    "start": "Zacznij",
+    "signIn": "Zaloguj się",
+    "reportAbuse": "Zgłoś nadużycie",
+    "contact": "Kontakt"
+  },
+  "siteHeader": {
+    "sampleReport": "Przykładowy raport",
+    "pricing": "Cennik",
+    "signIn": "Zaloguj się",
+    "start": "Zacznij"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "pulpit",
+        "assessments": "testy",
+        "domains": "domeny",
+        "wallet": "portfel",
+        "reportKey": "klucz raportu",
+        "notifications": "powiadomienia",
+        "account": "konto"
+      },
+      "admin": "Admin",
+      "onYourSide": "Jesteśmy po Twojej stronie",
+      "onYourSideBody": "Testujemy tylko to, o czym udowodnisz, że jest Twoje, i tylko Ty możesz otworzyć raport.",
+      "sampleReport": "Jak wygląda raport",
+      "questions": "Pytania? {email}",
+      "signOut": "Wyloguj się",
+      "authorizedOnly": "Tylko autoryzowane testy",
+      "notifications": "Powiadomienia",
+      "new": "Nowe"
+    },
+    "notifications": {
+      "eyebrow": "Powiadomienia",
+      "title": "Co się zmieniło.",
+      "intro": "Aktualizacje kolejki, raporty postępu i informacje o raportach. Najważniejsze wiadomości trafiają też na e-mail Twojego konta. Kod dostarczenia nigdy nie jest tu pokazywany: przychodzi wyłącznie e-mailem.",
+      "markAllRead": "Oznacz wszystkie jako przeczytane",
+      "explainer": {
+        "title": "O czym Cię powiadamiamy",
+        "queuedTitle": "W kolejce",
+        "queuedText": "Twoje miejsce w kolejce i szacowany start, gdy tylko dodasz test do kolejki.",
+        "startedTitle": "Test rozpoczęty",
+        "startedText": "Proces roboczy przejął Twój test. Od tej chwili możesz śledzić rój na żywo.",
+        "progressTitle": "Aktualizacja postępu gotowa",
+        "progressText": "Krótka, wstępna aktualizacja za każdym razem, gdy budżet przekroczy kolejny próg.",
+        "reportTitle": "Raport gotowy",
+        "reportText": "Twój zapieczętowany raport czeka. Kod ważny 48 godzin do jego otwarcia przychodzi e-mailem.",
+        "note": "Odezwiemy się też, gdy test się nie powiedzie, zakończy bez użytecznego wyniku lub zostanie anulowany, oraz gdy nie może wystartować, bo domenę trzeba ponownie zweryfikować albo brakuje hasła do raportu."
+      },
+      "emptyTitle": "Na razie nic",
+      "emptyText": "Powiadomimy Cię, gdy test wystartuje lub gdy aktualizacja postępu będzie gotowa."
+    },
+    "reportKey": {
+      "eyebrow": "Dostęp do raportu",
+      "title": "Twój klucz raportu.",
+      "intro": "Każdy raport końcowy jest szyfrowany tym kluczem, zanim portal go zapisze, i odszyfrowywany tylko w Twojej przeglądarce. Portal przechowuje zapieczętowany raport i Twój klucz w zablokowanej postaci. Nie przechowuje Twojego hasła.",
+      "explainer": {
+        "title": "Dlaczego hasło i co chroni",
+        "makeTitle": "Twoja przeglądarka tworzy klucz",
+        "makeText": "Para kluczy jest tworzona na tym urządzeniu. Część prywatna nigdy nie opuszcza go w postaci niezaszyfrowanej.",
+        "lockTitle": "Zablokowany Twoim hasłem",
+        "lockText": "Przed zapisaniem klucz prywatny jest szyfrowany hasłem, które znasz tylko Ty.",
+        "staffTitle": "Zespół nie może otworzyć raportu",
+        "staffText": "Raport końcowy jest zapieczętowany Twoim kluczem. Zespół i pomoc techniczna mogą obsługiwać zapieczętowany plik, ale nie mogą go czytać.",
+        "note": "Zapieczętowany raport to pełny raport z dowodami. Krótkie ustalenia na żywo i aktualizacje postępu widoczne na stronie testu nie są zapieczętowane: portal przechowuje je, aby Ci je pokazać. Nie ma resetu hasła. Jeśli je zgubisz, raporty zapieczętowane tym kluczem pozostaną zamknięte, a klucz dla przyszłych raportów możesz wymienić."
+      },
+      "dashboard": "Pulpit",
+      "assessments": "Testy",
+      "setup": {
+        "strengthEmpty": "Co najmniej 12 znaków. Najlepiej sprawdza się kilka niepowiązanych słów.",
+        "placeholderFirst": "Co najmniej 12 znaków",
+        "placeholderSecond": "To samo hasło",
+        "noMatch": "Hasła nie są takie same.",
+        "noWebCrypto": "Ta przeglądarka nie obsługuje WebCrypto. Użyj aktualnej przeglądarki przez HTTPS.",
+        "alreadyConfigured": "To konto ma już klucz raportu ({keyId}), utworzony w innej karcie lub na innym urządzeniu. Wpisane właśnie hasło nie zostało zapisane. Użyj hasła tego klucza albo wymień klucz poniżej.",
+        "couldNotSave": "Nie udało się zapisać klucza raportu.",
+        "couldNotCreate": "Nie udało się utworzyć klucza raportu.",
+        "createTitle": "Utwórz hasło do raportu",
+        "createIntro": "Przeglądarka generuje parę kluczy. Klucz prywatny jest szyfrowany Twoim hasłem, zanim opuści to urządzenie. Serwer może przechowywać zaszyfrowany klucz, ale nie może otworzyć raportu.",
+        "passphrase": "Hasło",
+        "repeatPassphrase": "Powtórz hasło",
+        "noReset": "Nie ma resetu hasła. Jeśli je zgubisz, raporty zapieczętowane tym kluczem pozostaną zamknięte. Przechowuj je w menedżerze haseł i po tym kroku pobierz zestaw odzyskiwania: z zestawem i hasłem otworzysz raport na dowolnym urządzeniu.",
+        "generating": "Generowanie klucza...",
+        "create": "Utwórz klucz raportu",
+        "readyTitle": "Klucz raportu jest gotowy",
+        "readyText": "Nowe raporty końcowe dla tego konta są pieczętowane tym kluczem. Chroń swoje hasło. Nie możemy go odzyskać.",
+        "keyId": "identyfikator klucza {keyId}",
+        "created": "Utworzono {date} · {count, plural, one {# raport zapieczętowany} few {# raporty zapieczętowane} many {# raportów zapieczętowanych} other {# raportu zapieczętowanego}} tym kluczem",
+        "downloadKit": "Pobierz zestaw odzyskiwania",
+        "kitText": "Zestaw odzyskiwania zawiera zaszyfrowany klucz prywatny i jego ustawienia. Nie zawiera Twojego hasła. Z zestawem i hasłem możesz otworzyć raport na urządzeniu, na którym nie jesteś zalogowany. Przechowuj je oddzielnie.",
+        "earlierTitle": "Wcześniejsze klucze",
+        "earlierText": "Raporty zapieczętowane wcześniejszym kluczem nadal otwierają się hasłem tego klucza. Tymi kluczami nic już nie jest pieczętowane.",
+        "replaced": "Wymieniono {date} · {count, plural, one {# raport zapieczętowany} few {# raporty zapieczętowane} many {# raportów zapieczętowanych} other {# raportu zapieczętowanego}} tym kluczem",
+        "kitFor": "Zestaw dla {keyId}",
+        "wasReplaced": "Klucz raportu został wymieniony. Nowe raporty są pieczętowane kluczem {newKeyId}. Wcześniej zapieczętowane raporty pozostają zapieczętowane kluczem {oldKeyId} i otwierają się jego hasłem. Pobierz teraz nowy zestaw odzyskiwania.",
+        "kitCurrent": "Ten zestaw należy do Twojego obecnego klucza ({keyId}).",
+        "kitEarlier": "Ten zestaw należy do wcześniejszego klucza tego konta ({keyId}).",
+        "kitOther": "Ten zestaw jest dla klucza {keyId}, który nie jest kluczem tego konta.",
+        "fileUnreadable": "Nie udało się odczytać tego pliku.",
+        "typeToCheck": "Wpisz hasło, które chcesz sprawdzić.",
+        "checkOk": "Poprawne. To hasło otwiera klucz {keyId}.",
+        "checkWrong": "To nie jest hasło do klucza {keyId}.",
+        "checkFailed": "Sprawdzenie nie mogło zostać wykonane w tej przeglądarce.",
+        "checkTitle": "Sprawdź hasło lub zestaw odzyskiwania",
+        "checkIntro": "Upewnij się, że nadal pamiętasz hasło, zanim będzie potrzebne. Sprawdzenie odbywa się w tej przeglądarce: nic nie jest wysyłane, a plik zestawu odzyskiwania nie jest przesyłany.",
+        "checkPassphrase": "Hasło do sprawdzenia",
+        "checkKit": "Zestaw odzyskiwania do sprawdzenia (opcjonalnie)",
+        "checking": "Sprawdzanie...",
+        "checkButton": "Sprawdź hasło",
+        "tickBox": "Zaznacz pole, aby potwierdzić, że rozumiesz, co stanie się z raportami zapieczętowanymi obecnym kluczem.",
+        "couldNotReplace": "Nie udało się wymienić klucza raportu.",
+        "replaceTitle": "Zgubiłeś hasło? Wymień klucz raportu",
+        "replaceText1": "Nowy klucz z nowym hasłem przejmuje od teraz wszystkie raporty. Obecny klucz ({keyId}) zostaje wycofany i pozostaje na liście wcześniejszych kluczy.",
+        "replaceText2": "Raporty już zapieczętowane obecnym kluczem ({count}) nie przechodzą na nowy klucz. Otwierają się tylko hasłem obecnego klucza. Jeśli to hasło zostało zgubione, te raporty pozostaną zamknięte: nikt nie może go zresetować, także my.",
+        "activeRuns": "{count, plural, one {Masz # test w kolejce lub w toku} few {Masz # testy w kolejce lub w toku} many {Masz # testów w kolejce lub w toku} other {Masz # testu w kolejce lub w toku}}. Ich raporty zostaną zapieczętowane kluczem, który będzie aktualny w chwili zakończenia testu.",
+        "newPassphrase": "Nowe hasło",
+        "repeatNewPassphrase": "Powtórz nowe hasło",
+        "understand": "Rozumiem, że raportów zapieczętowanych obecnym kluczem nie da się otworzyć nowym hasłem.",
+        "replaceButton": "Wymień klucz raportu",
+        "strength": {
+          "label": {
+            "0": "Za słabe",
+            "1": "Do przyjęcia",
+            "2": "Dobre",
+            "3": "Silne"
+          },
+          "hint": {
+            "short": "Użyj co najmniej 12 znaków. Dłuższa fraza jest lepsza.",
+            "repetitive": "Za dużo powtórzeń. Użyj kilku różnych słów.",
+            "pattern": "To powtarza jeden krótki wzorzec. Użyj kilku różnych słów.",
+            "guessable": "Za łatwe do odgadnięcia. Zamiast popularnego słowa z cyframi użyj kilku niepowiązanych słów.",
+            "sequence": "To sekwencja klawiszy lub liczb. Użyj kilku różnych słów.",
+            "more": "Dodaj więcej znaków albo kolejne słowo.",
+            "acceptable": "Wystarczy. Jedno słowo więcej czyni je dużo silniejszym.",
+            "good": "Dobra długość. Przechowuj je w menedżerze haseł.",
+            "strong": "Silne hasło. Przechowuj je w menedżerze haseł."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Wysłaliśmy link potwierdzający na nowy adres. Otwórz go, aby potwierdzić, że adres należy do Ciebie.",
+        "emailCancelled": "Zmiana adresu logowania została anulowana. Nic nie zostało zmienione.",
+        "deleteRequested": "Twoje konto jest zaplanowane do usunięcia. Datę wysłaliśmy na Twój adres.",
+        "deleteCancelled": "Usunięcie zostało anulowane. Twoje konto pozostaje bez zmian."
+      },
+      "errors": {
+        "emailInvalid": "Wpisz prawidłowy adres e-mail.",
+        "emailSame": "To już jest adres logowania Twojego konta.",
+        "emailStaffAccount": "To konto pracownika. Jego adres wynika z list pracowników i nie jest tu zmieniany.",
+        "emailLimit": "W ciągu ostatnich 24 godzin poproszono o zbyt wiele zmian adresu. Spróbuj ponownie jutro.",
+        "emailNoAddress": "Twoje konto nie ma adresu do zmiany.",
+        "emailUndeliverable": "Nie wysyłamy wiadomości na ten adres: wcześniejsze wiadomości zostały odrzucone lub zgłoszone jako niechciane. Wybierz inny adres.",
+        "emailNone": "Nie ma zmiany adresu do anulowania.",
+        "emailClosing": "Twoje konto jest zaplanowane do usunięcia, więc jego adres nie jest zmieniany. Najpierw anuluj usunięcie.",
+        "deleteConfirm": "Najpierw zaznacz pole.",
+        "deleteStaffAccount": "To konto pracownika. Jest usuwane z list pracowników, a nie kasowane tutaj.",
+        "deleteFailed": "Nie udało się zaplanować usunięcia. Spróbuj ponownie za chwilę.",
+        "deleteNone": "Nie ma usunięcia do anulowania."
+      },
+      "waiting": {
+        "newTitle": "Czekamy na Twój nowy adres",
+        "newText": "Wysłaliśmy link potwierdzający na {newEmail}. Otwórz go, aby potwierdzić, że adres należy do Ciebie. Link działa przez {hours} godz.",
+        "oldTitle": "Czekamy na Twój obecny adres",
+        "oldText": "Nasz zespół zarejestrował zmianę na {newEmail}, a nowy adres jest potwierdzony. Potwierdź zmianę linkiem, który wysłaliśmy na {oldEmail}.",
+        "bothTitle": "Czekamy na oba adresy",
+        "bothText": "Nasz zespół zarejestrował zmianę na {newEmail}. Potwierdź ją linkiem wysłanym na {oldEmail}, a nowy adres potwierdź linkiem wysłanym na niego.",
+        "readyTitle": "Czekamy na nasz zespół",
+        "readyText": "Oba adresy są potwierdzone. Teraz nasz zespół dokończy zmianę. Gdy to nastąpi, otrzymasz wiadomość na oba adresy."
+      },
+      "eyebrow": "Konto",
+      "title": "Twoje konto.",
+      "intro": "Adres, którym się logujesz, na który trafiają linki do logowania, powiadomienia i kody raportów, oraz usunięcie konta.",
+      "signInAddress": "Adres logowania",
+      "youSignInWith": "Logujesz się adresem",
+      "closingAddress": "Twoje konto jest zaplanowane do usunięcia, więc jego adres nie jest zmieniany. Anuluj usunięcie poniżej, aby go zmienić.",
+      "lapsesOn": "Jeśli prośba nie zostanie zrealizowana, wygaśnie {date}.",
+      "cancelChange": "Anuluj zmianę",
+      "lapsed": "Twoja prośba o zmianę adresu na {newEmail} wygasła przed realizacją. Poproś ponownie poniżej, jeśli nadal potrzebujesz zmiany.",
+      "useAnother": "Użyj zamiast tego innego adresu",
+      "newAddress": "Nowy adres logowania",
+      "sendLink": "Wyślij link potwierdzający",
+      "rules": {
+        "link": "Wysyłamy link na nowy adres. Otwarcie go i naciśnięcie Potwierdź dowodzi, że adres należy do Ciebie. Link działa przez {hours} godz.",
+        "replaces": "Nowy adres zastępuje zmianę, o którą prosiłeś wcześniej, a jej link przestaje działać.",
+        "staff": "Następnie nasz zespół dokończy zmianę. Do tego czasu nic się nie zmienia i logujesz się jak dotąd.",
+        "sessions": "Po zakończeniu wszystkie sesje Twojego konta wygasają i logujesz się ponownie nowym adresem. Saldo, domeny, testy, raporty i faktury pozostają na koncie.",
+        "invoices": "Wystawione faktury się nie zmieniają. Przy następnym doładowaniu użyte zostaną dane rozliczeniowe podane przy kasie."
+      },
+      "deleteTitle": "Usuń konto",
+      "completing": "Twoje konto jest właśnie usuwane.",
+      "scheduled": "Twoje konto jest zaplanowane do usunięcia {date}. Zaloguj się przed tą datą, aby anulować.",
+      "untilThen": "Do tego czasu nic nie jest usuwane, a nowe testy i doładowania są wstrzymane. Nasz zespół sprawdza otwarte testy, zgłoszenia nadużyć i faktury oraz decyduje o niewykorzystanych środkach. Pobierz raporty, które chcesz zachować, przed tą datą.",
+      "cancelDeletion": "Anuluj usunięcie",
+      "deletedAfter": "Twoje konto zostanie usunięte {days} dni po zgłoszeniu prośby. Do tego czasu nic nie jest usuwane i możesz to tutaj anulować.",
+      "beforeDeletion": "Przed usunięciem nasz zespół sprawdza otwarte testy, zgłoszenia nadużyć i faktury oraz decyduje o niewykorzystanych środkach: zakupione środki w kwocie {amount} lub więcej wracają na Twoją kartę, jeśli nie ma otwartego zgłoszenia nadużycia, w przeciwnym razie przepadają.",
+      "deleted": "Usuwane: Twoje domeny, testy, raporty i klucze raportów oraz dane osobowe konta. Najpierw pobierz raporty, które chcesz zachować.",
+      "kept": "Zachowywane: faktury, faktury korygujące i księga operacji przez {taxYears} lat ze względu na prawo podatkowe oraz zapisy bezpieczeństwa, takie jak dowody własności i upoważnienia do testów, przez {securityYears} lat.",
+      "confirmDelete": "Chcę usunąć moje konto."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Wpisz kwotę co najmniej €50.",
+        "max": "Pojedyncze doładowanie może wynosić maksymalnie €100,000.",
+        "rate": "Zbyt wiele prób doładowania. Spróbuj ponownie za kilka minut.",
+        "payments": "Płatności są teraz niedostępne. Nic nie zostało pobrane.",
+        "checkout": "Nie udało się uruchomić płatności. Nic nie zostało pobrane. Spróbuj ponownie za chwilę.",
+        "deletion": "Twoje konto jest zaplanowane do usunięcia, więc nie można dodać środków. Anuluj usunięcie na stronie Konto, aby dodać środki.",
+        "generic": "To się nie udało. Nic nie zostało pobrane."
+      },
+      "banner": {
+        "added": "Saldo doładowane. Możesz teraz rozpocząć test.",
+        "cancelled": "Płatność anulowana. Nic nie zostało pobrane.",
+        "stillWaiting": "Nadal czekamy, aż operator płatności potwierdzi tę płatność. Otrzymasz powiadomienie, gdy saldo zostanie doładowane. Wcześniej nic nie zostanie dodane.",
+        "confirming": "Potwierdzamy płatność u operatora płatności. Ta strona odświeża się sama.",
+        "failed": "Ta płatność nie została zrealizowana. Nic nie zostało dodane do salda."
+      },
+      "providerDev": "Płatność deweloperska jest włączona.",
+      "providerStripe": "Bezpieczna płatność przez Stripe.",
+      "providerNone": "Płatności są teraz niedostępne.",
+      "eyebrow": "Portfel",
+      "title": "Twoje saldo.",
+      "intro": "Doładuj saldo i uruchamiaj z niego testy, każdy w stałej cenie. Na saldo trafia też to, co wraca: środki z czystego wyniku i to, czego nie wykorzystał zatrzymany lub częściowy test. Gdy saldo nie pokrywa ceny testu, płacisz za niego przy kasie. Każda pula środków poniżej pokazuje datę ważności.",
+      "explainer": {
+        "title": "Na co idą Twoje pieniądze",
+        "payTitle": "Płatność za test",
+        "payText": "Wybierz pakiet w sekcji Nowy test. Gdy saldo nie pokrywa jego ceny, płacisz za ten test przy kasie, bez VAT, i otrzymujesz osobną fakturę.",
+        "holdTitle": "Blokada",
+        "holdText": "Gdy test trafia do kolejki, cena jego pakietu zostaje zablokowana. Test nigdy nie może kosztować więcej.",
+        "releaseTitle": "Zwolnienie",
+        "releaseText": "Po zakończeniu testu blokada jest zwalniana i pobierana jest opłata: cena za zakończony test, a za test częściowy lub zatrzymany przez Ciebie wykonana praca. Test, który nie powiedzie się z naszej winy, nic nie kosztuje.",
+        "cleanTitle": "Czysty wynik",
+        "cleanText": "Gdy test wraca z czystym wynikiem, zatrzymujemy niższą z kwot: opłatę lub €50, a resztę zwracamy na Twoje saldo. Zwrot powyżej €250 jest sprawdzany przez nasz zespół przed dodaniem.",
+        "cleanRuleTitle": "Co uznajemy za czysty wynik.",
+        "cleanRule": "Test kończy się zapieczętowanym raportem, pokrycie jest pełne, nie potwierdzono żadnego ustalenia o wadze średniej lub wyższej i nie podejrzewa się żadnego ustalenia o wadze wysokiej lub krytycznej. Ustalenie o nieznanej wadze liczy się jako średnie, a o nieznanym statusie jako potwierdzone.",
+        "topupTitle": "Doładowanie.",
+        "topup": "Doładowanie jest opcjonalne: dodaj środki od €50, bez VAT, a testy będą z nich startować. Każde doładowanie można wykorzystać przez 42 dni. To, co z niego zostanie po tym czasie, wygasa.",
+        "expiryTitle": "Kiedy środki wygasają.",
+        "expiry": "Środki wygasają 42 dni po dodaniu, a opłata wykorzystuje najpierw środki, które wygasają najwcześniej. Środki zablokowane dla testu w kolejce lub w toku nie wygasają przed rozliczeniem tego testu. To, co wraca z blokady, gdy jej 42 dni minęły lub mijają w ciągu 7 dni, pozostaje ważne przez 7 dni od zakończenia testu, a Ty otrzymujesz powiadomienie z tą datą. O pozostałych środkach przypominamy 12 i 4 dni przed wygaśnięciem."
+      },
+      "underReview": "Zwrot za czysty wynik w kwocie {amount} jest sprawdzany przez nasz zespół. Otrzymasz powiadomienie, gdy zapadnie decyzja.",
+      "availableNow": "Dostępne teraz",
+      "balance": "Saldo {amount}",
+      "held": "Zablokowano {amount}",
+      "choosePackage": "Wybierz pakiet",
+      "payWhenStart": "Test startuje z salda, gdy pokrywa ono cenę. W przeciwnym razie płacisz za niego przy kasie.",
+      "topupOptional": "Doładowanie, opcjonalne",
+      "vatNote": "Kwoty nie zawierają VAT. Tam, gdzie obowiązuje VAT, Stripe dolicza go przy kasie, a na saldo trafia wybrana przez Ciebie kwota.",
+      "add": "Dodaj {amount}",
+      "customAmount": "Własna kwota (EUR)",
+      "customAmountVat": "Własna kwota (EUR), bez VAT",
+      "addBalance": "Doładuj saldo",
+      "minimum": "Minimum {amount}.",
+      "stripeInvoiceNote": "Stripe wystawia fakturę za każdą płatność, test lub doładowanie, widoczną w sekcji Faktury. Firma może podać swój numer VAT przy kasie.",
+      "creditLots": "Pule środków",
+      "expiryLabel": "Ważność 42 dni",
+      "allUsed": "Wszystkie środki zostały wykorzystane.",
+      "noLots": "Brak pul środków.",
+      "left": "Pozostało {amount}",
+      "keptLot": "wróciło z testu, ważne 7 dni od tamtej chwili",
+      "fromAmount": "z {amount}",
+      "expires": "wygasa {date}",
+      "pastDate": "po terminie od {date}",
+      "keptForRun": "zachowane dla Twojego aktywnego testu",
+      "daysLeft": "{count, plural, one {Pozostał # dzień} few {Pozostały # dni} many {Pozostało # dni} other {Pozostało # dnia}}",
+      "ledgerTitle": "Księga operacji",
+      "entries": "{count, plural, one {# wpis} few {# wpisy} many {# wpisów} other {# wpisu}}, od najnowszych",
+      "noTransactions": "Brak transakcji.",
+      "noEntriesPage": "Brak wpisów na tej stronie.",
+      "runFor": "test dla {host}",
+      "availableAfter": "dostępne po operacji: {amount}",
+      "ledgerPages": "Strony księgi operacji",
+      "page": "Strona {page} z {pages}",
+      "newer": "Nowsze",
+      "older": "Starsze",
+      "questionsTitle": "Pytania dotyczące opłaty?",
+      "questionsBefore": "Każda płatność, doładowanie, blokada, zwolnienie, opłata i zwrot jest w księdze operacji, z linkiem do testu. Kwoty sumują się do dostępnego salda. Jeśli coś się nie zgadza, napisz na",
+      "questionsAfter": "a przyjrzymy się temu razem z Tobą.",
+      "paymentHistory": "Historia płatności",
+      "noPayments": "Brak płatności.",
+      "receipt": "Potwierdzenie",
+      "finishPayment": "Dokończ płatność",
+      "invoicesTitle": "Faktury",
+      "invoicesIntro": "Stripe wystawia fakturę za każdą płatność kartą, jedną na test lub doładowanie, oraz fakturę korygującą za każdy zwrot na kartę. Suma zawiera VAT tam, gdzie obowiązuje; saldo pokazuje kwotę bez niego.",
+      "noInvoices": "Brak faktur.",
+      "viewInvoice": "Zobacz fakturę {number}",
+      "view": "Zobacz",
+      "pdfInvoice": "PDF faktury {number}",
+      "creditNote": "Faktura korygująca, {date} · {tax}, zwrot na kartę",
+      "pdfCreditNote": "PDF faktury korygującej {number}",
+      "ledger": {
+        "paymentFor": "Płatność za {test}",
+        "topupDev": "Doładowanie przez lokalnego dostawcę deweloperskiego",
+        "topup": "Doładowanie",
+        "hold": "Cena zablokowana dla testu",
+        "releaseGrace": "Blokada zwolniona: {amount} z niej pozostaje ważne do {date}",
+        "release": "Blokada zwolniona",
+        "chargeStopped": "Opłata za pracę wykonaną przed zatrzymaniem testu",
+        "charge": "Opłata za test",
+        "clean": "Czysty wynik: opłata zwrócona",
+        "expiry": "Niewykorzystane środki wygasły po 42 dniach",
+        "refundDispute": "Pobrane z powodu sporu dotyczącego płatności kartą",
+        "refundProvider": "Zwrócone na kartę przez operatora płatności",
+        "refundRemoved": "Niewykorzystane środki usunięte",
+        "refund": "Zwrócone na kartę",
+        "refundFailed": "Nie udało się wysłać zwrotu: środki przywrócone",
+        "disputeWon": "Spór dotyczący płatności kartą rozstrzygnięty na Twoją korzyść: środki przywrócone",
+        "adjustmentReason": "Korekta przez pomoc techniczną: {reason}",
+        "adjustment": "Korekta przez pomoc techniczną",
+        "payment": {
+          "partlyRefunded": "Opłacone, częściowo zwrócone",
+          "paid": "Opłacone",
+          "refunded": "Zwrócone",
+          "pending": "Jeszcze nieopłacone",
+          "cancelled": "Anulowane",
+          "expired": "Wygasłe, nieopłacone",
+          "notCompleted": "Niezrealizowane"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Wpisz kwotę co najmniej {min}.",
+        "errorMax": "Pojedyncze doładowanie może wynosić najwyżej {max}.",
+        "cleanText": "Gdy test kończy się czystym wynikiem, zatrzymujemy niższą z kwot: opłatę lub {keep}, a resztę zwracamy na Twoje saldo. Zwrot powyżej {review} przed dodaniem sprawdza nasz zespół.",
+        "topup": "Doładowanie jest opcjonalne: dodaj środki od {min} bez VAT, a testy będą z nich korzystać. Każde doładowanie można wykorzystać przez 42 dni. Pozostała po tym czasie kwota wygasa."
+      },
+      "lotSource": {
+        "stripe": "Płatność kartą",
+        "dev": "Dev",
+        "mock": "Test",
+        "clean_credit": "Środki za czysty wynik",
+        "refund_reversal": "Zwrot cofnięty",
+        "dispute_won": "Spór wygrany",
+        "adjustment": "Korekta"
+      },
+      "entryKind": {
+        "TOPUP": "Doładowanie",
+        "HOLD": "Blokada",
+        "CHARGE": "Obciążenie",
+        "RELEASE": "Zwolnienie",
+        "CLEAN_CREDIT": "Środki za czysty wynik",
+        "REFUND": "Zwrot",
+        "EXPIRY": "Wygaśnięcie",
+        "ADJUSTMENT": "Korekta"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Wpisz nazwę domeny, na przykład example.com.",
+        "invalid": "To nie jest prawidłowa nazwa domeny. Wpisz ją w formie example.com.",
+        "port": "Wpisz domenę bez portu. Testy używają HTTPS na standardowym porcie.",
+        "ip": "Adresy IP nie są akceptowane. Wpisz nazwę domeny.",
+        "single-label": "Wpisz pełną nazwę domeny, na przykład example.com.",
+        "local": "Nazwy lokalne i wewnętrzne nie są akceptowane. Wpisz domenę publiczną.",
+        "suffix": "To publiczny sufiks, z którego korzysta wiele stron, a nie Twoja własna domena. Wpisz swoją domenę.",
+        "government": "Domeny rządowe i wojskowe nie są akceptowane.",
+        "too-long": "Ta nazwa hosta jest za długa.",
+        "private": "Ten host wskazuje na adres prywatny lub zarezerwowany. Weryfikować i testować można tylko strony pod adresem publicznym. Skieruj domenę i jej wersję z www na adres publiczny, a następnie spróbuj ponownie.",
+        "limit": "To konto osiągnęło maksimum 50 domen. Usuń domenę, której już nie potrzebujesz, aby zrobić miejsce.",
+        "limit-rows": "To konto dodało i usunęło zbyt wiele domen. Skontaktuj się z pomocą techniczną, a zrobimy miejsce.",
+        "in-use": "Ta domena ma test w kolejce, w toku lub oczekujący. Anuluj go lub poczekaj na jego zakończenie, a następnie usuń domenę.",
+        "domain": "Tej domeny nie ma na Twoim koncie.",
+        "method": "Ta metoda weryfikacji jest niedostępna.",
+        "host": "Ta nazwa hosta nie jest już akceptowana. Skontaktuj się z pomocą techniczną, jeśli uważasz, że to błąd.",
+        "rate": "Zbyt wiele prób w krótkim czasie. Odczekaj kilka minut i spróbuj ponownie.",
+        "lookup": "Nie udało nam się teraz sprawdzić tego w DNS. Nic nie zostało rozstrzygnięte. Spróbuj ponownie za minutę.",
+        "no-address": "Ten host nie ma adresu w DNS, więc nie ma strony do sprawdzenia. Użyj zamiast tego rekordu DNS lub skrzynki funkcyjnej.",
+        "https-refused": "Nie udało nam się połączyć ze stroną przez HTTPS, ani pod domeną, ani pod jej wersją z www. Plik i tag meta wymagają strony, która odpowiada przez HTTPS z ważnym certyfikatem. Jeśli strona nie ma HTTPS, użyj rekordu DNS.",
+        "https-timeout": "Strona nie odpowiedziała na czas przez HTTPS, ani pod domeną, ani pod jej wersją z www. Jeśli strona nie ma HTTPS lub zapora blokuje nasze żądanie, użyj rekordu DNS.",
+        "unreachable": "Nie udało nam się dotrzeć do strony przez HTTPS. Jeśli strona nie ma HTTPS, użyj rekordu DNS.",
+        "tls": "Certyfikat HTTPS strony nie został zaakceptowany, więc nie mogliśmy jej sprawdzić. Napraw certyfikat lub użyj rekordu DNS.",
+        "redirect": "Strona przekierowuje na adres, za którym nie podążamy. Podążamy tylko za przekierowaniami do tego samego hosta lub jego wersji z www, przez HTTPS na standardowym porcie.",
+        "redirect-insecure": "Strona przekierowuje na adres bez HTTPS. Podążamy tylko za przekierowaniami, które pozostają na HTTPS.",
+        "redirect-many": "Strona przekierowuje więcej niż trzy razy z rzędu. Na tym się zatrzymujemy.",
+        "redirect-bad": "Strona odpowiedziała przekierowaniem, które nie wskazuje adresu, który możemy odczytać.",
+        "server": "Strona odpowiedziała błędem serwera. Nic nie zostało rozstrzygnięte. Spróbuj ponownie za minutę.",
+        "dns-missing": "Nie znaleźliśmy jeszcze rekordu TXT pod tą nazwą. Zmiany DNS mogą chwilę potrwać. Wartość pozostaje taka sama, więc możesz sprawdzić ponownie później.",
+        "dns-mismatch": "Pod tą nazwą jest rekord TXT, ale nie z Twoją wartością. Skopiuj wartość dokładnie tak, jak jest pokazana.",
+        "file-blocked": "Strona odrzuciła nasze żądanie pliku. Prawdopodobnie blokuje nas zapora lub ochrona przed botami. Przepuść nasze żądanie albo użyj rekordu DNS.",
+        "file-missing": "Strona odpowiedziała, że pod tym adresem nie ma pliku. Musi być udostępniany przez HTTPS ze statusem 200.",
+        "file-status": "Strona nie odpowiedziała na nasze żądanie pliku statusem 200.",
+        "file-mismatch": "Znaleźliśmy plik, ale Twojej wartości nie ma w nim w osobnej linii.",
+        "meta-blocked": "Strona odrzuciła nasze żądanie strony głównej. Prawdopodobnie blokuje nas zapora lub ochrona przed botami. Przepuść nasze żądanie albo użyj rekordu DNS.",
+        "meta-status": "Strona główna nie odpowiedziała statusem 200.",
+        "meta-missing": "Nie znaleźliśmy tagu meta hackmywebsite-verification w sekcji head strony głównej.",
+        "meta-mismatch": "Znaleźliśmy tag meta, ale jego treść nie jest Twoją wartością.",
+        "mailbox-invalid": "Wpisz jeden adres skrzynki, na przykład security@ i Twoja domena.",
+        "mailbox-role": "Kod może trafić tylko na skrzynkę funkcyjną: admin, administrator, hostmaster, postmaster, webmaster, security lub abuse.",
+        "mailbox-host": "Skrzynka musi być dokładnie w tej domenie.",
+        "mailbox-suppressed": "Nie możemy wysyłać na tę skrzynkę: wcześniejsza wiadomość została odrzucona lub zgłoszona jako niechciana. Wybierz inną skrzynkę funkcyjną lub inną metodę.",
+        "mailbox-provider": "Skrzynka funkcyjna jest niedostępna dla tej domeny. Należy ona do dostawcy poczty, u którego skrzynka taka jak admin@ może należeć do każdego. Użyj rekordu DNS, pliku na stronie, tagu meta lub podpisanego upoważnienia.",
+        "busy": "Ta domena była w tym samym momencie zmieniana, więc kod nie został wysłany. Spróbuj ponownie.",
+        "send-cap": "W ostatniej godzinie poprosiłeś o kilka kodów dla tej domeny. Odczekaj, zanim poprosisz o kolejny.",
+        "host-cap": "Dla tej domeny poproszono o zbyt wiele kodów. Spróbuj ponownie później.",
+        "code-format": "Wpisz osiem cyfr z wiadomości.",
+        "no-code": "Dla tej domeny nie ma otwartego kodu. Poproś o nowy.",
+        "code-expired": "Ten kod wygasł. Poproś o nowy.",
+        "code-wrong": "Ten kod jest nieprawidłowy.",
+        "code-locked": "Zbyt wiele błędnych kodów. Ten kod jest zablokowany. Poproś o nowy.",
+        "code-wrong-paused": "Ten kod jest nieprawidłowy. Dla tej domeny wpisano zbyt wiele błędnych kodów, więc kody na skrzynkę są wstrzymane.",
+        "mailbox-paused": "Kod nie został wysłany: kody na skrzynkę dla tej domeny są wstrzymane.",
+        "code-paused": "Kod nie został sprawdzony: kody na skrzynkę dla tej domeny są wstrzymane.",
+        "mailbox-off": "Kod nie został wysłany: kody na skrzynkę są wyłączone dla tej domeny.",
+        "code-off": "Kod nie został sprawdzony: kody na skrzynkę są wyłączone dla tej domeny.",
+        "mailbox-owner": "Tylko zweryfikowany właściciel tej domeny lub nasz zespół może wyłączyć lub włączyć kody na skrzynkę.",
+        "mailbox-staff-off": "Nasz zespół wyłączył kody na skrzynkę dla tej domeny. Skontaktuj się z pomocą techniczną, aby je ponownie włączyć.",
+        "open": "Podpisane upoważnienie dla tej domeny już czeka na przegląd.",
+        "cap": "Dziś przesłano kilka dokumentów dla tej domeny. Spróbuj ponownie jutro.",
+        "confirm": "Zaznacz pole, aby potwierdzić, że osoba podpisująca może upoważnić do testów.",
+        "doc-missing": "Wybierz podpisany dokument do przesłania.",
+        "doc-size": "Dokument jest większy niż 10 MB.",
+        "doc-type": "Prześlij podpisany dokument jako plik PDF, PNG lub JPG.",
+        "signer-name": "Wpisz imię i nazwisko osoby podpisującej.",
+        "signer-title": "Wpisz stanowisko osoby podpisującej.",
+        "signer-organisation": "Wpisz organizację, w imieniu której podpisuje ta osoba.",
+        "signer-email": "Wpisz jeden służbowy adres e-mail osoby podpisującej.",
+        "signer-phone": "Wpisz numer telefonu osoby podpisującej, same cyfry, opcjonalnie z + na początku.",
+        "upload": "Nie udało się odczytać przesłanego pliku. Spróbuj ponownie.",
+        "origin": "To żądanie nie pochodzi z tej strony.",
+        "generic": "To się nie udało. Spróbuj ponownie."
+      },
+      "notices": {
+        "added": "Domena dodana. Wybierz, jak chcesz udowodnić kontrolę.",
+        "exists": "Ta domena jest już na Twoim koncie.",
+        "verified": "Domena zweryfikowana. Możesz ją wybrać w nowym teście.",
+        "verified-resumed": "Domena zweryfikowana. Każdy test, który czekał na ten dowód, wrócił do kolejki na swoje dawne miejsce.",
+        "sent": "Kod jest w drodze. Wygasa po 15 minutach.",
+        "queued": "Kod jest w kolejce, ale nasz dostawca poczty jeszcze go nie przyjął. Jeśli nie dotrze w ciągu kilku minut, poproś o nowy.",
+        "submitted": "Dokument otrzymany. Nasz zespół go sprawdzi, a o decyzji otrzymasz powiadomienie i wiadomość e-mail.",
+        "switched-off": "Kody na skrzynkę są wyłączone dla tej domeny. Nikt nie otrzyma dla niej kodu, na żadnym koncie, dopóki ich ponownie nie włączysz.",
+        "switched-on": "Kody na skrzynkę są ponownie włączone dla tej domeny.",
+        "removed": "Domena usunięta. Zachowujemy jej dowody własności i zapisy upoważnień wcześniejszych testów. Możesz ją dodać ponownie w każdej chwili."
+      },
+      "methods": {
+        "dns": "Rekord DNS",
+        "file": "Plik na stronie",
+        "meta": "Tag meta",
+        "email": "Skrzynka funkcyjna",
+        "manual": "Podpisane upoważnienie",
+        "dev": "Rozwój lokalny",
+        "unknown": "Nieznana metoda"
+      },
+      "phrases": {
+        "dns": "rekord DNS",
+        "file": "plik na stronie",
+        "meta": "tag meta",
+        "email": "skrzynkę funkcyjną",
+        "manual": "podpisane upoważnienie",
+        "dev": "lokalny przełącznik deweloperski",
+        "unknown": "nieznaną metodę"
+      },
+      "state": {
+        "verified": "Zweryfikowana",
+        "pending": "Niezweryfikowana",
+        "review": "W przeglądzie",
+        "rejected": "Odrzucona",
+        "expired": "Wygasła",
+        "revoked": "Wycofana",
+        "removed": "Usunięta"
+      },
+      "eyebrow": "Własność",
+      "title": "Twoje domeny.",
+      "intro": "Testujemy tylko to, o czym udowodnisz, że jest Twoje. Udowodnij kontrolę nad domeną raz, rekordem DNS, plikiem na stronie, tagiem meta, skrzynką funkcyjną lub podpisanym upoważnieniem. Dowód jest ważny 90 dni.",
+      "explainer": {
+        "title": "Pięć sposobów na udowodnienie kontroli",
+        "dns": "Dodaj rekord TXT pod _hackmywebsite.<twoja domena>. Najlepsze, jeśli zarządzasz DNS. Zmiany mogą chwilę potrwać.",
+        "file": "Udostępnij mały plik tekstowy pod adresem /.well-known/hackmywebsite-verification.txt. Najlepsze, jeśli możesz wdrażać zmiany na stronie.",
+        "meta": "Umieść jeden tag meta w sekcji head strony głównej. Najlepsze, jeśli możesz edytować szablon strony, ale nie serwer.",
+        "email": "Wysyłamy ośmiocyfrowy kod na skrzynkę funkcyjną domeny, taką jak security@ lub admin@. Kod wygasa po 15 minutach.",
+        "manual": "Prześlij podpisane oświadczenie, gdy inne sposoby nie są możliwe. Nasz zespół potwierdza osobę podpisującą przed zatwierdzeniem.",
+        "note": "Dlaczego o to prosimy: testowanie strony, której nie kontrolujesz, jest atakiem, a nie testem. Wystarczy jeden dowód. Obejmuje dokładną nazwę hosta i jej wersję z www; inne subdomeny są osobnymi domenami. Wartość do opublikowania nie zmienia się sama, więc zawsze możesz do niej wrócić. Pozostaw rekord DNS, plik lub tag meta na miejscu: sprawdzamy je ponownie przy starcie testu."
+      },
+      "listLabel": "Domeny na Twoim koncie",
+      "emptyTitle": "Brak domen",
+      "emptyText": "Dodaj domenę, którą chcesz przetestować. Następnie wybierzesz, jak udowodnić kontrolę.",
+      "validUntil": "{method} · ważne do {date}",
+      "daysLeft": "({count, plural, one {pozostał # dzień} few {pozostały # dni} many {pozostało # dni} other {pozostało # dnia}})",
+      "expiredOn": "Wygasła {date}. Zweryfikuj ponownie, aby uruchamiać nowe testy.",
+      "expired": "Wygasła. Zweryfikuj ponownie, aby uruchamiać nowe testy.",
+      "revoked": "Wycofana przez nasz zespół. Możesz zweryfikować ponownie.",
+      "inReview": "Podpisane upoważnienie czeka na przegląd.",
+      "notVerified": "Jeszcze niezweryfikowana.",
+      "waitingRuns": "{count, plural, one {# test czeka} few {# testy czekają} many {# testów czeka} other {# testu czeka}} na ponowną weryfikację tej domeny.",
+      "proofAndRenewal": "Dowód i odnowienie",
+      "verifyThis": "Zweryfikuj tę domenę",
+      "verifyAgain": "Zweryfikuj ponownie",
+      "addTitle": "Dodaj domenę",
+      "domainOrUrl": "Domena lub URL",
+      "addButton": "Dodaj domenę",
+      "addNote": "Dodanie domeny niczego nie uruchamia. Akceptujemy tylko publiczne nazwy domen: bez adresów IP, nazw wewnętrznych oraz domen rządowych i wojskowych.",
+      "openAssessment": "Otwórz test",
+      "assessmentN": "Test {n}",
+      "checkNow": "Sprawdź teraz",
+      "lastCheck": "Sprawdzono {count, plural, one {# raz} few {# razy} many {# razy} other {# razy}}. Ostatni wynik: {result}",
+      "received": "Co otrzymaliśmy: {detail}",
+      "evidence": {
+        "dns": "Rekord TXT {name} zawierał Twoją wartość.",
+        "file": "Plik pod adresem {url} zawierał Twoją wartość.",
+        "meta": "Strona główna pod adresem {url} miała Twój tag meta w sekcji head.",
+        "email": "Wpisano kod, który wysłaliśmy na {mailbox}.",
+        "manual": "Podpisane przez: {name}, {title} w {organisation}, i zatwierdzone przez nasz zespół.",
+        "dev": "Zaakceptowano bez dowodu w lokalnym systemie deweloperskim.",
+        "yourSite": "Twoja strona",
+        "aRoleMailbox": "skrzynka funkcyjna",
+        "theSigner": "osoba podpisująca"
+      },
+      "panel": {
+        "label": "Weryfikacja {host}",
+        "domain": "Domena",
+        "proven": "Udowodniono przez {phrase}. Ważne do {date}. Obejmuje {host} i www.{host}.",
+        "expiredOn": "Weryfikacja wygasła {date}. Nowe testy dla tej domeny nie mogą wystartować, dopóki nie zweryfikujesz jej ponownie.",
+        "expired": "Weryfikacja wygasła. Nowe testy dla tej domeny nie mogą wystartować, dopóki nie zweryfikujesz jej ponownie.",
+        "revokedReason": "Nasz zespół wycofał weryfikację. Powód: {reason} Możesz zweryfikować domenę ponownie poniżej.",
+        "revoked": "Nasz zespół wycofał weryfikację. Możesz zweryfikować domenę ponownie poniżej.",
+        "manualOpen": "Twoje podpisane upoważnienie czeka na przegląd. W międzyczasie możesz też użyć innej metody.",
+        "notVerified": "Jeszcze niezweryfikowana. Wybierz poniżej jedną metodę. Wystarczy jeden dowód.",
+        "chooseMethod": "Wybierz metodę",
+        "fresh90": "Nowy dowód daje świeże 90 dni od dnia, w którym się powiedzie.",
+        "methods": "Metody weryfikacji"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# test dla tej domeny czeka na ważny dowód. Zweryfikuj domenę, a wróci na swoje miejsce w kolejce.} few {# testy dla tej domeny czekają na ważny dowód. Zweryfikuj domenę, a wrócą na swoje miejsce w kolejce.} many {# testów dla tej domeny czeka na ważny dowód. Zweryfikuj domenę, a wrócą na swoje miejsce w kolejce.} other {# testu dla tej domeny czeka na ważny dowód. Zweryfikuj domenę, a wrócą na swoje miejsce w kolejce.}} Test, który czeka dłużej niż {days} dni, zostaje anulowany i nic nie jest za niego pobierane.",
+        "resumed": "{count, plural, one {# test, który czekał na ten dowód, wrócił do kolejki na swoje dawne miejsce.} few {# testy, które czekały na ten dowód, wróciły do kolejki na swoje dawne miejsca.} many {# testów, które czekały na ten dowód, wróciło do kolejki na swoje dawne miejsca.} other {# testu, które czekały na ten dowód, wróciło do kolejki na swoje dawne miejsca.}}",
+        "cancelled": "{count, plural, one {# test dla tej domeny został anulowany, gdy wycofano weryfikację. Nic nie zostało pobrane, a zablokowane środki wróciły na Twoje saldo.} few {# testy dla tej domeny zostały anulowane, gdy wycofano weryfikację. Nic nie zostało pobrane, a zablokowane środki wróciły na Twoje saldo.} many {# testów dla tej domeny zostało anulowanych, gdy wycofano weryfikację. Nic nie zostało pobrane, a zablokowane środki wróciły na Twoje saldo.} other {# testu dla tej domeny zostało anulowane, gdy wycofano weryfikację. Nic nie zostało pobrane, a zablokowane środki wróciły na Twoje saldo.}}",
+        "stopping": "{count, plural, one {# test, który trwał w chwili wycofania weryfikacji, jest zatrzymywany. Nic nie jest za niego pobierane, a zablokowane środki wrócą na Twoje saldo po jego zatrzymaniu.} few {# testy, które trwały w chwili wycofania weryfikacji, są zatrzymywane. Nic nie jest za nie pobierane, a zablokowane środki wrócą na Twoje saldo po ich zatrzymaniu.} many {# testów, które trwały w chwili wycofania weryfikacji, jest zatrzymywanych. Nic nie jest za nie pobierane, a zablokowane środki wrócą na Twoje saldo po ich zatrzymaniu.} other {# testu, które trwały w chwili wycofania weryfikacji, jest zatrzymywane. Nic nie jest za nie pobierane, a zablokowane środki wrócą na Twoje saldo po ich zatrzymaniu.}}"
+      },
+      "proof": {
+        "title": "Zapisany dowód",
+        "method": "Metoda",
+        "verified": "Zweryfikowano",
+        "validUntil": "Ważne do",
+        "account": "Konto",
+        "covers": "Obejmuje",
+        "coversValue": "{host} i www.{host}",
+        "reference": "Numer referencyjny",
+        "givenUp": "Porzucono {date}, gdy domena została usunięta z Twojego konta.",
+        "withdrawn": "Wycofane przez nasz zespół {date}."
+      },
+      "dns": {
+        "intro": "Dodaj ten rekord TXT tam, gdzie zarządzasz DNS domeny {host}.",
+        "type": "Typ",
+        "name": "Nazwa",
+        "value": "Wartość",
+        "noteBefore": "Niektórzy dostawcy sami dodają domenę. W takim przypadku wpisz jako nazwę tylko",
+        "noteAfter": ". Zmiany DNS mogą chwilę potrwać. Wartość nigdy nie zmienia się sama, więc możesz opuścić tę stronę i sprawdzić ponownie później. Pozostaw rekord na miejscu: sprawdzamy go ponownie przy starcie testu."
+      },
+      "file": {
+        "intro": "Utwórz plik tekstowy, który zawiera dokładnie tę linię:",
+        "serve": "i udostępnij go przez HTTPS pod tym adresem:",
+        "note": "Adres musi odpowiadać statusem 200. Podążamy za przekierowaniem do wersji z www tego samego hosta i za żadnym innym. Gdy {host} w ogóle nie odpowiada przez HTTPS, pobieramy plik z www.{host}. Pozostaw plik na miejscu: pobieramy go ponownie przy starcie testu."
+      },
+      "meta": {
+        "intro": "Dodaj ten tag w sekcji head strony głównej pod adresem {url}",
+        "note": "Tag musi być w samej sekcji head. Tag w treści strony, w komentarzu lub w skrypcie się nie liczy. Gdy {host} w ogóle nie odpowiada przez HTTPS, odczytujemy stronę główną www.{host}. Pozostaw go na miejscu: pobieramy stronę ponownie przy starcie testu."
+      },
+      "email": {
+        "offStaff": "Nasz zespół wyłączył kody na skrzynkę dla {host}. Nikt nie otrzyma kodu dla tej domeny, na żadnym koncie. Zweryfikuj zamiast tego przez DNS, plik lub tag meta.",
+        "offOwner": "Kody na skrzynkę są wyłączone dla {host}. Nikt nie otrzyma kodu dla tej domeny, na żadnym koncie, dopóki zweryfikowany właściciel ich ponownie nie włączy. Zweryfikuj zamiast tego przez DNS, plik lub tag meta.",
+        "paused": "Kody na skrzynkę są wstrzymane do {time}. Zweryfikuj zamiast tego przez DNS, plik lub tag meta.",
+        "pauseEnds": "Wstrzymanie kończy się {date}.",
+        "intro": "Wysyłamy ośmiocyfrowy kod na jedną skrzynkę funkcyjną w {host}: {mailboxes}. Żaden inny adres nie może go otrzymać. Wiadomość podaje Twoje konto ({account}) i informuje, że kod upoważnia do testów bezpieczeństwa {host}.",
+        "send": "Wyślij kod",
+        "codeSent": "Kod trafił na {mailbox} {sent}. Wygasa {expires}. Wykorzystane próby: {used} z {max}.",
+        "theMailbox": "skrzynkę",
+        "rules": "Kod wygasa po {ttl} min i blokuje się po {max} błędnych próbach. Nowy kod zastępuje poprzedni. {wrong} błędnych kodów dla tej domeny w ciągu 24 godzin, na dowolnym koncie, wstrzymuje kody na skrzynkę na {pause} min.",
+        "codeLabel": "Kod z wiadomości",
+        "verify": "Zweryfikuj",
+        "switchTitle": "Kody na skrzynkę dla tej domeny",
+        "switchOffText": "Jako zweryfikowany właściciel możesz wyłączyć kody na skrzynkę dla {host}. Wtedy nikt nie otrzyma kodu dla tej domeny, na żadnym koncie, dopóki ich ponownie nie włączysz. Rekord DNS, plik i tag meta nadal działają.",
+        "switchOff": "Wyłącz kody na skrzynkę",
+        "switchedOffOwner": "Wyłączono {date}. Gdy je ponownie włączysz, każde konto z {host} znów może poprosić o kod, w zwykłych limitach.",
+        "switchOn": "Włącz kody na skrzynkę",
+        "switchedOffStaff": "Wyłączone przez nasz zespół {date}. Tylko nasz zespół może je ponownie włączyć: skontaktuj się z pomocą techniczną."
+      },
+      "manual": {
+        "intro": "Dla hostów, w których rekord DNS, plik i skrzynka funkcyjna nie są możliwe. Osoba, która może upoważnić do testów bezpieczeństwa {host}, podpisuje oświadczenie, Ty je przesyłasz, a nasz zespół potwierdza osobę podpisującą osobnym kanałem przed podjęciem decyzji. Trwa to dłużej niż inne metody.",
+        "waiting": "Czeka na przegląd",
+        "uploaded": "Przesłano {date}: {file} ({size}), podpisane przez: {signer}. O decyzji otrzymasz powiadomienie i wiadomość e-mail.",
+        "rejected": "Ostatni dokument nie został zaakceptowany",
+        "download": "Pobierz oświadczenie",
+        "downloadAfter": "dla {host}. Podaje ono Twoje konto i zawiera numer referencyjny przypisany do tej domeny.",
+        "step2": "Poproś o podpis osobę, która może upoważnić do testów, z imieniem i nazwiskiem, stanowiskiem, organizacją, służbowym e-mailem i telefonem.",
+        "step3": "Prześlij skan lub zdjęcie podpisanego oświadczenia (PDF, PNG lub JPG, maksymalnie 10 MB) z tymi samymi danymi.",
+        "signerName": "Imię i nazwisko osoby podpisującej",
+        "signerTitle": "Stanowisko",
+        "organisation": "Organizacja",
+        "signerEmail": "Służbowy e-mail osoby podpisującej",
+        "signerPhone": "Telefon osoby podpisującej",
+        "document": "Podpisane oświadczenie",
+        "confirm": "Potwierdzam, że osoba podpisująca może upoważnić do testów bezpieczeństwa {host}, i rozumiem, że Wasz zespół skontaktuje się z nią, aby to sprawdzić.",
+        "upload": "Prześlij do przeglądu"
+      },
+      "devVerify": "Zweryfikuj bez dowodu (tylko rozwój lokalny)",
+      "remove": {
+        "title": "Usuń tę domenę",
+        "offer": "Usuń {host} ze swojego konta, gdy nie jest już potrzebna. Najpierw zostaniesz poproszony o potwierdzenie. To, co zostało udowodnione i upoważnione, pozostaje w zapisach.",
+        "button": "Usuń domenę",
+        "blocked": "{count, plural, one {Nie można usunąć {host}, dopóki # test dla niej jest w kolejce, w toku lub czeka na dowód. Anuluj go lub poczekaj na jego zakończenie, a następnie usuń domenę.} few {Nie można usunąć {host}, dopóki # testy dla niej są w kolejce, w toku lub czekają na dowód. Anuluj je lub poczekaj na ich zakończenie, a następnie usuń domenę.} many {Nie można usunąć {host}, dopóki # testów dla niej jest w kolejce, w toku lub czeka na dowód. Anuluj je lub poczekaj na ich zakończenie, a następnie usuń domenę.} other {Nie można usunąć {host}, dopóki # testu dla niej jest w kolejce, w toku lub czeka na dowód. Anuluj je lub poczekaj na ich zakończenie, a następnie usuń domenę.}}",
+        "keep": "Zachowaj domenę",
+        "confirmButton": "Usuń {host}",
+        "confirmTitle": "Usunąć {host} z Twojego konta?",
+        "confirmText": "Domena znika z Twojej listy i zwalnia miejsce: konto może mieć {max} domen. Jej weryfikacja kończy się teraz, więc nie można dla niej uruchomić nowego testu. Zachowujemy dowody własności i zapisy upoważnień wcześniejszych testów, bo pokazują, kto zezwolił na który test. Możesz dodać domenę ponownie później i zweryfikować ją jeszcze raz, z nową wartością do opublikowania."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "OCZEKUJE NA WERYFIKACJĘ",
+      "QUEUED": "W KOLEJCE",
+      "RUNNING": "W TOKU",
+      "REPORTING": "RAPORTOWANIE",
+      "COMPLETE": "ZAKOŃCZONY",
+      "PARTIAL": "CZĘŚCIOWY",
+      "INCONCLUSIVE": "NIEROZSTRZYGNIĘTY",
+      "FAILED": "NIEUDANY",
+      "CANCELLED": "ANULOWANY",
+      "REFUNDED": "ZWRÓCONY"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Zweryfikuj domenę",
+          "text": "Udowodnij, że kontrolujesz stronę, rekordem DNS, plikiem, tagiem meta, skrzynką funkcyjną lub podpisanym upoważnieniem. Wystarczy jeden dowód."
+        },
+        "key": {
+          "title": "Ustaw hasło do raportu",
+          "text": "Twój raport końcowy jest pieczętowany tym kluczem. Bez niego nikt nie otworzy raportu, nawet my."
+        },
+        "start": {
+          "title": "Rozpocznij test",
+          "text": "Wybierz zakres i limit budżetu. Podczas pracy agentów otrzymujesz aktualizacje postępu."
+        }
+      },
+      "overview": "Przegląd",
+      "welcome": "Witaj ponownie {name}.",
+      "welcomeAnon": "Witaj ponownie.",
+      "intro": "Saldo, zweryfikowane domeny i testy w jednym miejscu.",
+      "introNew": " Jesteś tu nowy? Poniższe kroki pomogą uruchomić pierwszy test.",
+      "startAssessment": "Rozpocznij test",
+      "stats": {
+        "available": "Dostępne saldo",
+        "held": "Zablokowano {amount}",
+        "noHold": "Brak aktywnej blokady",
+        "domains": "Zweryfikowane domeny",
+        "domainsNote": "dowód własności zapisany",
+        "completed": "Zakończone testy",
+        "completedNote": "dostępne raporty końcowe",
+        "active": "Aktywne testy",
+        "activeNote": "w kolejce lub w toku"
+      },
+      "recent": "Ostatnie testy",
+      "recentNote": "Aktualizacje postępu i zapieczętowane raporty.",
+      "viewAll": "Zobacz wszystkie",
+      "empty": "Brak testów",
+      "emptyBody": "Zweryfikuj domenę, a następnie wybierz Szybki skan, Pentest lub test Deep. Test startuje z salda albo płacisz za niego przy kasie.",
+      "choosePackage": "Wybierz pakiet",
+      "freeRetest": "bezpłatny ponowny test",
+      "briefings": "{count, plural, one {# aktualizacja} few {# aktualizacje} many {# aktualizacji} other {# aktualizacji}}",
+      "notifications": "Powiadomienia",
+      "all": "Wszystkie",
+      "noNotifications": "Na razie nic. Powiadomimy Cię, gdy test wystartuje i gdy aktualizacja postępu będzie gotowa.",
+      "gettingStarted": "Pierwsze kroki",
+      "gettingStartedBody": "Trzy kroki od rejestracji do zapieczętowanego raportu. Testujemy tylko to, o czym udowodnisz, że jest Twoje, i tylko Ty możesz otworzyć raport końcowy.",
+      "doneOf": "Zrobiono {done} z {total}",
+      "step": "Krok {n}",
+      "stepDone": " · zrobione",
+      "stepNext": " · następny",
+      "doNow": "Zrób to teraz",
+      "open": "Otwórz"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "zażądano zatrzymania",
+        "held": "wstrzymany do przeglądu",
+        "parked": "zweryfikuj domenę ponownie",
+        "blockedKey": "ustaw hasło do raportu, aby rozpocząć",
+        "blockedProof": "sprawdzanie dowodu domeny",
+        "position": "pozycja {position} z {total}",
+        "offline": "{place} · skaner offline",
+        "eta": "{place} · start za około {eta}",
+        "next": "{place} · następny do startu"
+      },
+      "eyebrow": "Testy",
+      "title": "Każdy test w jednym miejscu.",
+      "intro": "Pozycja w kolejce, ustalenia na żywo i zapieczętowane raporty. Otwórz test, aby śledzić pracę roju.",
+      "new": "Nowy test",
+      "explainer": {
+        "title": "Co dzieje się z testem",
+        "queued": {
+          "title": "W kolejce",
+          "text": "Czeka na proces roboczy, w kolejności zgłoszeń. Widzisz swoją pozycję i szacowany start, a my powiadamiamy Cię przy pierwszym starcie."
+        },
+        "running": {
+          "title": "W toku",
+          "text": "Agenci mapują, sondują i dowodzą. Otrzymujesz aktualizację postępu za każdym razem, gdy zostanie wykorzystana część budżetu."
+        },
+        "reporting": {
+          "title": "Raportowanie",
+          "text": "Ustalenia są sprawdzane z dowodami, a następnie raport jest pisany i pieczętowany Twoim kluczem."
+        },
+        "complete": {
+          "title": "Zakończony",
+          "text": "Wysyłamy e-mailem kod dostarczenia ważny 48 godzin. Raport z testu Deep jest udostępniany dopiero po tym, jak osoba z naszego zespołu sprawdzi jego ustalenia."
+        }
+      },
+      "empty": "Brak testów",
+      "emptyBody": "Doładuj saldo, zweryfikuj domenę i ustaw hasło do raportu, aby zacząć. Ciekawi Cię, co otrzymasz? Najpierw przeczytaj przykładowy raport.",
+      "start": "Rozpocznij test",
+      "sampleReport": "Przykładowy raport",
+      "col": {
+        "target": "Cel",
+        "depth": "Zakres",
+        "budget": "Budżet",
+        "updates": "Aktualizacje",
+        "status": "Status",
+        "started": "Rozpoczęto"
+      },
+      "freeRetest": "bezpłatny ponowny test",
+      "notStarted": "nie rozpoczęto"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Wybierz pakiet.",
+        "consent": "Zaznacz pole upoważnienia, aby dodać test do kolejki.",
+        "consent-deep": "Test Deep wymaga Twojej wyraźnej zgody na testy zmieniające dane. Zaznacz też drugie pole.",
+        "statement": "Tekst upoważnienia został zaktualizowany, gdy ta strona była otwarta. Przeczytaj go ponownie i potwierdź.",
+        "balance": "Twoje dostępne saldo nie pokrywa już tego pakietu. Wybierz go ponownie, aby zapłacić przy kasie.",
+        "domain": "Wybierz jedną ze swoich zweryfikowanych domen.",
+        "expired": "Dowód własności tej domeny wygasł. Najpierw zweryfikuj domenę ponownie.",
+        "key": "Najpierw ustaw hasło do raportu. Raport końcowy jest nim pieczętowany.",
+        "hold": "To konto jest w trakcie przeglądu. Nie możesz dodać nowego testu do kolejki, dopóki przegląd nie zostanie zamknięty.",
+        "hold-domain": "Ta domena jest w trakcie przeglądu. Nie możesz dodać dla niej nowego testu, dopóki przegląd nie zostanie zamknięty.",
+        "rate": "Zbyt wiele prób uruchomienia testu. Spróbuj ponownie później.",
+        "failed": "Nie udało się dodać testu do kolejki i nic nie zostało zablokowane. Spróbuj ponownie.",
+        "checkout": "Nie udało się uruchomić płatności. Nic nie zostało pobrane. Spróbuj ponownie za chwilę.",
+        "payments": "Płatności są teraz niedostępne. Nic nie zostało pobrane.",
+        "deletion": "Twoje konto jest zaplanowane do usunięcia, więc nie można dodać nowego testu do kolejki. Najpierw anuluj usunięcie na stronie Konto.",
+        "generic": "Sprawdź formularz i spróbuj ponownie."
+      },
+      "ready": "gotowe",
+      "needed": "wymagane",
+      "eyebrow": "Nowy test",
+      "title": "Wybierz pakiet.",
+      "intro": "Jedna stała cena za test, bez VAT. Gdy saldo pokrywa cenę, test startuje z salda. W przeciwnym razie płacisz za ten test przy kasie, a startuje on, gdy tylko płatność zostanie potwierdzona, z osobną fakturą. Raport końcowy jest pieczętowany Twoim kluczem.",
+      "seeReport": "Zobacz, jak wygląda raport.",
+      "reviewBody": "Testy dodane wcześniej do kolejki zachowują swoje miejsce i blokadę podczas oczekiwania, a w tym czasie nic nie jest za nie pobierane. Pytania dotyczące przeglądu:",
+      "needsTwo": "Zanim test wystartuje, potrzebne są dwie rzeczy. Każda Cię chroni: weryfikacja domeny gwarantuje, że nikt nie skieruje roju na cudzą stronę, a hasło do raportu sprawia, że tylko Ty możesz otworzyć raport końcowy.",
+      "reqDomain": {
+        "title": "Zweryfikowana domena",
+        "text": "Cel wymaga domeny z ważnym dowodem własności.",
+        "action": "Zweryfikuj domenę"
+      },
+      "reqKey": {
+        "title": "Hasło do raportu",
+        "text": "Raport jest pieczętowany Twoim kluczem przed zapisaniem. Bez klucza nie ma czym go zapieczętować.",
+        "action": "Ustaw hasło"
+      },
+      "target": "1. Cel",
+      "targetNote": "Wyświetlane są tylko domeny z ważnym dowodem własności. Dowód jest sprawdzany ponownie przy starcie testu, więc pozostaw rekord DNS, plik lub tag meta na miejscu do zakończenia testu.",
+      "domainReviewed": "W trakcie przeglądu. Brak nowych testów dla tej domeny, dopóki przegląd nie zostanie zamknięty.",
+      "proofUntil": "dowód ważny do {date}",
+      "furtherNotice": "odwołania",
+      "package": "2. Pakiet",
+      "balance": "Twoje saldo: dostępne {amount}",
+      "packageNote1": "Szybki skan mapuje stronę i sprawdza ją żądaniami tylko do odczytu. Pentest uruchamia pełny rój bez zmieniania danych. Test Deep może też udowodnić wpływ, zmieniając obiekty, które sam tworzy, wyłącznie za Twoją wyraźną zgodą. Ceny nie zawierają VAT; tam, gdzie obowiązuje VAT, Stripe dolicza go przy kasie.",
+      "packageNote2": "Zakończony test kosztuje swoją cenę, czysty wynik maksymalnie €50. Test, który kończy się wcześniej lub który zatrzymasz, kosztuje wykonaną pracę, do wysokości ceny. To, czego test nie wykorzysta, pozostaje na saldzie tak długo, jak te środki są ważne. Strona portfela pokazuje daty.",
+      "packageNote3": "Pentest i test Deep obejmują jeden bezpłatny ponowny test tej samej domeny w tym samym pakiecie, uruchamiany ze strony zakończonego testu w ciągu {days} dni od jego zakończenia. Ponowny test niczego nie blokuje i nic nie kosztuje.",
+      "usually": "Zwykle {typical} od startu",
+      "quote": "Poproś o wycenę",
+      "fifo": "Testy są obsługiwane w kolejności zgłoszeń.",
+      "nothingWaiting": "Obecnie nic nie czeka.",
+      "waiting": "{count, plural, one {Przed nowym testem jest teraz # test} few {Przed nowym testem są teraz # testy} many {Przed nowym testem jest teraz # testów} other {Przed nowym testem jest teraz # testu}}.",
+      "afterQueue": "Po dodaniu do kolejki strona testu pokaże Twoją pozycję i szacowany start.",
+      "authorization": "3. Upoważnienie",
+      "authorizationNote": "Przy każdym teście przechowujemy zapis tego upoważnienia: kto je udzielił, kiedy oraz dla jakiej domeny i pakietu.",
+      "fromBalance": "Rozpocznij za {price} z salda",
+      "pay": "Zapłać {price} i rozpocznij",
+      "noPayments": "Płatności są teraz niedostępne. Pakiet pokryty przez saldo nadal może wystartować.",
+      "followLive": "Możesz śledzić test na żywo. Powiadomimy Cię w chwili jego startu."
+    },
+    "orders": {
+      "all": "Wszystkie testy",
+      "eyebrow": "Zamówienie",
+      "meta": "{price}, bez VAT · zamówiono {date}",
+      "failedTitle": "Test nie mógł wystartować.",
+      "failedBody": "Twoja płatność {price} jest na saldzie. {reason} Gdy problem zostanie rozwiązany, uruchom test ponownie z sekcji Nowy test: wystartuje wtedy z salda i nie zapłacisz ponownie.",
+      "newAssessment": "Nowy test",
+      "cancelledTitle": "Płatność anulowana. Nic nie zostało pobrane.",
+      "cancelledBody": "Żaden test nie został dodany do kolejki. Możesz ponownie wybrać pakiet, kiedy zechcesz.",
+      "paidTitle": "Twoja płatność {price} dotarła. Test jest dodawany do kolejki.",
+      "paidRefresh": "Ta strona odświeża się sama i przeniesie Cię do testu, gdy tylko trafi do kolejki.",
+      "paidSlow": "Trwa to dłużej niż powinno. Otrzymasz powiadomienie, gdy test trafi do kolejki, a płatność jest w tym czasie bezpieczna na Twoim saldzie.",
+      "confirming": "Potwierdzamy płatność u operatora płatności. Ta strona odświeża się sama.",
+      "stillWaiting": "Nadal czekamy, aż operator płatności potwierdzi tę płatność. Otrzymasz powiadomienie, gdy test trafi do kolejki. Nic nie zostanie pobrane przed potwierdzeniem płatności.",
+      "finish": "Dokończ płatność",
+      "notPaid": "To zamówienie nie jest jeszcze opłacone. Nic nie zostało pobrane."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "OCZEKUJE NA WERYFIKACJĘ",
+      "QUEUED": "W KOLEJCE",
+      "RUNNING": "W TOKU",
+      "REPORTING": "RAPORTOWANIE",
+      "COMPLETE": "ZAKOŃCZONY",
+      "PARTIAL": "CZĘŚCIOWY",
+      "INCONCLUSIVE": "NIEROZSTRZYGNIĘTY",
+      "FAILED": "NIEUDANY",
+      "CANCELLED": "ANULOWANY",
+      "REFUNDED": "ZWRÓCONY"
+    },
+    "run": {
+      "measured": {
+        "none": "Zmierzone źródło: nie zmierzono.",
+        "label": "Zmierzone źródło:",
+        "matches": "(zgodne z adresem przypisanym do tego testu).",
+        "mismatch": "(to nie jest adres przypisany do tego testu, więc kontrola bezpieczeństwa zatrzymała test).",
+        "unassigned": "(do tego testu nie przypisano adresu)."
+      },
+      "allowlist": {
+        "and": " i ",
+        "comma": ", ",
+        "noneBefore": "Zakres adresów, z którego pochodzą nasze skany, zostanie opublikowany na",
+        "noneLink": "stronie zgłoszeń nadużyć",
+        "noneAfter": "przed rozpoczęciem pierwszego testu produkcyjnego. Do tego czasu nie ma czego dodawać do listy dozwolonych.",
+        "originRun": "Nasze skany dla tego testu pochodzą z ",
+        "origin": "Nasze skany pochodzą z ",
+        "allowlistRun": ". Dodaj {count, plural, one {ten zakres} few {te zakresy} many {te zakresy} other {te zakresy}} do listy dozwolonych w zaporze lub WAF.",
+        "allowlist": ". Dodaj {count, plural, one {ten zakres} few {te zakresy} many {te zakresy} other {te zakresy}} do listy dozwolonych w zaporze lub WAF przed dodaniem testu do kolejki, aby test nie został przerwany.",
+        "usesBefore": "Ten test używa ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Przegląd eksperta",
+        "chipAhead": "Po teście",
+        "chipWaiting": "W przeglądzie",
+        "chipReleased": "Udostępniony",
+        "ahead": "Gdy ten test Deep zakończy się raportem, osoba z naszego zespołu sprawdzi każde ustalenie, zanim raport zostanie Ci udostępniony. Otrzymasz wiadomość, gdy to nastąpi.",
+        "waiting": "Osoba z naszego zespołu sprawdza ustalenia tego testu Deep, zanim raport zostanie Ci udostępniony. Gdy raport zostanie udostępniony, otrzymasz wiadomość z kodem do jego otwarcia.",
+        "releasedOn": "Osoba z naszego zespołu sprawdziła ustalenia tego testu Deep i udostępniła raport {date}. Chcesz omówić go z nami?",
+        "released": "Osoba z naszego zespołu sprawdziła ustalenia tego testu Deep i udostępniła raport. Chcesz omówić go z nami?",
+        "call": "Umów rozmowę o tym raporcie"
+      },
+      "retest": {
+        "title": "Bezpłatny ponowny test",
+        "chipIncluded": "W cenie",
+        "chipUsed": "Wykorzystany",
+        "chipExpired": "Wygasł",
+        "moment": "{day} o {time} UTC",
+        "test": "test",
+        "of": "To bezpłatny ponowny test Twojego testu {test} dla {host}. Nic nie jest za niego blokowane ani pobierane, także gdy zostanie anulowany lub zakończy się wcześniej, i jest to jedyny ponowny test tego testu.",
+        "ofCompleted": "To bezpłatny ponowny test Twojego testu {test} dla {host}, zakończonego {date}. Nic nie jest za niego blokowane ani pobierane, także gdy zostanie anulowany lub zakończy się wcześniej, i jest to jedyny ponowny test tego testu.",
+        "openOriginal": "Otwórz test, który jest powtarzany",
+        "used": "Jedyny bezpłatny ponowny test tego testu został uruchomiony {date}. Test ma jeden ponowny test, także gdy zostanie on anulowany lub zakończy się wcześniej.",
+        "openRetest": "Otwórz ponowny test",
+        "expired": "Bezpłatny ponowny test tego testu można było uruchomić do {until}. Nowy test {host} uruchamiasz w sekcji Nowy test, w cenie jego pakietu.",
+        "available": "Ten {test} obejmuje jeden bezpłatny ponowny test: ten sam pakiet na {host} jeszcze raz, na przykład aby sprawdzić poprawki. Nic nie jest blokowane ani pobierane. Uruchom go przed {until}. Wymaga ważnego dowodu własności domeny i ponownie Twojego upoważnienia, i jest to jedyny ponowny test tego testu.",
+        "blockedDomain": "Zweryfikuj ponownie {host}, aby uruchomić ponowny test: dowód własności domeny nie jest teraz ważny.",
+        "verifyDomain": "Zweryfikuj domenę",
+        "blockedKey": "Ustaw hasło do raportu, aby uruchomić ponowny test: jego raport jest pieczętowany Twoim kluczem.",
+        "setPassphrase": "Ustaw hasło",
+        "start": "Uruchom bezpłatny ponowny test",
+        "errors": {
+          "consent": "Zaznacz pole upoważnienia, aby uruchomić ponowny test.",
+          "consent-deep": "Ponowny test Deep wymaga Twojej wyraźnej zgody na testy zmieniające dane. Zaznacz też drugie pole.",
+          "statement": "Tekst upoważnienia został zaktualizowany, gdy ta strona była otwarta. Przeczytaj go ponownie i potwierdź.",
+          "rate": "Zbyt wiele prób. Spróbuj ponownie później.",
+          "expired": "Czas na bezpłatny ponowny test tego testu minął.",
+          "not-included": "Ten test nie obejmuje bezpłatnego ponownego testu.",
+          "not-complete": "Bezpłatny ponowny test można uruchomić po zakończeniu tego testu.",
+          "domain": "Domena tego testu nie jest już zweryfikowana na Twoim koncie. Najpierw zweryfikuj ją ponownie.",
+          "domain-expired": "Dowód własności tej domeny wygasł. Najpierw zweryfikuj domenę ponownie.",
+          "hold": "To konto jest w trakcie przeglądu. Nie możesz uruchomić ponownego testu, dopóki przegląd nie zostanie zamknięty.",
+          "hold-domain": "Ta domena jest w trakcie przeglądu. Nie możesz uruchomić dla niej ponownego testu, dopóki przegląd nie zostanie zamknięty.",
+          "key": "Najpierw ustaw hasło do raportu. Raport końcowy jest nim pieczętowany.",
+          "deletion": "Twoje konto jest zaplanowane do usunięcia, więc ponowny test nie może wystartować. Najpierw anuluj usunięcie na stronie Konto.",
+          "failed": "Nie udało się dodać ponownego testu do kolejki, nadal jest on dostępny. Spróbuj ponownie.",
+          "unknown": "Ponowny test nie mógł wystartować. Sprawdź stronę i spróbuj ponownie."
+        }
+      },
+      "stopSentence": {
+        "hold": "Ten test jest wstrzymywany do przeglądu przez nasz dział zgłoszeń nadużyć. Skaner otrzymuje polecenie zatrzymania, a test czeka w kolejce do zamknięcia przeglądu. Za przerwaną próbę nie jest pobierana opłata.",
+        "stall": "Skaner nie wykazywał postępu i otrzymuje polecenie zatrzymania. Test wraca do kolejki i jest uruchamiany ponownie. Za przerwaną próbę nie jest pobierana opłata.",
+        "timeout": "Ten test przekroczył limit czasu i otrzymuje polecenie zatrzymania. Jeśli skaner odda raport na czas, otrzymasz częściowy wynik, w przeciwnym razie test kończy się bez opłat.",
+        "other": "Zażądano zatrzymania. Proces roboczy otrzymuje polecenie zatrzymania, a test kończy się w ciągu dziesięciu minut."
+      },
+      "status": {
+        "heldRetest": "Ten ponowny test jest wstrzymany do przeglądu przez nasz dział zgłoszeń nadużyć. Podczas oczekiwania nie jest pobierana opłata.",
+        "held": "Ten test jest wstrzymany do przeglądu przez nasz dział zgłoszeń nadużyć. Zachowuje blokadę środków, a podczas oczekiwania nie jest pobierana opłata.",
+        "queued": "Czeka na proces roboczy. Otrzymasz powiadomienie, gdy wystartuje.",
+        "queuedAgain": "Czeka na proces roboczy. Test został przerwany i zacznie się od początku, gdy nadejdzie jego kolej.",
+        "pending": "Ten test czeka na nowy dowód własności domeny. Zweryfikuj domenę ponownie, a test odzyska swoje miejsce w kolejce.",
+        "running": "Rój pracuje. Aktualizacje postępu pojawiają się poniżej w miarę trwania testu.",
+        "reporting": "Skan zakończony. Ustalenia są sprawdzane z dowodami, a raport jest pisany i pieczętowany Twoim kluczem.",
+        "completeReview": "Raport końcowy jest zapieczętowany. Osoba z naszego zespołu sprawdza ustalenia, zanim raport zostanie Ci udostępniony, a Ty otrzymasz wiadomość, gdy to nastąpi.",
+        "complete": "Raport końcowy jest zapieczętowany. Kod i link do jego otwarcia wysłaliśmy Ci e-mailem.",
+        "partialReview": "Test zakończył się wcześniej z częściowym wynikiem. Raport obejmuje to, co przetestowano, i jest zapieczętowany. Osoba z naszego zespołu sprawdza ustalenia, zanim raport zostanie Ci udostępniony, a Ty otrzymasz wiadomość, gdy to nastąpi.",
+        "partial": "Test zakończył się wcześniej z częściowym wynikiem. Raport obejmuje to, co przetestowano. Jest zapieczętowany, a kod i link do jego otwarcia wysłaliśmy Ci e-mailem.",
+        "cancelledCharged": "Test został anulowany. Pobrano opłatę za pracę wykonaną przed zatrzymaniem, a reszta blokady wróciła na Twoje saldo.",
+        "cancelled": "Test został anulowany. Nic nie zostało pobrane{back, select, yes {, a blokada wróciła na Twoje saldo} other {}}.",
+        "failed": "Test zakończył się, zanim raport mógł zostać zapieczętowany. Nic nie zostało pobrane{back, select, yes {, a blokada wróciła na Twoje saldo} other {}}.",
+        "inconclusive": "Test zakończył się bez użytecznego wyniku. Nic nie zostało pobrane{back, select, yes {, a blokada wróciła na Twoje saldo} other {}}.",
+        "closed": "Ten test jest zamknięty."
+      },
+      "clean": {
+        "chipReview": "Zwrot w przeglądzie",
+        "chipDeclined": "Zwrot nie zastosowany",
+        "chipCredited": "Zwrócono",
+        "title": "Czysty wynik",
+        "intro": "Pokrycie było pełne i nie potwierdzono niczego o wadze średniej lub wyższej. Za czysty wynik zatrzymujemy maksymalnie {fee}, a resztę opłaty zwracamy.",
+        "review": "Zwrot w kwocie {credit} jest w przeglądzie: zwrot powyżej {threshold} jest sprawdzany przez nasz zespół przed dodaniem. Do czasu decyzji obowiązuje opłata {charged}. Otrzymasz wiadomość, gdy zapadnie decyzja, i nie musisz nic robić.",
+        "declined": "Sprawdziliśmy ten wynik i nie zastosowaliśmy zwrotu w kwocie {credit}, więc obowiązuje opłata {charged}. Napisz na {support}, a omówimy to razem z Tobą.",
+        "credited": "Zwróciliśmy {credit} na Twoje saldo. Ten test kosztował Cię {charged}.",
+        "nothing": "Za ten test nic nie zostało pobrane, więc nie było czego zwracać.",
+        "small": "Ten test kosztował {charged}, czyli nie więcej niż kwota, którą zatrzymujemy, więc nie było czego zwracać."
+      },
+      "back": "Wszystkie testy",
+      "notice": {
+        "reissued": "Utworzono nowy kod dostarczenia. Stary kod już nie działa.",
+        "reissueLimited": "Nie utworzono nowego kodu: osiągnięto limit nowych kodów na godzinę dla tego raportu. Karta w sekcji Raport końcowy pokazuje, kiedy możliwy będzie kolejny.",
+        "noReport": "Ten test nie ma jeszcze zapieczętowanego raportu.",
+        "cancelDoneRetest": "Ponowny test został anulowany przed startem. Nic nie zostało pobrane.",
+        "cancelDone": "Test został anulowany przed startem. Nic nie zostało pobrane, a blokada wróciła na Twoje saldo.",
+        "cancelRequested": "Polecenie zatrzymania jest w drodze do procesu roboczego. Test zakończy się, gdy tylko proces to potwierdzi, najpóźniej w ciągu dziesięciu minut.",
+        "stopped": "Test został zatrzymany.",
+        "stoppedCharged": "Pobrano opłatę za pracę wykonaną przed zatrzymaniem, a reszta blokady wróciła na Twoje saldo.",
+        "stoppedNothing": "Nic nie zostało pobrane.",
+        "stoppedNothingHold": "Nic nie zostało pobrane, a blokada wróciła na Twoje saldo.",
+        "cancelConfirm": "Zaznacz pole, aby potwierdzić, że chcesz zatrzymać ten test.",
+        "cancelClosed": "Ten test był już zamknięty. Nic się nie zmieniło.",
+        "cancelRate": "Zbyt wiele żądań. Spróbuj ponownie za jakiś czas."
+      },
+      "stats": {
+        "package": "Pakiet",
+        "mode": "Tryb {mode}",
+        "price": "Cena",
+        "free": "Bezpłatnie",
+        "priceRetest": "ponowny test w cenie wcześniejszego testu",
+        "priceHeld": "zablokowane, dopóki test jest otwarty",
+        "priceReleased": "blokada zwolniona",
+        "charged": "Pobrano",
+        "chargedRetest": "za ponowny test nic nie jest pobierane",
+        "chargedNothing": "na razie nic",
+        "chargedSoFar": "wykorzystano dotąd",
+        "chargedFinal": "kwota końcowa",
+        "updates": "Aktualizacje postępu"
+      },
+      "progress": "Postęp",
+      "ofCap": "{pct}% limitu",
+      "queue": {
+        "title": "Kolejka",
+        "position": "Pozycja {position} z {total}",
+        "offline": "Szacowany start: nieznany, dopóki skaner jest offline. Twoje miejsce jest zachowane.",
+        "eta": "Szacowany start: za {eta}.",
+        "soon": "Szacowany start: gdy tylko proces roboczy go przejmie, zwykle w ciągu minuty.",
+        "fifo": "Kolejka działa w kolejności zgłoszeń. Szacunek opiera się na tym, ile zwykle trwają testy przed Twoim, i zmienia się, gdy się kończą. Po starcie {test} trwa zwykle {typical}.",
+        "bandRun": "Test w przedziale {band}",
+        "verify": "Zweryfikuj domenę ponownie",
+        "setKey": "Ustaw hasło do raportu"
+      },
+      "explainer": {
+        "title": "Co dzieje się podczas tego testu",
+        "updatesTitle": "Aktualizacje postępu",
+        "updates": "Przy {thresholds} budżetu otrzymujesz krótką aktualizację z tym, co dotąd znaleziono, tutaj i e-mailem. Aktualizacje są wstępne.",
+        "checkedTitle": "Sprawdzony i zapieczętowany",
+        "checked": "Po zakończeniu skanu ustalenia są sprawdzane z dowodami. Raport jest następnie szyfrowany Twoim kluczem.",
+        "deliveredTitle": "Dostarczony tylko Tobie",
+        "delivered": "Wysyłamy e-mailem kod ważny 48 godzin. Raport otwierasz w przeglądarce swoim hasłem."
+      },
+      "findings": {
+        "title": "Ustalenia na żywo",
+        "subtitle": "Tytuł, punkt końcowy, waga i status. Dowody są w zapieczętowanym raporcie końcowym.",
+        "found": "Znaleziono: {count}",
+        "emptyOpen": "Brak ustaleń. Lista zapełnia się, gdy rój je zgłasza.",
+        "empty": "Dla tego testu nie zapisano ustaleń.",
+        "untitled": "Ustalenie bez tytułu",
+        "noEndpoint": "punkt końcowy nie został zapisany"
+      },
+      "updates": {
+        "title": "Aktualizacje postępu",
+        "subtitle": "Krótkie aktualizacje za każdym razem, gdy budżet przekroczy kolejny próg.",
+        "empty": "Brak aktualizacji postępu.",
+        "seq": "Aktualizacja {seq} z {total}",
+        "meta": "Przy {pct}% budżetu · {date} · wstępne"
+      },
+      "target": {
+        "title": "Cel",
+        "domain": "Zweryfikowana domena: {host}",
+        "proof": "Dowód własności ważny do {date}",
+        "notRecorded": "nie zapisano",
+        "authorized": "Upoważnione przez Ciebie {date}{aggressive, select, yes {, łącznie z testami zmieniającymi dane} other {}}. Przechowujemy ten zapis wraz z testem."
+      },
+      "source": "Skąd pochodzi skan",
+      "stop": {
+        "title": "Musisz zatrzymać?",
+        "first": "{kind, select, cancel {Zażądano zatrzymania} hold {Ten test jest wstrzymywany do przeglądu} stall {Skaner otrzymał polecenie zatrzymania i ponownego startu} other {Ten test jest zatrzymywany}}{hasTime, select, yes { o {time}} other {}}.",
+        "second": "{back, select, yes {Wraca do kolejki} other {Kończy się}}, gdy tylko proces roboczy to potwierdzi{hasDeadline, select, yes {, najpóźniej o {deadline}} other {}}.",
+        "waitingRetest": "Ten ponowny test nie wystartował. Anulowanie nic nie kosztuje i wykorzystuje jedyny bezpłatny ponowny test danego testu.",
+        "waiting": "Ten test nie wystartował. Anulowanie nic nie kosztuje, a cała blokada wraca na Twoje saldo.",
+        "workingRetest": "Proces roboczy zatrzyma się w ciągu dziesięciu minut. Zatrzymanie ponownego testu nic nie kosztuje i wykorzystuje jedyny bezpłatny ponowny test danego testu.",
+        "working": "Proces roboczy zatrzyma się w ciągu dziesięciu minut. Pobierana jest opłata za dotychczas wykonaną pracę (w tej chwili {charged}), a reszta blokady jest zwalniana.",
+        "confirmCancel": "Tak, anuluj ten test.",
+        "confirmRetest": "Tak, zatrzymaj ten ponowny test.",
+        "confirmStop": "Tak, zatrzymaj ten test i pobierz opłatę za wykonaną pracę.",
+        "cancel": "Anuluj test",
+        "stop": "Zatrzymaj test",
+        "questions": "Pytania dotyczące tego testu? Napisz na",
+        "withId": "podając identyfikator testu."
+      },
+      "again": {
+        "title": "Uruchomić ponownie?",
+        "body": "Ten test jest zamknięty. Nowy test tej samej domeny uruchamiasz z formularza, z własnym pakietem i ceną.",
+        "new": "Nowy test"
+      }
+    },
+    "explainer": {
+      "title": "Jak to działa"
+    },
+    "finalReport": {
+      "title": "Raport końcowy",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} B",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Ustaw hasło do raportu",
+      "chip": {
+        "keyMissing": "Brak klucza raportu",
+        "noReport": "Brak raportu",
+        "withdrawn": "Raport wycofany",
+        "noBundle": "Brak zapieczętowanego raportu",
+        "noCode": "Brak kodu",
+        "active": "Kod aktywny",
+        "expired": "Kod wygasł",
+        "usedUp": "Kod wykorzystany",
+        "locked": "Kod zablokowany",
+        "review": "W przeglądzie eksperta"
+      },
+      "open": "Raport zostanie zapieczętowany i dostarczony po zakończeniu testu. Wyślemy kod ważny 48 godzin, a Ty odszyfrujesz raport w przeglądarce.",
+      "parked": "Ten test nie może wystartować: jego raport musi zostać zapieczętowany Twoim kluczem raportu, a to konto go nie ma. Ustaw hasło do raportu, a test wystartuje sam. Bez niego zostanie anulowany po {days} dniach, bez opłat.",
+      "noReport": "Ten test zakończył się bez raportu. Raport jest udostępniany tylko dla testu zakończonego pełnym lub częściowym wynikiem, więc nie ma czego otworzyć ani o jaki kod prosić.",
+      "withdrawn": "Raport z tego testu został wycofany {date}. Zapieczętowany plik i jego kody dostarczenia zostały usunięte, więc nie można go już otworzyć. Skontaktuj się z pomocą techniczną, jeśli masz pytania.",
+      "demoNoKey": "Test się zakończył, ale nie ma klucza raportu, którym można by zapieczętować raport. Ustaw hasło do raportu, a ten podgląd od razu zapieczętuje raport nowym kluczem.",
+      "noBundle": "Ten test zakończył się bez zapieczętowanego raportu. Raportu nie da się zapieczętować później, bo portal nigdy nie przechowuje czytelnej kopii. Skontaktuj się z pomocą techniczną, podając identyfikator testu {id}.",
+      "noCode": "Obecnie nie ma kodu dostarczenia dla tego raportu. Sam zapieczętowany raport jest przechowywany. Poproś o kod poniżej.",
+      "active": "Kod jest ważny do {until}. Pozostałe pobrania: {left} z {max}. Pobranie to jedno ściągnięcie zaszyfrowanego pliku tym kodem.",
+      "openReport": "Otwórz zapieczętowany raport",
+      "openByMail": "Otwórz go linkiem z wiadomości e-mail albo poproś poniżej o nowy kod.",
+      "expired": "Ostatni kod wygasł {date}.",
+      "usedUp": "Ostatni kod został użyty {max} razy, co jest jego limitem.",
+      "locked": "Ostatni kod został zablokowany{attempts, select, yes { po 10 błędnych próbach} other {}}.",
+      "lockedOn": "Ostatni kod został zablokowany {date}{attempts, select, yes { po 10 błędnych próbach} other {}}.",
+      "untouched": "Sam zapieczętowany raport jest nienaruszony. Poproś poniżej o nowy kod.",
+      "mail": {
+        "sent": "Kod został wysłany na {to}.",
+        "pending": "Wiadomość z kodem jeszcze nie wyszła. Nadal próbujemy dostarczyć ją na {to}.",
+        "bounced": "Wiadomość z kodem została wysłana na {to}, ale wróciła niedostarczona. Skontaktuj się z pomocą techniczną: adresu konta nie można zmienić w portalu.",
+        "suppressed": "Nie wysyłamy wiadomości na {to}: wcześniejsze wiadomości na ten adres zostały odrzucone lub odmówiono ich przyjęcia. Skontaktuj się z pomocą techniczną.",
+        "failed": "Nie udało się wysłać wiadomości z kodem na {to}. Poproś o nowy kod. Jeśli to się powtarza, skontaktuj się z pomocą techniczną."
+      },
+      "review": "Raport jest zapieczętowany Twoim kluczem raportu. Zanim zostanie Ci udostępniony, osoba z naszego zespołu sprawdza ustalenia tego testu Deep. Gdy raport zostanie udostępniony, otrzymasz wiadomość z kodem do jego otwarcia.",
+      "sealed": "Raport jest zapieczętowany Twoim kluczem raportu. Portal przechowuje tylko zapieczętowany plik i nie może go otworzyć.",
+      "sealedToKey": "Zapieczętowany kluczem",
+      "earlierKey": "Wcześniejszy klucz. Ten raport otwiera się hasłem tego klucza.",
+      "sha": "SHA-256 zapieczętowanego pakietu",
+      "bundleLine": "{size}, zapieczętowano {date}. Strona dostarczenia sprawdza pobrany plik z tym skrótem, zanim cokolwiek otworzy.",
+      "reissue": "Wyślij mi nowy kod",
+      "limited": "W ostatniej godzinie poprosiłeś o {limit} nowe kody. Kolejny będzie możliwy po {retry}.",
+      "anHour": "godzinie",
+      "rules": "Kod dostarczenia wygasa po 48 godzinach. Do odszyfrowania wymagane jest Twoje hasło. Nowy kod zastępuje obecny i trafia wyłącznie na adres konta. Maksymalnie {limit} nowych kodów na godzinę.",
+      "localCode": "Lokalny kod dostarczenia: {code}"
+    },
+    "swarm": {
+      "warning": "ostrzeżenie",
+      "title": "Myślenie roju",
+      "subtitle": "Wybrane notatki operatora, a nie surowe rozumowanie modelu.",
+      "notes": "{count} {count, plural, one {notatka} few {notatki} many {notatek} other {notatki}}",
+      "live": "na żywo",
+      "archive": "archiwum",
+      "collapse": "Zwiń",
+      "expand": "Rozwiń",
+      "warningLabel": "etykieta ostrzeżenia",
+      "waiting": "Czekamy na pierwsze notatki od roju.",
+      "empty": "Dla tego testu nie zapisano notatek.",
+      "showing": "Pokazano najnowsze notatki: {shown} z {total}.",
+      "updates": "Aktualizuje się co kilka sekund, gdy test jest otwarty.",
+      "read": "Czytaj notatki",
+      "error": "Nie udało się odświeżyć kanału na żywo. Spróbuje ponownie sam.",
+      "roles": {
+        "mapper": "Mapowanie powierzchni",
+        "authz": "Kontrola dostępu",
+        "injector": "Dane wejściowe i wstrzykiwanie",
+        "chain": "Ścieżki ataku",
+        "exploiter": "Dowód wpływu",
+        "frontend": "Analiza klienta i bundla",
+        "api": "Kontrakty i wersje API",
+        "cloud": "Infrastruktura i ekspozycja",
+        "session": "Tożsamość i sesje",
+        "logic": "Logika biznesowa i wyścigi",
+        "overseer": "Ostateczna bramka i audyt dowodów",
+        "reporter": "Dowody i opis",
+        "swarm": "Agent"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Otwórz zapieczętowany raport",
+    "stillStored": "Sam zapieczętowany raport jest nadal przechowywany na koncie. Jego właściciel może po zalogowaniu poprosić o nowy kod.",
+    "problem": {
+      "replaced": "Dla tego raportu wydano nowszy kod, więc ten kod i jego link już nie działają. Nowszy kod trafia e-mailem do właściciela konta, z własnym linkiem.",
+      "locked": "Ten kod dostarczenia został zablokowany po zbyt wielu błędnych próbach i już nie działa. {stillStored}",
+      "expired": "Ten kod dostarczenia wygasł. Kod jest ważny 48 godzin. {stillStored}",
+      "used": "Ten kod dostarczenia został użyty {max} razy, co jest jego limitem. {stillStored}",
+      "unknown": "Ten link nie prowadzi do raportu. Może być niekompletny albo raport nie jest już dostępny. Jeśli jesteś właścicielem, zaloguj się: strona testu pokaże, czy raport istnieje."
+    },
+    "notAvailable": "Ten link dostarczenia jest niedostępny.",
+    "openRun": "Otwórz stronę testu",
+    "requestCode": "Poproś o nowy kod",
+    "signIn": "Zaloguj się",
+    "signInReissue": "Zaloguj się, aby wydać ponownie",
+    "eyebrow": "Zapieczętowane dostarczenie",
+    "title": "Otwórz swój raport.",
+    "intro": "Raport dla {host} jest zapieczętowany Twoim kluczem raportu. Wpisz kod ważny 48 godzin z wiadomości e-mail i hasło do raportu. Odszyfrowanie odbywa się w tej przeglądarce.",
+    "expires": "Link wygasa {date}. {left, plural, one {Pozostało {left} pobranie} few {Pozostały {left} pobrania} many {Pozostało {left} pobrań} other {Pozostało {left} pobrania}}. Pobranie to jedno ściągnięcie zaszyfrowanego pliku tym kodem. Zapisanie lub wydrukowanie otwartego raportu się nie liczy.",
+    "support": "Pomoc techniczna nie może odszyfrować raportu ani zresetować hasła. To celowe: zapieczętowany raport otwiera się tylko Twoim kluczem raportu i hasłem. Kodu można użyć {max} razy. Wpisanie błędnego hasła nie zużywa użycia.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Ta przeglądarka nie obsługuje WebCrypto. Użyj aktualnej przeglądarki przez HTTPS.",
+        "malformedData": "Dane raportu są uszkodzone i nie dało się ich odczytać.",
+        "malformedKey": "Klucz raportu jest uszkodzony i nie dało się go odczytać.",
+        "wrongPassphrase": "Błędne hasło. Raport nie został odszyfrowany.",
+        "damaged": "Pobrany plik nie zgadza się z przechowywanym raportem (różni się jego SHA-256). Nic nie zostało otwarte. Spróbuj ponownie.",
+        "wrongKey": "Ten raport został zapieczętowany innym kluczem raportu. Użyj hasła lub zestawu odzyskiwania klucza, którym go zapieczętowano.",
+        "integrity": "Raport nie przeszedł kontroli integralności i nie został otwarty. Przechowywany pakiet może być uszkodzony.",
+        "badKit": "Ten plik nie jest zestawem odzyskiwania hackmywebsite.ai.",
+        "newerKit": "Ten zestaw odzyskiwania ma nowszy format, niż rozumie ta strona."
+      },
+      "unreachable": "Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie.",
+      "notOpened": "Nie udało się otworzyć raportu. Nic nie zostało wyświetlone.",
+      "kitMismatch": "Ten zestaw odzyskiwania jest dla klucza {kitKey}. Ten raport jest zapieczętowany kluczem {keyId}. Wczytaj zestaw tego klucza.",
+      "kitLoaded": "Wczytano zestaw odzyskiwania dla klucza {kitKey}. Pozostaje w tej przeglądarce.",
+      "enterCode": "Wpisz kod dostarczenia ważny 48 godzin.",
+      "needKit": "Najpierw wczytaj plik zestawu odzyskiwania albo zaloguj się jako właściciel konta. Twój kod nie został użyty.",
+      "enterPassphrase": "Wpisz hasło do raportu.",
+      "couldNotOpenLink": "Nie udało się otworzyć tego linku dostarczenia.",
+      "codeNotUsed": "{message} Twój kod nie został użyty.",
+      "printTitle": "Kopia raportu do druku",
+      "printBlocked": "Ta przeglądarka zablokowała drukowanie ze strony. Pobierz plik HTML i wydrukuj go.",
+      "decryptedFor": "Raport odszyfrowany dla {host}",
+      "downloadsUsed": "Wykorzystano pobrania: {downloads} z {max}. Kod wygasa {date}.",
+      "print": "Drukuj / PDF",
+      "bundleSha": "SHA-256 zapieczętowanego pakietu",
+      "reportKey": "Klucz raportu",
+      "matched": "Zapieczętowany pakiet zgadzał się z tym skrótem przed otwarciem. Poniższy podgląd nie może uruchamiać skryptów ani wczytywać niczego z zewnątrz.",
+      "downloadNote": "Pobrany plik HTML lub ZIP nie jest już chroniony, gdy znajdzie się na Twoim urządzeniu: nie jest zaszyfrowany, a zabezpieczenia tego podglądu go nie obejmują.",
+      "frameTitle": "Zapieczętowany raport dla {host}",
+      "localCode": "Lokalny kod dostarczenia: {code}",
+      "codeLabel": "Kod dostarczenia ważny 48 godzin",
+      "ownerKey": "Jesteś zalogowany jako właściciel konta, więc ta przeglądarka ma już Twój zablokowany klucz raportu{retired}. Nadal potrzebne jest Twoje hasło.",
+      "retired": " ({keyId}, wcześniejszy klucz: użyj hasła, które do niego miałeś)",
+      "kitLabel": "Plik zestawu odzyskiwania",
+      "kitHelp": "Plik zapisany przy tworzeniu klucza raportu ({keyId}). Jest odczytywany w tej przeglądarce i nigdy nie jest przesyłany.",
+      "noKit": "Nie masz zestawu pod ręką?",
+      "signInOwner": "Zaloguj się jako właściciel konta",
+      "openAgain": "i otwórz ten link ponownie.",
+      "ownerNoKey": "Twoje konto nie przechowuje już zablokowanego klucza do tego raportu, więc zestaw jest jedynym sposobem, aby go otworzyć.",
+      "otherAccount": "Jesteś zalogowany na konto, które nie jest właścicielem tego raportu.",
+      "passphraseLabel": "Hasło do raportu",
+      "passphrasePlaceholder": "Twoje hasło do raportu",
+      "decrypting": "Odszyfrowywanie...",
+      "open": "Otwórz zapieczętowany raport",
+      "footer": "Odszyfrowanie odbywa się w tej przeglądarce. Twoje hasło nigdy nie jest wysyłane na serwer. Najpierw jest sprawdzane z Twoim kluczem, więc literówka nie zużywa kodu."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Najpierw zgoda",
+        "text": "Testujemy tylko strony, o których wykazałeś, że należą do Ciebie."
+      },
+      "fix": {
+        "title": "Naprawa, nie strach",
+        "text": "Każdy problem ma proste wyjaśnienie i kroki naprawy."
+      },
+      "yours": {
+        "title": "Tylko dla Ciebie",
+        "text": "Twój raport jest zablokowany. Tylko Ty możesz go otworzyć."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Udowodnij, że to Twoje",
+        "text": "Dodaj krótki kod do strony lub ustawień domeny albo potwierdź przez e-mail. Wtedy wiemy, że strona należy do Ciebie."
+      },
+      "pick": {
+        "title": "Wybierz pakiet",
+        "text": "Szybki skan, Pentest lub Deep, każdy w jednej stałej cenie. Doładuj saldo i uruchamiaj z niego testy albo płać za każdy test osobno przy kasie."
+      },
+      "test": {
+        "title": "Testujemy",
+        "text": "Nasi agenci testują Twoją stronę. Test nigdy nie kosztuje więcej niż jego cena."
+      },
+      "read": {
+        "title": "Przeczytaj raport",
+        "text": "Otrzymasz zablokowany raport i kod e-mailem. Tylko Ty możesz go otworzyć."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "Rekord DNS",
+        "text": "Wartość TXT pod _hackmywebsite w Twojej domenie."
+      },
+      "file": {
+        "title": "Plik na stronie",
+        "text": "Mały plik tekstowy w katalogu /.well-known/."
+      },
+      "meta": {
+        "title": "Tag meta",
+        "text": "Jeden tag w sekcji head strony głównej."
+      },
+      "mail": {
+        "title": "Skrzynka funkcyjna",
+        "text": "Kod wysłany na admin@, security@ lub inny adres funkcyjny w domenie."
+      },
+      "signed": {
+        "title": "Podpisane upoważnienie",
+        "text": "Podpisane oświadczenie, które nasz zespół sprawdza ręcznie."
+      }
+    },
+    "listJoin": "{list} i {last}",
+    "faq": {
+      "pentest": {
+        "q": "Czy to jest test penetracyjny?",
+        "a": "To autoryzowany test bezpieczeństwa prowadzony przez agentów. Każde ustalenie zawiera żądanie i odpowiedź, które je potwierdzają. Wykorzystanie podatności zmieniające stan działa tylko za wyraźną zgodą, na zweryfikowanym celu."
+      },
+      "firstRun": {
+        "q": "Czego potrzebuję przed pierwszym testem?",
+        "a": "Zweryfikowanej domeny i hasła do raportu. Portal pokazuje, czego jeszcze brakuje. Test startuje z salda, które możesz wcześniej doładować. Gdy saldo nie pokrywa ceny, płacisz za ten test przy kasie."
+      },
+      "cost": {
+        "q": "Ile to kosztuje?",
+        "a": "Jedna stała cena za test, bez VAT: {prices}. Testy {onRequest} są wyceniane na zapytanie. Pentest i test Deep obejmują jeden bezpłatny ponowny test w ciągu {days} dni od zakończenia testu."
+      },
+      "clean": {
+        "q": "Co, jeśli nic nie zostanie znalezione?",
+        "a": "Wynik uznajemy za czysty, gdy pokrycie było pełne, nic nie zostało potwierdzone na poziomie średnim lub wyższym i nic nie jest podejrzewane na poziomie wysokim lub krytycznym. Płacisz wtedy maksymalnie €50: reszta ceny wraca na Twoje saldo od razu, a gdy przekracza €250, po sprawdzeniu przez nasz zespół."
+      },
+      "fails": {
+        "q": "Co, jeśli test się nie powiedzie?",
+        "a": "Test, który się nie powiedzie lub zakończy bez użytecznego wyniku, nic nie kosztuje, a jego blokada środków zostaje zwolniona."
+      },
+      "cancel": {
+        "q": "Czy mogę anulować test?",
+        "a": "Tak. Oczekujący test zostanie anulowany bez kosztów. Trwający test zatrzymuje się w ciągu około dziesięciu minut, a płacisz za dotychczas wykonaną pracę, nigdy więcej niż cena."
+      },
+      "expire": {
+        "q": "Czy moje saldo wygasa i czy mogę je odzyskać?",
+        "a": "Każde doładowanie jest ważne 42 dni, a przypominamy o tym 12 i 4 dni wcześniej. Pomoc techniczna może zwrócić niewykorzystaną część doładowania na Twoją kartę."
+      },
+      "read": {
+        "q": "Czy możecie przeczytać mój raport?",
+        "a": "Nie. Gotowy raport jest zapieczętowany Twoim kluczem raportu, a ten klucz odblokowuje tylko Twoje hasło. Zespół i pomoc techniczna mogą pobrać tylko zaszyfrowane dane. Strona testu pokazuje tytuły ustaleń z ich wagą i punktem końcowym oraz postęp, w trakcie testu i po nim. Dowody i pełny raport są przechowywane wyłącznie jako zapieczętowany pakiet."
+      },
+      "open": {
+        "q": "Jak otworzyć raport?",
+        "a": "Wysyłamy link i kod ważny 48 godzin. Raport otwierasz w przeglądarce tym kodem i swoim hasłem: po zalogowaniu albo na innym urządzeniu z zapisanym zestawem odzyskiwania. Gdy potrzebujesz, możesz poprosić o nowy kod."
+      },
+      "passphrase": {
+        "q": "Co, jeśli zgubię hasło?",
+        "a": "Nie możemy go zresetować, bo nigdy go nie otrzymujemy. Raporty nim zapieczętowane pozostaną zamknięte. Możesz ustawić nowy klucz dla przyszłych raportów."
+      },
+      "own": {
+        "q": "Skąd wiecie, że strona należy do mnie?",
+        "a": "Przed testem udowadniasz kontrolę rekordem DNS, plikiem na stronie, tagiem meta, kodem wysłanym na skrzynkę funkcyjną w domenie lub podpisanym upoważnieniem. Dowód jest ważny 90 dni, a kontrola jest powtarzana przy starcie testu."
+      },
+      "subdomains": {
+        "q": "Czy weryfikacja obejmuje moje subdomeny?",
+        "a": "Obejmuje dokładną nazwę i jej wersję z www. Każdą inną subdomenę dodaje się i weryfikuje osobno."
+      },
+      "client": {
+        "q": "Czy mogę przetestować stronę, którą zarządzam dla klienta?",
+        "a": "Tak, z dowodem od właściciela: klient umieszcza rekord DNS, plik lub tag meta albo podpisuje upoważnienie, które przesyłasz, a my potwierdzamy je z osobą podpisującą."
+      },
+      "duration": {
+        "q": "Ile to potrwa?",
+        "a": "Szybki skan po starcie trwa zwykle {recon}, Pentest {pentest}, a test Deep {deep}. Podczas oczekiwania portal pokazuje Twoje miejsce w kolejce i szacowany czas startu, a gdy test się rozpocznie, dostaniesz e-mail. Raport z testu Deep przychodzi po sprawdzeniu ustaleń przez nasz zespół."
+      }
+    },
+    "severity": {
+      "critical": "Krytyczny",
+      "high": "Wysoki",
+      "medium": "Średni",
+      "low": "Niski",
+      "info": "Informacja"
+    },
+    "preview": {
+      "verdict": "Werdykt",
+      "more": "Kolejne ustalenia ({count}), plan naprawy i to, co wytrzymało"
+    },
+    "hero": {
+      "start": "Rozpocznij test",
+      "how": "Jak to działa"
+    },
+    "side": {
+      "title": "Jesteśmy po Twojej stronie.",
+      "p1": "Prędzej czy później ktoś spróbuje włamać się na Twoją stronę. Lepiej, żebyś to był najpierw Ty.",
+      "p2": "Testujemy Twoją stronę tak, jak zrobiłby to haker. Tylko za Twoją zgodą, tylko Ty widzisz wyniki, a każdy problem ma rozwiązanie.",
+      "p3": "Nie chcemy Cię straszyć. Chcemy pomóc Ci załatać dziury, zanim znajdzie je ktoś inny."
+    },
+    "method": {
+      "title": "Jak to działa, w czterech krokach.",
+      "text": "Wybierasz, co testujemy i ile maksymalnie chcesz wydać. Każdy krok możesz śledzić na swoim koncie."
+    },
+    "team": {
+      "title": "Oddany zespół wyszkolonych agentów.",
+      "text": "Każdy agent jest wyszkolony do jednego zadania i nie robi nic innego. Pracują na Twojej stronie jednocześnie, przekazują sobie tropy, a agent prowadzący sprawdza każdy wynik, zanim do Ciebie trafi. Kliknij agenta, aby go poznać."
+    },
+    "evidence": {
+      "title": "Każdy problem ma dowód.",
+      "p1": "Przy każdym problemie widzisz, co zrobiliśmy, co się stało, dlaczego to ważne i jak to naprawić.",
+      "p2": "To prawdziwy raport z testu {target}, aplikacji testowej, którą celowo zbudowaliśmy jako niezabezpieczoną. Dane syntetyczne, prawdziwe ustalenia.",
+      "cta": "Przeczytaj przykładowy raport"
+    },
+    "pricing": {
+      "title": "Ceny.",
+      "text": "Jedna stała cena za test, bez VAT. Test nigdy nie kosztuje więcej niż jego cena. Pentest i test Deep obejmują jeden bezpłatny ponowny test w ciągu {days} dni.",
+      "featured": "dobry pierwszy wybór",
+      "from": "od",
+      "exVat": "bez VAT",
+      "start": "Zacznij",
+      "quote": "Poproś o wycenę",
+      "footnote": "Tam, gdzie obowiązuje VAT, Stripe dolicza go przy kasie. Niewykorzystane saldo jest ważne 42 dni. Jeśli nic nie znajdziemy, płacisz maksymalnie €50."
+    },
+    "sealed": {
+      "title": "Tylko Ty możesz przeczytać swój raport.",
+      "text": "Po zakończeniu testu raport jest blokowany Twoim własnym kluczem. Otrzymujesz kod e-mailem. Otwórz go na swoim koncie lub na innym urządzeniu z zestawem odzyskiwania. Nie możemy czytać przechowywanych raportów.",
+      "codeValue": "48 h",
+      "codeLabel": "kod",
+      "keyValue": "Twój klucz",
+      "keyLabel": "bez klucza głównego",
+      "atRestValue": "Szyfrogram",
+      "atRestLabel": "w spoczynku"
+    },
+    "ownSites": {
+      "title": "Testujemy tylko strony, które należą do Ciebie.",
+      "text": "Testowanie cudzej strony jest niedozwolone. Dlatego najpierw pokazujesz nam, że strona jest Twoja, na jeden z pięciu prostych sposobów. Sprawdzamy to ponownie tuż przed startem testu."
+    },
+    "live": {
+      "title": "Oglądaj swój test na bieżąco.",
+      "text": "Żadnej czarnej skrzynki. Podczas pracy agentów widzisz na koncie, co robią, co do tej pory znaleźli i jaka część ceny została już wykorzystana. Możesz zatrzymać test w każdej chwili.",
+      "b1": "Aktualizacje w trakcie testu",
+      "b2": "E-mail przy starcie i gdy raport jest gotowy",
+      "b3": "Zatrzymaj w każdej chwili, płacisz tylko za to, co wykorzystano",
+      "running": "Test trwa od 1 h 12 min",
+      "badge": "Na żywo",
+      "used": "Wykorzystano dotąd",
+      "usedOf": "{used} z {total}",
+      "e1": "Mapper znalazł 148 stron i 12 formularzy",
+      "e2": "Access testuje logowanie klientów",
+      "e3": "Możliwy słaby punkt w formularzu kontaktowym",
+      "e3tag": "W trakcie sprawdzania",
+      "e4": "Potwierdzone: strona administracyjna dostępna bez logowania",
+      "e4tag": "Wysoki",
+      "e5": "Injector testuje pole wyszukiwania",
+      "e5tag": "Teraz"
+    },
+    "reviews": {
+      "title": "Co mówią o nas inni.",
+      "text": "Właściciele sklepów, założyciele i programiści, którzy przetestowali z nami swoją stronę."
+    },
+    "questions": "Pytania.",
+    "final": {
+      "title": "Znajdź swoje słabe punkty, zanim zrobi to ktoś inny.",
+      "text": "Wybierz pakiet, udowodnij, że strona jest Twoja, i otrzymaj jasny raport z poprawkami. Szybki skan kosztuje {price}.",
+      "start": "Rozpocznij test",
+      "talk": "Porozmawiaj z nami"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Wstrzymaj",
+    "play": "Odtwarzaj automatycznie",
+    "captions": {
+      "website": {
+        "title": "To jest Twoja strona.",
+        "text": "Każdy w internecie może do niej dotrzeć. To oznacza też, że każdy może spróbować się włamać."
+      },
+      "test": {
+        "title": "Testujemy ją za Ciebie.",
+        "text": "Za Twoją zgodą nasi agenci próbują dostać się do środka, tak jak zrobiłby to haker. Każdy agent sprawdza jedną część."
+      },
+      "us": {
+        "title": "Zawsze wiesz, że to my.",
+        "text": "Nasz ruch testowy pochodzi z jednego stałego adresu i nosi naszą nazwę. Twój hosting widzi dokładnie, co robimy."
+      },
+      "hosted": {
+        "title": "Niezależnie od hostingu.",
+        "text": "Nie ma znaczenia, gdzie działa Twoja strona. Możemy ją przetestować."
+      },
+      "own": {
+        "title": "Tylko Twoja własna strona.",
+        "text": "Najpierw pokazujesz nam, że strona należy do Ciebie. Nigdy nie testujemy niczego innego."
+      },
+      "checked": {
+        "title": "Wszystko jest sprawdzone.",
+        "text": "Logowania, formularze, strony i ustawienia. Każdy znaleziony problem sprawdzamy ponownie, zanim trafi do raportu."
+      },
+      "advice": {
+        "title": "Jasne wskazówki.",
+        "text": "Dla każdego problemu: czym jest, jak jest poważny i jak go naprawić."
+      },
+      "read": {
+        "title": "Tylko Ty możesz go przeczytać.",
+        "text": "Twój raport jest zablokowany. Tylko Ty możesz go otworzyć. Każdy test ma jedną stałą cenę."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Agenci roju",
+    "agents": {
+      "mapper": {
+        "tag": "Zwiadowca",
+        "text": "Znajduje każdą stronę, formularz i ukryte wejście w Twojej witrynie, aby reszta zespołu wiedziała dokładnie, gdzie szukać.",
+        "steps": {
+          "0": "Przegląda strony, skrypty i mapy witryny",
+          "1": "Wypisuje formularze, parametry i trasy API",
+          "2": "Umieszcza mapę na wspólnej tablicy"
+        }
+      },
+      "access": {
+        "tag": "Tester zamków",
+        "text": "Sprawdza, czy ktoś może dostać się tam, gdzie nie powinien: do danych innych klientów, stron administracyjnych lub starych sesji.",
+        "steps": {
+          "0": "Podmienia identyfikatory kont i rekordów",
+          "1": "Wywołuje chronione trasy bez sesji",
+          "2": "Ponownie używa starych i wygasłych tokenów"
+        }
+      },
+      "injector": {
+        "tag": "Tester odporności",
+        "text": "Wypełnia każde pole danymi, których Twoja strona się nie spodziewa, i obserwuje, czy coś się psuje lub zdradza za dużo.",
+        "steps": {
+          "0": "Testuje formularze, nagłówki i parametry zapytań",
+          "1": "Sprawdza wstrzykiwanie SQL, skryptów i szablonów",
+          "2": "Działa w granicach udzielonej przez Ciebie zgody"
+        }
+      },
+      "impact": {
+        "tag": "Twórca dowodów",
+        "text": "Pokazuje, co atakujący naprawdę mógłby zrobić ze słabym punktem, abyś wiedział, które problemy naprawić najpierw.",
+        "steps": {
+          "0": "Łączy ustalenia w ścieżkę ataku",
+          "1": "Mierzy, co jest odsłonięte",
+          "2": "Dołącza żądanie, odpowiedź i poprawkę"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Właściciel",
+      "CTO": "CTO",
+      "Founder": "Założyciel",
+      "Lead developer": "Główny programista",
+      "Operations": "Operacje",
+      "Partner": "Partner"
+    }
+  },
+  "login": {
+    "metaTitle": "Logowanie | hackmywebsite.ai",
+    "errors": {
+      "email": "Wpisz prawidłowy adres e-mail.",
+      "config": "Logowanie przez e-mail nie jest jeszcze skonfigurowane na tym serwerze.",
+      "rate": "Zbyt wiele prób logowania z tej sieci. Odczekaj {minutes} min i spróbuj ponownie.",
+      "send": "Nie udało nam się teraz wysłać wiadomości z linkiem. Spróbuj ponownie za minutę.",
+      "undeliverable": "Nie wysyłamy wiadomości na ten adres: wcześniejsze wiadomości zostały odrzucone lub zgłoszone jako niechciane, więc link nie został wysłany. Napisz do {support} z tej skrzynki, a przyjrzymy się sprawie. Zalogowanie się innym adresem otworzy osobne, puste konto.",
+      "verification": "Ten link do logowania jest już nieważny. Link działa raz i wygasa po {minutes} min. Poproś poniżej o nowy.",
+      "accessDenied": "To konto nie może się zalogować.",
+      "default": "Logowanie się nie powiodło. Spróbuj ponownie."
+    },
+    "eyebrow": "Portal",
+    "title": "Zaloguj się i zobacz, co jest odsłonięte.",
+    "intro": "Magiczny link sprawia, że konto jest proste. Saldo, zweryfikowane domeny i testy masz w jednym miejscu. Jesteśmy tymi dobrymi: testujemy to, co należy do Ciebie, za Twoją zgodą, i tylko Ty możesz otworzyć raport końcowy.",
+    "point1": "Zweryfikuj swoją domenę rekordem DNS, plikiem, tagiem meta lub skrzynką funkcyjną.",
+    "point2": "Doładuj raz. To, czego test nie wykorzysta, wraca na Twoje saldo.",
+    "point3": "Otrzymuj powiadomienia, gdy rój startuje i gdy gotowa jest aktualizacja postępu.",
+    "sampleReport": "Zobacz, jak wygląda raport",
+    "signIn": "Zaloguj się",
+    "localMode": "tryb lokalny",
+    "sentTo": "Link do logowania jest w drodze na adres {email}, o ile ten adres może odbierać nasze wiadomości.",
+    "sentAnon": "Link do logowania jest w drodze, o ile podany adres może odbierać nasze wiadomości.",
+    "sentExpiry": "Link działa raz i wygasa po {minutes} min.",
+    "sentWrong": " To nie Twój adres? Wpisz poniżej właściwy.",
+    "sentSpam": "Nic nie przyszło po kilku minutach? Sprawdź folder spam. Jeden adres otrzymuje maksymalnie {limit} linków na {minutes} min i {daily} dziennie: prośba ponad ten limit jest pomijana bez komunikatu.",
+    "workEmail": "Służbowy e-mail",
+    "enterLocal": "Wejdź do lokalnego portalu",
+    "sendLink": "Wyślij magiczny link",
+    "localNote": "Tryb lokalny loguje Cię od razu. Istnieje tylko we wdrożeniu lokalnym.",
+    "mailNote": "Wyślemy Ci link, który działa raz i wygasa po {minutes} min. Używamy tego adresu wyłącznie do konta, powiadomień i kodów dostarczenia.",
+    "continueNote": "Po zalogowaniu przejdziesz do strony, o którą prosiłeś.",
+    "backToSite": "Wróć do strony",
+    "needHelp": "Potrzebujesz pomocy?",
+    "confirm": {
+      "metaTitle": "Potwierdź logowanie | hackmywebsite.ai",
+      "title": "Potwierdź logowanie",
+      "aboutTo": "Zamierzasz zalogować się jako",
+      "switching": "Ta przeglądarka jest teraz zalogowana jako {current}. Kontynuowanie przełączy ją na powyższe konto.",
+      "button": "Zaloguj się",
+      "note": "Link działa raz i wygasa {minutes} min po wysłaniu prośby. Nie prosiłeś o niego? Zamknij tę stronę: nic się nie stanie, dopóki nie naciśniesz przycisku."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Potwierdź adres logowania | hackmywebsite.ai",
+    "eyebrow": "Adres logowania",
+    "invalid": "Link potwierdzający działa raz, przez {hours} godz., i tylko dopóki prośba jest otwarta. Zaloguj się i poproś ponownie na stronie Konto, jeśli nadal potrzebujesz zmiany.",
+    "refused": {
+      "taken": "Ten adres należy już do konta, więc nie może zostać adresem logowania innego konta. Nic nie zostało zmienione. Aby użyć tego adresu tutaj, konto, do którego należy, musi najpierw zostać zamknięte. Możesz też wybrać inny adres.",
+      "staffAddress": "Ten adres nie może zostać adresem logowania konta klienta. Nic nie zostało zmienione."
+    },
+    "done": {
+      "addressConfirmed": "Adres potwierdzony",
+      "changeConfirmed": "Zmiana potwierdzona",
+      "ready": "Oba adresy są potwierdzone. Teraz nasz zespół dokończy zmianę. Gdy to nastąpi, otrzymasz wiadomość na oba adresy. Do tego czasu loguj się obecnym adresem.",
+      "new": "Ten adres jest potwierdzony. Zmiana wymaga też potwierdzenia z obecnego adresu logowania konta: wysłaliśmy na niego link.",
+      "old": "Zmiana została potwierdzona z obecnego adresu. Wymaga też potwierdzenia z nowego adresu: wysłaliśmy na niego link."
+    },
+    "rateTitle": "Zbyt wiele prób",
+    "rateText": "Z tej sieci próbowano zbyt wielu potwierdzeń. Odczekaj kilka minut i otwórz link ponownie.",
+    "refusedTitle": "Tego adresu nie można użyć",
+    "invalidTitle": "Ten link już nie działa",
+    "openAccount": "Otwórz swoje konto",
+    "newTitle": "Potwierdź nowy adres logowania",
+    "newIntro": "Zamierzasz potwierdzić, że ten adres należy do Ciebie:",
+    "newBody": "Gdy nasz zespół dokończy zmianę, stanie się on adresem logowania konta {old}. Do tego czasu nic się nie zmienia.",
+    "newButton": "Potwierdź ten adres",
+    "notAsked": "Nie prosiłeś o to? Zamknij tę stronę: nic się nie stanie, dopóki nie naciśniesz przycisku.",
+    "oldTitle": "Potwierdź zmianę adresu logowania",
+    "oldIntro": "Zamierzasz potwierdzić, że adres logowania Twojego konta",
+    "oldBody": "może zmienić się na {new}. Nic się nie zmieni, dopóki nowy adres również nie zostanie potwierdzony, a nasz zespół nie dokończy zmiany.",
+    "oldButton": "Potwierdź zmianę",
+    "oldNotAsked": "Nie prosiłeś o to? Zamknij tę stronę i napisz do {abuse}: nic się nie stanie, dopóki nie naciśniesz przycisku."
+  },
+  "packages": {
+    "retestLine": "Jeden bezpłatny ponowny test tej samej domeny, rozpoczęty w ciągu {days} dni od zakończenia testu",
+    "from": "od {price}",
+    "testLabel": "{test}: {host}",
+    "RECON": {
+      "name": "Szybki skan",
+      "testName": "Szybki skan",
+      "summary": "Mapuje zewnętrzną stronę witryny i wykonuje lekkie kontrole, bez wykorzystywania podatności.",
+      "contents": {
+        "0": "Mapa stron, tras i punktów końcowych udostępnianych przez witrynę",
+        "1": "Lekkie kontrole dostępu i obsługi danych wejściowych, wyłącznie żądaniami tylko do odczytu (GET, HEAD i OPTIONS)",
+        "2": "Nic nie jest wykorzystywane i nic na stronie nie jest zmieniane",
+        "3": "Zapieczętowany raport końcowy"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "Rój aktywnie testuje kontrolę dostępu, wstrzykiwanie, sesje, API i logikę biznesową, w trybie tylko do odczytu.",
+      "contents": {
+        "0": "Pełny rój agentów, bez zmieniania danych na stronie",
+        "1": "Zweryfikowane ustalenia: każde wysokie i krytyczne zgłoszenie jest odtwarzane, zanim trafi do raportu",
+        "2": "Zapieczętowany raport końcowy",
+        "3": "Jeden bezpłatny ponowny test tej samej domeny, rozpoczęty w ciągu {days} dni od zakończenia testu"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Test Deep",
+      "summary": "Jak Pentest, plus dowód wpływu na obiektach testowych, które agenci tworzą sami, za Twoją zgodą.",
+      "contents": {
+        "0": "Wszystko, co zawiera Pentest",
+        "1": "Dowód wpływu: agenci mogą zmieniać obiekty, które sami utworzyli, i przywracać je",
+        "2": "Tylko za Twoją wyraźną zgodą na testy zmieniające dane",
+        "3": "Osoba z naszego zespołu sprawdza każde ustalenie, zanim raport zostanie Ci udostępniony, także przy ponownym teście",
+        "4": "Wraz z udostępnionym raportem link do umówienia rozmowy z nami na jego temat",
+        "5": "Jeden bezpłatny ponowny test tej samej domeny, rozpoczęty w ciągu {days} dni od zakończenia testu"
+      }
+    },
+    "onRequest": {
+      "name": "Większe lub cykliczne",
+      "priceLabel": "Na zapytanie",
+      "summary": "Kilka domen lub testy okresowe, uzgodnione z nami wcześniej.",
+      "contents": {
+        "0": "Kilka domen",
+        "1": "Testy okresowe"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Aktualizacje postępu w trakcie testu",
+    "RECON": {
+      "includes": {
+        "0": "Mapa tras i punktów końcowych",
+        "1": "Granice uwierzytelniania",
+        "2": "Aktualizacje postępu w trakcie testu",
+        "3": "Zapieczętowany raport końcowy"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Zakres Recon",
+        "1": "Wykorzystanie podatności tylko do odczytu",
+        "2": "Aktualizacje postępu w trakcie testu",
+        "3": "Zapieczętowany raport końcowy"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Pełny rój",
+        "1": "Zapisy na własnych obiektach, za zgodą",
+        "2": "Aktualizacje postępu w trakcie testu",
+        "3": "Zapieczętowany raport końcowy"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "od €50 do €99",
+        "typical": "od 1 do 3 godzin"
+      },
+      "100-249": {
+        "label": "od €100 do €249",
+        "typical": "od 2 do 6 godzin"
+      },
+      "250-499": {
+        "label": "od €250 do €499",
+        "typical": "od 4 do 12 godzin"
+      },
+      "500-999": {
+        "label": "od €500 do €999",
+        "typical": "od 12 do 24 godzin"
+      },
+      "1000-4999": {
+        "label": "od €1,000 do €4,999",
+        "typical": "od 1 do 3 dni roboczych"
+      },
+      "5000+": {
+        "label": "€5,000 i więcej",
+        "typical": "od 5 do 10 dni roboczych"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Przykładowy raport | hackmywebsite.ai",
+    "metaDescription": "Prawdziwy raport hackmywebsite.ai z testu PixelDrop, aplikacji testowej zbudowanej jako niezabezpieczona. Każde ustalenie z dowodem, ryzykiem opisanym prostym językiem i poprawką.",
+    "eyebrow": "Przykładowy raport",
+    "title": "Test bezpieczeństwa {target}",
+    "date": "Data",
+    "runTime": "Czas testu",
+    "agents": "Agenci",
+    "agentSteps": "Kroki agentów",
+    "disclaimer": "To prawdziwy raport, skrócony na potrzeby strony. Celem jest aplikacja laboratoryjna, którą zbudowaliśmy jako niezabezpieczoną, więc nie ma w nim prawdziwych danych klientów. Hasła, tokeny i działające ciągi ataku celowo pominięto.",
+    "verdict": "Werdykt",
+    "rawNote": "Agenci zapisali {raw} surowych ustaleń. Duplikaty połączono, a każde twierdzenie sprawdzono z dowodami, co dało {total} pozycji raportu.",
+    "findingsLabel": "Ustalenia",
+    "findingsTitle": "Co znaleźliśmy",
+    "findingsLead": "Każde ustalenie mówi, gdzie jest, co zobaczyliśmy, dlaczego to ważne i jak to naprawić. Potwierdzone oznacza, że agenci udowodnili je prawdziwym żądaniem i odpowiedzią. Podejrzewane oznacza, że są oznaki, ale dowód nie jest pełny.",
+    "status": {
+      "confirmed": "potwierdzone",
+      "suspected": "podejrzewane"
+    },
+    "severity": {
+      "critical": "Krytyczny",
+      "high": "Wysoki",
+      "medium": "Średni",
+      "low": "Niski",
+      "info": "Informacja"
+    },
+    "whatWeSaw": "Co zobaczyliśmy",
+    "whyItMatters": "Dlaczego to ważne",
+    "howToFix": "Jak naprawić",
+    "defaultRisk": "Samo w sobie niewielkie, ale pomaga atakującemu znaleźć większe dziury.",
+    "proof": "Dowód, po zalogowaniu na konto demonstracyjne z prawem podglądu",
+    "planLabel": "Plan naprawy",
+    "planTitle": "Co zrobić, po kolei",
+    "planLead": "Raport zamienia ustalenia w plan. Góra listy zamyka ścieżki prowadzące do pełnego przejęcia.",
+    "effort": {
+      "small": "mały nakład pracy",
+      "medium": "średni nakład pracy",
+      "large": "duży nakład pracy"
+    },
+    "heldLabel": "Co wytrzymało",
+    "heldTitle": "Co jest już zrobione dobrze",
+    "heldLead": "Dobry raport mówi też, czym możesz przestać się martwić. Te kontrole zostały wykonane i zakończyły się pomyślnie.",
+    "limitsLabel": "Ograniczenia",
+    "limitsTitle": "Czego ten raport nie obejmuje",
+    "ctaTitle": "Chcesz tego dla swojej strony?",
+    "ctaText": "Twój raport jest zapieczętowany Twoim kluczem, więc tylko Ty możesz go otworzyć.",
+    "ctaButton": "Rozpocznij test",
+    "data": {
+      "meta": {
+        "targetNote": "Aplikacja do udostępniania plików, którą celowo zbudowaliśmy jako niezabezpieczoną. Tylko dane syntetyczne.",
+        "date": "10 listopada 2026",
+        "duration": "20 minut"
+      },
+      "verdict": {
+        "title": "Poważnie odsłonięta. Niebezpieczna w obecnej postaci.",
+        "lede": "Strona pozwala obcym na zdecydowanie za dużo. Odwiedzający, który nigdy się nie loguje, może czytać pliki i hasła pracowników, a stamtąd przejąć konto administratora.",
+        "nextTitle": "Zacznij tutaj: zamknij link do pobierania",
+        "nextText": "To najgroźniejsza luka, bo jedno żądanie obcej osoby zwraca pełny kod źródłowy. Napraw ją dziś, a potem przetestuj ponownie z podwójnie kodowanymi ścieżkami."
+      },
+      "findings": {
+        "F01": {
+          "title": "Każde konto może czytać wszystkie prywatne pliki",
+          "seen": "Zaloguj się zwykłym kontem, zmień liczbę w linku i otwierasz cudzy plik. Aplikacja nigdy nie sprawdza, kto jest jego właścicielem.",
+          "risk": "Obca osoba z darmowym kontem czyta wszystkie prywatne pliki, także administratora. Jeśli zawierają dane osobowe, jest to naruszenie podlegające zgłoszeniu zgodnie z RODO.",
+          "fix": "Sprawdzaj własność przy każdym żądaniu pliku, a w przeciwnym razie zwracaj 403 lub 404. Przetestuj ponownie dwoma kontami, które próbują otworzyć swoje pliki nawzajem.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Anonimowy odwiedzający może przeczytać dowolny plik na serwerze",
+          "seen": "Link do pobierania akceptuje ścieżki wychodzące poza folder z plikami. Bez logowania jedno żądanie zwraca plik z tajnym kluczem i kod źródłowy aplikacji.",
+          "risk": "Kod źródłowy zawiera hasła pracowników, więc ta jedna luka otwiera konto administratora.",
+          "fix": "Zdekoduj ścieżkę raz, poprawnie ją rozwiąż i udostępniaj tylko pliki z folderu z plikami. Przetestuj ponownie z podwójnie kodowanymi ścieżkami i ze zwykłym plikiem.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Od anonimowego odwiedzającego do pełnego administratora w trzech krokach",
+          "seen": "Najpierw obca osoba czyta kod źródłowy. Zawiera on hasła jawnym tekstem. Dzięki nim loguje się jako administrator i widzi wszystko.",
+          "risk": "Atakujący działa jako administrator, czyta wszystkie pliki i dziennik audytu.",
+          "fix": "Zmień wszystkie hasła i usuń je z kodu. Następnie potwierdź, że stare hasła są odrzucane.",
+          "where": "/login i /admin"
+        },
+        "F04": {
+          "title": "Folder z ograniczonym dostępem otwiera się przy innym zapisie",
+          "seen": "Aplikacja porównuje nazwę folderu jako zwykły tekst, więc nieco inny zapis tej samej ścieżki przechodzi. Logowanie nie jest potrzebne.",
+          "risk": "Pliki przeznaczone tylko dla zespołu bezpieczeństwa są publiczne, a to administrator zostaje odrzucony.",
+          "fix": "Normalizuj ścieżkę przed kontrolą dostępu i w razie wątpliwości odmawiaj. Przetestuj ponownie kilkoma zapisami, po zalogowaniu i bez.",
+          "where": "/download, folder wewnętrzny"
+        },
+        "F05": {
+          "title": "Hasła pracowników są zapisane w kodzie źródłowym",
+          "seen": "Trzy hasła leżą jawnym tekstem w pliku źródłowym, który można pobrać przez lukę w pobieraniu.",
+          "risk": "Każdy, kto przeczyta plik, loguje się jako redaktor lub administrator.",
+          "fix": "Przenieś sekrety do konfiguracji serwera i nigdy nie udostępniaj plików źródłowych. Potwierdź, że stare wartości już nie działają.",
+          "where": "Plik źródłowy aplikacji"
+        },
+        "F06": {
+          "title": "Intruz nie zostawia śladu i nie da się go usunąć",
+          "seen": "Dziennik audytu to stała lista, więc logowanie nic do niego nie dodaje. Sesji nie można centralnie unieważnić.",
+          "risk": "Nie zauważyłbyś włamania i nie mógłbyś zablokować intruza, nawet zmieniając hasło.",
+          "fix": "Zapisuj każde logowanie i odczyt pliku w prawdziwym dzienniku i dodaj sposób na zakończenie wszystkich sesji konta naraz.",
+          "where": "Dziennik audytu i sesje"
+        },
+        "F07": {
+          "title": "Działające dane logowania są opublikowane",
+          "seen": "Publiczny plik zawiera prawdziwe dane logowania, a publiczne API je powtarza.",
+          "fix": "Usuń plik i zmień hasło. Potwierdź, że stare hasło jest odrzucane.",
+          "where": "Publiczny plik i /api/files"
+        },
+        "F08": {
+          "title": "Nazwa pliku z ograniczonym dostępem jest widoczna dla obcych",
+          "seen": "Anonimowi odwiedzający widzą nazwę i rozmiar pliku z ograniczonym dostępem, a kontrola dostępu porównuje tylko tę nazwę.",
+          "fix": "Pomijaj pliki z ograniczonym dostępem w publicznych odpowiedziach i potwierdź, że nazwa nie pojawia się już w API.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Formularze nie mają ochrony przed żądaniami z innych witryn",
+          "seen": "Formularz przesyłania nie ma własnego tokenu, a wylogowanie działa przez zwykły link, który może wywołać inna strona.",
+          "fix": "Dodaj token do każdego formularza i zmień wylogowanie na POST. Przetestuj ponownie skopiowanym formularzem na innej stronie.",
+          "where": "/upload i /logout"
+        },
+        "F10": {
+          "title": "Token sesji pojawia się w odpowiedzi na logowanie",
+          "seen": "Po zalogowaniu aplikacja zwraca token sesji w treści odpowiedzi, co niweczy ochronę ciasteczka HttpOnly.",
+          "fix": "Ustawiaj token tylko w ciasteczku HttpOnly i potwierdź, że odpowiedź już go nie zawiera.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Zgadywanie haseł jest nieograniczone",
+          "seen": "Aplikacja nigdy nie zwalnia ani nie blokuje po nieudanych próbach, więc hasła można zgadywać bez końca.",
+          "fix": "Ogranicz liczbę prób na konto i na adres. Przetestuj ponownie dziesięcioma błędnymi hasłami z rzędu.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Każde konto może dodawać rekordy, nikt nie może ich usunąć",
+          "seen": "Każde konto może dodawać wiersze i nie ma sposobu, by je edytować lub usunąć, więc błędne dane zostają na zawsze.",
+          "fix": "Ogranicz, kto może dodawać, i zbuduj edycję oraz usuwanie z właściwymi uprawnieniami.",
+          "where": "/upload i panel administratora"
+        },
+        "F13": {
+          "title": "robots.txt ujawnia ukryte foldery",
+          "seen": "robots.txt wymienia foldery wewnętrzne i tajne oraz punkt końcowy pobierania.",
+          "fix": "Usuń foldery wewnętrzne z robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Komunikaty o błędach ujawniają, które pliki istnieją",
+          "seen": "Błąd po nieudanym pobraniu różni się w zależności od przypadku, co mówi obcej osobie, czy plik lub folder istnieje.",
+          "fix": "Zwracaj jeden stały komunikat o błędzie. Przetestuj ponownie istniejącym i brakującym plikiem.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Strona stanu udostępnia szczegóły techniczne",
+          "seen": "Strona stanu mówi każdemu, jaka usługa i w jakiej wersji działa.",
+          "fix": "Ogranicz stronę stanu do wewnętrznego monitoringu.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Dziś",
+          "items": {
+            "0": "Zamknij link do pobierania",
+            "1": "Sprawdzaj właściciela każdego pliku",
+            "2": "Zmień wszystkie hasła",
+            "3": "Naprawdę zamknij folder z ograniczonym dostępem",
+            "4": "Zbuduj prawdziwe logowanie zdarzeń i awaryjne zatrzymanie"
+          }
+        },
+        "1": {
+          "when": "W tym tygodniu",
+          "items": {
+            "0": "Usuń opublikowane dane logowania",
+            "1": "Ukryj nazwę pliku z ograniczonym dostępem",
+            "2": "Chroń formularze przed żądaniami z innych witryn",
+            "3": "Usuń token z odpowiedzi na logowanie",
+            "4": "Ogranicz próby logowania",
+            "5": "Ogranicz dodawanie rekordów i umożliw porządkowanie"
+          }
+        },
+        "2": {
+          "when": "W tym miesiącu",
+          "items": {
+            "0": "Uporządkuj robots.txt",
+            "1": "Używaj jednego stałego komunikatu o błędzie",
+            "2": "Ogranicz stronę stanu do wewnętrznego monitoringu"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Nazwy plików są sprawdzane przy przesyłaniu",
+          "proof": "Nazwy z kropkami lub ukośnikami zwracają 400"
+        },
+        "1": {
+          "title": "Brak wstrzykiwania skryptów przez link do pobierania",
+          "proof": "Znaczniki skryptów wracają zakodowane"
+        },
+        "2": {
+          "title": "Sesja jest odnawiana przy logowaniu",
+          "proof": "Token sprzed logowania zwraca 401"
+        },
+        "3": {
+          "title": "Wylogowanie naprawdę kończy sesję",
+          "proof": "Ponowne użycie starego tokenu zwraca 401"
+        },
+        "4": {
+          "title": "Edycja i usuwanie przez API są zamknięte",
+          "proof": "PUT, PATCH i DELETE zwracają 404"
+        },
+        "5": {
+          "title": "Brak wstrzykiwania SQL w formularzu logowania",
+          "proof": "Każda próba wstrzyknięcia dostaje to samo 401"
+        },
+        "6": {
+          "title": "Nagłówki ról nie są uznawane za wiarygodne",
+          "proof": "Sfałszowany nagłówek roli administratora zwraca 403"
+        },
+        "7": {
+          "title": "Proste sztuczki ze ścieżkami są blokowane",
+          "proof": "Przejście katalogów z pojedynczym kodowaniem zwraca 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Środowisko testowe",
+          "text": "Test użył aplikacji laboratoryjnej z danymi syntetycznymi. Nie dotyczył prawdziwych danych klientów."
+        },
+        "1": {
+          "title": "Brak sekretów w tym raporcie",
+          "text": "Hasła i tokeny pominięto, bo ich wydrukowanie rozpowszechniłoby je ponownie."
+        },
+        "2": {
+          "title": "Przesłane pliki testowe pozostają",
+          "text": "Kilka plików testowych wciąż czeka w środowisku laboratoryjnym."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai przeprowadza testy bezpieczeństwa wyłącznie dla właścicieli, którzy udowodnili kontrolę nad swoją stroną. Dowody i treść raportów nigdy nie są wysyłane mailem.",
+      "contact": "Pytania: {support}. Nie spodziewałeś się tej wiadomości albo widzisz ruch, o który nie prosiłeś? {where}",
+      "contactWhere": "{email} lub {url}",
+      "buttonHelp": "Przycisk nie działa? Skopiuj ten link do przeglądarki:"
+    },
+    "signIn": {
+      "subject": "Twój link do logowania w hackmywebsite.ai",
+      "title": "Zaloguj się do hackmywebsite.ai",
+      "body": "Użyj przycisku poniżej, aby się zalogować. Link działa jeden raz i wygasa za {minutes} minut.",
+      "ignore": "Jeśli o to nie prosiłeś, zignoruj tę wiadomość: bez linku nikt nie wejdzie na konto. Otwarcie linku pokazuje tylko stronę potwierdzenia. Dopiero kliknięcie tam Zaloguj się loguje Cię, a w przypadku nowego dla nas adresu wtedy też powstaje konto.",
+      "cta": "Zaloguj się"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Twoje konto zostanie usunięte",
+      "title": "Twoje konto jest zaplanowane do usunięcia",
+      "staffLogged": "Nasz zespół wsparcia zarejestrował prośbę o usunięcie Twojego konta.",
+      "whatHappens": "Do tego czasu nic nie zostanie usunięte, a nowe testy i doładowania są wstrzymane. Przed usunięciem nasz zespół sprawdza trwające testy, sprawy nadużyć i faktury oraz decyduje o niewykorzystanych środkach: zakupione środki w wysokości {threshold} lub więcej wracają na Twoją kartę, jeśli nie ma otwartej sprawy nadużycia, w przeciwnym razie przepadają. Przed tą datą pobierz raporty, które chcesz zachować.",
+      "notYou": "Jeśli o to nie prosiłeś, zaloguj się, anuluj usunięcie na stronie Konto i skontaktuj się z {abuse}.",
+      "cta": "Otwórz swoje konto"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Usunięcie Twojego konta zostało anulowane",
+      "title": "Usunięcie Twojego konta zostało anulowane",
+      "body": "Twoje konto pozostaje bez zmian. Nowe testy i doładowania znów działają.",
+      "notYou": "Jeśli to nie Ty anulowałeś usunięcie, skontaktuj się z {abuse}.",
+      "cta": "Otwórz swoje konto"
+    },
+    "accountDeleted": {
+      "subject": "Twoje konto zostało usunięte",
+      "title": "Twoje konto zostało usunięte",
+      "body": "Twoje konto zostało usunięte. Faktury przechowujemy zgodnie z prawem podatkowym, a logi bezpieczeństwa przez dwa lata. Twoje raporty zostały usunięte."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Potwierdź nowy adres logowania w hackmywebsite.ai",
+        "title": "Potwierdź nowy adres logowania",
+        "body": "Poproszono o zmianę adresu logowania konta hackmywebsite.ai na ten adres. Użyj przycisku poniżej, aby potwierdzić, że ta skrzynka należy do Ciebie. Link działa jeden raz i wygasa za {hours} godz.",
+        "next": "Na razie nic się nie zmienia: po potwierdzeniu nasz zespół dokończy zmianę, a Ty dostaniesz tu wiadomość, gdy będzie gotowe. Jeśli o to nie prosiłeś, zignoruj tę wiadomość.",
+        "cta": "Potwierdź ten adres"
+      },
+      "confirmOld": {
+        "subject": "Potwierdź zmianę adresu logowania",
+        "title": "Potwierdź zmianę adresu logowania",
+        "body": "Nasz zespół wsparcia zarejestrował prośbę o zmianę adresu logowania Twojego konta hackmywebsite.ai na {address}. Użyj przycisku poniżej, aby potwierdzić, że to Ty o to prosiłeś. Link działa jeden raz i wygasa za {hours} godz.",
+        "next": "Nic się nie zmieni, dopóki nie potwierdzisz tutaj i nowy adres również nie zostanie potwierdzony. Jeśli o to nie prosiłeś, zignoruj tę wiadomość i skontaktuj się z {abuse}.",
+        "cta": "Potwierdź zmianę"
+      },
+      "requested": {
+        "subject": "Poproszono o zmianę Twojego adresu logowania",
+        "title": "Poproszono o zmianę Twojego adresu logowania",
+        "body": "{date} z przeglądarki zalogowanej na Twoje konto poproszono o zmianę adresu logowania na {address}. Nic się nie zmieni, dopóki nowy adres nie zostanie potwierdzony, a nasz zespół nie dokończy zmiany.",
+        "notYou": "Jeśli to nie byłeś Ty, zaloguj się, anuluj zmianę na stronie Konto i wyloguj się, co kończy wszystkie sesje, a następnie skontaktuj się z {abuse}.",
+        "cta": "Otwórz swoje konto"
+      },
+      "changed": {
+        "subject": "Adres logowania Twojego konta został zmieniony",
+        "title": "Twój adres logowania został zmieniony",
+        "body": "Adres logowania Twojego konta został zmieniony na {address} ({date}). Jeśli to nie byłeś Ty, skontaktuj się z {abuse}."
+      },
+      "welcome": {
+        "subject": "To jest teraz adres logowania Twojego konta",
+        "title": "Twój adres logowania został zmieniony",
+        "body": "Od {date} to jest adres logowania Twojego konta hackmywebsite.ai. Linki do logowania, powiadomienia i kody raportów będą odtąd przychodzić tutaj.",
+        "next": "Wszystkie sesje konta zostały zakończone: zaloguj się ponownie tym adresem. Saldo, domeny, testy, raporty i faktury pozostają na koncie. Wystawione faktury się nie zmieniają, a przy następnym doładowaniu zostaną użyte dane rozliczeniowe podane przy płatności.",
+        "cta": "Zaloguj się"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Raport udostępniony po przeglądzie: {host}",
+      "title": "Twój raport został udostępniony",
+      "reviewed": "Osoba z naszego zespołu przejrzała wyniki {retest, select, yes {bezpłatnego ponownego testu Twojego {name} dla {host}} other {Twojego {name} dla {host}}}, a zapieczętowany raport jest już dla Ciebie dostępny.",
+      "code": "Kod ważny 48 godzin do jego otwarcia przyjdzie w osobnej wiadomości \"Zapieczętowany raport gotowy dla {host}\". Raport otworzysz w przeglądarce za pomocą hasła do raportu.",
+      "call": "Aby omówić raport z nami, umów rozmowę o tym raporcie: użyj przycisku poniżej lub napisz na {support} z tematem \"{subject}\".",
+      "cta": "Umów rozmowę o tym raporcie"
+    },
+    "verificationCode": {
+      "subject": "Kod weryfikacyjny dla {host}",
+      "title": "Ktoś poprosił o weryfikację {host}",
+      "asked": "{requester} poprosił hackmywebsite.ai o weryfikację kontroli nad {host}. Ta wiadomość trafiła na {mailbox}, ponieważ to skrzynka funkcyjna tej domeny.",
+      "expires": "Kod wygasa za {minutes} minut.",
+      "meaning": "Wpisanie tego kodu w portalu hackmywebsite.ai potwierdza, że {requester} może zlecać aktywne testy bezpieczeństwa {host}. Takie testy obejmują prawdziwe próby ataku na stronę.",
+      "share": "Nie udostępniaj tego kodu. Przekaż go {requester} tylko wtedy, gdy ta osoba może w imieniu Twojej organizacji zatwierdzać testy bezpieczeństwa {host}.",
+      "unexpected": "Jeśli nie spodziewałeś się tej wiadomości, nic nie rób. Bez kodu nic nie jest testowane. Możesz to zgłosić na {abuse}.",
+      "codeLabel": "Kod weryfikacyjny"
+    },
+    "reportReady": {
+      "subject": "Zapieczętowany raport gotowy dla {host}",
+      "subjectReissue": "Nowy kod dostarczenia dla {host}",
+      "title": "Twój zapieczętowany raport jest gotowy",
+      "titleReissue": "Nowy kod dostarczenia jest gotowy",
+      "sealed": "Test {host} został zakończony, a jego raport zapieczętowano Twoim kluczem raportu.",
+      "codeValid": "Kod z tej wiadomości otwiera stronę dostarczenia do {until}. Można go użyć {downloads} razy.",
+      "needKey": "Aby przeczytać raport, potrzebujesz też hasła do raportu i klucza raportu: zaloguj się jako właściciel konta albo wczytaj zapisany plik zestawu odzyskiwania.",
+      "neverShare": "Wsparcie nigdy nie prosi o hasło do raportu. Nie udostępniaj go.",
+      "codeLabel": "Kod dostarczenia ważny 48 godzin",
+      "cta": "Otwórz stronę dostarczenia"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Otwórz test",
+      "wallet": "Otwórz saldo",
+      "domains": "Otwórz swoje domeny",
+      "reportKey": "Otwórz klucz raportu",
+      "delivery": "Otwórz stronę dostarczenia",
+      "notifications": "Otwórz powiadomienia",
+      "portal": "Otwórz portal"
+    },
+    "accountDeletionScheduled": {
+      "title": "Zaplanowano usunięcie konta",
+      "body": "Twoje konto zostanie usunięte {date}. Zaloguj się przed tym terminem, aby to anulować."
+    },
+    "accountDeletionCancelled": {
+      "title": "Usunięcie konta anulowane",
+      "body": "Twoje konto pozostaje bez zmian."
+    },
+    "emailChangeConfirmed": {
+      "title": "Nowy adres logowania potwierdzony",
+      "body": "Teraz nasz zespół dokończy zmianę Twojego adresu logowania. Gdy będzie gotowe, dostaniesz wiadomość na oba adresy."
+    },
+    "emailChangeApplied": {
+      "title": "Adres logowania zmieniony",
+      "body": "Adres logowania Twojego konta to teraz {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Rozpoczęto ekspercki przegląd {host}",
+      "body": "{retest, select, yes {Bezpłatny ponowny test Twojego {name} dla {host}} other {Twój {name} dla {host}}} został zakończony, a jego raport zapieczętowano Twoim kluczem raportu. Osoba z naszego zespołu przegląda teraz wyniki, zanim raport zostanie Ci udostępniony. Po udostępnieniu dostaniesz wiadomość z kodem do otwarcia raportu."
+    },
+    "deepReviewReleased": {
+      "title": "Raport udostępniony po przeglądzie: {host}",
+      "body": "Osoba z naszego zespołu przejrzała wyniki {retest, select, yes {bezpłatnego ponownego testu Twojego {name} dla {host}} other {Twojego {name} dla {host}}}, a raport został Ci udostępniony. Kod do jego otwarcia przyjdzie mailem. Aby omówić raport z nami, umów rozmowę ze strony testu."
+    },
+    "retestQueued": {
+      "title": "Ponowny test w kolejce",
+      "body": "Twój bezpłatny ponowny test {host} jest w kolejce. {queue} To ponowny test wliczony w Twój {name}{hasDay, select, yes {, zakończony {day}} other {}}, więc nic nie jest blokowane ani pobierane. Powiadomimy Cię, gdy test się rozpocznie."
+    },
+    "walletActionTopup": {
+      "title": "Saldo doładowane",
+      "body": "Do Twojego salda dodano {amount}. Niewykorzystane środki wygasają po 42 dniach."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Nasza wiadomość na Twój adres została zgłoszona jako niechciana",
+      "body": "Przestaliśmy wysyłać wiadomości na {address}: linki do logowania, kody i powiadomienia już tam nie docierają. Jeśli to pomyłka, napisz na {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} zgłosił naszą wiadomość jako niechcianą",
+      "body": "Nie będziemy już wysyłać wiadomości na ten adres. Do udowodnienia własności domeny używaj tylko skrzynki, którą kontrolujesz."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "Wiadomość na Twój adres została odrzucona",
+      "body": "Wiadomość na {address} wróciła jako niedoręczalna, więc przestaliśmy tam wysyłać. Linki do logowania i kody nie mogą do Ciebie tam dotrzeć. Napisz na {support} z działającego adresu."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "Wiadomość na {address} została odrzucona",
+      "body": "Skrzynka nie przyjmuje naszych wiadomości, więc nie będzie już od nas nic dostawać. Wybierz inną skrzynkę lub inny sposób weryfikacji."
+    },
+    "emailDeliveryFailed": {
+      "title": "Wiadomość na {address} nie została doręczona",
+      "body": "Serwer poczty odbiorcy tym razem jej nie przyjął. Jeśli zawierała kod, poproś o nowy."
+    },
+    "orderQueued": {
+      "title": "Test w kolejce",
+      "body": "{paid, select, yes {Twoja płatność {amount} dotarła. } other {}}{host} jest w kolejce. {queue, select, held {Ten test jest wstrzymany do przeglądu przez nasz dział nadużyć. Zachowuje swoją blokadę środków i nie jest obciążany, dopóki czeka.} parked {Ten test czeka na nowy dowód własności swojej domeny. Zachowuje miejsce w kolejce przez 7 dni.} blockedKey {Ten test nie może się jeszcze rozpocząć: na Twoim koncie nie ma hasła do raportu, a raport musi zostać nim zapieczętowany. Ustaw hasło, a test rozpocznie się sam. Bez niego zostanie anulowany po 7 dniach, bez opłat.} blockedProof {Nie mogliśmy teraz sprawdzić dowodu własności domeny i próbujemy dalej. Test zachowuje swoje miejsce i rozpocznie się, gdy sprawdzenie znów zadziała.} waiting {Czeka na workera.} offline {Pozycja {position} z {total} w kolejce. Szacowany start: nieznany, dopóki skaner jest offline. Twoje miejsce jest zachowane.} soon {Pozycja {position} z {total} w kolejce. Szacowany start: gdy tylko worker go podejmie, zwykle w ciągu minuty.} other {Pozycja {position} z {total} w kolejce. Szacowany start: za {eta}.}} Powiadomimy Cię, gdy test się rozpocznie."
+    },
+    "orderFailed": {
+      "title": "Twój {test} {host} nie mógł się rozpocząć",
+      "body": "Twoja płatność {amount} jest na Twoim saldzie. {reason, select, domain {Domena nie jest już zweryfikowana dla Twojego konta.} expired {Dowód własności domeny wygasł. Najpierw zweryfikuj domenę ponownie.} hold {Twoje konto lub ta domena są sprawdzane przez nasz dział nadużyć, więc żaden nowy test nie może się rozpocząć do zamknięcia przeglądu.} key {Twoje konto nie ma hasła do raportu, więc nie ma czym zapieczętować raportu. Najpierw je ustaw.} deletion {Twoje konto jest zaplanowane do usunięcia. Najpierw anuluj usunięcie na stronie Konto.} balance {Środki z tej płatności zostały użyte na inny test, zanim ten mógł trafić do kolejki.} refunded {Płatność została zwrócona, zanim test mógł trafić do kolejki.} other {Coś poszło nie tak po naszej stronie podczas dodawania do kolejki.}} Gdy to zostanie rozwiązane, uruchom test ponownie w Nowy test: wtedy skorzysta z Twojego salda i nie zapłacisz drugi raz."
+    },
+    "paymentTopup": {
+      "title": "Saldo doładowane",
+      "body": "Do Twojego salda dodano {amount}. Niewykorzystane środki wygasają po 42 dniach."
+    },
+    "paymentCreditRemoved": {
+      "title": "Środki usunięte",
+      "body": "Z Twojego salda usunięto {amount} niewykorzystanych środków."
+    },
+    "walletExpired": {
+      "title": "Środki wygasły",
+      "body": "{amount} niewykorzystanych środków przekroczyło 42 dni i zostało usunięte z Twojego salda."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Środki wygasają za # dzień} few {Środki wygasają za # dni} many {Środki wygasają za # dni} other {Środki wygasają za # dnia}}",
+      "body": "{amount} Twoich przedpłaconych środków wygasa {date}. Dodaj test do kolejki przed tym terminem, aby je wykorzystać."
+    },
+    "walletRefundFailed": {
+      "title": "Nie udało się wysłać zwrotu",
+      "body": "Nie udało się zwrócić {amount} na Twoją kartę.{back, select, yes { {restored} wróciło na Twoje saldo.} other {}} Napisz na {support}, a ustalimy inny sposób."
+    },
+    "walletRefundSent": {
+      "title": "Zwrot wysłany",
+      "body": "{amount} niewykorzystanych środków wraca na Twoją kartę{vat, select, yes {, {card} wraz z zapłaconym od nich VAT} other {}}. To Twój bank decyduje, jak szybko się pojawią."
+    },
+    "walletPaymentRefunded": {
+      "title": "Płatność zwrócona",
+      "body": "{card} z doładowania zwrócono na Twoją kartę. Z Twojego salda usunięto {removed} niewykorzystanych środków."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Dodano zwrot za czysty wynik",
+      "body": "Sprawdziliśmy czysty wynik Twojego testu. Na Twoje saldo zwrócono {amount}."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Zwrot za czysty wynik nie został przyznany",
+      "body": "Sprawdziliśmy czysty wynik Twojego testu i nie przyznaliśmy zwrotu {amount}. Napisz na {support}, a omówimy to razem."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Wsparcie dodało {amount} do Twojego salda",
+      "body": "Nasz zespół wsparcia dodał {amount} do Twojego salda. Można je wykorzystać przez 42 dni. Podany powód: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Wsparcie usunęło {amount} z Twojego salda",
+      "body": "Nasz zespół wsparcia usunął {amount} z Twojego salda. Podany powód: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Raport dla {host} wycofany",
+      "body": "Nasz dział nadużyć wycofał zapieczętowany raport z Twojego testu {host}{finished, select, yes {, zakończonego {date}} other {}}. Zapieczętowany plik i jego kody dostarczenia zostały usunięte, więc raportu nie można już otworzyć. Powód: {why} Pytania w tej sprawie: {support}."
+    },
+    "runCancelled": {
+      "title": "Test {host} anulowany"
+    },
+    "runInconclusive": {
+      "title": "Test {host} bez rozstrzygnięcia"
+    },
+    "runFailed": {
+      "title": "Test {host} nie powiódł się"
+    },
+    "runRestarted": {
+      "title": "Twój test {host} jest uruchamiany ponownie",
+      "body": "Twój test został przerwany po naszej stronie przed zakończeniem. Wrócił do kolejki przed nowszymi testami i zacznie się od początku. Przerwana próba nie jest obciążana."
+    },
+    "runCancelRequested": {
+      "title": "Zażądano anulowania dla {host}",
+      "body": "Worker otrzymał polecenie zatrzymania. Wykonana dotąd praca jest obciążana, a reszta blokady zostanie zwolniona, gdy tylko to potwierdzi, najpóźniej w ciągu dziesięciu minut."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Zażądano anulowania dla {host}",
+      "body": "Worker otrzymał polecenie zatrzymania, a ponowny test zakończy się, gdy tylko to potwierdzi, najpóźniej w ciągu dziesięciu minut. Ponowny test jest bezpłatny, więc nic nie jest pobierane."
+    },
+    "runHold": {
+      "title": "Twój test {host} jest wstrzymany do przeglądu",
+      "body": "Nasz dział nadużyć sprawdza ten test. Skaner otrzymał polecenie zatrzymania, a test wraca do kolejki, gdzie czeka na zamknięcie przeglądu. Przerwana próba nie jest obciążana, a blokada na Twoim saldzie pozostaje. Pytania: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Twój test {host} jest wstrzymany do przeglądu",
+      "body": "Nasz dział nadużyć sprawdza ten test. Skaner otrzymał polecenie zatrzymania, a test wraca do kolejki, gdzie czeka na zamknięcie przeglądu. Przerwana próba nie jest obciążana. Pytania: {support}."
+    },
+    "runKill": {
+      "title": "Twój test {host} został zatrzymany do przeglądu",
+      "body": "Nasz dział nadużyć zatrzymał ten test. Zakończy się w ciągu dziesięciu minut i nie uruchomi się ponownie. Po zakończeniu dostaniesz wiadomość z informacją, co zostało pobrane. Pytania: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Twój test {host} jest wstrzymany do przeglądu",
+      "body": "Nasz dział nadużyć sprawdza ten test przed jego rozpoczęciem. Zachowuje on miejsce w kolejce i blokadę środków, a podczas oczekiwania nic nie jest pobierane. Możesz go bezpłatnie anulować. Pytania: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Twój test {host} wrócił do kolejki",
+      "body": "Przegląd zakończony, a test zachowuje swoje miejsce w kolejce. Rozpocznie się, gdy przyjdzie jego kolej."
+    },
+    "runBackAfterVerification": {
+      "title": "Twój test {host} wrócił do kolejki",
+      "body": "Domena jest ponownie zweryfikowana. Test zachował swoje miejsce w kolejce i rozpocznie się, gdy przyjdzie jego kolej."
+    },
+    "runVerificationNeeded": {
+      "title": "Zweryfikuj {host} ponownie, aby rozpocząć test"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Skieruj {host} na adres publiczny, aby rozpocząć test"
+    },
+    "runReportKeyMissing": {
+      "title": "Ustaw hasło do raportu, aby rozpocząć test {host}",
+      "body": "Twój test jest następny w kolejce, ale nie może się rozpocząć: raport musi zostać zapieczętowany Twoim kluczem raportu, a go nie ma. Ustaw hasło, a test rozpocznie się sam. Bez niego zostanie anulowany po 7 dniach, bez opłat."
+    },
+    "runStarted": {
+      "title": "Twój test się rozpoczął"
+    },
+    "runBriefing": {
+      "title": "Aktualizacja postępu {seq} gotowa dla {host}",
+      "body": "Dotąd {count, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}} przy {pct}% budżetu. Otwórz test, aby zobaczyć bieżący stan. Aktualizacje są wstępne."
+    },
+    "runFinishedNoCode": {
+      "title": "Test {host} zakończony",
+      "body": "Test został zakończony, a jego raport zapieczętowany. Nie udało się teraz wysłać kodu dostarczenia. Otwórz test i wybierz Wyślij mi nowy kod."
+    },
+    "verificationVerified": {
+      "title": "{host} zweryfikowana"
+    },
+    "verificationRevoked": {
+      "title": "Weryfikacja {host} została cofnięta"
+    },
+    "verificationExpired": {
+      "title": "Weryfikacja {host} wygasła"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {Weryfikacja {host} wygasa za # dzień} few {Weryfikacja {host} wygasa za # dni} many {Weryfikacja {host} wygasa za # dni} other {Weryfikacja {host} wygasa za # dnia}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Kody przez skrzynkę dla {host} są wstrzymane",
+      "body": "W ciągu 24 godzin wpisano {tries} błędnych kodów dla {host}, więc kody przez skrzynkę są wstrzymane do {until} na wszystkich kontach. Ktoś może zgadywać kody. Nadal możesz zweryfikować domenę rekordem DNS, plikiem lub tagiem meta, a na stronie Domeny możesz całkowicie wyłączyć kody przez skrzynkę dla {host}."
+    },
+    "verificationManualReceived": {
+      "title": "Otrzymano podpisane upoważnienie dla {host}",
+      "body": "Przed decyzją nasz zespół potwierdza tożsamość podpisującego osobnym kanałem. Gdy zapadnie decyzja, dostaniesz powiadomienie i wiadomość e-mail."
+    },
+    "verificationManualRejected": {
+      "title": "Podpisane upoważnienie dla {host} nie zostało przyjęte",
+      "body": "Nasz zespół sprawdził podpisane upoważnienie przesłane dla {host} i go nie przyjął. Powód: {note}{period, select, yes {.} other {}} Możesz przesłać nowy dokument albo udowodnić kontrolę rekordem DNS, plikiem na stronie, tagiem meta lub skrzynką funkcyjną."
+    },
+    "reportKeyReplaced": {
+      "title": "Twój klucz raportu został wymieniony",
+      "body": "Nowe raporty są pieczętowane nowym kluczem. Raporty zapieczętowane wcześniej pozostają zapieczętowane starym kluczem i otwierają się starym hasłem. Jeśli to nie Ty, natychmiast skontaktuj się ze wsparciem."
+    },
+    "reportReady": {
+      "title": "Zapieczętowany raport gotowy dla {host}",
+      "body": "Test {runId} jest zapieczętowany. Użyj kodu ważnego 48 godzin wysłanego mailem, a potem odszyfruj raport hasłem do raportu."
+    },
+    "reportReissued": {
+      "title": "Nowy kod dostarczenia dla {host}",
+      "body": "Test {runId} jest zapieczętowany. Użyj kodu ważnego 48 godzin wysłanego mailem, a potem odszyfruj raport hasłem do raportu."
+    },
+    "deliveryLocked": {
+      "title": "Kod dostarczenia dla {host} zablokowany",
+      "body": "Kod dostarczenia raportu dla {host} został błędnie wpisany {attempts} razy i już nie działa. Sam zapieczętowany raport jest nienaruszony. Poproś o nowy kod na stronie testu: przyjdzie z nowym linkiem, więc stary link jest dla nikogo bezużyteczny. Jeśli błędne kody nie były Twoje, ktoś inny ma stary link. Bez kodu i Twojego hasła nie mógł niczego otworzyć."
+    },
+    "reportKeyNeeded": {
+      "title": "Ustaw hasło do raportu",
+      "body": "Test {host} został zakończony. Ustaw hasło do raportu, a raport zostanie od razu zapieczętowany Twoim nowym kluczem."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Ten test jest wstrzymany do przeglądu przez nasz dział nadużyć. Zachowuje swoją blokadę środków i nie jest obciążany, dopóki czeka.",
+      "parked": "Ten test czeka na nowy dowód własności swojej domeny. Zachowuje miejsce w kolejce przez 7 dni.",
+      "blockedKey": "Ten test nie może się jeszcze rozpocząć: na Twoim koncie nie ma hasła do raportu, a raport musi zostać nim zapieczętowany. Ustaw hasło, a test rozpocznie się sam. Bez niego zostanie anulowany po 7 dniach, bez opłat.",
+      "blockedProof": "Nie mogliśmy teraz sprawdzić dowodu własności domeny i próbujemy dalej. Test zachowuje swoje miejsce i rozpocznie się, gdy sprawdzenie znów zadziała.",
+      "waiting": "Czeka na workera.",
+      "place": "Pozycja {position} z {total} w kolejce.",
+      "offline": "{place} Szacowany start: nieznany, dopóki skaner jest offline. Twoje miejsce jest zachowane.",
+      "soon": "{place} Szacowany start: gdy tylko worker go podejmie, zwykle w ciągu minuty.",
+      "eta": "{place} Szacowany start: za {eta}."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}",
+      "hour": "{value, plural, one {# godzinę} few {# godziny} many {# godzin} other {# godziny}}",
+      "day": "{value, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+      "minuteRange": "{low} do {value, plural, one {# minuty} few {# minut} many {# minut} other {# minuty}}",
+      "hourRange": "{low} do {value, plural, one {# godziny} few {# godzin} many {# godzin} other {# godziny}}",
+      "dayRange": "{low} do {value, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
+      "range": "{low} do {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Domena nie jest już zweryfikowana dla Twojego konta.",
+      "expired": "Dowód własności domeny wygasł. Najpierw zweryfikuj domenę ponownie.",
+      "hold": "Twoje konto lub ta domena są sprawdzane przez nasz dział nadużyć, więc żaden nowy test nie może się rozpocząć do zamknięcia przeglądu.",
+      "key": "Twoje konto nie ma hasła do raportu, więc nie ma czym zapieczętować raportu. Najpierw je ustaw.",
+      "deletion": "Twoje konto jest zaplanowane do usunięcia. Najpierw anuluj usunięcie na stronie Konto.",
+      "balance": "Środki z tej płatności zostały użyte na inny test, zanim ten mógł trafić do kolejki.",
+      "refunded": "Płatność została zwrócona, zanim test mógł trafić do kolejki.",
+      "error": "Coś poszło nie tak po naszej stronie podczas dodawania do kolejki."
+    },
+    "testFallback": "test"
+  },
+  "tax": {
+    "vat": "{subtotal} plus {tax} VAT",
+    "reverseCharge": "{subtotal}, odwrotne obciążenie VAT",
+    "none": "{subtotal}, bez VAT"
+  },
+  "report": {
+    "untitledFinding": "Wynik bez tytułu",
+    "endpointMissing": "Nie zapisano endpointu",
+    "statusMissing": "nie zapisano statusu",
+    "noFindings": "Dla tego testu nie zapisano żadnych wyników.",
+    "threshold": "próg {pct}%",
+    "noBriefings": "Nie opublikowano żadnych aktualizacji postępu.",
+    "htmlTitle": "Zapieczętowany raport z testu | {host}",
+    "brand": "hackmywebsite.ai / raport demonstracyjny",
+    "runLine": "Test {runId}",
+    "price": "Cena",
+    "charged": "Pobrano",
+    "findings": "Wyniki",
+    "progressUpdates": "Aktualizacje postępu",
+    "demoNote": "Raport demonstracyjny z lokalnego podglądu, utworzony z fikcyjnych wyników. Został zapieczętowany Twoim kluczem raportu i odszyfrowany w Twojej przeglądarce Twoim hasłem.",
+    "findingsHint": "Stan na koniec testu",
+    "progressHint": "Publikowane w trakcie testu",
+    "foot": "Wygenerowano przez lokalny podgląd hackmywebsite.ai. Prawdziwy raport z testu jest pisany i pieczętowany przez workera i zawiera dowody każdego wyniku."
+  }
+}

@@ -48,9 +48,9 @@ export const ASSESSMENT_TIERS: AssessmentTier[] = [
     aggressive: false,
     priceCents: packagePriceCents("RECON"),
     minBudgetCents: packagePriceCents("RECON"),
-    briefings: "1 to 3 live briefings",
+    briefings: "Progress updates during the test",
     summary: soldAs("RECON").summary,
-    includes: ["Route and endpoint map", "Auth boundaries", "Live briefings as the budget is used", "Sealed final report"],
+    includes: ["Route and endpoint map", "Auth boundaries", "Progress updates during the test", "Sealed final report"],
     consent: false,
   },
   {
@@ -60,9 +60,9 @@ export const ASSESSMENT_TIERS: AssessmentTier[] = [
     aggressive: false,
     priceCents: packagePriceCents("PENTEST"),
     minBudgetCents: packagePriceCents("PENTEST"),
-    briefings: "2 or 3 live briefings",
+    briefings: "Progress updates during the test",
     summary: soldAs("PENTEST").summary,
-    includes: ["Recon coverage", "Read-only exploitation", "Live briefings as the budget is used", "Sealed final report"],
+    includes: ["Recon coverage", "Read-only exploitation", "Progress updates during the test", "Sealed final report"],
     consent: false,
   },
   {
@@ -72,9 +72,9 @@ export const ASSESSMENT_TIERS: AssessmentTier[] = [
     aggressive: true,
     priceCents: packagePriceCents("DEEP"),
     minBudgetCents: packagePriceCents("DEEP"),
-    briefings: "3 live briefings",
+    briefings: "Progress updates during the test",
     summary: soldAs("DEEP").summary,
-    includes: ["Full swarm", "Consent-based writes on own objects", "Three live briefings", "Sealed final report"],
+    includes: ["Full swarm", "Consent-based writes on own objects", "Progress updates during the test", "Sealed final report"],
     consent: true,
   },
 ];
@@ -296,7 +296,7 @@ function trimNumber(value: number): string {
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
 }
 
-function durationParts(minutes: number): { value: number; unit: "minute" | "hour" | "day" } {
+export function durationParts(minutes: number): { value: number; unit: "minute" | "hour" | "day" } {
   // Under an hour: steps of five minutes. Then half hours, and from two days on half days.
   if (minutes < 57.5) return { value: Math.max(5, Math.round(minutes / 5) * 5), unit: "minute" };
   if (minutes < 2 * DAY) return { value: Math.max(1, Math.round((minutes / HOUR) * 2) / 2), unit: "hour" };

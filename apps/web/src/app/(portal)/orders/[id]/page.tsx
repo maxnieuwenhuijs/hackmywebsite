@@ -2,8 +2,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { packageForTier, testLabel } from "@/lib/packages";
-import { formatEur } from "@/lib/pricing";
+import { packageForTier } from "@/lib/packages";
+import { getI18n } from "@/i18n/server";
+import { packageLabel } from "../../run-status";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { cancelStripeCheckout, resyncStripePayment } from "@/lib/stripe-payments";
 import { fulfilOrder, orderFailureSentence } from "@/lib/test-orders";
@@ -41,6 +42,8 @@ export default async function OrderPage({
   searchParams: Promise<{ checkout?: string; attempt?: string }>;
 }) {
   const user = await requireUser();
+  const { t, f } = await getI18n("portal.orders");
+  const tAll = (await getI18n()).t;
   const { id } = await params;
   const query = await searchParams;
   const find = () => prisma.testOrder.findFirst({ where: { id, userId: user.id } });
@@ -71,8 +74,8 @@ export default async function OrderPage({
   if (order.runId) redirect(`/assessments/${order.runId}`);
 
   const sold = packageForTier(order.tier);
-  const label = sold ? testLabel(sold, order.host) : order.host;
-  const price = formatEur(order.priceCents);
+  const label = sold ? tAll("packages.testLabel", { test: packageLabel(tAll, sold.tier, "testName"), host: order.host }) : order.host;
+  const price = f.eur(order.priceCents);
   const checkoutUrl = payment?.status === "PENDING" ? rawObject(payment.raw).checkoutUrl : null;
   const attempt = Math.max(1, Math.min(MAX_CONFIRM_ATTEMPTS, Number(query.attempt) || 1));
   const paid = payment?.status === "PAID" || payment?.status === "REFUNDED";
@@ -86,64 +89,62 @@ export default async function OrderPage({
     <div data-order={order.status}>
       {refreshTo ? <meta httpEquiv="refresh" content={`4;url=${refreshTo}`} /> : null}
       <Link className="inline-flex items-center gap-2 text-xs text-slate-500 hover:text-slate-900" href="/assessments">
-        <Icon name="arrow_back" size={15} /> All assessments
+        <Icon name="arrow_back" size={15} /> {t("all")}
       </Link>
-      <p className="mt-3 text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">Order</p>
+      <p className="mt-3 text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{label}</h1>
       <p className="mt-1 text-sm text-slate-500">
-        {price}, excluding VAT · ordered {order.createdAt.toLocaleString("en-GB")}
+        {t("meta", { price, date: f.dateTime(order.createdAt) })}
       </p>
 
       {order.status === "failed" ? (
         <Notice tone="problem">
-          <p className="font-medium text-slate-900">The test could not start.</p>
+          <p className="font-medium text-slate-900">{t("failedTitle")}</p>
           <p className="mt-1">
-            Your payment of {price} is on your balance. {orderFailureSentence(order.failReason)} When that is resolved, start
-            the test again from New assessment: it then starts from your balance and you do not pay again.
+            {t("failedBody", { price, reason: orderFailureSentence(order.failReason, (key) => tAll(`orders.failure.${key}`)) })}
           </p>
           <Link className="mt-3 inline-flex items-center gap-2 font-medium text-blue-700 hover:underline" href="/assessments/new">
-            New assessment <Icon name="arrow_forward" size={15} />
+            {t("newAssessment")} <Icon name="arrow_forward" size={15} />
           </Link>
         </Notice>
       ) : order.status === "cancelled" ? (
         <Notice tone="info">
-          <p className="font-medium text-slate-900">Checkout cancelled. Nothing was charged.</p>
-          <p className="mt-1">No test was queued. You can choose a package again whenever you like.</p>
+          <p className="font-medium text-slate-900">{t("cancelledTitle")}</p>
+          <p className="mt-1">{t("cancelledBody")}</p>
           <Link className="mt-3 inline-flex items-center gap-2 font-medium text-blue-700 hover:underline" href="/assessments/new">
-            New assessment <Icon name="arrow_forward" size={15} />
+            {t("newAssessment")} <Icon name="arrow_forward" size={15} />
           </Link>
         </Notice>
       ) : paid ? (
         <Notice tone="wait">
-          <p className="font-medium text-slate-900">Your payment of {price} is in. The test is being queued.</p>
+          <p className="font-medium text-slate-900">{t("paidTitle", { price })}</p>
           <p className="mt-1">
             {refreshTo
-              ? "This page refreshes by itself and takes you to the run as soon as it is queued."
-              : "This takes longer than it should. You get a notification as soon as the test is queued, and the payment is safe on your balance meanwhile."}
+              ? t("paidRefresh")
+              : t("paidSlow")}
           </p>
         </Notice>
       ) : waitingForProvider ? (
         <Notice tone="wait">
           {attempt < MAX_CONFIRM_ATTEMPTS ? (
-            <p>Confirming your payment with the payment provider. This page refreshes by itself.</p>
+            <p>{t("confirming")}</p>
           ) : (
             <p>
-              We are still waiting for the payment provider to confirm this payment. You get a notification as soon as the test is
-              queued. Nothing is charged before the payment is confirmed.
+              {t("stillWaiting")}
             </p>
           )}
           {typeof checkoutUrl === "string" ? (
             <a className="mt-3 inline-flex items-center gap-2 font-medium text-blue-700 hover:underline" href={checkoutUrl}>
-              Finish payment <Icon name="arrow_forward" size={15} />
+              {t("finish")} <Icon name="arrow_forward" size={15} />
             </a>
           ) : null}
         </Notice>
       ) : (
         <Notice tone="info">
-          <p>This order is not paid yet. Nothing was charged.</p>
+          <p>{t("notPaid")}</p>
           {typeof checkoutUrl === "string" ? (
             <a className="mt-3 inline-flex items-center gap-2 font-medium text-blue-700 hover:underline" href={checkoutUrl}>
-              Finish payment <Icon name="arrow_forward" size={15} />
+              {t("finish")} <Icon name="arrow_forward" size={15} />
             </a>
           ) : null}
         </Notice>

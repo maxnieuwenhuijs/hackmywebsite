@@ -3,7 +3,9 @@ import { AUTHORIZATION_VERSION, DEEP_AUTHORIZATION, RETEST_AUTHORIZATION } from 
 import { prisma } from "@/lib/db";
 import { packageForTier } from "@/lib/packages";
 import { holdHost, holdIndex } from "@/lib/queue";
-import { retestDay, retestOffer } from "@/lib/retests";
+import { retestOffer } from "@/lib/retests";
+import { getI18n, getT } from "@/i18n/server";
+import type { Formatters, Translate } from "@/i18n/translator";
 import { reportKeyFor } from "@/lib/run-lifecycle";
 import { Icon } from "@/components/icon";
 import { BTN_PRIMARY } from "@/lib/ui";
@@ -16,26 +18,13 @@ export { meterCents } from "@/lib/retests";
 // form and later the link to the retest; on a retest the link back to the test it belongs to. Every sentence
 // here says what the code does: no hold, no charge, one retest per test, within the days of the package.
 
-const ERRORS: Record<string, string> = {
-  consent: "Tick the authorization box to start the retest.",
-  "consent-deep": "A Deep retest needs your explicit consent for tests that change data. Tick the second box as well.",
-  statement: "The authorization text was updated while this page was open. Read it again and confirm.",
-  rate: "Too many attempts. Try again later.",
-  expired: "The days for the free retest of this test are over.",
-  "not-included": "This test has no free retest.",
-  "not-complete": "The free retest can start once this test has completed.",
-  domain: "The domain of this test is not verified in your account any more. Verify it again first.",
-  "domain-expired": "The ownership proof of this domain has expired. Verify the domain again first.",
-  hold: "This account is being reviewed. You cannot start a retest until the review is closed.",
-  "hold-domain": "This domain is being reviewed. You cannot start a retest for it until the review is closed.",
-  key: "Set a report passphrase first. The final report is sealed to it.",
-  deletion: "Your account is scheduled for deletion, so no retest can start. Cancel the deletion on your Account page first.",
-  failed: "The retest could not be queued, and it is still available. Try again.",
-};
+const ERROR_KEYS = ["consent", "consent-deep", "statement", "rate", "expired", "not-included", "not-complete", "domain", "domain-expired", "hold", "hold-domain", "key", "deletion", "failed"];
+
+const DAY = { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" } as const;
 
 /** "2 January 2027 at 14:05 UTC". */
-function moment(date: Date): string {
-  return `${retestDay(date)} at ${date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} UTC`;
+function moment(date: Date, t: Translate, f: Formatters): string {
+  return t("moment", { day: f.date(date, DAY), time: f.time(date, { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) });
 }
 
 function Card({ state, title, chip, children }: { state: string; title: string; chip: string; children: React.ReactNode }) {
@@ -62,23 +51,29 @@ export async function RetestCard({
   userId: string;
   error?: string;
 }) {
+  const { t, f } = await getI18n("portal.run.retest");
+  const title = t("title");
+  const err = (code: string) => t(`errors.${code}`);
+  const root = await getT();
+  const testName = (tier: string | undefined) => (tier && packageForTier(tier) ? root(`packages.${tier}.testName`) : "");
   // A retest names the test it belongs to.
   if (run.retestOfRunId) {
     const original = await prisma.run.findFirst({
       where: { id: run.retestOfRunId, userId },
       select: { id: true, tier: true, finishedAt: true },
     });
-    const sold = packageForTier(original?.tier ?? run.tier);
+    const sold = testName(original?.tier ?? run.tier);
+    const test = sold || t("test");
     return (
-      <Card state="of" title="Free retest" chip="Included">
+      <Card state="of" title={title} chip={t("chipIncluded")}>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-          This is the free retest of your {sold?.testName ?? "test"} of {run.host}
-          {original?.finishedAt ? ` that completed on ${retestDay(original.finishedAt)}` : ""}. Nothing is held or charged for it, also
-          when it is cancelled or ends early, and it is the one retest of that test.
+          {original?.finishedAt
+            ? t("ofCompleted", { test, host: run.host, date: f.date(original.finishedAt, DAY) })
+            : t("of", { test, host: run.host })}
         </p>
         {original ? (
           <Link className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:underline" href={`/assessments/${original.id}`} data-retest-of={original.id}>
-            Open the test it retests <Icon name="arrow_forward" size={15} />
+            {t("openOriginal")} <Icon name="arrow_forward" size={15} />
           </Link>
         ) : null}
       </Card>
@@ -89,7 +84,7 @@ export async function RetestCard({
   if (!sold?.retestDays) return null;
   const retest = await prisma.run.findUnique({ where: { retestOfRunId: run.id }, select: { id: true, status: true, queuedAt: true } });
   const offer = retestOffer(run, retest);
-  const problem = error ? (ERRORS[error] ?? "The retest could not start. Check the page and try again.") : null;
+  const problem = error ? (ERROR_KEYS.includes(error) ? err(error) : t("errors.unknown")) : null;
   const alert = problem ? (
     <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-700" role="alert">
       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
@@ -100,15 +95,14 @@ export async function RetestCard({
   if (offer.state === "none") return null;
   if (offer.state === "used") {
     return (
-      <Card state="used" title="Free retest" chip="Used">
+      <Card state="used" title={title} chip={t("chipUsed")}>
         {alert}
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-          The one free retest of this test was started on {retestDay(offer.retest.queuedAt)}. A test has one retest, also when it
-          is cancelled or ends early.
+          {t("used", { date: f.date(offer.retest.queuedAt, DAY) })}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <Link className="inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:underline" href={`/assessments/${offer.retest.id}`} data-retest-link={offer.retest.id}>
-            Open the retest <Icon name="arrow_forward" size={15} />
+            {t("openRetest")} <Icon name="arrow_forward" size={15} />
           </Link>
           <StatusChip status={offer.retest.status} />
         </div>
@@ -117,11 +111,10 @@ export async function RetestCard({
   }
   if (offer.state === "expired") {
     return (
-      <Card state="expired" title="Free retest" chip="Expired">
+      <Card state="expired" title={title} chip={t("chipExpired")}>
         {alert}
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-          The free retest of this test could be started until {moment(offer.until)}. A new test of {run.host} starts from New
-          assessment, at the price of its package.
+          {t("expired", { until: moment(offer.until, t, f), host: run.host })}
         </p>
       </Card>
     );
@@ -141,31 +134,29 @@ export async function RetestCard({
   const reviewed = holds.users.has(userId) || holds.hosts.has(holdHost(run.domain.hostname));
   const deep = run.tier === "DEEP";
   return (
-    <Card state="available" title="Free retest" chip="Included">
+    <Card state="available" title={title} chip={t("chipIncluded")}>
       {alert}
       <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-        One free retest is included with this {sold.testName}: the same package on {run.host} once more, for example to check
-        your fixes. Nothing is held and nothing is charged. Start it before {moment(offer.until)}. It needs a valid ownership
-        proof of the domain and your authorization again, and it is the one retest of this test.
+        {t("available", { test: testName(run.tier), host: run.host, until: moment(offer.until, t, f) })}
       </p>
       {owner?.status !== "ACTIVE" ? (
-        <p className="mt-3 text-sm leading-6 text-slate-600">{ERRORS.deletion}</p>
+        <p className="mt-3 text-sm leading-6 text-slate-600">{err("deletion")}</p>
       ) : reviewed ? (
         <p className="mt-3 text-sm leading-6 text-slate-600" data-retest-blocked="review">
-          {holds.users.has(userId) ? ERRORS.hold : ERRORS["hold-domain"]}
+          {holds.users.has(userId) ? err("hold") : err("hold-domain")}
         </p>
       ) : !domain ? (
         <p className="mt-3 text-sm leading-6 text-slate-600" data-retest-blocked="domain">
-          Verify {run.domain.hostname} again to start the retest: the ownership proof of the domain is not valid now.{" "}
+          {t("blockedDomain", { host: run.domain.hostname })}{" "}
           <Link className="font-medium text-blue-700 hover:underline" href="/domains">
-            Verify a domain
+            {t("verifyDomain")}
           </Link>
         </p>
       ) : !key ? (
         <p className="mt-3 text-sm leading-6 text-slate-600" data-retest-blocked="key">
-          Set a report passphrase to start the retest: its report is sealed to your key.{" "}
+          {t("blockedKey")}{" "}
           <Link className="font-medium text-blue-700 hover:underline" href="/report-key">
-            Set a passphrase
+            {t("setPassphrase")}
           </Link>
         </p>
       ) : (
@@ -183,7 +174,7 @@ export async function RetestCard({
             </label>
           ) : null}
           <button className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`} type="submit" data-retest-start>
-            Start the free retest
+            {t("start")}
             <Icon name="arrow_forward" size={16} />
           </button>
         </form>

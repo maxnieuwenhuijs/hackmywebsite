@@ -75,7 +75,7 @@ function wholeCents(value: unknown, field: string): number | undefined {
   return value;
 }
 
-async function tell(input: { userId: string; kind: string; title: string; body?: string; href?: string; email?: boolean }) {
+async function tell(input: { userId: string; kind: string; title?: string; body?: string; key?: string; params?: Record<string, string | number>; href?: string; email?: boolean }) {
   try {
     await notify(input);
   } catch (error) {
@@ -180,8 +180,8 @@ async function startGate(run: Run, now: Date): Promise<Gate> {
       await tell({
         userId: run.userId,
         kind: "report_key_missing",
-        title: `Set a report passphrase to start your assessment of ${run.host}`,
-        body: "Your run is next in line but cannot start: the report has to be sealed to your report key and there is none. Set a passphrase and the run starts by itself. Without one it is cancelled after 7 days, at no charge.",
+        key: "runReportKeyMissing",
+        params: { host: run.host },
         href: "/report-key",
         email: true,
       });
@@ -349,8 +349,8 @@ export async function claimNextRun(worker: Worker, options: { demo?: boolean; sc
         await tell({
           userId: run.userId,
           kind: "started",
-          title: "Your assessment started",
-          body: `The swarm is now working on ${run.host}. You get a live briefing at ${thresholdWords(thresholds)} of the budget.${allowlist}`,
+          key: "runStarted",
+          body: `The swarm is now working on ${run.host}. You get a progress update at ${thresholdWords(thresholds)} of the budget.${allowlist}`,
           href: `/assessments/${run.id}`,
           email: true,
         });
@@ -555,7 +555,7 @@ export async function reportProgress(worker: Worker, runId: string, body: unknow
             seq: item.seq,
             thresholdPct: item.thresholdPct,
             status: "SENT",
-            title: `Live briefing ${item.seq} of ${thresholds.length}`,
+            title: `Progress update ${item.seq} of ${thresholds.length}`,
             summary:
               summary ??
               `${current.length} finding${current.length === 1 ? "" : "s"} so far at ${item.thresholdPct}% of the budget. The swarm is still working, so this snapshot is preliminary.`,
@@ -577,8 +577,8 @@ export async function reportProgress(worker: Worker, runId: string, body: unknow
         await tell({
           userId: run.userId,
           kind: "briefing",
-          title: `Briefing ${item.seq} ready for ${run.host}`,
-          body: `${current.length} finding${current.length === 1 ? "" : "s"} so far at ${item.thresholdPct}% of the budget. Open the assessment for the current snapshot. Briefings are preliminary.`,
+          key: "runBriefing",
+          params: { seq: String(item.seq), host: run.host, count: current.length, pct: String(item.thresholdPct) },
           href: `/assessments/${run.id}`,
           email: true,
         });
@@ -758,8 +758,8 @@ export async function completeRun(worker: Worker, runId: string, body: unknown) 
       await tell({
         userId: run.userId,
         kind: "complete",
-        title: `Run finished for ${run.host}`,
-        body: "The assessment is finished and its report is sealed. The delivery code could not be sent just now. Open the run and choose Email me a new code.",
+        key: "runFinishedNoCode",
+        params: { host: run.host },
         href: `/assessments/${run.id}`,
       });
     }

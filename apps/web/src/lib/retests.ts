@@ -248,12 +248,18 @@ export async function tellRetestQueued(input: {
   try {
     const view = await queueViewForRun({ id: input.runId, status: "QUEUED" }, { fresh: true });
     const sold = packageForTier(input.original.tier);
-    const of = input.original.finishedAt ? ` that completed on ${retestDay(input.original.finishedAt)}` : "";
     await notify({
       userId: input.userId,
       kind: "queued",
-      title: "Retest queued",
-      body: `Your free retest of ${input.host} is in the queue. ${queueSentence(view)} It is the retest included with your ${sold?.testName ?? "test"}${of}, so nothing is held or charged. We notify you when the run starts.`,
+      key: "retestQueued",
+      // The queue sentence comes from queue.ts as written there.
+      params: {
+        host: input.host,
+        queue: queueSentence(view),
+        name: sold?.testName ?? "test",
+        day: input.original.finishedAt ? retestDay(input.original.finishedAt) : "",
+        hasDay: input.original.finishedAt ? "yes" : "no",
+      },
       href: `/assessments/${input.runId}`,
       email: true,
     });

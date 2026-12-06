@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Ser du trafik från oss? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai testar bara webbplatser åt ägare som har bevisat att de kontrollerar domänen. Om vår skanner dyker upp oväntat i dina loggar kan du anmäla det här, så stoppar vi körningen.",
+    "principles": {
+      "ownership": {
+        "title": "Bara med bevis på ägarskap",
+        "text": "Vi testar en domän först när ägaren har bevisat att den kontrollerar den: med en DNS-post, en fil på webbplatsen, en metatagg, en kod som skickas till en funktionsadress på domänen eller en undertecknad behörighet. Vi kontrollerar det igen när körningen startar och sparar uppgiften för varje körning."
+      },
+      "disruption": {
+        "title": "Inga störningar",
+        "text": "Våra regler för varje test: ingen överbelastning (denial-of-service), inga volymtester och inget som ändrar data utan ägarens uttryckliga samtycke."
+      },
+      "source": {
+        "title": "En igenkännbar källa",
+        "text": "Testerna körs från adresserna som listas på den här sidan, så att du kan känna igen oss, vitlista oss eller blockera oss."
+      }
+    },
+    "include": {
+      "ip": "Källans IP-adress som du såg",
+      "time": "Tidpunkten, med tidszon",
+      "host": "Värden eller URL:en som anropades",
+      "log": "En eller två loggrader, om du kan dela dem"
+    },
+    "eyebrow": "Missbruksanmälan",
+    "title": "Ser du trafik från hackmywebsite.ai?",
+    "intro": "Vi testar webbplatser åt deras ägare, på deras begäran. Om vår skanner dyker upp i dina loggar och du inte väntade dig det, säg till. Vi kan stoppa en körning direkt, den avslutas då inom ungefär tio minuter, och vi berättar under vilken behörighet den kördes.",
+    "whatToSend": "Vad du ska skicka till oss",
+    "whatNext": "Vad som händer sedan",
+    "step1": "Vi bekräftar ditt meddelande. Vårt mål är inom en timme.",
+    "step2": "Vi stoppar den aktuella körningen, eller håller den innan den startar, medan vi undersöker saken.",
+    "step3": "Vi svarar med behörighetsuppgiften för den värden och tidsfönstret för testet, eller bekräftar att trafiken inte kom från oss.",
+    "howWeWork": "Så arbetar vi",
+    "addresses": "Våra skanneradresser",
+    "rangesIntro": "Testtrafik kommer bara från dessa adressintervall. Har du beställt testet? Vitlista dem i din brandvägg eller WAF så att testet inte avbryts i förtid.",
+    "range": "Intervall",
+    "reverseDns": "Omvänd DNS",
+    "region": "Region",
+    "notSet": "inte angiven",
+    "noRanges": "Vårt egna skannerintervall publiceras på den här sidan innan det första riktiga testet startar.",
+    "ordered": "Har du beställt det här testet?",
+    "orderedText": "Följ körningen live i portalen. Du ser vad agenterna gör och när rapporten förseglas.",
+    "openPortal": "Öppna portalen"
+  },
+  "languagePicker": {
+    "label": "Språk: {language}",
+    "list": "Välj ett språk",
+    "search": "Sök språk",
+    "none": "Inget språk hittades"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Säkerhetstester till fast pris av en webbplats du äger, utförda av specialiserade agenter. Få belagda fynd och en förseglad rapport som bara du kan öppna.",
+    "ogDescription": "Säkerhetstester utförda av agenter till fast pris per paket, med verifierat ägarskap och en förseglad rapport som levereras med en kod som gäller i 48 timmar."
+  },
+  "footer": {
+    "tagline": "Endast behöriga tester. Ägarskapet verifieras innan en körning startar.",
+    "pricing": "Priser",
+    "start": "Kom igång",
+    "signIn": "Logga in",
+    "reportAbuse": "Anmäl missbruk",
+    "contact": "Kontakt"
+  },
+  "siteHeader": {
+    "sampleReport": "Exempelrapport",
+    "pricing": "Priser",
+    "signIn": "Logga in",
+    "start": "Kom igång"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "översikt",
+        "assessments": "tester",
+        "domains": "domäner",
+        "wallet": "saldo",
+        "reportKey": "rapportnyckel",
+        "notifications": "aviseringar",
+        "account": "konto"
+      },
+      "admin": "Admin",
+      "onYourSide": "Vi står på din sida",
+      "onYourSideBody": "Vi testar bara det du bevisar är ditt, och bara du kan öppna rapporten.",
+      "sampleReport": "Så ser en rapport ut",
+      "questions": "Frågor? {email}",
+      "signOut": "Logga ut",
+      "authorizedOnly": "Endast behöriga tester",
+      "notifications": "Aviseringar",
+      "new": "Ny"
+    },
+    "notifications": {
+      "eyebrow": "Aviseringar",
+      "title": "Vad som har ändrats.",
+      "intro": "Köuppdateringar, lägesrapporter och rapportbesked. De viktigaste meddelandena skickas också till ditt kontos e-postadress. En leveranskod visas aldrig här: den kommer bara via e-post.",
+      "markAllRead": "Markera alla som lästa",
+      "explainer": {
+        "title": "Vad vi meddelar dig om",
+        "queuedTitle": "I kö",
+        "queuedText": "Din plats i kön och en uppskattad start, så fort du köar en körning.",
+        "startedTitle": "Körningen har startat",
+        "startedText": "En arbetsprocess har tagit sig an ditt test. Du kan följa svärmen live från det ögonblicket.",
+        "progressTitle": "Lägesrapport klar",
+        "progressText": "En kort, preliminär uppdatering varje gång budgeten passerar en gräns.",
+        "reportTitle": "Rapporten är klar",
+        "reportText": "Din förseglade rapport väntar. Koden för att öppna den, som gäller i 48 timmar, kommer via e-post.",
+        "note": "Du hör också från oss när en körning misslyckas, slutar utan användbart resultat eller avbryts, och när den inte kan starta för att en domän behöver verifieras igen eller en rapportlösenfras saknas."
+      },
+      "emptyTitle": "Inget ännu",
+      "emptyText": "Vi meddelar dig när en körning startar eller en lägesrapport är klar."
+    },
+    "reportKey": {
+      "eyebrow": "Åtkomst till rapporter",
+      "title": "Din rapportnyckel.",
+      "intro": "Varje slutrapport krypteras med den här nyckeln innan portalen lagrar den, och dekrypteras bara i din webbläsare. Portalen sparar den förseglade rapporten och din nyckel i låst form. Den sparar inte din lösenfras.",
+      "explainer": {
+        "title": "Varför en lösenfras, och vad den skyddar",
+        "makeTitle": "Din webbläsare skapar nyckeln",
+        "makeText": "Ett nyckelpar skapas på den här enheten. Den privata delen lämnar den aldrig okrypterad.",
+        "lockTitle": "Låst med din lösenfras",
+        "lockText": "Innan den lagras krypteras den privata nyckeln med en lösenfras som bara du känner till.",
+        "staffTitle": "Personalen kan inte öppna rapporten",
+        "staffText": "Slutrapporten förseglas med din nyckel. Personal och support kan hantera den förseglade filen, men inte läsa den.",
+        "note": "Den förseglade rapporten är hela rapporten med bevis. De korta livefynden och lägesrapporterna du ser på en körningssida är inte förseglade: portalen lagrar dem för att kunna visa dem för dig. Det finns ingen återställning av lösenfrasen. Om du tappar bort den förblir rapporter som förseglats med den här nyckeln stängda, och du kan byta nyckel för framtida rapporter."
+      },
+      "dashboard": "Översikt",
+      "assessments": "Tester",
+      "setup": {
+        "strengthEmpty": "Minst 12 tecken. Några orelaterade ord fungerar bäst.",
+        "placeholderFirst": "Minst 12 tecken",
+        "placeholderSecond": "Samma lösenfras",
+        "noMatch": "De två lösenfraserna stämmer inte överens.",
+        "noWebCrypto": "Den här webbläsaren stöder inte WebCrypto. Använd en aktuell webbläsare via HTTPS.",
+        "alreadyConfigured": "Det här kontot har redan en rapportnyckel ({keyId}), skapad i en annan flik eller på en annan enhet. Lösenfrasen du just skrev sparades inte. Använd lösenfrasen för den nyckeln, eller byt nyckel nedan.",
+        "couldNotSave": "Det gick inte att spara rapportnyckeln.",
+        "couldNotCreate": "Det gick inte att skapa rapportnyckeln.",
+        "createTitle": "Skapa din rapportlösenfras",
+        "createIntro": "Webbläsaren skapar ett nyckelpar. Den privata nyckeln krypteras med din lösenfras innan den lämnar den här enheten. Servern kan lagra den krypterade nyckeln, men den kan inte öppna en rapport.",
+        "passphrase": "Lösenfras",
+        "repeatPassphrase": "Upprepa lösenfrasen",
+        "noReset": "Det finns ingen återställning av lösenfrasen. Om du tappar bort den förblir rapporter som förseglats med den här nyckeln stängda. Spara den i en lösenordshanterare och ladda ner återställningspaketet efter det här steget: med paketet och lösenfrasen kan du öppna en rapport på vilken enhet som helst.",
+        "generating": "Skapar nyckel...",
+        "create": "Skapa rapportnyckel",
+        "readyTitle": "Rapportnyckeln är klar",
+        "readyText": "Nya slutrapporter för det här kontot förseglas med den här nyckeln. Förvara din lösenfras säkert. Vi kan inte återskapa den.",
+        "keyId": "nyckel-id {keyId}",
+        "created": "Skapad {date} · {count, plural, one {# rapport} other {# rapporter}} förseglade med den",
+        "downloadKit": "Ladda ner återställningspaket",
+        "kitText": "Återställningspaketet innehåller den krypterade privata nyckeln och dess inställningar. Det innehåller inte din lösenfras. Med paketet och lösenfrasen kan du öppna en rapport på en enhet där du inte är inloggad. Förvara de två på olika ställen.",
+        "earlierTitle": "Tidigare nycklar",
+        "earlierText": "Rapporter som förseglats med en tidigare nyckel öppnas fortfarande med den lösenfras som nyckeln hade. Inget förseglas längre med dessa nycklar.",
+        "replaced": "Ersatt {date} · {count, plural, one {# rapport} other {# rapporter}} förseglade med den",
+        "kitFor": "Paket för {keyId}",
+        "wasReplaced": "Rapportnyckeln har bytts. Nya rapporter förseglas med {newKeyId}. Rapporter som förseglats tidigare förblir förseglade med {oldKeyId} och öppnas med dess lösenfras. Ladda ner det nya återställningspaketet nu.",
+        "kitCurrent": "Det här paketet hör till din nuvarande nyckel ({keyId}).",
+        "kitEarlier": "Det här paketet hör till en tidigare nyckel för det här kontot ({keyId}).",
+        "kitOther": "Det här paketet är för nyckeln {keyId}, som inte är en nyckel för det här kontot.",
+        "fileUnreadable": "Den filen kunde inte läsas.",
+        "typeToCheck": "Skriv lösenfrasen du vill kontrollera.",
+        "checkOk": "Rätt. Den här lösenfrasen öppnar nyckeln {keyId}.",
+        "checkWrong": "Det är inte lösenfrasen för nyckeln {keyId}.",
+        "checkFailed": "Kontrollen kunde inte köras i den här webbläsaren.",
+        "checkTitle": "Kontrollera din lösenfras eller ett återställningspaket",
+        "checkIntro": "Försäkra dig om att du fortfarande kan lösenfrasen innan du behöver den. Kontrollen körs i den här webbläsaren: inget skickas, och en fil med återställningspaket laddas inte upp.",
+        "checkPassphrase": "Lösenfras att kontrollera",
+        "checkKit": "Återställningspaket att kontrollera (valfritt)",
+        "checking": "Kontrollerar...",
+        "checkButton": "Kontrollera lösenfrasen",
+        "tickBox": "Kryssa i rutan för att bekräfta att du förstår vad som händer med rapporterna som förseglats med den nuvarande nyckeln.",
+        "couldNotReplace": "Det gick inte att byta rapportnyckeln.",
+        "replaceTitle": "Tappat bort lösenfrasen? Byt rapportnyckel",
+        "replaceText1": "En ny nyckel med en ny lösenfras tar över för varje rapport från och med nu. Den nuvarande nyckeln ({keyId}) tas ur bruk och finns kvar under tidigare nycklar.",
+        "replaceText2": "Rapporter som redan förseglats med den nuvarande nyckeln ({count}) flyttas inte till den nya nyckeln. De öppnas bara med lösenfrasen för den nuvarande nyckeln. Om den lösenfrasen har tappats bort förblir rapporterna stängda: ingen kan återställa den, inte heller vi.",
+        "activeRuns": "Du har {count, plural, one {# test} other {# tester}} i kö eller pågående. Deras rapporter förseglas med den nyckel som gäller när körningen blir klar.",
+        "newPassphrase": "Ny lösenfras",
+        "repeatNewPassphrase": "Upprepa den nya lösenfrasen",
+        "understand": "Jag förstår att rapporter som förseglats med den nuvarande nyckeln inte kan öppnas med den nya lösenfrasen.",
+        "replaceButton": "Byt rapportnyckel",
+        "strength": {
+          "label": {
+            "0": "För svag",
+            "1": "Godtagbar",
+            "2": "Bra",
+            "3": "Stark"
+          },
+          "hint": {
+            "short": "Använd minst 12 tecken. En längre fras är bättre.",
+            "repetitive": "För upprepande. Använd flera olika ord.",
+            "pattern": "Det upprepar ett kort mönster. Använd flera olika ord.",
+            "guessable": "För lätt att gissa. Använd några orelaterade ord i stället för ett vanligt ord med siffror.",
+            "sequence": "Det är en tangentbords- eller räknesekvens. Använd flera olika ord.",
+            "more": "Lägg till fler tecken eller ett ord till.",
+            "acceptable": "Det duger. Ett ord till gör den mycket starkare.",
+            "good": "En bra längd. Spara den i en lösenordshanterare.",
+            "strong": "En stark lösenfras. Spara den i en lösenordshanterare."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Vi har mejlat en bekräftelselänk till den nya adressen. Öppna den för att bekräfta att adressen är din.",
+        "emailCancelled": "Ändringen av din inloggningsadress är avbruten. Inget ändrades.",
+        "deleteRequested": "Ditt konto är schemalagt för radering. Vi har mejlat datumet till din adress.",
+        "deleteCancelled": "Raderingen är avbruten. Ditt konto förblir som det är."
+      },
+      "errors": {
+        "emailInvalid": "Ange en giltig e-postadress.",
+        "emailSame": "Det är redan inloggningsadressen för ditt konto.",
+        "emailStaffAccount": "Det här är ett personalkonto. Dess adress följer personallistorna och ändras inte här.",
+        "emailLimit": "För många adressändringar har begärts de senaste 24 timmarna. Försök igen i morgon.",
+        "emailNoAddress": "Ditt konto har ingen adress att ändra.",
+        "emailUndeliverable": "Vi skickar inte mejl till den adressen: tidigare mejl studsade eller anmäldes som oönskade. Välj en annan adress.",
+        "emailNone": "Det finns ingen adressändring att avbryta.",
+        "emailClosing": "Ditt konto är schemalagt för radering, så dess adress ändras inte. Avbryt raderingen först.",
+        "deleteConfirm": "Kryssa i rutan först.",
+        "deleteStaffAccount": "Det här är ett personalkonto. Det tas bort från personallistorna, men raderas inte här.",
+        "deleteFailed": "Raderingen kunde inte schemaläggas. Försök igen om en stund.",
+        "deleteNone": "Det finns ingen radering att avbryta."
+      },
+      "waiting": {
+        "newTitle": "Väntar på din nya adress",
+        "newText": "Vi har mejlat en bekräftelselänk till {newEmail}. Öppna den för att bekräfta att adressen är din. Länken fungerar i {hours} timmar.",
+        "oldTitle": "Väntar på din nuvarande adress",
+        "oldText": "Vår personal har registrerat en ändring till {newEmail}, och den nya adressen är bekräftad. Bekräfta ändringen via länken vi mejlade till {oldEmail}.",
+        "bothTitle": "Väntar på båda adresserna",
+        "bothText": "Vår personal har registrerat en ändring till {newEmail}. Bekräfta den via länken vi mejlade till {oldEmail}, och bekräfta den nya adressen via länken vi mejlade dit.",
+        "readyTitle": "Väntar på vår personal",
+        "readyText": "Båda adresserna är bekräftade. Vår personal slutför ändringen härnäst. Du får ett mejl till båda adresserna när det är klart."
+      },
+      "eyebrow": "Konto",
+      "title": "Ditt konto.",
+      "intro": "Adressen du loggar in med, dit inloggningslänkar, meddelanden och rapportkoder skickas, och radering av ditt konto.",
+      "signInAddress": "Inloggningsadress",
+      "youSignInWith": "Du loggar in med",
+      "closingAddress": "Ditt konto är schemalagt för radering, så dess adress ändras inte. Avbryt raderingen nedan för att ändra den.",
+      "lapsesOn": "Om den inte slutförs upphör begäran att gälla {date}.",
+      "cancelChange": "Avbryt ändringen",
+      "lapsed": "Din begäran om att ändra adressen till {newEmail} upphörde innan den slutfördes. Be igen nedan om du fortfarande behöver ändringen.",
+      "useAnother": "Använd en annan adress i stället",
+      "newAddress": "Ny inloggningsadress",
+      "sendLink": "Skicka bekräftelselänk",
+      "rules": {
+        "link": "Vi mejlar en länk till den nya adressen. Genom att öppna den och trycka på Bekräfta bevisar du att adressen är din. Länken fungerar i {hours} timmar.",
+        "replaces": "En ny adress ersätter ändringen du bad om tidigare, och dess länk slutar fungera.",
+        "staff": "Vår personal slutför sedan ändringen. Fram till dess ändras inget, och du loggar in som tidigare.",
+        "sessions": "När det är klart avslutas alla sessioner för ditt konto och du loggar in igen med den nya adressen. Ditt saldo, dina domäner, körningar, rapporter och fakturor finns kvar på kontot.",
+        "invoices": "Fakturor som redan har utfärdats ändras inte. Din nästa påfyllning använder de faktureringsuppgifter du anger i kassan."
+      },
+      "deleteTitle": "Radera konto",
+      "completing": "Ditt konto raderas nu.",
+      "scheduled": "Ditt konto är schemalagt för radering {date}. Logga in före dess för att avbryta.",
+      "untilThen": "Fram till dess raderas inget, och nya tester och påfyllningar är pausade. Vår personal kontrollerar öppna körningar, missbruksärenden och fakturor, och beslutar om saldo du inte har använt. Ladda ner rapporterna du vill behålla före det datumet.",
+      "cancelDeletion": "Avbryt raderingen",
+      "deletedAfter": "Ditt konto raderas {days} dagar efter att du begär det. Fram till dess raderas inget, och du kan avbryta här.",
+      "beforeDeletion": "Före raderingen kontrollerar vår personal öppna körningar, missbruksärenden och fakturor, och beslutar om saldo du inte har använt: köpt saldo på {amount} eller mer går tillbaka till ditt kort om inget missbruksärende är öppet, annars förverkas det.",
+      "deleted": "Raderas: dina domäner, körningar, rapporter och rapportnycklar, samt kontots personuppgifter. Ladda ner rapporterna du vill behålla först.",
+      "kept": "Sparas: fakturor, kreditnotor och bokföringen i {taxYears} år enligt skattelagstiftningen, och säkerhetsuppgifter som ägarskapsbevis och behörigheter för körningar i {securityYears} år.",
+      "confirmDelete": "Jag vill att mitt konto raderas."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Ange ett belopp på minst €50.",
+        "max": "En enskild påfyllning kan vara högst €100,000.",
+        "rate": "För många påfyllningsförsök. Försök igen om några minuter.",
+        "payments": "Betalningar är inte tillgängliga just nu. Inget har debiterats.",
+        "checkout": "Vi kunde inte starta betalningen. Inget har debiterats. Försök igen om en stund.",
+        "deletion": "Ditt konto är schemalagt för radering, så inget saldo kan läggas till. Avbryt raderingen på din kontosida för att fylla på.",
+        "generic": "Det fungerade inte. Inget har debiterats."
+      },
+      "banner": {
+        "added": "Saldot har fyllts på. Du kan starta ett test nu.",
+        "cancelled": "Betalningen avbröts. Inget har debiterats.",
+        "stillWaiting": "Vi väntar fortfarande på att betalningsleverantören ska bekräfta den här betalningen. Du får en avisering så fort saldot har lagts till. Inget läggs till före dess.",
+        "confirming": "Vi bekräftar din betalning med betalningsleverantören. Den här sidan uppdateras automatiskt.",
+        "failed": "Den här betalningen slutfördes inte. Inget har lagts till på ditt saldo."
+      },
+      "providerDev": "Testbetalning är aktiverad.",
+      "providerStripe": "Säker betalning via Stripe.",
+      "providerNone": "Betalningar är inte tillgängliga just nu.",
+      "eyebrow": "Saldo",
+      "title": "Ditt saldo.",
+      "intro": "Fyll på ditt saldo och starta tester från det, vart och ett till sitt fasta pris. Ditt saldo innehåller också det som kommer tillbaka: kredit från ett rent resultat och det som en stoppad eller delvis körning inte använde. När ditt saldo inte täcker priset för ett test betalar du för testet i kassan. Varje kreditpost nedan visar sitt utgångsdatum.",
+      "explainer": {
+        "title": "Vart dina pengar tar vägen",
+        "payTitle": "Betala per test",
+        "payText": "Välj ett paket under Nytt test. När ditt saldo inte täcker priset betalar du för testet i kassan, exklusive moms, och det får en egen faktura.",
+        "holdTitle": "Reservation",
+        "holdText": "När en körning köas reserveras priset för dess paket. En körning kan aldrig kosta mer än så.",
+        "releaseTitle": "Frisläppning",
+        "releaseText": "När körningen är slut släpps reservationen och avgiften dras: priset för en avslutad körning, utfört arbete för en delvis körning eller en som du stoppade. En körning som misslyckas på grund av oss kostar ingenting.",
+        "cleanTitle": "Rent resultat",
+        "cleanText": "När en körning ger ett rent resultat behåller vi det lägsta av avgiften och €50 och krediterar resten till ditt saldo. En kredit över €250 kontrolleras av vårt team innan den läggs till.",
+        "cleanRuleTitle": "Vad som räknas som rent.",
+        "cleanRule": "Körningen avslutas med en förseglad rapport, täckningen är fullständig, inget fynd med medelhög allvarlighetsgrad eller högre är bekräftat och inget fynd med hög eller kritisk allvarlighetsgrad är misstänkt. Ett fynd med okänd allvarlighetsgrad räknas som medel, och ett med okänd status som bekräftat.",
+        "topupTitle": "Påfyllning.",
+        "topup": "En påfyllning är valfri: lägg till kredit från €50, exklusive moms, så startar tester från den. Varje påfyllning kan användas i 42 dagar. Det som är kvar efter det går ut.",
+        "expiryTitle": "När kredit går ut.",
+        "expiry": "Kredit går ut 42 dagar efter att den lades till, och en avgift använder den kredit som går ut först. Kredit som är reserverad för en körning i kö eller pågående går inte ut innan körningen är avräknad. Det som kommer tillbaka från reservationen när dess 42 dagar har gått, eller går ut inom 7 dagar, gäller i 7 dagar efter att körningen avslutades, och du får ett meddelande med det datumet. Annan kredit får en påminnelse 12 dagar och 4 dagar innan den går ut."
+      },
+      "underReview": "En kredit för rent resultat på {amount} kontrolleras av vårt team. Du får en avisering när beslutet är fattat.",
+      "availableNow": "Tillgängligt nu",
+      "balance": "Saldo {amount}",
+      "held": "Reserverat {amount}",
+      "choosePackage": "Välj ett paket",
+      "payWhenStart": "Ett test startar från ditt saldo när det täcker priset. Annars betalar du för det i kassan.",
+      "topupOptional": "Fyll på, valfritt",
+      "vatNote": "Beloppen är exklusive moms. Där moms gäller lägger Stripe till den i kassan, och ditt saldo får det belopp du väljer.",
+      "add": "Lägg till {amount}",
+      "customAmount": "Valfritt belopp (EUR)",
+      "customAmountVat": "Valfritt belopp (EUR), exklusive moms",
+      "addBalance": "Fyll på saldo",
+      "minimum": "Minst {amount}.",
+      "stripeInvoiceNote": "Stripe utfärdar en faktura för varje betalning, ett test eller en påfyllning, som listas under Fakturor. Ett företag kan ange sitt momsregistreringsnummer i kassan.",
+      "creditLots": "Kreditposter",
+      "expiryLabel": "Går ut efter 42 dagar",
+      "allUsed": "All kredit är förbrukad.",
+      "noLots": "Inga kreditposter ännu.",
+      "left": "{amount} kvar",
+      "keptLot": "kom tillbaka från en körning, gäller i 7 dagar från dess",
+      "fromAmount": "av {amount}",
+      "expires": "går ut {date}",
+      "pastDate": "har passerat sitt datum sedan {date}",
+      "keptForRun": "sparas för din aktiva körning",
+      "daysLeft": "{count, plural, one {# dag} other {# dagar}} kvar",
+      "ledgerTitle": "Kontoutdrag",
+      "entries": "{count, plural, one {# post} other {# poster}}, nyaste först",
+      "noTransactions": "Inga transaktioner ännu.",
+      "noEntriesPage": "Inga poster på den här sidan.",
+      "runFor": "körning för {host}",
+      "availableAfter": "tillgängligt efteråt {amount}",
+      "ledgerPages": "Sidor i kontoutdraget",
+      "page": "Sida {page} av {pages}",
+      "newer": "Nyare",
+      "older": "Äldre",
+      "questionsTitle": "Frågor om en avgift?",
+      "questionsBefore": "Varje betalning, påfyllning, reservation, frisläppning, avgift och återbetalning finns i kontoutdraget, med en länk till sin körning. Beloppen summeras till det som är tillgängligt. Om något inte stämmer, mejla",
+      "questionsAfter": "så går vi igenom det tillsammans med dig.",
+      "paymentHistory": "Betalningshistorik",
+      "noPayments": "Inga betalningar ännu.",
+      "receipt": "Kvitto",
+      "finishPayment": "Slutför betalningen",
+      "invoicesTitle": "Fakturor",
+      "invoicesIntro": "Stripe utfärdar en faktura för varje kortbetalning, en per test eller påfyllning, och en kreditnota för varje återbetalning till ditt kort. Totalen inkluderar moms där den gäller; ditt saldo visar beloppet utan moms.",
+      "noInvoices": "Inga fakturor ännu.",
+      "viewInvoice": "Visa faktura {number}",
+      "view": "Visa",
+      "pdfInvoice": "PDF av faktura {number}",
+      "creditNote": "Kreditnota, {date} · {tax}, tillbaka till ditt kort",
+      "pdfCreditNote": "PDF av kreditnota {number}",
+      "ledger": {
+        "paymentFor": "Betalning för {test}",
+        "topupDev": "Påfyllning via den lokala testleverantören",
+        "topup": "Påfyllning",
+        "hold": "Pris reserverat för en körning",
+        "releaseGrace": "Reservationen släppt: {amount} av den gäller till {date}",
+        "release": "Reservationen släppt",
+        "chargeStopped": "Debiterat för arbetet som utfördes innan körningen stoppades",
+        "charge": "Debiterat för körningen",
+        "clean": "Rent resultat: avgiften krediterad tillbaka",
+        "expiry": "Oanvänd kredit gick ut efter 42 dagar",
+        "refundDispute": "Draget för en kortbestridan",
+        "refundProvider": "Återbetalt till ditt kort av betalningsleverantören",
+        "refundRemoved": "Oanvänd kredit borttagen",
+        "refund": "Återbetalt till ditt kort",
+        "refundFailed": "Återbetalningen kunde inte skickas: krediten återförd",
+        "disputeWon": "Kortbestridan avslutad till din fördel: krediten återförd",
+        "adjustmentReason": "Justering av supporten: {reason}",
+        "adjustment": "Justering av supporten",
+        "payment": {
+          "partlyRefunded": "Betald, delvis återbetald",
+          "paid": "Betald",
+          "refunded": "Återbetald",
+          "pending": "Inte betald ännu",
+          "cancelled": "Avbruten",
+          "expired": "Utgången, inte betald",
+          "notCompleted": "Inte slutförd"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Ange ett belopp på minst {min}.",
+        "errorMax": "En enskild påfyllning får vara högst {max}.",
+        "cleanText": "När en körning kommer tillbaka ren behåller vi det lägsta av avgiften och {keep} och krediterar resten tillbaka till ditt saldo. En kredit över {review} kontrolleras av vårt team innan den läggs till.",
+        "topup": "En påfyllning är valfri: lägg till kredit från {min}, exklusive moms, så startar testerna från den. Varje påfyllning kan användas i 42 dagar. Det som återstår efter det förfaller."
+      },
+      "lotSource": {
+        "stripe": "Stripe",
+        "dev": "Testbetalning",
+        "mock": "Simulerad",
+        "clean_credit": "Kredit för rent resultat",
+        "refund_reversal": "Återförd återbetalning",
+        "dispute_won": "Vunnen tvist",
+        "adjustment": "Justering"
+      },
+      "entryKind": {
+        "TOPUP": "Påfyllning",
+        "HOLD": "Reservation",
+        "CHARGE": "Debitering",
+        "RELEASE": "Frisläppt",
+        "CLEAN_CREDIT": "Kredit för rent resultat",
+        "REFUND": "Återbetalning",
+        "EXPIRY": "Förfallen",
+        "ADJUSTMENT": "Justering"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Ange ett domännamn, till exempel example.com.",
+        "invalid": "Det är inte ett giltigt domännamn. Ange det som example.com.",
+        "port": "Ange domänen utan port. Testerna använder HTTPS på standardporten.",
+        "ip": "IP-adresser accepteras inte. Ange ett domännamn.",
+        "single-label": "Ange ett fullständigt domännamn, till exempel example.com.",
+        "local": "Lokala och interna namn accepteras inte. Ange en offentlig domän.",
+        "suffix": "Det är ett offentligt suffix som många webbplatser delar, inte en egen domän. Ange din egen domän.",
+        "government": "Myndighets- och militära domäner accepteras inte.",
+        "too-long": "Det värdnamnet är för långt.",
+        "private": "Den här värden pekar på en privat eller reserverad adress. Bara webbplatser på en offentlig adress kan verifieras och testas. Peka domänen och dess www-variant mot en offentlig adress och försök sedan igen.",
+        "limit": "Det här kontot har nått maxgränsen på 50 domäner. Ta bort en domän som du inte längre behöver för att göra plats.",
+        "limit-rows": "Det här kontot har lagt till och tagit bort för många domäner. Kontakta supporten så gör vi plats.",
+        "in-use": "Den här domänen har ett test som är i kö, pågår eller väntar. Avbryt det eller vänta tills det är klart, och ta sedan bort domänen.",
+        "domain": "Den domänen finns inte i ditt konto.",
+        "method": "Den verifieringsmetoden är inte tillgänglig.",
+        "host": "Det här värdnamnet accepteras inte längre. Kontakta supporten om du tror att det är fel.",
+        "rate": "För många försök på kort tid. Vänta några minuter och försök igen.",
+        "lookup": "Vi kunde inte slå upp detta i DNS just nu. Inget har avgjorts. Försök igen om en minut.",
+        "no-address": "Den här värden har ingen adress i DNS, så det finns ingen webbplats att kontrollera. Använd DNS-posten eller en funktionsadress i stället.",
+        "https-refused": "Vi kunde inte ansluta till webbplatsen via HTTPS, varken på domänen eller på dess www-variant. Filen och metataggen kräver en webbplats som svarar via HTTPS med ett giltigt certifikat. Om webbplatsen saknar HTTPS, använd DNS-posten.",
+        "https-timeout": "Webbplatsen svarade inte via HTTPS i tid, varken på domänen eller på dess www-variant. Om webbplatsen saknar HTTPS, eller om en brandvägg stoppar vår förfrågan, använd DNS-posten.",
+        "unreachable": "Vi kunde inte nå webbplatsen via HTTPS. Om webbplatsen saknar HTTPS, använd DNS-posten.",
+        "tls": "Webbplatsens HTTPS-certifikat godtogs inte, så vi kunde inte kontrollera den. Åtgärda certifikatet eller använd DNS-posten.",
+        "redirect": "Webbplatsen omdirigerar till en adress som vi inte följer. Vi följer bara omdirigeringar till samma värd eller dess www-variant, via HTTPS på standardporten.",
+        "redirect-insecure": "Webbplatsen omdirigerar till en adress utan HTTPS. Vi följer bara omdirigeringar som stannar på HTTPS.",
+        "redirect-many": "Webbplatsen omdirigerar mer än tre gånger i rad. Där slutar vi.",
+        "redirect-bad": "Webbplatsen svarade med en omdirigering som inte anger någon adress vi kan läsa.",
+        "server": "Webbplatsen svarade med ett serverfel. Inget har avgjorts. Försök igen om en minut.",
+        "dns-missing": "Vi hittade ingen TXT-post på det namnet ännu. DNS-ändringar kan ta en stund. Värdet förblir detsamma, så du kan kontrollera igen senare.",
+        "dns-mismatch": "Det finns en TXT-post på det namnet, men inte med ditt värde. Kopiera värdet exakt som det visas.",
+        "file-blocked": "Webbplatsen nekade vår förfrågan om filen. En brandvägg eller ett botskydd stoppar oss troligen. Släpp igenom vår förfrågan, eller använd DNS-posten.",
+        "file-missing": "Webbplatsen svarade att det inte finns någon fil på den adressen. Den måste serveras via HTTPS med status 200.",
+        "file-status": "Webbplatsen svarade inte på vår förfrågan om filen med status 200.",
+        "file-mismatch": "Vi hittade filen, men ditt värde finns inte i den på en egen rad.",
+        "meta-blocked": "Webbplatsen nekade vår förfrågan om startsidan. En brandvägg eller ett botskydd stoppar oss troligen. Släpp igenom vår förfrågan, eller använd DNS-posten.",
+        "meta-status": "Startsidan svarade inte med status 200.",
+        "meta-missing": "Vi hittade ingen metatagg hackmywebsite-verification i head på startsidan.",
+        "meta-mismatch": "Vi hittade metataggen, men dess innehåll är inte ditt värde.",
+        "mailbox-invalid": "Ange en brevlådeadress, till exempel security@ följt av din domän.",
+        "mailbox-role": "Koden kan bara skickas till en funktionsadress: admin, administrator, hostmaster, postmaster, webmaster, security eller abuse.",
+        "mailbox-host": "Brevlådan måste ligga på exakt den här domänen.",
+        "mailbox-suppressed": "Vi kan inte mejla den brevlådan: ett tidigare meddelande studsade eller anmäldes som oönskat. Välj en annan funktionsadress eller en annan metod.",
+        "mailbox-provider": "Funktionsadressen är inte tillgänglig för den här domänen. Den tillhör en e-postleverantör, där en brevlåda som admin@ kan tillhöra vem som helst. Använd en DNS-post, en fil på webbplatsen, en metatagg eller en undertecknad behörighet.",
+        "busy": "Den här domänen ändrades i samma ögonblick, så ingen kod skickades. Försök igen.",
+        "send-cap": "Du har begärt flera koder för den här domänen den senaste timmen. Vänta innan du begär en till.",
+        "host-cap": "För många koder har begärts för den här domänen. Försök igen senare.",
+        "code-format": "Ange de åtta siffrorna från mejlet.",
+        "no-code": "Det finns ingen öppen kod för den här domänen. Begär en ny.",
+        "code-expired": "Den koden har gått ut. Begär en ny.",
+        "code-wrong": "Den koden är inte korrekt.",
+        "code-locked": "För många felaktiga koder. Den koden är låst. Begär en ny.",
+        "code-wrong-paused": "Den koden är inte korrekt. För många felaktiga koder har angetts för den här domänen, så brevlådekoder är pausade.",
+        "mailbox-paused": "Ingen kod skickades: brevlådekoder för den här domänen är pausade.",
+        "code-paused": "Den koden kontrollerades inte: brevlådekoder för den här domänen är pausade.",
+        "mailbox-off": "Ingen kod skickades: brevlådekoder är avstängda för den här domänen.",
+        "code-off": "Den koden kontrollerades inte: brevlådekoder är avstängda för den här domänen.",
+        "mailbox-owner": "Bara en verifierad ägare av den här domänen, eller vår personal, kan stänga av eller slå på brevlådekoder.",
+        "mailbox-staff-off": "Vår personal har stängt av brevlådekoder för den här domänen. Kontakta supporten för att slå på dem igen.",
+        "open": "En undertecknad behörighet för den här domänen väntar redan på granskning.",
+        "cap": "Flera dokument har laddats upp för den här domänen i dag. Försök igen i morgon.",
+        "confirm": "Kryssa i rutan för att bekräfta att undertecknaren får godkänna testning.",
+        "doc-missing": "Välj det undertecknade dokumentet att ladda upp.",
+        "doc-size": "Dokumentet är större än 10 MB.",
+        "doc-type": "Ladda upp det undertecknade dokumentet som en PDF-, PNG- eller JPG-fil.",
+        "signer-name": "Ange undertecknarens fullständiga namn.",
+        "signer-title": "Ange undertecknarens befattning.",
+        "signer-organisation": "Ange organisationen som undertecknaren skriver under för.",
+        "signer-email": "Ange en jobbmejladress till undertecknaren.",
+        "signer-phone": "Ange ett telefonnummer till undertecknaren, siffror med ett valfritt + framför.",
+        "upload": "Uppladdningen kunde inte läsas. Försök igen.",
+        "origin": "Den förfrågan kom inte från den här webbplatsen.",
+        "generic": "Det fungerade inte. Försök igen."
+      },
+      "notices": {
+        "added": "Domänen har lagts till. Välj hur du vill bevisa kontroll.",
+        "exists": "Den här domänen finns redan i ditt konto.",
+        "verified": "Domänen är verifierad. Du kan välja den i ett nytt test.",
+        "verified-resumed": "Domänen är verifierad. Varje test som väntade på det här beviset är tillbaka i kön, på sin gamla plats.",
+        "sent": "Koden är på väg. Den går ut efter 15 minuter.",
+        "queued": "Koden är köad, men vår e-postleverantör har inte tagit emot den ännu. Om den inte har kommit fram inom några minuter, begär en ny.",
+        "submitted": "Dokumentet har tagits emot. Vår personal granskar det och du får en avisering och ett mejl när beslutet är fattat.",
+        "switched-off": "Brevlådekoder är avstängda för den här domänen. Ingen får en kod för den, i något konto, förrän du slår på dem igen.",
+        "switched-on": "Brevlådekoder är påslagna igen för den här domänen.",
+        "removed": "Domänen har tagits bort. Vi sparar dess ägarskapsbevis och behörighetsuppgifterna för tidigare tester. Du kan lägga till den igen när som helst."
+      },
+      "methods": {
+        "dns": "DNS-post",
+        "file": "Fil på webbplatsen",
+        "meta": "Metatagg",
+        "email": "Funktionsadress",
+        "manual": "Undertecknad behörighet",
+        "dev": "Lokal utveckling",
+        "unknown": "Okänd metod"
+      },
+      "phrases": {
+        "dns": "en DNS-post",
+        "file": "en fil på webbplatsen",
+        "meta": "en metatagg",
+        "email": "en funktionsadress",
+        "manual": "en undertecknad behörighet",
+        "dev": "brytaren för lokal utveckling",
+        "unknown": "en okänd metod"
+      },
+      "state": {
+        "verified": "Verifierad",
+        "pending": "Inte verifierad",
+        "review": "Granskas",
+        "rejected": "Avvisad",
+        "expired": "Utgången",
+        "revoked": "Återkallad",
+        "removed": "Borttagen"
+      },
+      "eyebrow": "Ägarskap",
+      "title": "Dina domäner.",
+      "intro": "Vi testar bara det du bevisar är ditt. Bevisa kontroll över en domän en gång, med en DNS-post, en fil på webbplatsen, en metatagg, en funktionsadress eller en undertecknad behörighet. Ett bevis gäller i 90 dagar.",
+      "explainer": {
+        "title": "Fem sätt att bevisa kontroll",
+        "dns": "Lägg till en TXT-post på _hackmywebsite.<din domän>. Bäst om du sköter DNS. Ändringar kan ta en stund att synas.",
+        "file": "Servera en liten textfil på /.well-known/hackmywebsite-verification.txt. Bäst om du kan publicera till webbplatsen.",
+        "meta": "Lägg in en metatagg i head på startsidan. Bäst om du kan redigera sidmallen men inte servern.",
+        "email": "Vi mejlar en åttasiffrig kod till en funktionsadress på domänen, till exempel security@ eller admin@. Koden går ut efter 15 minuter.",
+        "manual": "Ladda upp en undertecknad förklaring när de andra sätten inte är möjliga. Vår personal bekräftar undertecknaren innan de godkänner den.",
+        "note": "Varför vi frågar: att testa en webbplats som du inte kontrollerar är en attack, inte ett test. Ett bevis räcker. Det täcker exakt det värdnamnet och dess www-variant; andra underdomäner är separata domäner. Värdet som ska publiceras ändras inte av sig självt, så du kan alltid komma tillbaka till det. Låt DNS-posten, filen eller metataggen ligga kvar: vi letar efter den igen när ett test startar."
+      },
+      "listLabel": "Domäner i ditt konto",
+      "emptyTitle": "Inga domäner ännu",
+      "emptyText": "Lägg till domänen du vill testa. Därefter väljer du hur du bevisar kontroll.",
+      "validUntil": "{method} · gäller till {date}",
+      "daysLeft": "({count, plural, one {# dag} other {# dagar}} kvar)",
+      "expiredOn": "Gick ut {date}. Verifiera igen för att starta nya tester.",
+      "expired": "Utgången. Verifiera igen för att starta nya tester.",
+      "revoked": "Återkallad av vår personal. Du kan verifiera igen.",
+      "inReview": "Undertecknad behörighet väntar på granskning.",
+      "notVerified": "Inte verifierad ännu.",
+      "waitingRuns": "{count, plural, one {# test väntar} other {# tester väntar}} på att den här domänen ska verifieras igen.",
+      "proofAndRenewal": "Bevis och förnyelse",
+      "verifyThis": "Verifiera den här domänen",
+      "verifyAgain": "Verifiera igen",
+      "addTitle": "Lägg till en domän",
+      "domainOrUrl": "Domän eller URL",
+      "addButton": "Lägg till domän",
+      "addNote": "Att lägga till en domän startar ingenting. Vi accepterar bara offentliga domännamn: inga IP-adresser, inga interna namn, inga myndighets- eller militära domäner.",
+      "openAssessment": "Öppna testet",
+      "assessmentN": "Test {n}",
+      "checkNow": "Kontrollera nu",
+      "lastCheck": "Kontrollerad {count, plural, one {# gång} other {# gånger}}. Senaste resultat: {result}",
+      "received": "Det här tog vi emot: {detail}",
+      "evidence": {
+        "dns": "TXT-posten {name} innehöll ditt värde.",
+        "file": "Filen på {url} innehöll ditt värde.",
+        "meta": "Startsidan på {url} hade din metatagg i head.",
+        "email": "Koden vi mejlade till {mailbox} angavs.",
+        "manual": "Undertecknad av {name}, {title} på {organisation}, och godkänd av vår personal.",
+        "dev": "Godkänd utan bevis på ett lokalt utvecklingssystem.",
+        "yourSite": "din webbplats",
+        "aRoleMailbox": "en funktionsadress",
+        "theSigner": "undertecknaren"
+      },
+      "panel": {
+        "label": "Verifiering av {host}",
+        "domain": "Domän",
+        "proven": "Bevisat med {phrase}. Gäller till {date}. Täcker {host} och www.{host}.",
+        "expiredOn": "Verifieringen gick ut {date}. Nya tester för den här domänen kan inte starta förrän du verifierar den igen.",
+        "expired": "Verifieringen har gått ut. Nya tester för den här domänen kan inte starta förrän du verifierar den igen.",
+        "revokedReason": "Vår personal har återkallat verifieringen. Anledning: {reason} Du kan verifiera domänen igen nedan.",
+        "revoked": "Vår personal har återkallat verifieringen. Du kan verifiera domänen igen nedan.",
+        "manualOpen": "Din undertecknade behörighet väntar på granskning. Du kan också använda en annan metod under tiden.",
+        "notVerified": "Inte verifierad ännu. Välj en metod nedan. Ett bevis räcker.",
+        "chooseMethod": "Välj en metod",
+        "fresh90": "Ett nytt bevis ger 90 nya dagar från dagen det lyckas.",
+        "methods": "Verifieringsmetoder"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# test för den här domänen väntar på ett giltigt bevis. Verifiera domänen så går det tillbaka till sin plats i kön.} other {# tester för den här domänen väntar på ett giltigt bevis. Verifiera domänen så går de tillbaka till sin plats i kön.}} En körning som väntar längre än {days} dagar avbryts, och inget debiteras för den.",
+        "resumed": "{count, plural, one {# test som väntade på det här beviset är tillbaka i kön, på sin gamla plats.} other {# tester som väntade på det här beviset är tillbaka i kön, på sina gamla platser.}}",
+        "cancelled": "{count, plural, one {# test för den här domänen avbröts när verifieringen återkallades. Inget har debiterats, och det som reserverades för det är tillbaka på ditt saldo.} other {# tester för den här domänen avbröts när verifieringen återkallades. Inget har debiterats, och det som reserverades för dem är tillbaka på ditt saldo.}}",
+        "stopping": "{count, plural, one {# test som pågick när verifieringen återkallades stoppas. Inget debiteras för det, och det som är reserverat för det går tillbaka till ditt saldo när det har stoppats.} other {# tester som pågick när verifieringen återkallades stoppas. Inget debiteras för dem, och det som är reserverat för dem går tillbaka till ditt saldo när de har stoppats.}}"
+      },
+      "proof": {
+        "title": "Registrerat bevis",
+        "method": "Metod",
+        "verified": "Verifierad",
+        "validUntil": "Gäller till",
+        "account": "Konto",
+        "covers": "Täcker",
+        "coversValue": "{host} och www.{host}",
+        "reference": "Referens",
+        "givenUp": "Uppgivet {date}, när domänen togs bort från ditt konto.",
+        "withdrawn": "Återkallat av vår personal {date}."
+      },
+      "dns": {
+        "intro": "Lägg till den här TXT-posten där du sköter DNS för {host}.",
+        "type": "Typ",
+        "name": "Namn",
+        "value": "Värde",
+        "noteBefore": "Vissa leverantörer lägger till domänen själva. Ange i så fall bara",
+        "noteAfter": "som namn. DNS-ändringar kan ta en stund att synas. Värdet ändras aldrig av sig självt, så du kan lämna sidan och kontrollera igen senare. Låt posten ligga kvar: vi letar efter den igen när ett test startar."
+      },
+      "file": {
+        "intro": "Skapa en textfil som innehåller exakt den här raden:",
+        "serve": "och servera den via HTTPS på den här adressen:",
+        "note": "Adressen måste svara med status 200. Vi följer en omdirigering till www-varianten av samma värd och ingen annan omdirigering. När {host} inte svarar alls via HTTPS hämtar vi filen från www.{host} i stället. Låt filen ligga kvar: vi hämtar den igen när ett test startar."
+      },
+      "meta": {
+        "intro": "Lägg till den här taggen i head på startsidan på {url}",
+        "note": "Taggen måste ligga i själva head. En tagg i sidans body, i en kommentar eller i ett skript räknas inte. När {host} inte svarar alls via HTTPS läser vi startsidan på www.{host} i stället. Låt den ligga kvar: vi hämtar sidan igen när ett test startar."
+      },
+      "email": {
+        "offStaff": "Vår personal har stängt av brevlådekoder för {host}. Ingen får en kod för den här domänen, i något konto. Verifiera med DNS, en fil eller en metatagg i stället.",
+        "offOwner": "Brevlådekoder är avstängda för {host}. Ingen får en kod för den här domänen, i något konto, förrän en verifierad ägare slår på dem igen. Verifiera med DNS, en fil eller en metatagg i stället.",
+        "paused": "Brevlådekoder är pausade till {time}. Verifiera med DNS, en fil eller en metatagg i stället.",
+        "pauseEnds": "Pausen slutar {date}.",
+        "intro": "Vi mejlar en åttasiffrig kod till en funktionsadress på {host}: {mailboxes}. Ingen annan adress kan ta emot den. Mejlet nämner ditt konto ({account}) och säger att koden godkänner säkerhetstestning av {host}.",
+        "send": "Skicka kod",
+        "codeSent": "En kod skickades till {mailbox} {sent}. Den går ut {expires}. {used} av {max} försök använda.",
+        "theMailbox": "brevlådan",
+        "rules": "En kod går ut efter {ttl} minuter och låses efter {max} felaktiga försök. En ny kod ersätter den föregående. {wrong} felaktiga koder för den här domänen inom 24 timmar, i vilket konto som helst, pausar brevlådekoder i {pause} minuter.",
+        "codeLabel": "Kod från mejlet",
+        "verify": "Verifiera",
+        "switchTitle": "Brevlådekoder för den här domänen",
+        "switchOffText": "Som verifierad ägare kan du stänga av brevlådekoder för {host}. Då får ingen en kod för den här domänen, i något konto, förrän du slår på dem igen. En DNS-post, en fil och en metatagg fortsätter att fungera.",
+        "switchOff": "Stäng av brevlådekoder",
+        "switchedOffOwner": "Avstängda {date}. När du slår på dem igen kan alla konton som har {host} begära en kod igen, inom de vanliga gränserna.",
+        "switchOn": "Slå på brevlådekoder",
+        "switchedOffStaff": "Avstängda av vår personal {date}. Bara vår personal kan slå på dem igen: kontakta supporten."
+      },
+      "manual": {
+        "intro": "För värdar där en DNS-post, en fil och en funktionsadress inte är möjliga. En person som får godkänna säkerhetstestning av {host} undertecknar en förklaring, du laddar upp den, och vår personal bekräftar undertecknaren via en separat kanal innan de beslutar. Det tar längre tid än de andra metoderna.",
+        "waiting": "Väntar på granskning",
+        "uploaded": "Uppladdad {date}: {file} ({size}), undertecknad av {signer}. Du får en avisering och ett mejl när beslutet är fattat.",
+        "rejected": "Det senaste dokumentet godtogs inte",
+        "download": "Ladda ner förklaringen",
+        "downloadAfter": "för {host}. Den nämner ditt konto och har en referens som hör till den här domänen.",
+        "step2": "Låt en person som får godkänna testning underteckna den, med namn, befattning, organisation, jobbmejl och telefon.",
+        "step3": "Ladda upp en skanning eller ett foto av den undertecknade förklaringen (PDF, PNG eller JPG, högst 10 MB) med samma uppgifter.",
+        "signerName": "Undertecknarens namn",
+        "signerTitle": "Befattning",
+        "organisation": "Organisation",
+        "signerEmail": "Undertecknarens jobbmejl",
+        "signerPhone": "Undertecknarens telefon",
+        "document": "Undertecknad förklaring",
+        "confirm": "Jag bekräftar att undertecknaren får godkänna säkerhetstestning av {host}, och jag förstår att er personal kommer att kontakta undertecknaren för att kontrollera detta.",
+        "upload": "Ladda upp för granskning"
+      },
+      "devVerify": "Verifiera utan bevis (endast lokal utveckling)",
+      "remove": {
+        "title": "Ta bort den här domänen",
+        "offer": "Ta bort {host} från ditt konto när du inte längre behöver den. Du ombeds bekräfta först. Det som har bevisats och godkänts finns kvar registrerat.",
+        "button": "Ta bort domän",
+        "blocked": "{count, plural, one {{host} kan inte tas bort medan # test för den är i kö, pågår eller väntar på ett bevis. Avbryt det eller vänta tills det är klart, och ta sedan bort domänen.} other {{host} kan inte tas bort medan # tester för den är i kö, pågår eller väntar på ett bevis. Avbryt dem eller vänta tills de är klara, och ta sedan bort domänen.}}",
+        "keep": "Behåll domänen",
+        "confirmButton": "Ta bort {host}",
+        "confirmTitle": "Ta bort {host} från ditt konto?",
+        "confirmText": "Domänen försvinner från din lista och frigör sin plats: ett konto kan ha {max} domäner. Dess verifiering upphör nu, så inget nytt test kan startas för den. Vi sparar ägarskapsbevisen och behörighetsuppgifterna för tidigare tester, eftersom de visar vem som tillät vilket test. Du kan lägga till domänen igen senare och verifiera den en gång till, med ett nytt värde att publicera."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "VÄNTAR PÅ VERIFIERING",
+      "QUEUED": "I KÖ",
+      "RUNNING": "PÅGÅR",
+      "REPORTING": "RAPPORTERAR",
+      "COMPLETE": "KLAR",
+      "PARTIAL": "DELVIS",
+      "INCONCLUSIVE": "OKLART RESULTAT",
+      "FAILED": "MISSLYCKADES",
+      "CANCELLED": "AVBRUTEN",
+      "REFUNDED": "ÅTERBETALD"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Verifiera en domän",
+          "text": "Bevisa att du kontrollerar webbplatsen med en DNS-post, en fil, en metatagg, en funktionsadress eller en undertecknad behörighet. Ett bevis räcker."
+        },
+        "key": {
+          "title": "Ange din rapportlösenfras",
+          "text": "Din slutrapport förseglas med den här nyckeln. Utan den kan ingen öppna rapporten, inte ens vi."
+        },
+        "start": {
+          "title": "Starta ett test",
+          "text": "Välj en nivå och ett budgettak. Du får lägesrapporter medan agenterna arbetar."
+        }
+      },
+      "overview": "Översikt",
+      "welcome": "Välkommen tillbaka, {name}.",
+      "welcomeAnon": "Välkommen tillbaka.",
+      "intro": "Ditt saldo, dina verifierade domäner och dina tester på ett ställe.",
+      "introNew": " Ny här? Stegen nedan får igång din första körning.",
+      "startAssessment": "Starta ett test",
+      "stats": {
+        "available": "Tillgängligt saldo",
+        "held": "{amount} reserverat",
+        "noHold": "Ingen aktiv reservation",
+        "domains": "Verifierade domäner",
+        "domainsNote": "ägarskapsbevis registrerat",
+        "completed": "Avslutade körningar",
+        "completedNote": "slutrapporter tillgängliga",
+        "active": "Aktiva tester",
+        "activeNote": "i kö eller pågående"
+      },
+      "recent": "Senaste tester",
+      "recentNote": "Lägesrapporter och förseglade rapporter.",
+      "viewAll": "Visa alla",
+      "empty": "Inga tester ännu",
+      "emptyBody": "Verifiera en domän och välj sedan en snabbskanning, ett Pentest eller ett Deep-test. Testet startar från ditt saldo, eller så betalar du för det i kassan.",
+      "choosePackage": "Välj ett paket",
+      "freeRetest": "kostnadsfritt omtest",
+      "briefings": "{count, plural, one {# lägesrapport} other {# lägesrapporter}}",
+      "notifications": "Aviseringar",
+      "all": "Alla",
+      "noNotifications": "Inget ännu. Vi meddelar dig när en körning startar och när en lägesrapport är klar.",
+      "gettingStarted": "Kom igång",
+      "gettingStartedBody": "Tre steg från registrering till en förseglad rapport. Vi testar bara det du bevisar är ditt, och bara du kan öppna slutrapporten.",
+      "doneOf": "{done} av {total} klara",
+      "step": "Steg {n}",
+      "stepDone": " · klart",
+      "stepNext": " · nästa",
+      "doNow": "Gör detta nu",
+      "open": "Öppna"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "stopp begärt",
+        "held": "pausad för granskning",
+        "parked": "verifiera domänen igen",
+        "blockedKey": "ange en rapportlösenfras för att starta",
+        "blockedProof": "kontrollerar domänbeviset",
+        "position": "plats {position} av {total}",
+        "offline": "{place} · skannern är offline",
+        "eta": "{place} · startar om ungefär {eta}",
+        "next": "{place} · startar härnäst"
+      },
+      "eyebrow": "Tester",
+      "title": "Alla körningar, på ett ställe.",
+      "intro": "Plats i kön, livefynd och förseglade rapporter. Öppna en körning för att följa svärmen medan den arbetar.",
+      "new": "Nytt test",
+      "explainer": {
+        "title": "Vad som händer med en körning",
+        "queued": {
+          "title": "I kö",
+          "text": "Väntar på en arbetsprocess, först in, först ut. Du ser din plats och en uppskattad start, och vi meddelar dig när den startar för första gången."
+        },
+        "running": {
+          "title": "Pågår",
+          "text": "Agenterna kartlägger, undersöker och bevisar. Du får en lägesrapport varje gång en del av budgeten har använts."
+        },
+        "reporting": {
+          "title": "Rapporterar",
+          "text": "Fynden kontrolleras mot bevisen, sedan skrivs rapporten och förseglas med din nyckel."
+        },
+        "complete": {
+          "title": "Klar",
+          "text": "Vi mejlar en leveranskod som gäller i 48 timmar. Rapporten från ett Deep-test släpps först efter att en person i vårt team har granskat fynden."
+        }
+      },
+      "empty": "Inga tester ännu",
+      "emptyBody": "Fyll på saldot, verifiera en domän och ange en rapportlösenfras för att starta. Nyfiken på vad du får tillbaka? Läs exempelrapporten först.",
+      "start": "Starta ett test",
+      "sampleReport": "Exempelrapport",
+      "col": {
+        "target": "Mål",
+        "depth": "Nivå",
+        "budget": "Budget",
+        "updates": "Uppdateringar",
+        "status": "Status",
+        "started": "Startad"
+      },
+      "freeRetest": "kostnadsfritt omtest",
+      "notStarted": "inte startad"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Välj ett paket.",
+        "consent": "Kryssa i rutan för behörighet för att köa testet.",
+        "consent-deep": "Ett Deep-test kräver ditt uttryckliga samtycke till tester som ändrar data. Kryssa även i den andra rutan.",
+        "statement": "Behörighetstexten uppdaterades medan sidan var öppen. Läs den igen och bekräfta.",
+        "balance": "Ditt tillgängliga saldo täcker inte längre det här paketet. Välj det igen för att betala för det i kassan.",
+        "domain": "Välj en av dina verifierade domäner.",
+        "expired": "Ägarskapsbeviset för den här domänen har gått ut. Verifiera domänen igen först.",
+        "key": "Ange en rapportlösenfras först. Slutrapporten förseglas med den.",
+        "hold": "Det här kontot granskas. Du kan inte köa ett nytt test förrän granskningen är avslutad.",
+        "hold-domain": "Den här domänen granskas. Du kan inte köa ett nytt test för den förrän granskningen är avslutad.",
+        "rate": "För många testförsök. Försök igen senare.",
+        "failed": "Testet kunde inte köas och inget reserverades. Försök igen.",
+        "checkout": "Vi kunde inte starta betalningen. Inget har debiterats. Försök igen om en stund.",
+        "payments": "Betalningar är inte tillgängliga just nu. Inget har debiterats.",
+        "deletion": "Ditt konto är schemalagt för radering, så inget nytt test kan köas. Avbryt raderingen på din kontosida först.",
+        "generic": "Kontrollera formuläret och försök igen."
+      },
+      "ready": "klart",
+      "needed": "behövs",
+      "eyebrow": "Nytt test",
+      "title": "Välj ett paket.",
+      "intro": "Ett fast pris per test, exklusive moms. När ditt saldo täcker priset startar testet från det. Annars betalar du för testet i kassan och det startar så fort betalningen är bekräftad, med en egen faktura. Slutrapporten förseglas med din nyckel.",
+      "seeReport": "Se hur en rapport ser ut.",
+      "reviewBody": "Tester som du köade tidigare behåller sin plats i kön och sin reservation medan de väntar, och inget debiteras för dem under tiden. Frågor om granskningen:",
+      "needsTwo": "Två saker behövs innan ett test kan starta. Var och en skyddar dig: domänkontrollen ser till att ingen kan rikta svärmen mot en webbplats som inte är deras, och rapportlösenfrasen gör att bara du kan öppna slutrapporten.",
+      "reqDomain": {
+        "title": "Verifierad domän",
+        "text": "Ett mål behöver en domän med ett giltigt ägarskapsbevis.",
+        "action": "Verifiera en domän"
+      },
+      "reqKey": {
+        "title": "Rapportlösenfras",
+        "text": "Rapporten förseglas med din nyckel innan den lagras. Utan nyckel finns det inget att försegla den med.",
+        "action": "Ange en lösenfras"
+      },
+      "target": "1. Mål",
+      "targetNote": "Bara domäner med ett giltigt ägarskapsbevis listas. Beviset kontrolleras igen när körningen startar, så låt DNS-posten, filen eller metataggen ligga kvar tills körningen är klar.",
+      "domainReviewed": "Granskas. Inget nytt test för den här domänen förrän granskningen är avslutad.",
+      "proofUntil": "beviset gäller till {date}",
+      "furtherNotice": "tills vidare",
+      "package": "2. Paket",
+      "balance": "Ditt saldo: {amount} tillgängligt",
+      "packageNote1": "Snabbskanningen kartlägger webbplatsen och kontrollerar den med enbart läsande förfrågningar. Pentest kör hela svärmen utan att ändra data. Deep-testet kan också bevisa påverkan genom att ändra objekt som det själv skapar, bara med ditt uttryckliga samtycke. Priserna är exklusive moms; där moms gäller lägger Stripe till den i kassan.",
+      "packageNote2": "Ett avslutat test kostar sitt pris, ett rent resultat högst €50. Ett test som slutar i förtid eller som du stoppar kostar det utförda arbetet, upp till priset. Det som en körning inte använder stannar på ditt saldo så länge den krediten gäller. Saldosidan visar datumen.",
+      "packageNote3": "Ett Pentest och ett Deep-test inkluderar ett kostnadsfritt omtest av samma domän i samma paket, som startas från sidan för det avslutade testet inom {days} dagar efter att det är klart. Omtestet reserverar inget och kostar inget.",
+      "usually": "Oftast {typical} när det har startat",
+      "quote": "Begär en offert",
+      "fifo": "Körningar hanteras i turordning, först in, först ut.",
+      "nothingWaiting": "Inget väntar just nu.",
+      "waiting": "{count, plural, one {# körning ligger} other {# körningar ligger}} före en ny just nu.",
+      "afterQueue": "När du har köat visar körningssidan din plats och en uppskattad start.",
+      "authorization": "3. Behörighet",
+      "authorizationNote": "Vi sparar en uppgift om den här behörigheten med varje körning: vem som gav den, när, och för vilken domän och vilket paket.",
+      "fromBalance": "Starta med {price} från ditt saldo",
+      "pay": "Betala {price} och starta",
+      "noPayments": "Betalningar är inte tillgängliga just nu. Ett paket som ditt saldo täcker kan ändå starta.",
+      "followLive": "Du kan följa körningen live. Vi meddelar dig så fort den startar."
+    },
+    "orders": {
+      "all": "Alla tester",
+      "eyebrow": "Beställning",
+      "meta": "{price}, exklusive moms · beställd {date}",
+      "failedTitle": "Testet kunde inte starta.",
+      "failedBody": "Din betalning på {price} finns på ditt saldo. {reason} När det är löst startar du testet igen från Nytt test: det startar då från ditt saldo och du betalar inte igen.",
+      "newAssessment": "Nytt test",
+      "cancelledTitle": "Betalningen avbröts. Inget har debiterats.",
+      "cancelledBody": "Inget test köades. Du kan välja ett paket igen när du vill.",
+      "paidTitle": "Din betalning på {price} har kommit in. Testet köas nu.",
+      "paidRefresh": "Den här sidan uppdateras automatiskt och tar dig till körningen så fort den har köats.",
+      "paidSlow": "Det här tar längre tid än det borde. Du får en avisering så fort testet har köats, och betalningen ligger säkert på ditt saldo under tiden.",
+      "confirming": "Vi bekräftar din betalning med betalningsleverantören. Den här sidan uppdateras automatiskt.",
+      "stillWaiting": "Vi väntar fortfarande på att betalningsleverantören ska bekräfta den här betalningen. Du får en avisering så fort testet har köats. Inget debiteras innan betalningen är bekräftad.",
+      "finish": "Slutför betalningen",
+      "notPaid": "Den här beställningen är inte betald ännu. Inget har debiterats."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "VÄNTAR PÅ VERIFIERING",
+      "QUEUED": "I KÖ",
+      "RUNNING": "PÅGÅR",
+      "REPORTING": "RAPPORTERAR",
+      "COMPLETE": "KLAR",
+      "PARTIAL": "DELVIS",
+      "INCONCLUSIVE": "OKLART RESULTAT",
+      "FAILED": "MISSLYCKADES",
+      "CANCELLED": "AVBRUTEN",
+      "REFUNDED": "ÅTERBETALD"
+    },
+    "run": {
+      "measured": {
+        "none": "Uppmätt källa: inte uppmätt.",
+        "label": "Uppmätt källa:",
+        "matches": "(stämmer med adressen som tilldelats den här körningen).",
+        "mismatch": "(inte adressen som tilldelats den här körningen, så en säkerhetskontroll stoppade körningen).",
+        "unassigned": "(ingen adress tilldelades den här körningen)."
+      },
+      "allowlist": {
+        "and": " och ",
+        "comma": ", ",
+        "noneBefore": "Adressintervallet som våra skanningar kommer från publiceras på",
+        "noneLink": "sidan för missbruksanmälan",
+        "noneAfter": "innan det första riktiga testet startar. Till dess finns det inget att vitlista.",
+        "originRun": "Våra skanningar för den här körningen kommer från ",
+        "origin": "Våra skanningar kommer från ",
+        "allowlistRun": ". Vitlista {count, plural, one {detta intervall} other {dessa intervall}} i din brandvägg eller WAF.",
+        "allowlist": ". Vitlista {count, plural, one {detta intervall} other {dessa intervall}} i din brandvägg eller WAF innan du köar, så att testet inte avbryts i förtid.",
+        "usesBefore": "Den här körningen använder ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Expertgranskning",
+        "chipAhead": "Efter körningen",
+        "chipWaiting": "Granskas",
+        "chipReleased": "Släppt",
+        "ahead": "När det här Deep-testet slutar med en rapport granskar en person i vårt team varje fynd innan rapporten släpps till dig. Du får ett meddelande när den släpps.",
+        "waiting": "En person i vårt team granskar fynden från det här Deep-testet innan rapporten släpps till dig. Du får ett meddelande när rapporten släpps, med koden för att öppna den.",
+        "releasedOn": "En person i vårt team har granskat fynden från det här Deep-testet och släppte rapporten {date}. Vill du gå igenom den med oss?",
+        "released": "En person i vårt team har granskat fynden från det här Deep-testet och släppt rapporten. Vill du gå igenom den med oss?",
+        "call": "Boka ett samtal om den här rapporten"
+      },
+      "retest": {
+        "title": "Kostnadsfritt omtest",
+        "chipIncluded": "Ingår",
+        "chipUsed": "Använt",
+        "chipExpired": "Utgånget",
+        "moment": "{day} kl. {time} UTC",
+        "test": "test",
+        "of": "Det här är det kostnadsfria omtestet av ditt {test} av {host}. Inget reserveras eller debiteras för det, inte heller om det avbryts eller slutar i förtid, och det är det enda omtestet av det testet.",
+        "ofCompleted": "Det här är det kostnadsfria omtestet av ditt {test} av {host} som blev klart {date}. Inget reserveras eller debiteras för det, inte heller om det avbryts eller slutar i förtid, och det är det enda omtestet av det testet.",
+        "openOriginal": "Öppna testet som testas om",
+        "used": "Det enda kostnadsfria omtestet av det här testet startades {date}. Ett test har ett omtest, även om det avbryts eller slutar i förtid.",
+        "openRetest": "Öppna omtestet",
+        "expired": "Det kostnadsfria omtestet av det här testet kunde startas till {until}. Ett nytt test av {host} startas från Nytt test, till priset för sitt paket.",
+        "available": "Ett kostnadsfritt omtest ingår i det här {test}: samma paket på {host} en gång till, till exempel för att kontrollera dina åtgärder. Inget reserveras och inget debiteras. Starta det före {until}. Det kräver ett giltigt ägarskapsbevis för domänen och din behörighet igen, och det är det enda omtestet av det här testet.",
+        "blockedDomain": "Verifiera {host} igen för att starta omtestet: ägarskapsbeviset för domänen är inte giltigt nu.",
+        "verifyDomain": "Verifiera en domän",
+        "blockedKey": "Ange en rapportlösenfras för att starta omtestet: dess rapport förseglas med din nyckel.",
+        "setPassphrase": "Ange en lösenfras",
+        "start": "Starta det kostnadsfria omtestet",
+        "errors": {
+          "consent": "Kryssa i rutan för behörighet för att starta omtestet.",
+          "consent-deep": "Ett Deep-omtest kräver ditt uttryckliga samtycke till tester som ändrar data. Kryssa även i den andra rutan.",
+          "statement": "Behörighetstexten uppdaterades medan sidan var öppen. Läs den igen och bekräfta.",
+          "rate": "För många försök. Försök igen senare.",
+          "expired": "Dagarna för det kostnadsfria omtestet av det här testet är slut.",
+          "not-included": "Det här testet har inget kostnadsfritt omtest.",
+          "not-complete": "Det kostnadsfria omtestet kan starta när det här testet är klart.",
+          "domain": "Domänen för det här testet är inte längre verifierad i ditt konto. Verifiera den igen först.",
+          "domain-expired": "Ägarskapsbeviset för den här domänen har gått ut. Verifiera domänen igen först.",
+          "hold": "Det här kontot granskas. Du kan inte starta ett omtest förrän granskningen är avslutad.",
+          "hold-domain": "Den här domänen granskas. Du kan inte starta ett omtest för den förrän granskningen är avslutad.",
+          "key": "Ange en rapportlösenfras först. Slutrapporten förseglas med den.",
+          "deletion": "Ditt konto är schemalagt för radering, så inget omtest kan starta. Avbryt raderingen på din kontosida först.",
+          "failed": "Omtestet kunde inte köas, och det är fortfarande tillgängligt. Försök igen.",
+          "unknown": "Omtestet kunde inte starta. Kontrollera sidan och försök igen."
+        }
+      },
+      "stopSentence": {
+        "hold": "Den här körningen pausas för granskning av vår missbruksavdelning. Skannern får besked att stoppa, och körningen väntar i kön tills granskningen är avslutad. Det avbrutna försöket debiteras inte.",
+        "stall": "Skannern visade inga framsteg och får besked att stoppa. Körningen går tillbaka till kön och provas igen. Det avbrutna försöket debiteras inte.",
+        "timeout": "Den här körningen har passerat sin tidsgräns och får besked att stoppa. Om skannern lämnar in en rapport i tid får du ett delvis resultat, annars slutar körningen utan kostnad.",
+        "other": "Ett stopp har begärts. Arbetsprocessen får besked att stoppa och körningen avslutas inom tio minuter."
+      },
+      "status": {
+        "heldRetest": "Det här omtestet är pausat för granskning av vår missbruksavdelning. Det debiteras inte medan det väntar.",
+        "held": "Den här körningen är pausad för granskning av vår missbruksavdelning. Den behåller sin reservation och debiteras inte medan den väntar.",
+        "queued": "Väntar på en arbetsprocess. Du får en avisering när den startar.",
+        "queuedAgain": "Väntar på en arbetsprocess. Körningen avbröts och börjar om från början när det är dess tur.",
+        "pending": "Den här körningen väntar på ett nytt ägarskapsbevis för sin domän. Verifiera domänen igen så får den tillbaka sin plats i kön.",
+        "running": "Svärmen är igång. Lägesrapporter visas nedan allteftersom testet fortskrider.",
+        "reporting": "Skanningen är klar. Fynden kontrolleras mot bevisen och rapporten skrivs och förseglas med din nyckel.",
+        "completeReview": "Slutrapporten är förseglad. En person i vårt team granskar fynden innan rapporten släpps till dig, och du får ett meddelande när den släpps.",
+        "complete": "Slutrapporten är förseglad. En kod och en länk för att öppna den har skickats till dig via e-post.",
+        "partialReview": "Körningen slutade i förtid med ett delvis resultat. Rapporten täcker det som testades och är förseglad. En person i vårt team granskar fynden innan rapporten släpps till dig, och du får ett meddelande när den släpps.",
+        "partial": "Körningen slutade i förtid med ett delvis resultat. Rapporten täcker det som testades. Den är förseglad, och en kod och en länk för att öppna den har skickats till dig via e-post.",
+        "cancelledCharged": "Körningen avbröts. Arbetet som utfördes före stoppet debiterades och resten av reservationen är tillbaka på ditt saldo.",
+        "cancelled": "Körningen avbröts. Inget har debiterats{back, select, yes { och reservationen är tillbaka på ditt saldo} other {}}.",
+        "failed": "Körningen slutade innan en rapport kunde förseglas. Inget har debiterats{back, select, yes { och reservationen är tillbaka på ditt saldo} other {}}.",
+        "inconclusive": "Körningen slutade utan användbart resultat. Inget har debiterats{back, select, yes { och reservationen är tillbaka på ditt saldo} other {}}.",
+        "closed": "Den här körningen är stängd."
+      },
+      "clean": {
+        "chipReview": "Krediten granskas",
+        "chipDeclined": "Krediten tillämpades inte",
+        "chipCredited": "Krediterat tillbaka",
+        "title": "Rent resultat",
+        "intro": "Täckningen var fullständig och inget med medelhög allvarlighetsgrad eller högre bekräftades. För ett rent resultat behåller vi högst {fee} och krediterar resten av avgiften tillbaka.",
+        "review": "Krediten på {credit} granskas: en kredit över {threshold} kontrolleras av vårt team innan den läggs till. Tills beslutet är fattat gäller avgiften på {charged}. Du får ett meddelande när det är beslutat, och du behöver inte göra något.",
+        "declined": "Vi har kontrollerat det här resultatet och tillämpade inte krediten på {credit}, så avgiften på {charged} gäller. Mejla {support} så går vi igenom det med dig.",
+        "credited": "Vi har krediterat {credit} tillbaka till ditt saldo. Den här körningen kostade dig {charged}.",
+        "nothing": "Inget debiterades för den här körningen, så det fanns inget att kreditera tillbaka.",
+        "small": "Den här körningen kostade {charged}, vilket inte är mer än det vi behåller, så det fanns inget att kreditera tillbaka."
+      },
+      "back": "Alla tester",
+      "notice": {
+        "reissued": "En ny leveranskod har skapats. Den gamla koden fungerar inte längre.",
+        "reissueLimited": "Ingen ny kod skapades: gränsen för nya koder per timme är nådd för den här rapporten. Kortet under Slutrapport visar när nästa är möjlig.",
+        "noReport": "Den här körningen har ingen förseglad rapport ännu.",
+        "cancelDoneRetest": "Omtestet avbröts innan det startade. Inget har debiterats.",
+        "cancelDone": "Testet avbröts innan det startade. Inget har debiterats och reservationen är tillbaka på ditt saldo.",
+        "cancelRequested": "Stoppet är på väg till arbetsprocessen. Körningen avslutas så fort den bekräftar, senast om tio minuter.",
+        "stopped": "Testet är stoppat.",
+        "stoppedCharged": "Arbetet som utfördes före stoppet debiterades och resten av reservationen är tillbaka på ditt saldo.",
+        "stoppedNothing": "Inget har debiterats.",
+        "stoppedNothingHold": "Inget har debiterats och reservationen är tillbaka på ditt saldo.",
+        "cancelConfirm": "Kryssa i rutan för att bekräfta att du vill stoppa det här testet.",
+        "cancelClosed": "Den här körningen var redan stängd. Inget ändrades.",
+        "cancelRate": "För många förfrågningar. Försök igen om en stund."
+      },
+      "stats": {
+        "package": "Paket",
+        "mode": "Läge: {mode}",
+        "price": "Pris",
+        "free": "Kostnadsfritt",
+        "priceRetest": "omtest som ingår i ett tidigare test",
+        "priceHeld": "reserverat medan körningen är öppen",
+        "priceReleased": "reservationen släppt",
+        "charged": "Debiterat",
+        "chargedRetest": "inget debiteras för ett omtest",
+        "chargedNothing": "inget ännu",
+        "chargedSoFar": "använt hittills",
+        "chargedFinal": "slutligt belopp",
+        "updates": "Lägesrapporter"
+      },
+      "progress": "Förlopp",
+      "ofCap": "{pct}% av taket",
+      "queue": {
+        "title": "Kö",
+        "position": "Plats {position} av {total}",
+        "offline": "Uppskattad start: okänd medan skannern är offline. Din plats behålls.",
+        "eta": "Uppskattad start: om {eta}.",
+        "soon": "Uppskattad start: så fort arbetsprocessen tar sig an den, oftast inom en minut.",
+        "fifo": "Kön hanteras i turordning, först in, först ut. Uppskattningen bygger på hur lång tid körningarna före din brukar ta, och den ändras när de blir klara. När det har startat tar ett {test} oftast {typical}.",
+        "bandRun": "Körning i nivån {band}",
+        "verify": "Verifiera domänen igen",
+        "setKey": "Ange en rapportlösenfras"
+      },
+      "explainer": {
+        "title": "Vad som händer under den här körningen",
+        "updatesTitle": "Lägesrapporter",
+        "updates": "Vid {thresholds} av budgeten får du en kort uppdatering om vad som har hittats hittills, här och via e-post. Lägesrapporterna är preliminära.",
+        "checkedTitle": "Kontrollerad och förseglad",
+        "checked": "När skanningen är slut kontrolleras fynden mot bevisen. Rapporten krypteras sedan med din nyckel.",
+        "deliveredTitle": "Levereras bara till dig",
+        "delivered": "Vi mejlar en kod som gäller i 48 timmar. Du öppnar rapporten i din webbläsare med din lösenfras."
+      },
+      "findings": {
+        "title": "Livefynd",
+        "subtitle": "Rubrik, slutpunkt, allvarlighetsgrad och status. Bevisen finns i den förseglade slutrapporten.",
+        "found": "{count} hittade",
+        "emptyOpen": "Inga fynd ännu. Listan fylls på allteftersom svärmen rapporterar dem.",
+        "empty": "Inga fynd registrerades för den här körningen.",
+        "untitled": "Fynd utan rubrik",
+        "noEndpoint": "slutpunkt inte registrerad"
+      },
+      "updates": {
+        "title": "Lägesrapporter",
+        "subtitle": "Korta uppdateringar varje gång budgeten passerar en gräns.",
+        "empty": "Ingen lägesrapport ännu.",
+        "seq": "Uppdatering {seq} av {total}",
+        "meta": "Vid {pct}% av budgeten · {date} · preliminär"
+      },
+      "target": {
+        "title": "Mål",
+        "domain": "Verifierad domän: {host}",
+        "proof": "Ägarskapsbeviset gäller till {date}",
+        "notRecorded": "inte registrerat",
+        "authorized": "Godkänt av dig {date}{aggressive, select, yes {, inklusive tester som ändrar data} other {}}. Vi sparar den här uppgiften med körningen."
+      },
+      "source": "Var skanningen kommer från",
+      "stop": {
+        "title": "Behöver du stoppa?",
+        "first": "{kind, select, cancel {Ett stopp har begärts} hold {Den här körningen pausas för granskning} stall {Skannern fick besked att stoppa och börja om} other {Den här körningen stoppas}}{hasTime, select, yes { kl. {time}} other {}}.",
+        "second": "{back, select, yes {Den går tillbaka till kön} other {Den avslutas}} så fort arbetsprocessen bekräftar{hasDeadline, select, yes {, senast kl. {deadline}} other {}}.",
+        "waitingRetest": "Det här omtestet har inte startat. Att avbryta det kostar inget, och det förbrukar det enda kostnadsfria omtestet av sitt test.",
+        "waiting": "Den här körningen har inte startat. Att avbryta den kostar inget och hela reservationen går tillbaka till ditt saldo.",
+        "workingRetest": "Arbetsprocessen stoppar inom tio minuter. Att stoppa omtestet kostar inget, och det förbrukar det enda kostnadsfria omtestet av sitt test.",
+        "working": "Arbetsprocessen stoppar inom tio minuter. Arbetet som gjorts hittills debiteras ({charged} just nu) och resten av reservationen släpps.",
+        "confirmCancel": "Ja, avbryt det här testet.",
+        "confirmRetest": "Ja, stoppa det här omtestet.",
+        "confirmStop": "Ja, stoppa det här testet och debitera det utförda arbetet.",
+        "cancel": "Avbryt testet",
+        "stop": "Stoppa testet",
+        "questions": "Frågor om den här körningen? Mejla",
+        "withId": "med körnings-id."
+      },
+      "again": {
+        "title": "Köra igen?",
+        "body": "Den här körningen är stängd. Ett nytt test av samma domän startas från formuläret, med eget paket och eget pris.",
+        "new": "Nytt test"
+      }
+    },
+    "explainer": {
+      "title": "Så fungerar det"
+    },
+    "finalReport": {
+      "title": "Slutrapport",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} byte",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Ange rapportlösenfras",
+      "chip": {
+        "keyMissing": "Rapportnyckel saknas",
+        "noReport": "Ingen rapport",
+        "withdrawn": "Rapporten återkallad",
+        "noBundle": "Ingen förseglad rapport",
+        "noCode": "Ingen kod",
+        "active": "Koden är aktiv",
+        "expired": "Koden har gått ut",
+        "usedUp": "Koden är förbrukad",
+        "locked": "Koden är låst",
+        "review": "Under expertgranskning"
+      },
+      "open": "Rapporten förseglas och levereras när körningen är klar. Vi skickar en kod som gäller i 48 timmar och du dekrypterar rapporten i webbläsaren.",
+      "parked": "Den här körningen kan inte starta: rapporten måste förseglas med din rapportnyckel, och det här kontot har ingen. Ange en rapportlösenfras så startar körningen automatiskt. Utan en avbryts den efter {days} dagar, utan kostnad.",
+      "noReport": "Den här körningen slutade utan rapport. En rapport släpps bara för en körning som slutar med ett fullständigt eller delvis resultat, så det finns inget att öppna och ingen kod att begära.",
+      "withdrawn": "Rapporten för den här körningen återkallades {date}. Den förseglade filen och dess leveranskoder är raderade, så den kan inte längre öppnas. Kontakta supporten om du har frågor om detta.",
+      "demoNoKey": "Körningen är klar, men det finns ingen rapportnyckel att försegla rapporten med. Ange en rapportlösenfras så förseglar den här förhandsvisningen rapporten med din nya nyckel direkt.",
+      "noBundle": "Den här körningen avslutades utan förseglad rapport. En rapport kan inte förseglas i efterhand, eftersom portalen aldrig har en läsbar kopia. Kontakta supporten med körnings-id {id}.",
+      "noCode": "Det finns ingen leveranskod för den här rapporten just nu. Själva den förseglade rapporten är lagrad. Begär en kod nedan.",
+      "active": "Koden gäller till {until}. {left} av {max} nedladdningar kvar. En nedladdning är en hämtning av den krypterade filen med koden.",
+      "openReport": "Öppna förseglad rapport",
+      "openByMail": "Öppna den med länken i mejlet, eller begär en ny kod nedan.",
+      "expired": "Den senaste koden gick ut {date}.",
+      "usedUp": "Den senaste koden användes {max} gånger, vilket är gränsen.",
+      "locked": "Den senaste koden låstes{attempts, select, yes { efter 10 felaktiga försök} other {}}.",
+      "lockedOn": "Den senaste koden låstes {date}{attempts, select, yes { efter 10 felaktiga försök} other {}}.",
+      "untouched": "Själva den förseglade rapporten är orörd. Begär en ny kod nedan.",
+      "mail": {
+        "sent": "Koden mejlades till {to}.",
+        "pending": "Mejlet med koden har inte skickats ännu. Vi fortsätter att försöka leverera det till {to}.",
+        "bounced": "Mejlet med koden skickades till {to} men kom tillbaka olevererat. Kontakta supporten: adressen för ett konto kan inte ändras i portalen.",
+        "suppressed": "Vi skickar inte mejl till {to}: tidigare mejl till den här adressen studsade eller nekades. Kontakta supporten.",
+        "failed": "Mejlet med koden kunde inte skickas till {to}. Begär en ny kod. Om det fortsätter att hända, kontakta supporten."
+      },
+      "review": "Rapporten är förseglad med din rapportnyckel. Innan den släpps till dig granskar en person i vårt team fynden från det här Deep-testet. Du får ett meddelande med koden för att öppna rapporten när den släpps.",
+      "sealed": "Rapporten är förseglad med din rapportnyckel. Portalen lagrar bara den förseglade filen och kan inte öppna den.",
+      "sealedToKey": "Förseglad med nyckel",
+      "earlierKey": "En tidigare nyckel. Den här rapporten öppnas med den lösenfras som nyckeln hade.",
+      "sha": "SHA-256 för det förseglade paketet",
+      "bundleLine": "{size}, förseglad {date}. Leveranssidan kontrollerar nedladdningen mot den här hashen innan den öppnar något.",
+      "reissue": "Mejla mig en ny kod",
+      "limited": "Du har begärt {limit} nya koder den senaste timmen. Nästa är möjlig efter {retry}.",
+      "anHour": "en timme",
+      "rules": "Leveranskoden går ut efter 48 timmar. Din lösenfras krävs för att dekryptera. En ny kod ersätter den nuvarande och skickas bara till kontots adress. Högst {limit} nya koder per timme.",
+      "localCode": "Lokal leveranskod: {code}"
+    },
+    "swarm": {
+      "warning": "varning",
+      "title": "Svärmens tankar",
+      "subtitle": "Utvalda operatörsanteckningar, inte modellens råa resonemang.",
+      "notes": "{count} {count, plural, one {anteckning} other {anteckningar}}",
+      "live": "live",
+      "archive": "arkiv",
+      "collapse": "Fäll ihop",
+      "expand": "Fäll ut",
+      "warningLabel": "varningsetikett",
+      "waiting": "Väntar på de första anteckningarna från svärmen.",
+      "empty": "Inga anteckningar registrerades för den här körningen.",
+      "showing": "Visar de senaste {shown} av {total} anteckningar.",
+      "updates": "Uppdateras med några sekunders mellanrum medan körningen är öppen.",
+      "read": "Läs anteckningar",
+      "error": "Liveflödet kunde inte uppdateras. Det försöker igen automatiskt.",
+      "roles": {
+        "mapper": "Kartläggning av ytan",
+        "authz": "Åtkomstkontroll",
+        "injector": "Indata och injektion",
+        "chain": "Attackvägar",
+        "exploiter": "Bevis på påverkan",
+        "frontend": "Klient- och bundleanalys",
+        "api": "API-kontrakt och versioner",
+        "cloud": "Infrastruktur och exponering",
+        "session": "Identitet och sessioner",
+        "logic": "Affärslogik och kapplöpningar",
+        "overseer": "Slutkontroll och bevisgranskning",
+        "reporter": "Bevis och berättelse",
+        "swarm": "Agent"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Öppna din förseglade rapport",
+    "stillStored": "Själva den förseglade rapporten finns fortfarande lagrad i kontot. Ägaren kan begära en ny kod efter att ha loggat in.",
+    "problem": {
+      "replaced": "En nyare kod har utfärdats för den här rapporten, så den här koden och dess länk fungerar inte längre. Den nyare koden skickas via e-post till kontoägaren, med en egen länk.",
+      "locked": "Den här leveranskoden låstes efter för många felaktiga koder och fungerar inte längre. {stillStored}",
+      "expired": "Den här leveranskoden har gått ut. En kod gäller i 48 timmar. {stillStored}",
+      "used": "Den här leveranskoden har använts {max} gånger, vilket är gränsen. {stillStored}",
+      "unknown": "Den här länken leder inte till någon rapport. Den kan vara ofullständig, eller så erbjuds rapporten bakom den inte längre. Om du är ägaren, logga in: körningssidan visar om det finns en rapport."
+    },
+    "notAvailable": "Den här leveranslänken är inte tillgänglig.",
+    "openRun": "Öppna körningssidan",
+    "requestCode": "Begär en ny kod",
+    "signIn": "Logga in",
+    "signInReissue": "Logga in för att få en ny kod",
+    "eyebrow": "Förseglad leverans",
+    "title": "Öppna din rapport.",
+    "intro": "Rapporten för {host} är förseglad med din rapportnyckel. Ange koden från mejlet, som gäller i 48 timmar, och din rapportlösenfras. Dekrypteringen sker i den här webbläsaren.",
+    "expires": "Länken går ut {date}. {left} {left, plural, one {nedladdning} other {nedladdningar}} kvar. En nedladdning är en hämtning av den krypterade filen med den här koden. Att spara eller skriva ut den öppnade rapporten räknas inte.",
+    "support": "Supporten kan inte dekryptera rapporten eller återställa din lösenfras. Det är med avsikt: den förseglade rapporten öppnas bara med din rapportnyckel och din lösenfras. En kod kan användas {max} gånger. Att skriva fel lösenfras förbrukar ingen.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Den här webbläsaren stöder inte WebCrypto. Använd en aktuell webbläsare via HTTPS.",
+        "malformedData": "Rapportdata är felaktiga och kunde inte läsas.",
+        "malformedKey": "Rapportnyckeln är felaktig och kunde inte läsas.",
+        "wrongPassphrase": "Fel lösenfras. Rapporten dekrypterades inte.",
+        "damaged": "Nedladdningen stämmer inte med den lagrade rapporten (dess SHA-256 skiljer sig). Inget öppnades. Försök igen.",
+        "wrongKey": "Den här rapporten förseglades med en annan rapportnyckel. Använd lösenfrasen eller återställningspaketet för den nyckel den förseglades med.",
+        "integrity": "Rapporten klarade inte integritetskontrollen och öppnades inte. Det lagrade paketet kan vara skadat.",
+        "badKit": "Den här filen är inte ett återställningspaket från hackmywebsite.ai.",
+        "newerKit": "Det här återställningspaketet har ett nyare format än den här sidan förstår."
+      },
+      "unreachable": "Det gick inte att nå servern. Kontrollera din anslutning och försök igen.",
+      "notOpened": "Rapporten kunde inte öppnas. Inget visades.",
+      "kitMismatch": "Det här återställningspaketet är för nyckeln {kitKey}. Den här rapporten är förseglad med nyckeln {keyId}. Läs in paketet för den nyckeln.",
+      "kitLoaded": "Återställningspaketet för nyckeln {kitKey} är inläst. Det stannar i den här webbläsaren.",
+      "enterCode": "Ange leveranskoden som gäller i 48 timmar.",
+      "needKit": "Läs in filen med ditt återställningspaket först, eller logga in som kontoägare. Din kod har inte använts.",
+      "enterPassphrase": "Ange din rapportlösenfras.",
+      "couldNotOpenLink": "Det gick inte att öppna den här leveranslänken.",
+      "codeNotUsed": "{message} Din kod användes inte.",
+      "printTitle": "Utskriftskopia av rapporten",
+      "printBlocked": "Den här webbläsaren blockerade utskrift från sidan. Ladda ner HTML-filen och skriv ut den.",
+      "decryptedFor": "Rapporten dekrypterad för {host}",
+      "downloadsUsed": "{downloads} av {max} nedladdningar använda. Koden går ut {date}.",
+      "print": "Skriv ut / PDF",
+      "bundleSha": "SHA-256 för det förseglade paketet",
+      "reportKey": "Rapportnyckel",
+      "matched": "Det förseglade paketet stämde med den här hashen innan det öppnades. Förhandsvisningen nedan kan inte köra skript eller ladda något utifrån.",
+      "downloadNote": "En nedladdad HTML- eller ZIP-fil är inte längre skyddad när den finns på din enhet: den är inte krypterad, och skydden i den här förhandsvisningen gäller inte för den.",
+      "frameTitle": "Förseglad rapport för {host}",
+      "localCode": "Lokal leveranskod: {code}",
+      "codeLabel": "Leveranskod (48 timmar)",
+      "ownerKey": "Du är inloggad som kontoägare, så den här webbläsaren har redan din låsta rapportnyckel{retired}. Den behöver fortfarande din lösenfras.",
+      "retired": " ({keyId}, en tidigare nyckel: använd lösenfrasen du hade för den)",
+      "kitLabel": "Fil med återställningspaket",
+      "kitHelp": "Filen du sparade när du skapade din rapportnyckel ({keyId}). Den läses i den här webbläsaren och laddas aldrig upp.",
+      "noKit": "Har du inte paketet till hands?",
+      "signInOwner": "Logga in som kontoägare",
+      "openAgain": "och öppna den här länken igen.",
+      "ownerNoKey": "Ditt konto har inte längre den låsta nyckeln för den här rapporten, så paketet är det enda sättet att öppna den.",
+      "otherAccount": "Du är inloggad på ett konto som inte äger den här rapporten.",
+      "passphraseLabel": "Rapportlösenfras",
+      "passphrasePlaceholder": "Din rapportlösenfras",
+      "decrypting": "Dekrypterar...",
+      "open": "Öppna förseglad rapport",
+      "footer": "Dekrypteringen sker i den här webbläsaren. Din lösenfras skickas aldrig till servern. Den kontrolleras först mot din nyckel, så ett skrivfel förbrukar inte koden."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Tillstånd först",
+        "text": "Vi testar bara webbplatser som du har visat är dina."
+      },
+      "fix": {
+        "title": "Åtgärda, inte oroa",
+        "text": "Varje problem kommer med en enkel förklaring och stegen för att åtgärda det."
+      },
+      "yours": {
+        "title": "Bara din",
+        "text": "Din rapport är låst. Bara du kan öppna den."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Visa att den är din",
+        "text": "Lägg till en kort kod på din webbplats eller i dina domäninställningar, eller bekräfta via e-post. Då vet vi att den är din."
+      },
+      "pick": {
+        "title": "Välj ett paket",
+        "text": "Snabbskanning, Pentest eller Deep, var och en till ett fast pris. Fyll på ditt saldo och starta tester från det, eller betala per test i kassan."
+      },
+      "test": {
+        "title": "Vi testar",
+        "text": "Våra agenter testar din webbplats. Ett test kostar aldrig mer än sitt pris."
+      },
+      "read": {
+        "title": "Läs din rapport",
+        "text": "Du får en låst rapport och en kod via e-post. Bara du kan öppna den."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS-post",
+        "text": "Ett TXT-värde på _hackmywebsite på din domän."
+      },
+      "file": {
+        "title": "Fil på webbplatsen",
+        "text": "En liten textfil under /.well-known/."
+      },
+      "meta": {
+        "title": "Metatagg",
+        "text": "En tagg i head på din startsida."
+      },
+      "mail": {
+        "title": "Funktionsadress",
+        "text": "En kod som skickas till admin@, security@ eller en annan funktionsadress på domänen."
+      },
+      "signed": {
+        "title": "Undertecknad behörighet",
+        "text": "En undertecknad förklaring som vårt team kontrollerar manuellt."
+      }
+    },
+    "listJoin": "{list} och {last}",
+    "faq": {
+      "pentest": {
+        "q": "Är det här ett penetrationstest?",
+        "a": "Det är ett behörigt säkerhetstest som utförs av agenter. Varje fynd har den förfrågan och det svar som bevisar det. Utnyttjande som ändrar data körs bara med uttryckligt samtycke på ett verifierat mål."
+      },
+      "firstRun": {
+        "q": "Vad behöver jag före min första körning?",
+        "a": "En verifierad domän och en rapportlösenfras. Portalen visar vad som fortfarande saknas. Ett test startar från ditt saldo, som du kan fylla på i förväg. När ditt saldo inte täcker priset betalar du för testet i kassan."
+      },
+      "cost": {
+        "q": "Vad kostar det?",
+        "a": "Ett fast pris per test, exklusive moms: {prices}. {onRequest} tester prissätts på begäran. Ett Pentest och ett Deep-test inkluderar ett kostnadsfritt omtest inom {days} dagar efter att testet är klart."
+      },
+      "clean": {
+        "q": "Vad händer om inget hittas?",
+        "a": "Ett resultat räknas som rent när täckningen var fullständig, inget bekräftades på medel eller högre och inget misstänks på hög eller kritisk nivå. Då betalar du högst €50: resten av priset krediteras ditt saldo direkt, eller efter en kontroll av vårt team om det är mer än €250."
+      },
+      "fails": {
+        "q": "Vad händer om körningen misslyckas?",
+        "a": "En körning som misslyckas eller slutar utan användbart resultat kostar ingenting, och reservationen släpps."
+      },
+      "cancel": {
+        "q": "Kan jag avbryta en körning?",
+        "a": "Ja. En väntande körning avbryts utan kostnad. En pågående körning stoppas inom ungefär tio minuter och du betalar för arbetet som gjorts hittills, aldrig mer än priset."
+      },
+      "expire": {
+        "q": "Går mitt saldo ut, och kan jag få tillbaka det?",
+        "a": "Varje påfyllning gäller i 42 dagar och vi påminner dig 12 och 4 dagar innan. Supporten kan skicka tillbaka den oanvända delen av en påfyllning till ditt kort."
+      },
+      "read": {
+        "q": "Kan ni läsa min rapport?",
+        "a": "Nej. Den färdiga rapporten är förseglad med din rapportnyckel, och bara din lösenfras låser upp den nyckeln. Personal och support kan bara ladda ner krypterad text. Körningssidan visar fyndens rubriker med allvarlighetsgrad och slutpunkt, samt förloppet, under och efter körningen. Bevisen och hela rapporten lagras bara som det förseglade paketet."
+      },
+      "open": {
+        "q": "Hur öppnar jag min rapport?",
+        "a": "Vi mejlar en länk och en kod som gäller i 48 timmar. Du öppnar rapporten i din webbläsare med den koden och din lösenfras: inloggad, eller på en annan enhet med återställningspaketet du sparade. Du kan begära en ny kod när du behöver en."
+      },
+      "passphrase": {
+        "q": "Vad händer om jag tappar bort min lösenfras?",
+        "a": "Vi kan inte återställa den, eftersom vi aldrig får den. Rapporter som förseglats med den förblir stängda. Du kan skapa en ny nyckel för framtida rapporter."
+      },
+      "own": {
+        "q": "Hur vet ni att jag äger webbplatsen?",
+        "a": "Före en körning bevisar du kontroll med en DNS-post, en fil på webbplatsen, en metatagg, en kod som skickas till en funktionsadress på domänen eller en undertecknad behörighet. Ett bevis gäller i 90 dagar och kontrollen upprepas när körningen startar."
+      },
+      "subdomains": {
+        "q": "Täcker en verifiering mina underdomäner?",
+        "a": "Den täcker exakt det namnet och dess www-variant. Varje annan underdomän läggs till och verifieras för sig."
+      },
+      "client": {
+        "q": "Kan jag testa en webbplats som jag sköter åt en kund?",
+        "a": "Ja, med bevis från ägaren: kunden lägger in DNS-posten, filen eller metataggen, eller undertecknar en behörighet som du laddar upp och som vi bekräftar med undertecknaren."
+      },
+      "duration": {
+        "q": "Hur lång tid tar det?",
+        "a": "En snabbskanning tar oftast {recon} när den har startat, ett Pentest {pentest} och ett Deep-test {deep}. Medan du väntar visar portalen din plats i kön och ett uppskattat startfönster, och du får ett mejl när din körning startar. Rapporten från ett Deep-test kommer när vårt team har granskat fynden."
+      }
+    },
+    "severity": {
+      "critical": "Kritisk",
+      "high": "Hög",
+      "medium": "Medel",
+      "low": "Låg",
+      "info": "Info"
+    },
+    "preview": {
+      "verdict": "Bedömning",
+      "more": "{count} fynd till, åtgärdsplanen och det som höll"
+    },
+    "hero": {
+      "start": "Starta ett test",
+      "how": "Så fungerar det"
+    },
+    "side": {
+      "title": "Vi står på din sida.",
+      "p1": "Förr eller senare kommer någon att försöka ta sig in på din webbplats. Bättre att du gör det först.",
+      "p2": "Vi testar din webbplats på samma sätt som en hackare. Bara med ditt tillstånd, bara du ser resultaten, och varje problem kommer med en åtgärd.",
+      "p3": "Vi är inte här för att skrämma dig. Vi vill hjälpa dig att täppa till hålen innan någon annan hittar dem."
+    },
+    "method": {
+      "title": "Så fungerar det, i fyra steg.",
+      "text": "Du väljer vad vi testar och hur mycket du högst vill lägga. Du kan följa varje steg i ditt konto."
+    },
+    "team": {
+      "title": "Ett eget team av tränade agenter.",
+      "text": "Varje agent är tränad för en uppgift och gör inget annat. De arbetar på din webbplats samtidigt, ger varandra spår, och en ledande agent dubbelkollar varje resultat innan det når dig. Klicka på en agent för att lära känna den."
+    },
+    "evidence": {
+      "title": "Varje problem kommer med bevis.",
+      "p1": "För varje problem ser du vad vi gjorde, vad som hände, varför det spelar roll och hur du åtgärdar det.",
+      "p2": "Det här är en riktig rapport från en körning mot {target}, en testapp som vi byggt för att vara osäker med flit. Syntetisk data, riktiga fynd.",
+      "cta": "Läs exempelrapporten"
+    },
+    "pricing": {
+      "title": "Priser.",
+      "text": "Ett fast pris per test, exklusive moms. Ett test kostar aldrig mer än sitt pris. Ett Pentest och ett Deep-test inkluderar ett kostnadsfritt omtest inom {days} dagar.",
+      "featured": "bra förstaval",
+      "from": "från",
+      "exVat": "exklusive moms",
+      "start": "Kom igång",
+      "quote": "Begär en offert",
+      "footnote": "Där moms gäller lägger Stripe till den i kassan. Oanvänt saldo gäller i 42 dagar. Om vi inte hittar något betalar du högst €50."
+    },
+    "sealed": {
+      "title": "Bara du kan läsa din rapport.",
+      "text": "När testet är klart låses din rapport med din egen nyckel. Du får en kod via e-post. Öppna den i ditt konto, eller på en annan enhet med ditt återställningspaket. Vi kan inte läsa lagrade rapporter.",
+      "codeValue": "48 h",
+      "codeLabel": "kod",
+      "keyValue": "Din nyckel",
+      "keyLabel": "ingen huvudnyckel",
+      "atRestValue": "Krypterad",
+      "atRestLabel": "vid lagring"
+    },
+    "ownSites": {
+      "title": "Vi testar bara webbplatser som är dina.",
+      "text": "Att testa någon annans webbplats är inte tillåtet. Därför visar du först att webbplatsen är din, på ett av fem enkla sätt. Vi kontrollerar igen precis innan testet startar."
+    },
+    "live": {
+      "title": "Följ ditt test medan det pågår.",
+      "text": "Ingen svart låda. Medan agenterna arbetar ser du i ditt konto vad de gör, vad de har hittat hittills och hur mycket av priset som har använts. Du kan stoppa testet när som helst.",
+      "b1": "Uppdateringar medan testet pågår",
+      "b2": "Ett mejl när det startar och när din rapport är klar",
+      "b3": "Stoppa när som helst, du betalar bara för det som använts",
+      "running": "Testet har pågått i 1 h 12 min",
+      "badge": "Live",
+      "used": "Använt hittills",
+      "usedOf": "{used} av {total}",
+      "e1": "Mapper hittade 148 sidor och 12 formulär",
+      "e2": "Access testar kundinloggningen",
+      "e3": "Möjlig svag punkt i kontaktformuläret",
+      "e3tag": "Kontrolleras",
+      "e4": "Bekräftat: adminsidan nås utan inloggning",
+      "e4tag": "Hög",
+      "e5": "Injector testar sökfältet",
+      "e5tag": "Nu"
+    },
+    "reviews": {
+      "title": "Vad andra säger om oss.",
+      "text": "Butiksägare, grundare och utvecklare som har testat sin webbplats med oss."
+    },
+    "questions": "Frågor.",
+    "final": {
+      "title": "Hitta dina svaga punkter innan någon annan gör det.",
+      "text": "Välj ett paket, visa att webbplatsen är din och få en tydlig rapport med åtgärder. En snabbskanning kostar {price}.",
+      "start": "Starta ditt test",
+      "talk": "Prata med oss"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Pausa",
+    "play": "Spela upp automatiskt",
+    "captions": {
+      "website": {
+        "title": "Det här är din webbplats.",
+        "text": "Alla på internet kan nå den. Det betyder också att vem som helst kan försöka ta sig in."
+      },
+      "test": {
+        "title": "Vi testar den åt dig.",
+        "text": "Med ditt tillstånd försöker våra agenter ta sig in, på samma sätt som en hackare. Varje agent kontrollerar en del."
+      },
+      "us": {
+        "title": "Du vet alltid att det är vi.",
+        "text": "Vår testtrafik kommer från en fast adress och bär vårt namn. Ditt webbhotell kan se exakt vad vi gör."
+      },
+      "hosted": {
+        "title": "Var den än ligger.",
+        "text": "Det spelar ingen roll var din webbplats körs. Vi kan testa den."
+      },
+      "own": {
+        "title": "Bara din egen webbplats.",
+        "text": "Först visar du oss att webbplatsen är din. Vi testar aldrig något annat."
+      },
+      "checked": {
+        "title": "Allt kontrolleras.",
+        "text": "Inloggningar, formulär, sidor och inställningar. Varje problem vi hittar kontrolleras igen innan det hamnar i din rapport."
+      },
+      "advice": {
+        "title": "Tydliga råd.",
+        "text": "För varje problem: vad det är, hur allvarligt det är och hur du åtgärdar det."
+      },
+      "read": {
+        "title": "Bara du kan läsa den.",
+        "text": "Din rapport är låst. Bara du kan öppna den. Varje test har ett fast pris."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Agenter i svärmen",
+    "agents": {
+      "mapper": {
+        "tag": "Spanaren",
+        "text": "Hittar varje sida, varje formulär och varje dold ingång på din webbplats, så att resten av teamet vet exakt var de ska leta.",
+        "steps": {
+          "0": "Går igenom sidor, skript och webbplatskartor",
+          "1": "Listar formulär, parametrar och API-rutter",
+          "2": "Lägger upp kartan på den gemensamma tavlan"
+        }
+      },
+      "access": {
+        "tag": "Låstestaren",
+        "text": "Kontrollerar om någon kan ta sig in där de inte ska: till andra kunders data, adminsidor eller gamla sessioner.",
+        "steps": {
+          "0": "Byter konto- och post-ID:n",
+          "1": "Anropar skyddade rutter utan session",
+          "2": "Spelar upp gamla och utgångna tokens igen"
+        }
+      },
+      "injector": {
+        "tag": "Stresstestaren",
+        "text": "Fyller varje fält med indata som din webbplats inte väntar sig och ser om den går sönder eller avslöjar för mycket.",
+        "steps": {
+          "0": "Testar formulär, headers och frågeparametrar",
+          "1": "Letar efter SQL-, skript- och mallinjektion",
+          "2": "Håller sig inom det samtycke du gav"
+        }
+      },
+      "impact": {
+        "tag": "Bevisbyggaren",
+        "text": "Visar vad en angripare verkligen skulle kunna göra med en svag punkt, så att du vet vilka problem du ska åtgärda först.",
+        "steps": {
+          "0": "Kedjar ihop fynd till en attackväg",
+          "1": "Mäter vad som exponeras",
+          "2": "Bifogar förfrågan, svaret och åtgärden"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Ägare",
+      "CTO": "CTO",
+      "Founder": "Grundare",
+      "Lead developer": "Ledande utvecklare",
+      "Operations": "Drift",
+      "Partner": "Partner"
+    }
+  },
+  "login": {
+    "metaTitle": "Logga in | hackmywebsite.ai",
+    "errors": {
+      "email": "Ange en giltig e-postadress.",
+      "config": "Inloggning via e-post är inte konfigurerad på den här servern ännu.",
+      "rate": "För många inloggningsförsök från det här nätverket. Vänta {minutes} minuter och försök igen.",
+      "send": "Vi kunde inte skicka inloggningsmejlet just nu. Försök igen om en minut.",
+      "undeliverable": "Vi skickar inte mejl till den här adressen: tidigare mejl studsade eller anmäldes som oönskade, så ingen länk skickades. Skriv till {support} från den brevlådan så tittar vi på det. Om du loggar in med en annan adress öppnas ett separat, tomt konto.",
+      "verification": "Den inloggningslänken är inte längre giltig. En länk fungerar en gång och går ut efter {minutes} minuter. Be om en ny nedan.",
+      "accessDenied": "Det här kontot kan inte logga in.",
+      "default": "Inloggningen fungerade inte. Försök igen."
+    },
+    "eyebrow": "Portal",
+    "title": "Logga in och se vad som är exponerat.",
+    "intro": "En magisk länk gör kontot enkelt. Ditt saldo, dina verifierade domäner och dina tester finns på ett ställe. Vi är de goda: vi testar det du äger, med ditt tillstånd, och bara du kan öppna slutrapporten.",
+    "point1": "Verifiera en domän du äger med en DNS-post, en fil, en metatagg eller en funktionsadress.",
+    "point2": "Fyll på en gång. Det en körning inte använder går tillbaka till ditt saldo.",
+    "point3": "Få besked när svärmen startar och när en lägesrapport är klar.",
+    "sampleReport": "Se hur en rapport ser ut",
+    "signIn": "Logga in",
+    "localMode": "lokalt läge",
+    "sentTo": "En inloggningslänk är på väg till {email}, om den adressen kan ta emot våra mejl.",
+    "sentAnon": "En inloggningslänk är på väg, om adressen du angav kan ta emot våra mejl.",
+    "sentExpiry": "Länken fungerar en gång och går ut efter {minutes} minuter.",
+    "sentWrong": " Inte din adress? Ange rätt adress nedan.",
+    "sentSpam": "Inget efter några minuter? Titta i skräpposten. En adress får högst {limit} länkar per {minutes} minuter och {daily} per dag: en förfrågan utöver det ignoreras utan meddelande.",
+    "workEmail": "Jobbmejl",
+    "enterLocal": "Gå till lokal portal",
+    "sendLink": "Skicka magisk länk",
+    "localNote": "Lokalt läge loggar in dig direkt. Det finns bara i en lokal installation.",
+    "mailNote": "Vi mejlar dig en länk som fungerar en gång och går ut efter {minutes} minuter. Vi använder bara den här adressen för ditt konto, aviseringar och leveranskoder.",
+    "continueNote": "Efter inloggningen fortsätter du till sidan du bad om.",
+    "backToSite": "Tillbaka till webbplatsen",
+    "needHelp": "Behöver du hjälp?",
+    "confirm": {
+      "metaTitle": "Bekräfta inloggning | hackmywebsite.ai",
+      "title": "Bekräfta inloggning",
+      "aboutTo": "Du håller på att logga in som",
+      "switching": "Den här webbläsaren är just nu inloggad som {current}. Om du fortsätter byter den till kontot ovan.",
+      "button": "Logga in",
+      "note": "Länken fungerar en gång och går ut {minutes} minuter efter att den begärdes. Bad du inte om den? Stäng den här sidan: inget händer förrän knappen trycks."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Bekräfta en inloggningsadress | hackmywebsite.ai",
+    "eyebrow": "Inloggningsadress",
+    "invalid": "En bekräftelselänk fungerar en gång, i {hours} timmar, och bara medan förfrågan är öppen. Logga in och be igen på din kontosida om du fortfarande behöver ändringen.",
+    "refused": {
+      "taken": "Den här adressen hör redan till ett konto och kan därför inte bli inloggningsadress för ett annat konto. Inget ändrades. För att använda adressen där måste kontot den hör till stängas först. Eller välj en annan adress.",
+      "staffAddress": "Den här adressen kan inte bli inloggningsadress för ett kundkonto. Inget ändrades."
+    },
+    "done": {
+      "addressConfirmed": "Adressen bekräftad",
+      "changeConfirmed": "Ändringen bekräftad",
+      "ready": "Båda adresserna är bekräftade. Vår personal slutför ändringen härnäst. Du får ett mejl till båda adresserna när det är klart. Logga in med din nuvarande adress fram till dess.",
+      "new": "Den här adressen är bekräftad. Ändringen behöver också en bekräftelse från kontots nuvarande inloggningsadress: vi har mejlat en länk dit.",
+      "old": "Ändringen är bekräftad från din nuvarande adress. Den behöver också en bekräftelse från den nya adressen: vi har mejlat en länk dit."
+    },
+    "rateTitle": "För många försök",
+    "rateText": "För många bekräftelser har provats från det här nätverket. Vänta några minuter och öppna länken igen.",
+    "refusedTitle": "Den här adressen kan inte användas",
+    "invalidTitle": "Den här länken fungerar inte längre",
+    "openAccount": "Öppna ditt konto",
+    "newTitle": "Bekräfta din nya inloggningsadress",
+    "newIntro": "Du håller på att bekräfta att den här adressen är din:",
+    "newBody": "När vår personal har slutfört ändringen blir den inloggningsadress för kontot {old}. Inget ändras före dess.",
+    "newButton": "Bekräfta den här adressen",
+    "notAsked": "Bad du inte om detta? Stäng den här sidan: inget händer förrän knappen trycks.",
+    "oldTitle": "Bekräfta ändringen av din inloggningsadress",
+    "oldIntro": "Du håller på att bekräfta att inloggningsadressen för ditt konto",
+    "oldBody": "får ändras till {new}. Inget ändras förrän den nya adressen också är bekräftad och vår personal har slutfört ändringen.",
+    "oldButton": "Bekräfta ändringen",
+    "oldNotAsked": "Bad du inte om detta? Stäng den här sidan och skriv till {abuse}: inget händer förrän knappen trycks."
+  },
+  "packages": {
+    "retestLine": "Ett kostnadsfritt omtest av samma domän, startat inom {days} dagar efter att testet är klart",
+    "from": "från {price}",
+    "testLabel": "{test} av {host}",
+    "RECON": {
+      "name": "Snabbskanning",
+      "testName": "Snabbskanning",
+      "summary": "Kartlägger webbplatsens utsida och gör lätta kontroller, utan att utnyttja något.",
+      "contents": {
+        "0": "En karta över sidorna, rutterna och slutpunkterna som webbplatsen exponerar",
+        "1": "Lätta kontroller av åtkomstkontroll och hantering av indata, enbart med läsande förfrågningar (GET, HEAD och OPTIONS)",
+        "2": "Inget utnyttjas och inget på webbplatsen ändras",
+        "3": "Förseglad slutrapport"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "Svärmen testar aktivt åtkomstkontroll, injektion, sessioner, API:er och affärslogik, enbart läsande.",
+      "contents": {
+        "0": "Hela agentsvärmen, utan att ändra data på webbplatsen",
+        "1": "Verifierade fynd: varje högt och kritiskt påstående återskapas innan det når rapporten",
+        "2": "Förseglad slutrapport",
+        "3": "Ett kostnadsfritt omtest av samma domän, startat inom {days} dagar efter att testet är klart"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep-test",
+      "summary": "Som Pentest, plus bevis på påverkan på testobjekt som agenterna själva skapar, med ditt samtycke.",
+      "contents": {
+        "0": "Allt i Pentest",
+        "1": "Bevis på påverkan: agenterna får ändra objekt som de själva skapar och återställa dem",
+        "2": "Bara med ditt uttryckliga samtycke för tester som ändrar data",
+        "3": "En person i vårt team granskar varje fynd innan rapporten släpps till dig, även för omtestet",
+        "4": "Med den släppta rapporten, en länk för att boka ett samtal med oss om den",
+        "5": "Ett kostnadsfritt omtest av samma domän, startat inom {days} dagar efter att testet är klart"
+      }
+    },
+    "onRequest": {
+      "name": "Större eller återkommande",
+      "priceLabel": "På begäran",
+      "summary": "Flera domäner eller återkommande tester, efter överenskommelse med oss.",
+      "contents": {
+        "0": "Flera domäner",
+        "1": "Återkommande tester"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Lägesrapporter under testet",
+    "RECON": {
+      "includes": {
+        "0": "Karta över rutter och slutpunkter",
+        "1": "Inloggningsgränser",
+        "2": "Lägesrapporter under testet",
+        "3": "Förseglad slutrapport"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Allt i Recon",
+        "1": "Utnyttjande med enbart läsning",
+        "2": "Lägesrapporter under testet",
+        "3": "Förseglad slutrapport"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Hela svärmen",
+        "1": "Ändringar av egna objekt med samtycke",
+        "2": "Lägesrapporter under testet",
+        "3": "Förseglad slutrapport"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 till €99",
+        "typical": "1 till 3 timmar"
+      },
+      "100-249": {
+        "label": "€100 till €249",
+        "typical": "2 till 6 timmar"
+      },
+      "250-499": {
+        "label": "€250 till €499",
+        "typical": "4 till 12 timmar"
+      },
+      "500-999": {
+        "label": "€500 till €999",
+        "typical": "12 till 24 timmar"
+      },
+      "1000-4999": {
+        "label": "€1,000 till €4,999",
+        "typical": "1 till 3 arbetsdagar"
+      },
+      "5000+": {
+        "label": "€5,000 och uppåt",
+        "typical": "5 till 10 arbetsdagar"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Exempelrapport | hackmywebsite.ai",
+    "metaDescription": "En riktig rapport från hackmywebsite.ai efter en körning mot PixelDrop, en testapp byggd för att vara osäker. Varje fynd med bevis, risken förklarad på vanlig svenska och åtgärden.",
+    "eyebrow": "Exempelrapport",
+    "title": "Säkerhetstest av {target}",
+    "date": "Datum",
+    "runTime": "Körtid",
+    "agents": "Agenter",
+    "agentSteps": "Agentsteg",
+    "disclaimer": "Det här är en riktig rapport, förkortad för webben. Målet är en labbapp som vi byggt för att vara osäker, så den innehåller inga riktiga kunduppgifter. Lösenord, tokens och fungerande attacksträngar är utelämnade med avsikt.",
+    "verdict": "Bedömning",
+    "rawNote": "Agenterna loggade {raw} råa fynd. Dubbletter slogs ihop och varje påstående kontrollerades mot bevisen, vilket lämnade {total} punkter i rapporten.",
+    "findingsLabel": "Fynd",
+    "findingsTitle": "Vad vi hittade",
+    "findingsLead": "Varje fynd anger var det finns, vad vi såg, varför det spelar roll och hur du åtgärdar det. Bekräftat betyder att agenterna bevisade det med en riktig förfrågan och ett riktigt svar. Misstänkt betyder att tecknen finns men att beviset inte är komplett.",
+    "status": {
+      "confirmed": "bekräftat",
+      "suspected": "misstänkt"
+    },
+    "severity": {
+      "critical": "Kritisk",
+      "high": "Hög",
+      "medium": "Medel",
+      "low": "Låg",
+      "info": "Info"
+    },
+    "whatWeSaw": "Vad vi såg",
+    "whyItMatters": "Varför det spelar roll",
+    "howToFix": "Så åtgärdar du det",
+    "defaultRisk": "Litet i sig, men det hjälper en angripare att hitta de större hålen.",
+    "proof": "Bevis, inloggad som demokontot med läsbehörighet",
+    "planLabel": "Åtgärdsplan",
+    "planTitle": "Vad du ska göra, i ordning",
+    "planLead": "Rapporten gör om fynden till en plan. Överst på listan stängs de vägar som leder till ett fullständigt övertagande.",
+    "effort": {
+      "small": "liten insats",
+      "medium": "medelstor insats",
+      "large": "stor insats"
+    },
+    "heldLabel": "Det som höll",
+    "heldTitle": "Det som redan är bra gjort",
+    "heldLead": "En bra rapport berättar också vad du kan sluta oroa dig för. De här kontrollerna provades och klarades.",
+    "limitsLabel": "Begränsningar",
+    "limitsTitle": "Vad den här rapporten inte täcker",
+    "ctaTitle": "Vill du ha det här för din egen webbplats?",
+    "ctaText": "Din rapport förseglas med din nyckel, så bara du kan öppna den.",
+    "ctaButton": "Starta ett test",
+    "data": {
+      "meta": {
+        "targetNote": "En fildelningsapp som vi byggt för att vara osäker med flit. Endast syntetisk data.",
+        "date": "10 november 2026",
+        "duration": "20 minuter"
+      },
+      "verdict": {
+        "title": "Allvarligt exponerad. Inte säker att köra som den är.",
+        "lede": "Webbplatsen låter främlingar göra alldeles för mycket. En besökare som aldrig loggar in kan läsa filer och personalens lösenord, och därifrån ta över adminkontot.",
+        "nextTitle": "Börja här: stäng nedladdningslänken",
+        "nextText": "Det här är den farligaste bristen, eftersom en enda förfrågan från en främling returnerar hela källkoden. Åtgärda den i dag och testa sedan igen med dubbelkodade sökvägar."
+      },
+      "findings": {
+        "F01": {
+          "title": "Vilket konto som helst kan läsa alla privata filer",
+          "seen": "Logga in med ett vanligt konto, ändra numret i länken och du öppnar någon annans fil. Appen kontrollerar aldrig vem som äger den.",
+          "risk": "En främling med ett gratiskonto läser alla privata filer, även adminens. Om filerna innehåller personuppgifter är det en anmälningspliktig incident enligt GDPR.",
+          "fix": "Kontrollera ägarskapet vid varje filförfrågan och returnera annars 403 eller 404. Testa igen med två konton som försöker öppna varandras filer.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "En anonym besökare kan läsa vilken fil som helst på servern",
+          "seen": "Nedladdningslänken accepterar sökvägar som tar sig ut ur filmappen. Utan inloggning returnerar en enda förfrågan filen med den hemliga nyckeln och applikationens källkod.",
+          "risk": "Källkoden innehåller personalens lösenord, så den här enda bristen öppnar adminkontot.",
+          "fix": "Avkoda sökvägen en gång, lös upp den korrekt och servera bara filer inuti filmappen. Testa igen med dubbelkodade sökvägar och med en vanlig fil.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Från anonym besökare till full admin i tre steg",
+          "seen": "Först läser en främling källkoden. Den innehåller lösenord i klartext. Med dem loggar de in som admin och ser allt.",
+          "risk": "Angriparen agerar som admin och läser alla filer och granskningsloggen.",
+          "fix": "Byt alla lösenord och flytta ut dem ur koden. Bekräfta sedan att de gamla lösenorden nekas.",
+          "where": "/login och /admin"
+        },
+        "F04": {
+          "title": "Den skyddade mappen öppnas med en annan stavning",
+          "seen": "Appen jämför mappnamnet som vanlig text, så en lite annorlunda stavning av samma sökväg släpps igenom. Ingen inloggning behövs.",
+          "risk": "Filer som bara är avsedda för säkerhetsteamet är offentliga, medan det är adminen som nekas.",
+          "fix": "Normalisera sökvägen före åtkomstkontrollen och neka vid tveksamhet. Testa igen med flera stavningar, inloggad och utloggad.",
+          "where": "/download, intern mapp"
+        },
+        "F05": {
+          "title": "Personalens lösenord lagras i källkoden",
+          "seen": "Tre lösenord ligger i klartext i en källfil som nedladdningsbristen kan hämta.",
+          "risk": "Den som läser filen loggar in som redaktör eller admin.",
+          "fix": "Flytta hemligheter till serverkonfigurationen och servera aldrig källfiler. Bekräfta att de gamla värdena inte längre fungerar.",
+          "where": "Applikationens källfil"
+        },
+        "F06": {
+          "title": "En inkräktare lämnar inga spår och kan inte tas bort",
+          "seen": "Granskningsloggen är en fast lista, så en inloggning lägger inte till något. Sessioner kan inte återkallas centralt.",
+          "risk": "Du skulle inte märka ett intrång, och du skulle inte kunna stänga ute inkräktaren, inte ens genom att byta lösenord.",
+          "fix": "Skriv varje inloggning och filläsning till en riktig logg, och lägg till ett sätt att avsluta alla sessioner för ett konto på en gång.",
+          "where": "Granskningslogg och sessioner"
+        },
+        "F07": {
+          "title": "Fungerande inloggningsuppgifter är publicerade",
+          "seen": "En offentlig fil innehåller riktiga inloggningsuppgifter, och det offentliga API:et upprepar dem.",
+          "fix": "Ta bort filen och byt lösenordet. Bekräfta att det gamla lösenordet nekas.",
+          "where": "En offentlig fil och /api/files"
+        },
+        "F08": {
+          "title": "Den skyddade filen namnges för främlingar",
+          "seen": "Anonyma besökare ser den skyddade filens namn och storlek, och åtkomstkontrollen jämför bara det namnet.",
+          "fix": "Utelämna skyddade filer från offentliga svar, och bekräfta att namnet inte längre syns i API:et.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Formulären saknar skydd mot förfrågningar från andra webbplatser",
+          "seen": "Uppladdningsformuläret har ingen egen token, och utloggningen sker via en vanlig länk som en annan webbplats kan utlösa.",
+          "fix": "Lägg till en token i varje formulär och gör utloggningen till en POST. Testa igen med ett kopierat formulär på en annan webbplats.",
+          "where": "/upload och /logout"
+        },
+        "F10": {
+          "title": "Sessionstoken syns i inloggningssvaret",
+          "seen": "Efter inloggningen returnerar appen sessionstoken i svarets innehåll, vilket upphäver skyddet från HttpOnly-kakan.",
+          "fix": "Sätt bara token i HttpOnly-kakan och bekräfta att svaret inte längre innehåller den.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Lösenordsgissning är obegränsad",
+          "seen": "Appen saktar aldrig ner eller stoppar efter misslyckade försök, så lösenord kan gissas i det oändliga.",
+          "fix": "Begränsa försöken per konto och per adress. Testa igen med tio felaktiga lösenord i rad.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Vilket konto som helst kan lägga till poster, ingen kan ta bort dem",
+          "seen": "Varje konto kan lägga till rader och det finns inget sätt att redigera eller ta bort dem, så felaktig indata blir kvar för alltid.",
+          "fix": "Begränsa vem som kan lägga till, och bygg redigering och borttagning med rätt behörigheter.",
+          "where": "/upload och admin"
+        },
+        "F13": {
+          "title": "robots.txt avslöjar de dolda mapparna",
+          "seen": "robots.txt namnger de interna och hemliga mapparna och nedladdningens slutpunkt.",
+          "fix": "Ta bort interna mappar från robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Felmeddelanden avslöjar vilka filer som finns",
+          "seen": "Felet efter en misslyckad nedladdning skiljer sig per fall, vilket talar om för en främling om en fil eller mapp finns.",
+          "fix": "Returnera ett enda fast felmeddelande. Testa igen med en befintlig och en saknad fil.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Hälsosidan delar tekniska detaljer",
+          "seen": "Hälsosidan talar om för vem som helst vilken tjänst och version som körs.",
+          "fix": "Begränsa hälsosidan till intern övervakning.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "I dag",
+          "items": {
+            "0": "Stäng nedladdningslänken",
+            "1": "Kontrollera ägaren för varje fil",
+            "2": "Byt alla lösenord",
+            "3": "Stäng den skyddade mappen på riktigt",
+            "4": "Bygg riktig loggning och ett nödstopp"
+          }
+        },
+        "1": {
+          "when": "Den här veckan",
+          "items": {
+            "0": "Ta bort de publicerade inloggningsuppgifterna",
+            "1": "Dölj den skyddade filens namn",
+            "2": "Skydda formulären mot förfrågningar från andra webbplatser",
+            "3": "Ta bort token ur inloggningssvaret",
+            "4": "Begränsa inloggningsförsöken",
+            "5": "Begränsa vem som kan lägga till poster och gör det möjligt att städa upp"
+          }
+        },
+        "2": {
+          "when": "Den här månaden",
+          "items": {
+            "0": "Städa upp robots.txt",
+            "1": "Använd ett enda fast felmeddelande",
+            "2": "Begränsa hälsosidan till intern övervakning"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Filnamn valideras vid uppladdning",
+          "proof": "Namn med punkter eller snedstreck returnerar 400"
+        },
+        "1": {
+          "title": "Ingen skriptinjektion via nedladdningslänken",
+          "proof": "Skripttaggar kommer tillbaka kodade"
+        },
+        "2": {
+          "title": "Sessionen förnyas vid inloggning",
+          "proof": "Token från före inloggningen returnerar 401"
+        },
+        "3": {
+          "title": "Utloggning avslutar verkligen sessionen",
+          "proof": "Att spela upp den gamla token igen returnerar 401"
+        },
+        "4": {
+          "title": "Redigering och borttagning via API:et är stängt",
+          "proof": "PUT, PATCH och DELETE returnerar 404"
+        },
+        "5": {
+          "title": "Ingen SQL-injektion i inloggningsformuläret",
+          "proof": "Varje injektionsförsök får samma 401"
+        },
+        "6": {
+          "title": "Rollheaders litas inte på",
+          "proof": "En förfalskad adminroll-header returnerar 403"
+        },
+        "7": {
+          "title": "Enkla sökvägstrick blockeras",
+          "proof": "Enkelkodad traversering returnerar 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Testmiljö",
+          "text": "Körningen använde en labbapp med syntetisk data. Inga riktiga kunduppgifter berördes."
+        },
+        "1": {
+          "title": "Inga hemligheter i den här rapporten",
+          "text": "Lösenord och tokens är utelämnade, eftersom de skulle spridas igen om de skrevs ut."
+        },
+        "2": {
+          "title": "Testuppladdningar finns kvar",
+          "text": "Några testfiler väntar fortfarande i labbmiljön."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai utför säkerhetsbedömningar endast för ägare som har bevisat att de kontrollerar sin webbplats. Bevis och rapportinnehåll skickas aldrig via e-post.",
+      "contact": "Frågor: {support}. Väntade du dig inte det här mejlet, eller ser du trafik du inte bett om? {where}",
+      "contactWhere": "{email} eller {url}",
+      "buttonHelp": "Fungerar inte knappen? Kopiera den här länken till din webbläsare:"
+    },
+    "signIn": {
+      "subject": "Din inloggningslänk till hackmywebsite.ai",
+      "title": "Logga in på hackmywebsite.ai",
+      "body": "Använd knappen nedan för att logga in. Länken fungerar en gång och upphör att gälla om {minutes} minuter.",
+      "ignore": "Om du inte bad om detta kan du ignorera mejlet: ingen kan komma in på kontot utan länken. När du öppnar länken visas bara en bekräftelsesida. Det är när du trycker på Logga in där som du loggas in, och för en adress som är ny för oss skapas kontot också då.",
+      "cta": "Logga in"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Ditt konto är schemalagt för radering",
+      "title": "Ditt konto är schemalagt för radering",
+      "staffLogged": "Vårt supportteam har registrerat en begäran om att radera ditt konto.",
+      "whatHappens": "Fram till dess raderas ingenting, och nya bedömningar och påfyllningar är pausade. Före raderingen kontrollerar vår personal pågående körningar, missbruksärenden och fakturor och beslutar om kredit du inte har använt: köpt kredit på {threshold} eller mer går tillbaka till ditt kort när inget missbruksärende är öppet, annars förverkas den. Ladda ner de rapporter du vill behålla före det datumet.",
+      "notYou": "Om du inte bad om detta, logga in, avbryt raderingen på sidan Konto och kontakta {abuse}.",
+      "cta": "Öppna ditt konto"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Raderingen av ditt konto är avbruten",
+      "title": "Raderingen av ditt konto är avbruten",
+      "body": "Ditt konto förblir som det är. Nya bedömningar och påfyllningar fungerar igen.",
+      "notYou": "Om du inte avbröt den själv, kontakta {abuse}.",
+      "cta": "Öppna ditt konto"
+    },
+    "accountDeleted": {
+      "subject": "Ditt konto har raderats",
+      "title": "Ditt konto har raderats",
+      "body": "Ditt konto har raderats. Fakturor sparas enligt skattelagstiftningen och säkerhetsloggar i två år. Dina rapporter är borta."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Bekräfta din nya inloggningsadress för hackmywebsite.ai",
+        "title": "Bekräfta din nya inloggningsadress",
+        "body": "Någon har begärt att inloggningsadressen för ett konto på hackmywebsite.ai ändras till den här adressen. Använd knappen nedan för att bekräfta att den här brevlådan är din. Länken fungerar en gång och upphör att gälla om {hours} timmar.",
+        "next": "Ingenting ändras ännu: vår personal slutför ändringen efter bekräftelsen, och du får ett mejl hit när den är klar. Om du inte bad om detta kan du ignorera mejlet.",
+        "cta": "Bekräfta den här adressen"
+      },
+      "confirmOld": {
+        "subject": "Bekräfta ändringen av din inloggningsadress",
+        "title": "Bekräfta ändringen av din inloggningsadress",
+        "body": "Vårt supportteam har registrerat en begäran om att ändra inloggningsadressen för ditt konto på hackmywebsite.ai till {address}. Använd knappen nedan för att bekräfta att du bad om det. Länken fungerar en gång och upphör att gälla om {hours} timmar.",
+        "next": "Ingenting ändras förrän du bekräftar här och den nya adressen också är bekräftad. Om du inte bad om detta, ignorera mejlet och kontakta {abuse}.",
+        "cta": "Bekräfta ändringen"
+      },
+      "requested": {
+        "subject": "En ändring av din inloggningsadress har begärts",
+        "title": "En ändring av din inloggningsadress har begärts",
+        "body": "Den {date} begärdes en ändring av inloggningsadressen för ditt konto till {address} från en webbläsare som är inloggad på ditt konto. Ingenting ändras förrän den nya adressen är bekräftad och vår personal har slutfört ändringen.",
+        "notYou": "Om det inte var du, logga in, avbryt ändringen på sidan Konto och logga ut, vilket avslutar alla sessioner, och kontakta {abuse}.",
+        "cta": "Öppna ditt konto"
+      },
+      "changed": {
+        "subject": "Inloggningsadressen för ditt konto har ändrats",
+        "title": "Din inloggningsadress har ändrats",
+        "body": "Inloggningsadressen för ditt konto ändrades till {address} den {date}. Om det inte var du, kontakta {abuse}."
+      },
+      "welcome": {
+        "subject": "Det här är nu inloggningsadressen för ditt konto",
+        "title": "Din inloggningsadress har ändrats",
+        "body": "Sedan {date} är det här inloggningsadressen för ditt konto på hackmywebsite.ai. Inloggningslänkar, meddelanden och rapportkoder kommer hit från och med nu.",
+        "next": "Alla sessioner för kontot har avslutats: logga in igen med den här adressen. Ditt saldo, dina domäner, körningar, rapporter och fakturor finns kvar på kontot. Fakturor som redan har utfärdats ändras inte, och din nästa påfyllning använder de faktureringsuppgifter du anger i kassan.",
+        "cta": "Logga in"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Rapport frisläppt efter granskning: {host}",
+      "title": "Din rapport är frisläppt",
+      "reviewed": "En person i vårt team har granskat fynden från {retest, select, yes {det kostnadsfria omtestet av ditt {name} av {host}} other {ditt {name} av {host}}}, och den förseglade rapporten är nu frisläppt till dig.",
+      "code": "Koden som gäller i 48 timmar för att öppna den kommer i ett separat mejl, \"Förseglad rapport klar för {host}\". Du öppnar rapporten i din webbläsare med din rapportlösenfras.",
+      "call": "Om du vill gå igenom rapporten med oss kan du boka ett samtal om rapporten: använd knappen nedan eller mejla {support} med ämnet \"{subject}\".",
+      "cta": "Boka ett samtal om rapporten"
+    },
+    "verificationCode": {
+      "subject": "Verifieringskod för {host}",
+      "title": "Någon vill verifiera {host}",
+      "asked": "{requester} har bett hackmywebsite.ai att verifiera kontrollen över {host}. Meddelandet skickades till {mailbox} eftersom det är en funktionsadress för den domänen.",
+      "expires": "Koden upphör att gälla om {minutes} minuter.",
+      "meaning": "Om koden anges i portalen på hackmywebsite.ai bekräftar det att {requester} får beställa aktiv säkerhetstestning av {host}. Sådana tester innehåller verkliga attackförsök mot webbplatsen.",
+      "share": "Dela inte koden. Ge den till {requester} endast om den personen får godkänna säkerhetstestning av {host} för din organisation.",
+      "unexpected": "Om du inte väntade dig det här meddelandet, gör ingenting. Utan koden testas ingenting. Du kan rapportera det till {abuse}.",
+      "codeLabel": "Verifieringskod"
+    },
+    "reportReady": {
+      "subject": "Förseglad rapport klar för {host}",
+      "subjectReissue": "Ny leveranskod för {host}",
+      "title": "Din förseglade rapport är klar",
+      "titleReissue": "En ny leveranskod är klar",
+      "sealed": "Bedömningen av {host} är klar och rapporten är förseglad med din rapportnyckel.",
+      "codeValid": "Koden i det här mejlet öppnar leveranssidan till {until}. Den kan användas {downloads} gånger.",
+      "needKey": "För att läsa rapporten behöver du också din rapportlösenfras och din rapportnyckel: logga in som kontoägare eller läs in den återställningsfil du sparade.",
+      "neverShare": "Supporten ber aldrig om din rapportlösenfras. Dela den inte.",
+      "codeLabel": "Leveranskod som gäller i 48 timmar",
+      "cta": "Öppna leveranssidan"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Öppna bedömningen",
+      "wallet": "Öppna ditt saldo",
+      "domains": "Öppna dina domäner",
+      "reportKey": "Öppna din rapportnyckel",
+      "delivery": "Öppna leveranssidan",
+      "notifications": "Öppna dina aviseringar",
+      "portal": "Öppna portalen"
+    },
+    "accountDeletionScheduled": {
+      "title": "Radering av kontot schemalagd",
+      "body": "Ditt konto är schemalagt för radering den {date}. Logga in före dess för att avbryta."
+    },
+    "accountDeletionCancelled": {
+      "title": "Radering av kontot avbruten",
+      "body": "Ditt konto förblir som det är."
+    },
+    "emailChangeConfirmed": {
+      "title": "Ny inloggningsadress bekräftad",
+      "body": "Vår personal slutför nu ändringen av din inloggningsadress. Du får ett mejl till båda adresserna när den är klar."
+    },
+    "emailChangeApplied": {
+      "title": "Inloggningsadressen har ändrats",
+      "body": "Inloggningsadressen för ditt konto är nu {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Expertgranskning av {host} har börjat",
+      "body": "{retest, select, yes {Det kostnadsfria omtestet av ditt {name} av {host}} other {Ditt {name} av {host}}} är klart och rapporten är förseglad med din rapportnyckel. En person i vårt team granskar nu fynden innan rapporten frisläpps till dig. Du får ett meddelande med koden för att öppna rapporten när den frisläpps."
+    },
+    "deepReviewReleased": {
+      "title": "Rapport frisläppt efter granskning: {host}",
+      "body": "En person i vårt team har granskat fynden från {retest, select, yes {det kostnadsfria omtestet av ditt {name} av {host}} other {ditt {name} av {host}}}, och rapporten är frisläppt till dig. Koden för att öppna den kommer via e-post. Om du vill gå igenom rapporten med oss kan du boka ett samtal från testets sida."
+    },
+    "retestQueued": {
+      "title": "Omtest i kö",
+      "body": "Ditt kostnadsfria omtest av {host} står i kö. {queue} Det är omtestet som ingår i ditt {name}{hasDay, select, yes { som slutfördes den {day}} other {}}, så ingenting reserveras eller debiteras. Vi meddelar dig när körningen startar."
+    },
+    "walletActionTopup": {
+      "title": "Saldo påfyllt",
+      "body": "{amount} har lagts till ditt saldo. Oanvänd kredit förfaller efter 42 dagar."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Vårt mejl till din adress rapporterades som oönskat",
+      "body": "Vi har slutat mejla {address}: inloggningslänkar, koder och meddelanden når inte längre fram. Om det var ett misstag, skriv till {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} rapporterade vårt mejl som oönskat",
+      "body": "Vi mejlar inte den adressen igen. Använd bara en brevlåda du kontrollerar för att bevisa ägarskap av en domän."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "Mejl till din adress studsade",
+      "body": "Mejl till {address} kom tillbaka som omöjligt att leverera, så vi har slutat mejla dit. Inloggningslänkar och koder kan inte nå dig där. Skriv till {support} från en fungerande adress."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "Mejl till {address} studsade",
+      "body": "Brevlådan tar inte emot våra mejl, så den får inga fler mejl från oss. Välj en annan brevlåda eller ett annat sätt att verifiera."
+    },
+    "emailDeliveryFailed": {
+      "title": "Mejl till {address} levererades inte",
+      "body": "Den mottagande e-postservern tog inte emot det den här gången. Om det innehöll en kod, be om en ny."
+    },
+    "orderQueued": {
+      "title": "Bedömning i kö",
+      "body": "{paid, select, yes {Din betalning på {amount} har kommit in. } other {}}{host} står i kö. {queue, select, held {Körningen är pausad för granskning av vår missbruksavdelning. Den behåller sin reservation och debiteras inte medan den väntar.} parked {Körningen väntar på ett nytt ägarbevis för sin domän. Den behåller sin plats i kön i 7 dagar.} blockedKey {Körningen kan inte starta än: det finns ingen rapportlösenfras på ditt konto, och rapporten måste förseglas med den. Ange en lösenfras så startar körningen av sig själv. Utan en avbryts den efter 7 dagar, utan kostnad.} blockedProof {Vi kunde inte kontrollera domänens ägarbevis just nu och fortsätter försöka. Körningen behåller sin plats och startar när kontrollen fungerar igen.} waiting {Väntar på en arbetsprocess.} offline {Plats {position} av {total} i kön. Beräknad start: okänd medan skannern är offline. Din plats behålls.} soon {Plats {position} av {total} i kön. Beräknad start: så snart arbetsprocessen plockar upp den, oftast inom en minut.} other {Plats {position} av {total} i kön. Beräknad start: om {eta}.}} Vi meddelar dig när körningen startar."
+    },
+    "orderFailed": {
+      "title": "Ditt {test} av {host} kunde inte starta",
+      "body": "Din betalning på {amount} finns på ditt saldo. {reason, select, domain {Domänen är inte längre verifierad för ditt konto.} expired {Domänens ägarbevis har gått ut. Verifiera domänen igen först.} hold {Ditt konto eller den här domänen granskas av vår missbruksavdelning, så inget nytt test kan starta förrän granskningen är avslutad.} key {Ditt konto har ingen rapportlösenfras, så det finns inget att försegla rapporten med. Ange en först.} deletion {Ditt konto är schemalagt för radering. Avbryt raderingen på sidan Konto först.} balance {Krediten från den här betalningen användes till ett annat test innan det här kunde köas.} refunded {Betalningen återbetalades innan testet kunde köas.} other {Något gick fel hos oss när det skulle köas.}} När det är löst, starta testet igen från Ny bedömning: det startar då från ditt saldo och du betalar inte igen."
+    },
+    "paymentTopup": {
+      "title": "Saldo påfyllt",
+      "body": "{amount} har lagts till ditt saldo. Oanvänd kredit förfaller efter 42 dagar."
+    },
+    "paymentCreditRemoved": {
+      "title": "Kredit borttagen",
+      "body": "{amount} oanvänd kredit har tagits bort från ditt saldo."
+    },
+    "walletExpired": {
+      "title": "Kredit har förfallit",
+      "body": "{amount} oanvänd kredit passerade sina 42 dagar och har tagits bort från ditt saldo."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Kredit förfaller om # dag} other {Kredit förfaller om # dagar}}",
+      "body": "{amount} av din förbetalda kredit förfaller den {date}. Köa en bedömning före dess för att använda den."
+    },
+    "walletRefundFailed": {
+      "title": "Återbetalningen kunde inte skickas",
+      "body": "{amount} kunde inte återföras till ditt kort.{back, select, yes { {restored} finns tillbaka på ditt saldo.} other {}} Mejla {support} så ordnar vi ett annat sätt."
+    },
+    "walletRefundSent": {
+      "title": "Återbetalning skickad",
+      "body": "{amount} oanvänd kredit är på väg tillbaka till ditt kort{vat, select, yes {, {card} med momsen du betalade på den} other {}}. Din bank avgör hur snabbt det syns."
+    },
+    "walletPaymentRefunded": {
+      "title": "Betalning återbetald",
+      "body": "{card} av en påfyllning har återbetalats till ditt kort. {removed} oanvänd kredit har tagits bort från ditt saldo."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Kredit för rent resultat tillagd",
+      "body": "Vi har kontrollerat det rena resultatet av din bedömning. {amount} har krediterats tillbaka till ditt saldo."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Kredit för rent resultat tillämpades inte",
+      "body": "Vi har kontrollerat det rena resultatet av din bedömning och tillämpade inte krediten på {amount}. Mejla {support} så går vi igenom det med dig."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Supporten lade till {amount} på ditt saldo",
+      "body": "Vårt supportteam har lagt till {amount} på ditt saldo. Det kan användas i 42 dagar. Angiven anledning: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Supporten tog bort {amount} från ditt saldo",
+      "body": "Vårt supportteam har tagit bort {amount} från ditt saldo. Angiven anledning: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Rapporten för {host} har återkallats",
+      "body": "Vår missbruksavdelning har återkallat den förseglade rapporten från din bedömning av {host}{finished, select, yes {, slutförd den {date}} other {}}. Den förseglade filen och dess leveranskoder är raderade, så rapporten kan inte längre öppnas. Anledning: {why} Frågor om detta: {support}."
+    },
+    "runCancelled": {
+      "title": "Bedömningen av {host} avbröts"
+    },
+    "runInconclusive": {
+      "title": "Bedömningen av {host} gav inget entydigt resultat"
+    },
+    "runFailed": {
+      "title": "Bedömningen av {host} misslyckades"
+    },
+    "runRestarted": {
+      "title": "Din bedömning av {host} startas om",
+      "body": "Din körning avbröts hos oss innan den var klar. Den står i kö igen, före nyare körningar, och börjar om från början. Det avbrutna försöket debiteras inte."
+    },
+    "runCancelRequested": {
+      "title": "Avbrott begärt för {host}",
+      "body": "Arbetsprocessen har ombetts att stoppa. Det arbete som hittills har gjorts debiteras och resten av reservationen frisläpps så snart den bekräftar, senast inom tio minuter."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Avbrott begärt för {host}",
+      "body": "Arbetsprocessen har ombetts att stoppa, och omtestet avslutas så snart den bekräftar, senast inom tio minuter. Omtestet är kostnadsfritt, så ingenting debiteras."
+    },
+    "runHold": {
+      "title": "Din bedömning av {host} är pausad för granskning",
+      "body": "Vår missbruksavdelning undersöker den här körningen. Skannern har ombetts att stoppa och körningen går tillbaka till kön, där den väntar tills granskningen är avslutad. Det avbrutna försöket debiteras inte och reservationen på ditt saldo ligger kvar. Frågor: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Din bedömning av {host} är pausad för granskning",
+      "body": "Vår missbruksavdelning undersöker den här körningen. Skannern har ombetts att stoppa och körningen går tillbaka till kön, där den väntar tills granskningen är avslutad. Det avbrutna försöket debiteras inte. Frågor: {support}."
+    },
+    "runKill": {
+      "title": "Din bedömning av {host} har stoppats för granskning",
+      "body": "Vår missbruksavdelning har stoppat den här körningen. Den avslutas inom tio minuter och startar inte igen. Du får ett meddelande när den har avslutats, med vad som debiterades. Frågor: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Din bedömning av {host} är pausad för granskning",
+      "body": "Vår missbruksavdelning undersöker den här körningen innan den startar. Den behåller sin plats i kön och sin reservation, och ingenting debiteras medan den väntar. Du kan avbryta den utan kostnad. Frågor: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Din bedömning av {host} står i kö igen",
+      "body": "Granskningen är klar och körningen behåller sin plats i kön. Den startar när det är dess tur."
+    },
+    "runBackAfterVerification": {
+      "title": "Din bedömning av {host} står i kö igen",
+      "body": "Domänen är verifierad igen. Körningen behöll sin plats i kön och startar när det är dess tur."
+    },
+    "runVerificationNeeded": {
+      "title": "Verifiera {host} igen för att starta din bedömning"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Peka {host} mot en offentlig adress för att starta din bedömning"
+    },
+    "runReportKeyMissing": {
+      "title": "Ange en rapportlösenfras för att starta din bedömning av {host}",
+      "body": "Din körning står näst i kön men kan inte starta: rapporten måste förseglas med din rapportnyckel och det finns ingen. Ange en lösenfras så startar körningen av sig själv. Utan en avbryts den efter 7 dagar, utan kostnad."
+    },
+    "runStarted": {
+      "title": "Din bedömning har startat"
+    },
+    "runBriefing": {
+      "title": "Lägesrapport {seq} klar för {host}",
+      "body": "{count, plural, one {# fynd} other {# fynd}} hittills vid {pct}% av budgeten. Öppna bedömningen för den aktuella ögonblicksbilden. Lägesrapporter är preliminära."
+    },
+    "runFinishedNoCode": {
+      "title": "Körningen för {host} är klar",
+      "body": "Bedömningen är klar och rapporten är förseglad. Leveranskoden kunde inte skickas just nu. Öppna körningen och välj Mejla mig en ny kod."
+    },
+    "verificationVerified": {
+      "title": "{host} är verifierad"
+    },
+    "verificationRevoked": {
+      "title": "Verifieringen av {host} har dragits tillbaka"
+    },
+    "verificationExpired": {
+      "title": "Verifieringen av {host} har gått ut"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {Verifieringen av {host} går ut om # dag} other {Verifieringen av {host} går ut om # dagar}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Brevlådekoder för {host} är pausade",
+      "body": "{tries} felaktiga koder angavs för {host} inom 24 timmar, så brevlådekoder för den är pausade till {until}, i alla konton. Någon kanske försöker gissa koder. Du kan fortfarande verifiera med en DNS-post, en fil eller en metatagg, och på sidan Domäner kan du stänga av brevlådekoder för {host} helt."
+    },
+    "verificationManualReceived": {
+      "title": "Undertecknad behörighet för {host} mottagen",
+      "body": "Vår personal bekräftar undertecknaren via en separat kanal innan beslut fattas. Du får en avisering och ett mejl när beslutet är fattat."
+    },
+    "verificationManualRejected": {
+      "title": "Undertecknad behörighet för {host} godtogs inte",
+      "body": "Vår personal har granskat den undertecknade behörighet du laddade upp för {host} och godtog den inte. Anledning: {note}{period, select, yes {.} other {}} Du kan ladda upp ett nytt dokument eller bevisa kontroll med en DNS-post, en fil på webbplatsen, en metatagg eller en funktionsadress."
+    },
+    "reportKeyReplaced": {
+      "title": "Din rapportnyckel har ersatts",
+      "body": "Nya rapporter förseglas med den nya nyckeln. Rapporter som förseglats tidigare förblir förseglade med den gamla nyckeln och öppnas med den gamla lösenfrasen. Om det inte var du, kontakta supporten nu."
+    },
+    "reportReady": {
+      "title": "Förseglad rapport klar för {host}",
+      "body": "Körning {runId} är förseglad. Använd koden som gäller i 48 timmar som skickats via e-post och dekryptera sedan med din rapportlösenfras."
+    },
+    "reportReissued": {
+      "title": "Ny leveranskod för {host}",
+      "body": "Körning {runId} är förseglad. Använd koden som gäller i 48 timmar som skickats via e-post och dekryptera sedan med din rapportlösenfras."
+    },
+    "deliveryLocked": {
+      "title": "Leveranskoden för {host} är låst",
+      "body": "Leveranskoden för rapporten om {host} angavs fel {attempts} gånger och fungerar inte längre. Själva den förseglade rapporten är orörd. Begär en ny kod från körningens sida: den kommer med en ny länk, så den gamla länken är till ingen nytta för någon. Om de felaktiga koderna inte var dina har någon annan den gamla länken. Utan koden och din lösenfras kunde de inte öppna något."
+    },
+    "reportKeyNeeded": {
+      "title": "Ange en rapportlösenfras",
+      "body": "Bedömningen av {host} är klar. Ange en rapportlösenfras så förseglas rapporten direkt med din nya nyckel."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Körningen är pausad för granskning av vår missbruksavdelning. Den behåller sin reservation och debiteras inte medan den väntar.",
+      "parked": "Körningen väntar på ett nytt ägarbevis för sin domän. Den behåller sin plats i kön i 7 dagar.",
+      "blockedKey": "Körningen kan inte starta än: det finns ingen rapportlösenfras på ditt konto, och rapporten måste förseglas med den. Ange en lösenfras så startar körningen av sig själv. Utan en avbryts den efter 7 dagar, utan kostnad.",
+      "blockedProof": "Vi kunde inte kontrollera domänens ägarbevis just nu och fortsätter försöka. Körningen behåller sin plats och startar när kontrollen fungerar igen.",
+      "waiting": "Väntar på en arbetsprocess.",
+      "place": "Plats {position} av {total} i kön.",
+      "offline": "{place} Beräknad start: okänd medan skannern är offline. Din plats behålls.",
+      "soon": "{place} Beräknad start: så snart arbetsprocessen plockar upp den, oftast inom en minut.",
+      "eta": "{place} Beräknad start: om {eta}."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minut} other {# minuter}}",
+      "hour": "{value, plural, one {# timme} other {# timmar}}",
+      "day": "{value, plural, one {# dag} other {# dagar}}",
+      "minuteRange": "{low} till {value, plural, one {# minut} other {# minuter}}",
+      "hourRange": "{low} till {value, plural, one {# timme} other {# timmar}}",
+      "dayRange": "{low} till {value, plural, one {# dag} other {# dagar}}",
+      "range": "{low} till {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Domänen är inte längre verifierad för ditt konto.",
+      "expired": "Domänens ägarbevis har gått ut. Verifiera domänen igen först.",
+      "hold": "Ditt konto eller den här domänen granskas av vår missbruksavdelning, så inget nytt test kan starta förrän granskningen är avslutad.",
+      "key": "Ditt konto har ingen rapportlösenfras, så det finns inget att försegla rapporten med. Ange en först.",
+      "deletion": "Ditt konto är schemalagt för radering. Avbryt raderingen på sidan Konto först.",
+      "balance": "Krediten från den här betalningen användes till ett annat test innan det här kunde köas.",
+      "refunded": "Betalningen återbetalades innan testet kunde köas.",
+      "error": "Något gick fel hos oss när det skulle köas."
+    },
+    "testFallback": "test"
+  },
+  "tax": {
+    "vat": "{subtotal} plus {tax} moms",
+    "reverseCharge": "{subtotal}, omvänd skattskyldighet för moms",
+    "none": "{subtotal}, ingen moms debiterad"
+  },
+  "report": {
+    "untitledFinding": "Fynd utan titel",
+    "endpointMissing": "Endpoint inte registrerad",
+    "statusMissing": "status inte registrerad",
+    "noFindings": "Inga fynd registrerades för den här körningen.",
+    "threshold": "Tröskel {pct}%",
+    "noBriefings": "Inga lägesrapporter publicerades.",
+    "htmlTitle": "Förseglad bedömningsrapport | {host}",
+    "brand": "hackmywebsite.ai / demorapport",
+    "runLine": "Körning {runId}",
+    "price": "Pris",
+    "charged": "Debiterat",
+    "findings": "Fynd",
+    "progressUpdates": "Lägesrapporter",
+    "demoNote": "Demorapport från den lokala förhandsvisningen, skriven utifrån simulerade fynd. Den förseglades med din rapportnyckel och dekrypterades i din webbläsare med din lösenfras.",
+    "findingsHint": "Ögonblicksbild vid körningens slut",
+    "progressHint": "Publicerade under körningen",
+    "foot": "Genererad av den lokala förhandsvisningen av hackmywebsite.ai. En riktig bedömningsrapport skrivs och förseglas av arbetsprocessen och innehåller bevisen för varje fynd."
+  }
+}

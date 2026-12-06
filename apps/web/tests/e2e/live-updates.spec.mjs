@@ -31,8 +31,8 @@ test("14. a briefing the portal publishes at a budget threshold appears on the o
     await signIn(context, user.email);
     await page.goto(`/assessments/${runId}`);
     await expect(runStatusBadge(page)).toHaveText("RUNNING");
-    await expect(page.getByText("No briefing yet.")).toBeVisible();
-    await expect(statCard(page, "Briefings")).toContainText("0 / 1");
+    await expect(page.getByText("No progress update yet.")).toBeVisible();
+    await expect(statCard(page, "Progress updates")).toContainText("0 / 1");
     await expect(statCard(page, "Charged")).toContainText("€0.00");
     await page.evaluate(() => {
       window.__sameDocument = true;
@@ -49,7 +49,7 @@ test("14. a briefing the portal publishes at a budget threshold appears on the o
     expect(before.body.briefingsCreated, "49.95% of the price: no briefing yet").toEqual([]);
     await expect(statCard(page, "Charged"), "the spend shows without a reload").toContainText("€124.38", { timeout: 20_000 });
     await expect(page.getByText("Password reset reveals which accounts exist"), "and so does the finding").toBeVisible();
-    await expect(page.getByText("No briefing yet.")).toBeVisible();
+    await expect(page.getByText("No progress update yet.")).toBeVisible();
 
     const summary = `Two findings so far on ${domain.hostname}. The swarm is still working.`;
     const published = await worker.progress(runId, {
@@ -64,9 +64,9 @@ test("14. a briefing the portal publishes at a budget threshold appears on the o
     expect(published.body.briefingsCreated, "exactly half the budget: the briefing is published").toEqual([1]);
 
     await expect(page.getByText(summary), "the open page shows it without a reload").toBeVisible({ timeout: 20_000 });
-    await expect(page.getByText("Briefing 1 of 1", { exact: true })).toBeVisible();
-    await expect(page.getByText("Live briefing 1 of 1", { exact: true })).toBeVisible();
-    await expect(statCard(page, "Briefings")).toContainText("1 / 1");
+    await expect(page.getByText("Update 1 of 1", { exact: true })).toBeVisible();
+    await expect(page.getByText("Progress update 1 of 1", { exact: true })).toBeVisible();
+    await expect(statCard(page, "Progress updates")).toContainText("1 / 1");
     await expect(statCard(page, "Charged")).toContainText("€124.50");
     await expect(page.getByText("50% of cap")).toBeVisible();
     expect(await page.evaluate(() => window.__sameDocument), "the page updated itself: it was not reloaded").toBe(true);
@@ -77,7 +77,7 @@ test("14. a briefing the portal publishes at a budget threshold appears on the o
     expect(again.body.briefingsSent).toBe(1);
 
     await page.goto("/notifications");
-    await expect(page.getByText(`Briefing 1 ready for ${domain.hostname}`)).toHaveCount(1);
+    await expect(page.getByText(`Progress update 1 ready for ${domain.hostname}`)).toHaveCount(1);
   } finally {
     await abandonRun(runId, worker);
   }

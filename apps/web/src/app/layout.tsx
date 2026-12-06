@@ -1,30 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { directionOf } from "@/i18n/config";
+import { I18nProvider } from "@/i18n/client";
+import { messagesFor } from "@/i18n/messages";
+import { GLOBAL_CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
+import { getLocale, getT } from "@/i18n/server";
 
-export const metadata: Metadata = {
-  title: "You gotta hack yourself before they wreck yourself",
-  description:
-    "Fixed-price security tests of a site you own, run by specialist agents. Get evidence-backed findings and a sealed report only you can open.",
-  metadataBase: new URL("https://hackmywebsite.ai"),
-  openGraph: {
-    title: "You gotta hack yourself before they wreck yourself",
-    description:
-      "Agent-run security assessments at a fixed price per package, with verified ownership and a sealed report delivered by a 48-hour code.",
-    url: "https://hackmywebsite.ai",
-    siteName: "hackmywebsite.ai",
-    type: "website",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT("meta");
+  return {
+    title: t("title"),
+    description: t("description"),
+    metadataBase: new URL("https://hackmywebsite.ai"),
+    openGraph: {
+      title: t("title"),
+      description: t("ogDescription"),
+      url: "https://hackmywebsite.ai",
+      siteName: "hackmywebsite.ai",
+      type: "website",
+    },
+  };
+}
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const locale = await getLocale();
+  const t = await getT("footer");
   return (
-    <html lang="en">
+    <html lang={locale} dir={directionOf(locale)}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:wght@400;500;600;700&family=Reddit+Sans:ital,wght@0,400;0,500;1,400;1,500&family=Fira+Sans:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
         <link
@@ -33,28 +41,30 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
-        {children}
+        <I18nProvider locale={locale} messages={pickMessages(messagesFor(locale), GLOBAL_CLIENT_NAMESPACES)}>
+          {children}
+        </I18nProvider>
         <footer className="border-t border-slate-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-mono uppercase tracking-[0.14em]">hackmywebsite.ai</p>
             <p>
-              Authorized assessments only. Ownership is verified before a run starts.
+              {t("tagline")}
             </p>
             <div className="flex gap-5">
               <Link className="hover:text-slate-900" href="/pricing">
-                Pricing
+                {t("pricing")}
               </Link>
               <Link className="hover:text-slate-900" href="/start">
-                Start
+                {t("start")}
               </Link>
               <Link className="hover:text-slate-900" href="/login">
-                Sign in
+                {t("signIn")}
               </Link>
               <Link className="hover:text-slate-900" href="/abuse">
-                Report abuse
+                {t("reportAbuse")}
               </Link>
               <a className="hover:text-slate-900" href="mailto:hello@hackmywebsite.ai">
-                Contact
+                {t("contact")}
               </a>
             </div>
           </div>

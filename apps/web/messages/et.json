@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Näete meilt tulevat liiklust? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai testib veebisaite ainult omanikele, kes on tõendanud domeeni üle kontrolli. Kui meie skanner ilmub ootamatult teie logidesse, teatage sellest siin ja me peatame käivituse.",
+    "principles": {
+      "ownership": {
+        "title": "Ainult omandi tõendiga",
+        "text": "Hindame domeeni alles siis, kui selle omanik on tõendanud kontrolli: DNS-kirje, fail saidil, meta-silt, domeeni rollipostkasti saadetud kood või allkirjastatud volitus. Kontrollime seda uuesti käivituse alguses ja hoiame selle kirje iga käivituse kohta alles."
+      },
+      "disruption": {
+        "title": "Ei mingeid häireid",
+        "text": "Meie reeglid iga hindamise puhul: ei teenusetõkestust, ei koormustestimist ega midagi, mis muudab andmeid ilma omaniku selgesõnalise nõusolekuta."
+      },
+      "source": {
+        "title": "Üks äratuntav allikas",
+        "text": "Hindamised tehakse sellel lehel loetletud aadressidelt, nii et saate meid ära tunda, lubada või blokeerida."
+      }
+    },
+    "include": {
+      "ip": "Lähte-IP-aadress, mida nägite",
+      "time": "Kellaaeg koos ajavööndiga",
+      "host": "Host või URL, mida tabati",
+      "log": "Üks või kaks logirida, kui saate neid jagada"
+    },
+    "eyebrow": "Kuritarvituste osakond",
+    "title": "Näete liiklust hackmywebsite.ai-lt?",
+    "intro": "Testime veebisaite nende omanike jaoks ja nende palvel. Kui meie skanner ilmub teie logidesse ja te seda ei oodanud, andke meile teada. Saame käivituse kohe peatada, see lõpeb siis umbes kümne minuti jooksul, ja ütleme teile, millise volituse alusel see toimus.",
+    "whatToSend": "Mida meile saata",
+    "whatNext": "Mis edasi saab",
+    "step1": "Kinnitame teie sõnumi kättesaamist. Meie eesmärk on ühe tunni jooksul.",
+    "step2": "Peatame vastava käivituse või hoiame selle enne algust kinni, kuni asja uurime.",
+    "step3": "Vastame selle hosti volituskirje ja testi ajavahemikuga või kinnitame, et liiklus ei olnud meie oma.",
+    "howWeWork": "Kuidas me töötame",
+    "addresses": "Meie skanneri aadressid",
+    "rangesIntro": "Hindamisliiklus tuleb ainult nendest vahemikest. Kas tellisite testi? Lubage need oma tulemüüris või WAF-is, et hindamine ei katkeks.",
+    "range": "Vahemik",
+    "reverseDns": "Pöörd-DNS",
+    "region": "Piirkond",
+    "notSet": "määramata",
+    "noRanges": "Meie spetsiaalne skanneri vahemik avaldatakse sellel lehel enne esimese tootmishindamise algust.",
+    "ordered": "Kas tellisite selle hindamise?",
+    "orderedText": "Jälgige käivitust otse portaalis. Näete, mida agendid teevad ja millal aruanne pitseeritakse.",
+    "openPortal": "Ava portaal"
+  },
+  "languagePicker": {
+    "label": "Keel: {language}",
+    "list": "Valige keel",
+    "search": "Otsi keelt",
+    "none": "Keelt ei leitud"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Kindla hinnaga turvatestid teie oma saidile, mida teevad spetsialiseerunud agendid. Saate tõenditega leiud ja pitseeritud aruande, mida saate avada ainult teie.",
+    "ogDescription": "Agentide tehtud turvahindamised kindla paketihinnaga, kontrollitud omandiga ja pitseeritud aruandega, mis antakse üle 48 tunni koodiga."
+  },
+  "footer": {
+    "tagline": "Ainult volitatud hindamised. Omand kontrollitakse enne käivituse algust.",
+    "pricing": "Hinnad",
+    "start": "Alusta",
+    "signIn": "Logi sisse",
+    "reportAbuse": "Teata kuritarvitusest",
+    "contact": "Kontakt"
+  },
+  "siteHeader": {
+    "sampleReport": "Näidisaruanne",
+    "pricing": "Hinnad",
+    "signIn": "Logi sisse",
+    "start": "Alusta"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "töölaud",
+        "assessments": "hindamised",
+        "domains": "domeenid",
+        "wallet": "rahakott",
+        "reportKey": "aruandevõti",
+        "notifications": "teated",
+        "account": "konto"
+      },
+      "admin": "Haldus",
+      "onYourSide": "Oleme teie poolel",
+      "onYourSideBody": "Testime ainult seda, mille kohta tõendate, et see on teie oma, ja ainult teie saate aruande avada.",
+      "sampleReport": "Milline näeb välja aruanne",
+      "questions": "Küsimusi? {email}",
+      "signOut": "Logi välja",
+      "authorizedOnly": "Ainult volitatud hindamised",
+      "notifications": "Teated",
+      "new": "Uus"
+    },
+    "notifications": {
+      "eyebrow": "Teated",
+      "title": "Mis muutus.",
+      "intro": "Järjekorra uuendused, ülevaated ja aruandeteated. Kõige olulisemad sõnumid lähevad ka teie konto e-postile. Üleandmiskoodi ei näidata siin kunagi: see tuleb ainult e-postiga.",
+      "markAllRead": "Märgi kõik loetuks",
+      "explainer": {
+        "title": "Millest me teid teavitame",
+        "queuedTitle": "Järjekorras",
+        "queuedText": "Teie koht järjekorras ja hinnanguline algus kohe, kui panete käivituse järjekorda.",
+        "startedTitle": "Käivitus algas",
+        "startedText": "Töötaja võttis teie hindamise ette. Sellest hetkest saate parve otse jälgida.",
+        "progressTitle": "Edenemise ülevaade on valmis",
+        "progressText": "Lühike esialgne ülevaade iga kord, kui eelarve ületab läve.",
+        "reportTitle": "Aruanne on valmis",
+        "reportText": "Teie pitseeritud aruanne ootab. 48 tunni kood selle avamiseks tuleb e-postiga.",
+        "note": "Kuulete meist ka siis, kui käivitus ebaõnnestub, lõpeb ilma kasutatava tulemuseta või tühistatakse, ja siis, kui see ei saa alata, sest domeen tuleb uuesti kontrollida või aruande parool puudub."
+      },
+      "emptyTitle": "Veel midagi pole",
+      "emptyText": "Teavitame teid, kui käivitus algab või edenemise ülevaade on valmis."
+    },
+    "reportKey": {
+      "eyebrow": "Juurdepääs aruandele",
+      "title": "Teie aruandevõti.",
+      "intro": "Iga lõpparuanne krüpteeritakse selle võtmega enne, kui portaal selle salvestab, ja dekrüpteeritakse ainult teie brauseris. Portaal hoiab pitseeritud aruannet ja teie võtit lukustatud kujul. See ei hoia teie parooli.",
+      "explainer": {
+        "title": "Miks parool ja mida see kaitseb",
+        "makeTitle": "Teie brauser loob võtme",
+        "makeText": "Võtmepaar luuakse selles seadmes. Privaatne pool ei lahku sealt kunagi krüpteerimata kujul.",
+        "lockTitle": "Lukustatud teie parooliga",
+        "lockText": "Enne salvestamist krüpteeritakse privaatvõti parooliga, mida teate ainult teie.",
+        "staffTitle": "Töötajad ei saa aruannet avada",
+        "staffText": "Lõpparuanne pitseeritakse teie võtmega. Töötajad ja tugi saavad pitseeritud faili käsitseda, mitte lugeda.",
+        "note": "Pitseeritud aruanne on täielik aruanne koos tõenditega. Lühikesed otseleiud ja edenemise ülevaated, mida näete käivituse lehel, ei ole pitseeritud: portaal salvestab need, et neid teile näidata. Parooli lähtestamist ei ole. Kui kaotate selle, jäävad selle võtmega pitseeritud aruanded suletuks ja saate võtme tulevaste aruannete jaoks asendada."
+      },
+      "dashboard": "Töölaud",
+      "assessments": "Hindamised",
+      "setup": {
+        "strengthEmpty": "Vähemalt 12 märki. Kõige paremini sobivad mõned omavahel seosetud sõnad.",
+        "placeholderFirst": "Vähemalt 12 märki",
+        "placeholderSecond": "Sama parool",
+        "noMatch": "Kaks parooli ei ühti.",
+        "noWebCrypto": "See brauser ei toeta WebCryptot. Kasutage ajakohast brauserit HTTPS-i kaudu.",
+        "alreadyConfigured": "Sellel kontol on juba aruandevõti ({keyId}), mis loodi teises vahekaardis või teises seadmes. Äsja sisestatud parooli ei salvestatud. Kasutage selle võtme parooli või asendage võti allpool.",
+        "couldNotSave": "Aruandevõtit ei saanud salvestada.",
+        "couldNotCreate": "Aruandevõtit ei saanud luua.",
+        "createTitle": "Looge oma aruande parool",
+        "createIntro": "Brauser loob võtmepaari. Privaatvõti krüpteeritakse teie parooliga enne, kui see seadmest lahkub. Server saab krüpteeritud võtit salvestada, kuid ei saa aruannet avada.",
+        "passphrase": "Parool",
+        "repeatPassphrase": "Korrake parooli",
+        "noReset": "Parooli lähtestamist ei ole. Kui kaotate selle, jäävad selle võtmega pitseeritud aruanded suletuks. Hoidke seda paroolihalduris ja laadige pärast seda sammu alla taastekomplekt: komplekti ja parooliga saate aruande avada mis tahes seadmes.",
+        "generating": "Võtme loomine...",
+        "create": "Loo aruandevõti",
+        "readyTitle": "Aruandevõti on valmis",
+        "readyText": "Selle konto uued lõpparuanded pitseeritakse selle võtmega. Hoidke oma parool turvaliselt. Me ei saa seda taastada.",
+        "keyId": "võtme ID {keyId}",
+        "created": "Loodud {date} · sellega on pitseeritud {count, plural, one {# aruanne} other {# aruannet}}",
+        "downloadKit": "Laadi alla taastekomplekt",
+        "kitText": "Taastekomplekt sisaldab krüpteeritud privaatvõtit ja selle seadeid. See ei sisalda teie parooli. Komplekti ja parooliga saate aruande avada seadmes, kus te pole sisse logitud. Hoidke neid kahte eraldi.",
+        "earlierTitle": "Varasemad võtmed",
+        "earlierText": "Varasema võtmega pitseeritud aruanded avanevad endiselt selle võtme parooliga. Nende võtmetega ei pitseerita enam midagi.",
+        "replaced": "Asendatud {date} · sellega on pitseeritud {count, plural, one {# aruanne} other {# aruannet}}",
+        "kitFor": "Komplekt võtmele {keyId}",
+        "wasReplaced": "Aruandevõti asendati. Uued aruanded pitseeritakse võtmega {newKeyId}. Varem pitseeritud aruanded jäävad pitseerituks võtmega {oldKeyId} ja avanevad selle parooliga. Laadige uus taastekomplekt kohe alla.",
+        "kitCurrent": "See komplekt kuulub teie praegusele võtmele ({keyId}).",
+        "kitEarlier": "See komplekt kuulub selle konto varasemale võtmele ({keyId}).",
+        "kitOther": "See komplekt on võtme {keyId} jaoks, mis ei ole selle konto võti.",
+        "fileUnreadable": "Seda faili ei saanud lugeda.",
+        "typeToCheck": "Sisestage parool, mida soovite kontrollida.",
+        "checkOk": "Õige. See parool avab võtme {keyId}.",
+        "checkWrong": "See ei ole võtme {keyId} parool.",
+        "checkFailed": "Kontrolli ei saanud selles brauseris käivitada.",
+        "checkTitle": "Kontrollige oma parooli või taastekomplekti",
+        "checkIntro": "Veenduge, et teate parooli veel enne, kui seda vajate. Kontroll toimub selles brauseris: midagi ei saadeta ja taastekomplekti faili ei laadita üles.",
+        "checkPassphrase": "Kontrollitav parool",
+        "checkKit": "Kontrollitav taastekomplekt (valikuline)",
+        "checking": "Kontrollimine...",
+        "checkButton": "Kontrolli parooli",
+        "tickBox": "Märkige kast, et kinnitada, et mõistate, mis juhtub praeguse võtmega pitseeritud aruannetega.",
+        "couldNotReplace": "Aruandevõtit ei saanud asendada.",
+        "replaceTitle": "Kaotasite parooli? Asendage aruandevõti",
+        "replaceText1": "Uus võti uue parooliga võtab nüüdsest üle iga aruande. Praegune võti ({keyId}) võetakse kasutuselt ja jääb varasemate võtmete alla nähtavaks.",
+        "replaceText2": "Praeguse võtmega juba pitseeritud aruanded ({count}) ei liigu uuele võtmele. Need avanevad ainult praeguse võtme parooliga. Kui see parool on kadunud, jäävad need aruanded suletuks: keegi ei saa seda lähtestada, ka meie mitte.",
+        "activeRuns": "Teil on {count, plural, one {# hindamine} other {# hindamist}} järjekorras või töös. Nende aruanded pitseeritakse võtmega, mis on käivituse lõppedes praegune.",
+        "newPassphrase": "Uus parool",
+        "repeatNewPassphrase": "Korrake uut parooli",
+        "understand": "Mõistan, et praeguse võtmega pitseeritud aruandeid ei saa uue parooliga avada.",
+        "replaceButton": "Asenda aruandevõti",
+        "strength": {
+          "label": {
+            "0": "Liiga nõrk",
+            "1": "Vastuvõetav",
+            "2": "Hea",
+            "3": "Tugev"
+          },
+          "hint": {
+            "short": "Kasutage vähemalt 12 märki. Pikem fraas on parem.",
+            "repetitive": "Liiga korduv. Kasutage mitut erinevat sõna.",
+            "pattern": "See kordab üht lühikest mustrit. Kasutage mitut erinevat sõna.",
+            "guessable": "Liiga kergesti arvatav. Kasutage tavalise sõna ja numbrite asemel mõnda omavahel mitteseotud sõna.",
+            "sequence": "See on klaviatuuri- või loendusjada. Kasutage mitut erinevat sõna.",
+            "more": "Lisage rohkem märke või veel üks sõna.",
+            "acceptable": "Sobib. Üks sõna veel teeb selle palju tugevamaks.",
+            "good": "Hea pikkus. Hoidke seda paroolihalduris.",
+            "strong": "Tugev parool. Hoidke seda paroolihalduris."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Saatsime uuele aadressile kinnituslingi. Avage see, et kinnitada, et aadress on teie oma.",
+        "emailCancelled": "Teie sisselogimisaadressi muutmine on tühistatud. Midagi ei muudetud.",
+        "deleteRequested": "Teie konto on kustutamiseks ajastatud. Saatsime kuupäeva teie aadressile.",
+        "deleteCancelled": "Kustutamine on tühistatud. Teie konto jääb nii, nagu see on."
+      },
+      "errors": {
+        "emailInvalid": "Sisestage kehtiv e-posti aadress.",
+        "emailSame": "See on juba teie konto sisselogimisaadress.",
+        "emailStaffAccount": "See on töötaja konto. Selle aadress järgib töötajate nimekirju ja seda siin ei muudeta.",
+        "emailLimit": "Viimase 24 tunni jooksul küsiti liiga palju aadressimuudatusi. Proovige homme uuesti.",
+        "emailNoAddress": "Teie kontol ei ole muudetavat aadressi.",
+        "emailUndeliverable": "Me ei saada sellele aadressile kirju: varasemad kirjad tulid tagasi või märgiti soovimatuks. Valige teine aadress.",
+        "emailNone": "Tühistatavat aadressimuudatust ei ole.",
+        "emailClosing": "Teie konto on kustutamiseks ajastatud, seega selle aadressi ei muudeta. Tühistage esmalt kustutamine.",
+        "deleteConfirm": "Märkige esmalt kast.",
+        "deleteStaffAccount": "See on töötaja konto. See eemaldatakse töötajate nimekirjadest, mitte ei kustutata siin.",
+        "deleteFailed": "Kustutamist ei saanud ajastada. Proovige hetke pärast uuesti.",
+        "deleteNone": "Tühistatavat kustutamist ei ole."
+      },
+      "waiting": {
+        "newTitle": "Ootame teie uut aadressi",
+        "newText": "Saatsime kinnituslingi aadressile {newEmail}. Avage see, et kinnitada, et aadress on teie oma. Link töötab {hours} tundi.",
+        "oldTitle": "Ootame teie praegust aadressi",
+        "oldText": "Meie töötajad registreerisid muudatuse aadressile {newEmail} ja uus aadress on kinnitatud. Kinnitage muudatus lingiga, mille saatsime aadressile {oldEmail}.",
+        "bothTitle": "Ootame mõlemat aadressi",
+        "bothText": "Meie töötajad registreerisid muudatuse aadressile {newEmail}. Kinnitage see lingiga, mille saatsime aadressile {oldEmail}, ja kinnitage uus aadress lingiga, mille sinna saatsime.",
+        "readyTitle": "Ootame meie töötajaid",
+        "readyText": "Mõlemad aadressid on kinnitatud. Järgmisena viivad meie töötajad muudatuse lõpule. Kui see on tehtud, saate kirja mõlemale aadressile."
+      },
+      "eyebrow": "Konto",
+      "title": "Teie konto.",
+      "intro": "Aadress, millega sisse logite ja kuhu lähevad sisselogimislingid, teated ja aruandekoodid, ning teie konto kustutamine.",
+      "signInAddress": "Sisselogimisaadress",
+      "youSignInWith": "Logite sisse aadressiga",
+      "closingAddress": "Teie konto on kustutamiseks ajastatud, seega selle aadressi ei muudeta. Selle muutmiseks tühistage allpool kustutamine.",
+      "lapsesOn": "Kui seda ei viida lõpule, aegub taotlus {date}.",
+      "cancelChange": "Tühista muudatus",
+      "lapsed": "Teie taotlus muuta aadress aadressiks {newEmail} aegus enne lõpuleviimist. Küsige allpool uuesti, kui vajate muudatust endiselt.",
+      "useAnother": "Kasuta selle asemel teist aadressi",
+      "newAddress": "Uus sisselogimisaadress",
+      "sendLink": "Saada kinnituslink",
+      "rules": {
+        "link": "Saadame uuele aadressile lingi. Selle avamine ja nupu Kinnita vajutamine tõendab, et aadress on teie oma. Link töötab {hours} tundi.",
+        "replaces": "Uus aadress asendab varem küsitud muudatuse ja selle link lakkab töötamast.",
+        "staff": "Seejärel viivad meie töötajad muudatuse lõpule. Kuni selleni ei muutu midagi ja logite sisse nagu varem.",
+        "sessions": "Kui see on tehtud, lõpevad kõik teie konto seansid ja logite uuesti sisse uue aadressiga. Teie saldo, domeenid, käivitused, aruanded ja arved jäävad kontole.",
+        "invoices": "Väljastatud arved ei muutu. Teie järgmine laadimine kasutab kassas sisestatud arveldusandmeid."
+      },
+      "deleteTitle": "Kustuta konto",
+      "completing": "Teie kontot kustutatakse praegu.",
+      "scheduled": "Teie konto on ajastatud kustutamiseks {date}. Tühistamiseks logige enne seda sisse.",
+      "untilThen": "Kuni selleni ei kustutata midagi ning uued hindamised ja laadimised on peatatud. Meie töötajad kontrollivad avatud käivitusi, kuritarvitusjuhtumeid ja arveid ning otsustavad kasutamata krediidi üle. Laadige enne seda kuupäeva alla aruanded, mida soovite alles hoida.",
+      "cancelDeletion": "Tühista kustutamine",
+      "deletedAfter": "Teie konto kustutatakse {days} päeva pärast taotlust. Kuni selleni ei kustutata midagi ja saate siin tühistada.",
+      "beforeDeletion": "Enne kustutamist kontrollivad meie töötajad avatud käivitusi, kuritarvitusjuhtumeid ja arveid ning otsustavad kasutamata krediidi üle: ostetud krediit summas {amount} või rohkem läheb tagasi teie kaardile, kui ühtegi kuritarvitusjuhtumit pole avatud, muidu see kaob.",
+      "deleted": "Kustutatakse: teie domeenid, käivitused, aruanded ja aruandevõtmed ning teie konto isikuandmed. Laadige esmalt alla aruanded, mida soovite alles hoida.",
+      "kept": "Säilitatakse: arved, kreeditarved ja pearaamat {taxYears} aastat maksuseaduse tõttu ning turvakirjed, nagu omandi tõendid ja käivituste volitused, {securityYears} aastat.",
+      "confirmDelete": "Soovin, et mu konto kustutataks."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Sisestage summa vähemalt 50 €.",
+        "max": "Üks laadimine võib olla kõige rohkem 100 000 €.",
+        "rate": "Liiga palju laadimiskatseid. Proovige mõne minuti pärast uuesti.",
+        "payments": "Maksed ei ole praegu saadaval. Midagi ei võetud.",
+        "checkout": "Me ei saanud kassat avada. Midagi ei võetud. Proovige hetke pärast uuesti.",
+        "deletion": "Teie konto on kustutamiseks ajastatud, seega krediiti lisada ei saa. Krediidi lisamiseks tühistage kustutamine oma kontolehel.",
+        "generic": "See ei õnnestunud. Midagi ei võetud."
+      },
+      "banner": {
+        "added": "Saldo lisatud. Saate nüüd hindamist alustada.",
+        "cancelled": "Makse tühistati. Midagi ei võetud.",
+        "stillWaiting": "Ootame endiselt, et makseteenuse pakkuja selle makse kinnitaks. Saate teate kohe, kui saldo on lisatud. Enne seda ei lisata midagi.",
+        "confirming": "Kinnitame teie makset makseteenuse pakkujaga. See leht värskendub ise.",
+        "failed": "Seda makset ei viidud lõpule. Teie saldole ei lisatud midagi."
+      },
+      "providerDev": "Arendusmakse on lubatud.",
+      "providerStripe": "Turvaline makse Stripe'i kaudu.",
+      "providerNone": "Maksed ei ole praegu saadaval.",
+      "eyebrow": "Rahakott",
+      "title": "Teie saldo.",
+      "intro": "Laadige saldot ja alustage teste sellest. Igal testil on kindel hind. Teie saldol on ka see, mis tagasi tuleb: krediit puhtast tulemusest ja see, mida peatatud või osaline käivitus ei kasutanud. Kui teie saldo ei kata testi hinda, maksate selle eest kassas. Iga allpool olev krediidipartii näitab oma aegumiskuupäeva.",
+      "explainer": {
+        "title": "Kuhu teie raha läheb",
+        "payTitle": "Maksa testi kohta",
+        "payText": "Valige pakett jaotises Uus hindamine. Kui teie saldo ei kata selle hinda, maksate selle testi eest kassas, ilma käibemaksuta, ja see saab oma arve.",
+        "holdTitle": "Broneering",
+        "holdText": "Kui käivitus pannakse järjekorda, broneeritakse selle paketi hind. Käivitus ei saa kunagi maksta rohkem.",
+        "releaseTitle": "Vabastamine",
+        "releaseText": "Kui käivitus lõpeb, vabastatakse broneering ja võetakse tasu: lõpetatud käivituse eest hind, osalise või teie peatatud käivituse eest tehtud töö. Meie poolel ebaõnnestunud käivitus ei maksa midagi.",
+        "cleanTitle": "Puhas tulemus",
+        "cleanText": "Kui käivitus tuleb tagasi puhtana, jätame endale väiksema summa tasust ja 50 €-st ning kanname ülejäänu teie saldole tagasi. Üle 250 € krediiti kontrollib meie meeskond enne lisamist.",
+        "cleanRuleTitle": "Mis loetakse puhtaks.",
+        "cleanRule": "Käivitus lõpeb pitseeritud aruandega, katvus on täielik, ühtegi keskmise või kõrgema raskusastmega leidu ei kinnitata ja ühtegi kõrge või kriitilise raskusastmega leidu ei kahtlustata. Tundmatu raskusastmega leid loetakse keskmiseks ja tundmatu olekuga leid kinnitatuks.",
+        "topupTitle": "Laadimine.",
+        "topup": "Laadimine on valikuline: lisage krediiti alates 50 €-st, ilma käibemaksuta, ja testid algavad sellest. Iga laadimist saab kasutada 42 päeva. Mis sellest pärast seda alles jääb, aegub.",
+        "expiryTitle": "Millal krediit aegub.",
+        "expiry": "Krediit aegub 42 päeva pärast lisamist ja tasu kasutab esmalt krediiti, mis aegub kõige varem. Järjekorras või töös oleva käivituse jaoks broneeritud krediit ei aegu enne, kui see käivitus on arveldatud. Mis broneeringust tagasi tuleb, kui selle 42 päeva on möödas või lõpevad 7 päeva jooksul, kehtib 7 päeva pärast käivituse lõppu, ja saate selle kuupäevaga teate. Muu krediidi kohta saate meeldetuletuse 12 ja 4 päeva enne aegumist."
+      },
+      "underReview": "Puhta tulemuse krediiti summas {amount} kontrollib meie meeskond. Saate teate, kui otsus on tehtud.",
+      "availableNow": "Praegu saadaval",
+      "balance": "Saldo {amount}",
+      "held": "Broneeritud {amount}",
+      "choosePackage": "Valige pakett",
+      "payWhenStart": "Test algab teie saldost, kui saldo katab hinna. Muidu maksate selle eest kassas.",
+      "topupOptional": "Laadimine, valikuline",
+      "vatNote": "Summad on ilma käibemaksuta. Kui kohaldub käibemaks, lisab Stripe selle kassas ja teie saldo saab valitud summa.",
+      "add": "Lisa {amount}",
+      "customAmount": "Muu summa (EUR)",
+      "customAmountVat": "Muu summa (EUR), ilma käibemaksuta",
+      "addBalance": "Lisa saldot",
+      "minimum": "Miinimum {amount}.",
+      "stripeInvoiceNote": "Stripe väljastab iga makse kohta arve, olgu see test või laadimine, mis on loetletud jaotises Arved. Ettevõte saab kassas sisestada oma käibemaksukohustuslase numbri.",
+      "creditLots": "Krediidipartiid",
+      "expiryLabel": "Aegub 42 päevaga",
+      "allUsed": "Kogu krediit on ära kasutatud.",
+      "noLots": "Krediidipartiisid veel pole.",
+      "left": "{amount} alles",
+      "keptLot": "tuli tagasi käivitusest, kehtib sellest 7 päeva",
+      "fromAmount": "summast {amount}",
+      "expires": "aegub {date}",
+      "pastDate": "tähtaeg möödunud alates {date}",
+      "keptForRun": "hoitud teie aktiivse käivituse jaoks",
+      "daysLeft": "{count, plural, one {# päev} other {# päeva}} jäänud",
+      "ledgerTitle": "Pearaamat",
+      "entries": "{count, plural, one {# kanne} other {# kannet}}, uusimad eespool",
+      "noTransactions": "Tehinguid veel pole.",
+      "noEntriesPage": "Sellel lehel pole kandeid.",
+      "runFor": "käivitus hostile {host}",
+      "availableAfter": "saadaval pärast: {amount}",
+      "ledgerPages": "Pearaamatu lehed",
+      "page": "Leht {page} / {pages}",
+      "newer": "Uuemad",
+      "older": "Vanemad",
+      "questionsTitle": "Küsimusi tasu kohta?",
+      "questionsBefore": "Iga makse, laadimine, broneering, vabastamine, tasu ja tagasimakse on pearaamatus koos lingiga oma käivitusele. Summad annavad kokku saadaoleva saldo. Kui midagi ei klapi, kirjutage aadressile",
+      "questionsAfter": "ja vaatame selle koos teiega üle.",
+      "paymentHistory": "Maksete ajalugu",
+      "noPayments": "Makseid veel pole.",
+      "receipt": "Kviitung",
+      "finishPayment": "Lõpeta makse",
+      "invoicesTitle": "Arved",
+      "invoicesIntro": "Stripe väljastab iga kaardimakse kohta arve, ühe testi või laadimise kohta, ja iga kaardile tehtud tagasimakse kohta kreeditarve. Kogusumma sisaldab käibemaksu, kui see kohaldub; teie saldo näitab summat ilma selleta.",
+      "noInvoices": "Arveid veel pole.",
+      "viewInvoice": "Vaata arvet {number}",
+      "view": "Vaata",
+      "pdfInvoice": "Arve {number} PDF",
+      "creditNote": "Kreeditarve, {date} · {tax}, tagasi teie kaardile",
+      "pdfCreditNote": "Kreeditarve {number} PDF",
+      "ledger": {
+        "paymentFor": "Makse: {test}",
+        "topupDev": "Laadimine kohaliku arenduspakkujaga",
+        "topup": "Laadimine",
+        "hold": "Hind broneeritud käivituse jaoks",
+        "releaseGrace": "Broneering vabastatud: {amount} sellest kehtib kuni {date}",
+        "release": "Broneering vabastatud",
+        "chargeStopped": "Tasu enne käivituse peatamist tehtud töö eest",
+        "charge": "Tasu käivituse eest",
+        "clean": "Puhas tulemus: tasu kanti tagasi",
+        "expiry": "Kasutamata krediit aegus 42 päeva järel",
+        "refundDispute": "Võetud kaardivaidluse tõttu",
+        "refundProvider": "Makseteenuse pakkuja tagastas teie kaardile",
+        "refundRemoved": "Kasutamata krediit eemaldatud",
+        "refund": "Tagastatud teie kaardile",
+        "refundFailed": "Tagasimakset ei saanud saata: krediit tagastati",
+        "disputeWon": "Kaardivaidlus suleti teie kasuks: krediit tagastati",
+        "adjustmentReason": "Toe korrigeerimine: {reason}",
+        "adjustment": "Toe korrigeerimine",
+        "payment": {
+          "partlyRefunded": "Makstud, osaliselt tagastatud",
+          "paid": "Makstud",
+          "refunded": "Tagastatud",
+          "pending": "Veel maksmata",
+          "cancelled": "Tühistatud",
+          "expired": "Aegunud, maksmata",
+          "notCompleted": "Lõpetamata"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Sisestage summa vähemalt {min}.",
+        "errorMax": "Üks laadimine võib olla kõige rohkem {max}.",
+        "cleanText": "Kui käivitus tuleb tagasi puhtana, jätame endale väiksema summa tasust ja summast {keep} ning kanname ülejäänu tagasi teie saldole. Üle {review} krediidi kontrollib meie meeskond enne lisamist.",
+        "topup": "Laadimine on vabatahtlik: lisage krediiti alates {min} ilma käibemaksuta ja testid kasutavad seda. Iga laadimist saab kasutada 42 päeva. Mis sellest pärast seda alles on, aegub."
+      },
+      "lotSource": {
+        "stripe": "Kaardimakse",
+        "dev": "Dev",
+        "mock": "Test",
+        "clean_credit": "Krediit puhta tulemuse eest",
+        "refund_reversal": "Tagasimakse tühistatud",
+        "dispute_won": "Vaidlus võidetud",
+        "adjustment": "Korrigeerimine"
+      },
+      "entryKind": {
+        "TOPUP": "Laadimine",
+        "HOLD": "Broneering",
+        "CHARGE": "Mahaarvamine",
+        "RELEASE": "Vabastamine",
+        "CLEAN_CREDIT": "Krediit puhta tulemuse eest",
+        "REFUND": "Tagasimakse",
+        "EXPIRY": "Aegumine",
+        "ADJUSTMENT": "Korrigeerimine"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Sisestage domeeninimi, näiteks example.com.",
+        "invalid": "See ei ole kehtiv domeeninimi. Sisestage see kujul example.com.",
+        "port": "Sisestage domeen ilma pordita. Hindamised kasutavad HTTPS-i standardpordil.",
+        "ip": "IP-aadresse ei aktsepteerita. Sisestage domeeninimi.",
+        "single-label": "Sisestage täielik domeeninimi, näiteks example.com.",
+        "local": "Kohalikke ja sisemisi nimesid ei aktsepteerita. Sisestage avalik domeen.",
+        "suffix": "See on avalik järelliide, mida jagavad paljud saidid, mitte teie oma domeen. Sisestage oma domeen.",
+        "government": "Valitsus- ja sõjaväedomeene ei aktsepteerita.",
+        "too-long": "See hostinimi on liiga pikk.",
+        "private": "See host osutab privaatsele või reserveeritud aadressile. Kontrollida ja testida saab ainult avalikul aadressil olevaid saite. Suunake domeen ja selle www-kuju avalikule aadressile ja proovige uuesti.",
+        "limit": "See konto on jõudnud 50 domeeni piirini. Ruumi tegemiseks eemaldage domeen, mida te enam ei vaja.",
+        "limit-rows": "See konto on lisanud ja eemaldanud liiga palju domeene. Võtke ühendust toega ja me teeme ruumi.",
+        "in-use": "Sellel domeenil on hindamine, mis on järjekorras, töös või ootel. Tühistage see või oodake, kuni see lõpeb, seejärel eemaldage domeen.",
+        "domain": "Seda domeeni pole teie kontol.",
+        "method": "See kontrollimisviis ei ole saadaval.",
+        "host": "Seda hostinime enam ei aktsepteerita. Võtke ühendust toega, kui arvate, et see on vale.",
+        "rate": "Liiga palju katseid lühikese aja jooksul. Oodake mõni minut ja proovige uuesti.",
+        "lookup": "Me ei saanud seda praegu DNS-ist otsida. Midagi ei otsustatud. Proovige minuti pärast uuesti.",
+        "no-address": "Sellel hostil ei ole DNS-is aadressi, seega pole saiti, mida kontrollida. Kasutage selle asemel DNS-kirjet või rollipostkasti.",
+        "https-refused": "Me ei saanud saidiga HTTPS-i kaudu ühendust, ei domeenil ega selle www-kujul. Fail ja meta-silt vajavad saiti, mis vastab HTTPS-i kaudu kehtiva sertifikaadiga. Kui saidil pole HTTPS-i, kasutage DNS-kirjet.",
+        "https-timeout": "Sait ei vastanud HTTPS-i kaudu õigel ajal, ei domeenil ega selle www-kujul. Kui saidil pole HTTPS-i või tulemüür ei lase meie päringut läbi, kasutage DNS-kirjet.",
+        "unreachable": "Me ei jõudnud saidini HTTPS-i kaudu. Kui saidil pole HTTPS-i, kasutage DNS-kirjet.",
+        "tls": "Saidi HTTPS-sertifikaati ei aktsepteeritud, seega ei saanud me seda kontrollida. Parandage sertifikaat või kasutage DNS-kirjet.",
+        "redirect": "Sait suunab ümber aadressile, mida me ei järgi. Järgime ainult ümbersuunamisi samale hostile või selle www-kujule, HTTPS-i kaudu standardpordil.",
+        "redirect-insecure": "Sait suunab ümber aadressile ilma HTTPS-ita. Järgime ainult ümbersuunamisi, mis jäävad HTTPS-i peale.",
+        "redirect-many": "Sait suunab ümber rohkem kui kolm korda järjest. Me peatume seal.",
+        "redirect-bad": "Sait vastas ümbersuunamisega, mis ei nimeta loetavat aadressi.",
+        "server": "Sait vastas serveriveaga. Midagi ei otsustatud. Proovige minuti pärast uuesti.",
+        "dns-missing": "Me ei leidnud sellel nimel veel TXT-kirjet. DNS-muudatused võivad aega võtta. Väärtus jääb samaks, seega saate hiljem uuesti kontrollida.",
+        "dns-mismatch": "Sellel nimel on TXT-kirje, kuid mitte teie väärtusega. Kopeerige väärtus täpselt nii, nagu näidatud.",
+        "file-blocked": "Sait keeldus meie failipäringust. Tõenäoliselt tõrjub meid tulemüür või robotikaitse. Laske meie päring läbi või kasutage DNS-kirjet.",
+        "file-missing": "Sait vastas, et sellel aadressil faili pole. See peab olema serveeritud HTTPS-i kaudu olekuga 200.",
+        "file-status": "Sait ei vastanud meie failipäringule olekuga 200.",
+        "file-mismatch": "Leidsime faili, kuid teie väärtust pole selles eraldi real.",
+        "meta-blocked": "Sait keeldus meie avalehe päringust. Tõenäoliselt tõrjub meid tulemüür või robotikaitse. Laske meie päring läbi või kasutage DNS-kirjet.",
+        "meta-status": "Avaleht ei vastanud olekuga 200.",
+        "meta-missing": "Me ei leidnud avalehe päisest hackmywebsite-verification meta-silti.",
+        "meta-mismatch": "Leidsime meta-sildi, kuid selle sisu ei ole teie väärtus.",
+        "mailbox-invalid": "Sisestage üks postkasti aadress, näiteks security@ ja seejärel teie domeen.",
+        "mailbox-role": "Kood saab minna ainult rollipostkasti: admin, administrator, hostmaster, postmaster, webmaster, security või abuse.",
+        "mailbox-host": "Postkast peab olema täpselt selles domeenis.",
+        "mailbox-suppressed": "Me ei saa sellele postkastile kirjutada: varasem kiri sellele tuli tagasi või märgiti soovimatuks. Valige teine rollipostkast või teine viis.",
+        "mailbox-provider": "Rollipostkast ei ole selle domeeni jaoks saadaval. See kuulub e-posti pakkujale, kus postkast nagu admin@ võib kuuluda ükskõik kellele. Kasutage DNS-kirjet, faili saidil, meta-silti või allkirjastatud volitust.",
+        "busy": "Seda domeeni muudeti samal hetkel, seega koodi ei saadetud. Proovige uuesti.",
+        "send-cap": "Küsisite viimase tunni jooksul selle domeeni jaoks mitu koodi. Oodake enne uue küsimist.",
+        "host-cap": "Selle domeeni jaoks küsiti liiga palju koode. Proovige hiljem uuesti.",
+        "code-format": "Sisestage kirjas olnud kaheksa numbrit.",
+        "no-code": "Selle domeeni jaoks pole avatud koodi. Küsige uus.",
+        "code-expired": "See kood on aegunud. Küsige uus.",
+        "code-wrong": "See kood ei ole õige.",
+        "code-locked": "Liiga palju valesid koode. See kood on lukustatud. Küsige uus.",
+        "code-wrong-paused": "See kood ei ole õige. Selle domeeni jaoks sisestati liiga palju valesid koode, seega postkastikoodid on peatatud.",
+        "mailbox-paused": "Koodi ei saadetud: selle domeeni postkastikoodid on peatatud.",
+        "code-paused": "Seda koodi ei kontrollitud: selle domeeni postkastikoodid on peatatud.",
+        "mailbox-off": "Koodi ei saadetud: selle domeeni postkastikoodid on välja lülitatud.",
+        "code-off": "Seda koodi ei kontrollitud: selle domeeni postkastikoodid on välja lülitatud.",
+        "mailbox-owner": "Postkastikoode saab välja või sisse lülitada ainult selle domeeni kontrollitud omanik või meie töötajad.",
+        "mailbox-staff-off": "Meie töötajad lülitasid selle domeeni postkastikoodid välja. Nende uuesti sisselülitamiseks võtke ühendust toega.",
+        "open": "Selle domeeni allkirjastatud volitus ootab juba ülevaatust.",
+        "cap": "Selle domeeni jaoks laaditi täna üles mitu dokumenti. Proovige homme uuesti.",
+        "confirm": "Märkige kast, et kinnitada, et allkirjastaja võib testimist volitada.",
+        "doc-missing": "Valige üleslaaditav allkirjastatud dokument.",
+        "doc-size": "Dokument on suurem kui 10 MB.",
+        "doc-type": "Laadige allkirjastatud dokument üles PDF-, PNG- või JPG-failina.",
+        "signer-name": "Sisestage allkirjastaja täisnimi.",
+        "signer-title": "Sisestage allkirjastaja ametinimetus.",
+        "signer-organisation": "Sisestage organisatsioon, mille nimel allkirjastaja allkirjastab.",
+        "signer-email": "Sisestage allkirjastaja üks töö e-posti aadress.",
+        "signer-phone": "Sisestage allkirjastaja telefoninumber, numbrid koos valikulise + märgiga ees.",
+        "upload": "Üleslaadimist ei saanud lugeda. Proovige uuesti.",
+        "origin": "See päring ei tulnud sellelt saidilt.",
+        "generic": "See ei õnnestunud. Proovige uuesti."
+      },
+      "notices": {
+        "added": "Domeen lisatud. Valige, kuidas soovite kontrolli tõendada.",
+        "exists": "See domeen on juba teie kontol.",
+        "verified": "Domeen kontrollitud. Saate selle valida uues hindamises.",
+        "verified-resumed": "Domeen kontrollitud. Iga hindamine, mis seda tõendit ootas, on tagasi järjekorras oma vanal kohal.",
+        "sent": "Kood on teel. See aegub 15 minuti pärast.",
+        "queued": "Kood on järjekorras, kuid meie e-posti pakkuja ei ole seda veel vastu võtnud. Kui see paari minuti jooksul ei saabu, küsige uus.",
+        "submitted": "Dokument kätte saadud. Meie töötajad vaatavad selle üle ja saate teate ning kirja, kui otsus on tehtud.",
+        "switched-off": "Selle domeeni postkastikoodid on välja lülitatud. Keegi ei saa selle jaoks koodi, mitte üheski kontos, kuni lülitate need uuesti sisse.",
+        "switched-on": "Selle domeeni postkastikoodid on uuesti sisse lülitatud.",
+        "removed": "Domeen eemaldatud. Hoiame alles selle omandi tõendid ja varasemate hindamiste volituskirjed. Saate selle igal ajal uuesti lisada."
+      },
+      "methods": {
+        "dns": "DNS-kirje",
+        "file": "Fail saidil",
+        "meta": "Meta-silt",
+        "email": "Rollipostkast",
+        "manual": "Allkirjastatud volitus",
+        "dev": "Kohalik arendus",
+        "unknown": "Tundmatu viis"
+      },
+      "phrases": {
+        "dns": "DNS-kirjega",
+        "file": "saidil oleva failiga",
+        "meta": "meta-sildiga",
+        "email": "rollipostkastiga",
+        "manual": "allkirjastatud volitusega",
+        "dev": "kohaliku arenduse lülitiga",
+        "unknown": "tundmatu viisiga"
+      },
+      "state": {
+        "verified": "Kontrollitud",
+        "pending": "Kontrollimata",
+        "review": "Ülevaatusel",
+        "rejected": "Tagasi lükatud",
+        "expired": "Aegunud",
+        "revoked": "Tühistatud",
+        "removed": "Eemaldatud"
+      },
+      "eyebrow": "Omand",
+      "title": "Teie domeenid.",
+      "intro": "Testime ainult seda, mille kohta tõendate, et see on teie oma. Tõendage domeeni üle kontrolli üks kord DNS-kirje, saidil oleva faili, meta-sildi, rollipostkasti või allkirjastatud volitusega. Tõend kehtib 90 päeva.",
+      "explainer": {
+        "title": "Viis viisi kontrolli tõendamiseks",
+        "dns": "Lisage TXT-kirje nimele _hackmywebsite.<teie domeen>. Parim, kui haldate DNS-i ise. Muudatuste nähtavaks muutumine võib aega võtta.",
+        "file": "Serveerige väike tekstifail aadressil /.well-known/hackmywebsite-verification.txt. Parim, kui saate saidile faile paigaldada.",
+        "meta": "Pange üks meta-silt avalehe päisesse. Parim, kui saate muuta lehe malli, aga mitte serverit.",
+        "email": "Saadame kaheksakohalise koodi domeeni rollipostkasti, näiteks security@ või admin@. Kood aegub 15 minuti pärast.",
+        "manual": "Laadige üles allkirjastatud kinnitus, kui muud viisid pole võimalikud. Meie töötajad kinnitavad allkirjastaja enne heakskiitmist.",
+        "note": "Miks me küsime: saidi testimine, mida te ei kontrolli, on rünnak, mitte hindamine. Ühest tõendist piisab. See katab täpse hostinime ja selle www-kuju; muud alamdomeenid on eraldi domeenid. Avaldatav väärtus ei muutu iseenesest, seega saate alati selle juurde tagasi tulla. Hoidke DNS-kirje, fail või meta-silt alles: otsime seda uuesti, kui hindamine algab."
+      },
+      "listLabel": "Teie konto domeenid",
+      "emptyTitle": "Domeene veel pole",
+      "emptyText": "Lisage domeen, mida soovite hinnata. Seejärel valite, kuidas kontrolli tõendada.",
+      "validUntil": "{method} · kehtib kuni {date}",
+      "daysLeft": "({count, plural, one {# päev} other {# päeva}} jäänud)",
+      "expiredOn": "Aegus {date}. Uute hindamiste alustamiseks kontrollige uuesti.",
+      "expired": "Aegunud. Uute hindamiste alustamiseks kontrollige uuesti.",
+      "revoked": "Meie töötajad tühistasid. Saate uuesti kontrollida.",
+      "inReview": "Allkirjastatud volitus ootab ülevaatust.",
+      "notVerified": "Veel kontrollimata.",
+      "waitingRuns": "{count, plural, one {# hindamine ootab} other {# hindamist ootab}}, et see domeen uuesti kontrollitaks.",
+      "proofAndRenewal": "Tõend ja uuendamine",
+      "verifyThis": "Kontrolli seda domeeni",
+      "verifyAgain": "Kontrolli uuesti",
+      "addTitle": "Lisa domeen",
+      "domainOrUrl": "Domeen või URL",
+      "addButton": "Lisa domeen",
+      "addNote": "Domeeni lisamine ei käivita midagi. Aktsepteerime ainult avalikke domeeninimesid: ei IP-aadresse, sisemisi nimesid ega valitsus- või sõjaväedomeene.",
+      "openAssessment": "Ava hindamine",
+      "assessmentN": "Hindamine {n}",
+      "checkNow": "Kontrolli kohe",
+      "lastCheck": "Kontrollitud {count, plural, one {# kord} other {# korda}}. Viimane tulemus: {result}",
+      "received": "Mida me saime: {detail}",
+      "evidence": {
+        "dns": "TXT-kirje {name} sisaldas teie väärtust.",
+        "file": "Fail aadressil {url} sisaldas teie väärtust.",
+        "meta": "Avalehe {url} päises oli teie meta-silt.",
+        "email": "Aadressile {mailbox} saadetud kood sisestati.",
+        "manual": "Allkirjastas {name}, {title} organisatsioonis {organisation}, ja kiitsid heaks meie töötajad.",
+        "dev": "Aktsepteeritud ilma tõendita kohalikus arendussüsteemis.",
+        "yourSite": "teie sait",
+        "aRoleMailbox": "rollipostkast",
+        "theSigner": "allkirjastaja"
+      },
+      "panel": {
+        "label": "Hosti {host} kontroll",
+        "domain": "Domeen",
+        "proven": "Tõendatud {phrase}. Kehtib kuni {date}. Katab {host} ja www.{host}.",
+        "expiredOn": "Kontroll aegus {date}. Selle domeeni uusi hindamisi ei saa alustada enne, kui kontrollite seda uuesti.",
+        "expired": "Kontroll aegus. Selle domeeni uusi hindamisi ei saa alustada enne, kui kontrollite seda uuesti.",
+        "revokedReason": "Meie töötajad tühistasid kontrolli. Põhjus: {reason} Saate domeeni allpool uuesti kontrollida.",
+        "revoked": "Meie töötajad tühistasid kontrolli. Saate domeeni allpool uuesti kontrollida.",
+        "manualOpen": "Teie allkirjastatud volitus ootab ülevaatust. Vahepeal võite kasutada ka muud viisi.",
+        "notVerified": "Veel kontrollimata. Valige allpool üks viis. Ühest tõendist piisab.",
+        "chooseMethod": "Valige viis",
+        "fresh90": "Uus tõend lisab uued 90 päeva alates õnnestumise päevast.",
+        "methods": "Kontrollimisviisid"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# selle domeeni hindamine ootab kehtivat tõendit. Kontrollige domeeni ja see naaseb oma kohale järjekorras.} other {# selle domeeni hindamist ootavad kehtivat tõendit. Kontrollige domeeni ja need naasevad oma kohale järjekorras.}} Käivitus, mis ootab kauem kui {days} päeva, tühistatakse ja selle eest tasu ei võeta.",
+        "resumed": "{count, plural, one {# hindamine, mis seda tõendit ootas, on tagasi järjekorras oma vanal kohal.} other {# hindamist, mis seda tõendit ootasid, on tagasi järjekorras oma vanal kohal.}}",
+        "cancelled": "{count, plural, one {# selle domeeni hindamine tühistati, kui kontroll tühistati. Tasu ei võetud ja selle jaoks broneeritu on tagasi teie saldol.} other {# selle domeeni hindamist tühistati, kui kontroll tühistati. Tasu ei võetud ja nende jaoks broneeritu on tagasi teie saldol.}}",
+        "stopping": "{count, plural, one {# hindamist, mis oli töös, kui kontroll tühistati, peatatakse. Selle eest tasu ei võeta ja selle jaoks broneeritu naaseb teie saldole, kui see on peatunud.} other {# hindamist, mis olid töös, kui kontroll tühistati, peatatakse. Nende eest tasu ei võeta ja nende jaoks broneeritu naaseb teie saldole, kui need on peatunud.}}"
+      },
+      "proof": {
+        "title": "Salvestatud tõend",
+        "method": "Viis",
+        "verified": "Kontrollitud",
+        "validUntil": "Kehtib kuni",
+        "account": "Konto",
+        "covers": "Katab",
+        "coversValue": "{host} ja www.{host}",
+        "reference": "Viide",
+        "givenUp": "Loobuti {date}, kui domeen teie kontolt eemaldati.",
+        "withdrawn": "Meie töötajad tühistasid {date}."
+      },
+      "dns": {
+        "intro": "Lisage see TXT-kirje sinna, kus haldate hosti {host} DNS-i.",
+        "type": "Tüüp",
+        "name": "Nimi",
+        "value": "Väärtus",
+        "noteBefore": "Mõned pakkujad lisavad domeeni ise. Sel juhul sisestage nimeks ainult",
+        "noteAfter": ". DNS-muudatuste nähtavaks muutumine võib aega võtta. Väärtus ei muutu kunagi iseenesest, seega võite sellelt lehelt lahkuda ja hiljem uuesti kontrollida. Hoidke kirje alles: otsime seda uuesti, kui hindamine algab."
+      },
+      "file": {
+        "intro": "Looge tekstifail, mis sisaldab täpselt seda rida:",
+        "serve": "ja serveerige see HTTPS-i kaudu sellel aadressil:",
+        "note": "Aadress peab vastama olekuga 200. Järgime ümbersuunamist sama hosti www-kujule ja mitte ühtegi muud ümbersuunamist. Kui {host} ei vasta HTTPS-i kaudu üldse, laadime faili hoopis aadressilt www.{host}. Hoidke fail alles: laadime selle uuesti, kui hindamine algab."
+      },
+      "meta": {
+        "intro": "Lisage see silt avalehe {url} päisesse",
+        "note": "Silt peab olema päises endas. Silt lehe kehas, kommentaaris või skripti sees ei loe. Kui {host} ei vasta HTTPS-i kaudu üldse, loeme hoopis aadressi www.{host} avalehte. Hoidke see alles: laadime lehe uuesti, kui hindamine algab."
+      },
+      "email": {
+        "offStaff": "Meie töötajad lülitasid hosti {host} postkastikoodid välja. Keegi ei saa selle domeeni jaoks koodi, mitte üheski kontos. Kontrollige selle asemel DNS-i, faili või meta-sildiga.",
+        "offOwner": "Hosti {host} postkastikoodid on välja lülitatud. Keegi ei saa selle domeeni jaoks koodi, mitte üheski kontos, kuni kontrollitud omanik need uuesti sisse lülitab. Kontrollige selle asemel DNS-i, faili või meta-sildiga.",
+        "paused": "Postkastikoodid on peatatud kuni {time}. Kontrollige selle asemel DNS-i, faili või meta-sildiga.",
+        "pauseEnds": "Peatus lõpeb {date}.",
+        "intro": "Saadame kaheksakohalise koodi ühte hosti {host} rollipostkasti: {mailboxes}. Ükski muu aadress ei saa seda kätte. Kiri nimetab teie kontot ({account}) ja ütleb, et kood volitab hosti {host} turvatestimist.",
+        "send": "Saada kood",
+        "codeSent": "Kood saadeti aadressile {mailbox} {sent}. See aegub {expires}. Kasutatud {used} / {max} katset.",
+        "theMailbox": "postkast",
+        "rules": "Kood aegub {ttl} minuti pärast ja lukustub pärast {max} valet katset. Uus kood asendab eelmise. {wrong} valet koodi selle domeeni jaoks 24 tunni jooksul, ükskõik millises kontos, peatab postkastikoodid {pause} minutiks.",
+        "codeLabel": "Kood kirjast",
+        "verify": "Kontrolli",
+        "switchTitle": "Selle domeeni postkastikoodid",
+        "switchOffText": "Kontrollitud omanikuna saate hosti {host} postkastikoodid välja lülitada. Siis ei saa keegi selle domeeni jaoks koodi, mitte üheski kontos, kuni lülitate need uuesti sisse. DNS-kirje, fail ja meta-silt töötavad edasi.",
+        "switchOff": "Lülita postkastikoodid välja",
+        "switchedOffOwner": "Välja lülitatud {date}. Kui lülitate need uuesti sisse, saab iga konto, millel on {host}, taas koodi küsida tavapärastes piirides.",
+        "switchOn": "Lülita postkastikoodid sisse",
+        "switchedOffStaff": "Meie töötajad lülitasid välja {date}. Ainult meie töötajad saavad need uuesti sisse lülitada: võtke ühendust toega."
+      },
+      "manual": {
+        "intro": "Hostidele, kus DNS-kirje, fail ja rollipostkast ei ole võimalikud. Isik, kes võib volitada hosti {host} turvatestimist, allkirjastab kinnituse, teie laadite selle üles ja meie töötajad kinnitavad allkirjastaja eraldi kanali kaudu enne otsustamist. See võtab kauem aega kui muud viisid.",
+        "waiting": "Ootab ülevaatust",
+        "uploaded": "Üles laaditud {date}: {file} ({size}), allkirjastas {signer}. Saate teate ja kirja, kui otsus on tehtud.",
+        "rejected": "Viimast dokumenti ei aktsepteeritud",
+        "download": "Laadige alla kinnitus",
+        "downloadAfter": "hosti {host} jaoks. See nimetab teie kontot ja kannab sellele domeenile kuuluvat viidet.",
+        "step2": "Laske see allkirjastada isikul, kes võib testimist volitada, koos nime, ametinimetuse, organisatsiooni, töö e-posti ja telefoniga.",
+        "step3": "Laadige üles allkirjastatud kinnituse skaneering või foto (PDF, PNG või JPG, kõige rohkem 10 MB) samade andmetega.",
+        "signerName": "Allkirjastaja nimi",
+        "signerTitle": "Ametinimetus",
+        "organisation": "Organisatsioon",
+        "signerEmail": "Allkirjastaja töö e-post",
+        "signerPhone": "Allkirjastaja telefon",
+        "document": "Allkirjastatud kinnitus",
+        "confirm": "Kinnitan, et allkirjastaja võib volitada hosti {host} turvatestimist, ja mõistan, et teie töötajad võtavad selle kontrollimiseks allkirjastajaga ühendust.",
+        "upload": "Laadi üles ülevaatuseks"
+      },
+      "devVerify": "Kontrolli ilma tõendita (ainult kohalik arendus)",
+      "remove": {
+        "title": "Eemalda see domeen",
+        "offer": "Võtke {host} oma kontolt välja, kui te seda enam ei vaja. Teil palutakse esmalt kinnitada. Tõendatu ja volitatu jääb salvestatuks.",
+        "button": "Eemalda domeen",
+        "blocked": "{count, plural, one {{host} ei saa eemaldada, kuni # selle hindamine on järjekorras, töös või ootab tõendit. Tühistage see või oodake, kuni see lõpeb, seejärel eemaldage domeen.} other {{host} ei saa eemaldada, kuni # selle hindamist on järjekorras, töös või ootavad tõendit. Tühistage need või oodake, kuni need lõpevad, seejärel eemaldage domeen.}}",
+        "keep": "Jäta domeen alles",
+        "confirmButton": "Eemalda {host}",
+        "confirmTitle": "Eemaldada {host} teie kontolt?",
+        "confirmText": "Domeen lahkub teie nimekirjast ja vabastab oma koha: kontol võib olla {max} domeeni. Selle kontroll lõpeb nüüd, seega selle jaoks ei saa uut hindamist alustada. Hoiame alles omandi tõendid ja varasemate hindamiste volituskirjed, sest need näitavad, kes millise testi lubas. Saate domeeni hiljem uuesti lisada ja seda veel kord kontrollida, uue avaldatava väärtusega."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "OOTAB KONTROLLI",
+      "QUEUED": "JÄRJEKORRAS",
+      "RUNNING": "TÖÖS",
+      "REPORTING": "ARUANDE KOOSTAMINE",
+      "COMPLETE": "VALMIS",
+      "PARTIAL": "OSALINE",
+      "INCONCLUSIVE": "EBASELGE",
+      "FAILED": "EBAÕNNESTUS",
+      "CANCELLED": "TÜHISTATUD",
+      "REFUNDED": "TAGASTATUD"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Kontrollige domeeni",
+          "text": "Tõendage, et kontrollite saiti, DNS-kirje, faili, meta-sildi, rollipostkasti või allkirjastatud volitusega. Ühest tõendist piisab."
+        },
+        "key": {
+          "title": "Määrake aruande parool",
+          "text": "Teie lõpparuanne pitseeritakse selle võtmega. Ilma selleta ei saa keegi aruannet avada, isegi mitte meie."
+        },
+        "start": {
+          "title": "Alustage hindamist",
+          "text": "Valige sügavus ja eelarve ülempiir. Agentide töö ajal saate edenemise ülevaateid."
+        }
+      },
+      "overview": "Ülevaade",
+      "welcome": "Tere tulemast tagasi, {name}.",
+      "welcomeAnon": "Tere tulemast tagasi.",
+      "intro": "Teie saldo, kontrollitud domeenid ja hindamised ühes kohas.",
+      "introNew": " Olete siin uus? Allolevad sammud aitavad esimese käivituse teele.",
+      "startAssessment": "Alusta hindamist",
+      "stats": {
+        "available": "Saadaolev saldo",
+        "held": "{amount} broneeritud",
+        "noHold": "Aktiivset broneeringut pole",
+        "domains": "Kontrollitud domeenid",
+        "domainsNote": "omandi tõend olemas",
+        "completed": "Lõpetatud käivitused",
+        "completedNote": "lõpparuanded saadaval",
+        "active": "Aktiivsed hindamised",
+        "activeNote": "järjekorras või töös"
+      },
+      "recent": "Viimased hindamised",
+      "recentNote": "Edenemise ülevaated ja pitseeritud aruanded.",
+      "viewAll": "Vaata kõiki",
+      "empty": "Hindamisi veel pole",
+      "emptyBody": "Kontrollige domeeni, seejärel valige Kiirskaneerimine, Pentest või Deep test. Test algab teie saldost või maksate selle eest kassas.",
+      "choosePackage": "Valige pakett",
+      "freeRetest": "tasuta kordustest",
+      "briefings": "{count, plural, one {# ülevaade} other {# ülevaadet}}",
+      "notifications": "Teated",
+      "all": "Kõik",
+      "noNotifications": "Veel midagi pole. Teavitame teid, kui käivitus algab ja kui edenemise ülevaade on valmis.",
+      "gettingStarted": "Alustamine",
+      "gettingStartedBody": "Kolm sammu registreerumisest pitseeritud aruandeni. Testime ainult seda, mille kohta tõendate, et see on teie oma, ja ainult teie saate lõpparuande avada.",
+      "doneOf": "{done} / {total} tehtud",
+      "step": "Samm {n}",
+      "stepDone": " · tehtud",
+      "stepNext": " · järgmine",
+      "doNow": "Tehke see kohe",
+      "open": "Ava"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "peatamine taotletud",
+        "held": "peatatud ülevaatuseks",
+        "parked": "kontrollige domeeni uuesti",
+        "blockedKey": "alustamiseks määrake aruande parool",
+        "blockedProof": "domeeni tõendi kontrollimine",
+        "position": "koht {position} / {total}",
+        "offline": "{place} · skanner ei ole võrgus",
+        "eta": "{place} · algab umbes {eta} pärast",
+        "next": "{place} · alustab järgmisena"
+      },
+      "eyebrow": "Hindamised",
+      "title": "Iga käivitus ühes kohas.",
+      "intro": "Koht järjekorras, otseleiud ja pitseeritud aruanded. Avage käivitus, et jälgida parve töö ajal.",
+      "new": "Uus hindamine",
+      "explainer": {
+        "title": "Mis käivitusega juhtub",
+        "queued": {
+          "title": "Järjekorras",
+          "text": "Ootab töötajat, kes ees, see enne. Näete oma kohta ja hinnangulist algust ning teavitame teid, kui see esimest korda algab."
+        },
+        "running": {
+          "title": "Töös",
+          "text": "Agendid kaardistavad, uurivad ja tõendavad. Saate edenemise ülevaate iga kord, kui osa eelarvest on kasutatud."
+        },
+        "reporting": {
+          "title": "Aruande koostamine",
+          "text": "Leide kontrollitakse tõendite vastu, seejärel kirjutatakse aruanne ja pitseeritakse teie võtmega."
+        },
+        "complete": {
+          "title": "Valmis",
+          "text": "Saadame e-postiga 48 tunni üleandmiskoodi. Deep testi aruanne avaldatakse alles pärast seda, kui meie meeskonna inimene on selle leiud üle vaadanud."
+        }
+      },
+      "empty": "Hindamisi veel pole",
+      "emptyBody": "Alustamiseks lisage saldot, kontrollige domeeni ja määrake aruande parool. Uudishimulik, mida tagasi saate? Lugege kõigepealt näidisaruannet.",
+      "start": "Alusta hindamist",
+      "sampleReport": "Näidisaruanne",
+      "col": {
+        "target": "Sihtmärk",
+        "depth": "Sügavus",
+        "budget": "Eelarve",
+        "updates": "Uuendused",
+        "status": "Olek",
+        "started": "Alustatud"
+      },
+      "freeRetest": "tasuta kordustest",
+      "notStarted": "pole alustatud"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Valige pakett.",
+        "consent": "Hindamise järjekorda panemiseks märkige volituse kast.",
+        "consent-deep": "Deep hindamine vajab teie selgesõnalist nõusolekut andmeid muutvateks testideks. Märkige ka teine kast.",
+        "statement": "Volituse tekst uuendati, kui see leht oli avatud. Lugege see uuesti läbi ja kinnitage.",
+        "balance": "Teie saadaolev saldo ei kata enam seda paketti. Valige see uuesti, et maksta selle eest kassas.",
+        "domain": "Valige üks oma kontrollitud domeenidest.",
+        "expired": "Selle domeeni omandi tõend on aegunud. Kontrollige domeeni esmalt uuesti.",
+        "key": "Määrake esmalt aruande parool. Lõpparuanne pitseeritakse sellega.",
+        "hold": "Seda kontot vaadatakse üle. Te ei saa uut hindamist järjekorda panna enne, kui ülevaatus on suletud.",
+        "hold-domain": "Seda domeeni vaadatakse üle. Te ei saa sellele uut hindamist järjekorda panna enne, kui ülevaatus on suletud.",
+        "rate": "Liiga palju hindamiskatseid. Proovige hiljem uuesti.",
+        "failed": "Hindamist ei saanud järjekorda panna ja midagi ei broneeritud. Proovige uuesti.",
+        "checkout": "Me ei saanud kassat avada. Midagi ei võetud. Proovige hetke pärast uuesti.",
+        "payments": "Maksed ei ole praegu saadaval. Midagi ei võetud.",
+        "deletion": "Teie konto on kustutamiseks ajastatud, seega uut hindamist ei saa järjekorda panna. Tühistage esmalt kustutamine oma kontolehel.",
+        "generic": "Kontrollige vormi ja proovige uuesti."
+      },
+      "ready": "valmis",
+      "needed": "vajalik",
+      "eyebrow": "Uus hindamine",
+      "title": "Valige pakett.",
+      "intro": "Üks kindel hind testi kohta, ilma käibemaksuta. Kui teie saldo katab hinna, algab test sellest. Muidu maksate selle testi eest kassas ja see algab kohe, kui makse on kinnitatud, oma arvega. Lõpparuanne pitseeritakse teie võtmega.",
+      "seeReport": "Vaadake, milline näeb välja aruanne.",
+      "reviewBody": "Varem järjekorda pandud hindamised säilitavad ootamise ajal oma koha järjekorras ja broneeringu ning nende eest ei võeta vahepeal midagi. Küsimused ülevaatuse kohta:",
+      "needsTwo": "Enne testi algust on vaja kahte asja. Mõlemad kaitsevad teid: domeeni kontroll tagab, et keegi ei saa suunata parve saidile, mis pole tema oma, ja aruande parool tähendab, et ainult teie saate lõpparuande avada.",
+      "reqDomain": {
+        "title": "Kontrollitud domeen",
+        "text": "Sihtmärk vajab kehtiva omandi tõendiga domeeni.",
+        "action": "Kontrolli domeeni"
+      },
+      "reqKey": {
+        "title": "Aruande parool",
+        "text": "Aruanne pitseeritakse teie võtmega enne salvestamist. Ilma võtmeta pole millegagi pitseerida.",
+        "action": "Määra parool"
+      },
+      "target": "1. Sihtmärk",
+      "targetNote": "Loetletud on ainult kehtiva omandi tõendiga domeenid. Tõendit kontrollitakse uuesti käivituse alguses, seega hoidke DNS-kirje, fail või meta-silt alles, kuni käivitus on lõppenud.",
+      "domainReviewed": "Ülevaatusel. Selle domeeni jaoks uut hindamist ei saa enne, kui ülevaatus on suletud.",
+      "proofUntil": "tõend kehtib kuni {date}",
+      "furtherNotice": "edasise teateni",
+      "package": "2. Pakett",
+      "balance": "Teie saldo: {amount} saadaval",
+      "packageNote1": "Kiirskaneerimine kaardistab saidi ja kontrollib seda ainult lugemispäringutega. Pentest käivitab kogu parve ilma andmeid muutmata. Deep test võib ka tõendada mõju, muutes enda loodud objekte, ainult teie selgesõnalisel nõusolekul. Hinnad on ilma käibemaksuta; kui kohaldub käibemaks, lisab Stripe selle kassas.",
+      "packageNote2": "Lõpetatud test maksab oma hinna, puhas tulemus kõige rohkem 50 €. Test, mis lõpeb varem või mille peatate, maksab tehtud töö, kuni hinnani. Mida käivitus ei kasuta, jääb teie saldole nii kauaks, kui see krediit kehtib. Rahakoti leht näitab kuupäevi.",
+      "packageNote3": "Pentest ja Deep test sisaldavad üht tasuta kordustesti samale domeenile samas paketis, mida saab alustada lõpetatud testi lehelt {days} päeva jooksul pärast selle lõppu. Kordustest ei broneeri midagi ega maksa midagi.",
+      "usually": "Pärast algust tavaliselt {typical}",
+      "quote": "Küsi pakkumist",
+      "fifo": "Käivitusi töödeldakse saabumise järjekorras.",
+      "nothingWaiting": "Praegu ei oota midagi.",
+      "waiting": "Praegu on uue käivituse ees {count, plural, one {# käivitus} other {# käivitust}}.",
+      "afterQueue": "Pärast järjekorda panemist näitab käivituse leht teie kohta ja hinnangulist algust.",
+      "authorization": "3. Volitus",
+      "authorizationNote": "Hoiame selle volituse kirjet iga käivitusega: kes selle andis, millal ning millise domeeni ja paketi jaoks.",
+      "fromBalance": "Alusta saldost {price} eest",
+      "pay": "Maksa {price} ja alusta",
+      "noPayments": "Maksed ei ole praegu saadaval. Paketti, mille teie saldo katab, saab siiski alustada.",
+      "followLive": "Saate käivitust otse jälgida. Teavitame teid kohe, kui see algab."
+    },
+    "orders": {
+      "all": "Kõik hindamised",
+      "eyebrow": "Tellimus",
+      "meta": "{price}, ilma käibemaksuta · tellitud {date}",
+      "failedTitle": "Testi ei saanud alustada.",
+      "failedBody": "Teie makse {price} on teie saldol. {reason} Kui see on lahendatud, alustage testi uuesti jaotisest Uus hindamine: siis algab see teie saldost ja te ei maksa uuesti.",
+      "newAssessment": "Uus hindamine",
+      "cancelledTitle": "Makse tühistati. Midagi ei võetud.",
+      "cancelledBody": "Ühtegi testi ei pandud järjekorda. Saate paketi uuesti valida millal iganes soovite.",
+      "paidTitle": "Teie makse {price} on laekunud. Testi pannakse järjekorda.",
+      "paidRefresh": "See leht värskendub ise ja viib teid käivituse juurde kohe, kui see on järjekorras.",
+      "paidSlow": "See võtab kauem aega, kui peaks. Saate teate kohe, kui test on järjekorras, ja makse on vahepeal teie saldol turvaliselt.",
+      "confirming": "Kinnitame teie makset makseteenuse pakkujaga. See leht värskendub ise.",
+      "stillWaiting": "Ootame endiselt, et makseteenuse pakkuja selle makse kinnitaks. Saate teate kohe, kui test on järjekorras. Enne makse kinnitamist ei võeta midagi.",
+      "finish": "Lõpeta makse",
+      "notPaid": "See tellimus ei ole veel makstud. Midagi ei võetud."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "OOTAB KONTROLLI",
+      "QUEUED": "JÄRJEKORRAS",
+      "RUNNING": "TÖÖS",
+      "REPORTING": "ARUANDE KOOSTAMINE",
+      "COMPLETE": "VALMIS",
+      "PARTIAL": "OSALINE",
+      "INCONCLUSIVE": "EBASELGE",
+      "FAILED": "EBAÕNNESTUS",
+      "CANCELLED": "TÜHISTATUD",
+      "REFUNDED": "TAGASTATUD"
+    },
+    "run": {
+      "measured": {
+        "none": "Mõõdetud allikas: mõõtmata.",
+        "label": "Mõõdetud allikas:",
+        "matches": "(vastab sellele käivitusele määratud aadressile).",
+        "mismatch": "(ei ole sellele käivitusele määratud aadress, seega peatas turvakontroll käivituse).",
+        "unassigned": "(sellele käivitusele ei määratud aadressi)."
+      },
+      "allowlist": {
+        "and": " ja ",
+        "comma": ", ",
+        "noneBefore": "Aadressivahemik, millest meie skaneeringud tulevad, avaldatakse",
+        "noneLink": "kuritarvituste lehel",
+        "noneAfter": "enne esimese tootmishindamise algust. Kuni selleni pole midagi lubada.",
+        "originRun": "Selle käivituse skaneeringud tulevad aadressilt ",
+        "origin": "Meie skaneeringud tulevad aadressilt ",
+        "allowlistRun": ". Lubage {count, plural, one {see vahemik} other {need vahemikud}} oma tulemüüris või WAF-is.",
+        "allowlist": ". Lubage {count, plural, one {see vahemik} other {need vahemikud}} oma tulemüüris või WAF-is enne järjekorda panemist, et hindamine ei katkeks.",
+        "usesBefore": "See käivitus kasutab aadressi ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Eksperdi ülevaatus",
+        "chipAhead": "Pärast käivitust",
+        "chipWaiting": "Ülevaatusel",
+        "chipReleased": "Avaldatud",
+        "ahead": "Kui see Deep test lõpeb aruandega, vaatab meie meeskonna inimene iga leiu üle enne, kui aruanne teile avaldatakse. Saate sõnumi, kui see on avaldatud.",
+        "waiting": "Meie meeskonna inimene vaatab selle Deep testi leiud üle enne, kui aruanne teile avaldatakse. Saate sõnumi, kui aruanne on avaldatud, koos selle avamise koodiga.",
+        "releasedOn": "Meie meeskonna inimene vaatas selle Deep testi leiud üle ja avaldas aruande {date}. Kas soovite selle koos meiega läbi vaadata?",
+        "released": "Meie meeskonna inimene vaatas selle Deep testi leiud üle ja avaldas aruande. Kas soovite selle koos meiega läbi vaadata?",
+        "call": "Leppige kokku kõne selle aruande üle"
+      },
+      "retest": {
+        "title": "Tasuta kordustest",
+        "chipIncluded": "Kaasas",
+        "chipUsed": "Kasutatud",
+        "chipExpired": "Aegunud",
+        "moment": "{day} kell {time} UTC",
+        "test": "test",
+        "of": "See on teie testi {test} tasuta kordustest hostile {host}. Selle eest ei broneerita ega võeta midagi, ka siis, kui see tühistatakse või lõpeb varem, ja see on selle testi ainus kordustest.",
+        "ofCompleted": "See on teie testi {test} tasuta kordustest hostile {host}, mis lõppes {date}. Selle eest ei broneerita ega võeta midagi, ka siis, kui see tühistatakse või lõpeb varem, ja see on selle testi ainus kordustest.",
+        "openOriginal": "Ava test, mida see kordab",
+        "used": "Selle testi ainus tasuta kordustest alustati {date}. Testil on üks kordustest, ka siis, kui see tühistatakse või lõpeb varem.",
+        "openRetest": "Ava kordustest",
+        "expired": "Selle testi tasuta kordustesti sai alustada kuni {until}. Uus test hostile {host} algab jaotisest Uus hindamine, oma paketi hinnaga.",
+        "available": "Selle testiga {test} on kaasas üks tasuta kordustest: sama pakett hostile {host} veel üks kord, näiteks oma paranduste kontrollimiseks. Midagi ei broneerita ega võeta. Alustage seda enne {until}. See vajab uuesti domeeni kehtivat omandi tõendit ja teie volitust ning see on selle testi ainus kordustest.",
+        "blockedDomain": "Kordustesti alustamiseks kontrollige hosti {host} uuesti: domeeni omandi tõend ei kehti praegu.",
+        "verifyDomain": "Kontrolli domeeni",
+        "blockedKey": "Kordustesti alustamiseks määrake aruande parool: selle aruanne pitseeritakse teie võtmega.",
+        "setPassphrase": "Määra parool",
+        "start": "Alusta tasuta kordustesti",
+        "errors": {
+          "consent": "Kordustesti alustamiseks märkige volituse kast.",
+          "consent-deep": "Deep kordustest vajab teie selgesõnalist nõusolekut andmeid muutvateks testideks. Märkige ka teine kast.",
+          "statement": "Volituse tekst uuendati, kui see leht oli avatud. Lugege see uuesti läbi ja kinnitage.",
+          "rate": "Liiga palju katseid. Proovige hiljem uuesti.",
+          "expired": "Selle testi tasuta kordustesti päevad on möödas.",
+          "not-included": "Sellel testil ei ole tasuta kordustesti.",
+          "not-complete": "Tasuta kordustesti saab alustada, kui see test on lõppenud.",
+          "domain": "Selle testi domeen ei ole teie kontol enam kontrollitud. Kontrollige seda esmalt uuesti.",
+          "domain-expired": "Selle domeeni omandi tõend on aegunud. Kontrollige domeeni esmalt uuesti.",
+          "hold": "Seda kontot vaadatakse üle. Te ei saa kordustesti alustada enne, kui ülevaatus on suletud.",
+          "hold-domain": "Seda domeeni vaadatakse üle. Te ei saa sellele kordustesti alustada enne, kui ülevaatus on suletud.",
+          "key": "Määrake esmalt aruande parool. Lõpparuanne pitseeritakse sellega.",
+          "deletion": "Teie konto on kustutamiseks ajastatud, seega kordustesti ei saa alustada. Tühistage esmalt kustutamine oma kontolehel.",
+          "failed": "Kordustesti ei saanud järjekorda panna ja see on endiselt saadaval. Proovige uuesti.",
+          "unknown": "Kordustest ei saanud alata. Kontrollige lehte ja proovige uuesti."
+        }
+      },
+      "stopSentence": {
+        "hold": "See käivitus peatatakse meie kuritarvituste osakonna ülevaatuseks. Skannerile öeldakse, et see peatuks, ja käivitus ootab järjekorras, kuni ülevaatus on suletud. Katkestatud katse eest tasu ei võeta.",
+        "stall": "Skanner ei näidanud edenemist ja sellele öeldakse, et see peatuks. Käivitus läheb tagasi järjekorda ja seda proovitakse uuesti. Katkestatud katse eest tasu ei võeta.",
+        "timeout": "See käivitus ületas oma ajapiiri ja sellele öeldakse, et see peatuks. Kui skanner annab aruande õigel ajal üle, saate osalise tulemuse, muidu lõpeb käivitus tasuta.",
+        "other": "Peatamist taotleti. Töötajale öeldakse, et see peatuks, ja käivitus lõpeb kümne minuti jooksul."
+      },
+      "status": {
+        "heldRetest": "See kordustest on peatatud meie kuritarvituste osakonna ülevaatuseks. Ootamise ajal tasu ei võeta.",
+        "held": "See käivitus on peatatud meie kuritarvituste osakonna ülevaatuseks. See säilitab oma broneeringu ja ootamise ajal tasu ei võeta.",
+        "queued": "Ootab töötajat. Saate teate, kui see algab.",
+        "queuedAgain": "Ootab töötajat. Käivitus katkestati ja see algab uuesti algusest, kui on tema kord.",
+        "pending": "See käivitus ootab oma domeeni uut omandi tõendit. Kontrollige domeeni uuesti ja see saab oma koha järjekorras tagasi.",
+        "running": "Parv töötab. Edenemise ülevaated ilmuvad allpool testi käigus.",
+        "reporting": "Skaneerimine on tehtud. Leide kontrollitakse tõendite vastu ning aruanne kirjutatakse ja pitseeritakse teie võtmega.",
+        "completeReview": "Lõpparuanne on pitseeritud. Meie meeskonna inimene vaatab leiud üle enne, kui aruanne teile avaldatakse, ja saate sõnumi, kui see on avaldatud.",
+        "complete": "Lõpparuanne on pitseeritud. Selle avamise kood ja link saadeti teile e-postiga.",
+        "partialReview": "Käivitus lõppes varem osalise tulemusega. Aruanne katab testitud osa ja on pitseeritud. Meie meeskonna inimene vaatab leiud üle enne, kui aruanne teile avaldatakse, ja saate sõnumi, kui see on avaldatud.",
+        "partial": "Käivitus lõppes varem osalise tulemusega. Aruanne katab testitud osa. See on pitseeritud ning selle avamise kood ja link saadeti teile e-postiga.",
+        "cancelledCharged": "Käivitus tühistati. Enne peatamist tehtud töö eest võeti tasu ja ülejäänud broneering on tagasi teie saldol.",
+        "cancelled": "Käivitus tühistati. Tasu ei võetud{back, select, yes { ja broneering on tagasi teie saldol} other {}}.",
+        "failed": "Käivitus lõppes enne, kui aruande sai pitseerida. Tasu ei võetud{back, select, yes { ja broneering on tagasi teie saldol} other {}}.",
+        "inconclusive": "Käivitus lõppes ilma kasutatava tulemuseta. Tasu ei võetud{back, select, yes { ja broneering on tagasi teie saldol} other {}}.",
+        "closed": "See käivitus on suletud."
+      },
+      "clean": {
+        "chipReview": "Krediit ülevaatusel",
+        "chipDeclined": "Krediiti ei rakendatud",
+        "chipCredited": "Tagasi kantud",
+        "title": "Puhas tulemus",
+        "intro": "Katvus oli täielik ja midagi keskmise või kõrgema raskusastmega ei kinnitatud. Puhta tulemuse puhul jätame endale kõige rohkem {fee} ja kanname ülejäänud tasu tagasi.",
+        "review": "Krediit summas {credit} on ülevaatusel: üle {threshold} krediiti kontrollib meie meeskond enne lisamist. Kuni otsuseni jääb tasu {charged} kehtima. Saate sõnumi, kui otsus on tehtud, ja te ei pea midagi tegema.",
+        "declined": "Kontrollisime seda tulemust ega rakendanud krediiti summas {credit}, seega jääb tasu {charged} kehtima. Kirjutage aadressile {support} ja vaatame selle koos teiega läbi.",
+        "credited": "Kandsime teie saldole tagasi {credit}. See käivitus maksis teile {charged}.",
+        "nothing": "Selle käivituse eest tasu ei võetud, seega polnud midagi tagasi kanda.",
+        "small": "See käivitus maksis {charged}, mis ei ole rohkem kui see, mille endale jätame, seega polnud midagi tagasi kanda."
+      },
+      "back": "Kõik hindamised",
+      "notice": {
+        "reissued": "Loodi uus üleandmiskood. Vana kood enam ei tööta.",
+        "reissueLimited": "Uut koodi ei loodud: selle aruande uute koodide tunnipiir on täis. Lõpparuande kaart ütleb, millal järgmine on võimalik.",
+        "noReport": "Sellel käivitusel ei ole veel pitseeritud aruannet.",
+        "cancelDoneRetest": "Kordustest tühistati enne algust. Tasu ei võetud.",
+        "cancelDone": "Hindamine tühistati enne algust. Tasu ei võetud ja broneering on tagasi teie saldol.",
+        "cancelRequested": "Peatamiskäsk on teel töötajani. Käivitus lõpeb kohe, kui see kinnitab, hiljemalt kümne minutiga.",
+        "stopped": "Hindamine on peatatud.",
+        "stoppedCharged": "Enne peatamist tehtud töö eest võeti tasu ja ülejäänud broneering on tagasi teie saldol.",
+        "stoppedNothing": "Tasu ei võetud.",
+        "stoppedNothingHold": "Tasu ei võetud ja broneering on tagasi teie saldol.",
+        "cancelConfirm": "Märkige kast, et kinnitada, et soovite selle hindamise peatada.",
+        "cancelClosed": "See käivitus oli juba suletud. Midagi ei muutunud.",
+        "cancelRate": "Liiga palju päringuid. Proovige mõne aja pärast uuesti."
+      },
+      "stats": {
+        "package": "Pakett",
+        "mode": "Režiim: {mode}",
+        "price": "Hind",
+        "free": "Tasuta",
+        "priceRetest": "kordustest on kaasas varasema testiga",
+        "priceHeld": "broneeritud, kuni käivitus on avatud",
+        "priceReleased": "broneering vabastatud",
+        "charged": "Võetud tasu",
+        "chargedRetest": "kordustesti eest tasu ei võeta",
+        "chargedNothing": "veel mitte midagi",
+        "chargedSoFar": "seni kasutatud",
+        "chargedFinal": "lõplik summa",
+        "updates": "Edenemise ülevaated"
+      },
+      "progress": "Edenemine",
+      "ofCap": "{pct}% ülempiirist",
+      "queue": {
+        "title": "Järjekord",
+        "position": "Koht {position} / {total}",
+        "offline": "Hinnanguline algus: teadmata, kuni skanner ei ole võrgus. Teie koht säilib.",
+        "eta": "Hinnanguline algus: {eta} pärast.",
+        "soon": "Hinnanguline algus: kohe, kui töötaja selle ette võtab, tavaliselt minuti jooksul.",
+        "fifo": "Järjekord töötab saabumise järjekorras. Hinnang põhineb sellel, kui kaua teie ees olevad käivitused tavaliselt kestavad, ja see muutub, kui need lõpevad. Pärast algust kestab {test} tavaliselt {typical}.",
+        "bandRun": "Käivitus vahemikus {band}",
+        "verify": "Kontrollige domeeni uuesti",
+        "setKey": "Määrake aruande parool"
+      },
+      "explainer": {
+        "title": "Mis selle käivituse ajal juhtub",
+        "updatesTitle": "Edenemise ülevaated",
+        "updates": "Eelarve tasemetel {thresholds} saate lühikese ülevaate seni leitust, siin ja e-postiga. Ülevaated on esialgsed.",
+        "checkedTitle": "Kontrollitud ja pitseeritud",
+        "checked": "Kui skaneerimine lõpeb, kontrollitakse leide tõendite vastu. Seejärel krüpteeritakse aruanne teie võtmega.",
+        "deliveredTitle": "Antakse üle ainult teile",
+        "delivered": "Saadame e-postiga 48 tunni koodi. Avate aruande brauseris oma parooliga."
+      },
+      "findings": {
+        "title": "Otseleiud",
+        "subtitle": "Pealkiri, lõpp-punkt, raskusaste ja olek. Tõendid on pitseeritud lõpparuandes.",
+        "found": "Leitud {count}",
+        "emptyOpen": "Leide veel pole. Nimekiri täitub, kui parv neist teatab.",
+        "empty": "Selle käivituse kohta leide ei salvestatud.",
+        "untitled": "Pealkirjata leid",
+        "noEndpoint": "lõpp-punkti ei salvestatud"
+      },
+      "updates": {
+        "title": "Edenemise ülevaated",
+        "subtitle": "Lühikesed ülevaated iga kord, kui eelarve ületab läve.",
+        "empty": "Edenemise ülevaadet veel pole.",
+        "seq": "Ülevaade {seq} / {total}",
+        "meta": "{pct}% eelarvest · {date} · esialgne"
+      },
+      "target": {
+        "title": "Sihtmärk",
+        "domain": "Kontrollitud domeen: {host}",
+        "proof": "Omandi tõend kehtib kuni {date}",
+        "notRecorded": "salvestamata",
+        "authorized": "Teie volitasite {date}{aggressive, select, yes {, sealhulgas andmeid muutvad testid} other {}}. Hoiame seda kirjet koos käivitusega."
+      },
+      "source": "Kust skaneerimine tuleb",
+      "stop": {
+        "title": "Vajate peatamist?",
+        "first": "{kind, select, cancel {Peatamist taotleti} hold {See käivitus peatatakse ülevaatuseks} stall {Skannerile öeldi, et see peatuks ja alustaks uuesti} other {Seda käivitust peatatakse}}{hasTime, select, yes { kell {time}} other {}}.",
+        "second": "{back, select, yes {See läheb tagasi järjekorda} other {See lõpeb}} kohe, kui töötaja kinnitab{hasDeadline, select, yes {, hiljemalt kell {deadline}} other {}}.",
+        "waitingRetest": "See kordustest ei ole alanud. Selle tühistamine ei maksa midagi ja see kasutab ära oma testi ainsa tasuta kordustesti.",
+        "waiting": "See käivitus ei ole alanud. Selle tühistamine ei maksa midagi ja kogu broneering läheb tagasi teie saldole.",
+        "workingRetest": "Töötaja peatub kümne minuti jooksul. Kordustesti peatamine ei maksa midagi ja see kasutab ära oma testi ainsa tasuta kordustesti.",
+        "working": "Töötaja peatub kümne minuti jooksul. Seni tehtud töö eest võetakse tasu (praegu {charged}) ja ülejäänud broneering vabastatakse.",
+        "confirmCancel": "Jah, tühista see hindamine.",
+        "confirmRetest": "Jah, peata see kordustest.",
+        "confirmStop": "Jah, peata see hindamine ja võta tasu tehtud töö eest.",
+        "cancel": "Tühista hindamine",
+        "stop": "Peata hindamine",
+        "questions": "Küsimusi selle käivituse kohta? Kirjutage aadressile",
+        "withId": "koos käivituse ID-ga."
+      },
+      "again": {
+        "title": "Käivitada uuesti?",
+        "body": "See käivitus on suletud. Sama domeeni uus hindamine algab vormist, oma paketi ja hinnaga.",
+        "new": "Uus hindamine"
+      }
+    },
+    "explainer": {
+      "title": "Kuidas see töötab"
+    },
+    "finalReport": {
+      "title": "Lõpparuanne",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} baiti",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Määra aruande parool",
+      "chip": {
+        "keyMissing": "Aruandevõti puudub",
+        "noReport": "Aruannet pole",
+        "withdrawn": "Aruanne tühistatud",
+        "noBundle": "Pitseeritud aruannet pole",
+        "noCode": "Koodi pole",
+        "active": "Kood aktiivne",
+        "expired": "Kood aegunud",
+        "usedUp": "Kood ära kasutatud",
+        "locked": "Kood lukustatud",
+        "review": "Eksperdi ülevaatusel"
+      },
+      "open": "Aruanne pitseeritakse ja antakse üle pärast käivituse lõppu. Saadame 48 tunni koodi ja te dekrüpteerite selle brauseris.",
+      "parked": "See käivitus ei saa alata: selle aruanne tuleb pitseerida teie aruandevõtmega ja sellel kontol seda pole. Määrake aruande parool ja käivitus algab ise. Ilma selleta tühistatakse see {days} päeva pärast tasuta.",
+      "noReport": "See käivitus lõppes ilma aruandeta. Aruanne avaldatakse ainult käivituse kohta, mis lõpeb täieliku või osalise tulemusega, seega pole midagi avada ega koodi küsida.",
+      "withdrawn": "Selle käivituse aruanne tühistati {date}. Pitseeritud fail ja selle üleandmiskoodid on kustutatud, seega seda ei saa enam avada. Kui teil on selle kohta küsimusi, võtke ühendust toega.",
+      "demoNoKey": "Käivitus on lõppenud, kuid aruande pitseerimiseks pole aruandevõtit. Määrake aruande parool ja see eelvaade pitseerib aruande kohe teie uue võtmega.",
+      "noBundle": "See käivitus lõppes ilma pitseeritud aruandeta. Aruannet ei saa hiljem pitseerida, sest portaal ei hoia kunagi loetavat koopiat. Võtke ühendust toega käivituse ID-ga {id}.",
+      "noCode": "Selle aruande jaoks pole praegu üleandmiskoodi. Pitseeritud aruanne ise on salvestatud. Küsige allpool kood.",
+      "active": "Kood kehtib kuni {until}. Jäänud on {left} / {max} allalaadimist. Allalaadimine on krüpteeritud faili üks laadimine koodiga.",
+      "openReport": "Ava pitseeritud aruanne",
+      "openByMail": "Avage see e-kirjas oleva lingiga või küsige allpool uus kood.",
+      "expired": "Viimane kood aegus {date}.",
+      "usedUp": "Viimast koodi kasutati {max} korda, mis on selle piir.",
+      "locked": "Viimane kood lukustati{attempts, select, yes { pärast 10 valet katset} other {}}.",
+      "lockedOn": "Viimane kood lukustati {date}{attempts, select, yes { pärast 10 valet katset} other {}}.",
+      "untouched": "Pitseeritud aruanne ise on puutumata. Küsige allpool uus kood.",
+      "mail": {
+        "sent": "Kood saadeti aadressile {to}.",
+        "pending": "Koodiga kiri pole veel teele läinud. Proovime seda jätkuvalt aadressile {to} kohale toimetada.",
+        "bounced": "Koodiga kiri saadeti aadressile {to}, kuid tuli tagasi kättetoimetamata. Võtke ühendust toega: konto aadressi ei saa portaalis muuta.",
+        "suppressed": "Me ei saada kirju aadressile {to}: varasemad kirjad sellele aadressile tulid tagasi või lükati tagasi. Võtke ühendust toega.",
+        "failed": "Koodiga kirja ei saanud aadressile {to} saata. Küsige uus kood. Kui see kordub, võtke ühendust toega."
+      },
+      "review": "Aruanne on pitseeritud teie aruandevõtmega. Enne kui see teile avaldatakse, vaatab meie meeskonna inimene selle Deep testi leiud üle. Saate sõnumi koos aruande avamise koodiga, kui see avaldatakse.",
+      "sealed": "Aruanne on pitseeritud teie aruandevõtmega. Portaal salvestab ainult pitseeritud faili ega saa seda avada.",
+      "sealedToKey": "Pitseeritud võtmega",
+      "earlierKey": "Varasem võti. See aruanne avaneb selle võtme parooliga.",
+      "sha": "Pitseeritud paketi SHA-256",
+      "bundleLine": "{size}, pitseeritud {date}. Üleandmisleht kontrollib allalaadimist selle räsi vastu enne, kui midagi avab.",
+      "reissue": "Saada mulle uus kood",
+      "limited": "Küsisite viimase tunni jooksul {limit} uut koodi. Järgmine on võimalik pärast {retry}.",
+      "anHour": "tundi",
+      "rules": "Üleandmiskood aegub 48 tunni pärast. Dekrüpteerimiseks on vaja teie parooli. Uus kood asendab praeguse ja läheb ainult konto aadressile. Kõige rohkem {limit} uut koodi tunnis.",
+      "localCode": "Kohalik üleandmiskood: {code}"
+    },
+    "swarm": {
+      "warning": "hoiatus",
+      "title": "Parve mõtted",
+      "subtitle": "Kureeritud operaatori märkmed, mitte mudeli toores arutluskäik.",
+      "notes": "{count} {count, plural, one {märge} other {märget}}",
+      "live": "otse",
+      "archive": "arhiiv",
+      "collapse": "Ahenda",
+      "expand": "Laienda",
+      "warningLabel": "hoiatussilt",
+      "waiting": "Ootame parvelt esimesi märkmeid.",
+      "empty": "Selle käivituse kohta märkmeid ei salvestatud.",
+      "showing": "Näidatakse viimast {shown} märget {total}-st.",
+      "updates": "Uueneb iga paari sekundi järel, kui käivitus on avatud.",
+      "read": "Loe märkmeid",
+      "error": "Otsevoogu ei saanud värskendada. See proovib ise uuesti.",
+      "roles": {
+        "mapper": "Pinna kaardistamine",
+        "authz": "Juurdepääsu kontroll",
+        "injector": "Sisend ja süstimine",
+        "chain": "Rünnakuteed",
+        "exploiter": "Mõju tõendamine",
+        "frontend": "Kliendi ja bundle'i analüüs",
+        "api": "API lepingud ja versioonid",
+        "cloud": "Taristu ja avatus",
+        "session": "Identiteet ja seansid",
+        "logic": "Äriloogika ja võidujooksud",
+        "overseer": "Lõppkontroll ja tõendite audit",
+        "reporter": "Tõendid ja kirjeldus",
+        "swarm": "Agent"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Avage oma pitseeritud aruanne",
+    "stillStored": "Pitseeritud aruanne ise on endiselt kontol salvestatud. Selle omanik saab pärast sisselogimist küsida uue koodi.",
+    "problem": {
+      "replaced": "Selle aruande jaoks väljastati uuem kood, seega see kood ja selle link enam ei tööta. Uuem kood saadetakse e-postiga konto omanikule koos oma lingiga.",
+      "locked": "See üleandmiskood lukustati pärast liiga paljusid valesid koode ega tööta enam. {stillStored}",
+      "expired": "See üleandmiskood on aegunud. Kood kehtib 48 tundi. {stillStored}",
+      "used": "Seda üleandmiskoodi on kasutatud {max} korda, mis on selle piir. {stillStored}",
+      "unknown": "See link ei vii aruandeni. See võib olla puudulik või selle taga olevat aruannet enam ei pakuta. Kui olete omanik, logige sisse: käivituse leht näitab, kas aruanne on olemas."
+    },
+    "notAvailable": "See üleandmislink ei ole saadaval.",
+    "openRun": "Ava käivituse leht",
+    "requestCode": "Küsi uus kood",
+    "signIn": "Logi sisse",
+    "signInReissue": "Logi sisse, et uuesti väljastada",
+    "eyebrow": "Pitseeritud üleandmine",
+    "title": "Avage oma aruanne.",
+    "intro": "Hosti {host} aruanne on pitseeritud teie aruandevõtmega. Sisestage e-kirjas olnud 48 tunni kood ja oma aruande parool. Dekrüpteerimine toimub selles brauseris.",
+    "expires": "Link aegub {date}. Jäänud on {left} {left, plural, one {allalaadimine} other {allalaadimist}}. Allalaadimine on krüpteeritud faili üks laadimine selle koodiga. Avatud aruande salvestamine või printimine ei loe.",
+    "support": "Tugi ei saa aruannet dekrüpteerida ega teie parooli lähtestada. See on tahtlik: pitseeritud aruanne avaneb ainult teie aruandevõtme ja parooliga. Koodi saab kasutada {max} korda. Vale parooli sisestamine ei kuluta seda.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "See brauser ei toeta WebCryptot. Kasutage ajakohast brauserit HTTPS-i kaudu.",
+        "malformedData": "Aruande andmed on vigased ja neid ei saanud lugeda.",
+        "malformedKey": "Aruandevõti on vigane ja seda ei saanud lugeda.",
+        "wrongPassphrase": "Vale parool. Aruannet ei dekrüpteeritud.",
+        "damaged": "Allalaaditud fail ei vasta salvestatud aruandele (selle SHA-256 erineb). Midagi ei avatud. Proovige uuesti.",
+        "wrongKey": "See aruanne pitseeriti teise aruandevõtmega. Kasutage selle võtme parooli või taastekomplekti, millega see pitseeriti.",
+        "integrity": "Aruanne ei läbinud terviklikkuse kontrolli ja seda ei avatud. Salvestatud pakett võib olla kahjustatud.",
+        "badKit": "See fail ei ole hackmywebsite.ai taastekomplekt.",
+        "newerKit": "Selle taastekomplekti vorming on uuem, kui see leht mõistab."
+      },
+      "unreachable": "Serveriga ei saadud ühendust. Kontrollige ühendust ja proovige uuesti.",
+      "notOpened": "Aruannet ei saanud avada. Midagi ei näidatud.",
+      "kitMismatch": "See taastekomplekt on võtme {kitKey} jaoks. See aruanne on pitseeritud võtmega {keyId}. Laadige selle võtme komplekt.",
+      "kitLoaded": "Võtme {kitKey} taastekomplekt on laaditud. See jääb sellesse brauserisse.",
+      "enterCode": "Sisestage 48 tunni üleandmiskood.",
+      "needKit": "Laadige esmalt oma taastekomplekti fail või logige sisse konto omanikuna. Teie koodi ei ole kasutatud.",
+      "enterPassphrase": "Sisestage oma aruande parool.",
+      "couldNotOpenLink": "Seda üleandmislinki ei saanud avada.",
+      "codeNotUsed": "{message} Teie koodi ei kasutatud.",
+      "printTitle": "Aruande prinditav koopia",
+      "printBlocked": "See brauser blokeeris lehelt printimise. Laadige HTML alla ja printige see fail.",
+      "decryptedFor": "Aruanne dekrüpteeritud: {host}",
+      "downloadsUsed": "Kasutatud {downloads} / {max} allalaadimist. Kood aegub {date}.",
+      "print": "Prindi / PDF",
+      "bundleSha": "Pitseeritud paketi SHA-256",
+      "reportKey": "Aruandevõti",
+      "matched": "Pitseeritud pakett vastas sellele räsile enne avamist. Allolev eelvaade ei saa käivitada skripte ega laadida midagi väljastpoolt.",
+      "downloadNote": "Allalaaditud HTML- või ZIP-fail ei ole teie seadmes enam kaitstud: see ei ole krüpteeritud ja selle eelvaate kaitsemeetmed sellele ei kehti.",
+      "frameTitle": "Pitseeritud aruanne: {host}",
+      "localCode": "Kohalik üleandmiskood: {code}",
+      "codeLabel": "48 tunni üleandmiskood",
+      "ownerKey": "Olete sisse logitud konto omanikuna, seega on selles brauseris juba teie lukustatud aruandevõti{retired}. See vajab veel teie parooli.",
+      "retired": " ({keyId}, varasem võti: kasutage parooli, mis teil selle jaoks oli)",
+      "kitLabel": "Taastekomplekti fail",
+      "kitHelp": "Fail, mille salvestasite aruandevõtme ({keyId}) loomisel. Seda loetakse selles brauseris ja seda ei laadita kunagi üles.",
+      "noKit": "Komplekti pole käepärast?",
+      "signInOwner": "Logige sisse konto omanikuna",
+      "openAgain": "ja avage see link uuesti.",
+      "ownerNoKey": "Teie kontol ei ole enam selle aruande lukustatud võtit, seega on komplekt ainus viis seda avada.",
+      "otherAccount": "Olete sisse logitud kontole, millele see aruanne ei kuulu.",
+      "passphraseLabel": "Aruande parool",
+      "passphrasePlaceholder": "Teie aruande parool",
+      "decrypting": "Dekrüpteerimine...",
+      "open": "Ava pitseeritud aruanne",
+      "footer": "Dekrüpteerimine toimub selles brauseris. Teie parooli ei saadeta kunagi serverisse. Seda kontrollitakse esmalt teie võtme vastu, seega trükiviga ei kuluta koodi."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Kõigepealt luba",
+        "text": "Testime ainult saite, mille kohta olete näidanud, et need on teie omad."
+      },
+      "fix": {
+        "title": "Parandus, mitte hirm",
+        "text": "Iga probleemiga kaasneb lihtne selgitus ja parandamise sammud."
+      },
+      "yours": {
+        "title": "Ainult teie oma",
+        "text": "Teie aruanne on lukus. Ainult teie saate selle avada."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Tõendage, et see on teie oma",
+        "text": "Lisage lühike kood oma saidile või domeeni seadetesse või kinnitage e-posti teel. Siis teame, et see on teie oma."
+      },
+      "pick": {
+        "title": "Valige pakett",
+        "text": "Kiirskaneerimine, Pentest või Deep, igaüks ühe kindla hinnaga. Laadige saldot ja alustage teste sellest või makske iga testi eest kassas."
+      },
+      "test": {
+        "title": "Meie testime",
+        "text": "Meie agendid testivad teie saiti. Test ei maksa kunagi rohkem kui selle hind."
+      },
+      "read": {
+        "title": "Lugege oma aruannet",
+        "text": "Saate lukustatud aruande ja koodi e-postiga. Ainult teie saate selle avada."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS-kirje",
+        "text": "TXT-väärtus nimel _hackmywebsite teie domeenil."
+      },
+      "file": {
+        "title": "Fail saidil",
+        "text": "Väike tekstifail kaustas /.well-known/."
+      },
+      "meta": {
+        "title": "Meta-silt",
+        "text": "Üks silt teie avalehe päises."
+      },
+      "mail": {
+        "title": "Rollipostkast",
+        "text": "Kood, mis saadetakse aadressile admin@, security@ või muule domeeni rolliaadressile."
+      },
+      "signed": {
+        "title": "Allkirjastatud volitus",
+        "text": "Allkirjastatud kinnitus, mida meie meeskond kontrollib käsitsi."
+      }
+    },
+    "listJoin": "{list} ja {last}",
+    "faq": {
+      "pentest": {
+        "q": "Kas see on läbistustest?",
+        "a": "See on volitatud, agentide tehtud turvahindamine. Iga leiuga kaasneb päring ja vastus, mis seda tõendab. Olekut muutvat ärakasutamist tehakse ainult selgesõnalisel nõusolekul ja kontrollitud sihtmärgil."
+      },
+      "firstRun": {
+        "q": "Mida on mul vaja enne esimest käivitust?",
+        "a": "Kontrollitud domeeni ja aruande parooli. Portaal näitab, kumb veel puudub. Test algab teie saldost, mida saate eelnevalt laadida. Kui teie saldo ei kata hinda, maksate selle testi eest kassas."
+      },
+      "cost": {
+        "q": "Kui palju see maksab?",
+        "a": "Üks kindel hind testi kohta, ilma käibemaksuta: {prices}. {onRequest} testide hind lepitakse kokku päringu alusel. Pentest ja Deep test sisaldavad üht tasuta kordustesti {days} päeva jooksul pärast testi lõppu."
+      },
+      "clean": {
+        "q": "Mis siis, kui midagi ei leita?",
+        "a": "Tulemus loetakse puhtaks, kui katvus oli täielik, midagi ei kinnitatud keskmisel või kõrgemal tasemel ja midagi ei kahtlustata kõrgel või kriitilisel tasemel. Siis maksate kõige rohkem 50 €: ülejäänud hind kantakse kohe teie saldole tagasi või pärast meie meeskonna kontrolli, kui see on üle 250 €."
+      },
+      "fails": {
+        "q": "Mis siis, kui käivitus ebaõnnestub?",
+        "a": "Käivitus, mis ebaõnnestub või lõpeb ilma kasutatava tulemuseta, ei maksa midagi ja selle broneering vabastatakse."
+      },
+      "cancel": {
+        "q": "Kas ma saan käivituse tühistada?",
+        "a": "Jah. Ootel käivitus tühistatakse tasuta. Töötav käivitus peatub umbes kümne minuti jooksul ja maksate seni tehtud töö eest, kunagi rohkem kui hind."
+      },
+      "expire": {
+        "q": "Kas mu saldo aegub ja kas ma saan selle tagasi?",
+        "a": "Iga laadimine kehtib 42 päeva ja tuletame teile meelde 12 ja 4 päeva enne. Tugi saab laadimise kasutamata osa teie kaardile tagasi saata."
+      },
+      "read": {
+        "q": "Kas te saate minu aruannet lugeda?",
+        "a": "Ei. Valmis aruanne pitseeritakse teie aruandevõtmega ja ainult teie parool avab selle võtme. Töötajad ja tugi saavad alla laadida ainult krüpteeritud teksti. Käivituse leht näitab leidude pealkirju koos nende raskusastme ja lõpp-punktiga ning edenemist nii käivituse ajal kui ka pärast. Tõendid ja täielik aruanne salvestatakse ainult pitseeritud paketina."
+      },
+      "open": {
+        "q": "Kuidas ma oma aruande avan?",
+        "a": "Saadame lingi ja koodi, mis kehtib 48 tundi. Avate aruande brauseris selle koodi ja oma parooliga: sisse logituna või teises seadmes salvestatud taastekomplektiga. Vajadusel saate küsida uue koodi."
+      },
+      "passphrase": {
+        "q": "Mis siis, kui kaotan oma parooli?",
+        "a": "Me ei saa seda lähtestada, sest me ei saa seda kunagi kätte. Sellega pitseeritud aruanded jäävad suletuks. Saate määrata uue võtme tulevaste aruannete jaoks."
+      },
+      "own": {
+        "q": "Kuidas te teate, et sait on minu oma?",
+        "a": "Enne käivitust tõendate kontrolli DNS-kirje, saidil oleva faili, meta-sildi, domeeni rollipostkasti saadetud koodi või allkirjastatud volitusega. Tõend kehtib 90 päeva ja kontroll korratakse käivituse alguses."
+      },
+      "subdomains": {
+        "q": "Kas kontroll katab ka minu alamdomeenid?",
+        "a": "See katab täpse nime ja selle www-kuju. Iga muu alamdomeen lisatakse ja kontrollitakse eraldi."
+      },
+      "client": {
+        "q": "Kas ma saan testida saiti, mida haldan kliendi jaoks?",
+        "a": "Jah, omaniku tõendiga: klient lisab DNS-kirje, faili või meta-sildi või allkirjastab volituse, mille te üles laadite ja mille me allkirjastajaga kinnitame."
+      },
+      "duration": {
+        "q": "Kui kaua see aega võtab?",
+        "a": "Kiirskaneerimine võtab pärast algust tavaliselt {recon}, Pentest {pentest} ja Deep test {deep}. Oodates näitab portaal teie kohta järjekorras ja hinnangulist algusaega ning saate e-kirja, kui teie käivitus algab. Deep testi aruanne tuleb pärast seda, kui meie meeskond on leiud üle vaadanud."
+      }
+    },
+    "severity": {
+      "critical": "Kriitiline",
+      "high": "Kõrge",
+      "medium": "Keskmine",
+      "low": "Madal",
+      "info": "Info"
+    },
+    "preview": {
+      "verdict": "Hinnang",
+      "more": "Veel {count} leidu, parandusplaan ja see, mis vastu pidas"
+    },
+    "hero": {
+      "start": "Alusta hindamist",
+      "how": "Kuidas see töötab"
+    },
+    "side": {
+      "title": "Oleme teie poolel.",
+      "p1": "Varem või hiljem proovib keegi teie veebisaidile sisse murda. Parem, kui teete seda esimesena ise.",
+      "p2": "Testime teie saiti nii, nagu häkker seda teeks. Ainult teie loal, tulemusi näete ainult teie ja iga probleemiga kaasneb parandus.",
+      "p3": "Me ei ole siin teid hirmutamas. Tahame aidata teil augud sulgeda, enne kui keegi teine need leiab."
+    },
+    "method": {
+      "title": "Kuidas see töötab, neljas sammus.",
+      "text": "Teie valite, mida me testime ja kui palju soovite kõige rohkem kulutada. Saate iga sammu oma kontol jälgida."
+    },
+    "team": {
+      "title": "Pühendunud väljaõppinud agentide meeskond.",
+      "text": "Iga agent on õpetatud üheks tööks ega tee midagi muud. Nad töötavad teie saidil samal ajal, annavad üksteisele vihjeid ja juhtagent kontrollib iga tulemuse üle, enne kui see teieni jõuab. Klõpsake agendil, et temaga tutvuda."
+    },
+    "evidence": {
+      "title": "Iga probleemiga kaasneb tõend.",
+      "p1": "Iga probleemi kohta näete, mida me tegime, mis juhtus, miks see on oluline ja kuidas seda parandada.",
+      "p2": "See on päris aruanne käivitusest sihtmärgi {target} vastu, mis on testrakendus, mille ehitasime meelega ebaturvaliseks. Sünteetilised andmed, päris leiud.",
+      "cta": "Loe näidisaruannet"
+    },
+    "pricing": {
+      "title": "Hinnad.",
+      "text": "Üks kindel hind testi kohta, ilma käibemaksuta. Test ei maksa kunagi rohkem kui selle hind. Pentest ja Deep test sisaldavad üht tasuta kordustesti {days} päeva jooksul.",
+      "featured": "hea esimene valik",
+      "from": "alates",
+      "exVat": "ilma käibemaksuta",
+      "start": "Alusta",
+      "quote": "Küsi pakkumist",
+      "footnote": "Kui kohaldub käibemaks, lisab Stripe selle kassas. Kasutamata saldo kehtib 42 päeva. Kui me midagi ei leia, maksate kõige rohkem 50 €."
+    },
+    "sealed": {
+      "title": "Ainult teie saate oma aruannet lugeda.",
+      "text": "Kui test on tehtud, lukustatakse teie aruanne teie enda võtmega. Saate koodi e-postiga. Avage see oma kontol või teises seadmes taastekomplektiga. Me ei saa salvestatud aruandeid lugeda.",
+      "codeValue": "48 h",
+      "codeLabel": "kood",
+      "keyValue": "Teie võti",
+      "keyLabel": "peavõtit pole",
+      "atRestValue": "Krüpteeritud",
+      "atRestLabel": "salvestatuna"
+    },
+    "ownSites": {
+      "title": "Testime ainult saite, mis on teie omad.",
+      "text": "Kellegi teise saidi testimine ei ole lubatud. Seega näitate kõigepealt, et sait on teie oma, ühel viiest lihtsast viisist. Kontrollime uuesti vahetult enne testi algust."
+    },
+    "live": {
+      "title": "Jälgige oma testi reaalajas.",
+      "text": "Ei mingit musta kasti. Kui agendid töötavad, näete oma kontol, mida nad teevad, mida nad seni leidsid ja kui suur osa hinnast on seni kasutatud. Saate testi igal hetkel peatada.",
+      "b1": "Uuendused testi käigus",
+      "b2": "E-kiri, kui see algab ja kui teie aruanne on valmis",
+      "b3": "Peatage igal ajal, maksate ainult kasutatu eest",
+      "running": "Test on käinud 1 h 12 min",
+      "badge": "Otse",
+      "used": "Seni kasutatud",
+      "usedOf": "{used} / {total}",
+      "e1": "Mapper leidis 148 lehte ja 12 vormi",
+      "e2": "Access testib kliendi sisselogimist",
+      "e3": "Võimalik nõrk koht kontaktivormis",
+      "e3tag": "Kontrollimisel",
+      "e4": "Kinnitatud: haldusleht on kättesaadav ilma sisselogimiseta",
+      "e4tag": "Kõrge",
+      "e5": "Injector testib otsinguvälja",
+      "e5tag": "Praegu"
+    },
+    "reviews": {
+      "title": "Mida teised meist ütlevad.",
+      "text": "Poeomanikud, asutajad ja arendajad, kes testisid oma saiti meiega."
+    },
+    "questions": "Küsimused.",
+    "final": {
+      "title": "Leidke oma nõrgad kohad enne, kui keegi teine seda teeb.",
+      "text": "Valige pakett, tõendage, et sait on teie oma, ja saage selge aruanne koos parandustega. Kiirskaneerimine maksab {price}.",
+      "start": "Alusta oma testi",
+      "talk": "Võtke meiega ühendust"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Peata",
+    "play": "Esita automaatselt",
+    "captions": {
+      "website": {
+        "title": "See on teie veebisait.",
+        "text": "Igaüks internetis jõuab selleni. See tähendab ka, et igaüks võib proovida sisse murda."
+      },
+      "test": {
+        "title": "Me testime seda teie eest.",
+        "text": "Teie loal proovivad meie agendid sisse pääseda nii, nagu häkker seda teeks. Iga agent kontrollib üht osa."
+      },
+      "us": {
+        "title": "Te teate alati, et see oleme meie.",
+        "text": "Meie testliiklus tuleb ühelt kindlalt aadressilt ja kannab meie nime. Teie majutus näeb täpselt, mida me teeme."
+      },
+      "hosted": {
+        "title": "Ükskõik kus see asub.",
+        "text": "Pole oluline, kus teie sait töötab. Me saame seda testida."
+      },
+      "own": {
+        "title": "Ainult teie oma sait.",
+        "text": "Kõigepealt näitate meile, et sait on teie oma. Me ei testi kunagi midagi muud."
+      },
+      "checked": {
+        "title": "Kõik kontrollitakse.",
+        "text": "Sisselogimised, vormid, lehed ja seaded. Iga leitud probleem kontrollitakse uuesti, enne kui see teie aruandesse jõuab."
+      },
+      "advice": {
+        "title": "Selged nõuanded.",
+        "text": "Iga probleemi kohta: mis see on, kui tõsine see on ja kuidas seda parandada."
+      },
+      "read": {
+        "title": "Ainult teie saate seda lugeda.",
+        "text": "Teie aruanne on lukus. Ainult teie saate selle avada. Igal testil on üks kindel hind."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Parve agendid",
+    "agents": {
+      "mapper": {
+        "tag": "Luuraja",
+        "text": "Leiab teie saidilt iga lehe, vormi ja peidetud sissepääsu, et ülejäänud meeskond teaks täpselt, kust otsida.",
+        "steps": {
+          "0": "Läbib lehed, skriptid ja saidikaardid",
+          "1": "Loetleb vormid, parameetrid ja API-marsruudid",
+          "2": "Postitab kaardi ühisele tahvlile"
+        }
+      },
+      "access": {
+        "tag": "Lukutestija",
+        "text": "Kontrollib, kas keegi pääseb sinna, kuhu ei tohiks: teiste klientide andmetesse, halduslehtedele või vanadesse seanssidesse.",
+        "steps": {
+          "0": "Vahetab konto- ja kirje-ID-sid",
+          "1": "Kutsub kaitstud marsruute ilma seansita",
+          "2": "Kasutab uuesti vanu ja aegunud tõendeid"
+        }
+      },
+      "injector": {
+        "tag": "Koormustestija",
+        "text": "Täidab iga välja sisendiga, mida teie sait ei oota, ja jälgib, kas see läheb katki või paljastab liiga palju.",
+        "steps": {
+          "0": "Testib vorme, päiseid ja päringuparameetreid",
+          "1": "Otsib SQL-, skripti- ja mallisüstimist",
+          "2": "Püsib teie antud nõusoleku piires"
+        }
+      },
+      "impact": {
+        "tag": "Tõendi ehitaja",
+        "text": "Näitab, mida ründaja nõrga kohaga päriselt teha saaks, et teaksite, milliseid probleeme esimesena parandada.",
+        "steps": {
+          "0": "Seob leiud ründeteeks",
+          "1": "Mõõdab, mis on avatud",
+          "2": "Lisab päringu, vastuse ja paranduse"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Omanik",
+      "CTO": "Tehnoloogiajuht",
+      "Founder": "Asutaja",
+      "Lead developer": "Juhtiv arendaja",
+      "Operations": "Tegevusjuht",
+      "Partner": "Partner"
+    }
+  },
+  "login": {
+    "metaTitle": "Logi sisse | hackmywebsite.ai",
+    "errors": {
+      "email": "Sisestage kehtiv e-posti aadress.",
+      "config": "E-postiga sisselogimine ei ole selles serveris veel seadistatud.",
+      "rate": "Sellest võrgust on liiga palju sisselogimispäringuid. Oodake {minutes} minutit ja proovige uuesti.",
+      "send": "Me ei saanud sisselogimiskirja praegu saata. Proovige minuti pärast uuesti.",
+      "undeliverable": "Me ei saada sellele aadressile kirju: varasemad kirjad tulid tagasi või märgiti soovimatuks, seega linki ei saadetud. Kirjutage sellest postkastist aadressile {support} ja me uurime asja. Teise aadressiga sisselogimine avab eraldi, tühja konto.",
+      "verification": "See sisselogimislink ei kehti enam. Link töötab üks kord ja aegub {minutes} minuti pärast. Küsige allpool uus.",
+      "accessDenied": "Selle kontoga ei saa sisse logida.",
+      "default": "Sisselogimine ei õnnestunud. Proovige uuesti."
+    },
+    "eyebrow": "Portaal",
+    "title": "Logige sisse ja vaadake, mis on avatud.",
+    "intro": "Võlulink hoiab konto lihtsana. Teie saldo, kontrollitud domeenid ja hindamised on ühes kohas. Oleme head poisid: testime seda, mis on teie oma, teie loal, ja ainult teie saate lõpparuande avada.",
+    "point1": "Kontrollige oma domeeni DNS-kirje, faili, meta-sildi või rollipostkasti abil.",
+    "point2": "Laadige üks kord. Mida käivitus ei kasuta, läheb tagasi teie saldole.",
+    "point3": "Saate teate, kui parv alustab ja kui edenemise ülevaade on valmis.",
+    "sampleReport": "Vaadake, milline näeb välja aruanne",
+    "signIn": "Logi sisse",
+    "localMode": "kohalik režiim",
+    "sentTo": "Sisselogimislink on teel aadressile {email}, kui see aadress saab meie kirju vastu võtta.",
+    "sentAnon": "Sisselogimislink on teel, kui sisestatud aadress saab meie kirju vastu võtta.",
+    "sentExpiry": "Link töötab üks kord ja aegub {minutes} minuti pärast.",
+    "sentWrong": " Pole teie aadress? Sisestage allpool õige.",
+    "sentSpam": "Mõne minuti pärast pole midagi? Vaadake rämpsposti kausta. Üks aadress saab kõige rohkem {limit} linki {minutes} minuti kohta ja {daily} päevas: sellest suurem päring jäetakse teateta kõrvale.",
+    "workEmail": "Töö e-post",
+    "enterLocal": "Sisene kohalikku portaali",
+    "sendLink": "Saada võlulink",
+    "localNote": "Kohalik režiim logib teid kohe sisse. See on olemas ainult kohalikus paigalduses.",
+    "mailNote": "Saadame teile lingi, mis töötab üks kord ja aegub {minutes} minuti pärast. Kasutame seda aadressi ainult teie konto, teadete ja üleandmiskoodide jaoks.",
+    "continueNote": "Pärast sisselogimist jätkate soovitud lehele.",
+    "backToSite": "Tagasi saidile",
+    "needHelp": "Vajate abi?",
+    "confirm": {
+      "metaTitle": "Kinnita sisselogimine | hackmywebsite.ai",
+      "title": "Kinnita sisselogimine",
+      "aboutTo": "Olete sisse logimas kasutajana",
+      "switching": "See brauser on praegu sisse logitud kasutajana {current}. Jätkamine vahetab selle ülaltoodud kontole.",
+      "button": "Logi sisse",
+      "note": "Link töötab üks kord ja aegub {minutes} minutit pärast selle küsimist. Te ei küsinud seda? Sulgege see leht: midagi ei juhtu enne nupule vajutamist."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Kinnita sisselogimisaadress | hackmywebsite.ai",
+    "eyebrow": "Sisselogimisaadress",
+    "invalid": "Kinnituslink töötab üks kord, {hours} tundi, ja ainult siis, kui selle taotlus on avatud. Logige sisse ja küsige uuesti oma kontolehel, kui vajate muudatust endiselt.",
+    "refused": {
+      "taken": "See aadress kuulub juba ühele kontole, seega ei saa see olla teise konto sisselogimisaadress. Midagi ei muudetud. Selle aadressi seal kasutamiseks tuleb konto, millele see kuulub, esmalt sulgeda. Või valige teine aadress.",
+      "staffAddress": "Sellest aadressist ei saa kliendikonto sisselogimisaadressi. Midagi ei muudetud."
+    },
+    "done": {
+      "addressConfirmed": "Aadress kinnitatud",
+      "changeConfirmed": "Muudatus kinnitatud",
+      "ready": "Mõlemad aadressid on kinnitatud. Järgmisena viivad meie töötajad muudatuse lõpule. Kui see on tehtud, saate kirja mõlemale aadressile. Kuni selleni logige sisse oma praeguse aadressiga.",
+      "new": "See aadress on kinnitatud. Muudatus vajab ka kinnitust konto praeguselt sisselogimisaadressilt: saatsime sinna lingi.",
+      "old": "Muudatus on teie praeguselt aadressilt kinnitatud. See vajab ka kinnitust uuelt aadressilt: saatsime sinna lingi."
+    },
+    "rateTitle": "Liiga palju katseid",
+    "rateText": "Sellest võrgust prooviti liiga palju kinnitusi. Oodake mõni minut ja avage link uuesti.",
+    "refusedTitle": "Seda aadressi ei saa kasutada",
+    "invalidTitle": "See link ei tööta enam",
+    "openAccount": "Ava oma konto",
+    "newTitle": "Kinnitage oma uus sisselogimisaadress",
+    "newIntro": "Olete kinnitamas, et see aadress on teie oma:",
+    "newBody": "Kui meie töötajad muudatuse lõpule viivad, saab sellest konto {old} sisselogimisaadress. Enne seda ei muutu midagi.",
+    "newButton": "Kinnita see aadress",
+    "notAsked": "Te ei küsinud seda? Sulgege see leht: midagi ei juhtu enne nupule vajutamist.",
+    "oldTitle": "Kinnitage oma sisselogimisaadressi muutmine",
+    "oldIntro": "Olete kinnitamas, et teie konto sisselogimisaadress",
+    "oldBody": "võib muutuda aadressiks {new}. Midagi ei muutu, kuni ka uus aadress on kinnitatud ja meie töötajad muudatuse lõpule viivad.",
+    "oldButton": "Kinnita muudatus",
+    "oldNotAsked": "Te ei küsinud seda? Sulgege see leht ja kirjutage aadressile {abuse}: midagi ei juhtu enne nupule vajutamist."
+  },
+  "packages": {
+    "retestLine": "Üks tasuta kordustest samale domeenile, alustatud {days} päeva jooksul pärast testi lõppu",
+    "from": "alates {price}",
+    "testLabel": "{test}: {host}",
+    "RECON": {
+      "name": "Kiirskaneerimine",
+      "testName": "Kiirskaneerimine",
+      "summary": "Kaardistab saidi välispinna ja teeb kergeid kontrolle, ilma ärakasutamiseta.",
+      "contents": {
+        "0": "Kaart lehtedest, marsruutidest ja lõpp-punktidest, mida sait avaldab",
+        "1": "Kerged juurdepääsukontrolli ja sisendi töötlemise kontrollid ainult lugemispäringutega (GET, HEAD ja OPTIONS)",
+        "2": "Midagi ei kasutata ära ja saidil ei muudeta midagi",
+        "3": "Pitseeritud lõpparuanne"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "Agentide parv testib aktiivselt juurdepääsukontrolli, süstimist, seansse, API-sid ja äriloogikat, ainult lugedes.",
+      "contents": {
+        "0": "Kogu agentide parv, ilma saidi andmeid muutmata",
+        "1": "Kontrollitud leiud: iga kõrge ja kriitilise taseme väide korratakse enne aruandesse jõudmist",
+        "2": "Pitseeritud lõpparuanne",
+        "3": "Üks tasuta kordustest samale domeenile, alustatud {days} päeva jooksul pärast testi lõppu"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep test",
+      "summary": "Nagu Pentest, lisaks mõju tõendamine testobjektidel, mille agendid ise loovad, teie nõusolekul.",
+      "contents": {
+        "0": "Kõik, mis kuulub Pentesti",
+        "1": "Mõju tõendamine: agendid võivad muuta enda loodud objekte ja need tagasi võtta",
+        "2": "Ainult teie selgesõnalisel nõusolekul andmeid muutvateks testideks",
+        "3": "Meie meeskonna inimene vaatab iga leiu üle enne, kui aruanne teile avaldatakse, ka kordustesti puhul",
+        "4": "Koos avaldatud aruandega link, et leppida meiega kokku kõne selle üle",
+        "5": "Üks tasuta kordustest samale domeenile, alustatud {days} päeva jooksul pärast testi lõppu"
+      }
+    },
+    "onRequest": {
+      "name": "Suurem või korduv",
+      "priceLabel": "Päringu alusel",
+      "summary": "Mitu domeeni või perioodilised testid, enne meiega kokku lepitud.",
+      "contents": {
+        "0": "Mitu domeeni",
+        "1": "Perioodilised testid"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Edenemise ülevaated testi ajal",
+    "RECON": {
+      "includes": {
+        "0": "Marsruutide ja lõpp-punktide kaart",
+        "1": "Autentimise piirid",
+        "2": "Edenemise ülevaated testi ajal",
+        "3": "Pitseeritud lõpparuanne"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Recon katvus",
+        "1": "Ainult lugemisega ärakasutamine",
+        "2": "Edenemise ülevaated testi ajal",
+        "3": "Pitseeritud lõpparuanne"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Kogu parv",
+        "1": "Nõusolekul põhinevad muudatused enda objektidel",
+        "2": "Edenemise ülevaated testi ajal",
+        "3": "Pitseeritud lõpparuanne"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "50 € kuni 99 €",
+        "typical": "1 kuni 3 tundi"
+      },
+      "100-249": {
+        "label": "100 € kuni 249 €",
+        "typical": "2 kuni 6 tundi"
+      },
+      "250-499": {
+        "label": "250 € kuni 499 €",
+        "typical": "4 kuni 12 tundi"
+      },
+      "500-999": {
+        "label": "500 € kuni 999 €",
+        "typical": "12 kuni 24 tundi"
+      },
+      "1000-4999": {
+        "label": "1000 € kuni 4999 €",
+        "typical": "1 kuni 3 tööpäeva"
+      },
+      "5000+": {
+        "label": "5000 € ja rohkem",
+        "typical": "5 kuni 10 tööpäeva"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Näidisaruanne | hackmywebsite.ai",
+    "metaDescription": "Päris hackmywebsite.ai aruanne käivitusest PixelDropi vastu, mis on meelega ebaturvaliseks ehitatud testrakendus. Iga leid koos tõendi, lihtsas keeles riski ja parandusega.",
+    "eyebrow": "Näidisaruanne",
+    "title": "{target} turvahindamine",
+    "date": "Kuupäev",
+    "runTime": "Kestus",
+    "agents": "Agendid",
+    "agentSteps": "Agentide sammud",
+    "disclaimer": "See on päris aruanne, veebi jaoks lühendatud. Sihtmärk on laborirakendus, mille ehitasime meelega ebaturvaliseks, seega selles pole päris kliendiandmeid. Paroolid, tõendid ja töötavad ründestringid on meelega välja jäetud.",
+    "verdict": "Hinnang",
+    "rawNote": "Agendid logisid {raw} toorleidu. Duplikaadid liideti ja iga väidet kontrolliti tõendite vastu, mille järel jäi alles {total} aruande punkti.",
+    "findingsLabel": "Leiud",
+    "findingsTitle": "Mida me leidsime",
+    "findingsLead": "Iga leid ütleb, kus see on, mida me nägime, miks see on oluline ja kuidas seda parandada. Kinnitatud tähendab, et agendid tõendasid seda päris päringu ja vastusega. Kahtlustatav tähendab, et märgid on olemas, aga tõend ei ole täielik.",
+    "status": {
+      "confirmed": "kinnitatud",
+      "suspected": "kahtlustatav"
+    },
+    "severity": {
+      "critical": "Kriitiline",
+      "high": "Kõrge",
+      "medium": "Keskmine",
+      "low": "Madal",
+      "info": "Info"
+    },
+    "whatWeSaw": "Mida me nägime",
+    "whyItMatters": "Miks see on oluline",
+    "howToFix": "Kuidas parandada",
+    "defaultRisk": "Iseenesest väike, aga see aitab ründajal suuremaid auke leida.",
+    "proof": "Tõend, sisse logitud demo-vaataja kontoga",
+    "planLabel": "Parandusplaan",
+    "planTitle": "Mida teha, järjekorras",
+    "planLead": "Aruanne muudab leiud plaaniks. Nimekirja algus sulgeb teed, mis viivad täieliku ülevõtmiseni.",
+    "effort": {
+      "small": "väike töö",
+      "medium": "keskmine töö",
+      "large": "suur töö"
+    },
+    "heldLabel": "Mis pidas vastu",
+    "heldTitle": "Mis on juba hästi tehtud",
+    "heldLead": "Hea aruanne ütleb ka, mille pärast võite enam mitte muretseda. Neid kontrolle prooviti ja need läbiti.",
+    "limitsLabel": "Piirangud",
+    "limitsTitle": "Mida see aruanne ei kata",
+    "ctaTitle": "Soovite seda oma saidi jaoks?",
+    "ctaText": "Teie aruanne pitseeritakse teie võtmega, seega saate selle avada ainult teie.",
+    "ctaButton": "Alusta hindamist",
+    "data": {
+      "meta": {
+        "targetNote": "Failijagamise rakendus, mille ehitasime meelega ebaturvaliseks. Ainult sünteetilised andmed.",
+        "date": "10. november 2026",
+        "duration": "20 minutit"
+      },
+      "verdict": {
+        "title": "Tõsiselt avatud. Sellisena pole ohutu kasutada.",
+        "lede": "Sait lubab võõrastel teha liiga palju. Külastaja, kes kunagi sisse ei logi, saab lugeda faile ja töötajate paroole ning sealt edasi haldurikonto üle võtta.",
+        "nextTitle": "Alustage siit: sulgege allalaadimislink",
+        "nextText": "See on kõige ohtlikum viga, sest üks võõra päring tagastab kogu lähtekoodi. Parandage see täna, seejärel testige uuesti topeltkodeeritud teedega."
+      },
+      "findings": {
+        "F01": {
+          "title": "Iga konto saab lugeda kõiki privaatseid faile",
+          "seen": "Logige sisse tavalise kontoga, muutke lingis olevat numbrit ja avate kellegi teise faili. Rakendus ei kontrolli kunagi, kellele see kuulub.",
+          "risk": "Võõras tasuta kontoga loeb kõiki privaatseid faile, ka halduri omi. Kui need failid sisaldavad isikuandmeid, on see GDPR-i alusel teatamiskohustuslik rikkumine.",
+          "fix": "Kontrollige omandit iga failipäringu puhul ja tagastage muidu 403 või 404. Testige uuesti kahe kontoga, mis proovivad avada teineteise faile.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Anonüümne külastaja saab lugeda serveri mis tahes faili",
+          "seen": "Allalaadimislink aktsepteerib teid, mis väljuvad failikaustast. Ilma sisselogimiseta tagastab üks päring salajase võtmefaili ja rakenduse lähtekoodi.",
+          "risk": "Lähtekood sisaldab töötajate paroole, seega avab see üksainus viga haldurikonto.",
+          "fix": "Dekodeerige tee üks kord, lahendage see korrektselt ja serveerige ainult failikausta sees olevaid faile. Testige uuesti topeltkodeeritud teedega ja tavalise failiga.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Anonüümsest külastajast täielikuks halduriks kolme sammuga",
+          "seen": "Kõigepealt loeb võõras lähtekoodi. See sisaldab paroole lihttekstina. Nendega logib ta sisse haldurina ja näeb kõike.",
+          "risk": "Ründaja tegutseb haldurina, loeb kõiki faile ja auditilogi.",
+          "fix": "Vahetage kõik paroolid ja viige need koodist välja. Seejärel kinnitage, et vanad paroolid lükatakse tagasi.",
+          "where": "/login ja /admin"
+        },
+        "F04": {
+          "title": "Piiratud kaust avaneb teistsuguse kirjapildiga",
+          "seen": "Rakendus võrdleb kausta nime lihttekstina, seega pääseb sama tee veidi teistsugune kirjapilt läbi. Sisselogimist pole vaja.",
+          "risk": "Ainult turvameeskonnale mõeldud failid on avalikud, samas kui just haldur saab keeldumise.",
+          "fix": "Normaliseerige tee enne juurdepääsukontrolli ja keelduge kahtluse korral. Testige uuesti mitme kirjapildiga, sisse ja välja logituna.",
+          "where": "/download, sisemine kaust"
+        },
+        "F05": {
+          "title": "Töötajate paroolid on salvestatud lähtekoodi",
+          "seen": "Kolm parooli on lihttekstina lähtefailis, mille allalaadimisviga suudab kätte saada.",
+          "risk": "Igaüks, kes faili loeb, logib sisse toimetaja või haldurina.",
+          "fix": "Viige saladused serveri konfiguratsiooni ja ärge kunagi serveerige lähtefaile. Kinnitage, et vanad väärtused enam ei tööta.",
+          "where": "Rakenduse lähtefail"
+        },
+        "F06": {
+          "title": "Sissetungija ei jäta jälgi ja teda ei saa eemaldada",
+          "seen": "Auditilogi on fikseeritud nimekiri, seega sisselogimine ei lisa sinna midagi. Seansse ei saa keskselt tühistada.",
+          "risk": "Te ei märkaks sissemurdmist ega saaks sissetungijat välja lukustada, isegi mitte parooli muutes.",
+          "fix": "Kirjutage iga sisselogimine ja failide lugemine päris logisse ning lisage võimalus lõpetada korraga kõik konto seansid.",
+          "where": "Auditilogi ja seansid"
+        },
+        "F07": {
+          "title": "Töötavad sisselogimisandmed on avaldatud",
+          "seen": "Avalik fail sisaldab päris sisselogimisandmeid ja avalik API kordab neid.",
+          "fix": "Eemaldage fail ja vahetage parool. Kinnitage, et vana parool lükatakse tagasi.",
+          "where": "Avalik fail ja /api/files"
+        },
+        "F08": {
+          "title": "Piiratud faili nimi näidatakse võõrastele",
+          "seen": "Anonüümsed külastajad näevad piiratud faili nime ja suurust ning juurdepääsukontroll võrdleb ainult seda nime.",
+          "fix": "Jätke piiratud failid avalikest vastustest välja ja kinnitage, et nimi ei ilmu enam API-s.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Vormidel puudub kaitse saidiüleste päringute vastu",
+          "seen": "Üleslaadimisvormil pole oma tõendit ja väljalogimine töötab tavalise lingi kaudu, mille teine sait võiks käivitada.",
+          "fix": "Lisage igale vormile tõend ja muutke väljalogimine POST-päringuks. Testige uuesti kopeeritud vormiga teisel saidil.",
+          "where": "/upload ja /logout"
+        },
+        "F10": {
+          "title": "Seansitõend ilmub sisselogimise vastuses",
+          "seen": "Pärast sisselogimist tagastab rakendus seansitõendi vastuse kehas, mis tühistab HttpOnly küpsise kaitse.",
+          "fix": "Määrake tõend ainult HttpOnly küpsisesse ja kinnitage, et vastus seda enam ei sisalda.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Paroolide arvamine on piiramatu",
+          "seen": "Rakendus ei aeglusta ega peatu kunagi pärast ebaõnnestunud katseid, seega saab paroole lõputult arvata.",
+          "fix": "Piirake katseid konto ja aadressi kohta. Testige uuesti kümne järjestikuse vale parooliga.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Iga konto saab kirjeid lisada, keegi ei saa neid eemaldada",
+          "seen": "Iga konto saab ridu lisada ja neid ei saa muuta ega kustutada, seega halb sisend jääb igaveseks.",
+          "fix": "Piirake, kes saab lisada, ning looge muutmine ja kustutamine korralike õigustega.",
+          "where": "/upload ja haldus"
+        },
+        "F13": {
+          "title": "robots.txt paljastab peidetud kaustad",
+          "seen": "robots.txt nimetab sisemised ja salajased kaustad ning allalaadimise lõpp-punkti.",
+          "fix": "Eemaldage sisemised kaustad failist robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Veateated paljastavad, millised failid on olemas",
+          "seen": "Ebaõnnestunud allalaadimise järgne veateade erineb juhtumiti, mis ütleb võõrale, kas fail või kaust on olemas.",
+          "fix": "Tagastage üks kindel veateade. Testige uuesti olemasoleva ja puuduva failiga.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Tervisekontrolli leht jagab tehnilisi üksikasju",
+          "seen": "Tervisekontrolli leht ütleb igaühele, milline teenus ja versioon töötab.",
+          "fix": "Piirake tervisekontrolli leht sisemise jälgimisega.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Täna",
+          "items": {
+            "0": "Sulgege allalaadimislink",
+            "1": "Kontrollige iga faili omanikku",
+            "2": "Vahetage kõik paroolid",
+            "3": "Sulgege piiratud kaust päriselt",
+            "4": "Looge päris logimine ja hädaseiskamine"
+          }
+        },
+        "1": {
+          "when": "Sel nädalal",
+          "items": {
+            "0": "Eemaldage avaldatud sisselogimisandmed",
+            "1": "Peitke piiratud faili nimi",
+            "2": "Kaitske vorme saidiüleste päringute eest",
+            "3": "Võtke tõend sisselogimise vastusest välja",
+            "4": "Piirake sisselogimiskatseid",
+            "5": "Piirake kirjete lisamist ja võimaldage koristamist"
+          }
+        },
+        "2": {
+          "when": "Sel kuul",
+          "items": {
+            "0": "Korrastage robots.txt",
+            "1": "Kasutage üht kindlat veateadet",
+            "2": "Piirake tervisekontrolli leht sisemise jälgimisega"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Failinimesid kontrollitakse üleslaadimisel",
+          "proof": "Punktide või kaldkriipsudega nimed tagastavad 400"
+        },
+        "1": {
+          "title": "Allalaadimislingi kaudu pole skriptisüstimist",
+          "proof": "Skriptisildid tulevad tagasi kodeerituna"
+        },
+        "2": {
+          "title": "Seanss uuendatakse sisselogimisel",
+          "proof": "Sisselogimiseelne tõend tagastab 401"
+        },
+        "3": {
+          "title": "Väljalogimine lõpetab seansi päriselt",
+          "proof": "Vana tõendi uuesti kasutamine tagastab 401"
+        },
+        "4": {
+          "title": "Muutmine ja kustutamine API kaudu on suletud",
+          "proof": "PUT, PATCH ja DELETE tagastavad 404"
+        },
+        "5": {
+          "title": "Sisselogimisvormis pole SQL-süstimist",
+          "proof": "Iga süstimiskatse saab sama 401"
+        },
+        "6": {
+          "title": "Rollipäiseid ei usaldata",
+          "proof": "Võltsitud halduri rollipäis tagastab 403"
+        },
+        "7": {
+          "title": "Lihtsad teetrikid on blokeeritud",
+          "proof": "Ühekordselt kodeeritud läbimine tagastab 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Testkeskkond",
+          "text": "Käivitus kasutas sünteetiliste andmetega laborirakendust. Päris kliendiandmeid ei kasutatud."
+        },
+        "1": {
+          "title": "Selles aruandes pole saladusi",
+          "text": "Paroolid ja tõendid on välja jäetud, sest nende printimine levitaks neid uuesti."
+        },
+        "2": {
+          "title": "Testüleslaadimised jäävad alles",
+          "text": "Mõned testfailid on laborikeskkonnas veel ootel."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai teeb turvahindamisi ainult omanikele, kes on tõendanud oma saidi üle kontrolli. Tõendeid ja aruande sisu ei saadeta kunagi e-postiga.",
+      "contact": "Küsimused: {support}. Ei oodanud seda kirja või näete liiklust, mida te ei tellinud? {where}",
+      "contactWhere": "{email} või {url}",
+      "buttonHelp": "Nupp ei tööta? Kopeerige see link oma brauserisse:"
+    },
+    "signIn": {
+      "subject": "Teie sisselogimislink hackmywebsite.ai jaoks",
+      "title": "Logige sisse hackmywebsite.ai-sse",
+      "body": "Sisselogimiseks kasutage allolevat nuppu. Link töötab ühe korra ja aegub {minutes} minuti pärast.",
+      "ignore": "Kui te seda ei küsinud, jätke see kiri tähelepanuta: ilma lingita ei pääse keegi kontole. Lingi avamine näitab ainult kinnituslehte. Alles seal nupu Logi sisse vajutamine logib teid sisse ja meile uue aadressi puhul luuakse siis ka konto.",
+      "cta": "Logi sisse"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Teie konto on kustutamiseks ajastatud",
+      "title": "Teie konto on kustutamiseks ajastatud",
+      "staffLogged": "Meie tugimeeskond registreeris taotluse teie konto kustutamiseks.",
+      "whatHappens": "Seni ei kustutata midagi ning uued hindamised ja laadimised on peatatud. Enne kustutamist kontrollivad meie töötajad avatud käivitusi, kuritarvitusjuhtumeid ja arveid ning otsustavad kasutamata krediidi üle: ostetud krediit summas {threshold} või rohkem kantakse tagasi teie kaardile, kui ühtegi kuritarvitusjuhtumit pole avatud, muidu see kaob. Laadige alla aruanded, mida soovite alles hoida, enne seda kuupäeva.",
+      "notYou": "Kui te seda ei küsinud, logige sisse, tühistage kustutamine oma kontolehel ja võtke ühendust aadressil {abuse}.",
+      "cta": "Avage oma konto"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Teie konto kustutamine on tühistatud",
+      "title": "Teie konto kustutamine on tühistatud",
+      "body": "Teie konto jääb nii, nagu see on. Uued hindamised ja laadimised töötavad jälle.",
+      "notYou": "Kui te ei tühistanud seda ise, võtke ühendust aadressil {abuse}.",
+      "cta": "Avage oma konto"
+    },
+    "accountDeleted": {
+      "subject": "Teie konto on kustutatud",
+      "title": "Teie konto on kustutatud",
+      "body": "Teie konto on kustutatud. Arveid säilitatakse maksuseaduse tõttu, turvalogisid kaks aastat. Teie aruanded on kustutatud."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Kinnitage oma uus sisselogimisaadress hackmywebsite.ai jaoks",
+        "title": "Kinnitage oma uus sisselogimisaadress",
+        "body": "Taotleti hackmywebsite.ai konto sisselogimisaadressi muutmist sellele aadressile. Kasutage allolevat nuppu, et kinnitada, et see postkast on teie oma. Link töötab ühe korra ja aegub {hours} tunni pärast.",
+        "next": "Veel ei muutu midagi: meie töötajad viivad muudatuse lõpule pärast kinnitust ja saate siia kirja, kui see on tehtud. Kui te seda ei küsinud, jätke see kiri tähelepanuta.",
+        "cta": "Kinnitage see aadress"
+      },
+      "confirmOld": {
+        "subject": "Kinnitage oma sisselogimisaadressi muutmine",
+        "title": "Kinnitage oma sisselogimisaadressi muutmine",
+        "body": "Meie tugimeeskond registreeris taotluse muuta teie hackmywebsite.ai konto sisselogimisaadress aadressiks {address}. Kasutage allolevat nuppu, et kinnitada, et te seda küsisite. Link töötab ühe korra ja aegub {hours} tunni pärast.",
+        "next": "Midagi ei muutu enne, kui kinnitate siin ja ka uus aadress on kinnitatud. Kui te seda ei küsinud, jätke see kiri tähelepanuta ja võtke ühendust aadressil {abuse}.",
+        "cta": "Kinnitage muudatus"
+      },
+      "requested": {
+        "subject": "Taotleti teie sisselogimisaadressi muutmist",
+        "title": "Taotleti teie sisselogimisaadressi muutmist",
+        "body": "{date} taotleti teie konto sisselogimisaadressi muutmist aadressiks {address} brauserist, mis on teie kontole sisse logitud. Midagi ei muutu enne, kui uus aadress on kinnitatud ja meie töötajad muudatuse lõpule viivad.",
+        "notYou": "Kui see ei olnud teie, logige sisse, tühistage muudatus oma kontolehel ja logige välja, mis lõpetab kõik seansid, ning võtke ühendust aadressil {abuse}.",
+        "cta": "Avage oma konto"
+      },
+      "changed": {
+        "subject": "Teie konto sisselogimisaadress muudeti",
+        "title": "Teie sisselogimisaadress muudeti",
+        "body": "Teie konto sisselogimisaadressiks muudeti {date} {address}. Kui see ei olnud teie, võtke ühendust aadressil {abuse}."
+      },
+      "welcome": {
+        "subject": "See on nüüd teie konto sisselogimisaadress",
+        "title": "Teie sisselogimisaadress muudeti",
+        "body": "Alates {date} on see teie hackmywebsite.ai konto sisselogimisaadress. Sisselogimislingid, teated ja aruandekoodid tulevad nüüdsest siia.",
+        "next": "Konto kõik seansid on lõpetatud: logige selle aadressiga uuesti sisse. Teie saldo, domeenid, käivitused, aruanded ja arved jäävad kontole. Väljastatud arved ei muutu ja teie järgmine laadimine kasutab kassas sisestatud arveldusandmeid.",
+        "cta": "Logi sisse"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Aruanne avaldatud pärast ülevaatust: {host}",
+      "title": "Teie aruanne on avaldatud",
+      "reviewed": "Meie meeskonna liige on üle vaadanud leiud, mis puudutavad {retest, select, yes {teie {name} tasuta kordustesti saidile {host}} other {teie {name} testi saidile {host}}}, ja pitseeritud aruanne on nüüd teile avaldatud.",
+      "code": "48 tunni kood selle avamiseks tuleb eraldi kirjas \"Pitseeritud aruanne valmis: {host}\". Avate aruande oma brauseris aruande parooliga.",
+      "call": "Kui soovite aruande koos meiega läbi käia, planeerige kõne selle aruande kohta: kasutage allolevat nuppu või kirjutage aadressil {support} teemaga \"{subject}\".",
+      "cta": "Planeerige kõne selle aruande kohta"
+    },
+    "verificationCode": {
+      "subject": "Kinnituskood: {host}",
+      "title": "Keegi palus kinnitada {host}",
+      "asked": "{requester} palus hackmywebsite.ai-l kinnitada kontrolli domeeni {host} üle. See kiri saadeti aadressile {mailbox}, sest see on selle domeeni rollipostkast.",
+      "expires": "Kood aegub {minutes} minuti pärast.",
+      "meaning": "Selle koodi sisestamine hackmywebsite.ai portaali kinnitab, et {requester} võib tellida domeeni {host} aktiivse turvatestimise. Sellised testid hõlmavad tõelisi ründekatseid saidi vastu.",
+      "share": "Ärge jagage seda koodi. Andke see isikule {requester} ainult siis, kui ta võib teie organisatsiooni nimel volitada domeeni {host} turvatestimist.",
+      "unexpected": "Kui te seda kirja ei oodanud, ärge tehke midagi. Ilma koodita ei testita midagi. Võite sellest teatada aadressil {abuse}.",
+      "codeLabel": "Kinnituskood"
+    },
+    "reportReady": {
+      "subject": "Pitseeritud aruanne valmis: {host}",
+      "subjectReissue": "Uus üleandmiskood: {host}",
+      "title": "Teie pitseeritud aruanne on valmis",
+      "titleReissue": "Uus üleandmiskood on valmis",
+      "sealed": "Domeeni {host} hindamine on lõppenud ja selle aruanne on pitseeritud teie aruandevõtmega.",
+      "codeValid": "Selle kirja kood avab üleandmislehe kuni {until}. Seda saab kasutada {downloads} korda.",
+      "needKey": "Aruande lugemiseks on teil vaja ka aruande parooli ja aruandevõtit: logige sisse konto omanikuna või laadige salvestatud taastekomplekti fail.",
+      "neverShare": "Tugi ei küsi kunagi teie aruande parooli. Ärge jagage seda.",
+      "codeLabel": "48 tunni üleandmiskood",
+      "cta": "Avage üleandmisleht"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Avage hindamine",
+      "wallet": "Avage oma saldo",
+      "domains": "Avage oma domeenid",
+      "reportKey": "Avage oma aruandevõti",
+      "delivery": "Avage üleandmisleht",
+      "notifications": "Avage oma teated",
+      "portal": "Avage portaal"
+    },
+    "accountDeletionScheduled": {
+      "title": "Konto kustutamine ajastatud",
+      "body": "Teie konto on ajastatud kustutamiseks {date}. Tühistamiseks logige enne seda sisse."
+    },
+    "accountDeletionCancelled": {
+      "title": "Konto kustutamine tühistatud",
+      "body": "Teie konto jääb nii, nagu see on."
+    },
+    "emailChangeConfirmed": {
+      "title": "Uus sisselogimisaadress kinnitatud",
+      "body": "Järgmisena viivad meie töötajad teie sisselogimisaadressi muudatuse lõpule. Saate mõlemale aadressile kirja, kui see on tehtud."
+    },
+    "emailChangeApplied": {
+      "title": "Sisselogimisaadress muudetud",
+      "body": "Teie konto sisselogimisaadress on nüüd {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Domeeni {host} eksperdiülevaatus algas",
+      "body": "{retest, select, yes {Teie {name} tasuta kordustest saidile {host}} other {Teie {name} test saidile {host}}} on lõppenud ja selle aruanne on pitseeritud teie aruandevõtmega. Meie meeskonna liige vaatab nüüd leiud üle, enne kui aruanne teile avaldatakse. Saate aruande avamise koodiga sõnumi, kui see avaldatakse."
+    },
+    "deepReviewReleased": {
+      "title": "Aruanne avaldatud pärast ülevaatust: {host}",
+      "body": "Meie meeskonna liige on üle vaadanud leiud, mis puudutavad {retest, select, yes {teie {name} tasuta kordustesti saidile {host}} other {teie {name} testi saidile {host}}}, ja aruanne on teile avaldatud. Avamiskood tuleb e-postiga. Kui soovite aruande koos meiega läbi käia, planeerige kõne testi lehelt."
+    },
+    "retestQueued": {
+      "title": "Kordustest järjekorras",
+      "body": "Teie tasuta kordustest saidile {host} on järjekorras. {queue} See on teie {name} juurde kuuluv kordustest{hasDay, select, yes {, mis lõppes {day}} other {}}, seega midagi ei broneerita ega võeta tasu. Teavitame teid, kui käivitus algab."
+    },
+    "walletActionTopup": {
+      "title": "Saldo lisatud",
+      "body": "Teie saldole lisati {amount}. Kasutamata krediit aegub 42 päeva pärast."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Meie kiri teie aadressile märgiti soovimatuks",
+      "body": "Lõpetasime kirjade saatmise aadressile {address}: sisselogimislingid, koodid ja teated sinna enam ei jõua. Kui see oli viga, kirjutage aadressil {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} märkis meie kirja soovimatuks",
+      "body": "Me ei saada sellele aadressile enam kirju. Kasutage domeeni omandiõiguse tõendamiseks ainult postkasti, mida te kontrollite."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "Kiri teie aadressile põrkus tagasi",
+      "body": "Kiri aadressile {address} tuli tagasi kättetoimetamatuna, seega lõpetasime sinna saatmise. Sisselogimislingid ja koodid ei jõua teieni sinna. Kirjutage aadressil {support} töötavalt aadressilt."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "Kiri aadressile {address} põrkus tagasi",
+      "body": "Postkast ei võta meie kirju vastu, seega ei saa see meilt enam kirju. Valige teine postkast või muu kinnitusviis."
+    },
+    "emailDeliveryFailed": {
+      "title": "Kirja aadressile {address} ei toimetatud kätte",
+      "body": "Vastuvõttev meiliserver ei võtnud seda seekord vastu. Kui selles oli kood, küsige uus."
+    },
+    "orderQueued": {
+      "title": "Hindamine järjekorras",
+      "body": "{paid, select, yes {Teie makse {amount} on laekunud. } other {}}{host} on järjekorras. {queue, select, held {See käivitus on peatatud meie kuritarvitusosakonna ülevaatuse ajaks. See säilitab broneeringu ja ootamise ajal tasu ei võeta.} parked {See käivitus ootab oma domeeni uut omandiõiguse tõendit. See säilitab oma koha järjekorras 7 päeva.} blockedKey {See käivitus ei saa veel alata: teie kontol pole aruande parooli ja aruanne tuleb sellega pitseerida. Määrake parool ja käivitus algab ise. Ilma selleta tühistatakse see 7 päeva pärast tasuta.} blockedProof {Me ei saanud praegu domeeni omandiõiguse tõendit kontrollida ja proovime edasi. Käivitus säilitab oma koha ja algab, kui kontroll jälle töötab.} waiting {Ootab töötlejat.} offline {Koht {position}/{total} järjekorras. Eeldatav algus: teadmata, kuni skanner on võrguühenduseta. Teie koht säilib.} soon {Koht {position}/{total} järjekorras. Eeldatav algus: kohe, kui töötleja selle võtab, tavaliselt minuti jooksul.} other {Koht {position}/{total} järjekorras. Eeldatav algus: {eta} pärast.}} Teavitame teid, kui käivitus algab."
+    },
+    "orderFailed": {
+      "title": "Teie {test} saidile {host} ei saanud alata",
+      "body": "Teie makse {amount} on teie saldol. {reason, select, domain {Domeen ei ole enam teie kontole kinnitatud.} expired {Domeeni omandiõiguse tõend on aegunud. Kinnitage domeen kõigepealt uuesti.} hold {Meie kuritarvitusosakond vaatab üle teie kontot või seda domeeni, seega uut testi ei saa alustada enne, kui ülevaatus on lõpetatud.} key {Teie kontol pole aruande parooli, seega pole millega aruannet pitseerida. Määrake see kõigepealt.} deletion {Teie konto on kustutamiseks ajastatud. Tühistage kõigepealt kustutamine oma kontolehel.} balance {Selle makse krediit kasutati teise testi jaoks enne, kui seda sai järjekorda panna.} refunded {Makse tagastati enne, kui testi sai järjekorda panna.} other {Järjekorda panemisel läks meie poolel midagi valesti.}} Kui see on lahendatud, alustage testi uuesti jaotisest Uus hindamine: see kasutab siis teie saldot ja te ei maksa uuesti."
+    },
+    "paymentTopup": {
+      "title": "Saldo lisatud",
+      "body": "Teie saldole lisati {amount}. Kasutamata krediit aegub 42 päeva pärast."
+    },
+    "paymentCreditRemoved": {
+      "title": "Krediit eemaldatud",
+      "body": "Teie saldolt eemaldati {amount} kasutamata krediiti."
+    },
+    "walletExpired": {
+      "title": "Krediit aegus",
+      "body": "{amount} kasutamata krediiti ületas 42 päeva ja eemaldati teie saldolt."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Krediit aegub # päeva pärast} other {Krediit aegub # päeva pärast}}",
+      "body": "{amount} teie ettemakstud krediidist aegub {date}. Selle kasutamiseks pange enne seda hindamine järjekorda."
+    },
+    "walletRefundFailed": {
+      "title": "Tagasimakset ei saanud saata",
+      "body": "Summat {amount} ei saanud teie kaardile tagastada.{back, select, yes { {restored} on taas teie saldol.} other {}} Kirjutage aadressil {support} ja leiame muu viisi."
+    },
+    "walletRefundSent": {
+      "title": "Tagasimakse saadetud",
+      "body": "{amount} kasutamata krediiti on teel tagasi teie kaardile{vat, select, yes {, {card} koos selle eest makstud käibemaksuga} other {}}. Teie pank otsustab, kui kiiresti see nähtavale ilmub."
+    },
+    "walletPaymentRefunded": {
+      "title": "Makse tagastatud",
+      "body": "Laadimisest tagastati teie kaardile {card}. Teie saldolt eemaldati {removed} kasutamata krediiti."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Puhta tulemuse krediit lisatud",
+      "body": "Kontrollisime teie hindamise puhast tulemust. {amount} kanti tagasi teie saldole."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Puhta tulemuse krediiti ei rakendatud",
+      "body": "Kontrollisime teie hindamise puhast tulemust ega rakendanud krediiti summas {amount}. Kirjutage aadressil {support} ja käime selle koos teiega läbi."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Tugi lisas teie saldole {amount}",
+      "body": "Meie tugimeeskond lisas teie saldole {amount}. Seda saab kasutada 42 päeva. Esitatud põhjus: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Tugi eemaldas teie saldolt {amount}",
+      "body": "Meie tugimeeskond eemaldas teie saldolt {amount}. Esitatud põhjus: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Aruanne tagasi võetud: {host}",
+      "body": "Meie kuritarvitusosakond võttis tagasi teie domeeni {host} hindamise pitseeritud aruande{finished, select, yes {, lõpetatud {date}} other {}}. Pitseeritud fail ja selle üleandmiskoodid on kustutatud, seega aruannet ei saa enam avada. Põhjus: {why} Küsimused selle kohta: {support}."
+    },
+    "runCancelled": {
+      "title": "Domeeni {host} hindamine tühistatud"
+    },
+    "runInconclusive": {
+      "title": "Domeeni {host} hindamine jäi ebaselgeks"
+    },
+    "runFailed": {
+      "title": "Domeeni {host} hindamine ebaõnnestus"
+    },
+    "runRestarted": {
+      "title": "Teie domeeni {host} hindamine käivitatakse uuesti",
+      "body": "Teie käivitus katkes meie poolel enne lõppu. See on tagasi järjekorras uuemate käivituste ees ja algab otsast peale. Katkenud katse eest tasu ei võeta."
+    },
+    "runCancelRequested": {
+      "title": "Tühistamine taotletud: {host}",
+      "body": "Töötlejal on palutud peatuda. Seni tehtud töö eest võetakse tasu ja ülejäänud broneering vabastatakse kohe, kui see kinnitab, hiljemalt kümne minuti jooksul."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Tühistamine taotletud: {host}",
+      "body": "Töötlejal on palutud peatuda ja kordustest lõpeb kohe, kui see kinnitab, hiljemalt kümne minuti jooksul. Kordustest on tasuta, seega tasu ei võeta."
+    },
+    "runHold": {
+      "title": "Teie domeeni {host} hindamine on ülevaatuse ajaks peatatud",
+      "body": "Meie kuritarvitusosakond uurib seda käivitust. Skanneril on palutud peatuda ja käivitus läheb tagasi järjekorda, kus see ootab ülevaatuse lõppu. Katkenud katse eest tasu ei võeta ja broneering teie saldol jääb kehtima. Küsimused: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Teie domeeni {host} hindamine on ülevaatuse ajaks peatatud",
+      "body": "Meie kuritarvitusosakond uurib seda käivitust. Skanneril on palutud peatuda ja käivitus läheb tagasi järjekorda, kus see ootab ülevaatuse lõppu. Katkenud katse eest tasu ei võeta. Küsimused: {support}."
+    },
+    "runKill": {
+      "title": "Teie domeeni {host} hindamine on ülevaatuseks peatatud",
+      "body": "Meie kuritarvitusosakond on selle käivituse peatanud. See lõpeb kümne minuti jooksul ega alga uuesti. Saate sõnumi, kui see on lõppenud, koos võetud tasuga. Küsimused: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Teie domeeni {host} hindamine on ülevaatuse ajaks peatatud",
+      "body": "Meie kuritarvitusosakond uurib seda käivitust enne selle algust. See säilitab oma koha järjekorras ja broneeringu ning ootamise ajal tasu ei võeta. Võite selle tasuta tühistada. Küsimused: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Teie domeeni {host} hindamine on tagasi järjekorras",
+      "body": "Ülevaatus on tehtud ja käivitus säilitab oma koha järjekorras. See algab, kui on tema kord."
+    },
+    "runBackAfterVerification": {
+      "title": "Teie domeeni {host} hindamine on tagasi järjekorras",
+      "body": "Domeen on taas kinnitatud. Käivitus säilitas oma koha järjekorras ja algab, kui on tema kord."
+    },
+    "runVerificationNeeded": {
+      "title": "Kinnitage {host} uuesti, et hindamist alustada"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Suunake {host} avalikule aadressile, et hindamist alustada"
+    },
+    "runReportKeyMissing": {
+      "title": "Määrake aruande parool, et alustada domeeni {host} hindamist",
+      "body": "Teie käivitus on järgmine, kuid ei saa alata: aruanne tuleb pitseerida teie aruandevõtmega ja seda pole. Määrake parool ja käivitus algab ise. Ilma selleta tühistatakse see 7 päeva pärast tasuta."
+    },
+    "runStarted": {
+      "title": "Teie hindamine algas"
+    },
+    "runBriefing": {
+      "title": "Vaheülevaade {seq} valmis: {host}",
+      "body": "{count, plural, one {# leid} other {# leidu}} seni, {pct}% eelarvest kasutatud. Avage hindamine praeguse hetkeseisu nägemiseks. Vaheülevaated on esialgsed."
+    },
+    "runFinishedNoCode": {
+      "title": "Käivitus lõppenud: {host}",
+      "body": "Hindamine on lõppenud ja selle aruanne on pitseeritud. Üleandmiskoodi ei saanud praegu saata. Avage käivitus ja valige Saada mulle uus kood."
+    },
+    "verificationVerified": {
+      "title": "{host} kinnitatud"
+    },
+    "verificationRevoked": {
+      "title": "Domeeni {host} kinnitus võeti tagasi"
+    },
+    "verificationExpired": {
+      "title": "Domeeni {host} kinnitus on aegunud"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {Domeeni {host} kinnitus aegub # päeva pärast} other {Domeeni {host} kinnitus aegub # päeva pärast}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Domeeni {host} postkastikoodid on peatatud",
+      "body": "Domeeni {host} jaoks sisestati 24 tunni jooksul {tries} valet koodi, seega on selle postkastikoodid peatatud kuni {until} kõigil kontodel. Keegi võib koode ära arvata püüda. Saate endiselt kinnitada DNS-kirje, faili või meta-sildiga ning lehel Domeenid saate postkastikoodid domeeni {host} jaoks täielikult välja lülitada."
+    },
+    "verificationManualReceived": {
+      "title": "Allkirjastatud volitus domeenile {host} kätte saadud",
+      "body": "Meie töötajad kinnitavad allkirjastaja eraldi kanali kaudu enne otsustamist. Saate teate ja kirja, kui otsus on tehtud."
+    },
+    "verificationManualRejected": {
+      "title": "Allkirjastatud volitust domeenile {host} ei aktsepteeritud",
+      "body": "Meie töötajad vaatasid üle domeeni {host} jaoks üles laaditud allkirjastatud volituse ega aktsepteerinud seda. Põhjus: {note}{period, select, yes {.} other {}} Võite üles laadida uue dokumendi või tõendada kontrolli DNS-kirje, saidil oleva faili, meta-sildi või rollipostkastiga."
+    },
+    "reportKeyReplaced": {
+      "title": "Teie aruandevõti asendati",
+      "body": "Uued aruanded pitseeritakse uue võtmega. Varem pitseeritud aruanded jäävad pitseerituks vana võtmega ja avanevad vana parooliga. Kui te seda ei teinud, võtke kohe toega ühendust."
+    },
+    "reportReady": {
+      "title": "Pitseeritud aruanne valmis: {host}",
+      "body": "Käivitus {runId} on pitseeritud. Kasutage e-postiga saadetud 48 tunni koodi ja dekrüpteerige seejärel aruande parooliga."
+    },
+    "reportReissued": {
+      "title": "Uus üleandmiskood: {host}",
+      "body": "Käivitus {runId} on pitseeritud. Kasutage e-postiga saadetud 48 tunni koodi ja dekrüpteerige seejärel aruande parooliga."
+    },
+    "deliveryLocked": {
+      "title": "Üleandmiskood lukustatud: {host}",
+      "body": "Domeeni {host} aruande üleandmiskood sisestati valesti {attempts} korda ja see ei tööta enam. Pitseeritud aruanne ise on puutumata. Küsige uus kood käivituse lehelt: see tuleb uue lingiga, seega vanast lingist pole kellelegi kasu. Kui valed koodid ei olnud teie omad, on kellelgi teisel vana link. Ilma koodi ja teie paroolita ei saanud ta midagi avada."
+    },
+    "reportKeyNeeded": {
+      "title": "Määrake aruande parool",
+      "body": "Domeeni {host} hindamine on lõppenud. Määrake aruande parool ja aruanne pitseeritakse kohe teie uue võtmega."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "See käivitus on peatatud meie kuritarvitusosakonna ülevaatuse ajaks. See säilitab broneeringu ja ootamise ajal tasu ei võeta.",
+      "parked": "See käivitus ootab oma domeeni uut omandiõiguse tõendit. See säilitab oma koha järjekorras 7 päeva.",
+      "blockedKey": "See käivitus ei saa veel alata: teie kontol pole aruande parooli ja aruanne tuleb sellega pitseerida. Määrake parool ja käivitus algab ise. Ilma selleta tühistatakse see 7 päeva pärast tasuta.",
+      "blockedProof": "Me ei saanud praegu domeeni omandiõiguse tõendit kontrollida ja proovime edasi. Käivitus säilitab oma koha ja algab, kui kontroll jälle töötab.",
+      "waiting": "Ootab töötlejat.",
+      "place": "Koht {position}/{total} järjekorras.",
+      "offline": "{place} Eeldatav algus: teadmata, kuni skanner on võrguühenduseta. Teie koht säilib.",
+      "soon": "{place} Eeldatav algus: kohe, kui töötleja selle võtab, tavaliselt minuti jooksul.",
+      "eta": "{place} Eeldatav algus: {eta} pärast."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minut} other {# minutit}}",
+      "hour": "{value, plural, one {# tund} other {# tundi}}",
+      "day": "{value, plural, one {# päev} other {# päeva}}",
+      "minuteRange": "{low} kuni {value, plural, one {# minut} other {# minutit}}",
+      "hourRange": "{low} kuni {value, plural, one {# tund} other {# tundi}}",
+      "dayRange": "{low} kuni {value, plural, one {# päev} other {# päeva}}",
+      "range": "{low} kuni {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Domeen ei ole enam teie kontole kinnitatud.",
+      "expired": "Domeeni omandiõiguse tõend on aegunud. Kinnitage domeen kõigepealt uuesti.",
+      "hold": "Meie kuritarvitusosakond vaatab üle teie kontot või seda domeeni, seega uut testi ei saa alustada enne, kui ülevaatus on lõpetatud.",
+      "key": "Teie kontol pole aruande parooli, seega pole millega aruannet pitseerida. Määrake see kõigepealt.",
+      "deletion": "Teie konto on kustutamiseks ajastatud. Tühistage kõigepealt kustutamine oma kontolehel.",
+      "balance": "Selle makse krediit kasutati teise testi jaoks enne, kui seda sai järjekorda panna.",
+      "refunded": "Makse tagastati enne, kui testi sai järjekorda panna.",
+      "error": "Järjekorda panemisel läks meie poolel midagi valesti."
+    },
+    "testFallback": "test"
+  },
+  "tax": {
+    "vat": "{subtotal} pluss käibemaks {tax}",
+    "reverseCharge": "{subtotal}, käibemaksu pöördmaksustamine",
+    "none": "{subtotal}, käibemaksu ei arvestatud"
+  },
+  "report": {
+    "untitledFinding": "Pealkirjata leid",
+    "endpointMissing": "Lõpp-punkti ei salvestatud",
+    "statusMissing": "olekut ei salvestatud",
+    "noFindings": "Selle käivituse kohta leide ei salvestatud.",
+    "threshold": "{pct}% lävi",
+    "noBriefings": "Vaheülevaateid ei avaldatud.",
+    "htmlTitle": "Pitseeritud hindamisaruanne | {host}",
+    "brand": "hackmywebsite.ai / demoaruanne",
+    "runLine": "Käivitus {runId}",
+    "price": "Hind",
+    "charged": "Tasutud",
+    "findings": "Leiud",
+    "progressUpdates": "Vaheülevaated",
+    "demoNote": "Demoaruanne kohalikust eelvaatest, koostatud näidisleidudest. See pitseeriti teie aruandevõtmega ja dekrüpteeriti teie brauseris teie parooliga.",
+    "findingsHint": "Hetkeseis käivituse lõpus",
+    "progressHint": "Avaldatud käivituse ajal",
+    "foot": "Loodud hackmywebsite.ai kohalikus eelvaates. Päris hindamisaruande kirjutab ja pitseerib töötleja ning see sisaldab tõendeid iga leiu kohta."
+  }
+}

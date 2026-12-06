@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Bizden trafik mi görüyorsunuz? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai yalnızca alan adının kontrolünü kanıtlamış sahipler için web sitelerini test eder. Tarayıcımız beklenmedik şekilde kayıtlarınızda görünüyorsa burada bildirin, çalışmayı durduralım.",
+    "principles": {
+      "ownership": {
+        "title": "Yalnızca sahiplik kanıtıyla",
+        "text": "Bir alan adını yalnızca sahibi kontrolü kanıtladıktan sonra değerlendiririz: bir DNS kaydı, sitede bir dosya, bir meta etiketi, alan adındaki bir kurumsal posta kutusuna gönderilen bir kod veya imzalı bir yetki belgesi. Çalışma başladığında bunu yeniden kontrol eder ve her çalışma için bu kaydı saklarız."
+      },
+      "disruption": {
+        "title": "Kesinti yok",
+        "text": "Her değerlendirmedeki kurallarımız: hizmet engelleme saldırısı yok, yük testi yok ve sahibin açık onayı olmadan veriyi değiştiren hiçbir şey yok."
+      },
+      "source": {
+        "title": "Tanınabilir tek bir kaynak",
+        "text": "Değerlendirmeler bu sayfada listelenen adreslerden yapılır; böylece bizi tanıyabilir, izin listenize ekleyebilir veya engelleyebilirsiniz."
+      }
+    },
+    "include": {
+      "ip": "Gördüğünüz kaynak IP adresi",
+      "time": "Saat, saat dilimiyle birlikte",
+      "host": "Erişilen sunucu veya URL",
+      "log": "Paylaşabiliyorsanız bir iki kayıt satırı"
+    },
+    "eyebrow": "Kötüye kullanım masası",
+    "title": "hackmywebsite.ai kaynaklı trafik mi görüyorsunuz?",
+    "intro": "Web sitelerini sahipleri için, onların isteğiyle test ederiz. Tarayıcımız kayıtlarınızda görünüyorsa ve bunu beklemiyorsanız bize bildirin. Bir çalışmanın hemen durdurulmasını sağlayabiliriz, çalışma yaklaşık on dakika içinde sona erer ve size hangi yetkiyle yapıldığını söyleriz.",
+    "whatToSend": "Bize ne göndermelisiniz",
+    "whatNext": "Sonra ne olur",
+    "step1": "Mesajınızın alındığını bildiririz. Hedefimiz bir saat içindedir.",
+    "step2": "İnceleme sürerken ilgili çalışmayı durdurur veya başlamadan bekletiriz.",
+    "step3": "O sunucu için yetki kaydını ve testin zaman aralığını göndeririz ya da trafiğin bize ait olmadığını onaylarız.",
+    "howWeWork": "Nasıl çalışırız",
+    "addresses": "Tarayıcı adreslerimiz",
+    "rangesIntro": "Değerlendirme trafiği yalnızca bu aralıklardan gelir. Testi siz mi sipariş ettiniz? Değerlendirme yarıda kesilmesin diye bunları güvenlik duvarınızda veya WAF'ınızda izin listesine ekleyin.",
+    "range": "Aralık",
+    "reverseDns": "Ters DNS",
+    "region": "Bölge",
+    "notSet": "ayarlanmadı",
+    "noRanges": "Özel tarayıcı aralığımız, ilk gerçek değerlendirme başlamadan önce bu sayfada yayımlanır.",
+    "ordered": "Bu değerlendirmeyi siz mi sipariş ettiniz?",
+    "orderedText": "Çalışmayı portalda canlı takip edin. Ajanların ne yaptığını ve raporun ne zaman mühürlendiğini görebilirsiniz.",
+    "openPortal": "Portalı açın"
+  },
+  "languagePicker": {
+    "label": "Dil: {language}",
+    "list": "Bir dil seçin",
+    "search": "Dil arayın",
+    "none": "Dil bulunamadı"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Sahibi olduğunuz bir site için uzman ajanların yürüttüğü sabit fiyatlı güvenlik testleri. Kanıta dayalı bulgular ve yalnızca sizin açabileceğiniz mühürlü bir rapor alın.",
+    "ogDescription": "Paket başına sabit fiyatla ajanların yürüttüğü güvenlik değerlendirmeleri; sahiplik doğrulanır ve mühürlü rapor 48 saatlik bir kodla teslim edilir."
+  },
+  "footer": {
+    "tagline": "Yalnızca yetkili değerlendirmeler. Sahiplik, çalışma başlamadan önce doğrulanır.",
+    "pricing": "Fiyatlar",
+    "start": "Başlayın",
+    "signIn": "Giriş yapın",
+    "reportAbuse": "Kötüye kullanım bildirin",
+    "contact": "İletişim"
+  },
+  "siteHeader": {
+    "sampleReport": "Örnek rapor",
+    "pricing": "Fiyatlar",
+    "signIn": "Giriş yapın",
+    "start": "Başlayın"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "panel",
+        "assessments": "testler",
+        "domains": "alan adları",
+        "wallet": "cüzdan",
+        "reportKey": "rapor anahtarı",
+        "notifications": "bildirimler",
+        "account": "hesap"
+      },
+      "admin": "Yönetici",
+      "onYourSide": "Sizin tarafınızdayız",
+      "onYourSideBody": "Yalnızca size ait olduğunu kanıtladığınız siteleri test ederiz ve raporu yalnızca siz açabilirsiniz.",
+      "sampleReport": "Bir rapor nasıl görünür",
+      "questions": "Sorularınız mı var? {email}",
+      "signOut": "Çıkış yap",
+      "authorizedOnly": "Yalnızca yetkili testler",
+      "notifications": "Bildirimler",
+      "new": "Yeni"
+    },
+    "notifications": {
+      "eyebrow": "Bildirimler",
+      "title": "Neler değişti.",
+      "intro": "Sıra güncellemeleri, bilgilendirmeler ve rapor bildirimleri. En önemli mesajlar hesabınızın e-posta adresine de gönderilir. Teslim kodu burada asla gösterilmez: yalnızca e-postayla gelir.",
+      "markAllRead": "Tümünü okundu işaretle",
+      "explainer": {
+        "title": "Sizi neler hakkında bilgilendiririz",
+        "queuedTitle": "Sıraya alındı",
+        "queuedText": "Bir testi sıraya aldığınız anda sıradaki yeriniz ve tahmini başlangıç zamanı.",
+        "startedTitle": "Test başladı",
+        "startedText": "Bir çalışan testinizi devraldı. O andan itibaren ekibi canlı takip edebilirsiniz.",
+        "progressTitle": "İlerleme güncellemesi hazır",
+        "progressText": "Bütçe her eşiği geçtiğinde kısa, ön bir güncelleme.",
+        "reportTitle": "Rapor hazır",
+        "reportText": "Mühürlü raporunuz sizi bekliyor. Raporu açmak için 48 saatlik kod e-postayla gelir.",
+        "note": "Bir test başarısız olduğunda, kullanılabilir bir sonuç olmadan bittiğinde veya iptal edildiğinde ve bir alan adının yeniden doğrulanması gerektiği ya da rapor parolası eksik olduğu için başlayamadığında da sizi bilgilendiririz."
+      },
+      "emptyTitle": "Henüz bir şey yok",
+      "emptyText": "Bir test başladığında veya bir ilerleme güncellemesi hazır olduğunda sizi bilgilendireceğiz."
+    },
+    "reportKey": {
+      "eyebrow": "Rapor erişimi",
+      "title": "Rapor anahtarınız.",
+      "intro": "Her son rapor, portal tarafından saklanmadan önce bu anahtarla şifrelenir ve yalnızca tarayıcınızda çözülür. Portal, mühürlü raporu ve anahtarınızı kilitli halde saklar. Parolanızı saklamaz.",
+      "explainer": {
+        "title": "Neden bir parola ve neyi korur",
+        "makeTitle": "Anahtarı tarayıcınız oluşturur",
+        "makeText": "Bu cihazda bir anahtar çifti oluşturulur. Özel yarısı bu cihazdan asla şifrelenmemiş halde çıkmaz.",
+        "lockTitle": "Parolanızla kilitlenir",
+        "lockText": "Özel anahtar saklanmadan önce yalnızca sizin bildiğiniz bir parolayla şifrelenir.",
+        "staffTitle": "Personel raporu açamaz",
+        "staffText": "Son rapor sizin anahtarınızla mühürlenir. Personel ve destek ekibi mühürlü dosyayı taşıyabilir ama okuyamaz.",
+        "note": "Mühürlü rapor, kanıtlarıyla birlikte tam rapordur. Bir test sayfasında gördüğünüz kısa canlı bulgular ve ilerleme güncellemeleri mühürlü değildir: portal bunları size göstermek için saklar. Parola sıfırlama yoktur. Parolanızı kaybederseniz bu anahtarla mühürlenmiş raporlar kapalı kalır ve gelecekteki raporlar için anahtarı değiştirebilirsiniz."
+      },
+      "dashboard": "Panel",
+      "assessments": "Testler",
+      "setup": {
+        "strengthEmpty": "En az 12 karakter. Birbiriyle ilgisiz birkaç kelime en iyisidir.",
+        "placeholderFirst": "En az 12 karakter",
+        "placeholderSecond": "Aynı parola",
+        "noMatch": "İki parola eşleşmiyor.",
+        "noWebCrypto": "Bu tarayıcı WebCrypto desteklemiyor. HTTPS üzerinden güncel bir tarayıcı kullanın.",
+        "alreadyConfigured": "Bu hesabın başka bir sekmede veya başka bir cihazda oluşturulmuş bir rapor anahtarı ({keyId}) zaten var. Az önce yazdığınız parola kaydedilmedi. O anahtarın parolasını kullanın veya aşağıdan anahtarı değiştirin.",
+        "couldNotSave": "Rapor anahtarı kaydedilemedi.",
+        "couldNotCreate": "Rapor anahtarı oluşturulamadı.",
+        "createTitle": "Rapor parolanızı oluşturun",
+        "createIntro": "Tarayıcı bir anahtar çifti oluşturur. Özel anahtar bu cihazdan çıkmadan önce parolanızla şifrelenir. Sunucu şifreli anahtarı saklayabilir ama bir raporu açamaz.",
+        "passphrase": "Parola",
+        "repeatPassphrase": "Parolayı tekrarlayın",
+        "noReset": "Parola sıfırlama yoktur. Parolanızı kaybederseniz bu anahtarla mühürlenmiş raporlar kapalı kalır. Parolanızı bir parola yöneticisinde saklayın ve bu adımdan sonra kurtarma kitini indirin: kit ve parolayla bir raporu herhangi bir cihazda açabilirsiniz.",
+        "generating": "Anahtar oluşturuluyor...",
+        "create": "Rapor anahtarı oluştur",
+        "readyTitle": "Rapor anahtarı hazır",
+        "readyText": "Bu hesabın yeni son raporları bu anahtarla mühürlenir. Parolanızı güvende tutun. Onu kurtaramayız.",
+        "keyId": "anahtar kimliği {keyId}",
+        "created": "Oluşturulma: {date} · bu anahtarla mühürlenmiş {count, plural, one {# rapor} other {# rapor}}",
+        "downloadKit": "Kurtarma kitini indir",
+        "kitText": "Kurtarma kiti, şifreli özel anahtarı ve ayarlarını içerir. Parolanızı içermez. Kit ve parolayla, oturum açmadığınız bir cihazda da bir raporu açabilirsiniz. İkisini ayrı yerlerde saklayın.",
+        "earlierTitle": "Önceki anahtarlar",
+        "earlierText": "Önceki bir anahtarla mühürlenmiş raporlar, o anahtarın parolasıyla hâlâ açılır. Bu anahtarlarla artık hiçbir şey mühürlenmez.",
+        "replaced": "Değiştirilme: {date} · bu anahtarla mühürlenmiş {count, plural, one {# rapor} other {# rapor}}",
+        "kitFor": "{keyId} için kit",
+        "wasReplaced": "Rapor anahtarı değiştirildi. Yeni raporlar {newKeyId} ile mühürlenir. Daha önce mühürlenen raporlar {oldKeyId} ile mühürlü kalır ve onun parolasıyla açılır. Yeni kurtarma kitini şimdi indirin.",
+        "kitCurrent": "Bu kit mevcut anahtarınıza ({keyId}) aittir.",
+        "kitEarlier": "Bu kit bu hesabın önceki bir anahtarına ({keyId}) aittir.",
+        "kitOther": "Bu kit, bu hesaba ait olmayan {keyId} anahtarı içindir.",
+        "fileUnreadable": "Bu dosya okunamadı.",
+        "typeToCheck": "Kontrol etmek istediğiniz parolayı yazın.",
+        "checkOk": "Doğru. Bu parola {keyId} anahtarını açar.",
+        "checkWrong": "Bu, {keyId} anahtarının parolası değil.",
+        "checkFailed": "Kontrol bu tarayıcıda çalıştırılamadı.",
+        "checkTitle": "Parolanızı veya bir kurtarma kitini kontrol edin",
+        "checkIntro": "İhtiyacınız olmadan önce parolayı hâlâ bildiğinizden emin olun. Kontrol bu tarayıcıda çalışır: hiçbir şey gönderilmez ve kurtarma kiti dosyası yüklenmez.",
+        "checkPassphrase": "Kontrol edilecek parola",
+        "checkKit": "Kontrol edilecek kurtarma kiti (isteğe bağlı)",
+        "checking": "Kontrol ediliyor...",
+        "checkButton": "Parolayı kontrol et",
+        "tickBox": "Mevcut anahtarla mühürlenmiş raporlara ne olacağını anladığınızı onaylamak için kutuyu işaretleyin.",
+        "couldNotReplace": "Rapor anahtarı değiştirilemedi.",
+        "replaceTitle": "Parolanızı mı kaybettiniz? Rapor anahtarını değiştirin",
+        "replaceText1": "Bundan sonraki tüm raporlar için yeni parolalı yeni bir anahtar devreye girer. Mevcut anahtar ({keyId}) kullanımdan kaldırılır ve önceki anahtarlar altında listelenmeye devam eder.",
+        "replaceText2": "Mevcut anahtarla zaten mühürlenmiş raporlar ({count}) yeni anahtara taşınmaz. Yalnızca mevcut anahtarın parolasıyla açılırlar. Bu parola kaybolursa bu raporlar kapalı kalır: onu kimse sıfırlayamaz, biz de dahil.",
+        "activeRuns": "Sırada veya devam eden {count, plural, one {# testiniz} other {# testiniz}} var. Raporları, test bittiğinde geçerli olan anahtarla mühürlenir.",
+        "newPassphrase": "Yeni parola",
+        "repeatNewPassphrase": "Yeni parolayı tekrarlayın",
+        "understand": "Mevcut anahtarla mühürlenmiş raporların yeni parolayla açılamayacağını anlıyorum.",
+        "replaceButton": "Rapor anahtarını değiştir",
+        "strength": {
+          "label": {
+            "0": "Çok zayıf",
+            "1": "Kabul edilebilir",
+            "2": "İyi",
+            "3": "Güçlü"
+          },
+          "hint": {
+            "short": "En az 12 karakter kullanın. Daha uzun bir ifade daha iyidir.",
+            "repetitive": "Çok fazla tekrar var. Birkaç farklı kelime kullanın.",
+            "pattern": "Bu, kısa bir kalıbı tekrarlıyor. Birkaç farklı kelime kullanın.",
+            "guessable": "Tahmin etmesi çok kolay. Rakamlı yaygın bir kelime yerine birbiriyle ilgisiz birkaç kelime kullanın.",
+            "sequence": "Bu bir klavye veya sayma dizisi. Birkaç farklı kelime kullanın.",
+            "more": "Daha fazla karakter veya bir kelime daha ekleyin.",
+            "acceptable": "İdare eder. Bir kelime daha onu çok daha güçlü yapar.",
+            "good": "İyi bir uzunluk. Bir parola yöneticisinde saklayın.",
+            "strong": "Güçlü bir parola. Bir parola yöneticisinde saklayın."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Yeni adrese bir onay bağlantısı gönderdik. Adresin size ait olduğunu onaylamak için bağlantıyı açın.",
+        "emailCancelled": "Giriş adresinizin değişikliği iptal edildi. Hiçbir şey değiştirilmedi.",
+        "deleteRequested": "Hesabınızın silinmesi planlandı. Tarihi adresinize e-postayla gönderdik.",
+        "deleteCancelled": "Silme işlemi iptal edildi. Hesabınız olduğu gibi kalıyor."
+      },
+      "errors": {
+        "emailInvalid": "Geçerli bir e-posta adresi girin.",
+        "emailSame": "Bu zaten hesabınızın giriş adresi.",
+        "emailStaffAccount": "Bu bir personel hesabıdır. Adresi personel listelerine göre belirlenir ve burada değiştirilmez.",
+        "emailLimit": "Son 24 saat içinde çok fazla adres değişikliği istendi. Yarın tekrar deneyin.",
+        "emailNoAddress": "Hesabınızın değiştirilecek bir adresi yok.",
+        "emailUndeliverable": "Bu adrese e-posta göndermiyoruz: bu adrese daha önce gönderilen e-postalar geri döndü veya istenmeyen olarak bildirildi. Başka bir adres seçin.",
+        "emailNone": "İptal edilecek bir adres değişikliği yok.",
+        "emailClosing": "Hesabınızın silinmesi planlandığı için adresi değiştirilmez. Önce silme işlemini iptal edin.",
+        "deleteConfirm": "Önce kutuyu işaretleyin.",
+        "deleteStaffAccount": "Bu bir personel hesabıdır. Burada silinmez, personel listelerinden çıkarılır.",
+        "deleteFailed": "Silme işlemi planlanamadı. Birazdan tekrar deneyin.",
+        "deleteNone": "İptal edilecek bir silme işlemi yok."
+      },
+      "waiting": {
+        "newTitle": "Yeni adresiniz bekleniyor",
+        "newText": "{newEmail} adresine bir onay bağlantısı gönderdik. Adresin size ait olduğunu onaylamak için bağlantıyı açın. Bağlantı {hours} saat geçerlidir.",
+        "oldTitle": "Mevcut adresiniz bekleniyor",
+        "oldText": "Personelimiz {newEmail} adresine bir değişiklik kaydetti ve yeni adres onaylandı. Değişikliği {oldEmail} adresine gönderdiğimiz bağlantıdan onaylayın.",
+        "bothTitle": "Her iki adres de bekleniyor",
+        "bothText": "Personelimiz {newEmail} adresine bir değişiklik kaydetti. Bunu {oldEmail} adresine gönderdiğimiz bağlantıdan onaylayın ve yeni adresi de ona gönderdiğimiz bağlantıdan onaylayın.",
+        "readyTitle": "Personelimiz bekleniyor",
+        "readyText": "Her iki adres de onaylandı. Değişikliği şimdi personelimiz tamamlayacak. İşlem bittiğinde her iki adrese de bir e-posta alırsınız."
+      },
+      "eyebrow": "Hesap",
+      "title": "Hesabınız.",
+      "intro": "Giriş yaptığınız adres, giriş bağlantılarının, bildirimlerin ve rapor kodlarının gönderildiği yer ve hesabınızın silinmesi.",
+      "signInAddress": "Giriş adresi",
+      "youSignInWith": "Giriş adresiniz",
+      "closingAddress": "Hesabınızın silinmesi planlandığı için adresi değiştirilmez. Değiştirmek için aşağıdan silme işlemini iptal edin.",
+      "lapsesOn": "Tamamlanmazsa istek {date} tarihinde geçersiz olur.",
+      "cancelChange": "Değişikliği iptal et",
+      "lapsed": "Adresi {newEmail} olarak değiştirme isteğiniz tamamlanmadan geçersiz oldu. Değişikliğe hâlâ ihtiyacınız varsa aşağıdan yeniden isteyin.",
+      "useAnother": "Bunun yerine başka bir adres kullanın",
+      "newAddress": "Yeni giriş adresi",
+      "sendLink": "Onay bağlantısı gönder",
+      "rules": {
+        "link": "Yeni adrese bir bağlantı göndeririz. Bağlantıyı açıp Onayla düğmesine basmak, adresin size ait olduğunu kanıtlar. Bağlantı {hours} saat geçerlidir.",
+        "replaces": "Yeni bir adres, daha önce istediğiniz değişikliğin yerine geçer ve onun bağlantısı çalışmaz hale gelir.",
+        "staff": "Ardından değişikliği personelimiz tamamlar. O zamana kadar hiçbir şey değişmez ve eskisi gibi giriş yaparsınız.",
+        "sessions": "İşlem bittiğinde hesabınızın tüm oturumları sona erer ve yeni adresle yeniden giriş yaparsınız. Bakiyeniz, alan adlarınız, testleriniz, raporlarınız ve faturalarınız hesapta kalır.",
+        "invoices": "Düzenlenmiş faturalar değişmez. Bir sonraki bakiye yüklemeniz, ödeme sırasında girdiğiniz fatura bilgilerini kullanır."
+      },
+      "deleteTitle": "Hesabı sil",
+      "completing": "Hesabınız şu anda siliniyor.",
+      "scheduled": "Hesabınızın {date} tarihinde silinmesi planlandı. İptal etmek için bu tarihten önce giriş yapın.",
+      "untilThen": "O zamana kadar hiçbir şey silinmez, yeni testler ve bakiye yüklemeleri duraklatılır. Personelimiz açık testleri, kötüye kullanım vakalarını ve faturaları kontrol eder ve kullanmadığınız bakiye hakkında karar verir. Saklamak istediğiniz raporları bu tarihten önce indirin.",
+      "cancelDeletion": "Silme işlemini iptal et",
+      "deletedAfter": "Hesabınız, istediğiniz günden {days} gün sonra silinir. O zamana kadar hiçbir şey silinmez ve buradan iptal edebilirsiniz.",
+      "beforeDeletion": "Silmeden önce personelimiz açık testleri, kötüye kullanım vakalarını ve faturaları kontrol eder ve kullanmadığınız bakiye hakkında karar verir: açık bir kötüye kullanım vakası yoksa {amount} veya daha fazla satın alınmış bakiye kartınıza iade edilir, aksi halde kaybedilir.",
+      "deleted": "Silinenler: alan adlarınız, testleriniz, raporlarınız ve rapor anahtarlarınız ile hesabınızın kişisel verileri. Saklamak istediğiniz raporları önce indirin.",
+      "kept": "Saklananlar: vergi mevzuatı gereği {taxYears} yıl boyunca faturalar, iade faturaları ve hesap defteri; {securityYears} yıl boyunca sahiplik kanıtları ve test yetkileri gibi güvenlik kayıtları.",
+      "confirmDelete": "Hesabımın silinmesini istiyorum."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "En az €50 tutarında bir miktar girin.",
+        "max": "Tek bir bakiye yüklemesi en fazla €100,000 olabilir.",
+        "rate": "Çok fazla bakiye yükleme denemesi. Birkaç dakika sonra tekrar deneyin.",
+        "payments": "Ödemeler şu anda kullanılamıyor. Hiçbir ücret alınmadı.",
+        "checkout": "Ödeme başlatılamadı. Hiçbir ücret alınmadı. Birazdan tekrar deneyin.",
+        "deletion": "Hesabınızın silinmesi planlandığı için bakiye eklenemez. Bakiye eklemek için Hesap sayfanızdan silme işlemini iptal edin.",
+        "generic": "Bu işe yaramadı. Hiçbir ücret alınmadı."
+      },
+      "banner": {
+        "added": "Bakiye eklendi. Artık bir test başlatabilirsiniz.",
+        "cancelled": "Ödeme iptal edildi. Hiçbir ücret alınmadı.",
+        "stillWaiting": "Bu ödemenin ödeme sağlayıcısı tarafından onaylanmasını hâlâ bekliyoruz. Bakiye eklenir eklenmez bir bildirim alırsınız. O zamana kadar hiçbir şey eklenmez.",
+        "confirming": "Ödemeniz ödeme sağlayıcısıyla onaylanıyor. Bu sayfa kendiliğinden yenilenir.",
+        "failed": "Bu ödeme tamamlanmadı. Bakiyenize hiçbir şey eklenmedi."
+      },
+      "providerDev": "Geliştirme ödemesi etkin.",
+      "providerStripe": "Stripe ile güvenli ödeme.",
+      "providerNone": "Ödemeler şu anda kullanılamıyor.",
+      "eyebrow": "Cüzdan",
+      "title": "Bakiyeniz.",
+      "intro": "Bakiye yükleyin ve testleri bakiyenizden başlatın, her biri kendi sabit fiyatıyla. Bakiyeniz geri gelenleri de tutar: temiz bir sonuçtan gelen iade ve durdurulan veya kısmi bir testin kullanmadığı tutar. Bakiyeniz bir testin fiyatını karşılamıyorsa ücretini ödeme sırasında ödersiniz. Aşağıdaki her bakiye grubu son kullanma tarihini gösterir.",
+      "explainer": {
+        "title": "Paranız nereye gidiyor",
+        "payTitle": "Test başına ödeme",
+        "payText": "Yeni test sayfasında bir paket seçin. Bakiyeniz fiyatını karşılamıyorsa bu testin ücretini ödeme sırasında KDV hariç ödersiniz ve test için ayrı bir fatura düzenlenir.",
+        "holdTitle": "Bloke",
+        "holdText": "Bir test sıraya alındığında paketinin fiyatı bloke edilir. Bir test asla bundan daha pahalıya mal olamaz.",
+        "releaseTitle": "Serbest bırakma",
+        "releaseText": "Test bittiğinde bloke kaldırılır ve ücret alınır: tamamlanan bir test için fiyat, kısmi veya sizin durdurduğunuz bir test için yapılan iş. Bizim tarafımızda başarısız olan bir test hiçbir ücrete mal olmaz.",
+        "cleanTitle": "Temiz sonuç",
+        "cleanText": "Bir test temiz sonuçlandığında, ücret ile €50 arasından düşük olanı alıkoyar ve kalanını bakiyenize iade ederiz. €250 üzerindeki bir iade, eklenmeden önce ekibimiz tarafından kontrol edilir.",
+        "cleanRuleTitle": "Neyin temiz sayıldığı.",
+        "cleanRule": "Test mühürlü bir raporla tamamlanır, kapsam eksiksizdir, orta veya daha yüksek önem derecesinde hiçbir bulgu doğrulanmamıştır ve yüksek veya kritik önem derecesinde hiçbir bulgudan şüphelenilmemektedir. Önem derecesi bilinmeyen bir bulgu orta, durumu bilinmeyen bir bulgu doğrulanmış sayılır.",
+        "topupTitle": "Bakiye yükleme.",
+        "topup": "Bakiye yükleme isteğe bağlıdır: KDV hariç €50 ve üzeri bakiye ekleyin, testler bu bakiyeden başlar. Her bakiye yüklemesi 42 gün kullanılabilir. Bu sürenin sonunda kalan tutarın süresi dolar.",
+        "expiryTitle": "Bakiyenin süresi ne zaman dolar.",
+        "expiry": "Bakiyenin süresi eklendikten 42 gün sonra dolar ve bir ücret, süresi ilk dolacak bakiyeyi kullanır. Sırada veya çalışan bir test için bloke edilen bakiyenin süresi, o test sonuçlanmadan dolmaz. Blokeden geri gelen tutar, 42 günü dolmuşsa veya 7 gün içinde doluyorsa, test bittikten sonra 7 gün geçerli kalır ve bu tarihi içeren bir bildirim alırsınız. Diğer bakiyeler için süresi dolmadan 12 gün ve 4 gün önce bir hatırlatma gönderilir."
+      },
+      "underReview": "{amount} tutarındaki temiz sonuç iadesi ekibimiz tarafından kontrol ediliyor. Karar verildiğinde bir bildirim alırsınız.",
+      "availableNow": "Şu anda kullanılabilir",
+      "balance": "Bakiye {amount}",
+      "held": "Bloke {amount}",
+      "choosePackage": "Bir paket seçin",
+      "payWhenStart": "Bakiyeniz fiyatı karşıladığında test bakiyenizden başlar. Aksi halde testin ücretini ödeme sırasında ödersiniz.",
+      "topupOptional": "Bakiye yükleme, isteğe bağlı",
+      "vatNote": "Tutarlara KDV dahil değildir. KDV uygulandığında Stripe bunu ödeme sırasında ekler ve bakiyenize seçtiğiniz tutar eklenir.",
+      "add": "{amount} ekle",
+      "customAmount": "Özel tutar (EUR)",
+      "customAmountVat": "Özel tutar (EUR), KDV hariç",
+      "addBalance": "Bakiye ekle",
+      "minimum": "En az {amount}.",
+      "stripeInvoiceNote": "Stripe, test veya bakiye yüklemesi olsun her ödeme için bir fatura düzenler ve bunlar Faturalar altında listelenir. Bir işletme, ödeme sırasında vergi numarasını girebilir.",
+      "creditLots": "Bakiye grupları",
+      "expiryLabel": "42 günlük süre",
+      "allUsed": "Tüm bakiye kullanıldı.",
+      "noLots": "Henüz bakiye grubu yok.",
+      "left": "{amount} kaldı",
+      "keptLot": "bir testten geri geldi, o tarihten itibaren 7 gün geçerli",
+      "fromAmount": "{amount} tutarından",
+      "expires": "son kullanma {date}",
+      "pastDate": "{date} tarihinden beri süresi geçmiş",
+      "keptForRun": "etkin testiniz için saklanıyor",
+      "daysLeft": "{count, plural, one {# gün} other {# gün}} kaldı",
+      "ledgerTitle": "Hesap defteri",
+      "entries": "{count, plural, one {# kayıt} other {# kayıt}}, en yeni önce",
+      "noTransactions": "Henüz işlem yok.",
+      "noEntriesPage": "Bu sayfada kayıt yok.",
+      "runFor": "{host} için test",
+      "availableAfter": "sonrasında kullanılabilir: {amount}",
+      "ledgerPages": "Hesap defteri sayfaları",
+      "page": "Sayfa {page} / {pages}",
+      "newer": "Daha yeni",
+      "older": "Daha eski",
+      "questionsTitle": "Bir ücretle ilgili sorunuz mu var?",
+      "questionsBefore": "Her ödeme, bakiye yükleme, bloke, serbest bırakma, ücret ve iade, ilgili testin bağlantısıyla birlikte hesap defterinde yer alır. Tutarların toplamı kullanılabilir bakiyeye eşittir. Bir şey tutmuyorsa şu adrese e-posta gönderin:",
+      "questionsAfter": "ve birlikte inceleyelim.",
+      "paymentHistory": "Ödeme geçmişi",
+      "noPayments": "Henüz ödeme yok.",
+      "receipt": "Makbuz",
+      "finishPayment": "Ödemeyi tamamla",
+      "invoicesTitle": "Faturalar",
+      "invoicesIntro": "Stripe, her kart ödemesi için test veya bakiye yüklemesi başına bir fatura ve kartınıza yapılan her iade için bir iade faturası düzenler. Toplam, uygulandığı durumlarda KDV içerir; bakiyeniz tutarı KDV olmadan gösterir.",
+      "noInvoices": "Henüz fatura yok.",
+      "viewInvoice": "{number} numaralı faturayı görüntüle",
+      "view": "Görüntüle",
+      "pdfInvoice": "{number} numaralı faturanın PDF dosyası",
+      "creditNote": "İade faturası, {date} · {tax}, kartınıza iade",
+      "pdfCreditNote": "{number} numaralı iade faturasının PDF dosyası",
+      "ledger": {
+        "paymentFor": "{test} için ödeme",
+        "topupDev": "Yerel geliştirme sağlayıcısıyla bakiye yükleme",
+        "topup": "Bakiye yükleme",
+        "hold": "Bir test için fiyat bloke edildi",
+        "releaseGrace": "Bloke kaldırıldı: {amount} tutarı {date} tarihine kadar geçerli kalır",
+        "release": "Bloke kaldırıldı",
+        "chargeStopped": "Test durdurulmadan önce yapılan iş için ücret alındı",
+        "charge": "Test için ücret alındı",
+        "clean": "Temiz sonuç: ücret iade edildi",
+        "expiry": "Kullanılmayan bakiyenin süresi 42 gün sonra doldu",
+        "refundDispute": "Bir kart itirazı için düşüldü",
+        "refundProvider": "Ödeme sağlayıcısı tarafından kartınıza iade edildi",
+        "refundRemoved": "Kullanılmayan bakiye kaldırıldı",
+        "refund": "Kartınıza iade edildi",
+        "refundFailed": "İade gönderilemedi: bakiye geri verildi",
+        "disputeWon": "Kart itirazı lehinize sonuçlandı: bakiye geri verildi",
+        "adjustmentReason": "Destek tarafından düzeltme: {reason}",
+        "adjustment": "Destek tarafından düzeltme",
+        "payment": {
+          "partlyRefunded": "Ödendi, kısmen iade edildi",
+          "paid": "Ödendi",
+          "refunded": "İade edildi",
+          "pending": "Henüz ödenmedi",
+          "cancelled": "İptal edildi",
+          "expired": "Süresi doldu, ödenmedi",
+          "notCompleted": "Tamamlanmadı"
+        }
+      },
+      "amounts": {
+        "errorAmount": "En az {min} tutarında bir miktar girin.",
+        "errorMax": "Tek bir yükleme en fazla {max} olabilir.",
+        "cleanText": "Bir test temiz sonuçlandığında, ücret ile {keep} arasından düşük olanı alıkoyar ve kalanını bakiyenize geri yükleriz. {review} üzerindeki bir kredi, eklenmeden önce ekibimiz tarafından kontrol edilir.",
+        "topup": "Bakiye yüklemek isteğe bağlıdır: KDV hariç {min} tutarından itibaren kredi ekleyin, testler bu krediden başlar. Her yükleme 42 gün boyunca kullanılabilir. Bu sürenin sonunda kalan kısım sona erer."
+      },
+      "lotSource": {
+        "stripe": "Stripe",
+        "dev": "Test ödemesi",
+        "mock": "Simülasyon",
+        "clean_credit": "Temiz sonuç kredisi",
+        "refund_reversal": "İadenin geri alınması",
+        "dispute_won": "Kazanılan itiraz",
+        "adjustment": "Düzeltme"
+      },
+      "entryKind": {
+        "TOPUP": "Yükleme",
+        "HOLD": "Bloke",
+        "CHARGE": "Tahsilat",
+        "RELEASE": "Bloke çözüldü",
+        "CLEAN_CREDIT": "Temiz sonuç kredisi",
+        "REFUND": "İade",
+        "EXPIRY": "Süre doldu",
+        "ADJUSTMENT": "Düzeltme"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Bir alan adı girin, örneğin example.com.",
+        "invalid": "Bu geçerli bir alan adı değil. example.com biçiminde girin.",
+        "port": "Alan adını port olmadan girin. Değerlendirmeler standart porttan HTTPS kullanır.",
+        "ip": "IP adresleri kabul edilmez. Bir alan adı girin.",
+        "single-label": "Tam bir alan adı girin, örneğin example.com.",
+        "local": "Yerel ve dahili adlar kabul edilmez. Herkese açık bir alan adı girin.",
+        "suffix": "Bu, birçok sitenin paylaştığı genel bir uzantı, size ait bir alan adı değil. Kendi alan adınızı girin.",
+        "government": "Devlet ve askeri alan adları kabul edilmez.",
+        "too-long": "Bu ana makine adı çok uzun.",
+        "private": "Bu ana makine özel veya ayrılmış bir adresi gösteriyor. Yalnızca herkese açık adresteki siteler doğrulanabilir ve test edilebilir. Alan adını ve www biçimini herkese açık bir adrese yönlendirin, sonra tekrar deneyin.",
+        "limit": "Bu hesap en fazla 50 alan adı sınırına ulaştı. Yer açmak için artık ihtiyacınız olmayan bir alan adını kaldırın.",
+        "limit-rows": "Bu hesapta çok fazla alan adı eklenip kaldırıldı. Destekle iletişime geçin, sizin için yer açalım.",
+        "in-use": "Bu alan adının sırada bekleyen, çalışan veya bekleyen bir değerlendirmesi var. Onu iptal edin veya bitmesini bekleyin, sonra alan adını kaldırın.",
+        "domain": "Bu alan adı hesabınızda değil.",
+        "method": "Bu doğrulama yöntemi kullanılamıyor.",
+        "host": "Bu ana makine adı artık kabul edilmiyor. Bunun bir hata olduğunu düşünüyorsanız destekle iletişime geçin.",
+        "rate": "Kısa sürede çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar deneyin.",
+        "lookup": "Şu anda bunu DNS'te sorgulayamadık. Hiçbir karar verilmedi. Bir dakika sonra tekrar deneyin.",
+        "no-address": "Bu ana makinenin DNS'te bir adresi yok, bu yüzden kontrol edilecek bir site yok. Bunun yerine DNS kaydını veya bir rol posta kutusunu kullanın.",
+        "https-refused": "Siteye ne alan adında ne de www biçiminde HTTPS üzerinden bağlanabildik. Dosya ve meta etiketi, geçerli bir sertifikayla HTTPS üzerinden yanıt veren bir site gerektirir. Sitenizde HTTPS yoksa DNS kaydını kullanın.",
+        "https-timeout": "Site, ne alan adında ne de www biçiminde HTTPS üzerinden zamanında yanıt vermedi. Sitenizde HTTPS yoksa veya bir güvenlik duvarı isteğimizi engelliyorsa DNS kaydını kullanın.",
+        "unreachable": "Siteye HTTPS üzerinden ulaşamadık. Sitenizde HTTPS yoksa DNS kaydını kullanın.",
+        "tls": "Sitenin HTTPS sertifikası kabul edilmedi, bu yüzden kontrol edemedik. Sertifikayı düzeltin veya DNS kaydını kullanın.",
+        "redirect": "Site, takip etmediğimiz bir adrese yönlendiriyor. Yalnızca aynı ana makineye veya onun www biçimine, standart porttan HTTPS üzerinden yapılan yönlendirmeleri takip ederiz.",
+        "redirect-insecure": "Site, HTTPS olmayan bir adrese yönlendiriyor. Yalnızca HTTPS üzerinde kalan yönlendirmeleri takip ederiz.",
+        "redirect-many": "Site art arda üçten fazla kez yönlendiriyor. Orada dururuz.",
+        "redirect-bad": "Site, okuyabileceğimiz bir adres içermeyen bir yönlendirmeyle yanıt verdi.",
+        "server": "Site bir sunucu hatasıyla yanıt verdi. Hiçbir karar verilmedi. Bir dakika sonra tekrar deneyin.",
+        "dns-missing": "Bu adda henüz bir TXT kaydı bulamadık. DNS değişiklikleri biraz zaman alabilir. Değer aynı kalır, bu yüzden daha sonra tekrar kontrol edebilirsiniz.",
+        "dns-mismatch": "Bu adda bir TXT kaydı var, ancak sizin değerinizi içermiyor. Değeri tam olarak gösterildiği gibi kopyalayın.",
+        "file-blocked": "Site dosya isteğimizi reddetti. Muhtemelen bir güvenlik duvarı veya bot koruması bizi engelliyor. İsteğimize izin verin veya DNS kaydını kullanın.",
+        "file-missing": "Site, bu adreste dosya olmadığını bildirdi. Dosya HTTPS üzerinden 200 durum koduyla sunulmalıdır.",
+        "file-status": "Site, dosya isteğimize 200 durum koduyla yanıt vermedi.",
+        "file-mismatch": "Dosyayı bulduk, ancak değeriniz dosyada ayrı bir satırda yer almıyor.",
+        "meta-blocked": "Site ana sayfa isteğimizi reddetti. Muhtemelen bir güvenlik duvarı veya bot koruması bizi engelliyor. İsteğimize izin verin veya DNS kaydını kullanın.",
+        "meta-status": "Ana sayfa 200 durum koduyla yanıt vermedi.",
+        "meta-missing": "Ana sayfanın head bölümünde hackmywebsite-verification meta etiketi bulamadık.",
+        "meta-mismatch": "Meta etiketini bulduk, ancak içeriği sizin değeriniz değil.",
+        "mailbox-invalid": "Tek bir posta kutusu adresi girin, örneğin security@ ve ardından alan adınız.",
+        "mailbox-role": "Kod yalnızca bir rol posta kutusuna gönderilebilir: admin, administrator, hostmaster, postmaster, webmaster, security veya abuse.",
+        "mailbox-host": "Posta kutusu tam olarak bu alan adında olmalıdır.",
+        "mailbox-suppressed": "Bu posta kutusuna e-posta gönderemiyoruz: daha önce gönderilen bir ileti geri döndü veya istenmeyen olarak bildirildi. Başka bir rol posta kutusu veya başka bir yöntem seçin.",
+        "mailbox-provider": "Bu alan adı için rol posta kutusu kullanılamaz. Alan adı bir e-posta sağlayıcısına ait ve orada admin@ gibi bir posta kutusu herhangi birine ait olabilir. DNS kaydı, sitede bir dosya, meta etiketi veya imzalı bir yetki belgesi kullanın.",
+        "busy": "Bu alan adı aynı anda değiştiriliyordu, bu yüzden kod gönderilmedi. Tekrar deneyin.",
+        "send-cap": "Son bir saat içinde bu alan adı için birkaç kod istediniz. Yeni bir kod istemeden önce biraz bekleyin.",
+        "host-cap": "Bu alan adı için çok fazla kod istendi. Daha sonra tekrar deneyin.",
+        "code-format": "E-postadaki sekiz haneyi girin.",
+        "no-code": "Bu alan adı için açık bir kod yok. Yeni bir kod isteyin.",
+        "code-expired": "Bu kodun süresi doldu. Yeni bir kod isteyin.",
+        "code-wrong": "Bu kod doğru değil.",
+        "code-locked": "Çok fazla yanlış kod girildi. Bu kod kilitlendi. Yeni bir kod isteyin.",
+        "code-wrong-paused": "Bu kod doğru değil. Bu alan adı için çok fazla yanlış kod girildi, bu yüzden posta kutusu kodları duraklatıldı.",
+        "mailbox-paused": "Kod gönderilmedi: bu alan adı için posta kutusu kodları duraklatıldı.",
+        "code-paused": "Kod kontrol edilmedi: bu alan adı için posta kutusu kodları duraklatıldı.",
+        "mailbox-off": "Kod gönderilmedi: bu alan adı için posta kutusu kodları kapalı.",
+        "code-off": "Kod kontrol edilmedi: bu alan adı için posta kutusu kodları kapalı.",
+        "mailbox-owner": "Posta kutusu kodlarını yalnızca bu alan adının doğrulanmış sahibi veya ekibimiz açıp kapatabilir.",
+        "mailbox-staff-off": "Ekibimiz bu alan adı için posta kutusu kodlarını kapattı. Yeniden açmak için destekle iletişime geçin.",
+        "open": "Bu alan adı için imzalı bir yetki belgesi zaten incelenmeyi bekliyor.",
+        "cap": "Bugün bu alan adı için birkaç belge yüklendi. Yarın tekrar deneyin.",
+        "confirm": "İmzalayan kişinin teste yetki verebileceğini onaylamak için kutuyu işaretleyin.",
+        "doc-missing": "Yüklenecek imzalı belgeyi seçin.",
+        "doc-size": "Belge 10 MB'tan büyük.",
+        "doc-type": "İmzalı belgeyi PDF, PNG veya JPG dosyası olarak yükleyin.",
+        "signer-name": "İmzalayan kişinin tam adını girin.",
+        "signer-title": "İmzalayan kişinin unvanını girin.",
+        "signer-organisation": "İmzalayan kişinin adına imza attığı kuruluşu girin.",
+        "signer-email": "İmzalayan kişinin tek bir iş e-posta adresini girin.",
+        "signer-phone": "İmzalayan kişinin telefon numarasını girin: rakamlar, başta isteğe bağlı bir + ile.",
+        "upload": "Yüklenen dosya okunamadı. Tekrar deneyin.",
+        "origin": "Bu istek bu siteden gelmedi.",
+        "generic": "Bu işlem olmadı. Tekrar deneyin."
+      },
+      "notices": {
+        "added": "Alan adı eklendi. Kontrolü nasıl kanıtlamak istediğinizi seçin.",
+        "exists": "Bu alan adı zaten hesabınızda.",
+        "verified": "Alan adı doğrulandı. Yeni bir değerlendirmede seçebilirsiniz.",
+        "verified-resumed": "Alan adı doğrulandı. Bu kanıtı bekleyen tüm değerlendirmeler eski yerlerinde yeniden sırada.",
+        "sent": "Kod yolda. 15 dakika sonra süresi dolar.",
+        "queued": "Kod sıraya alındı, ancak e-posta sağlayıcımız henüz kabul etmedi. Birkaç dakika içinde gelmezse yeni bir kod isteyin.",
+        "submitted": "Belge alındı. Ekibimiz inceler; karar verildiğinde bir bildirim ve bir e-posta alırsınız.",
+        "switched-off": "Bu alan adı için posta kutusu kodları kapatıldı. Siz yeniden açana kadar hiçbir hesapta kimse bu alan adı için kod alamaz.",
+        "switched-on": "Bu alan adı için posta kutusu kodları yeniden açıldı.",
+        "removed": "Alan adı kaldırıldı. Sahiplik kanıtlarını ve önceki değerlendirmelerin yetki kayıtlarını saklıyoruz. İstediğiniz zaman yeniden ekleyebilirsiniz."
+      },
+      "methods": {
+        "dns": "DNS kaydı",
+        "file": "Sitede dosya",
+        "meta": "Meta etiketi",
+        "email": "Rol posta kutusu",
+        "manual": "İmzalı yetki belgesi",
+        "dev": "Yerel geliştirme",
+        "unknown": "Bilinmeyen yöntem"
+      },
+      "phrases": {
+        "dns": "bir DNS kaydı",
+        "file": "sitede bir dosya",
+        "meta": "bir meta etiketi",
+        "email": "bir rol posta kutusu",
+        "manual": "imzalı bir yetki belgesi",
+        "dev": "yerel geliştirme anahtarı",
+        "unknown": "bilinmeyen bir yöntem"
+      },
+      "state": {
+        "verified": "Doğrulandı",
+        "pending": "Doğrulanmadı",
+        "review": "İncelemede",
+        "rejected": "Reddedildi",
+        "expired": "Süresi doldu",
+        "revoked": "Geri çekildi",
+        "removed": "Kaldırıldı"
+      },
+      "eyebrow": "Sahiplik",
+      "title": "Alan adlarınız.",
+      "intro": "Yalnızca size ait olduğunu kanıtladığınız şeyi test ederiz. Bir alan adının kontrolünü bir kez kanıtlayın: DNS kaydı, sitede bir dosya, meta etiketi, rol posta kutusu veya imzalı bir yetki belgesiyle. Bir kanıt 90 gün geçerlidir.",
+      "explainer": {
+        "title": "Kontrolü kanıtlamanın beş yolu",
+        "dns": "_hackmywebsite.<alan adınız> adresine bir TXT kaydı ekleyin. DNS'i siz yönetiyorsanız en iyisidir. Değişikliklerin görünmesi biraz zaman alabilir.",
+        "file": "/.well-known/hackmywebsite-verification.txt adresinde küçük bir metin dosyası sunun. Siteye dosya yükleyebiliyorsanız en iyisidir.",
+        "meta": "Ana sayfanın head bölümüne bir meta etiketi ekleyin. Sayfa şablonunu düzenleyebiliyor ama sunucuya erişemiyorsanız en iyisidir.",
+        "email": "Alan adının security@ veya admin@ gibi bir rol posta kutusuna sekiz haneli bir kod göndeririz. Kodun süresi 15 dakika sonra dolar.",
+        "manual": "Diğer yollar mümkün değilse imzalı bir beyan yükleyin. Ekibimiz onaylamadan önce imzalayan kişiyi doğrular.",
+        "note": "Neden soruyoruz: kontrol etmediğiniz bir siteyi test etmek bir saldırıdır, değerlendirme değil. Tek bir kanıt yeterlidir. Kanıt tam ana makine adını ve www biçimini kapsar; diğer alt alan adları ayrı alan adlarıdır. Yayınlanacak değer kendiliğinden değişmez, bu yüzden her zaman geri dönebilirsiniz. DNS kaydını, dosyayı veya meta etiketini yerinde bırakın: bir değerlendirme başladığında onu yeniden ararız."
+      },
+      "listLabel": "Hesabınızdaki alan adları",
+      "emptyTitle": "Henüz alan adı yok",
+      "emptyText": "Değerlendirilmesini istediğiniz alan adını ekleyin. Ardından kontrolü nasıl kanıtlayacağınızı seçersiniz.",
+      "validUntil": "{method} · {date} tarihine kadar geçerli",
+      "daysLeft": "({count, plural, one {# gün} other {# gün}} kaldı)",
+      "expiredOn": "{date} tarihinde süresi doldu. Yeni değerlendirmeler başlatmak için yeniden doğrulayın.",
+      "expired": "Süresi doldu. Yeni değerlendirmeler başlatmak için yeniden doğrulayın.",
+      "revoked": "Ekibimiz tarafından geri çekildi. Yeniden doğrulayabilirsiniz.",
+      "inReview": "İmzalı yetki belgesi incelenmeyi bekliyor.",
+      "notVerified": "Henüz doğrulanmadı.",
+      "waitingRuns": "{count, plural, one {# değerlendirme} other {# değerlendirme}} bu alan adının yeniden doğrulanmasını bekliyor.",
+      "proofAndRenewal": "Kanıt ve yenileme",
+      "verifyThis": "Bu alan adını doğrulayın",
+      "verifyAgain": "Yeniden doğrulayın",
+      "addTitle": "Alan adı ekleyin",
+      "domainOrUrl": "Alan adı veya URL",
+      "addButton": "Alan adı ekle",
+      "addNote": "Alan adı eklemek hiçbir şeyi başlatmaz. Yalnızca herkese açık alan adlarını kabul ederiz: IP adresleri, dahili adlar, devlet veya askeri alan adları kabul edilmez.",
+      "openAssessment": "Değerlendirmeyi açın",
+      "assessmentN": "Değerlendirme {n}",
+      "checkNow": "Şimdi kontrol et",
+      "lastCheck": "{count, plural, one {# kez} other {# kez}} kontrol edildi. Son sonuç: {result}",
+      "received": "Aldığımız yanıt: {detail}",
+      "evidence": {
+        "dns": "{name} TXT kaydı değerinizi içeriyordu.",
+        "file": "{url} adresindeki dosya değerinizi içeriyordu.",
+        "meta": "{url} adresindeki ana sayfanın head bölümünde meta etiketiniz vardı.",
+        "email": "{mailbox} adresine gönderdiğimiz kod girildi.",
+        "manual": "{organisation} kuruluşunda {title} olan {name} tarafından imzalandı ve ekibimiz tarafından onaylandı.",
+        "dev": "Yerel bir geliştirme sisteminde kanıt olmadan kabul edildi.",
+        "yourSite": "siteniz",
+        "aRoleMailbox": "bir rol posta kutusu",
+        "theSigner": "imzalayan kişi"
+      },
+      "panel": {
+        "label": "{host} doğrulaması",
+        "domain": "Alan adı",
+        "proven": "{phrase} ile kanıtlandı. {date} tarihine kadar geçerli. {host} ve www.{host} adreslerini kapsar.",
+        "expiredOn": "Doğrulamanın süresi {date} tarihinde doldu. Yeniden doğrulayana kadar bu alan adı için yeni değerlendirmeler başlatılamaz.",
+        "expired": "Doğrulamanın süresi doldu. Yeniden doğrulayana kadar bu alan adı için yeni değerlendirmeler başlatılamaz.",
+        "revokedReason": "Ekibimiz doğrulamayı geri çekti. Neden: {reason} Alan adını aşağıdan yeniden doğrulayabilirsiniz.",
+        "revoked": "Ekibimiz doğrulamayı geri çekti. Alan adını aşağıdan yeniden doğrulayabilirsiniz.",
+        "manualOpen": "İmzalı yetki belgeniz incelenmeyi bekliyor. Bu sırada başka bir yöntem de kullanabilirsiniz.",
+        "notVerified": "Henüz doğrulanmadı. Aşağıdan bir yöntem seçin. Tek bir kanıt yeterlidir.",
+        "chooseMethod": "Bir yöntem seçin",
+        "fresh90": "Yeni bir kanıt, başarılı olduğu günden itibaren yeni bir 90 gün ekler.",
+        "methods": "Doğrulama yöntemleri"
+      },
+      "runs": {
+        "parked": "{count, plural, one {Bu alan adı için # değerlendirme geçerli bir kanıt bekliyor. Alan adını doğrulayın, sıradaki yerine geri döner.} other {Bu alan adı için # değerlendirme geçerli bir kanıt bekliyor. Alan adını doğrulayın, sıradaki yerlerine geri dönerler.}} {days} günden uzun bekleyen bir çalışma iptal edilir ve bunun için hiçbir ücret alınmaz.",
+        "resumed": "{count, plural, one {Bu kanıtı bekleyen # değerlendirme eski yerinde yeniden sırada.} other {Bu kanıtı bekleyen # değerlendirme eski yerlerinde yeniden sırada.}}",
+        "cancelled": "{count, plural, one {Doğrulama geri çekildiğinde bu alan adı için # değerlendirme iptal edildi. Ücret alınmadı ve bunun için ayrılan tutar bakiyenize geri döndü.} other {Doğrulama geri çekildiğinde bu alan adı için # değerlendirme iptal edildi. Ücret alınmadı ve bunlar için ayrılan tutar bakiyenize geri döndü.}}",
+        "stopping": "{count, plural, one {Doğrulama geri çekildiğinde çalışmakta olan # değerlendirme durduruluyor. Bunun için ücret alınmaz ve ayrılan tutar, durduğunda bakiyenize geri döner.} other {Doğrulama geri çekildiğinde çalışmakta olan # değerlendirme durduruluyor. Bunlar için ücret alınmaz ve ayrılan tutar, durduklarında bakiyenize geri döner.}}"
+      },
+      "proof": {
+        "title": "Kayıtlı kanıt",
+        "method": "Yöntem",
+        "verified": "Doğrulandı",
+        "validUntil": "Geçerlilik sonu",
+        "account": "Hesap",
+        "covers": "Kapsam",
+        "coversValue": "{host} ve www.{host}",
+        "reference": "Referans",
+        "givenUp": "Alan adı hesabınızdan kaldırıldığında, {date} tarihinde bırakıldı.",
+        "withdrawn": "{date} tarihinde ekibimiz tarafından geri çekildi."
+      },
+      "dns": {
+        "intro": "{host} alan adının DNS'ini yönettiğiniz yere bu TXT kaydını ekleyin.",
+        "type": "Tür",
+        "name": "Ad",
+        "value": "Değer",
+        "noteBefore": "Bazı sağlayıcılar alan adını kendisi ekler. Bu durumda ad olarak yalnızca",
+        "noteAfter": "girin. DNS değişikliklerinin görünmesi biraz zaman alabilir. Değer kendiliğinden hiç değişmez, bu yüzden bu sayfadan çıkıp daha sonra tekrar kontrol edebilirsiniz. Kaydı yerinde bırakın: bir değerlendirme başladığında onu yeniden ararız."
+      },
+      "file": {
+        "intro": "Tam olarak şu satırı içeren bir metin dosyası oluşturun:",
+        "serve": "ve bunu HTTPS üzerinden şu adreste sunun:",
+        "note": "Adres 200 durum koduyla yanıt vermelidir. Aynı ana makinenin www biçimine yapılan yönlendirmeyi takip ederiz, başka hiçbir yönlendirmeyi takip etmeyiz. {host} HTTPS üzerinden hiç yanıt vermezse dosyayı www.{host} adresinden alırız. Dosyayı yerinde bırakın: bir değerlendirme başladığında onu yeniden alırız."
+      },
+      "meta": {
+        "intro": "Bu etiketi {url} adresindeki ana sayfanın head bölümüne ekleyin",
+        "note": "Etiket doğrudan head bölümünde olmalıdır. Sayfa gövdesindeki, bir yorumdaki veya bir betiğin içindeki etiket sayılmaz. {host} HTTPS üzerinden hiç yanıt vermezse www.{host} ana sayfasını okuruz. Etiketi yerinde bırakın: bir değerlendirme başladığında sayfayı yeniden alırız."
+      },
+      "email": {
+        "offStaff": "Ekibimiz {host} için posta kutusu kodlarını kapattı. Hiçbir hesapta kimse bu alan adı için kod alamaz. Bunun yerine DNS, dosya veya meta etiketiyle doğrulayın.",
+        "offOwner": "{host} için posta kutusu kodları kapalı. Doğrulanmış bir sahip yeniden açana kadar hiçbir hesapta kimse bu alan adı için kod alamaz. Bunun yerine DNS, dosya veya meta etiketiyle doğrulayın.",
+        "paused": "Posta kutusu kodları {time} saatine kadar duraklatıldı. Bunun yerine DNS, dosya veya meta etiketiyle doğrulayın.",
+        "pauseEnds": "Duraklatma {date} tarihinde sona erer.",
+        "intro": "{host} alan adındaki bir rol posta kutusuna sekiz haneli bir kod göndeririz: {mailboxes}. Başka hiçbir adres bu kodu alamaz. E-posta hesabınızın adını ({account}) içerir ve kodun {host} için güvenlik testine yetki verdiğini belirtir.",
+        "send": "Kod gönder",
+        "codeSent": "{sent} tarihinde {mailbox} adresine bir kod gönderildi. Süresi {expires} tarihinde doluyor. {max} denemeden {used} tanesi kullanıldı.",
+        "theMailbox": "posta kutusu",
+        "rules": "Bir kodun süresi {ttl} dakika sonra dolar ve {max} yanlış denemeden sonra kilitlenir. Yeni bir kod öncekinin yerini alır. Herhangi bir hesapta, 24 saat içinde bu alan adı için girilen {wrong} yanlış kod, posta kutusu kodlarını {pause} dakika duraklatır.",
+        "codeLabel": "E-postadaki kod",
+        "verify": "Doğrula",
+        "switchTitle": "Bu alan adı için posta kutusu kodları",
+        "switchOffText": "Doğrulanmış bir sahip olarak {host} için posta kutusu kodlarını kapatabilirsiniz. O zaman siz yeniden açana kadar hiçbir hesapta kimse bu alan adı için kod alamaz. DNS kaydı, dosya ve meta etiketi çalışmaya devam eder.",
+        "switchOff": "Posta kutusu kodlarını kapat",
+        "switchedOffOwner": "{date} tarihinde kapatıldı. Yeniden açtığınızda, {host} alan adına sahip herhangi bir hesap olağan sınırlar içinde yeniden kod isteyebilir.",
+        "switchOn": "Posta kutusu kodlarını aç",
+        "switchedOffStaff": "{date} tarihinde ekibimiz tarafından kapatıldı. Yalnızca ekibimiz yeniden açabilir: destekle iletişime geçin."
+      },
+      "manual": {
+        "intro": "DNS kaydı, dosya ve rol posta kutusunun mümkün olmadığı ana makineler içindir. {host} için güvenlik testine yetki verebilecek bir kişi bir beyan imzalar, siz yüklersiniz ve ekibimiz karar vermeden önce imzalayan kişiyi ayrı bir kanaldan doğrular. Bu, diğer yöntemlerden daha uzun sürer.",
+        "waiting": "İnceleme bekleniyor",
+        "uploaded": "{date} tarihinde yüklendi: {file} ({size}), imzalayan: {signer}. Karar verildiğinde bir bildirim ve bir e-posta alırsınız.",
+        "rejected": "Son belge kabul edilmedi",
+        "download": "Beyanı indirin",
+        "downloadAfter": "({host} için). Beyan hesabınızın adını ve bu alan adına ait bir referansı içerir.",
+        "step2": "Beyanı teste yetki verebilecek bir kişiye ad, unvan, kuruluş, iş e-postası ve telefon bilgileriyle imzalatın.",
+        "step3": "İmzalı beyanın taramasını veya fotoğrafını (PDF, PNG veya JPG, en fazla 10 MB) aynı bilgilerle yükleyin.",
+        "signerName": "İmzalayan kişinin adı",
+        "signerTitle": "Unvan",
+        "organisation": "Kuruluş",
+        "signerEmail": "İmzalayan kişinin iş e-postası",
+        "signerPhone": "İmzalayan kişinin telefonu",
+        "document": "İmzalı beyan",
+        "confirm": "İmzalayan kişinin {host} için güvenlik testine yetki verebileceğini onaylıyorum ve ekibinizin bunu kontrol etmek için imzalayan kişiyle iletişime geçeceğini anlıyorum.",
+        "upload": "İnceleme için yükle"
+      },
+      "devVerify": "Kanıt olmadan doğrula (yalnızca yerel geliştirme)",
+      "remove": {
+        "title": "Bu alan adını kaldırın",
+        "offer": "Artık ihtiyacınız olmadığında {host} alan adını hesabınızdan çıkarın. Önce onaylamanız istenir. Kanıtlanan ve yetkilendirilen her şey kayıtlarda kalır.",
+        "button": "Alan adını kaldır",
+        "blocked": "{count, plural, one {{host} için # değerlendirme sırada, çalışıyor veya kanıt bekliyorken bu alan adı kaldırılamaz. Onu iptal edin veya bitmesini bekleyin, sonra alan adını kaldırın.} other {{host} için # değerlendirme sırada, çalışıyor veya kanıt bekliyorken bu alan adı kaldırılamaz. Onları iptal edin veya bitmelerini bekleyin, sonra alan adını kaldırın.}}",
+        "keep": "Alan adını koru",
+        "confirmButton": "{host} alan adını kaldır",
+        "confirmTitle": "{host} hesabınızdan kaldırılsın mı?",
+        "confirmText": "Alan adı listenizden çıkar ve yerini boşaltır: bir hesapta en fazla {max} alan adı olabilir. Doğrulaması şimdi sona erer, bu yüzden onun için yeni bir değerlendirme başlatılamaz. Sahiplik kanıtlarını ve önceki değerlendirmelerin yetki kayıtlarını saklıyoruz, çünkü bunlar hangi teste kimin izin verdiğini gösterir. Alan adını daha sonra yeniden ekleyip yayınlanacak yeni bir değerle tekrar doğrulayabilirsiniz."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "DOĞRULAMA BEKLİYOR",
+      "QUEUED": "SIRADA",
+      "RUNNING": "ÇALIŞIYOR",
+      "REPORTING": "RAPORLANIYOR",
+      "COMPLETE": "TAMAMLANDI",
+      "PARTIAL": "KISMİ",
+      "INCONCLUSIVE": "SONUÇSUZ",
+      "FAILED": "BAŞARISIZ",
+      "CANCELLED": "İPTAL EDİLDİ",
+      "REFUNDED": "İADE EDİLDİ"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Bir alan adını doğrulayın",
+          "text": "Siteyi kontrol ettiğinizi bir DNS kaydı, bir dosya, bir meta etiketi, bir rol e-posta kutusu veya imzalı bir yetkiyle kanıtlayın. Tek bir kanıt yeterlidir."
+        },
+        "key": {
+          "title": "Rapor parolanızı belirleyin",
+          "text": "Son raporunuz bu anahtarla mühürlenir. Bu anahtar olmadan raporu kimse açamaz, biz bile."
+        },
+        "start": {
+          "title": "Bir test başlatın",
+          "text": "Bir derinlik ve bir bütçe sınırı seçin. Ajanlar çalışırken ilerleme güncellemeleri alırsınız."
+        }
+      },
+      "overview": "Genel bakış",
+      "welcome": "Tekrar hoş geldiniz, {name}.",
+      "welcomeAnon": "Tekrar hoş geldiniz.",
+      "intro": "Bakiyeniz, doğrulanmış alan adlarınız ve testleriniz tek bir yerde.",
+      "introNew": " Yeni misiniz? Aşağıdaki adımlar ilk testinizi başlatmanızı sağlar.",
+      "startAssessment": "Bir test başlatın",
+      "stats": {
+        "available": "Kullanılabilir bakiye",
+        "held": "{amount} bloke",
+        "noHold": "Etkin bloke yok",
+        "domains": "Doğrulanmış alan adları",
+        "domainsNote": "sahiplik kanıtı kayıtlı",
+        "completed": "Tamamlanan testler",
+        "completedNote": "son raporlar mevcut",
+        "active": "Etkin testler",
+        "activeNote": "sırada veya çalışıyor"
+      },
+      "recent": "Son testler",
+      "recentNote": "İlerleme güncellemeleri ve mühürlü raporlar.",
+      "viewAll": "Tümünü gör",
+      "empty": "Henüz test yok",
+      "emptyBody": "Bir alan adını doğrulayın, ardından Hızlı tarama, Pentest veya Deep test seçin. Test bakiyenizden başlar ya da ücretini ödeme sırasında ödersiniz.",
+      "choosePackage": "Bir paket seçin",
+      "freeRetest": "ücretsiz yeniden test",
+      "briefings": "{count, plural, one {# bilgilendirme} other {# bilgilendirme}}",
+      "notifications": "Bildirimler",
+      "all": "Tümü",
+      "noNotifications": "Henüz bir şey yok. Bir test başladığında ve bir ilerleme güncellemesi hazır olduğunda sizi bilgilendiririz.",
+      "gettingStarted": "Başlarken",
+      "gettingStartedBody": "Kayıttan mühürlü rapora üç adım. Yalnızca size ait olduğunu kanıtladığınız siteleri test ederiz ve son raporu yalnızca siz açabilirsiniz.",
+      "doneOf": "{total} adımdan {done} tanesi tamamlandı",
+      "step": "Adım {n}",
+      "stepDone": " · tamamlandı",
+      "stepNext": " · sıradaki",
+      "doNow": "Bunu şimdi yapın",
+      "open": "Aç"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "durdurma istendi",
+        "held": "inceleme için duraklatıldı",
+        "parked": "alan adını yeniden doğrulayın",
+        "blockedKey": "başlatmak için bir rapor parolası belirleyin",
+        "blockedProof": "alan adı kanıtı kontrol ediliyor",
+        "position": "{total} içinde {position}. sırada",
+        "offline": "{place} · tarayıcı çevrimdışı",
+        "eta": "{place} · yaklaşık {eta} içinde başlar",
+        "next": "{place} · sıradaki başlayacak"
+      },
+      "eyebrow": "Testler",
+      "title": "Tüm testler tek bir yerde.",
+      "intro": "Sıradaki yer, canlı bulgular ve mühürlü raporlar. Ekip çalışırken takip etmek için bir testi açın.",
+      "new": "Yeni test",
+      "explainer": {
+        "title": "Bir teste ne olur",
+        "queued": {
+          "title": "Sırada",
+          "text": "Bir çalışanı bekliyor, ilk gelen ilk başlar. Sıradaki yerinizi ve tahmini başlangıcı görürsünüz, test ilk kez başladığında sizi bilgilendiririz."
+        },
+        "running": {
+          "title": "Çalışıyor",
+          "text": "Ajanlar haritalar, yoklar ve kanıtlar. Bütçenin her bir kısmı kullanıldığında bir ilerleme güncellemesi alırsınız."
+        },
+        "reporting": {
+          "title": "Raporlanıyor",
+          "text": "Bulgular kanıtlarla karşılaştırılır, ardından rapor yazılır ve anahtarınızla mühürlenir."
+        },
+        "complete": {
+          "title": "Tamamlandı",
+          "text": "48 saatlik bir teslim kodunu e-postayla göndeririz. Bir Deep testin raporu, ekibimizden biri bulgularını inceledikten sonra yayınlanır."
+        }
+      },
+      "empty": "Henüz test yok",
+      "emptyBody": "Başlamak için bakiye ekleyin, bir alan adını doğrulayın ve bir rapor parolası belirleyin. Ne alacağınızı merak mı ediyorsunuz? Önce örnek raporu okuyun.",
+      "start": "Bir test başlatın",
+      "sampleReport": "Örnek rapor",
+      "col": {
+        "target": "Hedef",
+        "depth": "Derinlik",
+        "budget": "Bütçe",
+        "updates": "Güncellemeler",
+        "status": "Durum",
+        "started": "Başlangıç"
+      },
+      "freeRetest": "ücretsiz yeniden test",
+      "notStarted": "başlamadı"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Bir paket seçin.",
+        "consent": "Testi sıraya almak için yetki kutusunu işaretleyin.",
+        "consent-deep": "Bir Deep test, veri değiştiren testler için açık onayınızı gerektirir. İkinci kutuyu da işaretleyin.",
+        "statement": "Bu sayfa açıkken yetki metni güncellendi. Metni yeniden okuyun ve onaylayın.",
+        "balance": "Kullanılabilir bakiyeniz artık bu paketi karşılamıyor. Ödeme sırasında ödemek için paketi yeniden seçin.",
+        "domain": "Doğrulanmış alan adlarınızdan birini seçin.",
+        "expired": "Bu alan adının sahiplik kanıtının süresi doldu. Önce alan adını yeniden doğrulayın.",
+        "key": "Önce bir rapor parolası belirleyin. Son rapor bu parolayla mühürlenir.",
+        "hold": "Bu hesap inceleniyor. İnceleme kapanana kadar yeni bir test sıraya alamazsınız.",
+        "hold-domain": "Bu alan adı inceleniyor. İnceleme kapanana kadar bu alan adı için yeni bir test sıraya alamazsınız.",
+        "rate": "Çok fazla test denemesi. Daha sonra tekrar deneyin.",
+        "failed": "Test sıraya alınamadı ve hiçbir şey bloke edilmedi. Tekrar deneyin.",
+        "checkout": "Ödeme başlatılamadı. Hiçbir ücret alınmadı. Birazdan tekrar deneyin.",
+        "payments": "Ödemeler şu anda kullanılamıyor. Hiçbir ücret alınmadı.",
+        "deletion": "Hesabınızın silinmesi planlandığı için yeni bir test sıraya alınamaz. Önce Hesap sayfanızdan silme işlemini iptal edin.",
+        "generic": "Formu kontrol edip tekrar deneyin."
+      },
+      "ready": "hazır",
+      "needed": "gerekli",
+      "eyebrow": "Yeni test",
+      "title": "Bir paket seçin.",
+      "intro": "Test başına KDV hariç tek bir sabit fiyat. Bakiyeniz fiyatı karşıladığında test bakiyenizden başlar. Aksi halde bu testin ücretini ödeme sırasında ödersiniz, test ödeme onaylanır onaylanmaz başlar ve ayrı bir faturası olur. Son rapor sizin anahtarınızla mühürlenir.",
+      "seeReport": "Bir raporun nasıl göründüğüne bakın.",
+      "reviewBody": "Daha önce sıraya aldığınız testler beklerken sıradaki yerlerini ve blokelerini korur ve bu sürede onlar için hiçbir ücret alınmaz. İncelemeyle ilgili sorularınız için:",
+      "needsTwo": "Bir testin başlayabilmesi için iki şey gerekir. Her biri sizi korur: alan adı kontrolü, kimsenin ekibi kendisine ait olmayan bir siteye yönlendirememesini sağlar ve rapor parolası, son raporu yalnızca sizin açabilmenizi sağlar.",
+      "reqDomain": {
+        "title": "Doğrulanmış alan adı",
+        "text": "Bir hedef için geçerli bir sahiplik kanıtı olan bir alan adı gerekir.",
+        "action": "Bir alan adını doğrulayın"
+      },
+      "reqKey": {
+        "title": "Rapor parolası",
+        "text": "Rapor saklanmadan önce anahtarınızla mühürlenir. Anahtar olmadan raporu mühürleyecek bir şey yoktur.",
+        "action": "Bir parola belirleyin"
+      },
+      "target": "1. Hedef",
+      "targetNote": "Yalnızca geçerli bir sahiplik kanıtı olan alan adları listelenir. Kanıt test başladığında yeniden kontrol edilir, bu yüzden DNS kaydını, dosyayı veya meta etiketini test bitene kadar yerinde bırakın.",
+      "domainReviewed": "İnceleniyor. İnceleme kapanana kadar bu alan adı için yeni test yapılamaz.",
+      "proofUntil": "kanıt {date} tarihine kadar geçerli",
+      "furtherNotice": "aksi bildirilene kadar",
+      "package": "2. Paket",
+      "balance": "Bakiyeniz: {amount} kullanılabilir",
+      "packageNote1": "Hızlı tarama siteyi haritalar ve yalnızca okuma istekleriyle kontrol eder. Pentest, veri değiştirmeden tüm ekibi çalıştırır. Deep test, yalnızca açık onayınızla, kendi oluşturduğu nesneleri değiştirerek etkiyi de kanıtlayabilir. Fiyatlara KDV dahil değildir; KDV uygulandığında Stripe bunu ödeme sırasında ekler.",
+      "packageNote2": "Tamamlanan bir test fiyatına, temiz bir sonuç en fazla €50 tutarına mal olur. Erken biten veya sizin durdurduğunuz bir test, fiyatı aşmamak üzere yapılan iş kadar tutar. Bir testin kullanmadığı tutar, o bakiye geçerli olduğu sürece bakiyenizde kalır. Tarihler cüzdan sayfasında gösterilir.",
+      "packageNote3": "Pentest ve Deep test, aynı alan adının aynı pakette bir ücretsiz yeniden testini içerir; bu test, tamamlanan testin sayfasından, tamamlandıktan sonraki {days} gün içinde başlatılır. Yeniden test hiçbir şey bloke etmez ve hiçbir ücrete mal olmaz.",
+      "usually": "Başladıktan sonra genellikle {typical}",
+      "quote": "Teklif isteyin",
+      "fifo": "Testler ilk gelen ilk başlar mantığıyla işlenir.",
+      "nothingWaiting": "Şu anda bekleyen bir şey yok.",
+      "waiting": "Şu anda yeni bir testin önünde {count, plural, one {# test} other {# test}} var.",
+      "afterQueue": "Sıraya aldıktan sonra test sayfası sıradaki yerinizi ve tahmini başlangıcı gösterir.",
+      "authorization": "3. Yetki",
+      "authorizationNote": "Her testle birlikte bu yetkinin kaydını tutarız: kimin verdiği, ne zaman verdiği ve hangi alan adı ve paket için verdiği.",
+      "fromBalance": "Bakiyenizden {price} ile başlatın",
+      "pay": "{price} öde ve başlat",
+      "noPayments": "Ödemeler şu anda kullanılamıyor. Bakiyenizin karşıladığı bir paket yine de başlatılabilir.",
+      "followLive": "Testi canlı takip edebilirsiniz. Başladığı anda sizi bilgilendiririz."
+    },
+    "orders": {
+      "all": "Tüm testler",
+      "eyebrow": "Sipariş",
+      "meta": "{price}, KDV hariç · sipariş tarihi {date}",
+      "failedTitle": "Test başlatılamadı.",
+      "failedBody": "{price} tutarındaki ödemeniz bakiyenizde. {reason} Bu sorun çözüldüğünde testi Yeni test bölümünden yeniden başlatın: test bakiyenizden başlar ve tekrar ödeme yapmazsınız.",
+      "newAssessment": "Yeni test",
+      "cancelledTitle": "Ödeme iptal edildi. Hiçbir ücret alınmadı.",
+      "cancelledBody": "Hiçbir test sıraya alınmadı. İstediğiniz zaman yeniden bir paket seçebilirsiniz.",
+      "paidTitle": "{price} tutarındaki ödemeniz alındı. Test sıraya alınıyor.",
+      "paidRefresh": "Bu sayfa kendiliğinden yenilenir ve test sıraya alınır alınmaz sizi teste götürür.",
+      "paidSlow": "Bu, olması gerekenden uzun sürüyor. Test sıraya alınır alınmaz bir bildirim alırsınız, bu arada ödeme bakiyenizde güvendedir.",
+      "confirming": "Ödemeniz ödeme sağlayıcısıyla onaylanıyor. Bu sayfa kendiliğinden yenilenir.",
+      "stillWaiting": "Bu ödemenin ödeme sağlayıcısı tarafından onaylanmasını hâlâ bekliyoruz. Test sıraya alınır alınmaz bir bildirim alırsınız. Ödeme onaylanmadan hiçbir ücret alınmaz.",
+      "finish": "Ödemeyi tamamla",
+      "notPaid": "Bu sipariş henüz ödenmedi. Hiçbir ücret alınmadı."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "DOĞRULAMA BEKLİYOR",
+      "QUEUED": "SIRADA",
+      "RUNNING": "ÇALIŞIYOR",
+      "REPORTING": "RAPORLANIYOR",
+      "COMPLETE": "TAMAMLANDI",
+      "PARTIAL": "KISMİ",
+      "INCONCLUSIVE": "SONUÇSUZ",
+      "FAILED": "BAŞARISIZ",
+      "CANCELLED": "İPTAL EDİLDİ",
+      "REFUNDED": "İADE EDİLDİ"
+    },
+    "run": {
+      "measured": {
+        "none": "Ölçülen kaynak: ölçülmedi.",
+        "label": "Ölçülen kaynak:",
+        "matches": "(bu çalıştırmaya atanan adresle eşleşiyor).",
+        "mismatch": "(bu çalıştırmaya atanan adres değil, bu yüzden bir güvenlik kontrolü çalıştırmayı durdurdu).",
+        "unassigned": "(bu çalıştırmaya adres atanmadı)."
+      },
+      "allowlist": {
+        "and": " ve ",
+        "comma": ", ",
+        "noneBefore": "Taramalarımızın geldiği adres aralığı, ilk canlı değerlendirme başlamadan önce",
+        "noneLink": "kötüye kullanım sayfasında",
+        "noneAfter": "yayımlanır. O zamana kadar izin listesine eklenecek bir şey yoktur.",
+        "originRun": "Bu çalıştırma için taramalarımız şuradan gelir: ",
+        "origin": "Taramalarımız şuradan gelir: ",
+        "allowlistRun": ". {count, plural, one {Bu aralığı} other {Bu aralıkları}} güvenlik duvarınızda veya WAF'ınızda izin listesine ekleyin.",
+        "allowlist": ". Değerlendirmenin yarıda kesilmemesi için sıraya almadan önce {count, plural, one {bu aralığı} other {bu aralıkları}} güvenlik duvarınızda veya WAF'ınızda izin listesine ekleyin.",
+        "usesBefore": "Bu çalıştırma şunu kullanır: ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Uzman incelemesi",
+        "chipAhead": "Çalıştırmadan sonra",
+        "chipWaiting": "İncelemede",
+        "chipReleased": "Yayımlandı",
+        "ahead": "Bu Deep testi bir raporla bittiğinde, ekibimizden biri rapor size yayımlanmadan önce her bulguyu inceler. Rapor yayımlandığında size bir mesaj gelir.",
+        "waiting": "Ekibimizden biri, rapor size yayımlanmadan önce bu Deep testinin bulgularını inceliyor. Rapor yayımlandığında, açmanız için gereken kodla birlikte size bir mesaj gelir.",
+        "releasedOn": "Ekibimizden biri bu Deep testinin bulgularını inceledi ve raporu {date} tarihinde yayımladı. Raporu bizimle birlikte gözden geçirmek ister misiniz?",
+        "released": "Ekibimizden biri bu Deep testinin bulgularını inceledi ve raporu yayımladı. Raporu bizimle birlikte gözden geçirmek ister misiniz?",
+        "call": "Bu rapor hakkında görüşme planlayın"
+      },
+      "retest": {
+        "title": "Ücretsiz yeniden test",
+        "chipIncluded": "Dahil",
+        "chipUsed": "Kullanıldı",
+        "chipExpired": "Süresi doldu",
+        "moment": "{day}, {time} UTC",
+        "test": "test",
+        "of": "Bu, {host} için yaptığınız {test} işleminin ücretsiz yeniden testidir. İptal edilse veya erken bitse bile bunun için hiçbir tutar bloke edilmez veya tahsil edilmez ve bu, o testin tek yeniden testidir.",
+        "ofCompleted": "Bu, {host} için yaptığınız ve {date} tarihinde tamamlanan {test} işleminin ücretsiz yeniden testidir. İptal edilse veya erken bitse bile bunun için hiçbir tutar bloke edilmez veya tahsil edilmez ve bu, o testin tek yeniden testidir.",
+        "openOriginal": "Yeniden test edilen testi açın",
+        "used": "Bu testin tek ücretsiz yeniden testi {date} tarihinde başlatıldı. İptal edilse veya erken bitse bile bir testin tek bir yeniden testi vardır.",
+        "openRetest": "Yeniden testi açın",
+        "expired": "Bu testin ücretsiz yeniden testi {until} tarihine kadar başlatılabiliyordu. {host} için yeni bir test, paketinin fiyatıyla Yeni değerlendirme bölümünden başlar.",
+        "available": "Bu {test} ile bir ücretsiz yeniden test dahildir: aynı paket {host} üzerinde bir kez daha, örneğin düzeltmelerinizi kontrol etmek için. Hiçbir tutar bloke edilmez ve tahsil edilmez. {until} tarihinden önce başlatın. Alan adının geçerli bir sahiplik kanıtı ve yeniden yetkilendirmeniz gerekir ve bu, bu testin tek yeniden testidir.",
+        "blockedDomain": "Yeniden testi başlatmak için {host} alan adını tekrar doğrulayın: alan adının sahiplik kanıtı şu anda geçerli değil.",
+        "verifyDomain": "Alan adı doğrulayın",
+        "blockedKey": "Yeniden testi başlatmak için bir rapor parolası belirleyin: raporu sizin anahtarınızla mühürlenir.",
+        "setPassphrase": "Parola belirleyin",
+        "start": "Ücretsiz yeniden testi başlatın",
+        "errors": {
+          "consent": "Yeniden testi başlatmak için yetkilendirme kutusunu işaretleyin.",
+          "consent-deep": "Bir Deep yeniden testi, veriyi değiştiren testler için açık onayınızı gerektirir. İkinci kutuyu da işaretleyin.",
+          "statement": "Bu sayfa açıkken yetkilendirme metni güncellendi. Metni tekrar okuyup onaylayın.",
+          "rate": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
+          "expired": "Bu testin ücretsiz yeniden testi için verilen süre doldu.",
+          "not-included": "Bu testin ücretsiz yeniden testi yok.",
+          "not-complete": "Ücretsiz yeniden test, bu test tamamlandığında başlayabilir.",
+          "domain": "Bu testin alan adı artık hesabınızda doğrulanmış değil. Önce alan adını tekrar doğrulayın.",
+          "domain-expired": "Bu alan adının sahiplik kanıtının süresi doldu. Önce alan adını tekrar doğrulayın.",
+          "hold": "Bu hesap inceleniyor. İnceleme kapanana kadar yeniden test başlatamazsınız.",
+          "hold-domain": "Bu alan adı inceleniyor. İnceleme kapanana kadar bu alan adı için yeniden test başlatamazsınız.",
+          "key": "Önce bir rapor parolası belirleyin. Nihai rapor bu parolaya göre mühürlenir.",
+          "deletion": "Hesabınızın silinmesi planlandığı için yeniden test başlatılamaz. Önce Hesap sayfanızda silme işlemini iptal edin.",
+          "failed": "Yeniden test sıraya alınamadı ve hâlâ kullanılabilir. Tekrar deneyin.",
+          "unknown": "Yeniden test başlatılamadı. Sayfayı kontrol edip tekrar deneyin."
+        }
+      },
+      "stopSentence": {
+        "hold": "Bu çalıştırma, kötüye kullanım ekibimizin incelemesi için duraklatılıyor. Tarayıcıya durması söylenir ve çalıştırma, inceleme kapanana kadar sırada bekler. Yarıda kalan deneme için ücret alınmaz.",
+        "stall": "Tarayıcı ilerleme göstermedi ve durması söylendi. Çalıştırma sıraya geri döner ve tekrar denenir. Yarıda kalan deneme için ücret alınmaz.",
+        "timeout": "Bu çalıştırma süre sınırını aştı ve durması söylendi. Tarayıcı zamanında bir rapor teslim ederse kısmi bir sonuç alırsınız, aksi halde çalıştırma ücretsiz olarak sona erer.",
+        "other": "Durdurma istendi. Çalışana durması söylendi ve çalıştırma on dakika içinde sona erer."
+      },
+      "status": {
+        "heldRetest": "Bu yeniden test, kötüye kullanım ekibimizin incelemesi için duraklatıldı. Beklerken ücret alınmaz.",
+        "held": "Bu çalıştırma, kötüye kullanım ekibimizin incelemesi için duraklatıldı. Bloke edilen tutar korunur ve beklerken ücret alınmaz.",
+        "queued": "Bir çalışan bekleniyor. Başladığında size bildirim gelir.",
+        "queuedAgain": "Bir çalışan bekleniyor. Çalıştırma yarıda kesildi ve sırası geldiğinde baştan başlar.",
+        "pending": "Bu çalıştırma, alan adı için yeni bir sahiplik kanıtı bekliyor. Alan adını tekrar doğruladığınızda sıradaki yerini geri alır.",
+        "running": "Sürü çalışıyor. Test ilerledikçe ilerleme güncellemeleri aşağıda görünür.",
+        "reporting": "Tarama bitti. Bulgular kanıtlarla karşılaştırılıyor, rapor yazılıp anahtarınızla mühürleniyor.",
+        "completeReview": "Nihai rapor mühürlendi. Ekibimizden biri, rapor size yayımlanmadan önce bulguları inceliyor ve rapor yayımlandığında size bir mesaj gelir.",
+        "complete": "Nihai rapor mühürlendi. Raporu açmanız için bir kod ve bağlantı size e-postayla gönderildi.",
+        "partialReview": "Çalıştırma kısmi bir sonuçla erken bitti. Rapor test edilen kısmı kapsar ve mühürlendi. Ekibimizden biri, rapor size yayımlanmadan önce bulguları inceliyor ve rapor yayımlandığında size bir mesaj gelir.",
+        "partial": "Çalıştırma kısmi bir sonuçla erken bitti. Rapor test edilen kısmı kapsar. Rapor mühürlendi ve açmanız için bir kod ve bağlantı size e-postayla gönderildi.",
+        "cancelledCharged": "Çalıştırma iptal edildi. Durdurmadan önce yapılan iş ücretlendirildi ve bloke edilen tutarın kalanı bakiyenize geri döndü.",
+        "cancelled": "Çalıştırma iptal edildi. Hiçbir ücret alınmadı{back, select, yes { ve bloke edilen tutar bakiyenize geri döndü} other {}}.",
+        "failed": "Çalıştırma, bir rapor mühürlenemeden sona erdi. Hiçbir ücret alınmadı{back, select, yes { ve bloke edilen tutar bakiyenize geri döndü} other {}}.",
+        "inconclusive": "Çalıştırma kullanılabilir bir sonuç olmadan sona erdi. Hiçbir ücret alınmadı{back, select, yes { ve bloke edilen tutar bakiyenize geri döndü} other {}}.",
+        "closed": "Bu çalıştırma kapandı."
+      },
+      "clean": {
+        "chipReview": "İade inceleniyor",
+        "chipDeclined": "İade uygulanmadı",
+        "chipCredited": "İade edildi",
+        "title": "Temiz sonuç",
+        "intro": "Kapsam eksiksizdi ve orta veya daha yüksek önem düzeyinde hiçbir bulgu doğrulanmadı. Temiz bir sonuç için en fazla {fee} tutarını alıyor ve ücretin kalanını iade ediyoruz.",
+        "review": "{credit} tutarındaki iade inceleniyor: {threshold} üzerindeki bir iade, eklenmeden önce ekibimiz tarafından kontrol edilir. Karar verilene kadar {charged} tutarındaki ücret geçerlidir. Karar verildiğinde size bir mesaj gelir ve sizin bir şey yapmanız gerekmez.",
+        "declined": "Bu sonucu kontrol ettik ve {credit} tutarındaki iadeyi uygulamadık, bu yüzden {charged} tutarındaki ücret geçerlidir. {support} adresine e-posta gönderin, konuyu sizinle birlikte gözden geçirelim.",
+        "credited": "{credit} tutarını bakiyenize iade ettik. Bu çalıştırmanın size maliyeti {charged} oldu.",
+        "nothing": "Bu çalıştırma için hiçbir ücret alınmadı, bu yüzden iade edilecek bir şey yoktu.",
+        "small": "Bu çalıştırmanın maliyeti {charged} oldu. Bu, aldığımız tutardan fazla olmadığı için iade edilecek bir şey yoktu."
+      },
+      "back": "Tüm değerlendirmeler",
+      "notice": {
+        "reissued": "Yeni bir teslim kodu oluşturuldu. Eski kod artık çalışmıyor.",
+        "reissueLimited": "Yeni kod oluşturulmadı: bu rapor için saat başına yeni kod sınırına ulaşıldı. Nihai rapor altındaki kart, bir sonrakinin ne zaman mümkün olduğunu gösterir.",
+        "noReport": "Bu çalıştırmanın henüz mühürlenmiş bir raporu yok.",
+        "cancelDoneRetest": "Yeniden test başlamadan önce iptal edildi. Hiçbir ücret alınmadı.",
+        "cancelDone": "Değerlendirme başlamadan önce iptal edildi. Hiçbir ücret alınmadı ve bloke edilen tutar bakiyenize geri döndü.",
+        "cancelRequested": "Durdurma talebi çalışana iletiliyor. Çalıştırma, çalışan onayladığı anda, en geç on dakika içinde sona erer.",
+        "stopped": "Değerlendirme durduruldu.",
+        "stoppedCharged": "Durdurmadan önce yapılan iş ücretlendirildi ve bloke edilen tutarın kalanı bakiyenize geri döndü.",
+        "stoppedNothing": "Hiçbir ücret alınmadı.",
+        "stoppedNothingHold": "Hiçbir ücret alınmadı ve bloke edilen tutar bakiyenize geri döndü.",
+        "cancelConfirm": "Bu değerlendirmeyi durdurmak istediğinizi onaylamak için kutuyu işaretleyin.",
+        "cancelClosed": "Bu çalıştırma zaten kapanmıştı. Hiçbir şey değişmedi.",
+        "cancelRate": "Çok fazla istek gönderildi. Bir süre sonra tekrar deneyin."
+      },
+      "stats": {
+        "package": "Paket",
+        "mode": "{mode} modu",
+        "price": "Fiyat",
+        "free": "Ücretsiz",
+        "priceRetest": "önceki bir testle birlikte gelen yeniden test",
+        "priceHeld": "çalıştırma açıkken bloke edilir",
+        "priceReleased": "bloke kaldırıldı",
+        "charged": "Tahsil edilen",
+        "chargedRetest": "yeniden test için ücret alınmaz",
+        "chargedNothing": "henüz bir şey yok",
+        "chargedSoFar": "şu ana kadar kullanılan",
+        "chargedFinal": "nihai tutar",
+        "updates": "İlerleme güncellemeleri"
+      },
+      "progress": "İlerleme",
+      "ofCap": "Üst sınırın %{pct} kadarı",
+      "queue": {
+        "title": "Sıra",
+        "position": "{total} içinde {position}. sıra",
+        "offline": "Tahmini başlangıç: tarayıcı çevrimdışıyken bilinmiyor. Yeriniz korunur.",
+        "eta": "Tahmini başlangıç: {eta} içinde.",
+        "soon": "Tahmini başlangıç: çalışan işi alır almaz, genellikle bir dakika içinde.",
+        "fifo": "Sıra, ilk gelen ilk hizmet alır şeklinde işler. Tahmin, sizden öncekilerin genellikle ne kadar sürdüğüne dayanır ve onlar bittikçe değişir. Başladıktan sonra bir {test} genellikle {typical} sürer.",
+        "bandRun": "{band} çalıştırma",
+        "verify": "Alan adını tekrar doğrulayın",
+        "setKey": "Rapor parolası belirleyin"
+      },
+      "explainer": {
+        "title": "Bu çalıştırma sırasında neler olur",
+        "updatesTitle": "İlerleme güncellemeleri",
+        "updates": "Bütçenin {thresholds} noktalarında, şu ana kadar bulunanları içeren kısa bir güncelleme hem burada hem de e-postayla size gelir. Bu özetler ön bilgidir.",
+        "checkedTitle": "Kontrol edilir ve mühürlenir",
+        "checked": "Tarama bittiğinde bulgular kanıtlarla karşılaştırılır. Ardından rapor sizin anahtarınızla şifrelenir.",
+        "deliveredTitle": "Yalnızca size teslim edilir",
+        "delivered": "48 saat geçerli bir kodu e-postayla göndeririz. Raporu tarayıcınızda parolanızla açarsınız."
+      },
+      "findings": {
+        "title": "Canlı bulgular",
+        "subtitle": "Başlık, uç nokta, önem düzeyi ve durum. Kanıtlar mühürlü nihai rapordadır.",
+        "found": "{count} bulundu",
+        "emptyOpen": "Henüz bulgu yok. Sürü bulguları bildirdikçe liste dolar.",
+        "empty": "Bu çalıştırma için hiçbir bulgu kaydedilmedi.",
+        "untitled": "Başlıksız bulgu",
+        "noEndpoint": "uç nokta kaydedilmedi"
+      },
+      "updates": {
+        "title": "İlerleme güncellemeleri",
+        "subtitle": "Bütçe her eşiği geçtiğinde kısa güncellemeler.",
+        "empty": "Henüz ilerleme güncellemesi yok.",
+        "seq": "Güncelleme {seq} / {total}",
+        "meta": "Bütçenin %{pct} noktasında · {date} · ön bilgi"
+      },
+      "target": {
+        "title": "Hedef",
+        "domain": "Doğrulanmış alan adı: {host}",
+        "proof": "Sahiplik kanıtı {date} tarihine kadar geçerli",
+        "notRecorded": "kaydedilmedi",
+        "authorized": "{date} tarihinde sizin tarafınızdan yetkilendirildi{aggressive, select, yes {, veriyi değiştiren testler dahil} other {}}. Bu kaydı çalıştırmayla birlikte saklarız."
+      },
+      "source": "Taramanın geldiği yer",
+      "stop": {
+        "title": "Durdurmanız mı gerekiyor?",
+        "first": "{kind, select, cancel {Durdurma istendi} hold {Bu çalıştırma inceleme için duraklatılıyor} stall {Tarayıcıya durup baştan başlaması söylendi} other {Bu çalıştırma durduruluyor}}{hasTime, select, yes { ({time})} other {}}.",
+        "second": "Çalışan onayladığı anda{hasDeadline, select, yes {, en geç {deadline} itibarıyla} other {}} {back, select, yes {sıraya geri döner} other {sona erer}}.",
+        "waitingRetest": "Bu yeniden test başlamadı. İptal etmek ücretsizdir ve testin tek ücretsiz yeniden test hakkını kullanır.",
+        "waiting": "Bu çalıştırma başlamadı. İptal etmek ücretsizdir ve bloke edilen tutarın tamamı bakiyenize geri döner.",
+        "workingRetest": "Çalışan on dakika içinde durur. Yeniden testi durdurmak ücretsizdir ve testin tek ücretsiz yeniden test hakkını kullanır.",
+        "working": "Çalışan on dakika içinde durur. Şu ana kadar yapılan iş ücretlendirilir (şu an {charged}) ve bloke edilen tutarın kalanı serbest bırakılır.",
+        "confirmCancel": "Evet, bu değerlendirmeyi iptal et.",
+        "confirmRetest": "Evet, bu yeniden testi durdur.",
+        "confirmStop": "Evet, bu değerlendirmeyi durdur ve yapılan işi ücretlendir.",
+        "cancel": "Değerlendirmeyi iptal et",
+        "stop": "Değerlendirmeyi durdur",
+        "questions": "Bu çalıştırma hakkında sorunuz mu var? Çalıştırma kimliğiyle birlikte",
+        "withId": "adresine yazın."
+      },
+      "again": {
+        "title": "Tekrar çalıştırılsın mı?",
+        "body": "Bu çalıştırma kapandı. Aynı alan adı için yeni bir değerlendirme, kendi paketi ve fiyatıyla formdan başlar.",
+        "new": "Yeni değerlendirme"
+      }
+    },
+    "explainer": {
+      "title": "Nasıl çalışır"
+    },
+    "finalReport": {
+      "title": "Nihai rapor",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} bayt",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Rapor parolası belirleyin",
+      "chip": {
+        "keyMissing": "Rapor anahtarı eksik",
+        "noReport": "Rapor yok",
+        "withdrawn": "Rapor geri çekildi",
+        "noBundle": "Mühürlü rapor yok",
+        "noCode": "Kod yok",
+        "active": "Kod etkin",
+        "expired": "Kodun süresi doldu",
+        "usedUp": "Kod tükendi",
+        "locked": "Kod kilitlendi",
+        "review": "Uzman incelemesinde"
+      },
+      "open": "Rapor, çalıştırma tamamlandıktan sonra mühürlenip teslim edilir. 48 saat geçerli bir kod göndeririz ve raporu tarayıcıda şifresini çözerek açarsınız.",
+      "parked": "Bu çalıştırma başlayamıyor: raporunun rapor anahtarınızla mühürlenmesi gerekiyor ve bu hesabın bir anahtarı yok. Bir rapor parolası belirlediğinizde çalıştırma kendiliğinden başlar. Parola belirlenmezse {days} gün sonra ücretsiz olarak iptal edilir.",
+      "noReport": "Bu çalıştırma bir rapor olmadan sona erdi. Rapor yalnızca tam veya kısmi bir sonuçla biten çalıştırmalar için yayımlanır, bu yüzden açılacak bir şey ve istenecek bir kod yok.",
+      "withdrawn": "Bu çalıştırmanın raporu {date} tarihinde geri çekildi. Mühürlü dosya ve teslim kodları silindi, bu yüzden artık açılamaz. Bu konuda sorularınız varsa destek ekibiyle iletişime geçin.",
+      "demoNoKey": "Çalıştırma bitti, ancak raporu mühürlemek için bir rapor anahtarı yok. Bir rapor parolası belirlediğinizde bu önizleme raporu hemen yeni anahtarınızla mühürler.",
+      "noBundle": "Bu çalıştırma mühürlü bir rapor olmadan bitti. Portal hiçbir zaman okunabilir bir kopya tutmadığı için rapor sonradan mühürlenemez. {id} çalıştırma kimliğiyle destek ekibiyle iletişime geçin.",
+      "noCode": "Şu anda bu rapor için bir teslim kodu yok. Mühürlü raporun kendisi saklanıyor. Aşağıdan bir kod isteyin.",
+      "active": "Kod {until} tarihine kadar geçerli. {max} indirmeden {left} kaldı. Bir indirme, şifreli dosyanın kodla bir kez alınmasıdır.",
+      "openReport": "Mühürlü raporu açın",
+      "openByMail": "Raporu e-postadaki bağlantıyla açın veya aşağıdan yeni bir kod isteyin.",
+      "expired": "Son kodun süresi {date} tarihinde doldu.",
+      "usedUp": "Son kod, sınırı olan {max} kez kullanıldı.",
+      "locked": "Son kod kilitlendi{attempts, select, yes {, 10 hatalı denemeden sonra} other {}}.",
+      "lockedOn": "Son kod {date} tarihinde kilitlendi{attempts, select, yes {, 10 hatalı denemeden sonra} other {}}.",
+      "untouched": "Mühürlü raporun kendisine dokunulmadı. Aşağıdan yeni bir kod isteyin.",
+      "mail": {
+        "sent": "Kod {to} adresine gönderildi.",
+        "pending": "Kodu içeren e-posta henüz gönderilmedi. {to} adresine teslim etmeye çalışmaya devam ediyoruz.",
+        "bounced": "Kodu içeren e-posta {to} adresine gönderildi ancak teslim edilemeden geri döndü. Destek ekibiyle iletişime geçin: bir hesabın adresi portalda değiştirilemez.",
+        "suppressed": "{to} adresine e-posta göndermiyoruz: bu adrese daha önce gönderilen e-postalar geri döndü veya reddedildi. Destek ekibiyle iletişime geçin.",
+        "failed": "Kodu içeren e-posta {to} adresine gönderilemedi. Yeni bir kod isteyin. Bu durum devam ederse destek ekibiyle iletişime geçin."
+      },
+      "review": "Rapor, rapor anahtarınızla mühürlendi. Rapor size yayımlanmadan önce ekibimizden biri bu Deep testinin bulgularını inceler. Rapor yayımlandığında, açmanız için gereken kodla birlikte size bir mesaj gelir.",
+      "sealed": "Rapor, rapor anahtarınızla mühürlendi. Portal yalnızca mühürlü dosyayı saklar ve onu açamaz.",
+      "sealedToKey": "Mühürlendiği anahtar",
+      "earlierKey": "Önceki bir anahtar. Bu rapor, o anahtarın parolasıyla açılır.",
+      "sha": "Mühürlü paketin SHA-256 değeri",
+      "bundleLine": "{size}, {date} tarihinde mühürlendi. Teslim sayfası, herhangi bir şeyi açmadan önce indirilen dosyayı bu karma değerle karşılaştırır.",
+      "reissue": "Bana yeni bir kod gönderin",
+      "limited": "Son bir saatte {limit} yeni kod istediniz. Bir sonraki {retry} sonra mümkün.",
+      "anHour": "bir saat",
+      "rules": "Teslim kodunun süresi 48 saat sonra dolar. Şifreyi çözmek için parolanız gerekir. Yeni bir kod mevcut kodun yerini alır ve yalnızca hesap adresine gönderilir. Saatte en fazla {limit} yeni kod.",
+      "localCode": "Yerel teslim kodu: {code}"
+    },
+    "swarm": {
+      "warning": "uyarı",
+      "title": "Sürünün düşünceleri",
+      "subtitle": "Ham model akıl yürütmesi değil, derlenmiş operatör notları.",
+      "notes": "{count} {count, plural, one {not} other {not}}",
+      "live": "canlı",
+      "archive": "arşiv",
+      "collapse": "Daralt",
+      "expand": "Genişlet",
+      "warningLabel": "uyarı etiketi",
+      "waiting": "Sürüden ilk notlar bekleniyor.",
+      "empty": "Bu çalıştırma için hiçbir not kaydedilmedi.",
+      "showing": "{total} nottan en son {shown} tanesi gösteriliyor.",
+      "updates": "Çalıştırma açıkken birkaç saniyede bir güncellenir.",
+      "read": "Notları okuyun",
+      "error": "Canlı akış yenilenemedi. Kendiliğinden tekrar dener.",
+      "roles": {
+        "mapper": "Yüzey haritalama",
+        "authz": "Erişim kontrolü",
+        "injector": "Girdi ve enjeksiyon",
+        "chain": "Saldırı yolları",
+        "exploiter": "Etki kanıtı",
+        "frontend": "İstemci ve paket analizi",
+        "api": "API sözleşmeleri ve sürümleri",
+        "cloud": "Altyapı ve açıklık",
+        "session": "Kimlik ve oturumlar",
+        "logic": "İş mantığı ve yarış koşulları",
+        "overseer": "Son kontrol ve kanıt denetimi",
+        "reporter": "Kanıt ve anlatım",
+        "swarm": "Ajan"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Mühürlü raporunuzu açın",
+    "stillStored": "Mühürlü raporun kendisi hesapta saklanmaya devam ediyor. Hesap sahibi oturum açtıktan sonra yeni bir kod isteyebilir.",
+    "problem": {
+      "replaced": "Bu rapor için daha yeni bir kod oluşturuldu, bu yüzden bu kod ve bağlantısı artık çalışmıyor. Yeni kod, kendi bağlantısıyla birlikte hesap sahibine e-postayla gönderilir.",
+      "locked": "Bu teslim kodu çok fazla yanlış denemeden sonra kilitlendi ve artık çalışmıyor. {stillStored}",
+      "expired": "Bu teslim kodunun süresi doldu. Bir kod 48 saat geçerlidir. {stillStored}",
+      "used": "Bu teslim kodu sınırı olan {max} kez kullanıldı. {stillStored}",
+      "unknown": "Bu bağlantı bir rapora götürmüyor. Eksik olabilir veya arkasındaki rapor artık sunulmuyor olabilir. Sahibiyseniz oturum açın: test sayfası bir rapor olup olmadığını gösterir."
+    },
+    "notAvailable": "Bu teslim bağlantısı kullanılamıyor.",
+    "openRun": "Test sayfasını açın",
+    "requestCode": "Yeni kod isteyin",
+    "signIn": "Oturum açın",
+    "signInReissue": "Yeniden göndermek için oturum açın",
+    "eyebrow": "Mühürlü teslim",
+    "title": "Raporunuzu açın.",
+    "intro": "{host} raporu, rapor anahtarınızla mühürlenmiştir. E-postadaki 48 saatlik kodu ve rapor parolanızı girin. Şifre çözme bu tarayıcıda yapılır.",
+    "expires": "Bağlantının süresi {date} tarihinde doluyor. {left} {left, plural, one {indirme} other {indirme}} hakkı kaldı. Bir indirme, şifreli dosyanın bu kodla bir kez alınmasıdır. Açılmış raporu kaydetmek veya yazdırmak sayılmaz.",
+    "support": "Destek ekibi raporun şifresini çözemez veya parolanızı sıfırlayamaz. Bu bilerek böyledir: mühürlü rapor yalnızca rapor anahtarınız ve parolanızla açılır. Bir kod {max} kez kullanılabilir. Yanlış parola girmek bir hak harcamaz.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Bu tarayıcı WebCrypto'yu desteklemiyor. HTTPS üzerinden güncel bir tarayıcı kullanın.",
+        "malformedData": "Rapor verisi bozuk ve okunamadı.",
+        "malformedKey": "Rapor anahtarı bozuk ve okunamadı.",
+        "wrongPassphrase": "Yanlış parola. Raporun şifresi çözülmedi.",
+        "damaged": "İndirilen dosya saklanan raporla eşleşmiyor (SHA-256 değeri farklı). Hiçbir şey açılmadı. Tekrar deneyin.",
+        "wrongKey": "Bu rapor farklı bir rapor anahtarıyla mühürlendi. Mühürlendiği anahtarın parolasını veya kurtarma kitini kullanın.",
+        "integrity": "Rapor bütünlük kontrolünden geçemedi ve açılmadı. Saklanan paket hasarlı olabilir.",
+        "badKit": "Bu dosya bir hackmywebsite.ai kurtarma kiti değil.",
+        "newerKit": "Bu kurtarma kiti, bu sayfanın anladığından daha yeni bir biçimde."
+      },
+      "unreachable": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+      "notOpened": "Rapor açılamadı. Hiçbir şey gösterilmedi.",
+      "kitMismatch": "Bu kurtarma kiti {kitKey} anahtarı için. Bu rapor {keyId} anahtarıyla mühürlendi. O anahtarın kitini yükleyin.",
+      "kitLoaded": "{kitKey} anahtarının kurtarma kiti yüklendi. Bu tarayıcıda kalır.",
+      "enterCode": "48 saatlik teslim kodunu girin.",
+      "needKit": "Önce kurtarma kiti dosyanızı yükleyin veya hesap sahibi olarak oturum açın. Kodunuz kullanılmadı.",
+      "enterPassphrase": "Rapor parolanızı girin.",
+      "couldNotOpenLink": "Bu teslim bağlantısı açılamadı.",
+      "codeNotUsed": "{message} Kodunuz kullanılmadı.",
+      "printTitle": "Raporun yazdırma kopyası",
+      "printBlocked": "Bu tarayıcı sayfadan yazdırmayı engelledi. HTML dosyasını indirip onu yazdırın.",
+      "decryptedFor": "{host} raporunun şifresi çözüldü",
+      "downloadsUsed": "{downloads} / {max} indirme kullanıldı. Kodun süresi {date} tarihinde doluyor.",
+      "print": "Yazdır / PDF",
+      "bundleSha": "Mühürlü paket SHA-256",
+      "reportKey": "Rapor anahtarı",
+      "matched": "Mühürlü paket, açılmadan önce bu özet değeriyle eşleşti. Aşağıdaki önizleme betik çalıştıramaz ve dışarıdan hiçbir şey yükleyemez.",
+      "downloadNote": "İndirilen bir HTML veya ZIP dosyası cihazınıza geldikten sonra artık korunmaz: şifreli değildir ve bu önizlemenin güvenlik önlemleri ona uygulanmaz.",
+      "frameTitle": "{host} için mühürlü rapor",
+      "localCode": "Yerel teslim kodu: {code}",
+      "codeLabel": "48 saatlik teslim kodu",
+      "ownerKey": "Hesap sahibi olarak oturum açtınız, bu yüzden bu tarayıcıda kilitli rapor anahtarınız{retired} zaten var. Yine de parolanız gerekiyor.",
+      "retired": " ({keyId}, daha önceki bir anahtar: onun için kullandığınız parolayı girin)",
+      "kitLabel": "Kurtarma kiti dosyası",
+      "kitHelp": "Rapor anahtarınızı ({keyId}) oluştururken kaydettiğiniz dosya. Bu tarayıcıda okunur ve asla yüklenmez.",
+      "noKit": "Kit elinizde değil mi?",
+      "signInOwner": "Hesap sahibi olarak oturum açın",
+      "openAgain": "ve bu bağlantıyı tekrar açın.",
+      "ownerNoKey": "Hesabınızda artık bu raporun kilitli anahtarı yok, bu yüzden onu açmanın tek yolu kittir.",
+      "otherAccount": "Bu raporun sahibi olmayan bir hesapla oturum açtınız.",
+      "passphraseLabel": "Rapor parolası",
+      "passphrasePlaceholder": "Rapor parolanız",
+      "decrypting": "Şifre çözülüyor...",
+      "open": "Mühürlü raporu açın",
+      "footer": "Şifre çözme bu tarayıcıda yapılır. Parolanız asla sunucuya gönderilmez. Önce anahtarınıza karşı kontrol edilir, bu yüzden bir yazım hatası kodu harcamaz."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Önce izin",
+        "text": "Yalnızca size ait olduğunu gösterdiğiniz siteleri test ederiz."
+      },
+      "fix": {
+        "title": "Korku değil, çözüm",
+        "text": "Her sorun, sade bir açıklama ve düzeltme adımlarıyla birlikte gelir."
+      },
+      "yours": {
+        "title": "Yalnızca sizin",
+        "text": "Raporunuz kilitlidir. Onu yalnızca siz açabilirsiniz."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Size ait olduğunu kanıtlayın",
+        "text": "Sitenize veya alan adı ayarlarınıza kısa bir kod ekleyin ya da e-postayla onaylayın. Böylece sitenin size ait olduğunu biliriz."
+      },
+      "pick": {
+        "title": "Bir paket seçin",
+        "text": "Hızlı tarama, Pentest veya Deep, her biri tek bir sabit fiyatla. Bakiye yükleyin ve testleri bakiyenizden başlatın ya da her testin ücretini ödeme sayfasında ayrı ayrı ödeyin."
+      },
+      "test": {
+        "title": "Biz test ederiz",
+        "text": "Ajanlarımız sitenizi test eder. Bir test asla fiyatından fazlasına mal olmaz."
+      },
+      "read": {
+        "title": "Raporunuzu okuyun",
+        "text": "Kilitli bir rapor ve e-postayla bir kod alırsınız. Onu yalnızca siz açabilirsiniz."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS kaydı",
+        "text": "Alan adınızda _hackmywebsite altında bir TXT değeri."
+      },
+      "file": {
+        "title": "Sitede dosya",
+        "text": "/.well-known/ altında küçük bir metin dosyası."
+      },
+      "meta": {
+        "title": "Meta etiketi",
+        "text": "Ana sayfanızın head bölümünde bir etiket."
+      },
+      "mail": {
+        "title": "Rol e-posta kutusu",
+        "text": "Alan adındaki admin@, security@ veya başka bir rol adresine gönderilen bir kod."
+      },
+      "signed": {
+        "title": "İmzalı yetki belgesi",
+        "text": "Ekibimizin elle kontrol ettiği imzalı bir beyan."
+      }
+    },
+    "listJoin": "{list} ve {last}",
+    "faq": {
+      "pentest": {
+        "q": "Bu bir sızma testi mi?",
+        "a": "Bu, yetkili ve ajanlar tarafından yürütülen bir güvenlik değerlendirmesidir. Her bulgu, onu kanıtlayan istek ve yanıtı içerir. Durum değiştiren istismar yalnızca doğrulanmış bir hedefte ve açık onayınızla yapılır."
+      },
+      "firstRun": {
+        "q": "İlk testimden önce neye ihtiyacım var?",
+        "a": "Doğrulanmış bir alan adı ve bir rapor parolası. Portal hangisinin hâlâ eksik olduğunu gösterir. Bir test bakiyenizden başlar ve önceden bakiye yükleyebilirsiniz. Bakiyeniz fiyatı karşılamıyorsa o testin ücretini ödeme sayfasında ödersiniz."
+      },
+      "cost": {
+        "q": "Ücreti ne kadar?",
+        "a": "Test başına tek bir sabit fiyat, KDV hariç: {prices}. {onRequest} testleri için fiyat talep üzerine verilir. Pentest ve Deep testleri, test bittikten sonra {days} gün içinde bir ücretsiz yeniden test içerir."
+      },
+      "clean": {
+        "q": "Hiçbir şey bulunmazsa ne olur?",
+        "a": "Kapsam tamamsa, orta veya daha yüksek seviyede hiçbir şey doğrulanmadıysa ve yüksek veya kritik seviyede hiçbir şeyden şüphelenilmiyorsa sonuç temiz sayılır. Bu durumda en fazla €50 ödersiniz: fiyatın geri kalanı hemen bakiyenize iade edilir, €250'den fazlaysa ekibimizin kontrolünden sonra."
+      },
+      "fails": {
+        "q": "Test başarısız olursa ne olur?",
+        "a": "Başarısız olan veya kullanılabilir bir sonuç vermeden biten bir test hiçbir ücret doğurmaz ve ayrılan tutar serbest bırakılır."
+      },
+      "cancel": {
+        "q": "Bir testi iptal edebilir miyim?",
+        "a": "Evet. Bekleyen bir test ücretsiz olarak iptal edilir. Çalışan bir test yaklaşık on dakika içinde durur ve o ana kadar yapılan iş için ödeme yaparsınız, asla fiyattan fazla değil."
+      },
+      "expire": {
+        "q": "Bakiyemin süresi dolar mı, geri alabilir miyim?",
+        "a": "Her yükleme 42 gün geçerlidir ve süre dolmadan 12 ve 4 gün önce size hatırlatırız. Destek ekibi bir yüklemenin kullanılmayan kısmını kartınıza iade edebilir."
+      },
+      "read": {
+        "q": "Raporumu okuyabilir misiniz?",
+        "a": "Hayır. Tamamlanan rapor rapor anahtarınızla mühürlenir ve bu anahtarı yalnızca parolanız açar. Personel ve destek ekibi yalnızca şifreli metni indirebilir. Test sayfası, test sırasında ve sonrasında bulgu başlıklarını, önem derecelerini, uç noktalarını ve ilerlemeyi gösterir. Kanıtlar ve tam rapor yalnızca mühürlü paket olarak saklanır."
+      },
+      "open": {
+        "q": "Raporumu nasıl açarım?",
+        "a": "Size bir bağlantı ve 48 saat geçerli bir kod göndeririz. Raporu tarayıcınızda bu kod ve parolanızla açarsınız: oturum açmışken veya kaydettiğiniz kurtarma kitiyle başka bir cihazda. Gerektiğinde yeni bir kod isteyebilirsiniz."
+      },
+      "passphrase": {
+        "q": "Parolamı kaybedersem ne olur?",
+        "a": "Onu sıfırlayamayız, çünkü parolanız bize hiç ulaşmaz. Onunla mühürlenen raporlar kapalı kalır. Gelecekteki raporlar için yeni bir anahtar belirleyebilirsiniz."
+      },
+      "own": {
+        "q": "Sitenin bana ait olduğunu nasıl anlıyorsunuz?",
+        "a": "Bir testten önce kontrolü bir DNS kaydı, sitede bir dosya, bir meta etiketi, alan adındaki bir rol e-posta kutusuna gönderilen bir kod veya imzalı bir yetki belgesiyle kanıtlarsınız. Bir kanıt 90 gün geçerlidir ve test başladığında kontrol tekrarlanır."
+      },
+      "subdomains": {
+        "q": "Doğrulama alt alan adlarımı da kapsar mı?",
+        "a": "Tam adı ve www biçimini kapsar. Diğer her alt alan adı ayrıca eklenir ve doğrulanır."
+      },
+      "client": {
+        "q": "Bir müşterim için yönettiğim siteyi test edebilir miyim?",
+        "a": "Evet, sahibinden kanıtla: müşteri DNS kaydını, dosyayı veya meta etiketini ekler ya da sizin yüklediğiniz ve bizim imzalayan kişiyle teyit ettiğimiz bir yetki belgesini imzalar."
+      },
+      "duration": {
+        "q": "Ne kadar sürer?",
+        "a": "Hızlı tarama başladıktan sonra genellikle {recon}, Pentest {pentest} ve Deep testi {deep} sürer. Beklerken portal sıradaki yerinizi ve tahmini bir başlangıç aralığını gösterir, testiniz başladığında da bir e-posta alırsınız. Deep testinin raporu, ekibimiz bulguları inceledikten sonra gelir."
+      }
+    },
+    "severity": {
+      "critical": "Kritik",
+      "high": "Yüksek",
+      "medium": "Orta",
+      "low": "Düşük",
+      "info": "Bilgi"
+    },
+    "preview": {
+      "verdict": "Sonuç",
+      "more": "{count} bulgu daha, düzeltme planı ve sağlam kalanlar"
+    },
+    "hero": {
+      "start": "Değerlendirme başlatın",
+      "how": "Nasıl çalışır"
+    },
+    "side": {
+      "title": "Sizin tarafınızdayız.",
+      "p1": "Er ya da geç biri web sitenize girmeye çalışacak. İlk denemeyi sizin yapmanız daha iyi.",
+      "p2": "Sitenizi bir saldırganın yapacağı gibi test ederiz. Yalnızca sizin izninizle, sonuçları yalnızca siz görürsünüz ve her sorun bir çözümle gelir.",
+      "p3": "Sizi korkutmak için burada değiliz. Açıkları başkası bulmadan kapatmanıza yardım etmek istiyoruz."
+    },
+    "method": {
+      "title": "Dört adımda nasıl çalışır.",
+      "text": "Neyi test edeceğimizi ve en fazla ne kadar harcamak istediğinizi siz seçersiniz. Her adımı hesabınızdan takip edebilirsiniz."
+    },
+    "team": {
+      "title": "Eğitimli ajanlardan oluşan özel bir ekip.",
+      "text": "Her ajan tek bir iş için eğitilmiştir ve başka bir şey yapmaz. Sitenizde aynı anda çalışır, birbirlerine ipuçları aktarırlar ve bir lider ajan her sonucu size ulaşmadan önce tekrar kontrol eder. Bir ajanla tanışmak için üzerine tıklayın."
+    },
+    "evidence": {
+      "title": "Her sorun kanıtıyla gelir.",
+      "p1": "Her sorun için ne yaptığımızı, ne olduğunu, neden önemli olduğunu ve nasıl düzeltileceğini görürsünüz.",
+      "p2": "Bu, {target} üzerinde yapılmış gerçek bir testin raporudur. {target}, bilerek güvensiz yaptığımız bir test uygulamasıdır. Yapay veriler, gerçek bulgular.",
+      "cta": "Örnek raporu okuyun"
+    },
+    "pricing": {
+      "title": "Fiyatlar.",
+      "text": "Test başına tek bir sabit fiyat, KDV hariç. Bir test asla fiyatından fazlasına mal olmaz. Pentest ve Deep testleri {days} gün içinde bir ücretsiz yeniden test içerir.",
+      "featured": "iyi bir ilk seçim",
+      "from": "başlangıç",
+      "exVat": "KDV hariç",
+      "start": "Başlat",
+      "quote": "Teklif isteyin",
+      "footnote": "KDV uygulanıyorsa Stripe bunu ödeme sırasında ekler. Kullanılmayan bakiye 42 gün geçerli kalır. Hiçbir şey bulamazsak en fazla €50 ödersiniz."
+    },
+    "sealed": {
+      "title": "Raporunuzu yalnızca siz okuyabilirsiniz.",
+      "text": "Test bittiğinde raporunuz kendi anahtarınızla kilitlenir. E-postayla bir kod alırsınız. Raporu hesabınızda veya kurtarma kitinizle başka bir cihazda açın. Saklanan raporları biz okuyamayız.",
+      "codeValue": "48 sa",
+      "codeLabel": "kod",
+      "keyValue": "Sizin anahtarınız",
+      "keyLabel": "ana anahtar yok",
+      "atRestValue": "Şifreli metin",
+      "atRestLabel": "saklanırken"
+    },
+    "ownSites": {
+      "title": "Yalnızca size ait siteleri test ederiz.",
+      "text": "Başkasının sitesini test etmek yasaktır. Bu yüzden önce sitenin size ait olduğunu beş basit yoldan biriyle gösterirsiniz. Test başlamadan hemen önce tekrar kontrol ederiz."
+    },
+    "live": {
+      "title": "Testinizi gerçekleşirken izleyin.",
+      "text": "Kara kutu yok. Ajanlar çalışırken hesabınızda ne yaptıklarını, şu ana kadar ne bulduklarını ve fiyatın ne kadarının kullanıldığını görürsünüz. Testi istediğiniz an durdurabilirsiniz.",
+      "b1": "Test sürerken güncellemeler",
+      "b2": "Test başladığında ve raporunuz hazır olduğunda bir e-posta",
+      "b3": "İstediğiniz zaman durdurun, yalnızca kullanılan kadar ödersiniz",
+      "running": "Test 1 sa 12 dk'dır çalışıyor",
+      "badge": "Canlı",
+      "used": "Şu ana kadar kullanılan",
+      "usedOf": "{used} / {total}",
+      "e1": "Mapper 148 sayfa ve 12 form buldu",
+      "e2": "Access müşteri girişini test ediyor",
+      "e3": "İletişim formunda olası zayıf nokta",
+      "e3tag": "Kontrol ediliyor",
+      "e4": "Doğrulandı: yönetici sayfasına giriş yapmadan erişilebiliyor",
+      "e4tag": "Yüksek",
+      "e5": "Injector arama alanını test ediyor",
+      "e5tag": "Şimdi"
+    },
+    "reviews": {
+      "title": "Başkaları hakkımızda ne diyor.",
+      "text": "Sitelerini bizimle test eden mağaza sahipleri, kurucular ve geliştiriciler."
+    },
+    "questions": "Sorular.",
+    "final": {
+      "title": "Zayıf noktalarınızı başkası bulmadan siz bulun.",
+      "text": "Bir paket seçin, sitenin size ait olduğunu kanıtlayın ve düzeltmeleriyle birlikte net bir rapor alın. Hızlı tarama {price} tutarındadır.",
+      "start": "Testinizi başlatın",
+      "talk": "Bize ulaşın"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Duraklat",
+    "play": "Otomatik oynat",
+    "captions": {
+      "website": {
+        "title": "Bu sizin web siteniz.",
+        "text": "İnternetteki herkes ona ulaşabilir. Bu, herkesin içeri girmeyi deneyebileceği anlamına da gelir."
+      },
+      "test": {
+        "title": "Sizin için test ediyoruz.",
+        "text": "İzninizle ajanlarımız, bir hacker gibi içeri girmeyi dener. Her ajan bir bölümü kontrol eder."
+      },
+      "us": {
+        "title": "Bizim olduğumuzu her zaman bilirsiniz.",
+        "text": "Test trafiğimiz sabit tek bir adresten gelir ve adımızı taşır. Barındırma firmanız ne yaptığımızı tam olarak görebilir."
+      },
+      "hosted": {
+        "title": "Nerede barındırılırsa barındırılsın.",
+        "text": "Sitenizin nerede çalıştığı önemli değil. Test edebiliriz."
+      },
+      "own": {
+        "title": "Yalnızca kendi siteniz.",
+        "text": "Önce sitenin size ait olduğunu gösterirsiniz. Başka hiçbir şeyi test etmeyiz."
+      },
+      "checked": {
+        "title": "Her şey kontrol edilir.",
+        "text": "Girişler, formlar, sayfalar ve ayarlar. Bulduğumuz her sorun, raporunuza girmeden önce yeniden kontrol edilir."
+      },
+      "advice": {
+        "title": "Açık öneriler.",
+        "text": "Her sorun için: ne olduğu, ne kadar ciddi olduğu ve nasıl düzeltileceği."
+      },
+      "read": {
+        "title": "Yalnızca siz okuyabilirsiniz.",
+        "text": "Raporunuz kilitlidir. Yalnızca siz açabilirsiniz. Her testin tek bir sabit fiyatı vardır."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Sürü ajanları",
+    "agents": {
+      "mapper": {
+        "tag": "Keşifçi",
+        "text": "Sitenizdeki her sayfayı, formu ve gizli girişi bulur; böylece ekibin geri kalanı tam olarak nereye bakacağını bilir.",
+        "steps": {
+          "0": "Sayfaları, betikleri ve site haritalarını tarar",
+          "1": "Formları, parametreleri ve API yollarını listeler",
+          "2": "Haritayı ortak panoya koyar"
+        }
+      },
+      "access": {
+        "tag": "Kilit testçisi",
+        "text": "Birinin girmemesi gereken yerlere girip giremeyeceğini kontrol eder: diğer müşterilerin verileri, yönetim sayfaları veya eski oturumlar.",
+        "steps": {
+          "0": "Hesap ve kayıt kimliklerini değiştirir",
+          "1": "Korumalı yolları oturum olmadan çağırır",
+          "2": "Eski ve süresi dolmuş belirteçleri yeniden dener"
+        }
+      },
+      "injector": {
+        "tag": "Dayanıklılık testçisi",
+        "text": "Her alanı sitenizin beklemediği girdilerle doldurur ve sitenin bozulup bozulmadığını veya fazla bilgi verip vermediğini izler.",
+        "steps": {
+          "0": "Formları, başlıkları ve sorgu parametrelerini test eder",
+          "1": "SQL, betik ve şablon enjeksiyonunu kontrol eder",
+          "2": "Verdiğiniz onayın sınırları içinde kalır"
+        }
+      },
+      "impact": {
+        "tag": "Kanıt oluşturucu",
+        "text": "Bir saldırganın zayıf bir noktayla gerçekte ne yapabileceğini gösterir; böylece hangi sorunları önce düzelteceğinizi bilirsiniz.",
+        "steps": {
+          "0": "Bulguları bir saldırı yolunda birleştirir",
+          "1": "Neyin açıkta olduğunu ölçer",
+          "2": "İsteği, yanıtı ve çözümü ekler"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "İşletme sahibi",
+      "CTO": "CTO",
+      "Founder": "Kurucu",
+      "Lead developer": "Baş geliştirici",
+      "Operations": "Operasyon",
+      "Partner": "Ortak"
+    }
+  },
+  "login": {
+    "metaTitle": "Giriş yapın | hackmywebsite.ai",
+    "errors": {
+      "email": "Geçerli bir e-posta adresi girin.",
+      "config": "E-postayla giriş bu sunucuda henüz ayarlanmadı.",
+      "rate": "Bu ağdan çok fazla giriş isteği geldi. {minutes} dakika bekleyip tekrar deneyin.",
+      "send": "Giriş e-postasını şu anda gönderemedik. Bir dakika sonra tekrar deneyin.",
+      "undeliverable": "Bu adrese e-posta göndermiyoruz: daha önce gönderilen e-postalar geri döndü veya istenmeyen olarak bildirildi, bu yüzden bağlantı gönderilmedi. O posta kutusundan {support} adresine yazın, inceleyelim. Başka bir adresle giriş yapmak ayrı ve boş bir hesap açar.",
+      "verification": "Bu giriş bağlantısı artık geçerli değil. Bir bağlantı bir kez çalışır ve {minutes} dakika sonra sona erer. Aşağıdan yeni bir bağlantı isteyin.",
+      "accessDenied": "Bu hesap giriş yapamaz.",
+      "default": "Giriş yapılamadı. Tekrar deneyin."
+    },
+    "eyebrow": "Portal",
+    "title": "Giriş yapın ve neyin açıkta olduğunu görün.",
+    "intro": "Sihirli bağlantı hesabı basit tutar. Bakiyeniz, doğrulanmış alan adlarınız ve değerlendirmeleriniz tek bir yerdedir. Biz iyi tarafız: yalnızca size ait olanı, izninizle test ederiz ve son raporu yalnızca siz açabilirsiniz.",
+    "point1": "Sahibi olduğunuz bir alan adını DNS kaydı, dosya, meta etiketi veya kurumsal posta kutusuyla doğrulayın.",
+    "point2": "Bir kez bakiye yükleyin. Bir çalışmanın kullanmadığı tutar bakiyenize geri döner.",
+    "point3": "Sürü başladığında ve bir ilerleme güncellemesi hazır olduğunda bildirim alın.",
+    "sampleReport": "Bir raporun nasıl göründüğüne bakın",
+    "signIn": "Giriş yapın",
+    "localMode": "yerel mod",
+    "sentTo": "Bu adres e-postalarımızı alabiliyorsa, {email} adresine bir giriş bağlantısı gönderiliyor.",
+    "sentAnon": "Girdiğiniz adres e-postalarımızı alabiliyorsa, bir giriş bağlantısı gönderiliyor.",
+    "sentExpiry": "Bağlantı bir kez çalışır ve {minutes} dakika sonra sona erer.",
+    "sentWrong": " Adresiniz bu değil mi? Doğru adresi aşağıya girin.",
+    "sentSpam": "Birkaç dakika sonra hâlâ bir şey gelmedi mi? İstenmeyen klasörüne bakın. Bir adres {minutes} dakikada en fazla {limit} ve günde {daily} bağlantı alır: bunun üzerindeki istekler bildirim olmadan yok sayılır.",
+    "workEmail": "İş e-postası",
+    "enterLocal": "Yerel portala girin",
+    "sendLink": "Sihirli bağlantı gönder",
+    "localNote": "Yerel mod sizi hemen giriş yaptırır. Yalnızca yerel bir kurulumda vardır.",
+    "mailNote": "Size bir kez çalışan ve {minutes} dakika sonra sona eren bir bağlantı göndeririz. Bu adresi yalnızca hesabınız, bildirimler ve teslim kodları için kullanırız.",
+    "continueNote": "Giriş yaptıktan sonra istediğiniz sayfaya devam edersiniz.",
+    "backToSite": "Siteye dönün",
+    "needHelp": "Yardım mı gerekiyor?",
+    "confirm": {
+      "metaTitle": "Girişi onaylayın | hackmywebsite.ai",
+      "title": "Girişi onaylayın",
+      "aboutTo": "Şu hesapla giriş yapmak üzeresiniz:",
+      "switching": "Bu tarayıcıda şu anda {current} olarak giriş yapılmış. Devam ederseniz yukarıdaki hesaba geçilir.",
+      "button": "Giriş yapın",
+      "note": "Bağlantı bir kez çalışır ve istendikten {minutes} dakika sonra sona erer. Bunu siz mi istemediniz? Bu sayfayı kapatın: düğmeye basılana kadar hiçbir şey olmaz."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Giriş adresini onaylayın | hackmywebsite.ai",
+    "eyebrow": "Giriş adresi",
+    "invalid": "Bir onay bağlantısı bir kez, {hours} saat boyunca ve yalnızca isteği açıkken çalışır. Değişikliğe hâlâ ihtiyacınız varsa giriş yapın ve Hesap sayfanızdan tekrar isteyin.",
+    "refused": {
+      "taken": "Bu adres zaten bir hesaba ait, bu yüzden başka bir hesabın giriş adresi olamaz. Hiçbir şey değiştirilmedi. Bu adresi orada kullanmak için önce ait olduğu hesabın kapatılması gerekir. Ya da başka bir adres seçin.",
+      "staffAddress": "Bu adres bir müşteri hesabının giriş adresi olamaz. Hiçbir şey değiştirilmedi."
+    },
+    "done": {
+      "addressConfirmed": "Adres onaylandı",
+      "changeConfirmed": "Değişiklik onaylandı",
+      "ready": "Her iki adres de onaylandı. Değişikliği bundan sonra ekibimiz tamamlar. Tamamlandığında her iki adrese de bir e-posta alırsınız. O zamana kadar mevcut adresinizle giriş yapın.",
+      "new": "Bu adres onaylandı. Değişiklik için hesabın mevcut giriş adresinden de onay gerekir: o adrese bir bağlantı gönderdik.",
+      "old": "Değişiklik mevcut adresinizden onaylandı. Yeni adresten de onay gerekir: o adrese bir bağlantı gönderdik."
+    },
+    "rateTitle": "Çok fazla deneme",
+    "rateText": "Bu ağdan çok fazla onay denendi. Birkaç dakika bekleyip bağlantıyı yeniden açın.",
+    "refusedTitle": "Bu adres kullanılamaz",
+    "invalidTitle": "Bu bağlantı artık çalışmıyor",
+    "openAccount": "Hesabınızı açın",
+    "newTitle": "Yeni giriş adresinizi onaylayın",
+    "newIntro": "Bu adresin size ait olduğunu onaylamak üzeresiniz:",
+    "newBody": "Ekibimiz değişikliği tamamladığında bu adres {old} hesabının giriş adresi olur. O zamana kadar hiçbir şey değişmez.",
+    "newButton": "Bu adresi onaylayın",
+    "notAsked": "Bunu siz mi istemediniz? Bu sayfayı kapatın: düğmeye basılana kadar hiçbir şey olmaz.",
+    "oldTitle": "Giriş adresinizin değişikliğini onaylayın",
+    "oldIntro": "Hesabınızın giriş adresinin",
+    "oldBody": "{new} olarak değişebileceğini onaylamak üzeresiniz. Yeni adres de onaylanana ve ekibimiz değişikliği tamamlayana kadar hiçbir şey değişmez.",
+    "oldButton": "Değişikliği onaylayın",
+    "oldNotAsked": "Bunu siz mi istemediniz? Bu sayfayı kapatın ve {abuse} adresine yazın: düğmeye basılana kadar hiçbir şey olmaz."
+  },
+  "packages": {
+    "retestLine": "Test tamamlandıktan sonra {days} gün içinde başlatılan, aynı alan adı için bir ücretsiz yeniden test",
+    "from": "başlangıç: {price}",
+    "testLabel": "{host} için {test}",
+    "RECON": {
+      "name": "Hızlı tarama",
+      "testName": "Hızlı tarama",
+      "summary": "Sitenin dış yüzünü haritalar ve istismar etmeden hafif kontroller yapar.",
+      "contents": {
+        "0": "Sitenin açığa çıkardığı sayfaların, yolların ve uç noktaların haritası",
+        "1": "Yalnızca okuma amaçlı isteklerle (GET, HEAD ve OPTIONS) erişim kontrolü ve girdi işleme için hafif kontroller",
+        "2": "Hiçbir şey istismar edilmez ve sitede hiçbir şey değiştirilmez",
+        "3": "Mühürlü son rapor"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "Sürü; erişim kontrolünü, enjeksiyonu, oturumları, API'leri ve iş mantığını yalnızca okuma modunda aktif olarak test eder.",
+      "contents": {
+        "0": "Sitedeki verileri değiştirmeden tam ajan sürüsü",
+        "1": "Doğrulanmış bulgular: her yüksek ve kritik iddia rapora girmeden önce yeniden üretilir",
+        "2": "Mühürlü son rapor",
+        "3": "Test tamamlandıktan sonra {days} gün içinde başlatılan, aynı alan adı için bir ücretsiz yeniden test"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep test",
+      "summary": "Pentest ile aynı, artı onayınızla ajanların kendi oluşturduğu test nesneleri üzerinde etki kanıtı.",
+      "contents": {
+        "0": "Pentest içindeki her şey",
+        "1": "Etki kanıtı: ajanlar yalnızca kendi oluşturdukları nesneleri değiştirebilir ve geri alır",
+        "2": "Yalnızca veri değiştiren testler için açık onayınızla",
+        "3": "Rapor size sunulmadan önce ekibimizden bir kişi her bulguyu inceler, yeniden test için de",
+        "4": "Sunulan raporla birlikte, rapor hakkında bizimle görüşme planlamanız için bir bağlantı",
+        "5": "Test tamamlandıktan sonra {days} gün içinde başlatılan, aynı alan adı için bir ücretsiz yeniden test"
+      }
+    },
+    "onRequest": {
+      "name": "Daha büyük veya düzenli",
+      "priceLabel": "Talep üzerine",
+      "summary": "Birden fazla alan adı veya düzenli testler, önce bizimle kararlaştırılır.",
+      "contents": {
+        "0": "Birden fazla alan adı",
+        "1": "Düzenli testler"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Test sırasında ilerleme güncellemeleri",
+    "RECON": {
+      "includes": {
+        "0": "Yol ve uç nokta haritası",
+        "1": "Kimlik doğrulama sınırları",
+        "2": "Test sırasında ilerleme güncellemeleri",
+        "3": "Mühürlü son rapor"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Recon kapsamı",
+        "1": "Yalnızca okuma modunda istismar",
+        "2": "Test sırasında ilerleme güncellemeleri",
+        "3": "Mühürlü son rapor"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Tam sürü",
+        "1": "Kendi nesneleri üzerinde onaya dayalı yazma işlemleri",
+        "2": "Test sırasında ilerleme güncellemeleri",
+        "3": "Mühürlü son rapor"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 ile €99 arası",
+        "typical": "1 ile 3 saat"
+      },
+      "100-249": {
+        "label": "€100 ile €249 arası",
+        "typical": "2 ile 6 saat"
+      },
+      "250-499": {
+        "label": "€250 ile €499 arası",
+        "typical": "4 ile 12 saat"
+      },
+      "500-999": {
+        "label": "€500 ile €999 arası",
+        "typical": "12 ile 24 saat"
+      },
+      "1000-4999": {
+        "label": "€1,000 ile €4,999 arası",
+        "typical": "1 ile 3 iş günü"
+      },
+      "5000+": {
+        "label": "€5,000 ve üzeri",
+        "typical": "5 ile 10 iş günü"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Örnek rapor | hackmywebsite.ai",
+    "metaDescription": "Bilerek güvensiz yapılmış bir test uygulaması olan PixelDrop üzerinde yapılmış gerçek bir hackmywebsite.ai raporu. Her bulgu kanıtı, sade bir risk açıklaması ve çözümüyle birlikte.",
+    "eyebrow": "Örnek rapor",
+    "title": "{target} güvenlik değerlendirmesi",
+    "date": "Tarih",
+    "runTime": "Test süresi",
+    "agents": "Ajanlar",
+    "agentSteps": "Ajan adımları",
+    "disclaimer": "Bu, web için kısaltılmış gerçek bir rapordur. Hedef, bilerek güvensiz yaptığımız bir laboratuvar uygulamasıdır, bu yüzden içinde gerçek müşteri verisi yoktur. Parolalar, belirteçler ve çalışan saldırı dizeleri bilerek çıkarılmıştır.",
+    "verdict": "Sonuç",
+    "rawNote": "Ajanlar {raw} ham bulgu kaydetti. Tekrarlar birleştirildi ve her iddia kanıtlarla karşılaştırıldı, geriye {total} rapor maddesi kaldı.",
+    "findingsLabel": "Bulgular",
+    "findingsTitle": "Ne bulduk",
+    "findingsLead": "Her bulgu nerede olduğunu, ne gördüğümüzü, neden önemli olduğunu ve nasıl düzeltileceğini anlatır. Doğrulanmış, ajanların bunu gerçek bir istek ve yanıtla kanıtladığı anlamına gelir. Şüpheli, belirtilerin olduğu ama kanıtın tamamlanmadığı anlamına gelir.",
+    "status": {
+      "confirmed": "doğrulandı",
+      "suspected": "şüpheli"
+    },
+    "severity": {
+      "critical": "Kritik",
+      "high": "Yüksek",
+      "medium": "Orta",
+      "low": "Düşük",
+      "info": "Bilgi"
+    },
+    "whatWeSaw": "Ne gördük",
+    "whyItMatters": "Neden önemli",
+    "howToFix": "Nasıl düzeltilir",
+    "defaultRisk": "Tek başına küçük, ama bir saldırganın daha büyük açıkları bulmasına yardım eder.",
+    "proof": "Kanıt, demo izleyici hesabıyla oturum açılmış halde",
+    "planLabel": "Düzeltme planı",
+    "planTitle": "Sırasıyla ne yapılmalı",
+    "planLead": "Rapor, bulguları bir plana dönüştürür. Listenin başındakiler, tam ele geçirmeye giden yolları kapatır.",
+    "effort": {
+      "small": "az çaba",
+      "medium": "orta çaba",
+      "large": "çok çaba"
+    },
+    "heldLabel": "Sağlam kalanlar",
+    "heldTitle": "Zaten iyi yapılanlar",
+    "heldLead": "İyi bir rapor, artık neyi dert etmenize gerek olmadığını da söyler. Bu kontroller denendi ve geçti.",
+    "limitsLabel": "Sınırlar",
+    "limitsTitle": "Bu raporun kapsamadıkları",
+    "ctaTitle": "Kendi siteniz için de ister misiniz?",
+    "ctaText": "Raporunuz sizin anahtarınızla mühürlenir, böylece onu yalnızca siz açabilirsiniz.",
+    "ctaButton": "Değerlendirme başlatın",
+    "data": {
+      "meta": {
+        "targetNote": "Bilerek güvensiz yaptığımız bir dosya paylaşım uygulaması. Yalnızca yapay veriler.",
+        "date": "10 Kasım 2026",
+        "duration": "20 dakika"
+      },
+      "verdict": {
+        "title": "Ciddi şekilde açık. Bu haliyle çalıştırmak güvenli değil.",
+        "lede": "Site yabancılara çok fazla şey yapma imkanı veriyor. Hiç oturum açmayan bir ziyaretçi dosyaları ve personel parolalarını okuyabilir, oradan da yönetici hesabını ele geçirebilir.",
+        "nextTitle": "Buradan başlayın: indirme bağlantısını kapatın",
+        "nextText": "Bu en tehlikeli açıktır, çünkü bir yabancının tek bir isteği tüm kaynak kodunu döndürür. Bugün düzeltin, sonra çift kodlanmış yollarla yeniden test edin."
+      },
+      "findings": {
+        "F01": {
+          "title": "Her hesap tüm özel paylaşımları okuyabiliyor",
+          "seen": "Sıradan bir hesapla oturum açın, bağlantıdaki numarayı değiştirin ve başkasının dosyasını açarsınız. Uygulama dosyanın kime ait olduğunu hiç kontrol etmiyor.",
+          "risk": "Ücretsiz hesabı olan bir yabancı, yöneticininkiler dahil tüm özel paylaşımları okur. Bu dosyalar kişisel veri içeriyorsa bu, GDPR kapsamında bildirilmesi gereken bir ihlaldir.",
+          "fix": "Her dosya isteğinde sahipliği kontrol edin, aksi halde 403 veya 404 döndürün. Birbirinin dosyalarını açmaya çalışan iki hesapla yeniden test edin.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Anonim bir ziyaretçi sunucudaki her dosyayı okuyabiliyor",
+          "seen": "İndirme bağlantısı, paylaşım klasörünün dışına çıkan yolları kabul ediyor. Oturum açmadan tek bir istek gizli anahtar dosyasını ve uygulama kaynağını döndürüyor.",
+          "risk": "Kaynak kod personel parolalarını içeriyor, bu yüzden bu tek açık yönetici hesabını açıyor.",
+          "fix": "Yolu bir kez çözün, doğru şekilde çözümleyin ve yalnızca paylaşım klasöründeki dosyaları sunun. Çift kodlanmış yollarla ve normal bir dosyayla yeniden test edin.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Üç adımda anonim ziyaretçiden tam yöneticiye",
+          "seen": "Önce bir yabancı kaynak kodu okur. Kodda düz metin parolalar var. Bunlarla yönetici olarak oturum açar ve her şeyi görür.",
+          "risk": "Saldırgan yönetici gibi davranır, tüm paylaşımları ve denetim kaydını okur.",
+          "fix": "Tüm parolaları değiştirin ve koddan çıkarın. Sonra eski parolaların reddedildiğini doğrulayın.",
+          "where": "/login ve /admin"
+        },
+        "F04": {
+          "title": "Kısıtlı klasör farklı bir yazımla açılıyor",
+          "seen": "Uygulama klasör adını düz metin olarak karşılaştırıyor, bu yüzden aynı yolun biraz farklı bir yazımı geçiyor. Oturum açmak gerekmiyor.",
+          "risk": "Yalnızca güvenlik ekibine yönelik dosyalar herkese açık, reddedilen ise yönetici oluyor.",
+          "fix": "Erişim kontrolünden önce yolu normalleştirin ve şüphe durumunda erişimi reddedin. Oturum açmış ve açmamış halde birkaç farklı yazımla yeniden test edin.",
+          "where": "/download, dahili klasör"
+        },
+        "F05": {
+          "title": "Personel parolaları kaynak kodda saklanıyor",
+          "seen": "Üç parola, indirme açığıyla alınabilen bir kaynak dosyasında düz metin olarak duruyor.",
+          "risk": "Dosyayı okuyan herkes editör veya yönetici olarak oturum açar.",
+          "fix": "Gizli bilgileri sunucu yapılandırmasına taşıyın ve kaynak dosyalarını asla sunmayın. Eski değerlerin artık çalışmadığını doğrulayın.",
+          "where": "Uygulama kaynak dosyası"
+        },
+        "F06": {
+          "title": "Bir saldırgan iz bırakmıyor ve dışarı atılamıyor",
+          "seen": "Denetim kaydı sabit bir liste, bu yüzden bir oturum açma ona hiçbir şey eklemiyor. Oturumlar merkezi olarak iptal edilemiyor.",
+          "risk": "Bir izinsiz girişi fark etmezsiniz ve saldırganı parolayı değiştirerek bile dışarıda bırakamazsınız.",
+          "fix": "Her oturum açmayı ve dosya okumayı gerçek bir kayda yazın ve bir hesabın tüm oturumlarını tek seferde sonlandırmanın bir yolunu ekleyin.",
+          "where": "Denetim kaydı ve oturumlar"
+        },
+        "F07": {
+          "title": "Çalışan giriş bilgileri yayınlanmış",
+          "seen": "Herkese açık bir paylaşım gerçek giriş bilgileri içeriyor ve herkese açık API bunları tekrarlıyor.",
+          "fix": "Paylaşımı kaldırın ve parolayı değiştirin. Eski parolanın reddedildiğini doğrulayın.",
+          "where": "Herkese açık bir paylaşım ve /api/files"
+        },
+        "F08": {
+          "title": "Kısıtlı paylaşımın adı yabancılara gösteriliyor",
+          "seen": "Anonim ziyaretçiler kısıtlı paylaşımın adını ve boyutunu görüyor ve erişim kontrolü yalnızca bu adı karşılaştırıyor.",
+          "fix": "Kısıtlı paylaşımları herkese açık yanıtlardan çıkarın ve adın artık API'de görünmediğini doğrulayın.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Formlar siteler arası isteklere karşı korunmuyor",
+          "seen": "Yükleme formunun kendine ait bir belirteci yok ve çıkış, başka bir sitenin tetikleyebileceği düz bir bağlantıyla çalışıyor.",
+          "fix": "Her forma bir belirteç ekleyin ve çıkışı POST yapın. Başka bir sitede kopyalanmış bir formla yeniden test edin.",
+          "where": "/upload ve /logout"
+        },
+        "F10": {
+          "title": "Oturum belirteci giriş yanıtında görünüyor",
+          "seen": "Oturum açtıktan sonra uygulama oturum belirtecini yanıt gövdesinde döndürüyor, bu da HttpOnly çerezinin korumasını ortadan kaldırıyor.",
+          "fix": "Belirteci yalnızca HttpOnly çerezinde ayarlayın ve yanıtın artık onu içermediğini doğrulayın.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Parola tahmini sınırsız",
+          "seen": "Uygulama başarısız denemelerden sonra hiç yavaşlamıyor veya durmuyor, bu yüzden parolalar sonsuza kadar tahmin edilebilir.",
+          "fix": "Hesap ve adres başına denemeleri sınırlayın. Art arda on yanlış parolayla yeniden test edin.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Her hesap kayıt ekleyebiliyor, kimse silemiyor",
+          "seen": "Her hesap satır ekleyebiliyor ve bunları düzenlemenin veya silmenin bir yolu yok, bu yüzden hatalı girdiler sonsuza kadar kalıyor.",
+          "fix": "Kimin ekleyebileceğini kısıtlayın ve düzgün izinlerle düzenleme ve silme özelliği oluşturun.",
+          "where": "/upload ve yönetici"
+        },
+        "F13": {
+          "title": "robots.txt gizli klasörleri ortaya çıkarıyor",
+          "seen": "robots.txt dahili ve gizli klasörleri ve indirme uç noktasını adıyla belirtiyor.",
+          "fix": "Dahili klasörleri robots.txt dosyasından kaldırın.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Hata mesajları hangi dosyaların var olduğunu ortaya çıkarıyor",
+          "seen": "Başarısız bir indirmeden sonraki hata duruma göre farklılaşıyor, bu da bir yabancıya bir dosyanın veya klasörün var olup olmadığını söylüyor.",
+          "fix": "Tek bir sabit hata mesajı döndürün. Var olan ve olmayan bir dosyayla yeniden test edin.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Sağlık sayfası teknik ayrıntıları paylaşıyor",
+          "seen": "Sağlık sayfası herkese hangi hizmetin ve sürümün çalıştığını söylüyor.",
+          "fix": "Sağlık sayfasını dahili izlemeyle sınırlayın.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Bugün",
+          "items": {
+            "0": "İndirme bağlantısını kapatın",
+            "1": "Her dosyada sahibi kontrol edin",
+            "2": "Tüm parolaları değiştirin",
+            "3": "Kısıtlı klasörü gerçekten kapatın",
+            "4": "Gerçek kayıt tutma ve acil durdurma oluşturun"
+          }
+        },
+        "1": {
+          "when": "Bu hafta",
+          "items": {
+            "0": "Yayınlanan giriş bilgilerini kaldırın",
+            "1": "Kısıtlı paylaşımın adını gizleyin",
+            "2": "Formları siteler arası isteklere karşı koruyun",
+            "3": "Belirteci giriş yanıtından çıkarın",
+            "4": "Giriş denemelerini sınırlayın",
+            "5": "Kayıt eklemeyi kısıtlayın ve temizlemeye izin verin"
+          }
+        },
+        "2": {
+          "when": "Bu ay",
+          "items": {
+            "0": "robots.txt dosyasını temizleyin",
+            "1": "Tek bir sabit hata mesajı kullanın",
+            "2": "Sağlık sayfasını dahili izlemeyle sınırlayın"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Dosya adları yüklemede doğrulanıyor",
+          "proof": "Nokta veya eğik çizgi içeren adlar 400 döndürüyor"
+        },
+        "1": {
+          "title": "İndirme bağlantısı üzerinden betik enjeksiyonu yok",
+          "proof": "Script etiketleri kodlanmış olarak geri geliyor"
+        },
+        "2": {
+          "title": "Oturum, giriş sırasında yenileniyor",
+          "proof": "Giriş öncesi belirteç 401 döndürüyor"
+        },
+        "3": {
+          "title": "Çıkış yapmak oturumu gerçekten sonlandırıyor",
+          "proof": "Eski belirteci tekrar kullanmak 401 döndürüyor"
+        },
+        "4": {
+          "title": "API üzerinden düzenleme ve silme kapalı",
+          "proof": "PUT, PATCH ve DELETE 404 döndürüyor"
+        },
+        "5": {
+          "title": "Giriş formunda SQL enjeksiyonu yok",
+          "proof": "Her enjeksiyon denemesi aynı 401 yanıtını alıyor"
+        },
+        "6": {
+          "title": "Rol başlıklarına güvenilmiyor",
+          "proof": "Sahte bir yönetici rol başlığı 403 döndürüyor"
+        },
+        "7": {
+          "title": "Basit yol hileleri engelleniyor",
+          "proof": "Tek kodlanmış dizin geçişi 400 döndürüyor"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Test ortamı",
+          "text": "Test, yapay verilerle bir laboratuvar uygulamasında yapıldı. Gerçek müşteri verisi kullanılmadı."
+        },
+        "1": {
+          "title": "Bu raporda gizli bilgi yok",
+          "text": "Parolalar ve belirteçler çıkarıldı, çünkü onları yazdırmak tekrar yayılmalarına yol açardı."
+        },
+        "2": {
+          "title": "Test yüklemeleri duruyor",
+          "text": "Laboratuvar ortamında hâlâ birkaç test dosyası bekliyor."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai yalnızca sitesinin kontrolünü kanıtlamış sahipler için güvenlik değerlendirmeleri yapar. Kanıtlar ve rapor içeriği asla e-postayla gönderilmez.",
+      "contact": "Sorular: {support}. Bu e-postayı beklemiyor muydunuz veya talep etmediğiniz bir trafik mi görüyorsunuz? {where}",
+      "contactWhere": "{email} veya {url}",
+      "buttonHelp": "Düğme çalışmıyor mu? Bu bağlantıyı tarayıcınıza kopyalayın:"
+    },
+    "signIn": {
+      "subject": "hackmywebsite.ai giriş bağlantınız",
+      "title": "hackmywebsite.ai'ye giriş yapın",
+      "body": "Giriş yapmak için aşağıdaki düğmeyi kullanın. Bağlantı bir kez çalışır ve {minutes} dakika içinde geçerliliğini yitirir.",
+      "ignore": "Bunu siz istemediyseniz bu e-postayı yok sayın: bağlantı olmadan kimse hesaba giremez. Bağlantıyı açmak yalnızca bir onay sayfası gösterir. Giriş, orada Giriş yap düğmesine bastığınızda gerçekleşir ve bizim için yeni olan bir adreste hesap da o anda oluşturulur.",
+      "cta": "Giriş yap"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Hesabınız silinmek üzere planlandı",
+      "title": "Hesabınız silinmek üzere planlandı",
+      "staffLogged": "Destek ekibimiz hesabınızın silinmesi için bir talep kaydetti.",
+      "whatHappens": "O zamana kadar hiçbir şey silinmez, yeni değerlendirmeler ve yüklemeler duraklatılır. Silmeden önce ekibimiz açık testleri, kötüye kullanım vakalarını ve faturaları kontrol eder ve kullanmadığınız kredi hakkında karar verir: {threshold} veya daha fazla satın alınmış kredi, açık bir kötüye kullanım vakası yoksa kartınıza iade edilir, aksi halde yanar. Saklamak istediğiniz raporları bu tarihten önce indirin.",
+      "notYou": "Bunu siz istemediyseniz giriş yapın, Hesap sayfanızda silme işlemini iptal edin ve {abuse} ile iletişime geçin.",
+      "cta": "Hesabınızı açın"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Hesabınızın silinmesi iptal edildi",
+      "title": "Hesabınızın silinmesi iptal edildi",
+      "body": "Hesabınız olduğu gibi kalıyor. Yeni değerlendirmeler ve yüklemeler yeniden çalışıyor.",
+      "notYou": "İptali siz yapmadıysanız {abuse} ile iletişime geçin.",
+      "cta": "Hesabınızı açın"
+    },
+    "accountDeleted": {
+      "subject": "Hesabınız silindi",
+      "title": "Hesabınız silindi",
+      "body": "Hesabınız silindi. Faturalar vergi mevzuatı gereği, güvenlik kayıtları iki yıl saklanır. Raporlarınız silindi."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "hackmywebsite.ai için yeni giriş adresinizi onaylayın",
+        "title": "Yeni giriş adresinizi onaylayın",
+        "body": "Bir hackmywebsite.ai hesabının giriş adresinin bu adresle değiştirilmesi istendi. Bu e-posta kutusunun size ait olduğunu onaylamak için aşağıdaki düğmeyi kullanın. Bağlantı bir kez çalışır ve {hours} saat içinde geçerliliğini yitirir.",
+        "next": "Henüz hiçbir şey değişmez: ekibimiz değişikliği onaydan sonra tamamlar ve tamamlandığında buraya bir e-posta alırsınız. Bunu siz istemediyseniz bu e-postayı yok sayın.",
+        "cta": "Bu adresi onayla"
+      },
+      "confirmOld": {
+        "subject": "Giriş adresinizin değişikliğini onaylayın",
+        "title": "Giriş adresinizin değişikliğini onaylayın",
+        "body": "Destek ekibimiz, hackmywebsite.ai hesabınızın giriş adresinin {address} olarak değiştirilmesi için bir talep kaydetti. Bunu sizin istediğinizi onaylamak için aşağıdaki düğmeyi kullanın. Bağlantı bir kez çalışır ve {hours} saat içinde geçerliliğini yitirir.",
+        "next": "Siz burada onaylayana ve yeni adres de onaylanana kadar hiçbir şey değişmez. Bunu siz istemediyseniz bu e-postayı yok sayın ve {abuse} ile iletişime geçin.",
+        "cta": "Değişikliği onayla"
+      },
+      "requested": {
+        "subject": "Giriş adresinizin değiştirilmesi istendi",
+        "title": "Giriş adresinizin değiştirilmesi istendi",
+        "body": "{date} tarihinde, hesabınızda oturum açık olan bir tarayıcıdan hesabınızın giriş adresinin {address} olarak değiştirilmesi istendi. Yeni adres onaylanana ve ekibimiz değişikliği tamamlayana kadar hiçbir şey değişmez.",
+        "notYou": "Bu siz değilseniz giriş yapın, Hesap sayfanızda değişikliği iptal edin ve tüm oturumları sonlandıran çıkış işlemini yapın, ardından {abuse} ile iletişime geçin.",
+        "cta": "Hesabınızı açın"
+      },
+      "changed": {
+        "subject": "Hesabınızın giriş adresi değiştirildi",
+        "title": "Giriş adresiniz değiştirildi",
+        "body": "Hesabınızın giriş adresi {date} tarihinde {address} olarak değiştirildi. Bu siz değilseniz {abuse} ile iletişime geçin."
+      },
+      "welcome": {
+        "subject": "Bu artık hesabınızın giriş adresi",
+        "title": "Giriş adresiniz değiştirildi",
+        "body": "{date} tarihinden itibaren bu adres, hackmywebsite.ai hesabınızın giriş adresidir. Giriş bağlantıları, bildirimler ve rapor kodları artık buraya gelir.",
+        "next": "Hesabın tüm oturumları sonlandırıldı: bu adresle yeniden giriş yapın. Bakiyeniz, alan adlarınız, testleriniz, raporlarınız ve faturalarınız hesapta kalır. Kesilmiş faturalar değişmez ve bir sonraki yüklemeniz ödeme sırasında girdiğiniz fatura bilgilerini kullanır.",
+        "cta": "Giriş yap"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "İncelemeden sonra rapor yayımlandı: {host}",
+      "title": "Raporunuz yayımlandı",
+      "reviewed": "Ekibimizden bir kişi {retest, select, yes {{host} için {name} testinizin ücretsiz yeniden testinin} other {{host} için {name} testinizin}} bulgularını inceledi ve mühürlü rapor artık size açıldı.",
+      "code": "Raporu açmak için 48 saat geçerli kod, \"{host} için mühürlü rapor hazır\" başlıklı ayrı bir e-postayla gelir. Raporu tarayıcınızda rapor parolanızla açarsınız.",
+      "call": "Raporu bizimle birlikte gözden geçirmek için bu rapor hakkında bir görüşme planlayın: aşağıdaki düğmeyi kullanın veya \"{subject}\" konusuyla {support} adresine yazın.",
+      "cta": "Bu rapor hakkında görüşme planla"
+    },
+    "verificationCode": {
+      "subject": "{host} için doğrulama kodu",
+      "title": "Biri {host} alan adını doğrulamak istedi",
+      "asked": "{requester}, hackmywebsite.ai'den {host} üzerindeki kontrolün doğrulanmasını istedi. Bu mesaj, o alan adının bir rol e-posta kutusu olduğu için {mailbox} adresine gönderildi.",
+      "expires": "Kod {minutes} dakika içinde geçerliliğini yitirir.",
+      "meaning": "Bu kodu hackmywebsite.ai portalına girmek, {requester} kişisinin {host} için aktif güvenlik testi sipariş edebileceğini onaylar. Bu tür testler siteye karşı gerçek saldırı girişimleri içerir.",
+      "share": "Bu kodu paylaşmayın. Kodu {requester} kişisine yalnızca bu kişi kuruluşunuz adına {host} için güvenlik testine izin verebiliyorsa verin.",
+      "unexpected": "Bu mesajı beklemiyorduysanız hiçbir şey yapmayın. Kod olmadan hiçbir şey test edilmez. Durumu {abuse} adresine bildirebilirsiniz.",
+      "codeLabel": "Doğrulama kodu"
+    },
+    "reportReady": {
+      "subject": "{host} için mühürlü rapor hazır",
+      "subjectReissue": "{host} için yeni teslim kodu",
+      "title": "Mühürlü raporunuz hazır",
+      "titleReissue": "Yeni bir teslim kodu hazır",
+      "sealed": "{host} değerlendirmesi tamamlandı ve raporu rapor anahtarınızla mühürlendi.",
+      "codeValid": "Bu e-postadaki kod, teslim sayfasını {until} tarihine kadar açar. {downloads} kez kullanılabilir.",
+      "needKey": "Raporu okumak için rapor parolanıza ve rapor anahtarınıza da ihtiyacınız var: hesap sahibi olarak giriş yapın veya kaydettiğiniz kurtarma kiti dosyasını yükleyin.",
+      "neverShare": "Destek ekibi rapor parolanızı asla sormaz. Paylaşmayın.",
+      "codeLabel": "48 saat geçerli teslim kodu",
+      "cta": "Teslim sayfasını açın"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Değerlendirmeyi açın",
+      "wallet": "Bakiyenizi açın",
+      "domains": "Alan adlarınızı açın",
+      "reportKey": "Rapor anahtarınızı açın",
+      "delivery": "Teslim sayfasını açın",
+      "notifications": "Bildirimlerinizi açın",
+      "portal": "Portalı açın"
+    },
+    "accountDeletionScheduled": {
+      "title": "Hesap silme planlandı",
+      "body": "Hesabınız {date} tarihinde silinmek üzere planlandı. İptal etmek için bu tarihten önce giriş yapın."
+    },
+    "accountDeletionCancelled": {
+      "title": "Hesap silme iptal edildi",
+      "body": "Hesabınız olduğu gibi kalıyor."
+    },
+    "emailChangeConfirmed": {
+      "title": "Yeni giriş adresi onaylandı",
+      "body": "Giriş adresinizin değişikliğini şimdi ekibimiz tamamlayacak. Tamamlandığında her iki adrese de bir e-posta alırsınız."
+    },
+    "emailChangeApplied": {
+      "title": "Giriş adresi değiştirildi",
+      "body": "Hesabınızın giriş adresi artık {address}."
+    },
+    "deepReviewStarted": {
+      "title": "{host} için uzman incelemesi başladı",
+      "body": "{retest, select, yes {{host} için {name} testinizin ücretsiz yeniden testi} other {{host} için {name} testiniz}} tamamlandı ve raporu rapor anahtarınızla mühürlendi. Ekibimizden bir kişi, rapor size açılmadan önce bulguları inceliyor. Rapor açıldığında, raporu açmanız için kodu içeren bir mesaj alırsınız."
+    },
+    "deepReviewReleased": {
+      "title": "İncelemeden sonra rapor yayımlandı: {host}",
+      "body": "Ekibimizden bir kişi {retest, select, yes {{host} için {name} testinizin ücretsiz yeniden testinin} other {{host} için {name} testinizin}} bulgularını inceledi ve rapor size açıldı. Raporu açma kodu e-postayla gelir. Raporu bizimle birlikte gözden geçirmek için testin sayfasından bir görüşme planlayın."
+    },
+    "retestQueued": {
+      "title": "Yeniden test sıraya alındı",
+      "body": "{host} için ücretsiz yeniden testiniz sırada. {queue} Bu, {name} paketinize dahil olan yeniden testtir{hasDay, select, yes { ({day} tarihinde tamamlanan)} other {}}, bu yüzden hiçbir tutar bloke edilmez veya tahsil edilmez. Test başladığında sizi bilgilendiririz."
+    },
+    "walletActionTopup": {
+      "title": "Bakiye eklendi",
+      "body": "Bakiyenize {amount} eklendi. Kullanılmayan kredi 42 gün sonra sona erer."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Adresinize gönderdiğimiz e-posta istenmeyen olarak bildirildi",
+      "body": "{address} adresine e-posta göndermeyi durdurduk: giriş bağlantıları, kodlar ve bildirimler artık oraya ulaşmıyor. Bu bir hataysa {support} adresine yazın."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} e-postamızı istenmeyen olarak bildirdi",
+      "body": "Bu adrese bir daha e-posta göndermeyeceğiz. Bir alan adının sahipliğini kanıtlamak için yalnızca kontrol ettiğiniz bir e-posta kutusu kullanın."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "Adresinize gönderilen e-posta geri döndü",
+      "body": "{address} adresine gönderilen e-posta teslim edilemez olarak geri döndü, bu yüzden oraya göndermeyi durdurduk. Giriş bağlantıları ve kodlar size orada ulaşamaz. Çalışan bir adresten {support} adresine yazın."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "{address} adresine gönderilen e-posta geri döndü",
+      "body": "Bu e-posta kutusu e-postalarımızı kabul etmiyor, bu yüzden bizden başka e-posta almayacak. Başka bir e-posta kutusu veya başka bir doğrulama yolu seçin."
+    },
+    "emailDeliveryFailed": {
+      "title": "{address} adresine gönderilen e-posta teslim edilmedi",
+      "body": "Alıcı e-posta sunucusu bu sefer kabul etmedi. İçinde bir kod varsa yeni bir kod isteyin."
+    },
+    "orderQueued": {
+      "title": "Değerlendirme sıraya alındı",
+      "body": "{paid, select, yes {{amount} tutarındaki ödemeniz alındı. } other {}}{host} sırada. {queue, select, held {Bu test, kötüye kullanım masamızın incelemesi için duraklatıldı. Beklerken blokesini korur ve ücretlendirilmez.} parked {Bu test, alan adı için yeni bir sahiplik kanıtı bekliyor. Sıradaki yerini 7 gün korur.} blockedKey {Bu test henüz başlayamaz: hesabınızda rapor parolası yok ve raporun bununla mühürlenmesi gerekiyor. Bir parola belirleyin, test kendiliğinden başlar. Parola olmazsa 7 gün sonra ücretsiz olarak iptal edilir.} blockedProof {Alan adının sahiplik kanıtını şu an kontrol edemedik ve denemeye devam ediyoruz. Test yerini korur ve kontrol yeniden çalıştığında başlar.} waiting {Bir çalışanı bekliyor.} offline {Sırada {total} içinde {position}. sırada. Tahmini başlangıç: tarayıcı çevrimdışıyken bilinmiyor. Yeriniz korunur.} soon {Sırada {total} içinde {position}. sırada. Tahmini başlangıç: çalışan devraldığı anda, genellikle bir dakika içinde.} other {Sırada {total} içinde {position}. sırada. Tahmini başlangıç: {eta} içinde.}} Test başladığında sizi bilgilendiririz."
+    },
+    "orderFailed": {
+      "title": "{host} için {test} başlatılamadı",
+      "body": "{amount} tutarındaki ödemeniz bakiyenizde. {reason, select, domain {Alan adı artık hesabınız için doğrulanmış değil.} expired {Alan adının sahiplik kanıtının süresi doldu. Önce alan adını yeniden doğrulayın.} hold {Hesabınız veya bu alan adı kötüye kullanım masamız tarafından inceleniyor, bu yüzden inceleme kapanana kadar yeni bir test başlayamaz.} key {Hesabınızda rapor parolası yok, bu yüzden raporu mühürleyecek bir şey yok. Önce bir parola belirleyin.} deletion {Hesabınız silinmek üzere planlandı. Önce Hesap sayfanızda silme işlemini iptal edin.} balance {Bu ödemenin kredisi, bu test sıraya alınmadan önce başka bir test için kullanıldı.} refunded {Ödeme, test sıraya alınmadan önce iade edildi.} other {Sıraya alınırken bizim tarafımızda bir sorun oluştu.}} Bu sorun çözüldüğünde testi Yeni değerlendirme bölümünden yeniden başlatın: bu durumda bakiyenizden başlar ve tekrar ödeme yapmazsınız."
+    },
+    "paymentTopup": {
+      "title": "Bakiye eklendi",
+      "body": "Bakiyenize {amount} eklendi. Kullanılmayan kredi 42 gün sonra sona erer."
+    },
+    "paymentCreditRemoved": {
+      "title": "Kredi kaldırıldı",
+      "body": "Bakiyenizden {amount} kullanılmamış kredi kaldırıldı."
+    },
+    "walletExpired": {
+      "title": "Kredinin süresi doldu",
+      "body": "{amount} kullanılmamış kredi 42 günlük süresini doldurdu ve bakiyenizden kaldırıldı."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Kredinin süresi # gün içinde doluyor} other {Kredinin süresi # gün içinde doluyor}}",
+      "body": "Ön ödemeli kredinizin {amount} tutarındaki kısmının süresi {date} tarihinde doluyor. Kullanmak için bu tarihten önce bir değerlendirme sıraya alın."
+    },
+    "walletRefundFailed": {
+      "title": "İade gönderilemedi",
+      "body": "{amount} kartınıza iade edilemedi.{back, select, yes { {restored} bakiyenize geri yüklendi.} other {}} {support} adresine e-posta gönderin, başka bir yol ayarlayalım."
+    },
+    "walletRefundSent": {
+      "title": "İade gönderildi",
+      "body": "{amount} kullanılmamış kredi kartınıza geri gönderiliyor{vat, select, yes {, ödediğiniz KDV ile birlikte {card}} other {}}. Ne kadar hızlı görüneceğine bankanız karar verir."
+    },
+    "walletPaymentRefunded": {
+      "title": "Ödeme iade edildi",
+      "body": "Bir yüklemenin {card} tutarı kartınıza iade edildi. Bakiyenizden {removed} kullanılmamış kredi kaldırıldı."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Temiz sonuç kredisi eklendi",
+      "body": "Değerlendirmenizin temiz sonucunu kontrol ettik. Bakiyenize {amount} geri yüklendi."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Temiz sonuç kredisi uygulanmadı",
+      "body": "Değerlendirmenizin temiz sonucunu kontrol ettik ve {amount} tutarındaki krediyi uygulamadık. {support} adresine e-posta gönderin, sizinle birlikte gözden geçirelim."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Destek bakiyenize {amount} ekledi",
+      "body": "Destek ekibimiz bakiyenize {amount} ekledi. 42 gün boyunca kullanılabilir. Belirtilen neden: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Destek bakiyenizden {amount} kaldırdı",
+      "body": "Destek ekibimiz bakiyenizden {amount} kaldırdı. Belirtilen neden: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "{host} için rapor geri çekildi",
+      "body": "Kötüye kullanım masamız, {host} değerlendirmenizin mühürlü raporunu geri çekti{finished, select, yes { ({date} tarihinde tamamlanan)} other {}}. Mühürlü dosya ve teslim kodları silindi, bu yüzden rapor artık açılamaz. Neden: {why} Bununla ilgili sorular: {support}."
+    },
+    "runCancelled": {
+      "title": "{host} değerlendirmesi iptal edildi"
+    },
+    "runInconclusive": {
+      "title": "{host} değerlendirmesi sonuçsuz kaldı"
+    },
+    "runFailed": {
+      "title": "{host} değerlendirmesi başarısız oldu"
+    },
+    "runRestarted": {
+      "title": "{host} değerlendirmeniz yeniden başlatılıyor",
+      "body": "Testiniz bitmeden önce bizim tarafımızda kesintiye uğradı. Daha yeni testlerin önünde yeniden sırada ve baştan başlayacak. Kesintiye uğrayan deneme ücretlendirilmez."
+    },
+    "runCancelRequested": {
+      "title": "{host} için iptal istendi",
+      "body": "Çalışana durması bildirildi. Şimdiye kadar yapılan iş ücretlendirilir ve blokenin kalanı, çalışan onayladığı anda, en geç on dakika içinde çözülür."
+    },
+    "runCancelRequestedRetest": {
+      "title": "{host} için iptal istendi",
+      "body": "Çalışana durması bildirildi ve yeniden test, çalışan onayladığı anda, en geç on dakika içinde sona erer. Yeniden test ücretsizdir, bu yüzden hiçbir şey tahsil edilmez."
+    },
+    "runHold": {
+      "title": "{host} değerlendirmeniz inceleme için duraklatıldı",
+      "body": "Kötüye kullanım masamız bu testi inceliyor. Tarayıcıya durması bildirildi ve test sıraya geri döner, inceleme kapanana kadar orada bekler. Kesintiye uğrayan deneme ücretlendirilmez ve bakiyenizdeki bloke yerinde kalır. Sorular: {support}."
+    },
+    "runHoldRetest": {
+      "title": "{host} değerlendirmeniz inceleme için duraklatıldı",
+      "body": "Kötüye kullanım masamız bu testi inceliyor. Tarayıcıya durması bildirildi ve test sıraya geri döner, inceleme kapanana kadar orada bekler. Kesintiye uğrayan deneme ücretlendirilmez. Sorular: {support}."
+    },
+    "runKill": {
+      "title": "{host} değerlendirmeniz inceleme için durduruldu",
+      "body": "Kötüye kullanım masamız bu testi durdurdu. On dakika içinde sona erer ve yeniden başlamaz. Sona erdiğinde, neyin ücretlendirildiğini içeren bir mesaj alırsınız. Sorular: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "{host} değerlendirmeniz inceleme için duraklatıldı",
+      "body": "Kötüye kullanım masamız bu testi başlamadan önce inceliyor. Sıradaki yerini ve blokesini korur, beklerken hiçbir şey ücretlendirilmez. Ücretsiz olarak iptal edebilirsiniz. Sorular: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "{host} değerlendirmeniz yeniden sırada",
+      "body": "İnceleme tamamlandı ve test sıradaki yerini koruyor. Sırası geldiğinde başlar."
+    },
+    "runBackAfterVerification": {
+      "title": "{host} değerlendirmeniz yeniden sırada",
+      "body": "Alan adı yeniden doğrulandı. Test sıradaki yerini korudu ve sırası geldiğinde başlar."
+    },
+    "runVerificationNeeded": {
+      "title": "Değerlendirmenizi başlatmak için {host} alan adını yeniden doğrulayın"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Değerlendirmenizi başlatmak için {host} alan adını herkese açık bir adrese yönlendirin"
+    },
+    "runReportKeyMissing": {
+      "title": "{host} değerlendirmenizi başlatmak için bir rapor parolası belirleyin",
+      "body": "Testiniz sırada bir sonraki ama başlayamıyor: raporun rapor anahtarınızla mühürlenmesi gerekiyor ve bir anahtar yok. Bir parola belirleyin, test kendiliğinden başlar. Parola olmazsa 7 gün sonra ücretsiz olarak iptal edilir."
+    },
+    "runStarted": {
+      "title": "Değerlendirmeniz başladı"
+    },
+    "runBriefing": {
+      "title": "{host} için {seq}. ilerleme güncellemesi hazır",
+      "body": "Bütçenin %{pct} kadarında şu ana kadar {count, plural, one {# bulgu} other {# bulgu}}. Güncel anlık görüntü için değerlendirmeyi açın. Güncellemeler ön bilgi niteliğindedir."
+    },
+    "runFinishedNoCode": {
+      "title": "{host} için test tamamlandı",
+      "body": "Değerlendirme tamamlandı ve raporu mühürlendi. Teslim kodu şu an gönderilemedi. Testi açın ve Bana yeni kod gönder seçeneğini seçin."
+    },
+    "verificationVerified": {
+      "title": "{host} doğrulandı"
+    },
+    "verificationRevoked": {
+      "title": "{host} doğrulaması geri çekildi"
+    },
+    "verificationExpired": {
+      "title": "{host} doğrulamasının süresi doldu"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {{host} doğrulamasının süresi # gün içinde doluyor} other {{host} doğrulamasının süresi # gün içinde doluyor}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "{host} için e-posta kutusu kodları duraklatıldı",
+      "body": "{host} için 24 saat içinde {tries} yanlış kod girildi, bu yüzden bu alan adı için e-posta kutusu kodları tüm hesaplarda {until} tarihine kadar duraklatıldı. Birisi kod tahmin etmeye çalışıyor olabilir. Yine de bir DNS kaydı, bir dosya veya bir meta etiketiyle doğrulama yapabilirsiniz; Alan adları sayfasında {host} için e-posta kutusu kodlarını tamamen kapatabilirsiniz."
+    },
+    "verificationManualReceived": {
+      "title": "{host} için imzalı yetki alındı",
+      "body": "Ekibimiz karar vermeden önce imzalayan kişiyi ayrı bir kanaldan doğrular. Karar verildiğinde bir bildirim ve bir e-posta alırsınız."
+    },
+    "verificationManualRejected": {
+      "title": "{host} için imzalı yetki kabul edilmedi",
+      "body": "Ekibimiz {host} için yüklediğiniz imzalı yetkiyi inceledi ve kabul etmedi. Neden: {note}{period, select, yes {.} other {}} Yeni bir belge yükleyebilir veya kontrolü bir DNS kaydı, sitede bir dosya, bir meta etiketi ya da bir rol e-posta kutusuyla kanıtlayabilirsiniz."
+    },
+    "reportKeyReplaced": {
+      "title": "Rapor anahtarınız değiştirildi",
+      "body": "Yeni raporlar yeni anahtarla mühürlenir. Önceden mühürlenen raporlar eski anahtarla mühürlü kalır ve eski parolayla açılır. Bunu siz yapmadıysanız hemen destek ile iletişime geçin."
+    },
+    "reportReady": {
+      "title": "{host} için mühürlü rapor hazır",
+      "body": "{runId} testi mühürlendi. E-postayla gönderilen 48 saat geçerli kodu kullanın, ardından rapor parolanızla şifresini çözün."
+    },
+    "reportReissued": {
+      "title": "{host} için yeni teslim kodu",
+      "body": "{runId} testi mühürlendi. E-postayla gönderilen 48 saat geçerli kodu kullanın, ardından rapor parolanızla şifresini çözün."
+    },
+    "deliveryLocked": {
+      "title": "{host} için teslim kodu kilitlendi",
+      "body": "{host} raporunun teslim kodu {attempts} kez yanlış girildi ve artık çalışmıyor. Mühürlü raporun kendisine dokunulmadı. Test sayfasından yeni bir kod isteyin: yeni bir bağlantıyla gelir, bu yüzden eski bağlantı kimsenin işine yaramaz. Yanlış kodları siz girmediyseniz eski bağlantı başka birinde. Kod ve parolanız olmadan hiçbir şey açamazlardı."
+    },
+    "reportKeyNeeded": {
+      "title": "Bir rapor parolası belirleyin",
+      "body": "{host} değerlendirmesi tamamlandı. Bir rapor parolası belirleyin, rapor hemen yeni anahtarınızla mühürlenir."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Bu test, kötüye kullanım masamızın incelemesi için duraklatıldı. Beklerken blokesini korur ve ücretlendirilmez.",
+      "parked": "Bu test, alan adı için yeni bir sahiplik kanıtı bekliyor. Sıradaki yerini 7 gün korur.",
+      "blockedKey": "Bu test henüz başlayamaz: hesabınızda rapor parolası yok ve raporun bununla mühürlenmesi gerekiyor. Bir parola belirleyin, test kendiliğinden başlar. Parola olmazsa 7 gün sonra ücretsiz olarak iptal edilir.",
+      "blockedProof": "Alan adının sahiplik kanıtını şu an kontrol edemedik ve denemeye devam ediyoruz. Test yerini korur ve kontrol yeniden çalıştığında başlar.",
+      "waiting": "Bir çalışanı bekliyor.",
+      "place": "Sırada {total} içinde {position}. sırada.",
+      "offline": "{place} Tahmini başlangıç: tarayıcı çevrimdışıyken bilinmiyor. Yeriniz korunur.",
+      "soon": "{place} Tahmini başlangıç: çalışan devraldığı anda, genellikle bir dakika içinde.",
+      "eta": "{place} Tahmini başlangıç: {eta} içinde."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# dakika} other {# dakika}}",
+      "hour": "{value, plural, one {# saat} other {# saat}}",
+      "day": "{value, plural, one {# gün} other {# gün}}",
+      "minuteRange": "{low} ile {value, plural, one {# dakika} other {# dakika}}",
+      "hourRange": "{low} ile {value, plural, one {# saat} other {# saat}}",
+      "dayRange": "{low} ile {value, plural, one {# gün} other {# gün}}",
+      "range": "{low} ile {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Alan adı artık hesabınız için doğrulanmış değil.",
+      "expired": "Alan adının sahiplik kanıtının süresi doldu. Önce alan adını yeniden doğrulayın.",
+      "hold": "Hesabınız veya bu alan adı kötüye kullanım masamız tarafından inceleniyor, bu yüzden inceleme kapanana kadar yeni bir test başlayamaz.",
+      "key": "Hesabınızda rapor parolası yok, bu yüzden raporu mühürleyecek bir şey yok. Önce bir parola belirleyin.",
+      "deletion": "Hesabınız silinmek üzere planlandı. Önce Hesap sayfanızda silme işlemini iptal edin.",
+      "balance": "Bu ödemenin kredisi, bu test sıraya alınmadan önce başka bir test için kullanıldı.",
+      "refunded": "Ödeme, test sıraya alınmadan önce iade edildi.",
+      "error": "Sıraya alınırken bizim tarafımızda bir sorun oluştu."
+    },
+    "testFallback": "test"
+  },
+  "tax": {
+    "vat": "{subtotal} artı {tax} KDV",
+    "reverseCharge": "{subtotal}, KDV sorumlu sıfatıyla alıcı tarafından beyan edilir",
+    "none": "{subtotal}, KDV alınmadı"
+  },
+  "report": {
+    "untitledFinding": "Başlıksız bulgu",
+    "endpointMissing": "Uç nokta kaydedilmedi",
+    "statusMissing": "durum kaydedilmedi",
+    "noFindings": "Bu test için hiçbir bulgu kaydedilmedi.",
+    "threshold": "%{pct} eşiği",
+    "noBriefings": "Hiçbir ilerleme güncellemesi yayımlanmadı.",
+    "htmlTitle": "Mühürlü değerlendirme raporu | {host}",
+    "brand": "hackmywebsite.ai / demo rapor",
+    "runLine": "Test {runId}",
+    "price": "Fiyat",
+    "charged": "Tahsil edilen",
+    "findings": "Bulgular",
+    "progressUpdates": "İlerleme güncellemeleri",
+    "demoNote": "Yerel önizlemeden, simüle bulgulardan yazılmış demo rapor. Rapor anahtarınızla mühürlendi ve tarayıcınızda parolanızla şifresi çözüldü.",
+    "findingsHint": "Testin sonundaki anlık görüntü",
+    "progressHint": "Test sırasında yayımlandı",
+    "foot": "hackmywebsite.ai yerel önizlemesi tarafından oluşturuldu. Gerçek bir değerlendirme raporu çalışan tarafından yazılır ve mühürlenir, her bulgunun kanıtını içerir."
+  }
+}

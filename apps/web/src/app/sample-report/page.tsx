@@ -16,20 +16,22 @@ import {
   severityCounts,
   type SampleFinding,
 } from "@/lib/sample-report";
+import { getI18n, getT } from "@/i18n/server";
+import type { Translate } from "@/i18n/translator";
 
-export const metadata: Metadata = {
-  title: "Sample report | hackmywebsite.ai",
-  description:
-    "A real hackmywebsite.ai report from a run against PixelDrop, a test app built to be insecure. Every finding with proof, plain-language risk and the fix.",
-  alternates: { canonical: "/sample-report" },
-};
+const fid = (id: string) => id.replace("-", "");
 
-function SeverityBadge({ finding }: { finding: SampleFinding }) {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT("sampleReport");
+  return { title: t("metaTitle"), description: t("metaDescription"), alternates: { canonical: "/sample-report" } };
+}
+
+function SeverityBadge({ finding, t }: { finding: SampleFinding; t: Translate }) {
   const style = SEVERITY_STYLE[finding.severity];
   return (
     <span className={SEVERITY_CHIP}>
       <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
-      {style.label}
+      {t(`severity.${finding.severity}`)}
     </span>
   );
 }
@@ -44,7 +46,8 @@ function SectionTitle({ label, title, lead }: { label: string; title: string; le
   );
 }
 
-export default function SampleReportPage() {
+export default async function SampleReportPage() {
+  const { t, f } = await getI18n("sampleReport");
   const counts = severityCounts();
   const total = SAMPLE_FINDINGS.length;
 
@@ -54,18 +57,18 @@ export default function SampleReportPage() {
 
       <section className="border-b border-slate-200 pb-16 pt-32 sm:pt-36">
         <div className="mx-auto max-w-4xl px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">Sample report</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
           <h1 className="mt-4 text-[clamp(1.9rem,4.6vw,3rem)] font-medium leading-[1.08] tracking-[-0.03em] text-slate-900">
-            {SAMPLE_META.target} security assessment
+            {t("title", { target: SAMPLE_META.target })}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-500">{SAMPLE_META.targetNote}</p>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-500">{t("data.meta.targetNote")}</p>
 
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[2px] border border-slate-200 bg-slate-200 sm:grid-cols-4">
             {[
-              ["Date", SAMPLE_META.date],
-              ["Run time", SAMPLE_META.duration],
-              ["Agents", String(SAMPLE_META.agents)],
-              ["Agent steps", String(SAMPLE_META.steps)],
+              [t("date"), t("data.meta.date")],
+              [t("runTime"), t("data.meta.duration")],
+              [t("agents"), f.number(SAMPLE_META.agents)],
+              [t("agentSteps"), f.number(SAMPLE_META.steps)],
             ].map(([label, value]) => (
               <div key={label} className="bg-white px-5 py-4">
                 <dt className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">{label}</dt>
@@ -77,9 +80,7 @@ export default function SampleReportPage() {
           <div className="mt-6 flex gap-3 rounded-[2px] border border-blue-200 bg-blue-50/60 p-4 text-sm leading-6 text-slate-700">
             <Icon name="info" size={20} className="mt-0.5 shrink-0 text-blue-700" />
             <p>
-              This is a real report, shortened for the web. The target is a lab app we built to be
-              insecure, so there is no real customer data in it. Passwords, tokens and working attack
-              strings are left out on purpose.
+              {t("disclaimer")}
             </p>
           </div>
         </div>
@@ -90,10 +91,10 @@ export default function SampleReportPage() {
           <div className="rounded-[2px] border border-slate-200 p-7 sm:p-9">
             <span className={SEVERITY_CHIP}>
               <span className={`h-1.5 w-1.5 rounded-full ${SEVERITY_STYLE.critical.dot}`} />
-              Verdict
+              {t("verdict")}
             </span>
-            <h2 className="mt-5 text-2xl font-semibold tracking-tight text-slate-900">{SAMPLE_VERDICT.title}</h2>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">{SAMPLE_VERDICT.lede}</p>
+            <h2 className="mt-5 text-2xl font-semibold tracking-tight text-slate-900">{t("data.verdict.title")}</h2>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">{t("data.verdict.lede")}</p>
 
             <div className="mt-8">
               <div className="flex h-2.5 overflow-hidden rounded-[2px] bg-slate-100">
@@ -111,22 +112,21 @@ export default function SampleReportPage() {
                 {counts.map(({ severity, count }) => (
                   <li key={severity} className="flex items-center gap-2">
                     <span className={`h-2 w-2 rounded-full ${SEVERITY_STYLE[severity].dot}`} />
-                    <span className="font-medium text-slate-900">{count}</span> {SEVERITY_STYLE[severity].label}
+                    <span className="font-medium text-slate-900">{count}</span> {t(`severity.${severity}`)}
                   </li>
                 ))}
               </ul>
               <p className="mt-4 text-xs leading-5 text-slate-400">
-                The agents logged {SAMPLE_META.rawFindings} raw findings. Duplicates were merged and every
-                claim was checked against the evidence, which left {total} report items.
+                {t("rawNote", { raw: SAMPLE_META.rawFindings, total })}
               </p>
             </div>
 
             <div className="mt-8 rounded-[2px] bg-slate-50 p-5">
               <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
                 <Icon name="flag" size={18} className="text-blue-700" />
-                {SAMPLE_VERDICT.nextTitle}
+                {t("data.verdict.nextTitle")}
               </p>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{SAMPLE_VERDICT.nextText}</p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{t("data.verdict.nextText")}</p>
             </div>
           </div>
         </div>
@@ -135,9 +135,9 @@ export default function SampleReportPage() {
       <section className="border-b border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-6">
           <SectionTitle
-            label="Findings"
-            title="What we found"
-            lead="Each finding says where it is, what we saw, why it matters and how to fix it. Confirmed means the agents proved it with a real request and response. Suspected means the signs are there but the proof is not complete."
+            label={t("findingsLabel")}
+            title={t("findingsTitle")}
+            lead={t("findingsLead")}
           />
           <div className="mt-10 space-y-3">
             {SAMPLE_FINDINGS.map((finding, index) => (
@@ -151,17 +151,17 @@ export default function SampleReportPage() {
                   <FindingIcon title={finding.title} endpoint={finding.where} />
                   <span className="flex-1">
                     <span className="flex flex-wrap items-center gap-2">
-                      <SeverityBadge finding={finding} />
+                      <SeverityBadge finding={finding} t={t} />
                       <span
                         className={`text-xs font-semibold uppercase tracking-[0.06em] ${
                           finding.status === "confirmed" ? "text-emerald-700" : "text-slate-400"
                         }`}
                       >
-                        {finding.status}
+                        {t(`status.${finding.status}`)}
                       </span>
                     </span>
-                    <span className="mt-2 block text-base font-medium text-slate-900">{finding.title}</span>
-                    <span className="mt-1 block font-mono text-[11px] text-slate-400">{finding.where}</span>
+                    <span className="mt-2 block text-base font-medium text-slate-900">{t(`data.findings.${fid(finding.id)}.title`)}</span>
+                    <span className="mt-1 block font-mono text-[11px] text-slate-400">{t(`data.findings.${fid(finding.id)}.where`)}</span>
                   </span>
                   <Icon
                     name="add"
@@ -171,21 +171,21 @@ export default function SampleReportPage() {
                 </summary>
                 <div className="grid gap-5 border-t border-slate-100 px-5 pb-6 pt-5 text-sm leading-6 sm:grid-cols-3">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">What we saw</p>
-                    <p className="mt-2 text-slate-700">{finding.seen}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">{t("whatWeSaw")}</p>
+                    <p className="mt-2 text-slate-700">{t(`data.findings.${fid(finding.id)}.seen`)}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">Why it matters</p>
-                    <p className="mt-2 text-slate-700">{finding.risk ?? "Small on its own, but it helps an attacker find the bigger holes."}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">{t("whyItMatters")}</p>
+                    <p className="mt-2 text-slate-700">{finding.risk ? t(`data.findings.${fid(finding.id)}.risk`) : t("defaultRisk")}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">How to fix</p>
-                    <p className="mt-2 text-slate-700">{finding.fix}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("howToFix")}</p>
+                    <p className="mt-2 text-slate-700">{t(`data.findings.${fid(finding.id)}.fix`)}</p>
                   </div>
                   {finding.id === SAMPLE_PROOF.findingId ? (
                     <div className="sm:col-span-3">
                       <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">
-                        Proof, signed in as the demo viewer account
+                        {t("proof")}
                       </p>
                       <div className="mt-2 grid gap-3 sm:grid-cols-2">
                         <pre className="overflow-x-auto rounded-[2px] bg-slate-900 p-4 font-mono text-[11px] leading-6 text-slate-200">
@@ -207,23 +207,23 @@ export default function SampleReportPage() {
       <section className="border-b border-slate-200 bg-slate-50 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-6">
           <SectionTitle
-            label="Fix plan"
-            title="What to do, in order"
-            lead="The report turns the findings into a plan. The top of the list closes the paths that lead to a full takeover."
+            label={t("planLabel")}
+            title={t("planTitle")}
+            lead={t("planLead")}
           />
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {SAMPLE_PLAN.map((column) => (
+            {SAMPLE_PLAN.map((column, columnIndex) => (
               <div key={column.when} className="rounded-[2px] border border-slate-200 bg-white p-6">
-                <h3 className="text-base font-semibold text-slate-900">{column.when}</h3>
+                <h3 className="text-base font-semibold text-slate-900">{t(`data.plan.${columnIndex}.when`)}</h3>
                 <ol className="mt-4 space-y-3">
                   {column.items.map((item, index) => (
                     <li key={item.title} className="flex gap-3 text-sm leading-6 text-slate-700">
                       <span className="font-mono text-[10px] leading-6 text-slate-400">0{index + 1}</span>
                       <span className="flex-1">
-                        {item.title}
+                        {t(`data.plan.${columnIndex}.items.${index}`)}
                         {item.effort ? (
                           <span className="block text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">
-                            {item.effort} effort
+                            {t(`effort.${item.effort}`)}
                           </span>
                         ) : null}
                       </span>
@@ -239,17 +239,17 @@ export default function SampleReportPage() {
       <section className="border-b border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-6">
           <SectionTitle
-            label="What held up"
-            title="What is already done well"
-            lead="A good report also tells you what you can stop worrying about. These checks were tried and passed."
+            label={t("heldLabel")}
+            title={t("heldTitle")}
+            lead={t("heldLead")}
           />
           <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-            {SAMPLE_HELD_UP.map((item) => (
+            {SAMPLE_HELD_UP.map((item, index) => (
               <li key={item.title} className="flex gap-3 rounded-[2px] border border-slate-200 p-4">
                 <Icon name="check_circle" size={20} className="mt-0.5 shrink-0 text-emerald-600" />
                 <span>
-                  <span className="block text-sm font-medium text-slate-900">{item.title}</span>
-                  <span className="mt-1 block font-mono text-[11px] text-slate-400">{item.proof}</span>
+                  <span className="block text-sm font-medium text-slate-900">{t(`data.heldUp.${index}.title`)}</span>
+                  <span className="mt-1 block font-mono text-[11px] text-slate-400">{t(`data.heldUp.${index}.proof`)}</span>
                 </span>
               </li>
             ))}
@@ -259,12 +259,12 @@ export default function SampleReportPage() {
 
       <section className="border-b border-slate-200 py-16">
         <div className="mx-auto max-w-4xl px-6">
-          <SectionTitle label="Limits" title="What this report does not cover" />
+          <SectionTitle label={t("limitsLabel")} title={t("limitsTitle")} />
           <ul className="mt-8 grid gap-6 sm:grid-cols-3">
-            {SAMPLE_LIMITS.map((item) => (
+            {SAMPLE_LIMITS.map((item, index) => (
               <li key={item.title}>
-                <p className="text-sm font-semibold text-slate-900">{item.title}</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
+                <p className="text-sm font-semibold text-slate-900">{t(`data.limits.${index}.title`)}</p>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{t(`data.limits.${index}.text`)}</p>
               </li>
             ))}
           </ul>
@@ -274,16 +274,16 @@ export default function SampleReportPage() {
       <section className="bg-slate-900 py-20 text-white">
         <div className="mx-auto flex max-w-4xl flex-col gap-8 px-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="max-w-lg text-3xl font-semibold tracking-tight">Want this for your own site?</h2>
+            <h2 className="max-w-lg text-3xl font-semibold tracking-tight">{t("ctaTitle")}</h2>
             <p className="mt-4 max-w-md text-base leading-7 text-slate-400">
-              Your report is sealed to your key, so only you can open it.
+              {t("ctaText")}
             </p>
           </div>
           <Link
             className="rounded-[2px] bg-linear-to-r from-white to-blue-100 px-6 py-3.5 text-sm font-medium text-slate-900 hover:to-blue-200"
             href="/start"
           >
-            Start an assessment
+            {t("ctaButton")}
           </Link>
         </div>
       </section>

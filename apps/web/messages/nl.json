@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Zie je verkeer van ons? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai test alleen websites voor eigenaren die hebben aangetoond dat het domein van hen is. Duikt onze scanner onverwacht op in je logs? Meld het hier en we stoppen de test.",
+    "principles": {
+      "ownership": {
+        "title": "Alleen met bewijs van eigendom",
+        "text": "We testen een domein pas nadat de eigenaar heeft aangetoond dat het van hem is: met een DNS-record, een bestand op de site, een metatag, een code naar een functioneel mailadres op het domein of een ondertekende machtiging. We controleren dit opnieuw als de test start en bewaren dat bewijs bij elke test."
+      },
+      "disruption": {
+        "title": "Geen verstoring",
+        "text": "Onze regels voor elke test: geen denial-of-service, geen volumetests en niets dat gegevens wijzigt zonder uitdrukkelijke toestemming van de eigenaar."
+      },
+      "source": {
+        "title": "Eén herkenbare bron",
+        "text": "Tests lopen via de adressen op deze pagina, zodat je ons kunt herkennen, toestaan of blokkeren."
+      }
+    },
+    "include": {
+      "ip": "Het bron-IP-adres dat je zag",
+      "time": "Het tijdstip, met de tijdzone",
+      "host": "De host of URL die werd benaderd",
+      "log": "Een of twee logregels, als je die kunt delen"
+    },
+    "eyebrow": "Misbruikmeldingen",
+    "title": "Zie je verkeer van hackmywebsite.ai?",
+    "intro": "We testen websites voor hun eigenaren, op hun verzoek. Duikt onze scanner op in je logs en had je dat niet verwacht? Laat het ons weten. We kunnen een test direct laten stoppen, die eindigt dan binnen ongeveer tien minuten, en we vertellen je onder welke machtiging hij liep.",
+    "whatToSend": "Wat je ons stuurt",
+    "whatNext": "Wat er daarna gebeurt",
+    "step1": "We bevestigen je bericht. Ons doel is binnen een uur.",
+    "step2": "We stoppen de betreffende test, of houden hem tegen voordat hij start, terwijl we het uitzoeken.",
+    "step3": "We sturen je de machtiging voor die host en het tijdvenster van de test, of we bevestigen dat het verkeer niet van ons was.",
+    "howWeWork": "Hoe we werken",
+    "addresses": "Onze scanneradressen",
+    "rangesIntro": "Testverkeer komt alleen uit deze reeksen. Heb jij de test besteld? Sta ze dan toe in je firewall of WAF, zodat de test niet wordt afgebroken.",
+    "range": "Reeks",
+    "reverseDns": "Reverse DNS",
+    "region": "Regio",
+    "notSet": "niet ingesteld",
+    "noRanges": "Onze vaste scannerreeks wordt op deze pagina gepubliceerd voordat de eerste echte test start.",
+    "ordered": "Heb jij deze test besteld?",
+    "orderedText": "Volg de test live in het portaal. Je ziet wat de agents doen en wanneer het rapport verzegeld is.",
+    "openPortal": "Open het portaal"
+  },
+  "languagePicker": {
+    "label": "Taal: {language}",
+    "list": "Kies een taal",
+    "search": "Zoek een taal",
+    "none": "Geen taal gevonden"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Beveiligingstests tegen een vaste prijs van een site die van jou is, uitgevoerd door gespecialiseerde agents. Je krijgt onderbouwde bevindingen en een verzegeld rapport dat alleen jij kunt openen.",
+    "ogDescription": "Beveiligingstests door agents tegen een vaste prijs per pakket, met gecontroleerd eigendom en een verzegeld rapport dat je ontvangt met een code die 48 uur geldig is."
+  },
+  "footer": {
+    "tagline": "Alleen geautoriseerde tests. Eigendom wordt gecontroleerd voordat een test start.",
+    "pricing": "Prijzen",
+    "start": "Starten",
+    "signIn": "Inloggen",
+    "reportAbuse": "Misbruik melden",
+    "contact": "Contact"
+  },
+  "siteHeader": {
+    "sampleReport": "Voorbeeldrapport",
+    "pricing": "Prijzen",
+    "signIn": "Inloggen",
+    "start": "Starten"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "dashboard",
+        "assessments": "tests",
+        "domains": "domeinen",
+        "wallet": "saldo",
+        "reportKey": "rapportsleutel",
+        "notifications": "meldingen",
+        "account": "account"
+      },
+      "admin": "Beheer",
+      "onYourSide": "Wij staan aan jouw kant",
+      "onYourSideBody": "We testen alleen wat aantoonbaar van jou is, en alleen jij kunt het rapport openen.",
+      "sampleReport": "Zo ziet een rapport eruit",
+      "questions": "Vragen? {email}",
+      "signOut": "Uitloggen",
+      "authorizedOnly": "Alleen geautoriseerde tests",
+      "notifications": "Meldingen",
+      "new": "Nieuw"
+    },
+    "notifications": {
+      "eyebrow": "Meldingen",
+      "title": "Wat er veranderd is.",
+      "intro": "Updates over de wachtrij, voortgangsupdates en meldingen over rapporten. De belangrijkste berichten gaan ook naar het e-mailadres van je account. Een leveringscode wordt hier nooit getoond: die komt alleen per e-mail.",
+      "markAllRead": "Alles als gelezen markeren",
+      "explainer": {
+        "title": "Waarover we je informeren",
+        "queuedTitle": "In de wachtrij",
+        "queuedText": "Je plek in de wachtrij en een verwachte start, zodra je een test in de wachtrij zet.",
+        "startedTitle": "Test gestart",
+        "startedText": "Een worker heeft je test opgepakt. Vanaf dat moment kun je de swarm live volgen.",
+        "progressTitle": "Voortgangsupdate klaar",
+        "progressText": "Een korte, voorlopige update telkens als het budget een drempel passeert.",
+        "reportTitle": "Rapport klaar",
+        "reportText": "Je verzegelde rapport staat klaar. De code om het te openen (48 uur geldig) komt per e-mail.",
+        "note": "Je hoort ook van ons als een test mislukt, eindigt zonder bruikbaar resultaat of wordt geannuleerd, en als hij niet kan starten omdat een domein opnieuw geverifieerd moet worden of er geen rapportwachtwoordzin is."
+      },
+      "emptyTitle": "Nog niets",
+      "emptyText": "We laten het je weten als een test start of als er een voortgangsupdate klaarstaat."
+    },
+    "reportKey": {
+      "eyebrow": "Toegang tot rapporten",
+      "title": "Je rapportsleutel.",
+      "intro": "Elk eindrapport wordt met deze sleutel versleuteld voordat het portaal het opslaat, en alleen in jouw browser ontsleuteld. Het portaal bewaart het verzegelde rapport en je sleutel in vergrendelde vorm. Je wachtwoordzin bewaart het niet.",
+      "explainer": {
+        "title": "Waarom een wachtwoordzin, en wat die beschermt",
+        "makeTitle": "Je browser maakt de sleutel",
+        "makeText": "Op dit apparaat wordt een sleutelpaar gemaakt. De privéhelft verlaat het apparaat nooit onversleuteld.",
+        "lockTitle": "Vergrendeld met je wachtwoordzin",
+        "lockText": "Voordat de privésleutel wordt opgeslagen, wordt hij versleuteld met een wachtwoordzin die alleen jij kent.",
+        "staffTitle": "Medewerkers kunnen het rapport niet openen",
+        "staffText": "Het eindrapport is verzegeld met jouw sleutel. Medewerkers en support kunnen het verzegelde bestand verwerken, maar niet lezen.",
+        "note": "Het verzegelde rapport is het volledige rapport met het bewijs. De korte live bevindingen en voortgangsupdates op een testpagina zijn niet verzegeld: het portaal slaat die op om ze aan je te tonen. Een wachtwoordzin kan niet worden hersteld. Raak je hem kwijt, dan blijven rapporten die met deze sleutel verzegeld zijn dicht, en kun je de sleutel vervangen voor toekomstige rapporten."
+      },
+      "dashboard": "Dashboard",
+      "assessments": "Tests",
+      "setup": {
+        "strengthEmpty": "Minstens 12 tekens. Een paar woorden die niets met elkaar te maken hebben, werken het best.",
+        "placeholderFirst": "Minstens 12 tekens",
+        "placeholderSecond": "Dezelfde wachtwoordzin",
+        "noMatch": "De twee wachtwoordzinnen komen niet overeen.",
+        "noWebCrypto": "Deze browser ondersteunt geen WebCrypto. Gebruik een actuele browser via HTTPS.",
+        "alreadyConfigured": "Dit account heeft al een rapportsleutel ({keyId}), gemaakt in een ander tabblad of op een ander apparaat. De wachtwoordzin die je net intypte, is niet opgeslagen. Gebruik de wachtwoordzin van die sleutel, of vervang de sleutel hieronder.",
+        "couldNotSave": "De rapportsleutel kon niet worden opgeslagen.",
+        "couldNotCreate": "De rapportsleutel kon niet worden gemaakt.",
+        "createTitle": "Maak je rapportwachtwoordzin",
+        "createIntro": "De browser maakt een sleutelpaar. De privésleutel wordt met je wachtwoordzin versleuteld voordat hij dit apparaat verlaat. De server kan de versleutelde sleutel bewaren, maar kan geen rapport openen.",
+        "passphrase": "Wachtwoordzin",
+        "repeatPassphrase": "Herhaal de wachtwoordzin",
+        "noReset": "Een wachtwoordzin kan niet worden hersteld. Raak je hem kwijt, dan blijven rapporten die met deze sleutel verzegeld zijn dicht. Bewaar hem in een wachtwoordmanager en download na deze stap de herstelkit: met de kit en de wachtwoordzin open je een rapport op elk apparaat.",
+        "generating": "Sleutel wordt gemaakt...",
+        "create": "Rapportsleutel maken",
+        "readyTitle": "Rapportsleutel is klaar",
+        "readyText": "Nieuwe eindrapporten voor dit account worden met deze sleutel verzegeld. Bewaar je wachtwoordzin goed. Wij kunnen hem niet herstellen.",
+        "keyId": "sleutel-id {keyId}",
+        "created": "Gemaakt op {date} · {count, plural, one {# rapport} other {# rapporten}} mee verzegeld",
+        "downloadKit": "Herstelkit downloaden",
+        "kitText": "De herstelkit bevat de versleutelde privésleutel en de instellingen ervan. Je wachtwoordzin zit er niet in. Met de kit en de wachtwoordzin open je een rapport op een apparaat waar je niet bent ingelogd. Bewaar die twee apart van elkaar.",
+        "earlierTitle": "Eerdere sleutels",
+        "earlierText": "Rapporten die met een eerdere sleutel zijn verzegeld, openen nog steeds met de wachtwoordzin van die sleutel. Met deze sleutels wordt niets meer verzegeld.",
+        "replaced": "Vervangen op {date} · {count, plural, one {# rapport} other {# rapporten}} mee verzegeld",
+        "kitFor": "Kit voor {keyId}",
+        "wasReplaced": "De rapportsleutel is vervangen. Nieuwe rapporten worden verzegeld met {newKeyId}. Eerder verzegelde rapporten blijven verzegeld met {oldKeyId} en openen met de wachtwoordzin daarvan. Download nu de nieuwe herstelkit.",
+        "kitCurrent": "Deze kit hoort bij je huidige sleutel ({keyId}).",
+        "kitEarlier": "Deze kit hoort bij een eerdere sleutel van dit account ({keyId}).",
+        "kitOther": "Deze kit is voor sleutel {keyId}, en dat is geen sleutel van dit account.",
+        "fileUnreadable": "Dat bestand kon niet worden gelezen.",
+        "typeToCheck": "Typ de wachtwoordzin die je wilt controleren.",
+        "checkOk": "Klopt. Deze wachtwoordzin opent sleutel {keyId}.",
+        "checkWrong": "Dat is niet de wachtwoordzin van sleutel {keyId}.",
+        "checkFailed": "De controle kon in deze browser niet worden uitgevoerd.",
+        "checkTitle": "Controleer je wachtwoordzin of een herstelkit",
+        "checkIntro": "Zorg dat je de wachtwoordzin nog weet voordat je hem nodig hebt. De controle gebeurt in deze browser: er wordt niets verstuurd en een herstelkitbestand wordt niet geüpload.",
+        "checkPassphrase": "Te controleren wachtwoordzin",
+        "checkKit": "Te controleren herstelkit (optioneel)",
+        "checking": "Bezig met controleren...",
+        "checkButton": "Wachtwoordzin controleren",
+        "tickBox": "Vink het vakje aan om te bevestigen dat je begrijpt wat er gebeurt met de rapporten die met de huidige sleutel zijn verzegeld.",
+        "couldNotReplace": "De rapportsleutel kon niet worden vervangen.",
+        "replaceTitle": "Wachtwoordzin kwijt? Vervang de rapportsleutel",
+        "replaceText1": "Een nieuwe sleutel met een nieuwe wachtwoordzin neemt het over voor elk rapport vanaf nu. De huidige sleutel ({keyId}) wordt buiten gebruik gesteld en blijft vermeld onder eerdere sleutels.",
+        "replaceText2": "Rapporten die al met de huidige sleutel zijn verzegeld ({count}), gaan niet mee naar de nieuwe sleutel. Ze openen alleen met de wachtwoordzin van de huidige sleutel. Is die wachtwoordzin kwijt, dan blijven die rapporten dicht: niemand kan hem herstellen, wij ook niet.",
+        "activeRuns": "Je hebt {count, plural, one {# test} other {# tests}} in de wachtrij of in uitvoering. Hun rapporten worden verzegeld met de sleutel die actueel is als de test klaar is.",
+        "newPassphrase": "Nieuwe wachtwoordzin",
+        "repeatNewPassphrase": "Herhaal de nieuwe wachtwoordzin",
+        "understand": "Ik begrijp dat rapporten die met de huidige sleutel zijn verzegeld, niet met de nieuwe wachtwoordzin kunnen worden geopend.",
+        "replaceButton": "Rapportsleutel vervangen",
+        "strength": {
+          "label": {
+            "0": "Te zwak",
+            "1": "Voldoende",
+            "2": "Goed",
+            "3": "Sterk"
+          },
+          "hint": {
+            "short": "Gebruik minstens 12 tekens. Een langere zin is beter.",
+            "repetitive": "Te veel herhaling. Gebruik meerdere verschillende woorden.",
+            "pattern": "Dit herhaalt één kort patroon. Gebruik meerdere verschillende woorden.",
+            "guessable": "Te makkelijk te raden. Gebruik een paar losse woorden in plaats van een gangbaar woord met cijfers.",
+            "sequence": "Dit is een toetsenbord- of telreeks. Gebruik meerdere verschillende woorden.",
+            "more": "Voeg meer tekens of nog een woord toe.",
+            "acceptable": "Dit volstaat. Nog één woord maakt hem veel sterker.",
+            "good": "Een goede lengte. Bewaar hem in een wachtwoordmanager.",
+            "strong": "Een sterke wachtwoordzin. Bewaar hem in een wachtwoordmanager."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "We hebben een bevestigingslink naar het nieuwe adres gemaild. Open die om te bevestigen dat het adres van jou is.",
+        "emailCancelled": "De wijziging van je inlogadres is geannuleerd. Er is niets gewijzigd.",
+        "deleteRequested": "Je account staat gepland voor verwijdering. We hebben de datum naar je adres gemaild.",
+        "deleteCancelled": "De verwijdering is geannuleerd. Je account blijft zoals het is."
+      },
+      "errors": {
+        "emailInvalid": "Vul een geldig e-mailadres in.",
+        "emailSame": "Dat is al het inlogadres van je account.",
+        "emailStaffAccount": "Dit is een medewerkersaccount. Het adres volgt de medewerkerslijsten en wordt hier niet gewijzigd.",
+        "emailLimit": "Er zijn de afgelopen 24 uur te veel adreswijzigingen aangevraagd. Probeer het morgen opnieuw.",
+        "emailNoAddress": "Je account heeft geen adres om te wijzigen.",
+        "emailUndeliverable": "We sturen geen mail naar dat adres: eerdere mail kwam terug of werd als ongewenst gemeld. Kies een ander adres.",
+        "emailNone": "Er is geen adreswijziging om te annuleren.",
+        "emailClosing": "Je account staat gepland voor verwijdering, dus het adres wordt niet gewijzigd. Annuleer eerst de verwijdering.",
+        "deleteConfirm": "Vink eerst het vakje aan.",
+        "deleteStaffAccount": "Dit is een medewerkersaccount. Het wordt van de medewerkerslijsten gehaald, niet hier verwijderd.",
+        "deleteFailed": "De verwijdering kon niet worden gepland. Probeer het zo opnieuw.",
+        "deleteNone": "Er is geen verwijdering om te annuleren."
+      },
+      "waiting": {
+        "newTitle": "Wachten op je nieuwe adres",
+        "newText": "We hebben een bevestigingslink gemaild naar {newEmail}. Open die om te bevestigen dat het adres van jou is. De link werkt {hours} uur.",
+        "oldTitle": "Wachten op je huidige adres",
+        "oldText": "Onze medewerkers hebben een wijziging naar {newEmail} vastgelegd, en het nieuwe adres is bevestigd. Bevestig de wijziging via de link die we naar {oldEmail} hebben gemaild.",
+        "bothTitle": "Wachten op beide adressen",
+        "bothText": "Onze medewerkers hebben een wijziging naar {newEmail} vastgelegd. Bevestig die via de link die we naar {oldEmail} hebben gemaild, en bevestig het nieuwe adres via de link die we daarheen hebben gemaild.",
+        "readyTitle": "Wachten op onze medewerkers",
+        "readyText": "Beide adressen zijn bevestigd. Onze medewerkers voeren de wijziging nu door. Je krijgt een mail op beide adressen als het klaar is."
+      },
+      "eyebrow": "Account",
+      "title": "Je account.",
+      "intro": "Het adres waarmee je inlogt, waar inloglinks, meldingen en rapportcodes naartoe gaan, en het verwijderen van je account.",
+      "signInAddress": "Inlogadres",
+      "youSignInWith": "Je logt in met",
+      "closingAddress": "Je account staat gepland voor verwijdering, dus het adres wordt niet gewijzigd. Annuleer hieronder de verwijdering om het te wijzigen.",
+      "lapsesOn": "Als het niet wordt afgerond, vervalt het verzoek op {date}.",
+      "cancelChange": "Wijziging annuleren",
+      "lapsed": "Je verzoek om het adres te wijzigen in {newEmail} is vervallen voordat het werd afgerond. Vraag het hieronder opnieuw aan als je de wijziging nog nodig hebt.",
+      "useAnother": "Gebruik liever een ander adres",
+      "newAddress": "Nieuw inlogadres",
+      "sendLink": "Bevestigingslink sturen",
+      "rules": {
+        "link": "We mailen een link naar het nieuwe adres. Door die te openen en op Bevestigen te drukken, laat je zien dat het adres van jou is. De link werkt {hours} uur.",
+        "replaces": "Een nieuw adres vervangt de wijziging die je eerder hebt aangevraagd, en de link daarvan werkt dan niet meer.",
+        "staff": "Daarna voeren onze medewerkers de wijziging door. Tot die tijd verandert er niets en log je in zoals altijd.",
+        "sessions": "Als het klaar is, worden alle sessies van je account beëindigd en log je opnieuw in met het nieuwe adres. Je saldo, domeinen, tests, rapporten en facturen blijven bij het account.",
+        "invoices": "Facturen die al zijn uitgegeven, veranderen niet. Je volgende opwaardering gebruikt de factuurgegevens die je bij het afrekenen invult."
+      },
+      "deleteTitle": "Account verwijderen",
+      "completing": "Je account wordt nu verwijderd.",
+      "scheduled": "Je account staat gepland voor verwijdering op {date}. Log daarvoor in om te annuleren.",
+      "untilThen": "Tot die tijd wordt er niets verwijderd, en zijn nieuwe tests en opwaarderingen gepauzeerd. Onze medewerkers controleren openstaande tests, misbruikzaken en facturen, en beslissen over tegoed dat je niet hebt gebruikt. Download vóór die datum de rapporten die je wilt bewaren.",
+      "cancelDeletion": "Verwijdering annuleren",
+      "deletedAfter": "Je account wordt {days} dagen na je verzoek verwijderd. Tot die tijd wordt er niets verwijderd en kun je hier annuleren.",
+      "beforeDeletion": "Voor de verwijdering controleren onze medewerkers openstaande tests, misbruikzaken en facturen, en beslissen ze over tegoed dat je niet hebt gebruikt: gekocht tegoed van {amount} of meer gaat terug naar je kaart als er geen misbruikzaak openstaat, anders vervalt het.",
+      "deleted": "Verwijderd: je domeinen, tests, rapporten en rapportsleutels, en de persoonsgegevens van je account. Download eerst de rapporten die je wilt bewaren.",
+      "kept": "Bewaard: facturen, creditnota’s en het grootboek {taxYears} jaar voor de belastingwet, en beveiligingsgegevens zoals eigendomsbewijzen en machtigingen voor tests {securityYears} jaar.",
+      "confirmDelete": "Ik wil dat mijn account wordt verwijderd."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Vul een bedrag in van minstens €50.",
+        "max": "Eén opwaardering kan maximaal €100,000 zijn.",
+        "rate": "Te veel pogingen om op te waarderen. Probeer het over een paar minuten opnieuw.",
+        "payments": "Betalen is op dit moment niet mogelijk. Er is niets afgeschreven.",
+        "checkout": "We konden het afrekenen niet starten. Er is niets afgeschreven. Probeer het zo opnieuw.",
+        "deletion": "Je account staat gepland voor verwijdering, dus er kan geen tegoed worden toegevoegd. Annuleer de verwijdering op je accountpagina om tegoed toe te voegen.",
+        "generic": "Dat is niet gelukt. Er is niets afgeschreven."
+      },
+      "banner": {
+        "added": "Saldo toegevoegd. Je kunt nu een test starten.",
+        "cancelled": "Afrekenen geannuleerd. Er is niets afgeschreven.",
+        "stillWaiting": "We wachten nog op de bevestiging van deze betaling door de betaalprovider. Je krijgt een melding zodra het saldo is toegevoegd. Daarvoor wordt er niets toegevoegd.",
+        "confirming": "We bevestigen je betaling bij de betaalprovider. Deze pagina ververst vanzelf.",
+        "failed": "Deze betaling is niet afgerond. Er is niets aan je saldo toegevoegd."
+      },
+      "providerDev": "Testbetalingen staan aan.",
+      "providerStripe": "Veilig afrekenen via Stripe.",
+      "providerNone": "Betalen is op dit moment niet mogelijk.",
+      "eyebrow": "Saldo",
+      "title": "Je saldo.",
+      "intro": "Waardeer je saldo op en start je tests daarvan, elk tegen de vaste prijs. Op je saldo staat ook wat terugkomt: tegoed van een schoon resultaat en wat een gestopte of gedeeltelijke test niet heeft gebruikt. Dekt je saldo een prijs niet, dan betaal je die test bij het afrekenen. Bij elk tegoed hieronder staat de vervaldatum.",
+      "explainer": {
+        "title": "Waar je geld naartoe gaat",
+        "payTitle": "Betalen per test",
+        "payText": "Kies een pakket bij Nieuwe test. Dekt je saldo de prijs niet, dan betaal je die test bij het afrekenen, exclusief btw, en krijgt hij een eigen factuur.",
+        "holdTitle": "Reservering",
+        "holdText": "Als een test in de wachtrij komt, wordt de prijs van het pakket gereserveerd. Een test kan nooit meer kosten dan dat.",
+        "releaseTitle": "Vrijgave",
+        "releaseText": "Als de test eindigt, wordt de reservering vrijgegeven en het bedrag afgeschreven: de prijs voor een voltooide test, het gedane werk voor een gedeeltelijke test of een test die je hebt gestopt. Een test die aan onze kant mislukt, kost niets.",
+        "cleanTitle": "Schoon resultaat",
+        "cleanText": "Komt een test schoon terug, dan houden we het laagste van het bedrag en €50 en storten we de rest terug op je saldo. Een tegoed boven €250 wordt eerst door ons team gecontroleerd.",
+        "cleanRuleTitle": "Wat telt als schoon.",
+        "cleanRule": "De test wordt voltooid met een verzegeld rapport, de dekking is volledig, er is geen bevinding van niveau middel of hoger bevestigd en er wordt geen bevinding van niveau hoog of kritiek vermoed. Een bevinding met onbekende ernst telt als middel, en een met onbekende status als bevestigd.",
+        "topupTitle": "Opwaarderen.",
+        "topup": "Opwaarderen is optioneel: voeg tegoed toe vanaf €50, exclusief btw, en tests starten daarvan. Elke opwaardering kun je 42 dagen gebruiken. Wat er daarna nog van over is, vervalt.",
+        "expiryTitle": "Wanneer tegoed vervalt.",
+        "expiry": "Tegoed vervalt 42 dagen nadat het is toegevoegd, en een afschrijving gebruikt eerst het tegoed dat het eerst vervalt. Tegoed dat gereserveerd is voor een test in de wachtrij of in uitvoering, vervalt niet voordat die test is afgerekend. Wat er van de reservering terugkomt als de 42 dagen voorbij zijn, of binnen 7 dagen aflopen, blijft nog 7 dagen na het einde van de test geldig, en je krijgt een melding met die datum. Voor ander tegoed krijg je 12 dagen en 4 dagen voor het vervallen een herinnering."
+      },
+      "underReview": "Een tegoed van {amount} voor een schoon resultaat wordt door ons team gecontroleerd. Je krijgt een melding als er een besluit is.",
+      "availableNow": "Nu beschikbaar",
+      "balance": "Saldo {amount}",
+      "held": "Gereserveerd {amount}",
+      "choosePackage": "Kies een pakket",
+      "payWhenStart": "Een test start van je saldo als dat de prijs dekt. Anders betaal je hem bij het afrekenen.",
+      "topupOptional": "Opwaarderen, optioneel",
+      "vatNote": "Bedragen zijn exclusief btw. Waar btw van toepassing is, telt Stripe die op bij het afrekenen, en je saldo krijgt het bedrag dat je kiest.",
+      "add": "{amount} toevoegen",
+      "customAmount": "Ander bedrag (EUR)",
+      "customAmountVat": "Ander bedrag (EUR), exclusief btw",
+      "addBalance": "Saldo toevoegen",
+      "minimum": "Minimaal {amount}.",
+      "stripeInvoiceNote": "Stripe maakt voor elke betaling een factuur, voor een test of een opwaardering, te vinden onder Facturen. Een bedrijf kan bij het afrekenen zijn btw-nummer invullen.",
+      "creditLots": "Tegoeden",
+      "expiryLabel": "vervalt na 42 dagen",
+      "allUsed": "Al het tegoed is opgebruikt.",
+      "noLots": "Nog geen tegoeden.",
+      "left": "{amount} over",
+      "keptLot": "teruggekomen van een test, 7 dagen geldig vanaf dat moment",
+      "fromAmount": "van {amount}",
+      "expires": "vervalt {date}",
+      "pastDate": "over de datum sinds {date}",
+      "keptForRun": "bewaard voor je actieve test",
+      "daysLeft": "Nog {count, plural, one {# dag} other {# dagen}}",
+      "ledgerTitle": "Grootboek",
+      "entries": "{count, plural, one {# boeking} other {# boekingen}}, nieuwste eerst",
+      "noTransactions": "Nog geen transacties.",
+      "noEntriesPage": "Geen boekingen op deze pagina.",
+      "runFor": "test voor {host}",
+      "availableAfter": "beschikbaar daarna {amount}",
+      "ledgerPages": "Pagina’s van het grootboek",
+      "page": "Pagina {page} van {pages}",
+      "newer": "Nieuwer",
+      "older": "Ouder",
+      "questionsTitle": "Vragen over een afschrijving?",
+      "questionsBefore": "Elke betaling, opwaardering, reservering, vrijgave, afschrijving en terugbetaling staat in het grootboek, met een link naar de bijbehorende test. De bedragen tellen op tot wat beschikbaar is. Klopt er iets niet, mail dan naar",
+      "questionsAfter": "en we kijken het samen met je na.",
+      "paymentHistory": "Betaalgeschiedenis",
+      "noPayments": "Nog geen betalingen.",
+      "receipt": "Betaalbewijs",
+      "finishPayment": "Betaling afronden",
+      "invoicesTitle": "Facturen",
+      "invoicesIntro": "Stripe maakt een factuur voor elke kaartbetaling, één per test of opwaardering, en een creditnota voor elke terugbetaling naar je kaart. Het totaal is inclusief btw waar die van toepassing is; je saldo toont het bedrag zonder btw.",
+      "noInvoices": "Nog geen facturen.",
+      "viewInvoice": "Factuur {number} bekijken",
+      "view": "Bekijken",
+      "pdfInvoice": "PDF van factuur {number}",
+      "creditNote": "Creditnota, {date} · {tax}, terug naar je kaart",
+      "pdfCreditNote": "PDF van creditnota {number}",
+      "ledger": {
+        "paymentFor": "Betaling voor {test}",
+        "topupDev": "Opwaardering via de lokale testprovider",
+        "topup": "Opwaardering",
+        "hold": "Prijs gereserveerd voor een test",
+        "releaseGrace": "Reservering vrijgegeven: {amount} daarvan blijft geldig tot {date}",
+        "release": "Reservering vrijgegeven",
+        "chargeStopped": "Afgeschreven voor het werk dat is gedaan voordat de test werd gestopt",
+        "charge": "Afgeschreven voor de test",
+        "clean": "Schoon resultaat: bedrag teruggestort",
+        "expiry": "Ongebruikt tegoed vervallen na 42 dagen",
+        "refundDispute": "Afgeboekt vanwege een betwisting van de kaartbetaling",
+        "refundProvider": "Door de betaalprovider teruggestort op je kaart",
+        "refundRemoved": "Ongebruikt tegoed verwijderd",
+        "refund": "Teruggestort op je kaart",
+        "refundFailed": "Terugbetaling kon niet worden verstuurd: tegoed teruggezet",
+        "disputeWon": "Betwisting van de kaartbetaling in jouw voordeel afgesloten: tegoed teruggezet",
+        "adjustmentReason": "Correctie door support: {reason}",
+        "adjustment": "Correctie door support",
+        "payment": {
+          "partlyRefunded": "Betaald, deels terugbetaald",
+          "paid": "Betaald",
+          "refunded": "Terugbetaald",
+          "pending": "Nog niet betaald",
+          "cancelled": "Geannuleerd",
+          "expired": "Verlopen, niet betaald",
+          "notCompleted": "Niet afgerond"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Vul een bedrag in van minstens {min}.",
+        "errorMax": "Eén opwaardering mag hoogstens {max} zijn.",
+        "cleanText": "Komt een test schoon terug, dan houden we het laagste van de afschrijving en {keep} en schrijven we de rest terug op je saldo. Een tegoed boven {review} controleert ons team voordat het wordt toegevoegd.",
+        "topup": "Opwaarderen is optioneel: voeg tegoed toe vanaf {min}, exclusief btw, en tests starten daaruit. Elke opwaardering is 42 dagen bruikbaar. Wat er daarna van over is, vervalt."
+      },
+      "lotSource": {
+        "stripe": "Stripe",
+        "dev": "Dev",
+        "mock": "Test",
+        "clean_credit": "Tegoed bij schoon resultaat",
+        "refund_reversal": "Terugbetaling teruggedraaid",
+        "dispute_won": "Betwisting gewonnen",
+        "adjustment": "Correctie"
+      },
+      "entryKind": {
+        "TOPUP": "Opwaardering",
+        "HOLD": "Reservering",
+        "CHARGE": "Afschrijving",
+        "RELEASE": "Vrijgave",
+        "CLEAN_CREDIT": "Tegoed bij schoon resultaat",
+        "REFUND": "Terugbetaling",
+        "EXPIRY": "Verlopen",
+        "ADJUSTMENT": "Correctie"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Vul een domeinnaam in, bijvoorbeeld example.com.",
+        "invalid": "Dat is geen geldige domeinnaam. Vul hem in als example.com.",
+        "port": "Vul het domein in zonder poort. Tests gebruiken HTTPS op de standaardpoort.",
+        "ip": "IP-adressen worden niet geaccepteerd. Vul een domeinnaam in.",
+        "single-label": "Vul een volledige domeinnaam in, bijvoorbeeld example.com.",
+        "local": "Lokale en interne namen worden niet geaccepteerd. Vul een openbaar domein in.",
+        "suffix": "Dat is een publieke extensie die veel sites delen, geen eigen domein. Vul je eigen domein in.",
+        "government": "Domeinen van overheid en defensie worden niet geaccepteerd.",
+        "too-long": "Die hostnaam is te lang.",
+        "private": "Deze host verwijst naar een privé- of gereserveerd adres. Alleen sites op een openbaar adres kunnen worden geverifieerd en getest. Laat het domein en de www-variant naar een openbaar adres verwijzen en probeer het opnieuw.",
+        "limit": "Dit account heeft het maximum van 50 domeinen bereikt. Verwijder een domein dat je niet meer nodig hebt om ruimte te maken.",
+        "limit-rows": "Dit account heeft te veel domeinen toegevoegd en verwijderd. Neem contact op met support, dan maken we ruimte.",
+        "in-use": "Dit domein heeft een test die in de wachtrij staat, bezig is of wacht. Annuleer die of wacht tot hij klaar is, en verwijder daarna het domein.",
+        "domain": "Dat domein staat niet in je account.",
+        "method": "Die verificatiemethode is niet beschikbaar.",
+        "host": "Deze hostnaam wordt niet meer geaccepteerd. Neem contact op met support als je denkt dat dit niet klopt.",
+        "rate": "Te veel pogingen in korte tijd. Wacht een paar minuten en probeer het opnieuw.",
+        "lookup": "We konden dit nu niet opzoeken in de DNS. Er is niets besloten. Probeer het over een minuut opnieuw.",
+        "no-address": "Deze host heeft geen adres in de DNS, dus er is geen site om te controleren. Gebruik in plaats daarvan het DNS-record of een functioneel mailadres.",
+        "https-refused": "We konden geen verbinding maken met de site via HTTPS, niet op het domein en niet op de www-variant. Voor het bestand en de metatag is een site nodig die via HTTPS antwoordt met een geldig certificaat. Heeft de site geen HTTPS, gebruik dan het DNS-record.",
+        "https-timeout": "De site antwoordde niet op tijd via HTTPS, niet op het domein en niet op de www-variant. Heeft de site geen HTTPS, of houdt een firewall ons verzoek tegen, gebruik dan het DNS-record.",
+        "unreachable": "We konden de site niet bereiken via HTTPS. Heeft de site geen HTTPS, gebruik dan het DNS-record.",
+        "tls": "Het HTTPS-certificaat van de site werd niet geaccepteerd, dus we konden niets controleren. Herstel het certificaat of gebruik het DNS-record.",
+        "redirect": "De site stuurt door naar een adres dat we niet volgen. We volgen alleen doorverwijzingen naar dezelfde host of de www-variant, via HTTPS op de standaardpoort.",
+        "redirect-insecure": "De site stuurt door naar een adres zonder HTTPS. We volgen alleen doorverwijzingen die op HTTPS blijven.",
+        "redirect-many": "De site stuurt meer dan drie keer achter elkaar door. Daar stoppen we.",
+        "redirect-bad": "De site antwoordde met een doorverwijzing zonder adres dat we kunnen lezen.",
+        "server": "De site antwoordde met een serverfout. Er is niets besloten. Probeer het over een minuut opnieuw.",
+        "dns-missing": "We hebben nog geen TXT-record op die naam gevonden. DNS-wijzigingen kunnen even duren. De waarde blijft hetzelfde, dus je kunt later opnieuw controleren.",
+        "dns-mismatch": "Er staat een TXT-record op die naam, maar niet met jouw waarde. Kopieer de waarde precies zoals hij getoond wordt.",
+        "file-blocked": "De site weigerde ons verzoek om het bestand. Waarschijnlijk houdt een firewall of botbeveiliging ons tegen. Laat ons verzoek door, of gebruik het DNS-record.",
+        "file-missing": "De site antwoordde dat er geen bestand op dat adres staat. Het moet via HTTPS worden geleverd met status 200.",
+        "file-status": "De site antwoordde op ons verzoek om het bestand niet met status 200.",
+        "file-mismatch": "We hebben het bestand gevonden, maar jouw waarde staat er niet op een eigen regel in.",
+        "meta-blocked": "De site weigerde ons verzoek om de homepage. Waarschijnlijk houdt een firewall of botbeveiliging ons tegen. Laat ons verzoek door, of gebruik het DNS-record.",
+        "meta-status": "De homepage antwoordde niet met status 200.",
+        "meta-missing": "We hebben geen hackmywebsite-verification-metatag gevonden in de head van de homepage.",
+        "meta-mismatch": "We hebben de metatag gevonden, maar de inhoud is niet jouw waarde.",
+        "mailbox-invalid": "Vul één mailadres in, bijvoorbeeld security@ gevolgd door je domein.",
+        "mailbox-role": "De code kan alleen naar een functioneel mailadres: admin, administrator, hostmaster, postmaster, webmaster, security of abuse.",
+        "mailbox-host": "Het mailadres moet precies op dit domein zijn.",
+        "mailbox-suppressed": "We kunnen dat mailadres niet mailen: een eerder bericht kwam terug of werd als ongewenst gemeld. Kies een ander functioneel mailadres of een andere methode.",
+        "mailbox-provider": "Het functionele mailadres is niet beschikbaar voor dit domein. Het hoort bij een mailprovider, waar een adres als admin@ van iedereen kan zijn. Gebruik een DNS-record, een bestand op de site, een metatag of een ondertekende machtiging.",
+        "busy": "Dit domein werd op hetzelfde moment gewijzigd, dus er is geen code verstuurd. Probeer het opnieuw.",
+        "send-cap": "Je hebt het afgelopen uur meerdere codes voor dit domein aangevraagd. Wacht even voordat je een nieuwe aanvraagt.",
+        "host-cap": "Er zijn te veel codes voor dit domein aangevraagd. Probeer het later opnieuw.",
+        "code-format": "Vul de acht cijfers uit de mail in.",
+        "no-code": "Er is geen openstaande code voor dit domein. Vraag een nieuwe aan.",
+        "code-expired": "Die code is verlopen. Vraag een nieuwe aan.",
+        "code-wrong": "Die code klopt niet.",
+        "code-locked": "Te veel verkeerde codes. Die code is geblokkeerd. Vraag een nieuwe aan.",
+        "code-wrong-paused": "Die code klopt niet. Er zijn te veel verkeerde codes ingevuld voor dit domein, dus codes per mail zijn gepauzeerd.",
+        "mailbox-paused": "Er is geen code verstuurd: codes per mail zijn voor dit domein gepauzeerd.",
+        "code-paused": "Die code is niet gecontroleerd: codes per mail zijn voor dit domein gepauzeerd.",
+        "mailbox-off": "Er is geen code verstuurd: codes per mail staan uit voor dit domein.",
+        "code-off": "Die code is niet gecontroleerd: codes per mail staan uit voor dit domein.",
+        "mailbox-owner": "Alleen een geverifieerde eigenaar van dit domein, of onze medewerkers, kunnen codes per mail uit- of aanzetten.",
+        "mailbox-staff-off": "Onze medewerkers hebben codes per mail voor dit domein uitgezet. Neem contact op met support om ze weer aan te zetten.",
+        "open": "Er wacht al een ondertekende machtiging voor dit domein op beoordeling.",
+        "cap": "Er zijn vandaag meerdere documenten voor dit domein geüpload. Probeer het morgen opnieuw.",
+        "confirm": "Vink het vakje aan om te bevestigen dat de ondertekenaar toestemming mag geven voor de test.",
+        "doc-missing": "Kies het ondertekende document dat je wilt uploaden.",
+        "doc-size": "Het document is groter dan 10 MB.",
+        "doc-type": "Upload het ondertekende document als PDF-, PNG- of JPG-bestand.",
+        "signer-name": "Vul de volledige naam van de ondertekenaar in.",
+        "signer-title": "Vul de functie van de ondertekenaar in.",
+        "signer-organisation": "Vul de organisatie in waarvoor de ondertekenaar tekent.",
+        "signer-email": "Vul één zakelijk e-mailadres van de ondertekenaar in.",
+        "signer-phone": "Vul een telefoonnummer van de ondertekenaar in, cijfers met eventueel een + ervoor.",
+        "upload": "De upload kon niet worden gelezen. Probeer het opnieuw.",
+        "origin": "Dat verzoek kwam niet van deze site.",
+        "generic": "Dat is niet gelukt. Probeer het opnieuw."
+      },
+      "notices": {
+        "added": "Domein toegevoegd. Kies hoe je wilt aantonen dat je het beheert.",
+        "exists": "Dit domein staat al in je account.",
+        "verified": "Domein geverifieerd. Je kunt het kiezen bij een nieuwe test.",
+        "verified-resumed": "Domein geverifieerd. Elke test die op dit bewijs wachtte, staat weer in de wachtrij, op zijn oude plek.",
+        "sent": "De code is onderweg. Hij verloopt na 15 minuten.",
+        "queued": "De code staat klaar, maar onze mailprovider heeft hem nog niet geaccepteerd. Is hij er over een paar minuten nog niet, vraag dan een nieuwe aan.",
+        "submitted": "Document ontvangen. Onze medewerkers beoordelen het en je krijgt een melding en een mail als er een besluit is.",
+        "switched-off": "Codes per mail staan uit voor dit domein. Niemand krijgt er een code voor, in welk account dan ook, totdat je ze weer aanzet.",
+        "switched-on": "Codes per mail staan weer aan voor dit domein.",
+        "removed": "Domein verwijderd. We bewaren de eigendomsbewijzen en de machtigingen van eerdere tests. Je kunt het op elk moment opnieuw toevoegen."
+      },
+      "methods": {
+        "dns": "DNS-record",
+        "file": "Bestand op de site",
+        "meta": "Metatag",
+        "email": "Functioneel mailadres",
+        "manual": "Ondertekende machtiging",
+        "dev": "Lokale ontwikkeling",
+        "unknown": "Onbekende methode"
+      },
+      "phrases": {
+        "dns": "een DNS-record",
+        "file": "een bestand op de site",
+        "meta": "een metatag",
+        "email": "een functioneel mailadres",
+        "manual": "een ondertekende machtiging",
+        "dev": "de schakelaar voor lokale ontwikkeling",
+        "unknown": "een onbekende methode"
+      },
+      "state": {
+        "verified": "Geverifieerd",
+        "pending": "Niet geverifieerd",
+        "review": "In beoordeling",
+        "rejected": "Afgewezen",
+        "expired": "Verlopen",
+        "revoked": "Ingetrokken",
+        "removed": "Verwijderd"
+      },
+      "eyebrow": "Eigendom",
+      "title": "Je domeinen.",
+      "intro": "We testen alleen wat aantoonbaar van jou is. Toon één keer aan dat je een domein beheert, met een DNS-record, een bestand op de site, een metatag, een functioneel mailadres of een ondertekende machtiging. Een bewijs is 90 dagen geldig.",
+      "explainer": {
+        "title": "Vijf manieren om aan te tonen dat je het domein beheert",
+        "dns": "Voeg een TXT-record toe bij _hackmywebsite.<jouw domein>. Het handigst als je zelf de DNS beheert. Wijzigingen kunnen even duren voordat ze zichtbaar zijn.",
+        "file": "Zet een klein tekstbestand op /.well-known/hackmywebsite-verification.txt. Het handigst als je bestanden op de site kunt zetten.",
+        "meta": "Zet één metatag in de head van de homepage. Het handigst als je de paginatemplate kunt aanpassen, maar niet de server.",
+        "email": "We mailen een code van acht cijfers naar een functioneel mailadres van het domein, zoals security@ of admin@. De code verloopt na 15 minuten.",
+        "manual": "Upload een ondertekende verklaring als de andere manieren niet mogelijk zijn. Onze medewerkers controleren de ondertekenaar voordat ze hem goedkeuren.",
+        "note": "Waarom we dit vragen: een site testen die je niet beheert, is een aanval en geen test. Eén bewijs is genoeg. Het geldt voor de exacte hostnaam en de www-variant; andere subdomeinen zijn aparte domeinen. De waarde die je publiceert, verandert niet vanzelf, dus je kunt er altijd op terugkomen. Laat een DNS-record, bestand of metatag staan: we zoeken er opnieuw naar als een test start."
+      },
+      "listLabel": "Domeinen in je account",
+      "emptyTitle": "Nog geen domeinen",
+      "emptyText": "Voeg het domein toe dat je wilt laten testen. Daarna kies je hoe je aantoont dat je het beheert.",
+      "validUntil": "{method} · geldig tot {date}",
+      "daysLeft": "(nog {count, plural, one {# dag} other {# dagen}})",
+      "expiredOn": "Verlopen op {date}. Verifieer opnieuw om nieuwe tests te starten.",
+      "expired": "Verlopen. Verifieer opnieuw om nieuwe tests te starten.",
+      "revoked": "Ingetrokken door onze medewerkers. Je kunt opnieuw verifiëren.",
+      "inReview": "Ondertekende machtiging wacht op beoordeling.",
+      "notVerified": "Nog niet geverifieerd.",
+      "waitingRuns": "{count, plural, one {# test wacht} other {# tests wachten}} tot dit domein opnieuw is geverifieerd.",
+      "proofAndRenewal": "Bewijs en verlenging",
+      "verifyThis": "Verifieer dit domein",
+      "verifyAgain": "Opnieuw verifiëren",
+      "addTitle": "Domein toevoegen",
+      "domainOrUrl": "Domein of URL",
+      "addButton": "Domein toevoegen",
+      "addNote": "Een domein toevoegen start nog niets. We accepteren alleen openbare domeinnamen: geen IP-adressen, geen interne namen, geen domeinen van overheid of defensie.",
+      "openAssessment": "Open de test",
+      "assessmentN": "Test {n}",
+      "checkNow": "Nu controleren",
+      "lastCheck": "{count, plural, one {# keer} other {# keer}} gecontroleerd. Laatste resultaat: {result}",
+      "received": "Wat we ontvingen: {detail}",
+      "evidence": {
+        "dns": "Het TXT-record {name} bevatte jouw waarde.",
+        "file": "Het bestand op {url} bevatte jouw waarde.",
+        "meta": "De homepage op {url} had jouw metatag in de head.",
+        "email": "De code die we naar {mailbox} mailden, is ingevuld.",
+        "manual": "Ondertekend door {name}, {title} bij {organisation}, en goedgekeurd door onze medewerkers.",
+        "dev": "Zonder bewijs geaccepteerd op een lokaal ontwikkelsysteem.",
+        "yourSite": "je site",
+        "aRoleMailbox": "een functioneel mailadres",
+        "theSigner": "de ondertekenaar"
+      },
+      "panel": {
+        "label": "Verificatie van {host}",
+        "domain": "Domein",
+        "proven": "Aangetoond met {phrase}. Geldig tot {date}. Geldt voor {host} en www.{host}.",
+        "expiredOn": "De verificatie is verlopen op {date}. Nieuwe tests voor dit domein kunnen pas starten als je het opnieuw verifieert.",
+        "expired": "De verificatie is verlopen. Nieuwe tests voor dit domein kunnen pas starten als je het opnieuw verifieert.",
+        "revokedReason": "Onze medewerkers hebben de verificatie ingetrokken. Reden: {reason} Je kunt het domein hieronder opnieuw verifiëren.",
+        "revoked": "Onze medewerkers hebben de verificatie ingetrokken. Je kunt het domein hieronder opnieuw verifiëren.",
+        "manualOpen": "Je ondertekende machtiging wacht op beoordeling. Je kunt intussen ook een andere methode gebruiken.",
+        "notVerified": "Nog niet geverifieerd. Kies hieronder een methode. Eén bewijs is genoeg.",
+        "chooseMethod": "Kies een methode",
+        "fresh90": "Een nieuw bewijs geeft opnieuw 90 dagen vanaf de dag dat het lukt.",
+        "methods": "Verificatiemethoden"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# test voor dit domein wacht op een geldig bewijs. Verifieer het domein en hij keert terug naar zijn plek in de wachtrij.} other {# tests voor dit domein wachten op een geldig bewijs. Verifieer het domein en ze keren terug naar hun plek in de wachtrij.}} Een test die langer dan {days} dagen wacht, wordt geannuleerd, en er wordt niets voor afgeschreven.",
+        "resumed": "{count, plural, one {# test die op dit bewijs wachtte, staat weer in de wachtrij, op zijn oude plek.} other {# tests die op dit bewijs wachtten, staan weer in de wachtrij, op hun oude plek.}}",
+        "cancelled": "{count, plural, one {# test voor dit domein is geannuleerd toen de verificatie werd ingetrokken. Er is niets afgeschreven, en wat ervoor gereserveerd was, staat weer op je saldo.} other {# tests voor dit domein zijn geannuleerd toen de verificatie werd ingetrokken. Er is niets afgeschreven, en wat ervoor gereserveerd was, staat weer op je saldo.}}",
+        "stopping": "{count, plural, one {# test die bezig was toen de verificatie werd ingetrokken, wordt gestopt. Er wordt niets voor afgeschreven, en wat ervoor gereserveerd is, gaat terug naar je saldo zodra hij gestopt is.} other {# tests die bezig waren toen de verificatie werd ingetrokken, worden gestopt. Er wordt niets voor afgeschreven, en wat ervoor gereserveerd is, gaat terug naar je saldo zodra ze gestopt zijn.}}"
+      },
+      "proof": {
+        "title": "Vastgelegd bewijs",
+        "method": "Methode",
+        "verified": "Geverifieerd",
+        "validUntil": "Geldig tot",
+        "account": "Account",
+        "covers": "Geldt voor",
+        "coversValue": "{host} en www.{host}",
+        "reference": "Referentie",
+        "givenUp": "Opgegeven op {date}, toen het domein uit je account werd verwijderd.",
+        "withdrawn": "Ingetrokken door onze medewerkers op {date}."
+      },
+      "dns": {
+        "intro": "Voeg dit TXT-record toe waar je de DNS van {host} beheert.",
+        "type": "Type",
+        "name": "Naam",
+        "value": "Waarde",
+        "noteBefore": "Sommige providers voegen het domein zelf toe. Vul dan alleen",
+        "noteAfter": "in als naam. DNS-wijzigingen kunnen even duren voordat ze zichtbaar zijn. De waarde verandert nooit vanzelf, dus je kunt deze pagina verlaten en later opnieuw controleren. Laat het record staan: we zoeken er opnieuw naar als een test start."
+      },
+      "file": {
+        "intro": "Maak een tekstbestand dat precies deze regel bevat:",
+        "serve": "en zet het via HTTPS op dit adres:",
+        "note": "Het adres moet antwoorden met status 200. We volgen een doorverwijzing naar de www-variant van dezelfde host en verder geen andere. Geeft {host} helemaal geen antwoord via HTTPS, dan halen we het bestand op van www.{host}. Laat het bestand staan: we halen het opnieuw op als een test start."
+      },
+      "meta": {
+        "intro": "Voeg deze tag toe in de head van de homepage op {url}",
+        "note": "De tag moet in de head zelf staan. Een tag in de body van de pagina, in commentaar of in een script telt niet. Geeft {host} helemaal geen antwoord via HTTPS, dan lezen we de homepage van www.{host}. Laat hem staan: we halen de pagina opnieuw op als een test start."
+      },
+      "email": {
+        "offStaff": "Onze medewerkers hebben codes per mail uitgezet voor {host}. Niemand krijgt een code voor dit domein, in welk account dan ook. Verifieer in plaats daarvan met DNS, een bestand of een metatag.",
+        "offOwner": "Codes per mail staan uit voor {host}. Niemand krijgt een code voor dit domein, in welk account dan ook, totdat een geverifieerde eigenaar ze weer aanzet. Verifieer in plaats daarvan met DNS, een bestand of een metatag.",
+        "paused": "Codes per mail zijn gepauzeerd tot {time}. Verifieer in plaats daarvan met DNS, een bestand of een metatag.",
+        "pauseEnds": "De pauze eindigt op {date}.",
+        "intro": "We mailen een code van acht cijfers naar één functioneel mailadres op {host}: {mailboxes}. Geen ander adres kan hem ontvangen. In de mail staat je account ({account}) en dat de code toestemming geeft voor beveiligingstests van {host}.",
+        "send": "Code versturen",
+        "codeSent": "Er is een code naar {mailbox} gestuurd op {sent}. Hij verloopt op {expires}. {used} van {max} pogingen gebruikt.",
+        "theMailbox": "het mailadres",
+        "rules": "Een code verloopt na {ttl} minuten en wordt geblokkeerd na {max} verkeerde pogingen. Een nieuwe code vervangt de vorige. Bij {wrong} verkeerde codes voor dit domein binnen 24 uur, in welk account dan ook, worden codes per mail {pause} minuten gepauzeerd.",
+        "codeLabel": "Code uit de mail",
+        "verify": "Verifiëren",
+        "switchTitle": "Codes per mail voor dit domein",
+        "switchOffText": "Als geverifieerde eigenaar kun je codes per mail uitzetten voor {host}. Dan krijgt niemand een code voor dit domein, in welk account dan ook, totdat je ze weer aanzet. Een DNS-record, een bestand en een metatag blijven werken.",
+        "switchOff": "Codes per mail uitzetten",
+        "switchedOffOwner": "Uitgezet op {date}. Als je ze weer aanzet, kan elk account met {host} opnieuw een code aanvragen, binnen de gewone grenzen.",
+        "switchOn": "Codes per mail aanzetten",
+        "switchedOffStaff": "Uitgezet door onze medewerkers op {date}. Alleen onze medewerkers kunnen ze weer aanzetten: neem contact op met support."
+      },
+      "manual": {
+        "intro": "Voor hosts waar een DNS-record, een bestand en een functioneel mailadres niet mogelijk zijn. Iemand die toestemming mag geven voor beveiligingstests van {host} ondertekent een verklaring, jij uploadt die, en onze medewerkers bevestigen de ondertekenaar via een apart kanaal voordat ze besluiten. Dit duurt langer dan de andere methoden.",
+        "waiting": "Wacht op beoordeling",
+        "uploaded": "Geüpload op {date}: {file} ({size}), ondertekend door {signer}. Je krijgt een melding en een mail als er een besluit is.",
+        "rejected": "Het laatste document is niet geaccepteerd",
+        "download": "Download de verklaring",
+        "downloadAfter": "voor {host}. Hij vermeldt je account en bevat een referentie die bij dit domein hoort.",
+        "step2": "Laat hem ondertekenen door iemand die toestemming mag geven voor de test, met naam, functie, organisatie, zakelijk e-mailadres en telefoonnummer.",
+        "step3": "Upload een scan of foto van de ondertekende verklaring (PDF, PNG of JPG, maximaal 10 MB) met dezelfde gegevens.",
+        "signerName": "Naam van de ondertekenaar",
+        "signerTitle": "Functie",
+        "organisation": "Organisatie",
+        "signerEmail": "Zakelijk e-mailadres van de ondertekenaar",
+        "signerPhone": "Telefoonnummer van de ondertekenaar",
+        "document": "Ondertekende verklaring",
+        "confirm": "Ik bevestig dat de ondertekenaar toestemming mag geven voor beveiligingstests van {host}, en ik begrijp dat jullie medewerkers contact opnemen met de ondertekenaar om dit te controleren.",
+        "upload": "Uploaden voor beoordeling"
+      },
+      "devVerify": "Verifiëren zonder bewijs (alleen lokale ontwikkeling)",
+      "remove": {
+        "title": "Dit domein verwijderen",
+        "offer": "Haal {host} uit je account als je het niet meer nodig hebt. Je wordt eerst om bevestiging gevraagd. Wat is aangetoond en gemachtigd, blijft bewaard.",
+        "button": "Domein verwijderen",
+        "blocked": "{count, plural, one {{host} kan niet worden verwijderd zolang er # test voor in de wachtrij staat, bezig is of op een bewijs wacht. Annuleer die of wacht tot hij klaar is, en verwijder daarna het domein.} other {{host} kan niet worden verwijderd zolang er # tests voor in de wachtrij staan, bezig zijn of op een bewijs wachten. Annuleer ze of wacht tot ze klaar zijn, en verwijder daarna het domein.}}",
+        "keep": "Domein behouden",
+        "confirmButton": "{host} verwijderen",
+        "confirmTitle": "{host} uit je account verwijderen?",
+        "confirmText": "Het domein verdwijnt uit je lijst en maakt zijn plek vrij: een account kan {max} domeinen hebben. De verificatie eindigt nu, dus er kan geen nieuwe test voor worden gestart. We bewaren de eigendomsbewijzen en de machtigingen van eerdere tests, omdat die laten zien wie welke test heeft toegestaan. Je kunt het domein later opnieuw toevoegen en opnieuw verifiëren, met een nieuwe waarde om te publiceren."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "WACHT OP VERIFICATIE",
+      "QUEUED": "IN DE WACHTRIJ",
+      "RUNNING": "BEZIG",
+      "REPORTING": "RAPPORTAGE",
+      "COMPLETE": "VOLTOOID",
+      "PARTIAL": "GEDEELTELIJK",
+      "INCONCLUSIVE": "ONBESLIST",
+      "FAILED": "MISLUKT",
+      "CANCELLED": "GEANNULEERD",
+      "REFUNDED": "TERUGBETAALD"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Verifieer een domein",
+          "text": "Toon aan dat je de site beheert met een DNS-record, een bestand, een metatag, een functioneel mailadres of een ondertekende machtiging. Eén bewijs is genoeg."
+        },
+        "key": {
+          "title": "Stel je rapportwachtwoordzin in",
+          "text": "Je eindrapport wordt met deze sleutel verzegeld. Zonder sleutel kan niemand het rapport openen, ook wij niet."
+        },
+        "start": {
+          "title": "Start een test",
+          "text": "Kies een diepgang en een maximumbudget. Je krijgt voortgangsupdates terwijl de agents werken."
+        }
+      },
+      "overview": "Overzicht",
+      "welcome": "Welkom terug, {name}.",
+      "welcomeAnon": "Welkom terug.",
+      "intro": "Je saldo, geverifieerde domeinen en tests op één plek.",
+      "introNew": " Nieuw hier? Met de stappen hieronder start je je eerste test.",
+      "startAssessment": "Start een test",
+      "stats": {
+        "available": "Beschikbaar saldo",
+        "held": "{amount} gereserveerd",
+        "noHold": "Geen actieve reservering",
+        "domains": "Geverifieerde domeinen",
+        "domainsNote": "eigendomsbewijs aanwezig",
+        "completed": "Voltooide tests",
+        "completedNote": "eindrapporten beschikbaar",
+        "active": "Actieve tests",
+        "activeNote": "in de wachtrij of bezig"
+      },
+      "recent": "Recente tests",
+      "recentNote": "Voortgangsupdates en verzegelde rapporten.",
+      "viewAll": "Alles bekijken",
+      "empty": "Nog geen tests",
+      "emptyBody": "Verifieer een domein en kies daarna een Snelle scan, een Pentest of een Deep-test. Hij start van je saldo, of je betaalt hem bij het afrekenen.",
+      "choosePackage": "Kies een pakket",
+      "freeRetest": "gratis hertest",
+      "briefings": "{count, plural, one {# update} other {# updates}}",
+      "notifications": "Meldingen",
+      "all": "Alles",
+      "noNotifications": "Nog niets. We laten het je weten als een test start en als er een voortgangsupdate klaarstaat.",
+      "gettingStarted": "Aan de slag",
+      "gettingStartedBody": "Drie stappen van aanmelden tot een verzegeld rapport. We testen alleen wat aantoonbaar van jou is, en alleen jij kunt het eindrapport openen.",
+      "doneOf": "{done} van {total} klaar",
+      "step": "Stap {n}",
+      "stepDone": " · klaar",
+      "stepNext": " · volgende",
+      "doNow": "Doe dit nu",
+      "open": "Openen"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "stop aangevraagd",
+        "held": "gepauzeerd voor beoordeling",
+        "parked": "verifieer het domein opnieuw",
+        "blockedKey": "stel een rapportwachtwoordzin in om te starten",
+        "blockedProof": "domeinbewijs wordt gecontroleerd",
+        "position": "plek {position} van {total}",
+        "offline": "{place} · scanner offline",
+        "eta": "{place} · start over ongeveer {eta}",
+        "next": "{place} · start als volgende"
+      },
+      "eyebrow": "Tests",
+      "title": "Elke test op één plek.",
+      "intro": "Plek in de wachtrij, live bevindingen en verzegelde rapporten. Open een test om de swarm te volgen terwijl hij werkt.",
+      "new": "Nieuwe test",
+      "explainer": {
+        "title": "Wat er met een test gebeurt",
+        "queued": {
+          "title": "In de wachtrij",
+          "text": "Wacht op een worker, op volgorde van binnenkomst. Je ziet je plek en een verwachte start, en we laten het je weten als hij voor het eerst start."
+        },
+        "running": {
+          "title": "Bezig",
+          "text": "De agents brengen in kaart, onderzoeken en bewijzen. Je krijgt een voortgangsupdate telkens als een deel van het budget is gebruikt."
+        },
+        "reporting": {
+          "title": "Rapportage",
+          "text": "De bevindingen worden getoetst aan het bewijs, daarna wordt het rapport geschreven en met jouw sleutel verzegeld."
+        },
+        "complete": {
+          "title": "Voltooid",
+          "text": "We mailen een leveringscode die 48 uur geldig is. Het rapport van een Deep-test wordt pas vrijgegeven nadat iemand uit ons team de bevindingen heeft beoordeeld."
+        }
+      },
+      "empty": "Nog geen tests",
+      "emptyBody": "Vul je saldo aan, verifieer een domein en stel een rapportwachtwoordzin in om te starten. Benieuwd wat je terugkrijgt? Lees eerst het voorbeeldrapport.",
+      "start": "Start een test",
+      "sampleReport": "Voorbeeldrapport",
+      "col": {
+        "target": "Doel",
+        "depth": "Diepgang",
+        "budget": "Budget",
+        "updates": "Updates",
+        "status": "Status",
+        "started": "Gestart"
+      },
+      "freeRetest": "gratis hertest",
+      "notStarted": "niet gestart"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Kies een pakket.",
+        "consent": "Vink het vakje voor de machtiging aan om de test in de wachtrij te zetten.",
+        "consent-deep": "Voor een Deep-test is je uitdrukkelijke toestemming nodig voor tests die gegevens wijzigen. Vink ook het tweede vakje aan.",
+        "statement": "De tekst van de machtiging is bijgewerkt terwijl deze pagina openstond. Lees hem opnieuw en bevestig.",
+        "balance": "Je beschikbare saldo dekt dit pakket niet meer. Kies het opnieuw om het bij het afrekenen te betalen.",
+        "domain": "Kies een van je geverifieerde domeinen.",
+        "expired": "Het eigendomsbewijs voor dit domein is verlopen. Verifieer het domein eerst opnieuw.",
+        "key": "Stel eerst een rapportwachtwoordzin in. Het eindrapport wordt daarmee verzegeld.",
+        "hold": "Dit account wordt beoordeeld. Je kunt geen nieuwe test in de wachtrij zetten tot de beoordeling is afgerond.",
+        "hold-domain": "Dit domein wordt beoordeeld. Je kunt er geen nieuwe test voor in de wachtrij zetten tot de beoordeling is afgerond.",
+        "rate": "Te veel pogingen om een test te starten. Probeer het later opnieuw.",
+        "failed": "De test kon niet in de wachtrij worden gezet en er is niets gereserveerd. Probeer het opnieuw.",
+        "checkout": "We konden het afrekenen niet starten. Er is niets afgeschreven. Probeer het zo opnieuw.",
+        "payments": "Betalen is op dit moment niet mogelijk. Er is niets afgeschreven.",
+        "deletion": "Je account staat gepland voor verwijdering, dus er kan geen nieuwe test in de wachtrij worden gezet. Annuleer eerst de verwijdering op je accountpagina.",
+        "generic": "Controleer het formulier en probeer het opnieuw."
+      },
+      "ready": "klaar",
+      "needed": "nodig",
+      "eyebrow": "Nieuwe test",
+      "title": "Kies een pakket.",
+      "intro": "Eén vaste prijs per test, exclusief btw. Dekt je saldo de prijs, dan start de test daarvan. Anders betaal je deze test bij het afrekenen en start hij zodra de betaling is bevestigd, met een eigen factuur. Het eindrapport wordt verzegeld met jouw sleutel.",
+      "seeReport": "Bekijk hoe een rapport eruitziet.",
+      "reviewBody": "Tests die je eerder in de wachtrij hebt gezet, houden hun plek en hun reservering terwijl ze wachten, en er wordt intussen niets voor afgeschreven. Vragen over de beoordeling:",
+      "needsTwo": "Er zijn twee dingen nodig voordat een test kan starten. Elk daarvan beschermt jou: de domeincontrole zorgt dat niemand de swarm op een site kan richten die niet van hem is, en de rapportwachtwoordzin zorgt dat alleen jij het eindrapport kunt openen.",
+      "reqDomain": {
+        "title": "Geverifieerd domein",
+        "text": "Voor een doel is een domein nodig met een geldig eigendomsbewijs.",
+        "action": "Verifieer een domein"
+      },
+      "reqKey": {
+        "title": "Rapportwachtwoordzin",
+        "text": "Het rapport wordt met jouw sleutel verzegeld voordat het wordt opgeslagen. Zonder sleutel kan het nergens mee worden verzegeld.",
+        "action": "Stel een wachtwoordzin in"
+      },
+      "target": "1. Doel",
+      "targetNote": "Alleen domeinen met een geldig eigendomsbewijs staan in de lijst. Het bewijs wordt opnieuw gecontroleerd als de test start, dus laat het DNS-record, het bestand of de metatag staan tot de test klaar is.",
+      "domainReviewed": "Wordt beoordeeld. Geen nieuwe test voor dit domein tot de beoordeling is afgerond.",
+      "proofUntil": "bewijs geldig tot {date}",
+      "furtherNotice": "nader bericht",
+      "package": "2. Pakket",
+      "balance": "Je saldo: {amount} beschikbaar",
+      "packageNote1": "De Snelle scan brengt de site in kaart en controleert hem met lezende verzoeken. De Pentest zet de volledige swarm in zonder gegevens te wijzigen. De Deep-test mag ook impact bewijzen door objecten te wijzigen die hij zelf aanmaakt, alleen met jouw uitdrukkelijke toestemming. Prijzen zijn exclusief btw; waar btw van toepassing is, telt Stripe die op bij het afrekenen.",
+      "packageNote2": "Een voltooide test kost de prijs, een schoon resultaat maximaal €50. Een test die eerder eindigt of die je stopt, kost het gedane werk, tot maximaal de prijs. Wat een test niet gebruikt, blijft op je saldo staan zolang dat tegoed geldig is. De saldopagina toont de data.",
+      "packageNote3": "Bij een Pentest en een Deep-test zit één gratis hertest van hetzelfde domein in hetzelfde pakket, te starten vanaf de pagina van de voltooide test binnen {days} dagen na afronding. De hertest reserveert niets en kost niets.",
+      "usually": "Meestal {typical} zodra hij start",
+      "quote": "Vraag een offerte aan",
+      "fifo": "Tests worden op volgorde van binnenkomst behandeld.",
+      "nothingWaiting": "Er wacht nu niets.",
+      "waiting": "Er {count, plural, one {staat nu # test} other {staan nu # tests}} voor een nieuwe test.",
+      "afterQueue": "Nadat je de test in de wachtrij hebt gezet, toont de testpagina je plek en een verwachte start.",
+      "authorization": "3. Machtiging",
+      "authorizationNote": "Bij elke test bewaren we een registratie van deze machtiging: wie hem gaf, wanneer, en voor welk domein en pakket.",
+      "fromBalance": "Start met {price} van je saldo",
+      "pay": "Betaal {price} en start",
+      "noPayments": "Betalen is op dit moment niet mogelijk. Een pakket dat je saldo dekt, kan wel starten.",
+      "followLive": "Je kunt de test live volgen. We laten het je weten zodra hij start."
+    },
+    "orders": {
+      "all": "Alle tests",
+      "eyebrow": "Bestelling",
+      "meta": "{price}, exclusief btw · besteld op {date}",
+      "failedTitle": "De test kon niet starten.",
+      "failedBody": "Je betaling van {price} staat op je saldo. {reason} Als dat is opgelost, start je de test opnieuw via Nieuwe test: hij start dan van je saldo en je betaalt niet nog een keer.",
+      "newAssessment": "Nieuwe test",
+      "cancelledTitle": "Afrekenen geannuleerd. Er is niets afgeschreven.",
+      "cancelledBody": "Er is geen test in de wachtrij gezet. Je kunt altijd opnieuw een pakket kiezen.",
+      "paidTitle": "Je betaling van {price} is binnen. De test wordt in de wachtrij gezet.",
+      "paidRefresh": "Deze pagina ververst vanzelf en brengt je naar de test zodra die in de wachtrij staat.",
+      "paidSlow": "Dit duurt langer dan zou moeten. Je krijgt een melding zodra de test in de wachtrij staat, en de betaling staat intussen veilig op je saldo.",
+      "confirming": "We bevestigen je betaling bij de betaalprovider. Deze pagina ververst vanzelf.",
+      "stillWaiting": "We wachten nog op de bevestiging van deze betaling door de betaalprovider. Je krijgt een melding zodra de test in de wachtrij staat. Er wordt niets afgeschreven voordat de betaling is bevestigd.",
+      "finish": "Betaling afronden",
+      "notPaid": "Deze bestelling is nog niet betaald. Er is niets afgeschreven."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "WACHT OP VERIFICATIE",
+      "QUEUED": "IN DE WACHTRIJ",
+      "RUNNING": "BEZIG",
+      "REPORTING": "RAPPORTAGE",
+      "COMPLETE": "VOLTOOID",
+      "PARTIAL": "GEDEELTELIJK",
+      "INCONCLUSIVE": "ONBESLIST",
+      "FAILED": "MISLUKT",
+      "CANCELLED": "GEANNULEERD",
+      "REFUNDED": "TERUGBETAALD"
+    },
+    "run": {
+      "measured": {
+        "none": "Gemeten bron: niet gemeten.",
+        "label": "Gemeten bron:",
+        "matches": "(komt overeen met het adres dat aan deze test is toegewezen).",
+        "mismatch": "(niet het adres dat aan deze test is toegewezen, dus een veiligheidscontrole heeft de test gestopt).",
+        "unassigned": "(er is geen adres aan deze test toegewezen)."
+      },
+      "allowlist": {
+        "and": " en ",
+        "comma": ", ",
+        "noneBefore": "De adresreeks waar onze scans vandaan komen, wordt gepubliceerd op de",
+        "noneLink": "misbruikpagina",
+        "noneAfter": "voordat de eerste echte test start. Tot die tijd valt er niets toe te staan.",
+        "originRun": "Onze scans voor deze test komen van ",
+        "origin": "Onze scans komen van ",
+        "allowlistRun": ". Sta {count, plural, one {deze reeks} other {deze reeksen}} toe in je firewall of WAF.",
+        "allowlist": ". Sta {count, plural, one {deze reeks} other {deze reeksen}} toe in je firewall of WAF voordat je de test in de wachtrij zet, zodat hij niet wordt afgebroken.",
+        "usesBefore": "Deze test gebruikt ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Beoordeling door een expert",
+        "chipAhead": "Na de test",
+        "chipWaiting": "In beoordeling",
+        "chipReleased": "Vrijgegeven",
+        "ahead": "Als deze Deep-test eindigt met een rapport, beoordeelt iemand uit ons team elke bevinding voordat het rapport naar je wordt vrijgegeven. Je krijgt een bericht als het is vrijgegeven.",
+        "waiting": "Iemand uit ons team beoordeelt de bevindingen van deze Deep-test voordat het rapport naar je wordt vrijgegeven. Je krijgt een bericht als het rapport is vrijgegeven, met de code om het te openen.",
+        "releasedOn": "Iemand uit ons team heeft de bevindingen van deze Deep-test beoordeeld en het rapport op {date} vrijgegeven. Wil je het samen met ons doornemen?",
+        "released": "Iemand uit ons team heeft de bevindingen van deze Deep-test beoordeeld en het rapport vrijgegeven. Wil je het samen met ons doornemen?",
+        "call": "Plan een gesprek over dit rapport"
+      },
+      "retest": {
+        "title": "Gratis hertest",
+        "chipIncluded": "Inbegrepen",
+        "chipUsed": "Gebruikt",
+        "chipExpired": "Verlopen",
+        "moment": "{day} om {time} UTC",
+        "test": "test",
+        "of": "Dit is de gratis hertest van je {test} van {host}. Er wordt niets voor gereserveerd of afgeschreven, ook niet als hij wordt geannuleerd of eerder eindigt, en het is de enige hertest van die test.",
+        "ofCompleted": "Dit is de gratis hertest van je {test} van {host} die op {date} is voltooid. Er wordt niets voor gereserveerd of afgeschreven, ook niet als hij wordt geannuleerd of eerder eindigt, en het is de enige hertest van die test.",
+        "openOriginal": "Open de oorspronkelijke test",
+        "used": "De enige gratis hertest van deze test is gestart op {date}. Een test heeft één hertest, ook als die wordt geannuleerd of eerder eindigt.",
+        "openRetest": "Open de hertest",
+        "expired": "De gratis hertest van deze test kon worden gestart tot {until}. Een nieuwe test van {host} start je via Nieuwe test, tegen de prijs van het pakket.",
+        "available": "Bij deze {test} zit één gratis hertest: hetzelfde pakket op {host} nog een keer, bijvoorbeeld om je oplossingen te controleren. Er wordt niets gereserveerd en niets afgeschreven. Start hem vóór {until}. Er is opnieuw een geldig eigendomsbewijs van het domein en je machtiging nodig, en het is de enige hertest van deze test.",
+        "blockedDomain": "Verifieer {host} opnieuw om de hertest te starten: het eigendomsbewijs van het domein is nu niet geldig.",
+        "verifyDomain": "Verifieer een domein",
+        "blockedKey": "Stel een rapportwachtwoordzin in om de hertest te starten: het rapport wordt met jouw sleutel verzegeld.",
+        "setPassphrase": "Stel een wachtwoordzin in",
+        "start": "Start de gratis hertest",
+        "errors": {
+          "consent": "Vink het vakje voor de machtiging aan om de hertest te starten.",
+          "consent-deep": "Voor een Deep-hertest is je uitdrukkelijke toestemming nodig voor tests die gegevens wijzigen. Vink ook het tweede vakje aan.",
+          "statement": "De tekst van de machtiging is bijgewerkt terwijl deze pagina openstond. Lees hem opnieuw en bevestig.",
+          "rate": "Te veel pogingen. Probeer het later opnieuw.",
+          "expired": "De termijn voor de gratis hertest van deze test is voorbij.",
+          "not-included": "Bij deze test zit geen gratis hertest.",
+          "not-complete": "De gratis hertest kan starten zodra deze test is voltooid.",
+          "domain": "Het domein van deze test is niet meer geverifieerd in je account. Verifieer het eerst opnieuw.",
+          "domain-expired": "Het eigendomsbewijs van dit domein is verlopen. Verifieer het domein eerst opnieuw.",
+          "hold": "Dit account wordt beoordeeld. Je kunt geen hertest starten tot de beoordeling is afgerond.",
+          "hold-domain": "Dit domein wordt beoordeeld. Je kunt er geen hertest voor starten tot de beoordeling is afgerond.",
+          "key": "Stel eerst een rapportwachtwoordzin in. Het eindrapport wordt daarmee verzegeld.",
+          "deletion": "Je account staat gepland voor verwijdering, dus er kan geen hertest starten. Annuleer eerst de verwijdering op je accountpagina.",
+          "failed": "De hertest kon niet in de wachtrij worden gezet, en is nog steeds beschikbaar. Probeer het opnieuw.",
+          "unknown": "De hertest kon niet starten. Controleer de pagina en probeer het opnieuw."
+        }
+      },
+      "stopSentence": {
+        "hold": "Deze test wordt gepauzeerd voor een beoordeling door onze misbruikafdeling. De scanner krijgt opdracht te stoppen, en de test wacht in de wachtrij tot de beoordeling is afgerond. De onderbroken poging wordt niet in rekening gebracht.",
+        "stall": "De scanner liet geen voortgang zien en krijgt opdracht te stoppen. De test gaat terug naar de wachtrij en wordt opnieuw geprobeerd. De onderbroken poging wordt niet in rekening gebracht.",
+        "timeout": "Deze test is over zijn tijdslimiet heen en krijgt opdracht te stoppen. Levert de scanner op tijd een rapport in, dan krijg je een gedeeltelijk resultaat, anders eindigt de test kosteloos.",
+        "other": "Er is een stop aangevraagd. De worker krijgt opdracht te stoppen en de test eindigt binnen tien minuten."
+      },
+      "status": {
+        "heldRetest": "Deze hertest is gepauzeerd voor een beoordeling door onze misbruikafdeling. Er wordt niets in rekening gebracht terwijl hij wacht.",
+        "held": "Deze test is gepauzeerd voor een beoordeling door onze misbruikafdeling. De reservering blijft staan en er wordt niets in rekening gebracht terwijl hij wacht.",
+        "queued": "Wacht op een worker. Je krijgt een melding als hij start.",
+        "queuedAgain": "Wacht op een worker. De test is onderbroken en begint opnieuw vanaf het begin als hij aan de beurt is.",
+        "pending": "Deze test wacht op een nieuw eigendomsbewijs van het domein. Verifieer het domein opnieuw en hij krijgt zijn plek in de wachtrij terug.",
+        "running": "De swarm is bezig. Voortgangsupdates verschijnen hieronder naarmate de test vordert.",
+        "reporting": "De scan is klaar. De bevindingen worden getoetst aan het bewijs en het rapport wordt geschreven en met jouw sleutel verzegeld.",
+        "completeReview": "Het eindrapport is verzegeld. Iemand uit ons team beoordeelt de bevindingen voordat het rapport naar je wordt vrijgegeven, en je krijgt een bericht als het is vrijgegeven.",
+        "complete": "Het eindrapport is verzegeld. Een code en een link om het te openen zijn per e-mail naar je gestuurd.",
+        "partialReview": "De test is eerder geëindigd met een gedeeltelijk resultaat. Het rapport beschrijft wat er is getest en is verzegeld. Iemand uit ons team beoordeelt de bevindingen voordat het rapport naar je wordt vrijgegeven, en je krijgt een bericht als het is vrijgegeven.",
+        "partial": "De test is eerder geëindigd met een gedeeltelijk resultaat. Het rapport beschrijft wat er is getest. Het is verzegeld, en een code en een link om het te openen zijn per e-mail naar je gestuurd.",
+        "cancelledCharged": "De test is geannuleerd. Het werk van vóór de stop is afgeschreven en de rest van de reservering staat weer op je saldo.",
+        "cancelled": "De test is geannuleerd. Er is niets afgeschreven{back, select, yes { en de reservering staat weer op je saldo} other {}}.",
+        "failed": "De test is geëindigd voordat er een rapport kon worden verzegeld. Er is niets afgeschreven{back, select, yes { en de reservering staat weer op je saldo} other {}}.",
+        "inconclusive": "De test is geëindigd zonder bruikbaar resultaat. Er is niets afgeschreven{back, select, yes { en de reservering staat weer op je saldo} other {}}.",
+        "closed": "Deze test is afgesloten."
+      },
+      "clean": {
+        "chipReview": "Tegoed in beoordeling",
+        "chipDeclined": "Tegoed niet toegepast",
+        "chipCredited": "Teruggestort",
+        "title": "Schoon resultaat",
+        "intro": "De dekking was volledig en er is niets van niveau middel of hoger bevestigd. Bij een schoon resultaat houden we maximaal {fee} en storten we de rest van het bedrag terug.",
+        "review": "Het tegoed van {credit} wordt beoordeeld: een tegoed boven {threshold} wordt eerst door ons team gecontroleerd. Tot er een besluit is, blijft de afschrijving van {charged} staan. Je krijgt een bericht als er een besluit is, en je hoeft niets te doen.",
+        "declined": "We hebben dit resultaat gecontroleerd en het tegoed van {credit} niet toegepast, dus de afschrijving van {charged} blijft staan. Mail {support} en we nemen het met je door.",
+        "credited": "We hebben {credit} teruggestort op je saldo. Deze test heeft je {charged} gekost.",
+        "nothing": "Er is niets afgeschreven voor deze test, dus er viel niets terug te storten.",
+        "small": "Deze test kostte {charged}, niet meer dan wat we houden, dus er viel niets terug te storten."
+      },
+      "back": "Alle tests",
+      "notice": {
+        "reissued": "Er is een nieuwe leveringscode gemaakt. De oude code werkt niet meer.",
+        "reissueLimited": "Er is geen nieuwe code gemaakt: het maximum aantal nieuwe codes per uur is bereikt voor dit rapport. Op de kaart onder Eindrapport staat wanneer de volgende kan.",
+        "noReport": "Deze test heeft nog geen verzegeld rapport.",
+        "cancelDoneRetest": "De hertest is geannuleerd voordat hij startte. Er is niets afgeschreven.",
+        "cancelDone": "De test is geannuleerd voordat hij startte. Er is niets afgeschreven en de reservering staat weer op je saldo.",
+        "cancelRequested": "De stop is onderweg naar de worker. De test eindigt zodra die het bevestigt, uiterlijk binnen tien minuten.",
+        "stopped": "De test is gestopt.",
+        "stoppedCharged": "Het werk van vóór de stop is afgeschreven en de rest van de reservering staat weer op je saldo.",
+        "stoppedNothing": "Er is niets afgeschreven.",
+        "stoppedNothingHold": "Er is niets afgeschreven en de reservering staat weer op je saldo.",
+        "cancelConfirm": "Vink het vakje aan om te bevestigen dat je deze test wilt stoppen.",
+        "cancelClosed": "Deze test was al afgesloten. Er is niets veranderd.",
+        "cancelRate": "Te veel verzoeken. Probeer het over een tijdje opnieuw."
+      },
+      "stats": {
+        "package": "Pakket",
+        "mode": "Modus {mode}",
+        "price": "Prijs",
+        "free": "Gratis",
+        "priceRetest": "hertest inbegrepen bij een eerdere test",
+        "priceHeld": "gereserveerd zolang de test openstaat",
+        "priceReleased": "reservering vrijgegeven",
+        "charged": "Afgeschreven",
+        "chargedRetest": "voor een hertest wordt niets afgeschreven",
+        "chargedNothing": "nog niets",
+        "chargedSoFar": "tot nu toe gebruikt",
+        "chargedFinal": "eindbedrag",
+        "updates": "Voortgangsupdates"
+      },
+      "progress": "Voortgang",
+      "ofCap": "{pct}% van het maximum",
+      "queue": {
+        "title": "Wachtrij",
+        "position": "Plek {position} van {total}",
+        "offline": "Verwachte start: onbekend zolang de scanner offline is. Je plek blijft behouden.",
+        "eta": "Verwachte start: over {eta}.",
+        "soon": "Verwachte start: zodra de worker hem oppakt, meestal binnen een minuut.",
+        "fifo": "De wachtrij werkt op volgorde van binnenkomst. De schatting is gebaseerd op hoe lang de tests voor de jouwe meestal duren, en verschuift als die klaar zijn. Zodra hij start, duurt een {test} meestal {typical}.",
+        "bandRun": "Test van {band}",
+        "verify": "Verifieer het domein opnieuw",
+        "setKey": "Stel een rapportwachtwoordzin in"
+      },
+      "explainer": {
+        "title": "Wat er tijdens deze test gebeurt",
+        "updatesTitle": "Voortgangsupdates",
+        "updates": "Bij {thresholds} van het budget krijg je een korte update met wat er tot nu toe is gevonden, hier en per e-mail. Updates zijn voorlopig.",
+        "checkedTitle": "Gecontroleerd en verzegeld",
+        "checked": "Als de scan klaar is, worden de bevindingen getoetst aan het bewijs. Daarna wordt het rapport met jouw sleutel versleuteld.",
+        "deliveredTitle": "Alleen aan jou geleverd",
+        "delivered": "We mailen een code die 48 uur geldig is. Je opent het rapport in je browser met je wachtwoordzin."
+      },
+      "findings": {
+        "title": "Live bevindingen",
+        "subtitle": "Titel, endpoint, ernst en status. Het bewijs staat in het verzegelde eindrapport.",
+        "found": "{count} gevonden",
+        "emptyOpen": "Nog geen bevindingen. De lijst vult zich naarmate de swarm ze meldt.",
+        "empty": "Voor deze test zijn geen bevindingen vastgelegd.",
+        "untitled": "Bevinding zonder titel",
+        "noEndpoint": "endpoint niet vastgelegd"
+      },
+      "updates": {
+        "title": "Voortgangsupdates",
+        "subtitle": "Korte updates telkens als het budget een drempel passeert.",
+        "empty": "Nog geen voortgangsupdate.",
+        "seq": "Update {seq} van {total}",
+        "meta": "Bij {pct}% van het budget · {date} · voorlopig"
+      },
+      "target": {
+        "title": "Doel",
+        "domain": "Geverifieerd domein: {host}",
+        "proof": "Eigendomsbewijs geldig tot {date}",
+        "notRecorded": "niet vastgelegd",
+        "authorized": "Door jou gemachtigd op {date}{aggressive, select, yes {, inclusief tests die gegevens wijzigen} other {}}. We bewaren deze registratie bij de test."
+      },
+      "source": "Waar de scan vandaan komt",
+      "stop": {
+        "title": "Moet de test stoppen?",
+        "first": "{kind, select, cancel {Er is een stop aangevraagd} hold {Deze test wordt gepauzeerd voor een beoordeling} stall {De scanner kreeg opdracht te stoppen en opnieuw te beginnen} other {Deze test wordt gestopt}}{hasTime, select, yes { om {time}} other {}}.",
+        "second": "{back, select, yes {Hij gaat terug naar de wachtrij} other {Hij eindigt}} zodra de worker het bevestigt{hasDeadline, select, yes {, uiterlijk om {deadline}} other {}}.",
+        "waitingRetest": "Deze hertest is nog niet gestart. Annuleren kost niets, en daarmee gebruik je de enige gratis hertest van de test.",
+        "waiting": "Deze test is nog niet gestart. Annuleren kost niets en de volledige reservering gaat terug naar je saldo.",
+        "workingRetest": "De worker stopt binnen tien minuten. De hertest stoppen kost niets, en daarmee gebruik je de enige gratis hertest van de test.",
+        "working": "De worker stopt binnen tien minuten. Het werk tot nu toe wordt afgeschreven (op dit moment {charged}) en de rest van de reservering wordt vrijgegeven.",
+        "confirmCancel": "Ja, annuleer deze test.",
+        "confirmRetest": "Ja, stop deze hertest.",
+        "confirmStop": "Ja, stop deze test en schrijf het gedane werk af.",
+        "cancel": "Test annuleren",
+        "stop": "Test stoppen",
+        "questions": "Vragen over deze test? Mail",
+        "withId": "met het test-id."
+      },
+      "again": {
+        "title": "Opnieuw testen?",
+        "body": "Deze test is afgesloten. Een nieuwe test van hetzelfde domein start je via het formulier, met een eigen pakket en prijs.",
+        "new": "Nieuwe test"
+      }
+    },
+    "explainer": {
+      "title": "Hoe dit werkt"
+    },
+    "finalReport": {
+      "title": "Eindrapport",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} bytes",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Rapportwachtwoordzin instellen",
+      "chip": {
+        "keyMissing": "Rapportsleutel ontbreekt",
+        "noReport": "Geen rapport",
+        "withdrawn": "Rapport ingetrokken",
+        "noBundle": "Geen verzegeld rapport",
+        "noCode": "Geen code",
+        "active": "Code actief",
+        "expired": "Code verlopen",
+        "usedUp": "Code opgebruikt",
+        "locked": "Code geblokkeerd",
+        "review": "In beoordeling door expert"
+      },
+      "open": "Het rapport wordt verzegeld en geleverd nadat de test is voltooid. We sturen een code die 48 uur geldig is en je ontsleutelt het rapport in de browser.",
+      "parked": "Deze test kan niet starten: het rapport moet met je rapportsleutel worden verzegeld, en dit account heeft er geen. Stel een rapportwachtwoordzin in en de test start vanzelf. Zonder wachtwoordzin wordt hij na {days} dagen kosteloos geannuleerd.",
+      "noReport": "Deze test is geëindigd zonder rapport. Een rapport wordt alleen vrijgegeven voor een test die eindigt met een volledig of gedeeltelijk resultaat, dus er is niets te openen en geen code aan te vragen.",
+      "withdrawn": "Het rapport van deze test is op {date} ingetrokken. Het verzegelde bestand en de leveringscodes zijn verwijderd, dus het kan niet meer worden geopend. Neem contact op met support als je hier vragen over hebt.",
+      "demoNoKey": "De test is klaar, maar er is geen rapportsleutel om het rapport mee te verzegelen. Stel een rapportwachtwoordzin in en deze voorvertoning verzegelt het rapport direct met je nieuwe sleutel.",
+      "noBundle": "Deze test is geëindigd zonder verzegeld rapport. Een rapport kan achteraf niet worden verzegeld, omdat het portaal nooit een leesbare kopie heeft. Neem contact op met support en vermeld test-id {id}.",
+      "noCode": "Er is op dit moment geen leveringscode voor dit rapport. Het verzegelde rapport zelf is opgeslagen. Vraag hieronder een code aan.",
+      "active": "De code is geldig tot {until}. Nog {left} van {max} downloads over. Een download is één keer het versleutelde bestand ophalen met de code.",
+      "openReport": "Verzegeld rapport openen",
+      "openByMail": "Open het via de link in de e-mail, of vraag hieronder een nieuwe code aan.",
+      "expired": "De laatste code is verlopen op {date}.",
+      "usedUp": "De laatste code is {max} keer gebruikt, en dat is het maximum.",
+      "locked": "De laatste code is geblokkeerd{attempts, select, yes { na 10 verkeerde pogingen} other {}}.",
+      "lockedOn": "De laatste code is geblokkeerd op {date}{attempts, select, yes { na 10 verkeerde pogingen} other {}}.",
+      "untouched": "Het verzegelde rapport zelf is onaangetast. Vraag hieronder een nieuwe code aan.",
+      "mail": {
+        "sent": "De code is gemaild naar {to}.",
+        "pending": "De mail met de code is nog niet verstuurd. We blijven proberen hem af te leveren bij {to}.",
+        "bounced": "De mail met de code is naar {to} gestuurd, maar kwam onbestelbaar terug. Neem contact op met support: het adres van een account kan niet in het portaal worden gewijzigd.",
+        "suppressed": "We sturen geen mail naar {to}: eerdere mail naar dit adres kwam terug of werd geweigerd. Neem contact op met support.",
+        "failed": "De mail met de code kon niet naar {to} worden gestuurd. Vraag een nieuwe code aan. Blijft dit gebeuren, neem dan contact op met support."
+      },
+      "review": "Het rapport is verzegeld met je rapportsleutel. Voordat het naar je wordt vrijgegeven, beoordeelt iemand uit ons team de bevindingen van deze Deep-test. Je krijgt een bericht met de code om het rapport te openen zodra het is vrijgegeven.",
+      "sealed": "Het rapport is verzegeld met je rapportsleutel. Het portaal bewaart alleen het verzegelde bestand en kan het niet openen.",
+      "sealedToKey": "Verzegeld met sleutel",
+      "earlierKey": "Een eerdere sleutel. Dit rapport opent met de wachtwoordzin van die sleutel.",
+      "sha": "SHA-256 van de verzegelde bundel",
+      "bundleLine": "{size}, verzegeld op {date}. De leveringspagina controleert de download met deze hash voordat er iets wordt geopend.",
+      "reissue": "Mail me een nieuwe code",
+      "limited": "Je hebt het afgelopen uur {limit} nieuwe codes aangevraagd. De volgende kan na {retry}.",
+      "anHour": "een uur",
+      "rules": "De leveringscode verloopt na 48 uur. Je wachtwoordzin is nodig om te ontsleutelen. Een nieuwe code vervangt de huidige en gaat alleen naar het adres van het account. Maximaal {limit} nieuwe codes per uur.",
+      "localCode": "Lokale leveringscode: {code}"
+    },
+    "swarm": {
+      "warning": "waarschuwing",
+      "title": "Wat de swarm denkt",
+      "subtitle": "Geselecteerde notities van de operator, geen ruwe redenering van het model.",
+      "notes": "{count} {count, plural, one {notitie} other {notities}}",
+      "live": "live",
+      "archive": "archief",
+      "collapse": "Inklappen",
+      "expand": "Uitklappen",
+      "warningLabel": "waarschuwingslabel",
+      "waiting": "Wachten op de eerste notities van de swarm.",
+      "empty": "Voor deze test zijn geen notities vastgelegd.",
+      "showing": "De laatste {shown} van {total} notities worden getoond.",
+      "updates": "Wordt elke paar seconden bijgewerkt zolang de test openstaat.",
+      "read": "Notities lezen",
+      "error": "De live feed kon niet worden ververst. Hij probeert het vanzelf opnieuw.",
+      "roles": {
+        "mapper": "Aanvalsoppervlak in kaart",
+        "authz": "Toegangscontrole",
+        "injector": "Invoer en injectie",
+        "chain": "Aanvalspaden",
+        "exploiter": "Bewijs van impact",
+        "frontend": "Client- en bundle-analyse",
+        "api": "API-contracten en versies",
+        "cloud": "Infrastructuur en blootstelling",
+        "session": "Identiteit en sessies",
+        "logic": "Bedrijfslogica en race conditions",
+        "overseer": "Laatste controle en bewijsaudit",
+        "reporter": "Bewijs en verslag",
+        "swarm": "Agent"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Open je verzegelde rapport",
+    "stillStored": "Het verzegelde rapport zelf staat nog in het account. De eigenaar kan na het inloggen een nieuwe code aanvragen.",
+    "problem": {
+      "replaced": "Er is een nieuwere code voor dit rapport uitgegeven, dus deze code en de bijbehorende link werken niet meer. De nieuwere code gaat per e-mail naar de eigenaar van het account, met een eigen link.",
+      "locked": "Deze leveringscode is geblokkeerd na te veel verkeerde codes en werkt niet meer. {stillStored}",
+      "expired": "Deze leveringscode is verlopen. Een code is 48 uur geldig. {stillStored}",
+      "used": "Deze leveringscode is {max} keer gebruikt, en dat is het maximum. {stillStored}",
+      "unknown": "Deze link leidt niet naar een rapport. Misschien is hij onvolledig, of wordt het rapport niet meer aangeboden. Ben je de eigenaar? Log dan in: op de testpagina zie je of er een rapport is."
+    },
+    "notAvailable": "Deze leveringslink is niet beschikbaar.",
+    "openRun": "Open de testpagina",
+    "requestCode": "Vraag een nieuwe code aan",
+    "signIn": "Inloggen",
+    "signInReissue": "Log in om een nieuwe code te krijgen",
+    "eyebrow": "Verzegelde levering",
+    "title": "Open je rapport.",
+    "intro": "Het rapport voor {host} is verzegeld met je rapportsleutel. Vul de code uit de e-mail in (48 uur geldig) en je rapportwachtwoordzin. Het ontsleutelen gebeurt in deze browser.",
+    "expires": "Link verloopt {date}. Nog {left} {left, plural, one {download} other {downloads}} over. Een download is één keer het versleutelde bestand ophalen met deze code. Het geopende rapport opslaan of afdrukken telt niet mee.",
+    "support": "Support kan het rapport niet ontsleutelen en je wachtwoordzin niet herstellen. Dat is bewust: het verzegelde rapport opent alleen met jouw rapportsleutel en jouw wachtwoordzin. Een code kan {max} keer worden gebruikt. Een verkeerde wachtwoordzin intypen kost geen download.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Deze browser ondersteunt geen WebCrypto. Gebruik een actuele browser via HTTPS.",
+        "malformedData": "De rapportgegevens zijn beschadigd en konden niet worden gelezen.",
+        "malformedKey": "De rapportsleutel is beschadigd en kon niet worden gelezen.",
+        "wrongPassphrase": "Verkeerde wachtwoordzin. Het rapport is niet ontsleuteld.",
+        "damaged": "De download komt niet overeen met het opgeslagen rapport (de SHA-256 verschilt). Er is niets geopend. Probeer het opnieuw.",
+        "wrongKey": "Dit rapport is verzegeld met een andere rapportsleutel. Gebruik de wachtwoordzin of herstelkit van de sleutel waarmee het verzegeld is.",
+        "integrity": "Het rapport kwam niet door de integriteitscontrole en is niet geopend. De opgeslagen bundel is mogelijk beschadigd.",
+        "badKit": "Dit bestand is geen herstelkit van hackmywebsite.ai.",
+        "newerKit": "Deze herstelkit heeft een nieuwer formaat dan deze pagina begrijpt."
+      },
+      "unreachable": "De server is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+      "notOpened": "Het rapport kon niet worden geopend. Er is niets getoond.",
+      "kitMismatch": "Deze herstelkit hoort bij sleutel {kitKey}. Dit rapport is verzegeld met sleutel {keyId}. Laad de kit van die sleutel.",
+      "kitLoaded": "Herstelkit voor sleutel {kitKey} geladen. Hij blijft in deze browser.",
+      "enterCode": "Vul de leveringscode in (48 uur geldig).",
+      "needKit": "Laad eerst je herstelkitbestand, of log in als eigenaar van het account. Je code is niet gebruikt.",
+      "enterPassphrase": "Vul je rapportwachtwoordzin in.",
+      "couldNotOpenLink": "Deze leveringslink kon niet worden geopend.",
+      "codeNotUsed": "{message} Je code is niet gebruikt.",
+      "printTitle": "Afdrukversie van het rapport",
+      "printBlocked": "Deze browser blokkeerde afdrukken vanaf de pagina. Download de HTML en druk dat bestand af.",
+      "decryptedFor": "Rapport ontsleuteld voor {host}",
+      "downloadsUsed": "{downloads} van {max} downloads gebruikt. Code verloopt {date}.",
+      "print": "Afdrukken / PDF",
+      "bundleSha": "SHA-256 van de verzegelde bundel",
+      "reportKey": "Rapportsleutel",
+      "matched": "De verzegelde bundel kwam overeen met deze hash voordat hij werd geopend. De voorvertoning hieronder kan geen scripts uitvoeren en niets van buitenaf laden.",
+      "downloadNote": "Een gedownload HTML- of ZIP-bestand is niet meer beschermd zodra het op je apparaat staat: het is niet versleuteld en de beveiliging van deze voorvertoning geldt er niet voor.",
+      "frameTitle": "Verzegeld rapport voor {host}",
+      "localCode": "Lokale leveringscode: {code}",
+      "codeLabel": "Leveringscode (48 uur geldig)",
+      "ownerKey": "Je bent ingelogd als eigenaar van het account, dus deze browser heeft je vergrendelde rapportsleutel al{retired}. Je wachtwoordzin is nog wel nodig.",
+      "retired": " ({keyId}, een eerdere sleutel: gebruik de wachtwoordzin die je daarvoor had)",
+      "kitLabel": "Herstelkitbestand",
+      "kitHelp": "Het bestand dat je hebt opgeslagen toen je je rapportsleutel aanmaakte ({keyId}). Het wordt in deze browser gelezen en nooit geüpload.",
+      "noKit": "Geen kit bij de hand?",
+      "signInOwner": "Log in als eigenaar van het account",
+      "openAgain": "en open deze link opnieuw.",
+      "ownerNoKey": "Je account heeft de vergrendelde sleutel voor dit rapport niet meer, dus de kit is de enige manier om het te openen.",
+      "otherAccount": "Je bent ingelogd op een account dat niet de eigenaar van dit rapport is.",
+      "passphraseLabel": "Rapportwachtwoordzin",
+      "passphrasePlaceholder": "Je rapportwachtwoordzin",
+      "decrypting": "Ontsleutelen...",
+      "open": "Verzegeld rapport openen",
+      "footer": "Het ontsleutelen gebeurt in deze browser. Je wachtwoordzin wordt nooit naar de server gestuurd. Hij wordt eerst met je sleutel gecontroleerd, dus een typefout kost geen code."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Eerst toestemming",
+        "text": "We testen alleen sites waarvan je hebt laten zien dat ze van jou zijn."
+      },
+      "fix": {
+        "title": "Oplossen, niet schrikken",
+        "text": "Bij elk probleem krijg je een heldere uitleg en de stappen om het op te lossen."
+      },
+      "yours": {
+        "title": "Alleen voor jou",
+        "text": "Je rapport is vergrendeld. Alleen jij kunt het openen."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Laat zien dat hij van jou is",
+        "text": "Zet een korte code op je site of in je domeininstellingen, of bevestig per e-mail. Dan weten we dat hij van jou is."
+      },
+      "pick": {
+        "title": "Kies een pakket",
+        "text": "Snelle scan, Pentest of Deep, elk voor één vaste prijs. Waardeer je saldo op en start je tests daarvan, of betaal per test bij het afrekenen."
+      },
+      "test": {
+        "title": "Wij testen",
+        "text": "Onze agents testen je site. Een test kost nooit meer dan de prijs."
+      },
+      "read": {
+        "title": "Lees je rapport",
+        "text": "Je krijgt een vergrendeld rapport en een code per e-mail. Alleen jij kunt het openen."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS-record",
+        "text": "Een TXT-waarde bij _hackmywebsite op je domein."
+      },
+      "file": {
+        "title": "Bestand op de site",
+        "text": "Een klein tekstbestand onder /.well-known/."
+      },
+      "meta": {
+        "title": "Metatag",
+        "text": "Eén tag in de head van je homepage."
+      },
+      "mail": {
+        "title": "Functioneel mailadres",
+        "text": "Een code naar admin@, security@ of een ander functioneel adres op het domein."
+      },
+      "signed": {
+        "title": "Ondertekende machtiging",
+        "text": "Een ondertekende verklaring die ons team met de hand controleert."
+      }
+    },
+    "listJoin": "{list} en {last}",
+    "faq": {
+      "pentest": {
+        "q": "Is dit een penetratietest?",
+        "a": "Het is een geautoriseerde beveiligingstest, uitgevoerd door agents. Bij elke bevinding zit het verzoek en het antwoord dat hem bewijst. Exploitatie die iets wijzigt, gebeurt alleen met uitdrukkelijke toestemming op een geverifieerd doel."
+      },
+      "firstRun": {
+        "q": "Wat heb ik nodig voor mijn eerste test?",
+        "a": "Een geverifieerd domein en een rapportwachtwoordzin. Het portaal laat zien wat er nog ontbreekt. Een test start van je saldo, dat je vooraf kunt opwaarderen. Dekt je saldo de prijs niet, dan betaal je die test bij het afrekenen."
+      },
+      "cost": {
+        "q": "Wat kost het?",
+        "a": "Eén vaste prijs per test, exclusief btw: {prices}. Voor {onRequest} geldt een prijs op aanvraag. Bij een Pentest en een Deep-test zit één gratis hertest binnen {days} dagen na afronding van de test."
+      },
+      "clean": {
+        "q": "Wat als er niets wordt gevonden?",
+        "a": "Een resultaat telt als schoon als de dekking volledig was, er niets van niveau middel of hoger is bevestigd en er niets van niveau hoog of kritiek wordt vermoed. Je betaalt dan maximaal €50: de rest van de prijs komt direct terug op je saldo, of na een controle door ons team als het om meer dan €250 gaat."
+      },
+      "fails": {
+        "q": "Wat als de test mislukt?",
+        "a": "Een test die mislukt of eindigt zonder bruikbaar resultaat kost niets, en het gereserveerde bedrag wordt vrijgegeven."
+      },
+      "cancel": {
+        "q": "Kan ik een test annuleren?",
+        "a": "Ja. Een wachtende test wordt kosteloos geannuleerd. Een lopende test stopt binnen ongeveer tien minuten en je betaalt voor het werk dat tot dan toe is gedaan, nooit meer dan de prijs."
+      },
+      "expire": {
+        "q": "Verloopt mijn saldo, en kan ik het terugkrijgen?",
+        "a": "Elke opwaardering is 42 dagen geldig en we herinneren je er 12 en 4 dagen van tevoren aan. Support kan het ongebruikte deel van een opwaardering terugstorten op je kaart."
+      },
+      "read": {
+        "q": "Kunnen jullie mijn rapport lezen?",
+        "a": "Nee. Het eindrapport is verzegeld met jouw rapportsleutel, en alleen jouw wachtwoordzin ontgrendelt die sleutel. Medewerkers en support kunnen alleen versleutelde gegevens downloaden. De testpagina toont titels van bevindingen met hun ernst en endpoint, en de voortgang, tijdens en na de test. Het bewijs en het volledige rapport worden alleen als verzegelde bundel bewaard."
+      },
+      "open": {
+        "q": "Hoe open ik mijn rapport?",
+        "a": "We mailen een link en een code die 48 uur geldig is. Je opent het rapport in je browser met die code en je wachtwoordzin: ingelogd, of op een ander apparaat met de herstelkit die je hebt opgeslagen. Je kunt een nieuwe code aanvragen als je die nodig hebt."
+      },
+      "passphrase": {
+        "q": "Wat als ik mijn wachtwoordzin kwijt ben?",
+        "a": "We kunnen hem niet herstellen, want we ontvangen hem nooit. Rapporten die ermee verzegeld zijn, blijven dicht. Je kunt een nieuwe sleutel instellen voor toekomstige rapporten."
+      },
+      "own": {
+        "q": "Hoe weten jullie dat de site van mij is?",
+        "a": "Voor een test toon je aan dat je de site beheert, met een DNS-record, een bestand op de site, een metatag, een code naar een functioneel mailadres op het domein of een ondertekende machtiging. Een bewijs is 90 dagen geldig en de controle wordt herhaald als de test start."
+      },
+      "subdomains": {
+        "q": "Geldt een verificatie ook voor mijn subdomeinen?",
+        "a": "Hij geldt voor de exacte naam en de www-variant. Elk ander subdomein voeg je apart toe en verifieer je apart."
+      },
+      "client": {
+        "q": "Kan ik een site testen die ik voor een klant beheer?",
+        "a": "Ja, met bewijs van de eigenaar: de klant plaatst het DNS-record, het bestand of de metatag, of ondertekent een machtiging die jij uploadt en die wij bij de ondertekenaar bevestigen."
+      },
+      "duration": {
+        "q": "Hoe lang duurt het?",
+        "a": "Een Snelle scan duurt meestal {recon} zodra hij start, een Pentest {pentest} en een Deep-test {deep}. Terwijl je wacht, toont het portaal je plek in de wachtrij en een verwachte starttijd, en je krijgt een e-mail als je test start. Het rapport van een Deep-test volgt zodra ons team de bevindingen heeft beoordeeld."
+      }
+    },
+    "severity": {
+      "critical": "Kritiek",
+      "high": "Hoog",
+      "medium": "Middel",
+      "low": "Laag",
+      "info": "Info"
+    },
+    "preview": {
+      "verdict": "Oordeel",
+      "more": "Nog {count} bevindingen, het herstelplan en wat standhield"
+    },
+    "hero": {
+      "start": "Start een test",
+      "how": "Hoe het werkt"
+    },
+    "side": {
+      "title": "Wij staan aan jouw kant.",
+      "p1": "Vroeg of laat probeert iemand in te breken op je website. Dan kun je beter zelf de eerste zijn.",
+      "p2": "We testen je site zoals een hacker dat zou doen. Alleen met jouw toestemming, alleen jij ziet de resultaten, en bij elk probleem krijg je een oplossing.",
+      "p3": "We willen je niet bang maken. We willen je helpen de gaten te dichten voordat iemand anders ze vindt."
+    },
+    "method": {
+      "title": "Hoe het werkt, in vier stappen.",
+      "text": "Jij kiest wat we testen en hoeveel je maximaal wilt uitgeven. Je kunt elke stap volgen in je account."
+    },
+    "team": {
+      "title": "Een vast team van getrainde agents.",
+      "text": "Elke agent is getraind voor één taak en doet verder niets. Ze werken tegelijk aan je site, geven elkaar aanwijzingen door, en een leidende agent controleert elk resultaat nog eens voordat het bij jou komt. Klik op een agent om kennis te maken."
+    },
+    "evidence": {
+      "title": "Bij elk probleem zit bewijs.",
+      "p1": "Per probleem zie je wat we deden, wat er gebeurde, waarom het ertoe doet en hoe je het oplost.",
+      "p2": "Dit is een echt rapport van een test op {target}, een testapp die we expres onveilig hebben gebouwd. Nepgegevens, echte bevindingen.",
+      "cta": "Lees het voorbeeldrapport"
+    },
+    "pricing": {
+      "title": "Prijzen.",
+      "text": "Eén vaste prijs per test, exclusief btw. Een test kost nooit meer dan de prijs. Bij een Pentest en een Deep-test zit één gratis hertest binnen {days} dagen.",
+      "featured": "goede eerste keuze",
+      "from": "vanaf",
+      "exVat": "exclusief btw",
+      "start": "Starten",
+      "quote": "Vraag een offerte aan",
+      "footnote": "Waar btw van toepassing is, telt Stripe die op bij het afrekenen. Ongebruikt saldo blijft 42 dagen geldig. Vinden we niets, dan betaal je maximaal €50."
+    },
+    "sealed": {
+      "title": "Alleen jij kunt je rapport lezen.",
+      "text": "Als de test klaar is, wordt je rapport vergrendeld met je eigen sleutel. Je krijgt een code per e-mail. Open het in je account, of op een ander apparaat met je herstelkit. Wij kunnen opgeslagen rapporten niet lezen.",
+      "codeValue": "48u",
+      "codeLabel": "code",
+      "keyValue": "Jouw sleutel",
+      "keyLabel": "geen hoofdsleutel",
+      "atRestValue": "Versleuteld",
+      "atRestLabel": "in opslag"
+    },
+    "ownSites": {
+      "title": "We testen alleen sites die van jou zijn.",
+      "text": "De site van een ander testen mag niet. Daarom laat je eerst zien dat de site van jou is, op een van vijf eenvoudige manieren. Vlak voordat de test start, controleren we het opnieuw."
+    },
+    "live": {
+      "title": "Volg je test terwijl hij loopt.",
+      "text": "Geen zwarte doos. Terwijl de agents werken, zie je in je account wat ze doen, wat ze tot nu toe hebben gevonden en hoeveel van de prijs al is gebruikt. Je kunt de test op elk moment stoppen.",
+      "b1": "Updates terwijl de test loopt",
+      "b2": "Een e-mail als hij start en als je rapport klaar is",
+      "b3": "Altijd te stoppen, je betaalt alleen wat is gebruikt",
+      "running": "Test loopt al 1 u 12 min",
+      "badge": "Live",
+      "used": "Tot nu toe gebruikt",
+      "usedOf": "{used} van {total}",
+      "e1": "Mapper vond 148 pagina’s en 12 formulieren",
+      "e2": "Access test de klantlogin",
+      "e3": "Mogelijke zwakke plek in het contactformulier",
+      "e3tag": "Wordt gecontroleerd",
+      "e4": "Bevestigd: beheerpagina bereikbaar zonder in te loggen",
+      "e4tag": "Hoog",
+      "e5": "Injector test het zoekveld",
+      "e5tag": "Nu"
+    },
+    "reviews": {
+      "title": "Wat anderen over ons zeggen.",
+      "text": "Winkeleigenaren, oprichters en developers die hun site bij ons hebben getest."
+    },
+    "questions": "Vragen.",
+    "final": {
+      "title": "Vind je zwakke plekken voordat een ander dat doet.",
+      "text": "Kies een pakket, laat zien dat de site van jou is, en krijg een helder rapport met oplossingen. Een Snelle scan kost {price}.",
+      "start": "Start je test",
+      "talk": "Neem contact op"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Pauzeren",
+    "play": "Automatisch afspelen",
+    "captions": {
+      "website": {
+        "title": "Dit is je website.",
+        "text": "Iedereen op internet kan erbij. Dat betekent ook dat iedereen kan proberen in te breken."
+      },
+      "test": {
+        "title": "Wij testen hem voor je.",
+        "text": "Met jouw toestemming proberen onze agents binnen te komen, zoals een hacker dat zou doen. Elke agent controleert één onderdeel."
+      },
+      "us": {
+        "title": "Je weet altijd dat wij het zijn.",
+        "text": "Ons testverkeer komt van één vast adres en draagt onze naam. Je hostingpartij ziet precies wat we doen."
+      },
+      "hosted": {
+        "title": "Waar hij ook gehost wordt.",
+        "text": "Het maakt niet uit waar je site draait. We kunnen hem testen."
+      },
+      "own": {
+        "title": "Alleen je eigen site.",
+        "text": "Eerst laat je zien dat de site van jou is. We testen nooit iets anders."
+      },
+      "checked": {
+        "title": "Alles wordt gecontroleerd.",
+        "text": "Inlogpagina’s, formulieren, pagina’s en instellingen. Elk probleem dat we vinden, controleren we opnieuw voordat het in je rapport komt."
+      },
+      "advice": {
+        "title": "Duidelijk advies.",
+        "text": "Per probleem: wat het is, hoe ernstig het is en hoe je het oplost."
+      },
+      "read": {
+        "title": "Alleen jij kunt het lezen.",
+        "text": "Je rapport is vergrendeld. Alleen jij kunt het openen. Elke test heeft één vaste prijs."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Swarm-agents",
+    "agents": {
+      "mapper": {
+        "tag": "De verkenner",
+        "text": "Vindt elke pagina, elk formulier en elke verborgen ingang op je site, zodat de rest van het team precies weet waar ze moeten zoeken.",
+        "steps": {
+          "0": "Doorzoekt pagina’s, scripts en sitemaps",
+          "1": "Zet formulieren, parameters en API-routes op een rij",
+          "2": "Plaatst de kaart op het gedeelde bord"
+        }
+      },
+      "access": {
+        "tag": "De slotentester",
+        "text": "Controleert of iemand binnen kan komen waar dat niet mag: in gegevens van andere klanten, beheerpagina’s of oude sessies.",
+        "steps": {
+          "0": "Verwisselt account- en record-ID’s",
+          "1": "Roept beveiligde routes aan zonder sessie",
+          "2": "Speelt oude en verlopen tokens opnieuw af"
+        }
+      },
+      "injector": {
+        "tag": "De stresstester",
+        "text": "Vult elk veld met invoer die je site niet verwacht, en kijkt of er iets breekt of te veel wordt prijsgegeven.",
+        "steps": {
+          "0": "Test formulieren, headers en queryparameters",
+          "1": "Zoekt naar SQL-, script- en template-injectie",
+          "2": "Blijft binnen de toestemming die je gaf"
+        }
+      },
+      "impact": {
+        "tag": "De bewijsbouwer",
+        "text": "Laat zien wat een aanvaller echt met een zwakke plek kan doen, zodat je weet welke problemen je eerst moet oplossen.",
+        "steps": {
+          "0": "Koppelt bevindingen aan elkaar tot een aanvalspad",
+          "1": "Meet wat er bloot ligt",
+          "2": "Voegt het verzoek, het antwoord en de oplossing toe"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Eigenaar",
+      "CTO": "CTO",
+      "Founder": "Oprichter",
+      "Lead developer": "Lead developer",
+      "Operations": "Operations",
+      "Partner": "Partner"
+    }
+  },
+  "login": {
+    "metaTitle": "Inloggen | hackmywebsite.ai",
+    "errors": {
+      "email": "Vul een geldig e-mailadres in.",
+      "config": "Inloggen per e-mail is op deze server nog niet ingesteld.",
+      "rate": "Te veel inlogverzoeken vanaf dit netwerk. Wacht {minutes} minuten en probeer het opnieuw.",
+      "send": "We konden de inlogmail nu niet versturen. Probeer het over een minuut opnieuw.",
+      "undeliverable": "We sturen geen mail naar dit adres: eerdere mail kwam terug of werd als ongewenst gemeld, dus er is geen link verstuurd. Schrijf vanaf die mailbox naar {support} en we zoeken het uit. Inloggen met een ander adres opent een apart, leeg account.",
+      "verification": "Die inloglink is niet meer geldig. Een link werkt één keer en verloopt na {minutes} minuten. Vraag hieronder een nieuwe aan.",
+      "accessDenied": "Met dit account kun je niet inloggen.",
+      "default": "Inloggen is niet gelukt. Probeer het opnieuw."
+    },
+    "eyebrow": "Portaal",
+    "title": "Log in en zie wat er bloot ligt.",
+    "intro": "Met een magische link blijft het account eenvoudig. Je saldo, geverifieerde domeinen en tests staan op één plek. Wij zijn de goeden: we testen wat van jou is, met jouw toestemming, en alleen jij kunt het eindrapport openen.",
+    "point1": "Verifieer een domein dat van jou is met een DNS-record, een bestand, een metatag of een functioneel mailadres.",
+    "point2": "Eén keer opwaarderen. Wat een test niet gebruikt, gaat terug naar je saldo.",
+    "point3": "Krijg een melding als de swarm start en als er een voortgangsupdate klaarstaat.",
+    "sampleReport": "Bekijk hoe een rapport eruitziet",
+    "signIn": "Inloggen",
+    "localMode": "lokale modus",
+    "sentTo": "Er is een inloglink onderweg naar {email}, als dat adres onze mail kan ontvangen.",
+    "sentAnon": "Er is een inloglink onderweg, als het adres dat je invulde onze mail kan ontvangen.",
+    "sentExpiry": "De link werkt één keer en verloopt na {minutes} minuten.",
+    "sentWrong": " Niet jouw adres? Vul hieronder het juiste in.",
+    "sentSpam": "Na een paar minuten nog niets? Kijk in je spammap. Eén adres krijgt maximaal {limit} links per {minutes} minuten en {daily} per dag: een verzoek daarboven wordt zonder bericht genegeerd.",
+    "workEmail": "Zakelijk e-mailadres",
+    "enterLocal": "Naar het lokale portaal",
+    "sendLink": "Stuur magische link",
+    "localNote": "In de lokale modus ben je direct ingelogd. Die bestaat alleen op een lokale installatie.",
+    "mailNote": "We mailen je een link die één keer werkt en na {minutes} minuten verloopt. We gebruiken dit adres alleen voor je account, meldingen en leveringscodes.",
+    "continueNote": "Na het inloggen ga je verder naar de pagina die je had opgevraagd.",
+    "backToSite": "Terug naar de site",
+    "needHelp": "Hulp nodig?",
+    "confirm": {
+      "metaTitle": "Inloggen bevestigen | hackmywebsite.ai",
+      "title": "Inloggen bevestigen",
+      "aboutTo": "Je staat op het punt in te loggen als",
+      "switching": "Deze browser is nu ingelogd als {current}. Als je doorgaat, wissel je naar het account hierboven.",
+      "button": "Inloggen",
+      "note": "De link werkt één keer en verloopt {minutes} minuten nadat hij is aangevraagd. Heb je hem niet aangevraagd? Sluit deze pagina: er gebeurt niets zolang je niet op de knop drukt."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Inlogadres bevestigen | hackmywebsite.ai",
+    "eyebrow": "Inlogadres",
+    "invalid": "Een bevestigingslink werkt één keer, {hours} uur lang, en alleen zolang het verzoek openstaat. Log in en vraag het opnieuw aan op je accountpagina als je de wijziging nog nodig hebt.",
+    "refused": {
+      "taken": "Dit adres hoort al bij een account en kan dus niet het inlogadres van een ander account worden. Er is niets gewijzigd. Wil je dit adres daar gebruiken, dan moet het account waar het bij hoort eerst worden opgeheven. Of kies een ander adres.",
+      "staffAddress": "Dit adres kan niet het inlogadres van een klantaccount worden. Er is niets gewijzigd."
+    },
+    "done": {
+      "addressConfirmed": "Adres bevestigd",
+      "changeConfirmed": "Wijziging bevestigd",
+      "ready": "Beide adressen zijn bevestigd. Onze medewerkers voeren de wijziging nu door. Je krijgt een mail op beide adressen als het klaar is. Log tot die tijd in met je huidige adres.",
+      "new": "Dit adres is bevestigd. De wijziging moet ook worden bevestigd vanaf het huidige inlogadres van het account: we hebben daar een link naartoe gemaild.",
+      "old": "De wijziging is bevestigd vanaf je huidige adres. Hij moet ook worden bevestigd vanaf het nieuwe adres: we hebben daar een link naartoe gemaild."
+    },
+    "rateTitle": "Te veel pogingen",
+    "rateText": "Er zijn te veel bevestigingen geprobeerd vanaf dit netwerk. Wacht een paar minuten en open de link opnieuw.",
+    "refusedTitle": "Dit adres kan niet worden gebruikt",
+    "invalidTitle": "Deze link werkt niet meer",
+    "openAccount": "Open je account",
+    "newTitle": "Bevestig je nieuwe inlogadres",
+    "newIntro": "Je staat op het punt te bevestigen dat dit adres van jou is:",
+    "newBody": "Zodra onze medewerkers de wijziging hebben doorgevoerd, wordt dit het inlogadres van het account {old}. Tot die tijd verandert er niets.",
+    "newButton": "Bevestig dit adres",
+    "notAsked": "Heb je dit niet aangevraagd? Sluit deze pagina: er gebeurt niets zolang je niet op de knop drukt.",
+    "oldTitle": "Bevestig de wijziging van je inlogadres",
+    "oldIntro": "Je staat op het punt te bevestigen dat het inlogadres van je account",
+    "oldBody": "mag veranderen in {new}. Er verandert niets totdat ook het nieuwe adres is bevestigd en onze medewerkers de wijziging hebben doorgevoerd.",
+    "oldButton": "Bevestig de wijziging",
+    "oldNotAsked": "Heb je dit niet aangevraagd? Sluit deze pagina en schrijf naar {abuse}: er gebeurt niets zolang je niet op de knop drukt."
+  },
+  "packages": {
+    "retestLine": "Eén gratis hertest van hetzelfde domein, gestart binnen {days} dagen na afronding van de test",
+    "from": "vanaf {price}",
+    "testLabel": "{test} van {host}",
+    "RECON": {
+      "name": "Snelle scan",
+      "testName": "Snelle scan",
+      "summary": "Brengt de buitenkant van de site in kaart en doet lichte controles, zonder exploitatie.",
+      "contents": {
+        "0": "Een overzicht van de pagina’s, routes en endpoints die de site toont",
+        "1": "Lichte controles van toegangsbeheer en invoerverwerking, alleen met lezende verzoeken (GET, HEAD en OPTIONS)",
+        "2": "Er wordt niets misbruikt en niets op de site gewijzigd",
+        "3": "Verzegeld eindrapport"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "De swarm test actief toegangsbeheer, injectie, sessies, API’s en bedrijfslogica, zonder iets te wijzigen.",
+      "contents": {
+        "0": "De volledige agent-swarm, zonder gegevens op de site te wijzigen",
+        "1": "Geverifieerde bevindingen: elke hoge en kritieke bevinding wordt nagespeeld voordat hij in het rapport komt",
+        "2": "Verzegeld eindrapport",
+        "3": "Eén gratis hertest van hetzelfde domein, gestart binnen {days} dagen na afronding van de test"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep-test",
+      "summary": "Als de Pentest, plus bewijs van impact op testobjecten die de agents zelf aanmaken, met jouw toestemming.",
+      "contents": {
+        "0": "Alles uit de Pentest",
+        "1": "Bewijs van impact: de agents mogen objecten wijzigen die ze zelf aanmaken, en zetten ze daarna terug",
+        "2": "Alleen met jouw uitdrukkelijke toestemming voor tests die gegevens wijzigen",
+        "3": "Iemand uit ons team beoordeelt elke bevinding voordat het rapport naar je gaat, ook bij de hertest",
+        "4": "Bij het vrijgegeven rapport een link om een gesprek met ons erover in te plannen",
+        "5": "Eén gratis hertest van hetzelfde domein, gestart binnen {days} dagen na afronding van de test"
+      }
+    },
+    "onRequest": {
+      "name": "Groter of terugkerend",
+      "priceLabel": "Op aanvraag",
+      "summary": "Meerdere domeinen of periodieke tests, eerst met ons afgestemd.",
+      "contents": {
+        "0": "Meerdere domeinen",
+        "1": "Periodieke tests"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Voortgangsupdates tijdens de test",
+    "RECON": {
+      "includes": {
+        "0": "Overzicht van routes en endpoints",
+        "1": "Grenzen van de inlogbeveiliging",
+        "2": "Voortgangsupdates tijdens de test",
+        "3": "Verzegeld eindrapport"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Alles uit Recon",
+        "1": "Exploitatie zonder iets te wijzigen",
+        "2": "Voortgangsupdates tijdens de test",
+        "3": "Verzegeld eindrapport"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "De volledige swarm",
+        "1": "Wijzigingen met toestemming, alleen op eigen testobjecten",
+        "2": "Voortgangsupdates tijdens de test",
+        "3": "Verzegeld eindrapport"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 tot €99",
+        "typical": "1 tot 3 uur"
+      },
+      "100-249": {
+        "label": "€100 tot €249",
+        "typical": "2 tot 6 uur"
+      },
+      "250-499": {
+        "label": "€250 tot €499",
+        "typical": "4 tot 12 uur"
+      },
+      "500-999": {
+        "label": "€500 tot €999",
+        "typical": "12 tot 24 uur"
+      },
+      "1000-4999": {
+        "label": "€1,000 tot €4,999",
+        "typical": "1 tot 3 werkdagen"
+      },
+      "5000+": {
+        "label": "€5,000 en meer",
+        "typical": "5 tot 10 werkdagen"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Voorbeeldrapport | hackmywebsite.ai",
+    "metaDescription": "Een echt rapport van hackmywebsite.ai van een test op PixelDrop, een testapp die expres onveilig is gebouwd. Elke bevinding met bewijs, het risico in gewone taal en de oplossing.",
+    "eyebrow": "Voorbeeldrapport",
+    "title": "Beveiligingstest van {target}",
+    "date": "Datum",
+    "runTime": "Duur",
+    "agents": "Agents",
+    "agentSteps": "Stappen van agents",
+    "disclaimer": "Dit is een echt rapport, ingekort voor het web. Het doel is een testapp die we expres onveilig hebben gebouwd, dus er staan geen echte klantgegevens in. Wachtwoorden, tokens en werkende aanvalscode zijn bewust weggelaten.",
+    "verdict": "Oordeel",
+    "rawNote": "De agents legden {raw} ruwe bevindingen vast. Dubbele zijn samengevoegd en elke bewering is getoetst aan het bewijs. Daarna bleven er {total} punten voor het rapport over.",
+    "findingsLabel": "Bevindingen",
+    "findingsTitle": "Wat we vonden",
+    "findingsLead": "Bij elke bevinding staat waar hij zit, wat we zagen, waarom het ertoe doet en hoe je het oplost. Bevestigd betekent dat de agents het hebben bewezen met een echt verzoek en antwoord. Vermoed betekent dat de signalen er zijn, maar het bewijs nog niet compleet is.",
+    "status": {
+      "confirmed": "bevestigd",
+      "suspected": "vermoed"
+    },
+    "severity": {
+      "critical": "Kritiek",
+      "high": "Hoog",
+      "medium": "Middel",
+      "low": "Laag",
+      "info": "Info"
+    },
+    "whatWeSaw": "Wat we zagen",
+    "whyItMatters": "Waarom het ertoe doet",
+    "howToFix": "Zo los je het op",
+    "defaultRisk": "Op zichzelf klein, maar het helpt een aanvaller de grotere gaten te vinden.",
+    "proof": "Bewijs, ingelogd als het demo-account met alleen leesrechten",
+    "planLabel": "Herstelplan",
+    "planTitle": "Wat je moet doen, op volgorde",
+    "planLead": "Het rapport zet de bevindingen om in een plan. Bovenaan staan de stappen die de wegen naar een volledige overname afsluiten.",
+    "effort": {
+      "small": "weinig werk",
+      "medium": "gemiddeld werk",
+      "large": "veel werk"
+    },
+    "heldLabel": "Wat standhield",
+    "heldTitle": "Wat al goed geregeld is",
+    "heldLead": "Een goed rapport vertelt je ook waar je je geen zorgen meer over hoeft te maken. Deze controles zijn geprobeerd en doorstaan.",
+    "limitsLabel": "Grenzen",
+    "limitsTitle": "Wat dit rapport niet dekt",
+    "ctaTitle": "Wil je dit voor je eigen site?",
+    "ctaText": "Je rapport is verzegeld met jouw sleutel, dus alleen jij kunt het openen.",
+    "ctaButton": "Start een test",
+    "data": {
+      "meta": {
+        "targetNote": "Een app voor bestandsdeling die we expres onveilig hebben gebouwd. Alleen nepgegevens.",
+        "date": "10 november 2026",
+        "duration": "20 minuten"
+      },
+      "verdict": {
+        "title": "Ernstig kwetsbaar. Niet veilig om zo te gebruiken.",
+        "lede": "De site laat vreemden veel te veel doen. Een bezoeker die nooit inlogt, kan bestanden en wachtwoorden van medewerkers lezen, en van daaruit het beheerdersaccount overnemen.",
+        "nextTitle": "Begin hier: sluit de downloadlink",
+        "nextText": "Dit is de gevaarlijkste fout, want één verzoek van een vreemde levert de volledige broncode op. Los het vandaag op en test daarna opnieuw met dubbel gecodeerde paden."
+      },
+      "findings": {
+        "F01": {
+          "title": "Elk account kan alle privébestanden lezen",
+          "seen": "Log in met een gewoon account, verander het nummer in de link en je opent het bestand van iemand anders. De app controleert nooit van wie het is.",
+          "risk": "Een vreemde met een gratis account leest alle privébestanden, ook die van de beheerder. Staan er persoonsgegevens in, dan is dat een meldplichtig datalek onder de AVG.",
+          "fix": "Controleer bij elk bestandsverzoek wie de eigenaar is en geef anders 403 of 404 terug. Test opnieuw met twee accounts die elkaars bestanden proberen te openen.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Een anonieme bezoeker kan elk bestand op de server lezen",
+          "seen": "De downloadlink accepteert paden die buiten de bestandsmap uitkomen. Zonder in te loggen levert één verzoek het geheime sleutelbestand en de broncode van de applicatie op.",
+          "risk": "In de broncode staan wachtwoorden van medewerkers, dus deze ene fout opent het beheerdersaccount.",
+          "fix": "Decodeer het pad één keer, herleid het goed en lever alleen bestanden uit de bestandsmap. Test opnieuw met dubbel gecodeerde paden en met een normaal bestand.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Van anonieme bezoeker naar volledige beheerder in drie stappen",
+          "seen": "Eerst leest een vreemde de broncode. Daarin staan wachtwoorden in leesbare tekst. Daarmee logt hij in als beheerder en ziet hij alles.",
+          "risk": "De aanvaller treedt op als beheerder en leest alle bestanden en het auditlog.",
+          "fix": "Vervang alle wachtwoorden en haal ze uit de code. Controleer daarna dat de oude wachtwoorden worden geweigerd.",
+          "where": "/login en /admin"
+        },
+        "F04": {
+          "title": "De afgeschermde map opent met een andere schrijfwijze",
+          "seen": "De app vergelijkt de mapnaam als gewone tekst, dus een iets andere schrijfwijze van hetzelfde pad komt erdoor. Inloggen is niet nodig.",
+          "risk": "Bestanden die alleen voor het veiligheidsteam zijn, zijn openbaar, terwijl juist de beheerder wordt geweigerd.",
+          "fix": "Normaliseer het pad vóór de toegangscontrole en weiger bij twijfel. Test opnieuw met verschillende schrijfwijzen, ingelogd en uitgelogd.",
+          "where": "/download, interne map"
+        },
+        "F05": {
+          "title": "Wachtwoorden van medewerkers staan in de broncode",
+          "seen": "Drie wachtwoorden staan in leesbare tekst in een bronbestand dat via de downloadfout op te halen is.",
+          "risk": "Iedereen die het bestand leest, logt in als redacteur of beheerder.",
+          "fix": "Zet geheimen in de serverconfiguratie en lever nooit bronbestanden uit. Controleer dat de oude waarden niet meer werken.",
+          "where": "Bronbestand van de applicatie"
+        },
+        "F06": {
+          "title": "Een indringer laat geen spoor achter en is niet te verwijderen",
+          "seen": "Het auditlog is een vaste lijst, dus een inlog voegt er niets aan toe. Sessies kunnen niet centraal worden ingetrokken.",
+          "risk": "Je zou een inbraak niet merken, en je zou de indringer niet kunnen buitensluiten, zelfs niet door het wachtwoord te wijzigen.",
+          "fix": "Schrijf elke inlog en elke bestandsopvraging naar een echt log, en voeg een manier toe om alle sessies van een account in één keer te beëindigen.",
+          "where": "Auditlog en sessies"
+        },
+        "F07": {
+          "title": "Werkende inloggegevens zijn openbaar",
+          "seen": "Een openbaar bestand bevat echte inloggegevens, en de openbare API herhaalt ze.",
+          "fix": "Verwijder het bestand en vervang het wachtwoord. Controleer dat het oude wachtwoord wordt geweigerd.",
+          "where": "Een openbaar bestand en /api/files"
+        },
+        "F08": {
+          "title": "De naam van het afgeschermde bestand is zichtbaar voor vreemden",
+          "seen": "Anonieme bezoekers zien de naam en grootte van het afgeschermde bestand, en de toegangscontrole vergelijkt alleen die naam.",
+          "fix": "Laat afgeschermde bestanden weg uit openbare antwoorden, en controleer dat de naam niet meer in de API verschijnt.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Formulieren zijn niet beschermd tegen cross-site requests",
+          "seen": "Het uploadformulier heeft geen eigen token, en uitloggen werkt via een gewone link die een andere site kan activeren.",
+          "fix": "Voeg aan elk formulier een token toe en maak van uitloggen een POST. Test opnieuw met een gekopieerd formulier op een andere site.",
+          "where": "/upload en /logout"
+        },
+        "F10": {
+          "title": "Het sessietoken staat in het inlogantwoord",
+          "seen": "Na het inloggen geeft de app het sessietoken terug in de body van het antwoord, waardoor de bescherming van de HttpOnly-cookie teniet wordt gedaan.",
+          "fix": "Zet het token alleen in de HttpOnly-cookie en controleer dat het antwoord het niet meer bevat.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Wachtwoorden raden kan onbeperkt",
+          "seen": "De app vertraagt of stopt nooit na mislukte pogingen, dus wachtwoorden kunnen eindeloos worden geraden.",
+          "fix": "Beperk het aantal pogingen per account en per adres. Test opnieuw met tien verkeerde wachtwoorden achter elkaar.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Elk account kan records toevoegen, niemand kan ze verwijderen",
+          "seen": "Elk account kan rijen toevoegen en er is geen manier om ze te bewerken of te verwijderen, dus foute invoer blijft voor altijd staan.",
+          "fix": "Beperk wie mag toevoegen, en bouw bewerken en verwijderen met de juiste rechten.",
+          "where": "/upload en beheer"
+        },
+        "F13": {
+          "title": "robots.txt verraadt de verborgen mappen",
+          "seen": "robots.txt noemt de interne en geheime mappen en het download-endpoint.",
+          "fix": "Haal interne mappen uit robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Foutmeldingen verraden welke bestanden bestaan",
+          "seen": "De foutmelding na een mislukte download verschilt per geval, waardoor een vreemde ziet of een bestand of map bestaat.",
+          "fix": "Geef één vaste foutmelding terug. Test opnieuw met een bestaand en een ontbrekend bestand.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "De statuspagina deelt technische details",
+          "seen": "De statuspagina vertelt iedereen welke dienst en versie er draaien.",
+          "fix": "Beperk de statuspagina tot interne monitoring.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Vandaag",
+          "items": {
+            "0": "Sluit de downloadlink",
+            "1": "Controleer de eigenaar bij elk bestand",
+            "2": "Vervang alle wachtwoorden",
+            "3": "Sluit de afgeschermde map echt af",
+            "4": "Bouw echte logging en een noodstop"
+          }
+        },
+        "1": {
+          "when": "Deze week",
+          "items": {
+            "0": "Verwijder de openbare inloggegevens",
+            "1": "Verberg de naam van het afgeschermde bestand",
+            "2": "Bescherm formulieren tegen cross-site requests",
+            "3": "Haal het token uit het inlogantwoord",
+            "4": "Beperk het aantal inlogpogingen",
+            "5": "Beperk het toevoegen van records en maak opschonen mogelijk"
+          }
+        },
+        "2": {
+          "when": "Deze maand",
+          "items": {
+            "0": "Schoon robots.txt op",
+            "1": "Gebruik één vaste foutmelding",
+            "2": "Beperk de statuspagina tot interne monitoring"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Bestandsnamen worden gecontroleerd bij het uploaden",
+          "proof": "Namen met punten of slashes geven 400"
+        },
+        "1": {
+          "title": "Geen scriptinjectie via de downloadlink",
+          "proof": "Scripttags komen gecodeerd terug"
+        },
+        "2": {
+          "title": "De sessie wordt vernieuwd bij het inloggen",
+          "proof": "Het token van vóór het inloggen geeft 401"
+        },
+        "3": {
+          "title": "Uitloggen beëindigt de sessie echt",
+          "proof": "Het oude token opnieuw gebruiken geeft 401"
+        },
+        "4": {
+          "title": "Bewerken en verwijderen via de API is afgesloten",
+          "proof": "PUT, PATCH en DELETE geven 404"
+        },
+        "5": {
+          "title": "Geen SQL-injectie in het inlogformulier",
+          "proof": "Elke injectiepoging krijgt dezelfde 401"
+        },
+        "6": {
+          "title": "Rol-headers worden niet vertrouwd",
+          "proof": "Een vervalste admin-rol-header geeft 403"
+        },
+        "7": {
+          "title": "Eenvoudige padtrucs worden geblokkeerd",
+          "proof": "Enkel gecodeerde path traversal geeft 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Testomgeving",
+          "text": "De test gebruikte een testapp met nepgegevens. Er waren geen echte klantgegevens bij betrokken."
+        },
+        "1": {
+          "title": "Geen geheimen in dit rapport",
+          "text": "Wachtwoorden en tokens zijn weggelaten, want ze afdrukken zou ze opnieuw verspreiden."
+        },
+        "2": {
+          "title": "Testuploads staan er nog",
+          "text": "Een paar testbestanden staan nog in de testomgeving."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai voert alleen beveiligingstests uit voor eigenaren die hebben aangetoond dat ze hun site beheren. Bewijs en rapportinhoud worden nooit per mail verstuurd.",
+      "contact": "Vragen: {support}. Had je deze mail niet verwacht, of zie je verkeer waar je niet om hebt gevraagd? {where}",
+      "contactWhere": "{email} of {url}",
+      "buttonHelp": "Werkt de knop niet? Kopieer deze link naar je browser:"
+    },
+    "signIn": {
+      "subject": "Je inloglink voor hackmywebsite.ai",
+      "title": "Inloggen bij hackmywebsite.ai",
+      "body": "Log in met de knop hieronder. De link werkt één keer en verloopt over {minutes} minuten.",
+      "ignore": "Heb je hier niet om gevraagd, negeer deze mail dan: zonder de link komt niemand in het account. Het openen van de link toont alleen een bevestigingspagina. Pas als je daar op Inloggen drukt, word je ingelogd, en voor een adres dat nieuw voor ons is, wordt dan ook het account aangemaakt.",
+      "cta": "Inloggen"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Je account wordt verwijderd",
+      "title": "Je account staat gepland voor verwijdering",
+      "staffLogged": "Ons supportteam heeft een verzoek vastgelegd om je account te verwijderen.",
+      "whatHappens": "Tot die tijd wordt niets verwijderd, en nieuwe tests en opwaarderingen staan op pauze. Voor de verwijdering controleert ons team lopende tests, misbruikzaken en facturen, en beslist het over ongebruikt tegoed: gekocht tegoed van {threshold} of meer gaat terug naar je kaart als er geen misbruikzaak openstaat, anders vervalt het. Download vóór die datum de rapporten die je wilt bewaren.",
+      "notYou": "Heb je hier niet om gevraagd, log dan in, annuleer de verwijdering op je Account-pagina en neem contact op met {abuse}.",
+      "cta": "Open je account"
+    },
+    "accountDeletionCancelled": {
+      "subject": "De verwijdering van je account is geannuleerd",
+      "title": "De verwijdering van je account is geannuleerd",
+      "body": "Je account blijft zoals het is. Nieuwe tests en opwaarderingen werken weer.",
+      "notYou": "Heb je de verwijdering niet zelf geannuleerd, neem dan contact op met {abuse}.",
+      "cta": "Open je account"
+    },
+    "accountDeleted": {
+      "subject": "Je account is verwijderd",
+      "title": "Je account is verwijderd",
+      "body": "Je account is verwijderd. Facturen bewaren we vanwege de belastingwet, beveiligingslogs twee jaar. Je rapporten zijn weg."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Bevestig je nieuwe inlogadres voor hackmywebsite.ai",
+        "title": "Bevestig je nieuwe inlogadres",
+        "body": "Er is gevraagd om het inlogadres van een hackmywebsite.ai-account te wijzigen naar dit adres. Bevestig met de knop hieronder dat deze mailbox van jou is. De link werkt één keer en verloopt over {hours} uur.",
+        "next": "Er verandert nog niets: ons team rondt de wijziging af na de bevestiging, en je krijgt hier een mail zodra het klaar is. Heb je hier niet om gevraagd, negeer deze mail dan.",
+        "cta": "Bevestig dit adres"
+      },
+      "confirmOld": {
+        "subject": "Bevestig de wijziging van je inlogadres",
+        "title": "Bevestig de wijziging van je inlogadres",
+        "body": "Ons supportteam heeft een verzoek vastgelegd om het inlogadres van je hackmywebsite.ai-account te wijzigen naar {address}. Bevestig met de knop hieronder dat je hierom hebt gevraagd. De link werkt één keer en verloopt over {hours} uur.",
+        "next": "Er verandert niets tot je hier bevestigt en ook het nieuwe adres is bevestigd. Heb je hier niet om gevraagd, negeer deze mail dan en neem contact op met {abuse}.",
+        "cta": "Bevestig de wijziging"
+      },
+      "requested": {
+        "subject": "Wijziging van je inlogadres aangevraagd",
+        "title": "Er is een wijziging van je inlogadres aangevraagd",
+        "body": "Op {date} is vanuit een browser die in je account is ingelogd gevraagd om het inlogadres van je account te wijzigen naar {address}. Er verandert niets tot het nieuwe adres is bevestigd en ons team de wijziging afrondt.",
+        "notYou": "Was jij dit niet, log dan in, annuleer de wijziging op je Account-pagina en log uit, waarmee elke sessie eindigt, en neem contact op met {abuse}.",
+        "cta": "Open je account"
+      },
+      "changed": {
+        "subject": "Het inlogadres van je account is gewijzigd",
+        "title": "Je inlogadres is gewijzigd",
+        "body": "Het inlogadres van je account is op {date} gewijzigd naar {address}. Was jij dit niet, neem dan contact op met {abuse}."
+      },
+      "welcome": {
+        "subject": "Dit is nu het inlogadres van je account",
+        "title": "Je inlogadres is gewijzigd",
+        "body": "Sinds {date} is dit het inlogadres van je hackmywebsite.ai-account. Inloglinks, meldingen en rapportcodes komen voortaan hier binnen.",
+        "next": "Elke sessie van het account is beëindigd: log opnieuw in met dit adres. Je saldo, domeinen, tests, rapporten en facturen blijven bij het account. Uitgegeven facturen veranderen niet, en je volgende opwaardering gebruikt de factuurgegevens die je bij het afrekenen invult.",
+        "cta": "Inloggen"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Rapport vrijgegeven na review: {host}",
+      "title": "Je rapport is vrijgegeven",
+      "reviewed": "Iemand van ons team heeft de bevindingen van {retest, select, yes {de gratis hertest van je {name} van {host}} other {je {name} van {host}}} beoordeeld, en het verzegelde rapport is nu voor je vrijgegeven.",
+      "code": "De 48-uurscode om het te openen komt in een aparte mail, ‘Verzegeld rapport klaar voor {host}’. Je opent het rapport in je browser met je rapportwachtwoordzin.",
+      "call": "Wil je het rapport met ons doornemen, plan dan een gesprek over dit rapport: gebruik de knop hieronder, of mail {support} met als onderwerp ‘{subject}’.",
+      "cta": "Plan een gesprek over dit rapport"
+    },
+    "verificationCode": {
+      "subject": "Verificatiecode voor {host}",
+      "title": "Iemand wil {host} verifiëren",
+      "asked": "{requester} heeft hackmywebsite.ai gevraagd om beheer over {host} te verifiëren. Dit bericht ging naar {mailbox} omdat dat een functioneel mailadres van dat domein is.",
+      "expires": "De code verloopt over {minutes} minuten.",
+      "meaning": "Wie deze code invult in het hackmywebsite.ai-portaal, bevestigt dat {requester} actieve beveiligingstests van {host} mag bestellen. Zulke tests bevatten echte aanvalspogingen op de site.",
+      "share": "Deel deze code niet. Geef hem alleen aan {requester} als die persoon namens je organisatie beveiligingstests van {host} mag goedkeuren.",
+      "unexpected": "Had je dit bericht niet verwacht, doe dan niets. Zonder de code wordt niets getest. Je kunt het melden bij {abuse}.",
+      "codeLabel": "Verificatiecode"
+    },
+    "reportReady": {
+      "subject": "Verzegeld rapport klaar voor {host}",
+      "subjectReissue": "Nieuwe ophaalcode voor {host}",
+      "title": "Je verzegelde rapport is klaar",
+      "titleReissue": "Er is een nieuwe ophaalcode klaar",
+      "sealed": "De test van {host} is klaar en het rapport is verzegeld met je rapportsleutel.",
+      "codeValid": "De code in deze mail opent de ophaalpagina tot {until}. Hij kan {downloads} keer worden gebruikt.",
+      "needKey": "Om het rapport te lezen heb je ook je rapportwachtwoordzin en je rapportsleutel nodig: log in als eigenaar van het account, of laad het herstelbestand dat je hebt bewaard.",
+      "neverShare": "Support vraagt nooit naar je rapportwachtwoordzin. Deel hem niet.",
+      "codeLabel": "48-uurs ophaalcode",
+      "cta": "Open de ophaalpagina"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Open de test",
+      "wallet": "Open je saldo",
+      "domains": "Open je domeinen",
+      "reportKey": "Open je rapportsleutel",
+      "delivery": "Open de ophaalpagina",
+      "notifications": "Open je meldingen",
+      "portal": "Open het portaal"
+    },
+    "accountDeletionScheduled": {
+      "title": "Verwijdering van account gepland",
+      "body": "Je account wordt op {date} verwijderd. Log daarvoor in om het te annuleren."
+    },
+    "accountDeletionCancelled": {
+      "title": "Verwijdering van account geannuleerd",
+      "body": "Je account blijft zoals het is."
+    },
+    "emailChangeConfirmed": {
+      "title": "Nieuw inlogadres bevestigd",
+      "body": "Ons team rondt nu de wijziging van je inlogadres af. Je krijgt op beide adressen een mail zodra het klaar is."
+    },
+    "emailChangeApplied": {
+      "title": "Inlogadres gewijzigd",
+      "body": "Het inlogadres van je account is nu {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Expertreview van {host} gestart",
+      "body": "{retest, select, yes {De gratis hertest van je {name} van {host}} other {Je {name} van {host}}} is klaar en het rapport is verzegeld met je rapportsleutel. Iemand van ons team beoordeelt nu de bevindingen voordat het rapport voor je wordt vrijgegeven. Je krijgt een bericht met de code om het rapport te openen zodra het is vrijgegeven."
+    },
+    "deepReviewReleased": {
+      "title": "Rapport vrijgegeven na review: {host}",
+      "body": "Iemand van ons team heeft de bevindingen van {retest, select, yes {de gratis hertest van je {name} van {host}} other {je {name} van {host}}} beoordeeld, en het rapport is voor je vrijgegeven. De code om het te openen komt per e-mail. Wil je het rapport met ons doornemen, plan dan een gesprek vanaf de pagina van de test."
+    },
+    "retestQueued": {
+      "title": "Hertest in de wachtrij",
+      "body": "Je gratis hertest van {host} staat in de wachtrij. {queue} Het is de hertest die bij je {name}{hasDay, select, yes { van {day}} other {}} hoort, dus er wordt niets gereserveerd of afgeschreven. We laten het je weten als de test start."
+    },
+    "walletActionTopup": {
+      "title": "Saldo opgewaardeerd",
+      "body": "{amount} is aan je saldo toegevoegd. Ongebruikt tegoed vervalt na 42 dagen."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Onze mail aan je adres is als ongewenst gemeld",
+      "body": "We mailen niet meer naar {address}: inloglinks, codes en meldingen komen daar niet meer aan. Was dat een vergissing, schrijf dan naar {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} heeft onze mail als ongewenst gemeld",
+      "body": "We mailen dat adres niet meer. Gebruik alleen een mailbox die je zelf beheert om eigendom van een domein aan te tonen."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "Mail aan je adres kwam terug",
+      "body": "Mail aan {address} kwam terug als onbestelbaar, dus we mailen er niet meer naartoe. Inloglinks en codes bereiken je daar niet. Schrijf naar {support} vanaf een werkend adres."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "Mail aan {address} kwam terug",
+      "body": "De mailbox accepteert onze mail niet en krijgt daarom geen mail meer van ons. Kies een andere mailbox of een andere manier van verifiëren."
+    },
+    "emailDeliveryFailed": {
+      "title": "Mail aan {address} is niet afgeleverd",
+      "body": "De ontvangende mailserver nam hem deze keer niet aan. Zat er een code in, vraag dan een nieuwe aan."
+    },
+    "orderQueued": {
+      "title": "Test in de wachtrij",
+      "body": "{paid, select, yes {Je betaling van {amount} is binnen. } other {}}{host} staat in de wachtrij. {queue, select, held {Deze test staat op pauze voor een review door ons abuse-team. De reservering blijft staan en er wordt niets afgeschreven zolang hij wacht.} parked {Deze test wacht op een nieuw eigendomsbewijs van zijn domein. Hij houdt 7 dagen zijn plek in de wachtrij.} blockedKey {Deze test kan nog niet starten: er staat geen rapportwachtwoordzin op je account, en het rapport moet daarmee worden verzegeld. Stel een wachtwoordzin in en de test start vanzelf. Zonder wachtwoordzin wordt hij na 7 dagen kosteloos geannuleerd.} blockedProof {We konden het eigendomsbewijs van het domein net niet controleren en blijven het proberen. De test houdt zijn plek en start zodra de controle weer werkt.} waiting {Wachten op een worker.} offline {Positie {position} van {total} in de wachtrij. Verwachte start: onbekend zolang de scanner offline is. Je plek blijft behouden.} soon {Positie {position} van {total} in de wachtrij. Verwachte start: zodra de worker hem oppakt, meestal binnen een minuut.} other {Positie {position} van {total} in de wachtrij. Verwachte start: over {eta}.}} We laten het je weten als de test start."
+    },
+    "orderFailed": {
+      "title": "Je {test} van {host} kon niet starten",
+      "body": "Je betaling van {amount} staat op je saldo. {reason, select, domain {Het domein is niet meer geverifieerd voor je account.} expired {Het eigendomsbewijs van het domein is verlopen. Verifieer het domein eerst opnieuw.} hold {Je account of dit domein wordt beoordeeld door ons abuse-team, dus er kan geen nieuwe test starten tot de review is afgerond.} key {Je account heeft geen rapportwachtwoordzin, dus er is niets om het rapport mee te verzegelen. Stel er eerst een in.} deletion {Je account staat gepland voor verwijdering. Annuleer eerst de verwijdering op je Account-pagina.} balance {Het tegoed van deze betaling is voor een andere test gebruikt voordat deze in de wachtrij kon.} refunded {De betaling is terugbetaald voordat de test in de wachtrij kon.} other {Er ging aan onze kant iets mis bij het in de wachtrij zetten.}} Als dat is opgelost, start je de test opnieuw via Nieuwe test: hij start dan uit je saldo en je betaalt niet opnieuw."
+    },
+    "paymentTopup": {
+      "title": "Saldo opgewaardeerd",
+      "body": "{amount} is aan je saldo toegevoegd. Ongebruikt tegoed vervalt na 42 dagen."
+    },
+    "paymentCreditRemoved": {
+      "title": "Tegoed verwijderd",
+      "body": "{amount} ongebruikt tegoed is van je saldo verwijderd."
+    },
+    "walletExpired": {
+      "title": "Tegoed verlopen",
+      "body": "{amount} ongebruikt tegoed was ouder dan 42 dagen en is van je saldo verwijderd."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Tegoed verloopt over # dag} other {Tegoed verloopt over # dagen}}",
+      "body": "{amount} van je vooruitbetaalde tegoed verloopt op {date}. Zet daarvoor een test in de wachtrij om het te gebruiken."
+    },
+    "walletRefundFailed": {
+      "title": "Terugbetaling kon niet worden verstuurd",
+      "body": "{amount} kon niet naar je kaart worden teruggestort.{back, select, yes { {restored} staat weer op je saldo.} other {}} Mail {support}, dan regelen we het op een andere manier."
+    },
+    "walletRefundSent": {
+      "title": "Terugbetaling verstuurd",
+      "body": "{amount} ongebruikt tegoed is onderweg terug naar je kaart{vat, select, yes {, {card} inclusief de btw die je erover hebt betaald} other {}}. Je bank bepaalt hoe snel het zichtbaar wordt."
+    },
+    "walletPaymentRefunded": {
+      "title": "Betaling terugbetaald",
+      "body": "{card} van een opwaardering is naar je kaart teruggestort. {removed} ongebruikt tegoed is van je saldo verwijderd."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Tegoed bij schoon resultaat toegevoegd",
+      "body": "We hebben het schone resultaat van je test gecontroleerd. {amount} is teruggeschreven op je saldo."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Tegoed bij schoon resultaat niet toegepast",
+      "body": "We hebben het schone resultaat van je test gecontroleerd en het tegoed van {amount} niet toegepast. Mail {support}, dan lopen we het samen met je door."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Support heeft {amount} aan je saldo toegevoegd",
+      "body": "Ons supportteam heeft {amount} aan je saldo toegevoegd. Het is 42 dagen bruikbaar. Opgegeven reden: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Support heeft {amount} van je saldo verwijderd",
+      "body": "Ons supportteam heeft {amount} van je saldo verwijderd. Opgegeven reden: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Rapport ingetrokken voor {host}",
+      "body": "Ons abuse-team heeft het verzegelde rapport van je test van {host}{finished, select, yes {, afgerond op {date}} other {}} ingetrokken. Het verzegelde bestand en de ophaalcodes zijn verwijderd, dus het rapport kan niet meer worden geopend. De reden: {why} Vragen hierover: {support}."
+    },
+    "runCancelled": {
+      "title": "Test geannuleerd voor {host}"
+    },
+    "runInconclusive": {
+      "title": "Test zonder eenduidig resultaat voor {host}"
+    },
+    "runFailed": {
+      "title": "Test mislukt voor {host}"
+    },
+    "runRestarted": {
+      "title": "Je test van {host} wordt opnieuw gestart",
+      "body": "Je test is aan onze kant onderbroken voordat hij klaar was. Hij staat weer in de wachtrij, vóór nieuwere tests, en begint opnieuw vanaf het begin. De onderbroken poging wordt niet in rekening gebracht."
+    },
+    "runCancelRequested": {
+      "title": "Annulering aangevraagd voor {host}",
+      "body": "De worker heeft opdracht gekregen te stoppen. Het werk tot nu toe wordt in rekening gebracht en de rest van de reservering wordt vrijgegeven zodra hij bevestigt, uiterlijk binnen tien minuten."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Annulering aangevraagd voor {host}",
+      "body": "De worker heeft opdracht gekregen te stoppen, en de hertest eindigt zodra hij bevestigt, uiterlijk binnen tien minuten. De hertest is gratis, dus er wordt niets in rekening gebracht."
+    },
+    "runHold": {
+      "title": "Je test van {host} staat op pauze voor een review",
+      "body": "Ons abuse-team bekijkt deze test. De scanner heeft opdracht gekregen te stoppen en de test gaat terug naar de wachtrij, waar hij wacht tot de review is afgerond. De onderbroken poging wordt niet in rekening gebracht en de reservering op je saldo blijft staan. Vragen: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Je test van {host} staat op pauze voor een review",
+      "body": "Ons abuse-team bekijkt deze test. De scanner heeft opdracht gekregen te stoppen en de test gaat terug naar de wachtrij, waar hij wacht tot de review is afgerond. De onderbroken poging wordt niet in rekening gebracht. Vragen: {support}."
+    },
+    "runKill": {
+      "title": "Je test van {host} is gestopt voor een review",
+      "body": "Ons abuse-team heeft deze test gestopt. Hij eindigt binnen tien minuten en start niet opnieuw. Je krijgt een bericht als hij is beëindigd, met wat er in rekening is gebracht. Vragen: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Je test van {host} staat op pauze voor een review",
+      "body": "Ons abuse-team bekijkt deze test voordat hij start. Hij houdt zijn plek in de wachtrij en zijn reservering, en er wordt niets in rekening gebracht zolang hij wacht. Je kunt hem kosteloos annuleren. Vragen: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Je test van {host} staat weer in de wachtrij",
+      "body": "De review is klaar en de test houdt zijn plek in de rij. Hij start als hij aan de beurt is."
+    },
+    "runBackAfterVerification": {
+      "title": "Je test van {host} staat weer in de wachtrij",
+      "body": "Het domein is weer geverifieerd. De test heeft zijn plek in de rij behouden en start als hij aan de beurt is."
+    },
+    "runVerificationNeeded": {
+      "title": "Verifieer {host} opnieuw om je test te starten"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Laat {host} naar een publiek adres wijzen om je test te starten"
+    },
+    "runReportKeyMissing": {
+      "title": "Stel een rapportwachtwoordzin in om je test van {host} te starten",
+      "body": "Je test is als volgende aan de beurt maar kan niet starten: het rapport moet met je rapportsleutel worden verzegeld en die is er niet. Stel een wachtwoordzin in en de test start vanzelf. Zonder wachtwoordzin wordt hij na 7 dagen kosteloos geannuleerd."
+    },
+    "runStarted": {
+      "title": "Je test is gestart"
+    },
+    "runBriefing": {
+      "title": "Voortgangsupdate {seq} klaar voor {host}",
+      "body": "{count, plural, one {# bevinding} other {# bevindingen}} tot nu toe bij {pct}% van het budget. Open de test voor de huidige stand. Updates zijn voorlopig."
+    },
+    "runFinishedNoCode": {
+      "title": "Test afgerond voor {host}",
+      "body": "De test is klaar en het rapport is verzegeld. De ophaalcode kon net niet worden verstuurd. Open de test en kies Mail me een nieuwe code."
+    },
+    "verificationVerified": {
+      "title": "{host} geverifieerd"
+    },
+    "verificationRevoked": {
+      "title": "Verificatie van {host} is ingetrokken"
+    },
+    "verificationExpired": {
+      "title": "Verificatie van {host} is verlopen"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {Verificatie van {host} verloopt over # dag} other {Verificatie van {host} verloopt over # dagen}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Mailboxcodes voor {host} staan op pauze",
+      "body": "Voor {host} zijn binnen 24 uur {tries} foute codes ingevuld, dus mailboxcodes ervoor staan tot {until} op pauze, in elk account. Mogelijk probeert iemand codes te raden. Je kunt nog steeds verifiëren met een DNS-record, een bestand of een metatag, en op de pagina Domeinen kun je mailboxcodes voor {host} helemaal uitzetten."
+    },
+    "verificationManualReceived": {
+      "title": "Ondertekende machtiging voor {host} ontvangen",
+      "body": "Ons team bevestigt de ondertekenaar via een apart kanaal voordat het beslist. Je krijgt een melding en een mail zodra er is beslist."
+    },
+    "verificationManualRejected": {
+      "title": "Ondertekende machtiging voor {host} is niet geaccepteerd",
+      "body": "Ons team heeft de ondertekende machtiging die je voor {host} hebt geüpload beoordeeld en niet geaccepteerd. Reden: {note}{period, select, yes {.} other {}} Je kunt een nieuw document uploaden, of beheer aantonen met een DNS-record, een bestand op de site, een metatag of een functioneel mailadres."
+    },
+    "reportKeyReplaced": {
+      "title": "Je rapportsleutel is vervangen",
+      "body": "Nieuwe rapporten worden met de nieuwe sleutel verzegeld. Eerder verzegelde rapporten blijven verzegeld met de oude sleutel en openen met de oude wachtwoordzin. Heb jij dit niet gedaan, neem dan direct contact op met support."
+    },
+    "reportReady": {
+      "title": "Verzegeld rapport klaar voor {host}",
+      "body": "Test {runId} is verzegeld. Gebruik de 48-uurscode die per e-mail is verstuurd en ontsleutel daarna met je rapportwachtwoordzin."
+    },
+    "reportReissued": {
+      "title": "Nieuwe ophaalcode voor {host}",
+      "body": "Test {runId} is verzegeld. Gebruik de 48-uurscode die per e-mail is verstuurd en ontsleutel daarna met je rapportwachtwoordzin."
+    },
+    "deliveryLocked": {
+      "title": "Ophaalcode voor {host} geblokkeerd",
+      "body": "De ophaalcode voor het rapport over {host} is {attempts} keer fout ingevuld en werkt niet meer. Het verzegelde rapport zelf is onaangetast. Vraag een nieuwe code aan op de pagina van de test: die komt met een nieuwe link, dus de oude link heeft niemand meer iets aan. Waren de foute codes niet van jou, dan heeft iemand anders de oude link. Zonder de code en je wachtwoordzin kon die niets openen."
+    },
+    "reportKeyNeeded": {
+      "title": "Stel een rapportwachtwoordzin in",
+      "body": "De test van {host} is klaar. Stel een rapportwachtwoordzin in en het rapport wordt meteen met je nieuwe sleutel verzegeld."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Deze test staat op pauze voor een review door ons abuse-team. De reservering blijft staan en er wordt niets afgeschreven zolang hij wacht.",
+      "parked": "Deze test wacht op een nieuw eigendomsbewijs van zijn domein. Hij houdt 7 dagen zijn plek in de wachtrij.",
+      "blockedKey": "Deze test kan nog niet starten: er staat geen rapportwachtwoordzin op je account, en het rapport moet daarmee worden verzegeld. Stel een wachtwoordzin in en de test start vanzelf. Zonder wachtwoordzin wordt hij na 7 dagen kosteloos geannuleerd.",
+      "blockedProof": "We konden het eigendomsbewijs van het domein net niet controleren en blijven het proberen. De test houdt zijn plek en start zodra de controle weer werkt.",
+      "waiting": "Wachten op een worker.",
+      "place": "Positie {position} van {total} in de wachtrij.",
+      "offline": "{place} Verwachte start: onbekend zolang de scanner offline is. Je plek blijft behouden.",
+      "soon": "{place} Verwachte start: zodra de worker hem oppakt, meestal binnen een minuut.",
+      "eta": "{place} Verwachte start: over {eta}."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minuut} other {# minuten}}",
+      "hour": "{value, plural, one {# uur} other {# uur}}",
+      "day": "{value, plural, one {# dag} other {# dagen}}",
+      "minuteRange": "{low} tot {value, plural, one {# minuut} other {# minuten}}",
+      "hourRange": "{low} tot {value, plural, one {# uur} other {# uur}}",
+      "dayRange": "{low} tot {value, plural, one {# dag} other {# dagen}}",
+      "range": "{low} tot {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Het domein is niet meer geverifieerd voor je account.",
+      "expired": "Het eigendomsbewijs van het domein is verlopen. Verifieer het domein eerst opnieuw.",
+      "hold": "Je account of dit domein wordt beoordeeld door ons abuse-team, dus er kan geen nieuwe test starten tot de review is afgerond.",
+      "key": "Je account heeft geen rapportwachtwoordzin, dus er is niets om het rapport mee te verzegelen. Stel er eerst een in.",
+      "deletion": "Je account staat gepland voor verwijdering. Annuleer eerst de verwijdering op je Account-pagina.",
+      "balance": "Het tegoed van deze betaling is voor een andere test gebruikt voordat deze in de wachtrij kon.",
+      "refunded": "De betaling is terugbetaald voordat de test in de wachtrij kon.",
+      "error": "Er ging aan onze kant iets mis bij het in de wachtrij zetten."
+    },
+    "testFallback": "test"
+  },
+  "tax": {
+    "vat": "{subtotal} plus {tax} btw",
+    "reverseCharge": "{subtotal}, btw verlegd",
+    "none": "{subtotal}, geen btw berekend"
+  },
+  "report": {
+    "untitledFinding": "Bevinding zonder titel",
+    "endpointMissing": "Endpoint niet vastgelegd",
+    "statusMissing": "status niet vastgelegd",
+    "noFindings": "Voor deze test zijn geen bevindingen vastgelegd.",
+    "threshold": "Drempel {pct}%",
+    "noBriefings": "Er zijn geen voortgangsupdates gepubliceerd.",
+    "htmlTitle": "Verzegeld testrapport | {host}",
+    "brand": "hackmywebsite.ai / demorapport",
+    "runLine": "Test {runId}",
+    "price": "Prijs",
+    "charged": "Afgeschreven",
+    "findings": "Bevindingen",
+    "progressUpdates": "Voortgangsupdates",
+    "demoNote": "Demorapport uit de lokale preview, gemaakt van nepbevindingen. Het is verzegeld met je rapportsleutel en in je browser ontsleuteld met je wachtwoordzin.",
+    "findingsHint": "Stand aan het einde van de test",
+    "progressHint": "Gepubliceerd tijdens de test",
+    "foot": "Gemaakt door de lokale preview van hackmywebsite.ai. Een echt testrapport wordt door de worker geschreven en verzegeld en bevat het bewijs voor elke bevinding."
+  }
+}

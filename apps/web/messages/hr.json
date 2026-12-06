@@ -1,0 +1,2324 @@
+{
+  "abuse": {
+    "metaTitle": "Vidite promet s naše adrese? | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai testira web-stranice samo za vlasnike koji su dokazali kontrolu nad domenom. Ako se naš skener neočekivano pojavi u vašim zapisima, prijavite to ovdje i zaustavit ćemo test.",
+    "principles": {
+      "ownership": {
+        "title": "Samo uz dokaz vlasništva",
+        "text": "Domenu procjenjujemo tek kada je vlasnik dokazao kontrolu nad njom: DNS zapisom, datotekom na stranici, meta oznakom, kodom poslanim na službeni poštanski sandučić domene ili potpisanim ovlaštenjem. To ponovno provjeravamo pri pokretanju testa i čuvamo zapis za svaki test."
+      },
+      "disruption": {
+        "title": "Bez ometanja",
+        "text": "Naša pravila za svaku procjenu: bez napada uskraćivanjem usluge, bez testiranja opterećenjem i bez ičega što mijenja podatke bez izričite suglasnosti vlasnika."
+      },
+      "source": {
+        "title": "Jedan prepoznatljiv izvor",
+        "text": "Procjene se izvode s adresa navedenih na ovoj stranici, tako da nas možete prepoznati, dopustiti ili blokirati."
+      }
+    },
+    "include": {
+      "ip": "Izvornu IP adresu koju ste vidjeli",
+      "time": "Vrijeme, s vremenskom zonom",
+      "host": "Host ili URL koji je pogođen",
+      "log": "Redak ili dva iz zapisa, ako ih možete podijeliti"
+    },
+    "eyebrow": "Prijava zlouporabe",
+    "title": "Vidite promet s hackmywebsite.ai?",
+    "intro": "Web-stranice testiramo za njihove vlasnike, na njihov zahtjev. Ako se naš skener pojavi u vašim zapisima, a niste to očekivali, javite nam. Možemo odmah naložiti zaustavljanje testa, koji tada završava u roku od desetak minuta, i reći vam na temelju kojeg je ovlaštenja izveden.",
+    "whatToSend": "Što nam poslati",
+    "whatNext": "Što se događa dalje",
+    "step1": "Potvrđujemo primitak vaše poruke. Cilj nam je unutar jednog sata.",
+    "step2": "Zaustavljamo odgovarajući test ili ga zadržavamo prije početka dok to istražujemo.",
+    "step3": "Odgovaramo zapisom o ovlaštenju za taj host i vremenskim okvirom testa ili potvrđujemo da promet nije bio naš.",
+    "howWeWork": "Kako radimo",
+    "addresses": "Adrese našeg skenera",
+    "rangesIntro": "Promet procjene dolazi samo iz ovih raspona. Jeste li vi naručili test? Dopustite ih u svom vatrozidu ili WAF-u kako se procjena ne bi prekinula.",
+    "range": "Raspon",
+    "reverseDns": "Obrnuti DNS",
+    "region": "Regija",
+    "notSet": "nije postavljeno",
+    "noRanges": "Naš namjenski raspon skenera objavit ćemo na ovoj stranici prije početka prve produkcijske procjene.",
+    "ordered": "Jeste li vi naručili ovu procjenu?",
+    "orderedText": "Pratite test uživo na portalu. Vidite što agenti rade i kada je izvješće zapečaćeno.",
+    "openPortal": "Otvori portal"
+  },
+  "languagePicker": {
+    "label": "Jezik: {language}",
+    "list": "Odaberite jezik",
+    "search": "Pretraži jezike",
+    "none": "Jezik nije pronađen"
+  },
+  "meta": {
+    "title": "You gotta hack yourself before they wreck yourself",
+    "description": "Sigurnosni testovi stranice koju posjedujete, po fiksnoj cijeni, koje izvode specijalizirani agenti. Dobijte nalaze potkrijepljene dokazima i zapečaćeno izvješće koje samo vi možete otvoriti.",
+    "ogDescription": "Sigurnosne procjene koje izvode agenti, po fiksnoj cijeni po paketu, s provjerenim vlasništvom i zapečaćenim izvješćem koje se otvara kodom valjanim 48 sati."
+  },
+  "footer": {
+    "tagline": "Samo ovlaštene procjene. Vlasništvo se provjerava prije početka testa.",
+    "pricing": "Cijene",
+    "start": "Započni",
+    "signIn": "Prijava",
+    "reportAbuse": "Prijavi zlouporabu",
+    "contact": "Kontakt"
+  },
+  "siteHeader": {
+    "sampleReport": "Primjer izvješća",
+    "pricing": "Cijene",
+    "signIn": "Prijava",
+    "start": "Započni"
+  },
+  "portal": {
+    "shell": {
+      "nav": {
+        "dashboard": "nadzorna ploča",
+        "assessments": "procjene",
+        "domains": "domene",
+        "wallet": "novčanik",
+        "reportKey": "ključ izvješća",
+        "notifications": "obavijesti",
+        "account": "račun"
+      },
+      "admin": "Administracija",
+      "onYourSide": "Mi smo na vašoj strani",
+      "onYourSideBody": "Testiramo samo ono za što dokažete da je vaše, i samo vi možete otvoriti izvješće.",
+      "sampleReport": "Kako izgleda izvješće",
+      "questions": "Pitanja? {email}",
+      "signOut": "Odjava",
+      "authorizedOnly": "Samo ovlaštene procjene",
+      "notifications": "Obavijesti",
+      "new": "Novo"
+    },
+    "notifications": {
+      "eyebrow": "Obavijesti",
+      "title": "Što se promijenilo.",
+      "intro": "Novosti o redu čekanja, obavijesti o napretku i obavijesti o izvješću. Najvažnije poruke šalju se i na e-poštu vašeg računa. Kod za preuzimanje nikada se ne prikazuje ovdje: stiže samo e-poštom.",
+      "markAllRead": "Označi sve kao pročitano",
+      "explainer": {
+        "title": "O čemu vas obavještavamo",
+        "queuedTitle": "U redu čekanja",
+        "queuedText": "Vaše mjesto u redu i procijenjeni početak, čim stavite test u red.",
+        "startedTitle": "Test je pokrenut",
+        "startedText": "Radni proces preuzeo je vašu procjenu. Od tog trenutka možete uživo pratiti roj.",
+        "progressTitle": "Obavijest o napretku je spremna",
+        "progressText": "Kratka, preliminarna obavijest svaki put kada proračun prijeđe neki prag.",
+        "reportTitle": "Izvješće je spremno",
+        "reportText": "Vaše zapečaćeno izvješće čeka. Kod za otvaranje, valjan 48 sati, stiže e-poštom.",
+        "note": "Javljamo vam se i kada test ne uspije, završi bez upotrebljivog rezultata ili bude otkazan te kada ne može početi jer domenu treba ponovno provjeriti ili nedostaje lozinka izvješća."
+      },
+      "emptyTitle": "Još ništa",
+      "emptyText": "Obavijestit ćemo vas kada test počne ili kada je obavijest o napretku spremna."
+    },
+    "reportKey": {
+      "eyebrow": "Pristup izvješću",
+      "title": "Vaš ključ izvješća.",
+      "intro": "Svako završno izvješće šifrira se ovim ključem prije nego što ga portal pohrani, a dešifrira se samo u vašem pregledniku. Portal čuva zapečaćeno izvješće i vaš ključ u zaključanom obliku. Vašu lozinku ne čuva.",
+      "explainer": {
+        "title": "Zašto lozinka i što ona štiti",
+        "makeTitle": "Vaš preglednik izrađuje ključ",
+        "makeText": "Par ključeva izrađuje se na ovom uređaju. Privatna polovica nikada ga ne napušta nešifrirana.",
+        "lockTitle": "Zaključan vašom lozinkom",
+        "lockText": "Prije pohrane privatni ključ šifrira se lozinkom koju znate samo vi.",
+        "staffTitle": "Osoblje ne može otvoriti izvješće",
+        "staffText": "Završno izvješće zapečaćeno je vašim ključem. Osoblje i podrška mogu rukovati zapečaćenom datotekom, ali je ne mogu čitati.",
+        "note": "Zapečaćeno izvješće je cijelo izvješće s dokazima. Kratki nalazi uživo i obavijesti o napretku koje vidite na stranici testa nisu zapečaćeni: portal ih pohranjuje kako bi vam ih prikazao. Poništavanje lozinke ne postoji. Ako je izgubite, izvješća zapečaćena ovim ključem ostaju zatvorena, a ključ za buduća izvješća možete zamijeniti."
+      },
+      "dashboard": "Nadzorna ploča",
+      "assessments": "Procjene",
+      "setup": {
+        "strengthEmpty": "Najmanje 12 znakova. Najbolje je nekoliko nepovezanih riječi.",
+        "placeholderFirst": "Najmanje 12 znakova",
+        "placeholderSecond": "Ista lozinka",
+        "noMatch": "Dvije lozinke se ne podudaraju.",
+        "noWebCrypto": "Ovaj preglednik ne podržava WebCrypto. Koristite ažurni preglednik preko HTTPS-a.",
+        "alreadyConfigured": "Ovaj račun već ima ključ izvješća ({keyId}), izrađen u drugoj kartici ili na drugom uređaju. Lozinka koju ste upravo upisali nije spremljena. Koristite lozinku tog ključa ili zamijenite ključ u nastavku.",
+        "couldNotSave": "Ključ izvješća nije se mogao spremiti.",
+        "couldNotCreate": "Ključ izvješća nije se mogao izraditi.",
+        "createTitle": "Izradite lozinku izvješća",
+        "createIntro": "Preglednik generira par ključeva. Privatni ključ šifrira se vašom lozinkom prije nego što napusti ovaj uređaj. Poslužitelj može pohraniti šifrirani ključ, ali ne može otvoriti izvješće.",
+        "passphrase": "Lozinka",
+        "repeatPassphrase": "Ponovite lozinku",
+        "noReset": "Poništavanje lozinke ne postoji. Ako je izgubite, izvješća zapečaćena ovim ključem ostaju zatvorena. Čuvajte je u upravitelju lozinki i nakon ovog koraka preuzmite komplet za oporavak: s kompletom i lozinkom možete otvoriti izvješće na bilo kojem uređaju.",
+        "generating": "Generiranje ključa...",
+        "create": "Izradi ključ izvješća",
+        "readyTitle": "Ključ izvješća je spreman",
+        "readyText": "Nova završna izvješća za ovaj račun zapečaćuju se ovim ključem. Čuvajte lozinku na sigurnom. Ne možemo je vratiti.",
+        "keyId": "ID ključa {keyId}",
+        "created": "Izrađen {date} · {count, plural, one {# izvješće zapečaćeno} few {# izvješća zapečaćena} other {# izvješća zapečaćeno}} njime",
+        "downloadKit": "Preuzmi komplet za oporavak",
+        "kitText": "Komplet za oporavak sadrži šifrirani privatni ključ i njegove postavke. Ne sadrži vašu lozinku. S kompletom i lozinkom možete otvoriti izvješće na uređaju na kojem niste prijavljeni. Čuvajte ih odvojeno.",
+        "earlierTitle": "Raniji ključevi",
+        "earlierText": "Izvješća zapečaćena ranijim ključem i dalje se otvaraju lozinkom koju je taj ključ imao. Ovim se ključevima više ništa ne zapečaćuje.",
+        "replaced": "Zamijenjen {date} · {count, plural, one {# izvješće zapečaćeno} few {# izvješća zapečaćena} other {# izvješća zapečaćeno}} njime",
+        "kitFor": "Komplet za {keyId}",
+        "wasReplaced": "Ključ izvješća je zamijenjen. Nova izvješća zapečaćuju se ključem {newKeyId}. Ranije zapečaćena izvješća ostaju zapečaćena ključem {oldKeyId} i otvaraju se njegovom lozinkom. Sada preuzmite novi komplet za oporavak.",
+        "kitCurrent": "Ovaj komplet pripada vašem trenutačnom ključu ({keyId}).",
+        "kitEarlier": "Ovaj komplet pripada ranijem ključu ovog računa ({keyId}).",
+        "kitOther": "Ovaj komplet je za ključ {keyId}, koji nije ključ ovog računa.",
+        "fileUnreadable": "Ta se datoteka nije mogla pročitati.",
+        "typeToCheck": "Upišite lozinku koju želite provjeriti.",
+        "checkOk": "Točno. Ova lozinka otvara ključ {keyId}.",
+        "checkWrong": "To nije lozinka za ključ {keyId}.",
+        "checkFailed": "Provjera se nije mogla izvesti u ovom pregledniku.",
+        "checkTitle": "Provjerite lozinku ili komplet za oporavak",
+        "checkIntro": "Uvjerite se da još znate lozinku prije nego što vam zatreba. Provjera se odvija u ovom pregledniku: ništa se ne šalje, a datoteka kompleta za oporavak ne učitava se na poslužitelj.",
+        "checkPassphrase": "Lozinka za provjeru",
+        "checkKit": "Komplet za oporavak za provjeru (neobavezno)",
+        "checking": "Provjera...",
+        "checkButton": "Provjeri lozinku",
+        "tickBox": "Označite kućicu kako biste potvrdili da razumijete što se događa s izvješćima zapečaćenima trenutačnim ključem.",
+        "couldNotReplace": "Ključ izvješća nije se mogao zamijeniti.",
+        "replaceTitle": "Izgubili ste lozinku? Zamijenite ključ izvješća",
+        "replaceText1": "Novi ključ s novom lozinkom preuzima sva izvješća od sada. Trenutačni ključ ({keyId}) povlači se i ostaje naveden među ranijim ključevima.",
+        "replaceText2": "Izvješća već zapečaćena trenutačnim ključem ({count}) ne prelaze na novi ključ. Otvaraju se samo lozinkom trenutačnog ključa. Ako je ta lozinka izgubljena, ta izvješća ostaju zatvorena: nitko je ne može poništiti, ni mi.",
+        "activeRuns": "Imate {count, plural, one {# procjenu} few {# procjene} other {# procjena}} u redu čekanja ili u tijeku. Njihova izvješća zapečaćuju se ključem koji je aktualan kada test završi.",
+        "newPassphrase": "Nova lozinka",
+        "repeatNewPassphrase": "Ponovite novu lozinku",
+        "understand": "Razumijem da se izvješća zapečaćena trenutačnim ključem ne mogu otvoriti novom lozinkom.",
+        "replaceButton": "Zamijeni ključ izvješća",
+        "strength": {
+          "label": {
+            "0": "Preslaba",
+            "1": "Prihvatljiva",
+            "2": "Dobra",
+            "3": "Jaka"
+          },
+          "hint": {
+            "short": "Upotrijebite najmanje 12 znakova. Dulja fraza je bolja.",
+            "repetitive": "Previše ponavljanja. Upotrijebite nekoliko različitih riječi.",
+            "pattern": "To ponavlja jedan kratki uzorak. Upotrijebite nekoliko različitih riječi.",
+            "guessable": "Previše lako za pogoditi. Umjesto uobičajene riječi s brojevima upotrijebite nekoliko nepovezanih riječi.",
+            "sequence": "To je niz s tipkovnice ili brojanja. Upotrijebite nekoliko različitih riječi.",
+            "more": "Dodajte još znakova ili još jednu riječ.",
+            "acceptable": "Može proći. Još jedna riječ čini je mnogo jačom.",
+            "good": "Dobra duljina. Čuvajte je u upravitelju lozinki.",
+            "strong": "Jaka lozinka. Čuvajte je u upravitelju lozinki."
+          }
+        }
+      }
+    },
+    "account": {
+      "ok": {
+        "emailRequested": "Poslali smo poveznicu za potvrdu na novu adresu. Otvorite je kako biste potvrdili da je adresa vaša.",
+        "emailCancelled": "Promjena vaše adrese za prijavu je otkazana. Ništa nije promijenjeno.",
+        "deleteRequested": "Vaš račun zakazan je za brisanje. Datum smo poslali na vašu adresu.",
+        "deleteCancelled": "Brisanje je otkazano. Vaš račun ostaje kakav jest."
+      },
+      "errors": {
+        "emailInvalid": "Unesite valjanu adresu e-pošte.",
+        "emailSame": "To je već adresa za prijavu vašeg računa.",
+        "emailStaffAccount": "Ovo je račun osoblja. Njegova adresa prati popise osoblja i ne mijenja se ovdje.",
+        "emailLimit": "U posljednja 24 sata zatraženo je previše promjena adrese. Pokušajte ponovno sutra.",
+        "emailNoAddress": "Vaš račun nema adresu koju bi se moglo promijeniti.",
+        "emailUndeliverable": "Na tu adresu ne šaljemo poštu: ranija pošta na nju vraćena je ili prijavljena kao neželjena. Odaberite drugu adresu.",
+        "emailNone": "Nema promjene adrese koju bi se moglo otkazati.",
+        "emailClosing": "Vaš račun zakazan je za brisanje, pa se njegova adresa ne mijenja. Najprije otkažite brisanje.",
+        "deleteConfirm": "Najprije označite kućicu.",
+        "deleteStaffAccount": "Ovo je račun osoblja. Uklanja se s popisa osoblja, a ne briše ovdje.",
+        "deleteFailed": "Brisanje se nije moglo zakazati. Pokušajte ponovno za trenutak.",
+        "deleteNone": "Nema brisanja koje bi se moglo otkazati."
+      },
+      "waiting": {
+        "newTitle": "Čeka se vaša nova adresa",
+        "newText": "Poslali smo poveznicu za potvrdu na {newEmail}. Otvorite je kako biste potvrdili da je adresa vaša. Poveznica radi {hours} sati.",
+        "oldTitle": "Čeka se vaša trenutačna adresa",
+        "oldText": "Naše osoblje zabilježilo je promjenu na {newEmail}, a nova adresa je potvrđena. Potvrdite promjenu putem poveznice koju smo poslali na {oldEmail}.",
+        "bothTitle": "Čekaju se obje adrese",
+        "bothText": "Naše osoblje zabilježilo je promjenu na {newEmail}. Potvrdite je putem poveznice koju smo poslali na {oldEmail} i potvrdite novu adresu putem poveznice koju smo poslali na nju.",
+        "readyTitle": "Čeka se naše osoblje",
+        "readyText": "Obje adrese su potvrđene. Sljedeće naše osoblje dovršava promjenu. Kada bude gotovo, dobit ćete poruku na obje adrese."
+      },
+      "eyebrow": "Račun",
+      "title": "Vaš račun.",
+      "intro": "Adresa kojom se prijavljujete, na koju stižu poveznice za prijavu, obavijesti i kodovi izvješća, te brisanje vašeg računa.",
+      "signInAddress": "Adresa za prijavu",
+      "youSignInWith": "Prijavljujete se adresom",
+      "closingAddress": "Vaš račun zakazan je za brisanje, pa se njegova adresa ne mijenja. Otkažite brisanje u nastavku da biste je promijenili.",
+      "lapsesOn": "Ako se ne dovrši, zahtjev istječe {date}.",
+      "cancelChange": "Otkaži promjenu",
+      "lapsed": "Vaš zahtjev za promjenu adrese u {newEmail} istekao je prije nego što je dovršen. Ponovno zatražite u nastavku ako vam promjena i dalje treba.",
+      "useAnother": "Umjesto toga koristi drugu adresu",
+      "newAddress": "Nova adresa za prijavu",
+      "sendLink": "Pošalji poveznicu za potvrdu",
+      "rules": {
+        "link": "Na novu adresu šaljemo poveznicu. Otvaranjem i pritiskom na Potvrdi dokazujete da je adresa vaša. Poveznica radi {hours} sati.",
+        "replaces": "Nova adresa zamjenjuje promjenu koju ste ranije zatražili, a njezina poveznica prestaje raditi.",
+        "staff": "Zatim naše osoblje dovršava promjenu. Do tada se ništa ne mijenja i prijavljujete se kao i prije.",
+        "sessions": "Kada je gotovo, sve sesije vašeg računa završavaju i ponovno se prijavljujete novom adresom. Vaš saldo, domene, testovi, izvješća i računi ostaju na računu.",
+        "invoices": "Izdani računi se ne mijenjaju. Vaša sljedeća uplata koristi podatke za naplatu koje unesete pri plaćanju."
+      },
+      "deleteTitle": "Brisanje računa",
+      "completing": "Vaš se račun upravo briše.",
+      "scheduled": "Vaš račun zakazan je za brisanje {date}. Prijavite se prije toga kako biste ga otkazali.",
+      "untilThen": "Do tada se ništa ne briše, a nove procjene i uplate su pauzirane. Naše osoblje provjerava otvorene testove, slučajeve zlouporabe i račune te odlučuje o neiskorištenom kreditu. Preuzmite izvješća koja želite zadržati prije tog datuma.",
+      "cancelDeletion": "Otkaži brisanje",
+      "deletedAfter": "Vaš račun briše se {days} dana nakon zahtjeva. Do tada se ništa ne briše i ovdje možete otkazati.",
+      "beforeDeletion": "Prije brisanja naše osoblje provjerava otvorene testove, slučajeve zlouporabe i račune te odlučuje o neiskorištenom kreditu: kupljeni kredit od {amount} ili više vraća se na vašu karticu ako nema otvorenog slučaja zlouporabe, inače se gubi.",
+      "deleted": "Briše se: vaše domene, testovi, izvješća i ključevi izvješća te osobni podaci vašeg računa. Najprije preuzmite izvješća koja želite zadržati.",
+      "kept": "Čuva se: računi, odobrenja i knjiga transakcija {taxYears} godina zbog poreznih propisa te sigurnosni zapisi, poput dokaza vlasništva i ovlaštenja za testove, {securityYears} godina.",
+      "confirmDelete": "Želim da se moj račun izbriše."
+    },
+    "wallet": {
+      "errors": {
+        "amount": "Unesite iznos od najmanje €50.",
+        "max": "Jedna uplata može iznositi najviše €100.000.",
+        "rate": "Previše pokušaja uplate. Pokušajte ponovno za nekoliko minuta.",
+        "payments": "Plaćanja trenutačno nisu dostupna. Ništa nije naplaćeno.",
+        "checkout": "Nismo mogli pokrenuti plaćanje. Ništa nije naplaćeno. Pokušajte ponovno za trenutak.",
+        "deletion": "Vaš račun zakazan je za brisanje, pa se kredit ne može dodati. Otkažite brisanje na stranici Račun kako biste dodali kredit.",
+        "generic": "To nije uspjelo. Ništa nije naplaćeno."
+      },
+      "banner": {
+        "added": "Saldo je dodan. Sada možete započeti procjenu.",
+        "cancelled": "Plaćanje otkazano. Ništa nije naplaćeno.",
+        "stillWaiting": "Još čekamo da pružatelj plaćanja potvrdi ovu uplatu. Obavijest dobivate čim saldo bude dodan. Do tada se ništa ne dodaje.",
+        "confirming": "Potvrđujemo vašu uplatu kod pružatelja plaćanja. Ova se stranica sama osvježava.",
+        "failed": "Ova uplata nije dovršena. Ništa nije dodano na vaš saldo."
+      },
+      "providerDev": "Razvojno plaćanje je omogućeno.",
+      "providerStripe": "Sigurno plaćanje putem Stripea.",
+      "providerNone": "Plaćanja trenutačno nisu dostupna.",
+      "eyebrow": "Novčanik",
+      "title": "Vaš saldo.",
+      "intro": "Uplatite sredstva na saldo i pokrećite testove s njega, svaki po svojoj fiksnoj cijeni. Na vašem saldu nalazi se i ono što se vraća: kredit od čistog rezultata i ono što zaustavljeni ili djelomični test nije iskoristio. Kada vaš saldo ne pokriva cijenu, taj test plaćate pri plaćanju. Svaka stavka kredita u nastavku prikazuje datum isteka.",
+      "explainer": {
+        "title": "Kamo ide vaš novac",
+        "payTitle": "Plaćanje po testu",
+        "payText": "Odaberite paket na stranici Nova procjena. Kada vaš saldo ne pokriva njegovu cijenu, taj test plaćate pri plaćanju, bez PDV-a, i za njega dobivate zaseban račun.",
+        "holdTitle": "Rezervacija",
+        "holdText": "Kada se test stavi u red, cijena njegova paketa se rezervira. Test nikada ne može koštati više od toga.",
+        "releaseTitle": "Oslobađanje",
+        "releaseText": "Kada test završi, rezervacija se oslobađa i naplaćuje se iznos: cijena za dovršeni test, obavljeni rad za djelomični test ili test koji ste zaustavili. Test koji ne uspije zbog nas ne košta ništa.",
+        "cleanTitle": "Čisti rezultat",
+        "cleanText": "Kada test završi čistim rezultatom, zadržavamo manji iznos od naplate i €50, a ostatak vraćamo na vaš saldo. Kredit veći od €250 provjerava naš tim prije nego što se doda.",
+        "cleanRuleTitle": "Što se smatra čistim.",
+        "cleanRule": "Test završava zapečaćenim izvješćem, pokrivenost je potpuna, nijedan nalaz srednje ili više ozbiljnosti nije potvrđen i nijedan nalaz visoke ili kritične ozbiljnosti nije pod sumnjom. Nalaz nepoznate ozbiljnosti računa se kao srednji, a nalaz nepoznatog statusa kao potvrđen.",
+        "topupTitle": "Uplata.",
+        "topup": "Uplata nije obavezna: dodajte kredit od €50, bez PDV-a, i testovi počinju s njega. Svaka uplata može se koristiti 42 dana. Ono što nakon toga preostane istječe.",
+        "expiryTitle": "Kada kredit istječe.",
+        "expiry": "Kredit istječe 42 dana nakon dodavanja, a naplata koristi kredit koji prvi istječe. Kredit rezerviran za test u redu čekanja ili u tijeku ne istječe prije nego što se taj test obračuna. Ono što se vrati iz rezervacije nakon isteka njegovih 42 dana, ili ako oni istječu unutar 7 dana, vrijedi još 7 dana od završetka testa, a dobivate obavijest s tim datumom. Za ostali kredit dobivate podsjetnik 12 dana i 4 dana prije isteka."
+      },
+      "underReview": "Kredit od čistog rezultata u iznosu od {amount} provjerava naš tim. Obavijest dobivate kada se odluči.",
+      "availableNow": "Dostupno sada",
+      "balance": "Saldo {amount}",
+      "held": "Rezervirano {amount}",
+      "choosePackage": "Odaberite paket",
+      "payWhenStart": "Test počinje s vašeg salda ako on pokriva cijenu. Inače test plaćate pri plaćanju.",
+      "topupOptional": "Uplata, neobavezno",
+      "vatNote": "Iznosi su bez PDV-a. Gdje se PDV primjenjuje, Stripe ga dodaje pri plaćanju, a na saldo vam se dodaje iznos koji odaberete.",
+      "add": "Dodaj {amount}",
+      "customAmount": "Drugi iznos (EUR)",
+      "customAmountVat": "Drugi iznos (EUR), bez PDV-a",
+      "addBalance": "Dodaj saldo",
+      "minimum": "Najmanje {amount}.",
+      "stripeInvoiceNote": "Stripe izdaje račun za svaku uplatu, test ili nadoplatu, naveden pod Računi. Tvrtka može unijeti svoj PDV broj pri plaćanju.",
+      "creditLots": "Stavke kredita",
+      "expiryLabel": "istek nakon 42 dana",
+      "allUsed": "Sav kredit je iskorišten.",
+      "noLots": "Još nema stavki kredita.",
+      "left": "Preostalo {amount}",
+      "keptLot": "vraćeno iz testa, vrijedi 7 dana od tada",
+      "fromAmount": "od {amount}",
+      "expires": "istječe {date}",
+      "pastDate": "istekao od {date}",
+      "keptForRun": "zadržano za vaš aktivni test",
+      "daysLeft": "{count, plural, one {Preostao je # dan} few {Preostala su # dana} other {Preostalo je # dana}}",
+      "ledgerTitle": "Knjiga transakcija",
+      "entries": "{count, plural, one {# stavka} few {# stavke} other {# stavki}}, najnovije prvo",
+      "noTransactions": "Još nema transakcija.",
+      "noEntriesPage": "Na ovoj stranici nema stavki.",
+      "runFor": "test za {host}",
+      "availableAfter": "dostupno nakon: {amount}",
+      "ledgerPages": "Stranice knjige transakcija",
+      "page": "Stranica {page} od {pages}",
+      "newer": "Novije",
+      "older": "Starije",
+      "questionsTitle": "Pitanja o naplati?",
+      "questionsBefore": "Svaka uplata, nadoplata, rezervacija, oslobađanje, naplata i povrat nalazi se u knjizi transakcija, s poveznicom na pripadajući test. Iznosi se zbrajaju u ono što je dostupno. Ako se nešto ne slaže, pišite na",
+      "questionsAfter": "i pogledat ćemo to zajedno s vama.",
+      "paymentHistory": "Povijest plaćanja",
+      "noPayments": "Još nema plaćanja.",
+      "receipt": "Potvrda",
+      "finishPayment": "Dovrši plaćanje",
+      "invoicesTitle": "Računi",
+      "invoicesIntro": "Stripe izdaje račun za svako plaćanje karticom, jedan po testu ili uplati, i odobrenje za svaki povrat na vašu karticu. Ukupan iznos uključuje PDV gdje se primjenjuje; vaš saldo prikazuje iznos bez njega.",
+      "noInvoices": "Još nema računa.",
+      "viewInvoice": "Prikaži račun {number}",
+      "view": "Prikaži",
+      "pdfInvoice": "PDF računa {number}",
+      "creditNote": "Odobrenje, {date} · {tax}, vraćeno na vašu karticu",
+      "pdfCreditNote": "PDF odobrenja {number}",
+      "ledger": {
+        "paymentFor": "Plaćanje za {test}",
+        "topupDev": "Uplata putem lokalnog razvojnog pružatelja",
+        "topup": "Uplata",
+        "hold": "Cijena rezervirana za test",
+        "releaseGrace": "Rezervacija oslobođena: {amount} od toga vrijedi do {date}",
+        "release": "Rezervacija oslobođena",
+        "chargeStopped": "Naplaćen rad obavljen prije zaustavljanja testa",
+        "charge": "Naplaćeno za test",
+        "clean": "Čisti rezultat: naplata vraćena kao kredit",
+        "expiry": "Neiskorišteni kredit istekao nakon 42 dana",
+        "refundDispute": "Uklonjeno zbog osporavanja kartične transakcije",
+        "refundProvider": "Pružatelj plaćanja vratio je iznos na vašu karticu",
+        "refundRemoved": "Neiskorišteni kredit uklonjen",
+        "refund": "Vraćeno na vašu karticu",
+        "refundFailed": "Povrat nije mogao biti poslan: kredit vraćen",
+        "disputeWon": "Osporavanje kartične transakcije riješeno u vašu korist: kredit vraćen",
+        "adjustmentReason": "Ispravak podrške: {reason}",
+        "adjustment": "Ispravak podrške",
+        "payment": {
+          "partlyRefunded": "Plaćeno, djelomično vraćeno",
+          "paid": "Plaćeno",
+          "refunded": "Vraćeno",
+          "pending": "Još nije plaćeno",
+          "cancelled": "Otkazano",
+          "expired": "Isteklo, nije plaćeno",
+          "notCompleted": "Nije dovršeno"
+        }
+      },
+      "amounts": {
+        "errorAmount": "Unesite iznos od najmanje {min}.",
+        "errorMax": "Jedna uplata može iznositi najviše {max}.",
+        "cleanText": "Kada se test vrati čist, zadržavamo manji iznos od naplate i {keep}, a ostatak vraćamo na vaš saldo. Kredit iznad {review} provjerava naš tim prije nego što se doda.",
+        "topup": "Uplata nije obavezna: dodajte kredit od {min}, bez PDV-a, i testovi se pokreću s njega. Svaka uplata može se koristiti 42 dana. Ono što od nje ostane nakon toga istječe."
+      },
+      "lotSource": {
+        "stripe": "Plaćanje karticom",
+        "dev": "Dev",
+        "mock": "Test",
+        "clean_credit": "Kredit za čist rezultat",
+        "refund_reversal": "Povrat poništen",
+        "dispute_won": "Spor dobiven",
+        "adjustment": "Ispravak"
+      },
+      "entryKind": {
+        "TOPUP": "Nadoplata",
+        "HOLD": "Rezervacija",
+        "CHARGE": "Terećenje",
+        "RELEASE": "Oslobađanje",
+        "CLEAN_CREDIT": "Kredit za čist rezultat",
+        "REFUND": "Povrat novca",
+        "EXPIRY": "Istek",
+        "ADJUSTMENT": "Ispravak"
+      }
+    },
+    "domains": {
+      "errors": {
+        "empty": "Unesite naziv domene, na primjer example.com.",
+        "invalid": "To nije valjan naziv domene. Unesite ga u obliku example.com.",
+        "port": "Unesite domenu bez porta. Procjene koriste HTTPS na standardnom portu.",
+        "ip": "IP adrese nisu prihvaćene. Unesite naziv domene.",
+        "single-label": "Unesite puni naziv domene, na primjer example.com.",
+        "local": "Lokalni i interni nazivi nisu prihvaćeni. Unesite javnu domenu.",
+        "suffix": "To je javni sufiks koji dijele mnoge stranice, a ne vaša vlastita domena. Unesite svoju domenu.",
+        "government": "Državne i vojne domene nisu prihvaćene.",
+        "too-long": "Taj naziv hosta je predug.",
+        "private": "Ovaj host upućuje na privatnu ili rezerviranu adresu. Provjeriti i testirati mogu se samo stranice na javnoj adresi. Usmjerite domenu i njezin oblik s www na javnu adresu, zatim pokušajte ponovno.",
+        "limit": "Ovaj račun dosegnuo je najviše 50 domena. Uklonite domenu koja vam više ne treba kako biste napravili mjesta.",
+        "limit-rows": "Ovaj račun dodao je i uklonio previše domena. Obratite se podršci i napravit ćemo mjesta.",
+        "in-use": "Ova domena ima procjenu koja je u redu čekanja, u tijeku ili čeka. Otkažite je ili pričekajte da završi, zatim uklonite domenu.",
+        "domain": "Ta domena nije na vašem računu.",
+        "method": "Ta metoda provjere nije dostupna.",
+        "host": "Ovaj naziv hosta više nije prihvaćen. Obratite se podršci ako mislite da je to pogreška.",
+        "rate": "Previše pokušaja u kratkom vremenu. Pričekajte nekoliko minuta i pokušajte ponovno.",
+        "lookup": "Trenutačno ovo nismo mogli pronaći u DNS-u. Ništa nije odlučeno. Pokušajte ponovno za minutu.",
+        "no-address": "Ovaj host nema adresu u DNS-u, pa nema stranice koju bi se moglo provjeriti. Umjesto toga koristite DNS zapis ili službeni poštanski sandučić.",
+        "https-refused": "Nismo se mogli povezati sa stranicom preko HTTPS-a, ni na domeni ni na njezinu obliku s www. Datoteka i meta oznaka zahtijevaju stranicu koja odgovara na HTTPS s valjanim certifikatom. Ako stranica nema HTTPS, koristite DNS zapis.",
+        "https-timeout": "Stranica nije na vrijeme odgovorila preko HTTPS-a, ni na domeni ni na njezinu obliku s www. Ako stranica nema HTTPS ili vatrozid blokira naš zahtjev, koristite DNS zapis.",
+        "unreachable": "Nismo mogli doći do stranice preko HTTPS-a. Ako stranica nema HTTPS, koristite DNS zapis.",
+        "tls": "HTTPS certifikat stranice nije prihvaćen, pa je nismo mogli provjeriti. Popravite certifikat ili koristite DNS zapis.",
+        "redirect": "Stranica preusmjerava na adresu koju ne pratimo. Pratimo samo preusmjeravanja na isti host ili njegov oblik s www, preko HTTPS-a na standardnom portu.",
+        "redirect-insecure": "Stranica preusmjerava na adresu bez HTTPS-a. Pratimo samo preusmjeravanja koja ostaju na HTTPS-u.",
+        "redirect-many": "Stranica preusmjerava više od tri puta zaredom. Tu stajemo.",
+        "redirect-bad": "Stranica je odgovorila preusmjeravanjem koje ne navodi adresu koju možemo pročitati.",
+        "server": "Stranica je odgovorila pogreškom poslužitelja. Ništa nije odlučeno. Pokušajte ponovno za minutu.",
+        "dns-missing": "Još nismo pronašli TXT zapis pod tim nazivom. Promjene DNS-a mogu potrajati. Vrijednost ostaje ista, pa možete ponovno provjeriti kasnije.",
+        "dns-mismatch": "Pod tim nazivom postoji TXT zapis, ali ne s vašom vrijednošću. Kopirajte vrijednost točno kako je prikazana.",
+        "file-blocked": "Stranica je odbila naš zahtjev za datoteku. Vjerojatno nas vatrozid ili zaštita od botova odbija. Propustite naš zahtjev ili koristite DNS zapis.",
+        "file-missing": "Stranica je odgovorila da na toj adresi nema datoteke. Mora se posluživati preko HTTPS-a sa statusom 200.",
+        "file-status": "Stranica nije odgovorila na naš zahtjev za datoteku statusom 200.",
+        "file-mismatch": "Pronašli smo datoteku, ali vaša vrijednost nije u njoj u zasebnom retku.",
+        "meta-blocked": "Stranica je odbila naš zahtjev za početnu stranicu. Vjerojatno nas vatrozid ili zaštita od botova odbija. Propustite naš zahtjev ili koristite DNS zapis.",
+        "meta-status": "Početna stranica nije odgovorila statusom 200.",
+        "meta-missing": "U zaglavlju početne stranice nismo pronašli meta oznaku hackmywebsite-verification.",
+        "meta-mismatch": "Pronašli smo meta oznaku, ali njezin sadržaj nije vaša vrijednost.",
+        "mailbox-invalid": "Unesite jednu adresu poštanskog sandučića, na primjer security@ i zatim vašu domenu.",
+        "mailbox-role": "Kod se može poslati samo na službeni poštanski sandučić: admin, administrator, hostmaster, postmaster, webmaster, security ili abuse.",
+        "mailbox-host": "Poštanski sandučić mora biti točno na ovoj domeni.",
+        "mailbox-suppressed": "Na taj sandučić ne možemo slati poštu: ranija poruka na njega vraćena je ili prijavljena kao neželjena. Odaberite drugi službeni sandučić ili drugu metodu.",
+        "mailbox-provider": "Službeni poštanski sandučić nije dostupan za ovu domenu. Ona pripada pružatelju e-pošte, gdje sandučić poput admin@ može pripadati bilo kome. Koristite DNS zapis, datoteku na stranici, meta oznaku ili potpisano ovlaštenje.",
+        "busy": "Ova se domena mijenjala u istom trenutku, pa kod nije poslan. Pokušajte ponovno.",
+        "send-cap": "U posljednjem satu zatražili ste nekoliko kodova za ovu domenu. Pričekajte prije nego što zatražite novi.",
+        "host-cap": "Za ovu domenu zatraženo je previše kodova. Pokušajte ponovno kasnije.",
+        "code-format": "Unesite osam znamenki iz poruke.",
+        "no-code": "Za ovu domenu nema otvorenog koda. Zatražite novi.",
+        "code-expired": "Taj kod je istekao. Zatražite novi.",
+        "code-wrong": "Taj kod nije točan.",
+        "code-locked": "Previše pogrešnih kodova. Taj kod je zaključan. Zatražite novi.",
+        "code-wrong-paused": "Taj kod nije točan. Za ovu domenu uneseno je previše pogrešnih kodova, pa su kodovi za poštanski sandučić pauzirani.",
+        "mailbox-paused": "Kod nije poslan: kodovi za poštanski sandučić za ovu domenu su pauzirani.",
+        "code-paused": "Taj kod nije provjeren: kodovi za poštanski sandučić za ovu domenu su pauzirani.",
+        "mailbox-off": "Kod nije poslan: kodovi za poštanski sandučić isključeni su za ovu domenu.",
+        "code-off": "Taj kod nije provjeren: kodovi za poštanski sandučić isključeni su za ovu domenu.",
+        "mailbox-owner": "Samo provjereni vlasnik ove domene ili naše osoblje može isključiti ili uključiti kodove za poštanski sandučić.",
+        "mailbox-staff-off": "Naše osoblje isključilo je kodove za poštanski sandučić za ovu domenu. Obratite se podršci da ih ponovno uključi.",
+        "open": "Potpisano ovlaštenje za ovu domenu već čeka pregled.",
+        "cap": "Danas je za ovu domenu učitano nekoliko dokumenata. Pokušajte ponovno sutra.",
+        "confirm": "Označite kućicu kako biste potvrdili da potpisnik smije ovlastiti testiranje.",
+        "doc-missing": "Odaberite potpisani dokument za učitavanje.",
+        "doc-size": "Dokument je veći od 10 MB.",
+        "doc-type": "Učitajte potpisani dokument kao PDF, PNG ili JPG datoteku.",
+        "signer-name": "Unesite puno ime potpisnika.",
+        "signer-title": "Unesite radno mjesto potpisnika.",
+        "signer-organisation": "Unesite organizaciju u ime koje potpisnik potpisuje.",
+        "signer-email": "Unesite jednu poslovnu adresu e-pošte potpisnika.",
+        "signer-phone": "Unesite telefonski broj potpisnika, znamenke s neobaveznim + ispred.",
+        "upload": "Učitana datoteka nije se mogla pročitati. Pokušajte ponovno.",
+        "origin": "Taj zahtjev nije došao s ove stranice.",
+        "generic": "To nije uspjelo. Pokušajte ponovno."
+      },
+      "notices": {
+        "added": "Domena je dodana. Odaberite kako želite dokazati kontrolu.",
+        "exists": "Ova domena već je na vašem računu.",
+        "verified": "Domena je provjerena. Možete je odabrati u novoj procjeni.",
+        "verified-resumed": "Domena je provjerena. Svaka procjena koja je čekala ovaj dokaz vraćena je u red, na svoje staro mjesto.",
+        "sent": "Kod je na putu. Istječe nakon 15 minuta.",
+        "queued": "Kod je u redu za slanje, ali naš pružatelj e-pošte ga još nije prihvatio. Ako ne stigne za nekoliko minuta, zatražite novi.",
+        "submitted": "Dokument je primljen. Naše osoblje ga pregledava, a kada se odluči, dobit ćete obavijest i poruku e-poštom.",
+        "switched-off": "Kodovi za poštanski sandučić isključeni su za ovu domenu. Nitko ne dobiva kod za nju, ni na jednom računu, dok ih ponovno ne uključite.",
+        "switched-on": "Kodovi za poštanski sandučić ponovno su uključeni za ovu domenu.",
+        "removed": "Domena je uklonjena. Čuvamo njezine dokaze vlasništva i zapise o ovlaštenjima ranijih procjena. Možete je ponovno dodati u bilo kojem trenutku."
+      },
+      "methods": {
+        "dns": "DNS zapis",
+        "file": "Datoteka na stranici",
+        "meta": "Meta oznaka",
+        "email": "Službeni poštanski sandučić",
+        "manual": "Potpisano ovlaštenje",
+        "dev": "Lokalni razvoj",
+        "unknown": "Nepoznata metoda"
+      },
+      "phrases": {
+        "dns": "DNS zapisom",
+        "file": "datotekom na stranici",
+        "meta": "meta oznakom",
+        "email": "službenim poštanskim sandučićem",
+        "manual": "potpisanim ovlaštenjem",
+        "dev": "prekidačem za lokalni razvoj",
+        "unknown": "nepoznatom metodom"
+      },
+      "state": {
+        "verified": "Provjereno",
+        "pending": "Nije provjereno",
+        "review": "U pregledu",
+        "rejected": "Odbijeno",
+        "expired": "Isteklo",
+        "revoked": "Povučeno",
+        "removed": "Uklonjeno"
+      },
+      "eyebrow": "Vlasništvo",
+      "title": "Vaše domene.",
+      "intro": "Testiramo samo ono za što dokažete da je vaše. Kontrolu nad domenom dokažite jednom, DNS zapisom, datotekom na stranici, meta oznakom, službenim poštanskim sandučićem ili potpisanim ovlaštenjem. Dokaz vrijedi 90 dana.",
+      "explainer": {
+        "title": "Pet načina da dokažete kontrolu",
+        "dns": "Dodajte TXT zapis na _hackmywebsite.<vaša domena>. Najbolje ako upravljate DNS-om. Promjene mogu potrajati dok se ne pojave.",
+        "file": "Poslužite malu tekstualnu datoteku na /.well-known/hackmywebsite-verification.txt. Najbolje ako možete objavljivati na stranici.",
+        "meta": "Stavite jednu meta oznaku u zaglavlje početne stranice. Najbolje ako možete uređivati predložak stranice, ali ne i poslužitelj.",
+        "email": "Šaljemo osmeroznamenkasti kod na službeni poštanski sandučić domene, poput security@ ili admin@. Kod istječe nakon 15 minuta.",
+        "manual": "Učitajte potpisanu izjavu kada drugi načini nisu mogući. Naše osoblje potvrđuje potpisnika prije odobrenja.",
+        "note": "Zašto pitamo: testiranje stranice koju ne kontrolirate je napad, a ne procjena. Dovoljan je jedan dokaz. Pokriva točan naziv hosta i njegov oblik s www; ostale poddomene su zasebne domene. Vrijednost koju objavljujete ne mijenja se sama, pa joj se uvijek možete vratiti. Ostavite DNS zapis, datoteku ili meta oznaku na mjestu: ponovno ih tražimo kada procjena počne."
+      },
+      "listLabel": "Domene na vašem računu",
+      "emptyTitle": "Još nema domena",
+      "emptyText": "Dodajte domenu koju želite procijeniti. Nakon toga birate kako ćete dokazati kontrolu.",
+      "validUntil": "{method} · vrijedi do {date}",
+      "daysLeft": "({count, plural, one {preostao # dan} few {preostala # dana} other {preostalo # dana}})",
+      "expiredOn": "Isteklo {date}. Ponovno provjerite kako biste pokretali nove procjene.",
+      "expired": "Isteklo. Ponovno provjerite kako biste pokretali nove procjene.",
+      "revoked": "Povuklo naše osoblje. Možete ponovno provjeriti.",
+      "inReview": "Potpisano ovlaštenje čeka pregled.",
+      "notVerified": "Još nije provjereno.",
+      "waitingRuns": "{count, plural, one {# procjena čeka} few {# procjene čekaju} other {# procjena čeka}} da ova domena ponovno bude provjerena.",
+      "proofAndRenewal": "Dokaz i obnova",
+      "verifyThis": "Provjerite ovu domenu",
+      "verifyAgain": "Ponovno provjerite",
+      "addTitle": "Dodajte domenu",
+      "domainOrUrl": "Domena ili URL",
+      "addButton": "Dodaj domenu",
+      "addNote": "Dodavanje domene ništa ne pokreće. Prihvaćamo samo javne nazive domena: bez IP adresa, bez internih naziva, bez državnih ili vojnih domena.",
+      "openAssessment": "Otvori procjenu",
+      "assessmentN": "Procjena {n}",
+      "checkNow": "Provjeri sada",
+      "lastCheck": "Provjereno {count, plural, one {# put} few {# puta} other {# puta}}. Posljednji rezultat: {result}",
+      "received": "Što smo primili: {detail}",
+      "evidence": {
+        "dns": "TXT zapis {name} sadržavao je vašu vrijednost.",
+        "file": "Datoteka na {url} sadržavala je vašu vrijednost.",
+        "meta": "Početna stranica na {url} imala je vašu meta oznaku u zaglavlju.",
+        "email": "Unesen je kod koji smo poslali na {mailbox}.",
+        "manual": "Potpisao/la {name}, {title} u organizaciji {organisation}, a odobrilo naše osoblje.",
+        "dev": "Prihvaćeno bez dokaza na lokalnom razvojnom sustavu.",
+        "yourSite": "vaša stranica",
+        "aRoleMailbox": "službeni poštanski sandučić",
+        "theSigner": "potpisnik"
+      },
+      "panel": {
+        "label": "Provjera za {host}",
+        "domain": "Domena",
+        "proven": "Dokazano {phrase}. Vrijedi do {date}. Pokriva {host} i www.{host}.",
+        "expiredOn": "Provjera je istekla {date}. Nove procjene za ovu domenu ne mogu početi dok je ponovno ne provjerite.",
+        "expired": "Provjera je istekla. Nove procjene za ovu domenu ne mogu početi dok je ponovno ne provjerite.",
+        "revokedReason": "Naše osoblje povuklo je provjeru. Razlog: {reason} Domenu možete ponovno provjeriti u nastavku.",
+        "revoked": "Naše osoblje povuklo je provjeru. Domenu možete ponovno provjeriti u nastavku.",
+        "manualOpen": "Vaše potpisano ovlaštenje čeka pregled. U međuvremenu možete koristiti i drugu metodu.",
+        "notVerified": "Još nije provjereno. Odaberite jednu metodu u nastavku. Dovoljan je jedan dokaz.",
+        "chooseMethod": "Odaberite metodu",
+        "fresh90": "Novi dokaz dodaje novih 90 dana od dana kada uspije.",
+        "methods": "Metode provjere"
+      },
+      "runs": {
+        "parked": "{count, plural, one {# procjena za ovu domenu čeka valjan dokaz. Provjerite domenu i ona se vraća na svoje mjesto u redu.} few {# procjene za ovu domenu čekaju valjan dokaz. Provjerite domenu i one se vraćaju na svoje mjesto u redu.} other {# procjena za ovu domenu čeka valjan dokaz. Provjerite domenu i one se vraćaju na svoje mjesto u redu.}} Test koji čeka dulje od {days} dana otkazuje se i za njega se ništa ne naplaćuje.",
+        "resumed": "{count, plural, one {# procjena koja je čekala ovaj dokaz vraćena je u red, na svoje staro mjesto.} few {# procjene koje su čekale ovaj dokaz vraćene su u red, na svoja stara mjesta.} other {# procjena koje su čekale ovaj dokaz vraćeno je u red, na svoja stara mjesta.}}",
+        "cancelled": "{count, plural, one {# procjena za ovu domenu otkazana je kada je provjera povučena. Ništa nije naplaćeno, a ono što je za nju bilo rezervirano vraćeno je na vaš saldo.} few {# procjene za ovu domenu otkazane su kada je provjera povučena. Ništa nije naplaćeno, a ono što je za njih bilo rezervirano vraćeno je na vaš saldo.} other {# procjena za ovu domenu otkazano je kada je provjera povučena. Ništa nije naplaćeno, a ono što je za njih bilo rezervirano vraćeno je na vaš saldo.}}",
+        "stopping": "{count, plural, one {# procjena koja je bila u tijeku kada je provjera povučena se zaustavlja. Za nju se ništa ne naplaćuje, a ono što je za nju rezervirano vraća se na vaš saldo kada se zaustavi.} few {# procjene koje su bile u tijeku kada je provjera povučena se zaustavljaju. Za njih se ništa ne naplaćuje, a ono što je za njih rezervirano vraća se na vaš saldo kada se zaustave.} other {# procjena koje su bile u tijeku kada je provjera povučena se zaustavlja. Za njih se ništa ne naplaćuje, a ono što je za njih rezervirano vraća se na vaš saldo kada se zaustave.}}"
+      },
+      "proof": {
+        "title": "Dokaz u evidenciji",
+        "method": "Metoda",
+        "verified": "Provjereno",
+        "validUntil": "Vrijedi do",
+        "account": "Račun",
+        "covers": "Pokriva",
+        "coversValue": "{host} i www.{host}",
+        "reference": "Referenca",
+        "givenUp": "Napušteno {date}, kada je domena uklonjena s vašeg računa.",
+        "withdrawn": "Povuklo naše osoblje {date}."
+      },
+      "dns": {
+        "intro": "Dodajte ovaj TXT zapis tamo gdje upravljate DNS-om za {host}.",
+        "type": "Vrsta",
+        "name": "Naziv",
+        "value": "Vrijednost",
+        "noteBefore": "Neki pružatelji sami dodaju domenu. U tom slučaju kao naziv unesite samo",
+        "noteAfter": ". Promjene DNS-a mogu potrajati dok se ne pojave. Vrijednost se nikada ne mijenja sama, pa možete napustiti ovu stranicu i ponovno provjeriti kasnije. Ostavite zapis na mjestu: ponovno ga tražimo kada procjena počne."
+      },
+      "file": {
+        "intro": "Izradite tekstualnu datoteku koja sadrži točno ovaj redak:",
+        "serve": "i poslužite je preko HTTPS-a na ovoj adresi:",
+        "note": "Adresa mora odgovoriti statusom 200. Pratimo preusmjeravanje na oblik s www istog hosta i nijedno drugo. Kada {host} uopće ne odgovara preko HTTPS-a, datoteku umjesto toga dohvaćamo s www.{host}. Ostavite datoteku na mjestu: ponovno je dohvaćamo kada procjena počne."
+      },
+      "meta": {
+        "intro": "Dodajte ovu oznaku unutar zaglavlja (head) početne stranice na {url}",
+        "note": "Oznaka mora biti u samom zaglavlju. Oznaka u tijelu stranice, u komentaru ili unutar skripte ne vrijedi. Kada {host} uopće ne odgovara preko HTTPS-a, umjesto toga čitamo početnu stranicu www.{host}. Ostavite je na mjestu: ponovno dohvaćamo stranicu kada procjena počne."
+      },
+      "email": {
+        "offStaff": "Naše osoblje isključilo je kodove za poštanski sandučić za {host}. Nitko ne dobiva kod za ovu domenu, ni na jednom računu. Umjesto toga provjerite DNS-om, datotekom ili meta oznakom.",
+        "offOwner": "Kodovi za poštanski sandučić isključeni su za {host}. Nitko ne dobiva kod za ovu domenu, ni na jednom računu, dok ih provjereni vlasnik ponovno ne uključi. Umjesto toga provjerite DNS-om, datotekom ili meta oznakom.",
+        "paused": "Kodovi za poštanski sandučić pauzirani su do {time}. Umjesto toga provjerite DNS-om, datotekom ili meta oznakom.",
+        "pauseEnds": "Pauza završava {date}.",
+        "intro": "Šaljemo osmeroznamenkasti kod na jedan službeni poštanski sandučić na {host}: {mailboxes}. Nijedna druga adresa ne može ga primiti. Poruka navodi vaš račun ({account}) i kaže da kod ovlašćuje sigurnosno testiranje za {host}.",
+        "send": "Pošalji kod",
+        "codeSent": "Kod je poslan na {mailbox} {sent}. Istječe {expires}. Iskorišteno {used} od {max} pokušaja.",
+        "theMailbox": "poštanski sandučić",
+        "rules": "Kod istječe nakon {ttl} minuta i zaključava se nakon {max} pogrešnih pokušaja. Novi kod zamjenjuje prethodni. {wrong} pogrešnih kodova za ovu domenu unutar 24 sata, na bilo kojem računu, pauzira kodove za poštanski sandučić na {pause} minuta.",
+        "codeLabel": "Kod iz poruke",
+        "verify": "Provjeri",
+        "switchTitle": "Kodovi za poštanski sandučić za ovu domenu",
+        "switchOffText": "Kao provjereni vlasnik možete isključiti kodove za poštanski sandučić za {host}. Tada nitko ne dobiva kod za ovu domenu, ni na jednom računu, dok ih ponovno ne uključite. DNS zapis, datoteka i meta oznaka i dalje rade.",
+        "switchOff": "Isključi kodove za poštanski sandučić",
+        "switchedOffOwner": "Isključeno {date}. Kada ih ponovno uključite, svaki račun koji ima {host} ponovno može zatražiti kod, u uobičajenim granicama.",
+        "switchOn": "Uključi kodove za poštanski sandučić",
+        "switchedOffStaff": "Isključilo naše osoblje {date}. Samo ih naše osoblje može ponovno uključiti: obratite se podršci."
+      },
+      "manual": {
+        "intro": "Za hostove gdje DNS zapis, datoteka i službeni poštanski sandučić nisu mogući. Osoba koja smije ovlastiti sigurnosno testiranje za {host} potpisuje izjavu, vi je učitate, a naše osoblje potvrđuje potpisnika zasebnim kanalom prije odluke. To traje dulje od ostalih metoda.",
+        "waiting": "Čeka pregled",
+        "uploaded": "Učitano {date}: {file} ({size}), potpisao/la {signer}. Kada se odluči, dobit ćete obavijest i poruku e-poštom.",
+        "rejected": "Posljednji dokument nije prihvaćen",
+        "download": "Preuzmite izjavu",
+        "downloadAfter": "za {host}. Navodi vaš račun i sadrži referencu koja pripada ovoj domeni.",
+        "step2": "Neka je potpiše osoba koja smije ovlastiti testiranje, s imenom, radnim mjestom, organizacijom, poslovnom e-poštom i telefonom.",
+        "step3": "Učitajte sken ili fotografiju potpisane izjave (PDF, PNG ili JPG, najviše 10 MB) s istim podacima.",
+        "signerName": "Ime potpisnika",
+        "signerTitle": "Radno mjesto",
+        "organisation": "Organizacija",
+        "signerEmail": "Poslovna e-pošta potpisnika",
+        "signerPhone": "Telefon potpisnika",
+        "document": "Potpisana izjava",
+        "confirm": "Potvrđujem da potpisnik smije ovlastiti sigurnosno testiranje za {host} i razumijem da će vaše osoblje kontaktirati potpisnika radi provjere.",
+        "upload": "Učitaj na pregled"
+      },
+      "devVerify": "Provjeri bez dokaza (samo lokalni razvoj)",
+      "remove": {
+        "title": "Uklonite ovu domenu",
+        "offer": "Uklonite {host} sa svog računa kada vam više ne treba. Najprije ćete morati potvrditi. Ono što je dokazano i ovlašteno ostaje u evidenciji.",
+        "button": "Ukloni domenu",
+        "blocked": "{count, plural, one {{host} ne može se ukloniti dok je # procjena za nju u redu čekanja, u tijeku ili čeka dokaz. Otkažite je ili pričekajte da završi, zatim uklonite domenu.} few {{host} ne može se ukloniti dok su # procjene za nju u redu čekanja, u tijeku ili čekaju dokaz. Otkažite ih ili pričekajte da završe, zatim uklonite domenu.} other {{host} ne može se ukloniti dok je # procjena za nju u redu čekanja, u tijeku ili čeka dokaz. Otkažite ih ili pričekajte da završe, zatim uklonite domenu.}}",
+        "keep": "Zadrži domenu",
+        "confirmButton": "Ukloni {host}",
+        "confirmTitle": "Ukloniti {host} s vašeg računa?",
+        "confirmText": "Domena napušta vaš popis i oslobađa svoje mjesto: račun može imati {max} domena. Njezina provjera sada završava, pa se za nju ne može pokrenuti nova procjena. Čuvamo dokaze vlasništva i zapise o ovlaštenjima ranijih procjena jer pokazuju tko je dopustio koji test. Domenu možete kasnije ponovno dodati i još jednom provjeriti, s novom vrijednošću za objavu."
+      }
+    },
+    "runStatus": {
+      "PENDING_VERIFICATION": "ČEKA PROVJERU",
+      "QUEUED": "U REDU ČEKANJA",
+      "RUNNING": "U TIJEKU",
+      "REPORTING": "IZRADA IZVJEŠĆA",
+      "COMPLETE": "DOVRŠENO",
+      "PARTIAL": "DJELOMIČNO",
+      "INCONCLUSIVE": "NEODREĐENO",
+      "FAILED": "NEUSPJELO",
+      "CANCELLED": "OTKAZANO",
+      "REFUNDED": "VRAĆENO"
+    },
+    "dashboard": {
+      "steps": {
+        "domain": {
+          "title": "Provjerite domenu",
+          "text": "Dokažite da kontrolirate stranicu DNS zapisom, datotekom, meta oznakom, službenim poštanskim sandučićem ili potpisanim ovlaštenjem. Dovoljan je jedan dokaz."
+        },
+        "key": {
+          "title": "Postavite lozinku izvješća",
+          "text": "Vaše završno izvješće zapečaćuje se ovim ključem. Bez njega nitko ne može otvoriti izvješće, čak ni mi."
+        },
+        "start": {
+          "title": "Započnite procjenu",
+          "text": "Odaberite dubinu i gornju granicu proračuna. Dok agenti rade, dobivate obavijesti o napretku."
+        }
+      },
+      "overview": "Pregled",
+      "welcome": "Dobro došli natrag, {name}.",
+      "welcomeAnon": "Dobro došli natrag.",
+      "intro": "Vaš saldo, provjerene domene i procjene na jednom mjestu.",
+      "introNew": " Novi ste ovdje? Koraci u nastavku pokreću vaš prvi test.",
+      "startAssessment": "Započnite procjenu",
+      "stats": {
+        "available": "Dostupan saldo",
+        "held": "{amount} rezervirano",
+        "noHold": "Nema aktivne rezervacije",
+        "domains": "Provjerene domene",
+        "domainsNote": "dokaz vlasništva u evidenciji",
+        "completed": "Dovršeni testovi",
+        "completedNote": "dostupna završna izvješća",
+        "active": "Aktivne procjene",
+        "activeNote": "u redu čekanja ili u tijeku"
+      },
+      "recent": "Nedavne procjene",
+      "recentNote": "Obavijesti o napretku i zapečaćena izvješća.",
+      "viewAll": "Prikaži sve",
+      "empty": "Još nema procjena",
+      "emptyBody": "Provjerite domenu, zatim odaberite Brzi pregled, Pentest ili Deep test. Test počinje s vašeg salda ili ga plaćate pri plaćanju.",
+      "choosePackage": "Odaberite paket",
+      "freeRetest": "besplatan ponovni test",
+      "briefings": "{count, plural, one {# obavijest} few {# obavijesti} other {# obavijesti}}",
+      "notifications": "Obavijesti",
+      "all": "Sve",
+      "noNotifications": "Još ništa. Obavijestit ćemo vas kada test počne i kada je obavijest o napretku spremna.",
+      "gettingStarted": "Prvi koraci",
+      "gettingStartedBody": "Tri koraka od registracije do zapečaćenog izvješća. Testiramo samo ono za što dokažete da je vaše, i samo vi možete otvoriti završno izvješće.",
+      "doneOf": "Dovršeno {done} od {total}",
+      "step": "Korak {n}",
+      "stepDone": " · dovršeno",
+      "stepNext": " · sljedeće",
+      "doNow": "Učinite to sada",
+      "open": "Otvori"
+    },
+    "assessments": {
+      "queue": {
+        "stopRequested": "zatraženo zaustavljanje",
+        "held": "pauzirano radi pregleda",
+        "parked": "ponovno provjerite domenu",
+        "blockedKey": "postavite lozinku izvješća za početak",
+        "blockedProof": "provjera dokaza domene",
+        "position": "mjesto {position} od {total}",
+        "offline": "{place} · skener nije dostupan",
+        "eta": "{place} · počinje za otprilike {eta}",
+        "next": "{place} · sljedeći na redu"
+      },
+      "eyebrow": "Procjene",
+      "title": "Svi testovi na jednom mjestu.",
+      "intro": "Mjesto u redu, nalazi uživo i zapečaćena izvješća. Otvorite test kako biste pratili roj dok radi.",
+      "new": "Nova procjena",
+      "explainer": {
+        "title": "Što se događa s testom",
+        "queued": {
+          "title": "U redu čekanja",
+          "text": "Čeka radni proces, redom dolaska. Vidite svoje mjesto i procijenjeni početak, a obavještavamo vas kada prvi put počne."
+        },
+        "running": {
+          "title": "U tijeku",
+          "text": "Agenti mapiraju, ispituju i dokazuju. Obavijest o napretku dobivate svaki put kada se iskoristi dio proračuna."
+        },
+        "reporting": {
+          "title": "Izrada izvješća",
+          "text": "Nalazi se provjeravaju prema dokazima, zatim se izvješće piše i zapečaćuje vašim ključem."
+        },
+        "complete": {
+          "title": "Dovršeno",
+          "text": "Šaljemo vam e-poštom kod za preuzimanje koji vrijedi 48 sati. Izvješće Deep testa objavljuje se tek nakon što osoba iz našeg tima pregleda njegove nalaze."
+        }
+      },
+      "empty": "Još nema procjena",
+      "emptyBody": "Dodajte saldo, provjerite domenu i postavite lozinku izvješća za početak. Zanima vas što dobivate? Najprije pročitajte primjer izvješća.",
+      "start": "Započnite procjenu",
+      "sampleReport": "Primjer izvješća",
+      "col": {
+        "target": "Cilj",
+        "depth": "Dubina",
+        "budget": "Proračun",
+        "updates": "Obavijesti",
+        "status": "Status",
+        "started": "Početak"
+      },
+      "freeRetest": "besplatan ponovni test",
+      "notStarted": "nije pokrenuto"
+    },
+    "newTest": {
+      "errors": {
+        "tier": "Odaberite paket.",
+        "consent": "Označite kućicu ovlaštenja kako biste stavili procjenu u red.",
+        "consent-deep": "Deep procjena zahtijeva vašu izričitu suglasnost za testove koji mijenjaju podatke. Označite i drugu kućicu.",
+        "statement": "Tekst ovlaštenja ažuriran je dok je ova stranica bila otvorena. Ponovno ga pročitajte i potvrdite.",
+        "balance": "Vaš dostupni saldo više ne pokriva ovaj paket. Ponovno ga odaberite kako biste ga platili pri plaćanju.",
+        "domain": "Odaberite jednu od svojih provjerenih domena.",
+        "expired": "Dokaz vlasništva za ovu domenu je istekao. Najprije ponovno provjerite domenu.",
+        "key": "Najprije postavite lozinku izvješća. Završno izvješće zapečaćuje se njome.",
+        "hold": "Ovaj račun je u pregledu. Ne možete staviti novu procjenu u red dok se pregled ne zatvori.",
+        "hold-domain": "Ova domena je u pregledu. Ne možete staviti novu procjenu za nju u red dok se pregled ne zatvori.",
+        "rate": "Previše pokušaja procjene. Pokušajte ponovno kasnije.",
+        "failed": "Procjena nije mogla biti stavljena u red i ništa nije rezervirano. Pokušajte ponovno.",
+        "checkout": "Nismo mogli pokrenuti plaćanje. Ništa nije naplaćeno. Pokušajte ponovno za trenutak.",
+        "payments": "Plaćanja trenutačno nisu dostupna. Ništa nije naplaćeno.",
+        "deletion": "Vaš račun zakazan je za brisanje, pa se nova procjena ne može staviti u red. Najprije otkažite brisanje na stranici Račun.",
+        "generic": "Provjerite obrazac i pokušajte ponovno."
+      },
+      "ready": "spremno",
+      "needed": "potrebno",
+      "eyebrow": "Nova procjena",
+      "title": "Odaberite paket.",
+      "intro": "Jedna fiksna cijena po testu, bez PDV-a. Kada vaš saldo pokriva cijenu, test počinje s njega. Inače ovaj test plaćate pri plaćanju i počinje čim je uplata potvrđena, sa zasebnim računom. Završno izvješće zapečaćuje se za vaš ključ.",
+      "seeReport": "Pogledajte kako izgleda izvješće.",
+      "reviewBody": "Procjene koje ste ranije stavili u red zadržavaju svoje mjesto u redu i svoju rezervaciju dok čekaju, a za njih se u međuvremenu ništa ne naplaćuje. Pitanja o pregledu:",
+      "needsTwo": "Prije početka testa potrebne su dvije stvari. Svaka vas štiti: provjera domene osigurava da nitko ne može usmjeriti roj na stranicu koja nije njegova, a lozinka izvješća znači da samo vi možete otvoriti završno izvješće.",
+      "reqDomain": {
+        "title": "Provjerena domena",
+        "text": "Cilj zahtijeva domenu s valjanim dokazom vlasništva.",
+        "action": "Provjerite domenu"
+      },
+      "reqKey": {
+        "title": "Lozinka izvješća",
+        "text": "Izvješće se zapečaćuje vašim ključem prije pohrane. Bez ključa nema čime ga zapečatiti.",
+        "action": "Postavite lozinku"
+      },
+      "target": "1. Cilj",
+      "targetNote": "Navedene su samo domene s valjanim dokazom vlasništva. Dokaz se ponovno provjerava pri pokretanju testa, pa ostavite DNS zapis, datoteku ili meta oznaku na mjestu dok test ne završi.",
+      "domainReviewed": "U pregledu. Nema nove procjene za ovu domenu dok se pregled ne zatvori.",
+      "proofUntil": "dokaz vrijedi do {date}",
+      "furtherNotice": "daljnje obavijesti",
+      "package": "2. Paket",
+      "balance": "Vaš saldo: dostupno {amount}",
+      "packageNote1": "Brzi pregled mapira stranicu i provjerava je zahtjevima samo za čitanje. Pentest pokreće cijeli roj bez mijenjanja podataka. Deep test može i dokazati utjecaj mijenjanjem objekata koje sam izradi, samo uz vašu izričitu suglasnost. Cijene su bez PDV-a; gdje se PDV primjenjuje, Stripe ga dodaje pri plaćanju.",
+      "packageNote2": "Dovršeni test košta svoju cijenu, a čisti rezultat najviše €50. Test koji završi ranije ili koji zaustavite košta obavljeni rad, do iznosa cijene. Ono što test ne iskoristi ostaje na vašem saldu dok god je taj kredit valjan. Stranica novčanika prikazuje datume.",
+      "packageNote3": "Pentest i Deep test uključuju jedan besplatan ponovni test iste domene u istom paketu, koji pokrećete sa stranice dovršenog testa unutar {days} dana od njegova završetka. Ponovni test ništa ne rezervira i ništa ne košta.",
+      "usually": "Nakon pokretanja obično traje {typical}",
+      "quote": "Zatražite ponudu",
+      "fifo": "Testovi se obrađuju redom dolaska.",
+      "nothingWaiting": "Trenutačno ništa ne čeka.",
+      "waiting": "{count, plural, one {Ispred novog testa trenutačno je # test} few {Ispred novog testa trenutačno su # testa} other {Ispred novog testa trenutačno je # testova}}.",
+      "afterQueue": "Nakon što stavite test u red, stranica testa prikazuje vaše mjesto i procijenjeni početak.",
+      "authorization": "3. Ovlaštenje",
+      "authorizationNote": "Uz svaki test čuvamo zapis ovog ovlaštenja: tko ga je dao, kada te za koju domenu i paket.",
+      "fromBalance": "Započni s {price} s vašeg salda",
+      "pay": "Plati {price} i započni",
+      "noPayments": "Plaćanja trenutačno nisu dostupna. Paket koji vaš saldo pokriva i dalje može početi.",
+      "followLive": "Test možete pratiti uživo. Obavještavamo vas čim počne."
+    },
+    "orders": {
+      "all": "Sve procjene",
+      "eyebrow": "Narudžba",
+      "meta": "{price}, bez PDV-a · naručeno {date}",
+      "failedTitle": "Test nije mogao početi.",
+      "failedBody": "Vaša uplata od {price} nalazi se na vašem saldu. {reason} Kada se to riješi, ponovno pokrenite test putem Nova procjena: tada počinje s vašeg salda i ne plaćate ponovno.",
+      "newAssessment": "Nova procjena",
+      "cancelledTitle": "Plaćanje otkazano. Ništa nije naplaćeno.",
+      "cancelledBody": "Nijedan test nije stavljen u red. Paket možete ponovno odabrati kad god želite.",
+      "paidTitle": "Vaša uplata od {price} je primljena. Test se stavlja u red.",
+      "paidRefresh": "Ova se stranica sama osvježava i vodi vas na test čim bude u redu.",
+      "paidSlow": "Ovo traje dulje nego što bi trebalo. Obavijest dobivate čim test bude u redu, a uplata je u međuvremenu sigurna na vašem saldu.",
+      "confirming": "Potvrđujemo vašu uplatu kod pružatelja plaćanja. Ova se stranica sama osvježava.",
+      "stillWaiting": "Još čekamo da pružatelj plaćanja potvrdi ovu uplatu. Obavijest dobivate čim test bude u redu. Ništa se ne naplaćuje prije potvrde uplate.",
+      "finish": "Dovrši plaćanje",
+      "notPaid": "Ova narudžba još nije plaćena. Ništa nije naplaćeno."
+    },
+    "status": {
+      "PENDING_VERIFICATION": "ČEKA PROVJERU",
+      "QUEUED": "U REDU ČEKANJA",
+      "RUNNING": "U TIJEKU",
+      "REPORTING": "IZRADA IZVJEŠĆA",
+      "COMPLETE": "DOVRŠENO",
+      "PARTIAL": "DJELOMIČNO",
+      "INCONCLUSIVE": "NEODREĐENO",
+      "FAILED": "NEUSPJELO",
+      "CANCELLED": "OTKAZANO",
+      "REFUNDED": "VRAĆENO"
+    },
+    "run": {
+      "measured": {
+        "none": "Izmjereni izvor: nije izmjereno.",
+        "label": "Izmjereni izvor:",
+        "matches": "(podudara se s adresom dodijeljenom ovom testu).",
+        "mismatch": "(nije adresa dodijeljena ovom testu, pa je sigurnosna provjera zaustavila test).",
+        "unassigned": "(ovom testu nije dodijeljena adresa)."
+      },
+      "allowlist": {
+        "and": " i ",
+        "comma": ", ",
+        "noneBefore": "Raspon adresa s kojeg dolaze naša skeniranja objavljuje se na",
+        "noneLink": "stranici za prijavu zlouporabe",
+        "noneAfter": "prije početka prve produkcijske procjene. Do tada nema ničega što treba dopustiti.",
+        "originRun": "Naša skeniranja za ovaj test dolaze s ",
+        "origin": "Naša skeniranja dolaze s ",
+        "allowlistRun": ". Dopustite {count, plural, one {ovaj raspon} few {ove raspone} other {ove raspone}} u svom vatrozidu ili WAF-u.",
+        "allowlist": ". Dopustite {count, plural, one {ovaj raspon} few {ove raspone} other {ove raspone}} u svom vatrozidu ili WAF-u prije nego što stavite test u red, kako se procjena ne bi prekinula.",
+        "usesBefore": "Ovaj test koristi ",
+        "usesAfter": "."
+      },
+      "review": {
+        "title": "Stručni pregled",
+        "chipAhead": "Nakon testa",
+        "chipWaiting": "U pregledu",
+        "chipReleased": "Objavljeno",
+        "ahead": "Kada ovaj Deep test završi izvješćem, osoba iz našeg tima pregledava svaki nalaz prije nego što vam izvješće bude objavljeno. Kada bude objavljeno, dobit ćete poruku.",
+        "waiting": "Osoba iz našeg tima pregledava nalaze ovog Deep testa prije nego što vam izvješće bude objavljeno. Kada izvješće bude objavljeno, dobit ćete poruku s kodom za otvaranje.",
+        "releasedOn": "Osoba iz našeg tima pregledala je nalaze ovog Deep testa i objavila izvješće {date}. Želite li ga proći zajedno s nama?",
+        "released": "Osoba iz našeg tima pregledala je nalaze ovog Deep testa i objavila izvješće. Želite li ga proći zajedno s nama?",
+        "call": "Dogovorite razgovor o ovom izvješću"
+      },
+      "retest": {
+        "title": "Besplatan ponovni test",
+        "chipIncluded": "Uključeno",
+        "chipUsed": "Iskorišteno",
+        "chipExpired": "Isteklo",
+        "moment": "{day} u {time} UTC",
+        "test": "test",
+        "of": "Ovo je besplatan ponovni test vašeg testa {test} za {host}. Za njega se ništa ne rezervira niti naplaćuje, ni kada se otkaže ili završi ranije, i to je jedini ponovni test tog testa.",
+        "ofCompleted": "Ovo je besplatan ponovni test vašeg testa {test} za {host} koji je dovršen {date}. Za njega se ništa ne rezervira niti naplaćuje, ni kada se otkaže ili završi ranije, i to je jedini ponovni test tog testa.",
+        "openOriginal": "Otvori test koji se ponovno testira",
+        "used": "Jedini besplatan ponovni test ovog testa pokrenut je {date}. Test ima jedan ponovni test, i kada se otkaže ili završi ranije.",
+        "openRetest": "Otvori ponovni test",
+        "expired": "Besplatan ponovni test ovog testa mogao se pokrenuti do {until}. Novi test za {host} pokreće se putem Nova procjena, po cijeni njegova paketa.",
+        "available": "Uz ovaj {test} uključen je jedan besplatan ponovni test: isti paket na {host} još jednom, na primjer da provjerite svoje popravke. Ništa se ne rezervira i ništa se ne naplaćuje. Pokrenite ga prije {until}. Ponovno su potrebni valjan dokaz vlasništva domene i vaše ovlaštenje, i to je jedini ponovni test ovog testa.",
+        "blockedDomain": "Ponovno provjerite {host} kako biste pokrenuli ponovni test: dokaz vlasništva domene trenutačno nije valjan.",
+        "verifyDomain": "Provjerite domenu",
+        "blockedKey": "Postavite lozinku izvješća kako biste pokrenuli ponovni test: njegovo izvješće zapečaćuje se vašim ključem.",
+        "setPassphrase": "Postavite lozinku",
+        "start": "Pokreni besplatan ponovni test",
+        "errors": {
+          "consent": "Označite kućicu ovlaštenja kako biste pokrenuli ponovni test.",
+          "consent-deep": "Deep ponovni test zahtijeva vašu izričitu suglasnost za testove koji mijenjaju podatke. Označite i drugu kućicu.",
+          "statement": "Tekst ovlaštenja ažuriran je dok je ova stranica bila otvorena. Ponovno ga pročitajte i potvrdite.",
+          "rate": "Previše pokušaja. Pokušajte ponovno kasnije.",
+          "expired": "Rok za besplatan ponovni test ovog testa je istekao.",
+          "not-included": "Ovaj test nema besplatan ponovni test.",
+          "not-complete": "Besplatan ponovni test može početi kada ovaj test bude dovršen.",
+          "domain": "Domena ovog testa više nije provjerena na vašem računu. Najprije je ponovno provjerite.",
+          "domain-expired": "Dokaz vlasništva ove domene je istekao. Najprije ponovno provjerite domenu.",
+          "hold": "Ovaj račun je u pregledu. Ne možete pokrenuti ponovni test dok se pregled ne zatvori.",
+          "hold-domain": "Ova domena je u pregledu. Ne možete pokrenuti ponovni test za nju dok se pregled ne zatvori.",
+          "key": "Najprije postavite lozinku izvješća. Završno izvješće zapečaćuje se njome.",
+          "deletion": "Vaš račun zakazan je za brisanje, pa ponovni test ne može početi. Najprije otkažite brisanje na stranici Račun.",
+          "failed": "Ponovni test nije mogao biti stavljen u red i i dalje je dostupan. Pokušajte ponovno.",
+          "unknown": "Ponovni test nije mogao početi. Provjerite stranicu i pokušajte ponovno."
+        }
+      },
+      "stopSentence": {
+        "hold": "Ovaj test pauzira se radi pregleda naše službe za zlouporabe. Skeneru je naloženo da stane, a test čeka u redu dok se pregled ne zatvori. Prekinuti pokušaj ne naplaćuje se.",
+        "stall": "Skener nije pokazivao napredak i naloženo mu je da stane. Test se vraća u red i pokušava ponovno. Prekinuti pokušaj ne naplaćuje se.",
+        "timeout": "Ovaj test prekoračio je vremensko ograničenje i naloženo mu je da stane. Ako skener na vrijeme preda izvješće, dobivate djelomični rezultat, inače test završava bez naplate.",
+        "other": "Zatraženo je zaustavljanje. Radnom procesu naloženo je da stane i test završava u roku od deset minuta."
+      },
+      "status": {
+        "heldRetest": "Ovaj ponovni test pauziran je radi pregleda naše službe za zlouporabe. Dok čeka, ne naplaćuje se.",
+        "held": "Ovaj test pauziran je radi pregleda naše službe za zlouporabe. Zadržava svoju rezervaciju i ne naplaćuje se dok čeka.",
+        "queued": "Čeka radni proces. Dobit ćete obavijest kada počne.",
+        "queuedAgain": "Čeka radni proces. Test je prekinut i počinje ispočetka kada dođe na red.",
+        "pending": "Ovaj test čeka novi dokaz vlasništva svoje domene. Ponovno provjerite domenu i test će vratiti svoje mjesto u redu.",
+        "running": "Roj radi. Obavijesti o napretku pojavljuju se u nastavku kako test napreduje.",
+        "reporting": "Skeniranje je gotovo. Nalazi se provjeravaju prema dokazima, a izvješće se piše i zapečaćuje vašim ključem.",
+        "completeReview": "Završno izvješće je zapečaćeno. Osoba iz našeg tima pregledava nalaze prije nego što vam izvješće bude objavljeno, a kada bude objavljeno, dobit ćete poruku.",
+        "complete": "Završno izvješće je zapečaćeno. Kod i poveznica za otvaranje poslani su vam e-poštom.",
+        "partialReview": "Test je završio ranije s djelomičnim rezultatom. Izvješće pokriva ono što je testirano i zapečaćeno je. Osoba iz našeg tima pregledava nalaze prije nego što vam izvješće bude objavljeno, a kada bude objavljeno, dobit ćete poruku.",
+        "partial": "Test je završio ranije s djelomičnim rezultatom. Izvješće pokriva ono što je testirano. Zapečaćeno je, a kod i poveznica za otvaranje poslani su vam e-poštom.",
+        "cancelledCharged": "Test je otkazan. Rad obavljen prije zaustavljanja je naplaćen, a ostatak rezervacije vraćen je na vaš saldo.",
+        "cancelled": "Test je otkazan. Ništa nije naplaćeno{back, select, yes {, a rezervacija je vraćena na vaš saldo} other {}}.",
+        "failed": "Test je završio prije nego što se izvješće moglo zapečatiti. Ništa nije naplaćeno{back, select, yes {, a rezervacija je vraćena na vaš saldo} other {}}.",
+        "inconclusive": "Test je završio bez upotrebljivog rezultata. Ništa nije naplaćeno{back, select, yes {, a rezervacija je vraćena na vaš saldo} other {}}.",
+        "closed": "Ovaj test je zatvoren."
+      },
+      "clean": {
+        "chipReview": "Kredit u pregledu",
+        "chipDeclined": "Kredit nije odobren",
+        "chipCredited": "Vraćeno kao kredit",
+        "title": "Čisti rezultat",
+        "intro": "Pokrivenost je bila potpuna i ništa srednje ili više ozbiljnosti nije potvrđeno. Za čisti rezultat zadržavamo najviše {fee}, a ostatak naplate vraćamo kao kredit.",
+        "review": "Kredit od {credit} je u pregledu: kredit veći od {threshold} provjerava naš tim prije nego što se doda. Dok se ne odluči, naplata od {charged} ostaje. Kada se odluči, dobit ćete poruku i ne morate ništa poduzimati.",
+        "declined": "Provjerili smo ovaj rezultat i nismo odobrili kredit od {credit}, pa naplata od {charged} ostaje. Pišite na {support} i proći ćemo to zajedno s vama.",
+        "credited": "Vratili smo {credit} na vaš saldo. Ovaj test koštao vas je {charged}.",
+        "nothing": "Za ovaj test ništa nije naplaćeno, pa nije bilo ničega za vratiti.",
+        "small": "Ovaj test koštao je {charged}, što nije više od onoga što zadržavamo, pa nije bilo ničega za vratiti."
+      },
+      "back": "Sve procjene",
+      "notice": {
+        "reissued": "Izrađen je novi kod za preuzimanje. Stari kod više ne radi.",
+        "reissueLimited": "Novi kod nije izrađen: za ovo izvješće dosegnuto je ograničenje novih kodova na sat. Kartica pod Završno izvješće kaže kada je sljedeći moguć.",
+        "noReport": "Ovaj test još nema zapečaćeno izvješće.",
+        "cancelDoneRetest": "Ponovni test otkazan je prije početka. Ništa nije naplaćeno.",
+        "cancelDone": "Procjena je otkazana prije početka. Ništa nije naplaćeno, a rezervacija je vraćena na vaš saldo.",
+        "cancelRequested": "Zahtjev za zaustavljanje na putu je prema radnom procesu. Test završava čim on potvrdi, najkasnije za deset minuta.",
+        "stopped": "Procjena je zaustavljena.",
+        "stoppedCharged": "Rad obavljen prije zaustavljanja je naplaćen, a ostatak rezervacije vraćen je na vaš saldo.",
+        "stoppedNothing": "Ništa nije naplaćeno.",
+        "stoppedNothingHold": "Ništa nije naplaćeno, a rezervacija je vraćena na vaš saldo.",
+        "cancelConfirm": "Označite kućicu kako biste potvrdili da želite zaustaviti ovu procjenu.",
+        "cancelClosed": "Ovaj test već je bio zatvoren. Ništa se nije promijenilo.",
+        "cancelRate": "Previše zahtjeva. Pokušajte ponovno malo kasnije."
+      },
+      "stats": {
+        "package": "Paket",
+        "mode": "Način {mode}",
+        "price": "Cijena",
+        "free": "Besplatno",
+        "priceRetest": "ponovni test uključen uz raniji test",
+        "priceHeld": "rezervirano dok je test otvoren",
+        "priceReleased": "rezervacija oslobođena",
+        "charged": "Naplaćeno",
+        "chargedRetest": "za ponovni test ništa se ne naplaćuje",
+        "chargedNothing": "još ništa",
+        "chargedSoFar": "dosad iskorišteno",
+        "chargedFinal": "konačan iznos",
+        "updates": "Obavijesti o napretku"
+      },
+      "progress": "Napredak",
+      "ofCap": "{pct}% gornje granice",
+      "queue": {
+        "title": "Red čekanja",
+        "position": "Mjesto {position} od {total}",
+        "offline": "Procijenjeni početak: nepoznat dok skener nije dostupan. Vaše mjesto je sačuvano.",
+        "eta": "Procijenjeni početak: za {eta}.",
+        "soon": "Procijenjeni početak: čim ga radni proces preuzme, obično unutar minute.",
+        "fifo": "Red čekanja radi redom dolaska. Procjena se temelji na tome koliko obično traju testovi ispred vašeg i mijenja se kako oni završavaju. Nakon pokretanja, {test} obično traje {typical}.",
+        "bandRun": "Test u rasponu {band}",
+        "verify": "Ponovno provjerite domenu",
+        "setKey": "Postavite lozinku izvješća"
+      },
+      "explainer": {
+        "title": "Što se događa tijekom ovog testa",
+        "updatesTitle": "Obavijesti o napretku",
+        "updates": "Na {thresholds} proračuna dobivate kratku obavijest o onome što je dosad pronađeno, ovdje i e-poštom. Obavijesti su preliminarne.",
+        "checkedTitle": "Provjereno i zapečaćeno",
+        "checked": "Kada skeniranje završi, nalazi se provjeravaju prema dokazima. Izvješće se zatim šifrira vašim ključem.",
+        "deliveredTitle": "Dostavljeno samo vama",
+        "delivered": "Šaljemo vam e-poštom kod koji vrijedi 48 sati. Izvješće otvarate u pregledniku svojom lozinkom."
+      },
+      "findings": {
+        "title": "Nalazi uživo",
+        "subtitle": "Naslov, krajnja točka, ozbiljnost i status. Dokazi su u zapečaćenom završnom izvješću.",
+        "found": "Pronađeno: {count}",
+        "emptyOpen": "Još nema nalaza. Popis se puni kako ih roj prijavljuje.",
+        "empty": "Za ovaj test nisu zabilježeni nalazi.",
+        "untitled": "Nalaz bez naslova",
+        "noEndpoint": "krajnja točka nije zabilježena"
+      },
+      "updates": {
+        "title": "Obavijesti o napretku",
+        "subtitle": "Kratke obavijesti svaki put kada proračun prijeđe neki prag.",
+        "empty": "Još nema obavijesti o napretku.",
+        "seq": "Obavijest {seq} od {total}",
+        "meta": "Na {pct}% proračuna · {date} · preliminarno"
+      },
+      "target": {
+        "title": "Cilj",
+        "domain": "Provjerena domena: {host}",
+        "proof": "Dokaz vlasništva vrijedi do {date}",
+        "notRecorded": "nije zabilježeno",
+        "authorized": "Ovlastili ste {date}{aggressive, select, yes {, uključujući testove koji mijenjaju podatke} other {}}. Ovaj zapis čuvamo uz test."
+      },
+      "source": "Odakle dolazi skeniranje",
+      "stop": {
+        "title": "Trebate zaustaviti?",
+        "first": "{kind, select, cancel {Zatraženo je zaustavljanje} hold {Ovaj test pauzira se radi pregleda} stall {Skeneru je naloženo da stane i počne ispočetka} other {Ovaj test se zaustavlja}}{hasTime, select, yes { u {time}} other {}}.",
+        "second": "{back, select, yes {Vraća se u red} other {Završava}} čim radni proces potvrdi{hasDeadline, select, yes {, najkasnije u {deadline}} other {}}.",
+        "waitingRetest": "Ovaj ponovni test nije počeo. Otkazivanje ništa ne košta, a time se troši jedini besplatan ponovni test njegova testa.",
+        "waiting": "Ovaj test nije počeo. Otkazivanje ništa ne košta, a cijela rezervacija vraća se na vaš saldo.",
+        "workingRetest": "Radni proces staje u roku od deset minuta. Zaustavljanje ponovnog testa ništa ne košta, a time se troši jedini besplatan ponovni test njegova testa.",
+        "working": "Radni proces staje u roku od deset minuta. Dosad obavljeni rad se naplaćuje (trenutačno {charged}), a ostatak rezervacije se oslobađa.",
+        "confirmCancel": "Da, otkaži ovu procjenu.",
+        "confirmRetest": "Da, zaustavi ovaj ponovni test.",
+        "confirmStop": "Da, zaustavi ovu procjenu i naplati obavljeni rad.",
+        "cancel": "Otkaži procjenu",
+        "stop": "Zaustavi procjenu",
+        "questions": "Pitanja o ovom testu? Pišite na",
+        "withId": "s ID-jem testa."
+      },
+      "again": {
+        "title": "Pokrenuti ponovno?",
+        "body": "Ovaj test je zatvoren. Nova procjena iste domene pokreće se iz obrasca, s vlastitim paketom i cijenom.",
+        "new": "Nova procjena"
+      }
+    },
+    "explainer": {
+      "title": "Kako ovo funkcionira"
+    },
+    "finalReport": {
+      "title": "Završno izvješće",
+      "utc": "{day}, {time} UTC",
+      "bytes": "{size} bajtova",
+      "kb": "{size} kB",
+      "mb": "{size} MB",
+      "setKey": "Postavite lozinku izvješća",
+      "chip": {
+        "keyMissing": "Nedostaje ključ izvješća",
+        "noReport": "Nema izvješća",
+        "withdrawn": "Izvješće povučeno",
+        "noBundle": "Nema zapečaćenog izvješća",
+        "noCode": "Nema koda",
+        "active": "Kod aktivan",
+        "expired": "Kod istekao",
+        "usedUp": "Kod iskorišten",
+        "locked": "Kod zaključan",
+        "review": "U stručnom pregledu"
+      },
+      "open": "Izvješće će biti zapečaćeno i dostavljeno nakon završetka testa. Šaljemo kod koji vrijedi 48 sati, a vi ga dešifrirate u pregledniku.",
+      "parked": "Ovaj test ne može početi: njegovo izvješće mora biti zapečaćeno vašim ključem izvješća, a ovaj ga račun nema. Postavite lozinku izvješća i test će sam početi. Bez nje otkazuje se nakon {days} dana, bez naplate.",
+      "noReport": "Ovaj test završio je bez izvješća. Izvješće se objavljuje samo za test koji završi potpunim ili djelomičnim rezultatom, pa nema što otvoriti niti koda koji bi se mogao zatražiti.",
+      "withdrawn": "Izvješće ovog testa povučeno je {date}. Zapečaćena datoteka i njezini kodovi za preuzimanje izbrisani su, pa se više ne može otvoriti. Obratite se podršci ako imate pitanja o tome.",
+      "demoNoKey": "Test je završen, ali nema ključa izvješća kojim bi se izvješće zapečatilo. Postavite lozinku izvješća i ovaj pregled odmah zapečaćuje izvješće vašim novim ključem.",
+      "noBundle": "Ovaj test završio je bez zapečaćenog izvješća. Izvješće se ne može zapečatiti naknadno jer portal nikada ne drži čitljivu kopiju. Obratite se podršci s ID-jem testa {id}.",
+      "noCode": "Trenutačno nema koda za preuzimanje ovog izvješća. Samo zapečaćeno izvješće je pohranjeno. Zatražite kod u nastavku.",
+      "active": "Kod vrijedi do {until}. Preostalo je {left} od {max} preuzimanja. Preuzimanje je jedno dohvaćanje šifrirane datoteke kodom.",
+      "openReport": "Otvori zapečaćeno izvješće",
+      "openByMail": "Otvorite ga poveznicom iz e-pošte ili zatražite novi kod u nastavku.",
+      "expired": "Posljednji kod istekao je {date}.",
+      "usedUp": "Posljednji kod iskorišten je {max} puta, što je njegovo ograničenje.",
+      "locked": "Posljednji kod je zaključan{attempts, select, yes { nakon 10 pogrešnih pokušaja} other {}}.",
+      "lockedOn": "Posljednji kod zaključan je {date}{attempts, select, yes { nakon 10 pogrešnih pokušaja} other {}}.",
+      "untouched": "Samo zapečaćeno izvješće nije dirano. Zatražite novi kod u nastavku.",
+      "mail": {
+        "sent": "Kod je poslan na {to}.",
+        "pending": "Poruka s kodom još nije poslana. I dalje je pokušavamo dostaviti na {to}.",
+        "bounced": "Poruka s kodom poslana je na {to}, ali je vraćena nedostavljena. Obratite se podršci: adresa računa ne može se promijeniti na portalu.",
+        "suppressed": "Na {to} ne šaljemo poštu: ranija pošta na ovu adresu vraćena je ili odbijena. Obratite se podršci.",
+        "failed": "Poruka s kodom nije se mogla poslati na {to}. Zatražite novi kod. Ako se to nastavi događati, obratite se podršci."
+      },
+      "review": "Izvješće je zapečaćeno vašim ključem izvješća. Prije nego što vam bude objavljeno, osoba iz našeg tima pregledava nalaze ovog Deep testa. Kada bude objavljeno, dobit ćete poruku s kodom za otvaranje izvješća.",
+      "sealed": "Izvješće je zapečaćeno vašim ključem izvješća. Portal pohranjuje samo zapečaćenu datoteku i ne može je otvoriti.",
+      "sealedToKey": "Zapečaćeno ključem",
+      "earlierKey": "Raniji ključ. Ovo izvješće otvara se lozinkom koju je taj ključ imao.",
+      "sha": "SHA-256 zapečaćenog paketa",
+      "bundleLine": "{size}, zapečaćeno {date}. Stranica za preuzimanje provjerava preuzimanje prema ovom sažetku prije nego što išta otvori.",
+      "reissue": "Pošaljite mi novi kod e-poštom",
+      "limited": "U posljednjem satu zatražili ste {limit} novih kodova. Sljedeći je moguć nakon {retry}.",
+      "anHour": "sat vremena",
+      "rules": "Kod za preuzimanje istječe nakon 48 sati. Za dešifriranje je potrebna vaša lozinka. Novi kod zamjenjuje trenutačni i šalje se samo na adresu računa. Najviše {limit} novih kodova na sat.",
+      "localCode": "Lokalni kod za preuzimanje: {code}"
+    },
+    "swarm": {
+      "warning": "upozorenje",
+      "title": "Razmišljanje roja",
+      "subtitle": "Odabrane bilješke operatera, ne sirovo razmišljanje modela.",
+      "notes": "{count} {count, plural, one {bilješka} few {bilješke} other {bilješki}}",
+      "live": "uživo",
+      "archive": "arhiva",
+      "collapse": "Sažmi",
+      "expand": "Proširi",
+      "warningLabel": "oznaka upozorenja",
+      "waiting": "Čekaju se prve bilješke roja.",
+      "empty": "Za ovaj test nisu zabilježene bilješke.",
+      "showing": "Prikazano je posljednjih {shown} od {total} bilješki.",
+      "updates": "Osvježava se svakih nekoliko sekundi dok je test otvoren.",
+      "read": "Pročitaj bilješke",
+      "error": "Prijenos uživo nije se mogao osvježiti. Sam pokušava ponovno.",
+      "roles": {
+        "mapper": "Mapiranje površine",
+        "authz": "Kontrola pristupa",
+        "injector": "Unos i injekcije",
+        "chain": "Putevi napada",
+        "exploiter": "Dokaz utjecaja",
+        "frontend": "Analiza klijenta i bundlea",
+        "api": "API ugovori i verzije",
+        "cloud": "Infrastruktura i izloženost",
+        "session": "Identitet i sesije",
+        "logic": "Poslovna logika i utrke",
+        "overseer": "Završna provjera i revizija dokaza",
+        "reporter": "Dokazi i opis",
+        "swarm": "Agent"
+      }
+    }
+  },
+  "delivery": {
+    "metaTitle": "Otvorite svoje zapečaćeno izvješće",
+    "stillStored": "Samo zapečaćeno izvješće i dalje je pohranjeno na računu. Vlasnik računa može zatražiti novi kod nakon prijave.",
+    "problem": {
+      "replaced": "Za ovo izvješće izdan je noviji kod, pa ovaj kod i njegova poveznica više ne rade. Noviji kod šalje se e-poštom vlasniku računa, s vlastitom poveznicom.",
+      "locked": "Ovaj kod za preuzimanje zaključan je nakon previše pogrešnih kodova i više ne radi. {stillStored}",
+      "expired": "Ovaj kod za preuzimanje je istekao. Kod vrijedi 48 sati. {stillStored}",
+      "used": "Ovaj kod za preuzimanje iskorišten je {max} puta, što je njegovo ograničenje. {stillStored}",
+      "unknown": "Ova poveznica ne vodi do izvješća. Možda je nepotpuna ili izvješće iza nje više nije dostupno. Ako ste vlasnik, prijavite se: stranica testa pokazuje postoji li izvješće."
+    },
+    "notAvailable": "Ova poveznica za preuzimanje nije dostupna.",
+    "openRun": "Otvori stranicu testa",
+    "requestCode": "Zatraži novi kod",
+    "signIn": "Prijava",
+    "signInReissue": "Prijavite se za ponovno izdavanje",
+    "eyebrow": "Zapečaćena dostava",
+    "title": "Otvorite svoje izvješće.",
+    "intro": "Izvješće za {host} zapečaćeno je vašim ključem izvješća. Unesite kod iz e-pošte koji vrijedi 48 sati i lozinku izvješća. Dešifriranje se odvija u ovom pregledniku.",
+    "expires": "Poveznica istječe {date}. {left, plural, one {Preostalo je {left} preuzimanje} few {Preostala su {left} preuzimanja} other {Preostalo je {left} preuzimanja}}. Preuzimanje je jedno dohvaćanje šifrirane datoteke ovim kodom. Spremanje ili ispis otvorenog izvješća ne broji se.",
+    "support": "Podrška ne može dešifrirati izvješće niti poništiti vašu lozinku. To je namjerno: zapečaćeno izvješće otvara se samo vašim ključem izvješća i vašom lozinkom. Kod se može upotrijebiti {max} puta. Unos pogrešne lozinke ne troši pokušaj.",
+    "utc": "{date} UTC",
+    "unlock": {
+      "crypto": {
+        "unsupported": "Ovaj preglednik ne podržava WebCrypto. Koristite ažurni preglednik preko HTTPS-a.",
+        "malformedData": "Podaci izvješća su neispravni i nisu se mogli pročitati.",
+        "malformedKey": "Ključ izvješća je neispravan i nije se mogao pročitati.",
+        "wrongPassphrase": "Pogrešna lozinka. Izvješće nije dešifrirano.",
+        "damaged": "Preuzimanje se ne podudara s pohranjenim izvješćem (njegov SHA-256 se razlikuje). Ništa nije otvoreno. Pokušajte ponovno.",
+        "wrongKey": "Ovo izvješće zapečaćeno je drugim ključem izvješća. Koristite lozinku ili komplet za oporavak ključa kojim je zapečaćeno.",
+        "integrity": "Izvješće nije prošlo provjeru cjelovitosti i nije otvoreno. Pohranjeni paket možda je oštećen.",
+        "badKit": "Ova datoteka nije komplet za oporavak hackmywebsite.ai.",
+        "newerKit": "Ovaj komplet za oporavak ima noviji format nego što ova stranica razumije."
+      },
+      "unreachable": "Poslužitelj nije dostupan. Provjerite vezu i pokušajte ponovno.",
+      "notOpened": "Izvješće se nije moglo otvoriti. Ništa nije prikazano.",
+      "kitMismatch": "Ovaj komplet za oporavak je za ključ {kitKey}. Ovo izvješće zapečaćeno je ključem {keyId}. Učitajte komplet tog ključa.",
+      "kitLoaded": "Komplet za oporavak za ključ {kitKey} je učitan. Ostaje u ovom pregledniku.",
+      "enterCode": "Unesite kod za preuzimanje koji vrijedi 48 sati.",
+      "needKit": "Najprije učitajte datoteku kompleta za oporavak ili se prijavite kao vlasnik računa. Vaš kod nije iskorišten.",
+      "enterPassphrase": "Unesite lozinku izvješća.",
+      "couldNotOpenLink": "Ova poveznica za preuzimanje nije se mogla otvoriti.",
+      "codeNotUsed": "{message} Vaš kod nije iskorišten.",
+      "printTitle": "Primjerak izvješća za ispis",
+      "printBlocked": "Ovaj preglednik blokirao je ispis sa stranice. Preuzmite HTML i ispišite tu datoteku.",
+      "decryptedFor": "Izvješće dešifrirano za {host}",
+      "downloadsUsed": "Iskorišteno {downloads} od {max} preuzimanja. Kod istječe {date}.",
+      "print": "Ispis / PDF",
+      "bundleSha": "SHA-256 zapečaćenog paketa",
+      "reportKey": "Ključ izvješća",
+      "matched": "Zapečaćeni paket podudarao se s ovim sažetkom prije otvaranja. Pregled u nastavku ne može pokretati skripte niti učitavati išta izvana.",
+      "downloadNote": "Preuzeta HTML ili ZIP datoteka više nije zaštićena kada je na vašem uređaju: nije šifrirana i zaštite ovog pregleda na nju se ne odnose.",
+      "frameTitle": "Zapečaćeno izvješće za {host}",
+      "localCode": "Lokalni kod za preuzimanje: {code}",
+      "codeLabel": "Kod za preuzimanje (vrijedi 48 sati)",
+      "ownerKey": "Prijavljeni ste kao vlasnik računa, pa ovaj preglednik već ima vaš zaključani ključ izvješća{retired}. I dalje je potrebna vaša lozinka.",
+      "retired": " ({keyId}, raniji ključ: koristite lozinku koju ste imali za njega)",
+      "kitLabel": "Datoteka kompleta za oporavak",
+      "kitHelp": "Datoteka koju ste spremili kada ste izradili ključ izvješća ({keyId}). Čita se u ovom pregledniku i nikada se ne učitava na poslužitelj.",
+      "noKit": "Nemate komplet pri ruci?",
+      "signInOwner": "Prijavite se kao vlasnik računa",
+      "openAgain": "i ponovno otvorite ovu poveznicu.",
+      "ownerNoKey": "Vaš račun više ne sadrži zaključani ključ za ovo izvješće, pa je komplet jedini način da ga otvorite.",
+      "otherAccount": "Prijavljeni ste na račun koji nije vlasnik ovog izvješća.",
+      "passphraseLabel": "Lozinka izvješća",
+      "passphrasePlaceholder": "Vaša lozinka izvješća",
+      "decrypting": "Dešifriranje...",
+      "open": "Otvori zapečaćeno izvješće",
+      "footer": "Dešifriranje se odvija u ovom pregledniku. Vaša lozinka nikada se ne šalje poslužitelju. Najprije se provjerava prema vašem ključu, pa tipfeler ne troši kod."
+    }
+  },
+  "home": {
+    "promises": {
+      "permission": {
+        "title": "Najprije dopuštenje",
+        "text": "Testiramo samo stranice za koje ste pokazali da su vaše."
+      },
+      "fix": {
+        "title": "Rješenja, ne strah",
+        "text": "Uz svaki problem dolazi jednostavno objašnjenje i koraci za popravak."
+      },
+      "yours": {
+        "title": "Samo vaše",
+        "text": "Vaše izvješće je zaključano. Samo ga vi možete otvoriti."
+      }
+    },
+    "steps": {
+      "prove": {
+        "title": "Dokažite da je vaša",
+        "text": "Dodajte kratak kod na svoju stranicu ili u postavke domene ili potvrdite e-poštom. Tada znamo da je vaša."
+      },
+      "pick": {
+        "title": "Odaberite paket",
+        "text": "Brzi pregled, Pentest ili Deep, svaki po jednoj fiksnoj cijeni. Uplatite sredstva na saldo i pokrećite testove s njega ili svaki test platite zasebno pri plaćanju."
+      },
+      "test": {
+        "title": "Mi testiramo",
+        "text": "Naši agenti testiraju vašu stranicu. Test nikada ne košta više od svoje cijene."
+      },
+      "read": {
+        "title": "Pročitajte izvješće",
+        "text": "Dobivate zaključano izvješće i kod e-poštom. Samo ga vi možete otvoriti."
+      }
+    },
+    "ownership": {
+      "dns": {
+        "title": "DNS zapis",
+        "text": "TXT vrijednost na _hackmywebsite na vašoj domeni."
+      },
+      "file": {
+        "title": "Datoteka na stranici",
+        "text": "Mala tekstualna datoteka pod /.well-known/."
+      },
+      "meta": {
+        "title": "Meta oznaka",
+        "text": "Jedna oznaka u zaglavlju vaše početne stranice."
+      },
+      "mail": {
+        "title": "Službeni poštanski sandučić",
+        "text": "Kod poslan na admin@, security@ ili drugu službenu adresu na domeni."
+      },
+      "signed": {
+        "title": "Potpisano ovlaštenje",
+        "text": "Potpisana izjava koju naš tim ručno provjerava."
+      }
+    },
+    "listJoin": "{list} i {last}",
+    "faq": {
+      "pentest": {
+        "q": "Je li ovo penetracijski test?",
+        "a": "To je ovlaštena sigurnosna procjena koju izvode agenti. Uz svaki nalaz dolaze zahtjev i odgovor koji ga dokazuju. Iskorištavanje koje mijenja stanje izvodi se samo uz izričitu suglasnost na provjerenom cilju."
+      },
+      "firstRun": {
+        "q": "Što mi treba prije prvog testa?",
+        "a": "Provjerena domena i lozinka izvješća. Portal pokazuje što još nedostaje. Test počinje s vašeg salda, na koji možete unaprijed uplatiti sredstva. Kada vaš saldo ne pokriva cijenu, taj test plaćate pri plaćanju."
+      },
+      "cost": {
+        "q": "Koliko košta?",
+        "a": "Jedna fiksna cijena po testu, bez PDV-a: {prices}. Cijena za {onRequest} testove određuje se na upit. Pentest i Deep test uključuju jedan besplatan ponovni test unutar {days} dana od završetka testa."
+      },
+      "clean": {
+        "q": "Što ako se ništa ne pronađe?",
+        "a": "Rezultat se smatra čistim kada je pokrivenost bila potpuna, ništa nije potvrđeno na srednjoj ili višoj razini i ništa se ne sumnja na visokoj ili kritičnoj razini. Tada plaćate najviše €50: ostatak cijene odmah se vraća na vaš saldo ili nakon provjere našeg tima ako je riječ o više od €250."
+      },
+      "fails": {
+        "q": "Što ako test ne uspije?",
+        "a": "Test koji ne uspije ili završi bez upotrebljivog rezultata ne košta ništa, a rezervirani iznos se oslobađa."
+      },
+      "cancel": {
+        "q": "Mogu li otkazati test?",
+        "a": "Da. Test koji čeka otkazuje se bez troška. Test koji je u tijeku zaustavlja se u roku od desetak minuta i plaćate dosad obavljeni rad, nikada više od cijene."
+      },
+      "expire": {
+        "q": "Istječe li moj saldo i mogu li ga dobiti natrag?",
+        "a": "Svaka uplata vrijedi 42 dana, a podsjećamo vas 12 i 4 dana prije isteka. Podrška može vratiti neiskorišteni dio uplate na vašu karticu."
+      },
+      "read": {
+        "q": "Možete li vi čitati moje izvješće?",
+        "a": "Ne. Gotovo izvješće zapečaćeno je vašim ključem izvješća, a taj ključ otključava samo vaša lozinka. Osoblje i podrška mogu preuzeti samo šifrirani tekst. Stranica testa prikazuje naslove nalaza s ozbiljnošću i krajnjom točkom te napredak, tijekom testa i nakon njega. Dokazi i cijelo izvješće pohranjeni su samo kao zapečaćeni paket."
+      },
+      "open": {
+        "q": "Kako otvaram svoje izvješće?",
+        "a": "Šaljemo vam poveznicu i kod koji vrijedi 48 sati. Izvješće otvarate u pregledniku tim kodom i lozinkom: prijavljeni ili na drugom uređaju s kompletom za oporavak koji ste spremili. Novi kod možete zatražiti kada vam zatreba."
+      },
+      "passphrase": {
+        "q": "Što ako izgubim lozinku?",
+        "a": "Ne možemo je poništiti jer je nikada ne primamo. Izvješća zapečaćena njome ostaju zatvorena. Za buduća izvješća možete postaviti novi ključ."
+      },
+      "own": {
+        "q": "Kako znate da je stranica moja?",
+        "a": "Prije testa dokazujete kontrolu DNS zapisom, datotekom na stranici, meta oznakom, kodom poslanim na službeni poštanski sandučić domene ili potpisanim ovlaštenjem. Dokaz vrijedi 90 dana, a provjera se ponavlja pri pokretanju testa."
+      },
+      "subdomains": {
+        "q": "Pokriva li provjera i moje poddomene?",
+        "a": "Pokriva točan naziv i njegov oblik s www. Svaka druga poddomena dodaje se i provjerava zasebno."
+      },
+      "client": {
+        "q": "Mogu li testirati stranicu koju vodim za klijenta?",
+        "a": "Da, uz dokaz vlasnika: klijent postavlja DNS zapis, datoteku ili meta oznaku ili potpisuje ovlaštenje koje vi učitate, a mi ga potvrdimo s potpisnikom."
+      },
+      "duration": {
+        "q": "Koliko će trajati?",
+        "a": "Brzi pregled nakon pokretanja obično traje {recon}, Pentest {pentest}, a Deep test {deep}. Dok čekate, portal prikazuje vaše mjesto u redu i procijenjeno vrijeme početka, a e-poštom vas obavještavamo kada test počne. Izvješće Deep testa slijedi nakon što naš tim pregleda nalaze."
+      }
+    },
+    "severity": {
+      "critical": "Kritično",
+      "high": "Visoko",
+      "medium": "Srednje",
+      "low": "Nisko",
+      "info": "Informacija"
+    },
+    "preview": {
+      "verdict": "Zaključak",
+      "more": "Još {count, plural, one {# nalaz} few {# nalaza} other {# nalaza}}, plan popravaka i ono što je izdržalo"
+    },
+    "hero": {
+      "start": "Započnite procjenu",
+      "how": "Kako funkcionira"
+    },
+    "side": {
+      "title": "Mi smo na vašoj strani.",
+      "p1": "Prije ili kasnije netko će pokušati provaliti na vašu web-stranicu. Bolje da to prvi budete vi.",
+      "p2": "Vašu stranicu testiramo kao što bi to učinio haker. Samo uz vaše dopuštenje, rezultate vidite samo vi, a uz svaki problem dolazi popravak.",
+      "p3": "Nismo tu da vas plašimo. Želimo vam pomoći zatvoriti rupe prije nego što ih netko drugi pronađe."
+    },
+    "method": {
+      "title": "Kako funkcionira, u četiri koraka.",
+      "text": "Vi birate što testiramo i najviše koliko želite potrošiti. Svaki korak možete pratiti na svom računu."
+    },
+    "team": {
+      "title": "Posvećen tim obučenih agenata.",
+      "text": "Svaki agent obučen je za jedan posao i ne radi ništa drugo. Na vašoj stranici rade istovremeno, dijele tragove, a glavni agent dvaput provjerava svaki rezultat prije nego što stigne do vas. Kliknite agenta da ga upoznate."
+    },
+    "evidence": {
+      "title": "Uz svaki problem dolazi dokaz.",
+      "p1": "Za svaki problem vidite što smo učinili, što se dogodilo, zašto je važno i kako ga popraviti.",
+      "p2": "Ovo je stvarno izvješće testa na {target}, testnoj aplikaciji koju smo namjerno izradili nesigurnom. Sintetički podaci, stvarni nalazi.",
+      "cta": "Pročitajte primjer izvješća"
+    },
+    "pricing": {
+      "title": "Cijene.",
+      "text": "Jedna fiksna cijena po testu, bez PDV-a. Test nikada ne košta više od svoje cijene. Pentest i Deep test uključuju jedan besplatan ponovni test unutar {days} dana.",
+      "featured": "dobar prvi izbor",
+      "from": "od",
+      "exVat": "bez PDV-a",
+      "start": "Započni",
+      "quote": "Zatražite ponudu",
+      "footnote": "Gdje se PDV primjenjuje, Stripe ga dodaje pri plaćanju. Neiskorišteni saldo vrijedi 42 dana. Ako ništa ne pronađemo, plaćate najviše €50."
+    },
+    "sealed": {
+      "title": "Samo vi možete pročitati svoje izvješće.",
+      "text": "Kada je test gotov, vaše izvješće zaključava se vašim vlastitim ključem. Dobivate kod e-poštom. Otvorite ga na svom računu ili na drugom uređaju s kompletom za oporavak. Mi ne možemo čitati pohranjena izvješća.",
+      "codeValue": "48 h",
+      "codeLabel": "kod",
+      "keyValue": "Vaš ključ",
+      "keyLabel": "bez glavnog ključa",
+      "atRestValue": "Šifrirano",
+      "atRestLabel": "u pohrani"
+    },
+    "ownSites": {
+      "title": "Testiramo samo stranice koje su vaše.",
+      "text": "Testiranje tuđe stranice nije dopušteno. Zato nam najprije pokažete da je stranica vaša, na jedan od pet jednostavnih načina. Ponovno provjeravamo neposredno prije početka testa."
+    },
+    "live": {
+      "title": "Pratite svoj test dok se odvija.",
+      "text": "Nema crne kutije. Dok agenti rade, na svom računu vidite što rade, što su dosad pronašli i koliko je cijene dosad iskorišteno. Test možete zaustaviti u bilo kojem trenutku.",
+      "b1": "Novosti dok test traje",
+      "b2": "E-pošta kada počne i kada je vaše izvješće spremno",
+      "b3": "Zaustavite kad god želite, plaćate samo ono što je iskorišteno",
+      "running": "Test traje 1 h 12 min",
+      "badge": "Uživo",
+      "used": "Dosad iskorišteno",
+      "usedOf": "{used} od {total}",
+      "e1": "Mapper je pronašao 148 stranica i 12 obrazaca",
+      "e2": "Access testira prijavu kupaca",
+      "e3": "Moguća slaba točka u kontaktnom obrascu",
+      "e3tag": "Provjerava se",
+      "e4": "Potvrđeno: administratorska stranica dostupna bez prijave",
+      "e4tag": "Visoko",
+      "e5": "Injector testira polje za pretraživanje",
+      "e5tag": "Sada"
+    },
+    "reviews": {
+      "title": "Što drugi kažu o nama.",
+      "text": "Vlasnici trgovina, osnivači i programeri koji su s nama testirali svoju stranicu."
+    },
+    "questions": "Pitanja.",
+    "final": {
+      "title": "Pronađite svoje slabe točke prije nego što to učini netko drugi.",
+      "text": "Odaberite paket, dokažite da je stranica vaša i dobijte jasno izvješće s popravcima. Brzi pregled košta {price}.",
+      "start": "Započnite svoj test",
+      "talk": "Razgovarajte s nama"
+    }
+  },
+  "scrollFilm": {
+    "pause": "Pauza",
+    "play": "Reproduciraj automatski",
+    "captions": {
+      "website": {
+        "title": "Ovo je vaša web-stranica.",
+        "text": "Svatko na internetu može joj pristupiti. To znači i da svatko može pokušati provaliti."
+      },
+      "test": {
+        "title": "Mi je testiramo za vas.",
+        "text": "Uz vaše dopuštenje naši agenti pokušavaju ući, kao što bi to učinio haker. Svaki agent provjerava jedan dio."
+      },
+      "us": {
+        "title": "Uvijek znate da smo to mi.",
+        "text": "Naš testni promet dolazi s jedne fiksne adrese i nosi naše ime. Vaš hosting točno vidi što radimo."
+      },
+      "hosted": {
+        "title": "Gdje god da je smještena.",
+        "text": "Nije važno gdje vaša stranica radi. Možemo je testirati."
+      },
+      "own": {
+        "title": "Samo vaša vlastita stranica.",
+        "text": "Prvo nam pokažete da je stranica vaša. Nikada ne testiramo ništa drugo."
+      },
+      "checked": {
+        "title": "Sve se provjerava.",
+        "text": "Prijave, obrasci, stranice i postavke. Svaki problem koji pronađemo ponovno se provjerava prije nego što uđe u vaše izvješće."
+      },
+      "advice": {
+        "title": "Jasni savjeti.",
+        "text": "Za svaki problem: što je, koliko je ozbiljan i kako ga popraviti."
+      },
+      "read": {
+        "title": "Samo vi ga možete pročitati.",
+        "text": "Vaše izvješće je zaključano. Samo ga vi možete otvoriti. Svaki test ima jednu fiksnu cijenu."
+      }
+    }
+  },
+  "swarmRoles": {
+    "tablist": "Agenti roja",
+    "agents": {
+      "mapper": {
+        "tag": "Izviđač",
+        "text": "Pronalazi svaku stranicu, obrazac i skriveni ulaz na vašoj stranici, kako bi ostatak tima točno znao gdje tražiti.",
+        "steps": {
+          "0": "Pretražuje stranice, skripte i mape stranica",
+          "1": "Popisuje obrasce, parametre i API rute",
+          "2": "Objavljuje kartu na zajedničkoj ploči"
+        }
+      },
+      "access": {
+        "tag": "Ispitivač brava",
+        "text": "Provjerava može li netko ući tamo gdje ne bi smio: u podatke drugih kupaca, administratorske stranice ili stare sesije.",
+        "steps": {
+          "0": "Zamjenjuje ID-jeve računa i zapisa",
+          "1": "Poziva zaštićene rute bez sesije",
+          "2": "Ponovno šalje stare i istekle tokene"
+        }
+      },
+      "injector": {
+        "tag": "Ispitivač otpornosti",
+        "text": "Popunjava svako polje unosom koji vaša stranica ne očekuje i prati hoće li se pokvariti ili otkriti previše.",
+        "steps": {
+          "0": "Testira obrasce, zaglavlja i parametre upita",
+          "1": "Provjerava SQL, skriptne i predloške injekcije",
+          "2": "Ostaje u granicama suglasnosti koju ste dali"
+        }
+      },
+      "impact": {
+        "tag": "Graditelj dokaza",
+        "text": "Pokazuje što bi napadač zaista mogao učiniti sa slabom točkom, kako biste znali koje probleme prvo popraviti.",
+        "steps": {
+          "0": "Povezuje nalaze u put napada",
+          "1": "Mjeri što je izloženo",
+          "2": "Prilaže zahtjev, odgovor i popravak"
+        }
+      }
+    }
+  },
+  "reviews": {
+    "roles": {
+      "Owner": "Vlasnik",
+      "CTO": "CTO",
+      "Founder": "Osnivač",
+      "Lead developer": "Glavni programer",
+      "Operations": "Operacije",
+      "Partner": "Partner"
+    }
+  },
+  "login": {
+    "metaTitle": "Prijava | hackmywebsite.ai",
+    "errors": {
+      "email": "Unesite valjanu adresu e-pošte.",
+      "config": "Prijava e-poštom još nije postavljena na ovom poslužitelju.",
+      "rate": "Previše zahtjeva za prijavu s ove mreže. Pričekajte {minutes} minuta i pokušajte ponovno.",
+      "send": "Trenutačno nismo mogli poslati e-poštu za prijavu. Pokušajte ponovno za minutu.",
+      "undeliverable": "Na ovu adresu ne šaljemo poštu: ranija pošta na nju vraćena je ili prijavljena kao neželjena, pa poveznica nije poslana. Pišite na {support} s tog sandučića i istražit ćemo. Prijava drugom adresom otvara zaseban, prazan račun.",
+      "verification": "Ta poveznica za prijavu više ne vrijedi. Poveznica radi jednom i istječe nakon {minutes} minuta. Zatražite novu u nastavku.",
+      "accessDenied": "Ovaj se račun ne može prijaviti.",
+      "default": "Prijava nije uspjela. Pokušajte ponovno."
+    },
+    "eyebrow": "Portal",
+    "title": "Prijavite se i pogledajte što je izloženo.",
+    "intro": "Čarobna poveznica čini račun jednostavnim. Vaš saldo, provjerene domene i procjene nalaze se na jednom mjestu. Mi smo dobri momci: testiramo ono što posjedujete, uz vaše dopuštenje, i samo vi možete otvoriti završno izvješće.",
+    "point1": "Provjerite domenu koju posjedujete DNS zapisom, datotekom, meta oznakom ili službenim poštanskim sandučićem.",
+    "point2": "Uplatite jednom. Ono što test ne iskoristi vraća se na vaš saldo.",
+    "point3": "Primite obavijest kada roj počne i kada je obavijest o napretku spremna.",
+    "sampleReport": "Pogledajte kako izgleda izvješće",
+    "signIn": "Prijava",
+    "localMode": "lokalni način",
+    "sentTo": "Poveznica za prijavu na putu je prema {email}, ako ta adresa može primati našu poštu.",
+    "sentAnon": "Poveznica za prijavu je na putu, ako unesena adresa može primati našu poštu.",
+    "sentExpiry": "Poveznica radi jednom i istječe nakon {minutes} minuta.",
+    "sentWrong": " Nije vaša adresa? Unesite ispravnu u nastavku.",
+    "sentSpam": "Ništa nakon nekoliko minuta? Pogledajte mapu neželjene pošte. Jedna adresa dobiva najviše {limit} poveznica u {minutes} minuta i {daily} dnevno: zahtjev iznad toga odbacuje se bez poruke.",
+    "workEmail": "Poslovna e-pošta",
+    "enterLocal": "Uđi u lokalni portal",
+    "sendLink": "Pošalji čarobnu poveznicu",
+    "localNote": "Lokalni način odmah vas prijavljuje. Postoji samo na lokalnoj instalaciji.",
+    "mailNote": "Šaljemo vam poveznicu koja radi jednom i istječe nakon {minutes} minuta. Ovu adresu koristimo samo za vaš račun, obavijesti i kodove za preuzimanje.",
+    "continueNote": "Nakon prijave nastavljate na stranicu koju ste tražili.",
+    "backToSite": "Natrag na stranicu",
+    "needHelp": "Trebate pomoć?",
+    "confirm": {
+      "metaTitle": "Potvrda prijave | hackmywebsite.ai",
+      "title": "Potvrdite prijavu",
+      "aboutTo": "Upravo ćete se prijaviti kao",
+      "switching": "Ovaj preglednik trenutačno je prijavljen kao {current}. Nastavkom se prebacuje na gornji račun.",
+      "button": "Prijava",
+      "note": "Poveznica radi jednom i istječe {minutes} minuta nakon što je zatražena. Niste je vi zatražili? Zatvorite ovu stranicu: ništa se ne događa dok se ne pritisne gumb."
+    }
+  },
+  "confirmAddress": {
+    "metaTitle": "Potvrda adrese za prijavu | hackmywebsite.ai",
+    "eyebrow": "Adresa za prijavu",
+    "invalid": "Poveznica za potvrdu radi jednom, {hours} sati, i samo dok je zahtjev otvoren. Prijavite se i ponovno zatražite na stranici Račun ako vam promjena i dalje treba.",
+    "refused": {
+      "taken": "Ova adresa već pripada nekom računu, pa ne može postati adresa za prijavu drugog računa. Ništa nije promijenjeno. Da biste je ondje koristili, račun kojem pripada najprije se mora zatvoriti. Ili odaberite drugu adresu.",
+      "staffAddress": "Ova adresa ne može postati adresa za prijavu korisničkog računa. Ništa nije promijenjeno."
+    },
+    "done": {
+      "addressConfirmed": "Adresa potvrđena",
+      "changeConfirmed": "Promjena potvrđena",
+      "ready": "Obje adrese su potvrđene. Sljedeće naše osoblje dovršava promjenu. Kada bude gotovo, dobit ćete poruku na obje adrese. Do tada se prijavljujte svojom trenutačnom adresom.",
+      "new": "Ova adresa je potvrđena. Promjena treba i potvrdu s trenutačne adrese za prijavu na računu: na nju smo poslali poveznicu.",
+      "old": "Promjena je potvrđena s vaše trenutačne adrese. Treba i potvrdu s nove adrese: na nju smo poslali poveznicu."
+    },
+    "rateTitle": "Previše pokušaja",
+    "rateText": "S ove mreže pokušano je previše potvrda. Pričekajte nekoliko minuta i ponovno otvorite poveznicu.",
+    "refusedTitle": "Ova se adresa ne može koristiti",
+    "invalidTitle": "Ova poveznica više ne radi",
+    "openAccount": "Otvorite svoj račun",
+    "newTitle": "Potvrdite svoju novu adresu za prijavu",
+    "newIntro": "Upravo ćete potvrditi da je ova adresa vaša:",
+    "newBody": "Kada naše osoblje dovrši promjenu, ona postaje adresa za prijavu računa {old}. Do tada se ništa ne mijenja.",
+    "newButton": "Potvrdi ovu adresu",
+    "notAsked": "Niste vi to zatražili? Zatvorite ovu stranicu: ništa se ne događa dok se ne pritisne gumb.",
+    "oldTitle": "Potvrdite promjenu adrese za prijavu",
+    "oldIntro": "Upravo ćete potvrditi da se adresa za prijavu vašeg računa",
+    "oldBody": "smije promijeniti u {new}. Ništa se ne mijenja dok i nova adresa ne bude potvrđena i naše osoblje ne dovrši promjenu.",
+    "oldButton": "Potvrdi promjenu",
+    "oldNotAsked": "Niste vi to zatražili? Zatvorite ovu stranicu i pišite na {abuse}: ništa se ne događa dok se ne pritisne gumb."
+  },
+  "packages": {
+    "retestLine": "Jedan besplatan ponovni test iste domene, pokrenut unutar {days} dana od završetka testa",
+    "from": "od {price}",
+    "testLabel": "{test} za {host}",
+    "RECON": {
+      "name": "Brzi pregled",
+      "testName": "Brzi pregled",
+      "summary": "Mapira vanjski dio stranice i izvodi lagane provjere, bez iskorištavanja.",
+      "contents": {
+        "0": "Karta stranica, ruta i krajnjih točaka koje stranica izlaže",
+        "1": "Lagane provjere kontrole pristupa i obrade unosa, samo zahtjevima za čitanje (GET, HEAD i OPTIONS)",
+        "2": "Ništa se ne iskorištava i ništa se na stranici ne mijenja",
+        "3": "Zapečaćeno završno izvješće"
+      }
+    },
+    "PENTEST": {
+      "name": "Pentest",
+      "testName": "Pentest",
+      "summary": "Roj agenata aktivno testira kontrolu pristupa, injekcije, sesije, API-je i poslovnu logiku, samo čitanjem.",
+      "contents": {
+        "0": "Cijeli roj agenata, bez mijenjanja podataka na stranici",
+        "1": "Provjereni nalazi: svaka visoka i kritična tvrdnja ponovno se reproducira prije nego što uđe u izvješće",
+        "2": "Zapečaćeno završno izvješće",
+        "3": "Jedan besplatan ponovni test iste domene, pokrenut unutar {days} dana od završetka testa"
+      }
+    },
+    "DEEP": {
+      "name": "Deep",
+      "testName": "Deep test",
+      "summary": "Kao Pentest, uz dokaz utjecaja na testnim objektima koje agenti sami izrade, uz vašu suglasnost.",
+      "contents": {
+        "0": "Sve što uključuje Pentest",
+        "1": "Dokaz utjecaja: agenti smiju mijenjati objekte koje sami izrade i zatim ih vratiti",
+        "2": "Samo uz vašu izričitu suglasnost za testove koji mijenjaju podatke",
+        "3": "Osoba iz našeg tima pregledava svaki nalaz prije nego što vam izvješće bude objavljeno, i za ponovni test",
+        "4": "Uz objavljeno izvješće dobivate poveznicu za dogovor razgovora s nama o njemu",
+        "5": "Jedan besplatan ponovni test iste domene, pokrenut unutar {days} dana od završetka testa"
+      }
+    },
+    "onRequest": {
+      "name": "Veći ili ponavljajući",
+      "priceLabel": "Na upit",
+      "summary": "Više domena ili periodični testovi, uz prethodni dogovor s nama.",
+      "contents": {
+        "0": "Više domena",
+        "1": "Periodični testovi"
+      }
+    }
+  },
+  "tiers": {
+    "briefings": "Obavijesti o napretku tijekom testa",
+    "RECON": {
+      "includes": {
+        "0": "Karta ruta i krajnjih točaka",
+        "1": "Granice autentifikacije",
+        "2": "Obavijesti o napretku tijekom testa",
+        "3": "Zapečaćeno završno izvješće"
+      }
+    },
+    "PENTEST": {
+      "includes": {
+        "0": "Sve iz Recon",
+        "1": "Iskorištavanje samo za čitanje",
+        "2": "Obavijesti o napretku tijekom testa",
+        "3": "Zapečaćeno završno izvješće"
+      }
+    },
+    "DEEP": {
+      "includes": {
+        "0": "Cijeli roj agenata",
+        "1": "Izmjene vlastitih objekata uz suglasnost",
+        "2": "Obavijesti o napretku tijekom testa",
+        "3": "Zapečaćeno završno izvješće"
+      }
+    },
+    "bands": {
+      "50-99": {
+        "label": "€50 do €99",
+        "typical": "1 do 3 sata"
+      },
+      "100-249": {
+        "label": "€100 do €249",
+        "typical": "2 do 6 sati"
+      },
+      "250-499": {
+        "label": "€250 do €499",
+        "typical": "4 do 12 sati"
+      },
+      "500-999": {
+        "label": "€500 do €999",
+        "typical": "12 do 24 sata"
+      },
+      "1000-4999": {
+        "label": "€1.000 do €4.999",
+        "typical": "1 do 3 radna dana"
+      },
+      "5000+": {
+        "label": "€5.000 i više",
+        "typical": "5 do 10 radnih dana"
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Primjer izvješća | hackmywebsite.ai",
+    "metaDescription": "Stvarno izvješće hackmywebsite.ai iz testa na PixelDrop, testnoj aplikaciji izrađenoj da bude nesigurna. Svaki nalaz s dokazom, rizikom objašnjenim jednostavnim jezikom i popravkom.",
+    "eyebrow": "Primjer izvješća",
+    "title": "Sigurnosna procjena za {target}",
+    "date": "Datum",
+    "runTime": "Trajanje testa",
+    "agents": "Agenti",
+    "agentSteps": "Koraci agenata",
+    "disclaimer": "Ovo je stvarno izvješće, skraćeno za web. Cilj je laboratorijska aplikacija koju smo izradili da bude nesigurna, pa u njoj nema stvarnih podataka kupaca. Lozinke, tokeni i funkcionalni nizovi napada namjerno su izostavljeni.",
+    "verdict": "Zaključak",
+    "rawNote": "Agenti su zabilježili {raw} sirovih nalaza. Duplikati su spojeni, a svaka tvrdnja provjerena je prema dokazima, što je ostavilo {total} stavki izvješća.",
+    "findingsLabel": "Nalazi",
+    "findingsTitle": "Što smo pronašli",
+    "findingsLead": "Svaki nalaz kaže gdje se nalazi, što smo vidjeli, zašto je važno i kako ga popraviti. Potvrđeno znači da su ga agenti dokazali stvarnim zahtjevom i odgovorom. Sumnja znači da znakovi postoje, ali dokaz nije potpun.",
+    "status": {
+      "confirmed": "potvrđeno",
+      "suspected": "sumnja"
+    },
+    "severity": {
+      "critical": "Kritično",
+      "high": "Visoko",
+      "medium": "Srednje",
+      "low": "Nisko",
+      "info": "Informacija"
+    },
+    "whatWeSaw": "Što smo vidjeli",
+    "whyItMatters": "Zašto je važno",
+    "howToFix": "Kako popraviti",
+    "defaultRisk": "Samo po sebi malo, ali pomaže napadaču pronaći veće rupe.",
+    "proof": "Dokaz, prijavljeni kao demo račun za pregled",
+    "planLabel": "Plan popravaka",
+    "planTitle": "Što učiniti, redom",
+    "planLead": "Izvješće pretvara nalaze u plan. Vrh popisa zatvara putove koji vode do potpunog preuzimanja.",
+    "effort": {
+      "small": "mali trud",
+      "medium": "srednji trud",
+      "large": "velik trud"
+    },
+    "heldLabel": "Što je izdržalo",
+    "heldTitle": "Što je već dobro napravljeno",
+    "heldLead": "Dobro izvješće kaže vam i oko čega se više ne morate brinuti. Ove provjere su isprobane i prošle su.",
+    "limitsLabel": "Ograničenja",
+    "limitsTitle": "Što ovo izvješće ne pokriva",
+    "ctaTitle": "Želite ovo za svoju stranicu?",
+    "ctaText": "Vaše izvješće zapečaćeno je vašim ključem, pa ga samo vi možete otvoriti.",
+    "ctaButton": "Započnite procjenu",
+    "data": {
+      "meta": {
+        "targetNote": "Aplikacija za dijeljenje datoteka koju smo namjerno izradili nesigurnom. Samo sintetički podaci.",
+        "date": "10. studenoga 2026.",
+        "duration": "20 minuta"
+      },
+      "verdict": {
+        "title": "Ozbiljno izloženo. Nije sigurno za rad u ovakvom stanju.",
+        "lede": "Stranica neznancima dopušta previše. Posjetitelj koji se nikada ne prijavi može čitati datoteke i lozinke osoblja te odatle preuzeti administratorski račun.",
+        "nextTitle": "Počnite ovdje: zatvorite poveznicu za preuzimanje",
+        "nextText": "Ovo je najopasniji propust jer jedan zahtjev neznanca vraća cijeli izvorni kod. Popravite ga danas, zatim ponovno testirajte s dvostruko kodiranim putanjama."
+      },
+      "findings": {
+        "F01": {
+          "title": "Svaki račun može čitati sve privatne datoteke",
+          "seen": "Prijavite se običnim računom, promijenite broj u poveznici i otvarate tuđu datoteku. Aplikacija nikada ne provjerava tko je vlasnik.",
+          "risk": "Neznanac s besplatnim računom čita sve privatne datoteke, uključujući administratorove. Ako te datoteke sadrže osobne podatke, to je povreda koju treba prijaviti prema GDPR-u.",
+          "fix": "Provjeravajte vlasništvo pri svakom zahtjevu za datoteku i inače vratite 403 ili 404. Ponovno testirajte s dva računa koja pokušavaju otvoriti datoteke jedan drugoga.",
+          "where": "GET /api/files/'{id}'"
+        },
+        "F02": {
+          "title": "Anonimni posjetitelj može čitati bilo koju datoteku na poslužitelju",
+          "seen": "Poveznica za preuzimanje prihvaća putanje koje izlaze iz mape za datoteke. Bez prijave, jedan zahtjev vraća datoteku tajnog ključa i izvorni kod aplikacije.",
+          "risk": "Izvorni kod sadrži lozinke osoblja, pa ovaj jedan propust otvara administratorski račun.",
+          "fix": "Dekodirajte putanju jednom, ispravno je razriješite i poslužujte samo datoteke unutar mape za datoteke. Ponovno testirajte s dvostruko kodiranim putanjama i s običnom datotekom.",
+          "where": "GET /download?file="
+        },
+        "F03": {
+          "title": "Od anonimnog posjetitelja do punog administratora u tri koraka",
+          "seen": "Neznanac najprije čita izvorni kod. U njemu su lozinke u čitljivom obliku. S njima se prijavljuje kao administrator i vidi sve.",
+          "risk": "Napadač djeluje kao administrator, čita sve datoteke i revizijski zapisnik.",
+          "fix": "Promijenite sve lozinke i uklonite ih iz koda. Zatim potvrdite da se stare lozinke odbijaju.",
+          "where": "/login i /admin"
+        },
+        "F04": {
+          "title": "Ograničena mapa otvara se drukčijim zapisom",
+          "seen": "Aplikacija uspoređuje naziv mape kao običan tekst, pa malo drukčiji zapis iste putanje prolazi. Prijava nije potrebna.",
+          "risk": "Datoteke namijenjene samo sigurnosnom timu javne su, dok je administrator onaj koji biva odbijen.",
+          "fix": "Normalizirajte putanju prije provjere pristupa i u slučaju dvojbe odbijte pristup. Ponovno testirajte s nekoliko zapisa, prijavljeni i odjavljeni.",
+          "where": "/download, interna mapa"
+        },
+        "F05": {
+          "title": "Lozinke osoblja pohranjene su u izvornom kodu",
+          "seen": "Tri lozinke nalaze se u čitljivom obliku u izvornoj datoteci koju propust u preuzimanju može dohvatiti.",
+          "risk": "Svatko tko pročita datoteku prijavljuje se kao urednik ili administrator.",
+          "fix": "Premjestite tajne u konfiguraciju poslužitelja i nikada ne poslužujte izvorne datoteke. Potvrdite da stare vrijednosti više ne rade.",
+          "where": "Izvorna datoteka aplikacije"
+        },
+        "F06": {
+          "title": "Uljez ne ostavlja trag i ne može se ukloniti",
+          "seen": "Revizijski zapisnik je fiksni popis, pa mu prijava ništa ne dodaje. Sesije se ne mogu središnje opozvati.",
+          "risk": "Ne biste primijetili provalu i ne biste mogli izbaciti uljeza, čak ni promjenom lozinke.",
+          "fix": "Zapisujte svaku prijavu i svako čitanje datoteke u pravi zapisnik i dodajte način da se odjednom završe sve sesije računa.",
+          "where": "Revizijski zapisnik i sesije"
+        },
+        "F07": {
+          "title": "Objavljeni su funkcionalni podaci za prijavu",
+          "seen": "Javna datoteka sadrži stvarne podatke za prijavu, a javni API ih ponavlja.",
+          "fix": "Uklonite datoteku i promijenite lozinku. Potvrdite da se stara lozinka odbija.",
+          "where": "Javna datoteka i /api/files"
+        },
+        "F08": {
+          "title": "Naziv ograničene datoteke vidljiv je neznancima",
+          "seen": "Anonimni posjetitelji vide naziv i veličinu ograničene datoteke, a provjera pristupa uspoređuje samo taj naziv.",
+          "fix": "Izostavite ograničene datoteke iz javnih odgovora i potvrdite da se naziv više ne pojavljuje u API-ju.",
+          "where": "/api/files"
+        },
+        "F09": {
+          "title": "Obrasci nemaju zaštitu od zahtjeva s drugih stranica",
+          "seen": "Obrazac za učitavanje nema vlastiti token, a odjava radi preko obične poveznice koju bi mogla pokrenuti druga stranica.",
+          "fix": "Dodajte token svakom obrascu i neka odjava bude POST. Ponovno testirajte s kopiranim obrascem na drugoj stranici.",
+          "where": "/upload i /logout"
+        },
+        "F10": {
+          "title": "Token sesije pojavljuje se u odgovoru na prijavu",
+          "seen": "Nakon prijave aplikacija vraća token sesije u tijelu odgovora, čime poništava zaštitu HttpOnly kolačića.",
+          "fix": "Postavljajte token samo u HttpOnly kolačić i potvrdite da ga odgovor više ne sadrži.",
+          "where": "POST /login"
+        },
+        "F11": {
+          "title": "Pogađanje lozinki je neograničeno",
+          "seen": "Aplikacija nikada ne usporava niti se zaustavlja nakon neuspjelih pokušaja, pa se lozinke mogu pogađati beskonačno.",
+          "fix": "Ograničite pokušaje po računu i po adresi. Ponovno testirajte s deset pogrešnih lozinki zaredom.",
+          "where": "/login"
+        },
+        "F12": {
+          "title": "Svaki račun može dodavati zapise, nitko ih ne može ukloniti",
+          "seen": "Svaki račun može dodavati retke i ne postoji način da se uređuju ili brišu, pa loš unos ostaje zauvijek.",
+          "fix": "Ograničite tko može dodavati i izradite uređivanje i brisanje s odgovarajućim dopuštenjima.",
+          "where": "/upload i admin"
+        },
+        "F13": {
+          "title": "robots.txt otkriva skrivene mape",
+          "seen": "robots.txt navodi interne i tajne mape te krajnju točku za preuzimanje.",
+          "fix": "Uklonite interne mape iz robots.txt.",
+          "where": "/robots.txt"
+        },
+        "F14": {
+          "title": "Poruke o pogreškama otkrivaju koje datoteke postoje",
+          "seen": "Pogreška nakon neuspjelog preuzimanja razlikuje se od slučaja do slučaja, što neznancu govori postoji li datoteka ili mapa.",
+          "fix": "Vraćajte jednu fiksnu poruku o pogrešci. Ponovno testirajte s postojećom i nepostojećom datotekom.",
+          "where": "/download"
+        },
+        "F15": {
+          "title": "Stranica stanja dijeli tehničke pojedinosti",
+          "seen": "Stranica stanja svakome govori koja usluga i koja verzija rade.",
+          "fix": "Ograničite stranicu stanja na interni nadzor.",
+          "where": "/healthz"
+        }
+      },
+      "plan": {
+        "0": {
+          "when": "Danas",
+          "items": {
+            "0": "Zatvorite poveznicu za preuzimanje",
+            "1": "Provjeravajte vlasnika svake datoteke",
+            "2": "Promijenite sve lozinke",
+            "3": "Zaista zatvorite ograničenu mapu",
+            "4": "Izradite pravo zapisivanje i hitno zaustavljanje"
+          }
+        },
+        "1": {
+          "when": "Ovaj tjedan",
+          "items": {
+            "0": "Uklonite objavljene podatke za prijavu",
+            "1": "Sakrijte naziv ograničene datoteke",
+            "2": "Zaštitite obrasce od zahtjeva s drugih stranica",
+            "3": "Uklonite token iz odgovora na prijavu",
+            "4": "Ograničite pokušaje prijave",
+            "5": "Ograničite dodavanje zapisa i omogućite čišćenje"
+          }
+        },
+        "2": {
+          "when": "Ovaj mjesec",
+          "items": {
+            "0": "Očistite robots.txt",
+            "1": "Koristite jednu fiksnu poruku o pogrešci",
+            "2": "Ograničite stranicu stanja na interni nadzor"
+          }
+        }
+      },
+      "heldUp": {
+        "0": {
+          "title": "Nazivi datoteka provjeravaju se pri učitavanju",
+          "proof": "Nazivi s točkama ili kosim crtama vraćaju 400"
+        },
+        "1": {
+          "title": "Nema injekcije skripti kroz poveznicu za preuzimanje",
+          "proof": "Oznake skripti vraćaju se kodirane"
+        },
+        "2": {
+          "title": "Sesija se obnavlja pri prijavi",
+          "proof": "Token od prije prijave vraća 401"
+        },
+        "3": {
+          "title": "Odjava zaista završava sesiju",
+          "proof": "Ponovno slanje starog tokena vraća 401"
+        },
+        "4": {
+          "title": "Uređivanje i brisanje kroz API je zatvoreno",
+          "proof": "PUT, PATCH i DELETE vraćaju 404"
+        },
+        "5": {
+          "title": "Nema SQL injekcije u obrascu za prijavu",
+          "proof": "Svaki pokušaj injekcije dobiva isti 401"
+        },
+        "6": {
+          "title": "Zaglavljima uloga se ne vjeruje",
+          "proof": "Krivotvoreno zaglavlje administratorske uloge vraća 403"
+        },
+        "7": {
+          "title": "Jednostavni trikovi s putanjama su blokirani",
+          "proof": "Jednostruko kodirani prijelaz putanje vraća 400"
+        }
+      },
+      "limits": {
+        "0": {
+          "title": "Testno okruženje",
+          "text": "Test je koristio laboratorijsku aplikaciju sa sintetičkim podacima. Stvarni podaci kupaca nisu bili uključeni."
+        },
+        "1": {
+          "title": "Nema tajni u ovom izvješću",
+          "text": "Lozinke i tokeni su izostavljeni jer bi ih ispis ponovno širio."
+        },
+        "2": {
+          "title": "Testna učitavanja ostaju",
+          "text": "Nekoliko testnih datoteka još je na čekanju u laboratorijskom okruženju."
+        }
+      }
+    }
+  },
+  "emails": {
+    "layout": {
+      "about": "hackmywebsite.ai provodi sigurnosne procjene samo za vlasnike koji su dokazali kontrolu nad svojom stranicom. Dokazi i sadržaj izvješća nikada se ne šalju e-poštom.",
+      "contact": "Pitanja: {support}. Niste očekivali ovu poruku ili vidite promet koji niste tražili? {where}",
+      "contactWhere": "{email} ili {url}",
+      "buttonHelp": "Gumb ne radi? Kopirajte ovu poveznicu u preglednik:"
+    },
+    "signIn": {
+      "subject": "Vaša poveznica za prijavu na hackmywebsite.ai",
+      "title": "Prijavite se na hackmywebsite.ai",
+      "body": "Za prijavu upotrijebite gumb u nastavku. Poveznica radi jednom i istječe za {minutes} minuta.",
+      "ignore": "Ako to niste tražili, zanemarite ovu poruku: nitko ne može ući u račun bez poveznice. Otvaranje poveznice prikazuje samo stranicu za potvrdu. Tek pritiskom na Prijava ondje prijavljujete se, a za adresu koja nam je nova tada se i stvara račun.",
+      "cta": "Prijava"
+    },
+    "accountDeletionScheduled": {
+      "subject": "Vaš račun zakazan je za brisanje",
+      "title": "Vaš račun zakazan je za brisanje",
+      "staffLogged": "Naš tim podrške zabilježio je zahtjev za brisanje vašeg računa.",
+      "whatHappens": "Do tada se ništa ne briše, a nove procjene i uplate su pauzirane. Prije brisanja naše osoblje provjerava otvorene testove, slučajeve zlouporabe i račune te odlučuje o neiskorištenom kreditu: kupljeni kredit od {threshold} ili više vraća se na vašu karticu ako nema otvorenog slučaja zlouporabe, inače se gubi. Preuzmite izvješća koja želite zadržati prije tog datuma.",
+      "notYou": "Ako to niste tražili, prijavite se, otkažite brisanje na stranici Račun i obratite se na {abuse}.",
+      "cta": "Otvorite svoj račun"
+    },
+    "accountDeletionCancelled": {
+      "subject": "Brisanje vašeg računa je otkazano",
+      "title": "Brisanje vašeg računa je otkazano",
+      "body": "Vaš račun ostaje kakav jest. Nove procjene i uplate ponovno rade.",
+      "notYou": "Ako ga niste sami otkazali, obratite se na {abuse}.",
+      "cta": "Otvorite svoj račun"
+    },
+    "accountDeleted": {
+      "subject": "Vaš račun je izbrisan",
+      "title": "Vaš račun je izbrisan",
+      "body": "Vaš račun je izbrisan. Računi se čuvaju zbog poreznih propisa, a sigurnosni zapisi dvije godine. Vaša izvješća su uklonjena."
+    },
+    "emailChange": {
+      "confirmNew": {
+        "subject": "Potvrdite novu adresu za prijavu na hackmywebsite.ai",
+        "title": "Potvrdite novu adresu za prijavu",
+        "body": "Zatražena je promjena adrese za prijavu jednog hackmywebsite.ai računa na ovu adresu. Gumbom u nastavku potvrdite da je ovaj poštanski sandučić vaš. Poveznica radi jednom i istječe za {hours} sati.",
+        "next": "Još se ništa ne mijenja: naše osoblje dovršava promjenu nakon potvrde, a vi ovdje dobivate poruku kada bude gotovo. Ako to niste tražili, zanemarite ovu poruku.",
+        "cta": "Potvrdite ovu adresu"
+      },
+      "confirmOld": {
+        "subject": "Potvrdite promjenu adrese za prijavu",
+        "title": "Potvrdite promjenu adrese za prijavu",
+        "body": "Naš tim podrške zabilježio je zahtjev da se adresa za prijavu vašeg hackmywebsite.ai računa promijeni u {address}. Gumbom u nastavku potvrdite da ste to tražili. Poveznica radi jednom i istječe za {hours} sati.",
+        "next": "Ništa se ne mijenja dok ovdje ne potvrdite i dok i nova adresa ne bude potvrđena. Ako to niste tražili, zanemarite ovu poruku i obratite se na {abuse}.",
+        "cta": "Potvrdite promjenu"
+      },
+      "requested": {
+        "subject": "Zatražena je promjena vaše adrese za prijavu",
+        "title": "Zatražena je promjena vaše adrese za prijavu",
+        "body": "{date} zatražena je promjena adrese za prijavu vašeg računa u {address} iz preglednika koji je prijavljen u vaš račun. Ništa se ne mijenja dok nova adresa ne bude potvrđena i dok naše osoblje ne dovrši promjenu.",
+        "notYou": "Ako to niste bili vi, prijavite se, otkažite promjenu na stranici Račun i odjavite se, čime se završavaju sve sesije, te se obratite na {abuse}.",
+        "cta": "Otvorite svoj račun"
+      },
+      "changed": {
+        "subject": "Adresa za prijavu vašeg računa je promijenjena",
+        "title": "Vaša adresa za prijavu je promijenjena",
+        "body": "Adresa za prijavu vašeg računa promijenjena je u {address} {date}. Ako to niste bili vi, obratite se na {abuse}."
+      },
+      "welcome": {
+        "subject": "Ovo je sada adresa za prijavu vašeg računa",
+        "title": "Vaša adresa za prijavu je promijenjena",
+        "body": "Od {date} ovo je adresa za prijavu vašeg hackmywebsite.ai računa. Poveznice za prijavu, obavijesti i kodovi izvješća od sada stižu ovamo.",
+        "next": "Sve sesije računa su završene: ponovno se prijavite ovom adresom. Vaš saldo, domene, testovi, izvješća i računi ostaju na računu. Već izdani računi se ne mijenjaju, a vaša sljedeća uplata koristi podatke za naplatu koje unesete pri plaćanju.",
+        "cta": "Prijava"
+      }
+    },
+    "deepReviewReleased": {
+      "subject": "Izvješće objavljeno nakon pregleda: {host}",
+      "title": "Vaše izvješće je objavljeno",
+      "reviewed": "Član našeg tima pregledao je nalaze {retest, select, yes {besplatnog ponovnog testa vašeg testa {name} za {host}} other {vašeg testa {name} za {host}}}, a zapečaćeno izvješće sada vam je objavljeno.",
+      "code": "Kod od 48 sati za otvaranje stiže u zasebnoj poruci, \"Zapečaćeno izvješće spremno za {host}\". Izvješće otvarate u pregledniku svojom lozinkom izvješća.",
+      "call": "Želite li proći kroz izvješće s nama, dogovorite poziv o ovom izvješću: upotrijebite gumb u nastavku ili pišite na {support} s predmetom \"{subject}\".",
+      "cta": "Dogovorite poziv o ovom izvješću"
+    },
+    "verificationCode": {
+      "subject": "Kod za potvrdu za {host}",
+      "title": "Netko je zatražio potvrdu za {host}",
+      "asked": "{requester} zatražio je od hackmywebsite.ai potvrdu kontrole nad {host}. Ova poruka poslana je na {mailbox} jer je to poštanski sandučić uloge te domene.",
+      "expires": "Kod istječe za {minutes} minuta.",
+      "meaning": "Unos ovog koda u hackmywebsite.ai portal potvrđuje da {requester} smije naručiti aktivno sigurnosno testiranje za {host}. Takvi testovi uključuju stvarne pokušaje napada na stranicu.",
+      "share": "Ne dijelite ovaj kod. Dajte ga osobi {requester} samo ako ta osoba smije odobriti sigurnosno testiranje za {host} u ime vaše organizacije.",
+      "unexpected": "Ako niste očekivali ovu poruku, ne činite ništa. Bez koda se ništa ne testira. Možete to prijaviti na {abuse}.",
+      "codeLabel": "Kod za potvrdu"
+    },
+    "reportReady": {
+      "subject": "Zapečaćeno izvješće spremno za {host}",
+      "subjectReissue": "Novi kod za preuzimanje za {host}",
+      "title": "Vaše zapečaćeno izvješće je spremno",
+      "titleReissue": "Novi kod za preuzimanje je spreman",
+      "sealed": "Procjena za {host} je završena, a njezino izvješće zapečaćeno je vašim ključem izvješća.",
+      "codeValid": "Kod u ovoj poruci otvara stranicu za preuzimanje do {until}. Može se upotrijebiti {downloads} puta.",
+      "needKey": "Za čitanje izvješća trebate i lozinku izvješća i ključ izvješća: prijavite se kao vlasnik računa ili učitajte spremljenu datoteku kompleta za oporavak.",
+      "neverShare": "Podrška nikada ne traži vašu lozinku izvješća. Ne dijelite je.",
+      "codeLabel": "Kod za preuzimanje od 48 sati",
+      "cta": "Otvorite stranicu za preuzimanje"
+    }
+  },
+  "notifications": {
+    "cta": {
+      "assessment": "Otvorite procjenu",
+      "wallet": "Otvorite svoj saldo",
+      "domains": "Otvorite svoje domene",
+      "reportKey": "Otvorite svoj ključ izvješća",
+      "delivery": "Otvorite stranicu za preuzimanje",
+      "notifications": "Otvorite svoje obavijesti",
+      "portal": "Otvorite portal"
+    },
+    "accountDeletionScheduled": {
+      "title": "Brisanje računa zakazano",
+      "body": "Vaš račun zakazan je za brisanje {date}. Prijavite se prije toga kako biste ga otkazali."
+    },
+    "accountDeletionCancelled": {
+      "title": "Brisanje računa otkazano",
+      "body": "Vaš račun ostaje kakav jest."
+    },
+    "emailChangeConfirmed": {
+      "title": "Nova adresa za prijavu potvrđena",
+      "body": "Naše osoblje sljedeće dovršava promjenu vaše adrese za prijavu. Kada bude gotovo, dobivate poruku na obje adrese."
+    },
+    "emailChangeApplied": {
+      "title": "Adresa za prijavu promijenjena",
+      "body": "Adresa za prijavu vašeg računa sada je {address}."
+    },
+    "deepReviewStarted": {
+      "title": "Započeo je stručni pregled za {host}",
+      "body": "{retest, select, yes {Besplatni ponovni test vašeg testa {name} za {host}} other {Vaš test {name} za {host}}} je završen, a izvješće je zapečaćeno vašim ključem izvješća. Član našeg tima sada pregledava nalaze prije nego što vam se izvješće objavi. Kada bude objavljeno, dobit ćete poruku s kodom za otvaranje izvješća."
+    },
+    "deepReviewReleased": {
+      "title": "Izvješće objavljeno nakon pregleda: {host}",
+      "body": "Član našeg tima pregledao je nalaze {retest, select, yes {besplatnog ponovnog testa vašeg testa {name} za {host}} other {vašeg testa {name} za {host}}}, a izvješće vam je objavljeno. Kod za otvaranje stiže e-poštom. Želite li proći kroz izvješće s nama, dogovorite poziv sa stranice testa."
+    },
+    "retestQueued": {
+      "title": "Ponovni test u redu čekanja",
+      "body": "Vaš besplatni ponovni test za {host} je u redu čekanja. {queue} To je ponovni test uključen u vaš {name}{hasDay, select, yes { koji je završen {day}} other {}}, pa se ništa ne rezervira niti naplaćuje. Obavijestit ćemo vas kada test započne."
+    },
+    "walletActionTopup": {
+      "title": "Saldo dodan",
+      "body": "Na vaš saldo dodano je {amount}. Neiskorišteni kredit istječe nakon 42 dana."
+    },
+    "emailDeliveryComplainedOwn": {
+      "title": "Naša poruka na vašu adresu prijavljena je kao neželjena",
+      "body": "Prestali smo slati poruke na {address}: poveznice za prijavu, kodovi i obavijesti više ne stižu onamo. Ako je to bila pogreška, pišite na {support}."
+    },
+    "emailDeliveryComplainedOther": {
+      "title": "{address} prijavio je našu poruku kao neželjenu",
+      "body": "Na tu adresu više nećemo slati poruke. Za dokazivanje vlasništva nad domenom koristite samo poštanski sandučić koji kontrolirate."
+    },
+    "emailDeliveryBouncedOwn": {
+      "title": "Poruka na vašu adresu je vraćena",
+      "body": "Poruka na {address} vraćena je kao neisporučiva, pa smo prestali slati onamo. Poveznice za prijavu i kodovi ondje vas ne mogu dosegnuti. Pišite na {support} s adrese koja radi."
+    },
+    "emailDeliveryBouncedOther": {
+      "title": "Poruka na {address} je vraćena",
+      "body": "Poštanski sandučić ne prihvaća naše poruke, pa od nas više ne dobiva poruke. Odaberite drugi sandučić ili drugi način potvrde."
+    },
+    "emailDeliveryFailed": {
+      "title": "Poruka na {address} nije isporučena",
+      "body": "Primateljev poslužitelj e-pošte ovaj ju put nije prihvatio. Ako je sadržavala kod, zatražite novi."
+    },
+    "orderQueued": {
+      "title": "Procjena u redu čekanja",
+      "body": "{paid, select, yes {Vaša uplata od {amount} je zaprimljena. } other {}}{host} je u redu čekanja. {queue, select, held {Ovaj test je pauziran radi pregleda našeg tima za zlouporabe. Zadržava svoju rezervaciju i ne naplaćuje se dok čeka.} parked {Ovaj test čeka novi dokaz vlasništva nad svojom domenom. Zadržava svoje mjesto u redu 7 dana.} blockedKey {Ovaj test još ne može započeti: na vašem računu nema lozinke izvješća, a izvješće se mora zapečatiti njome. Postavite lozinku i test će započeti sam. Bez nje otkazuje se nakon 7 dana, bez naplate.} blockedProof {Trenutačno nismo mogli provjeriti dokaz vlasništva nad domenom i nastavljamo pokušavati. Test zadržava svoje mjesto i započinje kada provjera ponovno proradi.} waiting {Čeka se slobodan radni proces.} offline {Mjesto {position} od {total} u redu. Procijenjeni početak: nepoznat dok je skener izvan mreže. Vaše mjesto se čuva.} soon {Mjesto {position} od {total} u redu. Procijenjeni početak: čim ga radni proces preuzme, obično unutar minute.} other {Mjesto {position} od {total} u redu. Procijenjeni početak: za {eta}.}} Obavijestit ćemo vas kada test započne."
+    },
+    "orderFailed": {
+      "title": "Vaš {test} za {host} nije mogao započeti",
+      "body": "Vaša uplata od {amount} nalazi se na vašem saldu. {reason, select, domain {Domena više nije potvrđena za vaš račun.} expired {Dokaz vlasništva nad domenom je istekao. Najprije ponovno potvrdite domenu.} hold {Naš tim za zlouporabe pregledava vaš račun ili ovu domenu, pa novi test ne može započeti dok pregled ne bude zatvoren.} key {Vaš račun nema lozinku izvješća, pa izvješće nema čime zapečatiti. Najprije je postavite.} deletion {Vaš račun zakazan je za brisanje. Najprije otkažite brisanje na stranici Račun.} balance {Kredit ove uplate iskorišten je za drugi test prije nego što je ovaj mogao ući u red.} refunded {Uplata je vraćena prije nego što je test mogao ući u red.} other {Nešto je pošlo po zlu s naše strane pri stavljanju u red.}} Kada se to riješi, ponovno pokrenite test iz Nove procjene: tada se pokreće s vašeg salda i ne plaćate ponovno."
+    },
+    "paymentTopup": {
+      "title": "Saldo dodan",
+      "body": "Na vaš saldo dodano je {amount}. Neiskorišteni kredit istječe nakon 42 dana."
+    },
+    "paymentCreditRemoved": {
+      "title": "Kredit uklonjen",
+      "body": "S vašeg salda uklonjeno je {amount} neiskorištenog kredita."
+    },
+    "walletExpired": {
+      "title": "Kredit je istekao",
+      "body": "{amount} neiskorištenog kredita prešlo je 42 dana i uklonjeno je s vašeg salda."
+    },
+    "walletExpiring": {
+      "title": "{days, plural, one {Kredit istječe za # dan} few {Kredit istječe za # dana} other {Kredit istječe za # dana}}",
+      "body": "{amount} vašeg unaprijed plaćenog kredita istječe {date}. Stavite procjenu u red prije toga kako biste ga iskoristili."
+    },
+    "walletRefundFailed": {
+      "title": "Povrat nije mogao biti poslan",
+      "body": "{amount} nije bilo moguće vratiti na vašu karticu.{back, select, yes { {restored} vraćeno je na vaš saldo.} other {}} Pišite na {support} i dogovorit ćemo drugi način."
+    },
+    "walletRefundSent": {
+      "title": "Povrat poslan",
+      "body": "{amount} neiskorištenog kredita na putu je natrag na vašu karticu{vat, select, yes {, {card} s PDV-om koji ste na njega platili} other {}}. Vaša banka odlučuje koliko brzo će se prikazati."
+    },
+    "walletPaymentRefunded": {
+      "title": "Uplata vraćena",
+      "body": "{card} od jedne uplate vraćeno je na vašu karticu. S vašeg salda uklonjeno je {removed} neiskorištenog kredita."
+    },
+    "walletCleanCreditAdded": {
+      "title": "Kredit za čisti rezultat dodan",
+      "body": "Provjerili smo čisti rezultat vaše procjene. {amount} vraćeno je na vaš saldo."
+    },
+    "walletCleanCreditDeclined": {
+      "title": "Kredit za čisti rezultat nije primijenjen",
+      "body": "Provjerili smo čisti rezultat vaše procjene i nismo primijenili kredit od {amount}. Pišite na {support} i proći ćemo to s vama."
+    },
+    "walletAdjustmentAdded": {
+      "title": "Podrška je dodala {amount} na vaš saldo",
+      "body": "Naš tim podrške dodao je {amount} na vaš saldo. Može se koristiti 42 dana. Navedeni razlog: {reason}{period, select, yes {.} other {}}"
+    },
+    "walletAdjustmentRemoved": {
+      "title": "Podrška je uklonila {amount} s vašeg salda",
+      "body": "Naš tim podrške uklonio je {amount} s vašeg salda. Navedeni razlog: {reason}{period, select, yes {.} other {}}"
+    },
+    "reportWithdrawn": {
+      "title": "Izvješće povučeno za {host}",
+      "body": "Naš tim za zlouporabe povukao je zapečaćeno izvješće vaše procjene za {host}{finished, select, yes {, završene {date}} other {}}. Zapečaćena datoteka i njezini kodovi za preuzimanje su izbrisani, pa se izvješće više ne može otvoriti. Razlog: {why} Pitanja o tome: {support}."
+    },
+    "runCancelled": {
+      "title": "Procjena otkazana za {host}"
+    },
+    "runInconclusive": {
+      "title": "Procjena za {host} bez jasnog rezultata"
+    },
+    "runFailed": {
+      "title": "Procjena nije uspjela za {host}"
+    },
+    "runRestarted": {
+      "title": "Vaša procjena za {host} ponovno se pokreće",
+      "body": "Vaš test je prekinut s naše strane prije završetka. Vraćen je u red ispred novijih testova i počinje ispočetka. Prekinuti pokušaj se ne naplaćuje."
+    },
+    "runCancelRequested": {
+      "title": "Zatraženo otkazivanje za {host}",
+      "body": "Radnom procesu rečeno je da stane. Dosad obavljeni rad se naplaćuje, a ostatak rezervacije oslobađa se čim to potvrdi, najkasnije za deset minuta."
+    },
+    "runCancelRequestedRetest": {
+      "title": "Zatraženo otkazivanje za {host}",
+      "body": "Radnom procesu rečeno je da stane, a ponovni test završava čim to potvrdi, najkasnije za deset minuta. Ponovni test je besplatan, pa se ništa ne naplaćuje."
+    },
+    "runHold": {
+      "title": "Vaša procjena za {host} pauzirana je radi pregleda",
+      "body": "Naš tim za zlouporabe ispituje ovaj test. Skeneru je rečeno da stane, a test se vraća u red, gdje čeka dok pregled ne bude zatvoren. Prekinuti pokušaj se ne naplaćuje, a rezervacija na vašem saldu ostaje. Pitanja: {support}."
+    },
+    "runHoldRetest": {
+      "title": "Vaša procjena za {host} pauzirana je radi pregleda",
+      "body": "Naš tim za zlouporabe ispituje ovaj test. Skeneru je rečeno da stane, a test se vraća u red, gdje čeka dok pregled ne bude zatvoren. Prekinuti pokušaj se ne naplaćuje. Pitanja: {support}."
+    },
+    "runKill": {
+      "title": "Vaša procjena za {host} zaustavljena je radi pregleda",
+      "body": "Naš tim za zlouporabe zaustavio je ovaj test. Završava unutar deset minuta i ne pokreće se ponovno. Dobit ćete poruku kada završi, s naplaćenim iznosom. Pitanja: {support}."
+    },
+    "runHoldBeforeStart": {
+      "title": "Vaša procjena za {host} pauzirana je radi pregleda",
+      "body": "Naš tim za zlouporabe ispituje ovaj test prije nego što započne. Zadržava svoje mjesto u redu i svoju rezervaciju, a dok čeka ništa se ne naplaćuje. Možete ga otkazati bez troška. Pitanja: {support}."
+    },
+    "runBackAfterReview": {
+      "title": "Vaša procjena za {host} ponovno je u redu čekanja",
+      "body": "Pregled je završen i test zadržava svoje mjesto u redu. Započinje kada dođe na red."
+    },
+    "runBackAfterVerification": {
+      "title": "Vaša procjena za {host} ponovno je u redu čekanja",
+      "body": "Domena je ponovno potvrđena. Test je zadržao svoje mjesto u redu i započinje kada dođe na red."
+    },
+    "runVerificationNeeded": {
+      "title": "Ponovno potvrdite {host} kako biste započeli procjenu"
+    },
+    "runPublicAddressNeeded": {
+      "title": "Usmjerite {host} na javnu adresu kako biste započeli procjenu"
+    },
+    "runReportKeyMissing": {
+      "title": "Postavite lozinku izvješća kako biste započeli procjenu za {host}",
+      "body": "Vaš test je sljedeći na redu, ali ne može započeti: izvješće se mora zapečatiti vašim ključem izvješća, a njega nema. Postavite lozinku i test će započeti sam. Bez nje otkazuje se nakon 7 dana, bez naplate."
+    },
+    "runStarted": {
+      "title": "Vaša procjena je započela"
+    },
+    "runBriefing": {
+      "title": "Izvještaj o napretku {seq} spreman za {host}",
+      "body": "{count, plural, one {# nalaz} few {# nalaza} other {# nalaza}} dosad, pri {pct}% proračuna. Otvorite procjenu za trenutačni pregled stanja. Izvještaji o napretku su preliminarni."
+    },
+    "runFinishedNoCode": {
+      "title": "Test završen za {host}",
+      "body": "Procjena je završena, a njezino izvješće je zapečaćeno. Kod za preuzimanje trenutačno nije bilo moguće poslati. Otvorite test i odaberite Pošalji mi novi kod e-poštom."
+    },
+    "verificationVerified": {
+      "title": "{host} potvrđena"
+    },
+    "verificationRevoked": {
+      "title": "Potvrda za {host} je povučena"
+    },
+    "verificationExpired": {
+      "title": "Potvrda za {host} je istekla"
+    },
+    "verificationExpiring": {
+      "title": "{days, plural, one {Potvrda za {host} istječe za # dan} few {Potvrda za {host} istječe za # dana} other {Potvrda za {host} istječe za # dana}}"
+    },
+    "verificationMailboxPaused": {
+      "title": "Kodovi putem sandučića za {host} su pauzirani",
+      "body": "Za {host} uneseno je {tries} pogrešnih kodova unutar 24 sata, pa su kodovi putem sandučića za nju pauzirani do {until}, na svim računima. Netko možda pogađa kodove. I dalje možete potvrditi DNS zapisom, datotekom ili meta oznakom, a na stranici Domene možete potpuno isključiti kodove putem sandučića za {host}."
+    },
+    "verificationManualReceived": {
+      "title": "Potpisano ovlaštenje za {host} zaprimljeno",
+      "body": "Naše osoblje prije odluke potvrđuje potpisnika zasebnim kanalom. Kada se odluči, dobit ćete obavijest i poruku e-poštom."
+    },
+    "verificationManualRejected": {
+      "title": "Potpisano ovlaštenje za {host} nije prihvaćeno",
+      "body": "Naše osoblje pregledalo je potpisano ovlaštenje koje ste prenijeli za {host} i nije ga prihvatilo. Razlog: {note}{period, select, yes {.} other {}} Možete prenijeti novi dokument ili dokazati kontrolu DNS zapisom, datotekom na stranici, meta oznakom ili poštanskim sandučićem uloge."
+    },
+    "reportKeyReplaced": {
+      "title": "Vaš ključ izvješća je zamijenjen",
+      "body": "Nova izvješća pečate se novim ključem. Ranije zapečaćena izvješća ostaju zapečaćena starim ključem i otvaraju se starom lozinkom. Ako to niste učinili vi, odmah se obratite podršci."
+    },
+    "reportReady": {
+      "title": "Zapečaćeno izvješće spremno za {host}",
+      "body": "Test {runId} je zapečaćen. Upotrijebite kod od 48 sati poslan e-poštom, a zatim dešifrirajte lozinkom izvješća."
+    },
+    "reportReissued": {
+      "title": "Novi kod za preuzimanje za {host}",
+      "body": "Test {runId} je zapečaćen. Upotrijebite kod od 48 sati poslan e-poštom, a zatim dešifrirajte lozinkom izvješća."
+    },
+    "deliveryLocked": {
+      "title": "Kod za preuzimanje zaključan za {host}",
+      "body": "Kod za preuzimanje izvješća za {host} pogrešno je unesen {attempts} puta i više ne radi. Samo zapečaćeno izvješće je netaknuto. Zatražite novi kod sa stranice testa: stiže s novom poveznicom, pa stara poveznica nikome ne koristi. Ako pogrešni kodovi nisu bili vaši, netko drugi ima staru poveznicu. Bez koda i vaše lozinke nije mogao ništa otvoriti."
+    },
+    "reportKeyNeeded": {
+      "title": "Postavite lozinku izvješća",
+      "body": "Procjena za {host} je završena. Postavite lozinku izvješća i izvješće će odmah biti zapečaćeno vašim novim ključem."
+    }
+  },
+  "queue": {
+    "sentence": {
+      "held": "Ovaj test je pauziran radi pregleda našeg tima za zlouporabe. Zadržava svoju rezervaciju i ne naplaćuje se dok čeka.",
+      "parked": "Ovaj test čeka novi dokaz vlasništva nad svojom domenom. Zadržava svoje mjesto u redu 7 dana.",
+      "blockedKey": "Ovaj test još ne može započeti: na vašem računu nema lozinke izvješća, a izvješće se mora zapečatiti njome. Postavite lozinku i test će započeti sam. Bez nje otkazuje se nakon 7 dana, bez naplate.",
+      "blockedProof": "Trenutačno nismo mogli provjeriti dokaz vlasništva nad domenom i nastavljamo pokušavati. Test zadržava svoje mjesto i započinje kada provjera ponovno proradi.",
+      "waiting": "Čeka se slobodan radni proces.",
+      "place": "Mjesto {position} od {total} u redu.",
+      "offline": "{place} Procijenjeni početak: nepoznat dok je skener izvan mreže. Vaše mjesto se čuva.",
+      "soon": "{place} Procijenjeni početak: čim ga radni proces preuzme, obično unutar minute.",
+      "eta": "{place} Procijenjeni početak: za {eta}."
+    },
+    "duration": {
+      "minute": "{value, plural, one {# minuta} few {# minute} other {# minuta}}",
+      "hour": "{value, plural, one {# sat} few {# sata} other {# sati}}",
+      "day": "{value, plural, one {# dan} few {# dana} other {# dana}}",
+      "minuteRange": "{low} do {value, plural, one {# minuta} few {# minute} other {# minuta}}",
+      "hourRange": "{low} do {value, plural, one {# sat} few {# sata} other {# sati}}",
+      "dayRange": "{low} do {value, plural, one {# dan} few {# dana} other {# dana}}",
+      "range": "{low} do {high}"
+    }
+  },
+  "orders": {
+    "failure": {
+      "domain": "Domena više nije potvrđena za vaš račun.",
+      "expired": "Dokaz vlasništva nad domenom je istekao. Najprije ponovno potvrdite domenu.",
+      "hold": "Naš tim za zlouporabe pregledava vaš račun ili ovu domenu, pa novi test ne može započeti dok pregled ne bude zatvoren.",
+      "key": "Vaš račun nema lozinku izvješća, pa izvješće nema čime zapečatiti. Najprije je postavite.",
+      "deletion": "Vaš račun zakazan je za brisanje. Najprije otkažite brisanje na stranici Račun.",
+      "balance": "Kredit ove uplate iskorišten je za drugi test prije nego što je ovaj mogao ući u red.",
+      "refunded": "Uplata je vraćena prije nego što je test mogao ući u red.",
+      "error": "Nešto je pošlo po zlu s naše strane pri stavljanju u red."
+    },
+    "testFallback": "test"
+  },
+  "tax": {
+    "vat": "{subtotal} uz {tax} PDV-a",
+    "reverseCharge": "{subtotal}, prijenos porezne obveze",
+    "none": "{subtotal}, bez obračunatog PDV-a"
+  },
+  "report": {
+    "untitledFinding": "Nalaz bez naslova",
+    "endpointMissing": "Krajnja točka nije zabilježena",
+    "statusMissing": "status nije zabilježen",
+    "noFindings": "Za ovaj test nisu zabilježeni nalazi.",
+    "threshold": "prag od {pct}%",
+    "noBriefings": "Nisu objavljeni izvještaji o napretku.",
+    "htmlTitle": "Zapečaćeno izvješće procjene | {host}",
+    "brand": "hackmywebsite.ai / demo izvješće",
+    "runLine": "Test {runId}",
+    "price": "Cijena",
+    "charged": "Naplaćeno",
+    "findings": "Nalazi",
+    "progressUpdates": "Izvještaji o napretku",
+    "demoNote": "Demo izvješće iz lokalnog pregleda, napisano iz oglednih nalaza. Zapečaćeno je vašim ključem izvješća i dešifrirano u vašem pregledniku vašom lozinkom.",
+    "findingsHint": "Stanje na kraju testa",
+    "progressHint": "Objavljeno tijekom testa",
+    "foot": "Izradio lokalni pregled hackmywebsite.ai. Pravo izvješće procjene piše i pečati radni proces, a sadrži dokaze za svaki nalaz."
+  }
+}

@@ -13,6 +13,26 @@ import {
   type SealedEnvelope,
   type WrappedKey,
 } from "@/app/delivery/_lib/report-crypto";
+import { useFormat, useT } from "@/i18n/client";
+import type { Translate } from "@/i18n/translator";
+
+/** The English messages of report-crypto.ts, mapped to their keys, so they show in the visitor's language. */
+const CRYPTO_KEYS: Record<string, string> = {
+  "This browser does not support WebCrypto. Use a current browser over HTTPS.": "unsupported",
+  "The report data is malformed and could not be read.": "malformedData",
+  "The report key is malformed and could not be read.": "malformedKey",
+  "Wrong passphrase. The report was not decrypted.": "wrongPassphrase",
+  "The download does not match the stored report (its SHA-256 differs). Nothing was opened. Try again.": "damaged",
+  "This report was sealed to a different report key. Use the passphrase or recovery kit of the key it was sealed to.": "wrongKey",
+  "The report failed its integrity check and was not opened. The stored bundle may be damaged.": "integrity",
+  "This file is not a hackmywebsite.ai recovery kit.": "badKit",
+  "This recovery kit has a newer format than this page understands.": "newerKit",
+};
+
+function cryptoText(error: ReportCryptoError, t: Translate) {
+  const key = CRYPTO_KEYS[error.message];
+  return key ? t(`crypto.${key}`) : error.message;
+}
 
 type UnlockResponse = {
   report: { host: string; createdAt: string };
@@ -44,11 +64,11 @@ function safeFilename(value: string | undefined) {
   return /\.html?$/i.test(name) ? name : `${name}.html`;
 }
 
-function readable(error: unknown) {
-  if (error instanceof ReportCryptoError) return error.message;
-  if (error instanceof TypeError) return "Could not reach the server. Check your connection and try again.";
+function readable(error: unknown, t: Translate) {
+  if (error instanceof ReportCryptoError) return cryptoText(error, t);
+  if (error instanceof TypeError) return t("unreachable");
   if (error instanceof Error && error.message) return error.message;
-  return "The report could not be opened. Nothing was shown.";
+  return t("notOpened");
 }
 
 export function DeliveryUnlock({
@@ -70,6 +90,8 @@ export function DeliveryUnlock({
   keyRetired?: boolean;
   devCode?: string | null;
 }) {
+  const t = useT("delivery.unlock");
+  const f = useFormat();
   const [code, setCode] = useState(devCode || "");
   const [passphrase, setPassphrase] = useState("");
   const [kit, setKit] = useState<(WrappedKey & { keyId: string }) | null>(null);
@@ -89,13 +111,13 @@ export function DeliveryUnlock({
     try {
       const parsed = parseRecoveryKit(await file.text());
       if (parsed.keyId !== keyId) {
-        setError(`This recovery kit is for key ${parsed.keyId}. This report is sealed to key ${keyId}. Load the kit of that key.`);
+        setError(t("kitMismatch", { kitKey: parsed.keyId, keyId }));
         return;
       }
       setKit(parsed);
-      setKitNote(`Recovery kit for key ${parsed.keyId} loaded. It stays in this browser.`);
+      setKitNote(t("kitLoaded", { kitKey: parsed.keyId }));
     } catch (err) {
-      setError(readable(err));
+      setError(readable(err, t));
     }
   }
 
@@ -103,16 +125,16 @@ export function DeliveryUnlock({
     setError(null);
     const typed = code.trim();
     if (!typed) {
-      setError("Enter the 48-hour delivery code.");
+      setError(t("enterCode"));
       return;
     }
     const wrapped = ownerKey ?? kit;
     if (!wrapped) {
-      setError("Load your recovery kit file first, or sign in as the account owner. Your code has not been used.");
+      setError(t("needKit"));
       return;
     }
     if (!passphrase) {
-      setError("Enter your report passphrase.");
+      setError(t("enterPassphrase"));
       return;
     }
     setBusy(true);
@@ -130,7 +152,7 @@ export function DeliveryUnlock({
           body: JSON.stringify({ code: typed }),
         });
         const answer = (await response.json().catch(() => ({}))) as Partial<UnlockResponse> & { error?: string };
-        if (!response.ok) throw new Error(answer.error || "Could not open this delivery link.");
+        if (!response.ok) throw new Error(answer.error || t("couldNotOpenLink"));
         data = answer as UnlockResponse;
         unlocked.current = { code: typed, data };
       }
@@ -154,7 +176,7 @@ export function DeliveryUnlock({
     } catch (err) {
       // A wrong passphrase is found before the code is sent. Say so: people worry about their five uses.
       const untouched = err instanceof ReportCryptoError && err.code === "wrong-passphrase" && !unlocked.current;
-      setError(untouched ? `${err.message} Your code was not used.` : readable(err));
+      setError(untouched ? t("codeNotUsed", { message: cryptoText(err, t) }) : readable(err, t));
     } finally {
       setBusy(false);
     }
@@ -216,7 +238,7 @@ export function DeliveryUnlock({
     const frame = document.createElement("iframe");
     frame.setAttribute("sandbox", "allow-same-origin allow-modals");
     frame.setAttribute("data-report-print", "1");
-    frame.setAttribute("title", "Print copy of the report");
+    frame.setAttribute("title", t("printTitle"));
     frame.setAttribute("aria-hidden", "true");
     frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
     frame.addEventListener("load", () => {
@@ -224,7 +246,7 @@ export function DeliveryUnlock({
         frame.contentWindow?.focus();
         frame.contentWindow?.print();
       } catch {
-        setError("This browser blocked printing from the page. Download the HTML and print that file.");
+        setError(t("printBlocked"));
       }
     });
     frame.srcdoc = hardenReportHtml(result.html);
@@ -239,10 +261,10 @@ export function DeliveryUnlock({
             <div className="min-w-0">
               <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                Report decrypted for {result.host}
+                {t("decryptedFor", { host: result.host })}
               </p>
               <p className="mt-1 text-xs text-slate-500">
-                {result.downloads} of {result.maxDownloads} downloads used. Code expires {new Date(result.expiresAt).toLocaleString("en-GB")}.
+                {t("downloadsUsed", { downloads: result.downloads, max: result.maxDownloads, date: f.dateTime(result.expiresAt) })}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -256,28 +278,26 @@ export function DeliveryUnlock({
               </button>
               <button type="button" onClick={printPdf} className={`${BTN_SECONDARY} px-3 py-2 text-sm`}>
                 <Icon name="picture_as_pdf" size={16} />
-                Print / PDF
+                {t("print")}
               </button>
             </div>
           </div>
           <dl className="mt-4 grid gap-3 border-t border-slate-100 pt-4 text-xs sm:grid-cols-[auto_1fr] sm:gap-x-4">
-            <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">Sealed bundle SHA-256</dt>
+            <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("bundleSha")}</dt>
             <dd className="break-all font-mono text-[11px] text-slate-600" data-testid="bundle-sha256">{result.sha256}</dd>
-            <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">Report key</dt>
+            <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("reportKey")}</dt>
             <dd className="font-mono text-[11px] text-slate-600">{result.keyId}</dd>
           </dl>
           <p className="mt-3 text-xs leading-5 text-slate-500">
-            The sealed bundle matched this hash before it was opened. The preview below cannot run scripts or load anything
-            from outside.
+            {t("matched")}
           </p>
           <p className="mt-2 text-xs leading-5 text-slate-500" data-testid="download-note">
-            A downloaded HTML or ZIP file is no longer protected once it is on your device: it is not encrypted, and the
-            safeguards of this preview do not apply to it.
+            {t("downloadNote")}
           </p>
           {error ? <p role="alert" className="mt-3 rounded-[2px] border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">{error}</p> : null}
         </div>
         <iframe
-          title={`Sealed report for ${result.host}`}
+          title={t("frameTitle", { host: result.host })}
           sandbox=""
           srcDoc={hardenReportHtml(result.html)}
           className="mt-5 h-[70vh] w-full rounded-[2px] border border-slate-200 bg-white"
@@ -290,11 +310,11 @@ export function DeliveryUnlock({
     <div className="rounded-[2px] border border-slate-200 bg-white p-6">
       {devCode ? (
         <p className="mb-5 rounded-[2px] border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] text-slate-600">
-          Local delivery code: {devCode}
+          {t("localCode", { code: devCode })}
         </p>
       ) : null}
       <label className="block">
-        <span className="text-xs font-medium text-slate-700">48-hour delivery code</span>
+        <span className="text-xs font-medium text-slate-700">{t("codeLabel")}</span>
         <input
           value={code}
           onChange={(event) => setCode(event.target.value.toUpperCase())}
@@ -309,14 +329,13 @@ export function DeliveryUnlock({
         <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-slate-500">
           <Icon name="key" size={15} className="mt-0.5 shrink-0 text-blue-700" />
           <span>
-            You are signed in as the account owner, so this browser already has your locked report key
-            {keyRetired ? ` (${keyId}, an earlier key: use the passphrase you had for it)` : ""}. It still needs your passphrase.
+            {t("ownerKey", { retired: keyRetired ? t("retired", { keyId }) : "" })}
           </span>
         </p>
       ) : (
         <div className="mt-4">
           <label className="block">
-            <span className="text-xs font-medium text-slate-700">Recovery kit file</span>
+            <span className="text-xs font-medium text-slate-700">{t("kitLabel")}</span>
             <input
               type="file"
               accept="application/json,.json"
@@ -326,32 +345,32 @@ export function DeliveryUnlock({
           </label>
           <p className="mt-2 text-xs leading-5 text-slate-500">
             {kitNote ||
-              `The file you saved when you created your report key (${keyId}). It is read in this browser and never uploaded.`}{" "}
+              t("kitHelp", { keyId })}{" "}
             {viewer === "anonymous" ? (
               <>
-                No kit at hand?{" "}
+                {t("noKit")}{" "}
                 <Link className="text-blue-700 hover:underline" href="/login">
-                  Sign in as the account owner
+                  {t("signInOwner")}
                 </Link>{" "}
-                and open this link again.
+                {t("openAgain")}
               </>
             ) : viewer === "owner" ? (
-              "Your account no longer holds the locked key for this report, so the kit is the only way to open it."
+              t("ownerNoKey")
             ) : (
-              "You are signed in to an account that does not own this report."
+              t("otherAccount")
             )}
           </p>
         </div>
       )}
 
       <label className="mt-4 block">
-        <span className="text-xs font-medium text-slate-700">Report passphrase</span>
+        <span className="text-xs font-medium text-slate-700">{t("passphraseLabel")}</span>
         <input
           type="password"
           value={passphrase}
           onChange={(event) => setPassphrase(event.target.value)}
           autoComplete="current-password"
-          placeholder="Your report passphrase"
+          placeholder={t("passphrasePlaceholder")}
           className="mt-1.5 w-full rounded-[2px] border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-blue-700"
         />
       </label>
@@ -363,11 +382,10 @@ export function DeliveryUnlock({
         className={`${BTN_PRIMARY} mt-5 px-4 py-2.5 text-sm`}
       >
         <Icon name={busy ? "hourglass_top" : "lock_open"} size={17} />
-        {busy ? "Decrypting..." : "Open sealed report"}
+        {busy ? t("decrypting") : t("open")}
       </button>
       <p className="mt-4 text-xs leading-5 text-slate-500">
-        Decryption happens in this browser. Your passphrase is never sent to the server. It is checked against your key
-        first, so a typo does not use up the code.
+        {t("footer")}
       </p>
     </div>
   );

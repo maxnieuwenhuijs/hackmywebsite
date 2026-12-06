@@ -200,7 +200,7 @@ export default async function EgressAdminPage({
                   title={`${hourLabel(hour.start)} UTC: ${number(hour.requests)} requests`}
                 >
                   <div
-                    className="w-full rounded-t-[1px] bg-blue-500/80"
+                    className="w-full rounded-t-[2px] bg-blue-500/80"
                     style={{ height: hour.requests === 0 ? "2px" : `${Math.max(4, Math.round((hour.requests / peak) * 100))}%` }}
                   />
                 </div>

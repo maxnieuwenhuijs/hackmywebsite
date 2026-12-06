@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { describeTax } from "@/lib/invoice-core";
 import { packageForTier, testLabel } from "@/lib/packages";
-import { MIN_TOPUP_CENTS, TOPUP_PRESETS, availableCents, formatSignedEur, formatEur } from "@/lib/pricing";
+import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, MAX_TOPUP_CENTS, MIN_TOPUP_CENTS, TOPUP_PRESETS, availableCents } from "@/lib/pricing";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { cancelStripeCheckout, paymentProvider, resyncStripePayment } from "@/lib/stripe-payments";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
@@ -13,6 +13,8 @@ import { Explainer } from "@/components/portal/explainer";
 import { topUpAction } from "./actions";
 import { describeLedgerEntry, describePayment } from "./ledger-text";
 import type { StatusTone } from "./ledger-text";
+import { getI18n } from "@/i18n/server";
+import type { Translate } from "@/i18n/translator";
 
 export const dynamic = "force-dynamic";
 
@@ -36,14 +38,9 @@ const DOT: Record<StatusTone, string> = {
   red: "bg-red-500",
 };
 
-const ERRORS: Record<string, string> = {
-  amount: "Enter an amount of at least €50.",
-  max: "A single top-up can be at most €100,000.",
-  rate: "Too many top-up attempts. Try again in a few minutes.",
-  payments: "Payments are not available right now. Nothing was charged.",
-  checkout: "We could not start the checkout. Nothing was charged. Try again in a moment.",
-  deletion: "Your account is scheduled for deletion, so no credit can be added. Cancel the deletion on your Account page to add credit.",
-};
+/** Lot sources with a label in portal.wallet.lotSource; anything else shows as stored. */
+const LOT_SOURCES = ["stripe", "dev", "mock", "clean_credit", "refund_reversal", "dispute_won", "adjustment"];
+const ERRORS = ["amount", "max", "rate", "payments", "checkout", "deletion"];
 
 function Chip({ tone, children }: { tone: StatusTone; children: React.ReactNode }) {
   return (
@@ -66,6 +63,7 @@ function rawObject(value: unknown): Record<string, unknown> {
 async function returnBanner(
   userId: string,
   params: { topup?: string; payment?: string; attempt?: string },
+  t: Translate,
 ): Promise<{ banner: Banner | null; refreshTo: string | null }> {
   if (params.topup !== "success" && params.topup !== "cancelled") return { banner: null, refreshTo: null };
   const paymentId = typeof params.payment === "string" && params.payment.length <= 64 ? params.payment : null;
@@ -79,8 +77,8 @@ async function returnBanner(
       : null;
   if (!payment) return { banner: null, refreshTo: null };
 
-  const added: Banner = { tone: "good", icon: "check_circle", text: "Balance added. You can start an assessment now." };
-  const cancelled: Banner = { tone: "neutral", icon: "info", text: "Checkout cancelled. Nothing was charged." };
+  const added: Banner = { tone: "good", icon: "check_circle", text: t("banner.added") };
+  const cancelled: Banner = { tone: "neutral", icon: "info", text: t("banner.cancelled") };
 
   // Without a payment in the address there is nothing to follow up: only confirm what is already paid.
   if (!paymentId) return { banner: payment.status === "PAID" ? added : null, refreshTo: null };
@@ -113,7 +111,7 @@ async function returnBanner(
         banner: {
           tone: "wait",
           icon: "hourglass_top",
-          text: "We are still waiting for the payment provider to confirm this payment. You get a notification as soon as the balance is added. Nothing is added before that.",
+          text: t("banner.stillWaiting"),
         },
         refreshTo: null,
       };
@@ -122,13 +120,13 @@ async function returnBanner(
       banner: {
         tone: "wait",
         icon: "hourglass_top",
-        text: "Confirming your payment with the payment provider. This page refreshes by itself.",
+        text: t("banner.confirming"),
       },
       refreshTo: `/wallet?topup=success&payment=${encodeURIComponent(payment.id)}&attempt=${attempt + 1}`,
     };
   }
   if (payment.status === "FAILED") {
-    return { banner: { tone: "bad", icon: "error", text: "This payment was not completed. Nothing was added to your balance." }, refreshTo: null };
+    return { banner: { tone: "bad", icon: "error", text: t("banner.failed") }, refreshTo: null };
   }
   return { banner: null, refreshTo: null };
 }
@@ -141,7 +139,16 @@ export default async function WalletPage({
   const user = await requireUser();
   const params = await searchParams;
   const provider = paymentProvider();
-  const { banner, refreshTo } = await returnBanner(user.id, params);
+  const { t, f } = await getI18n("portal.wallet");
+  const tAll = (await getI18n()).t;
+  const formatEur = f.eur;
+  const formatSignedEur = (cents: number) => (cents > 0 ? `+${f.eur(cents)}` : f.eur(cents));
+  // Whole-euro amounts in sentences ("€50"), written the locale's way.
+  const whole = (cents: number) => new Intl.NumberFormat(f.intl, { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(cents / 100);
+  const amounts = { min: whole(MIN_TOPUP_CENTS), max: whole(MAX_TOPUP_CENTS), keep: whole(CLEAN_FEE_CENTS), review: whole(CLEAN_REVIEW_THRESHOLD_CENTS) };
+  const taxI18n = { t: (key: string, values?: Record<string, string>) => tAll(`tax.${key}`, values), eur: f.eur };
+  const ledgerI18n = { t: (key: string, values?: Record<string, string | number>) => t(`ledger.${key}`, values), eur: f.eur, intl: f.intl };
+  const { banner, refreshTo } = await returnBanner(user.id, params, t);
 
   // Credit that passed its date is taken off before anything is shown.
   const wallet = await walletForDisplay(user.id);
@@ -201,64 +208,55 @@ export default async function WalletPage({
   const underReview = reviews.reduce((sum, review) => sum + review.amountCents, 0);
   const providerNote =
     provider === "dev"
-      ? "Dev payment is enabled."
+      ? t("providerDev")
       : provider === "stripe"
-        ? "Secure checkout by Stripe."
-        : "Payments are not available right now.";
+        ? t("providerStripe")
+        : t("providerNone");
 
   return (
     <div>
       {refreshTo ? <meta httpEquiv="refresh" content={`4;url=${refreshTo}`} /> : null}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">Wallet</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Your balance.</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-            Top up your balance and start tests from it, each at its fixed price. Your balance also holds what comes back:
-            credit from a clean result and what a stopped or partial run did not use. When your balance does not cover a
-            price, you pay for that test at checkout. Each credit lot below shows its expiry date.
+            {t("intro")}
           </p>
         </div>
       </div>
 
       <Explainer
-        title="Where your money goes"
+        title={t("explainer.title")}
         open={!wallet || wallet.balanceCents === 0}
         items={[
           {
             icon: "shopping_cart",
-            title: "Pay per test",
-            text: "Choose a package on New assessment. When your balance does not cover its price, you pay for that test at checkout, excluding VAT, and it gets an invoice of its own.",
+            title: t("explainer.payTitle"),
+            text: t("explainer.payText"),
           },
-          { icon: "lock_clock", title: "Hold", text: "When a run is queued, the price of its package is held. A run can never cost more than that." },
+          { icon: "lock_clock", title: t("explainer.holdTitle"), text: t("explainer.holdText") },
           {
             icon: "undo",
-            title: "Release",
-            text: "When the run ends, the hold is released and the charge is taken: the price for a completed run, the work done for a partial run or one you stopped. A run that fails on our side costs nothing.",
+            title: t("explainer.releaseTitle"),
+            text: t("explainer.releaseText"),
           },
           {
             icon: "verified",
-            title: "Clean result",
-            text: "When a run comes back clean, we keep the lower of the charge and €50 and credit the rest back to your balance. A credit above €250 is checked by our team before it is added.",
+            title: t("explainer.cleanTitle"),
+            text: t("amounts.cleanText", amounts),
           },
         ]}
         note={
           <>
             <span className="block">
-              <span className="font-medium text-slate-700">What counts as clean.</span> The run completes with a sealed report,
-              coverage is complete, no finding of medium severity or higher is confirmed and no finding of high or critical
-              severity is suspected. A finding of unknown severity counts as medium, and one of unknown status as confirmed.
+              <span className="font-medium text-slate-700">{t("explainer.cleanRuleTitle")}</span> {t("explainer.cleanRule")}
             </span>
             <span className="mt-2 block">
-              <span className="font-medium text-slate-700">Topping up.</span> A top-up is optional: add credit from €50, excluding
-              VAT, and tests start from it. Each top-up can be used for 42 days. What is left of it after that expires.
+              <span className="font-medium text-slate-700">{t("explainer.topupTitle")}</span> {t("amounts.topup", amounts)}
             </span>
             <span className="mt-2 block">
-              <span className="font-medium text-slate-700">When credit expires.</span> Credit expires 42 days after it was added,
-              and a charge uses the credit that expires first. Credit that is held for a queued or running run does not expire
-              before that run is settled. What comes back from the hold when its 42 days are over, or end within 7 days, stays
-              valid for 7 days after the run ended, and you get a notice with that date. Other credit gets a reminder 12 days and
-              4 days before it expires.
+              <span className="font-medium text-slate-700">{t("explainer.expiryTitle")}</span> {t("explainer.expiry")}
             </span>
           </>
         }
@@ -273,13 +271,13 @@ export default async function WalletPage({
       {params.error ? (
         <div role="alert" className={`mt-6 flex gap-3 rounded-[2px] border p-4 text-sm ${BANNER_STYLE.bad}`}>
           <Icon name="error" size={18} />
-          <p>{ERRORS[params.error] ?? "That did not work. Nothing was charged."}</p>
+          <p>{ERRORS.includes(params.error) ? (params.error === "amount" || params.error === "max" ? t(`amounts.error${params.error === "amount" ? "Amount" : "Max"}`, amounts) : t(`errors.${params.error}`)) : t("errors.generic")}</p>
         </div>
       ) : null}
       {underReview > 0 ? (
         <div className={`mt-6 flex gap-3 rounded-[2px] border p-4 text-sm ${BANNER_STYLE.neutral}`}>
           <Icon name="fact_check" size={18} />
-          <p>A clean result credit of {formatEur(underReview)} is being checked by our team. You get a notification when it is decided.</p>
+          <p>{t("underReview", { amount: formatEur(underReview) })}</p>
         </div>
       ) : null}
 
@@ -288,25 +286,25 @@ export default async function WalletPage({
           <div className="rounded-[2px] border border-slate-200 bg-white p-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Available now</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("availableNow")}</p>
                 <p className="mt-2 text-4xl font-semibold tracking-tight text-slate-900">{formatEur(available)}</p>
               </div>
               <div className="text-right text-xs text-slate-500">
-                <p>Balance {formatEur(wallet?.balanceCents || 0)}</p>
-                <p className="mt-1">Held {formatEur(wallet?.heldCents || 0)}</p>
+                <p>{t("balance", { amount: formatEur(wallet?.balanceCents || 0) })}</p>
+                <p className="mt-1">{t("held", { amount: formatEur(wallet?.heldCents || 0) })}</p>
               </div>
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
               <Link className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`} href="/assessments/new">
-                Choose a package
+                {t("choosePackage")}
                 <Icon name="arrow_forward" size={16} />
               </Link>
-              <p className="text-xs leading-5 text-slate-500">A test starts from your balance when that covers the price. Otherwise you pay for it at checkout.</p>
+              <p className="text-xs leading-5 text-slate-500">{t("payWhenStart")}</p>
             </div>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Top up, optional</p>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("topupOptional")}</p>
             {provider === "stripe" ? (
               <p className="mt-2 text-xs leading-5 text-slate-500" data-vat-note>
-                Amounts exclude VAT. Where VAT applies, Stripe adds it at checkout, and your balance gets the amount you choose.
+                {t("vatNote")}
               </p>
             ) : null}
             <div className="mt-3 flex flex-wrap gap-2">
@@ -318,7 +316,7 @@ export default async function WalletPage({
                     type="submit"
                     disabled={provider === "none"}
                   >
-                    Add {formatEur(cents)}
+                    {t("add", { amount: formatEur(cents) })}
                   </button>
                 </form>
               ))}
@@ -326,7 +324,7 @@ export default async function WalletPage({
             <form action={topUpAction} className="mt-4 flex flex-wrap items-end gap-2 border-t border-slate-100 pt-4">
               <label className="block">
                 <span className="text-xs font-medium text-slate-700">
-                  Custom amount (EUR){provider === "stripe" ? ", excluding VAT" : ""}
+                  {provider === "stripe" ? t("customAmountVat") : t("customAmount")}
                 </span>
                 <input
                   name="amountEur"
@@ -341,25 +339,24 @@ export default async function WalletPage({
                 />
               </label>
               <button className={`${BTN_SECONDARY} px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:text-slate-400`} type="submit" disabled={provider === "none"}>
-                Add balance
+                {t("addBalance")}
               </button>
-              <span className="pb-2 text-xs text-slate-500">Minimum €50. {providerNote}</span>
+              <span className="pb-2 text-xs text-slate-500">{t("minimum", { amount: formatEur(MIN_TOPUP_CENTS).replace(/[.,]00(?=\D*$)/, "") })} {providerNote}</span>
             </form>
             {provider === "stripe" ? (
               <p className="mt-3 text-xs leading-5 text-slate-500">
-                Stripe issues an invoice for every payment, a test or a top-up, listed under Invoices. A business can enter its VAT
-                number at checkout.
+                {t("stripeInvoiceNote")}
               </p>
             ) : null}
           </div>
 
           <div className="rounded-[2px] border border-slate-200 bg-white">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <h2 className="text-sm font-semibold text-slate-900">Credit lots</h2>
-              <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">42 day expiry</span>
+              <h2 className="text-sm font-semibold text-slate-900">{t("creditLots")}</h2>
+              <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("expiryLabel")}</span>
             </div>
             {lots.length === 0 ? (
-              <p className="px-5 py-8 text-sm text-slate-500">{usedLots > 0 ? "All credit is used up." : "No credit lots yet."}</p>
+              <p className="px-5 py-8 text-sm text-slate-500">{usedLots > 0 ? t("allUsed") : t("noLots")}</p>
             ) : (
               <div className="divide-y divide-slate-100">
                 {lots.map((lot) => {
@@ -369,21 +366,21 @@ export default async function WalletPage({
                   return (
                     <div key={lot.id} className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
                       <div>
-                        <p className="font-medium text-slate-900">{formatEur(lot.remainingCents)} left</p>
+                        <p className="font-medium text-slate-900">{t("left", { amount: formatEur(lot.remainingCents) })}</p>
                         <p className="text-xs text-slate-500">
-                          {kept ? "came back from a run, valid 7 days from then" : `from ${formatEur(lot.cents)}`} · {lot.source}
+                          {kept ? t("keptLot") : t("fromAmount", { amount: formatEur(lot.cents) })} · {LOT_SOURCES.includes(lot.source) ? t(`lotSource.${lot.source}`) : lot.source}
                         </p>
                       </div>
                       <div className="text-right">
                         {msLeft > 0 ? (
-                          <p className="text-xs text-slate-500">expires {lot.expiresAt.toLocaleDateString("en-GB")}</p>
+                          <p className="text-xs text-slate-500">{t("expires", { date: lot.expiresAt.toLocaleDateString(f.intl) })}</p>
                         ) : (
-                          <p className="text-xs text-slate-500">past its date since {lot.expiresAt.toLocaleDateString("en-GB")}</p>
+                          <p className="text-xs text-slate-500">{t("pastDate", { date: lot.expiresAt.toLocaleDateString(f.intl) })}</p>
                         )}
                         {msLeft <= 0 ? (
-                          <p className="mt-1"><Chip tone="slate">kept for your active run</Chip></p>
+                          <p className="mt-1"><Chip tone="slate">{t("keptForRun")}</Chip></p>
                         ) : daysLeft <= 12 ? (
-                          <p className="mt-1"><Chip tone="amber">{daysLeft} {daysLeft === 1 ? "day" : "days"} left</Chip></p>
+                          <p className="mt-1"><Chip tone="amber">{t("daysLeft", { count: daysLeft })}</Chip></p>
                         ) : null}
                       </div>
                     </div>
@@ -395,31 +392,31 @@ export default async function WalletPage({
 
           <div className="rounded-[2px] border border-slate-200 bg-white">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <h2 className="text-sm font-semibold text-slate-900">Ledger</h2>
+              <h2 className="text-sm font-semibold text-slate-900">{t("ledgerTitle")}</h2>
               <span className="text-xs text-slate-500">
-                {ledgerCount === 0 ? "" : `${ledgerCount} ${ledgerCount === 1 ? "entry" : "entries"}, newest first`}
+                {ledgerCount === 0 ? "" : t("entries", { count: ledgerCount })}
               </span>
             </div>
             {ledger.length === 0 ? (
-              <p className="px-5 py-8 text-sm text-slate-500">{ledgerCount === 0 ? "No transactions yet." : "No entries on this page."}</p>
+              <p className="px-5 py-8 text-sm text-slate-500">{ledgerCount === 0 ? t("noTransactions") : t("noEntriesPage")}</p>
             ) : (
               <div className="divide-y divide-slate-100">
                 {ledger.map((entry) => (
                   <div key={entry.id} className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{entry.kind}</p>
-                      <p className="mt-1 font-medium text-slate-900">{describeLedgerEntry(entry)}</p>
+                      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t(`entryKind.${entry.kind}`)}</p>
+                      <p className="mt-1 font-medium text-slate-900">{describeLedgerEntry(entry, ledgerI18n)}</p>
                       <p className="mt-0.5 text-xs text-slate-500">
-                        {entry.createdAt.toLocaleString("en-GB")}
+                        {entry.createdAt.toLocaleString(f.intl)}
                         {entry.run ? (
                           <>
                             {" · "}
                             <Link className="text-blue-700 hover:underline" href={`/assessments/${entry.run.id}`}>
-                              run for {entry.run.host}
+                              {t("runFor", { host: entry.run.host })}
                             </Link>
                           </>
                         ) : null}
-                        {" · "}available after {formatEur(entry.balanceAfterCents)}
+                        {" · "}{t("availableAfter", { amount: formatEur(entry.balanceAfterCents) })}
                       </p>
                     </div>
                     <p className={entry.amountCents >= 0 ? "shrink-0 font-mono text-emerald-700" : "shrink-0 font-mono text-slate-600"}>
@@ -430,14 +427,14 @@ export default async function WalletPage({
               </div>
             )}
             {pages > 1 ? (
-              <nav aria-label="Ledger pages" className="flex items-center justify-between border-t border-slate-200 px-5 py-3 text-xs text-slate-500">
-                <span>Page {page} of {pages}</span>
+              <nav aria-label={t("ledgerPages")} className="flex items-center justify-between border-t border-slate-200 px-5 py-3 text-xs text-slate-500">
+                <span>{t("page", { page, pages })}</span>
                 <span className="flex gap-4">
                   {page > 1 ? (
-                    <Link className="text-blue-700 hover:underline" href={page === 2 ? "/wallet" : `/wallet?ledger=${page - 1}`}>Newer</Link>
+                    <Link className="text-blue-700 hover:underline" href={page === 2 ? "/wallet" : `/wallet?ledger=${page - 1}`}>{t("newer")}</Link>
                   ) : null}
                   {page < pages ? (
-                    <Link className="text-blue-700 hover:underline" href={`/wallet?ledger=${page + 1}`}>Older</Link>
+                    <Link className="text-blue-700 hover:underline" href={`/wallet?ledger=${page + 1}`}>{t("older")}</Link>
                   ) : null}
                 </span>
               </nav>
@@ -448,20 +445,19 @@ export default async function WalletPage({
         <aside className="space-y-4">
           <div className="rounded-[2px] border border-slate-200 bg-white p-5">
             <Icon name="help" size={20} className="text-blue-700" />
-            <h2 className="mt-3 text-sm font-semibold text-slate-900">Questions about a charge?</h2>
+            <h2 className="mt-3 text-sm font-semibold text-slate-900">{t("questionsTitle")}</h2>
             <p className="mt-2 text-sm leading-6 text-slate-500">
-              Every payment, top-up, hold, release, charge and refund is in the ledger, with a link to its run. The amounts add up to
-              what is available. If something does not add up, email{" "}
+              {t("questionsBefore")}{" "}
               <a className="text-blue-700 hover:underline" href="mailto:hello@hackmywebsite.ai">hello@hackmywebsite.ai</a>{" "}
-              and we will look at it with you.
+              {t("questionsAfter")}
             </p>
           </div>
           <div className="rounded-[2px] border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">Payment history</h2>
-            {payments.length === 0 ? <p className="mt-2 text-sm text-slate-500">No payments yet.</p> : (
+            <h2 className="text-sm font-semibold text-slate-900">{t("paymentHistory")}</h2>
+            {payments.length === 0 ? <p className="mt-2 text-sm text-slate-500">{t("noPayments")}</p> : (
               <div className="mt-3 space-y-3">
                 {payments.map((payment) => {
-                  const status = describePayment(payment, refundedByPayment.get(payment.id) ?? 0);
+                  const status = describePayment(payment, refundedByPayment.get(payment.id) ?? 0, ledgerI18n);
                   const raw = rawObject(payment.raw);
                   const receipt = payment.invoiceUrl || (typeof raw.receiptUrl === "string" ? raw.receiptUrl : null);
                   const checkoutUrl = payment.status === "PENDING" && typeof raw.checkoutUrl === "string" ? raw.checkoutUrl : null;
@@ -470,16 +466,16 @@ export default async function WalletPage({
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-slate-500">
                           {testOf.has(payment.id) ? `${testOf.get(payment.id)} · ` : ""}
-                          {payment.provider} · {payment.createdAt.toLocaleDateString("en-GB")}
+                          {payment.provider} · {payment.createdAt.toLocaleDateString(f.intl)}
                         </span>
                         <span className="font-mono text-slate-700">{formatEur(payment.amountCents)}</span>
                       </div>
                       <div className="mt-1 flex items-center justify-between gap-3">
                         <Chip tone={status.tone}>{status.label}</Chip>
                         {receipt ? (
-                          <a className="text-blue-700 hover:underline" href={receipt} target="_blank" rel="noopener noreferrer">Receipt</a>
+                          <a className="text-blue-700 hover:underline" href={receipt} target="_blank" rel="noopener noreferrer">{t("receipt")}</a>
                         ) : checkoutUrl ? (
-                          <a className="text-blue-700 hover:underline" href={checkoutUrl}>Finish payment</a>
+                          <a className="text-blue-700 hover:underline" href={checkoutUrl}>{t("finishPayment")}</a>
                         ) : null}
                       </div>
                     </div>
@@ -489,13 +485,12 @@ export default async function WalletPage({
             )}
           </div>
           <div className="rounded-[2px] border border-slate-200 bg-white p-5" data-invoices={invoices.length}>
-            <h2 className="text-sm font-semibold text-slate-900">Invoices</h2>
+            <h2 className="text-sm font-semibold text-slate-900">{t("invoicesTitle")}</h2>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              Stripe issues an invoice for every card payment, one per test or top-up, and a credit note for every refund to your
-              card. The total includes VAT where it applies; your balance shows the amount without it.
+              {t("invoicesIntro")}
             </p>
             {invoices.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-500">No invoices yet.</p>
+              <p className="mt-2 text-sm text-slate-500">{t("noInvoices")}</p>
             ) : (
               <ul className="mt-3 space-y-3">
                 {invoices.map((invoice) => (
@@ -506,16 +501,16 @@ export default async function WalletPage({
                     </div>
                     <p className="mt-0.5 text-slate-500">
                       {testOf.has(invoice.paymentId) ? `${testOf.get(invoice.paymentId)} · ` : ""}
-                      {invoice.issuedAt.toLocaleDateString("en-GB")} · {describeTax(invoice)}
+                      {invoice.issuedAt.toLocaleDateString(f.intl)} · {describeTax(invoice, taxI18n)}
                     </p>
                     <p className="mt-1 flex gap-3">
                       {invoice.hostedUrl ? (
-                        <a className="text-blue-700 hover:underline" href={invoice.hostedUrl} target="_blank" rel="noopener noreferrer" aria-label={`View invoice ${invoice.number}`}>
-                          View
+                        <a className="text-blue-700 hover:underline" href={invoice.hostedUrl} target="_blank" rel="noopener noreferrer" aria-label={t("viewInvoice", { number: invoice.number })}>
+                          {t("view")}
                         </a>
                       ) : null}
                       {invoice.pdfUrl ? (
-                        <a className="text-blue-700 hover:underline" href={invoice.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of invoice ${invoice.number}`}>
+                        <a className="text-blue-700 hover:underline" href={invoice.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={t("pdfInvoice", { number: invoice.number })}>
                           PDF
                         </a>
                       ) : null}
@@ -527,12 +522,11 @@ export default async function WalletPage({
                           <span className="font-mono text-slate-700">{formatEur(note.totalCents)}</span>
                         </div>
                         <p className="mt-0.5 text-slate-500">
-                          Credit note, {note.issuedAt.toLocaleDateString("en-GB")} · {describeTax({ ...note, taxTreatment: invoice.taxTreatment })}, back to
-                          your card
+                          {t("creditNote", { date: note.issuedAt.toLocaleDateString(f.intl), tax: describeTax({ ...note, taxTreatment: invoice.taxTreatment }, taxI18n) })}
                           {note.pdfUrl ? (
                             <>
                               {" · "}
-                              <a className="text-blue-700 hover:underline" href={note.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`PDF of credit note ${note.number}`}>
+                              <a className="text-blue-700 hover:underline" href={note.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={t("pdfCreditNote", { number: note.number })}>
                                 PDF
                               </a>
                             </>

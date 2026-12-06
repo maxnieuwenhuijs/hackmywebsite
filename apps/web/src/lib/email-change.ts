@@ -18,6 +18,7 @@ import {
 import { SCRUBBED_TEXT, maskAddress, normalizeAddress } from "@/lib/email-core";
 import { queueEmail } from "@/lib/email-sender";
 import { notify } from "@/lib/notifications";
+import { mailI18n } from "@/lib/user-locale";
 import { staffRoleFor } from "@/lib/staff-roles";
 import { setStripeCustomerEmail, stripeEnabled, type CustomerEmailResult } from "@/lib/stripe-payments";
 
@@ -225,17 +226,18 @@ export async function requestEmailChange(input: {
   // The links of a replaced request no longer work: a mail with one that has not left yet is not sent.
   if (replacedAny) await retireLinkMails(user.id).catch((error) => console.error(`[email-change] waiting link mails were not retired: ${message(error)}`));
 
+  // Every mail of the change is in the language of the account (the new mailbox belongs to the same person).
+  const { t, locale } = await mailI18n({ userId: user.id }, "emails.emailChange");
+  const hours = String(EMAIL_CHANGE_LINK_HOURS);
   const confirmNew = await queueEmail({
     kind: EMAIL_CHANGE_MAIL_KINDS.confirm,
     to: target,
     userId: user.id,
-    subject: "Confirm your new sign-in address for hackmywebsite.ai",
-    title: "Confirm your new sign-in address",
-    paragraphs: [
-      `A change of the sign-in address of a hackmywebsite.ai account to this address was requested. Use the button below to confirm that this mailbox is yours. The link works once and expires in ${EMAIL_CHANGE_LINK_HOURS} hours.`,
-      "Nothing changes yet: our staff complete the change after the confirmation, and you get a mail here when it is done. If you did not ask for this, ignore this mail.",
-    ],
-    cta: { label: "Confirm this address", href: confirmPath(toNew.token) },
+    subject: t("confirmNew.subject"),
+    title: t("confirmNew.title"),
+    paragraphs: [t("confirmNew.body", { hours }), t("confirmNew.next")],
+    cta: { label: t("confirmNew.cta"), href: confirmPath(toNew.token) },
+    locale,
     expiresAt: request.linksExpireAt,
     dedupeKey: linkMailKey(user.id, "new"),
   });
@@ -251,13 +253,11 @@ export async function requestEmailChange(input: {
       kind: EMAIL_CHANGE_MAIL_KINDS.confirm,
       to: current,
       userId: user.id,
-      subject: "Confirm the change of your sign-in address",
-      title: "Confirm the change of your sign-in address",
-      paragraphs: [
-        `Our support team logged a request to change the sign-in address of your hackmywebsite.ai account to ${masked}. Use the button below to confirm that you asked for it. The link works once and expires in ${EMAIL_CHANGE_LINK_HOURS} hours.`,
-        `Nothing changes until you confirm here and the new address is confirmed too. If you did not ask for this, ignore this mail and contact ${abuseEmail()}.`,
-      ],
-      cta: { label: "Confirm the change", href: confirmPath(toOld.token) },
+      subject: t("confirmOld.subject"),
+      title: t("confirmOld.title"),
+      paragraphs: [t("confirmOld.body", { address: masked, hours }), t("confirmOld.next", { abuse: abuseEmail() })],
+      cta: { label: t("confirmOld.cta"), href: confirmPath(toOld.token) },
+      locale,
       expiresAt: request.linksExpireAt,
       dedupeKey: linkMailKey(user.id, "old"),
     }).catch((error) => console.error(`[email-change] the link for the old address was not queued: ${message(error)}`));
@@ -266,13 +266,11 @@ export async function requestEmailChange(input: {
       kind: EMAIL_CHANGE_MAIL_KINDS.requested,
       to: current,
       userId: user.id,
-      subject: "A change of your sign-in address was requested",
-      title: "A change of your sign-in address was requested",
-      paragraphs: [
-        `On ${isoDate(now)} a change of the sign-in address of your account to ${masked} was requested from a browser that is signed in to your account. Nothing changes until the new address is confirmed and our staff complete the change.`,
-        `If this was not you, sign in, cancel the change on your Account page and sign out, which ends every session, and contact ${abuseEmail()}.`,
-      ],
-      cta: { label: "Open your account", href: "/account" },
+      subject: t("requested.subject"),
+      title: t("requested.title"),
+      paragraphs: [t("requested.body", { date: isoDate(now), address: masked }), t("requested.notYou", { abuse: abuseEmail() })],
+      cta: { label: t("requested.cta"), href: "/account" },
+      locale,
     }).catch((error) => console.error(`[email-change] the notice for the old address was not queued: ${message(error)}`));
   }
   return { ok: true, request };
@@ -349,8 +347,7 @@ export async function confirmEmailChange(value: unknown): Promise<ConfirmResult>
     await notify({
       userId: outcome.userId,
       kind: "account",
-      title: "New sign-in address confirmed",
-      body: "Our staff complete the change of your sign-in address next. You get a mail at both addresses when it is done.",
+      key: "emailChangeConfirmed",
       href: "/account",
     }).catch((error) => console.error(`[email-change] notice failed: ${message(error)}`));
   }
@@ -477,31 +474,35 @@ export async function applyEmailChange(input: { requestId: string; staff: { acto
   }
 
   await retireLinkMails(user.id).catch((error) => console.error(`[email-change] waiting link mails were not retired: ${message(error)}`));
+  const { t, locale } = await mailI18n({ userId: user.id }, "emails.emailChange");
   await queueEmail({
     kind: EMAIL_CHANGE_MAIL_KINDS.changed,
     to: request.oldEmail,
     userId: user.id,
-    subject: "The sign-in address of your account was changed",
-    title: "Your sign-in address was changed",
-    paragraphs: [addressChangedSentence({ maskedNewAddress: maskAddress(request.newEmail), at: now, abuseAddress: abuseEmail() })],
+    subject: t("changed.subject"),
+    title: t("changed.title"),
+    paragraphs: [
+      locale === "en"
+        ? addressChangedSentence({ maskedNewAddress: maskAddress(request.newEmail), at: now, abuseAddress: abuseEmail() })
+        : t("changed.body", { address: maskAddress(request.newEmail), date: isoDate(now), abuse: abuseEmail() }),
+    ],
+    locale,
   }).catch((error) => console.error(`[email-change] the notice for the old address was not queued: ${message(error)}`));
   await queueEmail({
     kind: EMAIL_CHANGE_MAIL_KINDS.welcome,
     to: request.newEmail,
     userId: user.id,
-    subject: "This is now the sign-in address of your account",
-    title: "Your sign-in address was changed",
-    paragraphs: [
-      `Since ${isoDate(now)} this is the sign-in address of your hackmywebsite.ai account. Sign-in links, notices and report codes come here from now on.`,
-      "Every session of the account has ended: sign in again with this address. Your balance, domains, runs, reports and invoices stay with the account. Invoices that were issued do not change, and your next top-up uses the billing details you enter at checkout.",
-    ],
-    cta: { label: "Sign in", href: "/login" },
+    subject: t("welcome.subject"),
+    title: t("welcome.title"),
+    paragraphs: [t("welcome.body", { date: isoDate(now) }), t("welcome.next")],
+    cta: { label: t("welcome.cta"), href: "/login" },
+    locale,
   }).catch((error) => console.error(`[email-change] the notice for the new address was not queued: ${message(error)}`));
   await notify({
     userId: user.id,
     kind: "account",
-    title: "Sign-in address changed",
-    body: `The sign-in address of your account is now ${request.newEmail}.`,
+    key: "emailChangeApplied",
+    params: { address: request.newEmail },
     href: "/account",
   }).catch((error) => console.error(`[email-change] notice failed: ${message(error)}`));
   return { ok: true, request: applied };

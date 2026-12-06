@@ -1,4 +1,7 @@
+"use client";
+
 import { Icon } from "@/components/icon";
+import { useT } from "@/i18n/client";
 
 export type ExplainerItem = { icon: string; title: string; text: string };
 
@@ -10,7 +13,7 @@ const COLS: Record<number, string> = {
 
 /** Short, collapsible "how this works" block for the top of a portal page. */
 export function Explainer({
-  title = "How this works",
+  title,
   items,
   note,
   open = true,
@@ -20,13 +23,14 @@ export function Explainer({
   note?: React.ReactNode;
   open?: boolean;
 }) {
+  const t = useT("portal.explainer");
   return (
     <details open={open} className="group mt-6 rounded-[2px] border border-slate-200 bg-white">
       <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
         <span className="flex h-7 w-7 items-center justify-center rounded-[2px] bg-linear-to-br from-blue-600 to-blue-500 text-white">
           <Icon name="lightbulb" size={16} />
         </span>
-        <span className="flex-1 text-sm font-semibold text-slate-900">{title}</span>
+        <span className="flex-1 text-sm font-semibold text-slate-900">{title ?? t("title")}</span>
         <Icon
           name="expand_more"
           size={20}

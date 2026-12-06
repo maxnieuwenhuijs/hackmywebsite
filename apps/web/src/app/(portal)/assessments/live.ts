@@ -16,7 +16,7 @@ export type RunLive = {
   hasBundle: boolean;
   /** The delivery code exists, so the link to the sealed report can be shown. */
   hasDelivery: boolean;
-  queue: Pick<QueueView, "state" | "blocker" | "position" | "total" | "workers" | "etaText"> | null;
+  queue: Pick<QueueView, "state" | "blocker" | "position" | "total" | "workers" | "etaText" | "eta"> | null;
   version: string;
 };
 
@@ -37,7 +37,7 @@ export async function runLive(run: {
     waiting ? queueViewForRun(run) : Promise.resolve(null),
   ]);
   const queue = view
-    ? { state: view.state, blocker: view.blocker, position: view.position, total: view.total, workers: view.workers, etaText: view.etaText }
+    ? { state: view.state, blocker: view.blocker, position: view.position, total: view.total, workers: view.workers, etaText: view.etaText, eta: view.eta }
     : null;
   const live = {
     status: run.status,

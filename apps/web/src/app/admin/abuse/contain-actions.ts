@@ -133,11 +133,8 @@ export async function withdrawReportAction(formData: FormData) {
     await notify({
       userId: run.userId,
       kind: "report_withdrawn",
-      title: `Report withdrawn for ${run.host}`,
-      body:
-        `Our abuse desk withdrew the sealed report of your assessment of ${run.host}${run.finishedAt ? `, finished on ${formatUtc(run.finishedAt)}` : ""}. ` +
-        `The sealed file and its delivery codes are deleted, so the report can no longer be opened. The reason: ${why} ` +
-        `Questions about this: ${supportEmail()}.`,
+      key: "reportWithdrawn",
+      params: { host: run.host, finished: run.finishedAt ? "yes" : "no", date: run.finishedAt ? formatUtc(run.finishedAt) : "", why, support: supportEmail() },
       href: `/assessments/${run.id}`,
       email: true,
     });

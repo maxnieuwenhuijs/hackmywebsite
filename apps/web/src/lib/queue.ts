@@ -4,11 +4,13 @@ import {
   DURATION_BANDS,
   durationBand,
   etaWindow,
+  durationParts,
   formatWindow,
   ipv4InCidr,
   medianDurationMinutes,
   type EtaWindow,
 } from "@/lib/assessments";
+import type { Translate } from "@/i18n/translator";
 
 // The waiting line (contract D14): first in, first out, with a position and an
 // estimate for every run in it. The worker claim in worker-service.ts walks the same
@@ -289,8 +291,47 @@ export async function queueViewForRun(run: { id: string; status: string }, optio
   return view;
 }
 
-/** One sentence for the customer about where a waiting run stands. */
-export function queueSentence(view: Pick<QueueView, "state" | "position" | "total" | "workers" | "etaText"> & { blocker?: QueueBlocker | null }): string {
+/** "45 minutes" in one language. `t` is scoped to queue.duration. */
+function minutesIn(minutes: number, t: Translate): string {
+  const { value, unit } = durationParts(Math.max(0, minutes));
+  return t(unit, { value });
+}
+
+/**
+ * The estimate of formatWindow() in one language: "2 to 4.5 hours". `t` is scoped to the queue namespace.
+ * English gives exactly formatWindow()'s text. Null for a window of zero.
+ */
+export function etaTextIn(window: Pick<EtaWindow, "lowMinutes" | "highMinutes"> | null | undefined, t: Translate): string | null {
+  if (!window || window.highMinutes <= 0) return null;
+  const d: Translate = (key, values) => t(`duration.${key}`, values);
+  const low = durationParts(window.lowMinutes);
+  const high = durationParts(window.highMinutes);
+  if (low.unit === high.unit) {
+    if (low.value === high.value) return minutesIn(window.highMinutes, d);
+    return d(`${high.unit}Range`, { low: low.value, value: high.value });
+  }
+  return d("range", { low: minutesIn(window.lowMinutes, d), high: minutesIn(window.highMinutes, d) });
+}
+
+/**
+ * One sentence for the customer about where a waiting run stands. With `t` (scoped to the queue
+ * namespace) in that language; without it the English text below.
+ */
+export function queueSentence(
+  view: Pick<QueueView, "state" | "position" | "total" | "workers" | "etaText"> & { blocker?: QueueBlocker | null; eta?: EtaWindow | null },
+  t?: Translate,
+): string {
+  if (t) {
+    if (view.state === "held") return t("sentence.held");
+    if (view.state === "parked") return t("sentence.parked");
+    if (view.state === "blocked") return view.blocker === "report-key" ? t("sentence.blockedKey") : t("sentence.blockedProof");
+    if (view.state !== "in-line" || view.position === null) return t("sentence.waiting");
+    const place = t("sentence.place", { position: String(view.position), total: String(view.total) });
+    if (view.workers === 0) return t("sentence.offline", { place });
+    const eta = view.eta !== undefined ? etaTextIn(view.eta, t) : view.etaText;
+    if (!eta) return t("sentence.soon", { place });
+    return t("sentence.eta", { place, eta });
+  }
   if (view.state === "held") return "This run is paused for a review by our abuse desk. It keeps its hold and is not charged while it waits.";
   if (view.state === "parked") return "This run waits for a new ownership proof of its domain. It keeps its place in the queue for 7 days.";
   if (view.state === "blocked") {

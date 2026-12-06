@@ -16,12 +16,12 @@ const STATE: Record<ChipState, { label: string; dot: string }> = {
 };
 
 /** Status as a neutral chip with a small coloured dot. */
-export function StateChip({ state }: { state: ChipState }) {
+export function StateChip({ state, label }: { state: ChipState; label?: string }) {
   const tone = STATE[state];
   return (
     <span data-state={state} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700">
       <span className={`h-1.5 w-1.5 rounded-full ${tone.dot}`} />
-      {tone.label}
+      {label ?? tone.label}
     </span>
   );
 }
@@ -57,6 +57,6 @@ export function CopyValue({ children, testId }: { children: string; testId?: str
   );
 }
 
-export function formatMoment(date: Date) {
-  return `${date.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} UTC`;
+export function formatMoment(date: Date, intl = "en-GB") {
+  return `${date.toLocaleString(intl, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} UTC`;
 }
