@@ -322,6 +322,8 @@ Write `/opt/hackmywebsite/DEPLOY-RECORD.md` (not secret) with:
 
 The portal going public as a preview is compatible with these gates. Selling a scan is not.
 
+**Known test status (from the Claude livegang note, 2026-12-06).** Unit tests passed 445/445. API tests: 532 pass, 7 fail. E2E: 84 pass, 2 fail. The failures are around the clean-result credit and invoice area after a late money-rule change. The preview is not blocked by them because payments stay off, but do not enable Stripe or serve a paid customer until those tests pass.
+
 ## 5. Troubleshooting
 
 **Caddy cannot get a certificate**
