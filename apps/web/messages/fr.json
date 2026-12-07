@@ -59,7 +59,15 @@
     "start": "Commencer",
     "signIn": "Se connecter",
     "reportAbuse": "Signaler un abus",
-    "contact": "Contact"
+    "contact": "Contact",
+    "company": {
+      "company": "Société",
+      "location": "Lieu",
+      "place": "Almere, Pays-Bas",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "vat": "TVA"
+    }
   },
   "siteHeader": {
     "sampleReport": "Exemple de rapport",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Chaque problème est accompagné d’une preuve.",
       "p1": "Pour chaque problème, vous voyez ce que nous avons fait, ce qui s’est passé, pourquoi c’est important et comment le corriger.",
-      "p2": "Voici un vrai rapport d’un test sur {target}, une application de test que nous avons volontairement rendue vulnérable. Données fictives, constats réels.",
+      "p2": "Voici un vrai rapport d’un test sur {target}, notre propre application de test, construite autour de vulnérabilités connues et récentes. Données fictives, constats réels.",
       "cta": "Lire l’exemple de rapport"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Vous seul pouvez lire votre rapport.",
       "text": "Une fois le test terminé, votre rapport est verrouillé avec votre propre clé. Vous recevez un code par e-mail. Ouvrez-le dans votre compte, ou sur un autre appareil avec votre kit de récupération. Nous ne pouvons pas lire les rapports stockés.",
-      "codeValue": "48 h",
-      "codeLabel": "code",
-      "keyValue": "Votre clé",
-      "keyLabel": "pas de clé maître",
-      "atRestValue": "Chiffré",
-      "atRestLabel": "au repos"
+      "codeValue": "Un code par e-mail",
+      "codeLabel": "Valable 48 heures",
+      "keyValue": "Votre propre clé",
+      "keyLabel": "Nous n’avons pas de double",
+      "atRestValue": "Stocké chiffré",
+      "atRestLabel": "Personne ne peut le lire à part vous, pas même nous"
     },
     "ownSites": {
       "title": "Nous testons uniquement les sites qui sont à vous.",
@@ -1428,6 +1436,12 @@
       "text": "Choisissez une formule, prouvez que le site est à vous et recevez un rapport clair avec des corrections. Une Analyse rapide coûte {price}.",
       "start": "Lancer votre test",
       "talk": "Nous contacter"
+    },
+    "cta": {
+      "title": "Maintenant, c'est au tour de votre site.",
+      "text": "Vous avez vu comment se déroule un test. Lancez le vôtre en quelques minutes.",
+      "start": "Commencer maintenant",
+      "prices": "Voir les tarifs"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Tout est vérifié.",
-        "text": "Connexions, formulaires, pages et réglages. Chaque problème trouvé est vérifié à nouveau avant d’entrer dans votre rapport."
+        "text": "Connexions, formulaires, pages et réglages. Chaque problème trouvé est vérifié à nouveau avant d’entrer dans votre rapport.",
+        "legend": "Gravité"
       },
       "advice": {
         "title": "Des conseils clairs.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Exemple de rapport | hackmywebsite.ai",
-    "metaDescription": "Un vrai rapport hackmywebsite.ai d’un test sur PixelDrop, une application de test conçue pour être vulnérable. Chaque constat avec sa preuve, le risque en langage simple et la correction.",
+    "metaDescription": "Un vrai rapport hackmywebsite.ai d’un test sur PixelDrop, une application de test construite autour de vulnérabilités connues et récentes. Chaque constat avec sa preuve, le risque en langage simple et la correction.",
     "eyebrow": "Exemple de rapport",
     "title": "Évaluation de sécurité de {target}",
     "date": "Date",
     "runTime": "Durée du test",
     "agents": "Agents",
     "agentSteps": "Étapes des agents",
-    "disclaimer": "Ceci est un vrai rapport, raccourci pour le web. La cible est une application de laboratoire que nous avons conçue pour être vulnérable, elle ne contient donc aucune vraie donnée client. Les mots de passe, jetons et chaînes d’attaque fonctionnelles sont volontairement omis.",
+    "disclaimer": "Ceci est un vrai rapport, raccourci pour le web. La cible est notre propre application de laboratoire, construite autour de vulnérabilités connues et récentes pour montrer ce que nos agents mettent au jour. Elle ne contient aucune vraie donnée client. Les mots de passe, jetons et chaînes d’attaque fonctionnelles sont volontairement omis.",
     "verdict": "Verdict",
     "rawNote": "Les agents ont consigné {raw} constats bruts. Les doublons ont été fusionnés et chaque affirmation a été vérifiée par rapport aux preuves, ce qui a laissé {total} éléments dans le rapport.",
     "findingsLabel": "Constats",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Lancer une évaluation",
     "data": {
       "meta": {
-        "targetNote": "Une application de partage de fichiers que nous avons volontairement rendue vulnérable. Données fictives uniquement.",
+        "targetNote": "Une application de partage de fichiers que nous avons construite autour de vulnérabilités connues et récentes. Données fictives uniquement.",
         "date": "10 novembre 2026",
         "duration": "20 minutes"
       },

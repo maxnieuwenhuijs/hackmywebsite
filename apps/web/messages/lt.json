@@ -59,7 +59,15 @@
     "start": "Pradėti",
     "signIn": "Prisijungti",
     "reportAbuse": "Pranešti apie piktnaudžiavimą",
-    "contact": "Kontaktai"
+    "contact": "Kontaktai",
+    "company": {
+      "company": "Įmonė",
+      "location": "Vieta",
+      "place": "Almerė, Nyderlandai",
+      "email": "El. paštas",
+      "phone": "Telefonas",
+      "vat": "PVM kodas"
+    }
   },
   "siteHeader": {
     "sampleReport": "Ataskaitos pavyzdys",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Kiekviena problema pateikiama su įrodymu.",
       "p1": "Kiekvienai problemai matote, ką darėme, kas įvyko, kodėl tai svarbu ir kaip tai ištaisyti.",
-      "p2": "Tai tikra ataskaita iš testo, atlikto su {target}, testine programa, kurią tyčia sukūrėme nesaugią. Sintetiniai duomenys, tikri radiniai.",
+      "p2": "Tai tikra ataskaita iš testo, atlikto su {target}, mūsų pačių testine programa, sukurta pagal gerai žinomus, naujausius pažeidžiamumus. Sintetiniai duomenys, tikri radiniai.",
       "cta": "Skaityti ataskaitos pavyzdį"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Savo ataskaitą galite perskaityti tik jūs.",
       "text": "Kai testas baigiamas, jūsų ataskaita užrakinama jūsų pačių raktu. Gaunate kodą el. paštu. Atidarykite ją savo paskyroje arba kitame įrenginyje su atkūrimo rinkiniu. Mes negalime skaityti saugomų ataskaitų.",
-      "codeValue": "48 val.",
-      "codeLabel": "kodas",
-      "keyValue": "Jūsų raktas",
-      "keyLabel": "jokio pagrindinio rakto",
-      "atRestValue": "Užšifruota",
-      "atRestLabel": "saugojimo metu"
+      "codeValue": "Kodas el. paštu",
+      "codeLabel": "Galioja 48 valandas",
+      "keyValue": "Jūsų pačių raktas",
+      "keyLabel": "Atsarginio rakto neturime",
+      "atRestValue": "Saugoma užšifruota",
+      "atRestLabel": "Jos negali perskaityti niekas, išskyrus jus, net ir mes"
     },
     "ownSites": {
       "title": "Testuojame tik jums priklausančias svetaines.",
@@ -1428,6 +1436,12 @@
       "text": "Pasirinkite paketą, įrodykite, kad svetainė jūsų, ir gaukite aiškią ataskaitą su sprendimais. Greitasis skenavimas kainuoja {price}.",
       "start": "Pradėti testą",
       "talk": "Susisiekite su mumis"
+    },
+    "cta": {
+      "title": "Dabar jūsų svetainės eilė.",
+      "text": "Matėte, kaip vyksta testas. Pradėkite savąjį per kelias minutes.",
+      "start": "Pradėti dabar",
+      "prices": "Žiūrėti kainas"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Viskas patikrinama.",
-        "text": "Prisijungimai, formos, puslapiai ir nustatymai. Kiekviena rasta problema dar kartą patikrinama prieš įtraukiant ją į ataskaitą."
+        "text": "Prisijungimai, formos, puslapiai ir nustatymai. Kiekviena rasta problema dar kartą patikrinama prieš įtraukiant ją į ataskaitą.",
+        "legend": "Rimtumas"
       },
       "advice": {
         "title": "Aiškūs patarimai.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Ataskaitos pavyzdys | hackmywebsite.ai",
-    "metaDescription": "Tikra hackmywebsite.ai ataskaita iš testo, atlikto su PixelDrop, testine programa, sukurta būti nesaugia. Kiekvienas radinys su įrodymu, rizika paprasta kalba ir sprendimu.",
+    "metaDescription": "Tikra hackmywebsite.ai ataskaita iš testo, atlikto su PixelDrop, testine programa, sukurta pagal gerai žinomus, naujausius pažeidžiamumus. Kiekvienas radinys su įrodymu, rizika paprasta kalba ir sprendimu.",
     "eyebrow": "Ataskaitos pavyzdys",
     "title": "{target} saugumo vertinimas",
     "date": "Data",
     "runTime": "Testo trukmė",
     "agents": "Agentai",
     "agentSteps": "Agentų žingsniai",
-    "disclaimer": "Tai tikra ataskaita, sutrumpinta internetui. Taikinys yra mūsų tyčia nesaugiai sukurta laboratorinė programa, todėl joje nėra tikrų klientų duomenų. Slaptažodžiai, žetonai ir veikiančios atakų eilutės tyčia praleisti.",
+    "disclaimer": "Tai tikra ataskaita, sutrumpinta internetui. Taikinys yra mūsų pačių laboratorinė programa, sukurta pagal gerai žinomus, naujausius pažeidžiamumus, kad parodytume, ką aptinka mūsų agentai. Joje nėra tikrų klientų duomenų. Slaptažodžiai, žetonai ir veikiančios atakų eilutės tyčia praleisti.",
     "verdict": "Išvada",
     "rawNote": "Agentai užfiksavo {raw} neapdorotus radinius. Dublikatai buvo sujungti, o kiekvienas teiginys patikrintas pagal įrodymus, todėl liko {total} ataskaitos punktai.",
     "findingsLabel": "Radiniai",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Pradėti vertinimą",
     "data": {
       "meta": {
-        "targetNote": "Failų dalijimosi programa, kurią tyčia sukūrėme nesaugią. Tik sintetiniai duomenys.",
+        "targetNote": "Failų dalijimosi programa, kurią sukūrėme pagal gerai žinomus, naujausius pažeidžiamumus. Tik sintetiniai duomenys.",
         "date": "2026 m. lapkričio 10 d.",
         "duration": "20 minučių"
       },

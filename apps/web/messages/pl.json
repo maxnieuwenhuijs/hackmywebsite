@@ -59,7 +59,15 @@
     "start": "Zacznij",
     "signIn": "Zaloguj się",
     "reportAbuse": "Zgłoś nadużycie",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "company": {
+      "company": "Firma",
+      "location": "Lokalizacja",
+      "place": "Almere, Holandia",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "vat": "VAT"
+    }
   },
   "siteHeader": {
     "sampleReport": "Przykładowy raport",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Każdy problem ma dowód.",
       "p1": "Przy każdym problemie widzisz, co zrobiliśmy, co się stało, dlaczego to ważne i jak to naprawić.",
-      "p2": "To prawdziwy raport z testu {target}, aplikacji testowej, którą celowo zbudowaliśmy jako niezabezpieczoną. Dane syntetyczne, prawdziwe ustalenia.",
+      "p2": "To prawdziwy raport z testu {target}, naszej własnej aplikacji testowej zbudowanej wokół znanych, niedawnych podatności. Dane syntetyczne, prawdziwe ustalenia.",
       "cta": "Przeczytaj przykładowy raport"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Tylko Ty możesz przeczytać swój raport.",
       "text": "Po zakończeniu testu raport jest blokowany Twoim własnym kluczem. Otrzymujesz kod e-mailem. Otwórz go na swoim koncie lub na innym urządzeniu z zestawem odzyskiwania. Nie możemy czytać przechowywanych raportów.",
-      "codeValue": "48 h",
-      "codeLabel": "kod",
-      "keyValue": "Twój klucz",
-      "keyLabel": "bez klucza głównego",
-      "atRestValue": "Szyfrogram",
-      "atRestLabel": "w spoczynku"
+      "codeValue": "Kod e-mailem",
+      "codeLabel": "Ważny 48 godzin",
+      "keyValue": "Twój własny klucz",
+      "keyLabel": "Nie mamy klucza zapasowego",
+      "atRestValue": "Przechowywany zaszyfrowany",
+      "atRestLabel": "Nikt poza Tobą nie może go przeczytać, nawet my"
     },
     "ownSites": {
       "title": "Testujemy tylko strony, które należą do Ciebie.",
@@ -1428,6 +1436,12 @@
       "text": "Wybierz pakiet, udowodnij, że strona jest Twoja, i otrzymaj jasny raport z poprawkami. Szybki skan kosztuje {price}.",
       "start": "Rozpocznij test",
       "talk": "Porozmawiaj z nami"
+    },
+    "cta": {
+      "title": "Teraz kolej na Twoją stronę.",
+      "text": "Wiesz już, jak przebiega test. Rozpocznij swój w kilka minut.",
+      "start": "Zacznij teraz",
+      "prices": "Zobacz ceny"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Wszystko jest sprawdzone.",
-        "text": "Logowania, formularze, strony i ustawienia. Każdy znaleziony problem sprawdzamy ponownie, zanim trafi do raportu."
+        "text": "Logowania, formularze, strony i ustawienia. Każdy znaleziony problem sprawdzamy ponownie, zanim trafi do raportu.",
+        "legend": "Poziom ważności"
       },
       "advice": {
         "title": "Jasne wskazówki.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Przykładowy raport | hackmywebsite.ai",
-    "metaDescription": "Prawdziwy raport hackmywebsite.ai z testu PixelDrop, aplikacji testowej zbudowanej jako niezabezpieczona. Każde ustalenie z dowodem, ryzykiem opisanym prostym językiem i poprawką.",
+    "metaDescription": "Prawdziwy raport hackmywebsite.ai z testu PixelDrop, aplikacji testowej zbudowanej wokół znanych, niedawnych podatności. Każde ustalenie z dowodem, ryzykiem opisanym prostym językiem i poprawką.",
     "eyebrow": "Przykładowy raport",
     "title": "Test bezpieczeństwa {target}",
     "date": "Data",
     "runTime": "Czas testu",
     "agents": "Agenci",
     "agentSteps": "Kroki agentów",
-    "disclaimer": "To prawdziwy raport, skrócony na potrzeby strony. Celem jest aplikacja laboratoryjna, którą zbudowaliśmy jako niezabezpieczoną, więc nie ma w nim prawdziwych danych klientów. Hasła, tokeny i działające ciągi ataku celowo pominięto.",
+    "disclaimer": "To prawdziwy raport, skrócony na potrzeby strony. Celem jest nasza własna aplikacja laboratoryjna, zbudowana wokół znanych, niedawnych podatności, aby pokazać, co wykrywają nasi agenci. Nie ma w niej prawdziwych danych klientów. Hasła, tokeny i działające ciągi ataku celowo pominięto.",
     "verdict": "Werdykt",
     "rawNote": "Agenci zapisali {raw} surowych ustaleń. Duplikaty połączono, a każde twierdzenie sprawdzono z dowodami, co dało {total} pozycji raportu.",
     "findingsLabel": "Ustalenia",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Rozpocznij test",
     "data": {
       "meta": {
-        "targetNote": "Aplikacja do udostępniania plików, którą celowo zbudowaliśmy jako niezabezpieczoną. Tylko dane syntetyczne.",
+        "targetNote": "Aplikacja do udostępniania plików, którą zbudowaliśmy wokół znanych, niedawnych podatności. Tylko dane syntetyczne.",
         "date": "10 listopada 2026",
         "duration": "20 minut"
       },

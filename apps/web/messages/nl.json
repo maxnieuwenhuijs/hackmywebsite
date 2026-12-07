@@ -59,7 +59,15 @@
     "start": "Starten",
     "signIn": "Inloggen",
     "reportAbuse": "Misbruik melden",
-    "contact": "Contact"
+    "contact": "Contact",
+    "company": {
+      "company": "Bedrijf",
+      "location": "Locatie",
+      "place": "Almere, Nederland",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "vat": "Btw"
+    }
   },
   "siteHeader": {
     "sampleReport": "Voorbeeldrapport",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Bij elk probleem zit bewijs.",
       "p1": "Per probleem zie je wat we deden, wat er gebeurde, waarom het ertoe doet en hoe je het oplost.",
-      "p2": "Dit is een echt rapport van een test op {target}, een testapp die we expres onveilig hebben gebouwd. Nepgegevens, echte bevindingen.",
+      "p2": "Dit is een echt rapport van een test op {target}, onze eigen testapp, gebouwd rond bekende, recente kwetsbaarheden. Nepgegevens, echte bevindingen.",
       "cta": "Lees het voorbeeldrapport"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Alleen jij kunt je rapport lezen.",
       "text": "Als de test klaar is, wordt je rapport vergrendeld met je eigen sleutel. Je krijgt een code per e-mail. Open het in je account, of op een ander apparaat met je herstelkit. Wij kunnen opgeslagen rapporten niet lezen.",
-      "codeValue": "48u",
-      "codeLabel": "code",
-      "keyValue": "Jouw sleutel",
-      "keyLabel": "geen hoofdsleutel",
-      "atRestValue": "Versleuteld",
-      "atRestLabel": "in opslag"
+      "codeValue": "Een code per e-mail",
+      "codeLabel": "48 uur geldig",
+      "keyValue": "Je eigen sleutel",
+      "keyLabel": "Bij ons ligt geen reservesleutel",
+      "atRestValue": "Versleuteld bewaard",
+      "atRestLabel": "Niemand kan het lezen behalve jij, ook wij niet"
     },
     "ownSites": {
       "title": "We testen alleen sites die van jou zijn.",
@@ -1428,6 +1436,12 @@
       "text": "Kies een pakket, laat zien dat de site van jou is, en krijg een helder rapport met oplossingen. Een Snelle scan kost {price}.",
       "start": "Start je test",
       "talk": "Neem contact op"
+    },
+    "cta": {
+      "title": "Nu is jouw site aan de beurt.",
+      "text": "Je hebt gezien hoe een test verloopt. Start de jouwe in een paar minuten.",
+      "start": "Start nu",
+      "prices": "Bekijk prijzen"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Alles wordt gecontroleerd.",
-        "text": "Inlogpagina’s, formulieren, pagina’s en instellingen. Elk probleem dat we vinden, controleren we opnieuw voordat het in je rapport komt."
+        "text": "Inlogpagina’s, formulieren, pagina’s en instellingen. Elk probleem dat we vinden, controleren we opnieuw voordat het in je rapport komt.",
+        "legend": "Ernst"
       },
       "advice": {
         "title": "Duidelijk advies.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Voorbeeldrapport | hackmywebsite.ai",
-    "metaDescription": "Een echt rapport van hackmywebsite.ai van een test op PixelDrop, een testapp die expres onveilig is gebouwd. Elke bevinding met bewijs, het risico in gewone taal en de oplossing.",
+    "metaDescription": "Een echt rapport van hackmywebsite.ai van een test op PixelDrop, een testapp gebouwd rond bekende, recente kwetsbaarheden. Elke bevinding met bewijs, het risico in gewone taal en de oplossing.",
     "eyebrow": "Voorbeeldrapport",
     "title": "Beveiligingstest van {target}",
     "date": "Datum",
     "runTime": "Duur",
     "agents": "Agents",
     "agentSteps": "Stappen van agents",
-    "disclaimer": "Dit is een echt rapport, ingekort voor het web. Het doel is een testapp die we expres onveilig hebben gebouwd, dus er staan geen echte klantgegevens in. Wachtwoorden, tokens en werkende aanvalscode zijn bewust weggelaten.",
+    "disclaimer": "Dit is een echt rapport, ingekort voor het web. Het doel is onze eigen testapp, gebouwd rond bekende, recente kwetsbaarheden om te laten zien wat onze agents boven water halen. Er staan geen echte klantgegevens in. Wachtwoorden, tokens en werkende aanvalscode zijn bewust weggelaten.",
     "verdict": "Oordeel",
     "rawNote": "De agents legden {raw} ruwe bevindingen vast. Dubbele zijn samengevoegd en elke bewering is getoetst aan het bewijs. Daarna bleven er {total} punten voor het rapport over.",
     "findingsLabel": "Bevindingen",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Start een test",
     "data": {
       "meta": {
-        "targetNote": "Een app voor bestandsdeling die we expres onveilig hebben gebouwd. Alleen nepgegevens.",
+        "targetNote": "Een app voor bestandsdeling die we hebben gebouwd rond bekende, recente kwetsbaarheden. Alleen nepgegevens.",
         "date": "10 november 2026",
         "duration": "20 minuten"
       },

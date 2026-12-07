@@ -11,6 +11,7 @@ import type { PackageTier } from "@/lib/packages";
 import { SwarmRoles } from "@/components/swarm-roles";
 import { ReviewMarquee } from "@/components/review-marquee";
 import { ScrollFilm } from "@/components/scroll-film";
+import { ScrollScene } from "@/components/scroll-scene";
 import {
   SAMPLE_FINDINGS,
   SAMPLE_META,
@@ -53,6 +54,31 @@ type T = Translate;
 function priceIn(f: Formatters, cents: number): string {
   if (f.locale === "en") return formatPrice(cents);
   return f.number(cents / 100, { style: "currency", currency: "EUR", minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 });
+}
+
+const QUIET_LINK = "group inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900";
+
+/**
+ * The same way in from every section: one button to the start of a test, with at most one quieter
+ * link. The link comes first and the button last, where a left-to-right reader ends up.
+ */
+function Cta({ label, dark, className = "", children }: { label: string; dark?: boolean; className?: string; children?: ReactNode }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-x-8 gap-y-4 ${className}`}>
+      {children}
+      <Link
+        href="/start"
+        className={`group inline-flex items-center gap-2 rounded-[2px] px-5 py-3 text-sm font-medium transition-colors ${
+          dark
+            ? "bg-linear-to-r from-white to-blue-100 text-slate-900 hover:to-blue-200"
+            : "bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-[0_10px_24px_-14px_rgba(37,99,235,0.55)] hover:from-blue-700 hover:to-blue-600"
+        }`}
+      >
+        {label}
+        <Icon name="arrow_forward" size={18} className="transition-transform group-hover:translate-x-0.5" />
+      </Link>
+    </div>
+  );
 }
 
 function SampleReportPreview({ t, ts }: { t: T; ts: T }) {
@@ -132,6 +158,7 @@ export default async function HomePage() {
     deep: usually("DEEP"),
   };
   const caption = (key: string) => ({ title: tf.t(`captions.${key}.title`), text: tf.t(`captions.${key}.text`) });
+  const start = t("cta.start");
   return (
     <main>
       <SiteHeader />
@@ -171,51 +198,70 @@ export default async function HomePage() {
       </section>
 
       <ClientMessages namespaces={["scrollFilm"]}>
-        <ScrollFilm
+        <ScrollScene
           id="how"
-          clip="journey"
-          mobileClip="journey-mobile"
-          frames={678}
           heightVh={1000}
           captions={[
+            { from: 0.01, to: 0.08, anchor: "screen", side: "right", line: 14, ...caption("website") },
+            { from: 0.125, to: 0.19, anchor: "swarm", side: "right", line: 10, ...caption("test") },
+            { from: 0.23, to: 0.38, anchor: "beam", side: "left", line: 8, ...caption("us") },
+            { from: 0.46, to: 0.515, anchor: "node", side: "right", line: 12, ...caption("hosted") },
+            { from: 0.585, to: 0.66, anchor: "rack", side: "right", line: 8, ...caption("own") },
             {
-              from: 0.01, to: 0.08, dot: [49, 47], dotEnd: [50, 45], line: 5, side: "right", tone: "light",
-              ...caption("website"),
-            },
-            {
-              from: 0.11, to: 0.19, dot: [51, 50], line: 10, side: "right", tone: "dark",
-              ...caption("test"),
-              
-            },
-            {
-              from: 0.23, to: 0.38, dot: [45, 76], line: 8, side: "left", tone: "dark",
-              ...caption("us"),
-            },
-            {
-              from: 0.46, to: 0.515, dot: [73, 30], line: 3, side: "right", tone: "dark",
-              ...caption("hosted"),
-            },
-            {
-              from: 0.56, to: 0.66, dot: [55, 52], dotEnd: [58, 46], line: 8, side: "right", tone: "light",
-              ...caption("own"),
-              
-            },
-            {
-              from: 0.7, to: 0.8, dot: [73, 58], line: 3, side: "right", tone: "light",
+              from: 0.7, to: 0.8, anchor: "panel", side: "right", line: 5,
               ...caption("checked"),
+              itemsTitle: tf.t("captions.checked.legend"),
               items: (["critical", "high", "medium", "low"] as const).map((key) => ({ label: t(`severity.${key}`), dot: SEVERITY_STYLE[key].dot })),
             },
-            {
-              from: 0.83, to: 0.9, dot: [62, 62], line: 6, side: "right", tone: "light",
-              ...caption("advice"),
-            },
-            {
-              from: 0.9, to: 0.965, dot: [66, 45], line: 6, side: "right", tone: "light",
-              ...caption("read"),
-            },
+            { from: 0.83, to: 0.885, anchor: "sheets", side: "right", line: 6, ...caption("advice") },
+            { from: 0.915, to: 0.965, anchor: "lock", side: "right", line: 18, wash: 0, ...caption("read") },
           ]}
+          fallback={
+            <ScrollFilm
+              id="how"
+              clip="journey"
+              mobileClip="journey-mobile"
+              frames={678}
+              heightVh={1000}
+              captions={[
+                { from: 0.01, to: 0.08, dot: [49, 47], dotEnd: [50, 45], line: 5, side: "right", tone: "light", ...caption("website") },
+                { from: 0.11, to: 0.19, dot: [51, 50], line: 10, side: "right", tone: "dark", ...caption("test") },
+                { from: 0.23, to: 0.38, dot: [45, 76], line: 8, side: "left", tone: "dark", ...caption("us") },
+                { from: 0.46, to: 0.515, dot: [73, 30], line: 3, side: "right", tone: "dark", ...caption("hosted") },
+                { from: 0.56, to: 0.66, dot: [55, 52], dotEnd: [58, 46], line: 8, side: "right", tone: "light", ...caption("own") },
+                {
+                  from: 0.7, to: 0.8, dot: [73, 58], line: 3, side: "right", tone: "light",
+                  ...caption("checked"),
+                  items: (["critical", "high", "medium", "low"] as const).map((key) => ({ label: t(`severity.${key}`), dot: SEVERITY_STYLE[key].dot })),
+                },
+                { from: 0.83, to: 0.9, dot: [62, 62], line: 6, side: "right", tone: "light", ...caption("advice") },
+                { from: 0.9, to: 0.965, dot: [66, 45], line: 6, side: "right", tone: "light", ...caption("read") },
+              ]}
+            />
+          }
         />
       </ClientMessages>
+
+      {/* Straight after the film: whoever has seen enough can start here. Same ground as the film's last frame. */}
+      <section className="relative flex min-h-[70svh] flex-col items-center justify-center overflow-hidden border-b border-slate-200 bg-slate-50 py-28 text-center sm:py-36">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl" />
+        <div className="relative mx-auto flex max-w-2xl flex-col items-center px-6">
+          <Reveal>
+            <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{t("cta.title")}</h2>
+            <p className="mx-auto mt-6 max-w-md text-base leading-7 text-slate-600">
+              {t("cta.text")}
+            </p>
+          </Reveal>
+          <Reveal delay={80}>
+            <Cta label={start} className="mt-10 justify-center">
+              <a className={QUIET_LINK} href="#pricing">
+                {t("cta.prices")}
+                <Icon name="arrow_downward" size={18} className="text-blue-700 transition-transform group-hover:translate-y-0.5" />
+              </a>
+            </Cta>
+          </Reveal>
+        </div>
+      </section>
 
       <section className="flex min-h-[90svh] flex-col justify-center border-b border-slate-200 bg-slate-50 py-28 sm:py-36">
         <div className="mx-auto grid max-w-6xl gap-16 px-6 lg:grid-cols-[1fr_1fr] lg:items-start">
@@ -234,6 +280,7 @@ export default async function HomePage() {
                 {t("side.p3")}
               </p>
             </div>
+            <Cta label={start} className="mt-8" />
           </Reveal>
           <div className="grid gap-4">
             {promises.map((item, index) => (
@@ -276,6 +323,9 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+          <Reveal delay={steps.length * 70}>
+            <Cta label={start} className="mt-12" />
+          </Reveal>
         </div>
       </section>
 
@@ -295,6 +345,14 @@ export default async function HomePage() {
             <ClientMessages namespaces={["swarmRoles"]}>
               <SwarmRoles />
             </ClientMessages>
+          </Reveal>
+          <Reveal delay={120}>
+            <Cta label={start} className="mt-12">
+              <Link className={QUIET_LINK} href="/sample-report">
+                {t("evidence.cta")}
+                <Icon name="arrow_forward" size={18} className="text-blue-700 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </Cta>
           </Reveal>
         </div>
       </section>
@@ -416,21 +474,27 @@ export default async function HomePage() {
               <p className="mt-6 max-w-lg text-base leading-7 text-slate-400">
                 {t("sealed.text")}
               </p>
+              <Cta label={start} dark className="mt-8" />
             </Reveal>
             <Reveal delay={100}>
-              <div className="grid gap-4 sm:grid-cols-3">
+              {/* Three plain facts, one under the other: how you get in, whose key it is, how it is kept. */}
+              <ul className="divide-y divide-slate-700/70 rounded-[2px] border border-slate-700/70 bg-white/[0.03]">
                 {[
-                  ["schedule", t("sealed.codeValue"), t("sealed.codeLabel")],
+                  ["mail", t("sealed.codeValue"), t("sealed.codeLabel")],
                   ["key", t("sealed.keyValue"), t("sealed.keyLabel")],
-                  ["visibility_off", t("sealed.atRestValue"), t("sealed.atRestLabel")],
-                ].map(([icon, value, label]) => (
-                  <div key={icon} className="rounded-[2px] border border-slate-700 p-5">
-                    <Icon name={icon} size={20} className="text-slate-500" />
-                    <p className="mt-6 font-mono text-lg">{value}</p>
-                    <p className="mt-1 text-xs text-slate-500">{label}</p>
-                  </div>
+                  ["lock", t("sealed.atRestValue"), t("sealed.atRestLabel")],
+                ].map(([icon, title, line]) => (
+                  <li key={icon} className="flex items-center gap-5 p-6">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-slate-700 bg-slate-800 text-blue-300">
+                      <Icon name={icon} size={20} />
+                    </span>
+                    <div>
+                      <p className="text-base font-semibold text-white">{title}</p>
+                      <p className="mt-1 text-sm leading-6 text-slate-400">{line}</p>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </Reveal>
           </div>
         </div>
@@ -457,6 +521,9 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+          <Reveal delay={ownership.length * 60}>
+            <Cta label={start} className="mt-12" />
+          </Reveal>
         </div>
       </section>
 
@@ -474,6 +541,7 @@ export default async function HomePage() {
               <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-blue-500" />{t("live.b2")}</li>
               <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-blue-500" />{t("live.b3")}</li>
             </ul>
+            <Cta label={start} className="mt-10" />
           </Reveal>
           <Reveal delay={100}>
             <div className="rounded-[2px] border border-slate-200 bg-white p-6 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.25)]">
@@ -538,6 +606,9 @@ export default async function HomePage() {
             <ReviewMarquee />
           </ClientMessages>
         </div>
+        <Reveal>
+          <Cta label={start} className="mt-14 justify-center px-6" />
+        </Reveal>
       </section>
 
       <section id="faq" className="flex min-h-[90svh] flex-col justify-center border-b border-slate-200 bg-white py-28 sm:py-36">
@@ -562,6 +633,13 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <Cta label={start} className="mt-12">
+              <a className={QUIET_LINK} href="mailto:hello@hackmywebsite.ai">
+                {t("final.talk")}
+              </a>
+            </Cta>
+          </Reveal>
         </div>
       </section>
 

@@ -59,7 +59,15 @@
     "start": "Aloita",
     "signIn": "Kirjaudu",
     "reportAbuse": "Ilmoita väärinkäytöstä",
-    "contact": "Yhteystiedot"
+    "contact": "Yhteystiedot",
+    "company": {
+      "company": "Yritys",
+      "location": "Sijainti",
+      "place": "Almere, Alankomaat",
+      "email": "Sähköposti",
+      "phone": "Puhelin",
+      "vat": "ALV"
+    }
   },
   "siteHeader": {
     "sampleReport": "Esimerkkiraportti",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Jokaisella ongelmalla on todiste.",
       "p1": "Jokaisesta ongelmasta näet, mitä teimme, mitä tapahtui, miksi sillä on merkitystä ja miten sen voi korjata.",
-      "p2": "Tämä on oikea raportti ajosta kohteeseen {target}, testisovellukseen, jonka teimme tarkoituksella turvattomaksi. Keinotekoista dataa, oikeita havaintoja.",
+      "p2": "Tämä on oikea raportti ajosta kohteeseen {target}, omaan testisovellukseemme, joka on rakennettu tunnettujen, tuoreiden haavoittuvuuksien ympärille. Keinotekoista dataa, oikeita havaintoja.",
       "cta": "Lue esimerkkiraportti"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Vain sinä voit lukea raporttisi.",
       "text": "Kun testi on valmis, raporttisi lukitaan omalla avaimellasi. Saat koodin sähköpostilla. Avaa se tililläsi tai toisella laitteella palautuspaketillasi. Emme voi lukea tallennettuja raportteja.",
-      "codeValue": "48 h",
-      "codeLabel": "koodi",
-      "keyValue": "Sinun avaimesi",
-      "keyLabel": "ei pääavainta",
-      "atRestValue": "Salattu",
-      "atRestLabel": "tallennettuna"
+      "codeValue": "Koodi sähköpostiin",
+      "codeLabel": "Voimassa 48 tuntia",
+      "keyValue": "Oma avaimesi",
+      "keyLabel": "Meillä ei ole vara-avainta",
+      "atRestValue": "Tallennettu salattuna",
+      "atRestLabel": "Kukaan muu kuin sinä ei voi lukea sitä, emme mekään"
     },
     "ownSites": {
       "title": "Testaamme vain sivustoja, jotka ovat sinun.",
@@ -1428,6 +1436,12 @@
       "text": "Valitse paketti, todista sivusto omaksesi ja saat selkeän raportin korjauksineen. Pikaskannaus maksaa {price}.",
       "start": "Aloita testisi",
       "talk": "Ota yhteyttä"
+    },
+    "cta": {
+      "title": "Nyt on sivustosi vuoro.",
+      "text": "Näit, miten testi etenee. Aloita omasi muutamassa minuutissa.",
+      "start": "Aloita nyt",
+      "prices": "Katso hinnat"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Kaikki tarkistetaan.",
-        "text": "Kirjautumiset, lomakkeet, sivut ja asetukset. Jokainen löytämämme ongelma tarkistetaan uudelleen ennen kuin se päätyy raporttiisi."
+        "text": "Kirjautumiset, lomakkeet, sivut ja asetukset. Jokainen löytämämme ongelma tarkistetaan uudelleen ennen kuin se päätyy raporttiisi.",
+        "legend": "Vakavuus"
       },
       "advice": {
         "title": "Selkeät neuvot.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Esimerkkiraportti | hackmywebsite.ai",
-    "metaDescription": "Oikea hackmywebsite.ai-raportti ajosta PixelDropia vastaan, testisovellusta, joka on tehty turvattomaksi. Jokainen havainto todisteineen, riski selkokielellä ja korjaus.",
+    "metaDescription": "Oikea hackmywebsite.ai-raportti ajosta PixelDropia vastaan. Se on testisovellus, joka on rakennettu tunnettujen, tuoreiden haavoittuvuuksien ympärille. Jokainen havainto todisteineen, riski selkokielellä ja korjaus.",
     "eyebrow": "Esimerkkiraportti",
     "title": "Kohteen {target} tietoturva-arviointi",
     "date": "Päivämäärä",
     "runTime": "Kesto",
     "agents": "Agentit",
     "agentSteps": "Agenttien vaiheet",
-    "disclaimer": "Tämä on oikea raportti, lyhennetty verkkoa varten. Kohde on laboratoriosovellus, jonka teimme turvattomaksi, joten siinä ei ole oikeiden asiakkaiden tietoja. Salasanat, tunnisteet ja toimivat hyökkäysmerkkijonot on jätetty pois tarkoituksella.",
+    "disclaimer": "Tämä on oikea raportti, lyhennetty verkkoa varten. Kohde on oma laboratoriosovelluksemme, joka on rakennettu tunnettujen, tuoreiden haavoittuvuuksien ympärille näyttämään, mitä agenttimme löytävät. Siinä ei ole oikeiden asiakkaiden tietoja. Salasanat, tunnisteet ja toimivat hyökkäysmerkkijonot on jätetty pois tarkoituksella.",
     "verdict": "Arvio",
     "rawNote": "Agentit kirjasivat {raw} raakahavaintoa. Kaksoiskappaleet yhdistettiin ja jokainen väite tarkistettiin todisteita vasten, jolloin jäljelle jäi {total} raporttikohtaa.",
     "findingsLabel": "Havainnot",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Aloita arviointi",
     "data": {
       "meta": {
-        "targetNote": "Tiedostonjakosovellus, jonka teimme tarkoituksella turvattomaksi. Vain keinotekoista dataa.",
+        "targetNote": "Tiedostonjakosovellus, jonka rakensimme tunnettujen, tuoreiden haavoittuvuuksien ympärille. Vain keinotekoista dataa.",
         "date": "10. marraskuuta 2026",
         "duration": "20 minuuttia"
       },

@@ -59,7 +59,15 @@
     "start": "Začni",
     "signIn": "Prijava",
     "reportAbuse": "Prijavite zlorabo",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "company": {
+      "company": "Podjetje",
+      "location": "Lokacija",
+      "place": "Almere, Nizozemska",
+      "email": "E-pošta",
+      "phone": "Telefon",
+      "vat": "ID za DDV"
+    }
   },
   "siteHeader": {
     "sampleReport": "Vzorčno poročilo",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Vsaka težava ima dokaz.",
       "p1": "Za vsako težavo vidite, kaj smo naredili, kaj se je zgodilo, zakaj je pomembno in kako jo odpraviti.",
-      "p2": "To je pravo poročilo testa na {target}, testni aplikaciji, ki smo jo namenoma naredili nevarno. Umetni podatki, prave ugotovitve.",
+      "p2": "To je pravo poročilo testa na {target}, naši lastni testni aplikaciji, zgrajeni okoli znanih, nedavnih ranljivosti. Umetni podatki, prave ugotovitve.",
       "cta": "Preberite vzorčno poročilo"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Poročilo lahko preberete samo vi.",
       "text": "Ko je test končan, se vaše poročilo zaklene z vašim lastnim ključem. Po e-pošti dobite kodo. Odprite ga v svojem računu ali na drugi napravi s kompletom za obnovitev. Shranjenih poročil ne moremo prebrati.",
-      "codeValue": "48 ur",
-      "codeLabel": "koda",
-      "keyValue": "Vaš ključ",
-      "keyLabel": "brez glavnega ključa",
-      "atRestValue": "Šifrirano",
-      "atRestLabel": "v hrambi"
+      "codeValue": "Koda po e-pošti",
+      "codeLabel": "Velja 48 ur",
+      "keyValue": "Vaš lastni ključ",
+      "keyLabel": "Rezervnega ključa nimamo",
+      "atRestValue": "Shranjeno šifrirano",
+      "atRestLabel": "Nihče ga ne more prebrati razen vas, niti mi"
     },
     "ownSites": {
       "title": "Testiramo samo spletna mesta, ki so vaša.",
@@ -1428,6 +1436,12 @@
       "text": "Izberite paket, dokažite, da je spletno mesto vaše, in dobite jasno poročilo z rešitvami. Hitri pregled stane {price}.",
       "start": "Začnite test",
       "talk": "Pišite nam"
+    },
+    "cta": {
+      "title": "Zdaj je na vrsti vaše spletno mesto.",
+      "text": "Videli ste, kako poteka test. Svojega začnite v nekaj minutah.",
+      "start": "Začnite zdaj",
+      "prices": "Oglejte si cene"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Vse je preverjeno.",
-        "text": "Prijave, obrazci, strani in nastavitve. Vsako najdeno težavo ponovno preverimo, preden pride v poročilo."
+        "text": "Prijave, obrazci, strani in nastavitve. Vsako najdeno težavo ponovno preverimo, preden pride v poročilo.",
+        "legend": "Resnost"
       },
       "advice": {
         "title": "Jasni nasveti.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Vzorčno poročilo | hackmywebsite.ai",
-    "metaDescription": "Pravo poročilo hackmywebsite.ai iz zagona proti PixelDrop, testni aplikaciji, ki je namenoma nevarna. Vsaka ugotovitev z dokazom, tveganjem v preprostem jeziku in popravkom.",
+    "metaDescription": "Pravo poročilo hackmywebsite.ai iz zagona proti PixelDrop, testni aplikaciji, zgrajeni okoli znanih, nedavnih ranljivosti. Vsaka ugotovitev z dokazom, tveganjem v preprostem jeziku in popravkom.",
     "eyebrow": "Vzorčno poročilo",
     "title": "Varnostno preverjanje: {target}",
     "date": "Datum",
     "runTime": "Trajanje",
     "agents": "Agenti",
     "agentSteps": "Koraki agentov",
-    "disclaimer": "To je pravo poročilo, skrajšano za splet. Cilj je laboratorijska aplikacija, ki smo jo namenoma naredili nevarno, zato v njej ni pravih podatkov strank. Gesla, žetoni in delujoči napadalni nizi so namenoma izpuščeni.",
+    "disclaimer": "To je pravo poročilo, skrajšano za splet. Cilj je naša lastna laboratorijska aplikacija, zgrajena okoli znanih, nedavnih ranljivosti, da pokažemo, kaj odkrijejo naši agenti. V njej ni pravih podatkov strank. Gesla, žetoni in delujoči napadalni nizi so namenoma izpuščeni.",
     "verdict": "Ocena",
     "rawNote": "Agenti so zabeležili {raw} surovih ugotovitev. Podvojene smo združili in vsako trditev preverili glede na dokaze, kar je dalo {total} postavk v poročilu.",
     "findingsLabel": "Ugotovitve",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Začnite preverjanje",
     "data": {
       "meta": {
-        "targetNote": "Aplikacija za deljenje datotek, ki smo jo namenoma naredili nevarno. Samo sintetični podatki.",
+        "targetNote": "Aplikacija za deljenje datotek, ki smo jo zgradili okoli znanih, nedavnih ranljivosti. Samo sintetični podatki.",
         "date": "10. november 2026",
         "duration": "20 minut"
       },

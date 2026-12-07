@@ -59,7 +59,15 @@
     "start": "Starten",
     "signIn": "Anmelden",
     "reportAbuse": "Missbrauch melden",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "company": {
+      "company": "Unternehmen",
+      "location": "Standort",
+      "place": "Almere, Niederlande",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "vat": "USt-IdNr."
+    }
   },
   "siteHeader": {
     "sampleReport": "Beispielbericht",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Zu jedem Problem gibt es einen Beweis.",
       "p1": "Zu jedem Problem sehen Sie, was wir getan haben, was passiert ist, warum es wichtig ist und wie Sie es beheben.",
-      "p2": "Dies ist ein echter Bericht aus einem Lauf gegen {target}, eine Test-App, die wir absichtlich unsicher gebaut haben. Synthetische Daten, echte Befunde.",
+      "p2": "Dies ist ein echter Bericht aus einem Lauf gegen {target}, unsere eigene Test-App, gebaut rund um bekannte, aktuelle Schwachstellen. Synthetische Daten, echte Befunde.",
       "cta": "Beispielbericht lesen"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Nur Sie können Ihren Bericht lesen.",
       "text": "Wenn der Test fertig ist, wird Ihr Bericht mit Ihrem eigenen Schlüssel verschlossen. Sie erhalten einen Code per E-Mail. Öffnen Sie ihn in Ihrem Konto oder auf einem anderen Gerät mit Ihrem Wiederherstellungspaket. Gespeicherte Berichte können wir nicht lesen.",
-      "codeValue": "48 Std.",
-      "codeLabel": "Code",
-      "keyValue": "Ihr Schlüssel",
-      "keyLabel": "kein Generalschlüssel",
-      "atRestValue": "Verschlüsselt",
-      "atRestLabel": "im Speicher"
+      "codeValue": "Ein Code per E-Mail",
+      "codeLabel": "48 Stunden gültig",
+      "keyValue": "Ihr eigener Schlüssel",
+      "keyLabel": "Wir haben keinen Zweitschlüssel",
+      "atRestValue": "Verschlüsselt gespeichert",
+      "atRestLabel": "Niemand kann ihn lesen außer Ihnen, auch wir nicht"
     },
     "ownSites": {
       "title": "Wir testen nur Websites, die Ihnen gehören.",
@@ -1428,6 +1436,12 @@
       "text": "Wählen Sie ein Paket, zeigen Sie, dass die Website Ihnen gehört, und erhalten Sie einen klaren Bericht mit Lösungen. Ein Schnellscan kostet {price}.",
       "start": "Test starten",
       "talk": "Sprechen Sie mit uns"
+    },
+    "cta": {
+      "title": "Jetzt ist Ihre Website dran.",
+      "text": "Sie haben gesehen, wie ein Test abläuft. Starten Sie Ihren in wenigen Minuten.",
+      "start": "Jetzt starten",
+      "prices": "Preise ansehen"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Alles wird geprüft.",
-        "text": "Logins, Formulare, Seiten und Einstellungen. Jedes gefundene Problem wird erneut geprüft, bevor es in Ihren Bericht kommt."
+        "text": "Logins, Formulare, Seiten und Einstellungen. Jedes gefundene Problem wird erneut geprüft, bevor es in Ihren Bericht kommt.",
+        "legend": "Schweregrad"
       },
       "advice": {
         "title": "Klare Hinweise.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Beispielbericht | hackmywebsite.ai",
-    "metaDescription": "Ein echter Bericht von hackmywebsite.ai aus einem Lauf gegen PixelDrop, eine absichtlich unsicher gebaute Test-App. Jeder Befund mit Beweis, verständlichem Risiko und Lösung.",
+    "metaDescription": "Ein echter Bericht von hackmywebsite.ai aus einem Lauf gegen PixelDrop, eine rund um bekannte, aktuelle Schwachstellen gebaute Test-App. Jeder Befund mit Beweis, verständlichem Risiko und Lösung.",
     "eyebrow": "Beispielbericht",
     "title": "Sicherheitsprüfung von {target}",
     "date": "Datum",
     "runTime": "Laufzeit",
     "agents": "Agenten",
     "agentSteps": "Agentenschritte",
-    "disclaimer": "Dies ist ein echter Bericht, gekürzt für das Web. Das Ziel ist eine Labor-App, die wir absichtlich unsicher gebaut haben, daher enthält sie keine echten Kundendaten. Passwörter, Tokens und funktionierende Angriffsstrings sind absichtlich weggelassen.",
+    "disclaimer": "Dies ist ein echter Bericht, gekürzt für das Web. Das Ziel ist unsere eigene Labor-App, gebaut rund um bekannte, aktuelle Schwachstellen, um zu zeigen, was unsere Agenten aufdecken. Sie enthält keine echten Kundendaten. Passwörter, Tokens und funktionierende Angriffsstrings sind absichtlich weggelassen.",
     "verdict": "Urteil",
     "rawNote": "Die Agenten haben {raw} Rohbefunde protokolliert. Duplikate wurden zusammengeführt und jede Aussage gegen die Nachweise geprüft, sodass {total} Berichtspunkte übrig blieben.",
     "findingsLabel": "Befunde",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Prüfung starten",
     "data": {
       "meta": {
-        "targetNote": "Eine Filesharing-App, die wir absichtlich unsicher gebaut haben. Nur synthetische Daten.",
+        "targetNote": "Eine Filesharing-App, die wir rund um bekannte, aktuelle Schwachstellen gebaut haben. Nur synthetische Daten.",
         "date": "10. November 2026",
         "duration": "20 Minuten"
       },

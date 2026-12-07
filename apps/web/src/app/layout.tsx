@@ -7,6 +7,17 @@ import { messagesFor } from "@/i18n/messages";
 import { GLOBAL_CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
 import { getLocale, getT } from "@/i18n/server";
 
+// The company behind the site, shown in the footer. Only the company itself is Nerd B.V.; the email address is the
+// site's own. Only the place name is translated ("location" has no value here).
+const COMPANY: { key: "company" | "location" | "email" | "phone" | "kvk" | "vat"; value?: string; href?: string }[] = [
+  { key: "company", value: "Nerd B.V.", href: "https://nerd.nl/" },
+  { key: "location" },
+  { key: "email", value: "info@hackmywebsite.ai", href: "mailto:info@hackmywebsite.ai" },
+  { key: "phone", value: "(+31) 6 10 71 26 55", href: "tel:+31610712655" },
+  { key: "kvk", value: "97323284" },
+  { key: "vat", value: "NL864514888B01" },
+];
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT("meta");
   return {
@@ -67,6 +78,25 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 {t("contact")}
               </a>
             </div>
+          </div>
+          {/* Who is behind the site: the company's registered details, as on nerd.nl. */}
+          <div className="border-t border-slate-100">
+            <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-8 gap-y-5 px-6 py-8 text-xs sm:grid-cols-3 lg:grid-cols-6">
+              {COMPANY.map(({ key, value, href }) => (
+                <div key={key}>
+                  <dt className="font-semibold uppercase tracking-[0.06em] text-slate-400">{key === "kvk" ? "KvK" : t(`company.${key}`)}</dt>
+                  <dd className="mt-1.5 text-slate-600">
+                    {href ? (
+                      <a className="hover:text-slate-900" href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+                        {value ?? t("company.place")}
+                      </a>
+                    ) : (
+                      value ?? t("company.place")
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </footer>
       </body>

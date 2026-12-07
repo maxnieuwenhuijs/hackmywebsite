@@ -59,7 +59,15 @@
     "start": "Empezar",
     "signIn": "Iniciar sesión",
     "reportAbuse": "Denunciar un abuso",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "company": {
+      "company": "Empresa",
+      "location": "Ubicación",
+      "place": "Almere, Países Bajos",
+      "email": "Correo",
+      "phone": "Teléfono",
+      "vat": "IVA"
+    }
   },
   "siteHeader": {
     "sampleReport": "Informe de ejemplo",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Cada problema viene con pruebas.",
       "p1": "Para cada problema ves qué hicimos, qué pasó, por qué importa y cómo solucionarlo.",
-      "p2": "Este es un informe real de una prueba contra {target}, una aplicación de prueba que hicimos insegura a propósito. Datos sintéticos, hallazgos reales.",
+      "p2": "Este es un informe real de una prueba contra {target}, nuestra propia aplicación de prueba, construida en torno a vulnerabilidades conocidas y recientes. Datos sintéticos, hallazgos reales.",
       "cta": "Leer el informe de ejemplo"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Solo tú puedes leer tu informe.",
       "text": "Cuando termina la prueba, tu informe se bloquea con tu propia clave. Recibes un código por correo. Ábrelo en tu cuenta, o en otro dispositivo con tu kit de recuperación. No podemos leer los informes guardados.",
-      "codeValue": "48 h",
-      "codeLabel": "código",
-      "keyValue": "Tu clave",
-      "keyLabel": "sin llave maestra",
-      "atRestValue": "Cifrado",
-      "atRestLabel": "en reposo"
+      "codeValue": "Un código por correo",
+      "codeLabel": "Válido durante 48 horas",
+      "keyValue": "Tu propia clave",
+      "keyLabel": "No tenemos una clave de repuesto",
+      "atRestValue": "Guardado cifrado",
+      "atRestLabel": "Nadie puede leerlo excepto tú, ni siquiera nosotros"
     },
     "ownSites": {
       "title": "Solo probamos sitios que son tuyos.",
@@ -1428,6 +1436,12 @@
       "text": "Elige un paquete, demuestra que el sitio es tuyo y recibe un informe claro con soluciones. Un Análisis rápido cuesta {price}.",
       "start": "Empieza tu prueba",
       "talk": "Habla con nosotros"
+    },
+    "cta": {
+      "title": "Ahora le toca a tu sitio.",
+      "text": "Ya has visto cómo va una prueba. Empieza la tuya en unos minutos.",
+      "start": "Empieza ahora",
+      "prices": "Ver precios"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Se revisa todo.",
-        "text": "Inicios de sesión, formularios, páginas y configuración. Cada problema que encontramos se vuelve a comprobar antes de entrar en tu informe."
+        "text": "Inicios de sesión, formularios, páginas y configuración. Cada problema que encontramos se vuelve a comprobar antes de entrar en tu informe.",
+        "legend": "Gravedad"
       },
       "advice": {
         "title": "Consejos claros.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Informe de ejemplo | hackmywebsite.ai",
-    "metaDescription": "Un informe real de hackmywebsite.ai de una prueba contra PixelDrop, una aplicación de prueba hecha para ser insegura. Cada hallazgo con pruebas, el riesgo explicado con claridad y la solución.",
+    "metaDescription": "Un informe real de hackmywebsite.ai de una prueba contra PixelDrop, una aplicación de prueba construida en torno a vulnerabilidades conocidas y recientes. Cada hallazgo con pruebas, el riesgo explicado con claridad y la solución.",
     "eyebrow": "Informe de ejemplo",
     "title": "Evaluación de seguridad de {target}",
     "date": "Fecha",
     "runTime": "Duración",
     "agents": "Agentes",
     "agentSteps": "Pasos de los agentes",
-    "disclaimer": "Este es un informe real, abreviado para la web. El objetivo es una aplicación de laboratorio que hicimos insegura, así que no contiene datos reales de clientes. Las contraseñas, los tokens y las cadenas de ataque que funcionan se han omitido a propósito.",
+    "disclaimer": "Este es un informe real, abreviado para la web. El objetivo es nuestra propia aplicación de laboratorio, construida en torno a vulnerabilidades conocidas y recientes para mostrar lo que descubren nuestros agentes. No contiene datos reales de clientes. Las contraseñas, los tokens y las cadenas de ataque que funcionan se han omitido a propósito.",
     "verdict": "Veredicto",
     "rawNote": "Los agentes registraron {raw} hallazgos sin procesar. Se fusionaron los duplicados y cada afirmación se comprobó con las pruebas, lo que dejó {total} elementos en el informe.",
     "findingsLabel": "Hallazgos",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Iniciar una evaluación",
     "data": {
       "meta": {
-        "targetNote": "Una aplicación para compartir archivos que hicimos insegura a propósito. Solo datos sintéticos.",
+        "targetNote": "Una aplicación para compartir archivos que construimos en torno a vulnerabilidades conocidas y recientes. Solo datos sintéticos.",
         "date": "10 de noviembre de 2026",
         "duration": "20 minutos"
       },
