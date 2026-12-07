@@ -200,7 +200,7 @@ Linux worker setup: [LINUX-SERVER-TODO.md](LINUX-SERVER-TODO.md).
 
 ### 8. Production infrastructure and backups
 
-- [ ] Deploy the web app to the Linux droplet.
+- [ ] Deploy the web app to the Linux droplet. Runbook for the LeaseWeb R730XD (2026-12-07): `docs/deepseek/GO-LIVE-SERVER.md`; day-of checklist: `docs/deepseek/DEPLOY-DAY-CHECKLIST.md`. Tomorrow is the portal preview only: Stripe empty, no worker, no scan traffic.
 - [x] Production Dockerfile and Docker Compose stack.
 - [x] Caddy TLS and security headers configuration.
 - [x] Standalone server verified locally.

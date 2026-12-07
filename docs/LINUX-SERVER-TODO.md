@@ -2,6 +2,16 @@
 
 Status: planning and partial validation. The Linux headless DSH path is smoke-tested. A full Chromium, nuclei and controlled scan still has to pass before Linux replaces the Windows worker. Since 2026-11-13 the worker must also run the **ten-lane swarm with the in-run Overseer** and the **deterministic two-gate report pipeline**; see `docs/HOSTING-PLAN.md` section 17, `docs/OVERSEER.md` and `docs/VERIFICATION.md`.
 
+## First use: portal go-live on the LeaseWeb server (2026-12-07)
+
+The first workload on the ordered LeaseWeb server is **not the worker**: it hosts the portal stack (Next.js web + MariaDB + Caddy) as a public preview. The worker stays a separate host until the real scan adapter, measured source address and request log are finished.
+
+- Server expectation: Dell R730XD, 2x Xeon E5-2620v4 (16 cores / 32 threads), 32 GB RAM, 2x 480 GB SSD RAID 1, 1 Gbps, 30 TB, Amsterdam, Ubuntu 24.04, 1 IPv4.
+- Go-live runbook (DeepSeek version): [`docs/deepseek/GO-LIVE-SERVER.md`](deepseek/GO-LIVE-SERVER.md).
+- Deploy-day checklist: [`docs/deepseek/DEPLOY-DAY-CHECKLIST.md`](deepseek/DEPLOY-DAY-CHECKLIST.md).
+- Launch scope tomorrow: portal preview only; **Stripe empty, no worker, no scan traffic** until S1/S2 and the abuse desk are done.
+- The provider/worker checks in this document still apply before any scan traffic; they are not satisfied by the portal deploy.
+
 Related docs:
 
 - [Linux worker feasibility](LINUX-WORKER.md)

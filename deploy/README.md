@@ -1,6 +1,8 @@
 # Production deployment
 
-Target: one Linux DigitalOcean droplet for the web app, database, and Caddy. The Windows scan worker is separate.
+Target: one Linux host for the web app, database, and Caddy. The scan worker is separate. The host can be a DigitalOcean droplet or the LeaseWeb R730XD dedicated server; the Compose stack is the same.
+
+> **Go-live on the LeaseWeb server (2026-12-07):** use the DeepSeek runbook [`docs/deepseek/GO-LIVE-SERVER.md`](../docs/deepseek/GO-LIVE-SERVER.md) and the one-page [`docs/deepseek/DEPLOY-DAY-CHECKLIST.md`](../docs/deepseek/DEPLOY-DAY-CHECKLIST.md). That scope is the **portal preview**: Stripe keys empty, no worker registered, no scan traffic. This file remains the application deployment contract below.
 
 DigitalOcean Droplets are Linux only. Do not plan to run the Windows scan worker on the same droplet.
 
