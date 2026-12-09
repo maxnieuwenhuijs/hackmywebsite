@@ -9,8 +9,9 @@ test("the homepage renders and the agent cards respond to a click", async ({ pag
   const errors = trackPageErrors(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("You gotta hack yourself");
-  await page.getByRole("tab", { name: "Injector" }).click();
-  await expect(page.getByRole("tabpanel")).toContainText("The stress tester");
+  await page.getByRole("button", { name: "Injector" }).click();
+  await expect(page.getByRole("button", { name: "Injector" })).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("region", { name: "Injector" })).toContainText("The stress tester");
   expect(errors).toEqual([]);
 });
 
