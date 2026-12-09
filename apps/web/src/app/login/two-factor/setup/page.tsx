@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { Icon } from "@/components/icon";
+import { QrCode } from "@/components/qr-code";
 import { requireStaffSession } from "@/lib/authz";
 import { challengePath, pendingSetup, shownRecoveryCodes, staffReturnPath } from "@/lib/staff-2fa";
 import { TOTP_ISSUER, groupKey, otpauthUri } from "@/lib/staff-2fa-core";
@@ -21,9 +23,17 @@ export const dynamic = "force-dynamic";
 const TITLE = "Set up your second factor";
 
 const STEPS = [
-  "Add hackmywebsite.ai to the app with a setup key.",
+  "Scan a QR code with your authenticator app.",
   "Enter the code the app shows. Only then is the second factor on.",
   "Save ten recovery codes for the day you cannot use your phone.",
+];
+
+// Three ways to add the account, the most common first. The QR code and the setup link carry the
+// same secret as the setup key on the page, and the code is drawn here, never by an outside service.
+const SETUP_WAYS: [icon: string, text: string][] = [
+  ["qr_code_scanner", "Scan the code with your authenticator app."],
+  ["smartphone", "On your phone? Tap the button below."],
+  ["keyboard", "No camera? Type the setup key."],
 ];
 
 function setupRefusal(code: string | undefined): string | null {
@@ -112,20 +122,32 @@ export default async function SetupSecondFactorPage({ searchParams }: { searchPa
   }
 
   const refused = setupRefusal(params.error);
+  const setupUri = otpauthUri(pending.secret, staff.email);
   return (
     <StaffStepFrame title={TITLE} email={staff.email}>
       <p className={`mt-5 ${STEP_LABEL}`}>Step 1</p>
-      <p className="mt-2 text-sm leading-6 text-slate-600">
-        Add this account to your authenticator app. On your phone, open the setup link. On another device, type the setup key into the app by hand.
-      </p>
-      <a data-setup-link href={otpauthUri(pending.secret, staff.email)} className={`${BTN_SECONDARY} mt-4 w-full px-4 py-2.5 text-sm`}>
+      <div className="mt-3 flex flex-col items-center gap-4 sm:flex-row">
+        <div data-setup-qr className="shrink-0 rounded-[2px] border border-slate-200 bg-white p-1">
+          <QrCode text={setupUri} label="QR code that adds this account to your authenticator app" className="block h-48 w-48" />
+        </div>
+        <ul className="grid gap-2.5 text-sm leading-5 text-slate-600">
+          {SETUP_WAYS.map(([icon, text]) => (
+            <li key={icon} className="flex items-start gap-2">
+              <Icon name={icon} size={18} className="shrink-0 text-blue-700" />
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <a data-setup-link href={setupUri} className={`${BTN_SECONDARY} mt-4 w-full px-4 py-2.5 text-sm`}>
+        <Icon name="open_in_new" size={16} />
         Open in your authenticator app
       </a>
       <p className={`mt-4 ${FIELD_LABEL}`}>Setup key</p>
       <p data-setup-key className="mt-1 break-all rounded-[2px] border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm tracking-[0.08em] text-slate-900">
         {groupKey(pending.secret)}
       </p>
-      <p className="mt-2 text-xs leading-5 text-slate-500">{`Account ${TOTP_ISSUER} (${staff.email}). Time based, 6 digits, a new code every 30 seconds.`}</p>
+      <p className="mt-2 text-xs leading-5 text-slate-500">{`Account ${TOTP_ISSUER} (${staff.email}). 6 digits, a new code every 30 seconds.`}</p>
 
       <p className={`mt-6 ${STEP_LABEL}`}>Step 2</p>
       <p className="mt-2 text-sm leading-6 text-slate-600">Enter the 6-digit code from your authenticator app.</p>
