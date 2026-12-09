@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, signInLinkIsValid } from "@/auth";
 import { Icon } from "@/components/icon";
+import { Logo } from "@/components/logo";
 import { SIGN_IN_LINK_MINUTES, normalizeAddress } from "@/lib/email-core";
 import { appBaseUrl } from "@/lib/email-sender";
 import { BTN_PRIMARY } from "@/lib/ui";
@@ -49,9 +50,8 @@ export default async function ConfirmSignInPage({
   const t = await getT("login");
   return (
     <main className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-6 py-20">
-      <Link className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-slate-900" href="/">
-        <Icon name="arrow_back" size={16} />
-        hackmywebsite.ai
+      <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
+        <Logo />
       </Link>
       <section className="mt-8 rounded-[2px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>

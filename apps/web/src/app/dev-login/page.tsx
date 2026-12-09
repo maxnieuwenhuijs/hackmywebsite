@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icon";
+import { Logo } from "@/components/logo";
 import { DEV_ADMIN_EMAIL, devAdminEnabled, getDevAdmin } from "@/lib/dev-admin";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 
@@ -18,6 +19,9 @@ export default async function DevLoginPage() {
 
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-lg flex-col justify-center px-6 py-16">
+      <Link className="mb-8 flex w-fit" href="/" aria-label="hackmywebsite.ai">
+        <Logo />
+      </Link>
       <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">Local only</p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">Dev admin session.</h1>
       <p className="mt-3 text-sm leading-6 text-slate-600">

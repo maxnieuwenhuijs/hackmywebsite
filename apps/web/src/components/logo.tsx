@@ -1,7 +1,9 @@
 /**
  * The logo: a terminal prompt and the name. "hackmywebsite" is set in the title font, ".ai" in
  * the accent font and in blue, like the two lines of the homepage title. The mark is the same
- * drawing as the favicon (src/app/icon.svg): change the two together.
+ * drawing as the favicon (src/app/icon.svg), the mail mark (public/email/mark.png, see
+ * src/lib/email-core.ts) and the logo in the generated report (report_kit_build.mjs and
+ * report-kit/voorbeeld.html in the repository root): change them together.
  */
 export function Logo({ className = "" }: { className?: string }) {
   return (

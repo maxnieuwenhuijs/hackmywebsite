@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icon } from "@/components/icon";
+import { Logo } from "@/components/logo";
 import { abuseEmail } from "@/lib/abuse-contact";
 import { inspectConfirmLink } from "@/lib/email-change";
 import { EMAIL_CHANGE_LINK_HOURS } from "@/lib/email-change-core";
@@ -38,9 +38,8 @@ async function Frame({ title, children }: { title: string; children: React.React
   const t = await getT("confirmAddress");
   return (
     <main className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-6 py-20">
-      <Link className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-slate-900" href="/">
-        <Icon name="arrow_back" size={16} />
-        hackmywebsite.ai
+      <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
+        <Logo />
       </Link>
       <section className="mt-8 rounded-[2px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>

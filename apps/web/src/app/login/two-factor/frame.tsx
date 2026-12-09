@@ -2,6 +2,7 @@ import Link from "next/link";
 import { logoutAction } from "@/app/actions/auth";
 import { Icon } from "@/components/icon";
 import { LanguagePicker } from "@/components/language-picker";
+import { Logo } from "@/components/logo";
 import { getT } from "@/i18n/server";
 
 // The frame the second-factor pages share: the same calm card as the sign-in confirmation,
@@ -17,9 +18,8 @@ export async function StaffStepFrame({ title, email, children }: { title: string
   return (
     <main className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-6 py-20">
       <div className="flex items-center justify-between gap-3">
-        <Link className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-slate-900" href="/">
-          <Icon name="arrow_back" size={16} />
-          hackmywebsite.ai
+        <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
+          <Logo />
         </Link>
         <LanguagePicker />
       </div>

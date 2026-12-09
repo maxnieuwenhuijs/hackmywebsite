@@ -39,7 +39,7 @@ export function PortalShell({
   return (
     <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:py-10">
       <aside className="lg:w-56 lg:shrink-0">
-        <Link href="/" aria-label="hackmywebsite.ai">
+        <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
           <Logo />
         </Link>
         <nav className="mt-6 flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">

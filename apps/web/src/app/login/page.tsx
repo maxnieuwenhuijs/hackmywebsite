@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { AuthError } from "next-auth";
 import { auth, signIn, SignInMailError } from "@/auth";
 import { Icon } from "@/components/icon";
+import { Logo } from "@/components/logo";
 import { devFlag } from "@/lib/dev-flags";
 import { SIGN_IN_LIMITS, SIGN_IN_LINK_MINUTES, normalizeAddress } from "@/lib/email-core";
 import { appBaseUrl, emailMode, supportEmail } from "@/lib/email-sender";
@@ -162,9 +163,8 @@ export default async function LoginPage({
   return (
     <main className="mx-auto grid min-h-[80vh] max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1fr_420px] lg:items-center">
       <section>
-        <Link className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-slate-900" href="/">
-          <Icon name="arrow_back" size={16} />
-          hackmywebsite.ai
+        <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
+          <Logo />
         </Link>
         <p className="mt-16 text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
         <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-[-0.04em] text-slate-900 sm:text-6xl">

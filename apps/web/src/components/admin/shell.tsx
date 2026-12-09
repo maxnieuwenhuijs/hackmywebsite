@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icon";
+import { Logo } from "@/components/logo";
 import { logoutAction } from "@/app/actions/auth";
 import { STAFF_ROLE_LABELS, type StaffRole } from "@/lib/staff-roles";
 import { LanguagePicker } from "@/components/language-picker";
@@ -77,11 +78,10 @@ export function AdminShell({
     <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:py-10 print:block print:p-0">
       <aside className="lg:w-56 lg:shrink-0 print:hidden">
         <div className="flex items-center justify-between gap-3">
-          <Link className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-slate-900" href="/admin">
-            <span className="flex h-7 w-7 items-center justify-center rounded-[2px] bg-linear-to-br from-blue-600 to-blue-500 text-white">
-              <Icon name="admin_panel_settings" size={16} />
-            </span>
-            OPERATIONS
+          {/* From lg the column is 224px: the label goes under the logo there. */}
+          <Link className="inline-flex items-center gap-3 lg:flex-col lg:items-start lg:gap-1" href="/admin">
+            <Logo />
+            <span className="hidden font-mono text-[11px] tracking-[0.2em] text-slate-500 sm:inline">OPERATIONS</span>
           </Link>
           {/* Phone and tablet: who is signed in, and the way out, next to the logo. */}
           <div className="flex min-w-0 items-center gap-2 lg:hidden">

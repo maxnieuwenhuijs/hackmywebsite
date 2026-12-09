@@ -7,6 +7,7 @@ import { messagesFor } from "@/i18n/messages";
 import { GLOBAL_CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
 import { getLocale, getT } from "@/i18n/server";
 import { COMPANY as COMPANY_DETAILS } from "@/lib/company";
+import { Logo } from "@/components/logo";
 
 // The company behind the site, shown in the footer. Only the company itself is Nerd B.V.; the email address is the
 // site's own. Only the place name is translated ("location" has no value here).
@@ -59,7 +60,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         </I18nProvider>
         <footer className="border-t border-slate-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-mono uppercase tracking-[0.14em]">hackmywebsite.ai</p>
+            <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
+              <Logo />
+            </Link>
             <p>
               {t("tagline")}
             </p>

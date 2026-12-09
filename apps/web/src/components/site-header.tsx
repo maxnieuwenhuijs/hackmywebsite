@@ -8,7 +8,7 @@ export async function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href="/" aria-label="hackmywebsite.ai">
+        <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
           <Logo />
         </Link>
         <nav className="flex items-center gap-3 text-xs sm:gap-5">

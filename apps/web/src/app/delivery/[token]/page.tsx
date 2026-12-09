@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { formatUtc, localDeliveryCode, runHasReport } from "@/lib/report-bundle";
 import { MAX_WRONG_CODES, hashDeliveryToken } from "@/lib/report-delivery";
 import { Icon } from "@/components/icon";
+import { Logo } from "@/components/logo";
 import { DeliveryUnlock } from "@/components/delivery-unlock";
 import { BTN_PRIMARY } from "@/lib/ui";
 import { getI18n, getT } from "@/i18n/server";
@@ -63,8 +64,8 @@ export default async function DeliveryPage({ params }: { params: Promise<{ token
     const reason: Problem = problem ?? "unknown";
     return (
       <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col justify-center px-6 py-16">
-        <Link className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-slate-900" href="/">
-          <Icon name="arrow_back" size={16} /> hackmywebsite.ai
+        <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
+          <Logo />
         </Link>
         <div className="mt-8 rounded-[2px] border border-slate-200 bg-white p-6" data-delivery-problem={reason}>
           <Icon name="link_off" size={24} className="text-slate-400" />
@@ -95,8 +96,8 @@ export default async function DeliveryPage({ params }: { params: Promise<{ token
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-      <Link className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-slate-900" href="/">
-        <Icon name="arrow_back" size={16} /> hackmywebsite.ai
+      <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
+        <Logo />
       </Link>
       <div className="mt-8">
         <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>

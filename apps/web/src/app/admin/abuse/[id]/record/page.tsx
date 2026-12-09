@@ -9,6 +9,7 @@ import { prisma } from "@/lib/db";
 import { formatEur } from "@/lib/pricing";
 import { BTN_SECONDARY } from "@/lib/ui";
 import { Icon } from "@/components/icon";
+import { Logo } from "@/components/logo";
 import { PrintButton } from "@/components/admin/page-tools";
 import { HelpLine, LABEL, humanize, utc } from "@/components/admin/ui";
 
@@ -91,7 +92,9 @@ export default async function AbuseRecordPage({
       )}
 
       <header className="mt-6 print:mt-0">
-        <p className={`${LABEL} text-blue-700`}>hackmywebsite.ai</p>
+        <div className="flex">
+          <Logo />
+        </div>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">Authorization record</h1>
         <p className="mt-2 text-sm leading-6 text-slate-600">
           Our ticket {ticket.reference}
