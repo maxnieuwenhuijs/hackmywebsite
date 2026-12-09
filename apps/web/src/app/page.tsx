@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { durationBand } from "@/lib/assessments";
 import { ON_REQUEST, PACKAGES, PREMIUM_NOTE, formatPrice, packagePriceCents } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
-import { publishedScannerAddress } from "@/lib/scanner-address";
+import { scannerAddressForTags } from "@/lib/scanner-address";
 import { SwarmRoles } from "@/components/swarm-roles";
 import { ReviewMarquee } from "@/components/review-marquee";
 import { ScrollFilm } from "@/components/scroll-film";
@@ -146,7 +146,7 @@ export default async function HomePage() {
   const tf = await getI18n("scrollFilm");
   const tp = await getI18n("packages");
   const tb = await getI18n("tiers.bands");
-  const scannerAddress = await publishedScannerAddress();
+  const scannerAddress = await scannerAddressForTags();
   const price = (cents: number) => priceIn(f, cents);
   const priceList = PACKAGES.map((entry) => `${tp.t(`${entry.tier}.name`)} ${entry.fromPrice ? tp.t("from", { price: price(entry.priceCents) }) : price(entry.priceCents)}`);
   const prices = t("listJoin", { list: priceList.slice(0, -1).join(", "), last: priceList[priceList.length - 1] });

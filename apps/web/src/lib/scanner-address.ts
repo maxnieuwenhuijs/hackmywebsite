@@ -7,8 +7,8 @@ let kept: { at: number; value: string | null } | undefined;
 /**
  * The scanner address the homepage shows on every agent's tag: the first published range, the
  * same one the abuse page lists, written as one address when the range is a single one. Null
- * while nothing is published, so the tag invents nothing. Kept for five minutes, so the homepage
- * does not ask the database on every view.
+ * while nothing is published. Kept for five minutes, so the homepage does not ask the database on
+ * every view.
  */
 export async function publishedScannerAddress(): Promise<string | null> {
   if (kept && Date.now() - kept.at < KEEP_MS) return kept.value;
@@ -27,4 +27,17 @@ export async function publishedScannerAddress(): Promise<string | null> {
   }
   kept = { at: Date.now(), value };
   return value;
+}
+
+/**
+ * Until a range is published, every tag shows this one example address, so the scene still says
+ * what it means: all our traffic comes from one known address. It is a documentation address
+ * (RFC 5737, TEST-NET-3): never routed and nobody's, so no visitor takes someone else's server for
+ * ours. The published range replaces it on its own.
+ */
+export const EXAMPLE_SCANNER_ADDRESS = "203.0.113.10";
+
+/** What the agents' tags show: the published scanner address, or the example until there is one. */
+export async function scannerAddressForTags(): Promise<string> {
+  return (await publishedScannerAddress()) ?? EXAMPLE_SCANNER_ADDRESS;
 }
