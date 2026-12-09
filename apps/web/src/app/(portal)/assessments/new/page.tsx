@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION, DEEP_AUTHORIZATION, STANDARD_AUTHORIZATION } from "@/lib/authorization";
-import { ON_REQUEST, PACKAGES } from "@/lib/packages";
+import { ON_REQUEST, PACKAGES, PREMIUM_NOTE, formatPrice } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
 import { getI18n } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
@@ -219,14 +219,6 @@ export default async function NewAssessmentPage({
                         </li>
                       ))}
                     </ul>
-                    {entry.premium ? (
-                      <div className="mt-3 hidden gap-2 rounded-[2px] border border-blue-200 bg-blue-50/60 p-2.5 group-has-[.pkg-recon:checked]:flex" data-premium>
-                        <input id="premium-agents" name="premium" type="checkbox" value="on" className="mt-0.5 premium-check" />
-                        <label htmlFor="premium-agents" className="cursor-pointer text-[11px] leading-5 text-slate-600">
-                          {entry.premium.label}
-                        </label>
-                      </div>
-                    ) : null}
                     {tier ? <span className="mt-3 block text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{tAll("tiers.briefings")}</span> : null}
                     <span className="mt-2 block text-[11px] text-slate-400">{t("usually", { typical: tAll(`tiers.bands.${durationBand(entry.priceCents).id}.typical`) })}</span>
                   </label>
@@ -250,6 +242,24 @@ export default async function NewAssessmentPage({
                   {t("quote")} <Icon name="arrow_forward" size={15} />
                 </a>
               </div>
+            </div>
+            <div className="mt-4 rounded-[2px] border border-blue-200 bg-blue-50/60 p-4" data-elite>
+              <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
+                <input name="premium" type="checkbox" value="on" className="elite-check mt-1" />
+                <span>
+                  <span className="font-semibold text-slate-900">Try our latest agents Elite</span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-600">{PREMIUM_NOTE}</span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-600">
+                    Elite prices:{" "}
+                    <span className="font-mono">
+                      {PACKAGES.filter((entry) => entry.premium)
+                        .map((entry) => `${entry.name} ${formatPrice(entry.premium!.priceCents)}`)
+                        .join(" · ")}
+                    </span>{" "}
+                    (excl. VAT). Tick this box and the package you start is the Elite variant at that price.
+                  </span>
+                </span>
+              </label>
             </div>
             <p className="mt-4 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">
               {t("fifo")}{" "}
@@ -277,6 +287,8 @@ export default async function NewAssessmentPage({
             {PACKAGES.map((entry) => {
               const fromBalance = available >= entry.priceCents;
               const payable = fromBalance || provider !== "none";
+              const elitePrice = entry.premium?.priceCents ?? entry.priceCents;
+              const eliteFromBalance = available >= elitePrice;
               return (
                 <span key={entry.tier} className={SHOW_WHEN_CHOSEN[entry.tier]}>
                   <button
@@ -286,7 +298,13 @@ export default async function NewAssessmentPage({
                     data-start={entry.tier}
                     data-from-balance={fromBalance ? "1" : "0"}
                   >
-                    {fromBalance ? t("fromBalance", { price: priceText(f, entry.priceCents) }) : t("pay", { price: priceText(f, entry.priceCents) })}
+                    <span className="group-has-[.elite-check:checked]:hidden">
+                      {fromBalance ? t("fromBalance", { price: priceText(f, entry.priceCents) }) : t("pay", { price: priceText(f, entry.priceCents) })}
+                    </span>
+                    <span className="hidden items-center gap-2 group-has-[.elite-check:checked]:inline-flex">
+                      {eliteFromBalance ? t("fromBalance", { price: priceText(f, elitePrice) }) : t("pay", { price: priceText(f, elitePrice) })}
+                      <span className="rounded-[2px] border border-white/40 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]">Elite</span>
+                    </span>
                     <Icon name="arrow_forward" size={16} />
                   </button>
                 </span>

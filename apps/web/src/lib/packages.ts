@@ -34,9 +34,8 @@ export type TestPackage = {
    */
   expertReview: boolean;
   /**
-   * An optional premium-agent variant of this package (2026-12-09). The only one priced from a
-   * measured run is the Quick scan: OrcaCyber Ultra on the benchmark target cost $30.17, which at
-   * 12.5x is about €349. Other tiers stay null until they are benchmarked on their own scope.
+   * The optional Elite-agent variant of this package (2026-12-09). The Quick-scan price is measured;
+   * the larger tiers use the same 40% uplift provisionally until they are benchmarked on their own scope.
    */
   premium: PremiumOption | null;
   summary: string;
@@ -55,6 +54,10 @@ export type PremiumOption = {
 /** The premium model both the benchmark and this option use. */
 export const PREMIUM_MODEL = "orca/orcacyber-ultra-1.0";
 
+/** What the customer reads next to the Elite checkbox. No token counts or provider costs. */
+export const PREMIUM_NOTE =
+  "Our latest Elite agents work more thoroughly and use more tokens per task, so the price is higher.";
+
 /** The currency of every price, balance, checkout and invoice (Stripe's code). */
 export const PRICE_CURRENCY = "eur";
 
@@ -69,7 +72,7 @@ export const PACKAGES: TestPackage[] = [
     premium: {
       priceCents: 34_900,
       model: PREMIUM_MODEL,
-      label: "Premium agents (OrcaCyber Ultra): €349 instead of €249, same Quick scan scope, 12.5x margin on the measured provider cost.",
+      label: "Elite agents",
     },
     summary: "Maps the outside of the site and runs light checks, without exploitation.",
     contents: [
@@ -86,7 +89,11 @@ export const PACKAGES: TestPackage[] = [
     priceCents: 99_000,
     fromPrice: false,
     expertReview: false,
-    premium: null,
+    premium: {
+      priceCents: 139_000,
+      model: PREMIUM_MODEL,
+      label: "Elite agents",
+    },
     summary: "The swarm actively tests access control, injection, sessions, APIs and business logic, read-only.",
     contents: [
       "The full agent swarm, without changing data on the site",
@@ -101,7 +108,11 @@ export const PACKAGES: TestPackage[] = [
     priceCents: 249_000,
     fromPrice: true,
     expertReview: true,
-    premium: null,
+    premium: {
+      priceCents: 349_000,
+      model: PREMIUM_MODEL,
+      label: "Elite agents",
+    },
     summary: "As Pentest, plus proof of impact on test objects the agents create themselves, with your consent.",
     contents: [
       "Everything in the Pentest",

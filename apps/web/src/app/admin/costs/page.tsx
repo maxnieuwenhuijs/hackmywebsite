@@ -344,7 +344,7 @@ export default async function AdminCostsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <p className="text-xs text-slate-600">{humanize(row.tier)}</p>
-                      {row.premium ? <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-blue-700">Premium agents</p> : null}
+                      {row.premium ? <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-blue-700">Elite agents</p> : null}
                       <div className="mt-1">
                         <StatusChip tone={runTone(row.status)}>{humanize(row.status)}</StatusChip>
                       </div>

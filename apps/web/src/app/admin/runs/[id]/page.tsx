@@ -171,7 +171,7 @@ export default async function AdminRunDossierPage({
             ],
             ["Target", run.url],
             ["Depth", `${run.tier} (${run.mode.toLowerCase()})`],
-            ["Agents", run.premium ? `Premium · ${run.requestedModel ?? "OrcaCyber Ultra"}` : "Standard (Flash)"],
+            ["Agents", run.premium ? `Elite · ${run.requestedModel ?? "OrcaCyber Ultra"}` : "Standard (Flash)"],
             ["Budget cap", run.retestOf ? `Free retest: nothing held or charged. The swarm's cap is that of the test it retests, ${formatEur(run.budgetCents)}.` : formatEur(run.budgetCents)],
             [open ? "Used so far" : "Charged", formatEur(run.chargedCents)],
             // The free retest ended on 9 December 2026 (src/lib/retests.ts). The row stays for the runs it links.

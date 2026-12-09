@@ -1,36 +1,36 @@
-# Premium agents (Quick scan)
+# Elite agents
 
-Status: 2026-12-09. The customer-facing option is built; the real scan adapter still has to pass the
-model through to the worker. Only the **Quick scan** has a premium price, because it is the only tier
-benchmarked on the real target.
+Status: 2026-12-09. The customer-facing checkbox is built; the real scan adapter still has to pass the
+model through to the worker.
 
 ## What it does
 
-- On `/assessments/new`, the Quick scan card shows a **Premium agents (OrcaCyber Ultra)** checkbox.
-  It is only visible while the Quick scan radio is selected.
-- Checking it makes the test cost **€349 instead of €249** (excluding VAT), with the same scope.
+- On `/assessments/new`, under the package cards, there is one checkbox: **“Try our latest agents
+  Elite”**. It applies to whichever package is selected.
+- The customer sees a short explanation that Elite agents work more thoroughly and use more tokens per
+  task, so the price is higher. No token counts or provider costs are shown.
+- Prices when Elite is ticked (excluding VAT):
+  - Quick scan **€349** instead of €249
+  - Pentest **€1.390** instead of €990
+  - Deep **€3.490** instead of €2.490
 - The price is held and charged like any other package; the premium price is stored in the order
   (`TestOrder.priceCents`) and the run (`Run.customerBudgetCents`).
 - The run stores `premium: true` and `requestedModel: "orca/orcacyber-ultra-1.0"`; the worker claim
   returns both fields so the real adapter can select the Ultra DSH profile.
-- The normal package price, the markup and all other tiers are unchanged. Pentest/Deep have no
-  premium option until they are benchmarked at their own scope.
+- The normal package prices and the 12.5x markup are unchanged.
 
-## Pricing
+## How the prices were set
 
-The measured Ultra cost for a Quick-scan-sized standard run was **$30.17** (2026-12-09). At the
-current 12.5x markup that is about €27.76 × 12.5 = **€347**, rounded to **€349**. The €349 hold is
-`internalCapCents = €27.92`, which covers the measured cost with a small buffer.
-
-Do not change the multiplier from 12.5x for premium; if the measured cost changes, update the premium
-price in `apps/web/src/lib/packages.ts` (the `premium` field of the RECON package).
+The Quick scan is measured: Ultra cost $30.17 for a comparable run, which at 12.5x is about €347,
+rounded to €349. The Pentest and Deep Elite prices are the same **40% uplift** provisionally, until
+those scopes are benchmarked on their own. Do not treat them as measured margins.
 
 ## Still open
 
 - The final Overseer pass failed in the Ultra benchmark ("terminated: no report produced"). The 45
   findings were proven by the mid-run pass, but a sellable report needs the final gate to succeed.
-  Fix that before charging a customer for a premium run.
+  Fix that before charging a customer for an Elite run.
 - The real worker adapter must switch to the Ultra profile when `claim.premium` is true and report
   tokens/model back. The admin cost tool (`/admin/costs`) then shows the premium run's real margin.
-- A premium run is still limited by the same wall-clock band as its price; €349 falls in the
-  €250-€499 band (max 36 hours).
+- An Elite run is limited by the wall-clock band of its price: Quick €349 and Pentest €1.390 fall in
+  the €250-€499 / €1.000-€4.999 bands; Deep €3.490 also in the top band.
