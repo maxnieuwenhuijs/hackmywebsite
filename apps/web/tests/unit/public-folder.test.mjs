@@ -18,6 +18,8 @@ const ALLOWED = [
   /^fonts\/[\w.-]+\.woff2$/,
   // Frames of the homepage scroll film: images only, never reports or data.
   /^scroll\/journey(-mobile)?\/\d{3}\.webp$/,
+  // The logo mark in the header of every mail (src/lib/email-core.ts).
+  /^email\/mark\.png$/,
 ];
 
 function filesUnder(dir, prefix = "") {
