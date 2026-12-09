@@ -57,22 +57,62 @@ grep -n ORCAROUTER_API_KEY dsh-runtime.mjs
 
 ## 3. OrcaRouter als standaardmodel instellen
 
-Kopieer het kant-en-klare profiel:
+**Verplicht: je moet hier je eigen OrcaRouter-key invullen.** `jouw-orca-key` is een placeholder, geen echte waarde. Zonder key starten de agents niet (auth-fout) en zie je geen requests in het OrcaRouter-dashboard. De key is geheim: niet in Git, niet in chat, niet in een screenshot.
+
+### 3a. Waar haal je de key?
+
+- Je hebt hem waarschijnlijk al op deze Windows-machine: open `C:\Users\maxni\.dsh\.credentials.yaml` in Notepad en kopieer de waarde achter `ORCAROUTER_API_KEY:`. De regel eronder is `DEEPSEEK_API_KEY:`.
+- Of log in op het OrcaRouter-dashboard en maak/kopieer daar een API-key.
+
+### 3b. Key op de server zetten
+
+Kies één route.
+
+**Route A - credentials-bestand (werkt voor de worker en de smoke-test):**
+
+```bash
+mkdir -p ~/.dsh
+nano ~/.dsh/.credentials.yaml
+```
+
+Plak met je eigen waarden:
+
+```yaml
+ORCAROUTER_API_KEY: "plak-hier-je-orca-key"
+DEEPSEEK_API_KEY: "plak-hier-je-deepseek-key"   # alleen nodig voor rapport later
+```
+
+```bash
+chmod 600 ~/.dsh/.credentials.yaml
+```
+
+`dsh-runtime.mjs` leest dit bestand en geeft de key door aan DSH.
+
+**Route B - via je shell (makkelijk voor handmatige tests):**
+
+```bash
+nano ~/.bashrc
+# voeg toe:
+export ORCAROUTER_API_KEY="plak-hier-je-orca-key"
+export DEEPSEEK_API_KEY="plak-hier-je-deepseek-key"   # alleen nodig voor rapport later
+source ~/.bashrc
+```
+
+Controleren zonder de key te printen:
+
+```bash
+test -n "$ORCAROUTER_API_KEY" && echo "ORCA-key staat klaar" || echo "ORCA-key ONTBREEKT"
+test -n "$DEEPSEEK_API_KEY" && echo "DeepSeek-key staat klaar" || echo "DeepSeek-key ontbreekt (mag voor deze test)"
+```
+
+Bij Route A moet je voor een losse handmatige `dsh`-run de variabele alsnog exporteren; de smoke-test via `dsh-runtime.mjs` leest het bestand wel.
+
+Kopieer daarna het OrcaRouter-profiel:
 
 ```bash
 mkdir -p ~/.dsh/profiles/headless
 cp /opt/hackmywebsite/docs/deepseek/headless-orca.cordis.patch.yml \
    ~/.dsh/profiles/headless/cordis.patch.yml
-```
-
-Zet de key in je shell (niet in Git):
-
-```bash
-nano ~/.bashrc
-# voeg toe:
-# export ORCAROUTER_API_KEY="jouw-orca-key"
-# export DEEPSEEK_API_KEY="jouw-deepseek-key"   # voor rapport later
-source ~/.bashrc
 ```
 
 Optioneel, alleen voor de leesbaarheid van de smoke-output:
