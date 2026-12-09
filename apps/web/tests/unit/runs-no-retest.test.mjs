@@ -118,14 +118,16 @@ test("no customer text offers or names a retest, in any language", () => {
     assert.ok(!retired.some((r) => (r.endsWith(".") ? key.startsWith(r) : key === r)), `${key} is retired`);
   }
   // The fixes in the sample report tell a reader to test their fix again; that is advice, not an offer.
+  // The staff console (admin.) is no customer text: it still names the free retests queued before the offer ended.
+  const notCustomerText = (key) => key.startsWith("sampleReport.") || key.startsWith("admin.");
   for (const [key, value] of english) {
-    if (key.startsWith("sampleReport.")) continue;
+    if (notCustomerText(key)) continue;
     assert.doesNotMatch(String(value), /retest/i, `${key} names a retest`);
   }
   assert.doesNotMatch(english.get("home.pricing.text"), /\{days\}/);
   assert.doesNotMatch(english.get("home.faq.cost.a"), /\{days\}/);
   for (const [key, value] of messages("nl")) {
-    if (!key.startsWith("sampleReport.")) assert.doesNotMatch(String(value), /hertest/i, `nl ${key} names a retest`);
+    if (!notCustomerText(key)) assert.doesNotMatch(String(value), /hertest/i, `nl ${key} names a retest`);
   }
   for (const file of fs.readdirSync(path.join(root, "messages")).filter((f) => f.endsWith(".json"))) {
     for (const [key, value] of messages(file.replace(/\.json$/, ""))) {

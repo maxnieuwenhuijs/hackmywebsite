@@ -7,7 +7,11 @@ A key that is missing in a locale file falls back to English, so a half-done fil
 page. Never add a key that is not in `en.json`: `tests/unit/i18n-messages.test.mjs` refuses it,
 and it also checks that every translation has exactly the placeholders of the English text.
 
-The staff console (`/admin`) and staff alert mails are English only and are not in these files.
+The staff console (`/admin`, and the staff second-factor pages under `/login/two-factor`) is in
+`admin.*`, in `en.json` and `nl.json` only. The other files do not carry it, so staff who chose
+another language see the console in English. It follows the same language choice as the portal.
+Staff alert mails, audit log rows, stored notes and outward staff documents (exports, the
+authorization record, the run dossier) stay English and are not in these files.
 Customer mail (`emails.*`), notifications (`notifications.*`) and the sealed report (`report.*`) are
 written in the account's language (`User.locale`, see `src/lib/user-locale.ts`). `NEW-KEYS.md` lists
 the keys added for them that still need translating.
@@ -64,6 +68,8 @@ Keys are nested by page or component, for example:
 - `portal.*`: the signed-in portal (`shell`, `dashboard`, `assessments`, `newTest`, `orders`,
   `run`, `status`, `runStatus`, `finalReport`, `swarm`, `explainer`, `domains`, `wallet`,
   `account`, `notifications`, `reportKey`).
+- `admin.*`: the staff console, English and Dutch only (`common`, `shell`, `enums` and one section
+  per page or component).
 
 Some sentences are split over several keys (for example a part before a link, the link text and
 the part after it). Translate each part so the whole reads naturally; leave a part empty (`""`) if

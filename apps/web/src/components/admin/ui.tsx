@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { Icon } from "@/components/icon";
+import { getT } from "@/i18n/server";
+
+export { duration, hrefWith, humanize, pageFrom, utc, utcDate, utcInputValue } from "./ui-format";
 
 // Building blocks for the operations console, in the same calm house style as the
 // customer portal: white cards, small uppercase labels, neutral status chips with a
@@ -12,6 +15,8 @@ export const INPUT =
   "w-full rounded-[2px] border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-700";
 export const FIELD_LABEL = "text-xs font-medium text-slate-700";
 export const LINK = "text-blue-700 hover:underline";
+/** The short explanation of a page, when it sits below the page's main action instead of in the header. */
+export const LEAD = "mt-4 max-w-2xl text-sm leading-6 text-slate-500";
 
 export type Tone = "neutral" | "good" | "busy" | "wait" | "bad";
 
@@ -55,12 +60,6 @@ export function egressTone(status: string): Tone {
   return "neutral";
 }
 
-/** "QUEUED" -> "Queued", "PENDING_VERIFICATION" -> "Pending verification". */
-export function humanize(value: string): string {
-  const text = value.replaceAll("_", " ").replaceAll("-", " ").toLowerCase();
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
 export function PageHeader({
   eyebrow,
   title,
@@ -96,7 +95,7 @@ export function Notice({ kind, children, inStep = false }: { kind: "ok" | "error
       data-notice={kind}
       className={`${inStep ? "mb-5" : "mt-6"} flex items-start gap-3 ${CARD} px-4 py-3 text-sm text-slate-700 print:hidden`}
     >
-      <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${kind === "ok" ? "bg-emerald-500" : "bg-red-500"}`} aria-hidden="true" />
+      <Icon name={kind === "ok" ? "check_circle" : "error"} size={18} className={`shrink-0 ${kind === "ok" ? "text-emerald-600" : "text-red-600"}`} />
       <p>{children}</p>
     </div>
   );
@@ -134,12 +133,15 @@ export function FlashFromParams({
 
 export function Stat({
   label,
+  id,
   value,
   note,
   href,
   icon,
 }: {
   label: string;
+  /** The stable data-stat name, in English, when the label is translated. Defaults to the label. */
+  id?: string;
   value: React.ReactNode;
   note?: React.ReactNode;
   href?: string;
@@ -163,13 +165,13 @@ export function Stat({
   );
   if (href) {
     return (
-      <Link href={href} className={`${CARD} block p-5 transition hover:border-slate-400`} data-stat={label}>
+      <Link href={href} className={`${CARD} block p-5 transition hover:border-slate-400`} data-stat={id ?? label}>
         {body}
       </Link>
     );
   }
   return (
-    <div className={`${CARD} p-5`} data-stat={label}>
+    <div className={`${CARD} p-5`} data-stat={id ?? label}>
       {body}
     </div>
   );
@@ -198,8 +200,8 @@ export function EmptyState({
   );
 }
 
-/** Previous / next for a paged table. `hrefFor(page)` builds the link, keeping the filters. */
-export function Pager({
+/** Previous / next for a paged table. `hrefFor(page)` builds the link, keeping the filters. `noun` is translated by the caller. */
+export async function Pager({
   page,
   pageSize,
   total,
@@ -214,38 +216,39 @@ export function Pager({
 }) {
   // An empty table already says so in its own words.
   if (total === 0) return null;
+  const t = await getT("admin.common");
   const pages = Math.max(1, Math.ceil(total / pageSize));
   const first = (page - 1) * pageSize + 1;
   const last = Math.min(total, page * pageSize);
   const button = "inline-flex items-center gap-1 rounded-[2px] border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 hover:border-slate-500";
   const disabled = "inline-flex items-center gap-1 rounded-[2px] border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-400";
   return (
-    <nav className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-500 print:hidden" aria-label="Pages">
+    <nav className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-500 print:hidden" aria-label={t("pager.label")}>
       <p>
-        {`${first} to ${last} of ${total} ${noun}`}
-        {pages > 1 ? `, page ${page} of ${pages}` : ""}
+        {t("pager.range", { first: String(first), last: String(last), total: String(total), noun })}
+        {pages > 1 ? t("pager.page", { page: String(page), pages: String(pages) }) : ""}
       </p>
       {pages > 1 ? (
         <div className="flex gap-2">
           {page > 1 ? (
             <Link className={button} href={hrefFor(page - 1)} rel="prev">
               <Icon name="arrow_back" size={15} />
-              Previous
+              {t("pager.previous")}
             </Link>
           ) : (
             <span className={disabled}>
               <Icon name="arrow_back" size={15} />
-              Previous
+              {t("pager.previous")}
             </span>
           )}
           {page < pages ? (
             <Link className={button} href={hrefFor(page + 1)} rel="next">
-              Next
+              {t("pager.next")}
               <Icon name="arrow_forward" size={15} />
             </Link>
           ) : (
             <span className={disabled}>
-              Next
+              {t("pager.next")}
               <Icon name="arrow_forward" size={15} />
             </span>
           )}
@@ -255,64 +258,9 @@ export function Pager({
   );
 }
 
-/** A positive page number from a query value. Anything else is page 1. */
-export function pageFrom(value: string | undefined): number {
-  const page = Number.parseInt(value || "1", 10);
-  return Number.isFinite(page) && page > 0 && page < 100_000 ? page : 1;
-}
-
-/** Build "/path?a=1&b=2" from a base path and the filters that are set. */
-export function hrefWith(path: string, params: Record<string, string | number | undefined | null>): string {
-  const query = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    if (value === undefined || value === null || value === "") continue;
-    query.set(key, String(value));
-  }
-  const text = query.toString();
-  return text ? `${path}?${text}` : path;
-}
-
-const UTC_DATE_TIME = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "UTC",
-  day: "2-digit",
-  month: "short",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  hour12: false,
-});
-
-const UTC_DATE = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "2-digit", month: "short", year: "numeric" });
-
-/** "02 Dec 2026, 14:05 UTC". Every time in the console is UTC and says so. */
-export function utc(date: Date | null | undefined, fallback = "not set"): string {
-  if (!date) return fallback;
-  return `${UTC_DATE_TIME.format(date)} UTC`;
-}
-
-export function utcDate(date: Date | null | undefined, fallback = "not set"): string {
-  if (!date) return fallback;
-  return UTC_DATE.format(date);
-}
-
-/** Value for <input type="datetime-local">, in UTC: "2026-12-02T14:05". */
-export function utcInputValue(date: Date | null | undefined): string {
-  if (!date) return "";
-  return date.toISOString().slice(0, 16);
-}
-
-/** A short "3 h 20 min" style duration. */
-export function duration(ms: number): string {
-  const minutes = Math.max(0, Math.round(Math.abs(ms) / 60_000));
-  if (minutes < 60) return `${minutes} min`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 48) return `${hours} h ${minutes % 60} min`;
-  return `${Math.floor(hours / 24)} d ${hours % 24} h`;
-}
-
 /** A reason plus an explicit tick: the two-step confirmation for containment actions. */
-export function ConfirmFields({
-  reasonLabel = "Reason",
+export async function ConfirmFields({
+  reasonLabel,
   reasonHint,
   confirmLabel,
   reasonName = "reason",
@@ -326,10 +274,11 @@ export function ConfirmFields({
   defaultReason?: string;
   reasonMaxLength?: number;
 }) {
+  const t = await getT("admin.common");
   return (
     <>
       <label className="block">
-        <span className={FIELD_LABEL}>{reasonLabel}</span>
+        <span className={FIELD_LABEL}>{reasonLabel ?? t("reason")}</span>
         <textarea
           name={reasonName}
           required
@@ -346,5 +295,32 @@ export function ConfirmFields({
         <span>{confirmLabel}</span>
       </label>
     </>
+  );
+}
+
+/** One short help or status line, with an icon in front. */
+export function HelpLine({ icon = "info", className = "", children }: { icon?: string; className?: string; children: React.ReactNode }) {
+  return (
+    <p className={`flex items-start gap-1.5 text-xs leading-5 text-slate-500 ${className}`}>
+      <Icon name={icon} size={15} className="mt-0.5 shrink-0 text-slate-400" />
+      <span className="min-w-0">{children}</span>
+    </p>
+  );
+}
+
+/**
+ * A longer explanation behind a small toggle, closed until someone opens it. The text stays in
+ * the page, so the browser's find and the tests still see it.
+ */
+export async function MoreInfo({ summary, className = "", children }: { summary?: string; className?: string; children: React.ReactNode }) {
+  const t = await getT("admin.common");
+  return (
+    <details className={`text-xs leading-5 text-slate-500 ${className}`}>
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1 font-medium text-blue-700 hover:underline [&::-webkit-details-marker]:hidden">
+        <Icon name="info" size={15} />
+        {summary ?? t("moreInfo")}
+      </summary>
+      <div className="mt-2 max-w-3xl space-y-1.5">{children}</div>
+    </details>
   );
 }

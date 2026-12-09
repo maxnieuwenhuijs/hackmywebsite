@@ -2282,5 +2282,2989 @@
     "findingsHint": "Stand aan het einde van de test",
     "progressHint": "Gepubliceerd tijdens de test",
     "foot": "Gemaakt door de lokale preview van hackmywebsite.ai. Een echt testrapport wordt door de worker geschreven en verzegeld en bevat het bewijs voor elke bevinding."
+  },
+  "admin": {
+    "common": {
+      "notSet": "niet ingesteld",
+      "notRecorded": "niet vastgelegd",
+      "none": "geen",
+      "notAvailable": "n.v.t.",
+      "unknown": "onbekend",
+      "yes": "Ja",
+      "no": "Nee",
+      "reason": "Reden",
+      "note": "Notitie",
+      "filter": "Filteren",
+      "clear": "Wissen",
+      "search": "Zoeken",
+      "all": "Alle",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "open": "Openen",
+      "moreInfo": "Meer uitleg",
+      "customerEmail": "E-mailadres van de klant",
+      "state": "Status",
+      "noAddress": "geen adres",
+      "waitingForApproval": "Wacht op een tweede goedkeurder.",
+      "duration": {
+        "minutes": "{minutes} min",
+        "hours": "{hours} u {minutes} min",
+        "days": "{days} d {hours} u"
+      },
+      "pager": {
+        "label": "Pagina's",
+        "range": "{first} t/m {last} van {total} {noun}",
+        "page": ", pagina {page} van {pages}",
+        "previous": "Vorige",
+        "next": "Volgende"
+      }
+    },
+    "shell": {
+      "metaTitle": "Beheer | hackmywebsite.ai",
+      "navLabel": "Beheer",
+      "nav": {
+        "overview": "Overzicht",
+        "abuse": "Misbruik",
+        "runs": "Tests",
+        "customers": "Klanten",
+        "verifications": "Verificaties",
+        "payments": "Betalingen",
+        "costs": "Kosten en marge",
+        "email": "Mail",
+        "workers": "Workers",
+        "egress": "Bronadressen",
+        "audit": "Audit"
+      },
+      "signOut": "Uitloggen",
+      "signedInAs": "Ingelogd als",
+      "role": "Rol: {role}",
+      "devSession": "Lokale ontwikkelsessie",
+      "staffOnly": "Alleen voor medewerkers. Elke actie hier komt in het auditlog.",
+      "customerView": "Klantweergave",
+      "devOn": "Ontwikkelschakelaars staan aan:",
+      "devOnText": "Ze werken alleen op een lokaal adres. Inloggen, betalen of verifiëren kan hier nagebootst zijn.",
+      "devIgnored": "Ontwikkelschakelaars zijn ingesteld, maar worden op deze host genegeerd:",
+      "devIgnoredText": "Haal ze uit de omgeving."
+    },
+    "enums": {
+      "runStatus": {
+        "PENDING_VERIFICATION": "Wacht op verificatie",
+        "QUEUED": "In de wachtrij",
+        "RUNNING": "Bezig",
+        "REPORTING": "Rapportage",
+        "COMPLETE": "Voltooid",
+        "PARTIAL": "Gedeeltelijk",
+        "INCONCLUSIVE": "Onbeslist",
+        "FAILED": "Mislukt",
+        "CANCELLED": "Geannuleerd",
+        "REFUNDED": "Terugbetaald"
+      },
+      "domainStatus": {
+        "PENDING": "In afwachting",
+        "VERIFIED": "Geverifieerd",
+        "EXPIRED": "Verlopen",
+        "REVOKED": "Ingetrokken"
+      },
+      "workerStatus": {
+        "ONLINE": "Online",
+        "OFFLINE": "Offline",
+        "DISABLED": "Uitgeschakeld"
+      },
+      "egressStatus": {
+        "ACTIVE": "Actief",
+        "QUARANTINED": "In quarantaine",
+        "RESERVED": "Gereserveerd",
+        "OFFLINE": "Offline"
+      },
+      "accountStatus": {
+        "ACTIVE": "Actief",
+        "DELETE_REQUESTED": "Verwijdering aangevraagd",
+        "DELETED": "Verwijderd"
+      },
+      "agentStatus": {
+        "RUNNING": "Bezig",
+        "COMPLETED": "Klaar",
+        "FAILED": "Mislukt",
+        "NO_REPORT": "Geen rapport",
+        "SALVAGED": "Deels gered"
+      },
+      "abuseChannel": {
+        "email": "E-mail",
+        "provider-portal": "Portaal van de provider",
+        "phone": "Telefoon",
+        "web-form": "Webformulier",
+        "other": "Anders"
+      },
+      "abuseNature": {
+        "scan": "Scan",
+        "exploit": "Exploitpoging",
+        "vuln-test": "Kwetsbaarheidstest",
+        "copyright": "Auteursrecht",
+        "other": "Anders"
+      },
+      "abuseResolution": {
+        "authorized": "Geautoriseerde test",
+        "false-positive": "Vals alarm, niet ons verkeer",
+        "incident": "Echt incident",
+        "other": "Anders"
+      },
+      "abuseMethod": {
+        "dns": "DNS TXT-record",
+        "http": "Bestand op de site",
+        "file": "Bestand op de site",
+        "meta": "Metatag op de site",
+        "email": "Code naar een mailbox op het domein",
+        "signed": "Ondertekende machtiging",
+        "authorization": "Ondertekende machtiging",
+        "manual": "Ondertekende machtiging",
+        "dev": "Snelkoppeling voor lokale ontwikkeling"
+      },
+      "verifyMethod": {
+        "dns": "DNS-record",
+        "file": "Bestand op de site",
+        "meta": "Metatag",
+        "email": "Functioneel mailadres",
+        "manual": "Ondertekende machtiging",
+        "dev": "Lokale ontwikkeling",
+        "unknown": "Onbekende methode"
+      },
+      "stopResult": {
+        "cancelled": "De test stond te wachten en is geannuleerd.",
+        "ended": "Er werd aan de test gewerkt en hij is al beëindigd.",
+        "stop-requested": "De worker moet stoppen. Hij krijgt tien minuten, daarna beëindigt het portaal de test zelf.",
+        "already-requested": "Voor deze test was al een stop gegeven. De tien minuten van die eerste opdracht lopen door.",
+        "not-active": "De test was niet meer actief. Er was niets te stoppen.",
+        "not-stopped": "De opdracht kwam niet aan, omdat de test op dat moment van status veranderde. Bekijk de test en geef de stop opnieuw.",
+        "missing": "De test bestaat niet meer."
+      },
+      "chargeCase": {
+        "none": "Hij was nog niet begonnen, dus het kost de klant niets.",
+        "waived": "Er is geen geldige machtiging voor vastgelegd, dus de klant betaalt niets.",
+        "waived-earlier": "Een eerdere stopopdracht schold de kosten al kwijt, dus de klant betaalt niets.",
+        "metered": "De machtiging is vastgelegd, dus het werk tot de stop wordt in rekening gebracht en de rest van de reservering komt vrij."
+      },
+      "staffAction": {
+        "abuse_ticket_create": "Een misbruikmelding vastleggen",
+        "abuse_ticket_update": "De feiten van een ticket corrigeren",
+        "abuse_ticket_link_run": "Een test aan een ticket koppelen",
+        "abuse_ticket_unlink_run": "Een test van een ticket loskoppelen",
+        "abuse_ticket_acknowledge": "De ontvangstbevestiging van een melding vastleggen",
+        "abuse_ticket_close": "Een ticket sluiten",
+        "abuse_ticket_reopen": "Een ticket heropenen",
+        "run_cancel": "Een test annuleren",
+        "run_kill": "Een test stoppen",
+        "run_kill_address": "Elke test op een adres stoppen",
+        "hold_place": "Een blokkade plaatsen",
+        "hold_resolve": "Een blokkade opheffen of afwijzen",
+        "report_withdraw": "Een rapport intrekken",
+        "delivery_reissue": "Een nieuwe leveringscode sturen",
+        "run_review": "Het rapport van een Deep-test vrijgeven na de beoordeling door een expert",
+        "egress_ip_quarantine": "Een adres in quarantaine plaatsen",
+        "egress_ip_release": "Een adres vrijgeven",
+        "egress_pool_quarantine": "Een adresreeks in quarantaine plaatsen",
+        "egress_pool_release": "Een adresreeks vrijgeven",
+        "egress_pool_create": "Een adresreeks toevoegen",
+        "egress_pool_update": "Een adresreeks wijzigen",
+        "domain_approve": "Een ondertekende machtiging goedkeuren",
+        "domain_reject": "Een ondertekende machtiging afwijzen",
+        "domain_revoke": "Een verificatie intrekken",
+        "domain_recheck": "Een bewijs opnieuw controleren",
+        "domain_mailbox_switch": "Mailboxcodes uit- of aanzetten",
+        "domain_mailbox_lift": "Een pauze van mailboxcodes opheffen",
+        "email_flush": "De mailtaak uitvoeren",
+        "email_retry": "Een mail opnieuw versturen",
+        "email_suppression_remove": "Een adres van de uitsluitingslijst halen",
+        "email_sign_in_limit_reset": "Een inloglimiet terugzetten",
+        "email_test": "Een testmail versturen",
+        "worker_status": "Een worker uit- of aanzetten",
+        "worker_register": "Een worker registreren",
+        "worker_rotate_token": "Een worker een nieuw token geven",
+        "worker_egress_update": "Het bronadres van een worker instellen",
+        "payment_refund": "Ongebruikt tegoed terugbetalen",
+        "wallet_adjust": "Een saldo corrigeren",
+        "clean_credit_decide": "Beslissen over tegoed bij een schoon resultaat",
+        "payment_resync": "Een betaling opnieuw met Stripe afstemmen",
+        "payment_refund_handled": "Een mislukte terugbetaling als afgehandeld markeren",
+        "money_approval_approve": "Een geldactie goedkeuren",
+        "money_approval_reject": "Een geldactie afwijzen",
+        "account_email_request": "Een wijziging van het inlogadres voor een klant vastleggen",
+        "account_email_apply": "Het inlogadres van een account wijzigen",
+        "account_email_cancel": "Een wijziging van het inlogadres annuleren",
+        "account_delete_request": "Een verwijderverzoek voor een klant vastleggen",
+        "account_export": "De gegevens van een klant exporteren",
+        "account_delete_verify": "De controles voor een verwijdering vastleggen",
+        "account_delete_decide": "Beslissen over ongebruikt tegoed voor een verwijdering",
+        "account_delete_override": "De terugbetaalregel van een verwijdering opzijzetten",
+        "account_delete_cancel": "Een verwijdering annuleren",
+        "staff_2fa_reset": "De tweede factor van een andere medewerker terugzetten"
+      },
+      "runStopKind": {
+        "cancel": "annulering",
+        "kill": "noodstop",
+        "hold": "blokkade",
+        "stall": "vastgelopen",
+        "timeout": "time-out"
+      },
+      "runSeverity": {
+        "critical": "kritiek",
+        "high": "hoog",
+        "medium": "middel",
+        "low": "laag",
+        "info": "info"
+      },
+      "runHoldStatus": {
+        "open": "open",
+        "released": "opgeheven",
+        "rejected": "afgewezen"
+      },
+      "reviewChannel": {
+        "phone": "Telefoongesprek met een gepubliceerd nummer van de organisatie",
+        "email": "E-mail naar een functioneel mailadres van de organisatie",
+        "video": "Videogesprek",
+        "in-person": "Persoonlijk",
+        "other": "Anders, beschreven in de notitie"
+      },
+      "rejectionChannel": {
+        "none": "Geen contact: het document zelf was niet acceptabel",
+        "phone": "Telefoongesprek met een gepubliceerd nummer van de organisatie",
+        "email": "E-mail naar een functioneel mailadres van de organisatie",
+        "video": "Videogesprek",
+        "in-person": "Persoonlijk",
+        "other": "Anders, beschreven in de notitie"
+      },
+      "statementValidity": {
+        "1": "90 dagen vanaf de datum van ondertekening",
+        "2": "90 dagen vanaf de dag dat wij het bevestigen"
+      }
+    },
+    "holdCovers": {
+      "run": "Test {runId} ({host}, {email})",
+      "runGone": "Test {runId}, die niet meer bestaat",
+      "account": "Elke test van {email}",
+      "accountGone": "Elke test van een account dat niet meer bestaat",
+      "host": "Elke test op {host}, van elke klant",
+      "gone": "Een test of account dat niet meer bestaat",
+      "noAddress": "geen adres"
+    },
+    "deliveryLog": {
+      "issued": "Code {code} uitgegeven",
+      "opened": "Rapport geopend met code {code}",
+      "wrongCode": "Verkeerde code ingevoerd op de link van code {code}",
+      "locked": "Code {code} geblokkeerd na te veel verkeerde codes",
+      "problem": {
+        "bundle_missing": "Code {code} was juist, maar het opgeslagen rapport is niet gevonden. Er is niets uitgegeven.",
+        "bundle_damaged": "Code {code} was juist, maar het opgeslagen rapport kwam niet door de integriteitscontrole. Er is niets uitgegeven.",
+        "other": "Code {code} was juist, maar het opgeslagen rapport kon niet worden gelezen"
+      },
+      "replaced": "Code {code} werkt niet meer: er is een nieuwe code uitgegeven",
+      "expired": "Code {code} verlopen",
+      "summary": {
+        "issued": "{count, plural, one {{count} code uitgegeven} other {{count} codes uitgegeven}}",
+        "neverOpened": "nooit geopend",
+        "opened": "{count, plural, one {{count} keer geopend} other {{count} keer geopend}}",
+        "wrong": "{count, plural, one {{count} verkeerde code} other {{count} verkeerde codes}}",
+        "locked": "minstens een keer geblokkeerd"
+      }
+    },
+    "abuse": {
+      "eyebrow": "Misbruikdesk",
+      "title": "Meldingen, op volgorde van termijn.",
+      "holds": "Blokkades",
+      "logNotice": "Melding vastleggen",
+      "lead": "Elke misbruikmelding over ons scanverkeer krijgt een ticket: wie wat meldde, de test erachter, het machtigingsdossier, wat we deden en wanneer.",
+      "deadlineNote": "De termijn van de provider is meestal 24 uur, soms korter.",
+      "error": {
+        "missing": "Dat ticket bestaat niet.",
+        "range": "Kies een geldige periode voor de export."
+      },
+      "deadline": {
+        "closed": "Gesloten op {when}",
+        "closedNoDate": "Gesloten",
+        "none": "Geen termijn genoemd",
+        "overdue": "{time} te laat",
+        "due": "Nog {time}"
+      },
+      "search": {
+        "placeholder": "Referentie, afzender, bronadres, doel of meldingsnummer",
+        "show": "Toon",
+        "open": "Open",
+        "closed": "Gesloten"
+      },
+      "explainer": {
+        "title": "Zo behandel je een melding",
+        "log": {
+          "title": "Vastleggen en bevestigen",
+          "text": "Leg de melding vast met de termijn. Laat de afzender binnen een uur weten dat we ermee bezig zijn."
+        },
+        "find": {
+          "title": "Zoek de test",
+          "text": "Bronadres plus tijdstip, de doelhost of een test-id leidt naar de test en naar de machtiging van de klant."
+        },
+        "contain": {
+          "title": "Indammen",
+          "text": "Stop de test, plaats een blokkade of zet het adres in quarantaine als de melding daarom vraagt, of als de machtiging ontbreekt."
+        },
+        "close": {
+          "title": "Antwoorden en sluiten",
+          "text": "Antwoord binnen vier uur met de feiten en het dossier. Sluit het ticket als de afzender dat bevestigt."
+        },
+        "note": "Een ticket blijft na het sluiten twee jaar bewaard. Je kunt het altijd voor de provider exporteren."
+      },
+      "stats": {
+        "open": "Open",
+        "openNote": "Tickets die niet gesloten zijn",
+        "overdue": "Te laat",
+        "overdueNote": "Termijn uit de melding verstreken",
+        "urgent": "Termijn binnen {hours} uur",
+        "urgentNote": "Beantwoord deze eerst",
+        "holds": "Open blokkades",
+        "holdsNote": "Tests eronder wachten op een besluit",
+        "holdsNoneNote": "Er wacht geen test"
+      },
+      "empty": {
+        "noMatch": "Geen ticket gevonden",
+        "noClosed": "Nog geen gesloten ticket",
+        "noOpen": "Geen open melding",
+        "noMatchText": "Probeer het kale IP-adres, de hostnaam of de referentie.",
+        "noOpenText": "Komt er een melding binnen, leg die dan eerst hier vast. De klok loopt vanaf ontvangst, niet vanaf het vastleggen."
+      },
+      "table": {
+        "ticket": "Ticket",
+        "received": "Ontvangen",
+        "sender": "Afzender",
+        "sourceTarget": "Bron en doel",
+        "run": "Test",
+        "deadline": "Termijn",
+        "status": "Status"
+      },
+      "row": {
+        "notice": "Melding {id}",
+        "noSourceIp": "geen bronadres",
+        "noTarget": "geen doel",
+        "notLinked": "niet gekoppeld",
+        "acknowledged": "Bevestigd",
+        "notAcknowledged": "Niet bevestigd"
+      },
+      "resolution": {
+        "authorized": "Geautoriseerd",
+        "false-positive": "Vals alarm",
+        "incident": "Incident",
+        "other": "Anders",
+        "closed": "Gesloten"
+      },
+      "pagerNoun": "tickets",
+      "complaints": {
+        "heading": "Mail gemeld als spam",
+        "count": "{count, plural, one {Eén ontvanger heeft} other {{count} ontvangers hebben}} de afgelopen {days} dagen een mail van ons als spam gemarkeerd.",
+        "newest": "De {shown} nieuwste staan hieronder.",
+        "signal": "Dit is een signaal, geen misbruikmelding: er komt geen blokkade van en er wordt niets gestopt.",
+        "look": "Bekijk het account als de mails ervan naar mensen gaan die er niet om vroegen, bijvoorbeeld verificatiecodes naar een domein dat het account niet bezit.",
+        "addressNotRecorded": "adres niet vastgelegd",
+        "kind": ", soort mail: {kind}",
+        "suppressed": "We mailen dit adres niet meer.",
+        "notSuppressed": "Het adres is niet uitgesloten.",
+        "account": "Account",
+        "noAccount": "geen account",
+        "all": "Bekijk ze allemaal in de auditlog"
+      },
+      "export": {
+        "heading": "Log exporteren",
+        "ask": "De provider kan het misbruiklog altijd opvragen.",
+        "format": "Eén regel per ticket, met de velden die de provider vraagt. Cellen die een spreadsheet als formule zou uitvoeren, worden onschadelijk gemaakt.",
+        "audit": "Elke export komt in de auditlog.",
+        "from": "Ontvangen vanaf (UTC)",
+        "to": "Ontvangen tot en met (UTC)"
+      }
+    },
+    "abuseNew": {
+      "desk": "Misbruikdesk",
+      "title": "Melding vastleggen.",
+      "lead": "Eerst vastleggen, dan uitzoeken. Neem over wat de melding zegt, ook de termijn. Alle tijden zijn in UTC.",
+      "error": {
+        "required": "Afzender, kanaal en soort zijn verplicht.",
+        "received": "Het tijdstip van ontvangst is geen geldig tijdstip in het verleden. Gebruik UTC.",
+        "deadline": "De termijn is geen geldig tijdstip. Gebruik UTC of laat het veld leeg.",
+        "occurred": "Het tijdstip van het verkeer is geen geldig tijdstip. Gebruik UTC of laat het veld leeg.",
+        "ip": "Het bronadres is geen geldig IP-adres.",
+        "target": "Het doel is geen geldige hostnaam."
+      },
+      "sender": "Afzender",
+      "senderHint": "Het adres of de naam waar de melding vandaan kwam.",
+      "noticeId": "Hun meldingsnummer (optioneel)",
+      "channel": "Kanaal",
+      "nature": "Soort",
+      "receivedAt": "Ontvangen op (UTC)",
+      "receivedAtHint": "Wanneer de melding bij ons binnenkwam, niet wanneer je hem vastlegt. Hier begint de klok.",
+      "deadlineAt": "Termijn in de melding (UTC)",
+      "deadlineAtHint": "Laat leeg als de melding geen termijn noemt. We gaan dan uit van 24 uur na ontvangst en zetten dat op het ticket.",
+      "sourceIp": "Bronadres (optioneel)",
+      "sourceIpHint": "Het adres waar het verkeer volgens hen vandaan kwam.",
+      "target": "Doel (optioneel)",
+      "targetHint": "De host die geraakt is. Een volledige URL mag, we bewaren de host.",
+      "occurredAt": "Tijdstip van het verkeer (UTC, optioneel)",
+      "occurredAtHint": "Het moment in hun logs. Samen met het bronadres leidt het naar de test.",
+      "rawMessage": "De volledige melding",
+      "rawMessagePlaceholder": "Plak het hele bericht, met headers als je die hebt.",
+      "rawMessageHint": "Wordt als platte tekst bij het ticket bewaard en meegegeven als de provider om het log vraagt.",
+      "notes": "Notities (optioneel)",
+      "submit": "Ticket openen"
+    },
+    "holds": {
+      "desk": "Misbruikdesk",
+      "title": "Blokkades",
+      "lead": "Een blokkade houdt tests tegen zolang een zaak wordt uitgezocht. Die geldt voor één test, voor elke test van één klant of voor elke test op één host.",
+      "ok": {
+        "hold-placed": "De blokkade is geplaatst. Tests eronder starten pas als die is opgeheven.",
+        "hold-exists": "Een open blokkade dekt precies dit al. Er is niets toegevoegd.",
+        "hold-decided": "Over die blokkade is al besloten.",
+        "hold-released": "De blokkade is opgeheven.",
+        "hold-rejected": "De blokkade is afgewezen."
+      },
+      "released": {
+        "none": "Er ging geen test terug in de rij.",
+        "some": "{count, plural, one {{count} test ging terug in de rij.} other {{count} tests gingen terug in de rij.}}"
+      },
+      "rejected": {
+        "none": "Er is geen test gestopt.",
+        "some": "{count, plural, one {{count} test eronder is gestopt, zonder kosten voor de klant.} other {{count} tests eronder zijn gestopt, zonder kosten voor de klant.}}"
+      },
+      "error": {
+        "confirm": "Vink eerst het bevestigingsvakje aan.",
+        "reason": "Schrijf een reden van minstens 10 tekens. Die komt in de auditlog.",
+        "hold-scope": "Kies waar de blokkade voor geldt.",
+        "hold-target": "Daaronder is niets gevonden. Een test vraagt het id, een klant het adres van het account, een host een naam als shop.example.com.",
+        "hold-missing": "Die blokkade bestaat niet."
+      },
+      "links": {
+        "ticket": "Ticket {reference}",
+        "run": "Testdossier",
+        "customer": "Klant"
+      },
+      "open": {
+        "heading": "Open blokkades",
+        "none": "Er is niets geblokkeerd.",
+        "some": "{total} open blokkades. De {shown} nieuwste staan hieronder.",
+        "all": "{count, plural, one {{count} open blokkade, nieuwste eerst.} other {{count} open blokkades, nieuwste eerst.}}",
+        "old": "{count, plural, one {Eén staat al langer dan {days} dagen open.} other {{count} staan al langer dan {days} dagen open.}}",
+        "emptyTitle": "Geen open blokkade",
+        "emptyText": "Plaats een blokkade als een test, een klant of een doel moet wachten tot een klacht is opgehelderd."
+      },
+      "item": {
+        "placed": "Geplaatst op {when} door {who}.",
+        "age": "Staat {time} open.",
+        "old": "Langer dan {days} dagen open",
+        "noRuns": "Geen open test eronder",
+        "runs": "{count, plural, one {{count} test eronder} other {{count} tests eronder}}"
+      },
+      "explainer": {
+        "title": "Wat een blokkade doet",
+        "wait": {
+          "title": "Tests eronder wachten",
+          "text": "Een test onder een blokkade wordt overgeslagen als een worker om werk vraagt. Een test die al loopt, wordt gepauzeerd en gaat terug in de rij. Zolang hij wacht, wordt er niets in rekening gebracht."
+        },
+        "release": {
+          "title": "Opheffen",
+          "text": "De zaak is opgehelderd. De tests houden hun plek in de rij en starten zodra er een worker vrij is."
+        },
+        "reject": {
+          "title": "Afwijzen",
+          "text": "De tests onder de blokkade worden definitief gestopt. De klant betaalt er niet voor."
+        },
+        "note": "Plaatsen, opheffen en afwijzen komen met je reden in de auditlog. Een blokkade vanuit een misbruikticket komt ook op dat ticket. Een blokkade heeft geen tijdslimiet: de tests eronder wachten en houden hun budget gereserveerd. Daarom staat een blokkade die langer dan {days} dagen open is op het overzicht, bij de punten die aandacht vragen."
+      },
+      "place": {
+        "heading": "Een blokkade plaatsen",
+        "when": "Voor een zaak zonder misbruikticket. Is er een ticket, plaats de blokkade dan vanuit het ticket, zodat ze bij elkaar blijven.",
+        "scope": "Waar de blokkade voor geldt",
+        "scopeRun": "Eén test",
+        "scopeCustomer": "Elke test van een klant",
+        "scopeHost": "Elke test op een host",
+        "value": "Test-id, adres van het account of hostnaam",
+        "reasonHint": "De eigenaar van het doel betwist de test, we wachten op hun antwoord",
+        "confirm": "Plaats de blokkade. Tests eronder starten niet, en een test die al loopt, wordt gepauzeerd.",
+        "submit": "Blokkade plaatsen",
+        "roleNote": "Je bent ingelogd met de rol {role}. Voor plaatsen, opheffen en afwijzen van een blokkade is de rol Ops of hoger nodig."
+      },
+      "decided": {
+        "heading": "Onlangs besloten",
+        "text": "De laatste {count} blokkades die zijn opgeheven of afgewezen. De auditlog heeft ze allemaal.",
+        "empty": "Nog geen blokkade opgeheven of afgewezen.",
+        "covered": "Gold voor",
+        "decision": "Besluit",
+        "placed": "Geplaatst",
+        "readMore": "Meer lezen",
+        "released": "Opgeheven",
+        "rejected": "Afgewezen",
+        "when": "{when} door {who}",
+        "by": "door {who}",
+        "audit": "Blokkades in de auditlog"
+      }
+    },
+    "holdForms": {
+      "release": {
+        "summary": "Blokkade opheffen",
+        "reason": "Waarom mogen de tests door?",
+        "reasonHint": "De eigenaar heeft de test telefonisch bevestigd, machtiging gecontroleerd",
+        "confirm": "Hef de blokkade op. Tests eronder wachten niet langer.",
+        "submit": "Opheffen"
+      },
+      "reject": {
+        "summary": "Afwijzen en de tests stoppen",
+        "reason": "Waarom worden de tests gestopt?",
+        "reasonHint": "Geen machtiging voor dit doel, de eigenaar heeft de test niet besteld",
+        "confirmNone": "Wijs de blokkade af. Er staat nu geen open test onder, dus er wordt niets gestopt.",
+        "confirm": "{count, plural, one {Stop {count} test onder deze blokkade definitief. De klant betaalt niets. Dit kun je niet ongedaan maken.} other {Stop {count} tests onder deze blokkade definitief. De klant betaalt niets. Dit kun je niet ongedaan maken.}}",
+        "submit": "Afwijzen"
+      }
+    },
+    "ticket": {
+      "back": "Misbruikdesk",
+      "eyebrow": "Misbruikticket",
+      "lead": "{nature} gemeld door {sender}, ontvangen {received}.",
+      "printable": "Afdrukbaar dossier",
+      "ok": {
+        "created": "Het ticket is geopend. Bevestig de ontvangst van de melding en zoek daarna de test.",
+        "updated": "De feiten zijn bijgewerkt.",
+        "unchanged": "Er is niets veranderd.",
+        "linked": "De test is gekoppeld en het machtigingsdossier is op dit ticket vastgezet.",
+        "linked-gaps": "De test is gekoppeld, maar het machtigingsdossier heeft hiaten. Lees ze voordat je antwoordt.",
+        "unlinked": "De test is ontkoppeld.",
+        "acknowledged": "Gemarkeerd als bevestigd. Stuur de ontvangstbevestiging vanuit de misbruikmailbox als je dat nog niet hebt gedaan.",
+        "already-acknowledged": "Dit ticket was al bevestigd.",
+        "ip-quarantined": "Het bronadres staat in quarantaine: er start geen nieuwe test meer vanaf. Een test die het adres al gebruikt, wordt hierdoor niet gestopt.",
+        "ip-already-quarantined": "Het bronadres stond al in quarantaine.",
+        "stop-address-none": "Er staat geen open test op dit adres. Er is niets gestopt.",
+        "hold-placed": "De blokkade is geplaatst. Tests eronder starten pas als de blokkade is opgeheven.",
+        "hold-exists": "Een open blokkade dekt precies dit al. Er is niets toegevoegd.",
+        "hold-decided": "Over die blokkade is al besloten.",
+        "closed": "Het ticket is gesloten. Het blijft twee jaar in het logboek.",
+        "already-closed": "Dit ticket was al gesloten.",
+        "reopened": "Het ticket is weer open.",
+        "report-withdrawn": "Het rapport is ingetrokken: de leveringscodes, het verzegelde bestand en het dossier ervan zijn verwijderd, en de klant heeft per melding en mail gehoord waarom.",
+        "withdraw-none": "Deze test heeft geen rapport om in te trekken. Er is niets veranderd."
+      },
+      "error": {
+        "closed": "Dit ticket is gesloten. Heropen het om het te wijzigen.",
+        "date": "Een van de tijden is niet geldig. Gebruik UTC.",
+        "ip": "Het bron-IP is geen geldig adres.",
+        "target": "Het doel is geen geldige hostnaam.",
+        "run": "Die test bestaat niet.",
+        "confirm": "Vink eerst het bevestigingsvakje aan.",
+        "no-ip": "Dit ticket heeft geen bron-IP. Vul het eerst in bij de melding.",
+        "no-run": "Er is geen test aan dit ticket gekoppeld. Zoek eerst de test.",
+        "stop-address-partial": "De opdracht kwam niet bij elke test op dit adres aan. Elke test staat hieronder bij \"Ondernomen actie\". Bekijk de tests en geef de stop opnieuw.",
+        "stop-unrecorded": "De stop is uitgevoerd, maar kon niet op dit ticket worden vastgelegd. Het auditlog van de test heeft hem wel. Noteer de tijd en wat er is gestopt onder \"Feiten corrigeren\".",
+        "reason": "Schrijf een reden van minstens 10 tekens. Die komt in het auditlog.",
+        "hold-scope": "Kies waarvoor de blokkade geldt.",
+        "hold-target": "Dit ticket noemt niet wat die blokkade nodig heeft. Koppel eerst de test of vul het doel in.",
+        "hold-missing": "Die blokkade bestaat niet.",
+        "resolution": "Kies een afhandeling.",
+        "note": "Schrijf een slotnotitie van minstens 10 tekens: wat er is geantwoord en wat de afzender terugschreef.",
+        "no-record": "Een ticket kan alleen als geautoriseerd worden gesloten als er een test is gekoppeld en het machtigingsdossier compleet is.",
+        "withdraw-unnotified": "Het rapport is ingetrokken, maar de melding aan de klant kon niet worden aangemaakt. Laat de klant vanuit de misbruikmailbox weten waarom het rapport weg is.",
+        "withdraw-unrecorded": "Het rapport is ingetrokken en de klant is ingelicht, maar het kon niet op dit ticket worden vastgelegd. Het auditlog van de test heeft het wel. Noteer het onder \"Feiten corrigeren\"."
+      },
+      "flash": {
+        "stopAddress": "De stopopdracht gold voor {count, plural, one {{count} test} other {{count} tests}} op dit adres. Wat er met elke test is gebeurd, staat hieronder bij \"Ondernomen actie\".",
+        "stopAddressRuns": "De stopopdracht gold voor de tests op dit adres. Wat er met elke test is gebeurd, staat hieronder bij \"Ondernomen actie\".",
+        "holdReleased": "De blokkade is opgeheven.",
+        "holdReleasedNone": "De blokkade is opgeheven. Er ging geen test terug in de rij.",
+        "holdReleasedRuns": "De blokkade is opgeheven. {count, plural, one {{count} test staat weer in de rij.} other {{count} tests staan weer in de rij.}}",
+        "holdRejected": "De blokkade is afgewezen.",
+        "holdRejectedNone": "De blokkade is afgewezen. Er is geen test gestopt.",
+        "holdRejectedRuns": "De blokkade is afgewezen. {count, plural, one {{count} test eronder is gestopt, zonder kosten voor de klant.} other {{count} tests eronder zijn gestopt, zonder kosten voor de klant.}}"
+      },
+      "values": {
+        "now": "nu",
+        "thisCustomer": "deze klant",
+        "noEmail": "account zonder adres",
+        "notStated": "niet genoemd",
+        "nothingNoted": "niets genoteerd",
+        "notYet": "nog niet",
+        "nothingOnFile": "niets vastgelegd",
+        "notOnFile": "niet vastgelegd",
+        "notStarted": "niet gestart",
+        "notFinished": "niet klaar",
+        "system": "het systeem"
+      },
+      "deadline": {
+        "label": "Deadline",
+        "closed": "Gesloten {at}",
+        "none": "Geen deadline genoemd",
+        "closedLine": "Afhandeling: {resolution}. Gesloten door {closedBy}.",
+        "closedKeep": "Afhandeling: {resolution}. Gesloten door {closedBy}. Bewaren tot {date}.",
+        "answerBy": "De melding moet uiterlijk {at} beantwoord zijn.",
+        "urgent": "Behandel het als urgent en vraag de afzender naar de precieze deadline.",
+        "targets": "Onze reactietijden: ontvangst bevestigen binnen 1 uur na binnenkomst, de test stoppen binnen 1 uur na bevestiging, antwoorden met het bewijs binnen 4 uur.",
+        "targetsPassed": "Onze reactietijden: ontvangst bevestigen binnen 1 uur na binnenkomst ({elapsed} verstreken), de test stoppen binnen 1 uur na bevestiging, antwoorden met het bewijs binnen 4 uur."
+      },
+      "chips": {
+        "acknowledged": "Bevestigd {at}",
+        "notAcknowledged": "Nog niet bevestigd",
+        "runLinked": "Test gekoppeld",
+        "runNotFound": "Test nog niet gevonden",
+        "recordComplete": "Dossier compleet",
+        "recordGaps": "Dossier heeft hiaten",
+        "stopOrdered": "Stop gegeven {at}",
+        "runStopped": "Test gestopt {at}",
+        "openHolds": "{count, plural, one {{count} open blokkade} other {{count} open blokkades}}"
+      },
+      "fields": {
+        "sender": "Afzender",
+        "channel": "Kanaal",
+        "noticeId": "Hun meldingsnummer",
+        "sourceIp": "Bron-IP",
+        "target": "Doel",
+        "occurredAt": "Tijd van het verkeer",
+        "received": "Ontvangen",
+        "loggedBy": "Vastgelegd door",
+        "evidence": "Bewijs bewaard in",
+        "notes": "Notities",
+        "deadlineUtc": "Deadline (UTC)",
+        "occurredAtUtc": "Tijd van het verkeer (UTC)",
+        "runStoppedAtUtc": "Test gestopt om (UTC)",
+        "actionTaken": "Ondernomen actie"
+      },
+      "notice": {
+        "title": "De melding",
+        "note": "Wat de afzender ons meldde. Corrigeer een feit als de melding toch iets anders blijkt te zeggen.",
+        "raw": "De volledige melding",
+        "noRaw": "De tekst van de melding is niet geplakt.",
+        "correct": "Feiten corrigeren",
+        "actionTakenHint": "Wat er is gestopt of gewijzigd, en wanneer",
+        "evidenceHint": "Waar het logfragment en het voorbeeldverzoek zijn opgeslagen"
+      },
+      "find": {
+        "title": "Zoek de test",
+        "note": "Een bron-IP met een tijd, de doelhost of een test-id. Alleen tests die op dat moment actief waren tellen mee, met wat speling voor de klok van de melder.",
+        "linked": "Gekoppelde test: {host} {id}",
+        "linkedFacts": "{email}, pakket {tier}, budget {budget}. Gestart {started}, klaar {finished}. Bron {source}.",
+        "linkedFactsWorker": "{email}, pakket {tier}, budget {budget}. Gestart {started}, klaar {finished}. Bron {source}, worker {worker}.",
+        "customer": "Klant",
+        "unlink": "Dit is de verkeerde test, ontkoppel hem",
+        "gone": "Test {id} was gekoppeld en bestaat niet meer. Het machtigingsdossier staat hieronder bewaard.",
+        "at": "Om (UTC)",
+        "host": "Doelhost",
+        "runId": "Test-id",
+        "margin": "Klokspeling",
+        "margin5": "5 min",
+        "margin15": "15 min",
+        "margin60": "1 uur",
+        "margin240": "4 uur",
+        "enterClue": "Vul een bron-IP, een doelhost of een test-id in om te zoeken.",
+        "noMatch": "Geen enkele test van ons komt overeen.",
+        "noMatchAt": "Geen test met deze gegevens was actief binnen {minutes} minuten rond {at}.",
+        "noMatchAny": "Geen test komt overeen met deze gegevens.",
+        "widen": "Vergroot de klokspeling, controleer de tijdzone van de melding of zoek alleen op het doel.",
+        "traffic": "De gateway telde in dat venster {requests, plural, one {{requests} verzoek} other {{requests} verzoeken}} vanaf {ip} ({samples, plural, one {{samples} meting} other {{samples} metingen}}).",
+        "noTraffic": "De gateway heeft helemaal geen verkeersmetingen voor {ip}. Valt het adres niet in een van onze adresreeksen, dan was dit niet ons verkeer.",
+        "candidateFacts": "{email}, pakket {tier}. Gestart {started}, klaar {finished}. Bron {source}.",
+        "linkedChip": "Gekoppeld",
+        "link": "Koppel deze test",
+        "reasons": {
+          "runId": "Het test-id komt overeen.",
+          "assigned": "{ip} was aan deze test toegewezen van {from} tot {until}.",
+          "assignedAt": "{ip} was aan deze test toegewezen van {from} tot {until}, en dat omvat de gemelde tijd.",
+          "reported": "De worker meldde {ip} als bron van deze test.",
+          "reportedAt": "De worker meldde {ip} als bron van deze test, en de test was actief op de gemelde tijd.",
+          "measured": "Het portaal mat {ip} als bron van het verkeer van deze test.",
+          "measuredAt": "Het portaal mat {ip} als bron van het verkeer van deze test, en de test was actief op de gemelde tijd.",
+          "targeted": "Deze test was gericht op {host}.",
+          "targetedAt": "Deze test was gericht op {host} en was actief op de gemelde tijd."
+        }
+      },
+      "record": {
+        "title": "Machtigingsdossier",
+        "note": "Vastgezet toen de test werd gekoppeld: de machtiging van de klant voor deze test en het eigendomsbewijs erachter. Het verandert niet als het domein opnieuw wordt geverifieerd.",
+        "notFrozen": "Er is een test gekoppeld, maar er is geen dossier voor vastgezet. Ontkoppel de test en koppel hem opnieuw om het dossier vast te zetten. Vertel de afzender tot die tijd niet dat het verkeer geautoriseerd was.",
+        "noRun": "Er is geen test gekoppeld, dus er is geen dossier. Vertel de afzender zonder dossier niet dat het verkeer geautoriseerd was. Is de test niet te vinden, dan is het verkeer misschien niet van ons.",
+        "gapsTitle": "Het dossier dekt deze test niet volledig",
+        "gapsAdvice": "Behandel dit als een echt incident tot het tegendeel bewezen is: stop de test, schakel de juridische afdeling in en beweer niet dat er een machtiging is.",
+        "account": "Account",
+        "runTarget": "Doel van de test",
+        "scope": "Bereik",
+        "scopeValue": "pakket {tier}, modus {mode}, plafond {cap}",
+        "provenBy": "Eigendom bewezen met",
+        "proofRecorded": "Bewijs vastgelegd",
+        "validUntil": "Bewijs geldig tot",
+        "validUntilRevoked": "{at}, ingetrokken",
+        "authorized": "Klant machtigde de test",
+        "consent": "Toestemming voor tests die gegevens wijzigen",
+        "consentYes": "Ja, uitdrukkelijk",
+        "scanWindow": "Scanvenster",
+        "scanWindowValue": "{from} tot {until}",
+        "userAgent": "User-agent van de scanner",
+        "agreed": "Waarmee de klant akkoord ging (versie {version})",
+        "evidence": "Eigendomsbewijs",
+        "frozen": "Vastgezet {at}. {printable} om het bij het antwoord te voegen, of {redacted}.",
+        "printableLink": "Open het afdrukbare dossier",
+        "redactedLink": "de versie zonder het adres van de klant",
+        "shortened": "... (hier ingekort, volledig in de JSON-export)"
+      },
+      "contain": {
+        "title": "Indammen",
+        "note": "Stop waar de melding over gaat. De tijd van de stop komt op dit ticket, dus ook in het antwoord en in het logboek.",
+        "keptSummary": "Wat bewaard blijft en wat verdwijnt",
+        "kept": "Dit ticket, het machtigingsdossier, het auditlog en de verkeersmetingen blijven altijd bewaard.",
+        "removed": "Wat de scanner uploadde voor een test die is gestopt, of gepauzeerd terwijl eraan werd gewerkt, wordt verwijderd. Het rapport van een afgeronde test kun je hieronder intrekken.",
+        "roleNote": "Je bent ingelogd met de rol {role}: je kunt dit ticket vastleggen, koppelen, beantwoorden en sluiten. Een test stoppen, een blokkade plaatsen of erover beslissen, het adres in quarantaine zetten en een rapport intrekken vragen de rol Ops of hoger."
+      },
+      "run": {
+        "title": "De test",
+        "gone": "De gekoppelde test bestaat niet meer. Er is niets te stoppen.",
+        "none": "Er is nog geen test gekoppeld. Zoek eerst de test, in de stap hierboven.",
+        "state": "Status van {host} {id}: {status}.",
+        "stateEnded": "Status van {host} {id}: {status}, beëindigd {ended}.",
+        "file": "Testdossier",
+        "orderOpen": "Er is een stop gegeven op {at} door {actor}: {kind}.",
+        "orderDone": "De test is gestopt na een opdracht van {at} door {actor}: {kind}.",
+        "orderDeadline": "De worker heeft tot {at}. Daarna beëindigt het portaal de test zelf.",
+        "orderWaived": "De klant betaalt niets.",
+        "orderMetered": "De klant betaalt het werk tot de stop.",
+        "ended": "De test is beëindigd. Er is niets meer te stoppen.",
+        "notStarted": "De test is nog niet begonnen. Een stop annuleert hem meteen en kost de klant niets.",
+        "replaces": "Een opdracht van de misbruikdesk vervangt die en beëindigt de test definitief. De tien minuten van de eerste opdracht lopen door.",
+        "stopTells": "Een stop zegt de worker de test te beëindigen. Hij krijgt tien minuten, daarna beëindigt het portaal de test zelf.",
+        "waive": "Voor deze test is nu geen geldige machtiging vastgelegd, dus de stop kost de klant niets.",
+        "metered": "Er is een geldige machtiging vastgelegd, dus de klant betaalt het werk tot de stop en de rest van de reservering op het saldo komt vrij.",
+        "stop": "Deze test stoppen",
+        "stopHint": "De eigenaar van het doel zegt dat de test niet besteld is",
+        "stopConfirm": "Stop de test op {host}. Een gestopte test start niet opnieuw."
+      },
+      "orderKind": {
+        "kill": "een stop door ons team",
+        "hold": "een pauze voor een beoordeling",
+        "cancel": "een annulering",
+        "stall": "een herstart omdat de worker geen voortgang liet zien",
+        "timeout": "de tijdslimiet"
+      },
+      "report": {
+        "title": "Het rapport",
+        "stored": "Het verzegelde rapport van deze test is opgeslagen sinds {at} en de klant kan het openen. Blijkt de machtiging achter de test ongeldig, trek het rapport dan in: de leveringscodes, het verzegelde bestand en het dossier ervan worden definitief verwijderd, en de klant hoort waarom.",
+        "withdraw": "Rapport intrekken",
+        "reasonLabel": "Waarom wordt het rapport ingetrokken? De klant leest dit.",
+        "reasonHint": "De eigenaar van de site heeft deze test niet gemachtigd",
+        "confirm": "Trek het rapport van de test op {host} in. De klant kan het daarna niet meer openen, en dit kan niet ongedaan worden gemaakt.",
+        "heldBack": "Deze test eindigde zonder rapport, dus de klant kan niet openen wat de scanner ervoor uploadde. De opruimtaak voor tests verwijdert dat bestand, dus er is niets in te trekken.",
+        "withdrawn": "Het rapport van deze test is ingetrokken op {at} door {actor}. De leveringscodes, het verzegelde bestand en het dossier ervan zijn verwijderd.",
+        "none": "Er is geen rapport van deze test opgeslagen, dus er is niets in te trekken.",
+        "refund": "Voor deze test is {amount} in rekening gebracht: als dat onder een ongeldige machtiging was, betaal het terug met een terugbetaling of een correctie bij {link}.",
+        "refundLink": "de betalingen van {email}"
+      },
+      "address": {
+        "title": "Het bronadres",
+        "none": "Het ticket heeft geen bron-IP.",
+        "quarantined": "{ip} staat sinds {at} in quarantaine: er start geen nieuwe test meer vanaf. {link}.",
+        "manage": "Beheren op de pagina Bronadressen",
+        "inService": "{ip} is in gebruik.",
+        "inServiceHint": "{ip} is in gebruik. Zet het in quarantaine als de melding over het adres zelf gaat, bijvoorbeeld een vermelding op een blocklist: er start dan geen nieuwe test meer vanaf.",
+        "quarantine": "Dit adres in quarantaine zetten",
+        "quarantineHint": "De provider vraagt ons dit adres niet meer te gebruiken tot de melding is gesloten",
+        "quarantineConfirm": "Haal {ip} uit gebruik: er start geen nieuwe test meer vanaf. Een test die het al gebruikt, wordt hierdoor niet gestopt.",
+        "quarantineButton": "In quarantaine zetten",
+        "runs": "Open tests op dit adres",
+        "noRuns": "Op dit moment geen.",
+        "runStopOrdered": "{email}, stop gegeven {at}",
+        "allOrdered": "Elke test op dit adres heeft een stopopdracht van ons team.",
+        "quarantineNote": "Quarantaine houdt nieuwe tests van dit adres af. Een test die het adres al gebruikt, stopt er niet door: daarvoor is de knop hieronder.",
+        "stopAll": "Elke test op dit adres stoppen",
+        "stopAllExplain": "Elke test wordt op zijn eigen dossier beoordeeld. Met een geldige machtiging betaalt de klant het werk tot de stop. Zonder machtiging kost de stop de klant niets. Een test die nog niet was begonnen, kost niets.",
+        "stopAllHint": "De provider meldt aanvalsverkeer vanaf dit adres",
+        "stopAllConfirm": "Stop {count, plural, one {{count} test} other {{count} tests}} op {ip}. Een gestopte test start niet opnieuw.",
+        "stopAllButton": "Elke test stoppen"
+      },
+      "holds": {
+        "title": "Blokkades",
+        "all": "Alle blokkades",
+        "none": "Geen open blokkade dekt deze test, deze klant of dit doel.",
+        "reason": "Reden: {reason}",
+        "placed": "Geplaatst op {at} door {actor}.",
+        "placedFrom": "Geplaatst op {at} door {actor}, vanuit ticket {reference}.",
+        "noOpenRuns": "Er valt op dit moment geen open test onder.",
+        "openRuns": "{count, plural, one {{count} test valt er op dit moment onder.} other {{count} tests vallen er op dit moment onder.}}",
+        "place": "Een blokkade plaatsen",
+        "scope": "Waarvoor de blokkade geldt",
+        "scopeRun": "Alleen deze test ({host})",
+        "scopeCustomer": "Elke test van {email}",
+        "scopeHost": "Elke test op {host}, van elke klant",
+        "hint": "De eigenaar van het doel betwist de test, we wachten op hun antwoord",
+        "confirm": "Plaats de blokkade. Tests eronder starten niet, en een test waaraan wordt gewerkt, wordt gepauzeerd.",
+        "button": "Blokkade plaatsen",
+        "needTarget": "Koppel de test of vul het doel in om vanuit dit ticket een blokkade te plaatsen.",
+        "explainSummary": "Wat een blokkade doet",
+        "explain": "Een blokkade houdt tests tegen terwijl je de zaak uitzoekt. Een test waaraan wordt gewerkt, wordt gepauzeerd en wacht in de rij; zolang hij wacht, wordt er niets in rekening gebracht. Opheffen laat de tests doorgaan. Afwijzen stopt ze definitief, zonder kosten voor de klant.",
+        "decided": "Besloten",
+        "decidedLine": "{status} op {at} door {actor}: {covers}"
+      },
+      "holdStatus": {
+        "released": "Opgeheven",
+        "rejected": "Afgewezen"
+      },
+      "respond": {
+        "title": "Antwoorden",
+        "note": "De concepten zijn ingevuld vanuit dit ticket en blijven Engels, zoals ze naar de afzender gaan. Antwoorden gaan vanuit de misbruikmailbox, niet vanaf deze pagina. Lees elke regel voordat je iets verstuurt.",
+        "acknowledge": "Ik heb de ontvangstbevestiging verstuurd",
+        "acknowledgeHint": "Legt de tijd van onze eerste reactie vast.",
+        "drafts": {
+          "acknowledgement": "Ontvangstbevestiging",
+          "authorized": "Inhoudelijk antwoord: geautoriseerde test",
+          "counterNotice": "Tegenbericht"
+        },
+        "copy": "Concept kopiëren",
+        "subject": "Onderwerp: {subject}",
+        "noAuthorized": "Het antwoord dat een geautoriseerde test uitlegt, verschijnt hier zodra er een test is gekoppeld en het dossier compleet is. Tot dan is de ontvangstbevestiging het enige eerlijke antwoord."
+      },
+      "close": {
+        "title": "Sluiten",
+        "note": "Sluit als de afzender heeft bevestigd, of als de bezwaarprocedure is afgerond. De afhandeling komt in het logboek voor de provider.",
+        "resolution": "Afhandeling",
+        "closed": "Gesloten",
+        "closedBy": "Gesloten door",
+        "senderConfirmed": "Afzender bevestigde",
+        "reopen": "Dit ticket heropenen",
+        "reopenLabel": "Waarom is het weer open?",
+        "reopenHint": "De afzender schreef terug dat het verkeer doorgaat",
+        "reopenButton": "Heropenen",
+        "choose": "Kies",
+        "confirmedLabel": "De afzender bevestigde dat de zaak is afgerond",
+        "noteLabel": "Slotnotitie",
+        "noteHint": "Wat we antwoordden, wanneer, en wat de afzender terugschreef",
+        "confirm": "Sluit {reference}. Het blijft twee jaar in het logboek en kan worden heropend.",
+        "button": "Ticket sluiten"
+      },
+      "timeline": {
+        "title": "Tijdlijn",
+        "note": "Elke stap op dit ticket, uit het auditlog.",
+        "none": "Nog geen stap vastgelegd.",
+        "open": "Openen in het auditlog",
+        "steps": {
+          "create": "Ticket geopend",
+          "update": "Feiten bijgewerkt",
+          "link_run": "Test gekoppeld",
+          "unlink_run": "Test ontkoppeld",
+          "acknowledge": "Ontvangstbevestiging vastgelegd",
+          "close": "Ticket gesloten",
+          "reopen": "Ticket heropend",
+          "quarantine_ip": "Bronadres in quarantaine gezet",
+          "release_ip": "Bronadres weer in gebruik",
+          "stop_run": "Stopopdracht voor de test",
+          "stop_address": "Stopopdracht voor het adres",
+          "place_hold": "Blokkade geplaatst",
+          "release_hold": "Blokkade opgeheven",
+          "reject_hold": "Blokkade afgewezen",
+          "withdraw_report": "Rapport ingetrokken",
+          "view_record": "Dossier geopend",
+          "export": "Geëxporteerd",
+          "alert_created": "Desk per mail gewaarschuwd: nieuw ticket",
+          "alert_deadline": "Desk per mail herinnerd: deadline binnen het uur"
+        }
+      }
+    },
+    "record": {
+      "back": "Ticket {reference}",
+      "showDetails": "Gegevens van de klant tonen",
+      "hideDetails": "Gegevens van de klant verbergen",
+      "english": "Het dossier zelf blijft Engels: zo gaat het naar de provider."
+    },
+    "requestLog": {
+      "title": "Logboek van verzoeken",
+      "explain": "Wat de scanner voor deze test verstuurde, één rij per verzoek, zoals de worker het vastlegde. Geen bodies, cookies of autorisatieheaders.",
+      "csv": "Rijen als CSV",
+      "notMeasured": "niet gemeten",
+      "measuredMatch": "Gemeten bron: {ip} (komt overeen met het adres dat aan deze test is toegewezen).",
+      "measuredOther": "Gemeten bron: {ip} (aan de test was {assigned} toegewezen).",
+      "measuredNone": "Gemeten bron: {ip}.",
+      "none": "Voor deze test is geen logboek van verzoeken geüpload.",
+      "summary": "{requests, plural, one {{requests} verzoek} other {{requests} verzoeken}} naar {hosts, plural, one {{hosts} host} other {{hosts} hosts}}, van {from} tot {until}.",
+      "summaryNamed": "{requests, plural, one {{requests} verzoek} other {{requests} verzoeken}} naar {hosts, plural, one {{hosts} host} other {{hosts} hosts}} ({names}), van {from} tot {until}.",
+      "answers": "HTTP-antwoorden",
+      "answersValue": "2xx {s2}, 3xx {s3}, 4xx {s4}, 5xx {s5}, geen of anders {other}",
+      "received": "Ontvangen",
+      "bytes": "{count, plural, one {{count} byte} other {{count} bytes}}",
+      "attempts": "Vastgelegde pogingen",
+      "attempt": "{attempt} ({requests, plural, one {{requests} verzoek} other {{requests} verzoeken}}, vanaf {source})",
+      "unmeasured": "een niet gemeten adres",
+      "userAgent": "User-agent",
+      "kept": "Het volledige logboek blijft {days} dagen na de laatste upload van de test bewaard. Deze samenvatting blijft twee jaar bewaard.",
+      "keptUntil": "Het volledige logboek blijft {days} dagen na de laatste upload van de test bewaard, tot {date}. Deze samenvatting blijft twee jaar bewaard.",
+      "removed": "Het volledige logboek is {days} dagen na de laatste upload van de test verwijderd. Deze samenvatting blijft twee jaar bewaard.",
+      "removedOn": "Het volledige logboek is op {date} verwijderd, {days} dagen na de laatste upload van de test. Deze samenvatting blijft twee jaar bewaard."
+    },
+    "tools": {
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd",
+      "print": "Afdrukken of opslaan als pdf"
+    },
+    "deadline": {
+      "due": "Antwoord nodig binnen {time}",
+      "overdue": "{time} te laat"
+    },
+    "runs": {
+      "eyebrow": "Tests",
+      "title": "Wachtrij, workers en stops.",
+      "lead": {
+        "what": "Elke test met zijn klant, worker en bronadres. Alle tijden zijn UTC.",
+        "open": "Open een test voor het machtigingsdossier, het eigendomsbewijs en de knoppen om hem te stoppen of te blokkeren."
+      },
+      "search": {
+        "q": "Test-id, host of klant",
+        "ip": "Bron-IP",
+        "at": "Moment (UTC)",
+        "status": "Status",
+        "any": "Alle",
+        "open": "Open",
+        "unreadable": "Dat moment is niet te lezen. Gebruik een notatie als 2026-12-02 14:30.",
+        "window": "Tests waaraan binnen 15 minuten van {moment} werd gewerkt.",
+        "windowFrom": "Tests waaraan binnen 15 minuten van {moment} werd gewerkt, vanaf {ip}.",
+        "reviewWaiting": "Deep-tests waarvan het rapport wacht op beoordeling door een expert. Open er een om de bevindingen te beoordelen en het rapport vrij te geven."
+      },
+      "table": {
+        "queued": "In wachtrij",
+        "customer": "Klant",
+        "target": "Doel",
+        "depth": "Diepte",
+        "budget": "Budget",
+        "used": "Verbruikt",
+        "status": "Status",
+        "worker": "Worker en bron"
+      },
+      "empty": {
+        "search": "Geen test past bij deze zoekopdracht.",
+        "none": "Nog geen tests."
+      },
+      "freeRetest": "gratis hertest",
+      "line": {
+        "position": "plek {position} van {total}",
+        "held": "geblokkeerd",
+        "stopOrdered": "stop gegeven ({kind})",
+        "stopped": "gestopt ({kind})",
+        "attempt": "poging {count}",
+        "reviewWaiting": "wacht op beoordeling door een expert"
+      },
+      "footer": "Maximaal 100 tests, nieuwste eerst. Zoek gerichter om een oudere test te vinden."
+    },
+    "run": {
+      "back": "Alle tests",
+      "export": "JSON exporteren",
+      "by": "Door",
+      "done": {
+        "reason": "Er is niets gedaan: een reden is verplicht.",
+        "cancelled": "De test stond te wachten en is geannuleerd. Er is niets afgerekend.",
+        "stop-requested": "De stopopdracht is gegeven. De test eindigt zodra de worker het bevestigt, uiterlijk binnen tien minuten.",
+        "already-requested": "Voor deze test was al een stopopdracht gegeven.",
+        "not-active": "Niets te stoppen: er paste geen open test.",
+        "missing": "Deze test bestaat niet meer.",
+        "killed": "De test is gestopt, of moet stoppen als een worker hem heeft.",
+        "held": "De blokkade staat.",
+        "released": "De blokkade is opgeheven.",
+        "rejected": "De blokkade is afgewezen en de tests eronder zijn kosteloos geannuleerd.",
+        "confirm": "Er is niets gedaan: vink eerst het bevestigingsvakje aan.",
+        "hold-reason": "Er is niets gedaan: schrijf een reden van minstens 10 tekens. Die komt in het auditlog.",
+        "hold-decided": "Over die blokkade is al besloten. Er is niets veranderd.",
+        "hold-missing": "Die blokkade bestaat niet meer.",
+        "review-released": "Het rapport is vrijgegeven. De klant krijgt de code om het te openen en een mail met een link om er een gesprek over in te plannen.",
+        "review-confirm": "Er is niets vrijgegeven: vink eerst aan dat je elke bevinding hebt beoordeeld.",
+        "review-note": "Er is niets vrijgegeven: schrijf wat je hebt gecontroleerd, minstens 10 tekens. Dat komt in het auditlog.",
+        "review-already": "Deze beoordeling was al vrijgegeven. Er is niets veranderd.",
+        "review-missing": "Voor deze test wacht geen beoordeling.",
+        "review-own-account": "Er is niets vrijgegeven: deze test staat op je eigen account. Vraag een andere medewerker om hem te beoordelen.",
+        "review-no-report": "Er is niets vrijgegeven: het verzegelde rapport van deze test is weg, dus er valt niets vrij te geven."
+      },
+      "killedAddress": "{count, plural, one {{count} test op dat adres is gestopt of moet stoppen.} other {{count} tests op dat adres zijn gestopt of moeten stoppen.}}",
+      "facts": {
+        "heading": "Test",
+        "hint": "Alle tijden zijn UTC. Alleen metadata: geen titels van bevindingen en geen inhoud van het rapport.",
+        "customer": "Klant",
+        "noEmail": "geen e-mailadres",
+        "target": "Doel",
+        "depth": "Diepte",
+        "budgetCap": "Budgetplafond",
+        "budgetRetest": "Gratis hertest: niets gereserveerd of afgerekend. De swarm krijgt het plafond van de test die hij opnieuw doet: {cap}.",
+        "usedSoFar": "Tot nu toe verbruikt",
+        "charged": "Afgerekend",
+        "retest": "Hertest",
+        "retestOf": "Gratis hertest van {link} ({status}, afgerond op {finished})",
+        "retestLink": "De gratis hertest is {link} ({status}, in de wachtrij gezet op {queued})",
+        "runLink": "test {id}",
+        "internalCost": "Interne kosten",
+        "internalCostValue": "{used} van {cap}",
+        "queued": "In wachtrij",
+        "started": "Gestart",
+        "finished": "Afgerond",
+        "attempts": "Pogingen",
+        "lastHeartbeat": "Laatste heartbeat",
+        "leaseUntil": "Lease tot",
+        "briefings": "Briefings",
+        "briefingsValue": "{sent} van {total}",
+        "findings": "Bevindingen",
+        "findingCount": "{count} {severity}",
+        "failure": "Reden van mislukken"
+      },
+      "cost": {
+        "heading": "Kosten en marge",
+        "hint": "Providerkosten uit de tokens die de worker meldde, naast wat de klant betaalde.",
+        "band": "De doelband is {min}x tot {max}x. De gemeten kosten komen van de oudere interne meter.",
+        "model": "AI-model",
+        "notReported": "niet gemeld",
+        "tokens": "Tokens",
+        "tokensValue": "in {input} · uit {output} · cache {cache}",
+        "usd": "Providerkosten (USD)",
+        "eur": "Providerkosten (EUR)",
+        "eurValue": "{amount} tegen {rate} EUR/USD",
+        "metered": "Gemeten kosten (oud)",
+        "charged": "Afgerekend",
+        "factor": "Factor",
+        "margin": "Brutomarge",
+        "priceAt": "Prijs bij {min}x / {max}x",
+        "noApiCost": "nog geen API-kosten",
+        "tool": "De kostentool met alle tests, de calculator en de controle per pakket staat op {link}.",
+        "toolLink": "Kosten en marge"
+      },
+      "review": {
+        "heading": "Beoordeling door een expert",
+        "hint": "Het rapport van een Deep-test gaat pas naar de klant als een medewerker met de rol Ops of Admin de bevindingen heeft beoordeeld en het hier heeft vrijgegeven.",
+        "none": "Eindigt deze test met een rapport, dan wacht dat rapport hier op beoordeling.",
+        "noReport": "Niets te beoordelen: deze test eindigde niet met een rapport.",
+        "waiting": "Wacht sinds {since}. Het rapport wordt vastgehouden tot het hier wordt vrijgegeven.",
+        "told": "De klant heeft gehoord dat een expert van ons team de bevindingen beoordeelt. Tot de vrijgave kan er geen leveringscode voor het rapport worden uitgegeven.",
+        "compare": "Elke bevinding zoals de scanner die meldde. Vergelijk ze met het verzoekenlog van de test voordat je vrijgeeft.",
+        "evidence": "Het bewijs zit in het verzegelde rapport, dat alleen de klant kan openen.",
+        "severity": "Ernst",
+        "status": "Status",
+        "finding": "Bevinding",
+        "endpoint": "Endpoint",
+        "noFindings": "De scanner meldde geen bevindingen voor deze test.",
+        "checked": "Wat je hebt gecontroleerd",
+        "confirm": "Ik heb elke bevinding van deze test beoordeeld en het rapport mag naar de klant.",
+        "release": "Rapport vrijgeven",
+        "after": "De klant krijgt dan de code om het rapport te openen en een mail met een link om er een gesprek over in te plannen.",
+        "note": "Je notitie blijft bij de medewerkers en in het auditlog. Niemand geeft de beoordeling van een test op zijn eigen account vrij.",
+        "needsRole": "Beoordelen en vrijgeven vragen de rol Ops of hoger.",
+        "withdrawn": "Het rapport is ingetrokken terwijl het op beoordeling wachtte, dus er valt niets vrij te geven. Wachtte sinds {since}.",
+        "released": "Vrijgegeven",
+        "waitedSince": "Wachtte sinds",
+        "whatChecked": "Wat is gecontroleerd"
+      },
+      "authorization": {
+        "heading": "Machtigingsdossier",
+        "hint": "Waarmee de klant akkoord ging toen de test in de wachtrij kwam. Stuur dit dossier als een provider of de eigenaar van een doel vraagt wie het verkeer heeft toegestaan.",
+        "accepted": "Geaccepteerd",
+        "fromIp": "Vanaf IP",
+        "userAgent": "User-agent",
+        "scope": "Reikwijdte",
+        "scopeValue": "{hostname} en www.{bare}, {url}",
+        "depth": "Diepte",
+        "depthAggressive": "{depth}, met toestemming voor tests die gegevens wijzigen",
+        "statementVersion": "Versie van de verklaring",
+        "statementHash": "Hash van de verklaring (SHA-256)",
+        "statement": "Verklaring zoals geaccepteerd",
+        "none": "Er is geen machtigingsdossier voor deze test. Een test zonder dossier gaat nooit naar een worker."
+      },
+      "proof": {
+        "heading": "Eigendomsbewijs",
+        "hint": "Het bewijs waarop de machtiging rust: zoals het was toen de test in de wachtrij kwam, en zoals het bij de start is gecontroleerd.",
+        "method": "Methode bij plaatsing in de wachtrij",
+        "verified": "Geverifieerd",
+        "validUntil": "Geldig tot",
+        "recheckedAt": "Opnieuw gecontroleerd bij de start",
+        "recheck": "Uitkomst van die controle",
+        "notYet": "nog niet",
+        "domainNow": "Domein nu",
+        "domainNowValue": "{status}, geldig tot {until}",
+        "domainNowBy": "{status} via {method}, geldig tot {until}",
+        "record": "Bewijsrecord",
+        "recordValue": "{id} ({method}, hash van het bewijs {hash})",
+        "noRecord": "niet gekoppeld",
+        "revoked": "Bewijs ingetrokken",
+        "revokedValue": "{when} door {who}",
+        "notRevoked": "nee"
+      },
+      "worker": {
+        "heading": "Worker en bronadres",
+        "hint": "Welke worker de test draaide en vanaf welk adres het verkeer vertrok, per poging.",
+        "worker": "Worker",
+        "sourceIp": "Bron-IP",
+        "noneAssigned": "niet toegewezen",
+        "range": "Reeks",
+        "assigned": "Toegewezen",
+        "userAgent": "User-agent van de scanner",
+        "userAgentMissing": "niet gemeld door de worker",
+        "from": "Van",
+        "until": "Tot",
+        "stillAssigned": "nog toegewezen"
+      },
+      "stops": {
+        "heading": "Stops en blokkades",
+        "hint": "Een stop beëindigt de test. Een blokkade houdt hem weg bij een worker tot de blokkade is opgeheven of afgewezen.",
+        "hintDecide": "Opheffen en afwijzen vragen een geschreven reden en een vinkje, en komen met je naam in het auditlog.",
+        "ordered": "Stop gegeven",
+        "kind": "Soort",
+        "kindWaived": "{kind}, niet afgerekend",
+        "ended": "Test beëindigd",
+        "notEnded": "nog niet, uiterlijk {deadline}",
+        "noStop": "Voor deze test is geen stopopdracht gegeven.",
+        "holds": "Blokkades op deze test, de klant of de host",
+        "noHolds": "Geen.",
+        "holdOn": "{scope, select, run {Blokkade op de test} customer {Blokkade op de klant} other {Blokkade op de host}}: {reason}",
+        "placed": "Geplaatst {when} door {who}",
+        "ticket": "ticket {ticket}",
+        "closed": "gesloten {when} door {who}",
+        "release": "Blokkade opheffen",
+        "releaseReason": "Waarom mogen de tests door?",
+        "releaseHint": "De eigenaar bevestigde de test telefonisch, machtiging gecontroleerd",
+        "releaseConfirm": "Hef de blokkade op. Tests eronder hoeven niet langer te wachten.",
+        "releaseButton": "Opheffen",
+        "reject": "Afwijzen en annuleren",
+        "rejectReason": "Waarom worden de tests gestopt?",
+        "rejectHint": "Geen machtiging voor dit doel, de eigenaar heeft de test niet besteld",
+        "rejectConfirm": "Stop elke open test onder deze blokkade definitief. De klant betaalt niets. Dit kan niet ongedaan worden gemaakt.",
+        "rejectButton": "Afwijzen"
+      },
+      "controls": {
+        "heading": "Acties",
+        "roleHint": "Een test stoppen, annuleren of blokkeren vraagt de rol Ops of hoger.",
+        "roleNote": "Je bent ingelogd met de rol {role}, waarmee je deze test kunt bekijken.",
+        "roleAsk": "Vraag een collega met de rol Ops om de test te stoppen, te annuleren of te blokkeren.",
+        "hint": "Elke actie vraagt een reden en komt met je naam in het auditlog. Dat geldt ook voor het opheffen en afwijzen van een blokkade, onder Stops en blokkades.",
+        "ticket": "Ticketreferentie (optioneel)",
+        "cancel": {
+          "title": "Annuleren voor de klant",
+          "working": "De worker moet stoppen. Het gedane werk wordt afgerekend, de rest van het gereserveerde bedrag komt vrij.",
+          "waiting": "De test is nog niet gestart: hij stopt nu en er wordt niets afgerekend.",
+          "button": "Test annuleren"
+        },
+        "kill": {
+          "title": "Stoppen wegens misbruik",
+          "text": "De noodstop voor deze test. De worker leest de opdracht bij zijn volgende heartbeat, en na tien minuten beëindigt het portaal de test zelf.",
+          "never": "De test start nooit opnieuw.",
+          "waive": "Niets afrekenen bij de klant: er was geen geldige machtiging voor dit verkeer.",
+          "button": "Deze test stoppen"
+        },
+        "killIp": {
+          "title": "Alles vanaf {ip} stoppen",
+          "text": "De noodstop voor een bronadres: elke test die vanaf dit adres vertrekt, stopt.",
+          "quarantine": "Wil je nieuwe tests van het adres weghouden, zet het dan ook in quarantaine op de pagina {link}.",
+          "egressLink": "Bronadressen",
+          "waive": "Niets afrekenen bij de klanten.",
+          "button": "Alle tests op dit adres stoppen"
+        },
+        "hold": {
+          "title": "Een blokkade plaatsen",
+          "text": "Een geblokkeerde test gaat niet naar een worker. Heeft een worker hem nu, dan wordt de test gepauzeerd en gaat hij terug naar de wachtrij, waar hij op je besluit wacht.",
+          "open": "{count, plural, one {Er staat al {count} blokkade open.} other {Er staan al {count} blokkades open.}}",
+          "covers": "Geldt voor",
+          "run": "Deze test",
+          "customer": "Elke test van deze klant",
+          "host": "Elke test op {host}",
+          "button": "Blokkade plaatsen"
+        }
+      },
+      "report": {
+        "heading": "Verzegeld rapport",
+        "hint": "Alleen versleutelde tekst. Niemand bij ons kan het openen.",
+        "bundle": "Bundel",
+        "key": "Verzegeld voor sleutel",
+        "sha": "SHA-256 van de versleutelde tekst",
+        "size": "Grootte",
+        "sizeValue": "{bytes} bytes",
+        "uploaded": "Geüpload",
+        "codes": "Uitgegeven leveringscodes",
+        "none": "Voor deze test is geen bundel geüpload."
+      },
+      "timeline": {
+        "heading": "Tijdlijn",
+        "hint": "Wat er met deze test gebeurde, uit zijn eigen log en uit het auditlog.",
+        "none": "Nog niets vastgelegd."
+      }
+    },
+    "costs": {
+      "eyebrow": "Kosten en marge",
+      "title": "Wat een test kost, en wat er overblijft.",
+      "lead": {
+        "tokens": "Tokens en API-kosten per test, zoals de worker ze meldt, naast wat de klant betaalde.",
+        "currency": "Providers rekenen in USD en het portaal verkoopt in EUR: elk blok toont de omrekening.",
+        "band": "De band van {min}x tot {max}x bewaakt de opslag."
+      },
+      "noTokens": {
+        "title": "Nog geen test heeft tokengebruik gemeld.",
+        "fallback": "Tot die tijd toont de pagina de gemeten interne kosten, gemarkeerd als {metered}.",
+        "fill": "Om dit te vullen: sluit de echte scanadapter aan en laat hem bij elke voortgangs- of afrondingsmelding {tokens} en {model} meegeven."
+      },
+      "stats": {
+        "usd": "Providerkosten (USD)",
+        "usdNote": "{count, plural, one {{count} test met tokendata} other {{count} tests met tokendata}}",
+        "eur": "Providerkosten (EUR)",
+        "eurNote": "Tegen de koers die per test is vastgezet. Huidige instelling: {rate}.",
+        "charged": "Afgerekend bij klanten",
+        "chargedNote": "Gewogen factor {factor}",
+        "noTokens": "Nog geen tokendata",
+        "margin": "Brutomarge",
+        "marginNote": "{pct}% van het afgerekende bedrag"
+      },
+      "calculator": {
+        "heading": "Prijscalculator",
+        "source": "Gebruikt de gepubliceerde OrcaRouter-prijs van het gekozen model.",
+        "compare": "De tabel zet elke pakketprijs, zoals {price} voor de {name}, af tegen de kosten van de tokens die je invult.",
+        "link": "Prijzen van OrcaCyber Ultra"
+      },
+      "packages": {
+        "heading": "Prijs tegenover kosten per pakket",
+        "median": "Mediane API-kosten per pakket, uit tests met tokendata.",
+        "cheap": "Onder {min}x wordt een pakket te goedkoop verkocht.",
+        "package": "Pakket",
+        "price": "Huidige prijs",
+        "runs": "Tests met data",
+        "cost": "Mediane API-kosten (EUR)",
+        "factor": "Factor",
+        "priceAt": "Prijs bij {factor}x",
+        "noData": "geen tokendata"
+      },
+      "runs": {
+        "heading": "Tests",
+        "newest": "De nieuwste 200 tests.",
+        "tokens": "Tests met tokendata gebruikten {input} inputtokens, {output} outputtokens en {cache} cache-read-tokens.",
+        "band": "Band:",
+        "range": "{min}x tot {max}x",
+        "created": "Aangemaakt",
+        "customer": "Klant",
+        "target": "Doel",
+        "tierStatus": "Pakket / status",
+        "model": "Model",
+        "tokensColumn": "Tokens in / uit / cache",
+        "usd": "API-kosten USD",
+        "eur": "API-kosten EUR",
+        "budget": "Budget",
+        "charged": "Afgerekend",
+        "factor": "Factor",
+        "margin": "Marge",
+        "empty": "Nog geen tests.",
+        "notReported": "niet gemeld",
+        "metered": "gemeten {amount}",
+        "meteredWord": "gemeten",
+        "freeRetest": "gratis hertest",
+        "factorRule": "Factor = afgerekend / API-kosten. De API-kosten komen uit de tokens als die bekend zijn, anders uit de gemeten interne kosten.",
+        "marginRule": "Marge = afgerekend - API-kosten. Een negatieve marge is verlies op die test."
+      }
+    },
+    "calculator": {
+      "intro": "Reken de kosten van een test door met de providerprijzen.",
+      "introFactor": "De uitkomst is de kale API-kost. De factor is de verkoopprijs gedeeld door die kost.",
+      "model": "Model",
+      "option": "{label}: ${input}/M in, ${output}/M uit",
+      "input": "Inputtokens",
+      "output": "Outputtokens",
+      "cache": "Cache-read-tokens",
+      "rate": "EUR per USD",
+      "cacheAtInput": "Cache-read wordt bij {model} gerekend tegen de inputprijs (${rate}/M), omdat de provider geen aparte prijs voor cache-read noemt.",
+      "cacheAt": "Cache-read wordt bij {model} gerekend tegen ${rate}/M.",
+      "modelNote": {
+        "orca/orcacyber-ultra-1_0": "Het model waarop deze prijzen zijn gebouwd. Voor cache-read is geen tarief gepubliceerd; de schatting rekent het inputtarief.",
+        "orca/orcacyber-flash-1_0": "Het agentmodel van voor Ultra; bewaard om met bestaande tests te vergelijken.",
+        "deepseek-flash": "Piektarief als referentie, uit pricing.deepseek.json."
+      },
+      "apiCost": "API-kosten",
+      "rateLine": "{amount} · koers {rate}",
+      "priceAt": "Prijs bij {min}x / {max}x",
+      "atFactor": "{amount} bij {factor}x",
+      "package": "Pakket",
+      "price": "Huidige prijs",
+      "factor": "Factor",
+      "margin": "Marge",
+      "legendBand": "Groen valt binnen de band van {min}x tot {max}x.",
+      "legendTones": "Rood is te dun. Amber ligt boven de band: meer marge, maar mogelijk te duur voor de klant."
+    },
+    "customers": {
+      "eyebrow": "Klanten",
+      "title": "Alle accounts.",
+      "lead": "Zoek een account op e-mailadres, naam, domein of test-id. Een klantpagina toont saldo, domeinen en tests, nooit de inhoud van een rapport.",
+      "searchHint": "naam@bedrijf.nl, voorbeeld.nl of een test-id",
+      "error": {
+        "run": "Die test bestaat niet."
+      },
+      "emailChanges": {
+        "heading": "{count, plural, one {Een wijziging van het inlogadres wacht op een medewerker} other {{count} wijzigingen van het inlogadres wachten op een medewerker}}",
+        "note": "Beide mailboxen zijn bevestigd. Een medewerker met de rol Ops voert de wijziging door op de klantpagina.",
+        "item": "naar {newEmail}, vervalt {date}"
+      },
+      "deletions": {
+        "heading": "{count, plural, one {Er staat een verwijdering van een account gepland} other {Er staan {count} verwijderingen van accounts gepland}}",
+        "note": "Vóór de datum downloadt een medewerker met de rol Ops de gegevens, legt de controles vast en beslist over ongebruikt tegoed op de klantpagina. Na de datum verwijdert de accounts-job het account, zodra niets het meer tegenhoudt.",
+        "item": ", verwijdering op {date}: {state}",
+        "itemDue": ", verwijdering op {date} (datum bereikt): {state}",
+        "checksMissing": "controles niet vastgelegd",
+        "decisionMissing": "besluit niet vastgelegd",
+        "ready": "gecontroleerd en besloten"
+      },
+      "empty": {
+        "noMatch": "Geen account gevonden",
+        "noMatchText": "Probeer een deel van het adres, alleen het domein of het volledige test-id.",
+        "none": "Nog geen accounts",
+        "noneText": "Accounts verschijnen hier nadat ze voor het eerst zijn ingelogd."
+      },
+      "head": {
+        "account": "Account",
+        "role": "Rol",
+        "balance": "Saldo",
+        "held": "Gereserveerd",
+        "runs": "Tests",
+        "domains": "Domeinen",
+        "joined": "Lid sinds"
+      },
+      "chip": {
+        "staff": "Medewerker",
+        "customer": "Klant",
+        "deleted": "Verwijderd",
+        "deletionScheduled": "Verwijdering gepland",
+        "underHold": "Geblokkeerd"
+      },
+      "removed": "{count} verwijderd",
+      "pagerNoun": "accounts"
+    },
+    "customer": {
+      "back": "Alle klanten",
+      "eyebrow": {
+        "deleted": "Verwijderd account",
+        "staffRole": "Medewerkersaccount, rol {role}",
+        "staff": "Medewerkersaccount",
+        "customer": "Klant"
+      },
+      "titleDeleted": "Verwijderd op {date}",
+      "titleNoAddress": "Account zonder adres",
+      "leadNamed": "{name}. Lid sinds {date}. Account-id {id}.",
+      "lead": "Lid sinds {date}. Account-id {id}.",
+      "chip": {
+        "underHold": "Geblokkeerd",
+        "deletionOn": "Verwijdering op {date}"
+      },
+      "auditTrail": "Auditlog van dit account",
+      "signIn": {
+        "label": "Laatst ingelogd:",
+        "at": "{date} vanaf {ip}",
+        "atNoIp": "{date}, adres niet vastgelegd",
+        "browser": "Browser: {agent}",
+        "noBrowser": "Browser niet vastgelegd"
+      },
+      "views": {
+        "label": "Geopend door medewerkers:",
+        "count": "{count, plural, one {{count} keer} other {{count} keer}} in de afgelopen {days} dagen.",
+        "countLast": "{count, plural, one {{count} keer} other {{count} keer}} in de afgelopen {days} dagen, het laatst door {actor} op {date}.",
+        "who": "Wie keek er"
+      },
+      "holds": {
+        "account": "Elke test van dit account is geblokkeerd",
+        "partly": "{count, plural, one {Er staat een blokkade voor tests van dit account} other {Er staan {count} blokkades voor tests van dit account}}",
+        "note": "Tests met een blokkade starten niet. Ze houden hun plek in de wachtrij en er wordt niets afgerekend terwijl ze wachten, tot een medewerker de blokkade opheft of afwijst.",
+        "reason": "Reden: {reason}",
+        "placed": "Geplaatst {date} door {who}, staat {duration} open.",
+        "decide": "Opheffen of afwijzen op de pagina Blokkades"
+      },
+      "ticket": "Ticket {reference}",
+      "stat": {
+        "available": "Beschikbaar",
+        "availableNote": "Saldo {balance}, gereserveerd {held}",
+        "runs": "Tests",
+        "domains": "{count, plural, one {{count} domein} other {{count} domeinen}}",
+        "domainsRemoved": "{count, plural, one {{count} domein} other {{count} domeinen}}, {removed} verwijderd door de klant",
+        "reportKey": "Rapportsleutel",
+        "keySet": "Ingesteld",
+        "keyNotSet": "Niet ingesteld",
+        "keySince": "Sinds {date}",
+        "keySinceRetired": "Sinds {date}, {count} buiten gebruik",
+        "keyNone": "Er kan nog geen rapport worden verzegeld",
+        "holds": "Blokkades",
+        "holdsWaiting": "Tests van dit account wachten op een medewerker",
+        "holdsNone": "Er is niets geblokkeerd"
+      },
+      "report": {
+        "of": "het rapport van {host}",
+        "any": "het rapport"
+      },
+      "ok": {
+        "reissue-sent": "Er is een nieuwe code voor {report} naar het adres van het account gemaild. De oude code werkt niet meer.",
+        "reissue-pending": "Er is een nieuwe code voor {report} aangemaakt en de mail wacht op verzending. De oude code werkt niet meer.",
+        "reissue-unknown": "Er is een nieuwe code voor {report} aangemaakt. De oude code werkt niet meer. Op de pagina Mail zie je of de mail is verstuurd."
+      },
+      "error": {
+        "confirm": "Vink eerst het vakje aan.",
+        "reissue-missing": "Deze test heeft geen verzegeld rapport, dus er is geen code om te versturen.",
+        "reissue-review": "Dit Deep-rapport wacht op de beoordeling door een expert. Er is geen code verstuurd: die gaat naar de klant zodra de beoordeling in het testdossier is vrijgegeven.",
+        "reissue-suppressed": "Er is een nieuwe code voor {report} aangemaakt, maar we mailen dit adres niet: het bouncete, meldde onze mail als spam of is geen geldige mailbox. Er is niets verstuurd en de oude code werkt niet meer.",
+        "reissue-failed": "Er is een nieuwe code voor {report} aangemaakt, maar de mail kon niet worden overgedragen. De oude code werkt niet meer. Verstuur zo dadelijk opnieuw een nieuwe code.",
+        "reissue-no-address": "Er is een nieuwe code voor {report} aangemaakt, maar dit account heeft geen adres, dus er is niets verstuurd. De oude code werkt niet meer."
+      },
+      "factor": {
+        "title": "Tweede factor",
+        "note": "Authenticator-app voor de beheeromgeving",
+        "on": "Aan",
+        "setUp": "Ingesteld op {date}.",
+        "codes": "Nog {left} van de {count} herstelcodes over. Laatste code geaccepteerd: {date}.",
+        "never": "nooit",
+        "locked": "Geblokkeerd na {count} foute codes tot {date}.",
+        "notSetUp": "Niet ingesteld",
+        "closed": "De beheeromgeving blijft dicht voor dit account tot het bij de volgende keer inloggen een authenticator-app instelt.",
+        "own": "Dit is je eigen account: alleen een andere admin kan de tweede factor resetten.",
+        "roleNote": "Voor het resetten van de tweede factor van een andere medewerker heb je de rol Admin nodig.",
+        "reset": "Tweede factor resetten",
+        "reasonHint": "Telefoon kwijt, bevestigd in een telefoongesprek",
+        "confirm": "Reset de tweede factor van {email}. Elke sessie van dit account stopt, en bij de volgende keer inloggen stelt het een nieuwe authenticator-app in.",
+        "check": "Controleer telefonisch of persoonlijk dat het verzoek van deze medewerker komt. De reset komt in de auditlog onder jouw adres.",
+        "history": "Geschiedenis van de tweede factor",
+        "thisAccount": "dit account",
+        "ok": {
+          "2fa-reset": "De tweede factor van {email} is gereset en elke sessie van dat account is gestopt. Bij de volgende keer inloggen stelt het een nieuwe authenticator-app in."
+        },
+        "error": {
+          "2fa-self": "Je kunt je eigen tweede factor niet resetten. Een andere admin kan dat wel.",
+          "2fa-reason": "Schrijf op waarom, in minstens 10 tekens.",
+          "2fa-confirm": "Vink eerst het vakje aan.",
+          "2fa-none": "Dit account heeft geen tweede factor om te resetten."
+        }
+      },
+      "address": {
+        "title": "Inlogadres",
+        "note": "Waar inloglinks en rapportcodes naartoe gaan"
+      },
+      "deletion": {
+        "title": "Verwijdering",
+        "note": "Aangevraagd door de klant of vastgelegd door een medewerker, uitgevoerd na {days} dagen"
+      },
+      "notYet": "nog niet",
+      "passed": "{date} (verstreken)",
+      "from": "vanaf {ip}",
+      "domains": {
+        "title": "Domeinen",
+        "note": "Eigendomsbewijs per hostnaam",
+        "noteRemoved": "{active} in gebruik, {removed} verwijderd door de klant. Hun ingetrokken bewijzen blijven bewaard als bewijsmateriaal.",
+        "empty": "Nog geen domein toegevoegd.",
+        "head": {
+          "hostname": "Hostnaam",
+          "status": "Status",
+          "provenBy": "Bewezen met",
+          "verified": "Geverifieerd",
+          "validUntil": "Geldig tot"
+        },
+        "removed": "Verwijderd",
+        "removedOn": "Op {date}",
+        "removedNoDate": "Datum niet vastgelegd",
+        "removedBy": "door {who}",
+        "before": "Vóór verwijdering: {method}",
+        "nothingNow": "Nu niets",
+        "notVerified": "niet geverifieerd"
+      },
+      "runs": {
+        "title": "Tests",
+        "newest": "Nieuwste {shown} van {total}",
+        "note": "Status, geld en levering. Geen bevindingen.",
+        "empty": "Nog geen test.",
+        "head": {
+          "target": "Doel",
+          "status": "Status",
+          "budget": "Budget",
+          "charged": "Afgerekend",
+          "window": "Tijdvenster (UTC)",
+          "source": "Bron",
+          "report": "Verzegeld rapport"
+        },
+        "stopOrdered": "Stop gegeven {date}",
+        "onHold": "Geblokkeerd",
+        "queued": "In de wachtrij {date}",
+        "started": "Gestart {date}",
+        "finished": "Klaar {date}",
+        "noEgress": "geen adres vastgelegd",
+        "noWorker": "geen worker",
+        "sealed": "Verzegeld {date}",
+        "code": "Code aangemaakt {date}, {state}, {used} van {max} keer geopend",
+        "codeLocked": "geblokkeerd",
+        "codeExpired": "verlopen",
+        "codeValid": "geldig tot {date}",
+        "noCode": "Nog geen leveringscode aangemaakt",
+        "accessLog": "Toegangslog: {summary}",
+        "accessNote": "Codes worden enige tijd nadat ze verlopen of vervangen zijn verwijderd, en hun regels verdwijnen mee. Een code of link staat hier nooit.",
+        "heldBack": "Deze test eindigde niet met een rapport, dus het geüploade rapport is niet vrijgegeven: de klant kan het niet openen en er kan geen code worden verstuurd.",
+        "inReview": "Dit Deep-rapport wacht op de beoordeling door een expert, dus er kan nog geen code worden verstuurd. Het gaat naar de klant zodra de beoordeling is vrijgegeven in het {link}.",
+        "runFile": "testdossier",
+        "roleNote": "Een nieuwe code versturen kan met de rol Ops of hoger.",
+        "reissue": "Nieuwe code versturen",
+        "reissueConfirm": "Mail een nieuwe code voor {host} naar {email}. De huidige code werkt dan niet meer.",
+        "send": "Versturen",
+        "reissueHelp": "De code gaat alleen naar het adres van het account. Je ziet de code en de link nooit.",
+        "noAddress": "Dit account heeft geen adres, dus er kan geen nieuwe code worden gemaild.",
+        "withdrawn": "Rapport ingetrokken {date}",
+        "withdrawnBy": "Door {actor}. De codes, het verzegelde bestand en het bijbehorende record zijn weg.",
+        "why": "Waarom",
+        "noReport": "Geen verzegeld rapport"
+      },
+      "payments": {
+        "title": "Betalingen",
+        "newest": "Nieuwste {count}",
+        "empty": "Nog geen betaling.",
+        "invoice": "Factuur {number}: {tax}, {total} afgeschreven.",
+        "pdf": "PDF",
+        "invoicePdf": "PDF van factuur {number}",
+        "creditNote": "Creditnota {number}: {amount} terug naar de kaart.",
+        "creditNotePdf": "PDF van creditnota {number}"
+      },
+      "paymentStatus": {
+        "PENDING": "In behandeling",
+        "PAID": "Betaald",
+        "FAILED": "Mislukt",
+        "REFUNDED": "Terugbetaald"
+      },
+      "ledger": {
+        "title": "Grootboek",
+        "note": "Nieuwste {count} regels",
+        "empty": "Nog geen regel in het grootboek.",
+        "run": "test {id}",
+        "after": "daarna beschikbaar: {amount}"
+      },
+      "ledgerKind": {
+        "TOPUP": "Opwaardering",
+        "HOLD": "Reservering",
+        "CHARGE": "Afschrijving",
+        "RELEASE": "Vrijgave",
+        "CLEAN_CREDIT": "Tegoed bij een schoon resultaat",
+        "REFUND": "Terugbetaling",
+        "EXPIRY": "Verlopen",
+        "ADJUSTMENT": "Handmatige correctie"
+      },
+      "credit": {
+        "title": "Tegoed",
+        "note": "Tegoeden waarop nog saldo staat",
+        "empty": "Geen tegoed met saldo.",
+        "left": "{amount} over",
+        "of": "van {amount}, {source}",
+        "expires": "verloopt {date}",
+        "expiresPassed": "verloopt {date} (verstreken)"
+      },
+      "lotSource": {
+        "clean_credit": "tegoed bij een schoon resultaat",
+        "refund_reversal": "teruggedraaide terugbetaling",
+        "dispute_won": "gewonnen betwisting van een kaartbetaling",
+        "adjustment": "handmatige correctie"
+      },
+      "abuse": {
+        "title": "Blokkades en misbruiktickets",
+        "empty": "Geen blokkade en geen misbruikticket voor dit account.",
+        "hold": "Blokkade: {reason}",
+        "placed": "{scope}, geplaatst {date}",
+        "scopeHost": "host {host}",
+        "scopeRun": "test {id}",
+        "scopeAccount": "hele account",
+        "by": "door {who}",
+        "decided": "besloten {date}",
+        "received": "{target}, ontvangen {date}",
+        "noTarget": "geen doel"
+      },
+      "holdStatus": {
+        "open": "Open",
+        "released": "Opgeheven",
+        "rejected": "Afgewezen"
+      },
+      "ticketStatus": {
+        "open": "Open",
+        "acknowledged": "Bevestigd",
+        "closed": "Gesloten"
+      },
+      "notices": {
+        "title": "Meldingen",
+        "noteEmpty": "Wat het portaal deze klant heeft laten weten",
+        "note": "{total} in totaal, {unread} ongelezen",
+        "empty": "Het portaal heeft deze klant nog niets laten weten.",
+        "read": "Gelezen {date}",
+        "unread": "Ongelezen"
+      },
+      "noticeKind": {
+        "account": "Account",
+        "adjustment": "Correctie",
+        "briefing": "Briefing",
+        "cancel": "Annuleren",
+        "cancel_requested": "Annulering gevraagd",
+        "cancelled": "Geannuleerd",
+        "clean_credit": "Tegoed bij een schoon resultaat",
+        "clean_credit_declined": "Tegoed bij een schoon resultaat afgewezen",
+        "clean_credit_review": "Beoordeling van tegoed bij een schoon resultaat",
+        "complete": "Klaar",
+        "credit_expired": "Tegoed verlopen",
+        "credit_expiring": "Tegoed verloopt binnenkort",
+        "credit_kept": "Tegoed behouden",
+        "deep_review": "Beoordeling door een expert",
+        "deep_review_released": "Beoordeling door een expert vrijgegeven",
+        "delivery_locked": "Levering geblokkeerd",
+        "dispute": "Betwisting",
+        "domain_verification": "Domeinverificatie",
+        "email_delivery": "Bezorging van mail",
+        "failed": "Mislukt",
+        "inconclusive": "Geen uitsluitsel",
+        "kill": "Gestopt",
+        "mailbox_paused": "Mailbox gepauzeerd",
+        "order_failed": "Bestelling mislukt",
+        "queued": "In de wachtrij",
+        "redirect": "Doorverwijzing",
+        "refund": "Terugbetaling",
+        "refund_failed": "Terugbetaling mislukt",
+        "report_key": "Rapportsleutel",
+        "report_key_missing": "Rapportsleutel ontbreekt",
+        "report_key_replaced": "Rapportsleutel vervangen",
+        "report_ready": "Rapport klaar",
+        "report_withdrawn": "Rapport ingetrokken",
+        "requeued": "Opnieuw in de wachtrij",
+        "review": "Beoordeling",
+        "staff_authorization_review": "Machtiging ter beoordeling",
+        "staff_deep_review": "Beoordeling door een expert gevraagd",
+        "started": "Gestart",
+        "test": "Test",
+        "topup": "Opwaardering",
+        "verification": "Verificatie",
+        "verification_approved": "Verificatie goedgekeurd",
+        "verification_expired": "Verificatie verlopen",
+        "verification_expiring": "Verificatie verloopt binnenkort",
+        "verification_needed": "Verificatie nodig",
+        "verification_rejected": "Verificatie afgewezen",
+        "verification_revoked": "Verificatie ingetrokken"
+      },
+      "activity": {
+        "title": "Recente activiteit",
+        "note": "Uit de auditlog",
+        "empty": "Nog geen regel in de auditlog voor dit account."
+      },
+      "footer": "Het verzegelde rapport opent alleen met de wachtwoordzin van de klant. Deze pagina toont geen bevindingen en geen inhoud van rapporten."
+    },
+    "signInAddress": {
+      "ok": {
+        "email-logged": "De aanvraag is vastgelegd. Er ging een bevestigingslink naar het huidige adres en een naar het nieuwe adres. Er verandert niets tot beide zijn bevestigd en de wijziging is doorgevoerd.",
+        "email-changed": "Het inlogadres is gewijzigd. Elke sessie van het account is gestopt, de klant bij Stripe heeft het nieuwe adres en beide adressen zijn op de hoogte gebracht.",
+        "email-cancelled": "De aanvraag is geannuleerd. De links werken niet meer."
+      },
+      "error": {
+        "email-invalid": "Vul één geldig e-mailadres in.",
+        "email-same": "Dat is al het adres van dit account.",
+        "email-staff": "Dat adres staat op een medewerkerslijst. Een klantaccount kan het niet gebruiken. Er is niets gewijzigd.",
+        "email-staff-account": "Dit is een medewerkersaccount. Het adres volgt de medewerkerslijsten en wordt daar gewijzigd.",
+        "email-taken": "Dat adres hoort bij een ander account. Eén adres is één account, dus er is niets gewijzigd.",
+        "email-no-address": "Dit account heeft geen adres.",
+        "email-undeliverable": "We sturen geen mail naar het nieuwe adres: eerdere mail bouncete of werd als ongewenst gemeld. Er is niets gewijzigd.",
+        "email-reason": "Schrijf op waarom, in minstens 10 tekens.",
+        "email-confirm": "Vink eerst het vakje aan.",
+        "email-own": "Je kunt het adres van je eigen account hier niet wijzigen.",
+        "email-not-ready": "Deze aanvraag kan niet worden doorgevoerd: eerst moeten beide mailboxen zijn bevestigd, en de aanvraag moet nog open staan.",
+        "email-lapsed": "Deze aanvraag is vervallen: ze is niet binnen {days} dagen doorgevoerd. Er is niets gewijzigd. Leg een nieuwe vast als de klant de wijziging nog wil.",
+        "email-changed-meanwhile": "Het adres van het account is gewijzigd nadat de aanvraag was gedaan. Er is niets gewijzigd. Leg een nieuwe aanvraag vast.",
+        "email-stripe": "Stripe accepteerde het nieuwe adres niet, dus er is nergens iets gewijzigd. Probeer het zo dadelijk opnieuw.",
+        "email-not-open": "Er is geen open aanvraag om te annuleren.",
+        "email-closing": "Dit account staat gepland voor verwijdering of is verwijderd, dus het adres wordt niet gewijzigd."
+      },
+      "stage": {
+        "waiting-both": "Wacht op beide mailboxen",
+        "waiting-new": "Wacht op het nieuwe adres",
+        "waiting-old": "Wacht op het huidige adres",
+        "ready": "Klaar voor een medewerker",
+        "lapsed": "Vervallen",
+        "applied": "Doorgevoerd",
+        "cancelled": "Geannuleerd"
+      },
+      "proof": {
+        "session": "bewezen door de ingelogde sessie die het vroeg, {date}",
+        "link": "bevestigd via de link, {date}",
+        "waiting": "link verstuurd, nog niet bevestigd"
+      },
+      "noAddress": "Geen adres",
+      "lastProven": ", mailbox voor het laatst bevestigd {date}",
+      "explain": "Een wijziging vraagt bewijs van beide mailboxen: de ingelogde sessie die het vroeg of een link naar het huidige adres, en een link naar het nieuwe adres.",
+      "explainMore": "Daarna voert een medewerker met de rol Ops de wijziging door: het account en de klant bij Stripe krijgen samen het nieuwe adres, elke sessie stopt en uitgegeven facturen blijven zoals ze zijn.",
+      "newAddress": "Nieuw adres: {email}",
+      "asked": {
+        "label": "Aangevraagd:",
+        "byStaff": "{date} door {who}, vastgelegd door een medewerker voor de klant",
+        "byCustomer": "{date} door {who}, vanuit het ingelogde account van de klant",
+        "note": "Notitie: {note}"
+      },
+      "currentLabel": "Huidig adres {email}:",
+      "newLabel": "Nieuw adres:",
+      "lapsedLabel": "Vervallen:",
+      "lapsesLabel": "Vervalt:",
+      "apply": {
+        "button": "Adres wijzigen",
+        "confirm": "Wijzig het inlogadres van {oldEmail} naar {newEmail}. Beide mailboxen zijn hierboven bewezen. Elke sessie van het account stopt, inloglinks en rapportcodes gaan naar het nieuwe adres, en de klant bij Stripe krijgt het ook. Uitgegeven facturen blijven zoals ze zijn."
+      },
+      "cancel": {
+        "button": "Aanvraag annuleren",
+        "reasonHint": "De klant herkende de aanvraag niet",
+        "confirm": "Annuleer deze aanvraag. De links werken dan niet meer en het account houdt zijn adres."
+      },
+      "roleNote": "Voor het doorvoeren of annuleren van een adreswijziging heb je de rol Ops of hoger nodig.",
+      "staffAccount": "Dit is een medewerkersaccount. Het adres volgt de medewerkerslijsten en wordt daar gewijzigd.",
+      "log": {
+        "button": "Wijziging vastleggen voor de klant",
+        "newAddress": "Nieuw adres",
+        "newAddressHint": "naam@bedrijf.nl",
+        "why": "Waarom",
+        "whyHint": "De klant mailde support vanaf het adres van het account",
+        "confirm": "Mail een bevestigingslink naar {email} en naar het nieuwe adres. Er verandert niets tot beide zijn bevestigd en de wijziging is doorgevoerd. Een open aanvraag wordt vervangen.",
+        "submit": "Links versturen"
+      },
+      "history": {
+        "asked": "{oldEmail} naar {newEmail}, aangevraagd {date}",
+        "applied": "doorgevoerd {date} door {who}",
+        "closed": "gesloten {date} door {who}"
+      },
+      "historyLink": "Adresgeschiedenis"
+    },
+    "deletion": {
+      "ok": {
+        "deletion-logged": "De verwijdering is over {days} dagen gepland. Het adres van het account heeft de datum gekregen, en de klant kan tot dan annuleren door in te loggen.",
+        "deletion-verified": "De controles zijn vastgelegd.",
+        "deletion-refunded": "Het besluit is vastgelegd en het ongebruikte tegoed is teruggestort op de kaart.",
+        "deletion-approval": "Wacht op een tweede goedkeurder. De terugbetaling van het ongebruikte tegoed wacht op de pagina Betalingen, en de verwijdering wacht daarop.",
+        "deletion-decided": "Het besluit is vastgelegd: wat over is, vervalt wanneer het account wordt verwijderd, en het grootboek legt vast waarom.",
+        "deletion-cancelled": "De verwijdering is geannuleerd. Het account is weer actief."
+      },
+      "error": {
+        "deletion-export": "Download eerst de gegevens van de klant: de controles komen na de export.",
+        "deletion-open-runs": "Het account heeft open tests. Annuleer ze of rond ze eerst af.",
+        "deletion-mailbox": "Kies hoe de mailbox is gecontroleerd. De ingelogde sessie telt alleen als de klant het vanuit het account vroeg.",
+        "deletion-not-verified": "Leg eerst de controles vast.",
+        "deletion-approval-pending": "Een terugbetaling van dit account wacht op een tweede goedkeurder. Keur die eerst goed of wijs hem af op de pagina Betalingen.",
+        "deletion-decision": "Kies terugbetalen of laten vervallen.",
+        "deletion-reason": "Schrijf op waarom, in minstens 10 tekens.",
+        "deletion-confirm": "Vink eerst het vakje aan.",
+        "deletion-own": "Je kunt je eigen account hier niet verwijderen.",
+        "deletion-staff-account": "Dit is een medewerkersaccount. Het gaat van de medewerkerslijsten af en wordt hier niet verwijderd.",
+        "deletion-state": "Er is geen open verwijdering voor dit account.",
+        "deletion-already": "Er staat al een verwijdering gepland voor dit account.",
+        "deletion-no-address": "Dit account heeft geen adres om te informeren.",
+        "deletion-deleted": "Dit account is al verwijderd.",
+        "deletion-refund-failed": "Het besluit is vastgelegd, maar een terugbetaling op de kaart lukte niet, dus het tegoed staat weer op het account. Op de pagina Betalingen zie je waarom. Leg het besluit opnieuw vast zodra het is opgelost."
+      },
+      "rule": {
+        "refund": "De regel: {amount} terugbetalen op de kaart. Het overgebleven gekochte tegoed is minstens {minimum} en er loopt geen misbruikzaak.",
+        "belowMinimum": "De regel: {amount} vervalt. Het overgebleven gekochte tegoed is minder dan {minimum}.",
+        "abuseCase": "De regel: {amount} vervalt. Er loopt een misbruikzaak voor dit account.",
+        "nothing": "De regel: niets terug te betalen. Er is geen gekocht tegoed over."
+      },
+      "why": {
+        "rule": "volgens de regel",
+        "belowMinimum": "volgens de regel: minder dan {minimum}",
+        "abuseCase": "volgens de regel: een lopende misbruikzaak",
+        "nothing": "volgens de regel: geen gekocht tegoed over"
+      },
+      "decision": {
+        "line": "Besloten {date} door {who}: {what}, {why}.",
+        "refund": "{amount} terug naar de kaart",
+        "forfeit": "wat over is vervalt",
+        "override": "tegen de regel in ({rule}): {reason}"
+      },
+      "ruleName": {
+        "refund": "terugbetalen",
+        "forfeit": "laten vervallen"
+      },
+      "completed": {
+        "chip": "Verwijderd",
+        "line": "Verwijderd op {date}. De persoonsgegevens van het account zijn verwijderd.",
+        "kept": "Bewaard voor de belastingwet tot {tax}: facturen, creditnota's, betalingen, terugbetalingen en het grootboek. Bewaard als beveiligingsgegevens tot {security}: eigendomsbewijzen en machtigingen voor tests. Auditregels en misbruiktickets blijven zoals ze zijn.",
+        "yearsAfter": "{years} jaar na de verwijdering"
+      },
+      "staffAccount": "Dit is een medewerkersaccount. Het gaat van de medewerkerslijsten af en wordt hier niet verwijderd.",
+      "whyLabel": "Waarom",
+      "log": {
+        "button": "Verwijderverzoek vastleggen voor de klant",
+        "whyHint": "De klant vroeg het per mail vanaf het adres van het account",
+        "confirm": "Plan de verwijdering van {email} over {days} dagen. Het adres van het account krijgt de datum, en de klant kan tot dan annuleren door in te loggen.",
+        "submit": "Verwijdering plannen"
+      },
+      "none": "Er is geen verwijdering aangevraagd.",
+      "state": {
+        "completing": "Wordt nu verwijderd",
+        "due": "Datum bereikt",
+        "scheduled": "Gepland"
+      },
+      "on": "Verwijdering op {date}",
+      "asked": {
+        "byStaff": "Aangevraagd {date} door {who}, vastgelegd door een medewerker voor de klant",
+        "byCustomer": "Aangevraagd {date} door {who}, vanuit het ingelogde account van de klant",
+        "note": "Notitie: {note}",
+        "canCancel": "De klant kan tot dan annuleren door in te loggen."
+      },
+      "export": {
+        "title": "1. De gegevens van de klant",
+        "done": "Gedownload {date}.",
+        "notYet": "Nog niet gedownload.",
+        "download": "Gegevens downloaden (JSON)",
+        "needsRole": "Voor de export heb je de rol Ops of hoger nodig.",
+        "contents": "Account, domeinen, bewijzen, tests, machtigingen, betalingen, het grootboek, facturen en meldingen. Geen bevindingen, geen rapport en geen sleutelmateriaal."
+      },
+      "checks": {
+        "title": "2. Controles",
+        "openRuns": "Open tests: {count}",
+        "openRunsList": "{runs}: annuleer ze of rond ze eerst af.",
+        "abuse": "Misbruikzaken: {tickets, plural, one {{tickets} open ticket} other {{tickets} open tickets}}, {holds, plural, one {{holds} open blokkade} other {{holds} open blokkades}}.",
+        "abuseRefs": "Misbruikzaken: {tickets, plural, one {{tickets} open ticket} other {{tickets} open tickets}} ({refs}), {holds, plural, one {{holds} open blokkade} other {{holds} open blokkades}}.",
+        "invoices": "Facturen: {count}, {years} jaar bewaard.",
+        "balance": "Saldo: {balance}, waarvan {purchased} gekocht.",
+        "recorded": "Vastgelegd {date} door {who}: mailbox gecontroleerd {how}.",
+        "bySession": "via de ingelogde sessie die het vroeg",
+        "byMail": "via een mail vanaf het adres van het account",
+        "record": "Controles vastleggen",
+        "recordAgain": "Controles opnieuw vastleggen",
+        "mailbox": "Controle van de mailbox",
+        "session": "De klant vroeg het vanuit het ingelogde account",
+        "mail": "Een mail vanaf het adres van het account bevestigde het",
+        "noteHint": "Antwoord vanaf het adres van het account op 3 dec",
+        "confirm": "Ik heb de mailbox, de open tests, de misbruikzaken en de facturen hierboven gecontroleerd, na het downloaden van de gegevens."
+      },
+      "credit": {
+        "title": "3. Ongebruikt tegoed",
+        "onPayments": "Het verzoek staat op de pagina Betalingen",
+        "afterChecks": "Het besluit komt na de controles.",
+        "refundNow": "Betaal {amount} nu terug op de kaart. Een opwaardering met een factuur krijgt een creditnota.",
+        "refundApproval": "Betaal {amount} terug op de kaart. Boven {threshold} keurt een tweede admin het eerst goed. Een opwaardering met een factuur krijgt een creditnota.",
+        "forfeit": "Laat wat over is vervallen wanneer het account wordt verwijderd. Het grootboek legt vast waarom.",
+        "record": "Besluit vastleggen",
+        "recordAgain": "Besluit opnieuw vastleggen",
+        "needsRole": "Voor het besluit heb je de rol Ops of hoger nodig."
+      },
+      "override": {
+        "button": "Afwijken van de regel",
+        "decision": "Besluit",
+        "refund": "Het gekochte tegoed terugbetalen op de kaart",
+        "forfeit": "Het tegoed laten vervallen",
+        "whyHint": "De misbruikzaak is vals alarm",
+        "confirm": "Beslis als eigenaar tegen de regel in. De reden komt in de auditlog, en een terugbetaling boven {threshold} wacht nog steeds op een tweede admin.",
+        "submit": "Afwijking vastleggen"
+      },
+      "completion": {
+        "title": "4. De verwijdering",
+        "when": "De accounts-job verwijdert het account na {date}, zodra niets het meer tegenhoudt.",
+        "what": "Dan stoppen de sessies; domeinen, tests, rapporten met hun bestanden en rapportsleutels worden verwijderd; het saldo gaat naar nul en het account houdt geen persoonsgegevens. Facturen, creditnota's, betalingen, terugbetalingen en het grootboek blijven {taxYears} jaar bewaard voor de belastingwet. Eigendomsbewijzen, machtigingen voor tests, auditregels en misbruikgegevens blijven {securityYears} jaar bewaard.",
+        "nextRun": "Niets houdt het tegen: de volgende keer dat de job draait, wordt het account verwijderd.",
+        "onlyDate": "Alleen de datum houdt het nog tegen."
+      },
+      "blocker": {
+        "not-due": "De 7 dagen bedenktijd zijn nog niet voorbij.",
+        "open-runs": "Het account heeft open tests. Annuleer ze of rond ze eerst af.",
+        "abuse-case": "Er loopt een misbruikzaak voor het account. Zolang die loopt, wordt er niets verwijderd.",
+        "not-verified": "De controles zijn nog niet vastgelegd.",
+        "no-decision": "Het besluit over ongebruikt tegoed is nog niet vastgelegd.",
+        "approval": "Een terugbetaling wacht op een tweede goedkeurder op de pagina Betalingen.",
+        "refund-pending": "Een terugbetaling op de kaart wordt nog verstuurd.",
+        "refund-left": "Er staat nog gekocht tegoed op het account: de terugbetaling lukte niet. Leg het besluit opnieuw vast.",
+        "files": "Een rapportbestand kon niet van de schijf worden verwijderd. Er is verder niets verwijderd; de job probeert het opnieuw."
+      },
+      "cancel": {
+        "button": "Verwijdering annuleren",
+        "reasonHint": "De klant bedacht zich telefonisch",
+        "confirm": "Annuleer de verwijdering. Het account is weer actief, en een terugbetaling die op een tweede goedkeurder wacht, wordt ingetrokken."
+      },
+      "roleNote": {
+        "own": "Dit is je eigen account: een andere medewerker handelt de verwijdering af.",
+        "completing": "De verwijdering wordt uitgevoerd.",
+        "role": "Voor de stappen van een verwijdering heb je de rol Ops of hoger nodig."
+      },
+      "history": {
+        "line": "Verwijdering aangevraagd {asked} door {who}, geannuleerd {cancelled} door {by}."
+      }
+    },
+    "verifications": {
+      "title": "Verificaties",
+      "lead": "De eigendomsbewijzen achter elke test, elk met bewijsmateriaal, account, adres en tijd. Hier beoordeel je ondertekende machtigingen, controleer je een bewijs opnieuw of trek je er een in.",
+      "roleNote": {
+        "reads": "Je rol ({role}) kan deze pagina lezen.",
+        "needs": "Beslissen over een ondertekende machtiging, een bewijs opnieuw controleren of intrekken en mailboxcodes aan- of uitzetten vragen de rol Ops of hoger."
+      },
+      "failed": "Dat is niet gelukt.",
+      "done": {
+        "approved": "Ondertekende machtiging goedgekeurd. Het domein is geverifieerd, wachtende tests staan weer in de wachtrij en de klant is ingelicht.",
+        "rejected": "Ondertekende machtiging afgewezen. De klant heeft gehoord waarom.",
+        "revoked": "Verificatie ingetrokken. Het bewijs blijft bewaard als ingetrokken. Wachtende tests zijn geannuleerd en lopende tests krijgen een stopopdracht, zonder kosten. De klant is ingelicht.",
+        "rechecked": "Opnieuw gecontroleerd. Het resultaat staat hieronder.",
+        "mailbox-off": "Mailboxcodes voor deze host staan uit, in elk account. Openstaande codes zijn gesloten. Alleen medewerkers kunnen ze weer aanzetten.",
+        "mailbox-on": "Mailboxcodes voor deze host staan weer aan.",
+        "mailbox-lifted": "De pauze is opgeheven. Foute codes van de afgelopen 24 uur tellen nog mee, dus de volgende foute code pauzeert de mailboxcodes opnieuw."
+      },
+      "error": {
+        "missing": "Die aanvraag of dat domein bestaat niet.",
+        "decided": "Over die aanvraag is al besloten.",
+        "self": "Je kunt niet beslissen over een aanvraag van je eigen account. Vraag een andere medewerker.",
+        "channel": "Kies hoe je deze aanvraag hebt gecontroleerd: hoe je de ondertekenaar hebt bereikt, of dat het document zelf de doorslag gaf.",
+        "note": "Schrijf een notitie van minstens 10 tekens.",
+        "host": "Deze hostnaam wordt niet meer geaccepteerd als doel.",
+        "private": "Deze host wijst nu naar een privé- of gereserveerd adres, dus je kunt hem niet goedkeuren. Wijs de aanvraag af en vertel de klant waarom.",
+        "lookup": "De DNS-lookup voor deze host is net mislukt. Er is niets besloten. Probeer het over een minuut opnieuw.",
+        "not-verified": "Dit domein is niet geverifieerd, dus er valt niets in te trekken.",
+        "reason": "Geef een reden van minstens 5 tekens."
+      },
+      "search": {
+        "region": "Domein zoeken",
+        "label": "Domeinen zoeken",
+        "placeholder": "Hostnaam of e-mailadres van de klant"
+      },
+      "chip": {
+        "verified": "Geverifieerd",
+        "pending": "Niet geverifieerd",
+        "review": "In beoordeling",
+        "rejected": "Afgewezen",
+        "expired": "Verlopen",
+        "revoked": "Ingetrokken",
+        "removed": "Verwijderd"
+      },
+      "col": {
+        "domain": "Domein",
+        "customer": "Klant",
+        "signer": "Ondertekenaar",
+        "uploaded": "Geüpload",
+        "review": "Beoordeling",
+        "host": "Host",
+        "state": "Status",
+        "since": "Sinds",
+        "details": "Details",
+        "record": "Dossier",
+        "account": "Account",
+        "method": "Methode",
+        "verified": "Geverifieerd",
+        "validUntil": "Geldig tot",
+        "status": "Status"
+      },
+      "evidence": "Bewijs",
+      "review": {
+        "region": "Beoordeling van de ondertekende machtiging",
+        "eyebrow": "Ondertekende machtiging",
+        "requestedBy": "Aangevraagd door {email} op {when}",
+        "approve": {
+          "heading": "Goedkeuren",
+          "channel": "Hoe heb je de ondertekenaar bevestigd?",
+          "choose": "Kies een kanaal",
+          "note": "Notitie: wie je hebt bereikt, op welk nummer of adres, en wat diegene bevestigde",
+          "submit": "Goedkeuren voor 90 dagen"
+        },
+        "reject": {
+          "heading": "Afwijzen",
+          "channel": "Hoe heb je deze aanvraag gecontroleerd?",
+          "choose": "Kies wat je hebt gedaan",
+          "note": "Reden. De klant leest deze tekst.",
+          "submit": "Afwijzen"
+        },
+        "waiting": "Wacht op een besluit van een medewerker met de rol Ops of hoger.",
+        "decided": {
+          "approved": "Goedgekeurd door {by} op {when}.",
+          "rejected": "Afgewezen door {by} op {when}.",
+          "confirmedBy": "Bevestigd via: {channel}.",
+          "checkedBy": "Gecontroleerd via: {channel}.",
+          "note": "Notitie: {note}"
+        },
+        "closed": "Deze aanvraag is gesloten zonder besluit van een medewerker.",
+        "signer": {
+          "heading": "Ondertekenaar",
+          "name": "Naam",
+          "title": "Functie",
+          "organisation": "Organisatie",
+          "email": "Zakelijk e-mailadres",
+          "phone": "Telefoon",
+          "fromRequester": "Deze gegevens komen van de aanvrager. Vertrouw er niet alleen op.",
+          "confirm": "Bevestig de ondertekenaar via een kanaal dat je zelf hebt gevonden: een gepubliceerd telefoonnummer of een functioneel mailadres van de organisatie."
+        },
+        "document": {
+          "heading": "Document",
+          "file": "Bestand",
+          "sha256": "SHA-256",
+          "mustName": "Moet noemen",
+          "mustNameValue": "{host}, account {email}, referentie {reference}",
+          "statement": "Verklaring",
+          "statementValue": "Versie {version}: geldig voor {validity}.",
+          "uploadedFrom": "Geüpload vanaf",
+          "unknownAddress": "onbekend adres",
+          "unknownBrowser": "onbekende browser",
+          "versionLine": "Het document moet de regel \"Statement version: {version}\" bevatten.",
+          "versionMissing": "Zonder die regel is het de oudere tekst, die telt vanaf de datum van ondertekening. Wijs hem af en vraag om de huidige verklaring.",
+          "v1": "Deze aanvraag is van voordat de verklaring versies had.",
+          "v1Validity": "Volgens de tekst tellen de 90 dagen vanaf de datum van ondertekening. Een goedkeuring geldt dus 90 dagen vanaf de dag van de upload, de datum die wij hebben die het dichtst bij de ondertekening ligt."
+        }
+      },
+      "record": {
+        "region": "Bewijsdossier",
+        "eyebrow": "Bewijsdossier",
+        "noProof": "nog geen bewijs",
+        "validUntil": "geldig tot {day}",
+        "cancelledRuns": "Tests die bij de intrekking zijn geannuleerd of een stopopdracht kregen: {ids}",
+        "resumedRuns": "Tests die door het laatste bewijs weer in de wachtrij staan: {ids}",
+        "removed": "Uit het account verwijderd door {by} op {when}.",
+        "removedByCustomer": "de klant",
+        "unknownDate": "een onbekende datum",
+        "removedKept": "De klant ziet dit domein niet meer. De bewijzen, pogingen en uploads hieronder blijven bewaard.",
+        "alsoHeldBy": "Ook geverifieerd door {count, plural, one {een ander account} other {{count} andere accounts}}: {list}.",
+        "recheck": {
+          "heading": "Bewijs opnieuw controleren",
+          "help": "Dezelfde controle als bij de start van een test.",
+          "private": "Bij elke methode mogen de host en de www-variant niet naar een privé- of gereserveerd adres wijzen.",
+          "how": "DNS-, bestands- en metabewijzen worden daarna op internet opgezocht. Bij een functioneel mailadres of een ondertekende machtiging worden status en datum gecontroleerd.",
+          "submit": "Nu opnieuw controleren",
+          "last": "Laatste controle door {actor} op {when}"
+        },
+        "withdraw": {
+          "heading": "Verificatie intrekken",
+          "help": "Het bewijs blijft bewaard als ingetrokken. De waarde om te publiceren verandert en de klant krijgt bericht.",
+          "reason": "Reden. De klant leest deze tekst.",
+          "submit": "Intrekken",
+          "needsOps": "Een verificatie intrekken vraagt de rol Ops of hoger.",
+          "onlyVerified": "Alleen een geverifieerd domein kan worden ingetrokken."
+        },
+        "mailbox": {
+          "heading": "Mailboxcodes voor deze host",
+          "offByStaff": "Uitgezet door een medewerker ({actor}) op {when}.",
+          "offByOwner": "Uitgezet door een geverifieerde eigenaar ({actor}) op {when}.",
+          "offReason": "Reden: {reason}.",
+          "offEffect": "Voor {host} wordt geen code verstuurd of geaccepteerd, in geen enkel account.",
+          "paused": "Gepauzeerd tot {until}, pauze {number} binnen 24 uur.",
+          "pausedLong": "Gepauzeerd tot {until}, pauze {number} binnen 24 uur, die {hours} uur duurt.",
+          "pausedEffect": "Tot dan wordt voor {host} geen code verstuurd of geaccepteerd, in geen enkel account.",
+          "pausedWho": "Wie de foute codes invoerde, staat in de auditlog hieronder.",
+          "on": "Aan.",
+          "onRule": "{tries} foute codes voor de host binnen 24 uur, in welk account dan ook, pauzeren ze {minutes} minuten. Een derde pauze binnen 24 uur duurt {hours} uur en opent een ticket.",
+          "switchOnHelp": "Zet ze weer aan voor elk account met deze host.",
+          "switchOffHelp": "Zet ze uit voor elk account met deze host, bijvoorbeeld als een geverifieerde eigenaar erom vraagt of na een controle.",
+          "switchOffNote": "Openstaande codes worden gesloten. Alleen medewerkers kunnen ze weer aanzetten.",
+          "liftHelp": "Beëindigt de pauze nu. Foute codes van de afgelopen 24 uur tellen nog mee, dus de volgende foute code pauzeert ze opnieuw.",
+          "reason": "Reden, komt in de auditlog",
+          "switchOn": "Mailboxcodes aanzetten",
+          "switchOff": "Mailboxcodes uitzetten",
+          "lift": "Pauze opheffen"
+        },
+        "proofs": {
+          "heading": "Bewijzen ({count})",
+          "empty": "Voor dit domein is geen bewijs vastgelegd.",
+          "revoked": "ingetrokken",
+          "expired": "verlopen",
+          "id": "Bewijs-id",
+          "account": "Account",
+          "address": "Adres",
+          "userAgent": "User-agent",
+          "validUntil": "Geldig tot",
+          "evidenceHash": "Hash van het bewijsmateriaal",
+          "revokedLabel": "Ingetrokken",
+          "revokedValue": "{when} door {by}: {reason}",
+          "scope": "Reikwijdte",
+          "evidence": "Bewijsmateriaal"
+        },
+        "attempts": {
+          "heading": "Pogingen",
+          "tries": "{count, plural, one {{count} keer geprobeerd} other {{count} keer geprobeerd}}",
+          "succeeded": "gelukt",
+          "closed": "gesloten",
+          "open": "open",
+          "openRequest": "aanvraag openen"
+        },
+        "trail": {
+          "heading": "Auditlog"
+        },
+        "none": "Geen."
+      },
+      "waiting": {
+        "region": "Wacht op beoordeling",
+        "heading": "Ondertekende machtigingen die wachten op beoordeling ({count})",
+        "empty": "Er wacht niets.",
+        "unreadable": "onleesbaar",
+        "review": "Beoordelen"
+      },
+      "guards": {
+        "region": "Mailboxcodes gepauzeerd of uitgezet",
+        "heading": "Mailboxcodes gepauzeerd of uitgezet ({count})",
+        "help": "{tries} foute codes voor een host binnen 24 uur, over alle codes en accounts, pauzeren de mailboxcodes {minutes} minuten.",
+        "again": "Zolang dat aantal staat, pauzeert elke volgende foute code ze opnieuw. Een derde pauze binnen 24 uur duurt {hours} uur en opent een ticket.",
+        "switch": "Alleen een geverifieerde eigenaar of een medewerker zet ze uit. De andere vier methoden blijven al die tijd werken.",
+        "empty": "Mailboxcodes staan voor elke host aan.",
+        "offByStaff": "Uitgezet door een medewerker",
+        "offByOwner": "Uitgezet door een eigenaar",
+        "pausedLong": "{hours} uur gepauzeerd",
+        "paused": "Gepauzeerd",
+        "until": "Tot {until}, pauze {number} binnen 24 uur"
+      },
+      "shared": {
+        "region": "Hosts die door meer dan één account zijn geverifieerd",
+        "heading": "Hosts die door meer dan één account zijn geverifieerd ({count})",
+        "help": "Toegestaan: een bureau en zijn klant kunnen allebei een bewijs hebben voor dezelfde site.",
+        "more": "Elk account heeft zelf aangetoond dat het de site beheert. Kijk hier als een melding een site noemt en je wilt weten wie er tests voor kan bestellen.",
+        "empty": "Op dit moment is geen host door twee accounts geverifieerd."
+      },
+      "domains": {
+        "region": "Domeinen",
+        "matching": "Domeinen voor \"{q}\"",
+        "recent": "Domeinen, laatst gewijzigd eerst",
+        "empty": "Geen domeinen gevonden.",
+        "notVerified": "niet geverifieerd"
+      }
+    },
+    "audit": {
+      "eyebrow": "Audit",
+      "title": "Wie deed wat, en wanneer.",
+      "lead": "Elke actie van een medewerker, elke worker-gebeurtenis die geld verplaatst of een test stopt, en elke klantactie die later van belang is.",
+      "locked": "De actie schrijft de regel zelf. Niemand kan hem in de beheeromgeving wijzigen.",
+      "explainer": {
+        "title": "Zo lees je een regel",
+        "actorTitle": "Uitvoerder",
+        "actorText": "admin:<e-mailadres>, customer:<e-mailadres>, worker:<naam> of system. Zoek op elk deel ervan.",
+        "actionTitle": "Actie",
+        "actionText": "Met punten, zoals run.cancel of egress.ip.quarantine. Filter op het eerste deel om één onderdeel te zien.",
+        "targetTitle": "Doel",
+        "targetText": "Waarop de actie betrekking had, als soort:id. De gangbare soorten zijn run, user, domain, abuse, payment, refund, worker, pool en ip.",
+        "note": "Tijden zijn in UTC. Codes, tokens en de inhoud van rapporten komen nooit in deze log."
+      },
+      "filter": {
+        "actor": "Uitvoerder bevat",
+        "action": "Actie begint met",
+        "target": "Doel",
+        "targetPlaceholder": "run:<id> of een deel ervan",
+        "from": "Van (UTC-dag)",
+        "to": "Tot en met (UTC-dag)",
+        "account": "Account",
+        "accountHelp": "Het adres van een account, of het id. Toont de regels over dat account: wat het deed, en wat medewerkers, workers en het systeem ermee deden.",
+        "host": "Host",
+        "hostHelp": "Met of zonder www. Toont elke regel over die host.",
+        "hostTargets": "Regels waarvan het doel de host is (een blokkade erop), een van zijn domeinen, tests of misbruiktickets, of een mailadres op die host. Ook regels waarvan de details de host noemen, zoals een test in de wachtrij of een verificatie.",
+        "hostLimit": "Gerelateerde tests en regels die de host noemen, tellen vanaf de nieuwste {limit}."
+      },
+      "account": {
+        "rows": "Regels over {email}.",
+        "noAddress": "een account zonder adres",
+        "open": "Account openen"
+      },
+      "error": {
+        "noAccount": "Geen account heeft het adres of id \"{customer}\", dus geen enkele regel past.",
+        "notHost": "\"{host}\" is geen hostnaam, dus geen enkele regel past. Schrijf hem als shop.example.com."
+      },
+      "empty": {
+        "filteredTitle": "Geen regels voor deze filters",
+        "filteredText": "Verruim de datums of wis een filter.",
+        "title": "Nog geen auditregels",
+        "text": "De eerste actie van een medewerker verschijnt hier."
+      },
+      "col": {
+        "when": "Wanneer",
+        "actor": "Uitvoerder",
+        "action": "Actie",
+        "target": "Doel",
+        "details": "Details"
+      },
+      "fromIp": "vanaf {ip}",
+      "hidden": "[verborgen]",
+      "pagerNoun": "regels"
+    },
+    "payments": {
+      "eyebrow": "Betalingen",
+      "title": "Geld in en uit.",
+      "lead": "Opwaarderingen met hun status bij de betaalprovider, facturen en creditnota's, terugbetalingen, betwiste kaartbetalingen, tegoed bij schone resultaten en handmatige correcties.",
+      "auditNote": "Elke actie op deze pagina komt in het auditlog.",
+      "roleNote": "Je bent ingelogd met de rol {role}: je kunt deze pagina lezen. Voor terugbetalingen, correcties, besluiten over tegoed en opnieuw synchroniseren is de rol Ops of hoger nodig.",
+      "filter": {
+        "placeholder": "naam@bedrijf.nl",
+        "paidTotal": "{count, plural, one {{count} betaling ontvangen} other {{count} betalingen ontvangen}}, samen {sum}"
+      },
+      "waitingCount": "{count} in afwachting",
+      "nothingWaiting": "Niets in afwachting",
+      "filteredOut": "Geen ervan hoort bij de klant waarop je filtert. Wis het filter om ze te zien.",
+      "pagerNoun": "betalingen",
+      "ok": {
+        "refunded": "Terugbetaling gedaan. Het tegoed is van het saldo af, en bij een kaartbetaling is het geld onderweg naar de kaart.",
+        "resync-credited": "Stripe meldt deze betaling als betaald. Het tegoed is nu bijgeboekt.",
+        "resync-closed": "De checkout was verlopen bij Stripe. De betaling is gesloten en kan niet meer worden betaald.",
+        "resync-unchanged": "Niets veranderd: Stripe meldt deze betaling nog steeds als niet betaald.",
+        "adjusted": "Correctie toegepast. De klant ziet die met je reden in het grootboek, en kreeg ook een melding in het portaal en een mail.",
+        "credit-approved": "Tegoed bij een schoon resultaat goedgekeurd en bijgeboekt. De klant is ingelicht.",
+        "credit-declined": "Tegoed bij een schoon resultaat afgewezen. Er is niets verplaatst en de klant is ingelicht.",
+        "refund-handled": "Gemarkeerd als afgehandeld. Je notitie staat in het auditlog.",
+        "approval-rejected": "Afgewezen. Er is niets verplaatst. De afwijzing en je notitie staan in het auditlog.",
+        "invoice-recorded": "Stripe had de factuur van deze opwaardering. Die is nu geregistreerd en staat bij de betaling."
+      },
+      "error": {
+        "amount": "Vul een bedrag in euro in, bijvoorbeeld 25 of 25.50.",
+        "reason": "Geef een reden van minstens 3 tekens.",
+        "note": "Voor een afwijzing is een korte notitie voor het auditlog nodig.",
+        "refund-exceeds": "Dat is meer dan er ongebruikt over is van deze opwaardering. Geld dat is besteed of voor een test is gereserveerd, kan niet worden terugbetaald.",
+        "not-refundable": "Alleen een betaalde opwaardering kan worden terugbetaald.",
+        "refund-failed-before": "Een eerdere terugbetaling van deze opwaardering naar de kaart is mislukt, dus naar die kaart kan niet opnieuw worden teruggestort. Geef het geld op een andere manier terug en haal het tegoed weg met een handmatige correctie.",
+        "refund-not-sent": "Stripe accepteerde de terugbetaling niet. Het tegoed staat weer op het saldo en er is geen geld verstuurd.",
+        "adjust-exceeds": "Je kunt niet meer weghalen dan de klant beschikbaar heeft.",
+        "own-account": "Je kunt het saldo van je eigen account niet corrigeren, en ook niet beslissen over een tegoed op dat account. Vraag het een andere medewerker. Er is niets veranderd.",
+        "no-customer": "Er is geen account met dat e-mailadres.",
+        "already-decided": "Over dat tegoed is al beslist.",
+        "already-handled": "Die terugbetaling is al als afgehandeld gemarkeerd.",
+        "handled-note": "Schrijf in een paar woorden wat er met de terugbetaling is gedaan.",
+        "not-found": "Dat item bestaat niet meer.",
+        "resync-failed": "Stripe was niet bereikbaar. Er is niets veranderd.",
+        "resync-rejected": "De sessie bij Stripe past niet bij onze betaling, dus er is niets bijgeboekt. De details staan in het auditlog.",
+        "own-request": "Je hebt dit zelf gevraagd. Een andere persoon met de rol Admin keurt het goed. Er is niets veranderd.",
+        "approval-gone": "Dat verzoek wacht niet meer op een besluit. Er is niets veranderd.",
+        "approval-lapsed": "Dat verzoek is vervallen: niemand besliste erover binnen {days} dagen. Het kan nu alleen nog worden afgewezen. Vraag het opnieuw aan als het nog nodig is.",
+        "approval-pending": "Een verzoek om dit tegoed goed te keuren wacht al op een tweede goedkeurder. Er is niets veranderd.",
+        "approved-not-sent": "Goedgekeurd, maar Stripe accepteerde de terugbetaling niet. Het tegoed staat weer op het saldo en er is geen geld verstuurd. Vraag de terugbetaling opnieuw aan om het nog eens te proberen.",
+        "reject-note": "Schrijf voor het auditlog kort op waarom.",
+        "invoice-waiting": "Stripe heeft de factuur van deze opwaardering nog niet gemaakt. Er is niets veranderd. Probeer het over een minuut opnieuw.",
+        "invoice-pending": "Stripe heeft de factuur van deze opwaardering nog niet afgerond, en een terugbetaling naar de kaart wordt een creditnota op die factuur. Er is niets verplaatst. Probeer het over een minuut opnieuw.",
+        "failed": "Dat lukte niet. Er is niets veranderd."
+      },
+      "approvals": {
+        "heading": "Geldacties die wachten op een tweede goedkeurder",
+        "help": "Boven {threshold} wacht een terugbetaling, een correctie (omhoog of omlaag) of een tegoed bij een schoon resultaat hier tot een tweede persoon met de rol Admin het goedkeurt.",
+        "more": {
+          "nothing": "Tot dan verandert er niets.",
+          "who": "Wie het vroeg, kan het niet goedkeuren, en niemand keurt een geldactie op het eigen account goed.",
+          "lapse": "Een verzoek waarover binnen {days} dagen niemand beslist, vervalt en kan dan alleen nog worden afgewezen.",
+          "below": "Tot en met {threshold} handelen de rollen Ops en Admin direct."
+        },
+        "refund": "Terugbetaling van {amount} aan {who}",
+        "cleanCredit": "Tegoed bij een schoon resultaat van {amount} voor {who}",
+        "add": "{amount} bijboeken op het saldo van {who}",
+        "remove": "{amount} afboeken van het saldo van {who}",
+        "noAddress": "een account zonder adres",
+        "lapsedChip": "Vervallen",
+        "asked": "Gevraagd door {who} (rol {role}) op {at}.",
+        "lapses": "Vervalt op {at}.",
+        "lapsed": "Vervallen op {at}.",
+        "reason": "Reden: {reason}",
+        "own": "Je hebt dit zelf gevraagd. Een andere persoon met de rol Admin keurt het goed.",
+        "approve": "Goedkeuren",
+        "noteWithdraw": "Notitie (verplicht om in te trekken)",
+        "noteReject": "Notitie (verplicht om af te wijzen)",
+        "notePlaceholder": "Waarom niet",
+        "reject": "Afwijzen"
+      },
+      "reviews": {
+        "heading": "Schone resultaten die wachten op een besluit",
+        "help": "Bij een schoon resultaat houden we het laagste van de kosten en €50, en boeken we de rest terug als tegoed. Een tegoed boven €250 wordt pas toegepast als iemand hier het goedkeurt.",
+        "more": {
+          "unused": "Een goedgekeurd tegoed wordt ongebruikt tegoed van de opwaarderingen die de test betaalden. Wil de klant het terug op de kaart, doe dan een gewone terugbetaling van zo'n opwaardering in de lijst hieronder ({action}), tot het bedrag dat daar als ongebruikt staat.",
+          "approver": "Een tegoed boven {threshold} goedkeuren wacht op een tweede goedkeurder, net als elke geldactie van die grootte."
+        },
+        "title": "{amount} tegoed voor {host}",
+        "removedRun": "een verwijderde test",
+        "charged": "kosten {amount}",
+        "since": "sinds {at}",
+        "run": "test {id}",
+        "askedBy": "Goedkeuring gevraagd door {who} op {at}, zie hierboven.",
+        "note": "Notitie (verplicht om af te wijzen)",
+        "notePlaceholder": "Wat je hebt gecontroleerd",
+        "approve": "Tegoed goedkeuren",
+        "decline": "Afwijzen"
+      },
+      "failed": {
+        "heading": "Terugbetalingen naar de kaart die niet aankwamen",
+        "help": "Het geld kwam niet aan op de kaart, en een tweede terugbetaling naar die kaart kan hier niet.",
+        "howTo": "Zo handel je het af",
+        "steps": {
+          "agree": "Spreek met de klant af hoe het geld terugkomt, bijvoorbeeld per bankoverschrijving, en haal het tegoed weg met een handmatige correctie zodra het is betaald.",
+          "keep": "Wil de klant het tegoed liever houden, laat het dan staan.",
+          "mark": "Markeer het daarna als afgehandeld."
+        },
+        "count": "{count} af te handelen",
+        "title": "Terugbetaling van {amount} aan {email}",
+        "failedAt": "mislukt {at}",
+        "askedAt": "gevraagd {at}",
+        "payment": "betaling {id}",
+        "stripeRefund": "Stripe-terugbetaling {id}",
+        "showPayments": "toon de betalingen van deze klant",
+        "done": "Wat er is gedaan",
+        "donePlaceholder": "Terugbetaald per bankoverschrijving",
+        "markHandled": "Markeren als afgehandeld"
+      },
+      "failure": {
+        "unknown": "Deze terugbetaling staat als mislukt geregistreerd. Controleer het saldo van de klant en de betaling in Stripe.",
+        "said": "Stripe meldde: {detail}.",
+        "unrecorded": "Stripe meldt een mislukte terugbetaling op deze betaling die niet in onze administratie staat, dus er is geen tegoed voor verplaatst.",
+        "unrecordedTodo": "Zoek de terugbetaling op in Stripe. Is er tegoed voor weggehaald, geef het dan terug met een handmatige correctie.",
+        "failed": "Stripe accepteerde deze terugbetaling en meldde later dat die mislukte.",
+        "restored": "{amount} staat weer op het saldo en de klant is ingelicht.",
+        "notTaken": "Er was geen tegoed voor weggehaald en de klant is ingelicht."
+      },
+      "disputes": {
+        "heading": "Betwiste kaartbetalingen",
+        "help": "Een open betwisting beantwoord je in het Stripe-dashboard vóór de deadline van de bank: deze pagina volgt alleen de uitkomst.",
+        "more": {
+          "wallet": "Betwist een klant een opwaardering bij de bank, dan gaat het betwiste bedrag van het saldo af, voor zover het er nog staat. Het komt terug als de bank in ons voordeel beslist.",
+          "order": "Eerst de open betwistingen, daarna die van de afgelopen {days} dagen waarover al is beslist."
+        },
+        "openCount": "{count} open",
+        "noneOpen": "Geen open",
+        "title": "{amount} betwist door {email}",
+        "state": {
+          "disputed": "Open",
+          "dispute_won": "Gewonnen",
+          "dispute_lost": "Verloren"
+        },
+        "took": "{amount} is van het saldo afgehaald.",
+        "tookPart": "{amount} is van het saldo afgehaald: de overige {missing} stond er niet meer.",
+        "open": "De bank heeft nog niet beslist.",
+        "won": "De bank besliste op {at} in ons voordeel.",
+        "wonBack": "De bank besliste op {at} in ons voordeel en {back} ging terug naar het saldo.",
+        "wonUndated": "De bank besliste in ons voordeel.",
+        "lost": "De bank besliste op {at} in het voordeel van de kaarthouder: de betaling is teruggedraaid en het tegoed blijft eraf.",
+        "lostUndated": "De bank besliste in het voordeel van de kaarthouder: de betaling is teruggedraaid en het tegoed blijft eraf.",
+        "topUp": "opwaardering van {amount} op {at}",
+        "opened": "geopend {at}",
+        "stripeId": "Stripe-betwisting {id}",
+        "showPayment": "toon de betaling"
+      },
+      "empty": {
+        "title": "Hier staan geen betalingen",
+        "text": "Opwaarderingen verschijnen zodra een klant een checkout start."
+      },
+      "table": {
+        "customer": "Klant",
+        "paidWith": "Betaald met",
+        "amount": "Bedrag",
+        "started": "Gestart",
+        "returned": "Terugbetaald",
+        "unused": "Ongebruikt",
+        "noCardRefund": "Een eerdere terugbetaling van deze opwaardering naar de kaart is mislukt, dus naar die kaart kan niet opnieuw worden teruggestort.",
+        "noCardRefundTodo": "Geef ongebruikt tegoed op een andere manier terug en haal het weg met een handmatige correctie."
+      },
+      "status": {
+        "PENDING": "Nog niet betaald",
+        "PAID": "Betaald",
+        "FAILED": "Niet afgerond",
+        "REFUNDED": "Terugbetaald"
+      },
+      "refund": {
+        "summary": "Ongebruikt tegoed terugbetalen",
+        "amount": "Bedrag in EUR (leeg: alles, {amount})",
+        "amountFor": "Terug te betalen bedrag voor {email}",
+        "reasonPlaceholder": "Waarom deze terugbetaling",
+        "toCard": "Terugstorten op de kaart",
+        "removeCredit": "Tegoed weghalen",
+        "card": "Eerst gaat het tegoed van het saldo af, daarna stort Stripe het geld terug op de kaart.",
+        "noCard": "Deze betaling liep niet via Stripe: het tegoed wordt weggehaald en er wordt geen geld verstuurd.",
+        "creditNote": "Stripe maakt van de terugbetaling een creditnota op factuur {number}, die ook de btw over het terugbetaalde bedrag teruggeeft. De factuur zelf verandert niet.",
+        "threshold": "Boven {threshold} wacht de terugbetaling op een tweede goedkeurder met de rol Admin. Tot dan verandert er niets."
+      },
+      "resync": {
+        "button": "Opnieuw synchroniseren met Stripe",
+        "help": "Vraagt Stripe of deze checkout is betaald of verlopen, voor als de webhook nooit aankwam."
+      },
+      "invoice": {
+        "title": "Factuur {number}:",
+        "charged": "{total} afgeschreven van de kaart",
+        "vatNumber": "btw-nummer {id}",
+        "issued": "Uitgegeven op {at}.",
+        "pdf": "PDF",
+        "pdfLabel": "PDF van factuur {number}",
+        "stripePage": "Stripe-pagina",
+        "stripeLabel": "Factuur {number} bij Stripe",
+        "hash": "SHA-256 van de PDF bij de eerste registratie",
+        "hashMissing": "nog niet berekend, dat gebeurt bij de volgende keer lezen"
+      },
+      "creditNote": {
+        "title": "Creditnota {number}:",
+        "back": "{refund} terug naar de kaart",
+        "pdfLabel": "PDF van creditnota {number}"
+      },
+      "invoiceMissing": {
+        "text": "De factuur die Stripe voor deze opwaardering maakt, is nog niet geregistreerd.",
+        "fetch": "Factuur ophalen bij Stripe"
+      },
+      "adjust": {
+        "heading": "Handmatige correctie",
+        "lead": "Tegoed toevoegen, of tegoed weghalen dat niet voor een test is gereserveerd.",
+        "amount": "Bedrag in EUR (een min haalt tegoed weg)",
+        "amountPlaceholder": "25.00 of -25.00",
+        "reason": "Reden, zichtbaar voor de klant",
+        "reasonPlaceholder": "Coulance voor een vertraagde test",
+        "submit": "Correctie toepassen",
+        "needsOps": "Voor correcties is de rol Ops of hoger nodig.",
+        "expiry": "Toegevoegd tegoed vervalt na 42 dagen, net als ander tegoed.",
+        "told": "De klant krijgt een melding en een mail met je reden, en ziet het in het grootboek. Je eigen account kun je niet corrigeren.",
+        "threshold": "Boven {threshold}, omhoog of omlaag, wacht de correctie op een tweede goedkeurder met de rol Admin. De klant hoort ervan zodra die is toegepast."
+      },
+      "books": {
+        "heading": "Saldocontrole",
+        "differ": "{count, plural, one {{count} saldo wijkt af} other {{count} saldi wijken af}}",
+        "theseAddUp": "Deze saldi kloppen",
+        "allAddUp": "Alle saldi kloppen",
+        "help": "Voor elk saldo ({count}): de regels in het grootboek moeten optellen tot saldo min gereserveerd, en de tegoedposten tot het saldo.",
+        "helpFiltered": "Voor elk saldo van de klanten waarop je filtert ({count}): de regels in het grootboek moeten optellen tot saldo min gereserveerd, en de tegoedposten tot het saldo.",
+        "look": "Een saldo dat hier staat, moet je bekijken voor de volgende test.",
+        "columns": "beschikbaar / grootboek / saldo / posten"
+      }
+    },
+    "email": {
+      "eyebrow": "Mail",
+      "title": "Wat we mailden, en wat niet aankwam.",
+      "lead": "Inloglinks, codes en meldingen. De inhoud van een mail zie je hier nooit, en die wordt verwijderd zodra de mail is vertrokken.",
+      "roleNote": "Je bent ingelogd met de rol {role}: je kunt deze pagina lezen. Mail opnieuw versturen, de mailtaak uitvoeren, de uitsluitingslijst, inloglimieten en testmails vragen de rol Ops of hoger.",
+      "testMail": "Stuur mij een testmail",
+      "flush": "Mailtaak nu uitvoeren",
+      "provider": {
+        "resend": "Mailprovider: Resend",
+        "devLog": "Lokaal log: er verlaat niets deze machine",
+        "none": "Geen mailprovider ingesteld"
+      },
+      "ok": {
+        "flushed": "De mailtaak is uitgevoerd. De tabel laat zien hoe elke mail er nu voor staat.",
+        "retry-sent": "De mail is opnieuw verstuurd en is vertrokken.",
+        "retry-pending": "De mail staat weer in de wachtrij. Hij vertrok niet bij de eerste poging en wordt opnieuw geprobeerd.",
+        "unsuppressed": "Het adres staat niet meer op de uitsluitingslijst en kan weer mail krijgen.",
+        "test-sent": "Er is een testmail naar je eigen adres vertrokken.",
+        "signin-reset": "De inloglimiet van dat adres is gereset: {count, plural, one {{count} inlogmail van de afgelopen 24 uur telt niet meer mee} other {{count} inlogmails van de afgelopen 24 uur tellen niet meer mee}}. De eigenaar kan nu een nieuwe link aanvragen.",
+        "signin-reset-none": "Er telde geen inlogmail naar dat adres mee voor de limiet, dus er is niets veranderd. De reset staat wel in het auditlog."
+      },
+      "signinResetAll": "De inloglimiet van dat adres is gereset: de inlogmails van de afgelopen 24 uur tellen niet meer mee. De eigenaar kan nu een nieuwe link aanvragen.",
+      "error": {
+        "retry-missing": "Die mail staat niet meer in de mailwachtrij.",
+        "retry-state": "Die mail kan niet opnieuw worden verstuurd: hij is al vertrokken, of hij wacht niet en is niet mislukt.",
+        "retry-body": "Die mail kan niet opnieuw worden verstuurd: de inhoud is al verwijderd. Vraag de klant om hem opnieuw aan te vragen.",
+        "retry-expired": "Die mail kan niet opnieuw worden verstuurd: wat erin stond, is verlopen. Vraag de klant om een nieuwe aan te vragen.",
+        "retry-replaced": "Die mail kan niet opnieuw worden verstuurd: een nieuwere mail heeft hem vervangen.",
+        "retry-suppressed": "Die mail kan niet opnieuw worden verstuurd: het adres staat op de uitsluitingslijst.",
+        "unsuppress-missing": "Dat adres stond niet op de uitsluitingslijst.",
+        "test-pending": "De testmail vertrok niet bij de eerste poging. De reden staat bij de rij die mislukt is of wacht.",
+        "test-suppressed": "Je eigen adres staat op de uitsluitingslijst, dus er is geen testmail verstuurd.",
+        "confirm": "Vink eerst het bevestigingsvakje aan.",
+        "reason": "Schrijf een reden van minstens 10 tekens. Die komt in het auditlog.",
+        "signin-address": "Vul één geldig e-mailadres in."
+      },
+      "search": {
+        "label": "Zoeken op ontvanger",
+        "recipient": "Ontvanger",
+        "placeholder": "Deel van een adres",
+        "clear": "Zoekopdracht wissen",
+        "help": "Zoekt in de maillijst en in de uitsluitingslijst hieronder."
+      },
+      "stateFilter": "Filteren op status",
+      "filters": {
+        "waiting": "Wachtend",
+        "sent": "Verstuurd",
+        "failed": "Mislukt",
+        "returned": "Gebounced of gemeld",
+        "not-sent": "Niet verstuurd"
+      },
+      "empty": {
+        "searchTitle": "Geen mail naar een passend adres",
+        "searchText": "Controleer het adres of wis de zoekopdracht.",
+        "filterTitle": "Geen mail met deze status",
+        "filterText": "Kies een ander filter.",
+        "noneTitle": "De mailwachtrij is leeg",
+        "noneText": "De eerste inloglink of code die wordt verstuurd, verschijnt hier."
+      },
+      "table": {
+        "to": "Aan",
+        "mail": "Mail",
+        "details": "Details",
+        "action": "Actie",
+        "queued": "In de wachtrij gezet {at}",
+        "signInOnce": "Eén keer geprobeerd, nooit opnieuw",
+        "attempts": "{attempts} van {max} pogingen",
+        "nextAttempt": "Volgende poging {at}",
+        "left": "Vertrokken {at}",
+        "contentExpired": "Inhoud verlopen {at}",
+        "contentExpires": "Inhoud verloopt {at}",
+        "retry": "Opnieuw versturen",
+        "newLink": "De klant vraagt een nieuwe link aan",
+        "expired": "Verlopen, moet opnieuw worden aangevraagd",
+        "bodyRemoved": "Inhoud verwijderd, moet opnieuw worden aangevraagd",
+        "none": "Geen"
+      },
+      "mailStatus": {
+        "pending": "Wacht",
+        "sending": "Wordt verstuurd",
+        "sent": "Verstuurd",
+        "failed": "Mislukt",
+        "bounced": "Gebounced",
+        "complained": "Als spam gemeld",
+        "expired": "Verlopen",
+        "superseded": "Vervangen",
+        "suppressed": "Uitgesloten"
+      },
+      "pagerNoun": "mails",
+      "stats": {
+        "waiting": "in de wachtrij of wordt opnieuw geprobeerd",
+        "sentLog": "naar het lokale log geschreven",
+        "sentProvider": "aangenomen door de provider",
+        "failed": "niet vertrokken, bekijk het",
+        "returned": "vertrokken, maar geweigerd"
+      },
+      "health": {
+        "label": "Status van de mail",
+        "reports": "Meldingen van bounces en klachten",
+        "webhookSet": "De ondertekeningssleutel RESEND_WEBHOOK_SECRET is ingesteld, dus de meldingen van de mailprovider worden geaccepteerd.",
+        "webhookMissing": "RESEND_WEBHOOK_SECRET is niet ingesteld: elke melding van de mailprovider wordt geweigerd, en er wordt nooit een adres geblokkeerd of gemarkeerd.",
+        "lastReport": "De laatste melding kwam binnen op {at}: {what}.",
+        "noReport": "Er is nog geen melding binnengekomen.",
+        "configuredYes": "Ingesteld: ja",
+        "configuredNo": "Ingesteld: nee",
+        "reportBounce": "een bounce",
+        "reportComplaint": "een spamklacht",
+        "reportFailed": "een mislukte bezorging",
+        "reportOther": "een melding"
+      },
+      "job": {
+        "label": "Mailtaak",
+        "timerNone": "Laatst uitgevoerd door de timer: nog niets geregistreerd.",
+        "timerOk": "Laatst uitgevoerd door de timer: {at}, het werkte.",
+        "timerFailed": "Laatst uitgevoerd door de timer: {at}, het mislukte (zie het serverlog).",
+        "outsideOk": "Laatst uitgevoerd door een externe timer: {at}, het werkte.",
+        "outsideFailed": "Laatst uitgevoerd door een externe timer: {at}, het mislukte (zie het serverlog).",
+        "manual": "Laatst uitgevoerd vanaf deze pagina: {at} door {actor}.",
+        "manualCounts": "Laatst uitgevoerd vanaf deze pagina: {at} door {actor} ({sent} verstuurd, {failed} mislukt).",
+        "manualNever": "Laatst uitgevoerd vanaf deze pagina: nog nooit.",
+        "timerEvery": "De timer voert de taak elke {interval} uit, op elke app-instantie.",
+        "timerOff": "De timer staat uit op deze server: mail die niet vertrok wordt alleen opnieuw geprobeerd, en oude mail alleen opgeruimd, als de taak vanaf deze pagina of door een externe timer wordt uitgevoerd.",
+        "on": "Timer aan",
+        "off": "Timer uit",
+        "seconds": "{count, plural, one {{count} seconde} other {{count} seconden}}",
+        "minutes": "{count, plural, one {{count} minuut} other {{count} minuten}}"
+      },
+      "explainer": {
+        "title": "Zo vertrekt mail",
+        "atOnceTitle": "Direct verstuurd",
+        "atOnce": "Een mail wordt geprobeerd zodra hij in de wachtrij komt. De inloglink wordt één keer geprobeerd en nooit bewaard.",
+        "retriedTitle": "Opnieuw geprobeerd, dan gestopt",
+        "retried": "Een mail die niet vertrok, wordt opnieuw geprobeerd na {waits} en {last} minuten: {max} pogingen in totaal. Een verlopen code wordt nooit te laat verstuurd.",
+        "returnedTitle": "Bounces en klachten",
+        "returned": "Een adres met een bounce of een spamklacht krijgt geen mail meer tot het van de lijst hieronder is gehaald.",
+        "note": "Opnieuw versturen stuurt dezelfde mail als nieuwe poging. Dat wordt geweigerd als de mail al vertrok, als de code is verlopen of als een nieuwere mail hem verving. Tijden zijn in UTC."
+      },
+      "suppression": {
+        "eyebrow": "Uitsluitingslijst",
+        "heading": "Adressen die we niet mailen.",
+        "lead": "Een harde bounce of een spamklacht zet de ontvanger op deze lijst.",
+        "removeOnly": "Haal een adres pas weg als de eigenaar heeft bevestigd dat de mailbox werkt en dat onze mail gewenst is.",
+        "matches": "{count, plural, one {{count} adres op de lijst past bij \"{q}\".} other {{count} adressen op de lijst passen bij \"{q}\".}}",
+        "total": "{count, plural, one {{count} adres op de lijst.} other {{count} adressen op de lijst.}}",
+        "newest": "De {count} nieuwste staan hier: zoek om een ander te vinden.",
+        "emptySearchTitle": "Geen uitgesloten adres past",
+        "emptySearchText": "We mailen nog naar elk adres dat bij deze zoekopdracht past.",
+        "emptyTitle": "Geen uitgesloten adressen",
+        "emptyText": "Geen bounces en geen meldingen van onze mail.",
+        "address": "Adres",
+        "since": "Sinds",
+        "source": "Bron",
+        "manual": "handmatig",
+        "remove": "Verwijderen",
+        "opsRole": "Rol Ops"
+      },
+      "suppressionReason": {
+        "bounce": "Bounce",
+        "complaint": "Klacht"
+      },
+      "signIn": {
+        "eyebrow": "Inloglinks",
+        "heading": "De inloglimiet van een adres resetten.",
+        "limits": "Een adres krijgt hoogstens {perAddress} inlogmails per {minutes} minuten en {daily} per dag.",
+        "address": "Adres",
+        "placeholder": "eigenaar@voorbeeld.nl",
+        "reasonHint": "De eigenaar mailde support: iemand vraagt steeds links aan voor dit adres",
+        "confirm": "De inloglimiet van dit adres resetten. De eigenaar kan direct een nieuwe link aanvragen.",
+        "submit": "Limiet resetten",
+        "needsOps": "Voor een reset is de rol Ops of hoger nodig.",
+        "moreSummary": "Wat een reset doet",
+        "more": {
+          "silent": "Daarboven meldt het inlogformulier nog steeds dat de link is verstuurd, maar er vertrekt niets. Heeft iemand anders dat budget opgebruikt, dan krijgt de eigenaar geen link.",
+          "reset": "Na een reset tellen de inlogmails van de afgelopen 24 uur niet meer mee voor dat adres, en kan de eigenaar direct een nieuwe link aanvragen.",
+          "links": "Verstuurde links blijven werken tot ze verlopen.",
+          "network": "De limiet per netwerkadres verandert niet."
+        }
+      }
+    },
+    "workers": {
+      "eyebrow": "Workers",
+      "title": "Onze scanners.",
+      "count": "{live} live, {ready} klaar voor een test / {registered} geregistreerd",
+      "registerLink": "Een worker registreren",
+      "lead": "Workers halen tests op via de worker-API.",
+      "live": "Een worker telt als live als hij zich in de laatste {minutes} minuten heeft gemeld.",
+      "more": {
+        "target": "Ze krijgen het doel en de scope van een test.",
+        "data": "Ze sturen notities en titels van bevindingen leesbaar door, uploaden het rapport alleen versleuteld en krijgen nooit klantsessies of betaalgegevens.",
+        "online": "Klanten horen alleen dat er een scanner online is als een live worker ook een test kan krijgen."
+      },
+      "pepperMissing": "WORKER_TOKEN_PEPPER is niet ingesteld op deze server. Elk verzoek van een worker wordt geweigerd tot dat wel zo is.",
+      "empty": {
+        "title": "Geen worker geregistreerd",
+        "text": "Registreer er hieronder een. Je ziet het token één keer, om op de worker te zetten."
+      },
+      "chip": {
+        "disabled": "uitgeschakeld",
+        "live": "live",
+        "offline": "offline"
+      },
+      "versionUnknown": "versie niet gemeld",
+      "seen": {
+        "never": "nooit gezien",
+        "seconds": "{n} s geleden gezien",
+        "minutes": "{n} min geleden gezien",
+        "hours": "{n} u geleden gezien",
+        "days": "{n} dagen geleden gezien"
+      },
+      "blocker": {
+        "disabled": "Uitgeschakeld: elk verzoek van deze worker wordt geweigerd.",
+        "noAddress": "Geen bronadres ingesteld: deze worker krijgt geen tests.",
+        "address": "Het bronadres is {status}: deze worker krijgt geen tests.",
+        "noPool": "Het bronadres valt in geen van onze reeksen: deze worker krijgt geen tests.",
+        "pool": "De adresreeks is {status}: deze worker krijgt geen tests."
+      },
+      "enable": "Inschakelen",
+      "disable": "Uitschakelen",
+      "enableLabel": "{name} inschakelen",
+      "disableLabel": "{name} uitschakelen",
+      "sourceIp": "Bronadres",
+      "range": "Adresreeks",
+      "sourceAddress": "Bronadres",
+      "noSourceIp": "geen bronadres",
+      "inRange": "in {range}",
+      "runs": {
+        "heading": "Lopende tests",
+        "none": "Geen.",
+        "stopOrdered": "stop gegeven",
+        "leaseUntil": "lease tot {time}"
+      },
+      "register": {
+        "heading": "Een worker registreren",
+        "needs": "Een worker krijgt alleen tests met een eigen bronadres in een actieve reeks.",
+        "why": "Scanverkeer vertrekt nooit vanaf een adres dat we niet mogen publiceren, en elk adres hoort bij precies één worker.",
+        "off": "Een worker uitschakelen weigert meteen zijn verzoeken en zet zijn tests terug in de wachtrij."
+      },
+      "roleNote": {
+        "signedIn": "Je bent ingelogd met de rol {role}.",
+        "settings": "Een worker registreren, een nieuw token en het bronadres zijn instellingen voor de rol Admin.",
+        "canSwitch": "Je kunt een worker wel uit- en inschakelen."
+      },
+      "done": {
+        "disabled": "{hasName, select, yes {Worker {name}} other {De worker}} is uitgeschakeld: zijn verzoeken worden vanaf nu geweigerd. {count, plural, =0 {Hij had geen tests.} one {De test die hij had, is hem afgenomen.} other {De {count} tests die hij had, zijn hem afgenomen.}}",
+        "enabled": "{hasName, select, yes {Worker {name}} other {De worker}} is weer ingeschakeld. Hij telt als live zodra hij zich meldt.",
+        "egress-saved": "Het bronadres van {hasName, select, yes {{name}} other {de worker}} is opgeslagen.",
+        "egress-ip": "Niets opgeslagen: het bronadres is geen IPv4-adres.",
+        "egress-range": "Niets opgeslagen: de reeks is geen IPv4-blok zoals 203.0.113.0/28.",
+        "egress-outside": "Niets opgeslagen: het bronadres valt niet binnen de reeks.",
+        "egress-taken": "Niets opgeslagen: een andere worker verstuurt al vanaf dat bronadres. Elke worker heeft een eigen adres nodig.",
+        "missing": "Er is niets gedaan: deze worker bestaat niet meer."
+      }
+    },
+    "workerForms": {
+      "name": "Naam",
+      "sourceIp": "Bronadres",
+      "range": "Adresreeks",
+      "register": "Worker registreren",
+      "newToken": "Nieuw token",
+      "newTokenFor": "Nieuw token voor {name}",
+      "tokenFor": "Token voor {worker}",
+      "copyNow": "Kopieer het nu en zet het als HMW_WORKER_TOKEN op de worker.",
+      "shownOnce": "Je ziet het maar één keer: hier wordt alleen de hash bewaard.",
+      "result": {
+        "name-invalid": "Gebruik een naam van 2 tot 40 kleine letters, cijfers en streepjes.",
+        "egress-ip": "Het bronadres is geen IPv4-adres.",
+        "egress-range": "De reeks is geen IPv4-blok zoals 203.0.113.0/28.",
+        "egress-outside": "Het bronadres valt niet binnen de reeks.",
+        "pepper-register": "WORKER_TOKEN_PEPPER is niet ingesteld op deze server. Stel het in voordat je een worker registreert.",
+        "name-taken": "Er bestaat al een worker met deze naam.",
+        "address-taken": "Worker {other} verstuurt al vanaf {ip}. Elke worker heeft een eigen bronadres nodig.",
+        "registered": "Worker {worker} is geregistreerd.",
+        "missing": "Deze worker bestaat niet meer.",
+        "pepper": "WORKER_TOKEN_PEPPER is niet ingesteld op deze server.",
+        "rotated": "Het oude token van {worker} werkt niet meer. Zet het nieuwe op de worker."
+      }
+    },
+    "egress": {
+      "eyebrow": "Bronadressen",
+      "title": "Waar elke scan vandaan komt.",
+      "lead": "Onze adresreeksen, hun verkeer van de laatste 24 uur en de adressen die uit gebruik zijn. De inhoud van verzoeken wordt hier niet bewaard.",
+      "addRange": "Reeks toevoegen",
+      "release": "Vrijgeven",
+      "quarantine": "In quarantaine",
+      "states": {
+        "title": "Wat de statussen betekenen",
+        "ACTIVE": "In gebruik. Een actieve reeks staat op de openbare misbruikpagina, behalve als het een documentatiereeks is.",
+        "RESERVED": "Van ons, maar nog niet in gebruik. De veilige status voor een nieuwe reeks tot reverse DNS is ingesteld.",
+        "QUARANTINED": "Er start geen nieuwe test vanaf. Elke quarantaine heeft een geschreven reden: een blocklisttreffer, een misbruikmelding of een verzoek van de provider.",
+        "OFFLINE": "Uit gebruik zonder klacht erachter, bijvoorbeeld een reeks die we niet meer gebruiken.",
+        "note": "Alleen een actieve reeks deelt werk uit: een worker op een adres in quarantaine, of op een reeks die niet actief is, krijgt geen nieuwe test."
+      },
+      "stats": {
+        "runs": "Tests op onze reeksen",
+        "runsNote": "Actieve toewijzingen op dit moment",
+        "requests": "Verzoeken, 24 uur",
+        "requestsNote": "{bytes} in en uit",
+        "errors": "Fouten, 24 uur",
+        "errorsNote": "{count, plural, one {{count} blocklisttreffer} other {{count} blocklisttreffers}}",
+        "out": "Uit gebruik",
+        "outNote": "{addresses, plural, one {{addresses} adres} other {{addresses} adressen}} en {ranges, plural, one {{ranges} reeks} other {{ranges} reeksen}} in quarantaine"
+      },
+      "chart": {
+        "label": "Verzoeken per uur, laatste 24 uur",
+        "heading": "Verzoeken per uur",
+        "window": "Laatste 24 uur, UTC",
+        "empty": "Er is de laatste 24 uur geen verkeer gemeld.",
+        "bar": "{hour} UTC: {count} verzoeken",
+        "now": "{hour} (nu)"
+      },
+      "block": {
+        "heading": "Een adres in quarantaine plaatsen",
+        "noNewRun": "Een worker op een adres in quarantaine krijgt geen nieuwe test.",
+        "goesOn": "Een test die het adres al gebruikt, loopt door: stop die vanuit het misbruikticket, met de knop die elke test op dit adres stopt.",
+        "needsOps": "Quarantaine en vrijgeven vragen de rol Ops of hoger.",
+        "ip": "IP-adres",
+        "ticket": "Misbruikticket (optioneel)",
+        "hint": "Sinds vanochtend op de Spamhaus SBL",
+        "confirm": "Haal dit adres uit gebruik: er start geen nieuwe test vanaf. Een test die het al gebruikt, stopt hierdoor niet."
+      },
+      "addresses": {
+        "heading": "Adressen in quarantaine",
+        "intro": "Losse adressen die uit gebruik zijn. Hun reeks blijft in gebruik.",
+        "empty": "Er staat geen los adres in quarantaine.",
+        "outside": "niet in een van onze reeksen",
+        "noReason": "Geen reden vastgelegd.",
+        "since": "Sinds {time}",
+        "sinceBy": "Sinds {time} door {who}",
+        "ticket": ", ticket {link}",
+        "release": "Dit adres vrijgeven",
+        "releaseReason": "Waarom is het weer veilig?",
+        "releaseHint": "Op 2 dec van de blocklist gehaald, provider bevestigt dat de melding gesloten is",
+        "releaseConfirm": "Zet {ip} weer in gebruik."
+      },
+      "ranges": {
+        "heading": "Adresreeksen",
+        "intro": "Eén blok per gehuurde reeks, met elk adres erin.",
+        "emptyTitle": "Nog geen reeks",
+        "emptyText": "Voeg de gehuurde reeks toe zodra de provider die heeft toegewezen. Verkeerscijfers verschijnen zodra de gateway ze meldt. Niets op deze pagina is geschat.",
+        "documentation": "Documentatiereeks, niet gepubliceerd",
+        "provider": "{provider}, {region}. Reverse DNS: {ptr}.",
+        "runs": "{count, plural, one {Nu {count} test op deze reeks.} other {Nu {count} tests op deze reeks.}}",
+        "traffic": "Laatste 24 uur: {requests} verzoeken, {errors} fouten, {bytes}, {hits, plural, one {{hits} blocklisttreffer} other {{hits} blocklisttreffers}}.",
+        "edit": "Bewerken",
+        "releaseRange": "Reeks vrijgeven",
+        "quarantineRange": "Reeks in quarantaine plaatsen",
+        "releaseReason": "Waarom is het weer veilig?",
+        "releaseHint": "Provider heeft de melding gesloten, reeks van de blocklist gehaald",
+        "quarantineHint": "Melding van de provider voor de hele reeks, deadline morgen 09:00 UTC",
+        "releaseConfirm": "Zet {cidr} weer in gebruik als actief.",
+        "quarantineConfirm": "Haal heel {cidr} uit gebruik: er start geen nieuwe test vanaf. Tests die de reeks al gebruiken, stoppen hierdoor niet.",
+        "addresses": "{count, plural, one {{count} adres} other {{count} adressen}}",
+        "address": "Adres",
+        "requests": "Verzoeken, 24 uur",
+        "inUseBy": "In gebruik door",
+        "rangeQuarantined": "Reeks in quarantaine",
+        "nobody": "niemand"
+      },
+      "ok": {
+        "pool-created": "De reeks is toegevoegd.",
+        "pool-updated": "De reeks is bijgewerkt.",
+        "pool-unchanged": "Er is niets veranderd.",
+        "pool-quarantined": "De reeks staat in quarantaine: workers erop krijgen geen nieuwe test. Tests die de reeks al gebruiken, lopen door tot ze vanuit een misbruikticket worden gestopt.",
+        "pool-released": "De reeks is weer actief.",
+        "ip-quarantined": "Het adres staat in quarantaine: een worker erop krijgt geen nieuwe test. Een test die het al gebruikt, loopt door tot die vanuit een misbruikticket wordt gestopt.",
+        "ip-released": "Het adres is weer actief.",
+        "ip-already-quarantined": "Dat adres stond al in quarantaine. Er is niets veranderd.",
+        "ip-already-active": "Dat adres stond niet in quarantaine. Er is niets veranderd."
+      },
+      "error": {
+        "reason": "Schrijf een reden van minstens 10 tekens. Die komt in het auditlog.",
+        "confirm": "Vink eerst het bevestigingsvakje aan.",
+        "ip": "Dat is geen geldig IP-adres.",
+        "ticket": "Er is geen misbruikticket met die referentie.",
+        "missing": "Die reeks bestaat niet meer.",
+        "state": "De reeks heeft niet de status die deze actie nodig heeft. Laad de pagina opnieuw."
+      }
+    },
+    "pools": {
+      "back": "Bronadressen",
+      "eyebrow": "Bronadressen",
+      "newTitle": "Reeks toevoegen.",
+      "newLead": "Vul de reeks in precies zoals de provider die heeft toegewezen. Laat hem gereserveerd tot reverse DNS is ingesteld en de gateway hem gebruikt.",
+      "add": "Reeks toevoegen",
+      "editTitle": "{cidr} bewerken.",
+      "editLead": "Providergegevens, reverse DNS en of de reeks in gebruik is. Elke wijziging komt in het auditlog.",
+      "save": "Wijzigingen opslaan",
+      "roleNote": {
+        "signedIn": "Je bent ingelogd met de rol {role}.",
+        "add": "Een adresreeks toevoegen is een instelling voor de rol Admin.",
+        "edit": "Een adresreeks bewerken is een instelling voor de rol Admin."
+      },
+      "error": {
+        "cidr": "Vul een IPv4-reeks in als CIDR, /24 of kleiner, beginnend op het netwerkadres. Voorbeeld: 203.0.113.0/28.",
+        "fields": "Provider en regio zijn verplicht. Reverse DNS moet een hostnaam zijn.",
+        "overlap": "Die reeks overlapt een reeks die al bestaat."
+      },
+      "form": {
+        "cidr": "Reeks (CIDR)",
+        "cidrFixed": "Vast na het aanmaken. Voeg een nieuwe reeks toe in plaats van deze te wijzigen.",
+        "cidrHint": "IPv4, /24 of kleiner, op het netwerkadres. Mag geen bestaande reeks overlappen.",
+        "states": {
+          "RESERVED": "Gereserveerd: van ons, nog niet in gebruik",
+          "ACTIVE": "Actief: in gebruik",
+          "OFFLINE": "Offline: uit gebruik"
+        },
+        "quarantinedHint": "Geef de reeks eerst vrij op de pagina Bronadressen. Daar is een reden voor nodig.",
+        "activeHint": "Een actieve reeks staat op de openbare misbruikpagina.",
+        "provider": "Provider",
+        "providerPlaceholder": "LeaseWeb Nederland",
+        "region": "Regio",
+        "regionPlaceholder": "EU, Amsterdam",
+        "ptr": "Reverse DNS (optioneel)",
+        "ptrHint": "De PTR-naam die bij de provider is ingesteld. Die staat naast de reeks op de openbare misbruikpagina.",
+        "notes": "Notities (optioneel)",
+        "notesPlaceholder": "Contractnummer, misbruikcontact bij de provider, verlengdatum"
+      }
+    },
+    "overview": {
+      "eyebrow": "Beheer",
+      "title": "Wat nu op je wacht.",
+      "lead": "Open meldingen, vastgelopen tests en mislukte mail staan bovenaan. Daaronder zie je de hele dienst in één oogopslag.",
+      "attention": {
+        "heading": "Vraagt aandacht",
+        "none": "Er wacht niets op een medewerker.",
+        "overdue": "{count, plural, one {{count} misbruikmelding is over de deadline.} other {{count} misbruikmeldingen zijn over de deadline.}}",
+        "tickets": "{count, plural, one {{count} misbruikmelding staat open.} other {{count} misbruikmeldingen staan open.}}",
+        "oldHolds": "{count, plural, one {{count} blokkade staat al meer dan {days} dagen open. De tests eronder wachten en houden hun budget gereserveerd.} other {{count} blokkades staan al meer dan {days} dagen open. De tests eronder wachten en houden hun budget gereserveerd.}}",
+        "holds": "{count, plural, one {{count} blokkade wacht op een besluit. Geblokkeerde tests starten niet.} other {{count} blokkades wachten op een besluit. Geblokkeerde tests starten niet.}}",
+        "otherHolds": "{count, plural, one {{count} andere blokkade wacht op een besluit. Geblokkeerde tests starten niet.} other {{count} andere blokkades wachten op een besluit. Geblokkeerde tests starten niet.}}",
+        "reviews": "{count, plural, one {{count} Deep-test wacht op beoordeling door een expert. De klant krijgt het rapport pas als iemand met de rol Ops of Admin het vrijgeeft.} other {{count} Deep-tests wachten op beoordeling door een expert. De klant krijgt elk rapport pas als iemand met de rol Ops of Admin het vrijgeeft.}}",
+        "stalled": "{count, plural, one {{count} actieve test kreeg geen bericht meer van de worker sinds de lease verliep.} other {{count} actieve tests kregen geen bericht meer van hun worker sinds de lease verliep.}}",
+        "workers": "{count, plural, one {{count} test staat in de wachtrij en geen enkele worker heeft zich de afgelopen {minutes} minuten gemeld.} other {{count} tests staan in de wachtrij en geen enkele worker heeft zich de afgelopen {minutes} minuten gemeld.}}",
+        "mail": "{count, plural, one {{count} e-mail kon niet worden afgeleverd.} other {{count} e-mails konden niet worden afgeleverd.}}",
+        "egress": "{pools, plural, one {{pools} adresreeks} other {{pools} adresreeksen}} en {ips, plural, one {{ips} bronadres} other {{ips} bronadressen}} staan in quarantaine."
+      },
+      "go": {
+        "abuse": "Open de misbruikdesk",
+        "holds": "Open de blokkades",
+        "reviews": "Open de beoordelingen",
+        "runs": "Bekijk de tests",
+        "workers": "Bekijk de workers",
+        "mail": "Open de mailwachtrij",
+        "egress": "Open de bronadressen"
+      },
+      "stats": {
+        "accounts": "Accounts",
+        "accountsNote": "Klanten en medewerkers",
+        "payments": "Betalingen",
+        "paymentsNote": "{count, plural, one {{count} betaling, vóór terugbetalingen} other {{count} betalingen, vóór terugbetalingen}}",
+        "runs": "Tests",
+        "running": "{count} actief",
+        "runsNote": "{queued} in de wachtrij, {workers, plural, one {{workers} worker} other {{workers} workers}} actief",
+        "domains": "Geverifieerde domeinen",
+        "domainsNote": "Met een geldig eigendomsbewijs"
+      },
+      "latest": {
+        "heading": "Laatste tests",
+        "text": "De acht nieuwste, van alle klanten.",
+        "all": "Alle tests",
+        "none": "Nog geen tests.",
+        "customer": "Klant",
+        "target": "Doel",
+        "tier": "Pakket",
+        "budget": "Budget",
+        "created": "Aangemaakt",
+        "status": "Status"
+      },
+      "shortcuts": {
+        "logNotice": {
+          "title": "Misbruikmelding vastleggen",
+          "text": "De klok loopt vanaf het moment dat de melding binnenkomt."
+        },
+        "findCustomer": {
+          "title": "Klant zoeken",
+          "text": "Op e-mail, domein of test-id."
+        },
+        "audit": {
+          "title": "Auditlog",
+          "text": "Wie deed wat, en wanneer."
+        }
+      }
+    },
+    "notFound": {
+      "eyebrow": "Beheer",
+      "title": "Hier staat niets.",
+      "text": "Wat je zoekt bestaat niet, of is verwijderd.",
+      "back": "Terug naar het overzicht"
+    },
+    "error": {
+      "eyebrow": "Beheer",
+      "title": "Dat ging niet goed.",
+      "nothingChanged": "Er is niets gewijzigd, tenzij de pagina dat na herladen laat zien.",
+      "tryAgainText": "Probeer het opnieuw. Blijft het misgaan, kijk dan in de serverlog.",
+      "reference": "Referentie {digest}",
+      "tryAgain": "Opnieuw proberen",
+      "back": "Terug naar het overzicht"
+    },
+    "notAllowed": {
+      "eyebrow": "Niet toegestaan",
+      "title": "Je rol staat dit niet toe.",
+      "signedInAs": "Je bent ingelogd met de rol {role}.",
+      "needsOnly": "{action} vraagt de rol {role}.",
+      "needsOrHigher": "{action} vraagt de rol {role} of hoger.",
+      "nothingChanged": "Er is niets gewijzigd.",
+      "askColleague": "Vraag een collega die die rol heeft.",
+      "logged": "De weigering staat in de auditlog onder jouw adres.",
+      "readAll": "Elke rol kan elke pagina van de beheeromgeving lezen.",
+      "back": "Terug naar de pagina"
+    },
+    "twoFactor": {
+      "metaTitle": "Inloggen als medewerker | hackmywebsite.ai",
+      "eyebrow": "Beheeromgeving",
+      "signedInAs": "Ingelogd als {email}.",
+      "signOut": "Uitloggen",
+      "title": "Bevestig dat jij het bent",
+      "intro": {
+        "totp": "Vul de 6-cijferige code uit je authenticator-app in.",
+        "recovery": "Vul een van de herstelcodes in die je bij het instellen hebt bewaard. Elke code werkt één keer."
+      },
+      "codeLabel": {
+        "totp": "6-cijferige code",
+        "recovery": "Herstelcode"
+      },
+      "continue": "Doorgaan",
+      "switch": {
+        "toApp": "Gebruik liever de authenticator-app",
+        "toRecovery": "Gebruik liever een herstelcode"
+      },
+      "lost": "Telefoon en herstelcodes kwijt? Een andere admin kan je tweede factor resetten. Bij je volgende keer inloggen stel je hem dan opnieuw in.",
+      "triesLeft": "{left, plural, one {Nog {left} poging voordat de beheeromgeving {minutes} minuten op slot gaat.} other {Nog {left} pogingen voordat de beheeromgeving {minutes} minuten op slot gaat.}}",
+      "refusal": {
+        "wrong": "Die code klopt niet. {tries}",
+        "wrongRecovery": "Die herstelcode werkte niet. Elke code werkt één keer. {tries}",
+        "used": "Die code is al gebruikt. Wacht op de volgende code in je authenticator-app.",
+        "format": "Vul de 6 cijfers uit je authenticator-app in.",
+        "formatRecovery": "Vul een herstelcode in zoals die werd getoond, bijvoorbeeld 7kq2m-x9p4d."
+      },
+      "unreadable": "Je tweede factor kan op deze server niet worden gelezen, bijvoorbeeld omdat het geheim is gewijzigd. Een andere admin kan hem resetten, daarna stel je hem opnieuw in.",
+      "locked": "Te veel foute codes. De beheeromgeving zit voor dit account op slot tot {time}. Moet je er eerder in? Een andere admin kan je tweede factor resetten.",
+      "recoveryUsed": {
+        "title": "Herstelcode gebruikt",
+        "text": "Je bent binnen met een herstelcode. Die code werkt geen tweede keer. {left}",
+        "low": "Vraag binnenkort een andere admin om je tweede factor te resetten. Stel je hem opnieuw in, dan krijg je tien nieuwe codes."
+      },
+      "recoveryLeft": "{count, plural, =0 {Je hebt geen herstelcodes meer.} one {Je hebt nog {count} herstelcode.} other {Je hebt nog {count} herstelcodes.}}",
+      "setup": {
+        "metaTitle": "Stel je tweede factor in | hackmywebsite.ai",
+        "title": "Stel je tweede factor in",
+        "intro": "De beheeromgeving vraagt naast de inloglink om een tweede stap: een 6-cijferige code uit een authenticator-app op je telefoon.",
+        "anyApp": "Elke app met tijdgebonden codes werkt.",
+        "expired": "De instelsleutel is na 30 minuten verlopen. Begin opnieuw.",
+        "steps": {
+          "one": "Scan een QR-code met je authenticator-app.",
+          "two": "Vul de code in die de app toont. Pas dan staat de tweede factor aan.",
+          "three": "Bewaar tien herstelcodes voor de dag dat je je telefoon niet kunt gebruiken."
+        },
+        "start": "Instellen starten",
+        "step": "Stap {n}",
+        "qrLabel": "QR-code die dit account aan je authenticator-app toevoegt",
+        "ways": {
+          "scan": "Scan de code met je authenticator-app.",
+          "tap": "Op je telefoon? Tik op de knop hieronder.",
+          "type": "Geen camera? Typ de instelsleutel over."
+        },
+        "openApp": "Open in je authenticator-app",
+        "key": "Instelsleutel",
+        "account": "Account {issuer} ({email}). 6 cijfers, elke 30 seconden een nieuwe code.",
+        "wrong": "Die code klopte niet. Controleer of de tijd op je telefoon automatisch wordt ingesteld, en vul de nieuwste code in.",
+        "turnOn": "Aanzetten",
+        "nothingChanges": "Er verandert niets tot de code klopt.",
+        "keyExpires": "De instelsleutel werkt 30 minuten. Daarna begin je opnieuw."
+      },
+      "saved": {
+        "title": "Bewaar je herstelcodes",
+        "on": "Je tweede factor staat aan.",
+        "text": "Elke code opent de beheeromgeving één keer, voor de dag dat je je telefoon niet kunt gebruiken.",
+        "onlyNow": "Je ziet ze alleen nu: we bewaren ze zo dat niemand ze kan teruglezen, ook medewerkers niet.",
+        "download": "Download als tekstbestand",
+        "keep": "Bewaar ze op een veilige plek en niet op je telefoon, bijvoorbeeld in een wachtwoordmanager.",
+        "done": "Ik heb deze codes bewaard",
+        "fileTitle": "Herstelcodes voor {email} bij {issuer}",
+        "fileText": "Elke code opent de beheeromgeving één keer."
+      }
+    }
   }
 }
