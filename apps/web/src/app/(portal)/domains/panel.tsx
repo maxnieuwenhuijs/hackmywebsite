@@ -28,8 +28,9 @@ import { latestManualRequest, manualEvidence, manualState } from "@/lib/verifica
 import { removeDomainAction, sendEmailCodeAction, switchMailboxAction, verifyDomainAction } from "./actions";
 import { errorMessage } from "./messages";
 import { CopyValue, INPUT, Label, StateChip, formatMoment as formatMomentEn } from "./ui";
-import { getI18n } from "@/i18n/server";
+import { getI18n, getT } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
+import { MoreInfo } from "@/components/portal/more-info";
 
 // The five methods, each under the one name it has everywhere.
 const TABS = [
@@ -147,6 +148,7 @@ export async function DomainPanel({
 }) {
   const now = new Date();
   const { t, f } = await getI18n("portal.domains");
+  const more = (await getT("portal.explainer"))("more");
   const formatMoment = (date: Date) => formatMomentEn(date, f.intl);
   const formatDay = (date: Date) => date.toLocaleDateString(f.intl, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const methodName = (m: string | null | undefined) => (m && Object.hasOwn(METHOD_NAMES, m) ? t(`methods.${m}`) : m === "dev" ? t("methods.dev") : t("methods.unknown"));
@@ -305,9 +307,9 @@ export async function DomainPanel({
                   </dd>
                 </div>
               </dl>
-              <p className="mt-3 text-xs leading-5 text-slate-500">
+              <MoreInfo className="mt-3" label={more}>
                 {t("dns.noteBefore")} <span className="font-mono">{TXT_LABEL}</span> {t("dns.noteAfter")}
-              </p>
+              </MoreInfo>
               <CheckNow domainId={domain.id} method="dns" label={t("checkNow")} />
               <LastCheck attempt={attempts.dns} t={t} />
             </>
@@ -319,9 +321,9 @@ export async function DomainPanel({
               <CopyValue testId="publish-value">{info.value}</CopyValue>
               <p className="mt-3 text-sm leading-6 text-slate-600">{t("file.serve")}</p>
               <CopyValue testId="file-url">{info.fileUrl}</CopyValue>
-              <p className="mt-3 text-xs leading-5 text-slate-500">
+              <MoreInfo className="mt-3" label={more}>
                 {t("file.note", { host })}
-              </p>
+              </MoreInfo>
               <CheckNow domainId={domain.id} method="file" label={t("checkNow")} />
               <LastCheck attempt={attempts.file} t={t} />
             </>
@@ -331,9 +333,9 @@ export async function DomainPanel({
             <>
               <p className="text-sm leading-6 text-slate-600">{t("meta.intro", { url: info.pageUrl })}</p>
               <CopyValue testId="meta-tag">{info.metaTag}</CopyValue>
-              <p className="mt-3 text-xs leading-5 text-slate-500">
+              <MoreInfo className="mt-3" label={more}>
                 {t("meta.note", { host })}
-              </p>
+              </MoreInfo>
               <CheckNow domainId={domain.id} method="meta" label={t("checkNow")} />
               <LastCheck attempt={attempts.meta} t={t} />
             </>
@@ -386,9 +388,9 @@ export async function DomainPanel({
                   {t("email.codeSent", { mailbox: text(record(openCode.evidence).mailbox) ?? t("email.theMailbox"), sent: formatMoment(openCode.createdAt), expires: formatMoment(openCode.expiresAt), used: openCode.attempts, max: CODE_MAX_ATTEMPTS })}
                 </p>
               ) : (
-                <p className="mt-3 text-xs leading-5 text-slate-500">
+                <MoreInfo className="mt-3" label={more}>
                   {t("email.rules", { ttl: CODE_TTL_MINUTES, max: CODE_MAX_ATTEMPTS, wrong: MAILBOX_WRONG_TRIES_PER_DAY, pause: MAILBOX_PAUSE_MINUTES })}
-                </p>
+                </MoreInfo>
               )}
               <form action={verifyDomainAction} className="mt-4 flex flex-wrap items-end gap-3">
                 <input type="hidden" name="domainId" value={domain.id} />

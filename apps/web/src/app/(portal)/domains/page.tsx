@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/icon";
-import { Explainer } from "@/components/portal/explainer";
+import { IconLines, MoreInfo } from "@/components/portal/more-info";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { devFlag } from "@/lib/dev-flags";
@@ -42,50 +42,53 @@ export default async function DomainsPage({ searchParams }: { searchParams: Prom
   const error = errorMessage(one("error"), t);
   const notice = noticeMessage(one("notice"), t);
   const noticeIsWarning = one("notice") === "queued";
-  const anyVerified = domains.some((domain) => domainState(domain, now) === "verified");
+
+  // The five ways to prove control, one short line each, and why we ask. Closed: the panel of a domain explains its method in full.
+  const howItWorks = (
+    <MoreInfo className="mt-8" label={t("explainer.title")}>
+      <IconLines
+        lines={[
+          ["dns", <><span className="font-medium text-slate-900">{t("methods.dns")}</span>: {t("explainer.dns")}</>],
+          ["description", <><span className="font-medium text-slate-900">{t("methods.file")}</span>: {t("explainer.file")}</>],
+          ["code", <><span className="font-medium text-slate-900">{t("methods.meta")}</span>: {t("explainer.meta")}</>],
+          ["mail", <><span className="font-medium text-slate-900">{t("methods.email")}</span>: {t("explainer.email")}</>],
+          ["draw", <><span className="font-medium text-slate-900">{t("methods.manual")}</span>: {t("explainer.manual")}</>],
+        ]}
+      />
+      <IconLines
+        className="mt-3 border-t border-slate-200 pt-3"
+        lines={[
+          ["gpp_maybe", t("explainer.why")],
+          ["looks_one", t("explainer.oneProof")],
+          ["event", t("explainer.valid")],
+          ["push_pin", t("explainer.keep")],
+        ]}
+      />
+    </MoreInfo>
+  );
 
   return (
     <div>
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-          {t("intro")}
-        </p>
       </div>
 
-      <Explainer
-        title={t("explainer.title")}
-        open={!anyVerified}
-        items={[
-          {
-            icon: "dns",
-            title: t("methods.dns"),
-            text: t("explainer.dns"),
-          },
-          {
-            icon: "description",
-            title: t("methods.file"),
-            text: t("explainer.file"),
-          },
-          {
-            icon: "code",
-            title: t("methods.meta"),
-            text: t("explainer.meta"),
-          },
-          {
-            icon: "mail",
-            title: t("methods.email"),
-            text: t("explainer.email"),
-          },
-          {
-            icon: "draw",
-            title: t("methods.manual"),
-            text: t("explainer.manual"),
-          },
-        ]}
-        note={t("explainer.note")}
-      />
+      {/* The main action of the page comes first: adding a domain. */}
+      <div className="mt-6 rounded-[2px] border border-slate-200 bg-white p-5">
+        <h2 className="text-sm font-semibold text-slate-900">{t("addTitle")}</h2>
+        <form action={addDomainAction} className="mt-3">
+          <Label htmlFor="hostname">{t("domainOrUrl")}</Label>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+            <input id="hostname" name="hostname" required placeholder="example.com" autoComplete="off" autoCapitalize="none" spellCheck={false} className={`${INPUT} sm:max-w-md`} />
+            <button className={`${BTN_PRIMARY} shrink-0 px-4 py-2.5 text-sm sm:mt-1.5`} type="submit">
+              {t("addButton")}
+              <Icon name="add" size={16} />
+            </button>
+          </div>
+          <IconLines className="mt-3" lines={[["info", t("addNote")]]} />
+        </form>
+      </div>
 
       {error ? <Flash tone="error">{error}</Flash> : null}
       {!error && notice ? <Flash tone={noticeIsWarning ? "info" : "ok"}>{notice}</Flash> : null}
@@ -100,15 +103,17 @@ export default async function DomainsPage({ searchParams }: { searchParams: Prom
         />
       ) : null}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px]">
+      <div className="mt-6">
         <section aria-label={t("listLabel")} className="space-y-3">
           {domains.length === 0 ? (
-            <div className="rounded-[2px] border border-slate-200 bg-white px-6 py-12 text-center">
-              <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-[2px] border border-slate-200 text-slate-400">
-                <Icon name="verified_user" size={22} />
+            <div className="flex items-start gap-3 rounded-[2px] border border-dashed border-slate-300 bg-white p-5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-slate-200 text-slate-400">
+                <Icon name="verified_user" size={20} />
               </span>
-              <p className="mt-4 text-sm font-medium text-slate-900">{t("emptyTitle")}</p>
-              <p className="mx-auto mt-1 max-w-sm text-sm leading-6 text-slate-500">{t("emptyText")}</p>
+              <div>
+                <p className="text-sm font-medium text-slate-900">{t("emptyTitle")}</p>
+                <p className="mt-1 max-w-xl text-sm leading-6 text-slate-500">{t("emptyText")}</p>
+              </div>
             </div>
           ) : (
             domains.map((domain) => {
@@ -150,24 +155,9 @@ export default async function DomainsPage({ searchParams }: { searchParams: Prom
             })
           )}
         </section>
-
-        <aside>
-          <div className="rounded-[2px] border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">{t("addTitle")}</h2>
-            <form action={addDomainAction} className="mt-3">
-              <Label htmlFor="hostname">{t("domainOrUrl")}</Label>
-              <input id="hostname" name="hostname" required placeholder="example.com" autoComplete="off" autoCapitalize="none" spellCheck={false} className={INPUT} />
-              <button className={`${BTN_PRIMARY} mt-3 w-full px-4 py-2.5 text-sm`} type="submit">
-                {t("addButton")}
-                <Icon name="add" size={16} />
-              </button>
-              <p className="mt-3 text-xs leading-5 text-slate-500">
-                {t("addNote")}
-              </p>
-            </form>
-          </div>
-        </aside>
       </div>
+
+      {howItWorks}
     </div>
   );
 }
