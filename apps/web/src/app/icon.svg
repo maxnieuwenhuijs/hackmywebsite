@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- The prompt from the logo (src/components/logo.tsx): change the two together. -->
-  <rect width="32" height="32" rx="2" fill="#0f172a" />
-  <path d="M7.5 10l7.5 6-7.5 6" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M17.5 22h7.5" fill="none" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="round" />
+  <!-- The prompt from the logo (src/components/logo.tsx), on white like the logo: change the two together. -->
+  <rect width="32" height="32" rx="2" fill="#ffffff" />
+  <path d="M7.5 10l7.5 6-7.5 6" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M17.5 22h7.5" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" />
 </svg>
