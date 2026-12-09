@@ -237,7 +237,6 @@
       },
       "eyebrow": "Tili",
       "title": "Tilisi.",
-      "intro": "Osoite, jolla kirjaudut ja johon kirjautumislinkit, ilmoitukset ja raporttikoodit lähetetään, sekä tilisi poistaminen.",
       "signInAddress": "Kirjautumisosoite",
       "youSignInWith": "Kirjaudut osoitteella",
       "closingAddress": "Tilisi on ajastettu poistettavaksi, joten sen osoitetta ei muuteta. Peru poisto alla muuttaaksesi sen.",

@@ -237,7 +237,6 @@
       },
       "eyebrow": "Konto",
       "title": "Din konto.",
-      "intro": "Den adresse, du logger ind med, hvor loginlinks, beskeder og rapportkoder sendes hen, og sletning af din konto.",
       "signInAddress": "Loginadresse",
       "youSignInWith": "Du logger ind med",
       "closingAddress": "Din konto er planlagt til sletning, så adressen ændres ikke. Annuller sletningen nedenfor for at ændre den.",

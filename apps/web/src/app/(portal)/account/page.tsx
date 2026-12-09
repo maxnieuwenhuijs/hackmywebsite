@@ -6,7 +6,8 @@ import { EMAIL_CHANGE_LINK_HOURS, requestStage, type RequestStage } from "@/lib/
 import { staffRoleFor } from "@/lib/staff-roles";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { Icon } from "@/components/icon";
-import { getI18n } from "@/i18n/server";
+import { getI18n, getT } from "@/i18n/server";
+import { IconLines, MoreInfo } from "@/components/portal/more-info";
 import type { Translate } from "@/i18n/translator";
 import { askDeletionAction, askEmailChangeAction, withdrawDeletionAction, withdrawEmailChangeAction } from "./actions";
 
@@ -75,6 +76,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const user = await requireUser();
   const params = await searchParams;
   const { t, f, locale } = await getI18n("portal.account");
+  const more = (await getT("portal.explainer"))("more");
   const DATE = new Intl.DateTimeFormat(f.intl, { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
   const [open, deletion] = await Promise.all([openEmailChange(user.id), openDeletion(user.id)]);
   const now = new Date();
@@ -91,9 +93,6 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       <div>
         <p className={`${LABEL} text-blue-700`}>{t("eyebrow")}</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-          {t("intro")}
-        </p>
       </div>
 
       {errorText ? (
@@ -159,13 +158,18 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                   {t("sendLink")}
                 </button>
               </form>
-              <ul className="mt-5 max-w-xl list-disc space-y-1.5 pl-5 text-xs leading-5 text-slate-500">
-                <li>{t("rules.link", { hours: EMAIL_CHANGE_LINK_HOURS })}</li>
-                {open && waiting ? <li>{t("rules.replaces")}</li> : null}
-                <li>{t("rules.staff")}</li>
-                <li>{t("rules.sessions")}</li>
-                <li>{t("rules.invoices")}</li>
-              </ul>
+              {/* How a change of address goes: closed, under the form. */}
+              <MoreInfo className="mt-5 max-w-xl" label={more}>
+                <IconLines
+                  lines={[
+                    ["link", t("rules.link", { hours: EMAIL_CHANGE_LINK_HOURS })],
+                    ...(open && waiting ? [["swap_horiz", t("rules.replaces")] as [string, string]] : []),
+                    ["support_agent", t("rules.staff")],
+                    ["logout", t("rules.sessions")],
+                    ["receipt_long", t("rules.invoices")],
+                  ]}
+                />
+              </MoreInfo>
             </>
           )}
         </div>
@@ -202,13 +206,15 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               <p className="text-sm leading-6 text-slate-600">
                 {t("deletedAfter", { days: COOLING_OFF_DAYS })}
               </p>
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs leading-5 text-slate-500">
-                <li>
-                  {t("beforeDeletion", { amount: f.eur(5000).replace(/\.00$/, "") })}
-                </li>
-                <li>{t("deleted")}</li>
-                <li>{t("kept", { taxYears: TAX_RETENTION_YEARS, securityYears: SECURITY_RETENTION_YEARS })}</li>
-              </ul>
+              {/* What happens to money and data stays in view: it is what you agree to when you ask. */}
+              <IconLines
+                className="mt-3"
+                lines={[
+                  ["account_balance_wallet", t("beforeDeletion", { amount: f.eur(5000).replace(/\.00$/, "") })],
+                  ["delete", t("deleted")],
+                  ["inventory_2", t("kept", { taxYears: TAX_RETENTION_YEARS, securityYears: SECURITY_RETENTION_YEARS })],
+                ]}
+              />
               <form action={askDeletionAction} data-delete-account className="mt-4">
                 <label className="flex items-start gap-2 text-sm leading-6 text-slate-700">
                   <input type="checkbox" name="confirm" required className="mt-1.5" />

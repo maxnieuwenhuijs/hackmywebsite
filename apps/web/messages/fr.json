@@ -237,7 +237,6 @@
       },
       "eyebrow": "Compte",
       "title": "Votre compte.",
-      "intro": "L’adresse avec laquelle vous vous connectez, où arrivent les liens de connexion, les avis et les codes de rapport, et la suppression de votre compte.",
       "signInAddress": "Adresse de connexion",
       "youSignInWith": "Vous vous connectez avec",
       "closingAddress": "La suppression de votre compte est programmée, son adresse n’est donc pas modifiée. Annulez la suppression ci-dessous pour la modifier.",

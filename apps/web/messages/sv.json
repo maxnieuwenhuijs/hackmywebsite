@@ -237,7 +237,6 @@
       },
       "eyebrow": "Konto",
       "title": "Ditt konto.",
-      "intro": "Adressen du loggar in med, dit inloggningslänkar, meddelanden och rapportkoder skickas, och radering av ditt konto.",
       "signInAddress": "Inloggningsadress",
       "youSignInWith": "Du loggar in med",
       "closingAddress": "Ditt konto är schemalagt för radering, så dess adress ändras inte. Avbryt raderingen nedan för att ändra den.",

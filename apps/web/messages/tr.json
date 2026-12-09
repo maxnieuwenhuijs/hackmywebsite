@@ -237,7 +237,6 @@
       },
       "eyebrow": "Hesap",
       "title": "Hesabınız.",
-      "intro": "Giriş yaptığınız adres, giriş bağlantılarının, bildirimlerin ve rapor kodlarının gönderildiği yer ve hesabınızın silinmesi.",
       "signInAddress": "Giriş adresi",
       "youSignInWith": "Giriş adresiniz",
       "closingAddress": "Hesabınızın silinmesi planlandığı için adresi değiştirilmez. Değiştirmek için aşağıdan silme işlemini iptal edin.",

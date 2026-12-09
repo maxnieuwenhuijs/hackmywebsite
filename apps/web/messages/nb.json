@@ -237,7 +237,6 @@
       },
       "eyebrow": "Konto",
       "title": "Kontoen din.",
-      "intro": "Adressen du logger inn med, der innloggingslenker, varsler og rapportkoder sendes, og sletting av kontoen din.",
       "signInAddress": "Innloggingsadresse",
       "youSignInWith": "Du logger inn med",
       "closingAddress": "Kontoen din er satt opp for sletting, så adressen endres ikke. Avbryt slettingen nedenfor for å endre den.",

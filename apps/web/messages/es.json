@@ -237,7 +237,6 @@
       },
       "eyebrow": "Cuenta",
       "title": "Tu cuenta.",
-      "intro": "La dirección con la que inicias sesión, a la que llegan los enlaces de inicio de sesión, los avisos y los códigos de informe, y la eliminación de tu cuenta.",
       "signInAddress": "Dirección de inicio de sesión",
       "youSignInWith": "Inicias sesión con",
       "closingAddress": "Tu cuenta está programada para eliminarse, así que su dirección no se cambia. Cancela la eliminación abajo para cambiarla.",

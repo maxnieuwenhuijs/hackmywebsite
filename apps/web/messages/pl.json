@@ -237,7 +237,6 @@
       },
       "eyebrow": "Konto",
       "title": "Twoje konto.",
-      "intro": "Adres, którym się logujesz, na który trafiają linki do logowania, powiadomienia i kody raportów, oraz usunięcie konta.",
       "signInAddress": "Adres logowania",
       "youSignInWith": "Logujesz się adresem",
       "closingAddress": "Twoje konto jest zaplanowane do usunięcia, więc jego adres nie jest zmieniany. Anuluj usunięcie poniżej, aby go zmienić.",

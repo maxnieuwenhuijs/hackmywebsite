@@ -237,7 +237,6 @@
       },
       "eyebrow": "Konto",
       "title": "Teie konto.",
-      "intro": "Aadress, millega sisse logite ja kuhu lähevad sisselogimislingid, teated ja aruandekoodid, ning teie konto kustutamine.",
       "signInAddress": "Sisselogimisaadress",
       "youSignInWith": "Logite sisse aadressiga",
       "closingAddress": "Teie konto on kustutamiseks ajastatud, seega selle aadressi ei muudeta. Selle muutmiseks tühistage allpool kustutamine.",

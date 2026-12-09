@@ -237,7 +237,6 @@
       },
       "eyebrow": "Conta",
       "title": "A sua conta.",
-      "intro": "O endereço com que inicia sessão, para onde seguem as ligações de início de sessão, avisos e códigos de relatório, e a eliminação da sua conta.",
       "signInAddress": "Endereço de início de sessão",
       "youSignInWith": "Inicia sessão com",
       "closingAddress": "A eliminação da sua conta está agendada, por isso o endereço não é alterado. Cancele a eliminação abaixo para o alterar.",

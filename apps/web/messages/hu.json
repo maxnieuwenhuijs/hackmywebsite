@@ -237,7 +237,6 @@
       },
       "eyebrow": "Fiók",
       "title": "Az Ön fiókja.",
-      "intro": "A cím, amellyel bejelentkezik, és ahová a bejelentkezési linkek, értesítések és jelentéskódok érkeznek, valamint a fiókja törlése.",
       "signInAddress": "Bejelentkezési cím",
       "youSignInWith": "Ezzel jelentkezik be:",
       "closingAddress": "A fiókja törlésre van ütemezve, ezért a címe nem módosítható. A módosításhoz vonja vissza alább a törlést.",

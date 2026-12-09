@@ -237,7 +237,6 @@
       },
       "eyebrow": "Account",
       "title": "Your account.",
-      "intro": "The address you sign in with, where sign-in links, notices and report codes go, and the deletion of your account.",
       "signInAddress": "Sign-in address",
       "youSignInWith": "You sign in with",
       "closingAddress": "Your account is scheduled for deletion, so its address is not changed. Cancel the deletion below to change it.",
