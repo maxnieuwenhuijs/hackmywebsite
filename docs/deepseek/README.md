@@ -6,6 +6,7 @@ This folder is the **DeepSeek-authored version** of the server go-live documenta
 |---|---|
 | [`DEPLOY-DAY-CHECKLIST.md`](DEPLOY-DAY-CHECKLIST.md) | Tomorrow, on the deploy day. One page, T-1 and T-0, with abort criteria and the definition of live. |
 | [`GO-LIVE-SERVER.md`](GO-LIVE-SERVER.md) | Before and during the deploy. Full phase-by-phase runbook, environment table, commands, launch gates, troubleshooting and rollback. |
+| [`ORCA-AGENTS-TEST.md`](ORCA-AGENTS-TEST.md) | On the new server, to test the scan agents through OrcaRouter. Includes the DSH profile template (`headless-orca.cordis.patch.yml`). |
 
 ## The decision this version records
 

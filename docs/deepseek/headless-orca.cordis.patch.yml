@@ -1,0 +1,56 @@
+# DSH headless profile: route all agents through OrcaRouter.
+# Install as ~/.dsh/profiles/headless/cordis.patch.yml (after the DSH CLI exists).
+# The key is read from ORCAROUTER_API_KEY in the environment. The Linux worker passes it
+# through dsh-runtime.mjs; for a manual `dsh` run, export it in the shell.
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      orcarouter:
+        displayName: OrcaRouter
+        apiKeyEnv: ORCAROUTER_API_KEY
+        api: openai-completions
+        baseURL: https://api.orcarouter.ai/v1
+        compat:
+          thinkingFormat: openrouter
+        models:
+          - id: orca/orcacyber-flash-1.0
+            name: OrcaCyber Flash 1.0 (DeepSeek V4.1)
+            contextWindow: 1048576
+            maxTokens: 65536
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+          - id: orca/orcacyber-qwen3.8-flash-next
+            name: Qwen3.8 Flash Next Abliterated / Uncensored
+            contextWindow: 262144
+            maxTokens: 65536
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              xhigh: xhigh
+            compat:
+              supportsDeveloperRole: false
+          - id: orca/orcacyber-flash-1.0-free
+            name: DeepSeek V4.1 Flash Abliterated / Uncensored (Free)
+          - id: orca/orcacyber-ultra-1.0
+            name: OrcaCyber Ultra 1.0
+            input:
+              - text
+              - image
+
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: orcarouter
+    model: orca/orcacyber-flash-1.0
+    reasoningEffort: high

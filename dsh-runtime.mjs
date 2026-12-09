@@ -68,12 +68,16 @@ export function dshLaunch(sessionId) {
   if (sessionId) args.push("--session-id", sessionId);
   args.push("-");
   return {
-    provider: "deepseek",
+    // Cosmetic only: which provider the caller reports. The DSH profile decides the
+    // real model. Set DSH_LLM_PROVIDER=orca when the headless profile routes to OrcaRouter.
+    provider: (process.env.DSH_LLM_PROVIDER || "deepseek").trim() || "deepseek",
     command: process.env.DSH_BIN || "dsh",
     args,
     env: {
       DSH_HOME: dshHome(),
       DEEPSEEK_API_KEY: deepseekApiKey(),
+      // The headless OrcaRouter provider reads this key (apiKeyEnv in the profile).
+      ORCAROUTER_API_KEY: orcaApiKey(),
     },
   };
 }
