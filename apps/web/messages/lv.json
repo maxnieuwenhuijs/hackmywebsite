@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Pārbaudiet domēnu",
-          "text": "Pierādiet, ka kontrolējat vietni, ar DNS ierakstu, failu, meta tagu, lomas pastkastīti vai parakstītu pilnvarojumu. Pietiek ar vienu pierādījumu."
+          "text": "Pierādiet, ka vietne ir jūsu. Pietiek ar vienu pierādījumu."
         },
         "key": {
           "title": "Iestatiet ziņojuma paroles frāzi",
-          "text": "Jūsu gala ziņojums tiek aizzīmogots ar šo atslēgu. Bez tās neviens nevar atvērt ziņojumu, pat ne mēs."
+          "text": "Ar to tiek aizzīmogots jūsu ziņojums. Atvērt to varat tikai jūs."
         },
         "start": {
           "title": "Sāciet novērtējumu",
-          "text": "Izvēlieties dziļumu un budžeta griestus. Kamēr aģenti strādā, jūs saņemat progresa atjauninājumus."
+          "text": "Izvēlieties paketi. Testam varat sekot tiešraidē."
         }
       },
       "overview": "Pārskats",
       "welcome": "Laipni lūdzam atpakaļ, {name}.",
       "welcomeAnon": "Laipni lūdzam atpakaļ.",
-      "intro": "Jūsu atlikums, pārbaudītie domēni un novērtējumi vienuviet.",
-      "introNew": " Esat šeit jauns? Zemāk norādītie soļi palīdzēs sākt pirmo testu.",
       "startAssessment": "Sākt novērtējumu",
       "stats": {
         "available": "Pieejamais atlikums",
@@ -713,17 +711,15 @@
         "activeNote": "rindā vai notiek"
       },
       "recent": "Nesenie novērtējumi",
-      "recentNote": "Progresa atjauninājumi un aizzīmogoti ziņojumi.",
       "viewAll": "Skatīt visus",
       "empty": "Vēl nav novērtējumu",
-      "emptyBody": "Pārbaudiet domēnu, tad izvēlieties Ātro skenēšanu, Pentest vai Deep testu. Tests sākas no jūsu atlikuma vai arī jūs par to maksājat norēķinoties.",
       "choosePackage": "Izvēlēties paketi",
       "briefings": "{count, plural, zero {# kopsavilkumu} one {# kopsavilkums} other {# kopsavilkumi}}",
       "notifications": "Paziņojumi",
       "all": "Visi",
-      "noNotifications": "Pagaidām nekā. Mēs jums paziņojam, kad tests sākas un kad ir gatavs progresa atjauninājums.",
+      "noNotifications": "Pagaidām nekā.",
       "gettingStarted": "Darba sākšana",
-      "gettingStartedBody": "Trīs soļi no reģistrēšanās līdz aizzīmogotam ziņojumam. Mēs testējam tikai to, ko jūs pierādāt kā savu, un tikai jūs varat atvērt gala ziņojumu.",
+      "gettingStartedBody": "Trīs soļi no reģistrēšanās līdz aizzīmogotam ziņojumam.",
       "doneOf": "Izpildīti {done} no {total}",
       "step": "{n}. solis",
       "stepDone": " · izpildīts",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Kā tas darbojas"
+      "title": "Kā tas darbojas",
+      "more": "Vairāk informācijas"
     },
     "finalReport": {
       "title": "Gala ziņojums",

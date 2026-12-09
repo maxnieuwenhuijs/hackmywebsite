@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Bekræft et domæne",
-          "text": "Bevis, at du har kontrol over sitet, med en DNS-post, en fil, et meta-tag, en rollepostkasse eller en underskrevet tilladelse. Ét bevis er nok."
+          "text": "Vis, at siden er din. Ét bevis er nok."
         },
         "key": {
           "title": "Opret din rapportadgangssætning",
-          "text": "Din endelige rapport forsegles med denne nøgle. Uden den kan ingen åbne rapporten, heller ikke vi."
+          "text": "Din rapport forsegles med den. Kun du kan åbne den."
         },
         "start": {
           "title": "Start en test",
-          "text": "Vælg en dybde og et budgetloft. Du får statusopdateringer, mens agenterne arbejder."
+          "text": "Vælg en pakke. Du følger testen live."
         }
       },
       "overview": "Oversigt",
       "welcome": "Velkommen tilbage, {name}.",
       "welcomeAnon": "Velkommen tilbage.",
-      "intro": "Din saldo, dine bekræftede domæner og dine test ét sted.",
-      "introNew": " Ny her? Trinene nedenfor får din første kørsel i gang.",
       "startAssessment": "Start en test",
       "stats": {
         "available": "Tilgængelig saldo",
@@ -713,17 +711,15 @@
         "activeNote": "i kø eller kører"
       },
       "recent": "Seneste test",
-      "recentNote": "Statusopdateringer og forseglede rapporter.",
       "viewAll": "Se alle",
       "empty": "Ingen test endnu",
-      "emptyBody": "Bekræft et domæne, og vælg derefter en Hurtig scanning, en Pentest eller en Deep-test. Testen starter fra din saldo, eller du betaler for den ved betalingen.",
       "choosePackage": "Vælg en pakke",
       "briefings": "{count, plural, one {# statusopdatering} other {# statusopdateringer}}",
       "notifications": "Notifikationer",
       "all": "Alle",
-      "noNotifications": "Intet endnu. Vi giver dig besked, når en kørsel starter, og når en statusopdatering er klar.",
+      "noNotifications": "Intet endnu.",
       "gettingStarted": "Kom i gang",
-      "gettingStartedBody": "Tre trin fra tilmelding til en forseglet rapport. Vi tester kun det, du beviser er dit, og kun du kan åbne den endelige rapport.",
+      "gettingStartedBody": "Tre trin fra tilmelding til en forseglet rapport.",
       "doneOf": "{done} af {total} færdige",
       "step": "Trin {n}",
       "stepDone": " · færdig",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Sådan virker det"
+      "title": "Sådan virker det",
+      "more": "Mere info"
     },
     "finalReport": {
       "title": "Endelig rapport",

@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Varmenna verkkotunnus",
-          "text": "Todista hallitsevasi sivustoa DNS-tietueella, tiedostolla, meta-tagilla, rooliosoitteella tai allekirjoitetulla valtuutuksella. Yksi todistus riittää."
+          "text": "Todista, että sivusto on sinun. Yksi todiste riittää."
         },
         "key": {
           "title": "Aseta raportin tunnuslause",
-          "text": "Loppuraporttisi sinetöidään tälle avaimelle. Ilman sitä kukaan ei voi avata raporttia, emme mekään."
+          "text": "Raporttisi sinetöidään sillä. Vain sinä voit avata sen."
         },
         "start": {
           "title": "Aloita arviointi",
-          "text": "Valitse syvyys ja budjettikatto. Saat tilannepäivityksiä agenttien työskennellessä."
+          "text": "Valitse paketti. Seuraat testiä reaaliajassa."
         }
       },
       "overview": "Yleiskatsaus",
       "welcome": "Tervetuloa takaisin, {name}.",
       "welcomeAnon": "Tervetuloa takaisin.",
-      "intro": "Saldosi, varmennetut verkkotunnuksesi ja arviointisi yhdessä paikassa.",
-      "introNew": " Uusi täällä? Alla olevat vaiheet saavat ensimmäisen ajosi käyntiin.",
       "startAssessment": "Aloita arviointi",
       "stats": {
         "available": "Käytettävissä oleva saldo",
@@ -713,17 +711,15 @@
         "activeNote": "jonossa tai käynnissä"
       },
       "recent": "Viimeisimmät arvioinnit",
-      "recentNote": "Tilannepäivitykset ja sinetöidyt raportit.",
       "viewAll": "Näytä kaikki",
       "empty": "Ei vielä arviointeja",
-      "emptyBody": "Varmenna verkkotunnus ja valitse sitten Pikaskannaus, Pentest tai Deep-testi. Testi aloitetaan saldostasi tai maksat siitä kassalla.",
       "choosePackage": "Valitse paketti",
       "briefings": "{count, plural, one {# katsaus} other {# katsausta}}",
       "notifications": "Ilmoitukset",
       "all": "Kaikki",
-      "noNotifications": "Ei vielä mitään. Ilmoitamme, kun ajo alkaa ja kun tilannepäivitys on valmis.",
+      "noNotifications": "Ei vielä mitään.",
       "gettingStarted": "Aloittaminen",
-      "gettingStartedBody": "Kolme vaihetta rekisteröitymisestä sinetöityyn raporttiin. Testaamme vain sen, minkä todistat omaksesi, ja vain sinä voit avata loppuraportin.",
+      "gettingStartedBody": "Kolme vaihetta rekisteröitymisestä sinetöityyn raporttiin.",
       "doneOf": "{done} / {total} tehty",
       "step": "Vaihe {n}",
       "stepDone": " · tehty",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Näin tämä toimii"
+      "title": "Näin tämä toimii",
+      "more": "Lisätietoja"
     },
     "finalReport": {
       "title": "Loppuraportti",

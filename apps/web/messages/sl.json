@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Preverite domeno",
-          "text": "Dokažite, da upravljate spletno mesto, z zapisom DNS, datoteko, oznako meta, službenim e-poštnim predalom ali podpisanim pooblastilom. En dokaz je dovolj."
+          "text": "Dokažite, da je spletno mesto vaše. Dovolj je en dokaz."
         },
         "key": {
           "title": "Nastavite geslo za poročilo",
-          "text": "Vaše končno poročilo je zaklenjeno s tem ključem. Brez njega poročila ne more odpreti nihče, niti mi."
+          "text": "Z njim se zaklene vaše poročilo. Odprete ga lahko samo vi."
         },
         "start": {
           "title": "Začnite preizkus",
-          "text": "Izberite globino in zgornjo mejo proračuna. Med delom agentov prejemate sprotna poročila o napredku."
+          "text": "Izberite paket. Preizkus spremljate v živo."
         }
       },
       "overview": "Pregled",
       "welcome": "Dobrodošli nazaj, {name}.",
       "welcomeAnon": "Dobrodošli nazaj.",
-      "intro": "Vaše stanje, preverjene domene in preizkusi na enem mestu.",
-      "introNew": " Ste novi? Spodnji koraki vas pripeljejo do prvega zagona.",
       "startAssessment": "Začnite preizkus",
       "stats": {
         "available": "Razpoložljivo stanje",
@@ -713,17 +711,15 @@
         "activeNote": "v čakalni vrsti ali v teku"
       },
       "recent": "Nedavni preizkusi",
-      "recentNote": "Poročila o napredku in zaklenjena poročila.",
       "viewAll": "Prikaži vse",
       "empty": "Še ni preizkusov",
-      "emptyBody": "Preverite domeno, nato izberite Hitri pregled, Pentest ali Deep. Test se začne iz vašega stanja ali pa ga plačate ob zaključku nakupa.",
       "choosePackage": "Izberite paket",
       "briefings": "{count, plural, one {# poročilo} two {# poročili} few {# poročila} other {# poročil}}",
       "notifications": "Obvestila",
       "all": "Vse",
-      "noNotifications": "Zaenkrat nič. Obvestimo vas, ko se zagon začne in ko je poročilo o napredku pripravljeno.",
+      "noNotifications": "Zaenkrat nič.",
       "gettingStarted": "Prvi koraki",
-      "gettingStartedBody": "Trije koraki od registracije do zaklenjenega poročila. Preizkušamo samo to, za kar dokažete, da je vaše, in končno poročilo lahko odprete samo vi.",
+      "gettingStartedBody": "Trije koraki od registracije do zaklenjenega poročila.",
       "doneOf": "{done} od {total} opravljeno",
       "step": "Korak {n}",
       "stepDone": " · opravljeno",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Kako to deluje"
+      "title": "Kako to deluje",
+      "more": "Več informacij"
     },
     "finalReport": {
       "title": "Končno poročilo",

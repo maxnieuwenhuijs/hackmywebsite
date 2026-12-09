@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Zweryfikuj domenę",
-          "text": "Udowodnij, że kontrolujesz stronę, rekordem DNS, plikiem, tagiem meta, skrzynką funkcyjną lub podpisanym upoważnieniem. Wystarczy jeden dowód."
+          "text": "Udowodnij, że strona jest Twoja. Wystarczy jeden dowód."
         },
         "key": {
           "title": "Ustaw hasło do raportu",
-          "text": "Twój raport końcowy jest pieczętowany tym kluczem. Bez niego nikt nie otworzy raportu, nawet my."
+          "text": "Twój raport jest nim pieczętowany. Tylko Ty możesz go otworzyć."
         },
         "start": {
           "title": "Rozpocznij test",
-          "text": "Wybierz zakres i limit budżetu. Podczas pracy agentów otrzymujesz aktualizacje postępu."
+          "text": "Wybierz pakiet. Test śledzisz na żywo."
         }
       },
       "overview": "Przegląd",
       "welcome": "Witaj ponownie {name}.",
       "welcomeAnon": "Witaj ponownie.",
-      "intro": "Saldo, zweryfikowane domeny i testy w jednym miejscu.",
-      "introNew": " Jesteś tu nowy? Poniższe kroki pomogą uruchomić pierwszy test.",
       "startAssessment": "Rozpocznij test",
       "stats": {
         "available": "Dostępne saldo",
@@ -713,17 +711,15 @@
         "activeNote": "w kolejce lub w toku"
       },
       "recent": "Ostatnie testy",
-      "recentNote": "Aktualizacje postępu i zapieczętowane raporty.",
       "viewAll": "Zobacz wszystkie",
       "empty": "Brak testów",
-      "emptyBody": "Zweryfikuj domenę, a następnie wybierz Szybki skan, Pentest lub test Deep. Test startuje z salda albo płacisz za niego przy kasie.",
       "choosePackage": "Wybierz pakiet",
       "briefings": "{count, plural, one {# aktualizacja} few {# aktualizacje} many {# aktualizacji} other {# aktualizacji}}",
       "notifications": "Powiadomienia",
       "all": "Wszystkie",
-      "noNotifications": "Na razie nic. Powiadomimy Cię, gdy test wystartuje i gdy aktualizacja postępu będzie gotowa.",
+      "noNotifications": "Na razie nic.",
       "gettingStarted": "Pierwsze kroki",
-      "gettingStartedBody": "Trzy kroki od rejestracji do zapieczętowanego raportu. Testujemy tylko to, o czym udowodnisz, że jest Twoje, i tylko Ty możesz otworzyć raport końcowy.",
+      "gettingStartedBody": "Trzy kroki od rejestracji do zapieczętowanego raportu.",
       "doneOf": "Zrobiono {done} z {total}",
       "step": "Krok {n}",
       "stepDone": " · zrobione",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Jak to działa"
+      "title": "Jak to działa",
+      "more": "Więcej informacji"
     },
     "finalReport": {
       "title": "Raport końcowy",

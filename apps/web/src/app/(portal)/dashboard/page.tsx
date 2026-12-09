@@ -64,23 +64,88 @@ export default async function DashboardPage() {
   ];
   const doneCount = checklist.filter((item) => item.done).length;
   const nextIndex = checklist.findIndex((item) => !item.done);
+  const allDone = doneCount === checklist.length;
+
+  // The three steps to a first report. While one is open they stand right under the main action;
+  // once all are done they move to the bottom of the page.
+  const gettingStarted = (
+    <section className={`${allDone ? "mt-8" : "mt-6"} rounded-[2px] border border-slate-200 bg-white`}>
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 px-5 py-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <Icon name="checklist" size={17} className="text-blue-700" />
+            <h2 className="text-sm font-semibold text-slate-900">{t("gettingStarted")}</h2>
+          </div>
+          <p className="mt-1 text-xs leading-5 text-slate-500">{t("gettingStartedBody")}</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="h-1.5 w-28 overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full bg-linear-to-r from-blue-600 to-blue-500"
+              style={{ width: `${(doneCount / checklist.length) * 100}%` }}
+            />
+          </div>
+          <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
+            {t("doneOf", { done: doneCount, total: checklist.length })}
+          </span>
+        </div>
+      </div>
+      <ol className="grid divide-y divide-slate-100 md:grid-cols-3 md:divide-y-0">
+        {checklist.map((item, index) => {
+          const isNext = index === nextIndex;
+          return (
+            <li key={item.href} className={`flex flex-col p-5 ${isNext ? "bg-blue-50/40" : ""}`}>
+              <div className="flex items-center gap-3">
+                <span
+                  className={`flex h-9 w-9 items-center justify-center rounded-[2px] ${
+                    item.done
+                      ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
+                      : isNext
+                        ? "bg-linear-to-br from-blue-600 to-blue-500 text-white"
+                        : "border border-slate-200 text-slate-400"
+                  }`}
+                >
+                  <Icon name={item.done ? "check" : item.icon} size={18} />
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">
+                  {t("step", { n: index + 1 })}
+                  {item.done ? t("stepDone") : isNext ? t("stepNext") : ""}
+                </span>
+              </div>
+              <p className={`mt-4 text-sm font-semibold ${item.done ? "text-slate-500" : "text-slate-900"}`}>{item.title}</p>
+              <p className="mt-1 flex-1 text-xs leading-5 text-slate-500">{item.text}</p>
+              {item.done ? null : (
+                <Link
+                  href={item.href}
+                  className={
+                    isNext
+                      ? `${BTN_PRIMARY} mt-4 self-start px-3 py-2 text-xs`
+                      : "mt-4 inline-flex items-center gap-1 self-start text-xs font-medium text-blue-700 hover:underline"
+                  }
+                >
+                  {isNext ? t("doNow") : t("open")}
+                  <Icon name="arrow_forward" size={14} />
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("overview")}</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{firstName ? t("welcome", { name: firstName }) : t("welcomeAnon")}</h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-            {t("intro")}
-            {doneCount < checklist.length ? t("introNew") : ""}
-          </p>
-        </div>
-        <Link className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`} href="/assessments/new">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("overview")}</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{firstName ? t("welcome", { name: firstName }) : t("welcomeAnon")}</h1>
+        <Link className={`${BTN_PRIMARY} mt-4 px-4 py-2.5 text-sm`} href="/assessments/new">
           {t("startAssessment")}
           <Icon name="arrow_forward" size={16} />
         </Link>
       </div>
+
+      {allDone ? null : gettingStarted}
 
       <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
@@ -103,9 +168,9 @@ export default async function DashboardPage() {
       <div className="mt-8 grid gap-6 xl:grid-cols-[1fr_340px]">
         <section className="rounded-[2px] border border-slate-200 bg-white">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-            <div>
+            <div className="flex items-center gap-2">
+              <Icon name="radar" size={17} className="text-blue-700" />
               <h2 className="text-sm font-semibold text-slate-900">{t("recent")}</h2>
-              <p className="mt-1 text-xs text-slate-500">{t("recentNote")}</p>
             </div>
             <Link className="text-sm text-blue-700 hover:underline" href="/assessments">{t("viewAll")}</Link>
           </div>
@@ -115,9 +180,6 @@ export default async function DashboardPage() {
                 <Icon name="radar" size={22} />
               </span>
               <p className="mt-4 text-sm font-medium text-slate-900">{t("empty")}</p>
-              <p className="mx-auto mt-1 max-w-sm text-sm leading-6 text-slate-500">
-                {t("emptyBody")}
-              </p>
               <Link className={`${BTN_PRIMARY} mt-5 px-4 py-2.5 text-sm`} href="/assessments/new">
                 {t("choosePackage")}
                 <Icon name="arrow_forward" size={16} />
@@ -144,11 +206,17 @@ export default async function DashboardPage() {
 
         <section className="rounded-[2px] border border-slate-200 bg-white">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-            <h2 className="text-sm font-semibold text-slate-900">{t("notifications")}</h2>
+            <div className="flex items-center gap-2">
+              <Icon name="notifications" size={17} className="text-blue-700" />
+              <h2 className="text-sm font-semibold text-slate-900">{t("notifications")}</h2>
+            </div>
             <Link className="text-sm text-blue-700 hover:underline" href="/notifications">{t("all")}</Link>
           </div>
           {notifications.length === 0 ? (
-            <p className="px-5 py-10 text-sm text-slate-500">{t("noNotifications")}</p>
+            <p className="flex items-center gap-2 px-5 py-10 text-sm text-slate-500">
+              <Icon name="notifications_none" size={17} className="text-slate-400" />
+              <span>{t("noNotifications")}</span>
+            </p>
           ) : (
             <div className="divide-y divide-slate-100">
               {notifications.map((notification) => (
@@ -167,68 +235,7 @@ export default async function DashboardPage() {
         </section>
       </div>
 
-      <section className="mt-8 rounded-[2px] border border-slate-200 bg-white">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 px-5 py-4">
-          <div>
-            <h2 className="text-sm font-semibold text-slate-900">{t("gettingStarted")}</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
-              {t("gettingStartedBody")}
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="h-1.5 w-28 overflow-hidden rounded-full bg-slate-100">
-              <div
-                className="h-full bg-linear-to-r from-blue-600 to-blue-500"
-                style={{ width: `${(doneCount / checklist.length) * 100}%` }}
-              />
-            </div>
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
-              {t("doneOf", { done: doneCount, total: checklist.length })}
-            </span>
-          </div>
-        </div>
-        <ol className="grid divide-y divide-slate-100 md:grid-cols-2 md:divide-y-0 xl:grid-cols-4">
-          {checklist.map((item, index) => {
-            const isNext = index === nextIndex;
-            return (
-              <li key={item.href} className={`flex flex-col p-5 ${isNext ? "bg-blue-50/40" : ""}`}>
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-[2px] ${
-                      item.done
-                        ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
-                        : isNext
-                          ? "bg-linear-to-br from-blue-600 to-blue-500 text-white"
-                          : "border border-slate-200 text-slate-400"
-                    }`}
-                  >
-                    <Icon name={item.done ? "check" : item.icon} size={18} />
-                  </span>
-                  <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">
-                    {t("step", { n: index + 1 })}
-                    {item.done ? t("stepDone") : isNext ? t("stepNext") : ""}
-                  </span>
-                </div>
-                <p className={`mt-4 text-sm font-semibold ${item.done ? "text-slate-500" : "text-slate-900"}`}>{item.title}</p>
-                <p className="mt-1 flex-1 text-xs leading-5 text-slate-500">{item.text}</p>
-                {item.done ? null : (
-                  <Link
-                    href={item.href}
-                    className={
-                      isNext
-                        ? `${BTN_PRIMARY} mt-4 self-start px-3 py-2 text-xs`
-                        : "mt-4 inline-flex items-center gap-1 self-start text-xs font-medium text-blue-700 hover:underline"
-                    }
-                  >
-                    {isNext ? t("doNow") : t("open")}
-                    <Icon name="arrow_forward" size={14} />
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+      {allDone ? gettingStarted : null}
     </div>
   );
 }

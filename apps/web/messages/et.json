@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Kontrollige domeeni",
-          "text": "Tõendage, et kontrollite saiti, DNS-kirje, faili, meta-sildi, rollipostkasti või allkirjastatud volitusega. Ühest tõendist piisab."
+          "text": "Tõendage, et sait on teie oma. Ühest tõendist piisab."
         },
         "key": {
           "title": "Määrake aruande parool",
-          "text": "Teie lõpparuanne pitseeritakse selle võtmega. Ilma selleta ei saa keegi aruannet avada, isegi mitte meie."
+          "text": "Teie aruanne pitseeritakse sellega. Ainult teie saate selle avada."
         },
         "start": {
           "title": "Alustage hindamist",
-          "text": "Valige sügavus ja eelarve ülempiir. Agentide töö ajal saate edenemise ülevaateid."
+          "text": "Valige pakett. Jälgite testi otse."
         }
       },
       "overview": "Ülevaade",
       "welcome": "Tere tulemast tagasi, {name}.",
       "welcomeAnon": "Tere tulemast tagasi.",
-      "intro": "Teie saldo, kontrollitud domeenid ja hindamised ühes kohas.",
-      "introNew": " Olete siin uus? Allolevad sammud aitavad esimese käivituse teele.",
       "startAssessment": "Alusta hindamist",
       "stats": {
         "available": "Saadaolev saldo",
@@ -713,17 +711,15 @@
         "activeNote": "järjekorras või töös"
       },
       "recent": "Viimased hindamised",
-      "recentNote": "Edenemise ülevaated ja pitseeritud aruanded.",
       "viewAll": "Vaata kõiki",
       "empty": "Hindamisi veel pole",
-      "emptyBody": "Kontrollige domeeni, seejärel valige Kiirskaneerimine, Pentest või Deep test. Test algab teie saldost või maksate selle eest kassas.",
       "choosePackage": "Valige pakett",
       "briefings": "{count, plural, one {# ülevaade} other {# ülevaadet}}",
       "notifications": "Teated",
       "all": "Kõik",
-      "noNotifications": "Veel midagi pole. Teavitame teid, kui käivitus algab ja kui edenemise ülevaade on valmis.",
+      "noNotifications": "Veel midagi pole.",
       "gettingStarted": "Alustamine",
-      "gettingStartedBody": "Kolm sammu registreerumisest pitseeritud aruandeni. Testime ainult seda, mille kohta tõendate, et see on teie oma, ja ainult teie saate lõpparuande avada.",
+      "gettingStartedBody": "Kolm sammu registreerumisest pitseeritud aruandeni.",
       "doneOf": "{done} / {total} tehtud",
       "step": "Samm {n}",
       "stepDone": " · tehtud",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Kuidas see töötab"
+      "title": "Kuidas see töötab",
+      "more": "Rohkem teavet"
     },
     "finalReport": {
       "title": "Lõpparuanne",

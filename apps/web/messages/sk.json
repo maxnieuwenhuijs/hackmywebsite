@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Overte doménu",
-          "text": "Preukážte kontrolu nad webom DNS záznamom, súborom, meta značkou, rolovou schránkou alebo podpísaným oprávnením. Stačí jeden dôkaz."
+          "text": "Preukážte, že web je váš. Stačí jeden dôkaz."
         },
         "key": {
           "title": "Nastavte si heslo k správam",
-          "text": "Vaša záverečná správa sa zapečatí týmto kľúčom. Bez neho správu nikto neotvorí, ani my."
+          "text": "Vaša správa sa ním zapečatí. Otvoriť ju môžete len vy."
         },
         "start": {
           "title": "Spustite test",
-          "text": "Vyberte hĺbku a strop rozpočtu. Kým agenti pracujú, dostávate priebežné správy."
+          "text": "Vyberte balík. Test sledujete naživo."
         }
       },
       "overview": "Prehľad",
       "welcome": "Vitajte späť, {name}.",
       "welcomeAnon": "Vitajte späť.",
-      "intro": "Váš zostatok, overené domény a testy na jednom mieste.",
-      "introNew": " Ste tu nový? Nasledujúce kroky spustia váš prvý test.",
       "startAssessment": "Spustiť test",
       "stats": {
         "available": "Dostupný zostatok",
@@ -713,17 +711,15 @@
         "activeNote": "v poradí alebo prebieha"
       },
       "recent": "Nedávne testy",
-      "recentNote": "Priebežné správy a zapečatené správy.",
       "viewAll": "Zobraziť všetko",
       "empty": "Zatiaľ žiadne testy",
-      "emptyBody": "Overte doménu a potom si vyberte Rýchly sken, Pentest alebo Deep test. Test sa spustí zo zostatku alebo zaň zaplatíte pri platbe.",
       "choosePackage": "Vybrať balík",
       "briefings": "{count, plural, one {# priebežná správa} few {# priebežné správy} many {# priebežnej správy} other {# priebežných správ}}",
       "notifications": "Upozornenia",
       "all": "Všetky",
-      "noNotifications": "Zatiaľ nič. Upozorníme vás, keď sa test spustí a keď bude pripravená priebežná správa.",
+      "noNotifications": "Zatiaľ nič.",
       "gettingStarted": "Začíname",
-      "gettingStartedBody": "Tri kroky od registrácie po zapečatenú správu. Testujeme len to, o čom preukážete, že je vaše, a záverečnú správu otvoríte len vy.",
+      "gettingStartedBody": "Tri kroky od registrácie po zapečatenú správu.",
       "doneOf": "Hotovo {done} z {total}",
       "step": "Krok {n}",
       "stepDone": " · hotovo",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Ako to funguje"
+      "title": "Ako to funguje",
+      "more": "Viac informácií"
     },
     "finalReport": {
       "title": "Záverečná správa",

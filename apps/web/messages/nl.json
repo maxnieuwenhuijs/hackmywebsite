@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Verifieer een domein",
-          "text": "Toon aan dat je de site beheert met een DNS-record, een bestand, een metatag, een functioneel mailadres of een ondertekende machtiging. Eén bewijs is genoeg."
+          "text": "Laat zien dat de site van jou is. Eén bewijs is genoeg."
         },
         "key": {
           "title": "Stel je rapportwachtwoordzin in",
-          "text": "Je eindrapport wordt met deze sleutel verzegeld. Zonder sleutel kan niemand het rapport openen, ook wij niet."
+          "text": "Je rapport wordt ermee verzegeld. Alleen jij kunt het openen."
         },
         "start": {
           "title": "Start een test",
-          "text": "Kies een diepgang en een maximumbudget. Je krijgt voortgangsupdates terwijl de agents werken."
+          "text": "Kies een pakket. Je volgt de test live."
         }
       },
       "overview": "Overzicht",
       "welcome": "Welkom terug, {name}.",
       "welcomeAnon": "Welkom terug.",
-      "intro": "Je saldo, geverifieerde domeinen en tests op één plek.",
-      "introNew": " Nieuw hier? Met de stappen hieronder start je je eerste test.",
       "startAssessment": "Start een test",
       "stats": {
         "available": "Beschikbaar saldo",
@@ -713,17 +711,15 @@
         "activeNote": "in de wachtrij of bezig"
       },
       "recent": "Recente tests",
-      "recentNote": "Voortgangsupdates en verzegelde rapporten.",
       "viewAll": "Alles bekijken",
       "empty": "Nog geen tests",
-      "emptyBody": "Verifieer een domein en kies daarna een Snelle scan, een Pentest of een Deep-test. Hij start van je saldo, of je betaalt hem bij het afrekenen.",
       "choosePackage": "Kies een pakket",
       "briefings": "{count, plural, one {# update} other {# updates}}",
       "notifications": "Meldingen",
       "all": "Alles",
-      "noNotifications": "Nog niets. We laten het je weten als een test start en als er een voortgangsupdate klaarstaat.",
+      "noNotifications": "Nog niets.",
       "gettingStarted": "Aan de slag",
-      "gettingStartedBody": "Drie stappen van aanmelden tot een verzegeld rapport. We testen alleen wat aantoonbaar van jou is, en alleen jij kunt het eindrapport openen.",
+      "gettingStartedBody": "Drie stappen van aanmelden tot een verzegeld rapport.",
       "doneOf": "{done} van {total} klaar",
       "step": "Stap {n}",
       "stepDone": " · klaar",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Hoe dit werkt"
+      "title": "Hoe dit werkt",
+      "more": "Meer info"
     },
     "finalReport": {
       "title": "Eindrapport",

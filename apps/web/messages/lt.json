@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Patvirtinkite domeną",
-          "text": "Įrodykite, kad valdote svetainę, DNS įrašu, failu, meta žyma, funkcine pašto dėžute arba pasirašytu leidimu. Užtenka vieno įrodymo."
+          "text": "Įrodykite, kad svetainė yra jūsų. Užtenka vieno įrodymo."
         },
         "key": {
           "title": "Nustatykite ataskaitos slaptafrazę",
-          "text": "Jūsų galutinė ataskaita užantspauduojama šiuo raktu. Be jo niekas negali atidaryti ataskaitos, net mes."
+          "text": "Ja užantspauduojama jūsų ataskaita. Atidaryti ją galite tik jūs."
         },
         "start": {
           "title": "Pradėkite vertinimą",
-          "text": "Pasirinkite gylį ir biudžeto ribą. Kol agentai dirba, gaunate eigos atnaujinimus."
+          "text": "Pasirinkite paketą. Testą stebite tiesiogiai."
         }
       },
       "overview": "Apžvalga",
       "welcome": "Sveiki sugrįžę, {name}.",
       "welcomeAnon": "Sveiki sugrįžę.",
-      "intro": "Jūsų balansas, patvirtinti domenai ir vertinimai vienoje vietoje.",
-      "introNew": " Esate čia naujas? Toliau pateikti žingsniai padės pradėti pirmąjį testą.",
       "startAssessment": "Pradėti vertinimą",
       "stats": {
         "available": "Turimas balansas",
@@ -713,17 +711,15 @@
         "activeNote": "eilėje arba vykdomi"
       },
       "recent": "Naujausi vertinimai",
-      "recentNote": "Eigos atnaujinimai ir užantspauduotos ataskaitos.",
       "viewAll": "Žiūrėti visus",
       "empty": "Vertinimų dar nėra",
-      "emptyBody": "Patvirtinkite domeną, tada pasirinkite greitąjį skenavimą, Pentest arba Deep testą. Testas pradedamas iš balanso arba už jį sumokate apmokėjimo metu.",
       "choosePackage": "Pasirinkti paketą",
       "briefings": "{count, plural, one {# santrauka} few {# santraukos} many {# santraukos} other {# santraukų}}",
       "notifications": "Pranešimai",
       "all": "Visi",
-      "noNotifications": "Kol kas nieko. Pranešame, kai testas prasideda ir kai paruoštas eigos atnaujinimas.",
+      "noNotifications": "Kol kas nieko.",
       "gettingStarted": "Pradžia",
-      "gettingStartedBody": "Trys žingsniai nuo registracijos iki užantspauduotos ataskaitos. Testuojame tik tai, ką įrodote esant jūsų, ir galutinę ataskaitą galite atidaryti tik jūs.",
+      "gettingStartedBody": "Trys žingsniai nuo registracijos iki užantspauduotos ataskaitos.",
       "doneOf": "Atlikta {done} iš {total}",
       "step": "{n} žingsnis",
       "stepDone": " · atlikta",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Kaip tai veikia"
+      "title": "Kaip tai veikia",
+      "more": "Daugiau informacijos"
     },
     "finalReport": {
       "title": "Galutinė ataskaita",

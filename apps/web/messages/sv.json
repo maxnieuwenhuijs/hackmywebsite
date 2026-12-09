@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Verifiera en domän",
-          "text": "Bevisa att du kontrollerar webbplatsen med en DNS-post, en fil, en metatagg, en funktionsadress eller en undertecknad behörighet. Ett bevis räcker."
+          "text": "Visa att webbplatsen är din. Ett bevis räcker."
         },
         "key": {
           "title": "Ange din rapportlösenfras",
-          "text": "Din slutrapport förseglas med den här nyckeln. Utan den kan ingen öppna rapporten, inte ens vi."
+          "text": "Din rapport förseglas med den. Bara du kan öppna den."
         },
         "start": {
           "title": "Starta ett test",
-          "text": "Välj en nivå och ett budgettak. Du får lägesrapporter medan agenterna arbetar."
+          "text": "Välj ett paket. Du följer testet live."
         }
       },
       "overview": "Översikt",
       "welcome": "Välkommen tillbaka, {name}.",
       "welcomeAnon": "Välkommen tillbaka.",
-      "intro": "Ditt saldo, dina verifierade domäner och dina tester på ett ställe.",
-      "introNew": " Ny här? Stegen nedan får igång din första körning.",
       "startAssessment": "Starta ett test",
       "stats": {
         "available": "Tillgängligt saldo",
@@ -713,17 +711,15 @@
         "activeNote": "i kö eller pågående"
       },
       "recent": "Senaste tester",
-      "recentNote": "Lägesrapporter och förseglade rapporter.",
       "viewAll": "Visa alla",
       "empty": "Inga tester ännu",
-      "emptyBody": "Verifiera en domän och välj sedan en snabbskanning, ett Pentest eller ett Deep-test. Testet startar från ditt saldo, eller så betalar du för det i kassan.",
       "choosePackage": "Välj ett paket",
       "briefings": "{count, plural, one {# lägesrapport} other {# lägesrapporter}}",
       "notifications": "Aviseringar",
       "all": "Alla",
-      "noNotifications": "Inget ännu. Vi meddelar dig när en körning startar och när en lägesrapport är klar.",
+      "noNotifications": "Inget ännu.",
       "gettingStarted": "Kom igång",
-      "gettingStartedBody": "Tre steg från registrering till en förseglad rapport. Vi testar bara det du bevisar är ditt, och bara du kan öppna slutrapporten.",
+      "gettingStartedBody": "Tre steg från registrering till en förseglad rapport.",
       "doneOf": "{done} av {total} klara",
       "step": "Steg {n}",
       "stepDone": " · klart",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Så fungerar det"
+      "title": "Så fungerar det",
+      "more": "Mer info"
     },
     "finalReport": {
       "title": "Slutrapport",

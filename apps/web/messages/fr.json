@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Vérifier un domaine",
-          "text": "Prouvez que vous contrôlez le site avec un enregistrement DNS, un fichier, une balise meta, une adresse générique ou une autorisation signée. Une seule preuve suffit."
+          "text": "Prouvez que le site vous appartient. Une seule preuve suffit."
         },
         "key": {
           "title": "Définir votre phrase secrète de rapport",
-          "text": "Votre rapport final est scellé avec cette clé. Sans elle, personne ne peut ouvrir le rapport, pas même nous."
+          "text": "Elle scelle votre rapport. Vous seul pouvez l’ouvrir."
         },
         "start": {
           "title": "Lancer une évaluation",
-          "text": "Choisissez une profondeur et un plafond de budget. Vous recevez des points d’avancement pendant que les agents travaillent."
+          "text": "Choisissez une formule. Vous suivez le test en direct."
         }
       },
       "overview": "Vue d’ensemble",
       "welcome": "Bon retour, {name}.",
       "welcomeAnon": "Bon retour.",
-      "intro": "Votre solde, vos domaines vérifiés et vos évaluations au même endroit.",
-      "introNew": " Vous êtes nouveau ? Les étapes ci-dessous lancent votre premier test.",
       "startAssessment": "Lancer une évaluation",
       "stats": {
         "available": "Solde disponible",
@@ -713,17 +711,15 @@
         "activeNote": "en file ou en cours"
       },
       "recent": "Évaluations récentes",
-      "recentNote": "Points d’avancement et rapports scellés.",
       "viewAll": "Tout voir",
       "empty": "Aucune évaluation pour l’instant",
-      "emptyBody": "Vérifiez un domaine, puis choisissez une Analyse rapide, un Pentest ou un test Deep. Le test démarre avec votre solde, ou vous le payez au paiement.",
       "choosePackage": "Choisir une formule",
       "briefings": "{count, plural, one {# point d’avancement} many {# points d’avancement} other {# points d’avancement}}",
       "notifications": "Notifications",
       "all": "Tout",
-      "noNotifications": "Rien pour l’instant. Nous vous informons quand un test démarre et quand un point d’avancement est prêt.",
+      "noNotifications": "Rien pour l’instant.",
       "gettingStarted": "Premiers pas",
-      "gettingStartedBody": "Trois étapes de l’inscription à un rapport scellé. Nous testons uniquement ce dont vous prouvez qu’il est à vous, et vous seul pouvez ouvrir le rapport final.",
+      "gettingStartedBody": "Trois étapes de l’inscription à un rapport scellé.",
       "doneOf": "{done} sur {total} faites",
       "step": "Étape {n}",
       "stepDone": " · faite",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Comment ça marche"
+      "title": "Comment ça marche",
+      "more": "En savoir plus"
     },
     "finalReport": {
       "title": "Rapport final",

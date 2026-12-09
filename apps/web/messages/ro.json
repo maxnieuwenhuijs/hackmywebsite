@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Verificați un domeniu",
-          "text": "Dovediți că controlați site-ul cu o înregistrare DNS, un fișier, o etichetă meta, o adresă de rol sau o autorizație semnată. O singură dovadă este suficientă."
+          "text": "Dovediți că site-ul este al dvs. O singură dovadă este suficientă."
         },
         "key": {
           "title": "Setați parola de raport",
-          "text": "Raportul final este sigilat cu această cheie. Fără ea, nimeni nu poate deschide raportul, nici măcar noi."
+          "text": "Raportul dvs. este sigilat cu ea. Doar dvs. îl puteți deschide."
         },
         "start": {
           "title": "Începeți o evaluare",
-          "text": "Alegeți o profunzime și un buget maxim. Primiți actualizări de progres cât lucrează agenții."
+          "text": "Alegeți un pachet. Urmăriți testul în direct."
         }
       },
       "overview": "Prezentare generală",
       "welcome": "Bine ați revenit, {name}.",
       "welcomeAnon": "Bine ați revenit.",
-      "intro": "Soldul, domeniile verificate și evaluările, într-un singur loc.",
-      "introNew": " Sunteți nou aici? Pașii de mai jos vă pornesc primul test.",
       "startAssessment": "Începeți o evaluare",
       "stats": {
         "available": "Sold disponibil",
@@ -713,17 +711,15 @@
         "activeNote": "în coadă sau în desfășurare"
       },
       "recent": "Evaluări recente",
-      "recentNote": "Actualizări de progres și rapoarte sigilate.",
       "viewAll": "Vedeți tot",
       "empty": "Nicio evaluare încă",
-      "emptyBody": "Verificați un domeniu, apoi alegeți o Scanare rapidă, un Pentest sau un test Deep. Testul pornește din sold sau îl plătiți la plată.",
       "choosePackage": "Alegeți un pachet",
       "briefings": "{count, plural, one {# rezumat} few {# rezumate} other {# de rezumate}}",
       "notifications": "Notificări",
       "all": "Toate",
-      "noNotifications": "Nimic încă. Vă anunțăm când pornește un test și când o actualizare de progres este gata.",
+      "noNotifications": "Nimic încă.",
       "gettingStarted": "Primii pași",
-      "gettingStartedBody": "Trei pași de la înregistrare la un raport sigilat. Testăm doar ce dovediți că vă aparține și doar dvs. puteți deschide raportul final.",
+      "gettingStartedBody": "Trei pași de la înregistrare la un raport sigilat.",
       "doneOf": "{done} din {total} finalizați",
       "step": "Pasul {n}",
       "stepDone": " · finalizat",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Cum funcționează"
+      "title": "Cum funcționează",
+      "more": "Mai multe informații"
     },
     "finalReport": {
       "title": "Raport final",

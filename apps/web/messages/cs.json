@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Ověřte doménu",
-          "text": "Prokažte, že web ovládáte, záznamem DNS, souborem, meta tagem, funkční schránkou nebo podepsaným pověřením. Stačí jeden doklad."
+          "text": "Prokažte, že web je váš. Stačí jeden důkaz."
         },
         "key": {
           "title": "Nastavte heslo ke zprávám",
-          "text": "Vaše závěrečná zpráva se zapečetí tímto klíčem. Bez něj zprávu nikdo neotevře, ani my."
+          "text": "Zpráva se jím zapečetí. Otevřít ji můžete jen vy."
         },
         "start": {
           "title": "Spusťte test",
-          "text": "Vyberte hloubku a strop rozpočtu. Během práce agentů dostáváte průběžné zprávy."
+          "text": "Vyberte balíček. Test sledujete živě."
         }
       },
       "overview": "Přehled",
       "welcome": "Vítejte zpět, {name}.",
       "welcomeAnon": "Vítejte zpět.",
-      "intro": "Zůstatek, ověřené domény a testy na jednom místě.",
-      "introNew": " Jste tu noví? Následující kroky vás dovedou k prvnímu testu.",
       "startAssessment": "Spustit test",
       "stats": {
         "available": "Dostupný zůstatek",
@@ -713,17 +711,15 @@
         "activeNote": "ve frontě nebo probíhají"
       },
       "recent": "Nedávné testy",
-      "recentNote": "Průběžné zprávy a zapečetěné zprávy.",
       "viewAll": "Zobrazit vše",
       "empty": "Zatím žádné testy",
-      "emptyBody": "Ověřte doménu a pak zvolte Rychlý sken, Pentest nebo test Deep. Test se spustí ze zůstatku, nebo za něj zaplatíte při platbě.",
       "choosePackage": "Vybrat balíček",
       "briefings": "{count, plural, one {# průběžná zpráva} few {# průběžné zprávy} many {# průběžné zprávy} other {# průběžných zpráv}}",
       "notifications": "Upozornění",
       "all": "Vše",
-      "noNotifications": "Zatím nic. Dáme vám vědět, až se test spustí a až bude připravena průběžná zpráva.",
+      "noNotifications": "Zatím nic.",
       "gettingStarted": "Začínáme",
-      "gettingStartedBody": "Tři kroky od registrace k zapečetěné zprávě. Testujeme jen to, o čem prokážete, že je vaše, a závěrečnou zprávu otevřete jen vy.",
+      "gettingStartedBody": "Tři kroky od registrace k zapečetěné zprávě.",
       "doneOf": "Hotovo {done} z {total}",
       "step": "Krok {n}",
       "stepDone": " · hotovo",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Jak to funguje"
+      "title": "Jak to funguje",
+      "more": "Více informací"
     },
     "finalReport": {
       "title": "Závěrečná zpráva",

@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Domain prüfen",
-          "text": "Weisen Sie nach, dass Sie die Website kontrollieren: per DNS-Eintrag, Datei, Meta-Tag, Funktionspostfach oder unterschriebener Autorisierung. Ein Nachweis genügt."
+          "text": "Zeigen Sie, dass die Website Ihnen gehört. Ein Nachweis genügt."
         },
         "key": {
           "title": "Berichts-Passphrase festlegen",
-          "text": "Ihr Abschlussbericht wird mit diesem Schlüssel versiegelt. Ohne ihn kann niemand den Bericht öffnen, nicht einmal wir."
+          "text": "Ihr Bericht wird damit versiegelt. Nur Sie können ihn öffnen."
         },
         "start": {
           "title": "Prüfung starten",
-          "text": "Wählen Sie eine Tiefe und eine Budgetgrenze. Während die Agenten arbeiten, erhalten Sie Fortschrittsmeldungen."
+          "text": "Wählen Sie ein Paket. Sie verfolgen die Prüfung live."
         }
       },
       "overview": "Übersicht",
       "welcome": "Willkommen zurück, {name}.",
       "welcomeAnon": "Willkommen zurück.",
-      "intro": "Ihr Guthaben, geprüfte Domains und Prüfungen an einem Ort.",
-      "introNew": " Neu hier? Mit den folgenden Schritten starten Sie Ihren ersten Lauf.",
       "startAssessment": "Prüfung starten",
       "stats": {
         "available": "Verfügbares Guthaben",
@@ -713,17 +711,15 @@
         "activeNote": "in Warteschlange oder laufend"
       },
       "recent": "Letzte Prüfungen",
-      "recentNote": "Fortschrittsmeldungen und versiegelte Berichte.",
       "viewAll": "Alle anzeigen",
       "empty": "Noch keine Prüfungen",
-      "emptyBody": "Prüfen Sie eine Domain und wählen Sie dann einen Schnellscan, einen Pentest oder einen Deep-Test. Der Test startet aus Ihrem Guthaben, oder Sie bezahlen ihn an der Kasse.",
       "choosePackage": "Paket wählen",
       "briefings": "{count, plural, one {# Lagebericht} other {# Lageberichte}}",
       "notifications": "Benachrichtigungen",
       "all": "Alle",
-      "noNotifications": "Noch nichts. Wir benachrichtigen Sie, wenn ein Lauf startet und wenn eine Fortschrittsmeldung bereitsteht.",
+      "noNotifications": "Noch nichts.",
       "gettingStarted": "Erste Schritte",
-      "gettingStartedBody": "Drei Schritte von der Registrierung bis zum versiegelten Bericht. Wir testen nur, was Ihnen nachweislich gehört, und nur Sie können den Abschlussbericht öffnen.",
+      "gettingStartedBody": "Drei Schritte von der Registrierung bis zum versiegelten Bericht.",
       "doneOf": "{done} von {total} erledigt",
       "step": "Schritt {n}",
       "stepDone": " · erledigt",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "So funktioniert es"
+      "title": "So funktioniert es",
+      "more": "Mehr Infos"
     },
     "finalReport": {
       "title": "Abschlussbericht",

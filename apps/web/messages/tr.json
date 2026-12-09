@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Bir alan adını doğrulayın",
-          "text": "Siteyi kontrol ettiğinizi bir DNS kaydı, bir dosya, bir meta etiketi, bir rol e-posta kutusu veya imzalı bir yetkiyle kanıtlayın. Tek bir kanıt yeterlidir."
+          "text": "Sitenin size ait olduğunu kanıtlayın. Tek bir kanıt yeterlidir."
         },
         "key": {
           "title": "Rapor parolanızı belirleyin",
-          "text": "Son raporunuz bu anahtarla mühürlenir. Bu anahtar olmadan raporu kimse açamaz, biz bile."
+          "text": "Raporunuz bununla mühürlenir. Raporu yalnızca siz açabilirsiniz."
         },
         "start": {
           "title": "Bir test başlatın",
-          "text": "Bir derinlik ve bir bütçe sınırı seçin. Ajanlar çalışırken ilerleme güncellemeleri alırsınız."
+          "text": "Bir paket seçin. Testi canlı takip edersiniz."
         }
       },
       "overview": "Genel bakış",
       "welcome": "Tekrar hoş geldiniz, {name}.",
       "welcomeAnon": "Tekrar hoş geldiniz.",
-      "intro": "Bakiyeniz, doğrulanmış alan adlarınız ve testleriniz tek bir yerde.",
-      "introNew": " Yeni misiniz? Aşağıdaki adımlar ilk testinizi başlatmanızı sağlar.",
       "startAssessment": "Bir test başlatın",
       "stats": {
         "available": "Kullanılabilir bakiye",
@@ -713,17 +711,15 @@
         "activeNote": "sırada veya çalışıyor"
       },
       "recent": "Son testler",
-      "recentNote": "İlerleme güncellemeleri ve mühürlü raporlar.",
       "viewAll": "Tümünü gör",
       "empty": "Henüz test yok",
-      "emptyBody": "Bir alan adını doğrulayın, ardından Hızlı tarama, Pentest veya Deep test seçin. Test bakiyenizden başlar ya da ücretini ödeme sırasında ödersiniz.",
       "choosePackage": "Bir paket seçin",
       "briefings": "{count, plural, one {# bilgilendirme} other {# bilgilendirme}}",
       "notifications": "Bildirimler",
       "all": "Tümü",
-      "noNotifications": "Henüz bir şey yok. Bir test başladığında ve bir ilerleme güncellemesi hazır olduğunda sizi bilgilendiririz.",
+      "noNotifications": "Henüz bir şey yok.",
       "gettingStarted": "Başlarken",
-      "gettingStartedBody": "Kayıttan mühürlü rapora üç adım. Yalnızca size ait olduğunu kanıtladığınız siteleri test ederiz ve son raporu yalnızca siz açabilirsiniz.",
+      "gettingStartedBody": "Kayıttan mühürlü rapora üç adım.",
       "doneOf": "{total} adımdan {done} tanesi tamamlandı",
       "step": "Adım {n}",
       "stepDone": " · tamamlandı",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Nasıl çalışır"
+      "title": "Nasıl çalışır",
+      "more": "Daha fazla bilgi"
     },
     "finalReport": {
       "title": "Nihai rapor",

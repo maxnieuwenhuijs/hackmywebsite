@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Verifica un dominio",
-          "text": "Demuestra que controlas el sitio con un registro DNS, un archivo, una metaetiqueta, un buzón genérico o una autorización firmada. Basta con una prueba."
+          "text": "Demuestra que el sitio es tuyo. Basta con una prueba."
         },
         "key": {
           "title": "Crea tu frase de contraseña del informe",
-          "text": "Tu informe final se sella con esta clave. Sin ella nadie puede abrir el informe, ni siquiera nosotros."
+          "text": "Tu informe se sella con ella. Solo tú puedes abrirlo."
         },
         "start": {
           "title": "Inicia una evaluación",
-          "text": "Elige una profundidad y un presupuesto máximo. Recibes actualizaciones de progreso mientras trabajan los agentes."
+          "text": "Elige un paquete. Sigues la prueba en directo."
         }
       },
       "overview": "Resumen",
       "welcome": "Hola, {name}.",
       "welcomeAnon": "Bienvenido de nuevo.",
-      "intro": "Tu saldo, tus dominios verificados y tus evaluaciones en un solo lugar.",
-      "introNew": " ¿Eres nuevo? Los pasos de abajo ponen en marcha tu primera prueba.",
       "startAssessment": "Iniciar una evaluación",
       "stats": {
         "available": "Saldo disponible",
@@ -713,17 +711,15 @@
         "activeNote": "en cola o en curso"
       },
       "recent": "Evaluaciones recientes",
-      "recentNote": "Actualizaciones de progreso e informes sellados.",
       "viewAll": "Ver todas",
       "empty": "Aún no hay evaluaciones",
-      "emptyBody": "Verifica un dominio y elige un Análisis rápido, un Pentest o una prueba Deep. La prueba se inicia con tu saldo o la pagas en el pago.",
       "choosePackage": "Elige un paquete",
       "briefings": "{count, plural, one {# actualización} many {# actualizaciones} other {# actualizaciones}}",
       "notifications": "Avisos",
       "all": "Todos",
-      "noNotifications": "Aún no hay nada. Te avisamos cuando empieza una prueba y cuando hay una actualización de progreso.",
+      "noNotifications": "Aún no hay nada.",
       "gettingStarted": "Primeros pasos",
-      "gettingStartedBody": "Tres pasos desde el registro hasta un informe sellado. Solo probamos lo que demuestras que es tuyo, y solo tú puedes abrir el informe final.",
+      "gettingStartedBody": "Tres pasos desde el registro hasta un informe sellado.",
       "doneOf": "{done} de {total} hechos",
       "step": "Paso {n}",
       "stepDone": " · hecho",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Cómo funciona"
+      "title": "Cómo funciona",
+      "more": "Más información"
     },
     "finalReport": {
       "title": "Informe final",

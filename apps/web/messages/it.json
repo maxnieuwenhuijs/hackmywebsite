@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Verifica un dominio",
-          "text": "Dimostra di controllare il sito con un record DNS, un file, un meta tag, una casella di ruolo o un’autorizzazione firmata. Basta una prova."
+          "text": "Dimostra che il sito è tuo. Basta una prova."
         },
         "key": {
           "title": "Imposta la passphrase del report",
-          "text": "Il tuo report finale viene sigillato con questa chiave. Senza di essa nessuno può aprire il report, nemmeno noi."
+          "text": "Sigilla il tuo report. Solo tu puoi aprirlo."
         },
         "start": {
           "title": "Avvia un’analisi",
-          "text": "Scegli una profondità e un tetto di budget. Ricevi aggiornamenti mentre gli agenti lavorano."
+          "text": "Scegli un pacchetto. Segui il test in diretta."
         }
       },
       "overview": "Panoramica",
       "welcome": "Bentornato, {name}.",
       "welcomeAnon": "Bentornato.",
-      "intro": "Saldo, domini verificati e analisi in un unico posto.",
-      "introNew": " Sei nuovo? I passaggi qui sotto avviano il tuo primo test.",
       "startAssessment": "Avvia un’analisi",
       "stats": {
         "available": "Saldo disponibile",
@@ -713,17 +711,15 @@
         "activeNote": "in coda o in corso"
       },
       "recent": "Analisi recenti",
-      "recentNote": "Aggiornamenti e report sigillati.",
       "viewAll": "Vedi tutte",
       "empty": "Ancora nessuna analisi",
-      "emptyBody": "Verifica un dominio, poi scegli una Scansione rapida, un Pentest o un test Deep. Il test parte dal tuo saldo, oppure lo paghi al checkout.",
       "choosePackage": "Scegli un pacchetto",
       "briefings": "{count, plural, one {# briefing} many {# briefing} other {# briefing}}",
       "notifications": "Notifiche",
       "all": "Tutte",
-      "noNotifications": "Ancora niente. Ti avvisiamo quando un test parte e quando è pronto un aggiornamento.",
+      "noNotifications": "Ancora niente.",
       "gettingStarted": "Per iniziare",
-      "gettingStartedBody": "Tre passaggi dalla registrazione a un report sigillato. Testiamo solo ciò che dimostri essere tuo, e solo tu puoi aprire il report finale.",
+      "gettingStartedBody": "Tre passaggi dalla registrazione a un report sigillato.",
       "doneOf": "{done} di {total} completati",
       "step": "Passaggio {n}",
       "stepDone": " · fatto",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Come funziona"
+      "title": "Come funziona",
+      "more": "Maggiori informazioni"
     },
     "finalReport": {
       "title": "Report finale",

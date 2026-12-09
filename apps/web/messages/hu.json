@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Igazoljon egy domaint",
-          "text": "Igazolja, hogy rendelkezik az oldal felett: DNS-rekorddal, fájllal, meta taggel, szerepkör-postafiókkal vagy aláírt meghatalmazással. Egy igazolás elég."
+          "text": "Igazolja, hogy az oldal az Öné. Egy igazolás elég."
         },
         "key": {
           "title": "Állítsa be a jelentésjelmondatát",
-          "text": "A végső jelentése ezzel a kulccsal lesz lezárva. Nélküle senki sem nyithatja meg a jelentést, még mi sem."
+          "text": "Ezzel zárjuk le a jelentését. Csak Ön nyithatja meg."
         },
         "start": {
           "title": "Indítson vizsgálatot",
-          "text": "Válasszon mélységet és költségkeretet. Az ügynökök munkája közben állapotjelentéseket kap."
+          "text": "Válasszon csomagot. A tesztet élőben követheti."
         }
       },
       "overview": "Áttekintés",
       "welcome": "Üdvözöljük újra, {name}.",
       "welcomeAnon": "Üdv újra itt.",
-      "intro": "Egyenlege, igazolt domainjei és vizsgálatai egy helyen.",
-      "introNew": " Új itt? Az alábbi lépésekkel elindíthatja az első futtatását.",
       "startAssessment": "Vizsgálat indítása",
       "stats": {
         "available": "Elérhető egyenleg",
@@ -713,17 +711,15 @@
         "activeNote": "sorban vagy folyamatban"
       },
       "recent": "Legutóbbi vizsgálatok",
-      "recentNote": "Állapotjelentések és lezárt jelentések.",
       "viewAll": "Összes megtekintése",
       "empty": "Még nincsenek vizsgálatok",
-      "emptyBody": "Igazoljon egy domaint, majd válasszon Gyors szkennelést, Pentestet vagy Deep tesztet. A teszt az egyenlegéből indul, vagy a fizetési oldalon fizet érte.",
       "choosePackage": "Válasszon csomagot",
       "briefings": "{count, plural, one {# tájékoztatás} other {# tájékoztatás}}",
       "notifications": "Értesítések",
       "all": "Összes",
-      "noNotifications": "Még semmi. Értesítjük, amikor egy futtatás elindul, és amikor elkészül egy állapotjelentés.",
+      "noNotifications": "Még semmi.",
       "gettingStarted": "Első lépések",
-      "gettingStartedBody": "Három lépés a regisztrációtól a lezárt jelentésig. Csak azt teszteljük, amiről igazolja, hogy az Öné, és a végső jelentést csak Ön nyithatja meg.",
+      "gettingStartedBody": "Három lépés a regisztrációtól a lezárt jelentésig.",
       "doneOf": "{total} lépésből {done} kész",
       "step": "{n}. lépés",
       "stepDone": " · kész",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Hogyan működik"
+      "title": "Hogyan működik",
+      "more": "További információ"
     },
     "finalReport": {
       "title": "Végső jelentés",

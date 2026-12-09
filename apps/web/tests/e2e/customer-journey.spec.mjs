@@ -194,7 +194,7 @@ test.describe("customer journey", () => {
     await expect(statCard(page, "Completed runs")).toContainText(/^Completed runs\D*0\D/);
     await expect(statCard(page, "Active assessments")).toContainText(/^Active assessments\D*0\D/);
     await expect(page.getByText("No assessments yet")).toBeVisible();
-    await expect(page.getByText("Nothing yet. We notify you when a run starts and when a progress update is ready.")).toBeVisible();
+    await expect(page.getByText("Nothing yet.", { exact: true })).toBeVisible();
 
     // The form for a new assessment names what is missing instead of offering a button. A balance is not
     // one of those things: a package the balance does not cover is paid at checkout.

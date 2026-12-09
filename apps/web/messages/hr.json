@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Provjerite domenu",
-          "text": "Dokažite da kontrolirate stranicu DNS zapisom, datotekom, meta oznakom, službenim poštanskim sandučićem ili potpisanim ovlaštenjem. Dovoljan je jedan dokaz."
+          "text": "Dokažite da je stranica vaša. Dovoljan je jedan dokaz."
         },
         "key": {
           "title": "Postavite lozinku izvješća",
-          "text": "Vaše završno izvješće zapečaćuje se ovim ključem. Bez njega nitko ne može otvoriti izvješće, čak ni mi."
+          "text": "Vaše izvješće zapečaćuje se njome. Samo ga vi možete otvoriti."
         },
         "start": {
           "title": "Započnite procjenu",
-          "text": "Odaberite dubinu i gornju granicu proračuna. Dok agenti rade, dobivate obavijesti o napretku."
+          "text": "Odaberite paket. Test pratite uživo."
         }
       },
       "overview": "Pregled",
       "welcome": "Dobro došli natrag, {name}.",
       "welcomeAnon": "Dobro došli natrag.",
-      "intro": "Vaš saldo, provjerene domene i procjene na jednom mjestu.",
-      "introNew": " Novi ste ovdje? Koraci u nastavku pokreću vaš prvi test.",
       "startAssessment": "Započnite procjenu",
       "stats": {
         "available": "Dostupan saldo",
@@ -713,17 +711,15 @@
         "activeNote": "u redu čekanja ili u tijeku"
       },
       "recent": "Nedavne procjene",
-      "recentNote": "Obavijesti o napretku i zapečaćena izvješća.",
       "viewAll": "Prikaži sve",
       "empty": "Još nema procjena",
-      "emptyBody": "Provjerite domenu, zatim odaberite Brzi pregled, Pentest ili Deep test. Test počinje s vašeg salda ili ga plaćate pri plaćanju.",
       "choosePackage": "Odaberite paket",
       "briefings": "{count, plural, one {# obavijest} few {# obavijesti} other {# obavijesti}}",
       "notifications": "Obavijesti",
       "all": "Sve",
-      "noNotifications": "Još ništa. Obavijestit ćemo vas kada test počne i kada je obavijest o napretku spremna.",
+      "noNotifications": "Još ništa.",
       "gettingStarted": "Prvi koraci",
-      "gettingStartedBody": "Tri koraka od registracije do zapečaćenog izvješća. Testiramo samo ono za što dokažete da je vaše, i samo vi možete otvoriti završno izvješće.",
+      "gettingStartedBody": "Tri koraka od registracije do zapečaćenog izvješća.",
       "doneOf": "Dovršeno {done} od {total}",
       "step": "Korak {n}",
       "stepDone": " · dovršeno",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Kako ovo funkcionira"
+      "title": "Kako ovo funkcionira",
+      "more": "Više informacija"
     },
     "finalReport": {
       "title": "Završno izvješće",

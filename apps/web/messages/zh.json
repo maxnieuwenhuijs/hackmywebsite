@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "验证域名",
-          "text": "通过 DNS 记录、文件、meta 标签、角色邮箱或签署的授权书证明您控制该网站。一种证明即可。"
+          "text": "证明网站归您所有。一个证明就够了。"
         },
         "key": {
           "title": "设置您的报告密码短语",
-          "text": "您的最终报告使用此密钥封存。没有它，任何人都无法打开报告，包括我们。"
+          "text": "您的报告用它封存。只有您能打开报告。"
         },
         "start": {
           "title": "开始评估",
-          "text": "选择测试深度和预算上限。智能体工作期间您会收到进度更新。"
+          "text": "选择套餐。您可以实时跟进测试。"
         }
       },
       "overview": "概览",
       "welcome": "欢迎回来，{name}。",
       "welcomeAnon": "欢迎回来。",
-      "intro": "您的余额、已验证的域名和评估集中在一处。",
-      "introNew": "初次使用？按照下面的步骤开始您的第一次测试。",
       "startAssessment": "开始评估",
       "stats": {
         "available": "可用余额",
@@ -713,17 +711,15 @@
         "activeNote": "排队中或运行中"
       },
       "recent": "最近的评估",
-      "recentNote": "进度更新和封存报告。",
       "viewAll": "查看全部",
       "empty": "暂无评估",
-      "emptyBody": "先验证一个域名，然后选择快速扫描、Pentest 或 Deep 测试。测试从余额中扣款开始，或者您在结账时为其付款。",
       "choosePackage": "选择套餐",
       "briefings": "{count, plural, other {# 份简报}}",
       "notifications": "通知",
       "all": "全部",
-      "noNotifications": "暂无通知。测试开始和进度更新就绪时，我们会通知您。",
+      "noNotifications": "暂无通知。",
       "gettingStarted": "入门",
-      "gettingStartedBody": "从注册到获得封存报告只需三步。我们只测试您证明属于您的内容，并且只有您能打开最终报告。",
+      "gettingStartedBody": "从注册到获得封存报告只需三步。",
       "doneOf": "已完成 {done}/{total}",
       "step": "第 {n} 步",
       "stepDone": " · 已完成",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "工作原理"
+      "title": "工作原理",
+      "more": "了解更多"
     },
     "finalReport": {
       "title": "最终报告",

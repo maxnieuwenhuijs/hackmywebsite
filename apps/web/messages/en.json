@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Verify a domain",
-          "text": "Prove you control the site with a DNS record, a file, a meta tag, a role mailbox or a signed authorization. One proof is enough."
+          "text": "Show that the site is yours. One proof is enough."
         },
         "key": {
           "title": "Set your report passphrase",
-          "text": "Your final report is sealed to this key. Without it nobody can open the report, not even us."
+          "text": "Your report is sealed with it. Only you can open it."
         },
         "start": {
           "title": "Start an assessment",
-          "text": "Pick a depth and a budget cap. You get progress updates while the agents work."
+          "text": "Choose a package. You follow the test live."
         }
       },
       "overview": "Overview",
       "welcome": "Welcome back, {name}.",
       "welcomeAnon": "Welcome back.",
-      "intro": "Your balance, verified domains and assessments in one place.",
-      "introNew": " New here? The steps below get your first run going.",
       "startAssessment": "Start an assessment",
       "stats": {
         "available": "Available balance",
@@ -713,17 +711,15 @@
         "activeNote": "queued or running"
       },
       "recent": "Recent assessments",
-      "recentNote": "Progress updates and sealed reports.",
       "viewAll": "View all",
       "empty": "No assessments yet",
-      "emptyBody": "Verify a domain, then choose a Quick scan, a Pentest or a Deep test. It starts from your balance, or you pay for it at checkout.",
       "choosePackage": "Choose a package",
       "briefings": "{count, plural, one {# briefing} other {# briefings}}",
       "notifications": "Notifications",
       "all": "All",
-      "noNotifications": "Nothing yet. We notify you when a run starts and when a progress update is ready.",
+      "noNotifications": "Nothing yet.",
       "gettingStarted": "Getting started",
-      "gettingStartedBody": "Three steps from sign-up to a sealed report. We only test what you prove is yours, and only you can open the final report.",
+      "gettingStartedBody": "Three steps from sign-up to a sealed report.",
       "doneOf": "{done} of {total} done",
       "step": "Step {n}",
       "stepDone": " · done",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "How this works"
+      "title": "How this works",
+      "more": "More info"
     },
     "finalReport": {
       "title": "Final report",

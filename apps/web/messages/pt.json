@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "Verifique um domínio",
-          "text": "Prove que controla o site com um registo DNS, um ficheiro, uma meta tag, uma caixa de correio funcional ou uma autorização assinada. Basta uma prova."
+          "text": "Prove que o site é seu. Basta uma prova."
         },
         "key": {
           "title": "Defina a sua frase-passe do relatório",
-          "text": "O seu relatório final é selado com esta chave. Sem ela, ninguém consegue abrir o relatório, nem nós."
+          "text": "O seu relatório é selado com ela. Só o senhor o pode abrir."
         },
         "start": {
           "title": "Inicie uma avaliação",
-          "text": "Escolha uma profundidade e um limite de orçamento. Recebe atualizações de progresso enquanto os agentes trabalham."
+          "text": "Escolha um pacote. Acompanha o teste em direto."
         }
       },
       "overview": "Visão geral",
       "welcome": "Bem-vindo de volta, {name}.",
       "welcomeAnon": "Bem-vindo de volta.",
-      "intro": "O seu saldo, domínios verificados e avaliações num só lugar.",
-      "introNew": " É novo por cá? Os passos abaixo põem a sua primeira execução a andar.",
       "startAssessment": "Iniciar uma avaliação",
       "stats": {
         "available": "Saldo disponível",
@@ -713,17 +711,15 @@
         "activeNote": "em fila ou em curso"
       },
       "recent": "Avaliações recentes",
-      "recentNote": "Atualizações de progresso e relatórios selados.",
       "viewAll": "Ver todas",
       "empty": "Ainda não há avaliações",
-      "emptyBody": "Verifique um domínio e depois escolha uma Análise rápida, um Pentest ou um teste Deep. O teste começa a partir do seu saldo, ou paga-o no pagamento.",
       "choosePackage": "Escolha um pacote",
       "briefings": "{count, plural, one {# resumo} other {# resumos}}",
       "notifications": "Notificações",
       "all": "Todas",
-      "noNotifications": "Ainda nada. Notificamo-lo quando uma execução começa e quando há uma atualização de progresso.",
+      "noNotifications": "Ainda nada.",
       "gettingStarted": "Primeiros passos",
-      "gettingStartedBody": "Três passos do registo até um relatório selado. Só testamos o que prova ser seu, e só o senhor pode abrir o relatório final.",
+      "gettingStartedBody": "Três passos do registo até um relatório selado.",
       "doneOf": "{done} de {total} feitos",
       "step": "Passo {n}",
       "stepDone": " · feito",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "Como funciona"
+      "title": "Como funciona",
+      "more": "Mais informações"
     },
     "finalReport": {
       "title": "Relatório final",

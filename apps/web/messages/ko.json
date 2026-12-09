@@ -684,22 +684,20 @@
       "steps": {
         "domain": {
           "title": "도메인 확인",
-          "text": "DNS 레코드, 파일, 메타 태그, 역할 메일함 또는 서명된 승인서로 사이트 관리 권한을 증명하세요. 증명은 하나면 충분합니다."
+          "text": "사이트가 본인 것임을 증명하세요. 증명은 하나면 충분합니다."
         },
         "key": {
           "title": "보고서 암호 설정",
-          "text": "최종 보고서는 이 키로 봉인됩니다. 이 키 없이는 저희를 포함해 누구도 보고서를 열 수 없습니다."
+          "text": "보고서가 이 암호로 봉인됩니다. 본인만 열 수 있습니다."
         },
         "start": {
           "title": "평가 시작",
-          "text": "깊이와 예산 상한을 고르세요. 에이전트가 일하는 동안 진행 상황 업데이트를 받습니다."
+          "text": "패키지를 선택하세요. 테스트를 실시간으로 지켜볼 수 있습니다."
         }
       },
       "overview": "개요",
       "welcome": "다시 오신 것을 환영합니다, {name}.",
       "welcomeAnon": "다시 오신 것을 환영합니다.",
-      "intro": "잔액, 확인된 도메인, 평가를 한곳에서.",
-      "introNew": " 처음이신가요? 아래 단계를 따라 첫 실행을 시작하세요.",
       "startAssessment": "평가 시작하기",
       "stats": {
         "available": "사용 가능 잔액",
@@ -713,17 +711,15 @@
         "activeNote": "대기 중 또는 실행 중"
       },
       "recent": "최근 평가",
-      "recentNote": "진행 상황 업데이트와 봉인된 보고서.",
       "viewAll": "모두 보기",
       "empty": "아직 평가가 없습니다",
-      "emptyBody": "도메인을 확인한 뒤 빠른 스캔, Pentest, Deep 테스트 중 하나를 고르세요. 테스트는 잔액에서 시작되며, 잔액이 부족하면 결제 페이지에서 결제합니다.",
       "choosePackage": "패키지 선택",
       "briefings": "브리핑 {count, plural, other {#건}}",
       "notifications": "알림",
       "all": "전체",
-      "noNotifications": "아직 없습니다. 실행이 시작될 때와 진행 상황 업데이트가 준비되었을 때 알려 드립니다.",
+      "noNotifications": "아직 없습니다.",
       "gettingStarted": "시작하기",
-      "gettingStartedBody": "가입부터 봉인된 보고서까지 세 단계. 본인 것임을 증명한 사이트만 테스트하며, 최종 보고서는 본인만 열 수 있습니다.",
+      "gettingStartedBody": "가입부터 봉인된 보고서까지 세 단계.",
       "doneOf": "{total}단계 중 {done}단계 완료",
       "step": "{n}단계",
       "stepDone": " · 완료",
@@ -1036,7 +1032,8 @@
       }
     },
     "explainer": {
-      "title": "작동 방식"
+      "title": "작동 방식",
+      "more": "자세히 보기"
     },
     "finalReport": {
       "title": "최종 보고서",
