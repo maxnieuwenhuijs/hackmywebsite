@@ -718,7 +718,6 @@
       "empty": "Vēl nav novērtējumu",
       "emptyBody": "Pārbaudiet domēnu, tad izvēlieties Ātro skenēšanu, Pentest vai Deep testu. Tests sākas no jūsu atlikuma vai arī jūs par to maksājat norēķinoties.",
       "choosePackage": "Izvēlēties paketi",
-      "freeRetest": "bezmaksas atkārtots tests",
       "briefings": "{count, plural, zero {# kopsavilkumu} one {# kopsavilkums} other {# kopsavilkumi}}",
       "notifications": "Paziņojumi",
       "all": "Visi",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Pabeigts",
-          "text": "Mēs nosūtām 48 stundu piegādes kodu pa e-pastu. Deep testa ziņojums tiek izsniegts tikai pēc tam, kad kāds no mūsu komandas ir pārskatījis tā atradumus."
+          "text": "Mēs nosūtām 48 stundu piegādes kodu pa e-pastu. Deep testa ziņojums tiek izsniegts tikai pēc tam, kad mūsu komandas eksperts ir pārskatījis tā atradumus."
         }
       },
       "empty": "Vēl nav novērtējumu",
@@ -779,7 +778,6 @@
         "status": "Statuss",
         "started": "Sākts"
       },
-      "freeRetest": "bezmaksas atkārtots tests",
       "notStarted": "nav sākts"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Jūsu atlikums: pieejami {amount}",
       "packageNote1": "Ātrā skenēšana kartē vietni un pārbauda to ar tikai lasīšanas pieprasījumiem. Pentest darbina pilnu spietu, nemainot datus. Deep tests var arī pierādīt ietekmi, mainot paša izveidotus objektus, tikai ar jūsu skaidru piekrišanu. Cenas norādītas bez PVN; ja piemērojams PVN, Stripe to pievieno norēķinoties.",
       "packageNote2": "Pabeigts tests maksā savu cenu, tīrs rezultāts ne vairāk kā €50. Tests, kas beidzas agri vai ko jūs apturat, maksā paveikto darbu, līdz cenai. Tas, ko tests neizmanto, paliek jūsu atlikumā tik ilgi, kamēr šis kredīts ir derīgs. Maka lapā redzami datumi.",
-      "packageNote3": "Pentest un Deep testā ietilpst viens bezmaksas atkārtots tests tam pašam domēnam tajā pašā paketē, ko var sākt no pabeigtā testa lapas {days} dienu laikā pēc tā pabeigšanas. Atkārtotais tests neko nerezervē un neko nemaksā.",
       "usually": "Parasti {typical} pēc sākuma",
       "quote": "Pieprasīt piedāvājumu",
       "fifo": "Testi tiek apstrādāti secībā, kādā tie ienāk.",
@@ -897,48 +894,11 @@
         "chipAhead": "Pēc testa",
         "chipWaiting": "Pārskatīšanā",
         "chipReleased": "Izsniegts",
-        "ahead": "Kad šis Deep tests beigsies ar ziņojumu, kāds no mūsu komandas pārskatīs katru atradumu, pirms ziņojums tiks jums izsniegts. Kad tas būs izsniegts, jūs saņemsiet ziņu.",
-        "waiting": "Kāds no mūsu komandas pārskata šī Deep testa atradumus, pirms ziņojums tiek jums izsniegts. Kad ziņojums būs izsniegts, jūs saņemsiet ziņu ar kodu tā atvēršanai.",
-        "releasedOn": "Kāds no mūsu komandas pārskatīja šī Deep testa atradumus un izsniedza ziņojumu {date}. Vai vēlaties to izskatīt kopā ar mums?",
-        "released": "Kāds no mūsu komandas pārskatīja šī Deep testa atradumus un izsniedza ziņojumu. Vai vēlaties to izskatīt kopā ar mums?",
+        "ahead": "Kad šis Deep tests beigsies ar ziņojumu, mūsu komandas eksperts pārskatīs katru atradumu, pirms ziņojums tiks jums izsniegts. Kad tas būs izsniegts, jūs saņemsiet ziņu.",
+        "waiting": "Mūsu komandas eksperts pārskata šī Deep testa atradumus, pirms ziņojums tiek jums izsniegts. Kad ziņojums būs izsniegts, jūs saņemsiet ziņu ar kodu tā atvēršanai.",
+        "releasedOn": "Mūsu komandas eksperts pārskatīja šī Deep testa atradumus un izsniedza ziņojumu {date}. Vai vēlaties to izskatīt kopā ar mums?",
+        "released": "Mūsu komandas eksperts pārskatīja šī Deep testa atradumus un izsniedza ziņojumu. Vai vēlaties to izskatīt kopā ar mums?",
         "call": "Ieplānot sarunu par šo ziņojumu"
-      },
-      "retest": {
-        "title": "Bezmaksas atkārtots tests",
-        "chipIncluded": "Iekļauts",
-        "chipUsed": "Izmantots",
-        "chipExpired": "Beidzies",
-        "moment": "{day} plkst. {time} UTC",
-        "test": "tests",
-        "of": "Šis ir bezmaksas atkārtotais tests jūsu testam {test} vietnei {host}. Par to nekas netiek rezervēts vai iekasēts, arī ja tas tiek atcelts vai beidzas agri, un tas ir vienīgais šī testa atkārtojums.",
-        "ofCompleted": "Šis ir bezmaksas atkārtotais tests jūsu testam {test} vietnei {host}, kas tika pabeigts {date}. Par to nekas netiek rezervēts vai iekasēts, arī ja tas tiek atcelts vai beidzas agri, un tas ir vienīgais šī testa atkārtojums.",
-        "openOriginal": "Atvērt testu, kas tiek atkārtots",
-        "used": "Šī testa vienīgais bezmaksas atkārtotais tests tika sākts {date}. Testam ir viens atkārtojums, arī ja tas tiek atcelts vai beidzas agri.",
-        "openRetest": "Atvērt atkārtoto testu",
-        "expired": "Šī testa bezmaksas atkārtoto testu varēja sākt līdz {until}. Jauns {host} tests sākas no sadaļas Jauns novērtējums par tā paketes cenu.",
-        "available": "Kopā ar šo testu ({test}) ir iekļauts viens bezmaksas atkārtots tests: tā pati pakete vietnei {host} vēlreiz, piemēram, lai pārbaudītu jūsu labojumus. Nekas netiek rezervēts un nekas netiek iekasēts. Sāciet to pirms {until}. Tam atkal vajadzīgs derīgs domēna īpašumtiesību pierādījums un jūsu pilnvarojums, un tas ir vienīgais šī testa atkārtojums.",
-        "blockedDomain": "Pārbaudiet {host} vēlreiz, lai sāktu atkārtoto testu: domēna īpašumtiesību pierādījums pašlaik nav derīgs.",
-        "verifyDomain": "Pārbaudīt domēnu",
-        "blockedKey": "Iestatiet ziņojuma paroles frāzi, lai sāktu atkārtoto testu: tā ziņojums tiek aizzīmogots ar jūsu atslēgu.",
-        "setPassphrase": "Iestatīt paroles frāzi",
-        "start": "Sākt bezmaksas atkārtoto testu",
-        "errors": {
-          "consent": "Atzīmējiet pilnvarojuma rūtiņu, lai sāktu atkārtoto testu.",
-          "consent-deep": "Deep atkārtotajam testam vajadzīga jūsu skaidra piekrišana testiem, kas maina datus. Atzīmējiet arī otro rūtiņu.",
-          "statement": "Pilnvarojuma teksts tika atjaunināts, kamēr šī lapa bija atvērta. Izlasiet to vēlreiz un apstipriniet.",
-          "rate": "Pārāk daudz mēģinājumu. Mēģiniet vēlāk.",
-          "expired": "Šī testa bezmaksas atkārtotā testa dienas ir beigušās.",
-          "not-included": "Šim testam nav bezmaksas atkārtotā testa.",
-          "not-complete": "Bezmaksas atkārtotais tests var sākties, kad šis tests ir pabeigts.",
-          "domain": "Šī testa domēns vairs nav pārbaudīts jūsu kontā. Vispirms pārbaudiet to vēlreiz.",
-          "domain-expired": "Šī domēna īpašumtiesību pierādījuma derīgums ir beidzies. Vispirms pārbaudiet domēnu vēlreiz.",
-          "hold": "Šis konts tiek pārskatīts. Jūs nevarat sākt atkārtotu testu, kamēr pārskatīšana nav slēgta.",
-          "hold-domain": "Šis domēns tiek pārskatīts. Jūs nevarat sākt tam atkārtotu testu, kamēr pārskatīšana nav slēgta.",
-          "key": "Vispirms iestatiet ziņojuma paroles frāzi. Gala ziņojums tiek aizzīmogots ar to.",
-          "deletion": "Jūsu konta dzēšana ir ieplānota, tāpēc atkārtotu testu nevar sākt. Vispirms atceliet dzēšanu savā Konta lapā.",
-          "failed": "Atkārtoto testu neizdevās ievietot rindā, un tas joprojām ir pieejams. Mēģiniet vēlreiz.",
-          "unknown": "Atkārtotais tests nevarēja sākties. Pārbaudiet lapu un mēģiniet vēlreiz."
-        }
       },
       "stopSentence": {
         "hold": "Šis tests tiek apturēts mūsu ļaunprātīgas izmantošanas dienesta pārskatīšanai. Skenerim tiek likts apstāties, un tests gaida rindā, līdz pārskatīšana ir slēgta. Pārtrauktais mēģinājums netiek iekasēts.",
@@ -947,16 +907,16 @@
         "other": "Tika pieprasīta apturēšana. Darbiniekam tiek likts apstāties, un tests beidzas desmit minūšu laikā."
       },
       "status": {
-        "heldRetest": "Šis atkārtotais tests ir apturēts mūsu ļaunprātīgas izmantošanas dienesta pārskatīšanai. Kamēr tas gaida, par to netiek iekasēts.",
+        "heldRetest": "Šis tests ir apturēts mūsu ļaunprātīgas izmantošanas dienesta pārskatīšanai. Kamēr tas gaida, par to netiek iekasēts.",
         "held": "Šis tests ir apturēts mūsu ļaunprātīgas izmantošanas dienesta pārskatīšanai. Tas saglabā savu rezervāciju, un kamēr tas gaida, par to netiek iekasēts.",
         "queued": "Gaida darbinieku. Kad tas sāksies, jūs saņemsiet paziņojumu.",
         "queuedAgain": "Gaida darbinieku. Tests tika pārtraukts un sāksies no jauna, kad pienāks tā kārta.",
         "pending": "Šis tests gaida jaunu sava domēna īpašumtiesību pierādījumu. Pārbaudiet domēnu vēlreiz, un tas atgūs savu vietu rindā.",
         "running": "Spiets strādā. Progresa atjauninājumi parādās zemāk, testam turpinoties.",
         "reporting": "Skenēšana ir pabeigta. Atradumi tiek pārbaudīti pret pierādījumiem, un ziņojums tiek uzrakstīts un aizzīmogots ar jūsu atslēgu.",
-        "completeReview": "Gala ziņojums ir aizzīmogots. Kāds no mūsu komandas pārskata atradumus, pirms ziņojums tiek jums izsniegts, un kad tas būs izsniegts, jūs saņemsiet ziņu.",
+        "completeReview": "Gala ziņojums ir aizzīmogots. Mūsu komandas eksperts pārskata atradumus, pirms ziņojums tiek jums izsniegts, un kad tas būs izsniegts, jūs saņemsiet ziņu.",
         "complete": "Gala ziņojums ir aizzīmogots. Kods un saite tā atvēršanai jums tika nosūtīti pa e-pastu.",
-        "partialReview": "Tests beidzās agri ar daļēju rezultātu. Ziņojums aptver to, kas tika testēts, un ir aizzīmogots. Kāds no mūsu komandas pārskata atradumus, pirms ziņojums tiek jums izsniegts, un kad tas būs izsniegts, jūs saņemsiet ziņu.",
+        "partialReview": "Tests beidzās agri ar daļēju rezultātu. Ziņojums aptver to, kas tika testēts, un ir aizzīmogots. Mūsu komandas eksperts pārskata atradumus, pirms ziņojums tiek jums izsniegts, un kad tas būs izsniegts, jūs saņemsiet ziņu.",
         "partial": "Tests beidzās agri ar daļēju rezultātu. Ziņojums aptver to, kas tika testēts. Tas ir aizzīmogots, un kods un saite tā atvēršanai jums tika nosūtīti pa e-pastu.",
         "cancelledCharged": "Tests tika atcelts. Pirms apturēšanas paveiktais darbs tika iekasēts, un pārējā rezervācija ir atpakaļ jūsu atlikumā.",
         "cancelled": "Tests tika atcelts. Nekas netika iekasēts{back, select, yes {, un rezervācija ir atpakaļ jūsu atlikumā} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Tika izveidots jauns piegādes kods. Vecais kods vairs nedarbojas.",
         "reissueLimited": "Jauns kods netika izveidots: šim ziņojumam sasniegts jauno kodu limits stundā. Kartītē zem Gala ziņojums redzams, kad būs iespējams nākamais.",
         "noReport": "Šim testam vēl nav aizzīmogota ziņojuma.",
-        "cancelDoneRetest": "Atkārtotais tests tika atcelts pirms sākuma. Nekas netika iekasēts.",
+        "cancelDoneRetest": "Novērtējums tika atcelts pirms sākuma. Nekas netika iekasēts.",
         "cancelDone": "Novērtējums tika atcelts pirms sākuma. Nekas netika iekasēts, un rezervācija ir atpakaļ jūsu atlikumā.",
         "cancelRequested": "Apturēšanas pieprasījums ir ceļā pie darbinieka. Tests beigsies, tiklīdz tas apstiprinās, vēlākais pēc desmit minūtēm.",
         "stopped": "Novērtējums ir apturēts.",
@@ -997,11 +957,11 @@
         "mode": "Režīms: {mode}",
         "price": "Cena",
         "free": "Bez maksas",
-        "priceRetest": "atkārtots tests, kas iekļauts iepriekšējā testā",
+        "priceRetest": "nekas nav rezervēts",
         "priceHeld": "rezervēts, kamēr tests ir atvērts",
         "priceReleased": "rezervācija atbrīvota",
         "charged": "Iekasēts",
-        "chargedRetest": "par atkārtotu testu nekas netiek iekasēts",
+        "chargedRetest": "par šo testu nekas netiek iekasēts",
         "chargedNothing": "pagaidām nekas",
         "chargedSoFar": "līdz šim izmantots",
         "chargedFinal": "galīgā summa",
@@ -1057,12 +1017,12 @@
         "title": "Vajag apturēt?",
         "first": "{kind, select, cancel {Tika pieprasīta apturēšana} hold {Šis tests tiek apturēts pārskatīšanai} stall {Skenerim tika likts apstāties un sākt no jauna} other {Šis tests tiek apturēts}}{hasTime, select, yes { plkst. {time}} other {}}.",
         "second": "{back, select, yes {Tas atgriežas rindā} other {Tas beidzas}}, tiklīdz darbinieks apstiprina{hasDeadline, select, yes {, vēlākais {deadline}} other {}}.",
-        "waitingRetest": "Šis atkārtotais tests nav sācies. Tā atcelšana neko nemaksā, un tā izmanto testa vienīgo bezmaksas atkārtojumu.",
+        "waitingRetest": "Šis tests nav sācies. Tā atcelšana neko nemaksā.",
         "waiting": "Šis tests nav sācies. Tā atcelšana neko nemaksā, un visa rezervācija atgriežas jūsu atlikumā.",
-        "workingRetest": "Darbinieks apstājas desmit minūšu laikā. Atkārtotā testa apturēšana neko nemaksā, un tā izmanto testa vienīgo bezmaksas atkārtojumu.",
+        "workingRetest": "Darbinieks apstājas desmit minūšu laikā. Apturēšana neko nemaksā.",
         "working": "Darbinieks apstājas desmit minūšu laikā. Līdz šim paveiktais darbs tiek iekasēts (šobrīd {charged}), un pārējā rezervācija tiek atbrīvota.",
         "confirmCancel": "Jā, atcelt šo novērtējumu.",
-        "confirmRetest": "Jā, apturēt šo atkārtoto testu.",
+        "confirmRetest": "Jā, apturēt šo novērtējumu.",
         "confirmStop": "Jā, apturēt šo novērtējumu un iekasēt paveikto darbu.",
         "cancel": "Atcelt novērtējumu",
         "stop": "Apturēt novērtējumu",
@@ -1119,7 +1079,7 @@
         "suppressed": "Mēs nesūtām e-pastu uz {to}: iepriekšējie e-pasti uz šo adresi tika atgriezti vai noraidīti. Sazinieties ar atbalstu.",
         "failed": "E-pastu ar kodu neizdevās nosūtīt uz {to}. Pieprasiet jaunu kodu. Ja tas atkārtojas, sazinieties ar atbalstu."
       },
-      "review": "Ziņojums ir aizzīmogots ar jūsu ziņojuma atslēgu. Pirms tas tiek jums izsniegts, kāds no mūsu komandas pārskata šī Deep testa atradumus. Kad ziņojums tiks izsniegts, jūs saņemsiet ziņu ar kodu tā atvēršanai.",
+      "review": "Ziņojums ir aizzīmogots ar jūsu ziņojuma atslēgu. Pirms tas tiek jums izsniegts, mūsu komandas eksperts pārskata šī Deep testa atradumus. Kad ziņojums tiks izsniegts, jūs saņemsiet ziņu ar kodu tā atvēršanai.",
       "sealed": "Ziņojums ir aizzīmogots ar jūsu ziņojuma atslēgu. Portāls glabā tikai aizzīmogoto failu un nevar to atvērt.",
       "sealedToKey": "Aizzīmogots ar atslēgu",
       "earlierKey": "Iepriekšēja atslēga. Šis ziņojums atveras ar tās atslēgas paroles frāzi.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Cik tas maksā?",
-        "a": "Viena fiksēta cena par testu, bez PVN: {prices}. {onRequest} testu cena tiek noteikta pēc pieprasījuma. Pentest un Deep testā ietilpst viens bezmaksas atkārtots tests {days} dienu laikā pēc testa pabeigšanas."
+        "a": "Viena fiksēta cena par testu, bez PVN: {prices}. {onRequest} testu cena tiek noteikta pēc pieprasījuma."
       },
       "clean": {
         "q": "Ko darīt, ja nekas netiek atrasts?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Cenas.",
-      "text": "Viena fiksēta cena par testu, bez PVN. Tests nekad nemaksā vairāk par savu cenu. Pentest un Deep testā ietilpst viens bezmaksas atkārtots tests {days} dienu laikā.",
+      "text": "Viena fiksēta cena par testu, bez PVN. Tests nekad nemaksā vairāk par savu cenu.",
       "featured": "laba pirmā izvēle",
       "from": "no",
       "exVat": "bez PVN",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Jūs to nepieprasījāt? Aizveriet šo lapu un rakstiet uz {abuse}: nekas nenotiek, kamēr poga nav nospiesta."
   },
   "packages": {
-    "retestLine": "Viens bezmaksas atkārtots tests tam pašam domēnam, ja tas sākts {days} dienu laikā pēc testa pabeigšanas",
     "from": "no {price}",
     "testLabel": "{test}: {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Pilns aģentu spiets, nemainot datus vietnē",
         "1": "Pārbaudīti atradumi: katrs augsta un kritiska līmeņa apgalvojums tiek atkārtots, pirms tas nonāk ziņojumā",
-        "2": "Aizzīmogots gala ziņojums",
-        "3": "Viens bezmaksas atkārtots tests tam pašam domēnam, ja tas sākts {days} dienu laikā pēc testa pabeigšanas"
+        "2": "Aizzīmogots gala ziņojums"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Viss, kas ietilpst Pentest",
         "1": "Ietekmes pierādījums: aģenti drīkst mainīt pašu izveidotus objektus un atjaunot tos",
         "2": "Tikai ar jūsu skaidru piekrišanu testiem, kas maina datus",
-        "3": "Kāds no mūsu komandas pārskata katru atradumu, pirms ziņojums tiek jums izsniegts, arī atkārtotajam testam",
-        "4": "Kopā ar izsniegto ziņojumu: saite, lai ieplānotu sarunu ar mums par to",
-        "5": "Viens bezmaksas atkārtots tests tam pašam domēnam, ja tas sākts {days} dienu laikā pēc testa pabeigšanas"
+        "3": "Mūsu komandas eksperts pārskata katru atradumu, pirms ziņojums tiek jums izsniegts",
+        "4": "Kopā ar izsniegto ziņojumu: saite, lai ieplānotu sarunu ar mums par to"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Ziņojums izsniegts pēc pārskatīšanas: {host}",
       "title": "Jūsu ziņojums ir izsniegts",
-      "reviewed": "Kāds no mūsu komandas ir pārskatījis atradumus {retest, select, yes {jūsu {name} bezmaksas atkārtotajā testā vietnei {host}} other {jūsu {name} vietnei {host}}}, un aizzīmogotais ziņojums tagad ir izsniegts jums.",
+      "reviewed": "Mūsu komandas eksperts ir pārskatījis atradumus jūsu {name} vietnei {host}, un aizzīmogotais ziņojums tagad ir izsniegts jums.",
       "code": "48 stundu kods tā atvēršanai pienāks atsevišķā e-pastā \"Aizzīmogotais ziņojums gatavs: {host}\". Ziņojumu atverat savā pārlūkā ar ziņojuma paroles frāzi.",
       "call": "Lai izskatītu ziņojumu kopā ar mums, ieplānojiet zvanu par šo ziņojumu: izmantojiet pogu zemāk vai rakstiet uz {support} ar tēmu \"{subject}\".",
       "cta": "Ieplānot zvanu par šo ziņojumu"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Sākta {host} ekspertu pārskatīšana",
-      "body": "{retest, select, yes {Jūsu {name} bezmaksas atkārtotais tests vietnei {host}} other {Jūsu {name} vietnei {host}}} ir pabeigts, un tā ziņojums ir aizzīmogots ar jūsu ziņojuma atslēgu. Kāds no mūsu komandas tagad pārskata atradumus, pirms ziņojums tiek izsniegts jums. Kad tas tiks izsniegts, saņemsiet ziņojumu ar kodu tā atvēršanai."
+      "body": "Jūsu {name} vietnei {host} ir pabeigts, un tā ziņojums ir aizzīmogots ar jūsu ziņojuma atslēgu. Mūsu komandas eksperts tagad pārskata atradumus, pirms ziņojums tiek izsniegts jums. Kad tas tiks izsniegts, saņemsiet ziņojumu ar kodu tā atvēršanai."
     },
     "deepReviewReleased": {
       "title": "Ziņojums izsniegts pēc pārskatīšanas: {host}",
-      "body": "Kāds no mūsu komandas ir pārskatījis atradumus {retest, select, yes {jūsu {name} bezmaksas atkārtotajā testā vietnei {host}} other {jūsu {name} vietnei {host}}}, un ziņojums ir izsniegts jums. Kods tā atvēršanai pienāks pa e-pastu. Lai izskatītu ziņojumu kopā ar mums, ieplānojiet zvanu testa lapā."
-    },
-    "retestQueued": {
-      "title": "Atkārtotais tests rindā",
-      "body": "Jūsu bezmaksas atkārtotais tests vietnei {host} ir rindā. {queue} Tas ir atkārtotais tests, kas iekļauts jūsu {name}{hasDay, select, yes {, kas pabeigts {day}} other {}}, tāpēc nekas netiek bloķēts vai iekasēts. Mēs jums paziņosim, kad palaišana sāksies."
+      "body": "Mūsu komandas eksperts ir pārskatījis atradumus jūsu {name} vietnei {host}, un ziņojums ir izsniegts jums. Kods tā atvēršanai pienāks pa e-pastu. Lai izskatītu ziņojumu kopā ar mums, ieplānojiet zvanu testa lapā."
     },
     "walletActionTopup": {
       "title": "Atlikums papildināts",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Pieprasīta atcelšana: {host}",
-      "body": "Darbiniekam ir likts apstāties, un atkārtotais tests beidzas, tiklīdz tas apstiprina, vēlākais pēc desmit minūtēm. Atkārtotais tests ir bezmaksas, tāpēc nekas netiek iekasēts."
+      "body": "Darbiniekam ir likts apstāties, un tests beidzas, tiklīdz tas apstiprina, vēlākais pēc desmit minūtēm. Par šo testu nekas netiek iekasēts."
     },
     "runHold": {
       "title": "Jūsu {host} novērtējums ir apturēts pārskatīšanai",

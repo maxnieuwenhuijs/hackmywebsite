@@ -298,7 +298,7 @@ export async function finishRun(
     reportWithdrawn = await withdrawReport(result.run.id, why, input.actor);
   }
   if (input.notifyCustomer !== false) await announceFinish(result.run, input.customerNote, reportWithdrawn);
-  // The customer hears that a person reviews the findings, and the staff who may release it get a mail.
+  // The customer hears that an expert from our team reviews the findings, and the staff who may release it get a mail.
   if (reviewOpened) await announceReviewWaiting(result.run, { customer: input.notifyCustomer !== false });
   return { settled: true, run: result.run, chargedCents: result.chargedCents, cleanCreditCents: result.cleanCreditCents };
 }
@@ -332,9 +332,9 @@ async function announceFinish(run: Run, customerNote?: string, reportWithdrawn =
   const noReport = reportWithdrawn
     ? " The scanner had already uploaded a report for this run. A run that ends this way has no report, so that file was removed and cannot be opened."
     : "";
-  // A free retest (retests.ts) held nothing: nothing comes back, and it stays the one retest of its test.
+  // A free retest queued before that offer ended (retests.ts) held nothing, so nothing comes back.
   const free = Boolean(run.retestOfRunId);
-  const nothing = free ? "The retest was free, so nothing was charged, and it was the one retest of its test." : "Nothing was charged and the full hold is back on your balance.";
+  const nothing = free ? "Nothing was charged." : "Nothing was charged and the full hold is back on your balance.";
   const walletNote = free ? "" : WALLET_NOTE;
   if (run.status === "CANCELLED") {
     await tell({
@@ -550,6 +550,7 @@ export async function stopRun(runId: string, request: StopRequest, depth = 0): P
     },
   });
 
+  // A free retest queued before that offer ended (retests.ts) has no hold: its texts say nothing of one.
   if (request.kind === "cancel") {
     await tell({
       userId: run.userId,
@@ -904,7 +905,7 @@ export async function parkForVerification(runId: string, check: { reason: string
   // public again or a look-up that works again is found by the runs job (resumeReverified,
   // a look per domain every ten minutes), so for those the customer does not need to verify again.
   const host = run.host;
-  // A free retest (retests.ts) has no hold to release.
+  // A free retest queued before that offer ended (retests.ts) has no hold to release.
   const released = run.retestOfRunId ? "" : ", the hold is released";
   const verifyAgain = `Verify the domain again within ${PARKED_DAYS} days and the run keeps its place in the queue. After that it is cancelled${released} and nothing is charged.`;
   const ending = `the run is cancelled${released} and nothing is charged.`;

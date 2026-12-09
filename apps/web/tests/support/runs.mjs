@@ -260,6 +260,50 @@ export async function uploadReport(worker, runId, reportKey, { marker = randomUU
   return { ...answer, sealed };
 }
 
+/**
+ * A free retest of `original` as it was queued before that offer ended on 9 December 2026 (src/lib/retests.ts).
+ * Nothing in the app starts one any more, so it is written straight in the database: the depth of the test it
+ * retests, no hold, and the authorization record a run needs before a worker may claim it. A Deep retest carries
+ * the consent for tests that change data, as its form asked.
+ */
+export async function queuedRetest(original, { aggressive = original.tier === "DEEP" } = {}) {
+  const owner = await prisma.user.findUniqueOrThrow({ where: { id: original.userId }, select: { email: true } });
+  const retest = await prisma.run.create({
+    data: {
+      userId: original.userId,
+      domainId: original.domainId,
+      url: original.url,
+      host: original.host,
+      tier: original.tier,
+      mode: original.mode,
+      engine: original.engine,
+      status: "QUEUED",
+      customerBudgetCents: original.customerBudgetCents,
+      internalCapCents: original.internalCapCents,
+      ...(original.briefingPlan ? { briefingPlan: original.briefingPlan } : {}),
+      retestOfRunId: original.id,
+    },
+  });
+  await prisma.runAuthorization.create({
+    data: {
+      runId: retest.id,
+      userId: original.userId,
+      accountEmail: owner.email,
+      hostname: original.host,
+      url: original.url,
+      tier: original.tier,
+      mode: original.mode,
+      aggressive,
+      // The version of the words when the offer ended. The retest's own words are kept with the records from then.
+      statementVersion: "2026-12-03.2",
+      statementHash: "0".repeat(64),
+      statement: "Fixture: the authorization of a free retest, given before that offer ended on 9 December 2026.",
+      ownership: {},
+    },
+  });
+  return retest;
+}
+
 /** Close whatever a failed test left open, so the next test starts clean. Safe to call twice. */
 export async function closeRuns(runIds) {
   const ids = runIds.filter(Boolean);
@@ -269,7 +313,7 @@ export async function closeRuns(runIds) {
     await retryLostRace(() =>
       prisma.$transaction(async (tx) => {
         const wallet = await tx.wallet.findUnique({ where: { userId: run.userId } });
-        // A free retest (src/lib/retests.ts) holds nothing, so there is no hold to release.
+        // A free retest, queued before that offer ended on 9 December 2026 (src/lib/retests.ts), holds nothing, so there is no hold to release.
         if (wallet && !run.retestOfRunId) await tx.wallet.update({ where: { userId: run.userId }, data: { heldCents: Math.max(0, wallet.heldCents - run.customerBudgetCents) } });
         await tx.run.update({
           where: { id: run.id },

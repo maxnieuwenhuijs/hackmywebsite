@@ -718,7 +718,6 @@
       "empty": "Inga tester ännu",
       "emptyBody": "Verifiera en domän och välj sedan en snabbskanning, ett Pentest eller ett Deep-test. Testet startar från ditt saldo, eller så betalar du för det i kassan.",
       "choosePackage": "Välj ett paket",
-      "freeRetest": "kostnadsfritt omtest",
       "briefings": "{count, plural, one {# lägesrapport} other {# lägesrapporter}}",
       "notifications": "Aviseringar",
       "all": "Alla",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Klar",
-          "text": "Vi mejlar en leveranskod som gäller i 48 timmar. Rapporten från ett Deep-test släpps först efter att en person i vårt team har granskat fynden."
+          "text": "Vi mejlar en leveranskod som gäller i 48 timmar. Rapporten från ett Deep-test släpps först efter att en expert i vårt team har granskat fynden."
         }
       },
       "empty": "Inga tester ännu",
@@ -779,7 +778,6 @@
         "status": "Status",
         "started": "Startad"
       },
-      "freeRetest": "kostnadsfritt omtest",
       "notStarted": "inte startad"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Ditt saldo: {amount} tillgängligt",
       "packageNote1": "Snabbskanningen kartlägger webbplatsen och kontrollerar den med enbart läsande förfrågningar. Pentest kör hela svärmen utan att ändra data. Deep-testet kan också bevisa påverkan genom att ändra objekt som det själv skapar, bara med ditt uttryckliga samtycke. Priserna är exklusive moms; där moms gäller lägger Stripe till den i kassan.",
       "packageNote2": "Ett avslutat test kostar sitt pris, ett rent resultat högst €50. Ett test som slutar i förtid eller som du stoppar kostar det utförda arbetet, upp till priset. Det som en körning inte använder stannar på ditt saldo så länge den krediten gäller. Saldosidan visar datumen.",
-      "packageNote3": "Ett Pentest och ett Deep-test inkluderar ett kostnadsfritt omtest av samma domän i samma paket, som startas från sidan för det avslutade testet inom {days} dagar efter att det är klart. Omtestet reserverar inget och kostar inget.",
       "usually": "Oftast {typical} när det har startat",
       "quote": "Begär en offert",
       "fifo": "Körningar hanteras i turordning, först in, först ut.",
@@ -897,48 +894,11 @@
         "chipAhead": "Efter körningen",
         "chipWaiting": "Granskas",
         "chipReleased": "Släppt",
-        "ahead": "När det här Deep-testet slutar med en rapport granskar en person i vårt team varje fynd innan rapporten släpps till dig. Du får ett meddelande när den släpps.",
-        "waiting": "En person i vårt team granskar fynden från det här Deep-testet innan rapporten släpps till dig. Du får ett meddelande när rapporten släpps, med koden för att öppna den.",
-        "releasedOn": "En person i vårt team har granskat fynden från det här Deep-testet och släppte rapporten {date}. Vill du gå igenom den med oss?",
-        "released": "En person i vårt team har granskat fynden från det här Deep-testet och släppt rapporten. Vill du gå igenom den med oss?",
+        "ahead": "När det här Deep-testet slutar med en rapport granskar en expert i vårt team varje fynd innan rapporten släpps till dig. Du får ett meddelande när den släpps.",
+        "waiting": "En expert i vårt team granskar fynden från det här Deep-testet innan rapporten släpps till dig. Du får ett meddelande när rapporten släpps, med koden för att öppna den.",
+        "releasedOn": "En expert i vårt team har granskat fynden från det här Deep-testet och släppte rapporten {date}. Vill du gå igenom den med oss?",
+        "released": "En expert i vårt team har granskat fynden från det här Deep-testet och släppt rapporten. Vill du gå igenom den med oss?",
         "call": "Boka ett samtal om den här rapporten"
-      },
-      "retest": {
-        "title": "Kostnadsfritt omtest",
-        "chipIncluded": "Ingår",
-        "chipUsed": "Använt",
-        "chipExpired": "Utgånget",
-        "moment": "{day} kl. {time} UTC",
-        "test": "test",
-        "of": "Det här är det kostnadsfria omtestet av ditt {test} av {host}. Inget reserveras eller debiteras för det, inte heller om det avbryts eller slutar i förtid, och det är det enda omtestet av det testet.",
-        "ofCompleted": "Det här är det kostnadsfria omtestet av ditt {test} av {host} som blev klart {date}. Inget reserveras eller debiteras för det, inte heller om det avbryts eller slutar i förtid, och det är det enda omtestet av det testet.",
-        "openOriginal": "Öppna testet som testas om",
-        "used": "Det enda kostnadsfria omtestet av det här testet startades {date}. Ett test har ett omtest, även om det avbryts eller slutar i förtid.",
-        "openRetest": "Öppna omtestet",
-        "expired": "Det kostnadsfria omtestet av det här testet kunde startas till {until}. Ett nytt test av {host} startas från Nytt test, till priset för sitt paket.",
-        "available": "Ett kostnadsfritt omtest ingår i det här {test}: samma paket på {host} en gång till, till exempel för att kontrollera dina åtgärder. Inget reserveras och inget debiteras. Starta det före {until}. Det kräver ett giltigt ägarskapsbevis för domänen och din behörighet igen, och det är det enda omtestet av det här testet.",
-        "blockedDomain": "Verifiera {host} igen för att starta omtestet: ägarskapsbeviset för domänen är inte giltigt nu.",
-        "verifyDomain": "Verifiera en domän",
-        "blockedKey": "Ange en rapportlösenfras för att starta omtestet: dess rapport förseglas med din nyckel.",
-        "setPassphrase": "Ange en lösenfras",
-        "start": "Starta det kostnadsfria omtestet",
-        "errors": {
-          "consent": "Kryssa i rutan för behörighet för att starta omtestet.",
-          "consent-deep": "Ett Deep-omtest kräver ditt uttryckliga samtycke till tester som ändrar data. Kryssa även i den andra rutan.",
-          "statement": "Behörighetstexten uppdaterades medan sidan var öppen. Läs den igen och bekräfta.",
-          "rate": "För många försök. Försök igen senare.",
-          "expired": "Dagarna för det kostnadsfria omtestet av det här testet är slut.",
-          "not-included": "Det här testet har inget kostnadsfritt omtest.",
-          "not-complete": "Det kostnadsfria omtestet kan starta när det här testet är klart.",
-          "domain": "Domänen för det här testet är inte längre verifierad i ditt konto. Verifiera den igen först.",
-          "domain-expired": "Ägarskapsbeviset för den här domänen har gått ut. Verifiera domänen igen först.",
-          "hold": "Det här kontot granskas. Du kan inte starta ett omtest förrän granskningen är avslutad.",
-          "hold-domain": "Den här domänen granskas. Du kan inte starta ett omtest för den förrän granskningen är avslutad.",
-          "key": "Ange en rapportlösenfras först. Slutrapporten förseglas med den.",
-          "deletion": "Ditt konto är schemalagt för radering, så inget omtest kan starta. Avbryt raderingen på din kontosida först.",
-          "failed": "Omtestet kunde inte köas, och det är fortfarande tillgängligt. Försök igen.",
-          "unknown": "Omtestet kunde inte starta. Kontrollera sidan och försök igen."
-        }
       },
       "stopSentence": {
         "hold": "Den här körningen pausas för granskning av vår missbruksavdelning. Skannern får besked att stoppa, och körningen väntar i kön tills granskningen är avslutad. Det avbrutna försöket debiteras inte.",
@@ -947,16 +907,16 @@
         "other": "Ett stopp har begärts. Arbetsprocessen får besked att stoppa och körningen avslutas inom tio minuter."
       },
       "status": {
-        "heldRetest": "Det här omtestet är pausat för granskning av vår missbruksavdelning. Det debiteras inte medan det väntar.",
+        "heldRetest": "Den här körningen är pausad för granskning av vår missbruksavdelning. Den debiteras inte medan den väntar.",
         "held": "Den här körningen är pausad för granskning av vår missbruksavdelning. Den behåller sin reservation och debiteras inte medan den väntar.",
         "queued": "Väntar på en arbetsprocess. Du får en avisering när den startar.",
         "queuedAgain": "Väntar på en arbetsprocess. Körningen avbröts och börjar om från början när det är dess tur.",
         "pending": "Den här körningen väntar på ett nytt ägarskapsbevis för sin domän. Verifiera domänen igen så får den tillbaka sin plats i kön.",
         "running": "Svärmen är igång. Lägesrapporter visas nedan allteftersom testet fortskrider.",
         "reporting": "Skanningen är klar. Fynden kontrolleras mot bevisen och rapporten skrivs och förseglas med din nyckel.",
-        "completeReview": "Slutrapporten är förseglad. En person i vårt team granskar fynden innan rapporten släpps till dig, och du får ett meddelande när den släpps.",
+        "completeReview": "Slutrapporten är förseglad. En expert i vårt team granskar fynden innan rapporten släpps till dig, och du får ett meddelande när den släpps.",
         "complete": "Slutrapporten är förseglad. En kod och en länk för att öppna den har skickats till dig via e-post.",
-        "partialReview": "Körningen slutade i förtid med ett delvis resultat. Rapporten täcker det som testades och är förseglad. En person i vårt team granskar fynden innan rapporten släpps till dig, och du får ett meddelande när den släpps.",
+        "partialReview": "Körningen slutade i förtid med ett delvis resultat. Rapporten täcker det som testades och är förseglad. En expert i vårt team granskar fynden innan rapporten släpps till dig, och du får ett meddelande när den släpps.",
         "partial": "Körningen slutade i förtid med ett delvis resultat. Rapporten täcker det som testades. Den är förseglad, och en kod och en länk för att öppna den har skickats till dig via e-post.",
         "cancelledCharged": "Körningen avbröts. Arbetet som utfördes före stoppet debiterades och resten av reservationen är tillbaka på ditt saldo.",
         "cancelled": "Körningen avbröts. Inget har debiterats{back, select, yes { och reservationen är tillbaka på ditt saldo} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "En ny leveranskod har skapats. Den gamla koden fungerar inte längre.",
         "reissueLimited": "Ingen ny kod skapades: gränsen för nya koder per timme är nådd för den här rapporten. Kortet under Slutrapport visar när nästa är möjlig.",
         "noReport": "Den här körningen har ingen förseglad rapport ännu.",
-        "cancelDoneRetest": "Omtestet avbröts innan det startade. Inget har debiterats.",
+        "cancelDoneRetest": "Testet avbröts innan det startade. Inget har debiterats.",
         "cancelDone": "Testet avbröts innan det startade. Inget har debiterats och reservationen är tillbaka på ditt saldo.",
         "cancelRequested": "Stoppet är på väg till arbetsprocessen. Körningen avslutas så fort den bekräftar, senast om tio minuter.",
         "stopped": "Testet är stoppat.",
@@ -997,11 +957,11 @@
         "mode": "Läge: {mode}",
         "price": "Pris",
         "free": "Kostnadsfritt",
-        "priceRetest": "omtest som ingår i ett tidigare test",
+        "priceRetest": "inget reserverat",
         "priceHeld": "reserverat medan körningen är öppen",
         "priceReleased": "reservationen släppt",
         "charged": "Debiterat",
-        "chargedRetest": "inget debiteras för ett omtest",
+        "chargedRetest": "inget debiteras för den här körningen",
         "chargedNothing": "inget ännu",
         "chargedSoFar": "använt hittills",
         "chargedFinal": "slutligt belopp",
@@ -1057,12 +1017,12 @@
         "title": "Behöver du stoppa?",
         "first": "{kind, select, cancel {Ett stopp har begärts} hold {Den här körningen pausas för granskning} stall {Skannern fick besked att stoppa och börja om} other {Den här körningen stoppas}}{hasTime, select, yes { kl. {time}} other {}}.",
         "second": "{back, select, yes {Den går tillbaka till kön} other {Den avslutas}} så fort arbetsprocessen bekräftar{hasDeadline, select, yes {, senast kl. {deadline}} other {}}.",
-        "waitingRetest": "Det här omtestet har inte startat. Att avbryta det kostar inget, och det förbrukar det enda kostnadsfria omtestet av sitt test.",
+        "waitingRetest": "Den här körningen har inte startat. Att avbryta den kostar inget.",
         "waiting": "Den här körningen har inte startat. Att avbryta den kostar inget och hela reservationen går tillbaka till ditt saldo.",
-        "workingRetest": "Arbetsprocessen stoppar inom tio minuter. Att stoppa omtestet kostar inget, och det förbrukar det enda kostnadsfria omtestet av sitt test.",
+        "workingRetest": "Arbetsprocessen stoppar inom tio minuter. Att stoppa den kostar inget.",
         "working": "Arbetsprocessen stoppar inom tio minuter. Arbetet som gjorts hittills debiteras ({charged} just nu) och resten av reservationen släpps.",
         "confirmCancel": "Ja, avbryt det här testet.",
-        "confirmRetest": "Ja, stoppa det här omtestet.",
+        "confirmRetest": "Ja, stoppa det här testet.",
         "confirmStop": "Ja, stoppa det här testet och debitera det utförda arbetet.",
         "cancel": "Avbryt testet",
         "stop": "Stoppa testet",
@@ -1119,7 +1079,7 @@
         "suppressed": "Vi skickar inte mejl till {to}: tidigare mejl till den här adressen studsade eller nekades. Kontakta supporten.",
         "failed": "Mejlet med koden kunde inte skickas till {to}. Begär en ny kod. Om det fortsätter att hända, kontakta supporten."
       },
-      "review": "Rapporten är förseglad med din rapportnyckel. Innan den släpps till dig granskar en person i vårt team fynden från det här Deep-testet. Du får ett meddelande med koden för att öppna rapporten när den släpps.",
+      "review": "Rapporten är förseglad med din rapportnyckel. Innan den släpps till dig granskar en expert i vårt team fynden från det här Deep-testet. Du får ett meddelande med koden för att öppna rapporten när den släpps.",
       "sealed": "Rapporten är förseglad med din rapportnyckel. Portalen lagrar bara den förseglade filen och kan inte öppna den.",
       "sealedToKey": "Förseglad med nyckel",
       "earlierKey": "En tidigare nyckel. Den här rapporten öppnas med den lösenfras som nyckeln hade.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Vad kostar det?",
-        "a": "Ett fast pris per test, exklusive moms: {prices}. {onRequest} tester prissätts på begäran. Ett Pentest och ett Deep-test inkluderar ett kostnadsfritt omtest inom {days} dagar efter att testet är klart."
+        "a": "Ett fast pris per test, exklusive moms: {prices}. {onRequest} tester prissätts på begäran."
       },
       "clean": {
         "q": "Vad händer om inget hittas?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Priser.",
-      "text": "Ett fast pris per test, exklusive moms. Ett test kostar aldrig mer än sitt pris. Ett Pentest och ett Deep-test inkluderar ett kostnadsfritt omtest inom {days} dagar.",
+      "text": "Ett fast pris per test, exklusive moms. Ett test kostar aldrig mer än sitt pris.",
       "featured": "bra förstaval",
       "from": "från",
       "exVat": "exklusive moms",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Bad du inte om detta? Stäng den här sidan och skriv till {abuse}: inget händer förrän knappen trycks."
   },
   "packages": {
-    "retestLine": "Ett kostnadsfritt omtest av samma domän, startat inom {days} dagar efter att testet är klart",
     "from": "från {price}",
     "testLabel": "{test} av {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Hela agentsvärmen, utan att ändra data på webbplatsen",
         "1": "Verifierade fynd: varje högt och kritiskt påstående återskapas innan det når rapporten",
-        "2": "Förseglad slutrapport",
-        "3": "Ett kostnadsfritt omtest av samma domän, startat inom {days} dagar efter att testet är klart"
+        "2": "Förseglad slutrapport"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Allt i Pentest",
         "1": "Bevis på påverkan: agenterna får ändra objekt som de själva skapar och återställa dem",
         "2": "Bara med ditt uttryckliga samtycke för tester som ändrar data",
-        "3": "En person i vårt team granskar varje fynd innan rapporten släpps till dig, även för omtestet",
-        "4": "Med den släppta rapporten, en länk för att boka ett samtal med oss om den",
-        "5": "Ett kostnadsfritt omtest av samma domän, startat inom {days} dagar efter att testet är klart"
+        "3": "En expert i vårt team granskar varje fynd innan rapporten släpps till dig",
+        "4": "Med den släppta rapporten, en länk för att boka ett samtal med oss om den"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Rapport frisläppt efter granskning: {host}",
       "title": "Din rapport är frisläppt",
-      "reviewed": "En person i vårt team har granskat fynden från {retest, select, yes {det kostnadsfria omtestet av ditt {name} av {host}} other {ditt {name} av {host}}}, och den förseglade rapporten är nu frisläppt till dig.",
+      "reviewed": "En expert i vårt team har granskat fynden från ditt {name} av {host}, och den förseglade rapporten är nu frisläppt till dig.",
       "code": "Koden som gäller i 48 timmar för att öppna den kommer i ett separat mejl, \"Förseglad rapport klar för {host}\". Du öppnar rapporten i din webbläsare med din rapportlösenfras.",
       "call": "Om du vill gå igenom rapporten med oss kan du boka ett samtal om rapporten: använd knappen nedan eller mejla {support} med ämnet \"{subject}\".",
       "cta": "Boka ett samtal om rapporten"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Expertgranskning av {host} har börjat",
-      "body": "{retest, select, yes {Det kostnadsfria omtestet av ditt {name} av {host}} other {Ditt {name} av {host}}} är klart och rapporten är förseglad med din rapportnyckel. En person i vårt team granskar nu fynden innan rapporten frisläpps till dig. Du får ett meddelande med koden för att öppna rapporten när den frisläpps."
+      "body": "Ditt {name} av {host} är klart och rapporten är förseglad med din rapportnyckel. En expert i vårt team granskar nu fynden innan rapporten frisläpps till dig. Du får ett meddelande med koden för att öppna rapporten när den frisläpps."
     },
     "deepReviewReleased": {
       "title": "Rapport frisläppt efter granskning: {host}",
-      "body": "En person i vårt team har granskat fynden från {retest, select, yes {det kostnadsfria omtestet av ditt {name} av {host}} other {ditt {name} av {host}}}, och rapporten är frisläppt till dig. Koden för att öppna den kommer via e-post. Om du vill gå igenom rapporten med oss kan du boka ett samtal från testets sida."
-    },
-    "retestQueued": {
-      "title": "Omtest i kö",
-      "body": "Ditt kostnadsfria omtest av {host} står i kö. {queue} Det är omtestet som ingår i ditt {name}{hasDay, select, yes { som slutfördes den {day}} other {}}, så ingenting reserveras eller debiteras. Vi meddelar dig när körningen startar."
+      "body": "En expert i vårt team har granskat fynden från ditt {name} av {host}, och rapporten är frisläppt till dig. Koden för att öppna den kommer via e-post. Om du vill gå igenom rapporten med oss kan du boka ett samtal från testets sida."
     },
     "walletActionTopup": {
       "title": "Saldo påfyllt",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Avbrott begärt för {host}",
-      "body": "Arbetsprocessen har ombetts att stoppa, och omtestet avslutas så snart den bekräftar, senast inom tio minuter. Omtestet är kostnadsfritt, så ingenting debiteras."
+      "body": "Arbetsprocessen har ombetts att stoppa, och körningen avslutas så snart den bekräftar, senast inom tio minuter. Ingenting debiteras för den här körningen."
     },
     "runHold": {
       "title": "Din bedömning av {host} är pausad för granskning",

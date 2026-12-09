@@ -718,7 +718,6 @@
       "empty": "Još nema procjena",
       "emptyBody": "Provjerite domenu, zatim odaberite Brzi pregled, Pentest ili Deep test. Test počinje s vašeg salda ili ga plaćate pri plaćanju.",
       "choosePackage": "Odaberite paket",
-      "freeRetest": "besplatan ponovni test",
       "briefings": "{count, plural, one {# obavijest} few {# obavijesti} other {# obavijesti}}",
       "notifications": "Obavijesti",
       "all": "Sve",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Dovršeno",
-          "text": "Šaljemo vam e-poštom kod za preuzimanje koji vrijedi 48 sati. Izvješće Deep testa objavljuje se tek nakon što osoba iz našeg tima pregleda njegove nalaze."
+          "text": "Šaljemo vam e-poštom kod za preuzimanje koji vrijedi 48 sati. Izvješće Deep testa objavljuje se tek nakon što stručnjak iz našeg tima pregleda njegove nalaze."
         }
       },
       "empty": "Još nema procjena",
@@ -779,7 +778,6 @@
         "status": "Status",
         "started": "Početak"
       },
-      "freeRetest": "besplatan ponovni test",
       "notStarted": "nije pokrenuto"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Vaš saldo: dostupno {amount}",
       "packageNote1": "Brzi pregled mapira stranicu i provjerava je zahtjevima samo za čitanje. Pentest pokreće cijeli roj bez mijenjanja podataka. Deep test može i dokazati utjecaj mijenjanjem objekata koje sam izradi, samo uz vašu izričitu suglasnost. Cijene su bez PDV-a; gdje se PDV primjenjuje, Stripe ga dodaje pri plaćanju.",
       "packageNote2": "Dovršeni test košta svoju cijenu, a čisti rezultat najviše €50. Test koji završi ranije ili koji zaustavite košta obavljeni rad, do iznosa cijene. Ono što test ne iskoristi ostaje na vašem saldu dok god je taj kredit valjan. Stranica novčanika prikazuje datume.",
-      "packageNote3": "Pentest i Deep test uključuju jedan besplatan ponovni test iste domene u istom paketu, koji pokrećete sa stranice dovršenog testa unutar {days} dana od njegova završetka. Ponovni test ništa ne rezervira i ništa ne košta.",
       "usually": "Nakon pokretanja obično traje {typical}",
       "quote": "Zatražite ponudu",
       "fifo": "Testovi se obrađuju redom dolaska.",
@@ -897,48 +894,11 @@
         "chipAhead": "Nakon testa",
         "chipWaiting": "U pregledu",
         "chipReleased": "Objavljeno",
-        "ahead": "Kada ovaj Deep test završi izvješćem, osoba iz našeg tima pregledava svaki nalaz prije nego što vam izvješće bude objavljeno. Kada bude objavljeno, dobit ćete poruku.",
-        "waiting": "Osoba iz našeg tima pregledava nalaze ovog Deep testa prije nego što vam izvješće bude objavljeno. Kada izvješće bude objavljeno, dobit ćete poruku s kodom za otvaranje.",
-        "releasedOn": "Osoba iz našeg tima pregledala je nalaze ovog Deep testa i objavila izvješće {date}. Želite li ga proći zajedno s nama?",
-        "released": "Osoba iz našeg tima pregledala je nalaze ovog Deep testa i objavila izvješće. Želite li ga proći zajedno s nama?",
+        "ahead": "Kada ovaj Deep test završi izvješćem, stručnjak iz našeg tima pregledava svaki nalaz prije nego što vam izvješće bude objavljeno. Kada bude objavljeno, dobit ćete poruku.",
+        "waiting": "Stručnjak iz našeg tima pregledava nalaze ovog Deep testa prije nego što vam izvješće bude objavljeno. Kada izvješće bude objavljeno, dobit ćete poruku s kodom za otvaranje.",
+        "releasedOn": "Stručnjak iz našeg tima pregledao je nalaze ovog Deep testa i objavio izvješće {date}. Želite li ga proći zajedno s nama?",
+        "released": "Stručnjak iz našeg tima pregledao je nalaze ovog Deep testa i objavio izvješće. Želite li ga proći zajedno s nama?",
         "call": "Dogovorite razgovor o ovom izvješću"
-      },
-      "retest": {
-        "title": "Besplatan ponovni test",
-        "chipIncluded": "Uključeno",
-        "chipUsed": "Iskorišteno",
-        "chipExpired": "Isteklo",
-        "moment": "{day} u {time} UTC",
-        "test": "test",
-        "of": "Ovo je besplatan ponovni test vašeg testa {test} za {host}. Za njega se ništa ne rezervira niti naplaćuje, ni kada se otkaže ili završi ranije, i to je jedini ponovni test tog testa.",
-        "ofCompleted": "Ovo je besplatan ponovni test vašeg testa {test} za {host} koji je dovršen {date}. Za njega se ništa ne rezervira niti naplaćuje, ni kada se otkaže ili završi ranije, i to je jedini ponovni test tog testa.",
-        "openOriginal": "Otvori test koji se ponovno testira",
-        "used": "Jedini besplatan ponovni test ovog testa pokrenut je {date}. Test ima jedan ponovni test, i kada se otkaže ili završi ranije.",
-        "openRetest": "Otvori ponovni test",
-        "expired": "Besplatan ponovni test ovog testa mogao se pokrenuti do {until}. Novi test za {host} pokreće se putem Nova procjena, po cijeni njegova paketa.",
-        "available": "Uz ovaj {test} uključen je jedan besplatan ponovni test: isti paket na {host} još jednom, na primjer da provjerite svoje popravke. Ništa se ne rezervira i ništa se ne naplaćuje. Pokrenite ga prije {until}. Ponovno su potrebni valjan dokaz vlasništva domene i vaše ovlaštenje, i to je jedini ponovni test ovog testa.",
-        "blockedDomain": "Ponovno provjerite {host} kako biste pokrenuli ponovni test: dokaz vlasništva domene trenutačno nije valjan.",
-        "verifyDomain": "Provjerite domenu",
-        "blockedKey": "Postavite lozinku izvješća kako biste pokrenuli ponovni test: njegovo izvješće zapečaćuje se vašim ključem.",
-        "setPassphrase": "Postavite lozinku",
-        "start": "Pokreni besplatan ponovni test",
-        "errors": {
-          "consent": "Označite kućicu ovlaštenja kako biste pokrenuli ponovni test.",
-          "consent-deep": "Deep ponovni test zahtijeva vašu izričitu suglasnost za testove koji mijenjaju podatke. Označite i drugu kućicu.",
-          "statement": "Tekst ovlaštenja ažuriran je dok je ova stranica bila otvorena. Ponovno ga pročitajte i potvrdite.",
-          "rate": "Previše pokušaja. Pokušajte ponovno kasnije.",
-          "expired": "Rok za besplatan ponovni test ovog testa je istekao.",
-          "not-included": "Ovaj test nema besplatan ponovni test.",
-          "not-complete": "Besplatan ponovni test može početi kada ovaj test bude dovršen.",
-          "domain": "Domena ovog testa više nije provjerena na vašem računu. Najprije je ponovno provjerite.",
-          "domain-expired": "Dokaz vlasništva ove domene je istekao. Najprije ponovno provjerite domenu.",
-          "hold": "Ovaj račun je u pregledu. Ne možete pokrenuti ponovni test dok se pregled ne zatvori.",
-          "hold-domain": "Ova domena je u pregledu. Ne možete pokrenuti ponovni test za nju dok se pregled ne zatvori.",
-          "key": "Najprije postavite lozinku izvješća. Završno izvješće zapečaćuje se njome.",
-          "deletion": "Vaš račun zakazan je za brisanje, pa ponovni test ne može početi. Najprije otkažite brisanje na stranici Račun.",
-          "failed": "Ponovni test nije mogao biti stavljen u red i i dalje je dostupan. Pokušajte ponovno.",
-          "unknown": "Ponovni test nije mogao početi. Provjerite stranicu i pokušajte ponovno."
-        }
       },
       "stopSentence": {
         "hold": "Ovaj test pauzira se radi pregleda naše službe za zlouporabe. Skeneru je naloženo da stane, a test čeka u redu dok se pregled ne zatvori. Prekinuti pokušaj ne naplaćuje se.",
@@ -947,16 +907,16 @@
         "other": "Zatraženo je zaustavljanje. Radnom procesu naloženo je da stane i test završava u roku od deset minuta."
       },
       "status": {
-        "heldRetest": "Ovaj ponovni test pauziran je radi pregleda naše službe za zlouporabe. Dok čeka, ne naplaćuje se.",
+        "heldRetest": "Ovaj test pauziran je radi pregleda naše službe za zlouporabe. Dok čeka, ne naplaćuje se.",
         "held": "Ovaj test pauziran je radi pregleda naše službe za zlouporabe. Zadržava svoju rezervaciju i ne naplaćuje se dok čeka.",
         "queued": "Čeka radni proces. Dobit ćete obavijest kada počne.",
         "queuedAgain": "Čeka radni proces. Test je prekinut i počinje ispočetka kada dođe na red.",
         "pending": "Ovaj test čeka novi dokaz vlasništva svoje domene. Ponovno provjerite domenu i test će vratiti svoje mjesto u redu.",
         "running": "Roj radi. Obavijesti o napretku pojavljuju se u nastavku kako test napreduje.",
         "reporting": "Skeniranje je gotovo. Nalazi se provjeravaju prema dokazima, a izvješće se piše i zapečaćuje vašim ključem.",
-        "completeReview": "Završno izvješće je zapečaćeno. Osoba iz našeg tima pregledava nalaze prije nego što vam izvješće bude objavljeno, a kada bude objavljeno, dobit ćete poruku.",
+        "completeReview": "Završno izvješće je zapečaćeno. Stručnjak iz našeg tima pregledava nalaze prije nego što vam izvješće bude objavljeno, a kada bude objavljeno, dobit ćete poruku.",
         "complete": "Završno izvješće je zapečaćeno. Kod i poveznica za otvaranje poslani su vam e-poštom.",
-        "partialReview": "Test je završio ranije s djelomičnim rezultatom. Izvješće pokriva ono što je testirano i zapečaćeno je. Osoba iz našeg tima pregledava nalaze prije nego što vam izvješće bude objavljeno, a kada bude objavljeno, dobit ćete poruku.",
+        "partialReview": "Test je završio ranije s djelomičnim rezultatom. Izvješće pokriva ono što je testirano i zapečaćeno je. Stručnjak iz našeg tima pregledava nalaze prije nego što vam izvješće bude objavljeno, a kada bude objavljeno, dobit ćete poruku.",
         "partial": "Test je završio ranije s djelomičnim rezultatom. Izvješće pokriva ono što je testirano. Zapečaćeno je, a kod i poveznica za otvaranje poslani su vam e-poštom.",
         "cancelledCharged": "Test je otkazan. Rad obavljen prije zaustavljanja je naplaćen, a ostatak rezervacije vraćen je na vaš saldo.",
         "cancelled": "Test je otkazan. Ništa nije naplaćeno{back, select, yes {, a rezervacija je vraćena na vaš saldo} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Izrađen je novi kod za preuzimanje. Stari kod više ne radi.",
         "reissueLimited": "Novi kod nije izrađen: za ovo izvješće dosegnuto je ograničenje novih kodova na sat. Kartica pod Završno izvješće kaže kada je sljedeći moguć.",
         "noReport": "Ovaj test još nema zapečaćeno izvješće.",
-        "cancelDoneRetest": "Ponovni test otkazan je prije početka. Ništa nije naplaćeno.",
+        "cancelDoneRetest": "Procjena je otkazana prije početka. Ništa nije naplaćeno.",
         "cancelDone": "Procjena je otkazana prije početka. Ništa nije naplaćeno, a rezervacija je vraćena na vaš saldo.",
         "cancelRequested": "Zahtjev za zaustavljanje na putu je prema radnom procesu. Test završava čim on potvrdi, najkasnije za deset minuta.",
         "stopped": "Procjena je zaustavljena.",
@@ -997,11 +957,11 @@
         "mode": "Način {mode}",
         "price": "Cijena",
         "free": "Besplatno",
-        "priceRetest": "ponovni test uključen uz raniji test",
+        "priceRetest": "bez rezervacije",
         "priceHeld": "rezervirano dok je test otvoren",
         "priceReleased": "rezervacija oslobođena",
         "charged": "Naplaćeno",
-        "chargedRetest": "za ponovni test ništa se ne naplaćuje",
+        "chargedRetest": "za ovaj test ništa se ne naplaćuje",
         "chargedNothing": "još ništa",
         "chargedSoFar": "dosad iskorišteno",
         "chargedFinal": "konačan iznos",
@@ -1057,12 +1017,12 @@
         "title": "Trebate zaustaviti?",
         "first": "{kind, select, cancel {Zatraženo je zaustavljanje} hold {Ovaj test pauzira se radi pregleda} stall {Skeneru je naloženo da stane i počne ispočetka} other {Ovaj test se zaustavlja}}{hasTime, select, yes { u {time}} other {}}.",
         "second": "{back, select, yes {Vraća se u red} other {Završava}} čim radni proces potvrdi{hasDeadline, select, yes {, najkasnije u {deadline}} other {}}.",
-        "waitingRetest": "Ovaj ponovni test nije počeo. Otkazivanje ništa ne košta, a time se troši jedini besplatan ponovni test njegova testa.",
+        "waitingRetest": "Ovaj test nije počeo. Otkazivanje ništa ne košta.",
         "waiting": "Ovaj test nije počeo. Otkazivanje ništa ne košta, a cijela rezervacija vraća se na vaš saldo.",
-        "workingRetest": "Radni proces staje u roku od deset minuta. Zaustavljanje ponovnog testa ništa ne košta, a time se troši jedini besplatan ponovni test njegova testa.",
+        "workingRetest": "Radni proces staje u roku od deset minuta. Zaustavljanje ništa ne košta.",
         "working": "Radni proces staje u roku od deset minuta. Dosad obavljeni rad se naplaćuje (trenutačno {charged}), a ostatak rezervacije se oslobađa.",
         "confirmCancel": "Da, otkaži ovu procjenu.",
-        "confirmRetest": "Da, zaustavi ovaj ponovni test.",
+        "confirmRetest": "Da, zaustavi ovu procjenu.",
         "confirmStop": "Da, zaustavi ovu procjenu i naplati obavljeni rad.",
         "cancel": "Otkaži procjenu",
         "stop": "Zaustavi procjenu",
@@ -1119,7 +1079,7 @@
         "suppressed": "Na {to} ne šaljemo poštu: ranija pošta na ovu adresu vraćena je ili odbijena. Obratite se podršci.",
         "failed": "Poruka s kodom nije se mogla poslati na {to}. Zatražite novi kod. Ako se to nastavi događati, obratite se podršci."
       },
-      "review": "Izvješće je zapečaćeno vašim ključem izvješća. Prije nego što vam bude objavljeno, osoba iz našeg tima pregledava nalaze ovog Deep testa. Kada bude objavljeno, dobit ćete poruku s kodom za otvaranje izvješća.",
+      "review": "Izvješće je zapečaćeno vašim ključem izvješća. Prije nego što vam bude objavljeno, stručnjak iz našeg tima pregledava nalaze ovog Deep testa. Kada bude objavljeno, dobit ćete poruku s kodom za otvaranje izvješća.",
       "sealed": "Izvješće je zapečaćeno vašim ključem izvješća. Portal pohranjuje samo zapečaćenu datoteku i ne može je otvoriti.",
       "sealedToKey": "Zapečaćeno ključem",
       "earlierKey": "Raniji ključ. Ovo izvješće otvara se lozinkom koju je taj ključ imao.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Koliko košta?",
-        "a": "Jedna fiksna cijena po testu, bez PDV-a: {prices}. Cijena za {onRequest} testove određuje se na upit. Pentest i Deep test uključuju jedan besplatan ponovni test unutar {days} dana od završetka testa."
+        "a": "Jedna fiksna cijena po testu, bez PDV-a: {prices}. Cijena za {onRequest} testove određuje se na upit."
       },
       "clean": {
         "q": "Što ako se ništa ne pronađe?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Cijene.",
-      "text": "Jedna fiksna cijena po testu, bez PDV-a. Test nikada ne košta više od svoje cijene. Pentest i Deep test uključuju jedan besplatan ponovni test unutar {days} dana.",
+      "text": "Jedna fiksna cijena po testu, bez PDV-a. Test nikada ne košta više od svoje cijene.",
       "featured": "dobar prvi izbor",
       "from": "od",
       "exVat": "bez PDV-a",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Niste vi to zatražili? Zatvorite ovu stranicu i pišite na {abuse}: ništa se ne događa dok se ne pritisne gumb."
   },
   "packages": {
-    "retestLine": "Jedan besplatan ponovni test iste domene, pokrenut unutar {days} dana od završetka testa",
     "from": "od {price}",
     "testLabel": "{test} za {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Cijeli roj agenata, bez mijenjanja podataka na stranici",
         "1": "Provjereni nalazi: svaka visoka i kritična tvrdnja ponovno se reproducira prije nego što uđe u izvješće",
-        "2": "Zapečaćeno završno izvješće",
-        "3": "Jedan besplatan ponovni test iste domene, pokrenut unutar {days} dana od završetka testa"
+        "2": "Zapečaćeno završno izvješće"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Sve što uključuje Pentest",
         "1": "Dokaz utjecaja: agenti smiju mijenjati objekte koje sami izrade i zatim ih vratiti",
         "2": "Samo uz vašu izričitu suglasnost za testove koji mijenjaju podatke",
-        "3": "Osoba iz našeg tima pregledava svaki nalaz prije nego što vam izvješće bude objavljeno, i za ponovni test",
-        "4": "Uz objavljeno izvješće dobivate poveznicu za dogovor razgovora s nama o njemu",
-        "5": "Jedan besplatan ponovni test iste domene, pokrenut unutar {days} dana od završetka testa"
+        "3": "Stručnjak iz našeg tima pregledava svaki nalaz prije nego što vam izvješće bude objavljeno",
+        "4": "Uz objavljeno izvješće dobivate poveznicu za dogovor razgovora s nama o njemu"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Izvješće objavljeno nakon pregleda: {host}",
       "title": "Vaše izvješće je objavljeno",
-      "reviewed": "Član našeg tima pregledao je nalaze {retest, select, yes {besplatnog ponovnog testa vašeg testa {name} za {host}} other {vašeg testa {name} za {host}}}, a zapečaćeno izvješće sada vam je objavljeno.",
+      "reviewed": "Stručnjak iz našeg tima pregledao je nalaze vašeg testa {name} za {host}, a zapečaćeno izvješće sada vam je objavljeno.",
       "code": "Kod od 48 sati za otvaranje stiže u zasebnoj poruci, \"Zapečaćeno izvješće spremno za {host}\". Izvješće otvarate u pregledniku svojom lozinkom izvješća.",
       "call": "Želite li proći kroz izvješće s nama, dogovorite poziv o ovom izvješću: upotrijebite gumb u nastavku ili pišite na {support} s predmetom \"{subject}\".",
       "cta": "Dogovorite poziv o ovom izvješću"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Započeo je stručni pregled za {host}",
-      "body": "{retest, select, yes {Besplatni ponovni test vašeg testa {name} za {host}} other {Vaš test {name} za {host}}} je završen, a izvješće je zapečaćeno vašim ključem izvješća. Član našeg tima sada pregledava nalaze prije nego što vam se izvješće objavi. Kada bude objavljeno, dobit ćete poruku s kodom za otvaranje izvješća."
+      "body": "Vaš test {name} za {host} je završen, a izvješće je zapečaćeno vašim ključem izvješća. Stručnjak iz našeg tima sada pregledava nalaze prije nego što vam se izvješće objavi. Kada bude objavljeno, dobit ćete poruku s kodom za otvaranje izvješća."
     },
     "deepReviewReleased": {
       "title": "Izvješće objavljeno nakon pregleda: {host}",
-      "body": "Član našeg tima pregledao je nalaze {retest, select, yes {besplatnog ponovnog testa vašeg testa {name} za {host}} other {vašeg testa {name} za {host}}}, a izvješće vam je objavljeno. Kod za otvaranje stiže e-poštom. Želite li proći kroz izvješće s nama, dogovorite poziv sa stranice testa."
-    },
-    "retestQueued": {
-      "title": "Ponovni test u redu čekanja",
-      "body": "Vaš besplatni ponovni test za {host} je u redu čekanja. {queue} To je ponovni test uključen u vaš {name}{hasDay, select, yes { koji je završen {day}} other {}}, pa se ništa ne rezervira niti naplaćuje. Obavijestit ćemo vas kada test započne."
+      "body": "Stručnjak iz našeg tima pregledao je nalaze vašeg testa {name} za {host}, a izvješće vam je objavljeno. Kod za otvaranje stiže e-poštom. Želite li proći kroz izvješće s nama, dogovorite poziv sa stranice testa."
     },
     "walletActionTopup": {
       "title": "Saldo dodan",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Zatraženo otkazivanje za {host}",
-      "body": "Radnom procesu rečeno je da stane, a ponovni test završava čim to potvrdi, najkasnije za deset minuta. Ponovni test je besplatan, pa se ništa ne naplaćuje."
+      "body": "Radnom procesu rečeno je da stane, a test završava čim to potvrdi, najkasnije za deset minuta. Za ovaj test ništa se ne naplaćuje."
     },
     "runHold": {
       "title": "Vaša procjena za {host} pauzirana je radi pregleda",

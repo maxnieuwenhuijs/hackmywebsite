@@ -593,7 +593,8 @@ export async function reportProgress(worker: Worker, runId: string, body: unknow
   // Cost only goes up: an older report that arrives late cannot lower the meter.
   const internalCostCents = Math.max(run.internalCostCents, reported);
   const spentCents = spendCents(internalCostCents, run.customerBudgetCents);
-  // A free retest (retests.ts) is never charged: its charge stays at zero while the meter runs on its cost.
+  // A free retest queued before that offer ended (retests.ts) is never charged: its charge stays at zero while the
+  // meter runs on its cost.
   const data: Prisma.RunUpdateManyMutationInput = {
     internalCostCents,
     chargedCents: run.retestOfRunId ? 0 : spentCents,

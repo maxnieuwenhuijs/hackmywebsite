@@ -718,7 +718,6 @@
       "empty": "Vertinimų dar nėra",
       "emptyBody": "Patvirtinkite domeną, tada pasirinkite greitąjį skenavimą, Pentest arba Deep testą. Testas pradedamas iš balanso arba už jį sumokate apmokėjimo metu.",
       "choosePackage": "Pasirinkti paketą",
-      "freeRetest": "nemokamas pakartotinis testas",
       "briefings": "{count, plural, one {# santrauka} few {# santraukos} many {# santraukos} other {# santraukų}}",
       "notifications": "Pranešimai",
       "all": "Visi",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Baigta",
-          "text": "El. paštu atsiunčiame 48 valandų pristatymo kodą. Deep testo ataskaita išleidžiama tik tada, kai jos radinius peržiūri mūsų komandos narys."
+          "text": "El. paštu atsiunčiame 48 valandų pristatymo kodą. Deep testo ataskaita išleidžiama tik tada, kai jos radinius peržiūri mūsų komandos ekspertas."
         }
       },
       "empty": "Vertinimų dar nėra",
@@ -779,7 +778,6 @@
         "status": "Būsena",
         "started": "Pradėta"
       },
-      "freeRetest": "nemokamas pakartotinis testas",
       "notStarted": "nepradėta"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Jūsų balansas: turima {amount}",
       "packageNote1": "Greitasis skenavimas sudaro svetainės žemėlapį ir tikrina ją tik skaitymo užklausomis. Pentest paleidžia visą spiečių nekeičiant duomenų. Deep testas taip pat gali įrodyti poveikį keisdamas pačių sukurtus objektus, tik su jūsų aiškiu sutikimu. Kainos nurodytos be PVM; kai taikomas PVM, Stripe jį prideda apmokėjimo metu.",
       "packageNote2": "Užbaigtas testas kainuoja jo kainą, švarus rezultatas daugiausia 50 €. Anksčiau pasibaigęs ar jūsų sustabdytas testas kainuoja atlikto darbo vertę, bet ne daugiau nei kaina. Ko testas nesunaudoja, lieka jūsų balanse tol, kol galioja tas kreditas. Datos rodomos piniginės puslapyje.",
-      "packageNote3": "Pentest ir Deep testas apima vieną nemokamą pakartotinį to paties domeno testą tame pačiame pakete, kurį galima pradėti iš užbaigto testo puslapio per {days} d. po jo pabaigos. Pakartotinis testas nieko nerezervuoja ir nieko nekainuoja.",
       "usually": "Paprastai {typical} nuo pradžios",
       "quote": "Prašyti pasiūlymo",
       "fifo": "Testai vykdomi eilės tvarka.",
@@ -897,48 +894,11 @@
         "chipAhead": "Po testo",
         "chipWaiting": "Peržiūrima",
         "chipReleased": "Išleista",
-        "ahead": "Kai šis Deep testas baigsis ataskaita, mūsų komandos narys peržiūrės kiekvieną radinį prieš išleidžiant jums ataskaitą. Kai ji bus išleista, gausite žinutę.",
-        "waiting": "Mūsų komandos narys peržiūri šio Deep testo radinius prieš išleidžiant jums ataskaitą. Kai ataskaita bus išleista, gausite žinutę su kodu jai atidaryti.",
-        "releasedOn": "Mūsų komandos narys peržiūrėjo šio Deep testo radinius ir {date} išleido ataskaitą. Ar norėtumėte ją aptarti su mumis?",
-        "released": "Mūsų komandos narys peržiūrėjo šio Deep testo radinius ir išleido ataskaitą. Ar norėtumėte ją aptarti su mumis?",
+        "ahead": "Kai šis Deep testas baigsis ataskaita, mūsų komandos ekspertas peržiūrės kiekvieną radinį prieš išleidžiant jums ataskaitą. Kai ji bus išleista, gausite žinutę.",
+        "waiting": "Mūsų komandos ekspertas peržiūri šio Deep testo radinius prieš išleidžiant jums ataskaitą. Kai ataskaita bus išleista, gausite žinutę su kodu jai atidaryti.",
+        "releasedOn": "Mūsų komandos ekspertas peržiūrėjo šio Deep testo radinius ir {date} išleido ataskaitą. Ar norėtumėte ją aptarti su mumis?",
+        "released": "Mūsų komandos ekspertas peržiūrėjo šio Deep testo radinius ir išleido ataskaitą. Ar norėtumėte ją aptarti su mumis?",
         "call": "Suplanuoti pokalbį apie šią ataskaitą"
-      },
-      "retest": {
-        "title": "Nemokamas pakartotinis testas",
-        "chipIncluded": "Įskaičiuota",
-        "chipUsed": "Panaudota",
-        "chipExpired": "Nebegalioja",
-        "moment": "{day}, {time} UTC",
-        "test": "testas",
-        "of": "Tai nemokamas pakartotinis jūsų {test} testas ({host}). Už jį niekas nerezervuojama ir nenuskaičiuojama, net jei jis atšaukiamas ar baigiasi anksčiau, ir tai vienintelis to testo pakartojimas.",
-        "ofCompleted": "Tai nemokamas pakartotinis jūsų {test} testas ({host}), užbaigtas {date}. Už jį niekas nerezervuojama ir nenuskaičiuojama, net jei jis atšaukiamas ar baigiasi anksčiau, ir tai vienintelis to testo pakartojimas.",
-        "openOriginal": "Atidaryti pakartojamą testą",
-        "used": "Vienintelis nemokamas šio testo pakartojimas pradėtas {date}. Testas turi vieną pakartojimą, net jei jis atšaukiamas ar baigiasi anksčiau.",
-        "openRetest": "Atidaryti pakartotinį testą",
-        "expired": "Nemokamą šio testo pakartojimą buvo galima pradėti iki {until}. Naujas {host} testas pradedamas skiltyje „Naujas vertinimas“, už jo paketo kainą.",
-        "available": "Su šiuo {test} įskaičiuotas vienas nemokamas pakartotinis testas: tas pats paketas {host} dar kartą, pavyzdžiui, pataisymams patikrinti. Niekas nerezervuojama ir nenuskaičiuojama. Pradėkite jį iki {until}. Jam vėl reikia galiojančio domeno nuosavybės įrodymo ir jūsų leidimo, ir tai vienintelis šio testo pakartojimas.",
-        "blockedDomain": "Dar kartą patvirtinkite {host}, kad pradėtumėte pakartotinį testą: domeno nuosavybės įrodymas šiuo metu negalioja.",
-        "verifyDomain": "Patvirtinti domeną",
-        "blockedKey": "Nustatykite ataskaitos slaptafrazę, kad pradėtumėte pakartotinį testą: jo ataskaita užantspauduojama jūsų raktu.",
-        "setPassphrase": "Nustatyti slaptafrazę",
-        "start": "Pradėti nemokamą pakartotinį testą",
-        "errors": {
-          "consent": "Pažymėkite leidimo langelį, kad pradėtumėte pakartotinį testą.",
-          "consent-deep": "Deep pakartotiniam testui reikia jūsų aiškaus sutikimo testams, kurie keičia duomenis. Pažymėkite ir antrą langelį.",
-          "statement": "Kol šis puslapis buvo atidarytas, leidimo tekstas buvo atnaujintas. Perskaitykite jį dar kartą ir patvirtinkite.",
-          "rate": "Per daug bandymų. Bandykite vėliau.",
-          "expired": "Nemokamo šio testo pakartojimo laikotarpis baigėsi.",
-          "not-included": "Šis testas neturi nemokamo pakartojimo.",
-          "not-complete": "Nemokamą pakartotinį testą galima pradėti, kai šis testas bus užbaigtas.",
-          "domain": "Šio testo domenas jūsų paskyroje nebepatvirtintas. Pirmiausia patvirtinkite jį dar kartą.",
-          "domain-expired": "Šio domeno nuosavybės įrodymas nebegalioja. Pirmiausia dar kartą patvirtinkite domeną.",
-          "hold": "Ši paskyra peržiūrima. Negalite pradėti pakartotinio testo, kol peržiūra nebaigta.",
-          "hold-domain": "Šis domenas peržiūrimas. Negalite pradėti jo pakartotinio testo, kol peržiūra nebaigta.",
-          "key": "Pirmiausia nustatykite ataskaitos slaptafrazę. Galutinė ataskaita užantspauduojama ja.",
-          "deletion": "Jūsų paskyra suplanuota ištrinti, todėl pakartotinio testo pradėti negalima. Pirmiausia atšaukite ištrynimą savo paskyros puslapyje.",
-          "failed": "Pakartotinio testo nepavyko įtraukti į eilę, bet jis vis dar prieinamas. Bandykite dar kartą.",
-          "unknown": "Pakartotinio testo pradėti nepavyko. Patikrinkite puslapį ir bandykite dar kartą."
-        }
       },
       "stopSentence": {
         "hold": "Šis testas pristabdomas mūsų piktnaudžiavimo tarnybos peržiūrai. Skeneriui liepiama sustoti, o testas laukia eilėje, kol peržiūra bus baigta. Už nutrauktą bandymą nemokama.",
@@ -947,16 +907,16 @@
         "other": "Paprašyta sustabdyti. Darbuotojui liepiama sustoti, o testas baigsis per dešimt minučių."
       },
       "status": {
-        "heldRetest": "Šis pakartotinis testas pristabdytas mūsų piktnaudžiavimo tarnybos peržiūrai. Kol jis laukia, mokestis neskaičiuojamas.",
+        "heldRetest": "Šis testas pristabdytas mūsų piktnaudžiavimo tarnybos peržiūrai. Kol jis laukia, mokestis neskaičiuojamas.",
         "held": "Šis testas pristabdytas mūsų piktnaudžiavimo tarnybos peržiūrai. Kol jis laukia, rezervavimas išlieka, o mokestis neskaičiuojamas.",
         "queued": "Laukiama darbuotojo. Gausite pranešimą, kai testas prasidės.",
         "queuedAgain": "Laukiama darbuotojo. Testas buvo nutrauktas ir, atėjus jo eilei, prasidės iš naujo.",
         "pending": "Šis testas laukia naujo savo domeno nuosavybės įrodymo. Dar kartą patvirtinkite domeną ir testas atgaus savo vietą eilėje.",
         "running": "Spiečius dirba. Testui vykstant, eigos atnaujinimai pasirodo žemiau.",
         "reporting": "Skenavimas baigtas. Radiniai tikrinami pagal įrodymus, o ataskaita rašoma ir užantspauduojama jūsų raktu.",
-        "completeReview": "Galutinė ataskaita užantspauduota. Mūsų komandos narys peržiūri radinius prieš išleidžiant jums ataskaitą, o jai išleidus gausite žinutę.",
+        "completeReview": "Galutinė ataskaita užantspauduota. Mūsų komandos ekspertas peržiūri radinius prieš išleidžiant jums ataskaitą, o jai išleidus gausite žinutę.",
         "complete": "Galutinė ataskaita užantspauduota. Kodas ir nuoroda jai atidaryti išsiųsti jums el. paštu.",
-        "partialReview": "Testas baigėsi anksčiau su daliniu rezultatu. Ataskaita apima tai, kas buvo ištestuota, ir yra užantspauduota. Mūsų komandos narys peržiūri radinius prieš išleidžiant jums ataskaitą, o jai išleidus gausite žinutę.",
+        "partialReview": "Testas baigėsi anksčiau su daliniu rezultatu. Ataskaita apima tai, kas buvo ištestuota, ir yra užantspauduota. Mūsų komandos ekspertas peržiūri radinius prieš išleidžiant jums ataskaitą, o jai išleidus gausite žinutę.",
         "partial": "Testas baigėsi anksčiau su daliniu rezultatu. Ataskaita apima tai, kas buvo ištestuota. Ji užantspauduota, o kodas ir nuoroda jai atidaryti išsiųsti jums el. paštu.",
         "cancelledCharged": "Testas atšauktas. Už iki sustabdymo atliktą darbą nuskaičiuota, o likusi rezervavimo dalis grąžinta į jūsų balansą.",
         "cancelled": "Testas atšauktas. Nieko nenuskaičiuota{back, select, yes {, o rezervavimas grąžintas į jūsų balansą} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Sukurtas naujas pristatymo kodas. Senasis kodas nebeveikia.",
         "reissueLimited": "Naujas kodas nesukurtas: šiai ataskaitai pasiekta naujų kodų per valandą riba. Kortelėje „Galutinė ataskaita“ nurodyta, kada bus galima gauti kitą.",
         "noReport": "Šis testas dar neturi užantspauduotos ataskaitos.",
-        "cancelDoneRetest": "Pakartotinis testas atšauktas prieš jam prasidedant. Nieko nenuskaičiuota.",
+        "cancelDoneRetest": "Vertinimas atšauktas prieš jam prasidedant. Nieko nenuskaičiuota.",
         "cancelDone": "Vertinimas atšauktas prieš jam prasidedant. Nieko nenuskaičiuota, o rezervavimas grąžintas į jūsų balansą.",
         "cancelRequested": "Sustabdymo komanda siunčiama darbuotojui. Testas baigsis, kai tik jis patvirtins, ne vėliau kaip per dešimt minučių.",
         "stopped": "Vertinimas sustabdytas.",
@@ -997,11 +957,11 @@
         "mode": "Režimas: {mode}",
         "price": "Kaina",
         "free": "Nemokamai",
-        "priceRetest": "pakartotinis testas įskaičiuotas į ankstesnį testą",
+        "priceRetest": "nieko nerezervuota",
         "priceHeld": "rezervuota, kol testas atviras",
         "priceReleased": "rezervavimas atlaisvintas",
         "charged": "Nuskaičiuota",
-        "chargedRetest": "už pakartotinį testą nieko nenuskaičiuojama",
+        "chargedRetest": "už šį testą nieko nenuskaičiuojama",
         "chargedNothing": "kol kas nieko",
         "chargedSoFar": "sunaudota iki šiol",
         "chargedFinal": "galutinė suma",
@@ -1057,12 +1017,12 @@
         "title": "Reikia sustabdyti?",
         "first": "{kind, select, cancel {Paprašyta sustabdyti} hold {Šis testas pristabdomas peržiūrai} stall {Skeneriui liepta sustoti ir pradėti iš naujo} other {Šis testas stabdomas}}{hasTime, select, yes { {time}} other {}}.",
         "second": "{back, select, yes {Jis grįš į eilę} other {Jis baigsis}}, kai tik darbuotojas patvirtins{hasDeadline, select, yes {, ne vėliau kaip {deadline}} other {}}.",
-        "waitingRetest": "Šis pakartotinis testas dar neprasidėjo. Jo atšaukimas nieko nekainuoja, bet sunaudoja vienintelį nemokamą jo testo pakartojimą.",
+        "waitingRetest": "Šis testas dar neprasidėjo. Jo atšaukimas nieko nekainuoja.",
         "waiting": "Šis testas dar neprasidėjo. Jo atšaukimas nieko nekainuoja, o visas rezervavimas grąžinamas į jūsų balansą.",
-        "workingRetest": "Darbuotojas sustos per dešimt minučių. Pakartotinio testo sustabdymas nieko nekainuoja, bet sunaudoja vienintelį nemokamą jo testo pakartojimą.",
+        "workingRetest": "Darbuotojas sustos per dešimt minučių. Sustabdymas nieko nekainuoja.",
         "working": "Darbuotojas sustos per dešimt minučių. Už iki šiol atliktą darbą nuskaičiuojama (šiuo metu {charged}), o likusi rezervavimo dalis atlaisvinama.",
         "confirmCancel": "Taip, atšaukti šį vertinimą.",
-        "confirmRetest": "Taip, sustabdyti šį pakartotinį testą.",
+        "confirmRetest": "Taip, sustabdyti šį vertinimą.",
         "confirmStop": "Taip, sustabdyti šį vertinimą ir nuskaičiuoti už atliktą darbą.",
         "cancel": "Atšaukti vertinimą",
         "stop": "Sustabdyti vertinimą",
@@ -1119,7 +1079,7 @@
         "suppressed": "Adresu {to} laiškų nesiunčiame: ankstesni laiškai šiuo adresu buvo atmesti arba nepriimti. Susisiekite su pagalbos tarnyba.",
         "failed": "Laiško su kodu nepavyko išsiųsti adresu {to}. Paprašykite naujo kodo. Jei tai kartojasi, susisiekite su pagalbos tarnyba."
       },
-      "review": "Ataskaita užantspauduota jūsų ataskaitos raktu. Prieš ją išleidžiant jums, mūsų komandos narys peržiūri šio Deep testo radinius. Kai ataskaita bus išleista, gausite žinutę su kodu jai atidaryti.",
+      "review": "Ataskaita užantspauduota jūsų ataskaitos raktu. Prieš ją išleidžiant jums, mūsų komandos ekspertas peržiūri šio Deep testo radinius. Kai ataskaita bus išleista, gausite žinutę su kodu jai atidaryti.",
       "sealed": "Ataskaita užantspauduota jūsų ataskaitos raktu. Portalas saugo tik užantspauduotą failą ir negali jo atidaryti.",
       "sealedToKey": "Užantspauduota raktu",
       "earlierKey": "Ankstesnis raktas. Ši ataskaita atidaroma su slaptafraze, kurią turėjo tas raktas.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Kiek tai kainuoja?",
-        "a": "Viena fiksuota kaina už testą, be PVM: {prices}. {onRequest} testų kaina nustatoma pagal užklausą. Pentest ir Deep testas apima vieną nemokamą pakartotinį testą per {days} d. po testo pabaigos."
+        "a": "Viena fiksuota kaina už testą, be PVM: {prices}. {onRequest} testų kaina nustatoma pagal užklausą."
       },
       "clean": {
         "q": "O jei nieko nerandama?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Kainos.",
-      "text": "Viena fiksuota kaina už testą, be PVM. Testas niekada nekainuoja daugiau nei jo kaina. Pentest ir Deep testas apima vieną nemokamą pakartotinį testą per {days} d.",
+      "text": "Viena fiksuota kaina už testą, be PVM. Testas niekada nekainuoja daugiau nei jo kaina.",
       "featured": "geras pirmas pasirinkimas",
       "from": "nuo",
       "exVat": "be PVM",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "To neprašėte? Uždarykite šį puslapį ir parašykite {abuse}: niekas neįvyks, kol nepaspausite mygtuko."
   },
   "packages": {
-    "retestLine": "Vienas nemokamas pakartotinis to paties domeno testas, pradėtas per {days} d. po testo pabaigos",
     "from": "nuo {price}",
     "testLabel": "{test}: {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Visas agentų spiečius, nekeičiant duomenų svetainėje",
         "1": "Patvirtinti radiniai: kiekvienas aukšto ir kritinio lygio teiginys atkartojamas prieš patenkant į ataskaitą",
-        "2": "Užantspauduota galutinė ataskaita",
-        "3": "Vienas nemokamas pakartotinis to paties domeno testas, pradėtas per {days} d. po testo pabaigos"
+        "2": "Užantspauduota galutinė ataskaita"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Viskas, kas įeina į Pentest",
         "1": "Poveikio įrodymas: agentai gali keisti pačių sukurtus objektus ir atkurti jų pradinę būseną",
         "2": "Tik su jūsų aiškiu sutikimu testams, kurie keičia duomenis",
-        "3": "Mūsų komandos narys peržiūri kiekvieną radinį prieš išleidžiant jums ataskaitą, taip pat ir pakartotinio testo",
-        "4": "Kartu su išleista ataskaita: nuoroda pokalbiui su mumis apie ją suplanuoti",
-        "5": "Vienas nemokamas pakartotinis to paties domeno testas, pradėtas per {days} d. po testo pabaigos"
+        "3": "Mūsų komandos ekspertas peržiūri kiekvieną radinį prieš išleidžiant jums ataskaitą",
+        "4": "Kartu su išleista ataskaita: nuoroda pokalbiui su mumis apie ją suplanuoti"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Ataskaita išleista po peržiūros: {host}",
       "title": "Jūsų ataskaita išleista",
-      "reviewed": "Mūsų komandos narys peržiūrėjo {retest, select, yes {jūsų {name} nemokamo pakartotinio {host} testo} other {jūsų {name} {host}}} radinius, ir užantspauduota ataskaita dabar jums išleista.",
+      "reviewed": "Mūsų komandos ekspertas peržiūrėjo jūsų {name} {host} radinius, ir užantspauduota ataskaita dabar jums išleista.",
       "code": "48 valandų kodas jai atidaryti ateis atskiru laišku \"Užantspauduota ataskaita paruošta: {host}\". Ataskaitą atidarote naršyklėje su savo ataskaitos slaptafraze.",
       "call": "Norėdami aptarti ataskaitą su mumis, suplanuokite pokalbį apie šią ataskaitą: naudokite žemiau esantį mygtuką arba parašykite {support} su tema \"{subject}\".",
       "cta": "Suplanuoti pokalbį apie šią ataskaitą"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Pradėta {host} eksperto peržiūra",
-      "body": "{retest, select, yes {Jūsų {name} nemokamas pakartotinis {host} testas} other {Jūsų {name} {host}}} baigtas, o jo ataskaita užantspauduota jūsų ataskaitos raktu. Mūsų komandos narys dabar peržiūri radinius, prieš išleidžiant ataskaitą jums. Kai ataskaita bus išleista, gausite pranešimą su kodu jai atidaryti."
+      "body": "Jūsų {name} {host} baigtas, o jo ataskaita užantspauduota jūsų ataskaitos raktu. Mūsų komandos ekspertas dabar peržiūri radinius, prieš išleidžiant ataskaitą jums. Kai ataskaita bus išleista, gausite pranešimą su kodu jai atidaryti."
     },
     "deepReviewReleased": {
       "title": "Ataskaita išleista po peržiūros: {host}",
-      "body": "Mūsų komandos narys peržiūrėjo {retest, select, yes {jūsų {name} nemokamo pakartotinio {host} testo} other {jūsų {name} {host}}} radinius, ir ataskaita jums išleista. Kodas jai atidaryti ateis el. paštu. Norėdami aptarti ataskaitą su mumis, suplanuokite pokalbį testo puslapyje."
-    },
-    "retestQueued": {
-      "title": "Pakartotinis testas eilėje",
-      "body": "Jūsų nemokamas pakartotinis {host} testas yra eilėje. {queue} Tai pakartotinis testas, įtrauktas į jūsų {name}{hasDay, select, yes {, baigtą {day}} other {}}, todėl niekas neblokuojama ir nenuskaičiuojama. Pranešime, kai testas prasidės."
+      "body": "Mūsų komandos ekspertas peržiūrėjo jūsų {name} {host} radinius, ir ataskaita jums išleista. Kodas jai atidaryti ateis el. paštu. Norėdami aptarti ataskaitą su mumis, suplanuokite pokalbį testo puslapyje."
     },
     "walletActionTopup": {
       "title": "Balansas papildytas",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Paprašyta atšaukti: {host}",
-      "body": "Darbuotojui nurodyta sustoti, ir pakartotinis testas baigiasi, kai tik jis patvirtina, ne vėliau kaip per dešimt minučių. Pakartotinis testas nemokamas, todėl nieko nenuskaičiuojama."
+      "body": "Darbuotojui nurodyta sustoti, ir testas baigiasi, kai tik jis patvirtina, ne vėliau kaip per dešimt minučių. Už šį testą nieko nenuskaičiuojama."
     },
     "runHold": {
       "title": "Jūsų {host} vertinimas pristabdytas peržiūrai",

@@ -718,7 +718,6 @@
       "empty": "Nicio evaluare încă",
       "emptyBody": "Verificați un domeniu, apoi alegeți o Scanare rapidă, un Pentest sau un test Deep. Testul pornește din sold sau îl plătiți la plată.",
       "choosePackage": "Alegeți un pachet",
-      "freeRetest": "retestare gratuită",
       "briefings": "{count, plural, one {# rezumat} few {# rezumate} other {# de rezumate}}",
       "notifications": "Notificări",
       "all": "Toate",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Finalizat",
-          "text": "Trimitem prin e-mail un cod de livrare de 48 de ore. Raportul unui test Deep este eliberat abia după ce o persoană din echipa noastră i-a verificat constatările."
+          "text": "Trimitem prin e-mail un cod de livrare de 48 de ore. Raportul unui test Deep este eliberat abia după ce un expert din echipa noastră i-a verificat constatările."
         }
       },
       "empty": "Nicio evaluare încă",
@@ -779,7 +778,6 @@
         "status": "Stare",
         "started": "Pornit"
       },
-      "freeRetest": "retestare gratuită",
       "notStarted": "nepornit"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Soldul dvs.: {amount} disponibil",
       "packageNote1": "Scanarea rapidă cartografiază site-ul și îl verifică cu cereri doar de citire. Pentest rulează întreaga echipă de agenți fără a modifica date. Testul Deep poate dovedi și impactul modificând obiecte create chiar de el, doar cu acordul dvs. explicit. Prețurile nu includ TVA; acolo unde se aplică TVA, Stripe o adaugă la plată.",
       "packageNote2": "Un test finalizat costă prețul lui, un rezultat curat cel mult 50 €. Un test care se încheie mai devreme sau pe care îl opriți costă munca făcută, până la preț. Ce nu folosește un test rămâne în sold cât timp acel credit este valabil. Pagina portofelului arată datele.",
-      "packageNote3": "Un Pentest și un test Deep includ o retestare gratuită a aceluiași domeniu, în același pachet, pornită de pe pagina testului finalizat în cel mult {days} zile de la finalizare. Retestarea nu rezervă nimic și nu costă nimic.",
       "usually": "De obicei {typical} după pornire",
       "quote": "Cereți o ofertă",
       "fifo": "Testele sunt procesate în ordinea sosirii.",
@@ -897,48 +894,11 @@
         "chipAhead": "După test",
         "chipWaiting": "În verificare",
         "chipReleased": "Eliberat",
-        "ahead": "Când acest test Deep se încheie cu un raport, o persoană din echipa noastră verifică fiecare constatare înainte ca raportul să vă fie eliberat. Primiți un mesaj când este eliberat.",
-        "waiting": "O persoană din echipa noastră verifică constatările acestui test Deep înainte ca raportul să vă fie eliberat. Primiți un mesaj când raportul este eliberat, cu codul pentru a-l deschide.",
-        "releasedOn": "O persoană din echipa noastră a verificat constatările acestui test Deep și a eliberat raportul pe {date}. Doriți să-l parcurgem împreună?",
-        "released": "O persoană din echipa noastră a verificat constatările acestui test Deep și a eliberat raportul. Doriți să-l parcurgem împreună?",
+        "ahead": "Când acest test Deep se încheie cu un raport, un expert din echipa noastră verifică fiecare constatare înainte ca raportul să vă fie eliberat. Primiți un mesaj când este eliberat.",
+        "waiting": "Un expert din echipa noastră verifică constatările acestui test Deep înainte ca raportul să vă fie eliberat. Primiți un mesaj când raportul este eliberat, cu codul pentru a-l deschide.",
+        "releasedOn": "Un expert din echipa noastră a verificat constatările acestui test Deep și a eliberat raportul pe {date}. Doriți să-l parcurgem împreună?",
+        "released": "Un expert din echipa noastră a verificat constatările acestui test Deep și a eliberat raportul. Doriți să-l parcurgem împreună?",
         "call": "Programați o discuție despre acest raport"
-      },
-      "retest": {
-        "title": "Retestare gratuită",
-        "chipIncluded": "Inclusă",
-        "chipUsed": "Folosită",
-        "chipExpired": "Expirată",
-        "moment": "{day} la {time} UTC",
-        "test": "test",
-        "of": "Aceasta este retestarea gratuită a testului {test} pentru {host}. Nu se rezervă și nu se percepe nimic pentru ea, nici dacă este anulată sau se încheie mai devreme, și este singura retestare a acelui test.",
-        "ofCompleted": "Aceasta este retestarea gratuită a testului {test} pentru {host}, finalizat pe {date}. Nu se rezervă și nu se percepe nimic pentru ea, nici dacă este anulată sau se încheie mai devreme, și este singura retestare a acelui test.",
-        "openOriginal": "Deschideți testul pe care îl retestează",
-        "used": "Singura retestare gratuită a acestui test a fost pornită pe {date}. Un test are o singură retestare, chiar dacă este anulată sau se încheie mai devreme.",
-        "openRetest": "Deschideți retestarea",
-        "expired": "Retestarea gratuită a acestui test putea fi pornită până pe {until}. Un test nou pentru {host} pornește din Evaluare nouă, la prețul pachetului său.",
-        "available": "Cu acest {test} este inclusă o retestare gratuită: același pachet pe {host} încă o dată, de exemplu pentru a vă verifica remedierile. Nu se rezervă și nu se percepe nimic. Porniți-o înainte de {until}. Are nevoie din nou de o dovadă de proprietate valabilă a domeniului și de autorizația dvs. și este singura retestare a acestui test.",
-        "blockedDomain": "Verificați din nou {host} pentru a porni retestarea: dovada de proprietate a domeniului nu este valabilă acum.",
-        "verifyDomain": "Verificați un domeniu",
-        "blockedKey": "Setați o parolă de raport pentru a porni retestarea: raportul ei este sigilat cu cheia dvs.",
-        "setPassphrase": "Setați o parolă",
-        "start": "Porniți retestarea gratuită",
-        "errors": {
-          "consent": "Bifați caseta de autorizare pentru a porni retestarea.",
-          "consent-deep": "O retestare Deep are nevoie de acordul dvs. explicit pentru teste care modifică date. Bifați și a doua casetă.",
-          "statement": "Textul autorizației a fost actualizat cât această pagină era deschisă. Citiți-l din nou și confirmați.",
-          "rate": "Prea multe încercări. Încercați din nou mai târziu.",
-          "expired": "Zilele pentru retestarea gratuită a acestui test au trecut.",
-          "not-included": "Acest test nu are retestare gratuită.",
-          "not-complete": "Retestarea gratuită poate porni după ce acest test s-a finalizat.",
-          "domain": "Domeniul acestui test nu mai este verificat în contul dvs. Verificați-l mai întâi din nou.",
-          "domain-expired": "Dovada de proprietate a acestui domeniu a expirat. Verificați mai întâi din nou domeniul.",
-          "hold": "Acest cont este în curs de verificare. Nu puteți porni o retestare până nu se încheie verificarea.",
-          "hold-domain": "Acest domeniu este în curs de verificare. Nu puteți porni o retestare pentru el până nu se încheie verificarea.",
-          "key": "Setați mai întâi o parolă de raport. Raportul final este sigilat cu ea.",
-          "deletion": "Contul dvs. este programat pentru ștergere, deci nu poate porni nicio retestare. Anulați mai întâi ștergerea pe pagina Cont.",
-          "failed": "Retestarea nu a putut fi pusă în coadă și este încă disponibilă. Încercați din nou.",
-          "unknown": "Retestarea nu a putut porni. Verificați pagina și încercați din nou."
-        }
       },
       "stopSentence": {
         "hold": "Acest test este suspendat pentru o verificare a serviciului nostru de abuz. Scanerului i se cere să se oprească, iar testul așteaptă în coadă până se încheie verificarea. Încercarea întreruptă nu se taxează.",
@@ -947,16 +907,16 @@
         "other": "S-a cerut o oprire. Worker-ului i se cere să se oprească, iar testul se încheie în cel mult zece minute."
       },
       "status": {
-        "heldRetest": "Această retestare este suspendată pentru o verificare a serviciului nostru de abuz. Nu se taxează cât așteaptă.",
+        "heldRetest": "Acest test este suspendat pentru o verificare a serviciului nostru de abuz. Nu se taxează cât așteaptă.",
         "held": "Acest test este suspendat pentru o verificare a serviciului nostru de abuz. Își păstrează rezervarea și nu se taxează cât așteaptă.",
         "queued": "Se așteaptă un worker. Veți primi o notificare când pornește.",
         "queuedAgain": "Se așteaptă un worker. Testul a fost întrerupt și pornește din nou de la început când îi vine rândul.",
         "pending": "Acest test așteaptă o nouă dovadă de proprietate a domeniului său. Verificați din nou domeniul și își recapătă locul în coadă.",
         "running": "Echipa de agenți lucrează. Actualizările de progres apar mai jos pe măsură ce testul avansează.",
         "reporting": "Scanarea s-a încheiat. Constatările sunt verificate cu dovezile, iar raportul este scris și sigilat cu cheia dvs.",
-        "completeReview": "Raportul final este sigilat. O persoană din echipa noastră verifică constatările înainte ca raportul să vă fie eliberat și primiți un mesaj când este eliberat.",
+        "completeReview": "Raportul final este sigilat. Un expert din echipa noastră verifică constatările înainte ca raportul să vă fie eliberat și primiți un mesaj când este eliberat.",
         "complete": "Raportul final este sigilat. Vi s-au trimis prin e-mail un cod și un link pentru a-l deschide.",
-        "partialReview": "Testul s-a încheiat mai devreme, cu un rezultat parțial. Raportul acoperă ce a fost testat și este sigilat. O persoană din echipa noastră verifică constatările înainte ca raportul să vă fie eliberat și primiți un mesaj când este eliberat.",
+        "partialReview": "Testul s-a încheiat mai devreme, cu un rezultat parțial. Raportul acoperă ce a fost testat și este sigilat. Un expert din echipa noastră verifică constatările înainte ca raportul să vă fie eliberat și primiți un mesaj când este eliberat.",
         "partial": "Testul s-a încheiat mai devreme, cu un rezultat parțial. Raportul acoperă ce a fost testat. Este sigilat și vi s-au trimis prin e-mail un cod și un link pentru a-l deschide.",
         "cancelledCharged": "Testul a fost anulat. Munca făcută înainte de oprire a fost taxată, iar restul rezervării a revenit în sold.",
         "cancelled": "Testul a fost anulat. Nu s-a perceput nimic{back, select, yes { și rezervarea a revenit în sold} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "S-a creat un cod de livrare nou. Codul vechi nu mai funcționează.",
         "reissueLimited": "Nu s-a creat niciun cod nou: s-a atins limita de coduri noi pe oră pentru acest raport. Cardul de la Raport final arată când este posibil următorul.",
         "noReport": "Acest test nu are încă un raport sigilat.",
-        "cancelDoneRetest": "Retestarea a fost anulată înainte de a porni. Nu s-a perceput nimic.",
+        "cancelDoneRetest": "Evaluarea a fost anulată înainte de a porni. Nu s-a perceput nimic.",
         "cancelDone": "Evaluarea a fost anulată înainte de a porni. Nu s-a perceput nimic, iar rezervarea a revenit în sold.",
         "cancelRequested": "Oprirea este în drum spre worker. Testul se încheie imediat ce acesta confirmă, cel târziu în zece minute.",
         "stopped": "Evaluarea este oprită.",
@@ -997,11 +957,11 @@
         "mode": "Mod {mode}",
         "price": "Preț",
         "free": "Gratuit",
-        "priceRetest": "retestare inclusă cu un test anterior",
+        "priceRetest": "nicio rezervare",
         "priceHeld": "rezervat cât testul este deschis",
         "priceReleased": "rezervare eliberată",
         "charged": "Taxat",
-        "chargedRetest": "pentru o retestare nu se percepe nimic",
+        "chargedRetest": "pentru acest test nu se percepe nimic",
         "chargedNothing": "nimic încă",
         "chargedSoFar": "folosit până acum",
         "chargedFinal": "suma finală",
@@ -1057,12 +1017,12 @@
         "title": "Trebuie să opriți?",
         "first": "{kind, select, cancel {S-a cerut o oprire} hold {Acest test este suspendat pentru o verificare} stall {Scanerului i s-a cerut să se oprească și să o ia de la capăt} other {Acest test este oprit}}{hasTime, select, yes { la {time}} other {}}.",
         "second": "{back, select, yes {Revine în coadă} other {Se încheie}} imediat ce worker-ul confirmă{hasDeadline, select, yes {, cel târziu la {deadline}} other {}}.",
-        "waitingRetest": "Această retestare nu a pornit. Anularea nu costă nimic și consumă singura retestare gratuită a testului.",
+        "waitingRetest": "Acest test nu a pornit. Anularea nu costă nimic.",
         "waiting": "Acest test nu a pornit. Anularea nu costă nimic, iar întreaga rezervare revine în sold.",
-        "workingRetest": "Worker-ul se oprește în cel mult zece minute. Oprirea retestării nu costă nimic și consumă singura retestare gratuită a testului.",
+        "workingRetest": "Worker-ul se oprește în cel mult zece minute. Oprirea nu costă nimic.",
         "working": "Worker-ul se oprește în cel mult zece minute. Munca făcută până acum se taxează ({charged} în acest moment), iar restul rezervării este eliberat.",
         "confirmCancel": "Da, anulați această evaluare.",
-        "confirmRetest": "Da, opriți această retestare.",
+        "confirmRetest": "Da, opriți această evaluare.",
         "confirmStop": "Da, opriți această evaluare și taxați munca făcută.",
         "cancel": "Anulați evaluarea",
         "stop": "Opriți evaluarea",
@@ -1119,7 +1079,7 @@
         "suppressed": "Nu trimitem e-mailuri la {to}: e-mailurile anterioare către această adresă au fost respinse sau refuzate. Contactați asistența.",
         "failed": "E-mailul cu codul nu a putut fi trimis la {to}. Cereți un cod nou. Dacă problema persistă, contactați asistența."
       },
-      "review": "Raportul este sigilat cu cheia dvs. de raport. Înainte să vă fie eliberat, o persoană din echipa noastră verifică constatările acestui test Deep. Primiți un mesaj cu codul de deschidere a raportului când este eliberat.",
+      "review": "Raportul este sigilat cu cheia dvs. de raport. Înainte să vă fie eliberat, un expert din echipa noastră verifică constatările acestui test Deep. Primiți un mesaj cu codul de deschidere a raportului când este eliberat.",
       "sealed": "Raportul este sigilat cu cheia dvs. de raport. Portalul stochează doar fișierul sigilat și nu îl poate deschide.",
       "sealedToKey": "Sigilat cu cheia",
       "earlierKey": "O cheie anterioară. Acest raport se deschide cu parola pe care o avea acea cheie.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Cât costă?",
-        "a": "Un preț fix pe test, fără TVA: {prices}. Testele {onRequest} au preț la cerere. Un Pentest și un test Deep includ o retestare gratuită în cel mult {days} zile de la finalizarea testului."
+        "a": "Un preț fix pe test, fără TVA: {prices}. Testele {onRequest} au preț la cerere."
       },
       "clean": {
         "q": "Ce se întâmplă dacă nu se găsește nimic?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Prețuri.",
-      "text": "Un preț fix pe test, fără TVA. Un test nu costă niciodată mai mult decât prețul lui. Un Pentest și un test Deep includ o retestare gratuită în cel mult {days} zile.",
+      "text": "Un preț fix pe test, fără TVA. Un test nu costă niciodată mai mult decât prețul lui.",
       "featured": "o primă alegere bună",
       "from": "de la",
       "exVat": "fără TVA",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Nu ați cerut asta? Închideți această pagină și scrieți la {abuse}: nu se întâmplă nimic până nu apăsați butonul."
   },
   "packages": {
-    "retestLine": "O retestare gratuită a aceluiași domeniu, pornită în cel mult {days} zile de la finalizarea testului",
     "from": "de la {price}",
     "testLabel": "{test} pentru {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Întreaga echipă de agenți, fără a modifica date pe site",
         "1": "Constatări verificate: fiecare problemă ridicată sau critică este reprodusă înainte să ajungă în raport",
-        "2": "Raport final sigilat",
-        "3": "O retestare gratuită a aceluiași domeniu, pornită în cel mult {days} zile de la finalizarea testului"
+        "2": "Raport final sigilat"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Tot ce include Pentest",
         "1": "Dovada impactului: agenții pot modifica obiecte create chiar de ei și apoi le readuc la starea inițială",
         "2": "Doar cu acordul dvs. explicit pentru teste care modifică date",
-        "3": "O persoană din echipa noastră verifică fiecare constatare înainte ca raportul să vă fie eliberat, inclusiv la retestare",
-        "4": "Împreună cu raportul eliberat, un link pentru a programa o discuție cu noi despre el",
-        "5": "O retestare gratuită a aceluiași domeniu, pornită în cel mult {days} zile de la finalizarea testului"
+        "3": "Un expert din echipa noastră verifică fiecare constatare înainte ca raportul să vă fie eliberat",
+        "4": "Împreună cu raportul eliberat, un link pentru a programa o discuție cu noi despre el"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Raport eliberat după verificare: {host}",
       "title": "Raportul dvs. a fost eliberat",
-      "reviewed": "O persoană din echipa noastră a verificat constatările {retest, select, yes {retestării gratuite a {name} pentru {host}} other {testului {name} pentru {host}}}, iar raportul sigilat vă este acum eliberat.",
+      "reviewed": "Un expert din echipa noastră a verificat constatările testului {name} pentru {host}, iar raportul sigilat vă este acum eliberat.",
       "code": "Codul valabil 48 de ore pentru deschiderea lui vine într-un e-mail separat, \"Raport sigilat gata pentru {host}\". Deschideți raportul în browser cu parola dvs. de raport.",
       "call": "Pentru a parcurge raportul împreună cu noi, programați o discuție despre acest raport: folosiți butonul de mai jos sau scrieți la {support} cu subiectul \"{subject}\".",
       "cta": "Programați o discuție despre acest raport"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "A început verificarea de către un expert pentru {host}",
-      "body": "{retest, select, yes {Retestarea gratuită a {name} pentru {host}} other {Testul dvs. {name} pentru {host}}} s-a încheiat, iar raportul este sigilat cu cheia dvs. de raport. O persoană din echipa noastră verifică acum constatările înainte ca raportul să vă fie eliberat. Primiți un mesaj cu codul de deschidere a raportului când este eliberat."
+      "body": "Testul dvs. {name} pentru {host} s-a încheiat, iar raportul este sigilat cu cheia dvs. de raport. Un expert din echipa noastră verifică acum constatările înainte ca raportul să vă fie eliberat. Primiți un mesaj cu codul de deschidere a raportului când este eliberat."
     },
     "deepReviewReleased": {
       "title": "Raport eliberat după verificare: {host}",
-      "body": "O persoană din echipa noastră a verificat constatările {retest, select, yes {retestării gratuite a {name} pentru {host}} other {testului {name} pentru {host}}}, iar raportul vă este eliberat. Codul pentru deschiderea lui vine prin e-mail. Pentru a parcurge raportul împreună cu noi, programați o discuție din pagina testului."
-    },
-    "retestQueued": {
-      "title": "Retestare în coadă",
-      "body": "Retestarea gratuită pentru {host} este în coadă. {queue} Este retestarea inclusă în {name}{hasDay, select, yes {, încheiat pe {day}} other {}}, deci nu se blochează și nu se percepe nimic. Vă anunțăm când pornește testul."
+      "body": "Un expert din echipa noastră a verificat constatările testului {name} pentru {host}, iar raportul vă este eliberat. Codul pentru deschiderea lui vine prin e-mail. Pentru a parcurge raportul împreună cu noi, programați o discuție din pagina testului."
     },
     "walletActionTopup": {
       "title": "Sold adăugat",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Anulare cerută pentru {host}",
-      "body": "Workerul a primit instrucțiunea să se oprească, iar retestarea se încheie imediat ce confirmă, cel târziu în zece minute. Retestarea este gratuită, deci nu se percepe nimic."
+      "body": "Workerul a primit instrucțiunea să se oprească, iar testul se încheie imediat ce confirmă, cel târziu în zece minute. Pentru acest test nu se percepe nimic."
     },
     "runHold": {
       "title": "Evaluarea dvs. pentru {host} este suspendată pentru verificare",

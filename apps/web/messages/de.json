@@ -718,7 +718,6 @@
       "empty": "Noch keine Prüfungen",
       "emptyBody": "Prüfen Sie eine Domain und wählen Sie dann einen Schnellscan, einen Pentest oder einen Deep-Test. Der Test startet aus Ihrem Guthaben, oder Sie bezahlen ihn an der Kasse.",
       "choosePackage": "Paket wählen",
-      "freeRetest": "kostenloser Nachtest",
       "briefings": "{count, plural, one {# Lagebericht} other {# Lageberichte}}",
       "notifications": "Benachrichtigungen",
       "all": "Alle",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Abgeschlossen",
-          "text": "Wir senden einen 48-Stunden-Zustellcode per E-Mail. Der Bericht eines Deep-Tests wird erst freigegeben, nachdem eine Person aus unserem Team seine Befunde geprüft hat."
+          "text": "Wir senden einen 48-Stunden-Zustellcode per E-Mail. Der Bericht eines Deep-Tests wird erst freigegeben, nachdem ein Experte aus unserem Team seine Befunde geprüft hat."
         }
       },
       "empty": "Noch keine Prüfungen",
@@ -779,7 +778,6 @@
         "status": "Status",
         "started": "Gestartet"
       },
-      "freeRetest": "kostenloser Nachtest",
       "notStarted": "nicht gestartet"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Ihr Guthaben: {amount} verfügbar",
       "packageNote1": "Der Schnellscan erfasst die Website und prüft sie mit lesenden Anfragen. Der Pentest setzt den vollständigen Schwarm ein, ohne Daten zu verändern. Der Deep-Test darf zusätzlich die Auswirkung nachweisen, indem er selbst angelegte Objekte verändert, nur mit Ihrer ausdrücklichen Zustimmung. Preise zzgl. MwSt.; wo MwSt. anfällt, schlägt Stripe sie an der Kasse auf.",
       "packageNote2": "Ein abgeschlossener Test kostet seinen Preis, ein sauberes Ergebnis höchstens €50. Ein Test, der früher endet oder den Sie stoppen, kostet die geleistete Arbeit, bis zum Preis. Was ein Lauf nicht verbraucht, bleibt auf Ihrem Guthaben, solange dieses Guthaben gültig ist. Die Guthabenseite zeigt die Daten.",
-      "packageNote3": "Ein Pentest und ein Deep-Test enthalten einen kostenlosen Nachtest derselben Domain im selben Paket, zu starten auf der Seite des abgeschlossenen Tests innerhalb von {days} Tagen nach Abschluss. Der Nachtest reserviert nichts und kostet nichts.",
       "usually": "Meist {typical} nach dem Start",
       "quote": "Angebot anfragen",
       "fifo": "Läufe werden in der Reihenfolge des Eingangs bearbeitet.",
@@ -897,48 +894,11 @@
         "chipAhead": "Nach dem Lauf",
         "chipWaiting": "In Prüfung",
         "chipReleased": "Freigegeben",
-        "ahead": "Wenn dieser Deep-Test mit einem Bericht endet, prüft eine Person aus unserem Team jeden Befund, bevor der Bericht für Sie freigegeben wird. Sie erhalten eine Nachricht, sobald er freigegeben ist.",
-        "waiting": "Eine Person aus unserem Team prüft die Befunde dieses Deep-Tests, bevor der Bericht für Sie freigegeben wird. Sie erhalten eine Nachricht mit dem Code zum Öffnen, sobald der Bericht freigegeben ist.",
-        "releasedOn": "Eine Person aus unserem Team hat die Befunde dieses Deep-Tests geprüft und den Bericht am {date} freigegeben. Möchten Sie ihn gemeinsam mit uns durchgehen?",
-        "released": "Eine Person aus unserem Team hat die Befunde dieses Deep-Tests geprüft und den Bericht freigegeben. Möchten Sie ihn gemeinsam mit uns durchgehen?",
+        "ahead": "Wenn dieser Deep-Test mit einem Bericht endet, prüft ein Experte aus unserem Team jeden Befund, bevor der Bericht für Sie freigegeben wird. Sie erhalten eine Nachricht, sobald er freigegeben ist.",
+        "waiting": "Ein Experte aus unserem Team prüft die Befunde dieses Deep-Tests, bevor der Bericht für Sie freigegeben wird. Sie erhalten eine Nachricht mit dem Code zum Öffnen, sobald der Bericht freigegeben ist.",
+        "releasedOn": "Ein Experte aus unserem Team hat die Befunde dieses Deep-Tests geprüft und den Bericht am {date} freigegeben. Möchten Sie ihn gemeinsam mit uns durchgehen?",
+        "released": "Ein Experte aus unserem Team hat die Befunde dieses Deep-Tests geprüft und den Bericht freigegeben. Möchten Sie ihn gemeinsam mit uns durchgehen?",
         "call": "Gespräch zu diesem Bericht planen"
-      },
-      "retest": {
-        "title": "Kostenloser Nachtest",
-        "chipIncluded": "Inklusive",
-        "chipUsed": "Genutzt",
-        "chipExpired": "Abgelaufen",
-        "moment": "{day} um {time} UTC",
-        "test": "Test",
-        "of": "Dies ist der kostenlose Nachtest Ihres {test} von {host}. Dafür wird nichts reserviert oder berechnet, auch nicht bei Abbruch oder vorzeitigem Ende, und es ist der einzige Nachtest dieses Tests.",
-        "ofCompleted": "Dies ist der kostenlose Nachtest Ihres {test} von {host}, der am {date} abgeschlossen wurde. Dafür wird nichts reserviert oder berechnet, auch nicht bei Abbruch oder vorzeitigem Ende, und es ist der einzige Nachtest dieses Tests.",
-        "openOriginal": "Ursprünglichen Test öffnen",
-        "used": "Der eine kostenlose Nachtest dieses Tests wurde am {date} gestartet. Ein Test hat einen Nachtest, auch wenn dieser abgebrochen wird oder vorzeitig endet.",
-        "openRetest": "Nachtest öffnen",
-        "expired": "Der kostenlose Nachtest dieses Tests konnte bis {until} gestartet werden. Ein neuer Test von {host} startet über Neue Prüfung, zum Preis seines Pakets.",
-        "available": "Zu diesem {test} gehört ein kostenloser Nachtest: dasselbe Paket auf {host} noch einmal, zum Beispiel um Ihre Korrekturen zu prüfen. Es wird nichts reserviert und nichts berechnet. Starten Sie ihn vor {until}. Er braucht erneut einen gültigen Eigentumsnachweis der Domain und Ihre Autorisierung, und es ist der einzige Nachtest dieses Tests.",
-        "blockedDomain": "Prüfen Sie {host} erneut, um den Nachtest zu starten: Der Eigentumsnachweis der Domain ist derzeit nicht gültig.",
-        "verifyDomain": "Domain prüfen",
-        "blockedKey": "Legen Sie eine Berichts-Passphrase fest, um den Nachtest zu starten: Sein Bericht wird mit Ihrem Schlüssel versiegelt.",
-        "setPassphrase": "Passphrase festlegen",
-        "start": "Kostenlosen Nachtest starten",
-        "errors": {
-          "consent": "Setzen Sie das Häkchen bei der Autorisierung, um den Nachtest zu starten.",
-          "consent-deep": "Ein Deep-Nachtest braucht Ihre ausdrückliche Zustimmung für Tests, die Daten verändern. Setzen Sie auch das zweite Häkchen.",
-          "statement": "Der Autorisierungstext wurde geändert, während diese Seite geöffnet war. Lesen Sie ihn erneut und bestätigen Sie.",
-          "rate": "Zu viele Versuche. Versuchen Sie es später erneut.",
-          "expired": "Die Frist für den kostenlosen Nachtest dieses Tests ist abgelaufen.",
-          "not-included": "Dieser Test hat keinen kostenlosen Nachtest.",
-          "not-complete": "Der kostenlose Nachtest kann starten, sobald dieser Test abgeschlossen ist.",
-          "domain": "Die Domain dieses Tests ist in Ihrem Konto nicht mehr geprüft. Prüfen Sie sie zuerst erneut.",
-          "domain-expired": "Der Eigentumsnachweis dieser Domain ist abgelaufen. Prüfen Sie die Domain zuerst erneut.",
-          "hold": "Dieses Konto wird überprüft. Sie können keinen Nachtest starten, bis die Überprüfung abgeschlossen ist.",
-          "hold-domain": "Diese Domain wird überprüft. Sie können keinen Nachtest dafür starten, bis die Überprüfung abgeschlossen ist.",
-          "key": "Legen Sie zuerst eine Berichts-Passphrase fest. Der Abschlussbericht wird damit versiegelt.",
-          "deletion": "Ihr Konto ist zur Löschung vorgemerkt, daher kann kein Nachtest starten. Brechen Sie zuerst die Löschung auf Ihrer Kontoseite ab.",
-          "failed": "Der Nachtest konnte nicht eingereiht werden und ist weiterhin verfügbar. Versuchen Sie es erneut.",
-          "unknown": "Der Nachtest konnte nicht starten. Prüfen Sie die Seite und versuchen Sie es erneut."
-        }
       },
       "stopSentence": {
         "hold": "Dieser Lauf wird für eine Überprüfung durch unsere Missbrauchsstelle pausiert. Der Scanner wird angewiesen zu stoppen, und der Lauf wartet in der Warteschlange, bis die Überprüfung abgeschlossen ist. Der unterbrochene Versuch wird nicht berechnet.",
@@ -947,16 +907,16 @@
         "other": "Ein Stopp wurde angefordert. Der Worker wird angewiesen zu stoppen, und der Lauf endet innerhalb von zehn Minuten."
       },
       "status": {
-        "heldRetest": "Dieser Nachtest ist für eine Überprüfung durch unsere Missbrauchsstelle pausiert. Während er wartet, wird nichts berechnet.",
+        "heldRetest": "Dieser Lauf ist für eine Überprüfung durch unsere Missbrauchsstelle pausiert. Während er wartet, wird nichts berechnet.",
         "held": "Dieser Lauf ist für eine Überprüfung durch unsere Missbrauchsstelle pausiert. Er behält seine Reservierung, und während er wartet, wird nichts berechnet.",
         "queued": "Wartet auf einen Worker. Sie erhalten eine Benachrichtigung, wenn er startet.",
         "queuedAgain": "Wartet auf einen Worker. Der Lauf wurde unterbrochen und beginnt von vorn, wenn er an der Reihe ist.",
         "pending": "Dieser Lauf wartet auf einen neuen Eigentumsnachweis seiner Domain. Prüfen Sie die Domain erneut, und er erhält seinen Platz in der Warteschlange zurück.",
         "running": "Der Schwarm läuft. Fortschrittsmeldungen erscheinen unten, während der Test voranschreitet.",
         "reporting": "Der Scan ist fertig. Die Befunde werden gegen die Nachweise geprüft, und der Bericht wird geschrieben und mit Ihrem Schlüssel versiegelt.",
-        "completeReview": "Der Abschlussbericht ist versiegelt. Eine Person aus unserem Team prüft die Befunde, bevor der Bericht für Sie freigegeben wird, und Sie erhalten eine Nachricht, sobald er freigegeben ist.",
+        "completeReview": "Der Abschlussbericht ist versiegelt. Ein Experte aus unserem Team prüft die Befunde, bevor der Bericht für Sie freigegeben wird, und Sie erhalten eine Nachricht, sobald er freigegeben ist.",
         "complete": "Der Abschlussbericht ist versiegelt. Ein Code und ein Link zum Öffnen wurden Ihnen per E-Mail gesendet.",
-        "partialReview": "Der Lauf endete vorzeitig mit einem teilweisen Ergebnis. Der Bericht deckt ab, was getestet wurde, und ist versiegelt. Eine Person aus unserem Team prüft die Befunde, bevor der Bericht für Sie freigegeben wird, und Sie erhalten eine Nachricht, sobald er freigegeben ist.",
+        "partialReview": "Der Lauf endete vorzeitig mit einem teilweisen Ergebnis. Der Bericht deckt ab, was getestet wurde, und ist versiegelt. Ein Experte aus unserem Team prüft die Befunde, bevor der Bericht für Sie freigegeben wird, und Sie erhalten eine Nachricht, sobald er freigegeben ist.",
         "partial": "Der Lauf endete vorzeitig mit einem teilweisen Ergebnis. Der Bericht deckt ab, was getestet wurde. Er ist versiegelt, und ein Code und ein Link zum Öffnen wurden Ihnen per E-Mail gesendet.",
         "cancelledCharged": "Der Lauf wurde abgebrochen. Die vor dem Stopp geleistete Arbeit wurde berechnet, und der Rest der Reservierung ist zurück auf Ihrem Guthaben.",
         "cancelled": "Der Lauf wurde abgebrochen. Es wurde nichts berechnet{back, select, yes {, und die Reservierung ist zurück auf Ihrem Guthaben} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Ein neuer Zustellcode wurde erstellt. Der alte Code funktioniert nicht mehr.",
         "reissueLimited": "Es wurde kein neuer Code erstellt: Das Limit für neue Codes pro Stunde ist für diesen Bericht erreicht. Die Karte unter Abschlussbericht zeigt, wann der nächste möglich ist.",
         "noReport": "Dieser Lauf hat noch keinen versiegelten Bericht.",
-        "cancelDoneRetest": "Der Nachtest wurde vor dem Start abgebrochen. Es wurde nichts berechnet.",
+        "cancelDoneRetest": "Die Prüfung wurde vor dem Start abgebrochen. Es wurde nichts berechnet.",
         "cancelDone": "Die Prüfung wurde vor dem Start abgebrochen. Es wurde nichts berechnet, und die Reservierung ist zurück auf Ihrem Guthaben.",
         "cancelRequested": "Der Stopp ist auf dem Weg zum Worker. Der Lauf endet, sobald dieser bestätigt, spätestens in zehn Minuten.",
         "stopped": "Die Prüfung ist gestoppt.",
@@ -997,11 +957,11 @@
         "mode": "Modus {mode}",
         "price": "Preis",
         "free": "Kostenlos",
-        "priceRetest": "Nachtest, inklusive bei einem früheren Test",
+        "priceRetest": "nichts reserviert",
         "priceHeld": "reserviert, solange der Lauf offen ist",
         "priceReleased": "Reservierung freigegeben",
         "charged": "Berechnet",
-        "chargedRetest": "für einen Nachtest wird nichts berechnet",
+        "chargedRetest": "für diesen Lauf wird nichts berechnet",
         "chargedNothing": "noch nichts",
         "chargedSoFar": "bisher verbraucht",
         "chargedFinal": "Endbetrag",
@@ -1057,12 +1017,12 @@
         "title": "Müssen Sie stoppen?",
         "first": "{kind, select, cancel {Ein Stopp wurde angefordert} hold {Dieser Lauf wird für eine Überprüfung pausiert} stall {Der Scanner wurde angewiesen, zu stoppen und neu zu beginnen} other {Dieser Lauf wird gestoppt}}{hasTime, select, yes { um {time}} other {}}.",
         "second": "{back, select, yes {Er geht zurück in die Warteschlange} other {Er endet}}, sobald der Worker bestätigt{hasDeadline, select, yes {, spätestens um {deadline}} other {}}.",
-        "waitingRetest": "Dieser Nachtest hat nicht begonnen. Ein Abbruch kostet nichts und verbraucht den einen kostenlosen Nachtest seines Tests.",
+        "waitingRetest": "Dieser Lauf hat nicht begonnen. Ein Abbruch kostet nichts.",
         "waiting": "Dieser Lauf hat nicht begonnen. Ein Abbruch kostet nichts, und die gesamte Reservierung geht zurück auf Ihr Guthaben.",
-        "workingRetest": "Der Worker stoppt innerhalb von zehn Minuten. Das Stoppen des Nachtests kostet nichts und verbraucht den einen kostenlosen Nachtest seines Tests.",
+        "workingRetest": "Der Worker stoppt innerhalb von zehn Minuten. Das Stoppen kostet nichts.",
         "working": "Der Worker stoppt innerhalb von zehn Minuten. Die bisher geleistete Arbeit wird berechnet (derzeit {charged}), und der Rest der Reservierung wird freigegeben.",
         "confirmCancel": "Ja, diese Prüfung abbrechen.",
-        "confirmRetest": "Ja, diesen Nachtest stoppen.",
+        "confirmRetest": "Ja, diese Prüfung stoppen.",
         "confirmStop": "Ja, diese Prüfung stoppen und die geleistete Arbeit berechnen.",
         "cancel": "Prüfung abbrechen",
         "stop": "Prüfung stoppen",
@@ -1119,7 +1079,7 @@
         "suppressed": "An {to} senden wir keine E-Mails: Frühere E-Mails an diese Adresse kamen zurück oder wurden abgelehnt. Wenden Sie sich an den Support.",
         "failed": "Die E-Mail mit dem Code konnte nicht an {to} gesendet werden. Fordern Sie einen neuen Code an. Wenn das wiederholt passiert, wenden Sie sich an den Support."
       },
-      "review": "Der Bericht ist mit Ihrem Berichtsschlüssel versiegelt. Bevor er für Sie freigegeben wird, prüft eine Person aus unserem Team die Befunde dieses Deep-Tests. Sie erhalten eine Nachricht mit dem Code zum Öffnen des Berichts, sobald er freigegeben ist.",
+      "review": "Der Bericht ist mit Ihrem Berichtsschlüssel versiegelt. Bevor er für Sie freigegeben wird, prüft ein Experte aus unserem Team die Befunde dieses Deep-Tests. Sie erhalten eine Nachricht mit dem Code zum Öffnen des Berichts, sobald er freigegeben ist.",
       "sealed": "Der Bericht ist mit Ihrem Berichtsschlüssel versiegelt. Das Portal speichert nur die versiegelte Datei und kann sie nicht öffnen.",
       "sealedToKey": "Versiegelt mit Schlüssel",
       "earlierKey": "Ein früherer Schlüssel. Dieser Bericht öffnet sich mit der Passphrase dieses Schlüssels.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Was kostet es?",
-        "a": "Ein Festpreis pro Test, zuzüglich MwSt.: {prices}. {onRequest} Tests werden auf Anfrage berechnet. Ein Pentest und ein Deep-Test enthalten einen kostenlosen Nachtest innerhalb von {days} Tagen nach Abschluss des Tests."
+        "a": "Ein Festpreis pro Test, zuzüglich MwSt.: {prices}. {onRequest} Tests werden auf Anfrage berechnet."
       },
       "clean": {
         "q": "Was, wenn nichts gefunden wird?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Preise.",
-      "text": "Ein Festpreis pro Test, zuzüglich MwSt. Ein Test kostet nie mehr als seinen Preis. Ein Pentest und ein Deep-Test enthalten einen kostenlosen Nachtest innerhalb von {days} Tagen.",
+      "text": "Ein Festpreis pro Test, zuzüglich MwSt. Ein Test kostet nie mehr als seinen Preis.",
       "featured": "gute erste Wahl",
       "from": "ab",
       "exVat": "zzgl. MwSt.",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Haben Sie das nicht angefordert? Schließen Sie diese Seite und schreiben Sie an {abuse}: Es passiert nichts, solange die Schaltfläche nicht gedrückt wird."
   },
   "packages": {
-    "retestLine": "Ein kostenloser Nachtest derselben Domain, gestartet innerhalb von {days} Tagen nach Abschluss des Tests",
     "from": "ab {price}",
     "testLabel": "{test} von {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Der vollständige Agentenschwarm, ohne Daten auf der Website zu verändern",
         "1": "Geprüfte Befunde: Jede hohe und kritische Aussage wird reproduziert, bevor sie in den Bericht kommt",
-        "2": "Versiegelter Abschlussbericht",
-        "3": "Ein kostenloser Nachtest derselben Domain, gestartet innerhalb von {days} Tagen nach Abschluss des Tests"
+        "2": "Versiegelter Abschlussbericht"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Alles aus dem Pentest",
         "1": "Nachweis der Auswirkung: Die Agenten dürfen selbst angelegte Objekte verändern und setzen sie wieder zurück",
         "2": "Nur mit Ihrer ausdrücklichen Zustimmung für Tests, die Daten verändern",
-        "3": "Eine Person aus unserem Team prüft jeden Befund, bevor der Bericht für Sie freigegeben wird, auch beim Nachtest",
-        "4": "Mit dem freigegebenen Bericht ein Link, um ein Gespräch mit uns darüber zu planen",
-        "5": "Ein kostenloser Nachtest derselben Domain, gestartet innerhalb von {days} Tagen nach Abschluss des Tests"
+        "3": "Ein Experte aus unserem Team prüft jeden Befund, bevor der Bericht für Sie freigegeben wird",
+        "4": "Mit dem freigegebenen Bericht ein Link, um ein Gespräch mit uns darüber zu planen"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Bericht nach Prüfung freigegeben: {host}",
       "title": "Ihr Bericht ist freigegeben",
-      "reviewed": "Eine Person aus unserem Team hat die Befunde {retest, select, yes {des kostenlosen Retests Ihres {name} von {host}} other {Ihres {name} von {host}}} geprüft, und der versiegelte Bericht ist jetzt für Sie freigegeben.",
+      "reviewed": "Ein Experte aus unserem Team hat die Befunde Ihres {name} von {host} geprüft, und der versiegelte Bericht ist jetzt für Sie freigegeben.",
       "code": "Der 48-Stunden-Code zum Öffnen kommt in einer separaten Mail, „Versiegelter Bericht für {host} bereit“. Sie öffnen den Bericht in Ihrem Browser mit Ihrer Berichts-Passphrase.",
       "call": "Wenn Sie den Bericht mit uns durchgehen möchten, planen Sie ein Gespräch zu diesem Bericht: über die Schaltfläche unten oder per Mail an {support} mit dem Betreff „{subject}“.",
       "cta": "Gespräch zu diesem Bericht planen"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Expertenprüfung von {host} gestartet",
-      "body": "{retest, select, yes {Der kostenlose Retest Ihres {name} von {host}} other {Ihr {name} von {host}}} ist abgeschlossen, und der Bericht ist mit Ihrem Berichtsschlüssel versiegelt. Eine Person aus unserem Team prüft jetzt die Befunde, bevor der Bericht für Sie freigegeben wird. Sie erhalten eine Nachricht mit dem Code zum Öffnen, sobald er freigegeben ist."
+      "body": "Ihr {name} von {host} ist abgeschlossen, und der Bericht ist mit Ihrem Berichtsschlüssel versiegelt. Ein Experte aus unserem Team prüft jetzt die Befunde, bevor der Bericht für Sie freigegeben wird. Sie erhalten eine Nachricht mit dem Code zum Öffnen, sobald er freigegeben ist."
     },
     "deepReviewReleased": {
       "title": "Bericht nach Prüfung freigegeben: {host}",
-      "body": "Eine Person aus unserem Team hat die Befunde {retest, select, yes {des kostenlosen Retests Ihres {name} von {host}} other {Ihres {name} von {host}}} geprüft, und der Bericht ist für Sie freigegeben. Der Code zum Öffnen kommt per E-Mail. Wenn Sie den Bericht mit uns durchgehen möchten, planen Sie ein Gespräch über die Seite des Tests."
-    },
-    "retestQueued": {
-      "title": "Retest in der Warteschlange",
-      "body": "Ihr kostenloser Retest von {host} ist in der Warteschlange. {queue} Es ist der Retest, der in Ihrem {name}{hasDay, select, yes { vom {day}} other {}} enthalten ist, daher wird nichts reserviert oder abgebucht. Wir benachrichtigen Sie, wenn der Lauf startet."
+      "body": "Ein Experte aus unserem Team hat die Befunde Ihres {name} von {host} geprüft, und der Bericht ist für Sie freigegeben. Der Code zum Öffnen kommt per E-Mail. Wenn Sie den Bericht mit uns durchgehen möchten, planen Sie ein Gespräch über die Seite des Tests."
     },
     "walletActionTopup": {
       "title": "Guthaben aufgeladen",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Abbruch für {host} angefordert",
-      "body": "Der Worker wurde angewiesen zu stoppen, und der Retest endet, sobald er bestätigt, spätestens in zehn Minuten. Der Retest ist kostenlos, daher wird nichts berechnet."
+      "body": "Der Worker wurde angewiesen zu stoppen, und der Lauf endet, sobald er bestätigt, spätestens in zehn Minuten. Für diesen Lauf wird nichts berechnet."
     },
     "runHold": {
       "title": "Ihre Prüfung von {host} ist für eine Überprüfung pausiert",

@@ -718,7 +718,6 @@
       "empty": "Zatím žádné testy",
       "emptyBody": "Ověřte doménu a pak zvolte Rychlý sken, Pentest nebo test Deep. Test se spustí ze zůstatku, nebo za něj zaplatíte při platbě.",
       "choosePackage": "Vybrat balíček",
-      "freeRetest": "bezplatný opakovaný test",
       "briefings": "{count, plural, one {# průběžná zpráva} few {# průběžné zprávy} many {# průběžné zprávy} other {# průběžných zpráv}}",
       "notifications": "Upozornění",
       "all": "Vše",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Dokončeno",
-          "text": "Pošleme e-mailem 48hodinový doručovací kód. Zprávu z testu Deep uvolníme až poté, co její nálezy zkontroluje člověk z našeho týmu."
+          "text": "Pošleme e-mailem 48hodinový doručovací kód. Zprávu z testu Deep uvolníme až poté, co její nálezy zkontroluje odborník z našeho týmu."
         }
       },
       "empty": "Zatím žádné testy",
@@ -779,7 +778,6 @@
         "status": "Stav",
         "started": "Spuštěno"
       },
-      "freeRetest": "bezplatný opakovaný test",
       "notStarted": "nespuštěno"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Váš zůstatek: k dispozici {amount}",
       "packageNote1": "Rychlý sken zmapuje web a zkontroluje ho čtecími požadavky. Pentest spustí celý roj bez změny dat. Test Deep smí navíc prokázat dopad změnou objektů, které sám vytvoří, jen s vaším výslovným souhlasem. Ceny jsou bez DPH; kde se DPH uplatňuje, připočte ji Stripe při platbě.",
       "packageNote2": "Dokončený test stojí svou cenu, čistý výsledek nejvýše €50. Test, který skončí předčasně nebo který zastavíte, stojí odvedenou práci, nejvýše však cenu. Co test nevyužije, zůstane na vašem zůstatku, dokud je kredit platný. Data najdete na stránce peněženky.",
-      "packageNote3": "Pentest a test Deep zahrnují jeden bezplatný opakovaný test stejné domény ve stejném balíčku, který spustíte ze stránky dokončeného testu do {days} dnů po jeho dokončení. Opakovaný test nic neblokuje a nic nestojí.",
       "usually": "Po spuštění obvykle {typical}",
       "quote": "Požádat o nabídku",
       "fifo": "Testy se zpracovávají v pořadí příchodu.",
@@ -897,48 +894,11 @@
         "chipAhead": "Po testu",
         "chipWaiting": "Kontroluje se",
         "chipReleased": "Uvolněno",
-        "ahead": "Když tento test Deep skončí zprávou, zkontroluje člověk z našeho týmu každý nález, než vám zprávu uvolníme. Po uvolnění dostanete zprávu.",
-        "waiting": "Člověk z našeho týmu kontroluje nálezy tohoto testu Deep, než vám zprávu uvolníme. Po uvolnění dostanete zprávu s kódem k jejímu otevření.",
-        "releasedOn": "Člověk z našeho týmu zkontroloval nálezy tohoto testu Deep a {date} zprávu uvolnil. Chcete ji s námi projít?",
-        "released": "Člověk z našeho týmu zkontroloval nálezy tohoto testu Deep a zprávu uvolnil. Chcete ji s námi projít?",
+        "ahead": "Když tento test Deep skončí zprávou, zkontroluje odborník z našeho týmu každý nález, než vám zprávu uvolníme. Po uvolnění dostanete zprávu.",
+        "waiting": "Odborník z našeho týmu kontroluje nálezy tohoto testu Deep, než vám zprávu uvolníme. Po uvolnění dostanete zprávu s kódem k jejímu otevření.",
+        "releasedOn": "Odborník z našeho týmu zkontroloval nálezy tohoto testu Deep a {date} zprávu uvolnil. Chcete ji s námi projít?",
+        "released": "Odborník z našeho týmu zkontroloval nálezy tohoto testu Deep a zprávu uvolnil. Chcete ji s námi projít?",
         "call": "Naplánovat hovor o této zprávě"
-      },
-      "retest": {
-        "title": "Bezplatný opakovaný test",
-        "chipIncluded": "Zahrnuto",
-        "chipUsed": "Využito",
-        "chipExpired": "Vypršelo",
-        "moment": "{day} v {time} UTC",
-        "test": "test",
-        "of": "Toto je bezplatný opakovaný test vašeho testu {test} pro {host}. Nic se za něj neblokuje ani neúčtuje, ani když je zrušen nebo skončí předčasně, a je to jediný opakovaný test daného testu.",
-        "ofCompleted": "Toto je bezplatný opakovaný test vašeho testu {test} pro {host}, který byl dokončen {date}. Nic se za něj neblokuje ani neúčtuje, ani když je zrušen nebo skončí předčasně, a je to jediný opakovaný test daného testu.",
-        "openOriginal": "Otevřít původní test",
-        "used": "Jediný bezplatný opakovaný test tohoto testu byl spuštěn {date}. Test má jeden opakovaný test, i když je zrušen nebo skončí předčasně.",
-        "openRetest": "Otevřít opakovaný test",
-        "expired": "Bezplatný opakovaný test tohoto testu bylo možné spustit do {until}. Nový test pro {host} spustíte přes Nový test, za cenu jeho balíčku.",
-        "available": "S tímto testem {test} je zahrnut jeden bezplatný opakovaný test: stejný balíček pro {host} ještě jednou, například pro kontrolu vašich oprav. Nic se neblokuje a nic se neúčtuje. Spusťte ho před {until}. Opět potřebuje platný doklad vlastnictví domény a vaše pověření a je to jediný opakovaný test tohoto testu.",
-        "blockedDomain": "Pro spuštění opakovaného testu znovu ověřte {host}: doklad vlastnictví domény teď není platný.",
-        "verifyDomain": "Ověřit doménu",
-        "blockedKey": "Pro spuštění opakovaného testu nastavte heslo ke zprávám: jeho zpráva se zapečetí vaším klíčem.",
-        "setPassphrase": "Nastavit heslo",
-        "start": "Spustit bezplatný opakovaný test",
-        "errors": {
-          "consent": "Pro spuštění opakovaného testu zaškrtněte políčko s pověřením.",
-          "consent-deep": "Opakovaný test Deep vyžaduje váš výslovný souhlas s testy, které mění data. Zaškrtněte i druhé políčko.",
-          "statement": "Text pověření byl změněn, zatímco byla tato stránka otevřená. Přečtěte si ho znovu a potvrďte.",
-          "rate": "Příliš mnoho pokusů. Zkuste to později.",
-          "expired": "Lhůta pro bezplatný opakovaný test tohoto testu uplynula.",
-          "not-included": "Tento test nemá bezplatný opakovaný test.",
-          "not-complete": "Bezplatný opakovaný test lze spustit, jakmile bude tento test dokončen.",
-          "domain": "Doména tohoto testu už ve vašem účtu není ověřena. Nejdřív ji znovu ověřte.",
-          "domain-expired": "Doklad vlastnictví této domény vypršel. Nejdřív doménu znovu ověřte.",
-          "hold": "Tento účet se prověřuje. Dokud prověrka neskončí, nemůžete spustit opakovaný test.",
-          "hold-domain": "Tato doména se prověřuje. Dokud prověrka neskončí, nemůžete pro ni spustit opakovaný test.",
-          "key": "Nejdřív nastavte heslo ke zprávám. Závěrečná zpráva se jím zapečetí.",
-          "deletion": "Váš účet je naplánován ke smazání, takže nelze spustit opakovaný test. Nejdřív zrušte smazání na stránce Účet.",
-          "failed": "Opakovaný test se nepodařilo zařadit do fronty a je stále k dispozici. Zkuste to znovu.",
-          "unknown": "Opakovaný test se nepodařilo spustit. Zkontrolujte stránku a zkuste to znovu."
-        }
       },
       "stopSentence": {
         "hold": "Tento test se pozastavuje kvůli kontrole naším oddělením pro zneužití. Skener dostal pokyn k zastavení a test čeká ve frontě, dokud kontrola neskončí. Přerušený pokus se neúčtuje.",
@@ -947,16 +907,16 @@
         "other": "Bylo požádáno o zastavení. Pracovní server dostal pokyn k zastavení a test skončí do deseti minut."
       },
       "status": {
-        "heldRetest": "Tento opakovaný test je pozastaven kvůli kontrole naším oddělením pro zneužití. Během čekání se neúčtuje.",
+        "heldRetest": "Tento test je pozastaven kvůli kontrole naším oddělením pro zneužití. Během čekání se neúčtuje.",
         "held": "Tento test je pozastaven kvůli kontrole naším oddělením pro zneužití. Ponechává si blokaci a během čekání se neúčtuje.",
         "queued": "Čeká na pracovní server. Až se spustí, dostanete upozornění.",
         "queuedAgain": "Čeká na pracovní server. Test byl přerušen a až na něj přijde řada, začne znovu od začátku.",
         "pending": "Tento test čeká na nový doklad vlastnictví své domény. Znovu ověřte doménu a test získá zpět své místo ve frontě.",
         "running": "Roj pracuje. Průběžné zprávy se zobrazují níže, jak test pokračuje.",
         "reporting": "Sken je hotový. Nálezy se ověřují proti důkazům a zpráva se píše a zapečeťuje vaším klíčem.",
-        "completeReview": "Závěrečná zpráva je zapečetěna. Člověk z našeho týmu kontroluje nálezy, než vám zprávu uvolníme, a po uvolnění dostanete zprávu.",
+        "completeReview": "Závěrečná zpráva je zapečetěna. Odborník z našeho týmu kontroluje nálezy, než vám zprávu uvolníme, a po uvolnění dostanete zprávu.",
         "complete": "Závěrečná zpráva je zapečetěna. Kód a odkaz k jejímu otevření jsme vám poslali e-mailem.",
-        "partialReview": "Test skončil předčasně s částečným výsledkem. Zpráva pokrývá, co bylo otestováno, a je zapečetěna. Člověk z našeho týmu kontroluje nálezy, než vám zprávu uvolníme, a po uvolnění dostanete zprávu.",
+        "partialReview": "Test skončil předčasně s částečným výsledkem. Zpráva pokrývá, co bylo otestováno, a je zapečetěna. Odborník z našeho týmu kontroluje nálezy, než vám zprávu uvolníme, a po uvolnění dostanete zprávu.",
         "partial": "Test skončil předčasně s částečným výsledkem. Zpráva pokrývá, co bylo otestováno. Je zapečetěna a kód a odkaz k jejímu otevření jsme vám poslali e-mailem.",
         "cancelledCharged": "Test byl zrušen. Práce odvedená před zastavením byla účtována a zbytek blokace je zpět na vašem zůstatku.",
         "cancelled": "Test byl zrušen. Nic nebylo účtováno{back, select, yes { a blokace je zpět na vašem zůstatku} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Byl vytvořen nový doručovací kód. Starý kód už nefunguje.",
         "reissueLimited": "Nový kód nebyl vytvořen: u této zprávy byl dosažen limit nových kódů za hodinu. Karta v části Závěrečná zpráva uvádí, kdy bude možný další.",
         "noReport": "Tento test zatím nemá zapečetěnou zprávu.",
-        "cancelDoneRetest": "Opakovaný test byl zrušen před spuštěním. Nic nebylo účtováno.",
+        "cancelDoneRetest": "Test byl zrušen před spuštěním. Nic nebylo účtováno.",
         "cancelDone": "Test byl zrušen před spuštěním. Nic nebylo účtováno a blokace je zpět na vašem zůstatku.",
         "cancelRequested": "Pokyn k zastavení je na cestě k pracovnímu serveru. Test skončí, jakmile ho potvrdí, nejpozději do deseti minut.",
         "stopped": "Test je zastaven.",
@@ -997,11 +957,11 @@
         "mode": "Režim {mode}",
         "price": "Cena",
         "free": "Zdarma",
-        "priceRetest": "opakovaný test zahrnutý v dřívějším testu",
+        "priceRetest": "bez blokace",
         "priceHeld": "blokováno, dokud je test otevřený",
         "priceReleased": "blokace uvolněna",
         "charged": "Účtováno",
-        "chargedRetest": "za opakovaný test se nic neúčtuje",
+        "chargedRetest": "za tento test se nic neúčtuje",
         "chargedNothing": "zatím nic",
         "chargedSoFar": "zatím využito",
         "chargedFinal": "konečná částka",
@@ -1057,12 +1017,12 @@
         "title": "Potřebujete zastavit?",
         "first": "{kind, select, cancel {Bylo požádáno o zastavení} hold {Tento test se pozastavuje kvůli kontrole} stall {Skener dostal pokyn zastavit a začít znovu} other {Tento test se zastavuje}}{hasTime, select, yes { v {time}} other {}}.",
         "second": "{back, select, yes {Vrátí se do fronty} other {Skončí}}, jakmile to pracovní server potvrdí{hasDeadline, select, yes {, nejpozději v {deadline}} other {}}.",
-        "waitingRetest": "Tento opakovaný test se ještě nespustil. Zrušení nic nestojí a spotřebuje jediný bezplatný opakovaný test daného testu.",
+        "waitingRetest": "Tento test se ještě nespustil. Zrušení nic nestojí.",
         "waiting": "Tento test se ještě nespustil. Zrušení nic nestojí a celá blokace se vrátí na váš zůstatek.",
-        "workingRetest": "Pracovní server se zastaví do deseti minut. Zastavení opakovaného testu nic nestojí a spotřebuje jediný bezplatný opakovaný test daného testu.",
+        "workingRetest": "Pracovní server se zastaví do deseti minut. Zastavení nic nestojí.",
         "working": "Pracovní server se zastaví do deseti minut. Dosud odvedená práce se účtuje (v tuto chvíli {charged}) a zbytek blokace se uvolní.",
         "confirmCancel": "Ano, zrušit tento test.",
-        "confirmRetest": "Ano, zastavit tento opakovaný test.",
+        "confirmRetest": "Ano, zastavit tento test.",
         "confirmStop": "Ano, zastavit tento test a účtovat odvedenou práci.",
         "cancel": "Zrušit test",
         "stop": "Zastavit test",
@@ -1119,7 +1079,7 @@
         "suppressed": "Na {to} e-maily neposíláme: dřívější e-mail na tuto adresu se vrátil nebo byl odmítnut. Kontaktujte podporu.",
         "failed": "E-mail s kódem se nepodařilo odeslat na {to}. Vyžádejte si nový kód. Pokud se to opakuje, kontaktujte podporu."
       },
-      "review": "Zpráva je zapečetěna vaším klíčem ke zprávám. Než vám ji uvolníme, zkontroluje nálezy tohoto testu Deep člověk z našeho týmu. Po uvolnění dostanete zprávu s kódem k otevření.",
+      "review": "Zpráva je zapečetěna vaším klíčem ke zprávám. Než vám ji uvolníme, zkontroluje nálezy tohoto testu Deep odborník z našeho týmu. Po uvolnění dostanete zprávu s kódem k otevření.",
       "sealed": "Zpráva je zapečetěna vaším klíčem ke zprávám. Portál ukládá jen zapečetěný soubor a nemůže ho otevřít.",
       "sealedToKey": "Zapečetěno klíčem",
       "earlierKey": "Dřívější klíč. Tato zpráva se otevře heslem, které tento klíč měl.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Kolik to stojí?",
-        "a": "Jedna pevná cena za test, bez DPH: {prices}. {onRequest} testy oceňujeme na vyžádání. Pentest a test Deep zahrnují jeden bezplatný opakovaný test do {days} dnů po dokončení testu."
+        "a": "Jedna pevná cena za test, bez DPH: {prices}. {onRequest} testy oceňujeme na vyžádání."
       },
       "clean": {
         "q": "Co když se nic nenajde?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Ceny.",
-      "text": "Jedna pevná cena za test, bez DPH. Test nikdy nestojí víc než jeho cena. Pentest a test Deep zahrnují jeden bezplatný opakovaný test do {days} dnů.",
+      "text": "Jedna pevná cena za test, bez DPH. Test nikdy nestojí víc než jeho cena.",
       "featured": "dobrá první volba",
       "from": "od",
       "exVat": "bez DPH",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Nežádali jste o to? Zavřete tuto stránku a napište na {abuse}: dokud nestisknete tlačítko, nic se nestane."
   },
   "packages": {
-    "retestLine": "Jeden bezplatný opakovaný test stejné domény, spuštěný do {days} dnů po dokončení testu",
     "from": "od {price}",
     "testLabel": "{test}: {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Celý roj agentů, bez změny dat na webu",
         "1": "Ověřené nálezy: každé vysoké a kritické tvrzení je zopakováno, než se dostane do zprávy",
-        "2": "Zapečetěná závěrečná zpráva",
-        "3": "Jeden bezplatný opakovaný test stejné domény, spuštěný do {days} dnů po dokončení testu"
+        "2": "Zapečetěná závěrečná zpráva"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Vše z balíčku Pentest",
         "1": "Důkaz dopadu: agenti smějí měnit objekty, které sami vytvoří, a vrátit je zpět",
         "2": "Jen s vaším výslovným souhlasem s testy, které mění data",
-        "3": "Člověk z našeho týmu zkontroluje každý nález, než vám zprávu uvolníme, i u opakovaného testu",
-        "4": "S uvolněnou zprávou odkaz pro naplánování hovoru s námi",
-        "5": "Jeden bezplatný opakovaný test stejné domény, spuštěný do {days} dnů po dokončení testu"
+        "3": "Odborník z našeho týmu zkontroluje každý nález, než vám zprávu uvolníme",
+        "4": "S uvolněnou zprávou odkaz pro naplánování hovoru s námi"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Zpráva uvolněna po kontrole: {host}",
       "title": "Vaše zpráva je uvolněna",
-      "reviewed": "Člověk z našeho týmu zkontroloval nálezy {retest, select, yes {bezplatného opakovaného testu vašeho {name} pro {host}} other {vašeho {name} pro {host}}} a zapečetěná zpráva je vám nyní k dispozici.",
+      "reviewed": "Odborník z našeho týmu zkontroloval nálezy vašeho {name} pro {host} a zapečetěná zpráva je vám nyní k dispozici.",
       "code": "Kód platný 48 hodin k jejímu otevření přijde v samostatném e-mailu \"Zapečetěná zpráva pro {host} je připravena\". Zprávu otevřete v prohlížeči pomocí hesla ke zprávám.",
       "call": "Chcete-li zprávu projít s námi, naplánujte si hovor o této zprávě: použijte tlačítko níže nebo napište na {support} s předmětem \"{subject}\".",
       "cta": "Naplánovat hovor o této zprávě"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Odborná kontrola {host} zahájena",
-      "body": "{retest, select, yes {Bezplatný opakovaný test vašeho {name} pro {host}} other {Váš {name} pro {host}}} je dokončen a jeho zpráva je zapečetěna vaším klíčem ke zprávám. Člověk z našeho týmu nyní kontroluje nálezy, než vám bude zpráva uvolněna. Po uvolnění dostanete zprávu s kódem k otevření."
+      "body": "Váš {name} pro {host} je dokončen a jeho zpráva je zapečetěna vaším klíčem ke zprávám. Odborník z našeho týmu nyní kontroluje nálezy, než vám bude zpráva uvolněna. Po uvolnění dostanete zprávu s kódem k otevření."
     },
     "deepReviewReleased": {
       "title": "Zpráva uvolněna po kontrole: {host}",
-      "body": "Člověk z našeho týmu zkontroloval nálezy {retest, select, yes {bezplatného opakovaného testu vašeho {name} pro {host}} other {vašeho {name} pro {host}}} a zpráva je vám uvolněna. Kód k jejímu otevření přijde e-mailem. Chcete-li zprávu projít s námi, naplánujte si hovor ze stránky testu."
-    },
-    "retestQueued": {
-      "title": "Opakovaný test ve frontě",
-      "body": "Váš bezplatný opakovaný test {host} je ve frontě. {queue} Jde o opakovaný test zahrnutý ve vašem {name}{hasDay, select, yes {, dokončeném {day}} other {}}, takže se nic neblokuje ani neúčtuje. Až test začne, dáme vám vědět."
+      "body": "Odborník z našeho týmu zkontroloval nálezy vašeho {name} pro {host} a zpráva je vám uvolněna. Kód k jejímu otevření přijde e-mailem. Chcete-li zprávu projít s námi, naplánujte si hovor ze stránky testu."
     },
     "walletActionTopup": {
       "title": "Zůstatek navýšen",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Vyžádáno zrušení pro {host}",
-      "body": "Worker dostal pokyn zastavit a opakovaný test skončí, jakmile to potvrdí, nejpozději do deseti minut. Opakovaný test je zdarma, takže se nic neúčtuje."
+      "body": "Worker dostal pokyn zastavit a test skončí, jakmile to potvrdí, nejpozději do deseti minut. Za tento test se nic neúčtuje."
     },
     "runHold": {
       "title": "Váš test {host} je pozastaven ke kontrole",

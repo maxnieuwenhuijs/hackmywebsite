@@ -130,7 +130,7 @@ export default async function DashboardPage() {
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-slate-900">{run.host}</p>
                     <p className="mt-1 text-xs text-slate-500">
-                      {packageLabel(tAll, run.tier)} · {run.retestOfRunId ? t("freeRetest") : f.eur(run.customerBudgetCents)} · {t("briefings", { count: briefingCount(run.customerBudgetCents) })}
+                      {packageLabel(tAll, run.tier)} · {run.retestOfRunId ? tAll("portal.run.stats.free") : f.eur(run.customerBudgetCents)} · {t("briefings", { count: briefingCount(run.customerBudgetCents) })}
                     </p>
                   </div>
                   <span className={`rounded-[2px] border px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] ${statusTone(run.status)}`}>

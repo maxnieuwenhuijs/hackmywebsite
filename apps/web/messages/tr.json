@@ -718,7 +718,6 @@
       "empty": "Henüz test yok",
       "emptyBody": "Bir alan adını doğrulayın, ardından Hızlı tarama, Pentest veya Deep test seçin. Test bakiyenizden başlar ya da ücretini ödeme sırasında ödersiniz.",
       "choosePackage": "Bir paket seçin",
-      "freeRetest": "ücretsiz yeniden test",
       "briefings": "{count, plural, one {# bilgilendirme} other {# bilgilendirme}}",
       "notifications": "Bildirimler",
       "all": "Tümü",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Tamamlandı",
-          "text": "48 saatlik bir teslim kodunu e-postayla göndeririz. Bir Deep testin raporu, ekibimizden biri bulgularını inceledikten sonra yayınlanır."
+          "text": "48 saatlik bir teslim kodunu e-postayla göndeririz. Bir Deep testin raporu, ekibimizden bir uzman bulgularını inceledikten sonra yayınlanır."
         }
       },
       "empty": "Henüz test yok",
@@ -779,7 +778,6 @@
         "status": "Durum",
         "started": "Başlangıç"
       },
-      "freeRetest": "ücretsiz yeniden test",
       "notStarted": "başlamadı"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Bakiyeniz: {amount} kullanılabilir",
       "packageNote1": "Hızlı tarama siteyi haritalar ve yalnızca okuma istekleriyle kontrol eder. Pentest, veri değiştirmeden tüm ekibi çalıştırır. Deep test, yalnızca açık onayınızla, kendi oluşturduğu nesneleri değiştirerek etkiyi de kanıtlayabilir. Fiyatlara KDV dahil değildir; KDV uygulandığında Stripe bunu ödeme sırasında ekler.",
       "packageNote2": "Tamamlanan bir test fiyatına, temiz bir sonuç en fazla €50 tutarına mal olur. Erken biten veya sizin durdurduğunuz bir test, fiyatı aşmamak üzere yapılan iş kadar tutar. Bir testin kullanmadığı tutar, o bakiye geçerli olduğu sürece bakiyenizde kalır. Tarihler cüzdan sayfasında gösterilir.",
-      "packageNote3": "Pentest ve Deep test, aynı alan adının aynı pakette bir ücretsiz yeniden testini içerir; bu test, tamamlanan testin sayfasından, tamamlandıktan sonraki {days} gün içinde başlatılır. Yeniden test hiçbir şey bloke etmez ve hiçbir ücrete mal olmaz.",
       "usually": "Başladıktan sonra genellikle {typical}",
       "quote": "Teklif isteyin",
       "fifo": "Testler ilk gelen ilk başlar mantığıyla işlenir.",
@@ -897,48 +894,11 @@
         "chipAhead": "Çalıştırmadan sonra",
         "chipWaiting": "İncelemede",
         "chipReleased": "Yayımlandı",
-        "ahead": "Bu Deep testi bir raporla bittiğinde, ekibimizden biri rapor size yayımlanmadan önce her bulguyu inceler. Rapor yayımlandığında size bir mesaj gelir.",
-        "waiting": "Ekibimizden biri, rapor size yayımlanmadan önce bu Deep testinin bulgularını inceliyor. Rapor yayımlandığında, açmanız için gereken kodla birlikte size bir mesaj gelir.",
-        "releasedOn": "Ekibimizden biri bu Deep testinin bulgularını inceledi ve raporu {date} tarihinde yayımladı. Raporu bizimle birlikte gözden geçirmek ister misiniz?",
-        "released": "Ekibimizden biri bu Deep testinin bulgularını inceledi ve raporu yayımladı. Raporu bizimle birlikte gözden geçirmek ister misiniz?",
+        "ahead": "Bu Deep testi bir raporla bittiğinde, ekibimizden bir uzman rapor size yayımlanmadan önce her bulguyu inceler. Rapor yayımlandığında size bir mesaj gelir.",
+        "waiting": "Ekibimizden bir uzman, rapor size yayımlanmadan önce bu Deep testinin bulgularını inceliyor. Rapor yayımlandığında, açmanız için gereken kodla birlikte size bir mesaj gelir.",
+        "releasedOn": "Ekibimizden bir uzman bu Deep testinin bulgularını inceledi ve raporu {date} tarihinde yayımladı. Raporu bizimle birlikte gözden geçirmek ister misiniz?",
+        "released": "Ekibimizden bir uzman bu Deep testinin bulgularını inceledi ve raporu yayımladı. Raporu bizimle birlikte gözden geçirmek ister misiniz?",
         "call": "Bu rapor hakkında görüşme planlayın"
-      },
-      "retest": {
-        "title": "Ücretsiz yeniden test",
-        "chipIncluded": "Dahil",
-        "chipUsed": "Kullanıldı",
-        "chipExpired": "Süresi doldu",
-        "moment": "{day}, {time} UTC",
-        "test": "test",
-        "of": "Bu, {host} için yaptığınız {test} işleminin ücretsiz yeniden testidir. İptal edilse veya erken bitse bile bunun için hiçbir tutar bloke edilmez veya tahsil edilmez ve bu, o testin tek yeniden testidir.",
-        "ofCompleted": "Bu, {host} için yaptığınız ve {date} tarihinde tamamlanan {test} işleminin ücretsiz yeniden testidir. İptal edilse veya erken bitse bile bunun için hiçbir tutar bloke edilmez veya tahsil edilmez ve bu, o testin tek yeniden testidir.",
-        "openOriginal": "Yeniden test edilen testi açın",
-        "used": "Bu testin tek ücretsiz yeniden testi {date} tarihinde başlatıldı. İptal edilse veya erken bitse bile bir testin tek bir yeniden testi vardır.",
-        "openRetest": "Yeniden testi açın",
-        "expired": "Bu testin ücretsiz yeniden testi {until} tarihine kadar başlatılabiliyordu. {host} için yeni bir test, paketinin fiyatıyla Yeni değerlendirme bölümünden başlar.",
-        "available": "Bu {test} ile bir ücretsiz yeniden test dahildir: aynı paket {host} üzerinde bir kez daha, örneğin düzeltmelerinizi kontrol etmek için. Hiçbir tutar bloke edilmez ve tahsil edilmez. {until} tarihinden önce başlatın. Alan adının geçerli bir sahiplik kanıtı ve yeniden yetkilendirmeniz gerekir ve bu, bu testin tek yeniden testidir.",
-        "blockedDomain": "Yeniden testi başlatmak için {host} alan adını tekrar doğrulayın: alan adının sahiplik kanıtı şu anda geçerli değil.",
-        "verifyDomain": "Alan adı doğrulayın",
-        "blockedKey": "Yeniden testi başlatmak için bir rapor parolası belirleyin: raporu sizin anahtarınızla mühürlenir.",
-        "setPassphrase": "Parola belirleyin",
-        "start": "Ücretsiz yeniden testi başlatın",
-        "errors": {
-          "consent": "Yeniden testi başlatmak için yetkilendirme kutusunu işaretleyin.",
-          "consent-deep": "Bir Deep yeniden testi, veriyi değiştiren testler için açık onayınızı gerektirir. İkinci kutuyu da işaretleyin.",
-          "statement": "Bu sayfa açıkken yetkilendirme metni güncellendi. Metni tekrar okuyup onaylayın.",
-          "rate": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
-          "expired": "Bu testin ücretsiz yeniden testi için verilen süre doldu.",
-          "not-included": "Bu testin ücretsiz yeniden testi yok.",
-          "not-complete": "Ücretsiz yeniden test, bu test tamamlandığında başlayabilir.",
-          "domain": "Bu testin alan adı artık hesabınızda doğrulanmış değil. Önce alan adını tekrar doğrulayın.",
-          "domain-expired": "Bu alan adının sahiplik kanıtının süresi doldu. Önce alan adını tekrar doğrulayın.",
-          "hold": "Bu hesap inceleniyor. İnceleme kapanana kadar yeniden test başlatamazsınız.",
-          "hold-domain": "Bu alan adı inceleniyor. İnceleme kapanana kadar bu alan adı için yeniden test başlatamazsınız.",
-          "key": "Önce bir rapor parolası belirleyin. Nihai rapor bu parolaya göre mühürlenir.",
-          "deletion": "Hesabınızın silinmesi planlandığı için yeniden test başlatılamaz. Önce Hesap sayfanızda silme işlemini iptal edin.",
-          "failed": "Yeniden test sıraya alınamadı ve hâlâ kullanılabilir. Tekrar deneyin.",
-          "unknown": "Yeniden test başlatılamadı. Sayfayı kontrol edip tekrar deneyin."
-        }
       },
       "stopSentence": {
         "hold": "Bu çalıştırma, kötüye kullanım ekibimizin incelemesi için duraklatılıyor. Tarayıcıya durması söylenir ve çalıştırma, inceleme kapanana kadar sırada bekler. Yarıda kalan deneme için ücret alınmaz.",
@@ -947,16 +907,16 @@
         "other": "Durdurma istendi. Çalışana durması söylendi ve çalıştırma on dakika içinde sona erer."
       },
       "status": {
-        "heldRetest": "Bu yeniden test, kötüye kullanım ekibimizin incelemesi için duraklatıldı. Beklerken ücret alınmaz.",
+        "heldRetest": "Bu çalıştırma, kötüye kullanım ekibimizin incelemesi için duraklatıldı. Beklerken ücret alınmaz.",
         "held": "Bu çalıştırma, kötüye kullanım ekibimizin incelemesi için duraklatıldı. Bloke edilen tutar korunur ve beklerken ücret alınmaz.",
         "queued": "Bir çalışan bekleniyor. Başladığında size bildirim gelir.",
         "queuedAgain": "Bir çalışan bekleniyor. Çalıştırma yarıda kesildi ve sırası geldiğinde baştan başlar.",
         "pending": "Bu çalıştırma, alan adı için yeni bir sahiplik kanıtı bekliyor. Alan adını tekrar doğruladığınızda sıradaki yerini geri alır.",
         "running": "Sürü çalışıyor. Test ilerledikçe ilerleme güncellemeleri aşağıda görünür.",
         "reporting": "Tarama bitti. Bulgular kanıtlarla karşılaştırılıyor, rapor yazılıp anahtarınızla mühürleniyor.",
-        "completeReview": "Nihai rapor mühürlendi. Ekibimizden biri, rapor size yayımlanmadan önce bulguları inceliyor ve rapor yayımlandığında size bir mesaj gelir.",
+        "completeReview": "Nihai rapor mühürlendi. Ekibimizden bir uzman, rapor size yayımlanmadan önce bulguları inceliyor ve rapor yayımlandığında size bir mesaj gelir.",
         "complete": "Nihai rapor mühürlendi. Raporu açmanız için bir kod ve bağlantı size e-postayla gönderildi.",
-        "partialReview": "Çalıştırma kısmi bir sonuçla erken bitti. Rapor test edilen kısmı kapsar ve mühürlendi. Ekibimizden biri, rapor size yayımlanmadan önce bulguları inceliyor ve rapor yayımlandığında size bir mesaj gelir.",
+        "partialReview": "Çalıştırma kısmi bir sonuçla erken bitti. Rapor test edilen kısmı kapsar ve mühürlendi. Ekibimizden bir uzman, rapor size yayımlanmadan önce bulguları inceliyor ve rapor yayımlandığında size bir mesaj gelir.",
         "partial": "Çalıştırma kısmi bir sonuçla erken bitti. Rapor test edilen kısmı kapsar. Rapor mühürlendi ve açmanız için bir kod ve bağlantı size e-postayla gönderildi.",
         "cancelledCharged": "Çalıştırma iptal edildi. Durdurmadan önce yapılan iş ücretlendirildi ve bloke edilen tutarın kalanı bakiyenize geri döndü.",
         "cancelled": "Çalıştırma iptal edildi. Hiçbir ücret alınmadı{back, select, yes { ve bloke edilen tutar bakiyenize geri döndü} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Yeni bir teslim kodu oluşturuldu. Eski kod artık çalışmıyor.",
         "reissueLimited": "Yeni kod oluşturulmadı: bu rapor için saat başına yeni kod sınırına ulaşıldı. Nihai rapor altındaki kart, bir sonrakinin ne zaman mümkün olduğunu gösterir.",
         "noReport": "Bu çalıştırmanın henüz mühürlenmiş bir raporu yok.",
-        "cancelDoneRetest": "Yeniden test başlamadan önce iptal edildi. Hiçbir ücret alınmadı.",
+        "cancelDoneRetest": "Değerlendirme başlamadan önce iptal edildi. Hiçbir ücret alınmadı.",
         "cancelDone": "Değerlendirme başlamadan önce iptal edildi. Hiçbir ücret alınmadı ve bloke edilen tutar bakiyenize geri döndü.",
         "cancelRequested": "Durdurma talebi çalışana iletiliyor. Çalıştırma, çalışan onayladığı anda, en geç on dakika içinde sona erer.",
         "stopped": "Değerlendirme durduruldu.",
@@ -997,11 +957,11 @@
         "mode": "{mode} modu",
         "price": "Fiyat",
         "free": "Ücretsiz",
-        "priceRetest": "önceki bir testle birlikte gelen yeniden test",
+        "priceRetest": "bloke edilen tutar yok",
         "priceHeld": "çalıştırma açıkken bloke edilir",
         "priceReleased": "bloke kaldırıldı",
         "charged": "Tahsil edilen",
-        "chargedRetest": "yeniden test için ücret alınmaz",
+        "chargedRetest": "bu çalıştırma için ücret alınmaz",
         "chargedNothing": "henüz bir şey yok",
         "chargedSoFar": "şu ana kadar kullanılan",
         "chargedFinal": "nihai tutar",
@@ -1057,12 +1017,12 @@
         "title": "Durdurmanız mı gerekiyor?",
         "first": "{kind, select, cancel {Durdurma istendi} hold {Bu çalıştırma inceleme için duraklatılıyor} stall {Tarayıcıya durup baştan başlaması söylendi} other {Bu çalıştırma durduruluyor}}{hasTime, select, yes { ({time})} other {}}.",
         "second": "Çalışan onayladığı anda{hasDeadline, select, yes {, en geç {deadline} itibarıyla} other {}} {back, select, yes {sıraya geri döner} other {sona erer}}.",
-        "waitingRetest": "Bu yeniden test başlamadı. İptal etmek ücretsizdir ve testin tek ücretsiz yeniden test hakkını kullanır.",
+        "waitingRetest": "Bu çalıştırma başlamadı. İptal etmek ücretsizdir.",
         "waiting": "Bu çalıştırma başlamadı. İptal etmek ücretsizdir ve bloke edilen tutarın tamamı bakiyenize geri döner.",
-        "workingRetest": "Çalışan on dakika içinde durur. Yeniden testi durdurmak ücretsizdir ve testin tek ücretsiz yeniden test hakkını kullanır.",
+        "workingRetest": "Çalışan on dakika içinde durur. Durdurmak ücretsizdir.",
         "working": "Çalışan on dakika içinde durur. Şu ana kadar yapılan iş ücretlendirilir (şu an {charged}) ve bloke edilen tutarın kalanı serbest bırakılır.",
         "confirmCancel": "Evet, bu değerlendirmeyi iptal et.",
-        "confirmRetest": "Evet, bu yeniden testi durdur.",
+        "confirmRetest": "Evet, bu değerlendirmeyi durdur.",
         "confirmStop": "Evet, bu değerlendirmeyi durdur ve yapılan işi ücretlendir.",
         "cancel": "Değerlendirmeyi iptal et",
         "stop": "Değerlendirmeyi durdur",
@@ -1119,7 +1079,7 @@
         "suppressed": "{to} adresine e-posta göndermiyoruz: bu adrese daha önce gönderilen e-postalar geri döndü veya reddedildi. Destek ekibiyle iletişime geçin.",
         "failed": "Kodu içeren e-posta {to} adresine gönderilemedi. Yeni bir kod isteyin. Bu durum devam ederse destek ekibiyle iletişime geçin."
       },
-      "review": "Rapor, rapor anahtarınızla mühürlendi. Rapor size yayımlanmadan önce ekibimizden biri bu Deep testinin bulgularını inceler. Rapor yayımlandığında, açmanız için gereken kodla birlikte size bir mesaj gelir.",
+      "review": "Rapor, rapor anahtarınızla mühürlendi. Rapor size yayımlanmadan önce ekibimizden bir uzman bu Deep testinin bulgularını inceler. Rapor yayımlandığında, açmanız için gereken kodla birlikte size bir mesaj gelir.",
       "sealed": "Rapor, rapor anahtarınızla mühürlendi. Portal yalnızca mühürlü dosyayı saklar ve onu açamaz.",
       "sealedToKey": "Mühürlendiği anahtar",
       "earlierKey": "Önceki bir anahtar. Bu rapor, o anahtarın parolasıyla açılır.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Ücreti ne kadar?",
-        "a": "Test başına tek bir sabit fiyat, KDV hariç: {prices}. {onRequest} testleri için fiyat talep üzerine verilir. Pentest ve Deep testleri, test bittikten sonra {days} gün içinde bir ücretsiz yeniden test içerir."
+        "a": "Test başına tek bir sabit fiyat, KDV hariç: {prices}. {onRequest} testleri için fiyat talep üzerine verilir."
       },
       "clean": {
         "q": "Hiçbir şey bulunmazsa ne olur?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Fiyatlar.",
-      "text": "Test başına tek bir sabit fiyat, KDV hariç. Bir test asla fiyatından fazlasına mal olmaz. Pentest ve Deep testleri {days} gün içinde bir ücretsiz yeniden test içerir.",
+      "text": "Test başına tek bir sabit fiyat, KDV hariç. Bir test asla fiyatından fazlasına mal olmaz.",
       "featured": "iyi bir ilk seçim",
       "from": "başlangıç",
       "exVat": "KDV hariç",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Bunu siz mi istemediniz? Bu sayfayı kapatın ve {abuse} adresine yazın: düğmeye basılana kadar hiçbir şey olmaz."
   },
   "packages": {
-    "retestLine": "Test tamamlandıktan sonra {days} gün içinde başlatılan, aynı alan adı için bir ücretsiz yeniden test",
     "from": "başlangıç: {price}",
     "testLabel": "{host} için {test}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Sitedeki verileri değiştirmeden tam ajan sürüsü",
         "1": "Doğrulanmış bulgular: her yüksek ve kritik iddia rapora girmeden önce yeniden üretilir",
-        "2": "Mühürlü son rapor",
-        "3": "Test tamamlandıktan sonra {days} gün içinde başlatılan, aynı alan adı için bir ücretsiz yeniden test"
+        "2": "Mühürlü son rapor"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Pentest içindeki her şey",
         "1": "Etki kanıtı: ajanlar yalnızca kendi oluşturdukları nesneleri değiştirebilir ve geri alır",
         "2": "Yalnızca veri değiştiren testler için açık onayınızla",
-        "3": "Rapor size sunulmadan önce ekibimizden bir kişi her bulguyu inceler, yeniden test için de",
-        "4": "Sunulan raporla birlikte, rapor hakkında bizimle görüşme planlamanız için bir bağlantı",
-        "5": "Test tamamlandıktan sonra {days} gün içinde başlatılan, aynı alan adı için bir ücretsiz yeniden test"
+        "3": "Rapor size sunulmadan önce ekibimizden bir uzman her bulguyu inceler",
+        "4": "Sunulan raporla birlikte, rapor hakkında bizimle görüşme planlamanız için bir bağlantı"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "İncelemeden sonra rapor yayımlandı: {host}",
       "title": "Raporunuz yayımlandı",
-      "reviewed": "Ekibimizden bir kişi {retest, select, yes {{host} için {name} testinizin ücretsiz yeniden testinin} other {{host} için {name} testinizin}} bulgularını inceledi ve mühürlü rapor artık size açıldı.",
+      "reviewed": "Ekibimizden bir uzman {host} için {name} testinizin bulgularını inceledi ve mühürlü rapor artık size açıldı.",
       "code": "Raporu açmak için 48 saat geçerli kod, \"{host} için mühürlü rapor hazır\" başlıklı ayrı bir e-postayla gelir. Raporu tarayıcınızda rapor parolanızla açarsınız.",
       "call": "Raporu bizimle birlikte gözden geçirmek için bu rapor hakkında bir görüşme planlayın: aşağıdaki düğmeyi kullanın veya \"{subject}\" konusuyla {support} adresine yazın.",
       "cta": "Bu rapor hakkında görüşme planla"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "{host} için uzman incelemesi başladı",
-      "body": "{retest, select, yes {{host} için {name} testinizin ücretsiz yeniden testi} other {{host} için {name} testiniz}} tamamlandı ve raporu rapor anahtarınızla mühürlendi. Ekibimizden bir kişi, rapor size açılmadan önce bulguları inceliyor. Rapor açıldığında, raporu açmanız için kodu içeren bir mesaj alırsınız."
+      "body": "{host} için {name} testiniz tamamlandı ve raporu rapor anahtarınızla mühürlendi. Ekibimizden bir uzman, rapor size açılmadan önce bulguları inceliyor. Rapor açıldığında, raporu açmanız için kodu içeren bir mesaj alırsınız."
     },
     "deepReviewReleased": {
       "title": "İncelemeden sonra rapor yayımlandı: {host}",
-      "body": "Ekibimizden bir kişi {retest, select, yes {{host} için {name} testinizin ücretsiz yeniden testinin} other {{host} için {name} testinizin}} bulgularını inceledi ve rapor size açıldı. Raporu açma kodu e-postayla gelir. Raporu bizimle birlikte gözden geçirmek için testin sayfasından bir görüşme planlayın."
-    },
-    "retestQueued": {
-      "title": "Yeniden test sıraya alındı",
-      "body": "{host} için ücretsiz yeniden testiniz sırada. {queue} Bu, {name} paketinize dahil olan yeniden testtir{hasDay, select, yes { ({day} tarihinde tamamlanan)} other {}}, bu yüzden hiçbir tutar bloke edilmez veya tahsil edilmez. Test başladığında sizi bilgilendiririz."
+      "body": "Ekibimizden bir uzman {host} için {name} testinizin bulgularını inceledi ve rapor size açıldı. Raporu açma kodu e-postayla gelir. Raporu bizimle birlikte gözden geçirmek için testin sayfasından bir görüşme planlayın."
     },
     "walletActionTopup": {
       "title": "Bakiye eklendi",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "{host} için iptal istendi",
-      "body": "Çalışana durması bildirildi ve yeniden test, çalışan onayladığı anda, en geç on dakika içinde sona erer. Yeniden test ücretsizdir, bu yüzden hiçbir şey tahsil edilmez."
+      "body": "Çalışana durması bildirildi ve çalıştırma, çalışan onayladığı anda, en geç on dakika içinde sona erer. Bu çalıştırma için hiçbir şey tahsil edilmez."
     },
     "runHold": {
       "title": "{host} değerlendirmeniz inceleme için duraklatıldı",

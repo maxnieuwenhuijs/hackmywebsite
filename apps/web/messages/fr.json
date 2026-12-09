@@ -718,7 +718,6 @@
       "empty": "Aucune évaluation pour l’instant",
       "emptyBody": "Vérifiez un domaine, puis choisissez une Analyse rapide, un Pentest ou un test Deep. Le test démarre avec votre solde, ou vous le payez au paiement.",
       "choosePackage": "Choisir une formule",
-      "freeRetest": "nouveau test gratuit",
       "briefings": "{count, plural, one {# point d’avancement} many {# points d’avancement} other {# points d’avancement}}",
       "notifications": "Notifications",
       "all": "Tout",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Terminé",
-          "text": "Nous envoyons par e-mail un code de remise valable 48 heures. Le rapport d’un test Deep n’est remis qu’après qu’une personne de notre équipe a relu ses constats."
+          "text": "Nous envoyons par e-mail un code de remise valable 48 heures. Le rapport d’un test Deep n’est remis qu’après qu’un expert de notre équipe a relu ses constats."
         }
       },
       "empty": "Aucune évaluation pour l’instant",
@@ -779,7 +778,6 @@
         "status": "Statut",
         "started": "Démarré"
       },
-      "freeRetest": "nouveau test gratuit",
       "notStarted": "pas démarré"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Votre solde : {amount} disponible",
       "packageNote1": "L’Analyse rapide cartographie le site et le vérifie avec des requêtes en lecture seule. Le Pentest déploie l’essaim complet sans modifier de données. Le test Deep peut aussi prouver un impact en modifiant des objets qu’il crée lui-même, uniquement avec votre consentement explicite. Les prix sont hors TVA ; lorsque la TVA s’applique, Stripe l’ajoute au paiement.",
       "packageNote2": "Un test terminé coûte son prix, un résultat sans problème au maximum 50 €. Un test qui se termine plus tôt ou que vous arrêtez coûte le travail effectué, jusqu’au prix. Ce qu’un test n’utilise pas reste sur votre solde tant que ce crédit est valable. La page Solde indique les dates.",
-      "packageNote3": "Un Pentest et un test Deep comprennent un nouveau test gratuit du même domaine dans la même formule, à lancer depuis la page du test terminé dans les {days} jours suivant sa fin. Le nouveau test ne réserve rien et ne coûte rien.",
       "usually": "Généralement {typical} une fois lancé",
       "quote": "Demander un devis",
       "fifo": "Les tests sont traités dans l’ordre d’arrivée.",
@@ -897,48 +894,11 @@
         "chipAhead": "Après le test",
         "chipWaiting": "En relecture",
         "chipReleased": "Remis",
-        "ahead": "Quand ce test Deep se termine avec un rapport, une personne de notre équipe relit chaque constat avant que le rapport ne vous soit remis. Vous recevez un message lors de la remise.",
-        "waiting": "Une personne de notre équipe relit les constats de ce test Deep avant que le rapport ne vous soit remis. Vous recevez un message lors de la remise du rapport, avec le code pour l’ouvrir.",
-        "releasedOn": "Une personne de notre équipe a relu les constats de ce test Deep et a remis le rapport le {date}. Souhaitez-vous le parcourir avec nous ?",
-        "released": "Une personne de notre équipe a relu les constats de ce test Deep et a remis le rapport. Souhaitez-vous le parcourir avec nous ?",
+        "ahead": "Quand ce test Deep se termine avec un rapport, un expert de notre équipe relit chaque constat avant que le rapport ne vous soit remis. Vous recevez un message lors de la remise.",
+        "waiting": "Un expert de notre équipe relit les constats de ce test Deep avant que le rapport ne vous soit remis. Vous recevez un message lors de la remise du rapport, avec le code pour l’ouvrir.",
+        "releasedOn": "Un expert de notre équipe a relu les constats de ce test Deep et a remis le rapport le {date}. Souhaitez-vous le parcourir avec nous ?",
+        "released": "Un expert de notre équipe a relu les constats de ce test Deep et a remis le rapport. Souhaitez-vous le parcourir avec nous ?",
         "call": "Planifier un appel sur ce rapport"
-      },
-      "retest": {
-        "title": "Nouveau test gratuit",
-        "chipIncluded": "Inclus",
-        "chipUsed": "Utilisé",
-        "chipExpired": "Expiré",
-        "moment": "{day} à {time} UTC",
-        "test": "test",
-        "of": "Ceci est le nouveau test gratuit de votre {test} de {host}. Rien n’est réservé ni prélevé pour lui, même s’il est annulé ou se termine plus tôt, et c’est l’unique nouveau test de ce test.",
-        "ofCompleted": "Ceci est le nouveau test gratuit de votre {test} de {host} terminé le {date}. Rien n’est réservé ni prélevé pour lui, même s’il est annulé ou se termine plus tôt, et c’est l’unique nouveau test de ce test.",
-        "openOriginal": "Ouvrir le test d’origine",
-        "used": "L’unique nouveau test gratuit de ce test a été lancé le {date}. Un test a un seul nouveau test, même s’il est annulé ou se termine plus tôt.",
-        "openRetest": "Ouvrir le nouveau test",
-        "expired": "Le nouveau test gratuit de ce test pouvait être lancé jusqu’au {until}. Un nouveau test de {host} se lance depuis Nouvelle évaluation, au prix de sa formule.",
-        "available": "Un nouveau test gratuit est inclus avec ce {test} : la même formule sur {host} une fois de plus, par exemple pour vérifier vos corrections. Rien n’est réservé et rien n’est prélevé. Lancez-le avant le {until}. Il nécessite à nouveau une preuve de propriété valide du domaine et votre autorisation, et c’est l’unique nouveau test de ce test.",
-        "blockedDomain": "Vérifiez à nouveau {host} pour lancer le nouveau test : la preuve de propriété du domaine n’est pas valide actuellement.",
-        "verifyDomain": "Vérifier un domaine",
-        "blockedKey": "Définissez une phrase secrète de rapport pour lancer le nouveau test : son rapport est scellé avec votre clé.",
-        "setPassphrase": "Définir une phrase secrète",
-        "start": "Lancer le nouveau test gratuit",
-        "errors": {
-          "consent": "Cochez la case d’autorisation pour lancer le nouveau test.",
-          "consent-deep": "Un nouveau test Deep nécessite votre consentement explicite pour les tests qui modifient des données. Cochez aussi la deuxième case.",
-          "statement": "Le texte d’autorisation a été mis à jour pendant que cette page était ouverte. Relisez-le et confirmez.",
-          "rate": "Trop de tentatives. Réessayez plus tard.",
-          "expired": "Le délai pour le nouveau test gratuit de ce test est écoulé.",
-          "not-included": "Ce test ne comprend pas de nouveau test gratuit.",
-          "not-complete": "Le nouveau test gratuit peut démarrer une fois ce test terminé.",
-          "domain": "Le domaine de ce test n’est plus vérifié dans votre compte. Vérifiez-le d’abord à nouveau.",
-          "domain-expired": "La preuve de propriété de ce domaine a expiré. Vérifiez d’abord à nouveau le domaine.",
-          "hold": "Ce compte est en cours d’examen. Vous ne pouvez pas lancer de nouveau test avant la clôture de l’examen.",
-          "hold-domain": "Ce domaine est en cours d’examen. Vous ne pouvez pas lancer de nouveau test pour lui avant la clôture de l’examen.",
-          "key": "Définissez d’abord une phrase secrète de rapport. Le rapport final est scellé avec elle.",
-          "deletion": "La suppression de votre compte est programmée, aucun nouveau test ne peut donc démarrer. Annulez d’abord la suppression sur votre page Compte.",
-          "failed": "Le nouveau test n’a pas pu être mis en file, et il reste disponible. Réessayez.",
-          "unknown": "Le nouveau test n’a pas pu démarrer. Vérifiez la page et réessayez."
-        }
       },
       "stopSentence": {
         "hold": "Ce test est suspendu pour un examen par notre service abus. Le scanner reçoit l’ordre de s’arrêter, et le test attend dans la file jusqu’à la clôture de l’examen. La tentative interrompue n’est pas facturée.",
@@ -947,16 +907,16 @@
         "other": "Un arrêt a été demandé. Le serveur de test reçoit l’ordre de s’arrêter et le test se termine dans les dix minutes."
       },
       "status": {
-        "heldRetest": "Ce nouveau test est suspendu pour un examen par notre service abus. Il n’est pas facturé pendant l’attente.",
+        "heldRetest": "Ce test est suspendu pour un examen par notre service abus. Il n’est pas facturé pendant l’attente.",
         "held": "Ce test est suspendu pour un examen par notre service abus. Il garde sa réservation et n’est pas facturé pendant l’attente.",
         "queued": "En attente d’un serveur de test. Vous recevrez une notification à son démarrage.",
         "queuedAgain": "En attente d’un serveur de test. Le test a été interrompu et redémarre depuis le début quand ce sera son tour.",
         "pending": "Ce test attend une nouvelle preuve de propriété de son domaine. Vérifiez à nouveau le domaine et il reprend sa place dans la file.",
         "running": "L’essaim est en action. Les points d’avancement apparaissent ci-dessous au fil du test.",
         "reporting": "L’analyse est terminée. Les constats sont vérifiés par rapport aux preuves, puis le rapport est rédigé et scellé avec votre clé.",
-        "completeReview": "Le rapport final est scellé. Une personne de notre équipe relit les constats avant que le rapport ne vous soit remis, et vous recevez un message lors de la remise.",
+        "completeReview": "Le rapport final est scellé. Un expert de notre équipe relit les constats avant que le rapport ne vous soit remis, et vous recevez un message lors de la remise.",
         "complete": "Le rapport final est scellé. Un code et un lien pour l’ouvrir vous ont été envoyés par e-mail.",
-        "partialReview": "Le test s’est terminé plus tôt avec un résultat partiel. Le rapport couvre ce qui a été testé et il est scellé. Une personne de notre équipe relit les constats avant que le rapport ne vous soit remis, et vous recevez un message lors de la remise.",
+        "partialReview": "Le test s’est terminé plus tôt avec un résultat partiel. Le rapport couvre ce qui a été testé et il est scellé. Un expert de notre équipe relit les constats avant que le rapport ne vous soit remis, et vous recevez un message lors de la remise.",
         "partial": "Le test s’est terminé plus tôt avec un résultat partiel. Le rapport couvre ce qui a été testé. Il est scellé, et un code et un lien pour l’ouvrir vous ont été envoyés par e-mail.",
         "cancelledCharged": "Le test a été annulé. Le travail effectué avant l’arrêt a été facturé et le reste de la réservation est revenu sur votre solde.",
         "cancelled": "Le test a été annulé. Rien n’a été facturé{back, select, yes { et la réservation est revenue sur votre solde} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Un nouveau code de remise a été créé. L’ancien code ne fonctionne plus.",
         "reissueLimited": "Aucun nouveau code n’a été créé : la limite de nouveaux codes par heure est atteinte pour ce rapport. La carte Rapport final indique quand le prochain sera possible.",
         "noReport": "Ce test n’a pas encore de rapport scellé.",
-        "cancelDoneRetest": "Le nouveau test a été annulé avant son démarrage. Rien n’a été facturé.",
+        "cancelDoneRetest": "L’évaluation a été annulée avant son démarrage. Rien n’a été facturé.",
         "cancelDone": "L’évaluation a été annulée avant son démarrage. Rien n’a été facturé et la réservation est revenue sur votre solde.",
         "cancelRequested": "L’arrêt est transmis au serveur de test. Le test se termine dès sa confirmation, au plus tard dans dix minutes.",
         "stopped": "L’évaluation est arrêtée.",
@@ -997,11 +957,11 @@
         "mode": "Mode {mode}",
         "price": "Prix",
         "free": "Gratuit",
-        "priceRetest": "nouveau test inclus avec un test précédent",
+        "priceRetest": "aucune réservation",
         "priceHeld": "réservé tant que le test est ouvert",
         "priceReleased": "réservation libérée",
         "charged": "Facturé",
-        "chargedRetest": "rien n’est facturé pour un nouveau test",
+        "chargedRetest": "rien n’est facturé pour ce test",
         "chargedNothing": "rien pour l’instant",
         "chargedSoFar": "utilisé jusqu’ici",
         "chargedFinal": "montant final",
@@ -1057,12 +1017,12 @@
         "title": "Besoin d’arrêter ?",
         "first": "{kind, select, cancel {Un arrêt a été demandé} hold {Ce test est suspendu pour un examen} stall {Le scanner a reçu l’ordre de s’arrêter et de recommencer} other {Ce test est en cours d’arrêt}}{hasTime, select, yes { à {time}} other {}}.",
         "second": "{back, select, yes {Il retourne dans la file} other {Il se termine}} dès que le serveur de test confirme{hasDeadline, select, yes {, au plus tard à {deadline}} other {}}.",
-        "waitingRetest": "Ce nouveau test n’a pas démarré. L’annuler ne coûte rien, et cela utilise l’unique nouveau test gratuit de son test.",
+        "waitingRetest": "Ce test n’a pas démarré. L’annuler ne coûte rien.",
         "waiting": "Ce test n’a pas démarré. L’annuler ne coûte rien et toute la réservation revient sur votre solde.",
-        "workingRetest": "Le serveur de test s’arrête dans les dix minutes. Arrêter le nouveau test ne coûte rien, et cela utilise l’unique nouveau test gratuit de son test.",
+        "workingRetest": "Le serveur de test s’arrête dans les dix minutes. L’arrêter ne coûte rien.",
         "working": "Le serveur de test s’arrête dans les dix minutes. Le travail effectué jusqu’ici est facturé ({charged} à cet instant) et le reste de la réservation est libéré.",
         "confirmCancel": "Oui, annuler cette évaluation.",
-        "confirmRetest": "Oui, arrêter ce nouveau test.",
+        "confirmRetest": "Oui, arrêter cette évaluation.",
         "confirmStop": "Oui, arrêter cette évaluation et facturer le travail effectué.",
         "cancel": "Annuler l’évaluation",
         "stop": "Arrêter l’évaluation",
@@ -1119,7 +1079,7 @@
         "suppressed": "Nous n’envoyons pas d’e-mails à {to} : des e-mails précédents à cette adresse ont été rejetés ou refusés. Contactez le support.",
         "failed": "L’e-mail avec le code n’a pas pu être envoyé à {to}. Demandez un nouveau code. Si cela se reproduit, contactez le support."
       },
-      "review": "Le rapport est scellé avec votre clé de rapport. Avant qu’il ne vous soit remis, une personne de notre équipe relit les constats de ce test Deep. Vous recevez un message avec le code pour ouvrir le rapport dès qu’il est remis.",
+      "review": "Le rapport est scellé avec votre clé de rapport. Avant qu’il ne vous soit remis, un expert de notre équipe relit les constats de ce test Deep. Vous recevez un message avec le code pour ouvrir le rapport dès qu’il est remis.",
       "sealed": "Le rapport est scellé avec votre clé de rapport. Le portail stocke uniquement le fichier scellé et ne peut pas l’ouvrir.",
       "sealedToKey": "Scellé avec la clé",
       "earlierKey": "Une clé précédente. Ce rapport s’ouvre avec la phrase secrète de cette clé.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Combien ça coûte ?",
-        "a": "Un prix fixe par test, hors TVA : {prices}. Les tests {onRequest} sont proposés sur devis. Un Pentest et un test Deep comprennent un nouveau test gratuit dans les {days} jours suivant la fin du test."
+        "a": "Un prix fixe par test, hors TVA : {prices}. Les tests {onRequest} sont proposés sur devis."
       },
       "clean": {
         "q": "Et si rien n’est trouvé ?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Tarifs.",
-      "text": "Un prix fixe par test, hors TVA. Un test ne coûte jamais plus que son prix. Un Pentest et un test Deep comprennent un nouveau test gratuit dans les {days} jours.",
+      "text": "Un prix fixe par test, hors TVA. Un test ne coûte jamais plus que son prix.",
       "featured": "bon premier choix",
       "from": "à partir de",
       "exVat": "hors TVA",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Vous ne l’avez pas demandé ? Fermez cette page et écrivez à {abuse} : rien ne se passe tant que le bouton n’est pas cliqué."
   },
   "packages": {
-    "retestLine": "Un nouveau test gratuit du même domaine, à lancer dans les {days} jours suivant la fin du test",
     "from": "à partir de {price}",
     "testLabel": "{test} de {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "L’essaim d’agents complet, sans modifier de données sur le site",
         "1": "Des constats vérifiés : chaque constat élevé ou critique est reproduit avant d’entrer dans le rapport",
-        "2": "Rapport final scellé",
-        "3": "Un nouveau test gratuit du même domaine, à lancer dans les {days} jours suivant la fin du test"
+        "2": "Rapport final scellé"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Tout ce que comprend le Pentest",
         "1": "Preuve d’impact : les agents peuvent modifier des objets qu’ils créent eux-mêmes, puis les rétablir",
         "2": "Uniquement avec votre consentement explicite pour les tests qui modifient des données",
-        "3": "Une personne de notre équipe relit chaque constat avant que le rapport ne vous soit remis, également pour le nouveau test",
-        "4": "Avec le rapport remis, un lien pour planifier un appel avec nous à son sujet",
-        "5": "Un nouveau test gratuit du même domaine, à lancer dans les {days} jours suivant la fin du test"
+        "3": "Un expert de notre équipe relit chaque constat avant que le rapport ne vous soit remis",
+        "4": "Avec le rapport remis, un lien pour planifier un appel avec nous à son sujet"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Rapport publié après revue : {host}",
       "title": "Votre rapport est disponible",
-      "reviewed": "Une personne de notre équipe a examiné les résultats {retest, select, yes {du nouveau test gratuit de votre {name} de {host}} other {de votre {name} de {host}}}, et le rapport scellé vous est désormais accessible.",
+      "reviewed": "Un expert de notre équipe a examiné les résultats de votre {name} de {host}, et le rapport scellé vous est désormais accessible.",
       "code": "Le code valable 48 heures pour l’ouvrir arrive dans un e-mail séparé, « Rapport scellé prêt pour {host} ». Vous ouvrez le rapport dans votre navigateur avec votre phrase secrète de rapport.",
       "call": "Pour parcourir le rapport avec nous, planifiez un appel à son sujet : utilisez le bouton ci-dessous, ou écrivez à {support} avec l’objet « {subject} ».",
       "cta": "Planifier un appel sur ce rapport"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Revue experte de {host} commencée",
-      "body": "{retest, select, yes {Le nouveau test gratuit de votre {name} de {host}} other {Votre {name} de {host}}} est terminé et son rapport est scellé avec votre clé de rapport. Une personne de notre équipe examine maintenant les résultats avant que le rapport vous soit transmis. Vous recevrez un message avec le code pour ouvrir le rapport dès sa publication."
+      "body": "Votre {name} de {host} est terminé et son rapport est scellé avec votre clé de rapport. Un expert de notre équipe examine maintenant les résultats avant que le rapport vous soit transmis. Vous recevrez un message avec le code pour ouvrir le rapport dès sa publication."
     },
     "deepReviewReleased": {
       "title": "Rapport publié après revue : {host}",
-      "body": "Une personne de notre équipe a examiné les résultats {retest, select, yes {du nouveau test gratuit de votre {name} de {host}} other {de votre {name} de {host}}}, et le rapport vous est transmis. Le code pour l’ouvrir arrive par e-mail. Pour parcourir le rapport avec nous, planifiez un appel depuis la page du test."
-    },
-    "retestQueued": {
-      "title": "Nouveau test en file d’attente",
-      "body": "Votre nouveau test gratuit de {host} est en file d’attente. {queue} C’est le nouveau test inclus avec votre {name}{hasDay, select, yes { terminé le {day}} other {}}, donc rien n’est réservé ni prélevé. Nous vous prévenons quand le test démarre."
+      "body": "Un expert de notre équipe a examiné les résultats de votre {name} de {host}, et le rapport vous est transmis. Le code pour l’ouvrir arrive par e-mail. Pour parcourir le rapport avec nous, planifiez un appel depuis la page du test."
     },
     "walletActionTopup": {
       "title": "Solde rechargé",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Annulation demandée pour {host}",
-      "body": "Le worker a reçu l’ordre de s’arrêter, et le nouveau test se termine dès sa confirmation, au plus tard dans dix minutes. Le nouveau test est gratuit, donc rien n’est facturé."
+      "body": "Le worker a reçu l’ordre de s’arrêter, et le test se termine dès sa confirmation, au plus tard dans dix minutes. Rien n’est facturé pour ce test."
     },
     "runHold": {
       "title": "Votre évaluation de {host} est suspendue pour une revue",

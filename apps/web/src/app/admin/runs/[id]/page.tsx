@@ -173,30 +173,31 @@ export default async function AdminRunDossierPage({
             ["Depth", `${run.tier} (${run.mode.toLowerCase()})`],
             ["Budget cap", run.retestOf ? `Free retest: nothing held or charged. The swarm's cap is that of the test it retests, ${formatEur(run.budgetCents)}.` : formatEur(run.budgetCents)],
             [open ? "Used so far" : "Charged", formatEur(run.chargedCents)],
-            [
-              "Retest",
-              run.retestOf ? (
-                <span key="retest-of" data-retest-of={run.retestOf.runId}>
-                  Free retest of{" "}
-                  <Link className="text-blue-700 hover:underline" href={`/admin/runs/${run.retestOf.runId}`}>
-                    run {run.retestOf.runId}
-                  </Link>{" "}
-                  ({run.retestOf.status.toLowerCase()}, finished {utc(run.retestOf.finishedAt)})
-                </span>
-              ) : run.retest ? (
-                <span key="retest" data-retest-link={run.retest.runId}>
-                  Its free retest is{" "}
-                  <Link className="text-blue-700 hover:underline" href={`/admin/runs/${run.retest.runId}`}>
-                    run {run.retest.runId}
-                  </Link>{" "}
-                  ({run.retest.status.toLowerCase()}, queued {utc(run.retest.queuedAt)})
-                </span>
-              ) : run.retestUntil ? (
-                `Not used. The customer can start the free retest until ${utc(run.retestUntil)}.`
-              ) : (
-                "none"
-              ),
-            ],
+            // The free retest ended on 9 December 2026 (src/lib/retests.ts). The row stays for the runs it links.
+            ...(run.retestOf || run.retest
+              ? [
+                  [
+                    "Retest",
+                    run.retestOf ? (
+                      <span key="retest-of" data-retest-of={run.retestOf.runId}>
+                        Free retest of{" "}
+                        <Link className="text-blue-700 hover:underline" href={`/admin/runs/${run.retestOf.runId}`}>
+                          run {run.retestOf.runId}
+                        </Link>{" "}
+                        ({run.retestOf.status.toLowerCase()}, finished {utc(run.retestOf.finishedAt)})
+                      </span>
+                    ) : run.retest ? (
+                      <span key="retest" data-retest-link={run.retest.runId}>
+                        Its free retest is{" "}
+                        <Link className="text-blue-700 hover:underline" href={`/admin/runs/${run.retest.runId}`}>
+                          run {run.retest.runId}
+                        </Link>{" "}
+                        ({run.retest.status.toLowerCase()}, queued {utc(run.retest.queuedAt)})
+                      </span>
+                    ) : null,
+                  ] as [string, React.ReactNode],
+                ]
+              : []),
             ["Internal cost", `${formatEur(run.internalCostCents)} of ${formatEur(run.internalCapCents)}`],
             ["Queued", utc(run.queuedAt)],
             ["Started", utc(run.startedAt)],
@@ -251,7 +252,7 @@ export default async function AdminRunDossierPage({
         <div id="review">
           <Section
             title="Expert review"
-            hint="The report of a Deep test, and of its free retest, goes to the customer only after a member of staff with the Ops or Admin role has reviewed its findings and released it here."
+            hint="The report of a Deep test goes to the customer only after a member of staff with the Ops or Admin role has reviewed its findings and released it here."
           >
             {!review ? (
               <p className="text-sm text-slate-600" data-review="none">
@@ -260,7 +261,7 @@ export default async function AdminRunDossierPage({
             ) : review.status === "waiting" ? (
               <div className="space-y-4" data-review="waiting">
                 <p className="text-sm leading-6 text-slate-700">
-                  Waiting since {utc(review.waitingSince)}. The customer has been told that a person on our team reviews the findings, and the report is held: no
+                  Waiting since {utc(review.waitingSince)}. The customer has been told that an expert from our team reviews the findings, and the report is held: no
                   delivery code can be issued for it until it is released here.
                 </p>
                 {can("run.review") ? (

@@ -718,7 +718,6 @@
       "empty": "Még nincsenek vizsgálatok",
       "emptyBody": "Igazoljon egy domaint, majd válasszon Gyors szkennelést, Pentestet vagy Deep tesztet. A teszt az egyenlegéből indul, vagy a fizetési oldalon fizet érte.",
       "choosePackage": "Válasszon csomagot",
-      "freeRetest": "ingyenes újrateszt",
       "briefings": "{count, plural, one {# tájékoztatás} other {# tájékoztatás}}",
       "notifications": "Értesítések",
       "all": "Összes",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Kész",
-          "text": "E-mailben küldünk egy 48 órás átadási kódot. Egy Deep teszt jelentését azután adjuk ki, hogy csapatunk egy tagja átnézte a megállapításait."
+          "text": "E-mailben küldünk egy 48 órás átadási kódot. Egy Deep teszt jelentését azután adjuk ki, hogy csapatunk egyik szakértője átnézte a megállapításait."
         }
       },
       "empty": "Még nincsenek vizsgálatok",
@@ -779,7 +778,6 @@
         "status": "Állapot",
         "started": "Indult"
       },
-      "freeRetest": "ingyenes újrateszt",
       "notStarted": "nem indult el"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Az Ön egyenlege: {amount} elérhető",
       "packageNote1": "A Gyors szkennelés feltérképezi az oldalt, és csak olvasó kérésekkel ellenőrzi. A Pentest a teljes rajt futtatja adatmódosítás nélkül. A Deep teszt a hatást is bizonyíthatja az általa létrehozott objektumok módosításával, kizárólag az Ön kifejezett hozzájárulásával. Az árak áfa nélkül értendők; ahol áfa fizetendő, a Stripe a fizetéskor hozzáadja.",
       "packageNote2": "Egy befejezett teszt az árába kerül, tiszta eredmény esetén legfeljebb €50-ba. Egy korábban véget érő vagy Ön által leállított teszt az elvégzett munkába kerül, legfeljebb az árig. Amit egy futtatás nem használ fel, az egyenlegén marad, amíg az az egyenleg érvényes. A dátumokat a pénztárca oldal mutatja.",
-      "packageNote3": "A Pentest és a Deep teszt egy ingyenes újratesztet tartalmaz ugyanarra a domainre ugyanabban a csomagban, amelyet a befejezett teszt oldaláról indíthat a befejezés után {days} napon belül. Az újrateszt semmit sem zárol, és semmibe sem kerül.",
       "usually": "Az indulás után általában {typical}",
       "quote": "Ajánlatkérés",
       "fifo": "A futtatások érkezési sorrendben kerülnek feldolgozásra.",
@@ -897,48 +894,11 @@
         "chipAhead": "A futtatás után",
         "chipWaiting": "Ellenőrzés alatt",
         "chipReleased": "Kiadva",
-        "ahead": "Ha ez a Deep teszt jelentéssel zárul, csapatunk egy tagja minden megállapítást átnéz, mielőtt a jelentést kiadjuk Önnek. Üzenetet kap, amikor kiadtuk.",
-        "waiting": "Csapatunk egy tagja átnézi ennek a Deep tesztnek a megállapításait, mielőtt a jelentést kiadjuk Önnek. Üzenetet kap, amikor a jelentést kiadtuk, a megnyitásához szükséges kóddal együtt.",
-        "releasedOn": "Csapatunk egy tagja átnézte ennek a Deep tesztnek a megállapításait, és {date} napon kiadta a jelentést. Szeretné velünk együtt átnézni?",
-        "released": "Csapatunk egy tagja átnézte ennek a Deep tesztnek a megállapításait, és kiadta a jelentést. Szeretné velünk együtt átnézni?",
+        "ahead": "Ha ez a Deep teszt jelentéssel zárul, csapatunk egyik szakértője minden megállapítást átnéz, mielőtt a jelentést kiadjuk Önnek. Üzenetet kap, amikor kiadtuk.",
+        "waiting": "Csapatunk egyik szakértője átnézi ennek a Deep tesztnek a megállapításait, mielőtt a jelentést kiadjuk Önnek. Üzenetet kap, amikor a jelentést kiadtuk, a megnyitásához szükséges kóddal együtt.",
+        "releasedOn": "Csapatunk egyik szakértője átnézte ennek a Deep tesztnek a megállapításait, és {date} napon kiadta a jelentést. Szeretné velünk együtt átnézni?",
+        "released": "Csapatunk egyik szakértője átnézte ennek a Deep tesztnek a megállapításait, és kiadta a jelentést. Szeretné velünk együtt átnézni?",
         "call": "Hívás egyeztetése erről a jelentésről"
-      },
-      "retest": {
-        "title": "Ingyenes újrateszt",
-        "chipIncluded": "Benne van",
-        "chipUsed": "Felhasználva",
-        "chipExpired": "Lejárt",
-        "moment": "{day}, {time} UTC",
-        "test": "teszt",
-        "of": "Ez a(z) {host} oldalon végzett {test} ingyenes újratesztje. Semmit sem zárolunk és nem számolunk fel érte, akkor sem, ha törlik vagy korábban véget ér, és ez az adott teszt egyetlen újratesztje.",
-        "ofCompleted": "Ez a(z) {host} oldalon végzett, {date} napon befejeződött {test} ingyenes újratesztje. Semmit sem zárolunk és nem számolunk fel érte, akkor sem, ha törlik vagy korábban véget ér, és ez az adott teszt egyetlen újratesztje.",
-        "openOriginal": "Az eredeti teszt megnyitása",
-        "used": "Ennek a tesztnek az egyetlen ingyenes újratesztjét {date} napon indították el. Egy tesztnek egy újratesztje van, akkor is, ha törlik vagy korábban véget ér.",
-        "openRetest": "Újrateszt megnyitása",
-        "expired": "Ennek a tesztnek az ingyenes újratesztje eddig volt indítható: {until}. A(z) {host} új tesztje az Új vizsgálat oldalon indítható, a csomag árán.",
-        "available": "Ehhez a(z) {test} csomaghoz egy ingyenes újrateszt tartozik: ugyanaz a csomag még egyszer a(z) {host} oldalon, például a javításai ellenőrzésére. Semmit sem zárolunk és semmit sem számolunk fel. Indítsa el eddig: {until}. Ehhez újra érvényes tulajdonjogi igazolás és az Ön meghatalmazása szükséges, és ez a teszt egyetlen újratesztje.",
-        "blockedDomain": "Igazolja újra a(z) {host} domaint az újrateszt indításához: a domain tulajdonjogi igazolása most nem érvényes.",
-        "verifyDomain": "Domain igazolása",
-        "blockedKey": "Állítson be jelentésjelmondatot az újrateszt indításához: a jelentése az Ön kulcsával lesz lezárva.",
-        "setPassphrase": "Jelmondat beállítása",
-        "start": "Ingyenes újrateszt indítása",
-        "errors": {
-          "consent": "Jelölje be a meghatalmazás négyzetét az újrateszt indításához.",
-          "consent-deep": "Egy Deep újrateszthez kifejezett hozzájárulása szükséges az adatot módosító tesztekhez. Jelölje be a második négyzetet is.",
-          "statement": "A meghatalmazás szövege megváltozott, amíg ez az oldal nyitva volt. Olvassa el újra, és erősítse meg.",
-          "rate": "Túl sok próbálkozás. Próbálja újra később.",
-          "expired": "Ennek a tesztnek az ingyenes újratesztjére rendelkezésre álló napok lejártak.",
-          "not-included": "Ehhez a teszthez nem tartozik ingyenes újrateszt.",
-          "not-complete": "Az ingyenes újrateszt akkor indulhat, ha ez a teszt befejeződött.",
-          "domain": "Ennek a tesztnek a domainje már nincs igazolva a fiókjában. Először igazolja újra.",
-          "domain-expired": "Ennek a domainnek a tulajdonjogi igazolása lejárt. Először igazolja újra a domaint.",
-          "hold": "Ez a fiók ellenőrzés alatt áll. Az ellenőrzés lezárásáig nem indíthat újratesztet.",
-          "hold-domain": "Ez a domain ellenőrzés alatt áll. Az ellenőrzés lezárásáig nem indíthat hozzá újratesztet.",
-          "key": "Először állítson be jelentésjelmondatot. A végső jelentés azzal lesz lezárva.",
-          "deletion": "A fiókja törlésre van ütemezve, ezért nem indulhat újrateszt. Először vonja vissza a törlést a Fiók oldalon.",
-          "failed": "Az újratesztet nem sikerült sorba állítani, és továbbra is elérhető. Próbálja újra.",
-          "unknown": "Az újrateszt nem tudott elindulni. Ellenőrizze az oldalt, és próbálja újra."
-        }
       },
       "stopSentence": {
         "hold": "Ezt a futtatást a visszaélési csoportunk ellenőrzése miatt szüneteltetjük. A szkenner leállítási utasítást kap, és a futtatás a sorban vár, amíg az ellenőrzés le nem zárul. A megszakított kísérletért nem számolunk fel díjat.",
@@ -947,16 +907,16 @@
         "other": "Leállítást kértek. A feldolgozó leállítási utasítást kap, és a futtatás tíz percen belül véget ér."
       },
       "status": {
-        "heldRetest": "Ez az újrateszt a visszaélési csoportunk ellenőrzése miatt szünetel. Várakozás közben nem számolunk fel díjat.",
+        "heldRetest": "Ez a futtatás a visszaélési csoportunk ellenőrzése miatt szünetel. Várakozás közben nem számolunk fel díjat.",
         "held": "Ez a futtatás a visszaélési csoportunk ellenőrzése miatt szünetel. Megtartja a zárolt összeget, és várakozás közben nem számolunk fel díjat.",
         "queued": "Feldolgozóra vár. Értesítést kap, amikor elindul.",
         "queuedAgain": "Feldolgozóra vár. A futtatás megszakadt, és amikor sorra kerül, az elejétől újraindul.",
         "pending": "Ez a futtatás a domainje új tulajdonjogi igazolására vár. Igazolja újra a domaint, és visszakapja a helyét a sorban.",
         "running": "A raj dolgozik. Az állapotjelentések alább jelennek meg a teszt előrehaladtával.",
         "reporting": "A szkennelés kész. A megállapításokat a bizonyítékokhoz mérjük, a jelentést megírjuk, és az Ön kulcsával lezárjuk.",
-        "completeReview": "A végső jelentés le van zárva. Csapatunk egy tagja átnézi a megállapításokat, mielőtt a jelentést kiadjuk Önnek, és üzenetet kap, amikor kiadtuk.",
+        "completeReview": "A végső jelentés le van zárva. Csapatunk egyik szakértője átnézi a megállapításokat, mielőtt a jelentést kiadjuk Önnek, és üzenetet kap, amikor kiadtuk.",
         "complete": "A végső jelentés le van zárva. A megnyitásához szükséges kódot és linket e-mailben elküldtük.",
-        "partialReview": "A futtatás korábban, részleges eredménnyel ért véget. A jelentés a tesztelt részeket tartalmazza, és le van zárva. Csapatunk egy tagja átnézi a megállapításokat, mielőtt a jelentést kiadjuk Önnek, és üzenetet kap, amikor kiadtuk.",
+        "partialReview": "A futtatás korábban, részleges eredménnyel ért véget. A jelentés a tesztelt részeket tartalmazza, és le van zárva. Csapatunk egyik szakértője átnézi a megállapításokat, mielőtt a jelentést kiadjuk Önnek, és üzenetet kap, amikor kiadtuk.",
         "partial": "A futtatás korábban, részleges eredménnyel ért véget. A jelentés a tesztelt részeket tartalmazza. Le van zárva, és a megnyitásához szükséges kódot és linket e-mailben elküldtük.",
         "cancelledCharged": "A futtatást törölték. A leállítás előtt elvégzett munkát felszámoltuk, a zárolt összeg többi része visszakerült az egyenlegére.",
         "cancelled": "A futtatást törölték. Semmit sem számoltunk fel{back, select, yes {, és a zárolt összeg visszakerült az egyenlegére} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Új átadási kódot hoztunk létre. A régi kód már nem működik.",
         "reissueLimited": "Nem jött létre új kód: ennél a jelentésnél elérte az óránkénti új kódok korlátját. A Végső jelentés alatti kártya mutatja, mikor kérhet legközelebb.",
         "noReport": "Ennek a futtatásnak még nincs lezárt jelentése.",
-        "cancelDoneRetest": "Az újratesztet az indulás előtt törölték. Semmit sem számoltunk fel.",
+        "cancelDoneRetest": "A vizsgálatot az indulás előtt törölték. Semmit sem számoltunk fel.",
         "cancelDone": "A vizsgálatot az indulás előtt törölték. Semmit sem számoltunk fel, és a zárolt összeg visszakerült az egyenlegére.",
         "cancelRequested": "A leállítási kérés úton van a feldolgozóhoz. A futtatás véget ér, amint megerősíti, legkésőbb tíz percen belül.",
         "stopped": "A vizsgálat leállt.",
@@ -997,11 +957,11 @@
         "mode": "{mode} mód",
         "price": "Ár",
         "free": "Ingyenes",
-        "priceRetest": "egy korábbi teszthez tartozó újrateszt",
+        "priceRetest": "nincs zárolt összeg",
         "priceHeld": "zárolva, amíg a futtatás nyitva van",
         "priceReleased": "zárolás feloldva",
         "charged": "Felszámolva",
-        "chargedRetest": "újratesztért nem számolunk fel díjat",
+        "chargedRetest": "ezért a futtatásért nem számolunk fel díjat",
         "chargedNothing": "még semmi",
         "chargedSoFar": "eddig felhasználva",
         "chargedFinal": "végleges összeg",
@@ -1057,12 +1017,12 @@
         "title": "Le kell állítania?",
         "first": "{kind, select, cancel {Leállítást kértek} hold {Ezt a futtatást ellenőrzés miatt szüneteltetjük} stall {A szkenner utasítást kapott a leállásra és az újrakezdésre} other {Ez a futtatás leáll}}{hasTime, select, yes { ekkor: {time}} other {}}.",
         "second": "{back, select, yes {Visszakerül a sorba} other {Véget ér}}, amint a feldolgozó megerősíti{hasDeadline, select, yes {, legkésőbb ekkor: {deadline}} other {}}.",
-        "waitingRetest": "Ez az újrateszt még nem indult el. A törlése semmibe sem kerül, és felhasználja a teszt egyetlen ingyenes újratesztjét.",
+        "waitingRetest": "Ez a futtatás még nem indult el. A törlése semmibe sem kerül.",
         "waiting": "Ez a futtatás még nem indult el. A törlése semmibe sem kerül, és a teljes zárolt összeg visszakerül az egyenlegére.",
-        "workingRetest": "A feldolgozó tíz percen belül leáll. Az újrateszt leállítása semmibe sem kerül, és felhasználja a teszt egyetlen ingyenes újratesztjét.",
+        "workingRetest": "A feldolgozó tíz percen belül leáll. A leállítás semmibe sem kerül.",
         "working": "A feldolgozó tíz percen belül leáll. Az eddig elvégzett munkát felszámoljuk (jelenleg {charged}), a zárolt összeg többi részét pedig feloldjuk.",
         "confirmCancel": "Igen, törlöm ezt a vizsgálatot.",
-        "confirmRetest": "Igen, leállítom ezt az újratesztet.",
+        "confirmRetest": "Igen, leállítom ezt a vizsgálatot.",
         "confirmStop": "Igen, leállítom ezt a vizsgálatot, és az elvégzett munkát felszámolják.",
         "cancel": "Vizsgálat törlése",
         "stop": "Vizsgálat leállítása",
@@ -1119,7 +1079,7 @@
         "suppressed": "Ide nem küldünk levelet: {to}. A korábbi levelek erre a címre visszapattantak, vagy elutasították őket. Forduljon az ügyfélszolgálathoz.",
         "failed": "A kódot tartalmazó levelet nem sikerült elküldeni ide: {to}. Kérjen új kódot. Ha ez ismétlődik, forduljon az ügyfélszolgálathoz."
       },
-      "review": "A jelentés az Ön jelentéskulcsával van lezárva. Mielőtt kiadjuk Önnek, csapatunk egy tagja átnézi ennek a Deep tesztnek a megállapításait. Amikor kiadtuk, üzenetet kap a jelentés megnyitásához szükséges kóddal.",
+      "review": "A jelentés az Ön jelentéskulcsával van lezárva. Mielőtt kiadjuk Önnek, csapatunk egyik szakértője átnézi ennek a Deep tesztnek a megállapításait. Amikor kiadtuk, üzenetet kap a jelentés megnyitásához szükséges kóddal.",
       "sealed": "A jelentés az Ön jelentéskulcsával van lezárva. A portál csak a lezárt fájlt tárolja, és nem tudja megnyitni.",
       "sealedToKey": "Lezárva ezzel a kulccsal",
       "earlierKey": "Egy korábbi kulcs. Ez a jelentés az ahhoz a kulcshoz tartozó jelmondattal nyílik meg.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Mennyibe kerül?",
-        "a": "Tesztenként egy fix ár, áfa nélkül: {prices}. A(z) {onRequest} tesztek ára egyedi ajánlat alapján. A Pentest és a Deep teszt egy ingyenes újratesztet tartalmaz a teszt befejezése után {days} napon belül."
+        "a": "Tesztenként egy fix ár, áfa nélkül: {prices}. A(z) {onRequest} tesztek ára egyedi ajánlat alapján."
       },
       "clean": {
         "q": "Mi van, ha semmit sem találnak?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Árak.",
-      "text": "Tesztenként egy fix ár, áfa nélkül. Egy teszt soha nem kerül többe az áránál. A Pentest és a Deep teszt {days} napon belül egy ingyenes újratesztet tartalmaz.",
+      "text": "Tesztenként egy fix ár, áfa nélkül. Egy teszt soha nem kerül többe az áránál.",
       "featured": "jó első választás",
       "from": "már",
       "exVat": "áfa nélkül",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Nem Ön kérte? Zárja be ezt az oldalt, és írjon a {abuse} címre: semmi sem történik, amíg nem nyomja meg a gombot."
   },
   "packages": {
-    "retestLine": "Egy ingyenes újrateszt ugyanarra a domainre, a teszt befejezése után {days} napon belül indítva",
     "from": "{price}-tól",
     "testLabel": "{test}: {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "A teljes ügynökraj, az oldalon lévő adatok módosítása nélkül",
         "1": "Igazolt eredmények: minden magas és kritikus súlyosságú megállapítást reprodukálunk, mielőtt a jelentésbe kerül",
-        "2": "Lezárt végső jelentés",
-        "3": "Egy ingyenes újrateszt ugyanarra a domainre, a teszt befejezése után {days} napon belül indítva"
+        "2": "Lezárt végső jelentés"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Minden, ami a Pentestben benne van",
         "1": "A hatás bizonyítása: az ügynökök módosíthatják az általuk létrehozott objektumokat, majd visszaállítják őket",
         "2": "Csak az Ön kifejezett hozzájárulásával az adatot módosító tesztekhez",
-        "3": "Csapatunk egy tagja minden megállapítást átnéz, mielőtt a jelentést kiadjuk Önnek, az újratesztnél is",
-        "4": "A kiadott jelentéssel együtt egy link, amellyel egyeztethet velünk egy hívást róla",
-        "5": "Egy ingyenes újrateszt ugyanarra a domainre, a teszt befejezése után {days} napon belül indítva"
+        "3": "Csapatunk egyik szakértője minden megállapítást átnéz, mielőtt a jelentést kiadjuk Önnek",
+        "4": "A kiadott jelentéssel együtt egy link, amellyel egyeztethet velünk egy hívást róla"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Jelentés kiadva ellenőrzés után: {host}",
       "title": "Jelentését kiadtuk",
-      "reviewed": "Csapatunk egyik tagja átnézte {retest, select, yes {a(z) {host} oldalon futtatott {name} tesztje ingyenes újratesztjének} other {a(z) {host} oldalon futtatott {name} tesztjének}} megállapításait, és a lezárt jelentést most kiadtuk Önnek.",
+      "reviewed": "Csapatunk egyik szakértője átnézte a(z) {host} oldalon futtatott {name} tesztjének megállapításait, és a lezárt jelentést most kiadtuk Önnek.",
       "code": "A megnyitásához szükséges 48 órás kódot külön levélben kapja meg: \"Lezárt jelentés kész: {host}\". A jelentést a böngészőjében nyitja meg a jelentésjelmondatával.",
       "call": "Ha velünk együtt szeretné átnézni a jelentést, egyeztessen hívást erről a jelentésről: használja az alábbi gombot, vagy írjon a(z) {support} címre \"{subject}\" tárggyal.",
       "cta": "Hívás egyeztetése a jelentésről"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Megkezdődött a(z) {host} szakértői ellenőrzése",
-      "body": "{retest, select, yes {A(z) {host} oldalon futtatott {name} tesztje ingyenes újratesztje} other {A(z) {host} oldalon futtatott {name} tesztje}} befejeződött, és jelentését lezártuk az Ön jelentéskulcsával. Csapatunk egyik tagja most átnézi a megállapításokat, mielőtt a jelentést kiadjuk Önnek. Amikor kiadjuk, üzenetet kap a jelentés megnyitásához szükséges kóddal."
+      "body": "A(z) {host} oldalon futtatott {name} tesztje befejeződött, és jelentését lezártuk az Ön jelentéskulcsával. Csapatunk egyik szakértője most átnézi a megállapításokat, mielőtt a jelentést kiadjuk Önnek. Amikor kiadjuk, üzenetet kap a jelentés megnyitásához szükséges kóddal."
     },
     "deepReviewReleased": {
       "title": "Jelentés kiadva ellenőrzés után: {host}",
-      "body": "Csapatunk egyik tagja átnézte {retest, select, yes {a(z) {host} oldalon futtatott {name} tesztje ingyenes újratesztjének} other {a(z) {host} oldalon futtatott {name} tesztjének}} megállapításait, és a jelentést kiadtuk Önnek. A megnyitáshoz szükséges kódot e-mailben kapja. Ha velünk együtt szeretné átnézni a jelentést, egyeztessen hívást a teszt oldaláról."
-    },
-    "retestQueued": {
-      "title": "Újrateszt sorban áll",
-      "body": "A(z) {host} ingyenes újratesztje sorban áll. {queue} Ez a(z) {name} csomagjához tartozó újrateszt{hasDay, select, yes {, amely {day} napon fejeződött be} other {}}, így semmit sem foglalunk le és nem terhelünk. Értesítjük, amikor a futtatás elindul."
+      "body": "Csapatunk egyik szakértője átnézte a(z) {host} oldalon futtatott {name} tesztjének megállapításait, és a jelentést kiadtuk Önnek. A megnyitáshoz szükséges kódot e-mailben kapja. Ha velünk együtt szeretné átnézni a jelentést, egyeztessen hívást a teszt oldaláról."
     },
     "walletActionTopup": {
       "title": "Egyenleg hozzáadva",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Megszakítás kérve: {host}",
-      "body": "A feldolgozót leállásra utasítottuk, és az újrateszt véget ér, amint megerősíti, legkésőbb tíz percen belül. Az újrateszt ingyenes, így semmit sem terhelünk."
+      "body": "A feldolgozót leállásra utasítottuk, és a futtatás véget ér, amint megerősíti, legkésőbb tíz percen belül. Ezért a futtatásért semmit sem terhelünk."
     },
     "runHold": {
       "title": "A(z) {host} vizsgálata ellenőrzés miatt szünetel",

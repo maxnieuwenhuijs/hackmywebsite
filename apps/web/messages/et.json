@@ -718,7 +718,6 @@
       "empty": "Hindamisi veel pole",
       "emptyBody": "Kontrollige domeeni, seejärel valige Kiirskaneerimine, Pentest või Deep test. Test algab teie saldost või maksate selle eest kassas.",
       "choosePackage": "Valige pakett",
-      "freeRetest": "tasuta kordustest",
       "briefings": "{count, plural, one {# ülevaade} other {# ülevaadet}}",
       "notifications": "Teated",
       "all": "Kõik",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Valmis",
-          "text": "Saadame e-postiga 48 tunni üleandmiskoodi. Deep testi aruanne avaldatakse alles pärast seda, kui meie meeskonna inimene on selle leiud üle vaadanud."
+          "text": "Saadame e-postiga 48 tunni üleandmiskoodi. Deep testi aruanne avaldatakse alles pärast seda, kui meie meeskonna ekspert on selle leiud üle vaadanud."
         }
       },
       "empty": "Hindamisi veel pole",
@@ -779,7 +778,6 @@
         "status": "Olek",
         "started": "Alustatud"
       },
-      "freeRetest": "tasuta kordustest",
       "notStarted": "pole alustatud"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Teie saldo: {amount} saadaval",
       "packageNote1": "Kiirskaneerimine kaardistab saidi ja kontrollib seda ainult lugemispäringutega. Pentest käivitab kogu parve ilma andmeid muutmata. Deep test võib ka tõendada mõju, muutes enda loodud objekte, ainult teie selgesõnalisel nõusolekul. Hinnad on ilma käibemaksuta; kui kohaldub käibemaks, lisab Stripe selle kassas.",
       "packageNote2": "Lõpetatud test maksab oma hinna, puhas tulemus kõige rohkem 50 €. Test, mis lõpeb varem või mille peatate, maksab tehtud töö, kuni hinnani. Mida käivitus ei kasuta, jääb teie saldole nii kauaks, kui see krediit kehtib. Rahakoti leht näitab kuupäevi.",
-      "packageNote3": "Pentest ja Deep test sisaldavad üht tasuta kordustesti samale domeenile samas paketis, mida saab alustada lõpetatud testi lehelt {days} päeva jooksul pärast selle lõppu. Kordustest ei broneeri midagi ega maksa midagi.",
       "usually": "Pärast algust tavaliselt {typical}",
       "quote": "Küsi pakkumist",
       "fifo": "Käivitusi töödeldakse saabumise järjekorras.",
@@ -897,48 +894,11 @@
         "chipAhead": "Pärast käivitust",
         "chipWaiting": "Ülevaatusel",
         "chipReleased": "Avaldatud",
-        "ahead": "Kui see Deep test lõpeb aruandega, vaatab meie meeskonna inimene iga leiu üle enne, kui aruanne teile avaldatakse. Saate sõnumi, kui see on avaldatud.",
-        "waiting": "Meie meeskonna inimene vaatab selle Deep testi leiud üle enne, kui aruanne teile avaldatakse. Saate sõnumi, kui aruanne on avaldatud, koos selle avamise koodiga.",
-        "releasedOn": "Meie meeskonna inimene vaatas selle Deep testi leiud üle ja avaldas aruande {date}. Kas soovite selle koos meiega läbi vaadata?",
-        "released": "Meie meeskonna inimene vaatas selle Deep testi leiud üle ja avaldas aruande. Kas soovite selle koos meiega läbi vaadata?",
+        "ahead": "Kui see Deep test lõpeb aruandega, vaatab meie meeskonna ekspert iga leiu üle enne, kui aruanne teile avaldatakse. Saate sõnumi, kui see on avaldatud.",
+        "waiting": "Meie meeskonna ekspert vaatab selle Deep testi leiud üle enne, kui aruanne teile avaldatakse. Saate sõnumi, kui aruanne on avaldatud, koos selle avamise koodiga.",
+        "releasedOn": "Meie meeskonna ekspert vaatas selle Deep testi leiud üle ja avaldas aruande {date}. Kas soovite selle koos meiega läbi vaadata?",
+        "released": "Meie meeskonna ekspert vaatas selle Deep testi leiud üle ja avaldas aruande. Kas soovite selle koos meiega läbi vaadata?",
         "call": "Leppige kokku kõne selle aruande üle"
-      },
-      "retest": {
-        "title": "Tasuta kordustest",
-        "chipIncluded": "Kaasas",
-        "chipUsed": "Kasutatud",
-        "chipExpired": "Aegunud",
-        "moment": "{day} kell {time} UTC",
-        "test": "test",
-        "of": "See on teie testi {test} tasuta kordustest hostile {host}. Selle eest ei broneerita ega võeta midagi, ka siis, kui see tühistatakse või lõpeb varem, ja see on selle testi ainus kordustest.",
-        "ofCompleted": "See on teie testi {test} tasuta kordustest hostile {host}, mis lõppes {date}. Selle eest ei broneerita ega võeta midagi, ka siis, kui see tühistatakse või lõpeb varem, ja see on selle testi ainus kordustest.",
-        "openOriginal": "Ava test, mida see kordab",
-        "used": "Selle testi ainus tasuta kordustest alustati {date}. Testil on üks kordustest, ka siis, kui see tühistatakse või lõpeb varem.",
-        "openRetest": "Ava kordustest",
-        "expired": "Selle testi tasuta kordustesti sai alustada kuni {until}. Uus test hostile {host} algab jaotisest Uus hindamine, oma paketi hinnaga.",
-        "available": "Selle testiga {test} on kaasas üks tasuta kordustest: sama pakett hostile {host} veel üks kord, näiteks oma paranduste kontrollimiseks. Midagi ei broneerita ega võeta. Alustage seda enne {until}. See vajab uuesti domeeni kehtivat omandi tõendit ja teie volitust ning see on selle testi ainus kordustest.",
-        "blockedDomain": "Kordustesti alustamiseks kontrollige hosti {host} uuesti: domeeni omandi tõend ei kehti praegu.",
-        "verifyDomain": "Kontrolli domeeni",
-        "blockedKey": "Kordustesti alustamiseks määrake aruande parool: selle aruanne pitseeritakse teie võtmega.",
-        "setPassphrase": "Määra parool",
-        "start": "Alusta tasuta kordustesti",
-        "errors": {
-          "consent": "Kordustesti alustamiseks märkige volituse kast.",
-          "consent-deep": "Deep kordustest vajab teie selgesõnalist nõusolekut andmeid muutvateks testideks. Märkige ka teine kast.",
-          "statement": "Volituse tekst uuendati, kui see leht oli avatud. Lugege see uuesti läbi ja kinnitage.",
-          "rate": "Liiga palju katseid. Proovige hiljem uuesti.",
-          "expired": "Selle testi tasuta kordustesti päevad on möödas.",
-          "not-included": "Sellel testil ei ole tasuta kordustesti.",
-          "not-complete": "Tasuta kordustesti saab alustada, kui see test on lõppenud.",
-          "domain": "Selle testi domeen ei ole teie kontol enam kontrollitud. Kontrollige seda esmalt uuesti.",
-          "domain-expired": "Selle domeeni omandi tõend on aegunud. Kontrollige domeeni esmalt uuesti.",
-          "hold": "Seda kontot vaadatakse üle. Te ei saa kordustesti alustada enne, kui ülevaatus on suletud.",
-          "hold-domain": "Seda domeeni vaadatakse üle. Te ei saa sellele kordustesti alustada enne, kui ülevaatus on suletud.",
-          "key": "Määrake esmalt aruande parool. Lõpparuanne pitseeritakse sellega.",
-          "deletion": "Teie konto on kustutamiseks ajastatud, seega kordustesti ei saa alustada. Tühistage esmalt kustutamine oma kontolehel.",
-          "failed": "Kordustesti ei saanud järjekorda panna ja see on endiselt saadaval. Proovige uuesti.",
-          "unknown": "Kordustest ei saanud alata. Kontrollige lehte ja proovige uuesti."
-        }
       },
       "stopSentence": {
         "hold": "See käivitus peatatakse meie kuritarvituste osakonna ülevaatuseks. Skannerile öeldakse, et see peatuks, ja käivitus ootab järjekorras, kuni ülevaatus on suletud. Katkestatud katse eest tasu ei võeta.",
@@ -947,16 +907,16 @@
         "other": "Peatamist taotleti. Töötajale öeldakse, et see peatuks, ja käivitus lõpeb kümne minuti jooksul."
       },
       "status": {
-        "heldRetest": "See kordustest on peatatud meie kuritarvituste osakonna ülevaatuseks. Ootamise ajal tasu ei võeta.",
+        "heldRetest": "See käivitus on peatatud meie kuritarvituste osakonna ülevaatuseks. Ootamise ajal tasu ei võeta.",
         "held": "See käivitus on peatatud meie kuritarvituste osakonna ülevaatuseks. See säilitab oma broneeringu ja ootamise ajal tasu ei võeta.",
         "queued": "Ootab töötajat. Saate teate, kui see algab.",
         "queuedAgain": "Ootab töötajat. Käivitus katkestati ja see algab uuesti algusest, kui on tema kord.",
         "pending": "See käivitus ootab oma domeeni uut omandi tõendit. Kontrollige domeeni uuesti ja see saab oma koha järjekorras tagasi.",
         "running": "Parv töötab. Edenemise ülevaated ilmuvad allpool testi käigus.",
         "reporting": "Skaneerimine on tehtud. Leide kontrollitakse tõendite vastu ning aruanne kirjutatakse ja pitseeritakse teie võtmega.",
-        "completeReview": "Lõpparuanne on pitseeritud. Meie meeskonna inimene vaatab leiud üle enne, kui aruanne teile avaldatakse, ja saate sõnumi, kui see on avaldatud.",
+        "completeReview": "Lõpparuanne on pitseeritud. Meie meeskonna ekspert vaatab leiud üle enne, kui aruanne teile avaldatakse, ja saate sõnumi, kui see on avaldatud.",
         "complete": "Lõpparuanne on pitseeritud. Selle avamise kood ja link saadeti teile e-postiga.",
-        "partialReview": "Käivitus lõppes varem osalise tulemusega. Aruanne katab testitud osa ja on pitseeritud. Meie meeskonna inimene vaatab leiud üle enne, kui aruanne teile avaldatakse, ja saate sõnumi, kui see on avaldatud.",
+        "partialReview": "Käivitus lõppes varem osalise tulemusega. Aruanne katab testitud osa ja on pitseeritud. Meie meeskonna ekspert vaatab leiud üle enne, kui aruanne teile avaldatakse, ja saate sõnumi, kui see on avaldatud.",
         "partial": "Käivitus lõppes varem osalise tulemusega. Aruanne katab testitud osa. See on pitseeritud ning selle avamise kood ja link saadeti teile e-postiga.",
         "cancelledCharged": "Käivitus tühistati. Enne peatamist tehtud töö eest võeti tasu ja ülejäänud broneering on tagasi teie saldol.",
         "cancelled": "Käivitus tühistati. Tasu ei võetud{back, select, yes { ja broneering on tagasi teie saldol} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Loodi uus üleandmiskood. Vana kood enam ei tööta.",
         "reissueLimited": "Uut koodi ei loodud: selle aruande uute koodide tunnipiir on täis. Lõpparuande kaart ütleb, millal järgmine on võimalik.",
         "noReport": "Sellel käivitusel ei ole veel pitseeritud aruannet.",
-        "cancelDoneRetest": "Kordustest tühistati enne algust. Tasu ei võetud.",
+        "cancelDoneRetest": "Hindamine tühistati enne algust. Tasu ei võetud.",
         "cancelDone": "Hindamine tühistati enne algust. Tasu ei võetud ja broneering on tagasi teie saldol.",
         "cancelRequested": "Peatamiskäsk on teel töötajani. Käivitus lõpeb kohe, kui see kinnitab, hiljemalt kümne minutiga.",
         "stopped": "Hindamine on peatatud.",
@@ -997,11 +957,11 @@
         "mode": "Režiim: {mode}",
         "price": "Hind",
         "free": "Tasuta",
-        "priceRetest": "kordustest on kaasas varasema testiga",
+        "priceRetest": "broneeringut pole",
         "priceHeld": "broneeritud, kuni käivitus on avatud",
         "priceReleased": "broneering vabastatud",
         "charged": "Võetud tasu",
-        "chargedRetest": "kordustesti eest tasu ei võeta",
+        "chargedRetest": "selle käivituse eest tasu ei võeta",
         "chargedNothing": "veel mitte midagi",
         "chargedSoFar": "seni kasutatud",
         "chargedFinal": "lõplik summa",
@@ -1057,12 +1017,12 @@
         "title": "Vajate peatamist?",
         "first": "{kind, select, cancel {Peatamist taotleti} hold {See käivitus peatatakse ülevaatuseks} stall {Skannerile öeldi, et see peatuks ja alustaks uuesti} other {Seda käivitust peatatakse}}{hasTime, select, yes { kell {time}} other {}}.",
         "second": "{back, select, yes {See läheb tagasi järjekorda} other {See lõpeb}} kohe, kui töötaja kinnitab{hasDeadline, select, yes {, hiljemalt kell {deadline}} other {}}.",
-        "waitingRetest": "See kordustest ei ole alanud. Selle tühistamine ei maksa midagi ja see kasutab ära oma testi ainsa tasuta kordustesti.",
+        "waitingRetest": "See käivitus ei ole alanud. Selle tühistamine ei maksa midagi.",
         "waiting": "See käivitus ei ole alanud. Selle tühistamine ei maksa midagi ja kogu broneering läheb tagasi teie saldole.",
-        "workingRetest": "Töötaja peatub kümne minuti jooksul. Kordustesti peatamine ei maksa midagi ja see kasutab ära oma testi ainsa tasuta kordustesti.",
+        "workingRetest": "Töötaja peatub kümne minuti jooksul. Peatamine ei maksa midagi.",
         "working": "Töötaja peatub kümne minuti jooksul. Seni tehtud töö eest võetakse tasu (praegu {charged}) ja ülejäänud broneering vabastatakse.",
         "confirmCancel": "Jah, tühista see hindamine.",
-        "confirmRetest": "Jah, peata see kordustest.",
+        "confirmRetest": "Jah, peata see hindamine.",
         "confirmStop": "Jah, peata see hindamine ja võta tasu tehtud töö eest.",
         "cancel": "Tühista hindamine",
         "stop": "Peata hindamine",
@@ -1119,7 +1079,7 @@
         "suppressed": "Me ei saada kirju aadressile {to}: varasemad kirjad sellele aadressile tulid tagasi või lükati tagasi. Võtke ühendust toega.",
         "failed": "Koodiga kirja ei saanud aadressile {to} saata. Küsige uus kood. Kui see kordub, võtke ühendust toega."
       },
-      "review": "Aruanne on pitseeritud teie aruandevõtmega. Enne kui see teile avaldatakse, vaatab meie meeskonna inimene selle Deep testi leiud üle. Saate sõnumi koos aruande avamise koodiga, kui see avaldatakse.",
+      "review": "Aruanne on pitseeritud teie aruandevõtmega. Enne kui see teile avaldatakse, vaatab meie meeskonna ekspert selle Deep testi leiud üle. Saate sõnumi koos aruande avamise koodiga, kui see avaldatakse.",
       "sealed": "Aruanne on pitseeritud teie aruandevõtmega. Portaal salvestab ainult pitseeritud faili ega saa seda avada.",
       "sealedToKey": "Pitseeritud võtmega",
       "earlierKey": "Varasem võti. See aruanne avaneb selle võtme parooliga.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Kui palju see maksab?",
-        "a": "Üks kindel hind testi kohta, ilma käibemaksuta: {prices}. {onRequest} testide hind lepitakse kokku päringu alusel. Pentest ja Deep test sisaldavad üht tasuta kordustesti {days} päeva jooksul pärast testi lõppu."
+        "a": "Üks kindel hind testi kohta, ilma käibemaksuta: {prices}. {onRequest} testide hind lepitakse kokku päringu alusel."
       },
       "clean": {
         "q": "Mis siis, kui midagi ei leita?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Hinnad.",
-      "text": "Üks kindel hind testi kohta, ilma käibemaksuta. Test ei maksa kunagi rohkem kui selle hind. Pentest ja Deep test sisaldavad üht tasuta kordustesti {days} päeva jooksul.",
+      "text": "Üks kindel hind testi kohta, ilma käibemaksuta. Test ei maksa kunagi rohkem kui selle hind.",
       "featured": "hea esimene valik",
       "from": "alates",
       "exVat": "ilma käibemaksuta",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Te ei küsinud seda? Sulgege see leht ja kirjutage aadressile {abuse}: midagi ei juhtu enne nupule vajutamist."
   },
   "packages": {
-    "retestLine": "Üks tasuta kordustest samale domeenile, alustatud {days} päeva jooksul pärast testi lõppu",
     "from": "alates {price}",
     "testLabel": "{test}: {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Kogu agentide parv, ilma saidi andmeid muutmata",
         "1": "Kontrollitud leiud: iga kõrge ja kriitilise taseme väide korratakse enne aruandesse jõudmist",
-        "2": "Pitseeritud lõpparuanne",
-        "3": "Üks tasuta kordustest samale domeenile, alustatud {days} päeva jooksul pärast testi lõppu"
+        "2": "Pitseeritud lõpparuanne"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Kõik, mis kuulub Pentesti",
         "1": "Mõju tõendamine: agendid võivad muuta enda loodud objekte ja need tagasi võtta",
         "2": "Ainult teie selgesõnalisel nõusolekul andmeid muutvateks testideks",
-        "3": "Meie meeskonna inimene vaatab iga leiu üle enne, kui aruanne teile avaldatakse, ka kordustesti puhul",
-        "4": "Koos avaldatud aruandega link, et leppida meiega kokku kõne selle üle",
-        "5": "Üks tasuta kordustest samale domeenile, alustatud {days} päeva jooksul pärast testi lõppu"
+        "3": "Meie meeskonna ekspert vaatab iga leiu üle enne, kui aruanne teile avaldatakse",
+        "4": "Koos avaldatud aruandega link, et leppida meiega kokku kõne selle üle"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Aruanne avaldatud pärast ülevaatust: {host}",
       "title": "Teie aruanne on avaldatud",
-      "reviewed": "Meie meeskonna liige on üle vaadanud leiud, mis puudutavad {retest, select, yes {teie {name} tasuta kordustesti saidile {host}} other {teie {name} testi saidile {host}}}, ja pitseeritud aruanne on nüüd teile avaldatud.",
+      "reviewed": "Meie meeskonna ekspert on üle vaadanud leiud, mis puudutavad teie {name} testi saidile {host}, ja pitseeritud aruanne on nüüd teile avaldatud.",
       "code": "48 tunni kood selle avamiseks tuleb eraldi kirjas \"Pitseeritud aruanne valmis: {host}\". Avate aruande oma brauseris aruande parooliga.",
       "call": "Kui soovite aruande koos meiega läbi käia, planeerige kõne selle aruande kohta: kasutage allolevat nuppu või kirjutage aadressil {support} teemaga \"{subject}\".",
       "cta": "Planeerige kõne selle aruande kohta"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Domeeni {host} eksperdiülevaatus algas",
-      "body": "{retest, select, yes {Teie {name} tasuta kordustest saidile {host}} other {Teie {name} test saidile {host}}} on lõppenud ja selle aruanne on pitseeritud teie aruandevõtmega. Meie meeskonna liige vaatab nüüd leiud üle, enne kui aruanne teile avaldatakse. Saate aruande avamise koodiga sõnumi, kui see avaldatakse."
+      "body": "Teie {name} test saidile {host} on lõppenud ja selle aruanne on pitseeritud teie aruandevõtmega. Meie meeskonna ekspert vaatab nüüd leiud üle, enne kui aruanne teile avaldatakse. Saate aruande avamise koodiga sõnumi, kui see avaldatakse."
     },
     "deepReviewReleased": {
       "title": "Aruanne avaldatud pärast ülevaatust: {host}",
-      "body": "Meie meeskonna liige on üle vaadanud leiud, mis puudutavad {retest, select, yes {teie {name} tasuta kordustesti saidile {host}} other {teie {name} testi saidile {host}}}, ja aruanne on teile avaldatud. Avamiskood tuleb e-postiga. Kui soovite aruande koos meiega läbi käia, planeerige kõne testi lehelt."
-    },
-    "retestQueued": {
-      "title": "Kordustest järjekorras",
-      "body": "Teie tasuta kordustest saidile {host} on järjekorras. {queue} See on teie {name} juurde kuuluv kordustest{hasDay, select, yes {, mis lõppes {day}} other {}}, seega midagi ei broneerita ega võeta tasu. Teavitame teid, kui käivitus algab."
+      "body": "Meie meeskonna ekspert on üle vaadanud leiud, mis puudutavad teie {name} testi saidile {host}, ja aruanne on teile avaldatud. Avamiskood tuleb e-postiga. Kui soovite aruande koos meiega läbi käia, planeerige kõne testi lehelt."
     },
     "walletActionTopup": {
       "title": "Saldo lisatud",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Tühistamine taotletud: {host}",
-      "body": "Töötlejal on palutud peatuda ja kordustest lõpeb kohe, kui see kinnitab, hiljemalt kümne minuti jooksul. Kordustest on tasuta, seega tasu ei võeta."
+      "body": "Töötlejal on palutud peatuda ja käivitus lõpeb kohe, kui see kinnitab, hiljemalt kümne minuti jooksul. Selle käivituse eest tasu ei võeta."
     },
     "runHold": {
       "title": "Teie domeeni {host} hindamine on ülevaatuse ajaks peatatud",

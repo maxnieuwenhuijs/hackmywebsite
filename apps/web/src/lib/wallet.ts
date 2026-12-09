@@ -838,7 +838,7 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
     });
     if (!active) return unsettled(current);
 
-    // The free retest of a Pentest or a Deep test (retests.ts) was queued without a hold: it releases
+    // A free retest of a Pentest or a Deep test, queued before that offer ended (retests.ts), has no hold: it releases
     // nothing and costs nothing, so its settlement writes no ledger row and leaves the wallet as it is.
     const free = Boolean(current.retestOfRunId);
     const plan = computeSettlement({

@@ -11,6 +11,9 @@ import { createHash } from "node:crypto";
 // 2026-12-03.1: fixed packages in euros (packages.ts) replace the budget cap the customer chose.
 // 2026-12-03.2: the free retest of a Pentest or a Deep test has a statement of its own (RETEST_AUTHORIZATION).
 //               The standard and the Deep statements are unchanged.
+// The free retest ended on 9 December 2026 (src/lib/retests.ts), and its statement with it: no new record carries
+// it. The standard and the Deep statements did not change, so the version stays. The retest records from before
+// keep their own words in RunAuthorization.statement.
 export const AUTHORIZATION_VERSION = "2026-12-03.2";
 
 /** Accepted for every tier. */
@@ -20,13 +23,6 @@ export const STANDARD_AUTHORIZATION =
 /** Accepted on top of the standard statement, in its own box, for a Deep run only. */
 export const DEEP_AUTHORIZATION =
   "For this Deep assessment I explicitly consent to tests that change data. The agents may create their own test objects on the target, may change only those objects, and must revert them when they are done.";
-
-/**
- * Accepted instead of the standard statement for the free retest of a completed Pentest or Deep test
- * (src/lib/retests.ts). A Deep retest adds the Deep statement in its own box, as a Deep test does.
- */
-export const RETEST_AUTHORIZATION =
-  "I own the domain of this test or I am authorized to act for its owner. I authorize hackmywebsite.ai to run this free retest against that domain and its www host, in the same package as the test it belongs to. I understand that the test traffic comes from the scanner addresses hackmywebsite.ai publishes, that the retest costs nothing and nothing is held for it, and that it is the one retest included with that test, also when I cancel it or it ends early.";
 
 export type AuthorizationStatement = {
   version: string;
@@ -47,14 +43,6 @@ export function statementHash(text: string): string {
 export function authorizationStatement(tier: "RECON" | "PENTEST" | "DEEP"): AuthorizationStatement {
   const aggressive = tier === "DEEP";
   const clauses = aggressive ? [STANDARD_AUTHORIZATION, DEEP_AUTHORIZATION] : [STANDARD_AUTHORIZATION];
-  const text = clauses.join("\n\n");
-  return { version: AUTHORIZATION_VERSION, clauses, text, hash: statementHash(text), aggressive };
-}
-
-/** The statement of a free retest: the retest clause, and for a Deep test the Deep clause as well. */
-export function retestAuthorizationStatement(tier: "RECON" | "PENTEST" | "DEEP"): AuthorizationStatement {
-  const aggressive = tier === "DEEP";
-  const clauses = aggressive ? [RETEST_AUTHORIZATION, DEEP_AUTHORIZATION] : [RETEST_AUTHORIZATION];
   const text = clauses.join("\n\n");
   return { version: AUTHORIZATION_VERSION, clauses, text, hash: statementHash(text), aggressive };
 }

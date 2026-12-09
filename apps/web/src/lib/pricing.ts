@@ -142,8 +142,8 @@ export type Settlement = {
  * A clean COMPLETE result keeps min(charge, €50) and credits the rest: at once when
  * the credit is at most €250, after admin review above that.
  *
- * `free` is the retest included with a Pentest or a Deep test (retests.ts): it held nothing and
- * costs nothing, whatever its status, so a clean retest has nothing to credit either.
+ * `free` is a free retest of a Pentest or a Deep test that was queued before that offer ended (retests.ts):
+ * it held nothing and costs nothing, whatever its status, so a clean retest has nothing to credit either.
  *
  * maxChargeCents is a guard for books that are already off: never charge more than is there.
  */

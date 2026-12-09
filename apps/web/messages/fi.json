@@ -718,7 +718,6 @@
       "empty": "Ei vielä arviointeja",
       "emptyBody": "Varmenna verkkotunnus ja valitse sitten Pikaskannaus, Pentest tai Deep-testi. Testi aloitetaan saldostasi tai maksat siitä kassalla.",
       "choosePackage": "Valitse paketti",
-      "freeRetest": "maksuton uusintatesti",
       "briefings": "{count, plural, one {# katsaus} other {# katsausta}}",
       "notifications": "Ilmoitukset",
       "all": "Kaikki",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Valmis",
-          "text": "Lähetämme 48 tunnin toimituskoodin sähköpostilla. Deep-testin raportti luovutetaan vasta, kun tiimimme jäsen on käynyt sen havainnot läpi."
+          "text": "Lähetämme 48 tunnin toimituskoodin sähköpostilla. Deep-testin raportti luovutetaan vasta, kun tiimimme asiantuntija on käynyt sen havainnot läpi."
         }
       },
       "empty": "Ei vielä arviointeja",
@@ -779,7 +778,6 @@
         "status": "Tila",
         "started": "Aloitettu"
       },
-      "freeRetest": "maksuton uusintatesti",
       "notStarted": "ei aloitettu"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Saldosi: {amount} käytettävissä",
       "packageNote1": "Pikaskannaus kartoittaa sivuston ja tarkistaa sen vain lukevilla pyynnöillä. Pentest ajaa koko parven muuttamatta tietoja. Deep-testi voi lisäksi todistaa vaikutuksen muuttamalla itse luomiaan objekteja, vain nimenomaisella suostumuksellasi. Hinnat ovat ilman arvonlisäveroa; jos se koskee sinua, Stripe lisää sen kassalla.",
       "packageNote2": "Valmis testi maksaa hintansa, puhdas tulos enintään 50 €. Aikaisin päättyvä tai pysäyttämäsi testi maksaa tehdyn työn, enintään hinnan verran. Mitä ajo ei käytä, jää saldollesi niin kauan kuin saldo on voimassa. Saldosivu näyttää päivämäärät.",
-      "packageNote3": "Pentest- ja Deep-testiin sisältyy yksi maksuton uusintatesti samalle verkkotunnukselle samassa paketissa, aloitettavissa valmiin testin sivulta {days} päivän kuluessa sen valmistumisesta. Uusintatesti ei varaa eikä maksa mitään.",
       "usually": "Yleensä {typical} alkamisesta",
       "quote": "Pyydä tarjous",
       "fifo": "Ajot käsitellään saapumisjärjestyksessä.",
@@ -897,48 +894,11 @@
         "chipAhead": "Ajon jälkeen",
         "chipWaiting": "Tarkistuksessa",
         "chipReleased": "Luovutettu",
-        "ahead": "Kun tämä Deep-testi päättyy raporttiin, tiimimme jäsen käy läpi jokaisen havainnon ennen kuin raportti luovutetaan sinulle. Saat viestin, kun se on luovutettu.",
-        "waiting": "Tiimimme jäsen käy läpi tämän Deep-testin havaintoja ennen kuin raportti luovutetaan sinulle. Saat viestin, kun raportti on luovutettu, ja siinä on koodi sen avaamiseen.",
-        "releasedOn": "Tiimimme jäsen kävi läpi tämän Deep-testin havainnot ja luovutti raportin {date}. Haluatko käydä sen läpi kanssamme?",
-        "released": "Tiimimme jäsen kävi läpi tämän Deep-testin havainnot ja luovutti raportin. Haluatko käydä sen läpi kanssamme?",
+        "ahead": "Kun tämä Deep-testi päättyy raporttiin, tiimimme asiantuntija käy läpi jokaisen havainnon ennen kuin raportti luovutetaan sinulle. Saat viestin, kun se on luovutettu.",
+        "waiting": "Tiimimme asiantuntija käy läpi tämän Deep-testin havaintoja ennen kuin raportti luovutetaan sinulle. Saat viestin, kun raportti on luovutettu, ja siinä on koodi sen avaamiseen.",
+        "releasedOn": "Tiimimme asiantuntija kävi läpi tämän Deep-testin havainnot ja luovutti raportin {date}. Haluatko käydä sen läpi kanssamme?",
+        "released": "Tiimimme asiantuntija kävi läpi tämän Deep-testin havainnot ja luovutti raportin. Haluatko käydä sen läpi kanssamme?",
         "call": "Sovi puhelu tästä raportista"
-      },
-      "retest": {
-        "title": "Maksuton uusintatesti",
-        "chipIncluded": "Sisältyy",
-        "chipUsed": "Käytetty",
-        "chipExpired": "Vanhentunut",
-        "moment": "{day} klo {time} UTC",
-        "test": "testi",
-        "of": "Tämä on maksuton uusintatesti kohteen {host} testistäsi ({test}). Siitä ei varata eikä veloiteta mitään, myöskään jos se perutaan tai päättyy aikaisin, ja se on kyseisen testin ainoa uusintatesti.",
-        "ofCompleted": "Tämä on maksuton uusintatesti kohteen {host} testistäsi ({test}), joka valmistui {date}. Siitä ei varata eikä veloiteta mitään, myöskään jos se perutaan tai päättyy aikaisin, ja se on kyseisen testin ainoa uusintatesti.",
-        "openOriginal": "Avaa testi, jota tämä toistaa",
-        "used": "Tämän testin ainoa maksuton uusintatesti aloitettiin {date}. Testillä on yksi uusintatesti, myös jos se perutaan tai päättyy aikaisin.",
-        "openRetest": "Avaa uusintatesti",
-        "expired": "Tämän testin maksuttoman uusintatestin sai aloittaa {until} asti. Uusi testi kohteelle {host} aloitetaan kohdasta Uusi arviointi paketin hintaan.",
-        "available": "Tähän testiin ({test}) sisältyy yksi maksuton uusintatesti: sama paketti kohteelle {host} vielä kerran, esimerkiksi korjaustesi tarkistamiseksi. Mitään ei varata eikä veloiteta. Aloita se ennen {until}. Se vaatii verkkotunnuksen voimassa olevan omistajuustodistuksen ja valtuutuksesi uudelleen, ja se on tämän testin ainoa uusintatesti.",
-        "blockedDomain": "Varmenna {host} uudelleen aloittaaksesi uusintatestin: verkkotunnuksen omistajuustodistus ei ole nyt voimassa.",
-        "verifyDomain": "Varmenna verkkotunnus",
-        "blockedKey": "Aseta raportin tunnuslause aloittaaksesi uusintatestin: sen raportti sinetöidään avaimellesi.",
-        "setPassphrase": "Aseta tunnuslause",
-        "start": "Aloita maksuton uusintatesti",
-        "errors": {
-          "consent": "Valitse valtuutusruutu aloittaaksesi uusintatestin.",
-          "consent-deep": "Deep-uusintatesti vaatii nimenomaisen suostumuksesi tietoja muuttaviin testeihin. Valitse myös toinen ruutu.",
-          "statement": "Valtuutusteksti päivitettiin, kun tämä sivu oli auki. Lue se uudelleen ja vahvista.",
-          "rate": "Liian monta yritystä. Yritä myöhemmin uudelleen.",
-          "expired": "Tämän testin maksuttoman uusintatestin päivät ovat päättyneet.",
-          "not-included": "Tähän testiin ei sisälly maksutonta uusintatestiä.",
-          "not-complete": "Maksuton uusintatesti voi alkaa, kun tämä testi on valmis.",
-          "domain": "Tämän testin verkkotunnus ei ole enää varmennettu tililläsi. Varmenna se ensin uudelleen.",
-          "domain-expired": "Tämän verkkotunnuksen omistajuustodistus on vanhentunut. Varmenna verkkotunnus ensin uudelleen.",
-          "hold": "Tätä tiliä tarkistetaan. Et voi aloittaa uusintatestiä ennen kuin tarkistus on päättynyt.",
-          "hold-domain": "Tätä verkkotunnusta tarkistetaan. Et voi aloittaa sille uusintatestiä ennen kuin tarkistus on päättynyt.",
-          "key": "Aseta ensin raportin tunnuslause. Loppuraportti sinetöidään sille.",
-          "deletion": "Tilisi on ajastettu poistettavaksi, joten uusintatestiä ei voi aloittaa. Peru ensin poisto Tili-sivulla.",
-          "failed": "Uusintatestiä ei voitu asettaa jonoon, ja se on yhä käytettävissä. Yritä uudelleen.",
-          "unknown": "Uusintatesti ei voinut alkaa. Tarkista sivu ja yritä uudelleen."
-        }
       },
       "stopSentence": {
         "hold": "Tämä ajo keskeytetään väärinkäytöstiimimme tarkistuksen ajaksi. Skanneria pyydetään pysähtymään, ja ajo odottaa jonossa, kunnes tarkistus on päättynyt. Keskeytetystä yrityksestä ei veloiteta.",
@@ -947,16 +907,16 @@
         "other": "Pysäytystä pyydettiin. Työprosessia pyydetään pysähtymään, ja ajo päättyy kymmenen minuutin sisällä."
       },
       "status": {
-        "heldRetest": "Tämä uusintatesti on tauolla väärinkäytöstiimimme tarkistuksen ajan. Siitä ei veloiteta odotuksen aikana.",
+        "heldRetest": "Tämä ajo on tauolla väärinkäytöstiimimme tarkistuksen ajan. Siitä ei veloiteta odotuksen aikana.",
         "held": "Tämä ajo on tauolla väärinkäytöstiimimme tarkistuksen ajan. Se säilyttää varauksensa, eikä siitä veloiteta odotuksen aikana.",
         "queued": "Odottaa työprosessia. Saat ilmoituksen, kun se alkaa.",
         "queuedAgain": "Odottaa työprosessia. Ajo keskeytyi ja alkaa alusta, kun on sen vuoro.",
         "pending": "Tämä ajo odottaa verkkotunnuksensa uutta omistajuustodistusta. Varmenna verkkotunnus uudelleen, niin se saa paikkansa jonossa takaisin.",
         "running": "Parvi on käynnissä. Tilannepäivitykset näkyvät alla testin edetessä.",
         "reporting": "Skannaus on valmis. Havainnot tarkistetaan todisteita vasten, ja raportti kirjoitetaan ja sinetöidään avaimellesi.",
-        "completeReview": "Loppuraportti on sinetöity. Tiimimme jäsen käy läpi havaintoja ennen kuin raportti luovutetaan sinulle, ja saat viestin, kun se on luovutettu.",
+        "completeReview": "Loppuraportti on sinetöity. Tiimimme asiantuntija käy läpi havaintoja ennen kuin raportti luovutetaan sinulle, ja saat viestin, kun se on luovutettu.",
         "complete": "Loppuraportti on sinetöity. Koodi ja linkki sen avaamiseen lähetettiin sinulle sähköpostilla.",
-        "partialReview": "Ajo päättyi aikaisin osittaiseen tulokseen. Raportti kattaa sen, mitä testattiin, ja se on sinetöity. Tiimimme jäsen käy läpi havaintoja ennen kuin raportti luovutetaan sinulle, ja saat viestin, kun se on luovutettu.",
+        "partialReview": "Ajo päättyi aikaisin osittaiseen tulokseen. Raportti kattaa sen, mitä testattiin, ja se on sinetöity. Tiimimme asiantuntija käy läpi havaintoja ennen kuin raportti luovutetaan sinulle, ja saat viestin, kun se on luovutettu.",
         "partial": "Ajo päättyi aikaisin osittaiseen tulokseen. Raportti kattaa sen, mitä testattiin. Se on sinetöity, ja koodi ja linkki sen avaamiseen lähetettiin sinulle sähköpostilla.",
         "cancelledCharged": "Ajo peruttiin. Ennen pysäytystä tehty työ veloitettiin, ja loput varauksesta on palannut saldoosi.",
         "cancelled": "Ajo peruttiin. Mitään ei veloitettu{back, select, yes {, ja varaus on palannut saldoosi} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Uusi toimituskoodi luotiin. Vanha koodi ei enää toimi.",
         "reissueLimited": "Uutta koodia ei luotu: tämän raportin uusien koodien tuntiraja on täynnä. Loppuraportti-kortti kertoo, milloin seuraava on mahdollinen.",
         "noReport": "Tällä ajolla ei ole vielä sinetöityä raporttia.",
-        "cancelDoneRetest": "Uusintatesti peruttiin ennen alkamistaan. Mitään ei veloitettu.",
+        "cancelDoneRetest": "Arviointi peruttiin ennen alkamistaan. Mitään ei veloitettu.",
         "cancelDone": "Arviointi peruttiin ennen alkamistaan. Mitään ei veloitettu, ja varaus on palannut saldoosi.",
         "cancelRequested": "Pysäytys on matkalla työprosessille. Ajo päättyy heti, kun se vahvistaa, viimeistään kymmenessä minuutissa.",
         "stopped": "Arviointi on pysäytetty.",
@@ -997,11 +957,11 @@
         "mode": "Tila: {mode}",
         "price": "Hinta",
         "free": "Maksuton",
-        "priceRetest": "uusintatesti sisältyy aiempaan testiin",
+        "priceRetest": "ei varausta",
         "priceHeld": "varattu, kun ajo on avoinna",
         "priceReleased": "varaus vapautettu",
         "charged": "Veloitettu",
-        "chargedRetest": "uusintatestistä ei veloiteta mitään",
+        "chargedRetest": "tästä ajosta ei veloiteta mitään",
         "chargedNothing": "ei vielä mitään",
         "chargedSoFar": "käytetty tähän mennessä",
         "chargedFinal": "lopullinen summa",
@@ -1057,12 +1017,12 @@
         "title": "Pitääkö pysäyttää?",
         "first": "{kind, select, cancel {Pysäytystä pyydettiin} hold {Tämä ajo keskeytetään tarkistuksen ajaksi} stall {Skanneria pyydettiin pysähtymään ja aloittamaan alusta} other {Tätä ajoa pysäytetään}}{hasTime, select, yes { klo {time}} other {}}.",
         "second": "{back, select, yes {Se palaa jonoon} other {Se päättyy}} heti, kun työprosessi vahvistaa{hasDeadline, select, yes {, viimeistään klo {deadline}} other {}}.",
-        "waitingRetest": "Tämä uusintatesti ei ole alkanut. Sen peruminen ei maksa mitään, ja se käyttää testin ainoan maksuttoman uusintatestin.",
+        "waitingRetest": "Tämä ajo ei ole alkanut. Sen peruminen ei maksa mitään.",
         "waiting": "Tämä ajo ei ole alkanut. Sen peruminen ei maksa mitään, ja koko varaus palaa saldoosi.",
-        "workingRetest": "Työprosessi pysähtyy kymmenen minuutin sisällä. Uusintatestin pysäyttäminen ei maksa mitään, ja se käyttää testin ainoan maksuttoman uusintatestin.",
+        "workingRetest": "Työprosessi pysähtyy kymmenen minuutin sisällä. Pysäyttäminen ei maksa mitään.",
         "working": "Työprosessi pysähtyy kymmenen minuutin sisällä. Tähän mennessä tehty työ veloitetaan (tällä hetkellä {charged}), ja loput varauksesta vapautetaan.",
         "confirmCancel": "Kyllä, peru tämä arviointi.",
-        "confirmRetest": "Kyllä, pysäytä tämä uusintatesti.",
+        "confirmRetest": "Kyllä, pysäytä tämä arviointi.",
         "confirmStop": "Kyllä, pysäytä tämä arviointi ja veloita tehty työ.",
         "cancel": "Peru arviointi",
         "stop": "Pysäytä arviointi",
@@ -1119,7 +1079,7 @@
         "suppressed": "Emme lähetä postia osoitteeseen {to}: aiempi posti tähän osoitteeseen palautui tai hylättiin. Ota yhteyttä tukeen.",
         "failed": "Koodin sisältävää viestiä ei voitu lähettää osoitteeseen {to}. Pyydä uusi koodi. Jos tämä toistuu, ota yhteyttä tukeen."
       },
-      "review": "Raportti on sinetöity raporttiavaimellesi. Ennen kuin se luovutetaan sinulle, tiimimme jäsen käy läpi tämän Deep-testin havainnot. Saat viestin raportin avauskoodin kera, kun se luovutetaan.",
+      "review": "Raportti on sinetöity raporttiavaimellesi. Ennen kuin se luovutetaan sinulle, tiimimme asiantuntija käy läpi tämän Deep-testin havainnot. Saat viestin raportin avauskoodin kera, kun se luovutetaan.",
       "sealed": "Raportti on sinetöity raporttiavaimellesi. Portaali tallentaa vain sinetöidyn tiedoston eikä voi avata sitä.",
       "sealedToKey": "Sinetöity avaimelle",
       "earlierKey": "Aiempi avain. Tämä raportti aukeaa sen avaimen tunnuslauseella.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Mitä se maksaa?",
-        "a": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa: {prices}. {onRequest}-testien hinta sovitaan pyynnöstä. Pentest- ja Deep-testiin sisältyy yksi maksuton uusintatesti {days} päivän kuluessa testin valmistumisesta."
+        "a": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa: {prices}. {onRequest}-testien hinta sovitaan pyynnöstä."
       },
       "clean": {
         "q": "Entä jos mitään ei löydy?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Hinnat.",
-      "text": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa. Testi ei koskaan maksa enempää kuin sen hinta. Pentest- ja Deep-testiin sisältyy yksi maksuton uusintatesti {days} päivän sisällä.",
+      "text": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa. Testi ei koskaan maksa enempää kuin sen hinta.",
       "featured": "hyvä ensimmäinen valinta",
       "from": "alkaen",
       "exVat": "ilman arvonlisäveroa",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Etkö pyytänyt tätä? Sulje tämä sivu ja kirjoita osoitteeseen {abuse}: mitään ei tapahdu ennen kuin painiketta painetaan."
   },
   "packages": {
-    "retestLine": "Yksi maksuton uusintatesti samalle verkkotunnukselle, aloitettuna {days} päivän kuluessa testin valmistumisesta",
     "from": "alkaen {price}",
     "testLabel": "{test}: {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Koko agenttiparvi, muuttamatta sivuston tietoja",
         "1": "Varmennetut havainnot: jokainen korkean ja kriittisen tason väite toistetaan ennen kuin se päätyy raporttiin",
-        "2": "Sinetöity loppuraportti",
-        "3": "Yksi maksuton uusintatesti samalle verkkotunnukselle, aloitettuna {days} päivän kuluessa testin valmistumisesta"
+        "2": "Sinetöity loppuraportti"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Kaikki, mitä Pentest sisältää",
         "1": "Todiste vaikutuksesta: agentit voivat muuttaa itse luomiaan objekteja ja palauttaa ne",
         "2": "Vain nimenomaisella suostumuksellasi tietoja muuttaviin testeihin",
-        "3": "Tiimimme jäsen käy läpi jokaisen havainnon ennen kuin raportti luovutetaan sinulle, myös uusintatestissä",
-        "4": "Luovutetun raportin mukana linkki, jolla voit sopia kanssamme puhelun siitä",
-        "5": "Yksi maksuton uusintatesti samalle verkkotunnukselle, aloitettuna {days} päivän kuluessa testin valmistumisesta"
+        "3": "Tiimimme asiantuntija käy läpi jokaisen havainnon ennen kuin raportti luovutetaan sinulle",
+        "4": "Luovutetun raportin mukana linkki, jolla voit sopia kanssamme puhelun siitä"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Raportti julkaistu tarkistuksen jälkeen: {host}",
       "title": "Raporttisi on julkaistu",
-      "reviewed": "Tiimimme jäsen on käynyt läpi löydökset, jotka koskevat {retest, select, yes {kohteen {host} {name}-testisi maksutonta uusintatestiä} other {kohteen {host} {name}-testiäsi}}, ja sinetöity raportti on nyt julkaistu sinulle.",
+      "reviewed": "Tiimimme asiantuntija on käynyt läpi löydökset, jotka koskevat kohteen {host} {name}-testiäsi, ja sinetöity raportti on nyt julkaistu sinulle.",
       "code": "48 tunnin koodi sen avaamiseen tulee erillisessä viestissä \"Sinetöity raportti valmis: {host}\". Avaat raportin selaimessasi raportin tunnuslauseella.",
       "call": "Jos haluat käydä raportin läpi kanssamme, varaa puhelu tästä raportista: käytä alla olevaa painiketta tai lähetä viesti osoitteeseen {support} aiheella \"{subject}\".",
       "cta": "Varaa puhelu tästä raportista"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Kohteen {host} asiantuntijatarkistus alkoi",
-      "body": "{retest, select, yes {Kohteen {host} {name}-testisi maksuton uusintatesti} other {Kohteen {host} {name}-testisi}} on valmis ja sen raportti on sinetöity raporttiavaimellesi. Tiimimme jäsen käy nyt läpi löydöksiä ennen kuin raportti julkaistaan sinulle. Saat viestin raportin avauskoodilla, kun se julkaistaan."
+      "body": "Kohteen {host} {name}-testisi on valmis ja sen raportti on sinetöity raporttiavaimellesi. Tiimimme asiantuntija käy nyt läpi löydöksiä ennen kuin raportti julkaistaan sinulle. Saat viestin raportin avauskoodilla, kun se julkaistaan."
     },
     "deepReviewReleased": {
       "title": "Raportti julkaistu tarkistuksen jälkeen: {host}",
-      "body": "Tiimimme jäsen on käynyt läpi löydökset, jotka koskevat {retest, select, yes {kohteen {host} {name}-testisi maksutonta uusintatestiä} other {kohteen {host} {name}-testiäsi}}, ja raportti on julkaistu sinulle. Avauskoodi tulee sähköpostilla. Jos haluat käydä raportin läpi kanssamme, varaa puhelu testin sivulta."
-    },
-    "retestQueued": {
-      "title": "Uusintatesti jonossa",
-      "body": "Kohteen {host} maksuton uusintatestisi on jonossa. {queue} Se on {name}-testiisi sisältyvä uusintatesti{hasDay, select, yes {, joka valmistui {day}} other {}}, joten mitään ei varata eikä veloiteta. Ilmoitamme, kun ajo alkaa."
+      "body": "Tiimimme asiantuntija on käynyt läpi löydökset, jotka koskevat kohteen {host} {name}-testiäsi, ja raportti on julkaistu sinulle. Avauskoodi tulee sähköpostilla. Jos haluat käydä raportin läpi kanssamme, varaa puhelu testin sivulta."
     },
     "walletActionTopup": {
       "title": "Saldo lisätty",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Peruutusta pyydetty: {host}",
-      "body": "Työprosessia on pyydetty pysähtymään, ja uusintatesti päättyy heti, kun se vahvistaa, viimeistään kymmenessä minuutissa. Uusintatesti on maksuton, joten mitään ei veloiteta."
+      "body": "Työprosessia on pyydetty pysähtymään, ja ajo päättyy heti, kun se vahvistaa, viimeistään kymmenessä minuutissa. Tästä ajosta ei veloiteta mitään."
     },
     "runHold": {
       "title": "Kohteen {host} arviointisi on keskeytetty tarkistuksen ajaksi",

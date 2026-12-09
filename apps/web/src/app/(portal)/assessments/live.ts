@@ -26,7 +26,7 @@ export async function runLive(run: {
   stopRequestedAt: Date | null;
   briefingsSent: number;
   chargedCents: number;
-  /** The meter of a free retest moves with its cost while its charge stays at zero (retests.ts). */
+  /** The meter of a free retest queued before that offer ended moves with its cost while its charge stays at zero (retests.ts). */
   internalCostCents?: number;
   findings: unknown;
 }): Promise<RunLive> {

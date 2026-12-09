@@ -718,7 +718,6 @@
       "empty": "Še ni preizkusov",
       "emptyBody": "Preverite domeno, nato izberite Hitri pregled, Pentest ali Deep. Test se začne iz vašega stanja ali pa ga plačate ob zaključku nakupa.",
       "choosePackage": "Izberite paket",
-      "freeRetest": "brezplačen ponovni preizkus",
       "briefings": "{count, plural, one {# poročilo} two {# poročili} few {# poročila} other {# poročil}}",
       "notifications": "Obvestila",
       "all": "Vse",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Končano",
-          "text": "Po e-pošti pošljemo kodo za prevzem, veljavno 48 ur. Poročilo preizkusa Deep izdamo šele, ko ugotovitve pregleda nekdo iz naše ekipe."
+          "text": "Po e-pošti pošljemo kodo za prevzem, veljavno 48 ur. Poročilo preizkusa Deep izdamo šele, ko ugotovitve pregleda strokovnjak iz naše ekipe."
         }
       },
       "empty": "Še ni preizkusov",
@@ -779,7 +778,6 @@
         "status": "Stanje",
         "started": "Začeto"
       },
-      "freeRetest": "brezplačen ponovni preizkus",
       "notStarted": "ni začeto"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Vaše stanje: na voljo {amount}",
       "packageNote1": "Hitri pregled preslika stran in jo preveri z zahtevami, ki samo berejo. Pentest zažene celoten roj, ne da bi spreminjal podatke. Test Deep lahko vpliv dokaže tudi tako, da spremeni objekte, ki jih ustvari sam, a samo z vašim izrecnim soglasjem. Cene so brez DDV; kjer se DDV obračuna, ga Stripe doda ob zaključku nakupa.",
       "packageNote2": "Dokončan test stane svojo ceno, čist rezultat največ €50. Test, ki se konča predčasno ali ga ustavite, stane opravljeno delo, največ do cene. Kar test ne porabi, ostane na vašem stanju, dokler je dobroimetje veljavno. Datume prikazuje stran z denarnico.",
-      "packageNote3": "Pentest in test Deep vključujeta en brezplačen ponovni test iste domene v istem paketu, ki ga začnete s strani dokončanega testa v {days} dneh po njegovem koncu. Ponovni test ne zadrži ničesar in nič ne stane.",
       "usually": "Običajno {typical}, ko se začne",
       "quote": "Zahtevajte ponudbo",
       "fifo": "Testi se obdelujejo po vrstnem redu prihoda.",
@@ -897,48 +894,11 @@
         "chipAhead": "Po zagonu",
         "chipWaiting": "V pregledu",
         "chipReleased": "Objavljeno",
-        "ahead": "Ko se ta test Deep konča s poročilom, oseba iz naše ekipe pregleda vsako ugotovitev, preden vam poročilo sprostimo. Ko je sproščeno, prejmete sporočilo.",
-        "waiting": "Oseba iz naše ekipe pregleduje ugotovitve tega testa Deep, preden vam poročilo sprostimo. Ko je poročilo sproščeno, prejmete sporočilo s kodo za odpiranje.",
-        "releasedOn": "Oseba iz naše ekipe je pregledala ugotovitve tega testa Deep in poročilo sprostila {date}. Ga želite pregledati skupaj z nami?",
-        "released": "Oseba iz naše ekipe je pregledala ugotovitve tega testa Deep in poročilo sprostila. Ga želite pregledati skupaj z nami?",
+        "ahead": "Ko se ta test Deep konča s poročilom, strokovnjak iz naše ekipe pregleda vsako ugotovitev, preden vam poročilo sprostimo. Ko je sproščeno, prejmete sporočilo.",
+        "waiting": "Strokovnjak iz naše ekipe pregleduje ugotovitve tega testa Deep, preden vam poročilo sprostimo. Ko je poročilo sproščeno, prejmete sporočilo s kodo za odpiranje.",
+        "releasedOn": "Strokovnjak iz naše ekipe je pregledal ugotovitve tega testa Deep in poročilo sprostil {date}. Ga želite pregledati skupaj z nami?",
+        "released": "Strokovnjak iz naše ekipe je pregledal ugotovitve tega testa Deep in poročilo sprostil. Ga želite pregledati skupaj z nami?",
         "call": "Dogovorite se za klic o tem poročilu"
-      },
-      "retest": {
-        "title": "Brezplačen ponovni test",
-        "chipIncluded": "Vključeno",
-        "chipUsed": "Porabljeno",
-        "chipExpired": "Poteklo",
-        "moment": "{day} ob {time} UTC",
-        "test": "test",
-        "of": "To je brezplačen ponovni test vašega testa {test} za {host}. Zanj se nič ne zadrži in nič ne zaračuna, tudi če je preklican ali se konča predčasno, in je edini ponovni test tega testa.",
-        "ofCompleted": "To je brezplačen ponovni test vašega testa {test} za {host}, ki je bil dokončan {date}. Zanj se nič ne zadrži in nič ne zaračuna, tudi če je preklican ali se konča predčasno, in je edini ponovni test tega testa.",
-        "openOriginal": "Odpri prvotni test",
-        "used": "Edini brezplačni ponovni test tega testa je bil začet {date}. Test ima en ponovni test, tudi če je preklican ali se konča predčasno.",
-        "openRetest": "Odpri ponovni test",
-        "expired": "Brezplačen ponovni test tega testa je bilo mogoče začeti do {until}. Nov test za {host} začnete na strani Novo preverjanje, po ceni njegovega paketa.",
-        "available": "Ta test {test} vključuje en brezplačen ponovni test: isti paket za {host} še enkrat, na primer za preverjanje vaših popravkov. Nič se ne zadrži in nič ne zaračuna. Začnite ga pred {until}. Znova potrebuje veljavno dokazilo o lastništvu domene in vaše pooblastilo, in je edini ponovni test tega testa.",
-        "blockedDomain": "Za začetek ponovnega testa znova preverite {host}: dokazilo o lastništvu domene zdaj ni veljavno.",
-        "verifyDomain": "Preveri domeno",
-        "blockedKey": "Za začetek ponovnega testa nastavite geslo za poročila: njegovo poročilo je zapečateno z vašim ključem.",
-        "setPassphrase": "Nastavi geslo",
-        "start": "Začni brezplačen ponovni test",
-        "errors": {
-          "consent": "Za začetek ponovnega testa označite polje za pooblastilo.",
-          "consent-deep": "Ponovni test Deep potrebuje vaše izrecno soglasje za teste, ki spreminjajo podatke. Označite tudi drugo polje.",
-          "statement": "Besedilo pooblastila je bilo posodobljeno, medtem ko je bila ta stran odprta. Preberite ga znova in potrdite.",
-          "rate": "Preveč poskusov. Poskusite znova pozneje.",
-          "expired": "Čas za brezplačen ponovni test tega testa je potekel.",
-          "not-included": "Ta test nima brezplačnega ponovnega testa.",
-          "not-complete": "Brezplačen ponovni test se lahko začne, ko je ta test dokončan.",
-          "domain": "Domena tega testa v vašem računu ni več preverjena. Najprej jo znova preverite.",
-          "domain-expired": "Dokazilo o lastništvu te domene je poteklo. Najprej znova preverite domeno.",
-          "hold": "Ta račun je v pregledu. Ponovnega testa ne morete začeti, dokler pregled ni zaključen.",
-          "hold-domain": "Ta domena je v pregledu. Ponovnega testa zanjo ne morete začeti, dokler pregled ni zaključen.",
-          "key": "Najprej nastavite geslo za poročila. Končno poročilo je zapečateno z njim.",
-          "deletion": "Izbris vašega računa je načrtovan, zato se ponovni test ne more začeti. Najprej prekličite izbris na strani Račun.",
-          "failed": "Ponovnega testa ni bilo mogoče postaviti v vrsto in je še vedno na voljo. Poskusite znova.",
-          "unknown": "Ponovni test se ni mogel začeti. Preverite stran in poskusite znova."
-        }
       },
       "stopSentence": {
         "hold": "Ta zagon se začasno ustavlja zaradi pregleda naše službe za zlorabe. Pregledovalniku je naročeno, naj se ustavi, zagon pa čaka v vrsti, dokler pregled ni zaključen. Prekinjeni poskus se ne zaračuna.",
@@ -947,16 +907,16 @@
         "other": "Zahtevana je bila ustavitev. Delovnemu procesu je naročeno, naj se ustavi, in zagon se konča v desetih minutah."
       },
       "status": {
-        "heldRetest": "Ta ponovni test je začasno ustavljen zaradi pregleda naše službe za zlorabe. Med čakanjem se ne zaračuna.",
+        "heldRetest": "Ta zagon je začasno ustavljen zaradi pregleda naše službe za zlorabe. Med čakanjem se nič ne zaračuna.",
         "held": "Ta zagon je začasno ustavljen zaradi pregleda naše službe za zlorabe. Zadržanje ostane in med čakanjem se nič ne zaračuna.",
         "queued": "Čaka na delovni proces. Ko se začne, prejmete obvestilo.",
         "queuedAgain": "Čaka na delovni proces. Zagon je bil prekinjen in se začne znova od začetka, ko pride na vrsto.",
         "pending": "Ta zagon čaka na novo dokazilo o lastništvu svoje domene. Znova preverite domeno in zagon dobi nazaj svoje mesto v vrsti.",
         "running": "Roj teče. Posodobitve napredka se med testom prikazujejo spodaj.",
         "reporting": "Pregledovanje je končano. Ugotovitve se preverjajo glede na dokaze, poročilo pa se piše in zapečati z vašim ključem.",
-        "completeReview": "Končno poročilo je zapečateno. Oseba iz naše ekipe pregleduje ugotovitve, preden vam poročilo sprostimo, in ko je sproščeno, prejmete sporočilo.",
+        "completeReview": "Končno poročilo je zapečateno. Strokovnjak iz naše ekipe pregleduje ugotovitve, preden vam poročilo sprostimo, in ko je sproščeno, prejmete sporočilo.",
         "complete": "Končno poročilo je zapečateno. Koda in povezava za odpiranje sta vam bili poslani po e-pošti.",
-        "partialReview": "Zagon se je končal predčasno z delnim rezultatom. Poročilo zajema, kar je bilo testirano, in je zapečateno. Oseba iz naše ekipe pregleduje ugotovitve, preden vam poročilo sprostimo, in ko je sproščeno, prejmete sporočilo.",
+        "partialReview": "Zagon se je končal predčasno z delnim rezultatom. Poročilo zajema, kar je bilo testirano, in je zapečateno. Strokovnjak iz naše ekipe pregleduje ugotovitve, preden vam poročilo sprostimo, in ko je sproščeno, prejmete sporočilo.",
         "partial": "Zagon se je končal predčasno z delnim rezultatom. Poročilo zajema, kar je bilo testirano. Zapečateno je, koda in povezava za odpiranje pa sta vam bili poslani po e-pošti.",
         "cancelledCharged": "Zagon je bil preklican. Delo, opravljeno pred ustavitvijo, je bilo zaračunano, preostanek zadržanja pa je spet v vašem dobroimetju.",
         "cancelled": "Zagon je bil preklican. Nič ni bilo zaračunano{back, select, yes { in zadržanje je spet v vašem dobroimetju} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Ustvarjena je bila nova koda za dostavo. Stara koda ne deluje več.",
         "reissueLimited": "Nova koda ni bila ustvarjena: za to poročilo je dosežena omejitev novih kod na uro. Kartica pod Končno poročilo pove, kdaj bo naslednja mogoča.",
         "noReport": "Ta zagon še nima zapečatenega poročila.",
-        "cancelDoneRetest": "Ponovni test je bil preklican, preden se je začel. Nič ni bilo zaračunano.",
+        "cancelDoneRetest": "Preverjanje je bilo preklicano, preden se je začelo. Nič ni bilo zaračunano.",
         "cancelDone": "Preverjanje je bilo preklicano, preden se je začelo. Nič ni bilo zaračunano in zadržanje je spet v vašem dobroimetju.",
         "cancelRequested": "Ustavitev je na poti do delovnega procesa. Zagon se konča takoj, ko jo ta potrdi, najpozneje v desetih minutah.",
         "stopped": "Preverjanje je ustavljeno.",
@@ -997,11 +957,11 @@
         "mode": "Način {mode}",
         "price": "Cena",
         "free": "Brezplačno",
-        "priceRetest": "ponovni test, vključen v prejšnji test",
+        "priceRetest": "brez zadržanja",
         "priceHeld": "zadržano, dokler je zagon odprt",
         "priceReleased": "zadržanje sproščeno",
         "charged": "Zaračunano",
-        "chargedRetest": "za ponovni test se nič ne zaračuna",
+        "chargedRetest": "za ta zagon se nič ne zaračuna",
         "chargedNothing": "še nič",
         "chargedSoFar": "doslej porabljeno",
         "chargedFinal": "končni znesek",
@@ -1057,12 +1017,12 @@
         "title": "Želite ustaviti?",
         "first": "{kind, select, cancel {Zahtevana je bila ustavitev} hold {Ta zagon se začasno ustavlja zaradi pregleda} stall {Pregledovalniku je bilo naročeno, naj se ustavi in začne znova} other {Ta zagon se ustavlja}}{hasTime, select, yes { ob {time}} other {}}.",
         "second": "{back, select, yes {Vrne se v vrsto} other {Konča se}}, takoj ko delovni proces potrdi{hasDeadline, select, yes {, najpozneje ob {deadline}} other {}}.",
-        "waitingRetest": "Ta ponovni test se še ni začel. Preklic ne stane nič in porabi edini brezplačni ponovni test njegovega testa.",
+        "waitingRetest": "Ta zagon se še ni začel. Preklic ne stane nič.",
         "waiting": "Ta zagon se še ni začel. Preklic ne stane nič in celotno zadržanje se vrne v vaše dobroimetje.",
-        "workingRetest": "Delovni proces se ustavi v desetih minutah. Ustavitev ponovnega testa ne stane nič in porabi edini brezplačni ponovni test njegovega testa.",
+        "workingRetest": "Delovni proces se ustavi v desetih minutah. Ustavitev ne stane nič.",
         "working": "Delovni proces se ustavi v desetih minutah. Doslej opravljeno delo se zaračuna (trenutno {charged}), preostanek zadržanja pa se sprosti.",
         "confirmCancel": "Da, prekliči to preverjanje.",
-        "confirmRetest": "Da, ustavi ta ponovni test.",
+        "confirmRetest": "Da, ustavi to preverjanje.",
         "confirmStop": "Da, ustavi to preverjanje in zaračunaj opravljeno delo.",
         "cancel": "Prekliči preverjanje",
         "stop": "Ustavi preverjanje",
@@ -1119,7 +1079,7 @@
         "suppressed": "Na {to} ne pošiljamo e-pošte: prejšnja e-pošta na ta naslov se je vrnila ali je bila zavrnjena. Obrnite se na podporo.",
         "failed": "E-pošte s kodo ni bilo mogoče poslati na {to}. Zahtevajte novo kodo. Če se to ponavlja, se obrnite na podporo."
       },
-      "review": "Poročilo je zaklenjeno z vašim ključem za poročilo. Preden vam ga izdamo, ugotovitve tega testa Deep pregleda oseba iz naše ekipe. Ko je poročilo izdano, prejmete sporočilo s kodo za odpiranje.",
+      "review": "Poročilo je zaklenjeno z vašim ključem za poročilo. Preden vam ga izdamo, ugotovitve tega testa Deep pregleda strokovnjak iz naše ekipe. Ko je poročilo izdano, prejmete sporočilo s kodo za odpiranje.",
       "sealed": "Poročilo je zaklenjeno z vašim ključem za poročilo. Portal hrani samo zaklenjeno datoteko in je ne more odpreti.",
       "sealedToKey": "Zaklenjeno s ključem",
       "earlierKey": "Prejšnji ključ. To poročilo se odpre z geslom, ki ga je imel ta ključ.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Koliko stane?",
-        "a": "Ena fiksna cena na test, brez DDV: {prices}. Cene za {onRequest} so po dogovoru. Pentest in test Deep vključujeta en brezplačen ponovni test v {days} dneh po koncu testa."
+        "a": "Ena fiksna cena na test, brez DDV: {prices}. Cene za {onRequest} so po dogovoru."
       },
       "clean": {
         "q": "Kaj, če ne najdete ničesar?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Cene.",
-      "text": "Ena fiksna cena na test, brez DDV. Test nikoli ne stane več od svoje cene. Pentest in test Deep vključujeta en brezplačen ponovni test v {days} dneh.",
+      "text": "Ena fiksna cena na test, brez DDV. Test nikoli ne stane več od svoje cene.",
       "featured": "dobra prva izbira",
       "from": "od",
       "exVat": "brez DDV",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Tega niste zahtevali? Zaprite to stran in pišite na {abuse}: dokler ne pritisnete gumba, se nič ne zgodi."
   },
   "packages": {
-    "retestLine": "En brezplačen ponovni test iste domene, začet v {days} dneh po koncu testa",
     "from": "od {price}",
     "testLabel": "{test} za {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Celoten roj agentov, brez spreminjanja podatkov na spletnem mestu",
         "1": "Preverjene ugotovitve: vsako visoko in kritično trditev ponovimo, preden pride v poročilo",
-        "2": "Zapečateno končno poročilo",
-        "3": "En brezplačen ponovni test iste domene, začet v {days} dneh po koncu testa"
+        "2": "Zapečateno končno poročilo"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Vse iz paketa Pentest",
         "1": "Dokaz vpliva: agenti lahko spremenijo objekte, ki jih ustvarijo sami, in jih povrnejo",
         "2": "Samo z vašim izrecnim soglasjem za teste, ki spreminjajo podatke",
-        "3": "Član naše ekipe pregleda vsako ugotovitev, preden vam poročilo sprostimo, tudi pri ponovnem testu",
-        "4": "S sproščenim poročilom dobite povezavo, da z nami dogovorite klic o njem",
-        "5": "En brezplačen ponovni test iste domene, začet v {days} dneh po koncu testa"
+        "3": "Strokovnjak iz naše ekipe pregleda vsako ugotovitev, preden vam poročilo sprostimo",
+        "4": "S sproščenim poročilom dobite povezavo, da z nami dogovorite klic o njem"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Poročilo sproščeno po pregledu: {host}",
       "title": "Vaše poročilo je sproščeno",
-      "reviewed": "Član naše ekipe je pregledal ugotovitve {retest, select, yes {brezplačnega ponovnega preizkusa vašega {name} za {host}} other {vašega {name} za {host}}}, zaklenjeno poročilo pa je zdaj sproščeno za vas.",
+      "reviewed": "Strokovnjak iz naše ekipe je pregledal ugotovitve vašega {name} za {host}, zaklenjeno poročilo pa je zdaj sproščeno za vas.",
       "code": "Koda za odpiranje, veljavna 48 ur, pride v ločenem sporočilu \"Zaklenjeno poročilo za {host} je pripravljeno\". Poročilo odprete v brskalniku z geslom za poročilo.",
       "call": "Če želite poročilo pregledati z nami, se dogovorite za klic o tem poročilu: uporabite spodnji gumb ali pišite na {support} z zadevo \"{subject}\".",
       "cta": "Dogovorite se za klic o poročilu"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Strokovni pregled {host} se je začel",
-      "body": "{retest, select, yes {Brezplačni ponovni preizkus vašega {name} za {host}} other {Vaš {name} za {host}}} je končan, njegovo poročilo pa je zaklenjeno z vašim ključem za poročilo. Član naše ekipe zdaj pregleduje ugotovitve, preden bo poročilo sproščeno za vas. Ko bo sproščeno, prejmete sporočilo s kodo za odpiranje poročila."
+      "body": "Vaš {name} za {host} je končan, njegovo poročilo pa je zaklenjeno z vašim ključem za poročilo. Strokovnjak iz naše ekipe zdaj pregleduje ugotovitve, preden bo poročilo sproščeno za vas. Ko bo sproščeno, prejmete sporočilo s kodo za odpiranje poročila."
     },
     "deepReviewReleased": {
       "title": "Poročilo sproščeno po pregledu: {host}",
-      "body": "Član naše ekipe je pregledal ugotovitve {retest, select, yes {brezplačnega ponovnega preizkusa vašega {name} za {host}} other {vašega {name} za {host}}}, poročilo pa je sproščeno za vas. Koda za odpiranje pride po e-pošti. Če želite poročilo pregledati z nami, se za klic dogovorite na strani preizkusa."
-    },
-    "retestQueued": {
-      "title": "Ponovni preizkus je v čakalni vrsti",
-      "body": "Vaš brezplačni ponovni preizkus {host} je v čakalni vrsti. {queue} To je ponovni preizkus, vključen v vaš {name}{hasDay, select, yes {, ki je bil končan {day}} other {}}, zato se nič ne rezervira ali zaračuna. Obvestimo vas, ko se preverjanje začne."
+      "body": "Strokovnjak iz naše ekipe je pregledal ugotovitve vašega {name} za {host}, poročilo pa je sproščeno za vas. Koda za odpiranje pride po e-pošti. Če želite poročilo pregledati z nami, se za klic dogovorite na strani preizkusa."
     },
     "walletActionTopup": {
       "title": "Dobroimetje dodano",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Zahtevan preklic za {host}",
-      "body": "Delovnemu procesu je bilo naročeno, naj se ustavi, ponovni preizkus pa se konča, takoj ko to potrdi, najpozneje v desetih minutah. Ponovni preizkus je brezplačen, zato se nič ne zaračuna."
+      "body": "Delovnemu procesu je bilo naročeno, naj se ustavi, zagon pa se konča, takoj ko to potrdi, najpozneje v desetih minutah. Za ta zagon se nič ne zaračuna."
     },
     "runHold": {
       "title": "Vaša ocena {host} je zaustavljena zaradi pregleda",

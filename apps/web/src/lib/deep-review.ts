@@ -11,13 +11,14 @@ import { listedAddresses } from "@/lib/staff-roles";
 
 // The expert review of a Deep test (fixed packages, phase 3, as the owner decided on 3 December 2026).
 //
-// The report of a Deep test, and of its free retest, does not reach the customer until a member of staff with the
-// Ops or Admin role (action "run.review", src/lib/staff-roles.ts) has reviewed its findings and released it:
+// The report of a Deep test does not reach the customer until a member of staff with the Ops or Admin role (action
+// "run.review", src/lib/staff-roles.ts) has reviewed its findings and released it. So does the report of a free
+// retest of a Deep test that was queued before that offer ended (src/lib/retests.ts):
 //
 //   1. When the run ends with a report (COMPLETE or PARTIAL), run-lifecycle.finishRun opens a RunReview in the
 //      transaction that settles the run. From then on report-bundle.issueDeliveryCode refuses to issue a code for
 //      it, for the first code, for "Email me a new code" and for staff alike, so the sealed report cannot be opened.
-//   2. The customer is told that a person on our team reviews the findings and that a message follows on release,
+//   2. The customer is told that an expert from our team reviews the findings and that a message follows on release,
 //      and the staff on the Ops and Admin lists get a mail. The waiting reviews are on the overview of the console
 //      and in the list of runs; the run file shows the findings (title, severity, status, endpoint) to the roles
 //      that may release.
@@ -30,7 +31,7 @@ import { listedAddresses } from "@/lib/staff-roles";
 // own account. The money of the run is settled when it ends, as for every test: the review does not change it.
 // A report withdrawn while its review waits (report-bundle.withdrawReportForRun) closes the review as "withdrawn".
 
-/** Whether a run's report is held for the expert review: a Deep test, or its retest, that ended with a report. */
+/** Whether a run's report is held for the expert review: a Deep test that ended with a report. */
 export function reviewHoldsReport(run: { tier: string; status: string }): boolean {
   return needsExpertReview(run.tier) && runHasReport(run.status);
 }
@@ -51,15 +52,15 @@ export function reviewerAddresses(env: Record<string, string | undefined> = proc
   return [...new Set(all)].filter((address) => /^[^\s@,;<>]+@[^\s@,;<>]+$/.test(address)).slice(0, 20);
 }
 
-/** The test in the staff mail: "Deep test", or "free retest of a Deep test". */
+/** The test in the staff mail: "Deep test", or "free retest of a Deep test" for a retest queued before that offer ended. */
 function staffWords(run: { tier: string; retestOfRunId: string | null }): string {
   const name = packageForTier(run.tier)?.testName ?? "test";
   return run.retestOfRunId ? `free retest of a ${name}` : name;
 }
 
-/** Values for the customer texts (notifications.deepReview*, emails.deepReviewReleased): the test, its host, retest or not. */
-function testParams(run: { tier: string; host: string; retestOfRunId: string | null }) {
-  return { name: packageForTier(run.tier)?.testName ?? "test", host: run.host, retest: run.retestOfRunId ? "yes" : "no" };
+/** Values for the customer texts (notifications.deepReview*, emails.deepReviewReleased): the test and its host. */
+function testParams(run: { tier: string; host: string }) {
+  return { name: packageForTier(run.tier)?.testName ?? "test", host: run.host };
 }
 
 /**

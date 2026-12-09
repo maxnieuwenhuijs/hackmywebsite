@@ -718,7 +718,6 @@
       "empty": "Brak testów",
       "emptyBody": "Zweryfikuj domenę, a następnie wybierz Szybki skan, Pentest lub test Deep. Test startuje z salda albo płacisz za niego przy kasie.",
       "choosePackage": "Wybierz pakiet",
-      "freeRetest": "bezpłatny ponowny test",
       "briefings": "{count, plural, one {# aktualizacja} few {# aktualizacje} many {# aktualizacji} other {# aktualizacji}}",
       "notifications": "Powiadomienia",
       "all": "Wszystkie",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Zakończony",
-          "text": "Wysyłamy e-mailem kod dostarczenia ważny 48 godzin. Raport z testu Deep jest udostępniany dopiero po tym, jak osoba z naszego zespołu sprawdzi jego ustalenia."
+          "text": "Wysyłamy e-mailem kod dostarczenia ważny 48 godzin. Raport z testu Deep jest udostępniany dopiero po tym, jak ekspert z naszego zespołu sprawdzi jego ustalenia."
         }
       },
       "empty": "Brak testów",
@@ -779,7 +778,6 @@
         "status": "Status",
         "started": "Rozpoczęto"
       },
-      "freeRetest": "bezpłatny ponowny test",
       "notStarted": "nie rozpoczęto"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Twoje saldo: dostępne {amount}",
       "packageNote1": "Szybki skan mapuje stronę i sprawdza ją żądaniami tylko do odczytu. Pentest uruchamia pełny rój bez zmieniania danych. Test Deep może też udowodnić wpływ, zmieniając obiekty, które sam tworzy, wyłącznie za Twoją wyraźną zgodą. Ceny nie zawierają VAT; tam, gdzie obowiązuje VAT, Stripe dolicza go przy kasie.",
       "packageNote2": "Zakończony test kosztuje swoją cenę, czysty wynik maksymalnie €50. Test, który kończy się wcześniej lub który zatrzymasz, kosztuje wykonaną pracę, do wysokości ceny. To, czego test nie wykorzysta, pozostaje na saldzie tak długo, jak te środki są ważne. Strona portfela pokazuje daty.",
-      "packageNote3": "Pentest i test Deep obejmują jeden bezpłatny ponowny test tej samej domeny w tym samym pakiecie, uruchamiany ze strony zakończonego testu w ciągu {days} dni od jego zakończenia. Ponowny test niczego nie blokuje i nic nie kosztuje.",
       "usually": "Zwykle {typical} od startu",
       "quote": "Poproś o wycenę",
       "fifo": "Testy są obsługiwane w kolejności zgłoszeń.",
@@ -897,48 +894,11 @@
         "chipAhead": "Po teście",
         "chipWaiting": "W przeglądzie",
         "chipReleased": "Udostępniony",
-        "ahead": "Gdy ten test Deep zakończy się raportem, osoba z naszego zespołu sprawdzi każde ustalenie, zanim raport zostanie Ci udostępniony. Otrzymasz wiadomość, gdy to nastąpi.",
-        "waiting": "Osoba z naszego zespołu sprawdza ustalenia tego testu Deep, zanim raport zostanie Ci udostępniony. Gdy raport zostanie udostępniony, otrzymasz wiadomość z kodem do jego otwarcia.",
-        "releasedOn": "Osoba z naszego zespołu sprawdziła ustalenia tego testu Deep i udostępniła raport {date}. Chcesz omówić go z nami?",
-        "released": "Osoba z naszego zespołu sprawdziła ustalenia tego testu Deep i udostępniła raport. Chcesz omówić go z nami?",
+        "ahead": "Gdy ten test Deep zakończy się raportem, ekspert z naszego zespołu sprawdzi każde ustalenie, zanim raport zostanie Ci udostępniony. Otrzymasz wiadomość, gdy to nastąpi.",
+        "waiting": "Ekspert z naszego zespołu sprawdza ustalenia tego testu Deep, zanim raport zostanie Ci udostępniony. Gdy raport zostanie udostępniony, otrzymasz wiadomość z kodem do jego otwarcia.",
+        "releasedOn": "Ekspert z naszego zespołu sprawdził ustalenia tego testu Deep i udostępnił raport {date}. Chcesz omówić go z nami?",
+        "released": "Ekspert z naszego zespołu sprawdził ustalenia tego testu Deep i udostępnił raport. Chcesz omówić go z nami?",
         "call": "Umów rozmowę o tym raporcie"
-      },
-      "retest": {
-        "title": "Bezpłatny ponowny test",
-        "chipIncluded": "W cenie",
-        "chipUsed": "Wykorzystany",
-        "chipExpired": "Wygasł",
-        "moment": "{day} o {time} UTC",
-        "test": "test",
-        "of": "To bezpłatny ponowny test Twojego testu {test} dla {host}. Nic nie jest za niego blokowane ani pobierane, także gdy zostanie anulowany lub zakończy się wcześniej, i jest to jedyny ponowny test tego testu.",
-        "ofCompleted": "To bezpłatny ponowny test Twojego testu {test} dla {host}, zakończonego {date}. Nic nie jest za niego blokowane ani pobierane, także gdy zostanie anulowany lub zakończy się wcześniej, i jest to jedyny ponowny test tego testu.",
-        "openOriginal": "Otwórz test, który jest powtarzany",
-        "used": "Jedyny bezpłatny ponowny test tego testu został uruchomiony {date}. Test ma jeden ponowny test, także gdy zostanie on anulowany lub zakończy się wcześniej.",
-        "openRetest": "Otwórz ponowny test",
-        "expired": "Bezpłatny ponowny test tego testu można było uruchomić do {until}. Nowy test {host} uruchamiasz w sekcji Nowy test, w cenie jego pakietu.",
-        "available": "Ten {test} obejmuje jeden bezpłatny ponowny test: ten sam pakiet na {host} jeszcze raz, na przykład aby sprawdzić poprawki. Nic nie jest blokowane ani pobierane. Uruchom go przed {until}. Wymaga ważnego dowodu własności domeny i ponownie Twojego upoważnienia, i jest to jedyny ponowny test tego testu.",
-        "blockedDomain": "Zweryfikuj ponownie {host}, aby uruchomić ponowny test: dowód własności domeny nie jest teraz ważny.",
-        "verifyDomain": "Zweryfikuj domenę",
-        "blockedKey": "Ustaw hasło do raportu, aby uruchomić ponowny test: jego raport jest pieczętowany Twoim kluczem.",
-        "setPassphrase": "Ustaw hasło",
-        "start": "Uruchom bezpłatny ponowny test",
-        "errors": {
-          "consent": "Zaznacz pole upoważnienia, aby uruchomić ponowny test.",
-          "consent-deep": "Ponowny test Deep wymaga Twojej wyraźnej zgody na testy zmieniające dane. Zaznacz też drugie pole.",
-          "statement": "Tekst upoważnienia został zaktualizowany, gdy ta strona była otwarta. Przeczytaj go ponownie i potwierdź.",
-          "rate": "Zbyt wiele prób. Spróbuj ponownie później.",
-          "expired": "Czas na bezpłatny ponowny test tego testu minął.",
-          "not-included": "Ten test nie obejmuje bezpłatnego ponownego testu.",
-          "not-complete": "Bezpłatny ponowny test można uruchomić po zakończeniu tego testu.",
-          "domain": "Domena tego testu nie jest już zweryfikowana na Twoim koncie. Najpierw zweryfikuj ją ponownie.",
-          "domain-expired": "Dowód własności tej domeny wygasł. Najpierw zweryfikuj domenę ponownie.",
-          "hold": "To konto jest w trakcie przeglądu. Nie możesz uruchomić ponownego testu, dopóki przegląd nie zostanie zamknięty.",
-          "hold-domain": "Ta domena jest w trakcie przeglądu. Nie możesz uruchomić dla niej ponownego testu, dopóki przegląd nie zostanie zamknięty.",
-          "key": "Najpierw ustaw hasło do raportu. Raport końcowy jest nim pieczętowany.",
-          "deletion": "Twoje konto jest zaplanowane do usunięcia, więc ponowny test nie może wystartować. Najpierw anuluj usunięcie na stronie Konto.",
-          "failed": "Nie udało się dodać ponownego testu do kolejki, nadal jest on dostępny. Spróbuj ponownie.",
-          "unknown": "Ponowny test nie mógł wystartować. Sprawdź stronę i spróbuj ponownie."
-        }
       },
       "stopSentence": {
         "hold": "Ten test jest wstrzymywany do przeglądu przez nasz dział zgłoszeń nadużyć. Skaner otrzymuje polecenie zatrzymania, a test czeka w kolejce do zamknięcia przeglądu. Za przerwaną próbę nie jest pobierana opłata.",
@@ -947,16 +907,16 @@
         "other": "Zażądano zatrzymania. Proces roboczy otrzymuje polecenie zatrzymania, a test kończy się w ciągu dziesięciu minut."
       },
       "status": {
-        "heldRetest": "Ten ponowny test jest wstrzymany do przeglądu przez nasz dział zgłoszeń nadużyć. Podczas oczekiwania nie jest pobierana opłata.",
+        "heldRetest": "Ten test jest wstrzymany do przeglądu przez nasz dział zgłoszeń nadużyć. Podczas oczekiwania nie jest pobierana opłata.",
         "held": "Ten test jest wstrzymany do przeglądu przez nasz dział zgłoszeń nadużyć. Zachowuje blokadę środków, a podczas oczekiwania nie jest pobierana opłata.",
         "queued": "Czeka na proces roboczy. Otrzymasz powiadomienie, gdy wystartuje.",
         "queuedAgain": "Czeka na proces roboczy. Test został przerwany i zacznie się od początku, gdy nadejdzie jego kolej.",
         "pending": "Ten test czeka na nowy dowód własności domeny. Zweryfikuj domenę ponownie, a test odzyska swoje miejsce w kolejce.",
         "running": "Rój pracuje. Aktualizacje postępu pojawiają się poniżej w miarę trwania testu.",
         "reporting": "Skan zakończony. Ustalenia są sprawdzane z dowodami, a raport jest pisany i pieczętowany Twoim kluczem.",
-        "completeReview": "Raport końcowy jest zapieczętowany. Osoba z naszego zespołu sprawdza ustalenia, zanim raport zostanie Ci udostępniony, a Ty otrzymasz wiadomość, gdy to nastąpi.",
+        "completeReview": "Raport końcowy jest zapieczętowany. Ekspert z naszego zespołu sprawdza ustalenia, zanim raport zostanie Ci udostępniony, a Ty otrzymasz wiadomość, gdy to nastąpi.",
         "complete": "Raport końcowy jest zapieczętowany. Kod i link do jego otwarcia wysłaliśmy Ci e-mailem.",
-        "partialReview": "Test zakończył się wcześniej z częściowym wynikiem. Raport obejmuje to, co przetestowano, i jest zapieczętowany. Osoba z naszego zespołu sprawdza ustalenia, zanim raport zostanie Ci udostępniony, a Ty otrzymasz wiadomość, gdy to nastąpi.",
+        "partialReview": "Test zakończył się wcześniej z częściowym wynikiem. Raport obejmuje to, co przetestowano, i jest zapieczętowany. Ekspert z naszego zespołu sprawdza ustalenia, zanim raport zostanie Ci udostępniony, a Ty otrzymasz wiadomość, gdy to nastąpi.",
         "partial": "Test zakończył się wcześniej z częściowym wynikiem. Raport obejmuje to, co przetestowano. Jest zapieczętowany, a kod i link do jego otwarcia wysłaliśmy Ci e-mailem.",
         "cancelledCharged": "Test został anulowany. Pobrano opłatę za pracę wykonaną przed zatrzymaniem, a reszta blokady wróciła na Twoje saldo.",
         "cancelled": "Test został anulowany. Nic nie zostało pobrane{back, select, yes {, a blokada wróciła na Twoje saldo} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Utworzono nowy kod dostarczenia. Stary kod już nie działa.",
         "reissueLimited": "Nie utworzono nowego kodu: osiągnięto limit nowych kodów na godzinę dla tego raportu. Karta w sekcji Raport końcowy pokazuje, kiedy możliwy będzie kolejny.",
         "noReport": "Ten test nie ma jeszcze zapieczętowanego raportu.",
-        "cancelDoneRetest": "Ponowny test został anulowany przed startem. Nic nie zostało pobrane.",
+        "cancelDoneRetest": "Test został anulowany przed startem. Nic nie zostało pobrane.",
         "cancelDone": "Test został anulowany przed startem. Nic nie zostało pobrane, a blokada wróciła na Twoje saldo.",
         "cancelRequested": "Polecenie zatrzymania jest w drodze do procesu roboczego. Test zakończy się, gdy tylko proces to potwierdzi, najpóźniej w ciągu dziesięciu minut.",
         "stopped": "Test został zatrzymany.",
@@ -997,11 +957,11 @@
         "mode": "Tryb {mode}",
         "price": "Cena",
         "free": "Bezpłatnie",
-        "priceRetest": "ponowny test w cenie wcześniejszego testu",
+        "priceRetest": "bez blokady środków",
         "priceHeld": "zablokowane, dopóki test jest otwarty",
         "priceReleased": "blokada zwolniona",
         "charged": "Pobrano",
-        "chargedRetest": "za ponowny test nic nie jest pobierane",
+        "chargedRetest": "za ten test nic nie jest pobierane",
         "chargedNothing": "na razie nic",
         "chargedSoFar": "wykorzystano dotąd",
         "chargedFinal": "kwota końcowa",
@@ -1057,12 +1017,12 @@
         "title": "Musisz zatrzymać?",
         "first": "{kind, select, cancel {Zażądano zatrzymania} hold {Ten test jest wstrzymywany do przeglądu} stall {Skaner otrzymał polecenie zatrzymania i ponownego startu} other {Ten test jest zatrzymywany}}{hasTime, select, yes { o {time}} other {}}.",
         "second": "{back, select, yes {Wraca do kolejki} other {Kończy się}}, gdy tylko proces roboczy to potwierdzi{hasDeadline, select, yes {, najpóźniej o {deadline}} other {}}.",
-        "waitingRetest": "Ten ponowny test nie wystartował. Anulowanie nic nie kosztuje i wykorzystuje jedyny bezpłatny ponowny test danego testu.",
+        "waitingRetest": "Ten test nie wystartował. Anulowanie nic nie kosztuje.",
         "waiting": "Ten test nie wystartował. Anulowanie nic nie kosztuje, a cała blokada wraca na Twoje saldo.",
-        "workingRetest": "Proces roboczy zatrzyma się w ciągu dziesięciu minut. Zatrzymanie ponownego testu nic nie kosztuje i wykorzystuje jedyny bezpłatny ponowny test danego testu.",
+        "workingRetest": "Proces roboczy zatrzyma się w ciągu dziesięciu minut. Zatrzymanie nic nie kosztuje.",
         "working": "Proces roboczy zatrzyma się w ciągu dziesięciu minut. Pobierana jest opłata za dotychczas wykonaną pracę (w tej chwili {charged}), a reszta blokady jest zwalniana.",
         "confirmCancel": "Tak, anuluj ten test.",
-        "confirmRetest": "Tak, zatrzymaj ten ponowny test.",
+        "confirmRetest": "Tak, zatrzymaj ten test.",
         "confirmStop": "Tak, zatrzymaj ten test i pobierz opłatę za wykonaną pracę.",
         "cancel": "Anuluj test",
         "stop": "Zatrzymaj test",
@@ -1119,7 +1079,7 @@
         "suppressed": "Nie wysyłamy wiadomości na {to}: wcześniejsze wiadomości na ten adres zostały odrzucone lub odmówiono ich przyjęcia. Skontaktuj się z pomocą techniczną.",
         "failed": "Nie udało się wysłać wiadomości z kodem na {to}. Poproś o nowy kod. Jeśli to się powtarza, skontaktuj się z pomocą techniczną."
       },
-      "review": "Raport jest zapieczętowany Twoim kluczem raportu. Zanim zostanie Ci udostępniony, osoba z naszego zespołu sprawdza ustalenia tego testu Deep. Gdy raport zostanie udostępniony, otrzymasz wiadomość z kodem do jego otwarcia.",
+      "review": "Raport jest zapieczętowany Twoim kluczem raportu. Zanim zostanie Ci udostępniony, ekspert z naszego zespołu sprawdza ustalenia tego testu Deep. Gdy raport zostanie udostępniony, otrzymasz wiadomość z kodem do jego otwarcia.",
       "sealed": "Raport jest zapieczętowany Twoim kluczem raportu. Portal przechowuje tylko zapieczętowany plik i nie może go otworzyć.",
       "sealedToKey": "Zapieczętowany kluczem",
       "earlierKey": "Wcześniejszy klucz. Ten raport otwiera się hasłem tego klucza.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Ile to kosztuje?",
-        "a": "Jedna stała cena za test, bez VAT: {prices}. Testy {onRequest} są wyceniane na zapytanie. Pentest i test Deep obejmują jeden bezpłatny ponowny test w ciągu {days} dni od zakończenia testu."
+        "a": "Jedna stała cena za test, bez VAT: {prices}. Testy {onRequest} są wyceniane na zapytanie."
       },
       "clean": {
         "q": "Co, jeśli nic nie zostanie znalezione?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Ceny.",
-      "text": "Jedna stała cena za test, bez VAT. Test nigdy nie kosztuje więcej niż jego cena. Pentest i test Deep obejmują jeden bezpłatny ponowny test w ciągu {days} dni.",
+      "text": "Jedna stała cena za test, bez VAT. Test nigdy nie kosztuje więcej niż jego cena.",
       "featured": "dobry pierwszy wybór",
       "from": "od",
       "exVat": "bez VAT",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Nie prosiłeś o to? Zamknij tę stronę i napisz do {abuse}: nic się nie stanie, dopóki nie naciśniesz przycisku."
   },
   "packages": {
-    "retestLine": "Jeden bezpłatny ponowny test tej samej domeny, rozpoczęty w ciągu {days} dni od zakończenia testu",
     "from": "od {price}",
     "testLabel": "{test}: {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "Pełny rój agentów, bez zmieniania danych na stronie",
         "1": "Zweryfikowane ustalenia: każde wysokie i krytyczne zgłoszenie jest odtwarzane, zanim trafi do raportu",
-        "2": "Zapieczętowany raport końcowy",
-        "3": "Jeden bezpłatny ponowny test tej samej domeny, rozpoczęty w ciągu {days} dni od zakończenia testu"
+        "2": "Zapieczętowany raport końcowy"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Wszystko, co zawiera Pentest",
         "1": "Dowód wpływu: agenci mogą zmieniać obiekty, które sami utworzyli, i przywracać je",
         "2": "Tylko za Twoją wyraźną zgodą na testy zmieniające dane",
-        "3": "Osoba z naszego zespołu sprawdza każde ustalenie, zanim raport zostanie Ci udostępniony, także przy ponownym teście",
-        "4": "Wraz z udostępnionym raportem link do umówienia rozmowy z nami na jego temat",
-        "5": "Jeden bezpłatny ponowny test tej samej domeny, rozpoczęty w ciągu {days} dni od zakończenia testu"
+        "3": "Ekspert z naszego zespołu sprawdza każde ustalenie, zanim raport zostanie Ci udostępniony",
+        "4": "Wraz z udostępnionym raportem link do umówienia rozmowy z nami na jego temat"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Raport udostępniony po przeglądzie: {host}",
       "title": "Twój raport został udostępniony",
-      "reviewed": "Osoba z naszego zespołu przejrzała wyniki {retest, select, yes {bezpłatnego ponownego testu Twojego {name} dla {host}} other {Twojego {name} dla {host}}}, a zapieczętowany raport jest już dla Ciebie dostępny.",
+      "reviewed": "Ekspert z naszego zespołu przejrzał wyniki Twojego {name} dla {host}, a zapieczętowany raport jest już dla Ciebie dostępny.",
       "code": "Kod ważny 48 godzin do jego otwarcia przyjdzie w osobnej wiadomości \"Zapieczętowany raport gotowy dla {host}\". Raport otworzysz w przeglądarce za pomocą hasła do raportu.",
       "call": "Aby omówić raport z nami, umów rozmowę o tym raporcie: użyj przycisku poniżej lub napisz na {support} z tematem \"{subject}\".",
       "cta": "Umów rozmowę o tym raporcie"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Rozpoczęto ekspercki przegląd {host}",
-      "body": "{retest, select, yes {Bezpłatny ponowny test Twojego {name} dla {host}} other {Twój {name} dla {host}}} został zakończony, a jego raport zapieczętowano Twoim kluczem raportu. Osoba z naszego zespołu przegląda teraz wyniki, zanim raport zostanie Ci udostępniony. Po udostępnieniu dostaniesz wiadomość z kodem do otwarcia raportu."
+      "body": "Twój {name} dla {host} został zakończony, a jego raport zapieczętowano Twoim kluczem raportu. Ekspert z naszego zespołu przegląda teraz wyniki, zanim raport zostanie Ci udostępniony. Po udostępnieniu dostaniesz wiadomość z kodem do otwarcia raportu."
     },
     "deepReviewReleased": {
       "title": "Raport udostępniony po przeglądzie: {host}",
-      "body": "Osoba z naszego zespołu przejrzała wyniki {retest, select, yes {bezpłatnego ponownego testu Twojego {name} dla {host}} other {Twojego {name} dla {host}}}, a raport został Ci udostępniony. Kod do jego otwarcia przyjdzie mailem. Aby omówić raport z nami, umów rozmowę ze strony testu."
-    },
-    "retestQueued": {
-      "title": "Ponowny test w kolejce",
-      "body": "Twój bezpłatny ponowny test {host} jest w kolejce. {queue} To ponowny test wliczony w Twój {name}{hasDay, select, yes {, zakończony {day}} other {}}, więc nic nie jest blokowane ani pobierane. Powiadomimy Cię, gdy test się rozpocznie."
+      "body": "Ekspert z naszego zespołu przejrzał wyniki Twojego {name} dla {host}, a raport został Ci udostępniony. Kod do jego otwarcia przyjdzie mailem. Aby omówić raport z nami, umów rozmowę ze strony testu."
     },
     "walletActionTopup": {
       "title": "Saldo doładowane",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Zażądano anulowania dla {host}",
-      "body": "Worker otrzymał polecenie zatrzymania, a ponowny test zakończy się, gdy tylko to potwierdzi, najpóźniej w ciągu dziesięciu minut. Ponowny test jest bezpłatny, więc nic nie jest pobierane."
+      "body": "Worker otrzymał polecenie zatrzymania, a test zakończy się, gdy tylko to potwierdzi, najpóźniej w ciągu dziesięciu minut. Za ten test nic nie jest pobierane."
     },
     "runHold": {
       "title": "Twój test {host} jest wstrzymany do przeglądu",

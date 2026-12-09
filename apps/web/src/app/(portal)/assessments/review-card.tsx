@@ -3,8 +3,8 @@ import { needsExpertReview } from "@/lib/packages";
 import { Icon } from "@/components/icon";
 import { getI18n } from "@/i18n/server";
 
-// The expert review on the page of a Deep test or of its retest (src/lib/deep-review.ts): before the run ends what
-// will happen, while the review is open that a person on our team reviews the findings, and once the report is
+// The expert review on the page of a Deep test (src/lib/deep-review.ts): before the run ends what
+// will happen, while the review is open that an expert from our team reviews the findings, and once the report is
 // released the link to plan a call about it. No sentence promises a duration: the review has no deadline in the code.
 
 function Card({ state, chip, title, children }: { state: string; chip: string; title: string; children: React.ReactNode }) {

@@ -6,7 +6,7 @@ import { FindingIcon } from "@/components/finding-icon";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { durationBand } from "@/lib/assessments";
-import { ON_REQUEST, PACKAGES, RETEST_DAYS, formatPrice, packagePriceCents } from "@/lib/packages";
+import { ON_REQUEST, PACKAGES, formatPrice, packagePriceCents } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
 import { SwarmRoles } from "@/components/swarm-roles";
 import { ReviewMarquee } from "@/components/review-marquee";
@@ -152,7 +152,6 @@ export default async function HomePage() {
   const faqValues = {
     prices,
     onRequest: tp.t("onRequest.name"),
-    days: RETEST_DAYS,
     recon: usually("RECON"),
     pentest: usually("PENTEST"),
     deep: usually("DEEP"),
@@ -392,7 +391,7 @@ export default async function HomePage() {
               {t("pricing.title")}
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-600">
-              {t("pricing.text", { days: RETEST_DAYS })}
+              {t("pricing.text")}
             </p>
           </Reveal>
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -420,7 +419,7 @@ export default async function HomePage() {
                     <p className="mt-1 text-xs text-slate-500">{t("pricing.exVat")}</p>
                     <p className="mt-5 text-sm leading-6 text-slate-600">{tp.t(`${entry.tier}.summary`)}</p>
                     <ul className="mt-5 space-y-2">
-                      {entry.contents.map((_, i) => tp.t(`${entry.tier}.contents.${i}`, { days: RETEST_DAYS })).map((item) => (
+                      {entry.contents.map((_, i) => tp.t(`${entry.tier}.contents.${i}`)).map((item) => (
                         <li key={item} className="flex gap-2 text-sm leading-6 text-slate-500">
                           <Icon name="check" size={16} className="mt-1 shrink-0 text-blue-700" />
                           {item}

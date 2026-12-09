@@ -181,7 +181,8 @@ test("a waived charge costs nothing, also for a run that would be metered", () =
   assert.deepEqual({ gross: clean.grossChargeCents, clean: clean.clean }, { gross: 0, clean: false });
 });
 
-test("a free retest costs nothing whatever its status, and a clean one has nothing to credit or review", () => {
+// The free retest ended on 9 December 2026 (src/lib/retests.ts); a retest queued before then still settles as free.
+test("a free retest queued before the offer ended costs nothing whatever its status, and a clean one has nothing to credit or review", () => {
   for (const status of ["COMPLETE", "PARTIAL", "CANCELLED", "FAILED", "INCONCLUSIVE"]) {
     const settled = computeSettlement({ status, budgetCents: 99_000, internalCostCents: 6_000, free: true });
     assert.deepEqual([settled.grossChargeCents, settled.netChargeCents, settled.cleanCreditCents, settled.reviewCreditCents], [0, 0, 0, 0], status);

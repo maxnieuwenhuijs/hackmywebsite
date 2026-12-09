@@ -718,7 +718,6 @@
       "empty": "Nog geen tests",
       "emptyBody": "Verifieer een domein en kies daarna een Snelle scan, een Pentest of een Deep-test. Hij start van je saldo, of je betaalt hem bij het afrekenen.",
       "choosePackage": "Kies een pakket",
-      "freeRetest": "gratis hertest",
       "briefings": "{count, plural, one {# update} other {# updates}}",
       "notifications": "Meldingen",
       "all": "Alles",
@@ -764,7 +763,7 @@
         },
         "complete": {
           "title": "Voltooid",
-          "text": "We mailen een leveringscode die 48 uur geldig is. Het rapport van een Deep-test wordt pas vrijgegeven nadat iemand uit ons team de bevindingen heeft beoordeeld."
+          "text": "We mailen een leveringscode die 48 uur geldig is. Het rapport van een Deep-test wordt pas vrijgegeven nadat een expert uit ons team de bevindingen heeft beoordeeld."
         }
       },
       "empty": "Nog geen tests",
@@ -779,7 +778,6 @@
         "status": "Status",
         "started": "Gestart"
       },
-      "freeRetest": "gratis hertest",
       "notStarted": "niet gestart"
     },
     "newTest": {
@@ -828,7 +826,6 @@
       "balance": "Je saldo: {amount} beschikbaar",
       "packageNote1": "De Snelle scan brengt de site in kaart en controleert hem met lezende verzoeken. De Pentest zet de volledige swarm in zonder gegevens te wijzigen. De Deep-test mag ook impact bewijzen door objecten te wijzigen die hij zelf aanmaakt, alleen met jouw uitdrukkelijke toestemming. Prijzen zijn exclusief btw; waar btw van toepassing is, telt Stripe die op bij het afrekenen.",
       "packageNote2": "Een voltooide test kost de prijs, een schoon resultaat maximaal €50. Een test die eerder eindigt of die je stopt, kost het gedane werk, tot maximaal de prijs. Wat een test niet gebruikt, blijft op je saldo staan zolang dat tegoed geldig is. De saldopagina toont de data.",
-      "packageNote3": "Bij een Pentest en een Deep-test zit één gratis hertest van hetzelfde domein in hetzelfde pakket, te starten vanaf de pagina van de voltooide test binnen {days} dagen na afronding. De hertest reserveert niets en kost niets.",
       "usually": "Meestal {typical} zodra hij start",
       "quote": "Vraag een offerte aan",
       "fifo": "Tests worden op volgorde van binnenkomst behandeld.",
@@ -897,48 +894,11 @@
         "chipAhead": "Na de test",
         "chipWaiting": "In beoordeling",
         "chipReleased": "Vrijgegeven",
-        "ahead": "Als deze Deep-test eindigt met een rapport, beoordeelt iemand uit ons team elke bevinding voordat het rapport naar je wordt vrijgegeven. Je krijgt een bericht als het is vrijgegeven.",
-        "waiting": "Iemand uit ons team beoordeelt de bevindingen van deze Deep-test voordat het rapport naar je wordt vrijgegeven. Je krijgt een bericht als het rapport is vrijgegeven, met de code om het te openen.",
-        "releasedOn": "Iemand uit ons team heeft de bevindingen van deze Deep-test beoordeeld en het rapport op {date} vrijgegeven. Wil je het samen met ons doornemen?",
-        "released": "Iemand uit ons team heeft de bevindingen van deze Deep-test beoordeeld en het rapport vrijgegeven. Wil je het samen met ons doornemen?",
+        "ahead": "Als deze Deep-test eindigt met een rapport, beoordeelt een expert uit ons team elke bevinding voordat het rapport naar je wordt vrijgegeven. Je krijgt een bericht als het is vrijgegeven.",
+        "waiting": "Een expert uit ons team beoordeelt de bevindingen van deze Deep-test voordat het rapport naar je wordt vrijgegeven. Je krijgt een bericht als het rapport is vrijgegeven, met de code om het te openen.",
+        "releasedOn": "Een expert uit ons team heeft de bevindingen van deze Deep-test beoordeeld en het rapport op {date} vrijgegeven. Wil je het samen met ons doornemen?",
+        "released": "Een expert uit ons team heeft de bevindingen van deze Deep-test beoordeeld en het rapport vrijgegeven. Wil je het samen met ons doornemen?",
         "call": "Plan een gesprek over dit rapport"
-      },
-      "retest": {
-        "title": "Gratis hertest",
-        "chipIncluded": "Inbegrepen",
-        "chipUsed": "Gebruikt",
-        "chipExpired": "Verlopen",
-        "moment": "{day} om {time} UTC",
-        "test": "test",
-        "of": "Dit is de gratis hertest van je {test} van {host}. Er wordt niets voor gereserveerd of afgeschreven, ook niet als hij wordt geannuleerd of eerder eindigt, en het is de enige hertest van die test.",
-        "ofCompleted": "Dit is de gratis hertest van je {test} van {host} die op {date} is voltooid. Er wordt niets voor gereserveerd of afgeschreven, ook niet als hij wordt geannuleerd of eerder eindigt, en het is de enige hertest van die test.",
-        "openOriginal": "Open de oorspronkelijke test",
-        "used": "De enige gratis hertest van deze test is gestart op {date}. Een test heeft één hertest, ook als die wordt geannuleerd of eerder eindigt.",
-        "openRetest": "Open de hertest",
-        "expired": "De gratis hertest van deze test kon worden gestart tot {until}. Een nieuwe test van {host} start je via Nieuwe test, tegen de prijs van het pakket.",
-        "available": "Bij deze {test} zit één gratis hertest: hetzelfde pakket op {host} nog een keer, bijvoorbeeld om je oplossingen te controleren. Er wordt niets gereserveerd en niets afgeschreven. Start hem vóór {until}. Er is opnieuw een geldig eigendomsbewijs van het domein en je machtiging nodig, en het is de enige hertest van deze test.",
-        "blockedDomain": "Verifieer {host} opnieuw om de hertest te starten: het eigendomsbewijs van het domein is nu niet geldig.",
-        "verifyDomain": "Verifieer een domein",
-        "blockedKey": "Stel een rapportwachtwoordzin in om de hertest te starten: het rapport wordt met jouw sleutel verzegeld.",
-        "setPassphrase": "Stel een wachtwoordzin in",
-        "start": "Start de gratis hertest",
-        "errors": {
-          "consent": "Vink het vakje voor de machtiging aan om de hertest te starten.",
-          "consent-deep": "Voor een Deep-hertest is je uitdrukkelijke toestemming nodig voor tests die gegevens wijzigen. Vink ook het tweede vakje aan.",
-          "statement": "De tekst van de machtiging is bijgewerkt terwijl deze pagina openstond. Lees hem opnieuw en bevestig.",
-          "rate": "Te veel pogingen. Probeer het later opnieuw.",
-          "expired": "De termijn voor de gratis hertest van deze test is voorbij.",
-          "not-included": "Bij deze test zit geen gratis hertest.",
-          "not-complete": "De gratis hertest kan starten zodra deze test is voltooid.",
-          "domain": "Het domein van deze test is niet meer geverifieerd in je account. Verifieer het eerst opnieuw.",
-          "domain-expired": "Het eigendomsbewijs van dit domein is verlopen. Verifieer het domein eerst opnieuw.",
-          "hold": "Dit account wordt beoordeeld. Je kunt geen hertest starten tot de beoordeling is afgerond.",
-          "hold-domain": "Dit domein wordt beoordeeld. Je kunt er geen hertest voor starten tot de beoordeling is afgerond.",
-          "key": "Stel eerst een rapportwachtwoordzin in. Het eindrapport wordt daarmee verzegeld.",
-          "deletion": "Je account staat gepland voor verwijdering, dus er kan geen hertest starten. Annuleer eerst de verwijdering op je accountpagina.",
-          "failed": "De hertest kon niet in de wachtrij worden gezet, en is nog steeds beschikbaar. Probeer het opnieuw.",
-          "unknown": "De hertest kon niet starten. Controleer de pagina en probeer het opnieuw."
-        }
       },
       "stopSentence": {
         "hold": "Deze test wordt gepauzeerd voor een beoordeling door onze misbruikafdeling. De scanner krijgt opdracht te stoppen, en de test wacht in de wachtrij tot de beoordeling is afgerond. De onderbroken poging wordt niet in rekening gebracht.",
@@ -947,16 +907,16 @@
         "other": "Er is een stop aangevraagd. De worker krijgt opdracht te stoppen en de test eindigt binnen tien minuten."
       },
       "status": {
-        "heldRetest": "Deze hertest is gepauzeerd voor een beoordeling door onze misbruikafdeling. Er wordt niets in rekening gebracht terwijl hij wacht.",
+        "heldRetest": "Deze test is gepauzeerd voor een beoordeling door onze misbruikafdeling. Er wordt niets in rekening gebracht terwijl hij wacht.",
         "held": "Deze test is gepauzeerd voor een beoordeling door onze misbruikafdeling. De reservering blijft staan en er wordt niets in rekening gebracht terwijl hij wacht.",
         "queued": "Wacht op een worker. Je krijgt een melding als hij start.",
         "queuedAgain": "Wacht op een worker. De test is onderbroken en begint opnieuw vanaf het begin als hij aan de beurt is.",
         "pending": "Deze test wacht op een nieuw eigendomsbewijs van het domein. Verifieer het domein opnieuw en hij krijgt zijn plek in de wachtrij terug.",
         "running": "De swarm is bezig. Voortgangsupdates verschijnen hieronder naarmate de test vordert.",
         "reporting": "De scan is klaar. De bevindingen worden getoetst aan het bewijs en het rapport wordt geschreven en met jouw sleutel verzegeld.",
-        "completeReview": "Het eindrapport is verzegeld. Iemand uit ons team beoordeelt de bevindingen voordat het rapport naar je wordt vrijgegeven, en je krijgt een bericht als het is vrijgegeven.",
+        "completeReview": "Het eindrapport is verzegeld. Een expert uit ons team beoordeelt de bevindingen voordat het rapport naar je wordt vrijgegeven, en je krijgt een bericht als het is vrijgegeven.",
         "complete": "Het eindrapport is verzegeld. Een code en een link om het te openen zijn per e-mail naar je gestuurd.",
-        "partialReview": "De test is eerder geëindigd met een gedeeltelijk resultaat. Het rapport beschrijft wat er is getest en is verzegeld. Iemand uit ons team beoordeelt de bevindingen voordat het rapport naar je wordt vrijgegeven, en je krijgt een bericht als het is vrijgegeven.",
+        "partialReview": "De test is eerder geëindigd met een gedeeltelijk resultaat. Het rapport beschrijft wat er is getest en is verzegeld. Een expert uit ons team beoordeelt de bevindingen voordat het rapport naar je wordt vrijgegeven, en je krijgt een bericht als het is vrijgegeven.",
         "partial": "De test is eerder geëindigd met een gedeeltelijk resultaat. Het rapport beschrijft wat er is getest. Het is verzegeld, en een code en een link om het te openen zijn per e-mail naar je gestuurd.",
         "cancelledCharged": "De test is geannuleerd. Het werk van vóór de stop is afgeschreven en de rest van de reservering staat weer op je saldo.",
         "cancelled": "De test is geannuleerd. Er is niets afgeschreven{back, select, yes { en de reservering staat weer op je saldo} other {}}.",
@@ -981,7 +941,7 @@
         "reissued": "Er is een nieuwe leveringscode gemaakt. De oude code werkt niet meer.",
         "reissueLimited": "Er is geen nieuwe code gemaakt: het maximum aantal nieuwe codes per uur is bereikt voor dit rapport. Op de kaart onder Eindrapport staat wanneer de volgende kan.",
         "noReport": "Deze test heeft nog geen verzegeld rapport.",
-        "cancelDoneRetest": "De hertest is geannuleerd voordat hij startte. Er is niets afgeschreven.",
+        "cancelDoneRetest": "De test is geannuleerd voordat hij startte. Er is niets afgeschreven.",
         "cancelDone": "De test is geannuleerd voordat hij startte. Er is niets afgeschreven en de reservering staat weer op je saldo.",
         "cancelRequested": "De stop is onderweg naar de worker. De test eindigt zodra die het bevestigt, uiterlijk binnen tien minuten.",
         "stopped": "De test is gestopt.",
@@ -997,11 +957,11 @@
         "mode": "Modus {mode}",
         "price": "Prijs",
         "free": "Gratis",
-        "priceRetest": "hertest inbegrepen bij een eerdere test",
+        "priceRetest": "niets gereserveerd",
         "priceHeld": "gereserveerd zolang de test openstaat",
         "priceReleased": "reservering vrijgegeven",
         "charged": "Afgeschreven",
-        "chargedRetest": "voor een hertest wordt niets afgeschreven",
+        "chargedRetest": "voor deze test wordt niets afgeschreven",
         "chargedNothing": "nog niets",
         "chargedSoFar": "tot nu toe gebruikt",
         "chargedFinal": "eindbedrag",
@@ -1057,12 +1017,12 @@
         "title": "Moet de test stoppen?",
         "first": "{kind, select, cancel {Er is een stop aangevraagd} hold {Deze test wordt gepauzeerd voor een beoordeling} stall {De scanner kreeg opdracht te stoppen en opnieuw te beginnen} other {Deze test wordt gestopt}}{hasTime, select, yes { om {time}} other {}}.",
         "second": "{back, select, yes {Hij gaat terug naar de wachtrij} other {Hij eindigt}} zodra de worker het bevestigt{hasDeadline, select, yes {, uiterlijk om {deadline}} other {}}.",
-        "waitingRetest": "Deze hertest is nog niet gestart. Annuleren kost niets, en daarmee gebruik je de enige gratis hertest van de test.",
+        "waitingRetest": "Deze test is nog niet gestart. Annuleren kost niets.",
         "waiting": "Deze test is nog niet gestart. Annuleren kost niets en de volledige reservering gaat terug naar je saldo.",
-        "workingRetest": "De worker stopt binnen tien minuten. De hertest stoppen kost niets, en daarmee gebruik je de enige gratis hertest van de test.",
+        "workingRetest": "De worker stopt binnen tien minuten. Stoppen kost niets.",
         "working": "De worker stopt binnen tien minuten. Het werk tot nu toe wordt afgeschreven (op dit moment {charged}) en de rest van de reservering wordt vrijgegeven.",
         "confirmCancel": "Ja, annuleer deze test.",
-        "confirmRetest": "Ja, stop deze hertest.",
+        "confirmRetest": "Ja, stop deze test.",
         "confirmStop": "Ja, stop deze test en schrijf het gedane werk af.",
         "cancel": "Test annuleren",
         "stop": "Test stoppen",
@@ -1119,7 +1079,7 @@
         "suppressed": "We sturen geen mail naar {to}: eerdere mail naar dit adres kwam terug of werd geweigerd. Neem contact op met support.",
         "failed": "De mail met de code kon niet naar {to} worden gestuurd. Vraag een nieuwe code aan. Blijft dit gebeuren, neem dan contact op met support."
       },
-      "review": "Het rapport is verzegeld met je rapportsleutel. Voordat het naar je wordt vrijgegeven, beoordeelt iemand uit ons team de bevindingen van deze Deep-test. Je krijgt een bericht met de code om het rapport te openen zodra het is vrijgegeven.",
+      "review": "Het rapport is verzegeld met je rapportsleutel. Voordat het naar je wordt vrijgegeven, beoordeelt een expert uit ons team de bevindingen van deze Deep-test. Je krijgt een bericht met de code om het rapport te openen zodra het is vrijgegeven.",
       "sealed": "Het rapport is verzegeld met je rapportsleutel. Het portaal bewaart alleen het verzegelde bestand en kan het niet openen.",
       "sealedToKey": "Verzegeld met sleutel",
       "earlierKey": "Een eerdere sleutel. Dit rapport opent met de wachtwoordzin van die sleutel.",
@@ -1301,7 +1261,7 @@
       },
       "cost": {
         "q": "Wat kost het?",
-        "a": "Eén vaste prijs per test, exclusief btw: {prices}. Voor {onRequest} geldt een prijs op aanvraag. Bij een Pentest en een Deep-test zit één gratis hertest binnen {days} dagen na afronding van de test."
+        "a": "Eén vaste prijs per test, exclusief btw: {prices}. Voor {onRequest} geldt een prijs op aanvraag."
       },
       "clean": {
         "q": "Wat als er niets wordt gevonden?",
@@ -1385,7 +1345,7 @@
     },
     "pricing": {
       "title": "Prijzen.",
-      "text": "Eén vaste prijs per test, exclusief btw. Een test kost nooit meer dan de prijs. Bij een Pentest en een Deep-test zit één gratis hertest binnen {days} dagen.",
+      "text": "Eén vaste prijs per test, exclusief btw. Een test kost nooit meer dan de prijs.",
       "featured": "goede eerste keuze",
       "from": "vanaf",
       "exVat": "exclusief btw",
@@ -1613,7 +1573,6 @@
     "oldNotAsked": "Heb je dit niet aangevraagd? Sluit deze pagina en schrijf naar {abuse}: er gebeurt niets zolang je niet op de knop drukt."
   },
   "packages": {
-    "retestLine": "Eén gratis hertest van hetzelfde domein, gestart binnen {days} dagen na afronding van de test",
     "from": "vanaf {price}",
     "testLabel": "{test} van {host}",
     "RECON": {
@@ -1634,8 +1593,7 @@
       "contents": {
         "0": "De volledige agent-swarm, zonder gegevens op de site te wijzigen",
         "1": "Geverifieerde bevindingen: elke hoge en kritieke bevinding wordt nagespeeld voordat hij in het rapport komt",
-        "2": "Verzegeld eindrapport",
-        "3": "Eén gratis hertest van hetzelfde domein, gestart binnen {days} dagen na afronding van de test"
+        "2": "Verzegeld eindrapport"
       }
     },
     "DEEP": {
@@ -1646,9 +1604,8 @@
         "0": "Alles uit de Pentest",
         "1": "Bewijs van impact: de agents mogen objecten wijzigen die ze zelf aanmaken, en zetten ze daarna terug",
         "2": "Alleen met jouw uitdrukkelijke toestemming voor tests die gegevens wijzigen",
-        "3": "Iemand uit ons team beoordeelt elke bevinding voordat het rapport naar je gaat, ook bij de hertest",
-        "4": "Bij het vrijgegeven rapport een link om een gesprek met ons erover in te plannen",
-        "5": "Eén gratis hertest van hetzelfde domein, gestart binnen {days} dagen na afronding van de test"
+        "3": "Een expert uit ons team beoordeelt elke bevinding voordat het rapport naar je gaat",
+        "4": "Bij het vrijgegeven rapport een link om een gesprek met ons erover in te plannen"
       }
     },
     "onRequest": {
@@ -2024,7 +1981,7 @@
     "deepReviewReleased": {
       "subject": "Rapport vrijgegeven na review: {host}",
       "title": "Je rapport is vrijgegeven",
-      "reviewed": "Iemand van ons team heeft de bevindingen van {retest, select, yes {de gratis hertest van je {name} van {host}} other {je {name} van {host}}} beoordeeld, en het verzegelde rapport is nu voor je vrijgegeven.",
+      "reviewed": "Een expert uit ons team heeft de bevindingen van je {name} van {host} beoordeeld, en het verzegelde rapport is nu voor je vrijgegeven.",
       "code": "De 48-uurscode om het te openen komt in een aparte mail, ‘Verzegeld rapport klaar voor {host}’. Je opent het rapport in je browser met je rapportwachtwoordzin.",
       "call": "Wil je het rapport met ons doornemen, plan dan een gesprek over dit rapport: gebruik de knop hieronder, of mail {support} met als onderwerp ‘{subject}’.",
       "cta": "Plan een gesprek over dit rapport"
@@ -2080,15 +2037,11 @@
     },
     "deepReviewStarted": {
       "title": "Expertreview van {host} gestart",
-      "body": "{retest, select, yes {De gratis hertest van je {name} van {host}} other {Je {name} van {host}}} is klaar en het rapport is verzegeld met je rapportsleutel. Iemand van ons team beoordeelt nu de bevindingen voordat het rapport voor je wordt vrijgegeven. Je krijgt een bericht met de code om het rapport te openen zodra het is vrijgegeven."
+      "body": "Je {name} van {host} is klaar en het rapport is verzegeld met je rapportsleutel. Een expert uit ons team beoordeelt nu de bevindingen voordat het rapport voor je wordt vrijgegeven. Je krijgt een bericht met de code om het rapport te openen zodra het is vrijgegeven."
     },
     "deepReviewReleased": {
       "title": "Rapport vrijgegeven na review: {host}",
-      "body": "Iemand van ons team heeft de bevindingen van {retest, select, yes {de gratis hertest van je {name} van {host}} other {je {name} van {host}}} beoordeeld, en het rapport is voor je vrijgegeven. De code om het te openen komt per e-mail. Wil je het rapport met ons doornemen, plan dan een gesprek vanaf de pagina van de test."
-    },
-    "retestQueued": {
-      "title": "Hertest in de wachtrij",
-      "body": "Je gratis hertest van {host} staat in de wachtrij. {queue} Het is de hertest die bij je {name}{hasDay, select, yes { van {day}} other {}} hoort, dus er wordt niets gereserveerd of afgeschreven. We laten het je weten als de test start."
+      "body": "Een expert uit ons team heeft de bevindingen van je {name} van {host} beoordeeld, en het rapport is voor je vrijgegeven. De code om het te openen komt per e-mail. Wil je het rapport met ons doornemen, plan dan een gesprek vanaf de pagina van de test."
     },
     "walletActionTopup": {
       "title": "Saldo opgewaardeerd",
@@ -2189,7 +2142,7 @@
     },
     "runCancelRequestedRetest": {
       "title": "Annulering aangevraagd voor {host}",
-      "body": "De worker heeft opdracht gekregen te stoppen, en de hertest eindigt zodra hij bevestigt, uiterlijk binnen tien minuten. De hertest is gratis, dus er wordt niets in rekening gebracht."
+      "body": "De worker heeft opdracht gekregen te stoppen, en de test eindigt zodra hij bevestigt, uiterlijk binnen tien minuten. Voor deze test wordt niets in rekening gebracht."
     },
     "runHold": {
       "title": "Je test van {host} staat op pauze voor een review",

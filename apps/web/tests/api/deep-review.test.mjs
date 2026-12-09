@@ -1,14 +1,15 @@
 // The expert review of a Deep test (phase 3 of the fixed packages, src/lib/deep-review.ts).
 //
-// The report of a Deep test, and of its free retest, does not reach the customer until a member of staff with the
-// Ops or Admin role has reviewed its findings and released it ("run.review" in src/lib/staff-roles.ts). While the
-// review is open the customer reads that a person on our team reviews the findings and that a message follows on
+// The report of a Deep test does not reach the customer until a member of staff with the Ops or Admin role has
+// reviewed its findings and released it ("run.review" in src/lib/staff-roles.ts). While the review is open the
+// customer reads that an expert from our team reviews the findings and that a message follows on
 // release, without a promised duration; no delivery code exists and none can be asked for, by the customer or by
 // staff. The staff on the Ops and Admin lists get a mail, and the waiting reviews are on the console overview and in
 // the list of runs. Releasing needs a note and a tick, is audited once, and sends the code and a release mail with
 // "Plan a call about this report", a mail link to the support address whose subject names the host. The run page
 // shows the same link. Nobody releases the review of a test on their own account, and a report withdrawn while its
-// review waits leaves nothing to release. A Quick scan or a Pentest is delivered at once, as before.
+// review waits leaves nothing to release. A Quick scan or a Pentest is delivered at once, as before. A free retest of
+// a Deep test that was queued before that offer ended on 9 December 2026 (src/lib/retests.ts) is reviewed too.
 
 import { promises as fs } from "node:fs";
 import { after, before, test } from "node:test";
@@ -28,6 +29,7 @@ import {
   drainQueue,
   mustQueue,
   postForm,
+  queuedRetest,
   runCustomer,
   seededWorker,
   textOf,
@@ -106,7 +108,7 @@ test("a Deep test that ends with a report waits for its expert review: no code, 
 
   const told = await waitForMail({ to: user.email, subject: `Expert review of ${host} started`, since });
   assert.ok(told.text.includes(`Your Deep test of ${host} is finished and its report is sealed to your report key.`), told.text);
-  assert.ok(told.text.includes("A person on our team is now reviewing its findings before the report is released to you."));
+  assert.ok(told.text.includes("An expert from our team is now reviewing its findings before the report is released to you."));
   assert.ok(!told.text.includes(finding.title), "no finding in a mail");
   await expectNoMail({ to: user.email, subject: `Sealed report ready for ${host}`, since });
   assert.equal(await prisma.notification.count({ where: { userId: user.id, kind: "complete" } }), 0, "no 'code could not be sent' notice either");
@@ -126,11 +128,11 @@ test("a Deep test that ends with a report waits for its expert review: no code, 
   const card = reviewCard(page.html);
   assert.equal(card?.state, "waiting");
   assert.ok(
-    card.text.includes("A person on our team is reviewing the findings of this Deep test before the report is released to you. You get a message when the report is released, with the code to open it."),
+    card.text.includes("An expert from our team is reviewing the findings of this Deep test before the report is released to you. You get a message when the report is released, with the code to open it."),
     card.text,
   );
   assert.doesNotMatch(card.text, /\b(hours?|days?|weeks?|within|soon)\b/i, "no duration is promised");
-  assert.ok(page.text.includes("The final report is sealed. A person on our team is reviewing the findings before the report is released to you, and you get a message when it is released."));
+  assert.ok(page.text.includes("The final report is sealed. An expert from our team is reviewing the findings before the report is released to you, and you get a message when it is released."));
   assert.ok(!page.text.includes("A code and a link to open it were sent to you by email"));
   const finalCard = textOf(page.html.match(/<div\b[^>]*data-final-report-card="review"[^>]*>[\s\S]*?<\/div>/i)?.[0] ?? "");
   assert.ok(finalCard.includes("In expert review"), finalCard);
@@ -234,7 +236,7 @@ test("only Ops or Admin release a review, with a note and a tick; the release is
   assert.ok(call, mail.text);
   assert.match(call, new RegExp(`^mailto:[^@\\s?]+@[^@\\s?]+\\?subject=Call%20about%20the%20report%20for%20${escape(host)}$`), "a mail link to the support address that names the host");
   assert.ok(mail.html.includes(`href="${call}"`), "the button is the same mail link");
-  assert.ok(mail.text.includes(`A person on our team has reviewed the findings of your Deep test of ${host}, and the sealed report is now released to you.`));
+  assert.ok(mail.text.includes(`An expert from our team has reviewed the findings of your Deep test of ${host}, and the sealed report is now released to you.`));
   for (const secret of [finding.title, note]) assert.ok(!`${mail.text}${mail.html}`.includes(secret), "no finding and no reviewer note in the release mail");
 
   // The run page: the review is released, the same call link, and the code card as for every report.
@@ -337,7 +339,7 @@ test("a report withdrawn while its review waits closes the review: nothing is le
 
 // -------------------------------------------------------------------- retest
 
-test("the free retest of a Deep test goes through the review too", async () => {
+test("a free retest of a Deep test, queued before that offer ended, goes through the review too", async () => {
   await drainQueue();
   const customer = await runCustomer({ prefix: "deep-retest", balanceCents: 0 });
   const original = await prisma.run.create({
@@ -359,13 +361,14 @@ test("the free retest of a Deep test goes through the review too", async () => {
     },
   });
   created.push(original.id);
-  const started = await customer.client.submitActionForm(`/assessments/${original.id}`, "data-start-retest", { consent: true, consentDeep: true });
-  const retestId = (started.location || "").match(/\/assessments\/([a-z0-9]+)(?:$|[?#])/)?.[1];
-  assert.ok(retestId && retestId !== original.id, `the retest is queued (got ${started.location})`);
+  // Nothing in the app starts a retest any more (src/lib/retests.ts): this one was queued before the offer ended.
+  const retest = await queuedRetest(original);
+  const retestId = retest.id;
   created.push(retestId);
   assert.match(reviewCard((await view(customer.client, `/assessments/${retestId}`)).html)?.html ?? "", /data-review="ahead"/, "the retest page says a review follows");
 
   const claim = await claimRun(worker, retestId);
+  assert.equal(claim.authorization.aggressive, true, "with the consent for tests that change data");
   const upload = await uploadReport(worker, retestId, claim.reportKey);
   const since = Date.now();
   const done = await worker.complete(retestId, { status: "COMPLETE", internalCostCents: 900, coverage: { complete: true }, findings: [findingFor("deep-retest")] });
@@ -373,8 +376,11 @@ test("the free retest of a Deep test goes through the review too", async () => {
   assert.equal((await reviewOf(retestId))?.status, "waiting");
   assert.equal(await codesOf(upload.body.bundleId), 0);
   const told = await waitForMail({ to: customer.user.email, subject: `Expert review of ${customer.domain.hostname} started`, since });
-  assert.ok(told.text.includes(`The free retest of your Deep test of ${customer.domain.hostname} is finished`), told.text);
-  await waitForMail({ to: TEST.opsEmail, subject: `Deep test waiting for review: ${customer.domain.hostname}`, since });
+  assert.ok(told.text.includes(`Your Deep test of ${customer.domain.hostname} is finished`), told.text);
+  assert.ok(told.text.includes("An expert from our team is now reviewing its findings"), told.text);
+  assert.doesNotMatch(told.text, /retest/i, "the customer mail offers no retest");
+  const staff = await waitForMail({ to: TEST.opsEmail, subject: `Deep test waiting for review: ${customer.domain.hostname}`, since });
+  assert.ok(staff.text.includes(`The free retest of a Deep test of ${customer.domain.hostname} is complete`), "staff see what it is");
 
   const ops = await opsClient();
   const form = await captureForm(ops, `/admin/runs/${retestId}`, "data-review-release");
@@ -389,7 +395,8 @@ test("the Deep card states the review and the call, and no other card does", asy
   const customer = await runCustomer({ prefix: "deep-copy", balanceCents: 0 });
   const html = await (await customer.client.get("/assessments/new")).text();
   const card = (tier) => textOf(html.match(new RegExp(`<label\\b[^>]*data-package="${tier}"[^>]*>[\\s\\S]*?</label>`, "i"))?.[0] ?? "");
-  assert.ok(card("DEEP").includes("A person on our team reviews every finding before the report is released to you, also for the retest"));
+  assert.ok(card("DEEP").includes("An expert from our team reviews every finding before the report is released to you"));
+  assert.doesNotMatch(card("DEEP"), /retest/i, "the Deep card offers no retest");
   assert.ok(card("DEEP").includes("With the released report, a link to plan a call with us about it"));
   for (const tier of ["RECON", "PENTEST"]) {
     assert.doesNotMatch(card(tier), /reviews every finding|plan a call/i, `${tier} promises no review and no call`);

@@ -23,6 +23,8 @@ as in English (`tests/unit/i18n-messages.test.mjs` and `tests/unit/i18n-emails.t
 Note: `portal.wallet.amounts.*` replace the wallet sentences with a literal "€50"
 (`portal.wallet.errors.amount`, `errors.max`, `explainer.cleanText`, `explainer.topup`), which are no longer used.
 
+Note: `notifications.retestQueued.*` (2 of the 111) was removed again when the free retest ended on 9 December 2026.
+
 Amounts and dates arrive already formatted for the locale; do not write a currency sign next to `{amount}`.
 
 ## Per group
@@ -60,7 +62,6 @@ Amounts and dates arrive already formatted for the locale; do not write a curren
 | `notifications.reportReady.*` | 2 |
 | `notifications.reportReissued.*` | 2 |
 | `notifications.reportWithdrawn.*` | 2 |
-| `notifications.retestQueued.*` | 2 |
 | `notifications.runBackAfterReview.*` | 2 |
 | `notifications.runBackAfterVerification.*` | 2 |
 | `notifications.runBriefing.*` | 2 |

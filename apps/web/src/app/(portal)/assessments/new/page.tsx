@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION, DEEP_AUTHORIZATION, STANDARD_AUTHORIZATION } from "@/lib/authorization";
-import { ON_REQUEST, PACKAGES, RETEST_DAYS } from "@/lib/packages";
+import { ON_REQUEST, PACKAGES } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
 import { getI18n } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
@@ -194,9 +194,6 @@ export default async function NewAssessmentPage({
             <p className="mt-2 text-xs leading-5 text-slate-500">
               {t("packageNote2")}
             </p>
-            <p className="mt-2 text-xs leading-5 text-slate-500">
-              {t("packageNote3", { days: RETEST_DAYS })}
-            </p>
             <div className="mt-4 grid gap-3 lg:grid-cols-2 xl:grid-cols-4">
               {PACKAGES.map((entry) => {
                 const tier = ASSESSMENT_TIERS.find((candidate) => candidate.id === entry.tier);
@@ -215,7 +212,7 @@ export default async function NewAssessmentPage({
                     </span>
                     <span className="mt-2 block text-xs leading-5 text-slate-500">{tAll(`packages.${entry.tier}.summary`)}</span>
                     <ul className="mt-3 space-y-1.5">
-                      {entry.contents.map((_, index) => tAll(`packages.${entry.tier}.contents.${index}`, { days: RETEST_DAYS })).map((item) => (
+                      {entry.contents.map((_, index) => tAll(`packages.${entry.tier}.contents.${index}`)).map((item) => (
                         <li key={item} className="flex gap-2 text-[11px] leading-5 text-slate-600">
                           <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-700" />
                           {item}

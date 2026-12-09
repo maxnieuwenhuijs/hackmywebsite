@@ -7,6 +7,7 @@ import { supportEmail } from "@/lib/email-sender";
 import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS } from "@/lib/pricing";
 import { durationBand, isOpenStatus, isWorkingStatus, parseStopReason, planThresholds, spendPct } from "@/lib/assessments";
 import { packageForTier } from "@/lib/packages";
+import { meterCents } from "@/lib/retests";
 import { getI18n, getT } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
 import { etaTextIn, queueSentence } from "@/lib/queue";
@@ -22,7 +23,6 @@ import { BTN_SECONDARY } from "@/lib/ui";
 import { cancelAssessmentAction } from "../actions";
 import { AllowlistNote } from "../allowlist-note";
 import { MeasuredSource } from "../measured-source";
-import { RetestCard, meterCents } from "../retest-card";
 import { ReviewCard } from "../review-card";
 import { runLive, type RunLive } from "../live";
 import { StatusChip } from "../status-chip";
@@ -53,7 +53,8 @@ function stopSentence(run: RunView, t: Translate): string {
 
 /** One honest sentence about where the run stands. */
 function statusSentence(run: RunView, live: RunLive, t: Translate, tq?: Translate): string {
-  // A free retest (src/lib/retests.ts) holds nothing, so nothing of a hold comes back either.
+  // A run that was queued as a free retest before that offer ended (src/lib/retests.ts) holds nothing, so nothing
+  // of a hold comes back either. Its texts say so without naming the retest.
   const back = run.retestOfRunId ? "no" : "yes";
   const review = run.review?.status === "waiting" ? "Review" : "";
   switch (run.status) {
@@ -147,7 +148,7 @@ export default async function AssessmentDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ reissued?: string; reissue?: string; error?: string; cancel?: string; retest?: string }>;
+  searchParams: Promise<{ reissued?: string; reissue?: string; error?: string; cancel?: string }>;
 }) {
   const user = await requireUser();
   const { id } = await params;
@@ -240,7 +241,6 @@ export default async function AssessmentDetailPage({
 
       {run.status === "COMPLETE" && run.cleanCert === true ? <CleanResultCard runId={run.id} chargedCents={run.chargedCents} support={support} /> : null}
       <ReviewCard run={run} />
-      <RetestCard run={run} userId={user.id} error={query.retest} />
 
       {waiting && live.queue ? (
         <div className="mt-6 rounded-[2px] border border-slate-200 bg-white p-5">

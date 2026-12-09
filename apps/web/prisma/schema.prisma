@@ -422,9 +422,9 @@ model Run {
   error               String?    @db.Text
   coverage            Json?
   findings            Json?
-  // The free retest included with a completed Pentest or Deep test (src/lib/retests.ts): set on the retest, it
-  // names the run it retests. Unique, so one test has one retest, also under races and double clicks. A retest
-  // holds nothing and costs nothing (wallet.settleRun); it cannot be retested itself.
+  // The free retest of a completed Pentest or Deep test, offered until 9 December 2026 (src/lib/retests.ts): set on
+  // the retest, it names the run it retests. Unique, so one test had one retest, also under races and double clicks.
+  // A retest holds nothing and costs nothing (wallet.settleRun). Nothing sets it any more; the column keeps the history.
   retestOfRunId       String?    @unique
   createdAt           DateTime   @default(now())
   updatedAt           DateTime   @updatedAt
@@ -1052,7 +1052,7 @@ model TestOrder {
   @@index([status, createdAt])
 }
 
-// The expert review of a Deep test, its free retest included (fixed packages, phase 3; src/lib/deep-review.ts).
+// The expert review of a Deep test (fixed packages, phase 3; src/lib/deep-review.ts), also of a free retest from before 9 December 2026.
 // Written when the run ends with a report (COMPLETE or PARTIAL), in the transaction that settles it. While it is
 // waiting, no delivery code is issued for the report (report-bundle.issueDeliveryCode), so the report does not
 // reach the customer. A member of staff with the Ops or Admin role releases it once, with a note: then the code
