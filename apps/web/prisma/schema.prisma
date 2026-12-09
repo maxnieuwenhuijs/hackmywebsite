@@ -365,6 +365,10 @@ model Run {
   mode                RunMode    @default(RECON)
   engine              RunEngine  @default(SWARM)
   tier                AssessmentTier @default(RECON)
+  // The premium-agent variant, priced from the 2026-12-09 benchmark (src/lib/packages.ts).
+  // requestedModel is the provider model the worker must use; null on a normal run.
+  premium             Boolean    @default(false)
+  requestedModel      String?    @db.VarChar(120)
   status              RunStatus  @default(QUEUED)
   customerBudgetCents Int
   internalCapCents    Int
@@ -1031,6 +1035,9 @@ model TestOrder {
   domainId      String
   host          String
   tier          AssessmentTier
+  // The premium-agent variant of this order (src/lib/packages.ts); its priceCents is already the
+  // premium price. The run gets premium + requestedModel when the order is fulfilled.
+  premium       Boolean        @default(false)
   // The package price in euro cents when the order was made: the amount of its checkout.
   priceCents    Int
   // The Payment of its checkout.

@@ -33,9 +33,27 @@ export type TestPackage = {
    * and the released report comes with a link to plan a call about it (src/lib/deep-review.ts).
    */
   expertReview: boolean;
+  /**
+   * An optional premium-agent variant of this package (2026-12-09). The only one priced from a
+   * measured run is the Quick scan: OrcaCyber Ultra on the benchmark target cost $30.17, which at
+   * 12.5x is about €349. Other tiers stay null until they are benchmarked on their own scope.
+   */
+  premium: PremiumOption | null;
   summary: string;
   contents: string[];
 };
+
+export type PremiumOption = {
+  /** The price of one premium test in euro cents, excluding VAT. */
+  priceCents: number;
+  /** The provider model the worker must use for this test. */
+  model: string;
+  /** The sentence under the checkbox. */
+  label: string;
+};
+
+/** The premium model both the benchmark and this option use. */
+export const PREMIUM_MODEL = "orca/orcacyber-ultra-1.0";
 
 /** The currency of every price, balance, checkout and invoice (Stripe's code). */
 export const PRICE_CURRENCY = "eur";
@@ -48,6 +66,11 @@ export const PACKAGES: TestPackage[] = [
     priceCents: 24_900,
     fromPrice: false,
     expertReview: false,
+    premium: {
+      priceCents: 34_900,
+      model: PREMIUM_MODEL,
+      label: "Premium agents (OrcaCyber Ultra): €349 instead of €249, same Quick scan scope, 12.5x margin on the measured provider cost.",
+    },
     summary: "Maps the outside of the site and runs light checks, without exploitation.",
     contents: [
       "A map of the pages, routes and endpoints the site exposes",
@@ -63,6 +86,7 @@ export const PACKAGES: TestPackage[] = [
     priceCents: 99_000,
     fromPrice: false,
     expertReview: false,
+    premium: null,
     summary: "The swarm actively tests access control, injection, sessions, APIs and business logic, read-only.",
     contents: [
       "The full agent swarm, without changing data on the site",
@@ -77,6 +101,7 @@ export const PACKAGES: TestPackage[] = [
     priceCents: 249_000,
     fromPrice: true,
     expertReview: true,
+    premium: null,
     summary: "As Pentest, plus proof of impact on test objects the agents create themselves, with your consent.",
     contents: [
       "Everything in the Pentest",
@@ -106,6 +131,20 @@ export function packagePriceCents(tier: PackageTier): number {
   const found = packageForTier(tier);
   if (!found) throw new Error(`no package for tier ${tier}`);
   return found.priceCents;
+}
+
+/** The priced premium variant of a tier, or null when that tier has not been benchmarked for it. */
+export function premiumForTier(tier: string | null | undefined): PremiumOption | null {
+  return packageForTier(tier)?.premium ?? null;
+}
+
+/** The amount to hold and charge: the premium price when premium is chosen, the normal package price otherwise. */
+export function priceForTier(tier: PackageTier, premium = false): number {
+  const found = packageForTier(tier);
+  if (!found) throw new Error(`no package for tier ${tier}`);
+  if (!premium) return found.priceCents;
+  if (!found.premium) throw new Error(`no premium option for tier ${tier}`);
+  return found.premium.priceCents;
 }
 
 /** "€249", "€2,490", and "€12.50" when there are cents. */

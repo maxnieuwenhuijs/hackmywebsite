@@ -4,7 +4,7 @@ import { briefingThresholds, getTier } from "@/lib/assessments";
 import { authorizationStatement } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { notify } from "@/lib/notifications";
-import { packageForTier, testLabel } from "@/lib/packages";
+import { packageForTier, premiumForTier, priceForTier, testLabel } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
 import { internalCapCents } from "@/lib/pricing";
 import { etaTextIn, holdHost, holdIndex, queueViewForRun, type QueueView } from "@/lib/queue";
@@ -100,12 +100,17 @@ export async function queueTestRun(input: {
   domain: { id: string; hostname: string };
   tier: PackageTier;
   authorization: TestAuthorization;
+  /** The premium-agent variant, priced from the benchmark (src/lib/packages.ts). */
+  premium?: boolean;
   orderId?: string;
 }): Promise<Run> {
   const tier = getTier(input.tier);
   const sold = packageForTier(input.tier);
   if (!tier || !sold) throw new Error(`no package for tier ${input.tier}`);
-  const priceCents = sold.priceCents;
+  const premium = input.premium === true;
+  const premiumOption = premium ? premiumForTier(input.tier) : null;
+  if (premium && !premiumOption) throw new Error(`no premium option for tier ${input.tier}`);
+  const priceCents = priceForTier(input.tier, premium);
   // Read before the money transaction, so nothing slow happens while the wallet row is locked.
   const proof = await ownershipSnapshot(input.domain.id);
   const actor = customerActor(input.accountEmail);
@@ -118,6 +123,8 @@ export async function queueTestRun(input: {
     tier: tier.id,
     mode: tier.mode,
     aggressive: tier.aggressive,
+    premium,
+    requestedModel: premiumOption?.model ?? null,
     customerBudgetCents: priceCents,
     // The swarm's internal budget: the price divided by the markup.
     internalCapCents: internalCapCents(priceCents),
@@ -163,6 +170,8 @@ export async function queueTestRun(input: {
           mode: tier.mode,
           aggressive: authorization.aggressive,
           budgetCents: priceCents,
+          premium,
+          requestedModel: premiumOption?.model ?? null,
           statementVersion: authorization.statementVersion,
           statementHash: authorization.statementHash,
           ownershipProofId: proof.proofId,
@@ -324,6 +333,7 @@ export async function fulfilOrder(orderId: string, source: "webhook" | "provider
       domain: { id: domain.id, hostname: domain.hostname },
       tier: order.tier,
       authorization,
+      premium: order.premium,
       orderId: order.id,
     });
   } catch (error) {
@@ -402,19 +412,26 @@ export async function startTestOrder(input: {
   domain: { id: string; hostname: string };
   tier: PackageTier;
   authorization: TestAuthorization;
+  /** The premium-agent variant; the price and the provider model come from the package table. */
+  premium?: boolean;
 }): Promise<StartedOrder> {
   const provider = paymentProvider();
   const sold = packageForTier(input.tier);
   if (provider === "none" || !sold) return { kind: "unavailable" };
+  const premium = input.premium === true;
+  const premiumOption = premium ? premiumForTier(input.tier) : null;
+  if (premium && !premiumOption) return { kind: "unavailable" };
+  const priceCents = priceForTier(input.tier, premium);
   if (provider === "stripe") {
     const recent = await prisma.testOrder.findFirst({
       where: {
         userId: input.userId,
         domainId: input.domain.id,
         tier: input.tier,
+        premium,
         status: "pending",
         runId: null,
-        priceCents: sold.priceCents,
+        priceCents,
         createdAt: { gte: new Date(Date.now() - ORDER_REUSE_MS) },
       },
       orderBy: { createdAt: "desc" },
@@ -427,10 +444,11 @@ export async function startTestOrder(input: {
   const { payment, order } = await openTestOrder({
     userId: input.userId,
     provider,
-    cents: sold.priceCents,
+    cents: priceCents,
     domainId: input.domain.id,
     host: input.domain.hostname,
     tier: input.tier,
+    premium,
     authorization: input.authorization,
   });
   if (provider === "dev") {
@@ -442,7 +460,12 @@ export async function startTestOrder(input: {
   const url = await createStripeTestCheckout({
     userId: input.userId,
     payment,
-    test: { orderId: order.id, label: testLabel(sold, input.domain.hostname), packageName: sold.name, host: input.domain.hostname },
+    test: {
+      orderId: order.id,
+      label: `${testLabel(sold, input.domain.hostname)}${premium ? " (Premium agents)" : ""}`,
+      packageName: premium ? `${sold.name} Premium` : sold.name,
+      host: input.domain.hostname,
+    },
   });
   return { kind: "checkout", url, orderId: order.id };
 }

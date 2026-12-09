@@ -7,7 +7,7 @@ import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { availableWalletCents, getTier, isOpenStatus } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION } from "@/lib/authorization";
-import { packageForTier } from "@/lib/packages";
+import { packageForTier, premiumForTier, priceForTier } from "@/lib/packages";
 import { holdHost, holdIndex } from "@/lib/queue";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { requestMeta } from "@/lib/request-meta";
@@ -35,7 +35,11 @@ export async function createAssessmentAction(formData: FormData) {
   const tier = getTier(String(formData.get("tier") || ""));
   const sold = tier ? packageForTier(tier.id) : null;
   if (!tier || !sold) refuse("tier");
-  const priceCents = sold.priceCents;
+  // Premium agents are a priced variant of the Quick scan; checking it on another tier is refused.
+  const premium = String(formData.get("premium") || "") === "on";
+  const premiumOption = premium ? premiumForTier(tier.id) : null;
+  if (premium && !premiumOption) refuse("tier");
+  const priceCents = priceForTier(tier.id, premium);
 
   // Consent is required for every tier, and Deep has a box of its own.
   if (String(formData.get("consent") || "") !== "on") refuse("consent");
@@ -76,6 +80,7 @@ export async function createAssessmentAction(formData: FormData) {
       userId: user.id,
       domainId: domain.id,
       tier: tier.id,
+      premium,
       customerBudgetCents: priceCents,
       status: "QUEUED",
       createdAt: { gte: new Date(Date.now() - 30_000) },
@@ -94,7 +99,7 @@ export async function createAssessmentAction(formData: FormData) {
     // Not enough credit: the customer pays for exactly this test, and it starts once the payment is in.
     let started: StartedOrder;
     try {
-      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, authorization });
+      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, authorization });
     } catch (error) {
       const code = isWalletError(error) ? error.code : null;
       console.error("[assessments] checkout could not be started:", error instanceof Error ? error.message : error);
@@ -108,7 +113,7 @@ export async function createAssessmentAction(formData: FormData) {
   try {
     // The run, the hold of the price, the authorization record and the audit row, in one transaction
     // (contract D7, D8). If any of it fails, nothing is queued and nothing is held.
-    run = await queueTestRun({ userId: user.id, accountEmail: user.email, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, authorization });
+    run = await queueTestRun({ userId: user.id, accountEmail: user.email, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, authorization });
   } catch (error) {
     const code = isWalletError(error) ? error.code : null;
     console.error("[assessments] queueing failed:", error instanceof Error ? error.message : error);

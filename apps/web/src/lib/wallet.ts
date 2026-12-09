@@ -576,6 +576,7 @@ export async function openTestOrder(input: {
   domainId: string;
   host: string;
   tier: "RECON" | "PENTEST" | "DEEP";
+  premium?: boolean;
   authorization: Record<string, unknown>;
 }): Promise<{ payment: Payment; order: TestOrder }> {
   if (budgetProblem(input.cents)) throw new WalletError("BUDGET_OUT_OF_RANGE", "The price of a test must be between €50 and €10,000");
@@ -597,6 +598,7 @@ export async function openTestOrder(input: {
         domainId: input.domainId,
         host: input.host,
         tier: input.tier,
+        premium: input.premium === true,
         priceCents: input.cents,
         paymentId: payment.id,
         status: "pending",
@@ -693,6 +695,9 @@ export async function createRunWithHold(input: {
   aggressive: boolean;
   customerBudgetCents: number;
   internalCapCents: number;
+  /** The premium-agent variant of this run; requestedModel is the provider model the worker must use. */
+  premium?: boolean;
+  requestedModel?: string | null;
   orderId?: string;
   inTx?: (tx: Prisma.TransactionClient, run: Run) => Promise<void>;
 }): Promise<Run> {
@@ -728,6 +733,8 @@ export async function createRunWithHold(input: {
         url: input.url,
         host: input.host,
         tier: input.tier,
+        premium: input.premium === true,
+        requestedModel: input.requestedModel ?? null,
         mode: input.mode,
         engine: "SWARM",
         status: "QUEUED",

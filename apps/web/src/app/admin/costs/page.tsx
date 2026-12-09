@@ -40,6 +40,8 @@ type RunRow = {
   cacheReadTokens: number;
   aiModel: string | null;
   aiProvider: string | null;
+  requestedModel: string | null;
+  premium: boolean;
   apiCostUsdCents: number | null;
   apiCostEurCents: number | null;
   aiUsdEurRate: number | null;
@@ -92,6 +94,8 @@ export default async function AdminCostsPage() {
       cacheReadTokens: true,
       aiModel: true,
       aiProvider: true,
+      requestedModel: true,
+      premium: true,
       apiCostUsdCents: true,
       apiCostEurCents: true,
       aiUsdEurRate: true,
@@ -117,6 +121,8 @@ export default async function AdminCostsPage() {
       cacheReadTokens: run.cacheReadTokens,
       aiModel: run.aiModel,
       aiProvider: run.aiProvider,
+      requestedModel: run.requestedModel,
+      premium: run.premium,
       apiCostUsdCents: run.apiCostUsdCents,
       apiCostEurCents: run.apiCostEurCents,
       aiUsdEurRate: run.aiUsdEurRate,
@@ -338,13 +344,14 @@ export default async function AdminCostsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <p className="text-xs text-slate-600">{humanize(row.tier)}</p>
+                      {row.premium ? <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-blue-700">Premium agents</p> : null}
                       <div className="mt-1">
                         <StatusChip tone={runTone(row.status)}>{humanize(row.status)}</StatusChip>
                       </div>
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-600">
-                      {row.aiModel ? (
-                        <span className="font-mono text-[11px]">{modelFor(row.aiModel)?.label ?? row.aiModel}</span>
+                      {row.aiModel || row.requestedModel ? (
+                        <span className="font-mono text-[11px]">{modelFor(row.aiModel ?? row.requestedModel)?.label ?? row.aiModel ?? row.requestedModel}</span>
                       ) : (
                         <span className="text-slate-400">not reported</span>
                       )}

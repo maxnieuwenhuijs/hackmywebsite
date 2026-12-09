@@ -219,6 +219,14 @@ export default async function NewAssessmentPage({
                         </li>
                       ))}
                     </ul>
+                    {entry.premium ? (
+                      <div className="mt-3 hidden gap-2 rounded-[2px] border border-blue-200 bg-blue-50/60 p-2.5 group-has-[.pkg-recon:checked]:flex" data-premium>
+                        <input id="premium-agents" name="premium" type="checkbox" value="on" className="mt-0.5 premium-check" />
+                        <label htmlFor="premium-agents" className="cursor-pointer text-[11px] leading-5 text-slate-600">
+                          {entry.premium.label}
+                        </label>
+                      </div>
+                    ) : null}
                     {tier ? <span className="mt-3 block text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{tAll("tiers.briefings")}</span> : null}
                     <span className="mt-2 block text-[11px] text-slate-400">{t("usually", { typical: tAll(`tiers.bands.${durationBand(entry.priceCents).id}.typical`) })}</span>
                   </label>
