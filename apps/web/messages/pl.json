@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Wstrzymaj",
     "play": "Odtwarzaj automatycznie",
+    "scrollHint": "Przewiń, aby zobaczyć ceny i szczegóły",
     "captions": {
       "website": {
         "title": "To jest Twoja strona.",

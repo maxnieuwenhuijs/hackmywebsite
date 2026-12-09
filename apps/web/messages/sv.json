@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Pausa",
     "play": "Spela upp automatiskt",
+    "scrollHint": "Skrolla för priser och detaljer",
     "captions": {
       "website": {
         "title": "Det här är din webbplats.",

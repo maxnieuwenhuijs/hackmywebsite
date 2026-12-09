@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { durationBand } from "@/lib/assessments";
 import { ON_REQUEST, PACKAGES, formatPrice, packagePriceCents } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
+import { publishedScannerAddress } from "@/lib/scanner-address";
 import { SwarmRoles } from "@/components/swarm-roles";
 import { ReviewMarquee } from "@/components/review-marquee";
 import { ScrollFilm } from "@/components/scroll-film";
@@ -145,6 +146,7 @@ export default async function HomePage() {
   const tf = await getI18n("scrollFilm");
   const tp = await getI18n("packages");
   const tb = await getI18n("tiers.bands");
+  const scannerAddress = await publishedScannerAddress();
   const price = (cents: number) => priceIn(f, cents);
   const priceList = PACKAGES.map((entry) => `${tp.t(`${entry.tier}.name`)} ${entry.fromPrice ? tp.t("from", { price: price(entry.priceCents) }) : price(entry.priceCents)}`);
   const prices = t("listJoin", { list: priceList.slice(0, -1).join(", "), last: priceList[priceList.length - 1] });
@@ -199,11 +201,12 @@ export default async function HomePage() {
       <ClientMessages namespaces={["scrollFilm"]}>
         <ScrollScene
           id="how"
+          address={scannerAddress}
           heightVh={1000}
           captions={[
             { from: 0.01, to: 0.08, anchor: "screen", side: "right", line: 14, ...caption("website") },
             { from: 0.125, to: 0.19, anchor: "swarm", side: "right", line: 10, ...caption("test") },
-            { from: 0.23, to: 0.38, anchor: "beam", side: "left", line: 8, ...caption("us") },
+            { from: 0.23, to: 0.38, anchor: "beam", side: "left", line: 8, bare: true, ...caption("us") },
             { from: 0.46, to: 0.515, anchor: "node", side: "right", line: 12, ...caption("hosted") },
             { from: 0.585, to: 0.66, anchor: "rack", side: "right", line: 8, ...caption("own") },
             {
@@ -225,7 +228,7 @@ export default async function HomePage() {
               captions={[
                 { from: 0.01, to: 0.08, dot: [49, 47], dotEnd: [50, 45], line: 5, side: "right", tone: "light", ...caption("website") },
                 { from: 0.11, to: 0.19, dot: [51, 50], line: 10, side: "right", tone: "dark", ...caption("test") },
-                { from: 0.23, to: 0.38, dot: [45, 76], line: 8, side: "left", tone: "dark", ...caption("us") },
+                { from: 0.23, to: 0.38, dot: [45, 76], line: 8, bare: true, side: "left", tone: "dark", ...caption("us") },
                 { from: 0.46, to: 0.515, dot: [73, 30], line: 3, side: "right", tone: "dark", ...caption("hosted") },
                 { from: 0.56, to: 0.66, dot: [55, 52], dotEnd: [58, 46], line: 8, side: "right", tone: "light", ...caption("own") },
                 {
@@ -243,7 +246,6 @@ export default async function HomePage() {
 
       {/* Straight after the film: whoever has seen enough can start here. Same ground as the film's last frame. */}
       <section className="relative flex min-h-[70svh] flex-col items-center justify-center overflow-hidden border-b border-slate-200 bg-slate-50 py-28 text-center sm:py-36">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl" />
         <div className="relative mx-auto flex max-w-2xl flex-col items-center px-6">
           <Reveal>
             <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{t("cta.title")}</h2>
@@ -284,7 +286,7 @@ export default async function HomePage() {
           <div className="grid gap-4">
             {promises.map((item, index) => (
               <Reveal key={item.key} delay={index * 80}>
-                <div className="flex gap-5 rounded-[2px] border border-slate-200 bg-white p-6">
+                <div className="card-lift flex gap-5 rounded-[2px] border border-slate-200 bg-white p-6">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] bg-linear-to-br from-blue-600 to-blue-500 text-white">
                     <Icon name={item.icon} />
                   </span>
@@ -312,7 +314,7 @@ export default async function HomePage() {
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
               <Reveal key={step.key} delay={index * 70}>
-                <div className="h-full rounded-[2px] border border-slate-200 p-7">
+                <div className="card-lift h-full rounded-[2px] border border-slate-200 bg-white p-7">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-slate-200 text-slate-500">
                     <Icon name={step.icon} />
                   </span>
@@ -400,8 +402,8 @@ export default async function HomePage() {
               return (
                 <Reveal key={entry.tier} delay={index * 60}>
                   <div
-                    className={`flex h-full flex-col rounded-[2px] border p-7 ${
-                      featured ? "border-blue-600 bg-blue-50/40" : "border-slate-200"
+                    className={`card-lift flex h-full flex-col rounded-[2px] border p-7 ${
+                      featured ? "border-blue-600 bg-blue-50/40" : "border-slate-200 bg-white"
                     }`}
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -439,7 +441,7 @@ export default async function HomePage() {
               );
             })}
             <Reveal delay={PACKAGES.length * 60}>
-              <div className="flex h-full flex-col rounded-[2px] border border-slate-200 p-7">
+              <div className="card-lift flex h-full flex-col rounded-[2px] border border-slate-200 bg-white p-7">
                 <h3 className="text-base font-semibold text-slate-900">{tp.t("onRequest.name")}</h3>
                 <p className="mt-6 text-3xl font-semibold tracking-tight text-slate-900">{tp.t("onRequest.priceLabel")}</p>
                 <p className="mt-5 text-sm leading-6 text-slate-600">{tp.t("onRequest.summary")}</p>
@@ -512,7 +514,7 @@ export default async function HomePage() {
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {ownership.map(([icon, key], index) => (
               <Reveal key={key} delay={index * 60}>
-                <div className="h-full rounded-[2px] border border-slate-200 p-7">
+                <div className="card-lift h-full rounded-[2px] border border-slate-200 bg-white p-7">
                   <Icon name={icon} size={22} className="text-slate-500" />
                   <h3 className="mt-8 text-base font-semibold text-slate-900">{t(`ownership.${key}.title`)}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-500">{t(`ownership.${key}.text`)}</p>

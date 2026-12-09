@@ -73,6 +73,22 @@ function radialTexture(stops: [number, string][]) {
   });
 }
 
+// One packet of our traffic on the cable: the blue dot with the soft ring that the captions use
+// in the page, with a thin white edge so it stands out against the blue cable itself.
+function dotTexture() {
+  return canvasTexture(128, 128, (ctx) => {
+    const disc = (radius: number, color: string) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(64, 64, radius, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    disc(62, "rgba(59,130,246,0.25)");
+    disc(42, "#ffffff");
+    disc(36, "#3b82f6");
+  });
+}
+
 // The wireframe website on the laptop: grey blocks on white.
 function siteTexture() {
   // Same shape as the display it is laid on (see LID and BEZEL), corners a touch rounded.
@@ -340,10 +356,10 @@ function rimTexture() {
   });
 }
 
-// The tag that rides along with one pulse on the cable: which agent, and the address its
-// traffic comes from. The address is drawn as four bars, the same on every tag: clearly an
-// IP address, clearly the same one, and not readable.
-function agentTexture(name: string) {
+// The tag that rides along with one packet on the cable: which agent, and the address its
+// traffic comes from. That is our published scanner address, the same on every tag. While none
+// is published, four grey bars stand in for it: a made-up address would mislead.
+function agentTexture(name: string, address: string | null) {
   return canvasTexture(640, 112, (ctx) => {
     ctx.fillStyle = "rgba(255,255,255,0.96)";
     roundRect(ctx, 2, 2, 636, 108, 54);
@@ -360,6 +376,16 @@ function agentTexture(name: string) {
     ctx.font = "700 24px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
     ctx.fillStyle = "#64748b";
     ctx.fillText("IP", 356, 58);
+    if (address) {
+      // Readable, and shrunk only as far as needed to fit a long range in the tag.
+      const font = (px: number) => `600 ${px}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+      let size = 30;
+      ctx.font = font(size);
+      while (size > 16 && ctx.measureText(address).width > 600 - 398) ctx.font = font((size -= 1));
+      ctx.fillStyle = "#0f172a";
+      ctx.fillText(address, 398, 58);
+      return;
+    }
     ctx.fillStyle = "#9aa9bf";
     let x = 398;
     [44, 44, 44, 30].forEach((width, i) => {
@@ -430,7 +456,12 @@ function paperTexture(color: string) {
   });
 }
 
-export async function createStage(canvas: HTMLCanvasElement, curtain: HTMLElement, mobile: boolean): Promise<Stage> {
+export async function createStage(
+  canvas: HTMLCanvasElement,
+  curtain: HTMLElement,
+  mobile: boolean,
+  address: string | null = null,
+): Promise<Stage> {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -689,6 +720,10 @@ export async function createStage(canvas: HTMLCanvasElement, curtain: HTMLElemen
   camera.add(tunnelG);
   const STREAKS = mobile ? 140 : 260;
   const TUNNEL = 70;
+  // Size of a packet on the cable, in world units: the blue core a little wider than the cable.
+  const PACKET = 0.3;
+  // Where along the cable the caption's line ends: the spot the old caption dot used to mark.
+  const BEAM_ANCHOR = 0.21;
   const streakMat = tinted("#ffffff", 0.9);
   const streaks = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), streakMat, STREAKS);
   streaks.frustumCulled = false;
@@ -712,9 +747,15 @@ export async function createStage(canvas: HTMLCanvasElement, curtain: HTMLElemen
   };
   const beamMat = tinted("#2563eb", 1);
   const beamHaloMat = tinted("#93c5fd", 0.45);
-  // Pulses of traffic running down the cable, toward the far end.
-  const pulses = AGENTS.map(() => sprite("#1d4ed8", 0.9));
-  const tags = AGENTS.map((name) => sprite("#ffffff", 1, agentTexture(name)));
+  // Packets of traffic flying down the cable, toward the far end. They are drawn after the cable,
+  // so the cable never covers one that is further away than its own middle.
+  const packetMap = dotTexture();
+  const pulses = AGENTS.map(() => {
+    const pulse = sprite("#ffffff", PACKET, packetMap);
+    pulse.renderOrder = 2;
+    return pulse;
+  });
+  const tags = AGENTS.map((name) => sprite("#ffffff", 1, agentTexture(name, address)));
   const tunnelGlow = sprite("#ffffff", 18);
   tunnelGlow.position.set(0, 0, -62);
   const ringMat = tinted("#60a5fa", 0.9);
@@ -1166,9 +1207,10 @@ export async function createStage(canvas: HTMLCanvasElement, curtain: HTMLElemen
       });
       streaks.instanceMatrix.needsUpdate = true;
       pulses.forEach((pulse, i) => {
-        const along = (time * 0.06 + range(p, 0.19, 0.42) * 1.3 + i / pulses.length) % 1;
+        const along = (time * 0.08 + range(p, 0.19, 0.42) * 1.3 + i / pulses.length) % 1;
         pulse.position.copy(beamFrom).addScaledVector(beamDir, 0.03 + along * along * 0.6);
-        pulse.scale.setScalar(lerp(0.3, 1.3, along));
+        // A packet keeps to the cable's own perspective, a touch larger far away so it never vanishes.
+        pulse.scale.setScalar(PACKET * lerp(1, 1.7, along));
         // The tag sits beside its pulse and grows with distance, so it stays readable for a while.
         const tag = tags[i];
         const height = (mobile ? 0.66 : 0.5) * Math.pow(Math.max(1, -pulse.position.z) / 7.5, 0.7);
@@ -1362,7 +1404,8 @@ export async function createStage(canvas: HTMLCanvasElement, curtain: HTMLElemen
     camera.lookAt(camLook);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(true);
-    if (inSpace) anchors.beam.set(-0.12, -0.62, -5).applyMatrix4(camera.matrixWorld);
+    // A point on the cable itself, swaying with it, so the caption's line runs straight into it.
+    if (inSpace) anchors.beam.copy(beamFrom).addScaledVector(beamDir, BEAM_ANCHOR).applyMatrix4(tunnelG.matrixWorld);
     renderer.render(scene, camera);
   }
 

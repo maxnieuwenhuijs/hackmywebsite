@@ -2,8 +2,23 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
-  const ref = useRef<HTMLDivElement | null>(null);
+/**
+ * Fades a block in, a small step upward, the first time it scrolls into view. Pass `as="li"`
+ * inside a list, so the list keeps its own structure. Nothing moves for people who asked for
+ * less motion.
+ */
+export function Reveal({
+  children,
+  delay = 0,
+  as: Tag = "div",
+  className = "",
+}: {
+  children: ReactNode;
+  delay?: number;
+  as?: "div" | "li";
+  className?: string;
+}) {
+  const ref = useRef<HTMLElement | null>(null);
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -32,14 +47,16 @@ export function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: n
   }, []);
 
   return (
-    <div
-      ref={ref}
+    <Tag
+      ref={(node: HTMLElement | null) => {
+        ref.current = node;
+      }}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
-        shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-      }`}
+      className={`transition-[opacity,translate] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        shown ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+      } ${className}`}
     >
       {children}
-    </div>
+    </Tag>
   );
 }

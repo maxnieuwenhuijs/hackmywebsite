@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "일시정지",
     "play": "자동 재생",
+    "scrollHint": "스크롤하여 가격과 자세한 내용을 확인하세요",
     "captions": {
       "website": {
         "title": "이것이 당신의 웹사이트입니다.",

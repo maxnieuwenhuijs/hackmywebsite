@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { FindingIcon } from "@/components/finding-icon";
+import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import {
   SAMPLE_FINDINGS,
@@ -63,6 +64,7 @@ export default async function SampleReportPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-500">{t("data.meta.targetNote")}</p>
 
+          <Reveal delay={60}>
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[2px] border border-slate-200 bg-slate-200 sm:grid-cols-4">
             {[
               [t("date"), t("data.meta.date")],
@@ -76,19 +78,23 @@ export default async function SampleReportPage() {
               </div>
             ))}
           </dl>
+          </Reveal>
 
+          <Reveal delay={120}>
           <div className="mt-6 flex gap-3 rounded-[2px] border border-blue-200 bg-blue-50/60 p-4 text-sm leading-6 text-slate-700">
             <Icon name="info" size={20} className="mt-0.5 shrink-0 text-blue-700" />
             <p>
               {t("disclaimer")}
             </p>
           </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="border-b border-slate-200 py-16">
         <div className="mx-auto max-w-4xl px-6">
-          <div className="rounded-[2px] border border-slate-200 p-7 sm:p-9">
+          <Reveal>
+          <div className="card-lift rounded-[2px] border border-slate-200 bg-white p-7 sm:p-9">
             <span className={SEVERITY_CHIP}>
               <span className={`h-1.5 w-1.5 rounded-full ${SEVERITY_STYLE.critical.dot}`} />
               {t("verdict")}
@@ -129,22 +135,25 @@ export default async function SampleReportPage() {
               <p className="mt-2 text-sm leading-6 text-slate-600">{t("data.verdict.nextText")}</p>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="border-b border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-6">
+          <Reveal>
           <SectionTitle
             label={t("findingsLabel")}
             title={t("findingsTitle")}
             lead={t("findingsLead")}
           />
+          </Reveal>
           <div className="mt-10 space-y-3">
             {SAMPLE_FINDINGS.map((finding, index) => (
+              <Reveal key={finding.id} delay={(index % 3) * 60}>
               <details
-                key={finding.id}
                 open={index === 0}
-                className="group rounded-[2px] border border-slate-200 bg-white open:border-slate-300 open:shadow-[0_18px_40px_-34px_rgba(15,23,42,0.6)]"
+                className="card-lift group rounded-[2px] border border-slate-200 bg-white open:border-slate-300 open:shadow-[0_18px_40px_-34px_rgba(15,23,42,0.6)]"
               >
                 <summary className="flex cursor-pointer list-none items-start gap-4 p-5 [&::-webkit-details-marker]:hidden">
                   <span className="mt-0.5 font-mono text-[10px] text-slate-400">{finding.id}</span>
@@ -199,6 +208,7 @@ export default async function SampleReportPage() {
                   ) : null}
                 </div>
               </details>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -206,14 +216,17 @@ export default async function SampleReportPage() {
 
       <section className="border-b border-slate-200 bg-slate-50 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-6">
+          <Reveal>
           <SectionTitle
             label={t("planLabel")}
             title={t("planTitle")}
             lead={t("planLead")}
           />
+          </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {SAMPLE_PLAN.map((column, columnIndex) => (
-              <div key={column.when} className="rounded-[2px] border border-slate-200 bg-white p-6">
+              <Reveal key={column.when} delay={columnIndex * 80}>
+              <div className="card-lift h-full rounded-[2px] border border-slate-200 bg-white p-6">
                 <h3 className="text-base font-semibold text-slate-900">{t(`data.plan.${columnIndex}.when`)}</h3>
                 <ol className="mt-4 space-y-3">
                   {column.items.map((item, index) => (
@@ -231,6 +244,7 @@ export default async function SampleReportPage() {
                   ))}
                 </ol>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -238,20 +252,24 @@ export default async function SampleReportPage() {
 
       <section className="border-b border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-6">
+          <Reveal>
           <SectionTitle
             label={t("heldLabel")}
             title={t("heldTitle")}
             lead={t("heldLead")}
           />
+          </Reveal>
           <ul className="mt-10 grid gap-3 sm:grid-cols-2">
             {SAMPLE_HELD_UP.map((item, index) => (
-              <li key={item.title} className="flex gap-3 rounded-[2px] border border-slate-200 p-4">
+              <Reveal as="li" key={item.title} delay={(index % 2) * 60}>
+              <div className="card-lift flex h-full gap-3 rounded-[2px] border border-slate-200 bg-white p-4">
                 <Icon name="check_circle" size={20} className="mt-0.5 shrink-0 text-emerald-600" />
                 <span>
                   <span className="block text-sm font-medium text-slate-900">{t(`data.heldUp.${index}.title`)}</span>
                   <span className="mt-1 block font-mono text-[11px] text-slate-400">{t(`data.heldUp.${index}.proof`)}</span>
                 </span>
-              </li>
+              </div>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -259,13 +277,15 @@ export default async function SampleReportPage() {
 
       <section className="border-b border-slate-200 py-16">
         <div className="mx-auto max-w-4xl px-6">
-          <SectionTitle label={t("limitsLabel")} title={t("limitsTitle")} />
+          <Reveal>
+            <SectionTitle label={t("limitsLabel")} title={t("limitsTitle")} />
+          </Reveal>
           <ul className="mt-8 grid gap-6 sm:grid-cols-3">
             {SAMPLE_LIMITS.map((item, index) => (
-              <li key={item.title}>
+              <Reveal as="li" key={item.title} delay={index * 80}>
                 <p className="text-sm font-semibold text-slate-900">{t(`data.limits.${index}.title`)}</p>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{t(`data.limits.${index}.text`)}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -273,18 +293,20 @@ export default async function SampleReportPage() {
 
       <section className="bg-slate-900 py-20 text-white">
         <div className="mx-auto flex max-w-4xl flex-col gap-8 px-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+          <Reveal>
             <h2 className="max-w-lg text-3xl font-semibold tracking-tight">{t("ctaTitle")}</h2>
             <p className="mt-4 max-w-md text-base leading-7 text-slate-400">
               {t("ctaText")}
             </p>
-          </div>
+          </Reveal>
+          <Reveal delay={80} className="flex">
           <Link
             className="rounded-[2px] bg-linear-to-r from-white to-blue-100 px-6 py-3.5 text-sm font-medium text-slate-900 hover:to-blue-200"
             href="/start"
           >
             {t("ctaButton")}
           </Link>
+          </Reveal>
         </div>
       </section>
     </main>

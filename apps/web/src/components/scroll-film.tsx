@@ -21,6 +21,8 @@ export type Caption = {
   dotPath?: [number, number, number][];
   /** Length of the line from the dot to the text, in vw. */
   line?: number;
+  /** No dot of its own: the line runs straight into the thing it points at. */
+  bare?: boolean;
   /** Which side of the dot the text goes. */
   side?: "left" | "right";
   /** "light" when the frame behind is bright, so the text turns dark. */
@@ -263,7 +265,7 @@ export function ScrollFilm({
           className="pointer-events-none absolute inset-x-0 bottom-12 flex flex-col items-center gap-3"
           style={{ opacity: Math.max(0, Math.min(1, (progress - 0.975) / 0.02)), transform: `translateY(${(1 - Math.max(0, Math.min(1, (progress - 0.975) / 0.02))) * 10}px)` }}
         >
-          <span className="text-xs tracking-wide text-slate-400">Scroll for prices and details</span>
+          <span className="text-xs tracking-wide text-slate-400">{t("scrollHint")}</span>
           <span className="flex h-9 w-6 justify-center rounded-full border border-slate-300 pt-2">
             <span className="h-2 w-[3px] animate-bounce rounded-full bg-slate-400" />
           </span>
@@ -302,21 +304,25 @@ export function ScrollFilm({
             <div key={c.title} className="pointer-events-none absolute inset-0" style={{ opacity: Math.min(1, o * 1.4) }}>
               {/* the dot, pinned to the thing in the frame */}
               <span className="absolute" style={place(x, y)}>
-                <span
-                  className="absolute -left-[6px] -top-[6px] h-3 w-3 rounded-full bg-blue-500 ring-4 ring-blue-500/25"
-                  style={{ transform: `scale(${0.4 + 0.6 * o})` }}
-                />
-                <span className="absolute -left-[14px] -top-[14px] h-7 w-7 animate-ping rounded-full bg-blue-400/30" />
+                {c.bare ? null : (
+                  <>
+                    <span
+                      className="absolute -left-[6px] -top-[6px] h-3 w-3 rounded-full bg-blue-500 ring-4 ring-blue-500/25"
+                      style={{ transform: `scale(${0.4 + 0.6 * o})` }}
+                    />
+                    <span className="absolute -left-[14px] -top-[14px] h-7 w-7 animate-ping rounded-full bg-blue-400/30" />
+                  </>
+                )}
                 {/* the line, drawn out from the dot */}
                 <span
-                  className={`absolute top-0 h-px ${line} ${right ? "left-[10px] origin-left" : "right-[10px] origin-right"}`}
+                  className={`absolute top-0 h-px ${line} ${c.bare ? (right ? "left-0 origin-left" : "right-0 origin-right") : right ? "left-[10px] origin-left" : "right-[10px] origin-right"}`}
                   style={{ width: lineLength, transform: `scaleX(${o})` }}
                 />
                 {/* the text, at the end of the line */}
                 <span
                   className={`absolute top-0 block w-[min(20rem,28vw)] ${right ? "text-left" : "text-right"}`}
                   style={{
-                    [right ? "left" : "right"]: `calc(${lineLength} + 22px)`,
+                    [right ? "left" : "right"]: `calc(${lineLength} + ${c.bare ? 12 : 22}px)`,
                     transform: `translate(${(1 - o) * (right ? -12 : 12)}px, ${["-85%", "-12px", "-40%"][index % 3]})`,
 
                   }}

@@ -59,3 +59,26 @@
     color: #ffffff;
   }
 }
+
+/* A block that answers the pointer: it rises a hair and casts a soft shadow. Only where a real
+   pointer hovers, and without the rise for people who asked for less motion. */
+@utility card-lift {
+  transition-property: translate, box-shadow, border-color;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -3px;
+      box-shadow: 0 22px 44px -30px rgb(15 23 42 / 0.32);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: box-shadow, border-color;
+
+    &:hover {
+      translate: none;
+    }
+  }
+}

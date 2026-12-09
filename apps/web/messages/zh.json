@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "暂停",
     "play": "自动播放",
+    "scrollHint": "向下滚动查看价格和详情",
     "captions": {
       "website": {
         "title": "这是您的网站。",

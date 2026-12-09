@@ -1201,8 +1201,8 @@
     },
     "steps": {
       "prove": {
-        "title": "Laat zien dat hij van jou is",
-        "text": "Zet een korte code op je site of in je domeininstellingen, of bevestig per e-mail. Dan weten we dat hij van jou is."
+        "title": "Laat zien dat de site van jou is",
+        "text": "Zet een korte code op je site of in je domeininstellingen, of bevestig per e-mail. Dan weten we dat de site van jou is."
       },
       "pick": {
         "title": "Kies een pakket",
@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Pauzeren",
     "play": "Automatisch afspelen",
+    "scrollHint": "Scroll voor prijzen en details",
     "captions": {
       "website": {
         "title": "Dit is je website.",

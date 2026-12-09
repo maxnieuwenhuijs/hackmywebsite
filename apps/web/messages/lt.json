@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Pristabdyti",
     "play": "Leisti automatiškai",
+    "scrollHint": "Slinkite žemyn, kad pamatytumėte kainas ir išsamią informaciją",
     "captions": {
       "website": {
         "title": "Tai jūsų svetainė.",

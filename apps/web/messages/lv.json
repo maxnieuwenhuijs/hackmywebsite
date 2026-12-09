@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Pauze",
     "play": "Atskaņot automātiski",
+    "scrollHint": "Ritiniet tālāk, lai redzētu cenas un sīkāku informāciju",
     "captions": {
       "website": {
         "title": "Šī ir jūsu vietne.",

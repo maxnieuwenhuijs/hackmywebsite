@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Pozastaviť",
     "play": "Prehrávať automaticky",
+    "scrollHint": "Posuňte sa nižšie pre ceny a podrobnosti",
     "captions": {
       "website": {
         "title": "Toto je váš web.",

@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "一時停止",
     "play": "自動再生",
+    "scrollHint": "スクロールして料金と詳細をご覧ください",
     "captions": {
       "website": {
         "title": "これがあなたのウェブサイトです。",

@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Peata",
     "play": "Esita automaatselt",
+    "scrollHint": "Kerige edasi, et näha hindu ja üksikasju",
     "captions": {
       "website": {
         "title": "See on teie veebisait.",

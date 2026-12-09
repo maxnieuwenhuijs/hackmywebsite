@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
+import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { abuseEmail, abusePhone, isPublishableRange } from "@/lib/abuse-contact";
 import { prisma } from "@/lib/db";
@@ -72,7 +73,7 @@ export default async function AbusePage() {
 
       <section className="border-b border-slate-200 py-16">
         <div className="mx-auto grid max-w-4xl gap-10 px-6 md:grid-cols-2">
-          <div>
+          <Reveal>
             <h2 className="text-xl font-semibold tracking-tight text-slate-900">{t("whatToSend")}</h2>
             <ul className="mt-5 space-y-3">
               {include.map((item) => (
@@ -82,8 +83,8 @@ export default async function AbusePage() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
+          </Reveal>
+          <Reveal delay={80}>
             <h2 className="text-xl font-semibold tracking-tight text-slate-900">{t("whatNext")}</h2>
             <ol className="mt-5 space-y-4 text-sm leading-6 text-slate-700">
               <li className="flex gap-3">
@@ -99,7 +100,7 @@ export default async function AbusePage() {
                 {t("step3")}
               </li>
             </ol>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -107,14 +108,16 @@ export default async function AbusePage() {
         <div className="mx-auto max-w-4xl px-6">
           <h2 className="text-xl font-semibold tracking-tight text-slate-900">{t("howWeWork")}</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {principles.map((item) => (
-              <div key={item.key} className="rounded-[2px] border border-slate-200 bg-white p-6">
+            {principles.map((item, index) => (
+              <Reveal key={item.key} delay={index * 80}>
+              <div className="card-lift h-full rounded-[2px] border border-slate-200 bg-white p-6">
                 <span className="flex h-9 w-9 items-center justify-center rounded-[2px] bg-linear-to-br from-blue-600 to-blue-500 text-white">
                   <Icon name={item.icon} size={18} />
                 </span>
                 <h3 className="mt-5 text-base font-semibold text-slate-900">{t(`principles.${item.key}.title`)}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{t(`principles.${item.key}.text`)}</p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -122,6 +125,7 @@ export default async function AbusePage() {
 
       <section className="border-b border-slate-200 py-16">
         <div className="mx-auto max-w-4xl px-6">
+          <Reveal>
           <h2 className="text-xl font-semibold tracking-tight text-slate-900">{t("addresses")}</h2>
           {ranges.length ? (
             <>
@@ -151,21 +155,24 @@ export default async function AbusePage() {
               {t("noRanges")}
             </p>
           )}
+          </Reveal>
         </div>
       </section>
 
       <section className="py-16">
         <div className="mx-auto flex max-w-4xl flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+          <Reveal>
             <h2 className="text-xl font-semibold tracking-tight text-slate-900">{t("ordered")}</h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">
               {t("orderedText")}
             </p>
-          </div>
+          </Reveal>
+          <Reveal delay={80} className="flex">
           <Link className={`${BTN_SECONDARY} px-5 py-3 text-sm`} href="/login">
             {t("openPortal")}
             <Icon name="arrow_forward" size={18} />
           </Link>
+          </Reveal>
         </div>
       </section>
     </main>

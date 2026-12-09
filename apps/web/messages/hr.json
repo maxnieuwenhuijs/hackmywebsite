@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Pauza",
     "play": "Reproduciraj automatski",
+    "scrollHint": "Pomaknite se prema dolje za cijene i pojedinosti",
     "captions": {
       "website": {
         "title": "Ovo je vaša web-stranica.",

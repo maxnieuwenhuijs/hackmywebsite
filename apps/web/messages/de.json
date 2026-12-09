@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Pause",
     "play": "Automatisch abspielen",
+    "scrollHint": "Scrollen Sie weiter für Preise und Details",
     "captions": {
       "website": {
         "title": "Das ist Ihre Website.",

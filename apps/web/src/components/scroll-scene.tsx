@@ -25,6 +25,9 @@ export type SceneCaption = {
   ink?: "light" | "dark";
   /** Length of the line from the dot to the text, in vw. */
   line?: number;
+  /** No dot of its own: the line runs straight into the thing it points at. For the cable,
+   * whose own packets are the dots. */
+  bare?: boolean;
   /** How strong the wash behind the text is, 0 to 1. Default 1; 0 where the scene is already calm. */
   wash?: number;
 };
@@ -38,11 +41,14 @@ export function ScrollScene({
   captions,
   heightVh = 1000,
   fallback,
+  address = null,
 }: {
   id?: string;
   captions: SceneCaption[];
   heightVh?: number;
   fallback?: ReactNode;
+  /** Our published scanner address, shown on every agent's tag. Null while none is published. */
+  address?: string | null;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -54,6 +60,8 @@ export function ScrollScene({
   const pinRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const captionsRef = useRef(captions);
   captionsRef.current = captions;
+  const addressRef = useRef(address);
+  addressRef.current = address;
   const t = useT("scrollFilm");
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
 
@@ -189,7 +197,7 @@ export function ScrollScene({
     window.addEventListener("pointermove", onPointer, { passive: true });
 
     import("./scroll-scene-stage")
-      .then((module) => module.createStage(canvas, curtain, mobile))
+      .then((module) => module.createStage(canvas, curtain, mobile, addressRef.current))
       .then((made) => {
         if (gone) {
           made.dispose();
@@ -318,7 +326,7 @@ export function ScrollScene({
         <div ref={washRef} className="pointer-events-none absolute inset-0 hidden md:block" style={{ opacity: 0 }} />
 
         <div ref={hintRef} className="pointer-events-none absolute inset-x-0 bottom-12 flex flex-col items-center gap-3" style={{ opacity: 0 }}>
-          <span className="text-xs tracking-wide text-slate-400">Scroll for prices and details</span>
+          <span className="text-xs tracking-wide text-slate-400">{t("scrollHint")}</span>
           <span className="flex h-9 w-6 justify-center rounded-full border border-slate-300 pt-2">
             <span className="h-2 w-[3px] animate-bounce rounded-full bg-slate-400" />
           </span>
@@ -370,20 +378,24 @@ export function ScrollScene({
             >
               {/* the dot, pinned to the thing in the scene */}
               <span ref={(node) => { pinRefs.current[index] = node; }} className="absolute left-0 top-0">
-                <span
-                  className="absolute -left-[6px] -top-[6px] h-3 w-3 rounded-full bg-blue-500 ring-4 ring-blue-500/25"
-                  style={{ transform: "scale(calc(0.4 + 0.6 * var(--o, 0)))" }}
-                />
-                <span className="absolute -left-[14px] -top-[14px] h-7 w-7 animate-ping rounded-full bg-blue-400/30" />
+                {c.bare ? null : (
+                  <>
+                    <span
+                      className="absolute -left-[6px] -top-[6px] h-3 w-3 rounded-full bg-blue-500 ring-4 ring-blue-500/25"
+                      style={{ transform: "scale(calc(0.4 + 0.6 * var(--o, 0)))" }}
+                    />
+                    <span className="absolute -left-[14px] -top-[14px] h-7 w-7 animate-ping rounded-full bg-blue-400/30" />
+                  </>
+                )}
                 {/* wide screens: a line from the dot, with the text at its end */}
                 <span
-                  className={`absolute top-0 hidden h-px md:block ${rule} ${right ? "left-[10px] origin-left" : "right-[10px] origin-right"}`}
+                  className={`absolute top-0 hidden h-px md:block ${rule} ${c.bare ? (right ? "left-0 origin-left" : "right-0 origin-right") : right ? "left-[10px] origin-left" : "right-[10px] origin-right"}`}
                   style={{ width: lineLength, transform: "scaleX(var(--o, 0))" }}
                 />
                 <span
                   className={`absolute top-0 hidden w-[min(21rem,30vw)] md:block ${right ? "text-left" : "text-right"}`}
                   style={{
-                    [right ? "left" : "right"]: `calc(${lineLength} + 22px)`,
+                    [right ? "left" : "right"]: `calc(${lineLength} + ${c.bare ? 12 : 22}px)`,
                     transform: `translateY(${["-85%", "-12px", "-40%"][index % 3]}) translateY(calc((1 - var(--o, 0)) * 18px))`,
                   }}
                 >

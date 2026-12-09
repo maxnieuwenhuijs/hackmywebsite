@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Tauko",
     "play": "Toista automaattisesti",
+    "scrollHint": "Vieritä alas, niin näet hinnat ja tiedot",
     "captions": {
       "website": {
         "title": "Tämä on verkkosivustosi.",

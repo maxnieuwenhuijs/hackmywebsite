@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Duraklat",
     "play": "Otomatik oynat",
+    "scrollHint": "Fiyatlar ve ayrıntılar için kaydırın",
     "captions": {
       "website": {
         "title": "Bu sizin web siteniz.",

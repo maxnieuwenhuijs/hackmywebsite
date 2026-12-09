@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Premor",
     "play": "Samodejno predvajanje",
+    "scrollHint": "Pomaknite se navzdol za cene in podrobnosti",
     "captions": {
       "website": {
         "title": "To je vaše spletno mesto.",

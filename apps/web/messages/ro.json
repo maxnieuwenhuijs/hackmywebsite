@@ -1397,6 +1397,7 @@
   "scrollFilm": {
     "pause": "Pauză",
     "play": "Redare automată",
+    "scrollHint": "Derulați pentru prețuri și detalii",
     "captions": {
       "website": {
         "title": "Acesta este site-ul dvs.",
