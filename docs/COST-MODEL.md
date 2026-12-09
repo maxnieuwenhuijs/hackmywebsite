@@ -74,19 +74,21 @@ The worker reports an optional AI block in its progress and complete calls (see 
 - The current scan adapter is still a stand-in, so existing/demo runs have no token data. Until the real adapter
   reports the block above, the page honestly shows "not reported" for those rows.
 
-## Benchmark 2026-12-09: keep Flash as the default
+## Benchmark 2026-12-09: Ultra works, Flash stays the default
 
 A controlled run against `reislastminute.nl` (owner-authorized), same scope and roster, compared Flash
 and Ultra. Flash ($8) produced **43 confirmed findings** for **$6.19** (about $0.14 per confirmed
-finding). Ultra produced **no completed reports**: at $8 every agent failed `no-report`; even at $50
-(about 6.25× the tokens) all eight agents exhausted their per-agent slice before writing the final
-JSON. The detailed numbers and the reason are in
-[`ORCA-BENCHMARK-2026-12-09.md`](ORCA-BENCHMARK-2026-12-09.md).
+finding). Ultra needed **$30.17** for **45 confirmed findings** (about $0.67 per confirmed finding,
+roughly 4.7x Flash). At the same $8 customer price Ultra ran out of tokens and had no completed
+Overseer pass. The first Ultra arms were invalid because the benchmark meter used $5/M for cache read
+instead of the published $0.75/M; see [`ORCA-BENCHMARK-2026-12-09.md`](ORCA-BENCHMARK-2026-12-09.md).
 
-Consequence: **do not switch the default to Ultra yet and do not change the public prices based on
-this benchmark.** A premium Ultra offer at 6.25× the price would sell a run that currently cannot
-finish. Fix the agent output contract and per-agent slice budgeting first, then rerun the equal-token
-arm.
+Consequence: Ultra is usable but expensive per finding. A premium checkbox is defensible at roughly
+**€349** for the Quick scan (12.5x of the measured €27.76 Ultra cost), not at 6.25x the current price.
+The final Overseer pass still has to succeed for a sellable report. **Keep Flash as the default and do
+not change the public prices until the premium path and its final gate are built and tested.**
+
+## How to use it for a price change
 
 ## How to use it for a price change
 
