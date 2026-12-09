@@ -92,6 +92,7 @@ export function ScrollScene({
     }
 
     let washed = -1;
+    let washedBackground = "";
     function place(p: number) {
       let strongest = -1;
       let strength = 0;
@@ -120,12 +121,26 @@ export function ScrollScene({
       const wash = washRef.current;
       if (wash) {
         wash.style.opacity = String(strongest >= 0 ? strength * (captionsRef.current[strongest].wash ?? 1) : 0);
-        if (strongest >= 0 && strongest !== washed) {
+        const active = strongest >= 0 ? captionsRef.current[strongest] : null;
+        if (active?.bare && stage) {
+          // A caption on the cable: the wash fades out across the words and the line and is gone just
+          // before the cable, so the packets on it keep their full blue.
+          const right = active.side === "right";
+          const at = stage.project(active.anchor);
+          const toCable = right ? wash.clientWidth - at.x : at.x;
+          const words = Math.max(0, toCable - ((active.line ?? 7) * window.innerWidth) / 100 - 12);
+          const end = Math.max(words + 1, toCable - 10);
+          const rgb = active.ink === "light" ? "3,11,31" : "255,255,255";
+          const background = `linear-gradient(${right ? "to left" : "to right"}, rgba(${rgb},0.9) 0px, rgba(${rgb},0.8) ${Math.round(words * 0.5)}px, rgba(${rgb},0.5) ${Math.round(words)}px, rgba(${rgb},0) ${Math.round(end)}px)`;
+          if (background !== washedBackground) wash.style.background = washedBackground = background;
+          washed = -1;
+        } else if (strongest >= 0 && strongest !== washed) {
           washed = strongest;
           const c = captionsRef.current[strongest];
           const toward = c.side === "right" ? "to left" : "to right";
           const rgb = c.ink === "light" ? "3,11,31" : "255,255,255";
           wash.style.background = `linear-gradient(${toward}, rgba(${rgb},0.9) 0%, rgba(${rgb},0.82) 36%, rgba(${rgb},0.45) 47%, rgba(${rgb},0) 60%)`;
+          washedBackground = "";
         }
       }
       if (hintRef.current) {

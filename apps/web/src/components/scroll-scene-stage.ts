@@ -763,7 +763,9 @@ export async function createStage(
   const ringInner = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.035, 12, 96), ringMat);
   ring.add(ringInner);
   const tunnelMats = [streakMat, beamMat, beamHaloMat, ringMat, tunnelGlow.material, ...pulses.map((pulse) => pulse.material)];
-  const tunnelBase = [0.9, 1, 0.45, 0.9, 1, ...pulses.map(() => 1)];
+  // The cable at about two thirds of its colour, as it always looked through the white wash behind the
+  // caption; that wash now stops short of it, so the packets on it can show their full blue.
+  const tunnelBase = [0.9, 0.64, 0.29, 0.9, 1, ...pulses.map(() => 1)];
   tunnelG.add(streaks, makeBeam(0.07, beamMat), makeBeam(0.2, beamHaloMat), tunnelGlow, ring, ...pulses, ...tags);
 
   // ---------------------------------------------------------------- 4. the globe
