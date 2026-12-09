@@ -239,6 +239,10 @@ export type MailBrand = {
   abuseEmail: string;
   /** Public page for third parties, or null when the app does not know its own address. */
   abuseUrl: string | null;
+  /** The logo mark as an absolute image address, or null: the header then shows the name alone. */
+  logoUrl?: string | null;
+  /** The company behind the site, for the last line of every mail. Dutch law asks for the KvK number in mail. */
+  company?: { name: string; kvk: string } | null;
 };
 
 // Colours avoid six-digit runs on purpose: a hex value such as 334155 would look like a code to a careless reader or test.
@@ -248,7 +252,7 @@ const MUTED = "#64748b";
 const LINE = "#e2e8f0";
 const SURFACE = "#f8fafc";
 const SOFT = "#f1f5f9";
-const BRAND = "#1d4ed8";
+/** The button, and ".ai" in the logo. */
 const BUTTON = "#2563eb";
 const FONT = "Arial,Helvetica,sans-serif";
 
@@ -273,6 +277,8 @@ export type MailChrome = {
   /** The contact line, already filled in. */
   contact: (brand: MailBrand) => string;
   buttonHelp: string;
+  /** Where the company is, in the reader's language: the place name of the site footer. */
+  place?: string;
 };
 
 function contactLine(brand: MailBrand): string {
@@ -285,6 +291,7 @@ export const ENGLISH_CHROME: MailChrome = {
   about: ABOUT,
   contact: contactLine,
   buttonHelp: "Button not working? Copy this link into your browser:",
+  place: "Almere, the Netherlands",
 };
 
 /** The house template. Returns both parts; every dynamic value is escaped. */
@@ -314,13 +321,27 @@ export function renderEmail(content: MailContent, brand: MailBrand, chrome: Mail
         : `<p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">${escapeHtml(chrome.buttonHelp)}<br><span style="word-break:break-all;color:${BODY}">${escapeHtml(cta.href)}</span></p>`)
     : "";
 
+  // The logo of the site: the mark of the favicon next to the name. The name is text, so it still shows
+  // when a mail client holds back images. Georgia stands in for the title font, which mail cannot load;
+  // ".ai" is blue and italic, as on the site.
+  const markHtml = brand.logoUrl
+    ? `<td style="padding:0 10px 0 0;vertical-align:middle"><img src="${escapeHtml(brand.logoUrl)}" width="28" height="28" alt="" style="display:block;width:28px;height:28px;border:0;outline:none;text-decoration:none"></td>`
+    : "";
+  const logoHtml =
+    `<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>` +
+    markHtml +
+    `<td style="vertical-align:middle;font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:28px;letter-spacing:-0.02em;color:${INK}">` +
+    `hackmywebsite<span style="font-family:${FONT};font-style:italic;letter-spacing:0;color:${BUTTON}">.ai</span></td>` +
+    `</tr></table>`;
+  const company = brand.company ? `${brand.company.name} · ${chrome.place || ENGLISH_CHROME.place} · KvK ${brand.company.kvk}` : "";
+
   const html =
     `<!doctype html><html lang="${escapeHtml(chrome.lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title></head>` +
     `<body style="margin:0;padding:0;background:${SURFACE};font-family:${FONT};color:${INK}">` +
     `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:${SURFACE}"><tr><td align="center" style="padding:32px 16px">` +
     `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px"><tr><td style="text-align:left">` +
-    `<p style="margin:0;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:${BRAND}">hackmywebsite.ai</p>` +
-    `<div style="margin:14px 0 0;padding:28px 24px;background:#ffffff;border:1px solid ${LINE};border-radius:2px">` +
+    logoHtml +
+    `<div style="margin:16px 0 0;padding:28px 24px;background:#ffffff;border:1px solid ${LINE};border-radius:2px">` +
     `<h1 style="margin:0;font-size:22px;line-height:1.25;font-weight:600;color:${INK}">${escapeHtml(title)}</h1>` +
     (lead ? paragraphHtml(lead) : "") +
     codeHtml +
@@ -329,6 +350,7 @@ export function renderEmail(content: MailContent, brand: MailBrand, chrome: Mail
     `</div>` +
     `<p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">${escapeHtml(about)}</p>` +
     `<p style="margin:8px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">${escapeHtml(contact)}</p>` +
+    (company ? `<p style="margin:8px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">${escapeHtml(company)}</p>` : "") +
     `</td></tr></table></td></tr></table></body></html>`;
 
   const lines: string[] = [];
@@ -338,6 +360,7 @@ export function renderEmail(content: MailContent, brand: MailBrand, chrome: Mail
   for (const paragraph of paragraphs) lines.push(paragraph, "");
   if (cta) lines.push(`${cta.label}: ${cta.href}`, "");
   lines.push("--", about, contact);
+  if (company) lines.push(company);
   const text = lines.join("\n");
 
   return { html, text };
@@ -365,7 +388,7 @@ export function signInMail(input: {
       paragraphs: [
         `Use the button below to sign in. The link works once and expires in ${minutes} minutes.`,
         // The link opens a confirmation page. The sign-in, and the account for a new address, only happen at its button.
-        "If you did not ask for this, ignore this mail: nobody can enter the account without the link. Opening the link only shows a confirmation page. Pressing Sign in there is what signs you in, and for an address that is new to us that is also when the account is created.",
+        "Did not ask for this? Ignore this mail. Without the link nobody gets in, and no account is created.",
       ],
       cta: { label: "Sign in", href: input.url },
     },

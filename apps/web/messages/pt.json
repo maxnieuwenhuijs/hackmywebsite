@@ -1555,11 +1555,15 @@
     "sampleReport": "Veja como é um relatório",
     "signIn": "Iniciar sessão",
     "localMode": "modo local",
-    "sentTo": "Vai a caminho uma ligação de início de sessão para {email}, se esse endereço puder receber os nossos e-mails.",
-    "sentAnon": "Vai a caminho uma ligação de início de sessão, se o endereço que introduziu puder receber os nossos e-mails.",
-    "sentExpiry": "A ligação funciona uma vez e expira ao fim de {minutes} minutos.",
-    "sentWrong": " Não é o seu endereço? Introduza o correto abaixo.",
-    "sentSpam": "Nada ao fim de alguns minutos? Veja na pasta de spam. Um endereço recebe no máximo {limit} ligações por {minutes} minutos e {daily} por dia: um pedido acima disso é ignorado sem mensagem.",
+    "sentNotice": {
+      "title": "Verifique o seu e-mail",
+      "to": "Ligação de início de sessão a caminho de {email}",
+      "anon": "Ligação de início de sessão a caminho do endereço indicado",
+      "expiry": "Funciona uma vez, válida durante {minutes} minutos",
+      "spam": "Ainda nada? Veja na pasta de spam",
+      "wrong": "Endereço errado? Introduza-o de novo abaixo",
+      "limit": "No máximo {limit} ligações por {minutes} minutos, {daily} por dia"
+    },
     "workEmail": "E-mail profissional",
     "enterLocal": "Entrar no portal local",
     "sendLink": "Enviar ligação mágica",
@@ -1959,7 +1963,7 @@
       "subject": "A sua ligação de acesso à hackmywebsite.ai",
       "title": "Entrar na hackmywebsite.ai",
       "body": "Use o botão abaixo para entrar. A ligação funciona uma vez e expira em {minutes} minutos.",
-      "ignore": "Se não pediu isto, ignore este email: ninguém consegue entrar na conta sem a ligação. Abrir a ligação apenas mostra uma página de confirmação. É ao premir Entrar nessa página que inicia sessão e, para um endereço novo para nós, é também nesse momento que a conta é criada.",
+      "ignore": "Não pediu isto? Ignore este e-mail. Sem a ligação ninguém entra e não é criada nenhuma conta.",
       "cta": "Entrar"
     },
     "accountDeletionScheduled": {

@@ -55,8 +55,8 @@ test("the login page mails a link and says how long it lasts", async ({ page }) 
   const since = Date.now();
   await page.getByLabel("Work email").fill(email);
   await page.getByRole("button", { name: "Send magic link" }).click(SUBMIT);
-  await expect(page.getByRole("status")).toContainText("A sign-in link is on its way");
-  await expect(page.getByRole("status")).toContainText("The link works once and expires after 30 minutes.");
+  await expect(page.getByRole("status")).toContainText("Sign-in link on its way");
+  await expect(page.getByRole("status")).toContainText("Works once, valid for 30 minutes");
 
   const message = await waitForMail({ to: email, since });
   expect(message.subject).toBe("Your sign-in link for hackmywebsite.ai");
@@ -108,7 +108,7 @@ test("a used link is explained and a new one can be requested from the same page
   const since = Date.now();
   await other.getByLabel("Work email").fill(email);
   await other.getByRole("button", { name: "Send magic link" }).click(SUBMIT);
-  await expect(other.getByRole("status")).toContainText("A sign-in link is on its way");
+  await expect(other.getByRole("status")).toContainText("Sign-in link on its way");
   const fresh = signInLinkFrom(await waitForMail({ to: email, since }));
   expect(fresh).not.toBe(link);
   await other.goto(fresh);
@@ -149,7 +149,7 @@ test("an address that is not a mailbox, and a mail that cannot be sent, are answ
   await page.getByRole("button", { name: "Send magic link" }).click(SUBMIT);
   await expect(page).toHaveURL(/\/login\?error=send$/);
   await expect(page.getByText("We could not send the sign-in mail just now. Try again in a minute.")).toBeVisible();
-  await expect(page.getByText("A sign-in link is on its way", { exact: false })).toHaveCount(0);
+  await expect(page.getByText("Sign-in link on its way", { exact: false })).toHaveCount(0);
   await expect(page.getByLabel("Work email")).toBeVisible();
 });
 

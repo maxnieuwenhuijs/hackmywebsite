@@ -221,6 +221,22 @@ test("a mail without a link or without a known public address still renders", ()
   assert.ok(!text.includes("null"));
 });
 
+test("the header shows the logo and the name, the footer the company and its KvK number", () => {
+  const brand = { ...BRAND, logoUrl: "https://app.example.com/email/mark.png", company: { name: "Nerd B.V.", kvk: "97323284" } };
+  const { html, text } = renderEmail({ title: "Notice", paragraphs: ["Hello."] }, brand);
+  assert.ok(html.includes('<img src="https://app.example.com/email/mark.png" width="28" height="28" alt=""'), "the mark is an image");
+  assert.ok(html.includes("hackmywebsite<span"), "the name is text, so it shows when images are held back");
+  assert.ok(html.includes("Nerd B.V. · Almere, the Netherlands · KvK 97323284"));
+  assert.ok(text.endsWith("\nNerd B.V. · Almere, the Netherlands · KvK 97323284"), "the text part ends with the company line");
+  assert.equal(html.match(/\b\d{6}\b/), null, "the KvK number does not read as a code");
+
+  // Without a known public address there is no image, only the name, and no company line without a company.
+  const plain = renderEmail({ title: "Notice", paragraphs: [] }, BRAND);
+  assert.ok(!plain.html.includes("<img"));
+  assert.ok(plain.html.includes("hackmywebsite<span"));
+  assert.ok(!plain.text.includes("KvK"));
+});
+
 test("the sign-in mail says how long the link lasts and that it works once", () => {
   const { subject, content } = signInMail({ url: "https://app.example.com/login/confirm?token=abc" });
   assert.equal(subject, "Your sign-in link for hackmywebsite.ai");

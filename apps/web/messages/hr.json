@@ -1555,11 +1555,15 @@
     "sampleReport": "Pogledajte kako izgleda izvješće",
     "signIn": "Prijava",
     "localMode": "lokalni način",
-    "sentTo": "Poveznica za prijavu na putu je prema {email}, ako ta adresa može primati našu poštu.",
-    "sentAnon": "Poveznica za prijavu je na putu, ako unesena adresa može primati našu poštu.",
-    "sentExpiry": "Poveznica radi jednom i istječe nakon {minutes} minuta.",
-    "sentWrong": " Nije vaša adresa? Unesite ispravnu u nastavku.",
-    "sentSpam": "Ništa nakon nekoliko minuta? Pogledajte mapu neželjene pošte. Jedna adresa dobiva najviše {limit} poveznica u {minutes} minuta i {daily} dnevno: zahtjev iznad toga odbacuje se bez poruke.",
+    "sentNotice": {
+      "title": "Provjerite e-poštu",
+      "to": "Poveznica za prijavu na putu je prema {email}",
+      "anon": "Poveznica za prijavu na putu je prema unesenoj adresi",
+      "expiry": "Radi jednom, vrijedi {minutes} minuta",
+      "spam": "Još ništa? Pogledajte neželjenu poštu",
+      "wrong": "Pogrešna adresa? Unesite je ponovno u nastavku",
+      "limit": "Najviše {limit} poveznica u {minutes} minuta, {daily} dnevno"
+    },
     "workEmail": "Poslovna e-pošta",
     "enterLocal": "Uđi u lokalni portal",
     "sendLink": "Pošalji čarobnu poveznicu",
@@ -1959,7 +1963,7 @@
       "subject": "Vaša poveznica za prijavu na hackmywebsite.ai",
       "title": "Prijavite se na hackmywebsite.ai",
       "body": "Za prijavu upotrijebite gumb u nastavku. Poveznica radi jednom i istječe za {minutes} minuta.",
-      "ignore": "Ako to niste tražili, zanemarite ovu poruku: nitko ne može ući u račun bez poveznice. Otvaranje poveznice prikazuje samo stranicu za potvrdu. Tek pritiskom na Prijava ondje prijavljujete se, a za adresu koja nam je nova tada se i stvara račun.",
+      "ignore": "Niste to zatražili? Zanemarite ovu poruku. Bez poveznice nitko ne ulazi i ne stvara se račun.",
       "cta": "Prijava"
     },
     "accountDeletionScheduled": {

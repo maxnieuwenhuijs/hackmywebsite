@@ -1555,11 +1555,15 @@
     "sampleReport": "Se, hvordan en rapport ser ud",
     "signIn": "Log ind",
     "localMode": "lokal tilstand",
-    "sentTo": "Et loginlink er på vej til {email}, hvis den adresse kan modtage vores mail.",
-    "sentAnon": "Et loginlink er på vej, hvis den adresse, du indtastede, kan modtage vores mail.",
-    "sentExpiry": "Linket virker én gang og udløber efter {minutes} minutter.",
-    "sentWrong": " Ikke din adresse? Indtast den rigtige nedenfor.",
-    "sentSpam": "Intet efter et par minutter? Kig i spammappen. Én adresse får højst {limit} links pr. {minutes} minutter og {daily} pr. dag: en anmodning ud over det droppes uden besked.",
+    "sentNotice": {
+      "title": "Tjek din indbakke",
+      "to": "Loginlink på vej til {email}",
+      "anon": "Loginlink på vej til den adresse, du indtastede",
+      "expiry": "Virker én gang, gælder i {minutes} minutter",
+      "spam": "Intet endnu? Kig i spammappen",
+      "wrong": "Forkert adresse? Indtast den igen nedenfor",
+      "limit": "Højst {limit} links pr. {minutes} minutter, {daily} pr. dag"
+    },
     "workEmail": "Arbejdsmail",
     "enterLocal": "Gå til lokal portal",
     "sendLink": "Send magisk link",
@@ -1959,7 +1963,7 @@
       "subject": "Dit loginlink til hackmywebsite.ai",
       "title": "Log ind på hackmywebsite.ai",
       "body": "Brug knappen nedenfor til at logge ind. Linket virker én gang og udløber om {minutes} minutter.",
-      "ignore": "Hvis du ikke har bedt om dette, så ignorer denne mail: ingen kan komme ind på kontoen uden linket. Når du åbner linket, vises kun en bekræftelsesside. Det er, når du trykker Log ind der, at du bliver logget ind, og for en adresse, der er ny for os, er det også her, kontoen oprettes.",
+      "ignore": "Har du ikke bedt om det? Så ignorer denne mail. Uden linket kommer ingen ind, og der oprettes ingen konto.",
       "cta": "Log ind"
     },
     "accountDeletionScheduled": {

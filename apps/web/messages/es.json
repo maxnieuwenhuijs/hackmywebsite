@@ -1555,11 +1555,15 @@
     "sampleReport": "Mira cómo es un informe",
     "signIn": "Iniciar sesión",
     "localMode": "modo local",
-    "sentTo": "Hemos enviado un enlace de inicio de sesión a {email}, si esa dirección puede recibir nuestro correo.",
-    "sentAnon": "Hemos enviado un enlace de inicio de sesión, si la dirección que has introducido puede recibir nuestro correo.",
-    "sentExpiry": "El enlace funciona una sola vez y caduca a los {minutes} minutos.",
-    "sentWrong": " ¿No es tu dirección? Introduce la correcta abajo.",
-    "sentSpam": "¿No llega nada en unos minutos? Mira en la carpeta de spam. Una dirección recibe como máximo {limit} enlaces cada {minutes} minutos y {daily} al día: una solicitud por encima de eso se descarta sin aviso.",
+    "sentNotice": {
+      "title": "Revisa tu correo",
+      "to": "Enlace de acceso en camino a {email}",
+      "anon": "Enlace de acceso en camino a la dirección que escribiste",
+      "expiry": "Funciona una vez, válido {minutes} minutos",
+      "spam": "¿Aún nada? Mira en la carpeta de spam",
+      "wrong": "¿Dirección incorrecta? Escríbela de nuevo abajo",
+      "limit": "Como máximo {limit} enlaces cada {minutes} minutos, {daily} al día"
+    },
     "workEmail": "Correo del trabajo",
     "enterLocal": "Entrar en el portal local",
     "sendLink": "Enviar enlace mágico",
@@ -1959,7 +1963,7 @@
       "subject": "Tu enlace de acceso a hackmywebsite.ai",
       "title": "Inicia sesión en hackmywebsite.ai",
       "body": "Usa el botón de abajo para iniciar sesión. El enlace funciona una vez y caduca en {minutes} minutos.",
-      "ignore": "Si no lo has solicitado, ignora este correo: nadie puede entrar en la cuenta sin el enlace. Abrir el enlace solo muestra una página de confirmación. Es al pulsar Iniciar sesión allí cuando inicias sesión, y para una dirección nueva para nosotros, es también cuando se crea la cuenta.",
+      "ignore": "¿No lo has pedido? Ignora este correo. Sin el enlace nadie entra y no se crea ninguna cuenta.",
       "cta": "Iniciar sesión"
     },
     "accountDeletionScheduled": {

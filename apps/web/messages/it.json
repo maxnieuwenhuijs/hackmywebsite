@@ -1555,11 +1555,15 @@
     "sampleReport": "Guarda com’è fatto un report",
     "signIn": "Accedi",
     "localMode": "modalità locale",
-    "sentTo": "Un link di accesso è in arrivo a {email}, se quell’indirizzo può ricevere le nostre email.",
-    "sentAnon": "Un link di accesso è in arrivo, se l’indirizzo inserito può ricevere le nostre email.",
-    "sentExpiry": "Il link funziona una sola volta e scade dopo {minutes} minuti.",
-    "sentWrong": " Non è il tuo indirizzo? Inserisci quello giusto qui sotto.",
-    "sentSpam": "Nulla dopo qualche minuto? Controlla la cartella spam. Un indirizzo riceve al massimo {limit} link ogni {minutes} minuti e {daily} al giorno: una richiesta oltre questo limite viene ignorata senza messaggio.",
+    "sentNotice": {
+      "title": "Controlla la tua email",
+      "to": "Link di accesso in arrivo a {email}",
+      "anon": "Link di accesso in arrivo all’indirizzo inserito",
+      "expiry": "Funziona una volta, valido {minutes} minuti",
+      "spam": "Ancora nulla? Controlla la cartella spam",
+      "wrong": "Indirizzo sbagliato? Inseriscilo di nuovo qui sotto",
+      "limit": "Al massimo {limit} link ogni {minutes} minuti, {daily} al giorno"
+    },
     "workEmail": "Email di lavoro",
     "enterLocal": "Entra nel portale locale",
     "sendLink": "Invia magic link",
@@ -1959,7 +1963,7 @@
       "subject": "Il tuo link di accesso a hackmywebsite.ai",
       "title": "Accedi a hackmywebsite.ai",
       "body": "Usa il pulsante qui sotto per accedere. Il link funziona una sola volta e scade tra {minutes} minuti.",
-      "ignore": "Se non l’hai richiesto tu, ignora questa email: senza il link nessuno può entrare nell’account. Aprire il link mostra solo una pagina di conferma. È premendo Accedi in quella pagina che effettui l’accesso, e per un indirizzo nuovo per noi è anche il momento in cui viene creato l’account.",
+      "ignore": "Non l’hai richiesto? Ignora questa email. Senza il link nessuno entra e non viene creato alcun account.",
       "cta": "Accedi"
     },
     "accountDeletionScheduled": {

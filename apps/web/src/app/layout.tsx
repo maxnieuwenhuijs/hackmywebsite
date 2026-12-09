@@ -6,16 +6,18 @@ import { I18nProvider } from "@/i18n/client";
 import { messagesFor } from "@/i18n/messages";
 import { GLOBAL_CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
 import { getLocale, getT } from "@/i18n/server";
+import { COMPANY as COMPANY_DETAILS } from "@/lib/company";
 
 // The company behind the site, shown in the footer. Only the company itself is Nerd B.V.; the email address is the
 // site's own. Only the place name is translated ("location" has no value here).
+// The details themselves are in src/lib/company.ts, which the mail footer reads too.
 const COMPANY: { key: "company" | "location" | "email" | "phone" | "kvk" | "vat"; value?: string; href?: string }[] = [
-  { key: "company", value: "Nerd B.V.", href: "https://nerd.nl/" },
+  { key: "company", value: COMPANY_DETAILS.name, href: COMPANY_DETAILS.url },
   { key: "location" },
-  { key: "email", value: "info@hackmywebsite.ai", href: "mailto:info@hackmywebsite.ai" },
-  { key: "phone", value: "(+31) 6 10 71 26 55", href: "tel:+31610712655" },
-  { key: "kvk", value: "97323284" },
-  { key: "vat", value: "NL864514888B01" },
+  { key: "email", value: COMPANY_DETAILS.email, href: `mailto:${COMPANY_DETAILS.email}` },
+  { key: "phone", value: COMPANY_DETAILS.phone, href: COMPANY_DETAILS.phoneHref },
+  { key: "kvk", value: COMPANY_DETAILS.kvk },
+  { key: "vat", value: COMPANY_DETAILS.vat },
 ];
 
 export async function generateMetadata(): Promise<Metadata> {

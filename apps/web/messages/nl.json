@@ -1555,11 +1555,15 @@
     "sampleReport": "Bekijk hoe een rapport eruitziet",
     "signIn": "Inloggen",
     "localMode": "lokale modus",
-    "sentTo": "Er is een inloglink onderweg naar {email}, als dat adres onze mail kan ontvangen.",
-    "sentAnon": "Er is een inloglink onderweg, als het adres dat je invulde onze mail kan ontvangen.",
-    "sentExpiry": "De link werkt één keer en verloopt na {minutes} minuten.",
-    "sentWrong": " Niet jouw adres? Vul hieronder het juiste in.",
-    "sentSpam": "Na een paar minuten nog niets? Kijk in je spammap. Eén adres krijgt maximaal {limit} links per {minutes} minuten en {daily} per dag: een verzoek daarboven wordt zonder bericht genegeerd.",
+    "sentNotice": {
+      "title": "Check je mail",
+      "to": "Inloglink onderweg naar {email}",
+      "anon": "Inloglink onderweg naar het adres dat je invulde",
+      "expiry": "Werkt één keer, {minutes} minuten geldig",
+      "spam": "Niets binnen? Kijk in je spam",
+      "wrong": "Verkeerd adres? Vul het hieronder opnieuw in",
+      "limit": "Maximaal {limit} links per {minutes} minuten, {daily} per dag"
+    },
     "workEmail": "Zakelijk e-mailadres",
     "enterLocal": "Naar het lokale portaal",
     "sendLink": "Stuur magische link",
@@ -1959,7 +1963,7 @@
       "subject": "Je inloglink voor hackmywebsite.ai",
       "title": "Inloggen bij hackmywebsite.ai",
       "body": "Log in met de knop hieronder. De link werkt één keer en verloopt over {minutes} minuten.",
-      "ignore": "Heb je hier niet om gevraagd, negeer deze mail dan: zonder de link komt niemand in het account. Het openen van de link toont alleen een bevestigingspagina. Pas als je daar op Inloggen drukt, word je ingelogd, en voor een adres dat nieuw voor ons is, wordt dan ook het account aangemaakt.",
+      "ignore": "Niet aangevraagd? Negeer deze mail. Zonder de link komt niemand binnen en wordt er geen account aangemaakt.",
       "cta": "Inloggen"
     },
     "accountDeletionScheduled": {

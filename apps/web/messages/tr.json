@@ -1555,11 +1555,15 @@
     "sampleReport": "Bir raporun nasıl göründüğüne bakın",
     "signIn": "Giriş yapın",
     "localMode": "yerel mod",
-    "sentTo": "Bu adres e-postalarımızı alabiliyorsa, {email} adresine bir giriş bağlantısı gönderiliyor.",
-    "sentAnon": "Girdiğiniz adres e-postalarımızı alabiliyorsa, bir giriş bağlantısı gönderiliyor.",
-    "sentExpiry": "Bağlantı bir kez çalışır ve {minutes} dakika sonra sona erer.",
-    "sentWrong": " Adresiniz bu değil mi? Doğru adresi aşağıya girin.",
-    "sentSpam": "Birkaç dakika sonra hâlâ bir şey gelmedi mi? İstenmeyen klasörüne bakın. Bir adres {minutes} dakikada en fazla {limit} ve günde {daily} bağlantı alır: bunun üzerindeki istekler bildirim olmadan yok sayılır.",
+    "sentNotice": {
+      "title": "Gelen kutunuzu kontrol edin",
+      "to": "Giriş bağlantısı {email} adresine gönderiliyor",
+      "anon": "Giriş bağlantısı girdiğiniz adrese gönderiliyor",
+      "expiry": "Bir kez çalışır, {minutes} dakika geçerlidir",
+      "spam": "Hâlâ yok mu? İstenmeyen klasörüne bakın",
+      "wrong": "Adres yanlış mı? Aşağıya yeniden girin",
+      "limit": "{minutes} dakikada en fazla {limit} bağlantı, günde {daily}"
+    },
     "workEmail": "İş e-postası",
     "enterLocal": "Yerel portala girin",
     "sendLink": "Sihirli bağlantı gönder",
@@ -1959,7 +1963,7 @@
       "subject": "hackmywebsite.ai giriş bağlantınız",
       "title": "hackmywebsite.ai'ye giriş yapın",
       "body": "Giriş yapmak için aşağıdaki düğmeyi kullanın. Bağlantı bir kez çalışır ve {minutes} dakika içinde geçerliliğini yitirir.",
-      "ignore": "Bunu siz istemediyseniz bu e-postayı yok sayın: bağlantı olmadan kimse hesaba giremez. Bağlantıyı açmak yalnızca bir onay sayfası gösterir. Giriş, orada Giriş yap düğmesine bastığınızda gerçekleşir ve bizim için yeni olan bir adreste hesap da o anda oluşturulur.",
+      "ignore": "Bunu siz istemediyseniz bu e-postayı yok sayın. Bağlantı olmadan kimse giremez ve hesap oluşturulmaz.",
       "cta": "Giriş yap"
     },
     "accountDeletionScheduled": {

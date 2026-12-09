@@ -1555,11 +1555,15 @@
     "sampleReport": "Pažiūrėkite, kaip atrodo ataskaita",
     "signIn": "Prisijungti",
     "localMode": "vietinis režimas",
-    "sentTo": "Prisijungimo nuoroda siunčiama adresu {email}, jei tas adresas gali gauti mūsų laiškus.",
-    "sentAnon": "Prisijungimo nuoroda siunčiama, jei jūsų įvestas adresas gali gauti mūsų laiškus.",
-    "sentExpiry": "Nuoroda veikia vieną kartą ir nustoja galioti po {minutes} min.",
-    "sentWrong": " Ne jūsų adresas? Įveskite teisingą žemiau.",
-    "sentSpam": "Po kelių minučių nieko negavote? Pažiūrėkite šlamšto aplanke. Vienas adresas gauna ne daugiau kaip {limit} nuorodų per {minutes} min. ir {daily} per dieną: viršijanti užklausa atmetama be pranešimo.",
+    "sentNotice": {
+      "title": "Patikrinkite el. paštą",
+      "to": "Prisijungimo nuoroda siunčiama adresu {email}",
+      "anon": "Prisijungimo nuoroda siunčiama įvestu adresu",
+      "expiry": "Veikia vieną kartą, galioja {minutes} min.",
+      "spam": "Dar nieko? Pažiūrėkite šlamšto aplanke",
+      "wrong": "Neteisingas adresas? Įveskite jį iš naujo žemiau",
+      "limit": "Nuorodų riba: {limit} per {minutes} min., {daily} per dieną"
+    },
     "workEmail": "Darbo el. paštas",
     "enterLocal": "Įeiti į vietinį portalą",
     "sendLink": "Siųsti stebuklingą nuorodą",
@@ -1959,7 +1963,7 @@
       "subject": "Jūsų prisijungimo nuoroda į hackmywebsite.ai",
       "title": "Prisijunkite prie hackmywebsite.ai",
       "body": "Prisijunkite paspaudę žemiau esantį mygtuką. Nuoroda veikia vieną kartą ir galioja {minutes} min.",
-      "ignore": "Jei to neprašėte, nekreipkite dėmesio į šį laišką: be nuorodos niekas negali patekti į paskyrą. Atidarius nuorodą rodomas tik patvirtinimo puslapis. Prisijungiama tik ten paspaudus Prisijungti, o mums naujam adresui tuo metu ir sukuriama paskyra.",
+      "ignore": "Neprašėte? Nekreipkite dėmesio į šį laišką. Be nuorodos niekas neprisijungs ir paskyra nebus sukurta.",
       "cta": "Prisijungti"
     },
     "accountDeletionScheduled": {

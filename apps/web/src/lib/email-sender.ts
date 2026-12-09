@@ -1,5 +1,6 @@
 import type { EmailOutbox, Prisma } from "@prisma/client";
 import { abuseEmail } from "@/lib/abuse-contact";
+import { COMPANY } from "@/lib/company";
 import { prisma } from "@/lib/db";
 import { devFlag, isLocalDeployment } from "@/lib/dev-flags";
 import {
@@ -90,6 +91,8 @@ export function mailChrome(locale: Locale | null | undefined): MailChrome {
     lang: locale,
     about: t("about"),
     buttonHelp: t("buttonHelp"),
+    // The company line names the place the way the site footer does in this language.
+    place: i18nFor(locale, "footer.company").t("place"),
     contact: (brand) =>
       t("contact", {
         support: brand.supportEmail,
@@ -100,7 +103,15 @@ export function mailChrome(locale: Locale | null | undefined): MailChrome {
 
 function mailBrand(): MailBrand {
   const base = appBaseUrl();
-  return { supportEmail: supportEmail(), abuseEmail: abuseEmail(), abuseUrl: base ? `${base}/abuse` : null };
+  return {
+    supportEmail: supportEmail(),
+    abuseEmail: abuseEmail(),
+    abuseUrl: base ? `${base}/abuse` : null,
+    // public/email/mark.png, the favicon as an image a mail client can show. Without a known public
+    // address the header shows the name alone.
+    logoUrl: base ? `${base}/email/mark.png` : null,
+    company: { name: COMPANY.name, kvk: COMPANY.kvk },
+  };
 }
 
 // ---------------------------------------------------------------- transport

@@ -93,6 +93,22 @@ async function loginAction(formData: FormData) {
   redirect(loginUrl({ error: "config" }, next));
 }
 
+/**
+ * A translated sentence with one value set in bold, wherever the language puts it: the sentence is
+ * formatted with a marker in place of the value and split around it.
+ */
+function withBold(sentence: (marker: string) => string, value: string) {
+  const MARKER = "";
+  const [before, after = ""] = sentence(MARKER).split(MARKER);
+  return (
+    <>
+      {before}
+      <strong className="font-semibold text-emerald-900">{value}</strong>
+      {after}
+    </>
+  );
+}
+
 function errorMessage(code: string, t: Translate): string {
   switch (code) {
     case "email":
@@ -135,6 +151,13 @@ export default async function LoginPage({
   const typed = sent ? normalizeAddress((await cookies()).get(TYPED_ADDRESS_COOKIE)?.value) : null;
   const perAddress = SIGN_IN_LIMITS.perAddress;
   const t = await getT("login");
+  // After a link was asked for: one short line per fact, each with its own icon.
+  const sentNotes: [icon: string, text: string][] = [
+    ["timer", t("sentNotice.expiry", { minutes: SIGN_IN_LINK_MINUTES })],
+    ["search", t("sentNotice.spam")],
+    ...(typed ? ([["edit", t("sentNotice.wrong")]] as [string, string][]) : []),
+    ["info", t("sentNotice.limit", { limit: perAddress.limit, minutes: Math.round(perAddress.windowMs / 60_000), daily: SIGN_IN_LIMITS.perAddressDaily.limit })],
+  ];
 
   return (
     <main className="mx-auto grid min-h-[80vh] max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1fr_420px] lg:items-center">
@@ -186,21 +209,26 @@ export default async function LoginPage({
           </div>
         </div>
         {sent ? (
-          <div role="status" className="mt-5 flex gap-3 rounded-[2px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-            <Icon name="mark_email_read" size={18} />
-            <div>
-              <p>
-                {typed
-                  ? t("sentTo", { email: typed })
-                  : t("sentAnon")}
-              </p>
-              <p className="mt-1 text-emerald-700">
-                {`${t("sentExpiry", { minutes: SIGN_IN_LINK_MINUTES })}${typed ? t("sentWrong") : ""}`}
-              </p>
-              <p className="mt-1 text-emerald-700">
-                {t("sentSpam", { limit: perAddress.limit, minutes: Math.round(perAddress.windowMs / 60_000), daily: SIGN_IN_LIMITS.perAddressDaily.limit })}
-              </p>
+          <div role="status" className="mt-5 rounded-[2px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+            <div className="flex items-start gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-emerald-200 bg-white text-emerald-700">
+                <Icon name="mark_email_read" size={20} />
+              </span>
+              <div className="min-w-0">
+                <p className="font-semibold leading-5 text-emerald-900">{t("sentNotice.title")}</p>
+                <p className="mt-0.5 break-words leading-5">
+                  {typed ? withBold((marker) => t("sentNotice.to", { email: marker }), typed) : t("sentNotice.anon")}
+                </p>
+              </div>
             </div>
+            <ul className="mt-3 grid gap-1.5 border-t border-emerald-200 pt-3 text-[13px] leading-5">
+              {sentNotes.map(([icon, text]) => (
+                <li key={icon} className="flex items-start gap-2">
+                  <Icon name={icon} size={16} className="mt-0.5 shrink-0 text-emerald-600" />
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
         {error ? (
@@ -232,11 +260,14 @@ export default async function LoginPage({
             <Icon name="arrow_forward" size={18} />
           </button>
         </form>
-        <p className="mt-4 text-xs leading-5 text-slate-500">
-          {dev
-            ? t("localNote")
-            : t("mailNote", { minutes: SIGN_IN_LINK_MINUTES })}
-        </p>
+        {/* Once the link is on its way the notice above says all of this already. */}
+        {dev || !sent ? (
+          <p className="mt-4 text-xs leading-5 text-slate-500">
+            {dev
+              ? t("localNote")
+              : t("mailNote", { minutes: SIGN_IN_LINK_MINUTES })}
+          </p>
+        ) : null}
         {next ? <p className="mt-2 text-xs leading-5 text-slate-500">{t("continueNote")}</p> : null}
         <div className="mt-6 flex gap-4 border-t border-slate-100 pt-5 text-sm">
           <Link className="text-blue-700 hover:underline" href="/">

@@ -1555,11 +1555,15 @@
     "sampleReport": "Pozrite sa, ako vyzerá správa",
     "signIn": "Prihlásiť sa",
     "localMode": "lokálny režim",
-    "sentTo": "Prihlasovací odkaz je na ceste na {email}, ak táto adresa môže prijímať našu poštu.",
-    "sentAnon": "Prihlasovací odkaz je na ceste, ak zadaná adresa môže prijímať našu poštu.",
-    "sentExpiry": "Odkaz funguje raz a vyprší po {minutes} minútach.",
-    "sentWrong": " Nie je to vaša adresa? Nižšie zadajte správnu.",
-    "sentSpam": "Po pár minútach nič neprišlo? Pozrite sa do priečinka so spamom. Jedna adresa dostane najviac {limit} odkazov za {minutes} minút a {daily} za deň: žiadosť nad tento limit sa zahodí bez správy.",
+    "sentNotice": {
+      "title": "Skontrolujte e-mail",
+      "to": "Prihlasovací odkaz je na ceste na {email}",
+      "anon": "Prihlasovací odkaz je na ceste na zadanú adresu",
+      "expiry": "Funguje raz, platí {minutes} minút",
+      "spam": "Stále nič? Pozrite sa do spamu",
+      "wrong": "Nesprávna adresa? Zadajte ju nižšie znova",
+      "limit": "Limit odkazov: {limit} za {minutes} minút, {daily} za deň"
+    },
     "workEmail": "Pracovný e-mail",
     "enterLocal": "Vstúpiť do lokálneho portálu",
     "sendLink": "Poslať magický odkaz",
@@ -1959,7 +1963,7 @@
       "subject": "Váš prihlasovací odkaz do hackmywebsite.ai",
       "title": "Prihláste sa do hackmywebsite.ai",
       "body": "Prihláste sa tlačidlom nižšie. Odkaz funguje raz a jeho platnosť vyprší o {minutes} min.",
-      "ignore": "Ak ste o to nežiadali, tento e-mail ignorujte: bez odkazu sa do účtu nikto nedostane. Otvorením odkazu sa zobrazí len potvrdzovacia stránka. Prihlásite sa až stlačením tlačidla Prihlásiť sa na nej a pre adresu, ktorá je pre nás nová, sa vtedy aj vytvorí účet.",
+      "ignore": "Nežiadali ste o to? Tento e-mail ignorujte. Bez odkazu sa nikto neprihlási a žiadny účet nevznikne.",
       "cta": "Prihlásiť sa"
     },
     "accountDeletionScheduled": {

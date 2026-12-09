@@ -1555,11 +1555,15 @@
     "sampleReport": "Zobacz, jak wygląda raport",
     "signIn": "Zaloguj się",
     "localMode": "tryb lokalny",
-    "sentTo": "Link do logowania jest w drodze na adres {email}, o ile ten adres może odbierać nasze wiadomości.",
-    "sentAnon": "Link do logowania jest w drodze, o ile podany adres może odbierać nasze wiadomości.",
-    "sentExpiry": "Link działa raz i wygasa po {minutes} min.",
-    "sentWrong": " To nie Twój adres? Wpisz poniżej właściwy.",
-    "sentSpam": "Nic nie przyszło po kilku minutach? Sprawdź folder spam. Jeden adres otrzymuje maksymalnie {limit} linków na {minutes} min i {daily} dziennie: prośba ponad ten limit jest pomijana bez komunikatu.",
+    "sentNotice": {
+      "title": "Sprawdź skrzynkę",
+      "to": "Link do logowania jest w drodze na {email}",
+      "anon": "Link do logowania jest w drodze na podany adres",
+      "expiry": "Działa raz, ważny przez {minutes} min",
+      "spam": "Nadal nic? Sprawdź folder spam",
+      "wrong": "Zły adres? Wpisz go ponownie poniżej",
+      "limit": "Limit linków: {limit} na {minutes} min, {daily} dziennie"
+    },
     "workEmail": "Służbowy e-mail",
     "enterLocal": "Wejdź do lokalnego portalu",
     "sendLink": "Wyślij magiczny link",
@@ -1959,7 +1963,7 @@
       "subject": "Twój link do logowania w hackmywebsite.ai",
       "title": "Zaloguj się do hackmywebsite.ai",
       "body": "Użyj przycisku poniżej, aby się zalogować. Link działa jeden raz i wygasa za {minutes} minut.",
-      "ignore": "Jeśli o to nie prosiłeś, zignoruj tę wiadomość: bez linku nikt nie wejdzie na konto. Otwarcie linku pokazuje tylko stronę potwierdzenia. Dopiero kliknięcie tam Zaloguj się loguje Cię, a w przypadku nowego dla nas adresu wtedy też powstaje konto.",
+      "ignore": "To nie Twoja prośba? Zignoruj tę wiadomość. Bez linku nikt nie wejdzie i nie powstanie żadne konto.",
       "cta": "Zaloguj się"
     },
     "accountDeletionScheduled": {

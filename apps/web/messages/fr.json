@@ -1555,11 +1555,15 @@
     "sampleReport": "Voir à quoi ressemble un rapport",
     "signIn": "Se connecter",
     "localMode": "mode local",
-    "sentTo": "Un lien de connexion est en route vers {email}, si cette adresse peut recevoir nos e-mails.",
-    "sentAnon": "Un lien de connexion est en route, si l’adresse saisie peut recevoir nos e-mails.",
-    "sentExpiry": "Le lien fonctionne une seule fois et expire après {minutes} minutes.",
-    "sentWrong": " Ce n’est pas votre adresse ? Saisissez la bonne ci-dessous.",
-    "sentSpam": "Rien après quelques minutes ? Regardez dans le dossier spam. Une adresse reçoit au maximum {limit} liens par {minutes} minutes et {daily} par jour : une demande au-delà est ignorée sans message.",
+    "sentNotice": {
+      "title": "Consultez votre boîte mail",
+      "to": "Lien de connexion en route vers {email}",
+      "anon": "Lien de connexion en route vers l’adresse saisie",
+      "expiry": "Utilisable une fois, valable {minutes} minutes",
+      "spam": "Toujours rien ? Regardez dans vos spams",
+      "wrong": "Mauvaise adresse ? Saisissez-la à nouveau ci-dessous",
+      "limit": "Au maximum {limit} liens par {minutes} minutes, {daily} par jour"
+    },
     "workEmail": "E-mail professionnel",
     "enterLocal": "Entrer dans le portail local",
     "sendLink": "Envoyer le lien magique",
@@ -1959,7 +1963,7 @@
       "subject": "Votre lien de connexion à hackmywebsite.ai",
       "title": "Connexion à hackmywebsite.ai",
       "body": "Utilisez le bouton ci-dessous pour vous connecter. Le lien fonctionne une fois et expire dans {minutes} minutes.",
-      "ignore": "Si vous n’avez rien demandé, ignorez cet e-mail : personne ne peut accéder au compte sans le lien. Ouvrir le lien affiche seulement une page de confirmation. C’est en cliquant sur Se connecter sur cette page que vous êtes connecté, et pour une adresse nouvelle pour nous, c’est aussi à ce moment que le compte est créé.",
+      "ignore": "Vous n’avez rien demandé ? Ignorez cet e-mail. Sans le lien, personne n’entre et aucun compte n’est créé.",
       "cta": "Se connecter"
     },
     "accountDeletionScheduled": {

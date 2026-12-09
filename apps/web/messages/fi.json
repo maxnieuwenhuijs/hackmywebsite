@@ -1555,11 +1555,15 @@
     "sampleReport": "Katso, miltä raportti näyttää",
     "signIn": "Kirjaudu",
     "localMode": "paikallinen tila",
-    "sentTo": "Kirjautumislinkki on matkalla osoitteeseen {email}, jos osoite voi vastaanottaa postiamme.",
-    "sentAnon": "Kirjautumislinkki on matkalla, jos antamasi osoite voi vastaanottaa postiamme.",
-    "sentExpiry": "Linkki toimii kerran ja vanhenee {minutes} minuutin kuluttua.",
-    "sentWrong": " Eikö osoite ole sinun? Anna oikea alla.",
-    "sentSpam": "Eikö mitään kuulu muutamaan minuuttiin? Katso roskapostikansio. Yksi osoite saa enintään {limit} linkkiä {minutes} minuutissa ja {daily} päivässä: sen ylittävä pyyntö hylätään ilman viestiä.",
+    "sentNotice": {
+      "title": "Tarkista sähköpostisi",
+      "to": "Kirjautumislinkki on matkalla osoitteeseen {email}",
+      "anon": "Kirjautumislinkki on matkalla antamaasi osoitteeseen",
+      "expiry": "Toimii kerran, voimassa {minutes} minuuttia",
+      "spam": "Eikö vielä mitään? Katso roskapostikansio",
+      "wrong": "Väärä osoite? Anna se uudelleen alla",
+      "limit": "Enintään {limit} linkkiä {minutes} minuutissa, {daily} päivässä"
+    },
     "workEmail": "Työsähköposti",
     "enterLocal": "Siirry paikalliseen portaaliin",
     "sendLink": "Lähetä kirjautumislinkki",
@@ -1959,7 +1963,7 @@
       "subject": "Kirjautumislinkkisi hackmywebsite.ai-palveluun",
       "title": "Kirjaudu hackmywebsite.ai-palveluun",
       "body": "Kirjaudu alla olevalla painikkeella. Linkki toimii kerran ja vanhenee {minutes} minuutissa.",
-      "ignore": "Jos et pyytänyt tätä, jätä viesti huomiotta: kukaan ei pääse tilille ilman linkkiä. Linkin avaaminen näyttää vain vahvistussivun. Vasta siellä Kirjaudu-painikkeen painaminen kirjaa sinut sisään, ja meille uuden osoitteen kohdalla tili luodaan silloin.",
+      "ignore": "Etkö pyytänyt tätä? Jätä viesti huomiotta. Ilman linkkiä kukaan ei pääse sisään, eikä tiliä luoda.",
       "cta": "Kirjaudu"
     },
     "accountDeletionScheduled": {

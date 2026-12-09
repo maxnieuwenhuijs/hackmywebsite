@@ -26,7 +26,7 @@ test("1. sign in for real: the magic link from the mail opens the dashboard", as
   // With a mail provider configured the form always mails a link, also where the local shortcut is switched on.
   await page.getByRole("button", { name: "Send magic link" }).click(SUBMIT);
   await expect(page).toHaveURL(/\/login\?sent=1$/);
-  await expect(page.getByText("A sign-in link is on its way", { exact: false })).toBeVisible();
+  await expect(page.getByText("Sign-in link on its way", { exact: false })).toBeVisible();
 
   const message = await waitForMail({ to: email, since });
   const link = signInLinkFrom(message);

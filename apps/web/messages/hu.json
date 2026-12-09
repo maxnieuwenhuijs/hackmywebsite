@@ -1555,11 +1555,15 @@
     "sampleReport": "Nézze meg, hogyan néz ki egy jelentés",
     "signIn": "Bejelentkezés",
     "localMode": "helyi mód",
-    "sentTo": "Bejelentkezési linket küldtünk a(z) {email} címre, ha ez a cím fogadni tudja leveleinket.",
-    "sentAnon": "Bejelentkezési linket küldtünk, ha a megadott cím fogadni tudja leveleinket.",
-    "sentExpiry": "A link egyszer használható, és {minutes} perc után lejár.",
-    "sentWrong": " Nem az Ön címe? Adja meg a helyeset alább.",
-    "sentSpam": "Néhány perc után sem érkezett semmi? Nézze meg a levélszemét mappát. Egy cím legfeljebb {limit} linket kaphat {minutes} percenként és {daily} linket naponta: az ezen felüli kéréseket üzenet nélkül elvetjük.",
+    "sentNotice": {
+      "title": "Nézze meg a postafiókját",
+      "to": "A bejelentkezési link úton van ide: {email}",
+      "anon": "A bejelentkezési link úton van a megadott címre",
+      "expiry": "Egyszer használható, {minutes} percig érvényes",
+      "spam": "Még semmi? Nézze meg a levélszemét mappát",
+      "wrong": "Rossz cím? Adja meg újra alább",
+      "limit": "Legfeljebb {limit} link {minutes} percenként, napi {daily}"
+    },
     "workEmail": "Munkahelyi e-mail-cím",
     "enterLocal": "Belépés a helyi portálra",
     "sendLink": "Varázslink küldése",
@@ -1959,7 +1963,7 @@
       "subject": "Bejelentkezési link a hackmywebsite.ai-hoz",
       "title": "Bejelentkezés a hackmywebsite.ai-ra",
       "body": "A bejelentkezéshez használja az alábbi gombot. A link egyszer működik, és {minutes} perc múlva lejár.",
-      "ignore": "Ha nem Ön kérte, hagyja figyelmen kívül ezt a levelet: a link nélkül senki sem léphet be a fiókba. A link megnyitása csak egy megerősítő oldalt mutat. Ott a Bejelentkezés gomb megnyomása jelentkezteti be, és egy számunkra új címnél ekkor jön létre a fiók is.",
+      "ignore": "Nem Ön kérte? Hagyja figyelmen kívül ezt a levelet. A link nélkül senki sem jut be, és fiók sem jön létre.",
       "cta": "Bejelentkezés"
     },
     "accountDeletionScheduled": {

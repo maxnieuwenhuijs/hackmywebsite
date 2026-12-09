@@ -1555,11 +1555,15 @@
     "sampleReport": "Poglejte, kako je videti poročilo",
     "signIn": "Prijava",
     "localMode": "lokalni način",
-    "sentTo": "Povezava za prijavo je na poti na {email}, če ta naslov lahko prejema našo e-pošto.",
-    "sentAnon": "Povezava za prijavo je na poti, če vneseni naslov lahko prejema našo e-pošto.",
-    "sentExpiry": "Povezava deluje enkrat in poteče po {minutes} minutah.",
-    "sentWrong": " Ni vaš naslov? Spodaj vnesite pravega.",
-    "sentSpam": "Po nekaj minutah ni nič prispelo? Poglejte v mapo z neželeno pošto. En naslov dobi največ {limit} povezav na {minutes} minut in {daily} na dan: zahteva nad tem se zavrže brez sporočila.",
+    "sentNotice": {
+      "title": "Preverite e-pošto",
+      "to": "Povezava za prijavo je na poti na {email}",
+      "anon": "Povezava za prijavo je na poti na vneseni naslov",
+      "expiry": "Deluje enkrat, velja {minutes} minut",
+      "spam": "Še nič? Poglejte med neželeno pošto",
+      "wrong": "Napačen naslov? Spodaj ga vnesite znova",
+      "limit": "Omejitev povezav: {limit} na {minutes} minut, {daily} na dan"
+    },
     "workEmail": "Službeni e-poštni naslov",
     "enterLocal": "Vstop v lokalni portal",
     "sendLink": "Pošlji čarobno povezavo",
@@ -1959,7 +1963,7 @@
       "subject": "Vaša povezava za prijavo v hackmywebsite.ai",
       "title": "Prijava v hackmywebsite.ai",
       "body": "Za prijavo uporabite spodnji gumb. Povezava deluje enkrat in poteče čez {minutes} minut.",
-      "ignore": "Če tega niste zahtevali, sporočilo prezrite: brez povezave nihče ne more v račun. Odpiranje povezave prikaže samo stran za potrditev. Prijavite se šele, ko tam pritisnete Prijava, in za naslov, ki je za nas nov, se takrat ustvari tudi račun.",
+      "ignore": "Tega niste zahtevali? Prezrite to sporočilo. Brez povezave nihče ne vstopi in noben račun ni ustvarjen.",
       "cta": "Prijava"
     },
     "accountDeletionScheduled": {

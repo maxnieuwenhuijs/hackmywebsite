@@ -45,6 +45,15 @@
     font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
   }
 
+  /* Tailwind 4 gives buttons the plain arrow. Everything that can be pressed shows the hand again. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
   ::selection {
     background: #1d4ed8;
     color: #ffffff;

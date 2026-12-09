@@ -1555,11 +1555,15 @@
     "sampleReport": "查看报告示例",
     "signIn": "登录",
     "localMode": "本地模式",
-    "sentTo": "如果 {email} 能接收我们的邮件，登录链接正在发送至该地址。",
-    "sentAnon": "如果您输入的地址能接收我们的邮件，登录链接正在发送中。",
-    "sentExpiry": "链接只能使用一次，并在 {minutes} 分钟后过期。",
-    "sentWrong": "不是您的地址？请在下方输入正确的地址。",
-    "sentSpam": "几分钟后仍未收到？请查看垃圾邮件文件夹。每个地址每 {minutes} 分钟最多收到 {limit} 个链接，每天最多 {daily} 个：超出的请求会被直接忽略，不会提示。",
+    "sentNotice": {
+      "title": "请查收邮件",
+      "to": "登录链接已发送至 {email}",
+      "anon": "登录链接已发送至您输入的地址",
+      "expiry": "仅可使用一次，{minutes} 分钟内有效",
+      "spam": "还没收到？请查看垃圾邮件文件夹",
+      "wrong": "地址有误？请在下方重新输入",
+      "limit": "每 {minutes} 分钟最多 {limit} 个链接，每天最多 {daily} 个"
+    },
     "workEmail": "工作邮箱",
     "enterLocal": "进入本地门户",
     "sendLink": "发送魔法链接",
@@ -1959,7 +1963,7 @@
       "subject": "您的 hackmywebsite.ai 登录链接",
       "title": "登录 hackmywebsite.ai",
       "body": "请使用下面的按钮登录。该链接只能使用一次，{minutes} 分钟后失效。",
-      "ignore": "如果这不是您请求的，请忽略此邮件：没有链接，任何人都无法进入账户。打开链接只会显示一个确认页面。在该页面点击“登录”才会让您登录；如果这是我们首次见到的地址，账户也会在此时创建。",
+      "ignore": "如果不是您本人请求的，请忽略此邮件。没有该链接，任何人都无法登录，也不会创建账户。",
       "cta": "登录"
     },
     "accountDeletionScheduled": {

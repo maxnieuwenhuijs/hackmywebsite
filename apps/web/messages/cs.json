@@ -1555,11 +1555,15 @@
     "sampleReport": "Podívejte se, jak zpráva vypadá",
     "signIn": "Přihlásit se",
     "localMode": "místní režim",
-    "sentTo": "Přihlašovací odkaz je na cestě na {email}, pokud tato adresa může přijímat naše e-maily.",
-    "sentAnon": "Přihlašovací odkaz je na cestě, pokud zadaná adresa může přijímat naše e-maily.",
-    "sentExpiry": "Odkaz funguje jednou a vyprší po {minutes} minutách.",
-    "sentWrong": " Není to vaše adresa? Níže zadejte správnou.",
-    "sentSpam": "Po pár minutách nic nepřišlo? Podívejte se do složky se spamem. Jedna adresa dostane nejvýše {limit} odkazů za {minutes} minut a {daily} denně: žádost nad tento limit se bez upozornění zahodí.",
+    "sentNotice": {
+      "title": "Zkontrolujte e-mail",
+      "to": "Přihlašovací odkaz je na cestě na {email}",
+      "anon": "Přihlašovací odkaz je na cestě na zadanou adresu",
+      "expiry": "Funguje jednou, platí {minutes} minut",
+      "spam": "Stále nic? Podívejte se do spamu",
+      "wrong": "Špatná adresa? Zadejte ji níže znovu",
+      "limit": "Limit odkazů: {limit} za {minutes} minut, {daily} denně"
+    },
     "workEmail": "Pracovní e-mail",
     "enterLocal": "Vstoupit do místního portálu",
     "sendLink": "Poslat přihlašovací odkaz",
@@ -1959,7 +1963,7 @@
       "subject": "Váš odkaz pro přihlášení do hackmywebsite.ai",
       "title": "Přihlášení do hackmywebsite.ai",
       "body": "Přihlaste se tlačítkem níže. Odkaz funguje jednou a vyprší za {minutes} minut.",
-      "ignore": "Pokud jste o to nežádali, tento e-mail ignorujte: bez odkazu se do účtu nikdo nedostane. Otevření odkazu zobrazí jen potvrzovací stránku. Přihlásí vás teprve stisknutí tlačítka Přihlásit se na ní a u adresy, která je pro nás nová, se tehdy také vytvoří účet.",
+      "ignore": "Nežádali jste o to? Tento e-mail ignorujte. Bez odkazu se nikdo nepřihlásí a žádný účet nevznikne.",
       "cta": "Přihlásit se"
     },
     "accountDeletionScheduled": {

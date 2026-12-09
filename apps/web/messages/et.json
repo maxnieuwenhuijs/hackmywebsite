@@ -1555,11 +1555,15 @@
     "sampleReport": "Vaadake, milline näeb välja aruanne",
     "signIn": "Logi sisse",
     "localMode": "kohalik režiim",
-    "sentTo": "Sisselogimislink on teel aadressile {email}, kui see aadress saab meie kirju vastu võtta.",
-    "sentAnon": "Sisselogimislink on teel, kui sisestatud aadress saab meie kirju vastu võtta.",
-    "sentExpiry": "Link töötab üks kord ja aegub {minutes} minuti pärast.",
-    "sentWrong": " Pole teie aadress? Sisestage allpool õige.",
-    "sentSpam": "Mõne minuti pärast pole midagi? Vaadake rämpsposti kausta. Üks aadress saab kõige rohkem {limit} linki {minutes} minuti kohta ja {daily} päevas: sellest suurem päring jäetakse teateta kõrvale.",
+    "sentNotice": {
+      "title": "Vaadake oma postkasti",
+      "to": "Sisselogimislink on teel aadressile {email}",
+      "anon": "Sisselogimislink on teel sisestatud aadressile",
+      "expiry": "Töötab ühe korra, kehtib {minutes} minutit",
+      "spam": "Ikka midagi pole? Vaadake rämpsposti",
+      "wrong": "Vale aadress? Sisestage see allpool uuesti",
+      "limit": "Kuni {limit} linki {minutes} minuti kohta, {daily} päevas"
+    },
     "workEmail": "Töö e-post",
     "enterLocal": "Sisene kohalikku portaali",
     "sendLink": "Saada võlulink",
@@ -1959,7 +1963,7 @@
       "subject": "Teie sisselogimislink hackmywebsite.ai jaoks",
       "title": "Logige sisse hackmywebsite.ai-sse",
       "body": "Sisselogimiseks kasutage allolevat nuppu. Link töötab ühe korra ja aegub {minutes} minuti pärast.",
-      "ignore": "Kui te seda ei küsinud, jätke see kiri tähelepanuta: ilma lingita ei pääse keegi kontole. Lingi avamine näitab ainult kinnituslehte. Alles seal nupu Logi sisse vajutamine logib teid sisse ja meile uue aadressi puhul luuakse siis ka konto.",
+      "ignore": "Te ei küsinud seda? Jätke see kiri tähelepanuta. Ilma lingita ei pääse keegi sisse ja kontot ei looda.",
       "cta": "Logi sisse"
     },
     "accountDeletionScheduled": {

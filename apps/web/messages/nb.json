@@ -1555,11 +1555,15 @@
     "sampleReport": "Se hvordan en rapport ser ut",
     "signIn": "Logg inn",
     "localMode": "lokal modus",
-    "sentTo": "En innloggingslenke er på vei til {email}, hvis den adressen kan motta e-post fra oss.",
-    "sentAnon": "En innloggingslenke er på vei, hvis adressen du skrev inn kan motta e-post fra oss.",
-    "sentExpiry": "Lenken virker én gang og utløper etter {minutes} minutter.",
-    "sentWrong": " Ikke din adresse? Skriv inn den riktige nedenfor.",
-    "sentSpam": "Ingenting etter noen minutter? Se i søppelpostmappen. Én adresse får høyst {limit} lenker per {minutes} minutter og {daily} per dag: en forespørsel over det forkastes uten melding.",
+    "sentNotice": {
+      "title": "Sjekk innboksen",
+      "to": "Innloggingslenke på vei til {email}",
+      "anon": "Innloggingslenke på vei til adressen du skrev inn",
+      "expiry": "Virker én gang, gyldig i {minutes} minutter",
+      "spam": "Ingenting ennå? Se i søppelpostmappen",
+      "wrong": "Feil adresse? Skriv den inn på nytt nedenfor",
+      "limit": "Høyst {limit} lenker per {minutes} minutter, {daily} per dag"
+    },
     "workEmail": "Jobb-e-post",
     "enterLocal": "Gå inn i lokal portal",
     "sendLink": "Send magisk lenke",
@@ -1959,7 +1963,7 @@
       "subject": "Innloggingslenken din til hackmywebsite.ai",
       "title": "Logg inn på hackmywebsite.ai",
       "body": "Bruk knappen nedenfor for å logge inn. Lenken virker én gang og utløper om {minutes} minutter.",
-      "ignore": "Hvis du ikke ba om dette, kan du se bort fra denne e-posten: ingen kommer inn på kontoen uten lenken. Når lenken åpnes, vises bare en bekreftelsesside. Det er først når du trykker Logg inn der at du blir logget inn, og for en adresse som er ny for oss, er det også da kontoen opprettes.",
+      "ignore": "Har du ikke bedt om dette? Da kan du se bort fra denne e-posten. Uten lenken kommer ingen inn, og ingen konto blir opprettet.",
       "cta": "Logg inn"
     },
     "accountDeletionScheduled": {

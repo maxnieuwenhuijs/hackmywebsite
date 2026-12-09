@@ -91,7 +91,10 @@ export function PortalShell({
           <p className="truncate text-sm font-medium text-slate-900">{name || email}</p>
           <p className="truncate text-xs text-slate-500">{email}</p>
           <form action={logoutAction} className="mt-3">
-            <button className="text-xs text-slate-500 hover:text-slate-900" type="submit">{t("signOut")}</button>
+            <button className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900" type="submit">
+              <Icon name="logout" size={15} />
+              {t("signOut")}
+            </button>
           </form>
         </div>
       </aside>

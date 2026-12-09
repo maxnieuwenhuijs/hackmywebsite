@@ -1555,11 +1555,15 @@
     "sampleReport": "Se hur en rapport ser ut",
     "signIn": "Logga in",
     "localMode": "lokalt läge",
-    "sentTo": "En inloggningslänk är på väg till {email}, om den adressen kan ta emot våra mejl.",
-    "sentAnon": "En inloggningslänk är på väg, om adressen du angav kan ta emot våra mejl.",
-    "sentExpiry": "Länken fungerar en gång och går ut efter {minutes} minuter.",
-    "sentWrong": " Inte din adress? Ange rätt adress nedan.",
-    "sentSpam": "Inget efter några minuter? Titta i skräpposten. En adress får högst {limit} länkar per {minutes} minuter och {daily} per dag: en förfrågan utöver det ignoreras utan meddelande.",
+    "sentNotice": {
+      "title": "Kolla din inkorg",
+      "to": "Inloggningslänk på väg till {email}",
+      "anon": "Inloggningslänk på väg till adressen du angav",
+      "expiry": "Fungerar en gång, giltig i {minutes} minuter",
+      "spam": "Inget ännu? Titta i skräpposten",
+      "wrong": "Fel adress? Ange den igen nedan",
+      "limit": "Högst {limit} länkar per {minutes} minuter, {daily} per dag"
+    },
     "workEmail": "Jobbmejl",
     "enterLocal": "Gå till lokal portal",
     "sendLink": "Skicka magisk länk",
@@ -1959,7 +1963,7 @@
       "subject": "Din inloggningslänk till hackmywebsite.ai",
       "title": "Logga in på hackmywebsite.ai",
       "body": "Använd knappen nedan för att logga in. Länken fungerar en gång och upphör att gälla om {minutes} minuter.",
-      "ignore": "Om du inte bad om detta kan du ignorera mejlet: ingen kan komma in på kontot utan länken. När du öppnar länken visas bara en bekräftelsesida. Det är när du trycker på Logga in där som du loggas in, och för en adress som är ny för oss skapas kontot också då.",
+      "ignore": "Har du inte bett om detta? Ignorera mejlet. Utan länken kommer ingen in, och inget konto skapas.",
       "cta": "Logga in"
     },
     "accountDeletionScheduled": {

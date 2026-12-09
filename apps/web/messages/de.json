@@ -1555,11 +1555,15 @@
     "sampleReport": "So sieht ein Bericht aus",
     "signIn": "Anmelden",
     "localMode": "lokaler Modus",
-    "sentTo": "Ein Anmeldelink ist unterwegs an {email}, sofern diese Adresse unsere E-Mails empfangen kann.",
-    "sentAnon": "Ein Anmeldelink ist unterwegs, sofern die eingegebene Adresse unsere E-Mails empfangen kann.",
-    "sentExpiry": "Der Link funktioniert einmal und läuft nach {minutes} Minuten ab.",
-    "sentWrong": " Nicht Ihre Adresse? Geben Sie unten die richtige ein.",
-    "sentSpam": "Nach ein paar Minuten nichts angekommen? Sehen Sie im Spam-Ordner nach. Eine Adresse erhält höchstens {limit} Links pro {minutes} Minuten und {daily} pro Tag: Anfragen darüber hinaus werden ohne Meldung verworfen.",
+    "sentNotice": {
+      "title": "Prüfen Sie Ihr Postfach",
+      "to": "Anmeldelink unterwegs an {email}",
+      "anon": "Anmeldelink unterwegs an die eingegebene Adresse",
+      "expiry": "Einmal nutzbar, {minutes} Minuten gültig",
+      "spam": "Noch nichts da? Sehen Sie im Spam-Ordner nach",
+      "wrong": "Falsche Adresse? Geben Sie sie unten neu ein",
+      "limit": "Höchstens {limit} Links pro {minutes} Minuten, {daily} pro Tag"
+    },
     "workEmail": "Geschäftliche E-Mail",
     "enterLocal": "Lokales Portal öffnen",
     "sendLink": "Magic Link senden",
@@ -1959,7 +1963,7 @@
       "subject": "Ihr Anmeldelink für hackmywebsite.ai",
       "title": "Bei hackmywebsite.ai anmelden",
       "body": "Melden Sie sich über die Schaltfläche unten an. Der Link funktioniert einmal und läuft in {minutes} Minuten ab.",
-      "ignore": "Wenn Sie das nicht angefordert haben, ignorieren Sie diese Mail: Ohne den Link kann niemand auf das Konto zugreifen. Das Öffnen des Links zeigt nur eine Bestätigungsseite. Erst ein Klick auf Anmelden meldet Sie an, und bei einer für uns neuen Adresse wird dann auch das Konto erstellt.",
+      "ignore": "Nicht angefordert? Ignorieren Sie diese E-Mail. Ohne den Link kommt niemand hinein, und es wird kein Konto angelegt.",
       "cta": "Anmelden"
     },
     "accountDeletionScheduled": {

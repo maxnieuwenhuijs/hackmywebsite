@@ -1555,11 +1555,15 @@
     "sampleReport": "See what a report looks like",
     "signIn": "Sign in",
     "localMode": "local mode",
-    "sentTo": "A sign-in link is on its way to {email}, if that address can receive our mail.",
-    "sentAnon": "A sign-in link is on its way, if the address you entered can receive our mail.",
-    "sentExpiry": "The link works once and expires after {minutes} minutes.",
-    "sentWrong": " Not your address? Enter the right one below.",
-    "sentSpam": "Nothing after a few minutes? Look in the spam folder. One address gets at most {limit} links per {minutes} minutes and {daily} per day: a request above that is dropped without a message.",
+    "sentNotice": {
+      "title": "Check your inbox",
+      "to": "Sign-in link on its way to {email}",
+      "anon": "Sign-in link on its way to the address you entered",
+      "expiry": "Works once, valid for {minutes} minutes",
+      "spam": "Nothing yet? Check your spam folder",
+      "wrong": "Wrong address? Enter it again below",
+      "limit": "At most {limit} links per {minutes} minutes, {daily} per day"
+    },
     "workEmail": "Work email",
     "enterLocal": "Enter local portal",
     "sendLink": "Send magic link",
@@ -1959,7 +1963,7 @@
       "subject": "Your sign-in link for hackmywebsite.ai",
       "title": "Sign in to hackmywebsite.ai",
       "body": "Use the button below to sign in. The link works once and expires in {minutes} minutes.",
-      "ignore": "If you did not ask for this, ignore this mail: nobody can enter the account without the link. Opening the link only shows a confirmation page. Pressing Sign in there is what signs you in, and for an address that is new to us that is also when the account is created.",
+      "ignore": "Did not ask for this? Ignore this mail. Without the link nobody gets in, and no account is created.",
       "cta": "Sign in"
     },
     "accountDeletionScheduled": {

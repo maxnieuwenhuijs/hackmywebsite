@@ -142,7 +142,7 @@ test.describe("customer journey", () => {
     await page.getByLabel("Work email").fill(customer.email);
     await page.getByRole("button", { name: "Send magic link" }).click(SUBMIT);
     await expect(page).toHaveURL(/\/login\?sent=1$/);
-    await expect(page.getByRole("status")).toContainText("A sign-in link is on its way");
+    await expect(page.getByRole("status")).toContainText("Sign-in link on its way");
 
     const message = await mailFor({ to: customer.email, since });
     expect(message.subject).toBe("Your sign-in link for hackmywebsite.ai");
