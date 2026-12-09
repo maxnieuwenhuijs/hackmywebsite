@@ -1667,7 +1667,6 @@
     "eyebrow": "Eksempelrapport",
     "title": "Sikkerhedstest af {target}",
     "date": "Dato",
-    "runTime": "Kørselstid",
     "agents": "Agenter",
     "agentSteps": "Agenttrin",
     "disclaimer": "Dette er en rigtig rapport, forkortet til nettet. Målet er vores egen laboratorieapp, bygget op om velkendte, nyere sårbarheder for at vise, hvad vores agenter finder. Der er ingen rigtige kundedata i den. Adgangskoder, tokens og fungerende angrebsstrenge er udeladt med vilje.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "En fildelingsapp, vi har bygget op om velkendte, nyere sårbarheder. Kun syntetiske data.",
-        "date": "10. november 2026",
-        "duration": "20 minutter"
+        "date": "10. november 2026"
       },
       "verdict": {
         "title": "Alvorligt eksponeret. Ikke sikkert at køre som det er.",

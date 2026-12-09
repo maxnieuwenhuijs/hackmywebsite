@@ -1667,7 +1667,6 @@
     "eyebrow": "Mintajelentés",
     "title": "{target} biztonsági vizsgálata",
     "date": "Dátum",
-    "runTime": "Futási idő",
     "agents": "Ügynökök",
     "agentSteps": "Ügynöklépések",
     "disclaimer": "Ez egy valódi jelentés, a webre rövidítve. A célpont a saját laboralkalmazásunk, amelyet ismert, friss sebezhetőségekre építettünk, hogy megmutassuk, mit tárnak fel ügynökeink. Nincs benne valódi ügyféladat. A jelszavakat, tokeneket és működő támadási karakterláncokat szándékosan kihagytuk.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Ismert, friss sebezhetőségekre épített fájlmegosztó alkalmazás. Csak szintetikus adatok.",
-        "date": "2026. november 10.",
-        "duration": "20 perc"
+        "date": "2026. november 10."
       },
       "verdict": {
         "title": "Súlyosan kitett. Ebben a formában nem biztonságos üzemeltetni.",

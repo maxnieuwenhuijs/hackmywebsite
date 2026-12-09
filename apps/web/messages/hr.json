@@ -1667,7 +1667,6 @@
     "eyebrow": "Primjer izvješća",
     "title": "Sigurnosna procjena za {target}",
     "date": "Datum",
-    "runTime": "Trajanje testa",
     "agents": "Agenti",
     "agentSteps": "Koraci agenata",
     "disclaimer": "Ovo je stvarno izvješće, skraćeno za web. Cilj je naša vlastita laboratorijska aplikacija, izrađena oko poznatih, nedavnih ranjivosti kako bismo pokazali što naši agenti otkrivaju. U njoj nema stvarnih podataka kupaca. Lozinke, tokeni i funkcionalni nizovi napada namjerno su izostavljeni.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Aplikacija za dijeljenje datoteka koju smo izradili oko poznatih, nedavnih ranjivosti. Samo sintetički podaci.",
-        "date": "10. studenoga 2026.",
-        "duration": "20 minuta"
+        "date": "10. studenoga 2026."
       },
       "verdict": {
         "title": "Ozbiljno izloženo. Nije sigurno za rad u ovakvom stanju.",

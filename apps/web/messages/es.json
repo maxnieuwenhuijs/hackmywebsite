@@ -1667,7 +1667,6 @@
     "eyebrow": "Informe de ejemplo",
     "title": "Evaluación de seguridad de {target}",
     "date": "Fecha",
-    "runTime": "Duración",
     "agents": "Agentes",
     "agentSteps": "Pasos de los agentes",
     "disclaimer": "Este es un informe real, abreviado para la web. El objetivo es nuestra propia aplicación de laboratorio, construida en torno a vulnerabilidades conocidas y recientes para mostrar lo que descubren nuestros agentes. No contiene datos reales de clientes. Las contraseñas, los tokens y las cadenas de ataque que funcionan se han omitido a propósito.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Una aplicación para compartir archivos que construimos en torno a vulnerabilidades conocidas y recientes. Solo datos sintéticos.",
-        "date": "10 de noviembre de 2026",
-        "duration": "20 minutos"
+        "date": "10 de noviembre de 2026"
       },
       "verdict": {
         "title": "Muy expuesto. No es seguro usarlo tal como está.",

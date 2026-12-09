@@ -1667,7 +1667,6 @@
     "eyebrow": "Report di esempio",
     "title": "Analisi di sicurezza di {target}",
     "date": "Data",
-    "runTime": "Durata del test",
     "agents": "Agenti",
     "agentSteps": "Passaggi degli agenti",
     "disclaimer": "Questo è un report reale, abbreviato per il web. Il target è la nostra app di laboratorio, costruita attorno a vulnerabilità note e recenti per mostrare che cosa scoprono i nostri agenti. Non contiene dati reali di clienti. Password, token e stringhe di attacco funzionanti sono omessi di proposito.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Un’app di condivisione file che abbiamo costruito attorno a vulnerabilità note e recenti. Solo dati sintetici.",
-        "date": "10 novembre 2026",
-        "duration": "20 minuti"
+        "date": "10 novembre 2026"
       },
       "verdict": {
         "title": "Gravemente esposto. Non è sicuro usarlo così com’è.",

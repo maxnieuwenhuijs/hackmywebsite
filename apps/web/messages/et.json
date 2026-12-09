@@ -1667,7 +1667,6 @@
     "eyebrow": "Näidisaruanne",
     "title": "{target} turvahindamine",
     "date": "Kuupäev",
-    "runTime": "Kestus",
     "agents": "Agendid",
     "agentSteps": "Agentide sammud",
     "disclaimer": "See on päris aruanne, veebi jaoks lühendatud. Sihtmärk on meie oma laborirakendus, mis on ehitatud tuntud ja hiljutiste turvanõrkuste ümber, et näidata, mida meie agendid leiavad. Selles pole päris kliendiandmeid. Paroolid, tõendid ja töötavad ründestringid on meelega välja jäetud.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Failijagamise rakendus, mille ehitasime tuntud ja hiljutiste turvanõrkuste ümber. Ainult sünteetilised andmed.",
-        "date": "10. november 2026",
-        "duration": "20 minutit"
+        "date": "10. november 2026"
       },
       "verdict": {
         "title": "Tõsiselt avatud. Sellisena pole ohutu kasutada.",

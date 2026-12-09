@@ -1667,7 +1667,6 @@
     "eyebrow": "Sample report",
     "title": "{target} security assessment",
     "date": "Date",
-    "runTime": "Run time",
     "agents": "Agents",
     "agentSteps": "Agent steps",
     "disclaimer": "This is a real report, shortened for the web. The target is our own lab app, built around well-known, recent vulnerabilities to show what our agents uncover. It holds no real customer data. Passwords, tokens and working attack strings are left out on purpose.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "A file-sharing app we built around well-known, recent vulnerabilities. Synthetic data only.",
-        "date": "10 November 2026",
-        "duration": "20 minutes"
+        "date": "10 November 2026"
       },
       "verdict": {
         "title": "Seriously exposed. Not safe to run as is.",

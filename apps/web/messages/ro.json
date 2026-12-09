@@ -1667,7 +1667,6 @@
     "eyebrow": "Raport exemplu",
     "title": "Evaluarea de securitate {target}",
     "date": "Data",
-    "runTime": "Durata testului",
     "agents": "Agenți",
     "agentSteps": "Pașii agenților",
     "disclaimer": "Acesta este un raport real, scurtat pentru web. Ținta este propria noastră aplicație de laborator, construită în jurul unor vulnerabilități cunoscute și recente, pentru a arăta ce descoperă agenții noștri. Nu conține date reale ale clienților. Parolele, tokenurile și șirurile de atac funcționale sunt omise intenționat.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "O aplicație de partajare a fișierelor construită în jurul unor vulnerabilități cunoscute și recente. Doar date sintetice.",
-        "date": "10 noiembrie 2026",
-        "duration": "20 de minute"
+        "date": "10 noiembrie 2026"
       },
       "verdict": {
         "title": "Grav expus. Nu este sigur să ruleze așa.",

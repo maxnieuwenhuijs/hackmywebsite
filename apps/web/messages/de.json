@@ -1667,7 +1667,6 @@
     "eyebrow": "Beispielbericht",
     "title": "Sicherheitsprüfung von {target}",
     "date": "Datum",
-    "runTime": "Laufzeit",
     "agents": "Agenten",
     "agentSteps": "Agentenschritte",
     "disclaimer": "Dies ist ein echter Bericht, gekürzt für das Web. Das Ziel ist unsere eigene Labor-App, gebaut rund um bekannte, aktuelle Schwachstellen, um zu zeigen, was unsere Agenten aufdecken. Sie enthält keine echten Kundendaten. Passwörter, Tokens und funktionierende Angriffsstrings sind absichtlich weggelassen.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Eine Filesharing-App, die wir rund um bekannte, aktuelle Schwachstellen gebaut haben. Nur synthetische Daten.",
-        "date": "10. November 2026",
-        "duration": "20 Minuten"
+        "date": "10. November 2026"
       },
       "verdict": {
         "title": "Ernsthaft gefährdet. So nicht sicher zu betreiben.",

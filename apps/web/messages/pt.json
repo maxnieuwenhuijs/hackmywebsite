@@ -1667,7 +1667,6 @@
     "eyebrow": "Relatório de exemplo",
     "title": "Avaliação de segurança de {target}",
     "date": "Data",
-    "runTime": "Duração",
     "agents": "Agentes",
     "agentSteps": "Passos dos agentes",
     "disclaimer": "Este é um relatório real, encurtado para a web. O alvo é a nossa própria aplicação de laboratório, construída em torno de vulnerabilidades conhecidas e recentes para mostrar o que os nossos agentes descobrem. Não contém dados reais de clientes. Palavras-passe, tokens e cadeias de ataque funcionais foram omitidos de propósito.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Uma aplicação de partilha de ficheiros que construímos em torno de vulnerabilidades conhecidas e recentes. Apenas dados sintéticos.",
-        "date": "10 de novembro de 2026",
-        "duration": "20 minutos"
+        "date": "10 de novembro de 2026"
       },
       "verdict": {
         "title": "Seriamente exposto. Não é seguro mantê-lo assim.",

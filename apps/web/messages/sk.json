@@ -1667,7 +1667,6 @@
     "eyebrow": "Ukážková správa",
     "title": "Bezpečnostný test {target}",
     "date": "Dátum",
-    "runTime": "Trvanie testu",
     "agents": "Agenti",
     "agentSteps": "Kroky agentov",
     "disclaimer": "Toto je skutočná správa, skrátená pre web. Cieľom je naša vlastná laboratórna aplikácia, postavená na známych, nedávnych zraniteľnostiach, aby sme ukázali, čo naši agenti odhalia. Nie sú v nej žiadne skutočné zákaznícke dáta. Heslá, tokeny a funkčné útočné reťazce sú zámerne vynechané.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Aplikácia na zdieľanie súborov, ktorú sme postavili na známych, nedávnych zraniteľnostiach. Len umelé dáta.",
-        "date": "10. novembra 2026",
-        "duration": "20 minút"
+        "date": "10. novembra 2026"
       },
       "verdict": {
         "title": "Vážne odhalené. V tomto stave nie je bezpečné prevádzkovať.",

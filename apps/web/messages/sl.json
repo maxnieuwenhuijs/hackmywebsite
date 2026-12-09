@@ -1667,7 +1667,6 @@
     "eyebrow": "Vzorčno poročilo",
     "title": "Varnostno preverjanje: {target}",
     "date": "Datum",
-    "runTime": "Trajanje",
     "agents": "Agenti",
     "agentSteps": "Koraki agentov",
     "disclaimer": "To je pravo poročilo, skrajšano za splet. Cilj je naša lastna laboratorijska aplikacija, zgrajena okoli znanih, nedavnih ranljivosti, da pokažemo, kaj odkrijejo naši agenti. V njej ni pravih podatkov strank. Gesla, žetoni in delujoči napadalni nizi so namenoma izpuščeni.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Aplikacija za deljenje datotek, ki smo jo zgradili okoli znanih, nedavnih ranljivosti. Samo sintetični podatki.",
-        "date": "10. november 2026",
-        "duration": "20 minut"
+        "date": "10. november 2026"
       },
       "verdict": {
         "title": "Resno izpostavljeno. V tem stanju ni varno za uporabo.",

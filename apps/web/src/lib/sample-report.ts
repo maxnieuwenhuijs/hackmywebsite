@@ -20,7 +20,6 @@ export const SAMPLE_META = {
   target: "PixelDrop",
   targetNote: "A file-sharing app we built around well-known, recent vulnerabilities. Synthetic data only.",
   date: "10 November 2026",
-  duration: "20 minutes",
   agents: 10,
   steps: 286,
   rawFindings: 40,

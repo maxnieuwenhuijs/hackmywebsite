@@ -1667,7 +1667,6 @@
     "eyebrow": "Przykładowy raport",
     "title": "Test bezpieczeństwa {target}",
     "date": "Data",
-    "runTime": "Czas testu",
     "agents": "Agenci",
     "agentSteps": "Kroki agentów",
     "disclaimer": "To prawdziwy raport, skrócony na potrzeby strony. Celem jest nasza własna aplikacja laboratoryjna, zbudowana wokół znanych, niedawnych podatności, aby pokazać, co wykrywają nasi agenci. Nie ma w niej prawdziwych danych klientów. Hasła, tokeny i działające ciągi ataku celowo pominięto.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Aplikacja do udostępniania plików, którą zbudowaliśmy wokół znanych, niedawnych podatności. Tylko dane syntetyczne.",
-        "date": "10 listopada 2026",
-        "duration": "20 minut"
+        "date": "10 listopada 2026"
       },
       "verdict": {
         "title": "Poważnie odsłonięta. Niebezpieczna w obecnej postaci.",

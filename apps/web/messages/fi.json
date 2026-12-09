@@ -1667,7 +1667,6 @@
     "eyebrow": "Esimerkkiraportti",
     "title": "Kohteen {target} tietoturva-arviointi",
     "date": "Päivämäärä",
-    "runTime": "Kesto",
     "agents": "Agentit",
     "agentSteps": "Agenttien vaiheet",
     "disclaimer": "Tämä on oikea raportti, lyhennetty verkkoa varten. Kohde on oma laboratoriosovelluksemme, joka on rakennettu tunnettujen, tuoreiden haavoittuvuuksien ympärille näyttämään, mitä agenttimme löytävät. Siinä ei ole oikeiden asiakkaiden tietoja. Salasanat, tunnisteet ja toimivat hyökkäysmerkkijonot on jätetty pois tarkoituksella.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Tiedostonjakosovellus, jonka rakensimme tunnettujen, tuoreiden haavoittuvuuksien ympärille. Vain keinotekoista dataa.",
-        "date": "10. marraskuuta 2026",
-        "duration": "20 minuuttia"
+        "date": "10. marraskuuta 2026"
       },
       "verdict": {
         "title": "Vakavasti alttiina. Ei turvallinen käyttää sellaisenaan.",

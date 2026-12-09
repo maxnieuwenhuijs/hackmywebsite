@@ -139,7 +139,6 @@ const BUDGET_COPY = {
   en: BUDGET_COPY_EN,
   de: { limitTitle: 'Budgetlimit erreicht', limitText: (share) => `Der Lauf endete am Budgetlimit${share ? ` (${share} des Budgets verbraucht)` : ''}. Nicht jeder Pfad und jede Kombination wurde getestet; ein späterer Lauf kann den Rest abdecken.`, notice: (share) => `Der Scan endete, ${share ? `nachdem ${share} des Budgets verbraucht waren` : 'als das Budgetlimit erreicht war'}. Die Befunde unten sind bestätigt, aber die Abdeckung ist unvollständig: Nicht jeder Pfad und jede Kombination wurde getestet.` },
 }[LANG] || BUDGET_COPY_EN;
-const TIME_BETWEEN = { nl: 'tot', en: 'to', de: 'bis', fr: 'à', es: 'a', pt: 'a', it: 'a', zh: '至' }[LANG] || 'to';
 const NOSCRIPT_MAP = {
   nl: 'De kaart heeft JavaScript nodig. Alle punten staan ook bij de bevindingen.',
   en: 'The map requires JavaScript. All issues are also listed under findings.',
@@ -419,17 +418,12 @@ const budgetNotice = budgetExhausted
 const glossHtml = glossary.map((g) => `<div id="woord-${g.id}"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('\n              ');
 
 const started = scan.startedAt ? new Date(scan.startedAt).toLocaleString(LOCALE, { dateStyle: 'long', timeStyle: 'short' }) : '';
-const ended = scan.endedAt ? new Date(scan.endedAt).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }) : '';
-const startTime = scan.startedAt ? new Date(scan.startedAt).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }) : '';
 const host = scan.host || 'website';
 
 // ---------- proven attack chain (only when threat_demo.mjs has run) ----------
 const attackPath = path.join(dir, 'attack-chain.json');
 let attack = null;
 try { if (fs.existsSync(attackPath)) attack = JSON.parse(fs.readFileSync(attackPath, 'utf8')); } catch { attack = null; }
-const attackDuration = attack
-  ? (Number(attack.impact?.durationMs || 0) < 1000 ? `${Number(attack.impact?.durationMs || 0)} ms` : `${(Number(attack.impact?.durationMs || 0) / 1000).toFixed(1)} s`)
-  : '';
 const proofText = (step) => {
   const p = step.proof || {};
   const parts = [];
@@ -513,7 +507,7 @@ const attackSection = attack ? `
     <div class="wrap">
       <header class="section__head" data-reveal>
         <p class="eyebrow">Bewezen aanval</p>
-        <h2 id="aanvalsketen-titel">Dit is geen theorie: in ${esc(attackDuration)} ${esc((attack.title || 'van demo-login naar impact').replace(/^Van /, 'van '))}</h2>
+        <h2 id="aanvalsketen-titel">Dit is geen theorie: ${esc((attack.title || 'van demo-login naar impact').replace(/^Van /, 'van '))}</h2>
         <p class="lede">${esc(attack.conclusion)}</p>
       </header>
 
@@ -822,7 +816,6 @@ ${sprite}
     </div>
     <ul class="hero__meta" data-enter style="--i:4">
       <li><svg class="i i--xs" aria-hidden="true"><use href="#i-globe"/></svg>${esc(host)}</li>
-      <li><svg class="i i--xs" aria-hidden="true"><use href="#i-clock"/></svg>${esc(startTime)} ${esc(TIME_BETWEEN)} ${esc(ended)}</li>
       <li><svg class="i i--xs" aria-hidden="true"><use href="#i-scan"/></svg>Actief, van buitenaf</li>
     </ul>
   </div>
@@ -1039,7 +1032,7 @@ ${evidenceSection}
             <dl class="facts">
               <dt>Gemaakt met</dt><dd>hackmywebsite.ai${c.generatedBy === 'model' ? ` en ${esc(c.model || 'een AI-model')}` : ''}</dd>
               <dt>Scan</dt><dd><code>${esc(scan.id)}</code></dd>
-              <dt>Datum</dt><dd>${esc(started)}${ended ? ` ${esc(TIME_BETWEEN)} ${esc(ended)}` : ''}</dd>
+              <dt>Datum</dt><dd>${esc(started)}</dd>
               <dt>Doel</dt><dd>${esc(scan.url || '')}</dd>
               ${budgetShare ? `<dt>Budget gebruikt</dt><dd>${esc(budgetShare)}</dd>` : ''}
             </dl>

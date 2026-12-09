@@ -1667,7 +1667,6 @@
     "eyebrow": "Voorbeeldrapport",
     "title": "Beveiligingstest van {target}",
     "date": "Datum",
-    "runTime": "Duur",
     "agents": "Agents",
     "agentSteps": "Stappen van agents",
     "disclaimer": "Dit is een echt rapport, ingekort voor het web. Het doel is onze eigen testapp, gebouwd rond bekende, recente kwetsbaarheden om te laten zien wat onze agents boven water halen. Er staan geen echte klantgegevens in. Wachtwoorden, tokens en werkende aanvalscode zijn bewust weggelaten.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Een app voor bestandsdeling die we hebben gebouwd rond bekende, recente kwetsbaarheden. Alleen nepgegevens.",
-        "date": "10 november 2026",
-        "duration": "20 minuten"
+        "date": "10 november 2026"
       },
       "verdict": {
         "title": "Ernstig kwetsbaar. Niet veilig om zo te gebruiken.",

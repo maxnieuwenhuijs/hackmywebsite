@@ -1667,7 +1667,6 @@
     "eyebrow": "Eksempelrapport",
     "title": "Sikkerhetsvurdering av {target}",
     "date": "Dato",
-    "runTime": "Kjøretid",
     "agents": "Agenter",
     "agentSteps": "Agenttrinn",
     "disclaimer": "Dette er en ekte rapport, forkortet for nettet. Målet er vår egen testapp, bygget rundt kjente, nyere sårbarheter for å vise hva agentene våre avdekker. Den inneholder ingen ekte kundedata. Passord, tokener og fungerende angrepsstrenger er utelatt med vilje.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "En fildelingsapp vi har bygget rundt kjente, nyere sårbarheter. Bare syntetiske data.",
-        "date": "10. november 2026",
-        "duration": "20 minutter"
+        "date": "10. november 2026"
       },
       "verdict": {
         "title": "Alvorlig eksponert. Ikke trygt å drive som det er.",

@@ -1667,7 +1667,6 @@
     "eyebrow": "Ataskaitos pavyzdys",
     "title": "{target} saugumo vertinimas",
     "date": "Data",
-    "runTime": "Testo trukmė",
     "agents": "Agentai",
     "agentSteps": "Agentų žingsniai",
     "disclaimer": "Tai tikra ataskaita, sutrumpinta internetui. Taikinys yra mūsų pačių laboratorinė programa, sukurta pagal gerai žinomus, naujausius pažeidžiamumus, kad parodytume, ką aptinka mūsų agentai. Joje nėra tikrų klientų duomenų. Slaptažodžiai, žetonai ir veikiančios atakų eilutės tyčia praleisti.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Failų dalijimosi programa, kurią sukūrėme pagal gerai žinomus, naujausius pažeidžiamumus. Tik sintetiniai duomenys.",
-        "date": "2026 m. lapkričio 10 d.",
-        "duration": "20 minučių"
+        "date": "2026 m. lapkričio 10 d."
       },
       "verdict": {
         "title": "Rimtai pažeidžiama. Naudoti tokios, kokia yra, nesaugu.",

@@ -1667,7 +1667,6 @@
     "eyebrow": "Exemple de rapport",
     "title": "Évaluation de sécurité de {target}",
     "date": "Date",
-    "runTime": "Durée du test",
     "agents": "Agents",
     "agentSteps": "Étapes des agents",
     "disclaimer": "Ceci est un vrai rapport, raccourci pour le web. La cible est notre propre application de laboratoire, construite autour de vulnérabilités connues et récentes pour montrer ce que nos agents mettent au jour. Elle ne contient aucune vraie donnée client. Les mots de passe, jetons et chaînes d’attaque fonctionnelles sont volontairement omis.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Une application de partage de fichiers que nous avons construite autour de vulnérabilités connues et récentes. Données fictives uniquement.",
-        "date": "10 novembre 2026",
-        "duration": "20 minutes"
+        "date": "10 novembre 2026"
       },
       "verdict": {
         "title": "Gravement exposé. Pas sûr à utiliser en l’état.",

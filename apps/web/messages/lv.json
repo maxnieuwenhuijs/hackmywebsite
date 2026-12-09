@@ -1667,7 +1667,6 @@
     "eyebrow": "Ziņojuma paraugs",
     "title": "{target} drošības novērtējums",
     "date": "Datums",
-    "runTime": "Testa ilgums",
     "agents": "Aģenti",
     "agentSteps": "Aģentu soļi",
     "disclaimer": "Šis ir īsts ziņojums, saīsināts tīmeklim. Mērķis ir mūsu pašu laboratorijas lietotne, kas izveidota ap labi zināmām, nesenām ievainojamībām, lai parādītu, ko atklāj mūsu aģenti. Tajā nav īstu klientu datu. Paroles, tokeni un strādājoši uzbrukuma virknējumi ir apzināti izlaisti.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Failu koplietošanas lietotne, ko izveidojām ap labi zināmām, nesenām ievainojamībām. Tikai sintētiski dati.",
-        "date": "2026. gada 10. novembris",
-        "duration": "20 minūtes"
+        "date": "2026. gada 10. novembris"
       },
       "verdict": {
         "title": "Nopietni atklāta. Nav droši darbināt pašreizējā veidā.",

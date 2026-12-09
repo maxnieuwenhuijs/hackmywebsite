@@ -1667,7 +1667,6 @@
     "eyebrow": "Ukázková zpráva",
     "title": "Bezpečnostní test {target}",
     "date": "Datum",
-    "runTime": "Doba testu",
     "agents": "Agenti",
     "agentSteps": "Kroky agentů",
     "disclaimer": "Toto je skutečná zpráva, zkrácená pro web. Cílem je naše vlastní laboratorní aplikace, postavená na známých, nedávných zranitelnostech, abychom ukázali, co naši agenti odhalí. Nejsou v ní žádná skutečná zákaznická data. Hesla, tokeny a funkční útočné řetězce jsou záměrně vynechány.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Aplikace pro sdílení souborů, kterou jsme postavili na známých, nedávných zranitelnostech. Pouze umělá data.",
-        "date": "10. listopadu 2026",
-        "duration": "20 minut"
+        "date": "10. listopadu 2026"
       },
       "verdict": {
         "title": "Vážně odhaleno. V tomto stavu není bezpečné web provozovat.",

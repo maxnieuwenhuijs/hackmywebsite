@@ -1667,7 +1667,6 @@
     "eyebrow": "Örnek rapor",
     "title": "{target} güvenlik değerlendirmesi",
     "date": "Tarih",
-    "runTime": "Test süresi",
     "agents": "Ajanlar",
     "agentSteps": "Ajan adımları",
     "disclaimer": "Bu, web için kısaltılmış gerçek bir rapordur. Hedef, ajanlarımızın neleri ortaya çıkardığını göstermek için bilinen, güncel güvenlik açıkları üzerine kurduğumuz kendi laboratuvar uygulamamızdır. İçinde gerçek müşteri verisi yoktur. Parolalar, belirteçler ve çalışan saldırı dizeleri bilerek çıkarılmıştır.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "Bilinen, güncel güvenlik açıkları üzerine kurduğumuz bir dosya paylaşım uygulaması. Yalnızca yapay veriler.",
-        "date": "10 Kasım 2026",
-        "duration": "20 dakika"
+        "date": "10 Kasım 2026"
       },
       "verdict": {
         "title": "Ciddi şekilde açık. Bu haliyle çalıştırmak güvenli değil.",

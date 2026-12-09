@@ -66,7 +66,7 @@ export default async function SampleReportPage() {
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[2px] border border-slate-200 bg-slate-200 sm:grid-cols-4">
             {[
               [t("date"), t("data.meta.date")],
-              [t("runTime"), t("data.meta.duration")],
+              [t("findingsLabel"), f.number(SAMPLE_FINDINGS.length)],
               [t("agents"), f.number(SAMPLE_META.agents)],
               [t("agentSteps"), f.number(SAMPLE_META.steps)],
             ].map(([label, value]) => (

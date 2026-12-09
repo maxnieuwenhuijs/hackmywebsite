@@ -1667,7 +1667,6 @@
     "eyebrow": "Exempelrapport",
     "title": "Säkerhetstest av {target}",
     "date": "Datum",
-    "runTime": "Körtid",
     "agents": "Agenter",
     "agentSteps": "Agentsteg",
     "disclaimer": "Det här är en riktig rapport, förkortad för webben. Målet är vår egen labbapp, byggd kring välkända, aktuella sårbarheter för att visa vad våra agenter hittar. Den innehåller inga riktiga kunduppgifter. Lösenord, tokens och fungerande attacksträngar är utelämnade med avsikt.",
@@ -1711,8 +1710,7 @@
     "data": {
       "meta": {
         "targetNote": "En fildelningsapp som vi byggt kring välkända, aktuella sårbarheter. Endast syntetisk data.",
-        "date": "10 november 2026",
-        "duration": "20 minuter"
+        "date": "10 november 2026"
       },
       "verdict": {
         "title": "Allvarligt exponerad. Inte säker att köra som den är.",
