@@ -442,6 +442,8 @@ export async function claimNextRun(worker: Worker, options: { demo?: boolean; sc
           attempt: run.attempts,
           customerBudgetCents: run.customerBudgetCents,
           internalCapCents: run.internalCapCents,
+          premium: run.premium,
+          requestedModel: run.requestedModel,
           briefingPlan: run.briefingPlan,
           queuedAt: run.queuedAt.toISOString(),
           startedAt: run.startedAt ? run.startedAt.toISOString() : null,

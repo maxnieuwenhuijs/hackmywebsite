@@ -6,7 +6,7 @@ import { FindingIcon } from "@/components/finding-icon";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { durationBand } from "@/lib/assessments";
-import { ON_REQUEST, PACKAGES, formatPrice, packagePriceCents } from "@/lib/packages";
+import { ON_REQUEST, PACKAGES, PREMIUM_NOTE, formatPrice, packagePriceCents } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
 import { publishedScannerAddress } from "@/lib/scanner-address";
 import { SwarmRoles } from "@/components/swarm-roles";
@@ -386,7 +386,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="pricing" className="flex min-h-[90svh] flex-col justify-center border-b border-slate-200 bg-white py-28 sm:py-36">
+      <section id="pricing" className="group flex min-h-[90svh] flex-col justify-center border-b border-slate-200 bg-white py-28 sm:py-36">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
             <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -395,6 +395,26 @@ export default async function HomePage() {
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-600">
               {t("pricing.text")}
             </p>
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="mt-8 max-w-2xl rounded-[2px] border border-blue-200 bg-blue-50/60 p-4">
+              <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
+                <input id="pricing-elite" type="checkbox" className="elite-check mt-1" />
+                <span>
+                  <span className="font-semibold text-slate-900">Try our latest agents Elite</span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-600">{PREMIUM_NOTE}</span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-600">
+                    Elite prices:{" "}
+                    <span className="font-mono">
+                      {PACKAGES.filter((entry) => entry.premium)
+                        .map((entry) => `${tp.t(`${entry.tier}.name`)} ${formatPrice(entry.premium!.priceCents)}`)
+                        .join(" · ")}
+                    </span>
+                    . Tick this box and “Start” opens the Elite variant.
+                  </span>
+                </span>
+              </label>
+            </div>
           </Reveal>
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PACKAGES.map((entry, index) => {
@@ -415,8 +435,14 @@ export default async function HomePage() {
                       ) : null}
                     </div>
                     <p className="mt-6 text-3xl font-semibold tracking-tight text-slate-900">
-                      {entry.fromPrice ? <span className="mr-2 text-sm font-normal text-slate-500">{t("pricing.from")}</span> : null}
-                      {price(entry.priceCents)}
+                      <span className="group-has-[.elite-check:checked]:hidden">
+                        {entry.fromPrice ? <span className="mr-2 text-sm font-normal text-slate-500">{t("pricing.from")}</span> : null}
+                        {price(entry.priceCents)}
+                      </span>
+                      <span className="hidden group-has-[.elite-check:checked]:inline">
+                        {entry.fromPrice ? <span className="mr-2 text-sm font-normal text-slate-500">{t("pricing.from")}</span> : null}
+                        {price(entry.premium?.priceCents ?? entry.priceCents)}
+                      </span>
                     </p>
                     <p className="mt-1 text-xs text-slate-500">{t("pricing.exVat")}</p>
                     <p className="mt-5 text-sm leading-6 text-slate-600">{tp.t(`${entry.tier}.summary`)}</p>
@@ -431,10 +457,18 @@ export default async function HomePage() {
                     <Link
                       className={`mt-auto pt-10 text-sm font-medium ${
                         featured ? "text-blue-700" : "text-slate-600"
-                      } hover:underline`}
+                      } hover:underline group-has-[.elite-check:checked]:hidden`}
                       href="/start"
                     >
                       {t("pricing.start")}
+                    </Link>
+                    <Link
+                      className={`mt-auto hidden pt-10 text-sm font-medium ${
+                        featured ? "text-blue-700" : "text-slate-600"
+                      } hover:underline group-has-[.elite-check:checked]:inline`}
+                      href="/start?premium=1"
+                    >
+                      Start Elite
                     </Link>
                   </div>
                 </Reveal>

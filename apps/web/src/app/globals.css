@@ -37,6 +37,12 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* The same display face as the homepage. Login and portal pages used the plain sans
+     heading, which made them look like a different product. */
+  h1 {
+    font-family: var(--font-display);
+  }
+
   body {
     font-feature-settings: "ss01" on, "cv05" on;
   }

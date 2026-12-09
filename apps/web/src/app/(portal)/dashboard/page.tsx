@@ -37,7 +37,6 @@ export default async function DashboardPage() {
     walletForDisplay(user.id),
   ]);
   const available = availableWalletCents(wallet);
-  const firstName = (user.name || user.email || "").split(" ")[0].split("@")[0];
   // No balance is needed to start: a test is paid for when it starts (fixed packages, packages.ts).
   const checklist = [
     {
@@ -138,7 +137,7 @@ export default async function DashboardPage() {
     <div>
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("overview")}</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{firstName ? t("welcome", { name: firstName }) : t("welcomeAnon")}</h1>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("welcomeAnon")}</h1>
         <Link className={`${BTN_PRIMARY} mt-4 px-4 py-2.5 text-sm`} href="/assessments/new">
           {t("startAssessment")}
           <Icon name="arrow_forward" size={16} />

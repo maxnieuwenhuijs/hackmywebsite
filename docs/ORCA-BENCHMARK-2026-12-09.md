@@ -40,9 +40,19 @@ Artifacts: `scans/bench-orcacyber-*` on the server (gitignored); summary script:
 - 45 confirmed: 13 high, 25 medium, 6 low, 1 info; all 45 direct proof.
 - Cost per confirmed finding: **$0.671**, about **4.7x Flash**.
 - Overseer mid-run: 45 proven, 2 partial, 0 rejected, 0 unaudited, no penalties. The **final** pass
-  failed with "terminated: no report produced"; the mid-run verdicts are what the 45 confirmed
-  findings above are based on. A production report still needs the final gate to succeed.
-- Token split: 1,182,877 input, 451,281 output, 26,330,157 cache-read.
+  produced a complete report, but its JSON had a missing value (`"why","reproduced"` instead of
+  `"why":"...","reproduced":...`), so the old parser returned null. The final gate now repairs that
+  class of output; see the repair note below. The 45 confirmed findings above are the mid-run verdicts.
+
+## Final-gate repair (2026-12-09)
+
+The Ultra $34 final Overseer did finish and wrote a full report; the failure was **invalid JSON**, not
+budget or the model failing to answer. `swarm.mjs` now has a lenient repair for a property name
+followed by a comma instead of a value, a missing colon and a trailing comma. The captured final report
+was replayed on a copy of the scan: **47 verdicts parsed, `applyOverseerReport` returned `ok: true`,
+47 findings after the gate, 90 proven / 4 partial overall**. A fresh Ultra run should therefore pass
+the final gate instead of ending as “no report produced”. The repair check is
+`scripts/overseer-json-repair-selftest.mjs`; the normal `overseer-selftest.mjs` remains 87/0.
 
 ## What this means
 
@@ -55,10 +65,12 @@ Artifacts: `scans/bench-orcacyber-*` on the server (gitignored); summary script:
    a Quick-scan-sized run is $30.17 ≈ €27.76 at 0.92 EUR/USD. At a 12.5x margin that is a price of
    about **€347** (round to **€349**), not €249 × 6.25. The cache-read price is low, so the real
    multiplier is much smaller than the input/output price ratio.
-4. **The final Overseer pass still fails** in the Ultra arm ("no report produced"). Before selling a
-   premium run, reserve enough budget/time for the final gate, or the report is not publishable.
-5. **Keep Flash as the default** until the premium path is built and the final gate is green. Do not
-   change the public package prices based on this benchmark alone.
+4. **The final Overseer gate is repaired.** The Ultra report was valid but had a small JSON syntax
+   error; the parser now repairs it. Replaying the captured report gives a passing final gate (47
+   verdicts, 47 findings). A fresh Ultra run still has to confirm it end to end before an Elite run is
+   sold.
+5. **Keep Flash as the default** until the premium path is built and the worker adapter selects Ultra
+   from `claim.premium`. Do not change the public package prices based on this benchmark alone.
 
 ## Premium price starting point
 

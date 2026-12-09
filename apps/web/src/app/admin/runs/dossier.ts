@@ -98,6 +98,8 @@ export async function loadRunDossier(runId: string) {
       tier: run.tier,
       mode: run.mode,
       engine: run.engine,
+      premium: run.premium,
+      requestedModel: run.requestedModel,
       language: run.language,
       budgetCents: run.customerBudgetCents,
       chargedCents: run.chargedCents,
