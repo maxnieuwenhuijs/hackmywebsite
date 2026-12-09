@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Qué pasa durante esta prueba",
-        "updatesTitle": "Actualizaciones de progreso",
         "updates": "Al {thresholds} del presupuesto recibes una breve actualización con lo encontrado hasta el momento, aquí y por correo. Las actualizaciones son preliminares.",
-        "checkedTitle": "Comprobado y sellado",
         "checked": "Cuando termina el análisis, los hallazgos se comprueban con las pruebas. Después, el informe se cifra con tu clave.",
-        "deliveredTitle": "Entregado solo a ti",
         "delivered": "Te enviamos por correo un código de 48 horas. Abres el informe en tu navegador con tu frase de contraseña."
       },
       "findings": {
         "title": "Hallazgos en directo",
-        "subtitle": "Título, endpoint, gravedad y estado. Las pruebas están en el informe final sellado.",
+        "subtitle": "Las pruebas están en el informe final sellado.",
         "found": "{count} encontrados",
         "emptyOpen": "Aún no hay hallazgos. La lista se llena a medida que el enjambre los comunica.",
         "empty": "No se registraron hallazgos en esta prueba.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Actualizaciones de progreso",
-        "subtitle": "Actualizaciones breves cada vez que el presupuesto supera un umbral.",
         "empty": "Aún no hay ninguna actualización de progreso.",
         "seq": "Actualización {seq} de {total}",
         "meta": "Al {pct}% del presupuesto · {date} · preliminar"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "¿Repetir la prueba?",
-        "body": "Esta prueba está cerrada. Una nueva evaluación del mismo dominio se inicia desde el formulario, con su propio paquete y precio.",
+        "body": "Una nueva evaluación del mismo dominio se inicia desde el formulario, con su propio paquete y precio.",
         "new": "Nueva evaluación"
       }
     },

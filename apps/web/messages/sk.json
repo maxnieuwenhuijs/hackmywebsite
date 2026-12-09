@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Čo sa deje počas tohto testu",
-        "updatesTitle": "Priebežné správy",
         "updates": "Pri {thresholds} rozpočtu dostanete krátku správu o tom, čo sa zatiaľ našlo, tu aj e-mailom. Priebežné správy sú predbežné.",
-        "checkedTitle": "Overené a zapečatené",
         "checked": "Keď sken skončí, zistenia sa overia voči dôkazom. Správa sa potom zašifruje vaším kľúčom.",
-        "deliveredTitle": "Doručené len vám",
         "delivered": "Pošleme vám e-mailom 48-hodinový kód. Správu otvoríte v prehliadači svojím heslom."
       },
       "findings": {
         "title": "Živé zistenia",
-        "subtitle": "Názov, koncový bod, závažnosť a stav. Dôkazy sú v zapečatenej záverečnej správe.",
+        "subtitle": "Dôkazy sú v zapečatenej záverečnej správe.",
         "found": "Nájdené: {count}",
         "emptyOpen": "Zatiaľ žiadne zistenia. Zoznam sa plní, ako ich roj hlási.",
         "empty": "Pre tento test neboli zaznamenané žiadne zistenia.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Priebežné správy",
-        "subtitle": "Krátke správy vždy, keď rozpočet prekročí hranicu.",
         "empty": "Zatiaľ žiadna priebežná správa.",
         "seq": "Správa {seq} z {total}",
         "meta": "Pri {pct} % rozpočtu · {date} · predbežné"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Spustiť znova?",
-        "body": "Tento test je uzavretý. Nový test tej istej domény spustíte z formulára, s vlastným balíkom a cenou.",
+        "body": "Nový test tej istej domény spustíte z formulára, s vlastným balíkom a cenou.",
         "new": "Nový test"
       }
     },

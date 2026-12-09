@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Mi történik a futtatás során",
-        "updatesTitle": "Állapotjelentések",
         "updates": "A keret {thresholds} elérésekor rövid tájékoztatást kap az eddigi eredményekről, itt és e-mailben. Ezek előzetes tájékoztatások.",
-        "checkedTitle": "Ellenőrizve és lezárva",
         "checked": "A szkennelés végén a megállapításokat a bizonyítékokhoz mérjük. Ezután a jelentést az Ön kulcsával titkosítjuk.",
-        "deliveredTitle": "Csak Önnek kézbesítve",
         "delivered": "E-mailben küldünk egy 48 órás kódot. A jelentést a böngészőjében, a jelmondatával nyitja meg."
       },
       "findings": {
         "title": "Élő megállapítások",
-        "subtitle": "Cím, végpont, súlyosság és állapot. A bizonyítékok a lezárt végső jelentésben vannak.",
+        "subtitle": "A bizonyítékok a lezárt végső jelentésben vannak.",
         "found": "{count} találat",
         "emptyOpen": "Még nincsenek megállapítások. A lista akkor töltődik fel, amikor a raj jelenti őket.",
         "empty": "Ehhez a futtatáshoz nem rögzítettünk megállapítást.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Állapotjelentések",
-        "subtitle": "Rövid tájékoztatás minden alkalommal, amikor a keret átlép egy küszöböt.",
         "empty": "Még nincs állapotjelentés.",
         "seq": "{seq}. tájékoztatás, összesen {total}",
         "meta": "A keret {pct}%-ánál · {date} · előzetes"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Újrafuttatja?",
-        "body": "Ez a futtatás lezárult. Ugyanannak a domainnek egy új vizsgálata az űrlapról indul, saját csomaggal és árral.",
+        "body": "Ugyanannak a domainnek egy új vizsgálata az űrlapról indul, saját csomaggal és árral.",
         "new": "Új vizsgálat"
       }
     },

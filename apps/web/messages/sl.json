@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Kaj se zgodi med tem zagonom",
-        "updatesTitle": "Posodobitve napredka",
         "updates": "Pri {thresholds} proračuna prejmete kratko posodobitev o tem, kar je bilo doslej najdeno, tukaj in po e-pošti. Povzetki so predhodni.",
-        "checkedTitle": "Preverjeno in zapečateno",
         "checked": "Ko se pregledovanje konča, se ugotovitve preverijo glede na dokaze. Poročilo se nato šifrira z vašim ključem.",
-        "deliveredTitle": "Dostavljeno samo vam",
         "delivered": "Po e-pošti pošljemo kodo, ki velja 48 ur. Poročilo odprete v brskalniku s svojim geslom."
       },
       "findings": {
         "title": "Ugotovitve v živo",
-        "subtitle": "Naslov, končna točka, resnost in stanje. Dokazi so v zapečatenem končnem poročilu.",
+        "subtitle": "Dokazi so v zapečatenem končnem poročilu.",
         "found": "Najdeno: {count}",
         "emptyOpen": "Ugotovitev še ni. Seznam se polni, ko jih roj sporoča.",
         "empty": "Za ta zagon ni bila zabeležena nobena ugotovitev.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Posodobitve napredka",
-        "subtitle": "Kratke posodobitve vsakič, ko proračun preseže prag.",
         "empty": "Posodobitve napredka še ni.",
         "seq": "Posodobitev {seq} od {total}",
         "meta": "Pri {pct} % proračuna · {date} · predhodno"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Zaženem znova?",
-        "body": "Ta zagon je zaključen. Novo preverjanje iste domene začnete prek obrazca, z lastnim paketom in ceno.",
+        "body": "Novo preverjanje iste domene začnete prek obrazca, z lastnim paketom in ceno.",
         "new": "Novo preverjanje"
       }
     },

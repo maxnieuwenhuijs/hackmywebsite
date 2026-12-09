@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Co se během tohoto testu děje",
-        "updatesTitle": "Průběžné zprávy",
         "updates": "Při {thresholds} rozpočtu dostanete krátkou zprávu o tom, co se zatím našlo, zde i e-mailem. Průběžné zprávy jsou předběžné.",
-        "checkedTitle": "Ověřeno a zapečetěno",
         "checked": "Po skončení skenu se nálezy ověří proti důkazům. Zpráva se pak zašifruje vaším klíčem.",
-        "deliveredTitle": "Doručeno jen vám",
         "delivered": "Pošleme e-mailem 48hodinový kód. Zprávu otevřete v prohlížeči svým heslem."
       },
       "findings": {
         "title": "Živé nálezy",
-        "subtitle": "Název, koncový bod, závažnost a stav. Důkazy jsou v zapečetěné závěrečné zprávě.",
+        "subtitle": "Důkazy jsou v zapečetěné závěrečné zprávě.",
         "found": "Nalezeno: {count}",
         "emptyOpen": "Zatím žádné nálezy. Seznam se plní, jak je roj hlásí.",
         "empty": "Pro tento test nebyly zaznamenány žádné nálezy.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Průběžné zprávy",
-        "subtitle": "Krátké zprávy pokaždé, když rozpočet překročí určitou hranici.",
         "empty": "Zatím žádná průběžná zpráva.",
         "seq": "Zpráva {seq} z {total}",
         "meta": "Při {pct} % rozpočtu · {date} · předběžné"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Spustit znovu?",
-        "body": "Tento test je uzavřen. Nový test stejné domény spustíte z formuláře, s vlastním balíčkem a cenou.",
+        "body": "Nový test stejné domény spustíte z formuláře, s vlastním balíčkem a cenou.",
         "new": "Nový test"
       }
     },

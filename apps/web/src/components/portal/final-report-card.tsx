@@ -4,10 +4,11 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { finalReportState, reissueDeliveryForOwner, type FinalReportState } from "@/lib/report-bundle";
-import { getI18n } from "@/i18n/server";
+import { getI18n, getT } from "@/i18n/server";
 import type { Formatters, Translate } from "@/i18n/translator";
 import { PARKED_DAYS } from "@/lib/run-lifecycle";
 import { Icon } from "@/components/icon";
+import { MoreInfo } from "@/components/portal/more-info";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 
 // The "Final report" card of a run page. A server component that shows what is true
@@ -43,6 +44,16 @@ function Chip({ tone, children }: { tone: "ok" | "wait" | "off"; children: React
 }
 
 type I = { t: Translate; f: Formatters };
+
+/** The card heading with its icon in front, outside the heading itself. */
+function Title({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2">
+      <Icon name="lock" size={17} className="shrink-0 text-blue-700" />
+      <h2 className="text-sm font-semibold text-slate-900">{children}</h2>
+    </div>
+  );
+}
 
 /** "4 December 2026, 10:42 UTC" in English, the same parts in the visitor's language. */
 function utc(f: Formatters, t: Translate, date: Date) {
@@ -202,13 +213,14 @@ export async function FinalReportCard({ runId, userId }: { runId: string; userId
   if (!state) return null;
   const { bundle, reissue } = state;
   const { t, f } = await getI18n("portal.finalReport");
+  const more = (await getT("portal.explainer"))("more");
 
   // A Deep report waits for its expert review (src/lib/deep-review.ts): no code exists for it yet, and none can be asked for.
   const review = await prisma.runReview.findUnique({ where: { runId: state.run.id }, select: { status: true } });
   if (review?.status === "waiting") {
     return (
       <div id="final-report" data-final-report-card="review" className="rounded-[2px] border border-slate-200 bg-white p-5">
-        <h2 className="text-sm font-semibold text-slate-900">{t("title")}</h2>
+        <Title>{t("title")}</Title>
         <p className="mt-3"><Chip tone="wait">{t("chip.review")}</Chip></p>
         <p className="mt-3 text-sm leading-6 text-slate-500">
           {t("review")}
@@ -233,33 +245,13 @@ export async function FinalReportCard({ runId, userId }: { runId: string; userId
       }
       className="rounded-[2px] border border-slate-200 bg-white p-5"
     >
-      <h2 className="text-sm font-semibold text-slate-900">{t("title")}</h2>
+      <Title>{t("title")}</Title>
       {!bundle ? (
         <WithoutBundle state={state} t={t} f={f} />
       ) : (
         <>
-          <p className="mt-2 text-sm leading-6 text-slate-500">
-            {t("sealed")}
-          </p>
           <DeliveryLine state={state} t={t} f={f} />
           <MailLine state={state} t={t} />
-
-          <dl className="mt-4 space-y-3 border-t border-slate-100 pt-4 text-xs">
-            <div>
-              <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("sealedToKey")}</dt>
-              <dd className="mt-1 font-mono text-[11px] text-slate-600">{bundle.keyId}</dd>
-              {bundle.keyRetired ? (
-                <dd className="mt-1 leading-5 text-slate-500">{t("earlierKey")}</dd>
-              ) : null}
-            </div>
-            <div>
-              <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("sha")}</dt>
-              <dd className="mt-1 break-all font-mono text-[11px] text-slate-600" data-testid="bundle-sha256">{bundle.sha256}</dd>
-              <dd className="mt-1 leading-5 text-slate-500">
-                {t("bundleLine", { size: size(bundle.bytes, t, f), date: utc(f, t, bundle.createdAt) })}
-              </dd>
-            </div>
-          </dl>
 
           <div className="mt-4 border-t border-slate-100 pt-4">
             {reissue.allowed ? (
@@ -275,15 +267,34 @@ export async function FinalReportCard({ runId, userId }: { runId: string; userId
                 {t("limited", { limit: reissue.limit, retry: reissue.retryAt ? utc(f, t, reissue.retryAt) : t("anHour") })}
               </p>
             )}
-            <p className="mt-3 text-[11px] leading-5 text-slate-400">
-              {t("rules", { limit: reissue.limit })}
-            </p>
             {state.localCode ? (
               <p className="mt-3 rounded-[2px] border border-slate-200 bg-slate-50 p-2 font-mono text-[10px] text-slate-600">
                 {t("localCode", { code: state.localCode })}
               </p>
             ) : null}
           </div>
+
+          {/* How the report is sealed and delivered: there for whoever wants to check it, not in the way. */}
+          <MoreInfo className="mt-4" label={more}>
+            <p>{t("sealed")}</p>
+            <p className="mt-2">{t("rules", { limit: reissue.limit })}</p>
+            <dl className="mt-3 space-y-3 border-t border-slate-200 pt-3">
+              <div>
+                <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("sealedToKey")}</dt>
+                <dd className="mt-1 font-mono text-[11px] text-slate-600">{bundle.keyId}</dd>
+                {bundle.keyRetired ? (
+                  <dd className="mt-1 leading-5 text-slate-500">{t("earlierKey")}</dd>
+                ) : null}
+              </div>
+              <div>
+                <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("sha")}</dt>
+                <dd className="mt-1 break-all font-mono text-[11px] text-slate-600" data-testid="bundle-sha256">{bundle.sha256}</dd>
+                <dd className="mt-1 leading-5 text-slate-500">
+                  {t("bundleLine", { size: size(bundle.bytes, t, f), date: utc(f, t, bundle.createdAt) })}
+                </dd>
+              </div>
+            </dl>
+          </MoreInfo>
         </>
       )}
     </div>

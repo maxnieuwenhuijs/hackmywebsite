@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Hvad der sker under denne kørsel",
-        "updatesTitle": "Statusopdateringer",
         "updates": "Ved {thresholds} af budgettet får du en kort opdatering med det, der er fundet indtil nu, her og via e-mail. Statusopdateringer er foreløbige.",
-        "checkedTitle": "Tjekket og forseglet",
         "checked": "Når scanningen slutter, tjekkes fundene mod beviserne. Rapporten krypteres derefter med din nøgle.",
-        "deliveredTitle": "Leveret kun til dig",
         "delivered": "Vi e-mailer en kode, der gælder i 48 timer. Du åbner rapporten i din browser med din adgangssætning."
       },
       "findings": {
         "title": "Live-fund",
-        "subtitle": "Titel, endpoint, alvorlighed og status. Beviserne står i den forseglede endelige rapport.",
+        "subtitle": "Beviserne står i den forseglede endelige rapport.",
         "found": "{count} fundet",
         "emptyOpen": "Ingen fund endnu. Listen fyldes, efterhånden som sværmen rapporterer dem.",
         "empty": "Der blev ikke registreret fund for denne kørsel.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Statusopdateringer",
-        "subtitle": "Korte opdateringer, hver gang budgettet passerer en grænse.",
         "empty": "Ingen statusopdatering endnu.",
         "seq": "Opdatering {seq} af {total}",
         "meta": "Ved {pct}% af budgettet · {date} · foreløbig"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Kør igen?",
-        "body": "Denne kørsel er lukket. En ny test af samme domæne startes fra formularen, med sin egen pakke og pris.",
+        "body": "En ny test af samme domæne startes fra formularen, med sin egen pakke og pris.",
         "new": "Ny test"
       }
     },

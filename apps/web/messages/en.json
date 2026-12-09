@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "What happens during this run",
-        "updatesTitle": "Progress updates",
         "updates": "At {thresholds} of the budget you get a short update with what has been found so far, here and by email. Briefings are preliminary.",
-        "checkedTitle": "Checked and sealed",
         "checked": "When the scan ends, the findings are checked against the evidence. The report is then encrypted to your key.",
-        "deliveredTitle": "Delivered to you only",
         "delivered": "We email a 48-hour code. You open the report in your browser with your passphrase."
       },
       "findings": {
         "title": "Live findings",
-        "subtitle": "Title, endpoint, severity and status. The evidence is in the sealed final report.",
+        "subtitle": "The evidence is in the sealed final report.",
         "found": "{count} found",
         "emptyOpen": "No findings yet. The list fills as the swarm reports them.",
         "empty": "No findings were recorded for this run.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Progress updates",
-        "subtitle": "Short updates each time the budget passes a threshold.",
         "empty": "No progress update yet.",
         "seq": "Update {seq} of {total}",
         "meta": "At {pct}% of the budget · {date} · preliminary"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Run again?",
-        "body": "This run is closed. A new assessment of the same domain starts from the form, with its own package and price.",
+        "body": "A new assessment of the same domain starts from the form, with its own package and price.",
         "new": "New assessment"
       }
     },

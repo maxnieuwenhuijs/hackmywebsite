@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Ce qui se passe pendant ce test",
-        "updatesTitle": "Points d’avancement",
         "updates": "À {thresholds} du budget, vous recevez une courte mise à jour avec ce qui a été trouvé jusqu’ici, ici et par e-mail. Les points d’avancement sont provisoires.",
-        "checkedTitle": "Vérifié et scellé",
         "checked": "À la fin de l’analyse, les constats sont vérifiés par rapport aux preuves. Le rapport est ensuite chiffré avec votre clé.",
-        "deliveredTitle": "Remis à vous seul",
         "delivered": "Nous envoyons par e-mail un code valable 48 heures. Vous ouvrez le rapport dans votre navigateur avec votre phrase secrète."
       },
       "findings": {
         "title": "Constats en direct",
-        "subtitle": "Titre, point d’accès, gravité et statut. Les preuves figurent dans le rapport final scellé.",
+        "subtitle": "Les preuves figurent dans le rapport final scellé.",
         "found": "{count} trouvés",
         "emptyOpen": "Aucun constat pour l’instant. La liste se remplit à mesure que l’essaim les signale.",
         "empty": "Aucun constat n’a été enregistré pour ce test.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Points d’avancement",
-        "subtitle": "De courtes mises à jour chaque fois que le budget franchit un seuil.",
         "empty": "Aucun point d’avancement pour l’instant.",
         "seq": "Mise à jour {seq} sur {total}",
         "meta": "À {pct} % du budget · {date} · provisoire"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Relancer ?",
-        "body": "Ce test est clos. Une nouvelle évaluation du même domaine se lance depuis le formulaire, avec sa propre formule et son propre prix.",
+        "body": "Une nouvelle évaluation du même domaine se lance depuis le formulaire, avec sa propre formule et son propre prix.",
         "new": "Nouvelle évaluation"
       }
     },

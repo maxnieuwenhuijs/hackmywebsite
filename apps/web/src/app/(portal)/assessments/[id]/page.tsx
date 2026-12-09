@@ -18,7 +18,7 @@ import { FindingIcon } from "@/components/finding-icon";
 import { findingKind } from "@/lib/finding-kinds";
 import { FinalReportCard } from "@/components/portal/final-report-card";
 import { SwarmThinking } from "@/components/portal/swarm-thinking";
-import { Explainer } from "@/components/portal/explainer";
+import { IconLines, MoreInfo } from "@/components/portal/more-info";
 import { BTN_SECONDARY } from "@/lib/ui";
 import { cancelAssessmentAction } from "../actions";
 import { AllowlistNote } from "../allowlist-note";
@@ -86,6 +86,33 @@ function statusSentence(run: RunView, live: RunLive, t: Translate, tq?: Translat
   }
 }
 
+/** The icon in front of the status sentence. */
+function statusIcon(run: RunView): string {
+  if (run.stopRequestedAt && (run.status === "RUNNING" || run.status === "REPORTING")) return "stop_circle";
+  const icons: Record<string, string> = {
+    QUEUED: "schedule",
+    PENDING_VERIFICATION: "verified_user",
+    RUNNING: "radar",
+    REPORTING: "fact_check",
+    COMPLETE: "task_alt",
+    PARTIAL: "task_alt",
+    CANCELLED: "cancel",
+    FAILED: "error",
+    INCONCLUSIVE: "help",
+  };
+  return icons[run.status] ?? "info";
+}
+
+/** A card heading with its icon in front. The icon stays out of the heading, so its name is the text alone. */
+function CardTitle({ icon, children }: { icon: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2">
+      <Icon name={icon} size={17} className="shrink-0 text-blue-700" />
+      <h2 className="text-sm font-semibold text-slate-900">{children}</h2>
+    </div>
+  );
+}
+
 function Notice({ tone, children }: { tone: "ok" | "problem" | "info"; children: React.ReactNode }) {
   const dot = tone === "ok" ? "bg-emerald-500" : tone === "problem" ? "bg-red-500" : "bg-blue-500";
   return (
@@ -103,6 +130,7 @@ function Notice({ tone, children }: { tone: "ok" | "problem" | "info"; children:
  */
 async function CleanResultCard({ runId, chargedCents, support }: { runId: string; chargedCents: number; support: string }) {
   const { t, f } = await getI18n("portal.run.clean");
+  const more = (await getT("portal.explainer"))("more");
   const [credit, review] = await Promise.all([
     prisma.ledgerEntry.findFirst({ where: { runId, kind: "CLEAN_CREDIT" }, orderBy: { createdAt: "desc" }, select: { amountCents: true } }),
     prisma.refund.findFirst({ where: { runId, reason: "clean_result" }, orderBy: { createdAt: "desc" }, select: { amountCents: true, status: true } }),
@@ -119,15 +147,12 @@ async function CleanResultCard({ runId, chargedCents, support }: { runId: string
   return (
     <div className="mt-6 rounded-[2px] border border-slate-200 bg-white p-5" data-clean-result={state}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold text-slate-900">{t("title")}</h2>
+        <CardTitle icon="verified">{t("title")}</CardTitle>
         <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-slate-700">
           <span className={`h-1.5 w-1.5 rounded-full ${chip.dot}`} />
           {chip.text}
         </span>
       </div>
-      <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-        {t("intro", { fee: f.eur(CLEAN_FEE_CENTS) })}
-      </p>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
         {state === "review" && review
           ? t("review", { credit: f.eur(review.amountCents), threshold: f.eur(CLEAN_REVIEW_THRESHOLD_CENTS), charged: f.eur(chargedCents) })
@@ -139,6 +164,9 @@ async function CleanResultCard({ runId, chargedCents, support }: { runId: string
                 ? t("nothing")
                 : t("small", { charged: f.eur(chargedCents) })}
       </p>
+      <MoreInfo className="mt-3" label={more}>
+        {t("intro", { fee: f.eur(CLEAN_FEE_CENTS) })}
+      </MoreInfo>
     </div>
   );
 }
@@ -218,33 +246,41 @@ export default async function AssessmentDetailPage({
       {query.cancel === "closed" ? <Notice tone="info">{t("notice.cancelClosed")}</Notice> : null}
       {query.cancel === "rate" ? <Notice tone="problem">{t("notice.cancelRate")}</Notice> : null}
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {[
-          [t("stats.package"), sold ? root(`packages.${run.tier}.name`) : run.tier, t("stats.mode", { mode: run.tier.toLowerCase() })],
-          [t("stats.price"), run.retestOfRunId ? t("stats.free") : formatEur(run.customerBudgetCents), run.retestOfRunId ? t("stats.priceRetest") : open ? t("stats.priceHeld") : t("stats.priceReleased")],
-          [t("stats.charged"), formatEur(run.chargedCents), run.retestOfRunId ? t("stats.chargedRetest") : waiting ? t("stats.chargedNothing") : working ? t("stats.chargedSoFar") : t("stats.chargedFinal")],
-          [t("stats.updates"), `${run.briefingsSent} / ${expected}`, thresholds.map((pct) => `${pct}%`).join(" · ")],
-        ].map(([label, value, note]) => (
-          <div key={label} className="rounded-[2px] border border-slate-200 bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{label}</p>
-            <p className="mt-2 text-xl font-semibold text-slate-900">{value}</p>
-            <p className="mt-1 text-xs text-slate-500">{note}</p>
-          </div>
-        ))}
-      </div>
-
+      {/* Where the run stands, in one sentence, comes first. How a run goes is one click away. */}
       <div className="mt-6 rounded-[2px] border border-slate-200 bg-white p-5">
         <div className="flex items-center justify-between text-xs text-slate-500"><span>{t("progress")}</span><span>{t("ofCap", { pct: spentPct })}</span></div>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-linear-to-r from-blue-600 to-blue-500 transition-all duration-700" style={{ width: `${spentPct}%` }} /></div>
-        <p className="mt-3 text-xs text-slate-500">{statusSentence(run, live, t, tq)}</p>
+        <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-700">
+          <Icon name={statusIcon(run)} size={18} className="mt-0.5 shrink-0 text-blue-700" />
+          <span>{statusSentence(run, live, t, tq)}</span>
+        </p>
+        <MoreInfo className="mt-3" label={t("explainer.title")}>
+          <IconLines
+            lines={[
+              ["summarize", t("explainer.updates", { thresholds: thresholds.map((pct) => `${pct}%`).join(", ") })],
+              ["fact_check", t("explainer.checked")],
+              ["lock_open", t("explainer.delivered")],
+            ]}
+          />
+        </MoreInfo>
       </div>
 
       {run.status === "COMPLETE" && run.cleanCert === true ? <CleanResultCard runId={run.id} chargedCents={run.chargedCents} support={support} /> : null}
       <ReviewCard run={run} />
 
+      {/* The next step: the place in the queue while the run waits, the report once it has ended. */}
+      {open ? null : (
+        <div className="mt-6">
+          <FinalReportCard runId={run.id} userId={user.id} />
+        </div>
+      )}
+
       {waiting && live.queue ? (
         <div className="mt-6 rounded-[2px] border border-slate-200 bg-white p-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("queue.title")}</p>
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
+            <Icon name="schedule" size={16} className="text-blue-700" />
+            {t("queue.title")}
+          </p>
           {live.queue.state === "in-line" && live.queue.position !== null ? (
             <>
               <p className="mt-2 text-xl font-semibold text-slate-900">
@@ -257,9 +293,9 @@ export default async function AssessmentDetailPage({
                     ? t("queue.eta", { eta: etaTextIn(live.queue.eta, tq) ?? live.queue.etaText })
                     : t("queue.soon")}
               </p>
-              <p className="mt-3 text-xs leading-5 text-slate-500">
+              <MoreInfo className="mt-3" label={root("portal.explainer.more")}>
                 {t("queue.fifo", { test: sold ? root(`packages.${run.tier}.testName`) : t("queue.bandRun", { band: band.label }), typical: band.typical })}
-              </p>
+              </MoreInfo>
             </>
           ) : (
             <>
@@ -279,28 +315,6 @@ export default async function AssessmentDetailPage({
         </div>
       ) : null}
 
-      <Explainer
-        title={t("explainer.title")}
-        open={run.status === "QUEUED"}
-        items={[
-          {
-            icon: "summarize",
-            title: t("explainer.updatesTitle"),
-            text: t("explainer.updates", { thresholds: thresholds.map((pct) => `${pct}%`).join(", ") }),
-          },
-          {
-            icon: "fact_check",
-            title: t("explainer.checkedTitle"),
-            text: t("explainer.checked"),
-          },
-          {
-            icon: "lock_open",
-            title: t("explainer.deliveredTitle"),
-            text: t("explainer.delivered"),
-          },
-        ]}
-      />
-
       <div className="mt-6">
         <ClientMessages namespaces={["portal.swarm"]}>
           <SwarmThinking
@@ -313,11 +327,34 @@ export default async function AssessmentDetailPage({
         </ClientMessages>
       </div>
 
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          [t("stats.package"), sold ? root(`packages.${run.tier}.name`) : run.tier, t("stats.mode", { mode: run.tier.toLowerCase() }), "inventory_2"],
+          [t("stats.price"), run.retestOfRunId ? t("stats.free") : formatEur(run.customerBudgetCents), run.retestOfRunId ? t("stats.priceRetest") : open ? t("stats.priceHeld") : t("stats.priceReleased"), "sell"],
+          [t("stats.charged"), formatEur(run.chargedCents), run.retestOfRunId ? t("stats.chargedRetest") : waiting ? t("stats.chargedNothing") : working ? t("stats.chargedSoFar") : t("stats.chargedFinal"), "payments"],
+          [t("stats.updates"), `${run.briefingsSent} / ${expected}`, thresholds.map((pct) => `${pct}%`).join(" · "), "summarize"],
+        ].map(([label, value, note, icon]) => (
+          <div key={label} className="rounded-[2px] border border-slate-200 bg-white p-5">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{label}</p>
+              <Icon name={icon} size={17} className="text-slate-400" />
+            </div>
+            <p className="mt-2 text-xl font-semibold text-slate-900">{value}</p>
+            <p className="mt-1 text-xs text-slate-500">{note}</p>
+          </div>
+        ))}
+      </div>
+
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_380px]">
         <section className="space-y-6">
           <div className="rounded-[2px] border border-slate-200 bg-white">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <div><h2 className="text-sm font-semibold text-slate-900">{t("findings.title")}</h2><p className="mt-1 text-xs text-slate-500">{t("findings.subtitle")}</p></div>
+              {/* The heading stays two levels under the card: the e2e helpers find the card from it. */}
+              <div className="grid grid-cols-[auto_1fr] items-center gap-x-2">
+                <Icon name="bug_report" size={17} className="text-blue-700" />
+                <h2 className="text-sm font-semibold text-slate-900">{t("findings.title")}</h2>
+                <p className="col-start-2 mt-1 text-xs text-slate-500">{t("findings.subtitle")}</p>
+              </div>
               <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("findings.found", { count: findings.length })}</span>
             </div>
             {findings.length === 0 ? (
@@ -350,7 +387,10 @@ export default async function AssessmentDetailPage({
           </div>
 
           <div className="rounded-[2px] border border-slate-200 bg-white">
-            <div className="border-b border-slate-200 px-5 py-4"><h2 className="text-sm font-semibold text-slate-900">{t("updates.title")}</h2><p className="mt-1 text-xs text-slate-500">{t("updates.subtitle")}</p></div>
+            <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-4">
+              <Icon name="summarize" size={17} className="shrink-0 text-blue-700" />
+              <h2 className="text-sm font-semibold text-slate-900">{t("updates.title")}</h2>
+            </div>
             {run.briefings.length === 0 ? (
               <p className="px-5 py-8 text-sm text-slate-500">{t("updates.empty")}</p>
             ) : (
@@ -379,30 +419,33 @@ export default async function AssessmentDetailPage({
 
         <aside className="space-y-4">
           <div className="rounded-[2px] border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">{t("target.title")}</h2>
+            <CardTitle icon="language">{t("target.title")}</CardTitle>
             <p className="mt-2 break-all text-sm text-slate-600">{run.url}</p>
-            <p className="mt-2 text-xs text-slate-500">{t("target.domain", { host: run.domain.hostname })}</p>
-            <p className="mt-1 text-xs text-slate-500">{t("target.proof", { date: run.domain.expiresAt ? f.date(run.domain.expiresAt) : t("target.notRecorded") })}</p>
-            {authorization ? (
-              <p className="mt-1 text-xs text-slate-500">
-                {t("target.authorized", { date: f.date(authorization.acceptedAt), aggressive: authorization.aggressive ? "yes" : "no" })}
-              </p>
-            ) : null}
+            <IconLines
+              className="mt-3"
+              lines={[
+                ["verified_user", t("target.domain", { host: run.domain.hostname })],
+                ["event", t("target.proof", { date: run.domain.expiresAt ? f.date(run.domain.expiresAt) : t("target.notRecorded") })],
+                ...(authorization
+                  ? [["gavel", t("target.authorized", { date: f.date(authorization.acceptedAt), aggressive: authorization.aggressive ? "yes" : "no" })] as [string, string]]
+                  : []),
+              ]}
+            />
           </div>
 
           <div className="rounded-[2px] border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">{t("source")}</h2>
+            <CardTitle icon="router">{t("source")}</CardTitle>
             <div className="mt-2">
               <AllowlistNote forRun assignedIp={run.egressIp} assignedRange={run.egressRange} />
               <MeasuredSource measured={run.sourceIpMeasured} assigned={run.egressIp} />
             </div>
           </div>
 
-          <FinalReportCard runId={run.id} userId={user.id} />
+          {open ? <FinalReportCard runId={run.id} userId={user.id} /> : null}
 
           {open ? (
             <div className="rounded-[2px] border border-slate-200 bg-white p-5">
-              <h2 className="text-sm font-semibold text-slate-900">{t("stop.title")}</h2>
+              <CardTitle icon="stop_circle">{t("stop.title")}</CardTitle>
               {stop ? (
                 <p className="mt-2 text-sm leading-6 text-slate-500">
                   {t("stop.first", { kind: ["cancel", "hold", "stall"].includes(stop.kind) ? stop.kind : "other", hasTime: run.stopRequestedAt ? "yes" : "no", time: run.stopRequestedAt ? time(run.stopRequestedAt) : "" })}{" "}
@@ -426,19 +469,22 @@ export default async function AssessmentDetailPage({
                   </button>
                 </form>
               )}
-              <p className="mt-3 text-[11px] leading-5 text-slate-400">
-                {t("stop.questions")}{" "}
-                <a className="text-blue-700 hover:underline" href={`mailto:${support}?subject=Run%20${run.id}`}>
-                  {support}
-                </a>{" "}
-                {t("stop.withId")}
+              <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-5 text-slate-400">
+                <Icon name="mail" size={14} className="mt-0.5 shrink-0" />
+                <span>
+                  {t("stop.questions")}{" "}
+                  <a className="text-blue-700 hover:underline" href={`mailto:${support}?subject=Run%20${run.id}`}>
+                    {support}
+                  </a>{" "}
+                  {t("stop.withId")}
+                </span>
               </p>
             </div>
           ) : null}
 
           {open ? null : (
             <div className="rounded-[2px] border border-slate-200 bg-white p-5">
-              <h2 className="text-sm font-semibold text-slate-900">{t("again.title")}</h2>
+              <CardTitle icon="replay">{t("again.title")}</CardTitle>
               <p className="mt-2 text-sm leading-6 text-slate-500">
                 {t("again.body")}
               </p>

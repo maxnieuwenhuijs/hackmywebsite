@@ -11,7 +11,10 @@ function Card({ state, chip, title, children }: { state: string; chip: string; t
   return (
     <section className="mt-6 rounded-[2px] border border-slate-200 bg-white p-5" data-review={state}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
+        <div className="flex items-center gap-2">
+          <Icon name="person_search" size={17} className="shrink-0 text-blue-700" />
+          <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
+        </div>
         <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-slate-700">
           <span className={`h-1.5 w-1.5 rounded-full ${state === "released" ? "bg-emerald-500" : state === "waiting" ? "bg-amber-400" : "bg-blue-500"}`} />
           {chip}

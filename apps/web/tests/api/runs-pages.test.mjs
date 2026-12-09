@@ -120,7 +120,7 @@ test("the run page has one true sentence for every state of a run, and offers on
       // A Quick scan holds €249.00: €49.80 used is 20% of it.
       { status: "RUNNING", ...held, chargedCents: 4980, internalCostCents: 399 },
       "The swarm is running. Progress updates appear below as the test goes on.",
-      { has: ["Stop assessment", "The work done so far is charged (€49.80 at this moment) and the rest of the hold is released.", "used so far", "20% of cap", "No findings yet. The list fills as the swarm reports them.", "Title, endpoint, severity and status. The evidence is in the sealed final report."], lacks: ["Run again?", "Cancel assessment", "Position 1 of", "Titles only"] },
+      { has: ["Stop assessment", "The work done so far is charged (€49.80 at this moment) and the rest of the hold is released.", "used so far", "20% of cap", "No findings yet. The list fills as the swarm reports them.", "The evidence is in the sealed final report."], lacks: ["Run again?", "Cancel assessment", "Position 1 of", "Titles only"] },
     ],
     [
       { status: "RUNNING", ...held, stopRequestedAt: new Date(), stopReason: "[cancel] Cancelled by the customer", stopActor: `customer:${customer.user.email}` },

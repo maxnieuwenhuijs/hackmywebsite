@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Što se događa tijekom ovog testa",
-        "updatesTitle": "Obavijesti o napretku",
         "updates": "Na {thresholds} proračuna dobivate kratku obavijest o onome što je dosad pronađeno, ovdje i e-poštom. Obavijesti su preliminarne.",
-        "checkedTitle": "Provjereno i zapečaćeno",
         "checked": "Kada skeniranje završi, nalazi se provjeravaju prema dokazima. Izvješće se zatim šifrira vašim ključem.",
-        "deliveredTitle": "Dostavljeno samo vama",
         "delivered": "Šaljemo vam e-poštom kod koji vrijedi 48 sati. Izvješće otvarate u pregledniku svojom lozinkom."
       },
       "findings": {
         "title": "Nalazi uživo",
-        "subtitle": "Naslov, krajnja točka, ozbiljnost i status. Dokazi su u zapečaćenom završnom izvješću.",
+        "subtitle": "Dokazi su u zapečaćenom završnom izvješću.",
         "found": "Pronađeno: {count}",
         "emptyOpen": "Još nema nalaza. Popis se puni kako ih roj prijavljuje.",
         "empty": "Za ovaj test nisu zabilježeni nalazi.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Obavijesti o napretku",
-        "subtitle": "Kratke obavijesti svaki put kada proračun prijeđe neki prag.",
         "empty": "Još nema obavijesti o napretku.",
         "seq": "Obavijest {seq} od {total}",
         "meta": "Na {pct}% proračuna · {date} · preliminarno"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Pokrenuti ponovno?",
-        "body": "Ovaj test je zatvoren. Nova procjena iste domene pokreće se iz obrasca, s vlastitim paketom i cijenom.",
+        "body": "Nova procjena iste domene pokreće se iz obrasca, s vlastitim paketom i cijenom.",
         "new": "Nova procjena"
       }
     },

@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Mis selle käivituse ajal juhtub",
-        "updatesTitle": "Edenemise ülevaated",
         "updates": "Eelarve tasemetel {thresholds} saate lühikese ülevaate seni leitust, siin ja e-postiga. Ülevaated on esialgsed.",
-        "checkedTitle": "Kontrollitud ja pitseeritud",
         "checked": "Kui skaneerimine lõpeb, kontrollitakse leide tõendite vastu. Seejärel krüpteeritakse aruanne teie võtmega.",
-        "deliveredTitle": "Antakse üle ainult teile",
         "delivered": "Saadame e-postiga 48 tunni koodi. Avate aruande brauseris oma parooliga."
       },
       "findings": {
         "title": "Otseleiud",
-        "subtitle": "Pealkiri, lõpp-punkt, raskusaste ja olek. Tõendid on pitseeritud lõpparuandes.",
+        "subtitle": "Tõendid on pitseeritud lõpparuandes.",
         "found": "Leitud {count}",
         "emptyOpen": "Leide veel pole. Nimekiri täitub, kui parv neist teatab.",
         "empty": "Selle käivituse kohta leide ei salvestatud.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Edenemise ülevaated",
-        "subtitle": "Lühikesed ülevaated iga kord, kui eelarve ületab läve.",
         "empty": "Edenemise ülevaadet veel pole.",
         "seq": "Ülevaade {seq} / {total}",
         "meta": "{pct}% eelarvest · {date} · esialgne"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Käivitada uuesti?",
-        "body": "See käivitus on suletud. Sama domeeni uus hindamine algab vormist, oma paketi ja hinnaga.",
+        "body": "Sama domeeni uus hindamine algab vormist, oma paketi ja hinnaga.",
         "new": "Uus hindamine"
       }
     },

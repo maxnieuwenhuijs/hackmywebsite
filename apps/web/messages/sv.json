@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Vad som händer under den här körningen",
-        "updatesTitle": "Lägesrapporter",
         "updates": "Vid {thresholds} av budgeten får du en kort uppdatering om vad som har hittats hittills, här och via e-post. Lägesrapporterna är preliminära.",
-        "checkedTitle": "Kontrollerad och förseglad",
         "checked": "När skanningen är slut kontrolleras fynden mot bevisen. Rapporten krypteras sedan med din nyckel.",
-        "deliveredTitle": "Levereras bara till dig",
         "delivered": "Vi mejlar en kod som gäller i 48 timmar. Du öppnar rapporten i din webbläsare med din lösenfras."
       },
       "findings": {
         "title": "Livefynd",
-        "subtitle": "Rubrik, slutpunkt, allvarlighetsgrad och status. Bevisen finns i den förseglade slutrapporten.",
+        "subtitle": "Bevisen finns i den förseglade slutrapporten.",
         "found": "{count} hittade",
         "emptyOpen": "Inga fynd ännu. Listan fylls på allteftersom svärmen rapporterar dem.",
         "empty": "Inga fynd registrerades för den här körningen.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Lägesrapporter",
-        "subtitle": "Korta uppdateringar varje gång budgeten passerar en gräns.",
         "empty": "Ingen lägesrapport ännu.",
         "seq": "Uppdatering {seq} av {total}",
         "meta": "Vid {pct}% av budgeten · {date} · preliminär"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Köra igen?",
-        "body": "Den här körningen är stängd. Ett nytt test av samma domän startas från formuläret, med eget paket och eget pris.",
+        "body": "Ett nytt test av samma domän startas från formuläret, med eget paket och eget pris.",
         "new": "Nytt test"
       }
     },

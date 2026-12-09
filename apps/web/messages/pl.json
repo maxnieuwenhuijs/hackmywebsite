@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Co dzieje się podczas tego testu",
-        "updatesTitle": "Aktualizacje postępu",
         "updates": "Przy {thresholds} budżetu otrzymujesz krótką aktualizację z tym, co dotąd znaleziono, tutaj i e-mailem. Aktualizacje są wstępne.",
-        "checkedTitle": "Sprawdzony i zapieczętowany",
         "checked": "Po zakończeniu skanu ustalenia są sprawdzane z dowodami. Raport jest następnie szyfrowany Twoim kluczem.",
-        "deliveredTitle": "Dostarczony tylko Tobie",
         "delivered": "Wysyłamy e-mailem kod ważny 48 godzin. Raport otwierasz w przeglądarce swoim hasłem."
       },
       "findings": {
         "title": "Ustalenia na żywo",
-        "subtitle": "Tytuł, punkt końcowy, waga i status. Dowody są w zapieczętowanym raporcie końcowym.",
+        "subtitle": "Dowody są w zapieczętowanym raporcie końcowym.",
         "found": "Znaleziono: {count}",
         "emptyOpen": "Brak ustaleń. Lista zapełnia się, gdy rój je zgłasza.",
         "empty": "Dla tego testu nie zapisano ustaleń.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Aktualizacje postępu",
-        "subtitle": "Krótkie aktualizacje za każdym razem, gdy budżet przekroczy kolejny próg.",
         "empty": "Brak aktualizacji postępu.",
         "seq": "Aktualizacja {seq} z {total}",
         "meta": "Przy {pct}% budżetu · {date} · wstępne"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Uruchomić ponownie?",
-        "body": "Ten test jest zamknięty. Nowy test tej samej domeny uruchamiasz z formularza, z własnym pakietem i ceną.",
+        "body": "Nowy test tej samej domeny uruchamiasz z formularza, z własnym pakietem i ceną.",
         "new": "Nowy test"
       }
     },

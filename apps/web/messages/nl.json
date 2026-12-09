@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Wat er tijdens deze test gebeurt",
-        "updatesTitle": "Voortgangsupdates",
         "updates": "Bij {thresholds} van het budget krijg je een korte update met wat er tot nu toe is gevonden, hier en per e-mail. Updates zijn voorlopig.",
-        "checkedTitle": "Gecontroleerd en verzegeld",
         "checked": "Als de scan klaar is, worden de bevindingen getoetst aan het bewijs. Daarna wordt het rapport met jouw sleutel versleuteld.",
-        "deliveredTitle": "Alleen aan jou geleverd",
         "delivered": "We mailen een code die 48 uur geldig is. Je opent het rapport in je browser met je wachtwoordzin."
       },
       "findings": {
         "title": "Live bevindingen",
-        "subtitle": "Titel, endpoint, ernst en status. Het bewijs staat in het verzegelde eindrapport.",
+        "subtitle": "Het bewijs staat in het verzegelde eindrapport.",
         "found": "{count} gevonden",
         "emptyOpen": "Nog geen bevindingen. De lijst vult zich naarmate de swarm ze meldt.",
         "empty": "Voor deze test zijn geen bevindingen vastgelegd.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Voortgangsupdates",
-        "subtitle": "Korte updates telkens als het budget een drempel passeert.",
         "empty": "Nog geen voortgangsupdate.",
         "seq": "Update {seq} van {total}",
         "meta": "Bij {pct}% van het budget · {date} · voorlopig"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Opnieuw testen?",
-        "body": "Deze test is afgesloten. Een nieuwe test van hetzelfde domein start je via het formulier, met een eigen pakket en prijs.",
+        "body": "Een nieuwe test van hetzelfde domein start je via het formulier, met een eigen pakket en prijs.",
         "new": "Nieuwe test"
       }
     },

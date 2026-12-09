@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Was während dieses Laufs passiert",
-        "updatesTitle": "Fortschrittsmeldungen",
         "updates": "Bei {thresholds} des Budgets erhalten Sie hier und per E-Mail eine kurze Meldung, was bisher gefunden wurde. Lageberichte sind vorläufig.",
-        "checkedTitle": "Geprüft und versiegelt",
         "checked": "Wenn der Scan endet, werden die Befunde gegen die Nachweise geprüft. Danach wird der Bericht mit Ihrem Schlüssel verschlüsselt.",
-        "deliveredTitle": "Nur an Sie zugestellt",
         "delivered": "Wir senden einen 48-Stunden-Code per E-Mail. Sie öffnen den Bericht in Ihrem Browser mit Ihrer Passphrase."
       },
       "findings": {
         "title": "Live-Befunde",
-        "subtitle": "Titel, Endpunkt, Schweregrad und Status. Die Nachweise stehen im versiegelten Abschlussbericht.",
+        "subtitle": "Die Nachweise stehen im versiegelten Abschlussbericht.",
         "found": "{count} gefunden",
         "emptyOpen": "Noch keine Befunde. Die Liste füllt sich, sobald der Schwarm sie meldet.",
         "empty": "Für diesen Lauf wurden keine Befunde aufgezeichnet.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Fortschrittsmeldungen",
-        "subtitle": "Kurze Meldungen jedes Mal, wenn das Budget eine Schwelle überschreitet.",
         "empty": "Noch keine Fortschrittsmeldung.",
         "seq": "Meldung {seq} von {total}",
         "meta": "Bei {pct}% des Budgets · {date} · vorläufig"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Erneut ausführen?",
-        "body": "Dieser Lauf ist abgeschlossen. Eine neue Prüfung derselben Domain startet über das Formular, mit eigenem Paket und Preis.",
+        "body": "Eine neue Prüfung derselben Domain startet über das Formular, mit eigenem Paket und Preis.",
         "new": "Neue Prüfung"
       }
     },

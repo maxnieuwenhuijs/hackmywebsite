@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Mitä tämän ajon aikana tapahtuu",
-        "updatesTitle": "Tilannepäivitykset",
         "updates": "Kun budjetista on käytetty {thresholds}, saat lyhyen päivityksen siihen mennessä löydetystä, täällä ja sähköpostilla. Katsaukset ovat alustavia.",
-        "checkedTitle": "Tarkistettu ja sinetöity",
         "checked": "Kun skannaus päättyy, havainnot tarkistetaan todisteita vasten. Sen jälkeen raportti salataan avaimellesi.",
-        "deliveredTitle": "Toimitetaan vain sinulle",
         "delivered": "Lähetämme 48 tunnin koodin sähköpostilla. Avaat raportin selaimessasi tunnuslauseellasi."
       },
       "findings": {
         "title": "Reaaliaikaiset havainnot",
-        "subtitle": "Otsikko, kohde, vakavuus ja tila. Todisteet ovat sinetöidyssä loppuraportissa.",
+        "subtitle": "Todisteet ovat sinetöidyssä loppuraportissa.",
         "found": "{count} löydetty",
         "emptyOpen": "Ei vielä havaintoja. Lista täyttyy, kun parvi raportoi niitä.",
         "empty": "Tälle ajolle ei kirjattu havaintoja.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Tilannepäivitykset",
-        "subtitle": "Lyhyet päivitykset aina, kun budjetti ylittää kynnyksen.",
         "empty": "Ei vielä tilannepäivitystä.",
         "seq": "Päivitys {seq} / {total}",
         "meta": "{pct} % budjetista · {date} · alustava"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Ajetaanko uudelleen?",
-        "body": "Tämä ajo on suljettu. Saman verkkotunnuksen uusi arviointi aloitetaan lomakkeelta omalla paketillaan ja hinnallaan.",
+        "body": "Saman verkkotunnuksen uusi arviointi aloitetaan lomakkeelta omalla paketillaan ja hinnallaan.",
         "new": "Uusi arviointi"
       }
     },

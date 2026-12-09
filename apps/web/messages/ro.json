@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Ce se întâmplă în timpul acestui test",
-        "updatesTitle": "Actualizări de progres",
         "updates": "La {thresholds} din buget primiți o scurtă actualizare cu ce s-a găsit până acum, aici și prin e-mail. Rezumatele sunt preliminare.",
-        "checkedTitle": "Verificat și sigilat",
         "checked": "Când scanarea se încheie, constatările sunt verificate cu dovezile. Raportul este apoi criptat cu cheia dvs.",
-        "deliveredTitle": "Livrat doar dvs.",
         "delivered": "Trimitem prin e-mail un cod de 48 de ore. Deschideți raportul în browser cu parola dvs."
       },
       "findings": {
         "title": "Constatări în direct",
-        "subtitle": "Titlu, endpoint, gravitate și stare. Dovezile se află în raportul final sigilat.",
+        "subtitle": "Dovezile se află în raportul final sigilat.",
         "found": "{count} găsite",
         "emptyOpen": "Nicio constatare încă. Lista se completează pe măsură ce echipa de agenți le raportează.",
         "empty": "Nu s-au înregistrat constatări pentru acest test.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Actualizări de progres",
-        "subtitle": "Actualizări scurte de fiecare dată când bugetul depășește un prag.",
         "empty": "Nicio actualizare de progres încă.",
         "seq": "Actualizarea {seq} din {total}",
         "meta": "La {pct}% din buget · {date} · preliminar"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Rulați din nou?",
-        "body": "Acest test este închis. O evaluare nouă a aceluiași domeniu pornește din formular, cu propriul pachet și preț.",
+        "body": "O evaluare nouă a aceluiași domeniu pornește din formular, cu propriul pachet și preț.",
         "new": "Evaluare nouă"
       }
     },

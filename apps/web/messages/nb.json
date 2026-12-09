@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Hva som skjer under denne kjøringen",
-        "updatesTitle": "Statusoppdateringer",
         "updates": "Ved {thresholds} av budsjettet får du en kort oppdatering om hva som er funnet så langt, her og på e-post. Orienteringene er foreløpige.",
-        "checkedTitle": "Sjekket og forseglet",
         "checked": "Når skanningen er ferdig, sjekkes funnene mot bevisene. Deretter krypteres rapporten til nøkkelen din.",
-        "deliveredTitle": "Levert bare til deg",
         "delivered": "Vi sender en kode på e-post som gjelder i 48 timer. Du åpner rapporten i nettleseren med passfrasen din."
       },
       "findings": {
         "title": "Funn underveis",
-        "subtitle": "Tittel, endepunkt, alvorlighet og status. Bevisene står i den forseglede sluttrapporten.",
+        "subtitle": "Bevisene står i den forseglede sluttrapporten.",
         "found": "{count} funnet",
         "emptyOpen": "Ingen funn ennå. Listen fylles etter hvert som svermen rapporterer dem.",
         "empty": "Ingen funn ble registrert for denne kjøringen.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Statusoppdateringer",
-        "subtitle": "Korte oppdateringer hver gang budsjettet passerer en terskel.",
         "empty": "Ingen statusoppdatering ennå.",
         "seq": "Oppdatering {seq} av {total}",
         "meta": "Ved {pct}% av budsjettet · {date} · foreløpig"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Kjøre igjen?",
-        "body": "Denne kjøringen er lukket. En ny vurdering av samme domene startes fra skjemaet, med egen pakke og pris.",
+        "body": "En ny vurdering av samme domene startes fra skjemaet, med egen pakke og pris.",
         "new": "Ny vurdering"
       }
     },

@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "O que acontece durante esta execução",
-        "updatesTitle": "Atualizações de progresso",
         "updates": "Aos {thresholds} do orçamento recebe uma atualização curta com o que foi encontrado até então, aqui e por e-mail. Os resumos são preliminares.",
-        "checkedTitle": "Verificado e selado",
         "checked": "Quando a análise termina, as conclusões são verificadas com as provas. Depois, o relatório é encriptado com a sua chave.",
-        "deliveredTitle": "Entregue apenas a si",
         "delivered": "Enviamos por e-mail um código de 48 horas. Abre o relatório no navegador com a sua frase-passe."
       },
       "findings": {
         "title": "Conclusões em direto",
-        "subtitle": "Título, endpoint, gravidade e estado. As provas estão no relatório final selado.",
+        "subtitle": "As provas estão no relatório final selado.",
         "found": "{count} encontradas",
         "emptyOpen": "Ainda não há conclusões. A lista vai-se preenchendo à medida que o enxame as comunica.",
         "empty": "Não foram registadas conclusões para esta execução.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Atualizações de progresso",
-        "subtitle": "Atualizações curtas sempre que o orçamento passa um limiar.",
         "empty": "Ainda não há atualizações de progresso.",
         "seq": "Atualização {seq} de {total}",
         "meta": "Aos {pct}% do orçamento · {date} · preliminar"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Executar novamente?",
-        "body": "Esta execução está encerrada. Uma nova avaliação do mesmo domínio começa no formulário, com o seu próprio pacote e preço.",
+        "body": "Uma nova avaliação do mesmo domínio começa no formulário, com o seu próprio pacote e preço.",
         "new": "Nova avaliação"
       }
     },

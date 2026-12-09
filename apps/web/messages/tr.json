@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Bu çalıştırma sırasında neler olur",
-        "updatesTitle": "İlerleme güncellemeleri",
         "updates": "Bütçenin {thresholds} noktalarında, şu ana kadar bulunanları içeren kısa bir güncelleme hem burada hem de e-postayla size gelir. Bu özetler ön bilgidir.",
-        "checkedTitle": "Kontrol edilir ve mühürlenir",
         "checked": "Tarama bittiğinde bulgular kanıtlarla karşılaştırılır. Ardından rapor sizin anahtarınızla şifrelenir.",
-        "deliveredTitle": "Yalnızca size teslim edilir",
         "delivered": "48 saat geçerli bir kodu e-postayla göndeririz. Raporu tarayıcınızda parolanızla açarsınız."
       },
       "findings": {
         "title": "Canlı bulgular",
-        "subtitle": "Başlık, uç nokta, önem düzeyi ve durum. Kanıtlar mühürlü nihai rapordadır.",
+        "subtitle": "Kanıtlar mühürlü nihai rapordadır.",
         "found": "{count} bulundu",
         "emptyOpen": "Henüz bulgu yok. Sürü bulguları bildirdikçe liste dolar.",
         "empty": "Bu çalıştırma için hiçbir bulgu kaydedilmedi.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "İlerleme güncellemeleri",
-        "subtitle": "Bütçe her eşiği geçtiğinde kısa güncellemeler.",
         "empty": "Henüz ilerleme güncellemesi yok.",
         "seq": "Güncelleme {seq} / {total}",
         "meta": "Bütçenin %{pct} noktasında · {date} · ön bilgi"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Tekrar çalıştırılsın mı?",
-        "body": "Bu çalıştırma kapandı. Aynı alan adı için yeni bir değerlendirme, kendi paketi ve fiyatıyla formdan başlar.",
+        "body": "Aynı alan adı için yeni bir değerlendirme, kendi paketi ve fiyatıyla formdan başlar.",
         "new": "Yeni değerlendirme"
       }
     },

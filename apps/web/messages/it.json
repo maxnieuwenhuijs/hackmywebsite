@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Cosa succede durante questo test",
-        "updatesTitle": "Aggiornamenti",
         "updates": "Al {thresholds} del budget ricevi un breve aggiornamento con ciò che è stato trovato finora, qui e via email. I briefing sono preliminari.",
-        "checkedTitle": "Verificato e sigillato",
         "checked": "Quando la scansione termina, i risultati vengono verificati sulle prove. Il report viene poi cifrato con la tua chiave.",
-        "deliveredTitle": "Consegnato solo a te",
         "delivered": "Ti inviamo via email un codice valido 48 ore. Apri il report nel browser con la tua passphrase."
       },
       "findings": {
         "title": "Risultati in diretta",
-        "subtitle": "Titolo, endpoint, gravità e stato. Le prove sono nel report finale sigillato.",
+        "subtitle": "Le prove sono nel report finale sigillato.",
         "found": "{count} trovati",
         "emptyOpen": "Ancora nessun risultato. L’elenco si riempie man mano che lo sciame li segnala.",
         "empty": "Per questo test non è stato registrato alcun risultato.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Aggiornamenti",
-        "subtitle": "Brevi aggiornamenti ogni volta che il budget supera una soglia.",
         "empty": "Ancora nessun aggiornamento.",
         "seq": "Aggiornamento {seq} di {total}",
         "meta": "Al {pct}% del budget · {date} · preliminare"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Eseguirlo di nuovo?",
-        "body": "Questo test è chiuso. Una nuova analisi dello stesso dominio parte dal modulo, con il suo pacchetto e il suo prezzo.",
+        "body": "Una nuova analisi dello stesso dominio parte dal modulo, con il suo pacchetto e il suo prezzo.",
         "new": "Nuova analisi"
       }
     },

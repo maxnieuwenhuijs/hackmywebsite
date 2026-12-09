@@ -978,16 +978,13 @@
       },
       "explainer": {
         "title": "Kas notiek šī testa laikā",
-        "updatesTitle": "Progresa atjauninājumi",
         "updates": "Pie {thresholds} no budžeta jūs saņemat īsu atjauninājumu par līdz šim atrasto, šeit un pa e-pastu. Kopsavilkumi ir provizoriski.",
-        "checkedTitle": "Pārbaudīts un aizzīmogots",
         "checked": "Kad skenēšana beidzas, atradumi tiek pārbaudīti pret pierādījumiem. Pēc tam ziņojums tiek šifrēts ar jūsu atslēgu.",
-        "deliveredTitle": "Piegādāts tikai jums",
         "delivered": "Mēs nosūtām 48 stundu kodu pa e-pastu. Jūs atverat ziņojumu savā pārlūkā ar savu paroles frāzi."
       },
       "findings": {
         "title": "Tiešraides atradumi",
-        "subtitle": "Nosaukums, galapunkts, nopietnība un statuss. Pierādījumi ir aizzīmogotajā gala ziņojumā.",
+        "subtitle": "Pierādījumi ir aizzīmogotajā gala ziņojumā.",
         "found": "Atrasti: {count}",
         "emptyOpen": "Vēl nav atradumu. Saraksts piepildās, kad spiets par tiem ziņo.",
         "empty": "Šim testam netika reģistrēti atradumi.",
@@ -996,7 +993,6 @@
       },
       "updates": {
         "title": "Progresa atjauninājumi",
-        "subtitle": "Īsi atjauninājumi katru reizi, kad budžets pārsniedz slieksni.",
         "empty": "Vēl nav progresa atjauninājumu.",
         "seq": "Atjauninājums {seq} no {total}",
         "meta": "Pie {pct}% no budžeta · {date} · provizorisks"
@@ -1027,7 +1023,7 @@
       },
       "again": {
         "title": "Testēt vēlreiz?",
-        "body": "Šis tests ir slēgts. Jauns tā paša domēna novērtējums sākas no formas, ar savu paketi un cenu.",
+        "body": "Jauns tā paša domēna novērtējums sākas no formas, ar savu paketi un cenu.",
         "new": "Jauns novērtējums"
       }
     },
