@@ -13,6 +13,10 @@ model through to the worker.
   - Quick scan **€349** instead of €249
   - Pentest **€1.390** instead of €990
   - Deep **€3.490** instead of €2.490
+- A clean Elite result keeps **€100 instead of €50** (`ELITE_CLEAN_FEE_CENTS` in
+  `src/lib/pricing.ts`); the rest of the price is credited back or sent to the normal clean-credit
+  review above €250. This is decided from `Run.premium` in `wallet.settleRun`, so it also applies to
+  an order that was queued before the deployment.
 - The price is held and charged like any other package; the premium price is stored in the order
   (`TestOrder.priceCents`) and the run (`Run.customerBudgetCents`).
 - The run stores `premium: true` and `requestedModel: "orca/orcacyber-ultra-1.0"`; the worker claim

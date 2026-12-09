@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { supportEmail } from "@/lib/email-sender";
-import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS } from "@/lib/pricing";
+import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import { durationBand, isOpenStatus, isWorkingStatus, parseStopReason, planThresholds, spendPct } from "@/lib/assessments";
 import { packageForTier } from "@/lib/packages";
 import { meterCents } from "@/lib/retests";
@@ -136,7 +136,7 @@ function Notice({ tone, children }: { tone: "ok" | "problem" | "info"; children:
  * side's: pricing.isCleanResult and wallet.settleRun). A credit above the review
  * threshold waits for a decision by staff, and this card says so until it is decided.
  */
-async function CleanResultCard({ runId, chargedCents, support }: { runId: string; chargedCents: number; support: string }) {
+async function CleanResultCard({ runId, chargedCents, support, premium }: { runId: string; chargedCents: number; support: string; premium: boolean }) {
   const { t, f } = await getI18n("portal.run.clean");
   const more = (await getT("portal.explainer"))("more");
   const [credit, review] = await Promise.all([
@@ -173,7 +173,7 @@ async function CleanResultCard({ runId, chargedCents, support }: { runId: string
                 : t("small", { charged: f.eur(chargedCents) })}
       </p>
       <MoreInfo className="mt-3" label={more}>
-        {t("intro", { fee: f.eur(CLEAN_FEE_CENTS) })}
+        {t("intro", { fee: f.eur(premium ? ELITE_CLEAN_FEE_CENTS : CLEAN_FEE_CENTS) })}
       </MoreInfo>
     </div>
   );
@@ -273,7 +273,7 @@ export default async function AssessmentDetailPage({
         </MoreInfo>
       </div>
 
-      {run.status === "COMPLETE" && run.cleanCert === true ? <CleanResultCard runId={run.id} chargedCents={run.chargedCents} support={support} /> : null}
+      {run.status === "COMPLETE" && run.cleanCert === true ? <CleanResultCard runId={run.id} chargedCents={run.chargedCents} support={support} premium={run.premium} /> : null}
       <ReviewCard run={run} />
 
       {/* The next step: the place in the queue while the run waits, the report once it has ended. */}

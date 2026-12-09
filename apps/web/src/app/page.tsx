@@ -7,6 +7,7 @@ import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { durationBand } from "@/lib/assessments";
 import { ON_REQUEST, PACKAGES, PREMIUM_NOTE, formatPrice, packagePriceCents } from "@/lib/packages";
+import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import type { PackageTier } from "@/lib/packages";
 import { publishedScannerAddress } from "@/lib/scanner-address";
 import { SwarmRoles } from "@/components/swarm-roles";
@@ -412,6 +413,9 @@ export default async function HomePage() {
                     </span>
                     . Tick this box and “Start” opens the Elite variant.
                   </span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-600">
+                    If Elite finds nothing, we keep {price(ELITE_CLEAN_FEE_CENTS)} instead of {price(CLEAN_FEE_CENTS)}.
+                  </span>
                 </span>
               </label>
             </div>
@@ -495,6 +499,9 @@ export default async function HomePage() {
           </div>
           <p className="mt-10 max-w-2xl text-sm leading-6 text-slate-500">
             {t("pricing.footnote")}
+          </p>
+          <p className="mt-2 hidden max-w-2xl text-sm leading-6 text-slate-500 group-has-[.elite-check:checked]:block">
+            Elite: if we find nothing, we keep {price(ELITE_CLEAN_FEE_CENTS)} instead of {price(CLEAN_FEE_CENTS)}.
           </p>
         </div>
       </section>

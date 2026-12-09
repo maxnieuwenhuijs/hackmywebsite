@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import {
   CLEAN_FEE_CENTS,
   CLEAN_REVIEW_THRESHOLD_CENTS,
+  ELITE_CLEAN_FEE_CENTS,
   HOLD_RELEASE_GRACE_DAYS,
   availableCents,
   budgetProblem,
@@ -208,6 +209,21 @@ test("a clean result keeps min(charge, €50) and credits the rest of the price"
     { gross: small.grossChargeCents, keep: small.keepCents, credit: small.cleanCreditCents, net: small.netChargeCents },
     { gross: 10_000, keep: 5000, credit: 5000, net: 5000 },
   );
+});
+
+test("an Elite clean result keeps €100 instead of €50", () => {
+  const quick = computeSettlement({ status: "COMPLETE", budgetCents: 34_900, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS });
+  assert.deepEqual(quick, {
+    grossChargeCents: 34_900,
+    keepCents: ELITE_CLEAN_FEE_CENTS,
+    cleanCreditCents: 24_900,
+    reviewCreditCents: 0,
+    netChargeCents: ELITE_CLEAN_FEE_CENTS,
+    clean: true,
+  });
+  const pentest = computeSettlement({ status: "COMPLETE", budgetCents: 139_000, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS });
+  assert.equal(pentest.keepCents, ELITE_CLEAN_FEE_CENTS);
+  assert.equal(pentest.reviewCreditCents, 129_000);
 });
 
 test("the clean rule only applies to COMPLETE", () => {
