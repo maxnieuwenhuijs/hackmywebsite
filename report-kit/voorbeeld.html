@@ -7,13 +7,13 @@
   zet de paden naar de kit op ../../report-kit/ en vervang de inhoud.
   Alle regels voor tekst en beoordeling staan in report-kit/GIDS.md.
 
-  Bouwen tot Ã©Ã©n deelbaar bestand:
+  Bouwen tot één deelbaar bestand:
     node report-kit/bundle.mjs scans/<scan-id>/rapport.src.html scans/<scan-id>/rapport.html
 
   Opbouw (in deze volgorde, niets toevoegen, liever iets weglaten):
     1 Bovenbalk      merk, navigatie, thema, afdrukken
-    2 Kop            eindoordeel in Ã©Ã©n zin, twee knoppen
-    3 Overzicht      Ã©Ã©n melding (alleen bij kritiek of hoog), drie cijfers, ernstbalk
+    2 Kop            eindoordeel in één zin, twee knoppen
+    3 Overzicht      één melding (alleen bij kritiek of hoog), drie cijfers, ernstbalk
     4 Risicokaart    wordt door de kit gebouwd uit de bevindingen
     5 Stappenplan    bevindingen samengevoegd tot klussen: vandaag, deze week, deze maand
     6 Bevindingen    ingeklapte regels; uitleg in gewone taal; bewijs nog een keer ingeklapt
@@ -44,7 +44,7 @@
 </head>
 <body>
 
-<!-- Iconen: Ã©Ã©n sprite, gebruik met <svg class="i"><use href="#i-naam"/></svg> -->
+<!-- Iconen: één sprite, gebruik met <svg class="i"><use href="#i-naam"/></svg> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
@@ -116,7 +116,7 @@
   <div class="wrap hero__inner">
     <p class="eyebrow" data-enter style="--i:0">Beveiligingsrapport &middot; 1 januari 2027</p>
     <h1 id="titel" data-enter style="--i:1">Bestellingen van klanten liggen open</h1>
-    <p class="hero__lede" data-enter style="--i:2">We testten webshop.example zoals een aanvaller dat doet: van buitenaf en zonder inlog. Wie een bestelnummer raadt, ziet naam en adres van een klant. EÃ©n reparatie lost dat op.</p>
+    <p class="hero__lede" data-enter style="--i:2">We testten webshop.example zoals een aanvaller dat doet: van buitenaf en zonder inlog. Wie een bestelnummer raadt, ziet naam en adres van een klant. Eén reparatie lost dat op.</p>
     <div class="hero__actions" data-enter style="--i:3">
       <a class="btn btn--primary btn--lg" href="#plan">Wat moet eerst?<svg class="i i--sm go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn--secondary btn--lg" href="#bevindingen">Alle 3 bevindingen</a>
@@ -351,7 +351,7 @@
           </summary>
           <div class="finding__body">
             <dl class="qa">
-              <div><dt><svg class="i i--sm" aria-hidden="true"><use href="#i-eye"/></svg>Wat is er aan de hand?</dt><dd data-lede>Elke bestelling heeft een volgnummer. Wie in de link het nummer met Ã©Ã©n verhoogt, ziet de bestelling van een andere klant: naam, adres en wat er gekocht is.</dd></div>
+              <div><dt><svg class="i i--sm" aria-hidden="true"><use href="#i-eye"/></svg>Wat is er aan de hand?</dt><dd data-lede>Elke bestelling heeft een volgnummer. Wie in de link het nummer met één verhoogt, ziet de bestelling van een andere klant: naam, adres en wat er gekocht is.</dd></div>
               <div class="qa__risk"><dt><svg class="i i--sm" aria-hidden="true"><use href="#i-alert"/></svg>Wat kan er misgaan?</dt><dd>Iemand loopt in een paar minuten alle bestellingen langs en heeft dan je hele klantenbestand. Het gaat om <span class="term" data-term="persoonsgegevens">persoonsgegevens</span>, dus de AVG is van toepassing.</dd></div>
               <div class="qa__fix"><dt><svg class="i i--sm" aria-hidden="true"><use href="#i-wrench"/></svg>Wat moet er gebeuren?</dt><dd>Laat de server bij elke bestelling controleren of die bij de ingelogde klant hoort. Test het met twee testaccounts: account B mag de bestelling van A niet zien.</dd></div>
             </dl>

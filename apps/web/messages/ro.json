@@ -245,6 +245,7 @@
       "lapsed": "Cererea de schimbare a adresei în {newEmail} a expirat înainte de a fi finalizată. Cereți din nou mai jos, dacă mai aveți nevoie de schimbare.",
       "useAnother": "Folosiți altă adresă",
       "newAddress": "Adresă nouă de autentificare",
+      "newAddressPlaceholder": "nume@companie.ro",
       "sendLink": "Trimiteți linkul de confirmare",
       "rules": {
         "link": "Trimitem un link la adresa nouă. Deschiderea lui și apăsarea pe Confirmați dovedesc că adresa este a dvs. Linkul funcționează {hours} ore.",

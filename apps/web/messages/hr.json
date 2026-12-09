@@ -245,6 +245,7 @@
       "lapsed": "Vaš zahtjev za promjenu adrese u {newEmail} istekao je prije nego što je dovršen. Ponovno zatražite u nastavku ako vam promjena i dalje treba.",
       "useAnother": "Umjesto toga koristi drugu adresu",
       "newAddress": "Nova adresa za prijavu",
+      "newAddressPlaceholder": "ime@tvrtka.hr",
       "sendLink": "Pošalji poveznicu za potvrdu",
       "rules": {
         "link": "Na novu adresu šaljemo poveznicu. Otvaranjem i pritiskom na Potvrdi dokazujete da je adresa vaša. Poveznica radi {hours} sati.",

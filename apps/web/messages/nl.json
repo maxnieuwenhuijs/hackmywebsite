@@ -245,6 +245,7 @@
       "lapsed": "Je verzoek om het adres te wijzigen in {newEmail} is vervallen voordat het werd afgerond. Vraag het hieronder opnieuw aan als je de wijziging nog nodig hebt.",
       "useAnother": "Gebruik liever een ander adres",
       "newAddress": "Nieuw inlogadres",
+      "newAddressPlaceholder": "naam@bedrijf.nl",
       "sendLink": "Bevestigingslink sturen",
       "rules": {
         "link": "We mailen een link naar het nieuwe adres. Door die te openen en op Bevestigen te drukken, laat je zien dat het adres van jou is. De link werkt {hours} uur.",

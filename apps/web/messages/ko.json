@@ -245,6 +245,7 @@
       "lapsed": "주소를 {newEmail}(으)로 변경하는 요청이 완료되기 전에 만료되었습니다. 여전히 변경이 필요하면 아래에서 다시 요청해 주세요.",
       "useAnother": "대신 다른 주소 사용",
       "newAddress": "새 로그인 주소",
+      "newAddressPlaceholder": "name@company.co.kr",
       "sendLink": "확인 링크 보내기",
       "rules": {
         "link": "새 주소로 링크를 보냅니다. 링크를 열고 확인을 누르면 본인 주소임이 증명됩니다. 링크는 {hours}시간 동안 유효합니다.",

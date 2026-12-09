@@ -245,6 +245,7 @@
       "lapsed": "A(z) {newEmail} címre történő módosítási kérése megszűnt, mielőtt befejeződött volna. Kérje újra alább, ha még szüksége van rá.",
       "useAnother": "Inkább másik címet használok",
       "newAddress": "Új bejelentkezési cím",
+      "newAddressPlaceholder": "nev@ceg.hu",
       "sendLink": "Megerősítő link küldése",
       "rules": {
         "link": "Linket küldünk az új címre. Ha megnyitja, és a Megerősítés gombra kattint, igazolja, hogy a cím az Öné. A link {hours} óráig működik.",

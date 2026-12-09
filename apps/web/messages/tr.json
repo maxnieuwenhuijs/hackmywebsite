@@ -245,6 +245,7 @@
       "lapsed": "Adresi {newEmail} olarak değiştirme isteğiniz tamamlanmadan geçersiz oldu. Değişikliğe hâlâ ihtiyacınız varsa aşağıdan yeniden isteyin.",
       "useAnother": "Bunun yerine başka bir adres kullanın",
       "newAddress": "Yeni giriş adresi",
+      "newAddressPlaceholder": "ad@sirket.com.tr",
       "sendLink": "Onay bağlantısı gönder",
       "rules": {
         "link": "Yeni adrese bir bağlantı göndeririz. Bağlantıyı açıp Onayla düğmesine basmak, adresin size ait olduğunu kanıtlar. Bağlantı {hours} saat geçerlidir.",

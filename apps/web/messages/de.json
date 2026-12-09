@@ -245,6 +245,7 @@
       "lapsed": "Ihre Anfrage, die Adresse zu {newEmail} zu ändern, ist verfallen, bevor sie abgeschlossen wurde. Fragen Sie unten erneut, wenn Sie die Änderung noch brauchen.",
       "useAnother": "Stattdessen eine andere Adresse verwenden",
       "newAddress": "Neue Anmeldeadresse",
+      "newAddressPlaceholder": "name@firma.de",
       "sendLink": "Bestätigungslink senden",
       "rules": {
         "link": "Wir senden einen Link an die neue Adresse. Wenn Sie ihn öffnen und auf Bestätigen klicken, beweisen Sie, dass die Adresse Ihnen gehört. Der Link funktioniert {hours} Stunden lang.",

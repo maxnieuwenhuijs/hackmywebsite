@@ -245,6 +245,7 @@
       "lapsed": "Forespørselen om å endre adressen til {newEmail} utløp før den ble fullført. Be om det igjen nedenfor hvis du fortsatt trenger endringen.",
       "useAnother": "Bruk en annen adresse i stedet",
       "newAddress": "Ny innloggingsadresse",
+      "newAddressPlaceholder": "navn@firma.no",
       "sendLink": "Send bekreftelseslenke",
       "rules": {
         "link": "Vi sender en lenke til den nye adressen. Når du åpner den og trykker Bekreft, beviser du at adressen er din. Lenken virker i {hours} timer.",

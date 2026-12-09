@@ -245,6 +245,7 @@
       "lapsed": "Teie taotlus muuta aadress aadressiks {newEmail} aegus enne lõpuleviimist. Küsige allpool uuesti, kui vajate muudatust endiselt.",
       "useAnother": "Kasuta selle asemel teist aadressi",
       "newAddress": "Uus sisselogimisaadress",
+      "newAddressPlaceholder": "nimi@ettevote.ee",
       "sendLink": "Saada kinnituslink",
       "rules": {
         "link": "Saadame uuele aadressile lingi. Selle avamine ja nupu Kinnita vajutamine tõendab, et aadress on teie oma. Link töötab {hours} tundi.",

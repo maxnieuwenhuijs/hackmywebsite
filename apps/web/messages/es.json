@@ -245,6 +245,7 @@
       "lapsed": "Tu solicitud para cambiar la dirección a {newEmail} caducó antes de completarse. Vuelve a pedirlo abajo si aún necesitas el cambio.",
       "useAnother": "Usar otra dirección",
       "newAddress": "Nueva dirección de inicio de sesión",
+      "newAddressPlaceholder": "nombre@empresa.es",
       "sendLink": "Enviar enlace de confirmación",
       "rules": {
         "link": "Enviamos un enlace a la nueva dirección. Abrirlo y pulsar Confirmar demuestra que la dirección es tuya. El enlace funciona durante {hours} horas.",

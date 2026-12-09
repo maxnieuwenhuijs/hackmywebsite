@@ -245,6 +245,7 @@
       "lapsed": "Your request to change the address to {newEmail} lapsed before it was completed. Ask again below if you still need the change.",
       "useAnother": "Use another address instead",
       "newAddress": "New sign-in address",
+      "newAddressPlaceholder": "name@company.com",
       "sendLink": "Send confirmation link",
       "rules": {
         "link": "We mail a link to the new address. Opening it and pressing Confirm proves that the address is yours. The link works for {hours} hours.",

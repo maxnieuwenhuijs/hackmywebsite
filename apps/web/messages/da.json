@@ -245,6 +245,7 @@
       "lapsed": "Din anmodning om at ændre adressen til {newEmail} bortfaldt, før den blev gennemført. Spørg igen nedenfor, hvis du stadig har brug for ændringen.",
       "useAnother": "Brug en anden adresse i stedet",
       "newAddress": "Ny loginadresse",
+      "newAddressPlaceholder": "navn@firma.dk",
       "sendLink": "Send bekræftelseslink",
       "rules": {
         "link": "Vi mailer et link til den nye adresse. Når du åbner det og trykker på Bekræft, beviser du, at adressen er din. Linket virker i {hours} timer.",

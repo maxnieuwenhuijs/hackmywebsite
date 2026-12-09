@@ -245,6 +245,7 @@
       "lapsed": "Votre demande de changement d’adresse vers {newEmail} a expiré avant d’être finalisée. Refaites la demande ci-dessous si vous avez encore besoin du changement.",
       "useAnother": "Utiliser plutôt une autre adresse",
       "newAddress": "Nouvelle adresse de connexion",
+      "newAddressPlaceholder": "nom@entreprise.fr",
       "sendLink": "Envoyer le lien de confirmation",
       "rules": {
         "link": "Nous envoyons un lien à la nouvelle adresse. L’ouvrir et cliquer sur Confirmer prouve que l’adresse est la vôtre. Le lien fonctionne pendant {hours} heures.",

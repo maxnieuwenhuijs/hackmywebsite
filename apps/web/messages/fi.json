@@ -245,6 +245,7 @@
       "lapsed": "Pyyntösi muuttaa osoite muotoon {newEmail} raukesi ennen kuin se vietiin loppuun. Pyydä uudelleen alla, jos tarvitset muutosta yhä.",
       "useAnother": "Käytä sen sijaan toista osoitetta",
       "newAddress": "Uusi kirjautumisosoite",
+      "newAddressPlaceholder": "nimi@yritys.fi",
       "sendLink": "Lähetä vahvistuslinkki",
       "rules": {
         "link": "Lähetämme linkin uuteen osoitteeseen. Sen avaaminen ja Vahvista-painikkeen painaminen todistaa, että osoite on sinun. Linkki toimii {hours} tuntia.",

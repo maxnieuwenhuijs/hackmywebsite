@@ -245,6 +245,7 @@
       "lapsed": "Twoja prośba o zmianę adresu na {newEmail} wygasła przed realizacją. Poproś ponownie poniżej, jeśli nadal potrzebujesz zmiany.",
       "useAnother": "Użyj zamiast tego innego adresu",
       "newAddress": "Nowy adres logowania",
+      "newAddressPlaceholder": "imie@firma.pl",
       "sendLink": "Wyślij link potwierdzający",
       "rules": {
         "link": "Wysyłamy link na nowy adres. Otwarcie go i naciśnięcie Potwierdź dowodzi, że adres należy do Ciebie. Link działa przez {hours} godz.",

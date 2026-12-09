@@ -52,7 +52,7 @@ function stopSentence(run: RunView, t: Translate): string {
 }
 
 /** One honest sentence about where the run stands. */
-function statusSentence(run: RunView, live: RunLive, t: Translate, tq?: Translate): string {
+function statusSentence(run: RunView, live: RunLive, t: Translate, tq?: Translate, short?: (key: string) => string): string {
   // A run that was queued as a free retest before that offer ended (src/lib/retests.ts) holds nothing, so nothing
   // of a hold comes back either. Its texts say so without naming the retest.
   const back = run.retestOfRunId ? "no" : "yes";
@@ -60,7 +60,10 @@ function statusSentence(run: RunView, live: RunLive, t: Translate, tq?: Translat
   switch (run.status) {
     case "QUEUED":
       if (live.queue?.state === "held") return run.retestOfRunId ? t("status.heldRetest") : t("status.held");
-      if (live.queue?.state === "blocked") return queueSentence(live.queue, tq);
+      // The queue card right below says it in full, with the way out: up here a short line will do.
+      if (live.queue?.state === "blocked") {
+        return short ? short(live.queue.blocker === "report-key" ? "blockedKey" : "blockedProof") : queueSentence(live.queue, tq);
+      }
       // The start message is sent for the first start only, so it is promised for that one only.
       return run.attempts === 0 ? t("status.queued") : t("status.queuedAgain");
     case "PENDING_VERIFICATION":
@@ -84,6 +87,11 @@ function statusSentence(run: RunView, live: RunLive, t: Translate, tq?: Translat
     default:
       return t("status.closed");
   }
+}
+
+/** A fragment from the test list as a sentence of its own: the first letter up, in the visitor's language. */
+function sentenceCase(text: string, locale: string): string {
+  return text ? text.charAt(0).toLocaleUpperCase(locale) + text.slice(1) : text;
 }
 
 /** The icon in front of the status sentence. */
@@ -252,7 +260,7 @@ export default async function AssessmentDetailPage({
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-linear-to-r from-blue-600 to-blue-500 transition-all duration-700" style={{ width: `${spentPct}%` }} /></div>
         <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-700">
           <Icon name={statusIcon(run)} size={18} className="mt-0.5 shrink-0 text-blue-700" />
-          <span>{statusSentence(run, live, t, tq)}</span>
+          <span>{statusSentence(run, live, t, tq, (key) => sentenceCase(root(`portal.assessments.queue.${key}`), f.intl))}</span>
         </p>
         <MoreInfo className="mt-3" label={t("explainer.title")}>
           <IconLines

@@ -245,6 +245,7 @@
       "lapsed": "Din begäran om att ändra adressen till {newEmail} upphörde innan den slutfördes. Be igen nedan om du fortfarande behöver ändringen.",
       "useAnother": "Använd en annan adress i stället",
       "newAddress": "Ny inloggningsadress",
+      "newAddressPlaceholder": "namn@foretag.se",
       "sendLink": "Skicka bekräftelselänk",
       "rules": {
         "link": "Vi mejlar en länk till den nya adressen. Genom att öppna den och trycka på Bekräfta bevisar du att adressen är din. Länken fungerar i {hours} timmar.",

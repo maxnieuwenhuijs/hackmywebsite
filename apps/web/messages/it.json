@@ -245,6 +245,7 @@
       "lapsed": "La tua richiesta di cambiare l’indirizzo in {newEmail} è scaduta prima di essere completata. Richiedila di nuovo qui sotto se ti serve ancora la modifica.",
       "useAnother": "Usa invece un altro indirizzo",
       "newAddress": "Nuovo indirizzo di accesso",
+      "newAddressPlaceholder": "nome@azienda.it",
       "sendLink": "Invia link di conferma",
       "rules": {
         "link": "Inviamo un link al nuovo indirizzo. Aprirlo e premere Conferma dimostra che l’indirizzo è tuo. Il link funziona per {hours} ore.",

@@ -9,7 +9,7 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
 | `hackmywebsite-report.css` | Alle opmaak: kleuren (licht en donker), onderdelen, animaties, telefoon, print |
 | `hackmywebsite-report.js` | Risicokaart, filters, inklappen, tooltips, kopieerknoppen. Leest alles uit de HTML |
 | `voorbeeld.html` | Compleet werkend rapport met verzonnen gegevens. **Dit is het sjabloon** |
-| `bundle.mjs` | Voegt CSS en JS samen tot Ã©Ã©n deelbaar HTML-bestand |
+| `bundle.mjs` | Voegt CSS en JS samen tot één deelbaar HTML-bestand |
 | `GIDS.md` | Dit bestand: werkwijze, schrijfregels en de prompt |
 
 ## Werkwijze in vier stappen
@@ -26,10 +26,10 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
 
 1. **Bovenbalk:** merk, navigatie, thema en afdrukken.
 2. **Kop:** het eindoordeel in maximaal acht woorden, drie korte zinnen uitleg en twee knoppen.
-3. **Overzicht:** Ã©Ã©n rode melding (alleen bij kritiek of hoog), drie cijfers en een ernstbalk.
+3. **Overzicht:** één rode melding (alleen bij kritiek of hoog), drie cijfers en een ernstbalk.
 4. **Risicokaart:** wordt automatisch gebouwd uit de bevindingen.
 5. **Stappenplan:** de bevindingen samengevoegd tot klussen, in drie kolommen: Vandaag, Deze week, Deze maand.
-6. **Bevindingen:** Ã©Ã©n ingeklapte regel per punt. Open je een punt, dan zie je drie vragen. Het technische bewijs zit daaronder, nog een keer ingeklapt.
+6. **Bevindingen:** één ingeklapte regel per punt. Open je een punt, dan zie je drie vragen. Het technische bewijs zit daaronder, nog een keer ingeklapt.
 7. **Achtergrond:** Wat goed gaat, Grenzen, Woordenlijst en Over dit rapport. Alles ingeklapt.
 8. **Volgende stap:** een donker blok met de eerste klus.
 
@@ -39,10 +39,10 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
 
 Je schrijft voor een eigenaar van een website, niet voor een beveiligingsexpert. Taalniveau B1.
 
-- **Kort.** Een zin heeft maximaal ongeveer 20 woorden. Elk antwoord bestaat uit Ã©Ã©n tot drie zinnen.
+- **Kort.** Een zin heeft maximaal ongeveer 20 woorden. Elk antwoord bestaat uit één tot drie zinnen.
 - **Concreet.** Noem wat iemand ziet en kan doen: "30 e-mailadressen van klanten", niet "PII-exposure".
 - **Je-vorm en actief.** "Iedereen kan je klantenlijst lezen", niet "Er is sprake van ongeautoriseerde toegang".
-- **Geen em dashes (â€”)** en geen emoji's. Gebruik een komma, een dubbele punt of een nieuwe zin.
+- **Geen em dashes (het lange streepje, U+2014)** en geen emoji's. Gebruik een komma, een dubbele punt of een nieuwe zin.
 - **Vaktermen** krijg je niet altijd weg. Zet ze dan in `<span class="term" data-term="id">` en geef ze een uitleg in de woordenlijst (`id="woord-<id>"`). In de titel van een bevinding horen geen vaktermen.
 - **Eerlijk over onzekerheid.** Is iets vermoedelijk, zeg dan: "Een scanner meldt dat..., we konden dat zelf niet herhalen."
 - **Niet overdrijven.** Geen woorden als "catastrofaal" of "enorm lek". De ernst blijkt uit de feiten.
@@ -51,11 +51,11 @@ Je schrijft voor een eigenaar van een website, niet voor een beveiligingsexpert.
 
 | Vraag | Wat erin staat | Voorbeeld |
 |---|---|---|
-| **Wat is er aan de hand?** (`data-lede`) | Wat iemand kan doen en waar, zonder jargon. Deze tekst staat ook in het zijpaneel van de kaart. | "Wie in de link het nummer met Ã©Ã©n verhoogt, ziet de bestelling van een andere klant." |
+| **Wat is er aan de hand?** (`data-lede`) | Wat iemand kan doen en waar, zonder jargon. Deze tekst staat ook in het zijpaneel van de kaart. | "Wie in de link het nummer met één verhoogt, ziet de bestelling van een andere klant." |
 | **Wat kan er misgaan?** | Het gevolg voor het bedrijf of de klant. Noem de AVG als het om persoonsgegevens gaat. | "Iemand heeft in een paar minuten je hele klantenbestand." |
 | **Wat moet er gebeuren?** | Wat er moet veranderen, en hoe je kunt testen dat het werkt. | "Test met twee accounts: B mag de bestelling van A niet zien." |
 
-De **titel** is een uitkomst in gewone taal ("De verzendlijst van je nieuwsbrief ligt open"), geen techniek ("IDOR op /api/x"). De techniek staat in het bewijsblok: verzoek, antwoord, oorzaak, technische oplossing en Ã©Ã©n zin over de beoordeling.
+De **titel** is een uitkomst in gewone taal ("De verzendlijst van je nieuwsbrief ligt open"), geen techniek ("IDOR op /api/x"). De techniek staat in het bewijsblok: verzoek, antwoord, oorzaak, technische oplossing en één zin over de beoordeling.
 
 ### Vertaalhulp
 
@@ -79,8 +79,8 @@ De **titel** is een uitkomst in gewone taal ("De verzendlijst van je nieuwsbrief
 - **Gemak van misbruik** (`data-ease`, 1 tot 5): de vuistregel uit `report_html.mjs`:
   - Begin bij 5 voor `access-control`, `auth` en `pii`.
   - Begin bij 4 voor `injection` en `misconfig`, en bij 3 voor de rest.
-  - Was er geen inlog nodig? Dan Ã©Ã©n stap hoger, tot maximaal 5. Wel inlog nodig? Dan Ã©Ã©n stap lager.
-  - Is het punt vermoedelijk? Dan nog Ã©Ã©n stap lager.
+  - Was er geen inlog nodig? Dan één stap hoger, tot maximaal 5. Wel inlog nodig? Dan één stap lager.
+  - Is het punt vermoedelijk? Dan nog één stap lager.
 
   Wijk af als het bewijs daarom vraagt, bijvoorbeeld als er een script nodig is. Zet de reden in de beoordelingszin (`tech__note`).
 - **Zone op de kaart** rekent de kit uit: gemak maal schade. Vanaf 20 is het direct oplossen, vanaf 12 snel, vanaf 6 inplannen, de rest rustig.
@@ -88,7 +88,7 @@ De **titel** is een uitkomst in gewone taal ("De verzendlijst van je nieuwsbrief
 
 ## Het stappenplan
 
-- Voeg punten met **dezelfde oorzaak** samen tot Ã©Ã©n klus, bijvoorbeeld drie beheerpagina's die dezelfde inlogfout hebben.
+- Voeg punten met **dezelfde oorzaak** samen tot één klus, bijvoorbeeld drie beheerpagina's die dezelfde inlogfout hebben.
 - Kolommen:
   - **Vandaag:** kritiek en hoog.
   - **Deze week:** middel, plus alles wat minder dan een uur werk is.
@@ -111,7 +111,7 @@ De **titel** is een uitkomst in gewone taal ("De verzendlijst van je nieuwsbrief
 
 | Haak | Betekenis |
 |---|---|
-| `details.finding[data-finding]` | EÃ©n bevinding, met de kenmerken `data-n`, `data-ease`, `data-impact`, `data-sev` en `data-status` (`bevestigd` of `vermoedelijk`) |
+| `details.finding[data-finding]` | Eén bevinding, met de kenmerken `data-n`, `data-ease`, `data-impact`, `data-sev` en `data-status` (`bevestigd` of `vermoedelijk`) |
 | `.finding__title`, `.where`, `[data-lede]` | Titel, plek en korte uitleg, gelezen door het zijpaneel van de kaart |
 | `[data-matrix]` met `data-y-labels` en `data-x-labels` | De risicokaart. Vijf labels per as, gescheiden door een verticale streep |
 | `[data-preview]` met `[data-slot]` | Het zijpaneel naast de kaart |
@@ -140,15 +140,15 @@ Bronnen:
   exact over.
 - GIDS.md: de regels voor taal, beoordeling, stappenplan en privacy.
 
-Lever Ã©Ã©n bestand op: rapport.src.html, gebaseerd op voorbeeld.html, met:
+Lever één bestand op: rapport.src.html, gebaseerd op voorbeeld.html, met:
 1. Een eindoordeel van maximaal acht woorden in de h1, met drie korte zinnen
    eronder.
 2. Per bevinding een details.finding met de juiste data-n, data-ease,
    data-impact, data-sev en data-status. Volg de vuistregels uit GIDS.md.
    Nummer de bevindingen op urgentie.
-3. Per bevinding de drie vragen in gewone taal, met elk Ã©Ã©n tot drie zinnen.
+3. Per bevinding de drie vragen in gewone taal, met elk één tot drie zinnen.
    Het technische bewijs komt in .tech: verzoek, antwoord, oorzaak,
-   technische oplossing en Ã©Ã©n beoordelingszin.
+   technische oplossing en één beoordelingszin.
 4. Een stappenplan waarin punten met dezelfde oorzaak zijn samengevoegd tot
    klussen, verdeeld over Vandaag, Deze week en Deze maand.
 5. Wat goed ging, de grenzen van de test, een woordenlijst met een item voor
@@ -156,7 +156,7 @@ Lever Ã©Ã©n bestand op: rapport.src.html, gebaseerd op voorbeeld.html, met:
 6. Kloppende aantallen in de cijfers, de ernstbalk, de filters en de knoppen.
 
 Harde regels:
-- Nooit een em dash (â€”) en nooit emoji's.
+- Nooit een em dash (U+2014) en nooit emoji's.
 - Maskeer elk e-mailadres, elke naam en elk adres in het bewijs (es***@live.nl).
   Neem geen wachtwoorden, tokens of cookies op.
 - Geen vaktermen in titels. Elke vakterm in lopende tekst krijgt een
@@ -173,7 +173,7 @@ Geef daarna een lijst van wat je hebt samengevoegd of weggelaten, en waarom.
 
 ## Controlelijst voor je deelt
 
-- [ ] Geen em dash: `grep -c "â€”" rapport.html` geeft 0.
+- [ ] Geen em dash: `grep -c "$(printf '\342\200\224')" rapport.html` geeft 0.
 - [ ] Geen volledige e-mailadressen, namen of adressen in het bewijs, alleen gemaskeerde.
 - [ ] Geen bedrag voor de scan of een pakket: geen dollars, geen punten, geen tokens.
 - [ ] Elke `data-term` heeft een `id="woord-..."` in de woordenlijst.

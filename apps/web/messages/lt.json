@@ -245,6 +245,7 @@
       "lapsed": "Jūsų užklausa pakeisti adresą į {newEmail} nustojo galioti prieš ją užbaigiant. Jei pakeitimo vis dar reikia, paprašykite dar kartą žemiau.",
       "useAnother": "Naudoti kitą adresą",
       "newAddress": "Naujas prisijungimo adresas",
+      "newAddressPlaceholder": "vardas@imone.lt",
       "sendLink": "Siųsti patvirtinimo nuorodą",
       "rules": {
         "link": "Naujuoju adresu išsiunčiame nuorodą. Ją atidarę ir paspaudę „Patvirtinti“ įrodote, kad adresas jūsų. Nuoroda galioja {hours} val.",

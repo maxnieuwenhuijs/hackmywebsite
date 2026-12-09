@@ -245,6 +245,7 @@
       "lapsed": "Jūsu pieprasījums mainīt adresi uz {newEmail} zaudēja spēku, pirms tika pabeigts. Pieprasiet vēlreiz zemāk, ja maiņa joprojām vajadzīga.",
       "useAnother": "Izmantot citu adresi",
       "newAddress": "Jaunā pierakstīšanās adrese",
+      "newAddressPlaceholder": "vards@uznemums.lv",
       "sendLink": "Sūtīt apstiprinājuma saiti",
       "rules": {
         "link": "Mēs nosūtām saiti uz jauno adresi. Tās atvēršana un pogas Apstiprināt nospiešana pierāda, ka adrese ir jūsu. Saite darbojas {hours} stundas.",

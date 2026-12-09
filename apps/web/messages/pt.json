@@ -245,6 +245,7 @@
       "lapsed": "O seu pedido para alterar o endereço para {newEmail} caducou antes de ser concluído. Peça novamente abaixo se ainda precisar da alteração.",
       "useAnother": "Usar antes outro endereço",
       "newAddress": "Novo endereço de início de sessão",
+      "newAddressPlaceholder": "nome@empresa.pt",
       "sendLink": "Enviar ligação de confirmação",
       "rules": {
         "link": "Enviamos uma ligação para o novo endereço. Abri-la e carregar em Confirmar prova que o endereço é seu. A ligação funciona durante {hours} horas.",

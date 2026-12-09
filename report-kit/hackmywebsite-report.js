@@ -506,7 +506,7 @@
       let timer = 0;
       button.addEventListener('click', async () => {
         const ok = await copyText(pre.innerText);
-        label.textContent = ok ? 'Gekopieerd' : 'KopiÃ«ren lukt niet';
+        label.textContent = ok ? 'Gekopieerd' : 'Kopiëren lukt niet';
         button.classList.toggle('is-done', ok);
         clearTimeout(timer);
         timer = setTimeout(() => { label.textContent = 'Kopieer'; button.classList.remove('is-done'); }, 1800);

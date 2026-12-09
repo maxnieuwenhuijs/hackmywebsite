@@ -245,6 +245,7 @@
       "lapsed": "您将地址更改为 {newEmail} 的申请在完成前已失效。如果仍需更改，请在下方重新申请。",
       "useAnother": "改用其他地址",
       "newAddress": "新登录地址",
+      "newAddressPlaceholder": "name@company.cn",
       "sendLink": "发送确认链接",
       "rules": {
         "link": "我们会向新地址发送一个链接。打开它并按下“确认”即可证明该地址属于您。链接有效期为 {hours} 小时。",

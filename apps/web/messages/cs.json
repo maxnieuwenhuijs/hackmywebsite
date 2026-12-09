@@ -245,6 +245,7 @@
       "lapsed": "Vaše žádost o změnu adresy na {newEmail} propadla dřív, než byla dokončena. Pokud změnu stále potřebujete, požádejte níže znovu.",
       "useAnother": "Použít jinou adresu",
       "newAddress": "Nová přihlašovací adresa",
+      "newAddressPlaceholder": "jmeno@firma.cz",
       "sendLink": "Poslat potvrzovací odkaz",
       "rules": {
         "link": "Na novou adresu pošleme odkaz. Jeho otevřením a stisknutím Potvrdit prokážete, že adresa je vaše. Odkaz funguje {hours} hodin.",

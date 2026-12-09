@@ -245,6 +245,7 @@
       "lapsed": "Vaša zahteva za spremembo naslova na {newEmail} je potekla, preden je bila dokončana. Če spremembo še potrebujete, jo spodaj zahtevajte znova.",
       "useAnother": "Raje uporabi drug naslov",
       "newAddress": "Nov naslov za prijavo",
+      "newAddressPlaceholder": "ime@podjetje.si",
       "sendLink": "Pošlji povezavo za potrditev",
       "rules": {
         "link": "Na novi naslov pošljemo povezavo. Ko jo odprete in pritisnete Potrdi, dokažete, da je naslov vaš. Povezava deluje {hours} ur.",

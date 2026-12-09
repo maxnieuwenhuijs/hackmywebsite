@@ -245,6 +245,7 @@
       "lapsed": "Vaša žiadosť o zmenu adresy na {newEmail} prepadla skôr, než sa dokončila. Ak zmenu stále potrebujete, požiadajte znova nižšie.",
       "useAnother": "Použiť namiesto toho inú adresu",
       "newAddress": "Nová prihlasovacia adresa",
+      "newAddressPlaceholder": "meno@firma.sk",
       "sendLink": "Poslať potvrdzovací odkaz",
       "rules": {
         "link": "Na novú adresu pošleme odkaz. Jeho otvorením a stlačením Potvrdiť preukážete, že adresa je vaša. Odkaz funguje {hours} hodín.",

@@ -151,7 +151,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                   required
                   maxLength={190}
                   autoComplete="email"
-                  placeholder="name@company.com"
+                  placeholder={t("newAddressPlaceholder")}
                   className="mt-2 w-full rounded-[2px] border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-700"
                 />
                 <button type="submit" className={`${BTN_PRIMARY} mt-3 px-4 py-2.5 text-sm`}>
