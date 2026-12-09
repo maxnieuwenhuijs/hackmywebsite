@@ -1,6 +1,6 @@
 # Elite agents
 
-Status: 2026-12-09. The customer-facing checkbox is built; the real scan adapter still has to pass the
+Status: 2026-12-09. The customer-facing checkbox is built and deployed; the real scan adapter still has to pass the
 model through to the worker.
 
 ## What it does
@@ -33,4 +33,5 @@ those scopes are benchmarked on their own. Do not treat them as measured margins
   (`"why","reproduced"`), not failed to answer. The parser now repairs that; replaying the captured
   final report on a scan copy gave a passing gate with 47 verdicts. A fresh Ultra run must still confirm
   it end to end before an Elite run is sold.
-- The code and the `premium_agents` migration are not deployed to the live portal yet.
+- The code and the `premium_agents` migration are deployed (2026-12-09). The worker claim carries
+  `premium` and `requestedModel`; the real adapter still has to select the Ultra profile from it.
