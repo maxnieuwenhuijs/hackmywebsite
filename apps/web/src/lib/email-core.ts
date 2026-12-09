@@ -321,11 +321,18 @@ export function renderEmail(content: MailContent, brand: MailBrand, chrome: Mail
         : `<p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:${MUTED}">${escapeHtml(chrome.buttonHelp)}<br><span style="word-break:break-all;color:${BODY}">${escapeHtml(cta.href)}</span></p>`)
     : "";
 
-  // The logo of the site: the mark of the favicon next to the name. The name is text, so it still shows
-  // when a mail client holds back images. Georgia stands in for the title font, which mail cannot load;
-  // ".ai" is blue and italic, as on the site.
+  // The logo of the site: the mark of src/components/logo.tsx next to the name. The name is text, so it
+  // still shows when a mail client holds back images. Georgia stands in for the title font, which mail
+  // cannot load; ".ai" is blue and italic, as on the site.
+  // public/email/mark.png (112 px, shown at 28) is the same drawing at the size the site gives it next to
+  // a 20 px name, on the background colour of this header, so no box shows around it. The space to its
+  // right is inside the image, which is why the cell has only 2px of padding. Made with sharp from:
+  //   <svg width="112" height="112" viewBox="0 -3.87 31.73 31.73"><rect x="0" y="-3.87" width="31.73"
+  //   height="31.73" fill="#f8fafc"/><g fill="none" stroke-width="1.75" stroke-linecap="round"
+  //   stroke-linejoin="round"><path d="M4 7l6.5 5L4 17" stroke="#0f172a"/><path d="M13 17h7"
+  //   stroke="#2563eb"/></g></svg>
   const markHtml = brand.logoUrl
-    ? `<td style="padding:0 10px 0 0;vertical-align:middle"><img src="${escapeHtml(brand.logoUrl)}" width="28" height="28" alt="" style="display:block;width:28px;height:28px;border:0;outline:none;text-decoration:none"></td>`
+    ? `<td style="padding:0 2px 0 0;vertical-align:middle"><img src="${escapeHtml(brand.logoUrl)}" width="28" height="28" alt="" style="display:block;width:28px;height:28px;border:0;outline:none;text-decoration:none"></td>`
     : "";
   const logoHtml =
     `<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>` +
