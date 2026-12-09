@@ -377,15 +377,38 @@ function appendDossier(dir, texts, meta = {}) {
   if (rows.length) fs.appendFileSync(path.join(dir, 'dossier.jsonl'), rows.map((row) => JSON.stringify(row)).join('\n') + '\n', 'utf8');
   return readDossier(dir).length;
 }
-function parseJson(text) {
+/**
+ * Repair the common JSON mistakes a model makes in a long report: a property name followed
+ * by a comma instead of a value (`"why","reproduced":...`), a missing colon before a
+ * string, and a trailing comma. Duplicate keys are legal to JSON.parse (last one wins).
+ * Everything else is left untouched; a repair that cannot parse still returns null.
+ */
+export function repairJsonText(text) {
+  return String(text || '')
+    .trim()
+    .replace(/,\s*([}\]])/g, '$1')
+    .replace(/,(\s*)("(?:why|reproduced|title|summary|endpoint|vector|proofLevel|status|severity|findingId|verdict|agent|reason)")\s*,(?=\s*")/g, ',$1$2:"",')
+    .replace(/([",{]\s*)("(?:why|reproduced|title|summary|endpoint|vector|proofLevel|status|severity|findingId|verdict|agent|reason)")\s+(?=")/g, '$1$2:');
+}
+
+export function parseJson(text) {
   const blocks = [...String(text || '').matchAll(/```(?:json)?\s*\n([\s\S]*?)```/g)].map((m) => m[1]);
   for (const b of blocks.reverse()) {
+    // Explorer agents return `.findings`; the Overseer returns `.overseer.verdicts` and
+    // usually no findings at all. A gate report is valid on its own.
+    const acceptable = (o) => o && (Array.isArray(o.findings) || (o.overseer && Array.isArray(o.overseer.verdicts)));
     try {
       const o = JSON.parse(b);
-      // Explorer agents return `.findings`; the Overseer returns `.overseer.verdicts` and
-      // usually no findings at all. A gate report is valid on its own.
-      if (o && (Array.isArray(o.findings) || (o.overseer && Array.isArray(o.overseer.verdicts)))) return o;
-    } catch {}
+      if (acceptable(o)) return o;
+    } catch {
+      try {
+        const repaired = JSON.parse(repairJsonText(b));
+        if (acceptable(repaired)) {
+          console.error('[swarm] repaired an invalid agent JSON report');
+          return repaired;
+        }
+      } catch {}
+    }
   }
   return null;
 }

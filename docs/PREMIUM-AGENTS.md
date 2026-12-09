@@ -27,10 +27,10 @@ those scopes are benchmarked on their own. Do not treat them as measured margins
 
 ## Still open
 
-- The final Overseer pass failed in the Ultra benchmark ("terminated: no report produced"). The 45
-  findings were proven by the mid-run pass, but a sellable report needs the final gate to succeed.
-  Fix that before charging a customer for an Elite run.
 - The real worker adapter must switch to the Ultra profile when `claim.premium` is true and report
   tokens/model back. The admin cost tool (`/admin/costs`) then shows the premium run's real margin.
-- An Elite run is limited by the wall-clock band of its price: Quick €349 and Pentest €1.390 fall in
-  the €250-€499 / €1.000-€4.999 bands; Deep €3.490 also in the top band.
+- The final Overseer gate failure was repaired on 2026-12-09: the model had written invalid JSON
+  (`"why","reproduced"`), not failed to answer. The parser now repairs that; replaying the captured
+  final report on a scan copy gave a passing gate with 47 verdicts. A fresh Ultra run must still confirm
+  it end to end before an Elite run is sold.
+- The code and the `premium_agents` migration are not deployed to the live portal yet.
