@@ -664,13 +664,13 @@ const dossierBody = dossierEntries.length
     const quoteStyle = important
       ? 'margin:0 0 6px;line-height:1.65;color:#991B1B;text-decoration:underline;text-decoration-color:#FCA5A5;text-decoration-thickness:2px;text-underline-offset:3px'
       : 'margin:0 0 6px;line-height:1.65';
-    return `<blockquote data-important="${important ? 'true' : 'false'}" style="margin:0;padding:14px 18px;border-left:4px solid ${important ? '#DC2626' : visual.border};background:${important ? '#FEF2F2' : visual.background};border:1px solid ${important ? '#FECACA' : 'var(--line)'};border-radius:2px">
+    return `<blockquote data-important="${important ? 'true' : 'false'}" style="margin:0;padding:14px 18px;border-left:4px solid ${important ? '#DC2626' : visual.border};background:${important ? '#FEF2F2' : visual.background};border:1px solid ${important ? '#FECACA' : 'var(--line)'};border-radius:2px;color:#0F172A">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px">
         <span style="display:inline-flex;align-items:center;gap:6px;color:${visual.color};font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${important ? '#EF4444' : visual.border}"></span>${esc(agentNames[entry.from] || entry.from)}</span>
         ${important ? '<span style="display:inline-flex;align-items:center;gap:4px;border:1px solid #FCA5A5;background:#FEE2E2;color:#991B1B;padding:2px 7px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:.08em">! WAARSCHUWING</span>' : ''}
       </div>
       <p style="${quoteStyle}">"${esc(mask(entry.text))}"</p>
-      <footer style="color:var(--muted);font-size:12px">${esc(agentNames[entry.from] || entry.from)} · ${esc(entry.source)}</footer>
+      <footer style="color:#526173;font-size:12px">${esc(agentNames[entry.from] || entry.from)} · ${esc(entry.source)}</footer>
     </blockquote>`;
   }).join('')}</div>`
   : `<div style="display:grid;gap:10px">${narrativeLines.map((line) => `<p style="margin:0;line-height:1.7">${esc(line)}</p>`).join('')}</div><p style="margin:16px 0 0;color:var(--muted);font-size:12px">${esc(dossierCopy.summary)}</p>`;
@@ -750,7 +750,7 @@ const adviceText = advice ? {
 const adviceSection = adviceText ? `
   <section class="section" id="advies" aria-labelledby="advies-titel" style="padding-top:0">
     <div class="wrap">
-      <div data-reveal style="border:1px solid #DCE3EC;border-left:4px solid #0056D2;background:#F8FAFC;padding:26px 28px">
+      <div data-reveal style="border:1px solid #DCE3EC;border-left:4px solid #0056D2;background:#F8FAFC;padding:26px 28px;color:#0F172A">
         <p class="eyebrow" style="color:#0056D2">${esc(adviceCopy.eyebrow)}</p>
         <h2 id="advies-titel" style="margin:8px 0 10px;font-size:26px;line-height:1.2">${esc(adviceCopy.title)}</h2>
         <p style="margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.4">${esc(adviceText.headline)}</p>
