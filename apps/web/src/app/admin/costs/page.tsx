@@ -19,7 +19,10 @@ import {
   tokenCostUsd,
   usdToEurCents,
 } from "@/lib/ai-costs";
-import { CARD, LINK, PageHeader, Stat, StatusChip, TABLE_HEAD, humanize, runTone, utc } from "@/components/admin/ui";
+import { CARD, HelpLine, LINK, PageHeader, Stat, StatusChip, TABLE_HEAD, humanize, runTone, utc } from "@/components/admin/ui";
+import { codeLabel, rich } from "@/components/admin/i18n";
+import { Icon } from "@/components/icon";
+import { getT } from "@/i18n/server";
 import { CostCalculator } from "./calculator";
 
 export const dynamic = "force-dynamic";
@@ -72,7 +75,15 @@ function factorTone(factor: number | null): string {
 
 export default async function AdminCostsPage() {
   await requireAdmin();
+  const t = await getT("admin.costs");
+  const tc = await getT("admin.common");
+  const te = await getT("admin.enums");
   const configuredRate = aiUsdEurRate();
+  const noAddress = tc("noAddress");
+  const band = { min: String(TARGET_FACTOR_MIN), max: String(TARGET_FACTOR_MAX) };
+  // A factor that cannot be computed reads "n/a" in English, as formatFactor wrote it, and in words per language.
+  const factorText = (factor: number | null) => (factor === null || !Number.isFinite(factor) ? tc("notAvailable") : formatFactor(factor));
+  const quick = PACKAGES.find((entry) => entry.tier === "RECON") ?? PACKAGES[0];
 
   const runs = await prisma.run.findMany({
     orderBy: { createdAt: "desc" },
@@ -108,7 +119,7 @@ export default async function AdminCostsPage() {
       status: run.status,
       createdAt: run.createdAt,
       finishedAt: run.finishedAt,
-      customer: run.user.email || "no address",
+      customer: run.user.email || noAddress,
       budgetCents: run.customerBudgetCents,
       internalCostCents: run.internalCostCents,
       chargedCents: run.chargedCents,
@@ -178,43 +189,65 @@ export default async function AdminCostsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Operations"
-        title="What a run costs, and what is left."
-        lead="Token counts and the API cost the worker reports, next to what the customer paid. Provider prices are in USD, the portal sells in EUR; the conversion is shown on every block. The 10x-12.5x band is the markup guardrail."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        lead={
+          <>
+            <span className="block">{t("lead.tokens")}</span>
+            <span className="block">{t("lead.currency")}</span>
+            <span className="block">{t("lead.band", band)}</span>
+          </>
+        }
       />
 
       {tokenRows.length === 0 ? (
-        <div className="mt-6 rounded-[2px] border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
-          No run has reported token usage yet. The page shows the metered internal cost as a fallback (marked
-          <span className="mx-1 font-mono text-xs">metered</span>); connect the real scan adapter and report
-          <span className="mx-1 font-mono text-xs">tokens</span> + <span className="font-mono text-xs">model</span> per
-          progress or completion to fill this in.
+        <div className="mt-6 flex items-start gap-3 rounded-[2px] border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          <Icon name="warning" size={18} className="mt-0.5 shrink-0 text-amber-700" />
+          <div>
+            <p>{t("noTokens.title")}</p>
+            <p>{rich(t, "noTokens.fallback", { metered: <span className="font-mono text-xs">{t("runs.meteredWord")}</span> })}</p>
+            <p>
+              {/* tokens and model are the field names of the worker report: code, the same in every language. */}
+              {rich(t, "noTokens.fill", {
+                tokens: <span className="font-mono text-xs">tokens</span>,
+                model: <span className="font-mono text-xs">model</span>,
+              })}
+            </p>
+          </div>
         </div>
       ) : null}
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat
-          label="Provider cost (USD)"
+          label={t("stats.usd")}
+          id="Provider cost (USD)"
           value={totalUsdCents ? formatUsdCents(totalUsdCents) : formatUsdCents(0)}
-          note={`${tokenRows.length} run${tokenRows.length === 1 ? "" : "s"} with token data`}
+          note={t("stats.usdNote", { count: tokenRows.length })}
           icon="savings"
         />
         <Stat
-          label="Provider cost (EUR)"
+          label={t("stats.eur")}
+          id="Provider cost (EUR)"
           value={formatEur(totalEurCents)}
-          note={`At the rate frozen per run; current setting ${configuredRate.toFixed(2)}`}
+          note={t("stats.eurNote", { rate: configuredRate.toFixed(2) })}
           icon="euro_symbol"
         />
         <Stat
-          label="Charged to customers"
+          label={t("stats.charged")}
+          id="Charged to customers"
           value={formatEur(totalChargedCents)}
-          note={tokenRows.length ? `Weighted factor ${formatFactor(weightedFactor)}` : "No token data yet"}
+          note={tokenRows.length ? t("stats.chargedNote", { factor: factorText(weightedFactor) }) : t("stats.noTokens")}
           icon="payments"
         />
         <Stat
-          label="Gross margin"
+          label={t("stats.margin")}
+          id="Gross margin"
           value={formatEur(totalMarginCents)}
-          note={totalChargedCents > 0 ? `${(((totalChargedCents - totalEurCents) / totalChargedCents) * 100).toFixed(1)}% of charged` : "n/a"}
+          note={
+            totalChargedCents > 0
+              ? t("stats.marginNote", { pct: (((totalChargedCents - totalEurCents) / totalChargedCents) * 100).toFixed(1) })
+              : tc("notAvailable")
+          }
           icon="trending_up"
         />
       </section>
@@ -222,14 +255,13 @@ export default async function AdminCostsPage() {
       <section className={`mt-6 p-5 ${CARD}`}>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Price calculator</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
-              Uses the published OrcaRouter price of the selected model. A scan price of €249 is the Quick scan; the
-              table below compares it with the cost of the token counts you enter.
-            </p>
+            <h2 className="text-sm font-semibold text-slate-900">{t("calculator.heading")}</h2>
+            <HelpLine className="mt-1">
+              {t("calculator.source")} {t("calculator.compare", { price: formatEur(quick.priceCents), name: quick.name })}
+            </HelpLine>
           </div>
           <Link className={`${LINK} text-sm`} href="https://www.orcarouter.ai/nl/models/orca/orcacyber-ultra-1.0" target="_blank" rel="noreferrer">
-            OrcaCyber Ultra prices
+            {t("calculator.link")}
           </Link>
         </div>
         <div className="mt-5">
@@ -244,22 +276,22 @@ export default async function AdminCostsPage() {
 
       <section className={`mt-6 overflow-hidden ${CARD}`}>
         <div className="border-b border-slate-200 px-5 py-4">
-          <h2 className="text-sm font-semibold text-slate-900">Price versus cost per package</h2>
-          <p className="mt-1 text-xs leading-5 text-slate-500">
-            Median API cost of runs with token data, per package. A run below the 10x line is sold too cheaply.
-          </p>
+          <h2 className="text-sm font-semibold text-slate-900">{t("packages.heading")}</h2>
+          <HelpLine className="mt-1">
+            {t("packages.median")} {t("packages.cheap", { min: band.min })}
+          </HelpLine>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className={TABLE_HEAD}>
               <tr>
-                <th className="px-5 py-3">Package</th>
-                <th className="px-5 py-3">Current price</th>
-                <th className="px-5 py-3">Runs with data</th>
-                <th className="px-5 py-3">Median API cost (EUR)</th>
-                <th className="px-5 py-3">Factor</th>
-                <th className="px-5 py-3">Price at 10x</th>
-                <th className="px-5 py-3">Price at 12.5x</th>
+                <th className="px-5 py-3">{t("packages.package")}</th>
+                <th className="px-5 py-3">{t("packages.price")}</th>
+                <th className="px-5 py-3">{t("packages.runs")}</th>
+                <th className="px-5 py-3">{t("packages.cost")}</th>
+                <th className="px-5 py-3">{t("packages.factor")}</th>
+                <th className="px-5 py-3">{t("packages.priceAt", { factor: band.min })}</th>
+                <th className="px-5 py-3">{t("packages.priceAt", { factor: band.max })}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -272,11 +304,11 @@ export default async function AdminCostsPage() {
                   <td className="px-5 py-3 font-mono text-slate-700">{formatEur(row.priceCents)}</td>
                   <td className="px-5 py-3 text-slate-600">{row.runs}</td>
                   <td className="px-5 py-3 font-mono text-slate-700">
-                    {row.costMedianCents === null ? "no token data" : formatEur(row.costMedianCents)}
+                    {row.costMedianCents === null ? t("packages.noData") : formatEur(row.costMedianCents)}
                   </td>
-                  <td className={`px-5 py-3 font-mono ${factorTone(row.factor)}`}>{formatFactor(row.factor)}</td>
-                  <td className="px-5 py-3 font-mono text-slate-700">{row.atTen === null ? "—" : formatEur(row.atTen)}</td>
-                  <td className="px-5 py-3 font-mono text-slate-700">{row.atTwelve === null ? "—" : formatEur(row.atTwelve)}</td>
+                  <td className={`px-5 py-3 font-mono ${factorTone(row.factor)}`}>{factorText(row.factor)}</td>
+                  <td className="px-5 py-3 font-mono text-slate-700">{row.atTen === null ? tc("notAvailable") : formatEur(row.atTen)}</td>
+                  <td className="px-5 py-3 font-mono text-slate-700">{row.atTwelve === null ? tc("notAvailable") : formatEur(row.atTwelve)}</td>
                 </tr>
               ))}
             </tbody>
@@ -287,42 +319,43 @@ export default async function AdminCostsPage() {
       <section className={`mt-6 overflow-hidden ${CARD}`}>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Runs</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
-              Newest 200. {totalInput.toLocaleString("en-GB")} input, {totalOutput.toLocaleString("en-GB")} output and{" "}
-              {totalCache.toLocaleString("en-GB")} cache-read tokens in the runs with data.
-            </p>
+            <h2 className="text-sm font-semibold text-slate-900">{t("runs.heading")}</h2>
+            <HelpLine className="mt-1">
+              {t("runs.newest")}{" "}
+              {t("runs.tokens", {
+                input: totalInput.toLocaleString("en-GB"),
+                output: totalOutput.toLocaleString("en-GB"),
+                cache: totalCache.toLocaleString("en-GB"),
+              })}
+            </HelpLine>
           </div>
           <p className="text-xs text-slate-500">
-            Band:{" "}
-            <span className="font-mono">
-              {TARGET_FACTOR_MIN}x–{TARGET_FACTOR_MAX}x
-            </span>
+            {t("runs.band")} <span className="font-mono">{t("runs.range", band)}</span>
           </p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1180px] text-left text-sm">
             <thead className={TABLE_HEAD}>
               <tr>
-                <th className="px-4 py-3">Created</th>
-                <th className="px-4 py-3">Customer</th>
-                <th className="px-4 py-3">Target</th>
-                <th className="px-4 py-3">Tier / status</th>
-                <th className="px-4 py-3">Model</th>
-                <th className="px-4 py-3">Tokens in / out / cache</th>
-                <th className="px-4 py-3">API cost USD</th>
-                <th className="px-4 py-3">API cost EUR</th>
-                <th className="px-4 py-3">Budget</th>
-                <th className="px-4 py-3">Charged</th>
-                <th className="px-4 py-3">Factor</th>
-                <th className="px-4 py-3">Margin</th>
+                <th className="px-4 py-3">{t("runs.created")}</th>
+                <th className="px-4 py-3">{t("runs.customer")}</th>
+                <th className="px-4 py-3">{t("runs.target")}</th>
+                <th className="px-4 py-3">{t("runs.tierStatus")}</th>
+                <th className="px-4 py-3">{t("runs.model")}</th>
+                <th className="px-4 py-3">{t("runs.tokensColumn")}</th>
+                <th className="px-4 py-3">{t("runs.usd")}</th>
+                <th className="px-4 py-3">{t("runs.eur")}</th>
+                <th className="px-4 py-3">{t("runs.budget")}</th>
+                <th className="px-4 py-3">{t("runs.charged")}</th>
+                <th className="px-4 py-3">{t("runs.factor")}</th>
+                <th className="px-4 py-3">{t("runs.margin")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {rows.length === 0 ? (
                 <tr>
                   <td className="px-4 py-10 text-sm text-slate-500" colSpan={12}>
-                    No runs yet.
+                    {t("runs.empty")}
                   </td>
                 </tr>
               ) : (
@@ -339,14 +372,14 @@ export default async function AdminCostsPage() {
                     <td className="px-4 py-3">
                       <p className="text-xs text-slate-600">{humanize(row.tier)}</p>
                       <div className="mt-1">
-                        <StatusChip tone={runTone(row.status)}>{humanize(row.status)}</StatusChip>
+                        <StatusChip tone={runTone(row.status)}>{codeLabel(te, "runStatus", row.status)}</StatusChip>
                       </div>
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-600">
                       {row.aiModel ? (
                         <span className="font-mono text-[11px]">{modelFor(row.aiModel)?.label ?? row.aiModel}</span>
                       ) : (
-                        <span className="text-slate-400">not reported</span>
+                        <span className="text-slate-400">{t("runs.notReported")}</span>
                       )}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-700">
@@ -356,21 +389,21 @@ export default async function AdminCostsPage() {
                           {row.cacheReadTokens.toLocaleString("en-GB")}
                         </span>
                       ) : (
-                        <span className="text-slate-400">not reported</span>
+                        <span className="text-slate-400">{t("runs.notReported")}</span>
                       )}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-700">
-                      {row.usdCents === null ? <span className="text-slate-400">—</span> : formatUsdCents(row.usdCents)}
+                      {row.usdCents === null ? <span className="text-slate-400">{tc("notAvailable")}</span> : formatUsdCents(row.usdCents)}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-700">
-                      {row.eurCents === null ? <span className="text-slate-400">—</span> : formatEur(row.eurCents)}
+                      {row.eurCents === null ? <span className="text-slate-400">{tc("notAvailable")}</span> : formatEur(row.eurCents)}
                       {!row.fromTokens && row.internalCostCents > 0 ? (
-                        <p className="mt-1 text-[10px] text-slate-400">metered {formatEur(row.internalCostCents)}</p>
+                        <p className="mt-1 text-[10px] text-slate-400">{t("runs.metered", { amount: formatEur(row.internalCostCents) })}</p>
                       ) : null}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-slate-700">{row.retest ? "free retest" : formatEur(row.budgetCents)}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-slate-700">{row.retest ? t("runs.freeRetest") : formatEur(row.budgetCents)}</td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-700">{formatEur(row.chargedCents)}</td>
-                    <td className={`px-4 py-3 font-mono text-xs ${factorTone(row.factor)}`}>{formatFactor(row.factor)}</td>
+                    <td className={`px-4 py-3 font-mono text-xs ${factorTone(row.factor)}`}>{factorText(row.factor)}</td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-700">
                       {formatEur(row.margin)}
                       {row.marginPct !== null ? <p className="mt-1 text-[10px] text-slate-400">{row.marginPct.toFixed(1)}%</p> : null}
@@ -381,9 +414,9 @@ export default async function AdminCostsPage() {
             </tbody>
           </table>
         </div>
-        <div className="border-t border-slate-200 px-5 py-3 text-xs text-slate-500">
-          Factor = charged / API cost (token-derived when available, otherwise the metered internal cost). Margin =
-          charged - API cost. A negative margin is a loss on that run.
+        <div className="space-y-1 border-t border-slate-200 px-5 py-3">
+          <HelpLine icon="functions">{t("runs.factorRule")}</HelpLine>
+          <HelpLine icon="functions">{t("runs.marginRule")}</HelpLine>
         </div>
       </section>
     </div>

@@ -3,6 +3,7 @@ import { OPEN_RUN_STATUSES, chargeCase, isOpenRun, isWorkingRun, stopLine, stopR
 import { parseStopReason } from "@/lib/assessments";
 import { prisma } from "@/lib/db";
 import { killRuns } from "@/lib/run-lifecycle";
+import type { Translate } from "@/i18n/translator";
 import { loadAuthorizationSnapshot } from "./data";
 
 // Containment as the abuse desk uses it (docs/ABUSE-RESPONSE.md step 5): the kill switch
@@ -176,9 +177,27 @@ export type HoldRow = Prisma.AbuseFlagGetPayload<{ select: typeof HOLD_FIELDS }>
   ticketReference: string | null;
   /** Open runs the hold stands in front of right now. */
   openRuns: number;
-  /** What the hold covers, in words. */
+  /** What the hold covers, in English words (kept for records). Pages show holdCovers() instead. */
   covers: string;
 };
+
+/**
+ * What a hold covers, in the reader's language. `t` is a translator of admin.holdCovers.
+ * An account that is being removed at this very moment can leave a run without its owner for one read.
+ */
+export function holdCovers(
+  t: Translate,
+  flag: { runId: string | null; userId: string | null; host: string | null; run: { host: string; user: { email: string | null } | null } | null; user: { email: string | null } | null },
+): string {
+  if (flag.runId) {
+    return flag.run
+      ? t("run", { runId: flag.runId, host: flag.run.host, email: flag.run.user?.email || t("noAddress") })
+      : t("runGone", { runId: flag.runId });
+  }
+  if (flag.userId) return flag.user?.email ? t("account", { email: flag.user.email }) : t("accountGone");
+  if (flag.host) return t("host", { host: bareHost(flag.host) });
+  return t("gone");
+}
 
 const present = (value: string | null): value is string => Boolean(value);
 

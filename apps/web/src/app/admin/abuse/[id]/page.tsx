@@ -1,32 +1,26 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Prisma } from "@prisma/client";
+import { getT } from "@/i18n/server";
+import type { Translate } from "@/i18n/translator";
 import { requireAdmin, staffCan } from "@/lib/authz";
 import {
   ABUSE_RESOLUTIONS,
-  CHANNEL_LABELS,
   CHARGE_CASES,
-  CHARGE_TEXT,
-  NATURE_LABELS,
-  RESOLUTION_LABELS,
   STOP_RESULT_TEXT,
   deadlineState,
   isOpenRun,
   isWorkingRun,
-  methodLabel,
   normalizeIp,
   normalizeTarget,
   parseUtcInput,
   readSnapshot,
   replyDrafts,
   retainUntil,
-  type AbuseChannel,
-  type AbuseNature,
-  type AbuseResolution,
   type StopResult,
 } from "@/lib/abuse";
 import { abuseEmail, abusePhone } from "@/lib/abuse-contact";
-import { parseStopReason, type StopKind } from "@/lib/assessments";
+import { parseStopReason } from "@/lib/assessments";
 import { prisma } from "@/lib/db";
 import { formatEur } from "@/lib/pricing";
 import { runHasReport } from "@/lib/report-bundle";
@@ -36,6 +30,7 @@ import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { Icon } from "@/components/icon";
 import { DeadlineClock } from "@/components/admin/deadline-clock";
 import { HoldDecision } from "@/components/admin/hold-forms";
+import { codeLabel, codeMessages, maybeT, rich } from "@/components/admin/i18n";
 import { CopyButton } from "@/components/admin/page-tools";
 import { RequestLogCard } from "@/components/admin/request-log-card";
 import {
@@ -43,9 +38,11 @@ import {
   ConfirmFields,
   FIELD_LABEL,
   FlashFromParams,
+  HelpLine,
   INPUT,
   LABEL,
   LINK,
+  MoreInfo,
   PageHeader,
   StatusChip,
   duration,
@@ -66,78 +63,66 @@ import {
   updateTicketAction,
 } from "../actions";
 import { placeHoldAction, stopAddressAction, stopRunAction, withdrawReportAction } from "../contain-actions";
-import { bareHost, listHolds, mustWaive, openRunsOnAddress } from "../containment";
-import { RUN_FACTS, findRuns, ticketTimeline, trafficAround } from "../data";
+import { bareHost, holdCovers, listHolds, mustWaive, openRunsOnAddress } from "../containment";
+import { RUN_FACTS, findRuns, reasonKey, ticketTimeline, trafficAround, type RunReason } from "../data";
 
 export const dynamic = "force-dynamic";
 
-const OK: Record<string, string> = {
-  created: "The ticket is open. Acknowledge the notice, then find the run.",
-  updated: "The facts were updated.",
-  unchanged: "Nothing changed.",
-  linked: "The run is linked and its authorization record is frozen on this ticket.",
-  "linked-gaps": "The run is linked, but its authorization record has gaps. Read them before you answer.",
-  unlinked: "The run was unlinked.",
-  acknowledged: "Marked as acknowledged. Send the acknowledgement from the abuse mailbox if you have not yet.",
-  "already-acknowledged": "This ticket was already acknowledged.",
-  "ip-quarantined": "The source address is quarantined: no new run starts from it. A run that is already on it is not stopped by this.",
-  "ip-already-quarantined": "The source address was already quarantined.",
-  "stop-address-none": "No open run is recorded on this address. Nothing was stopped.",
-  "hold-placed": "The hold is placed. Runs under it do not start until it is released.",
-  "hold-exists": "An open hold already covers exactly this. Nothing was added.",
-  "hold-decided": "That hold was already decided.",
-  closed: "The ticket is closed. It stays in the log for two years.",
-  "already-closed": "This ticket was already closed.",
-  reopened: "The ticket is open again.",
-  "report-withdrawn": "The report is withdrawn: its delivery codes, the sealed file and its record are deleted, and the customer was told why by notice and mail.",
-  "withdraw-none": "This run has no report to withdraw. Nothing was changed.",
-};
+// The texts are in the message files under admin.ticket. What staff send or store stays English:
+// the reply drafts, the "action taken" lines, the default reason of a quarantine and the audit rows.
 
-const ERROR: Record<string, string> = {
-  closed: "This ticket is closed. Reopen it to change it.",
-  date: "One of the times is not valid. Use UTC.",
-  ip: "The source IP is not a valid address.",
-  target: "The target is not a valid host name.",
-  run: "That run does not exist.",
-  confirm: "Tick the confirmation box first.",
-  "no-ip": "This ticket has no source IP. Add it under the notice first.",
-  "no-run": "No run is linked to this ticket. Find the run first.",
-  "stop-not-stopped": STOP_RESULT_TEXT["not-stopped"],
-  "stop-address-partial": 'The order did not take hold for every run on this address. Each run is listed under "Action taken" below. Look at the runs and order the stop again.',
-  "stop-unrecorded":
-    'The stop went through, but it could not be written on this ticket. The audit log of the run has it. Note the time and what was stopped under "Correct the facts".',
-  reason: "Write a reason of at least 10 characters. It goes into the audit log.",
-  "hold-scope": "Choose what the hold covers.",
-  "hold-target": "This ticket does not name what that hold needs. Link the run or add the target first.",
-  "hold-missing": "That hold does not exist.",
-  resolution: "Choose a resolution.",
-  note: "Write a closing note of at least 10 characters: what was answered, and what the sender replied.",
-  "no-record": "A ticket can only be closed as authorized when a run is linked and its authorization record is complete.",
-  "withdraw-unnotified": "The report is withdrawn, but the notice to the customer could not be written. Tell them from the abuse mailbox why the report is gone.",
-  "withdraw-unrecorded":
-    'The report is withdrawn and the customer was told, but it could not be written on this ticket. The audit log of the run has it. Note it under "Correct the facts".',
-};
+const OK_CODES = [
+  "created",
+  "updated",
+  "unchanged",
+  "linked",
+  "linked-gaps",
+  "unlinked",
+  "acknowledged",
+  "already-acknowledged",
+  "ip-quarantined",
+  "ip-already-quarantined",
+  "stop-address-none",
+  "hold-placed",
+  "hold-exists",
+  "hold-decided",
+  "closed",
+  "already-closed",
+  "reopened",
+  "report-withdrawn",
+  "withdraw-none",
+] as const;
+
+const ERROR_CODES = [
+  "closed",
+  "date",
+  "ip",
+  "target",
+  "run",
+  "confirm",
+  "no-ip",
+  "no-run",
+  "stop-address-partial",
+  "stop-unrecorded",
+  "reason",
+  "hold-scope",
+  "hold-target",
+  "hold-missing",
+  "resolution",
+  "note",
+  "no-record",
+  "withdraw-unnotified",
+  "withdraw-unrecorded",
+] as const;
 
 const STEPS = ["notice", "find", "record", "contain", "respond", "close", "timeline"];
-
-/** What kind of stop order a run carries, in words. */
-const ORDER_WORDS: Record<StopKind, string> = {
-  kill: "a stop by our team",
-  hold: "a pause for a review",
-  cancel: "a cancellation",
-  stall: "a restart because the worker showed no progress",
-  timeout: "the time limit",
-};
-
-const HOLD_STATUS: Record<string, string> = { released: "Released", rejected: "Rejected" };
-
-const runs = (count: number) => `${count} run${count === 1 ? "" : "s"}`;
 
 function Step({
   id,
   number,
   title,
   note,
+  more,
   flash,
   children,
 }: {
@@ -145,6 +130,8 @@ function Step({
   number: string;
   title: string;
   note?: React.ReactNode;
+  /** A longer explanation under the note, collapsed. */
+  more?: React.ReactNode;
   /** The result of the last action, when it belongs to this step. */
   flash?: React.ReactNode;
   children: React.ReactNode;
@@ -157,6 +144,7 @@ function Step({
           {title}
         </h2>
         {note ? <p className="mt-1 text-xs leading-5 text-slate-500">{note}</p> : null}
+        {more}
       </div>
       <div className="px-5 py-5">
         {flash}
@@ -175,9 +163,24 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-function pretty(value: unknown, max = 2500): string {
+function pretty(value: unknown, t: Translate, max = 2500): string {
   const text = JSON.stringify(value ?? null, null, 2) ?? "null";
-  return text.length > max ? `${text.slice(0, max)}\n... (shortened here, complete in the JSON export)` : text;
+  return text.length > max ? `${text.slice(0, max)}\n${t("record.shortened")}` : text;
+}
+
+/** Why a run is a candidate, in words. `t` is the translator of admin.ticket. */
+function reasonText(t: Translate, reason: RunReason): string {
+  return t(`find.reasons.${reason.code}`, { ip: reason.ip ?? "", host: reason.host ?? "", from: reason.from ?? "", until: reason.until ?? t("values.now") });
+}
+
+/** A ticket's resolution in words: a code we do not know shows as it is, a missing one as "not recorded". */
+function resolutionText(te: Translate, tc: Translate, value: string | null): string {
+  return value ? (maybeT(te, `abuseResolution.${value}`) ?? value) : tc("notRecorded");
+}
+
+/** How ownership was proven, in words. A method we do not know shows as it is (as methodLabel does). */
+function methodText(te: Translate, tc: Translate, method: string | null | undefined): string {
+  return method ? (maybeT(te, `abuseMethod.${method.toLowerCase()}`) ?? method) : tc("notRecorded");
 }
 
 const SUMMARY = `${BTN_SECONDARY} cursor-pointer list-none px-3 py-2 text-sm [&::-webkit-details-marker]:hidden`;
@@ -202,6 +205,10 @@ export default async function AbuseTicketPage({
   }>;
 }) {
   const admin = await requireAdmin();
+  const t = await getT("admin.ticket");
+  const tc = await getT("admin.common");
+  const te = await getT("admin.enums");
+  const th = await getT("admin.holdCovers");
   // Every role works the ticket itself; containment (stops, holds, quarantine, withdrawing a report) needs Ops (S3d).
   const can = staffCan(admin.role);
   const contain = can("run.kill");
@@ -218,28 +225,27 @@ export default async function AbuseTicketPage({
   // The sentence for the last action. A stop says what happened to the run and who pays.
   const charge = CHARGE_CASES.find((value) => value === query.charge) ?? null;
   // Only a combination the stop can really produce is put into words.
-  const chargeFor = (result: StopResult) => {
-    if (!charge) return "";
-    if (result === "cancelled") return charge === "none" ? ` ${CHARGE_TEXT.none}` : "";
-    if (result === "ended" || result === "stop-requested" || result === "already-requested") return charge === "none" ? "" : ` ${CHARGE_TEXT[charge]}`;
-    return "";
+  const chargeFor = (result: StopResult): string | null => {
+    if (!charge) return null;
+    if (result === "cancelled") return charge === "none" ? codeLabel(te, "chargeCase", "none") : null;
+    if (result === "ended" || result === "stop-requested" || result === "already-requested") return charge === "none" ? null : codeLabel(te, "chargeCase", charge);
+    return null;
   };
   const counted = /^\d{1,4}$/.test(query.n || "") ? Number(query.n) : null;
   const ok: Record<string, string> = {
-    ...OK,
+    ...codeMessages(t, "ok", OK_CODES),
     ...Object.fromEntries(
       (Object.keys(STOP_RESULT_TEXT) as StopResult[])
         .filter((result) => result !== "not-stopped")
-        .map((result) => [`stop-${result}`, `${STOP_RESULT_TEXT[result]}${chargeFor(result)}`]),
+        .map((result) => [`stop-${result}`, [codeLabel(te, "stopResult", result), chargeFor(result)].filter(Boolean).join(" ")]),
     ),
-    "stop-address": `The stop order covered ${counted === null ? "the runs" : runs(counted)} on this address. What happened to each one is listed under "Action taken" below.`,
-    "hold-released": `The hold is lifted.${counted === null ? "" : counted === 0 ? " No run went back in line." : ` ${runs(counted)} went back in line.`}`,
-    "hold-rejected": `The hold is rejected.${
-      counted === null ? "" : counted === 0 ? " No run was stopped." : ` ${runs(counted)} under it ${counted === 1 ? "was" : "were"} stopped at no charge to the customer.`
-    }`,
+    "stop-address": counted === null ? t("flash.stopAddressRuns") : t("flash.stopAddress", { count: counted }),
+    "hold-released": counted === null ? t("flash.holdReleased") : counted === 0 ? t("flash.holdReleasedNone") : t("flash.holdReleasedRuns", { count: counted }),
+    "hold-rejected": counted === null ? t("flash.holdRejected") : counted === 0 ? t("flash.holdRejectedNone") : t("flash.holdRejectedRuns", { count: counted }),
   };
+  const error: Record<string, string> = { ...codeMessages(t, "error", ERROR_CODES), "stop-not-stopped": codeLabel(te, "stopResult", "not-stopped") };
   const flashStep = query.step && STEPS.includes(query.step) ? query.step : null;
-  const flashAt = (step: string) => (flashStep === step ? <FlashFromParams params={query} ok={ok} error={ERROR} inStep /> : null);
+  const flashAt = (step: string) => (flashStep === step ? <FlashFromParams params={query} ok={ok} error={error} inStep /> : null);
 
   // Step 2, find the run. The form starts from what the notice says and can be adjusted.
   const searchIp = query.find ? normalizeIp(query.ip) : ticket.sourceIp;
@@ -296,9 +302,9 @@ export default async function AbuseTicketPage({
   const addressOrdered = addressRuns.every((run) => run.stopRequestedAt && parseStopReason(run.stopReason).kind === "kill");
   const stopDeadline = liveRun?.stopRequestedAt && runWorking ? new Date(liveRun.stopRequestedAt.getTime() + STOP_GRACE_MS) : null;
   const holdScopes = [
-    ...(liveRun && runOpen ? [{ value: "run", label: `This run only (${liveRun.host})` }] : []),
-    ...(ticket.userId ? [{ value: "customer", label: `Every run of ${liveRun?.user.email || snapshot?.account.email || "this customer"}` }] : []),
-    ...(targetHost ? [{ value: "host", label: `Every run against ${targetHost}, from any customer` }] : []),
+    ...(liveRun && runOpen ? [{ value: "run", label: t("holds.scopeRun", { host: liveRun.host }) }] : []),
+    ...(ticket.userId ? [{ value: "customer", label: t("holds.scopeCustomer", { email: liveRun?.user.email || snapshot?.account.email || t("values.thisCustomer") }) }] : []),
+    ...(targetHost ? [{ value: "host", label: t("holds.scopeHost", { host: targetHost }) }] : []),
   ];
 
   const drafts = replyDrafts({
@@ -310,26 +316,25 @@ export default async function AbuseTicketPage({
   });
   const ipQuarantined = ipState?.status === "QUARANTINED";
   const keepUntil = retainUntil(ticket.resolvedAt);
+  const resolution = resolutionText(te, tc, ticket.resolution);
+  const noEmail = t("values.noEmail");
+  const mono = (value: string) => <span className="font-mono">{value}</span>;
 
   return (
     <div>
       <Link className="inline-flex items-center gap-2 text-xs text-slate-500 hover:text-slate-900 print:hidden" href="/admin/abuse">
         <Icon name="arrow_back" size={15} />
-        Abuse desk
+        {t("back")}
       </Link>
       <div className="mt-3">
         <PageHeader
-          eyebrow="Abuse ticket"
+          eyebrow={t("eyebrow")}
           title={ticket.reference}
-          lead={
-            <>
-              {NATURE_LABELS[ticket.nature as AbuseNature] || humanize(ticket.nature)} reported by {ticket.sender}, received {utc(ticket.receivedAt)}.
-            </>
-          }
+          lead={t("lead", { nature: codeLabel(te, "abuseNature", ticket.nature), sender: ticket.sender, received: utc(ticket.receivedAt) })}
         >
           <Link href={`/admin/abuse/${ticket.id}/record`} className={`${BTN_SECONDARY} px-3 py-2 text-sm`}>
             <Icon name="description" size={16} />
-            Printable record
+            {t("printable")}
           </Link>
           <a href={`/admin/abuse/${ticket.id}/export`} className={`${BTN_SECONDARY} px-3 py-2 text-sm`}>
             <Icon name="download" size={16} />
@@ -338,157 +343,167 @@ export default async function AbuseTicketPage({
         </PageHeader>
       </div>
 
-      {flashStep ? null : <FlashFromParams params={query} ok={ok} error={ERROR} />}
+      {flashStep ? null : <FlashFromParams params={query} ok={ok} error={error} />}
 
       <section className={`mt-6 ${CARD} p-5`} data-deadline-tone={deadline.tone}>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className={`${LABEL} text-slate-500`}>Deadline</p>
+            <p className={`${LABEL} text-slate-500`}>{t("deadline.label")}</p>
             <p className="mt-2 flex items-center gap-2 text-2xl font-semibold tracking-tight text-slate-900">
               {closed ? (
-                `Closed ${utc(ticket.resolvedAt)}`
+                t("deadline.closed", { at: utc(ticket.resolvedAt, tc("notSet")) })
               ) : ticket.deadlineAt ? (
                 <>
                   <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${deadline.tone === "overdue" ? "bg-red-500" : deadline.tone === "urgent" ? "bg-amber-500" : "bg-emerald-500"}`} aria-hidden="true" />
                   <DeadlineClock deadline={ticket.deadlineAt.toISOString()} initialNow={now.toISOString()} />
                 </>
               ) : (
-                "No deadline stated"
+                t("deadline.none")
               )}
             </p>
             <p className="mt-1 text-xs text-slate-500">
               {closed
-                ? `Resolution: ${RESOLUTION_LABELS[ticket.resolution as AbuseResolution] || ticket.resolution || "not recorded"}. Closed by ${ticket.closedBy || "unknown"}.${keepUntil ? ` Keep until ${utcDate(keepUntil)}.` : ""}`
+                ? keepUntil
+                  ? t("deadline.closedKeep", { resolution, closedBy: ticket.closedBy || tc("unknown"), date: utcDate(keepUntil) })
+                  : t("deadline.closedLine", { resolution, closedBy: ticket.closedBy || tc("unknown") })
                 : ticket.deadlineAt
-                  ? `The notice must be answered by ${utc(ticket.deadlineAt)}.`
-                  : "Treat it as urgent and ask the sender for the exact deadline."}
+                  ? t("deadline.answerBy", { at: utc(ticket.deadlineAt) })
+                  : t("deadline.urgent")}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <StatusChip tone={ticket.firstResponseAt ? "good" : closed ? "neutral" : "wait"}>
-              {ticket.firstResponseAt ? `Acknowledged ${utc(ticket.firstResponseAt)}` : "Not acknowledged yet"}
+              {ticket.firstResponseAt ? t("chips.acknowledged", { at: utc(ticket.firstResponseAt) }) : t("chips.notAcknowledged")}
             </StatusChip>
-            <StatusChip tone={ticket.runId ? "good" : "wait"}>{ticket.runId ? "Run linked" : "Run not found yet"}</StatusChip>
-            {snapshot ? <StatusChip tone={snapshot.complete ? "good" : "bad"}>{snapshot.complete ? "Record complete" : "Record has gaps"}</StatusChip> : null}
+            <StatusChip tone={ticket.runId ? "good" : "wait"}>{ticket.runId ? t("chips.runLinked") : t("chips.runNotFound")}</StatusChip>
+            {snapshot ? <StatusChip tone={snapshot.complete ? "good" : "bad"}>{snapshot.complete ? t("chips.recordComplete") : t("chips.recordGaps")}</StatusChip> : null}
             {ticket.runStoppedAt ? (
-              <StatusChip tone="neutral">
-                {runOpen ? "Stop ordered" : "Run stopped"} {utc(ticket.runStoppedAt)}
-              </StatusChip>
+              <StatusChip tone="neutral">{runOpen ? t("chips.stopOrdered", { at: utc(ticket.runStoppedAt) }) : t("chips.runStopped", { at: utc(ticket.runStoppedAt) })}</StatusChip>
             ) : null}
-            {openHolds.length > 0 ? <StatusChip tone="wait">{openHolds.length === 1 ? "1 open hold" : `${openHolds.length} open holds`}</StatusChip> : null}
+            {openHolds.length > 0 ? <StatusChip tone="wait">{t("chips.openHolds", { count: openHolds.length })}</StatusChip> : null}
           </div>
         </div>
         {!closed ? (
-          <p className="mt-4 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500">
-            Our own targets: acknowledge within 1 hour of receipt
-            {ticket.firstResponseAt ? "" : ` (${duration(now.getTime() - ticket.receivedAt.getTime())} have passed)`}, stop the run within 1 hour of confirmation, answer with the evidence within 4 hours.
-          </p>
+          <div className="mt-4 border-t border-slate-100 pt-3">
+            <HelpLine icon="schedule">
+              {ticket.firstResponseAt ? t("deadline.targets") : t("deadline.targetsPassed", { elapsed: duration(now.getTime() - ticket.receivedAt.getTime(), tc) })}
+            </HelpLine>
+          </div>
         ) : null}
       </section>
 
-      <Step id="notice" number="01" title="The notice" note="What the sender told us. Correct a fact when the notice turns out to say something else.">
+      <Step id="notice" number="01" title={t("notice.title")} note={t("notice.note")}>
         <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <Fact label="Sender">{ticket.sender}</Fact>
-          <Fact label="Channel">{CHANNEL_LABELS[ticket.channel as AbuseChannel] || humanize(ticket.channel)}</Fact>
-          <Fact label="Their notice id">{ticket.providerNoticeId || "none"}</Fact>
-          <Fact label="Source IP">
-            <span className="font-mono">{ticket.sourceIp || "not stated"}</span>
+          <Fact label={t("fields.sender")}>{ticket.sender}</Fact>
+          <Fact label={t("fields.channel")}>{codeLabel(te, "abuseChannel", ticket.channel)}</Fact>
+          <Fact label={t("fields.noticeId")}>{ticket.providerNoticeId || tc("none")}</Fact>
+          <Fact label={t("fields.sourceIp")}>
+            <span className="font-mono">{ticket.sourceIp || t("values.notStated")}</span>
           </Fact>
-          <Fact label="Target">{ticket.target || "not stated"}</Fact>
-          <Fact label="Time of the traffic">{utc(ticket.occurredAt, "not stated")}</Fact>
-          <Fact label="Received">{utc(ticket.receivedAt)}</Fact>
-          <Fact label="Logged by">{ticket.createdBy}</Fact>
-          <Fact label="Evidence kept at">{ticket.evidenceRef || "nothing noted"}</Fact>
+          <Fact label={t("fields.target")}>{ticket.target || t("values.notStated")}</Fact>
+          <Fact label={t("fields.occurredAt")}>{utc(ticket.occurredAt, t("values.notStated"))}</Fact>
+          <Fact label={t("fields.received")}>{utc(ticket.receivedAt)}</Fact>
+          <Fact label={t("fields.loggedBy")}>{ticket.createdBy}</Fact>
+          <Fact label={t("fields.evidence")}>{ticket.evidenceRef || t("values.nothingNoted")}</Fact>
         </dl>
         {ticket.notes ? (
           <div className="mt-5">
-            <p className={`${LABEL} text-slate-500`}>Notes</p>
+            <p className={`${LABEL} text-slate-500`}>{t("fields.notes")}</p>
             <p className="mt-1 whitespace-pre-line text-sm leading-6 text-slate-700">{ticket.notes}</p>
           </div>
         ) : null}
         <div className="mt-5">
-          <p className={`${LABEL} text-slate-500`}>The notice, in full</p>
+          <p className={`${LABEL} text-slate-500`}>{t("notice.raw")}</p>
           {ticket.rawMessage ? (
             <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-[2px] border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-5 text-slate-800">{ticket.rawMessage}</pre>
           ) : (
-            <p className="mt-1 text-sm text-slate-500">The text of the notice was not pasted in.</p>
+            <p className="mt-1 text-sm text-slate-500">{t("notice.noRaw")}</p>
           )}
         </div>
         {!closed ? (
           <details className="mt-5 print:hidden">
-            <summary className={SUMMARY}>Correct the facts</summary>
+            <summary className={SUMMARY}>{t("notice.correct")}</summary>
             <form action={updateTicketAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
               <input type="hidden" name="id" value={ticket.id} />
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <label className="block">
-                  <span className={FIELD_LABEL}>Their notice id</span>
+                  <span className={FIELD_LABEL}>{t("fields.noticeId")}</span>
                   <input name="providerNoticeId" defaultValue={ticket.providerNoticeId || ""} maxLength={190} className={`${INPUT} mt-1.5`} />
                 </label>
                 <label className="block">
-                  <span className={FIELD_LABEL}>Deadline (UTC)</span>
+                  <span className={FIELD_LABEL}>{t("fields.deadlineUtc")}</span>
                   <input name="deadlineAt" type="datetime-local" defaultValue={utcInputValue(ticket.deadlineAt)} className={`${INPUT} mt-1.5`} />
                 </label>
                 <label className="block">
-                  <span className={FIELD_LABEL}>Time of the traffic (UTC)</span>
+                  <span className={FIELD_LABEL}>{t("fields.occurredAtUtc")}</span>
                   <input name="occurredAt" type="datetime-local" defaultValue={utcInputValue(ticket.occurredAt)} className={`${INPUT} mt-1.5`} />
                 </label>
                 <label className="block">
-                  <span className={FIELD_LABEL}>Source IP</span>
+                  <span className={FIELD_LABEL}>{t("fields.sourceIp")}</span>
                   <input name="sourceIp" defaultValue={ticket.sourceIp || ""} className={`${INPUT} mt-1.5 font-mono`} />
                 </label>
                 <label className="block">
-                  <span className={FIELD_LABEL}>Target</span>
+                  <span className={FIELD_LABEL}>{t("fields.target")}</span>
                   <input name="target" defaultValue={ticket.target || ""} className={`${INPUT} mt-1.5`} />
                 </label>
                 <label className="block">
-                  <span className={FIELD_LABEL}>Run stopped at (UTC)</span>
+                  <span className={FIELD_LABEL}>{t("fields.runStoppedAtUtc")}</span>
                   <input name="runStoppedAt" type="datetime-local" defaultValue={utcInputValue(ticket.runStoppedAt)} className={`${INPUT} mt-1.5`} />
                 </label>
                 <label className="block sm:col-span-2 lg:col-span-3">
-                  <span className={FIELD_LABEL}>Action taken</span>
-                  <textarea name="actionTaken" rows={2} maxLength={5000} defaultValue={ticket.actionTaken || ""} placeholder="What was stopped or changed, and when" className={`${INPUT} mt-1.5`} />
+                  <span className={FIELD_LABEL}>{t("fields.actionTaken")}</span>
+                  <textarea name="actionTaken" rows={2} maxLength={5000} defaultValue={ticket.actionTaken || ""} placeholder={t("notice.actionTakenHint")} className={`${INPUT} mt-1.5`} />
                 </label>
                 <label className="block sm:col-span-2 lg:col-span-3">
-                  <span className={FIELD_LABEL}>Evidence kept at</span>
-                  <input name="evidenceRef" defaultValue={ticket.evidenceRef || ""} maxLength={2000} placeholder="Where the log excerpt and the request sample are stored" className={`${INPUT} mt-1.5`} />
+                  <span className={FIELD_LABEL}>{t("fields.evidence")}</span>
+                  <input name="evidenceRef" defaultValue={ticket.evidenceRef || ""} maxLength={2000} placeholder={t("notice.evidenceHint")} className={`${INPUT} mt-1.5`} />
                 </label>
                 <label className="block sm:col-span-2 lg:col-span-3">
-                  <span className={FIELD_LABEL}>Notes</span>
+                  <span className={FIELD_LABEL}>{t("fields.notes")}</span>
                   <textarea name="notes" rows={3} maxLength={10000} defaultValue={ticket.notes || ""} className={`${INPUT} mt-1.5`} />
                 </label>
               </div>
               <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                Save
+                {tc("save")}
               </button>
             </form>
           </details>
         ) : null}
       </Step>
 
-      <Step
-        id="find"
-        number="02"
-        title="Find the run"
-        note="A source IP plus a time, the target host, or a run id. Only runs that were active at that time count, give or take the reporter's clock."
-        flash={flashAt("find")}
-      >
+      <Step id="find" number="02" title={t("find.title")} note={t("find.note")} flash={flashAt("find")}>
         {liveRun ? (
           <div className="rounded-[2px] border border-slate-200 p-4" data-linked-run={liveRun.id}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-sm font-medium text-slate-900">
-                  Linked run: {liveRun.host} <span className="font-mono text-xs text-slate-500">{liveRun.id}</span>
+                  {rich(t, "find.linked", { host: liveRun.host, id: <span className="font-mono text-xs text-slate-500">{liveRun.id}</span> })}
                 </p>
                 <p className="mt-1 text-xs leading-5 text-slate-500">
-                  {liveRun.user.email || "account without an address"}, {humanize(liveRun.tier)} tier, budget {formatEur(liveRun.customerBudgetCents)}. Started {utc(liveRun.startedAt, "not yet")}, finished{" "}
-                  {utc(liveRun.finishedAt, "not yet")}. Source {liveRun.egressIp || "not recorded"}
-                  {liveRun.worker ? `, worker ${liveRun.worker.name}` : ""}.
+                  {liveRun.worker
+                    ? t("find.linkedFactsWorker", {
+                        email: liveRun.user.email || noEmail,
+                        tier: humanize(liveRun.tier),
+                        budget: formatEur(liveRun.customerBudgetCents),
+                        started: utc(liveRun.startedAt, t("values.notYet")),
+                        finished: utc(liveRun.finishedAt, t("values.notYet")),
+                        source: liveRun.egressIp || tc("notRecorded"),
+                        worker: liveRun.worker.name,
+                      })
+                    : t("find.linkedFacts", {
+                        email: liveRun.user.email || noEmail,
+                        tier: humanize(liveRun.tier),
+                        budget: formatEur(liveRun.customerBudgetCents),
+                        started: utc(liveRun.startedAt, t("values.notYet")),
+                        finished: utc(liveRun.finishedAt, t("values.notYet")),
+                        source: liveRun.egressIp || tc("notRecorded"),
+                      })}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <StatusChip tone={runTone(liveRun.status)}>{humanize(liveRun.status)}</StatusChip>
+                <StatusChip tone={runTone(liveRun.status)}>{codeLabel(te, "runStatus", liveRun.status)}</StatusChip>
                 <Link className={`${LINK} text-sm`} href={`/admin/customers/${liveRun.userId}`}>
-                  Customer
+                  {t("find.customer")}
                 </Link>
               </div>
             </div>
@@ -496,15 +511,13 @@ export default async function AbuseTicketPage({
               <form action={unlinkRunAction} className="mt-3 print:hidden">
                 <input type="hidden" name="id" value={ticket.id} />
                 <button type="submit" className="text-xs text-slate-500 underline hover:text-slate-900">
-                  This is the wrong run, unlink it
+                  {t("find.unlink")}
                 </button>
               </form>
             ) : null}
           </div>
         ) : ticket.runId ? (
-          <p className="text-sm text-slate-700">
-            Run <span className="font-mono">{ticket.runId}</span> was linked and no longer exists. Its authorization record is kept below.
-          </p>
+          <p className="text-sm text-slate-700">{rich(t, "find.gone", { id: mono(ticket.runId) })}</p>
         ) : null}
         {ticket.runId ? <RequestLogCard ticketId={ticket.id} runId={ticket.runId} /> : null}
 
@@ -512,34 +525,34 @@ export default async function AbuseTicketPage({
           <form method="get" className={`${liveRun || ticket.runId ? "mt-5" : ""} grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto] print:hidden`}>
             <input type="hidden" name="find" value="1" />
             <label className="block">
-              <span className={FIELD_LABEL}>Source IP</span>
+              <span className={FIELD_LABEL}>{t("fields.sourceIp")}</span>
               <input name="ip" defaultValue={searchIp || ""} placeholder="203.0.113.10" className={`${INPUT} mt-1.5 font-mono`} />
             </label>
             <label className="block">
-              <span className={FIELD_LABEL}>At (UTC)</span>
+              <span className={FIELD_LABEL}>{t("find.at")}</span>
               <input name="at" type="datetime-local" defaultValue={utcInputValue(searchAt)} className={`${INPUT} mt-1.5`} />
             </label>
             <label className="block">
-              <span className={FIELD_LABEL}>Target host</span>
+              <span className={FIELD_LABEL}>{t("find.host")}</span>
               <input name="host" defaultValue={searchHost || ""} placeholder="shop.example.com" className={`${INPUT} mt-1.5`} />
             </label>
             <label className="block">
-              <span className={FIELD_LABEL}>Run id</span>
+              <span className={FIELD_LABEL}>{t("find.runId")}</span>
               <input name="run" defaultValue={searchRun || ""} className={`${INPUT} mt-1.5 font-mono`} />
             </label>
             <label className="block">
-              <span className={FIELD_LABEL}>Clock margin</span>
+              <span className={FIELD_LABEL}>{t("find.margin")}</span>
               <select name="tol" defaultValue={String(tolerance)} className={`${INPUT} mt-1.5`}>
-                <option value="5">5 min</option>
-                <option value="15">15 min</option>
-                <option value="60">1 hour</option>
-                <option value="240">4 hours</option>
+                <option value="5">{t("find.margin5")}</option>
+                <option value="15">{t("find.margin15")}</option>
+                <option value="60">{t("find.margin60")}</option>
+                <option value="240">{t("find.margin240")}</option>
               </select>
             </label>
             <div className="sm:col-span-2 lg:col-span-5">
               <button type="submit" className={`${BTN_SECONDARY} px-4 py-2 text-sm`}>
                 <Icon name="search" size={16} />
-                Search
+                {tc("search")}
               </button>
             </div>
           </form>
@@ -548,21 +561,17 @@ export default async function AbuseTicketPage({
         {!closed && (!ticket.runId || query.find) ? (
           <div className="mt-5" data-candidates={candidates.length}>
             {!hasClue ? (
-              <p className="text-sm text-slate-500">Enter a source IP, a target host or a run id to search.</p>
+              <p className="text-sm text-slate-500">{t("find.enterClue")}</p>
             ) : candidates.length === 0 ? (
               <div className="rounded-[2px] border border-slate-200 p-4 text-sm leading-6 text-slate-700">
-                <p className="font-medium text-slate-900">No run of ours matches.</p>
+                <p className="font-medium text-slate-900">{t("find.noMatch")}</p>
                 <p className="mt-1">
-                  {searchAt ? `No run was active within ${tolerance} minutes of ${utc(searchAt)} with these details.` : "No run matches these details."} Widen the clock margin, check the time zone of
-                  the notice, or search on the target alone.
+                  {searchAt ? t("find.noMatchAt", { minutes: String(tolerance), at: utc(searchAt) }) : t("find.noMatchAny")} {t("find.widen")}
                 </p>
                 {traffic ? (
-                  <p className="mt-1">
-                    The gateway counted {traffic.requests.toLocaleString("en-GB")} request{traffic.requests === 1 ? "" : "s"} from {searchIp} in that window ({traffic.samples} sample
-                    {traffic.samples === 1 ? "" : "s"}).
-                  </p>
+                  <p className="mt-1">{t("find.traffic", { requests: traffic.requests.toLocaleString("en-GB"), ip: searchIp ?? "", samples: traffic.samples })}</p>
                 ) : searchIp ? (
-                  <p className="mt-1">The gateway has no traffic samples for {searchIp} at all. If the address is not in one of our ranges, this was not our traffic.</p>
+                  <p className="mt-1">{t("find.noTraffic", { ip: searchIp })}</p>
                 ) : null}
               </div>
             ) : (
@@ -575,28 +584,33 @@ export default async function AbuseTicketPage({
                           {candidate.run.host} <span className="font-mono text-xs text-slate-500">{candidate.run.id}</span>
                         </p>
                         <p className="mt-1 text-xs leading-5 text-slate-500">
-                          {candidate.run.user.email || "account without an address"}, {humanize(candidate.run.tier)} tier. Started {utc(candidate.run.startedAt, "not yet")}, finished{" "}
-                          {utc(candidate.run.finishedAt, "not yet")}. Source {candidate.run.egressIp || "not recorded"}.
+                          {t("find.candidateFacts", {
+                            email: candidate.run.user.email || noEmail,
+                            tier: humanize(candidate.run.tier),
+                            started: utc(candidate.run.startedAt, t("values.notYet")),
+                            finished: utc(candidate.run.finishedAt, t("values.notYet")),
+                            source: candidate.run.egressIp || tc("notRecorded"),
+                          })}
                         </p>
                         <ul className="mt-2 space-y-1 text-xs leading-5 text-slate-700">
                           {candidate.reasons.map((reason) => (
-                            <li key={reason} className="flex gap-2">
+                            <li key={reasonKey(reason)} className="flex gap-2">
                               <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-700" />
-                              {reason}
+                              {reasonText(t, reason)}
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <StatusChip tone={runTone(candidate.run.status)}>{humanize(candidate.run.status)}</StatusChip>
+                        <StatusChip tone={runTone(candidate.run.status)}>{codeLabel(te, "runStatus", candidate.run.status)}</StatusChip>
                         {candidate.run.id === ticket.runId ? (
-                          <StatusChip tone="good">Linked</StatusChip>
+                          <StatusChip tone="good">{t("find.linkedChip")}</StatusChip>
                         ) : (
                           <form action={linkRunAction}>
                             <input type="hidden" name="id" value={ticket.id} />
                             <input type="hidden" name="runId" value={candidate.run.id} />
                             <button type="submit" className={`${BTN_PRIMARY} px-3 py-2 text-sm`}>
-                              Link this run
+                              {t("find.link")}
                             </button>
                           </form>
                         )}
@@ -610,79 +624,84 @@ export default async function AbuseTicketPage({
         ) : null}
       </Step>
 
-      <Step
-        id="record"
-        number="03"
-        title="Authorization record"
-        note="Frozen when the run was linked: the customer's authorization for this run and the ownership proof behind it. It does not change when the domain is verified again."
-        flash={flashAt("record")}
-      >
+      <Step id="record" number="03" title={t("record.title")} note={t("record.note")} flash={flashAt("record")}>
         {!snapshot ? (
-          <p className="text-sm leading-6 text-slate-700">
-            {ticket.runId
-              ? "A run is linked, but no record was frozen for it. Unlink the run and link it again to freeze the record. Until then, do not tell the sender that the traffic was authorized."
-              : "No run is linked, so there is no record. Without a record, do not tell the sender that the traffic was authorized. If the run cannot be found, the traffic may not be ours."}
-          </p>
+          <p className="text-sm leading-6 text-slate-700">{ticket.runId ? t("record.notFrozen") : t("record.noRun")}</p>
         ) : (
           <div data-record-complete={snapshot.complete ? "true" : "false"}>
             {snapshot.gaps.length > 0 ? (
               <div className="mb-5 rounded-[2px] border border-slate-200 p-4">
                 <p className="flex items-center gap-2 text-sm font-medium text-slate-900">
-                  <span className="h-2 w-2 rounded-full bg-red-500" aria-hidden="true" />
-                  The record does not cover this run completely
+                  <Icon name="warning" size={16} className="shrink-0 text-red-600" />
+                  {t("record.gapsTitle")}
                 </p>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-700">
                   {snapshot.gaps.map((gap) => (
                     <li key={gap}>{gap}</li>
                   ))}
                 </ul>
-                <p className="mt-2 text-xs leading-5 text-slate-500">Treat this as a real incident until proven otherwise: stop the run, escalate to legal, and do not claim authorization.</p>
+                <p className="mt-2 text-xs leading-5 text-slate-500">{t("record.gapsAdvice")}</p>
               </div>
             ) : null}
             <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              <Fact label="Account">{snapshot.account.email || "not recorded"}</Fact>
-              <Fact label="Target of the run">{snapshot.run.host}</Fact>
-              <Fact label="Scope">
-                {humanize(snapshot.run.tier)} tier, {snapshot.run.mode.toLowerCase()} mode, cap {formatEur(snapshot.run.customerBudgetCents)}
+              <Fact label={t("record.account")}>{snapshot.account.email || tc("notRecorded")}</Fact>
+              <Fact label={t("record.runTarget")}>{snapshot.run.host}</Fact>
+              <Fact label={t("record.scope")}>
+                {t("record.scopeValue", { tier: humanize(snapshot.run.tier), mode: snapshot.run.mode.toLowerCase(), cap: formatEur(snapshot.run.customerBudgetCents) })}
               </Fact>
-              <Fact label="Ownership proven by">{snapshot.ownership ? methodLabel(snapshot.ownership.method) : "nothing on file"}</Fact>
-              <Fact label="Proof recorded">{snapshot.ownership ? utc(new Date(snapshot.ownership.verifiedAt)) : "not on file"}</Fact>
-              <Fact label="Proof valid until">
-                {snapshot.ownership ? `${utc(new Date(snapshot.ownership.validUntil))}${snapshot.ownership.revokedAt ? ", revoked" : ""}` : "not on file"}
+              <Fact label={t("record.provenBy")}>{snapshot.ownership ? methodText(te, tc, snapshot.ownership.method) : t("values.nothingOnFile")}</Fact>
+              <Fact label={t("record.proofRecorded")}>{snapshot.ownership ? utc(new Date(snapshot.ownership.verifiedAt)) : t("values.notOnFile")}</Fact>
+              <Fact label={t("record.validUntil")}>
+                {snapshot.ownership
+                  ? snapshot.ownership.revokedAt
+                    ? t("record.validUntilRevoked", { at: utc(new Date(snapshot.ownership.validUntil)) })
+                    : utc(new Date(snapshot.ownership.validUntil))
+                  : t("values.notOnFile")}
               </Fact>
-              <Fact label="Customer authorized the run">{snapshot.authorization ? utc(new Date(snapshot.authorization.acceptedAt)) : "nothing on file"}</Fact>
-              <Fact label="Consent to tests that change data">{snapshot.authorization ? (snapshot.authorization.aggressive ? "Yes, explicit" : "No") : "not on file"}</Fact>
-              <Fact label="Scan window">
-                {utc(snapshot.run.startedAt ? new Date(snapshot.run.startedAt) : null, "not started")} to {utc(snapshot.run.finishedAt ? new Date(snapshot.run.finishedAt) : null, "not finished")}
+              <Fact label={t("record.authorized")}>{snapshot.authorization ? utc(new Date(snapshot.authorization.acceptedAt)) : t("values.nothingOnFile")}</Fact>
+              <Fact label={t("record.consent")}>
+                {snapshot.authorization ? (snapshot.authorization.aggressive ? t("record.consentYes") : tc("no")) : t("values.notOnFile")}
+              </Fact>
+              <Fact label={t("record.scanWindow")}>
+                {t("record.scanWindowValue", {
+                  from: utc(snapshot.run.startedAt ? new Date(snapshot.run.startedAt) : null, t("values.notStarted")),
+                  until: utc(snapshot.run.finishedAt ? new Date(snapshot.run.finishedAt) : null, t("values.notFinished")),
+                })}
               </Fact>
               {snapshot.run.scannerUserAgent ? (
-                <Fact label="User agent of the scanner">
+                <Fact label={t("record.userAgent")}>
                   <span className="font-mono text-xs">{snapshot.run.scannerUserAgent}</span>
                 </Fact>
               ) : null}
             </dl>
             {snapshot.authorization ? (
               <div className="mt-5">
-                <p className={`${LABEL} text-slate-500`}>What the customer agreed to (version {snapshot.authorization.statementVersion})</p>
+                <p className={`${LABEL} text-slate-500`}>{t("record.agreed", { version: String(snapshot.authorization.statementVersion) })}</p>
                 <p className="mt-1 whitespace-pre-line text-sm leading-6 text-slate-700">{snapshot.authorization.statement}</p>
               </div>
             ) : null}
             {snapshot.ownership ? (
               <details className="mt-5">
-                <summary className={`cursor-pointer ${LABEL} text-slate-500`}>Ownership evidence</summary>
-                <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-[2px] border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-5 text-slate-800">{pretty(snapshot.ownership.evidence)}</pre>
+                <summary className={`cursor-pointer ${LABEL} text-slate-500`}>{t("record.evidence")}</summary>
+                <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-[2px] border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-5 text-slate-800">
+                  {pretty(snapshot.ownership.evidence, t)}
+                </pre>
               </details>
             ) : null}
             <p className="mt-5 text-xs leading-5 text-slate-500">
-              Frozen {utc(new Date(snapshot.frozenAt))}.{" "}
-              <Link className={LINK} href={`/admin/abuse/${ticket.id}/record`}>
-                Open the printable record
-              </Link>{" "}
-              to attach it to the reply, or{" "}
-              <Link className={LINK} href={`/admin/abuse/${ticket.id}/record?redact=1`}>
-                the version without the customer&apos;s address
-              </Link>
-              .
+              {rich(t, "record.frozen", {
+                at: utc(new Date(snapshot.frozenAt)),
+                printable: (
+                  <Link className={LINK} href={`/admin/abuse/${ticket.id}/record`}>
+                    {t("record.printableLink")}
+                  </Link>
+                ),
+                redacted: (
+                  <Link className={LINK} href={`/admin/abuse/${ticket.id}/record?redact=1`}>
+                    {t("record.redactedLink")}
+                  </Link>
+                ),
+              })}
             </p>
           </div>
         )}
@@ -691,119 +710,126 @@ export default async function AbuseTicketPage({
       <Step
         id="contain"
         number="04"
-        title="Contain"
-        note="Stop what the notice is about. The time of the stop is written on this ticket, so it is in the reply and in the log. This ticket, the authorization record, the audit log and the traffic samples are always kept. What the scanner uploaded for a run that is stopped, or paused while it was being worked on, is removed, and the report of a finished run can be withdrawn below."
+        title={t("contain.title")}
+        note={t("contain.note")}
+        more={
+          <MoreInfo summary={t("contain.keptSummary")} className="mt-2">
+            <p>{t("contain.kept")}</p>
+            <p>{t("contain.removed")}</p>
+          </MoreInfo>
+        }
         flash={flashAt("contain")}
       >
         {contain ? null : (
           <p data-role-note className="mb-5 flex items-start gap-3 rounded-[2px] border border-slate-200 px-4 py-3 text-xs leading-5 text-slate-600 print:hidden">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
-            <span>
-              You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role: you see what was done here, and you log, link, answer and close the ticket. Stopping a run,
-              placing or deciding a hold, quarantining the address and withdrawing a report need the Ops role or higher.
-            </span>
+            <Icon name="lock" size={16} className="shrink-0 text-slate-400" />
+            <span>{t("contain.roleNote", { role: STAFF_ROLE_LABELS[admin.role] })}</span>
           </p>
         )}
         <div className="grid gap-5 lg:grid-cols-2">
           <div className="rounded-[2px] border border-slate-200 p-4" data-contain="run" data-run-open={runOpen ? "true" : "false"}>
-            <p className="text-sm font-medium text-slate-900">The run</p>
+            <p className="text-sm font-medium text-slate-900">{t("run.title")}</p>
             {!liveRun ? (
-              <p className="mt-1 text-sm leading-6 text-slate-700">
-                {ticket.runId ? "The linked run no longer exists. There is nothing to stop." : "No run is linked yet. Find the run first, in the step above."}
-              </p>
+              <p className="mt-1 text-sm leading-6 text-slate-700">{ticket.runId ? t("run.gone") : t("run.none")}</p>
             ) : (
               <>
                 <p className="mt-1 text-sm leading-6 text-slate-700">
-                  {liveRun.host} <span className="font-mono text-xs text-slate-500">{liveRun.id}</span> is {humanize(liveRun.status).toLowerCase()} now
-                  {liveRun.finishedAt ? `, ended ${utc(liveRun.finishedAt)}` : ""}.{" "}
+                  {liveRun.finishedAt
+                    ? rich(t, "run.stateEnded", {
+                        host: liveRun.host,
+                        id: <span className="font-mono text-xs text-slate-500">{liveRun.id}</span>,
+                        status: codeLabel(te, "runStatus", liveRun.status).toLowerCase(),
+                        ended: utc(liveRun.finishedAt),
+                      })
+                    : rich(t, "run.state", {
+                        host: liveRun.host,
+                        id: <span className="font-mono text-xs text-slate-500">{liveRun.id}</span>,
+                        status: codeLabel(te, "runStatus", liveRun.status).toLowerCase(),
+                      })}{" "}
                   <Link className={LINK} href={`/admin/runs/${liveRun.id}`}>
-                    Run file
+                    {t("run.file")}
                   </Link>
                 </p>
                 {stopOrder && liveRun.stopRequestedAt ? (
                   <p className="mt-2 text-sm leading-6 text-slate-700" data-stop-order={stopOrder.kind}>
-                    {runOpen ? "A stop was ordered" : "It was stopped on an order of"} {utc(liveRun.stopRequestedAt)} by {liveRun.stopActor || "the system"}: {ORDER_WORDS[stopOrder.kind]}.
-                    {stopDeadline ? ` The worker has until ${utc(stopDeadline)}. Then the portal ends the run itself.` : ""}
-                    {runOpen && stopOrder.kind === "kill" ? (stopOrder.waiveCharge ? " The customer is not charged." : " The customer pays for the work done until the stop.") : ""}
+                    {[
+                      runOpen
+                        ? t("run.orderOpen", { at: utc(liveRun.stopRequestedAt), actor: liveRun.stopActor || t("values.system"), kind: codeLabel(t, "orderKind", stopOrder.kind) })
+                        : t("run.orderDone", { at: utc(liveRun.stopRequestedAt), actor: liveRun.stopActor || t("values.system"), kind: codeLabel(t, "orderKind", stopOrder.kind) }),
+                      stopDeadline ? t("run.orderDeadline", { at: utc(stopDeadline) }) : null,
+                      runOpen && stopOrder.kind === "kill" ? (stopOrder.waiveCharge ? t("run.orderWaived") : t("run.orderMetered")) : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
                   </p>
                 ) : null}
                 {!runOpen ? (
-                  <p className="mt-2 text-sm leading-6 text-slate-700">The run has ended. There is nothing left to stop.</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-700">{t("run.ended")}</p>
                 ) : !runWorking ? (
                   <p className="mt-2 text-sm leading-6 text-slate-700" data-charge="none">
-                    It has not started. A stop cancels it at once and costs the customer nothing.
+                    {t("run.notStarted")}
                   </p>
                 ) : stopOrder?.kind === "kill" && (stopOrder.waiveCharge || !waive) ? null : (
                   <p className="mt-2 text-sm leading-6 text-slate-700" data-charge={waive ? "waived" : "metered"}>
-                    {stopOrder
-                      ? "An order from the abuse desk replaces that one and ends the run for good. The ten minutes of the first order keep running. "
-                      : "A stop tells the worker to end the run. It has ten minutes, then the portal ends the run itself. "}
-                    {waive
-                      ? "No valid authorization is on file for this run right now, so the stop costs the customer nothing."
-                      : "A valid authorization is on file, so the customer pays for the work done until the stop and the rest of the hold on the balance is released."}
+                    {[stopOrder ? t("run.replaces") : t("run.stopTells"), waive ? t("run.waive") : t("run.metered")].join(" ")}
                   </p>
                 )}
                 {contain && !closed && runOpen && !(runWorking && stopOrder?.kind === "kill" && (stopOrder.waiveCharge || !waive)) ? (
                   <details className="mt-3 print:hidden">
-                    <summary className={SUMMARY}>Stop this run</summary>
+                    <summary className={SUMMARY}>{t("run.stop")}</summary>
                     <form action={stopRunAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
                       <input type="hidden" name="id" value={ticket.id} />
-                      <ConfirmFields
-                        reasonHint="The owner of the target says the test was not ordered"
-                        confirmLabel={`Stop the run against ${liveRun.host}. A stopped run does not start again.`}
-                      />
+                      <ConfirmFields reasonHint={t("run.stopHint")} confirmLabel={t("run.stopConfirm", { host: liveRun.host })} />
                       <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                        Stop this run
+                        {t("run.stop")}
                       </button>
                     </form>
                   </details>
                 ) : null}
                 {!runOpen ? (
                   <div className="mt-4 break-words border-t border-slate-100 pt-3" data-report-state={reportStored ? "stored" : liveRun.bundle ? "held-back" : withdrawal ? "withdrawn" : "none"}>
-                    <p className={`${LABEL} text-slate-500`}>Its report</p>
+                    <p className={`${LABEL} text-slate-500`}>{t("report.title")}</p>
                     {reportStored && liveRun.bundle ? (
                       <>
-                        <p className="mt-1 text-sm leading-6 text-slate-700">
-                          The sealed report of this run is stored since {utc(liveRun.bundle.createdAt)}, and the customer can open it. When the authorization behind the run
-                          proves invalid, withdraw it: its delivery codes, the sealed file and its record are deleted for good, and the customer is told why.
-                        </p>
+                        <p className="mt-1 text-sm leading-6 text-slate-700">{t("report.stored", { at: utc(liveRun.bundle.createdAt) })}</p>
                         {!closed && can("report.withdraw") ? (
                           <details className="mt-3 print:hidden">
-                            <summary className={SUMMARY}>Withdraw the report</summary>
+                            <summary className={SUMMARY}>{t("report.withdraw")}</summary>
                             <form action={withdrawReportAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
                               <input type="hidden" name="id" value={ticket.id} />
                               <ConfirmFields
-                                reasonLabel="Why is the report withdrawn? The customer reads this."
-                                reasonHint="The owner of the site did not authorize this assessment"
+                                reasonLabel={t("report.reasonLabel")}
+                                reasonHint={t("report.reasonHint")}
                                 reasonMaxLength={500}
-                                confirmLabel={`Withdraw the report of the run against ${liveRun.host}. The customer can no longer open it, and this cannot be undone.`}
+                                confirmLabel={t("report.confirm", { host: liveRun.host })}
                               />
                               <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                                Withdraw the report
+                                {t("report.withdraw")}
                               </button>
                             </form>
                           </details>
                         ) : null}
                       </>
                     ) : liveRun.bundle ? (
-                      <p className="mt-1 text-sm leading-6 text-slate-700">
-                        This run did not end with a report, so the customer cannot open what the scanner uploaded for it. The runs job removes that file, so there is nothing to
-                        withdraw.
-                      </p>
+                      <p className="mt-1 text-sm leading-6 text-slate-700">{t("report.heldBack")}</p>
                     ) : withdrawal ? (
-                      <p className="mt-1 text-sm leading-6 text-slate-700">
-                        The report of this run was withdrawn {utc(withdrawal.createdAt)} by {withdrawal.actor}. Its delivery codes, the sealed file and its record are deleted.
-                      </p>
+                      <p className="mt-1 text-sm leading-6 text-slate-700">{t("report.withdrawn", { at: utc(withdrawal.createdAt), actor: withdrawal.actor })}</p>
                     ) : (
-                      <p className="mt-1 text-sm leading-6 text-slate-700">No report of this run is stored, so there is nothing to withdraw.</p>
+                      <p className="mt-1 text-sm leading-6 text-slate-700">{t("report.none")}</p>
                     )}
                     {liveRun.chargedCents > 0 ? (
-                      <p className="mt-2 text-xs leading-5 text-slate-500" data-refund-hint="true">
-                        This run was charged {formatEur(liveRun.chargedCents)}: when that was under an invalid authorization, refund it with a refund or a correction on{" "}
-                        <Link className={LINK} href={hrefWith("/admin/payments", { q: liveRun.user.email })}>
-                          the payments of {liveRun.user.email || "this customer"}
-                        </Link>
-                        .
+                      <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-slate-500" data-refund-hint="true">
+                        <Icon name="payments" size={15} className="mt-0.5 shrink-0 text-slate-400" />
+                        <span className="min-w-0">
+                          {rich(t, "report.refund", {
+                            amount: formatEur(liveRun.chargedCents),
+                            link: (
+                              <Link className={LINK} href={hrefWith("/admin/payments", { q: liveRun.user.email })}>
+                                {t("report.refundLink", { email: liveRun.user.email || t("values.thisCustomer") })}
+                              </Link>
+                            ),
+                          })}
+                        </span>
                       </p>
                     ) : null}
                   </div>
@@ -812,39 +838,39 @@ export default async function AbuseTicketPage({
             )}
           </div>
           <div className="rounded-[2px] border border-slate-200 p-4" data-contain="address">
-            <p className="text-sm font-medium text-slate-900">The source address</p>
+            <p className="text-sm font-medium text-slate-900">{t("address.title")}</p>
             {!ticket.sourceIp ? (
-              <p className="mt-1 text-sm leading-6 text-slate-700">The ticket has no source IP.</p>
+              <p className="mt-1 text-sm leading-6 text-slate-700">{t("address.none")}</p>
             ) : ipQuarantined ? (
               <p className="mt-1 text-sm leading-6 text-slate-700" data-ip-quarantined="true">
-                <span className="font-mono">{ticket.sourceIp}</span> is quarantined since {utc(ipState?.updatedAt)}: no new run starts from it.{" "}
-                <Link className={LINK} href="/admin/egress#addresses">
-                  Manage on the egress page
-                </Link>
-                .
+                {rich(t, "address.quarantined", {
+                  ip: mono(ticket.sourceIp),
+                  at: utc(ipState?.updatedAt, tc("notSet")),
+                  link: (
+                    <Link className={LINK} href="/admin/egress#addresses">
+                      {t("address.manage")}
+                    </Link>
+                  ),
+                })}
               </p>
             ) : closed ? (
-              <p className="mt-1 text-sm leading-6 text-slate-700">
-                <span className="font-mono">{ticket.sourceIp}</span> is in service.
-              </p>
+              <p className="mt-1 text-sm leading-6 text-slate-700">{rich(t, "address.inService", { ip: mono(ticket.sourceIp) })}</p>
             ) : (
               <>
-                <p className="mt-1 text-sm leading-6 text-slate-700">
-                  <span className="font-mono">{ticket.sourceIp}</span> is in service. Quarantine it when the notice is about the address itself, for example a blocklist entry: no new run
-                  then starts from it.
-                </p>
+                <p className="mt-1 text-sm leading-6 text-slate-700">{rich(t, "address.inServiceHint", { ip: mono(ticket.sourceIp) })}</p>
                 {can("egress.ip.quarantine") ? (
                   <details className="mt-3 print:hidden">
-                    <summary className={SUMMARY}>Quarantine this address</summary>
+                    <summary className={SUMMARY}>{t("address.quarantine")}</summary>
                     <form action={quarantineSourceIpAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
                       <input type="hidden" name="id" value={ticket.id} />
                       <ConfirmFields
-                        reasonHint="Provider asks us to stop using this address until the notice is closed"
+                        reasonHint={t("address.quarantineHint")}
+                        // Stored in the audit log and on the egress page: stays English.
                         defaultReason={`Abuse ticket ${ticket.reference}: `}
-                        confirmLabel={`Take ${ticket.sourceIp} out of service: no new run starts from it. A run that already uses it is not stopped by this.`}
+                        confirmLabel={t("address.quarantineConfirm", { ip: ticket.sourceIp })}
                       />
                       <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                        Quarantine
+                        {t("address.quarantineButton")}
                       </button>
                     </form>
                   </details>
@@ -853,9 +879,9 @@ export default async function AbuseTicketPage({
             )}
             {ticket.sourceIp ? (
               <div className="mt-4 border-t border-slate-100 pt-3" data-address-runs={addressRuns.length}>
-                <p className={`${LABEL} text-slate-500`}>Open runs recorded on this address</p>
+                <p className={`${LABEL} text-slate-500`}>{t("address.runs")}</p>
                 {addressRuns.length === 0 ? (
-                  <p className="mt-1 text-sm leading-6 text-slate-700">None right now.</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-700">{t("address.noRuns")}</p>
                 ) : (
                   <ul className="mt-2 space-y-2">
                     {addressRuns.map((run) => (
@@ -865,38 +891,33 @@ export default async function AbuseTicketPage({
                             {run.host}
                           </Link>{" "}
                           <span className="text-xs text-slate-500">
-                            {run.user.email || "account without an address"}
-                            {run.stopRequestedAt ? `, stop ordered ${utc(run.stopRequestedAt)}` : ""}
+                            {run.stopRequestedAt ? t("address.runStopOrdered", { email: run.user.email || noEmail, at: utc(run.stopRequestedAt) }) : run.user.email || noEmail}
                           </span>
                         </span>
-                        <StatusChip tone={runTone(run.status)}>{humanize(run.status)}</StatusChip>
+                        <StatusChip tone={runTone(run.status)}>{codeLabel(te, "runStatus", run.status)}</StatusChip>
                       </li>
                     ))}
                   </ul>
                 )}
-                {addressRuns.length > 0 && addressOrdered ? (
-                  <p className="mt-2 text-xs leading-5 text-slate-500">Every run on this address has a stop order from our team.</p>
-                ) : null}
+                {addressRuns.length > 0 && addressOrdered ? <p className="mt-2 text-xs leading-5 text-slate-500">{t("address.allOrdered")}</p> : null}
                 {contain && !closed && addressRuns.length > 0 && !addressOrdered ? (
-                  <p className="mt-2 text-xs leading-5 text-slate-500" data-quarantine-note="true">
-                    Quarantine keeps new runs off this address. It does not stop a run that is already on it: that is what the button below is for.
+                  <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-slate-500" data-quarantine-note="true">
+                    <Icon name="info" size={15} className="mt-0.5 shrink-0 text-slate-400" />
+                    <span className="min-w-0">{t("address.quarantineNote")}</span>
                   </p>
                 ) : null}
                 {contain && !closed && addressRuns.length > 0 && !addressOrdered ? (
                   <details className="mt-3 print:hidden">
-                    <summary className={SUMMARY}>Stop every run on this address</summary>
+                    <summary className={SUMMARY}>{t("address.stopAll")}</summary>
                     <form action={stopAddressAction} className="mt-3 rounded-[2px] border border-slate-200 p-4">
                       <input type="hidden" name="id" value={ticket.id} />
-                      <p className="mb-3 text-xs leading-5 text-slate-500">
-                        Each run is judged on its own record. With a valid authorization on file, the customer pays for the work done until the stop. Without one, the stop costs the
-                        customer nothing. A run that had not started costs nothing.
-                      </p>
+                      <p className="mb-3 text-xs leading-5 text-slate-500">{t("address.stopAllExplain")}</p>
                       <ConfirmFields
-                        reasonHint="The provider reports attack traffic from this address"
-                        confirmLabel={`Stop ${runs(addressRuns.length)} on ${ticket.sourceIp}. A stopped run does not start again.`}
+                        reasonHint={t("address.stopAllHint")}
+                        confirmLabel={t("address.stopAllConfirm", { count: addressRuns.length, ip: ticket.sourceIp })}
                       />
                       <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                        Stop every run
+                        {t("address.stopAllButton")}
                       </button>
                     </form>
                   </details>
@@ -908,28 +929,27 @@ export default async function AbuseTicketPage({
 
         <div className="mt-5 rounded-[2px] border border-slate-200 p-4" data-contain="holds" data-open-holds={openHolds.length}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-sm font-medium text-slate-900">Holds</p>
+            <p className="text-sm font-medium text-slate-900">{t("holds.title")}</p>
             <Link className={`${LINK} text-xs print:hidden`} href="/admin/abuse/holds">
-              All holds
+              {t("holds.all")}
             </Link>
           </div>
-          <p className="mt-1 text-xs leading-5 text-slate-500">
-            A hold keeps runs from starting while you look into the matter. A run that is being worked on is paused and waits in line, and nothing is charged while it waits. Release lets the
-            runs go on. Reject stops them for good, at no charge to the customer.
-          </p>
           {openHolds.length === 0 ? (
-            <p className="mt-3 text-sm leading-6 text-slate-700">No open hold covers this run, this customer or this target.</p>
+            <p className="mt-2 text-sm leading-6 text-slate-700">{t("holds.none")}</p>
           ) : (
             <ul className="mt-3 space-y-4">
               {openHolds.map((hold) => (
                 <li key={hold.id} className="border-t border-slate-100 pt-3 first:border-t-0 first:pt-0" data-hold={hold.id}>
-                  <p className="text-sm text-slate-900">{hold.covers}</p>
+                  <p className="text-sm text-slate-900">{holdCovers(th, hold)}</p>
                   <p className="mt-1 text-xs leading-5 text-slate-500">
-                    Reason: {hold.reason}
+                    {t("holds.reason", { reason: hold.reason })}
                     <br />
-                    Placed {utc(hold.createdAt)} by {hold.createdBy || "unknown"}
-                    {hold.ticketReference && hold.ticketId !== ticket.id ? `, from ticket ${hold.ticketReference}` : ""}.{" "}
-                    {hold.openRuns === 0 ? "No open run is under it right now." : `${runs(hold.openRuns)} under it right now.`}
+                    {[
+                      hold.ticketReference && hold.ticketId !== ticket.id
+                        ? t("holds.placedFrom", { at: utc(hold.createdAt), actor: hold.createdBy || tc("unknown"), reference: hold.ticketReference })
+                        : t("holds.placed", { at: utc(hold.createdAt), actor: hold.createdBy || tc("unknown") }),
+                      hold.openRuns === 0 ? t("holds.noOpenRuns") : t("holds.openRuns", { count: hold.openRuns }),
+                    ].join(" ")}
                   </p>
                   {closed || !can("hold.resolve") ? null : <HoldDecision flagId={hold.id} openRuns={hold.openRuns} ticketId={ticket.id} />}
                 </li>
@@ -938,11 +958,11 @@ export default async function AbuseTicketPage({
           )}
           {!closed && can("hold.place") && holdScopes.length > 0 ? (
             <details className="mt-4 print:hidden">
-              <summary className={SUMMARY}>Place a hold</summary>
+              <summary className={SUMMARY}>{t("holds.place")}</summary>
               <form action={placeHoldAction} className="mt-3 max-w-xl rounded-[2px] border border-slate-200 p-4">
                 <input type="hidden" name="ticketId" value={ticket.id} />
                 <label className="block">
-                  <span className={FIELD_LABEL}>What the hold covers</span>
+                  <span className={FIELD_LABEL}>{t("holds.scope")}</span>
                   <select name="scope" required defaultValue={holdScopes[0].value} className={`${INPUT} mt-1.5`}>
                     {holdScopes.map((scope) => (
                       <option key={scope.value} value={scope.value}>
@@ -952,28 +972,31 @@ export default async function AbuseTicketPage({
                   </select>
                 </label>
                 <div className="mt-4">
-                  <ConfirmFields
-                    reasonHint="The owner of the target disputes the test, waiting for their answer"
-                    reasonMaxLength={190}
-                    confirmLabel="Place the hold. Runs under it do not start, and a run that is being worked on is paused."
-                  />
+                  <ConfirmFields reasonHint={t("holds.hint")} reasonMaxLength={190} confirmLabel={t("holds.confirm")} />
                 </div>
                 <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                  Place hold
+                  {t("holds.button")}
                 </button>
               </form>
             </details>
           ) : null}
-          {!closed && can("hold.place") && holdScopes.length === 0 ? (
-            <p className="mt-3 text-xs leading-5 text-slate-500">Link the run or add the target to place a hold from this ticket.</p>
-          ) : null}
+          {!closed && can("hold.place") && holdScopes.length === 0 ? <p className="mt-3 text-xs leading-5 text-slate-500">{t("holds.needTarget")}</p> : null}
+          {/* What a hold does: after the action, collapsed. */}
+          <MoreInfo summary={t("holds.explainSummary")} className="mt-4">
+            <p>{t("holds.explain")}</p>
+          </MoreInfo>
           {decidedHolds.length > 0 ? (
             <div className="mt-4 border-t border-slate-100 pt-3">
-              <p className={`${LABEL} text-slate-500`}>Decided</p>
+              <p className={`${LABEL} text-slate-500`}>{t("holds.decided")}</p>
               <ul className="mt-2 space-y-1 text-xs leading-5 text-slate-600">
                 {decidedHolds.map((hold) => (
                   <li key={hold.id} data-hold-decided={hold.status}>
-                    {HOLD_STATUS[hold.status] || humanize(hold.status)} {utc(hold.clearedAt)} by {hold.clearedBy || "unknown"}: {hold.covers}
+                    {t("holds.decidedLine", {
+                      status: codeLabel(t, "holdStatus", hold.status),
+                      at: utc(hold.clearedAt, tc("notSet")),
+                      actor: hold.clearedBy || tc("unknown"),
+                      covers: holdCovers(th, hold),
+                    })}
                   </li>
                 ))}
               </ul>
@@ -983,81 +1006,71 @@ export default async function AbuseTicketPage({
 
         {ticket.actionTaken ? (
           <div className="mt-5" data-action-taken="true">
-            <p className={`${LABEL} text-slate-500`}>Action taken</p>
+            <p className={`${LABEL} text-slate-500`}>{t("fields.actionTaken")}</p>
             <p className="mt-1 whitespace-pre-line text-sm leading-6 text-slate-700">{ticket.actionTaken}</p>
           </div>
         ) : null}
       </Step>
 
-      <Step
-        id="respond"
-        number="05"
-        title="Respond"
-        note="The drafts are filled from this ticket. Replies go out from the abuse mailbox, not from this page. Read every line before you send it."
-        flash={flashAt("respond")}
-      >
+      <Step id="respond" number="05" title={t("respond.title")} note={t("respond.note")} flash={flashAt("respond")}>
         {!closed && !ticket.firstResponseAt ? (
           <form action={acknowledgeTicketAction} className="mb-5 flex flex-wrap items-center gap-3 print:hidden">
             <input type="hidden" name="id" value={ticket.id} />
             <button type="submit" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
               <Icon name="mark_email_read" size={16} />
-              I sent the acknowledgement
+              {t("respond.acknowledge")}
             </button>
-            <span className="text-xs text-slate-500">Records the time of our first response.</span>
+            <span className="text-xs text-slate-500">{t("respond.acknowledgeHint")}</span>
           </form>
         ) : null}
         <div className="space-y-5">
           {(
             [
-              ["acknowledgement", "Acknowledgement", drafts.acknowledgement],
-              ["authorized", "Substantive response: authorized assessment", drafts.authorized],
-              ["counter-notice", "Counter-notice", drafts.counterNotice],
+              ["acknowledgement", t("respond.drafts.acknowledgement"), drafts.acknowledgement],
+              ["authorized", t("respond.drafts.authorized"), drafts.authorized],
+              ["counter-notice", t("respond.drafts.counterNotice"), drafts.counterNotice],
             ] as const
           ).map(([key, title, draft]) =>
             draft ? (
               <div key={key} data-draft={key}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm font-medium text-slate-900">{title}</p>
-                  <CopyButton text={`Subject: ${draft.subject}\n\n${draft.body}`} label="Copy draft" />
+                  {/* The copied text is the draft as it goes out, so its subject line stays English. */}
+                  <CopyButton text={`Subject: ${draft.subject}\n\n${draft.body}`} label={t("respond.copy")} />
                 </div>
-                <p className="mt-2 text-xs text-slate-500">Subject: {draft.subject}</p>
+                <p className="mt-2 text-xs text-slate-500">{t("respond.subject", { subject: draft.subject })}</p>
                 <textarea readOnly rows={Math.min(14, draft.body.split("\n").length + 3)} value={draft.body} className={`${INPUT} mt-2 font-mono text-xs leading-5`} />
               </div>
             ) : null,
           )}
           {!drafts.authorized ? (
-            <p className="text-sm leading-6 text-slate-700">
-              The reply that explains an authorized assessment appears here once a run is linked and its record is complete. Until then the only honest answer is the acknowledgement.
+            <p className="flex items-start gap-2 text-sm leading-6 text-slate-700">
+              <Icon name="info" size={16} className="mt-1 shrink-0 text-slate-400" />
+              <span className="min-w-0">{t("respond.noAuthorized")}</span>
             </p>
           ) : null}
         </div>
       </Step>
 
-      <Step
-        id="close"
-        number="06"
-        title="Close"
-        note="Close when the sender has confirmed, or when the appeal path is done. The resolution goes into the provider log."
-        flash={flashAt("close")}
-      >
+      <Step id="close" number="06" title={t("close.title")} note={t("close.note")} flash={flashAt("close")}>
         {closed ? (
           <div>
             <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <Fact label="Resolution">{RESOLUTION_LABELS[ticket.resolution as AbuseResolution] || ticket.resolution || "not recorded"}</Fact>
-              <Fact label="Closed">{utc(ticket.resolvedAt)}</Fact>
-              <Fact label="Closed by">{ticket.closedBy || "unknown"}</Fact>
-              <Fact label="Sender confirmed">{ticket.providerConfirmed ? "Yes" : "No"}</Fact>
+              <Fact label={t("close.resolution")}>{resolution}</Fact>
+              <Fact label={t("close.closed")}>{utc(ticket.resolvedAt, tc("notSet"))}</Fact>
+              <Fact label={t("close.closedBy")}>{ticket.closedBy || tc("unknown")}</Fact>
+              <Fact label={t("close.senderConfirmed")}>{ticket.providerConfirmed ? tc("yes") : tc("no")}</Fact>
             </dl>
             <details className="mt-5 print:hidden">
-              <summary className={SUMMARY}>Reopen this ticket</summary>
+              <summary className={SUMMARY}>{t("close.reopen")}</summary>
               <form action={reopenTicketAction} className="mt-3 max-w-xl rounded-[2px] border border-slate-200 p-4">
                 <input type="hidden" name="id" value={ticket.id} />
                 <label className="block">
-                  <span className={FIELD_LABEL}>Why is it open again?</span>
-                  <textarea name="reason" required minLength={10} maxLength={1000} rows={2} placeholder="The sender wrote back that the traffic continues" className={`${INPUT} mt-1.5`} />
+                  <span className={FIELD_LABEL}>{t("close.reopenLabel")}</span>
+                  <textarea name="reason" required minLength={10} maxLength={1000} rows={2} placeholder={t("close.reopenHint")} className={`${INPUT} mt-1.5`} />
                 </label>
                 <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2 text-sm`}>
-                  Reopen
+                  {t("close.reopenButton")}
                 </button>
               </form>
             </details>
@@ -1067,56 +1080,59 @@ export default async function AbuseTicketPage({
             <input type="hidden" name="id" value={ticket.id} />
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className={FIELD_LABEL}>Resolution</span>
+                <span className={FIELD_LABEL}>{t("close.resolution")}</span>
                 <select name="resolution" required defaultValue="" className={`${INPUT} mt-1.5`}>
                   <option value="" disabled>
-                    Choose
+                    {t("close.choose")}
                   </option>
-                  {ABUSE_RESOLUTIONS.map((resolution) => (
-                    <option key={resolution} value={resolution}>
-                      {RESOLUTION_LABELS[resolution]}
+                  {ABUSE_RESOLUTIONS.map((value) => (
+                    <option key={value} value={value}>
+                      {codeLabel(te, "abuseResolution", value)}
                     </option>
                   ))}
                 </select>
               </label>
               <label className="flex items-start gap-2 self-end pb-2 text-sm text-slate-700">
                 <input type="checkbox" name="providerConfirmed" className="mt-0.5" />
-                <span>The sender confirmed that the matter is closed</span>
+                <span>{t("close.confirmedLabel")}</span>
               </label>
             </div>
             <label className="mt-4 block">
-              <span className={FIELD_LABEL}>Closing note</span>
-              <textarea name="note" required minLength={10} maxLength={2000} rows={3} placeholder="What we answered, when, and what the sender replied" className={`${INPUT} mt-1.5`} />
+              <span className={FIELD_LABEL}>{t("close.noteLabel")}</span>
+              <textarea name="note" required minLength={10} maxLength={2000} rows={3} placeholder={t("close.noteHint")} className={`${INPUT} mt-1.5`} />
             </label>
             <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
               <input type="checkbox" name="confirm" required className="mt-0.5" />
-              <span>Close {ticket.reference}. It stays in the log for two years and can be reopened.</span>
+              <span>{t("close.confirm", { reference: ticket.reference })}</span>
             </label>
             <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2.5 text-sm`}>
-              Close the ticket
+              {t("close.button")}
             </button>
           </form>
         )}
       </Step>
 
-      <Step id="timeline" number="07" title="Timeline" note="Every step on this ticket, from the audit log.">
+      <Step id="timeline" number="07" title={t("timeline.title")} note={t("timeline.note")}>
         {timeline.length === 0 ? (
-          <p className="text-sm text-slate-500">No step recorded yet.</p>
+          <p className="text-sm text-slate-500">{t("timeline.none")}</p>
         ) : (
           <ol className="space-y-3">
-            {timeline.map((entry) => (
-              <li key={entry.id} className="flex flex-wrap items-baseline justify-between gap-2 text-sm" data-timeline={entry.action}>
-                <span className="font-medium text-slate-900">{humanize(entry.action.replace(/^abuse\.ticket\./, "").replaceAll(".", " "))}</span>
-                <span className="text-xs text-slate-500">
-                  {entry.actor}, {utc(entry.createdAt)}
-                </span>
-              </li>
-            ))}
+            {timeline.map((entry) => {
+              const step = entry.action.replace(/^abuse\.ticket\./, "");
+              return (
+                <li key={entry.id} className="flex flex-wrap items-baseline justify-between gap-2 text-sm" data-timeline={entry.action}>
+                  <span className="font-medium text-slate-900">{maybeT(t, `timeline.steps.${step.replaceAll(".", "_")}`) ?? humanize(step.replaceAll(".", " "))}</span>
+                  <span className="text-xs text-slate-500">
+                    {entry.actor}, {utc(entry.createdAt)}
+                  </span>
+                </li>
+              );
+            })}
           </ol>
         )}
         <p className="mt-4 text-xs text-slate-500">
           <Link className={LINK} href={hrefWith("/admin/audit", { target: `abuse:${ticket.reference}` })}>
-            Open in the audit log
+            {t("timeline.open")}
           </Link>
         </p>
       </Step>

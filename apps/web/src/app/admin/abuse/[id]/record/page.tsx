@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getLocale, getT } from "@/i18n/server";
 import { requireAdmin } from "@/lib/authz";
 import { NATURE_LABELS, methodLabel, readSnapshot, type AbuseNature } from "@/lib/abuse";
 import { abuseEmail } from "@/lib/abuse-contact";
@@ -9,13 +10,14 @@ import { formatEur } from "@/lib/pricing";
 import { BTN_SECONDARY } from "@/lib/ui";
 import { Icon } from "@/components/icon";
 import { PrintButton } from "@/components/admin/page-tools";
-import { LABEL, humanize, utc } from "@/components/admin/ui";
+import { HelpLine, LABEL, humanize, utc } from "@/components/admin/ui";
 
 export const dynamic = "force-dynamic";
 
 // The authorization record as one printable document: what staff attach to the reply
 // to a provider. ?redact=1 leaves out the customer's address, IP and browser, for a
-// reader who has no need for them.
+// reader who has no need for them. The record is an outward document and stays English;
+// only the toolbar around it (left off on paper) follows the staff member's language.
 
 const REDACTED = "[withheld]";
 
@@ -47,6 +49,8 @@ export default async function AbuseRecordPage({
   searchParams: Promise<{ redact?: string }>;
 }) {
   const admin = await requireAdmin();
+  const t = await getT("admin.record");
+  const locale = await getLocale();
   const { id } = await params;
   const redact = (await searchParams).redact === "1";
   const ticket = await prisma.abuseTicket.findUnique({ where: { id } });
@@ -70,15 +74,21 @@ export default async function AbuseRecordPage({
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <Link className="inline-flex items-center gap-2 text-xs text-slate-500 hover:text-slate-900" href={`/admin/abuse/${ticket.id}#record`}>
           <Icon name="arrow_back" size={15} />
-          Ticket {ticket.reference}
+          {t("back", { reference: ticket.reference })}
         </Link>
         <div className="flex flex-wrap gap-2">
           <Link href={`/admin/abuse/${ticket.id}/record${redact ? "" : "?redact=1"}`} className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>
-            {redact ? "Show the customer's details" : "Hide the customer's details"}
+            {redact ? t("showDetails") : t("hideDetails")}
           </Link>
           <PrintButton />
         </div>
       </div>
+      {/* Staff who read the console in another language are told why the record below is English. */}
+      {locale === "en" ? null : (
+        <HelpLine icon="translate" className="mt-3 print:hidden">
+          {t("english")}
+        </HelpLine>
+      )}
 
       <header className="mt-6 print:mt-0">
         <p className={`${LABEL} text-blue-700`}>hackmywebsite.ai</p>

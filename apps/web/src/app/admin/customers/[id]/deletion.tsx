@@ -1,57 +1,80 @@
 import Link from "next/link";
 import type { AccountDeletion } from "@prisma/client";
-import { BLOCKER_TEXT, COOLING_OFF_DAYS, SECURITY_RETENTION_YEARS, TAX_RETENTION_YEARS, isoDay, ruleSentence, type Blocker } from "@/lib/account-deletion-core";
+import { COOLING_OFF_DAYS, REFUND_MINIMUM_CENTS, SECURITY_RETENTION_YEARS, TAX_RETENTION_YEARS, isoDay, type Blocker, type RuleOutcome } from "@/lib/account-deletion-core";
 import type { DeletionFacts } from "@/lib/account-deletion";
 import { formatEur } from "@/lib/pricing";
-import { WAITING_FOR_APPROVAL, formatThreshold, needsSecondApprover } from "@/lib/staff-roles";
+import { formatThreshold, needsSecondApprover } from "@/lib/staff-roles";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
-import { FIELD_LABEL, INPUT, LINK, StatusChip, hrefWith, utc } from "@/components/admin/ui";
+import { Icon } from "@/components/icon";
+import { getT } from "@/i18n/server";
+import type { Translate } from "@/i18n/translator";
+import { codeLabel, codeMessages } from "@/components/admin/i18n";
+import { FIELD_LABEL, HelpLine, INPUT, LINK, MoreInfo, StatusChip, hrefWith, utc } from "@/components/admin/ui";
 import { cancelDeletionAction, decideDeletionAction, logDeletionAction, verifyDeletionAction } from "../actions";
 
 // The deletion of an account on the customer page (S3a, src/lib/account-deletion.ts): the open request with
 // its four steps (export, checks, the decision about unused credit, the deletion itself), what still holds
 // it back, and earlier requests. Staff with the Ops role act; only the Admin role overrides the refund rule.
 // After a deletion the section says when it happened and until when the kept records stay.
+//
+// The rule's outcome and what holds a deletion back are said in the reader's language here
+// (admin.deletion.rule and .blocker), with the same English as ruleSentence and BLOCKER_TEXT in
+// src/lib/account-deletion-core.ts.
 
-export const DELETION_OK: Record<string, string> = {
-  "deletion-logged": `The deletion is scheduled ${COOLING_OFF_DAYS} days ahead. The account address was told the date, and the customer can cancel until then by signing in.`,
-  "deletion-verified": "The checks are recorded.",
-  "deletion-refunded": "The decision is recorded and the unused credit went back to the card.",
-  "deletion-approval": `${WAITING_FOR_APPROVAL} The refund of the unused credit waits on the payments page, and the deletion waits for it.`,
-  "deletion-decided": "The decision is recorded: what is left is forfeited when the account is deleted, and the ledger records why.",
-  "deletion-cancelled": "The deletion is cancelled. The account is active again.",
-};
+// The ?ok= and ?error= codes the actions send back to this section (actions.ts). Their messages are under
+// admin.deletion.ok and .error.
+const OK_CODES = ["deletion-logged", "deletion-verified", "deletion-refunded", "deletion-approval", "deletion-decided", "deletion-cancelled"] as const;
+const ERROR_CODES = [
+  "deletion-export",
+  "deletion-open-runs",
+  "deletion-mailbox",
+  "deletion-not-verified",
+  "deletion-approval-pending",
+  "deletion-decision",
+  "deletion-reason",
+  "deletion-confirm",
+  "deletion-own",
+  "deletion-staff-account",
+  "deletion-state",
+  "deletion-already",
+  "deletion-no-address",
+  "deletion-deleted",
+  "deletion-refund-failed",
+] as const;
 
-export const DELETION_ERROR: Record<string, string> = {
-  "deletion-export": "Download the customer's data first: the checks come after the export.",
-  "deletion-open-runs": "The account has open runs. Cancel or finish them first.",
-  "deletion-mailbox": "Choose how mailbox control was verified. The signed-in session only counts when the customer asked from the account.",
-  "deletion-not-verified": "Record the checks first.",
-  "deletion-approval-pending": "A refund of this account waits for a second approver. Approve or reject it on the payments page first.",
-  "deletion-decision": "Choose refund or forfeit.",
-  "deletion-reason": "Write down why, in 10 characters or more.",
-  "deletion-confirm": "Tick the box first.",
-  "deletion-own": "You cannot delete your own account here.",
-  "deletion-staff-account": "This is a staff account. It is taken off the staff lists, not deleted here.",
-  "deletion-state": "There is no open deletion for this account.",
-  "deletion-already": "A deletion is already scheduled for this account.",
-  "deletion-no-address": "This account has no address to tell.",
-  "deletion-deleted": "This account is already deleted.",
-  "deletion-refund-failed": "The decision is recorded, but a refund to the card did not go through, so the credit is back on the account. The payments page shows why. Record the decision again once it is sorted out.",
-};
+/** The messages of this section's ?ok= and ?error= codes, in the reader's language. */
+export async function deletionMessages(): Promise<{ ok: Record<string, string>; error: Record<string, string> }> {
+  const t = await getT("admin.deletion");
+  return {
+    ok: codeMessages(t, "ok", OK_CODES, { days: COOLING_OFF_DAYS }),
+    error: codeMessages(t, "error", ERROR_CODES),
+  };
+}
 
-const RULE_WHY: Record<string, string> = {
-  refund: "by the rule",
-  "below-minimum": "by the rule: below €50",
-  "abuse-case": "by the rule: an open abuse case",
-  nothing: "by the rule: no purchased credit left",
-};
+/** The refund rule's outcome as staff read it (the same English as ruleSentence in the core). */
+function ruleLine(t: Translate, rule: RuleOutcome, refundableCents: number): string {
+  const values = { amount: formatEur(refundableCents), minimum: formatEur(REFUND_MINIMUM_CENTS) };
+  if (rule.why === "refund") return t("rule.refund", values);
+  if (rule.why === "below-minimum") return t("rule.belowMinimum", values);
+  if (rule.why === "abuse-case") return t("rule.abuseCase", values);
+  return t("rule.nothing");
+}
 
-function decisionLine(deletion: AccountDeletion): string {
-  const amount = deletion.refundableCents ? formatEur(deletion.refundableCents) : "€0.00";
-  const what = deletion.decision === "refund" ? `refund ${amount} to the card` : "forfeit what is left";
-  const why = deletion.override ? `overriding the rule (${deletion.ruleDecision}): ${deletion.decisionReason}` : (RULE_WHY[deletion.decisionReason || ""] ?? "by the rule");
-  return `Decided ${utc(deletion.decidedAt)} by ${deletion.decidedBy}: ${what}, ${why}.`;
+/** Why the credit went the way it did, for a decision by the rule. */
+function ruleWhy(t: Translate, why: string | null): string {
+  if (why === "below-minimum") return t("why.belowMinimum", { minimum: `€${REFUND_MINIMUM_CENTS / 100}` });
+  if (why === "abuse-case") return t("why.abuseCase");
+  if (why === "nothing") return t("why.nothing");
+  return t("why.rule");
+}
+
+function decisionLine(t: Translate, deletion: AccountDeletion): string {
+  const amount = formatEur(deletion.refundableCents || 0);
+  const what = deletion.decision === "refund" ? t("decision.refund", { amount }) : t("decision.forfeit");
+  const why = deletion.override
+    ? t("decision.override", { rule: codeLabel(t, "ruleName", deletion.ruleDecision || ""), reason: deletion.decisionReason || "" })
+    : ruleWhy(t, deletion.decisionReason);
+  return t("decision.line", { date: utc(deletion.decidedAt), who: deletion.decidedBy || "", what, why });
 }
 
 function keptUntil(deletion: AccountDeletion | undefined): { tax: string | null; security: string | null } {
@@ -63,7 +86,7 @@ function keptUntil(deletion: AccountDeletion | undefined): { tax: string | null;
 const STEP = "text-sm font-medium text-slate-900";
 const NOTE = "mt-1 text-xs leading-5 text-slate-500";
 
-export function Deletion({
+export async function Deletion({
   user,
   open,
   history,
@@ -84,18 +107,25 @@ export function Deletion({
   staffAccount: boolean;
   now: Date;
 }) {
+  const t = await getT("admin.deletion");
+  const tc = await getT("admin.common");
+  const te = await getT("admin.enums");
+
   if (user.status === "DELETED") {
     const until = keptUntil(history.find((row) => row.status === "completed"));
     return (
       <div className="px-5 py-4" data-deletion="completed">
         <p className="flex flex-wrap items-center gap-2 text-sm text-slate-900">
-          <StatusChip tone="neutral">Deleted</StatusChip>
-          <span>{`Deleted ${utc(user.deletedAt)}. The personal data of the account is removed.`}</span>
+          <StatusChip tone="neutral">{t("completed.chip")}</StatusChip>
+          <span>{t("completed.line", { date: utc(user.deletedAt, tc("notSet")) })}</span>
         </p>
         <p className={NOTE}>
-          {`Kept for tax law until ${until.tax ?? `${TAX_RETENTION_YEARS} years after the deletion`}: invoices, credit notes, payments, refunds and the ledger. Kept as security records until ${until.security ?? `${SECURITY_RETENTION_YEARS} years after the deletion`}: ownership proofs and run authorizations. Audit rows and abuse tickets stay as they are.`}
+          {t("completed.kept", {
+            tax: until.tax ?? t("completed.yearsAfter", { years: TAX_RETENTION_YEARS }),
+            security: until.security ?? t("completed.yearsAfter", { years: SECURITY_RETENTION_YEARS }),
+          })}
         </p>
-        <History rows={history} />
+        <History rows={history} t={t} tc={tc} />
       </div>
     );
   }
@@ -104,14 +134,14 @@ export function Deletion({
     return (
       <div className="px-5 py-4" data-deletion="none">
         {staffAccount ? (
-          <p className="text-xs leading-5 text-slate-500">This is a staff account. It is taken off the staff lists, not deleted here.</p>
+          <HelpLine icon="badge">{t("staffAccount")}</HelpLine>
         ) : user.email && can("account.delete.request") && !ownAccount ? (
           <details data-log-deletion-panel>
-            <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-1.5 text-xs [&::-webkit-details-marker]:hidden`}>Log a deletion request for the customer</summary>
+            <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-1.5 text-xs [&::-webkit-details-marker]:hidden`}>{t("log.button")}</summary>
             <form action={logDeletionAction} data-log-deletion className="mt-3 max-w-md rounded-[2px] border border-slate-200 p-4">
               <input type="hidden" name="userId" value={user.id} />
               <label className={FIELD_LABEL} htmlFor="deletion-log-reason">
-                Why
+                {t("whyLabel")}
               </label>
               <textarea
                 id="deletion-log-reason"
@@ -120,22 +150,22 @@ export function Deletion({
                 minLength={10}
                 maxLength={500}
                 rows={2}
-                placeholder="The customer asked by mail from the account address"
+                placeholder={t("log.whyHint")}
                 className={`mt-1.5 ${INPUT}`}
               />
               <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
                 <input type="checkbox" name="confirm" required className="mt-0.5" />
-                <span>{`Schedule the deletion of ${user.email} ${COOLING_OFF_DAYS} days ahead. The account address is told the date, and the customer can cancel until then by signing in.`}</span>
+                <span>{t("log.confirm", { email: user.email, days: COOLING_OFF_DAYS })}</span>
               </label>
               <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>
-                Schedule the deletion
+                {t("log.submit")}
               </button>
             </form>
           </details>
         ) : (
-          <p className="text-xs leading-5 text-slate-500">No deletion is asked for.</p>
+          <HelpLine>{t("none")}</HelpLine>
         )}
-        <History rows={history} />
+        <History rows={history} t={t} tc={tc} />
       </div>
     );
   }
@@ -146,81 +176,91 @@ export function Deletion({
   const waiting = blockers.filter((blocker) => blocker !== "not-due");
   const refundAbove = needsSecondApprover(facts.refundableCents);
   const opposite = facts.rule.decision === "refund" ? "forfeit" : "refund";
+  const asked = open.source === "staff" ? t("asked.byStaff", { date: utc(open.requestedAt), who: open.requestedBy }) : t("asked.byCustomer", { date: utc(open.requestedAt), who: open.requestedBy });
+  const openRuns = facts.openRuns.map((run) => `${run.host} (${codeLabel(te, "runStatus", run.status).toLowerCase()})`).join(", ");
+  const refs = facts.openTickets.map((ticket) => ticket.reference).join(", ");
 
   return (
     <div className="px-5 py-4" data-deletion={open.status}>
       <p className="flex flex-wrap items-center gap-2 text-sm text-slate-900">
-        <StatusChip tone={completing ? "busy" : due ? "busy" : "wait"}>{completing ? "Being deleted now" : due ? "Due" : "Scheduled"}</StatusChip>
-        <span>{`Deletion on ${isoDay(open.scheduledFor)}`}</span>
+        <StatusChip tone={completing ? "busy" : due ? "busy" : "wait"}>{completing ? t("state.completing") : due ? t("state.due") : t("state.scheduled")}</StatusChip>
+        <span>{t("on", { date: isoDay(open.scheduledFor) })}</span>
       </p>
       <p className={NOTE}>
-        {`Asked ${utc(open.requestedAt)} by ${open.requestedBy}${open.source === "staff" ? ", logged by staff for the customer" : ", from the customer's signed-in account"}${open.note ? `. Note: ${open.note}` : ""}. The customer can cancel until then by signing in.`}
+        {asked}
+        {open.note ? `. ${t("asked.note", { note: open.note })}` : ""}. {t("asked.canCancel")}
       </p>
 
       <ol className="mt-4 space-y-5">
         <li data-deletion-step="export">
-          <p className={STEP}>1. The customer&apos;s data</p>
+          <p className={STEP}>{t("export.title")}</p>
           <p className={NOTE}>
-            {open.exportedAt ? `Downloaded ${utc(open.exportedAt)}. ` : "Not downloaded yet. "}
+            {open.exportedAt ? t("export.done", { date: utc(open.exportedAt) }) : t("export.notYet")}{" "}
             {can("account.export") ? (
               <a className={LINK} href={`/admin/customers/${user.id}/export`}>
-                Download the data (JSON)
+                {t("export.download")}
               </a>
             ) : (
-              "The export needs the Ops role or higher."
+              t("export.needsRole")
             )}
           </p>
-          <p className={NOTE}>Account, domains, proofs, runs, authorizations, payments, the ledger, invoices and notifications. No findings, no report and no key material.</p>
+          <p className={NOTE}>{t("export.contents")}</p>
         </li>
 
         <li data-deletion-step="checks">
-          <p className={STEP}>2. Checks</p>
+          <p className={STEP}>{t("checks.title")}</p>
           <ul className="mt-1 space-y-0.5 text-xs leading-5 text-slate-600">
             <li>
-              {`Open runs: ${facts.openRuns.length}`}
-              {facts.openRuns.length ? `. ${facts.openRuns.map((run) => `${run.host} (${run.status.toLowerCase().replaceAll("_", " ")})`).join(", ")}: cancel or finish them first.` : ""}
+              {t("checks.openRuns", { count: facts.openRuns.length })}
+              {facts.openRuns.length ? `. ${t("checks.openRunsList", { runs: openRuns })}` : ""}
             </li>
             <li>
-              {`Abuse cases: ${facts.openTickets.length} open ticket${facts.openTickets.length === 1 ? "" : "s"}${facts.openTickets.length ? ` (${facts.openTickets.map((ticket) => ticket.reference).join(", ")})` : ""}, ${facts.openHolds} open hold${facts.openHolds === 1 ? "" : "s"}.`}
+              {refs
+                ? t("checks.abuseRefs", { tickets: facts.openTickets.length, refs, holds: facts.openHolds })
+                : t("checks.abuse", { tickets: facts.openTickets.length, holds: facts.openHolds })}
             </li>
-            <li>{`Invoices: ${facts.invoices}, kept for ${TAX_RETENTION_YEARS} years.`}</li>
-            <li>{`Balance: ${formatEur(facts.balanceCents)}, of which ${formatEur(facts.purchasedLeftCents)} purchased.`}</li>
+            <li>{t("checks.invoices", { count: facts.invoices, years: TAX_RETENTION_YEARS })}</li>
+            <li>{t("checks.balance", { balance: formatEur(facts.balanceCents), purchased: formatEur(facts.purchasedLeftCents) })}</li>
           </ul>
           {open.verifiedAt ? (
             <p className={NOTE} data-deletion-verified>
-              {`Recorded ${utc(open.verifiedAt)} by ${open.verifiedBy}: mailbox control ${open.mailboxCheck === "session" ? "by the signed-in session that asked" : "by a mail from the account address"}.`}
+              {t("checks.recorded", {
+                date: utc(open.verifiedAt),
+                who: open.verifiedBy || tc("unknown"),
+                how: open.mailboxCheck === "session" ? t("checks.bySession") : t("checks.byMail"),
+              })}
             </p>
           ) : null}
           {acting && can("account.delete.verify") ? (
             <details className="mt-2" open={!open.verifiedAt}>
               <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-1.5 text-xs [&::-webkit-details-marker]:hidden`}>
-                {open.verifiedAt ? "Record the checks again" : "Record the checks"}
+                {open.verifiedAt ? t("checks.recordAgain") : t("checks.record")}
               </summary>
               <form action={verifyDeletionAction} data-verify-deletion className="mt-3 max-w-md rounded-[2px] border border-slate-200 p-4">
                 <input type="hidden" name="deletionId" value={open.id} />
                 <fieldset>
-                  <legend className={FIELD_LABEL}>Mailbox control</legend>
+                  <legend className={FIELD_LABEL}>{t("checks.mailbox")}</legend>
                   {open.source === "customer" ? (
                     <label className="mt-1.5 flex items-start gap-2 text-xs leading-5 text-slate-600">
                       <input type="radio" name="mailbox" value="session" defaultChecked className="mt-0.5" />
-                      <span>The customer asked from the signed-in account</span>
+                      <span>{t("checks.session")}</span>
                     </label>
                   ) : null}
                   <label className="mt-1.5 flex items-start gap-2 text-xs leading-5 text-slate-600">
                     <input type="radio" name="mailbox" value="mail" defaultChecked={open.source !== "customer"} className="mt-0.5" />
-                    <span>A mail from the account address confirmed it</span>
+                    <span>{t("checks.mail")}</span>
                   </label>
                 </fieldset>
                 <label className={`mt-3 block ${FIELD_LABEL}`} htmlFor="deletion-verify-note">
-                  Note
+                  {tc("note")}
                 </label>
-                <textarea id="deletion-verify-note" name="note" maxLength={500} rows={2} placeholder="Reply from the account address on 3 Dec" className={`mt-1.5 ${INPUT}`} />
+                <textarea id="deletion-verify-note" name="note" maxLength={500} rows={2} placeholder={t("checks.noteHint")} className={`mt-1.5 ${INPUT}`} />
                 <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
                   <input type="checkbox" name="confirm" required className="mt-0.5" />
-                  <span>I checked mailbox control, the open runs, the abuse cases and the invoices above, after downloading the data.</span>
+                  <span>{t("checks.confirm")}</span>
                 </label>
                 <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>
-                  Record the checks
+                  {t("checks.record")}
                 </button>
               </form>
             </details>
@@ -228,21 +268,21 @@ export function Deletion({
         </li>
 
         <li data-deletion-step="decision">
-          <p className={STEP}>3. Unused credit</p>
+          <p className={STEP}>{t("credit.title")}</p>
           <p className="mt-1 text-xs leading-5 text-slate-700" data-deletion-rule={facts.rule.decision}>
-            {ruleSentence(facts.rule, facts.refundableCents)}
+            {ruleLine(t, facts.rule, facts.refundableCents)}
           </p>
-          {open.decidedAt ? <p className={NOTE}>{decisionLine(open)}</p> : null}
+          {open.decidedAt ? <p className={NOTE}>{decisionLine(t, open)}</p> : null}
           {facts.pendingApprovals > 0 ? (
             <p className={NOTE}>
-              {`${WAITING_FOR_APPROVAL} `}
+              {tc("waitingForApproval")}{" "}
               <Link className={LINK} href={hrefWith("/admin/payments", { q: user.email || undefined })}>
-                The request is on the payments page
+                {t("credit.onPayments")}
               </Link>
             </p>
           ) : null}
           {!open.verifiedAt ? (
-            <p className={NOTE}>The decision comes after the checks.</p>
+            <HelpLine className="mt-1">{t("credit.afterChecks")}</HelpLine>
           ) : acting && facts.pendingApprovals === 0 ? (
             <>
               {can("account.delete.decide") ? (
@@ -252,34 +292,37 @@ export function Deletion({
                     <input type="checkbox" name="confirm" required className="mt-0.5" />
                     <span>
                       {facts.rule.decision === "refund"
-                        ? `Refund ${formatEur(facts.refundableCents)} to the card${refundAbove ? `. Above ${formatThreshold()} a second admin approves it first.` : " now."} A top-up with an invoice gets a credit note.`
-                        : "Forfeit what is left when the account is deleted. The ledger records why."}
+                        ? refundAbove
+                          ? t("credit.refundApproval", { amount: formatEur(facts.refundableCents), threshold: formatThreshold() })
+                          : t("credit.refundNow", { amount: formatEur(facts.refundableCents) })
+                        : t("credit.forfeit")}
                     </span>
                   </label>
                   <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>
-                    {open.decidedAt ? "Record the decision again" : "Record the decision"}
+                    {open.decidedAt ? t("credit.recordAgain") : t("credit.record")}
                   </button>
                 </form>
               ) : (
-                <p className={NOTE} data-role-note>
-                  The decision needs the Ops role or higher.
+                <p className={`${NOTE} flex items-start gap-1.5`} data-role-note>
+                  <Icon name="lock" size={15} className="mt-0.5 shrink-0 text-slate-400" />
+                  <span>{t("credit.needsRole")}</span>
                 </p>
               )}
               {can("account.delete.override") ? (
                 <details className="mt-2">
-                  <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-1.5 text-xs [&::-webkit-details-marker]:hidden`}>Override the rule</summary>
+                  <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-1.5 text-xs [&::-webkit-details-marker]:hidden`}>{t("override.button")}</summary>
                   <form action={decideDeletionAction} data-override-deletion className="mt-3 max-w-md rounded-[2px] border border-slate-200 p-4">
                     <input type="hidden" name="deletionId" value={open.id} />
                     <input type="hidden" name="override" value="on" />
                     <label className={FIELD_LABEL} htmlFor="deletion-override-decision">
-                      Decision
+                      {t("override.decision")}
                     </label>
                     <select id="deletion-override-decision" name="decision" defaultValue={opposite} className={`mt-1.5 ${INPUT}`}>
-                      <option value="refund">Refund the purchased credit to the card</option>
-                      <option value="forfeit">Forfeit the credit</option>
+                      <option value="refund">{t("override.refund")}</option>
+                      <option value="forfeit">{t("override.forfeit")}</option>
                     </select>
                     <label className={`mt-3 block ${FIELD_LABEL}`} htmlFor="deletion-override-reason">
-                      Why
+                      {t("whyLabel")}
                     </label>
                     <textarea
                       id="deletion-override-reason"
@@ -288,15 +331,15 @@ export function Deletion({
                       minLength={10}
                       maxLength={500}
                       rows={2}
-                      placeholder="The abuse case is a false positive"
+                      placeholder={t("override.whyHint")}
                       className={`mt-1.5 ${INPUT}`}
                     />
                     <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
                       <input type="checkbox" name="confirm" required className="mt-0.5" />
-                      <span>{`As the owner, decide this case against the rule. The reason goes into the audit log, and a refund above ${formatThreshold()} still waits for a second admin.`}</span>
+                      <span>{t("override.confirm", { threshold: formatThreshold() })}</span>
                     </label>
                     <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>
-                      Record the override
+                      {t("override.submit")}
                     </button>
                   </form>
                 </details>
@@ -306,58 +349,69 @@ export function Deletion({
         </li>
 
         <li data-deletion-step="completion">
-          <p className={STEP}>4. The deletion</p>
-          <p className={NOTE}>
-            {`The accounts job deletes the account after ${isoDay(open.scheduledFor)}, once nothing holds it back: sessions end, domains, runs, reports with their files and report keys are deleted, the wallet goes to zero and the account keeps no personal data. Invoices, credit notes, payments, refunds and the ledger stay ${TAX_RETENTION_YEARS} years for tax law; ownership proofs, run authorizations, audit rows and abuse records stay ${SECURITY_RETENTION_YEARS} years.`}
-          </p>
+          <p className={STEP}>{t("completion.title")}</p>
+          <p className={NOTE}>{t("completion.when", { date: isoDay(open.scheduledFor) })}</p>
+          <MoreInfo className="mt-1">
+            <p>{t("completion.what", { taxYears: TAX_RETENTION_YEARS, securityYears: SECURITY_RETENTION_YEARS })}</p>
+          </MoreInfo>
           {waiting.length ? (
             <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs leading-5 text-slate-600" data-deletion-waiting>
               {waiting.map((blocker) => (
-                <li key={blocker}>{BLOCKER_TEXT[blocker]}</li>
+                <li key={blocker}>{codeLabel(t, "blocker", blocker)}</li>
               ))}
             </ul>
           ) : (
-            <p className={NOTE}>{due ? "Nothing holds it back: the next run of the job deletes it." : "Nothing holds it back but the date."}</p>
+            <HelpLine icon="check_circle" className="mt-1">
+              {due ? t("completion.nextRun") : t("completion.onlyDate")}
+            </HelpLine>
           )}
         </li>
       </ol>
 
       {acting && can("account.delete.cancel") ? (
         <details className="mt-5">
-          <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-1.5 text-xs [&::-webkit-details-marker]:hidden`}>Cancel the deletion</summary>
+          <summary className={`${BTN_SECONDARY} cursor-pointer list-none px-3 py-1.5 text-xs [&::-webkit-details-marker]:hidden`}>{t("cancel.button")}</summary>
           <form action={cancelDeletionAction} data-cancel-deletion className="mt-3 max-w-md rounded-[2px] border border-slate-200 p-4">
             <input type="hidden" name="deletionId" value={open.id} />
             <label className={FIELD_LABEL} htmlFor="deletion-cancel-reason">
-              Reason
+              {tc("reason")}
             </label>
-            <textarea id="deletion-cancel-reason" name="reason" required minLength={10} maxLength={500} rows={2} placeholder="The customer changed their mind by phone" className={`mt-1.5 ${INPUT}`} />
+            <textarea id="deletion-cancel-reason" name="reason" required minLength={10} maxLength={500} rows={2} placeholder={t("cancel.reasonHint")} className={`mt-1.5 ${INPUT}`} />
             <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
               <input type="checkbox" name="confirm" required className="mt-0.5" />
-              <span>Cancel the deletion. The account is active again, and a refund that waits for a second approver is withdrawn.</span>
+              <span>{t("cancel.confirm")}</span>
             </label>
             <button type="submit" className={`${BTN_SECONDARY} mt-3 px-3 py-1.5 text-xs`}>
-              Cancel the deletion
+              {t("cancel.button")}
             </button>
           </form>
         </details>
       ) : !acting || !can("account.delete.verify") ? (
-        <p className={`${NOTE} mt-4`} data-role-note>
-          {ownAccount ? "This is your own account: another member of staff handles its deletion." : completing ? "The deletion is being carried out." : "The steps of a deletion need the Ops role or higher."}
+        <p className={`${NOTE} mt-4 flex items-start gap-1.5`} data-role-note>
+          <Icon name={ownAccount ? "person" : completing ? "hourglass_top" : "lock"} size={15} className="mt-0.5 shrink-0 text-slate-400" />
+          <span>{ownAccount ? t("roleNote.own") : completing ? t("roleNote.completing") : t("roleNote.role")}</span>
         </p>
       ) : null}
 
-      <History rows={history} />
+      <History rows={history} t={t} tc={tc} />
     </div>
   );
 }
 
-function History({ rows }: { rows: AccountDeletion[] }) {
+function History({ rows, t, tc }: { rows: AccountDeletion[]; t: Translate; tc: Translate }) {
   const closed = rows.filter((row) => row.status === "cancelled");
   if (!closed.length) return null;
   return (
     <ul className="mt-4 space-y-1 text-xs leading-5 text-slate-500" data-deletion-history>
       {closed.map((row) => (
-        <li key={row.id}>{`Deletion asked ${utc(row.requestedAt)} by ${row.requestedBy}, cancelled ${utc(row.cancelledAt)} by ${row.cancelledBy || "unknown"}.`}</li>
+        <li key={row.id}>
+          {t("history.line", {
+            asked: utc(row.requestedAt),
+            who: row.requestedBy,
+            cancelled: utc(row.cancelledAt, tc("notSet")),
+            by: row.cancelledBy || tc("unknown"),
+          })}
+        </li>
       ))}
     </ul>
   );

@@ -1,7 +1,11 @@
 import Link from "next/link";
 import type { AuditLog, DomainVerification, OwnershipProof } from "@prisma/client";
-import { StateChip, formatMoment } from "@/app/(portal)/domains/ui";
+import { StateChip, formatMoment, type ChipState } from "@/app/(portal)/domains/ui";
 import { Icon } from "@/components/icon";
+import { codeLabel, maybeT } from "@/components/admin/i18n";
+import { HelpLine, LEAD, MoreInfo } from "@/components/admin/ui";
+import { getT } from "@/i18n/server";
+import type { Translate } from "@/i18n/translator";
 import { requireAdmin, staffCan } from "@/lib/authz";
 import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { prisma } from "@/lib/db";
@@ -14,7 +18,6 @@ import {
   mailboxGuards,
   mailboxState,
   mailboxTarget,
-  methodLabel,
   otherHolders,
   publishInfo,
   sharedHosts,
@@ -25,7 +28,6 @@ import {
   MAILBOX_WRONG_TRIES_PER_DAY,
   REJECTION_CHANNELS,
   REVIEW_CHANNELS,
-  STATEMENT_VALIDITY,
   STATEMENT_VERSION,
 } from "@/lib/verification-core";
 import { manualEvidence, manualState, requestStatementVersion } from "@/lib/verification-manual";
@@ -33,36 +35,42 @@ import { approveRequestAction, mailboxLiftAction, mailboxSwitchAction, recheckDo
 
 export const dynamic = "force-dynamic";
 
-const DONE: Record<string, string> = {
-  approved: "Signed authorization approved. The domain is verified, runs that waited for this proof are back in the queue, and the customer was told.",
-  rejected: "Signed authorization rejected. The customer was told why.",
-  revoked: "Verification withdrawn. The proof stays on record as revoked. Waiting runs for this domain are cancelled and running ones are told to stop, all at no charge. The customer was told.",
-  rechecked: "Re-check done. The result is recorded below.",
-  "mailbox-off": "Mailbox codes for this host are switched off, in every account. Codes that were open are closed. Only staff can switch them on again.",
-  "mailbox-on": "Mailbox codes for this host are switched on again.",
-  "mailbox-lifted": "The pause is lifted. Wrong codes of the last 24 hours still count, so the next wrong code pauses mailbox codes again.",
-};
+/** The ?done= codes with a message (admin.verifications.done.<code>). Any other code shows nothing. */
+const DONE_CODES = ["approved", "rejected", "revoked", "rechecked", "mailbox-off", "mailbox-on", "mailbox-lifted"] as const;
+/** The ?error= codes with their own message (admin.verifications.error.<code>). Any other code gets the general one. */
+const ERROR_CODES = ["missing", "decided", "self", "channel", "note", "host", "private", "lookup", "not-verified", "reason"] as const;
+
+function isOneOf(codes: readonly string[], code: string | undefined): code is string {
+  return code !== undefined && codes.includes(code);
+}
 
 function idList(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string").slice(0, 20) : [];
 }
 
-const ERRORS: Record<string, string> = {
-  missing: "That request or domain does not exist.",
-  decided: "That request was already decided.",
-  self: "You cannot decide on a request from your own account. Ask another member of staff.",
-  channel: "Choose how you checked this request: the channel through which you reached the signer, or that the document alone decided it.",
-  note: "Write a note of at least 10 characters.",
-  host: "This hostname is no longer accepted as a target.",
-  private: "This host points at a private or reserved address right now, so it cannot be approved. Reject the request and tell the customer why.",
-  lookup: "The DNS lookup for this host failed just now. Nothing was decided. Try again in a minute.",
-  "not-verified": "This domain is not verified, so there is nothing to withdraw.",
-  reason: "Give a reason of at least 5 characters.",
-};
+/** The name of a proof method in the reader's language. English is what methodLabel (lib/verification) gives. */
+function methodName(te: Translate, method: string | null | undefined): string {
+  return (method && maybeT(te, `verifyMethod.${method}`)) || te("verifyMethod.unknown");
+}
+
+/**
+ * How staff checked a request. The record keeps the English label of the channel (REVIEW_CHANNELS,
+ * REJECTION_CHANNELS): a known label is shown in the reader's language, anything else as it was stored.
+ */
+function channelName(te: Translate, stored: string): string {
+  const code = Object.entries(REJECTION_CHANNELS).find(([, label]) => label === stored)?.[0];
+  return code ? codeLabel(te, "rejectionChannel", code) : stored;
+}
+
+function chip(t: Translate, state: ChipState) {
+  return <StateChip state={state} label={t(`chip.${state}`)} />;
+}
 
 const TH = "px-4 py-3";
 const TD = "px-4 py-3 align-top";
 const TEXTAREA = "mt-1.5 w-full rounded-[2px] border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-700";
+const EYEBROW = "text-xs font-semibold uppercase tracking-[0.06em] text-slate-500";
+const FIELD = "mt-3 block text-xs font-medium text-slate-700";
 
 function fileSize(bytes: number) {
   return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -96,6 +104,9 @@ function Message({ tone, children }: { tone: "ok" | "error"; children: React.Rea
 
 export default async function AdminVerificationsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const admin = await requireAdmin();
+  const t = await getT("admin.verifications");
+  const tc = await getT("admin.common");
+  const te = await getT("admin.enums");
   // Every role reads the proofs; decisions, re-checks, withdrawals and the mailbox switch need Ops (S3d).
   const can = staffCan(admin.role);
   const decide = can("domain.approve");
@@ -103,6 +114,7 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
   const one = (key: string) => (typeof params[key] === "string" ? (params[key] as string) : undefined);
   const q = (one("q") || "").trim().toLowerCase().slice(0, 120);
   const now = new Date();
+  const method = (value: string | null | undefined) => methodName(te, value);
 
   const [waiting, domains, request, detail, guards, shared] = await Promise.all([
     // Oldest first: the request that has waited longest is handled first.
@@ -145,270 +157,403 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
     : [[], [], []];
   const [alsoHeldBy, detailMailbox] = detail ? await Promise.all([otherHolders(detail, now), mailboxState(detail.hostname, now)]) : [[], null];
   const detailRemoved = detail && isRemovedDomain(detail) ? (detail.evidence as { removedAt?: string; removedBy?: string }) : null;
+  const detailEvidence = (detail?.evidence ?? null) as { cancelledRuns?: unknown; resumedRuns?: unknown } | null;
+  const cancelledRuns = idList(detailEvidence?.cancelledRuns);
+  const resumedRuns = idList(detailEvidence?.resumedRuns);
+  const detailVerified = detail ? domainState(detail, now) === "verified" : false;
 
   const requestEvidence = request ? manualEvidence(request) : null;
   const requestVersion = requestStatementVersion(requestEvidence);
+  const requestState = request ? manualState(request) : null;
   const lastRecheck = trail.find((row) => row.action === "domain.recheck");
-  const done = one("done") ? DONE[one("done") as string] : null;
-  const error = one("error") ? ERRORS[one("error") as string] ?? "That did not work." : null;
+  const doneCode = one("done");
+  const errorCode = one("error");
+  const done = isOneOf(DONE_CODES, doneCode) ? t(`done.${doneCode}`) : null;
+  const error = errorCode ? (isOneOf(ERROR_CODES, errorCode) ? t(`error.${errorCode}`) : t("failed")) : null;
+
+  // One line on the state of mailbox codes for the host of the open record.
+  const mailboxLine =
+    detail && detailMailbox
+      ? (detailMailbox.off
+          ? [
+              t(detailMailbox.off.by === "staff" ? "record.mailbox.offByStaff" : "record.mailbox.offByOwner", {
+                actor: detailMailbox.off.actor,
+                when: formatMoment(detailMailbox.off.since),
+              }),
+              detailMailbox.off.reason ? t("record.mailbox.offReason", { reason: detailMailbox.off.reason }) : "",
+              t("record.mailbox.offEffect", { host: detail.hostname }),
+            ]
+          : detailMailbox.paused
+            ? [
+                t(detailMailbox.paused.long ? "record.mailbox.pausedLong" : "record.mailbox.paused", {
+                  until: formatMoment(detailMailbox.paused.until),
+                  number: detailMailbox.paused.number,
+                  hours: MAILBOX_LONG_PAUSE_HOURS,
+                }),
+                t("record.mailbox.pausedEffect", { host: detail.hostname }),
+                t("record.mailbox.pausedWho"),
+              ]
+            : [t("record.mailbox.on"), t("record.mailbox.onRule", { tries: MAILBOX_WRONG_TRIES_PER_DAY, minutes: MAILBOX_PAUSE_MINUTES, hours: MAILBOX_LONG_PAUSE_HOURS })]
+        )
+          .filter(Boolean)
+          .join(" ")
+      : "";
+
+  // Right under the search while it shows search results, otherwise at the end of the page.
+  const domainList = (
+    <section aria-label={t("domains.region")} className="mt-8">
+      <h2 className="text-sm font-semibold text-slate-900">{q ? t("domains.matching", { q }) : t("domains.recent")}</h2>
+      <div className="mt-3 overflow-x-auto rounded-[2px] border border-slate-200 bg-white">
+        <table className="w-full min-w-[720px] text-left text-sm">
+          <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
+            <tr>
+              <th className={TH}>{t("col.domain")}</th>
+              <th className={TH}>{t("col.customer")}</th>
+              <th className={TH}>{t("col.method")}</th>
+              <th className={TH}>{t("col.status")}</th>
+              <th className={TH}>{t("col.validUntil")}</th>
+              <th className={TH}>{t("col.record")}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {domains.length === 0 ? (
+              <tr>
+                <td className={`${TD} text-sm text-slate-500`} colSpan={6}>
+                  {t("domains.empty")}
+                </td>
+              </tr>
+            ) : (
+              domains.map((domain) => (
+                <tr key={domain.id}>
+                  <td className={`${TD} font-mono text-xs text-slate-800`}>{domain.hostname}</td>
+                  <td className={`${TD} text-xs text-slate-600`}>{domain.user.email}</td>
+                  <td className={`${TD} text-xs text-slate-600`}>{domain.verifiedMethod ? method(domain.verifiedMethod) : tc("none")}</td>
+                  <td className={TD}>{chip(t, isRemovedDomain(domain) ? "removed" : domainState(domain, now))}</td>
+                  <td className={`${TD} text-xs text-slate-500`}>{domain.expiresAt ? formatDay(domain.expiresAt) : t("domains.notVerified")}</td>
+                  <td className={TD}>
+                    <Link className="text-xs font-medium text-blue-700 hover:underline" href={`/admin/verifications?domain=${domain.id}`}>
+                      {t("evidence")}
+                    </Link>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Verifications</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-        Ownership proofs behind every run. Every proof is kept with its evidence, account, address and time. Review signed authorizations here, re-check a proof,
-        or withdraw one.
-      </p>
+      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
 
       {error ? <Message tone="error">{error}</Message> : null}
       {!error && done ? <Message tone="ok">{done}</Message> : null}
       {decide ? null : (
-        <p data-role-note className="mt-6 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white px-4 py-3 text-xs leading-5 text-slate-600">
-          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
-          <span>
-            You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role, which reads this page. Approving or rejecting a signed authorization, re-checking or withdrawing a
-            proof and switching mailbox codes need the Ops role or higher.
-          </span>
-        </p>
+        <div data-role-note className="mt-6 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white px-4 py-3 text-xs leading-5 text-slate-600">
+          <Icon name="lock" size={16} className="mt-0.5 shrink-0 text-slate-400" />
+          <div>
+            <p>{t("roleNote.reads", { role: STAFF_ROLE_LABELS[admin.role] })}</p>
+            <p>{t("roleNote.needs")}</p>
+          </div>
+        </div>
       )}
 
+      {/* The main action of the page: find a domain. The explanation follows it. */}
+      <form method="get" action="/admin/verifications" role="search" aria-label={t("search.region")} className="mt-6 flex flex-wrap gap-2">
+        <input
+          name="q"
+          defaultValue={q}
+          placeholder={t("search.placeholder")}
+          aria-label={t("search.label")}
+          className="w-full rounded-[2px] border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-700 sm:w-80"
+        />
+        <button className={`${BTN_SECONDARY} px-3 py-2 text-sm`} type="submit">
+          {tc("search")}
+        </button>
+      </form>
+      <p className={LEAD}>{t("lead")}</p>
+
+      {q ? domainList : null}
+
       {request && requestEvidence ? (
-        <section aria-label="Signed authorization review" className="mt-6 rounded-[2px] border border-slate-200 bg-white">
+        <section aria-label={t("review.region")} className="mt-6 rounded-[2px] border border-slate-200 bg-white">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Signed authorization</p>
+              <p className={EYEBROW}>{t("review.eyebrow")}</p>
               <h2 className="mt-1 break-all text-lg font-semibold text-slate-900">{request.domain.hostname}</h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Requested by {request.domain.user.email} on {formatMoment(request.createdAt)}
-              </p>
+              <p className="mt-1 text-sm text-slate-500">{t("review.requestedBy", { email: request.domain.user.email, when: formatMoment(request.createdAt) })}</p>
             </div>
-            <StateChip state={manualState(request) === "open" ? "review" : manualState(request) === "approved" ? "verified" : "rejected"} />
-          </div>
-          <div className="grid gap-6 px-5 py-4 lg:grid-cols-2">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Signer</p>
-              <dl className="mt-3 space-y-2 text-sm">
-                <Fact label="Name">{requestEvidence.signer.name}</Fact>
-                <Fact label="Title">{requestEvidence.signer.title}</Fact>
-                <Fact label="Organisation">{requestEvidence.signer.organisation}</Fact>
-                <Fact label="Business email">{requestEvidence.signer.email}</Fact>
-                <Fact label="Phone">{requestEvidence.signer.phone}</Fact>
-              </dl>
-              <p className="mt-4 text-xs leading-5 text-slate-500">
-                These details come from the requester. Confirm the signer through a channel you found yourself: a published phone number or a role address of the
-                organisation. Do not rely on the contact details above alone.
-              </p>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Document</p>
-              <dl className="mt-3 space-y-2 text-sm">
-                <Fact label="File">
-                  <a className="text-blue-700 hover:underline" href={`/admin/verifications/${request.id}/document`}>
-                    {requestEvidence.document.fileName}
-                  </a>{" "}
-                  ({requestEvidence.document.contentType}, {fileSize(requestEvidence.document.bytes)})
-                </Fact>
-                <Fact label="SHA-256">{requestEvidence.document.sha256}</Fact>
-                <Fact label="Must name">
-                  {request.domain.hostname}, account {requestEvidence.accountEmail}, reference {publishInfo(request.domain).value}
-                </Fact>
-                <Fact label="Statement">
-                  <span data-testid="statement-version">{`Version ${requestVersion}: valid for ${STATEMENT_VALIDITY[requestVersion]}.`}</span>
-                </Fact>
-                <Fact label="Uploaded from">
-                  {request.ip || "unknown address"} · {request.userAgent || "unknown browser"}
-                </Fact>
-              </dl>
-              <p className="mt-4 text-xs leading-5 text-slate-500">
-                {requestVersion === STATEMENT_VERSION
-                  ? `The document must carry the line "Statement version: ${STATEMENT_VERSION}". A statement without that line is the older text, which counts from the date of signature: reject it and ask for the current statement.`
-                  : "This request is from before the statement had versions. Its words count the 90 days from the date of signature, so an approval is valid for 90 days from the day of the upload, the closest date to the signature that we hold."}
-              </p>
-            </div>
+            {chip(t, requestState === "open" ? "review" : requestState === "approved" ? "verified" : "rejected")}
           </div>
 
-          {manualState(request) === "open" && decide ? (
-            <div className="grid gap-6 border-t border-slate-200 px-5 py-4 lg:grid-cols-2">
+          {/* The decision first, the signer and the document to check right below it. Approve stays the first form. */}
+          {requestState === "open" && decide ? (
+            <div className="grid gap-6 border-b border-slate-200 px-5 py-4 lg:grid-cols-2">
               <form action={approveRequestAction}>
                 <input type="hidden" name="requestId" value={request.id} />
-                <p className="text-sm font-semibold text-slate-900">Approve</p>
-                <label className="mt-3 block text-xs font-medium text-slate-700" htmlFor="channel">
-                  How did you confirm the signer?
+                <p className="text-sm font-semibold text-slate-900">{t("review.approve.heading")}</p>
+                <label className={FIELD} htmlFor="channel">
+                  {t("review.approve.channel")}
                 </label>
                 <select id="channel" name="channel" required defaultValue="" className={TEXTAREA}>
                   <option value="" disabled>
-                    Choose a channel
+                    {t("review.approve.choose")}
                   </option>
-                  {Object.entries(REVIEW_CHANNELS).map(([value, label]) => (
+                  {Object.keys(REVIEW_CHANNELS).map((value) => (
                     <option key={value} value={value}>
-                      {label}
+                      {codeLabel(te, "reviewChannel", value)}
                     </option>
                   ))}
                 </select>
-                <label className="mt-3 block text-xs font-medium text-slate-700" htmlFor="approve-note">
-                  Note: who you reached, on which number or address, and what they confirmed
+                <label className={FIELD} htmlFor="approve-note">
+                  {t("review.approve.note")}
                 </label>
                 <textarea id="approve-note" name="note" required minLength={10} maxLength={2000} rows={4} className={TEXTAREA} />
                 <button className={`${BTN_PRIMARY} mt-3 px-4 py-2.5 text-sm`} type="submit">
-                  Approve for 90 days
+                  {t("review.approve.submit")}
                   <Icon name="check" size={16} />
                 </button>
               </form>
               <form action={rejectRequestAction}>
                 <input type="hidden" name="requestId" value={request.id} />
-                <p className="text-sm font-semibold text-slate-900">Reject</p>
-                <label className="mt-3 block text-xs font-medium text-slate-700" htmlFor="reject-channel">
-                  How did you check this request?
+                <p className="text-sm font-semibold text-slate-900">{t("review.reject.heading")}</p>
+                <label className={FIELD} htmlFor="reject-channel">
+                  {t("review.reject.channel")}
                 </label>
                 <select id="reject-channel" name="channel" required defaultValue="" className={TEXTAREA}>
                   <option value="" disabled>
-                    Choose what you did
+                    {t("review.reject.choose")}
                   </option>
-                  {Object.entries(REJECTION_CHANNELS).map(([value, label]) => (
+                  {Object.keys(REJECTION_CHANNELS).map((value) => (
                     <option key={value} value={value}>
-                      {label}
+                      {codeLabel(te, "rejectionChannel", value)}
                     </option>
                   ))}
                 </select>
-                <label className="mt-3 block text-xs font-medium text-slate-700" htmlFor="reject-note">
-                  Reason. The customer reads this text.
+                <label className={FIELD} htmlFor="reject-note">
+                  {t("review.reject.note")}
                 </label>
                 <textarea id="reject-note" name="note" required minLength={10} maxLength={2000} rows={4} className={TEXTAREA} />
                 <button className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`} type="submit">
-                  Reject
+                  {t("review.reject.submit")}
                   <Icon name="close" size={16} />
                 </button>
               </form>
             </div>
-          ) : manualState(request) === "open" ? (
-            <div className="border-t border-slate-200 px-5 py-4 text-sm leading-6 text-slate-600">Waiting for a decision by staff with the Ops role or higher.</div>
+          ) : requestState === "open" ? (
+            <div className="border-b border-slate-200 px-5 py-4">
+              <HelpLine icon="lock">{t("review.waiting")}</HelpLine>
+            </div>
+          ) : requestEvidence.review ? (
+            <div className="space-y-1 border-b border-slate-200 px-5 py-4 text-sm leading-6 text-slate-600">
+              <p className="flex items-start gap-2">
+                <Icon name={requestEvidence.review.decision === "approved" ? "check_circle" : "cancel"} size={18} className="mt-0.5 shrink-0 text-slate-400" />
+                <span>
+                  {t(requestEvidence.review.decision === "approved" ? "review.decided.approved" : "review.decided.rejected", {
+                    by: requestEvidence.review.by,
+                    when: formatMoment(new Date(requestEvidence.review.at)),
+                  })}
+                </span>
+              </p>
+              {requestEvidence.review.channel ? (
+                <p className="pl-[26px]">
+                  {t(requestEvidence.review.decision === "approved" ? "review.decided.confirmedBy" : "review.decided.checkedBy", {
+                    channel: channelName(te, requestEvidence.review.channel),
+                  })}
+                </p>
+              ) : null}
+              <p className="pl-[26px]">{t("review.decided.note", { note: requestEvidence.review.note })}</p>
+            </div>
           ) : (
-            <div className="border-t border-slate-200 px-5 py-4 text-sm leading-6 text-slate-600">
-              {requestEvidence.review
-                ? `${requestEvidence.review.decision === "approved" ? "Approved" : "Rejected"} by ${requestEvidence.review.by} on ${formatMoment(new Date(requestEvidence.review.at))}. ${requestEvidence.review.channel ? `${requestEvidence.review.decision === "approved" ? "Confirmed by" : "Checked by"}: ${requestEvidence.review.channel}. ` : ""}Note: ${requestEvidence.review.note}`
-                : `This request was closed without a decision by staff. ${(request.lastError || "").replace(/^(rejected|closed):\s*/, "")}`}
+            <div className="space-y-1 border-b border-slate-200 px-5 py-4 text-sm leading-6 text-slate-600">
+              <p className="flex items-start gap-2">
+                <Icon name="do_not_disturb_on" size={18} className="mt-0.5 shrink-0 text-slate-400" />
+                <span>{t("review.closed")}</span>
+              </p>
+              {/* Why it was closed, as the record keeps it. */}
+              {request.lastError ? <p className="pl-[26px]">{request.lastError.replace(/^(rejected|closed):\s*/, "")}</p> : null}
             </div>
           )}
+
+          <div className="grid gap-6 px-5 py-4 lg:grid-cols-2">
+            <div>
+              <p className={EYEBROW}>{t("review.signer.heading")}</p>
+              <dl className="mt-3 space-y-2 text-sm">
+                <Fact label={t("review.signer.name")}>{requestEvidence.signer.name}</Fact>
+                <Fact label={t("review.signer.title")}>{requestEvidence.signer.title}</Fact>
+                <Fact label={t("review.signer.organisation")}>{requestEvidence.signer.organisation}</Fact>
+                <Fact label={t("review.signer.email")}>{requestEvidence.signer.email}</Fact>
+                <Fact label={t("review.signer.phone")}>{requestEvidence.signer.phone}</Fact>
+              </dl>
+              <div className="mt-4 space-y-1">
+                <HelpLine icon="warning">{t("review.signer.fromRequester")}</HelpLine>
+                <HelpLine icon="call">{t("review.signer.confirm")}</HelpLine>
+              </div>
+            </div>
+            <div>
+              <p className={EYEBROW}>{t("review.document.heading")}</p>
+              <dl className="mt-3 space-y-2 text-sm">
+                <Fact label={t("review.document.file")}>
+                  <a className="text-blue-700 hover:underline" href={`/admin/verifications/${request.id}/document`}>
+                    {requestEvidence.document.fileName}
+                  </a>{" "}
+                  ({requestEvidence.document.contentType}, {fileSize(requestEvidence.document.bytes)})
+                </Fact>
+                <Fact label={t("review.document.sha256")}>{requestEvidence.document.sha256}</Fact>
+                <Fact label={t("review.document.mustName")}>
+                  {t("review.document.mustNameValue", { host: request.domain.hostname, email: requestEvidence.accountEmail, reference: publishInfo(request.domain).value })}
+                </Fact>
+                <Fact label={t("review.document.statement")}>
+                  <span data-testid="statement-version">
+                    {t("review.document.statementValue", { version: requestVersion, validity: codeLabel(te, "statementValidity", requestVersion) })}
+                  </span>
+                </Fact>
+                <Fact label={t("review.document.uploadedFrom")}>
+                  {request.ip || t("review.document.unknownAddress")} · {request.userAgent || t("review.document.unknownBrowser")}
+                </Fact>
+              </dl>
+              <div className="mt-4 space-y-1">
+                {requestVersion === STATEMENT_VERSION ? (
+                  <>
+                    <HelpLine icon="rule">{t("review.document.versionLine", { version: STATEMENT_VERSION })}</HelpLine>
+                    <HelpLine icon="warning">{t("review.document.versionMissing")}</HelpLine>
+                  </>
+                ) : (
+                  <>
+                    <HelpLine icon="history">{t("review.document.v1")}</HelpLine>
+                    <HelpLine icon="event">{t("review.document.v1Validity")}</HelpLine>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
         </section>
       ) : null}
 
       {detail ? (
-        <section aria-label="Proof record" className="mt-6 rounded-[2px] border border-slate-200 bg-white">
+        <section aria-label={t("record.region")} className="mt-6 rounded-[2px] border border-slate-200 bg-white">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Proof record</p>
+              <p className={EYEBROW}>{t("record.eyebrow")}</p>
               <h2 className="mt-1 break-all text-lg font-semibold text-slate-900">{detail.hostname}</h2>
               <p className="mt-1 text-sm text-slate-500">
-                {detail.user.email} · {detail.verifiedMethod ? methodLabel(detail.verifiedMethod) : "no proof yet"}
-                {detail.expiresAt ? ` · valid until ${formatDay(detail.expiresAt)}` : ""}
+                {detail.user.email} · {detail.verifiedMethod ? method(detail.verifiedMethod) : t("record.noProof")}
+                {detail.expiresAt ? ` · ${t("record.validUntil", { day: formatDay(detail.expiresAt) })}` : ""}
               </p>
-              {idList((detail.evidence as { cancelledRuns?: unknown } | null)?.cancelledRuns).length > 0 ? (
+              {cancelledRuns.length > 0 ? (
                 <p data-testid="cancelled-runs" className="mt-1 text-sm text-slate-500">
-                  {`Runs cancelled or told to stop at the withdrawal: ${idList((detail.evidence as { cancelledRuns?: unknown } | null)?.cancelledRuns).join(", ")}`}
+                  {t("record.cancelledRuns", { ids: cancelledRuns.join(", ") })}
                 </p>
               ) : null}
-              {idList((detail.evidence as { resumedRuns?: unknown } | null)?.resumedRuns).length > 0 ? (
+              {resumedRuns.length > 0 ? (
                 <p data-testid="resumed-runs" className="mt-1 text-sm text-slate-500">
-                  {`Runs put back in the queue by the last proof: ${idList((detail.evidence as { resumedRuns?: unknown } | null)?.resumedRuns).join(", ")}`}
+                  {t("record.resumedRuns", { ids: resumedRuns.join(", ") })}
                 </p>
               ) : null}
               {detailRemoved ? (
                 <p data-testid="removed-note" className="mt-1 text-sm text-slate-500">
-                  {`Removed from the account by ${detailRemoved.removedBy || "the customer"} on ${detailRemoved.removedAt ? formatMoment(new Date(detailRemoved.removedAt)) : "an unknown date"}. The customer no longer sees this domain. The proofs, attempts and uploads below are kept.`}
+                  {`${t("record.removed", {
+                    by: detailRemoved.removedBy || t("record.removedByCustomer"),
+                    when: detailRemoved.removedAt ? formatMoment(new Date(detailRemoved.removedAt)) : t("record.unknownDate"),
+                  })} ${t("record.removedKept")}`}
                 </p>
               ) : null}
               {alsoHeldBy.length > 0 ? (
                 <p data-testid="also-held-by" className="mt-1 text-sm text-slate-500">
-                  {`Also verified by ${alsoHeldBy.length === 1 ? "another account" : `${alsoHeldBy.length} other accounts`}: ${alsoHeldBy.map((other) => `${other.user.email} (${methodLabel(other.verifiedMethod)})`).join(", ")}.`}
+                  {t("record.alsoHeldBy", {
+                    count: alsoHeldBy.length,
+                    list: alsoHeldBy.map((other) => `${other.user.email} (${method(other.verifiedMethod)})`).join(", "),
+                  })}
                 </p>
               ) : null}
             </div>
-            <StateChip state={detailRemoved ? "removed" : domainState(detail, now)} />
+            {chip(t, detailRemoved ? "removed" : domainState(detail, now))}
           </div>
 
           <div className="grid gap-6 border-b border-slate-200 px-5 py-4 lg:grid-cols-2">
             <div>
-              <p className="text-sm font-semibold text-slate-900">Re-check now</p>
-              <p className="mt-1 text-xs leading-5 text-slate-500">
-                The same check a run start does. For every method the host and its www form must not point at a private or reserved address. DNS, file and meta
-                proofs are then looked up on the internet; role-mailbox and signed-authorization proofs are checked for status and date.
-              </p>
+              <p className="text-sm font-semibold text-slate-900">{t("record.recheck.heading")}</p>
+              <HelpLine className="mt-1">{t("record.recheck.help")}</HelpLine>
+              <MoreInfo className="mt-1">
+                <p>{t("record.recheck.private")}</p>
+                <p>{t("record.recheck.how")}</p>
+              </MoreInfo>
               {can("domain.recheck") ? (
                 <form action={recheckDomainAction} className="mt-3">
                   <input type="hidden" name="domainId" value={detail.id} />
                   <button className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`} type="submit">
-                    Re-check now
+                    {t("record.recheck.submit")}
                     <Icon name="sync" size={16} />
                   </button>
                 </form>
               ) : null}
               {lastRecheck ? (
                 <div className="mt-3" data-testid="last-recheck">
-                  <p className="text-xs text-slate-500">
-                    Last re-check by {lastRecheck.actor} on {formatMoment(lastRecheck.createdAt)}
-                  </p>
+                  <p className="text-xs text-slate-500">{t("record.recheck.last", { actor: lastRecheck.actor, when: formatMoment(lastRecheck.createdAt) })}</p>
                   <Json value={(lastRecheck.meta as { result?: unknown } | null)?.result ?? null} />
                 </div>
               ) : null}
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-900">Withdraw the verification</p>
-              {domainState(detail, now) === "verified" && can("domain.revoke") ? (
+              <p className="text-sm font-semibold text-slate-900">{t("record.withdraw.heading")}</p>
+              {detailVerified && can("domain.revoke") ? (
                 <form action={revokeDomainAction} className="mt-1">
                   <input type="hidden" name="domainId" value={detail.id} />
-                  <label className="block text-xs leading-5 text-slate-500" htmlFor="reason">
-                    The proof stays on record as revoked, the publish value changes and the customer is told. The customer reads this reason.
+                  <HelpLine>{t("record.withdraw.help")}</HelpLine>
+                  <label className={FIELD} htmlFor="reason">
+                    {t("record.withdraw.reason")}
                   </label>
                   <textarea id="reason" name="reason" required minLength={5} maxLength={1000} rows={3} className={TEXTAREA} />
                   <button className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`} type="submit">
-                    Withdraw
+                    {t("record.withdraw.submit")}
                     <Icon name="block" size={16} />
                   </button>
                 </form>
-              ) : domainState(detail, now) === "verified" ? (
-                <p className="mt-1 text-xs leading-5 text-slate-500">Withdrawing a verification needs the Ops role or higher.</p>
+              ) : detailVerified ? (
+                <HelpLine icon="lock" className="mt-1">
+                  {t("record.withdraw.needsOps")}
+                </HelpLine>
               ) : (
-                <p className="mt-1 text-xs leading-5 text-slate-500">Only a verified domain can be withdrawn.</p>
+                <HelpLine className="mt-1">{t("record.withdraw.onlyVerified")}</HelpLine>
               )}
             </div>
           </div>
 
           {detailMailbox ? (
             <div data-testid="mailbox-guard" className="border-b border-slate-200 px-5 py-4">
-              <p className="text-sm font-semibold text-slate-900">Mailbox codes for this host</p>
-              <p data-testid="mailbox-state" className="mt-1 max-w-3xl text-xs leading-5 text-slate-500">
-                {detailMailbox.off
-                  ? `Switched off by ${detailMailbox.off.by === "staff" ? "staff" : "a verified owner"} (${detailMailbox.off.actor}) on ${formatMoment(detailMailbox.off.since)}${detailMailbox.off.reason ? `. Reason: ${detailMailbox.off.reason}` : ""}. No code is sent or accepted for ${detail.hostname}, in any account.`
-                  : detailMailbox.paused
-                    ? `Paused until ${formatMoment(detailMailbox.paused.until)}, pause ${detailMailbox.paused.number} within 24 hours${detailMailbox.paused.long ? ", which lasts 24 hours" : ""}. No code is sent or accepted for ${detail.hostname} until then, in any account. Who entered the wrong codes is in the audit trail below.`
-                    : `On. ${MAILBOX_WRONG_TRIES_PER_DAY} wrong codes for the host within 24 hours, in any account, pause them for ${MAILBOX_PAUSE_MINUTES} minutes; a third pause within 24 hours lasts ${MAILBOX_LONG_PAUSE_HOURS} hours and opens a ticket.`}
+              <p className="text-sm font-semibold text-slate-900">{t("record.mailbox.heading")}</p>
+              <p data-testid="mailbox-state" className="mt-1 flex max-w-3xl items-start gap-1.5 text-xs leading-5 text-slate-500">
+                <Icon name={detailMailbox.off ? "toggle_off" : detailMailbox.paused ? "pause_circle" : "toggle_on"} size={15} className="mt-0.5 shrink-0 text-slate-400" />
+                <span className="min-w-0">{mailboxLine}</span>
               </p>
               {can("domain.mailbox.switch") ? (
                 <div className="mt-3 grid gap-6 lg:grid-cols-2">
                   <form action={mailboxSwitchAction}>
                     <input type="hidden" name="domainId" value={detail.id} />
                     <input type="hidden" name="switch" value={detailMailbox.off ? "on" : "off"} />
-                    <label className="block text-xs leading-5 text-slate-500" htmlFor="mailbox-switch-reason">
-                      {detailMailbox.off
-                        ? "Switch them on again for every account that holds this host. The reason is kept in the audit trail."
-                        : "Switch them off for every account that holds this host, for example when a verified owner asks or after a review. Open codes are closed. Only staff can switch them on again. The reason is kept in the audit trail."}
+                    <HelpLine>{t(detailMailbox.off ? "record.mailbox.switchOnHelp" : "record.mailbox.switchOffHelp")}</HelpLine>
+                    {detailMailbox.off ? null : <HelpLine icon="lock">{t("record.mailbox.switchOffNote")}</HelpLine>}
+                    <label className={FIELD} htmlFor="mailbox-switch-reason">
+                      {t("record.mailbox.reason")}
                     </label>
                     <textarea id="mailbox-switch-reason" name="mailboxReason" required minLength={5} maxLength={1000} rows={2} className={TEXTAREA} />
                     <button className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`} type="submit">
-                      {detailMailbox.off ? "Switch mailbox codes on" : "Switch mailbox codes off"}
+                      {t(detailMailbox.off ? "record.mailbox.switchOn" : "record.mailbox.switchOff")}
                       <Icon name={detailMailbox.off ? "toggle_on" : "toggle_off"} size={16} />
                     </button>
                   </form>
                   {detailMailbox.paused && !detailMailbox.off ? (
                     <form action={mailboxLiftAction}>
                       <input type="hidden" name="domainId" value={detail.id} />
-                      <label className="block text-xs leading-5 text-slate-500" htmlFor="mailbox-lift-reason">
-                        End the pause now. Wrong codes of the last 24 hours still count, so the next wrong code pauses mailbox codes again. The reason is kept in the
-                        audit trail.
+                      <HelpLine>{t("record.mailbox.liftHelp")}</HelpLine>
+                      <label className={FIELD} htmlFor="mailbox-lift-reason">
+                        {t("record.mailbox.reason")}
                       </label>
                       <textarea id="mailbox-lift-reason" name="mailboxReason" required minLength={5} maxLength={1000} rows={2} className={TEXTAREA} />
                       <button className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`} type="submit">
-                        Lift the pause
+                        {t("record.mailbox.lift")}
                         <Icon name="lock_open" size={16} />
                       </button>
                     </form>
@@ -419,32 +564,32 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
           ) : null}
 
           <div className="border-b border-slate-200 px-5 py-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Proofs ({proofs.length})</p>
+            <p className={EYEBROW}>{t("record.proofs.heading", { count: proofs.length })}</p>
             {proofs.length === 0 ? (
-              <p className="mt-3 text-sm text-slate-500">No proof has been recorded for this domain.</p>
+              <p className="mt-3 text-sm text-slate-500">{t("record.proofs.empty")}</p>
             ) : (
               proofs.map((proof) => (
                 <article key={proof.id} data-proof={proof.id} className="mt-4 rounded-[2px] border border-slate-200 p-4">
                   <p className="text-sm font-semibold text-slate-900">
-                    {methodLabel(proof.method)} · {formatMoment(proof.verifiedAt)}
-                    {proof.revokedAt ? " · revoked" : proof.validUntil <= now ? " · expired" : ""}
+                    {method(proof.method)} · {formatMoment(proof.verifiedAt)}
+                    {proof.revokedAt ? ` · ${t("record.proofs.revoked")}` : proof.validUntil <= now ? ` · ${t("record.proofs.expired")}` : ""}
                   </p>
                   <dl className="mt-3 space-y-2 text-sm">
-                    <Fact label="Proof id">{proof.id}</Fact>
-                    <Fact label="Account">{proof.accountEmail}</Fact>
-                    <Fact label="Address">{proof.ip || "not recorded"}</Fact>
-                    <Fact label="User agent">{proof.userAgent || "not recorded"}</Fact>
-                    <Fact label="Valid until">{formatMoment(proof.validUntil)}</Fact>
-                    <Fact label="Evidence hash">{proof.evidenceHash}</Fact>
+                    <Fact label={t("record.proofs.id")}>{proof.id}</Fact>
+                    <Fact label={t("record.proofs.account")}>{proof.accountEmail}</Fact>
+                    <Fact label={t("record.proofs.address")}>{proof.ip || tc("notRecorded")}</Fact>
+                    <Fact label={t("record.proofs.userAgent")}>{proof.userAgent || tc("notRecorded")}</Fact>
+                    <Fact label={t("record.proofs.validUntil")}>{formatMoment(proof.validUntil)}</Fact>
+                    <Fact label={t("record.proofs.evidenceHash")}>{proof.evidenceHash}</Fact>
                     {proof.revokedAt ? (
-                      <Fact label="Revoked">
-                        {formatMoment(proof.revokedAt)} by {proof.revokedBy}: {proof.revokedReason}
+                      <Fact label={t("record.proofs.revokedLabel")}>
+                        {t("record.proofs.revokedValue", { when: formatMoment(proof.revokedAt), by: proof.revokedBy, reason: proof.revokedReason })}
                       </Fact>
                     ) : null}
                   </dl>
-                  <p className="mt-4 text-xs font-medium text-slate-700">Scope</p>
+                  <p className="mt-4 text-xs font-medium text-slate-700">{t("record.proofs.scope")}</p>
                   <Json value={proof.scope} />
-                  <p className="mt-4 text-xs font-medium text-slate-700">Evidence</p>
+                  <p className="mt-4 text-xs font-medium text-slate-700">{t("record.proofs.evidence")}</p>
                   <Json value={proof.evidence} />
                 </article>
               ))
@@ -453,40 +598,42 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
 
           <div className="grid gap-6 px-5 py-4 lg:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Attempts</p>
+              <p className={EYEBROW}>{t("record.attempts.heading")}</p>
               {attempts.length === 0 ? (
-                <p className="mt-3 text-sm text-slate-500">None.</p>
+                <p className="mt-3 text-sm text-slate-500">{t("record.none")}</p>
               ) : (
                 <ul className="mt-3 divide-y divide-slate-100 text-xs text-slate-600">
                   {attempts.map((attempt) => (
                     <li key={attempt.id} className="py-2">
-                      <span className="font-medium text-slate-900">{methodLabel(attempt.method)}</span> · {formatMoment(attempt.createdAt)} · {attempt.attempts} tr
-                      {attempt.attempts === 1 ? "y" : "ies"} · {attempt.verifiedAt ? "succeeded" : attempt.usedAt ? "closed" : "open"}
+                      <span className="font-medium text-slate-900">{method(attempt.method)}</span> · {formatMoment(attempt.createdAt)} ·{" "}
+                      {t("record.attempts.tries", { count: attempt.attempts })} ·{" "}
+                      {attempt.verifiedAt ? t("record.attempts.succeeded") : attempt.usedAt ? t("record.attempts.closed") : t("record.attempts.open")}
                       {attempt.method === "manual" ? (
                         <>
                           {" · "}
                           <Link className="text-blue-700 hover:underline" href={`/admin/verifications?request=${attempt.id}`}>
-                            open request
+                            {t("record.attempts.openRequest")}
                           </Link>
                         </>
                       ) : null}
+                      {/* Stored with the attempt, as it was written. */}
                       {attempt.lastError ? <span className="block text-slate-500">{attempt.lastError}</span> : null}
-                      <span className="block text-slate-400">{attempt.ip || "no address"}</span>
+                      <span className="block text-slate-400">{attempt.ip || tc("noAddress")}</span>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Audit trail</p>
+              <p className={EYEBROW}>{t("record.trail.heading")}</p>
               {trail.length === 0 ? (
-                <p className="mt-3 text-sm text-slate-500">None.</p>
+                <p className="mt-3 text-sm text-slate-500">{t("record.none")}</p>
               ) : (
                 <ul className="mt-3 divide-y divide-slate-100 text-xs text-slate-600">
                   {trail.map((row) => (
                     <li key={row.id} className="py-2">
                       <span className="font-mono text-slate-900">{row.action}</span> · {row.actor} · {formatMoment(row.createdAt)}
-                      <span className="block text-slate-400">{row.ip || "no address"}</span>
+                      <span className="block text-slate-400">{row.ip || tc("noAddress")}</span>
                     </li>
                   ))}
                 </ul>
@@ -496,20 +643,20 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
         </section>
       ) : null}
 
-      <section aria-label="Waiting for review" className="mt-8">
-        <h2 className="text-sm font-semibold text-slate-900">Signed authorizations waiting for review ({waiting.length})</h2>
+      <section aria-label={t("waiting.region")} className="mt-8">
+        <h2 className="text-sm font-semibold text-slate-900">{t("waiting.heading", { count: waiting.length })}</h2>
         {waiting.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-500">Nothing is waiting.</p>
+          <p className="mt-2 text-sm text-slate-500">{t("waiting.empty")}</p>
         ) : (
           <div className="mt-3 overflow-x-auto rounded-[2px] border border-slate-200 bg-white">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
                 <tr>
-                  <th className={TH}>Domain</th>
-                  <th className={TH}>Customer</th>
-                  <th className={TH}>Signer</th>
-                  <th className={TH}>Uploaded</th>
-                  <th className={TH}>Review</th>
+                  <th className={TH}>{t("col.domain")}</th>
+                  <th className={TH}>{t("col.customer")}</th>
+                  <th className={TH}>{t("col.signer")}</th>
+                  <th className={TH}>{t("col.uploaded")}</th>
+                  <th className={TH}>{t("col.review")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -519,11 +666,11 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
                     <tr key={row.id}>
                       <td className={`${TD} font-mono text-xs text-slate-800`}>{row.domain.hostname}</td>
                       <td className={`${TD} text-xs text-slate-600`}>{row.domain.user.email}</td>
-                      <td className={`${TD} text-xs text-slate-600`}>{evidence ? `${evidence.signer.name}, ${evidence.signer.organisation}` : "unreadable"}</td>
+                      <td className={`${TD} text-xs text-slate-600`}>{evidence ? `${evidence.signer.name}, ${evidence.signer.organisation}` : t("waiting.unreadable")}</td>
                       <td className={`${TD} text-xs text-slate-500`}>{formatMoment(row.createdAt)}</td>
                       <td className={TD}>
                         <Link className="text-xs font-medium text-blue-700 hover:underline" href={`/admin/verifications?request=${row.id}`}>
-                          Review
+                          {t("waiting.review")}
                         </Link>
                       </td>
                     </tr>
@@ -535,23 +682,25 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
         )}
       </section>
 
-      <section aria-label="Mailbox codes paused or switched off" className="mt-8">
-        <h2 className="text-sm font-semibold text-slate-900">Mailbox codes paused or switched off ({guards.length})</h2>
-        <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-500">
-          {`${MAILBOX_WRONG_TRIES_PER_DAY} wrong codes for a host within 24 hours, over all codes and accounts, pause its mailbox codes for ${MAILBOX_PAUSE_MINUTES} minutes. While that count stands every further wrong code pauses them again, and a third pause within 24 hours lasts ${MAILBOX_LONG_PAUSE_HOURS} hours and opens a ticket. Only a verified owner or staff switch them off. The other four methods keep working throughout.`}
-        </p>
+      <section aria-label={t("guards.region")} className="mt-8">
+        <h2 className="text-sm font-semibold text-slate-900">{t("guards.heading", { count: guards.length })}</h2>
+        <HelpLine className="mt-1 max-w-2xl">{t("guards.help", { tries: MAILBOX_WRONG_TRIES_PER_DAY, minutes: MAILBOX_PAUSE_MINUTES })}</HelpLine>
+        <MoreInfo className="mt-1">
+          <p>{t("guards.again", { hours: MAILBOX_LONG_PAUSE_HOURS })}</p>
+          <p>{t("guards.switch")}</p>
+        </MoreInfo>
         {guards.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-500">Mailbox codes are on for every host.</p>
+          <p className="mt-2 text-sm text-slate-500">{t("guards.empty")}</p>
         ) : (
           <div className="mt-3 overflow-x-auto rounded-[2px] border border-slate-200 bg-white">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
                 <tr>
-                  <th className={TH}>Host</th>
-                  <th className={TH}>State</th>
-                  <th className={TH}>Since</th>
-                  <th className={TH}>Details</th>
-                  <th className={TH}>Record</th>
+                  <th className={TH}>{t("col.host")}</th>
+                  <th className={TH}>{t("col.state")}</th>
+                  <th className={TH}>{t("col.since")}</th>
+                  <th className={TH}>{t("col.details")}</th>
+                  <th className={TH}>{t("col.record")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -561,20 +710,24 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
                     <tr key={guard.hostname} data-mailbox-guard={guard.hostname}>
                       <td className={`${TD} font-mono text-xs text-slate-800`}>{guard.hostname}</td>
                       <td className={`${TD} text-xs text-slate-600`}>
-                        {guard.off ? `Switched off by ${guard.off.by === "staff" ? "staff" : "an owner"}` : guard.paused?.long ? "Paused for 24 hours" : "Paused"}
+                        {guard.off
+                          ? t(guard.off.by === "staff" ? "guards.offByStaff" : "guards.offByOwner")
+                          : guard.paused?.long
+                            ? t("guards.pausedLong", { hours: MAILBOX_LONG_PAUSE_HOURS })
+                            : t("guards.paused")}
                       </td>
-                      <td className={`${TD} text-xs text-slate-500`}>{since ? formatMoment(since) : "unknown"}</td>
+                      <td className={`${TD} text-xs text-slate-500`}>{since ? formatMoment(since) : tc("unknown")}</td>
                       <td className={`${TD} text-xs text-slate-600`}>
                         {guard.off
                           ? `${guard.off.actor}${guard.off.reason ? `: ${guard.off.reason}` : ""}`
                           : guard.paused
-                            ? `Until ${formatMoment(guard.paused.until)}, pause ${guard.paused.number} within 24 hours`
+                            ? t("guards.until", { until: formatMoment(guard.paused.until), number: guard.paused.number })
                             : ""}
                       </td>
                       <td className={TD}>
                         {guard.domainId ? (
                           <Link className="text-xs font-medium text-blue-700 hover:underline" href={`/admin/verifications?domain=${guard.domainId}`}>
-                            Evidence
+                            {t("evidence")}
                           </Link>
                         ) : null}
                       </td>
@@ -587,25 +740,25 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
         )}
       </section>
 
-      <section aria-label="Hosts verified by more than one account" className="mt-8">
-        <h2 className="text-sm font-semibold text-slate-900">Hosts verified by more than one account ({shared.length})</h2>
-        <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-500">
-          Allowed: an agency and its client can both hold a proof for the same site. Each account proved control on its own. Look here when a notice names a site
-          and you need to know who can order tests for it.
-        </p>
+      <section aria-label={t("shared.region")} className="mt-8">
+        <h2 className="text-sm font-semibold text-slate-900">{t("shared.heading", { count: shared.length })}</h2>
+        <HelpLine className="mt-1 max-w-2xl">{t("shared.help")}</HelpLine>
+        <MoreInfo className="mt-1">
+          <p>{t("shared.more")}</p>
+        </MoreInfo>
         {shared.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-500">No host is verified by two accounts at the moment.</p>
+          <p className="mt-2 text-sm text-slate-500">{t("shared.empty")}</p>
         ) : (
           <div className="mt-3 overflow-x-auto rounded-[2px] border border-slate-200 bg-white">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
                 <tr>
-                  <th className={TH}>Host</th>
-                  <th className={TH}>Account</th>
-                  <th className={TH}>Method</th>
-                  <th className={TH}>Verified</th>
-                  <th className={TH}>Valid until</th>
-                  <th className={TH}>Record</th>
+                  <th className={TH}>{t("col.host")}</th>
+                  <th className={TH}>{t("col.account")}</th>
+                  <th className={TH}>{t("col.method")}</th>
+                  <th className={TH}>{t("col.verified")}</th>
+                  <th className={TH}>{t("col.validUntil")}</th>
+                  <th className={TH}>{t("col.record")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -614,12 +767,12 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
                     <tr key={holder.id} data-shared-host={host.hostname}>
                       <td className={`${TD} font-mono text-xs text-slate-800`}>{host.hostname}</td>
                       <td className={`${TD} text-xs text-slate-600`}>{holder.user.email}</td>
-                      <td className={`${TD} text-xs text-slate-600`}>{methodLabel(holder.verifiedMethod)}</td>
-                      <td className={`${TD} text-xs text-slate-500`}>{holder.verifiedAt ? formatMoment(holder.verifiedAt) : "unknown"}</td>
-                      <td className={`${TD} text-xs text-slate-500`}>{holder.expiresAt ? formatDay(holder.expiresAt) : "unknown"}</td>
+                      <td className={`${TD} text-xs text-slate-600`}>{method(holder.verifiedMethod)}</td>
+                      <td className={`${TD} text-xs text-slate-500`}>{holder.verifiedAt ? formatMoment(holder.verifiedAt) : tc("unknown")}</td>
+                      <td className={`${TD} text-xs text-slate-500`}>{holder.expiresAt ? formatDay(holder.expiresAt) : tc("unknown")}</td>
                       <td className={TD}>
                         <Link className="text-xs font-medium text-blue-700 hover:underline" href={`/admin/verifications?domain=${holder.id}`}>
-                          Evidence
+                          {t("evidence")}
                         </Link>
                       </td>
                     </tr>
@@ -631,57 +784,7 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
         )}
       </section>
 
-      <section aria-label="Domains" className="mt-8">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-sm font-semibold text-slate-900">{q ? `Domains matching "${q}"` : "Domains, most recently changed first"}</h2>
-          <form method="get" action="/admin/verifications" className="flex gap-2">
-            <input name="q" defaultValue={q} placeholder="Hostname or customer email" aria-label="Search domains" className="w-64 rounded-[2px] border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-700" />
-            <button className={`${BTN_SECONDARY} px-3 py-2 text-sm`} type="submit">
-              Search
-            </button>
-          </form>
-        </div>
-        <div className="mt-3 overflow-x-auto rounded-[2px] border border-slate-200 bg-white">
-          <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
-              <tr>
-                <th className={TH}>Domain</th>
-                <th className={TH}>Customer</th>
-                <th className={TH}>Method</th>
-                <th className={TH}>Status</th>
-                <th className={TH}>Valid until</th>
-                <th className={TH}>Record</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {domains.length === 0 ? (
-                <tr>
-                  <td className={`${TD} text-sm text-slate-500`} colSpan={6}>
-                    No domains found.
-                  </td>
-                </tr>
-              ) : (
-                domains.map((domain) => (
-                  <tr key={domain.id}>
-                    <td className={`${TD} font-mono text-xs text-slate-800`}>{domain.hostname}</td>
-                    <td className={`${TD} text-xs text-slate-600`}>{domain.user.email}</td>
-                    <td className={`${TD} text-xs text-slate-600`}>{domain.verifiedMethod ? methodLabel(domain.verifiedMethod) : "none"}</td>
-                    <td className={TD}>
-                      <StateChip state={isRemovedDomain(domain) ? "removed" : domainState(domain, now)} />
-                    </td>
-                    <td className={`${TD} text-xs text-slate-500`}>{domain.expiresAt ? formatDay(domain.expiresAt) : "not verified"}</td>
-                    <td className={TD}>
-                      <Link className="text-xs font-medium text-blue-700 hover:underline" href={`/admin/verifications?domain=${domain.id}`}>
-                        Evidence
-                      </Link>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      {q ? null : domainList}
     </div>
   );
 }

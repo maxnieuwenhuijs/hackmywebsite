@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icon";
+import { useT } from "@/i18n/client";
 import { BTN_SECONDARY } from "@/lib/ui";
 
 /** Copy a draft to the clipboard. The text stays selectable for browsers that refuse. */
-export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
+export function CopyButton({ text, label }: { text: string; label?: string }) {
+  const t = useT("admin.tools");
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -22,16 +24,17 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
       }}
     >
       <Icon name={copied ? "check" : "content_copy"} size={16} />
-      {copied ? "Copied" : label}
+      {copied ? t("copied") : (label ?? t("copy"))}
     </button>
   );
 }
 
-export function PrintButton({ label = "Print or save as PDF" }: { label?: string }) {
+export function PrintButton({ label }: { label?: string }) {
+  const t = useT("admin.tools");
   return (
     <button type="button" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`} onClick={() => window.print()}>
       <Icon name="print" size={16} />
-      {label}
+      {label ?? t("print")}
     </button>
   );
 }

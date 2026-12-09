@@ -103,7 +103,8 @@ test("a ticket stops its run and places a hold, and the holds page releases it",
 
     // What happened and who pays is said in the step the page lands on.
     await expect(page).toHaveURL(/ok=stop-stop-requested&charge=waived&step=contain#contain$/);
-    const notice = contain.locator('[data-notice="ok"]');
+    // The text of the notice, without its icon.
+    const notice = contain.locator('[data-notice="ok"] p');
     await expect(notice).toBeInViewport();
     await expect(notice).toHaveText(
       "The worker is told to stop. It has ten minutes, then the portal ends the run itself. No valid authorization is on file for it, so the customer is not charged.",
@@ -123,7 +124,7 @@ test("a ticket stops its run and places a hold, and the holds page releases it",
     await place.locator('input[name="confirm"]').check();
     await place.getByRole("button", { name: "Place hold" }).click();
     await expect(page).toHaveURL(/ok=hold-placed&step=contain#contain$/);
-    await expect(contain.locator('[data-notice="ok"]')).toHaveText("The hold is placed. Runs under it do not start until it is released.");
+    await expect(contain.locator('[data-notice="ok"] p')).toHaveText("The hold is placed. Runs under it do not start until it is released.");
     const hold = contain.locator("[data-hold]");
     await expect(hold).toHaveCount(1);
     await expect(hold).toContainText(`Every run of ${customer.user.email}`);

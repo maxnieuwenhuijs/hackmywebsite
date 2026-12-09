@@ -4,8 +4,27 @@ import { requireAdmin } from "@/lib/authz";
 import { normalizeTarget, parseUtcDay } from "@/lib/abuse";
 import { prisma } from "@/lib/db";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
+import { Icon } from "@/components/icon";
 import { Explainer } from "@/components/portal/explainer";
-import { CARD, EmptyState, FIELD_LABEL, INPUT, LINK, Notice, PageHeader, Pager, TABLE_HEAD, hrefWith, pageFrom, utc } from "@/components/admin/ui";
+import { getT } from "@/i18n/server";
+import type { Translate } from "@/i18n/translator";
+import {
+  CARD,
+  EmptyState,
+  FIELD_LABEL,
+  HelpLine,
+  INPUT,
+  LEAD,
+  LINK,
+  MoreInfo,
+  Notice,
+  PageHeader,
+  Pager,
+  TABLE_HEAD,
+  hrefWith,
+  pageFrom,
+  utc,
+} from "@/components/admin/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -70,13 +89,14 @@ async function hostFilter(bare: string): Promise<Prisma.AuditLogWhereInput> {
 /** Keys that should never be in the trail. If one slips in, it is not shown. */
 const SENSITIVE_KEY = /(code|token|secret|passphrase|password|private)/i;
 
-function metaEntries(meta: Prisma.JsonValue | null): Array<[string, string]> {
+/** The details of a row as key and value. The keys and values are the row's own; only the marker for a withheld value is translated. */
+function metaEntries(t: Translate, meta: Prisma.JsonValue | null): Array<[string, string]> {
   if (meta === null || meta === undefined) return [];
   if (typeof meta !== "object" || Array.isArray(meta)) return [["value", String(JSON.stringify(meta)).slice(0, 300)]];
   return Object.entries(meta as Record<string, Prisma.JsonValue>)
     .filter(([, value]) => value !== null && value !== "")
     .map(([key, value]): [string, string] => {
-      if (SENSITIVE_KEY.test(key)) return [key, "[hidden]"];
+      if (SENSITIVE_KEY.test(key)) return [key, t("hidden")];
       const text = typeof value === "string" ? value : JSON.stringify(value);
       return [key, (text ?? "").length > 300 ? `${(text ?? "").slice(0, 300)}...` : (text ?? "")];
     });
@@ -96,6 +116,8 @@ function targetHref(target: string): string | null {
 
 export default async function AdminAuditPage({ searchParams }: { searchParams: Promise<Search> }) {
   await requireAdmin();
+  const t = await getT("admin.audit");
+  const tc = await getT("admin.common");
   const params = await searchParams;
   const actor = (params.actor || "").trim().slice(0, 190);
   const action = (params.action || "").trim().slice(0, 190);
@@ -137,70 +159,59 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
 
   return (
     <div>
-      <PageHeader
-        eyebrow="Audit"
-        title="Who did what, and when."
-        lead="Every staff action, every worker event that moves money or stops a run, and every customer action that matters later. Rows are written by the action itself, and nobody can change them from the console."
-      />
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} />
 
-      <Explainer
-        title="How to read a row"
-        open={false}
-        items={[
-          { icon: "person", title: "Actor", text: "admin:<email>, customer:<email>, worker:<name> or system. Search on any part of it." },
-          { icon: "bolt", title: "Action", text: "Dotted, like run.cancel or egress.ip.quarantine. Filter on the first part to see one area." },
-          { icon: "my_location", title: "Target", text: "What it was done to, as kind:id. The common kinds are run, user, domain, abuse, payment, refund, worker, pool and ip." },
-        ]}
-        note="Times are UTC. Codes, tokens and report content are never written to this log."
-      />
-
+      {/* The main action of the page: the filter. The explanation follows it. */}
       <form method="get" className={`mt-6 ${CARD} p-5`}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <label className="block">
-            <span className={FIELD_LABEL}>Actor contains</span>
+            <span className={FIELD_LABEL}>{t("filter.actor")}</span>
             <input name="actor" defaultValue={actor} placeholder="admin:" className={`${INPUT} mt-1.5`} />
           </label>
           <label className="block">
-            <span className={FIELD_LABEL}>Action starts with</span>
+            <span className={FIELD_LABEL}>{t("filter.action")}</span>
             <input name="action" defaultValue={action} placeholder="run." className={`${INPUT} mt-1.5`} />
           </label>
           <label className="block">
-            <span className={FIELD_LABEL}>Target</span>
-            <input name="target" defaultValue={target} placeholder="run:<id> or part of it" className={`${INPUT} mt-1.5`} />
+            <span className={FIELD_LABEL}>{t("filter.target")}</span>
+            <input name="target" defaultValue={target} placeholder={t("filter.targetPlaceholder")} className={`${INPUT} mt-1.5`} />
           </label>
           <label className="block">
-            <span className={FIELD_LABEL}>From (UTC day)</span>
+            <span className={FIELD_LABEL}>{t("filter.from")}</span>
             <input name="from" type="date" defaultValue={from ? params.from : ""} className={`${INPUT} mt-1.5`} />
           </label>
           <label className="block">
-            <span className={FIELD_LABEL}>To (UTC day)</span>
+            <span className={FIELD_LABEL}>{t("filter.to")}</span>
             <input name="to" type="date" defaultValue={to ? params.to : ""} className={`${INPUT} mt-1.5`} />
           </label>
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          <label className="block">
-            <span className={FIELD_LABEL}>Account</span>
-            <input name="customer" defaultValue={account?.email || customer} placeholder="customer@example.com" className={`${INPUT} mt-1.5`} />
-            <span className="mt-1.5 block text-xs leading-5 text-slate-500">
-              The address of an account, or its id. Shows the rows about that account: what it did, and what staff, workers and the system did to it.
-            </span>
-          </label>
-          <label className="block">
-            <span className={FIELD_LABEL}>Host</span>
-            <input name="host" defaultValue={hostInput} placeholder="shop.example.com" className={`${INPUT} mt-1.5`} />
-            <span className="mt-1.5 block text-xs leading-5 text-slate-500">
-              With or without www. Shows the rows whose target is that host (a hold on it), one of its domains, runs or abuse tickets, or a mailbox at it, and the rows whose
-              details name it, such as a queued run or a verification. Related runs and named rows count from the newest {HOST_LOOKUP_LIMIT.toLocaleString("en-GB")}.
-            </span>
-          </label>
+          <div>
+            <label className="block">
+              <span className={FIELD_LABEL}>{t("filter.account")}</span>
+              <input name="customer" defaultValue={account?.email || customer} placeholder="customer@example.com" className={`${INPUT} mt-1.5`} />
+            </label>
+            <HelpLine className="mt-1.5">{t("filter.accountHelp")}</HelpLine>
+          </div>
+          <div>
+            <label className="block">
+              <span className={FIELD_LABEL}>{t("filter.host")}</span>
+              <input name="host" defaultValue={hostInput} placeholder="shop.example.com" className={`${INPUT} mt-1.5`} />
+            </label>
+            <HelpLine className="mt-1.5">{t("filter.hostHelp")}</HelpLine>
+            <MoreInfo className="mt-1">
+              <p>{t("filter.hostTargets")}</p>
+              <p>{t("filter.hostLimit", { limit: HOST_LOOKUP_LIMIT.toLocaleString("en-GB") })}</p>
+            </MoreInfo>
+          </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
           <button type="submit" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
-            Filter
+            {tc("filter")}
           </button>
           {filtered ? (
             <Link href="/admin/audit" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>
-              Clear
+              {tc("clear")}
             </Link>
           ) : null}
         </div>
@@ -208,40 +219,59 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
 
       {customer ? (
         account ? (
-          <p className="mt-4 text-xs leading-5 text-slate-500" data-audit-account={account.id}>
-            Rows about {account.email || "an account without an address"}.{" "}
-            <Link className={LINK} href={`/admin/customers/${account.id}`}>
-              Open the account
-            </Link>
+          <p className="mt-4 flex items-start gap-1.5 text-xs leading-5 text-slate-500" data-audit-account={account.id}>
+            <Icon name="person" size={15} className="mt-0.5 shrink-0 text-slate-400" />
+            <span className="min-w-0">
+              {t("account.rows", { email: account.email || t("account.noAddress") })}{" "}
+              <Link className={LINK} href={`/admin/customers/${account.id}`}>
+                {t("account.open")}
+              </Link>
+            </span>
           </p>
         ) : (
-          <Notice kind="error">No account has the address or id &quot;{customer}&quot;, so no row matches.</Notice>
+          <Notice kind="error">{t("error.noAccount", { customer })}</Notice>
         )
       ) : null}
-      {hostInput && !(host && host.includes(".")) ? <Notice kind="error">&quot;{hostInput}&quot; is not a host name, so no row matches. Write it like shop.example.com.</Notice> : null}
+      {hostInput && !(host && host.includes(".")) ? <Notice kind="error">{t("error.notHost", { host: hostInput })}</Notice> : null}
+
+      <p className={LEAD}>{t("lead")}</p>
+      <HelpLine icon="lock" className="mt-1">
+        {t("locked")}
+      </HelpLine>
+
+      <Explainer
+        title={t("explainer.title")}
+        open={false}
+        items={[
+          { icon: "person", title: t("explainer.actorTitle"), text: t("explainer.actorText") },
+          { icon: "bolt", title: t("explainer.actionTitle"), text: t("explainer.actionText") },
+          { icon: "my_location", title: t("explainer.targetTitle"), text: t("explainer.targetText") },
+        ]}
+        note={t("explainer.note")}
+      />
 
       <div className={`mt-6 overflow-hidden ${CARD}`}>
         {entries.length === 0 ? (
           <EmptyState
             icon="policy"
-            title={filtered ? "No rows match these filters" : "No audit rows yet"}
-            text={filtered ? "Widen the dates or clear a filter." : "The first staff action will show up here."}
+            title={filtered ? t("empty.filteredTitle") : t("empty.title")}
+            text={filtered ? t("empty.filteredText") : t("empty.text")}
           />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[920px] text-left text-sm">
               <thead className={TABLE_HEAD}>
                 <tr>
-                  <th className="px-4 py-3">When</th>
-                  <th className="px-4 py-3">Actor</th>
-                  <th className="px-4 py-3">Action</th>
-                  <th className="px-4 py-3">Target</th>
-                  <th className="px-4 py-3">Details</th>
+                  <th className="px-4 py-3">{t("col.when")}</th>
+                  <th className="px-4 py-3">{t("col.actor")}</th>
+                  <th className="px-4 py-3">{t("col.action")}</th>
+                  <th className="px-4 py-3">{t("col.target")}</th>
+                  <th className="px-4 py-3">{t("col.details")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {entries.map((entry) => {
-                  const meta = metaEntries(entry.meta);
+                  const meta = metaEntries(t, entry.meta);
                   const href = entry.target ? targetHref(entry.target) : null;
                   return (
                     <tr key={entry.id} className="align-top">
@@ -264,16 +294,16 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
                             </Link>
                             {href ? (
                               <Link className={`${LINK} text-[11px]`} href={href}>
-                                Open
+                                {tc("open")}
                               </Link>
                             ) : null}
                           </span>
                         ) : (
-                          <span className="text-slate-400">none</span>
+                          <span className="text-slate-400">{tc("none")}</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-xs text-slate-600">
-                        {meta.length === 0 && !entry.ip ? <span className="text-slate-400">none</span> : null}
+                        {meta.length === 0 && !entry.ip ? <span className="text-slate-400">{tc("none")}</span> : null}
                         {meta.length > 0 ? (
                           <dl className="space-y-0.5">
                             {meta.map(([key, value]) => (
@@ -284,7 +314,7 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
                             ))}
                           </dl>
                         ) : null}
-                        {entry.ip ? <p className="mt-1 text-[11px] text-slate-400">from {entry.ip}</p> : null}
+                        {entry.ip ? <p className="mt-1 text-[11px] text-slate-400">{t("fromIp", { ip: entry.ip })}</p> : null}
                       </td>
                     </tr>
                   );
@@ -295,7 +325,7 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
         )}
       </div>
 
-      <Pager page={page} pageSize={PAGE_SIZE} total={total} noun="rows" hrefFor={(next) => hrefWith("/admin/audit", { ...filters, page: next })} />
+      <Pager page={page} pageSize={PAGE_SIZE} total={total} noun={t("pagerNoun")} hrefFor={(next) => hrefWith("/admin/audit", { ...filters, page: next })} />
     </div>
   );
 }

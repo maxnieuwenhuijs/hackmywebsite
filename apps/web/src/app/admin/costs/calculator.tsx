@@ -15,6 +15,9 @@ import {
   type AiModel,
 } from "@/lib/ai-costs";
 import { formatEur } from "@/lib/pricing";
+import { Icon } from "@/components/icon";
+import { maybeT } from "@/components/admin/i18n";
+import { useT } from "@/i18n/client";
 
 type PackageOption = { tier: string; name: string; priceCents: number };
 
@@ -38,12 +41,18 @@ export function CostCalculator({
   defaultRate: number;
   packages: PackageOption[];
 }) {
+  const t = useT("admin.calculator");
+  const tc = useT("admin.common");
   const [modelId, setModelId] = useState(defaultModelId);
   const [inputTokens, setInputTokens] = useState("5000000");
   const [outputTokens, setOutputTokens] = useState("500000");
   const [cacheTokens, setCacheTokens] = useState("0");
   const [rate, setRate] = useState(String(defaultRate));
   const model = models.find((entry) => entry.id === modelId) ?? models[0];
+  const band = { min: String(TARGET_FACTOR_MIN), max: String(TARGET_FACTOR_MAX) };
+  // The note of a model comes from src/lib/ai-costs.ts in English; the messages hold it per language.
+  const note = maybeT(t, `modelNote.${model.id.replaceAll(".", "_")}`) ?? model.note ?? null;
+  const cacheRate = String(effectiveCacheRate(model));
 
   const result = useMemo(() => {
     const tokens = {
@@ -66,58 +75,60 @@ export function CostCalculator({
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div>
-        <p className="text-sm leading-6 text-slate-600">
-          Reken een run door met de providerprijzen. De uitkomst is de kale API-kost; de portal verkoopt in euro en de
-          factor hieronder is de verhouding tussen verkoopprijs en die kost.
-        </p>
+        <div className="text-sm leading-6 text-slate-600">
+          <p>{t("intro")}</p>
+          <p>{t("introFactor")}</p>
+        </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <label className={`${LABEL} sm:col-span-2`}>
-            Model
+            {t("model")}
             <select value={modelId} onChange={(event) => setModelId(event.target.value)} className={INPUT}>
               {models.map((entry) => (
                 <option key={entry.id} value={entry.id}>
-                  {entry.label} — ${entry.inputUsdPerMillion}/M in, ${entry.outputUsdPerMillion}/M out
+                  {t("option", { label: entry.label, input: String(entry.inputUsdPerMillion), output: String(entry.outputUsdPerMillion) })}
                 </option>
               ))}
             </select>
           </label>
           <label className={LABEL}>
-            Input tokens
+            {t("input")}
             <input value={inputTokens} onChange={(event) => setInputTokens(event.target.value)} inputMode="numeric" className={INPUT} />
           </label>
           <label className={LABEL}>
-            Output tokens
+            {t("output")}
             <input value={outputTokens} onChange={(event) => setOutputTokens(event.target.value)} inputMode="numeric" className={INPUT} />
           </label>
           <label className={LABEL}>
-            Cache-read tokens
+            {t("cache")}
             <input value={cacheTokens} onChange={(event) => setCacheTokens(event.target.value)} inputMode="numeric" className={INPUT} />
           </label>
           <label className={LABEL}>
-            EUR per USD
+            {t("rate")}
             <input value={rate} onChange={(event) => setRate(event.target.value)} inputMode="decimal" className={INPUT} />
           </label>
         </div>
-        <p className="mt-3 text-xs leading-5 text-slate-500">
-          {model.note ?? ""} Cache-read wordt bij {model.label} gerekend tegen{" "}
-          {model.cacheReadUsdPerMillion === null
-            ? `de inputprijs ($${effectiveCacheRate(model)}/M), omdat de provider geen aparte cachereprijs noemt`
-            : `$${effectiveCacheRate(model)}/M`}
-          .
+        <p className="mt-3 flex items-start gap-1.5 text-xs leading-5 text-slate-500">
+          <Icon name="info" size={15} className="mt-0.5 shrink-0 text-slate-400" />
+          <span className="min-w-0">
+            {note ? `${note} ` : ""}
+            {model.cacheReadUsdPerMillion === null
+              ? t("cacheAtInput", { model: model.label, rate: cacheRate })
+              : t("cacheAt", { model: model.label, rate: cacheRate })}
+          </span>
         </p>
       </div>
 
       <div className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-[2px] border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">API-kost</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("apiCost")}</p>
             <p className="mt-1 font-mono text-2xl text-slate-900">{formatUsdCents(Math.round(result.usd * 100))}</p>
-            <p className="mt-1 font-mono text-sm text-slate-600">{formatEur(result.eurCents)} · koers {result.fx.toFixed(2)}</p>
+            <p className="mt-1 font-mono text-sm text-slate-600">{t("rateLine", { amount: formatEur(result.eurCents), rate: result.fx.toFixed(2) })}</p>
           </div>
           <div className="rounded-[2px] border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">Prijs bij 10x / 12,5x</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("priceAt", band)}</p>
             <p className="mt-1 font-mono text-2xl text-slate-900">{formatEur(result.atTen)}</p>
-            <p className="mt-1 font-mono text-sm text-slate-600">{formatEur(result.atTwelve)} bij 12,5x</p>
+            <p className="mt-1 font-mono text-sm text-slate-600">{t("atFactor", { amount: formatEur(result.atTwelve), factor: band.max })}</p>
           </div>
         </div>
 
@@ -125,10 +136,10 @@ export function CostCalculator({
           <table className="w-full min-w-[520px] text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
               <tr>
-                <th className="px-3 py-2.5">Pakket</th>
-                <th className="px-3 py-2.5">Huidige prijs</th>
-                <th className="px-3 py-2.5">Factor</th>
-                <th className="px-3 py-2.5">Marge</th>
+                <th className="px-3 py-2.5">{t("package")}</th>
+                <th className="px-3 py-2.5">{t("price")}</th>
+                <th className="px-3 py-2.5">{t("factor")}</th>
+                <th className="px-3 py-2.5">{t("margin")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -146,7 +157,7 @@ export function CostCalculator({
                   <tr key={entry.tier}>
                     <td className="px-3 py-2.5 text-slate-800">{entry.name}</td>
                     <td className="px-3 py-2.5 font-mono text-slate-700">{formatEur(entry.priceCents)}</td>
-                    <td className={`px-3 py-2.5 font-mono ${tone}`}>{formatFactor(factor)}</td>
+                    <td className={`px-3 py-2.5 font-mono ${tone}`}>{factor === null || !Number.isFinite(factor) ? tc("notAvailable") : formatFactor(factor)}</td>
                     <td className="px-3 py-2.5 font-mono text-slate-700">{formatEur(entry.margin)}</td>
                   </tr>
                 );
@@ -154,10 +165,10 @@ export function CostCalculator({
             </tbody>
           </table>
         </div>
-        <p className="text-xs leading-5 text-slate-500">
-          Groen is binnen de band van {TARGET_FACTOR_MIN}x–{TARGET_FACTOR_MAX}x. Rood is te dun, amber is boven de
-          band (meer marge, maar mogelijk te duur voor de klant).
-        </p>
+        <div className="text-xs leading-5 text-slate-500">
+          <p>{t("legendBand", band)}</p>
+          <p>{t("legendTones")}</p>
+        </div>
       </div>
     </div>
   );

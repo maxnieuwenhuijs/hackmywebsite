@@ -7,19 +7,22 @@ import { readyEmailChanges } from "@/lib/email-change";
 import { formatEur } from "@/lib/pricing";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { isRemovedDomain } from "@/lib/verification";
-import { CARD, EmptyState, FlashFromParams, INPUT, PageHeader, Pager, StatusChip, TABLE_HEAD, hrefWith, pageFrom, utcDate } from "@/components/admin/ui";
+import { Icon } from "@/components/icon";
+import { getT } from "@/i18n/server";
+import { codeMessages } from "@/components/admin/i18n";
+import { CARD, EmptyState, FIELD_LABEL, FlashFromParams, HelpLine, INPUT, LEAD, PageHeader, Pager, StatusChip, TABLE_HEAD, hrefWith, pageFrom, utcDate } from "@/components/admin/ui";
 import { accountsUnderHold } from "../abuse/containment";
 
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 50;
 
-const ERROR: Record<string, string> = {
-  run: "That run does not exist.",
-};
+const ERROR_CODES = ["run"] as const;
 
 export default async function AdminCustomersPage({ searchParams }: { searchParams: Promise<{ q?: string; page?: string; error?: string }> }) {
   await requireAdmin();
+  const t = await getT("admin.customers");
+  const tc = await getT("admin.common");
   const params = await searchParams;
   const q = (params.q || "").trim().slice(0, 190);
   const page = pageFrom(params.page);
@@ -73,28 +76,42 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
 
   return (
     <div>
-      <PageHeader
-        eyebrow="Customers"
-        title="Every account."
-        lead="Find an account by email, name, domain or run id. A customer page shows balance, domains and runs, never report content."
-      />
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} />
 
-      <FlashFromParams params={params} ok={{}} error={ERROR} />
+      <FlashFromParams params={params} ok={{}} error={codeMessages(t, "error", ERROR_CODES)} />
+
+      {/* The main action of the page: find an account. The explanation and the waiting work follow it. */}
+      <form method="get" className={`mt-6 flex flex-wrap items-end gap-3 ${CARD} p-5`}>
+        <label className="block min-w-0 flex-1">
+          <span className={FIELD_LABEL}>{tc("search")}</span>
+          <input name="q" type="search" defaultValue={q} placeholder={t("searchHint")} className={`${INPUT} mt-1.5`} />
+        </label>
+        <button type="submit" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
+          {tc("search")}
+        </button>
+        {q ? (
+          <Link href="/admin/customers" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>
+            {tc("clear")}
+          </Link>
+        ) : null}
+      </form>
+
+      <p className={LEAD}>{t("lead")}</p>
 
       {readyChanges.length > 0 ? (
         <section className={`mt-6 ${CARD} p-5`} data-email-changes-ready={readyChanges.length}>
           <p className="flex items-center gap-2 text-sm font-medium text-slate-900">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-blue-500" aria-hidden="true" />
-            {readyChanges.length === 1 ? "A change of sign-in address waits for staff" : `${readyChanges.length} changes of sign-in address wait for staff`}
+            <Icon name="alternate_email" size={18} className="shrink-0 text-blue-600" />
+            {t("emailChanges.heading", { count: readyChanges.length })}
           </p>
-          <p className="mt-1 text-xs leading-5 text-slate-500">Both mailboxes are proven. Staff with the Ops role apply the change on the customer page.</p>
+          <HelpLine className="mt-1">{t("emailChanges.note")}</HelpLine>
           <ul className="mt-3 space-y-1.5 text-sm">
             {readyChanges.map((request) => (
               <li key={request.id} className="break-words">
                 <Link className="font-medium text-slate-900 hover:text-blue-700" href={`/admin/customers/${request.userId}#sign-in-address`}>
                   {request.user.email || request.oldEmail}
-                </Link>
-                <span className="text-xs text-slate-500">{` to ${request.newEmail}, lapses ${utcDate(request.expiresAt)}`}</span>
+                </Link>{" "}
+                <span className="text-xs text-slate-500">{t("emailChanges.item", { newEmail: request.newEmail, date: utcDate(request.expiresAt) })}</span>
               </li>
             ))}
           </ul>
@@ -104,69 +121,48 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
       {deletions.length > 0 ? (
         <section className={`mt-6 ${CARD} p-5`} data-deletions-open={deletions.length}>
           <p className="flex items-center gap-2 text-sm font-medium text-slate-900">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
-            {deletions.length === 1 ? "An account deletion is scheduled" : `${deletions.length} account deletions are scheduled`}
+            <Icon name="person_remove" size={18} className="shrink-0 text-amber-600" />
+            {t("deletions.heading", { count: deletions.length })}
           </p>
-          <p className="mt-1 text-xs leading-5 text-slate-500">
-            Before the date, staff with the Ops role download the data, record the checks and decide about unused credit on the customer page. The accounts job deletes the account after the date, once nothing holds it back.
-          </p>
+          <HelpLine className="mt-1">{t("deletions.note")}</HelpLine>
           <ul className="mt-3 space-y-1.5 text-sm">
-            {deletions.map((deletion) => (
-              <li key={deletion.id} className="break-words">
-                <Link className="font-medium text-slate-900 hover:text-blue-700" href={`/admin/customers/${deletion.userId}#deletion`}>
-                  {deletion.user.email || deletion.userId}
-                </Link>
-                <span className="text-xs text-slate-500">
-                  {`, deletion on ${deletion.scheduledFor.toISOString().slice(0, 10)}${deletion.scheduledFor <= now ? " (due)" : ""}: ${
-                    !deletion.verifiedAt ? "checks not recorded" : !deletion.decidedAt ? "decision not recorded" : "checked and decided"
-                  }`}
-                </span>
-              </li>
-            ))}
+            {deletions.map((deletion) => {
+              const date = deletion.scheduledFor.toISOString().slice(0, 10);
+              const state = !deletion.verifiedAt ? t("deletions.checksMissing") : !deletion.decidedAt ? t("deletions.decisionMissing") : t("deletions.ready");
+              return (
+                <li key={deletion.id} className="break-words">
+                  <Link className="font-medium text-slate-900 hover:text-blue-700" href={`/admin/customers/${deletion.userId}#deletion`}>
+                    {deletion.user.email || deletion.userId}
+                  </Link>
+                  <span className="text-xs text-slate-500">
+                    {deletion.scheduledFor <= now ? t("deletions.itemDue", { date, state }) : t("deletions.item", { date, state })}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}
-
-      <form method="get" className={`mt-6 flex flex-wrap items-end gap-3 ${CARD} p-5`}>
-        <label className="block min-w-0 flex-1">
-          <span className="text-xs font-medium text-slate-700">Search</span>
-          <input
-            name="q"
-            type="search"
-            defaultValue={q}
-            placeholder="name@company.com, example.com or a run id"
-            className={`${INPUT} mt-1.5`}
-          />
-        </label>
-        <button type="submit" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
-          Search
-        </button>
-        {q ? (
-          <Link href="/admin/customers" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>
-            Clear
-          </Link>
-        ) : null}
-      </form>
 
       <div className={`mt-6 overflow-hidden ${CARD}`}>
         {users.length === 0 ? (
           <EmptyState
             icon="group"
-            title={q ? "No account matches" : "No accounts yet"}
-            text={q ? "Try part of the address, the bare domain, or the full run id." : "Accounts appear here after their first sign-in."}
+            title={q ? t("empty.noMatch") : t("empty.none")}
+            text={q ? t("empty.noMatchText") : t("empty.noneText")}
           />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead className={TABLE_HEAD}>
                 <tr>
-                  <th className="px-4 py-3">Account</th>
-                  <th className="px-4 py-3">Role</th>
-                  <th className="px-4 py-3">Balance</th>
-                  <th className="px-4 py-3">Held</th>
-                  <th className="px-4 py-3">Runs</th>
-                  <th className="px-4 py-3">Domains</th>
-                  <th className="px-4 py-3">Joined</th>
+                  <th className="px-4 py-3">{t("head.account")}</th>
+                  <th className="px-4 py-3">{t("head.role")}</th>
+                  <th className="px-4 py-3">{t("head.balance")}</th>
+                  <th className="px-4 py-3">{t("head.held")}</th>
+                  <th className="px-4 py-3">{t("head.runs")}</th>
+                  <th className="px-4 py-3">{t("head.domains")}</th>
+                  <th className="px-4 py-3">{t("head.joined")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -174,18 +170,18 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
                   <tr key={user.id} className="hover:bg-slate-50">
                     <td className="px-4 py-3">
                       <Link className="font-medium text-slate-900 hover:text-blue-700" href={`/admin/customers/${user.id}`}>
-                        {user.email || "no address"}
+                        {user.email || tc("noAddress")}
                       </Link>
                       {user.name ? <p className="mt-0.5 text-xs text-slate-500">{user.name}</p> : null}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-1.5">
-                        <StatusChip tone={user.role !== "USER" ? "busy" : "neutral"}>{user.role !== "USER" ? "Staff" : "Customer"}</StatusChip>
-                        {user.status === "DELETED" ? <StatusChip tone="neutral">Deleted</StatusChip> : null}
-                        {user.status === "DELETE_REQUESTED" ? <StatusChip tone="wait">Deletion scheduled</StatusChip> : null}
+                        <StatusChip tone={user.role !== "USER" ? "busy" : "neutral"}>{user.role !== "USER" ? t("chip.staff") : t("chip.customer")}</StatusChip>
+                        {user.status === "DELETED" ? <StatusChip tone="neutral">{t("chip.deleted")}</StatusChip> : null}
+                        {user.status === "DELETE_REQUESTED" ? <StatusChip tone="wait">{t("chip.deletionScheduled")}</StatusChip> : null}
                         {held.has(user.id) ? (
                           <span data-under-hold={user.id}>
-                            <StatusChip tone="wait">Under hold</StatusChip>
+                            <StatusChip tone="wait">{t("chip.underHold")}</StatusChip>
                           </span>
                         ) : null}
                       </div>
@@ -195,7 +191,7 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
                     <td className="px-4 py-3 text-slate-700">{user._count.runs}</td>
                     <td className="px-4 py-3 text-slate-700" data-domains={user._count.domains - (removedOf.get(user.id) ?? 0)}>
                       {user._count.domains - (removedOf.get(user.id) ?? 0)}
-                      {removedOf.get(user.id) ? <p className="mt-0.5 text-xs text-slate-500">{removedOf.get(user.id)} removed</p> : null}
+                      {removedOf.get(user.id) ? <p className="mt-0.5 text-xs text-slate-500">{t("removed", { count: removedOf.get(user.id) ?? 0 })}</p> : null}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500">{utcDate(user.createdAt)}</td>
                   </tr>
@@ -206,7 +202,7 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
         )}
       </div>
 
-      <Pager page={page} pageSize={PAGE_SIZE} total={total} noun="accounts" hrefFor={(next) => hrefWith("/admin/customers", { q, page: next })} />
+      <Pager page={page} pageSize={PAGE_SIZE} total={total} noun={t("pagerNoun")} hrefFor={(next) => hrefWith("/admin/customers", { q, page: next })} />
     </div>
   );
 }

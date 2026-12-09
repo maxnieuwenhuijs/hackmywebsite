@@ -36,15 +36,31 @@ export const RUN_FACTS = {
 
 export type RunFacts = Prisma.RunGetPayload<{ select: typeof RUN_FACTS }>;
 
+/**
+ * Why a run is a candidate: a code the ticket page puts into words, with the facts for the sentence.
+ * The codes ending in "At" are the same clue when the search had a time and the run was active then.
+ */
+export type RunReason = {
+  code: "runId" | "assigned" | "assignedAt" | "reported" | "reportedAt" | "measured" | "measuredAt" | "targeted" | "targetedAt";
+  ip?: string;
+  host?: string;
+  /** The assignment window as "02 Dec, 14:05 UTC". `until` is null while the address is still assigned. */
+  from?: string;
+  until?: string | null;
+};
+
 export type RunCandidate = {
   run: RunFacts;
-  /** Why this run is a candidate, in plain words. */
-  reasons: string[];
+  /** Why this run is a candidate, strongest clue first. */
+  reasons: RunReason[];
   score: number;
 };
 
+/** One key per reason: the same clue found twice is listed once. */
+export const reasonKey = (reason: RunReason) => [reason.code, reason.ip, reason.host, reason.from, reason.until].join("|");
+
 const TIME = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
-const when = (date: Date | null) => (date ? `${TIME.format(date)} UTC` : "now");
+const when = (date: Date | null) => (date ? `${TIME.format(date)} UTC` : null);
 
 /**
  * Step 3 of the runbook: map a source IP and a moment to the run that was using it.
@@ -65,17 +81,17 @@ export async function findRuns(input: {
   const from = at ? new Date(at.getTime() - tolerance) : null;
   const until = at ? new Date(at.getTime() + tolerance) : null;
   const found = new Map<string, RunCandidate>();
-  const add = (run: RunFacts, reason: string, score: number) => {
+  const add = (run: RunFacts, reason: RunReason, score: number) => {
     const existing = found.get(run.id);
     if (existing) {
-      if (!existing.reasons.includes(reason)) existing.reasons.push(reason);
+      if (!existing.reasons.some((known) => reasonKey(known) === reasonKey(reason))) existing.reasons.push(reason);
       existing.score += score;
     } else found.set(run.id, { run, reasons: [reason], score });
   };
 
   if (input.runId) {
     const run = await prisma.run.findUnique({ where: { id: input.runId }, select: RUN_FACTS });
-    if (run) add(run, "The run id matches.", 100);
+    if (run) add(run, { code: "runId" }, 100);
   }
 
   if (input.ip) {
@@ -91,7 +107,7 @@ export async function findRuns(input: {
     for (const assignment of assignments) {
       add(
         assignment.run,
-        `${input.ip} was assigned to this run from ${when(assignment.assignedAt)} to ${when(assignment.releasedAt)}${at ? ", which covers the reported time" : ""}.`,
+        { code: at ? "assignedAt" : "assigned", ip: input.ip, from: when(assignment.assignedAt) ?? undefined, until: when(assignment.releasedAt) },
         at ? 60 : 30,
       );
     }
@@ -105,7 +121,7 @@ export async function findRuns(input: {
       select: RUN_FACTS,
     });
     for (const run of reported) {
-      add(run, `The worker reported ${input.ip} as the source of this run${at ? ", and the run was active at the reported time" : ""}.`, at ? 50 : 25);
+      add(run, { code: at ? "reportedAt" : "reported", ip: input.ip }, at ? 50 : 25);
     }
     // S2: the address the portal measured for the run's traffic, also when it was not the assigned one.
     const measured = await prisma.run.findMany({
@@ -118,7 +134,7 @@ export async function findRuns(input: {
       select: RUN_FACTS,
     });
     for (const run of measured) {
-      add(run, `The portal measured ${input.ip} as the source of this run's traffic${at ? ", and the run was active at the reported time" : ""}.`, at ? 55 : 28);
+      add(run, { code: at ? "measuredAt" : "measured", ip: input.ip }, at ? 55 : 28);
     }
   }
 
@@ -134,7 +150,7 @@ export async function findRuns(input: {
       select: RUN_FACTS,
     });
     for (const run of targeted) {
-      add(run, `This run targeted ${run.host}${at ? " and was active at the reported time" : ""}.`, at ? 40 : 20);
+      add(run, { code: at ? "targetedAt" : "targeted", host: run.host }, at ? 40 : 20);
     }
   }
 

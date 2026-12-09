@@ -308,7 +308,7 @@ test("a hold keeps a run out of a worker's hands until staff decide: release put
   // The dossier says what a decision on a hold takes.
   const dossier = textOf(await (await admin.get(`/admin/runs/${held.runId}`)).text());
   assert.ok(dossier.includes("Releasing and rejecting need a written reason and a tick, and are written to the audit trail with your name."));
-  assert.ok(dossier.includes("Every control needs a reason and is written to the audit trail with your name. So do releasing and rejecting a hold, above."));
+  assert.ok(dossier.includes("Every control needs a reason and is written to the audit trail with your name. So do releasing and rejecting a hold, under Stops and holds."));
 
   // The customer sees why nothing moves.
   const live = await waitFor(

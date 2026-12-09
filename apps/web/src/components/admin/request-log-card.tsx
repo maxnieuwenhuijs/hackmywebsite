@@ -1,12 +1,14 @@
+import { getT } from "@/i18n/server";
 import { prisma } from "@/lib/db";
 import { fileState, readSummary, type RequestLogSummary } from "@/lib/request-log-core";
 import { REQUEST_LOG_FILE_DAYS } from "@/lib/request-log";
 import { BTN_SECONDARY } from "@/lib/ui";
 import { Icon } from "@/components/icon";
+import { rich } from "@/components/admin/i18n";
 import { LABEL, utc, utcDate } from "@/components/admin/ui";
 
-const plural = (count: number, word: string) => `${count.toLocaleString("en-GB")} ${word}${count === 1 ? "" : "s"}`;
-const at = (value: string | null) => (value ? utc(new Date(value)) : "not recorded");
+/** A count as the console has always shown it, the same in every language: 1,234. */
+const count = (value: number) => value.toLocaleString("en-GB");
 
 /** The newest upload of the run's log, from which the 90 days of the full file are counted. */
 function lastUpload(summary: RequestLogSummary): Date | null {
@@ -20,6 +22,8 @@ function lastUpload(summary: RequestLogSummary): Date | null {
  * A run that went with its account still has the summary kept with its authorization.
  */
 export async function RequestLogCard({ ticketId, runId }: { ticketId: string; runId: string }) {
+  const t = await getT("admin.requestLog");
+  const tc = await getT("admin.common");
   const run = await prisma.run.findUnique({ where: { id: runId }, select: { egressIp: true, sourceIpMeasured: true, requestLogSummary: true, requestLogPurgedAt: true } });
   const kept = run ? null : await prisma.runAuthorization.findUnique({ where: { runId }, select: { runRecord: true } });
   const record = kept?.runRecord && typeof kept.runRecord === "object" && !Array.isArray(kept.runRecord) ? (kept.runRecord as Record<string, unknown>) : null;
@@ -30,19 +34,21 @@ export async function RequestLogCard({ ticketId, runId }: { ticketId: string; ru
   const uploaded = summary ? lastUpload(summary) : null;
   const removedAt = run?.requestLogPurgedAt ?? null;
   const exportHref = `/admin/abuse/${ticketId}/request-log`;
+  const at = (value: string | null) => (value ? utc(new Date(value)) : tc("notRecorded"));
+  const address = <span className="font-mono">{measured || t("notMeasured")}</span>;
 
   return (
     <div className="mt-4 rounded-[2px] border border-slate-200 p-4" data-request-log={state}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-slate-900">Request log</p>
-          <p className="mt-1 text-xs leading-5 text-slate-500">What the scanner sent for this run, one row per request, as the worker logged it. No bodies, cookies or authorization headers.</p>
+          <p className="text-sm font-medium text-slate-900">{t("title")}</p>
+          <p className="mt-1 text-xs leading-5 text-slate-500">{t("explain")}</p>
         </div>
         {state === "stored" ? (
           <div className="flex flex-wrap gap-2 print:hidden">
             <a href={exportHref} className={`${BTN_SECONDARY} px-3 py-2 text-sm`}>
               <Icon name="download" size={16} />
-              Rows as CSV
+              {t("csv")}
             </a>
             <a href={`${exportHref}?format=json`} className={`${BTN_SECONDARY} px-3 py-2 text-sm`}>
               <Icon name="download" size={16} />
@@ -52,41 +58,59 @@ export async function RequestLogCard({ ticketId, runId }: { ticketId: string; ru
         ) : null}
       </div>
       <p className="mt-3 text-sm leading-6 text-slate-700" data-measured-source={measured ? (measured === assigned ? "match" : "mismatch") : "none"}>
-        Measured source: <span className="font-mono">{measured || "not measured"}</span>
-        {measured ? (measured === assigned ? " (matches the address assigned to this run)." : ` (the run was assigned ${assigned || "no address"}).`) : "."}
+        {measured
+          ? measured === assigned
+            ? rich(t, "measuredMatch", { ip: address })
+            : rich(t, "measuredOther", { ip: address, assigned: assigned || tc("noAddress") })
+          : rich(t, "measuredNone", { ip: address })}
       </p>
       {!summary ? (
-        <p className="mt-2 text-sm leading-6 text-slate-700">No request log was uploaded for this run.</p>
+        <p className="mt-2 text-sm leading-6 text-slate-700">{t("none")}</p>
       ) : (
         <>
           <p className="mt-2 text-sm leading-6 text-slate-700">
-            {plural(summary.requests, "request")} to {plural(summary.hosts, "host")}
-            {summary.hostNames.length ? ` (${summary.hostNames.join(", ")})` : ""}, from {at(summary.firstAt)} to {at(summary.lastAt)}.
+            {summary.hostNames.length
+              ? t("summaryNamed", { requests: count(summary.requests), hosts: count(summary.hosts), names: summary.hostNames.join(", "), from: at(summary.firstAt), until: at(summary.lastAt) })
+              : t("summary", { requests: count(summary.requests), hosts: count(summary.hosts), from: at(summary.firstAt), until: at(summary.lastAt) })}
           </p>
           <dl className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <dt className={`${LABEL} text-slate-500`}>Answers</dt>
+              <dt className={`${LABEL} text-slate-500`}>{t("answers")}</dt>
               <dd className="mt-1 text-sm text-slate-900">
-                2xx {summary.status2xx}, 3xx {summary.status3xx}, 4xx {summary.status4xx}, 5xx {summary.status5xx}, none or other {summary.statusOther}
+                {t("answersValue", {
+                  s2: String(summary.status2xx),
+                  s3: String(summary.status3xx),
+                  s4: String(summary.status4xx),
+                  s5: String(summary.status5xx),
+                  other: String(summary.statusOther),
+                })}
               </dd>
             </div>
             <div>
-              <dt className={`${LABEL} text-slate-500`}>Received</dt>
-              <dd className="mt-1 text-sm text-slate-900">{plural(summary.bytes, "byte")}</dd>
+              <dt className={`${LABEL} text-slate-500`}>{t("received")}</dt>
+              <dd className="mt-1 text-sm text-slate-900">{t("bytes", { count: count(summary.bytes) })}</dd>
             </div>
             <div>
-              <dt className={`${LABEL} text-slate-500`}>Attempts logged</dt>
-              <dd className="mt-1 text-sm text-slate-900">{summary.attempts.map((entry) => `${entry.attempt} (${plural(entry.requests, "request")}, from ${entry.sourceIp || "an unmeasured address"})`).join("; ")}</dd>
+              <dt className={`${LABEL} text-slate-500`}>{t("attempts")}</dt>
+              <dd className="mt-1 text-sm text-slate-900">
+                {summary.attempts
+                  .map((entry) => t("attempt", { attempt: String(entry.attempt), requests: count(entry.requests), source: entry.sourceIp || t("unmeasured") }))
+                  .join("; ")}
+              </dd>
             </div>
             <div>
-              <dt className={`${LABEL} text-slate-500`}>User agent</dt>
-              <dd className="mt-1 break-words font-mono text-xs text-slate-900">{summary.userAgents.join(" | ") || "none"}</dd>
+              <dt className={`${LABEL} text-slate-500`}>{t("userAgent")}</dt>
+              <dd className="mt-1 break-words font-mono text-xs text-slate-900">{summary.userAgents.join(" | ") || tc("none")}</dd>
             </div>
           </dl>
           <p className="mt-3 text-xs leading-5 text-slate-500">
             {state === "stored"
-              ? `The full log is kept for ${REQUEST_LOG_FILE_DAYS} days after the run's last upload${uploaded ? `, until ${utcDate(new Date(uploaded.getTime() + REQUEST_LOG_FILE_DAYS * 24 * 60 * 60_000))}` : ""}. This summary is kept for two years.`
-              : `The full log was removed${removedAt ? ` on ${utcDate(removedAt)}` : ""}, ${REQUEST_LOG_FILE_DAYS} days after the run's last upload. This summary is kept for two years.`}
+              ? uploaded
+                ? t("keptUntil", { days: String(REQUEST_LOG_FILE_DAYS), date: utcDate(new Date(uploaded.getTime() + REQUEST_LOG_FILE_DAYS * 24 * 60 * 60_000)) })
+                : t("kept", { days: String(REQUEST_LOG_FILE_DAYS) })
+              : removedAt
+                ? t("removedOn", { days: String(REQUEST_LOG_FILE_DAYS), date: utcDate(removedAt) })
+                : t("removed", { days: String(REQUEST_LOG_FILE_DAYS) })}
           </p>
         </>
       )}

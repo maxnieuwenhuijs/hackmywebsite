@@ -7,23 +7,28 @@ import { MAX_ATTEMPTS, SIGN_IN_KIND, SIGN_IN_LIMITS, backoffMinutes, effectiveEx
 import { emailMode } from "@/lib/email-sender";
 import { jobInterval, lastJobRun } from "@/lib/scheduler";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
+import { getT } from "@/i18n/server";
+import type { Translate } from "@/i18n/translator";
 import { Icon } from "@/components/icon";
 import { Explainer } from "@/components/portal/explainer";
+import { codeLabel, codeMessages } from "@/components/admin/i18n";
 import {
   CARD,
   ConfirmFields,
   EmptyState,
   FIELD_LABEL,
   FlashFromParams,
+  HelpLine,
   INPUT,
   LABEL,
+  LEAD,
+  MoreInfo,
   PageHeader,
   Pager,
   Stat,
   StatusChip,
   TABLE_HEAD,
   hrefWith,
-  humanize,
   pageFrom,
   utc,
   type Tone,
@@ -38,31 +43,38 @@ const SUPPRESSIONS_SHOWN = 100;
 type Search = { status?: string; page?: string; ok?: string; error?: string; q?: string; n?: string };
 
 /** What the provider's webhook writes when it reports on a mail (src/app/api/webhooks/resend/route.ts). */
-const PROVIDER_REPORTS: Record<string, string> = { "email.bounce": "a bounce", "email.complaint": "a spam complaint", "email.failed": "a failed delivery" };
+const PROVIDER_REPORT_ACTIONS = ["email.bounce", "email.complaint", "email.failed"];
+
+/** The last report of the provider in words: "a bounce". */
+function reportText(action: string, t: Translate): string {
+  if (action === "email.bounce") return t("health.reportBounce");
+  if (action === "email.complaint") return t("health.reportComplaint");
+  if (action === "email.failed") return t("health.reportFailed");
+  return t("health.reportOther");
+}
 
 /** "30 seconds", "5 minutes": an interval of the job timer in words. */
-function every(ms: number): string {
+function every(ms: number, t: Translate): string {
   const seconds = Math.round(ms / 1000);
-  if (seconds < 120) return `${seconds} second${seconds === 1 ? "" : "s"}`;
-  const minutes = Math.round(seconds / 60);
-  return `${minutes} minute${minutes === 1 ? "" : "s"}`;
+  if (seconds < 120) return t("job.seconds", { count: seconds });
+  return t("job.minutes", { count: Math.round(seconds / 60) });
 }
 
 /** The counts the mail job reported, as the email.flush audit row keeps them. */
-function flushCounts(meta: Prisma.JsonValue | null): string {
+function flushCounts(meta: Prisma.JsonValue | null): { sent: number; failed: number } | null {
   const value = meta && typeof meta === "object" && !Array.isArray(meta) ? (meta as Record<string, unknown>) : {};
   const sent = typeof value.sent === "number" ? value.sent : null;
   const failed = typeof value.failed === "number" ? value.failed : null;
-  return sent === null || failed === null ? "" : ` (${sent} sent, ${failed} failed)`;
+  return sent === null || failed === null ? null : { sent, failed };
 }
 
-/** Filters above the table. Each one is a group of outbox states. */
-const FILTERS: Array<{ key: string; label: string; states: string[] }> = [
-  { key: "waiting", label: "Waiting", states: ["pending", "sending"] },
-  { key: "sent", label: "Sent", states: ["sent"] },
-  { key: "failed", label: "Failed", states: ["failed"] },
-  { key: "returned", label: "Bounced or reported", states: ["bounced", "complained"] },
-  { key: "not-sent", label: "Not sent", states: ["expired", "superseded", "suppressed"] },
+/** Filters above the table. Each one is a group of outbox states; its words are in admin.email.filters. */
+const FILTERS: Array<{ key: string; states: string[] }> = [
+  { key: "waiting", states: ["pending", "sending"] },
+  { key: "sent", states: ["sent"] },
+  { key: "failed", states: ["failed"] },
+  { key: "returned", states: ["bounced", "complained"] },
+  { key: "not-sent", states: ["expired", "superseded", "suppressed"] },
 ];
 
 function tone(status: string): Tone {
@@ -73,31 +85,29 @@ function tone(status: string): Tone {
   return "neutral";
 }
 
-const OK: Record<string, string> = {
-  flushed: "The mail job ran. The table shows where every mail stands now.",
-  "retry-sent": "The mail was sent again and has left.",
-  "retry-pending": "The mail was queued again. It did not leave on the first attempt and will be retried.",
-  unsuppressed: "The address is off the suppression list and can get mail again.",
-  "test-sent": "A test mail left for your own address.",
-};
+// The messages of ?ok= and ?error= (admin.email.ok / .error). "signin-reset" is added below: it
+// names how many sign-in mails stopped counting (?n=).
+const OK_CODES = ["flushed", "retry-sent", "retry-pending", "unsuppressed", "test-sent", "signin-reset-none"] as const;
 
-const ERROR: Record<string, string> = {
-  "retry-missing": "That mail is no longer in the outbox.",
-  "retry-state": "That mail cannot be retried: it already left, or it is not waiting or failed.",
-  "retry-body": "That mail cannot be retried: its body has already been removed. Ask the customer to request it again.",
-  "retry-expired": "That mail cannot be retried: what it carried has expired. Ask the customer to request a new one.",
-  "retry-replaced": "That mail cannot be retried: a newer mail replaced it.",
-  "retry-suppressed": "That mail cannot be retried: the address is on the suppression list.",
-  "unsuppress-missing": "That address was not on the suppression list.",
-  "test-pending": "The test mail did not leave on the first attempt. See the failed or waiting row for the reason.",
-  "test-suppressed": "Your own address is on the suppression list, so no test mail was sent.",
-  confirm: "Tick the confirmation box first.",
-  reason: "Write a reason of at least 10 characters. It goes into the audit log.",
-  "signin-address": "Enter one valid email address.",
-};
+const ERROR_CODES = [
+  "retry-missing",
+  "retry-state",
+  "retry-body",
+  "retry-expired",
+  "retry-replaced",
+  "retry-suppressed",
+  "unsuppress-missing",
+  "test-pending",
+  "test-suppressed",
+  "confirm",
+  "reason",
+  "signin-address",
+] as const;
 
 export default async function AdminEmailPage({ searchParams }: { searchParams: Promise<Search> }) {
   const admin = await requireAdmin();
+  const t = await getT("admin.email");
+  const tc = await getT("admin.common");
   // Every role reads the mail console; its buttons need the Ops role (S3d).
   const can = staffCan(admin.role);
   const params = await searchParams;
@@ -139,7 +149,7 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
     prisma.emailSuppression.count({ where: suppressionWhere }),
     // Q&A L18: the last report the provider's webhook delivered, whatever it was about.
     prisma.auditLog.findFirst({
-      where: { action: { in: Object.keys(PROVIDER_REPORTS) } },
+      where: { action: { in: PROVIDER_REPORT_ACTIONS } },
       orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       select: { action: true, createdAt: true },
     }),
@@ -174,27 +184,39 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
   const daily = SIGN_IN_LIMITS.perAddressDaily;
 
   const counted = /^\d{1,4}$/.test(params.n || "") ? Number(params.n) : null;
-  const ok: Record<string, string> = {
-    ...OK,
-    "signin-reset": `The sign-in limit of that address is reset: ${counted === null ? "its" : counted} sign-in mail${counted === 1 ? "" : "s"} of the last 24 hours no longer ${counted === 1 ? "counts" : "count"}. Its owner can ask for a new link now.`,
-    "signin-reset-none": "No sign-in mail to that address counted toward the limit, so nothing was changed. The reset is in the audit log all the same.",
+  const ok = {
+    ...codeMessages(t, "ok", OK_CODES),
+    "signin-reset": counted === null ? t("signinResetAll") : t("ok.signin-reset", { count: counted }),
   };
+
+  const jobAt = lastJob ? utc(new Date(lastJob.at)) : "";
+  const timerRun = !lastJob
+    ? t("job.timerNone")
+    : lastJob.source === "timer"
+      ? lastJob.ok
+        ? t("job.timerOk", { at: jobAt })
+        : t("job.timerFailed", { at: jobAt })
+      : lastJob.ok
+        ? t("job.outsideOk", { at: jobAt })
+        : t("job.outsideFailed", { at: jobAt });
+  const flushed = lastFlush ? flushCounts(lastFlush.meta) : null;
+  const manualRun = !lastFlush
+    ? t("job.manualNever")
+    : flushed
+      ? t("job.manualCounts", { at: utc(lastFlush.createdAt), actor: lastFlush.actor, sent: flushed.sent, failed: flushed.failed })
+      : t("job.manual", { at: utc(lastFlush.createdAt), actor: lastFlush.actor });
 
   return (
     <div>
-      <PageHeader
-        eyebrow="Email"
-        title="What we mailed, and what did not arrive."
-        lead="Sign-in links, codes and notices. The content of a mail is never shown here, and it is removed from the outbox as soon as the mail has left."
-      >
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")}>
         <StatusChip tone={mode === "resend" ? "good" : mode === "dev-log" ? "wait" : "bad"}>
-          {mode === "resend" ? "Provider: Resend" : mode === "dev-log" ? "Local log, nothing leaves this machine" : "No mail provider configured"}
+          {mode === "resend" ? t("provider.resend") : mode === "dev-log" ? t("provider.devLog") : t("provider.none")}
         </StatusChip>
         {can("email.test") ? (
           <form action={sendTestMailAction}>
             <button type="submit" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>
               <Icon name="outgoing_mail" size={16} />
-              Send me a test mail
+              {t("testMail")}
             </button>
           </form>
         ) : null}
@@ -202,107 +224,43 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
           <form action={flushEmailAction}>
             <button type="submit" className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`}>
               <Icon name="send" size={16} />
-              Run the mail job now
+              {t("flush")}
             </button>
           </form>
         ) : null}
       </PageHeader>
 
-      <FlashFromParams params={params} ok={ok} error={ERROR} />
+      <FlashFromParams params={params} ok={ok} error={codeMessages(t, "error", ERROR_CODES)} />
 
       {can("email.flush") ? null : (
         <p data-role-note className={`mt-6 flex items-start gap-3 ${CARD} px-4 py-3 text-xs leading-5 text-slate-600`}>
-          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
-          <span>
-            You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role, which reads this page. Retrying mail, the mail job, the suppression list, sign-in limits and test
-            mails need the Ops role or higher.
-          </span>
+          <Icon name="lock" size={16} className="shrink-0 text-slate-400" />
+          <span>{t("roleNote", { role: STAFF_ROLE_LABELS[admin.role] })}</span>
         </p>
       )}
 
-      <section className={`mt-6 ${CARD}`} aria-label="Mail status">
-        <div className="divide-y divide-slate-100">
-          <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-4" data-webhook={webhookConfigured ? "configured" : "missing"}>
-            <div className="min-w-0 max-w-3xl">
-              <p className={`${LABEL} text-slate-500`}>Bounce and complaint reports</p>
-              <div className="mt-1 text-sm leading-6 text-slate-700">
-                {webhookConfigured
-                  ? "The signing secret RESEND_WEBHOOK_SECRET is set, so the reports of the mail provider are accepted."
-                  : "RESEND_WEBHOOK_SECRET is not set: every report of the mail provider is refused, and no address is ever blocked or flagged."}{" "}
-                <span data-last-report={lastReport ? lastReport.createdAt.toISOString() : "none"}>
-                  {lastReport ? `The last report arrived ${utc(lastReport.createdAt)}: ${PROVIDER_REPORTS[lastReport.action] ?? "a report"}.` : "No report has arrived yet."}
-                </span>
-              </div>
-            </div>
-            <StatusChip tone={webhookConfigured ? "good" : "bad"}>{webhookConfigured ? "Configured: yes" : "Configured: no"}</StatusChip>
-          </div>
-          <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-4" data-mail-job={timerMs > 0 ? "timer" : "no-timer"}>
-            <div className="min-w-0 max-w-3xl">
-              <p className={`${LABEL} text-slate-500`}>Mail job</p>
-              <div className="mt-1 text-sm leading-6 text-slate-700">
-                <span className="block" data-job-timer-run={lastJob ? lastJob.at : "none"}>
-                  {lastJob
-                    ? `Last run by ${lastJob.source === "timer" ? "the timer" : "an outside timer"}: ${utc(new Date(lastJob.at))}, ${lastJob.ok ? "it worked" : "it failed (see the server log)"}.`
-                    : "Last run by the timer: none recorded yet."}
-                </span>
-                <span className="block" data-job-manual-run={lastFlush ? lastFlush.createdAt.toISOString() : "none"}>
-                  {lastFlush ? `Last run from this page: ${utc(lastFlush.createdAt)} by ${lastFlush.actor}${flushCounts(lastFlush.meta)}.` : "Last run from this page: never."}
-                </span>
-                <span className="mt-1 block text-xs leading-5 text-slate-500">
-                  {timerMs > 0
-                    ? `The timer is set to run it every ${every(timerMs)} on each app instance.`
-                    : "The timer is switched off on this server: mail that did not leave is retried, and old mail cleaned up, only when the job is run from this page or by an outside timer."}
-                </span>
-              </div>
-            </div>
-            <StatusChip tone={timerMs > 0 ? "good" : "wait"}>{timerMs > 0 ? "Timer on" : "Timer off"}</StatusChip>
-          </div>
-        </div>
-      </section>
-
-      <Explainer
-        title="How mail leaves"
-        open={false}
-        items={[
-          { icon: "bolt", title: "Sent at once", text: "A mail is tried the moment it is queued. The sign-in link is tried once and never stored." },
-          {
-            icon: "schedule",
-            title: "Retried, then stopped",
-            text: `A mail that did not leave is tried again after ${waits.slice(0, -1).join(", ")} and ${waits[waits.length - 1]} minutes: ${MAX_ATTEMPTS} attempts in all. A code that has expired is never sent late.`,
-          },
-          { icon: "block", title: "Bounces and complaints", text: "An address that bounced or reported our mail gets no further mail until it is removed from the list below." },
-        ]}
-        note="Retry sends the same mail as a new attempt. It is refused when the mail already left, when its code has expired or when a newer mail replaced it. Times are UTC."
-      />
-
-      <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Waiting" value={count(["pending", "sending"])} note="queued or being retried" href={hrefWith("/admin/email", { status: "waiting" })} icon="schedule" />
-        <Stat label="Sent" value={count(["sent"])} note={mode === "dev-log" ? "written to the local log" : "accepted by the provider"} href={hrefWith("/admin/email", { status: "sent" })} icon="mark_email_read" />
-        <Stat label="Failed" value={count(["failed"])} note="did not leave, needs a look" href={hrefWith("/admin/email", { status: "failed" })} icon="error" />
-        <Stat label="Bounced or reported" value={count(["bounced", "complained"])} note="left, but was refused" href={hrefWith("/admin/email", { status: "returned" })} icon="undo" />
-      </section>
-
-      <form method="get" role="search" aria-label="Search by recipient" className="mt-6 flex flex-wrap items-end gap-3">
+      {/* The main action of the page: find the mail to an address, or the mail in one state. The list follows it. */}
+      <form method="get" role="search" aria-label={t("search.label")} className="mt-6 flex flex-wrap items-end gap-3">
         {filter ? <input type="hidden" name="status" value={filter.key} /> : null}
         <label className="block min-w-0 flex-1 sm:max-w-md">
-          <span className={FIELD_LABEL}>Recipient</span>
-          <input name="q" type="search" defaultValue={q} maxLength={190} placeholder="Part of an address" className={`${INPUT} mt-1.5`} />
+          <span className={FIELD_LABEL}>{t("search.recipient")}</span>
+          <input name="q" type="search" defaultValue={q} maxLength={190} placeholder={t("search.placeholder")} className={`${INPUT} mt-1.5`} />
         </label>
         <button type="submit" className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`}>
           <Icon name="search" size={16} />
-          Search
+          {tc("search")}
         </button>
         {q ? (
           <Link href={hrefWith("/admin/email", { status: filter?.key })} className="pb-2.5 text-sm text-slate-500 underline hover:text-slate-900">
-            Clear the search
+            {t("search.clear")}
           </Link>
         ) : null}
-        <p className="w-full text-xs text-slate-500">Searches the mail list and the suppression list below.</p>
+        <HelpLine className="w-full">{t("search.help")}</HelpLine>
       </form>
 
-      <nav className="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Filter by state">
+      <nav className="mt-4 flex flex-wrap gap-2 text-sm" aria-label={t("stateFilter")}>
         <Link href={hrefWith("/admin/email", { q })} className={`${BTN_SECONDARY} px-3 py-2 ${filter ? "" : "border-slate-500 text-slate-900"}`}>
-          All
+          {tc("all")}
         </Link>
         {FILTERS.map((entry) => (
           <Link
@@ -310,28 +268,30 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
             href={hrefWith("/admin/email", { status: entry.key, q })}
             className={`${BTN_SECONDARY} px-3 py-2 ${filter?.key === entry.key ? "border-slate-500 text-slate-900" : ""}`}
           >
-            {entry.label}
+            {codeLabel(t, "filters", entry.key)}
           </Link>
         ))}
       </nav>
+
+      <p className={LEAD}>{t("lead")}</p>
 
       <div className={`mt-4 overflow-hidden ${CARD}`} data-mail-search={q || undefined}>
         {messages.length === 0 ? (
           <EmptyState
             icon="mail"
-            title={q ? "No mail to a matching address" : filter ? "No mail in this state" : "The outbox is empty"}
-            text={q ? "Check the address, or clear the search." : filter ? "Choose another filter." : "The first sign-in link or code that is sent shows up here."}
+            title={q ? t("empty.searchTitle") : filter ? t("empty.filterTitle") : t("empty.noneTitle")}
+            text={q ? t("empty.searchText") : filter ? t("empty.filterText") : t("empty.noneText")}
           />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[860px] text-left text-sm">
               <thead className={TABLE_HEAD}>
                 <tr>
-                  <th className="px-4 py-3">To</th>
-                  <th className="px-4 py-3">Mail</th>
-                  <th className="px-4 py-3">State</th>
-                  <th className="px-4 py-3">Details</th>
-                  <th className="px-4 py-3">Action</th>
+                  <th className="px-4 py-3">{t("table.to")}</th>
+                  <th className="px-4 py-3">{t("table.mail")}</th>
+                  <th className="px-4 py-3">{tc("state")}</th>
+                  <th className="px-4 py-3">{t("table.details")}</th>
+                  <th className="px-4 py-3">{t("table.action")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 align-top">
@@ -344,39 +304,41 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
                     <tr key={message.id} data-outbox-id={message.id}>
                       <td className="px-4 py-3">
                         <p className="break-all text-xs text-slate-900">{message.toAddress}</p>
-                        <p className="mt-1 whitespace-nowrap text-xs text-slate-500">{`Queued ${utc(message.createdAt)}`}</p>
+                        <p className="mt-1 whitespace-nowrap text-xs text-slate-500">{t("table.queued", { at: utc(message.createdAt) })}</p>
                       </td>
                       <td className="px-4 py-3">
                         <p className="text-xs text-slate-900">{message.subject}</p>
                         <p className={`mt-1 ${LABEL} text-slate-400`}>{message.kind}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <StatusChip tone={tone(message.status)}>{humanize(message.status)}</StatusChip>
+                        <StatusChip tone={tone(message.status)}>{codeLabel(t, "mailStatus", message.status)}</StatusChip>
                         <p className="mt-1.5 whitespace-nowrap text-xs text-slate-500">
-                          {message.kind === SIGN_IN_KIND ? "Tried once, never retried" : `${message.attempts} of ${MAX_ATTEMPTS} attempts`}
+                          {message.kind === SIGN_IN_KIND ? t("table.signInOnce") : t("table.attempts", { attempts: message.attempts, max: MAX_ATTEMPTS })}
                         </p>
                       </td>
                       <td className="max-w-[300px] px-4 py-3 text-xs leading-5 text-slate-600">
                         {message.error ? <p className="break-words text-slate-700">{message.error}</p> : null}
-                        {message.status === "pending" && message.nextAttemptAt ? <p>{`Next attempt ${utc(message.nextAttemptAt)}`}</p> : null}
-                        {message.sentAt ? <p>{`Left ${utc(message.sentAt)}`}</p> : null}
+                        {message.status === "pending" && message.nextAttemptAt ? <p>{t("table.nextAttempt", { at: utc(message.nextAttemptAt) })}</p> : null}
+                        {message.sentAt ? <p>{t("table.left", { at: utc(message.sentAt) })}</p> : null}
                         {message.providerId ? <p className="break-all font-mono text-[11px] text-slate-500">{message.providerId}</p> : null}
-                        {expiry && (message.status === "pending" || message.status === "failed") ? <p>{`${expired ? "Its content expired" : "Content expires"} ${utc(expiry)}`}</p> : null}
+                        {expiry && (message.status === "pending" || message.status === "failed") ? (
+                          <p>{expired ? t("table.contentExpired", { at: utc(expiry) }) : t("table.contentExpires", { at: utc(expiry) })}</p>
+                        ) : null}
                       </td>
                       <td className="px-4 py-3">
                         {canRetry && can("email.retry") ? (
                           <form action={retryEmailAction}>
                             <input type="hidden" name="id" value={message.id} />
                             <button type="submit" className={`${BTN_SECONDARY} px-3 py-1.5 text-xs`}>
-                              Retry
+                              {t("table.retry")}
                             </button>
                           </form>
                         ) : retryState ? (
                           <span className="text-xs text-slate-500">
-                            {message.kind === SIGN_IN_KIND ? "The customer asks for a new link" : expired ? "Expired, must be requested again" : "Body removed, must be requested again"}
+                            {message.kind === SIGN_IN_KIND ? t("table.newLink") : expired ? t("table.expired") : t("table.bodyRemoved")}
                           </span>
                         ) : (
-                          <span className="text-xs text-slate-400">None</span>
+                          <span className="text-xs text-slate-400">{t("table.none")}</span>
                         )}
                       </td>
                     </tr>
@@ -387,39 +349,113 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
           </div>
         )}
       </div>
-      <Pager page={page} pageSize={PAGE_SIZE} total={total} noun="mails" hrefFor={(target) => hrefWith("/admin/email", { status: filter?.key, q, page: target })} />
+      <Pager page={page} pageSize={PAGE_SIZE} total={total} noun={t("pagerNoun")} hrefFor={(target) => hrefWith("/admin/email", { status: filter?.key, q, page: target })} />
+
+      <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat
+          id="Waiting"
+          label={t("filters.waiting")}
+          value={count(["pending", "sending"])}
+          note={t("stats.waiting")}
+          href={hrefWith("/admin/email", { status: "waiting" })}
+          icon="schedule"
+        />
+        <Stat
+          id="Sent"
+          label={t("filters.sent")}
+          value={count(["sent"])}
+          note={mode === "dev-log" ? t("stats.sentLog") : t("stats.sentProvider")}
+          href={hrefWith("/admin/email", { status: "sent" })}
+          icon="mark_email_read"
+        />
+        <Stat id="Failed" label={t("filters.failed")} value={count(["failed"])} note={t("stats.failed")} href={hrefWith("/admin/email", { status: "failed" })} icon="error" />
+        <Stat
+          id="Bounced or reported"
+          label={t("filters.returned")}
+          value={count(["bounced", "complained"])}
+          note={t("stats.returned")}
+          href={hrefWith("/admin/email", { status: "returned" })}
+          icon="undo"
+        />
+      </section>
+
+      <section className={`mt-6 ${CARD}`} aria-label={t("health.label")}>
+        <div className="divide-y divide-slate-100">
+          <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-4" data-webhook={webhookConfigured ? "configured" : "missing"}>
+            <div className="min-w-0 max-w-3xl">
+              <p className={`${LABEL} text-slate-500`}>{t("health.reports")}</p>
+              <div className="mt-1 text-sm leading-6 text-slate-700">
+                <span className="block">{webhookConfigured ? t("health.webhookSet") : t("health.webhookMissing")}</span>
+                <span className="block" data-last-report={lastReport ? lastReport.createdAt.toISOString() : "none"}>
+                  {lastReport ? t("health.lastReport", { at: utc(lastReport.createdAt), what: reportText(lastReport.action, t) }) : t("health.noReport")}
+                </span>
+              </div>
+            </div>
+            <StatusChip tone={webhookConfigured ? "good" : "bad"}>{webhookConfigured ? t("health.configuredYes") : t("health.configuredNo")}</StatusChip>
+          </div>
+          <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-4" data-mail-job={timerMs > 0 ? "timer" : "no-timer"}>
+            <div className="min-w-0 max-w-3xl">
+              <p className={`${LABEL} text-slate-500`}>{t("job.label")}</p>
+              <div className="mt-1 text-sm leading-6 text-slate-700">
+                <span className="block" data-job-timer-run={lastJob ? lastJob.at : "none"}>
+                  {timerRun}
+                </span>
+                <span className="block" data-job-manual-run={lastFlush ? lastFlush.createdAt.toISOString() : "none"}>
+                  {manualRun}
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-slate-500">
+                  {timerMs > 0 ? t("job.timerEvery", { interval: every(timerMs, t) }) : t("job.timerOff")}
+                </span>
+              </div>
+            </div>
+            <StatusChip tone={timerMs > 0 ? "good" : "wait"}>{timerMs > 0 ? t("job.on") : t("job.off")}</StatusChip>
+          </div>
+        </div>
+      </section>
+
+      <Explainer
+        title={t("explainer.title")}
+        open={false}
+        items={[
+          { icon: "bolt", title: t("explainer.atOnceTitle"), text: t("explainer.atOnce") },
+          {
+            icon: "schedule",
+            title: t("explainer.retriedTitle"),
+            text: t("explainer.retried", { waits: waits.slice(0, -1).join(", "), last: waits[waits.length - 1], max: MAX_ATTEMPTS }),
+          },
+          { icon: "block", title: t("explainer.returnedTitle"), text: t("explainer.returned") },
+        ]}
+        note={t("explainer.note")}
+      />
 
       <section className="mt-10">
-        <p className={`${LABEL} text-blue-700`}>Suppression list</p>
-        <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Addresses we do not mail.</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-          A hard bounce or a spam complaint puts the recipient here. Remove an address only after its owner confirmed that the mailbox works and that our mail is wanted.
-        </p>
+        <p className={`${LABEL} text-blue-700`}>{t("suppression.eyebrow")}</p>
+        <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">{t("suppression.heading")}</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">{t("suppression.lead")}</p>
+        <HelpLine className="mt-1">{t("suppression.removeOnly")}</HelpLine>
         {q || suppressionTotal > suppressions.length ? (
           <p className="mt-2 text-xs text-slate-500" data-suppression-count={suppressionTotal}>
-            {q
-              ? `${suppressionTotal} address${suppressionTotal === 1 ? "" : "es"} on the list ${suppressionTotal === 1 ? "matches" : "match"} "${q}".`
-              : `${suppressionTotal} addresses on the list.`}
-            {suppressionTotal > suppressions.length ? ` The ${suppressions.length} newest are shown: search to find another.` : ""}
+            {q ? t("suppression.matches", { count: suppressionTotal, q }) : t("suppression.total", { count: suppressionTotal })}
+            {suppressionTotal > suppressions.length ? ` ${t("suppression.newest", { count: suppressions.length })}` : ""}
           </p>
         ) : null}
         <div className={`mt-4 overflow-hidden ${CARD}`}>
           {suppressions.length === 0 ? (
             q ? (
-              <EmptyState icon="search" title="No suppressed address matches" text="We still mail every address that matches this search." />
+              <EmptyState icon="search" title={t("suppression.emptySearchTitle")} text={t("suppression.emptySearchText")} />
             ) : (
-              <EmptyState icon="verified" title="No suppressed addresses" text="Nothing bounced and nobody reported our mail." />
+              <EmptyState icon="verified" title={t("suppression.emptyTitle")} text={t("suppression.emptyText")} />
             )
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead className={TABLE_HEAD}>
                   <tr>
-                    <th className="px-4 py-3">Address</th>
-                    <th className="px-4 py-3">Reason</th>
-                    <th className="px-4 py-3">Since</th>
-                    <th className="px-4 py-3">Source</th>
-                    <th className="px-4 py-3">Action</th>
+                    <th className="px-4 py-3">{t("suppression.address")}</th>
+                    <th className="px-4 py-3">{tc("reason")}</th>
+                    <th className="px-4 py-3">{t("suppression.since")}</th>
+                    <th className="px-4 py-3">{t("suppression.source")}</th>
+                    <th className="px-4 py-3">{t("table.action")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -427,20 +463,20 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
                     <tr key={entry.id}>
                       <td className="px-4 py-3 text-xs text-slate-700">{entry.email}</td>
                       <td className="px-4 py-3">
-                        <StatusChip tone={entry.reason === "complaint" ? "bad" : "wait"}>{humanize(entry.reason)}</StatusChip>
+                        <StatusChip tone={entry.reason === "complaint" ? "bad" : "wait"}>{codeLabel(t, "suppressionReason", entry.reason)}</StatusChip>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500">{utc(entry.createdAt)}</td>
-                      <td className="px-4 py-3 text-xs text-slate-500">{entry.source || "manual"}</td>
+                      <td className="px-4 py-3 text-xs text-slate-500">{entry.source || t("suppression.manual")}</td>
                       <td className="px-4 py-3">
                         {can("email.suppression.remove") ? (
                           <form action={removeSuppressionAction}>
                             <input type="hidden" name="email" value={entry.email} />
                             <button type="submit" className={`${BTN_SECONDARY} px-3 py-1.5 text-xs`}>
-                              Remove
+                              {t("suppression.remove")}
                             </button>
                           </form>
                         ) : (
-                          <span className="text-xs text-slate-400">Ops role</span>
+                          <span className="text-xs text-slate-400">{t("suppression.opsRole")}</span>
                         )}
                       </td>
                     </tr>
@@ -453,33 +489,35 @@ export default async function AdminEmailPage({ searchParams }: { searchParams: P
       </section>
 
       <section id="sign-in-limit" className="mt-10 scroll-mt-6">
-        <p className={`${LABEL} text-blue-700`}>Sign-in links</p>
-        <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Reset the sign-in limit for an address.</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-          One address gets at most {perAddress.limit} sign-in mails per {Math.round(perAddress.windowMs / 60_000)} minutes and {daily.limit} per day. Above that the sign-in form
-          still says that the link was sent, but nothing leaves, so when somebody else used up that budget the owner gets no link. A reset makes the sign-in mails of the last 24
-          hours stop counting for one address, and its owner can ask for a new link at once. Links that were sent keep working until they expire. The limit per network address
-          does not change.
-        </p>
+        <p className={`${LABEL} text-blue-700`}>{t("signIn.eyebrow")}</p>
+        <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">{t("signIn.heading")}</h2>
+        <HelpLine icon="speed" className="mt-2">
+          {t("signIn.limits", { perAddress: perAddress.limit, minutes: Math.round(perAddress.windowMs / 60_000), daily: daily.limit })}
+        </HelpLine>
         {can("email.sign_in_limit.reset") ? (
           <form action={resetSignInLimitAction} className={`mt-4 max-w-xl ${CARD} p-5`}>
             <label className="block">
-              <span className={FIELD_LABEL}>Address</span>
-              <input name="email" type="email" required maxLength={190} autoComplete="off" placeholder="owner@example.com" className={`${INPUT} mt-1.5`} />
+              <span className={FIELD_LABEL}>{t("signIn.address")}</span>
+              <input name="email" type="email" required maxLength={190} autoComplete="off" placeholder={t("signIn.placeholder")} className={`${INPUT} mt-1.5`} />
             </label>
             <div className="mt-4">
-              <ConfirmFields
-                reasonHint="The owner wrote to support: somebody keeps asking for links to this address"
-                confirmLabel="Reset the sign-in limit of this address. Its owner can ask for a new link at once."
-              />
+              <ConfirmFields reasonHint={t("signIn.reasonHint")} confirmLabel={t("signIn.confirm")} />
             </div>
             <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2.5 text-sm`}>
-              Reset the limit
+              {t("signIn.submit")}
             </button>
           </form>
         ) : (
-          <p className="mt-4 text-xs leading-5 text-slate-500">A reset needs the Ops role or higher.</p>
+          <HelpLine icon="lock" className="mt-4">
+            {t("signIn.needsOps")}
+          </HelpLine>
         )}
+        <MoreInfo className="mt-4" summary={t("signIn.moreSummary")}>
+          <p>{t("signIn.more.silent")}</p>
+          <p>{t("signIn.more.reset")}</p>
+          <p>{t("signIn.more.links")}</p>
+          <p>{t("signIn.more.network")}</p>
+        </MoreInfo>
       </section>
     </div>
   );

@@ -464,7 +464,7 @@ test("workers: registered with a token that is shown once, switched off and on, 
   const egressAudit = await prisma.auditLog.findFirstOrThrow({ where: { action: "worker.egress.update", target: `worker:${name}` }, orderBy: { createdAt: "desc" } });
   assert.deepEqual([egressAudit.actor, egressAudit.meta.from, egressAudit.meta.to], [ADMIN_ACTOR, { ip: "203.0.113.7", range: "203.0.113.0/28" }, { ip: null, range: null }]);
   assert.equal(target(await save({ egressIp: "198.18.0.9", egressRange: "" })), `/admin/workers?done=egress-saved&worker=${name}`);
-  assert.ok(workerCard((await page(admin, "/admin/workers")).html, name).includes("Its source IP is in no egress pool: this worker is given no runs."));
+  assert.ok(workerCard((await page(admin, "/admin/workers")).html, name).includes("Its source IP is in none of our ranges: this worker is given no runs."));
 
   // A name from the address bar is only shown when it is a registered worker.
   const spoofed = await page(admin, `/admin/workers?done=enabled&worker=${encodeURIComponent("<b>nobody</b>")}`);

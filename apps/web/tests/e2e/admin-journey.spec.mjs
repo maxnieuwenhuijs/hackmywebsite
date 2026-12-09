@@ -326,7 +326,7 @@ test.describe("staff journey", () => {
     await expect(section(page, "Payments")).toContainText("€200.00");
     await expect(section(page, "Payments")).toContainText("stripe");
     await expect(section(page, "Payments")).toContainText("Paid");
-    await expect(section(page, "Ledger")).toContainText("Topup");
+    await expect(section(page, "Ledger")).toContainText("Top-up");
     await expect(section(page, "Ledger")).toContainText("+€200.00");
     await expect(section(page, "Credit")).toContainText("€200.00 left");
     // Domains: both added, neither proven.
@@ -485,7 +485,7 @@ test.describe("staff journey", () => {
     await review.getByRole("button", { name: "Approve credit" }).click(SUBMIT);
     // €950 is above €100: the staff member of the story asks, and a second person with the Admin role approves (S3d).
     await expect(page).toHaveURL(/\/admin\/payments\?ok=approval-requested$/);
-    await expect(page.getByRole("status")).toHaveText("Waiting for a second approver.");
+    await expect(page.locator('[data-notice="ok"] p')).toHaveText("Waiting for a second approver.");
     expect((await walletOf()).balanceCents, "nothing is credited before the second approver").toBe(19_500);
     const approval = await prisma.moneyApproval.findFirstOrThrow({ where: { refundId: waitingCredit.refund.id, status: "pending" } });
     expect([approval.kind, approval.amountCents, approval.requestedBy]).toEqual(["clean_credit", 95_000, staff.actor]);
@@ -756,7 +756,7 @@ test.describe("staff journey", () => {
     await stop.locator('input[name="confirm"]').check();
     await stop.getByRole("button", { name: "Stop this run" }).click(SUBMIT);
     await expect(page).toHaveURL(/ok=stop-stop-requested&charge=metered&step=contain#contain$/);
-    await expect(contain.locator('[data-notice="ok"]')).toHaveText(
+    await expect(contain.locator('[data-notice="ok"] p')).toHaveText(
       "The worker is told to stop. It has ten minutes, then the portal ends the run itself. Its authorization is on file, so the work done until the stop is charged and the rest of the hold is released.",
     );
     await expect(page.getByText(new RegExp(`^Stop ordered ${STAMP}`))).toBeVisible();
@@ -793,7 +793,7 @@ test.describe("staff journey", () => {
     await place.locator('input[name="confirm"]').check();
     await place.getByRole("button", { name: "Place hold" }).click(SUBMIT);
     await expect(page).toHaveURL(/ok=hold-placed&step=contain#contain$/);
-    await expect(contain.locator('[data-notice="ok"]')).toHaveText("The hold is placed. Runs under it do not start until it is released.");
+    await expect(contain.locator('[data-notice="ok"] p')).toHaveText("The hold is placed. Runs under it do not start until it is released.");
     on("abuse.ticket.place_hold");
     const flag = await prisma.abuseFlag.findFirstOrThrow({ where: { ticketId, status: "open" } });
     expect([flag.userId, flag.createdBy]).toEqual([state.userId, staff.actor]);
@@ -944,7 +944,9 @@ test.describe("staff journey", () => {
 
     await page.goto("/admin/egress");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Where every scan leaves from.");
-    await expect(page.locator("#quarantine")).toContainText("A worker on a quarantined address is given no new run. A run that is already using the address goes on");
+    // Each rule of quarantine is a line of its own.
+    await expect(page.locator("#quarantine")).toContainText("A worker on a quarantined address is given no new run.");
+    await expect(page.locator("#quarantine")).toContainText("A run that is already using the address goes on");
     const form = page.locator("#quarantine");
     await form.locator('input[name="ip"]').fill(ip);
     await form.locator('input[name="ticket"]').fill(state.ticket.reference);
@@ -992,7 +994,8 @@ test.describe("staff journey", () => {
     const errors = trackPageErrors(page);
     await page.goto("/admin/verifications");
     await page.getByLabel("Search domains").fill(customer.host);
-    await page.getByRole("region", { name: "Domains" }).getByRole("button", { name: "Search" }).click();
+    // The search is the first thing on the page; its results show right under it.
+    await page.getByRole("search", { name: "Find a domain" }).getByRole("button", { name: "Search" }).click();
     const row = page.getByRole("region", { name: "Domains" }).getByRole("row").filter({ hasText: customer.host });
     await expect(row).toContainText("Signed authorization");
     await row.getByRole("link", { name: "Evidence" }).click();

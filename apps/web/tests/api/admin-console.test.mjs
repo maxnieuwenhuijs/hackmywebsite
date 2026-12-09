@@ -328,7 +328,8 @@ test("the audit page filters on a host: targets that are the host or point at wh
   for (const name of Object.keys(matching)) assert.ok(found.html.includes(`${prefix}.${name}<`), `the host filter finds the row "${name}"`);
   for (const name of Object.keys(other)) assert.ok(!found.html.includes(`${prefix}.${name}<`), `the host filter leaves out the row "${name}"`);
   assert.equal(rows(found.html), Object.keys(matching).length);
-  assert.match(text(found.html), /With or without www\. Shows the rows whose target is that host \(a hold on it\), one of its domains, runs or abuse tickets, or a mailbox at it, and the rows whose details name it/);
+  assert.match(text(found.html), /With or without www\. Shows every row about that host\./);
+  assert.match(text(found.html), /Rows whose target is the host \(a hold on it\), one of its domains, runs or abuse tickets, or a mailbox at it\. Also rows whose details name it/);
 
   const invalid = await page(`/admin/audit?host=${encodeURIComponent("not a host")}&action=${encodeURIComponent(prefix)}`);
   assert.equal(rows(invalid.html), 0);

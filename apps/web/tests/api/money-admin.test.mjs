@@ -688,9 +688,10 @@ test("an approved clean credit is unused credit of the top-up that paid for the 
 
   // What staff are told to do when a customer wants an approved credit on their card.
   const queue = await readPage(admin, pageFor(user.email));
+  assert.match(queue.text, /For a clean result we keep the lower of the charge and €50 and credit the rest back\. A credit above €250 is not applied until someone here approves it\./);
   assert.match(
     queue.text,
-    /For a clean result we keep the lower of the charge and €50 and credit the rest back\. A credit above €250 is not applied until someone here approves it\. An approved credit becomes unused credit of the top-ups that paid for the run\. When the customer wants it back on their card, make a normal refund of such a top-up in the list below \(Refund unused credit\), up to the amount shown there as unused\./,
+    /An approved credit becomes unused credit of the top-ups that paid for the run\. When the customer wants it back on their card, make a normal refund of such a top-up in the list below \(Refund unused credit\), up to the amount shown there as unused\./,
   );
   let row = await paymentRow();
   assert.match(row.text, /€1,000\.00 Paid .* UTC €0\.00/, "before the decision nothing of the top-up is unused");
