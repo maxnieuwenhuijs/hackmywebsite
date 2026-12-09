@@ -801,8 +801,10 @@
       "title": "Vyberte balík.",
       "intro": "Jedna pevná cena za test, bez DPH. Keď váš zostatok pokryje cenu, test sa spustí z neho. Inak za tento test zaplatíte pri platbe a spustí sa hneď po potvrdení platby, s vlastnou faktúrou. Záverečná správa sa zapečatí vaším kľúčom.",
       "seeReport": "Pozrite sa, ako vyzerá správa.",
+      "priceLine": "Jedna pevná cena za test, bez DPH. Test nikdy nestojí viac, než je jeho cena.",
       "reviewBody": "Testy, ktoré ste zaradili predtým, si počas čakania ponechajú svoje miesto v poradí aj blokáciu a medzitým sa za ne nič nestrhne. Otázky k preverovaniu:",
-      "needsTwo": "Pred spustením testu sú potrebné dve veci. Každá vás chráni: kontrola domény zabezpečí, že nikto nemôže nasmerovať roj na web, ktorý nie je jeho, a heslo k správam znamená, že záverečnú správu otvoríte len vy.",
+      "needsTwo": "Pred spustením testu sú potrebné dve veci.",
+      "needsWhy": "Každá vás chráni: kontrola domény zabezpečí, že nikto nemôže nasmerovať roj na web, ktorý nie je jeho, a heslo k správam znamená, že záverečnú správu otvoríte len vy.",
       "reqDomain": {
         "title": "Overená doména",
         "text": "Cieľ potrebuje doménu s platným dôkazom vlastníctva.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Heslo k správam",
-        "text": "Správa sa pred uložením zapečatí vaším kľúčom. Bez kľúča ju nie je čím zapečatiť.",
+        "text": "Správa sa pred uložením zapečatí vaším kľúčom.",
         "action": "Nastaviť heslo"
       },
       "target": "1. Cieľ",
-      "targetNote": "Uvedené sú len domény s platným dôkazom vlastníctva. Dôkaz sa znova overí pri spustení testu, preto nechajte DNS záznam, súbor alebo meta značku na mieste, kým test neskončí.",
+      "targetNote": "Dôkaz sa znova overí pri spustení testu, preto nechajte DNS záznam, súbor alebo meta značku na mieste, kým test neskončí.",
       "domainReviewed": "Preveruje sa. Kým sa preverovanie neuzavrie, pre túto doménu nie je možný nový test.",
       "proofUntil": "dôkaz platí do {date}",
       "furtherNotice": "odvolania",

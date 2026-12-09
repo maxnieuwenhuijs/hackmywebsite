@@ -801,8 +801,10 @@
       "title": "Valige pakett.",
       "intro": "Üks kindel hind testi kohta, ilma käibemaksuta. Kui teie saldo katab hinna, algab test sellest. Muidu maksate selle testi eest kassas ja see algab kohe, kui makse on kinnitatud, oma arvega. Lõpparuanne pitseeritakse teie võtmega.",
       "seeReport": "Vaadake, milline näeb välja aruanne.",
+      "priceLine": "Üks kindel hind testi kohta, ilma käibemaksuta. Test ei maksa kunagi rohkem kui selle hind.",
       "reviewBody": "Varem järjekorda pandud hindamised säilitavad ootamise ajal oma koha järjekorras ja broneeringu ning nende eest ei võeta vahepeal midagi. Küsimused ülevaatuse kohta:",
-      "needsTwo": "Enne testi algust on vaja kahte asja. Mõlemad kaitsevad teid: domeeni kontroll tagab, et keegi ei saa suunata parve saidile, mis pole tema oma, ja aruande parool tähendab, et ainult teie saate lõpparuande avada.",
+      "needsTwo": "Enne testi algust on vaja kahte asja.",
+      "needsWhy": "Mõlemad kaitsevad teid: domeeni kontroll tagab, et keegi ei saa suunata parve saidile, mis pole tema oma, ja aruande parool tähendab, et ainult teie saate lõpparuande avada.",
       "reqDomain": {
         "title": "Kontrollitud domeen",
         "text": "Sihtmärk vajab kehtiva omandi tõendiga domeeni.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Aruande parool",
-        "text": "Aruanne pitseeritakse teie võtmega enne salvestamist. Ilma võtmeta pole millegagi pitseerida.",
+        "text": "Aruanne pitseeritakse teie võtmega enne salvestamist.",
         "action": "Määra parool"
       },
       "target": "1. Sihtmärk",
-      "targetNote": "Loetletud on ainult kehtiva omandi tõendiga domeenid. Tõendit kontrollitakse uuesti käivituse alguses, seega hoidke DNS-kirje, fail või meta-silt alles, kuni käivitus on lõppenud.",
+      "targetNote": "Tõendit kontrollitakse uuesti käivituse alguses, seega hoidke DNS-kirje, fail või meta-silt alles, kuni käivitus on lõppenud.",
       "domainReviewed": "Ülevaatusel. Selle domeeni jaoks uut hindamist ei saa enne, kui ülevaatus on suletud.",
       "proofUntil": "tõend kehtib kuni {date}",
       "furtherNotice": "edasise teateni",

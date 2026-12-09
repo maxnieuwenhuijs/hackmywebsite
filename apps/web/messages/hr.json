@@ -801,8 +801,10 @@
       "title": "Odaberite paket.",
       "intro": "Jedna fiksna cijena po testu, bez PDV-a. Kada vaš saldo pokriva cijenu, test počinje s njega. Inače ovaj test plaćate pri plaćanju i počinje čim je uplata potvrđena, sa zasebnim računom. Završno izvješće zapečaćuje se za vaš ključ.",
       "seeReport": "Pogledajte kako izgleda izvješće.",
+      "priceLine": "Jedna fiksna cijena po testu, bez PDV-a. Test nikada ne košta više od svoje cijene.",
       "reviewBody": "Procjene koje ste ranije stavili u red zadržavaju svoje mjesto u redu i svoju rezervaciju dok čekaju, a za njih se u međuvremenu ništa ne naplaćuje. Pitanja o pregledu:",
-      "needsTwo": "Prije početka testa potrebne su dvije stvari. Svaka vas štiti: provjera domene osigurava da nitko ne može usmjeriti roj na stranicu koja nije njegova, a lozinka izvješća znači da samo vi možete otvoriti završno izvješće.",
+      "needsTwo": "Prije početka testa potrebne su dvije stvari.",
+      "needsWhy": "Svaka vas štiti: provjera domene osigurava da nitko ne može usmjeriti roj na stranicu koja nije njegova, a lozinka izvješća znači da samo vi možete otvoriti završno izvješće.",
       "reqDomain": {
         "title": "Provjerena domena",
         "text": "Cilj zahtijeva domenu s valjanim dokazom vlasništva.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Lozinka izvješća",
-        "text": "Izvješće se zapečaćuje vašim ključem prije pohrane. Bez ključa nema čime ga zapečatiti.",
+        "text": "Izvješće se zapečaćuje vašim ključem prije pohrane.",
         "action": "Postavite lozinku"
       },
       "target": "1. Cilj",
-      "targetNote": "Navedene su samo domene s valjanim dokazom vlasništva. Dokaz se ponovno provjerava pri pokretanju testa, pa ostavite DNS zapis, datoteku ili meta oznaku na mjestu dok test ne završi.",
+      "targetNote": "Dokaz se ponovno provjerava pri pokretanju testa, pa ostavite DNS zapis, datoteku ili meta oznaku na mjestu dok test ne završi.",
       "domainReviewed": "U pregledu. Nema nove procjene za ovu domenu dok se pregled ne zatvori.",
       "proofUntil": "dokaz vrijedi do {date}",
       "furtherNotice": "daljnje obavijesti",

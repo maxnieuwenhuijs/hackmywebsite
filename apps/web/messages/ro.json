@@ -801,8 +801,10 @@
       "title": "Alegeți un pachet.",
       "intro": "Un preț fix pe test, fără TVA. Când soldul acoperă prețul, testul pornește din el. Altfel plătiți acest test la plată și pornește imediat ce plata este confirmată, cu propria factură. Raportul final este sigilat pentru cheia dvs.",
       "seeReport": "Vedeți cum arată un raport.",
+      "priceLine": "Un preț fix pe test, fără TVA. Un test nu costă niciodată mai mult decât prețul lui.",
       "reviewBody": "Evaluările puse anterior în coadă își păstrează locul și rezervarea cât așteaptă și nu se percepe nimic pentru ele între timp. Întrebări despre verificare:",
-      "needsTwo": "Sunt necesare două lucruri înainte ca un test să poată porni. Fiecare vă protejează: verificarea domeniului asigură că nimeni nu poate îndrepta echipa de agenți spre un site care nu este al lui, iar parola de raport înseamnă că doar dvs. puteți deschide raportul final.",
+      "needsTwo": "Sunt necesare două lucruri înainte ca un test să poată porni.",
+      "needsWhy": "Fiecare vă protejează: verificarea domeniului asigură că nimeni nu poate îndrepta echipa de agenți spre un site care nu este al lui, iar parola de raport înseamnă că doar dvs. puteți deschide raportul final.",
       "reqDomain": {
         "title": "Domeniu verificat",
         "text": "O țintă are nevoie de un domeniu cu o dovadă de proprietate valabilă.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Parolă de raport",
-        "text": "Raportul este sigilat cu cheia dvs. înainte de a fi stocat. Fără o cheie, nu există cu ce să fie sigilat.",
+        "text": "Raportul este sigilat cu cheia dvs. înainte de a fi stocat.",
         "action": "Setați o parolă"
       },
       "target": "1. Țintă",
-      "targetNote": "Sunt listate doar domeniile cu o dovadă de proprietate valabilă. Dovada este verificată din nou la pornirea testului, deci păstrați înregistrarea DNS, fișierul sau eticheta meta la locul lor până se încheie testul.",
+      "targetNote": "Dovada este verificată din nou la pornirea testului, deci păstrați înregistrarea DNS, fișierul sau eticheta meta la locul lor până se încheie testul.",
       "domainReviewed": "În verificare. Nicio evaluare nouă pentru acest domeniu până nu se încheie verificarea.",
       "proofUntil": "dovadă valabilă până pe {date}",
       "furtherNotice": "până la noi dispoziții",

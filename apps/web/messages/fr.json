@@ -801,8 +801,10 @@
       "title": "Choisissez une formule.",
       "intro": "Un prix fixe par test, hors TVA. Si votre solde couvre le prix, le test démarre avec lui. Sinon, vous payez ce test au paiement et il démarre dès que le paiement est confirmé, avec sa propre facture. Le rapport final est scellé pour votre clé.",
       "seeReport": "Voir à quoi ressemble un rapport.",
+      "priceLine": "Un prix fixe par test, hors TVA. Un test ne coûte jamais plus que son prix.",
       "reviewBody": "Les évaluations mises en file auparavant gardent leur place dans la file et leur réservation pendant l’attente, et rien n’est prélevé pour elles entre-temps. Questions sur l’examen :",
-      "needsTwo": "Deux éléments sont nécessaires avant qu’un test puisse démarrer. Chacun vous protège : la vérification du domaine garantit que personne ne peut diriger l’essaim vers un site qui n’est pas le sien, et la phrase secrète de rapport fait que vous seul pouvez ouvrir le rapport final.",
+      "needsTwo": "Deux éléments sont nécessaires avant qu’un test puisse démarrer.",
+      "needsWhy": "Chacun vous protège : la vérification du domaine garantit que personne ne peut diriger l’essaim vers un site qui n’est pas le sien, et la phrase secrète de rapport fait que vous seul pouvez ouvrir le rapport final.",
       "reqDomain": {
         "title": "Domaine vérifié",
         "text": "Une cible nécessite un domaine avec une preuve de propriété valide.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Phrase secrète de rapport",
-        "text": "Le rapport est scellé avec votre clé avant d’être stocké. Sans clé, il n’y a rien avec quoi le sceller.",
+        "text": "Le rapport est scellé avec votre clé avant d’être stocké.",
         "action": "Définir une phrase secrète"
       },
       "target": "1. Cible",
-      "targetNote": "Seuls les domaines avec une preuve de propriété valide sont listés. La preuve est vérifiée à nouveau au démarrage du test, laissez donc l’enregistrement DNS, le fichier ou la balise meta en place jusqu’à la fin du test.",
+      "targetNote": "La preuve est vérifiée à nouveau au démarrage du test, laissez donc l’enregistrement DNS, le fichier ou la balise meta en place jusqu’à la fin du test.",
       "domainReviewed": "En cours d’examen. Aucune nouvelle évaluation pour ce domaine avant la clôture de l’examen.",
       "proofUntil": "preuve valable jusqu’au {date}",
       "furtherNotice": "nouvel ordre",

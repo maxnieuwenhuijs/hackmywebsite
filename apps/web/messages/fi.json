@@ -801,8 +801,10 @@
       "title": "Valitse paketti.",
       "intro": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa. Kun saldosi kattaa hinnan, testi aloitetaan siitä. Muuten maksat testistä kassalla, ja se alkaa heti, kun maksu on vahvistettu, omalla laskullaan. Loppuraportti sinetöidään avaimellesi.",
       "seeReport": "Katso, miltä raportti näyttää.",
+      "priceLine": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa. Testi ei koskaan maksa enempää kuin sen hinta.",
       "reviewBody": "Aiemmin jonoon asettamasi arvioinnit säilyttävät paikkansa jonossa ja varauksensa odottaessaan, eikä niistä veloiteta sillä välin mitään. Kysymykset tarkistuksesta:",
-      "needsTwo": "Ennen kuin testi voi alkaa, tarvitaan kaksi asiaa. Kumpikin suojaa sinua: verkkotunnuksen tarkistus varmistaa, ettei kukaan voi kohdistaa parvea sivustoon, joka ei ole hänen, ja raportin tunnuslause tarkoittaa, että vain sinä voit avata loppuraportin.",
+      "needsTwo": "Ennen kuin testi voi alkaa, tarvitaan kaksi asiaa.",
+      "needsWhy": "Kumpikin suojaa sinua: verkkotunnuksen tarkistus varmistaa, ettei kukaan voi kohdistaa parvea sivustoon, joka ei ole hänen, ja raportin tunnuslause tarkoittaa, että vain sinä voit avata loppuraportin.",
       "reqDomain": {
         "title": "Varmennettu verkkotunnus",
         "text": "Kohde tarvitsee verkkotunnuksen, jolla on voimassa oleva omistajuustodistus.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Raportin tunnuslause",
-        "text": "Raportti sinetöidään avaimellesi ennen tallennusta. Ilman avainta ei ole mitään, jolle sen voisi sinetöidä.",
+        "text": "Raportti sinetöidään avaimellesi ennen tallennusta.",
         "action": "Aseta tunnuslause"
       },
       "target": "1. Kohde",
-      "targetNote": "Vain verkkotunnukset, joilla on voimassa oleva omistajuustodistus, näytetään. Todistus tarkistetaan uudelleen ajon alkaessa, joten pidä DNS-tietue, tiedosto tai meta-tagi paikallaan, kunnes ajo on valmis.",
+      "targetNote": "Todistus tarkistetaan uudelleen ajon alkaessa, joten pidä DNS-tietue, tiedosto tai meta-tagi paikallaan, kunnes ajo on valmis.",
       "domainReviewed": "Tarkistettavana. Tälle verkkotunnukselle ei uusia arviointeja ennen kuin tarkistus on päättynyt.",
       "proofUntil": "todistus voimassa {date} asti",
       "furtherNotice": "toistaiseksi",

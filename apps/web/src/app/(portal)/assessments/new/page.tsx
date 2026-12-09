@@ -15,8 +15,9 @@ import { paymentProvider } from "@/lib/stripe-payments";
 import { walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
 import { BTN_PRIMARY } from "@/lib/ui";
+import { IconLines, MoreInfo } from "@/components/portal/more-info";
 import { createAssessmentAction } from "../actions";
-import { AllowlistNote } from "../allowlist-note";
+import { AllowlistNote, publishedScannerRanges } from "../allowlist-note";
 
 export const dynamic = "force-dynamic";
 
@@ -56,9 +57,10 @@ export default async function NewAssessmentPage({
   const user = await requireUser();
   const { t, f } = await getI18n("portal.newTest");
   const tAll = (await getI18n()).t;
+  const more = tAll("portal.explainer.more");
   const params = await searchParams;
   const now = new Date();
-  const [wallet, domains, key, queue, holds] = await Promise.all([
+  const [wallet, domains, key, queue, holds, published] = await Promise.all([
     // The figure the wallet page shows: credit that passed its date is taken off first.
     walletForDisplay(user.id),
     prisma.domain.findMany({
@@ -68,6 +70,8 @@ export default async function NewAssessmentPage({
     reportKeyFor(user.id),
     queueSnapshot(),
     holdIndex(),
+    // A published range is something to allowlist before queueing: then the note is open.
+    publishedScannerRanges(),
   ]);
   // Contract D8: an account or a domain under an open hold cannot queue (the action refuses it too).
   const underReview = holds.users.has(user.id);
@@ -87,12 +91,6 @@ export default async function NewAssessmentPage({
     <div>
       <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-        {t("intro")}{" "}
-        <Link className="text-blue-700 hover:underline" href="/sample-report">
-          {t("seeReport")}
-        </Link>
-      </p>
 
       {error ? (
         <div className="mt-6 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700" role="alert">
@@ -117,8 +115,9 @@ export default async function NewAssessmentPage({
         </div>
       ) : !canStart ? (
         <>
-          <p className="mt-8 max-w-2xl text-sm leading-6 text-slate-600">
-            {t("needsTwo")}
+          <p className="mt-6 flex max-w-2xl items-start gap-2 text-sm leading-6 text-slate-700">
+            <Icon name="checklist" size={18} className="mt-0.5 shrink-0 text-blue-700" />
+            <span>{t("needsTwo")}</span>
           </p>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <Requirement
@@ -138,16 +137,17 @@ export default async function NewAssessmentPage({
               t={t}
             />
           </div>
+          <MoreInfo className="mt-4" label={more}>
+            {t("needsWhy")}
+          </MoreInfo>
         </>
       ) : (
-        <form action={createAssessmentAction} className="group mt-8 space-y-6" data-new-test>
+        <form action={createAssessmentAction} className="group mt-6 space-y-6" data-new-test>
           <input type="hidden" name="statementVersion" value={AUTHORIZATION_VERSION} />
 
           <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
             <h2 className="text-sm font-semibold text-slate-900">{t("target")}</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
-              {t("targetNote")}
-            </p>
+            <IconLines className="mt-2" lines={[["verified_user", t("targetNote")]]} />
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {domains.map((domain) => {
                 const reviewed = reviewedHost(domain.hostname);
@@ -176,9 +176,9 @@ export default async function NewAssessmentPage({
                 );
               })}
             </div>
-            <div className="mt-4 border-t border-slate-100 pt-4">
+            <MoreInfo className="mt-4 border-t border-slate-100 pt-4" label={tAll("portal.run.source")} open={published.length > 0}>
               <AllowlistNote />
-            </div>
+            </MoreInfo>
           </section>
 
           <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
@@ -188,12 +188,7 @@ export default async function NewAssessmentPage({
                 {t("balance", { amount: f.eur(available) })}
               </p>
             </div>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
-              {t("packageNote1")}
-            </p>
-            <p className="mt-2 text-xs leading-5 text-slate-500">
-              {t("packageNote2")}
-            </p>
+            <IconLines className="mt-2" lines={[["sell", t("priceLine")]]} />
             <div className="mt-4 grid gap-3 lg:grid-cols-2 xl:grid-cols-4">
               {PACKAGES.map((entry) => {
                 const tier = ASSESSMENT_TIERS.find((candidate) => candidate.id === entry.tier);
@@ -243,18 +238,20 @@ export default async function NewAssessmentPage({
                 </a>
               </div>
             </div>
-            <p className="mt-4 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">
-              {t("fifo")}{" "}
-              {waiting === 0 ? t("nothingWaiting") : t("waiting", { count: waiting })}{" "}
-              {t("afterQueue")}
-            </p>
+            <IconLines
+              className="mt-4 border-t border-slate-100 pt-4"
+              lines={[["schedule", `${t("fifo")} ${waiting === 0 ? t("nothingWaiting") : t("waiting", { count: waiting })} ${t("afterQueue")}`]]}
+            />
+            <MoreInfo className="mt-3" label={more} href="/sample-report" hrefLabel={t("seeReport")}>
+              <p>{t("intro")}</p>
+              <p className="mt-2">{t("packageNote1")}</p>
+              <p className="mt-2">{t("packageNote2")}</p>
+            </MoreInfo>
           </section>
 
           <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
             <h2 className="text-sm font-semibold text-slate-900">{t("authorization")}</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
-              {t("authorizationNote")}
-            </p>
+            <IconLines className="mt-2" lines={[["gavel", t("authorizationNote")]]} />
             <label className="mt-4 flex items-start gap-3 text-sm leading-6 text-slate-700">
               <input name="consent" type="checkbox" required className="mt-1" />
               <span>{STANDARD_AUTHORIZATION}</span>
@@ -284,7 +281,8 @@ export default async function NewAssessmentPage({
                 </span>
               );
             })}
-            <p className="text-xs text-slate-500">
+            <p className="flex items-center gap-1.5 text-xs text-slate-500">
+              <Icon name="notifications_active" size={15} className="shrink-0 text-blue-700" />
               {provider === "none" && PACKAGES.some((entry) => available < entry.priceCents)
                 ? t("noPayments")
                 : t("followLive")}

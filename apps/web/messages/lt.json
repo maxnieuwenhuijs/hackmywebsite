@@ -801,8 +801,10 @@
       "title": "Pasirinkite paketą.",
       "intro": "Viena fiksuota kaina už testą, be PVM. Jei jūsų balanso užtenka, testas pradedamas iš jo. Kitu atveju už šį testą sumokate apmokėjimo metu, o jis prasideda, kai tik mokėjimas patvirtinamas, su atskira sąskaita faktūra. Galutinė ataskaita užantspauduojama jūsų raktu.",
       "seeReport": "Pažiūrėkite, kaip atrodo ataskaita.",
+      "priceLine": "Viena fiksuota kaina už testą, be PVM. Testas niekada nekainuoja daugiau nei jo kaina.",
       "reviewBody": "Anksčiau į eilę įtraukti vertinimai laukdami išlaiko savo vietą eilėje ir rezervavimą, o už juos tuo metu nieko nenuskaičiuojama. Klausimai apie peržiūrą:",
-      "needsTwo": "Prieš pradedant testą reikia dviejų dalykų. Kiekvienas jų jus apsaugo: domeno patikrinimas užtikrina, kad niekas negalėtų nukreipti spiečiaus į ne savo svetainę, o ataskaitos slaptafrazė reiškia, kad galutinę ataskaitą galite atidaryti tik jūs.",
+      "needsTwo": "Prieš pradedant testą reikia dviejų dalykų.",
+      "needsWhy": "Kiekvienas jų jus apsaugo: domeno patikrinimas užtikrina, kad niekas negalėtų nukreipti spiečiaus į ne savo svetainę, o ataskaitos slaptafrazė reiškia, kad galutinę ataskaitą galite atidaryti tik jūs.",
       "reqDomain": {
         "title": "Patvirtintas domenas",
         "text": "Taikiniui reikia domeno su galiojančiu nuosavybės įrodymu.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Ataskaitos slaptafrazė",
-        "text": "Prieš išsaugant ataskaita užantspauduojama jūsų raktu. Be rakto nėra kuo jos užantspauduoti.",
+        "text": "Prieš išsaugant ataskaita užantspauduojama jūsų raktu.",
         "action": "Nustatyti slaptafrazę"
       },
       "target": "1. Taikinys",
-      "targetNote": "Rodomi tik domenai su galiojančiu nuosavybės įrodymu. Įrodymas dar kartą patikrinamas testui prasidedant, todėl palikite DNS įrašą, failą ar meta žymą, kol testas baigsis.",
+      "targetNote": "Įrodymas dar kartą patikrinamas testui prasidedant, todėl palikite DNS įrašą, failą ar meta žymą, kol testas baigsis.",
       "domainReviewed": "Peržiūrima. Naujų vertinimų šiam domenui nebus, kol peržiūra nebaigta.",
       "proofUntil": "įrodymas galioja iki {date}",
       "furtherNotice": "kol bus pranešta kitaip",

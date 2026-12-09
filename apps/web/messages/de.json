@@ -801,8 +801,10 @@
       "title": "Wählen Sie ein Paket.",
       "intro": "Ein Festpreis pro Test, zzgl. MwSt. Deckt Ihr Guthaben den Preis, startet der Test daraus. Andernfalls bezahlen Sie diesen Test an der Kasse, und er startet, sobald die Zahlung bestätigt ist, mit einer eigenen Rechnung. Der Abschlussbericht wird für Ihren Schlüssel versiegelt.",
       "seeReport": "So sieht ein Bericht aus.",
+      "priceLine": "Ein Festpreis pro Test, zuzüglich MwSt. Ein Test kostet nie mehr als seinen Preis.",
       "reviewBody": "Bereits eingereihte Prüfungen behalten ihren Platz in der Warteschlange und ihre Reservierung, während sie warten, und solange wird nichts dafür berechnet. Fragen zur Überprüfung:",
-      "needsTwo": "Bevor ein Test starten kann, werden zwei Dinge benötigt. Beide schützen Sie: Die Domain-Prüfung stellt sicher, dass niemand den Schwarm auf eine fremde Website richten kann, und die Berichts-Passphrase sorgt dafür, dass nur Sie den Abschlussbericht öffnen können.",
+      "needsTwo": "Bevor ein Test starten kann, werden zwei Dinge benötigt.",
+      "needsWhy": "Beide schützen Sie: Die Domain-Prüfung stellt sicher, dass niemand den Schwarm auf eine fremde Website richten kann, und die Berichts-Passphrase sorgt dafür, dass nur Sie den Abschlussbericht öffnen können.",
       "reqDomain": {
         "title": "Geprüfte Domain",
         "text": "Ein Ziel braucht eine Domain mit gültigem Eigentumsnachweis.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Berichts-Passphrase",
-        "text": "Der Bericht wird vor dem Speichern mit Ihrem Schlüssel versiegelt. Ohne Schlüssel gibt es nichts, womit er versiegelt werden kann.",
+        "text": "Der Bericht wird vor dem Speichern mit Ihrem Schlüssel versiegelt.",
         "action": "Passphrase festlegen"
       },
       "target": "1. Ziel",
-      "targetNote": "Es werden nur Domains mit gültigem Eigentumsnachweis aufgeführt. Der Nachweis wird beim Start des Laufs erneut geprüft, lassen Sie den DNS-Eintrag, die Datei oder das Meta-Tag also bestehen, bis der Lauf fertig ist.",
+      "targetNote": "Der Nachweis wird beim Start des Laufs erneut geprüft, lassen Sie den DNS-Eintrag, die Datei oder das Meta-Tag also bestehen, bis der Lauf fertig ist.",
       "domainReviewed": "Wird überprüft. Keine neue Prüfung für diese Domain, bis die Überprüfung abgeschlossen ist.",
       "proofUntil": "Nachweis gültig bis {date}",
       "furtherNotice": "auf Weiteres",

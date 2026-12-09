@@ -801,8 +801,10 @@
       "title": "Velg en pakke.",
       "intro": "Én fast pris per test, eksklusiv mva. Når saldoen din dekker prisen, starter testen fra den. Ellers betaler du for testen i kassen, og den starter så snart betalingen er bekreftet, med sin egen faktura. Sluttrapporten forsegles for nøkkelen din.",
       "seeReport": "Se hvordan en rapport ser ut.",
+      "priceLine": "Én fast pris per test, eksklusiv mva. En test koster aldri mer enn prisen.",
       "reviewBody": "Vurderinger du allerede har satt i kø beholder plassen sin og reservasjonen mens de venter, og det belastes ingenting for dem i mellomtiden. Spørsmål om gjennomgangen:",
-      "needsTwo": "To ting trengs før en test kan starte. Begge beskytter deg: domenesjekken sørger for at ingen kan rette svermen mot et nettsted som ikke er deres, og rapportpassfrasen betyr at bare du kan åpne sluttrapporten.",
+      "needsTwo": "To ting trengs før en test kan starte.",
+      "needsWhy": "Begge beskytter deg: domenesjekken sørger for at ingen kan rette svermen mot et nettsted som ikke er deres, og rapportpassfrasen betyr at bare du kan åpne sluttrapporten.",
       "reqDomain": {
         "title": "Bekreftet domene",
         "text": "Et mål trenger et domene med et gyldig eierskapsbevis.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Rapportpassfrase",
-        "text": "Rapporten forsegles til nøkkelen din før den lagres. Uten nøkkel finnes det ingenting å forsegle den til.",
+        "text": "Rapporten forsegles til nøkkelen din før den lagres.",
         "action": "Angi en passfrase"
       },
       "target": "1. Mål",
-      "targetNote": "Bare domener med et gyldig eierskapsbevis vises. Beviset sjekkes på nytt når kjøringen starter, så la DNS-posten, filen eller meta-taggen bli stående til kjøringen er ferdig.",
+      "targetNote": "Beviset sjekkes på nytt når kjøringen starter, så la DNS-posten, filen eller meta-taggen bli stående til kjøringen er ferdig.",
       "domainReviewed": "Til gjennomgang. Ingen ny vurdering for dette domenet før gjennomgangen er avsluttet.",
       "proofUntil": "beviset gjelder til {date}",
       "furtherNotice": "inntil videre",

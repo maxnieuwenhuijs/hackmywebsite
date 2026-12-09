@@ -801,8 +801,10 @@
       "title": "Elige un paquete.",
       "intro": "Un precio fijo por prueba, IVA no incluido. Si tu saldo cubre el precio, la prueba se paga con él. Si no, pagas esta prueba en el pago y empieza en cuanto se confirma el pago, con su propia factura. El informe final se sella para tu clave.",
       "seeReport": "Mira cómo es un informe.",
+      "priceLine": "Un precio fijo por prueba, IVA no incluido. Una prueba nunca cuesta más que su precio.",
       "reviewBody": "Las evaluaciones que pusiste en cola antes conservan su puesto en la cola y su retención mientras esperan, y mientras tanto no se cobra nada por ellas. Preguntas sobre la revisión:",
-      "needsTwo": "Hacen falta dos cosas antes de que pueda empezar una prueba. Cada una te protege: la comprobación del dominio garantiza que nadie pueda dirigir el enjambre contra un sitio que no es suyo, y la frase de contraseña del informe hace que solo tú puedas abrir el informe final.",
+      "needsTwo": "Hacen falta dos cosas antes de que pueda empezar una prueba.",
+      "needsWhy": "Cada una te protege: la comprobación del dominio garantiza que nadie pueda dirigir el enjambre contra un sitio que no es suyo, y la frase de contraseña del informe hace que solo tú puedas abrir el informe final.",
       "reqDomain": {
         "title": "Dominio verificado",
         "text": "Un objetivo necesita un dominio con una prueba de propiedad válida.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Frase de contraseña del informe",
-        "text": "El informe se sella con tu clave antes de guardarse. Sin clave no hay con qué sellarlo.",
+        "text": "El informe se sella con tu clave antes de guardarse.",
         "action": "Crear una frase de contraseña"
       },
       "target": "1. Objetivo",
-      "targetNote": "Solo aparecen los dominios con una prueba de propiedad válida. La prueba se vuelve a comprobar cuando empieza la prueba, así que mantén el registro DNS, el archivo o la metaetiqueta hasta que termine.",
+      "targetNote": "La prueba se vuelve a comprobar cuando empieza la prueba, así que mantén el registro DNS, el archivo o la metaetiqueta hasta que termine.",
       "domainReviewed": "En revisión. No se pueden hacer nuevas evaluaciones de este dominio hasta que se cierre la revisión.",
       "proofUntil": "prueba válida hasta el {date}",
       "furtherNotice": "nuevo aviso",

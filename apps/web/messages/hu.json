@@ -801,8 +801,10 @@
       "title": "Válasszon csomagot.",
       "intro": "Tesztenként egy fix ár, áfa nélkül. Ha az egyenlege fedezi az árat, a teszt abból indul. Egyébként a tesztért a fizetési oldalon fizet, és a fizetés megerősítése után azonnal elindul, külön számlával. A végső jelentést az Ön kulcsával zárjuk le.",
       "seeReport": "Nézze meg, hogyan néz ki egy jelentés.",
+      "priceLine": "Tesztenként egy fix ár, áfa nélkül. Egy teszt soha nem kerül többe az áránál.",
       "reviewBody": "A korábban sorba állított vizsgálatok várakozás közben megtartják a helyüket a sorban és a zárolt összeget, és addig semmit sem számolunk fel értük. Kérdések az ellenőrzéssel kapcsolatban:",
-      "needsTwo": "Egy teszt indítása előtt két dologra van szükség. Mindkettő Önt védi: a domainellenőrzés biztosítja, hogy senki se irányíthassa a rajt egy nem saját oldalra, a jelentésjelmondat pedig azt, hogy a végső jelentést csak Ön nyithatja meg.",
+      "needsTwo": "Egy teszt indítása előtt két dologra van szükség.",
+      "needsWhy": "Mindkettő Önt védi: a domainellenőrzés biztosítja, hogy senki se irányíthassa a rajt egy nem saját oldalra, a jelentésjelmondat pedig azt, hogy a végső jelentést csak Ön nyithatja meg.",
       "reqDomain": {
         "title": "Igazolt domain",
         "text": "A célponthoz érvényes tulajdonjogi igazolással rendelkező domain szükséges.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Jelentésjelmondat",
-        "text": "A jelentést tárolás előtt az Ön kulcsával zárjuk le. Kulcs nélkül nincs mivel lezárni.",
+        "text": "A jelentést tárolás előtt az Ön kulcsával zárjuk le.",
         "action": "Jelmondat beállítása"
       },
       "target": "1. Célpont",
-      "targetNote": "Csak érvényes tulajdonjogi igazolással rendelkező domainek jelennek meg. Az igazolást a futtatás indulásakor újra ellenőrizzük, ezért a DNS-rekordot, fájlt vagy meta taget hagyja a helyén, amíg a futtatás be nem fejeződik.",
+      "targetNote": "Az igazolást a futtatás indulásakor újra ellenőrizzük, ezért a DNS-rekordot, fájlt vagy meta taget hagyja a helyén, amíg a futtatás be nem fejeződik.",
       "domainReviewed": "Ellenőrzés alatt. Ehhez a domainhez az ellenőrzés lezárásáig nem indítható új vizsgálat.",
       "proofUntil": "az igazolás érvényes eddig: {date}",
       "furtherNotice": "további értesítésig",

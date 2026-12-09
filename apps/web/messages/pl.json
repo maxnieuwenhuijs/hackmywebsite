@@ -801,8 +801,10 @@
       "title": "Wybierz pakiet.",
       "intro": "Jedna stała cena za test, bez VAT. Gdy saldo pokrywa cenę, test startuje z salda. W przeciwnym razie płacisz za ten test przy kasie, a startuje on, gdy tylko płatność zostanie potwierdzona, z osobną fakturą. Raport końcowy jest pieczętowany Twoim kluczem.",
       "seeReport": "Zobacz, jak wygląda raport.",
+      "priceLine": "Jedna stała cena za test, bez VAT. Test nigdy nie kosztuje więcej niż jego cena.",
       "reviewBody": "Testy dodane wcześniej do kolejki zachowują swoje miejsce i blokadę podczas oczekiwania, a w tym czasie nic nie jest za nie pobierane. Pytania dotyczące przeglądu:",
-      "needsTwo": "Zanim test wystartuje, potrzebne są dwie rzeczy. Każda Cię chroni: weryfikacja domeny gwarantuje, że nikt nie skieruje roju na cudzą stronę, a hasło do raportu sprawia, że tylko Ty możesz otworzyć raport końcowy.",
+      "needsTwo": "Zanim test wystartuje, potrzebne są dwie rzeczy.",
+      "needsWhy": "Każda Cię chroni: weryfikacja domeny gwarantuje, że nikt nie skieruje roju na cudzą stronę, a hasło do raportu sprawia, że tylko Ty możesz otworzyć raport końcowy.",
       "reqDomain": {
         "title": "Zweryfikowana domena",
         "text": "Cel wymaga domeny z ważnym dowodem własności.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Hasło do raportu",
-        "text": "Raport jest pieczętowany Twoim kluczem przed zapisaniem. Bez klucza nie ma czym go zapieczętować.",
+        "text": "Raport jest pieczętowany Twoim kluczem przed zapisaniem.",
         "action": "Ustaw hasło"
       },
       "target": "1. Cel",
-      "targetNote": "Wyświetlane są tylko domeny z ważnym dowodem własności. Dowód jest sprawdzany ponownie przy starcie testu, więc pozostaw rekord DNS, plik lub tag meta na miejscu do zakończenia testu.",
+      "targetNote": "Dowód jest sprawdzany ponownie przy starcie testu, więc pozostaw rekord DNS, plik lub tag meta na miejscu do zakończenia testu.",
       "domainReviewed": "W trakcie przeglądu. Brak nowych testów dla tej domeny, dopóki przegląd nie zostanie zamknięty.",
       "proofUntil": "dowód ważny do {date}",
       "furtherNotice": "odwołania",

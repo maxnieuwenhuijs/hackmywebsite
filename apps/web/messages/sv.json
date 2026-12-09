@@ -801,8 +801,10 @@
       "title": "Välj ett paket.",
       "intro": "Ett fast pris per test, exklusive moms. När ditt saldo täcker priset startar testet från det. Annars betalar du för testet i kassan och det startar så fort betalningen är bekräftad, med en egen faktura. Slutrapporten förseglas med din nyckel.",
       "seeReport": "Se hur en rapport ser ut.",
+      "priceLine": "Ett fast pris per test, exklusive moms. Ett test kostar aldrig mer än sitt pris.",
       "reviewBody": "Tester som du köade tidigare behåller sin plats i kön och sin reservation medan de väntar, och inget debiteras för dem under tiden. Frågor om granskningen:",
-      "needsTwo": "Två saker behövs innan ett test kan starta. Var och en skyddar dig: domänkontrollen ser till att ingen kan rikta svärmen mot en webbplats som inte är deras, och rapportlösenfrasen gör att bara du kan öppna slutrapporten.",
+      "needsTwo": "Två saker behövs innan ett test kan starta.",
+      "needsWhy": "Var och en skyddar dig: domänkontrollen ser till att ingen kan rikta svärmen mot en webbplats som inte är deras, och rapportlösenfrasen gör att bara du kan öppna slutrapporten.",
       "reqDomain": {
         "title": "Verifierad domän",
         "text": "Ett mål behöver en domän med ett giltigt ägarskapsbevis.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Rapportlösenfras",
-        "text": "Rapporten förseglas med din nyckel innan den lagras. Utan nyckel finns det inget att försegla den med.",
+        "text": "Rapporten förseglas med din nyckel innan den lagras.",
         "action": "Ange en lösenfras"
       },
       "target": "1. Mål",
-      "targetNote": "Bara domäner med ett giltigt ägarskapsbevis listas. Beviset kontrolleras igen när körningen startar, så låt DNS-posten, filen eller metataggen ligga kvar tills körningen är klar.",
+      "targetNote": "Beviset kontrolleras igen när körningen startar, så låt DNS-posten, filen eller metataggen ligga kvar tills körningen är klar.",
       "domainReviewed": "Granskas. Inget nytt test för den här domänen förrän granskningen är avslutad.",
       "proofUntil": "beviset gäller till {date}",
       "furtherNotice": "tills vidare",

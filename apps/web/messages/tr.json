@@ -801,8 +801,10 @@
       "title": "Bir paket seçin.",
       "intro": "Test başına KDV hariç tek bir sabit fiyat. Bakiyeniz fiyatı karşıladığında test bakiyenizden başlar. Aksi halde bu testin ücretini ödeme sırasında ödersiniz, test ödeme onaylanır onaylanmaz başlar ve ayrı bir faturası olur. Son rapor sizin anahtarınızla mühürlenir.",
       "seeReport": "Bir raporun nasıl göründüğüne bakın.",
+      "priceLine": "Test başına tek bir sabit fiyat, KDV hariç. Bir test asla fiyatından fazlasına mal olmaz.",
       "reviewBody": "Daha önce sıraya aldığınız testler beklerken sıradaki yerlerini ve blokelerini korur ve bu sürede onlar için hiçbir ücret alınmaz. İncelemeyle ilgili sorularınız için:",
-      "needsTwo": "Bir testin başlayabilmesi için iki şey gerekir. Her biri sizi korur: alan adı kontrolü, kimsenin ekibi kendisine ait olmayan bir siteye yönlendirememesini sağlar ve rapor parolası, son raporu yalnızca sizin açabilmenizi sağlar.",
+      "needsTwo": "Bir testin başlayabilmesi için iki şey gerekir.",
+      "needsWhy": "Her biri sizi korur: alan adı kontrolü, kimsenin ekibi kendisine ait olmayan bir siteye yönlendirememesini sağlar ve rapor parolası, son raporu yalnızca sizin açabilmenizi sağlar.",
       "reqDomain": {
         "title": "Doğrulanmış alan adı",
         "text": "Bir hedef için geçerli bir sahiplik kanıtı olan bir alan adı gerekir.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Rapor parolası",
-        "text": "Rapor saklanmadan önce anahtarınızla mühürlenir. Anahtar olmadan raporu mühürleyecek bir şey yoktur.",
+        "text": "Rapor saklanmadan önce anahtarınızla mühürlenir.",
         "action": "Bir parola belirleyin"
       },
       "target": "1. Hedef",
-      "targetNote": "Yalnızca geçerli bir sahiplik kanıtı olan alan adları listelenir. Kanıt test başladığında yeniden kontrol edilir, bu yüzden DNS kaydını, dosyayı veya meta etiketini test bitene kadar yerinde bırakın.",
+      "targetNote": "Kanıt test başladığında yeniden kontrol edilir, bu yüzden DNS kaydını, dosyayı veya meta etiketini test bitene kadar yerinde bırakın.",
       "domainReviewed": "İnceleniyor. İnceleme kapanana kadar bu alan adı için yeni test yapılamaz.",
       "proofUntil": "kanıt {date} tarihine kadar geçerli",
       "furtherNotice": "aksi bildirilene kadar",

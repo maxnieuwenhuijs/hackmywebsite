@@ -801,8 +801,10 @@
       "title": "Vyberte balíček.",
       "intro": "Jedna pevná cena za test, bez DPH. Pokud váš zůstatek pokryje cenu, test se spustí z něj. Jinak za test zaplatíte při platbě a spustí se, jakmile bude platba potvrzena, s vlastní fakturou. Závěrečná zpráva se zapečetí pro váš klíč.",
       "seeReport": "Podívejte se, jak zpráva vypadá.",
+      "priceLine": "Jedna pevná cena za test, bez DPH. Test nikdy nestojí víc než jeho cena.",
       "reviewBody": "Testy, které jste zařadili dříve, si během čekání ponechávají své místo ve frontě i blokaci a mezitím se za ně nic neúčtuje. Dotazy k prověrce:",
-      "needsTwo": "Než se test může spustit, jsou potřeba dvě věci. Každá vás chrání: kontrola domény zajistí, že nikdo nemůže namířit roj na web, který mu nepatří, a heslo ke zprávám znamená, že závěrečnou zprávu otevřete jen vy.",
+      "needsTwo": "Než se test může spustit, jsou potřeba dvě věci.",
+      "needsWhy": "Každá vás chrání: kontrola domény zajistí, že nikdo nemůže namířit roj na web, který mu nepatří, a heslo ke zprávám znamená, že závěrečnou zprávu otevřete jen vy.",
       "reqDomain": {
         "title": "Ověřená doména",
         "text": "Cíl potřebuje doménu s platným dokladem vlastnictví.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Heslo ke zprávám",
-        "text": "Zpráva se před uložením zapečetí vaším klíčem. Bez klíče není čím ji zapečetit.",
+        "text": "Zpráva se před uložením zapečetí vaším klíčem.",
         "action": "Nastavit heslo"
       },
       "target": "1. Cíl",
-      "targetNote": "Uvedeny jsou jen domény s platným dokladem vlastnictví. Doklad se znovu ověří při spuštění testu, takže záznam DNS, soubor nebo meta tag ponechte na místě, dokud test neskončí.",
+      "targetNote": "Doklad se znovu ověří při spuštění testu, takže záznam DNS, soubor nebo meta tag ponechte na místě, dokud test neskončí.",
       "domainReviewed": "Prověřuje se. Dokud prověrka neskončí, nelze pro tuto doménu spustit nový test.",
       "proofUntil": "doklad platí do {date}",
       "furtherNotice": "odvolání",

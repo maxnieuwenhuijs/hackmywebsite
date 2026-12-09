@@ -801,8 +801,10 @@
       "title": "Vælg en pakke.",
       "intro": "Én fast pris pr. test, ekskl. moms. Når din saldo dækker prisen, starter testen fra den. Ellers betaler du for testen ved betalingen, og den starter, så snart betalingen er bekræftet, med sin egen faktura. Den endelige rapport forsegles med din nøgle.",
       "seeReport": "Se, hvordan en rapport ser ud.",
+      "priceLine": "Én fast pris pr. test, ekskl. moms. En test koster aldrig mere end prisen.",
       "reviewBody": "Test, du satte i kø før, beholder deres plads i køen og deres reservation, mens de venter, og der trækkes intet for dem imens. Spørgsmål om gennemgangen:",
-      "needsTwo": "Der skal to ting til, før en test kan starte. Begge beskytter dig: domænetjekket sikrer, at ingen kan rette sværmen mod et site, der ikke er deres, og rapportadgangssætningen betyder, at kun du kan åbne den endelige rapport.",
+      "needsTwo": "Der skal to ting til, før en test kan starte.",
+      "needsWhy": "Begge beskytter dig: domænetjekket sikrer, at ingen kan rette sværmen mod et site, der ikke er deres, og rapportadgangssætningen betyder, at kun du kan åbne den endelige rapport.",
       "reqDomain": {
         "title": "Bekræftet domæne",
         "text": "Et mål kræver et domæne med et gyldigt ejerskabsbevis.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Rapportadgangssætning",
-        "text": "Rapporten forsegles med din nøgle, før den gemmes. Uden en nøgle er der intet at forsegle den med.",
+        "text": "Rapporten forsegles med din nøgle, før den gemmes.",
         "action": "Opret en adgangssætning"
       },
       "target": "1. Mål",
-      "targetNote": "Kun domæner med et gyldigt ejerskabsbevis vises. Beviset tjekkes igen, når kørslen starter, så lad DNS-posten, filen eller meta-tagget blive, til kørslen er færdig.",
+      "targetNote": "Beviset tjekkes igen, når kørslen starter, så lad DNS-posten, filen eller meta-tagget blive, til kørslen er færdig.",
       "domainReviewed": "Under gennemgang. Ingen ny test for dette domæne, før gennemgangen er afsluttet.",
       "proofUntil": "bevis gyldigt til {date}",
       "furtherNotice": "indtil videre",

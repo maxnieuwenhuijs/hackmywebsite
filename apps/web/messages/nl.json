@@ -801,8 +801,10 @@
       "title": "Kies een pakket.",
       "intro": "Eén vaste prijs per test, exclusief btw. Dekt je saldo de prijs, dan start de test daarvan. Anders betaal je deze test bij het afrekenen en start hij zodra de betaling is bevestigd, met een eigen factuur. Het eindrapport wordt verzegeld met jouw sleutel.",
       "seeReport": "Bekijk hoe een rapport eruitziet.",
+      "priceLine": "Eén vaste prijs per test, exclusief btw. Een test kost nooit meer dan de prijs.",
       "reviewBody": "Tests die je eerder in de wachtrij hebt gezet, houden hun plek en hun reservering terwijl ze wachten, en er wordt intussen niets voor afgeschreven. Vragen over de beoordeling:",
-      "needsTwo": "Er zijn twee dingen nodig voordat een test kan starten. Elk daarvan beschermt jou: de domeincontrole zorgt dat niemand de swarm op een site kan richten die niet van hem is, en de rapportwachtwoordzin zorgt dat alleen jij het eindrapport kunt openen.",
+      "needsTwo": "Er zijn twee dingen nodig voordat een test kan starten.",
+      "needsWhy": "Elk daarvan beschermt jou: de domeincontrole zorgt dat niemand de swarm op een site kan richten die niet van hem is, en de rapportwachtwoordzin zorgt dat alleen jij het eindrapport kunt openen.",
       "reqDomain": {
         "title": "Geverifieerd domein",
         "text": "Voor een doel is een domein nodig met een geldig eigendomsbewijs.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Rapportwachtwoordzin",
-        "text": "Het rapport wordt met jouw sleutel verzegeld voordat het wordt opgeslagen. Zonder sleutel kan het nergens mee worden verzegeld.",
+        "text": "Het rapport wordt met jouw sleutel verzegeld voordat het wordt opgeslagen.",
         "action": "Stel een wachtwoordzin in"
       },
       "target": "1. Doel",
-      "targetNote": "Alleen domeinen met een geldig eigendomsbewijs staan in de lijst. Het bewijs wordt opnieuw gecontroleerd als de test start, dus laat het DNS-record, het bestand of de metatag staan tot de test klaar is.",
+      "targetNote": "Het bewijs wordt opnieuw gecontroleerd als de test start, dus laat het DNS-record, het bestand of de metatag staan tot de test klaar is.",
       "domainReviewed": "Wordt beoordeeld. Geen nieuwe test voor dit domein tot de beoordeling is afgerond.",
       "proofUntil": "bewijs geldig tot {date}",
       "furtherNotice": "nader bericht",

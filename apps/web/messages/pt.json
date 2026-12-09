@@ -801,8 +801,10 @@
       "title": "Escolha um pacote.",
       "intro": "Um preço fixo por teste, sem IVA. Quando o seu saldo cobre o preço, o teste começa a partir dele. Caso contrário, paga este teste no pagamento e ele começa assim que o pagamento for confirmado, com uma fatura própria. O relatório final é selado com a sua chave.",
       "seeReport": "Veja como é um relatório.",
+      "priceLine": "Um preço fixo por teste, sem IVA. Um teste nunca custa mais do que o seu preço.",
       "reviewBody": "As avaliações que colocou em fila antes mantêm o lugar na fila e a retenção enquanto esperam, e entretanto nada é cobrado por elas. Dúvidas sobre a análise:",
-      "needsTwo": "São precisas duas coisas antes de um teste poder começar. Cada uma protege-o: a verificação do domínio garante que ninguém pode apontar o enxame a um site que não é seu, e a frase-passe do relatório faz com que só o senhor possa abrir o relatório final.",
+      "needsTwo": "São precisas duas coisas antes de um teste poder começar.",
+      "needsWhy": "Cada uma protege-o: a verificação do domínio garante que ninguém pode apontar o enxame a um site que não é seu, e a frase-passe do relatório faz com que só o senhor possa abrir o relatório final.",
       "reqDomain": {
         "title": "Domínio verificado",
         "text": "Um alvo precisa de um domínio com uma prova de propriedade válida.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Frase-passe do relatório",
-        "text": "O relatório é selado com a sua chave antes de ser guardado. Sem chave, não há com que o selar.",
+        "text": "O relatório é selado com a sua chave antes de ser guardado.",
         "action": "Definir uma frase-passe"
       },
       "target": "1. Alvo",
-      "targetNote": "Só aparecem domínios com uma prova de propriedade válida. A prova é verificada novamente quando a execução começa, por isso mantenha o registo DNS, o ficheiro ou a meta tag no lugar até a execução terminar.",
+      "targetNote": "A prova é verificada novamente quando a execução começa, por isso mantenha o registo DNS, o ficheiro ou a meta tag no lugar até a execução terminar.",
       "domainReviewed": "Em análise. Nenhuma nova avaliação para este domínio até a análise estar encerrada.",
       "proofUntil": "prova válida até {date}",
       "furtherNotice": "novo aviso",

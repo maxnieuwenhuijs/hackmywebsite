@@ -801,8 +801,10 @@
       "title": "Choose a package.",
       "intro": "One fixed price per test, excluding VAT. When your balance covers the price, the test starts from it. Otherwise you pay for this test at checkout and it starts as soon as the payment is confirmed, with an invoice of its own. The final report is sealed for your key.",
       "seeReport": "See what a report looks like.",
+      "priceLine": "One fixed price per test, excluding VAT. A test never costs more than its price.",
       "reviewBody": "Assessments you queued before keep their place in the queue and their hold while they wait, and nothing is charged for them meanwhile. Questions about the review:",
-      "needsTwo": "Two things are needed before a test can start. Each one protects you: the domain check makes sure nobody can point the swarm at a site that is not theirs, and the report passphrase means only you can open the final report.",
+      "needsTwo": "Two things are needed before a test can start.",
+      "needsWhy": "Each one protects you: the domain check makes sure nobody can point the swarm at a site that is not theirs, and the report passphrase means only you can open the final report.",
       "reqDomain": {
         "title": "Verified domain",
         "text": "A target needs a domain with a valid ownership proof.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Report passphrase",
-        "text": "The report is sealed to your key before it is stored. Without a key there is nothing to seal it to.",
+        "text": "The report is sealed to your key before it is stored.",
         "action": "Set a passphrase"
       },
       "target": "1. Target",
-      "targetNote": "Only domains with a valid ownership proof are listed. The proof is checked again when the run starts, so keep the DNS record, file or meta tag in place until the run is done.",
+      "targetNote": "The proof is checked again when the run starts, so keep the DNS record, file or meta tag in place until the run is done.",
       "domainReviewed": "Under review. No new assessment for this domain until the review is closed.",
       "proofUntil": "proof valid until {date}",
       "furtherNotice": "further notice",

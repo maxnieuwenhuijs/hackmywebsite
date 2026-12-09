@@ -801,8 +801,10 @@
       "title": "Izvēlieties paketi.",
       "intro": "Viena fiksēta cena par testu, bez PVN. Ja jūsu atlikums sedz cenu, tests sākas no tā. Citādi jūs maksājat par šo testu norēķinoties, un tas sākas, tiklīdz maksājums ir apstiprināts, ar savu rēķinu. Gala ziņojums tiek aizzīmogots ar jūsu atslēgu.",
       "seeReport": "Skatiet, kā izskatās ziņojums.",
+      "priceLine": "Viena fiksēta cena par testu, bez PVN. Tests nekad nemaksā vairāk par savu cenu.",
       "reviewBody": "Iepriekš rindā ievietotie novērtējumi saglabā savu vietu rindā un rezervāciju, kamēr gaida, un pa to laiku par tiem nekas netiek iekasēts. Jautājumi par pārskatīšanu:",
-      "needsTwo": "Pirms testa sākuma vajadzīgas divas lietas. Katra no tām aizsargā jūs: domēna pārbaude nodrošina, ka neviens nevar vērst spietu pret vietni, kas nav viņa, un ziņojuma paroles frāze nozīmē, ka tikai jūs varat atvērt gala ziņojumu.",
+      "needsTwo": "Pirms testa sākuma vajadzīgas divas lietas.",
+      "needsWhy": "Katra no tām aizsargā jūs: domēna pārbaude nodrošina, ka neviens nevar vērst spietu pret vietni, kas nav viņa, un ziņojuma paroles frāze nozīmē, ka tikai jūs varat atvērt gala ziņojumu.",
       "reqDomain": {
         "title": "Pārbaudīts domēns",
         "text": "Mērķim vajadzīgs domēns ar derīgu īpašumtiesību pierādījumu.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Ziņojuma paroles frāze",
-        "text": "Ziņojums tiek aizzīmogots ar jūsu atslēgu, pirms tas tiek saglabāts. Bez atslēgas nav ar ko to aizzīmogot.",
+        "text": "Ziņojums tiek aizzīmogots ar jūsu atslēgu, pirms tas tiek saglabāts.",
         "action": "Iestatīt paroles frāzi"
       },
       "target": "1. Mērķis",
-      "targetNote": "Sarakstā ir tikai domēni ar derīgu īpašumtiesību pierādījumu. Pierādījums tiek pārbaudīts vēlreiz, kad tests sākas, tāpēc atstājiet DNS ierakstu, failu vai meta tagu vietā, līdz tests ir pabeigts.",
+      "targetNote": "Pierādījums tiek pārbaudīts vēlreiz, kad tests sākas, tāpēc atstājiet DNS ierakstu, failu vai meta tagu vietā, līdz tests ir pabeigts.",
       "domainReviewed": "Tiek pārskatīts. Nav jaunu novērtējumu šim domēnam, kamēr pārskatīšana nav slēgta.",
       "proofUntil": "pierādījums derīgs līdz {date}",
       "furtherNotice": "turpmākam paziņojumam",

@@ -801,8 +801,10 @@
       "title": "Izberite paket.",
       "intro": "Ena fiksna cena na test, brez DDV. Če vaše stanje pokrije ceno, se test začne iz stanja. Sicer ta test plačate ob zaključku nakupa in začne se takoj, ko je plačilo potrjeno, z lastnim računom. Končno poročilo je zaklenjeno za vaš ključ.",
       "seeReport": "Oglejte si, kako je videti poročilo.",
+      "priceLine": "Ena fiksna cena na test, brez DDV. Test nikoli ne stane več od svoje cene.",
       "reviewBody": "Testi, ki ste jih že postavili v vrsto, obdržijo svoje mesto in zadržani znesek, medtem ko čakajo, in zanje se medtem nič ne zaračuna. Vprašanja o pregledu:",
-      "needsTwo": "Preden se test lahko začne, sta potrebni dve stvari. Obe vas ščitita: preverjanje domene zagotavlja, da nihče ne more usmeriti roja na stran, ki ni njegova, geslo za poročilo pa pomeni, da končno poročilo lahko odprete samo vi.",
+      "needsTwo": "Preden se test lahko začne, sta potrebni dve stvari.",
+      "needsWhy": "Obe vas ščitita: preverjanje domene zagotavlja, da nihče ne more usmeriti roja na stran, ki ni njegova, geslo za poročilo pa pomeni, da končno poročilo lahko odprete samo vi.",
       "reqDomain": {
         "title": "Preverjena domena",
         "text": "Cilj potrebuje domeno z veljavnim dokazom lastništva.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Geslo za poročilo",
-        "text": "Poročilo je zaklenjeno z vašim ključem, preden ga shranimo. Brez ključa ga ni s čim zakleniti.",
+        "text": "Poročilo je zaklenjeno z vašim ključem, preden ga shranimo.",
         "action": "Nastavite geslo"
       },
       "target": "1. Cilj",
-      "targetNote": "Prikazane so samo domene z veljavnim dokazom lastništva. Dokaz se znova preveri ob začetku testa, zato pustite zapis DNS, datoteko ali oznako meta na mestu, dokler test ni končan.",
+      "targetNote": "Dokaz se znova preveri ob začetku testa, zato pustite zapis DNS, datoteko ali oznako meta na mestu, dokler test ni končan.",
       "domainReviewed": "V pregledu. Za to domeno ni novega testa, dokler pregled ni zaključen.",
       "proofUntil": "dokaz velja do {date}",
       "furtherNotice": "nadaljnjega obvestila",

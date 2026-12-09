@@ -801,8 +801,10 @@
       "title": "Scegli un pacchetto.",
       "intro": "Un prezzo fisso per test, IVA esclusa. Quando il tuo saldo copre il prezzo, il test parte da lì. Altrimenti paghi questo test al checkout e parte appena il pagamento è confermato, con una fattura dedicata. Il report finale viene sigillato con la tua chiave.",
       "seeReport": "Guarda com’è fatto un report.",
+      "priceLine": "Un prezzo fisso per test, IVA esclusa. Un test non costa mai più del suo prezzo.",
       "reviewBody": "Le analisi che hai messo in coda prima mantengono il loro posto in coda e il loro blocco durante l’attesa, e nel frattempo non viene addebitato nulla. Domande sulla revisione:",
-      "needsTwo": "Servono due cose prima che un test possa partire. Ognuna ti protegge: il controllo del dominio garantisce che nessuno possa puntare lo sciame su un sito che non è suo, e la passphrase del report fa sì che solo tu possa aprire il report finale.",
+      "needsTwo": "Servono due cose prima che un test possa partire.",
+      "needsWhy": "Ognuna ti protegge: il controllo del dominio garantisce che nessuno possa puntare lo sciame su un sito che non è suo, e la passphrase del report fa sì che solo tu possa aprire il report finale.",
       "reqDomain": {
         "title": "Dominio verificato",
         "text": "Un target richiede un dominio con una prova di proprietà valida.",
@@ -810,11 +812,11 @@
       },
       "reqKey": {
         "title": "Passphrase del report",
-        "text": "Il report viene sigillato con la tua chiave prima di essere conservato. Senza una chiave non c’è nulla con cui sigillarlo.",
+        "text": "Il report viene sigillato con la tua chiave prima di essere conservato.",
         "action": "Imposta una passphrase"
       },
       "target": "1. Target",
-      "targetNote": "Sono elencati solo i domini con una prova di proprietà valida. La prova viene ricontrollata all’avvio del test, quindi lascia al suo posto il record DNS, il file o il meta tag finché il test non è finito.",
+      "targetNote": "La prova viene ricontrollata all’avvio del test, quindi lascia al suo posto il record DNS, il file o il meta tag finché il test non è finito.",
       "domainReviewed": "In revisione. Nessuna nuova analisi per questo dominio finché la revisione non è chiusa.",
       "proofUntil": "prova valida fino al {date}",
       "furtherNotice": "nuovo avviso",
