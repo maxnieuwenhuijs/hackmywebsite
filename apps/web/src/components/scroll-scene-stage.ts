@@ -357,8 +357,9 @@ function rimTexture() {
 }
 
 // The tag that rides along with one packet on the cable: which agent, and the address its
-// traffic comes from. That is our published scanner address, the same on every tag. While none
-// is published, four grey bars stand in for it: a made-up address would mislead.
+// traffic comes from, the same on every tag (src/lib/scanner-address.ts). Its first number is
+// sharp and the rest softly blurred: you see at a glance that every tag carries the same address,
+// without the scene spelling one out. Without an address, four grey bars stand in for it.
 function agentTexture(name: string, address: string | null) {
   return canvasTexture(640, 112, (ctx) => {
     ctx.fillStyle = "rgba(255,255,255,0.96)";
@@ -382,8 +383,21 @@ function agentTexture(name: string, address: string | null) {
       let size = 30;
       ctx.font = font(size);
       while (size > 16 && ctx.measureText(address).width > 600 - 398) ctx.font = font((size -= 1));
+      const cut = address.indexOf(".");
+      const head = cut > 0 ? address.slice(0, cut) : address;
+      const rest = cut > 0 ? address.slice(cut) : "";
       ctx.fillStyle = "#0f172a";
-      ctx.fillText(address, 398, 58);
+      ctx.fillText(head, 398, 58);
+      if (rest) {
+        // The blur comes from the text's shadow: the text itself is drawn off the canvas and only
+        // its blurred shadow lands on the tag. ctx.filter is simpler, but not every browser has it.
+        ctx.save();
+        ctx.shadowColor = "rgba(15,23,42,0.8)";
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetX = 2000;
+        ctx.fillText(rest, 398 + ctx.measureText(head).width - 2000, 58);
+        ctx.restore();
+      }
       return;
     }
     ctx.fillStyle = "#9aa9bf";
