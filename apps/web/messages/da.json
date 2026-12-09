@@ -59,7 +59,15 @@
     "start": "Start",
     "signIn": "Log ind",
     "reportAbuse": "Anmeld misbrug",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "company": {
+      "company": "Virksomhed",
+      "location": "Sted",
+      "place": "Almere, Holland",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "vat": "Moms"
+    }
   },
   "siteHeader": {
     "sampleReport": "Eksempelrapport",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Hvert problem kommer med bevis.",
       "p1": "For hvert problem ser du, hvad vi gjorde, hvad der skete, hvorfor det betyder noget, og hvordan du løser det.",
-      "p2": "Dette er en rigtig rapport fra en kørsel mod {target}, en testapp, vi med vilje har bygget usikker. Syntetiske data, rigtige fund.",
+      "p2": "Dette er en rigtig rapport fra en kørsel mod {target}, vores egen testapp, bygget op om velkendte, nyere sårbarheder. Syntetiske data, rigtige fund.",
       "cta": "Læs eksempelrapporten"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Kun du kan læse din rapport.",
       "text": "Når testen er færdig, låses din rapport med din egen nøgle. Du får en kode via e-mail. Åbn den på din konto, eller på en anden enhed med dit gendannelsessæt. Vi kan ikke læse gemte rapporter.",
-      "codeValue": "48 t",
-      "codeLabel": "kode",
-      "keyValue": "Din nøgle",
-      "keyLabel": "ingen hovednøgle",
-      "atRestValue": "Krypteret",
-      "atRestLabel": "ved lagring"
+      "codeValue": "En kode på e-mail",
+      "codeLabel": "Gyldig i 48 timer",
+      "keyValue": "Din egen nøgle",
+      "keyLabel": "Vi har ingen ekstranøgle",
+      "atRestValue": "Gemt krypteret",
+      "atRestLabel": "Ingen kan læse den undtagen dig, heller ikke vi"
     },
     "ownSites": {
       "title": "Vi tester kun sites, der er dine.",
@@ -1428,6 +1436,12 @@
       "text": "Vælg en pakke, bevis at sitet er dit, og få en klar rapport med løsninger. En Hurtig scanning koster {price}.",
       "start": "Start din test",
       "talk": "Tal med os"
+    },
+    "cta": {
+      "title": "Nu er det dit sites tur.",
+      "text": "Du har set, hvordan en test forløber. Start din egen på få minutter.",
+      "start": "Start nu",
+      "prices": "Se priser"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Alt bliver tjekket.",
-        "text": "Logins, formularer, sider og indstillinger. Hvert problem, vi finder, tjekkes igen, før det kommer i din rapport."
+        "text": "Logins, formularer, sider og indstillinger. Hvert problem, vi finder, tjekkes igen, før det kommer i din rapport.",
+        "legend": "Alvorlighed"
       },
       "advice": {
         "title": "Klare råd.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Eksempelrapport | hackmywebsite.ai",
-    "metaDescription": "En rigtig rapport fra hackmywebsite.ai fra en kørsel mod PixelDrop, en testapp bygget til at være usikker. Hvert fund med bevis, risiko i et enkelt sprog og løsningen.",
+    "metaDescription": "En rigtig rapport fra hackmywebsite.ai fra en kørsel mod PixelDrop, en testapp bygget op om velkendte, nyere sårbarheder. Hvert fund med bevis, risiko i et enkelt sprog og løsningen.",
     "eyebrow": "Eksempelrapport",
     "title": "Sikkerhedstest af {target}",
     "date": "Dato",
     "runTime": "Kørselstid",
     "agents": "Agenter",
     "agentSteps": "Agenttrin",
-    "disclaimer": "Dette er en rigtig rapport, forkortet til nettet. Målet er en laboratorieapp, vi har bygget til at være usikker, så der er ingen rigtige kundedata i den. Adgangskoder, tokens og fungerende angrebsstrenge er udeladt med vilje.",
+    "disclaimer": "Dette er en rigtig rapport, forkortet til nettet. Målet er vores egen laboratorieapp, bygget op om velkendte, nyere sårbarheder for at vise, hvad vores agenter finder. Der er ingen rigtige kundedata i den. Adgangskoder, tokens og fungerende angrebsstrenge er udeladt med vilje.",
     "verdict": "Konklusion",
     "rawNote": "Agenterne registrerede {raw} rå fund. Dubletter blev slået sammen, og hver påstand blev tjekket mod beviserne, hvilket gav {total} punkter i rapporten.",
     "findingsLabel": "Fund",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Start en test",
     "data": {
       "meta": {
-        "targetNote": "En fildelingsapp, vi med vilje har bygget usikker. Kun syntetiske data.",
+        "targetNote": "En fildelingsapp, vi har bygget op om velkendte, nyere sårbarheder. Kun syntetiske data.",
         "date": "10. november 2026",
         "duration": "20 minutter"
       },

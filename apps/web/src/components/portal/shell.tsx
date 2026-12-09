@@ -7,6 +7,7 @@ import { logoutAction } from "@/app/actions/auth";
 import { BTN_PRIMARY } from "@/lib/ui";
 import { useT } from "@/i18n/client";
 import { LanguagePicker } from "@/components/language-picker";
+import { Logo } from "@/components/logo";
 
 const nav = [
   ["dashboard", "/dashboard", "space_dashboard"],
@@ -38,11 +39,8 @@ export function PortalShell({
   return (
     <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:py-10">
       <aside className="lg:w-56 lg:shrink-0">
-        <Link className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-slate-900" href="/">
-          <span className="flex h-7 w-7 items-center justify-center rounded-[2px] bg-linear-to-br from-blue-600 to-blue-500 text-white">
-            <Icon name="shield" size={16} />
-          </span>
-          HACKMYWEBSITE.AI
+        <Link href="/" aria-label="hackmywebsite.ai">
+          <Logo />
         </Link>
         <nav className="mt-6 flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
           {nav.map(([key, href, icon]) => {

@@ -59,7 +59,15 @@
     "start": "Începeți",
     "signIn": "Autentificare",
     "reportAbuse": "Raportați un abuz",
-    "contact": "Contact"
+    "contact": "Contact",
+    "company": {
+      "company": "Companie",
+      "location": "Locație",
+      "place": "Almere, Țările de Jos",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "vat": "TVA"
+    }
   },
   "siteHeader": {
     "sampleReport": "Raport exemplu",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Fiecare problemă vine cu dovezi.",
       "p1": "Pentru fiecare problemă vedeți ce am făcut, ce s-a întâmplat, de ce contează și cum se remediază.",
-      "p2": "Acesta este un raport real al unui test pe {target}, o aplicație de test construită intenționat nesigură. Date sintetice, constatări reale.",
+      "p2": "Acesta este un raport real al unui test pe {target}, propria noastră aplicație de test, construită în jurul unor vulnerabilități cunoscute și recente. Date sintetice, constatări reale.",
       "cta": "Citiți raportul exemplu"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Doar dvs. vă puteți citi raportul.",
       "text": "Când testul s-a încheiat, raportul este încuiat cu propria dvs. cheie. Primiți un cod prin e-mail. Deschideți-l în cont sau pe alt dispozitiv, cu kitul de recuperare. Noi nu putem citi rapoartele stocate.",
-      "codeValue": "48h",
-      "codeLabel": "cod",
-      "keyValue": "Cheia dvs.",
-      "keyLabel": "fără cheie principală",
-      "atRestValue": "Text criptat",
-      "atRestLabel": "la stocare"
+      "codeValue": "Un cod prin e-mail",
+      "codeLabel": "Valabil 48 de ore",
+      "keyValue": "Cheia dvs. proprie",
+      "keyLabel": "Noi nu avem o cheie de rezervă",
+      "atRestValue": "Stocat criptat",
+      "atRestLabel": "Nimeni nu îl poate citi în afară de dvs., nici măcar noi"
     },
     "ownSites": {
       "title": "Testăm doar site-uri care sunt ale dvs.",
@@ -1428,6 +1436,12 @@
       "text": "Alegeți un pachet, dovediți că site-ul este al dvs. și primiți un raport clar, cu remedieri. O Scanare rapidă costă {price}.",
       "start": "Începeți testul",
       "talk": "Vorbiți cu noi"
+    },
+    "cta": {
+      "title": "Acum este rândul site-ului dvs.",
+      "text": "Ați văzut cum decurge un test. Începeți-l pe al dvs. în câteva minute.",
+      "start": "Începeți acum",
+      "prices": "Vedeți prețurile"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Totul este verificat.",
-        "text": "Autentificări, formulare, pagini și setări. Fiecare problemă găsită este verificată din nou înainte să intre în raport."
+        "text": "Autentificări, formulare, pagini și setări. Fiecare problemă găsită este verificată din nou înainte să intre în raport.",
+        "legend": "Gravitate"
       },
       "advice": {
         "title": "Sfaturi clare.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Raport exemplu | hackmywebsite.ai",
-    "metaDescription": "Un raport real hackmywebsite.ai de la un test pe PixelDrop, o aplicație de test construită nesigură. Fiecare constatare cu dovezi, riscul explicat pe înțeles și remedierea.",
+    "metaDescription": "Un raport real hackmywebsite.ai de la un test pe PixelDrop, o aplicație de test construită în jurul unor vulnerabilități cunoscute și recente. Fiecare constatare cu dovezi, riscul explicat pe înțeles și remedierea.",
     "eyebrow": "Raport exemplu",
     "title": "Evaluarea de securitate {target}",
     "date": "Data",
     "runTime": "Durata testului",
     "agents": "Agenți",
     "agentSteps": "Pașii agenților",
-    "disclaimer": "Acesta este un raport real, scurtat pentru web. Ținta este o aplicație de laborator construită intenționat nesigură, deci nu conține date reale ale clienților. Parolele, tokenurile și șirurile de atac funcționale sunt omise intenționat.",
+    "disclaimer": "Acesta este un raport real, scurtat pentru web. Ținta este propria noastră aplicație de laborator, construită în jurul unor vulnerabilități cunoscute și recente, pentru a arăta ce descoperă agenții noștri. Nu conține date reale ale clienților. Parolele, tokenurile și șirurile de atac funcționale sunt omise intenționat.",
     "verdict": "Verdict",
     "rawNote": "Agenții au înregistrat {raw} constatări brute. Duplicatele au fost unite și fiecare afirmație a fost verificată cu dovezile, rămânând {total} elemente în raport.",
     "findingsLabel": "Constatări",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Începeți o evaluare",
     "data": {
       "meta": {
-        "targetNote": "O aplicație de partajare a fișierelor construită intenționat nesigură. Doar date sintetice.",
+        "targetNote": "O aplicație de partajare a fișierelor construită în jurul unor vulnerabilități cunoscute și recente. Doar date sintetice.",
         "date": "10 noiembrie 2026",
         "duration": "20 de minute"
       },

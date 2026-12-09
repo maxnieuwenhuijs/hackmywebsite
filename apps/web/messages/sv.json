@@ -59,7 +59,15 @@
     "start": "Kom igång",
     "signIn": "Logga in",
     "reportAbuse": "Anmäl missbruk",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "company": {
+      "company": "Företag",
+      "location": "Plats",
+      "place": "Almere, Nederländerna",
+      "email": "E-post",
+      "phone": "Telefon",
+      "vat": "Moms"
+    }
   },
   "siteHeader": {
     "sampleReport": "Exempelrapport",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Varje problem kommer med bevis.",
       "p1": "För varje problem ser du vad vi gjorde, vad som hände, varför det spelar roll och hur du åtgärdar det.",
-      "p2": "Det här är en riktig rapport från en körning mot {target}, en testapp som vi byggt för att vara osäker med flit. Syntetisk data, riktiga fynd.",
+      "p2": "Det här är en riktig rapport från en körning mot {target}, vår egen testapp, byggd kring välkända, aktuella sårbarheter. Syntetisk data, riktiga fynd.",
       "cta": "Läs exempelrapporten"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Bara du kan läsa din rapport.",
       "text": "När testet är klart låses din rapport med din egen nyckel. Du får en kod via e-post. Öppna den i ditt konto, eller på en annan enhet med ditt återställningspaket. Vi kan inte läsa lagrade rapporter.",
-      "codeValue": "48 h",
-      "codeLabel": "kod",
-      "keyValue": "Din nyckel",
-      "keyLabel": "ingen huvudnyckel",
-      "atRestValue": "Krypterad",
-      "atRestLabel": "vid lagring"
+      "codeValue": "En kod via e-post",
+      "codeLabel": "Giltig i 48 timmar",
+      "keyValue": "Din egen nyckel",
+      "keyLabel": "Vi har ingen reservnyckel",
+      "atRestValue": "Lagrad krypterad",
+      "atRestLabel": "Ingen kan läsa den utom du, inte ens vi"
     },
     "ownSites": {
       "title": "Vi testar bara webbplatser som är dina.",
@@ -1428,6 +1436,12 @@
       "text": "Välj ett paket, visa att webbplatsen är din och få en tydlig rapport med åtgärder. En snabbskanning kostar {price}.",
       "start": "Starta ditt test",
       "talk": "Prata med oss"
+    },
+    "cta": {
+      "title": "Nu är det din webbplats tur.",
+      "text": "Du har sett hur ett test går till. Starta ditt eget på några minuter.",
+      "start": "Starta nu",
+      "prices": "Se priser"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Allt kontrolleras.",
-        "text": "Inloggningar, formulär, sidor och inställningar. Varje problem vi hittar kontrolleras igen innan det hamnar i din rapport."
+        "text": "Inloggningar, formulär, sidor och inställningar. Varje problem vi hittar kontrolleras igen innan det hamnar i din rapport.",
+        "legend": "Allvarlighetsgrad"
       },
       "advice": {
         "title": "Tydliga råd.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Exempelrapport | hackmywebsite.ai",
-    "metaDescription": "En riktig rapport från hackmywebsite.ai efter en körning mot PixelDrop, en testapp byggd för att vara osäker. Varje fynd med bevis, risken förklarad på vanlig svenska och åtgärden.",
+    "metaDescription": "En riktig rapport från hackmywebsite.ai efter en körning mot PixelDrop, en testapp byggd kring välkända, aktuella sårbarheter. Varje fynd med bevis, risken förklarad på vanlig svenska och åtgärden.",
     "eyebrow": "Exempelrapport",
     "title": "Säkerhetstest av {target}",
     "date": "Datum",
     "runTime": "Körtid",
     "agents": "Agenter",
     "agentSteps": "Agentsteg",
-    "disclaimer": "Det här är en riktig rapport, förkortad för webben. Målet är en labbapp som vi byggt för att vara osäker, så den innehåller inga riktiga kunduppgifter. Lösenord, tokens och fungerande attacksträngar är utelämnade med avsikt.",
+    "disclaimer": "Det här är en riktig rapport, förkortad för webben. Målet är vår egen labbapp, byggd kring välkända, aktuella sårbarheter för att visa vad våra agenter hittar. Den innehåller inga riktiga kunduppgifter. Lösenord, tokens och fungerande attacksträngar är utelämnade med avsikt.",
     "verdict": "Bedömning",
     "rawNote": "Agenterna loggade {raw} råa fynd. Dubbletter slogs ihop och varje påstående kontrollerades mot bevisen, vilket lämnade {total} punkter i rapporten.",
     "findingsLabel": "Fynd",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Starta ett test",
     "data": {
       "meta": {
-        "targetNote": "En fildelningsapp som vi byggt för att vara osäker med flit. Endast syntetisk data.",
+        "targetNote": "En fildelningsapp som vi byggt kring välkända, aktuella sårbarheter. Endast syntetisk data.",
         "date": "10 november 2026",
         "duration": "20 minuter"
       },

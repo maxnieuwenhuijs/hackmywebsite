@@ -12,3 +12,6 @@ tsconfig.tsbuildinfo
 tests/.results
 playwright-report
 tests/.stack.log
+
+# Raw 3D exports: too heavy for git. The built files are in public/models (npm run models:build).
+models-src/

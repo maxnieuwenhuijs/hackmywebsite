@@ -59,7 +59,15 @@
     "start": "Začať",
     "signIn": "Prihlásiť sa",
     "reportAbuse": "Nahlásiť zneužitie",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "company": {
+      "company": "Spoločnosť",
+      "location": "Sídlo",
+      "place": "Almere, Holandsko",
+      "email": "E-mail",
+      "phone": "Telefón",
+      "vat": "IČ DPH"
+    }
   },
   "siteHeader": {
     "sampleReport": "Ukážková správa",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Každý problém má dôkaz.",
       "p1": "Pri každom probléme vidíte, čo sme urobili, čo sa stalo, prečo na tom záleží a ako to opraviť.",
-      "p2": "Toto je skutočná správa z testu proti {target}, testovacej aplikácii, ktorú sme zámerne postavili ako nezabezpečenú. Umelé dáta, skutočné zistenia.",
+      "p2": "Toto je skutočná správa z testu proti {target}, našej vlastnej testovacej aplikácii postavenej na známych, nedávnych zraniteľnostiach. Umelé dáta, skutočné zistenia.",
       "cta": "Prečítať ukážkovú správu"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Vašu správu si môžete prečítať len vy.",
       "text": "Keď je test hotový, vaša správa sa zamkne vaším vlastným kľúčom. E-mailom dostanete kód. Otvorte ju vo svojom účte alebo na inom zariadení so záchrannou sadou. Uložené správy čítať nemôžeme.",
-      "codeValue": "48 h",
-      "codeLabel": "kód",
-      "keyValue": "Váš kľúč",
-      "keyLabel": "bez hlavného kľúča",
-      "atRestValue": "Šifrované",
-      "atRestLabel": "pri uložení"
+      "codeValue": "Kód e-mailom",
+      "codeLabel": "Platí 48 hodín",
+      "keyValue": "Váš vlastný kľúč",
+      "keyLabel": "Náhradný kľúč nemáme",
+      "atRestValue": "Uložené šifrovane",
+      "atRestLabel": "Neprečíta ju nikto okrem vás, ani my"
     },
     "ownSites": {
       "title": "Testujeme len weby, ktoré sú vaše.",
@@ -1428,6 +1436,12 @@
       "text": "Vyberte si balík, preukážte, že web je váš, a získajte jasnú správu s opravami. Rýchly sken stojí {price}.",
       "start": "Spustiť test",
       "talk": "Napíšte nám"
+    },
+    "cta": {
+      "title": "Teraz je na rade váš web.",
+      "text": "Videli ste, ako test prebieha. Ten svoj spustíte za pár minút.",
+      "start": "Začať hneď",
+      "prices": "Zobraziť ceny"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Všetko je skontrolované.",
-        "text": "Prihlásenia, formuláre, stránky a nastavenia. Každý nájdený problém pred zaradením do správy znova overíme."
+        "text": "Prihlásenia, formuláre, stránky a nastavenia. Každý nájdený problém pred zaradením do správy znova overíme.",
+        "legend": "Závažnosť"
       },
       "advice": {
         "title": "Jasné rady.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Ukážková správa | hackmywebsite.ai",
-    "metaDescription": "Skutočná správa hackmywebsite.ai z testu proti PixelDrop, testovacej aplikácii postavenej ako nezabezpečenej. Každé zistenie s dôkazom, riziko vysvetlené zrozumiteľne a oprava.",
+    "metaDescription": "Skutočná správa hackmywebsite.ai z testu proti PixelDrop, testovacej aplikácii postavenej na známych, nedávnych zraniteľnostiach. Každé zistenie s dôkazom, riziko vysvetlené zrozumiteľne a oprava.",
     "eyebrow": "Ukážková správa",
     "title": "Bezpečnostný test {target}",
     "date": "Dátum",
     "runTime": "Trvanie testu",
     "agents": "Agenti",
     "agentSteps": "Kroky agentov",
-    "disclaimer": "Toto je skutočná správa, skrátená pre web. Cieľom je laboratórna aplikácia, ktorú sme postavili ako nezabezpečenú, takže v nej nie sú žiadne skutočné zákaznícke dáta. Heslá, tokeny a funkčné útočné reťazce sú zámerne vynechané.",
+    "disclaimer": "Toto je skutočná správa, skrátená pre web. Cieľom je naša vlastná laboratórna aplikácia, postavená na známych, nedávnych zraniteľnostiach, aby sme ukázali, čo naši agenti odhalia. Nie sú v nej žiadne skutočné zákaznícke dáta. Heslá, tokeny a funkčné útočné reťazce sú zámerne vynechané.",
     "verdict": "Verdikt",
     "rawNote": "Agenti zaznamenali {raw} surových zistení. Duplikáty sa zlúčili a každé tvrdenie sa overilo voči dôkazom, čím zostalo {total} položiek správy.",
     "findingsLabel": "Zistenia",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Spustiť test",
     "data": {
       "meta": {
-        "targetNote": "Aplikácia na zdieľanie súborov, ktorú sme zámerne postavili ako nezabezpečenú. Len umelé dáta.",
+        "targetNote": "Aplikácia na zdieľanie súborov, ktorú sme postavili na známych, nedávnych zraniteľnostiach. Len umelé dáta.",
         "date": "10. novembra 2026",
         "duration": "20 minút"
       },

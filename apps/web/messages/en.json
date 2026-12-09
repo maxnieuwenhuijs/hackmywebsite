@@ -59,7 +59,15 @@
     "start": "Start",
     "signIn": "Sign in",
     "reportAbuse": "Report abuse",
-    "contact": "Contact"
+    "contact": "Contact",
+    "company": {
+      "company": "Company",
+      "location": "Location",
+      "place": "Almere, the Netherlands",
+      "email": "Email",
+      "phone": "Phone",
+      "vat": "VAT"
+    }
   },
   "siteHeader": {
     "sampleReport": "Sample report",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Every problem comes with proof.",
       "p1": "For each problem you see what we did, what happened, why it matters and how to fix it.",
-      "p2": "This is a real report from a run against {target}, a test app we built to be insecure on purpose. Synthetic data, real findings.",
+      "p2": "This is a real report from a run against {target}, our own test app built around well-known, recent vulnerabilities. Synthetic data, real findings.",
       "cta": "Read the sample report"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Only you can read your report.",
       "text": "When the test is done, your report is locked with your own key. You get a code by email. Open it in your account, or on another device with your recovery kit. We cannot read stored reports.",
-      "codeValue": "48h",
-      "codeLabel": "code",
-      "keyValue": "Your key",
-      "keyLabel": "no master",
-      "atRestValue": "Ciphertext",
-      "atRestLabel": "at rest"
+      "codeValue": "A code by email",
+      "codeLabel": "Valid for 48 hours",
+      "keyValue": "Your own key",
+      "keyLabel": "We hold no spare key",
+      "atRestValue": "Stored encrypted",
+      "atRestLabel": "Nobody can read it but you, not even us"
     },
     "ownSites": {
       "title": "We only test sites that are yours.",
@@ -1428,6 +1436,12 @@
       "text": "Pick a package, prove the site is yours, and get a clear report with fixes. A Quick scan costs {price}.",
       "start": "Start your test",
       "talk": "Talk to us"
+    },
+    "cta": {
+      "title": "Now it is your site's turn.",
+      "text": "You have seen how a test goes. Start yours in a few minutes.",
+      "start": "Start now",
+      "prices": "View prices"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Everything is checked.",
-        "text": "Logins, forms, pages and settings. Every problem we find is checked again before it goes in your report."
+        "text": "Logins, forms, pages and settings. Every problem we find is checked again before it goes in your report.",
+        "legend": "Severity"
       },
       "advice": {
         "title": "Clear advice.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Sample report | hackmywebsite.ai",
-    "metaDescription": "A real hackmywebsite.ai report from a run against PixelDrop, a test app built to be insecure. Every finding with proof, plain-language risk and the fix.",
+    "metaDescription": "A real hackmywebsite.ai report from a run against PixelDrop, a test app built around well-known, recent vulnerabilities. Every finding with proof, plain-language risk and the fix.",
     "eyebrow": "Sample report",
     "title": "{target} security assessment",
     "date": "Date",
     "runTime": "Run time",
     "agents": "Agents",
     "agentSteps": "Agent steps",
-    "disclaimer": "This is a real report, shortened for the web. The target is a lab app we built to be insecure, so there is no real customer data in it. Passwords, tokens and working attack strings are left out on purpose.",
+    "disclaimer": "This is a real report, shortened for the web. The target is our own lab app, built around well-known, recent vulnerabilities to show what our agents uncover. It holds no real customer data. Passwords, tokens and working attack strings are left out on purpose.",
     "verdict": "Verdict",
     "rawNote": "The agents logged {raw} raw findings. Duplicates were merged and every claim was checked against the evidence, which left {total} report items.",
     "findingsLabel": "Findings",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Start an assessment",
     "data": {
       "meta": {
-        "targetNote": "A file-sharing app we built to be insecure on purpose. Synthetic data only.",
+        "targetNote": "A file-sharing app we built around well-known, recent vulnerabilities. Synthetic data only.",
         "date": "10 November 2026",
         "duration": "20 minutes"
       },

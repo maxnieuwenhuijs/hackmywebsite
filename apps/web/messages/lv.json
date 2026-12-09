@@ -59,7 +59,15 @@
     "start": "Sākt",
     "signIn": "Pierakstīties",
     "reportAbuse": "Ziņot par ļaunprātīgu izmantošanu",
-    "contact": "Kontakti"
+    "contact": "Kontakti",
+    "company": {
+      "company": "Uzņēmums",
+      "location": "Atrašanās vieta",
+      "place": "Almere, Nīderlande",
+      "email": "E-pasts",
+      "phone": "Tālrunis",
+      "vat": "PVN nr."
+    }
   },
   "siteHeader": {
     "sampleReport": "Ziņojuma paraugs",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Katrai problēmai ir pierādījums.",
       "p1": "Katrai problēmai jūs redzat, ko mēs darījām, kas notika, kāpēc tas ir svarīgi un kā to novērst.",
-      "p2": "Šis ir īsts ziņojums no testa pret {target}, testa lietotni, ko apzināti izveidojām nedrošu. Sintētiski dati, īsti atradumi.",
+      "p2": "Šis ir īsts ziņojums no testa pret {target}, mūsu pašu testa lietotni, kas izveidota ap labi zināmām, nesenām ievainojamībām. Sintētiski dati, īsti atradumi.",
       "cta": "Lasīt ziņojuma paraugu"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Tikai jūs varat izlasīt savu ziņojumu.",
       "text": "Kad tests ir pabeigts, jūsu ziņojums tiek aizslēgts ar jūsu pašu atslēgu. Jūs saņemat kodu pa e-pastu. Atveriet to savā kontā vai citā ierīcē ar atkopšanas komplektu. Mēs nevaram izlasīt saglabātos ziņojumus.",
-      "codeValue": "48 h",
-      "codeLabel": "kods",
-      "keyValue": "Jūsu atslēga",
-      "keyLabel": "bez galvenās atslēgas",
-      "atRestValue": "Šifrēts teksts",
-      "atRestLabel": "glabāšanā"
+      "codeValue": "Kods e-pastā",
+      "codeLabel": "Derīgs 48 stundas",
+      "keyValue": "Jūsu pašu atslēga",
+      "keyLabel": "Mums nav rezerves atslēgas",
+      "atRestValue": "Glabājas šifrēts",
+      "atRestLabel": "To nevar izlasīt neviens, izņemot jūs, pat mēs ne"
     },
     "ownSites": {
       "title": "Mēs testējam tikai vietnes, kas ir jūsu.",
@@ -1428,6 +1436,12 @@
       "text": "Izvēlieties paketi, pierādiet, ka vietne ir jūsu, un saņemiet skaidru ziņojumu ar labojumiem. Ātrā skenēšana maksā {price}.",
       "start": "Sākt savu testu",
       "talk": "Sazinieties ar mums"
+    },
+    "cta": {
+      "title": "Tagad ir jūsu vietnes kārta.",
+      "text": "Jūs redzējāt, kā norit tests. Sāciet savu dažu minūšu laikā.",
+      "start": "Sākt tagad",
+      "prices": "Skatīt cenas"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Viss tiek pārbaudīts.",
-        "text": "Pieteikšanās, formas, lapas un iestatījumi. Katra atrastā problēma tiek pārbaudīta vēlreiz, pirms tā nonāk jūsu ziņojumā."
+        "text": "Pieteikšanās, formas, lapas un iestatījumi. Katra atrastā problēma tiek pārbaudīta vēlreiz, pirms tā nonāk jūsu ziņojumā.",
+        "legend": "Nopietnība"
       },
       "advice": {
         "title": "Skaidri ieteikumi.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Ziņojuma paraugs | hackmywebsite.ai",
-    "metaDescription": "Īsts hackmywebsite.ai ziņojums no testa pret PixelDrop, testa lietotni, kas izveidota nedroša. Katrs atradums ar pierādījumu, risku vienkāršā valodā un labojumu.",
+    "metaDescription": "Īsts hackmywebsite.ai ziņojums no testa pret PixelDrop, testa lietotni, kas izveidota ap labi zināmām, nesenām ievainojamībām. Katrs atradums ar pierādījumu, risku vienkāršā valodā un labojumu.",
     "eyebrow": "Ziņojuma paraugs",
     "title": "{target} drošības novērtējums",
     "date": "Datums",
     "runTime": "Testa ilgums",
     "agents": "Aģenti",
     "agentSteps": "Aģentu soļi",
-    "disclaimer": "Šis ir īsts ziņojums, saīsināts tīmeklim. Mērķis ir laboratorijas lietotne, ko apzināti izveidojām nedrošu, tāpēc tajā nav īstu klientu datu. Paroles, tokeni un strādājoši uzbrukuma virknējumi ir apzināti izlaisti.",
+    "disclaimer": "Šis ir īsts ziņojums, saīsināts tīmeklim. Mērķis ir mūsu pašu laboratorijas lietotne, kas izveidota ap labi zināmām, nesenām ievainojamībām, lai parādītu, ko atklāj mūsu aģenti. Tajā nav īstu klientu datu. Paroles, tokeni un strādājoši uzbrukuma virknējumi ir apzināti izlaisti.",
     "verdict": "Secinājums",
     "rawNote": "Aģenti reģistrēja {raw} neapstrādātus atradumus. Dublikāti tika apvienoti, un katrs apgalvojums tika pārbaudīts pret pierādījumiem, kā rezultātā palika {total} ziņojuma punkti.",
     "findingsLabel": "Atradumi",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Sākt novērtējumu",
     "data": {
       "meta": {
-        "targetNote": "Failu koplietošanas lietotne, ko apzināti izveidojām nedrošu. Tikai sintētiski dati.",
+        "targetNote": "Failu koplietošanas lietotne, ko izveidojām ap labi zināmām, nesenām ievainojamībām. Tikai sintētiski dati.",
         "date": "2026. gada 10. novembris",
         "duration": "20 minūtes"
       },

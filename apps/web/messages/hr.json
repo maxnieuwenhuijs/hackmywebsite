@@ -59,7 +59,15 @@
     "start": "Započni",
     "signIn": "Prijava",
     "reportAbuse": "Prijavi zlouporabu",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "company": {
+      "company": "Tvrtka",
+      "location": "Lokacija",
+      "place": "Almere, Nizozemska",
+      "email": "E-pošta",
+      "phone": "Telefon",
+      "vat": "PDV"
+    }
   },
   "siteHeader": {
     "sampleReport": "Primjer izvješća",
@@ -1372,7 +1380,7 @@
     "evidence": {
       "title": "Uz svaki problem dolazi dokaz.",
       "p1": "Za svaki problem vidite što smo učinili, što se dogodilo, zašto je važno i kako ga popraviti.",
-      "p2": "Ovo je stvarno izvješće testa na {target}, testnoj aplikaciji koju smo namjerno izradili nesigurnom. Sintetički podaci, stvarni nalazi.",
+      "p2": "Ovo je stvarno izvješće testa na {target}, našoj vlastitoj testnoj aplikaciji izrađenoj oko poznatih, nedavnih ranjivosti. Sintetički podaci, stvarni nalazi.",
       "cta": "Pročitajte primjer izvješća"
     },
     "pricing": {
@@ -1388,12 +1396,12 @@
     "sealed": {
       "title": "Samo vi možete pročitati svoje izvješće.",
       "text": "Kada je test gotov, vaše izvješće zaključava se vašim vlastitim ključem. Dobivate kod e-poštom. Otvorite ga na svom računu ili na drugom uređaju s kompletom za oporavak. Mi ne možemo čitati pohranjena izvješća.",
-      "codeValue": "48 h",
-      "codeLabel": "kod",
-      "keyValue": "Vaš ključ",
-      "keyLabel": "bez glavnog ključa",
-      "atRestValue": "Šifrirano",
-      "atRestLabel": "u pohrani"
+      "codeValue": "Kôd e-poštom",
+      "codeLabel": "Vrijedi 48 sati",
+      "keyValue": "Vaš vlastiti ključ",
+      "keyLabel": "Mi nemamo rezervni ključ",
+      "atRestValue": "Pohranjeno šifrirano",
+      "atRestLabel": "Nitko ga ne može pročitati osim vas, čak ni mi"
     },
     "ownSites": {
       "title": "Testiramo samo stranice koje su vaše.",
@@ -1428,6 +1436,12 @@
       "text": "Odaberite paket, dokažite da je stranica vaša i dobijte jasno izvješće s popravcima. Brzi pregled košta {price}.",
       "start": "Započnite svoj test",
       "talk": "Razgovarajte s nama"
+    },
+    "cta": {
+      "title": "Sada je red na vašu stranicu.",
+      "text": "Vidjeli ste kako test izgleda. Započnite svoj za nekoliko minuta.",
+      "start": "Započnite sada",
+      "prices": "Pogledajte cijene"
     }
   },
   "scrollFilm": {
@@ -1456,7 +1470,8 @@
       },
       "checked": {
         "title": "Sve se provjerava.",
-        "text": "Prijave, obrasci, stranice i postavke. Svaki problem koji pronađemo ponovno se provjerava prije nego što uđe u vaše izvješće."
+        "text": "Prijave, obrasci, stranice i postavke. Svaki problem koji pronađemo ponovno se provjerava prije nego što uđe u vaše izvješće.",
+        "legend": "Ozbiljnost"
       },
       "advice": {
         "title": "Jasni savjeti.",
@@ -1697,14 +1712,14 @@
   },
   "sampleReport": {
     "metaTitle": "Primjer izvješća | hackmywebsite.ai",
-    "metaDescription": "Stvarno izvješće hackmywebsite.ai iz testa na PixelDrop, testnoj aplikaciji izrađenoj da bude nesigurna. Svaki nalaz s dokazom, rizikom objašnjenim jednostavnim jezikom i popravkom.",
+    "metaDescription": "Stvarno izvješće hackmywebsite.ai iz testa na PixelDrop, testnoj aplikaciji izrađenoj oko poznatih, nedavnih ranjivosti. Svaki nalaz s dokazom, rizikom objašnjenim jednostavnim jezikom i popravkom.",
     "eyebrow": "Primjer izvješća",
     "title": "Sigurnosna procjena za {target}",
     "date": "Datum",
     "runTime": "Trajanje testa",
     "agents": "Agenti",
     "agentSteps": "Koraci agenata",
-    "disclaimer": "Ovo je stvarno izvješće, skraćeno za web. Cilj je laboratorijska aplikacija koju smo izradili da bude nesigurna, pa u njoj nema stvarnih podataka kupaca. Lozinke, tokeni i funkcionalni nizovi napada namjerno su izostavljeni.",
+    "disclaimer": "Ovo je stvarno izvješće, skraćeno za web. Cilj je naša vlastita laboratorijska aplikacija, izrađena oko poznatih, nedavnih ranjivosti kako bismo pokazali što naši agenti otkrivaju. U njoj nema stvarnih podataka kupaca. Lozinke, tokeni i funkcionalni nizovi napada namjerno su izostavljeni.",
     "verdict": "Zaključak",
     "rawNote": "Agenti su zabilježili {raw} sirovih nalaza. Duplikati su spojeni, a svaka tvrdnja provjerena je prema dokazima, što je ostavilo {total} stavki izvješća.",
     "findingsLabel": "Nalazi",
@@ -1744,7 +1759,7 @@
     "ctaButton": "Započnite procjenu",
     "data": {
       "meta": {
-        "targetNote": "Aplikacija za dijeljenje datoteka koju smo namjerno izradili nesigurnom. Samo sintetički podaci.",
+        "targetNote": "Aplikacija za dijeljenje datoteka koju smo izradili oko poznatih, nedavnih ranjivosti. Samo sintetički podaci.",
         "date": "10. studenoga 2026.",
         "duration": "20 minuta"
       },
