@@ -739,7 +739,6 @@
       },
       "eyebrow": "Procjene",
       "title": "Svi testovi na jednom mjestu.",
-      "intro": "Mjesto u redu, nalazi uživo i zapečaćena izvješća. Otvorite test kako biste pratili roj dok radi.",
       "new": "Nova procjena",
       "explainer": {
         "title": "Što se događa s testom",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Još nema procjena",
-      "emptyBody": "Dodajte saldo, provjerite domenu i postavite lozinku izvješća za početak. Zanima vas što dobivate? Najprije pročitajte primjer izvješća.",
       "start": "Započnite procjenu",
       "sampleReport": "Primjer izvješća",
       "col": {

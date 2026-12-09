@@ -739,7 +739,6 @@
       },
       "eyebrow": "Vizsgálatok",
       "title": "Minden futtatás egy helyen.",
-      "intro": "Helyezés a sorban, élő megállapítások és lezárt jelentések. Nyisson meg egy futtatást, hogy kövesse a raj munkáját.",
       "new": "Új vizsgálat",
       "explainer": {
         "title": "Mi történik egy futtatással",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Még nincsenek vizsgálatok",
-      "emptyBody": "Az indításhoz töltse fel az egyenlegét, igazoljon egy domaint, és állítson be jelentésjelmondatot. Kíváncsi, mit kap? Először nézze meg a mintajelentést.",
       "start": "Vizsgálat indítása",
       "sampleReport": "Mintajelentés",
       "col": {

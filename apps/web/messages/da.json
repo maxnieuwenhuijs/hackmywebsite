@@ -739,7 +739,6 @@
       },
       "eyebrow": "Test",
       "title": "Alle kørsler, ét sted.",
-      "intro": "Køplads, live-fund og forseglede rapporter. Åbn en kørsel for at følge sværmen, mens den arbejder.",
       "new": "Ny test",
       "explainer": {
         "title": "Hvad der sker med en kørsel",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Ingen test endnu",
-      "emptyBody": "Indbetal saldo, bekræft et domæne, og opret en rapportadgangssætning for at starte. Nysgerrig efter, hvad du får? Læs eksempelrapporten først.",
       "start": "Start en test",
       "sampleReport": "Eksempelrapport",
       "col": {

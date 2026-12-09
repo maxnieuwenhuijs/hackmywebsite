@@ -739,7 +739,6 @@
       },
       "eyebrow": "Avaliações",
       "title": "Todas as execuções, num só lugar.",
-      "intro": "Posição na fila, conclusões em direto e relatórios selados. Abra uma execução para acompanhar o enxame enquanto trabalha.",
       "new": "Nova avaliação",
       "explainer": {
         "title": "O que acontece a uma execução",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Ainda não há avaliações",
-      "emptyBody": "Adicione saldo, verifique um domínio e defina uma frase-passe do relatório para começar. Tem curiosidade sobre o que recebe? Leia primeiro o relatório de exemplo.",
       "start": "Iniciar uma avaliação",
       "sampleReport": "Relatório de exemplo",
       "col": {

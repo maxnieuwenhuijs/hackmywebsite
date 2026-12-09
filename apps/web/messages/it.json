@@ -739,7 +739,6 @@
       },
       "eyebrow": "Analisi",
       "title": "Ogni test, in un unico posto.",
-      "intro": "Posizione in coda, risultati in diretta e report sigillati. Apri un test per seguire lo sciame mentre lavora.",
       "new": "Nuova analisi",
       "explainer": {
         "title": "Cosa succede a un test",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Ancora nessuna analisi",
-      "emptyBody": "Aggiungi saldo, verifica un dominio e imposta una passphrase del report per iniziare. Curioso di sapere cosa ricevi? Leggi prima il report di esempio.",
       "start": "Avvia un’analisi",
       "sampleReport": "Report di esempio",
       "col": {

@@ -739,7 +739,6 @@
       },
       "eyebrow": "Preizkusi",
       "title": "Vsi zagoni na enem mestu.",
-      "intro": "Mesto v čakalni vrsti, ugotovitve v živo in zaklenjena poročila. Odprite zagon in spremljajte roj med delom.",
       "new": "Nov preizkus",
       "explainer": {
         "title": "Kaj se zgodi z zagonom",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Še ni preizkusov",
-      "emptyBody": "Za začetek dodajte sredstva, preverite domeno in nastavite geslo za poročilo. Vas zanima, kaj prejmete? Najprej preberite vzorčno poročilo.",
       "start": "Začnite preizkus",
       "sampleReport": "Vzorčno poročilo",
       "col": {

@@ -5,7 +5,7 @@ import { getI18n, getT } from "@/i18n/server";
 import { isWorkingStatus, planThresholds } from "@/lib/assessments";
 import { etaTextIn, queueSnapshot, queueViewFrom } from "@/lib/queue";
 import { Icon } from "@/components/icon";
-import { Explainer } from "@/components/portal/explainer";
+import { IconLines, MoreInfo } from "@/components/portal/more-info";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { StatusChip } from "./status-chip";
 
@@ -37,38 +37,20 @@ export default async function AssessmentsPage() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-            {t("intro")}
-          </p>
-        </div>
-        <Link className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`} href="/assessments/new">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
+        {/* The main action of the page, right under the title. */}
+        <Link className={`${BTN_PRIMARY} mt-4 px-4 py-2.5 text-sm`} href="/assessments/new">
           {t("new")} <Icon name="add" size={16} />
         </Link>
       </div>
 
-      <Explainer
-        title={t("explainer.title")}
-        open={runs.length === 0}
-        items={[
-          { icon: "schedule", title: t("explainer.queued.title"), text: t("explainer.queued.text") },
-          { icon: "radar", title: t("explainer.running.title"), text: t("explainer.running.text") },
-          { icon: "fact_check", title: t("explainer.reporting.title"), text: t("explainer.reporting.text") },
-          { icon: "mark_email_read", title: t("explainer.complete.title"), text: t("explainer.complete.text") },
-        ]}
-      />
-
-      <div className="mt-8 overflow-hidden rounded-[2px] border border-slate-200 bg-white">
+      <div className="mt-6 overflow-hidden rounded-[2px] border border-slate-200 bg-white">
         {runs.length === 0 ? (
           <div className="px-6 py-16 text-center">
             <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-[2px] border border-slate-200 text-slate-400"><Icon name="radar" size={22} /></span>
             <p className="mt-4 text-sm font-medium text-slate-900">{t("empty")}</p>
-            <p className="mx-auto mt-1 max-w-sm text-sm leading-6 text-slate-500">
-              {t("emptyBody")}
-            </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <Link className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`} href="/assessments/new">
                 {t("start")} <Icon name="arrow_forward" size={16} />
@@ -106,6 +88,18 @@ export default async function AssessmentsPage() {
           </div>
         )}
       </div>
+
+      {/* What happens to a run, one line per state. Closed: the run page says where a run stands. */}
+      <MoreInfo className="mt-6" label={t("explainer.title")}>
+        <IconLines
+          lines={[
+            ["schedule", <><span className="font-medium text-slate-900">{t("explainer.queued.title")}</span>: {t("explainer.queued.text")}</>],
+            ["radar", <><span className="font-medium text-slate-900">{t("explainer.running.title")}</span>: {t("explainer.running.text")}</>],
+            ["fact_check", <><span className="font-medium text-slate-900">{t("explainer.reporting.title")}</span>: {t("explainer.reporting.text")}</>],
+            ["mark_email_read", <><span className="font-medium text-slate-900">{t("explainer.complete.title")}</span>: {t("explainer.complete.text")}</>],
+          ]}
+        />
+      </MoreInfo>
     </div>
   );
 }

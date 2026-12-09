@@ -739,7 +739,6 @@
       },
       "eyebrow": "Testy",
       "title": "Każdy test w jednym miejscu.",
-      "intro": "Pozycja w kolejce, ustalenia na żywo i zapieczętowane raporty. Otwórz test, aby śledzić pracę roju.",
       "new": "Nowy test",
       "explainer": {
         "title": "Co dzieje się z testem",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Brak testów",
-      "emptyBody": "Doładuj saldo, zweryfikuj domenę i ustaw hasło do raportu, aby zacząć. Ciekawi Cię, co otrzymasz? Najpierw przeczytaj przykładowy raport.",
       "start": "Rozpocznij test",
       "sampleReport": "Przykładowy raport",
       "col": {

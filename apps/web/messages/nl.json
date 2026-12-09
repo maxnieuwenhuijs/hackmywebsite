@@ -739,7 +739,6 @@
       },
       "eyebrow": "Tests",
       "title": "Elke test op één plek.",
-      "intro": "Plek in de wachtrij, live bevindingen en verzegelde rapporten. Open een test om de swarm te volgen terwijl hij werkt.",
       "new": "Nieuwe test",
       "explainer": {
         "title": "Wat er met een test gebeurt",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Nog geen tests",
-      "emptyBody": "Vul je saldo aan, verifieer een domein en stel een rapportwachtwoordzin in om te starten. Benieuwd wat je terugkrijgt? Lees eerst het voorbeeldrapport.",
       "start": "Start een test",
       "sampleReport": "Voorbeeldrapport",
       "col": {

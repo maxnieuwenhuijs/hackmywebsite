@@ -739,7 +739,6 @@
       },
       "eyebrow": "Evaluări",
       "title": "Toate testele, într-un singur loc.",
-      "intro": "Poziția în coadă, constatările în direct și rapoartele sigilate. Deschideți un test pentru a urmări echipa de agenți cât lucrează.",
       "new": "Evaluare nouă",
       "explainer": {
         "title": "Ce se întâmplă cu un test",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Nicio evaluare încă",
-      "emptyBody": "Adăugați sold, verificați un domeniu și setați o parolă de raport pentru a începe. Sunteți curios ce primiți? Citiți mai întâi raportul exemplu.",
       "start": "Începeți o evaluare",
       "sampleReport": "Raport exemplu",
       "col": {

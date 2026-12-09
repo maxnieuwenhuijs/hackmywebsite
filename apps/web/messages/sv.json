@@ -739,7 +739,6 @@
       },
       "eyebrow": "Tester",
       "title": "Alla körningar, på ett ställe.",
-      "intro": "Plats i kön, livefynd och förseglade rapporter. Öppna en körning för att följa svärmen medan den arbetar.",
       "new": "Nytt test",
       "explainer": {
         "title": "Vad som händer med en körning",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Inga tester ännu",
-      "emptyBody": "Fyll på saldot, verifiera en domän och ange en rapportlösenfras för att starta. Nyfiken på vad du får tillbaka? Läs exempelrapporten först.",
       "start": "Starta ett test",
       "sampleReport": "Exempelrapport",
       "col": {

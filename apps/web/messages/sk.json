@@ -739,7 +739,6 @@
       },
       "eyebrow": "Testy",
       "title": "Všetky testy na jednom mieste.",
-      "intro": "Pozícia v poradí, živé zistenia a zapečatené správy. Otvorte test a sledujte roj pri práci.",
       "new": "Nový test",
       "explainer": {
         "title": "Čo sa deje s testom",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Zatiaľ žiadne testy",
-      "emptyBody": "Na spustenie si dobite zostatok, overte doménu a nastavte heslo k správam. Zaujíma vás, čo dostanete? Najprv si prečítajte ukážkovú správu.",
       "start": "Spustiť test",
       "sampleReport": "Ukážková správa",
       "col": {

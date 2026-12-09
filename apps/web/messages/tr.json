@@ -739,7 +739,6 @@
       },
       "eyebrow": "Testler",
       "title": "Tüm testler tek bir yerde.",
-      "intro": "Sıradaki yer, canlı bulgular ve mühürlü raporlar. Ekip çalışırken takip etmek için bir testi açın.",
       "new": "Yeni test",
       "explainer": {
         "title": "Bir teste ne olur",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Henüz test yok",
-      "emptyBody": "Başlamak için bakiye ekleyin, bir alan adını doğrulayın ve bir rapor parolası belirleyin. Ne alacağınızı merak mı ediyorsunuz? Önce örnek raporu okuyun.",
       "start": "Bir test başlatın",
       "sampleReport": "Örnek rapor",
       "col": {

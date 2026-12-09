@@ -739,7 +739,6 @@
       },
       "eyebrow": "Vurderinger",
       "title": "Alle kjøringer, ett sted.",
-      "intro": "Køplass, funn underveis og forseglede rapporter. Åpne en kjøring for å følge svermen mens den jobber.",
       "new": "Ny vurdering",
       "explainer": {
         "title": "Hva som skjer med en kjøring",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Ingen vurderinger ennå",
-      "emptyBody": "Fyll på saldo, bekreft et domene og angi en rapportpassfrase for å starte. Lurer du på hva du får tilbake? Les eksempelrapporten først.",
       "start": "Start en vurdering",
       "sampleReport": "Eksempelrapport",
       "col": {

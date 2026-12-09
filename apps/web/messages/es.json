@@ -739,7 +739,6 @@
       },
       "eyebrow": "Evaluaciones",
       "title": "Todas las pruebas, en un solo lugar.",
-      "intro": "Puesto en la cola, hallazgos en directo e informes sellados. Abre una prueba para seguir al enjambre mientras trabaja.",
       "new": "Nueva evaluación",
       "explainer": {
         "title": "Qué le pasa a una prueba",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Aún no hay evaluaciones",
-      "emptyBody": "Añade saldo, verifica un dominio y crea una frase de contraseña del informe para empezar. ¿Tienes curiosidad por lo que recibes? Lee primero el informe de ejemplo.",
       "start": "Iniciar una evaluación",
       "sampleReport": "Informe de ejemplo",
       "col": {

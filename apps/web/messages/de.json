@@ -739,7 +739,6 @@
       },
       "eyebrow": "Prüfungen",
       "title": "Jeder Lauf an einem Ort.",
-      "intro": "Position in der Warteschlange, Live-Befunde und versiegelte Berichte. Öffnen Sie einen Lauf, um den Schwarm bei der Arbeit zu verfolgen.",
       "new": "Neue Prüfung",
       "explainer": {
         "title": "Was mit einem Lauf passiert",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Noch keine Prüfungen",
-      "emptyBody": "Laden Sie Guthaben auf, prüfen Sie eine Domain und legen Sie eine Berichts-Passphrase fest, um zu starten. Neugierig, was Sie zurückbekommen? Lesen Sie zuerst den Beispielbericht.",
       "start": "Prüfung starten",
       "sampleReport": "Beispielbericht",
       "col": {

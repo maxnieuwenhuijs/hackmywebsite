@@ -739,7 +739,6 @@
       },
       "eyebrow": "Assessments",
       "title": "Every run, one place.",
-      "intro": "Queue position, live findings and sealed reports. Open a run to follow the swarm while it works.",
       "new": "New assessment",
       "explainer": {
         "title": "What happens to a run",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "No assessments yet",
-      "emptyBody": "Add balance, verify a domain and set a report passphrase to start. Curious what you get back? Read the sample report first.",
       "start": "Start an assessment",
       "sampleReport": "Sample report",
       "col": {

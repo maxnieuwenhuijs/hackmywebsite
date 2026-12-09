@@ -739,7 +739,6 @@
       },
       "eyebrow": "Vertinimai",
       "title": "Visi testai vienoje vietoje.",
-      "intro": "Vieta eilėje, tiesioginiai radiniai ir užantspauduotos ataskaitos. Atidarykite testą, kad stebėtumėte spiečių jam dirbant.",
       "new": "Naujas vertinimas",
       "explainer": {
         "title": "Kas vyksta su testu",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Vertinimų dar nėra",
-      "emptyBody": "Papildykite balansą, patvirtinkite domeną ir nustatykite ataskaitos slaptafrazę, kad pradėtumėte. Įdomu, ką gausite? Pirmiausia perskaitykite ataskaitos pavyzdį.",
       "start": "Pradėti vertinimą",
       "sampleReport": "Ataskaitos pavyzdys",
       "col": {

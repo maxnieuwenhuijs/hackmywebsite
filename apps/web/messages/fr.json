@@ -739,7 +739,6 @@
       },
       "eyebrow": "Évaluations",
       "title": "Tous les tests, au même endroit.",
-      "intro": "Position dans la file, constats en direct et rapports scellés. Ouvrez un test pour suivre l’essaim pendant qu’il travaille.",
       "new": "Nouvelle évaluation",
       "explainer": {
         "title": "Ce qui arrive à un test",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Aucune évaluation pour l’instant",
-      "emptyBody": "Ajoutez du solde, vérifiez un domaine et définissez une phrase secrète de rapport pour commencer. Curieux de ce que vous recevez ? Lisez d’abord l’exemple de rapport.",
       "start": "Lancer une évaluation",
       "sampleReport": "Exemple de rapport",
       "col": {

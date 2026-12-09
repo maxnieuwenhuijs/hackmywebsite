@@ -739,7 +739,6 @@
       },
       "eyebrow": "Arvioinnit",
       "title": "Jokainen ajo, yhdessä paikassa.",
-      "intro": "Jonosija, reaaliaikaiset havainnot ja sinetöidyt raportit. Avaa ajo seurataksesi parven työtä.",
       "new": "Uusi arviointi",
       "explainer": {
         "title": "Mitä ajolle tapahtuu",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Ei vielä arviointeja",
-      "emptyBody": "Lisää saldoa, varmenna verkkotunnus ja aseta raportin tunnuslause aloittaaksesi. Haluatko tietää, mitä saat? Lue ensin esimerkkiraportti.",
       "start": "Aloita arviointi",
       "sampleReport": "Esimerkkiraportti",
       "col": {

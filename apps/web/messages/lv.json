@@ -739,7 +739,6 @@
       },
       "eyebrow": "Novērtējumi",
       "title": "Katrs tests vienuviet.",
-      "intro": "Vieta rindā, tiešraides atradumi un aizzīmogoti ziņojumi. Atveriet testu, lai sekotu spietam darba laikā.",
       "new": "Jauns novērtējums",
       "explainer": {
         "title": "Kas notiek ar testu",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Vēl nav novērtējumu",
-      "emptyBody": "Papildiniet atlikumu, pārbaudiet domēnu un iestatiet ziņojuma paroles frāzi, lai sāktu. Interesē, ko saņemsiet? Vispirms izlasiet ziņojuma paraugu.",
       "start": "Sākt novērtējumu",
       "sampleReport": "Ziņojuma paraugs",
       "col": {

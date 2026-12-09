@@ -739,7 +739,6 @@
       },
       "eyebrow": "Hindamised",
       "title": "Iga käivitus ühes kohas.",
-      "intro": "Koht järjekorras, otseleiud ja pitseeritud aruanded. Avage käivitus, et jälgida parve töö ajal.",
       "new": "Uus hindamine",
       "explainer": {
         "title": "Mis käivitusega juhtub",
@@ -761,7 +760,6 @@
         }
       },
       "empty": "Hindamisi veel pole",
-      "emptyBody": "Alustamiseks lisage saldot, kontrollige domeeni ja määrake aruande parool. Uudishimulik, mida tagasi saate? Lugege kõigepealt näidisaruannet.",
       "start": "Alusta hindamist",
       "sampleReport": "Näidisaruanne",
       "col": {
