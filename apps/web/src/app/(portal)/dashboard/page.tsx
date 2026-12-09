@@ -37,7 +37,6 @@ export default async function DashboardPage() {
     walletForDisplay(user.id),
   ]);
   const available = availableWalletCents(wallet);
-  const firstName = (user.name || user.email || "").split(" ")[0].split("@")[0];
   // No balance is needed to start: a test is paid for when it starts (fixed packages, packages.ts).
   const checklist = [
     {
@@ -70,7 +69,7 @@ export default async function DashboardPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("overview")}</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{firstName ? t("welcome", { name: firstName }) : t("welcomeAnon")}</h1>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("welcomeAnon")}</h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
             {t("intro")}
             {doneCount < checklist.length ? t("introNew") : ""}
