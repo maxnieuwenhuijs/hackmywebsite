@@ -195,13 +195,18 @@ POST /api/worker/runs/:id/progress
   "coverage": { "routesProbed": 12, "complete": false },
   "agentStats": { "active": 3, "completed": 1, "failed": 0 },
   "phase": "scanning",
-  "summary": "One finding so far. The reset flow leaks which accounts exist."
+  "summary": "One finding so far. The reset flow leaks which accounts exist.",
+  "model": "orca/orcacyber-ultra-1.0",
+  "provider": "OrcaRouter",
+  "tokens": { "input": 1200000, "output": 45000, "cacheRead": 800000 }
 }
 ```
 
 Only `internalCostCents` is required. `scannerUserAgent` is accepted here too (see Claim). The worker says where the run stands; the portal turns that into what the customer sees:
 
 - The spend is `min(cap, ceil(internalCostCents x 12.5))`. Cost only goes up: a late, lower report changes nothing.
+- `tokens` is optional and is `{input, output, cacheRead}`, each a whole number, zero or more. `inputTokens`, `outputTokens` and `cacheReadTokens` are accepted too. The counts only go up per attempt, like the cost. An invalid object answers `400 invalid_tokens`: a bad meter must not look cheaper.
+- `model` (the provider's exact id, e.g. `orca/orcacyber-ultra-1.0`) and `provider` (`OrcaRouter`) are optional. The portal stores the tokens, looks the model's list price up in `src/lib/ai-costs.ts`, and freezes the provider cost in USD cents and EUR cents with the FX rate used. Staff see it on `/admin/costs` and on the run file. A model the portal does not know stores the tokens but no provider cost; send a known id.
 - `findings` is the current list. The portal keeps title, severity, status and endpoint of each finding and drops everything else. Evidence belongs in the sealed report. Severities are `critical`, `high`, `medium`, `low` and `info`; a finding without a known severity is shown as `medium`, and a finding without a title as "Untitled finding".
 - A briefing is published each time the spend passes a threshold of the briefing plan, with the snapshot of that moment. `summary` is optional words for it. The same report twice publishes nothing twice.
 - `phase: "reporting"` moves the run to `REPORTING` while the report is checked and written.
@@ -291,7 +296,10 @@ POST /api/worker/runs/:id/complete
   "internalCostCents": 1200,
   "coverage": { "routesProbed": 42, "complete": true },
   "findings": [],
-  "error": null
+  "error": null,
+  "model": "orca/orcacyber-ultra-1.0",
+  "provider": "OrcaRouter",
+  "tokens": { "input": 2400000, "output": 120000, "cacheRead": 1500000 }
 }
 ```
 
@@ -300,6 +308,7 @@ Statuses: `COMPLETE`, `PARTIAL`, `FAILED`, `INCONCLUSIVE`, and `CANCELLED` to co
 - `COMPLETE` and `PARTIAL` need an uploaded bundle (`409 bundle_required` without one). The customer gets one mail at that moment: the delivery mail with the code. A clean result adds a mail about the credit.
 - `CANCELLED` without a stop order is a worker that gave up: the run ends as `FAILED`, at no charge.
 - `internalCostCents` is a whole number of cents, zero or more. Anything else is a `400` and changes nothing.
+- `tokens`, `model` and `provider` are the same optional AI-usage block as Progress. Send the final counts here too; they are stored (and the provider cost frozen) before the run is settled, also when a stop order ends it.
 - `findings` and `coverage` of this call are the final ones. The portal keeps the short form of the findings (see Progress).
 
 Answer: `{ "status": "COMPLETE", "chargedCents": 99000, "bundleId": "report_..." }` for the Pentest of the claim example: a completed test costs its price, and the credit of this clean result (€940.00) is above €250, so it waits for staff and the full price stands until then. A second completion answers `409 run_not_active` and moves no money.

@@ -3,6 +3,20 @@ import { notFound } from "next/navigation";
 import { recordStaffView, requireAdmin, staffCan } from "@/lib/authz";
 import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { formatEur } from "@/lib/pricing";
+import {
+  TARGET_FACTOR_MAX,
+  TARGET_FACTOR_MIN,
+  aiUsdEurRate,
+  formatFactor,
+  formatUsdCents,
+  marginCents,
+  marginPercent,
+  markupFactor,
+  modelFor,
+  recommendedPriceCents,
+  tokenCostUsd,
+  usdToEurCents,
+} from "@/lib/ai-costs";
 import { cleanFindings, isOpenStatus, isWorkingStatus } from "@/lib/assessments";
 import { prisma } from "@/lib/db";
 import { needsExpertReview } from "@/lib/packages";
@@ -90,6 +104,20 @@ export default async function AdminRunDossierPage({
   await recordStaffView(admin, { kind: "run", id: dossier.run.id, userId: dossier.customer.userId });
 
   const { run, customer, authorization, ownership, worker, scanner, egress, stop, holds, report, timeline } = dossier;
+  // Cost & margin: use the token-derived provider cost when the worker reported it,
+  // otherwise fall back to the metered internal cost (src/lib/ai-costs.ts).
+  const aiRate = run.aiUsdEurRate ?? aiUsdEurRate();
+  const aiModel = modelFor(run.aiModel);
+  const aiTokens = { input: run.inputTokens, output: run.outputTokens, cacheRead: run.cacheReadTokens };
+  const aiTokenTotal = run.inputTokens + run.outputTokens + run.cacheReadTokens;
+  const aiUsdCents =
+    run.apiCostUsdCents ?? (aiModel && aiTokenTotal > 0 ? Math.round(tokenCostUsd(aiTokens, aiModel) * 100) : null);
+  const aiEurCents =
+    run.apiCostEurCents ?? (aiUsdCents !== null ? usdToEurCents(aiUsdCents / 100, aiRate) : null);
+  const costForMarginCents = aiEurCents ?? run.internalCostCents;
+  const costFactor = markupFactor(run.chargedCents, costForMarginCents);
+  const costMarginCents = marginCents(run.chargedCents, costForMarginCents);
+  const costMarginPct = marginPercent(run.chargedCents, costForMarginCents);
   // The expert review of a Deep test: the findings for the roles that may release it, while it waits, and the
   // reviewer's note once released. Neither is part of the dossier, so neither goes into its export.
   const review = run.review;
@@ -181,6 +209,42 @@ export default async function AdminRunDossierPage({
             ["Failure reason", run.error],
           ]}
         />
+      </Section>
+
+      <Section
+        title="Cost & margin"
+        hint="Provider cost from the token counts the worker reported, next to what the customer paid. The target band is 10x-12.5x; the metered cost is the older internal meter."
+      >
+        <Facts
+          rows={[
+            ["AI model", aiModel ? `${aiModel.label} (${aiModel.provider})` : run.aiModel || "not reported"],
+            [
+              "Tokens",
+              aiTokenTotal > 0
+                ? `in ${run.inputTokens.toLocaleString("en-GB")} · out ${run.outputTokens.toLocaleString("en-GB")} · cache ${run.cacheReadTokens.toLocaleString("en-GB")}`
+                : "not reported",
+            ],
+            ["Provider cost (USD)", aiUsdCents === null ? "not reported" : formatUsdCents(aiUsdCents)],
+            ["Provider cost (EUR)", aiEurCents === null ? "not reported" : `${formatEur(aiEurCents)} at ${aiRate.toFixed(2)} EUR/USD`],
+            ["Metered cost (legacy)", formatEur(run.internalCostCents)],
+            ["Charged", formatEur(run.chargedCents)],
+            ["Factor", costFactor === null ? "n/a" : formatFactor(costFactor)],
+            ["Gross margin", `${formatEur(costMarginCents)}${costMarginPct === null ? "" : ` (${costMarginPct.toFixed(1)}%)`}`],
+            [
+              "Price at 10x / 12.5x",
+              aiEurCents === null
+                ? "no API cost yet"
+                : `${formatEur(recommendedPriceCents(aiEurCents, TARGET_FACTOR_MIN))} / ${formatEur(recommendedPriceCents(aiEurCents, TARGET_FACTOR_MAX))}`,
+            ],
+          ]}
+        />
+        <p className="mt-4 text-xs leading-5 text-slate-500">
+          The cost tool with all runs, the calculator and the per-package check is on{" "}
+          <Link className="text-blue-700 hover:underline" href="/admin/costs">
+            Costs &amp; margin
+          </Link>
+          .
+        </p>
       </Section>
 
       {needsExpertReview(run.tier) ? (

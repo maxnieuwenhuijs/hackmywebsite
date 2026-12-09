@@ -370,6 +370,18 @@ model Run {
   internalCapCents    Int
   internalCostCents   Int        @default(0)
   chargedCents        Int        @default(0)
+  // AI-provider usage, reported by the worker with progress and completion (docs/WORKER-API.md).
+  // The portal stores the token counts as reported and freezes the provider cost and FX rate used
+  // to derive it, so the admin cost tool can show historical figures after later price or FX changes
+  // (src/lib/ai-costs.ts).
+  inputTokens         Int        @default(0)
+  outputTokens        Int        @default(0)
+  cacheReadTokens     Int        @default(0)
+  aiModel             String?    @db.VarChar(120)
+  aiProvider          String?    @db.VarChar(40)
+  apiCostUsdCents     Int?
+  apiCostEurCents     Int?
+  aiUsdEurRate        Float?
   briefingPlan        Json?
   briefingsSent       Int        @default(0)
   egressIp            String?

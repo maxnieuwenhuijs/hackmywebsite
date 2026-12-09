@@ -1,0 +1,86 @@
+# Cost model and the admin cost tool
+
+Status: 2026-12-09. The admin page is `/admin/costs`; a run's own cost is also on its file under `/admin/runs/:id`.
+
+## What the tool shows
+
+- **Provider cost**: token counts × the model's list price. OrcaRouter publishes USD; the portal also shows
+  EUR at an explicit FX rate.
+- **Tokens**: input, output and cache-read, per run.
+- **Customer money**: the run's budget (what was held), what was charged, and the gross margin.
+- **Factor**: `charged / provider cost`. The owner's guardrail is **10x–12.5x**:
+  - below 10x: red, the run is sold too cheaply;
+  - 10x–12.5x: green;
+  - above 12.5x: amber, above the current markup rule (more margin, but possibly priced out of the market).
+- **Price calculator**: enter token counts and see the API cost, the price at 10x and 12.5x, and what the current
+  packages (Quick scan €249, Pentest €990, Deep from €2,490) yield at that cost.
+- **Per-package table**: median API cost of the runs with token data, the current price, the resulting factor, and the
+  price the same median would need at 10x / 12.5x. That is the input for a price change.
+
+## Current provider rates (OrcaRouter Ultra)
+
+From <https://www.orcarouter.ai/nl/models/orca/orcacyber-ultra-1.0> (checked 2026-12-09):
+
+| Model | Input | Output | Cache read | Context |
+|---|---:|---:|---:|---:|
+| `orca/orcacyber-ultra-1.0` | $5.00 / 1M | $10.00 / 1M | not published | 1M |
+| `orca/orcacyber-flash-1.0` (reference) | $0.80 / 1M | $1.60 / 1M | $0.15 / 1M | 1M |
+| `deepseek-flash` (reference) | $0.30 / 1M | $1.20 / 1M | $0.006 / 1M | — |
+
+When a provider publishes no cache-read price, the estimate bills cache reads at the input rate. That is the
+conservative choice; it cannot make a run look cheaper than it is. The rates live in `apps/web/src/lib/ai-costs.ts`.
+
+## Currency caveat: the old meter versus the new API cost
+
+The existing settlement (`pricing.ts`) treats `internalCostCents` as euro cents and applies the 12.5x markup to it.
+`internalCostCents` comes from the old meter, not from the token table; it was built when the provider prices were
+handled as a nominal amount. The new token-derived provider cost is a real USD amount converted to EUR.
+
+Use the token-derived EUR cost for pricing and margin decisions. The page marks the fallback for runs without token
+data as `metered`; those figures are not a substitute for the real API cost. Reconcile the old meter with the new
+token cost before changing settlement rules, and involve the accountant for the FX and VAT treatment.
+
+## FX and freezing
+
+Provider cost is stored in **USD cents**, converted to **EUR cents** and frozen together with the rate on each run.
+A later price or FX change therefore does not rewrite historical margins. Set the rate in the server environment:
+
+```bash
+AI_USD_EUR_RATE=0.92   # EUR per USD; not a percentage
+```
+
+The default in code (0.92) is a development placeholder, not a financial promise. Use the rate the accountant uses.
+Changing it affects future reports only, except that rows without a frozen EUR cost are recomputed at the current rate.
+
+## Where the numbers come from
+
+The worker reports an optional AI block in its progress and complete calls (see `docs/WORKER-API.md`):
+
+```json
+{
+  "internalCostCents": 2614,
+  "model": "orca/orcacyber-ultra-1.0",
+  "provider": "OrcaRouter",
+  "tokens": { "input": 1200000, "output": 45000, "cacheRead": 800000 }
+}
+```
+
+- Token counts and provider cost only go up per attempt, like the internal cost meter.
+- A malformed token object answers `400 invalid_tokens`; it is never stored as zero.
+- A model the portal does not know stores the tokens but no provider cost. Use the exact id above.
+- `internalCostCents` stays the **metered internal cost** used by the existing settlement. The token-derived
+  provider cost is the new, accurate API-cost view; the page marks a row that falls back to the old meter as
+  `metered`.
+- The current scan adapter is still a stand-in, so existing/demo runs have no token data. Until the real adapter
+  reports the block above, the page honestly shows "not reported" for those rows.
+
+## How to use it for a price change
+
+1. Let enough real runs report tokens (or use the calculator with measured token counts from a test run).
+2. Open `/admin/costs`; read the per-package median API cost and the 10x / 12.5x prices.
+3. Decide the new package prices with the accountant (prices are **excluding VAT**; Stripe adds VAT).
+4. Update `apps/web/src/lib/packages.ts` (the single source for the cards, checkout, hold and internal cap).
+5. Deploy; the calculator and the per-package table recompute from the new prices. Do not edit prices in a database.
+6. Keep the factor in the band; a price below 10x on the real API cost is a loss leader, not a business model.
+
+The tool does not change prices automatically. The owner decides; the code records the decision.

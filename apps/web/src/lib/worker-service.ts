@@ -16,6 +16,7 @@ import {
 } from "@/lib/assessments";
 import { QUEUE_ORDER, egressTables, egressVerdict, holdFor, holdIndex, type EgressVerdict } from "@/lib/queue";
 import { checkHeartbeatEgress } from "@/lib/run-egress";
+import { aiUsdEurRate, modelFor, parseTokenUsage, tokenCostUsd, usdToEurCents, type TokenUsage } from "@/lib/ai-costs";
 import {
   LEASE_MS,
   LOOKUP_PATIENCE_MS,
@@ -73,6 +74,67 @@ function wholeCents(value: unknown, field: string): number | undefined {
     throw new WorkerApiError(400, "invalid_number", `${field} must be a whole number of cents, zero or more.`);
   }
   return value;
+}
+
+type AiReport = {
+  tokens?: TokenUsage;
+  model?: string;
+  provider?: string;
+};
+
+/**
+ * The optional AI-usage block of a progress or complete report. A malformed token object
+ * is refused (400) instead of being stored as zero: the admin cost tool must never show a
+ * cheaper run because the worker sent bad numbers. The block itself is optional; older
+ * workers and the mock omit it.
+ */
+function aiReport(body: unknown): AiReport {
+  if (!isPlainObject(body)) return {};
+  const record = body as Record<string, unknown>;
+  const raw = record.tokens;
+  let tokens: TokenUsage | undefined;
+  if (raw !== undefined && raw !== null) {
+    const parsed = parseTokenUsage(raw);
+    if (!parsed) {
+      throw new WorkerApiError(400, "invalid_tokens", "tokens is {input, output, cacheRead}, each a whole number, zero or more.");
+    }
+    tokens = parsed;
+  }
+  return {
+    tokens,
+    model: shortText(record.model, 120),
+    provider: shortText(record.provider, 40),
+  };
+}
+
+/**
+ * The run columns for a report's AI block. Token counts and the frozen provider cost only
+ * go up, like internalCostCents: a late, lower report cannot rewrite the meter. The token
+ * cost is calculated from the model's published rates and converted at the current setting,
+ * then frozen with the rate so a later FX change does not rewrite history.
+ */
+function aiUsageUpdate(run: Run, report: AiReport): Prisma.RunUpdateManyMutationInput {
+  const data: Prisma.RunUpdateManyMutationInput = {};
+  if (report.tokens) {
+    data.inputTokens = Math.max(run.inputTokens, report.tokens.input);
+    data.outputTokens = Math.max(run.outputTokens, report.tokens.output);
+    data.cacheReadTokens = Math.max(run.cacheReadTokens, report.tokens.cacheRead);
+  }
+  const modelId = report.model ?? run.aiModel ?? undefined;
+  if (report.model) data.aiModel = report.model;
+  if (report.provider) data.aiProvider = report.provider;
+  const model = modelFor(modelId);
+  const tokens = report.tokens ?? (run.inputTokens + run.outputTokens + run.cacheReadTokens > 0
+    ? { input: run.inputTokens, output: run.outputTokens, cacheRead: run.cacheReadTokens }
+    : undefined);
+  if (model && tokens) {
+    const usdCents = Math.round(tokenCostUsd(tokens, model) * 100);
+    const rate = aiUsdEurRate();
+    data.apiCostUsdCents = Math.max(run.apiCostUsdCents ?? 0, usdCents);
+    data.apiCostEurCents = Math.max(run.apiCostEurCents ?? 0, usdToEurCents(usdCents / 100, rate));
+    data.aiUsdEurRate = rate;
+  }
+  return data;
 }
 
 async function tell(input: { userId: string; kind: string; title?: string; body?: string; key?: string; params?: Record<string, string | number>; href?: string; email?: boolean }) {
@@ -293,6 +355,15 @@ export async function claimNextRun(worker: Worker, options: { demo?: boolean; sc
           cancelRequested: false,
           internalCostCents: 0,
           chargedCents: 0,
+          // Each attempt starts its own AI meter, like its internal cost meter.
+          inputTokens: 0,
+          outputTokens: 0,
+          cacheReadTokens: 0,
+          aiModel: null,
+          aiProvider: null,
+          apiCostUsdCents: null,
+          apiCostEurCents: null,
+          aiUsdEurRate: null,
           egressIp: egress ? egress.ip : null,
           egressRange: egress ? egress.range : null,
           egressAssignedAt: now,
@@ -508,6 +579,7 @@ export async function reportProgress(worker: Worker, runId: string, body: unknow
   const agentStats = smallObject(body.agentStats, 4_000);
   const summary = shortText(body.summary, 2_000);
   const scannerUserAgent = cleanScannerUserAgent(body.scannerUserAgent);
+  const ai = aiReport(body);
 
   const run = await ownedRun(worker, runId);
   assertWorking(run);
@@ -522,7 +594,11 @@ export async function reportProgress(worker: Worker, runId: string, body: unknow
   const internalCostCents = Math.max(run.internalCostCents, reported);
   const spentCents = spendCents(internalCostCents, run.customerBudgetCents);
   // A free retest (retests.ts) is never charged: its charge stays at zero while the meter runs on its cost.
-  const data: Prisma.RunUpdateManyMutationInput = { internalCostCents, chargedCents: run.retestOfRunId ? 0 : spentCents };
+  const data: Prisma.RunUpdateManyMutationInput = {
+    internalCostCents,
+    chargedCents: run.retestOfRunId ? 0 : spentCents,
+    ...aiUsageUpdate(run, ai),
+  };
   if (findings) data.findings = findings as unknown as Prisma.InputJsonArray;
   if (coverage) data.coverage = coverage;
   const saved = await prisma.run.updateMany({ where: { id: run.id, workerId: worker.id, status: { in: WORKING } }, data });
@@ -599,6 +675,8 @@ export async function reportProgress(worker: Worker, runId: string, body: unknow
       phase: phase ?? (run.status === "REPORTING" ? "reporting" : "scanning"),
       findings: (findings ?? cleanFindings(run.findings)).length,
       briefings: created.map((item) => item.seq),
+      ...(ai.tokens ? { tokens: ai.tokens } : {}),
+      ...(ai.model ? { model: ai.model } : {}),
     });
   }
 
@@ -705,12 +783,21 @@ export async function completeRun(worker: Worker, runId: string, body: unknown) 
   const findings = workerFindings ? cleanFindings(workerFindings) : undefined;
   const coverage = smallObject(body.coverage, 12_000);
   const errorText = typeof body.error === "string" ? body.error.slice(0, 4000) : undefined;
+  const ai = aiReport(body);
 
   const run = await ownedRun(worker, runId);
   assertWorking(run);
   const actor = workerActor(worker);
   const internalCostCents = Math.max(run.internalCostCents, reportedCost ?? 0);
   const finished = status === "COMPLETE" || status === "PARTIAL";
+
+  // Freeze this attempt's AI usage before the run is settled, also on a stop order:
+  // the admin cost tool reads it after the run is finished.
+  const aiData = aiUsageUpdate(run, ai);
+  if (Object.keys(aiData).length > 0) {
+    const savedAi = await prisma.run.updateMany({ where: { id: run.id, workerId: worker.id, status: { in: WORKING } }, data: aiData });
+    if (savedAi.count === 0) throw new WorkerApiError(409, "run_not_active", "Run is not active", { cancelRequested: true });
+  }
 
   // A stop order decides how the run ends, unless the run was already done when a
   // plain cancel, stall or time limit arrived: then the finished work stands.

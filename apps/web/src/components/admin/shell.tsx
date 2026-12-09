@@ -13,6 +13,7 @@ const nav = [
   ["/admin/customers", "Customers", "group"],
   ["/admin/verifications", "Verifications", "verified_user"],
   ["/admin/payments", "Payments", "payments"],
+  ["/admin/costs", "Costs & margin", "savings"],
   ["/admin/email", "Email", "mail"],
   ["/admin/workers", "Workers", "precision_manufacturing"],
   ["/admin/egress", "Egress", "dns"],
