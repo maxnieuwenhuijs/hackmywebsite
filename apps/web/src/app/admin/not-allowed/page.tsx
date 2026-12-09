@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { safeReturnPath } from "@/app/login/return-path";
 import { requireAdmin } from "@/lib/authz";
-import { STAFF_ACTIONS, STAFF_ACTION_LABELS, STAFF_ROLE_LABELS, isStaffAction } from "@/lib/staff-roles";
+import { STAFF_ACTIONS, STAFF_ROLE_LABELS, isStaffAction } from "@/lib/staff-roles";
 import { BTN_SECONDARY } from "@/lib/ui";
 import { Icon } from "@/components/icon";
-import { CARD, PageHeader } from "@/components/admin/ui";
+import { codeLabel } from "@/components/admin/i18n";
+import { CARD, HelpLine, PageHeader } from "@/components/admin/ui";
+import { getT } from "@/i18n/server";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +17,8 @@ export const dynamic = "force-dynamic";
 
 export default async function NotAllowedPage({ searchParams }: { searchParams: Promise<{ action?: string; from?: string }> }) {
   const admin = await requireAdmin();
+  const t = await getT("admin.notAllowed");
+  const te = await getT("admin.enums");
   const params = await searchParams;
   const action = isStaffAction(params.action) ? params.action : null;
   const needs = action ? STAFF_ACTIONS[action] : null;
@@ -23,20 +27,30 @@ export default async function NotAllowedPage({ searchParams }: { searchParams: P
 
   return (
     <div>
-      <PageHeader eyebrow="Not allowed" title="Your role does not allow this." />
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} />
       <section className={`mt-6 ${CARD} p-5`} data-not-allowed={action ?? ""} data-staff-role-needed={needs ?? ""}>
-        <p className="text-sm leading-6 text-slate-700">
-          You are signed in with the {STAFF_ROLE_LABELS[admin.role]} role.
-          {action && needs ? ` ${STAFF_ACTION_LABELS[action]} needs the ${STAFF_ROLE_LABELS[needs]} role${needs === "ADMIN" ? "" : " or higher"}.` : ""} Nothing was
-          changed.
-        </p>
-        <p className="mt-2 text-xs leading-5 text-slate-500">
-          Ask a colleague who has that role. The refusal is written to the audit log under your address. Every role can read every page of the console.
-        </p>
+        <div className="flex items-start gap-3 text-sm leading-6 text-slate-700">
+          <Icon name="lock" size={18} className="mt-0.5 shrink-0 text-slate-400" />
+          <div>
+            <p>{t("signedInAs", { role: STAFF_ROLE_LABELS[admin.role] })}</p>
+            {action && needs ? (
+              <p>
+                {t(needs === "ADMIN" ? "needsOnly" : "needsOrHigher", { action: codeLabel(te, "staffAction", action), role: STAFF_ROLE_LABELS[needs] })}
+              </p>
+            ) : null}
+            <p>{t("nothingChanged")}</p>
+          </div>
+        </div>
+        {/* The way back first, the help after it. */}
         <Link href={back} className={`${BTN_SECONDARY} mt-4 px-3 py-2 text-sm`}>
           <Icon name="arrow_back" size={16} />
-          Back to the page
+          {t("back")}
         </Link>
+        <div className="mt-4 space-y-1">
+          <HelpLine icon="group">{t("askColleague")}</HelpLine>
+          <HelpLine icon="policy">{t("logged")}</HelpLine>
+          <HelpLine icon="visibility">{t("readAll")}</HelpLine>
+        </div>
       </section>
     </div>
   );

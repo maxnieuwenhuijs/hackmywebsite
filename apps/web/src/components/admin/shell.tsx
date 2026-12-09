@@ -5,33 +5,37 @@ import { usePathname } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { logoutAction } from "@/app/actions/auth";
 import { STAFF_ROLE_LABELS, type StaffRole } from "@/lib/staff-roles";
+import { LanguagePicker } from "@/components/language-picker";
+import { useT } from "@/i18n/client";
 
+// The labels are in messages/*.json under admin.shell.nav.
 const nav = [
-  ["/admin", "Overview", "space_dashboard"],
-  ["/admin/abuse", "Abuse desk", "gpp_maybe"],
-  ["/admin/runs", "Runs", "radar"],
-  ["/admin/customers", "Customers", "group"],
-  ["/admin/verifications", "Verifications", "verified_user"],
-  ["/admin/payments", "Payments", "payments"],
-  ["/admin/costs", "Costs & margin", "savings"],
-  ["/admin/email", "Email", "mail"],
-  ["/admin/workers", "Workers", "precision_manufacturing"],
-  ["/admin/egress", "Egress", "dns"],
-  ["/admin/audit", "Audit", "policy"],
+  ["/admin", "overview", "space_dashboard"],
+  ["/admin/abuse", "abuse", "gpp_maybe"],
+  ["/admin/runs", "runs", "radar"],
+  ["/admin/customers", "customers", "group"],
+  ["/admin/verifications", "verifications", "verified_user"],
+  ["/admin/payments", "payments", "payments"],
+  ["/admin/costs", "costs", "savings"],
+  ["/admin/email", "email", "mail"],
+  ["/admin/workers", "workers", "precision_manufacturing"],
+  ["/admin/egress", "egress", "dns"],
+  ["/admin/audit", "audit", "policy"],
 ] as const;
 
 function SignOut({ dev, compact }: { dev: boolean; compact: boolean }) {
+  const t = useT("admin.shell");
   const button = compact ? (
     <button
       type="submit"
-      aria-label="Sign out"
+      aria-label={t("signOut")}
       className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 hover:border-slate-400"
     >
       <Icon name="logout" size={18} />
     </button>
   ) : (
     <button className="text-xs text-slate-500 hover:text-slate-900" type="submit">
-      Sign out
+      {t("signOut")}
     </button>
   );
   // The dev admin has no account session: its cookie is cleared by its own route.
@@ -68,6 +72,7 @@ export function AdminShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const t = useT("admin.shell");
   return (
     <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:py-10 print:block print:p-0">
       <aside className="lg:w-56 lg:shrink-0 print:hidden">
@@ -84,8 +89,8 @@ export function AdminShell({
             <SignOut dev={dev} compact />
           </div>
         </div>
-        <nav className="mt-6 flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0" aria-label="Operations">
-          {nav.map(([href, label, icon]) => {
+        <nav className="mt-6 flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0" aria-label={t("navLabel")}>
+          {nav.map(([href, key, icon]) => {
             const active = pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`));
             return (
               <Link
@@ -99,18 +104,18 @@ export function AdminShell({
                 }`}
               >
                 <Icon name={icon} size={18} />
-                {label}
+                {t(`nav.${key}`)}
               </Link>
             );
           })}
         </nav>
         <div className="mt-8 hidden border-t border-slate-200 pt-5 lg:block">
-          <p className="text-xs text-slate-500">Signed in as</p>
+          <p className="text-xs text-slate-500">{t("signedInAs")}</p>
           <p className="mt-1 truncate text-sm font-medium text-slate-900">{email}</p>
           <p className="mt-1 text-xs text-slate-500" data-staff-role={role}>
-            {STAFF_ROLE_LABELS[role]} role
+            {t("role", { role: STAFF_ROLE_LABELS[role] })}
           </p>
-          {dev ? <p className="mt-1 text-xs text-slate-500">Local dev session</p> : null}
+          {dev ? <p className="mt-1 text-xs text-slate-500">{t("devSession")}</p> : null}
           <SignOut dev={dev} compact={false} />
         </div>
       </aside>
@@ -119,15 +124,18 @@ export function AdminShell({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 print:hidden">
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <Icon name="lock" size={15} />
-            Staff only. Every action here is written to the audit log.
+            {t("staffOnly")}
           </div>
-          {/* The dev admin has no account, so it has no customer portal to open. */}
-          {dev ? null : (
-            <Link className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900" href="/dashboard">
-              <Icon name="open_in_new" size={15} />
-              Customer view
-            </Link>
-          )}
+          <div className="flex items-center gap-4">
+            {/* The dev admin has no account, so it has no customer portal to open. */}
+            {dev ? null : (
+              <Link className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900" href="/dashboard">
+                <Icon name="open_in_new" size={15} />
+                {t("customerView")}
+              </Link>
+            )}
+            <LanguagePicker />
+          </div>
         </div>
 
         {devFlags.length > 0 ? (
@@ -135,12 +143,14 @@ export function AdminShell({
             data-dev-banner
             className="mt-4 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white px-4 py-3 text-xs leading-5 text-slate-600 print:hidden"
           >
-            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
-            <p>
-              <span className="font-semibold text-slate-900">Development switches are on: </span>
-              <span className="font-mono">{devFlags.join(", ")}</span>. They work on a local address only. Sign-in, payments or
-              verification may be simulated here.
-            </p>
+            <Icon name="construction" size={16} className="mt-0.5 shrink-0 text-amber-600" />
+            <div>
+              <p>
+                <span className="font-semibold text-slate-900">{t("devOn")} </span>
+                <span className="font-mono">{devFlags.join(", ")}</span>
+              </p>
+              <p>{t("devOnText")}</p>
+            </div>
           </div>
         ) : null}
         {ignoredFlags.length > 0 ? (
@@ -148,11 +158,14 @@ export function AdminShell({
             data-dev-banner-ignored
             className="mt-4 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white px-4 py-3 text-xs leading-5 text-slate-600 print:hidden"
           >
-            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
-            <p>
-              <span className="font-semibold text-slate-900">Development switches are set but ignored on this host: </span>
-              <span className="font-mono">{ignoredFlags.join(", ")}</span>. Remove them from the environment.
-            </p>
+            <Icon name="block" size={16} className="mt-0.5 shrink-0 text-slate-400" />
+            <div>
+              <p>
+                <span className="font-semibold text-slate-900">{t("devIgnored")} </span>
+                <span className="font-mono">{ignoredFlags.join(", ")}</span>
+              </p>
+              <p>{t("devIgnoredText")}</p>
+            </div>
           </div>
         ) : null}
 

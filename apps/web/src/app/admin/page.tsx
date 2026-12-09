@@ -5,14 +5,27 @@ import { prisma } from "@/lib/db";
 import { formatEur } from "@/lib/pricing";
 import { WORKER_LIVE_MS, isWorkerLive } from "@/lib/queue";
 import { Icon } from "@/components/icon";
+import { codeLabel } from "@/components/admin/i18n";
 import { CARD, LINK, PageHeader, Stat, StatusChip, TABLE_HEAD, type Tone, humanize, runTone, utc } from "@/components/admin/ui";
+import { getT } from "@/i18n/server";
 
 export const dynamic = "force-dynamic";
 
 type Attention = { key: string; tone: Tone; text: string; href: string; action: string };
 
+const ATTENTION_ICON: Record<Tone, { name: string; colour: string }> = {
+  bad: { name: "error", colour: "text-red-600" },
+  wait: { name: "schedule", colour: "text-amber-600" },
+  busy: { name: "pending", colour: "text-blue-600" },
+  good: { name: "check_circle", colour: "text-emerald-600" },
+  neutral: { name: "info", colour: "text-slate-400" },
+};
+
 export default async function AdminOverviewPage() {
   await requireAdmin();
+  const t = await getT("admin.overview");
+  const tc = await getT("admin.common");
+  const te = await getT("admin.enums");
   const now = new Date();
 
   const [
@@ -60,85 +73,74 @@ export default async function AdminOverviewPage() {
   // The same rule as the Workers page and the customer's queue text (src/lib/queue.ts).
   const liveWorkers = workers.filter((worker) => isWorkerLive(worker, now)).length;
   const liveMinutes = Math.round(WORKER_LIVE_MS / 60_000);
-  const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
   const attention: Attention[] = [];
   if (overdueTickets > 0) {
-    attention.push({ key: "overdue", tone: "bad", text: `${plural(overdueTickets, "abuse notice is", "abuse notices are")} past the deadline.`, href: "/admin/abuse", action: "Open the abuse desk" });
+    attention.push({ key: "overdue", tone: "bad", text: t("attention.overdue", { count: overdueTickets }), href: "/admin/abuse", action: t("go.abuse") });
   }
   if (openTickets - overdueTickets > 0) {
-    attention.push({ key: "tickets", tone: "wait", text: `${plural(openTickets - overdueTickets, "abuse notice is", "abuse notices are")} open.`, href: "/admin/abuse", action: "Open the abuse desk" });
+    attention.push({ key: "tickets", tone: "wait", text: t("attention.tickets", { count: openTickets - overdueTickets }), href: "/admin/abuse", action: t("go.abuse") });
   }
   if (oldHolds > 0) {
     attention.push({
       key: "old-holds",
       tone: "bad",
-      text: `${plural(oldHolds, "hold has", "holds have")} been open for more than ${HOLD_ATTENTION_DAYS} days. The runs under ${oldHolds === 1 ? "it" : "them"} wait and keep their budget reserved.`,
+      text: t("attention.oldHolds", { count: oldHolds, days: HOLD_ATTENTION_DAYS }),
       href: "/admin/abuse/holds",
-      action: "Open the holds",
+      action: t("go.holds"),
     });
   }
   if (openHolds - oldHolds > 0) {
     // With old holds listed above, these are the others: the two lines together count every open hold once.
-    const others = oldHolds > 0 ? "other " : "";
     attention.push({
       key: "holds",
       tone: "wait",
-      text: `${plural(openHolds - oldHolds, `${others}hold is`, `${others}holds are`)} waiting for a decision. Held runs do not start.`,
+      text: t(oldHolds > 0 ? "attention.otherHolds" : "attention.holds", { count: openHolds - oldHolds }),
       href: "/admin/abuse/holds",
-      action: "Open the holds",
+      action: t("go.holds"),
     });
   }
   if (waitingReviews > 0) {
-    attention.push({
-      key: "reviews",
-      tone: "wait",
-      text: `${plural(waitingReviews, "Deep test waits", "Deep tests wait")} for an expert review. ${waitingReviews === 1 ? "Its report goes" : "Their reports go"} to the customer only when someone with the Ops or Admin role releases ${waitingReviews === 1 ? "it" : "them"}.`,
-      href: "/admin/runs?review=waiting",
-      action: "Open the reviews",
-    });
+    attention.push({ key: "reviews", tone: "wait", text: t("attention.reviews", { count: waitingReviews }), href: "/admin/runs?review=waiting", action: t("go.reviews") });
   }
   if (stalledRuns > 0) {
-    attention.push({ key: "stalled", tone: "bad", text: `${plural(stalledRuns, "active run has", "active runs have")} not heard from the worker since the lease ran out.`, href: "/admin/runs", action: "See the runs" });
+    attention.push({ key: "stalled", tone: "bad", text: t("attention.stalled", { count: stalledRuns }), href: "/admin/runs", action: t("go.runs") });
   }
   if (queued > 0 && liveWorkers === 0) {
-    attention.push({ key: "workers", tone: "bad", text: `${plural(queued, "run is", "runs are")} queued and no worker has reported in the last ${liveMinutes} minutes.`, href: "/admin/workers", action: "See the workers" });
+    attention.push({ key: "workers", tone: "bad", text: t("attention.workers", { count: queued, minutes: liveMinutes }), href: "/admin/workers", action: t("go.workers") });
   }
   if (failedMail > 0) {
-    attention.push({ key: "mail", tone: "wait", text: `${plural(failedMail, "email", "emails")} could not be delivered.`, href: "/admin/email", action: "Open the outbox" });
+    attention.push({ key: "mail", tone: "wait", text: t("attention.mail", { count: failedMail }), href: "/admin/email", action: t("go.mail") });
   }
   if (quarantinedPools + quarantinedIps > 0) {
     attention.push({
       key: "egress",
       tone: "neutral",
-      text: `${plural(quarantinedPools, "range", "ranges")} and ${plural(quarantinedIps, "address", "addresses")} are quarantined.`,
+      text: t("attention.egress", { pools: quarantinedPools, ips: quarantinedIps }),
       href: "/admin/egress",
-      action: "Open egress",
+      action: t("go.egress"),
     });
   }
 
   return (
     <div>
-      <PageHeader eyebrow="Operations" title="What needs you now." lead="Open notices, stuck runs and failed mail come first. The numbers below are the whole service at a glance." />
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
 
-      <section className={`mt-6 ${CARD}`} aria-label="Needs attention">
+      <section className={`mt-6 ${CARD}`} aria-label={t("attention.heading")}>
         <div className="border-b border-slate-200 px-5 py-4">
-          <h2 className="text-sm font-semibold text-slate-900">Needs attention</h2>
+          <h2 className="text-sm font-semibold text-slate-900">{t("attention.heading")}</h2>
         </div>
         {attention.length === 0 ? (
           <p className="flex items-center gap-3 px-5 py-6 text-sm text-slate-700">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            Nothing is waiting for staff.
+            <Icon name="check_circle" size={18} className="shrink-0 text-emerald-600" />
+            <span>{t("attention.none")}</span>
           </p>
         ) : (
           <ul className="divide-y divide-slate-100">
             {attention.map((item) => (
               <li key={item.key} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-sm" data-attention={item.key}>
                 <span className="flex items-start gap-3 text-slate-700">
-                  <span
-                    className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${item.tone === "bad" ? "bg-red-500" : item.tone === "wait" ? "bg-amber-500" : "bg-slate-300"}`}
-                    aria-hidden="true"
-                  />
+                  <Icon name={ATTENTION_ICON[item.tone].name} size={18} className={`shrink-0 ${ATTENTION_ICON[item.tone].colour}`} />
                   {item.text}
                 </span>
                 <Link className={`${LINK} shrink-0 text-sm`} href={item.href}>
@@ -151,35 +153,56 @@ export default async function AdminOverviewPage() {
       </section>
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Accounts" value={customers.toLocaleString("en-GB")} note="Customers and staff" href="/admin/customers" icon="group" />
-        <Stat label="Payments" value={formatEur(paid._sum.amountCents || 0)} note={`${paid._count} payment${paid._count === 1 ? "" : "s"}, before refunds`} href="/admin/payments" icon="payments" />
-        <Stat label="Runs" value={`${running} running`} note={`${queued} queued, ${liveWorkers} worker${liveWorkers === 1 ? "" : "s"} reporting`} href="/admin/runs" icon="radar" />
-        <Stat label="Verified domains" value={verifiedDomains.toLocaleString("en-GB")} note="With a valid ownership proof" href="/admin/verifications" icon="verified_user" />
+        <Stat id="Accounts" label={t("stats.accounts")} value={customers.toLocaleString("en-GB")} note={t("stats.accountsNote")} href="/admin/customers" icon="group" />
+        <Stat
+          id="Payments"
+          label={t("stats.payments")}
+          value={formatEur(paid._sum.amountCents || 0)}
+          note={t("stats.paymentsNote", { count: paid._count })}
+          href="/admin/payments"
+          icon="payments"
+        />
+        <Stat
+          id="Runs"
+          label={t("stats.runs")}
+          value={t("stats.running", { count: running })}
+          note={t("stats.runsNote", { queued, workers: liveWorkers })}
+          href="/admin/runs"
+          icon="radar"
+        />
+        <Stat
+          id="Verified domains"
+          label={t("stats.domains")}
+          value={verifiedDomains.toLocaleString("en-GB")}
+          note={t("stats.domainsNote")}
+          href="/admin/verifications"
+          icon="verified_user"
+        />
       </section>
 
       <section className={`mt-6 overflow-hidden ${CARD}`}>
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Latest runs</h2>
-            <p className="mt-1 text-xs text-slate-500">The eight most recent, across all customers.</p>
+            <h2 className="text-sm font-semibold text-slate-900">{t("latest.heading")}</h2>
+            <p className="mt-1 text-xs text-slate-500">{t("latest.text")}</p>
           </div>
           <Link className={`${LINK} text-sm`} href="/admin/runs">
-            All runs
+            {t("latest.all")}
           </Link>
         </div>
         {recent.length === 0 ? (
-          <p className="px-5 py-8 text-sm text-slate-500">No run yet.</p>
+          <p className="px-5 py-8 text-sm text-slate-500">{t("latest.none")}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className={TABLE_HEAD}>
                 <tr>
-                  <th className="px-5 py-3">Customer</th>
-                  <th className="px-5 py-3">Target</th>
-                  <th className="px-5 py-3">Tier</th>
-                  <th className="px-5 py-3">Budget</th>
-                  <th className="px-5 py-3">Created</th>
-                  <th className="px-5 py-3">Status</th>
+                  <th className="px-5 py-3">{t("latest.customer")}</th>
+                  <th className="px-5 py-3">{t("latest.target")}</th>
+                  <th className="px-5 py-3">{t("latest.tier")}</th>
+                  <th className="px-5 py-3">{t("latest.budget")}</th>
+                  <th className="px-5 py-3">{t("latest.created")}</th>
+                  <th className="px-5 py-3">{t("latest.status")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -187,15 +210,16 @@ export default async function AdminOverviewPage() {
                   <tr key={run.id} className="hover:bg-slate-50">
                     <td className="px-5 py-3">
                       <Link className="text-slate-900 hover:text-blue-700" href={`/admin/customers/${run.user.id}`}>
-                        {run.user.email || "no address"}
+                        {run.user.email || tc("noAddress")}
                       </Link>
                     </td>
                     <td className="px-5 py-3 font-medium text-slate-900">{run.host}</td>
+                    {/* Package names stay names in every language. */}
                     <td className="px-5 py-3 text-slate-700">{humanize(run.tier)}</td>
                     <td className="px-5 py-3 text-slate-700">{formatEur(run.customerBudgetCents)}</td>
-                    <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-500">{utc(run.createdAt)}</td>
+                    <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-500">{utc(run.createdAt, tc("notSet"))}</td>
                     <td className="px-5 py-3">
-                      <StatusChip tone={runTone(run.status)}>{humanize(run.status)}</StatusChip>
+                      <StatusChip tone={runTone(run.status)}>{codeLabel(te, "runStatus", run.status)}</StatusChip>
                     </td>
                   </tr>
                 ))}
@@ -208,18 +232,18 @@ export default async function AdminOverviewPage() {
       <section className="mt-6 grid gap-3 sm:grid-cols-3">
         {(
           [
-            ["/admin/abuse/new", "edit_note", "Log an abuse notice", "The clock starts when the notice arrives."],
-            ["/admin/customers", "person_search", "Find a customer", "By email, domain or run id."],
-            ["/admin/audit", "policy", "Audit log", "Who did what, and when."],
+            ["/admin/abuse/new", "edit_note", "logNotice"],
+            ["/admin/customers", "person_search", "findCustomer"],
+            ["/admin/audit", "policy", "audit"],
           ] as const
-        ).map(([href, icon, title, text]) => (
+        ).map(([href, icon, key]) => (
           <Link key={href} href={href} className={`${CARD} flex items-start gap-3 p-4 transition hover:border-slate-400`}>
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-slate-200 text-blue-700">
               <Icon name={icon} size={17} />
             </span>
             <span>
-              <span className="block text-sm font-medium text-slate-900">{title}</span>
-              <span className="mt-0.5 block text-xs leading-5 text-slate-500">{text}</span>
+              <span className="block text-sm font-medium text-slate-900">{t(`shortcuts.${key}.title`)}</span>
+              <span className="mt-0.5 block text-xs leading-5 text-slate-500">{t(`shortcuts.${key}.text`)}</span>
             </span>
           </Link>
         ))}
