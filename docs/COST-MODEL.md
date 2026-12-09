@@ -74,6 +74,20 @@ The worker reports an optional AI block in its progress and complete calls (see 
 - The current scan adapter is still a stand-in, so existing/demo runs have no token data. Until the real adapter
   reports the block above, the page honestly shows "not reported" for those rows.
 
+## Benchmark 2026-12-09: keep Flash as the default
+
+A controlled run against `reislastminute.nl` (owner-authorized), same scope and roster, compared Flash
+and Ultra. Flash ($8) produced **43 confirmed findings** for **$6.19** (about $0.14 per confirmed
+finding). Ultra produced **no completed reports**: at $8 every agent failed `no-report`; even at $50
+(about 6.25× the tokens) all eight agents exhausted their per-agent slice before writing the final
+JSON. The detailed numbers and the reason are in
+[`ORCA-BENCHMARK-2026-12-09.md`](ORCA-BENCHMARK-2026-12-09.md).
+
+Consequence: **do not switch the default to Ultra yet and do not change the public prices based on
+this benchmark.** A premium Ultra offer at 6.25× the price would sell a run that currently cannot
+finish. Fix the agent output contract and per-agent slice budgeting first, then rerun the equal-token
+arm.
+
 ## How to use it for a price change
 
 1. Let enough real runs report tokens (or use the calculator with measured token counts from a test run).

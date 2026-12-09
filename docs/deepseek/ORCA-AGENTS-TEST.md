@@ -123,6 +123,8 @@ export DSH_LLM_PROVIDER=orca
 
 Het profiel zet het standaardmodel op **`orca/orcacyber-flash-1.0`**. Daarmee is een succesvolle run het bewijs dat de OrcaRouter-route werkt: de DeepSeek-API kent dit model niet.
 
+Wil je in plaats daarvan **Ultra** testen: kopieer het profiel, vervang de laatste regel `model: orca/orcacyber-flash-1.0` door `model: orca/orcacyber-ultra-1.0` en verwijder de regel `reasoningEffort: high` (Ultra ondersteunt die niet; DSH weigert de run anders). De benchmark van 2026-12-09 liet zien dat Ultra in deze pipeline nog geen afgeronde rapporten oplevert; Flash blijft voorlopig de standaard. Zie [`../ORCA-BENCHMARK-2026-12-09.md`](../ORCA-BENCHMARK-2026-12-09.md).
+
 ## 4. Smoke-test: praten de agents via Orca?
 
 ```bash

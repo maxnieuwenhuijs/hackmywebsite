@@ -1,0 +1,17 @@
+{
+  "model": "orca/orcacyber-flash-1.0",
+  "currency": "USD",
+  "ratesPerMillion": {
+    "input": 0.8,
+    "output": 1.6,
+    "cacheRead": 0.15
+  },
+  "note": "OrcaRouter Flash list prices used before Ultra. Kept for the benchmark comparison (DSH_PRICING_FILE) and for existing runs.",
+  "measured": {
+    "note": "Same calibration as pricing.json.",
+    "calibrationRunSteps": 9,
+    "calibrationRunUsd": 0.102,
+    "usdPerStep": 0.0113
+  },
+  "presets": []
+}

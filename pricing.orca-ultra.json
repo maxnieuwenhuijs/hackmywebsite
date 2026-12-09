@@ -1,0 +1,17 @@
+{
+  "model": "orca/orcacyber-ultra-1.0",
+  "currency": "USD",
+  "ratesPerMillion": {
+    "input": 5.0,
+    "output": 10.0,
+    "cacheRead": 5.0
+  },
+  "note": "OrcaRouter Ultra list prices (2026-12-09): $5 input, $10 output per 1M. No separate cache-read price is published; the cache-read rate is set to the input rate so the budget meter never underestimates. Used by the OrcaRouter benchmark arms (DSH_PRICING_FILE).",
+  "measured": {
+    "note": "Not measured yet; the benchmark calibrates cost per step.",
+    "calibrationRunSteps": 0,
+    "calibrationRunUsd": 0,
+    "usdPerStep": 0
+  },
+  "presets": []
+}
