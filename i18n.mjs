@@ -91,7 +91,7 @@ const P = {
   'Scan': { en: 'Scan', de: 'Scan', fr: 'Scan', es: 'Escaneo', pt: 'Análise', it: 'Scansione', zh: '扫描' },
   'Datum': { en: 'Date', de: 'Datum', fr: 'Date', es: 'Fecha', pt: 'Data', it: 'Data', zh: '日期' },
   'Doel': { en: 'Target', de: 'Ziel', fr: 'Cible', es: 'Objetivo', pt: 'Alvo', it: 'Obiettivo', zh: '目标' },
-  'Kosten van de scan': { en: 'Cost of the scan', de: 'Kosten des Scans', fr: 'Coût du scan', es: 'Coste del escaneo', pt: 'Custo da análise', it: 'Costo della scansione', zh: '扫描成本' },
+  'Budget gebruikt': { en: 'Budget used', de: 'Budget verbraucht', fr: 'Budget utilisé', es: 'Presupuesto usado', pt: 'Orçamento usado', it: 'Budget usato', zh: '已用预算' },
   'Volgende stap': { en: 'Next step', de: 'Nächster Schritt', fr: 'Étape suivante', es: 'Siguiente paso', pt: 'Próximo passo', it: 'Prossimo passo', zh: '下一步' },
   'Naar het stappenplan': { en: 'Go to the action plan', de: 'Zum Maßnahmenplan', fr: 'Aller au plan d’action', es: 'Ir al plan de acción', pt: 'Ir para o plano de ação', it: 'Vai al piano d’azione', zh: '前往行动清单' },
   'Bewaar als PDF': { en: 'Save as PDF', de: 'Als PDF speichern', fr: 'Enregistrer en PDF', es: 'Guardar como PDF', pt: 'Guardar como PDF', it: 'Salva come PDF', zh: '保存为 PDF' },
@@ -172,7 +172,6 @@ const EXTRA_P = {
   'Over dit rapport': { en: 'About this report', de: 'Über diesen Bericht' },
   'Werkwijze, privacy en gegevens van de scan': { en: 'Method, privacy and scan details', de: 'Methode, Datenschutz und Scandaten' },
   'Gemaakt met': { en: 'Made with', de: 'Erstellt mit' },
-  'Kosten van de scan': { en: 'Cost of the scan', de: 'Kosten des Scans' },
   'De schade volgt uit de ernst van het punt. Het gemak van misbruik volgt uit het soort probleem en of er inloggegevens nodig waren. Dit zijn inschattingen op basis van het bewijs. Een': {
     en: 'Damage follows from the severity of the issue. Ease of abuse follows from the type of problem and whether credentials were required. These are estimates based on the evidence. A',
     de: 'Der Schaden folgt aus der Schwere des Punktes. Die Leichtigkeit des Missbrauchs folgt aus der Art des Problems und ob Zugangsdaten nötig waren. Das sind Einschätzungen auf Basis der Beweise. Ein',

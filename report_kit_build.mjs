@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { translateHtml, langByCode } from './i18n.mjs';
 import { translateJson } from './translate-json.mjs';
+import { EXTRA_STEP, PACKAGE_HEADLINE, titleWithoutAmount, withoutAmounts, withoutCostNotes, withoutScanCosts } from './no-amounts.mjs';
 
 const HERE = import.meta.dirname;
 const dir = process.argv[2];
@@ -126,16 +127,18 @@ const ADVICE_COPY = {
 };
 const adviceCopy = ADVICE_COPY[LANG] || ADVICE_COPY.en;
 const LOCALE = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', pt: 'pt-PT', it: 'it-IT', zh: 'zh-CN' }[LANG] || 'en-GB';
-const BUDGET_COPY = {
-  nl: { between: 'van', limitTitle: 'Budgetplafond bereikt', limitText: (amounts) => `De run stopte op het budgetplafond (${amounts}). Niet alle paden en combinaties zijn getest; een volgende run kan de rest afdekken.`, notice: (amounts) => `De scan stopte na ${amounts}. De bevindingen hieronder zijn bevestigd, maar de dekking is niet compleet: niet elk pad en elke combinatie is getest.` },
-  en: { between: 'of', limitTitle: 'Budget limit reached', limitText: (amounts) => `The run stopped at the budget limit (${amounts}). Not every path and combination was tested; a later run can cover the rest.`, notice: (amounts) => `The scan stopped after ${amounts}. The findings below are confirmed, but coverage is incomplete: not every path and combination was tested.` },
-  de: { between: 'von', limitTitle: 'Budgetlimit erreicht', limitText: (amounts) => `Der Lauf endete am Budgetlimit (${amounts}). Nicht jeder Pfad und jede Kombination wurde getestet; ein späterer Lauf kann den Rest abdecken.`, notice: (amounts) => `Der Scan endete nach ${amounts}. Die Befunde unten sind bestätigt, aber die Abdeckung ist unvollständig: Nicht jeder Pfad und jede Kombination wurde getestet.` },
-}[LANG] || {
-  between: 'of',
+// The report shows the share of the budget that was used, never an amount (no-amounts.mjs).
+// `share` is a formatted percentage such as "64%", or empty when the scan has no budget.
+const BUDGET_COPY_EN = {
   limitTitle: 'Budget limit reached',
-  limitText: (amounts) => `The run stopped at the budget limit (${amounts}). Not every path and combination was tested; a later run can cover the rest.`,
-  notice: (amounts) => `The scan stopped after ${amounts}. The findings below are confirmed, but coverage is incomplete: not every path and combination was tested.`,
+  limitText: (share) => `The run stopped at the budget limit${share ? ` (${share} of the budget used)` : ''}. Not every path and combination was tested; a later run can cover the rest.`,
+  notice: (share) => `The scan stopped ${share ? `after using ${share} of the budget` : 'at the budget limit'}. The findings below are confirmed, but coverage is incomplete: not every path and combination was tested.`,
 };
+const BUDGET_COPY = {
+  nl: { limitTitle: 'Budgetplafond bereikt', limitText: (share) => `De run stopte op het budgetplafond${share ? ` (${share} van het budget gebruikt)` : ''}. Niet alle paden en combinaties zijn getest; een volgende run kan de rest afdekken.`, notice: (share) => `De scan stopte ${share ? `nadat ${share} van het budget was gebruikt` : 'op het budgetplafond'}. De bevindingen hieronder zijn bevestigd, maar de dekking is niet compleet: niet elk pad en elke combinatie is getest.` },
+  en: BUDGET_COPY_EN,
+  de: { limitTitle: 'Budgetlimit erreicht', limitText: (share) => `Der Lauf endete am Budgetlimit${share ? ` (${share} des Budgets verbraucht)` : ''}. Nicht jeder Pfad und jede Kombination wurde getestet; ein späterer Lauf kann den Rest abdecken.`, notice: (share) => `Der Scan endete, ${share ? `nachdem ${share} des Budgets verbraucht waren` : 'als das Budgetlimit erreicht war'}. Die Befunde unten sind bestätigt, aber die Abdeckung ist unvollständig: Nicht jeder Pfad und jede Kombination wurde getestet.` },
+}[LANG] || BUDGET_COPY_EN;
 const TIME_BETWEEN = { nl: 'tot', en: 'to', de: 'bis', fr: 'à', es: 'a', pt: 'a', it: 'a', zh: '至' }[LANG] || 'to';
 const NOSCRIPT_MAP = {
   nl: 'De kaart heeft JavaScript nodig. Alle punten staan ook bij de bevindingen.',
@@ -172,9 +175,9 @@ const mask = (s) => String(s || '')
 
 // Report copy is rendered with esc(), not through mask(). Mask the content object once
 // at load so an unearned HMW flag, a secret or an address can never leak through the
-// writer output either.
+// writer output either. A sentence about what the scan cost, or a token count, goes too.
 const maskDeep = (value) => {
-  if (typeof value === 'string') return mask(value);
+  if (typeof value === 'string') return withoutScanCosts(mask(value));
   if (Array.isArray(value)) return value.map(maskDeep);
   if (value && typeof value === 'object') {
     for (const key of Object.keys(value)) value[key] = maskDeep(value[key]);
@@ -400,13 +403,18 @@ const planHtml = phase(1, 'Vandaag', 'Kritiek en hoog', p.vandaag) + phase(2, 'D
 const goodHtml = (c.good || []).map((g) => `<li><svg class="i i--sm" aria-hidden="true"><use href="#i-check"/></svg><div><b>${esc(g.title)}</b><span>${esc(g.text)}</span>${g.proof ? `<code>${esc(textOf(g.proof))}</code>` : ''}</div></li>`).join('\n              ');
 const budgetExhausted = scan.status === 'BUDGET_EXHAUSTED'
   || (Number(scan.budgetUsd) > 0 && Number(scan.spentUsd || 0) / Number(scan.budgetUsd) >= 0.97);
-const budgetAmounts = `$${Number(scan.spentUsd || 0).toFixed(2)} ${BUDGET_COPY.between} $${Number(scan.budgetUsd || 0).toFixed(2)}`;
+const budgetShare = (() => {
+  const budget = Number(scan.budgetUsd) || 0;
+  if (budget <= 0) return '';
+  const used = Math.min(1, Math.max(0, (Number(scan.spentUsd) || 0) / budget));
+  return new Intl.NumberFormat(LOCALE, { style: 'percent', maximumFractionDigits: 0 }).format(used);
+})();
 const budgetLimitHtml = budgetExhausted
-  ? `<li><svg class="i i--sm" aria-hidden="true"><use href="#i-help"/></svg><div><b>${esc(BUDGET_COPY.limitTitle)}</b><span>${esc(BUDGET_COPY.limitText(budgetAmounts))}</span></div></li>`
+  ? `<li><svg class="i i--sm" aria-hidden="true"><use href="#i-help"/></svg><div><b>${esc(BUDGET_COPY.limitTitle)}</b><span>${esc(BUDGET_COPY.limitText(budgetShare))}</span></div></li>`
   : '';
 const limitsHtml = (c.limits || []).map((l) => `<li><svg class="i i--sm" aria-hidden="true"><use href="#i-help"/></svg><div><b>${esc(l.title)}</b><span>${esc(l.text)}</span></div></li>`).join('\n              ') + budgetLimitHtml;
 const budgetNotice = budgetExhausted
-  ? `<div style="border:1px solid #F59E0B;background:#FFFBEB;padding:16px 20px;margin:0 0 24px;border-radius:2px;font-size:14px;line-height:1.65;color:#78350F"><b>${esc(BUDGET_COPY.limitTitle)}.</b> ${esc(BUDGET_COPY.notice(budgetAmounts))}</div>`
+  ? `<div style="border:1px solid #F59E0B;background:#FFFBEB;padding:16px 20px;margin:0 0 24px;border-radius:2px;font-size:14px;line-height:1.65;color:#78350F"><b>${esc(BUDGET_COPY.limitTitle)}.</b> ${esc(BUDGET_COPY.notice(budgetShare))}</div>`
   : '';
 const glossHtml = glossary.map((g) => `<div id="woord-${g.id}"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('\n              ');
 
@@ -577,10 +585,11 @@ function agentVisual(agent) {
 let dossierEntries = dossierFile  .filter((entry) => entry && entry.text)
   .map((entry) => ({
     from: entry.from || entry.agent || 'agent',
-    text: String(entry.text || '')
+    // agents know their budget slice in dollars: a note about money or tokens is not for the customer
+    text: withoutCostNotes(String(entry.text || '')
       .replace(/HMW\{[^}]+\}/g, '[testflag]')
       .replace(/\s+/g, ' ')
-      .trim()
+      .trim())
       .slice(0, 400),
     source: entry.source === 'final' ? 'dossier' : (entry.source || 'dossier'),
   }))
@@ -723,27 +732,39 @@ const evidenceSection = flagRows.length ? `
   </section>
 ` : '';
 
-const adviceSection = advice ? `
+// The advice never shows an amount. Advice files from before December 2026 carry a dollar
+// figure in the headline and sometimes in the text: those sentences are left out, and a
+// headline or title with nothing left falls back to a generic one. extraBudgetUsd stays
+// in the file for staff and is not printed.
+const adviceText = advice ? {
+  headline: withoutAmounts(advice.headline) || PACKAGE_HEADLINE[LANG] || PACKAGE_HEADLINE.en,
+  summary: withoutAmounts(advice.summary),
+  limits: withoutAmounts(advice.limits) || adviceCopy.limits,
+  items: (Array.isArray(advice.items) ? advice.items : []).map((item, index) => ({
+    title: titleWithoutAmount(item?.title) || `${EXTRA_STEP[LANG] || EXTRA_STEP.en} ${index + 1}`,
+    what: withoutAmounts(item?.what),
+    why: withoutAmounts(item?.why),
+    expected: withoutAmounts(item?.expected),
+  })),
+} : null;
+const adviceSection = adviceText ? `
   <section class="section" id="advies" aria-labelledby="advies-titel" style="padding-top:0">
     <div class="wrap">
       <div data-reveal style="border:1px solid #DCE3EC;border-left:4px solid #0056D2;background:#F8FAFC;padding:26px 28px">
         <p class="eyebrow" style="color:#0056D2">${esc(adviceCopy.eyebrow)}</p>
         <h2 id="advies-titel" style="margin:8px 0 10px;font-size:26px;line-height:1.2">${esc(adviceCopy.title)}</h2>
-        <p style="margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.4">${esc(advice.headline || '')}</p>
-        <p style="margin:0 0 18px;line-height:1.7">${esc(advice.summary || '')}</p>
+        <p style="margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.4">${esc(adviceText.headline)}</p>
+        ${adviceText.summary ? `<p style="margin:0 0 18px;line-height:1.7">${esc(adviceText.summary)}</p>` : ''}
         <div style="display:grid;gap:12px">
-          ${(advice.items || []).map((item) => `
+          ${adviceText.items.map((item) => `
           <article style="border:1px solid #DCE3EC;background:#FFFFFF;padding:16px 18px">
-            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
-              <h3 style="margin:0;font-size:17px;line-height:1.35">${esc(item.title || '')}</h3>
-              <span style="font:600 12px/1 var(--mono);color:#0056D2;white-space:nowrap">+ $${Number(item.extraBudgetUsd || 0).toFixed(0)}</span>
-            </div>
-            <p style="margin:8px 0 0;line-height:1.65">${esc(item.what || '')}</p>
+            <h3 style="margin:0;font-size:17px;line-height:1.35">${esc(item.title)}</h3>
+            ${item.what ? `<p style="margin:8px 0 0;line-height:1.65">${esc(item.what)}</p>` : ''}
             ${item.why ? `<p style="margin:6px 0 0;color:#526173;font-size:13px;line-height:1.6">${esc(adviceCopy.why)}: ${esc(item.why)}</p>` : ''}
             ${item.expected ? `<p style="margin:6px 0 0;color:#526173;font-size:13px;line-height:1.6">${esc(adviceCopy.expected)}: ${esc(item.expected)}</p>` : ''}
           </article>`).join('')}
         </div>
-        <p style="margin:16px 0 0;color:#526173;font-size:13px;line-height:1.65">${esc(advice.limits || adviceCopy.limits)}</p>
+        <p style="margin:16px 0 0;color:#526173;font-size:13px;line-height:1.65">${esc(adviceText.limits)}</p>
         <p style="margin:16px 0 0;padding-top:14px;border-top:1px solid #DCE3EC;font-size:14px;line-height:1.65"><strong>${esc(adviceCopy.runAgain)}</strong> ${esc(adviceCopy.runText)}</p>
         <p style="margin:10px 0 0;color:#7A8797;font-size:11px;line-height:1.5">${esc(adviceCopy.generated)}${advice.model ? `${esc(adviceCopy.with)}${esc(advice.model)}` : ''}${advice.previousScanId ? `${esc(adviceCopy.context)}${esc(advice.previousScanId)}` : ''}.</p>
       </div>
@@ -1020,7 +1041,7 @@ ${evidenceSection}
               <dt>Scan</dt><dd><code>${esc(scan.id)}</code></dd>
               <dt>Datum</dt><dd>${esc(started)}${ended ? ` ${esc(TIME_BETWEEN)} ${esc(ended)}` : ''}</dd>
               <dt>Doel</dt><dd>${esc(scan.url || '')}</dd>
-              <dt>Kosten van de scan</dt><dd>$${Number(scan.spentUsd || 0).toFixed(2)} ${esc(BUDGET_COPY.between)} $${Number(scan.budgetUsd || 0).toFixed(2)}</dd>
+              ${budgetShare ? `<dt>Budget gebruikt</dt><dd>${esc(budgetShare)}</dd>` : ''}
             </dl>
           </div>
         </details>

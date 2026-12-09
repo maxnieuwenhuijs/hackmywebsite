@@ -104,6 +104,7 @@ De **titel** is een uitkomst in gewone taal ("De verzendlijst van je nieuwsbrief
 
 - **Maskeer persoonsgegevens** in het bewijs: `es***@live.nl`, `J*** de V***`, `***` voor adressen. Laat aantallen staan ("30 unieke e-mailadressen").
 - Geen wachtwoorden, tokens, sessiecookies of API-sleutels in het rapport, ook niet gedeeltelijk.
+- Geen bedragen voor de scan: niet wat de scan of een groter pakket kost, geen budget in dollars of punten, geen aantallen tokens. Het rapport toont alleen welk deel van het budget is gebruikt ("Budget gebruikt: 64%"). Een prijs of factuur van de geteste site mag wel, als bewijs. `no-amounts.mjs` haalt zinnen met een bedrag uit het advies en de agentnotities.
 - Het rapport is vertrouwelijk: `noindex` blijft staan en het hoort niet op een openbare plek.
 
 ## Technische haken (voor wie de HTML bouwt)
@@ -162,6 +163,8 @@ Harde regels:
   data-term met een uitleg in de woordenlijst.
 - Verzin niets. Staat iets niet in de bronnen, laat het dan weg.
   Vermoedelijke punten noem je eerlijk vermoedelijk.
+- Noem nooit wat de scan of een pakket kost: geen bedragen, punten of
+  aantallen tokens van de scan.
 - Voeg geen secties, kaarten of grafieken toe die niet in voorbeeld.html
   staan. Minder is meer.
 
@@ -172,6 +175,7 @@ Geef daarna een lijst van wat je hebt samengevoegd of weggelaten, en waarom.
 
 - [ ] Geen em dash: `grep -c "â€”" rapport.html` geeft 0.
 - [ ] Geen volledige e-mailadressen, namen of adressen in het bewijs, alleen gemaskeerde.
+- [ ] Geen bedrag voor de scan of een pakket: geen dollars, geen punten, geen tokens.
 - [ ] Elke `data-term` heeft een `id="woord-..."` in de woordenlijst.
 - [ ] De aantallen kloppen: kop, cijfers, ernstbalk, filters, "Alle N bevindingen" en het stappenplan.
 - [ ] Elke `.ref` en elke `data-open` wijst naar een bestaand punt.

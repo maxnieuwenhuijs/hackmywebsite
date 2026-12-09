@@ -6,6 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { priorPayload } from "./handoff.mjs";
 import { langByCode } from "./i18n.mjs";
+import { EXTRA_STEP, PACKAGE_HEADLINE, titleWithoutAmount, withoutAmounts } from "./no-amounts.mjs";
 import { translateJson } from "./translate-json.mjs";
 
 const dir = process.argv[2];
@@ -49,6 +50,8 @@ const scan = readJson(path.join(dir, "scan.json"), null);
 const data = readJson(path.join(dir, "findings.json"), { findings: [] });
 if (!scan) { console.error("scan.json is missing"); process.exit(2); }
 
+// extraBudgetUsd is for staff and the next run only: no text field names an amount
+// (no-amounts.mjs), and the report does not print it.
 function fallbackAdvice(reason) {
   const budget = Number(scan.budgetUsd || 0);
   const extra = Math.max(25, Math.round(budget * 0.5));
@@ -58,7 +61,7 @@ function fallbackAdvice(reason) {
       model: "heuristic",
       generatedAt: new Date().toISOString(),
       reason,
-      headline: `About $${extra} extra would cover the largest blind spots`,
+      headline: PACKAGE_HEADLINE.en,
       summary: "This run stopped at the budget limit. More budget buys coverage and verification, not a guarantee of new findings.",
       confidence: "medium",
       items: [
@@ -74,7 +77,7 @@ function fallbackAdvice(reason) {
     model: "heuristic",
     generatedAt: new Date().toISOString(),
     reason,
-    headline: `Met ongeveer $${extra} extra kunnen we de grootste blinde vlekken afdekken`,
+    headline: PACKAGE_HEADLINE.nl,
     summary: "Deze run is gestopt door het budget. Meer budget koopt extra dekking en verificatie, geen garantie op nieuwe kwetsbaarheden.",
     confidence: "middel",
     items: [
@@ -130,8 +133,8 @@ De eigenaar is geen beveiligingsexpert. Schrijf in het ${LANG_INFO.ai.toUpperCas
 Deze run:
 - scan: ${scan.id}
 - modus: ${scan.mode || "pentest"}
-- budget: $${Number(scan.budgetUsd || 0).toFixed(2)}
-- uitgegeven: $${Number(scan.spentUsd || 0).toFixed(2)}
+- budget (alleen intern, nooit noemen): $${Number(scan.budgetUsd || 0).toFixed(2)}
+- uitgegeven (alleen intern, nooit noemen): $${Number(scan.spentUsd || 0).toFixed(2)}
 - status: ${scan.status}
 - stappen: ${scan.steps || 0}
 - doel/dekking: ${JSON.stringify(scan.goal || {})}
@@ -147,7 +150,7 @@ ${priorText}
 
 Schrijf alleen geldige JSON in deze vorm:
 {
-  "headline": "max 12 woorden, concreet",
+  "headline": "max 12 woorden, concreet, zonder bedrag",
   "summary": "2 tot 3 korte zinnen",
   "confidence": "hoog|middel|laag",
   "items": [
@@ -169,7 +172,8 @@ Regels:
 - Noem geen tokens, wachtwoorden, persoonsgegevens of klantgegevens.
 - Als een punt al bevestigd is, stel dan verificatie of impactmeting voor, niet opnieuw zoeken.
 - Als de vorige run iets al heeft getest, stel dan iets anders voor.
-- extraBudgetUsd is een realistische extra opdracht, geen exacte prijs.
+- extraBudgetUsd is een realistische extra opdracht, geen exacte prijs. Het getal is alleen voor intern gebruik.
+- Noem in headline, summary, items en limits nooit een bedrag, prijs, valuta (zoals $, €, dollar of euro), punten of credits, en geen tokens of kosten van de scan. Ook niet als de vorige run of het vorige advies dat wel deed. Schrijf "een groter pakket" of "meer budget", zonder getal.
 - Geen markdown, geen codeblokken, alleen JSON.`;
 
 async function runModel() {
@@ -181,7 +185,7 @@ async function runModel() {
     body: JSON.stringify({
       model: MODEL,
       messages: [
-        { role: "system", content: `You are a senior penetration-test lead. Write every user-facing string in ${LANG_INFO.ai}. Return only valid JSON. Never invent findings. Never include secrets or personal data.` },
+        { role: "system", content: `You are a senior penetration-test lead. Write every user-facing string in ${LANG_INFO.ai}. Return only valid JSON. Never invent findings. Never include secrets or personal data. Never name an amount, a price, a currency, points or credits in any text field.` },
         { role: "user", content: prompt },
       ],
       response_format: { type: "json_object" },
@@ -265,6 +269,19 @@ if (LANG !== "nl" && LANG !== "en") {
     }
   }
 }
+
+// Last check before the file is written: no text the customer reads names an amount, also when
+// the model ignored the prompt. A sentence with an amount is left out (no-amounts.mjs).
+advice.headline = withoutAmounts(advice.headline) || PACKAGE_HEADLINE[LANG] || PACKAGE_HEADLINE.en;
+advice.summary = withoutAmounts(advice.summary);
+advice.limits = withoutAmounts(advice.limits);
+advice.items = advice.items.map((item, index) => ({
+  ...item,
+  title: titleWithoutAmount(item.title) || `${EXTRA_STEP[LANG] || EXTRA_STEP.en} ${index + 1}`,
+  what: withoutAmounts(item.what),
+  why: withoutAmounts(item.why),
+  expected: withoutAmounts(item.expected),
+}));
 
 const adviceFile = path.join(dir, `advice.${LANG}.json`);
 fs.writeFileSync(adviceFile, JSON.stringify(advice, null, 2));

@@ -203,7 +203,10 @@ Regels:
 - vandaag = kritiek en hoog, week = middel en klein werk, maand = de rest.
 - Elke vakterm die je in lopende tekst gebruikt, krijgt een item in glossary met hetzelfde id.
 - Verzin niets. Staat het niet in de bron, laat het weg.
-- Masker persoonsgegevens al in je tekst: es***@live.nl. Nooit tokens of wachtwoorden.`;
+- Masker persoonsgegevens al in je tekst: es***@live.nl. Nooit tokens of wachtwoorden.
+- Noem nooit wat de scan, een pakket of hackmywebsite.ai kost: geen budget, bedrag, valuta,
+  punten, credits of aantallen tokens van de scan. Een bedrag uit het bewijs van de site zelf,
+  zoals een prijs of een factuur, mag wel.`;
 
 let attempts = 0;
 
@@ -230,7 +233,7 @@ async function runModel(text, extra = '') {
     messages: [
       {
         role: 'system',
-        content: `You are a security report writer. Write every user-facing string in ${LANG_INFO.ai}. Return only a valid JSON object matching the requested schema. No markdown, no prose and no code fences. Never invent findings, tokens or personal data.`,
+        content: `You are a security report writer. Write every user-facing string in ${LANG_INFO.ai}. Return only a valid JSON object matching the requested schema. No markdown, no prose and no code fences. Never invent findings, tokens or personal data. Never mention what the scan costs, its budget or token counts.`,
       },
       { role: 'user', content: text + extra },
     ],
