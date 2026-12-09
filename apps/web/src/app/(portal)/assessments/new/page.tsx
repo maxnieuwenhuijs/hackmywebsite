@@ -51,7 +51,7 @@ function Requirement({ done, title, text, href, action, t }: { done: boolean; ti
 export default async function NewAssessmentPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; premium?: string }>;
 }) {
   const user = await requireUser();
   const { t, f } = await getI18n("portal.newTest");
@@ -245,7 +245,7 @@ export default async function NewAssessmentPage({
             </div>
             <div className="mt-4 rounded-[2px] border border-blue-200 bg-blue-50/60 p-4" data-elite>
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
-                <input name="premium" type="checkbox" value="on" className="elite-check mt-1" />
+                <input name="premium" type="checkbox" value="on" defaultChecked={params.premium === "1"} className="elite-check mt-1" />
                 <span>
                   <span className="font-semibold text-slate-900">Try our latest agents Elite</span>
                   <span className="mt-1 block text-xs leading-5 text-slate-600">{PREMIUM_NOTE}</span>
