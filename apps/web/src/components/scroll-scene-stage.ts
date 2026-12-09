@@ -393,7 +393,7 @@ function agentTexture(name: string, address: string | null) {
         // its blurred shadow lands on the tag. ctx.filter is simpler, but not every browser has it.
         ctx.save();
         ctx.shadowColor = "rgba(15,23,42,0.8)";
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 10;
         ctx.shadowOffsetX = 2000;
         ctx.fillText(rest, 398 + ctx.measureText(head).width - 2000, 58);
         ctx.restore();
