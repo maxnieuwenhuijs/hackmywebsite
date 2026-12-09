@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Introduza um valor de pelo menos €50.",
-        "max": "Um único carregamento pode ser no máximo €100,000.",
         "rate": "Demasiadas tentativas de carregamento. Tente novamente dentro de alguns minutos.",
         "payments": "Os pagamentos não estão disponíveis neste momento. Nada foi cobrado.",
         "checkout": "Não conseguimos iniciar o pagamento. Nada foi cobrado. Tente novamente daqui a pouco.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Libertação",
         "releaseText": "Quando a execução termina, a retenção é libertada e é feita a cobrança: o preço para uma execução concluída, o trabalho feito para uma execução parcial ou que parou. Uma execução que falha do nosso lado não custa nada.",
         "cleanTitle": "Resultado limpo",
-        "cleanText": "Quando uma execução volta limpa, ficamos com o menor valor entre a cobrança e €50 e devolvemos o resto ao seu saldo. Um crédito acima de €250 é verificado pela nossa equipa antes de ser adicionado.",
         "cleanRuleTitle": "O que conta como limpo.",
         "cleanRule": "A execução termina com um relatório selado, a cobertura é completa, nenhuma conclusão de gravidade média ou superior é confirmada e nenhuma conclusão de gravidade alta ou crítica é suspeita. Uma conclusão de gravidade desconhecida conta como média, e uma de estado desconhecido como confirmada.",
         "topupTitle": "Carregar saldo.",
-        "topup": "Um carregamento é opcional: adicione crédito a partir de €50, sem IVA, e os testes começam a partir dele. Cada carregamento pode ser usado durante 42 dias. O que restar depois disso expira.",
         "expiryTitle": "Quando o crédito expira.",
         "expiry": "O crédito expira 42 dias depois de ser adicionado, e uma cobrança usa primeiro o crédito que expira mais cedo. O crédito retido para uma execução em fila ou em curso não expira antes de essa execução ser liquidada. O que volta da retenção quando os seus 42 dias já passaram, ou terminam dentro de 7 dias, mantém-se válido durante 7 dias após o fim da execução, e recebe um aviso com essa data. O restante crédito recebe um lembrete 12 dias e 4 dias antes de expirar."
       },

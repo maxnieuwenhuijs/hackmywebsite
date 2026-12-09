@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Įveskite ne mažesnę nei 50 € sumą.",
-        "max": "Vienas papildymas gali būti ne didesnis nei 100 000 €.",
         "rate": "Per daug bandymų papildyti. Bandykite po kelių minučių.",
         "payments": "Mokėjimai šiuo metu negalimi. Nieko nenuskaičiuota.",
         "checkout": "Nepavyko pradėti apmokėjimo. Nieko nenuskaičiuota. Bandykite po akimirkos.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Atlaisvinimas",
         "releaseText": "Kai testas baigiasi, rezervavimas atlaisvinamas ir nuskaičiuojamas mokestis: kaina už užbaigtą testą, atlikto darbo vertė už dalinį ar jūsų sustabdytą testą. Testas, kuris nepavyksta dėl mūsų kaltės, nieko nekainuoja.",
         "cleanTitle": "Švarus rezultatas",
-        "cleanText": "Kai testas grįžta švarus, pasiliekame mažesnę sumą iš mokesčio ir 50 €, o likutį grąžiname į jūsų balansą. Didesnį nei 250 € kreditą prieš pridedant patikrina mūsų komanda.",
         "cleanRuleTitle": "Kas laikoma švariu.",
         "cleanRule": "Testas baigiasi užantspauduota ataskaita, apimtis pilna, nepatvirtintas joks vidutinio ar aukštesnio lygio radinys ir neįtariamas joks aukšto ar kritinio lygio radinys. Nežinomo lygio radinys laikomas vidutiniu, o nežinomos būsenos radinys laikomas patvirtintu.",
         "topupTitle": "Papildymas.",
-        "topup": "Papildymas neprivalomas: pridėkite kreditą nuo 50 €, be PVM, ir testai bus pradedami iš jo. Kiekvieną papildymą galima naudoti 42 dienas. Kas po to lieka, nustoja galioti.",
         "expiryTitle": "Kada kreditas nustoja galioti.",
         "expiry": "Kreditas nustoja galioti praėjus 42 dienoms nuo pridėjimo, o mokestis pirmiausia naudoja anksčiausiai nustojantį galioti kreditą. Kreditas, rezervuotas eilėje laukiančiam ar vykdomam testui, nenustoja galioti, kol tas testas neatsiskaitytas. Kas grįžta iš rezervavimo, kai jo 42 dienos jau baigėsi arba baigiasi per 7 dienas, galioja 7 dienas po testo pabaigos, ir gaunate pranešimą su ta data. Apie kitą kreditą primename likus 12 ir 4 dienoms iki galiojimo pabaigos."
       },

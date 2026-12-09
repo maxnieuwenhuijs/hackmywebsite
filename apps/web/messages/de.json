@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Geben Sie einen Betrag von mindestens €50 ein.",
-        "max": "Eine einzelne Aufladung darf höchstens €100,000 betragen.",
         "rate": "Zu viele Aufladeversuche. Versuchen Sie es in einigen Minuten erneut.",
         "payments": "Zahlungen sind gerade nicht verfügbar. Es wurde nichts berechnet.",
         "checkout": "Wir konnten den Bezahlvorgang nicht starten. Es wurde nichts berechnet. Versuchen Sie es gleich noch einmal.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Freigabe",
         "releaseText": "Wenn der Lauf endet, wird die Reservierung freigegeben und der Betrag abgebucht: der Preis für einen abgeschlossenen Lauf, die geleistete Arbeit für einen teilweisen oder von Ihnen gestoppten Lauf. Ein Lauf, der auf unserer Seite fehlschlägt, kostet nichts.",
         "cleanTitle": "Sauberes Ergebnis",
-        "cleanText": "Kommt ein Lauf sauber zurück, behalten wir den niedrigeren Betrag aus Abbuchung und €50 und schreiben den Rest Ihrem Guthaben gut. Eine Gutschrift über €250 wird vor der Gutschrift von unserem Team geprüft.",
         "cleanRuleTitle": "Was als sauber gilt.",
         "cleanRule": "Der Lauf endet mit einem versiegelten Bericht, die Abdeckung ist vollständig, kein Befund ab mittlerem Schweregrad ist bestätigt und kein Befund mit hohem oder kritischem Schweregrad wird vermutet. Ein Befund mit unbekanntem Schweregrad zählt als mittel, einer mit unbekanntem Status als bestätigt.",
         "topupTitle": "Aufladen.",
-        "topup": "Eine Aufladung ist optional: Laden Sie Guthaben ab €50 auf, zzgl. MwSt., und Tests starten daraus. Jede Aufladung ist 42 Tage nutzbar. Was danach übrig ist, verfällt.",
         "expiryTitle": "Wann Guthaben verfällt.",
         "expiry": "Guthaben verfällt 42 Tage nach der Aufladung, und eine Abbuchung verwendet das Guthaben, das zuerst verfällt. Für einen eingereihten oder laufenden Lauf reserviertes Guthaben verfällt nicht, bevor dieser Lauf abgerechnet ist. Was aus der Reservierung zurückkommt, wenn seine 42 Tage vorbei sind oder innerhalb von 7 Tagen enden, bleibt 7 Tage nach Ende des Laufs gültig, und Sie erhalten einen Hinweis mit diesem Datum. Für anderes Guthaben gibt es eine Erinnerung 12 Tage und 4 Tage vor dem Verfall."
       },

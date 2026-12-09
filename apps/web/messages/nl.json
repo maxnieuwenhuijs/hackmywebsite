@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Vul een bedrag in van minstens €50.",
-        "max": "Eén opwaardering kan maximaal €100,000 zijn.",
         "rate": "Te veel pogingen om op te waarderen. Probeer het over een paar minuten opnieuw.",
         "payments": "Betalen is op dit moment niet mogelijk. Er is niets afgeschreven.",
         "checkout": "We konden het afrekenen niet starten. Er is niets afgeschreven. Probeer het zo opnieuw.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Vrijgave",
         "releaseText": "Als de test eindigt, wordt de reservering vrijgegeven en het bedrag afgeschreven: de prijs voor een voltooide test, het gedane werk voor een gedeeltelijke test of een test die je hebt gestopt. Een test die aan onze kant mislukt, kost niets.",
         "cleanTitle": "Schoon resultaat",
-        "cleanText": "Komt een test schoon terug, dan houden we het laagste van het bedrag en €50 en storten we de rest terug op je saldo. Een tegoed boven €250 wordt eerst door ons team gecontroleerd.",
         "cleanRuleTitle": "Wat telt als schoon.",
         "cleanRule": "De test wordt voltooid met een verzegeld rapport, de dekking is volledig, er is geen bevinding van niveau middel of hoger bevestigd en er wordt geen bevinding van niveau hoog of kritiek vermoed. Een bevinding met onbekende ernst telt als middel, en een met onbekende status als bevestigd.",
         "topupTitle": "Opwaarderen.",
-        "topup": "Opwaarderen is optioneel: voeg tegoed toe vanaf €50, exclusief btw, en tests starten daarvan. Elke opwaardering kun je 42 dagen gebruiken. Wat er daarna nog van over is, vervalt.",
         "expiryTitle": "Wanneer tegoed vervalt.",
         "expiry": "Tegoed vervalt 42 dagen nadat het is toegevoegd, en een afschrijving gebruikt eerst het tegoed dat het eerst vervalt. Tegoed dat gereserveerd is voor een test in de wachtrij of in uitvoering, vervalt niet voordat die test is afgerekend. Wat er van de reservering terugkomt als de 42 dagen voorbij zijn, of binnen 7 dagen aflopen, blijft nog 7 dagen na het einde van de test geldig, en je krijgt een melding met die datum. Voor ander tegoed krijg je 12 dagen en 4 dagen voor het vervallen een herinnering."
       },

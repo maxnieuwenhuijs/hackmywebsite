@@ -9,7 +9,7 @@ import { cancelStripeCheckout, paymentProvider, resyncStripePayment } from "@/li
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { KEPT_ACTION, walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
-import { Explainer } from "@/components/portal/explainer";
+import { IconLines, MoreInfo } from "@/components/portal/more-info";
 import { topUpAction } from "./actions";
 import { describeLedgerEntry, describePayment } from "./ledger-text";
 import type { StatusTone } from "./ledger-text";
@@ -220,48 +220,10 @@ export default async function WalletPage({
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-            {t("intro")}
-          </p>
         </div>
       </div>
 
-      <Explainer
-        title={t("explainer.title")}
-        open={!wallet || wallet.balanceCents === 0}
-        items={[
-          {
-            icon: "shopping_cart",
-            title: t("explainer.payTitle"),
-            text: t("explainer.payText"),
-          },
-          { icon: "lock_clock", title: t("explainer.holdTitle"), text: t("explainer.holdText") },
-          {
-            icon: "undo",
-            title: t("explainer.releaseTitle"),
-            text: t("explainer.releaseText"),
-          },
-          {
-            icon: "verified",
-            title: t("explainer.cleanTitle"),
-            text: t("amounts.cleanText", amounts),
-          },
-        ]}
-        note={
-          <>
-            <span className="block">
-              <span className="font-medium text-slate-700">{t("explainer.cleanRuleTitle")}</span> {t("explainer.cleanRule")}
-            </span>
-            <span className="mt-2 block">
-              <span className="font-medium text-slate-700">{t("explainer.topupTitle")}</span> {t("amounts.topup", amounts)}
-            </span>
-            <span className="mt-2 block">
-              <span className="font-medium text-slate-700">{t("explainer.expiryTitle")}</span> {t("explainer.expiry")}
-            </span>
-          </>
-        }
-      />
-
+      {/* The answer to what was just done (a checkout, a top-up form) stands right under the title; the top-up follows. */}
       {banner ? (
         <div role="status" className={`mt-6 flex gap-3 rounded-[2px] border p-4 text-sm ${BANNER_STYLE[banner.tone]}`}>
           <Icon name={banner.icon} size={18} />
@@ -281,8 +243,9 @@ export default async function WalletPage({
         </div>
       ) : null}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
         <section className="space-y-6">
+          {/* The main action of the page: what is available, and a top-up. */}
           <div className="rounded-[2px] border border-slate-200 bg-white p-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -294,17 +257,14 @@ export default async function WalletPage({
                 <p className="mt-1">{t("held", { amount: formatEur(wallet?.heldCents || 0) })}</p>
               </div>
             </div>
-            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
-              <Link className={`${BTN_PRIMARY} px-4 py-2.5 text-sm`} href="/assessments/new">
-                {t("choosePackage")}
-                <Icon name="arrow_forward" size={16} />
-              </Link>
-              <p className="text-xs leading-5 text-slate-500">{t("payWhenStart")}</p>
-            </div>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("topupOptional")}</p>
+            <p className="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
+              <Icon name="add_card" size={16} className="text-blue-700" />
+              {t("topupOptional")}
+            </p>
             {provider === "stripe" ? (
-              <p className="mt-2 text-xs leading-5 text-slate-500" data-vat-note>
-                {t("vatNote")}
+              <p className="mt-2 flex items-start gap-2 text-xs leading-5 text-slate-500" data-vat-note>
+                <Icon name="receipt" size={15} className="mt-0.5 shrink-0 text-blue-700" />
+                <span>{t("vatNote")}</span>
               </p>
             ) : null}
             <div className="mt-3 flex flex-wrap gap-2">
@@ -338,22 +298,51 @@ export default async function WalletPage({
                   disabled={provider === "none"}
                 />
               </label>
-              <button className={`${BTN_SECONDARY} px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:text-slate-400`} type="submit" disabled={provider === "none"}>
+              <button className={`${BTN_PRIMARY} px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50`} type="submit" disabled={provider === "none"}>
                 {t("addBalance")}
               </button>
               <span className="pb-2 text-xs text-slate-500">{t("minimum", { amount: formatEur(MIN_TOPUP_CENTS).replace(/[.,]00(?=\D*$)/, "") })} {providerNote}</span>
             </form>
             {provider === "stripe" ? (
-              <p className="mt-3 text-xs leading-5 text-slate-500">
-                {t("stripeInvoiceNote")}
-              </p>
+              <IconLines className="mt-3" lines={[["receipt_long", t("stripeInvoiceNote")]]} />
             ) : null}
+            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
+              <Link className={`${BTN_SECONDARY} px-4 py-2.5 text-sm`} href="/assessments/new">
+                {t("choosePackage")}
+                <Icon name="arrow_forward" size={16} />
+              </Link>
+              <p className="text-xs leading-5 text-slate-500">{t("payWhenStart")}</p>
+            </div>
           </div>
 
+          {/* Where the money goes, in full: closed, one click away. */}
+          <MoreInfo label={t("explainer.title")}>
+            <p>{t("intro")}</p>
+            <IconLines
+              className="mt-3"
+              lines={[
+                ["shopping_cart", <><span className="font-medium text-slate-900">{t("explainer.payTitle")}</span>: {t("explainer.payText")}</>],
+                ["lock_clock", <><span className="font-medium text-slate-900">{t("explainer.holdTitle")}</span>: {t("explainer.holdText")}</>],
+                ["undo", <><span className="font-medium text-slate-900">{t("explainer.releaseTitle")}</span>: {t("explainer.releaseText")}</>],
+                ["verified", <><span className="font-medium text-slate-900">{t("explainer.cleanTitle")}</span>: {t("amounts.cleanText", amounts)}</>],
+              ]}
+            />
+            <p className="mt-3 border-t border-slate-200 pt-3">
+              <span className="font-medium text-slate-700">{t("explainer.cleanRuleTitle")}</span> {t("explainer.cleanRule")}
+            </p>
+            <p className="mt-2">
+              <span className="font-medium text-slate-700">{t("explainer.topupTitle")}</span> {t("amounts.topup", amounts)}
+            </p>
+            <p className="mt-2">
+              <span className="font-medium text-slate-700">{t("explainer.expiryTitle")}</span> {t("explainer.expiry")}
+            </p>
+          </MoreInfo>
+
           <div className="rounded-[2px] border border-slate-200 bg-white">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+            <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-4">
+              <Icon name="toll" size={17} className="shrink-0 text-blue-700" />
               <h2 className="text-sm font-semibold text-slate-900">{t("creditLots")}</h2>
-              <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("expiryLabel")}</span>
+              <span className="ml-auto text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("expiryLabel")}</span>
             </div>
             {lots.length === 0 ? (
               <p className="px-5 py-8 text-sm text-slate-500">{usedLots > 0 ? t("allUsed") : t("noLots")}</p>
@@ -391,9 +380,10 @@ export default async function WalletPage({
           </div>
 
           <div className="rounded-[2px] border border-slate-200 bg-white">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+            <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-4">
+              <Icon name="list_alt" size={17} className="shrink-0 text-blue-700" />
               <h2 className="text-sm font-semibold text-slate-900">{t("ledgerTitle")}</h2>
-              <span className="text-xs text-slate-500">
+              <span className="ml-auto text-xs text-slate-500">
                 {ledgerCount === 0 ? "" : t("entries", { count: ledgerCount })}
               </span>
             </div>
@@ -453,7 +443,8 @@ export default async function WalletPage({
             </p>
           </div>
           <div className="rounded-[2px] border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">{t("paymentHistory")}</h2>
+            <Icon name="payments" size={20} className="text-blue-700" />
+            <h2 className="mt-3 text-sm font-semibold text-slate-900">{t("paymentHistory")}</h2>
             {payments.length === 0 ? <p className="mt-2 text-sm text-slate-500">{t("noPayments")}</p> : (
               <div className="mt-3 space-y-3">
                 {payments.map((payment) => {
@@ -485,7 +476,8 @@ export default async function WalletPage({
             )}
           </div>
           <div className="rounded-[2px] border border-slate-200 bg-white p-5" data-invoices={invoices.length}>
-            <h2 className="text-sm font-semibold text-slate-900">{t("invoicesTitle")}</h2>
+            <Icon name="receipt_long" size={20} className="text-blue-700" />
+            <h2 className="mt-3 text-sm font-semibold text-slate-900">{t("invoicesTitle")}</h2>
             <p className="mt-1 text-xs leading-5 text-slate-500">
               {t("invoicesIntro")}
             </p>

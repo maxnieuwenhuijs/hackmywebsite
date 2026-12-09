@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Zadejte částku alespoň €50.",
-        "max": "Jedno dobití může být nejvýše €100,000.",
         "rate": "Příliš mnoho pokusů o dobití. Zkuste to za pár minut.",
         "payments": "Platby teď nejsou k dispozici. Nic nebylo účtováno.",
         "checkout": "Platbu se nepodařilo zahájit. Nic nebylo účtováno. Zkuste to za chvíli.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Uvolnění",
         "releaseText": "Když test skončí, blokace se uvolní a strhne se platba: cena za dokončený test, odvedená práce za částečný nebo vámi zastavený test. Test, který selže na naší straně, nic nestojí.",
         "cleanTitle": "Čistý výsledek",
-        "cleanText": "Když test dopadne čistě, ponecháme si nižší z částek platba a €50 a zbytek vám vrátíme na zůstatek. Vrácení nad €250 před připsáním zkontroluje náš tým.",
         "cleanRuleTitle": "Co se počítá jako čisté.",
         "cleanRule": "Test skončí se zapečetěnou zprávou, pokrytí je úplné, není potvrzen žádný nález se střední nebo vyšší závažností a není podezření na žádný nález s vysokou nebo kritickou závažností. Nález s neznámou závažností se počítá jako střední a nález s neznámým stavem jako potvrzený.",
         "topupTitle": "Dobíjení.",
-        "topup": "Dobití je nepovinné: přidejte kredit od €50, bez DPH, a testy se z něj spustí. Každé dobití lze využít 42 dnů. Co z něj potom zbude, propadá.",
         "expiryTitle": "Kdy kredit vyprší.",
         "expiry": "Kredit vyprší 42 dnů po připsání a platba čerpá nejdřív kredit, který vyprší nejdříve. Kredit blokovaný pro test ve frontě nebo probíhající test nevyprší dřív, než je test vyúčtován. Co se z blokace vrátí, když jeho 42 dnů uplynulo nebo uplyne do 7 dnů, platí ještě 7 dnů po skončení testu a dostanete oznámení s tímto datem. U ostatního kreditu vám připomeneme vypršení 12 a 4 dny předem."
       },

@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "En az €50 tutarında bir miktar girin.",
-        "max": "Tek bir bakiye yüklemesi en fazla €100,000 olabilir.",
         "rate": "Çok fazla bakiye yükleme denemesi. Birkaç dakika sonra tekrar deneyin.",
         "payments": "Ödemeler şu anda kullanılamıyor. Hiçbir ücret alınmadı.",
         "checkout": "Ödeme başlatılamadı. Hiçbir ücret alınmadı. Birazdan tekrar deneyin.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Serbest bırakma",
         "releaseText": "Test bittiğinde bloke kaldırılır ve ücret alınır: tamamlanan bir test için fiyat, kısmi veya sizin durdurduğunuz bir test için yapılan iş. Bizim tarafımızda başarısız olan bir test hiçbir ücrete mal olmaz.",
         "cleanTitle": "Temiz sonuç",
-        "cleanText": "Bir test temiz sonuçlandığında, ücret ile €50 arasından düşük olanı alıkoyar ve kalanını bakiyenize iade ederiz. €250 üzerindeki bir iade, eklenmeden önce ekibimiz tarafından kontrol edilir.",
         "cleanRuleTitle": "Neyin temiz sayıldığı.",
         "cleanRule": "Test mühürlü bir raporla tamamlanır, kapsam eksiksizdir, orta veya daha yüksek önem derecesinde hiçbir bulgu doğrulanmamıştır ve yüksek veya kritik önem derecesinde hiçbir bulgudan şüphelenilmemektedir. Önem derecesi bilinmeyen bir bulgu orta, durumu bilinmeyen bir bulgu doğrulanmış sayılır.",
         "topupTitle": "Bakiye yükleme.",
-        "topup": "Bakiye yükleme isteğe bağlıdır: KDV hariç €50 ve üzeri bakiye ekleyin, testler bu bakiyeden başlar. Her bakiye yüklemesi 42 gün kullanılabilir. Bu sürenin sonunda kalan tutarın süresi dolar.",
         "expiryTitle": "Bakiyenin süresi ne zaman dolar.",
         "expiry": "Bakiyenin süresi eklendikten 42 gün sonra dolar ve bir ücret, süresi ilk dolacak bakiyeyi kullanır. Sırada veya çalışan bir test için bloke edilen bakiyenin süresi, o test sonuçlanmadan dolmaz. Blokeden geri gelen tutar, 42 günü dolmuşsa veya 7 gün içinde doluyorsa, test bittikten sonra 7 gün geçerli kalır ve bu tarihi içeren bir bildirim alırsınız. Diğer bakiyeler için süresi dolmadan 12 gün ve 4 gün önce bir hatırlatma gönderilir."
       },

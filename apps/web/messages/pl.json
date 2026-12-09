@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Wpisz kwotę co najmniej €50.",
-        "max": "Pojedyncze doładowanie może wynosić maksymalnie €100,000.",
         "rate": "Zbyt wiele prób doładowania. Spróbuj ponownie za kilka minut.",
         "payments": "Płatności są teraz niedostępne. Nic nie zostało pobrane.",
         "checkout": "Nie udało się uruchomić płatności. Nic nie zostało pobrane. Spróbuj ponownie za chwilę.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Zwolnienie",
         "releaseText": "Po zakończeniu testu blokada jest zwalniana i pobierana jest opłata: cena za zakończony test, a za test częściowy lub zatrzymany przez Ciebie wykonana praca. Test, który nie powiedzie się z naszej winy, nic nie kosztuje.",
         "cleanTitle": "Czysty wynik",
-        "cleanText": "Gdy test wraca z czystym wynikiem, zatrzymujemy niższą z kwot: opłatę lub €50, a resztę zwracamy na Twoje saldo. Zwrot powyżej €250 jest sprawdzany przez nasz zespół przed dodaniem.",
         "cleanRuleTitle": "Co uznajemy za czysty wynik.",
         "cleanRule": "Test kończy się zapieczętowanym raportem, pokrycie jest pełne, nie potwierdzono żadnego ustalenia o wadze średniej lub wyższej i nie podejrzewa się żadnego ustalenia o wadze wysokiej lub krytycznej. Ustalenie o nieznanej wadze liczy się jako średnie, a o nieznanym statusie jako potwierdzone.",
         "topupTitle": "Doładowanie.",
-        "topup": "Doładowanie jest opcjonalne: dodaj środki od €50, bez VAT, a testy będą z nich startować. Każde doładowanie można wykorzystać przez 42 dni. To, co z niego zostanie po tym czasie, wygasa.",
         "expiryTitle": "Kiedy środki wygasają.",
         "expiry": "Środki wygasają 42 dni po dodaniu, a opłata wykorzystuje najpierw środki, które wygasają najwcześniej. Środki zablokowane dla testu w kolejce lub w toku nie wygasają przed rozliczeniem tego testu. To, co wraca z blokady, gdy jej 42 dni minęły lub mijają w ciągu 7 dni, pozostaje ważne przez 7 dni od zakończenia testu, a Ty otrzymujesz powiadomienie z tą datą. O pozostałych środkach przypominamy 12 i 4 dni przed wygaśnięciem."
       },

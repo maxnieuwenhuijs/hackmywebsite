@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Anna vähintään 50 €:n summa.",
-        "max": "Yksittäinen lataus voi olla enintään 100 000 €.",
         "rate": "Liian monta latausyritystä. Yritä uudelleen muutaman minuutin kuluttua.",
         "payments": "Maksut eivät ole juuri nyt käytettävissä. Mitään ei veloitettu.",
         "checkout": "Kassaa ei voitu avata. Mitään ei veloitettu. Yritä hetken kuluttua uudelleen.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Vapautus",
         "releaseText": "Kun ajo päättyy, varaus vapautetaan ja veloitus tehdään: hinta valmiista ajosta, tehty työ osittaisesta tai pysäyttämästäsi ajosta. Meidän päässämme epäonnistunut ajo ei maksa mitään.",
         "cleanTitle": "Puhdas tulos",
-        "cleanText": "Kun ajo palaa puhtaana, pidämme veloituksesta ja 50 eurosta pienemmän ja hyvitämme loput saldoosi. Yli 250 €:n hyvitys tarkistetaan tiimimme toimesta ennen lisäämistä.",
         "cleanRuleTitle": "Mikä lasketaan puhtaaksi.",
         "cleanRule": "Ajo valmistuu sinetöidyllä raportilla, kattavuus on täydellinen, yhtään keskitason tai vakavampaa havaintoa ei vahvisteta eikä yhtään korkean tai kriittisen tason havaintoa epäillä. Tuntemattoman vakavuuden havainto lasketaan keskitasoksi ja tuntemattoman tilan havainto vahvistetuksi.",
         "topupTitle": "Lataaminen.",
-        "topup": "Lataus on vapaaehtoinen: lisää saldoa alkaen 50 €, ilman arvonlisäveroa, ja testit aloitetaan siitä. Jokaista latausta voi käyttää 42 päivää. Mitä siitä jää sen jälkeen, vanhenee.",
         "expiryTitle": "Milloin saldo vanhenee.",
         "expiry": "Saldo vanhenee 42 päivää lisäämisen jälkeen, ja veloitus käyttää ensin vanhenevan saldon. Jonossa olevaa tai käynnissä olevaa ajoa varten varattu saldo ei vanhene ennen kuin ajo on selvitetty. Varauksesta palaava osa, jonka 42 päivää ovat kuluneet tai päättyvät 7 päivän sisällä, on voimassa 7 päivää ajon päättymisestä, ja saat ilmoituksen tästä päivämäärästä. Muusta saldosta saat muistutuksen 12 ja 4 päivää ennen vanhenemista."
       },

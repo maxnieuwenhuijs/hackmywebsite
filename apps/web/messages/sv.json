@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Ange ett belopp på minst €50.",
-        "max": "En enskild påfyllning kan vara högst €100,000.",
         "rate": "För många påfyllningsförsök. Försök igen om några minuter.",
         "payments": "Betalningar är inte tillgängliga just nu. Inget har debiterats.",
         "checkout": "Vi kunde inte starta betalningen. Inget har debiterats. Försök igen om en stund.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Frisläppning",
         "releaseText": "När körningen är slut släpps reservationen och avgiften dras: priset för en avslutad körning, utfört arbete för en delvis körning eller en som du stoppade. En körning som misslyckas på grund av oss kostar ingenting.",
         "cleanTitle": "Rent resultat",
-        "cleanText": "När en körning ger ett rent resultat behåller vi det lägsta av avgiften och €50 och krediterar resten till ditt saldo. En kredit över €250 kontrolleras av vårt team innan den läggs till.",
         "cleanRuleTitle": "Vad som räknas som rent.",
         "cleanRule": "Körningen avslutas med en förseglad rapport, täckningen är fullständig, inget fynd med medelhög allvarlighetsgrad eller högre är bekräftat och inget fynd med hög eller kritisk allvarlighetsgrad är misstänkt. Ett fynd med okänd allvarlighetsgrad räknas som medel, och ett med okänd status som bekräftat.",
         "topupTitle": "Påfyllning.",
-        "topup": "En påfyllning är valfri: lägg till kredit från €50, exklusive moms, så startar tester från den. Varje påfyllning kan användas i 42 dagar. Det som är kvar efter det går ut.",
         "expiryTitle": "När kredit går ut.",
         "expiry": "Kredit går ut 42 dagar efter att den lades till, och en avgift använder den kredit som går ut först. Kredit som är reserverad för en körning i kö eller pågående går inte ut innan körningen är avräknad. Det som kommer tillbaka från reservationen när dess 42 dagar har gått, eller går ut inom 7 dagar, gäller i 7 dagar efter att körningen avslutades, och du får ett meddelande med det datumet. Annan kredit får en påminnelse 12 dagar och 4 dagar innan den går ut."
       },

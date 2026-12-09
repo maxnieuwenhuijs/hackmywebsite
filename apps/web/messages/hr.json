@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Unesite iznos od najmanje €50.",
-        "max": "Jedna uplata može iznositi najviše €100.000.",
         "rate": "Previše pokušaja uplate. Pokušajte ponovno za nekoliko minuta.",
         "payments": "Plaćanja trenutačno nisu dostupna. Ništa nije naplaćeno.",
         "checkout": "Nismo mogli pokrenuti plaćanje. Ništa nije naplaćeno. Pokušajte ponovno za trenutak.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Oslobađanje",
         "releaseText": "Kada test završi, rezervacija se oslobađa i naplaćuje se iznos: cijena za dovršeni test, obavljeni rad za djelomični test ili test koji ste zaustavili. Test koji ne uspije zbog nas ne košta ništa.",
         "cleanTitle": "Čisti rezultat",
-        "cleanText": "Kada test završi čistim rezultatom, zadržavamo manji iznos od naplate i €50, a ostatak vraćamo na vaš saldo. Kredit veći od €250 provjerava naš tim prije nego što se doda.",
         "cleanRuleTitle": "Što se smatra čistim.",
         "cleanRule": "Test završava zapečaćenim izvješćem, pokrivenost je potpuna, nijedan nalaz srednje ili više ozbiljnosti nije potvrđen i nijedan nalaz visoke ili kritične ozbiljnosti nije pod sumnjom. Nalaz nepoznate ozbiljnosti računa se kao srednji, a nalaz nepoznatog statusa kao potvrđen.",
         "topupTitle": "Uplata.",
-        "topup": "Uplata nije obavezna: dodajte kredit od €50, bez PDV-a, i testovi počinju s njega. Svaka uplata može se koristiti 42 dana. Ono što nakon toga preostane istječe.",
         "expiryTitle": "Kada kredit istječe.",
         "expiry": "Kredit istječe 42 dana nakon dodavanja, a naplata koristi kredit koji prvi istječe. Kredit rezerviran za test u redu čekanja ili u tijeku ne istječe prije nego što se taj test obračuna. Ono što se vrati iz rezervacije nakon isteka njegovih 42 dana, ili ako oni istječu unutar 7 dana, vrijedi još 7 dana od završetka testa, a dobivate obavijest s tim datumom. Za ostali kredit dobivate podsjetnik 12 dana i 4 dana prije isteka."
       },

@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Ievadiet summu vismaz €50.",
-        "max": "Viens papildinājums var būt ne vairāk kā €100 000.",
         "rate": "Pārāk daudz papildināšanas mēģinājumu. Mēģiniet vēlreiz pēc dažām minūtēm.",
         "payments": "Maksājumi pašlaik nav pieejami. Nekas netika iekasēts.",
         "checkout": "Neizdevās sākt norēķināšanos. Nekas netika iekasēts. Mēģiniet vēlreiz pēc brīža.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Atbrīvošana",
         "releaseText": "Kad tests beidzas, rezervācija tiek atbrīvota un maksa tiek iekasēta: cena par pabeigtu testu, paveiktais darbs par daļēju vai jūsu apturētu testu. Tests, kas neizdodas mūsu pusē, neko nemaksā.",
         "cleanTitle": "Tīrs rezultāts",
-        "cleanText": "Kad tests atgriežas tīrs, mēs paturam mazāko no maksas un €50, un pārējo atgriežam jūsu atlikumā. Kredītu virs €250 pirms pievienošanas pārbauda mūsu komanda.",
         "cleanRuleTitle": "Kas skaitās tīrs.",
         "cleanRule": "Tests tiek pabeigts ar aizzīmogotu ziņojumu, pārklājums ir pilnīgs, nav apstiprināts neviens vidējas vai augstākas nopietnības atradums un nav aizdomu par augstas vai kritiskas nopietnības atradumu. Nezināmas nopietnības atradums skaitās vidējs, un nezināma statusa atradums skaitās apstiprināts.",
         "topupTitle": "Papildināšana.",
-        "topup": "Papildināšana nav obligāta: pievienojiet kredītu no €50, bez PVN, un testi sāksies no tā. Katru papildinājumu var izmantot 42 dienas. Tas, kas paliek pāri, pēc tam zaudē derīgumu.",
         "expiryTitle": "Kad kredīts zaudē derīgumu.",
         "expiry": "Kredīts zaudē derīgumu 42 dienas pēc pievienošanas, un maksa izmanto to kredītu, kura derīgums beidzas vispirms. Kredīts, kas rezervēts rindā esošam vai notiekošam testam, nezaudē derīgumu, pirms šis tests nav norēķināts. Tas, kas atgriežas no rezervācijas, kad tā 42 dienas ir beigušās vai beidzas 7 dienu laikā, paliek derīgs 7 dienas pēc testa beigām, un jūs saņemat paziņojumu ar šo datumu. Par citu kredītu tiek atgādināts 12 un 4 dienas pirms derīguma beigām."
       },

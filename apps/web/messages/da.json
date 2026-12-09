@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Indtast et beløb på mindst €50.",
-        "max": "En enkelt indbetaling kan højst være €100,000.",
         "rate": "For mange indbetalingsforsøg. Prøv igen om et par minutter.",
         "payments": "Betalinger er ikke tilgængelige lige nu. Der blev ikke trukket noget.",
         "checkout": "Vi kunne ikke starte betalingen. Der blev ikke trukket noget. Prøv igen om et øjeblik.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Frigivelse",
         "releaseText": "Når kørslen slutter, frigives reservationen, og beløbet trækkes: prisen for en færdig kørsel, det udførte arbejde for en delvis kørsel eller en, du stoppede. En kørsel, der fejler hos os, koster intet.",
         "cleanTitle": "Rent resultat",
-        "cleanText": "Når en kørsel kommer tilbage ren, beholder vi det laveste af beløbet og €50 og krediterer resten tilbage til din saldo. En kredit over €250 tjekkes af vores team, før den tilføjes.",
         "cleanRuleTitle": "Hvad der tæller som rent.",
         "cleanRule": "Kørslen afsluttes med en forseglet rapport, dækningen er fuld, intet fund på mellem alvorlighed eller højere er bekræftet, og intet fund på høj eller kritisk alvorlighed er mistænkt. Et fund med ukendt alvorlighed tæller som mellem, og et med ukendt status som bekræftet.",
         "topupTitle": "Indbetaling.",
-        "topup": "En indbetaling er valgfri: tilføj kredit fra €50, ekskl. moms, og test starter fra den. Hver indbetaling kan bruges i 42 dage. Det, der er tilbage derefter, udløber.",
         "expiryTitle": "Hvornår kredit udløber.",
         "expiry": "Kredit udløber 42 dage efter, at den blev tilføjet, og et træk bruger den kredit, der udløber først. Kredit, der er reserveret til en kørsel i kø eller i gang, udløber ikke, før kørslen er afregnet. Det, der kommer tilbage fra reservationen, når dens 42 dage er gået eller slutter inden for 7 dage, gælder i 7 dage efter, at kørslen sluttede, og du får en besked med den dato. Anden kredit får en påmindelse 12 dage og 4 dage før, den udløber."
       },

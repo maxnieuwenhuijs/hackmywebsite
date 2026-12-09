@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Saisissez un montant d’au moins 50 €.",
-        "max": "Un rechargement unique peut atteindre au maximum 100 000 €.",
         "rate": "Trop de tentatives de rechargement. Réessayez dans quelques minutes.",
         "payments": "Les paiements ne sont pas disponibles pour le moment. Rien n’a été débité.",
         "checkout": "Nous n’avons pas pu lancer le paiement. Rien n’a été débité. Réessayez dans un instant.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Libération",
         "releaseText": "À la fin du test, la réservation est libérée et le montant est prélevé : le prix pour un test terminé, le travail effectué pour un test partiel ou que vous avez arrêté. Un test qui échoue de notre fait ne coûte rien.",
         "cleanTitle": "Résultat sans problème",
-        "cleanText": "Quand un test revient sans problème, nous gardons le plus petit montant entre le prix prélevé et 50 €, et recréditons le reste sur votre solde. Un crédit supérieur à 250 € est vérifié par notre équipe avant d’être ajouté.",
         "cleanRuleTitle": "Ce qui compte comme sans problème.",
         "cleanRule": "Le test se termine avec un rapport scellé, la couverture est complète, aucun constat de gravité moyenne ou plus n’est confirmé et aucun constat de gravité élevée ou critique n’est soupçonné. Un constat de gravité inconnue compte comme moyen, et un constat de statut inconnu comme confirmé.",
         "topupTitle": "Recharger.",
-        "topup": "Un rechargement est facultatif : ajoutez du crédit à partir de 50 €, hors TVA, et les tests démarrent avec lui. Chaque rechargement peut être utilisé pendant 42 jours. Ce qui en reste ensuite expire.",
         "expiryTitle": "Quand le crédit expire.",
         "expiry": "Le crédit expire 42 jours après son ajout, et un prélèvement utilise d’abord le crédit qui expire le plus tôt. Le crédit réservé pour un test en file ou en cours n’expire pas avant le règlement de ce test. Ce qui revient de la réservation lorsque ses 42 jours sont écoulés, ou se terminent dans les 7 jours, reste valable 7 jours après la fin du test, et vous recevez un avis avec cette date. Pour tout autre crédit, vous recevez un rappel 12 jours et 4 jours avant son expiration."
       },

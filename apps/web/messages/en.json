@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Enter an amount of at least €50.",
-        "max": "A single top-up can be at most €100,000.",
         "rate": "Too many top-up attempts. Try again in a few minutes.",
         "payments": "Payments are not available right now. Nothing was charged.",
         "checkout": "We could not start the checkout. Nothing was charged. Try again in a moment.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Release",
         "releaseText": "When the run ends, the hold is released and the charge is taken: the price for a completed run, the work done for a partial run or one you stopped. A run that fails on our side costs nothing.",
         "cleanTitle": "Clean result",
-        "cleanText": "When a run comes back clean, we keep the lower of the charge and €50 and credit the rest back to your balance. A credit above €250 is checked by our team before it is added.",
         "cleanRuleTitle": "What counts as clean.",
         "cleanRule": "The run completes with a sealed report, coverage is complete, no finding of medium severity or higher is confirmed and no finding of high or critical severity is suspected. A finding of unknown severity counts as medium, and one of unknown status as confirmed.",
         "topupTitle": "Topping up.",
-        "topup": "A top-up is optional: add credit from €50, excluding VAT, and tests start from it. Each top-up can be used for 42 days. What is left of it after that expires.",
         "expiryTitle": "When credit expires.",
         "expiry": "Credit expires 42 days after it was added, and a charge uses the credit that expires first. Credit that is held for a queued or running run does not expire before that run is settled. What comes back from the hold when its 42 days are over, or end within 7 days, stays valid for 7 days after the run ended, and you get a notice with that date. Other credit gets a reminder 12 days and 4 days before it expires."
       },

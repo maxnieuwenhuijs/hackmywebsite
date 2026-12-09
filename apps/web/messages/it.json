@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Inserisci un importo di almeno €50.",
-        "max": "Una singola ricarica può essere al massimo di €100,000.",
         "rate": "Troppi tentativi di ricarica. Riprova tra qualche minuto.",
         "payments": "I pagamenti non sono disponibili al momento. Non è stato addebitato nulla.",
         "checkout": "Non siamo riusciti ad avviare il checkout. Non è stato addebitato nulla. Riprova tra un momento.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Sblocco",
         "releaseText": "Quando il test termina, il blocco viene liberato e viene addebitato l’importo: il prezzo per un test completato, il lavoro svolto per un test parziale o interrotto da te. Un test che fallisce per causa nostra non costa nulla.",
         "cleanTitle": "Risultato pulito",
-        "cleanText": "Quando un test risulta pulito, tratteniamo il minore tra l’addebito e €50 e riaccreditiamo il resto sul tuo saldo. Un credito superiore a €250 viene controllato dal nostro team prima di essere aggiunto.",
         "cleanRuleTitle": "Cosa conta come pulito.",
         "cleanRule": "Il test si completa con un report sigillato, la copertura è completa, nessun risultato di gravità media o superiore è confermato e nessun risultato di gravità alta o critica è sospetto. Un risultato di gravità sconosciuta conta come medio, e uno di stato sconosciuto come confermato.",
         "topupTitle": "Ricaricare.",
-        "topup": "La ricarica è facoltativa: aggiungi credito da €50, IVA esclusa, e i test partono da lì. Ogni ricarica può essere usata per 42 giorni. Ciò che ne resta dopo scade.",
         "expiryTitle": "Quando scade il credito.",
         "expiry": "Il credito scade 42 giorni dopo essere stato aggiunto, e un addebito usa per primo il credito che scade prima. Il credito bloccato per un test in coda o in corso non scade prima che quel test sia chiuso. Ciò che torna dal blocco quando i suoi 42 giorni sono finiti, o finiscono entro 7 giorni, resta valido per 7 giorni dalla fine del test, e ricevi un avviso con quella data. Per l’altro credito ricevi un promemoria 12 giorni e 4 giorni prima della scadenza."
       },

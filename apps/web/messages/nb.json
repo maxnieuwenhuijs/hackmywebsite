@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Skriv inn et beløp på minst €50.",
-        "max": "Én påfylling kan være på høyst €100,000.",
         "rate": "For mange påfyllingsforsøk. Prøv igjen om noen minutter.",
         "payments": "Betaling er ikke tilgjengelig akkurat nå. Ingenting ble belastet.",
         "checkout": "Vi kunne ikke starte betalingen. Ingenting ble belastet. Prøv igjen om et øyeblikk.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Frigjøring",
         "releaseText": "Når kjøringen er ferdig, frigjøres reservasjonen og beløpet trekkes: prisen for en fullført kjøring, arbeidet som ble gjort for en delvis kjøring eller en du stoppet. En kjøring som mislykkes på grunn av oss koster ingenting.",
         "cleanTitle": "Rent resultat",
-        "cleanText": "Når en kjøring kommer tilbake ren, beholder vi det laveste av beløpet og €50 og fører resten tilbake til saldoen din. Kreditt over €250 sjekkes av teamet vårt før den legges til.",
         "cleanRuleTitle": "Hva som regnes som rent.",
         "cleanRule": "Kjøringen fullføres med en forseglet rapport, dekningen er fullstendig, ingen funn med middels eller høyere alvorlighet er bekreftet, og ingen funn med høy eller kritisk alvorlighet er mistenkt. Et funn med ukjent alvorlighet regnes som middels, og et med ukjent status som bekreftet.",
         "topupTitle": "Påfylling.",
-        "topup": "Påfylling er valgfritt: legg til kreditt fra €50, eksklusiv mva., og tester starter fra den. Hver påfylling kan brukes i 42 dager. Det som er igjen etter det, utløper.",
         "expiryTitle": "Når kreditt utløper.",
         "expiry": "Kreditt utløper 42 dager etter at den ble lagt til, og et trekk bruker den kreditten som utløper først. Kreditt som er reservert for en kjøring i kø eller under arbeid, utløper ikke før kjøringen er gjort opp. Det som kommer tilbake fra reservasjonen når de 42 dagene er over, eller går ut innen 7 dager, gjelder i 7 dager etter at kjøringen er ferdig, og du får et varsel med den datoen. Annen kreditt får en påminnelse 12 dager og 4 dager før den utløper."
       },

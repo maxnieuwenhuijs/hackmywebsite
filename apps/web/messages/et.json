@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Sisestage summa vähemalt 50 €.",
-        "max": "Üks laadimine võib olla kõige rohkem 100 000 €.",
         "rate": "Liiga palju laadimiskatseid. Proovige mõne minuti pärast uuesti.",
         "payments": "Maksed ei ole praegu saadaval. Midagi ei võetud.",
         "checkout": "Me ei saanud kassat avada. Midagi ei võetud. Proovige hetke pärast uuesti.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Vabastamine",
         "releaseText": "Kui käivitus lõpeb, vabastatakse broneering ja võetakse tasu: lõpetatud käivituse eest hind, osalise või teie peatatud käivituse eest tehtud töö. Meie poolel ebaõnnestunud käivitus ei maksa midagi.",
         "cleanTitle": "Puhas tulemus",
-        "cleanText": "Kui käivitus tuleb tagasi puhtana, jätame endale väiksema summa tasust ja 50 €-st ning kanname ülejäänu teie saldole tagasi. Üle 250 € krediiti kontrollib meie meeskond enne lisamist.",
         "cleanRuleTitle": "Mis loetakse puhtaks.",
         "cleanRule": "Käivitus lõpeb pitseeritud aruandega, katvus on täielik, ühtegi keskmise või kõrgema raskusastmega leidu ei kinnitata ja ühtegi kõrge või kriitilise raskusastmega leidu ei kahtlustata. Tundmatu raskusastmega leid loetakse keskmiseks ja tundmatu olekuga leid kinnitatuks.",
         "topupTitle": "Laadimine.",
-        "topup": "Laadimine on valikuline: lisage krediiti alates 50 €-st, ilma käibemaksuta, ja testid algavad sellest. Iga laadimist saab kasutada 42 päeva. Mis sellest pärast seda alles jääb, aegub.",
         "expiryTitle": "Millal krediit aegub.",
         "expiry": "Krediit aegub 42 päeva pärast lisamist ja tasu kasutab esmalt krediiti, mis aegub kõige varem. Järjekorras või töös oleva käivituse jaoks broneeritud krediit ei aegu enne, kui see käivitus on arveldatud. Mis broneeringust tagasi tuleb, kui selle 42 päeva on möödas või lõpevad 7 päeva jooksul, kehtib 7 päeva pärast käivituse lõppu, ja saate selle kuupäevaga teate. Muu krediidi kohta saate meeldetuletuse 12 ja 4 päeva enne aegumist."
       },

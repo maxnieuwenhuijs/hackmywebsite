@@ -21,7 +21,7 @@ as in English (`tests/unit/i18n-messages.test.mjs` and `tests/unit/i18n-emails.t
 `portal.reportKey.setup.strength`.
 
 Note: `portal.wallet.amounts.*` replace the wallet sentences with a literal "€50"
-(`portal.wallet.errors.amount`, `errors.max`, `explainer.cleanText`, `explainer.topup`), which are no longer used.
+(`portal.wallet.errors.amount`, `errors.max`, `explainer.cleanText`, `explainer.topup`), which were removed from all locale files on 9 December 2026.
 
 Note: `notifications.retestQueued.*` (2 of the 111) was removed again when the free retest ended on 9 December 2026.
 

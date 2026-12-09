@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Zadajte sumu aspoň €50.",
-        "max": "Jedno dobitie môže byť najviac €100 000.",
         "rate": "Priveľa pokusov o dobitie. Skúste to znova o pár minút.",
         "payments": "Platby teraz nie sú k dispozícii. Nič sa nestrhlo.",
         "checkout": "Platbu sa nám nepodarilo spustiť. Nič sa nestrhlo. Skúste to znova o chvíľu.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Uvoľnenie",
         "releaseText": "Keď test skončí, blokácia sa uvoľní a strhne sa poplatok: cena za dokončený test, vykonaná práca za čiastočný test alebo test, ktorý ste zastavili. Test, ktorý zlyhá na našej strane, nestojí nič.",
         "cleanTitle": "Čistý výsledok",
-        "cleanText": "Keď test dopadne čisto, ponecháme si nižšiu zo súm poplatku a €50 a zvyšok vám vrátime na zostatok. Kredit nad €250 pred pridaním skontroluje náš tím.",
         "cleanRuleTitle": "Čo sa počíta ako čisté.",
         "cleanRule": "Test sa dokončí so zapečatenou správou, pokrytie je úplné, nie je potvrdené žiadne zistenie strednej alebo vyššej závažnosti a nie je podozrenie na žiadne zistenie vysokej alebo kritickej závažnosti. Zistenie neznámej závažnosti sa počíta ako stredné a zistenie neznámeho stavu ako potvrdené.",
         "topupTitle": "Dobitie.",
-        "topup": "Dobitie je nepovinné: pridajte kredit od €50, bez DPH, a testy sa spustia z neho. Každé dobitie môžete využiť 42 dní. Čo z neho potom zostane, prepadne.",
         "expiryTitle": "Kedy kredit prepadne.",
         "expiry": "Kredit prepadne 42 dní po pridaní a poplatok využije najprv kredit, ktorý prepadne najskôr. Kredit zablokovaný pre test v poradí alebo prebiehajúci test neprepadne skôr, než sa test vyúčtuje. Čo sa vráti z blokácie, keď jej 42 dní uplynulo alebo uplynie do 7 dní, platí ešte 7 dní po skončení testu a dostanete oznámenie s týmto dátumom. Pri ostatnom kredite dostanete pripomienku 12 dní a 4 dni pred jeho prepadnutím."
       },

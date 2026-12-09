@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Adjon meg legalább €50 összeget.",
-        "max": "Egy feltöltés legfeljebb €100 000 lehet.",
         "rate": "Túl sok feltöltési kísérlet. Próbálja újra néhány perc múlva.",
         "payments": "A fizetés most nem érhető el. Semmit sem terheltünk.",
         "checkout": "Nem sikerült elindítani a fizetést. Semmit sem terheltünk. Próbálja újra egy pillanat múlva.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Feloldás",
         "releaseText": "Amikor a futtatás véget ér, a zárolást feloldjuk, és levonjuk a díjat: befejezett futtatásnál az árat, részleges vagy Ön által leállított futtatásnál az elvégzett munkát. Egy a mi oldalunkon meghiúsult futtatás semmibe sem kerül.",
         "cleanTitle": "Tiszta eredmény",
-        "cleanText": "Ha egy futtatás tiszta eredménnyel zárul, a díj és €50 közül az alacsonyabbat tartjuk meg, a többit jóváírjuk az egyenlegén. A €250 feletti jóváírást csapatunk ellenőrzi, mielőtt hozzáadja.",
         "cleanRuleTitle": "Mi számít tisztának.",
         "cleanRule": "A futtatás lezárt jelentéssel fejeződik be, a lefedettség teljes, nem igazolódott közepes vagy magasabb súlyosságú megállapítás, és nincs gyanított magas vagy kritikus súlyosságú megállapítás. Az ismeretlen súlyosságú megállapítás közepesnek, az ismeretlen állapotú igazoltnak számít.",
         "topupTitle": "Feltöltés.",
-        "topup": "A feltöltés nem kötelező: €50-tól adhat hozzá egyenleget, áfa nélkül, és a tesztek abból indulnak. Minden feltöltés 42 napig használható. Ami utána megmarad belőle, lejár.",
         "expiryTitle": "Mikor jár le az egyenleg.",
         "expiry": "Az egyenleg a hozzáadása után 42 nappal lejár, és egy díj mindig a leghamarabb lejáró egyenleget használja. A sorban álló vagy futó futtatáshoz zárolt egyenleg nem jár le a futtatás elszámolása előtt. Ami a zárolásból visszajön, ha a 42 napja már letelt vagy 7 napon belül letelik, a futtatás vége után még 7 napig érvényes, és értesítést kap erről a dátumról. A többi egyenlegről a lejárat előtt 12 és 4 nappal emlékeztetőt küldünk."
       },

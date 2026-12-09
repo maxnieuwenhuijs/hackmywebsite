@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Introduce un importe de al menos 50 €.",
-        "max": "Una sola recarga puede ser como máximo de 100.000 €.",
         "rate": "Demasiados intentos de recarga. Inténtalo de nuevo en unos minutos.",
         "payments": "Los pagos no están disponibles ahora mismo. No se ha cobrado nada.",
         "checkout": "No hemos podido iniciar el pago. No se ha cobrado nada. Inténtalo de nuevo en un momento.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Liberación",
         "releaseText": "Cuando la prueba termina, se libera la retención y se hace el cargo: el precio de una prueba completada, o el trabajo hecho en una prueba parcial o que detuviste. Una prueba que falla por nuestra parte no cuesta nada.",
         "cleanTitle": "Resultado limpio",
-        "cleanText": "Cuando una prueba sale limpia, nos quedamos con la menor cantidad entre el cargo y 50 €, y te devolvemos el resto al saldo. Un abono de más de 250 € lo revisa nuestro equipo antes de añadirlo.",
         "cleanRuleTitle": "Qué cuenta como limpio.",
         "cleanRule": "La prueba termina con un informe sellado, la cobertura es completa, no se confirma ningún hallazgo de gravedad media o superior y no hay ningún hallazgo sospechoso de gravedad alta o crítica. Un hallazgo de gravedad desconocida cuenta como medio, y uno de estado desconocido, como confirmado.",
         "topupTitle": "Recargar.",
-        "topup": "Recargar es opcional: añade saldo desde 50 €, IVA no incluido, y las pruebas se pagan con él. Cada recarga se puede usar durante 42 días. Lo que quede después caduca.",
         "expiryTitle": "Cuándo caduca el saldo.",
         "expiry": "El saldo caduca 42 días después de añadirse, y un cargo usa primero el saldo que caduca antes. El saldo retenido para una prueba en cola o en curso no caduca antes de que esa prueba se liquide. Lo que vuelve de la retención cuando sus 42 días ya han pasado, o terminan en menos de 7 días, sigue siendo válido 7 días después de que termine la prueba, y recibes un aviso con esa fecha. Para el resto del saldo recibes un recordatorio 12 días y 4 días antes de que caduque."
       },

@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Vnesite znesek vsaj 50 €.",
-        "max": "Posamezno polnjenje je lahko največ 100.000 €.",
         "rate": "Preveč poskusov polnjenja. Poskusite znova čez nekaj minut.",
         "payments": "Plačila trenutno niso na voljo. Nič ni bilo zaračunano.",
         "checkout": "Plačila nismo mogli začeti. Nič ni bilo zaračunano. Poskusite znova čez trenutek.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Sprostitev",
         "releaseText": "Ko se zagon konča, se zadržanje sprosti in znesek se zaračuna: cena za dokončan zagon, opravljeno delo za delni zagon ali zagon, ki ste ga ustavili. Zagon, ki ne uspe zaradi nas, ne stane nič.",
         "cleanTitle": "Čist rezultat",
-        "cleanText": "Ko je rezultat zagona čist, obdržimo nižji znesek med zaračunanim in 50 €, ostalo pa vrnemo v vaše dobroimetje. Vračilo nad 250 € pred dodajanjem preveri naša ekipa.",
         "cleanRuleTitle": "Kaj šteje kot čisto.",
         "cleanRule": "Zagon se zaključi z zapečatenim poročilom, pokritost je popolna, ni potrjene ugotovitve srednje ali višje resnosti in ni sumljive ugotovitve visoke ali kritične resnosti. Ugotovitev neznane resnosti šteje kot srednja, ugotovitev neznanega stanja pa kot potrjena.",
         "topupTitle": "Polnjenje.",
-        "topup": "Polnjenje ni obvezno: dodajte dobroimetje od 50 €, brez DDV, in testi se začnejo iz njega. Vsako polnjenje lahko porabite 42 dni. Kar ostane po tem, poteče.",
         "expiryTitle": "Kdaj dobroimetje poteče.",
         "expiry": "Dobroimetje poteče 42 dni po dodajanju, zaračunavanje pa najprej porabi dobroimetje, ki poteče prvo. Dobroimetje, zadržano za zagon v čakalni vrsti ali v teku, ne poteče, preden je ta zagon obračunan. Kar se vrne iz zadržanja, ko je njegovih 42 dni mimo ali se izteče v 7 dneh, ostane veljavno 7 dni po koncu zagona, in prejmete obvestilo s tem datumom. Za drugo dobroimetje prejmete opomnik 12 dni in 4 dni pred potekom."
       },

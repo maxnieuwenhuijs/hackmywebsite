@@ -267,8 +267,6 @@
     },
     "wallet": {
       "errors": {
-        "amount": "Introduceți o sumă de cel puțin 50 €.",
-        "max": "O singură alimentare poate fi de cel mult 100.000 €.",
         "rate": "Prea multe încercări de alimentare. Încercați din nou peste câteva minute.",
         "payments": "Plățile nu sunt disponibile acum. Nu s-a perceput nimic.",
         "checkout": "Nu am putut porni plata. Nu s-a perceput nimic. Încercați din nou peste puțin timp.",
@@ -297,11 +295,9 @@
         "releaseTitle": "Eliberare",
         "releaseText": "Când testul se încheie, rezervarea este eliberată și se percepe costul: prețul pentru un test finalizat, munca făcută pentru un test parțial sau oprit de dvs. Un test care eșuează din cauza noastră nu costă nimic.",
         "cleanTitle": "Rezultat curat",
-        "cleanText": "Când un test iese curat, păstrăm suma mai mică dintre cost și 50 € și credităm restul înapoi în sold. Un credit de peste 250 € este verificat de echipa noastră înainte de a fi adăugat.",
         "cleanRuleTitle": "Ce înseamnă curat.",
         "cleanRule": "Testul se finalizează cu un raport sigilat, acoperirea este completă, nu este confirmată nicio constatare de gravitate medie sau mai mare și nu este suspectată nicio constatare de gravitate ridicată sau critică. O constatare cu gravitate necunoscută contează ca medie, iar una cu stare necunoscută ca fiind confirmată.",
         "topupTitle": "Alimentarea.",
-        "topup": "O alimentare este opțională: adăugați credit de la 50 €, fără TVA, iar testele pornesc din el. Fiecare alimentare poate fi folosită 42 de zile. Ce rămâne după aceea expiră.",
         "expiryTitle": "Când expiră creditul.",
         "expiry": "Creditul expiră la 42 de zile după ce a fost adăugat, iar un cost folosește mai întâi creditul care expiră primul. Creditul rezervat pentru un test în coadă sau în desfășurare nu expiră înainte de decontarea acelui test. Ce revine din rezervare după ce cele 42 de zile au trecut sau se încheie în cel mult 7 zile rămâne valabil 7 zile după încheierea testului și primiți un anunț cu acea dată. Pentru restul creditului primiți un memento cu 12 zile și cu 4 zile înainte de expirare."
       },
