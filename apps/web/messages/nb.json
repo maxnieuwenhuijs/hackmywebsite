@@ -1374,7 +1374,7 @@
       "text": "Du velger hva vi tester og hvor mye du maksimalt vil bruke. Du kan følge hvert trinn på kontoen din."
     },
     "team": {
-      "title": "Et eget team av trente agenter.",
+      "title": "Et eget team av trente KI-agenter.",
       "text": "Hver agent er trent for én oppgave og gjør ingenting annet. De jobber på nettstedet ditt samtidig, gir hverandre spor, og en ledende agent dobbeltsjekker hvert resultat før det når deg. Klikk på en agent for å bli kjent med den."
     },
     "evidence": {

@@ -1374,7 +1374,7 @@
       "text": "Du väljer vad vi testar och hur mycket du högst vill lägga. Du kan följa varje steg i ditt konto."
     },
     "team": {
-      "title": "Ett eget team av tränade agenter.",
+      "title": "Ett eget team av tränade AI-agenter.",
       "text": "Varje agent är tränad för en uppgift och gör inget annat. De arbetar på din webbplats samtidigt, ger varandra spår, och en ledande agent dubbelkollar varje resultat innan det når dig. Klicka på en agent för att lära känna den."
     },
     "evidence": {

@@ -1374,7 +1374,7 @@
       "text": "Valitset, mitä testaamme ja paljonko haluat enintään käyttää. Voit seurata jokaista vaihetta tililläsi."
     },
     "team": {
-      "title": "Oma tiimi koulutettuja agentteja.",
+      "title": "Oma tiimi koulutettuja tekoälyagentteja.",
       "text": "Jokainen agentti on koulutettu yhteen tehtävään eikä tee muuta. Ne työskentelevät sivustollasi samaan aikaan, välittävät toisilleen vihjeitä, ja johtava agentti tarkistaa jokaisen tuloksen ennen kuin se päätyy sinulle. Napsauta agenttia tutustuaksesi siihen."
     },
     "evidence": {

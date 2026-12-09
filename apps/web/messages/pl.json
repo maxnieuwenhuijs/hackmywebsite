@@ -1374,7 +1374,7 @@
       "text": "Wybierasz, co testujemy i ile maksymalnie chcesz wydać. Każdy krok możesz śledzić na swoim koncie."
     },
     "team": {
-      "title": "Oddany zespół wyszkolonych agentów.",
+      "title": "Oddany zespół wyszkolonych agentów AI.",
       "text": "Każdy agent jest wyszkolony do jednego zadania i nie robi nic innego. Pracują na Twojej stronie jednocześnie, przekazują sobie tropy, a agent prowadzący sprawdza każdy wynik, zanim do Ciebie trafi. Kliknij agenta, aby go poznać."
     },
     "evidence": {
