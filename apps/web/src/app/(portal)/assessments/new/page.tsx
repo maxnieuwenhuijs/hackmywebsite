@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION, DEEP_AUTHORIZATION, STANDARD_AUTHORIZATION } from "@/lib/authorization";
 import { ON_REQUEST, PACKAGES, PREMIUM_NOTE, formatPrice } from "@/lib/packages";
+import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import type { PackageTier } from "@/lib/packages";
 import { getI18n } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
@@ -252,6 +253,9 @@ export default async function NewAssessmentPage({
                         .join(" · ")}
                     </span>{" "}
                     (excl. VAT). Tick this box and the package you start is the Elite variant at that price.
+                  </span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-600">
+                    If Elite finds nothing, we keep {f.eur(ELITE_CLEAN_FEE_CENTS)} instead of {f.eur(CLEAN_FEE_CENTS)}.
                   </span>
                 </span>
               </label>

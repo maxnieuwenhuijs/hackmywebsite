@@ -14,6 +14,8 @@ export const MIN_TOPUP_CENTS = 5_000;
 export const MAX_TOPUP_CENTS = 10_000_000;
 export const TOPUP_PRESETS = [5_000, 20_000, 50_000, 100_000, 250_000];
 export const CLEAN_FEE_CENTS = 5_000;
+/** A clean Elite run costs us more to produce, so we keep a higher fee of it. */
+export const ELITE_CLEAN_FEE_CENTS = 10_000;
 export const CLEAN_REVIEW_THRESHOLD_CENTS = 25_000;
 export const CREDIT_EXPIRY_DAYS = 42;
 /** Days after a top-up on which we remind the customer that its credit will expire. */
@@ -73,12 +75,12 @@ export function chargeCents(internalCostCents: number): number {
   return Math.ceil(internalCostCents * MARKUP);
 }
 
-export function cleanKeepCents(chargedCents: number): number {
-  return Math.min(chargedCents, CLEAN_FEE_CENTS);
+export function cleanKeepCents(chargedCents: number, cleanFeeCents = CLEAN_FEE_CENTS): number {
+  return Math.min(chargedCents, cleanFeeCents);
 }
 
-export function cleanCreditCents(chargedCents: number): number {
-  return Math.max(0, chargedCents - cleanKeepCents(chargedCents));
+export function cleanCreditCents(chargedCents: number, cleanFeeCents = CLEAN_FEE_CENTS): number {
+  return Math.max(0, chargedCents - cleanKeepCents(chargedCents, cleanFeeCents));
 }
 
 // ------------------------------------------------------------------- top-ups
@@ -120,7 +122,7 @@ export type Settlement = {
    * done for PARTIAL and CANCELLED, min(price, ceil(cost x 12.5)).
    */
   grossChargeCents: number;
-  /** What we keep of a clean result: min(charge, €50). Equal to the charge when the result is not clean. */
+  /** What we keep of a clean result: min(charge, cleanFeeCents). Equal to the charge when not clean. */
   keepCents: number;
   /** Credited back in the same settlement. */
   cleanCreditCents: number;
@@ -140,7 +142,8 @@ export type Settlement = {
  * before it started has no cost and pays nothing. FAILED and INCONCLUSIVE cost nothing, and so
  * does a run whose charge is waived (an abuse stop without valid authorization).
  * A clean COMPLETE result keeps min(charge, €50) and credits the rest: at once when
- * the credit is at most €250, after admin review above that.
+ * the credit is at most €250, after admin review above that. An Elite run passes
+ * ELITE_CLEAN_FEE_CENTS (€100) instead, because its agents cost us more.
  *
  * `free` is a free retest of a Pentest or a Deep test that was queued before that offer ended (retests.ts):
  * it held nothing and costs nothing, whatever its status, so a clean retest has nothing to credit either.
@@ -155,6 +158,8 @@ export function computeSettlement(input: {
   waiveCharge?: boolean;
   free?: boolean;
   maxChargeCents?: number;
+  /** The amount kept on a clean result; defaults to the normal €50 fee. */
+  cleanFeeCents?: number;
 }): Settlement {
   const cost = input.internalCostCents;
   if (typeof cost !== "number" || !Number.isFinite(cost) || cost < 0) {
@@ -171,7 +176,7 @@ export function computeSettlement(input: {
   if (!clean) {
     return { grossChargeCents: gross, keepCents: gross, cleanCreditCents: 0, reviewCreditCents: 0, netChargeCents: gross, clean: false };
   }
-  const keep = cleanKeepCents(gross);
+  const keep = cleanKeepCents(gross, input.cleanFeeCents);
   const credit = gross - keep;
   if (credit > CLEAN_REVIEW_THRESHOLD_CENTS) {
     return { grossChargeCents: gross, keepCents: keep, cleanCreditCents: 0, reviewCreditCents: credit, netChargeCents: gross, clean: true };
