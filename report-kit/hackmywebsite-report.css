@@ -15,6 +15,11 @@
   color-scheme: light;
   --font: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* the logo's type, as on the site: the name in the title font, ".ai" in the accent font */
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-accent: "Reddit Sans", ui-sans-serif, system-ui, sans-serif;
+  /* the blue of the logo: blue-600 of the site (oklch below), blue-500 of the favicon in dark */
+  --logo-blue: #155DFC;
 
   --bg: #F8FAFC;
   --surface: #FFFFFF;
@@ -79,9 +84,14 @@
   --bar-h: 60px;
 }
 
+@supports (color: oklch(0% 0 0)) {
+  :root { --logo-blue: oklch(54.6% 0.245 262.881); }
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
+    --logo-blue: #3B82F6;
     --bg: #0B1120;
     --surface: #0F172A;
     --well: #162036;
@@ -126,6 +136,7 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --logo-blue: #3B82F6;
   --bg: #0B1120;
   --surface: #0F172A;
   --well: #162036;
@@ -271,30 +282,35 @@ h3 { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -.01e
   transform: scaleX(var(--progress, 0));
 }
 
+/* The logo of the site (apps/web/src/components/logo.tsx): a terminal prompt and the name,
+   "hackmywebsite" in the title font and ".ai" in the accent font, italic and blue. Sizes and
+   gaps are the site's, and the mark is centred on the name as there. The address of the site
+   follows on the same baseline; when space runs out only the address is cut off. Its padding
+   keeps descenders out of the clip, the negative margin keeps that padding out of the layout. */
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -.01em;
+  color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
 }
-.brand__mark {
-  width: 28px;
-  height: 28px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: var(--r-lg);
-  background: var(--navy);
-  color: var(--mark-ink);
-  border: 1px solid var(--navy-line);
+.brand__mark { width: 18px; height: 18px; flex: none; }
+.brand__cursor { stroke: var(--logo-blue); }
+.brand__text { display: flex; align-items: baseline; min-width: 0; }
+.brand__name { flex: none; font: 400 17px/1 var(--font-display); letter-spacing: -.02em; }
+.brand__ai { font-family: var(--font-accent); font-style: italic; letter-spacing: 0; color: var(--logo-blue); }
+.brand__site {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-block: 3px;
+  margin-block: -3px;
+  font: 500 15px/1 var(--font);
+  color: var(--ink-2);
 }
-.brand__slash { padding-inline: 6px; font-weight: 500; color: var(--accent-ink); }
-.brand__site { font-weight: 500; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.brand__slash { padding-inline: 6px; color: var(--accent-ink); }
 
 .topnav { display: flex; gap: 2px; }
 .topnav a {
@@ -335,9 +351,10 @@ h3 { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -.01e
   gap: 12px 24px;
   padding-block: 24px;
 }
-.footer .brand { font-size: 14px; }
-.footer .brand__mark { width: 24px; height: 24px; }
-.footer code { margin-left: 4px; font-size: 12px; font-weight: 400; color: var(--muted); }
+/* the smaller size of the site's logo */
+.footer .brand { gap: 6px; }
+.footer .brand__name { font-size: 15px; }
+.footer code { margin-left: 8px; font-size: 12px; font-weight: 400; line-height: 1; color: var(--muted); }
 .footer__meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--muted); }
 .footer__meta a { text-decoration: none; transition: color .15s; }
 .footer__meta a:hover { color: var(--ink); }
@@ -1001,7 +1018,9 @@ details[open] > p { animation: rise .3s var(--ease); }
   h2 { font-size: 22px; line-height: 30px; letter-spacing: -.015em; }
 
   .topbar__inner { gap: 12px; }
-  .brand { font-size: 14px; }
+  .brand { gap: 6px; }
+  .brand__name { font-size: 15px; }
+  .brand__site { font-size: 14px; }
   .brand__slash { padding-inline: 4px; }
   .topbar .btn__text { display: none; }
   .topbar [data-print] { width: 36px; padding: 0; }

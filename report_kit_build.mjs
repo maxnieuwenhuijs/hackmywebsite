@@ -150,6 +150,12 @@ const c = JSON.parse(fs.readFileSync(fs.existsSync(contentPath) ? contentPath : 
 const example = fs.readFileSync(path.join(HERE, 'report-kit', 'voorbeeld.html'), 'utf8');
 const sprite = (example.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/) || [''])[0];
 const headRaw = example.slice(0, example.indexOf('</head>') + 7);
+// The logo of the site (apps/web/src/components/logo.tsx), the same as in voorbeeld.html: the mark,
+// then .brand__text with the name and the host (top bar) or the scan id (footer). The mark is drawn
+// inline because the portal shows a report under a policy that allows no outside images. The
+// stroke attribute of the cursor is the fallback for when the stylesheet is missing.
+const BRAND_MARK = '<svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6.5 5L4 17" stroke="currentColor"/><path class="brand__cursor" d="M13 17h7" stroke="#155DFC"/></svg>';
+const BRAND_NAME = '<span class="brand__name">hackmywebsite<span class="brand__ai">.ai</span></span>';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 // A testflag that the target never returned is not evidence: mask it in raw text.
@@ -758,8 +764,8 @@ ${sprite}
 <header class="topbar">
   <div class="wrap topbar__inner">
     <a class="brand" href="#top" aria-label="hackmywebsite.ai, beveiligingsrapport ${esc(host)}, naar boven">
-      <span class="brand__mark"><svg class="i i--sm" aria-hidden="true"><use href="#i-shield"/></svg></span>
-      <span>hackmywebsite.ai<span class="brand__slash" aria-hidden="true">/</span><span class="brand__site">${esc(host)}</span></span>
+      ${BRAND_MARK}
+      <span class="brand__text">${BRAND_NAME}<span class="brand__site"><span class="brand__slash" aria-hidden="true">/</span>${esc(host)}</span></span>
     </a>
     <nav class="topnav" aria-label="Onderdelen">
       <a href="#overzicht">Overzicht</a>
@@ -1043,8 +1049,8 @@ ${evidenceSection}
 <footer class="footer">
   <div class="wrap footer__inner">
     <span class="brand">
-      <span class="brand__mark"><svg class="i i--xs" aria-hidden="true"><use href="#i-shield"/></svg></span>
-      <span>hackmywebsite.ai<code>${esc(scan.id)}</code></span>
+      ${BRAND_MARK}
+      <span class="brand__text">${BRAND_NAME}<code>${esc(scan.id)}</code></span>
     </span>
     <ul class="footer__meta">
       <li>${esc(started)}</li>
