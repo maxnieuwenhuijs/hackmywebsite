@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { Icon } from "@/components/icon";
 import { ReportKeySetup, type ReportKeyData } from "@/components/portal/report-key-setup";
-import { Explainer } from "@/components/portal/explainer";
+import { IconLines, MoreInfo } from "@/components/portal/more-info";
 import { getT } from "@/i18n/server";
 
 export const dynamic = "force-dynamic";
@@ -41,21 +41,7 @@ export default async function ReportKeyPage() {
     <div>
       <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-        {t("intro")}
-      </p>
-      <div className="max-w-3xl">
-        <Explainer
-          title={t("explainer.title")}
-          open={!active}
-          items={[
-            { icon: "key", title: t("explainer.makeTitle"), text: t("explainer.makeText") },
-            { icon: "lock", title: t("explainer.lockTitle"), text: t("explainer.lockText") },
-            { icon: "visibility_off", title: t("explainer.staffTitle"), text: t("explainer.staffText") },
-          ]}
-          note={t("explainer.note")}
-        />
-      </div>
+      {/* The main action of the page, right under the title: set or manage the key. */}
       <div className="mt-6 max-w-3xl">
         <ClientMessages namespaces={["portal.reportKey.setup"]}>
           <ReportKeySetup
@@ -65,6 +51,19 @@ export default async function ReportKeyPage() {
           />
         </ClientMessages>
       </div>
+      {/* Why a passphrase, and what it protects: closed. The setup itself warns that there is no reset. */}
+      <MoreInfo className="mt-6 max-w-3xl" label={t("explainer.title")}>
+        <p>{t("intro")}</p>
+        <IconLines
+          className="mt-3"
+          lines={[
+            ["key", <><span className="font-medium text-slate-900">{t("explainer.makeTitle")}</span>: {t("explainer.makeText")}</>],
+            ["lock", <><span className="font-medium text-slate-900">{t("explainer.lockTitle")}</span>: {t("explainer.lockText")}</>],
+            ["visibility_off", <><span className="font-medium text-slate-900">{t("explainer.staffTitle")}</span>: {t("explainer.staffText")}</>],
+          ]}
+        />
+        <p className="mt-3 border-t border-slate-200 pt-3">{t("explainer.note")}</p>
+      </MoreInfo>
       <div className="mt-6 flex flex-wrap gap-4 text-sm">
         <Link className="inline-flex items-center gap-2 text-blue-700 hover:underline" href="/dashboard">
           <Icon name="arrow_back" size={16} /> {t("dashboard")}
