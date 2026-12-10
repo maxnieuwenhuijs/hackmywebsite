@@ -85,6 +85,10 @@ sudo ufw enable
 
 ## 4. Install the runtime
 
+On a clean host, `sudo bash scripts/install-worker-ubuntu.sh` does every step below (Node 24, DSH,
+nuclei with templates, Chromium and Playwright dependencies, the worker user and the systemd unit)
+and verifies them. The rest of this section stays as the manual reference.
+
 - [ ] Install Node.js 24.9 or newer with a version manager
 - [ ] Confirm `node --version` is 24.9+
 - [ ] Install Git, curl, jq, unzip and build essentials

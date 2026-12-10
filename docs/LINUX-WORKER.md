@@ -109,6 +109,40 @@ The test container was removed after the check. No API key was written to the wo
 - [ ] Compare a full report against a Windows run.
 - [ ] Decide: Linux becomes primary, or Windows remains the fallback.
 
+## Install a fresh worker host (2026-12-10)
+
+`scripts/install-worker-ubuntu.sh` installs everything the worker needs on Ubuntu 24.04 and is safe to
+run again:
+
+```bash
+sudo bash scripts/install-worker-ubuntu.sh            # install and verify
+sudo bash scripts/install-worker-ubuntu.sh --check    # only show what is there and what is missing
+```
+
+It installs Node 24 (NodeSource), `@deepseek-ai/dsh` globally with the documented allow-scripts list,
+nuclei from the signed release (checksum verified) into `/usr/local/bin`, the nuclei templates into
+`/opt/hmw/nuclei-templates`, Chromium (native package when the distro has one; on Ubuntu 24.04, where
+`chromium` is a snap stub, it installs Google Chrome stable instead), the Playwright browser
+dependencies when `apps/web/node_modules` exists, creates the `hmw` user and `/var/lib/hmw`, copies
+`deploy/worker.env.example` to `/etc/hmw/worker.env` (mode 600) and installs
+`deploy/hmw-worker.service`.
+
+Verified in a clean `ubuntu:24.04` container on 2026-12-10 (with Chromium skipped): Node `v24.24.0`,
+`dsh 0.2.2-rc.5`, nuclei `v3.11.1` with a verified checksum, 14,727 templates, the worker user and
+the mode-600 env file. The Chromium fallback path is exercised on the host itself, not in the
+container.
+
+Then:
+
+1. fill `/etc/hmw/worker.env` (portal URL, worker token, model, pricing file),
+2. write the model key to `/var/lib/hmw/.dsh/.credentials.yaml` (`DEEPSEEK_API_KEY`, `ORCAROUTER_API_KEY`),
+3. register the host on `/admin/workers` and its source address on `/admin/egress`,
+4. `systemctl enable --now hmw-worker` and watch `journalctl -u hmw-worker -f`.
+
+The script installs the **worker** host; the portal host needs only Docker and Compose. The nuclei
+command in `prompts/pentest.md` is portable now: on Linux it runs `nuclei` from PATH with
+`$HMW_NUCLEI_TEMPLATES`, and the legacy Windows path is kept for the current laptop worker.
+
 ## Requirements if the spike passes
 
 - Ubuntu 24.04 LTS

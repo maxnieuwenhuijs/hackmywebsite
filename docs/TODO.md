@@ -207,7 +207,12 @@ then 5 (egress and evidence), then 6 (the publishable report), then 7 (productio
    worker, and the sealed report opens in the portal.
 7. [ ] **Production runtime.** Chrome, nuclei with templates, the DSH CLI/headless host, the DeepSeek
    key and the OrcaRouter key on the worker image; then the Linux worker validation of the same path
-   (`docs/LINUX-WORKER.md`, `docs/LINUX-SERVER-TODO.md`).
+   (`docs/LINUX-WORKER.md`, `docs/LINUX-SERVER-TODO.md`). Partly done 2026-12-10:
+   `scripts/install-worker-ubuntu.sh` (with `--check`), `deploy/hmw-worker.service` and
+   `deploy/worker.env.example` install Node 24, DSH, nuclei + templates and Chromium on a clean
+   Ubuntu host and verify them; the model keys, worker registration and the soak remain. The nuclei
+   command in `prompts/pentest.md` now works on Linux (PATH + `$HMW_NUCLEI_TEMPLATES`) as well as on
+   the legacy Windows worker.
    *Acceptance:* the full-tier soak (ten agents plus Chromium/nuclei) passes with RAM, CPU and rate
    limit headroom, and a full report is produced and published from the worker host.
 
