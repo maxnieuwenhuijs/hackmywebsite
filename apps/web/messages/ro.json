@@ -42,6 +42,22 @@
     "orderedText": "Urmăriți testul în direct în portal. Vedeți ce fac agenții și când este sigilat raportul.",
     "openPortal": "Deschideți portalul"
   },
+  "legal": {
+    "metaTitle": "Informații juridice | hackmywebsite.ai",
+    "metaDescription": "Termenii și condițiile generale, autorizarea de testare, declarația de confidențialitate și celelalte documente juridice ale hackmywebsite.ai, un serviciu al Nerd B.V.",
+    "eyebrow": "Informații juridice",
+    "title": "Acordurile din spatele fiecărui test",
+    "intro": "Atacăm site-uri web, cu permisiune. Aceste documente spun ce ne permiteți să facem, ce promitem, unde se termină răspunderea noastră și ce facem cu datele dumneavoastră. Primele patru formează contractul pe care îl acceptați la fiecare comandă a unui test.",
+    "version": "Versiunea {version}, în vigoare din {date}",
+    "print": "Tipăriți sau salvați ca PDF",
+    "contents": "Cuprins",
+    "languageNote": "Documentele juridice există în neerlandeză și în engleză. Citiți textul în engleză. Dacă diferă, prevalează textul în neerlandeză.",
+    "registered": "înregistrată la Camera de Comerț din Țările de Jos (KVK) cu numărul {kvk}",
+    "more": "Celelalte documente",
+    "questionsTitle": "Aveți o întrebare despre aceste documente?",
+    "questionsText": "hackmywebsite.ai este un serviciu al {company}. Scrieți-ne și vă răspunde un om:",
+    "referenced": "Documentele pe care le numește această declarație:"
+  },
   "languagePicker": {
     "label": "Limbă: {language}",
     "list": "Alegeți o limbă",
@@ -67,6 +83,12 @@
       "email": "E-mail",
       "phone": "Telefon",
       "vat": "TVA"
+    },
+    "legal": {
+      "terms": "Termeni",
+      "privacy": "Confidențialitate",
+      "cookies": "Cookie-uri",
+      "all": "Toate documentele juridice"
     }
   },
   "siteHeader": {
@@ -1521,6 +1543,9 @@
     "sendLink": "Trimiteți linkul magic",
     "localNote": "Modul local vă autentifică imediat. Există doar într-o instalare locală.",
     "mailNote": "Vă trimitem prin e-mail un link care funcționează o singură dată și expiră după {minutes} minute. Folosim această adresă doar pentru cont, notificări și coduri de livrare.",
+    "legal": "Prin autentificare acceptați {terms}. Ce facem cu datele dumneavoastră este explicat în {privacy}.",
+    "legalTerms": "termenii și condițiile generale",
+    "legalPrivacy": "declarația de confidențialitate",
     "continueNote": "După autentificare continuați spre pagina pe care ați cerut-o.",
     "backToSite": "Înapoi la site",
     "needHelp": "Aveți nevoie de ajutor?",

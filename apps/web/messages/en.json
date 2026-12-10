@@ -42,6 +42,22 @@
     "orderedText": "Follow the run live in the portal. You can see what the agents are doing and when the report is sealed.",
     "openPortal": "Open the portal"
   },
+  "legal": {
+    "metaTitle": "Legal | hackmywebsite.ai",
+    "metaDescription": "The general terms and conditions, the testing authorisation, the privacy statement and the other legal documents of hackmywebsite.ai, a service of Nerd B.V.",
+    "eyebrow": "Legal",
+    "title": "The agreements behind every test",
+    "intro": "We attack websites, with permission. These documents say what you allow us to do, what we promise, where our responsibility ends and what we do with your data. The first four are the agreement you accept with every test you order.",
+    "version": "Version {version}, in effect from {date}",
+    "print": "Print or save as PDF",
+    "contents": "Contents",
+    "languageNote": "The legal documents exist in Dutch and in English. You are reading the English text. If the two differ, the Dutch text decides.",
+    "registered": "registered with the Dutch Chamber of Commerce (KVK) under number {kvk}",
+    "more": "The other documents",
+    "questionsTitle": "A question about these documents?",
+    "questionsText": "hackmywebsite.ai is a service of {company}. Write to us and a person answers:",
+    "referenced": "The documents this statement names:"
+  },
   "languagePicker": {
     "label": "Language: {language}",
     "list": "Choose a language",
@@ -67,6 +83,12 @@
       "email": "Email",
       "phone": "Phone",
       "vat": "VAT"
+    },
+    "legal": {
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "cookies": "Cookies",
+      "all": "All legal documents"
     }
   },
   "siteHeader": {
@@ -1521,6 +1543,9 @@
     "sendLink": "Send magic link",
     "localNote": "Local mode signs you in immediately. It only exists on a local deployment.",
     "mailNote": "We mail you a link that works once and expires after {minutes} minutes. We only use this address for your account, notifications and delivery codes.",
+    "legal": "By signing in you accept the {terms}. The {privacy} says what we do with your data.",
+    "legalTerms": "general terms and conditions",
+    "legalPrivacy": "privacy statement",
     "continueNote": "After signing in you continue to the page you asked for.",
     "backToSite": "Back to the site",
     "needHelp": "Need help?",

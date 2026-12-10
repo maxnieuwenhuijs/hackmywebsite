@@ -42,6 +42,22 @@
     "orderedText": "Verfolgen Sie den Lauf live im Portal. Dort sehen Sie, was die Agenten tun und wann der Bericht versiegelt wird.",
     "openPortal": "Portal öffnen"
   },
+  "legal": {
+    "metaTitle": "Rechtliches | hackmywebsite.ai",
+    "metaDescription": "Die Allgemeinen Geschäftsbedingungen, die Testvollmacht, die Datenschutzerklärung und die weiteren rechtlichen Dokumente von hackmywebsite.ai, einem Dienst der Nerd B.V.",
+    "eyebrow": "Rechtliches",
+    "title": "Die Vereinbarungen hinter jeder Prüfung",
+    "intro": "Wir greifen Websites an, mit Erlaubnis. Diese Dokumente legen fest, was Sie uns erlauben, was wir zusagen, wo unsere Verantwortung endet und was wir mit Ihren Daten tun. Die ersten vier bilden die Vereinbarung, die Sie mit jeder Bestellung einer Prüfung akzeptieren.",
+    "version": "Version {version}, gültig ab {date}",
+    "print": "Drucken oder als PDF speichern",
+    "contents": "Inhalt",
+    "languageNote": "Die rechtlichen Dokumente gibt es auf Niederländisch und auf Englisch. Sie lesen den englischen Text. Weichen die beiden voneinander ab, entscheidet der niederländische Text.",
+    "registered": "eingetragen bei der niederländischen Handelskammer (KVK) unter der Nummer {kvk}",
+    "more": "Die anderen Dokumente",
+    "questionsTitle": "Eine Frage zu diesen Dokumenten?",
+    "questionsText": "hackmywebsite.ai ist ein Dienst der {company}. Schreiben Sie uns, es antwortet ein Mensch:",
+    "referenced": "Die Dokumente, die diese Erklärung nennt:"
+  },
   "languagePicker": {
     "label": "Sprache: {language}",
     "list": "Sprache wählen",
@@ -67,6 +83,12 @@
       "email": "E-Mail",
       "phone": "Telefon",
       "vat": "USt-IdNr."
+    },
+    "legal": {
+      "terms": "AGB",
+      "privacy": "Datenschutz",
+      "cookies": "Cookies",
+      "all": "Alle rechtlichen Dokumente"
     }
   },
   "siteHeader": {
@@ -1521,6 +1543,9 @@
     "sendLink": "Magic Link senden",
     "localNote": "Im lokalen Modus werden Sie sofort angemeldet. Er existiert nur bei einer lokalen Installation.",
     "mailNote": "Wir senden Ihnen einen Link, der einmal funktioniert und nach {minutes} Minuten abläuft. Wir verwenden diese Adresse nur für Ihr Konto, Benachrichtigungen und Zustellcodes.",
+    "legal": "Mit der Anmeldung akzeptieren Sie die {terms}. In der {privacy} steht, was wir mit Ihren Daten tun.",
+    "legalTerms": "Allgemeinen Geschäftsbedingungen",
+    "legalPrivacy": "Datenschutzerklärung",
     "continueNote": "Nach der Anmeldung gelangen Sie zur gewünschten Seite.",
     "backToSite": "Zurück zur Website",
     "needHelp": "Brauchen Sie Hilfe?",

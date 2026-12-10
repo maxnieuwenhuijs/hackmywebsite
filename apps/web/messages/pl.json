@@ -42,6 +42,22 @@
     "orderedText": "Śledź test na żywo w portalu. Widzisz, co robią agenci i kiedy raport zostanie zapieczętowany.",
     "openPortal": "Otwórz portal"
   },
+  "legal": {
+    "metaTitle": "Informacje prawne | hackmywebsite.ai",
+    "metaDescription": "Ogólne warunki, upoważnienie do testów, oświadczenie o ochronie prywatności i pozostałe dokumenty prawne hackmywebsite.ai, usługi firmy Nerd B.V.",
+    "eyebrow": "Informacje prawne",
+    "title": "Umowy stojące za każdym testem",
+    "intro": "Atakujemy strony internetowe, za zgodą. Te dokumenty mówią, na co nam pozwalasz, co obiecujemy, gdzie kończy się nasza odpowiedzialność i co robimy z Twoimi danymi. Pierwsze cztery tworzą umowę, którą akceptujesz przy każdym zamówieniu testu.",
+    "version": "Wersja {version}, obowiązuje od {date}",
+    "print": "Drukuj lub zapisz jako PDF",
+    "contents": "Spis treści",
+    "languageNote": "Dokumenty prawne istnieją w języku niderlandzkim i angielskim. Czytasz tekst angielski. W razie różnic rozstrzyga tekst niderlandzki.",
+    "registered": "zarejestrowana w holenderskiej Izbie Handlowej (KVK) pod numerem {kvk}",
+    "more": "Pozostałe dokumenty",
+    "questionsTitle": "Pytanie dotyczące tych dokumentów?",
+    "questionsText": "hackmywebsite.ai to usługa firmy {company}. Napisz do nas, odpowie człowiek:",
+    "referenced": "Dokumenty, które wymienia to oświadczenie:"
+  },
   "languagePicker": {
     "label": "Język: {language}",
     "list": "Wybierz język",
@@ -67,6 +83,12 @@
       "email": "E-mail",
       "phone": "Telefon",
       "vat": "VAT"
+    },
+    "legal": {
+      "terms": "Regulamin",
+      "privacy": "Prywatność",
+      "cookies": "Cookies",
+      "all": "Wszystkie dokumenty prawne"
     }
   },
   "siteHeader": {
@@ -1521,6 +1543,9 @@
     "sendLink": "Wyślij magiczny link",
     "localNote": "Tryb lokalny loguje Cię od razu. Istnieje tylko we wdrożeniu lokalnym.",
     "mailNote": "Wyślemy Ci link, który działa raz i wygasa po {minutes} min. Używamy tego adresu wyłącznie do konta, powiadomień i kodów dostarczenia.",
+    "legal": "Logując się, akceptujesz {terms}. To, co robimy z Twoimi danymi, opisuje {privacy}.",
+    "legalTerms": "ogólne warunki",
+    "legalPrivacy": "oświadczenie o ochronie prywatności",
     "continueNote": "Po zalogowaniu przejdziesz do strony, o którą prosiłeś.",
     "backToSite": "Wróć do strony",
     "needHelp": "Potrzebujesz pomocy?",
