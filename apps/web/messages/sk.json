@@ -809,7 +809,7 @@
         },
         "complete": {
           "title": "Dokončený",
-          "text": "Pošleme vám e-mailom 48-hodinový doručovací kód. Správa z Deep testu sa uvoľní až po tom, čo odborník z nášho tímu skontroluje jej zistenia."
+          "text": "Pošleme vám e-mailom 48-hodinový doručovací kód."
         }
       },
       "empty": "Zatiaľ žiadne testy",
@@ -1349,7 +1349,7 @@
       },
       "duration": {
         "q": "Ako dlho to bude trvať?",
-        "a": "Rýchly sken po spustení zvyčajne trvá {recon}, Pentest {pentest} a Deep test {deep}. Kým čakáte, portál ukazuje vaše miesto v poradí a odhadované okno spustenia, a keď sa test spustí, dostanete e-mail. Správa z Deep testu príde, keď odborník z nášho tímu skontroluje zistenia."
+        "a": "Rýchly sken po spustení zvyčajne trvá {recon}, Pentest {pentest} a Deep test {deep}. Kým čakáte, portál ukazuje vaše miesto v poradí a odhadované okno spustenia, a keď sa test spustí, dostanete e-mail."
       }
     },
     "severity": {

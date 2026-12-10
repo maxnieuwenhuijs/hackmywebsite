@@ -809,7 +809,7 @@
         },
         "complete": {
           "title": "Færdig",
-          "text": "Vi e-mailer en leveringskode, der gælder i 48 timer. Rapporten for en Deep-test frigives først, når en ekspert fra vores team har gennemgået fundene."
+          "text": "Vi e-mailer en leveringskode, der gælder i 48 timer."
         }
       },
       "empty": "Ingen test endnu",
@@ -1349,7 +1349,7 @@
       },
       "duration": {
         "q": "Hvor lang tid tager det?",
-        "a": "En Hurtig scanning tager som regel {recon}, når den er startet, en Pentest {pentest} og en Deep-test {deep}. Mens du venter, viser portalen din plads i køen og et forventet starttidspunkt, og du får en e-mail, når din kørsel starter. Rapporten for en Deep-test følger, når en ekspert fra vores team har gennemgået fundene."
+        "a": "En Hurtig scanning tager som regel {recon}, når den er startet, en Pentest {pentest} og en Deep-test {deep}. Mens du venter, viser portalen din plads i køen og et forventet starttidspunkt, og du får en e-mail, når din kørsel starter."
       }
     },
     "severity": {
