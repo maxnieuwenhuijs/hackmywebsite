@@ -878,6 +878,7 @@
       "nothingWaiting": "Al momento non c’è nulla in attesa.",
       "waiting": "{count, plural, one {Al momento # test è} many {Al momento # test sono} other {Al momento # test sono}} davanti a uno nuovo.",
       "afterQueue": "Dopo averlo messo in coda, la pagina del test mostra la tua posizione e un avvio stimato.",
+      "reportLanguage": "Lingua del report",
       "authorization": "3. Autorizzazione",
       "authorizationNote": "Conserviamo una registrazione di questa autorizzazione con ogni test: chi l’ha data, quando, e per quale dominio e pacchetto.",
       "fromBalance": "Avvia con {price} dal tuo saldo",
@@ -1052,6 +1053,7 @@
         "domain": "Dominio verificato: {host}",
         "proof": "Prova di proprietà valida fino al {date}",
         "notRecorded": "non registrato",
+        "language": "Lingua del report: {language}",
         "authorized": "Autorizzato da te il {date}{aggressive, select, yes {, inclusi i test che modificano dati} other {}}. Conserviamo questa registrazione con il test."
       },
       "source": "Da dove arriva la scansione",

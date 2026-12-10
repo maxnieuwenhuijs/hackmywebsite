@@ -878,6 +878,7 @@
       "nothingWaiting": "Momentálne nič nečaká.",
       "waiting": "{count, plural, one {Pred novým testom je teraz # test} few {Pred novým testom sú teraz # testy} many {Pred novým testom je teraz # testu} other {Pred novým testom je teraz # testov}}.",
       "afterQueue": "Po zaradení do poradia ukáže stránka testu vašu pozíciu a odhadovaný začiatok.",
+      "reportLanguage": "Jazyk správy",
       "authorization": "3. Oprávnenie",
       "authorizationNote": "Pri každom teste uchovávame záznam o tomto oprávnení: kto ho dal, kedy a pre akú doménu a balík.",
       "fromBalance": "Spustiť za {price} zo zostatku",
@@ -1052,6 +1053,7 @@
         "domain": "Overená doména: {host}",
         "proof": "Dôkaz vlastníctva platí do {date}",
         "notRecorded": "nezaznamenané",
+        "language": "Jazyk správy: {language}",
         "authorized": "Oprávnené vami {date}{aggressive, select, yes {, vrátane testov, ktoré menia dáta} other {}}. Tento záznam uchovávame pri teste."
       },
       "source": "Odkiaľ sken prichádza",

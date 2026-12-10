@@ -878,6 +878,7 @@
       "nothingWaiting": "Er wacht nu niets.",
       "waiting": "Er {count, plural, one {staat nu # test} other {staan nu # tests}} voor een nieuwe test.",
       "afterQueue": "Nadat je de test in de wachtrij hebt gezet, toont de testpagina je plek en een verwachte start.",
+      "reportLanguage": "Taal van het rapport",
       "authorization": "3. Machtiging",
       "authorizationNote": "Bij elke test bewaren we een registratie van deze machtiging: wie hem gaf, wanneer, en voor welk domein en pakket.",
       "fromBalance": "Start met {price} van je saldo",
@@ -1052,6 +1053,7 @@
         "domain": "Geverifieerd domein: {host}",
         "proof": "Eigendomsbewijs geldig tot {date}",
         "notRecorded": "niet vastgelegd",
+        "language": "Taal van het rapport: {language}",
         "authorized": "Door jou gemachtigd op {date}{aggressive, select, yes {, inclusief tests die gegevens wijzigen} other {}}. We bewaren deze registratie bij de test."
       },
       "source": "Waar de scan vandaan komt",

@@ -878,6 +878,7 @@
       "nothingWaiting": "Neste momento não há nada à espera.",
       "waiting": "{count, plural, one {Neste momento está # execução} other {Neste momento estão # execuções}} à frente de uma nova.",
       "afterQueue": "Depois de colocar em fila, a página da execução mostra a sua posição e um início estimado.",
+      "reportLanguage": "Idioma do relatório",
       "authorization": "3. Autorização",
       "authorizationNote": "Guardamos um registo desta autorização com cada execução: quem a deu, quando, e para que domínio e pacote.",
       "fromBalance": "Começar com {price} do seu saldo",
@@ -1052,6 +1053,7 @@
         "domain": "Domínio verificado: {host}",
         "proof": "Prova de propriedade válida até {date}",
         "notRecorded": "não registado",
+        "language": "Idioma do relatório: {language}",
         "authorized": "Autorizado pelo senhor em {date}{aggressive, select, yes {, incluindo testes que alteram dados} other {}}. Guardamos este registo com a execução."
       },
       "source": "De onde vem a análise",

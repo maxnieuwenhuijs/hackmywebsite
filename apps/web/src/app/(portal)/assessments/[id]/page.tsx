@@ -7,6 +7,7 @@ import { supportEmail } from "@/lib/email-sender";
 import { CLEAN_REVIEW_THRESHOLD_CENTS, cleanFeeCents } from "@/lib/pricing";
 import { durationBand, isOpenStatus, isWorkingStatus, parseStopReason, planThresholds, spendPct } from "@/lib/assessments";
 import { packageForTier } from "@/lib/packages";
+import { reportLanguageName } from "@/lib/report-languages";
 import { meterCents } from "@/lib/retests";
 import { getI18n, getT } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
@@ -457,6 +458,7 @@ export default async function AssessmentDetailPage({
               lines={[
                 ["verified_user", t("target.domain", { host: run.domain.hostname })],
                 ["event", t("target.proof", { date: run.domain.expiresAt ? f.date(run.domain.expiresAt) : t("target.notRecorded") })],
+                ["translate", t("target.language", { language: reportLanguageName(run.language) })],
                 ...(authorization
                   ? [["gavel", t("target.authorized", { date: f.date(authorization.acceptedAt), aggressive: authorization.aggressive ? "yes" : "no" })] as [string, string]]
                   : []),

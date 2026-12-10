@@ -878,6 +878,7 @@
       "nothingWaiting": "Praegu ei oota midagi.",
       "waiting": "Praegu on uue käivituse ees {count, plural, one {# käivitus} other {# käivitust}}.",
       "afterQueue": "Pärast järjekorda panemist näitab käivituse leht teie kohta ja hinnangulist algust.",
+      "reportLanguage": "Aruande keel",
       "authorization": "3. Volitus",
       "authorizationNote": "Hoiame selle volituse kirjet iga käivitusega: kes selle andis, millal ning millise domeeni ja paketi jaoks.",
       "fromBalance": "Alusta saldost {price} eest",
@@ -1052,6 +1053,7 @@
         "domain": "Kontrollitud domeen: {host}",
         "proof": "Omandi tõend kehtib kuni {date}",
         "notRecorded": "salvestamata",
+        "language": "Aruande keel: {language}",
         "authorized": "Teie volitasite {date}{aggressive, select, yes {, sealhulgas andmeid muutvad testid} other {}}. Hoiame seda kirjet koos käivitusega."
       },
       "source": "Kust skaneerimine tuleb",

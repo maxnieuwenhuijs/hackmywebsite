@@ -878,6 +878,7 @@
       "nothingWaiting": "目前没有等待中的测试。",
       "waiting": "目前有 {count, plural, other {# 个测试}}排在新测试前面。",
       "afterQueue": "加入队列后，测试页面会显示您的位置和预计开始时间。",
+      "reportLanguage": "报告语言",
       "authorization": "3. 授权",
       "authorizationNote": "我们会为每次测试保留此授权的记录：由谁授权、何时授权、针对哪个域名和套餐。",
       "fromBalance": "从余额中扣除 {price} 并开始",
@@ -1052,6 +1053,7 @@
         "domain": "已验证的域名：{host}",
         "proof": "所有权证明有效期至 {date}",
         "notRecorded": "未记录",
+        "language": "报告语言：{language}",
         "authorized": "您于 {date} 授权{aggressive, select, yes {，包括更改数据的测试} other {}}。我们会随测试保留此记录。"
       },
       "source": "扫描来源",

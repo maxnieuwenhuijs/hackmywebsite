@@ -878,6 +878,7 @@
       "nothingWaiting": "Ahora mismo no hay nada esperando.",
       "waiting": "{count, plural, one {Ahora mismo hay # prueba} many {Ahora mismo hay # pruebas} other {Ahora mismo hay # pruebas}} delante de una nueva.",
       "afterQueue": "Cuando la pones en cola, la página de la prueba muestra tu puesto y un inicio estimado.",
+      "reportLanguage": "Idioma del informe",
       "authorization": "3. Autorización",
       "authorizationNote": "Guardamos un registro de esta autorización con cada prueba: quién la dio, cuándo y para qué dominio y paquete.",
       "fromBalance": "Empezar con {price} de tu saldo",
@@ -1052,6 +1053,7 @@
         "domain": "Dominio verificado: {host}",
         "proof": "Prueba de propiedad válida hasta el {date}",
         "notRecorded": "no registrado",
+        "language": "Idioma del informe: {language}",
         "authorized": "Autorizado por ti el {date}{aggressive, select, yes {, incluidas las pruebas que cambian datos} other {}}. Guardamos este registro con la prueba."
       },
       "source": "De dónde sale el análisis",

@@ -878,6 +878,7 @@
       "nothingWaiting": "Intet venter lige nu.",
       "waiting": "{count, plural, one {# kørsel er} other {# kørsler er}} foran en ny lige nu.",
       "afterQueue": "Når du har sat den i kø, viser kørselssiden din plads og et forventet starttidspunkt.",
+      "reportLanguage": "Rapportens sprog",
       "authorization": "3. Tilladelse",
       "authorizationNote": "Vi gemmer denne tilladelse med hver kørsel: hvem der gav den, hvornår, og for hvilket domæne og hvilken pakke.",
       "fromBalance": "Start med {price} fra din saldo",
@@ -1052,6 +1053,7 @@
         "domain": "Bekræftet domæne: {host}",
         "proof": "Ejerskabsbevis gyldigt til {date}",
         "notRecorded": "ikke registreret",
+        "language": "Rapportens sprog: {language}",
         "authorized": "Godkendt af dig den {date}{aggressive, select, yes {, inklusive test, der ændrer data} other {}}. Vi gemmer denne dokumentation sammen med kørslen."
       },
       "source": "Hvor scanningen kommer fra",

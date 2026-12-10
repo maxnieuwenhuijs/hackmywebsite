@@ -878,6 +878,7 @@
       "nothingWaiting": "Inget väntar just nu.",
       "waiting": "{count, plural, one {# körning ligger} other {# körningar ligger}} före en ny just nu.",
       "afterQueue": "När du har köat visar körningssidan din plats och en uppskattad start.",
+      "reportLanguage": "Rapportens språk",
       "authorization": "3. Behörighet",
       "authorizationNote": "Vi sparar en uppgift om den här behörigheten med varje körning: vem som gav den, när, och för vilken domän och vilket paket.",
       "fromBalance": "Starta med {price} från ditt saldo",
@@ -1052,6 +1053,7 @@
         "domain": "Verifierad domän: {host}",
         "proof": "Ägarskapsbeviset gäller till {date}",
         "notRecorded": "inte registrerat",
+        "language": "Rapportens språk: {language}",
         "authorized": "Godkänt av dig {date}{aggressive, select, yes {, inklusive tester som ändrar data} other {}}. Vi sparar den här uppgiften med körningen."
       },
       "source": "Var skanningen kommer från",

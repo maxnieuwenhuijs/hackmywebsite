@@ -878,6 +878,7 @@
       "nothingWaiting": "Rien n’est en attente pour le moment.",
       "waiting": "{count, plural, one {# test est} many {# tests sont} other {# tests sont}} devant un nouveau test en ce moment.",
       "afterQueue": "Une fois en file, la page du test affiche votre position et un démarrage estimé.",
+      "reportLanguage": "Langue du rapport",
       "authorization": "3. Autorisation",
       "authorizationNote": "Nous conservons une trace de cette autorisation avec chaque test : qui l’a donnée, quand, et pour quel domaine et quelle formule.",
       "fromBalance": "Démarrer avec {price} de votre solde",
@@ -1052,6 +1053,7 @@
         "domain": "Domaine vérifié : {host}",
         "proof": "Preuve de propriété valable jusqu’au {date}",
         "notRecorded": "non enregistré",
+        "language": "Langue du rapport : {language}",
         "authorized": "Autorisé par vous le {date}{aggressive, select, yes {, y compris les tests qui modifient des données} other {}}. Nous conservons cette trace avec le test."
       },
       "source": "D’où vient l’analyse",

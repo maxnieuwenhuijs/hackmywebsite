@@ -18,6 +18,7 @@ import { walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
 import { BTN_PRIMARY } from "@/lib/ui";
 import { IconLines, MoreInfo } from "@/components/portal/more-info";
+import { ReportLanguageField } from "@/components/portal/report-language";
 import { createAssessmentAction } from "../actions";
 import { AllowlistNote, publishedScannerRanges } from "../allowlist-note";
 
@@ -57,7 +58,7 @@ export default async function NewAssessmentPage({
   searchParams: Promise<{ error?: string; premium?: string }>;
 }) {
   const user = await requireUser();
-  const { t, f } = await getI18n("portal.newTest");
+  const { locale, t, f } = await getI18n("portal.newTest");
   const tAll = (await getI18n()).t;
   const more = tAll("portal.explainer.more");
   const params = await searchParams;
@@ -272,6 +273,8 @@ export default async function NewAssessmentPage({
               <span className="hidden group-has-[.elite-check:checked]:inline">* {cleanNote(ELITE_CLEAN_FEE_CENTS)}</span>
             </p>
           </section>
+
+          <ReportLanguageField className="rounded-[2px] border border-slate-200 bg-white p-5 sm:px-6" label={t("reportLanguage")} locale={locale} />
 
           <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
             <h2 className="text-sm font-semibold text-slate-900">{t("authorization")}</h2>

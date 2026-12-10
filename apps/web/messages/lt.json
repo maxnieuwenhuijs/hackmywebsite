@@ -878,6 +878,7 @@
       "nothingWaiting": "Šiuo metu niekas nelaukia.",
       "waiting": "Šiuo metu prieš naują testą {count, plural, one {yra # testas} few {yra # testai} many {yra # testo} other {yra # testų}}.",
       "afterQueue": "Įtraukus į eilę, testo puslapyje rodoma jūsų vieta ir numatomas pradžios laikas.",
+      "reportLanguage": "Ataskaitos kalba",
       "authorization": "3. Leidimas",
       "authorizationNote": "Su kiekvienu testu saugome šio leidimo įrašą: kas jį davė, kada ir kuriam domenui bei paketui.",
       "fromBalance": "Pradėti su {price} iš balanso",
@@ -1052,6 +1053,7 @@
         "domain": "Patvirtintas domenas: {host}",
         "proof": "Nuosavybės įrodymas galioja iki {date}",
         "notRecorded": "neužfiksuota",
+        "language": "Ataskaitos kalba: {language}",
         "authorized": "Jūsų leista {date}{aggressive, select, yes {, įskaitant duomenis keičiančius testus} other {}}. Šį įrašą saugome kartu su testu."
       },
       "source": "Iš kur vykdomas skenavimas",

@@ -878,6 +878,7 @@
       "nothingWaiting": "Trenutno nič ne čaka.",
       "waiting": "Pred novim testom {count, plural, one {je trenutno # test} two {sta trenutno # testa} few {so trenutno # testi} other {je trenutno # testov}}.",
       "afterQueue": "Ko test postavite v vrsto, stran testa prikaže vaše mesto in predviden začetek.",
+      "reportLanguage": "Jezik poročila",
       "authorization": "3. Pooblastilo",
       "authorizationNote": "Pri vsakem testu hranimo zapis o tem pooblastilu: kdo ga je dal, kdaj ter za katero domeno in paket.",
       "fromBalance": "Začnite s {price} iz svojega stanja",
@@ -1052,6 +1053,7 @@
         "domain": "Preverjena domena: {host}",
         "proof": "Dokazilo o lastništvu velja do {date}",
         "notRecorded": "ni zabeleženo",
+        "language": "Jezik poročila: {language}",
         "authorized": "Pooblastili ste {date}{aggressive, select, yes {, vključno s testi, ki spreminjajo podatke} other {}}. Ta zapis hranimo skupaj z zagonom."
       },
       "source": "Od kod prihaja pregledovanje",

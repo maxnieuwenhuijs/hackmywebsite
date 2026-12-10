@@ -1121,7 +1121,7 @@ export async function createReportBundleForRun(runId: string) {
     return { status: "no-key" as const };
   }
 
-  const encrypted = encryptReport(buildReportHtml(run, i18nFor(await userLocale(run.userId), "report")), key.publicKeySpki);
+  const encrypted = encryptReport(buildReportHtml(run, i18nFor(run.language, "report")), key.publicKeySpki);
   const bundleId = `report_${randomUUID()}`;
   const { storageKey } = await writeBundleFile(bundleId, encrypted.ciphertext);
   try {

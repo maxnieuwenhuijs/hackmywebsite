@@ -878,6 +878,7 @@
       "nothingWaiting": "Ingenting venter akkurat nå.",
       "waiting": "{count, plural, one {# kjøring er} other {# kjøringer er}} foran en ny akkurat nå.",
       "afterQueue": "Når du har satt den i kø, viser kjøringssiden plassen din og en anslått starttid.",
+      "reportLanguage": "Rapportens språk",
       "authorization": "3. Fullmakt",
       "authorizationNote": "Vi lagrer denne fullmakten med hver kjøring: hvem som ga den, når, og for hvilket domene og hvilken pakke.",
       "fromBalance": "Start med {price} fra saldoen din",
@@ -1052,6 +1053,7 @@
         "domain": "Bekreftet domene: {host}",
         "proof": "Eierskapsbeviset gjelder til {date}",
         "notRecorded": "ikke registrert",
+        "language": "Rapportens språk: {language}",
         "authorized": "Godkjent av deg {date}{aggressive, select, yes {, inkludert tester som endrer data} other {}}. Vi lagrer dette sammen med kjøringen."
       },
       "source": "Hvor skanningen kommer fra",

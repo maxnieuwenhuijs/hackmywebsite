@@ -8,6 +8,7 @@ import { packageForTier, premiumForTier, priceForTier, testLabel } from "@/lib/p
 import type { PackageTier } from "@/lib/packages";
 import { internalCapCents } from "@/lib/pricing";
 import { etaTextIn, holdHost, holdIndex, queueViewForRun, type QueueView } from "@/lib/queue";
+import { reportLanguage } from "@/lib/report-languages";
 import { i18nFor } from "@/i18n/mail";
 import type { Translate } from "@/i18n/translator";
 import { userLocale } from "@/lib/user-locale";
@@ -102,6 +103,8 @@ export async function queueTestRun(input: {
   authorization: TestAuthorization;
   /** The premium-agent variant, priced from the benchmark (src/lib/packages.ts). */
   premium?: boolean;
+  /** The language of the report (src/lib/report-languages.ts). */
+  language?: string;
   orderId?: string;
 }): Promise<Run> {
   const tier = getTier(input.tier);
@@ -125,6 +128,7 @@ export async function queueTestRun(input: {
     aggressive: tier.aggressive,
     premium,
     requestedModel: premiumOption?.model ?? null,
+    language: input.language,
     customerBudgetCents: priceCents,
     // The swarm's internal budget: the price divided by the markup.
     internalCapCents: internalCapCents(priceCents),
@@ -334,6 +338,7 @@ export async function fulfilOrder(orderId: string, source: "webhook" | "provider
       tier: order.tier,
       authorization,
       premium: order.premium,
+      language: order.language,
       orderId: order.id,
     });
   } catch (error) {
@@ -414,6 +419,8 @@ export async function startTestOrder(input: {
   authorization: TestAuthorization;
   /** The premium-agent variant; the price and the provider model come from the package table. */
   premium?: boolean;
+  /** The language of the report (src/lib/report-languages.ts). */
+  language?: string;
 }): Promise<StartedOrder> {
   const provider = paymentProvider();
   const sold = packageForTier(input.tier);
@@ -438,7 +445,11 @@ export async function startTestOrder(input: {
     });
     if (recent) {
       const open = await openCheckoutUrlFor(recent.paymentId);
-      if (open) return { kind: "checkout", url: open, orderId: recent.id };
+      if (open) {
+        // The same test, perhaps with its report in another language by now: the last choice counts.
+        await prisma.testOrder.updateMany({ where: { id: recent.id, runId: null }, data: { language: reportLanguage(input.language) } });
+        return { kind: "checkout", url: open, orderId: recent.id };
+      }
     }
   }
   const { payment, order } = await openTestOrder({
@@ -449,6 +460,7 @@ export async function startTestOrder(input: {
     host: input.domain.hostname,
     tier: input.tier,
     premium,
+    language: input.language,
     authorization: input.authorization,
   });
   if (provider === "dev") {

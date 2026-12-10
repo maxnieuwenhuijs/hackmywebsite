@@ -878,6 +878,7 @@
       "nothingWaiting": "지금은 대기 중인 실행이 없습니다.",
       "waiting": "현재 새 실행 앞에 {count, plural, other {#건의 실행이}} 있습니다.",
       "afterQueue": "대기열에 넣으면 실행 페이지에 대기 순서와 예상 시작 시간이 표시됩니다.",
+      "reportLanguage": "보고서 언어",
       "authorization": "3. 승인",
       "authorizationNote": "모든 실행에 대해 이 승인 기록을 보관합니다. 누가, 언제, 어떤 도메인과 패키지에 대해 승인했는지입니다.",
       "fromBalance": "잔액에서 {price}(으)로 시작",
@@ -1052,6 +1053,7 @@
         "domain": "확인된 도메인: {host}",
         "proof": "소유권 증명 유효 기간: {date}까지",
         "notRecorded": "기록되지 않음",
+        "language": "보고서 언어: {language}",
         "authorized": "{date}에 회원님이 승인{aggressive, select, yes {(데이터를 변경하는 테스트 포함)} other {}}. 이 기록은 실행과 함께 보관됩니다."
       },
       "source": "스캔 출발지",
