@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { isLocale } from "@/i18n/config";
 import { requestLocaleOrNull, saveUserLocale } from "@/lib/user-locale";
-import NextAuth, { AuthError } from "next-auth";
+import NextAuth, { AuthError, CredentialsSignin } from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import Credentials from "next-auth/providers/credentials";
 import Resend from "next-auth/providers/resend";
@@ -12,6 +12,10 @@ import { devFlag } from "@/lib/dev-flags";
 import { SIGN_IN_LIMITS, SIGN_IN_LINK_MINUTES, normalizeAddress } from "@/lib/email-core";
 import { emailMode, sendSignInEmail } from "@/lib/email-sender";
 import { requestMetaFrom } from "@/lib/request-meta";
+import { SESSION_COOKIE_SECONDS } from "@/lib/session-core";
+import { noteActivity, readSession, startSession } from "@/lib/sessions";
+import { rememberSignInCode, takeSignInCode } from "@/lib/sign-in-code";
+import { newSignInCode } from "@/lib/sign-in-code-core";
 import { staffRoleFor, type StaffRole } from "@/lib/staff-roles";
 
 // Sign-in.
@@ -20,13 +24,12 @@ import { staffRoleFor, type StaffRole } from "@/lib/staff-roles";
 // 30 minutes, usable once, limited per address and per network address. The link opens a
 // confirmation page first (src/app/login/confirm), so a mail scanner that fetches every link
 // does not use it up, and nobody is signed in to an account without seeing which one.
+// The same mail carries a 6-digit code to type on the login page instead (src/lib/sign-in-code.ts).
 //
 // Sessions are signed cookies (JWT) that are checked against the account on every request:
 // signing out stamps User.sessionsValidFrom and every older session stops working, on every
-// device. A session also ends 14 days after the sign-in, however often it is renewed.
-
-/** How long a session lasts after the sign-in. */
-export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 14;
+// device. A session also ends after a while without activity, and at the latest some hours after
+// the sign-in, sooner for staff than for customers (src/lib/session-core.ts, src/lib/sessions.ts).
 
 export type SignInFailure = "rate" | "send" | "undeliverable";
 
@@ -36,6 +39,14 @@ export class SignInMailError extends AuthError {
   constructor(reason: SignInFailure) {
     super(`The sign-in mail was not sent (${reason})`);
     this.reason = reason;
+  }
+}
+
+/** Why a typed code did not sign anyone in. The login page turns `code` into a message. */
+export class SignInCodeError extends CredentialsSignin {
+  constructor(reason: "wrong" | "locked" | "rate") {
+    super(`The sign-in code was refused (${reason})`);
+    this.code = reason;
   }
 }
 
@@ -79,31 +90,26 @@ type SessionToken = Record<string, unknown> & {
   email?: string | null;
   role?: string;
   signedInAt?: number;
-  iat?: number;
+  /** Names the row of this sign-in (src/lib/sessions.ts). It stays inside the cookie: no page or answer shows it. */
+  sid?: string;
 };
 
 /** Is this session still good? Returns the refreshed token, or null to end the session. */
 async function checkSession(token: SessionToken) {
-  const select = { id: true, email: true, sessionsValidFrom: true } as const;
-  const id = typeof token.id === "string" ? token.id : typeof token.sub === "string" ? token.sub : null;
-  const email = typeof token.email === "string" ? token.email.toLowerCase() : null;
-  const account = id
-    ? await prisma.user.findUnique({ where: { id }, select })
-    : email
-      ? await prisma.user.findUnique({ where: { email }, select })
-      : null;
-  if (!account?.email) return null;
-
-  // Sessions from before this field existed fall back to the moment the cookie was issued.
-  const signedInAt = typeof token.signedInAt === "number" ? token.signedInAt : typeof token.iat === "number" ? token.iat * 1000 : 0;
-  if (account.sessionsValidFrom && signedInAt < account.sessionsValidFrom.getTime()) return null;
-  if (Date.now() - signedInAt > SESSION_MAX_AGE_SECONDS * 1000) return null;
-
-  token.id = account.id;
-  token.email = account.email;
-  token.role = roleFor(account.email);
-  token.signedInAt = signedInAt;
+  const session = await readSession(token);
+  if (session?.state !== "active") return null;
+  await noteActivity(session);
+  token.email = session.user.email;
+  token.role = roleFor(session.user.email);
   return token;
+}
+
+/** The account of an address that has just been proven with a code: a new one for a new address, as with the link. */
+async function accountForProvenAddress(email: string) {
+  const known = await prisma.user.findUnique({ where: { email }, select: { id: true } });
+  const now = new Date();
+  const user = await prisma.user.upsert({ where: { email }, update: { emailVerified: now }, create: { email, emailVerified: now } });
+  return { id: user.id, email, name: user.name, firstSignIn: !known };
 }
 
 // ---------------------------------------------------------------- the sign-in mail
@@ -133,7 +139,12 @@ function signInAllowedFrom(ip: string | null): boolean {
   return true;
 }
 
-type SignInLinkRequest = { identifier: string; url: string; expires: Date; request: Request };
+/** Auth.js stores sha256(token + secret) of a link, never the token. */
+function hashLinkToken(token: string): string {
+  return createHash("sha256").update(`${token}${process.env.AUTH_SECRET ?? ""}`).digest("hex");
+}
+
+type SignInLinkRequest = { identifier: string; token: string; url: string; expires: Date; request: Request };
 
 /**
  * Auth.js calls this to send the link, does some work of its own and only then awaits the result.
@@ -158,11 +169,18 @@ async function deliverSignInLink(params: SignInLinkRequest) {
   // The language of the visitor who asked: used for an address without an account or without a choice.
   const cookieLocale = /(?:^|;\s*)hmw-locale=([^;]+)/.exec(params.request.headers.get("cookie") || "")?.[1];
   const locale = isLocale(cookieLocale) ? cookieLocale : null;
-  const result = await sendSignInEmail({ to: params.identifier, url: confirm.toString(), expires: params.expires, locale });
+  const code = newSignInCode();
+  const result = await sendSignInEmail({ to: params.identifier, url: confirm.toString(), code, expires: params.expires, locale });
   if (result.status === "suppressed") throw new SignInMailError("undeliverable");
   if (result.status === "failed") throw new SignInMailError("send");
   // "limited" is answered like "sent": this address already holds working links, and the
   // answer must not tell a stranger anything about the mailbox.
+  await rememberSignInCode({
+    email: params.identifier,
+    code: result.status === "sent" ? code : null,
+    tokenHash: hashLinkToken(params.token),
+    expires: params.expires,
+  });
 }
 
 /**
@@ -172,9 +190,7 @@ async function deliverSignInLink(params: SignInLinkRequest) {
 export async function signInLinkIsValid(token: string, email: string): Promise<boolean> {
   const identifier = normalizeAddress(email);
   if (!identifier || !/^[a-f0-9]{32,128}$/i.test(token)) return false;
-  // Auth.js stores sha256(token + secret), never the token.
-  const hashed = createHash("sha256").update(`${token}${process.env.AUTH_SECRET ?? ""}`).digest("hex");
-  const row = await prisma.verificationToken.findUnique({ where: { identifier_token: { identifier, token: hashed } } });
+  const row = await prisma.verificationToken.findUnique({ where: { identifier_token: { identifier, token: hashLinkToken(token) } } });
   return Boolean(row && row.expires.getTime() > Date.now());
 }
 
@@ -194,6 +210,19 @@ if (emailMode() === "resend") {
         return address;
       },
       sendVerificationRequest: sendSignInLink,
+    }),
+    // The code in that same mail, typed on the login page.
+    Credentials({
+      id: "mail-code",
+      name: "Code from the sign-in mail",
+      credentials: { email: { label: "Email", type: "email" }, code: { label: "Code" } },
+      async authorize(credentials, request) {
+        const answer = await takeSignInCode({ email: credentials?.email, code: credentials?.code, ip: requestMetaFrom(request).ip });
+        if (!answer.ok) throw new SignInCodeError(answer.reason);
+        // Wallet, role and name are set in the jwt callback, the same way as for a magic link.
+        const user = await accountForProvenAddress(answer.email);
+        return user;
+      },
     }),
   );
 }
@@ -225,7 +254,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   secret: process.env.AUTH_SECRET,
   // No trustHost here: Auth.js trusts the Host header only when AUTH_URL (or AUTH_TRUST_HOST) is set
   // or outside production. In production the sign-in link is always built from AUTH_URL.
-  session: { strategy: "jwt", maxAge: SESSION_MAX_AGE_SECONDS },
+  session: { strategy: "jwt", maxAge: SESSION_COOKIE_SECONDS },
   // Our own pages for every state. Auth.js adds ?error=<code> or ?provider=...&type=email itself.
   pages: { signIn: "/login", verifyRequest: "/login", error: "/login", signOut: "/dashboard" },
   providers,
@@ -234,6 +263,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       // Expected outcomes are one calm line, not a stack trace an attacker can multiply.
       if (error instanceof SignInMailError) {
         console.warn(`[auth] sign-in mail not sent: ${error.reason}`);
+        return;
+      }
+      if (error instanceof SignInCodeError) {
+        console.warn(`[auth] sign-in code refused: ${error.code}`);
         return;
       }
       const name = error instanceof AuthError ? error.type : error.name;
@@ -263,7 +296,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user, account: provider, isNewUser }) {
       const session = token as SessionToken;
       if (user) {
-        // A sign-in just succeeded (magic link or the local dev provider).
+        // A sign-in just succeeded (magic link, its code or the local dev provider).
         const id = (user as { id?: string }).id;
         const email = normalizeAddress(user.email);
         if (!id || !email) return null;
@@ -278,7 +311,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           action: "auth.sign_in",
           target: `user:${id}`,
           userId: id,
-          meta: { method: provider?.provider === "dev" ? "dev" : "magic_link", firstSignIn: Boolean(isNewUser) },
+          meta: {
+            method: provider?.provider === "dev" ? "dev" : provider?.provider === "mail-code" ? "mail_code" : "magic_link",
+            firstSignIn: Boolean(isNewUser || (user as { firstSignIn?: boolean }).firstSignIn),
+          },
         });
         session.id = id;
         session.sub = id;
@@ -286,6 +322,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         session.name = account.name;
         session.role = account.role;
         session.signedInAt = Date.now();
+        session.sid = await startSession(id, session.signedInAt);
         return token;
       }
       // Every later request: the session must still belong to a live account and must not be revoked.
@@ -311,6 +348,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (!id) return;
       const revoked = await prisma.user.updateMany({ where: { id }, data: { sessionsValidFrom: new Date() } });
       if (revoked.count === 0) return;
+      await prisma.session.deleteMany({ where: { userId: id } });
       const email = typeof token?.email === "string" ? token.email : null;
       await audit({
         actor: actorFor(email),

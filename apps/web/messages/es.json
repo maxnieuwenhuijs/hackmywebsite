@@ -1558,6 +1558,8 @@
       "send": "Ahora mismo no hemos podido enviar el correo de inicio de sesión. Inténtalo de nuevo en un minuto.",
       "undeliverable": "No enviamos correo a esta dirección: correos anteriores rebotaron o se marcaron como no deseados, así que no se ha enviado ningún enlace. Escribe a {support} desde ese buzón y lo revisamos. Si inicias sesión con otra dirección, se abre una cuenta distinta y vacía.",
       "verification": "Ese enlace de inicio de sesión ya no es válido. Un enlace funciona una sola vez y caduca a los {minutes} minutos. Pide uno nuevo abajo.",
+      "code": "El código es incorrecto o ya no es válido. Mira el correo más reciente o pide uno nuevo abajo.",
+      "codeLocked": "Demasiados códigos incorrectos. Usa el enlace del correo o espera {minutes} minutos.",
       "accessDenied": "Esta cuenta no puede iniciar sesión.",
       "default": "No se ha podido iniciar sesión. Inténtalo de nuevo."
     },
@@ -1579,11 +1581,22 @@
       "wrong": "¿Dirección incorrecta? Escríbela de nuevo abajo",
       "limit": "Como máximo {limit} enlaces cada {minutes} minutos, {daily} al día"
     },
+    "code": {
+      "label": "O escribe el código del correo",
+      "have": "Tengo un código"
+    },
+    "signedOut": {
+      "idle": "Cerramos tu sesión tras {minutes} minutos sin actividad.",
+      "max": "Cerramos tu sesión: dura {hours} horas como máximo."
+    },
     "workEmail": "Correo del trabajo",
     "enterLocal": "Entrar en el portal local",
     "sendLink": "Enviar enlace mágico",
     "localNote": "El modo local inicia tu sesión de inmediato. Solo existe en una instalación local.",
-    "mailNote": "Te enviamos un enlace que funciona una sola vez y caduca a los {minutes} minutos. Solo usamos esta dirección para tu cuenta, tus avisos y tus códigos de entrega.",
+    "mailNotes": {
+      "both": "Te enviamos un enlace y un código",
+      "address": "Solo usamos tu dirección para tu cuenta, tus avisos y tus códigos de entrega"
+    },
     "legal": "Al iniciar sesión aceptas las {terms}. La {privacy} explica qué hacemos con tus datos.",
     "legalTerms": "condiciones generales",
     "legalPrivacy": "declaración de privacidad",
@@ -1596,7 +1609,7 @@
       "aboutTo": "Vas a iniciar sesión como",
       "switching": "Ahora mismo este navegador tiene la sesión iniciada como {current}. Si continúas, cambia a la cuenta de arriba.",
       "button": "Iniciar sesión",
-      "note": "El enlace funciona una sola vez y caduca {minutes} minutos después de solicitarlo. ¿No lo has pedido tú? Cierra esta página: no pasa nada hasta que pulses el botón."
+      "notAsked": "¿No lo has pedido tú? Cierra esta página: no pasa nada hasta que pulses el botón"
     }
   },
   "confirmAddress": {
@@ -1980,8 +1993,9 @@
     "signIn": {
       "subject": "Tu enlace de acceso a hackmywebsite.ai",
       "title": "Inicia sesión en hackmywebsite.ai",
-      "body": "Usa el botón de abajo para iniciar sesión. El enlace funciona una vez y caduca en {minutes} minutos.",
-      "ignore": "¿No lo has pedido? Ignora este correo. Sin el enlace nadie entra y no se crea ninguna cuenta.",
+      "body": "Pulsa el botón o escribe el código en la página de inicio de sesión. Funciona una vez, válido {minutes} minutos.",
+      "code": "Código de acceso",
+      "ignore": "¿No lo has pedido? Ignora este correo: sin él nadie entra. No compartas nunca el código.",
       "cta": "Iniciar sesión"
     },
     "accountDeletionScheduled": {

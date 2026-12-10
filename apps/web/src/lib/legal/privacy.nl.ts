@@ -35,7 +35,7 @@ export const privacyNl: LegalText = {
             rows: [
               [
                 "Account en inloggen",
-                "E-mailadres, de naam die wij uit je e-mailadres afleiden, je taal, de momenten waarop je inlogt, je IP-adres en het type browser. Wij gebruiken geen wachtwoorden: je logt in met een link in een e-mail.",
+                "E-mailadres, de naam die wij uit je e-mailadres afleiden, je taal, de momenten waarop je inlogt, het moment waarop je het portaal voor het laatst gebruikte, je IP-adres en het type browser. Wij gebruiken geen wachtwoorden: je logt in met een link of een code in een e-mail.",
                 "Uitvoering van de overeenkomst",
                 "Zolang je account bestaat. Na verwijdering van het account worden naam en e-mailadres gewist.",
               ],
@@ -136,7 +136,7 @@ export const privacyNl: LegalText = {
           items: [
             "Verbindingen met de site en het portaal zijn versleuteld.",
             "Een rapport wordt versleuteld met een sleutel die in jouw browser is gemaakt. Wij bewaren alleen de versleutelde versie en kunnen het rapport niet lezen. De korte lijst van bevindingen in het portaal (titel, ernst, status en plaats) en de voortgangsberichten zijn niet op die manier verzegeld.",
-            "Inloglinks, rapportcodes en toegangstokens bewaren wij alleen als hash, niet in leesbare vorm.",
+            "Inloglinks, inlogcodes, rapportcodes en toegangstokens bewaren wij alleen als hash, niet in leesbare vorm.",
             "Medewerkers hebben toegang op basis van hun rol, loggen in met een tweede factor, en hun handelingen worden vastgelegd.",
             "De systemen die de tests uitvoeren hebben geen toegang tot de klantendatabase en weten niet van welke klant een test is.",
             "Het rapport maskeert wachtwoorden, tokens, sleutels en e-mailadressen die tijdens een test zijn gezien.",

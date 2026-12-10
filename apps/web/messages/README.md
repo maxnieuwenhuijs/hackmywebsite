@@ -105,6 +105,14 @@ Guide text may carry two marks. Keep them exactly as they are and translate only
 Prices, periods and run times in a guide are placeholders (`{quick}`, `{proofDays}`, `{pentestTime}`
 and the like). Never write an amount or a number of days into the text.
 
+`guides.figures.<name>` holds the words of one screen that the guides show: `alt` says what is on
+the screen for a reader who cannot see it, and `caption` is the line under the picture (it may carry
+a link). Which guide shows which screen is in `src/lib/guides.ts`. The pictures themselves are in
+`public/guide-screens/<language>/` and exist in English and Dutch: a language without its own
+pictures shows the English ones, so translate `guides.figures` only together with pictures in that
+language (the README of the app, "Guide screens", says how they are made). Name the buttons and
+pages in `alt` the way the pictures of that language show them.
+
 ## Language addresses
 
 Four kinds of public page have an address per language: the homepage, the sample report, the guides

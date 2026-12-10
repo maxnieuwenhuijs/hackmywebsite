@@ -237,13 +237,24 @@ test("the header shows the logo and the name, the footer the company and its KvK
   assert.ok(!plain.text.includes("KvK"));
 });
 
-test("the sign-in mail says how long the link lasts and that it works once", () => {
-  const { subject, content } = signInMail({ url: "https://app.example.com/login/confirm?token=abc" });
+test("the sign-in mail has a link and a code, works once, and says how long", () => {
+  const { subject, content } = signInMail({ url: "https://app.example.com/login/confirm?token=abc", code: "012345" });
   assert.equal(subject, "Your sign-in link for hackmywebsite.ai");
   assert.equal(SIGN_IN_LINK_MINUTES, 30);
-  assert.match(content.paragraphs[0], /works once and expires in 30 minutes/);
+  assert.match(content.paragraphs[0], /Press the button, or type the code/);
+  assert.match(content.paragraphs[0], /Works once, valid for 30 minutes\./);
+  assert.match(content.paragraphs[1], /Never share the code\./);
   assert.equal(content.cta.href, "https://app.example.com/login/confirm?token=abc");
+  assert.deepEqual(content.code, { label: "Sign-in code", value: "012345" });
   assert.ok(!subject.includes("token"));
+  // The subject is kept in the outbox and shown on a locked phone: no code in it.
+  assert.ok(!/\d{6}/.test(subject));
+
+  // A phone offers the one six-digit number of the mail as the code, and a preview starts with it.
+  const { html, text } = renderEmail(content, { ...BRAND, company: { name: "Nerd B.V.", kvk: "97323284" } });
+  assert.deepEqual(html.match(/\b\d{6}\b/g), ["012345"]);
+  assert.deepEqual(text.match(/\b\d{6}\b/g), ["012345"]);
+  assert.ok(text.startsWith("Sign-in code: 012345\n"));
   assert.deepEqual(SIGN_IN_LIMITS.perAddress, { limit: 3, windowMs: 15 * 60_000 });
   assert.deepEqual(SIGN_IN_LIMITS.perIp, { limit: 10, windowMs: 10 * 60_000 });
 });

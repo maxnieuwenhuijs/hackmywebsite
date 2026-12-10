@@ -6,6 +6,7 @@ import { availableWalletCents } from "@/lib/assessments";
 import { walletForDisplay } from "@/lib/wallet";
 import { adoptCookieLocale } from "@/lib/user-locale";
 import { PortalShell } from "@/components/portal/shell";
+import { SessionWatch } from "@/components/session-watch";
 import { loginPathFor } from "@/app/login/return-path";
 import { getI18n } from "@/i18n/server";
 
@@ -29,6 +30,7 @@ export default async function PortalLayout({ children }: { children: React.React
       balance={f.eur(availableWalletCents(wallet))}
       unread={unread}
     >
+      <SessionWatch />
       {children}
     </PortalShell>
   );

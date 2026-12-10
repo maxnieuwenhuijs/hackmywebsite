@@ -153,7 +153,8 @@ guides in English (the fallback) until they are translated. To translate a guide
 
 | Group | Keys | Translated in |
 |---|---|---|
-| `guides.*` without `items` (the guides page and the labels of a guide page) | 23 | en, nl |
+| `guides.*` without `items` and `figures` (the guides page and the labels of a guide page) | 23 | en, nl |
+| `guides.figures.*` (the description and the caption of the 19 screens the guides show) | 38 | en, nl |
 | `guides.items.firstTest.*` | 47 | en, nl |
 | `guides.items.verifyDomain.*` | 58 | en, nl |
 | `guides.items.prepareSite.*` | 44 | en, nl |

@@ -1558,6 +1558,8 @@
       "send": "E-mail na prihlásenie sa nám teraz nepodarilo odoslať. Skúste to znova o minútu.",
       "undeliverable": "Na túto adresu neposielame e-maily: predchádzajúca pošta sa vrátila alebo bola nahlásená ako nevyžiadaná, preto sme odkaz neposlali. Napíšte na {support} z tejto schránky a pozrieme sa na to. Prihlásenie inou adresou otvorí samostatný, prázdny účet.",
       "verification": "Tento prihlasovací odkaz už nie je platný. Odkaz funguje raz a vyprší po {minutes} minútach. Nižšie si vyžiadajte nový.",
+      "code": "Kód je nesprávny alebo už neplatí. Pozrite si najnovší e-mail alebo si nižšie vyžiadajte nový.",
+      "codeLocked": "Priveľa nesprávnych kódov. Použite odkaz v e-maile alebo počkajte {minutes} minút.",
       "accessDenied": "Tento účet sa nemôže prihlásiť.",
       "default": "Prihlásenie sa nepodarilo. Skúste to znova."
     },
@@ -1579,11 +1581,22 @@
       "wrong": "Nesprávna adresa? Zadajte ju nižšie znova",
       "limit": "Limit odkazov: {limit} za {minutes} minút, {daily} za deň"
     },
+    "code": {
+      "label": "Alebo zadajte kód z e-mailu",
+      "have": "Mám kód"
+    },
+    "signedOut": {
+      "idle": "Po {minutes} minútach bez aktivity sme vás odhlásili.",
+      "max": "Odhlásili sme vás: prihlásenie trvá najviac {hours} hodín."
+    },
     "workEmail": "Pracovný e-mail",
     "enterLocal": "Vstúpiť do lokálneho portálu",
     "sendLink": "Poslať magický odkaz",
     "localNote": "Lokálny režim vás prihlási okamžite. Existuje len na lokálnom nasadení.",
-    "mailNote": "Pošleme vám odkaz, ktorý funguje raz a vyprší po {minutes} minútach. Túto adresu používame len pre váš účet, upozornenia a doručovacie kódy.",
+    "mailNotes": {
+      "both": "Pošleme vám odkaz a kód",
+      "address": "Vašu adresu používame len pre účet, upozornenia a doručovacie kódy"
+    },
     "legal": "Prihlásením prijímate {terms}. Čo robíme s vašimi údajmi, opisuje {privacy}.",
     "legalTerms": "všeobecné obchodné podmienky",
     "legalPrivacy": "vyhlásenie o ochrane súkromia",
@@ -1596,7 +1609,7 @@
       "aboutTo": "Chystáte sa prihlásiť ako",
       "switching": "Tento prehliadač je práve prihlásený ako {current}. Pokračovaním ho prepnete na účet uvedený vyššie.",
       "button": "Prihlásiť sa",
-      "note": "Odkaz funguje raz a vyprší {minutes} minút po vyžiadaní. Nežiadali ste oň? Zatvorte túto stránku: kým nestlačíte tlačidlo, nič sa nestane."
+      "notAsked": "Nežiadali ste o to? Zatvorte túto stránku: kým nestlačíte tlačidlo, nič sa nestane"
     }
   },
   "confirmAddress": {
@@ -1980,8 +1993,9 @@
     "signIn": {
       "subject": "Váš prihlasovací odkaz do hackmywebsite.ai",
       "title": "Prihláste sa do hackmywebsite.ai",
-      "body": "Prihláste sa tlačidlom nižšie. Odkaz funguje raz a jeho platnosť vyprší o {minutes} min.",
-      "ignore": "Nežiadali ste o to? Tento e-mail ignorujte. Bez odkazu sa nikto neprihlási a žiadny účet nevznikne.",
+      "body": "Stlačte tlačidlo alebo zadajte kód na prihlasovacej stránke. Funguje raz, platí {minutes} minút.",
+      "code": "Prihlasovací kód",
+      "ignore": "Nežiadali ste o to? Tento e-mail ignorujte: bez neho sa nikto neprihlási. Kód nikomu neprezrádzajte.",
       "cta": "Prihlásiť sa"
     },
     "accountDeletionScheduled": {

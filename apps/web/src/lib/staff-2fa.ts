@@ -1,9 +1,9 @@
 import { cookies } from "next/headers";
 import { safeReturnPath } from "@/app/login/return-path";
-import { SESSION_MAX_AGE_SECONDS } from "@/auth";
 import { adminActor, audit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { appBaseUrl } from "@/lib/email-sender";
+import { sessionLimits } from "@/lib/session-core";
 import {
   LOCK_MINUTES,
   MAX_WRONG_CODES,
@@ -26,7 +26,7 @@ import {
 // The mandatory second factor of staff (S3c, docs/SIMULATION-OPEN-DECISIONS.md).
 //
 // A staff address, whatever its role (ADMIN_EMAILS, OPS_EMAILS, SUPPORT_EMAILS: S3d), signs in
-// with a magic link like everyone else, and then has to enter a 6-digit code from an
+// by mail like everyone else (link or code), and then has to enter a 6-digit code from an
 // authenticator app before the console opens (requireAdmin() in src/lib/authz.ts sends it here).
 // The pages are under /login/two-factor, outside the admin layout, so the gate cannot send anyone
 // round in a circle.
@@ -35,7 +35,8 @@ import {
 //              code, and the ten recovery codes are shown once, right then.
 //   challenge  a second factor, but not for this session: /login/two-factor
 //   passed     a signed HttpOnly cookie binds the passed challenge to this sign-in (account and
-//              sign-in time). It ends with the session, after 12 hours at the latest.
+//              sign-in time). It ends with the session: after 30 minutes without activity, and
+//              after 12 hours at the latest (src/lib/session-core.ts).
 //
 // A code works once (the step is remembered). Five wrong codes in a row lock the account for 15
 // minutes, with an audit row. Nobody switches off their own second factor: another member of
@@ -120,7 +121,7 @@ export async function secondFactorState(userId: string, signedInAt: number): Pro
 /** Mark this session as past the second factor. For server actions only (it sets a cookie). */
 export async function grantPass(userId: string, signedInAt: number): Promise<void> {
   const now = Date.now();
-  const expiresAt = Math.min(now + PASS_MAX_AGE_MS, signedInAt + SESSION_MAX_AGE_SECONDS * 1000);
+  const expiresAt = Math.min(now + PASS_MAX_AGE_MS, signedInAt + sessionLimits(true).maxMs);
   (await cookies()).set(PASS_COOKIE, signPass({ userId, signedInAt, expiresAt }, key("pass")), {
     ...cookieOptions("/"),
     expires: new Date(expiresAt),

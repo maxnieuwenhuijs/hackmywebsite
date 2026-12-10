@@ -1558,6 +1558,8 @@
       "send": "Mēs pašlaik nevarējām nosūtīt pierakstīšanās e-pastu. Mēģiniet vēlreiz pēc minūtes.",
       "undeliverable": "Mēs nesūtām e-pastu uz šo adresi: iepriekšējie e-pasti uz to tika atgriezti vai atzīmēti kā nevēlami, tāpēc saite netika nosūtīta. Rakstiet uz {support} no šīs pastkastītes, un mēs to izskatīsim. Pierakstoties ar citu adresi, tiek atvērts atsevišķs, tukšs konts.",
       "verification": "Šī pierakstīšanās saite vairs nav derīga. Saite darbojas vienu reizi un beidzas pēc {minutes} minūtēm. Pieprasiet jaunu zemāk.",
+      "code": "Kods ir nepareizs vai vairs nav derīgs. Skatiet jaunāko e-pastu vai pieprasiet jaunu zemāk.",
+      "codeLocked": "Pārāk daudz nepareizu kodu. Izmantojiet saiti e-pastā vai pagaidiet {minutes} minūtes.",
       "accessDenied": "Šis konts nevar pierakstīties.",
       "default": "Pierakstīšanās neizdevās. Mēģiniet vēlreiz."
     },
@@ -1579,11 +1581,22 @@
       "wrong": "Nepareiza adrese? Ievadiet to vēlreiz zemāk",
       "limit": "Ne vairāk kā {limit} saites {minutes} minūtēs, {daily} dienā"
     },
+    "code": {
+      "label": "Vai ievadiet kodu no e-pasta",
+      "have": "Man ir kods"
+    },
+    "signedOut": {
+      "idle": "Sesija beidzās pēc {minutes} minūtēm bez darbības.",
+      "max": "Sesija beidzās: tā ilgst ne vairāk kā {hours} stundas."
+    },
     "workEmail": "Darba e-pasts",
     "enterLocal": "Ieiet lokālajā portālā",
     "sendLink": "Sūtīt maģisko saiti",
     "localNote": "Lokālajā režīmā jūs tiekat pierakstīts uzreiz. Tas pastāv tikai lokālā izvietojumā.",
-    "mailNote": "Mēs nosūtām jums saiti, kas darbojas vienu reizi un beidzas pēc {minutes} minūtēm. Šo adresi izmantojam tikai jūsu kontam, paziņojumiem un piegādes kodiem.",
+    "mailNotes": {
+      "both": "Mēs nosūtām jums saiti un kodu",
+      "address": "Jūsu adresi izmantojam tikai kontam, paziņojumiem un piegādes kodiem"
+    },
     "legal": "Pierakstoties jūs piekrītat {terms}. Ko mēs darām ar jūsu datiem, skaidro {privacy}.",
     "legalTerms": "vispārīgajiem noteikumiem",
     "legalPrivacy": "privātuma paziņojums",
@@ -1596,7 +1609,7 @@
       "aboutTo": "Jūs grasāties pierakstīties kā",
       "switching": "Šis pārlūks pašlaik ir pierakstīts kā {current}. Turpinot tas tiks pārslēgts uz augstāk norādīto kontu.",
       "button": "Pierakstīties",
-      "note": "Saite darbojas vienu reizi un beidzas {minutes} minūtes pēc pieprasījuma. Jūs to nepieprasījāt? Aizveriet šo lapu: nekas nenotiek, kamēr poga nav nospiesta."
+      "notAsked": "Jūs to nepieprasījāt? Aizveriet šo lapu: nekas nenotiek, kamēr poga nav nospiesta"
     }
   },
   "confirmAddress": {
@@ -1980,8 +1993,9 @@
     "signIn": {
       "subject": "Jūsu pieteikšanās saite hackmywebsite.ai",
       "title": "Pieteikties hackmywebsite.ai",
-      "body": "Izmantojiet pogu zemāk, lai pieteiktos. Saite darbojas vienu reizi un zaudē derīgumu pēc {minutes} minūtēm.",
-      "ignore": "Jūs to nepieprasījāt? Ignorējiet šo e-pastu. Bez saites neviens netiek iekšā, un konts netiek izveidots.",
+      "body": "Nospiediet pogu vai ievadiet kodu pieteikšanās lapā. Darbojas vienreiz, derīgs {minutes} minūtes.",
+      "code": "Pieteikšanās kods",
+      "ignore": "Jūs to nepieprasījāt? Ignorējiet šo e-pastu: bez tā neviens netiek iekšā. Nekad neizpaudiet kodu.",
       "cta": "Pieteikties"
     },
     "accountDeletionScheduled": {

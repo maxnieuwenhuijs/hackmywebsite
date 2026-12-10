@@ -1558,6 +1558,8 @@
       "send": "Trenutačno nismo mogli poslati e-poštu za prijavu. Pokušajte ponovno za minutu.",
       "undeliverable": "Na ovu adresu ne šaljemo poštu: ranija pošta na nju vraćena je ili prijavljena kao neželjena, pa poveznica nije poslana. Pišite na {support} s tog sandučića i istražit ćemo. Prijava drugom adresom otvara zaseban, prazan račun.",
       "verification": "Ta poveznica za prijavu više ne vrijedi. Poveznica radi jednom i istječe nakon {minutes} minuta. Zatražite novu u nastavku.",
+      "code": "Kod je pogrešan ili više ne vrijedi. Pogledajte najnoviju poruku ili zatražite novi u nastavku.",
+      "codeLocked": "Previše pogrešnih kodova. Upotrijebite poveznicu iz poruke ili pričekajte {minutes} minuta.",
       "accessDenied": "Ovaj se račun ne može prijaviti.",
       "default": "Prijava nije uspjela. Pokušajte ponovno."
     },
@@ -1579,11 +1581,22 @@
       "wrong": "Pogrešna adresa? Unesite je ponovno u nastavku",
       "limit": "Najviše {limit} poveznica u {minutes} minuta, {daily} dnevno"
     },
+    "code": {
+      "label": "Ili unesite kod iz poruke",
+      "have": "Imam kod"
+    },
+    "signedOut": {
+      "idle": "Odjavljeni ste nakon {minutes} minuta bez aktivnosti.",
+      "max": "Odjavljeni ste: prijava traje najviše {hours, plural, one {# sat} few {# sata} other {# sati}}."
+    },
     "workEmail": "Poslovna e-pošta",
     "enterLocal": "Uđi u lokalni portal",
     "sendLink": "Pošalji čarobnu poveznicu",
     "localNote": "Lokalni način odmah vas prijavljuje. Postoji samo na lokalnoj instalaciji.",
-    "mailNote": "Šaljemo vam poveznicu koja radi jednom i istječe nakon {minutes} minuta. Ovu adresu koristimo samo za vaš račun, obavijesti i kodove za preuzimanje.",
+    "mailNotes": {
+      "both": "Šaljemo vam poveznicu i kod",
+      "address": "Vašu adresu koristimo samo za račun, obavijesti i kodove za preuzimanje"
+    },
     "legal": "Prijavom prihvaćate {terms}. Što radimo s vašim podacima, objašnjava {privacy}.",
     "legalTerms": "opće uvjete",
     "legalPrivacy": "izjava o privatnosti",
@@ -1596,7 +1609,7 @@
       "aboutTo": "Upravo ćete se prijaviti kao",
       "switching": "Ovaj preglednik trenutačno je prijavljen kao {current}. Nastavkom se prebacuje na gornji račun.",
       "button": "Prijava",
-      "note": "Poveznica radi jednom i istječe {minutes} minuta nakon što je zatražena. Niste je vi zatražili? Zatvorite ovu stranicu: ništa se ne događa dok se ne pritisne gumb."
+      "notAsked": "Niste to zatražili? Zatvorite ovu stranicu: ništa se ne događa dok se ne pritisne gumb"
     }
   },
   "confirmAddress": {
@@ -1980,8 +1993,9 @@
     "signIn": {
       "subject": "Vaša poveznica za prijavu na hackmywebsite.ai",
       "title": "Prijavite se na hackmywebsite.ai",
-      "body": "Za prijavu upotrijebite gumb u nastavku. Poveznica radi jednom i istječe za {minutes} minuta.",
-      "ignore": "Niste to zatražili? Zanemarite ovu poruku. Bez poveznice nitko ne ulazi i ne stvara se račun.",
+      "body": "Pritisnite gumb ili unesite kod na stranici za prijavu. Radi jednom, vrijedi {minutes} minuta.",
+      "code": "Kod za prijavu",
+      "ignore": "Niste to zatražili? Zanemarite ovu poruku: bez nje nitko ne ulazi. Kod nikome ne otkrivajte.",
       "cta": "Prijava"
     },
     "accountDeletionScheduled": {

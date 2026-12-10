@@ -14,7 +14,7 @@ The provider never gets a plaintext final report. The final bundle is end-to-end
 
 ## Customer journey
 
-1. Magic-link sign-in. Auth.js v5 with Resend in production and a local dev sign-in behind `ALLOW_DEV_LOGIN=1`. The link is valid for 30 minutes, works once and opens `/login/confirm`: the session starts when the button there is pressed.
+1. Magic-link sign-in. Auth.js v5 with Resend in production and a local dev sign-in behind `ALLOW_DEV_LOGIN=1`. The link is valid for 30 minutes, works once and opens `/login/confirm`: the session starts when the button there is pressed. The same mail carries a six-digit code to type on `/login` instead.
 2. Top up. Minimum $50. Credit lots expire after 42 days. The account has a balance, a held amount and a ledger.
 3. Verify ownership of the target. One sufficient method, under the name it has everywhere in the portal:
    - DNS record: a TXT record at `_hackmywebsite.<host>`.
@@ -108,8 +108,8 @@ Implemented in `src/lib/wallet.ts`, `src/lib/pricing.ts`, `src/lib/stripe-paymen
 
 Implemented in `src/auth.ts`, `src/lib/authz.ts`, `src/lib/dev-flags.ts` and `src/lib/dev-admin.ts`:
 
-- The magic link is sent by the app's own sender in the house template (`src/lib/email-sender.ts`), is valid for 30 minutes, works once and is limited per address and per network address.
-- Sessions are JWT cookies, checked against the account on every request, that end 14 days after the sign-in. Signing out ends every session of the account on every device.
+- The sign-in mail, with a magic link and a six-digit code, is sent by the app's own sender in the house template (`src/lib/email-sender.ts`) and is limited per address and per network address. Link and code are valid for 30 minutes and work once. Five wrong codes stop the code for 15 minutes, never the link (`src/lib/sign-in-code.ts`).
+- Sessions are JWT cookies, checked on every request against the account and the row of that sign-in. A customer's ends after 60 minutes without activity and 24 hours after the sign-in at the latest, that of staff after 30 minutes and 12 hours (`src/lib/session-core.ts`). Signing out ends every session of the account on every device.
 - The first sign-in creates the wallet and sets the role.
 - Every development switch (`ALLOW_DEV_*`, `DEMO_MODE`, `RATE_LIMIT_DISABLED`) is read through `devFlag()` and works on a local deployment only. `/dev-login` and `/api/dev/*` answer 404 anywhere else.
 

@@ -1558,6 +1558,8 @@
       "send": "Most nem tudtuk elküldeni a bejelentkezési levelet. Próbálja újra egy perc múlva.",
       "undeliverable": "Erre a címre nem küldünk levelet: a korábbi levelek visszapattantak, vagy kéretlennek jelölték őket, ezért nem küldtünk linket. Írjon a {support} címre erről a postafiókról, és utánanézünk. Ha másik címmel jelentkezik be, az egy külön, üres fiókot nyit.",
       "verification": "Ez a bejelentkezési link már nem érvényes. Egy link egyszer használható, és {minutes} perc után lejár. Kérjen újat alább.",
+      "code": "A kód hibás vagy már nem érvényes. Nézze meg a legújabb levelet, vagy kérjen újat alább.",
+      "codeLocked": "Túl sok hibás kód. Használja a levélben lévő linket, vagy várjon {minutes} percet.",
       "accessDenied": "Ezzel a fiókkal nem lehet bejelentkezni.",
       "default": "A bejelentkezés nem sikerült. Próbálja újra."
     },
@@ -1579,11 +1581,22 @@
       "wrong": "Rossz cím? Adja meg újra alább",
       "limit": "Legfeljebb {limit} link {minutes} percenként, napi {daily}"
     },
+    "code": {
+      "label": "Vagy írja be a levélben kapott kódot",
+      "have": "Van kódom"
+    },
+    "signedOut": {
+      "idle": "{minutes} perc inaktivitás után kijelentkeztettük.",
+      "max": "Kijelentkeztettük: egy bejelentkezés legfeljebb {hours} óráig tart."
+    },
     "workEmail": "Munkahelyi e-mail-cím",
     "enterLocal": "Belépés a helyi portálra",
     "sendLink": "Varázslink küldése",
     "localNote": "Helyi módban azonnal bejelentkezik. Ez csak helyi telepítésen létezik.",
-    "mailNote": "Egy egyszer használható linket küldünk, amely {minutes} perc után lejár. Ezt a címet csak a fiókjához, az értesítésekhez és az átadási kódokhoz használjuk.",
+    "mailNotes": {
+      "both": "Küldünk egy linket és egy kódot",
+      "address": "A címét csak a fiókjához, az értesítésekhez és az átadási kódokhoz használjuk"
+    },
     "legal": "A bejelentkezéssel elfogadja az {terms}. Az {privacy} leírja, mit teszünk az adataival.",
     "legalTerms": "általános szerződési feltételeket",
     "legalPrivacy": "adatvédelmi nyilatkozat",
@@ -1596,7 +1609,7 @@
       "aboutTo": "A következő néven készül bejelentkezni:",
       "switching": "Ebben a böngészőben jelenleg {current} néven van bejelentkezve. Ha folytatja, a böngésző a fenti fiókra vált.",
       "button": "Bejelentkezés",
-      "note": "A link egyszer használható, és a kérése után {minutes} perccel lejár. Nem Ön kérte? Zárja be ezt az oldalt: semmi sem történik, amíg nem nyomja meg a gombot."
+      "notAsked": "Nem Ön kérte? Zárja be ezt az oldalt: semmi sem történik, amíg nem nyomja meg a gombot"
     }
   },
   "confirmAddress": {
@@ -1980,8 +1993,9 @@
     "signIn": {
       "subject": "Bejelentkezési link a hackmywebsite.ai-hoz",
       "title": "Bejelentkezés a hackmywebsite.ai-ra",
-      "body": "A bejelentkezéshez használja az alábbi gombot. A link egyszer működik, és {minutes} perc múlva lejár.",
-      "ignore": "Nem Ön kérte? Hagyja figyelmen kívül ezt a levelet. A link nélkül senki sem jut be, és fiók sem jön létre.",
+      "body": "Nyomja meg a gombot, vagy írja be a kódot a bejelentkezési oldalon. Egyszer használható, {minutes} percig érvényes.",
+      "code": "Bejelentkezési kód",
+      "ignore": "Nem Ön kérte? Hagyja figyelmen kívül ezt a levelet: nélküle senki sem jut be. A kódot soha ne adja ki senkinek.",
       "cta": "Bejelentkezés"
     },
     "accountDeletionScheduled": {

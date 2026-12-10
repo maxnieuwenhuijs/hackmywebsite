@@ -30,12 +30,13 @@ import {
 } from "@/lib/email-core";
 import { DEFAULT_LOCALE, isLocale as isLocaleValue, type Locale } from "@/i18n/config";
 import { i18nFor } from "@/i18n/mail";
+import { SIGN_IN_CODE_LOCK_MINUTES } from "@/lib/sign-in-code-core";
 import { requestLocaleOrNull } from "@/lib/user-locale";
 
 // Every mail the app sends goes through this module.
 //
 //   queueEmail()        the one way to send a mail: house template, outbox row, one inline attempt
-//   sendSignInEmail()   the magic link: sent at once, logged in the outbox, body never stored
+//   sendSignInEmail()   the magic link and its code: sent at once, logged in the outbox, body never stored
 //   processEmailOutbox  send what is due (inline flush, admin button, cron route)
 //   runEmailJobs()      the background job: recover, expire, send, scrub, purge
 //
@@ -466,7 +467,8 @@ export async function runEmailJobs() {
   // 3. Send what is due.
   const flush = await processEmailOutbox(50);
 
-  // 4. No secret at rest: bodies of mails that left or can never leave, and sign-in tokens past their time.
+  // 4. No secret at rest: bodies of mails that left or can never leave, and what a sign-in leaves behind once it
+  // is past its time: the link, the code and the session.
   const scrubbed = await prisma.emailOutbox.updateMany({
     where: {
       NOT: { html: "" },
@@ -480,6 +482,11 @@ export async function runEmailJobs() {
     data: SCRUB,
   });
   const tokens = await prisma.verificationToken.deleteMany({ where: { expires: { lt: now } } });
+  // A code is dead long before: its row stays a little to count wrong codes and to keep a lock (sign-in-code.ts).
+  const codes = await prisma.signInCode.deleteMany({
+    where: { expiresAt: { lt: new Date(now.getTime() - (SIGN_IN_LINK_MINUTES + SIGN_IN_CODE_LOCK_MINUTES) * 60_000) } },
+  });
+  const sessions = await prisma.session.deleteMany({ where: { expires: { lt: now } } });
 
   // 5. The log itself does not grow forever.
   const days = retentionDays();
@@ -498,6 +505,8 @@ export async function runEmailJobs() {
     failed: flush.failed,
     scrubbed: scrubbed.count,
     tokensPurged: tokens.count,
+    codesPurged: codes.count,
+    sessionsPurged: sessions.count,
     purged: purged.count,
   };
 }
@@ -516,10 +525,10 @@ export type SignInMailResult =
   | { status: "failed"; id: string | null; error: string };
 
 /**
- * Send the magic link. One attempt, no retry: the visitor is told at once and can ask again.
- * The outbox keeps a row for the operator and for the per-address limit, but never the link.
+ * Send the magic link and the code next to it. One attempt, no retry: the visitor is told at once and can
+ * ask again. The outbox keeps a row for the operator and for the per-address limit, but never the link or the code.
  */
-export async function sendSignInEmail(input: { to: string; url: string; expires: Date; locale?: Locale | null }): Promise<SignInMailResult> {
+export async function sendSignInEmail(input: { to: string; url: string; code: string; expires: Date; locale?: Locale | null }): Promise<SignInMailResult> {
   const to = normalizeAddress(input.to);
   if (!to) return { status: "failed", id: null, error: "Not a valid mailbox" };
 
@@ -543,7 +552,7 @@ export async function sendSignInEmail(input: { to: string; url: string; expires:
   // The account's language; for an address without an account (or without a choice) the language of the
   // request that asked for the link; else English.
   const locale = (isLocaleValue(user?.locale) ? user.locale : null) ?? input.locale ?? (await requestLocaleOrNull()) ?? DEFAULT_LOCALE;
-  const { subject, content } = signInMail({ url: input.url, minutes, t: locale === DEFAULT_LOCALE ? undefined : i18nFor(locale, "emails.signIn").t });
+  const { subject, content } = signInMail({ url: input.url, code: input.code, minutes, t: locale === DEFAULT_LOCALE ? undefined : i18nFor(locale, "emails.signIn").t });
   const row = await prisma.emailOutbox.create({
     data: {
       userId: user?.id ?? null,

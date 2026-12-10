@@ -1558,6 +1558,8 @@
       "send": "Não conseguimos enviar o e-mail de início de sessão neste momento. Tente novamente dentro de um minuto.",
       "undeliverable": "Não enviamos e-mails para este endereço: e-mails anteriores foram devolvidos ou marcados como indesejados, por isso não foi enviada nenhuma ligação. Escreva para {support} a partir dessa caixa de correio e analisamos o caso. Iniciar sessão com outro endereço abre uma conta separada e vazia.",
       "verification": "Essa ligação de início de sessão já não é válida. Uma ligação funciona uma vez e expira ao fim de {minutes} minutos. Peça uma nova abaixo.",
+      "code": "O código está errado ou já não é válido. Veja o e-mail mais recente ou peça um novo abaixo.",
+      "codeLocked": "Demasiados códigos errados. Use a ligação do e-mail ou aguarde {minutes} minutos.",
       "accessDenied": "Esta conta não pode iniciar sessão.",
       "default": "O início de sessão não funcionou. Tente novamente."
     },
@@ -1579,11 +1581,22 @@
       "wrong": "Endereço errado? Introduza-o de novo abaixo",
       "limit": "No máximo {limit} ligações por {minutes} minutos, {daily} por dia"
     },
+    "code": {
+      "label": "Ou introduza o código do e-mail",
+      "have": "Tenho um código"
+    },
+    "signedOut": {
+      "idle": "A sua sessão terminou após {minutes} minutos sem atividade.",
+      "max": "A sua sessão terminou: dura no máximo {hours} horas."
+    },
     "workEmail": "E-mail profissional",
     "enterLocal": "Entrar no portal local",
     "sendLink": "Enviar ligação mágica",
     "localNote": "O modo local inicia sessão de imediato. Só existe numa instalação local.",
-    "mailNote": "Enviamos-lhe por e-mail uma ligação que funciona uma vez e expira ao fim de {minutes} minutos. Só usamos este endereço para a sua conta, notificações e códigos de entrega.",
+    "mailNotes": {
+      "both": "Enviamos-lhe uma ligação e um código",
+      "address": "Só usamos o seu endereço para a sua conta, notificações e códigos de entrega"
+    },
     "legal": "Ao iniciar sessão, aceita as {terms}. A {privacy} explica o que fazemos com os seus dados.",
     "legalTerms": "condições gerais",
     "legalPrivacy": "declaração de privacidade",
@@ -1596,7 +1609,7 @@
       "aboutTo": "Está prestes a iniciar sessão como",
       "switching": "Este navegador tem neste momento sessão iniciada como {current}. Se continuar, muda para a conta acima.",
       "button": "Iniciar sessão",
-      "note": "A ligação funciona uma vez e expira {minutes} minutos depois de ter sido pedida. Não a pediu? Feche esta página: nada acontece até carregar no botão."
+      "notAsked": "Não pediu isto? Feche esta página: nada acontece até carregar no botão"
     }
   },
   "confirmAddress": {
@@ -1980,8 +1993,9 @@
     "signIn": {
       "subject": "A sua ligação de acesso à hackmywebsite.ai",
       "title": "Entrar na hackmywebsite.ai",
-      "body": "Use o botão abaixo para entrar. A ligação funciona uma vez e expira em {minutes} minutos.",
-      "ignore": "Não pediu isto? Ignore este e-mail. Sem a ligação ninguém entra e não é criada nenhuma conta.",
+      "body": "Carregue no botão ou introduza o código na página de início de sessão. Funciona uma vez, válido durante {minutes} minutos.",
+      "code": "Código de acesso",
+      "ignore": "Não pediu isto? Ignore este e-mail: sem ele ninguém entra. Nunca partilhe o código.",
       "cta": "Entrar"
     },
     "accountDeletionScheduled": {

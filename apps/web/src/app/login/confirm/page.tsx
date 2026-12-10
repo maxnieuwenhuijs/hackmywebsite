@@ -69,9 +69,17 @@ export default async function ConfirmSignInPage({
             <Icon name="arrow_forward" size={18} />
           </button>
         </form>
-        <p className="mt-4 text-xs leading-5 text-slate-500">
-          {t("confirm.note", { minutes: SIGN_IN_LINK_MINUTES })}
-        </p>
+        <ul className="mt-4 grid gap-1.5 text-xs leading-5 text-slate-500">
+          {[
+            ["timer", t("sentNotice.expiry", { minutes: SIGN_IN_LINK_MINUTES })],
+            ["block", t("confirm.notAsked")],
+          ].map(([icon, text]) => (
+            <li key={icon} className="flex items-start gap-2">
+              <Icon name={icon} size={16} className="mt-0.5 shrink-0 text-slate-400" />
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   );

@@ -1,7 +1,8 @@
 import type { LegalText } from "./types";
 
 // Every cookie named here is one the code sets: the Auth.js session cookies (src/auth.ts), hmw_signin_to
-// (src/app/login/page.tsx), hmw-locale (src/i18n/config.ts) and the staff cookies (src/lib/staff-2fa.ts).
+// (src/app/login/page.tsx), hmw_signin (src/lib/sign-in-code.ts), hmw-locale (src/i18n/config.ts) and the
+// staff cookies (src/lib/staff-2fa.ts).
 // Add a cookie to the code and it must be added here and in cookies.en.ts.
 export const cookiesNl: LegalText = {
   title: "Cookieverklaring",
@@ -30,10 +31,11 @@ export const cookiesNl: LegalText = {
           table: {
             head: ["Cookie", "Waarvoor", "Hoe lang"],
             rows: [
-              ["authjs.session-token", "Houdt je ingelogd in het portaal. De cookie is niet uit te lezen door scripts in de pagina.", "Maximaal 14 dagen, of tot je uitlogt"],
+              ["authjs.session-token", "Houdt je ingelogd in het portaal. De cookie is niet uit te lezen door scripts in de pagina.", "Maximaal 24 uur, of tot je uitlogt"],
               ["authjs.csrf-token", "Beschermt formulieren tegen verzoeken die niet van jou komen.", "Tot je de browser sluit"],
               ["authjs.callback-url", "Onthoudt naar welke pagina je terug moet nadat je bent ingelogd.", "Tot je de browser sluit"],
-              ["hmw_signin_to", "Onthoudt het e-mailadres waarnaar wij je inloglink hebben gestuurd, zodat de inlogpagina dat kan tonen.", "15 minuten"],
+              ["hmw_signin_to", "Onthoudt het e-mailadres waarnaar wij je inlogmail hebben gestuurd, zodat de inlogpagina dat kan tonen en je code kan controleren.", "30 minuten"],
+              ["hmw_signin", "Herkent de browser waarin je om de inlogmail hebt gevraagd, zodat de code uit die mail alleen daar werkt.", "30 minuten"],
               ["hmw-locale", "Onthoudt de taal die je in de taalkiezer hebt gekozen.", "1 jaar"],
             ],
           },

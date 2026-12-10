@@ -27,7 +27,7 @@ register(
   `)}`,
   import.meta.url,
 );
-const { chatFacts } = await import("../../src/lib/chat-facts.ts");
+const { chatFacts, packageNames } = await import("../../src/lib/chat-facts.ts");
 const { systemPrompt } = await import("../../src/lib/chat-core.ts");
 const { CONTACT_EMAIL, CHAT_PAGES, chatPage } = await import("../../src/lib/chat-shared.ts");
 const { PACKAGES, formatPrice } = await import("../../src/lib/packages.ts");
@@ -59,6 +59,7 @@ test("the facts are whole sentences: no placeholder left open and no text that i
 });
 
 test("the facts only hold what any visitor may read", () => {
+  assert.doesNotMatch(systemPrompt({ facts, locale: "en", customer: null }), /deep\s*seek/i, "whose model it is");
   assert.doesNotMatch(facts, /markup|margin|internal (?:cost|budget)|provider cost/i);
   for (const { priceCents } of PACKAGES) {
     const cap = (priceCents / MARKUP / 100).toFixed(2);
@@ -84,6 +85,19 @@ test("every page an answer may link to exists", () => {
 test("the facts stay small enough to send along with every question", () => {
   assert.ok(facts.length > 10_000, `${facts.length} characters`);
   assert.ok(facts.length < 60_000, `${facts.length} characters`);
+});
+
+test("on risk and on keeping a report the chat says what the legal documents say", () => {
+  const legal = (file) => fs.readFileSync(new URL(`../../src/lib/legal/${file}.en.ts`, import.meta.url), "utf8");
+  for (const text of [legal("terms"), facts]) assert.match(text, /never without risk/);
+  assert.match(legal("privacy"), /The report: until your account is deleted or until you ask us to delete it/);
+  assert.match(facts, /report is kept until the account is deleted, or until the customer asks/);
+});
+
+test("a package goes by the name that the site gives it in that language", () => {
+  assert.deepEqual(packageNames("nl"), [["Quick scan", "Snelle scan"], ["Pentest", "Pentest"], ["Deep", "Deep"]]);
+  assert.deepEqual(packageNames("de")[0], ["Quick scan", "Schnellscan"]);
+  for (const [english, own] of packageNames("en")) assert.equal(own, english);
 });
 
 // ------------------------------------------------------ the texts of the window

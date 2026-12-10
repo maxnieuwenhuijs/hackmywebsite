@@ -1558,6 +1558,8 @@
       "send": "Vi kunde inte skicka inloggningsmejlet just nu. Försök igen om en minut.",
       "undeliverable": "Vi skickar inte mejl till den här adressen: tidigare mejl studsade eller anmäldes som oönskade, så ingen länk skickades. Skriv till {support} från den brevlådan så tittar vi på det. Om du loggar in med en annan adress öppnas ett separat, tomt konto.",
       "verification": "Den inloggningslänken är inte längre giltig. En länk fungerar en gång och går ut efter {minutes} minuter. Be om en ny nedan.",
+      "code": "Koden är fel eller inte längre giltig. Titta i det senaste mejlet eller begär en ny nedan.",
+      "codeLocked": "För många felaktiga koder. Använd länken i mejlet eller vänta {minutes} minuter.",
       "accessDenied": "Det här kontot kan inte logga in.",
       "default": "Inloggningen fungerade inte. Försök igen."
     },
@@ -1579,11 +1581,22 @@
       "wrong": "Fel adress? Ange den igen nedan",
       "limit": "Högst {limit} länkar per {minutes} minuter, {daily} per dag"
     },
+    "code": {
+      "label": "Eller skriv in koden från mejlet",
+      "have": "Jag har en kod"
+    },
+    "signedOut": {
+      "idle": "Du loggades ut efter {minutes} minuter utan aktivitet.",
+      "max": "Du loggades ut: en inloggning gäller i högst {hours} timmar."
+    },
     "workEmail": "Jobbmejl",
     "enterLocal": "Gå till lokal portal",
     "sendLink": "Skicka magisk länk",
     "localNote": "Lokalt läge loggar in dig direkt. Det finns bara i en lokal installation.",
-    "mailNote": "Vi mejlar dig en länk som fungerar en gång och går ut efter {minutes} minuter. Vi använder bara den här adressen för ditt konto, aviseringar och leveranskoder.",
+    "mailNotes": {
+      "both": "Vi mejlar dig en länk och en kod",
+      "address": "Vi använder din adress bara för ditt konto, aviseringar och leveranskoder"
+    },
     "legal": "När du loggar in godkänner du de {terms}. I {privacy} står vad vi gör med dina uppgifter.",
     "legalTerms": "allmänna villkoren",
     "legalPrivacy": "integritetspolicyn",
@@ -1596,7 +1609,7 @@
       "aboutTo": "Du håller på att logga in som",
       "switching": "Den här webbläsaren är just nu inloggad som {current}. Om du fortsätter byter den till kontot ovan.",
       "button": "Logga in",
-      "note": "Länken fungerar en gång och går ut {minutes} minuter efter att den begärdes. Bad du inte om den? Stäng den här sidan: inget händer förrän knappen trycks."
+      "notAsked": "Bad du inte om det? Stäng den här sidan: inget händer förrän knappen trycks"
     }
   },
   "confirmAddress": {
@@ -1980,8 +1993,9 @@
     "signIn": {
       "subject": "Din inloggningslänk till hackmywebsite.ai",
       "title": "Logga in på hackmywebsite.ai",
-      "body": "Använd knappen nedan för att logga in. Länken fungerar en gång och upphör att gälla om {minutes} minuter.",
-      "ignore": "Har du inte bett om detta? Ignorera mejlet. Utan länken kommer ingen in, och inget konto skapas.",
+      "body": "Tryck på knappen eller skriv in koden på inloggningssidan. Fungerar en gång, giltig i {minutes} minuter.",
+      "code": "Inloggningskod",
+      "ignore": "Har du inte bett om detta? Ignorera mejlet: utan det kommer ingen in. Dela aldrig koden.",
       "cta": "Logga in"
     },
     "accountDeletionScheduled": {

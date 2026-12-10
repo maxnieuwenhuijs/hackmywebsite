@@ -30,7 +30,7 @@ export const privacyEn: LegalText = {
             rows: [
               [
                 "Account and sign-in",
-                "Email address, the name we derive from your email address, your language, the moments you sign in, your IP address and the type of browser. We use no passwords: you sign in with a link in an email.",
+                "Email address, the name we derive from your email address, your language, the moments you sign in, the moment you last used the portal, your IP address and the type of browser. We use no passwords: you sign in with a link or a code in an email.",
                 "Performance of the contract",
                 "As long as your account exists. When the account is deleted, name and email address are erased.",
               ],
@@ -131,7 +131,7 @@ export const privacyEn: LegalText = {
           items: [
             "Connections to the site and the portal are encrypted.",
             "A report is encrypted with a key that was made in your browser. We keep only the encrypted version and cannot read the report. The short list of findings in the portal (title, severity, status and location) and the progress messages are not sealed in that way.",
-            "We keep sign-in links, report codes and access tokens only as a hash, not in readable form.",
+            "We keep sign-in links, sign-in codes, report codes and access tokens only as a hash, not in readable form.",
             "Staff have access according to their role, sign in with a second factor, and their actions are logged.",
             "The systems that run the tests have no access to the customer database and do not know which customer a test belongs to.",
             "The report masks passwords, tokens, keys and email addresses that were seen during a test.",

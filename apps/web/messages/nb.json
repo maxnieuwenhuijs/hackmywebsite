@@ -1558,6 +1558,8 @@
       "send": "Vi kunne ikke sende innloggings-e-posten akkurat nå. Prøv igjen om et minutt.",
       "undeliverable": "Vi sender ikke e-post til denne adressen: tidligere e-post til den kom i retur eller ble meldt som uønsket, så ingen lenke ble sendt. Skriv til {support} fra den postkassen, så ser vi på det. Logger du inn med en annen adresse, åpnes en egen, tom konto.",
       "verification": "Den innloggingslenken er ikke lenger gyldig. En lenke virker én gang og utløper etter {minutes} minutter. Be om en ny nedenfor.",
+      "code": "Koden er feil eller ikke lenger gyldig. Se i den nyeste e-posten, eller be om en ny nedenfor.",
+      "codeLocked": "For mange feil koder. Bruk lenken i e-posten, eller vent {minutes} minutter.",
       "accessDenied": "Denne kontoen kan ikke logge inn.",
       "default": "Innloggingen virket ikke. Prøv igjen."
     },
@@ -1579,11 +1581,22 @@
       "wrong": "Feil adresse? Skriv den inn på nytt nedenfor",
       "limit": "Høyst {limit} lenker per {minutes} minutter, {daily} per dag"
     },
+    "code": {
+      "label": "Eller skriv inn koden fra e-posten",
+      "have": "Jeg har en kode"
+    },
+    "signedOut": {
+      "idle": "Du ble logget ut etter {minutes} minutter uten aktivitet.",
+      "max": "Du ble logget ut: en innlogging varer i høyst {hours} timer."
+    },
     "workEmail": "Jobb-e-post",
     "enterLocal": "Gå inn i lokal portal",
     "sendLink": "Send magisk lenke",
     "localNote": "Lokal modus logger deg inn med en gang. Den finnes bare i en lokal installasjon.",
-    "mailNote": "Vi sender deg en lenke som virker én gang og utløper etter {minutes} minutter. Vi bruker denne adressen bare til kontoen din, varsler og leveringskoder.",
+    "mailNotes": {
+      "both": "Vi sender deg en lenke og en kode",
+      "address": "Vi bruker adressen din bare til kontoen, varsler og leveringskoder"
+    },
     "legal": "Når du logger inn, godtar du de {terms}. I {privacy} står det hva vi gjør med dataene dine.",
     "legalTerms": "generelle vilkårene",
     "legalPrivacy": "personvernerklæringen",
@@ -1596,7 +1609,7 @@
       "aboutTo": "Du er i ferd med å logge inn som",
       "switching": "Denne nettleseren er logget inn som {current} akkurat nå. Fortsetter du, byttes den til kontoen ovenfor.",
       "button": "Logg inn",
-      "note": "Lenken virker én gang og utløper {minutes} minutter etter at den ble bestilt. Ba du ikke om den? Lukk denne siden: ingenting skjer før knappen trykkes."
+      "notAsked": "Ba du ikke om dette? Lukk denne siden: ingenting skjer før knappen trykkes"
     }
   },
   "confirmAddress": {
@@ -1980,8 +1993,9 @@
     "signIn": {
       "subject": "Innloggingslenken din til hackmywebsite.ai",
       "title": "Logg inn på hackmywebsite.ai",
-      "body": "Bruk knappen nedenfor for å logge inn. Lenken virker én gang og utløper om {minutes} minutter.",
-      "ignore": "Har du ikke bedt om dette? Da kan du se bort fra denne e-posten. Uten lenken kommer ingen inn, og ingen konto blir opprettet.",
+      "body": "Trykk på knappen, eller skriv inn koden på innloggingssiden. Virker én gang, gyldig i {minutes} minutter.",
+      "code": "Innloggingskode",
+      "ignore": "Har du ikke bedt om dette? Se bort fra denne e-posten: uten den kommer ingen inn. Del aldri koden.",
       "cta": "Logg inn"
     },
     "accountDeletionScheduled": {

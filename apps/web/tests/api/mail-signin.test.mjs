@@ -1,5 +1,6 @@
 // Sign-in by magic link, end to end (D26): our own sender, 30 minutes, once, limited per
 // address and per network address, first sign-in bootstrap, and sign-out that really ends sessions.
+// The code in the same mail is tested in mail-code.test.mjs, how long a sign-in lasts in session-length.test.mjs.
 
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
@@ -26,7 +27,7 @@ function expectHtml(html, pattern, message) {
 }
 
 const SESSION_COOKIE = "authjs.session-token";
-const DAY = 24 * 60 * 60 * 1000;
+const HOUR = 60 * 60 * 1000;
 
 async function sessionEmail(client) {
   const session = await client.session();
@@ -58,7 +59,7 @@ test("a new customer signs in with the link from the mail and gets a complete ac
   const message = await waitForMail({ to: email, since });
   assert.equal(message.subject, "Your sign-in link for hackmywebsite.ai");
   assert.match(message.from, /hackmywebsite\.ai <no-reply@/);
-  assert.match(message.text, /works once and expires in 30 minutes/);
+  assert.match(message.text, /Works once, valid for 30 minutes\./);
   assert.match(message.text, /abuse@/);
   const link = signInLinkFrom(message);
   assert.ok(link, "the mail carries the sign-in link");
@@ -331,7 +332,6 @@ test("signing out ends the session everywhere, also for a copied cookie", async 
   await signInWithMagicLink(client, email, { waitForMail });
   assert.equal(await sessionEmail(client), email);
 
-  // The session cookie itself: HttpOnly, SameSite=Lax, 14 days.
   const cookie = client.cookies.get(SESSION_COOKIE);
   assert.ok(cookie, "a session cookie is set");
 
@@ -358,12 +358,31 @@ test("signing out ends the session everywhere, also for a copied cookie", async 
   assert.equal(await sessionEmail(again), email);
 });
 
-test("a session ends 14 days after the sign-in and never outlives its account", async () => {
+test("the session cookie lasts a day, and scripts and other sites stay away from it", async () => {
+  const client = new Client();
+  const since = Date.now();
+  const email = uniqueEmail("magic");
+  await requestSignInLink(client, email);
+  const link = new URL(signInLinkFrom(await waitForMail({ to: email, since })));
+  const posted = await client.fetch(`/api/auth/callback/resend${link.search}`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", origin: client.baseUrl }, body: "" });
+  assert.equal(posted.status, 302);
+  const cookie = posted.headers.getSetCookie().find((line) => line.startsWith(`${SESSION_COOKIE}=`));
+  assert.ok(cookie, "the sign-in sets the session cookie");
+  assert.match(cookie, /;\s*HttpOnly/i);
+  assert.match(cookie, /;\s*SameSite=Lax/i);
+  const hours = (Date.parse(/;\s*Expires=([^;]+)/i.exec(cookie)[1]) - Date.now()) / HOUR;
+  assert.ok(hours > 23.9 && hours <= 24.1, `24 hours, got ${hours.toFixed(2)}`);
+});
+
+test("a session ends 24 hours after the sign-in and never outlives its account", async () => {
   const { user } = await createCustomer({ email: uniqueEmail("magic") });
   const secret = APP_ENV.AUTH_SECRET;
   assert.ok(secret, "the test stack has an AUTH_SECRET");
+  // A session names its row (src/lib/sessions.ts). This one is in use right now, whatever its age.
+  const sid = unique("sid");
+  await prisma.session.create({ data: { sessionToken: sid, userId: user.id, expires: new Date(Date.now() + 24 * HOUR) } });
   const forge = (signedInAt, id = user.id, email = user.email) =>
-    encode({ token: { sub: id, id, email, name: "x", role: "ADMIN", signedInAt }, secret, salt: SESSION_COOKIE, maxAge: 30 * 24 * 60 * 60 });
+    encode({ token: { sub: id, id, email, name: "x", role: "ADMIN", signedInAt, sid }, secret, salt: SESSION_COOKIE, maxAge: 30 * 24 * 60 * 60 });
 
   // Control: a correctly signed, recent session is accepted. Its self-declared ADMIN role is not.
   const fresh = new Client();
@@ -373,9 +392,9 @@ test("a session ends 14 days after the sign-in and never outlives its account", 
   assert.equal(session.user.role, "USER", "the role comes from ADMIN_EMAILS, not from the cookie");
   assert.notEqual((await fresh.get("/admin")).status, 200);
 
-  // Signed in 15 days ago: over, even though the cookie itself is cryptographically valid for 30 days.
+  // Signed in 25 hours ago: over, even though the cookie itself is cryptographically valid for 30 days.
   const old = new Client();
-  old.cookies.set(SESSION_COOKIE, await forge(Date.now() - 15 * DAY));
+  old.cookies.set(SESSION_COOKIE, await forge(Date.now() - 25 * HOUR));
   assert.equal(await sessionEmail(old), null);
   const dashboard = await old.fetch("/dashboard");
   assert.match(dashboard.headers.get("location") || "", /\/login/);
@@ -387,7 +406,7 @@ test("a session ends 14 days after the sign-in and never outlives its account", 
 
   // A cookie signed with another secret is nothing.
   const wrong = new Client();
-  wrong.cookies.set(SESSION_COOKIE, await encode({ token: { sub: user.id, id: user.id, email: user.email, signedInAt: Date.now() }, secret: "not-the-secret-of-this-app-0123456789", salt: SESSION_COOKIE }));
+  wrong.cookies.set(SESSION_COOKIE, await encode({ token: { sub: user.id, id: user.id, email: user.email, signedInAt: Date.now(), sid }, secret: "not-the-secret-of-this-app-0123456789", salt: SESSION_COOKIE }));
   assert.equal(await sessionEmail(wrong), null);
 });
 

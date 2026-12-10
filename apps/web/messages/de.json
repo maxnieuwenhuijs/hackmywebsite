@@ -1558,6 +1558,8 @@
       "send": "Wir konnten die Anmelde-E-Mail gerade nicht senden. Versuchen Sie es in einer Minute erneut.",
       "undeliverable": "An diese Adresse senden wir keine E-Mails: Frühere E-Mails kamen zurück oder wurden als unerwünscht gemeldet, daher wurde kein Link gesendet. Schreiben Sie von diesem Postfach an {support}, und wir sehen uns das an. Eine Anmeldung mit einer anderen Adresse eröffnet ein separates, leeres Konto.",
       "verification": "Dieser Anmeldelink ist nicht mehr gültig. Ein Link funktioniert einmal und läuft nach {minutes} Minuten ab. Fordern Sie unten einen neuen an.",
+      "code": "Der Code ist falsch oder nicht mehr gültig. Prüfen Sie die neueste E-Mail oder fordern Sie unten einen neuen an.",
+      "codeLocked": "Zu viele falsche Codes. Nutzen Sie den Link in der E-Mail oder warten Sie {minutes} Minuten.",
       "accessDenied": "Mit diesem Konto ist keine Anmeldung möglich.",
       "default": "Die Anmeldung hat nicht funktioniert. Versuchen Sie es erneut."
     },
@@ -1579,11 +1581,22 @@
       "wrong": "Falsche Adresse? Geben Sie sie unten neu ein",
       "limit": "Höchstens {limit} Links pro {minutes} Minuten, {daily} pro Tag"
     },
+    "code": {
+      "label": "Oder geben Sie den Code aus der E-Mail ein",
+      "have": "Ich habe einen Code"
+    },
+    "signedOut": {
+      "idle": "Sie wurden nach {minutes} Minuten ohne Aktivität abgemeldet.",
+      "max": "Sie wurden abgemeldet: Eine Anmeldung gilt höchstens {hours} Stunden."
+    },
     "workEmail": "Geschäftliche E-Mail",
     "enterLocal": "Lokales Portal öffnen",
     "sendLink": "Magic Link senden",
     "localNote": "Im lokalen Modus werden Sie sofort angemeldet. Er existiert nur bei einer lokalen Installation.",
-    "mailNote": "Wir senden Ihnen einen Link, der einmal funktioniert und nach {minutes} Minuten abläuft. Wir verwenden diese Adresse nur für Ihr Konto, Benachrichtigungen und Zustellcodes.",
+    "mailNotes": {
+      "both": "Wir senden Ihnen einen Link und einen Code",
+      "address": "Wir verwenden Ihre Adresse nur für Ihr Konto, Benachrichtigungen und Zustellcodes"
+    },
     "legal": "Mit der Anmeldung akzeptieren Sie die {terms}. In der {privacy} steht, was wir mit Ihren Daten tun.",
     "legalTerms": "Allgemeinen Geschäftsbedingungen",
     "legalPrivacy": "Datenschutzerklärung",
@@ -1596,7 +1609,7 @@
       "aboutTo": "Sie melden sich gleich an als",
       "switching": "Dieser Browser ist gerade als {current} angemeldet. Wenn Sie fortfahren, wechselt er zum obigen Konto.",
       "button": "Anmelden",
-      "note": "Der Link funktioniert einmal und läuft {minutes} Minuten nach der Anforderung ab. Haben Sie ihn nicht angefordert? Schließen Sie diese Seite: Es passiert nichts, solange die Schaltfläche nicht gedrückt wird."
+      "notAsked": "Nicht angefordert? Schließen Sie diese Seite: Es passiert nichts, solange die Schaltfläche nicht gedrückt wird"
     }
   },
   "confirmAddress": {
@@ -1980,8 +1993,9 @@
     "signIn": {
       "subject": "Ihr Anmeldelink für hackmywebsite.ai",
       "title": "Bei hackmywebsite.ai anmelden",
-      "body": "Melden Sie sich über die Schaltfläche unten an. Der Link funktioniert einmal und läuft in {minutes} Minuten ab.",
-      "ignore": "Nicht angefordert? Ignorieren Sie diese E-Mail. Ohne den Link kommt niemand hinein, und es wird kein Konto angelegt.",
+      "body": "Klicken Sie auf die Schaltfläche oder geben Sie den Code auf der Anmeldeseite ein. Einmal nutzbar, {minutes} Minuten gültig.",
+      "code": "Anmeldecode",
+      "ignore": "Nicht angefordert? Ignorieren Sie diese E-Mail: Ohne sie kommt niemand hinein. Geben Sie den Code nie weiter.",
       "cta": "Anmelden"
     },
     "accountDeletionScheduled": {

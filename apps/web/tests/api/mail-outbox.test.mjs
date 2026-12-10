@@ -42,7 +42,7 @@ test("the mail job answers with what it did", async () => {
   const result = await runJob("email");
   assert.equal(result.status, 200);
   assert.equal(result.body.ran, true);
-  for (const key of ["recovered", "expired", "due", "sent", "failed", "scrubbed", "tokensPurged", "purged"]) {
+  for (const key of ["recovered", "expired", "due", "sent", "failed", "scrubbed", "tokensPurged", "codesPurged", "sessionsPurged", "purged"]) {
     assert.equal(typeof result.body.result[key], "number", `result.${key}`);
   }
 });

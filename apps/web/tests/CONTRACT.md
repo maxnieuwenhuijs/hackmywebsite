@@ -53,7 +53,7 @@ Sources: the owner's docs (`docs/HOSTING-PLAN.md` sections 8 to 10, `docs/SAAS-P
 **Access**
 - D24 Every admin page, server action and route calls `requireAdmin()` first. The staff role follows `ADMIN_EMAILS`, `OPS_EMAILS` and `SUPPORT_EMAILS` on every request, and every server action then checks its lowest role with `requireStaffAction()` (S3d, `src/lib/staff-roles.ts`). Every admin action writes an audit row through `audit()`.
 - D25 Dev switches are read only through `devFlag()` from `@/lib/dev-flags`. Never `process.env.ALLOW_DEV_* === "1"` or `process.env.DEMO_MODE === "1"`.
-- D26 Sessions: sign-out revokes (`User.sessionsValidFrom`). The magic link lasts 30 minutes, works once, is sent by our own sender in house style, and is rate limited per address and per IP. First sign-in creates the wallet and sets the role.
+- D26 Sessions: sign-out revokes (`User.sessionsValidFrom`). A customer's session ends after 60 minutes without activity and 24 hours after the sign-in at the latest, that of staff after 30 minutes and 12 hours (`src/lib/session-core.ts`). The magic link lasts 30 minutes, works once, is sent by our own sender in house style, and is rate limited per address and per IP. The code in the same mail lasts as long, works once and only in the browser that asked for it, and stops for 15 minutes after five wrong codes. First sign-in creates the wallet and sets the role.
 - D27 Abuse desk at `/admin/abuse`: tickets with a deadline, find a run by IP and time, show and export the authorization record, stop by run or IP, quarantine an IP, place and lift holds. Tickets are kept two years.
 
 ## 3. Schema

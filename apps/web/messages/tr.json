@@ -1558,6 +1558,8 @@
       "send": "Giriş e-postasını şu anda gönderemedik. Bir dakika sonra tekrar deneyin.",
       "undeliverable": "Bu adrese e-posta göndermiyoruz: daha önce gönderilen e-postalar geri döndü veya istenmeyen olarak bildirildi, bu yüzden bağlantı gönderilmedi. O posta kutusundan {support} adresine yazın, inceleyelim. Başka bir adresle giriş yapmak ayrı ve boş bir hesap açar.",
       "verification": "Bu giriş bağlantısı artık geçerli değil. Bir bağlantı bir kez çalışır ve {minutes} dakika sonra sona erer. Aşağıdan yeni bir bağlantı isteyin.",
+      "code": "Kod yanlış veya artık geçerli değil. En yeni e-postaya bakın ya da aşağıdan yenisini isteyin.",
+      "codeLocked": "Çok fazla yanlış kod girildi. E-postadaki bağlantıyı kullanın ya da {minutes} dakika bekleyin.",
       "accessDenied": "Bu hesap giriş yapamaz.",
       "default": "Giriş yapılamadı. Tekrar deneyin."
     },
@@ -1579,11 +1581,22 @@
       "wrong": "Adres yanlış mı? Aşağıya yeniden girin",
       "limit": "{minutes} dakikada en fazla {limit} bağlantı, günde {daily}"
     },
+    "code": {
+      "label": "Ya da e-postadaki kodu girin",
+      "have": "Kodum var"
+    },
+    "signedOut": {
+      "idle": "{minutes} dakika işlem yapılmadığı için oturumunuz kapatıldı.",
+      "max": "Oturumunuz kapatıldı: bir oturum en fazla {hours} saat sürer."
+    },
     "workEmail": "İş e-postası",
     "enterLocal": "Yerel portala girin",
     "sendLink": "Sihirli bağlantı gönder",
     "localNote": "Yerel mod sizi hemen giriş yaptırır. Yalnızca yerel bir kurulumda vardır.",
-    "mailNote": "Size bir kez çalışan ve {minutes} dakika sonra sona eren bir bağlantı göndeririz. Bu adresi yalnızca hesabınız, bildirimler ve teslim kodları için kullanırız.",
+    "mailNotes": {
+      "both": "Size bir bağlantı ve bir kod göndeririz",
+      "address": "Adresinizi yalnızca hesabınız, bildirimler ve teslim kodları için kullanırız"
+    },
     "legal": "Oturum açarak {terms} kabul etmiş olursunuz. Verilerinizle ne yaptığımızı {privacy} açıklar.",
     "legalTerms": "genel hüküm ve koşulları",
     "legalPrivacy": "gizlilik bildirimi",
@@ -1596,7 +1609,7 @@
       "aboutTo": "Şu hesapla giriş yapmak üzeresiniz:",
       "switching": "Bu tarayıcıda şu anda {current} olarak giriş yapılmış. Devam ederseniz yukarıdaki hesaba geçilir.",
       "button": "Giriş yapın",
-      "note": "Bağlantı bir kez çalışır ve istendikten {minutes} dakika sonra sona erer. Bunu siz mi istemediniz? Bu sayfayı kapatın: düğmeye basılana kadar hiçbir şey olmaz."
+      "notAsked": "Bunu siz istemediniz mi? Bu sayfayı kapatın: düğmeye basılana kadar hiçbir şey olmaz"
     }
   },
   "confirmAddress": {
@@ -1980,8 +1993,9 @@
     "signIn": {
       "subject": "hackmywebsite.ai giriş bağlantınız",
       "title": "hackmywebsite.ai'ye giriş yapın",
-      "body": "Giriş yapmak için aşağıdaki düğmeyi kullanın. Bağlantı bir kez çalışır ve {minutes} dakika içinde geçerliliğini yitirir.",
-      "ignore": "Bunu siz istemediyseniz bu e-postayı yok sayın. Bağlantı olmadan kimse giremez ve hesap oluşturulmaz.",
+      "body": "Düğmeye basın ya da kodu giriş sayfasına yazın. Bir kez çalışır, {minutes} dakika geçerlidir.",
+      "code": "Giriş kodu",
+      "ignore": "Bunu siz istemediyseniz bu e-postayı yok sayın: o olmadan kimse giremez. Kodu kimseyle paylaşmayın.",
       "cta": "Giriş yap"
     },
     "accountDeletionScheduled": {
