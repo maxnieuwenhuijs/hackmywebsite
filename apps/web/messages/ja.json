@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "承諾済みの評価のみ。テスト開始前に所有を確認します。",
     "pricing": "料金",
+    "guides": "ガイド",
     "start": "始める",
     "signIn": "ログイン",
     "reportAbuse": "不正利用を報告",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "サンプルレポート",
+    "guides": "ガイド",
     "pricing": "料金",
     "signIn": "ログイン",
     "start": "始める",
@@ -1418,6 +1420,16 @@
       "text": "テストの流れはご覧のとおりです。数分で始められます。",
       "start": "今すぐ始める",
       "prices": "料金を見る"
+    },
+    "guides": {
+      "title": "ガイドと活用例。",
+      "text": "テストの始め方、サイトの所有者にとっての利点、そしてサイトの種類ごとの進め方。",
+      "all": "すべてのガイド",
+      "kinds": {
+        "tutorial": "使い方",
+        "explainer": "理由と選び方",
+        "useCase": "活用例"
+      }
     }
   },
   "scrollFilm": {

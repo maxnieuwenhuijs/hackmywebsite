@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Évaluations autorisées uniquement. La propriété est vérifiée avant le démarrage d’un test.",
     "pricing": "Tarifs",
+    "guides": "Guides",
     "start": "Commencer",
     "signIn": "Se connecter",
     "reportAbuse": "Signaler un abus",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Exemple de rapport",
+    "guides": "Guides",
     "pricing": "Tarifs",
     "signIn": "Se connecter",
     "start": "Commencer",
@@ -1418,6 +1420,16 @@
       "text": "Vous avez vu comment se déroule un test. Lancez le vôtre en quelques minutes.",
       "start": "Commencer maintenant",
       "prices": "Voir les tarifs"
+    },
+    "guides": {
+      "title": "Guides et cas d’usage.",
+      "text": "Comment lancer un test, ce qu’il vous apporte en tant que propriétaire et à quoi il ressemble pour votre type de site.",
+      "all": "Tous les guides",
+      "kinds": {
+        "tutorial": "Mode d’emploi",
+        "explainer": "Pourquoi et lequel",
+        "useCase": "Cas d’usage"
+      }
     }
   },
   "scrollFilm": {

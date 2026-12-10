@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Len oprávnené testy. Vlastníctvo overujeme pred spustením testu.",
     "pricing": "Cenník",
+    "guides": "Návody",
     "start": "Začať",
     "signIn": "Prihlásiť sa",
     "reportAbuse": "Nahlásiť zneužitie",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Ukážková správa",
+    "guides": "Návody",
     "pricing": "Cenník",
     "signIn": "Prihlásiť sa",
     "start": "Začať",
@@ -1418,6 +1420,16 @@
       "text": "Videli ste, ako test prebieha. Ten svoj spustíte za pár minút.",
       "start": "Začať hneď",
       "prices": "Zobraziť ceny"
+    },
+    "guides": {
+      "title": "Návody a príklady použitia.",
+      "text": "Ako spustiť test, čo vám ako majiteľovi prinesie a ako vyzerá pre váš typ webu.",
+      "all": "Všetky návody",
+      "kinds": {
+        "tutorial": "Ako na to",
+        "explainer": "Prečo a ktorý",
+        "useCase": "Príklady použitia"
+      }
     }
   },
   "scrollFilm": {

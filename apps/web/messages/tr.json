@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Yalnızca yetkili değerlendirmeler. Sahiplik, çalışma başlamadan önce doğrulanır.",
     "pricing": "Fiyatlar",
+    "guides": "Rehberler",
     "start": "Başlayın",
     "signIn": "Giriş yapın",
     "reportAbuse": "Kötüye kullanım bildirin",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Örnek rapor",
+    "guides": "Rehberler",
     "pricing": "Fiyatlar",
     "signIn": "Giriş yapın",
     "start": "Başlayın",
@@ -1418,6 +1420,16 @@
       "text": "Bir testin nasıl ilerlediğini gördünüz. Kendi testinizi birkaç dakikada başlatın.",
       "start": "Şimdi başlayın",
       "prices": "Fiyatları görün"
+    },
+    "guides": {
+      "title": "Rehberler ve kullanım senaryoları.",
+      "text": "Bir testi nasıl başlatacağınız, site sahibi olarak size ne kazandırdığı ve sizin tür siteniz için nasıl göründüğü.",
+      "all": "Tüm rehberler",
+      "kinds": {
+        "tutorial": "Nasıl kullanılır",
+        "explainer": "Neden ve hangisi",
+        "useCase": "Kullanım senaryoları"
+      }
     }
   },
   "scrollFilm": {

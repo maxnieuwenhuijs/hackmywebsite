@@ -143,3 +143,36 @@ the `count` variable and the `plural` structure. `intel.epssBadge` carries `{pct
 already formatted for the language (for example "99.9%" or "99,9%"), so do not add a percent
 sign next to it. The `intel.*` sentences are the public feed page; `intel.kevBadge` and
 `intel.epssBadge` are also the short labels on the findings list of a run.
+
+# New keys of the guides (10 December 2026)
+
+The guides under `/guides` are written in English and translated into Dutch (`nl.json`, all eleven
+guides and the labels). `guides.*` is in no other locale file yet, so every other language shows the
+guides in English (the fallback) until they are translated. To translate a guide, copy its
+`guides.items.<key>` from `en.json` into the locale file and translate it whole; `messages/README.md`
+("Guides") explains the two marks, the placeholders and what a translation gives the language.
+
+| Group | Keys | Translated in |
+|---|---|---|
+| `guides.*` without `items` (the guides page and the labels of a guide page) | 23 | en, nl |
+| `guides.items.firstTest.*` | 47 | en, nl |
+| `guides.items.verifyDomain.*` | 58 | en, nl |
+| `guides.items.prepareSite.*` | 44 | en, nl |
+| `guides.items.readReport.*` | 55 | en, nl |
+| `guides.items.whyTest.*` | 57 | en, nl |
+| `guides.items.choosePackage.*` | 75 | en, nl |
+| `guides.items.aiPentest.*` | 52 | en, nl |
+| `guides.items.onlineShop.*` | 52 | en, nl |
+| `guides.items.saas.*` | 46 | en, nl |
+| `guides.items.agencyClients.*` | 44 | en, nl |
+| `guides.items.beforeLaunch.*` | 45 | en, nl |
+
+Translated in every locale file already, because they show on pages that were translated before:
+`siteHeader.guides`, `footer.guides` and `home.guides.*` (the title, the text, the link and the three
+group headings of the homepage section). The titles and one-line summaries of the guides in that
+section come from `guides.items.<key>` and stay English until the guide is translated.
+
+Search engines read each language at its own address: `/nl/guides/<slug>` is the Dutch guide, and
+the English one stays at `/guides/<slug>` (`messages/README.md`, "Language addresses"). A language
+gets the address of a guide, a place in the sitemap and an `hreflang` line the moment its file has
+that guide: nothing else has to be switched on. Until then its address leads to the English one.

@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Solo evaluaciones autorizadas. Verificamos la propiedad antes de que empiece una prueba.",
     "pricing": "Precios",
+    "guides": "Guías",
     "start": "Empezar",
     "signIn": "Iniciar sesión",
     "reportAbuse": "Denunciar un abuso",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Informe de ejemplo",
+    "guides": "Guías",
     "pricing": "Precios",
     "signIn": "Iniciar sesión",
     "start": "Empezar",
@@ -1418,6 +1420,16 @@
       "text": "Ya has visto cómo va una prueba. Empieza la tuya en unos minutos.",
       "start": "Empieza ahora",
       "prices": "Ver precios"
+    },
+    "guides": {
+      "title": "Guías y casos de uso.",
+      "text": "Cómo empezar una prueba, qué te aporta como propietario y cómo es para tu tipo de sitio.",
+      "all": "Todas las guías",
+      "kinds": {
+        "tutorial": "Cómo se usa",
+        "explainer": "Por qué y cuál",
+        "useCase": "Casos de uso"
+      }
     }
   },
   "scrollFilm": {

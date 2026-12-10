@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Tylko autoryzowane testy. Własność jest weryfikowana przed rozpoczęciem testu.",
     "pricing": "Cennik",
+    "guides": "Poradniki",
     "start": "Zacznij",
     "signIn": "Zaloguj się",
     "reportAbuse": "Zgłoś nadużycie",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Przykładowy raport",
+    "guides": "Poradniki",
     "pricing": "Cennik",
     "signIn": "Zaloguj się",
     "start": "Zacznij",
@@ -1418,6 +1420,16 @@
       "text": "Wiesz już, jak przebiega test. Rozpocznij swój w kilka minut.",
       "start": "Zacznij teraz",
       "prices": "Zobacz ceny"
+    },
+    "guides": {
+      "title": "Poradniki i zastosowania.",
+      "text": "Jak rozpocząć test, co daje ci jako właścicielowi i jak wygląda dla twojego rodzaju strony.",
+      "all": "Wszystkie poradniki",
+      "kinds": {
+        "tutorial": "Jak z tego korzystać",
+        "explainer": "Dlaczego i który",
+        "useCase": "Zastosowania"
+      }
     }
   },
   "scrollFilm": {

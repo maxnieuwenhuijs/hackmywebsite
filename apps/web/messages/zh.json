@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "仅进行经授权的评估。测试开始前会验证所有权。",
     "pricing": "价格",
+    "guides": "指南",
     "start": "开始",
     "signIn": "登录",
     "reportAbuse": "举报滥用",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "示例报告",
+    "guides": "指南",
     "pricing": "价格",
     "signIn": "登录",
     "start": "开始",
@@ -1418,6 +1420,16 @@
       "text": "您已经看到测试如何进行。几分钟即可开始。",
       "start": "立即开始",
       "prices": "查看价格"
+    },
+    "guides": {
+      "title": "指南与使用场景。",
+      "text": "如何开始测试、它能为网站所有者带来什么，以及针对您这类网站的测试是什么样的。",
+      "all": "全部指南",
+      "kinds": {
+        "tutorial": "如何使用",
+        "explainer": "为什么测试、如何选择",
+        "useCase": "使用场景"
+      }
     }
   },
   "scrollFilm": {

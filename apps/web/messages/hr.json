@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Samo ovlaštene procjene. Vlasništvo se provjerava prije početka testa.",
     "pricing": "Cijene",
+    "guides": "Vodiči",
     "start": "Započni",
     "signIn": "Prijava",
     "reportAbuse": "Prijavi zlouporabu",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Primjer izvješća",
+    "guides": "Vodiči",
     "pricing": "Cijene",
     "signIn": "Prijava",
     "start": "Započni",
@@ -1418,6 +1420,16 @@
       "text": "Vidjeli ste kako test izgleda. Započnite svoj za nekoliko minuta.",
       "start": "Započnite sada",
       "prices": "Pogledajte cijene"
+    },
+    "guides": {
+      "title": "Vodiči i primjeri primjene.",
+      "text": "Kako pokrenuti test, što vam donosi kao vlasniku i kako izgleda za vašu vrstu stranice.",
+      "all": "Svi vodiči",
+      "kinds": {
+        "tutorial": "Kako se koristi",
+        "explainer": "Zašto i koji",
+        "useCase": "Primjeri primjene"
+      }
     }
   },
   "scrollFilm": {

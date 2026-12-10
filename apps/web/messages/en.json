@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Authorized assessments only. Ownership is verified before a run starts.",
     "pricing": "Pricing",
+    "guides": "Guides",
     "start": "Start",
     "signIn": "Sign in",
     "reportAbuse": "Report abuse",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Sample report",
+    "guides": "Guides",
     "pricing": "Pricing",
     "signIn": "Sign in",
     "start": "Start",
@@ -1418,6 +1420,16 @@
       "text": "You have seen how a test goes. Start yours in a few minutes.",
       "start": "Start now",
       "prices": "View prices"
+    },
+    "guides": {
+      "title": "Guides and use cases.",
+      "text": "How to start a test, what it gives you as an owner and what it looks like for your kind of site.",
+      "all": "All guides",
+      "kinds": {
+        "tutorial": "How to use it",
+        "explainer": "Why and which",
+        "useCase": "Use cases"
+      }
     }
   },
   "scrollFilm": {
@@ -1923,6 +1935,1252 @@
         "2": {
           "title": "Test uploads remain",
           "text": "A few test files are still pending in the lab environment."
+        }
+      }
+    }
+  },
+  "guides": {
+    "eyebrow": "Guides",
+    "metaTitle": "Website security testing guides and use cases",
+    "metaDescription": "Tutorials, plain explanations and use cases for testing the security of your own website: how to start, what a test finds and what it gives you as an owner.",
+    "title": "Guides for site owners.",
+    "intro": "How to test your own website, why it is worth doing and what it looks like for a shop, a web app or an agency. Written for owners, not for security experts.",
+    "kinds": {
+      "tutorial": {
+        "label": "Tutorial",
+        "title": "How to use it",
+        "text": "Step by step, from the first sign-in to the report in your hands."
+      },
+      "explainer": {
+        "label": "Explainer",
+        "title": "Why and which",
+        "text": "What a test gives you as an owner, how it works and which package fits your site."
+      },
+      "useCase": {
+        "label": "Use case",
+        "title": "Use cases",
+        "text": "What a test looks like for your kind of site, and what you get out of it."
+      }
+    },
+    "read": "Read the guide",
+    "all": "All guides",
+    "home": "Home",
+    "inShort": "In short",
+    "onThisPage": "On this page",
+    "related": "Related guides",
+    "questions": "Questions",
+    "updated": "Updated {date}",
+    "minutes": "{minutes} min read",
+    "items": {
+      "firstTest": {
+        "title": "How to run your first website security test",
+        "metaTitle": "How to run your first website security test",
+        "metaDescription": "A step-by-step tutorial for site owners: verify your domain, set a report passphrase, pick a package, follow the test live and open your sealed report.",
+        "summary": "From sign-in to sealed report in six steps: what you need, what each step is for and how long it takes.",
+        "intro": {
+          "0": "A security test of your own website does not need a meeting, a contract round or a security team. You need two things: proof that the site is yours, and a passphrase that keeps the report private.",
+          "1": "This tutorial walks through the whole flow, from the first sign-in to the moment you open your report. Setting up takes a few minutes. The test then runs on its own: a Quick scan usually takes {quickTime} once it starts, a Pentest {pentestTime}."
+        },
+        "takeaways": {
+          "0": "You need a verified domain and a report passphrase before a test can start.",
+          "1": "Each test has one fixed price, excluding VAT. A test never costs more than its price.",
+          "2": "You can follow the test live and stop it at any moment.",
+          "3": "The report is sealed to your key. You open it with a code from your email and your passphrase."
+        },
+        "sections": {
+          "0": {
+            "title": "What you need before you start",
+            "p": {
+              "0": "Have these ready and the setup goes in one sitting:"
+            },
+            "list": {
+              "0": "Access to the DNS settings of your domain, to the files of the site, or to a role mailbox such as `admin@` or `security@` at the domain. One of these is enough to prove the site is yours.",
+              "1": "A password manager to keep your report passphrase in. We cannot reset it.",
+              "2": "A payment card, or a balance you topped up before."
+            },
+            "after": {
+              "0": "If someone else hosts or builds the site for you, tell them a test is coming. [How to prepare your website for a penetration test](/guides/prepare-website-for-penetration-test) lists what to arrange."
+            }
+          },
+          "1": {
+            "title": "Your first test in six steps",
+            "steps": {
+              "0": {
+                "title": "Sign in",
+                "text": "Go to [Start](/start) and sign in with your email address. We mail you a sign-in link, so there is no password to remember."
+              },
+              "1": {
+                "title": "Prove the site is yours",
+                "text": "Open Domains, add your domain and choose one of five ways to prove control: a DNS record, a file on the site, a meta tag, a code sent to a role mailbox, or a signed authorization. One proof is enough and it is valid for {proofDays} days. [How to verify domain ownership](/guides/verify-domain-ownership) shows each method."
+              },
+              "2": {
+                "title": "Set your report passphrase",
+                "text": "Open Report key and choose a passphrase of at least 12 characters. Your browser makes a key pair and locks the private half with your passphrase. Every final report is sealed to that key. Keep the passphrase in a password manager and download the recovery kit: there is no reset."
+              },
+              "3": {
+                "title": "Pick a package and start",
+                "text": "Choose your verified domain and a package: Quick scan ({quick}), Pentest ({pentest}) or Deep (from {deep}). Confirm that you are authorized to have the site tested. If your balance covers the price, the test starts from it. Otherwise you pay for this test at checkout and it starts once the payment is confirmed. [Quick scan, Pentest or Deep](/guides/quick-scan-vs-pentest-vs-deep) compares the three."
+              },
+              "4": {
+                "title": "Follow the test live",
+                "text": "The page of your test shows your place in the queue and an estimated start, and you get an email when the test starts. While the agents work you see what they are doing, the findings so far with their severity, and how much of the price has been used. You can stop the test at any moment."
+              },
+              "5": {
+                "title": "Open your sealed report",
+                "text": "When the test is done we mail you a link and a code that is valid for {codeHours} hours. Open the link, enter the code and your passphrase, and the report is decrypted in your browser. You can save it as HTML or as a ZIP file, or print it to PDF. [How to open and read your report](/guides/read-penetration-test-report) explains what is in it."
+              }
+            }
+          },
+          "2": {
+            "title": "What it costs, and what if nothing is found",
+            "p": {
+              "0": "Prices are fixed and exclude VAT: Quick scan {quick}, Pentest {pentest}, Deep from {deep}. Where VAT applies, it is added at checkout. A test you pay for at checkout gets an invoice of its own.",
+              "1": "If the result is clean, you pay at most {cleanFee} and the rest of the price goes back to your balance. Clean means the coverage was complete, nothing was confirmed at medium severity or higher, and nothing is suspected at high or critical."
+            },
+            "list": {
+              "0": "A test that fails or ends without a usable result costs nothing.",
+              "1": "A waiting test is cancelled at no cost.",
+              "2": "A running test that you stop ends within about ten minutes. You pay for the work done so far, never more than the price.",
+              "3": "A balance you top up is valid for {creditDays} days."
+            }
+          },
+          "3": {
+            "title": "After the report",
+            "p": {
+              "0": "Hand the fix plan to whoever maintains the site. Every finding comes with the request and response that prove it, so a developer can see the problem for themselves and check that the fix works.",
+              "1": "When the fixes are live, a new test of the same domain shows whether the holes are closed. A new test is a new test at its price."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Do I need technical knowledge to start a test?",
+            "a": "No. The portal shows which step is still missing. The only technical step is proving the site is yours, and the role mailbox method needs nothing more than reading an email at your domain."
+          },
+          "1": {
+            "q": "How long does a first test take?",
+            "a": "Setting up takes a few minutes. A Quick scan usually takes {quickTime} once it starts, a Pentest {pentestTime} and a Deep test {deepTime}. The report of a Deep test follows once our team has reviewed the findings."
+          },
+          "2": {
+            "q": "Will the test disturb my site?",
+            "a": "Our rules for every test are: no denial-of-service, no volume testing, and nothing that changes data without your explicit consent. You can stop a running test at any moment, and it then ends within about ten minutes."
+          },
+          "3": {
+            "q": "Can I test a site that is not mine?",
+            "a": "Only with proof from the owner. [Security tests for agencies](/guides/agency-client-website-security-test) explains how that works for a site you manage for a client."
+          }
+        }
+      },
+      "verifyDomain": {
+        "title": "How to verify domain ownership for a security test",
+        "metaTitle": "How to verify domain ownership for a security test",
+        "metaDescription": "Five ways to prove a website is yours before a security test: DNS TXT record, file, meta tag, role mailbox or signed authorization. With examples and fixes.",
+        "summary": "Five ways to prove a site is yours, with the exact record, file and tag, and what to do when the check fails.",
+        "intro": {
+          "0": "Testing a site you do not control is an attack, not an assessment. So before any test starts, you show that the site is yours. That takes one proof, and there are five ways to give it.",
+          "1": "This tutorial shows each method with an example, helps you pick the one that fits your setup, and lists the usual reasons a check fails."
+        },
+        "takeaways": {
+          "0": "One proof is enough. It covers the exact hostname and its `www` form.",
+          "1": "A proof is valid for {proofDays} days and is checked again when a test starts.",
+          "2": "The DNS record is the most robust method: it does not depend on your site or your firewall.",
+          "3": "Other subdomains are separate. Add and verify each one on its own."
+        },
+        "sections": {
+          "0": {
+            "title": "Which method should you choose?",
+            "p": {
+              "0": "All five give the same result. Choose by what you have access to:"
+            },
+            "list": {
+              "0": "You manage the DNS of the domain: use the DNS record. It keeps working when the site is rebuilt, and no firewall can stand in its way.",
+              "1": "You can upload files to the site: use the file.",
+              "2": "You can edit the head of the home page, for example in your CMS or theme: use the meta tag.",
+              "3": "You only have email at the domain: use the role mailbox.",
+              "4": "None of these is possible: use a signed authorization. It takes longer, because our staff check it by hand."
+            },
+            "after": {
+              "0": "Start on the Domains page of your account: add the domain, open it and choose a method. The page shows the exact value to use. That value never changes on its own, so you can leave the page and come back later. Adding a domain starts nothing."
+            }
+          },
+          "1": {
+            "title": "Method 1: DNS record",
+            "p": {
+              "0": "Add a TXT record where you manage the DNS of your domain. The name is `_hackmywebsite` followed by your hostname, and the value is the one on your Domains page. In this example the site is `example.com`:"
+            },
+            "after": {
+              "0": "Some DNS providers add the domain name themselves. In that case enter only `_hackmywebsite` as the name.",
+              "1": "DNS changes can take a while to show up. Look the record up with one of the commands above, then press Check now on the Domains page.",
+              "2": "Keep the record in place. We look for it again when a test starts."
+            }
+          },
+          "2": {
+            "title": "Method 2: file on the site",
+            "p": {
+              "0": "Create a text file that contains exactly the value from your Domains page on a line of its own, and serve it over HTTPS at this address:"
+            },
+            "after": {
+              "0": "The address must answer with status 200. We follow a redirect to the `www` form of the same host, and no other redirect.",
+              "1": "Keep the file in place. We fetch it again when a test starts."
+            }
+          },
+          "3": {
+            "title": "Method 3: meta tag",
+            "p": {
+              "0": "Add one tag inside the head of your home page:"
+            },
+            "after": {
+              "0": "The tag must be in the head itself. A tag in the page body, in a comment or inside a script does not count, and a tag that a script adds in the browser is not seen.",
+              "1": "Keep the tag in place. We fetch the page again when a test starts."
+            }
+          },
+          "4": {
+            "title": "Method 4: role mailbox",
+            "p": {
+              "0": "We mail an eight-digit code to one role mailbox at your domain: `admin@`, `administrator@`, `hostmaster@`, `postmaster@`, `webmaster@`, `security@` or `abuse@`. No other address can receive it. Enter the code on the Domains page.",
+              "1": "The code expires after {codeMinutes} minutes, and a new code replaces the previous one. The mail names your account and says that the code authorizes security testing of the domain, so whoever reads that mailbox knows what they are approving."
+            },
+            "after": {
+              "0": "As a verified owner you can switch mailbox codes off for your domain. A DNS record, a file and a meta tag keep working."
+            }
+          },
+          "5": {
+            "title": "Method 5: signed authorization",
+            "p": {
+              "0": "This is for hosts where a DNS record, a file and a role mailbox are not possible. Download the statement for your domain, have it signed by a person who may authorize security testing of the site, and upload a scan or photo of it."
+            },
+            "list": {
+              "0": "The signer gives a name, job title, organisation, business email and phone number.",
+              "1": "The upload is a PDF, PNG or JPG of at most 10 MB.",
+              "2": "Our staff confirm the signer through a separate channel before they decide. You get a notification and an email when it is decided."
+            }
+          },
+          "6": {
+            "title": "When the check fails",
+            "list": {
+              "0": "The DNS record is not found: give the change time to spread, and check that your provider did not turn the name into `_hackmywebsite.example.com.example.com`.",
+              "1": "The site did not answer over HTTPS in time: if the site has no HTTPS, or a firewall keeps our request out, use the DNS record.",
+              "2": "The site refused our request for the file or the home page: a firewall or bot protection is probably turning us away. Let our request through, or use the DNS record. The check names itself `hackmywebsite-verification` in its user agent.",
+              "3": "The meta tag is not found: make sure it is in the HTML of the home page itself, inside the head.",
+              "4": "The mailbox code does not arrive: check that the role mailbox exists and look in its spam folder. A new code replaces the previous one."
+            }
+          },
+          "7": {
+            "title": "How long a proof lasts, and what it covers",
+            "p": {
+              "0": "A proof is valid for {proofDays} days from the day it succeeds. We tell you before it expires, and a new proof adds a fresh {proofDays} days.",
+              "1": "The check is repeated when a test starts. If the proof is gone by then, the test does not start until you verify the domain again.",
+              "2": "A proof covers the exact hostname and its `www` form. `shop.example.com` and `example.com` are separate: add and verify each one."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Is the verification value a secret?",
+            "a": "No. The value is public by design. It only counts when it appears on your own domain, and it belongs to your account."
+          },
+          "1": {
+            "q": "Can I remove the DNS record, file or meta tag after verifying?",
+            "a": "Keep it in place for as long as you want to run tests. We look for it again each time a test starts."
+          },
+          "2": {
+            "q": "Can I verify a site I manage for a client?",
+            "a": "Yes, with proof from the owner: the client places the DNS record, file or meta tag, or signs an authorization that you upload and we confirm with the signer. See [security tests for agencies](/guides/agency-client-website-security-test)."
+          },
+          "3": {
+            "q": "Which domains can I add?",
+            "a": "Public domain names only. No IP addresses, no internal names, and no government or military domains."
+          }
+        }
+      },
+      "prepareSite": {
+        "title": "How to prepare your website for a penetration test",
+        "metaTitle": "How to prepare your website for a penetration test",
+        "metaDescription": "A practical checklist before a penetration test of your website: who to tell, what to allowlist in your firewall or WAF, when to run it and who fixes what.",
+        "summary": "A short checklist: who to tell, what to allowlist, when to run the test and who will fix what it finds.",
+        "intro": {
+          "0": "A test goes best when nothing stands in its way and nobody is surprised by it. Most of the preparation is telling the right people and making sure your own defences do not cut the test short.",
+          "1": "None of this is required to start. It is a checklist of what makes the result more useful. New here? Read [how to run your first website security test](/guides/first-website-security-test) first."
+        },
+        "takeaways": {
+          "0": "Tell your hosting provider and whoever maintains the site that a test is coming.",
+          "1": "Allowlist our scanner addresses in your firewall or WAF, or the test may be cut short.",
+          "2": "Keep your ownership proof in place until the test is done.",
+          "3": "Decide who will fix the findings before the report arrives."
+        },
+        "sections": {
+          "0": {
+            "title": "Why prepare at all?",
+            "p": {
+              "0": "Our agents test your site the way an attacker would. A firewall, a bot filter or a hosting provider that does its job may block that traffic. That is good to know, but it also means the test sees less of your site. If you want to know how the site itself holds up, let the test through.",
+              "1": "Preparation also keeps people calm. A developer who sees strange requests in the logs at night should know they are yours."
+            }
+          },
+          "1": {
+            "title": "The checklist",
+            "steps": {
+              "0": {
+                "title": "Tell the people who run the site",
+                "text": "Tell your hosting provider, your developer or agency, and anyone who watches the logs. Say which site is tested, when, and that the traffic comes from hackmywebsite.ai. The addresses our tests come from are listed on the [abuse page](/abuse) and on the page of your test."
+              },
+              "1": {
+                "title": "Allowlist our scanner addresses",
+                "text": "If you use a firewall, a web application firewall (WAF) or bot protection, allowlist those addresses before you queue the test, so it is not cut short. Take the entry out again when the test is done."
+              },
+              "2": {
+                "title": "Keep your ownership proof in place",
+                "text": "The DNS record, file or meta tag is checked again when the test starts. Leave it where it is until the test is done."
+              },
+              "3": {
+                "title": "Pick a moment",
+                "text": "A test starts when it reaches the front of the queue, and the page of your test shows an estimated start. A Quick scan usually takes {quickTime}, a Pentest {pentestTime} and a Deep test {deepTime}. Do not start one just before a big sale, a release or a migration."
+              },
+              "4": {
+                "title": "Make a backup if you choose Deep",
+                "text": "A Quick scan and a Pentest do not change data on your site. A Deep test may change objects the agents create themselves, and revert them, only with your explicit consent. A recent backup is good practice before any test that may write."
+              },
+              "5": {
+                "title": "Decide who fixes what",
+                "text": "Agree up front who reads the report and who fixes the findings. The report opens with your passphrase. Once it is open you can save it as a file and hand it to your developer."
+              }
+            }
+          },
+          "2": {
+            "title": "What we never do during a test",
+            "p": {
+              "0": "These rules hold for every test, whatever the package:"
+            },
+            "list": {
+              "0": "No denial-of-service and no volume testing.",
+              "1": "Nothing that changes data without your explicit consent.",
+              "2": "Only the site you proved is yours. We never test anything else."
+            },
+            "after": {
+              "0": "You can stop a running test at any moment. It then ends within about ten minutes, and you pay for the work done so far, never more than the price."
+            }
+          },
+          "3": {
+            "title": "Test the live site or a copy?",
+            "p": {
+              "0": "Test what your visitors use. A staging copy often differs from the live site in settings, data and protection, so a clean result there says less.",
+              "1": "If you do want to test a copy first, it needs a public hostname of its own, added and verified like any other domain. A site on an internal address cannot be tested."
+            }
+          },
+          "4": {
+            "title": "During and after the test",
+            "p": {
+              "0": "Follow the page of your test while the agents work. You see what they are doing and what they found so far. If something looks wrong on your site, stop the test and tell us.",
+              "1": "Afterwards, take the allowlist entry out, read the fix plan and start at the top of the list. [How to open and read your report](/guides/read-penetration-test-report) explains each part of the report."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Do I have to tell my hosting provider about the test?",
+            "a": "We advise it. Our test traffic comes from our own addresses and carries our name, so your hosting can see exactly what we do. Some providers also ask in their terms to be told about security tests. Check yours."
+          },
+          "1": {
+            "q": "What happens if my firewall blocks the test?",
+            "a": "The agents see less of your site, and the report can only cover what they could reach. That tells you the firewall works, but not what is behind it. Allowlist our addresses if you want the site itself tested."
+          },
+          "2": {
+            "q": "Someone else saw the test traffic and did not expect it. What now?",
+            "a": "They can report it on the [abuse page](/abuse). We can order the test to stop, and we tell them under which authorization it ran."
+          }
+        }
+      },
+      "readReport": {
+        "title": "How to open and read your penetration test report",
+        "metaTitle": "How to read a penetration test report",
+        "metaDescription": "What is in a penetration test report and how to use it: severity levels, confirmed and suspected findings, the proof, the fix plan and what to fix first.",
+        "summary": "Open the sealed report, then read it in the right order: verdict, findings, proof and the fix plan.",
+        "intro": {
+          "0": "A security report is only worth something when it leads to fixes. Ours is written for the owner first: a verdict in plain words, then each problem with its proof and its fix, then a plan in order of urgency.",
+          "1": "This tutorial shows how to open the sealed report and how to read each part. Keep the [sample report](/sample-report) open next to it to see a real one."
+        },
+        "takeaways": {
+          "0": "You open the report with the code from your email and your passphrase. It is decrypted in your browser.",
+          "1": "Start with the verdict and the top of the fix plan, not with the full list.",
+          "2": "Confirmed means proven with a real request and response. Suspected means the signs are there but the proof is not complete.",
+          "3": "What held up is as useful as what failed: it tells you what you can stop worrying about."
+        },
+        "sections": {
+          "0": {
+            "title": "Open the sealed report",
+            "steps": {
+              "0": {
+                "title": "Open the link from the email",
+                "text": "When the test is done we mail a link and a code. The code is valid for {codeHours} hours."
+              },
+              "1": {
+                "title": "Enter the code and your passphrase",
+                "text": "The report is decrypted in your browser. Typing a wrong passphrase does not use up the code."
+              },
+              "2": {
+                "title": "On another device, load your recovery kit",
+                "text": "If you are not signed in as the owner of the account, the page also asks for your recovery kit file. The file stays in your browser."
+              },
+              "3": {
+                "title": "Save a copy",
+                "text": "Download the report as HTML or as a ZIP file, or print it to PDF. Keep it somewhere safe: it describes how to get into your site."
+              }
+            },
+            "after": {
+              "0": "Has the code expired? Request a new one on the page of your test. The sealed report itself stays stored.",
+              "1": "Lost the passphrase? We cannot reset it, because we never receive it. Reports sealed with it stay closed, and you can set a new key for future reports."
+            }
+          },
+          "1": {
+            "title": "Start with the verdict",
+            "p": {
+              "0": "The first block says in one sentence how the site stands, and where to start. If you read nothing else today, read that and the first item of the fix plan.",
+              "1": "Under it you see how many findings there are for each severity."
+            }
+          },
+          "2": {
+            "title": "Severity: how bad is it?",
+            "p": {
+              "0": "Every finding has a severity. Roughly:"
+            },
+            "list": {
+              "0": "Critical: a stranger can take over the site or reach its data. Fix it first.",
+              "1": "High: serious damage is possible, often with one more step or an ordinary account.",
+              "2": "Medium: a real weakness that needs something else to become dangerous.",
+              "3": "Low and info: small on its own, but it helps an attacker find the bigger holes."
+            }
+          },
+          "3": {
+            "title": "Confirmed or suspected, and the proof",
+            "p": {
+              "0": "Each finding also has a status. Confirmed means the agents proved it with a real request and response. Suspected means the signs are there but the proof is not complete.",
+              "1": "For a confirmed finding the report shows that request and the answer of your site. This is what makes a finding checkable: your developer can send the same request and see the same answer. An example of what such proof looks like, for a shop that shows one customer the invoice of another:"
+            },
+            "after": {
+              "0": "The request asks for invoice 1042 with the session of customer A. The site answers 200 and returns an invoice that belongs to customer B. That is the whole proof: no opinion, only what was asked and what came back."
+            }
+          },
+          "4": {
+            "title": "What we saw, why it matters, how to fix",
+            "p": {
+              "0": "Each finding has three parts:"
+            },
+            "list": {
+              "0": "What we saw: where the problem is and what happened.",
+              "1": "Why it matters: what an attacker could do with it, in plain words.",
+              "2": "How to fix: the change that closes it."
+            },
+            "after": {
+              "0": "Give the third part to your developer as it is. Together with the proof it is a complete work order."
+            }
+          },
+          "5": {
+            "title": "The fix plan: what to do first",
+            "p": {
+              "0": "The report turns the findings into a plan, in order. The top of the list closes the paths that do the most damage, and each item says how much effort it takes: small, medium or large.",
+              "1": "Work from the top. Do not start with the low findings because they are easy: one closed critical path is worth more than ten small ones.",
+              "2": "When a fix is live, check it against the proof in the report: the same request should no longer get the same answer."
+            }
+          },
+          "6": {
+            "title": "What held up, and the limits",
+            "p": {
+              "0": "A good report also tells you what was tried and did not work. Those checks passed, so you can stop worrying about them for now.",
+              "1": "The last part says what the report does not cover. Read it: a test shows what was found within its package and its time. It is not a guarantee that nothing else exists."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Who can read my report?",
+            "a": "Only you. The finished report is sealed to your report key, and only your passphrase unlocks that key. Our staff can handle the sealed file, not read it. The page of your test does show finding titles with their severity and endpoint, and the progress."
+          },
+          "1": {
+            "q": "Can I share the report with my developer?",
+            "a": "Yes. Once you have opened it, save it as HTML, ZIP or PDF and share that file the way you share other confidential documents."
+          },
+          "2": {
+            "q": "What should I do with a suspected finding?",
+            "a": "Treat it as a lead worth checking, not as a proven hole. Ask your developer to look at that spot, and fix it if the weakness is real."
+          },
+          "3": {
+            "q": "The code in my email no longer works. What now?",
+            "a": "A code is valid for {codeHours} hours. Sign in, open the page of your test and request a new one. The new code replaces the old one and goes to the address of your account."
+          }
+        }
+      },
+      "whyTest": {
+        "title": "Why test the security of your own website?",
+        "metaTitle": "Why test your website security: the case for owners",
+        "metaDescription": "What a security test gives a business owner: weak spots found before attackers find them, a fix list in order of urgency, and proof you can show customers.",
+        "summary": "What a break-in costs a business, what a test gives you back, and why a fixed price changes the decision.",
+        "intro": {
+          "0": "Sooner or later someone will try to break into your website. Not because your business is special, but because every site on the internet is tried, all day, by scripts that do not care whose it is.",
+          "1": "The question for an owner is not whether that happens. It is whether you know your weak spots before someone else does. This page is about what that knowledge is worth."
+        },
+        "takeaways": {
+          "0": "A test finds the holes while fixing them is still cheap.",
+          "1": "You get a fix list in order of urgency, so developer time goes to what matters.",
+          "2": "Every finding comes with proof, so nobody has to take it on trust.",
+          "3": "One fixed price per test. If nothing is found, you pay at most {cleanFee}."
+        },
+        "sections": {
+          "0": {
+            "title": "What a break-in costs a business",
+            "p": {
+              "0": "The damage of a hacked website is rarely the hack itself. It is everything that comes after:"
+            },
+            "list": {
+              "0": "Downtime: a shop that is offline sells nothing, and a booking system that is offline takes no bookings.",
+              "1": "Cleanup: finding out what happened, restoring backups and rebuilding trust in your own systems takes days of expert time.",
+              "2": "Customer data: if personal data leaked, you have to deal with the people it belongs to. In the EU you may also have to report the leak to the privacy regulator within 72 hours.",
+              "3": "Reputation: browsers and search engines can warn visitors away from a site that was hacked, and customers remember."
+            },
+            "after": {
+              "0": "None of this shows up on an invoice in advance. A test does: it has a price, and you know it before you start."
+            }
+          },
+          "1": {
+            "title": "What a test gives you as an owner",
+            "points": {
+              "0": {
+                "title": "You know before they do",
+                "text": "Our agents test your site the way an attacker would, with your permission. What they find, you can fix. What an attacker finds, you hear about later."
+              },
+              "1": {
+                "title": "You know what to fix first",
+                "text": "The report sorts the findings by severity and turns them into a plan. Your developer's hours go to the few things that matter."
+              },
+              "2": {
+                "title": "You get proof, not opinions",
+                "text": "Every finding carries the request and response that prove it. Your developer or agency can check each one, and check that the fix works."
+              },
+              "3": {
+                "title": "You have something to show",
+                "text": "Customers, partners and insurers sometimes ask whether you test your security. A dated report of a test by an outside party is a concrete answer."
+              },
+              "4": {
+                "title": "It stays private",
+                "text": "A report describes how to get into your site, so it is sealed to your own key. We cannot read stored reports."
+              },
+              "5": {
+                "title": "You know the price",
+                "text": "One fixed price per test, from {quick} for a Quick scan. A test never costs more than its price."
+              }
+            }
+          },
+          "2": {
+            "title": "Why owners put it off, and why that no longer holds",
+            "p": {
+              "0": "A classic penetration test is often planned weeks ahead, priced per day and delivered as a long document. For a small business that is a real barrier, so the test does not happen. Each of the usual objections has an answer here:"
+            },
+            "list": {
+              "0": "A cost you cannot predict: each test has one fixed price, known before you start.",
+              "1": "Time you do not have: setting up takes a few minutes, and a Quick scan usually takes {quickTime} once it starts.",
+              "2": "Paying for nothing: if the result is clean you pay at most {cleanFee}, and a test that fails costs nothing.",
+              "3": "A report you cannot read: every problem comes with a plain explanation and the steps to fix it."
+            }
+          },
+          "3": {
+            "title": "Security testing and the law",
+            "p": {
+              "0": "If your site handles personal data of people in the EU, the GDPR asks you to take appropriate security measures, and names regular testing of those measures as one of them (Article 32). A test report is one way to show that you do.",
+              "1": "It is not a certificate, and a test on its own does not make a site compliant. It is evidence that you looked, and a list of what you did about it."
+            }
+          },
+          "4": {
+            "title": "How often should you test?",
+            "p": {
+              "0": "A site changes: new features, new plugins, new people. A sensible rhythm for most businesses:"
+            },
+            "list": {
+              "0": "Before a launch or a large release.",
+              "1": "After a big change, such as a new checkout, a new login or a move to another host.",
+              "2": "Periodically, so that what crept in is found. Periodic tests of one or several domains can be agreed with us on request."
+            },
+            "after": {
+              "0": "[Security test before a launch](/guides/security-test-before-launch) gives a timeline for the first of these."
+            }
+          },
+          "5": {
+            "title": "What a test does not do",
+            "p": {
+              "0": "A test shows what was found within its package and its time. It is not a guarantee that nothing else exists, and it does not fix anything by itself. It tests your website, not your office network or your staff's inboxes.",
+              "1": "What it does is replace a vague worry with a short list."
+            },
+            "after": {
+              "0": "Ready to find out? [How to run your first website security test](/guides/first-website-security-test) takes you through it."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "My site is small. Would anyone attack it?",
+            "a": "Most attacks are not aimed. Scripts try every site they can reach for known weak spots. A small site with an old plugin or an open admin page is found the same way as a large one."
+          },
+          "1": {
+            "q": "Is a test worth it if nothing is found?",
+            "a": "A clean result is also an answer, and it costs less. You pay at most {cleanFee} when the coverage was complete, nothing was confirmed at medium severity or higher and nothing is suspected at high or critical."
+          },
+          "2": {
+            "q": "Can you guarantee my site is safe after a test?",
+            "a": "No, and nobody honestly can. A test shows what was found and proves it. Fixing those findings makes the site harder to break into."
+          },
+          "3": {
+            "q": "Do I need a developer to act on the report?",
+            "a": "For most fixes, yes. The report is written so that you understand the risk and your developer has what they need: where the problem is, the proof and how to fix it."
+          }
+        }
+      },
+      "choosePackage": {
+        "title": "Quick scan, Pentest or Deep: which test fits your site?",
+        "metaTitle": "Vulnerability scan vs penetration test: which one?",
+        "metaDescription": "Compare a quick scan, a pentest and a deep test of your website: what each one checks, what it may change on your site, how long it takes and what it costs.",
+        "summary": "What each package checks, what it may touch, how long it takes and what it costs, with a rule of thumb for each.",
+        "intro": {
+          "0": "There are three packages, each at one fixed price. They differ in how deep the agents go and in what they are allowed to do on your site.",
+          "1": "The short version: a Quick scan looks, a Pentest tries, a Deep test proves. This page helps you choose."
+        },
+        "takeaways": {
+          "0": "Quick scan ({quick}): maps the site and runs light checks with read-only requests.",
+          "1": "Pentest ({pentest}): the full agent swarm actively tests the site, without changing data.",
+          "2": "Deep (from {deep}): as Pentest, plus proof of impact with your consent and an expert review.",
+          "3": "All three end in a sealed report with proof and fixes."
+        },
+        "sections": {
+          "0": {
+            "title": "The three packages side by side",
+            "table": {
+              "head": {
+                "0": "",
+                "1": "Quick scan",
+                "2": "Pentest",
+                "3": "Deep"
+              },
+              "rows": {
+                "0": {
+                  "0": "Price, excluding VAT",
+                  "1": "{quick}",
+                  "2": "{pentest}",
+                  "3": "from {deep}"
+                },
+                "1": {
+                  "0": "What it does",
+                  "1": "Maps the pages, routes and endpoints the site exposes, and runs light checks of access control and input handling",
+                  "2": "The full agent swarm actively tests access control, injection, sessions, APIs and business logic",
+                  "3": "Everything in the Pentest, plus proof of impact"
+                },
+                "2": {
+                  "0": "What it may do on your site",
+                  "1": "Read-only requests only: GET, HEAD and OPTIONS. Nothing is exploited and nothing is changed",
+                  "2": "Active tests, without changing data on the site",
+                  "3": "May change objects the agents create themselves, and revert them, only with your explicit consent"
+                },
+                "3": {
+                  "0": "Review by an expert from our team",
+                  "1": "No",
+                  "2": "No",
+                  "3": "Yes, every finding before the report is released"
+                },
+                "4": {
+                  "0": "Usual run time once it starts",
+                  "1": "{quickTime}",
+                  "2": "{pentestTime}",
+                  "3": "{deepTime}, then the review"
+                },
+                "5": {
+                  "0": "Result",
+                  "1": "Sealed report",
+                  "2": "Sealed report",
+                  "3": "Sealed report, and a link to plan a call with us about it"
+                }
+              }
+            },
+            "after": {
+              "0": "Larger scopes, several domains and periodic tests are agreed with us on request."
+            }
+          },
+          "1": {
+            "title": "Vulnerability scan or penetration test: what is the difference?",
+            "p": {
+              "0": "A vulnerability scan looks at a site from the outside and lists what might be weak. A penetration test goes further: it tries to get in, the way an attacker would, and shows what really works.",
+              "1": "Our Quick scan sits between the two. It is more than a list of version numbers, because the agents map your site and probe access control and input handling. But it sends read-only requests only and exploits nothing. The Pentest is the step where the agents actively try to get in."
+            }
+          },
+          "2": {
+            "title": "Choose a Quick scan when",
+            "list": {
+              "0": "You have never tested the site and want a first picture.",
+              "1": "The site is mostly content: pages, a blog, a contact form.",
+              "2": "You want to know what your site exposes before you decide on more."
+            }
+          },
+          "3": {
+            "title": "Choose a Pentest when",
+            "list": {
+              "0": "Visitors can sign in, order, pay or upload.",
+              "1": "The site holds customer data.",
+              "2": "You are about to launch, or you changed something important.",
+              "3": "A customer or partner asks whether the site was tested."
+            },
+            "after": {
+              "0": "For most sites with accounts, the Pentest is a good first choice. See what it checks in [a web app](/guides/saas-penetration-test) or in [an online shop](/guides/online-shop-security-test)."
+            }
+          },
+          "4": {
+            "title": "Choose Deep when",
+            "list": {
+              "0": "A weakness in your site would be serious: money, sensitive data or many customers.",
+              "1": "You want proof of what an attacker could really do, not only that a door is open.",
+              "2": "You want an expert from our team to review every finding and to talk the report through with you."
+            },
+            "after": {
+              "0": "A Deep test needs your explicit consent for tests that change data. The agents only change objects they created themselves, and revert them."
+            }
+          },
+          "5": {
+            "title": "Elite agents",
+            "p": {
+              "0": "Each package can also run with our latest Elite agents. They work more thoroughly and use more tokens per task, so the price is higher: Quick scan {eliteQuick}, Pentest {elitePentest}, Deep from {eliteDeep}."
+            }
+          },
+          "6": {
+            "title": "What all three have in common",
+            "list": {
+              "0": "One fixed price. A test never costs more than its price.",
+              "1": "You prove the site is yours before the test starts.",
+              "2": "You can follow the test live and stop it.",
+              "3": "The report is sealed to your key, and only you can open it.",
+              "4": "If the result is clean you pay at most {cleanFee}, or {eliteCleanFee} for a test with Elite agents."
+            },
+            "after": {
+              "0": "Ready to start? [How to run your first test](/guides/first-website-security-test) walks through the steps."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Can I start with a Quick scan and run a Pentest later?",
+            "a": "Yes. Each test stands on its own. A Quick scan shows what the site exposes, and a Pentest then tests it actively."
+          },
+          "1": {
+            "q": "Does a Pentest change anything on my site?",
+            "a": "No. A Pentest tests actively but does not change data on the site. Only a Deep test may change data, on objects the agents create themselves, and only with your explicit consent."
+          },
+          "2": {
+            "q": "Is a Quick scan enough for an online shop?",
+            "a": "It is a start, but a shop has logins, orders and customer data. Those are what a Pentest tests actively. See [security testing for online shops](/guides/online-shop-security-test)."
+          },
+          "3": {
+            "q": "What if I have more than one site?",
+            "a": "Each domain is added and verified on its own, and a test covers one of them. Several domains or periodic tests are agreed with us on request: write to hello@hackmywebsite.ai."
+          }
+        }
+      },
+      "aiPentest": {
+        "title": "AI penetration testing: how a team of agents tests your site",
+        "metaTitle": "AI penetration testing explained for site owners",
+        "metaDescription": "How a team of AI agents tests a website: one agent per job, a lead agent that re-checks every result, and proof for each finding. What it can and cannot do.",
+        "summary": "One agent per job, a lead agent that double-checks every result, and a rule that only proof counts.",
+        "intro": {
+          "0": "An AI penetration test is a security test carried out by software agents instead of a person at a keyboard. Each agent is trained for one job, they work on your site at the same time, and a lead agent checks every result before it reaches you.",
+          "1": "This page explains how that works, why you can rely on what is in the report, and where the limits are."
+        },
+        "takeaways": {
+          "0": "Four specialist agents test the site at the same time and pass each other leads.",
+          "1": "A fifth, the Overseer, double-checks every result before it reaches the report.",
+          "2": "A finding only counts with the request and response that prove it.",
+          "3": "It tests your website. It does not replace every kind of security work."
+        },
+        "sections": {
+          "0": {
+            "title": "The team",
+            "points": {
+              "0": {
+                "title": "Mapper, the scout",
+                "text": "Finds every page, form and hidden entrance on your site, so the rest of the team knows exactly where to look."
+              },
+              "1": {
+                "title": "Access, the lock tester",
+                "text": "Checks whether someone can get in where they should not: into other customers' data, admin pages or old sessions."
+              },
+              "2": {
+                "title": "Injector, the stress tester",
+                "text": "Fills every field with input your site does not expect, and watches whether it breaks or gives away too much."
+              },
+              "3": {
+                "title": "Impact, the proof builder",
+                "text": "Shows what an attacker could really do with a weak spot, so you know which problems to fix first."
+              },
+              "4": {
+                "title": "Overseer, the lead agent",
+                "text": "Re-checks the claims of the other agents and reproduces every high and critical one itself. A claim it cannot prove is reported as suspected at most, or left out."
+              }
+            }
+          },
+          "1": {
+            "title": "Why the agents work as a team",
+            "p": {
+              "0": "A weak spot is rarely found with one trick. Mapper finds a forgotten page. Access notices that it answers without a login. Injector finds a field on it that accepts too much. Impact shows what that adds up to. Because the agents share what they find, a lead from one becomes work for the next.",
+              "1": "They work at the same time, so a Pentest is usually done {pentestTime} after it starts."
+            }
+          },
+          "2": {
+            "title": "Only proof counts",
+            "p": {
+              "0": "Automated tools have a bad name for long lists of maybe-problems. The rule here is the opposite: a finding is real only when there is a request and a response that prove it."
+            },
+            "list": {
+              "0": "Confirmed: proven with a real request and response, and checked again.",
+              "1": "Suspected: the signs are there but the proof is not complete. The report says so.",
+              "2": "Not proven: it does not reach the report."
+            },
+            "after": {
+              "0": "This is also why an open door alone is not the finding. What counts is what an attacker could do through it: data reached, an account taken over, a rule of your business broken."
+            }
+          },
+          "3": {
+            "title": "What the agents are not allowed to do",
+            "list": {
+              "0": "No denial-of-service and no volume testing.",
+              "1": "Nothing that changes data without your explicit consent.",
+              "2": "Nothing outside the site you proved is yours.",
+              "3": "In a Quick scan: read-only requests only."
+            },
+            "after": {
+              "0": "Our test traffic comes from our own addresses and carries our name, so you and your hosting can always see that it is us."
+            }
+          },
+          "4": {
+            "title": "AI test or a human tester?",
+            "p": {
+              "0": "Both have their place:"
+            },
+            "list": {
+              "0": "An agent team is fast, has a fixed price and can start today. That makes it practical to test before every launch, not once every few years.",
+              "1": "A human tester is the better choice for work that is not a website: an office network, physical access or staff awareness. The same goes when a rule or a customer asks for a named, certified tester.",
+              "2": "In a Deep test you get both: the agents do the testing, and an expert from our team reviews every finding before the report is released."
+            }
+          },
+          "5": {
+            "title": "Where the limits are",
+            "p": {
+              "0": "A test shows what the agents found within the package and its time. It is not a guarantee that nothing else exists. Parts of a site the agents cannot reach, for example behind a firewall that blocks them, are not tested. The report says what it does not cover."
+            },
+            "after": {
+              "0": "[Quick scan, Pentest or Deep](/guides/quick-scan-vs-pentest-vs-deep) shows how deep each package goes."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Is an AI penetration test a real penetration test?",
+            "a": "It is an authorized, agent-run security assessment. Every finding carries the request and response that prove it. State-changing exploitation only runs with explicit consent on a verified target."
+          },
+          "1": {
+            "q": "How is this different from a vulnerability scanner?",
+            "a": "A scanner compares your site with a list of known weak spots and reports what might apply. The agents follow leads the way a tester does: they swap account and record IDs, call protected pages without a session, replay old tokens and chain findings into an attack path. And they have to prove what they claim."
+          },
+          "2": {
+            "q": "Can the agents damage my site?",
+            "a": "They follow fixed rules: no denial-of-service, no volume testing, and nothing that changes data without your explicit consent. You can stop a test at any moment."
+          },
+          "3": {
+            "q": "Can I watch the agents work?",
+            "a": "Yes. The page of your test shows what the agents are doing, what they found so far and how much of the price is used."
+          }
+        }
+      },
+      "onlineShop": {
+        "title": "Security testing for online shops",
+        "metaTitle": "Security testing for online shops and webshops",
+        "metaDescription": "What a security test checks in an online shop: customer accounts, orders, the admin panel, search and forms. Which package to pick and what a shop owner gets.",
+        "summary": "Customer accounts, orders, the admin panel and the forms: where shops leak, and which test finds it.",
+        "intro": {
+          "0": "An online shop holds other people's names, addresses and orders, and takes their money. That makes it worth attacking, and it makes a weak spot expensive: a shop that is offline or distrusted sells nothing.",
+          "1": "This page shows what a test looks at in a shop, which package fits, and what you get out of it as the owner."
+        },
+        "takeaways": {
+          "0": "The usual weak spots in a shop are customer accounts, order pages, the admin panel and plugins.",
+          "1": "A Pentest actively tests logins, access to orders and input fields, without changing data.",
+          "2": "Only the hostname you verified is tested. A payment page on your payment provider's domain is not.",
+          "3": "You get a fix list your developer or agency can work through."
+        },
+        "sections": {
+          "0": {
+            "title": "Where shops go wrong",
+            "list": {
+              "0": "Order and invoice pages that show another customer's data when a number in the address is changed.",
+              "1": "An admin panel or an old copy of the shop that answers without a login.",
+              "2": "Search fields, filters and forms that accept input they should refuse.",
+              "3": "Sessions that stay valid after logging out, or account recovery that can be abused.",
+              "4": "Plugins and themes that are out of date, or that expose files they should not.",
+              "5": "Prices, discounts or stock that the browser can influence."
+            },
+            "after": {
+              "0": "None of these needs a skilled attacker. Most are found by trying."
+            }
+          },
+          "1": {
+            "title": "What the agents check in a shop",
+            "points": {
+              "0": {
+                "title": "Mapper",
+                "text": "Lists every page, form and API route of the shop, including the ones no menu links to."
+              },
+              "1": {
+                "title": "Access",
+                "text": "Tries to reach other customers' orders, the admin pages and old sessions."
+              },
+              "2": {
+                "title": "Injector",
+                "text": "Feeds search, filters, forms and headers input the shop does not expect."
+              },
+              "3": {
+                "title": "Impact",
+                "text": "Chains findings into an attack path and shows what is really exposed."
+              }
+            },
+            "after": {
+              "0": "Every result is checked again by the lead agent before it goes into your report. [How the agent team works](/guides/ai-penetration-testing-explained)."
+            }
+          },
+          "2": {
+            "title": "Which package for a shop?",
+            "p": {
+              "0": "A shop has accounts, orders and customer data, so a Pentest ({pentest}) is the usual choice. It actively tests access control, injection, sessions, APIs and business logic, without changing data in your shop.",
+              "1": "A Quick scan ({quick}) is a first look at what the shop exposes. A Deep test (from {deep}) adds proof of impact on objects the agents create themselves, with your consent, and an expert review of every finding."
+            },
+            "after": {
+              "0": "[Compare the three packages](/guides/quick-scan-vs-pentest-vs-deep)."
+            }
+          },
+          "3": {
+            "title": "What is tested, and what is not",
+            "list": {
+              "0": "Tested: the hostname you verified, and its `www` form.",
+              "1": "Not tested: other subdomains, unless you add and verify them and start a test for them.",
+              "2": "Not tested: pages on someone else's domain, such as a checkout hosted by your payment provider.",
+              "3": "Never: denial-of-service or volume testing."
+            },
+            "after": {
+              "0": "Do not start a test just before a sale or in your busiest week. [How to prepare your website](/guides/prepare-website-for-penetration-test) has the checklist."
+            }
+          },
+          "4": {
+            "title": "What it gives you as a shop owner",
+            "list": {
+              "0": "You find the leak before a customer or an attacker does.",
+              "1": "You can show a customer or a business partner who asks that the shop was tested, with a dated report.",
+              "2": "Your developer or agency gets findings with proof and a fix, not a vague request to make it secure.",
+              "3": "The price is fixed, and you know it before you start."
+            },
+            "after": {
+              "0": "[Why test the security of your own website](/guides/why-test-your-website-security) goes deeper into what a break-in costs a business."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Does the test place real orders in my shop?",
+            "a": "A Quick scan and a Pentest do not change data on the site. Only a Deep test may change data, on objects the agents create themselves, with your explicit consent, and the agents revert them."
+          },
+          "1": {
+            "q": "My shop runs on a hosted platform. Can it be tested?",
+            "a": "It does not matter where your site runs. You do need to prove control of the domain, for example with a DNS record or a role mailbox. Check the terms of your platform too: some ask to be told about security tests."
+          },
+          "2": {
+            "q": "Does a test make my shop PCI DSS compliant?",
+            "a": "No. A report is evidence that the shop was tested, not an attestation for a formal standard. If you have to meet one, ask your payment provider or auditor what they accept."
+          },
+          "3": {
+            "q": "How often should a shop be tested?",
+            "a": "Before a launch, after a big change such as a new checkout or a new plugin, and periodically in between. Periodic tests can be agreed with us on request."
+          }
+        }
+      },
+      "saas": {
+        "title": "Penetration testing for SaaS and web apps",
+        "metaTitle": "Penetration testing for SaaS and web apps",
+        "metaDescription": "What a penetration test checks in a SaaS product: tenant isolation, APIs, sessions and business logic. And what founders use the report for afterwards.",
+        "summary": "Tenant isolation, APIs, sessions and business logic: what a test checks in a web app, and what founders use the report for.",
+        "intro": {
+          "0": "In a SaaS product every customer's data sits in the same application. The whole product rests on one promise: customer A never sees what belongs to customer B. A penetration test checks whether that promise holds when someone tries to break it.",
+          "1": "This page is for founders and developers: what is tested, what the proof looks like, and what the report is good for."
+        },
+        "takeaways": {
+          "0": "The most damaging flaws in web apps are access control flaws: one account reading another's data.",
+          "1": "The agents test access control, injection, sessions, APIs and business logic.",
+          "2": "Each finding comes with the request and response, so a developer can reproduce it.",
+          "3": "A dated report helps when a customer sends a security questionnaire."
+        },
+        "sections": {
+          "0": {
+            "title": "What can go wrong in a web app",
+            "list": {
+              "0": "Broken access control: changing an ID in a request returns another customer's record.",
+              "1": "Missing checks on the API: the screen hides a button, but the API behind it still answers.",
+              "2": "Session problems: tokens that live too long, or that still work after logging out.",
+              "3": "Injection: input that ends up in a database query, a template or a page.",
+              "4": "Business logic: steps that can be skipped, repeated or done in the wrong order."
+            }
+          },
+          "1": {
+            "title": "What the test looks like: access control",
+            "p": {
+              "0": "The Access agent does what a curious customer could do. It takes a request that works and changes the ID in it:"
+            },
+            "after": {
+              "0": "If the second request also returns 200, one customer can read another's invoices. The report then shows exactly these two requests and the answers, which is what a developer needs to find the missing check."
+            }
+          },
+          "2": {
+            "title": "What else the agents test",
+            "list": {
+              "0": "Protected routes, called without a session.",
+              "1": "Old and expired tokens, replayed.",
+              "2": "Forms, headers and query parameters, for SQL, script and template injection.",
+              "3": "API routes the interface does not link to.",
+              "4": "Findings chained into an attack path, to show what is really exposed."
+            },
+            "after": {
+              "0": "[How the agent team works](/guides/ai-penetration-testing-explained) explains each agent and the proof rule."
+            }
+          },
+          "3": {
+            "title": "Which package for a web app?",
+            "p": {
+              "0": "For a product with accounts and an API, the Pentest ({pentest}) is the usual choice: the full agent swarm, without changing data. Choose Deep (from {deep}) when you want proof of impact and an expert review of every finding, for example before a large customer signs."
+            },
+            "after": {
+              "0": "[Compare the packages](/guides/quick-scan-vs-pentest-vs-deep)."
+            }
+          },
+          "4": {
+            "title": "What founders use the report for",
+            "list": {
+              "0": "Fixing the right things first: the fix plan is in order of urgency.",
+              "1": "Answering customers: larger customers may ask whether and when the product was last tested.",
+              "2": "Testing before a release, not after an incident.",
+              "3": "Checking a fix: the same request should no longer get the same answer."
+            },
+            "after": {
+              "0": "The report is not a certificate. If a customer requires a specific standard or a named testing firm, ask them what they accept."
+            }
+          },
+          "5": {
+            "title": "Fit it into your release rhythm",
+            "p": {
+              "0": "A test has a fixed price and is queued in a few minutes, so it can follow your releases: before a launch, after a change to login, permissions or billing, and periodically in between. Periodic tests can be agreed with us on request."
+            },
+            "after": {
+              "0": "[Security test before a launch](/guides/security-test-before-launch) has a timeline."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Can I test my staging environment?",
+            "a": "Yes, if it has a public hostname of its own. Add and verify it like any other domain. A proof covers the exact hostname and its www form."
+          },
+          "1": {
+            "q": "Do you need our source code?",
+            "a": "No. The agents test from the outside, the way an attacker would."
+          },
+          "2": {
+            "q": "Does a Pentest change data in production?",
+            "a": "No. Only a Deep test may change data, on objects the agents create themselves, and only with your explicit consent."
+          },
+          "3": {
+            "q": "Can we test several apps or subdomains?",
+            "a": "Each hostname is added and verified on its own, and a test covers one of them. Several domains or periodic tests are agreed with us on request."
+          }
+        }
+      },
+      "agencyClients": {
+        "title": "Security tests for agencies and freelancers: testing a client's site",
+        "metaTitle": "Security tests for agencies: test a client's site",
+        "metaDescription": "How web agencies and freelancers test a client's website: proof from the owner, one fixed price per test and a report with fixes to build into your work.",
+        "summary": "How to test a site you build or manage for someone else: proof from the owner first, then a report you can work from.",
+        "intro": {
+          "0": "If you build or manage websites for clients, their security is partly your reputation. A test before delivery shows that the site you hand over holds up, and it finds the problems while you are still the one who can fix them.",
+          "1": "You can test a site you manage for a client, on one condition: the owner agrees, and shows it."
+        },
+        "takeaways": {
+          "0": "You can test a client's site with proof from the owner.",
+          "1": "The client places a DNS record, file or meta tag, or signs an authorization.",
+          "2": "The report gives you findings with proof and a fix, ready to turn into work.",
+          "3": "One fixed price per test is easy to put in a quote."
+        },
+        "sections": {
+          "0": {
+            "title": "Why the owner has to agree",
+            "p": {
+              "0": "Testing a site you do not control is an attack, not an assessment. Building a site for someone does not make it yours. So before a test starts, the owner proves control of the domain or signs for it.",
+              "1": "We keep a record of the authorization with every test: who gave it, when, and for which domain and package."
+            }
+          },
+          "1": {
+            "title": "How to get the proof",
+            "steps": {
+              "0": {
+                "title": "Ask the client to place a proof",
+                "text": "Add the client's domain to your account and send the client the value from your Domains page. The client places it as a DNS record, a file on the site or a meta tag."
+              },
+              "1": {
+                "title": "Or use a signed authorization",
+                "text": "Download the statement for the domain and have it signed by a person at the client who may authorize security testing. Upload it, and our staff confirm with the signer before they decide."
+              },
+              "2": {
+                "title": "Confirm the authorization when you start",
+                "text": "When you start the test you confirm that you are authorized to have the site tested. That confirmation is kept with the test."
+              }
+            },
+            "after": {
+              "0": "A proof is valid for {proofDays} days. [How to verify domain ownership](/guides/verify-domain-ownership) shows each method in detail."
+            }
+          },
+          "2": {
+            "title": "When to test in a project",
+            "list": {
+              "0": "Before delivery: test the finished site on its public address, and fix what comes out before the client signs off.",
+              "1": "After a large change: a new checkout, a new login or a new plugin.",
+              "2": "As part of maintenance: periodic tests of several client domains can be agreed with us on request."
+            }
+          },
+          "3": {
+            "title": "Working with the report",
+            "p": {
+              "0": "The report is sealed to the report key of the account that ordered the test. If that is your account, you open it with your passphrase, and you can save it as HTML, ZIP or PDF to share with the client.",
+              "1": "Each finding says what we saw, why it matters and how to fix it, with the request and response as proof. That maps onto tickets without rewriting.",
+              "2": "A report describes how to get into the client's site. Share it the way you share other confidential material, and agree with the client who keeps it."
+            },
+            "after": {
+              "0": "[How to open and read the report](/guides/read-penetration-test-report)."
+            }
+          },
+          "4": {
+            "title": "What it gives your agency",
+            "list": {
+              "0": "A site you can hand over with evidence that it was tested.",
+              "1": "Problems found before delivery, while fixing them is part of the project.",
+              "2": "A fixed price per test that fits in a quote: {quick}, {pentest} or from {deep}, excluding VAT.",
+              "3": "A clear answer when a client asks what you do about security."
+            },
+            "after": {
+              "0": "Does a client still need convincing? [Why test the security of your own website](/guides/why-test-your-website-security) is written for owners."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Whose account should order the test, mine or the client's?",
+            "a": "Either works. The report is sealed to the key of the account that orders, so decide first who should be able to open it. The proof of ownership comes from the owner in both cases."
+          },
+          "1": {
+            "q": "Can I test a client's site without telling them?",
+            "a": "No. A test needs proof from the owner, and we keep a record of the authorization with every test."
+          },
+          "2": {
+            "q": "Can I verify with a role mailbox at the client's domain?",
+            "a": "Yes, if the person who reads that mailbox passes the code on to you. The mail names your account and says that the code authorizes security testing of the domain."
+          },
+          "3": {
+            "q": "Can I test many client sites?",
+            "a": "Each domain is added and verified on its own, and a test covers one of them. Several domains or periodic tests are agreed with us on request: write to hello@hackmywebsite.ai."
+          }
+        }
+      },
+      "beforeLaunch": {
+        "title": "Security test before a launch, relaunch or migration",
+        "metaTitle": "Security test before you launch a website",
+        "metaDescription": "When to test the security of a new or rebuilt website: before launch, after a migration and after big changes. With a simple timeline and the cost of each test.",
+        "summary": "When in a project to test, how much time to leave for fixes, and what to test again after go-live.",
+        "intro": {
+          "0": "The cheapest moment to find a security problem is before anyone depends on the site. After launch the same problem costs downtime, an emergency fix and an awkward message to customers.",
+          "1": "This page gives a simple timeline for a launch, a rebuild or a move to another host."
+        },
+        "takeaways": {
+          "0": "Test when the site is feature-complete, on a public address, with time left to fix.",
+          "1": "Leave room between the report and the launch date for the fixes.",
+          "2": "A move to another host or platform changes settings: test again afterwards.",
+          "3": "A test has a fixed price, so it fits in a project budget."
+        },
+        "sections": {
+          "0": {
+            "title": "Why launches are risky",
+            "list": {
+              "0": "Debug settings, test accounts and sample data that were meant to be temporary.",
+              "1": "Admin pages and old copies that were never meant to be public.",
+              "2": "New features that were tested for whether they work, not for whether they can be abused.",
+              "3": "A new server or platform that still has its default settings."
+            }
+          },
+          "1": {
+            "title": "A simple timeline",
+            "steps": {
+              "0": {
+                "title": "Put the finished site on a public address",
+                "text": "The agents test from the outside, so the site needs a public hostname. Add it to your account and [verify it](/guides/verify-domain-ownership)."
+              },
+              "1": {
+                "title": "Run the test",
+                "text": "A Quick scan usually takes {quickTime} once it starts, a Pentest {pentestTime} and a Deep test {deepTime}. Start it with enough days left before the launch."
+              },
+              "2": {
+                "title": "Fix from the top of the plan",
+                "text": "The report puts the findings in order. Fix everything critical and high before launch, and decide per item for the rest."
+              },
+              "3": {
+                "title": "Check the fixes",
+                "text": "Send the request from the proof again: it should no longer get the same answer. For certainty, run a new test."
+              },
+              "4": {
+                "title": "Go live, and test what changed",
+                "text": "At go-live the address, the server and the settings often change. A Quick scan of the live address shows what the site exposes now."
+              }
+            }
+          },
+          "2": {
+            "title": "After a migration or a rebuild",
+            "p": {
+              "0": "A move to another host, a new CMS or a new theme leaves the content the same and changes everything underneath: server settings, headers, plugins and redirects. Things that were closed can be open again.",
+              "1": "Your proof of ownership has to survive the move too. A DNS record usually does. A file or a meta tag has to be placed again on the new site, because we look for the proof again when a test starts."
+            }
+          },
+          "3": {
+            "title": "Which test for which moment",
+            "list": {
+              "0": "A new site with accounts, orders or customer data: a Pentest ({pentest}) before launch.",
+              "1": "Mostly content and no logins: a Quick scan ({quick}).",
+              "2": "High stakes, or a customer who wants proof of impact: Deep (from {deep}). Count the expert review into your planning.",
+              "3": "After go-live or a migration: a Quick scan of the live address."
+            },
+            "after": {
+              "0": "[Compare the packages](/guides/quick-scan-vs-pentest-vs-deep), or read [how to prepare your website](/guides/prepare-website-for-penetration-test)."
+            }
+          },
+          "4": {
+            "title": "What it gives you",
+            "list": {
+              "0": "Fewer surprises in the first weeks after launch.",
+              "1": "A dated report that the new site was tested before it went live.",
+              "2": "Fix costs that are part of the project, not an emergency afterwards."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "How long before launch should I test?",
+            "a": "Count back from the launch date: the run time of the package, plus the time your developer needs for the fixes. For a Pentest, a week or two before launch is a workable margin for most sites."
+          },
+          "1": {
+            "q": "Can I test a site that is not public yet?",
+            "a": "It needs a public hostname, because the agents test from the outside. A site on an internal address cannot be tested."
+          },
+          "2": {
+            "q": "Do I need to test again after launch?",
+            "a": "If the live site differs from the tested one in address, server or settings, yes. A Quick scan shows what the live site exposes."
+          }
         }
       }
     }

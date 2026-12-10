@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Kun godkendte test. Ejerskab bekræftes, før en kørsel starter.",
     "pricing": "Priser",
+    "guides": "Guider",
     "start": "Start",
     "signIn": "Log ind",
     "reportAbuse": "Anmeld misbrug",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Eksempelrapport",
+    "guides": "Guider",
     "pricing": "Priser",
     "signIn": "Log ind",
     "start": "Start",
@@ -1418,6 +1420,16 @@
       "text": "Du har set, hvordan en test forløber. Start din egen på få minutter.",
       "start": "Start nu",
       "prices": "Se priser"
+    },
+    "guides": {
+      "title": "Guider og anvendelser.",
+      "text": "Sådan starter du en test, hvad den giver dig som ejer, og hvordan den ser ud for din type website.",
+      "all": "Alle guider",
+      "kinds": {
+        "tutorial": "Sådan bruger du det",
+        "explainer": "Hvorfor og hvilken",
+        "useCase": "Anvendelser"
+      }
     }
   },
   "scrollFilm": {

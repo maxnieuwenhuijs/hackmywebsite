@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Ainult volitatud hindamised. Omand kontrollitakse enne käivituse algust.",
     "pricing": "Hinnad",
+    "guides": "Juhendid",
     "start": "Alusta",
     "signIn": "Logi sisse",
     "reportAbuse": "Teata kuritarvitusest",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Näidisaruanne",
+    "guides": "Juhendid",
     "pricing": "Hinnad",
     "signIn": "Logi sisse",
     "start": "Alusta",
@@ -1418,6 +1420,16 @@
       "text": "Nägite, kuidas test käib. Alustage oma testi mõne minutiga.",
       "start": "Alusta kohe",
       "prices": "Vaata hindu"
+    },
+    "guides": {
+      "title": "Juhendid ja kasutusjuhud.",
+      "text": "Kuidas testi alustada, mida see teile omanikuna annab ja milline see teie saidi puhul välja näeb.",
+      "all": "Kõik juhendid",
+      "kinds": {
+        "tutorial": "Kuidas kasutada",
+        "explainer": "Miks ja milline",
+        "useCase": "Kasutusjuhud"
+      }
     }
   },
   "scrollFilm": {

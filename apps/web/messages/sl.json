@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Samo pooblaščene ocene. Lastništvo preverimo, preden se test začne.",
     "pricing": "Cene",
+    "guides": "Vodniki",
     "start": "Začni",
     "signIn": "Prijava",
     "reportAbuse": "Prijavite zlorabo",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Vzorčno poročilo",
+    "guides": "Vodniki",
     "pricing": "Cene",
     "signIn": "Prijava",
     "start": "Začni",
@@ -1418,6 +1420,16 @@
       "text": "Videli ste, kako poteka test. Svojega začnite v nekaj minutah.",
       "start": "Začnite zdaj",
       "prices": "Oglejte si cene"
+    },
+    "guides": {
+      "title": "Vodniki in primeri uporabe.",
+      "text": "Kako začeti test, kaj vam prinese kot lastniku in kako je videti za vašo vrsto spletnega mesta.",
+      "all": "Vsi vodniki",
+      "kinds": {
+        "tutorial": "Kako uporabljati",
+        "explainer": "Zakaj in kateri",
+        "useCase": "Primeri uporabe"
+      }
     }
   },
   "scrollFilm": {

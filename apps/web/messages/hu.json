@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Csak engedélyezett vizsgálatok. A tulajdonjogot a futtatás indulása előtt ellenőrizzük.",
     "pricing": "Árak",
+    "guides": "Útmutatók",
     "start": "Kezdés",
     "signIn": "Bejelentkezés",
     "reportAbuse": "Visszaélés bejelentése",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Mintajelentés",
+    "guides": "Útmutatók",
     "pricing": "Árak",
     "signIn": "Bejelentkezés",
     "start": "Kezdés",
@@ -1418,6 +1420,16 @@
       "text": "Látta, hogyan zajlik egy teszt. Indítsa el a sajátját néhány perc alatt.",
       "start": "Kezdés most",
       "prices": "Árak megtekintése"
+    },
+    "guides": {
+      "title": "Útmutatók és felhasználási esetek.",
+      "text": "Hogyan indíthat tesztet, mit ad Önnek tulajdonosként, és hogyan néz ki az Ön webhelytípusánál.",
+      "all": "Összes útmutató",
+      "kinds": {
+        "tutorial": "Hogyan használja",
+        "explainer": "Miért és melyik",
+        "useCase": "Felhasználási esetek"
+      }
     }
   },
   "scrollFilm": {

@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Vain valtuutettuja arviointeja. Omistajuus varmennetaan ennen ajon alkua.",
     "pricing": "Hinnat",
+    "guides": "Oppaat",
     "start": "Aloita",
     "signIn": "Kirjaudu",
     "reportAbuse": "Ilmoita väärinkäytöstä",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Esimerkkiraportti",
+    "guides": "Oppaat",
     "pricing": "Hinnat",
     "signIn": "Kirjaudu",
     "start": "Aloita",
@@ -1418,6 +1420,16 @@
       "text": "Näit, miten testi etenee. Aloita omasi muutamassa minuutissa.",
       "start": "Aloita nyt",
       "prices": "Katso hinnat"
+    },
+    "guides": {
+      "title": "Oppaat ja käyttötapaukset.",
+      "text": "Miten testi aloitetaan, mitä se antaa sinulle omistajana ja miltä se näyttää sinun sivustosi kohdalla.",
+      "all": "Kaikki oppaat",
+      "kinds": {
+        "tutorial": "Näin käytät",
+        "explainer": "Miksi ja mikä",
+        "useCase": "Käyttötapaukset"
+      }
     }
   },
   "scrollFilm": {

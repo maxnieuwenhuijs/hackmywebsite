@@ -3,13 +3,15 @@
 import { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CircleFlag } from "react-circle-flags";
-import { LANGUAGES, LOCALE_COOKIE } from "@/i18n/config";
+import { LANGUAGES, LOCALE_COOKIE, isLocale, isLocalizedPath, localePath, splitLocalePath } from "@/i18n/config";
 import { rememberLocale } from "@/i18n/actions";
 import { useLocale, useT } from "@/i18n/client";
 
 // The language picker: a round flag and the three-letter code; the open list has a search
 // field (code or native name) and shows each language's own name. Choosing a language sets
-// the hmw-locale cookie for a year and refreshes the page in place (the URL does not change).
+// the hmw-locale cookie for a year. On a page that has an address per language (the homepage, the
+// sample report, the guides: see src/i18n/config.ts) it then goes to the address of the chosen
+// language; everywhere else it refreshes the page in place and the URL does not change.
 export function LanguagePicker({ className = "" }: { className?: string }) {
   const locale = useLocale();
   const t = useT("languagePicker");
@@ -58,6 +60,16 @@ export function LanguagePicker({ className = "" }: { className?: string }) {
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
     startTransition(async () => {
       await rememberLocale(next);
+      // The address the visitor sees, not the page behind it: "/nl/guides/x" is the guide "/guides/x".
+      const here = splitLocalePath(window.location.pathname);
+      const target = isLocale(next) && isLocalizedPath(here.path) ? localePath(next, here.path) : window.location.pathname;
+      if (target !== window.location.pathname) {
+        // A whole page load: the layout around the page is shared by all languages and would stay
+        // in the old one. A language without its own text for this page is sent on to the English
+        // address by the page itself (src/i18n/page.ts), and the cookie set above still applies there.
+        window.location.assign(`${target}${window.location.search}${window.location.hash}`);
+        return;
+      }
       router.refresh();
     });
   }

@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Tik leistini vertinimai. Nuosavybė patikrinama prieš pradedant testą.",
     "pricing": "Kainos",
+    "guides": "Gidai",
     "start": "Pradėti",
     "signIn": "Prisijungti",
     "reportAbuse": "Pranešti apie piktnaudžiavimą",
@@ -93,6 +94,7 @@
   },
   "siteHeader": {
     "sampleReport": "Ataskaitos pavyzdys",
+    "guides": "Gidai",
     "pricing": "Kainos",
     "signIn": "Prisijungti",
     "start": "Pradėti",
@@ -1418,6 +1420,16 @@
       "text": "Matėte, kaip vyksta testas. Pradėkite savąjį per kelias minutes.",
       "start": "Pradėti dabar",
       "prices": "Žiūrėti kainas"
+    },
+    "guides": {
+      "title": "Gidai ir naudojimo atvejai.",
+      "text": "Kaip pradėti testą, ką jis duoda jums kaip savininkui ir kaip jis atrodo jūsų tipo svetainei.",
+      "all": "Visi gidai",
+      "kinds": {
+        "tutorial": "Kaip naudoti",
+        "explainer": "Kodėl ir kuris",
+        "useCase": "Naudojimo atvejai"
+      }
     }
   },
   "scrollFilm": {
