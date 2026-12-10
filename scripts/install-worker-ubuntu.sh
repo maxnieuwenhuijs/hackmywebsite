@@ -60,14 +60,16 @@ check_all() {
   if [ -d "$NUCLEI_TEMPLATES_DIR" ]; then
     echo "nuclei templates: $NUCLEI_TEMPLATES_DIR ($(find "$NUCLEI_TEMPLATES_DIR" -name '*.yaml' 2>/dev/null | wc -l) templates)"
   else echo "nuclei templates: MISSING ($NUCLEI_TEMPLATES_DIR)"; failed=1; fi
-  local chrome=""
   if [ "$SKIP_CHROMIUM" = "1" ]; then
     echo "chromium:        skipped (SKIP_CHROMIUM=1)"
-  else
+  elif chrome_usable; then
     for candidate in chromium chromium-browser google-chrome google-chrome-stable; do
-      if have "$candidate"; then chrome="$candidate $(command -v "$candidate")"; break; fi
+      if have "$candidate" && "$candidate" --version >/dev/null 2>&1; then
+        echo "chromium:        $(command -v "$candidate") ($("$candidate" --version 2>/dev/null | head -1))"; break
+      fi
     done
-    if [ -n "$chrome" ]; then echo "chromium:        $chrome"; else echo "chromium:        MISSING"; failed=1; fi
+  else
+    echo "chromium:        MISSING (or a broken snap stub)"; failed=1
   fi
   if [ -f "$HMW_REPO/worker/worker.mjs" ]; then echo "repo:            $HMW_REPO"; else echo "repo:            MISSING ($HMW_REPO/worker/worker.mjs)"; failed=1; fi
   if [ -d "$HMW_REPO/scans" ]; then
@@ -170,26 +172,20 @@ chown -R "$HMW_USER:$HMW_USER" "$NUCLEI_TEMPLATES_DIR" 2>/dev/null || true
 # --------------------------------------------------------------------- Chromium
 if [ "$SKIP_CHROMIUM" != "1" ]; then
   log "Chromium"
-  chrome_ok=0
-  for candidate in chromium chromium-browser google-chrome google-chrome-stable; do
-    if have "$candidate"; then chrome_ok=1; echo "found $candidate ($(command -v "$candidate"))"; break; fi
-  done
-  if [ "$chrome_ok" -eq 0 ]; then
-    # Ubuntu 22.04/24.04 ship chromium only as a snap stub (or not at all), so this usually
-    # falls through to Google Chrome stable. Chrome is also what the report PDF path expects on
-    # the other hosts, and it runs headless on a server without a display.
+  if chrome_usable; then
+    echo "a working Chromium/Chrome is already installed: $(command -v chromium || command -v chromium-browser || command -v google-chrome)"
+  else
+    # Ubuntu 22.04/24.04 ship chromium only as a snap stub that cannot run on many servers, so
+    # try it once and then install Google Chrome stable, which runs headless without a display.
     apt-get install -y --no-install-recommends chromium 2>/dev/null || true
-  fi
-  for candidate in chromium chromium-browser google-chrome google-chrome-stable; do
-    if have "$candidate"; then chrome_ok=1; break; fi
-  done
-  if [ "$chrome_ok" -eq 0 ]; then
-    warn "no native chromium package; installing Google Chrome stable"
-    tmp_deb="$(mktemp -d)"
-    if curl -fsSL https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -o "$tmp_deb/chrome.deb"; then
-      apt-get install -y "$tmp_deb/chrome.deb" || warn "Google Chrome install failed"
+    if ! chrome_usable; then
+      warn "chromium is missing or a broken snap stub; installing Google Chrome stable"
+      tmp_deb="$(mktemp -d)"
+      if curl -fsSL https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -o "$tmp_deb/chrome.deb"; then
+        apt-get install -y "$tmp_deb/chrome.deb" || warn "Google Chrome install failed"
+      fi
+      rm -rf "$tmp_deb"
     fi
-    rm -rf "$tmp_deb"
   fi
 else
   warn "SKIP_CHROMIUM=1: Chromium was not installed"
