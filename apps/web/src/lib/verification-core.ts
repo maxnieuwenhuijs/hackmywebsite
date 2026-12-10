@@ -584,12 +584,15 @@ export function isRejectionChannel(value: string): value is RejectionChannel {
  * version says:
  *   1  "valid for 90 days from the date of signature"
  *   2  "valid for 90 days from the day hackmywebsite.ai confirms it"
+ *   3  the same 90 days as version 2. The two sentences became a document of twelve articles
+ *      (src/lib/authorization-letter.ts), offered as a PDF with a checksum of its text on every page.
  */
-export const STATEMENT_VERSION = "2";
+export const STATEMENT_VERSION = "3";
 
 export const STATEMENT_VALIDITY: Record<string, string> = {
   "1": "90 days from the date of signature",
   "2": "90 days from the day we confirm it",
+  "3": "90 days from the day we confirm it",
 };
 
 /** The version a stored request was signed under. Requests from before versions existed are version 1. */
@@ -597,10 +600,25 @@ export function statementVersionOf(value: unknown): string {
   return typeof value === "string" && Object.prototype.hasOwnProperty.call(STATEMENT_VALIDITY, value) ? value : "1";
 }
 
-/** The statement a signer puts their name to. Shown on the page and offered as a download. */
-export function authorizationLetter(input: { host: string; accountEmail: string; reference: string; date: Date; version?: string }): string {
+/** The versions that were two sentences in a text file. No new request is signed under them. */
+export type LegacyStatementVersion = "1" | "2";
+
+/** What a signer declared under version 1 or 2, as one paragraph. */
+export function legacyStatementBody(version: LegacyStatementVersion): string {
+  const validity = version === "1" ? "from the date of signature" : "from the day hackmywebsite.ai confirms it with me";
+  return (
+    "I confirm that I am authorized to permit security testing of the target named above, and that the account named above may order active security assessments of this target through hackmywebsite.ai. " +
+    `Tests can include attack attempts against the site. This authorization is valid for 90 days ${validity}, unless I withdraw it earlier in writing.`
+  );
+}
+
+/**
+ * The text file a signer downloaded under version 1 or 2, kept as it was: a request keeps the
+ * words it was signed under. The statement of today is in src/lib/authorization-letter.ts.
+ */
+export function legacyAuthorizationLetter(input: { host: string; accountEmail: string; reference: string; date: Date; version: LegacyStatementVersion }): string {
   const day = input.date.toISOString().slice(0, 10);
-  const version = statementVersionOf(input.version ?? STATEMENT_VERSION);
+  const version = input.version;
   const validity =
     version === "1"
       ? ["through hackmywebsite.ai. Tests can include attack attempts against the site. This", "authorization is valid for 90 days from the date of signature, unless I withdraw it earlier", "in writing."]

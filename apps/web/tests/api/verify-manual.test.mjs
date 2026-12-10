@@ -20,6 +20,7 @@ import {
   domainPage,
   networkReady,
   pageText,
+  pdfPages,
   readPublishValue,
   recheckAsStaff,
   signedInCustomer,
@@ -81,12 +82,28 @@ describe("uploading a signed authorization", () => {
     const value = await readPublishValue(customer.client, customer.domainId);
     const response = await customer.client.fetch(`/api/domains/${customer.domainId}/letter`);
     assert.equal(response.status, 200);
-    assert.match(response.headers.get("content-type"), /text\/plain/);
-    assert.match(response.headers.get("content-disposition"), /attachment; filename="authorization-/);
-    const letter = await response.text();
-    assert.ok(letter.includes(`Target: ${customer.host} and www.${customer.host}`));
-    assert.ok(letter.includes(customer.email));
-    assert.ok(letter.includes(`Reference: ${value}`));
+    assert.equal(response.headers.get("content-type"), "application/pdf");
+    assert.equal(response.headers.get("content-disposition"), `attachment; filename="authorization-${customer.host}.pdf"`);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    const file = Buffer.from(await response.arrayBuffer());
+    assert.equal(Number(response.headers.get("content-length")), file.length);
+    assert.equal(file.subarray(0, 8).toString("latin1"), "%PDF-1.4");
+    assert.equal(file.subarray(-6).toString("latin1"), "%%EOF\n");
+    const pages = pdfPages(file);
+    assert.ok(pages.length > 1, "the signature page and the articles");
+    // The page that is signed says what is signed.
+    assert.match(pages[0], new RegExp(`^Target: ${customer.host} and www\\.${customer.host}$`, "m"));
+    assert.ok(pages[0].includes(`Account: ${customer.email}`));
+    assert.ok(pages[0].includes(`Reference: ${value}`));
+    assert.match(pages[0], /^Date of issue: \d{4}-\d{2}-\d{2}$/m);
+    assert.match(pages[0], /^Signature:$/m);
+    assert.match(pages[1], /^1\. Parties and terms$/m);
+    assert.match(pages.slice(1).join("\n"), /^12\. Final provisions$/m);
+    assert.match(pages.at(-1), /^12\.5 Only the complete and unchanged text of this version counts\./m, "the last clause closes the record");
+    for (const [index, page] of pages.entries()) {
+      assert.match(page, /Text checksum \(SHA-256\): [0-9a-f]{64} Initials/, `page ${index + 1}`);
+      assert.ok(page.includes(`Page ${index + 1} of ${pages.length}`), `page ${index + 1}`);
+    }
 
     const stranger = await signedInCustomer(uniqueEmail("sig"));
     assert.equal((await stranger.client.fetch(`/api/domains/${customer.domainId}/letter`)).status, 404, "another account cannot fetch it");
@@ -204,19 +221,23 @@ describe("uploading a signed authorization", () => {
 // -------------------------------------------------------------- statement
 
 describe("the statement and its version", () => {
-  test("new requests are signed under version 2, which counts the 90 days from the day staff confirm it", async () => {
+  test("new requests are signed under version 3, which counts the 90 days from the day staff confirm it", async () => {
     const customer = await customerWithDomain("stmt");
-    const letter = await (await customer.client.fetch(`/api/domains/${customer.domainId}/letter`)).text();
-    assert.match(letter, /^Statement version: 2$/m);
-    assert.match(letter.replace(/\s+/g, " "), /This authorization is valid for 90 days from the day hackmywebsite\.ai confirms it with me, unless I withdraw it earlier in writing\./);
+    const pages = pdfPages(Buffer.from(await (await customer.client.fetch(`/api/domains/${customer.domainId}/letter`)).arrayBuffer()));
+    const letter = pages.join("\n");
+    assert.match(pages[0], /^Statement version: 3$/m);
+    assert.match(letter.replace(/\s+/g, " "), /This permission takes effect on the day Nerd confirms it with the Signer and is valid for 90 days from that day, unless it is withdrawn earlier/);
     assert.ok(!/date of signature/.test(letter), "not the old wording");
+    const checksum = pages[0].match(/Text checksum \(SHA-256\): ([0-9a-f]{64})/)[1];
 
     assert.equal((await uploadAuthorization(customer.client, customer.domainId)).notice, "submitted");
     const [request] = await requests(customer.domainId);
-    assert.equal(request.evidence.statementVersion, "2", "the request keeps the version that was current at the upload");
+    assert.equal(request.evidence.statementVersion, "3", "the request keeps the version that was current at the upload");
     const review = pageText(await (await admin.get(reviewPage(request.id))).text());
-    assert.match(review, /Version 2: valid for 90 days from the day we confirm it\./);
-    assert.match(review, /The document must carry the line "Statement version: 2"\./);
+    assert.match(review, /Version 3: valid for 90 days from the day we confirm it\./);
+    assert.match(review, /The document must carry the line "Statement version: 3"\./);
+    // Staff see the checksum the foot of the signed page must carry: the one the customer's download printed.
+    assert.ok(review.includes(`Text checksum ${checksum}`), "the checksum of this host, account and reference");
 
     const approvedAt = Date.now();
     const done = await approve(admin, request.id, { channel: "phone", note: "Called the published number of the organisation and the signer confirmed it." });
@@ -225,9 +246,28 @@ describe("the statement and its version", () => {
     const days = (domain.expiresAt.getTime() - approvedAt) / DAY;
     assert.ok(days > 89.99 && days < 90.01, `90 days from the approval (got ${days})`);
     const proof = await prisma.ownershipProof.findFirstOrThrow({ where: { domainId: customer.domainId } });
-    assert.equal(proof.evidence.statementVersion, "2");
+    assert.equal(proof.evidence.statementVersion, "3");
     const [audit] = await auditRows(customer.domainId, "domain.approve");
-    assert.equal(audit.meta.statementVersion, "2");
+    assert.equal(audit.meta.statementVersion, "3");
+  });
+
+  test("a request that was waiting under version 2 keeps its version, and staff are told which line to look for", async () => {
+    const customer = await customerWithDomain("stmt-v2");
+    assert.equal((await uploadAuthorization(customer.client, customer.domainId)).notice, "submitted");
+    const [request] = await requests(customer.domainId);
+    await prisma.domainVerification.update({ where: { id: request.id }, data: { evidence: { ...request.evidence, statementVersion: "2" } } });
+
+    const review = pageText(await (await admin.get(reviewPage(request.id))).text());
+    assert.match(review, /Version 2: valid for 90 days from the day we confirm it\./);
+    assert.match(review, /The document must carry the line "Statement version: 2"\./);
+    assert.ok(!/Text checksum/.test(review), "the text file of version 2 carried no checksum");
+
+    const approvedAt = Date.now();
+    const done = await approve(admin, request.id, { channel: "phone", note: "Called the published number of the organisation and the signer confirmed it." });
+    assert.equal(done.done, "approved");
+    const days = ((await domainRow(customer.domainId)).expiresAt.getTime() - approvedAt) / DAY;
+    assert.ok(days > 89.99 && days < 90.01, `90 days from the approval (got ${days})`);
+    assert.equal((await prisma.ownershipProof.findFirstOrThrow({ where: { domainId: customer.domainId } })).evidence.statementVersion, "2");
   });
 
   test("a request signed under version 1 is still approved, counted the way its own words say", async () => {
@@ -256,6 +296,98 @@ describe("the statement and its version", () => {
     // It is a valid proof like any other.
     const result = await recheckAsStaff(admin, customer.domainId);
     assert.deepEqual({ ok: result.ok, live: result.live, proofId: result.proofId }, { ok: true, live: false, proofId: proof.id });
+  });
+});
+
+// ----------------------------------------------------------------- record
+
+describe("the record a customer downloads", () => {
+  const recordOf = (client, domainId) => client.fetch(`/api/domains/${domainId}/authorization`);
+
+  test("there is no record before an upload, and none for a stranger or a signed-out visitor", async () => {
+    const customer = await customerWithDomain("rec-none");
+    assert.equal((await recordOf(customer.client, customer.domainId)).status, 404, "nothing was uploaded yet");
+    const page = (await domainPage(customer.client, customer.domainId, "manual")).html;
+    assert.ok(!page.includes("data-record-download"), "no link to a record that does not exist");
+
+    const withRequest = await customerWithRequest("rec-own");
+    const stranger = await signedInCustomer(uniqueEmail("rec"));
+    assert.equal((await recordOf(stranger.client, withRequest.domainId)).status, 404, "another account cannot fetch it");
+    assert.equal((await recordOf(new Client(), withRequest.domainId)).status, 401);
+  });
+
+  test("a waiting request gives a PDF with the signer, the file, when and from where, and the whole statement", async () => {
+    const customer = await customerWithRequest("rec-open");
+    const page = (await domainPage(customer.client, customer.domainId, "manual")).html;
+    assert.ok(page.includes(`href="/api/domains/${customer.domainId}/authorization"`), "the waiting box links the record");
+    assert.ok(pageText(page).includes("Download the record (PDF)"));
+
+    const response = await recordOf(customer.client, customer.domainId);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), "application/pdf");
+    assert.equal(response.headers.get("content-disposition"), `attachment; filename="authorization-record-${customer.host}.pdf"`);
+    const file = Buffer.from(await response.arrayBuffer());
+    assert.equal(file.subarray(0, 8).toString("latin1"), "%PDF-1.4");
+    const pages = pdfPages(file);
+    const first = pages[0];
+    // A long host or address wraps onto a second line: those values are looked for in the page as one run of words.
+    const flat = first.replace(/\s+/g, " ");
+    assert.match(first, /^Record of a signed authorisation$/m);
+    assert.ok(flat.includes(`Target: ${customer.host} and www.${customer.host}`));
+    assert.ok(flat.includes(`Account: ${customer.email}`));
+    assert.ok(flat.includes(`Reference: ${customer.request.evidence.reference}`));
+    assert.match(first, /^Statement version: 3$/m);
+    assert.ok(flat.includes(`Request: ${customer.request.id}`));
+    assert.match(first, /^Status: Waiting for the check by hackmywebsite\.ai\. It does not count yet\.$/m);
+    assert.ok(flat.includes(`Name: ${SIGNER.signerName}`));
+    assert.ok(flat.includes(`Job title: ${SIGNER.signerTitle}`));
+    assert.ok(flat.includes(`Organisation: ${SIGNER.organisation}`));
+    assert.ok(flat.includes(`Business email: ${SIGNER.signerEmail}`));
+    assert.ok(flat.includes(`Phone: ${SIGNER.signerPhone}`));
+    assert.ok(flat.includes(`File: signed.pdf (application/pdf, 1 KB)`));
+    assert.ok(flat.includes(`SHA-256 of the file: ${sha256(PDF_BYTES)}`));
+    assert.ok(flat.includes(`Received: ${customer.request.createdAt.toISOString().slice(0, 16).replace("T", " ")} UTC`));
+    assert.ok(flat.includes(`IP address: ${customer.client.ip}`));
+    assert.ok(!/^Outcome:/m.test(first), "nothing was decided");
+    // The statement it was signed under follows in full, with the checksum the download to sign carried.
+    const letter = pdfPages(Buffer.from(await (await customer.client.fetch(`/api/domains/${customer.domainId}/letter`)).arrayBuffer()));
+    const checksum = letter[0].match(/Text checksum \(SHA-256\): ([0-9a-f]{64})/)[1];
+    assert.ok(flat.includes(`Text checksum (SHA-256): ${checksum}`));
+    assert.match(pages[1], /^1\. Parties and terms$/m);
+    assert.match(pages.slice(1).join("\n"), /^12\. Final provisions$/m);
+    assert.match(pages.at(-1), /^12\.5 Only the complete and unchanged text of this version counts\./m, "the last clause closes the record");
+  });
+
+  test("after the approval it says when it was confirmed and until when it counts, never who of staff decided or what they noted", async () => {
+    const customer = await customerWithRequest("rec-ok");
+    const note = "Called the published number of the organisation and the signer confirmed it.";
+    assert.equal((await approve(admin, customer.request.id, { channel: "phone", note })).done, "approved");
+    const proof = await prisma.ownershipProof.findFirstOrThrow({ where: { domainId: customer.domainId } });
+
+    const page = (await domainPage(customer.client, customer.domainId, "manual")).html;
+    assert.ok(page.includes("data-record-download"), "the proof on record links the record");
+    const pages = pdfPages(Buffer.from(await (await recordOf(customer.client, customer.domainId)).arrayBuffer()));
+    const first = pages[0];
+    const moment = (date) => `${date.toISOString().slice(0, 16).replace("T", " ")} UTC`;
+    assert.ok(first.includes(`Status: Confirmed with the signer on ${moment(proof.verifiedAt)}. Valid until ${proof.validUntil.toISOString().slice(0, 10)}.`));
+    assert.match(first, /^Outcome: Accepted$/m);
+    assert.match(first, /^Contact with the signer: Phone call to a published number of the organisation$/m);
+    assert.ok(first.includes(`Account: ${customer.email}`), "the account the statement named");
+    const all = pages.join("\n");
+    assert.ok(!all.includes(note), "the note of staff is not the customer's");
+    assert.ok(!all.includes(TEST.adminEmail), "nor who decided");
+  });
+
+  test("after a rejection it gives the reason the customer was told", async () => {
+    const customer = await customerWithRequest("rec-no");
+    const note = "The document names another domain than the one in the account.";
+    assert.equal((await reject(admin, customer.request.id, { channel: "none", note })).done, "rejected");
+    const first = pdfPages(Buffer.from(await (await recordOf(customer.client, customer.domainId)).arrayBuffer()))[0];
+    assert.match(first, /^Status: Not accepted on \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC\. It does not count\.$/m);
+    assert.match(first, /^Outcome: Not accepted$/m);
+    assert.ok(first.includes(`Reason: ${note}`));
+    assert.match(first, /^Contact with the signer: No contact: the document itself was not acceptable$/m);
+    assert.ok(!/^Valid until:/m.test(first));
   });
 });
 

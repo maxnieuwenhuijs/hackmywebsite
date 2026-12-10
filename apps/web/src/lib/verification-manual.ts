@@ -13,6 +13,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { Domain, DomainVerification, Prisma } from "@prisma/client";
 import { audit, customerActor } from "@/lib/audit";
+import type { AuthorizationRecord } from "@/lib/authorization-letter";
 import { prisma } from "@/lib/db";
 import type { RequestMeta } from "@/lib/request-meta";
 import { afterVerified, completeVerification, hostPolicy, publicAddressCheck, publishInfo, tellDomainOwner, type Account } from "@/lib/verification";
@@ -75,6 +76,46 @@ export function manualState(row: Pick<DomainVerification, "usedAt" | "verifiedAt
 /** The newest signed-authorization request of a domain, whatever its state. */
 export async function latestManualRequest(domainId: string) {
   return prisma.domainVerification.findFirst({ where: { domainId, method: "manual" }, orderBy: { createdAt: "desc" } });
+}
+
+/**
+ * What we hold on the newest signed-authorization request of a domain, for the account it belongs to
+ * (the record a customer downloads, src/lib/authorization-letter.ts). It carries the customer's own
+ * upload and the outcome of the check, never who of our staff decided, from where, or their note.
+ * Null when the domain has no request.
+ */
+export async function latestManualRecord(domain: Pick<Domain, "id" | "hostname">, account: { email: string | null }, now = new Date()): Promise<AuthorizationRecord | null> {
+  const row = await latestManualRequest(domain.id);
+  const evidence = row ? asEvidence(row.evidence) : null;
+  if (!row || !evidence) return null;
+
+  const state = manualState(row);
+  // An approval became an ownership proof: that row says until when it counts and whether it was ended early.
+  const proofs = state === "approved" ? await prisma.ownershipProof.findMany({ where: { domainId: domain.id, method: "manual" }, orderBy: { verifiedAt: "desc" }, take: 20 }) : [];
+  const proof = proofs.find((candidate) => (candidate.evidence as { requestId?: unknown } | null)?.requestId === row.id) ?? null;
+  const refused = state === "rejected" && /^rejected:/.test(row.lastError || "");
+  const submittedAt = new Date(evidence.submittedAt);
+
+  return {
+    host: domain.hostname,
+    // The address the statement named when it was signed. An approval does not copy it, so its proof is asked next.
+    accountEmail: (evidence.accountEmail || proof?.accountEmail || account.email || "unknown").toLowerCase(),
+    reference: evidence.reference,
+    requestId: row.id,
+    version: requestStatementVersion(evidence),
+    state: state === "rejected" && !refused ? "closed" : state,
+    signer: evidence.signer,
+    document: { fileName: cleanFileName(evidence.document.fileName), contentType: evidence.document.contentType, bytes: evidence.document.bytes, sha256: evidence.document.sha256 },
+    submittedAt: Number.isNaN(submittedAt.getTime()) ? row.createdAt : submittedAt,
+    ip: row.ip,
+    userAgent: row.userAgent,
+    decidedAt: row.usedAt,
+    channel: typeof evidence.review?.channel === "string" ? evidence.review.channel : null,
+    reason: refused ? (row.lastError || "").replace(/^rejected:\s*/, "") : null,
+    validUntil: proof?.validUntil ?? null,
+    endedAt: proof?.revokedAt ?? null,
+    generatedAt: now,
+  };
 }
 
 export type ManualError = "host" | "private" | "open" | "cap" | "confirm" | "doc-missing" | "doc-size" | "doc-type" | `signer-${SignerField}`;

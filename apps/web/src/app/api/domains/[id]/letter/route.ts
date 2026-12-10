@@ -1,12 +1,13 @@
 import { getSessionUser } from "@/lib/authz";
+import { authorizationLetterPdf } from "@/lib/authorization-letter";
 import { findOwnDomain, publishInfo } from "@/lib/verification";
-import { authorizationLetter } from "@/lib/verification-core";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 // The statement a signer puts their name to, filled in for one domain of the signed-in
-// account. Plain text on purpose: it opens everywhere and prints as it reads.
+// account: a PDF to print and sign, with the whole text and a checksum of it on every page
+// (src/lib/authorization-letter.ts).
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const user = await getSessionUser();
@@ -15,16 +16,17 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const domain = await findOwnDomain(user.id, id);
   if (!domain) return Response.json({ error: "Not found" }, { status: 404 });
 
-  const letter = authorizationLetter({
+  const pdf = authorizationLetterPdf({
     host: domain.hostname,
     accountEmail: (user.email || "").toLowerCase(),
     reference: publishInfo(domain).value,
     date: new Date(),
   });
-  return new Response(letter, {
+  return new Response(pdf as unknown as BodyInit, {
     headers: {
-      "content-type": "text/plain; charset=utf-8",
-      "content-disposition": `attachment; filename="authorization-${domain.hostname}.txt"`,
+      "content-type": "application/pdf",
+      "content-length": String(pdf.byteLength),
+      "content-disposition": `attachment; filename="authorization-${domain.hostname}.pdf"`,
       "cache-control": "no-store",
       "x-content-type-options": "nosniff",
     },
