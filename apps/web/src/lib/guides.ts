@@ -1,7 +1,7 @@
 // The guides of the public site: tutorials, explainers and use cases, one page each at /guides/<slug>.
 //
 // This file holds everything about a guide that is not text: its address, its kind, its icon, its
-// dates, its code samples and the guides it points to. The words are in messages/en.json under
+// dates, its code samples, its screens and the guides it points to. The words are in messages/en.json under
 // guides.items.<key>, so they are translated like the rest of the site. The page reads the number of
 // paragraphs, sections, steps and questions from the English text, so adding a paragraph there is
 // enough: nothing has to be counted here.
@@ -24,6 +24,19 @@ export type CodeSample = {
   code: string;
 };
 
+/**
+ * A screen of the portal or of the sample report, shown in a guide. The picture is
+ * public/guide-screens/<language>/<name>.webp, with <name>-mobile.webp for a narrow window; its
+ * description and its caption are in the message files under guides.figures.<name>. The pictures
+ * are made by scripts/capture-guide-screens.mjs, which also writes their sizes to
+ * src/lib/guide-figures.json.
+ */
+export type GuideFigure = {
+  name: string;
+  /** The numbered step of the section the screen belongs to. Without one it follows the section's text. */
+  step?: number;
+};
+
 export type Guide = {
   /** The key under guides.items in the message files. */
   key: string;
@@ -39,6 +52,8 @@ export type Guide = {
   howToSection?: number;
   /** Code samples by section number, shown under that section's text. Technical text: not translated. */
   code?: Record<number, CodeSample[]>;
+  /** Screens by section number, shown in their step or under that section's text and code. */
+  figures?: Record<number, GuideFigure[]>;
   /** Keys of the guides shown under "Related guides". */
   related: string[];
 };
@@ -56,6 +71,17 @@ export const GUIDES: Guide[] = [
     published: "2026-12-10",
     updated: "2026-12-10",
     howToSection: 1,
+    figures: {
+      1: [
+        { name: "dashboard", step: 0 },
+        { name: "domain-dns", step: 1 },
+        { name: "report-key", step: 2 },
+        { name: "choose-package", step: 3 },
+        { name: "test-running", step: 4 },
+        { name: "test-findings", step: 4 },
+        { name: "test-complete", step: 5 },
+      ],
+    },
     related: ["verifyDomain", "prepareSite", "choosePackage"],
   },
   {
@@ -93,6 +119,13 @@ export const GUIDES: Guide[] = [
         },
       ],
     },
+    figures: {
+      1: [{ name: "domain-dns" }],
+      2: [{ name: "domain-file" }],
+      3: [{ name: "domain-meta" }],
+      4: [{ name: "domain-mailbox" }],
+      7: [{ name: "domain-verified" }],
+    },
     related: ["firstTest", "agencyClients", "prepareSite"],
   },
   {
@@ -103,6 +136,7 @@ export const GUIDES: Guide[] = [
     published: "2026-12-10",
     updated: "2026-12-10",
     howToSection: 1,
+    figures: { 4: [{ name: "test-notes" }] },
     related: ["firstTest", "choosePackage", "readReport"],
   },
   {
@@ -125,6 +159,16 @@ export const GUIDES: Guide[] = [
         },
       ],
     },
+    figures: {
+      0: [
+        { name: "report-open", step: 1 },
+        { name: "report-key-ready", step: 2 },
+        { name: "report-opened", step: 3 },
+      ],
+      1: [{ name: "report-verdict" }],
+      4: [{ name: "report-finding" }],
+      5: [{ name: "report-plan" }],
+    },
     related: ["firstTest", "whyTest", "aiPentest"],
   },
   {
@@ -134,6 +178,7 @@ export const GUIDES: Guide[] = [
     icon: "shield",
     published: "2026-12-10",
     updated: "2026-12-10",
+    figures: { 1: [{ name: "report-verdict" }] },
     related: ["choosePackage", "aiPentest", "firstTest"],
   },
   {
@@ -143,6 +188,7 @@ export const GUIDES: Guide[] = [
     icon: "balance",
     published: "2026-12-10",
     updated: "2026-12-10",
+    figures: { 0: [{ name: "choose-package" }] },
     related: ["whyTest", "firstTest", "aiPentest"],
   },
   {
@@ -152,6 +198,7 @@ export const GUIDES: Guide[] = [
     icon: "hub",
     published: "2026-12-10",
     updated: "2026-12-10",
+    figures: { 2: [{ name: "test-findings" }] },
     related: ["choosePackage", "readReport", "whyTest"],
   },
   {
@@ -178,6 +225,7 @@ export const GUIDES: Guide[] = [
         },
       ],
     },
+    figures: { 1: [{ name: "report-finding" }] },
     related: ["aiPentest", "choosePackage", "readReport"],
   },
   {
@@ -187,6 +235,12 @@ export const GUIDES: Guide[] = [
     icon: "handshake",
     published: "2026-12-10",
     updated: "2026-12-10",
+    figures: {
+      1: [
+        { name: "domain-dns", step: 0 },
+        { name: "authorize-start", step: 2 },
+      ],
+    },
     related: ["verifyDomain", "readReport", "choosePackage"],
   },
   {
@@ -196,6 +250,7 @@ export const GUIDES: Guide[] = [
     icon: "flag",
     published: "2026-12-10",
     updated: "2026-12-10",
+    figures: { 1: [{ name: "report-plan", step: 2 }] },
     related: ["prepareSite", "choosePackage", "firstTest"],
   },
 ];
@@ -229,6 +284,21 @@ export type GuideValueName = (typeof GUIDE_VALUE_NAMES)[number];
 export const GUIDE_LINK_TARGETS = ["/", "/start", "/sample-report", "/abuse", "/guides"];
 
 export const GUIDES_PATH = "/guides";
+
+/** Where the screens of the guides are served from: /guide-screens/<language>/<name>.webp. */
+export const GUIDE_SCREENS_PATH = "/guide-screens";
+
+/** The address of a screen, in the wide or the narrow version. */
+export function screenPath(language: string, name: string, narrow = false): string {
+  return `${GUIDE_SCREENS_PATH}/${language}/${name}${narrow ? "-mobile" : ""}.webp`;
+}
+
+/** Every screen a guide shows, in the order of the page. */
+export function figuresOf(guide: Pick<Guide, "figures">): GuideFigure[] {
+  return Object.entries(guide.figures ?? {})
+    .sort(([a], [b]) => Number(a) - Number(b))
+    .flatMap(([, figures]) => figures);
+}
 
 export function guidePath(guide: Pick<Guide, "slug">): string {
   return `${GUIDES_PATH}/${guide.slug}`;
