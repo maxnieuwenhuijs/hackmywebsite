@@ -213,7 +213,7 @@ export default async function NewAssessmentPage({
                         <span className="hidden group-has-[.elite-check:checked]:inline" data-elite-price={entry.premium?.priceCents}>
                           {priceLabelText(tAll, f, { priceCents: entry.premium?.priceCents ?? entry.priceCents, fromPrice: entry.fromPrice })}
                         </span>
-                        <span className="text-slate-400">*</span>
+                        <span className="relative -top-0.5 ml-px text-[10px] text-slate-400">*</span>
                       </span>
                     </span>
                     <span className="mt-2 block text-xs leading-5 text-slate-500">{tAll(`packages.${entry.tier}.summary`)}</span>

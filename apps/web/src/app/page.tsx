@@ -83,8 +83,8 @@ const QUIET_LINK = "group inline-flex items-center gap-2 text-sm text-slate-500 
 /** The button at the bottom of a package card: as wide as the card. */
 const CARD_BUTTON = `${BTN_PRIMARY} w-full px-4 py-3 text-center text-sm`;
 
-/** Points at the note about a clean result under the packages. */
-const STAR = <span className="font-normal text-slate-400">*</span>;
+/** Points at the note about a clean result under the packages. Small, and up where the price ends. */
+const STAR = <span className="relative -top-2.5 ml-0.5 text-sm font-normal text-slate-400">*</span>;
 
 /**
  * The same way in from every section: one button to the start of a test, with at most one quieter
