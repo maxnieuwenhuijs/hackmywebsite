@@ -1,6 +1,7 @@
 // The guides: every guide of src/lib/guides.ts has a complete English text in messages/en.json,
 // with a title and description that fit a search result, links that lead somewhere, and only
-// placeholders the page can fill in. A translation of a guide is whole or absent, and the language
+// placeholders the page can fill in. Every screen a guide shows has its picture in both widths, the
+// size the page states for it, and words that describe it. A translation of a guide is whole or absent, and the language
 // addresses of the public pages ("/nl/guides/<slug>", src/i18n/config.ts) map onto pages that exist.
 // No server and no database: the registry and the address scheme are pure.
 
@@ -16,6 +17,7 @@ import {
   GUIDE_LINK_TARGETS,
   GUIDE_VALUE_NAMES,
   anchorOf,
+  figuresOf,
   guideByKey,
   guideBySlug,
   guidePath,
@@ -23,6 +25,7 @@ import {
   linksIn,
   parseInline,
   plainText,
+  screenPath,
 } from "../../src/lib/guides.ts";
 import { DEFAULT_LOCALE, LOCALES, isLocalizedPath, localePath, splitHref, splitLocalePath } from "../../src/i18n/config.ts";
 
@@ -225,6 +228,98 @@ test("the examples use example.com and no real verification value", () => {
   }
 });
 
+// --------------------------------------------------------------------- screens
+//
+// The pictures are made by scripts/capture-guide-screens.mjs, which runs a whole test in the local
+// test stack and writes the size of every picture to src/lib/guide-figures.json.
+
+const publicDir = path.join(here, "../../public");
+const screenSizes = JSON.parse(fs.readFileSync(path.join(here, "../../src/lib/guide-figures.json"), "utf8"));
+const screenNames = [...new Set(GUIDES.flatMap((guide) => figuresOf(guide).map((figure) => figure.name)))].sort();
+
+/** Width and height of a WebP file, from its header. */
+function webpSize(file) {
+  const buffer = fs.readFileSync(file);
+  assert.equal(buffer.toString("ascii", 0, 4), "RIFF", `${file} is a WebP file`);
+  const kind = buffer.toString("ascii", 12, 16);
+  if (kind === "VP8X") return { width: 1 + buffer.readUIntLE(24, 3), height: 1 + buffer.readUIntLE(27, 3) };
+  if (kind === "VP8 ") return { width: buffer.readUInt16LE(26) & 0x3fff, height: buffer.readUInt16LE(28) & 0x3fff };
+  const bits = buffer.readUInt32LE(21);
+  return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+}
+
+test("the guides show screens, each in a section and a step that exist", () => {
+  assert.ok(screenNames.length >= 10, "the guides show screens");
+  for (const guide of GUIDES) {
+    const sections = items[guide.key].sections;
+    for (const [index, figures] of Object.entries(guide.figures ?? {})) {
+      assert.ok(sections[index], `${guide.key}: screens for section ${index}`);
+      const steps = numbered(sections[index].steps).length;
+      const seen = new Set();
+      for (const figure of figures) {
+        assert.match(figure.name, /^[a-z]+(-[a-z]+)*$/, `${guide.key}: "${figure.name}" is a file name in lower case`);
+        assert.ok(!seen.has(figure.name), `${guide.key}: section ${index} shows ${figure.name} once`);
+        seen.add(figure.name);
+        if (figure.step !== undefined) assert.ok(figure.step < steps, `${guide.key}: ${figure.name} belongs to step ${figure.step} of section ${index}`);
+      }
+    }
+  }
+  // The tutorial that walks through a whole test shows a screen in every step.
+  const first = guideByKey("firstTest");
+  const steps = numbered(items.firstTest.sections[first.howToSection].steps);
+  for (const step of steps) {
+    assert.ok(first.figures[first.howToSection].some((figure) => figure.step === Number(step)), `firstTest: step ${step} has a screen`);
+  }
+});
+
+test("every screen has its English picture in both widths, of the size the page states", () => {
+  assert.ok(screenSizes.en, "the English screens were made");
+  for (const [language, screens] of Object.entries(screenSizes)) {
+    assert.ok(LOCALES.includes(language), `${language} is a language of the site`);
+    // A language has all the screens or none: a guide never mixes two languages of the portal.
+    assert.deepEqual(Object.keys(screens).sort(), screenNames, `the screens of "${language}" are the screens the guides show`);
+    for (const name of screenNames) {
+      for (const [kind, narrow] of [["desktop", false], ["mobile", true]]) {
+        const stated = screens[name][kind];
+        assert.ok(stated, `${language}/${name}: the ${kind} size is recorded`);
+        const file = path.join(publicDir, screenPath(language, name, narrow));
+        assert.ok(fs.existsSync(file), `${screenPath(language, name, narrow)} exists`);
+        assert.deepEqual(webpSize(file), stated, `${screenPath(language, name, narrow)} has the recorded size`);
+        assert.ok(fs.statSync(file).size < 260 * 1024, `${screenPath(language, name, narrow)} stays light`);
+      }
+      // Wide enough to stay sharp in the text column, and the narrow one is a phone screen.
+      assert.ok(screens[name].desktop.width >= 1100, `${language}/${name} is wide enough`);
+      assert.ok(screens[name].mobile.width <= 800, `${language}/${name}-mobile is a narrow screen`);
+    }
+  }
+  // No picture is left behind that no guide shows.
+  for (const language of fs.readdirSync(path.join(publicDir, "guide-screens"))) {
+    assert.ok(screenSizes[language], `public/guide-screens/${language} has its sizes recorded`);
+    for (const file of fs.readdirSync(path.join(publicDir, "guide-screens", language))) {
+      assert.ok(screenNames.includes(file.replace(/(-mobile)?\.webp$/, "")), `public/guide-screens/${language}/${file} is shown by a guide`);
+    }
+  }
+});
+
+test("every screen is described in words, and its caption follows the rules of a guide", () => {
+  const figures = english.guides.figures;
+  assert.deepEqual(Object.keys(figures).sort(), screenNames, "guides.figures names the screens the guides show");
+  const known = new Set([...GUIDE_LINK_TARGETS, ...GUIDES.map((guide) => guidePath(guide))]);
+  for (const name of screenNames) {
+    const { alt, caption } = figures[name];
+    assert.ok(alt.length >= 60 && alt.length <= 260, `${name}.alt says what the screen shows (${alt.length} characters)`);
+    assert.equal(plainText(alt), alt, `${name}.alt carries no marks`);
+    assert.ok(caption.length >= 30 && caption.length <= 170, `${name}.caption is one or two sentences (${caption.length} characters)`);
+    for (const message of [alt, caption]) {
+      assert.deepEqual(placeholders(message), [], `${name}: no placeholder`);
+      assert.doesNotMatch(message, /[€$]\s?\d/, `${name}: an amount is written out`);
+      assert.doesNotMatch(message, /\b\d+ (minutes|hours|days|working days)\b/, `${name}: a period is written out`);
+      assert.ok(!message.includes("—"), `${name}: em dash`);
+    }
+    for (const href of linksIn(caption)) assert.ok(known.has(href), `${name}.caption: ${href} is not a known page`);
+  }
+});
+
 // --------------------------------------------------------------- translations
 //
 // A language gets its own address for a guide when its file has a title for it that differs from
@@ -294,6 +389,23 @@ test("a translation of a guide is whole, and counts as a translation", () => {
       assert.ok(!seenDescriptions.has(item.metaDescription), `${file}: ${key}.metaDescription is used once`);
       seenTitles.add(item.metaTitle);
       seenDescriptions.add(item.metaDescription);
+    }
+  }
+});
+
+test("a language with its own screens describes them in its own words", () => {
+  const source = english.guides.figures;
+  for (const language of Object.keys(screenSizes).filter((entry) => entry !== DEFAULT_LOCALE)) {
+    const entry = translations.find((candidate) => candidate.locale === language);
+    assert.ok(entry?.guides.figures, `${language}.json describes its screens`);
+    for (const name of screenNames) {
+      for (const field of ["alt", "caption"]) {
+        const message = entry.guides.figures[name]?.[field];
+        assert.equal(typeof message, "string", `${language}.json: guides.figures.${name}.${field}`);
+        assert.notEqual(message, source[name][field], `${language}.json: guides.figures.${name}.${field} is still English`);
+        assert.deepEqual(linksIn(message).sort(), linksIn(source[name][field]).sort(), `${language}.json: links of guides.figures.${name}.${field}`);
+        assert.ok(!message.includes("—"), `${language}.json: guides.figures.${name}.${field}: em dash`);
+      }
     }
   }
 });

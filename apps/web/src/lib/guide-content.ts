@@ -7,25 +7,78 @@
 import { englishMessages } from "@/i18n/messages";
 import type { Formatters, Messages, Translate, Values } from "@/i18n/translator";
 import { durationBand } from "@/lib/assessments";
-import { anchorOf, plainText, type CodeSample, type Guide, type GuideValueName } from "@/lib/guides";
+import screenSizes from "@/lib/guide-figures.json";
+import { anchorOf, figuresOf, plainText, screenPath, type CodeSample, type Guide, type GuideFigure, type GuideValueName } from "@/lib/guides";
 import { formatPrice, packagePriceCents, priceForTier, type PackageTier } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, CREDIT_EXPIRY_DAYS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import { DELIVERY_CODE_TTL_MS } from "@/lib/report-delivery";
 import { CODE_TTL_MINUTES, VERIFICATION_VALID_DAYS } from "@/lib/verification-core";
+
+type ScreenFile = { src: string; width: number; height: number };
+
+/** A screen as the page shows it: the picture for a wide window, the one for a narrow window, and its words. */
+export type GuidePicture = {
+  name: string;
+  /** What the screen shows, for a reader who cannot see it. */
+  alt: string;
+  caption: string;
+  wide: ScreenFile;
+  narrow: ScreenFile | null;
+};
+
+type Size = { width: number; height: number };
+// Written by scripts/capture-guide-screens.mjs: the size of every picture, by language and name.
+const SCREENS = screenSizes as Record<string, Record<string, { desktop?: Size; mobile?: Size }>>;
+const SCREEN_FALLBACK = "en";
+
+/**
+ * The language of the pictures in a guide shown in `language`: its own screens when they were made,
+ * otherwise the English ones. Pass the language of the text on the page, not the reader's.
+ */
+function screenLanguage(language: string, name: string): string | null {
+  if (SCREENS[language]?.[name]?.desktop) return language;
+  return SCREENS[SCREEN_FALLBACK]?.[name]?.desktop ? SCREEN_FALLBACK : null;
+}
+
+function picture(figure: GuideFigure, language: string, text: (key: string) => string): GuidePicture | null {
+  const from = screenLanguage(language, figure.name);
+  if (!from) return null;
+  const { desktop, mobile } = SCREENS[from][figure.name];
+  if (!desktop) return null;
+  return {
+    name: figure.name,
+    alt: text(`figures.${figure.name}.alt`),
+    caption: text(`figures.${figure.name}.caption`),
+    wide: { src: screenPath(from, figure.name), ...desktop },
+    narrow: mobile ? { src: screenPath(from, figure.name, true), ...mobile } : null,
+  };
+}
+
+/** The addresses of the pictures of a guide shown in `language`, each once, in the order of the page. */
+export function guideScreens(guide: Guide, language: string): string[] {
+  const seen = new Set<string>();
+  for (const figure of figuresOf(guide)) {
+    const from = screenLanguage(language, figure.name);
+    if (from) seen.add(screenPath(from, figure.name));
+  }
+  return [...seen];
+}
 
 export type GuideSection = {
   /** The anchor of the heading, made from the English title so a link works in every language. */
   id: string;
   title: string;
   paragraphs: string[];
-  /** Numbered steps. */
-  steps: { title: string; text: string }[];
+  /** Numbered steps, each with the screens that belong to it. */
+  steps: { title: string; text: string; figures: GuidePicture[] }[];
   /** Named points without an order. */
   points: { title: string; text: string }[];
   list: string[];
   table: { head: string[]; rows: string[][] } | null;
   code: CodeSample[];
-  /** Paragraphs under the list, table or code. */
+  /** Screens that belong to the section as a whole, under its text and code. */
+  figures: GuidePicture[];
+  /** Paragraphs under the list, table, code or screens. */
   after: string[];
 };
 
@@ -103,11 +156,16 @@ export function guideCard(guide: Guide, t: Translate, values: Values): { title: 
   return { title: t(`items.${guide.key}.title`, values), summary: t(`items.${guide.key}.summary`, values) };
 }
 
-/** A whole guide. `t` is the translator of "guides", `english` the same for English. */
-export function loadGuide(guide: Guide, t: Translate, english: Translate, values: Values): GuideContent {
+/** A whole guide. `t` is the translator of "guides" in `locale`, `english` the same for English. */
+export function loadGuide(guide: Guide, t: Translate, english: Translate, values: Values, locale: string): GuideContent {
   const shape = child(ENGLISH_ITEMS, guide.key);
   const base = `items.${guide.key}`;
   const text = (key: string) => t(`${base}.${key}`, values);
+  const title = text("title");
+  // A guide this language has no text for is shown in English, with the English screens.
+  const translated = title !== english(`${base}.title`, values);
+  const pictures = (figures: GuideFigure[]) =>
+    figures.map((figure) => picture(figure, translated ? locale : SCREEN_FALLBACK, (key) => t(key, values))).filter((entry): entry is GuidePicture => entry !== null);
   const list = (node: Messages | string | undefined, path: string) => numbered(node).map((index) => text(`${path}.${index}`));
   const pairs = (node: Messages | string | undefined, path: string) =>
     numbered(node).map((index) => ({ title: text(`${path}.${index}.title`), text: text(`${path}.${index}.text`) }));
@@ -118,11 +176,13 @@ export function loadGuide(guide: Guide, t: Translate, english: Translate, values
     const path = `sections.${key}`;
     const table = child(section, "table");
     const englishTitle = child(section, "title");
+    const figures = guide.figures?.[index] ?? [];
+    const steps = pairs(child(section, "steps"), `${path}.steps`);
     return {
       id: anchorOf(typeof englishTitle === "string" ? englishTitle : "", index),
       title: text(`${path}.title`),
       paragraphs: list(child(section, "p"), `${path}.p`),
-      steps: pairs(child(section, "steps"), `${path}.steps`),
+      steps: steps.map((step, stepIndex) => ({ ...step, figures: pictures(figures.filter((figure) => figure.step === stepIndex)) })),
       points: pairs(child(section, "points"), `${path}.points`),
       list: list(child(section, "list"), `${path}.list`),
       table: table
@@ -132,6 +192,8 @@ export function loadGuide(guide: Guide, t: Translate, english: Translate, values
           }
         : null,
       code: guide.code?.[index] ?? [],
+      // A screen whose step does not exist is not lost: it follows the section.
+      figures: pictures(figures.filter((figure) => figure.step === undefined || figure.step >= steps.length)),
       after: list(child(section, "after"), `${path}.after`),
     };
   });
@@ -140,7 +202,6 @@ export function loadGuide(guide: Guide, t: Translate, english: Translate, values
   const faq = numbered(faqShape).map((index) => ({ q: text(`faq.${index}.q`), a: text(`faq.${index}.a`) }));
   const intro = list(child(shape, "intro"), "intro");
   const takeaways = list(child(shape, "takeaways"), "takeaways");
-  const title = text("title");
 
   const everything = [
     ...intro,
@@ -168,7 +229,7 @@ export function loadGuide(guide: Guide, t: Translate, english: Translate, values
     takeaways,
     sections,
     faq,
-    translated: title !== english(`${base}.title`, values),
+    translated,
     minutes: Math.max(1, Math.round(words / 220)),
   };
 }

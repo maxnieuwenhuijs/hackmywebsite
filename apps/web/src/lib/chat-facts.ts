@@ -117,7 +117,7 @@ function buildFacts(): string {
       [`hackmywebsite.ai is a service of ${COMPANY.name} in Almere, the Netherlands. Trade register (KvK) ${COMPANY.kvk}, VAT ${COMPANY.vat}. Mail ${COMPANY.email}, phone ${COMPANY.phone}. Questions: ${CONTACT_EMAIL}.`],
     ],
     ...whole.map((guide): [string, string[]] => {
-      const content = loadGuide(guide, guides, guides, values);
+      const content = loadGuide(guide, guides, guides, values, "en");
       return [`Guide: [${content.title}](${guidePath(guide)})`, guideLines(content)];
     }),
     ["Other guides", others.map((guide) => `- [${guides(`items.${guide.key}.title`, values)}](${guidePath(guide)}): ${guides(`items.${guide.key}.summary`, values)}`)],
