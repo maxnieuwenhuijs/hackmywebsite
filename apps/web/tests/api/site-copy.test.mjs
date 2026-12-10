@@ -73,9 +73,9 @@ test("no em dash and no emoji in the public copy", async () => {
 });
 
 test("money and stop claims say what the code does", async () => {
-  // The clean-result rule keeps the package's clean fee (from €50 on a Quick scan, more for a larger test): it is not one flat fee.
+  // The clean-result rule keeps a fixed amount per package: it is not one flat fee. One note under the packages names them all.
   assert.doesNotMatch(home, /flat [€$]50/i);
-  assert.match(home, /clean fee: from €50/);
+  assert.match(home, /\* If we find nothing, you pay only: Quick scan €50 · Pentest €100 · Deep €200\. The rest goes back to your balance\./);
   // Unused budget goes back to the balance, which expires: it does not simply "stay".
   assert.doesNotMatch(home, /stays on your account/i);
   assert.match(home, /42 days/);
@@ -83,6 +83,17 @@ test("money and stop claims say what the code does", async () => {
   const abuse = textOf(await (await fetch(`${TEST.appUrl}/abuse`)).text());
   assert.doesNotMatch(abuse, /right away/i);
   assert.match(abuse, /within about ten minutes/);
+});
+
+test("the price cards are in the visitor's language, Elite included", async () => {
+  const dutch = textOf(await (await fetch(`${TEST.appUrl}/nl`)).text());
+  assert.match(dutch, /Probeer onze nieuwste Elite-agents/);
+  assert.match(dutch, /Starten met Elite/);
+  assert.match(dutch, /\* Vinden we niets, dan betaal je alleen: Snelle scan € 50 · Pentest € 100 · Deep € 200\./);
+  assert.match(dutch, /\* Vinden we niets, dan betaal je alleen: Snelle scan € 100 · Pentest € 150 · Deep € 300\./);
+  for (const english of [/Try our latest/i, /Start (with )?Elite/i, /Elite prices/i, /we keep/i, /find nothing/i]) {
+    assert.doesNotMatch(dutch, english);
+  }
 });
 
 test("the ways to prove ownership carry the names the portal uses", () => {

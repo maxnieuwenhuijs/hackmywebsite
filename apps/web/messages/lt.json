@@ -126,7 +126,7 @@
     "pricing": "Kainos",
     "signIn": "Prisijungti",
     "start": "Pradėti",
-    "intel": "Threat intel"
+    "intel": "Grėsmės"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Įveskite ne mažesnę nei {min} sumą.",
         "errorMax": "Vienas papildymas gali būti ne didesnis nei {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Kai testas grįžta švarus, pasiliekame tik fiksuotą paketo sumą (nuo {keep}), o likutį grąžiname į jūsų balansą. Didesnį nei {review} kreditą prieš pridedant patikrina mūsų komanda.",
         "topup": "Papildymas neprivalomas: pridėkite kredito nuo {min} be PVM, ir testai prasidės iš jo. Kiekvienu papildymu galima naudotis 42 dienas. Po to likutis nustoja galioti."
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. Paketas",
       "balance": "Jūsų balansas: turima {amount}",
       "packageNote1": "Greitasis skenavimas sudaro svetainės žemėlapį ir tikrina ją tik skaitymo užklausomis. Pentest paleidžia visą spiečių nekeičiant duomenų. Deep testas taip pat gali įrodyti poveikį keisdamas pačių sukurtus objektus, tik su jūsų aiškiu sutikimu. Kainos nurodytos be PVM; kai taikomas PVM, Stripe jį prideda apmokėjimo metu.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Užbaigtas testas kainuoja jo kainą, švarus rezultatas fiksuotą paketo sumą (nuo 50 €). Anksčiau pasibaigęs ar jūsų sustabdytas testas kainuoja atlikto darbo vertę, bet ne daugiau nei kaina. Ko testas nesunaudoja, lieka jūsų balanse tol, kol galioja tas kreditas. Datos rodomos piniginės puslapyje.",
       "usually": "Paprastai {typical} nuo pradžios",
       "quote": "Prašyti pasiūlymo",
       "fifo": "Testai vykdomi eilės tvarka.",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "O jei nieko nerandama?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Rezultatas laikomas švariu, kai apimtis buvo pilna, nepatvirtinta nieko vidutinio ar aukštesnio lygio ir neįtariama nieko aukšto ar kritinio lygio. Tada mokate tik fiksuotą paketo sumą (nuo 50 €): likusi kainos dalis iš karto grąžinama į jūsų balansą arba, jei ji didesnė nei 250 €, po mūsų komandos patikros."
       },
       "fails": {
         "q": "O jei testas nepavyksta?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Kiek laiko tai užtruks?",
-        "a": "Greitasis skenavimas nuo pradžios paprastai trunka {recon}, Pentest {pentest}, o Deep testas {deep}. Kol laukiate, portalas rodo jūsų vietą eilėje ir numatomą pradžios laikotarpį, o testui prasidėjus gaunate laišką. Deep testo ataskaita pateikiama, kai mūsų komanda peržiūri radinius."
+        "a": "Greitasis skenavimas nuo pradžios paprastai trunka {recon}, Pentest {pentest}, o Deep testas {deep}. Kol laukiate, portalas rodo jūsų vietą eilėje ir numatomą pradžios laikotarpį, o testui prasidėjus gaunate laišką. Deep testo ataskaita pateikiama, kai mūsų komandos ekspertas peržiūri radinius."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "nuo",
       "exVat": "be PVM",
       "start": "Pradėti",
+      "startElite": "Pradėti su Elite",
       "quote": "Prašyti pasiūlymo",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Kai taikomas PVM, Stripe jį prideda apmokėjimo metu. Nepanaudotas balansas galioja 42 dienas."
     },
     "sealed": {
       "title": "Savo ataskaitą galite perskaityti tik jūs.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "nuo {price}",
     "testLabel": "{test}: {host}",
+    "cleanNote": "Jei nieko nerandame, mokate tik: {fees}. Likusi suma grąžinama į jūsų balansą.",
     "RECON": {
       "name": "Greitasis skenavimas",
       "testName": "Greitasis skenavimas",
@@ -1689,6 +1689,10 @@
         "0": "Keli domenai",
         "1": "Periodiniai testai"
       }
+    },
+    "elite": {
+      "title": "Išbandykite naujausius mūsų Elite agentus",
+      "note": "Jie dirba kruopščiau ir kiekvienai užduočiai sunaudoja daugiau žetonų, todėl kaina didesnė."
     }
   },
   "tiers": {
@@ -2366,26 +2370,26 @@
     "foot": "Sugeneruota hackmywebsite.ai vietinėje peržiūroje. Tikrą vertinimo ataskaitą parašo ir užantspauduoja darbuotojas, ir joje yra kiekvieno radinio įrodymai."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Naujausi duomenų nutekėjimai ir atakos | hackmywebsite.ai",
+    "metaDescription": "Pažeidžiamumai, kuriuos užpuolikai išnaudoja dabar, iš CISA katalogo, ir naujausi duomenų nutekėjimai iš Have I Been Pwned.",
+    "title": "Naujausi duomenų nutekėjimai ir atakos",
+    "intro": "Ką užpuolikai išnaudoja dabar ir kurie nutekėjimai atskleidė daugiausia paskyrų. Abu sąrašai sudaromi iš viešų šaltinių ir atnaujinami kas valandą.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Neseniai išnaudoti pažeidžiamumai",
+      "intro": "Pažeidžiamumai, kuriuos užpuolikai aktyviai išnaudoja, naujausi pirmi. Šias spragas verta užtaisyti jau šiandien.",
+      "empty": "Šiuo metu sąraše naujų pažeidžiamumų nėra.",
+      "source": "Šaltinis: CISA žinomų išnaudojamų pažeidžiamumų katalogas"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Naujausi duomenų nutekėjimai",
+      "intro": "Vėliausiai į Have I Been Pwned įtraukti nutekėjimai, naujausi pirmi.",
+      "empty": "Šiuo metu sąraše naujų nutekėjimų nėra.",
+      "source": "Šaltinis: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Šis sąrašas šiuo metu nepasiekiamas. Bandysime dar kartą per kitą atnaujinimą.",
+    "ransomware": "Naudojamas išpirkos reikalaujančių programų atakose",
+    "kevBadge": "Aktyviai išnaudojamas",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# paskyra} few {# paskyros} many {# paskyros} other {# paskyrų}}"
   }
 }

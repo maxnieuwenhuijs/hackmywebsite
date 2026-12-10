@@ -126,7 +126,7 @@
     "pricing": "Hinnad",
     "signIn": "Logi sisse",
     "start": "Alusta",
-    "intel": "Threat intel"
+    "intel": "Ohud"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Sisestage summa vähemalt {min}.",
         "errorMax": "Üks laadimine võib olla kõige rohkem {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Kui käivitus tuleb tagasi puhtana, jätame endale ainult paketi kindla summa (alates {keep}) ning kanname ülejäänu tagasi teie saldole. Üle {review} krediidi kontrollib meie meeskond enne lisamist.",
         "topup": "Laadimine on vabatahtlik: lisage krediiti alates {min} ilma käibemaksuta ja testid kasutavad seda. Iga laadimist saab kasutada 42 päeva. Mis sellest pärast seda alles on, aegub."
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. Pakett",
       "balance": "Teie saldo: {amount} saadaval",
       "packageNote1": "Kiirskaneerimine kaardistab saidi ja kontrollib seda ainult lugemispäringutega. Pentest käivitab kogu parve ilma andmeid muutmata. Deep test võib ka tõendada mõju, muutes enda loodud objekte, ainult teie selgesõnalisel nõusolekul. Hinnad on ilma käibemaksuta; kui kohaldub käibemaks, lisab Stripe selle kassas.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Lõpetatud test maksab oma hinna, puhas tulemus paketi kindla summa (alates 50 €). Test, mis lõpeb varem või mille peatate, maksab tehtud töö, kuni hinnani. Mida käivitus ei kasuta, jääb teie saldole nii kauaks, kui see krediit kehtib. Rahakoti leht näitab kuupäevi.",
       "usually": "Pärast algust tavaliselt {typical}",
       "quote": "Küsi pakkumist",
       "fifo": "Käivitusi töödeldakse saabumise järjekorras.",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "Mis siis, kui midagi ei leita?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Tulemus loetakse puhtaks, kui katvus oli täielik, midagi ei kinnitatud keskmisel või kõrgemal tasemel ja midagi ei kahtlustata kõrgel või kriitilisel tasemel. Siis maksate ainult paketi kindla summa (alates 50 €): ülejäänud hind kantakse kohe teie saldole tagasi või pärast meie meeskonna kontrolli, kui see on üle 250 €."
       },
       "fails": {
         "q": "Mis siis, kui käivitus ebaõnnestub?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Kui kaua see aega võtab?",
-        "a": "Kiirskaneerimine võtab pärast algust tavaliselt {recon}, Pentest {pentest} ja Deep test {deep}. Oodates näitab portaal teie kohta järjekorras ja hinnangulist algusaega ning saate e-kirja, kui teie käivitus algab. Deep testi aruanne tuleb pärast seda, kui meie meeskond on leiud üle vaadanud."
+        "a": "Kiirskaneerimine võtab pärast algust tavaliselt {recon}, Pentest {pentest} ja Deep test {deep}. Oodates näitab portaal teie kohta järjekorras ja hinnangulist algusaega ning saate e-kirja, kui teie käivitus algab. Deep testi aruanne tuleb pärast seda, kui meie meeskonna ekspert on leiud üle vaadanud."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "alates",
       "exVat": "ilma käibemaksuta",
       "start": "Alusta",
+      "startElite": "Alusta Elite'iga",
       "quote": "Küsi pakkumist",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Kui kohaldub käibemaks, lisab Stripe selle kassas. Kasutamata saldo kehtib 42 päeva."
     },
     "sealed": {
       "title": "Ainult teie saate oma aruannet lugeda.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "alates {price}",
     "testLabel": "{test}: {host}",
+    "cleanNote": "Kui me midagi ei leia, maksate ainult: {fees}. Ülejäänu kantakse teie saldole tagasi.",
     "RECON": {
       "name": "Kiirskaneerimine",
       "testName": "Kiirskaneerimine",
@@ -1689,6 +1689,10 @@
         "0": "Mitu domeeni",
         "1": "Perioodilised testid"
       }
+    },
+    "elite": {
+      "title": "Proovige meie uusimaid Elite-agente",
+      "note": "Nad töötavad põhjalikumalt ja kasutavad ülesande kohta rohkem tokeneid, seega on hind kõrgem."
     }
   },
   "tiers": {
@@ -2366,26 +2370,26 @@
     "foot": "Loodud hackmywebsite.ai kohalikus eelvaates. Päris hindamisaruande kirjutab ja pitseerib töötleja ning see sisaldab tõendeid iga leiu kohta."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Hiljutised andmelekked ja ründed | hackmywebsite.ai",
+    "metaDescription": "Turvaaugud, mida ründajad praegu ära kasutavad, CISA kataloogist, ja uusimad andmelekked teenusest Have I Been Pwned.",
+    "title": "Hiljutised andmelekked ja ründed",
+    "intro": "Mida ründajad praegu ära kasutavad ja millised lekked paljastasid kõige rohkem kontosid. Mõlemad loendid pärinevad avalikest allikatest ja uuenevad iga tund.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Hiljuti ära kasutatud turvaaugud",
+      "intro": "Turvaaugud, mida ründajad aktiivselt ära kasutavad, uusimad ees. Need augud tasub parandada juba täna.",
+      "empty": "Praegu pole loendis uusi turvaauke.",
+      "source": "Allikas: CISA teadaolevate ärakasutatavate turvaaukude kataloog"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Hiljutised andmelekked",
+      "intro": "Viimati teenusesse Have I Been Pwned lisatud lekked, uusimad ees.",
+      "empty": "Praegu pole loendis uusi lekkeid.",
+      "source": "Allikas: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "See loend pole praegu saadaval. Proovime uuesti järgmisel uuendamisel.",
+    "ransomware": "Kasutatud lunavararünnetes",
+    "kevBadge": "Aktiivselt ära kasutatav",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# konto} other {# kontot}}"
   }
 }

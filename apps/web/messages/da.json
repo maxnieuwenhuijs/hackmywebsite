@@ -126,7 +126,7 @@
     "pricing": "Priser",
     "signIn": "Log ind",
     "start": "Start",
-    "intel": "Threat intel"
+    "intel": "Trusler"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Angiv et beløb på mindst {min}.",
         "errorMax": "En enkelt optankning kan højst være {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Når en test kommer rent tilbage, beholder vi kun et fast beløb pr. pakke (fra {keep}) og krediterer resten tilbage til din saldo. En kredit over {review} kontrolleres af vores team, før den lægges til.",
         "topup": "En optankning er valgfri: tilføj kredit fra {min} ekskl. moms, og tests starter fra den. Hver optankning kan bruges i 42 dage. Det, der er tilbage derefter, udløber."
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. Pakke",
       "balance": "Din saldo: {amount} tilgængelig",
       "packageNote1": "Hurtig scanning kortlægger sitet og tjekker det med læsende forespørgsler. Pentest kører hele sværmen uden at ændre data. Deep-testen må også bevise konsekvens ved at ændre objekter, den selv opretter, kun med dit udtrykkelige samtykke. Priserne er ekskl. moms; hvor der skal betales moms, lægger Stripe den til ved betalingen.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "En færdig test koster sin pris, et rent resultat et fast beløb pr. pakke (fra €50). En test, der slutter tidligt, eller som du stopper, koster det udførte arbejde, op til prisen. Det, en kørsel ikke bruger, bliver på din saldo, så længe kreditten gælder. Saldosiden viser datoerne.",
       "usually": "Normalt {typical}, når den er startet",
       "quote": "Bed om et tilbud",
       "fifo": "Kørsler håndteres efter først til mølle.",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "Hvad hvis der ikke findes noget?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Et resultat regnes som rent, når dækningen var fuld, intet blev bekræftet på mellem eller højere, og intet mistænkes på høj eller kritisk. Så betaler du kun et fast beløb pr. pakke (fra €50): resten af prisen krediteres din saldo med det samme, eller efter et tjek fra vores team, når det er mere end €250."
       },
       "fails": {
         "q": "Hvad hvis kørslen fejler?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Hvor lang tid tager det?",
-        "a": "En Hurtig scanning tager som regel {recon}, når den er startet, en Pentest {pentest} og en Deep-test {deep}. Mens du venter, viser portalen din plads i køen og et forventet starttidspunkt, og du får en e-mail, når din kørsel starter. Rapporten for en Deep-test følger, når vores team har gennemgået fundene."
+        "a": "En Hurtig scanning tager som regel {recon}, når den er startet, en Pentest {pentest} og en Deep-test {deep}. Mens du venter, viser portalen din plads i køen og et forventet starttidspunkt, og du får en e-mail, når din kørsel starter. Rapporten for en Deep-test følger, når en ekspert fra vores team har gennemgået fundene."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "fra",
       "exVat": "ekskl. moms",
       "start": "Start",
+      "startElite": "Start med Elite",
       "quote": "Bed om et tilbud",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Hvor der skal betales moms, lægger Stripe den til ved betalingen. Ubrugt saldo gælder i 42 dage."
     },
     "sealed": {
       "title": "Kun du kan læse din rapport.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "fra {price}",
     "testLabel": "{test} af {host}",
+    "cleanNote": "Finder vi intet, betaler du kun: {fees}. Resten krediteres din saldo.",
     "RECON": {
       "name": "Hurtig scanning",
       "testName": "Hurtig scanning",
@@ -1689,6 +1689,10 @@
         "0": "Flere domæner",
         "1": "Periodiske test"
       }
+    },
+    "elite": {
+      "title": "Prøv vores nyeste Elite-agenter",
+      "note": "De arbejder grundigere og bruger flere tokens pr. opgave, så prisen er højere."
     }
   },
   "tiers": {
@@ -2366,26 +2370,26 @@
     "foot": "Genereret af den lokale forhåndsvisning af hackmywebsite.ai. En rigtig vurderingsrapport skrives og forsegles af workeren og indeholder beviserne for hvert fund."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Seneste datalæk og exploits | hackmywebsite.ai",
+    "metaDescription": "De sårbarheder, angribere udnytter lige nu, fra CISA's katalog over kendte udnyttede sårbarheder, og de nyeste datalæk fra Have I Been Pwned.",
+    "title": "Seneste datalæk og exploits",
+    "intro": "Hvad angribere udnytter lige nu, og hvilke datalæk der har afsløret flest konti. Begge lister kommer fra offentlige kilder og opdateres hver time.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Sårbarheder udnyttet for nylig",
+      "intro": "Sårbarheder, som angribere aktivt udnytter, nyeste først. Det er de huller, der bør lukkes i dag.",
+      "empty": "Der er ingen nye exploits på listen lige nu.",
+      "source": "Kilde: CISA's katalog over kendte udnyttede sårbarheder"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Seneste datalæk",
+      "intro": "De datalæk, der senest er føjet til Have I Been Pwned, nyeste først.",
+      "empty": "Der er ingen nye datalæk på listen lige nu.",
+      "source": "Kilde: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Listen er ikke tilgængelig lige nu. Vi prøver igen ved næste opdatering.",
+    "ransomware": "Brugt i ransomware-kampagner",
+    "kevBadge": "Udnyttes aktivt",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# konto} other {# konti}}"
   }
 }

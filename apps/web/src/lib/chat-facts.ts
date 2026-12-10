@@ -8,15 +8,18 @@
 //
 // Only what any visitor may read belongs here: whatever is in this text, a visitor can get out of it.
 
-import { englishMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
+import { englishMessages, messagesFor } from "@/i18n/messages";
 import { createFormatters, createTranslator } from "@/i18n/translator";
 import { COOLING_OFF_DAYS } from "@/lib/account-deletion-core";
+import type { PackageNames } from "@/lib/chat-core";
 import { CONTACT_EMAIL } from "@/lib/chat-shared";
 import { COMPANY } from "@/lib/company";
 import { guideValues, loadGuide, type GuideContent } from "@/lib/guide-content";
 import { GUIDES, guidePath } from "@/lib/guides";
 import { ON_REQUEST, PACKAGES, PREMIUM_NOTE, formatPrice, type PackageTier } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, ELITE_CLEAN_FEE_CENTS, MIN_TOPUP_CENTS } from "@/lib/pricing";
+import { CUSTOMER_IDLE_MINUTES, CUSTOMER_MAX_HOURS } from "@/lib/session-core";
 
 /** The guides the chat knows by heart. Of the others it knows the title and the address. */
 const WHOLE_GUIDES = ["verifyDomain", "firstTest", "prepareSite", "choosePackage", "aiPentest", "readReport", "agencyClients"];
@@ -100,9 +103,19 @@ function buildFacts(): string {
       ],
     ],
     [
+      "The risk of a test",
+      [
+        "A test is a controlled attack and is never without risk, not even a Quick scan, which only reads. The site can be slow, show errors or be out of reach for a while, alarms can go off, and test data can stay behind.",
+        "Our fixed rules keep that risk small, and the customer can stop a running test at any moment. Pick a quiet moment and make a backup first. Safest is a test environment that is the same as the real site.",
+        "A test does not prove that a site is safe, and the report is not a certificate.",
+      ],
+    ],
+    [
       "The account",
       [
-        "Signing in needs no password: fill in your email address on /login and follow the mail we send. A new customer starts on /start.",
+        "Signing in needs no password: fill in your email address on /login. The mail we send has a link and a six-digit code, and either one is enough. A new customer starts on /start.",
+        `A customer is signed out after ${CUSTOMER_IDLE_MINUTES} minutes without activity, and at most ${CUSTOMER_MAX_HOURS} hours after signing in.`,
+        "A report is kept until the account is deleted, or until the customer asks by mail to delete it.",
         `The sign-in address is changed on /account. The account is deleted there too: ${COOLING_OFF_DAYS} days after the request, and until then it can be cancelled.`,
         "The service is for businesses and professionals.",
         "The legal documents (terms, privacy, cookies, data processing agreement) are on /legal.",
@@ -130,4 +143,10 @@ let built: string | null = null;
 /** The facts, built once: they only change with a new version of the site. */
 export function chatFacts(): string {
   return (built ??= buildFacts());
+}
+
+/** What the site calls each package in a language, next to the name that the facts use. */
+export function packageNames(locale: Locale): PackageNames {
+  const own = createTranslator(locale, messagesFor(locale), englishMessages, "packages");
+  return PACKAGES.map(({ tier, name }) => [name, own(`${tier}.name`)]);
 }

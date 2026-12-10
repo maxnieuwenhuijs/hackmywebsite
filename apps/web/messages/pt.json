@@ -126,7 +126,7 @@
     "pricing": "Preços",
     "signIn": "Iniciar sessão",
     "start": "Começar",
-    "intel": "Threat intel"
+    "intel": "Ameaças"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Introduza um montante de pelo menos {min}.",
         "errorMax": "Um único carregamento pode ser no máximo de {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Quando uma execução termina sem resultados, ficamos apenas com um valor fixo por pacote (a partir de {keep}) e devolvemos o resto ao seu saldo. Um crédito acima de {review} é verificado pela nossa equipa antes de ser adicionado.",
         "topup": "Um carregamento é opcional: adicione crédito a partir de {min}, sem IVA, e as avaliações começam a partir dele. Cada carregamento pode ser usado durante 42 dias. O que restar depois disso expira."
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. Pacote",
       "balance": "O seu saldo: {amount} disponível",
       "packageNote1": "A Análise rápida mapeia o site e verifica-o com pedidos só de leitura. O Pentest usa o enxame completo sem alterar dados. O teste Deep também pode provar impacto alterando objetos que ele próprio cria, apenas com o seu consentimento explícito. Os preços não incluem IVA; quando se aplica IVA, a Stripe adiciona-o no pagamento.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Um teste concluído custa o seu preço, um resultado limpo um valor fixo por pacote (a partir de €50). Um teste que termina mais cedo ou que interrompa custa o trabalho feito, até ao preço. O que uma execução não usa fica no seu saldo enquanto esse crédito for válido. A página da carteira mostra as datas.",
       "usually": "Normalmente {typical} depois de começar",
       "quote": "Pedir orçamento",
       "fifo": "As execuções são tratadas por ordem de chegada.",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "E se não for encontrado nada?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Um resultado conta como limpo quando a cobertura foi completa, nada foi confirmado com gravidade média ou superior e nada é suspeito com gravidade alta ou crítica. Nesse caso paga apenas um valor fixo por pacote (a partir de €50): o resto do preço volta de imediato para o seu saldo, ou depois de uma verificação da nossa equipa quando for mais de €250."
       },
       "fails": {
         "q": "E se a execução falhar?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Quanto tempo demora?",
-        "a": "Uma Análise rápida demora normalmente {recon} depois de começar, um Pentest {pentest} e um teste Deep {deep}. Enquanto espera, o portal mostra a sua posição na fila e uma janela de início estimada, e recebe um e-mail quando a execução começa. O relatório de um teste Deep segue depois de a nossa equipa rever as conclusões."
+        "a": "Uma Análise rápida demora normalmente {recon} depois de começar, um Pentest {pentest} e um teste Deep {deep}. Enquanto espera, o portal mostra a sua posição na fila e uma janela de início estimada, e recebe um e-mail quando a execução começa. O relatório de um teste Deep segue depois de um especialista da nossa equipa rever as conclusões."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "desde",
       "exVat": "sem IVA",
       "start": "Começar",
+      "startElite": "Começar com Elite",
       "quote": "Pedir orçamento",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Quando se aplica IVA, a Stripe adiciona-o no pagamento. O saldo não usado mantém-se válido durante 42 dias."
     },
     "sealed": {
       "title": "Só o senhor pode ler o seu relatório.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "desde {price}",
     "testLabel": "{test} de {host}",
+    "cleanNote": "Se não encontrarmos nada, paga apenas: {fees}. O resto volta para o seu saldo.",
     "RECON": {
       "name": "Análise rápida",
       "testName": "Análise rápida",
@@ -1689,6 +1689,10 @@
         "0": "Vários domínios",
         "1": "Testes periódicos"
       }
+    },
+    "elite": {
+      "title": "Experimente os nossos agentes Elite mais recentes",
+      "note": "Trabalham mais a fundo e usam mais tokens por tarefa, por isso o preço é mais alto."
     }
   },
   "tiers": {
@@ -2366,26 +2370,26 @@
     "foot": "Gerado pela pré-visualização local da hackmywebsite.ai. Um relatório de avaliação real é escrito e selado pelo worker e contém as provas de cada resultado."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Fugas de dados e exploits recentes | hackmywebsite.ai",
+    "metaDescription": "As vulnerabilidades que os atacantes estão a explorar neste momento, do catálogo da CISA, e as fugas de dados mais recentes do Have I Been Pwned.",
+    "title": "Fugas de dados e exploits recentes",
+    "intro": "O que os atacantes estão a explorar neste momento e que fugas expuseram mais contas. As duas listas vêm de fontes públicas e são atualizadas a cada hora.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Vulnerabilidades exploradas recentemente",
+      "intro": "Vulnerabilidades que os atacantes estão a explorar ativamente, as mais recentes primeiro. São as falhas a corrigir hoje.",
+      "empty": "De momento não há novos exploits na lista.",
+      "source": "Fonte: catálogo de vulnerabilidades exploradas conhecidas da CISA"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Fugas de dados recentes",
+      "intro": "As últimas fugas adicionadas ao Have I Been Pwned, as mais recentes primeiro.",
+      "empty": "De momento não há novas fugas na lista.",
+      "source": "Fonte: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Esta lista não está disponível de momento. Será feita nova tentativa na próxima atualização.",
+    "ransomware": "Usada em campanhas de ransomware",
+    "kevBadge": "Explorada ativamente",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# conta} other {# contas}}"
   }
 }

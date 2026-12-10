@@ -126,7 +126,7 @@
     "pricing": "Prețuri",
     "signIn": "Autentificare",
     "start": "Începeți",
-    "intel": "Threat intel"
+    "intel": "Amenințări"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Introduceți o sumă de cel puțin {min}.",
         "errorMax": "O singură alimentare poate fi de cel mult {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Când un test iese curat, păstrăm doar o sumă fixă pe pachet (de la {keep}) și credităm restul înapoi în soldul dvs. Un credit de peste {review} este verificat de echipa noastră înainte de a fi adăugat.",
         "topup": "Alimentarea este opțională: adăugați credit de la {min}, fără TVA, iar testele pornesc din el. Fiecare alimentare poate fi folosită timp de 42 de zile. Ce rămâne din ea după aceea expiră."
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. Pachet",
       "balance": "Soldul dvs.: {amount} disponibil",
       "packageNote1": "Scanarea rapidă cartografiază site-ul și îl verifică cu cereri doar de citire. Pentest rulează întreaga echipă de agenți fără a modifica date. Testul Deep poate dovedi și impactul modificând obiecte create chiar de el, doar cu acordul dvs. explicit. Prețurile nu includ TVA; acolo unde se aplică TVA, Stripe o adaugă la plată.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Un test finalizat costă prețul lui, un rezultat curat o sumă fixă pe pachet (de la 50 €). Un test care se încheie mai devreme sau pe care îl opriți costă munca făcută, până la preț. Ce nu folosește un test rămâne în sold cât timp acel credit este valabil. Pagina portofelului arată datele.",
       "usually": "De obicei {typical} după pornire",
       "quote": "Cereți o ofertă",
       "fifo": "Testele sunt procesate în ordinea sosirii.",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "Ce se întâmplă dacă nu se găsește nimic?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Un rezultat este considerat curat când acoperirea a fost completă, nu s-a confirmat nimic de nivel mediu sau mai mare și nu există suspiciuni de nivel ridicat sau critic. Atunci plătiți doar o sumă fixă pe pachet (de la 50 €): restul prețului este creditat înapoi în sold imediat sau după o verificare a echipei noastre, dacă depășește 250 €."
       },
       "fails": {
         "q": "Ce se întâmplă dacă testul eșuează?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Cât durează?",
-        "a": "O Scanare rapidă durează de obicei {recon} după pornire, un Pentest {pentest} și un test Deep {deep}. Cât așteptați, portalul vă arată locul în coadă și un interval estimat de pornire, iar când testul pornește primiți un e-mail. Raportul unui test Deep urmează după ce echipa noastră a verificat constatările."
+        "a": "O Scanare rapidă durează de obicei {recon} după pornire, un Pentest {pentest} și un test Deep {deep}. Cât așteptați, portalul vă arată locul în coadă și un interval estimat de pornire, iar când testul pornește primiți un e-mail. Raportul unui test Deep urmează după ce un expert din echipa noastră a verificat constatările."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "de la",
       "exVat": "fără TVA",
       "start": "Începeți",
+      "startElite": "Începeți cu Elite",
       "quote": "Cereți o ofertă",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Acolo unde se aplică TVA, Stripe o adaugă la plată. Soldul nefolosit rămâne valabil 42 de zile."
     },
     "sealed": {
       "title": "Doar dvs. vă puteți citi raportul.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "de la {price}",
     "testLabel": "{test} pentru {host}",
+    "cleanNote": "Dacă nu găsim nimic, plătiți doar: {fees}. Restul se întoarce în soldul dvs.",
     "RECON": {
       "name": "Scanare rapidă",
       "testName": "Scanare rapidă",
@@ -1689,6 +1689,10 @@
         "0": "Mai multe domenii",
         "1": "Teste periodice"
       }
+    },
+    "elite": {
+      "title": "Încercați cei mai noi agenți Elite",
+      "note": "Lucrează mai amănunțit și folosesc mai mulți tokeni pe sarcină, de aceea prețul este mai mare."
     }
   },
   "tiers": {
@@ -1799,21 +1803,21 @@
         "title": "Grav expus. Nu este sigur să ruleze așa.",
         "lede": "Site-ul le permite străinilor mult prea multe. Un vizitator care nu se autentifică niciodată poate citi fișiere și parolele personalului și, de acolo, poate prelua contul de administrator.",
         "nextTitle": "Începeți aici: închideți linkul de descărcare",
-        "nextText": "Aceasta este cea mai periculoasă problemă, pentru că o singură cerere a unui străin returnează tot codul sursă. Remediați-o azi, apoi retestați cu căi dublu codificate."
+        "nextText": "Aceasta este cea mai periculoasă problemă, pentru că o singură cerere a unui străin returnează tot codul sursă. Remediați-o azi, apoi testați din nou cu căi dublu codificate."
       },
       "findings": {
         "F01": {
           "title": "Orice cont poate citi toate fișierele private",
           "seen": "Vă autentificați cu un cont obișnuit, schimbați numărul din link și deschideți fișierul altcuiva. Aplicația nu verifică niciodată cui îi aparține.",
           "risk": "Un străin cu un cont gratuit citește toate fișierele private, inclusiv pe ale administratorului. Dacă acestea conțin date personale, este o încălcare care trebuie raportată conform GDPR.",
-          "fix": "Verificați proprietarul la fiecare cerere de fișier și returnați altfel 403 sau 404. Retestați cu două conturi care încearcă să deschidă fișierele celuilalt.",
+          "fix": "Verificați proprietarul la fiecare cerere de fișier și returnați altfel 403 sau 404. Testați din nou cu două conturi care încearcă să deschidă fișierele celuilalt.",
           "where": "GET /api/files/'{id}'"
         },
         "F02": {
           "title": "Un vizitator anonim poate citi orice fișier de pe server",
           "seen": "Linkul de descărcare acceptă căi care ies din dosarul de fișiere. Fără autentificare, o singură cerere returnează fișierul cu cheia secretă și codul sursă al aplicației.",
           "risk": "Codul sursă conține parolele personalului, deci această singură problemă deschide contul de administrator.",
-          "fix": "Decodați calea o singură dată, rezolvați-o corect și serviți doar fișiere din dosarul de fișiere. Retestați cu căi dublu codificate și cu un fișier normal.",
+          "fix": "Decodați calea o singură dată, rezolvați-o corect și serviți doar fișiere din dosarul de fișiere. Testați din nou cu căi dublu codificate și cu un fișier normal.",
           "where": "GET /download?file="
         },
         "F03": {
@@ -1827,7 +1831,7 @@
           "title": "Dosarul restricționat se deschide cu o altă scriere",
           "seen": "Aplicația compară numele dosarului ca text simplu, deci o scriere ușor diferită a aceleiași căi trece. Nu este nevoie de autentificare.",
           "risk": "Fișierele destinate doar echipei de siguranță sunt publice, iar cel refuzat este tocmai administratorul.",
-          "fix": "Normalizați calea înainte de verificarea accesului și refuzați în caz de dubiu. Retestați cu mai multe scrieri, autentificat și neautentificat.",
+          "fix": "Normalizați calea înainte de verificarea accesului și refuzați în caz de dubiu. Testați din nou cu mai multe scrieri, autentificat și neautentificat.",
           "where": "/download, dosar intern"
         },
         "F05": {
@@ -1859,7 +1863,7 @@
         "F09": {
           "title": "Formularele nu au protecție împotriva cererilor între site-uri",
           "seen": "Formularul de încărcare nu are propriul token, iar deconectarea funcționează printr-un link simplu pe care alt site l-ar putea declanșa.",
-          "fix": "Adăugați un token la fiecare formular și faceți deconectarea prin POST. Retestați cu un formular copiat pe alt site.",
+          "fix": "Adăugați un token la fiecare formular și faceți deconectarea prin POST. Testați din nou cu un formular copiat pe alt site.",
           "where": "/upload și /logout"
         },
         "F10": {
@@ -1871,7 +1875,7 @@
         "F11": {
           "title": "Ghicirea parolelor este nelimitată",
           "seen": "Aplicația nu încetinește și nu se oprește niciodată după încercări eșuate, deci parolele pot fi ghicite la nesfârșit.",
-          "fix": "Limitați încercările pe cont și pe adresă. Retestați cu zece parole greșite la rând.",
+          "fix": "Limitați încercările pe cont și pe adresă. Testați din nou cu zece parole greșite la rând.",
           "where": "/login"
         },
         "F12": {
@@ -1889,7 +1893,7 @@
         "F14": {
           "title": "Mesajele de eroare dezvăluie ce fișiere există",
           "seen": "Eroarea după o descărcare eșuată diferă de la caz la caz, ceea ce îi spune unui străin dacă un fișier sau un dosar există.",
-          "fix": "Returnați un singur mesaj de eroare fix. Retestați cu un fișier existent și cu unul lipsă.",
+          "fix": "Returnați un singur mesaj de eroare fix. Testați din nou cu un fișier existent și cu unul lipsă.",
           "where": "/download"
         },
         "F15": {
@@ -2366,26 +2370,26 @@
     "foot": "Generat de previzualizarea locală hackmywebsite.ai. Un raport de evaluare real este scris și sigilat de worker și conține dovezile pentru fiecare constatare."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Scurgeri de date și exploituri recente | hackmywebsite.ai",
+    "metaDescription": "Vulnerabilitățile pe care atacatorii le exploatează acum, din catalogul CISA, și cele mai noi scurgeri de date din Have I Been Pwned.",
+    "title": "Scurgeri de date și exploituri recente",
+    "intro": "Ce exploatează atacatorii acum și ce scurgeri au expus cele mai multe conturi. Ambele liste provin din surse publice și se actualizează la fiecare oră.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Vulnerabilități exploatate recent",
+      "intro": "Vulnerabilități pe care atacatorii le exploatează activ, cele mai noi primele. Acestea sunt breșele care merită reparate astăzi.",
+      "empty": "Momentan nu există exploituri noi în listă.",
+      "source": "Sursa: catalogul CISA al vulnerabilităților exploatate cunoscute"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Scurgeri de date recente",
+      "intro": "Scurgerile adăugate cel mai recent în Have I Been Pwned, cele mai noi primele.",
+      "empty": "Momentan nu există scurgeri noi în listă.",
+      "source": "Sursa: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Această listă nu este disponibilă momentan. Încercăm din nou la următoarea actualizare.",
+    "ransomware": "Folosită în campanii ransomware",
+    "kevBadge": "Exploatată activ",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# cont} few {# conturi} other {# de conturi}}"
   }
 }

@@ -445,7 +445,10 @@ export function startScan({ id, url, budgetUsd, mode = 'recon', aggressive = fal
     const phases = state.phases || 1;
     const hasRoom = state.spentUsd < state.budgetUsd * CONTINUE_BUDGET_FRACTION;
     state.goal = state.goal || DEFAULT_GOAL;
-    const g = goalStatus(state.goal, parsed && parsed.coverage);
+    // Coverage is cumulative: an agent that omits the coverage block in a later phase (as phase 1
+    // did on 2026-12-10) must not reset the goal check to 0/30 and fail a run that already met it.
+    const coverage = (parsed && parsed.coverage) || prev.coverage || null;
+    const g = goalStatus(state.goal, coverage);
     state.goalProgress = {
       routes: g.routes, injections: g.injections, adminPages: g.adminPages,
       methods: g.methods, met: g.met, unmet: g.unmet.length,
@@ -656,9 +659,28 @@ function runContinuation({ id, state, env, sessionId, eventsFile, promptText, on
   child.stderr.setEncoding('utf8');
   child.stderr.on('data', (c) => { err += c; if (err.length > 8000) err = err.slice(-8000); });
 
-  const done = () => { clearTimeout(hardStop); onDone(text, err); };
-  child.on('error', done);
-  child.on('close', done);
+  // A continuation phase is started with state.status = 'running'. The first phase gets its
+  // terminal status in startScan's close handler; without the same here the run keeps 'running'
+  // after its last phase, the worker reads status !== 'COMPLETE' and reports the whole run as
+  // PARTIAL even when the coverage goal was met. Mirror startScan exactly.
+  let exitCode = null;
+  let finished = false;
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(hardStop);
+    // a stalled call was killed by the watchdog: keep the engagement moving
+    if (state.stalled && state.status === 'running') state.status = 'COMPLETE';
+    if (state.status === 'running') {
+      state.status = exitCode === 0 ? 'COMPLETE' : 'ERROR';
+      state.endedAt = Date.now();
+      if (exitCode !== 0 && !state.error) state.error = (err.trim() || `exit code ${exitCode}`).slice(-1500);
+    }
+    save(id, state);
+    onDone(text, err);
+  };
+  child.on('error', () => { if (exitCode === null) exitCode = 1; done(); });
+  child.on('close', (code) => { if (exitCode === null) exitCode = code; done(); });
 }
 
 function handleEvent(id, state, evt, note) {

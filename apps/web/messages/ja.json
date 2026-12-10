@@ -126,7 +126,7 @@
     "pricing": "料金",
     "signIn": "ログイン",
     "start": "始める",
-    "intel": "Threat intel"
+    "intel": "脅威情報"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "{min} 以上の金額を入力してください。",
         "errorMax": "1 回のチャージの上限は {max} です。",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "テストの結果がクリーンだった場合、当社が受け取るのはパッケージごとの定額 ({keep} から) のみで、残りを残高に戻します。{review} を超える返金は、追加前に当社チームが確認します。",
         "topup": "チャージは任意です。{min}(税抜)からクレジットを追加でき、テストはそこから開始されます。各チャージは 42 日間使用でき、その後の残額は失効します。"
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. パッケージ",
       "balance": "あなたの残高: {amount} 利用可能",
       "packageNote1": "クイックスキャンはサイトをマッピングし、読み取り専用のリクエストでチェックします。Pentest はデータを変更せずにスウォーム全体を実行します。Deep テストは、明示的な同意がある場合に限り、自身が作成したオブジェクトを変更して影響を証明することもあります。価格は税抜です。VAT が適用される場合は、Stripe がチェックアウト時に加算します。",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "完了したテストは価格どおり、問題なしの結果ならパッケージごとの定額 (€50 から) です。早期に終了したテストや停止したテストは、価格を上限として作業分の料金となります。テストで使わなかった分は、そのクレジットが有効な間、残高に残ります。日付はウォレットのページに表示されます。",
       "usually": "開始後、通常 {typical}",
       "quote": "見積りを依頼",
       "fifo": "テストは先着順で処理されます。",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "何も見つからなかった場合は?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "カバー範囲が完全で、中以上の確認済み指摘がなく、高または重大の疑いもない場合、結果は問題なしと見なされます。その場合のお支払いはパッケージごとの定額 (€50 から) のみです。残りの金額はすぐに残高へ返金されます。€250 を超える場合は、当社チームの確認後に返金されます。"
       },
       "fails": {
         "q": "テストが失敗した場合は?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "どれくらい時間がかかりますか?",
-        "a": "開始後、クイックスキャンは通常 {recon}、Pentest は {pentest}、Deep テストは {deep} かかります。待っている間、ポータルにはキュー内の順番と開始予定時間帯が表示され、テスト開始時にはメールが届きます。Deep テストのレポートは、当社チームが指摘事項を確認した後にお届けします。"
+        "a": "開始後、クイックスキャンは通常 {recon}、Pentest は {pentest}、Deep テストは {deep} かかります。待っている間、ポータルにはキュー内の順番と開始予定時間帯が表示され、テスト開始時にはメールが届きます。Deep テストのレポートは、当社チームの専門家が指摘事項を確認した後にお届けします。"
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "から",
       "exVat": "税抜",
       "start": "始める",
+      "startElite": "Elite で始める",
       "quote": "見積りを依頼",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "VAT が適用される場合は、Stripe がチェックアウト時に加算します。未使用の残高は 42 日間有効です。"
     },
     "sealed": {
       "title": "レポートを読めるのはあなただけです。",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "{price} から",
     "testLabel": "{host} の{test}",
+    "cleanNote": "何も見つからなかった場合のお支払いは次の金額のみです: {fees}。残りは残高に戻ります。",
     "RECON": {
       "name": "クイックスキャン",
       "testName": "クイックスキャン",
@@ -1689,6 +1689,10 @@
         "0": "複数ドメイン",
         "1": "定期的なテスト"
       }
+    },
+    "elite": {
+      "title": "最新の Elite エージェントを試す",
+      "note": "より徹底的にテストし、タスクごとに使うトークンも多いため、料金が高くなります。"
     }
   },
   "tiers": {
@@ -1799,21 +1803,21 @@
         "title": "深刻な露出があります。このままの運用は安全ではありません。",
         "lede": "このサイトは見知らぬ人にできることが多すぎます。ログインしていない訪問者でもファイルやスタッフのパスワードを読むことができ、そこから管理者アカウントを乗っ取れます。",
         "nextTitle": "まずはここから: ダウンロードリンクをふさぐ",
-        "nextText": "見知らぬ人の 1 回のリクエストでソースコード全体が返されるため、これが最も危険な欠陥です。今日中に修正し、二重エンコードしたパスで再テストしてください。"
+        "nextText": "見知らぬ人の 1 回のリクエストでソースコード全体が返されるため、これが最も危険な欠陥です。今日中に修正し、二重エンコードしたパスでもう一度テストしてください。"
       },
       "findings": {
         "F01": {
           "title": "どのアカウントでもすべての非公開ドロップを読める",
           "seen": "通常のアカウントでログインし、リンク内の番号を変えると、他人のファイルが開きます。アプリは所有者を一切確認していません。",
           "risk": "無料アカウントを持つ見知らぬ人が、管理者のものを含むすべての非公開ドロップを読めます。ファイルに個人データが含まれていれば、GDPR に基づく報告義務のある漏えいになります。",
-          "fix": "すべてのファイルリクエストで所有者を確認し、それ以外は 403 または 404 を返してください。2 つのアカウントで互いのファイルを開こうとして再テストしてください。",
+          "fix": "すべてのファイルリクエストで所有者を確認し、それ以外は 403 または 404 を返してください。2 つのアカウントで互いのファイルを開けないか、もう一度テストしてください。",
           "where": "GET /api/files/'{id}'"
         },
         "F02": {
           "title": "匿名の訪問者がサーバー上の任意のファイルを読める",
           "seen": "ダウンロードリンクが、ドロップフォルダの外に出るパスを受け付けます。ログインなしで、1 回のリクエストにより秘密鍵ファイルとアプリケーションのソースが返されます。",
           "risk": "ソースコードにスタッフのパスワードが含まれているため、この欠陥 1 つで管理者アカウントが開いてしまいます。",
-          "fix": "パスのデコードは 1 回だけ行い、正しく解決したうえで、ドロップフォルダ内のファイルだけを提供してください。二重エンコードしたパスと通常のファイルで再テストしてください。",
+          "fix": "パスのデコードは 1 回だけ行い、正しく解決したうえで、ドロップフォルダ内のファイルだけを提供してください。二重エンコードしたパスと通常のファイルでもう一度テストしてください。",
           "where": "GET /download?file="
         },
         "F03": {
@@ -1827,7 +1831,7 @@
           "title": "制限付きフォルダが別の綴りで開いてしまう",
           "seen": "アプリはフォルダ名を単純な文字列として比較しているため、同じパスを少し違う綴りにすると通過してしまいます。ログインは不要です。",
           "risk": "安全チーム専用のファイルが公開されている一方で、拒否されるのは管理者のほうです。",
-          "fix": "アクセスチェックの前にパスを正規化し、判断に迷う場合は拒否してください。ログイン時と未ログイン時に、複数の綴りで再テストしてください。",
+          "fix": "アクセスチェックの前にパスを正規化し、判断に迷う場合は拒否してください。ログイン時と未ログイン時に、複数の綴りでもう一度テストしてください。",
           "where": "/download、内部フォルダ"
         },
         "F05": {
@@ -1859,7 +1863,7 @@
         "F09": {
           "title": "フォームにクロスサイトリクエストへの保護がない",
           "seen": "アップロードフォームに専用のトークンがなく、ログアウトは他のサイトからでも実行できる単純なリンクで動作します。",
-          "fix": "すべてのフォームにトークンを追加し、ログアウトを POST にしてください。別のサイトにコピーしたフォームで再テストしてください。",
+          "fix": "すべてのフォームにトークンを追加し、ログアウトを POST にしてください。別のサイトにコピーしたフォームでもう一度テストしてください。",
           "where": "/upload と /logout"
         },
         "F10": {
@@ -1871,7 +1875,7 @@
         "F11": {
           "title": "パスワードを無制限に推測できる",
           "seen": "アプリはログインに失敗しても速度を落とさず、停止もしないため、パスワードを際限なく推測できます。",
-          "fix": "アカウントごと、アドレスごとに試行回数を制限してください。誤ったパスワードを 10 回続けて入力して再テストしてください。",
+          "fix": "アカウントごと、アドレスごとに試行回数を制限してください。誤ったパスワードを 10 回続けて入力して、もう一度テストしてください。",
           "where": "/login"
         },
         "F12": {
@@ -1889,7 +1893,7 @@
         "F14": {
           "title": "エラーメッセージでファイルの有無がわかる",
           "seen": "ダウンロード失敗時のエラーがケースごとに異なるため、見知らぬ人にファイルやフォルダが存在するかどうかがわかってしまいます。",
-          "fix": "固定のエラーメッセージを 1 つだけ返してください。存在するファイルと存在しないファイルで再テストしてください。",
+          "fix": "固定のエラーメッセージを 1 つだけ返してください。存在するファイルと存在しないファイルでもう一度テストしてください。",
           "where": "/download"
         },
         "F15": {
@@ -2366,26 +2370,26 @@
     "foot": "hackmywebsite.ai のローカルプレビューで生成されました。実際の評価レポートはワーカーが作成して封印し、すべての検出結果の証拠を含みます。"
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "最近のデータ漏えいと脆弱性の悪用 | hackmywebsite.ai",
+    "metaDescription": "攻撃者が今まさに悪用している脆弱性(CISA のカタログより)と、Have I Been Pwned による最新のデータ漏えいをまとめています。",
+    "title": "最近のデータ漏えいと脆弱性の悪用",
+    "intro": "攻撃者が今悪用しているものと、最も多くのアカウントが流出したデータ漏えいを確認できます。どちらの一覧も公開情報をもとに、1 時間ごとに更新されます。",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "最近悪用された脆弱性",
+      "intro": "攻撃者が実際に悪用している脆弱性を新しい順に表示します。今日のうちに修正しておきたい穴です。",
+      "empty": "現在、新しい脆弱性は掲載されていません。",
+      "source": "出典: CISA の既知の悪用された脆弱性カタログ"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "最近のデータ漏えい",
+      "intro": "Have I Been Pwned に最近追加されたデータ漏えいを新しい順に表示します。",
+      "empty": "現在、新しいデータ漏えいは掲載されていません。",
+      "source": "出典: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "この一覧は現在ご利用いただけません。次回の更新時に再度取得します。",
+    "ransomware": "ランサムウェア攻撃で使用",
+    "kevBadge": "悪用を確認済み",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, other {# 件のアカウント}}"
   }
 }

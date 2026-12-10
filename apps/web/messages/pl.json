@@ -126,7 +126,7 @@
     "pricing": "Cennik",
     "signIn": "Zaloguj się",
     "start": "Zacznij",
-    "intel": "Threat intel"
+    "intel": "Zagrożenia"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Wpisz kwotę co najmniej {min}.",
         "errorMax": "Pojedyncze doładowanie może wynosić najwyżej {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Gdy test kończy się czystym wynikiem, zatrzymujemy tylko stałą kwotę za dany pakiet (od {keep}), a resztę zwracamy na Twoje saldo. Zwrot powyżej {review} przed dodaniem sprawdza nasz zespół.",
         "topup": "Doładowanie jest opcjonalne: dodaj środki od {min} bez VAT, a testy będą z nich korzystać. Każde doładowanie można wykorzystać przez 42 dni. Pozostała po tym czasie kwota wygasa."
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. Pakiet",
       "balance": "Twoje saldo: dostępne {amount}",
       "packageNote1": "Szybki skan mapuje stronę i sprawdza ją żądaniami tylko do odczytu. Pentest uruchamia pełny rój bez zmieniania danych. Test Deep może też udowodnić wpływ, zmieniając obiekty, które sam tworzy, wyłącznie za Twoją wyraźną zgodą. Ceny nie zawierają VAT; tam, gdzie obowiązuje VAT, Stripe dolicza go przy kasie.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Zakończony test kosztuje swoją cenę, czysty wynik stałą kwotę za dany pakiet (od €50). Test, który kończy się wcześniej lub który zatrzymasz, kosztuje wykonaną pracę, do wysokości ceny. To, czego test nie wykorzysta, pozostaje na saldzie tak długo, jak te środki są ważne. Strona portfela pokazuje daty.",
       "usually": "Zwykle {typical} od startu",
       "quote": "Poproś o wycenę",
       "fifo": "Testy są obsługiwane w kolejności zgłoszeń.",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "Co, jeśli nic nie zostanie znalezione?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Wynik uznajemy za czysty, gdy pokrycie było pełne, nic nie zostało potwierdzone na poziomie średnim lub wyższym i nic nie jest podejrzewane na poziomie wysokim lub krytycznym. Płacisz wtedy tylko stałą kwotę za dany pakiet (od €50): reszta ceny wraca na Twoje saldo od razu, a gdy przekracza €250, po sprawdzeniu przez nasz zespół."
       },
       "fails": {
         "q": "Co, jeśli test się nie powiedzie?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Ile to potrwa?",
-        "a": "Szybki skan po starcie trwa zwykle {recon}, Pentest {pentest}, a test Deep {deep}. Podczas oczekiwania portal pokazuje Twoje miejsce w kolejce i szacowany czas startu, a gdy test się rozpocznie, dostaniesz e-mail. Raport z testu Deep przychodzi po sprawdzeniu ustaleń przez nasz zespół."
+        "a": "Szybki skan po starcie trwa zwykle {recon}, Pentest {pentest}, a test Deep {deep}. Podczas oczekiwania portal pokazuje Twoje miejsce w kolejce i szacowany czas startu, a gdy test się rozpocznie, dostaniesz e-mail. Raport z testu Deep przychodzi po sprawdzeniu ustaleń przez eksperta z naszego zespołu."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "od",
       "exVat": "bez VAT",
       "start": "Zacznij",
+      "startElite": "Zacznij z Elite",
       "quote": "Poproś o wycenę",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Tam, gdzie obowiązuje VAT, Stripe dolicza go przy kasie. Niewykorzystane saldo jest ważne 42 dni."
     },
     "sealed": {
       "title": "Tylko Ty możesz przeczytać swój raport.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "od {price}",
     "testLabel": "{test}: {host}",
+    "cleanNote": "Jeśli nic nie znajdziemy, płacisz tylko: {fees}. Reszta wraca na Twoje saldo.",
     "RECON": {
       "name": "Szybki skan",
       "testName": "Szybki skan",
@@ -1689,6 +1689,10 @@
         "0": "Kilka domen",
         "1": "Testy okresowe"
       }
+    },
+    "elite": {
+      "title": "Wypróbuj naszych najnowszych agentów Elite",
+      "note": "Pracują dokładniej i zużywają więcej tokenów na zadanie, dlatego cena jest wyższa."
     }
   },
   "tiers": {
@@ -2366,26 +2370,26 @@
     "foot": "Wygenerowano przez lokalny podgląd hackmywebsite.ai. Prawdziwy raport z testu jest pisany i pieczętowany przez workera i zawiera dowody każdego wyniku."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Najnowsze wycieki i exploity | hackmywebsite.ai",
+    "metaDescription": "Luki, które atakujący wykorzystują w tej chwili, z katalogu CISA, oraz najnowsze wycieki danych z serwisu Have I Been Pwned.",
+    "title": "Najnowsze wycieki i exploity",
+    "intro": "Co atakujący wykorzystują w tej chwili i które wycieki ujawniły najwięcej kont. Obie listy pochodzą z publicznych źródeł i odświeżają się co godzinę.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Ostatnio wykorzystywane luki",
+      "intro": "Luki aktywnie wykorzystywane przez atakujących, od najnowszych. To dziury, które warto załatać już dziś.",
+      "empty": "Obecnie na liście nie ma nowych exploitów.",
+      "source": "Źródło: katalog CISA znanych wykorzystywanych luk"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Ostatnie wycieki danych",
+      "intro": "Wycieki ostatnio dodane do Have I Been Pwned, od najnowszych.",
+      "empty": "Obecnie na liście nie ma nowych wycieków.",
+      "source": "Źródło: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Ta lista jest teraz niedostępna. Spróbujemy ponownie przy następnym odświeżeniu.",
+    "ransomware": "Używana w kampaniach ransomware",
+    "kevBadge": "Aktywnie wykorzystywana",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# konto} few {# konta} many {# kont} other {# konta}}"
   }
 }

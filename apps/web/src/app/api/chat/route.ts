@@ -1,6 +1,6 @@
 import { getSessionUser } from "@/lib/authz";
 import { answerChat, ownTestsQuery, type ChatCustomer } from "@/lib/chat-core";
-import { chatFacts } from "@/lib/chat-facts";
+import { chatFacts, packageNames } from "@/lib/chat-facts";
 import { prisma } from "@/lib/db";
 import { packageName } from "@/lib/packages";
 
@@ -25,5 +25,5 @@ async function customer(): Promise<ChatCustomer | null> {
 }
 
 export async function POST(request: Request) {
-  return answerChat(request, { facts: chatFacts, customer });
+  return answerChat(request, { facts: chatFacts, names: packageNames, customer });
 }

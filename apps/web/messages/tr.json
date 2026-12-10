@@ -126,7 +126,7 @@
     "pricing": "Fiyatlar",
     "signIn": "Giriş yapın",
     "start": "Başlayın",
-    "intel": "Threat intel"
+    "intel": "Tehditler"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "En az {min} tutarında bir miktar girin.",
         "errorMax": "Tek bir yükleme en fazla {max} olabilir.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Bir test temiz sonuçlandığında yalnızca pakete göre sabit bir tutarı alıkoyar (en az {keep}) ve kalanını bakiyenize geri yükleriz. {review} üzerindeki bir kredi, eklenmeden önce ekibimiz tarafından kontrol edilir.",
         "topup": "Bakiye yüklemek isteğe bağlıdır: KDV hariç {min} tutarından itibaren kredi ekleyin, testler bu krediden başlar. Her yükleme 42 gün boyunca kullanılabilir. Bu sürenin sonunda kalan kısım sona erer."
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. Paket",
       "balance": "Bakiyeniz: {amount} kullanılabilir",
       "packageNote1": "Hızlı tarama siteyi haritalar ve yalnızca okuma istekleriyle kontrol eder. Pentest, veri değiştirmeden tüm ekibi çalıştırır. Deep test, yalnızca açık onayınızla, kendi oluşturduğu nesneleri değiştirerek etkiyi de kanıtlayabilir. Fiyatlara KDV dahil değildir; KDV uygulandığında Stripe bunu ödeme sırasında ekler.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Tamamlanan bir test fiyatına, temiz bir sonuç ise pakete göre sabit bir tutara (€50'den başlar) mal olur. Erken biten veya sizin durdurduğunuz bir test, fiyatı aşmamak üzere yapılan iş kadar tutar. Bir testin kullanmadığı tutar, o bakiye geçerli olduğu sürece bakiyenizde kalır. Tarihler cüzdan sayfasında gösterilir.",
       "usually": "Başladıktan sonra genellikle {typical}",
       "quote": "Teklif isteyin",
       "fifo": "Testler ilk gelen ilk başlar mantığıyla işlenir.",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "Hiçbir şey bulunmazsa ne olur?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Kapsam tamamsa, orta veya daha yüksek seviyede hiçbir şey doğrulanmadıysa ve yüksek veya kritik seviyede hiçbir şeyden şüphelenilmiyorsa sonuç temiz sayılır. Bu durumda yalnızca pakete göre sabit bir tutar ödersiniz (€50'den başlar): fiyatın geri kalanı hemen bakiyenize iade edilir, €250'den fazlaysa ekibimizin kontrolünden sonra."
       },
       "fails": {
         "q": "Test başarısız olursa ne olur?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Ne kadar sürer?",
-        "a": "Hızlı tarama başladıktan sonra genellikle {recon}, Pentest {pentest} ve Deep testi {deep} sürer. Beklerken portal sıradaki yerinizi ve tahmini bir başlangıç aralığını gösterir, testiniz başladığında da bir e-posta alırsınız. Deep testinin raporu, ekibimiz bulguları inceledikten sonra gelir."
+        "a": "Hızlı tarama başladıktan sonra genellikle {recon}, Pentest {pentest} ve Deep testi {deep} sürer. Beklerken portal sıradaki yerinizi ve tahmini bir başlangıç aralığını gösterir, testiniz başladığında da bir e-posta alırsınız. Deep testinin raporu, ekibimizden bir uzman bulguları inceledikten sonra gelir."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "başlangıç",
       "exVat": "KDV hariç",
       "start": "Başlat",
+      "startElite": "Elite ile başlat",
       "quote": "Teklif isteyin",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "KDV uygulanıyorsa Stripe bunu ödeme sırasında ekler. Kullanılmayan bakiye 42 gün geçerli kalır."
     },
     "sealed": {
       "title": "Raporunuzu yalnızca siz okuyabilirsiniz.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "başlangıç: {price}",
     "testLabel": "{host} için {test}",
+    "cleanNote": "Hiçbir şey bulamazsak yalnızca şunu ödersiniz: {fees}. Kalanı bakiyenize geri döner.",
     "RECON": {
       "name": "Hızlı tarama",
       "testName": "Hızlı tarama",
@@ -1689,6 +1689,10 @@
         "0": "Birden fazla alan adı",
         "1": "Düzenli testler"
       }
+    },
+    "elite": {
+      "title": "En yeni Elite ajanlarımızı deneyin",
+      "note": "Daha kapsamlı çalışır ve görev başına daha çok token kullanırlar, bu yüzden fiyat daha yüksektir."
     }
   },
   "tiers": {
@@ -2366,26 +2370,26 @@
     "foot": "hackmywebsite.ai yerel önizlemesi tarafından oluşturuldu. Gerçek bir değerlendirme raporu çalışan tarafından yazılır ve mühürlenir, her bulgunun kanıtını içerir."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Son veri sızıntıları ve saldırılar | hackmywebsite.ai",
+    "metaDescription": "Saldırganların şu anda istismar ettiği açıklar (CISA kataloğundan) ve Have I Been Pwned üzerindeki en yeni veri sızıntıları.",
+    "title": "Son veri sızıntıları ve saldırılar",
+    "intro": "Saldırganların şu anda neyi istismar ettiği ve hangi sızıntıların en çok hesabı açığa çıkardığı. Her iki liste de herkese açık kaynaklardan gelir ve saat başı yenilenir.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Son istismar edilen açıklar",
+      "intro": "Saldırganların etkin olarak istismar ettiği açıklar, en yeniden başlayarak. Bugün kapatmaya değer açıklar bunlardır.",
+      "empty": "Şu anda listede yeni bir açık yok.",
+      "source": "Kaynak: CISA'nın bilinen istismar edilen açıklar kataloğu"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Son veri sızıntıları",
+      "intro": "Have I Been Pwned listesine en son eklenen sızıntılar, en yeniden başlayarak.",
+      "empty": "Şu anda listede yeni bir sızıntı yok.",
+      "source": "Kaynak: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Bu liste şu anda kullanılamıyor. Bir sonraki yenilemede tekrar denenecek.",
+    "ransomware": "Fidye yazılımı saldırılarında kullanıldı",
+    "kevBadge": "Etkin olarak istismar ediliyor",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# hesap} other {# hesap}}"
   }
 }

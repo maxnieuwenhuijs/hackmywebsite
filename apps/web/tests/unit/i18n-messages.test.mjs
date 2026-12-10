@@ -1,5 +1,6 @@
 // Every locale file of messages/ may only hold keys that exist in en.json, with the same ICU
-// placeholders, and every message must parse. A key that is missing is fine: it falls back to English.
+// placeholders, and every message must parse. A key that is missing falls back to English, which is
+// fine for the staff console and the guides. The texts a customer reads are translated in every language.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -35,6 +36,23 @@ function argumentsOf(message) {
   return [...names].sort();
 }
 
+/** How many plain words a message holds. Placeholders, addresses, paths and marks are not words. */
+function wordsIn(message) {
+  let text = "";
+  const walk = (elements) => {
+    for (const el of elements) {
+      text += el.type === TYPE.literal ? el.value : " ";
+      if (el.options) for (const option of Object.values(el.options)) walk(option.value);
+      if (el.children) walk(el.children);
+    }
+  };
+  walk(parse(message, { ignoreTag: true }));
+  return text.split(/\s+/).filter((word) => /^[(“"]?\p{L}[\p{L}'’-]*[)”".,:;!?]*$/u.test(word)).length;
+}
+
+/** The staff console is English, and a guide is until it is translated. The hero line stays English everywhere. */
+const staysEnglish = (key) => /^(admin|guides)\./.test(key) || key === "meta.title";
+
 const english = flatten(read("en.json"));
 const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
 
@@ -59,5 +77,14 @@ for (const file of files.filter((f) => f !== "en.json")) {
       assert.equal(typeof message, "string", `${file}: ${key}`);
       assert.deepEqual(argumentsOf(message), argumentsOf(english.get(key)), `${file}: placeholders of ${key}`);
     }
+  });
+
+  // One or two words can be the same in both languages ("Pentest", "Meta tag"), a sentence cannot.
+  test(`${file} leaves no customer text in English`, () => {
+    const texts = flatten(read(file));
+    const left = [...english]
+      .filter(([key, message]) => !staysEnglish(key) && wordsIn(message) >= 3 && (texts.get(key) ?? message) === message)
+      .map(([key]) => key);
+    assert.deepEqual(left, []);
   });
 }

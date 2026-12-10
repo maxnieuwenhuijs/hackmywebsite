@@ -126,7 +126,7 @@
     "pricing": "Cijene",
     "signIn": "Prijava",
     "start": "Započni",
-    "intel": "Threat intel"
+    "intel": "Prijetnje"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Unesite iznos od najmanje {min}.",
         "errorMax": "Jedna uplata može iznositi najviše {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Kada se test vrati čist, zadržavamo samo fiksni iznos po paketu (od {keep}), a ostatak vraćamo na vaš saldo. Kredit iznad {review} provjerava naš tim prije nego što se doda.",
         "topup": "Uplata nije obavezna: dodajte kredit od {min}, bez PDV-a, i testovi se pokreću s njega. Svaka uplata može se koristiti 42 dana. Ono što od nje ostane nakon toga istječe."
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. Paket",
       "balance": "Vaš saldo: dostupno {amount}",
       "packageNote1": "Brzi pregled mapira stranicu i provjerava je zahtjevima samo za čitanje. Pentest pokreće cijeli roj bez mijenjanja podataka. Deep test može i dokazati utjecaj mijenjanjem objekata koje sam izradi, samo uz vašu izričitu suglasnost. Cijene su bez PDV-a; gdje se PDV primjenjuje, Stripe ga dodaje pri plaćanju.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Dovršeni test košta svoju cijenu, a čisti rezultat fiksni iznos po paketu (od €50). Test koji završi ranije ili koji zaustavite košta obavljeni rad, do iznosa cijene. Ono što test ne iskoristi ostaje na vašem saldu dok god je taj kredit valjan. Stranica novčanika prikazuje datume.",
       "usually": "Nakon pokretanja obično traje {typical}",
       "quote": "Zatražite ponudu",
       "fifo": "Testovi se obrađuju redom dolaska.",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "Što ako se ništa ne pronađe?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Rezultat se smatra čistim kada je pokrivenost bila potpuna, ništa nije potvrđeno na srednjoj ili višoj razini i ništa se ne sumnja na visokoj ili kritičnoj razini. Tada plaćate samo fiksni iznos po paketu (od €50): ostatak cijene odmah se vraća na vaš saldo ili nakon provjere našeg tima ako je riječ o više od €250."
       },
       "fails": {
         "q": "Što ako test ne uspije?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Koliko će trajati?",
-        "a": "Brzi pregled nakon pokretanja obično traje {recon}, Pentest {pentest}, a Deep test {deep}. Dok čekate, portal prikazuje vaše mjesto u redu i procijenjeno vrijeme početka, a e-poštom vas obavještavamo kada test počne. Izvješće Deep testa slijedi nakon što naš tim pregleda nalaze."
+        "a": "Brzi pregled nakon pokretanja obično traje {recon}, Pentest {pentest}, a Deep test {deep}. Dok čekate, portal prikazuje vaše mjesto u redu i procijenjeno vrijeme početka, a e-poštom vas obavještavamo kada test počne. Izvješće Deep testa slijedi nakon što stručnjak iz našeg tima pregleda nalaze."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "od",
       "exVat": "bez PDV-a",
       "start": "Započni",
+      "startElite": "Započni uz Elite",
       "quote": "Zatražite ponudu",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Gdje se PDV primjenjuje, Stripe ga dodaje pri plaćanju. Neiskorišteni saldo vrijedi 42 dana."
     },
     "sealed": {
       "title": "Samo vi možete pročitati svoje izvješće.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "od {price}",
     "testLabel": "{test} za {host}",
+    "cleanNote": "Ako ništa ne pronađemo, plaćate samo: {fees}. Ostatak se vraća na vaš saldo.",
     "RECON": {
       "name": "Brzi pregled",
       "testName": "Brzi pregled",
@@ -1689,6 +1689,10 @@
         "0": "Više domena",
         "1": "Periodični testovi"
       }
+    },
+    "elite": {
+      "title": "Isprobajte naše najnovije Elite agente",
+      "note": "Rade temeljitije i troše više tokena po zadatku, pa je cijena viša."
     }
   },
   "tiers": {
@@ -2366,26 +2370,26 @@
     "foot": "Izradio lokalni pregled hackmywebsite.ai. Pravo izvješće procjene piše i pečati radni proces, a sadrži dokaze za svaki nalaz."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Nedavna curenja podataka i napadi | hackmywebsite.ai",
+    "metaDescription": "Ranjivosti koje napadači upravo iskorištavaju, iz CISA-ina kataloga, i najnovija curenja podataka s usluge Have I Been Pwned.",
+    "title": "Nedavna curenja podataka i napadi",
+    "intro": "Što napadači upravo iskorištavaju i koja su curenja otkrila najviše računa. Oba popisa dolaze iz javnih izvora i osvježavaju se svakih sat vremena.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Nedavno iskorištene ranjivosti",
+      "intro": "Ranjivosti koje napadači aktivno iskorištavaju, od najnovijih. To su propusti koje vrijedi zakrpati još danas.",
+      "empty": "Trenutačno na popisu nema novih ranjivosti.",
+      "source": "Izvor: CISA-in katalog poznatih iskorištavanih ranjivosti"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Nedavna curenja podataka",
+      "intro": "Curenja posljednja dodana u Have I Been Pwned, od najnovijih.",
+      "empty": "Trenutačno na popisu nema novih curenja.",
+      "source": "Izvor: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Ovaj popis trenutačno nije dostupan. Pokušat ćemo ponovno pri sljedećem osvježavanju.",
+    "ransomware": "Korištena u ransomware kampanjama",
+    "kevBadge": "Aktivno se iskorištava",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# račun} few {# računa} other {# računa}}"
   }
 }

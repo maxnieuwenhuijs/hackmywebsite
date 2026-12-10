@@ -126,7 +126,7 @@
     "pricing": "Cenas",
     "signIn": "Pierakstīties",
     "start": "Sākt",
-    "intel": "Threat intel"
+    "intel": "Draudi"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Ievadiet summu vismaz {min}.",
         "errorMax": "Viens papildinājums var būt ne vairāk kā {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Ja palaišana atgriežas tīra, mēs paturam tikai fiksētu summu atkarībā no paketes (no {keep}) un atlikušo atgriežam jūsu atlikumā. Kredītu virs {review} pirms pievienošanas pārbauda mūsu komanda.",
         "topup": "Papildinājums nav obligāts: pievienojiet kredītu no {min} bez PVN, un testi sāksies no tā. Katru papildinājumu var izmantot 42 dienas. Pēc tam atlikušais zaudē derīgumu."
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. Pakete",
       "balance": "Jūsu atlikums: pieejami {amount}",
       "packageNote1": "Ātrā skenēšana kartē vietni un pārbauda to ar tikai lasīšanas pieprasījumiem. Pentest darbina pilnu spietu, nemainot datus. Deep tests var arī pierādīt ietekmi, mainot paša izveidotus objektus, tikai ar jūsu skaidru piekrišanu. Cenas norādītas bez PVN; ja piemērojams PVN, Stripe to pievieno norēķinoties.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Pabeigts tests maksā savu cenu, tīrs rezultāts fiksētu summu atkarībā no paketes (no €50). Tests, kas beidzas agri vai ko jūs apturat, maksā paveikto darbu, līdz cenai. Tas, ko tests neizmanto, paliek jūsu atlikumā tik ilgi, kamēr šis kredīts ir derīgs. Maka lapā redzami datumi.",
       "usually": "Parasti {typical} pēc sākuma",
       "quote": "Pieprasīt piedāvājumu",
       "fifo": "Testi tiek apstrādāti secībā, kādā tie ienāk.",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "Ko darīt, ja nekas netiek atrasts?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Rezultāts skaitās tīrs, ja pārklājums bija pilnīgs, nekas netika apstiprināts vidējā vai augstākā līmenī un nekas nav aizdomās augstā vai kritiskā līmenī. Tad jūs maksājat tikai fiksētu summu atkarībā no paketes (no €50): pārējā cenas daļa uzreiz tiek atgriezta jūsu atlikumā vai pēc mūsu komandas pārbaudes, ja tā ir vairāk nekā €250."
       },
       "fails": {
         "q": "Ko darīt, ja tests neizdodas?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Cik ilgi tas aizņems?",
-        "a": "Ātrā skenēšana pēc sākuma parasti aizņem {recon}, Pentest {pentest} un Deep tests {deep}. Kamēr gaidāt, portālā redzama jūsu vieta rindā un aptuvenais sākuma laiks, un jūs saņemat e-pastu, kad tests sākas. Deep testa ziņojums seko, kad mūsu komanda ir pārskatījusi atradumus."
+        "a": "Ātrā skenēšana pēc sākuma parasti aizņem {recon}, Pentest {pentest} un Deep tests {deep}. Kamēr gaidāt, portālā redzama jūsu vieta rindā un aptuvenais sākuma laiks, un jūs saņemat e-pastu, kad tests sākas. Deep testa ziņojums seko, kad mūsu komandas eksperts ir pārskatījis atradumus."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "no",
       "exVat": "bez PVN",
       "start": "Sākt",
+      "startElite": "Sākt ar Elite",
       "quote": "Pieprasīt piedāvājumu",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Ja piemērojams PVN, Stripe to pievieno norēķinoties. Neizmantotais atlikums paliek derīgs 42 dienas."
     },
     "sealed": {
       "title": "Tikai jūs varat izlasīt savu ziņojumu.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "no {price}",
     "testLabel": "{test}: {host}",
+    "cleanNote": "Ja neko neatrodam, jūs maksājat tikai: {fees}. Pārējais tiek atgriezts jūsu atlikumā.",
     "RECON": {
       "name": "Ātrā skenēšana",
       "testName": "Ātrā skenēšana",
@@ -1689,6 +1689,10 @@
         "0": "Vairāki domēni",
         "1": "Periodiski testi"
       }
+    },
+    "elite": {
+      "title": "Izmēģiniet mūsu jaunākos Elite aģentus",
+      "note": "Tie strādā pamatīgāk un katram uzdevumam izmanto vairāk tokenu, tāpēc cena ir augstāka."
     }
   },
   "tiers": {
@@ -2366,26 +2370,26 @@
     "foot": "Ģenerēts hackmywebsite.ai lokālajā priekšskatījumā. Īstu novērtējuma ziņojumu raksta un aizzīmogo darbinieks, un tajā ir pierādījumi katram atradumam."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Jaunākās datu noplūdes un uzbrukumi | hackmywebsite.ai",
+    "metaDescription": "Ievainojamības, ko uzbrucēji izmanto šobrīd, no CISA kataloga, un jaunākās datu noplūdes no Have I Been Pwned.",
+    "title": "Jaunākās datu noplūdes un uzbrukumi",
+    "intro": "Ko uzbrucēji izmanto šobrīd un kuras noplūdes atklāja visvairāk kontu. Abi saraksti nāk no publiskiem avotiem un atjaunojas katru stundu.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Nesen izmantotās ievainojamības",
+      "intro": "Ievainojamības, ko uzbrucēji aktīvi izmanto, jaunākās vispirms. Šos caurumus vērts aizlāpīt jau šodien.",
+      "empty": "Pašlaik sarakstā nav jaunu ievainojamību.",
+      "source": "Avots: CISA zināmo izmantoto ievainojamību katalogs"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Jaunākās datu noplūdes",
+      "intro": "Pēdējās Have I Been Pwned pievienotās noplūdes, jaunākās vispirms.",
+      "empty": "Pašlaik sarakstā nav jaunu noplūžu.",
+      "source": "Avots: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Šis saraksts pašlaik nav pieejams. Mēģināsim vēlreiz nākamajā atjaunināšanas reizē.",
+    "ransomware": "Izmantota izspiedējvīrusu uzbrukumos",
+    "kevBadge": "Aktīvi izmantota",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, zero {# kontu} one {# konts} other {# konti}}"
   }
 }

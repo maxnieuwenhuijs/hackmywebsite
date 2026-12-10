@@ -117,23 +117,25 @@ test("no customer text offers or names a retest, in any language", () => {
   for (const key of english.keys()) {
     assert.ok(!retired.some((r) => (r.endsWith(".") ? key.startsWith(r) : key === r)), `${key} is retired`);
   }
-  // The fixes in the sample report tell a reader to test their fix again; that is advice, not an offer.
-  // The staff console (admin.) is no customer text: it still names the free retests queued before the offer ended.
-  const notCustomerText = (key) => key.startsWith("sampleReport.") || key.startsWith("admin.");
-  for (const [key, value] of english) {
-    if (notCustomerText(key)) continue;
-    assert.doesNotMatch(String(value), /retest/i, `${key} names a retest`);
-  }
   assert.doesNotMatch(english.get("home.pricing.text"), /\{days\}/);
   assert.doesNotMatch(english.get("home.faq.cost.a"), /\{days\}/);
-  for (const [key, value] of messages("nl")) {
-    if (!notCustomerText(key)) assert.doesNotMatch(String(value), /hertest/i, `nl ${key} names a retest`);
-  }
-  for (const file of fs.readdirSync(path.join(root, "messages")).filter((f) => f.endsWith(".json"))) {
-    for (const [key, value] of messages(file.replace(/\.json$/, ""))) {
-      assert.ok(!String(value).includes("{retest,"), `${file} ${key} still selects on a retest`);
+  // The staff console (admin.) is no customer text: it still names the free retests queued before the offer ended.
+  // The sample report tells a reader to test a fix again, in those words: "retest" would read as an offer.
+  const ownWord = { hi: /रीटेस्ट/, it: /\britest/i, ja: /再テスト/, nl: /hertest/i, zh: /复测/ };
+  const files = fs.readdirSync(path.join(root, "messages")).filter((f) => f.endsWith(".json"));
+  assert.equal(files.length, 31, "every language is checked");
+  for (const file of files) {
+    const lang = file.replace(/\.json$/, "");
+    for (const [key, value] of messages(lang)) {
+      const text = String(value);
+      assert.ok(!text.includes("{retest,"), `${file} ${key} still selects on a retest`);
+      if (key.startsWith("admin.")) continue;
+      for (const word of [/\bre-?test/i, ownWord[lang]].filter(Boolean)) {
+        assert.doesNotMatch(text, word, `${file} ${key} names a retest`);
+      }
     }
   }
+  assert.doesNotMatch(source("src/lib/sample-report.ts"), /\bre-?test/i, "the sample report names no retest");
 });
 
 test("an expert from our team reviews a Deep test, in the card and in the texts around the review", () => {
@@ -141,8 +143,10 @@ test("an expert from our team reviews a Deep test, in the card and in the texts 
   assert.ok(deep.contents.includes("An expert from our team reviews every finding before the report is released to you"));
   for (const [key, value] of english) {
     assert.doesNotMatch(String(value), /a person on our team|someone (on|from) our team/i, `${key} still says a person`);
+    assert.doesNotMatch(String(value), /(?<!expert from )our team (has )?review(s|ed) (the|its|every) finding/i, `${key} names no expert`);
   }
   for (const [key, value] of messages("nl")) {
     assert.doesNotMatch(String(value), /iemand (uit|van) ons team/i, `nl ${key} still says someone`);
+    assert.doesNotMatch(String(value), /(?<!expert (uit|van) )ons team (nu )?(de|elke) bevinding/i, `nl ${key} names no expert`);
   }
 });

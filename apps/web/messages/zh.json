@@ -126,7 +126,7 @@
     "pricing": "价格",
     "signIn": "登录",
     "start": "开始",
-    "intel": "Threat intel"
+    "intel": "威胁情报"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "请输入至少 {min} 的金额。",
         "errorMax": "单次充值最多为 {max}。",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "如果测试结果干净，我们只按套餐收取固定金额（{keep} 起），其余退回您的余额。超过 {review} 的退款在入账前由我们的团队审核。",
         "topup": "充值是可选的：可从 {min}（不含增值税）起添加额度，测试从中扣款。每笔充值可使用 42 天，之后剩余部分将过期。"
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. 套餐",
       "balance": "您的余额：可用 {amount}",
       "packageNote1": "快速扫描会绘制网站地图，并用只读请求进行检查。Pentest 运行完整的智能体团队，但不更改数据。Deep 测试还可以通过更改其自行创建的对象来证明影响，但仅在您明确同意的情况下进行。价格不含增值税；如需缴纳增值税，Stripe 会在结账时加上。",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "完成的测试按其价格收费，无问题结果按套餐收取固定金额（€50 起）。提前结束或被您停止的测试按已完成的工作收费，最高不超过其价格。测试未用完的部分会在余额有效期内保留在您的余额中。钱包页面会显示相关日期。",
       "usually": "开始后通常需要 {typical}",
       "quote": "索取报价",
       "fifo": "测试按先到先得的顺序处理。",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "如果什么都没发现怎么办？",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "当覆盖范围完整、没有确认中危及以上问题、也没有疑似高危或严重问题时，结果视为无问题。此时您只需按套餐支付固定金额（€50 起）：价格的其余部分会立即退回您的余额；如果超过 €250，则在我们团队核查后退回。"
       },
       "fails": {
         "q": "如果测试失败怎么办？",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "需要多长时间？",
-        "a": "快速扫描开始后通常需要 {recon}，Pentest 需要 {pentest}，Deep 测试需要 {deep}。等待期间，门户会显示您在队列中的位置和预计开始时间段，测试开始时您会收到电子邮件。Deep 测试的报告会在我们团队审核发现后交付。"
+        "a": "快速扫描开始后通常需要 {recon}，Pentest 需要 {pentest}，Deep 测试需要 {deep}。等待期间，门户会显示您在队列中的位置和预计开始时间段，测试开始时您会收到电子邮件。Deep 测试的报告会在我们团队的一名专家审核发现后交付。"
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "起价",
       "exVat": "不含增值税",
       "start": "开始",
+      "startElite": "使用 Elite 开始",
       "quote": "索取报价",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "如需缴纳增值税，Stripe 会在结账时加上。未使用的余额有效期为 42 天。"
     },
     "sealed": {
       "title": "只有您能阅读您的报告。",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "{price} 起",
     "testLabel": "{host} 的{test}",
+    "cleanNote": "如果我们什么都没发现，您只需支付：{fees}。其余金额退回您的余额。",
     "RECON": {
       "name": "快速扫描",
       "testName": "快速扫描",
@@ -1689,6 +1689,10 @@
         "0": "多个域名",
         "1": "定期测试"
       }
+    },
+    "elite": {
+      "title": "试用我们最新的 Elite 智能体",
+      "note": "它们测试得更彻底，每项任务使用更多 token，因此价格更高。"
     }
   },
   "tiers": {
@@ -1799,21 +1803,21 @@
         "title": "严重暴露。不能按现状继续运行。",
         "lede": "该网站允许陌生人做的事情太多了。一个从未登录的访客就能读取文件和员工密码，并由此接管管理员账户。",
         "nextTitle": "从这里开始：关闭下载链接",
-        "nextText": "这是最危险的漏洞，因为陌生人只需一个请求就能拿到完整的源代码。请今天就修复，然后用双重编码的路径复测。"
+        "nextText": "这是最危险的漏洞，因为陌生人只需一个请求就能拿到完整的源代码。请今天就修复，然后用双重编码的路径再测一次。"
       },
       "findings": {
         "F01": {
           "title": "任何账户都能读取所有私密文件",
           "seen": "用普通账户登录，修改链接中的数字，就能打开别人的文件。应用从不检查文件归谁所有。",
           "risk": "拥有免费账户的陌生人可以读取所有私密文件，包括管理员的文件。如果这些文件包含个人数据，根据 GDPR 这属于需要上报的数据泄露。",
-          "fix": "对每个文件请求检查所有权，否则返回 403 或 404。用两个账户互相尝试打开对方的文件来复测。",
+          "fix": "对每个文件请求检查所有权，否则返回 403 或 404。用两个账户互相尝试打开对方的文件，再测一次。",
           "where": "GET /api/files/'{id}'"
         },
         "F02": {
           "title": "匿名访客可以读取服务器上的任何文件",
           "seen": "下载链接接受可以跳出文件夹的路径。无需登录，一个请求就能返回密钥文件和应用源代码。",
           "risk": "源代码中包含员工密码，因此仅这一个漏洞就能打开管理员账户。",
-          "fix": "只对路径解码一次，正确解析，并且只提供文件夹内的文件。用双重编码的路径和一个普通文件复测。",
+          "fix": "只对路径解码一次，正确解析，并且只提供文件夹内的文件。用双重编码的路径和一个普通文件再测一次。",
           "where": "GET /download?file="
         },
         "F03": {
@@ -1827,7 +1831,7 @@
           "title": "受限文件夹换一种写法就能打开",
           "seen": "应用以纯文本方式比较文件夹名称，因此同一路径稍作不同的写法就能通过。无需登录。",
           "risk": "本应仅供安全团队使用的文件被公开，而被拒绝访问的反而是管理员。",
-          "fix": "在访问检查前先规范化路径，有疑问时默认拒绝。用多种写法在登录和未登录状态下复测。",
+          "fix": "在访问检查前先规范化路径，有疑问时默认拒绝。用多种写法在登录和未登录状态下再测一次。",
           "where": "/download，内部文件夹"
         },
         "F05": {
@@ -1859,7 +1863,7 @@
         "F09": {
           "title": "表单没有防范跨站请求的保护",
           "seen": "上传表单没有自己的令牌，而注销通过一个普通链接完成，其他网站也可以触发。",
-          "fix": "为每个表单添加令牌，并将注销改为 POST 请求。用复制到其他网站上的表单复测。",
+          "fix": "为每个表单添加令牌，并将注销改为 POST 请求。用复制到其他网站上的表单再测一次。",
           "where": "/upload 和 /logout"
         },
         "F10": {
@@ -1871,7 +1875,7 @@
         "F11": {
           "title": "密码猜测次数不受限制",
           "seen": "失败尝试后，应用从不减慢或停止，因此可以无限次猜测密码。",
-          "fix": "按账户和按地址限制尝试次数。连续输入十次错误密码进行复测。",
+          "fix": "按账户和按地址限制尝试次数。连续输入十次错误密码，再测一次。",
           "where": "/login"
         },
         "F12": {
@@ -1889,7 +1893,7 @@
         "F14": {
           "title": "错误消息暴露了哪些文件存在",
           "seen": "下载失败后的错误消息因情况而异，这让陌生人得知某个文件或文件夹是否存在。",
-          "fix": "返回一条固定的错误消息。用一个存在的文件和一个不存在的文件复测。",
+          "fix": "返回一条固定的错误消息。用一个存在的文件和一个不存在的文件再测一次。",
           "where": "/download"
         },
         "F15": {
@@ -2366,26 +2370,26 @@
     "foot": "由 hackmywebsite.ai 本地预览生成。真实的评估报告由工作节点编写并封存，包含每项发现的证据。"
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "近期数据泄露与漏洞利用 | hackmywebsite.ai",
+    "metaDescription": "攻击者当前正在利用的漏洞（来自 CISA 目录），以及 Have I Been Pwned 收录的最新数据泄露。",
+    "title": "近期数据泄露与漏洞利用",
+    "intro": "攻击者当前正在利用什么，哪些泄露暴露的账户最多。两份列表均来自公开来源，每小时更新一次。",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "近期被利用的漏洞",
+      "intro": "攻击者正在实际利用的漏洞，最新的排在最前。这些漏洞今天就值得修补。",
+      "empty": "目前列表中没有新的漏洞。",
+      "source": "来源：CISA 已知被利用漏洞目录"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "近期数据泄露",
+      "intro": "最近添加到 Have I Been Pwned 的数据泄露，最新的排在最前。",
+      "empty": "目前列表中没有新的数据泄露。",
+      "source": "来源：Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "此列表目前无法使用。下次更新时会重试。",
+    "ransomware": "被用于勒索软件攻击",
+    "kevBadge": "正被利用",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, other {# 个账户}}"
   }
 }

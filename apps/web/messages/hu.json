@@ -126,7 +126,7 @@
     "pricing": "Árak",
     "signIn": "Bejelentkezés",
     "start": "Kezdés",
-    "intel": "Threat intel"
+    "intel": "Fenyegetések"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Adjon meg legalább {min} összeget.",
         "errorMax": "Egy feltöltés legfeljebb {max} lehet.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Ha egy futtatás tiszta eredménnyel zárul, csak a csomaghoz tartozó fix összeget tartjuk meg (legalább {keep}), a többit visszaírjuk az egyenlegére. A(z) {review} feletti jóváírást csapatunk ellenőrzi, mielőtt hozzáadjuk.",
         "topup": "A feltöltés nem kötelező: adjon hozzá egyenleget {min} összegtől, áfa nélkül, és a tesztek abból indulnak. Minden feltöltés 42 napig használható. Ami utána megmarad belőle, lejár."
       },
       "lotSource": {
@@ -872,8 +872,7 @@
       "package": "2. Csomag",
       "balance": "Az Ön egyenlege: {amount} elérhető",
       "packageNote1": "A Gyors szkennelés feltérképezi az oldalt, és csak olvasó kérésekkel ellenőrzi. A Pentest a teljes rajt futtatja adatmódosítás nélkül. A Deep teszt a hatást is bizonyíthatja az általa létrehozott objektumok módosításával, kizárólag az Ön kifejezett hozzájárulásával. Az árak áfa nélkül értendők; ahol áfa fizetendő, a Stripe a fizetéskor hozzáadja.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Egy befejezett teszt az árába kerül, tiszta eredmény esetén a csomaghoz tartozó fix összegbe (€50-tól). Egy korábban véget érő vagy Ön által leállított teszt az elvégzett munkába kerül, legfeljebb az árig. Amit egy futtatás nem használ fel, az egyenlegén marad, amíg az az egyenleg érvényes. A dátumokat a pénztárca oldal mutatja.",
       "usually": "Az indulás után általában {typical}",
       "quote": "Ajánlatkérés",
       "fifo": "A futtatások érkezési sorrendben kerülnek feldolgozásra.",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "Mi van, ha semmit sem találnak?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Egy eredmény tisztának számít, ha a lefedettség teljes volt, semmi sem igazolódott közepes vagy magasabb súlyossággal, és nincs gyanított magas vagy kritikus probléma. Ilyenkor csak a csomaghoz tartozó fix összeget fizeti (€50-tól): az ár többi részét azonnal visszaírjuk az egyenlegére, €250 felett pedig csapatunk ellenőrzése után."
       },
       "fails": {
         "q": "Mi van, ha a futtatás meghiúsul?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Mennyi ideig tart?",
-        "a": "Egy Gyors szkennelés az indulás után általában {recon}, egy Pentest {pentest}, egy Deep teszt {deep} ideig tart. Várakozás közben a portál mutatja a helyét a sorban és a várható indulási időablakot, és e-mailt kap, amikor a futtatás elindul. Egy Deep teszt jelentése azután érkezik, hogy csapatunk átnézte a megállapításokat."
+        "a": "Egy Gyors szkennelés az indulás után általában {recon}, egy Pentest {pentest}, egy Deep teszt {deep} ideig tart. Várakozás közben a portál mutatja a helyét a sorban és a várható indulási időablakot, és e-mailt kap, amikor a futtatás elindul. Egy Deep teszt jelentése azután érkezik, hogy csapatunk egyik szakértője átnézte a megállapításokat."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "már",
       "exVat": "áfa nélkül",
       "start": "Kezdés",
+      "startElite": "Kezdés Elite-tel",
       "quote": "Ajánlatkérés",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Ahol áfa fizetendő, a Stripe a fizetéskor hozzáadja. A fel nem használt egyenleg 42 napig érvényes."
     },
     "sealed": {
       "title": "A jelentését csak Ön olvashatja.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "{price}-tól",
     "testLabel": "{test}: {host}",
+    "cleanNote": "Ha semmit sem találunk, csak ennyit fizet: {fees}. A többit visszaírjuk az egyenlegére.",
     "RECON": {
       "name": "Gyors szkennelés",
       "testName": "Gyors szkennelés",
@@ -1689,6 +1689,10 @@
         "0": "Több domain",
         "1": "Rendszeres tesztek"
       }
+    },
+    "elite": {
+      "title": "Próbálja ki legújabb Elite ügynökeinket",
+      "note": "Alaposabban dolgoznak, és feladatonként több tokent használnak, ezért az ár magasabb."
     }
   },
   "tiers": {
@@ -2366,26 +2370,26 @@
     "foot": "A hackmywebsite.ai helyi előnézete készítette. Egy valódi vizsgálati jelentést a feldolgozó ír és zár le, és minden megállapításhoz tartalmazza a bizonyítékokat."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Friss adatszivárgások és támadások | hackmywebsite.ai",
+    "metaDescription": "A sérülékenységek, amelyeket a támadók éppen kihasználnak, a CISA katalógusából, és a legújabb adatszivárgások a Have I Been Pwned oldalról.",
+    "title": "Friss adatszivárgások és támadások",
+    "intro": "Mit használnak ki éppen a támadók, és mely adatszivárgások érintették a legtöbb fiókot. Mindkét lista nyilvános forrásból származik, és óránként frissül.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Nemrég kihasznált sérülékenységek",
+      "intro": "Sérülékenységek, amelyeket a támadók aktívan kihasználnak, a legújabbak elöl. Ezeket a réseket érdemes még ma befoltozni.",
+      "empty": "Jelenleg nincs új sérülékenység a listán.",
+      "source": "Forrás: a CISA katalógusa az ismert, kihasznált sérülékenységekről"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Friss adatszivárgások",
+      "intro": "A Have I Been Pwned oldalra legutóbb felvett adatszivárgások, a legújabbak elöl.",
+      "empty": "Jelenleg nincs új adatszivárgás a listán.",
+      "source": "Forrás: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Ez a lista most nem érhető el. A következő frissítéskor újra próbáljuk.",
+    "ransomware": "Zsarolóvírus-támadásokban használják",
+    "kevBadge": "Aktívan kihasználják",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# fiók} other {# fiók}}"
   }
 }

@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Vul een bedrag in van minstens {min}.",
         "errorMax": "Eén opwaardering mag hoogstens {max} zijn.",
-        "cleanText": "Wanneer een test schoon terugkomt, houden we de clean fee van het pakket (vanaf {keep}) en schrijven we de rest terug op je saldo. Een credit boven {review} wordt door ons team gecontroleerd voordat het wordt toegevoegd.",
+        "cleanText": "Wanneer een test schoon terugkomt, houden we alleen een vast bedrag per pakket (vanaf {keep}) en schrijven we de rest terug op je saldo. Een credit boven {review} wordt door ons team gecontroleerd voordat het wordt toegevoegd.",
         "topup": "Opwaarderen is optioneel: voeg tegoed toe vanaf {min}, exclusief btw, en tests starten daaruit. Elke opwaardering is 42 dagen bruikbaar. Wat er daarna van over is, vervalt."
       },
       "lotSource": {
@@ -872,7 +872,7 @@
       "package": "2. Pakket",
       "balance": "Je saldo: {amount} beschikbaar",
       "packageNote1": "De Snelle scan brengt de site in kaart en controleert hem met lezende verzoeken. De Pentest zet de volledige swarm in zonder gegevens te wijzigen. De Deep-test mag ook impact bewijzen door objecten te wijzigen die hij zelf aanmaakt, alleen met jouw uitdrukkelijke toestemming. Prijzen zijn exclusief btw; waar btw van toepassing is, telt Stripe die op bij het afrekenen.",
-      "packageNote2": "Een afgeronde test kost de prijs; een schoon resultaat houdt de clean fee van het pakket (vanaf €50). Een test die vroegtijdig eindigt of die je stopt, kost het geleverde werk, tot de prijs. Wat een test niet gebruikt, blijft op je saldo staan zolang dat krediet geldig is. De saldopagina toont de data.",
+      "packageNote2": "Een afgeronde test kost de prijs, een schoon resultaat een vast bedrag per pakket (vanaf €50). Een test die vroegtijdig eindigt of die je stopt, kost het geleverde werk, tot de prijs. Wat een test niet gebruikt, blijft op je saldo staan zolang dat krediet geldig is. De saldopagina toont de data.",
       "usually": "Meestal {typical} zodra hij start",
       "quote": "Vraag een offerte aan",
       "fifo": "Tests worden op volgorde van binnenkomst behandeld.",
@@ -884,8 +884,7 @@
       "fromBalance": "Start met {price} van je saldo",
       "pay": "Betaal {price} en start",
       "noPayments": "Betalen is op dit moment niet mogelijk. Een pakket dat je saldo dekt, kan wel starten.",
-      "followLive": "Je kunt de test live volgen. We laten het je weten zodra hij start.",
-      "cleanFee": "Schoon resultaat: we houden {fee}"
+      "followLive": "Je kunt de test live volgen. We laten het je weten zodra hij start."
     },
     "orders": {
       "all": "Alle tests",
@@ -1310,7 +1309,7 @@
       },
       "clean": {
         "q": "Wat als er niets wordt gevonden?",
-        "a": "Een resultaat telt als schoon wanneer de dekking volledig was, niets van niveau middel of hoger is bevestigd en niets van niveau hoog of kritiek wordt vermoed. Je betaalt dan alleen de clean fee van het pakket (vanaf €50): de rest van de prijs gaat meteen terug naar je saldo, of na controle door ons team wanneer het meer is dan €250."
+        "a": "Een resultaat telt als schoon wanneer de dekking volledig was, niets van niveau middel of hoger is bevestigd en niets van niveau hoog of kritiek wordt vermoed. Je betaalt dan alleen een vast bedrag per pakket (vanaf €50): de rest van de prijs gaat meteen terug naar je saldo, of na controle door ons team wanneer het meer is dan €250."
       },
       "fails": {
         "q": "Wat als de test mislukt?",
@@ -1350,7 +1349,7 @@
       },
       "duration": {
         "q": "Hoe lang duurt het?",
-        "a": "Een Snelle scan duurt meestal {recon} zodra hij start, een Pentest {pentest} en een Deep-test {deep}. Terwijl je wacht, toont het portaal je plek in de wachtrij en een verwachte starttijd, en je krijgt een e-mail als je test start. Het rapport van een Deep-test volgt zodra ons team de bevindingen heeft beoordeeld."
+        "a": "Een Snelle scan duurt meestal {recon} zodra hij start, een Pentest {pentest} en een Deep-test {deep}. Terwijl je wacht, toont het portaal je plek in de wachtrij en een verwachte starttijd, en je krijgt een e-mail als je test start. Het rapport van een Deep-test volgt zodra een expert uit ons team de bevindingen heeft beoordeeld."
       }
     },
     "severity": {
@@ -1395,9 +1394,9 @@
       "from": "vanaf",
       "exVat": "exclusief btw",
       "start": "Starten",
+      "startElite": "Starten met Elite",
       "quote": "Vraag een offerte aan",
-      "footnote": "Waar btw geldt, voegt Stripe die toe bij het afrekenen. Ongebruikt saldo blijft 42 dagen geldig. Als we niets vinden, betaal je alleen de clean fee van het pakket: vanaf €50.",
-      "cleanFee": "Schoon resultaat: we houden {fee}"
+      "footnote": "Waar btw geldt, voegt Stripe die toe bij het afrekenen. Ongebruikt saldo blijft 42 dagen geldig."
     },
     "sealed": {
       "title": "Alleen jij kunt je rapport lezen.",
@@ -1648,6 +1647,7 @@
   "packages": {
     "from": "vanaf {price}",
     "testLabel": "{test} van {host}",
+    "cleanNote": "Vinden we niets, dan betaal je alleen: {fees}. De rest komt terug op je saldo.",
     "RECON": {
       "name": "Snelle scan",
       "testName": "Snelle scan",
@@ -1689,6 +1689,10 @@
         "0": "Meerdere domeinen",
         "1": "Periodieke tests"
       }
+    },
+    "elite": {
+      "title": "Probeer onze nieuwste Elite-agents",
+      "note": "Ze werken grondiger en gebruiken meer tokens per taak, dus de prijs is hoger."
     }
   },
   "tiers": {
@@ -2178,7 +2182,7 @@
           },
           "1": {
             "q": "Hoe lang duurt een eerste test?",
-            "a": "Het instellen kost een paar minuten. Een Snelle scan duurt meestal {quickTime} zodra hij start, een Pentest {pentestTime} en een Deep-test {deepTime}. Het rapport van een Deep-test volgt zodra ons team de bevindingen heeft beoordeeld."
+            "a": "Het instellen kost een paar minuten. Een Snelle scan duurt meestal {quickTime} zodra hij start, een Pentest {pentestTime} en een Deep-test {deepTime}. Het rapport van een Deep-test volgt zodra een expert uit ons team de bevindingen heeft beoordeeld."
           },
           "2": {
             "q": "Verstoort de test mijn site?",
