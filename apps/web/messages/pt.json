@@ -1677,8 +1677,7 @@
         "0": "Tudo o que está no Pentest",
         "1": "Prova de impacto: os agentes podem alterar objetos que eles próprios criam, e revertê-los",
         "2": "Apenas com o seu consentimento explícito para testes que alteram dados",
-        "3": "Um especialista da nossa equipa revê cada conclusão antes de o relatório lhe ser entregue",
-        "4": "Com o relatório entregue, uma ligação para marcar uma chamada connosco sobre ele"
+        "3": "Com o relatório entregue, uma ligação para marcar uma chamada connosco sobre ele"
       }
     },
     "onRequest": {

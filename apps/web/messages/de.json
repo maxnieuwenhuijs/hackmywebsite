@@ -1677,8 +1677,7 @@
         "0": "Alles aus dem Pentest",
         "1": "Nachweis der Auswirkung: Die Agenten dürfen selbst angelegte Objekte verändern und setzen sie wieder zurück",
         "2": "Nur mit Ihrer ausdrücklichen Zustimmung für Tests, die Daten verändern",
-        "3": "Ein Experte aus unserem Team prüft jeden Befund, bevor der Bericht für Sie freigegeben wird",
-        "4": "Mit dem freigegebenen Bericht ein Link, um ein Gespräch mit uns darüber zu planen"
+        "3": "Mit dem freigegebenen Bericht ein Link, um ein Gespräch mit uns darüber zu planen"
       }
     },
     "onRequest": {

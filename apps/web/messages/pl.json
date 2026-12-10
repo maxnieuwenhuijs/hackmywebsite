@@ -1677,8 +1677,7 @@
         "0": "Wszystko, co zawiera Pentest",
         "1": "Dowód wpływu: agenci mogą zmieniać obiekty, które sami utworzyli, i przywracać je",
         "2": "Tylko za Twoją wyraźną zgodą na testy zmieniające dane",
-        "3": "Ekspert z naszego zespołu sprawdza każde ustalenie, zanim raport zostanie Ci udostępniony",
-        "4": "Wraz z udostępnionym raportem link do umówienia rozmowy z nami na jego temat"
+        "3": "Wraz z udostępnionym raportem link do umówienia rozmowy z nami na jego temat"
       }
     },
     "onRequest": {

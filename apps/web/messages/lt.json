@@ -1677,8 +1677,7 @@
         "0": "Viskas, kas įeina į Pentest",
         "1": "Poveikio įrodymas: agentai gali keisti pačių sukurtus objektus ir atkurti jų pradinę būseną",
         "2": "Tik su jūsų aiškiu sutikimu testams, kurie keičia duomenis",
-        "3": "Mūsų komandos ekspertas peržiūri kiekvieną radinį prieš išleidžiant jums ataskaitą",
-        "4": "Kartu su išleista ataskaita: nuoroda pokalbiui su mumis apie ją suplanuoti"
+        "3": "Kartu su išleista ataskaita: nuoroda pokalbiui su mumis apie ją suplanuoti"
       }
     },
     "onRequest": {

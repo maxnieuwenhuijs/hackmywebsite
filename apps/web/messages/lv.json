@@ -1677,8 +1677,7 @@
         "0": "Viss, kas ietilpst Pentest",
         "1": "Ietekmes pierādījums: aģenti drīkst mainīt pašu izveidotus objektus un atjaunot tos",
         "2": "Tikai ar jūsu skaidru piekrišanu testiem, kas maina datus",
-        "3": "Mūsu komandas eksperts pārskata katru atradumu, pirms ziņojums tiek jums izsniegts",
-        "4": "Kopā ar izsniegto ziņojumu: saite, lai ieplānotu sarunu ar mums par to"
+        "3": "Kopā ar izsniegto ziņojumu: saite, lai ieplānotu sarunu ar mums par to"
       }
     },
     "onRequest": {
