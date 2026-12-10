@@ -22,7 +22,7 @@ Read the wider architecture:
 - Tailwind CSS v4
 - Prisma 7.5 with the MariaDB driver adapter
 - MariaDB 11 locally and in the Compose stack (MySQL 8 compatible schema)
-- Auth.js v5 with the Prisma adapter: magic links, JWT sessions
+- Auth.js v5 with the Prisma adapter: magic links and codes by mail, JWT sessions
 - Resend for every mail the app sends
 - Stripe Checkout (hosted by Stripe) and a signed webhook
 - `node:test` and Playwright for the tests
@@ -82,7 +82,7 @@ Every switch is read through `devFlag()` in `src/lib/dev-flags.ts` and works on 
 
 ## Customer flow
 
-1. **Sign in.** The customer enters an address on `/login` and gets a link by mail. The link is sent by the app's own sender (`src/lib/email-sender.ts`), is valid for 30 minutes and works once. It opens `/login/confirm`, which names the account. The session starts only when the button there is pressed, so a mail scanner that fetches the link does not use it up. The first sign-in creates the account and its wallet.
+1. **Sign in.** The customer enters an address on `/login` and gets a mail with a link and a six-digit code, sent by the app's own sender (`src/lib/email-sender.ts`). Both are valid for 30 minutes and work once: using one ends the other. The link opens `/login/confirm`, which names the account. The session starts only when the button there is pressed, so a mail scanner that fetches the link does not use it up. The code is typed on `/login` instead, in the browser that asked for the mail (`src/lib/sign-in-code.ts`). Five wrong codes stop the code for 15 minutes, never the link. The first sign-in creates the account and its wallet.
 2. **Verify a domain.** One of five methods proves control of the host. A verification is valid for 90 days.
 3. **Set a report passphrase** on `/report-key`. The browser makes the key pair and locks the private half with the passphrase.
 4. **Choose a package.** On `/assessments/new` the customer chooses a verified domain and one of three packages, and accepts the authorization statement. When the available balance covers the price, the button reads "Start with €990 from your balance" and the test is queued at once. Otherwise it reads "Pay €990 and start": a Stripe Checkout for exactly that price, whose line names the test, and the payment queues the test exactly once (see Packages and payment). Either way the price is held on the balance while the test is open.
@@ -91,7 +91,7 @@ Every switch is read through `devFlag()` in `src/lib/dev-flags.ts` and works on 
 7. **Follow the run.** The customer gets a mail and a notification when the run starts and at each briefing: one, two or three, depending on the package.
 8. **Open the report.** The final report is sealed to the customer's key. A 48-hour code and a link arrive by mail. The browser decrypts the report with the passphrase. The report of a Deep test is released first, after a member of staff has reviewed its findings, and then comes with a link to plan a call about it (see Expert review of a Deep test).
 
-Sessions are signed cookies (JWT) that are checked against the account on every request. A session ends 14 days after the sign-in. Signing out ends every session of the account, on every device (`User.sessionsValidFrom`, `src/auth.ts`). Sign-in mail is limited to 3 links per address in 15 minutes and 10 per day, and to 10 requests per network address in 10 minutes.
+Sessions are signed cookies (JWT) that are checked on every request, against the account and against the row of that sign-in (`Session`, `src/lib/sessions.ts`). A customer is signed out after 60 minutes without activity and 24 hours after the sign-in at the latest, staff after 30 minutes and 12 hours (`src/lib/session-core.ts`). Opening a page, sending a form, typing and scrolling are activity; what an open page fetches by itself is not. The login page says why somebody was signed out. Signing out ends every session of the account, on every device (`User.sessionsValidFrom`, `src/auth.ts`). Sign-in mail is limited to 3 links per address in 15 minutes and 10 per day, and to 10 requests per network address in 10 minutes. A network address may try 20 codes in 10 minutes.
 
 ### Packages and payment
 
@@ -196,7 +196,7 @@ The internal cost and the multiplier are never shown to a customer.
 
 ## Mail
 
-Every mail goes through `src/lib/email-sender.ts`, in one house template: `queueEmail()` for everything except the sign-in link, which `sendSignInEmail()` sends at once. The outbox (`EmailOutbox`) gives each queued mail five attempts, with waits of 1, 5, 15 and 60 minutes. A mail with an expiry is never sent late. A newer mail with the same dedupe key replaces an older unsent one. The body is removed as soon as the mail has left. The sign-in link is tried once and never stored.
+Every mail goes through `src/lib/email-sender.ts`, in one house template: `queueEmail()` for everything except the sign-in mail, which `sendSignInEmail()` sends at once. The outbox (`EmailOutbox`) gives each queued mail five attempts, with waits of 1, 5, 15 and 60 minutes. A mail with an expiry is never sent late. A newer mail with the same dedupe key replaces an older unsent one. The body is removed as soon as the mail has left. The sign-in mail is tried once, and its link and code are never stored.
 
 Resend reports bounces, complaints and late failures to `POST /api/webhooks/resend` (signed with `RESEND_WEBHOOK_SECRET`). A hard bounce or a complaint puts the address on the suppression list (`EmailSuppression`), and the customer who caused the mail gets a notice in the portal.
 

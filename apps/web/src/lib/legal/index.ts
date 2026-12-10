@@ -44,8 +44,8 @@ export const LEGAL_DOCS: LegalDoc[] = [
   { slug: "testing-authorisation", icon: "verified_user", ...agreement },
   { slug: "acceptable-use", icon: "rule", ...agreement },
   { slug: "data-processing", icon: "handshake", ...agreement },
-  { slug: "privacy", icon: "shield_person", version: "1.0", effective: "2026-12-10", agreement: false },
-  { slug: "cookies", icon: "cookie", version: "1.0", effective: "2026-12-10", agreement: false },
+  { slug: "privacy", icon: "shield_person", version: "1.1", effective: "2026-12-10", agreement: false },
+  { slug: "cookies", icon: "cookie", version: "1.1", effective: "2026-12-10", agreement: false },
   { slug: "disclaimer", icon: "info", version: "1.0", effective: "2026-12-10", agreement: false },
 ];
 

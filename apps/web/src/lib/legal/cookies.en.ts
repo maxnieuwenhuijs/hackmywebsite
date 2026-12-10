@@ -28,10 +28,11 @@ export const cookiesEn: LegalText = {
           table: {
             head: ["Cookie", "What it is for", "How long"],
             rows: [
-              ["authjs.session-token", "Keeps you signed in to the portal. Scripts in the page cannot read this cookie.", "14 days at most, or until you sign out"],
+              ["authjs.session-token", "Keeps you signed in to the portal. Scripts in the page cannot read this cookie.", "24 hours at most, or until you sign out"],
               ["authjs.csrf-token", "Protects forms against requests that do not come from you.", "Until you close the browser"],
               ["authjs.callback-url", "Remembers which page to return to after you sign in.", "Until you close the browser"],
-              ["hmw_signin_to", "Remembers the email address we sent your sign-in link to, so the sign-in page can show it.", "15 minutes"],
+              ["hmw_signin_to", "Remembers the email address we sent your sign-in mail to, so the sign-in page can show it and check your code.", "30 minutes"],
+              ["hmw_signin", "Recognises the browser in which you asked for the sign-in mail, so the code in that mail works only there.", "30 minutes"],
               ["hmw-locale", "Remembers the language you chose in the language picker.", "1 year"],
             ],
           },

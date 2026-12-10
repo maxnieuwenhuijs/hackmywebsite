@@ -279,7 +279,7 @@ demo@hackmywebsite.test
 
 `ALLOW_DEV_LOGIN` must be `1`. Never enable it in production. On a deployment that is not local the app ignores it, and every other development switch, whatever the environment says.
 
-Production uses Auth.js magic links with Resend. The link is valid for 30 minutes, works once and opens `/login/confirm`. The session starts when the button on that page is pressed. Signing out ends every session of the account.
+Production uses Auth.js magic links with Resend. The link is valid for 30 minutes, works once and opens `/login/confirm`. The session starts when the button on that page is pressed. The same mail carries a six-digit code to type on `/login` instead. A customer is signed out after 60 minutes without activity and after 24 hours at the latest, staff after 30 minutes and 12 hours. Signing out ends every session of the account.
 
 ## 7. Customer flow
 
