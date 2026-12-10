@@ -1,9 +1,9 @@
 # Full go-live: what is ready, what is missing, and the order
 
-Status: **2026-12-10, prepared, not deployed.** The owner asked to go fully live: portal, real worker
-and payments. This file records the state, the hard blockers, and the exact steps once the missing
-access and values are supplied. The preview runbook is
-[`deepseek/GO-LIVE-SERVER.md`](deepseek/GO-LIVE-SERVER.md) and the app contract is
+Status: **2026-12-10: the worker runs on the server and is registered; the portal still runs the
+previous build; the first real run is the next step.** The owner asked to go fully live: portal,
+real worker and payments. This file records the state, what is still missing, and the order. The
+preview runbook is [`deepseek/GO-LIVE-SERVER.md`](deepseek/GO-LIVE-SERVER.md) and the app contract is
 [`../deploy/README.md`](../deploy/README.md); where they say "preview, no payments, no worker", this
 file is the paid-launch variant.
 
@@ -11,7 +11,19 @@ file is the paid-launch variant.
 
 - [x] Portal code, legal pages and the order-to-legal tie-up: branch `claude/homepage-landing-portal-01d8b2`
       merged into `main` (merge commit `345f11c`), together with the two commits of 2026-12-10
-      (`5661de2` clean fee, `843009c` real worker adapter).
+      (`5661de2` clean fee, `843009c` real worker adapter). The guides/language-address line from
+      origin was merged on top and pushed (`1abbe22`).
+- [x] **The worker host is set up and running (2026-12-10, 11:45 UTC).** On the LeaseWeb server
+      (`s146123`, Ubuntu 24.04, user `hmw`) the checkout is at `1abbe22` and Node `24.24.0`, the DSH
+      CLI (`0.2.2-rc.1`, headless profile on the DeepSeek default), nuclei `v3.11.1` with 14,727
+      templates are installed under `~/`. The worker runs from a tmux session `hmw-worker` with a
+      restart loop (`~/run-worker.sh`, log `~/hmw-worker.log`), is registered in the portal database
+      as `leaseweb-worker` with its source address `5.79.121.17/32` in an ACTIVE egress pool, and
+      answers `POST /api/worker/claim` with `200 {"run":null}`. Its heartbeat (`Worker.lastSeenAt`)
+      updates every few seconds.
+      Still open on the host: the systemd unit is installed but not enabled and Chromium is not
+      installed, both because `sudo` needs a password on this host; the userland setup bridges that
+      for HTTP scans and the HTML report.
 - [x] Real scan adapter in the worker: `worker/scan-adapter.mjs` (single agent via `runner.mjs`, or the
       ten-lane swarm via `swarm.mjs` with `HMW_SCAN_ENGINE=swarm`), `worker/report-pipeline.mjs`
       (gated report, fails closed), wired in `worker/worker.mjs`.
