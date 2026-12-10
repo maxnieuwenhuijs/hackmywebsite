@@ -46,3 +46,6 @@ apps/web/public/agent101-report.*
 
 # Request logs the scan agents append to while a run is active (sandbox-writable location)
 .scan-logs/
+
+# Python bytecode the mitmproxy addon writes on first import
+__pycache__/
