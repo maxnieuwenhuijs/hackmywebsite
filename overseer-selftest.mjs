@@ -438,7 +438,7 @@ check('capacityFor(20) raises concurrency and the agent budget',
   cap20.maxConcurrent >= 7 && cap20.agentCap >= 40,
   JSON.stringify(cap20));
 check('capacityFor(500) hits the hard caps',
-  cap500.maxConcurrent === 10 && cap500.agentCap === 64,
+  cap500.maxConcurrent === 10 && cap500.agentCap === 256 && cap500.maxRounds === 32,
   JSON.stringify(cap500));
 check('capacityFor(5) keeps the floors',
   cap5.maxConcurrent >= 4 && cap5.agentCap >= 16 && cap5.maxConcurrent <= 10,
@@ -537,7 +537,7 @@ const wiringChecks = {
   'roster tier, dynamic weights and active count persisted': swarmSource.includes('state.rosterTier = rosterTier;')
     && swarmSource.includes('state.rosterWeights = rosterWeights;')
     && swarmSource.includes('state.activeRoles = exploreRoles.length;'),
-  'capacity raised to 10 concurrent / 64 agents': swarmSource.includes('const MAX_CONCURRENT = 10;') && swarmSource.includes('const MAX_AGENTS = 64;'),
+  'capacity raised to 10 concurrent / 256 agents': swarmSource.includes('const MAX_CONCURRENT = 10;') && swarmSource.includes('const MAX_AGENTS = 256;'),
 };
 const wiringFailures = Object.entries(wiringChecks).filter(([, ok]) => !ok).map(([name]) => name);
 for (const [name, ok] of Object.entries(wiringChecks)) check(`swarm wiring: ${name}`, ok);

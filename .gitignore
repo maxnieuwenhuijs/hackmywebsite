@@ -43,3 +43,6 @@ Thumbs.db
 
 # Generated customer/scan reports
 apps/web/public/agent101-report.*
+
+# Request logs the scan agents append to while a run is active (sandbox-writable location)
+.scan-logs/

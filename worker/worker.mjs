@@ -41,6 +41,13 @@ const VERSION = "worker-service-0.5";
 // all live relative to it (the folder is deployed as a checkout, not as two loose files).
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 
+// Where the scan agents append their request log. It must live inside this repository: the agents
+// run in the DSH sandbox, whose writable workspace is the repo, so a log file under HMW_RUNS_DIR
+// (/var/lib/hmw/worker-runs) is refused with EACCES and probe.mjs then writes nothing at all.
+// That is why every real run so far uploaded a request log with 0 rows.
+const REQUEST_LOG_ROOT = path.join(REPO_ROOT, ".scan-logs");
+const requestLogFileFor = (runId) => path.join(REQUEST_LOG_ROOT, String(runId), "requests.jsonl");
+
 /**
  * Which scan runs. `swarm` (the default) is the real DSH scan through the adapter; `mock` is the
  * old hard-coded scan that sends no traffic, kept for local demos and for a portal test without
@@ -228,10 +235,10 @@ function reportLangFor(run) {
  * file that matches the model actually used, and the request-log file `probe.mjs` appends to.
  * Values already set by the operator win.
  */
-function prepareScanEnv(runDir, run) {
+function prepareScanEnv(run) {
   process.env.DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), ".dsh");
   process.env.DSH_PRICING_FILE = process.env.DSH_PRICING_FILE || path.join(REPO_ROOT, "pricing.deepseek.json");
-  process.env.HMW_REQUEST_LOG = path.join(runDir, "requests.jsonl");
+  process.env.HMW_REQUEST_LOG = requestLogFileFor(run.id);
   process.env.HMW_RUN_ID = run.id;
   process.env.HMW_SCANNER_USER_AGENT = SCANNER_USER_AGENT;
 }
@@ -268,7 +275,7 @@ async function processRun(claim) {
   const state = { stop: null, gone: false, wrapUp: false, internalCostCents: 0 };
   let seq = claim.nextEventSeq || 1;
   // Every request to the target goes through this helper: one JSONL row per request in the run directory.
-  const requests = createRequestLog({ runId: run.id, userAgent: SCANNER_USER_AGENT, file: path.join(runDir, "requests.jsonl") });
+  const requests = createRequestLog({ runId: run.id, userAgent: SCANNER_USER_AGENT, file: requestLogFileFor(run.id) });
 
   /** Whatever the portal answers, it may carry a stop order or the news that the budget is used up. */
   function read(answer) {
@@ -358,7 +365,8 @@ async function processRun(claim) {
       if (SCAN_ADAPTER === "mock") {
         result = await runScan({ run, claim, signal: abort.signal, state, note, report, userAgent: SCANNER_USER_AGENT, http: requests });
       } else {
-        prepareScanEnv(runDir, run);
+        await fs.mkdir(path.dirname(requestLogFileFor(run.id)), { recursive: true }).catch(() => undefined);
+        prepareScanEnv(run);
         log("scan adapter", { run: run.id, adapter: SCAN_ADAPTER, engine: SCAN_ENGINE, lang: reportLangFor(run), mode: run.mode, premium: run.premium });
         if (run.premium) log("premium run", { run: run.id, requestedModel: run.requestedModel ?? null });
         result = await runSwarmScan({ run, signal: abort.signal, state, note, report, log, loadRunner: loadScanEngine });
@@ -445,6 +453,7 @@ async function processRun(claim) {
     // The real scan's artifacts (evidence, dossier, verification) are not kept on the worker:
     // they go to the customer sealed, or they stay for staff review through the portal.
     if (scanDir) await fs.rm(scanDir, { recursive: true, force: true }).catch(() => undefined);
+    await fs.rm(path.dirname(requestLogFileFor(run.id)), { recursive: true, force: true }).catch(() => undefined);
     await fs.rm(runDir, { recursive: true, force: true }).catch(() => undefined);
   }
 }
