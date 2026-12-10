@@ -5,7 +5,8 @@ key exists there. The other files start as English copies; translate them in pla
 
 A key that is missing in a locale file falls back to English, so a half-done file never breaks a
 page. Never add a key that is not in `en.json`: `tests/unit/i18n-messages.test.mjs` refuses it,
-and it also checks that every translation has exactly the placeholders of the English text.
+and it also checks that every translation has exactly the placeholders of the English text. It
+fails too while a customer text (anything but `admin.*` and `guides.*`) is still in English.
 
 The staff console (`/admin`, and the staff second-factor pages under `/login/two-factor`) is in
 `admin.*`, in `en.json` and `nl.json` only. The other files do not carry it, so staff who chose

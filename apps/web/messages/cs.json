@@ -126,7 +126,7 @@
     "pricing": "Ceník",
     "signIn": "Přihlásit se",
     "start": "Začít",
-    "intel": "Threat intel"
+    "intel": "Hrozby"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Zadejte částku alespoň {min}.",
         "errorMax": "Jedno dobití může být nejvýše {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Když test skončí s čistým výsledkem, ponecháme si jen pevnou částku podle balíčku (od {keep}) a zbytek vrátíme na váš zůstatek. Kredit nad {review} před připsáním zkontroluje náš tým.",
         "topup": "Dobití je volitelné: přidejte kredit od {min} bez DPH a testy se z něj spouštějí. Každé dobití lze využít 42 dní. Co z něj potom zbude, propadne."
       },
       "lotSource": {
@@ -871,8 +871,7 @@
       "package": "2. Balíček",
       "balance": "Váš zůstatek: k dispozici {amount}",
       "packageNote1": "Rychlý sken zmapuje web a zkontroluje ho čtecími požadavky. Pentest spustí celý roj bez změny dat. Test Deep smí navíc prokázat dopad změnou objektů, které sám vytvoří, jen s vaším výslovným souhlasem. Ceny jsou bez DPH; kde se DPH uplatňuje, připočte ji Stripe při platbě.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Dokončený test stojí svou cenu, čistý výsledek pevnou částku podle balíčku (od €50). Test, který skončí předčasně nebo který zastavíte, stojí odvedenou práci, nejvýše však cenu. Co test nevyužije, zůstane na vašem zůstatku, dokud je kredit platný. Data najdete na stránce peněženky.",
       "usually": "Po spuštění obvykle {typical}",
       "quote": "Požádat o nabídku",
       "fifo": "Testy se zpracovávají v pořadí příchodu.",
@@ -1309,7 +1308,7 @@
       },
       "clean": {
         "q": "Co když se nic nenajde?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Výsledek je čistý, když bylo pokrytí úplné, nic nebylo potvrzeno se střední nebo vyšší závažností a nic není podezřelé s vysokou nebo kritickou závažností. Pak zaplatíte jen pevnou částku podle balíčku (od €50): zbytek ceny se vám hned vrátí na zůstatek, nebo po kontrole naším týmem, pokud jde o víc než €250."
       },
       "fails": {
         "q": "Co když test selže?",
@@ -1394,9 +1393,9 @@
       "from": "od",
       "exVat": "bez DPH",
       "start": "Začít",
+      "startElite": "Začít s Elite",
       "quote": "Požádat o nabídku",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Kde se DPH uplatňuje, připočte ji Stripe při platbě. Nevyužitý zůstatek platí 42 dnů."
     },
     "sealed": {
       "title": "Vaši zprávu můžete číst jen vy.",
@@ -1634,6 +1633,7 @@
   "packages": {
     "from": "od {price}",
     "testLabel": "{test}: {host}",
+    "cleanNote": "Pokud nic nenajdeme, zaplatíte jen: {fees}. Zbytek se vám vrátí na zůstatek.",
     "RECON": {
       "name": "Rychlý sken",
       "testName": "Rychlý sken",
@@ -1675,6 +1675,10 @@
         "0": "Více domén",
         "1": "Pravidelné testy"
       }
+    },
+    "elite": {
+      "title": "Vyzkoušejte naše nejnovější agenty Elite",
+      "note": "Pracují důkladněji a na každý úkol spotřebují víc tokenů, proto je cena vyšší."
     }
   },
   "tiers": {
@@ -2351,26 +2355,26 @@
     "foot": "Vygenerováno lokálním náhledem hackmywebsite.ai. Skutečnou zprávu z testu píše a pečetí worker a obsahuje důkazy ke každému nálezu."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Nedávné úniky dat a exploity | hackmywebsite.ai",
+    "metaDescription": "Zranitelnosti, které útočníci právě zneužívají, z katalogu CISA, a nejnovější úniky dat z Have I Been Pwned.",
+    "title": "Nedávné úniky dat a exploity",
+    "intro": "Co útočníci právě zneužívají a které úniky odhalily nejvíc účtů. Oba seznamy pocházejí z veřejných zdrojů a obnovují se každou hodinu.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Nedávno zneužité zranitelnosti",
+      "intro": "Zranitelnosti, které útočníci aktivně zneužívají, od nejnovějších. Právě tyto díry má smysl opravit ještě dnes.",
+      "empty": "V seznamu teď nejsou žádné nové exploity.",
+      "source": "Zdroj: katalog známých zneužívaných zranitelností CISA"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Nedávné úniky dat",
+      "intro": "Úniky naposledy přidané do Have I Been Pwned, od nejnovějších.",
+      "empty": "V seznamu teď nejsou žádné nové úniky.",
+      "source": "Zdroj: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Tento seznam teď není dostupný. Zkusíme to znovu při příští aktualizaci.",
+    "ransomware": "Zneužito v ransomwarových kampaních",
+    "kevBadge": "Aktivně zneužíváno",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# účet} few {# účty} many {# účtu} other {# účtů}}"
   }
 }

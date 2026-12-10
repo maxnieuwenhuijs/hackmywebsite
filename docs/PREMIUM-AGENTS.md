@@ -5,8 +5,9 @@ model through to the worker.
 
 ## What it does
 
-- On `/assessments/new`, under the package cards, there is one checkbox: **“Try our latest agents
-  Elite”**. It applies to whichever package is selected.
+- On `/assessments/new`, under the package cards, there is one checkbox: **“Try our latest Elite
+  agents”** (`packages.elite` in the message files). It applies to whichever package is selected. The
+  homepage has the same checkbox above its price cards.
 - The customer sees a short explanation that Elite agents work more thoroughly and use more tokens per
   task, so the price is higher. No token counts or provider costs are shown.
 - Prices when Elite is ticked (excluding VAT):

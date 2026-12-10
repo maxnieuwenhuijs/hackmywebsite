@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION, DEEP_AUTHORIZATION, STANDARD_AUTHORIZATION } from "@/lib/authorization";
 import { AGREEMENT_DOCS, legalText } from "@/lib/legal";
-import { ON_REQUEST, PACKAGES, PREMIUM_NOTE, formatPrice } from "@/lib/packages";
+import { ON_REQUEST, PACKAGES } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import type { PackageTier } from "@/lib/packages";
 import { getI18n } from "@/i18n/server";
@@ -87,6 +87,9 @@ export default async function NewAssessmentPage({
   const error = params.error && !(underReview && params.error === "hold") ? (ERROR_KEYS.has(params.error) ? t(`errors.${params.error}`) : t("errors.generic")) : null;
   const waiting = queue.line.length + queue.working.length;
   const support = supportEmail();
+  // What each package costs when nothing is found, for the note under the packages.
+  const cleanNote = (fees: Record<PackageTier, number>) =>
+    tAll("packages.cleanNote", { fees: PACKAGES.map(({ tier }) => `${tAll(`packages.${tier}.name`)} ${priceText(f, fees[tier])}`).join(" · ") });
   const quoteHref = `mailto:${support}?subject=${encodeURIComponent(ON_REQUEST.mailSubject)}`;
 
   return (
@@ -203,11 +206,16 @@ export default async function NewAssessmentPage({
                     <input type="radio" name="tier" value={entry.tier} required defaultChecked={entry.tier === "PENTEST"} className={RADIO_CLASS[entry.tier]} />
                     <span className="mt-2 flex items-baseline justify-between gap-2">
                       <span className="text-sm font-semibold text-slate-900">{tAll(`packages.${entry.tier}.name`)}</span>
-                      <span className="font-mono text-sm text-slate-900" data-price={entry.priceCents}>
-                        {priceLabelText(tAll, f, entry)}
+                      <span className="font-mono text-sm text-slate-900">
+                        <span className="group-has-[.elite-check:checked]:hidden" data-price={entry.priceCents}>
+                          {priceLabelText(tAll, f, entry)}
+                        </span>
+                        <span className="hidden group-has-[.elite-check:checked]:inline" data-elite-price={entry.premium?.priceCents}>
+                          {priceLabelText(tAll, f, { priceCents: entry.premium?.priceCents ?? entry.priceCents, fromPrice: entry.fromPrice })}
+                        </span>
+                        <span className="text-slate-400">*</span>
                       </span>
                     </span>
-                    <span className="mt-1 block text-[11px] text-slate-500" data-clean-fee={CLEAN_FEE_CENTS[entry.tier]}>{t("cleanFee", { fee: f.eur(CLEAN_FEE_CENTS[entry.tier]) })}</span>
                     <span className="mt-2 block text-xs leading-5 text-slate-500">{tAll(`packages.${entry.tier}.summary`)}</span>
                     <ul className="mt-3 space-y-1.5">
                       {entry.contents.map((_, index) => tAll(`packages.${entry.tier}.contents.${index}`)).map((item) => (
@@ -245,21 +253,8 @@ export default async function NewAssessmentPage({
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
                 <input name="premium" type="checkbox" value="on" defaultChecked={params.premium === "1"} className="elite-check mt-1" />
                 <span>
-                  <span className="font-semibold text-slate-900">Try our latest agents Elite</span>
-                  <span className="mt-1 block text-xs leading-5 text-slate-600">{PREMIUM_NOTE}</span>
-                  <span className="mt-1 block text-xs leading-5 text-slate-600">
-                    Elite prices:{" "}
-                    <span className="font-mono">
-                      {PACKAGES.filter((entry) => entry.premium)
-                        .map((entry) => `${entry.name} ${formatPrice(entry.premium!.priceCents)}`)
-                        .join(" · ")}
-                    </span>{" "}
-                    (excl. VAT). Tick this box and the package you start is the Elite variant at that price.
-                  </span>
-                  <span className="mt-1 block text-xs leading-5 text-slate-600">
-                    If Elite finds nothing, we keep{" "}
-                    {PACKAGES.filter((entry) => entry.premium).map((entry) => `${entry.name} ${f.eur(ELITE_CLEAN_FEE_CENTS[entry.tier])}`).join(" · ")}.
-                  </span>
+                  <span className="font-semibold text-slate-900">{tAll("packages.elite.title")}</span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-600">{tAll("packages.elite.note")}</span>
                 </span>
               </label>
             </div>
@@ -272,6 +267,10 @@ export default async function NewAssessmentPage({
               <p className="mt-2">{t("packageNote1")}</p>
               <p className="mt-2">{t("packageNote2")}</p>
             </MoreInfo>
+            <p className="mt-4 text-[11px] leading-4 text-slate-500" data-clean-note>
+              <span className="group-has-[.elite-check:checked]:hidden">* {cleanNote(CLEAN_FEE_CENTS)}</span>
+              <span className="hidden group-has-[.elite-check:checked]:inline">* {cleanNote(ELITE_CLEAN_FEE_CENTS)}</span>
+            </p>
           </section>
 
           <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">

@@ -126,7 +126,7 @@
     "pricing": "价格",
     "signIn": "登录",
     "start": "开始",
-    "intel": "Threat intel"
+    "intel": "威胁情报"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "请输入至少 {min} 的金额。",
         "errorMax": "单次充值最多为 {max}。",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "如果测试结果干净，我们只按套餐收取固定金额（{keep} 起），其余退回您的余额。超过 {review} 的退款在入账前由我们的团队审核。",
         "topup": "充值是可选的：可从 {min}（不含增值税）起添加额度，测试从中扣款。每笔充值可使用 42 天，之后剩余部分将过期。"
       },
       "lotSource": {
@@ -871,8 +871,7 @@
       "package": "2. 套餐",
       "balance": "您的余额：可用 {amount}",
       "packageNote1": "快速扫描会绘制网站地图，并用只读请求进行检查。Pentest 运行完整的智能体团队，但不更改数据。Deep 测试还可以通过更改其自行创建的对象来证明影响，但仅在您明确同意的情况下进行。价格不含增值税；如需缴纳增值税，Stripe 会在结账时加上。",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "完成的测试按其价格收费，无问题结果按套餐收取固定金额（€50 起）。提前结束或被您停止的测试按已完成的工作收费，最高不超过其价格。测试未用完的部分会在余额有效期内保留在您的余额中。钱包页面会显示相关日期。",
       "usually": "开始后通常需要 {typical}",
       "quote": "索取报价",
       "fifo": "测试按先到先得的顺序处理。",
@@ -1309,7 +1308,7 @@
       },
       "clean": {
         "q": "如果什么都没发现怎么办？",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "当覆盖范围完整、没有确认中危及以上问题、也没有疑似高危或严重问题时，结果视为无问题。此时您只需按套餐支付固定金额（€50 起）：价格的其余部分会立即退回您的余额；如果超过 €250，则在我们团队核查后退回。"
       },
       "fails": {
         "q": "如果测试失败怎么办？",
@@ -1394,9 +1393,9 @@
       "from": "起价",
       "exVat": "不含增值税",
       "start": "开始",
+      "startElite": "使用 Elite 开始",
       "quote": "索取报价",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "如需缴纳增值税，Stripe 会在结账时加上。未使用的余额有效期为 42 天。"
     },
     "sealed": {
       "title": "只有您能阅读您的报告。",
@@ -1634,6 +1633,7 @@
   "packages": {
     "from": "{price} 起",
     "testLabel": "{host} 的{test}",
+    "cleanNote": "如果我们什么都没发现，您只需支付：{fees}。其余金额退回您的余额。",
     "RECON": {
       "name": "快速扫描",
       "testName": "快速扫描",
@@ -1675,6 +1675,10 @@
         "0": "多个域名",
         "1": "定期测试"
       }
+    },
+    "elite": {
+      "title": "试用我们最新的 Elite 智能体",
+      "note": "它们测试得更彻底，每项任务使用更多 token，因此价格更高。"
     }
   },
   "tiers": {
@@ -2351,26 +2355,26 @@
     "foot": "由 hackmywebsite.ai 本地预览生成。真实的评估报告由工作节点编写并封存，包含每项发现的证据。"
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "近期数据泄露与漏洞利用 | hackmywebsite.ai",
+    "metaDescription": "攻击者当前正在利用的漏洞（来自 CISA 目录），以及 Have I Been Pwned 收录的最新数据泄露。",
+    "title": "近期数据泄露与漏洞利用",
+    "intro": "攻击者当前正在利用什么，哪些泄露暴露的账户最多。两份列表均来自公开来源，每小时更新一次。",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "近期被利用的漏洞",
+      "intro": "攻击者正在实际利用的漏洞，最新的排在最前。这些漏洞今天就值得修补。",
+      "empty": "目前列表中没有新的漏洞。",
+      "source": "来源：CISA 已知被利用漏洞目录"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "近期数据泄露",
+      "intro": "最近添加到 Have I Been Pwned 的数据泄露，最新的排在最前。",
+      "empty": "目前列表中没有新的数据泄露。",
+      "source": "来源：Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "此列表目前无法使用。下次更新时会重试。",
+    "ransomware": "被用于勒索软件攻击",
+    "kevBadge": "正被利用",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, other {# 个账户}}"
   }
 }

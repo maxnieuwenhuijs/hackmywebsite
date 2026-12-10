@@ -126,7 +126,7 @@
     "pricing": "Ціни",
     "signIn": "Увійти",
     "start": "Почати",
-    "intel": "Threat intel"
+    "intel": "Загрози"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Введіть суму щонайменше {min}.",
         "errorMax": "Одне поповнення може становити не більше {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Коли перевірка повертається чистою, ми залишаємо лише фіксовану суму за пакетом (від {keep}), а решту повертаємо на ваш баланс. Кредит понад {review} перевіряє наша команда, перш ніж його буде додано.",
         "topup": "Поповнення необов'язкове: додайте кредит від {min} без ПДВ, і перевірки запускатимуться з нього. Кожне поповнення можна використати протягом 42 днів. Те, що залишиться після цього, згорає."
       },
       "lotSource": {
@@ -871,8 +871,7 @@
       "package": "2. Пакет",
       "balance": "Ваш баланс: доступно {amount}",
       "packageNote1": "Швидке сканування досліджує сайт і перевіряє його запитами лише на читання. Pentest запускає повний рій без зміни даних. Тест Deep також може доводити вплив, змінюючи об'єкти, які він сам створює, і лише з вашої явної згоди. Ціни вказано без ПДВ; якщо ПДВ застосовується, Stripe додає його під час оплати.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Завершений тест коштує свою ціну, чистий результат фіксовану суму за пакетом (від €50). Тест, що завершився раніше або який ви зупинили, коштує виконану роботу, але не більше ціни. Те, що запуск не використав, залишається на вашому балансі, доки цей кредит дійсний. Дати показано на сторінці гаманця.",
       "usually": "Зазвичай {typical} після старту",
       "quote": "Запросити пропозицію",
       "fifo": "Запуски обробляються в порядку надходження.",
@@ -1309,7 +1308,7 @@
       },
       "clean": {
         "q": "А якщо нічого не знайдено?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Результат вважається чистим, якщо охоплення було повним, нічого середньої або вищої серйозності не підтверджено і немає підозр на високу чи критичну серйозність. Тоді ви платите лише фіксовану суму за пакетом (від €50): решта ціни одразу повертається на ваш баланс або після перевірки нашою командою, якщо сума перевищує €250."
       },
       "fails": {
         "q": "А якщо запуск не вдасться?",
@@ -1394,9 +1393,9 @@
       "from": "від",
       "exVat": "без ПДВ",
       "start": "Почати",
+      "startElite": "Почати з Elite",
       "quote": "Запросити пропозицію",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Якщо ПДВ застосовується, Stripe додає його під час оплати. Невикористаний баланс діє 42 дні."
     },
     "sealed": {
       "title": "Лише ви можете прочитати свій звіт.",
@@ -1634,6 +1633,7 @@
   "packages": {
     "from": "від {price}",
     "testLabel": "{test} для {host}",
+    "cleanNote": "Якщо ми нічого не знайдемо, ви платите лише: {fees}. Решта повертається на ваш баланс.",
     "RECON": {
       "name": "Швидке сканування",
       "testName": "Швидке сканування",
@@ -1675,6 +1675,10 @@
         "0": "Кілька доменів",
         "1": "Періодичні тести"
       }
+    },
+    "elite": {
+      "title": "Спробуйте наших найновіших агентів Elite",
+      "note": "Вони працюють ретельніше й використовують більше токенів на завдання, тому ціна вища."
     }
   },
   "tiers": {
@@ -2351,26 +2355,26 @@
     "foot": "Створено локальним попереднім переглядом hackmywebsite.ai. Справжній звіт про оцінку складає та запечатує обробник, і він містить докази для кожної знахідки."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Нещодавні витоки та експлойти | hackmywebsite.ai",
+    "metaDescription": "Вразливості, які зловмисники використовують просто зараз, з каталогу CISA, і найновіші витоки даних із Have I Been Pwned.",
+    "title": "Нещодавні витоки та експлойти",
+    "intro": "Що зловмисники використовують просто зараз і які витоки розкрили найбільше облікових записів. Обидва списки надходять із публічних джерел і оновлюються щогодини.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Нещодавно використані вразливості",
+      "intro": "Вразливості, які зловмисники активно використовують, спершу найновіші. Саме ці діри варто закрити вже сьогодні.",
+      "empty": "Зараз у списку немає нових експлойтів.",
+      "source": "Джерело: каталог відомих експлуатованих вразливостей CISA"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Нещодавні витоки даних",
+      "intro": "Витоки, які останніми додано до Have I Been Pwned, спершу найновіші.",
+      "empty": "Зараз у списку немає нових витоків.",
+      "source": "Джерело: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Цей список зараз недоступний. Ми спробуємо ще раз під час наступного оновлення.",
+    "ransomware": "Використовується в атаках програм-вимагачів",
+    "kevBadge": "Активно експлуатується",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# обліковий запис} few {# облікові записи} many {# облікових записів} other {# облікового запису}}"
   }
 }

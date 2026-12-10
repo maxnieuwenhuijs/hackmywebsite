@@ -883,8 +883,7 @@
       "fromBalance": "Start with {price} from your balance",
       "pay": "Pay {price} and start",
       "noPayments": "Payments are not available right now. A package your balance covers can still start.",
-      "followLive": "You can follow the run live. We notify you the moment it starts.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "followLive": "You can follow the run live. We notify you the moment it starts."
     },
     "orders": {
       "all": "All assessments",
@@ -1394,9 +1393,9 @@
       "from": "from",
       "exVat": "excluding VAT",
       "start": "Start",
+      "startElite": "Start with Elite",
       "quote": "Ask for a quote",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days."
     },
     "sealed": {
       "title": "Only you can read your report.",
@@ -1634,6 +1633,7 @@
   "packages": {
     "from": "from {price}",
     "testLabel": "{test} of {host}",
+    "cleanNote": "If we find nothing, you pay only: {fees}. The rest goes back to your balance.",
     "RECON": {
       "name": "Quick scan",
       "testName": "Quick scan",
@@ -1675,6 +1675,10 @@
         "0": "Several domains",
         "1": "Periodic tests"
       }
+    },
+    "elite": {
+      "title": "Try our latest Elite agents",
+      "note": "They work more thoroughly and use more tokens per task, so the price is higher."
     }
   },
   "tiers": {

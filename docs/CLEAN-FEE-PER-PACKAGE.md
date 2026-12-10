@@ -52,18 +52,15 @@ benchmark of 9 December 2026 measured Ultra at about 4.7x Flash per confirmed fi
   `cleanFeeCents(tier, premium)`. `computeSettlement` still takes the fee as an input; its default is
   the Quick-scan fee, which only old runs without a tier reach.
 - `apps/web/src/lib/wallet.ts`: `settleRun` passes `cleanFeeCents(run.tier, run.premium)`.
-- The new-test page and the home page show the fee per card (switching with the Elite checkbox); the
-  run page names the fee of that run; the static texts say "from €50" where they cannot know the
-  package.
+- The new-test page and the home page put a star behind every price and name the fees of all packages
+  in one note under the cards (`packages.cleanNote`, switching with the Elite checkbox); the run page
+  names the fee of that run; the static texts say "from €50" where they cannot know the package.
 
-## 3a. Translation still open
+## 3a. Translation
 
-`en.json` and `nl.json` are done. The 29 other locale files carry these keys in **English** until a
-translator localises them, as `messages/NEW-KEYS.md` prescribes for changed and new keys:
+The texts are in all 31 languages since 10 December 2026, and `tests/unit/i18n-messages.test.mjs` fails
+when a customer text is left in English. What differs between the languages:
 
-- changed: `portal.newTest.packageNote2`, `home.faq.clean.a`, `home.pricing.footnote`,
-  `portal.wallet.amounts.cleanText`
-- new: `home.pricing.cleanFee`, `portal.newTest.cleanFee` (`"Clean result: we keep {fee}"`)
 - `portal.run.clean.intro` is updated in `en.json` and `nl.json`; the other locales keep their
   translation ("at most {fee}"), which is still true but less exact.
 - `admin.payments.reviews.help` lives in `en.json` and `nl.json` only: the 29 other files carry no

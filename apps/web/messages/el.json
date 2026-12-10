@@ -126,7 +126,7 @@
     "pricing": "Τιμές",
     "signIn": "Σύνδεση",
     "start": "Ξεκινήστε",
-    "intel": "Threat intel"
+    "intel": "Απειλές"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Εισαγάγετε ποσό τουλάχιστον {min}.",
         "errorMax": "Μία φόρτιση μπορεί να είναι το πολύ {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Όταν μια εκτέλεση επιστρέφει καθαρή, κρατάμε μόνο ένα σταθερό ποσό ανά πακέτο (από {keep}) και πιστώνουμε τα υπόλοιπα χρήματα στο υπόλοιπό σας. Μια πίστωση πάνω από {review} ελέγχεται από την ομάδα μας πριν προστεθεί.",
         "topup": "Η φόρτιση είναι προαιρετική: προσθέστε πίστωση από {min}, χωρίς ΦΠΑ, και οι έλεγχοι ξεκινούν από αυτήν. Κάθε φόρτιση μπορεί να χρησιμοποιηθεί για 42 ημέρες. Ό,τι απομένει μετά λήγει."
       },
       "lotSource": {
@@ -871,8 +871,7 @@
       "package": "2. Πακέτο",
       "balance": "Το υπόλοιπό σας: {amount} διαθέσιμα",
       "packageNote1": "Το Quick scan χαρτογραφεί τον ιστότοπο και τον ελέγχει με αιτήματα μόνο ανάγνωσης. Το Pentest εκτελεί όλους τους πράκτορες χωρίς να αλλάζει δεδομένα. Το Deep test μπορεί επιπλέον να αποδείξει τον αντίκτυπο αλλάζοντας αντικείμενα που δημιουργεί το ίδιο, μόνο με τη ρητή σας συγκατάθεση. Οι τιμές δεν περιλαμβάνουν ΦΠΑ. Όπου ισχύει ΦΠΑ, το Stripe τον προσθέτει στο ταμείο.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Ένα ολοκληρωμένο τεστ κοστίζει την τιμή του, ένα καθαρό αποτέλεσμα ένα σταθερό ποσό ανά πακέτο (από €50). Ένα τεστ που τελειώνει νωρίτερα ή που διακόπτετε κοστίζει τη δουλειά που έγινε, έως την τιμή. Ό,τι δεν χρησιμοποιήσει μια εκτέλεση μένει στο υπόλοιπό σας όσο ισχύει αυτή η πίστωση. Η σελίδα πορτοφολιού δείχνει τις ημερομηνίες.",
       "usually": "Συνήθως {typical} αφού ξεκινήσει",
       "quote": "Ζητήστε προσφορά",
       "fifo": "Οι εκτελέσεις γίνονται με σειρά προτεραιότητας.",
@@ -1309,7 +1308,7 @@
       },
       "clean": {
         "q": "Τι γίνεται αν δεν βρεθεί τίποτα;",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Ένα αποτέλεσμα θεωρείται καθαρό όταν η κάλυψη ήταν πλήρης, δεν επιβεβαιώθηκε τίποτα μεσαίας ή υψηλότερης σοβαρότητας και δεν υπάρχει υποψία για τίποτα υψηλής ή κρίσιμης σοβαρότητας. Τότε πληρώνετε μόνο ένα σταθερό ποσό ανά πακέτο (από €50): το υπόλοιπο της τιμής επιστρέφεται στο υπόλοιπό σας αμέσως, ή μετά από έλεγχο της ομάδας μας όταν είναι πάνω από €250."
       },
       "fails": {
         "q": "Τι γίνεται αν ο έλεγχος αποτύχει;",
@@ -1394,9 +1393,9 @@
       "from": "από",
       "exVat": "χωρίς ΦΠΑ",
       "start": "Ξεκινήστε",
+      "startElite": "Ξεκινήστε με Elite",
       "quote": "Ζητήστε προσφορά",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Όπου ισχύει ΦΠΑ, το Stripe τον προσθέτει στο ταμείο. Το αχρησιμοποίητο υπόλοιπο ισχύει για 42 ημέρες."
     },
     "sealed": {
       "title": "Μόνο εσείς μπορείτε να διαβάσετε την αναφορά σας.",
@@ -1634,6 +1633,7 @@
   "packages": {
     "from": "από {price}",
     "testLabel": "{test} για {host}",
+    "cleanNote": "Αν δεν βρούμε τίποτα, πληρώνετε μόνο: {fees}. Η διαφορά επιστρέφεται στο υπόλοιπό σας.",
     "RECON": {
       "name": "Γρήγορη σάρωση",
       "testName": "Γρήγορη σάρωση",
@@ -1675,6 +1675,10 @@
         "0": "Πολλά domain",
         "1": "Περιοδικοί έλεγχοι"
       }
+    },
+    "elite": {
+      "title": "Δοκιμάστε τους πιο πρόσφατους agent Elite μας",
+      "note": "Δουλεύουν πιο διεξοδικά και χρησιμοποιούν περισσότερα token ανά εργασία, γι’ αυτό η τιμή είναι υψηλότερη."
     }
   },
   "tiers": {
@@ -2351,26 +2355,26 @@
     "foot": "Δημιουργήθηκε από την τοπική προεπισκόπηση του hackmywebsite.ai. Μια πραγματική αναφορά αξιολόγησης γράφεται και σφραγίζεται από τον worker και περιέχει τις αποδείξεις για κάθε εύρημα."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Πρόσφατες διαρροές και exploit | hackmywebsite.ai",
+    "metaDescription": "Οι ευπάθειες που εκμεταλλεύονται τώρα οι επιτιθέμενοι, από τον κατάλογο της CISA, και οι πιο πρόσφατες διαρροές δεδομένων από το Have I Been Pwned.",
+    "title": "Πρόσφατες διαρροές και exploit",
+    "intro": "Τι εκμεταλλεύονται τώρα οι επιτιθέμενοι και ποιες διαρροές εξέθεσαν τους περισσότερους λογαριασμούς. Και οι δύο λίστες προέρχονται από δημόσιες πηγές και ανανεώνονται κάθε ώρα.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Πρόσφατες ευπάθειες υπό εκμετάλλευση",
+      "intro": "Ευπάθειες που εκμεταλλεύονται ενεργά οι επιτιθέμενοι, οι νεότερες πρώτες. Αυτά είναι τα κενά που αξίζει να κλείσετε σήμερα.",
+      "empty": "Αυτή τη στιγμή δεν υπάρχουν νέα exploit στη λίστα.",
+      "source": "Πηγή: κατάλογος γνωστών ευπαθειών υπό εκμετάλλευση της CISA"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Πρόσφατες διαρροές δεδομένων",
+      "intro": "Οι διαρροές που προστέθηκαν τελευταίες στο Have I Been Pwned, οι νεότερες πρώτες.",
+      "empty": "Αυτή τη στιγμή δεν υπάρχουν νέες διαρροές στη λίστα.",
+      "source": "Πηγή: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Αυτή η λίστα δεν είναι διαθέσιμη τώρα. Θα γίνει νέα προσπάθεια στην επόμενη ανανέωση.",
+    "ransomware": "Χρησιμοποιείται σε εκστρατείες ransomware",
+    "kevBadge": "Υπό ενεργή εκμετάλλευση",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# λογαριασμός} other {# λογαριασμοί}}"
   }
 }

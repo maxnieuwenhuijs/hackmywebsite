@@ -126,7 +126,7 @@
     "pricing": "कीमतें",
     "signIn": "साइन इन करें",
     "start": "शुरू करें",
-    "intel": "Threat intel"
+    "intel": "खतरे"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "कम से कम {min} की राशि डालें।",
         "errorMax": "एक टॉप-अप अधिकतम {max} का हो सकता है।",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "जब कोई जाँच साफ़ नतीजे के साथ लौटती है, तो हम सिर्फ़ पैकेज के हिसाब से तय रकम ({keep} से शुरू) रखते हैं और बाकी आपके बैलेंस में वापस जमा करते हैं। {review} से ज़्यादा का क्रेडिट जोड़ने से पहले हमारी टीम उसे जाँचती है।",
         "topup": "टॉप-अप वैकल्पिक है: {min} से क्रेडिट जोड़ें, VAT के बिना, और जाँचें उसी से शुरू होती हैं। हर टॉप-अप 42 दिनों तक इस्तेमाल किया जा सकता है। उसके बाद जो बचता है, वह समाप्त हो जाता है।"
       },
       "lotSource": {
@@ -871,8 +871,7 @@
       "package": "2. पैकेज",
       "balance": "आपका बैलेंस: {amount} उपलब्ध",
       "packageNote1": "क्विक स्कैन साइट का नक्शा बनाता है और केवल पढ़ने वाली रिक्वेस्ट से उसकी जाँच करता है। Pentest डेटा बदले बिना पूरा स्वॉर्म चलाता है। Deep टेस्ट अपने खुद बनाए ऑब्जेक्ट बदलकर असर भी साबित कर सकता है, केवल आपकी स्पष्ट सहमति से। कीमतें VAT के बिना हैं; जहाँ VAT लागू होता है, Stripe उसे चेकआउट पर जोड़ता है।",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "पूरे हुए टेस्ट की कीमत उसकी तय कीमत है, साफ़ नतीजे की कीमत पैकेज के हिसाब से तय रकम (€50 से शुरू)। जो टेस्ट जल्दी खत्म हो या जिसे आप रोकें, उसकी कीमत किए गए काम जितनी है, तय कीमत तक। जाँच में जो इस्तेमाल न हो, वह तब तक आपके बैलेंस में रहता है जब तक वह क्रेडिट मान्य है। वॉलेट पेज तारीखें दिखाता है।",
       "usually": "शुरू होने के बाद आमतौर पर {typical}",
       "quote": "कोटेशन माँगें",
       "fifo": "जाँचें उसी क्रम में होती हैं जिसमें वे आती हैं।",
@@ -1309,7 +1308,7 @@
       },
       "clean": {
         "q": "अगर कुछ न मिले तो?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "नतीजा साफ़ तब माना जाता है जब कवरेज पूरी हो, मध्यम या उससे ऊपर का कुछ भी पक्का न हुआ हो, और उच्च या गंभीर स्तर का कुछ भी संदिग्ध न हो। तब आप सिर्फ़ पैकेज के हिसाब से तय रकम (€50 से शुरू) चुकाते हैं: बाकी कीमत तुरंत आपके बैलेंस में वापस जमा हो जाती है, या €250 से ज़्यादा होने पर हमारी टीम की जाँच के बाद।"
       },
       "fails": {
         "q": "अगर जाँच विफल हो जाए तो?",
@@ -1394,9 +1393,9 @@
       "from": "शुरुआत",
       "exVat": "VAT के बिना",
       "start": "शुरू करें",
+      "startElite": "Elite के साथ शुरू करें",
       "quote": "कोटेशन माँगें",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "जहाँ VAT लागू होता है, Stripe उसे चेकआउट पर जोड़ता है। बिना इस्तेमाल हुआ बैलेंस 42 दिनों तक मान्य रहता है।"
     },
     "sealed": {
       "title": "आपकी रिपोर्ट केवल आप पढ़ सकते हैं।",
@@ -1634,6 +1633,7 @@
   "packages": {
     "from": "{price} से शुरू",
     "testLabel": "{host} का {test}",
+    "cleanNote": "अगर हमें कुछ नहीं मिलता, तो आप सिर्फ़ इतना चुकाते हैं: {fees}। बाकी रकम आपके बैलेंस में वापस आ जाती है।",
     "RECON": {
       "name": "क्विक स्कैन",
       "testName": "क्विक स्कैन",
@@ -1675,6 +1675,10 @@
         "0": "कई डोमेन",
         "1": "समय-समय पर टेस्ट"
       }
+    },
+    "elite": {
+      "title": "हमारे सबसे नए Elite एजेंट आज़माएँ",
+      "note": "वे ज़्यादा गहराई से जाँच करते हैं और हर काम में ज़्यादा टोकन इस्तेमाल करते हैं, इसलिए कीमत ज़्यादा है।"
     }
   },
   "tiers": {
@@ -2351,26 +2355,26 @@
     "foot": "hackmywebsite.ai के लोकल प्रीव्यू से बनाई गई। असली जाँच रिपोर्ट वर्कर लिखता और सील करता है, और उसमें हर नतीजे का सबूत होता है।"
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "हाल के डेटा लीक और हमले | hackmywebsite.ai",
+    "metaDescription": "वे कमज़ोरियाँ जिनका हमलावर अभी फ़ायदा उठा रहे हैं (CISA की सूची से), और Have I Been Pwned के सबसे नए डेटा लीक।",
+    "title": "हाल के डेटा लीक और हमले",
+    "intro": "हमलावर अभी किन कमज़ोरियों का फ़ायदा उठा रहे हैं, और किन लीक में सबसे ज़्यादा खाते उजागर हुए। दोनों सूचियाँ सार्वजनिक स्रोतों से आती हैं और हर घंटे ताज़ा होती हैं।",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "हाल में इस्तेमाल हुई कमज़ोरियाँ",
+      "intro": "वे कमज़ोरियाँ जिनका हमलावर सक्रिय रूप से फ़ायदा उठा रहे हैं, सबसे नई पहले। ये वे खामियाँ हैं जिन्हें आज ही ठीक करना चाहिए।",
+      "empty": "अभी सूची में कोई नई कमज़ोरी नहीं है।",
+      "source": "स्रोत: CISA की इस्तेमाल हो रही ज्ञात कमज़ोरियों की सूची"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "हाल के डेटा लीक",
+      "intro": "Have I Been Pwned में सबसे हाल में जोड़े गए लीक, सबसे नए पहले।",
+      "empty": "अभी सूची में कोई नया लीक नहीं है।",
+      "source": "स्रोत: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "यह सूची अभी उपलब्ध नहीं है। अगली बार ताज़ा होने पर फिर कोशिश की जाएगी।",
+    "ransomware": "रैंसमवेयर हमलों में इस्तेमाल",
+    "kevBadge": "सक्रिय रूप से इस्तेमाल हो रही",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# खाता} other {# खाते}}"
   }
 }

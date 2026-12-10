@@ -129,9 +129,8 @@ Amounts and dates arrive already formatted for the locale; do not write a curren
 
 ## New keys of the intel feed (public /intel page and the run-page badges)
 
-18 new keys, added to `en.json` and `nl.json` and copied in English into the other 29 locale files.
-Translate these values in place in every locale file; keep every `{placeholder}` and ICU structure
-exactly as in English.
+18 new keys, translated in every locale file on 10 December 2026. Keep every `{placeholder}` and ICU
+structure exactly as in English when you change one.
 
 | Group | Keys |
 |---|---|

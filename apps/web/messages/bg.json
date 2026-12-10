@@ -126,7 +126,7 @@
     "pricing": "Цени",
     "signIn": "Вход",
     "start": "Начало",
-    "intel": "Threat intel"
+    "intel": "Заплахи"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Въведете сума от поне {min}.",
         "errorMax": "Едно зареждане може да е най-много {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "Когато тест завърши с чист резултат, задържаме само фиксирана сума според пакета (от {keep}) и връщаме останалото в баланса ви. Кредит над {review} се проверява от нашия екип, преди да бъде добавен.",
         "topup": "Зареждането не е задължително: добавете кредит от {min} без ДДС и тестовете се стартират от него. Всяко зареждане може да се използва 42 дни. Остатъкът след това изтича."
       },
       "lotSource": {
@@ -871,8 +871,7 @@
       "package": "2. Пакет",
       "balance": "Вашият баланс: {amount} налични",
       "packageNote1": "Бързото сканиране картографира сайта и го проверява със заявки само за четене. Pentest пуска целия рой без промяна на данни. Deep тестът може също да докаже въздействие, като променя обекти, които сам създава, само с изричното ви съгласие. Цените са без ДДС; когато се дължи ДДС, Stripe го добавя при плащане.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Завършеният тест струва цената си, а чистият резултат фиксирана сума според пакета (от €50). Тест, който приключи рано или който спрете, струва свършената работа, до цената. Това, което тестът не използва, остава в баланса ви, докато този кредит е валиден. Страницата на портфейла показва датите.",
       "usually": "Обикновено {typical} след старта",
       "quote": "Поискайте оферта",
       "fifo": "Тестовете се обработват по реда на постъпване.",
@@ -1309,7 +1308,7 @@
       },
       "clean": {
         "q": "Ами ако нищо не бъде открито?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Резултатът се смята за чист, когато обхватът е пълен, нищо не е потвърдено със средна или по-висока сериозност и няма съмнения за висока или критична. Тогава плащате само фиксирана сума според пакета (от €50): остатъкът от цената се връща в баланса ви веднага или след проверка от нашия екип, когато е над €250."
       },
       "fails": {
         "q": "Ами ако тестът се провали?",
@@ -1394,9 +1393,9 @@
       "from": "от",
       "exVat": "без ДДС",
       "start": "Започнете",
+      "startElite": "Започнете с Elite",
       "quote": "Поискайте оферта",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Когато се дължи ДДС, Stripe го добавя при плащане. Неизползваният баланс остава валиден 42 дни."
     },
     "sealed": {
       "title": "Само вие можете да прочетете доклада си.",
@@ -1634,6 +1633,7 @@
   "packages": {
     "from": "от {price}",
     "testLabel": "{test} на {host}",
+    "cleanNote": "Ако не открием нищо, плащате само: {fees}. Останалото се връща в баланса ви.",
     "RECON": {
       "name": "Бързо сканиране",
       "testName": "Бързо сканиране",
@@ -1675,6 +1675,10 @@
         "0": "Няколко домейна",
         "1": "Периодични тестове"
       }
+    },
+    "elite": {
+      "title": "Изпробвайте най-новите ни агенти Elite",
+      "note": "Те работят по-задълбочено и използват повече токени за задача, затова цената е по-висока."
     }
   },
   "tiers": {
@@ -2351,26 +2355,26 @@
     "foot": "Генерирано от локалния преглед на hackmywebsite.ai. Истинският доклад от оценка се пише и запечатва от работния процес и съдържа доказателствата за всяка находка."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Скорошни течове на данни и експлойти | hackmywebsite.ai",
+    "metaDescription": "Уязвимостите, които нападателите използват в момента, от каталога на CISA, и най-новите течове на данни от Have I Been Pwned.",
+    "title": "Скорошни течове на данни и експлойти",
+    "intro": "Какво използват нападателите в момента и кои течове са разкрили най-много акаунти. И двата списъка идват от публични източници и се обновяват всеки час.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Наскоро използвани уязвимости",
+      "intro": "Уязвимости, които нападателите активно използват, най-новите първи. Това са пропуските, които си струва да отстраните още днес.",
+      "empty": "В момента няма нови експлойти в списъка.",
+      "source": "Източник: каталогът на CISA с известни експлоатирани уязвимости"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Скорошни течове на данни",
+      "intro": "Последно добавените течове в Have I Been Pwned, най-новите първи.",
+      "empty": "В момента няма нови течове в списъка.",
+      "source": "Източник: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Този списък не е достъпен в момента. Ще опитаме отново при следващото обновяване.",
+    "ransomware": "Използвана в кампании с рансъмуер",
+    "kevBadge": "Активно експлоатирана",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# акаунт} other {# акаунта}}"
   }
 }

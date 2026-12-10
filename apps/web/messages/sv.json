@@ -126,7 +126,7 @@
     "pricing": "Priser",
     "signIn": "Logga in",
     "start": "Kom igång",
-    "intel": "Threat intel"
+    "intel": "Hotbild"
   },
   "portal": {
     "shell": {
@@ -435,7 +435,7 @@
       "amounts": {
         "errorAmount": "Ange ett belopp på minst {min}.",
         "errorMax": "En enskild påfyllning får vara högst {max}.",
-        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "När en körning kommer tillbaka ren behåller vi bara ett fast belopp per paket (från {keep}) och krediterar resten tillbaka till ditt saldo. En kredit över {review} kontrolleras av vårt team innan den läggs till.",
         "topup": "En påfyllning är valfri: lägg till kredit från {min}, exklusive moms, så startar testerna från den. Varje påfyllning kan användas i 42 dagar. Det som återstår efter det förfaller."
       },
       "lotSource": {
@@ -871,8 +871,7 @@
       "package": "2. Paket",
       "balance": "Ditt saldo: {amount} tillgängligt",
       "packageNote1": "Snabbskanningen kartlägger webbplatsen och kontrollerar den med enbart läsande förfrågningar. Pentest kör hela svärmen utan att ändra data. Deep-testet kan också bevisa påverkan genom att ändra objekt som det själv skapar, bara med ditt uttryckliga samtycke. Priserna är exklusive moms; där moms gäller lägger Stripe till den i kassan.",
-      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
-      "cleanFee": "Clean result: we keep {fee}",
+      "packageNote2": "Ett avslutat test kostar sitt pris, ett rent resultat ett fast belopp per paket (från €50). Ett test som slutar i förtid eller som du stoppar kostar det utförda arbetet, upp till priset. Det som en körning inte använder stannar på ditt saldo så länge den krediten gäller. Saldosidan visar datumen.",
       "usually": "Oftast {typical} när det har startat",
       "quote": "Begär en offert",
       "fifo": "Körningar hanteras i turordning, först in, först ut.",
@@ -1309,7 +1308,7 @@
       },
       "clean": {
         "q": "Vad händer om inget hittas?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "Ett resultat räknas som rent när täckningen var fullständig, inget bekräftades på medel eller högre och inget misstänks på hög eller kritisk nivå. Då betalar du bara ett fast belopp per paket (från €50): resten av priset krediteras ditt saldo direkt, eller efter en kontroll av vårt team om det är mer än €250."
       },
       "fails": {
         "q": "Vad händer om körningen misslyckas?",
@@ -1394,9 +1393,9 @@
       "from": "från",
       "exVat": "exklusive moms",
       "start": "Kom igång",
+      "startElite": "Kom igång med Elite",
       "quote": "Begär en offert",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
-      "cleanFee": "Clean result: we keep {fee}"
+      "footnote": "Där moms gäller lägger Stripe till den i kassan. Oanvänt saldo gäller i 42 dagar."
     },
     "sealed": {
       "title": "Bara du kan läsa din rapport.",
@@ -1634,6 +1633,7 @@
   "packages": {
     "from": "från {price}",
     "testLabel": "{test} av {host}",
+    "cleanNote": "Om vi inte hittar något betalar du bara: {fees}. Resten krediteras ditt saldo.",
     "RECON": {
       "name": "Snabbskanning",
       "testName": "Snabbskanning",
@@ -1675,6 +1675,10 @@
         "0": "Flera domäner",
         "1": "Återkommande tester"
       }
+    },
+    "elite": {
+      "title": "Prova våra senaste Elite-agenter",
+      "note": "De arbetar grundligare och använder fler tokens per uppgift, så priset är högre."
     }
   },
   "tiers": {
@@ -2351,26 +2355,26 @@
     "foot": "Genererad av den lokala förhandsvisningen av hackmywebsite.ai. En riktig bedömningsrapport skrivs och förseglas av arbetsprocessen och innehåller bevisen för varje fynd."
   },
   "intel": {
-    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
-    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
-    "title": "Recent breaches and exploits",
-    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "metaTitle": "Nya dataläckor och angrepp | hackmywebsite.ai",
+    "metaDescription": "Sårbarheterna som angripare utnyttjar just nu, från CISA:s katalog, och de senaste dataläckorna från Have I Been Pwned.",
+    "title": "Nya dataläckor och angrepp",
+    "intro": "Vad angripare utnyttjar just nu och vilka läckor som har exponerat flest konton. Båda listorna kommer från öppna källor och uppdateras varje timme.",
     "exploits": {
-      "title": "Recently exploited",
-      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
-      "empty": "No new exploits are listed right now.",
-      "source": "Source: CISA's known exploited vulnerabilities catalog"
+      "title": "Nyligen utnyttjade sårbarheter",
+      "intro": "Sårbarheter som angripare utnyttjar aktivt, nyast först. Det här är hålen du bör täppa till i dag.",
+      "empty": "Det finns inga nya sårbarheter på listan just nu.",
+      "source": "Källa: CISA:s katalog över kända utnyttjade sårbarheter"
     },
     "breaches": {
-      "title": "Recently breached",
-      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
-      "empty": "No new breaches are listed right now.",
-      "source": "Source: Have I Been Pwned"
+      "title": "Nya dataläckor",
+      "intro": "Läckorna som senast lades till i Have I Been Pwned, nyast först.",
+      "empty": "Det finns inga nya läckor på listan just nu.",
+      "source": "Källa: Have I Been Pwned"
     },
-    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
-    "ransomware": "Used in ransomware campaigns",
-    "kevBadge": "Actively exploited",
+    "unavailable": "Listan är inte tillgänglig just nu. Vi försöker igen vid nästa uppdatering.",
+    "ransomware": "Används i utpressningsattacker",
+    "kevBadge": "Utnyttjas aktivt",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# konto} other {# konton}}"
   }
 }

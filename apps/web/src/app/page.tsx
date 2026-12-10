@@ -8,7 +8,7 @@ import { FindingIcon } from "@/components/finding-icon";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { durationBand } from "@/lib/assessments";
-import { ON_REQUEST, PACKAGES, PREMIUM_NOTE, formatPrice, packagePriceCents } from "@/lib/packages";
+import { ON_REQUEST, PACKAGES, formatPrice, packagePriceCents } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import type { PackageTier } from "@/lib/packages";
 import { scannerAddressForTags } from "@/lib/scanner-address";
@@ -23,6 +23,7 @@ import {
   SEVERITY_STYLE,
   severityCounts,
 } from "@/lib/sample-report";
+import { BTN_PRIMARY } from "@/lib/ui";
 import { leaveAddressWithoutText } from "@/i18n/page";
 import { getI18n, getLocale, getT } from "@/i18n/server";
 import { guideCard, guideValues, hasGuideText } from "@/lib/guide-content";
@@ -78,6 +79,12 @@ function priceIn(f: Formatters, cents: number): string {
 }
 
 const QUIET_LINK = "group inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900";
+
+/** The button at the bottom of a package card: as wide as the card. */
+const CARD_BUTTON = `${BTN_PRIMARY} w-full px-4 py-3 text-center text-sm`;
+
+/** Points at the note about a clean result under the packages. */
+const STAR = <span className="font-normal text-slate-400">*</span>;
 
 /**
  * The same way in from every section: one button to the start of a test, with at most one quieter
@@ -171,6 +178,9 @@ export default async function HomePage() {
   const tb = await getI18n("tiers.bands");
   const scannerAddress = await scannerAddressForTags();
   const price = (cents: number) => priceIn(f, cents);
+  // What each package costs when nothing is found, for the note under the packages.
+  const cleanNote = (fees: Record<PackageTier, number>) =>
+    tp.t("cleanNote", { fees: PACKAGES.map(({ tier }) => `${tp.t(`${tier}.name`)} ${price(fees[tier])}`).join(" · ") });
   const priceList = PACKAGES.map((entry) => `${tp.t(`${entry.tier}.name`)} ${entry.fromPrice ? tp.t("from", { price: price(entry.priceCents) }) : price(entry.priceCents)}`);
   const prices = t("listJoin", { list: priceList.slice(0, -1).join(", "), last: priceList[priceList.length - 1] });
   const usually = (tier: PackageTier) => tb.t(`${durationBand(packagePriceCents(tier)).id}.typical`);
@@ -427,21 +437,8 @@ export default async function HomePage() {
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
                 <input id="pricing-elite" type="checkbox" className="elite-check mt-1" />
                 <span>
-                  <span className="font-semibold text-slate-900">Try our latest agents Elite</span>
-                  <span className="mt-1 block text-xs leading-5 text-slate-600">{PREMIUM_NOTE}</span>
-                  <span className="mt-1 block text-xs leading-5 text-slate-600">
-                    Elite prices:{" "}
-                    <span className="font-mono">
-                      {PACKAGES.filter((entry) => entry.premium)
-                        .map((entry) => `${tp.t(`${entry.tier}.name`)} ${formatPrice(entry.premium!.priceCents)}`)
-                        .join(" · ")}
-                    </span>
-                    . Tick this box and “Start” opens the Elite variant.
-                  </span>
-                  <span className="mt-1 block text-xs leading-5 text-slate-600">
-                    Elite: if we find nothing, we keep{" "}
-                    {PACKAGES.filter((entry) => entry.premium).map((entry) => `${tp.t(`${entry.tier}.name`)} ${price(ELITE_CLEAN_FEE_CENTS[entry.tier])}`).join(" · ")}.
-                  </span>
+                  <span className="font-semibold text-slate-900">{tp.t("elite.title")}</span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-600">{tp.t("elite.note")}</span>
                 </span>
               </label>
             </div>
@@ -468,17 +465,15 @@ export default async function HomePage() {
                       <span className="group-has-[.elite-check:checked]:hidden">
                         {entry.fromPrice ? <span className="mr-2 text-sm font-normal text-slate-500">{t("pricing.from")}</span> : null}
                         {price(entry.priceCents)}
+                        {STAR}
                       </span>
                       <span className="hidden group-has-[.elite-check:checked]:inline">
                         {entry.fromPrice ? <span className="mr-2 text-sm font-normal text-slate-500">{t("pricing.from")}</span> : null}
                         {price(entry.premium?.priceCents ?? entry.priceCents)}
+                        {STAR}
                       </span>
                     </p>
                     <p className="mt-1 text-xs text-slate-500">{t("pricing.exVat")}</p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      <span className="group-has-[.elite-check:checked]:hidden">{t("pricing.cleanFee", { fee: price(CLEAN_FEE_CENTS[entry.tier]) })}</span>
-                      <span className="hidden group-has-[.elite-check:checked]:inline">{t("pricing.cleanFee", { fee: price(ELITE_CLEAN_FEE_CENTS[entry.tier]) })}</span>
-                    </p>
                     <p className="mt-5 text-sm leading-6 text-slate-600">{tp.t(`${entry.tier}.summary`)}</p>
                     <ul className="mt-5 space-y-2">
                       {entry.contents.map((_, i) => tp.t(`${entry.tier}.contents.${i}`)).map((item) => (
@@ -488,22 +483,18 @@ export default async function HomePage() {
                         </li>
                       ))}
                     </ul>
-                    <Link
-                      className={`mt-auto pt-10 text-sm font-medium ${
-                        featured ? "text-blue-700" : "text-slate-600"
-                      } hover:underline group-has-[.elite-check:checked]:hidden`}
-                      href="/start"
-                    >
-                      {t("pricing.start")}
-                    </Link>
-                    <Link
-                      className={`mt-auto hidden pt-10 text-sm font-medium ${
-                        featured ? "text-blue-700" : "text-slate-600"
-                      } hover:underline group-has-[.elite-check:checked]:inline`}
-                      href="/start?premium=1"
-                    >
-                      Start Elite
-                    </Link>
+                    <div className="mt-auto pt-10">
+                      <div className="group-has-[.elite-check:checked]:hidden">
+                        <Link className={CARD_BUTTON} href="/start">
+                          {t("pricing.start")}
+                        </Link>
+                      </div>
+                      <div className="hidden group-has-[.elite-check:checked]:block">
+                        <Link className={CARD_BUTTON} href="/start?premium=1">
+                          {t("pricing.startElite")}
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                 </Reveal>
               );
@@ -521,19 +512,21 @@ export default async function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <a className="mt-auto pt-10 text-sm font-medium text-slate-600 hover:underline" href={quoteHref}>
-                  {t("pricing.quote")}
-                </a>
+                <div className="mt-auto pt-10">
+                  <a className={CARD_BUTTON} href={quoteHref}>
+                    {t("pricing.quote")}
+                  </a>
+                </div>
               </div>
             </Reveal>
           </div>
-          <p className="mt-10 max-w-2xl text-sm leading-6 text-slate-500">
-            {t("pricing.footnote")}
-          </p>
-          <p className="mt-2 hidden max-w-2xl text-sm leading-6 text-slate-500 group-has-[.elite-check:checked]:block">
-            Elite: if we find nothing, we keep{" "}
-            {PACKAGES.filter((entry) => entry.premium).map((entry) => `${tp.t(`${entry.tier}.name`)} ${price(ELITE_CLEAN_FEE_CENTS[entry.tier])}`).join(" · ")}.
-          </p>
+          <div className="mt-10 max-w-3xl space-y-1 text-xs leading-5 text-slate-500">
+            <p data-clean-note>
+              <span className="group-has-[.elite-check:checked]:hidden">* {cleanNote(CLEAN_FEE_CENTS)}</span>
+              <span className="hidden group-has-[.elite-check:checked]:inline">* {cleanNote(ELITE_CLEAN_FEE_CENTS)}</span>
+            </p>
+            <p>{t("pricing.footnote")}</p>
+          </div>
         </div>
       </section>
 
