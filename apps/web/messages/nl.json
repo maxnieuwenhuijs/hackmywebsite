@@ -809,7 +809,7 @@
         },
         "complete": {
           "title": "Voltooid",
-          "text": "We mailen een leveringscode die 48 uur geldig is. Het rapport van een Deep-test wordt pas vrijgegeven nadat een expert uit ons team de bevindingen heeft beoordeeld."
+          "text": "We mailen een leveringscode die 48 uur geldig is."
         }
       },
       "empty": "Nog geen tests",
@@ -1349,7 +1349,7 @@
       },
       "duration": {
         "q": "Hoe lang duurt het?",
-        "a": "Een Snelle scan duurt meestal {recon} zodra hij start, een Pentest {pentest} en een Deep-test {deep}. Terwijl je wacht, toont het portaal je plek in de wachtrij en een verwachte starttijd, en je krijgt een e-mail als je test start. Het rapport van een Deep-test volgt zodra een expert uit ons team de bevindingen heeft beoordeeld."
+        "a": "Een Snelle scan duurt meestal {recon} zodra hij start, een Pentest {pentest} en een Deep-test {deep}. Terwijl je wacht, toont het portaal je plek in de wachtrij en een verwachte starttijd, en je krijgt een e-mail als je test start."
       }
     },
     "severity": {
@@ -2181,7 +2181,7 @@
           },
           "1": {
             "q": "Hoe lang duurt een eerste test?",
-            "a": "Het instellen kost een paar minuten. Een Snelle scan duurt meestal {quickTime} zodra hij start, een Pentest {pentestTime} en een Deep-test {deepTime}. Het rapport van een Deep-test volgt zodra een expert uit ons team de bevindingen heeft beoordeeld."
+            "a": "Het instellen kost een paar minuten. Een Snelle scan duurt meestal {quickTime} zodra hij start, een Pentest {pentestTime} en een Deep-test {deepTime}."
           },
           "2": {
             "q": "Verstoort de test mijn site?",
@@ -2880,7 +2880,7 @@
             "list": {
               "0": "Een team van agents is snel, heeft een vaste prijs en kan vandaag starten. Dat maakt het praktisch om voor elke lancering te testen, niet eens in de paar jaar.",
               "1": "Een menselijke tester is de betere keuze voor werk dat geen website is: een kantoornetwerk, fysieke toegang of bewustzijn bij medewerkers. Hetzelfde geldt als een regel of een klant om een bij naam genoemde, gecertificeerde tester vraagt.",
-              "2": "In een Deep-test krijg je beide: de agents doen het testwerk, en een expert uit ons team beoordeelt elke bevinding voordat het rapport wordt vrijgegeven."
+              "2": "In een Deep-test bewijzen de agents ook de impact op objecten die ze zelf aanmaken."
             }
           },
           "5": {
