@@ -56,7 +56,7 @@ check_all() {
     fi
   else echo "node:            MISSING"; failed=1; fi
   if have dsh; then echo "dsh:             $(dsh --version 2>/dev/null | head -1)  ($(command -v dsh))"; else echo "dsh:             MISSING"; failed=1; fi
-  if have nuclei; then echo "nuclei:          $(nuclei -version 2>/dev/null | head -1)  ($(command -v nuclei))"; else echo "nuclei:          MISSING"; failed=1; fi
+  if have nuclei; then echo "nuclei:          $(nuclei -version 2>&1 | head -1)  ($(command -v nuclei))"; else echo "nuclei:          MISSING"; failed=1; fi
   if [ -d "$NUCLEI_TEMPLATES_DIR" ]; then
     echo "nuclei templates: $NUCLEI_TEMPLATES_DIR ($(find "$NUCLEI_TEMPLATES_DIR" -name '*.yaml' 2>/dev/null | wc -l) templates)"
   else echo "nuclei templates: MISSING ($NUCLEI_TEMPLATES_DIR)"; failed=1; fi
@@ -70,6 +70,10 @@ check_all() {
     if [ -n "$chrome" ]; then echo "chromium:        $chrome"; else echo "chromium:        MISSING"; failed=1; fi
   fi
   if [ -f "$HMW_REPO/worker/worker.mjs" ]; then echo "repo:            $HMW_REPO"; else echo "repo:            MISSING ($HMW_REPO/worker/worker.mjs)"; failed=1; fi
+  if [ -d "$HMW_REPO/scans" ]; then
+    echo "scan directory:  $HMW_REPO/scans (owner $(stat -c '%U' "$HMW_REPO/scans"))"
+    [ "$(stat -c '%U' "$HMW_REPO/scans")" = "$HMW_USER" ] || { echo "  ^ must be writable by $HMW_USER (the engine writes the scan dir there)"; failed=1; }
+  else echo "scan directory:  MISSING ($HMW_REPO/scans)"; failed=1; fi
   if id "$HMW_USER" >/dev/null 2>&1; then echo "worker user:     $HMW_USER"; else echo "worker user:     MISSING ($HMW_USER)"; failed=1; fi
   if [ -f /etc/hmw/worker.env ]; then echo "worker env:      /etc/hmw/worker.env (mode $(stat -c '%a' /etc/hmw/worker.env))"; else echo "worker env:      MISSING (/etc/hmw/worker.env)"; failed=1; fi
   echo
@@ -210,6 +214,11 @@ install -d -m 700 -o "$HMW_USER" -g "$HMW_USER" /etc/hmw
 install -d -m 750 -o "$HMW_USER" -g "$HMW_USER" "$HMW_STATE"
 install -d -m 750 -o "$HMW_USER" -g "$HMW_USER" "$HMW_STATE/worker-runs"
 install -d -m 750 -o "$HMW_USER" -g "$HMW_USER" "$HMW_STATE/.dsh"
+# The engine writes each scan under <repo>/scans/<runId>; a checkout cloned as root is not
+# writable by the worker user, so the directory gets its own owner.
+if [ -d "$HMW_REPO" ]; then
+  install -d -m 750 -o "$HMW_USER" -g "$HMW_USER" "$HMW_REPO/scans"
+fi
 if [ ! -f /etc/hmw/worker.env ]; then
   if [ -f "$HMW_REPO/deploy/worker.env.example" ]; then
     install -m 600 -o "$HMW_USER" -g "$HMW_USER" "$HMW_REPO/deploy/worker.env.example" /etc/hmw/worker.env
@@ -242,7 +251,8 @@ Next steps
 ----------
 1. Fill /etc/hmw/worker.env (worker token, HMW_WEB_URL, model, pricing file).
 2. Put the model key in $HMW_STATE/.dsh/.credentials.yaml as DEEPSEEK_API_KEY and/or ORCAROUTER_API_KEY (mode 600).
-3. Register this host on the portal: /admin/workers (name, token) and /admin/egress (source address in an ACTIVE pool).
-4. Start it: systemctl enable --now hmw-worker
-5. Watch it: journalctl -u hmw-worker -f
+3. Create the headless DSH profile in $HMW_STATE/.dsh/profiles/headless (see docs/LINUX-WORKER.md and docs/deepseek/ORCA-AGENTS-TEST.md); dsh --profile headless needs it.
+4. Register this host on the portal: /admin/workers (name, token) and /admin/egress (source address in an ACTIVE pool).
+5. Start it: systemctl enable --now hmw-worker
+6. Watch it: journalctl -u hmw-worker -f
 EOF
