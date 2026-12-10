@@ -262,7 +262,8 @@ export function CopyValue({ value, label, testId }: { value: string; label: stri
   );
 }
 
-const FRAME = "mx-auto w-full max-w-2xl";
+// On a phone an answer that comes into view, for example one that was forgotten, stays above the bar of the button.
+const FRAME = "mx-auto w-full max-w-2xl max-sm:[&_:is(input,select,textarea)]:scroll-my-28";
 // A screen that moves in is cut off at the sides. On a phone that is the edge of the glass, for the bar of the button.
 const STAGE = "-mx-4 overflow-x-clip px-4 sm:mx-0 sm:px-0";
 

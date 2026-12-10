@@ -808,7 +808,7 @@ test.describe("staff journey", () => {
     const [runsBeforeAttempt, moneyHoldsBeforeAttempt] = [await runsOf(), await moneyHoldsOf()];
     const attempt = await replayForm(tab, newRunForm, { domainId: state.domain.id, tier: "RECON", consent: true });
     expect(attempt.status, "the attempt is sent back to the form").toBe(303);
-    expect(attempt.location).toMatch(/\/assessments\/new\?error=hold$/);
+    expect(attempt.location).toMatch(/\/assessments\/new\?error=hold(&|$)/);
     expect(await runsOf(), "no run is queued").toBe(runsBeforeAttempt);
     expect(await moneyHoldsOf(), "no money is held").toBe(moneyHoldsBeforeAttempt);
     const walletAfterAttempt = await walletOf();

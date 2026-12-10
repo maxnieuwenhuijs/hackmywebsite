@@ -38,6 +38,7 @@ test("a new test: Back, the browser's back button and a reload keep what was cho
   const site = page.getByRole("radio", { name: host });
   const deep = page.locator('[data-package="DEEP"] input');
   const consent = page.locator('input[name="consent"]');
+  const language = page.locator('select[name="language"]');
 
   // Two sites, so none is chosen: without an answer there is no next step.
   await page.goto("/assessments/new");
@@ -56,11 +57,14 @@ test("a new test: Back, the browser's back button and a reload keep what was cho
   await onStep(page, "Agree and start", "Step 3 of 3");
   await expect(page.locator("[data-summary]")).toContainText(host);
   await expect(page.locator('button[data-start="DEEP"]')).toBeVisible();
+  await expect(language, "the report opens on the language of the site").toHaveValue("en");
+  await language.selectOption("de");
   await consent.check();
   await page.reload();
   await onStep(page, "Agree and start", "Step 3 of 3");
   await expect(page.locator("[data-summary]")).toContainText(host);
   await expect(page.locator('button[data-start="DEEP"]')).toBeVisible();
+  await expect(language).toHaveValue("de");
   await expect(consent, "an agreement is never filled in for the customer").not.toBeChecked();
 
   await page.goBack();
@@ -177,7 +181,7 @@ test.describe("on a phone", () => {
     const { user } = await runCustomer({ prefix: "steps-phone", signIn: false });
     await signIn(context, user.email);
     const button = page.locator('[data-step-screen] button[type="submit"]').filter({ visible: true });
-    const sideways = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const sideways = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
     await page.goto("/assessments/new");
     for (const [heading, count] of [
@@ -191,6 +195,22 @@ test.describe("on a phone", () => {
       expect(await sideways(), heading).toBeLessThanOrEqual(0);
       if (heading !== "Agree and start") await next(page);
     }
+  });
+
+  test("a tick box that was forgotten comes into view, above the big button", async ({ page, context }) => {
+    const { user } = await runCustomer({ prefix: "steps-forgotten", signIn: false });
+    await signIn(context, user.email);
+    await page.goto("/assessments/new?tier=DEEP&step=3");
+    await onStep(page, "Agree and start", "Step 3 of 3");
+    const start = page.locator('button[data-start="DEEP"]');
+    const forgotten = page.locator('input[name="consentDeep"]');
+    await hydrated(start);
+    await page.locator('input[name="consent"]').check();
+    await start.click();
+    await expect(forgotten).toBeFocused();
+    const room = async () => (await start.boundingBox()).y - (await forgotten.boundingBox()).y;
+    await expect.poll(room, "the button does not cover the box").toBeGreaterThan(20);
+    await expect(forgotten).toBeInViewport({ ratio: 1 });
   });
 });
 

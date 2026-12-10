@@ -116,7 +116,7 @@ export function PortalShell({
             <Icon name="lock" size={15} />
             {t("authorizedOnly")}
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <LanguagePicker />
             <Link href="/wallet" className="inline-flex items-center gap-2 rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 hover:border-slate-400">
               <Icon name="account_balance_wallet" size={16} />
@@ -135,9 +135,9 @@ export function PortalShell({
                 <Icon name="logout" size={18} />
               </button>
             </form>
-            <Link href="/assessments/new" className={`${BTN_PRIMARY} px-3 py-2 text-sm`}>
+            <Link href="/assessments/new" className={`${BTN_PRIMARY} min-h-9 px-2.5 py-2 text-sm sm:px-3`}>
               <Icon name="add" size={16} />
-              {t("new")}
+              <span className="sr-only sm:not-sr-only">{t("new")}</span>
             </Link>
           </div>
         </div>
