@@ -1,6 +1,8 @@
 // The guides: every guide of src/lib/guides.ts has a complete English text in messages/en.json,
 // with a title and description that fit a search result, links that lead somewhere, and only
-// placeholders the page can fill in. No server and no database: the registry is pure.
+// placeholders the page can fill in. A translation of a guide is whole or absent, and the language
+// addresses of the public pages ("/nl/guides/<slug>", src/i18n/config.ts) map onto pages that exist.
+// No server and no database: the registry and the address scheme are pure.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -22,8 +24,10 @@ import {
   parseInline,
   plainText,
 } from "../../src/lib/guides.ts";
+import { DEFAULT_LOCALE, LOCALES, isLocalizedPath, localePath, splitHref, splitLocalePath } from "../../src/i18n/config.ts";
 
-const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../messages");
+const here = path.dirname(fileURLToPath(import.meta.url));
+const dir = path.join(here, "../../messages");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
 const english = read("en.json");
 const items = english.guides.items;
@@ -221,15 +225,146 @@ test("the examples use example.com and no real verification value", () => {
   }
 });
 
-test("a translation of a guide keeps the links of the English text", () => {
+// --------------------------------------------------------------- translations
+//
+// A language gets its own address for a guide when its file has a title for it that differs from
+// English (src/lib/page-languages.ts). So a file translates a guide whole or not at all: a half
+// translation would be offered to search engines as a page in that language.
+
+const translations = fs
+  .readdirSync(dir)
+  .filter((name) => name.endsWith(".json") && name !== "en.json")
+  .map((file) => ({ file, locale: file.replace(".json", ""), guides: read(file).guides }))
+  .filter((entry) => entry.guides);
+
+const codeIn = (message) => parseInline(message).flatMap((part) => (part.type === "code" ? [part.text] : []));
+
+test("Dutch has every guide and every label of the guides page", () => {
+  const dutch = translations.find((entry) => entry.locale === "nl");
+  assert.ok(dutch, "nl.json has guides");
+  assert.deepEqual(Object.keys(dutch.guides.items).sort(), GUIDES.map((guide) => guide.key).sort());
+});
+
+test("a translation of a guide keeps the links and the code of the English text", () => {
   const source = new Map(strings(items));
-  for (const file of fs.readdirSync(dir).filter((name) => name.endsWith(".json") && name !== "en.json")) {
-    const translated = read(file).guides?.items;
-    if (!translated) continue;
-    for (const [key, message] of strings(translated)) {
+  for (const { file, guides } of translations) {
+    for (const [key, message] of strings(guides.items ?? {})) {
       assert.deepEqual(linksIn(message).sort(), linksIn(source.get(key) ?? "").sort(), `${file}: links of guides.items.${key}`);
+      assert.deepEqual(codeIn(message).sort(), codeIn(source.get(key) ?? "").sort(), `${file}: code of guides.items.${key}`);
     }
   }
+});
+
+test("a translation of a guide is whole, and counts as a translation", () => {
+  const labels = strings({ ...english.guides, items: {} }).map(([key]) => key);
+  for (const { file, guides } of translations) {
+    // The guides page: all of its labels, and a title of its own for the search result.
+    const own = new Map(strings({ ...guides, items: {} }));
+    for (const key of labels) assert.ok(own.has(key), `${file}: guides.${key} is missing`);
+    assert.notEqual(guides.metaTitle, english.guides.metaTitle, `${file}: guides.metaTitle is still English`);
+    assert.ok(guides.metaTitle.length <= 55, `${file}: guides.metaTitle is ${guides.metaTitle.length} characters`);
+    assert.ok(
+      guides.metaDescription.length >= 110 && guides.metaDescription.length <= 160,
+      `${file}: guides.metaDescription is ${guides.metaDescription.length} characters`,
+    );
+
+    const seenTitles = new Set();
+    const seenDescriptions = new Set();
+    for (const [key, item] of Object.entries(guides.items ?? {})) {
+      const source = new Map(strings(items[key] ?? {}));
+      const translated = new Map(strings(item));
+      assert.ok(source.size > 0, `${file}: guides.items.${key} is not a guide`);
+      for (const part of source.keys()) assert.ok(translated.has(part), `${file}: guides.items.${key}.${part} is missing`);
+      for (const [part, message] of translated) {
+        // An empty cell (the corner of a table) stays empty; everything else has words.
+        assert.equal(message.trim() === "", source.get(part).trim() === "", `${file}: guides.items.${key}.${part} is empty`);
+      }
+      assert.notEqual(item.title, items[key].title, `${file}: the title of ${key} is still English, so the guide would not count as translated`);
+      assert.ok(item.metaTitle.length >= 25 && item.metaTitle.length <= 55, `${file}: ${key}.metaTitle is ${item.metaTitle.length} characters`);
+      assert.ok(
+        item.metaDescription.length >= 110 && item.metaDescription.length <= 160,
+        `${file}: ${key}.metaDescription is ${item.metaDescription.length} characters`,
+      );
+      assert.ok(item.summary.length <= 140, `${file}: ${key}.summary is one line`);
+      for (const field of ["title", "metaTitle", "metaDescription", "summary"]) {
+        assert.equal(plainText(item[field]), item[field], `${file}: ${key}.${field} carries no marks`);
+        assert.deepEqual(placeholders(item[field]), [], `${file}: ${key}.${field} carries no placeholder`);
+      }
+      assert.ok(!seenTitles.has(item.metaTitle), `${file}: ${key}.metaTitle is used once`);
+      assert.ok(!seenDescriptions.has(item.metaDescription), `${file}: ${key}.metaDescription is used once`);
+      seenTitles.add(item.metaTitle);
+      seenDescriptions.add(item.metaDescription);
+    }
+  }
+});
+
+test("the Dutch guides write no price and no period into the text either", () => {
+  const dutch = translations.find((entry) => entry.locale === "nl");
+  // The one period that is not ours: the 72 hours the GDPR gives to report a data leak.
+  const notOurs = /binnen 72 uur/g;
+  for (const [key, message] of strings(dutch.guides.items)) {
+    assert.doesNotMatch(message, /[€$]\s?\d/, `nl.json: guides.items.${key}: an amount is written out`);
+    assert.doesNotMatch(
+      message.replace(notOurs, ""),
+      /\b\d+ (minuut|minuten|uur|uren|dag|dagen|werkdagen|week|weken)\b/,
+      `nl.json: guides.items.${key}: a period is written out`,
+    );
+    assert.ok(!message.includes("—"), `nl.json: guides.items.${key}: em dash`);
+  }
+});
+
+// ------------------------------------------------------------ language addresses
+
+const localized = ["/", "/sample-report", "/guides", ...GUIDES.map((guide) => guidePath(guide))];
+
+test("the homepage, the sample report, the guides page and every guide have language addresses, and nothing else has", () => {
+  for (const page of localized) assert.ok(isLocalizedPath(page), page);
+  for (const page of ["/start", "/login", "/abuse", "/pricing", "/dashboard", "/admin", "/delivery/abc", "/api/health", "/guides/", "/guides/a/b", "/guides/Upper", "/sample-report/x", ""]) {
+    assert.ok(!isLocalizedPath(page), `${page} has no language address`);
+  }
+});
+
+test("a language address is the language code in front of the page, and English has none", () => {
+  assert.equal(localePath("nl", "/"), "/nl");
+  assert.equal(localePath("nl", "/sample-report"), "/nl/sample-report");
+  assert.equal(localePath("nl", "/guides"), "/nl/guides");
+  assert.equal(localePath("nl", guidePath(GUIDES[0])), `/nl/guides/${GUIDES[0].slug}`);
+  assert.equal(localePath("nl", "/start"), "/start", "a page without language addresses keeps its address");
+  for (const page of localized) {
+    assert.equal(localePath(DEFAULT_LOCALE, page), page, `English keeps ${page}`);
+    for (const locale of LOCALES.filter((entry) => entry !== DEFAULT_LOCALE)) {
+      assert.deepEqual(splitLocalePath(localePath(locale, page)), { locale, path: page }, `${locale} ${page}`);
+    }
+    assert.deepEqual(splitLocalePath(page), { locale: null, path: page }, `${page} names no language`);
+  }
+});
+
+test("only a language we offer, in front of a page that has language addresses, is read as one", () => {
+  assert.deepEqual(splitLocalePath("/nl"), { locale: "nl", path: "/" });
+  assert.deepEqual(splitLocalePath("/nl/"), { locale: "nl", path: "/" });
+  // English is read too, so the proxy can send "/en/guides" on to "/guides".
+  assert.deepEqual(splitLocalePath("/en/guides"), { locale: "en", path: "/guides" });
+  for (const address of ["/nl/login", "/nl/dashboard", "/nl/start", "/nl/abuse", "/nl/admin", "/nl/api/health", "/xx/guides", "/NL/guides", "/nld/guides", "/nl/nl/guides", "/nlguides", "/guides/nl"]) {
+    assert.deepEqual(splitLocalePath(address), { locale: null, path: address }, address);
+  }
+});
+
+test("a link is split into its page and what follows it", () => {
+  assert.deepEqual(splitHref("/guides/x#part"), { path: "/guides/x", rest: "#part" });
+  assert.deepEqual(splitHref("/#pricing"), { path: "/", rest: "#pricing" });
+  assert.deepEqual(splitHref("/start?premium=1"), { path: "/start", rest: "?premium=1" });
+  assert.deepEqual(splitHref("/guides"), { path: "/guides", rest: "" });
+});
+
+test("no page of the app is named like a language", () => {
+  // "/nl" must always mean Dutch. Route groups such as (portal) add no part to the address.
+  const app = path.join(here, "../../src/app");
+  const top = (folder) =>
+    fs
+      .readdirSync(folder, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .flatMap((entry) => (entry.name.startsWith("(") ? top(path.join(folder, entry.name)) : [entry.name]));
+  for (const name of top(app)) assert.ok(!LOCALES.includes(name), `src/app/${name} would hide the language address /${name}`);
 });
 
 // --------------------------------------------------------------------- markup

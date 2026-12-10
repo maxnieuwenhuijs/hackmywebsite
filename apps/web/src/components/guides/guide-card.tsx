@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { Icon } from "@/components/icon";
-import { guidePath, type Guide } from "@/lib/guides";
+import type { Guide } from "@/lib/guides";
 
-/** One guide as a card: its kind, its title and one line about it. The whole card is the link. */
-export function GuideCard({ guide, kind, title, summary, read }: { guide: Guide; kind: string; title: string; summary: string; read: string }) {
+/**
+ * One guide as a card: its kind, its title and one line about it. The whole card is the link.
+ * `href` is the address of the guide in the language of the page (hrefFor in src/lib/page-languages.ts).
+ */
+export function GuideCard({ guide, href, kind, title, summary, read }: { guide: Guide; href: string; kind: string; title: string; summary: string; read: string }) {
   return (
     <Link
-      href={guidePath(guide)}
+      href={href}
       className="card-lift group flex h-full flex-col rounded-[2px] border border-slate-200 bg-white p-6 hover:border-slate-300"
     >
       <span className="flex items-center gap-3">

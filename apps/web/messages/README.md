@@ -87,9 +87,13 @@ result shows: at most 55 and 160 characters), `summary` (one line, on the cards)
 The English file decides how many there are: a translation follows its numbers. Which guides exist,
 their addresses and their code samples are in `src/lib/guides.ts`, not here.
 
-The guides are in English only for now (see `NEW-KEYS.md`). A guide that a locale file does not
+The guides are in English and Dutch (see `NEW-KEYS.md`). A guide that a locale file does not
 translate is shown in English and marked as English for browsers and search engines. Translate a
-guide whole, not half: its title decides whether the page counts as translated.
+guide whole, not half: its title decides whether the page counts as translated, and a translated
+guide gets its own address in that language (see "Language addresses" below). Translate the
+labels of the guides page (`guides.*` without `items`) in the same go, all of them.
+`tests/unit/guides.test.mjs` refuses a half guide, a title that is still English, and a
+`metaTitle`, `metaDescription` or `summary` that is too long for a search result or a card.
 
 Guide text may carry two marks. Keep them exactly as they are and translate only the words:
 
@@ -99,6 +103,32 @@ Guide text may carry two marks. Keep them exactly as they are and translate only
 
 Prices, periods and run times in a guide are placeholders (`{quick}`, `{proofDays}`, `{pentestTime}`
 and the like). Never write an amount or a number of days into the text.
+
+## Language addresses
+
+Four kinds of public page have an address per language: the homepage, the sample report, the guides
+page and every guide. English has the address without a prefix (`/guides/<slug>`); every other
+language has its code in front (`/nl/guides/<slug>`, and `/nl` for the homepage). Search engines
+index each address in its own language, and each page names the others (`hreflang`) and is listed
+in the sitemap. Every other page keeps one address and follows the cookie or the browser language.
+
+A language only gets its address for a page when its file has its own text for it. One message per
+page decides that: the language counts when its file has the message and it differs from English.
+
+| Page | The message that decides |
+|---|---|
+| `/` | `meta.description` |
+| `/sample-report` | `sampleReport.metaTitle` |
+| `/guides` | `guides.metaTitle` |
+| `/guides/<slug>` | `guides.items.<key>.title` |
+
+So translating a page is all it takes: its address, its `hreflang` line and its sitemap entry
+follow by themselves (`src/lib/page-languages.ts`). Until then the language's address for that page
+leads to the English one, so an English fallback is never offered as a translation. Do not
+translate one of these four messages before the rest of its page.
+
+Links in a message always carry the plain address (`/guides/<slug>`, `/sample-report`), in every
+language: the page turns them into the address of the language it is shown in.
 
 ## Placeholders (ICU MessageFormat)
 

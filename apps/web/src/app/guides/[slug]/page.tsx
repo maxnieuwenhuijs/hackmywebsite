@@ -6,10 +6,12 @@ import { JsonLd, RichText } from "@/components/guides/rich-text";
 import { Icon } from "@/components/icon";
 import { SiteHeader } from "@/components/site-header";
 import { englishMessages } from "@/i18n/messages";
+import { leaveAddressWithoutText } from "@/i18n/page";
 import { getI18n, getT } from "@/i18n/server";
 import { createTranslator } from "@/i18n/translator";
 import { guideCard, guideValues, hasGuideText, loadGuide, type GuideSection } from "@/lib/guide-content";
 import { GUIDES_PATH, guideByKey, guideBySlug, guidePath, plainText, type Guide } from "@/lib/guides";
+import { hrefFor, pageAlternates, pageUrl } from "@/lib/page-languages";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,15 +30,17 @@ async function readGuide(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await readGuide((await params).slug);
   if (!page) return {};
-  const { guide, content } = page;
+  const { guide, locale, content } = page;
+  // The address of the language shown, and the addresses of the languages that have this guide.
+  const alternates = pageAlternates(locale, guidePath(guide));
   return {
     title: `${content.metaTitle} | ${SITE_NAME}`,
     description: content.metaDescription,
-    alternates: { canonical: guidePath(guide) },
+    alternates,
     openGraph: {
       title: content.metaTitle,
       description: content.metaDescription,
-      url: guidePath(guide),
+      url: alternates.canonical,
       siteName: SITE_NAME,
       type: "article",
       publishedTime: guide.published,
@@ -153,9 +157,13 @@ export default async function GuidePage({ params }: Props) {
   const page = await readGuide((await params).slug);
   if (!page) notFound();
   const { guide, locale, t, f, values, content } = page;
+  await leaveAddressWithoutText(guidePath(guide));
   const home = await getT("home");
-  const url = `${SITE_URL}${guidePath(guide)}`;
-  // A guide this language has no text for is shown in English: say so to browsers and search engines.
+  // The address of each page in the language shown here, where that language has one.
+  const href = (path: string) => hrefFor(locale, path);
+  const url = pageUrl(locale, guidePath(guide));
+  // A guide this language has no text for is shown in English, at the English address: say so to
+  // browsers and search engines.
   const language = content.translated ? locale : "en";
   const kind = t(`kinds.${guide.kind}.label`);
   const related = guide.related
@@ -191,8 +199,8 @@ export default async function GuidePage({ params }: Props) {
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: t("home"), item: `${SITE_URL}/` },
-                { "@type": "ListItem", position: 2, name: t("eyebrow"), item: `${SITE_URL}${GUIDES_PATH}` },
+                { "@type": "ListItem", position: 1, name: t("home"), item: pageUrl(locale, "/") },
+                { "@type": "ListItem", position: 2, name: t("eyebrow"), item: pageUrl(locale, GUIDES_PATH) },
                 { "@type": "ListItem", position: 3, name: content.title, item: url },
               ],
             },
@@ -235,13 +243,13 @@ export default async function GuidePage({ params }: Props) {
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <li>
-                  <Link className="hover:text-slate-900" href="/">
+                  <Link className="hover:text-slate-900" href={href("/")}>
                     {t("home")}
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <Link className="hover:text-slate-900" href={GUIDES_PATH}>
+                  <Link className="hover:text-slate-900" href={href(GUIDES_PATH)}>
                     {t("eyebrow")}
                   </Link>
                 </li>
@@ -362,7 +370,7 @@ export default async function GuidePage({ params }: Props) {
               <h2 id="related" className="font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
                 {t("related")}
               </h2>
-              <Link className="group inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900" href={GUIDES_PATH}>
+              <Link className="group inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900" href={href(GUIDES_PATH)}>
                 {t("all")}
                 <Icon name="arrow_forward" size={18} className="text-blue-700 transition-transform group-hover:translate-x-0.5" />
               </Link>
@@ -372,6 +380,7 @@ export default async function GuidePage({ params }: Props) {
                 <GuideCard
                   key={entry.guide.key}
                   guide={entry.guide}
+                  href={href(guidePath(entry.guide))}
                   kind={t(`kinds.${entry.guide.kind}.label`)}
                   title={entry.title}
                   summary={entry.summary}
@@ -396,7 +405,7 @@ export default async function GuidePage({ params }: Props) {
             >
               {home("final.start")}
             </Link>
-            <Link className="rounded-[2px] border border-slate-600 px-6 py-3.5 text-sm font-medium text-white hover:border-slate-400" href="/sample-report">
+            <Link className="rounded-[2px] border border-slate-600 px-6 py-3.5 text-sm font-medium text-white hover:border-slate-400" href={href("/sample-report")}>
               {home("evidence.cta")}
             </Link>
           </div>

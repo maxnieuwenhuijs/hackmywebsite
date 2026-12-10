@@ -4,26 +4,33 @@ import { GuideCard } from "@/components/guides/guide-card";
 import { JsonLd } from "@/components/guides/rich-text";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
-import { getI18n, getT } from "@/i18n/server";
+import { leaveAddressWithoutText } from "@/i18n/page";
+import { getI18n, getLocale, getT } from "@/i18n/server";
 import { guideCard, guideValues, hasGuideText } from "@/lib/guide-content";
 import { GUIDES, GUIDES_PATH, GUIDE_KINDS, guidePath } from "@/lib/guides";
+import { hrefFor, pageAlternates, pageUrl } from "@/lib/page-languages";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT("guides");
   const title = t("metaTitle");
   const description = t("metaDescription");
+  const alternates = pageAlternates(await getLocale(), GUIDES_PATH);
   return {
     title: `${title} | ${SITE_NAME}`,
     description,
-    alternates: { canonical: GUIDES_PATH },
-    openGraph: { title, description, url: GUIDES_PATH, siteName: SITE_NAME, type: "website" },
+    alternates,
+    openGraph: { title, description, url: alternates.canonical, siteName: SITE_NAME, type: "website" },
     twitter: { card: "summary", title, description },
   };
 }
 
 export default async function GuidesPage() {
-  const { t, f } = await getI18n("guides");
+  await leaveAddressWithoutText(GUIDES_PATH);
+  const { locale, t, f } = await getI18n("guides");
+  // The address of each page in the language shown here, where that language has one.
+  const href = (path: string) => hrefFor(locale, path);
+  const url = pageUrl(locale, GUIDES_PATH);
   const home = await getT("home");
   const values = guideValues(f, await getT("tiers.bands"));
   const guides = GUIDES.filter(hasGuideText).map((guide) => ({ guide, ...guideCard(guide, t, values) }));
@@ -37,7 +44,7 @@ export default async function GuidesPage() {
           "@graph": [
             {
               "@type": "CollectionPage",
-              "@id": `${SITE_URL}${GUIDES_PATH}`,
+              "@id": url,
               name: t("metaTitle"),
               description: t("metaDescription"),
               isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
@@ -47,15 +54,15 @@ export default async function GuidesPage() {
                   "@type": "ListItem",
                   position: index + 1,
                   name: entry.title,
-                  url: `${SITE_URL}${guidePath(entry.guide)}`,
+                  url: pageUrl(locale, guidePath(entry.guide)),
                 })),
               },
             },
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: t("home"), item: `${SITE_URL}/` },
-                { "@type": "ListItem", position: 2, name: t("eyebrow"), item: `${SITE_URL}${GUIDES_PATH}` },
+                { "@type": "ListItem", position: 1, name: t("home"), item: pageUrl(locale, "/") },
+                { "@type": "ListItem", position: 2, name: t("eyebrow"), item: url },
               ],
             },
           ],
@@ -91,7 +98,7 @@ export default async function GuidesPage() {
               <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {group.map((entry, index) => (
                   <Reveal key={entry.guide.key} delay={(index % 3) * 60}>
-                    <GuideCard guide={entry.guide} kind={t(`kinds.${kind}.label`)} title={entry.title} summary={entry.summary} read={t("read")} />
+                    <GuideCard guide={entry.guide} href={href(guidePath(entry.guide))} kind={t(`kinds.${kind}.label`)} title={entry.title} summary={entry.summary} read={t("read")} />
                   </Reveal>
                 ))}
               </div>
@@ -113,7 +120,7 @@ export default async function GuidesPage() {
             >
               {home("final.start")}
             </Link>
-            <Link className="rounded-[2px] border border-slate-600 px-6 py-3.5 text-sm font-medium text-white hover:border-slate-400" href="/sample-report">
+            <Link className="rounded-[2px] border border-slate-600 px-6 py-3.5 text-sm font-medium text-white hover:border-slate-400" href={href("/sample-report")}>
               {home("evidence.cta")}
             </Link>
           </div>
