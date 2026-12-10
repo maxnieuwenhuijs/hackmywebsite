@@ -73,7 +73,8 @@
     "sampleReport": "نموذج تقرير",
     "pricing": "الأسعار",
     "signIn": "تسجيل الدخول",
-    "start": "ابدأ"
+    "start": "ابدأ",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -383,7 +384,7 @@
       "amounts": {
         "errorAmount": "أدخل مبلغًا لا يقل عن {min}.",
         "errorMax": "لا يمكن أن تتجاوز الشحنة الواحدة {max}.",
-        "cleanText": "عندما يعود التشغيل بنتيجة نظيفة، نحتفظ بالأقل بين الرسوم و{keep} ونعيد الباقي إلى رصيدك. ويراجع فريقنا أي رصيد مُعاد يتجاوز {review} قبل إضافته.",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "الشحن اختياري: أضف رصيدًا بدءًا من {min} دون ضريبة القيمة المضافة، وتبدأ الاختبارات منه. يمكن استخدام كل شحنة لمدة 42 يومًا، وما يتبقى منها بعد ذلك تنتهي صلاحيته."
       },
       "lotSource": {
@@ -819,7 +820,8 @@
       "package": "2. الباقة",
       "balance": "رصيدك: {amount} متاح",
       "packageNote1": "يرسم الفحص السريع خريطة الموقع ويفحصه بطلبات قراءة فقط. ويشغّل Pentest السرب الكامل دون تغيير البيانات. ويجوز لاختبار Deep أيضًا إثبات الأثر بتغيير كائنات ينشئها بنفسه، وذلك بموافقتك الصريحة فقط. الأسعار غير شاملة ضريبة القيمة المضافة، وحيثما تنطبق تضيفها Stripe عند الدفع.",
-      "packageNote2": "يكلّف الاختبار المكتمل سعره، والنتيجة النظيفة €50 كحد أقصى. والاختبار الذي ينتهي مبكرًا أو الذي توقفه يكلّف العمل المنجز، بحد أقصى السعر. وما لا يستخدمه التشغيل يبقى في رصيدك ما دام ذلك الرصيد صالحًا. وتُظهر صفحة المحفظة التواريخ.",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "cleanFee": "Clean result: we keep {fee}",
       "usually": "عادةً {typical} بعد بدئه",
       "quote": "اطلب عرض سعر",
       "fifo": "تُعالج عمليات التشغيل بترتيب وصولها.",
@@ -1256,7 +1258,7 @@
       },
       "clean": {
         "q": "ماذا لو لم يُعثر على شيء؟",
-        "a": "تُعد النتيجة نظيفة عندما تكون التغطية كاملة، ولم يتأكد شيء بدرجة متوسطة أو أعلى، ولا يُشتبه في شيء بدرجة عالية أو حرجة. وعندها تدفع €50 كحد أقصى: ويُعاد باقي السعر إلى رصيدك فورًا، أو بعد مراجعة من فريقنا إذا تجاوز €250."
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "ماذا لو فشل التشغيل؟",
@@ -1342,7 +1344,8 @@
       "exVat": "غير شامل ضريبة القيمة المضافة",
       "start": "ابدأ",
       "quote": "اطلب عرض سعر",
-      "footnote": "حيثما تنطبق ضريبة القيمة المضافة، تضيفها Stripe عند الدفع. يبقى الرصيد غير المستخدم صالحًا لمدة 42 يومًا. وإذا لم نجد شيئًا، تدفع €50 كحد أقصى."
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "لا يقرأ تقريرك أحد سواك.",
@@ -2282,5 +2285,28 @@
     "findingsHint": "لقطة عند نهاية التشغيل",
     "progressHint": "نُشرت أثناء التشغيل",
     "foot": "أُنشئ بواسطة المعاينة المحلية لـhackmywebsite.ai. أما تقرير التقييم الحقيقي فيكتبه عامل التشغيل ويختمه، ويتضمن الأدلة على كل نتيجة."
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

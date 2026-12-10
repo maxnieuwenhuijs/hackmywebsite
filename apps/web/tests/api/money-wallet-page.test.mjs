@@ -56,10 +56,10 @@ test("an empty wallet explains itself and promises only what is true", async () 
   assert.match(page.text, /A top-up is optional: add credit from €50, excluding VAT, and tests start from it\./);
   assert.match(page.text, /Each top-up can be used for 42 days\./);
   assert.match(page.text, /When a run is queued, the price of its package is held\./);
-  // The clean-result rule as isCleanResult and computeSettlement apply it (src/lib/pricing.ts).
+  // The clean-result rule as cleanFeeCents and computeSettlement apply it (src/lib/pricing.ts): the fee is per package.
   assert.match(
     page.text,
-    /When a run comes back clean, we keep the lower of the charge and €50 and credit the rest back to your balance\. A credit above €250 is checked by our team before it is added\./,
+    /When a run comes back clean, we keep the package's clean fee \(from €50\) and credit the rest back to your balance\. A credit above €250 is checked by our team before it is added\./,
   );
   assert.match(
     page.text,

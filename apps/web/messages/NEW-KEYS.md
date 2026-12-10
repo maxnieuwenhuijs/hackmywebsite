@@ -126,3 +126,20 @@ Amounts and dates arrive already formatted for the locale; do not write a curren
 | `tax.none.*` | 1 |
 | `tax.reverseCharge.*` | 1 |
 | `tax.vat.*` | 1 |
+
+## New keys of the intel feed (public /intel page and the run-page badges)
+
+18 new keys, added to `en.json` and `nl.json` and copied in English into the other 29 locale files.
+Translate these values in place in every locale file; keep every `{placeholder}` and ICU structure
+exactly as in English.
+
+| Group | Keys |
+|---|---|
+| `intel.*` | 17 |
+| `siteHeader.intel` | 1 |
+
+`intel.affected` is an ICU plural (`{count, plural, one {# account} other {# accounts}}`): keep
+the `count` variable and the `plural` structure. `intel.epssBadge` carries `{pct}`, a percentage
+already formatted for the language (for example "99.9%" or "99,9%"), so do not add a percent
+sign next to it. The `intel.*` sentences are the public feed page; `intel.kevBadge` and
+`intel.epssBadge` are also the short labels on the findings list of a run.

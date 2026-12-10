@@ -73,7 +73,8 @@
     "sampleReport": "Приклад звіту",
     "pricing": "Ціни",
     "signIn": "Увійти",
-    "start": "Почати"
+    "start": "Почати",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -383,7 +384,7 @@
       "amounts": {
         "errorAmount": "Введіть суму щонайменше {min}.",
         "errorMax": "Одне поповнення може становити не більше {max}.",
-        "cleanText": "Коли перевірка повертається чистою, ми залишаємо меншу із сум: вартість або {keep}, а решту повертаємо на ваш баланс. Кредит понад {review} перевіряє наша команда, перш ніж його буде додано.",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "Поповнення необов'язкове: додайте кредит від {min} без ПДВ, і перевірки запускатимуться з нього. Кожне поповнення можна використати протягом 42 днів. Те, що залишиться після цього, згорає."
       },
       "lotSource": {
@@ -819,7 +820,8 @@
       "package": "2. Пакет",
       "balance": "Ваш баланс: доступно {amount}",
       "packageNote1": "Швидке сканування досліджує сайт і перевіряє його запитами лише на читання. Pentest запускає повний рій без зміни даних. Тест Deep також може доводити вплив, змінюючи об'єкти, які він сам створює, і лише з вашої явної згоди. Ціни вказано без ПДВ; якщо ПДВ застосовується, Stripe додає його під час оплати.",
-      "packageNote2": "Завершений тест коштує свою ціну, чистий результат щонайбільше €50. Тест, що завершився раніше або який ви зупинили, коштує виконану роботу, але не більше ціни. Те, що запуск не використав, залишається на вашому балансі, доки цей кредит дійсний. Дати показано на сторінці гаманця.",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "cleanFee": "Clean result: we keep {fee}",
       "usually": "Зазвичай {typical} після старту",
       "quote": "Запросити пропозицію",
       "fifo": "Запуски обробляються в порядку надходження.",
@@ -1256,7 +1258,7 @@
       },
       "clean": {
         "q": "А якщо нічого не знайдено?",
-        "a": "Результат вважається чистим, якщо охоплення було повним, нічого середньої або вищої серйозності не підтверджено і немає підозр на високу чи критичну серйозність. Тоді ви платите щонайбільше €50: решта ціни одразу повертається на ваш баланс або після перевірки нашою командою, якщо сума перевищує €250."
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "А якщо запуск не вдасться?",
@@ -1342,7 +1344,8 @@
       "exVat": "без ПДВ",
       "start": "Почати",
       "quote": "Запросити пропозицію",
-      "footnote": "Якщо ПДВ застосовується, Stripe додає його під час оплати. Невикористаний баланс діє 42 дні. Якщо ми нічого не знайдемо, ви платите щонайбільше €50."
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "Лише ви можете прочитати свій звіт.",
@@ -2282,5 +2285,28 @@
     "findingsHint": "Знімок на кінець перевірки",
     "progressHint": "Опубліковано під час перевірки",
     "foot": "Створено локальним попереднім переглядом hackmywebsite.ai. Справжній звіт про оцінку складає та запечатує обробник, і він містить докази для кожної знахідки."
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

@@ -73,7 +73,8 @@
     "sampleReport": "Voorbeeldrapport",
     "pricing": "Prijzen",
     "signIn": "Inloggen",
-    "start": "Starten"
+    "start": "Starten",
+    "intel": "Dreigingsinformatie"
   },
   "portal": {
     "shell": {
@@ -383,7 +384,7 @@
       "amounts": {
         "errorAmount": "Vul een bedrag in van minstens {min}.",
         "errorMax": "Eén opwaardering mag hoogstens {max} zijn.",
-        "cleanText": "Komt een test schoon terug, dan houden we het laagste van de afschrijving en {keep} en schrijven we de rest terug op je saldo. Een tegoed boven {review} controleert ons team voordat het wordt toegevoegd.",
+        "cleanText": "Wanneer een test schoon terugkomt, houden we de clean fee van het pakket (vanaf {keep}) en schrijven we de rest terug op je saldo. Een credit boven {review} wordt door ons team gecontroleerd voordat het wordt toegevoegd.",
         "topup": "Opwaarderen is optioneel: voeg tegoed toe vanaf {min}, exclusief btw, en tests starten daaruit. Elke opwaardering is 42 dagen bruikbaar. Wat er daarna van over is, vervalt."
       },
       "lotSource": {
@@ -819,7 +820,7 @@
       "package": "2. Pakket",
       "balance": "Je saldo: {amount} beschikbaar",
       "packageNote1": "De Snelle scan brengt de site in kaart en controleert hem met lezende verzoeken. De Pentest zet de volledige swarm in zonder gegevens te wijzigen. De Deep-test mag ook impact bewijzen door objecten te wijzigen die hij zelf aanmaakt, alleen met jouw uitdrukkelijke toestemming. Prijzen zijn exclusief btw; waar btw van toepassing is, telt Stripe die op bij het afrekenen.",
-      "packageNote2": "Een voltooide test kost de prijs, een schoon resultaat maximaal €50. Een test die eerder eindigt of die je stopt, kost het gedane werk, tot maximaal de prijs. Wat een test niet gebruikt, blijft op je saldo staan zolang dat tegoed geldig is. De saldopagina toont de data.",
+      "packageNote2": "Een afgeronde test kost de prijs; een schoon resultaat houdt de clean fee van het pakket (vanaf €50). Een test die vroegtijdig eindigt of die je stopt, kost het geleverde werk, tot de prijs. Wat een test niet gebruikt, blijft op je saldo staan zolang dat krediet geldig is. De saldopagina toont de data.",
       "usually": "Meestal {typical} zodra hij start",
       "quote": "Vraag een offerte aan",
       "fifo": "Tests worden op volgorde van binnenkomst behandeld.",
@@ -831,7 +832,8 @@
       "fromBalance": "Start met {price} van je saldo",
       "pay": "Betaal {price} en start",
       "noPayments": "Betalen is op dit moment niet mogelijk. Een pakket dat je saldo dekt, kan wel starten.",
-      "followLive": "Je kunt de test live volgen. We laten het je weten zodra hij start."
+      "followLive": "Je kunt de test live volgen. We laten het je weten zodra hij start.",
+      "cleanFee": "Schoon resultaat: we houden {fee}"
     },
     "orders": {
       "all": "Alle tests",
@@ -923,7 +925,7 @@
         "chipDeclined": "Tegoed niet toegepast",
         "chipCredited": "Teruggestort",
         "title": "Schoon resultaat",
-        "intro": "De dekking was volledig en er is niets van niveau middel of hoger bevestigd. Bij een schoon resultaat houden we maximaal {fee} en storten we de rest van het bedrag terug.",
+        "intro": "De dekking was volledig en er is niets van niveau middel of hoger bevestigd. Bij een schoon resultaat houden we {fee} en storten we de rest van het bedrag terug.",
         "review": "Het tegoed van {credit} wordt beoordeeld: een tegoed boven {threshold} wordt eerst door ons team gecontroleerd. Tot er een besluit is, blijft de afschrijving van {charged} staan. Je krijgt een bericht als er een besluit is, en je hoeft niets te doen.",
         "declined": "We hebben dit resultaat gecontroleerd en het tegoed van {credit} niet toegepast, dus de afschrijving van {charged} blijft staan. Mail {support} en we nemen het met je door.",
         "credited": "We hebben {credit} teruggestort op je saldo. Deze test heeft je {charged} gekost.",
@@ -1256,7 +1258,7 @@
       },
       "clean": {
         "q": "Wat als er niets wordt gevonden?",
-        "a": "Een resultaat telt als schoon als de dekking volledig was, er niets van niveau middel of hoger is bevestigd en er niets van niveau hoog of kritiek wordt vermoed. Je betaalt dan maximaal €50: de rest van de prijs komt direct terug op je saldo, of na een controle door ons team als het om meer dan €250 gaat."
+        "a": "Een resultaat telt als schoon wanneer de dekking volledig was, niets van niveau middel of hoger is bevestigd en niets van niveau hoog of kritiek wordt vermoed. Je betaalt dan alleen de clean fee van het pakket (vanaf €50): de rest van de prijs gaat meteen terug naar je saldo, of na controle door ons team wanneer het meer is dan €250."
       },
       "fails": {
         "q": "Wat als de test mislukt?",
@@ -1342,7 +1344,8 @@
       "exVat": "exclusief btw",
       "start": "Starten",
       "quote": "Vraag een offerte aan",
-      "footnote": "Waar btw van toepassing is, telt Stripe die op bij het afrekenen. Ongebruikt saldo blijft 42 dagen geldig. Vinden we niets, dan betaal je maximaal €50."
+      "footnote": "Waar btw geldt, voegt Stripe die toe bij het afrekenen. Ongebruikt saldo blijft 42 dagen geldig. Als we niets vinden, betaal je alleen de clean fee van het pakket: vanaf €50.",
+      "cleanFee": "Schoon resultaat: we houden {fee}"
     },
     "sealed": {
       "title": "Alleen jij kunt je rapport lezen.",
@@ -4531,7 +4534,7 @@
       },
       "reviews": {
         "heading": "Schone resultaten die wachten op een besluit",
-        "help": "Bij een schoon resultaat houden we het laagste van de kosten en €50, en boeken we de rest terug als tegoed. Een tegoed boven €250 wordt pas toegepast als iemand hier het goedkeurt.",
+        "help": "Bij een schoon resultaat houden we de clean fee van het pakket van de test en schrijven we de rest terug. Een credit boven €250 wordt pas toegepast als iemand hier het goedkeurt.",
         "more": {
           "unused": "Een goedgekeurd tegoed wordt ongebruikt tegoed van de opwaarderingen die de test betaalden. Wil de klant het terug op de kaart, doe dan een gewone terugbetaling van zo'n opwaardering in de lijst hieronder ({action}), tot het bedrag dat daar als ongebruikt staat.",
           "approver": "Een tegoed boven {threshold} goedkeuren wacht op een tweede goedkeurder, net als elke geldactie van die grootte."
@@ -5270,5 +5273,28 @@
         "fileText": "Elke code opent de beheeromgeving één keer."
       }
     }
+  },
+  "intel": {
+    "metaTitle": "Recente datalekken en exploits | hackmywebsite.ai",
+    "metaDescription": "De kwetsbaarheden die aanvallers nu misbruiken, uit de catalogus met misbruikte kwetsbaarheden van CISA, en de nieuwste datalekken van Have I Been Pwned.",
+    "title": "Recente datalekken en exploits",
+    "intro": "Wat aanvallers nu misbruiken, en welke datalekken de meeste accounts hebben blootgelegd. Beide feeds komen uit openbare bronnen en verversen elk uur.",
+    "exploits": {
+      "title": "Onlangs misbruikt",
+      "intro": "Kwetsbaarheden die aanvallers in het wild misbruiken, nieuwste eerst. Dit zijn de gaten die vandaag een patch verdienen.",
+      "empty": "Er staan op dit moment geen nieuwe exploits in de lijst.",
+      "source": "Bron: de catalogus met misbruikte kwetsbaarheden van CISA"
+    },
+    "breaches": {
+      "title": "Onlangs getroffen",
+      "intro": "Datalekken die het laatst aan Have I Been Pwned zijn toegevoegd, nieuwste eerst.",
+      "empty": "Er staan op dit moment geen nieuwe datalekken in de lijst.",
+      "source": "Bron: Have I Been Pwned"
+    },
+    "unavailable": "Deze feed is nu niet beschikbaar. Bij de volgende verversing wordt het opnieuw geprobeerd.",
+    "ransomware": "Misbruikt in ransomwarecampagnes",
+    "kevBadge": "Actief misbruikt",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

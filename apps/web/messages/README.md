@@ -63,7 +63,7 @@ Keys are nested by page or component, for example:
 
 - `meta`, `footer`, `siteHeader`, `languagePicker`: shared chrome.
 - `home`, `scrollFilm`, `swarmRoles`, `reviews`: the homepage.
-- `login`, `confirmAddress`, `abuse`, `delivery`, `sampleReport`: public pages.
+- `login`, `confirmAddress`, `abuse`, `delivery`, `sampleReport`, `intel`: public pages.
 - `packages`, `tiers`: names, summaries and contents of the packages.
 - `portal.*`: the signed-in portal (`shell`, `dashboard`, `assessments`, `newTest`, `orders`,
   `run`, `status`, `runStatus`, `finalReport`, `swarm`, `explainer`, `domains`, `wallet`,

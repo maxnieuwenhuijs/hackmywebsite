@@ -276,7 +276,7 @@ test("the decision on a clean-result credit that waited for review is announced 
   const first = await cleanCreditAwaitingReview({ userId: approved.user.id, domain: approved.domain });
   const second = await cleanCreditAwaitingReview({ userId: declined.user.id, domain: declined.domain });
 
-  // €950 is above €100: the seeded admin asks, the second admin approves (S3d). Nothing is announced before that.
+  // €800 is above €100: the seeded admin asks, the second admin approves (S3d). Nothing is announced before that.
   const asked = await postForm(admin, "/admin/payments", `value="${first.refund.id}"`, { decision: "approve", note: "Coverage report checked" });
   assert.equal(asked.location, "/admin/payments?ok=approval-requested");
   assert.equal(await prisma.notification.count({ where: { userId: approved.user.id, kind: "clean_credit" } }), 0, "not announced before the approval");
@@ -289,11 +289,11 @@ test("the decision on a clean-result credit that waited for review is announced 
   assert.equal(no.location, "/admin/payments?ok=credit-declined");
 
   const added = await assertTold(approved.user, [["clean_credit", "Clean result credit added"]], "approved");
-  assert.equal(bodyOf(added, "Clean result credit added"), "We checked the clean result of your assessment. €950.00 was credited back to your balance.");
+  assert.equal(bodyOf(added, "Clean result credit added"), "We checked the clean result of your assessment. €800.00 was credited back to your balance.");
   assert.ok(added.mails[0].text.includes(`${TEST.appUrl}/assessments/${first.run.id}`), "the mail links to the assessment");
 
   const refused = await assertTold(declined.user, [["clean_credit_declined", "Clean result credit not applied"]], "declined");
-  assert.match(bodyOf(refused, "Clean result credit not applied"), /^We checked the clean result of your assessment and did not apply the credit of €950\.00\. Email \S+@\S+ and we will go through it with you\.$/);
+  assert.match(bodyOf(refused, "Clean result credit not applied"), /^We checked the clean result of your assessment and did not apply the credit of €800\.00\. Email \S+@\S+ and we will go through it with you\.$/);
 });
 
 // --------------------------------------------------------------- adjustments

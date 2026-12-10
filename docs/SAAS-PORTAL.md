@@ -85,12 +85,12 @@ Implemented: the tiers and the budget range ($50 to $10,000) are in `src/lib/ass
 - Completion releases the hold with a `RELEASE` ledger entry, writes a `CHARGE` entry and decrements the balance by the actual charge. A clean result adds a `CLEAN_CREDIT` entry.
 - Stripe Checkout is used when `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are both set. There is no publishable key. The webhook verifies the signature, credits our own `Payment` row exactly once however often the event arrives, writes a credit lot and ledger entry and emits a notification and a mail.
 - The local dev provider is only for local testing.
-- The customer never sees the internal cost multiplier. Prices, caps and the $15 clean fee are customer-facing only.
+- The customer never sees the internal cost multiplier. Prices, caps and the clean fee are customer-facing only.
 
 Implemented in `src/lib/wallet.ts`, `src/lib/pricing.ts`, `src/lib/stripe-payments.ts` and `src/lib/stripe-core.ts`:
 
 - The charge for a run is `min(cap, ceil(internal cost x 12.5))`. Complete, partial and cancelled runs are metered. Failed and inconclusive runs cost nothing, and so does a stop for an abuse complaint when no valid authorization is on file.
-- A clean result keeps `min(charge, $15)` and credits the rest back. A credit above $250 waits for a staff decision on `/admin/payments`.
+- A clean result keeps the clean fee of the package and model (2026-12-10: €50/€100/€200 on Flash, €100/€150/€300 on Elite, see [`CLEAN-FEE-PER-PACKAGE.md`](CLEAN-FEE-PER-PACKAGE.md)) and credits the rest back. A credit above €250 waits for a staff decision on `/admin/payments`.
 - Credit lots are used first in, first out and expire after 42 days. Credit that is held for an open run does not expire. Reminders go out on day 30 and day 38. The `credits` job runs hourly.
 - Every mutation locks the wallet row first, so two requests for one customer cannot spend the same credit.
 - Refunds of unused credit, refunds made at Stripe, refunds that fail later and card disputes are handled, and staff can make a manual adjustment with a reason. `/admin/payments` also checks that every wallet adds up.

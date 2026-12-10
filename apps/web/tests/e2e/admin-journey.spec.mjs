@@ -475,20 +475,20 @@ test.describe("staff journey", () => {
 
     // A clean result whose credit is above €250 waits for a decision (arranged with the money area's fixture).
     const waitingCredit = await cleanCreditAwaitingReview({ userId: state.userId, domain: state.domain });
-    expect(waitingCredit.creditCents).toBe(95_000);
+    expect(waitingCredit.creditCents).toBe(80_000);
     await page.goto(filtered);
     const reviews = page.getByRole("region", { name: "Clean results waiting for a decision" });
     const review = reviews.getByRole("listitem").filter({ hasText: customer.email });
-    await expect(review).toContainText(`€950.00 credit for ${customer.host}`);
+    await expect(review).toContainText(`€800.00 credit for ${customer.host}`);
     await expect(review).toContainText("charged €1,000.00");
     expect((await walletOf()).balanceCents, "nothing is credited before the decision").toBe(19_500);
     await review.getByRole("button", { name: "Approve credit" }).click(SUBMIT);
-    // €950 is above €100: the staff member of the story asks, and a second person with the Admin role approves (S3d).
+    // €800 is above €100: the staff member of the story asks, and a second person with the Admin role approves (S3d).
     await expect(page).toHaveURL(/\/admin\/payments\?ok=approval-requested$/);
     await expect(page.locator('[data-notice="ok"] p')).toHaveText("Waiting for a second approver.");
     expect((await walletOf()).balanceCents, "nothing is credited before the second approver").toBe(19_500);
     const approval = await prisma.moneyApproval.findFirstOrThrow({ where: { refundId: waitingCredit.refund.id, status: "pending" } });
-    expect([approval.kind, approval.amountCents, approval.requestedBy]).toEqual(["clean_credit", 95_000, staff.actor]);
+    expect([approval.kind, approval.amountCents, approval.requestedBy]).toEqual(["clean_credit", 80_000, staff.actor]);
     didAs("money.approval.request", `approval:${approval.id}`);
     await page.goto(filtered);
     const approvals = (on) => on.getByRole("region", { name: "Money actions waiting for a second approver" }).getByRole("listitem").filter({ hasText: customer.email });
@@ -513,7 +513,7 @@ test.describe("staff journey", () => {
       staff.actor,
       `admin:${TEST.adminEmail}`,
     ]);
-    expect((await walletOf()).balanceCents).toBe(19_500 + 95_000);
+    expect((await walletOf()).balanceCents).toBe(19_500 + 80_000);
     expect(await prisma.notification.count({ where: { userId: state.userId, title: "Clean result credit added" } })).toBe(1);
     await page.goto(filtered);
     await expect(page.getByRole("region", { name: "Clean results waiting for a decision" }).getByRole("listitem").filter({ hasText: customer.email })).toHaveCount(0);

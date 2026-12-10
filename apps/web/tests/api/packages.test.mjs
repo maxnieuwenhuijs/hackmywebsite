@@ -5,7 +5,7 @@
 // starts from the balance when it covers the price. Otherwise the customer pays for exactly that test: one
 // Checkout for the package price whose line names the test, so each test has an invoice of its own, and the
 // run is queued once the payment is in, by the webhook or by the return page, whichever comes first, once.
-// A completed test with findings pays its price, a clean one at most €50, a partial one the work done up to
+// A completed test with findings pays its price, a clean one keeps that package's clean fee, a partial one the work done up to
 // the price, and inconclusive, failed and cancelled runs pay nothing. Every amount is in euros.
 
 import { after, before, test } from "node:test";
@@ -339,7 +339,7 @@ test("a completed test with findings pays its package price, whatever the swarm 
   await assertBooks(customer.user.id);
 });
 
-test("a clean result pays at most €50: the rest of the price comes back to the balance", { skip }, async () => {
+test("a clean Quick scan keeps €50: the rest of the price comes back to the balance", { skip }, async () => {
   await drainQueue();
   const customer = await claimed("pkg-charge-clean");
   const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 240, coverage: { complete: true }, findings: [] });

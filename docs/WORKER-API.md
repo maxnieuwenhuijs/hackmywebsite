@@ -311,7 +311,7 @@ Statuses: `COMPLETE`, `PARTIAL`, `FAILED`, `INCONCLUSIVE`, and `CANCELLED` to co
 - `tokens`, `model` and `provider` are the same optional AI-usage block as Progress. Send the final counts here too; they are stored (and the provider cost frozen) before the run is settled, also when a stop order ends it.
 - `findings` and `coverage` of this call are the final ones. The portal keeps the short form of the findings (see Progress).
 
-Answer: `{ "status": "COMPLETE", "chargedCents": 99000, "bundleId": "report_..." }` for the Pentest of the claim example: a completed test costs its price, and the credit of this clean result (€940.00) is above €250, so it waits for staff and the full price stands until then. A second completion answers `409 run_not_active` and moves no money.
+Answer: `{ "status": "COMPLETE", "chargedCents": 99000, "bundleId": "report_..." }` for the Pentest of the claim example: a completed test costs its price, and the credit of this clean result (€890.00, the €990.00 price less the €100.00 clean fee of a Pentest) is above €250, so it waits for staff and the full price stands until then. A second completion answers `409 run_not_active` and moves no money.
 
 ### What the customer pays
 
@@ -325,7 +325,7 @@ The worker never names a price. It reports its internal cost, and the portal set
 | `PARTIAL` | `min(price, ceil(internalCostCents x 12.5))`: the work done, never more than the price |
 | `CANCELLED` after a stop order | The same formula on the cost up to the stop: the work done is charged. `0` when staff waived the charge |
 | `FAILED`, `INCONCLUSIVE` | `0`. The whole hold is released |
-| `COMPLETE` with a clean result | What the portal keeps: at most €50.00. The rest of the price is credited back in the same settlement. When that credit is above €250.00 (with the fixed packages: every clean Pentest and Deep test) it waits for a check by staff, and until then `chargedCents` is the full price |
+| `COMPLETE` with a clean result | What the portal keeps: the clean fee of the package and model (2026-12-10: €50/€100/€200 for Quick scan/Pentest/Deep on Flash, €100/€150/€300 on Elite, `cleanFeeCents(run.tier, run.premium)`), never more than the price. The rest of the price is credited back in the same settlement. When that credit is above €250.00 (with the fixed packages: every clean Pentest and Deep test) it waits for a check by staff, and until then `chargedCents` is the full price |
 | Any status, for a free retest queued before that offer ended on 9 December 2026 | `0`. Nothing was held for it, so nothing is released either |
 
 All amounts are in euro cents. During the run, `spentCents` in the answer to a progress report is `min(price, ceil(internalCostCents x 12.5))` on the cost so far. It is the meter the customer sees, not a charge. No new retest is queued any more (`apps/web/src/lib/retests.ts`). One that was queued before looks like any run of its package to the worker: the same `customerBudgetCents`, `internalCapCents` and briefing plan as the test it retests, and the claim does not say that it is a retest. Only its charge stays `0`.

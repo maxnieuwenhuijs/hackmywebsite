@@ -73,7 +73,8 @@
     "sampleReport": "Sample report",
     "pricing": "Pricing",
     "signIn": "Sign in",
-    "start": "Start"
+    "start": "Start",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -383,7 +384,7 @@
       "amounts": {
         "errorAmount": "Enter an amount of at least {min}.",
         "errorMax": "A single top-up can be at most {max}.",
-        "cleanText": "When a run comes back clean, we keep the lower of the charge and {keep} and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "A top-up is optional: add credit from {min}, excluding VAT, and tests start from it. Each top-up can be used for 42 days. What is left of it after that expires."
       },
       "lotSource": {
@@ -819,7 +820,7 @@
       "package": "2. Package",
       "balance": "Your balance: {amount} available",
       "packageNote1": "The Quick scan maps the site and checks it with read-only requests. The Pentest runs the full swarm without changing data. The Deep test may also prove impact by changing objects it creates itself, only with your explicit consent. Prices exclude VAT; where VAT applies, Stripe adds it at checkout.",
-      "packageNote2": "A completed test costs its price, a clean result at most €50. A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
       "usually": "Usually {typical} once it starts",
       "quote": "Ask for a quote",
       "fifo": "Runs are handled first in, first out.",
@@ -831,7 +832,8 @@
       "fromBalance": "Start with {price} from your balance",
       "pay": "Pay {price} and start",
       "noPayments": "Payments are not available right now. A package your balance covers can still start.",
-      "followLive": "You can follow the run live. We notify you the moment it starts."
+      "followLive": "You can follow the run live. We notify you the moment it starts.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "orders": {
       "all": "All assessments",
@@ -923,7 +925,7 @@
         "chipDeclined": "Credit not applied",
         "chipCredited": "Credited back",
         "title": "Clean result",
-        "intro": "Coverage was complete and nothing of medium severity or higher was confirmed. For a clean result we keep at most {fee} and credit the rest of the charge back.",
+        "intro": "Coverage was complete and nothing of medium severity or higher was confirmed. For a clean result we keep {fee} of the price and credit the rest back.",
         "review": "The credit of {credit} is under review: a credit above {threshold} is checked by our team before it is added. Until that is decided the charge of {charged} stands. You get a message when it is decided, and you do not need to do anything.",
         "declined": "We checked this result and did not apply the credit of {credit}, so the charge of {charged} stands. Email {support} and we go through it with you.",
         "credited": "We credited {credit} back to your balance. This run cost you {charged}.",
@@ -1256,7 +1258,7 @@
       },
       "clean": {
         "q": "What if nothing is found?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay at most €50: the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "What if the run fails?",
@@ -1342,7 +1344,8 @@
       "exVat": "excluding VAT",
       "start": "Start",
       "quote": "Ask for a quote",
-      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay at most €50."
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "Only you can read your report.",
@@ -4531,7 +4534,7 @@
       },
       "reviews": {
         "heading": "Clean results waiting for a decision",
-        "help": "For a clean result we keep the lower of the charge and €50 and credit the rest back. A credit above €250 is not applied until someone here approves it.",
+        "help": "For a clean result we keep the clean fee of the run's package and credit the rest back. A credit above €250 is not applied until someone here approves it.",
         "more": {
           "unused": "An approved credit becomes unused credit of the top-ups that paid for the run. When the customer wants it back on their card, make a normal refund of such a top-up in the list below ({action}), up to the amount shown there as unused.",
           "approver": "Approving a credit above {threshold} waits for a second approver, like any money action of that size."
@@ -5270,5 +5273,28 @@
         "fileText": "Each code opens the staff console once."
       }
     }
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

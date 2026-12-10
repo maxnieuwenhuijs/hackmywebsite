@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { supportEmail } from "@/lib/email-sender";
-import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
+import { CLEAN_REVIEW_THRESHOLD_CENTS, cleanFeeCents } from "@/lib/pricing";
 import { durationBand, isOpenStatus, isWorkingStatus, parseStopReason, planThresholds, spendPct } from "@/lib/assessments";
 import { packageForTier } from "@/lib/packages";
 import { meterCents } from "@/lib/retests";
@@ -16,6 +16,7 @@ import { thoughtFromEvent } from "@/lib/swarm-agents";
 import { Icon } from "@/components/icon";
 import { FindingIcon } from "@/components/finding-icon";
 import { findingKind } from "@/lib/finding-kinds";
+import { enrichRunFindings, formatPercent, type EnrichedFinding } from "@/lib/vuln-intel";
 import { FinalReportCard } from "@/components/portal/final-report-card";
 import { SwarmThinking } from "@/components/portal/swarm-thinking";
 import { IconLines, MoreInfo } from "@/components/portal/more-info";
@@ -28,6 +29,8 @@ import { runLive, type RunLive } from "../live";
 import { StatusChip } from "../status-chip";
 
 export const dynamic = "force-dynamic";
+
+type RunFinding = { title?: string; severity?: string; status?: string; endpoint?: string };
 
 type RunView = {
   id: string;
@@ -136,7 +139,7 @@ function Notice({ tone, children }: { tone: "ok" | "problem" | "info"; children:
  * side's: pricing.isCleanResult and wallet.settleRun). A credit above the review
  * threshold waits for a decision by staff, and this card says so until it is decided.
  */
-async function CleanResultCard({ runId, chargedCents, support, premium }: { runId: string; chargedCents: number; support: string; premium: boolean }) {
+async function CleanResultCard({ runId, chargedCents, support, premium, tier }: { runId: string; chargedCents: number; support: string; premium: boolean; tier: string }) {
   const { t, f } = await getI18n("portal.run.clean");
   const more = (await getT("portal.explainer"))("more");
   const [credit, review] = await Promise.all([
@@ -173,7 +176,7 @@ async function CleanResultCard({ runId, chargedCents, support, premium }: { runI
                 : t("small", { charged: f.eur(chargedCents) })}
       </p>
       <MoreInfo className="mt-3" label={more}>
-        {t("intro", { fee: f.eur(premium ? ELITE_CLEAN_FEE_CENTS : CLEAN_FEE_CENTS) })}
+        {t("intro", { fee: f.eur(cleanFeeCents(tier, premium)) })}
       </MoreInfo>
     </div>
   );
@@ -202,9 +205,15 @@ export default async function AssessmentDetailPage({
     prisma.runAuthorization.findUnique({ where: { runId: run.id }, select: { acceptedAt: true, statementVersion: true, aggressive: true } }),
   ]);
   const thoughts = recent.reverse().map(thoughtFromEvent).filter((event): event is NonNullable<typeof event> => Boolean(event));
-  const findings = Array.isArray(run.findings)
-    ? (run.findings as Array<{ title?: string; severity?: string; status?: string; endpoint?: string }>)
-    : [];
+  const findings: RunFinding[] = Array.isArray(run.findings) ? (run.findings as RunFinding[]) : [];
+  // KEV/EPSS badges are a bonus on top of the list. Without a CVE in any finding this makes no
+  // request at all, and if enrichment fails the list below renders exactly as it did before.
+  let findingsWithIntel: EnrichedFinding<RunFinding>[] = findings.map((finding) => ({ ...finding, cves: [], kev: null, epss: null }));
+  try {
+    findingsWithIntel = await enrichRunFindings(findings);
+  } catch {
+    // The badges are optional; the findings list keeps its plain shape.
+  }
   const thresholds = planThresholds(run.briefingPlan, run.customerBudgetCents);
   const expected = thresholds.length;
   // Rounded down, like the briefing thresholds: "50% of cap" means the 50% briefing is due.
@@ -273,7 +282,7 @@ export default async function AssessmentDetailPage({
         </MoreInfo>
       </div>
 
-      {run.status === "COMPLETE" && run.cleanCert === true ? <CleanResultCard runId={run.id} chargedCents={run.chargedCents} support={support} premium={run.premium} /> : null}
+      {run.status === "COMPLETE" && run.cleanCert === true ? <CleanResultCard runId={run.id} chargedCents={run.chargedCents} support={support} premium={run.premium} tier={run.tier} /> : null}
       <ReviewCard run={run} />
 
       {/* The next step: the place in the queue while the run waits, the report once it has ended. */}
@@ -371,7 +380,7 @@ export default async function AssessmentDetailPage({
               </p>
             ) : (
               <div className="divide-y divide-slate-100">
-                {findings.map((finding, index) => (
+                {findingsWithIntel.map((finding, index) => (
                   <div key={`${finding.title}-${index}`} className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
                     <div className="flex min-w-0 items-start gap-3">
                       <FindingIcon title={finding.title} endpoint={finding.endpoint} />
@@ -381,12 +390,26 @@ export default async function AssessmentDetailPage({
                       <p className="mt-1 break-all font-mono text-[11px] text-slate-500">{finding.endpoint || t("findings.noEndpoint")}</p>
                     </div>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap items-start justify-end gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2 py-1 text-xs font-medium capitalize text-slate-700">
                         <span className={`h-1.5 w-1.5 rounded-full ${isImportantFinding(finding.severity) ? "bg-red-500" : finding.severity === "medium" ? "bg-amber-400" : "bg-slate-300"}`} />
                         {finding.severity || "info"}
                       </span>
                       <span className="rounded-[2px] border border-slate-200 bg-slate-50 px-2 py-1 text-xs capitalize text-slate-600">{(finding.status || "confirmed").toLowerCase()}</span>
+                      {finding.kev ? (
+                        <span
+                          className="inline-flex items-center gap-1.5 rounded-[2px] border border-red-200 bg-red-50 px-2 py-1 text-xs font-medium text-red-700"
+                          title={finding.kev.name}
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                          {root("intel.kevBadge")}
+                        </span>
+                      ) : null}
+                      {finding.epss ? (
+                        <span className="rounded-[2px] border border-slate-200 bg-white px-2 py-1 text-xs text-slate-500">
+                          {root("intel.epssBadge", { pct: formatPercent(finding.epss.score, f.intl) })}
+                        </span>
+                      ) : null}
                     </div>
                   </div>
                 ))}

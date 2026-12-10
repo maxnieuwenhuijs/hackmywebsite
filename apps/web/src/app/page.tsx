@@ -414,7 +414,8 @@ export default async function HomePage() {
                     . Tick this box and “Start” opens the Elite variant.
                   </span>
                   <span className="mt-1 block text-xs leading-5 text-slate-600">
-                    If Elite finds nothing, we keep {price(ELITE_CLEAN_FEE_CENTS)} instead of {price(CLEAN_FEE_CENTS)}.
+                    Elite: if we find nothing, we keep{" "}
+                    {PACKAGES.filter((entry) => entry.premium).map((entry) => `${tp.t(`${entry.tier}.name`)} ${price(ELITE_CLEAN_FEE_CENTS[entry.tier])}`).join(" · ")}.
                   </span>
                 </span>
               </label>
@@ -449,6 +450,10 @@ export default async function HomePage() {
                       </span>
                     </p>
                     <p className="mt-1 text-xs text-slate-500">{t("pricing.exVat")}</p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      <span className="group-has-[.elite-check:checked]:hidden">{t("pricing.cleanFee", { fee: price(CLEAN_FEE_CENTS[entry.tier]) })}</span>
+                      <span className="hidden group-has-[.elite-check:checked]:inline">{t("pricing.cleanFee", { fee: price(ELITE_CLEAN_FEE_CENTS[entry.tier]) })}</span>
+                    </p>
                     <p className="mt-5 text-sm leading-6 text-slate-600">{tp.t(`${entry.tier}.summary`)}</p>
                     <ul className="mt-5 space-y-2">
                       {entry.contents.map((_, i) => tp.t(`${entry.tier}.contents.${i}`)).map((item) => (
@@ -501,7 +506,8 @@ export default async function HomePage() {
             {t("pricing.footnote")}
           </p>
           <p className="mt-2 hidden max-w-2xl text-sm leading-6 text-slate-500 group-has-[.elite-check:checked]:block">
-            Elite: if we find nothing, we keep {price(ELITE_CLEAN_FEE_CENTS)} instead of {price(CLEAN_FEE_CENTS)}.
+            Elite: if we find nothing, we keep{" "}
+            {PACKAGES.filter((entry) => entry.premium).map((entry) => `${tp.t(`${entry.tier}.name`)} ${price(ELITE_CLEAN_FEE_CENTS[entry.tier])}`).join(" · ")}.
           </p>
         </div>
       </section>
