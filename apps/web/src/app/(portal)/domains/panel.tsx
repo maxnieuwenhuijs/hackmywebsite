@@ -517,7 +517,7 @@ export async function DomainPanel({
                       <input id="document" name="document" type="file" required accept="application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg" className={`${INPUT} py-2`} />
                     </div>
                     <label className="flex items-start gap-3 text-xs leading-5 text-slate-600 sm:col-span-2">
-                      <input name="confirm" type="checkbox" required className="mt-0.5" />
+                      <input name="confirm" type="checkbox" required />
                       <span>
                         {t("manual.confirm", { host })}
                       </span>

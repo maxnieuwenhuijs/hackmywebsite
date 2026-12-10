@@ -94,18 +94,18 @@ test("the Quick scan is never sold as passive: its copy says read-only checks wi
   }
 });
 
-test("only a Deep test waits for an expert review, and its card says so and names the call", () => {
+test("no test waits for an expert review, and the Deep card names the call", () => {
   assert.deepEqual(PACKAGES.map((entry) => [entry.tier, entry.expertReview, needsExpertReview(entry.tier)]), [
     ["RECON", false, false],
     ["PENTEST", false, false],
-    ["DEEP", true, true],
+    ["DEEP", false, false],
   ]);
   assert.equal(needsExpertReview("deep"), false, "only the exact tier");
   const deep = packageForTier("DEEP");
   assert.ok(!deep.contents.some((line) => /reviews every finding/i.test(line)), "the Deep card promises no review");
   assert.ok(deep.contents.includes("With the released report, a link to plan a call with us about it"));
-  for (const entry of PACKAGES.filter((item) => !item.expertReview)) {
-    assert.ok(!entry.contents.some((line) => /review|call/i.test(line)), `${entry.tier}: no review or call is promised`);
+  for (const entry of PACKAGES) {
+    assert.ok(!entry.contents.some((line) => /review/i.test(line)), `${entry.tier}: no review is promised`);
   }
 });
 

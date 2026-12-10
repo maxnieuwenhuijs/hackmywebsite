@@ -107,7 +107,7 @@ export const PACKAGES: TestPackage[] = [
     testName: "Deep test",
     priceCents: 249_000,
     fromPrice: true,
-    expertReview: true,
+    expertReview: false, // gate retired 2026-12-10: a Deep report is released as soon as it is ready
     premium: {
       priceCents: 349_000,
       model: PREMIUM_MODEL,

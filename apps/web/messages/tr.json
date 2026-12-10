@@ -809,7 +809,7 @@
         },
         "complete": {
           "title": "Tamamlandı",
-          "text": "48 saatlik bir teslim kodunu e-postayla göndeririz. Bir Deep testin raporu, ekibimizden bir uzman bulgularını inceledikten sonra yayınlanır."
+          "text": "48 saatlik bir teslim kodunu e-postayla göndeririz."
         }
       },
       "empty": "Henüz test yok",
@@ -1351,7 +1351,7 @@
       },
       "duration": {
         "q": "Ne kadar sürer?",
-        "a": "Hızlı tarama başladıktan sonra genellikle {recon}, Pentest {pentest} ve Deep testi {deep} sürer. Beklerken portal sıradaki yerinizi ve tahmini bir başlangıç aralığını gösterir, testiniz başladığında da bir e-posta alırsınız. Deep testinin raporu, ekibimizden bir uzman bulguları inceledikten sonra gelir."
+        "a": "Hızlı tarama başladıktan sonra genellikle {recon}, Pentest {pentest} ve Deep testi {deep} sürer. Beklerken portal sıradaki yerinizi ve tahmini bir başlangıç aralığını gösterir, testiniz başladığında da bir e-posta alırsınız."
       }
     },
     "severity": {

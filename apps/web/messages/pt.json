@@ -809,7 +809,7 @@
         },
         "complete": {
           "title": "Concluída",
-          "text": "Enviamos por e-mail um código de entrega de 48 horas. O relatório de um teste Deep só é entregue depois de um especialista da nossa equipa rever as conclusões."
+          "text": "Enviamos por e-mail um código de entrega de 48 horas."
         }
       },
       "empty": "Ainda não há avaliações",
@@ -1351,7 +1351,7 @@
       },
       "duration": {
         "q": "Quanto tempo demora?",
-        "a": "Uma Análise rápida demora normalmente {recon} depois de começar, um Pentest {pentest} e um teste Deep {deep}. Enquanto espera, o portal mostra a sua posição na fila e uma janela de início estimada, e recebe um e-mail quando a execução começa. O relatório de um teste Deep segue depois de um especialista da nossa equipa rever as conclusões."
+        "a": "Uma Análise rápida demora normalmente {recon} depois de começar, um Pentest {pentest} e um teste Deep {deep}. Enquanto espera, o portal mostra a sua posição na fila e uma janela de início estimada, e recebe um e-mail quando a execução começa."
       }
     },
     "severity": {

@@ -252,7 +252,7 @@ export default async function NewAssessmentPage({
             </div>
             <div className="mt-4 rounded-[2px] border border-blue-200 bg-blue-50/60 p-4" data-elite>
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
-                <input name="premium" type="checkbox" value="on" defaultChecked={params.premium === "1"} className="elite-check mt-1" />
+                <input name="premium" type="checkbox" value="on" defaultChecked={params.premium === "1"} className="elite-check mt-0.5" />
                 <span>
                   <span className="font-semibold text-slate-900">{tAll("packages.elite.title")}</span>
                   <span className="mt-1 block text-xs leading-5 text-slate-600">{tAll("packages.elite.note")}</span>
@@ -280,11 +280,11 @@ export default async function NewAssessmentPage({
             <h2 className="text-sm font-semibold text-slate-900">{t("authorization")}</h2>
             <IconLines className="mt-2" lines={[["gavel", t("authorizationNote")]]} />
             <label className="mt-4 flex items-start gap-3 text-sm leading-6 text-slate-700">
-              <input name="consent" type="checkbox" required className="mt-1" />
+              <input name="consent" type="checkbox" required className="mt-0.5" />
               <span>{STANDARD_AUTHORIZATION}</span>
             </label>
             {/* The four documents the statement accepts, by the titles it names them with. A new tab, so the form keeps its choices. */}
-            <p className="ms-7 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-5 text-slate-500" data-agreement-links>
+            <p className="ms-8 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-5 text-slate-500" data-agreement-links>
               <span>{tAll("legal.referenced")}</span>
               {AGREEMENT_DOCS.map((doc) => (
                 <a key={doc.slug} className="font-medium text-blue-700 hover:underline" href={`/legal/${doc.slug}`} target="_blank" rel="noopener">
@@ -293,7 +293,7 @@ export default async function NewAssessmentPage({
               ))}
             </p>
             <label className="mt-4 hidden items-start gap-3 text-sm leading-6 text-slate-700 group-has-[.tier-deep:checked]:flex">
-              <input name="consentDeep" type="checkbox" className="mt-1" />
+              <input name="consentDeep" type="checkbox" className="mt-0.5" />
               <span>{DEEP_AUTHORIZATION}</span>
             </label>
           </section>

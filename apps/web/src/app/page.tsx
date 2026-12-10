@@ -435,7 +435,7 @@ export default async function HomePage() {
           <Reveal delay={80}>
             <div className="mt-8 max-w-2xl rounded-[2px] border border-blue-200 bg-blue-50/60 p-4">
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
-                <input id="pricing-elite" type="checkbox" className="elite-check mt-1" />
+                <input id="pricing-elite" type="checkbox" className="elite-check mt-0.5" />
                 <span>
                   <span className="font-semibold text-slate-900">{tp.t("elite.title")}</span>
                   <span className="mt-1 block text-xs leading-5 text-slate-600">{tp.t("elite.note")}</span>

@@ -809,7 +809,7 @@
         },
         "complete": {
           "title": "Dovršeno",
-          "text": "Šaljemo vam e-poštom kod za preuzimanje koji vrijedi 48 sati. Izvješće Deep testa objavljuje se tek nakon što stručnjak iz našeg tima pregleda njegove nalaze."
+          "text": "Šaljemo vam e-poštom kod za preuzimanje koji vrijedi 48 sati."
         }
       },
       "empty": "Još nema procjena",
@@ -1351,7 +1351,7 @@
       },
       "duration": {
         "q": "Koliko će trajati?",
-        "a": "Brzi pregled nakon pokretanja obično traje {recon}, Pentest {pentest}, a Deep test {deep}. Dok čekate, portal prikazuje vaše mjesto u redu i procijenjeno vrijeme početka, a e-poštom vas obavještavamo kada test počne. Izvješće Deep testa slijedi nakon što stručnjak iz našeg tima pregleda nalaze."
+        "a": "Brzi pregled nakon pokretanja obično traje {recon}, Pentest {pentest}, a Deep test {deep}. Dok čekate, portal prikazuje vaše mjesto u redu i procijenjeno vrijeme početka, a e-poštom vas obavještavamo kada test počne."
       }
     },
     "severity": {

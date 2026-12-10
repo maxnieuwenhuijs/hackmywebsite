@@ -809,7 +809,7 @@
         },
         "complete": {
           "title": "Completato",
-          "text": "Ti inviamo via email un codice di consegna valido 48 ore. Il report di un test Deep viene rilasciato solo dopo che un esperto del nostro team ne ha esaminato i risultati."
+          "text": "Ti inviamo via email un codice di consegna valido 48 ore."
         }
       },
       "empty": "Ancora nessuna analisi",
@@ -1351,7 +1351,7 @@
       },
       "duration": {
         "q": "Quanto tempo ci vuole?",
-        "a": "Una Scansione rapida richiede di solito {recon} dall’avvio, un Pentest {pentest} e un test Deep {deep}. Durante l’attesa, il portale mostra la tua posizione in coda e una finestra di avvio stimata, e ricevi un’email quando il test parte. Il report di un test Deep arriva dopo che un esperto del nostro team ha esaminato i risultati."
+        "a": "Una Scansione rapida richiede di solito {recon} dall’avvio, un Pentest {pentest} e un test Deep {deep}. Durante l’attesa, il portale mostra la tua posizione in coda e una finestra di avvio stimata, e ricevi un’email quando il test parte."
       }
     },
     "severity": {

@@ -809,7 +809,7 @@
         },
         "complete": {
           "title": "Complete",
-          "text": "We email a 48-hour delivery code. The report of a Deep test is released first, after an expert from our team has reviewed its findings."
+          "text": "We email a 48-hour delivery code."
         }
       },
       "empty": "No assessments yet",
@@ -1351,7 +1351,7 @@
       },
       "duration": {
         "q": "How long will it take?",
-        "a": "A Quick scan usually takes {recon} once it starts, a Pentest {pentest} and a Deep test {deep}. While you wait, the portal shows your place in the queue and an estimated start window, and you get an email when your run starts. The report of a Deep test follows once an expert from our team has reviewed the findings."
+        "a": "A Quick scan usually takes {recon} once it starts, a Pentest {pentest} and a Deep test {deep}. While you wait, the portal shows your place in the queue and an estimated start window, and you get an email when your run starts."
       }
     },
     "severity": {
@@ -2183,7 +2183,7 @@
           },
           "1": {
             "q": "How long does a first test take?",
-            "a": "Setting up takes a few minutes. A Quick scan usually takes {quickTime} once it starts, a Pentest {pentestTime} and a Deep test {deepTime}. The report of a Deep test follows once an expert from our team has reviewed the findings."
+            "a": "Setting up takes a few minutes. A Quick scan usually takes {quickTime} once it starts, a Pentest {pentestTime} and a Deep test {deepTime}."
           },
           "2": {
             "q": "Will the test disturb my site?",
@@ -2882,7 +2882,7 @@
             "list": {
               "0": "An agent team is fast, has a fixed price and can start today. That makes it practical to test before every launch, not once every few years.",
               "1": "A human tester is the better choice for work that is not a website: an office network, physical access or staff awareness. The same goes when a rule or a customer asks for a named, certified tester.",
-              "2": "In a Deep test you get both: the agents do the testing, and an expert from our team reviews every finding before the report is released."
+              "2": "In a Deep test the agents also prove the impact on objects they create themselves."
             }
           },
           "5": {

@@ -809,7 +809,7 @@
         },
         "complete": {
           "title": "Kész",
-          "text": "E-mailben küldünk egy 48 órás átadási kódot. Egy Deep teszt jelentését azután adjuk ki, hogy csapatunk egyik szakértője átnézte a megállapításait."
+          "text": "E-mailben küldünk egy 48 órás átadási kódot."
         }
       },
       "empty": "Még nincsenek vizsgálatok",
@@ -1351,7 +1351,7 @@
       },
       "duration": {
         "q": "Mennyi ideig tart?",
-        "a": "Egy Gyors szkennelés az indulás után általában {recon}, egy Pentest {pentest}, egy Deep teszt {deep} ideig tart. Várakozás közben a portál mutatja a helyét a sorban és a várható indulási időablakot, és e-mailt kap, amikor a futtatás elindul. Egy Deep teszt jelentése azután érkezik, hogy csapatunk egyik szakértője átnézte a megállapításokat."
+        "a": "Egy Gyors szkennelés az indulás után általában {recon}, egy Pentest {pentest}, egy Deep teszt {deep} ideig tart. Várakozás közben a portál mutatja a helyét a sorban és a várható indulási időablakot, és e-mailt kap, amikor a futtatás elindul."
       }
     },
     "severity": {

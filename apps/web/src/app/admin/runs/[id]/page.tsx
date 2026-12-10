@@ -193,7 +193,7 @@ export default async function AdminRunDossierPage({
               <label className={LABEL}>{tc("reason")}<input name="reason" required maxLength={500} className={INPUT} /></label>
               <label className={LABEL}>{t("controls.ticket")}<input name="ticketId" maxLength={100} className={INPUT} /></label>
               <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
-                <input type="checkbox" name="waiveCharge" className="mt-0.5" />
+                <input type="checkbox" name="waiveCharge" />
                 <span>{t("controls.kill.waive")}</span>
               </label>
               <button className={`${BTN_PRIMARY} px-3 py-2 text-xs`} type="submit">{t("controls.kill.button")}</button>
@@ -217,7 +217,7 @@ export default async function AdminRunDossierPage({
                 <label className={LABEL}>{tc("reason")}<input name="reason" required maxLength={500} className={INPUT} /></label>
                 <label className={LABEL}>{t("controls.ticket")}<input name="ticketId" maxLength={100} className={INPUT} /></label>
                 <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
-                  <input type="checkbox" name="waiveCharge" className="mt-0.5" />
+                  <input type="checkbox" name="waiveCharge" />
                   <span>{t("controls.killIp.waive")}</span>
                 </label>
                 <button className={`${BTN_PRIMARY} px-3 py-2 text-xs`} type="submit">{t("controls.killIp.button")}</button>
@@ -305,7 +305,7 @@ export default async function AdminRunDossierPage({
                         <textarea name="note" required minLength={10} maxLength={2000} rows={4} className={INPUT} />
                       </label>
                       <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
-                        <input type="checkbox" name="confirm" required className="mt-0.5" />
+                        <input type="checkbox" name="confirm" required />
                         <span>{t("review.confirm")}</span>
                       </label>
                       <button className={`${BTN_PRIMARY} px-3 py-2 text-xs`} type="submit">{t("review.release")}</button>
