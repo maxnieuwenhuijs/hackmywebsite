@@ -1,8 +1,70 @@
 # Worker client
 
-`worker.mjs` is the reference client for the hackmywebsite.ai worker API (`docs/WORKER-API.md`). With `request-log.mjs`, its logging HTTP helper, it is two standalone Node files without dependencies: no database, no Next.js imports, no customer secrets. Deploy the folder.
+`worker.mjs` is the reference client for the hackmywebsite.ai worker API (`docs/WORKER-API.md`). With `request-log.mjs`, its logging HTTP helper, it is a standalone Node client: no database, no Next.js imports, no customer secrets.
 
-It runs a mock scan. It proves the whole life of a run against a portal without the swarm runtime and without sending any traffic. The real scan adapter is plugged in at `runScan()`.
+**It runs the real scan by default** (`HMW_SCAN_ADAPTER=swarm`): it starts the repo's DSH engine for the claimed run, brokers stop orders and the budget, reports the real token cost, builds the report with the gated pipeline (evidence, claims, copy audit, kit) and uploads only the sealed ciphertext. `HMW_SCAN_ADAPTER=mock` keeps the old hard-coded scan that sends no traffic, for local demos and for a portal test without the DSH runtime. The real run needs a checkout of this repository (the engine, prompts and report kit live next to this folder), the DSH runtime and the model key.
+
+## Real scan (the adapter)
+
+| Variable | Meaning |
+|---|---|
+| `HMW_SCAN_ADAPTER` | `swarm` (default, real) or `mock` |
+| `HMW_SCAN_ENGINE` | `agent` (default: one DSH agent via `runner.mjs`) or `swarm` (ten lanes plus the in-run Overseer via `swarm.mjs`) |
+| `HMW_REPORT_LANG` | report language when the run carries none (default `en`) |
+| `DSH_HOME` | the DSH home with the profiles and `.credentials.yaml` (default `%USERPROFILE%\.dsh`) |
+| `ORCAROUTER_API_KEY` | the OrcaRouter key; normally stored in `~/.dsh/.credentials.yaml`, not exported. It is what enables the Orca models below |
+| `DSH_PRICING_FILE` | the **fallback** pricing file, used only when no OrcaRouter key is configured (for a DeepSeek run: `pricing.deepseek.json`). The worker switches the cost meter per run for Orca runs |
+| `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` | the **fallback** model/provider reported when no OrcaRouter key is configured (default `deepseek-flash` / `deepseek`); ignored for Orca runs |
+| `AI_USD_EUR_RATE` | EUR per USD, for the cap → budget conversion (default 0.92) |
+| `HMW_SCAN_MAX_MS` | safety ceiling for one scan (default 6 hours) |
+
+## The model of a run: Flash or Ultra
+
+The portal puts the customer's choice in the claim (`run.premium`, `run.requestedModel`), and the
+worker runs each claimed run on that model. The portal gives a worker one active run at a time, so
+the adapter switches the model per run inside the one worker process:
+
+| Claim | DSH model | Patch layer | Pricing file |
+|---|---|---|---|
+| normal run, OrcaRouter key present | `orca/orcacyber-flash-1.0` (Orca Flash) | `worker/model-orca-flash.patch.yml` | `pricing.orca-flash.json` |
+| Elite run: `run.premium === true` or `run.requestedModel` contains `ultra` | `orca/orcacyber-ultra-1.0` (Orca Ultra) | `worker/model-orca-ultra.patch.yml` | `pricing.orca-ultra.json` |
+| no OrcaRouter key configured (fallback) | `HMW_SCAN_MODEL` (default `deepseek-flash`) | none | `DSH_PRICING_FILE` |
+
+How the switch is applied, before every `startScan`:
+
+- **DSH model:** the adapter sets `process.env.DSH_EXTRA_PATCHES` to the absolute path of the
+  chosen overlay (empty string for the fallback, so a previous Elite run cannot leak its overlay
+  into the next one). `dsh-runtime.mjs` reads that variable at launch time and appends
+  `--patch <path>` per entry, on Windows and Linux. The two overlays define the OrcaRouter
+  provider (`apiKeyEnv: ORCAROUTER_API_KEY`, `https://api.orcarouter.ai/v1`) and
+  `agent-default-model`: Flash with `reasoningEffort: high`, Ultra without it (Ultra does not
+  support `reasoningEffort` and DSH would refuse the run). The host no longer needs an Orca
+  profile installed for this: the overlay is layered over the host's headless profile.
+- **Cost meter:** the adapter calls `runner.setPricingFile(<repo>/pricing.orca-*.json)` so the
+  metered cost belongs to the model of this run, and `runner.setPricingFile()` (no argument) on
+  the fallback to restore `DSH_PRICING_FILE`.
+- **Report:** the chosen model and provider are in the result and in every progress report, which
+  is what the portal shows and costs the run with. Proof that a worker is on Orca is its key in
+  `~/.dsh/.credentials.yaml`; `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` are only the fallback.
+
+The adapter (`scan-adapter.mjs`) converts the run's EUR internal cap into the engine's USD budget
+(`cap / 100 / AI_USD_EUR_RATE`), streams the engine's bus into progress and notes, stops the whole
+process tree on a stop order or when the portal says the budget is spent, and reports
+`coverage.complete` only when the engine's own goal check passed. The report (`report-pipeline.mjs`)
+runs, in order: `evidence_build`, `verify_claims`, `report_ai`, `verify_claims --copy --lang`,
+`advisor`, `report_kit_build`, `report-kit/bundle.mjs`. It **fails closed**: a blocked gate completes
+the run as `INCONCLUSIVE` for staff review and no report leaves the worker; `--force` is never passed.
+
+`probe.mjs` in the repository root appends one request-log row per probe when `HMW_REQUEST_LOG` is set;
+the adapter points it at the run's own log. Commands the agents run that do not go through `probe.mjs`
+(Chrome, nuclei) are not in that log yet.
+
+Requirements for a real run: DSH installed, a model key in `~/.dsh/.credentials.yaml` (the
+OrcaRouter key for the production models, or the DeepSeek key for the fallback), an authorized
+target, and the egress tunnel or the local `HMW_EGRESS_IP` override. A premium (Elite) run is
+logged and runs on Orca Ultra; a normal run on a host with the OrcaRouter key runs on Orca Flash;
+with neither key-configuration the run falls back to `HMW_SCAN_MODEL` (DeepSeek) with a warning in
+the worker log. The customer's choice is per run, not a host setting.
 
 ## What it does
 
@@ -66,6 +128,33 @@ HMW_MOCK_SCAN_MS=15000
 - `HMW_SCANNER_USER_AGENT`: the User-Agent every request of the scan carries, at most 300 characters. The portal keeps it with the run (`Run.scannerUserAgent`) and staff quote it in the reply to an abuse notice, so the scan adapter must send exactly this value.
 
 Twenty requests without a valid token from one address in ten minutes lock that address out of the worker API for the rest of the ten minutes (`429 too_many_attempts`). After fixing a wrong token, wait for that.
+
+## Known-vulnerability feeds
+
+The agent has two ways to find a publicly known vulnerability:
+
+- **nuclei** proves it, for the vulnerabilities that have a template: the official set in
+  `HMW_NUCLEI_TEMPLATES` plus our own in `nuclei-templates-custom/` (rules for adding one are
+  in that folder's README).
+- **`stack-intel.mjs`** covers the rest. It reads which software and versions the target runs
+  and looks them up: JavaScript libraries in the retire.js repository, server software and
+  the WordPress core in the NVD, WordPress plugins and themes in Wordfence Intelligence. Its
+  leads are ranked with CISA KEV and EPSS and are always SUSPECTED: a version number is not
+  a proof. Its requests to the target go through `probe.mjs`, so they are in the request log.
+
+`scripts/update-scan-feeds.sh` refreshes the nuclei templates and the feed files in
+`HMW_FEEDS_DIR`. Run it daily from the worker user's crontab:
+
+```
+10 4 * * * cd /opt/hackmywebsite && bash scripts/update-scan-feeds.sh >> /var/lib/hmw/feeds/update.log 2>&1
+```
+
+Without `WORDFENCE_API_KEY` the Wordfence feed is skipped and a scan says so in the notes of
+`stack-intel.mjs`. The Wordfence parser follows the documented record format (`software[]`
+with `slug`, `type` and `affected_versions`); it has not been run against a live feed yet,
+because that needs the key. KEV and EPSS need no job: `intel.mjs` fetches them on demand.
+
+Self-test, offline: `node --test stack-intel-selftest.mjs`.
 
 ## Local test
 

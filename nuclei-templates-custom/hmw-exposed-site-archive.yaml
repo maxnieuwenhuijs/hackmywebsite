@@ -1,0 +1,40 @@
+id: hmw-exposed-site-archive
+
+info:
+  name: Downloadable archive of the site in the web root
+  author: hackmywebsite.ai
+  severity: high
+  description: |
+    A ZIP archive named after the site or after a common backup name can be downloaded
+    without signing in. Such an archive usually holds the source code and the configuration,
+    including database passwords.
+  remediation: Remove the archive from the web root and rotate every secret it contains.
+  tags: hmw,exposure,backup
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/{{Hostname}}.zip"
+      - "{{BaseURL}}/{{DN}}.zip"
+      - "{{BaseURL}}/backup.zip"
+      - "{{BaseURL}}/site.zip"
+      - "{{BaseURL}}/www.zip"
+      - "{{BaseURL}}/public_html.zip"
+
+    stop-at-first-match: true
+    max-size: 2048
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: binary
+        part: body
+        binary:
+          - "504B0304"
+
+      - type: dsl
+        dsl:
+          - "!contains(tolower(header), 'text/html')"
