@@ -1677,8 +1677,7 @@
         "0": "Tout ce que comprend le Pentest",
         "1": "Preuve d’impact : les agents peuvent modifier des objets qu’ils créent eux-mêmes, puis les rétablir",
         "2": "Uniquement avec votre consentement explicite pour les tests qui modifient des données",
-        "3": "Un expert de notre équipe relit chaque constat avant que le rapport ne vous soit remis",
-        "4": "Avec le rapport remis, un lien pour planifier un appel avec nous à son sujet"
+        "3": "Avec le rapport remis, un lien pour planifier un appel avec nous à son sujet"
       }
     },
     "onRequest": {

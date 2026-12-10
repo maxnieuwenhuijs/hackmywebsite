@@ -1677,8 +1677,7 @@
         "0": "Sve što uključuje Pentest",
         "1": "Dokaz utjecaja: agenti smiju mijenjati objekte koje sami izrade i zatim ih vratiti",
         "2": "Samo uz vašu izričitu suglasnost za testove koji mijenjaju podatke",
-        "3": "Stručnjak iz našeg tima pregledava svaki nalaz prije nego što vam izvješće bude objavljeno",
-        "4": "Uz objavljeno izvješće dobivate poveznicu za dogovor razgovora s nama o njemu"
+        "3": "Uz objavljeno izvješće dobivate poveznicu za dogovor razgovora s nama o njemu"
       }
     },
     "onRequest": {

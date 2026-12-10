@@ -1677,8 +1677,7 @@
         "0": "Minden, ami a Pentestben benne van",
         "1": "A hatás bizonyítása: az ügynökök módosíthatják az általuk létrehozott objektumokat, majd visszaállítják őket",
         "2": "Csak az Ön kifejezett hozzájárulásával az adatot módosító tesztekhez",
-        "3": "Csapatunk egyik szakértője minden megállapítást átnéz, mielőtt a jelentést kiadjuk Önnek",
-        "4": "A kiadott jelentéssel együtt egy link, amellyel egyeztethet velünk egy hívást róla"
+        "3": "A kiadott jelentéssel együtt egy link, amellyel egyeztethet velünk egy hívást róla"
       }
     },
     "onRequest": {

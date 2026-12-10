@@ -1677,8 +1677,7 @@
         "0": "Todo lo del Pentest",
         "1": "Prueba del impacto: los agentes pueden cambiar objetos que crean ellos mismos, y luego revertirlos",
         "2": "Solo con tu consentimiento explícito para pruebas que cambian datos",
-        "3": "Un experto de nuestro equipo revisa cada hallazgo antes de entregarte el informe",
-        "4": "Junto con el informe entregado, un enlace para programar una llamada con nosotros sobre él"
+        "3": "Junto con el informe entregado, un enlace para programar una llamada con nosotros sobre él"
       }
     },
     "onRequest": {

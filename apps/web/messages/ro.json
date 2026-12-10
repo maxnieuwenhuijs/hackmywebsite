@@ -1677,8 +1677,7 @@
         "0": "Tot ce include Pentest",
         "1": "Dovada impactului: agenții pot modifica obiecte create chiar de ei și apoi le readuc la starea inițială",
         "2": "Doar cu acordul dvs. explicit pentru teste care modifică date",
-        "3": "Un expert din echipa noastră verifică fiecare constatare înainte ca raportul să vă fie eliberat",
-        "4": "Împreună cu raportul eliberat, un link pentru a programa o discuție cu noi despre el"
+        "3": "Împreună cu raportul eliberat, un link pentru a programa o discuție cu noi despre el"
       }
     },
     "onRequest": {

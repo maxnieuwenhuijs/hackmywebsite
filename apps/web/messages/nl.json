@@ -1677,8 +1677,7 @@
         "0": "Alles uit de Pentest",
         "1": "Bewijs van impact: de agents mogen objecten wijzigen die ze zelf aanmaken, en zetten ze daarna terug",
         "2": "Alleen met jouw uitdrukkelijke toestemming voor tests die gegevens wijzigen",
-        "3": "Een expert uit ons team beoordeelt elke bevinding voordat het rapport naar je gaat",
-        "4": "Bij het vrijgegeven rapport een link om een gesprek met ons erover in te plannen"
+        "3": "Bij het vrijgegeven rapport een link om een gesprek met ons erover in te plannen"
       }
     },
     "onRequest": {

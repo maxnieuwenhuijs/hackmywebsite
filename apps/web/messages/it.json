@@ -1677,8 +1677,7 @@
         "0": "Tutto ciò che include il Pentest",
         "1": "Prova dell’impatto: gli agenti possono modificare oggetti creati da loro stessi e ripristinarli",
         "2": "Solo con il tuo consenso esplicito per i test che modificano dati",
-        "3": "Un esperto del nostro team esamina ogni risultato prima che il report ti venga rilasciato",
-        "4": "Insieme al report rilasciato, un link per fissare una chiamata con noi per parlarne"
+        "3": "Insieme al report rilasciato, un link per fissare una chiamata con noi per parlarne"
       }
     },
     "onRequest": {

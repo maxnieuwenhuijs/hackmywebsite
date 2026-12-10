@@ -1677,8 +1677,7 @@
         "0": "Everything in the Pentest",
         "1": "Proof of impact: the agents may change objects they create themselves, and revert them",
         "2": "Only with your explicit consent for tests that change data",
-        "3": "An expert from our team reviews every finding before the report is released to you",
-        "4": "With the released report, a link to plan a call with us about it"
+        "3": "With the released report, a link to plan a call with us about it"
       }
     },
     "onRequest": {

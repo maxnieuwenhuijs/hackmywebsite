@@ -1677,8 +1677,7 @@
         "0": "Pentest içindeki her şey",
         "1": "Etki kanıtı: ajanlar yalnızca kendi oluşturdukları nesneleri değiştirebilir ve geri alır",
         "2": "Yalnızca veri değiştiren testler için açık onayınızla",
-        "3": "Rapor size sunulmadan önce ekibimizden bir uzman her bulguyu inceler",
-        "4": "Sunulan raporla birlikte, rapor hakkında bizimle görüşme planlamanız için bir bağlantı"
+        "3": "Sunulan raporla birlikte, rapor hakkında bizimle görüşme planlamanız için bir bağlantı"
       }
     },
     "onRequest": {
