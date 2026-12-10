@@ -59,6 +59,7 @@ test("the facts are whole sentences: no placeholder left open and no text that i
 });
 
 test("the facts only hold what any visitor may read", () => {
+  assert.doesNotMatch(systemPrompt({ facts, locale: "en", customer: null }), /deep\s*seek/i, "whose model it is");
   assert.doesNotMatch(facts, /markup|margin|internal (?:cost|budget)|provider cost/i);
   for (const { priceCents } of PACKAGES) {
     const cap = (priceCents / MARKUP / 100).toFixed(2);

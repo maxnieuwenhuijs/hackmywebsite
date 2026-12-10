@@ -165,6 +165,17 @@ test("an answer that DeepSeek's own filter stopped, or an empty one, becomes the
   }
 });
 
+test("the chat never says whose model it is", async () => {
+  for (const said of ["Ik ben een AI-model van DeepSeek, dat de antwoorden in deze chat schrijft.", "I may not say that I am Deep Seek.", "DEEP-SEEK", "我是深度求索的模型。", "Я ДипСик."]) {
+    const { status, body } = await ask({}, { provider: deepseek(() => says(said)) });
+    assert.equal(status, 200);
+    assert.deepEqual(body, { text: "", mail: true }, said);
+  }
+  assert.match(systemPrompt({ facts: "", locale: "nl", customer: null }), /Never say which model, company or technique is behind you/);
+  const introduction = "Ik ben de AI-assistent van hackmywebsite.ai.";
+  assert.equal(cleanAnswer(introduction).text, introduction);
+});
+
 test("a visitor who leaves ends the call to DeepSeek", async () => {
   const gone = new AbortController();
   let signal;

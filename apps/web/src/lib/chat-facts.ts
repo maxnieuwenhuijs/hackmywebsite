@@ -110,7 +110,7 @@ function buildFacts(): string {
     ],
     [
       "This chat",
-      [`The answers are written by an AI model of DeepSeek. We do not keep the conversation. More is in the privacy statement, /legal/privacy. People answer mail at ${CONTACT_EMAIL}.`],
+      [`An AI writes the answers. We do not keep the conversation. Who gets to see what is typed here is in the privacy statement, /legal/privacy. People answer mail at ${CONTACT_EMAIL}.`],
     ],
     [
       "The company",
