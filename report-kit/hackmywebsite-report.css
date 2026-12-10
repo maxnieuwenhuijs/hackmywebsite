@@ -12,13 +12,16 @@
 
 /* 1. tokens =============================================================== */
 :root {
+  /* A report is always light, also where the visitor's device or browser prefers dark. "only" keeps a
+     browser from darkening the page itself; one that does not know the word keeps the line above it. */
   color-scheme: light;
+  color-scheme: only light;
   --font: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* the logo's type, as on the site: the name in the title font, ".ai" in the accent font */
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-accent: "Reddit Sans", ui-sans-serif, system-ui, sans-serif;
-  /* the blue of the logo: blue-600 of the site (oklch below), blue-500 of the favicon in dark */
+  /* the blue of the logo: blue-600 of the site (oklch below) */
   --logo-blue: #155DFC;
 
   --bg: #F8FAFC;
@@ -86,96 +89,6 @@
 
 @supports (color: oklch(0% 0 0)) {
   :root { --logo-blue: oklch(54.6% 0.245 262.881); }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --logo-blue: #3B82F6;
-    --bg: #0B1120;
-    --surface: #0F172A;
-    --well: #162036;
-    --line: #1E293B;
-    --line-strong: #334155;
-    --line-hover: #475569;
-    --ink: #E2E8F0;
-    --ink-2: #CBD5E1;
-    --muted: #94A3B8;
-    --faint: #64748B;
-    --primary: #E2E8F0;
-    --primary-hover: #FFFFFF;
-    --on-primary: #0F172A;
-    --accent: #2563EB;
-    --accent-hover: #3B82F6;
-    --accent-ink: #8AB4FF;
-    --accent-soft: rgba(37, 99, 235, .14);
-    --accent-line: rgba(96, 165, 250, .32);
-    --navy: #131D33;
-    --navy-line: #243049;
-    --crit: #F87171; --crit-solid: #DC2626; --crit-ink: #FCA5A5; --crit-bg: rgba(220, 38, 38, .12); --crit-line: rgba(248, 113, 113, .32); --crit-strong: rgba(248, 113, 113, .5);
-    --warn: #FBBF24; --warn-ink: #FCD34D; --warn-bg: rgba(217, 119, 6, .12); --warn-line: rgba(251, 191, 36, .3);
-    --ok: #34D399; --ok-ink: #6EE7B7; --ok-bg: rgba(5, 150, 105, .12); --ok-line: rgba(52, 211, 153, .3);
-    --info: #60A5FA; --info-ink: #93C5FD; --info-bg: rgba(37, 99, 235, .12); --info-line: rgba(96, 165, 250, .3);
-    --sev-kritiek: #DC2626;
-    --sev-hoog: #F87171;
-    --sev-middel: #F59E0B;
-    --sev-laag: #3B82F6;
-    --sev-info: #64748B;
-    --zone-1: #131D31;
-    --zone-2: #1F1D2D;
-    --zone-3: #2F1F2A;
-    --zone-4: #47232B;
-    --marker: #E2E8F0;
-    --marker-ink: #0F172A;
-    --code-bg: #060B16;
-    --topbar: rgba(15, 23, 42, .88);
-    --shadow-pop: 0 4px 12px rgba(0, 0, 0, .35);
-    --shadow-raise: 0 1px 2px rgba(0, 0, 0, .3);
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --logo-blue: #3B82F6;
-  --bg: #0B1120;
-  --surface: #0F172A;
-  --well: #162036;
-  --line: #1E293B;
-  --line-strong: #334155;
-  --line-hover: #475569;
-  --ink: #E2E8F0;
-  --ink-2: #CBD5E1;
-  --muted: #94A3B8;
-  --faint: #64748B;
-  --primary: #E2E8F0;
-  --primary-hover: #FFFFFF;
-  --on-primary: #0F172A;
-  --accent: #2563EB;
-  --accent-hover: #3B82F6;
-  --accent-ink: #8AB4FF;
-  --accent-soft: rgba(37, 99, 235, .14);
-  --accent-line: rgba(96, 165, 250, .32);
-  --navy: #131D33;
-  --navy-line: #243049;
-  --crit: #F87171; --crit-solid: #DC2626; --crit-ink: #FCA5A5; --crit-bg: rgba(220, 38, 38, .12); --crit-line: rgba(248, 113, 113, .32); --crit-strong: rgba(248, 113, 113, .5);
-  --warn: #FBBF24; --warn-ink: #FCD34D; --warn-bg: rgba(217, 119, 6, .12); --warn-line: rgba(251, 191, 36, .3);
-  --ok: #34D399; --ok-ink: #6EE7B7; --ok-bg: rgba(5, 150, 105, .12); --ok-line: rgba(52, 211, 153, .3);
-  --info: #60A5FA; --info-ink: #93C5FD; --info-bg: rgba(37, 99, 235, .12); --info-line: rgba(96, 165, 250, .3);
-  --sev-kritiek: #DC2626;
-  --sev-hoog: #F87171;
-  --sev-middel: #F59E0B;
-  --sev-laag: #3B82F6;
-  --sev-info: #64748B;
-  --zone-1: #131D31;
-  --zone-2: #1F1D2D;
-  --zone-3: #2F1F2A;
-  --zone-4: #47232B;
-  --marker: #E2E8F0;
-  --marker-ink: #0F172A;
-  --code-bg: #060B16;
-  --topbar: rgba(15, 23, 42, .88);
-  --shadow-pop: 0 4px 12px rgba(0, 0, 0, .35);
-  --shadow-raise: 0 1px 2px rgba(0, 0, 0, .3);
 }
 
 /* 2. base ================================================================= */
@@ -396,14 +309,6 @@ h3 { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -.01e
 .btn--light:hover { background: #E5EEFF; }
 .btn .go { transition: transform .2s var(--ease); }
 .btn:hover .go { transform: translateX(2px); }
-
-.icon-sun { display: none; }
-:root[data-theme="dark"] .icon-sun { display: inline-block; }
-:root[data-theme="dark"] .icon-moon { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .icon-sun { display: inline-block; }
-  :root:not([data-theme="light"]) .icon-moon { display: none; }
-}
 
 /* cards */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
@@ -1175,19 +1080,3 @@ details[open] > p { animation: rise .3s var(--ease); }
 /* the inspector carries the same scale, a touch stronger so it reads at a glance */
 .inspector .meter[data-value="1"] .meter__dots i.on { background: #FACC15; }
 .inspector .meter[data-value="5"] .meter__dots i.on { background: #7F1D1D; }
-
-/* dark theme keeps the same ramp, lifted for contrast */
-[data-theme="dark"] .meter[data-value="1"] b { color: #FDE047; }
-[data-theme="dark"] .meter[data-value="2"] b { color: #FBBF24; }
-[data-theme="dark"] .meter[data-value="3"] b { color: #FB923C; }
-[data-theme="dark"] .meter[data-value="4"] b { color: #F87171; }
-[data-theme="dark"] .meter[data-value="5"] b { color: #FCA5A5; }
-
-/* dark theme: the intel strip keeps the amber frame but drops the light wash */
-:root[data-theme="dark"] .finding__intel {
-  border-color: var(--line-strong);
-  border-left-color: var(--crit-solid);
-  background: var(--well);
-}
-:root[data-theme="dark"] .finding__intel code { border-color: var(--line-strong); background: var(--bg); }
-:root[data-theme="dark"] .finding__intel .intel__epss b { color: var(--warn); }

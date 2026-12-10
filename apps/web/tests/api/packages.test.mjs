@@ -117,6 +117,49 @@ test("a test from enough credit needs no checkout: it is queued at once and hold
   await assertBooks(customer.user.id);
 });
 
+// ------------------------------------------------ the language of the report
+
+test("before a test the customer picks the language of the report: it opens on the language of the site, or on English", async () => {
+  const { client } = await runCustomer({ prefix: "pkg-language-page", balanceCents: 0 });
+  for (const [locale, expected] of [["nl", "nl"], ["zh", "zh"], ["pl", "en"]]) {
+    client.cookies.set("hmw-locale", locale);
+    const form = (await readPage(client, "/assessments/new")).html.match(/<form\b[^>]*data-new-test[^>]*>[\s\S]*?<\/form>/i)?.[0] ?? "";
+    const options = [...(form.match(/<select\b[^>]*name="language"[^>]*>[\s\S]*?<\/select>/i)?.[0] ?? "").matchAll(/<option\b([^>]*)>([^<]*)</gi)];
+    assert.deepEqual(options.map((option) => option[2]), ["English", "Deutsch", "Français", "Nederlands", "Español", "Italiano", "Português", "中文"]);
+    assert.deepEqual(options.filter((option) => /\bselected\b/.test(option[1])).map((option) => option[1].match(/value="([^"]*)"/)?.[1]), [expected], `the site in ${locale}`);
+  }
+});
+
+test("the picked language goes with the test to the worker, also through a checkout", { skip }, async () => {
+  await drainQueue();
+  const customer = await runCustomer({ prefix: "pkg-language", balanceCents: PRICE.RECON });
+  const runId = await mustQueue(customer.client, { domainId: customer.domain.id, tier: "RECON", fields: { language: "nl" } });
+  created.push(runId);
+  assert.match((await readPage(customer.client, `/assessments/${runId}`)).text, /Report language: Nederlands/);
+  assert.equal((await claimRun(worker, runId)).run.language, "nl");
+
+  // Paid at checkout: the order keeps the language. The same test again in another one: the last choice counts.
+  const payer = await runCustomer({ prefix: "pkg-language-pay", balanceCents: 0 });
+  const { order, session } = await startPaying(payer, "RECON", { fields: { language: "de" } });
+  assert.equal(order.language, "de");
+  const again = await queueRun(payer.client, { domainId: payer.domain.id, tier: "RECON", fields: { language: "fr" } });
+  assert.equal(again.location, session.url, "the same checkout");
+  await fakeStripe(`/__sessions/${session.id}/complete`, { method: "POST", body: {} });
+  const [paid] = await runsOf(payer.user.id);
+  created.push(paid.id);
+  assert.equal(paid.language, "fr");
+});
+
+test("without a pick, or with one that does not exist, the report comes in the language of the site, or in English", async () => {
+  for (const [locale, fields, expected] of [["de", {}, "de"], ["de", { language: "xx" }, "de"], ["pl", {}, "en"]]) {
+    const customer = await runCustomer({ prefix: "pkg-language-none", balanceCents: PRICE.RECON });
+    customer.client.cookies.set("hmw-locale", locale);
+    const runId = await mustQueue(customer.client, { domainId: customer.domain.id, tier: "RECON", fields });
+    created.push(runId);
+    assert.equal((await prisma.run.findUniqueOrThrow({ where: { id: runId } })).language, expected, `the site in ${locale}, ${JSON.stringify(fields)}`);
+  }
+});
+
 // ------------------------------------------------------------ paying a test
 
 test("paying for one test: one checkout for exactly the euro price whose line names the test, and the webhook queues the run once", { skip }, async () => {

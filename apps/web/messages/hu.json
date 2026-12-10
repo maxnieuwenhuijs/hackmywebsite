@@ -862,6 +862,7 @@
       "nothingWaiting": "Jelenleg semmi sem várakozik.",
       "waiting": "Jelenleg {count, plural, one {# futtatás áll} other {# futtatás áll}} egy új előtt.",
       "afterQueue": "A sorba állítás után a futtatás oldala mutatja a helyét és a várható indulást.",
+      "reportLanguage": "A jelentés nyelve",
       "authorizationNote": "Minden futtatáshoz megőrizzük ennek a meghatalmazásnak a nyilvántartását: ki adta, mikor, és melyik domainre és csomagra.",
       "fromBalance": "Indítás {price} összeggel az egyenlegéből",
       "pay": "{price} kifizetése és indítás",
@@ -1034,6 +1035,7 @@
         "domain": "Igazolt domain: {host}",
         "proof": "A tulajdonjogi igazolás érvényes eddig: {date}",
         "notRecorded": "nincs rögzítve",
+        "language": "A jelentés nyelve: {language}",
         "authorized": "Ön engedélyezte: {date}{aggressive, select, yes {, az adatot módosító tesztekkel együtt} other {}}. Ezt a nyilvántartást a futtatással együtt megőrizzük."
       },
       "source": "Honnan érkezik a szkennelés",

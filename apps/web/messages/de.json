@@ -862,6 +862,7 @@
       "nothingWaiting": "Gerade wartet nichts.",
       "waiting": "{count, plural, one {# Lauf ist} other {# Läufe sind}} gerade vor einem neuen.",
       "afterQueue": "Nach dem Einreihen zeigt die Laufseite Ihre Position und einen geschätzten Start.",
+      "reportLanguage": "Sprache des Berichts",
       "authorizationNote": "Wir speichern zu jedem Lauf einen Nachweis dieser Autorisierung: wer sie erteilt hat, wann und für welche Domain und welches Paket.",
       "fromBalance": "Mit {price} aus Ihrem Guthaben starten",
       "pay": "{price} bezahlen und starten",
@@ -1034,6 +1035,7 @@
         "domain": "Geprüfte Domain: {host}",
         "proof": "Eigentumsnachweis gültig bis {date}",
         "notRecorded": "nicht erfasst",
+        "language": "Sprache des Berichts: {language}",
         "authorized": "Von Ihnen autorisiert am {date}{aggressive, select, yes {, einschließlich Tests, die Daten verändern} other {}}. Wir bewahren diesen Nachweis mit dem Lauf auf."
       },
       "source": "Woher der Scan kommt",

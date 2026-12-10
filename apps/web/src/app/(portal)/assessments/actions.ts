@@ -10,14 +10,16 @@ import { AUTHORIZATION_VERSION } from "@/lib/authorization";
 import { packageForTier, premiumForTier, priceForTier } from "@/lib/packages";
 import { holdHost, holdIndex } from "@/lib/queue";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { isReportLanguage, reportLanguage } from "@/lib/report-languages";
 import { requestMeta } from "@/lib/request-meta";
 import { reportKeyFor, stopRun } from "@/lib/run-lifecycle";
 import { queueTestRun, startTestOrder, tellQueued, testAuthorization } from "@/lib/test-orders";
 import type { StartedOrder } from "@/lib/test-orders";
 import { isWalletError, walletForDisplay } from "@/lib/wallet";
+import { getLocale } from "@/i18n/server";
 
 /**
- * Back to the form with a reason it can explain, and with the domain and the package that were chosen: the same
+ * Back to the form with a reason it can explain, and with the domain, the package and the language that were chosen: the same
  * answers the form keeps in its address while the customer goes through its steps. Never returns.
  */
 function refuseForm(code: string, formData: FormData): never {
@@ -27,6 +29,8 @@ function refuseForm(code: string, formData: FormData): never {
   if (/^[a-z0-9]{1,64}$/i.test(domain)) query.set("domain", domain);
   if (tier) query.set("tier", tier.id);
   if (String(formData.get("premium") || "") === "on") query.set("premium", "1");
+  const language = formData.get("language");
+  if (isReportLanguage(language)) query.set("language", language);
   // It takes the place of the step it was sent from: the browser's back button leads to the step before.
   redirect(`/assessments/new?${query}`, RedirectType.replace);
 }
@@ -51,6 +55,8 @@ export async function createAssessmentAction(formData: FormData) {
   const premiumOption = premium ? premiumForTier(tier.id) : null;
   if (premium && !premiumOption) refuse("tier");
   const priceCents = priceForTier(tier.id, premium);
+  // The language of the report. A form without the choice takes the language of the portal.
+  const language = reportLanguage(formData.get("language"), await getLocale());
 
   // Consent is required for every tier, and Deep has a box of its own.
   if (String(formData.get("consent") || "") !== "on") refuse("consent");
@@ -110,7 +116,7 @@ export async function createAssessmentAction(formData: FormData) {
     // Not enough credit: the customer pays for exactly this test, and it starts once the payment is in.
     let started: StartedOrder;
     try {
-      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, authorization });
+      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, authorization });
     } catch (error) {
       const code = isWalletError(error) ? error.code : null;
       console.error("[assessments] checkout could not be started:", error instanceof Error ? error.message : error);
@@ -124,7 +130,7 @@ export async function createAssessmentAction(formData: FormData) {
   try {
     // The run, the hold of the price, the authorization record and the audit row, in one transaction
     // (contract D7, D8). If any of it fails, nothing is queued and nothing is held.
-    run = await queueTestRun({ userId: user.id, accountEmail: user.email, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, authorization });
+    run = await queueTestRun({ userId: user.id, accountEmail: user.email, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, authorization });
   } catch (error) {
     const code = isWalletError(error) ? error.code : null;
     console.error("[assessments] queueing failed:", error instanceof Error ? error.message : error);

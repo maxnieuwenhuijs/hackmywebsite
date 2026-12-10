@@ -13,12 +13,14 @@ import type { Translate } from "@/i18n/translator";
 import { priceLabelText, priceText } from "../../run-status";
 import { supportEmail } from "@/lib/email-sender";
 import { holdHost, holdIndex, queueSnapshot } from "@/lib/queue";
+import { reportLanguage } from "@/lib/report-languages";
 import { reportKeyFor } from "@/lib/run-lifecycle";
 import { paymentProvider } from "@/lib/stripe-payments";
 import { CHOICE, CHOICE_INPUT } from "@/lib/ui";
 import { walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
 import { MoreInfo } from "@/components/portal/more-info";
+import { ReportLanguageField } from "@/components/portal/report-language";
 import { Chosen, StepFlow, StepSubmit, TickWhen } from "@/components/portal/step-flow";
 import { createAssessmentAction } from "../actions";
 import { AllowlistNote } from "../allowlist-note";
@@ -38,7 +40,7 @@ const SHOW_WHEN_CHOSEN: Record<PackageTier, string> = {
   DEEP: "hidden group-has-[.tier-deep:checked]:contents",
 };
 /** The answers that stay in the address while the customer goes through the steps. */
-const REMEMBER = { domainId: "domain", tier: "tier", premium: "premium" };
+const REMEMBER = { domainId: "domain", tier: "tier", premium: "premium", language: "language" };
 
 function Requirement({ done, title, text, href, action, t }: { done: boolean; title: string; text: string; href: string; action: string; t: Translate }) {
   return (
@@ -61,10 +63,10 @@ function Requirement({ done, title, text, href, action, t }: { done: boolean; ti
 export default async function NewAssessmentPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; domain?: string; tier?: string; premium?: string }>;
+  searchParams: Promise<{ error?: string; domain?: string; tier?: string; premium?: string; language?: string }>;
 }) {
   const user = await requireUser();
-  const { t, f } = await getI18n("portal.newTest");
+  const { locale, t, f } = await getI18n("portal.newTest");
   const tAll = (await getI18n()).t;
   const more = tAll("portal.explainer.more");
   const params = await searchParams;
@@ -103,6 +105,9 @@ export default async function NewAssessmentPage({
   const askedTier = PACKAGES.find((entry) => entry.tier === params.tier)?.tier;
   const chosenTier: PackageTier = askedTier ?? "PENTEST";
   const premium = params.premium === "1";
+  // The report opens on the language of the site. The address names the language only when the customer picked another.
+  const siteLanguage = reportLanguage(locale);
+  const language = reportLanguage(params.language, siteLanguage);
   // How far the steps are open: the package after a domain, and paying after a package.
   const reach = !chosenDomain ? 1 : askedTier ? 3 : 2;
 
@@ -320,6 +325,7 @@ export default async function NewAssessmentPage({
           ) : null}
         </div>
       </div>
+      <ReportLanguageField className="justify-between border-t border-slate-200 p-4 sm:px-5" label={t("reportLanguage")} locale={language} />
       <div className="border-t border-slate-200 p-4 sm:p-5">
         <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-700">
           <input name="consent" type="checkbox" required className="mt-0.5" />
@@ -380,7 +386,8 @@ export default async function NewAssessmentPage({
         reach={reach}
         start={params.error ? (ERROR_STEP[params.error] ?? 3) : 1}
         remember={REMEMBER}
-        chosen={{ tier: chosenTier, ...(chosenDomain ? { domainId: chosenDomain.id } : {}), ...(premium ? { premium: "on" } : {}) }}
+        implied={{ language: siteLanguage }}
+        chosen={{ tier: chosenTier, language, ...(chosenDomain ? { domainId: chosenDomain.id } : {}), ...(premium ? { premium: "on" } : {}) }}
         notice={notice}
         steps={[
           { id: "domain", title: t("askDomain"), body: domainStep },

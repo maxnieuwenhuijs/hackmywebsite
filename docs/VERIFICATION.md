@@ -94,7 +94,7 @@ The writer must follow the verifier:
 
 - the report status does not exceed `recommendedStatus` (`copy-status-overclaimed`)
 - every non-`bevestigd` item has a `status_note` saying what is proven and what is not (`copy-missing-status-note`)
-- a retrieval or impact sentence has a hedge in the same sentence (`copy-overclaim`)
+- a retrieval or impact sentence has a hedge in the same sentence (`copy-overclaim`, the patterns are in `no-overclaims.mjs`). `report_ai.mjs` already puts one in where the writer left it out: one sentence must not stop a whole report
 - `src_n` coverage: every source finding is summarised (`copy-coverage`, warning)
 - every language requested with `--lang` has a content file (`copy-missing`)
 

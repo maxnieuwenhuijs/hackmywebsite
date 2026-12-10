@@ -862,6 +862,7 @@
       "nothingWaiting": "Teď nic nečeká.",
       "waiting": "{count, plural, one {Před novým testem je teď # test} few {Před novým testem jsou teď # testy} many {Před novým testem je teď # testu} other {Před novým testem je teď # testů}}.",
       "afterQueue": "Po zařazení do fronty ukáže stránka testu vaše pořadí a odhadovaný začátek.",
+      "reportLanguage": "Jazyk zprávy",
       "authorizationNote": "U každého testu uchováváme záznam o tomto pověření: kdo ho dal, kdy a pro jakou doménu a balíček.",
       "fromBalance": "Spustit za {price} ze zůstatku",
       "pay": "Zaplatit {price} a spustit",
@@ -1034,6 +1035,7 @@
         "domain": "Ověřená doména: {host}",
         "proof": "Doklad vlastnictví platí do {date}",
         "notRecorded": "nezaznamenáno",
+        "language": "Jazyk zprávy: {language}",
         "authorized": "Pověřeno vámi {date}{aggressive, select, yes {, včetně testů, které mění data} other {}}. Tento záznam uchováváme u testu."
       },
       "source": "Odkud sken přichází",

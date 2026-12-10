@@ -862,6 +862,7 @@
       "nothingWaiting": "Nothing is waiting right now.",
       "waiting": "{count, plural, one {# run is} other {# runs are}} in front of a new one right now.",
       "afterQueue": "After you queue, the run page shows your position and an estimated start.",
+      "reportLanguage": "Report language",
       "authorizationNote": "We keep a record of this authorization with every run: who gave it, when, and for which domain and package.",
       "fromBalance": "Start with {price} from your balance",
       "pay": "Pay {price} and start",
@@ -1034,6 +1035,7 @@
         "domain": "Verified domain: {host}",
         "proof": "Ownership proof valid until {date}",
         "notRecorded": "not recorded",
+        "language": "Report language: {language}",
         "authorized": "Authorized by you on {date}{aggressive, select, yes {, including tests that change data} other {}}. We keep this record with the run."
       },
       "source": "Where the scan comes from",

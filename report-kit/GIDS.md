@@ -6,7 +6,7 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
 
 | Bestand | Waarvoor |
 |---|---|
-| `hackmywebsite-report.css` | Alle opmaak: kleuren (licht en donker), onderdelen, animaties, telefoon, print |
+| `hackmywebsite-report.css` | Alle opmaak: kleuren (altijd licht), onderdelen, animaties, telefoon, print |
 | `hackmywebsite-report.js` | Risicokaart, filters, inklappen, tooltips, kopieerknoppen. Leest alles uit de HTML |
 | `voorbeeld.html` | Compleet werkend rapport met verzonnen gegevens. **Dit is het sjabloon** |
 | `bundle.mjs` | Voegt CSS en JS samen tot één deelbaar HTML-bestand |
@@ -24,7 +24,7 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
 
 ## De opbouw (vast, in deze volgorde)
 
-1. **Bovenbalk:** merk, navigatie, thema en afdrukken.
+1. **Bovenbalk:** merk, navigatie en afdrukken.
 2. **Kop:** het eindoordeel in maximaal acht woorden, drie korte zinnen uitleg en twee knoppen.
 3. **Overzicht:** één rode melding (alleen bij kritiek of hoog), drie cijfers en een ernstbalk.
 4. **Risicokaart:** wordt automatisch gebouwd uit de bevindingen.

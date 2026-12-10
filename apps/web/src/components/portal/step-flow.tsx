@@ -365,6 +365,7 @@ export function StepFlow({
   reach = 1,
   start = 1,
   remember = NOTHING,
+  implied = NOTHING,
   chosen = NOTHING,
   notice,
   onNext,
@@ -385,6 +386,8 @@ export function StepFlow({
   start?: number;
   /** Form fields whose answer is kept in the address, with the name they have there. Never a secret. */
   remember?: Record<string, string>;
+  /** The answer a field has by itself, by form field: the address leaves that one out. */
+  implied?: Record<string, string>;
   /** The answers the address already holds, by form field. */
   chosen?: Record<string, string>;
   /** A message about the last attempt. It goes when the visitor moves to another step. */
@@ -412,7 +415,7 @@ export function StepFlow({
     if (node.current) {
       const now = read(node.current, Object.keys(remember));
       for (const [field, name] of Object.entries(remember)) {
-        if (now[field]) query.set(name, now[field] === "on" ? "1" : now[field]);
+        if (now[field] && now[field] !== implied[field]) query.set(name, now[field] === "on" ? "1" : now[field]);
         else query.delete(name);
       }
     }

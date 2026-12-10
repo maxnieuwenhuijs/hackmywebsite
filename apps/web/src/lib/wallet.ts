@@ -22,6 +22,7 @@ import {
   planLotExpiry,
 } from "@/lib/pricing";
 import type { SettlementStatus } from "@/lib/pricing";
+import { reportLanguage } from "@/lib/report-languages";
 
 // The wallet: every cent that moves, moves here.
 //
@@ -579,6 +580,8 @@ export async function openTestOrder(input: {
   host: string;
   tier: "RECON" | "PENTEST" | "DEEP";
   premium?: boolean;
+  /** The language of the report (src/lib/report-languages.ts). */
+  language?: string;
   authorization: Record<string, unknown>;
 }): Promise<{ payment: Payment; order: TestOrder }> {
   if (budgetProblem(input.cents)) throw new WalletError("BUDGET_OUT_OF_RANGE", "The price of a test must be between €50 and €10,000");
@@ -601,6 +604,7 @@ export async function openTestOrder(input: {
         host: input.host,
         tier: input.tier,
         premium: input.premium === true,
+        language: reportLanguage(input.language),
         priceCents: input.cents,
         paymentId: payment.id,
         status: "pending",
@@ -700,6 +704,8 @@ export async function createRunWithHold(input: {
   /** The premium-agent variant of this run; requestedModel is the provider model the worker must use. */
   premium?: boolean;
   requestedModel?: string | null;
+  /** The language of the report (src/lib/report-languages.ts). */
+  language?: string;
   orderId?: string;
   inTx?: (tx: Prisma.TransactionClient, run: Run) => Promise<void>;
 }): Promise<Run> {
@@ -742,7 +748,7 @@ export async function createRunWithHold(input: {
         status: "QUEUED",
         customerBudgetCents: input.customerBudgetCents,
         internalCapCents: cap,
-        language: "en",
+        language: reportLanguage(input.language),
         briefingPlan: {},
       },
     });

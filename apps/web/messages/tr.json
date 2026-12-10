@@ -862,6 +862,7 @@
       "nothingWaiting": "Şu anda bekleyen bir şey yok.",
       "waiting": "Şu anda yeni bir testin önünde {count, plural, one {# test} other {# test}} var.",
       "afterQueue": "Sıraya aldıktan sonra test sayfası sıradaki yerinizi ve tahmini başlangıcı gösterir.",
+      "reportLanguage": "Rapor dili",
       "authorizationNote": "Her testle birlikte bu yetkinin kaydını tutarız: kimin verdiği, ne zaman verdiği ve hangi alan adı ve paket için verdiği.",
       "fromBalance": "Bakiyenizden {price} ile başlatın",
       "pay": "{price} öde ve başlat",
@@ -1034,6 +1035,7 @@
         "domain": "Doğrulanmış alan adı: {host}",
         "proof": "Sahiplik kanıtı {date} tarihine kadar geçerli",
         "notRecorded": "kaydedilmedi",
+        "language": "Rapor dili: {language}",
         "authorized": "{date} tarihinde sizin tarafınızdan yetkilendirildi{aggressive, select, yes {, veriyi değiştiren testler dahil} other {}}. Bu kaydı çalıştırmayla birlikte saklarız."
       },
       "source": "Taramanın geldiği yer",

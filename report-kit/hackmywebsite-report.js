@@ -33,29 +33,25 @@
   const LOCALE = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', pt: 'pt-PT', it: 'it-IT', zh: 'zh-CN' }[LANG] || 'en-GB';
   const number = new Intl.NumberFormat(LOCALE);
 
-  const LABELS = {
-    nl: { severity: { kritiek: 'Kritiek', hoog: 'Hoog', middel: 'Middel', laag: 'Laag', info: 'Ter info' }, statusSuspected: 'Vermoedelijk, niet zelf bevestigd', statusConfirmed: 'Bevestigd met eigen test', filterStatus: (shown, total) => `${shown} van ${total} punten`, expand: 'Alles openklappen', collapse: 'Alles inklappen' },
-    en: { severity: { kritiek: 'Critical', hoog: 'High', middel: 'Medium', laag: 'Low', info: 'Info' }, statusSuspected: 'Suspected, not independently confirmed', statusConfirmed: 'Confirmed with our own test', filterStatus: (shown, total) => `${shown} of ${total} issues`, expand: 'Expand all', collapse: 'Collapse all' },
-    de: { severity: { kritiek: 'Kritisch', hoog: 'Hoch', middel: 'Mittel', laag: 'Niedrig', info: 'Info' }, statusSuspected: 'Vermutet, nicht selbst bestätigt', statusConfirmed: 'Mit eigenem Test bestätigt', filterStatus: (shown, total) => `${shown} von ${total} Punkten`, expand: 'Alle öffnen', collapse: 'Alle schließen' },
-  }[LANG] || {
-    severity: { kritiek: 'Critical', hoog: 'High', middel: 'Medium', laag: 'Low', info: 'Info' },
-    statusSuspected: 'Suspected, not independently confirmed',
-    statusConfirmed: 'Confirmed with our own test',
-    filterStatus: (shown, total) => `${shown} of ${total} issues`,
-    expand: 'Expand all',
-    collapse: 'Collapse all',
+  // Every word this script puts on the page. A report comes in eight languages (LANGS in i18n.mjs).
+  const severity = (kritiek, hoog, middel, laag, info) => ({ kritiek, hoog, middel, laag, info });
+  const LABELS_ALL = {
+    nl: { severity: severity('Kritiek', 'Hoog', 'Middel', 'Laag', 'Ter info'), statusSuspected: 'Vermoedelijk, niet zelf bevestigd', statusConfirmed: 'Bevestigd met eigen test', filterStatus: (shown, total) => `${shown} van ${total} punten`, expand: 'Alles openklappen', collapse: 'Alles inklappen', of: 'van', point: 'Punt', abuse: 'misbruik', damage: 'schade', copy: 'Kopieer', copied: 'Gekopieerd', copyFailed: 'Kopiëren lukt niet' },
+    en: { severity: severity('Critical', 'High', 'Medium', 'Low', 'Info'), statusSuspected: 'Suspected, not independently confirmed', statusConfirmed: 'Confirmed with our own test', filterStatus: (shown, total) => `${shown} of ${total} issues`, expand: 'Expand all', collapse: 'Collapse all', of: 'of', point: 'Issue', abuse: 'ease of abuse', damage: 'damage', copy: 'Copy', copied: 'Copied', copyFailed: 'Could not copy' },
+    de: { severity: severity('Kritisch', 'Hoch', 'Mittel', 'Niedrig', 'Info'), statusSuspected: 'Vermutet, nicht selbst bestätigt', statusConfirmed: 'Mit eigenem Test bestätigt', filterStatus: (shown, total) => `${shown} von ${total} Punkten`, expand: 'Alle öffnen', collapse: 'Alle schließen', of: 'von', point: 'Punkt', abuse: 'Missbrauch', damage: 'Schaden', copy: 'Kopieren', copied: 'Kopiert', copyFailed: 'Kopieren nicht möglich' },
+    fr: { severity: severity('Critique', 'Élevé', 'Moyen', 'Faible', 'Info'), statusSuspected: 'Suspecté, non confirmé par nous', statusConfirmed: 'Confirmé par notre test', filterStatus: (shown, total) => `${shown} sur ${total} points`, expand: 'Tout ouvrir', collapse: 'Tout fermer', of: 'sur', point: 'Point', abuse: 'abus', damage: 'dommage', copy: 'Copier', copied: 'Copié', copyFailed: 'Copie impossible' },
+    es: { severity: severity('Crítico', 'Alto', 'Medio', 'Bajo', 'Info'), statusSuspected: 'Sospechado, no confirmado por nosotros', statusConfirmed: 'Confirmado con nuestra prueba', filterStatus: (shown, total) => `${shown} de ${total} puntos`, expand: 'Abrir todo', collapse: 'Cerrar todo', of: 'de', point: 'Punto', abuse: 'abuso', damage: 'daño', copy: 'Copiar', copied: 'Copiado', copyFailed: 'No se pudo copiar' },
+    pt: { severity: severity('Crítico', 'Alto', 'Médio', 'Baixo', 'Info'), statusSuspected: 'Suspeito, não confirmado por nós', statusConfirmed: 'Confirmado com o nosso teste', filterStatus: (shown, total) => `${shown} de ${total} pontos`, expand: 'Abrir tudo', collapse: 'Fechar tudo', of: 'de', point: 'Ponto', abuse: 'abuso', damage: 'dano', copy: 'Copiar', copied: 'Copiado', copyFailed: 'Não foi possível copiar' },
+    it: { severity: severity('Critico', 'Alto', 'Medio', 'Basso', 'Info'), statusSuspected: 'Sospetto, non confermato da noi', statusConfirmed: 'Confermato con il nostro test', filterStatus: (shown, total) => `${shown} di ${total} punti`, expand: 'Apri tutto', collapse: 'Chiudi tutto', of: 'di', point: 'Punto', abuse: 'abuso', damage: 'danno', copy: 'Copia', copied: 'Copiato', copyFailed: 'Copia non riuscita' },
+    zh: { severity: severity('严重', '高危', '中危', '低', '信息'), statusSuspected: '疑似，未自行确认', statusConfirmed: '已用自有测试确认', filterStatus: (shown, total) => `${shown} / ${total} 项`, expand: '全部展开', collapse: '全部收起', of: '/', point: '问题', abuse: '利用难度', damage: '损害', copy: '复制', copied: '已复制', copyFailed: '复制失败' },
   };
+  const LABELS = LABELS_ALL[LANG] || LABELS_ALL.en;
   const SEVERITY = LABELS.severity;
   const FILTERS = {
     alle: () => true,
     ernstig: (sev) => sev === 'kritiek' || sev === 'hoog',
     middel: (sev) => sev === 'middel',
     klein: (sev) => sev === 'laag' || sev === 'info',
-  };
-
-  const store = {
-    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
-    set(key, value) { try { localStorage.setItem(key, value); } catch { /* storage blocked */ } },
   };
 
   let syncExpandAll = () => {};
@@ -79,27 +75,6 @@
     if (list) { list.push(cb); return; }
     callbacks.set(el, [cb]);
     observer.observe(el);
-  }
-
-  /* ---- theme ------------------------------------------------------------- */
-  function initTheme() {
-    const button = $('[data-theme-toggle]');
-    if (!button) return;
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const current = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
-    const sync = () => {
-      const label = current() === 'dark' ? 'Licht thema' : 'Donker thema';
-      button.setAttribute('aria-label', label);
-      button.title = label;
-    };
-    button.addEventListener('click', () => {
-      const next = current() === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      store.set('vs-theme', next);
-      sync();
-    });
-    systemDark.addEventListener?.('change', sync);
-    sync();
   }
 
   /* ---- scroll reveal and count-up ---------------------------------------- */
@@ -149,7 +124,7 @@
     Array.from(dots.children).forEach((dot, i) => dot.classList.toggle('on', i < value));
     meter.dataset.value = value;
     const label = $('b', meter);
-    if (label) label.textContent = `${value} ${({ nl: "van", en: "of", de: "von", fr: "sur", es: "de", pt: "de", it: "di", zh: "/" }[document.documentElement.lang] || "van")} 5`;
+    if (label) label.textContent = `${value} ${LABELS.of} 5`;
   }
 
   function initMeters() {
@@ -215,13 +190,8 @@
     const matrix = $('[data-matrix]');
     const grid = matrix && $('.matrix__grid', matrix);
     if (!grid) return;
-    const MATRIX_LABELS = {
-      nl: { y: 'Klein|Beperkt|Merkbaar|Groot|Zeer groot', x: 'Zeer lastig|Lastig|Gemiddeld|Makkelijk|Heel makkelijk' },
-      en: { y: 'Minor|Limited|Noticeable|Large|Very large', x: 'Very hard|Hard|Average|Easy|Very easy' },
-      de: { y: 'Gering|Begrenzt|Spürbar|Groß|Sehr groß', x: 'Sehr schwer|Schwer|Mittel|Einfach|Sehr einfach' },
-    }[LANG];
-    const yLabels = (MATRIX_LABELS?.y || matrix.dataset.yLabels || '').split('|');
-    const xLabels = (MATRIX_LABELS?.x || matrix.dataset.xLabels || '').split('|');
+    const yLabels = (matrix.dataset.yLabels || '').split('|');
+    const xLabels = (matrix.dataset.xLabels || '').split('|');
     const frag = document.createDocumentFragment();
 
     for (let impact = 5; impact >= 1; impact--) {
@@ -241,9 +211,9 @@
             marker.textContent = f.n;
             marker.style.setProperty('--i', f.n - 1);
             marker.setAttribute('aria-label',
-              `${({ nl: 'Punt', en: 'Issue', de: 'Punkt', fr: 'Point', es: 'Punto', pt: 'Ponto', it: 'Punto', zh: '第' }[document.documentElement.lang] || 'Punt')} ${f.n}: ${f.title}. ${SEVERITY[f.sev] || ''}, `
-              + `${({ nl: 'misbruik', en: 'ease of abuse', de: 'Missbrauch', fr: 'abus', es: 'abuso', pt: 'abuso', it: 'abuso', zh: '利用难度' }[document.documentElement.lang] || 'misbruik')} ${f.ease} / 5, `
-              + `${({ nl: 'schade', en: 'damage', de: 'Schaden', fr: 'dommage', es: 'daño', pt: 'dano', it: 'danno', zh: '损害' }[document.documentElement.lang] || 'schade')} ${f.impact} / 5.`);
+              `${LABELS.point} ${f.n}: ${f.title}. ${SEVERITY[f.sev] || ''}, `
+              + `${LABELS.abuse} ${f.ease} / 5, `
+              + `${LABELS.damage} ${f.impact} / 5.`);
             cell.append(marker);
           });
         frag.append(cell);
@@ -501,15 +471,16 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'copy';
-      button.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieer</span>';
+      button.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span></span>';
       const label = $('span', button);
+      label.textContent = LABELS.copy;
       let timer = 0;
       button.addEventListener('click', async () => {
         const ok = await copyText(pre.innerText);
-        label.textContent = ok ? 'Gekopieerd' : 'Kopiëren lukt niet';
+        label.textContent = ok ? LABELS.copied : LABELS.copyFailed;
         button.classList.toggle('is-done', ok);
         clearTimeout(timer);
-        timer = setTimeout(() => { label.textContent = 'Kopieer'; button.classList.remove('is-done'); }, 1800);
+        timer = setTimeout(() => { label.textContent = LABELS.copy; button.classList.remove('is-done'); }, 1800);
       });
       wrap.append(button);
     });
@@ -517,7 +488,6 @@
 
   /* ---- boot -------------------------------------------------------------- */
   const findings = readFindings();
-  initTheme();
   initMeters();
   initMatrix(findings);
   initFilters(findings);

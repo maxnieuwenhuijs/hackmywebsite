@@ -33,10 +33,13 @@ const unique = (list) => [...new Set(list)];
 // File reads and writes are not proof that a network request happened. Including them
 // makes a finding look confirmed while showing unrelated file contents.
 const NON_NETWORK_TOOLS = new Set(["read", "write", "edit", "glob", "grep"]);
+// The same goes for a shell command that only looks at files of its own: it counts when it names an address.
+const LOCAL_COMMAND_RE = /^\s*(?:Get-ChildItem|cat|ls|grep|head|tail|sed|awk|find|wc)\b|readFileSync|require\(\s*['"]\.{1,2}\//i;
 const isNetworkCall = (call) =>
   !NON_NETWORK_TOOLS.has(call.tool)
   && !/\bboard\.mjs\b/.test(call.command)
-  && !/^\s*(?:Get-Content|Select-String|Write-Output|\$p\s*=\s*Get-Content)/i.test(call.command);
+  && !/^\s*(?:Get-Content|Select-String|Write-Output|\$p\s*=\s*Get-Content)/i.test(call.command)
+  && !(LOCAL_COMMAND_RE.test(call.command) && !/https?:\/\//i.test(call.command));
 
 const scan = readJson(path.join(dir, "scan.json"), {});
 const findingsFile = readJson(path.join(dir, "findings.json"), { findings: [] });
@@ -48,9 +51,15 @@ const agentNames = fs.existsSync(agentsDir)
   ? fs.readdirSync(agentsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
   : [];
 
+// A swarm keeps a log per agent, in agents/<id>/. A scan by one agent (runner.mjs) keeps a single log, in the
+// scan folder itself. Both count: without the second, no finding of such a scan had any evidence.
+const logs = [
+  { agent: "agent", eventsFile: path.join(dir, "events.jsonl") },
+  ...agentNames.map((agent) => ({ agent, eventsFile: path.join(agentsDir, agent, "events.jsonl") })),
+];
+
 const calls = [];
-for (const agent of agentNames) {
-  const eventsFile = path.join(agentsDir, agent, "events.jsonl");
+for (const { agent, eventsFile } of logs) {
   if (!fs.existsSync(eventsFile)) continue;
   const lines = fs.readFileSync(eventsFile, "utf8").split("\n").filter(Boolean);
   const callById = new Map();
@@ -78,8 +87,10 @@ for (const agent of agentNames) {
   });
 }
 
+// An absolute address counts by its path: "https://host/api/x" is "/api/x".
+const withoutHosts = (value) => value.replace(/https?:\/\/[^\s/'"`]+/gi, "");
 const endpointPaths = (finding) => {
-  const raw = [finding.endpoint, finding.vector, finding.evidence, finding.proof].map(text).join(" ");
+  const raw = withoutHosts([finding.endpoint, finding.vector, finding.request, finding.evidence, finding.proof].map(text).join(" "));
   return unique((raw.match(/\/[A-Za-z0-9._~!$&'()*+,;=:@%/-]{2,}/g) || [])
     .map((p) => p.replace(/[.,;:)]+$/, ""))
     .filter((p) => !p.startsWith("//") && p.length >= 3)
@@ -94,7 +105,8 @@ const flagsOf = (finding) => {
 };
 const markersOf = (finding) => {
   const raw = [finding.endpoint, finding.title, finding.evidence, finding.observed].map(text).join(" ");
-  const primaryPath = (String(finding.endpoint || "").match(/\/[A-Za-z0-9._~!$&'()*+,;=:@%/-]{2,}/) || [])[0] || "";
+  // A swarm names the endpoint. A single agent names the request: `node probe.mjs GET https://host/api/x`.
+  const primaryPath = (withoutHosts(text(finding.endpoint || finding.request || "")).match(/\/[A-Za-z0-9._~!$&'()*+,;=:@%/-]{2,}/) || [])[0] || "";
   return unique([
     ...(raw.match(/\bNO_[A-Z_]+\b/g) || []),
     primaryPath,
@@ -102,15 +114,29 @@ const markersOf = (finding) => {
   ].filter(Boolean));
 };
 
+// The request a finding names, as the scanner ran it. That call is the best proof there is.
+const squash = (value) => String(value || "").replace(/\s+/g, " ").trim();
+const probesIn = (value) => [...String(value || "").matchAll(/probe\.mjs\s+([A-Za-z]+)\s+["']?(https?:\/\/[^\s"']+)/g)]
+  .map((match) => `${match[1].toUpperCase()} ${match[2]}`);
+const ranItself = (finding) => {
+  const request = squash(text(finding.request || ""));
+  if (!request) return () => false;
+  const probes = new Set(probesIn(request));
+  return (call) => (probes.size
+    ? probesIn(call.command).some((probe) => probes.has(probe))
+    : squash(call.command).includes(request));
+};
+
 const evidence = findings.map((finding, index) => {
   const flags = flagsOf(finding);
   const paths = endpointPaths(finding);
   const markers = markersOf(finding);
+  const ownRequest = ranItself(finding);
   const markerScore = (call) => markers.reduce((score, marker) =>
-    score + (call.command.includes(marker) ? 2 : 0) + (call.result.includes(marker) ? 1 : 0), 0);
+    score + (call.command.includes(marker) ? 2 : 0) + (call.result.includes(marker) ? 1 : 0), ownRequest(call) ? 100 : 0);
   let candidates = calls
-    .filter((call) => isNetworkCall(call) && markers.some((marker) =>
-      call.command.includes(marker) || call.result.includes(marker)))
+    .filter((call) => isNetworkCall(call) && (ownRequest(call) || markers.some((marker) =>
+      call.command.includes(marker) || call.result.includes(marker))))
     .sort((a, b) => markerScore(b) - markerScore(a));
   if (!candidates.length) {
     candidates = calls.filter((call) =>

@@ -862,6 +862,7 @@
       "nothingWaiting": "現在、待機中のテストはありません。",
       "waiting": "現在、新しいテストの前に {count, plural, other {# 件のテスト}}が待機しています。",
       "afterQueue": "キューに追加すると、テストのページに順番と開始予定が表示されます。",
+      "reportLanguage": "レポートの言語",
       "authorizationNote": "すべてのテストについて、この承諾の記録を保管します。誰が、いつ、どのドメインとパッケージについて承諾したかです。",
       "fromBalance": "残高から {price} で開始",
       "pay": "{price} を支払って開始",
@@ -1034,6 +1035,7 @@
         "domain": "確認済みドメイン: {host}",
         "proof": "所有証明の有効期限 {date}",
         "notRecorded": "記録なし",
+        "language": "レポートの言語：{language}",
         "authorized": "{date} にあなたが承諾{aggressive, select, yes {(データを変更するテストを含む)} other {}}。この記録はテストとともに保管します。"
       },
       "source": "スキャンの送信元",

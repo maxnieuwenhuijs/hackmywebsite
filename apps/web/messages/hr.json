@@ -862,6 +862,7 @@
       "nothingWaiting": "Trenutačno ništa ne čeka.",
       "waiting": "{count, plural, one {Ispred novog testa trenutačno je # test} few {Ispred novog testa trenutačno su # testa} other {Ispred novog testa trenutačno je # testova}}.",
       "afterQueue": "Nakon što stavite test u red, stranica testa prikazuje vaše mjesto i procijenjeni početak.",
+      "reportLanguage": "Jezik izvješća",
       "authorizationNote": "Uz svaki test čuvamo zapis ovog ovlaštenja: tko ga je dao, kada te za koju domenu i paket.",
       "fromBalance": "Započni s {price} s vašeg salda",
       "pay": "Plati {price} i započni",
@@ -1034,6 +1035,7 @@
         "domain": "Provjerena domena: {host}",
         "proof": "Dokaz vlasništva vrijedi do {date}",
         "notRecorded": "nije zabilježeno",
+        "language": "Jezik izvješća: {language}",
         "authorized": "Ovlastili ste {date}{aggressive, select, yes {, uključujući testove koji mijenjaju podatke} other {}}. Ovaj zapis čuvamo uz test."
       },
       "source": "Odakle dolazi skeniranje",

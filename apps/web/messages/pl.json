@@ -862,6 +862,7 @@
       "nothingWaiting": "Obecnie nic nie czeka.",
       "waiting": "{count, plural, one {Przed nowym testem jest teraz # test} few {Przed nowym testem są teraz # testy} many {Przed nowym testem jest teraz # testów} other {Przed nowym testem jest teraz # testu}}.",
       "afterQueue": "Po dodaniu do kolejki strona testu pokaże Twoją pozycję i szacowany start.",
+      "reportLanguage": "Język raportu",
       "authorizationNote": "Przy każdym teście przechowujemy zapis tego upoważnienia: kto je udzielił, kiedy oraz dla jakiej domeny i pakietu.",
       "fromBalance": "Rozpocznij za {price} z salda",
       "pay": "Zapłać {price} i rozpocznij",
@@ -1034,6 +1035,7 @@
         "domain": "Zweryfikowana domena: {host}",
         "proof": "Dowód własności ważny do {date}",
         "notRecorded": "nie zapisano",
+        "language": "Język raportu: {language}",
         "authorized": "Upoważnione przez Ciebie {date}{aggressive, select, yes {, łącznie z testami zmieniającymi dane} other {}}. Przechowujemy ten zapis wraz z testem."
       },
       "source": "Skąd pochodzi skan",

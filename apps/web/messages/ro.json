@@ -862,6 +862,7 @@
       "nothingWaiting": "Nu așteaptă nimic acum.",
       "waiting": "{count, plural, one {# test este} few {# teste sunt} other {# de teste sunt}} acum înaintea unuia nou.",
       "afterQueue": "După ce puneți testul în coadă, pagina lui arată poziția și o pornire estimată.",
+      "reportLanguage": "Limba raportului",
       "authorizationNote": "Păstrăm o înregistrare a acestei autorizații pentru fiecare test: cine a dat-o, când și pentru ce domeniu și pachet.",
       "fromBalance": "Porniți cu {price} din sold",
       "pay": "Plătiți {price} și porniți",
@@ -1034,6 +1035,7 @@
         "domain": "Domeniu verificat: {host}",
         "proof": "Dovadă de proprietate valabilă până pe {date}",
         "notRecorded": "neînregistrat",
+        "language": "Limba raportului: {language}",
         "authorized": "Autorizat de dvs. pe {date}{aggressive, select, yes {, inclusiv teste care modifică date} other {}}. Păstrăm această înregistrare împreună cu testul."
       },
       "source": "De unde vine scanarea",

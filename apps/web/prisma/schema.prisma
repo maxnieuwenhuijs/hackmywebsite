@@ -1066,6 +1066,8 @@ model TestOrder {
   // The premium-agent variant of this order (src/lib/packages.ts); its priceCents is already the
   // premium price. The run gets premium + requestedModel when the order is fulfilled.
   premium       Boolean        @default(false)
+  // The language of the report, as chosen on the new-test form (src/lib/report-languages.ts). The run takes it over.
+  language      String         @default("en")
   // The package price in euro cents when the order was made: the amount of its checkout.
   priceCents    Int
   // The Payment of its checkout.

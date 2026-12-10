@@ -862,6 +862,7 @@
       "nothingWaiting": "Pašlaik nekas negaida.",
       "waiting": "{count, plural, zero {Pašlaik # testu ir} one {Pašlaik # tests ir} other {Pašlaik # testi ir}} rindā pirms jauna testa.",
       "afterQueue": "Pēc ievietošanas rindā testa lapā redzama jūsu vieta un aptuvenais sākums.",
+      "reportLanguage": "Ziņojuma valoda",
       "authorizationNote": "Mēs saglabājam šī pilnvarojuma ierakstu katram testam: kas to deva, kad un kuram domēnam un paketei.",
       "fromBalance": "Sākt ar {price} no atlikuma",
       "pay": "Maksāt {price} un sākt",
@@ -1034,6 +1035,7 @@
         "domain": "Pārbaudīts domēns: {host}",
         "proof": "Īpašumtiesību pierādījums derīgs līdz {date}",
         "notRecorded": "nav reģistrēts",
+        "language": "Ziņojuma valoda: {language}",
         "authorized": "Jūs to pilnvarojāt {date}{aggressive, select, yes {, ieskaitot testus, kas maina datus} other {}}. Mēs glabājam šo ierakstu kopā ar testu."
       },
       "source": "No kurienes nāk skenēšana",

@@ -862,6 +862,7 @@
       "nothingWaiting": "Mitään ei odota juuri nyt.",
       "waiting": "{count, plural, one {# ajo on} other {# ajoa on}} uuden edellä juuri nyt.",
       "afterQueue": "Kun olet asettanut ajon jonoon, ajosivu näyttää sijasi ja arvioidun alkamisajan.",
+      "reportLanguage": "Raportin kieli",
       "authorizationNote": "Säilytämme tiedon tästä valtuutuksesta jokaisen ajon yhteydessä: kuka sen antoi, milloin ja mille verkkotunnukselle ja paketille.",
       "fromBalance": "Aloita, {price} saldostasi",
       "pay": "Maksa {price} ja aloita",
@@ -1034,6 +1035,7 @@
         "domain": "Varmennettu verkkotunnus: {host}",
         "proof": "Omistajuustodistus voimassa {date} asti",
         "notRecorded": "ei kirjattu",
+        "language": "Raportin kieli: {language}",
         "authorized": "Valtuutit {date}{aggressive, select, yes {, mukaan lukien tietoja muuttavat testit} other {}}. Säilytämme tämän tiedon ajon yhteydessä."
       },
       "source": "Mistä skannaus tulee",

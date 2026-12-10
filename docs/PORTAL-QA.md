@@ -956,10 +956,12 @@ Proof: `src/lib/report-delivery.ts` > `createDeliveryCode`, `deriveDeliveryToken
 
 Status: works.
 
-### K25. In which formats can I download the report, and is there a size limit?
+### K25. In which formats and languages can I get the report, and is there a size limit?
 HTML (the report exactly as sealed), ZIP (that HTML plus a manifest with the hashes) and Print / PDF through the browser's print dialog. We do not make a separate PDF or data file. A sealed report is one HTML document of at most 25 MB.
 
-Proof: `src/components/delivery-unlock.tsx` > `download`, `downloadZip`, `printPdf`; `src/lib/report-delivery.ts` > `validateBundleUpload`. Test: `tests/unit/sealed-delivery.test.mjs` > "a bundle above the size limit is refused before it is decoded".
+It is in English, German, French, Dutch, Spanish, Italian, Portuguese or Chinese. The customer picks the language on the new-test form, which opens on the language of the site. A report that is made cannot be had in another language.
+
+Proof: `src/components/delivery-unlock.tsx` > `download`, `downloadZip`, `printPdf`; `src/lib/report-delivery.ts` > `validateBundleUpload`; `src/lib/report-languages.ts`. Test: `tests/unit/sealed-delivery.test.mjs` > "a bundle above the size limit is refused before it is decoded"; `tests/api/packages.test.mjs` > "the picked language goes with the test to the worker, also through a checkout".
 
 Status: works.
 
