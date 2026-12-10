@@ -2181,6 +2181,30 @@
       "title": "Puhta tulemuse krediiti ei rakendatud",
       "body": "Kontrollisime teie hindamise puhast tulemust ega rakendanud krediiti summas {amount}. Kirjutage aadressil {support} ja käime selle koos teiega läbi."
     },
+    "walletCleanResult": {
+      "title": "Puhas tulemus: {credit} kanti tagasi",
+      "body": "Domeeni {host} hindamise tulemus oli puhas: katvus oli täielik ja ühtegi keskmise või kõrgema raskusastmega leidu ei kinnitatud. Jätsime endale {kept} ja kandsime {credit} tagasi teie saldole."
+    },
+    "walletCleanResultCheck": {
+      "title": "Puhta tulemuse krediiti kontrollitakse",
+      "body": "Domeeni {host} hindamise tulemus oli puhas. Krediit summas {credit} on üle 250 €, seega kontrollib meie meeskond seda enne lisamist. Saate teate, kui otsus on tehtud, ja te ei pea midagi tegema."
+    },
+    "walletCreditKept": {
+      "title": "Vabastatud krediit kehtib kuni {date}",
+      "body": "Teie domeeni {host} hindamise broneeringust tuli tagasi {amount}. Selle krediidi 42 päeva olid möödas või peaaegu möödas, seega kehtib see veel {days} päeva, kuni {date}. Krediidi kasutamiseks pange enne seda hindamine järjekorda."
+    },
+    "walletDisputeOpened": {
+      "title": "Kaardivaidlus algatatud",
+      "body": "Teie pank algatas vaidluse teie laadimise kohta summas {topup}.{took, select, yes { {taken} kasutamata krediiti võeti teie saldolt maha, kuni pank teeb otsuse.} other {}} Kui te ei soovinud seda makset vaidlustada, kirjutage aadressil {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Kaardivaidlus suletud",
+      "body": "Vaidlus teie laadimise kohta summas {topup} suleti ja makse jääb kehtima.{back, select, yes { {restored} on taas teie saldol.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Kaardivaidlus suletud",
+      "body": "Vaidlus teie laadimise kohta summas {topup} lahendati kaardiomaniku kasuks ja teie pank tühistas makse. Selle vaidluse tõttu saldolt maha võetud krediiti ei tagastata."
+    },
     "walletAdjustmentAdded": {
       "title": "Tugi lisas teie saldole {amount}",
       "body": "Meie tugimeeskond lisas teie saldole {amount}. Seda saab kasutada 42 päeva. Esitatud põhjus: {reason}{period, select, yes {.} other {}}"
@@ -2262,6 +2286,9 @@
     "verificationVerified": {
       "title": "{host} kinnitatud"
     },
+    "verificationApproved": {
+      "title": "Domeeni {host} allkirjastatud volitus on heaks kiidetud"
+    },
     "verificationRevoked": {
       "title": "Domeeni {host} kinnitus võeti tagasi"
     },
@@ -2302,6 +2329,46 @@
     "reportKeyNeeded": {
       "title": "Määrake aruande parool",
       "body": "Domeeni {host} hindamine on lõppenud. Määrake aruande parool ja aruanne pitseeritakse kohe teie uue võtmega."
+    },
+    "lines": {
+      "runStarted": "Parv testib nüüd domeeni {host}. Saate edenemise ülevaate, kui eelarvest on kasutatud {at}.",
+      "scanSource": "{one, select, yes {Meie skaneerimised selle hindamise jaoks tulevad aadressilt {source}. Lubage see aadress oma tulemüüris või WAF-is.} other {Meie skaneerimised selle hindamise jaoks tulevad aadressivahemikust {source}. Lubage see vahemik oma tulemüüris või WAF-is.}}",
+      "runCancelled": "Hindamine tühistati.",
+      "runStopped": "Hindamine peatati. Enne peatamist tehtud töö eest võeti tasu {charged}. Ülejäänud broneering on tagasi teie saldol.",
+      "runInconclusive": "Hindamine lõppes ilma kasutatava tulemuseta, seega aruannet ei ole.",
+      "runFailed": "Hindamine lõppes enne, kui aruande sai pitseerida.",
+      "nothingCharged": "{held, select, yes {Tasu ei võetud ja kogu broneering on tagasi teie saldol.} other {Tasu ei võetud.}}",
+      "noteTries": "Proovisime mitu korda, kuid ei saanud hindamist lõpule viia.",
+      "noteTimeLimit": "Hindamine ületas oma ajapiiri.",
+      "noteReview": "Meie meeskond peatas selle hindamise pärast ülevaatust. Küsimused selle kohta: {support}.",
+      "noteStaff": "Meie töötajad peatasid selle hindamise.",
+      "noteNotVerified": "Domeeni ei kinnitatud {days} päeva jooksul uuesti.",
+      "noteNoPassphrase": "Aruande parooli ei määratud {days} päeva jooksul.",
+      "noteWrongAddress": "Meie skanneri liiklus ei tulnud sellele hindamisele määratud aadressilt, seega peatas turvakontroll hindamise.",
+      "noteNoAddress": "Me ei saanud kinnitada, milliselt aadressilt meie skanneri liiklus tuli, seega peatas turvakontroll hindamise.",
+      "reportRemoved": "Skanner oli selle hindamise aruande juba üles laadinud. Nii lõppenud hindamisel aruannet ei ole, seega fail eemaldati ja seda ei saa avada.",
+      "queueAgain": "Saate portaalis uue hindamise järjekorda panna.",
+      "siteDown": "Kui teie sait oli maas või blokeeris meie skanneri, oodake enne, kuni sait on jälle kättesaadav.",
+      "walletShows": "Rahakoti leht näitab, kui kaua tagasi saadud krediit kehtib.",
+      "proofExpired": "Domeeni {host} omandi tõend on aegunud.",
+      "proofInvalid": "Domeeni {host} omandi tõend ei kehti enam.",
+      "proofUnknown": "Me ei saanud enam kinnitada, et domeen {host} on teie kontrolli all.",
+      "verifyAgain": "Kinnitage domeen {days} päeva jooksul uuesti, siis säilitab hindamine oma koha järjekorras. Muidu tühistatakse hindamine{held, select, yes {, broneering vabastatakse} other {}} ja tasu ei võeta.",
+      "proofMissing": "Kui teie hindamine pidi algama, ei leidnud me enam DNS-kirjet, faili või meta-silti, mis tõendab, et domeen {host} on teie kontrolli all. Pange see tagasi ja hindamine naaseb veerand tunni jooksul ise oma vanale kohale järjekorras. Kui tõend ei ole {days} päeva jooksul tagasi, siis tühistatakse hindamine{held, select, yes {, broneering vabastatakse} other {}} ja tasu ei võeta.",
+      "privateAddress": "{host} osutab nüüd privaatsele või reserveeritud aadressile ja selliseid aadresse me ei testi kunagi. Suunake domeen taas avalikule aadressile ja hindamine naaseb veerand tunni jooksul ise oma vanale kohale järjekorras. Kui domeen osutab {days} päeva pärast endiselt privaatsele aadressile, siis tühistatakse hindamine{held, select, yes {, broneering vabastatakse} other {}} ja tasu ei võeta.",
+      "lookupFailed": "Pool tundi ei saanud me kontrollida, kas domeen {host} on endiselt teie kontrolli all: päring ebaõnnestus iga kord. Hindamine naaseb ise oma vanale kohale järjekorras kohe, kui kontroll jälle töötab. Kui kontroll ebaõnnestub ka {days} päeva pärast, siis tühistatakse hindamine{held, select, yes {, broneering vabastatakse} other {}} ja tasu ei võeta.",
+      "provenBy": "Tõendatud {method, select, dns {DNS-kirjega} file {saidil oleva failiga} meta {meta-sildiga} email {rollipostkastiga} manual {allkirjastatud volitusega} dev {kohaliku arenduse lülitiga} other {tundmatul viisil}}.",
+      "approved": "Meie töötajad kinnitasid allkirjastaja ja kiitsid domeeni {host} allkirjastatud volituse heaks. Saate selle domeeni nüüd uue hindamise jaoks valida.",
+      "validUntil": "Kinnituse viimane kehtivuspäev on {until}.",
+      "runsResumed": "{resumed, plural, one {# hindamine, mis seda tõendit ootas, on tagasi järjekorras.} other {# hindamist, mis seda tõendit ootasid, on tagasi järjekorras.}}",
+      "withdrawn": "Meie töötajad võtsid domeeni {host} kinnituse tagasi. Põhjus: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# selle domeeni hindamine tühistati. Selle eest tasu ei võetud ja selle jaoks broneeritu on tagasi teie saldol.} other {# selle domeeni hindamist tühistati. Nende eest tasu ei võetud ja nende jaoks broneeritu on tagasi teie saldol.}}",
+      "runsStopping": "{stopping, plural, one {# töös olev hindamine peatatakse. Selle eest tasu ei võeta ja selle jaoks broneeritu naaseb teie saldole, kui see on peatunud.} other {# töös olevat hindamist peatatakse. Nende eest tasu ei võeta ja nende jaoks broneeritu naaseb teie saldole, kui need on peatunud.}}",
+      "newProof": "Selle domeeni uusi hindamisi ei saa alustada enne, kui domeen on uuesti kinnitatud. Saate seda teha lehel Domeenid. DNS-kirjes, failis või meta-sildis avaldatav väärtus on muutunud: leht näitab uut väärtust.",
+      "expired": "Domeeni {host} kinnitus on aegunud: kinnitus kehtib 90 päeva. Selle domeeni uusi hindamisi ei saa alustada enne, kui kinnitate domeeni uuesti.",
+      "runsWaiting": "{waiting, plural, one {Teil on järjekorras # selle domeeni hindamine. See algab alles siis, kui olete domeeni uuesti kinnitanud.} other {Teil on järjekorras # selle domeeni hindamist. Need algavad alles siis, kui olete domeeni uuesti kinnitanud.}}",
+      "expiring": "Domeeni {host} kinnituse viimane kehtivuspäev on {until}. Pärast seda ei saa selle domeeni uusi hindamisi alustada enne, kui kinnitate domeeni uuesti. Saate seda teha juba täna: siis kehtib kinnitus taas 90 päeva.",
+      "checkNow": "Kui teie DNS-kirje, fail või meta-silt on endiselt paigas, piisab ühest vajutusest nupule \"Kontrolli kohe\"."
     }
   },
   "queue": {

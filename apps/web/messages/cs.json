@@ -2181,6 +2181,30 @@
       "title": "Kredit za čistý výsledek nebyl uplatněn",
       "body": "Zkontrolovali jsme čistý výsledek vašeho testu a kredit {amount} jsme neuplatnili. Napište na {support} a projdeme to s vámi."
     },
+    "walletCleanResult": {
+      "title": "Čistý výsledek: vráceno {credit}",
+      "body": "Test {host} skončil čistým výsledkem: pokrytí bylo úplné a nic se střední nebo vyšší závažností nebylo potvrzeno. Ponechali jsme si {kept} a na váš zůstatek jsme vrátili {credit}."
+    },
+    "walletCleanResultCheck": {
+      "title": "Kredit za čistý výsledek se kontroluje",
+      "body": "Test {host} skončil čistým výsledkem. Kredit {credit} je vyšší než 250 €, proto ho náš tým před připsáním zkontroluje. O rozhodnutí vás budeme informovat a nemusíte nic dělat."
+    },
+    "walletCreditKept": {
+      "title": "Uvolněný kredit platí do {date}",
+      "body": "Z blokace pro váš test {host} se vrátilo {amount}. Lhůta 42 dnů pro tento kredit už uplynula nebo téměř uplynula, proto kredit platí ještě {days} dnů, do {date}. Chcete-li ho využít, zařaďte do té doby test do fronty."
+    },
+    "walletDisputeOpened": {
+      "title": "Reklamace platby kartou zahájena",
+      "body": "Vaše banka zahájila reklamaci vašeho dobití ve výši {topup}.{took, select, yes { Do rozhodnutí banky jsme z vašeho zůstatku odebrali {taken} nevyužitého kreditu.} other {}} Pokud jste tuto platbu nechtěli reklamovat, napište na {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Reklamace platby kartou uzavřena",
+      "body": "Reklamace vašeho dobití ve výši {topup} byla uzavřena a platba zůstává v platnosti.{back, select, yes { {restored} je zpět na vašem zůstatku.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Reklamace platby kartou uzavřena",
+      "body": "O reklamaci vašeho dobití ve výši {topup} bylo rozhodnuto ve prospěch držitele karty a vaše banka platbu stornovala. Kredit, který byl kvůli této reklamaci odebrán z vašeho zůstatku, se nevrací."
+    },
     "walletAdjustmentAdded": {
       "title": "Podpora připsala {amount} na váš zůstatek",
       "body": "Náš tým podpory připsal {amount} na váš zůstatek. Lze ho využít 42 dní. Uvedený důvod: {reason}{period, select, yes {.} other {}}"
@@ -2262,6 +2286,9 @@
     "verificationVerified": {
       "title": "{host} ověřena"
     },
+    "verificationApproved": {
+      "title": "Podepsané pověření pro {host} schváleno"
+    },
     "verificationRevoked": {
       "title": "Ověření {host} bylo odvoláno"
     },
@@ -2302,6 +2329,46 @@
     "reportKeyNeeded": {
       "title": "Nastavte heslo ke zprávám",
       "body": "Test {host} je dokončen. Nastavte heslo ke zprávám a zpráva se ihned zapečetí vaším novým klíčem."
+    },
+    "lines": {
+      "runStarted": "Roj teď testuje {host}. Průběžnou zprávu dostanete při {at} rozpočtu.",
+      "scanSource": "Naše skeny pro tento test přicházejí {one, select, yes {z adresy {source}. Povolte tuto adresu} other {z rozsahu {source}. Povolte tento rozsah}} ve svém firewallu nebo WAF.",
+      "runCancelled": "Test byl zrušen.",
+      "runStopped": "Test byl zastaven. Práce odvedená před zastavením byla účtována: {charged}. Zbytek blokace je zpět na vašem zůstatku.",
+      "runInconclusive": "Test skončil bez použitelného výsledku, takže k němu není žádná zpráva.",
+      "runFailed": "Test skončil dřív, než bylo možné zapečetit zprávu.",
+      "nothingCharged": "{held, select, yes {Nic nebylo účtováno a celá blokace je zpět na vašem zůstatku.} other {Nic nebylo účtováno.}}",
+      "noteTries": "Zkusili jsme to několikrát, ale test se nepodařilo dokončit.",
+      "noteTimeLimit": "Test překročil časový limit.",
+      "noteReview": "Náš tým tento test po kontrole zastavil. Dotazy k tomu: {support}.",
+      "noteStaff": "Naši pracovníci tento test zastavili.",
+      "noteNotVerified": "Doména nebyla do {days} dnů znovu ověřena.",
+      "noteNoPassphrase": "Do {days} dnů nebylo nastaveno heslo ke zprávám.",
+      "noteWrongAddress": "Provoz našeho skeneru neodcházel z adresy přidělené tomuto testu, takže bezpečnostní kontrola test zastavila.",
+      "noteNoAddress": "Nepodařilo se nám potvrdit, z jaké adresy provoz našeho skeneru odcházel, takže bezpečnostní kontrola test zastavila.",
+      "reportRemoved": "Skener už stihl nahrát zprávu k tomuto testu. Test, který takto skončí, žádnou zprávu nemá, takže byl soubor odstraněn a nelze ho otevřít.",
+      "queueAgain": "V portálu můžete zařadit do fronty nový test.",
+      "siteDown": "Pokud váš web nefungoval nebo náš skener blokoval, počkejte nejdřív, až bude znovu dostupný.",
+      "walletShows": "V peněžence uvidíte, jak dlouho tento kredit platí.",
+      "proofExpired": "Doklad o vlastnictví domény {host} vypršel.",
+      "proofInvalid": "Doklad o vlastnictví domény {host} už není platný.",
+      "proofUnknown": "Už jsme nemohli potvrdit, že máte doménu {host} pod kontrolou.",
+      "verifyAgain": "Ověřte doménu znovu do {days} dnů a test si udrží své místo ve frontě. Po uplynutí této lhůty se test zruší{held, select, yes {, blokace se uvolní} other {}} a nic se neúčtuje.",
+      "proofMissing": "Když měl váš test začít, nenašli jsme už záznam DNS, soubor nebo meta tag, který dokládá, že máte doménu {host} pod kontrolou. Obnovte ho a test se do čtvrt hodiny sám vrátí do fronty na své původní místo. Pokud se doklad do {days} dnů znovu neobjeví, test se zruší{held, select, yes {, blokace se uvolní} other {}} a nic se neúčtuje.",
+      "privateAddress": "Doména {host} teď směřuje na soukromou nebo rezervovanou adresu a takové adresy nikdy netestujeme. Nasměrujte ji znovu na veřejnou adresu a test se do čtvrt hodiny sám vrátí do fronty na své původní místo. Pokud bude po {days} dnech stále směřovat na soukromou adresu, test se zruší{held, select, yes {, blokace se uvolní} other {}} a nic se neúčtuje.",
+      "lookupFailed": "Půl hodiny jsme nemohli ověřit, jestli máte doménu {host} stále pod kontrolou: každý pokus skončil chybou. Jakmile bude ověření znovu fungovat, test se sám vrátí do fronty na své původní místo. Pokud ověření nebude fungovat ani po {days} dnech, test se zruší{held, select, yes {, blokace se uvolní} other {}} a nic se neúčtuje.",
+      "provenBy": "Prokázáno {method, select, dns {záznamem DNS} file {souborem na webu} meta {meta tagem} email {funkční schránkou} manual {podepsaným pověřením} dev {přepínačem pro místní vývoj} other {neznámou metodou}}.",
+      "approved": "Naši pracovníci ověřili podepisujícího a schválili podepsané pověření pro {host}. Tuto doménu teď můžete vybrat pro nový test.",
+      "validUntil": "Ověření platí do {until}.",
+      "runsResumed": "{resumed, plural, one {# test, který na tento doklad čekal, je zpět ve frontě.} few {# testy, které na tento doklad čekaly, jsou zpět ve frontě.} many {# testu, které na tento doklad čekaly, je zpět ve frontě.} other {# testů, které na tento doklad čekaly, je zpět ve frontě.}}",
+      "withdrawn": "Naši pracovníci odvolali ověření domény {host}. Důvod: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# test pro tuto doménu byl zrušen. Nic za něj nebylo účtováno a co pro něj bylo blokováno, je zpět na vašem zůstatku.} few {# testy pro tuto doménu byly zrušeny. Nic za ně nebylo účtováno a co pro ně bylo blokováno, je zpět na vašem zůstatku.} many {# testu pro tuto doménu bylo zrušeno. Nic za ně nebylo účtováno a co pro ně bylo blokováno, je zpět na vašem zůstatku.} other {# testů pro tuto doménu bylo zrušeno. Nic za ně nebylo účtováno a co pro ně bylo blokováno, je zpět na vašem zůstatku.}}",
+      "runsStopping": "{stopping, plural, one {# probíhající test se zastavuje. Nic se za něj neúčtuje a co je pro něj blokováno, se po zastavení vrátí na váš zůstatek.} few {# probíhající testy se zastavují. Nic se za ně neúčtuje a co je pro ně blokováno, se po zastavení vrátí na váš zůstatek.} many {# probíhajícího testu se zastavuje. Nic se za ně neúčtuje a co je pro ně blokováno, se po zastavení vrátí na váš zůstatek.} other {# probíhajících testů se zastavuje. Nic se za ně neúčtuje a co je pro ně blokováno, se po zastavení vrátí na váš zůstatek.}}",
+      "newProof": "Nové testy pro tuto doménu nelze spustit, dokud ji znovu neověříte. Můžete to udělat na stránce Domény. Hodnota, kterou je třeba zveřejnit v záznamu DNS, souboru nebo meta tagu, se změnila: novou najdete na této stránce.",
+      "expired": "Ověření domény {host} vypršelo: každé ověření platí 90 dnů. Nové testy pro tuto doménu nelze spustit, dokud ji znovu neověříte.",
+      "runsWaiting": "{waiting, plural, one {Ve frontě máte # test pro tuto doménu. Začne až poté, co doménu znovu ověříte.} few {Ve frontě máte # testy pro tuto doménu. Začnou až poté, co doménu znovu ověříte.} many {Ve frontě máte # testu pro tuto doménu. Začnou až poté, co doménu znovu ověříte.} other {Ve frontě máte # testů pro tuto doménu. Začnou až poté, co doménu znovu ověříte.}}",
+      "expiring": "Ověření domény {host} platí do {until}. Po tomto datu nebude možné spustit nové testy pro tuto doménu, dokud ji znovu neověříte. Můžete to udělat už dnes: získáte tím nových 90 dnů.",
+      "checkNow": "Pokud je váš záznam DNS, soubor nebo meta tag stále na místě, stačí jednou kliknout na tlačítko Zkontrolovat teď."
     }
   },
   "queue": {

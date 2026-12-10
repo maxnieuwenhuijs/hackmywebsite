@@ -2181,6 +2181,30 @@
       "title": "Kredit för rent resultat tillämpades inte",
       "body": "Vi har kontrollerat det rena resultatet av din bedömning och tillämpade inte krediten på {amount}. Mejla {support} så går vi igenom det med dig."
     },
+    "walletCleanResult": {
+      "title": "Rent resultat: {credit} krediterades tillbaka",
+      "body": "Testet av {host} gav ett rent resultat: täckningen var fullständig och inget med medelhög allvarlighetsgrad eller högre bekräftades. Vi behöll {kept} och krediterade {credit} tillbaka till ditt saldo."
+    },
+    "walletCleanResultCheck": {
+      "title": "Kredit för rent resultat kontrolleras",
+      "body": "Testet av {host} gav ett rent resultat. Krediten på {credit} är över 250 €, så vårt team kontrollerar den innan den läggs till. Du får ett meddelande när beslutet är fattat, och du behöver inte göra något."
+    },
+    "walletCreditKept": {
+      "title": "Frisläppt kredit gäller till {date}",
+      "body": "{amount} kom tillbaka från reservationen för ditt test av {host}. Kreditens 42 dagar var slut eller nästan slut, så den gäller i ytterligare {days} dagar, fram till {date}. Köa ett test före dess för att använda den."
+    },
+    "walletDisputeOpened": {
+      "title": "Korttvist öppnad",
+      "body": "Din bank har öppnat en tvist om din påfyllning på {topup}.{took, select, yes { {taken} oanvänd kredit har dragits från ditt saldo i väntan på bankens beslut.} other {}} Om du inte menade att bestrida betalningen, mejla {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Korttvist avslutad",
+      "body": "Tvisten om din påfyllning på {topup} är avslutad och betalningen står fast.{back, select, yes { {restored} finns tillbaka på ditt saldo.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Korttvist avslutad",
+      "body": "Tvisten om din påfyllning på {topup} avgjordes till kortinnehavarens fördel och din bank återförde betalningen. Kredit som drogs från ditt saldo på grund av tvisten läggs inte tillbaka."
+    },
     "walletAdjustmentAdded": {
       "title": "Supporten lade till {amount} på ditt saldo",
       "body": "Vårt supportteam har lagt till {amount} på ditt saldo. Det kan användas i 42 dagar. Angiven anledning: {reason}{period, select, yes {.} other {}}"
@@ -2262,6 +2286,9 @@
     "verificationVerified": {
       "title": "{host} är verifierad"
     },
+    "verificationApproved": {
+      "title": "Undertecknad behörighet för {host} godkänd"
+    },
     "verificationRevoked": {
       "title": "Verifieringen av {host} har dragits tillbaka"
     },
@@ -2302,6 +2329,46 @@
     "reportKeyNeeded": {
       "title": "Ange en rapportlösenfras",
       "body": "Bedömningen av {host} är klar. Ange en rapportlösenfras så förseglas rapporten direkt med din nya nyckel."
+    },
+    "lines": {
+      "runStarted": "Svärmen testar nu {host}. Du får en lägesrapport vid {at} av budgeten.",
+      "scanSource": "Våra skanningar för det här testet kommer från {source}. Vitlista {one, select, yes {den här adressen} other {det här adressintervallet}} i din brandvägg eller WAF.",
+      "runCancelled": "Testet avbröts.",
+      "runStopped": "Testet stoppades. {charged} har debiterats för arbetet som utfördes före stoppet. Resten av reservationen är tillbaka på ditt saldo.",
+      "runInconclusive": "Testet slutade utan användbart resultat, så det finns ingen rapport.",
+      "runFailed": "Testet slutade innan en rapport kunde förseglas.",
+      "nothingCharged": "{held, select, yes {Inget har debiterats och hela reservationen är tillbaka på ditt saldo.} other {Inget har debiterats.}}",
+      "noteTries": "Vi försökte flera gånger men kunde inte slutföra testet.",
+      "noteTimeLimit": "Testet överskred sin tidsgräns.",
+      "noteReview": "Vårt team stoppade det här testet efter en granskning. Frågor om detta: {support}.",
+      "noteStaff": "Vår personal stoppade det här testet.",
+      "noteNotVerified": "Domänen verifierades inte igen inom {days} dagar.",
+      "noteNoPassphrase": "Ingen rapportlösenfras angavs inom {days} dagar.",
+      "noteWrongAddress": "Trafiken från vår skanner kom inte från adressen som tilldelats det här testet, så en säkerhetskontroll stoppade testet.",
+      "noteNoAddress": "Vi kunde inte bekräfta vilken adress trafiken från vår skanner kom från, så en säkerhetskontroll stoppade testet.",
+      "reportRemoved": "Skannern hade redan laddat upp en rapport för det här testet. Ett test som slutar så här har ingen rapport, så filen har tagits bort och kan inte öppnas.",
+      "queueAgain": "Du kan köa ett nytt test från portalen.",
+      "siteDown": "Om din webbplats låg nere eller blockerade vår skanner bör du först vänta tills webbplatsen går att nå igen.",
+      "walletShows": "På saldosidan ser du hur länge krediten du fick tillbaka gäller.",
+      "proofExpired": "Ägarskapsbeviset för {host} har gått ut.",
+      "proofInvalid": "Ägarskapsbeviset för {host} gäller inte längre.",
+      "proofUnknown": "Vi kunde inte längre bekräfta att du har kontroll över {host}.",
+      "verifyAgain": "Verifiera domänen igen inom {days} dagar så behåller testet sin plats i kön. Annars avbryts testet{held, select, yes {, reservationen släpps} other {}} och inget debiteras.",
+      "proofMissing": "När ditt test skulle starta hittade vi inte längre den DNS-post, fil eller metatagg som bevisar att du har kontroll över {host}. Lägg tillbaka den så går testet av sig självt tillbaka till sin gamla plats i kön inom en kvart. Om beviset inte är på plats igen inom {days} dagar avbryts testet{held, select, yes {, reservationen släpps} other {}} och inget debiteras.",
+      "privateAddress": "{host} pekar nu på en privat eller reserverad adress, och sådana adresser testar vi aldrig. Peka domänen mot en offentlig adress igen så går testet av sig självt tillbaka till sin gamla plats i kön inom en kvart. Om domänen fortfarande pekar på en privat adress efter {days} dagar avbryts testet{held, select, yes {, reservationen släpps} other {}} och inget debiteras.",
+      "lookupFailed": "Under en halvtimme kunde vi inte bekräfta att du fortfarande har kontroll över {host}: uppslagningen misslyckades varje gång. Testet går av sig självt tillbaka till sin gamla plats i kön så snart uppslagningen fungerar igen. Om den fortfarande misslyckas efter {days} dagar avbryts testet{held, select, yes {, reservationen släpps} other {}} och inget debiteras.",
+      "provenBy": "Bevisat med {method, select, dns {en DNS-post} file {en fil på webbplatsen} meta {en metatagg} email {en funktionsadress} manual {en undertecknad behörighet} dev {brytaren för lokal utveckling} other {en okänd metod}}.",
+      "approved": "Vår personal har bekräftat undertecknaren och godkänt den undertecknade behörigheten för {host}. Du kan nu välja den här domänen för ett nytt test.",
+      "validUntil": "Verifieringen gäller till den {until}.",
+      "runsResumed": "{resumed, plural, one {# test som väntade på det här beviset är tillbaka i kön.} other {# tester som väntade på det här beviset är tillbaka i kön.}}",
+      "withdrawn": "Vår personal har återkallat verifieringen av {host}. Anledning: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# test för den här domänen avbröts. Inget har debiterats för det, och det som reserverades för det är tillbaka på ditt saldo.} other {# tester för den här domänen avbröts. Inget har debiterats för dem, och det som reserverades för dem är tillbaka på ditt saldo.}}",
+      "runsStopping": "{stopping, plural, one {# pågående test stoppas. Inget debiteras för det, och det som är reserverat för det går tillbaka till ditt saldo när det har stoppats.} other {# pågående tester stoppas. Inget debiteras för dem, och det som är reserverat för dem går tillbaka till ditt saldo när de har stoppats.}}",
+      "newProof": "Nya tester för den här domänen kan inte starta förrän den har verifierats igen. Det kan du göra på sidan Domäner. Värdet som ska stå i DNS-posten, filen eller metataggen har ändrats: sidan visar det nya.",
+      "expired": "Verifieringen av {host} har gått ut: en verifiering gäller i 90 dagar. Nya tester för den här domänen kan inte starta förrän du verifierar den igen.",
+      "runsWaiting": "{waiting, plural, one {Du har # test i kö för den här domänen. Det startar först när du har verifierat domänen igen.} other {Du har # tester i kö för den här domänen. De startar först när du har verifierat domänen igen.}}",
+      "expiring": "Verifieringen av {host} gäller till den {until}. Efter det datumet kan nya tester för den här domänen inte starta förrän du verifierar den igen. Det kan du göra redan i dag: då gäller verifieringen i 90 dagar igen.",
+      "checkNow": "Om din DNS-post, fil eller metatagg fortfarande finns kvar räcker det med ett tryck på \"Kontrollera nu\"."
     }
   },
   "queue": {

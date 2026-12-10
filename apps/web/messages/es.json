@@ -2181,6 +2181,30 @@
       "title": "Crédito por resultado limpio no aplicado",
       "body": "Hemos comprobado el resultado limpio de tu evaluación y no hemos aplicado el crédito de {amount}. Escribe a {support} y lo revisaremos contigo."
     },
+    "walletCleanResult": {
+      "title": "Resultado limpio: {credit} devueltos",
+      "body": "La evaluación de {host} ha dado un resultado limpio: la cobertura fue completa y no se confirmó nada de gravedad media o superior. Nos hemos quedado con {kept} y hemos devuelto {credit} a tu saldo."
+    },
+    "walletCleanResultCheck": {
+      "title": "Crédito por resultado limpio en revisión",
+      "body": "La evaluación de {host} ha dado un resultado limpio. El crédito de {credit} supera los 250 €, así que nuestro equipo lo revisa antes de añadirlo. Recibirás un mensaje cuando se decida, y no tienes que hacer nada."
+    },
+    "walletCreditKept": {
+      "title": "El crédito liberado sigue siendo válido hasta el {date}",
+      "body": "Han vuelto a tu saldo {amount} de la retención para tu evaluación de {host}. Los 42 días de ese crédito ya habían pasado o casi, así que sigue siendo válido {days} días más, hasta el {date}. Pon una evaluación en cola antes de esa fecha para usarlo."
+    },
+    "walletDisputeOpened": {
+      "title": "Disputa de la tarjeta abierta",
+      "body": "Tu banco ha abierto una disputa por tu recarga de {topup}.{took, select, yes { Se han retirado de tu saldo {taken} de crédito no usado hasta que el banco decida.} other {}} Si no querías disputar este pago, escribe a {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Disputa de la tarjeta cerrada",
+      "body": "La disputa por tu recarga de {topup} se ha cerrado y el pago se mantiene.{back, select, yes { {restored} vuelven a estar en tu saldo.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Disputa de la tarjeta cerrada",
+      "body": "La disputa por tu recarga de {topup} se ha resuelto a favor del titular de la tarjeta y tu banco ha anulado el pago. El crédito que se retiró de tu saldo por esta disputa no se devuelve."
+    },
     "walletAdjustmentAdded": {
       "title": "Soporte ha añadido {amount} a tu saldo",
       "body": "Nuestro equipo de soporte ha añadido {amount} a tu saldo. Se puede usar durante 42 días. Motivo indicado: {reason}{period, select, yes {.} other {}}"
@@ -2262,6 +2286,9 @@
     "verificationVerified": {
       "title": "{host} verificado"
     },
+    "verificationApproved": {
+      "title": "Autorización firmada para {host} aprobada"
+    },
     "verificationRevoked": {
       "title": "Se ha retirado la verificación de {host}"
     },
@@ -2302,6 +2329,46 @@
     "reportKeyNeeded": {
       "title": "Crea una frase de contraseña del informe",
       "body": "La evaluación de {host} ha terminado. Crea una frase de contraseña del informe y el informe se sellará al momento con tu nueva clave."
+    },
+    "lines": {
+      "runStarted": "El enjambre ya está trabajando en {host}. Recibirás una actualización de progreso al {at} del presupuesto.",
+      "scanSource": "Nuestros análisis para esta evaluación salen de {source}. Añade {one, select, yes {esta dirección} other {este rango de direcciones}} a la lista de permitidos de tu firewall o WAF.",
+      "runCancelled": "La evaluación se ha cancelado.",
+      "runStopped": "La evaluación se ha detenido. Se ha cobrado el trabajo hecho antes de detenerla: {charged}. El resto de la retención ha vuelto a tu saldo.",
+      "runInconclusive": "La evaluación ha terminado sin un resultado útil, así que no hay informe.",
+      "runFailed": "La evaluación ha terminado antes de que se pudiera sellar un informe.",
+      "nothingCharged": "{held, select, yes {No se ha cobrado nada y toda la retención ha vuelto a tu saldo.} other {No se ha cobrado nada.}}",
+      "noteTries": "Lo hemos intentado varias veces, pero no hemos podido terminar la evaluación.",
+      "noteTimeLimit": "La evaluación ha superado su límite de tiempo.",
+      "noteReview": "Nuestro equipo ha detenido esta evaluación tras una revisión. Preguntas sobre esto: {support}.",
+      "noteStaff": "Nuestro equipo ha detenido esta evaluación.",
+      "noteNotVerified": "El dominio no se ha vuelto a verificar en el plazo de {days} días.",
+      "noteNoPassphrase": "No se ha creado ninguna frase de contraseña del informe en el plazo de {days} días.",
+      "noteWrongAddress": "El tráfico de nuestro escáner no salía de la dirección asignada a esta evaluación, así que un control de seguridad la ha detenido.",
+      "noteNoAddress": "No hemos podido confirmar de qué dirección salía el tráfico de nuestro escáner, así que un control de seguridad ha detenido la evaluación.",
+      "reportRemoved": "El escáner ya había subido un informe de esta evaluación. Una evaluación que termina así no tiene informe, por lo que ese archivo se ha eliminado y no se puede abrir.",
+      "queueAgain": "Puedes poner una nueva evaluación en cola desde el portal.",
+      "siteDown": "Si tu sitio estaba caído o bloqueaba nuestro escáner, espera primero a que vuelva a estar accesible.",
+      "walletShows": "La página de saldo muestra hasta cuándo es válido ese crédito.",
+      "proofExpired": "La prueba de propiedad de {host} ha caducado.",
+      "proofInvalid": "La prueba de propiedad de {host} ya no es válida.",
+      "proofUnknown": "No hemos podido confirmar que sigas controlando {host}.",
+      "verifyAgain": "Vuelve a verificar el dominio en un plazo de {days} días y la evaluación conservará su puesto en la cola. Pasado ese plazo, se cancelará{held, select, yes {, se liberará la retención} other {}} y no se cobrará nada.",
+      "proofMissing": "Cuando tu evaluación iba a empezar, el registro DNS, el archivo o la metaetiqueta que demuestra que controlas {host} ya no estaba ahí. Vuelve a ponerlo y la evaluación regresará sola a la cola, en su puesto anterior, en menos de un cuarto de hora. Si la prueba no se restablece en un plazo de {days} días, la evaluación se cancelará{held, select, yes {, se liberará la retención} other {}} y no se cobrará nada.",
+      "privateAddress": "{host} apunta ahora a una dirección privada o reservada, y nunca probamos ese tipo de direcciones. Haz que vuelva a apuntar a una dirección pública y la evaluación regresará sola a la cola, en su puesto anterior, en menos de un cuarto de hora. Si pasados {days} días sigue apuntando a una dirección privada, la evaluación se cancelará{held, select, yes {, se liberará la retención} other {}} y no se cobrará nada.",
+      "lookupFailed": "Durante media hora no hemos podido comprobar si sigues controlando {host}: la consulta fallaba una y otra vez. La evaluación regresará sola a la cola, en su puesto anterior, en cuanto la comprobación vuelva a funcionar. Si pasados {days} días la comprobación sigue fallando, la evaluación se cancelará{held, select, yes {, se liberará la retención} other {}} y no se cobrará nada.",
+      "provenBy": "Demostrado con {method, select, dns {un registro DNS} file {un archivo en el sitio} meta {una metaetiqueta} email {un buzón genérico} manual {una autorización firmada} dev {el interruptor de desarrollo local} other {un método desconocido}}.",
+      "approved": "Nuestro equipo ha confirmado la identidad del firmante y ha aprobado la autorización firmada para {host}. Ya puedes elegir este dominio para una nueva evaluación.",
+      "validUntil": "La verificación es válida hasta el {until}.",
+      "runsResumed": "{resumed, plural, one {# evaluación que esperaba esta prueba ha vuelto a la cola.} many {# evaluaciones que esperaban esta prueba han vuelto a la cola.} other {# evaluaciones que esperaban esta prueba han vuelto a la cola.}}",
+      "withdrawn": "Nuestro equipo ha retirado la verificación de {host}. Motivo: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# evaluación de este dominio se ha cancelado. No se ha cobrado nada por ella, y lo que se retuvo ha vuelto a tu saldo.} many {# evaluaciones de este dominio se han cancelado. No se ha cobrado nada por ellas, y lo que se retuvo ha vuelto a tu saldo.} other {# evaluaciones de este dominio se han cancelado. No se ha cobrado nada por ellas, y lo que se retuvo ha vuelto a tu saldo.}}",
+      "runsStopping": "{stopping, plural, one {# evaluación que estaba en curso se está deteniendo. No se cobra nada por ella, y lo que se retuvo volverá a tu saldo cuando se haya detenido.} many {# evaluaciones que estaban en curso se están deteniendo. No se cobra nada por ellas, y lo que se retuvo volverá a tu saldo cuando se hayan detenido.} other {# evaluaciones que estaban en curso se están deteniendo. No se cobra nada por ellas, y lo que se retuvo volverá a tu saldo cuando se hayan detenido.}}",
+      "newProof": "No se pueden iniciar nuevas evaluaciones de este dominio hasta que se vuelva a verificar. Puedes hacerlo en la página Dominios. El valor que hay que publicar en un registro DNS, un archivo o una metaetiqueta ha cambiado: la página muestra el nuevo.",
+      "expired": "La verificación de {host} ha caducado: una verificación es válida durante 90 días. No se pueden iniciar nuevas evaluaciones de este dominio hasta que vuelvas a verificarlo.",
+      "runsWaiting": "{waiting, plural, one {Tienes # evaluación en cola para este dominio. No empezará hasta que vuelvas a verificar el dominio.} many {Tienes # evaluaciones en cola para este dominio. No empezarán hasta que vuelvas a verificar el dominio.} other {Tienes # evaluaciones en cola para este dominio. No empezarán hasta que vuelvas a verificar el dominio.}}",
+      "expiring": "La verificación de {host} es válida hasta el {until}. Después de esa fecha no se podrán iniciar nuevas evaluaciones de este dominio hasta que vuelvas a verificarlo. Puedes hacerlo hoy mismo: la verificación volverá a ser válida durante 90 días.",
+      "checkNow": "Si tu registro DNS, tu archivo o tu metaetiqueta sigue en su sitio, basta con pulsar Comprobar ahora."
     }
   },
   "queue": {

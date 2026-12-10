@@ -32,6 +32,10 @@ export function createFormatters(locale: Locale) {
     time(value: Date | string | number, options?: Intl.DateTimeFormatOptions): string {
       return new Date(value).toLocaleTimeString(intl, options);
     },
+    /** "33%, 66% and 75%" */
+    list(values: string[]): string {
+      return new Intl.ListFormat(intl, { type: "conjunction" }).format(values);
+    },
   };
 }
 export type Formatters = ReturnType<typeof createFormatters>;

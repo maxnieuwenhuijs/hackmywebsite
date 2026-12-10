@@ -159,7 +159,6 @@ export async function submitManualRequest(input: {
     kind: "verification",
     key: "verificationManualReceived",
     params: { host: domain.hostname },
-    body: "",
     href: `/domains?domain=${domain.id}&method=manual`,
   });
   for (const address of staffAddresses()) {
@@ -271,8 +270,8 @@ export async function approveManualRequest(input: { requestId: string; reviewer:
   // The customer is not in the portal when staff decide: this notice is also mailed (D16).
   const { resumed } = await afterVerified(domain, proof, {
     kind: "verification_approved",
-    title: `Signed authorization for ${domain.hostname} approved`,
-    lead: `Our staff confirmed the signer and approved the signed authorization for ${domain.hostname}. You can now choose this domain for a new assessment.`,
+    key: "verificationApproved",
+    lead: "approved",
   });
   return { ok: true, proofId: proof.id, domainId: domain.id, resumed: resumed.length };
 }
@@ -318,7 +317,6 @@ export async function rejectManualRequest(input: { requestId: string; reviewer: 
     kind: "verification_rejected",
     key: "verificationManualRejected",
     params: { host: domain.hostname, note, period: /[.!?]$/.test(note) ? "no" : "yes" },
-    body: "",
     href: `/domains?domain=${domain.id}&method=manual`,
     email: true,
   });

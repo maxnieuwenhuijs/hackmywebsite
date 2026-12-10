@@ -2181,6 +2181,30 @@
       "title": "Temiz sonuç kredisi uygulanmadı",
       "body": "Değerlendirmenizin temiz sonucunu kontrol ettik ve {amount} tutarındaki krediyi uygulamadık. {support} adresine e-posta gönderin, sizinle birlikte gözden geçirelim."
     },
+    "walletCleanResult": {
+      "title": "Temiz sonuç: {credit} iade edildi",
+      "body": "{host} testi temiz sonuçlandı: kapsam eksiksizdi ve orta veya daha yüksek önem düzeyinde hiçbir bulgu doğrulanmadı. {kept} tutarını aldık ve {credit} tutarını bakiyenize geri yükledik."
+    },
+    "walletCleanResultCheck": {
+      "title": "Temiz sonuç kredisi kontrol ediliyor",
+      "body": "{host} testi temiz sonuçlandı. {credit} tutarındaki kredi €250 sınırının üzerinde olduğu için eklenmeden önce ekibimiz tarafından kontrol ediliyor. Karar verildiğinde size bir mesaj gelir ve sizin bir şey yapmanız gerekmez."
+    },
+    "walletCreditKept": {
+      "title": "Serbest kalan kredi {date} tarihine kadar geçerli",
+      "body": "{host} testiniz için bloke edilen tutardan {amount} geri döndü. Bu kredinin 42 günü dolmuştu veya dolmak üzereydi, bu yüzden {days} gün daha, {date} tarihine kadar geçerli kalır. Kullanmak için bu tarihten önce bir testi sıraya alın."
+    },
+    "walletDisputeOpened": {
+      "title": "Kart itirazı açıldı",
+      "body": "Bankanız {topup} tutarındaki bakiye yüklemeniz için bir itiraz süreci başlattı.{took, select, yes { Banka karar verene kadar bakiyenizden {taken} kullanılmamış kredi düşüldü.} other {}} Bu ödemeye itiraz etmek istemediyseniz {support} adresine e-posta gönderin."
+    },
+    "walletDisputeWon": {
+      "title": "Kart itirazı kapandı",
+      "body": "{topup} tutarındaki bakiye yüklemenize yapılan itiraz kapandı ve ödeme geçerli kaldı.{back, select, yes { {restored} bakiyenize geri yüklendi.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Kart itirazı kapandı",
+      "body": "{topup} tutarındaki bakiye yüklemenize yapılan itiraz kart sahibinin lehine sonuçlandı ve bankanız ödemeyi geri aldı. Bu itiraz nedeniyle bakiyenizden düşülen kredi iade edilmez."
+    },
     "walletAdjustmentAdded": {
       "title": "Destek bakiyenize {amount} ekledi",
       "body": "Destek ekibimiz bakiyenize {amount} ekledi. 42 gün boyunca kullanılabilir. Belirtilen neden: {reason}{period, select, yes {.} other {}}"
@@ -2262,6 +2286,9 @@
     "verificationVerified": {
       "title": "{host} doğrulandı"
     },
+    "verificationApproved": {
+      "title": "{host} için imzalı yetki onaylandı"
+    },
     "verificationRevoked": {
       "title": "{host} doğrulaması geri çekildi"
     },
@@ -2302,6 +2329,46 @@
     "reportKeyNeeded": {
       "title": "Bir rapor parolası belirleyin",
       "body": "{host} değerlendirmesi tamamlandı. Bir rapor parolası belirleyin, rapor hemen yeni anahtarınızla mühürlenir."
+    },
+    "lines": {
+      "runStarted": "Sürü şu anda {host} üzerinde çalışıyor. Bütçenin {at} noktasında bir ilerleme güncellemesi alırsınız.",
+      "scanSource": "Bu testin taramaları şu {one, select, yes {adresten} other {aralıktan}} geliyor: {source}. Bu {one, select, yes {adresi} other {aralığı}} güvenlik duvarınızda veya WAF'ınızda izin listesine ekleyin.",
+      "runCancelled": "Test iptal edildi.",
+      "runStopped": "Test durduruldu. Durdurmadan önce yapılan iş için alınan ücret: {charged}. Bloke edilen tutarın kalanı bakiyenize geri döndü.",
+      "runInconclusive": "Test kullanılabilir bir sonuç olmadan sona erdi, bu yüzden rapor yok.",
+      "runFailed": "Test, bir rapor mühürlenemeden sona erdi.",
+      "nothingCharged": "{held, select, yes {Hiçbir ücret alınmadı ve bloke edilen tutarın tamamı bakiyenize geri döndü.} other {Hiçbir ücret alınmadı.}}",
+      "noteTries": "Birkaç kez denedik ama testi tamamlayamadık.",
+      "noteTimeLimit": "Test süre sınırını aştı.",
+      "noteReview": "Ekibimiz bir incelemenin ardından bu testi durdurdu. Bununla ilgili sorular: {support}.",
+      "noteStaff": "Ekibimiz bu testi durdurdu.",
+      "noteNotVerified": "Alan adı {days} gün içinde yeniden doğrulanmadı.",
+      "noteNoPassphrase": "Rapor parolası {days} gün içinde belirlenmedi.",
+      "noteWrongAddress": "Tarayıcımızın trafiği bu teste atanan adresten çıkmadı, bu yüzden bir güvenlik kontrolü testi durdurdu.",
+      "noteNoAddress": "Tarayıcımızın trafiğinin hangi adresten çıktığını doğrulayamadık, bu yüzden bir güvenlik kontrolü testi durdurdu.",
+      "reportRemoved": "Tarayıcı bu test için zaten bir rapor yüklemişti. Bu şekilde sona eren bir testin raporu olmaz, bu yüzden dosya kaldırıldı ve artık açılamaz.",
+      "queueAgain": "Portaldan yeni bir testi sıraya alabilirsiniz.",
+      "siteDown": "Siteniz çalışmıyorduysa veya tarayıcımızı engellediyse önce yeniden erişilebilir olmasını bekleyin.",
+      "walletShows": "Geri dönen kredinin ne zamana kadar geçerli olduğunu cüzdanınızda görebilirsiniz.",
+      "proofExpired": "{host} için sahiplik kanıtının süresi doldu.",
+      "proofInvalid": "{host} için sahiplik kanıtı artık geçerli değil.",
+      "proofUnknown": "{host} alan adını sizin kontrol ettiğinizi artık doğrulayamıyoruz.",
+      "verifyAgain": "Alan adını {days} gün içinde yeniden doğrulayın, test sıradaki yerini korur. Bu süre geçerse test iptal edilir{held, select, yes {, bloke kaldırılır} other {}} ve hiçbir ücret alınmaz.",
+      "proofMissing": "Testiniz başlamak üzereyken, {host} alan adını sizin kontrol ettiğinizi kanıtlayan DNS kaydı, dosya veya meta etiketi artık yerinde değildi. Yeniden yerine koyun, test on beş dakika içinde kendiliğinden sıradaki eski yerine döner. Kanıt {days} gün içinde yerine konmazsa test iptal edilir{held, select, yes {, bloke kaldırılır} other {}} ve hiçbir ücret alınmaz.",
+      "privateAddress": "{host} artık özel veya ayrılmış bir adresi gösteriyor; böyle adresleri hiçbir zaman test etmiyoruz. Alan adını yeniden herkese açık bir adrese yönlendirin, test on beş dakika içinde kendiliğinden sıradaki eski yerine döner. {days} gün sonra alan adı hâlâ özel bir adresi gösteriyorsa test iptal edilir{held, select, yes {, bloke kaldırılır} other {}} ve hiçbir ücret alınmaz.",
+      "lookupFailed": "{host} alan adının hâlâ sizin kontrolünüzde olup olmadığını yarım saat boyunca doğrulayamadık: sorgu sürekli başarısız oldu. Sorgu yeniden çalışır çalışmaz test kendiliğinden sıradaki eski yerine döner. {days} gün sonra sorgu hâlâ başarısız oluyorsa test iptal edilir{held, select, yes {, bloke kaldırılır} other {}} ve hiçbir ücret alınmaz.",
+      "provenBy": "{method, select, dns {Bir DNS kaydıyla} file {Sitedeki bir dosyayla} meta {Bir meta etiketiyle} email {Bir rol posta kutusuyla} manual {İmzalı bir yetki belgesiyle} dev {Yerel geliştirme anahtarıyla} other {Bilinmeyen bir yöntemle}} kanıtlandı.",
+      "approved": "Ekibimiz imzalayan kişiyi doğruladı ve {host} için imzalı yetkiyi onayladı. Artık yeni bir test için bu alan adını seçebilirsiniz.",
+      "validUntil": "Doğrulama {until} tarihine kadar geçerlidir.",
+      "runsResumed": "{resumed, plural, one {Bu kanıtı bekleyen # test yeniden sırada.} other {Bu kanıtı bekleyen # test yeniden sırada.}}",
+      "withdrawn": "Ekibimiz {host} doğrulamasını geri çekti. Neden: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {Bu alan adı için # test iptal edildi. Bunun için ücret alınmadı ve bloke edilen tutar bakiyenize geri döndü.} other {Bu alan adı için # test iptal edildi. Bunlar için ücret alınmadı ve bloke edilen tutar bakiyenize geri döndü.}}",
+      "runsStopping": "{stopping, plural, one {Çalışmakta olan # test durduruluyor. Bunun için ücret alınmaz ve bloke edilen tutar, test durduğunda bakiyenize geri döner.} other {Çalışmakta olan # test durduruluyor. Bunlar için ücret alınmaz ve bloke edilen tutar, testler durduğunda bakiyenize geri döner.}}",
+      "newProof": "Yeniden doğrulanana kadar bu alan adı için yeni test başlatılamaz. Doğrulamayı Alan adları sayfasından yapabilirsiniz. DNS kaydında, dosyada veya meta etiketinde yayımlanacak değer değişti: yeni değeri aynı sayfada bulabilirsiniz.",
+      "expired": "{host} doğrulamasının süresi doldu: bir doğrulama 90 gün geçerlidir. Yeniden doğrulayana kadar bu alan adı için yeni test başlatılamaz.",
+      "runsWaiting": "{waiting, plural, one {Bu alan adı için sırada # testiniz var. Test ancak alan adını yeniden doğruladıktan sonra başlar.} other {Bu alan adı için sırada # testiniz var. Testler ancak alan adını yeniden doğruladıktan sonra başlar.}}",
+      "expiring": "{host} doğrulaması {until} tarihine kadar geçerlidir. Bu tarihten sonra, yeniden doğrulayana kadar bu alan adı için yeni test başlatılamaz. Bunu bugün yapabilirsiniz: doğrulama yeniden 90 gün geçerli olur.",
+      "checkNow": "DNS kaydınız, dosyanız veya meta etiketiniz hâlâ yerindeyse “Şimdi kontrol et” düğmesine bir kez basmanız yeterli."
     }
   },
   "queue": {

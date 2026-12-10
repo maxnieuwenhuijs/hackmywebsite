@@ -2181,6 +2181,30 @@
       "title": "Kredīts par tīru rezultātu netika piemērots",
       "body": "Mēs pārbaudījām jūsu novērtējuma tīro rezultātu un nepiemērojām kredītu {amount}. Rakstiet uz {support}, un mēs to izskatīsim kopā ar jums."
     },
+    "walletCleanResult": {
+      "title": "Tīrs rezultāts: atgriezts {credit}",
+      "body": "Domēna {host} testa rezultāts ir tīrs: pārklājums bija pilnīgs, un nekas vidējas vai augstākas nopietnības netika apstiprināts. Mēs paturējām {kept} un atgriezām jūsu atlikumā {credit}."
+    },
+    "walletCleanResultCheck": {
+      "title": "Kredīts par tīru rezultātu tiek pārbaudīts",
+      "body": "Domēna {host} testa rezultāts ir tīrs. Kredīts {credit} pārsniedz 250 €, tāpēc pirms pievienošanas to pārbauda mūsu komanda. Kad būs pieņemts lēmums, jūs saņemsiet ziņu, un jums nekas nav jādara."
+    },
+    "walletCreditKept": {
+      "title": "Atbrīvotais kredīts ir derīgs līdz {date}",
+      "body": "No summas, kas rezervēta jūsu domēna {host} testam, atgriezās {amount}. Šī kredīta 42 dienas bija beigušās vai gandrīz beigušās, tāpēc tas ir derīgs vēl {days} dienas, līdz {date}. Lai to izmantotu, līdz tam ievietojiet testu rindā."
+    },
+    "walletDisputeOpened": {
+      "title": "Atvērts strīds par kartes maksājumu",
+      "body": "Jūsu banka atvēra strīdu par jūsu {topup} papildinājumu.{took, select, yes { Līdz bankas lēmumam no jūsu atlikuma noņemts {taken} neizmantotā kredīta.} other {}} Ja nevēlējāties apstrīdēt šo maksājumu, rakstiet uz {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Strīds par kartes maksājumu slēgts",
+      "body": "Strīds par jūsu {topup} papildinājumu ir slēgts, un maksājums paliek spēkā.{back, select, yes { {restored} ir atgriezts jūsu atlikumā.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Strīds par kartes maksājumu slēgts",
+      "body": "Strīds par jūsu {topup} papildinājumu tika izlemts par labu kartes īpašniekam, un jūsu banka atcēla maksājumu. Kredīts, kas šī strīda dēļ noņemts no jūsu atlikuma, netiek atgriezts."
+    },
     "walletAdjustmentAdded": {
       "title": "Atbalsts pievienoja {amount} jūsu atlikumam",
       "body": "Mūsu atbalsta komanda pievienoja {amount} jūsu atlikumam. To var izmantot 42 dienas. Norādītais iemesls: {reason}{period, select, yes {.} other {}}"
@@ -2262,6 +2286,9 @@
     "verificationVerified": {
       "title": "{host} verificēts"
     },
+    "verificationApproved": {
+      "title": "Parakstītā atļauja {host} apstiprināta"
+    },
     "verificationRevoked": {
       "title": "{host} verifikācija tika atsaukta"
     },
@@ -2302,6 +2329,46 @@
     "reportKeyNeeded": {
       "title": "Iestatiet ziņojuma paroles frāzi",
       "body": "{host} novērtējums ir pabeigts. Iestatiet ziņojuma paroles frāzi, un ziņojums uzreiz tiks aizzīmogots ar jūsu jauno atslēgu."
+    },
+    "lines": {
+      "runStarted": "Spiets tagad pārbauda {host}. Pie {at} no budžeta saņemsiet progresa atjauninājumu.",
+      "scanSource": "Skenēšana šim testam notiek no {one, select, yes {adreses} other {diapazona}} {source}. Pievienojiet {one, select, yes {šo adresi} other {šo diapazonu}} atļauto sarakstam savā ugunsmūrī vai WAF.",
+      "runCancelled": "Tests tika atcelts.",
+      "runStopped": "Tests tika apturēts. Par darbu, kas paveikts pirms apturēšanas, iekasēts: {charged}. Pārējā rezervētā summa ir atpakaļ jūsu atlikumā.",
+      "runInconclusive": "Tests beidzās bez izmantojama rezultāta, tāpēc ziņojuma nav.",
+      "runFailed": "Tests beidzās, pirms ziņojumu varēja aizzīmogot.",
+      "nothingCharged": "{held, select, yes {Nekas netika iekasēts, un visa rezervētā summa ir atpakaļ jūsu atlikumā.} other {Nekas netika iekasēts.}}",
+      "noteTries": "Mēs vairākas reizes mēģinājām šo testu pabeigt, bet tas neizdevās.",
+      "noteTimeLimit": "Tests pārsniedza tam atvēlēto laiku.",
+      "noteReview": "Mūsu komanda pēc pārskatīšanas apturēja šo testu. Jautājumi par to: {support}.",
+      "noteStaff": "Mūsu darbinieki apturēja šo testu.",
+      "noteNotVerified": "Domēns netika atkārtoti verificēts {days} dienu laikā.",
+      "noteNoPassphrase": "Ziņojuma paroles frāze netika iestatīta {days} dienu laikā.",
+      "noteWrongAddress": "Mūsu skenera trafiks nenāca no šim testam piešķirtās adreses, tāpēc drošības pārbaude apturēja testu.",
+      "noteNoAddress": "Mēs nevarējām apstiprināt, no kuras adreses nāca mūsu skenera trafiks, tāpēc drošības pārbaude apturēja testu.",
+      "reportRemoved": "Skeneris jau bija augšupielādējis šī testa ziņojumu. Testam, kas beidzas šādi, ziņojuma nav, tāpēc fails tika dzēsts un to vairs nevar atvērt.",
+      "queueAgain": "Jaunu testu varat ievietot rindā portālā.",
+      "siteDown": "Ja jūsu vietne nedarbojās vai bloķēja mūsu skeneri, vispirms pagaidiet, līdz tā atkal ir sasniedzama.",
+      "walletShows": "Maka lapā redzams, cik ilgi atgrieztais kredīts ir derīgs.",
+      "proofExpired": "Domēna {host} īpašumtiesību pierādījuma derīgums ir beidzies.",
+      "proofInvalid": "Domēna {host} īpašumtiesību pierādījums vairs nav derīgs.",
+      "proofUnknown": "Mēs vairs nevaram apstiprināt, ka jūs kontrolējat domēnu {host}.",
+      "verifyAgain": "Verificējiet domēnu vēlreiz {days} dienu laikā, un tests saglabās savu vietu rindā. Pēc šī termiņa tests tiek atcelts{held, select, yes {, rezervācija tiek atbrīvota} other {}}, un nekas netiek iekasēts.",
+      "proofMissing": "Kad jūsu testam bija jāsākas, mēs vairs neatradām DNS ierakstu, failu vai meta tagu, kas pierāda, ka jūs kontrolējat domēnu {host}. Ievietojiet to atpakaļ, un tests ceturtdaļstundas laikā pats atgriezīsies rindā savā vecajā vietā. Ja {days} dienu laikā pierādījums nebūs atpakaļ, tests tiks atcelts{held, select, yes {, rezervācija tiks atbrīvota} other {}}, un nekas netiks iekasēts.",
+      "privateAddress": "Domēns {host} tagad norāda uz privātu vai rezervētu adresi, un tādas mēs nekad netestējam. Novirziet to atkal uz publisku adresi, un tests ceturtdaļstundas laikā pats atgriezīsies rindā savā vecajā vietā. Ja pēc {days} dienām domēns joprojām norādīs uz privātu adresi, tests tiks atcelts{held, select, yes {, rezervācija tiks atbrīvota} other {}}, un nekas netiks iekasēts.",
+      "lookupFailed": "Pusstundu mēs nevarējām pārbaudīt, vai jūs joprojām kontrolējat domēnu {host}: pieprasījums katru reizi neizdevās. Tiklīdz pārbaude atkal darbosies, tests pats atgriezīsies rindā savā vecajā vietā. Ja pēc {days} dienām pārbaude joprojām neizdosies, tests tiks atcelts{held, select, yes {, rezervācija tiks atbrīvota} other {}}, un nekas netiks iekasēts.",
+      "provenBy": "Pierādīts ar {method, select, dns {DNS ierakstu} file {failu vietnē} meta {meta tagu} email {lomas pastkastīti} manual {parakstītu pilnvarojumu} dev {lokālās izstrādes slēdzi} other {nezināmu metodi}}.",
+      "approved": "Mūsu darbinieki pārbaudīja parakstītāju un apstiprināja parakstīto atļauju domēnam {host}. Tagad varat izvēlēties šo domēnu jaunam testam.",
+      "validUntil": "Verifikācijas derīguma termiņš ir {until}.",
+      "runsResumed": "{resumed, plural, zero {Rindā ir atgriezušies # testi, kas gaidīja šo pierādījumu.} one {Rindā ir atgriezies # tests, kas gaidīja šo pierādījumu.} other {Rindā ir atgriezušies # testi, kas gaidīja šo pierādījumu.}}",
+      "withdrawn": "Mūsu darbinieki atsauca domēna {host} verifikāciju. Iemesls: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, zero {Atcelti # testi šim domēnam. Par tiem nekas netika iekasēts, un tiem rezervētā summa ir atpakaļ jūsu atlikumā.} one {Atcelts # tests šim domēnam. Par to nekas netika iekasēts, un tam rezervētā summa ir atpakaļ jūsu atlikumā.} other {Atcelti # testi šim domēnam. Par tiem nekas netika iekasēts, un tiem rezervētā summa ir atpakaļ jūsu atlikumā.}}",
+      "runsStopping": "{stopping, plural, zero {Tiek apturēti # testi, kas jau notika. Par tiem nekas netiek iekasēts, un tiem rezervētā summa atgriezīsies jūsu atlikumā, kad tie būs apturēti.} one {Tiek apturēts # tests, kas jau notika. Par to nekas netiek iekasēts, un tam rezervētā summa atgriezīsies jūsu atlikumā, kad tas būs apturēts.} other {Tiek apturēti # testi, kas jau notika. Par tiem nekas netiek iekasēts, un tiem rezervētā summa atgriezīsies jūsu atlikumā, kad tie būs apturēti.}}",
+      "newProof": "Jaunus testus šim domēnam nevar sākt, kamēr tas nav verificēts vēlreiz. To varat izdarīt lapā „Domēni”. Vērtība, kas jāpublicē DNS ierakstā, failā vai meta tagā, ir mainījusies: jaunā vērtība redzama tajā pašā lapā.",
+      "expired": "Domēna {host} verifikācijas derīgums ir beidzies: verifikācija ir derīga 90 dienas. Jaunus testus šim domēnam nevar sākt, kamēr tas nav verificēts vēlreiz.",
+      "runsWaiting": "{waiting, plural, zero {Jums rindā ir # testi šim domēnam. Tie sāksies tikai pēc tam, kad vēlreiz verificēsiet domēnu.} one {Jums rindā ir # tests šim domēnam. Tas sāksies tikai pēc tam, kad vēlreiz verificēsiet domēnu.} other {Jums rindā ir # testi šim domēnam. Tie sāksies tikai pēc tam, kad vēlreiz verificēsiet domēnu.}}",
+      "expiring": "Domēna {host} verifikācijas derīguma termiņš ir {until}. Pēc šī datuma jaunus testus šim domēnam nevarēs sākt, kamēr tas nebūs verificēts vēlreiz. To varat izdarīt jau šodien, tad verifikācija atkal būs derīga 90 dienas.",
+      "checkNow": "Ja jūsu DNS ieraksts, fails vai meta tags joprojām ir vietā, pietiek vienreiz nospiest „Pārbaudīt tagad”."
     }
   },
   "queue": {

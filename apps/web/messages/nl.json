@@ -3505,6 +3505,30 @@
       "title": "Tegoed bij schoon resultaat niet toegepast",
       "body": "We hebben het schone resultaat van je test gecontroleerd en het tegoed van {amount} niet toegepast. Mail {support}, dan lopen we het samen met je door."
     },
+    "walletCleanResult": {
+      "title": "Schoon resultaat: {credit} teruggeschreven",
+      "body": "De test van {host} had een schoon resultaat: de dekking was volledig en er is niets van gemiddelde ernst of hoger bevestigd. We hielden {kept} en schreven {credit} terug op je saldo."
+    },
+    "walletCleanResultCheck": {
+      "title": "Tegoed bij schoon resultaat wordt gecontroleerd",
+      "body": "De test van {host} had een schoon resultaat. Het tegoed van {credit} is meer dan € 250, dus ons team controleert het eerst. Je krijgt een bericht als er een besluit is, en je hoeft niets te doen."
+    },
+    "walletCreditKept": {
+      "title": "Vrijgegeven tegoed blijft geldig tot {date}",
+      "body": "{amount} kwam terug uit de reservering voor je test van {host}. De 42 dagen van dat tegoed waren voorbij of bijna voorbij, dus het blijft nog {days} dagen geldig, tot {date}. Zet vóór die datum een test in de wachtrij om het te gebruiken."
+    },
+    "walletDisputeOpened": {
+      "title": "Betwisting van je kaartbetaling geopend",
+      "body": "Je bank heeft een betwisting geopend voor je opwaardering van {topup}.{took, select, yes { {taken} ongebruikt tegoed is van je saldo gehaald tot de bank beslist.} other {}} Was het niet je bedoeling om deze betaling te betwisten, mail dan {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Betwisting van je kaartbetaling gesloten",
+      "body": "De betwisting van je opwaardering van {topup} is gesloten en de betaling blijft staan.{back, select, yes { {restored} staat weer op je saldo.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Betwisting van je kaartbetaling gesloten",
+      "body": "De betwisting van je opwaardering van {topup} is in het voordeel van de kaarthouder beslist en je bank heeft de betaling teruggedraaid. Tegoed dat voor deze betwisting van je saldo is gehaald, komt niet terug."
+    },
     "walletAdjustmentAdded": {
       "title": "Support heeft {amount} aan je saldo toegevoegd",
       "body": "Ons supportteam heeft {amount} aan je saldo toegevoegd. Het is 42 dagen bruikbaar. Opgegeven reden: {reason}{period, select, yes {.} other {}}"
@@ -3586,6 +3610,9 @@
     "verificationVerified": {
       "title": "{host} geverifieerd"
     },
+    "verificationApproved": {
+      "title": "Ondertekende machtiging voor {host} goedgekeurd"
+    },
     "verificationRevoked": {
       "title": "Verificatie van {host} is ingetrokken"
     },
@@ -3626,6 +3653,46 @@
     "reportKeyNeeded": {
       "title": "Stel een rapportwachtwoordzin in",
       "body": "De test van {host} is klaar. Stel een rapportwachtwoordzin in en het rapport wordt meteen met je nieuwe sleutel verzegeld."
+    },
+    "lines": {
+      "runStarted": "De swarm werkt nu aan {host}. Je krijgt een voortgangsupdate bij {at} van het budget.",
+      "scanSource": "Onze scans voor deze test komen van {source}. Sta {one, select, yes {dit adres} other {deze reeks}} toe in je firewall of WAF.",
+      "runCancelled": "De test is geannuleerd.",
+      "runStopped": "De test is gestopt. Het werk van vóór de stop is afgeschreven: {charged}. De rest van de reservering staat weer op je saldo.",
+      "runInconclusive": "De test eindigde zonder bruikbaar resultaat, dus er is geen rapport.",
+      "runFailed": "De test eindigde voordat er een rapport kon worden verzegeld.",
+      "nothingCharged": "{held, select, yes {Er is niets afgeschreven en de hele reservering staat weer op je saldo.} other {Er is niets afgeschreven.}}",
+      "noteTries": "We hebben het meerdere keren geprobeerd, maar konden de test niet afmaken.",
+      "noteTimeLimit": "De test ging over zijn tijdslimiet heen.",
+      "noteReview": "Ons team heeft deze test na een review gestopt. Vragen hierover: {support}.",
+      "noteStaff": "Ons team heeft deze test gestopt.",
+      "noteNotVerified": "Het domein is niet binnen {days} dagen opnieuw geverifieerd.",
+      "noteNoPassphrase": "Er is niet binnen {days} dagen een rapportwachtwoordzin ingesteld.",
+      "noteWrongAddress": "Het verkeer van onze scanner kwam niet van het adres dat aan deze test is toegewezen. Een veiligheidscontrole heeft de test daarom gestopt.",
+      "noteNoAddress": "We konden niet bevestigen van welk adres het verkeer van onze scanner kwam. Een veiligheidscontrole heeft de test daarom gestopt.",
+      "reportRemoved": "De scanner had al een rapport voor deze test geüpload. Een test die zo eindigt heeft geen rapport, dus dat bestand is verwijderd en kan niet worden geopend.",
+      "queueAgain": "Je kunt in het portaal een nieuwe test in de wachtrij zetten.",
+      "siteDown": "Was je site onbereikbaar of blokkeerde hij onze scanner, wacht dan tot hij weer bereikbaar is.",
+      "walletShows": "Bij je saldo zie je hoelang dat tegoed geldig blijft.",
+      "proofExpired": "Het eigendomsbewijs van {host} is verlopen.",
+      "proofInvalid": "Het eigendomsbewijs van {host} is niet meer geldig.",
+      "proofUnknown": "We konden niet meer bevestigen dat jij {host} beheert.",
+      "verifyAgain": "Verifieer het domein binnen {days} dagen opnieuw, dan houdt de test zijn plek in de wachtrij. Daarna wordt hij geannuleerd{held, select, yes {, wordt de reservering vrijgegeven} other {}} en wordt er niets afgeschreven.",
+      "proofMissing": "Toen je test aan de beurt was, was het DNS-record, het bestand of de metatag waarmee je aantoont dat je {host} beheert er niet meer. Zet het terug en de test staat binnen een kwartier vanzelf weer in de wachtrij, op zijn oude plek. Is het bewijs na {days} dagen niet terug, dan wordt de test geannuleerd{held, select, yes {, wordt de reservering vrijgegeven} other {}} en wordt er niets afgeschreven.",
+      "privateAddress": "{host} wijst nu naar een privé- of gereserveerd adres, en dat testen we nooit. Laat het weer naar een publiek adres wijzen en de test staat binnen een kwartier vanzelf weer in de wachtrij, op zijn oude plek. Wijst het na {days} dagen nog naar een privéadres, dan wordt de test geannuleerd{held, select, yes {, wordt de reservering vrijgegeven} other {}} en wordt er niets afgeschreven.",
+      "lookupFailed": "We konden een halfuur lang niet controleren of je {host} nog beheert: de controle mislukte steeds. De test gaat vanzelf terug naar de wachtrij, op zijn oude plek, zodra de controle weer werkt. Mislukt de controle na {days} dagen nog steeds, dan wordt de test geannuleerd{held, select, yes {, wordt de reservering vrijgegeven} other {}} en wordt er niets afgeschreven.",
+      "provenBy": "Aangetoond met {method, select, dns {een DNS-record} file {een bestand op de site} meta {een metatag} email {een functioneel mailadres} manual {een ondertekende machtiging} dev {de schakelaar voor lokale ontwikkeling} other {een onbekende methode}}.",
+      "approved": "Ons team heeft de ondertekenaar bevestigd en de ondertekende machtiging voor {host} goedgekeurd. Je kunt dit domein nu kiezen voor een nieuwe test.",
+      "validUntil": "De verificatie is geldig tot {until}.",
+      "runsResumed": "{resumed, plural, one {# test die op dit bewijs wachtte, staat weer in de wachtrij.} other {# tests die op dit bewijs wachtten, staan weer in de wachtrij.}}",
+      "withdrawn": "Ons team heeft de verificatie van {host} ingetrokken. Reden: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# test voor dit domein is geannuleerd. Er is niets afgeschreven, en wat ervoor gereserveerd was, staat weer op je saldo.} other {# tests voor dit domein zijn geannuleerd. Er is niets afgeschreven, en wat ervoor gereserveerd was, staat weer op je saldo.}}",
+      "runsStopping": "{stopping, plural, one {# test die bezig was, wordt gestopt. Er wordt niets voor afgeschreven, en wat ervoor gereserveerd is, gaat terug naar je saldo zodra hij gestopt is.} other {# tests die bezig waren, worden gestopt. Er wordt niets voor afgeschreven, en wat ervoor gereserveerd is, gaat terug naar je saldo zodra ze gestopt zijn.}}",
+      "newProof": "Nieuwe tests voor dit domein kunnen pas starten als het opnieuw is geverifieerd. Dat doe je op de pagina Domeinen. De waarde voor een DNS-record, bestand of metatag is veranderd: op die pagina staat de nieuwe.",
+      "expired": "De verificatie van {host} is verlopen: een verificatie is 90 dagen geldig. Nieuwe tests voor dit domein kunnen pas starten als je het opnieuw verifieert.",
+      "runsWaiting": "{waiting, plural, one {Je hebt # test voor dit domein in de wachtrij. Die start pas als je het domein opnieuw verifieert.} other {Je hebt # tests voor dit domein in de wachtrij. Die starten pas als je het domein opnieuw verifieert.}}",
+      "expiring": "De verificatie van {host} is geldig tot {until}. Daarna kunnen nieuwe tests voor dit domein pas starten als je het opnieuw verifieert. Dat kan vandaag al, en dan is het weer 90 dagen geldig.",
+      "checkNow": "Staat je DNS-record, bestand of metatag er nog, dan is één klik op Nu controleren genoeg."
     }
   },
   "queue": {

@@ -2181,6 +2181,30 @@
       "title": "Creditul pentru rezultat curat nu a fost aplicat",
       "body": "Am verificat rezultatul curat al evaluării dvs. și nu am aplicat creditul de {amount}. Scrieți la {support} și îl analizăm împreună."
     },
+    "walletCleanResult": {
+      "title": "Rezultat curat: am creditat înapoi {credit}",
+      "body": "Evaluarea pentru {host} a avut un rezultat curat: acoperirea a fost completă și nu s-a confirmat nimic de gravitate medie sau mai mare. Am păstrat {kept} și am creditat {credit} înapoi în sold."
+    },
+    "walletCleanResultCheck": {
+      "title": "Creditul pentru rezultat curat este în verificare",
+      "body": "Evaluarea pentru {host} a avut un rezultat curat. Creditul de {credit} depășește 250 EUR, așa că echipa noastră îl verifică înainte de a-l adăuga. Primiți un mesaj când se decide și nu trebuie să faceți nimic."
+    },
+    "walletCreditKept": {
+      "title": "Creditul eliberat rămâne valabil până pe {date}",
+      "body": "{amount} din rezervarea pentru evaluarea domeniului {host} au revenit în sold. Cele 42 de zile ale acelui credit trecuseră sau erau pe cale să treacă, așa că rămâne valabil încă {days} zile, până pe {date}. Puneți o evaluare în coadă înainte de această dată pentru a-l folosi."
+    },
+    "walletDisputeOpened": {
+      "title": "S-a deschis o contestație la card",
+      "body": "Banca dvs. a deschis o contestație pentru alimentarea de {topup}.{took, select, yes { {taken} din creditul nefolosit au fost retrași din sold până la decizia băncii.} other {}} Dacă nu ați vrut să contestați această plată, scrieți la {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Contestația la card a fost închisă",
+      "body": "Contestația pentru alimentarea de {topup} a fost închisă, iar plata rămâne valabilă.{back, select, yes { {restored} au revenit în sold.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Contestația la card a fost închisă",
+      "body": "Contestația pentru alimentarea de {topup} a fost soluționată în favoarea titularului cardului, iar banca dvs. a anulat plata. Creditul retras din sold pentru această contestație nu se returnează."
+    },
     "walletAdjustmentAdded": {
       "title": "Asistența a adăugat {amount} în soldul dvs.",
       "body": "Echipa noastră de asistență a adăugat {amount} în soldul dvs. Poate fi folosit timp de 42 de zile. Motivul indicat: {reason}{period, select, yes {.} other {}}"
@@ -2262,6 +2286,9 @@
     "verificationVerified": {
       "title": "{host} a fost verificat"
     },
+    "verificationApproved": {
+      "title": "Autorizația semnată pentru {host} a fost aprobată"
+    },
     "verificationRevoked": {
       "title": "Verificarea {host} a fost retrasă"
     },
@@ -2302,6 +2329,46 @@
     "reportKeyNeeded": {
       "title": "Setați o parolă de raport",
       "body": "Evaluarea pentru {host} s-a încheiat. Setați o parolă de raport și raportul este sigilat imediat cu noua dvs. cheie."
+    },
+    "lines": {
+      "runStarted": "Echipa de agenți lucrează acum la {host}. Primiți o actualizare de progres la {at} din buget.",
+      "scanSource": "Scanările noastre pentru această evaluare provin de la {source}. Adăugați {one, select, yes {această adresă} other {acest interval de adrese}} pe lista de permisiuni în firewall sau WAF.",
+      "runCancelled": "Evaluarea a fost anulată.",
+      "runStopped": "Evaluarea a fost oprită. Munca făcută înainte de oprire a fost taxată: {charged}. Restul rezervării a revenit în sold.",
+      "runInconclusive": "Evaluarea s-a încheiat fără un rezultat utilizabil, deci nu există niciun raport.",
+      "runFailed": "Evaluarea s-a încheiat înainte ca un raport să poată fi sigilat.",
+      "nothingCharged": "{held, select, yes {Nu s-a perceput nimic, iar întreaga rezervare a revenit în sold.} other {Nu s-a perceput nimic.}}",
+      "noteTries": "Am încercat de mai multe ori, dar nu am reușit să finalizăm evaluarea.",
+      "noteTimeLimit": "Evaluarea și-a depășit limita de timp.",
+      "noteReview": "Echipa noastră a oprit această evaluare după o analiză. Întrebări despre acest lucru: {support}.",
+      "noteStaff": "Personalul nostru a oprit această evaluare.",
+      "noteNotVerified": "Domeniul nu a fost verificat din nou în termen de {days} zile.",
+      "noteNoPassphrase": "Nu a fost setată nicio parolă de raport în termen de {days} zile.",
+      "noteWrongAddress": "Traficul scanerului nostru nu a pornit de la adresa alocată acestei evaluări, așa că o verificare de siguranță a oprit-o.",
+      "noteNoAddress": "Nu am putut confirma de la ce adresă a pornit traficul scanerului nostru, așa că o verificare de siguranță a oprit evaluarea.",
+      "reportRemoved": "Scanerul încărcase deja un raport pentru această evaluare. O evaluare care se încheie astfel nu are raport, așa că acel fișier a fost șters și nu poate fi deschis.",
+      "queueAgain": "Puteți pune o evaluare nouă în coadă din portal.",
+      "siteDown": "Dacă site-ul dvs. era căzut sau ne bloca scanerul, așteptați mai întâi să fie din nou accesibil.",
+      "walletShows": "Pagina portofelului arată cât timp rămâne valabil acel credit.",
+      "proofExpired": "Dovada de proprietate pentru {host} a expirat.",
+      "proofInvalid": "Dovada de proprietate pentru {host} nu mai este valabilă.",
+      "proofUnknown": "Nu am mai putut confirma că dvs. controlați {host}.",
+      "verifyAgain": "Verificați din nou domeniul în termen de {days} zile și evaluarea își păstrează locul în coadă. După aceea este anulată{held, select, yes {, rezervarea este eliberată} other {}} și nu se percepe nimic.",
+      "proofMissing": "Când evaluarea dvs. urma să pornească, înregistrarea DNS, fișierul sau eticheta meta care dovedește că dvs. controlați {host} nu mai era acolo. Puneți dovada la loc și evaluarea revine singură în coadă, pe locul ei anterior, în cel mult un sfert de oră. Dacă dovada nu este pusă la loc în termen de {days} zile, evaluarea este anulată{held, select, yes {, rezervarea este eliberată} other {}} și nu se percepe nimic.",
+      "privateAddress": "{host} indică acum spre o adresă privată sau rezervată, iar noi nu testăm niciodată astfel de adrese. Direcționați-l din nou către o adresă publică și evaluarea revine singură în coadă, pe locul ei anterior, în cel mult un sfert de oră. Dacă după {days} zile indică tot spre o adresă privată, evaluarea este anulată{held, select, yes {, rezervarea este eliberată} other {}} și nu se percepe nimic.",
+      "lookupFailed": "Timp de o jumătate de oră nu am putut verifica dacă mai controlați {host}: fiecare încercare a eșuat. Evaluarea revine singură în coadă, pe locul ei anterior, imediat ce verificarea funcționează din nou. Dacă verificarea eșuează în continuare după {days} zile, evaluarea este anulată{held, select, yes {, rezervarea este eliberată} other {}} și nu se percepe nimic.",
+      "provenBy": "Dovedit {method, select, dns {printr-o înregistrare DNS} file {printr-un fișier pe site} meta {printr-o etichetă meta} email {printr-o adresă de rol} manual {printr-o autorizație semnată} dev {prin comutatorul de dezvoltare locală} other {printr-o metodă necunoscută}}.",
+      "approved": "Personalul nostru a confirmat identitatea semnatarului și a aprobat autorizația semnată pentru {host}. Acum puteți alege acest domeniu pentru o evaluare nouă.",
+      "validUntil": "Verificarea este valabilă până la {until}.",
+      "runsResumed": "{resumed, plural, one {# evaluare care aștepta această dovadă a revenit în coadă.} few {# evaluări care așteptau această dovadă au revenit în coadă.} other {# de evaluări care așteptau această dovadă au revenit în coadă.}}",
+      "withdrawn": "Personalul nostru a retras verificarea domeniului {host}. Motiv: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# evaluare pentru acest domeniu a fost anulată. Nu s-a perceput nimic pentru ea, iar suma rezervată a revenit în sold.} few {# evaluări pentru acest domeniu au fost anulate. Nu s-a perceput nimic pentru ele, iar suma rezervată a revenit în sold.} other {# de evaluări pentru acest domeniu au fost anulate. Nu s-a perceput nimic pentru ele, iar suma rezervată a revenit în sold.}}",
+      "runsStopping": "{stopping, plural, one {# evaluare care rula este în curs de oprire. Nu se percepe nimic pentru ea, iar suma rezervată revine în sold după oprire.} few {# evaluări care rulau sunt în curs de oprire. Nu se percepe nimic pentru ele, iar suma rezervată revine în sold după oprire.} other {# de evaluări care rulau sunt în curs de oprire. Nu se percepe nimic pentru ele, iar suma rezervată revine în sold după oprire.}}",
+      "newProof": "Evaluările noi pentru acest domeniu nu pot porni până când acesta nu este verificat din nou. Puteți face acest lucru din pagina Domenii. Valoarea de publicat pentru o înregistrare DNS, un fișier sau o etichetă meta s-a schimbat: pagina o arată pe cea nouă.",
+      "expired": "Verificarea domeniului {host} a expirat: o verificare este valabilă 90 de zile. Evaluările noi pentru acest domeniu nu pot porni până nu îl verificați din nou.",
+      "runsWaiting": "{waiting, plural, one {Aveți # evaluare în coadă pentru acest domeniu. Pornește numai după ce verificați din nou domeniul.} few {Aveți # evaluări în coadă pentru acest domeniu. Pornesc numai după ce verificați din nou domeniul.} other {Aveți # de evaluări în coadă pentru acest domeniu. Pornesc numai după ce verificați din nou domeniul.}}",
+      "expiring": "Verificarea domeniului {host} este valabilă până la {until}. După această dată, evaluările noi pentru acest domeniu nu pot porni până nu îl verificați din nou. Puteți face asta chiar astăzi: verificarea va fi din nou valabilă 90 de zile.",
+      "checkNow": "Dacă înregistrarea DNS, fișierul sau eticheta meta există în continuare, este suficient să apăsați butonul Verificați acum."
     }
   },
   "queue": {

@@ -135,10 +135,7 @@ async function stopForEgress(run: Run, worker: Worker, kind: "mismatch" | "unmea
     source: "system",
     actor: "system",
     error,
-    customerNote:
-      kind === "mismatch"
-        ? "Our scanner's traffic did not leave from the address assigned to this run, so a safety check stopped it."
-        : "We could not confirm the address our scanner's traffic left from, so a safety check stopped it.",
+    customerNote: kind === "mismatch" ? "noteWrongAddress" : "noteNoAddress",
     expectWorkerId: worker.id,
   });
   return done.run?.status ?? "INCONCLUSIVE";

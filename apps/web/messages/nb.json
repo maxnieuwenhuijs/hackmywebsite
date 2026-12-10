@@ -2181,6 +2181,30 @@
       "title": "Kreditt for rent resultat ikke gitt",
       "body": "Vi har sjekket det rene resultatet av vurderingen din og ga ikke kreditten på {amount}. Send e-post til {support}, så går vi gjennom det med deg."
     },
+    "walletCleanResult": {
+      "title": "Rent resultat: {credit} ført tilbake",
+      "body": "Vurderingen av {host} ga et rent resultat: dekningen var fullstendig, og ingenting med middels eller høyere alvorlighet ble bekreftet. Vi beholdt {kept} og førte {credit} tilbake til saldoen din."
+    },
+    "walletCleanResultCheck": {
+      "title": "Kreditt for rent resultat blir sjekket",
+      "body": "Vurderingen av {host} ga et rent resultat. Kreditten på {credit} er over 250 €, så teamet vårt sjekker den før den legges til. Du får en melding når det er avgjort, og du trenger ikke gjøre noe."
+    },
+    "walletCreditKept": {
+      "title": "Frigitt kreditt gjelder til {date}",
+      "body": "{amount} kom tilbake fra reservasjonen for vurderingen din av {host}. Kredittens 42 dager var over eller nesten over, så den gjelder i ytterligere {days} dager, fram til {date}. Sett en vurdering i kø før det for å bruke den."
+    },
+    "walletDisputeOpened": {
+      "title": "Kortinnsigelse opprettet",
+      "body": "Banken din har opprettet en innsigelse mot påfyllingen din på {topup}.{took, select, yes { {taken} i ubrukt kreditt er trukket fra saldoen din til banken har avgjort saken.} other {}} Hvis du ikke mente å gjøre innsigelse mot denne betalingen, send e-post til {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Kortinnsigelse avsluttet",
+      "body": "Innsigelsen mot påfyllingen din på {topup} er avsluttet, og betalingen blir stående.{back, select, yes { {restored} er tilbake på saldoen din.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Kortinnsigelse avsluttet",
+      "body": "Innsigelsen mot påfyllingen din på {topup} ble avgjort til fordel for kortholderen, og banken din reverserte betalingen. Kreditt som ble trukket fra saldoen din på grunn av innsigelsen, føres ikke tilbake."
+    },
     "walletAdjustmentAdded": {
       "title": "Kundestøtten la {amount} til saldoen din",
       "body": "Kundestøtten vår la {amount} til saldoen din. Beløpet kan brukes i 42 dager. Oppgitt grunn: {reason}{period, select, yes {.} other {}}"
@@ -2262,6 +2286,9 @@
     "verificationVerified": {
       "title": "{host} bekreftet"
     },
+    "verificationApproved": {
+      "title": "Signert fullmakt for {host} godkjent"
+    },
     "verificationRevoked": {
       "title": "Bekreftelsen av {host} ble trukket tilbake"
     },
@@ -2302,6 +2329,46 @@
     "reportKeyNeeded": {
       "title": "Angi en rapportpassfrase",
       "body": "Vurderingen av {host} er ferdig. Angi en rapportpassfrase, så blir rapporten forseglet til den nye nøkkelen din med en gang."
+    },
+    "lines": {
+      "runStarted": "Svermen tester nå {host}. Du får en statusoppdatering ved {at} av budsjettet.",
+      "scanSource": "Skanningene våre for denne vurderingen kommer fra {source}. Godkjenn {one, select, yes {denne adressen} other {dette adresseområdet}} i brannmuren eller WAF-en din.",
+      "runCancelled": "Vurderingen ble avbrutt.",
+      "runStopped": "Vurderingen ble stoppet. Du ble belastet {charged} for arbeidet som ble gjort før stoppet. Resten av reservasjonen er tilbake på saldoen din.",
+      "runInconclusive": "Vurderingen ble avsluttet uten et brukbart resultat, så det finnes ingen rapport.",
+      "runFailed": "Vurderingen ble avsluttet før en rapport kunne forsegles.",
+      "nothingCharged": "{held, select, yes {Ingenting ble belastet, og hele reservasjonen er tilbake på saldoen din.} other {Ingenting ble belastet.}}",
+      "noteTries": "Vi prøvde flere ganger, men klarte ikke å fullføre vurderingen.",
+      "noteTimeLimit": "Vurderingen gikk over tidsgrensen.",
+      "noteReview": "Teamet vårt stoppet denne vurderingen etter en gjennomgang. Spørsmål om dette: {support}.",
+      "noteStaff": "Våre ansatte stoppet denne vurderingen.",
+      "noteNotVerified": "Domenet ble ikke bekreftet på nytt innen {days} dager.",
+      "noteNoPassphrase": "Det ble ikke angitt noen rapportpassfrase innen {days} dager.",
+      "noteWrongAddress": "Trafikken fra skanneren vår kom ikke fra adressen som var tildelt denne vurderingen, så en sikkerhetssjekk stoppet vurderingen.",
+      "noteNoAddress": "Vi kunne ikke bekrefte hvilken adresse trafikken fra skanneren vår kom fra, så en sikkerhetssjekk stoppet vurderingen.",
+      "reportRemoved": "Skanneren hadde allerede lastet opp en rapport for denne vurderingen. En vurdering som avsluttes på denne måten, har ingen rapport, så filen ble fjernet og kan ikke åpnes.",
+      "queueAgain": "Du kan sette en ny vurdering i kø fra portalen.",
+      "siteDown": "Hvis nettstedet ditt var nede eller blokkerte skanneren vår, bør du først vente til det kan nås igjen.",
+      "walletShows": "På lommeboksiden ser du hvor lenge kreditten du fikk tilbake, er gyldig.",
+      "proofExpired": "Eierskapsbeviset for {host} har utløpt.",
+      "proofInvalid": "Eierskapsbeviset for {host} er ikke lenger gyldig.",
+      "proofUnknown": "Vi kunne ikke lenger bekrefte at du har kontroll over {host}.",
+      "verifyAgain": "Bekreft domenet på nytt innen {days} dager, så beholder vurderingen plassen sin i køen. Ellers blir vurderingen avbrutt{held, select, yes {, reservasjonen frigis} other {}}, og ingenting belastes.",
+      "proofMissing": "Da vurderingen din skulle starte, var DNS-posten, filen eller meta-taggen som beviser at du har kontroll over {host}, ikke lenger på plass. Legg den tilbake, så går vurderingen av seg selv tilbake til den gamle plassen sin i køen innen et kvarter. Hvis beviset ikke er på plass igjen innen {days} dager, blir vurderingen avbrutt{held, select, yes {, reservasjonen frigis} other {}}, og ingenting belastes.",
+      "privateAddress": "{host} peker nå på en privat eller reservert adresse, og slike adresser tester vi aldri. Pek domenet mot en offentlig adresse igjen, så går vurderingen av seg selv tilbake til den gamle plassen sin i køen innen et kvarter. Hvis domenet fortsatt peker på en privat adresse etter {days} dager, blir vurderingen avbrutt{held, select, yes {, reservasjonen frigis} other {}}, og ingenting belastes.",
+      "lookupFailed": "I en halv time kunne vi ikke sjekke om du fortsatt har kontroll over {host}: oppslaget mislyktes hver gang. Vurderingen går av seg selv tilbake til den gamle plassen sin i køen så snart sjekken virker igjen. Hvis sjekken fortsatt mislykkes etter {days} dager, blir vurderingen avbrutt{held, select, yes {, reservasjonen frigis} other {}}, og ingenting belastes.",
+      "provenBy": "Bevist med {method, select, dns {en DNS-post} file {en fil på nettstedet} meta {en meta-tagg} email {en rolleadresse} manual {en signert fullmakt} dev {bryteren for lokal utvikling} other {en ukjent metode}}.",
+      "approved": "Våre ansatte har bekreftet den som signerte, og godkjent den signerte fullmakten for {host}. Du kan nå velge dette domenet for en ny vurdering.",
+      "validUntil": "Bekreftelsen gjelder til {until}.",
+      "runsResumed": "{resumed, plural, one {# vurdering som ventet på dette beviset, er tilbake i køen.} other {# vurderinger som ventet på dette beviset, er tilbake i køen.}}",
+      "withdrawn": "Våre ansatte har trukket tilbake bekreftelsen av {host}. Årsak: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# vurdering for dette domenet ble avbrutt. Ingenting ble belastet for den, og det som var reservert for den, er tilbake på saldoen din.} other {# vurderinger for dette domenet ble avbrutt. Ingenting ble belastet for dem, og det som var reservert for dem, er tilbake på saldoen din.}}",
+      "runsStopping": "{stopping, plural, one {# pågående vurdering blir stoppet. Det belastes ingenting for den, og det som er reservert for den, går tilbake til saldoen din når den har stoppet.} other {# pågående vurderinger blir stoppet. Det belastes ingenting for dem, og det som er reservert for dem, går tilbake til saldoen din når de har stoppet.}}",
+      "newProof": "Nye vurderinger for dette domenet kan ikke starte før det er bekreftet på nytt. Det kan du gjøre på Domener-siden. Verdien som skal stå i DNS-posten, filen eller meta-taggen, er endret: siden viser den nye.",
+      "expired": "Bekreftelsen av {host} har utløpt: en bekreftelse gjelder i 90 dager. Nye vurderinger for dette domenet kan ikke starte før du bekrefter det på nytt.",
+      "runsWaiting": "{waiting, plural, one {Du har # vurdering i kø for dette domenet. Den starter først når du har bekreftet domenet på nytt.} other {Du har # vurderinger i kø for dette domenet. De starter først når du har bekreftet domenet på nytt.}}",
+      "expiring": "Bekreftelsen av {host} gjelder til {until}. Etter den datoen kan ikke nye vurderinger for dette domenet starte før du bekrefter det på nytt. Det kan du gjøre allerede i dag: da gjelder bekreftelsen i 90 nye dager.",
+      "checkNow": "Hvis DNS-posten, filen eller meta-taggen din fortsatt er på plass, holder det med ett trykk på \"Sjekk nå\"."
     }
   },
   "queue": {

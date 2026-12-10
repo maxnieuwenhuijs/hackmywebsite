@@ -3,6 +3,7 @@ import type { Payment, Prisma, Refund, Run, TestOrder, Wallet } from "@prisma/cl
 import { audit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { chargedCents, walletShareOfCard } from "@/lib/invoice-core";
+import type { NotifyInput } from "@/lib/notifications";
 import { packageForTier, testLabel } from "@/lib/packages";
 import {
   HOLD_RELEASE_GRACE_DAYS,
@@ -349,7 +350,7 @@ export function refundSentBody(amountCents: number, cardCents: number | null | u
  * delivery never mails twice. A notice that cannot be written is logged, never thrown:
  * the money has already moved.
  */
-async function tell(input: { userId: string; kind: string; title?: string; body?: string; key?: string; params?: Record<string, string | number>; href?: string }) {
+async function tell(input: NotifyInput) {
   try {
     // Loaded here, not at the top: the mail side is not needed to move money.
     const { notify } = await import("@/lib/notifications");
@@ -1032,16 +1033,16 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
     await tell({
       userId: result.run.userId,
       kind: "clean_credit",
-      title: `Clean result: ${formatEur(result.cleanCreditCents)} credited back`,
-      body: `The assessment of ${result.run.host} came back clean: coverage was complete and nothing of medium severity or higher was confirmed. We kept ${formatEur(result.chargedCents)} and credited ${formatEur(result.cleanCreditCents)} back to your balance.`,
+      key: "walletCleanResult",
+      params: { host: result.run.host, keptCents: result.chargedCents, creditCents: result.cleanCreditCents },
       href: `/assessments/${result.run.id}`,
     });
   } else if (result.settled && reviewCents > 0) {
     await tell({
       userId: result.run.userId,
       kind: "clean_credit_review",
-      title: "Clean result credit is being checked",
-      body: `The assessment of ${result.run.host} came back clean. The credit of ${formatEur(reviewCents)} is above €250, so our team checks it before it is added. You get a message when that is decided, and you do not need to do anything.`,
+      key: "walletCleanResultCheck",
+      params: { host: result.run.host, creditCents: reviewCents },
       href: `/assessments/${result.run.id}`,
     });
   }
@@ -1050,8 +1051,8 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
     await tell({
       userId: result.run.userId,
       kind: "credit_kept",
-      title: `Released credit stays valid until ${dateLabel(kept.until)}`,
-      body: `${formatEur(kept.cents)} came back from the hold for your assessment of ${result.run.host}. The 42 days of that credit were over or nearly over, so it stays valid for ${HOLD_RELEASE_GRACE_DAYS} more days, until ${dateLabel(kept.until)}. Queue an assessment before then to use it.`,
+      key: "walletCreditKept",
+      params: { amountCents: kept.cents, host: result.run.host, days: HOLD_RELEASE_GRACE_DAYS, date: dateLabel(kept.until) },
       href: "/wallet",
     });
   }
@@ -1947,33 +1948,15 @@ export async function applyDispute(input: {
 
   // Each step of a dispute changes the books once (see above), so each is told once.
   if (result.changed) {
-    const topup = formatEur(found.amountCents);
+    const moved = result.cents > 0 ? "yes" : "no";
+    const notice = { userId: found.userId, kind: "dispute", href: "/wallet" };
+    const topupCents = found.amountCents;
     if (input.outcome === "opened") {
-      const taken = result.cents > 0 ? ` ${formatEur(result.cents)} of unused credit was taken off your balance until the bank decides.` : "";
-      await tell({
-        userId: found.userId,
-        kind: "dispute",
-        title: "Card dispute opened",
-        body: `Your bank opened a dispute for your top-up of ${topup}.${taken} If you did not mean to dispute this payment, email ${supportAddress()}.`,
-        href: "/wallet",
-      });
+      await tell({ ...notice, key: "walletDisputeOpened", params: { topupCents, took: moved, takenCents: result.cents, support: supportAddress() } });
     } else if (input.outcome === "won") {
-      const back = result.cents > 0 ? ` ${formatEur(result.cents)} is back in your balance.` : "";
-      await tell({
-        userId: found.userId,
-        kind: "dispute",
-        title: "Card dispute closed",
-        body: `The dispute for your top-up of ${topup} was closed and the payment stands.${back}`,
-        href: "/wallet",
-      });
+      await tell({ ...notice, key: "walletDisputeWon", params: { topupCents, back: moved, restoredCents: result.cents } });
     } else {
-      await tell({
-        userId: found.userId,
-        kind: "dispute",
-        title: "Card dispute closed",
-        body: `The dispute for your top-up of ${topup} was decided for the cardholder and your bank reversed the payment. Credit that was taken off your balance for this dispute is not returned.`,
-        href: "/wallet",
-      });
+      await tell({ ...notice, key: "walletDisputeLost", params: { topupCents } });
     }
   }
   return result;

@@ -1,8 +1,8 @@
 import type { Prisma, Run, RunStatus } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { audit } from "@/lib/audit";
-import { notify } from "@/lib/notifications";
-import { formatEur, isCleanResult } from "@/lib/pricing";
+import { notify, type NoticeLine, type NotifyInput } from "@/lib/notifications";
+import { isCleanResult } from "@/lib/pricing";
 import { supportEmail } from "@/lib/email-sender";
 import { activeReportKey, runHasReport, withdrawReportForRun } from "@/lib/report-bundle";
 import { announceReviewWaiting, openReviewInTx } from "@/lib/deep-review";
@@ -74,7 +74,7 @@ function stallMs(): number {
 }
 
 /** A notification must never undo a transition that already happened. */
-async function tell(input: { userId: string; kind: string; title?: string; body?: string; key?: string; params?: Record<string, string | number>; href?: string; email?: boolean }) {
+async function tell(input: NotifyInput) {
   try {
     await notify(input);
   } catch (error) {
@@ -185,6 +185,9 @@ export async function appendSystemEvent(runId: string, kind: string, payload: Re
 /** Thrown inside the settlement to undo it when the caller no longer owns the run. */
 class Fenced extends Error {}
 
+/** One plain sentence for the customer about why a run ended (notifications.lines.note...). */
+export type FinishNote = Extract<NoticeLine, `note${string}`>;
+
 export type FinishInput = {
   runId: string;
   status: FinalStatus;
@@ -205,8 +208,8 @@ export type FinishInput = {
   workerFindings?: unknown;
   /** Technical reason, for staff. Never shown to the customer. */
   error?: string | null;
-  /** One plain sentence for the customer about why the run ended. */
-  customerNote?: string;
+  /** Why the run ended, for the customer. */
+  customerNote?: FinishNote;
   /** Only finish when this worker still holds the run in the attempt it claimed. */
   expectWorkerId?: string;
   /** Only finish when the run is still in one of these statuses when we look. */
@@ -318,63 +321,44 @@ async function withdrawReport(runId: string, reason: string, actor: string): Pro
   }
 }
 
-/** Where the money of a released hold can be looked up. No date is promised here: the wallet page shows it. */
-const WALLET_NOTE = " Your wallet shows how long that credit stays valid.";
-
-async function announceFinish(run: Run, customerNote?: string, reportWithdrawn = false) {
-  const href = `/assessments/${run.id}`;
-  const note = customerNote ? ` ${customerNote}` : "";
+async function announceFinish(run: Run, customerNote?: FinishNote, reportWithdrawn = false) {
   // A run that ends with a report is announced once, by the report area: its "Sealed
   // report ready" notice and the one mail with the delivery code. A notice from here
   // would say the same thing a second time.
   if (run.status === "COMPLETE" || run.status === "PARTIAL") return;
-  // The scanner had uploaded a report before the run ended this way: it is gone, and the customer hears it here.
-  const noReport = reportWithdrawn
-    ? " The scanner had already uploaded a report for this run. A run that ends this way has no report, so that file was removed and cannot be opened."
-    : "";
   // A free retest queued before that offer ended (retests.ts) held nothing, so nothing comes back.
   const free = Boolean(run.retestOfRunId);
-  const nothing = free ? "Nothing was charged." : "Nothing was charged and the full hold is back on your balance.";
-  const walletNote = free ? "" : WALLET_NOTE;
+  const why = customerNote ?? null;
+  // The scanner had uploaded a report before the run ended this way: it is gone, and the customer hears it here.
+  const removed = reportWithdrawn ? "reportRemoved" : null;
+  // Where the money of a released hold can be looked up. No date is promised here: the wallet page shows it.
+  const wallet = free ? null : "walletShows";
+  const notice = {
+    userId: run.userId,
+    params: { host: run.host, held: free ? "no" : "yes", chargedCents: run.chargedCents, days: PARKED_DAYS, support: supportEmail() },
+    href: `/assessments/${run.id}`,
+    email: true,
+  };
   if (run.status === "CANCELLED") {
+    const stopped = run.chargedCents > 0;
     await tell({
-      userId: run.userId,
+      ...notice,
       kind: "cancelled",
       key: "runCancelled",
-      params: { host: run.host },
-      body:
-        (run.chargedCents > 0
-          ? `The run was stopped. The work done before the stop was charged: ${formatEur(run.chargedCents)}. The rest of the hold is back on your balance.`
-          : `The run was cancelled. ${nothing}`) +
-        note +
-        noReport +
-        walletNote,
-      href,
-      email: true,
+      lines: [stopped ? "runStopped" : "runCancelled", stopped ? null : "nothingCharged", why, removed, wallet],
     });
     return;
   }
   if (run.status === "INCONCLUSIVE") {
     await tell({
-      userId: run.userId,
+      ...notice,
       kind: "inconclusive",
       key: "runInconclusive",
-      params: { host: run.host },
-      body: `The run ended without a usable result, so there is no report. ${nothing}${note}${noReport} You can queue a new assessment from the portal. If your site was down or blocked our scanner, wait until it is reachable again first.${walletNote}`,
-      href,
-      email: true,
+      lines: ["runInconclusive", "nothingCharged", why, removed, "queueAgain", "siteDown", wallet],
     });
     return;
   }
-  await tell({
-    userId: run.userId,
-    kind: "failed",
-    key: "runFailed",
-    params: { host: run.host },
-    body: `The run ended before a report could be sealed. ${nothing}${note}${noReport} You can queue a new assessment from the portal.${walletNote}`,
-    href,
-    email: true,
-  });
+  await tell({ ...notice, kind: "failed", key: "runFailed", lines: ["runFailed", "nothingCharged", why, removed, "queueAgain", wallet] });
 }
 
 // ------------------------------------------------------------------ requeue
@@ -400,7 +384,7 @@ export async function requeueRun(
       source: "system",
       actor: input.actor,
       error: `Gave up after ${run.attempts} attempts: ${input.reason}`,
-      customerNote: "We tried several times and could not finish it.",
+      customerNote: "noteTries",
     });
     return failed.settled ? failed.run : null;
   }
@@ -466,10 +450,10 @@ export type StopRequest = {
 
 export type StopOutcome = "missing" | "not-active" | "cancelled" | "stop-requested" | "already-requested";
 
-function stopNote(kind: StopKind, actor: string): string | undefined {
-  if (kind === "kill") return `Our team stopped this run after a review. Questions about it: ${supportEmail()}.`;
-  if (kind === "timeout") return "It ran past its time limit.";
-  if (kind === "cancel" && actor.startsWith("admin:")) return "Our staff stopped this run.";
+function stopNote(kind: StopKind, actor: string): FinishNote | undefined {
+  if (kind === "kill") return "noteReview";
+  if (kind === "timeout") return "noteTimeLimit";
+  if (kind === "cancel" && actor.startsWith("admin:")) return "noteStaff";
   return undefined;
 }
 
@@ -904,30 +888,21 @@ export async function parkForVerification(runId: string, check: { reason: string
   // What happened, and what brings the run back. A proof that is back, an address that is
   // public again or a look-up that works again is found by the runs job (resumeReverified,
   // a look per domain every ten minutes), so for those the customer does not need to verify again.
-  const host = run.host;
-  // A free retest queued before that offer ended (retests.ts) has no hold to release.
-  const released = run.retestOfRunId ? "" : ", the hold is released";
-  const verifyAgain = `Verify the domain again within ${PARKED_DAYS} days and the run keeps its place in the queue. After that it is cancelled${released} and nothing is charged.`;
-  const ending = `the run is cancelled${released} and nothing is charged.`;
-  const message =
-    check.reason === "expired"
-      ? `The ownership proof for ${host} has expired. ${verifyAgain}`
-      : check.reason === "revoked"
-        ? `The ownership proof for ${host} is no longer valid. ${verifyAgain}`
-        : check.reason === "proof-missing"
-          ? `When your run was about to start, the DNS record, file or meta tag that proves you control ${host} was not there any more. Put it back and the run returns to the queue by itself within a quarter of an hour, at its old place. If the proof is not back within ${PARKED_DAYS} days, ${ending}`
-          : check.reason === "private-address"
-            ? `${host} now points at a private or reserved address, which we never test. Point it at a public address again and the run returns to the queue by itself within a quarter of an hour, at its old place. If it still points at a private address after ${PARKED_DAYS} days, ${ending}`
-            : check.reason === "lookup-failed"
-              ? `For half an hour we could not check whether you still control ${host}: the look-up kept failing. The run returns to the queue by itself, at its old place, as soon as the check works again. If the check still fails after ${PARKED_DAYS} days, ${ending}`
-              : `We could not confirm any more that you control ${host}. ${verifyAgain}`;
+  const happened: Record<string, NoticeLine[]> = {
+    expired: ["proofExpired", "verifyAgain"],
+    revoked: ["proofInvalid", "verifyAgain"],
+    "proof-missing": ["proofMissing"],
+    "private-address": ["privateAddress"],
+    "lookup-failed": ["lookupFailed"],
+  };
   await tell({
     userId: run.userId,
     kind: "verification_needed",
     // The fix for a private address is the address itself: verifying again would not help.
     key: check.reason === "private-address" ? "runPublicAddressNeeded" : "runVerificationNeeded",
-    params: { host },
-    body: message,
+    // A free retest queued before that offer ended (retests.ts) has no hold to release.
+    params: { host: run.host, days: PARKED_DAYS, held: run.retestOfRunId ? "no" : "yes" },
+    lines: happened[check.reason] ?? ["proofUnknown", "verifyAgain"],
     href: "/domains",
     email: true,
   });
@@ -1041,7 +1016,7 @@ async function cancelOverdueWaiting(now: Date): Promise<string[]> {
         internalCostCents: 0,
         waiveCharge: true,
         error: `Ownership was not verified again within ${PARKED_DAYS} days.`,
-        customerNote: `The domain was not verified again within ${PARKED_DAYS} days.`,
+        customerNote: "noteNotVerified",
         expectStatuses: ["PENDING_VERIFICATION"],
       });
       if (done.settled) cancelled.push(run.id);
@@ -1077,7 +1052,7 @@ async function cancelOverdueWaiting(now: Date): Promise<string[]> {
         internalCostCents: 0,
         waiveCharge: true,
         error: `No report key was set within ${PARKED_DAYS} days.`,
-        customerNote: `No report passphrase was set within ${PARKED_DAYS} days.`,
+        customerNote: "noteNoPassphrase",
         expectStatuses: ["QUEUED"],
       });
       if (done.settled) cancelled.push(run.id);

@@ -2181,6 +2181,30 @@
       "title": "Accredito per esito pulito non applicato",
       "body": "Abbiamo controllato l’esito pulito della tua valutazione e non abbiamo applicato l’accredito di {amount}. Scrivi a {support} e lo esamineremo insieme a te."
     },
+    "walletCleanResult": {
+      "title": "Risultato pulito: {credit} riaccreditati",
+      "body": "La valutazione di {host} ha dato un risultato pulito: la copertura è stata completa e non è stato confermato nulla di gravità media o superiore. Abbiamo trattenuto {kept} e riaccreditato {credit} sul tuo saldo."
+    },
+    "walletCleanResultCheck": {
+      "title": "Credito da risultato pulito in verifica",
+      "body": "La valutazione di {host} ha dato un risultato pulito. Il credito di {credit} supera i 250 €, quindi il nostro team lo controlla prima di aggiungerlo. Riceverai un messaggio quando sarà deciso, e non devi fare nulla."
+    },
+    "walletCreditKept": {
+      "title": "Il credito liberato resta valido fino al {date}",
+      "body": "Dal blocco per la tua valutazione di {host} sono tornati sul tuo saldo {amount}. I 42 giorni di quel credito erano passati o quasi, quindi resta valido per altri {days} giorni, fino al {date}. Metti in coda una valutazione prima di allora per usarlo."
+    },
+    "walletDisputeOpened": {
+      "title": "Contestazione della carta aperta",
+      "body": "La tua banca ha aperto una contestazione per la tua ricarica di {topup}.{took, select, yes { {taken} di credito non usato sono stati tolti dal tuo saldo in attesa della decisione della banca.} other {}} Se non volevi contestare questo pagamento, scrivi a {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Contestazione della carta chiusa",
+      "body": "La contestazione per la tua ricarica di {topup} è stata chiusa e il pagamento resta valido.{back, select, yes { {restored} sono di nuovo nel tuo saldo.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Contestazione della carta chiusa",
+      "body": "La contestazione per la tua ricarica di {topup} è stata decisa a favore del titolare della carta e la tua banca ha annullato il pagamento. Il credito tolto dal tuo saldo per questa contestazione non viene restituito."
+    },
     "walletAdjustmentAdded": {
       "title": "Il supporto ha aggiunto {amount} al tuo saldo",
       "body": "Il nostro team di supporto ha aggiunto {amount} al tuo saldo. Si può usare per 42 giorni. Motivo indicato: {reason}{period, select, yes {.} other {}}"
@@ -2262,6 +2286,9 @@
     "verificationVerified": {
       "title": "{host} verificato"
     },
+    "verificationApproved": {
+      "title": "Autorizzazione firmata per {host} approvata"
+    },
     "verificationRevoked": {
       "title": "La verifica di {host} è stata revocata"
     },
@@ -2302,6 +2329,46 @@
     "reportKeyNeeded": {
       "title": "Imposta una passphrase del report",
       "body": "La valutazione di {host} è terminata. Imposta una passphrase del report e il report viene subito sigillato con la tua nuova chiave."
+    },
+    "lines": {
+      "runStarted": "Lo sciame è ora al lavoro su {host}. Riceverai un aggiornamento al {at} del budget.",
+      "scanSource": "Le nostre scansioni per questa valutazione partono da {source}. Inserisci {one, select, yes {questo indirizzo} other {questo intervallo di indirizzi}} in allowlist nel tuo firewall o WAF.",
+      "runCancelled": "La valutazione è stata annullata.",
+      "runStopped": "La valutazione è stata fermata. Il lavoro svolto prima dell’arresto è stato addebitato: {charged}. Il resto del blocco è tornato sul tuo saldo.",
+      "runInconclusive": "La valutazione è terminata senza un risultato utilizzabile, quindi non c’è alcun report.",
+      "runFailed": "La valutazione è terminata prima che un report potesse essere sigillato.",
+      "nothingCharged": "{held, select, yes {Non è stato addebitato nulla e l’intero blocco è tornato sul tuo saldo.} other {Non è stato addebitato nulla.}}",
+      "noteTries": "Abbiamo provato più volte, ma non siamo riusciti a completare la valutazione.",
+      "noteTimeLimit": "La valutazione ha superato il suo limite di tempo.",
+      "noteReview": "Il nostro team ha fermato questa valutazione dopo una revisione. Domande in merito: {support}.",
+      "noteStaff": "Il nostro team ha fermato questa valutazione.",
+      "noteNotVerified": "Il dominio non è stato verificato di nuovo entro {days} giorni.",
+      "noteNoPassphrase": "Non è stata impostata alcuna passphrase del report entro {days} giorni.",
+      "noteWrongAddress": "Il traffico del nostro scanner non partiva dall’indirizzo assegnato a questa valutazione, quindi un controllo di sicurezza l’ha fermata.",
+      "noteNoAddress": "Non siamo riusciti a confermare da quale indirizzo partisse il traffico del nostro scanner, quindi un controllo di sicurezza ha fermato la valutazione.",
+      "reportRemoved": "Lo scanner aveva già caricato un report per questa valutazione. Una valutazione che termina così non ha un report, quindi quel file è stato eliminato e non può essere aperto.",
+      "queueAgain": "Puoi mettere in coda una nuova valutazione dal portale.",
+      "siteDown": "Se il tuo sito era offline o bloccava il nostro scanner, aspetta prima che sia di nuovo raggiungibile.",
+      "walletShows": "La pagina del saldo mostra per quanto tempo quel credito resta valido.",
+      "proofExpired": "La prova di proprietà di {host} è scaduta.",
+      "proofInvalid": "La prova di proprietà di {host} non è più valida.",
+      "proofUnknown": "Non siamo riusciti a confermare che controlli ancora {host}.",
+      "verifyAgain": "Verifica di nuovo il dominio entro {days} giorni e la valutazione manterrà il suo posto in coda. Trascorso questo termine verrà annullata{held, select, yes {, il blocco verrà liberato} other {}} e non verrà addebitato nulla.",
+      "proofMissing": "Quando la tua valutazione stava per partire, il record DNS, il file o il meta tag che dimostra che controlli {host} non c’era più. Ripristinalo e la valutazione tornerà da sola in coda, al suo posto precedente, entro un quarto d’ora. Se la prova non viene ripristinata entro {days} giorni, la valutazione verrà annullata{held, select, yes {, il blocco verrà liberato} other {}} e non verrà addebitato nulla.",
+      "privateAddress": "{host} ora punta a un indirizzo privato o riservato, e noi non testiamo mai indirizzi di questo tipo. Fallo puntare di nuovo a un indirizzo pubblico e la valutazione tornerà da sola in coda, al suo posto precedente, entro un quarto d’ora. Se dopo {days} giorni punta ancora a un indirizzo privato, la valutazione verrà annullata{held, select, yes {, il blocco verrà liberato} other {}} e non verrà addebitato nulla.",
+      "lookupFailed": "Per mezz’ora non siamo riusciti a verificare se controlli ancora {host}: ogni tentativo è fallito. La valutazione tornerà da sola in coda, al suo posto precedente, appena la verifica funzionerà di nuovo. Se dopo {days} giorni la verifica continua a fallire, la valutazione verrà annullata{held, select, yes {, il blocco verrà liberato} other {}} e non verrà addebitato nulla.",
+      "provenBy": "Dimostrato con {method, select, dns {un record DNS} file {un file sul sito} meta {un meta tag} email {una casella di ruolo} manual {un’autorizzazione firmata} dev {l’interruttore di sviluppo locale} other {un metodo sconosciuto}}.",
+      "approved": "Il nostro team ha confermato l’identità del firmatario e approvato l’autorizzazione firmata per {host}. Ora puoi scegliere questo dominio per una nuova valutazione.",
+      "validUntil": "La verifica è valida fino al {until}.",
+      "runsResumed": "{resumed, plural, one {# valutazione che attendeva questa prova è tornata in coda.} many {# valutazioni che attendevano questa prova sono tornate in coda.} other {# valutazioni che attendevano questa prova sono tornate in coda.}}",
+      "withdrawn": "Il nostro team ha revocato la verifica di {host}. Motivo: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# valutazione per questo dominio è stata annullata. Non è stato addebitato nulla, e quanto era bloccato è tornato sul tuo saldo.} many {# valutazioni per questo dominio sono state annullate. Non è stato addebitato nulla, e quanto era bloccato è tornato sul tuo saldo.} other {# valutazioni per questo dominio sono state annullate. Non è stato addebitato nulla, e quanto era bloccato è tornato sul tuo saldo.}}",
+      "runsStopping": "{stopping, plural, one {# valutazione in corso viene fermata. Non viene addebitato nulla, e quanto è bloccato tornerà sul tuo saldo appena si sarà fermata.} many {# valutazioni in corso vengono fermate. Non viene addebitato nulla, e quanto è bloccato tornerà sul tuo saldo appena si saranno fermate.} other {# valutazioni in corso vengono fermate. Non viene addebitato nulla, e quanto è bloccato tornerà sul tuo saldo appena si saranno fermate.}}",
+      "newProof": "Nuove valutazioni per questo dominio non possono partire finché non viene verificato di nuovo. Puoi farlo dalla pagina Domini. Il valore da pubblicare per un record DNS, un file o un meta tag è cambiato: la pagina mostra quello nuovo.",
+      "expired": "La verifica di {host} è scaduta: una verifica è valida per 90 giorni. Nuove valutazioni per questo dominio non possono partire finché non lo verifichi di nuovo.",
+      "runsWaiting": "{waiting, plural, one {Hai # valutazione in coda per questo dominio. Partirà solo dopo che avrai verificato di nuovo il dominio.} many {Hai # valutazioni in coda per questo dominio. Partiranno solo dopo che avrai verificato di nuovo il dominio.} other {Hai # valutazioni in coda per questo dominio. Partiranno solo dopo che avrai verificato di nuovo il dominio.}}",
+      "expiring": "La verifica di {host} è valida fino al {until}. Dopo quella data, nuove valutazioni per questo dominio non potranno partire finché non lo verificherai di nuovo. Puoi farlo già oggi: la verifica sarà di nuovo valida per 90 giorni.",
+      "checkNow": "Se il tuo record DNS, file o meta tag è ancora al suo posto, basta un clic su Controlla ora."
     }
   },
   "queue": {

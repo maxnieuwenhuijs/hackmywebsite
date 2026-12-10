@@ -2,7 +2,7 @@ import type { Notification } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import type { Prisma } from "@prisma/client";
 import { kickOutboxRow, queueEmail } from "@/lib/email-sender";
-import { i18nFor, withAmounts, type I18n, type Values } from "@/i18n/mail";
+import { i18nFor, withWritten, type I18n, type Values } from "@/i18n/mail";
 import { englishMessages } from "@/i18n/messages";
 import { userLocale } from "@/lib/user-locale";
 
@@ -12,6 +12,9 @@ import { userLocale } from "@/lib/user-locale";
 // Codes travel by mail only, through queueEmail({ code }).
 
 const COLUMN = 190;
+
+/** A sentence a notice can be made of: notifications.lines.<name>. */
+export type NoticeLine = keyof (typeof import("../../messages/en.json"))["notifications"]["lines"];
 
 function clip(value: string, max = COLUMN) {
   const text = String(value ?? "").trim();
@@ -38,9 +41,24 @@ function hasEnglish(path: string): boolean {
   return typeof node === "string";
 }
 
+/** The sentences a notice is made of, after each other. Null when one of them cannot be written. */
+function sentences(names: unknown, values: Values, i18n: I18n): string | null {
+  if (!Array.isArray(names) || names.length === 0) return null;
+  const out: string[] = [];
+  for (const name of names) {
+    const path = `notifications.lines.${name}`;
+    const text = hasEnglish(path) ? i18n.t(path, values) : path;
+    if (text === path) return null;
+    out.push(text);
+  }
+  // Japanese and Chinese put no space between sentences.
+  return out.join(i18n.locale === "ja" || i18n.locale === "zh" ? "" : " ");
+}
+
 /**
  * Title and body of a notification in one language. A row with a message key is rendered from
- * notifications.<key>.title / .body with its stored values; an older row shows its stored text.
+ * notifications.<key>.title / .body with its stored values, or its body from the sentences stored as
+ * "lines"; an older row shows its stored text.
  */
 export function renderNotification(
   row: { title: string; body: string | null; messageKey?: string | null; messageParams?: unknown },
@@ -48,12 +66,26 @@ export function renderNotification(
 ): { title: string; body: string | null } {
   const key = row.messageKey;
   if (!key || !hasEnglish(`notifications.${key}.title`)) return { title: row.title, body: row.body };
-  const params = row.messageParams && typeof row.messageParams === "object" ? (row.messageParams as Values) : {};
-  const values = withAmounts(params, i18n.f);
+  const stored = row.messageParams && typeof row.messageParams === "object" ? (row.messageParams as Record<string, unknown>) : {};
+  const { lines, ...params } = stored;
+  const values = withWritten(params as Values, i18n.f);
   const title = clip(i18n.t(`notifications.${key}.title`, values));
-  const body = hasEnglish(`notifications.${key}.body`) ? i18n.t(`notifications.${key}.body`, values) : row.body;
-  return { title, body };
+  if (hasEnglish(`notifications.${key}.body`)) return { title, body: i18n.t(`notifications.${key}.body`, values) };
+  return { title, body: sentences(lines, values, i18n) ?? row.body };
 }
+
+export type NotifyInput = {
+  userId: string;
+  kind: string;
+  /** Required: a notice without a key in the messages can only be read in English. */
+  key: string;
+  params?: Values;
+  lines?: Array<NoticeLine | null>;
+  title?: string;
+  body?: string;
+  href?: string;
+  email?: boolean;
+};
 
 /**
  * Tell a customer something in the portal. With `email: true` the same message is also
@@ -62,20 +94,14 @@ export function renderNotification(
  *
  * Pass `key` (under notifications.*) with `params` to have the title and body rendered in the reader's
  * language, in the portal and in the mail. The stored title and body are then the English text.
- * Values named "...Cents" are formatted as amounts in the reader's locale.
+ * A key without a body of its own gets `lines`: the sentences of notifications.lines that make up the
+ * body, in order (a null among them is left out). Values named "...Cents", "...Day" and "...Pcts" are
+ * written the reader's way (withWritten in src/i18n/mail.ts).
  */
-export async function notify(input: {
-  userId: string;
-  kind: string;
-  title?: string;
-  body?: string;
-  key?: string;
-  params?: Values;
-  href?: string;
-  email?: boolean;
-}): Promise<Notification> {
+export async function notify(input: NotifyInput): Promise<Notification> {
   const key = input.key && hasEnglish(`notifications.${input.key}.title`) ? input.key : null;
-  const params = key ? cleanParams(input.params) : null;
+  const lines = input.lines?.filter((line) => line !== null);
+  const params = key ? { ...cleanParams(input.params), ...(lines?.length ? { lines } : {}) } : null;
   const english = key ? renderNotification({ title: "", body: input.body ?? null, messageKey: key, messageParams: params }, i18nFor("en")) : null;
   const title = clip(english ? english.title : input.title ?? "");
   const body = english ? english.body : input.body ?? null;

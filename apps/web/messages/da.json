@@ -2181,6 +2181,30 @@
       "title": "Kredit for rent resultat ikke givet",
       "body": "Vi har tjekket det rene resultat af din vurdering og har ikke givet kreditten på {amount}. Skriv til {support}, så gennemgår vi det med dig."
     },
+    "walletCleanResult": {
+      "title": "Rent resultat: {credit} krediteret tilbage",
+      "body": "Testen af {host} gav et rent resultat: dækningen var fuld, og ingen fund på niveauet \"mellem\" eller højere blev bekræftet. Vi har beholdt {kept} og krediteret {credit} tilbage til din saldo."
+    },
+    "walletCleanResultCheck": {
+      "title": "Kredit for rent resultat bliver tjekket",
+      "body": "Testen af {host} gav et rent resultat. Kreditten på {credit} er over 250 €, så vores team tjekker den, før den lægges til din saldo. Du får en besked, når der er truffet en afgørelse, og du behøver ikke gøre noget."
+    },
+    "walletCreditKept": {
+      "title": "Frigivet kredit gælder til {date}",
+      "body": "{amount} er kommet tilbage fra reservationen til din test af {host}. Kredittens 42 dage var gået eller næsten gået, så den gælder i yderligere {days} dage, frem til {date}. Sæt en test i kø inden da for at bruge den."
+    },
+    "walletDisputeOpened": {
+      "title": "Kortindsigelse oprettet",
+      "body": "Din bank har oprettet en indsigelse mod din indbetaling på {topup}.{took, select, yes { {taken} ubrugt kredit er trukket fra din saldo, indtil banken træffer en afgørelse.} other {}} Hvis det ikke var meningen at gøre indsigelse mod denne betaling, så skriv til {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Kortindsigelse afsluttet",
+      "body": "Indsigelsen mod din indbetaling på {topup} er afsluttet, og betalingen står ved magt.{back, select, yes { {restored} er tilbage på din saldo.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Kortindsigelse afsluttet",
+      "body": "Indsigelsen mod din indbetaling på {topup} blev afgjort til kortholderens fordel, og din bank har ført betalingen tilbage. Kredit, der blev trukket fra din saldo på grund af indsigelsen, gives ikke tilbage."
+    },
     "walletAdjustmentAdded": {
       "title": "Support har lagt {amount} til din saldo",
       "body": "Vores supportteam har lagt {amount} til din saldo. Det kan bruges i 42 dage. Den angivne årsag: {reason}{period, select, yes {.} other {}}"
@@ -2262,6 +2286,9 @@
     "verificationVerified": {
       "title": "{host} bekræftet"
     },
+    "verificationApproved": {
+      "title": "Underskrevet tilladelse for {host} godkendt"
+    },
     "verificationRevoked": {
       "title": "Bekræftelsen af {host} er trukket tilbage"
     },
@@ -2302,6 +2329,46 @@
     "reportKeyNeeded": {
       "title": "Opret en rapportadgangssætning",
       "body": "Vurderingen af {host} er færdig. Opret en rapportadgangssætning, så forsegles rapporten straks med din nye nøgle."
+    },
+    "lines": {
+      "runStarted": "Sværmen tester nu {host}. Du får en statusopdatering ved {at} af budgettet.",
+      "scanSource": "Vores scanninger i denne test kommer fra {source}. Tillad {one, select, yes {denne adresse} other {dette adresseområde}} i din firewall eller WAF.",
+      "runCancelled": "Testen blev annulleret.",
+      "runStopped": "Testen blev stoppet. Der er trukket {charged} for det arbejde, der blev udført før stoppet. Resten af reservationen er tilbage på din saldo.",
+      "runInconclusive": "Testen sluttede uden et brugbart resultat, så der er ingen rapport.",
+      "runFailed": "Testen sluttede, før en rapport kunne forsegles.",
+      "nothingCharged": "{held, select, yes {Der blev ikke trukket noget, og hele reservationen er tilbage på din saldo.} other {Der blev ikke trukket noget.}}",
+      "noteTries": "Vi prøvede flere gange, men kunne ikke gøre testen færdig.",
+      "noteTimeLimit": "Testen overskred sin tidsgrænse.",
+      "noteReview": "Vores team stoppede denne test efter en gennemgang. Spørgsmål om dette: {support}.",
+      "noteStaff": "Vores medarbejdere stoppede denne test.",
+      "noteNotVerified": "Domænet blev ikke bekræftet igen inden for {days} dage.",
+      "noteNoPassphrase": "Der blev ikke oprettet en rapportadgangssætning inden for {days} dage.",
+      "noteWrongAddress": "Trafikken fra vores scanner kom ikke fra den adresse, der var tildelt denne test, så et sikkerhedstjek stoppede testen.",
+      "noteNoAddress": "Vi kunne ikke bekræfte, hvilken adresse trafikken fra vores scanner kom fra, så et sikkerhedstjek stoppede testen.",
+      "reportRemoved": "Scanneren havde allerede uploadet en rapport for denne test. En test, der slutter på denne måde, har ingen rapport, så filen er fjernet og kan ikke åbnes.",
+      "queueAgain": "Du kan sætte en ny test i kø fra portalen.",
+      "siteDown": "Hvis dit site var nede eller blokerede vores scanner, så vent, til det kan nås igen.",
+      "walletShows": "På saldosiden kan du se, hvor længe den tilbageførte kredit gælder.",
+      "proofExpired": "Ejerskabsbeviset for {host} er udløbet.",
+      "proofInvalid": "Ejerskabsbeviset for {host} er ikke længere gyldigt.",
+      "proofUnknown": "Vi kunne ikke længere bekræfte, at du har kontrol over {host}.",
+      "verifyAgain": "Bekræft domænet igen inden for {days} dage, så beholder testen sin plads i køen. Ellers annulleres testen{held, select, yes {, reservationen frigives} other {}}, og der trækkes intet.",
+      "proofMissing": "Da din test skulle til at starte, fandt vi ikke længere den DNS-post, den fil eller det meta-tag, der beviser, at du har kontrol over {host}. Sørg for, at beviset er på plads igen, så går testen af sig selv tilbage til sin gamle plads i køen inden for et kvarter. Er det ikke sket inden for {days} dage, annulleres testen{held, select, yes {, reservationen frigives} other {}}, og der trækkes intet.",
+      "privateAddress": "{host} peger nu på en privat eller reserveret adresse, og den slags adresser tester vi aldrig. Peg domænet mod en offentlig adresse igen, så går testen af sig selv tilbage til sin gamle plads i køen inden for et kvarter. Hvis domænet stadig peger på en privat adresse efter {days} dage, annulleres testen{held, select, yes {, reservationen frigives} other {}}, og der trækkes intet.",
+      "lookupFailed": "I en halv time kunne vi ikke tjekke, om du stadig har kontrol over {host}: opslaget mislykkedes hver gang. Testen går af sig selv tilbage til sin gamle plads i køen, så snart tjekket virker igen. Hvis tjekket stadig mislykkes efter {days} dage, annulleres testen{held, select, yes {, reservationen frigives} other {}}, og der trækkes intet.",
+      "provenBy": "Bevist med {method, select, dns {en DNS-post} file {en fil på sitet} meta {et meta-tag} email {en rollepostkasse} manual {en underskrevet tilladelse} dev {den lokale udviklingskontakt} other {en ukendt metode}}.",
+      "approved": "Vores medarbejdere har bekræftet underskriveren og godkendt den underskrevne tilladelse for {host}. Du kan nu vælge dette domæne til en ny test.",
+      "validUntil": "Bekræftelsen gælder til den {until}.",
+      "runsResumed": "{resumed, plural, one {# test, der ventede på dette bevis, er tilbage i køen.} other {# test, der ventede på dette bevis, er tilbage i køen.}}",
+      "withdrawn": "Vores medarbejdere har trukket bekræftelsen af {host} tilbage. Årsag: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# test for dette domæne blev annulleret. Der blev ikke trukket noget for den, og det reserverede beløb er tilbage på din saldo.} other {# test for dette domæne blev annulleret. Der blev ikke trukket noget for dem, og de reserverede beløb er tilbage på din saldo.}}",
+      "runsStopping": "{stopping, plural, one {# igangværende test bliver stoppet. Der trækkes intet for den, og det reserverede beløb går tilbage til din saldo, når den er stoppet.} other {# igangværende test bliver stoppet. Der trækkes intet for dem, og de reserverede beløb går tilbage til din saldo, når de er stoppet.}}",
+      "newProof": "Nye test for dette domæne kan ikke starte, før det er bekræftet igen. Det kan du gøre på siden Domæner. Værdien, der skal stå i DNS-posten, filen eller meta-tagget, er ændret: siden viser den nye.",
+      "expired": "Bekræftelsen af {host} er udløbet: en bekræftelse gælder i 90 dage. Nye test for dette domæne kan ikke starte, før du bekræfter det igen.",
+      "runsWaiting": "{waiting, plural, one {Du har # test i kø for dette domæne. Den starter først, når du har bekræftet domænet igen.} other {Du har # test i kø for dette domæne. De starter først, når du har bekræftet domænet igen.}}",
+      "expiring": "Bekræftelsen af {host} gælder til den {until}. Efter den dato kan nye test for dette domæne ikke starte, før du bekræfter det igen. Det kan du gøre allerede i dag: så gælder bekræftelsen igen i 90 dage.",
+      "checkNow": "Hvis din DNS-post, din fil eller dit meta-tag stadig er på plads, er et enkelt tryk på \"Tjek nu\" nok."
     }
   },
   "queue": {
