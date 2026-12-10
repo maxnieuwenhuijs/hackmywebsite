@@ -3,7 +3,8 @@
 // customer named, so it treats that host as hostile:
 //
 //   - every address is resolved here, checked to be public, and the connection
-//     is made to exactly that address (no second lookup that could answer differently)
+//     is made to exactly that address (no second lookup that could answer differently).
+//     The name servers of the customer's domain are asked under the same rule
 //   - HTTPS only, certificate validated, standard port
 //   - a redirect is followed only to the same host or its www form, three at most,
 //     and every hop is resolved and checked again
@@ -18,11 +19,13 @@ import https from "node:https";
 import { isIP } from "node:net";
 import { rootCertificates } from "node:tls";
 import { isLocalDeployment } from "./dev-flags";
-import { MAX_REDIRECTS, blockedAddresses, redirectAllowed } from "./verification-core";
+import { MAX_REDIRECTS, blockedAddresses, redirectAllowed, registeredDomain } from "./verification-core";
 
 export type NetConfig = {
   /** Test hook: "ip:port" of the DNS server to ask instead of the system resolver. */
   dnsServers?: string[];
+  /** Test hook: ask a domain's own name servers on this port instead of 53. */
+  nameServerPort?: number;
   /** Test hook: connect to this port instead of 443. URLs stay port-less. */
   httpsPort?: number;
   /** Test hook: exact non-public addresses that may be connected to. */
@@ -72,7 +75,7 @@ export function netConfigFromEnv(env: Env = process.env): NetConfig {
 
 /** True when any test override is active. Used by the test suite to know the stack is wired. */
 export function testHooksActive(config: NetConfig): boolean {
-  return Boolean(config.dnsServers || config.httpsPort || config.allowAddresses || config.caFile);
+  return Boolean(config.dnsServers || config.nameServerPort || config.httpsPort || config.allowAddresses || config.caFile);
 }
 
 // ---------------------------------------------------------------------- DNS
@@ -91,9 +94,84 @@ function errorCode(error: unknown): string {
 /** "This name has no such record" is an answer. Everything else is a failed lookup. */
 const NO_RECORD = new Set(["ENOTFOUND", "ENODATA"]);
 
-export type TxtLookup = { ok: true; records: string[][] } | { ok: false; transient: true; code: string; detail: string };
+export type TxtLookup =
+  /** nameServers: the domain's own name servers that had a record. Left out when none of them did. */
+  | { ok: true; records: string[][]; nameServers?: string[] }
+  | { ok: false; transient: true; code: string; detail: string };
 
+/**
+ * The TXT records of a name: what our resolver says, and what the domain's own name servers have.
+ *
+ * Our resolver alone is too slow. Once it has heard that a name does not exist it keeps saying so, often
+ * for half an hour. A customer who pressed "Check now" just before the record was there would wait that
+ * long. The domain's own name servers know a record as soon as it is saved.
+ *
+ * They can only add records. When they have none, or do not answer, our resolver decides.
+ */
 export async function lookupTxt(name: string, config: NetConfig = {}): Promise<TxtLookup> {
+  const [own, resolved] = await Promise.all([within(NAME_SERVERS_TIMEOUT_MS, txtAtNameServers(name, config), NOT_THERE), txtAtResolver(name, config)]);
+  if (own.records.length === 0) return resolved;
+  const all = [...own.records, ...(resolved.ok ? resolved.records : [])];
+  return { ok: true, records: [...new Map(all.map((record) => [record.join(""), record])).values()], nameServers: own.nameServers };
+}
+
+// How many of a domain's name servers are asked, and how long that may take in all.
+const NAME_SERVERS_ASKED = 4;
+const NAME_SERVERS_TIMEOUT_MS = 4000;
+
+type AtNameServers = { records: string[][]; nameServers: string[] };
+const NOT_THERE: AtNameServers = { records: [], nameServers: [] };
+
+/** What the name servers of the domain have. A part of the domain that has name servers of its own is left to our resolver. */
+async function txtAtNameServers(name: string, config: NetConfig): Promise<AtNameServers> {
+  const domain = registeredDomain(name);
+  if (!domain) return NOT_THERE;
+  const resolver = resolverFor(config);
+  try {
+    const [servers, alias] = await Promise.all([resolver.resolveNs(domain), isAlias(domain, resolver)]);
+    // An alias leads to the name servers of another domain, and those have no say about this one.
+    if (alias) return NOT_THERE;
+    const asked = servers.slice(0, NAME_SERVERS_ASKED);
+    const answers = await Promise.all(asked.map((server) => txtAtNameServer(name, server, resolver, config)));
+    return { records: answers.flat(), nameServers: asked.filter((_, index) => answers[index].length > 0) };
+  } catch {
+    return NOT_THERE;
+  }
+}
+
+/** What one name server has. It is asked over IPv4, because our server has no IPv6, and only at a public address. */
+async function txtAtNameServer(name: string, server: string, resolver: Resolver, config: NetConfig): Promise<string[][]> {
+  try {
+    const address = (await resolver.resolve4(server)).find((entry) => blockedAddresses([entry], config.allowAddresses).length === 0);
+    if (!address) return [];
+    const direct = new Resolver({ timeout: config.dnsTimeoutMs ?? 2000, tries: 1 });
+    direct.setServers([`${address}:${config.nameServerPort ?? 53}`]);
+    return await direct.resolveTxt(name);
+  } catch {
+    return [];
+  }
+}
+
+/** True when the name is an alias (CNAME) of another one, and also when that could not be found out. */
+async function isAlias(name: string, resolver: Resolver): Promise<boolean> {
+  try {
+    await resolver.resolveCname(name);
+    return true;
+  } catch (error) {
+    return !NO_RECORD.has(errorCode(error));
+  }
+}
+
+/** The result of the work, or the other value when the work takes too long. */
+async function within<T>(ms: number, work: Promise<T>, otherwise: T): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<T>((resolve) => {
+    timer = setTimeout(() => resolve(otherwise), ms);
+  });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}
+
+async function txtAtResolver(name: string, config: NetConfig): Promise<TxtLookup> {
   try {
     return { ok: true, records: await resolverFor(config).resolveTxt(name) };
   } catch (error) {

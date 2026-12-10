@@ -113,6 +113,16 @@ export function isPublicSuffix(host: string): boolean {
   return labels.length === 2 && tld.length === 2 && GENERIC_SECOND_LEVEL.has(labels[0]);
 }
 
+/** The domain somebody registered that this name is in: example.co.uk for shop.example.co.uk. */
+export function registeredDomain(name: string): string | null {
+  const labels = name.split(".");
+  for (let from = labels.length - 1; from >= 0; from -= 1) {
+    const candidate = labels.slice(from).join(".");
+    if (!isPublicSuffix(candidate)) return candidate;
+  }
+  return null;
+}
+
 /**
  * Turn what a customer typed (a hostname or a URL) into the hostname we verify,
  * or say why it is refused. "www." is dropped: one proof covers the host and its www form.
