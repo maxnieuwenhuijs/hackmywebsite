@@ -46,14 +46,18 @@ const DEFAULT_SCANNER_UA = 'hackmywebsite.ai-scanner/0.3 (+https://hackmywebsite
 const REQUEST_LOG_FIELDS = ['ts', 'method', 'scheme', 'host', 'path', 'status', 'bytes', 'ms', 'ua', 'runId'];
 let requestLogFile = null;
 let requestLog = null;
+// Every request must carry the scanner User-Agent the targets and the abuse desk see, whether or
+// not this process writes the request log: with the egress proxy the worker logs centrally and
+// leaves HMW_REQUEST_LOG unset.
+const explicitUa = Object.keys(flags.headers).find((name) => name.toLowerCase() === 'user-agent');
+const scannerUserAgent = String((explicitUa && flags.headers[explicitUa]) || process.env.HMW_SCANNER_USER_AGENT || DEFAULT_SCANNER_UA);
+if (!explicitUa) flags.headers['user-agent'] = scannerUserAgent;
 if (process.env.HMW_REQUEST_LOG) {
   try {
     requestLogFile = path.resolve(process.env.HMW_REQUEST_LOG);
     // The row must carry the run it belongs to and the User-Agent that is really sent.
     const runId = process.env.HMW_RUN_ID || path.basename(path.dirname(requestLogFile)) || 'unknown';
-    const explicitUa = Object.keys(flags.headers).find((name) => name.toLowerCase() === 'user-agent');
-    const userAgent = String((explicitUa && flags.headers[explicitUa]) || process.env.HMW_SCANNER_USER_AGENT || DEFAULT_SCANNER_UA);
-    if (!explicitUa) flags.headers['user-agent'] = userAgent;
+    const userAgent = scannerUserAgent;
     const target = new URL(url);
     requestLog = {
       ts: new Date().toISOString(),

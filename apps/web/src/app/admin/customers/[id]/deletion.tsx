@@ -154,7 +154,7 @@ export async function Deletion({
                 className={`mt-1.5 ${INPUT}`}
               />
               <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
-                <input type="checkbox" name="confirm" required className="mt-0.5" />
+                <input type="checkbox" name="confirm" required />
                 <span>{t("log.confirm", { email: user.email, days: COOLING_OFF_DAYS })}</span>
               </label>
               <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>
@@ -256,7 +256,7 @@ export async function Deletion({
                 </label>
                 <textarea id="deletion-verify-note" name="note" maxLength={500} rows={2} placeholder={t("checks.noteHint")} className={`mt-1.5 ${INPUT}`} />
                 <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
-                  <input type="checkbox" name="confirm" required className="mt-0.5" />
+                  <input type="checkbox" name="confirm" required />
                   <span>{t("checks.confirm")}</span>
                 </label>
                 <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>
@@ -289,7 +289,7 @@ export async function Deletion({
                 <form action={decideDeletionAction} data-decide-deletion className="mt-2 max-w-md rounded-[2px] border border-slate-200 p-4">
                   <input type="hidden" name="deletionId" value={open.id} />
                   <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
-                    <input type="checkbox" name="confirm" required className="mt-0.5" />
+                    <input type="checkbox" name="confirm" required />
                     <span>
                       {facts.rule.decision === "refund"
                         ? refundAbove
@@ -335,7 +335,7 @@ export async function Deletion({
                       className={`mt-1.5 ${INPUT}`}
                     />
                     <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
-                      <input type="checkbox" name="confirm" required className="mt-0.5" />
+                      <input type="checkbox" name="confirm" required />
                       <span>{t("override.confirm", { threshold: formatThreshold() })}</span>
                     </label>
                     <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>
@@ -378,7 +378,7 @@ export async function Deletion({
             </label>
             <textarea id="deletion-cancel-reason" name="reason" required minLength={10} maxLength={500} rows={2} placeholder={t("cancel.reasonHint")} className={`mt-1.5 ${INPUT}`} />
             <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
-              <input type="checkbox" name="confirm" required className="mt-0.5" />
+              <input type="checkbox" name="confirm" required />
               <span>{t("cancel.confirm")}</span>
             </label>
             <button type="submit" className={`${BTN_SECONDARY} mt-3 px-3 py-1.5 text-xs`}>

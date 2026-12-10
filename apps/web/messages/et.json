@@ -693,7 +693,8 @@
         "waiting": "Ootab ülevaatust",
         "uploaded": "Üles laaditud {date}: {file} ({size}), allkirjastas {signer}. Saate teate ja kirja, kui otsus on tehtud.",
         "rejected": "Viimast dokumenti ei aktsepteeritud",
-        "download": "Laadige alla kinnitus",
+        "download": "Laadige alla kinnitus (PDF)",
+        "record": "Laadige alla kirje (PDF)",
         "downloadAfter": "hosti {host} jaoks. See nimetab teie kontot ja kannab sellele domeenile kuuluvat viidet.",
         "step2": "Laske see allkirjastada isikul, kes võib testimist volitada, koos nime, ametinimetuse, organisatsiooni, töö e-posti ja telefoniga.",
         "step3": "Laadige üles allkirjastatud kinnituse skaneering või foto (PDF, PNG või JPG, kõige rohkem 10 MB) samade andmetega.",
@@ -808,7 +809,7 @@
         },
         "complete": {
           "title": "Valmis",
-          "text": "Saadame e-postiga 48 tunni üleandmiskoodi. Deep testi aruanne avaldatakse alles pärast seda, kui meie meeskonna ekspert on selle leiud üle vaadanud."
+          "text": "Saadame e-postiga 48 tunni üleandmiskoodi."
         }
       },
       "empty": "Hindamisi veel pole",
@@ -1343,7 +1344,7 @@
       },
       "duration": {
         "q": "Kui kaua see aega võtab?",
-        "a": "Kiirskaneerimine võtab pärast algust tavaliselt {recon}, Pentest {pentest} ja Deep test {deep}. Oodates näitab portaal teie kohta järjekorras ja hinnangulist algusaega ning saate e-kirja, kui teie käivitus algab. Deep testi aruanne tuleb pärast seda, kui meie meeskonna ekspert on leiud üle vaadanud."
+        "a": "Kiirskaneerimine võtab pärast algust tavaliselt {recon}, Pentest {pentest} ja Deep test {deep}. Oodates näitab portaal teie kohta järjekorras ja hinnangulist algusaega ning saate e-kirja, kui teie käivitus algab."
       }
     },
     "severity": {
@@ -1671,8 +1672,7 @@
         "0": "Kõik, mis kuulub Pentesti",
         "1": "Mõju tõendamine: agendid võivad muuta enda loodud objekte ja need tagasi võtta",
         "2": "Ainult teie selgesõnalisel nõusolekul andmeid muutvateks testideks",
-        "3": "Meie meeskonna ekspert vaatab iga leiu üle enne, kui aruanne teile avaldatakse",
-        "4": "Koos avaldatud aruandega link, et leppida meiega kokku kõne selle üle"
+        "3": "Koos avaldatud aruandega link, et leppida meiega kokku kõne selle üle"
       }
     },
     "onRequest": {

@@ -693,7 +693,8 @@
         "waiting": "Wartet auf Prüfung",
         "uploaded": "Hochgeladen am {date}: {file} ({size}), unterschrieben von {signer}. Sie erhalten eine Benachrichtigung und eine E-Mail, sobald entschieden ist.",
         "rejected": "Das letzte Dokument wurde nicht akzeptiert",
-        "download": "Laden Sie die Erklärung herunter",
+        "download": "Laden Sie die Erklärung herunter (PDF)",
+        "record": "Laden Sie den Nachweis herunter (PDF)",
         "downloadAfter": "für {host}. Sie nennt Ihr Konto und trägt eine Referenz, die zu dieser Domain gehört.",
         "step2": "Lassen Sie sie von einer Person unterschreiben, die Tests autorisieren darf, mit Name, Position, Organisation, geschäftlicher E-Mail und Telefon.",
         "step3": "Laden Sie einen Scan oder ein Foto der unterschriebenen Erklärung hoch (PDF, PNG oder JPG, höchstens 10 MB), mit denselben Angaben.",
@@ -808,7 +809,7 @@
         },
         "complete": {
           "title": "Abgeschlossen",
-          "text": "Wir senden einen 48-Stunden-Zustellcode per E-Mail. Der Bericht eines Deep-Tests wird erst freigegeben, nachdem ein Experte aus unserem Team seine Befunde geprüft hat."
+          "text": "Wir senden einen 48-Stunden-Zustellcode per E-Mail."
         }
       },
       "empty": "Noch keine Prüfungen",
@@ -1343,7 +1344,7 @@
       },
       "duration": {
         "q": "Wie lange dauert es?",
-        "a": "Ein Schnellscan dauert nach dem Start meist {recon}, ein Pentest {pentest} und ein Deep-Test {deep}. Während Sie warten, zeigt das Portal Ihren Platz in der Warteschlange und ein geschätztes Startfenster, und Sie erhalten eine E-Mail, wenn Ihr Lauf beginnt. Der Bericht eines Deep-Tests folgt, sobald ein Experte aus unserem Team die Befunde geprüft hat."
+        "a": "Ein Schnellscan dauert nach dem Start meist {recon}, ein Pentest {pentest} und ein Deep-Test {deep}. Während Sie warten, zeigt das Portal Ihren Platz in der Warteschlange und ein geschätztes Startfenster, und Sie erhalten eine E-Mail, wenn Ihr Lauf beginnt."
       }
     },
     "severity": {
@@ -1671,8 +1672,7 @@
         "0": "Alles aus dem Pentest",
         "1": "Nachweis der Auswirkung: Die Agenten dürfen selbst angelegte Objekte verändern und setzen sie wieder zurück",
         "2": "Nur mit Ihrer ausdrücklichen Zustimmung für Tests, die Daten verändern",
-        "3": "Ein Experte aus unserem Team prüft jeden Befund, bevor der Bericht für Sie freigegeben wird",
-        "4": "Mit dem freigegebenen Bericht ein Link, um ein Gespräch mit uns darüber zu planen"
+        "3": "Mit dem freigegebenen Bericht ein Link, um ein Gespräch mit uns darüber zu planen"
       }
     },
     "onRequest": {

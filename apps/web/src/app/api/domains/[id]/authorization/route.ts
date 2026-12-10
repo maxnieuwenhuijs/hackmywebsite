@@ -1,16 +1,17 @@
 import { getSessionUser } from "@/lib/authz";
+import { authorizationRecordPdf } from "@/lib/authorization-letter";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { requestMetaFrom } from "@/lib/request-meta";
 import { findOwnDomain } from "@/lib/verification";
 import { MAX_DOCUMENT_BYTES } from "@/lib/verification-core";
-import { submitManualRequest } from "@/lib/verification-manual";
+import { latestManualRecord, submitManualRequest } from "@/lib/verification-manual";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 // Upload of a signed authorization (D6). A plain form post from /domains, because a
 // server action cannot carry a 10 MB file. It always answers with a redirect back to
-// the page, like the server actions do.
+// the page, like the server actions do. A GET gives the record of what was uploaded.
 
 const BODY_LIMIT = MAX_DOCUMENT_BYTES + 256 * 1024;
 
@@ -60,6 +61,28 @@ async function readBody(request: Request, limit: number): Promise<Uint8Array | n
     chunks.push(value);
   }
   return Buffer.concat(chunks);
+}
+
+// The record of the newest signed authorization of a domain, for the account that uploaded it: the
+// statement that was signed and what we hold on the upload and on our check, as a PDF.
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const user = await getSessionUser();
+  if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  const { id } = await params;
+  const domain = await findOwnDomain(user.id, id);
+  const record = domain ? await latestManualRecord(domain, user) : null;
+  if (!domain || !record) return Response.json({ error: "Not found" }, { status: 404 });
+
+  const pdf = authorizationRecordPdf(record);
+  return new Response(pdf as unknown as BodyInit, {
+    headers: {
+      "content-type": "application/pdf",
+      "content-length": String(pdf.byteLength),
+      "content-disposition": `attachment; filename="authorization-record-${domain.hostname}.pdf"`,
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    },
+  });
 }
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {

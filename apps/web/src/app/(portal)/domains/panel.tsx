@@ -132,6 +132,18 @@ function Step({ number, children }: { number: number; children: React.ReactNode 
   );
 }
 
+/** The record of the signed authorization as a PDF: the statement that was signed and what we hold on the upload and the check. */
+function RecordLink({ domainId, label }: { domainId: string; label: string }) {
+  return (
+    <p className="mt-2 text-sm leading-6">
+      <a data-record-download className="inline-flex items-center gap-1 text-blue-700 hover:underline" href={`/api/domains/${domainId}/authorization`}>
+        <Icon name="download" size={16} />
+        {label}
+      </a>
+    </p>
+  );
+}
+
 export async function DomainPanel({
   domain,
   accountEmail,
@@ -182,6 +194,8 @@ export async function DomainPanel({
   const info = publishInfo(domain);
   const host = domain.hostname;
   const manualOpen = manual && manualState(manual) === "open" ? manual : null;
+  // The record download is of the newest request: under the proof it is offered only while that request is the approved one.
+  const manualApproved = manual ? manualState(manual) === "approved" : false;
   // Only a document staff turned down. A request that closed when the domain was removed is no refusal.
   const manualRejected = manual && manualState(manual) === "rejected" && /^rejected:/.test(manual.lastError || "") ? manual : null;
   const tabHref = (id: string) => `/domains?domain=${domain.id}&method=${id}`;
@@ -257,6 +271,7 @@ export async function DomainPanel({
             ))}
           </dl>
           <p className="mt-3 text-sm leading-6 text-slate-600">{evidenceLine(proof, t)}</p>
+          {proof.method === "manual" && manualApproved ? <RecordLink domainId={domain.id} label={t("manual.record")} /> : null}
           {proof.revokedAt ? (
             <p className="mt-1 text-sm leading-6 text-slate-600">
               {proof.revokedBy?.startsWith("customer:")
@@ -455,6 +470,7 @@ export async function DomainPanel({
                   <p className="mt-1">
                     {t("manual.uploaded", { date: formatMoment(manualOpen.createdAt), file: manualEvidence(manualOpen)?.document.fileName ?? "", size: fileSize(manualEvidence(manualOpen)?.document.bytes ?? 0), signer: manualEvidence(manualOpen)?.signer.name ?? "" })}
                   </p>
+                  <RecordLink domainId={domain.id} label={t("manual.record")} />
                 </div>
               ) : (
                 <>
@@ -466,7 +482,8 @@ export async function DomainPanel({
                   ) : null}
                   <ol className="mt-4 space-y-2">
                     <Step number={1}>
-                      <a className="text-blue-700 hover:underline" href={`/api/domains/${domain.id}/letter`}>
+                      <a className="inline-flex items-center gap-1 text-blue-700 hover:underline" href={`/api/domains/${domain.id}/letter`}>
+                        <Icon name="download" size={16} />
                         {t("manual.download")}
                       </a>{" "}
                       {t("manual.downloadAfter", { host })}
@@ -500,7 +517,7 @@ export async function DomainPanel({
                       <input id="document" name="document" type="file" required accept="application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg" className={`${INPUT} py-2`} />
                     </div>
                     <label className="flex items-start gap-3 text-xs leading-5 text-slate-600 sm:col-span-2">
-                      <input name="confirm" type="checkbox" required className="mt-0.5" />
+                      <input name="confirm" type="checkbox" required />
                       <span>
                         {t("manual.confirm", { host })}
                       </span>

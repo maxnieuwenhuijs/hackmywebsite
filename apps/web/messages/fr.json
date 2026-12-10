@@ -693,7 +693,8 @@
         "waiting": "En attente d’examen",
         "uploaded": "Téléversé le {date} : {file} ({size}), signé par {signer}. Vous recevez une notification et un e-mail dès qu’une décision est prise.",
         "rejected": "Le dernier document n’a pas été accepté",
-        "download": "Téléchargez la déclaration",
+        "download": "Téléchargez la déclaration (PDF)",
+        "record": "Téléchargez le justificatif (PDF)",
         "downloadAfter": "pour {host}. Elle mentionne votre compte et porte une référence propre à ce domaine.",
         "step2": "Faites-la signer par une personne habilitée à autoriser les tests, avec nom, fonction, organisation, e-mail professionnel et téléphone.",
         "step3": "Téléversez un scan ou une photo de la déclaration signée (PDF, PNG ou JPG, 10 Mo maximum) avec les mêmes informations.",
@@ -808,7 +809,7 @@
         },
         "complete": {
           "title": "Terminé",
-          "text": "Nous envoyons par e-mail un code de remise valable 48 heures. Le rapport d’un test Deep n’est remis qu’après qu’un expert de notre équipe a relu ses constats."
+          "text": "Nous envoyons par e-mail un code de remise valable 48 heures."
         }
       },
       "empty": "Aucune évaluation pour l’instant",
@@ -1343,7 +1344,7 @@
       },
       "duration": {
         "q": "Combien de temps cela prend-il ?",
-        "a": "Une Analyse rapide prend généralement {recon} une fois lancée, un Pentest {pentest} et un test Deep {deep}. Pendant l’attente, le portail affiche votre place dans la file et une fenêtre de démarrage estimée, et vous recevez un e-mail au démarrage du test. Le rapport d’un test Deep suit une fois qu’un expert de notre équipe a relu les constats."
+        "a": "Une Analyse rapide prend généralement {recon} une fois lancée, un Pentest {pentest} et un test Deep {deep}. Pendant l’attente, le portail affiche votre place dans la file et une fenêtre de démarrage estimée, et vous recevez un e-mail au démarrage du test."
       }
     },
     "severity": {
@@ -1671,8 +1672,7 @@
         "0": "Tout ce que comprend le Pentest",
         "1": "Preuve d’impact : les agents peuvent modifier des objets qu’ils créent eux-mêmes, puis les rétablir",
         "2": "Uniquement avec votre consentement explicite pour les tests qui modifient des données",
-        "3": "Un expert de notre équipe relit chaque constat avant que le rapport ne vous soit remis",
-        "4": "Avec le rapport remis, un lien pour planifier un appel avec nous à son sujet"
+        "3": "Avec le rapport remis, un lien pour planifier un appel avec nous à son sujet"
       }
     },
     "onRequest": {

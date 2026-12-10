@@ -693,7 +693,8 @@
         "waiting": "Väntar på granskning",
         "uploaded": "Uppladdad {date}: {file} ({size}), undertecknad av {signer}. Du får en avisering och ett mejl när beslutet är fattat.",
         "rejected": "Det senaste dokumentet godtogs inte",
-        "download": "Ladda ner förklaringen",
+        "download": "Ladda ner förklaringen (PDF)",
+        "record": "Ladda ner registreringen (PDF)",
         "downloadAfter": "för {host}. Den nämner ditt konto och har en referens som hör till den här domänen.",
         "step2": "Låt en person som får godkänna testning underteckna den, med namn, befattning, organisation, jobbmejl och telefon.",
         "step3": "Ladda upp en skanning eller ett foto av den undertecknade förklaringen (PDF, PNG eller JPG, högst 10 MB) med samma uppgifter.",
@@ -808,7 +809,7 @@
         },
         "complete": {
           "title": "Klar",
-          "text": "Vi mejlar en leveranskod som gäller i 48 timmar. Rapporten från ett Deep-test släpps först efter att en expert i vårt team har granskat fynden."
+          "text": "Vi mejlar en leveranskod som gäller i 48 timmar."
         }
       },
       "empty": "Inga tester ännu",
@@ -1343,7 +1344,7 @@
       },
       "duration": {
         "q": "Hur lång tid tar det?",
-        "a": "En snabbskanning tar oftast {recon} när den har startat, ett Pentest {pentest} och ett Deep-test {deep}. Medan du väntar visar portalen din plats i kön och ett uppskattat startfönster, och du får ett mejl när din körning startar. Rapporten från ett Deep-test kommer när en expert i vårt team har granskat fynden."
+        "a": "En snabbskanning tar oftast {recon} när den har startat, ett Pentest {pentest} och ett Deep-test {deep}. Medan du väntar visar portalen din plats i kön och ett uppskattat startfönster, och du får ett mejl när din körning startar."
       }
     },
     "severity": {
@@ -1671,8 +1672,7 @@
         "0": "Allt i Pentest",
         "1": "Bevis på påverkan: agenterna får ändra objekt som de själva skapar och återställa dem",
         "2": "Bara med ditt uttryckliga samtycke för tester som ändrar data",
-        "3": "En expert i vårt team granskar varje fynd innan rapporten släpps till dig",
-        "4": "Med den släppta rapporten, en länk för att boka ett samtal med oss om den"
+        "3": "Med den släppta rapporten, en länk för att boka ett samtal med oss om den"
       }
     },
     "onRequest": {

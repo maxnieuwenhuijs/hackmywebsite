@@ -693,7 +693,8 @@
         "waiting": "Čeka pregled",
         "uploaded": "Učitano {date}: {file} ({size}), potpisao/la {signer}. Kada se odluči, dobit ćete obavijest i poruku e-poštom.",
         "rejected": "Posljednji dokument nije prihvaćen",
-        "download": "Preuzmite izjavu",
+        "download": "Preuzmite izjavu (PDF)",
+        "record": "Preuzmite zapis (PDF)",
         "downloadAfter": "za {host}. Navodi vaš račun i sadrži referencu koja pripada ovoj domeni.",
         "step2": "Neka je potpiše osoba koja smije ovlastiti testiranje, s imenom, radnim mjestom, organizacijom, poslovnom e-poštom i telefonom.",
         "step3": "Učitajte sken ili fotografiju potpisane izjave (PDF, PNG ili JPG, najviše 10 MB) s istim podacima.",
@@ -808,7 +809,7 @@
         },
         "complete": {
           "title": "Dovršeno",
-          "text": "Šaljemo vam e-poštom kod za preuzimanje koji vrijedi 48 sati. Izvješće Deep testa objavljuje se tek nakon što stručnjak iz našeg tima pregleda njegove nalaze."
+          "text": "Šaljemo vam e-poštom kod za preuzimanje koji vrijedi 48 sati."
         }
       },
       "empty": "Još nema procjena",
@@ -1343,7 +1344,7 @@
       },
       "duration": {
         "q": "Koliko će trajati?",
-        "a": "Brzi pregled nakon pokretanja obično traje {recon}, Pentest {pentest}, a Deep test {deep}. Dok čekate, portal prikazuje vaše mjesto u redu i procijenjeno vrijeme početka, a e-poštom vas obavještavamo kada test počne. Izvješće Deep testa slijedi nakon što stručnjak iz našeg tima pregleda nalaze."
+        "a": "Brzi pregled nakon pokretanja obično traje {recon}, Pentest {pentest}, a Deep test {deep}. Dok čekate, portal prikazuje vaše mjesto u redu i procijenjeno vrijeme početka, a e-poštom vas obavještavamo kada test počne."
       }
     },
     "severity": {
@@ -1671,8 +1672,7 @@
         "0": "Sve što uključuje Pentest",
         "1": "Dokaz utjecaja: agenti smiju mijenjati objekte koje sami izrade i zatim ih vratiti",
         "2": "Samo uz vašu izričitu suglasnost za testove koji mijenjaju podatke",
-        "3": "Stručnjak iz našeg tima pregledava svaki nalaz prije nego što vam izvješće bude objavljeno",
-        "4": "Uz objavljeno izvješće dobivate poveznicu za dogovor razgovora s nama o njemu"
+        "3": "Uz objavljeno izvješće dobivate poveznicu za dogovor razgovora s nama o njemu"
       }
     },
     "onRequest": {

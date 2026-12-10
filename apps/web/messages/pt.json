@@ -693,7 +693,8 @@
         "waiting": "À espera de análise",
         "uploaded": "Carregado em {date}: {file} ({size}), assinado por {signer}. Recebe uma notificação e um e-mail quando for decidido.",
         "rejected": "O último documento não foi aceite",
-        "download": "Transfira a declaração",
+        "download": "Transfira a declaração (PDF)",
+        "record": "Transfira o registo (PDF)",
         "downloadAfter": "para {host}. Indica a sua conta e contém uma referência que pertence a este domínio.",
         "step2": "Peça que seja assinada por uma pessoa que pode autorizar os testes, com nome, cargo, organização, e-mail profissional e telefone.",
         "step3": "Carregue uma digitalização ou fotografia da declaração assinada (PDF, PNG ou JPG, no máximo 10 MB) com os mesmos dados.",
@@ -808,7 +809,7 @@
         },
         "complete": {
           "title": "Concluída",
-          "text": "Enviamos por e-mail um código de entrega de 48 horas. O relatório de um teste Deep só é entregue depois de um especialista da nossa equipa rever as conclusões."
+          "text": "Enviamos por e-mail um código de entrega de 48 horas."
         }
       },
       "empty": "Ainda não há avaliações",
@@ -1343,7 +1344,7 @@
       },
       "duration": {
         "q": "Quanto tempo demora?",
-        "a": "Uma Análise rápida demora normalmente {recon} depois de começar, um Pentest {pentest} e um teste Deep {deep}. Enquanto espera, o portal mostra a sua posição na fila e uma janela de início estimada, e recebe um e-mail quando a execução começa. O relatório de um teste Deep segue depois de um especialista da nossa equipa rever as conclusões."
+        "a": "Uma Análise rápida demora normalmente {recon} depois de começar, um Pentest {pentest} e um teste Deep {deep}. Enquanto espera, o portal mostra a sua posição na fila e uma janela de início estimada, e recebe um e-mail quando a execução começa."
       }
     },
     "severity": {
@@ -1671,8 +1672,7 @@
         "0": "Tudo o que está no Pentest",
         "1": "Prova de impacto: os agentes podem alterar objetos que eles próprios criam, e revertê-los",
         "2": "Apenas com o seu consentimento explícito para testes que alteram dados",
-        "3": "Um especialista da nossa equipa revê cada conclusão antes de o relatório lhe ser entregue",
-        "4": "Com o relatório entregue, uma ligação para marcar uma chamada connosco sobre ele"
+        "3": "Com o relatório entregue, uma ligação para marcar uma chamada connosco sobre ele"
       }
     },
     "onRequest": {

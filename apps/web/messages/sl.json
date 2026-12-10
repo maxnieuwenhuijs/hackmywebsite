@@ -693,7 +693,8 @@
         "waiting": "Čaka na pregled",
         "uploaded": "Naloženo {date}: {file} ({size}), podpisal {signer}. O odločitvi prejmete obvestilo in e-pošto.",
         "rejected": "Zadnji dokument ni bil sprejet",
-        "download": "Prenesite izjavo",
+        "download": "Prenesite izjavo (PDF)",
+        "record": "Prenesite zapis (PDF)",
         "downloadAfter": "za {host}. Navaja vaš račun in vsebuje sklic, ki pripada tej domeni.",
         "step2": "Naj jo podpiše oseba, ki lahko odobri preizkušanje, z imenom, delovnim mestom, organizacijo, službenim e-poštnim naslovom in telefonom.",
         "step3": "Naložite skeniran dokument ali fotografijo podpisane izjave (PDF, PNG ali JPG, največ 10 MB) z enakimi podatki.",
@@ -808,7 +809,7 @@
         },
         "complete": {
           "title": "Končano",
-          "text": "Po e-pošti pošljemo kodo za prevzem, veljavno 48 ur. Poročilo preizkusa Deep izdamo šele, ko ugotovitve pregleda strokovnjak iz naše ekipe."
+          "text": "Po e-pošti pošljemo kodo za prevzem, veljavno 48 ur."
         }
       },
       "empty": "Še ni preizkusov",
@@ -1343,7 +1344,7 @@
       },
       "duration": {
         "q": "Koliko časa traja?",
-        "a": "Hitri pregled po začetku običajno traja {recon}, Pentest {pentest} in test Deep {deep}. Med čakanjem portal prikazuje vaše mesto v vrsti in ocenjeni čas začetka, ko se test začne, pa prejmete e-pošto. Poročilo testa Deep sledi, ko strokovnjak iz naše ekipe pregleda ugotovitve."
+        "a": "Hitri pregled po začetku običajno traja {recon}, Pentest {pentest} in test Deep {deep}. Med čakanjem portal prikazuje vaše mesto v vrsti in ocenjeni čas začetka, ko se test začne, pa prejmete e-pošto."
       }
     },
     "severity": {
@@ -1671,8 +1672,7 @@
         "0": "Vse iz paketa Pentest",
         "1": "Dokaz vpliva: agenti lahko spremenijo objekte, ki jih ustvarijo sami, in jih povrnejo",
         "2": "Samo z vašim izrecnim soglasjem za teste, ki spreminjajo podatke",
-        "3": "Strokovnjak iz naše ekipe pregleda vsako ugotovitev, preden vam poročilo sprostimo",
-        "4": "S sproščenim poročilom dobite povezavo, da z nami dogovorite klic o njem"
+        "3": "S sproščenim poročilom dobite povezavo, da z nami dogovorite klic o njem"
       }
     },
     "onRequest": {

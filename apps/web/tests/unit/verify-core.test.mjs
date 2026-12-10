@@ -16,7 +16,6 @@ import {
   REJECTION_CHANNELS,
   STATEMENT_VALIDITY,
   STATEMENT_VERSION,
-  authorizationLetter,
   blockedAddresses,
   canonicalJson,
   checkHost,
@@ -34,6 +33,8 @@ import {
   registeredDomain,
   isRejectionChannel,
   isReviewChannel,
+  legacyAuthorizationLetter,
+  legacyStatementBody,
   metaMatches,
   normalizeCode,
   parseRoleMailbox,
@@ -360,8 +361,9 @@ test("review channels are a closed list", () => {
   for (const channel of ["", "sms", "toString", "__proto__"]) assert.equal(isReviewChannel(channel), false, channel);
 });
 
-test("the authorization letter names the target, the account and the reference", () => {
-  const letter = authorizationLetter({ host: "example.com", accountEmail: "owner@example.com", reference: "hmw-verify=abc", date: new Date("2026-12-02T10:00:00Z") });
+// The statement of today is a PDF (tests/unit/authorization-letter.test.mjs). Versions 1 and 2 were a text file.
+test("the text file of version 2 named the target, the account and the reference", () => {
+  const letter = legacyAuthorizationLetter({ host: "example.com", accountEmail: "owner@example.com", reference: "hmw-verify=abc", date: new Date("2026-12-02T10:00:00Z"), version: "2" });
   assert.match(letter, /Target: example\.com and www\.example\.com/);
   assert.match(letter, /account: owner@example\.com/);
   assert.match(letter, /Reference: hmw-verify=abc/);
@@ -426,18 +428,27 @@ test("an owner has five codes per hour of its own, everybody else shares three p
 
 // ------------------------------------------------------- round C: the statement
 
-test("new statements are version 2 and count the 90 days from the day we confirm them", () => {
-  assert.equal(STATEMENT_VERSION, "2");
-  const letter = authorizationLetter({ host: "example.com", accountEmail: "owner@example.com", reference: "hmw-verify=abc", date: new Date("2026-12-02T10:00:00Z") });
+test("new statements are version 3 and count the 90 days from the day we confirm them, as version 2 did", () => {
+  assert.equal(STATEMENT_VERSION, "3");
+  assert.equal(STATEMENT_VALIDITY[STATEMENT_VERSION], "90 days from the day we confirm it");
+  assert.equal(STATEMENT_VALIDITY["2"], STATEMENT_VALIDITY["3"]);
+});
+
+test("a version 2 statement keeps its own words", () => {
+  const letter = legacyAuthorizationLetter({ host: "example.com", accountEmail: "owner@example.com", reference: "hmw-verify=abc", date: new Date("2026-12-02T10:00:00Z"), version: "2" });
   const text = letter.replace(/\s+/g, " ");
   assert.match(letter, /^Statement version: 2$/m, "the signer can see which words they signed");
   assert.match(text, /This authorization is valid for 90 days from the day hackmywebsite\.ai confirms it with me, unless I withdraw it earlier in writing\./);
   assert.ok(!/date of signature/.test(letter), "not counted from the signature");
-  assert.equal(STATEMENT_VALIDITY[STATEMENT_VERSION], "90 days from the day we confirm it");
+  // The record of an old request quotes the same declaration as one paragraph.
+  for (const version of ["1", "2"]) {
+    const file = legacyAuthorizationLetter({ host: "example.com", accountEmail: "owner@example.com", reference: "hmw-verify=abc", date: new Date("2026-12-02T10:00:00Z"), version });
+    assert.ok(file.replace(/\s+/g, " ").includes(legacyStatementBody(version)), `version ${version}`);
+  }
 });
 
 test("a version 1 statement keeps its own words, and a request without a version is version 1", () => {
-  const letter = authorizationLetter({ host: "example.com", accountEmail: "owner@example.com", reference: "hmw-verify=abc", date: new Date("2026-12-02T10:00:00Z"), version: "1" });
+  const letter = legacyAuthorizationLetter({ host: "example.com", accountEmail: "owner@example.com", reference: "hmw-verify=abc", date: new Date("2026-12-02T10:00:00Z"), version: "1" });
   assert.match(letter.replace(/\s+/g, " "), /This authorization is valid for 90 days from the date of signature, unless I withdraw it earlier in writing\./);
   assert.ok(!/Statement version/.test(letter), "version 1 had no version line");
   assert.equal(STATEMENT_VALIDITY["1"], "90 days from the date of signature");
@@ -446,8 +457,9 @@ test("a version 1 statement keeps its own words, and a request without a version
   assert.equal(statementVersionOf(null), "1");
   assert.equal(statementVersionOf("1"), "1");
   assert.equal(statementVersionOf("2"), "2");
+  assert.equal(statementVersionOf("3"), "3");
   // An unknown version is read with the oldest words, which count from the earliest date.
-  assert.equal(statementVersionOf("3"), "1");
+  assert.equal(statementVersionOf("4"), "1");
   assert.equal(statementVersionOf("toString"), "1");
   assert.equal(statementVersionOf(2), "1", "only the stored text form counts");
 });

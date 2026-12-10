@@ -7,6 +7,7 @@ import { HelpLine, LEAD, MoreInfo } from "@/components/admin/ui";
 import { getT } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
 import { requireAdmin, staffCan } from "@/lib/authz";
+import { statementChecksum } from "@/lib/authorization-letter";
 import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { prisma } from "@/lib/db";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
@@ -28,7 +29,6 @@ import {
   MAILBOX_WRONG_TRIES_PER_DAY,
   REJECTION_CHANNELS,
   REVIEW_CHANNELS,
-  STATEMENT_VERSION,
 } from "@/lib/verification-core";
 import { manualEvidence, manualState, requestStatementVersion } from "@/lib/verification-manual";
 import { approveRequestAction, mailboxLiftAction, mailboxSwitchAction, recheckDomainAction, rejectRequestAction, revokeDomainAction } from "./actions";
@@ -164,6 +164,11 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
 
   const requestEvidence = request ? manualEvidence(request) : null;
   const requestVersion = requestStatementVersion(requestEvidence);
+  // What the foot of every page of the signed document must carry: the checksum of the statement for this host, account and reference.
+  const requestChecksum =
+    request && requestEvidence?.accountEmail
+      ? statementChecksum({ host: request.domain.hostname, accountEmail: requestEvidence.accountEmail, reference: publishInfo(request.domain).value }, requestVersion)
+      : null;
   const requestState = request ? manualState(request) : null;
   const lastRecheck = trail.find((row) => row.action === "domain.recheck");
   const doneCode = one("done");
@@ -410,20 +415,28 @@ export default async function AdminVerificationsPage({ searchParams }: { searchP
                     {t("review.document.statementValue", { version: requestVersion, validity: codeLabel(te, "statementValidity", requestVersion) })}
                   </span>
                 </Fact>
+                {requestChecksum ? (
+                  <Fact label={t("review.document.checksum")}>
+                    <span data-testid="statement-checksum" className="break-all font-mono text-xs">
+                      {requestChecksum}
+                    </span>
+                  </Fact>
+                ) : null}
                 <Fact label={t("review.document.uploadedFrom")}>
                   {request.ip || t("review.document.unknownAddress")} · {request.userAgent || t("review.document.unknownBrowser")}
                 </Fact>
               </dl>
               <div className="mt-4 space-y-1">
-                {requestVersion === STATEMENT_VERSION ? (
-                  <>
-                    <HelpLine icon="rule">{t("review.document.versionLine", { version: STATEMENT_VERSION })}</HelpLine>
-                    <HelpLine icon="warning">{t("review.document.versionMissing")}</HelpLine>
-                  </>
-                ) : (
+                {requestVersion === "1" ? (
                   <>
                     <HelpLine icon="history">{t("review.document.v1")}</HelpLine>
                     <HelpLine icon="event">{t("review.document.v1Validity")}</HelpLine>
+                  </>
+                ) : (
+                  <>
+                    <HelpLine icon="rule">{t("review.document.versionLine", { version: requestVersion })}</HelpLine>
+                    {requestChecksum ? <HelpLine icon="fingerprint">{t("review.document.checksumLine")}</HelpLine> : null}
+                    <HelpLine icon="warning">{t("review.document.versionMissing")}</HelpLine>
                   </>
                 )}
               </div>

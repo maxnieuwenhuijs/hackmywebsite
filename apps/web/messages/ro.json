@@ -693,7 +693,8 @@
         "waiting": "În așteptarea verificării",
         "uploaded": "Încărcat pe {date}: {file} ({size}), semnat de {signer}. Primiți o notificare și un e-mail când se ia o decizie.",
         "rejected": "Ultimul document nu a fost acceptat",
-        "download": "Descărcați declarația",
+        "download": "Descărcați declarația (PDF)",
+        "record": "Descărcați înregistrarea (PDF)",
         "downloadAfter": "pentru {host}. Menționează contul dvs. și conține o referință care aparține acestui domeniu.",
         "step2": "Puneți-o să fie semnată de o persoană care poate autoriza testarea, cu nume, funcție, organizație, e-mail de serviciu și telefon.",
         "step3": "Încărcați o scanare sau o fotografie a declarației semnate (PDF, PNG sau JPG, cel mult 10 MB) cu aceleași date.",
@@ -808,7 +809,7 @@
         },
         "complete": {
           "title": "Finalizat",
-          "text": "Trimitem prin e-mail un cod de livrare de 48 de ore. Raportul unui test Deep este eliberat abia după ce un expert din echipa noastră i-a verificat constatările."
+          "text": "Trimitem prin e-mail un cod de livrare de 48 de ore."
         }
       },
       "empty": "Nicio evaluare încă",
@@ -1343,7 +1344,7 @@
       },
       "duration": {
         "q": "Cât durează?",
-        "a": "O Scanare rapidă durează de obicei {recon} după pornire, un Pentest {pentest} și un test Deep {deep}. Cât așteptați, portalul vă arată locul în coadă și un interval estimat de pornire, iar când testul pornește primiți un e-mail. Raportul unui test Deep urmează după ce un expert din echipa noastră a verificat constatările."
+        "a": "O Scanare rapidă durează de obicei {recon} după pornire, un Pentest {pentest} și un test Deep {deep}. Cât așteptați, portalul vă arată locul în coadă și un interval estimat de pornire, iar când testul pornește primiți un e-mail."
       }
     },
     "severity": {
@@ -1671,8 +1672,7 @@
         "0": "Tot ce include Pentest",
         "1": "Dovada impactului: agenții pot modifica obiecte create chiar de ei și apoi le readuc la starea inițială",
         "2": "Doar cu acordul dvs. explicit pentru teste care modifică date",
-        "3": "Un expert din echipa noastră verifică fiecare constatare înainte ca raportul să vă fie eliberat",
-        "4": "Împreună cu raportul eliberat, un link pentru a programa o discuție cu noi despre el"
+        "3": "Împreună cu raportul eliberat, un link pentru a programa o discuție cu noi despre el"
       }
     },
     "onRequest": {

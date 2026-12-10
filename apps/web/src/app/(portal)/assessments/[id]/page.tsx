@@ -491,7 +491,7 @@ export default async function AssessmentDetailPage({
                       : run.retestOfRunId ? t("stop.workingRetest") : t("stop.working", { charged: formatEur(run.chargedCents) })}
                   </p>
                   <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
-                    <input type="checkbox" name="confirm" required className="mt-0.5" />
+                    <input type="checkbox" name="confirm" required />
                     <span>{waiting ? t("stop.confirmCancel") : run.retestOfRunId ? t("stop.confirmRetest") : t("stop.confirmStop")}</span>
                   </label>
                   <button className={`${BTN_SECONDARY} mt-3 px-3 py-2 text-xs`} type="submit">

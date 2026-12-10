@@ -468,7 +468,7 @@ function ReplaceKey({
           />
         </div>
         <label className="mt-4 flex items-start gap-3 text-xs leading-5 text-slate-600">
-          <input type="checkbox" className="mt-0.5" checked={understood} onChange={(event) => setUnderstood(event.target.checked)} />
+          <input type="checkbox" checked={understood} onChange={(event) => setUnderstood(event.target.checked)} />
           <span>{t("understand")}</span>
         </label>
         {error ? <p role="alert" className="mt-4 rounded-[2px] border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">{error}</p> : null}

@@ -694,13 +694,21 @@ async function runSwarmScanOnce({
   const finalFindings = lastFindings;
 
   const status = String(scanFile?.status || (stopped ? 'CANCELLED' : 'ERROR'));
-  // coverage.complete is true only when the runner itself says the run is COMPLETE and its own
-  // goal check (goalStatus() in runner.mjs, saved as scan.json goalProgress) says the goal was
-  // met, and neither the worker nor the portal stopped the run on the way. BUDGET_EXHAUSTED,
-  // GOAL_NOT_MET, ERROR, an abort and state.wrapUp are never complete, so the portal never
-  // treats a truncated scan as a clean result.
+  // coverage.complete is true only when the engine itself says the run is COMPLETE and its own
+  // quality check passed, and neither the worker nor the portal stopped the run on the way.
+  // BUDGET_EXHAUSTED, GOAL_NOT_MET, ERROR, an abort and state.wrapUp are never complete, so the
+  // portal never treats a truncated scan as a clean result.
+  //   - one agent (runner.mjs): its machine-checked coverage goal, saved as scan.json goalProgress;
+  //   - the ten-lane swarm (swarm.mjs): it has no single coverage goal, so the equivalent check is
+  //     that the swarm reached its own end (phase 'done') and the in-run Overseer did not fail.
+  // The swarm never writes goalProgress, so reading only goalProgress would mark every swarm run
+  // PARTIAL no matter how thoroughly it scanned.
+  const swarmRun = scanFile?.swarm === true;
+  const qualityPassed = swarmRun
+    ? scanFile?.overseer?.failed !== true && String(scanFile?.phase || '') === 'done'
+    : scanFile?.goalProgress?.met === true;
   const complete = status === 'COMPLETE'
-    && scanFile?.goalProgress?.met === true
+    && qualityPassed
     && !stopped
     && !signal?.aborted
     && !state?.wrapUp;

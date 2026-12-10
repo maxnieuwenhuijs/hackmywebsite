@@ -693,7 +693,8 @@
         "waiting": "Czeka na przegląd",
         "uploaded": "Przesłano {date}: {file} ({size}), podpisane przez: {signer}. O decyzji otrzymasz powiadomienie i wiadomość e-mail.",
         "rejected": "Ostatni dokument nie został zaakceptowany",
-        "download": "Pobierz oświadczenie",
+        "download": "Pobierz oświadczenie (PDF)",
+        "record": "Pobierz potwierdzenie (PDF)",
         "downloadAfter": "dla {host}. Podaje ono Twoje konto i zawiera numer referencyjny przypisany do tej domeny.",
         "step2": "Poproś o podpis osobę, która może upoważnić do testów, z imieniem i nazwiskiem, stanowiskiem, organizacją, służbowym e-mailem i telefonem.",
         "step3": "Prześlij skan lub zdjęcie podpisanego oświadczenia (PDF, PNG lub JPG, maksymalnie 10 MB) z tymi samymi danymi.",
@@ -808,7 +809,7 @@
         },
         "complete": {
           "title": "Zakończony",
-          "text": "Wysyłamy e-mailem kod dostarczenia ważny 48 godzin. Raport z testu Deep jest udostępniany dopiero po tym, jak ekspert z naszego zespołu sprawdzi jego ustalenia."
+          "text": "Wysyłamy e-mailem kod dostarczenia ważny 48 godzin."
         }
       },
       "empty": "Brak testów",
@@ -1343,7 +1344,7 @@
       },
       "duration": {
         "q": "Ile to potrwa?",
-        "a": "Szybki skan po starcie trwa zwykle {recon}, Pentest {pentest}, a test Deep {deep}. Podczas oczekiwania portal pokazuje Twoje miejsce w kolejce i szacowany czas startu, a gdy test się rozpocznie, dostaniesz e-mail. Raport z testu Deep przychodzi po sprawdzeniu ustaleń przez eksperta z naszego zespołu."
+        "a": "Szybki skan po starcie trwa zwykle {recon}, Pentest {pentest}, a test Deep {deep}. Podczas oczekiwania portal pokazuje Twoje miejsce w kolejce i szacowany czas startu, a gdy test się rozpocznie, dostaniesz e-mail."
       }
     },
     "severity": {
@@ -1671,8 +1672,7 @@
         "0": "Wszystko, co zawiera Pentest",
         "1": "Dowód wpływu: agenci mogą zmieniać obiekty, które sami utworzyli, i przywracać je",
         "2": "Tylko za Twoją wyraźną zgodą na testy zmieniające dane",
-        "3": "Ekspert z naszego zespołu sprawdza każde ustalenie, zanim raport zostanie Ci udostępniony",
-        "4": "Wraz z udostępnionym raportem link do umówienia rozmowy z nami na jego temat"
+        "3": "Wraz z udostępnionym raportem link do umówienia rozmowy z nami na jego temat"
       }
     },
     "onRequest": {

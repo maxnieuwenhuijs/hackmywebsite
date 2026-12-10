@@ -693,7 +693,8 @@
         "waiting": "Waiting for review",
         "uploaded": "Uploaded on {date}: {file} ({size}), signed by {signer}. You get a notification and a mail when it is decided.",
         "rejected": "The last document was not accepted",
-        "download": "Download the statement",
+        "download": "Download the statement (PDF)",
+        "record": "Download the record (PDF)",
         "downloadAfter": "for {host}. It names your account and carries a reference that belongs to this domain.",
         "step2": "Have it signed by a person who may authorize testing, with name, title, organisation, business email and phone.",
         "step3": "Upload a scan or photo of the signed statement (PDF, PNG or JPG, at most 10 MB) with the same details.",
@@ -808,7 +809,7 @@
         },
         "complete": {
           "title": "Complete",
-          "text": "We email a 48-hour delivery code. The report of a Deep test is released first, after an expert from our team has reviewed its findings."
+          "text": "We email a 48-hour delivery code."
         }
       },
       "empty": "No assessments yet",
@@ -1343,7 +1344,7 @@
       },
       "duration": {
         "q": "How long will it take?",
-        "a": "A Quick scan usually takes {recon} once it starts, a Pentest {pentest} and a Deep test {deep}. While you wait, the portal shows your place in the queue and an estimated start window, and you get an email when your run starts. The report of a Deep test follows once an expert from our team has reviewed the findings."
+        "a": "A Quick scan usually takes {recon} once it starts, a Pentest {pentest} and a Deep test {deep}. While you wait, the portal shows your place in the queue and an estimated start window, and you get an email when your run starts."
       }
     },
     "severity": {
@@ -1671,8 +1672,7 @@
         "0": "Everything in the Pentest",
         "1": "Proof of impact: the agents may change objects they create themselves, and revert them",
         "2": "Only with your explicit consent for tests that change data",
-        "3": "An expert from our team reviews every finding before the report is released to you",
-        "4": "With the released report, a link to plan a call with us about it"
+        "3": "With the released report, a link to plan a call with us about it"
       }
     },
     "onRequest": {
@@ -2176,7 +2176,7 @@
           },
           "1": {
             "q": "How long does a first test take?",
-            "a": "Setting up takes a few minutes. A Quick scan usually takes {quickTime} once it starts, a Pentest {pentestTime} and a Deep test {deepTime}. The report of a Deep test follows once an expert from our team has reviewed the findings."
+            "a": "Setting up takes a few minutes. A Quick scan usually takes {quickTime} once it starts, a Pentest {pentestTime} and a Deep test {deepTime}."
           },
           "2": {
             "q": "Will the test disturb my site?",
@@ -2875,7 +2875,7 @@
             "list": {
               "0": "An agent team is fast, has a fixed price and can start today. That makes it practical to test before every launch, not once every few years.",
               "1": "A human tester is the better choice for work that is not a website: an office network, physical access or staff awareness. The same goes when a rule or a customer asks for a named, certified tester.",
-              "2": "In a Deep test you get both: the agents do the testing, and an expert from our team reviews every finding before the report is released."
+              "2": "In a Deep test the agents also prove the impact on objects they create themselves."
             }
           },
           "5": {
@@ -4005,7 +4005,8 @@
       },
       "statementValidity": {
         "1": "90 days from the date of signature",
-        "2": "90 days from the day we confirm it"
+        "2": "90 days from the day we confirm it",
+        "3": "the period of its article 6, from the day we confirm it"
       }
     },
     "holdCovers": {
@@ -5744,11 +5745,13 @@
           "mustNameValue": "{host}, account {email}, reference {reference}",
           "statement": "Statement",
           "statementValue": "Version {version}: valid for {validity}.",
+          "checksum": "Text checksum",
           "uploadedFrom": "Uploaded from",
           "unknownAddress": "unknown address",
           "unknownBrowser": "unknown browser",
           "versionLine": "The document must carry the line \"Statement version: {version}\".",
-          "versionMissing": "Without that line it is the older text, which counts from the date of signature. Reject it and ask for the current statement.",
+          "checksumLine": "The foot of the signed page must carry this text checksum. Another value means another text, target, account or reference.",
+          "versionMissing": "Without that line, or with another version, it is an older text. Reject it and ask for the current statement.",
           "v1": "This request is from before the statement had versions.",
           "v1Validity": "Its words count the 90 days from the date of signature, so an approval is valid for 90 days from the day of the upload, the closest date to the signature that we hold."
         }

@@ -13,6 +13,10 @@ The staff console (`/admin`, and the staff second-factor pages under `/login/two
 another language see the console in English. It follows the same language choice as the portal.
 Staff alert mails, audit log rows, stored notes and outward staff documents (exports, the
 authorization record, the run dossier) stay English and are not in these files.
+The two PDF files of a signed authorization on the Domains page are English too: the statement a
+signer signs and the record of it (`src/lib/authorization-letter.ts`). Staff check the signed copy
+against that text, and the PDF writer holds Latin letters only. Only the labels of their download
+links are in these files (`portal.domains.manual.download` and `.record`).
 Customer mail (`emails.*`), notifications (`notifications.*`) and the sealed report (`report.*`) are
 written in the account's language (`User.locale`, see `src/lib/user-locale.ts`). `NEW-KEYS.md` lists
 the keys added for them that still need translating.
