@@ -13,91 +13,91 @@
     "domain-dns": {
       "desktop": {
         "width": 1197,
-        "height": 908
+        "height": 818
       },
       "mobile": {
-        "width": 776,
-        "height": 1474
+        "width": 780,
+        "height": 1212
       }
     },
     "domain-file": {
       "desktop": {
         "width": 1197,
-        "height": 806
+        "height": 714
       },
       "mobile": {
-        "width": 776,
-        "height": 1290
+        "width": 780,
+        "height": 1074
       }
     },
     "domain-meta": {
       "desktop": {
         "width": 1197,
-        "height": 677
+        "height": 609
       },
       "mobile": {
-        "width": 776,
-        "height": 1166
+        "width": 780,
+        "height": 934
       }
     },
     "domain-mailbox": {
       "desktop": {
         "width": 1197,
-        "height": 854
+        "height": 777
       },
       "mobile": {
-        "width": 776,
-        "height": 1650
+        "width": 780,
+        "height": 1266
       }
     },
     "domain-verified": {
       "desktop": {
         "width": 1197,
-        "height": 534
+        "height": 933
       },
       "mobile": {
-        "width": 776,
-        "height": 1064
+        "width": 780,
+        "height": 1310
       }
     },
     "report-key": {
       "desktop": {
-        "width": 1200,
-        "height": 627
+        "width": 1197,
+        "height": 669
       },
       "mobile": {
         "width": 780,
-        "height": 1220
+        "height": 1038
       }
     },
     "report-key-ready": {
       "desktop": {
-        "width": 1200,
-        "height": 494
+        "width": 1197,
+        "height": 876
       },
       "mobile": {
         "width": 780,
-        "height": 818
+        "height": 1374
       }
     },
     "choose-package": {
       "desktop": {
-        "width": 1155,
-        "height": 1299
+        "width": 1197,
+        "height": 1448
       },
       "mobile": {
-        "width": 720,
-        "height": 1728
+        "width": 780,
+        "height": 2292
       }
     },
     "authorize-start": {
       "desktop": {
-        "width": 1200,
-        "height": 759
+        "width": 1197,
+        "height": 1223
       },
       "mobile": {
         "width": 780,
-        "height": 2036
+        "height": 2454
       }
     },
     "test-running": {
@@ -177,7 +177,7 @@
       },
       "mobile": {
         "width": 748,
-        "height": 1894
+        "height": 1942
       }
     },
     "report-plan": {
@@ -205,91 +205,91 @@
     "domain-dns": {
       "desktop": {
         "width": 1197,
-        "height": 908
+        "height": 818
       },
       "mobile": {
-        "width": 776,
-        "height": 1474
+        "width": 780,
+        "height": 1212
       }
     },
     "domain-file": {
       "desktop": {
         "width": 1197,
-        "height": 806
+        "height": 714
       },
       "mobile": {
-        "width": 776,
-        "height": 1338
+        "width": 780,
+        "height": 1074
       }
     },
     "domain-meta": {
       "desktop": {
         "width": 1197,
-        "height": 677
+        "height": 609
       },
       "mobile": {
-        "width": 776,
-        "height": 1166
+        "width": 780,
+        "height": 934
       }
     },
     "domain-mailbox": {
       "desktop": {
         "width": 1197,
-        "height": 890
+        "height": 777
       },
       "mobile": {
-        "width": 776,
-        "height": 1746
+        "width": 780,
+        "height": 1266
       }
     },
     "domain-verified": {
       "desktop": {
         "width": 1197,
-        "height": 540
+        "height": 933
       },
       "mobile": {
-        "width": 776,
-        "height": 1024
+        "width": 780,
+        "height": 1366
       }
     },
     "report-key": {
       "desktop": {
-        "width": 1200,
-        "height": 657
+        "width": 1197,
+        "height": 669
       },
       "mobile": {
         "width": 780,
-        "height": 1308
+        "height": 1078
       }
     },
     "report-key-ready": {
       "desktop": {
-        "width": 1200,
-        "height": 494
+        "width": 1197,
+        "height": 876
       },
       "mobile": {
         "width": 780,
-        "height": 866
+        "height": 1406
       }
     },
     "choose-package": {
       "desktop": {
-        "width": 1155,
-        "height": 1359
+        "width": 1197,
+        "height": 1478
       },
       "mobile": {
-        "width": 720,
-        "height": 1768
+        "width": 780,
+        "height": 2332
       }
     },
     "authorize-start": {
       "desktop": {
-        "width": 1200,
-        "height": 789
+        "width": 1197,
+        "height": 1223
       },
       "mobile": {
         "width": 780,
-        "height": 2036
+        "height": 2454
       }
     },
     "test-running": {
