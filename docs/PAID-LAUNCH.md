@@ -32,46 +32,47 @@ file is the paid-launch variant.
       succeeds, `node --check` on the worker, worker runs against the local portal and claims runs.
 - [x] Local worker start script: `scripts/start-worker.ps1`.
 
-## 2. Hard blockers for going live now
+## 2. What is still missing (2026-12-10)
 
-| # | Blocker | What is needed |
+| # | Blocker | Status |
 |---|---|---|
-| 1 | **Server access** | The domain resolves to Cloudflare; the origin host is not in this repository and port 22 is not reachable on the public IPs. Need the origin IPv4 and SSH access (or the deploy method you use), plus the server's `deploy/.env.production` (only `deploy/.env.production.example` exists here). |
-| 2 | **Production env values** | `DOMAIN`, `AUTH_URL`, `NEXT_PUBLIC_APP_URL`, `AUTH_SECRET`, `DATABASE_URL`, `WORKER_TOKEN_PEPPER`, `DELIVERY_CODE_PEPPER`, `REPORT_STORAGE_DIR`, `AUTHORIZATION_STORAGE_DIR`, `RESEND_API_KEY`, `EMAIL_FROM`, `RESEND_WEBHOOK_SECRET`, `ADMIN_EMAILS`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `CRON_SECRET`, `ABUSE_EMAIL`, `ABUSE_PHONE`. The Stripe pair is empty in the local `.env.local`; for a test launch they are the **test-mode** keys (`sk_test_…`, `whsec_…` from `stripe listen` or the test webhook endpoint). |
-| 3 | **Worker host** | The real worker must run where the scan traffic leaves from. Today it runs on this laptop and reports the local override `203.0.113.10`. For production: a dedicated worker VM (Windows per `WINDOWS-VM.md`, or the Linux worker after `LINUX-WORKER.md`) with the repo checkout, DSH, Chrome, nuclei and the model key. |
-| 4 | **Egress and measured source address** | The portal assigns an address from an ACTIVE egress pool and ends the run when the measured address does not match. Live scanning needs the real gateway (`EGRESS-PLAN.md`), the /28 or a static IP, rDNS/PTR, and a measured source. Without it, the s2 gate ends every run as inconclusive at no charge. The local demo uses the override, which is not acceptable for a paid run. |
-| 5 | **Abuse desk** | The AUP answer, the monitored mailbox and phone, 24/7 reachability and the runbook (`ABUSE-RESPONSE.md`, `PROVIDER-AUP-LEASEWEB.md`). LeaseWeb can suspend the service on an unanswered notice; this is a launch requirement for scan traffic. |
-| 6 | **Production data** | A database backup before migration, `prisma migrate deploy` on the server (the two new migrations `20261209130000_ai_token_costs` and `20261209170000_premium_agents` are in the repo), and the backup/restore procedure for the reports and authorizations volume. |
-| 7 | **Legal content** | The legal documents are in the repo (`src/lib/legal/*`), but the texts must be checked for the real company details, and the order-and-acceptance flow needs the legal version the branch introduced. A paid order without that check is a legal risk. |
-| 8 | **Stripe mode** | Decide: **test mode on production** for the end-to-end test (no real money, webhooks via `stripe listen` or a test endpoint), then **live mode** for real orders. Checkout needs both keys; invoices/credit notes need the webhook events listed in `deploy/README.md`. |
+| 1 | Server access | **Done.** SSH as `hmw@5.79.121.17`; the public name stays behind Cloudflare. |
+| 2 | Worker programs and host | **Done (userland).** Node `24.24.0`, DSH `0.2.2-rc.1` (headless profile on the DeepSeek default), nuclei `v3.11.1` with 14,727 templates, worker in tmux with a restart loop. Chromium and the systemd unit need `sudo` (which asks a password on this host). |
+| 3 | Worker registration and egress | **Done for this host.** `leaseweb-worker` is ONLINE, source `5.79.121.17/32` in an ACTIVE pool, claim answers `200 {"run":null}`. The real gateway/rDNS design (`EGRESS-PLAN.md`) and its abuse readiness remain the production requirement: the portal measures the source address on every heartbeat and ends a run inconclusive when it does not match. |
+| 4 | Stripe | **Test mode is set on the server** (`sk_test_...`). Live keys are the later step. |
+| 5 | Portal build | **Open.** The running containers are the previous build (`699873c`): the legal pages, `/intel` and the per-package clean fee are not live yet. `docker compose build` on the server publishes them; the database migrations are already at `20261209170000_premium_agents`. |
+| 6 | Abuse desk | **Open.** Monitored mailbox and phone, 24/7 reachability and sign-off (`ABUSE-RESPONSE.md`, `PROVIDER-AUP-LEASEWEB.md`). Required before scan traffic is advertised. |
+| 7 | Legal content | **Open.** The texts are in the repo; check the company details before a paid order. |
+| 8 | First controlled run | **Next.** Queue one test (Stripe test card) against a domain we control, then watch `~/hmw-worker.log` on the server and the run page. |
+## 3. Order of work
 
-## 3. Order of work once the blockers are answered
-
-1. **Portal deploy (preview scope first).** On the server checkout the merge commit, write
-   `deploy/.env.production` with the values above (Stripe test keys first), `docker compose --env-file
-   .env.production up -d --build`, run the migrate service, then check `/api/health`, `/legal/terms`
-   and an admin sign-in with the second factor.
-2. **Worker on its host.** Deploy the same commit to the worker host, install DSH + Chrome + nuclei,
-   put the model key in `~/.dsh/.credentials.yaml`, register the worker on `/admin/workers` with its
-   source address inside an ACTIVE pool, and start it with `scripts/start-worker.ps1` (or the Linux
-   equivalent) with `HMW_SCAN_ADAPTER=swarm`, `HMW_SCAN_ENGINE=swarm` and the real pricing file for
-   the production model (OrcaRouter needs its key; without it the scan runs on DeepSeek and the price
-   is wrong).
+1. **Portal deploy.** On the server checkout 1abbe22 (done), docker compose --env-file
+   .env.production up -d --build, run the migrate service if needed (already at
+   20261209170000_premium_agents), then check /api/health, /legal/terms, /intel and an admin
+   sign-in with the second factor. This publishes the legal pages, the intel feed and the clean fee.
+2. **Worker on its host.** Done in userland (see section 1): same commit, DSH + nuclei + templates,
+   DeepSeek headless profile, registered as leaseweb-worker, running in tmux with a restart loop.
+   Remaining once sudo is available: enable deploy/hmw-worker.service and install Chromium (or
+   Google Chrome) for the browser tooling. With an OrcaRouter key, copy
+   docs/deepseek/headless-orca.cordis.patch.yml into ~/.dsh/profiles/headless/ and switch
+   DSH_PRICING_FILE/HMW_SCAN_MODEL in ~/hmw-worker.env to the Orca pair.
 3. **One controlled paid test.** A test-mode checkout with a known test card, the run against a
-   domain we control, the request log visible on the run and the sealed report delivered. Then check
-   the ledger settlement, the clean-fee rule and the report gates on `/admin/costs`.
+   domain we control, the request log on the run and the sealed report delivered. Then check the
+   ledger settlement, the clean-fee rule and the report gates on /admin/costs.
 4. **Flip Stripe to live**, switch the marketing claims on, and only then advertise paid scans.
 
-## 4. What I can do without the missing information
+## 4. What still needs the owner or sudo
 
-- Anything on this machine: the production build is verified, the local stack and the real worker
-  already run here; a local end-to-end test can be run with the dev payment button or with Stripe test
-  keys.
-- Prepare the server-side runbook, the `deploy/.env.production` template with the missing values as
-  placeholders, and the worker registration/egress checklist.
+- sudo (password) on the worker host: enable the systemd unit, install Chromium/Chrome, and the
+  Playwright browser dependencies.
+- Abuse desk: the monitored mailbox and phone, 24/7 reachability and the sign-off.
+- An OrcaRouter key if the production scan model is wanted instead of DeepSeek (the worker currently
+  runs the DeepSeek default, so cost and quality are not the production numbers).
+- The legal texts checked for the real company details before a paid order.
+- The live Stripe keys, later.
 
 ## 5. The one-line summary
 
-The code is ready to go live; the launch itself is blocked on **server access**, **production env and
-Stripe keys**, a **worker host with a measured egress address**, and the **abuse desk**. Send those,
-and the deploy is a checkout, a migration and a compose up, followed by the controlled test run.
+The worker runs on the server and is registered with the portal; the portal still needs the new build,
+the abuse desk and the owner's checks. The next step is one controlled test run (Stripe test card, a
+domain we control) while watching ~/hmw-worker.log on the server.
