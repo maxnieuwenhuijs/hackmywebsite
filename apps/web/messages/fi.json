@@ -1532,6 +1532,8 @@
       "send": "Emme voineet lähettää kirjautumisviestiä juuri nyt. Yritä uudelleen minuutin kuluttua.",
       "undeliverable": "Emme lähetä postia tähän osoitteeseen: aiempi posti siihen palautui tai merkittiin ei-toivotuksi, joten linkkiä ei lähetetty. Kirjoita osoitteeseen {support} kyseisestä postilaatikosta, niin selvitämme asian. Kirjautuminen toisella osoitteella avaa erillisen, tyhjän tilin.",
       "verification": "Kirjautumislinkki ei ole enää voimassa. Linkki toimii kerran ja vanhenee {minutes} minuutin kuluttua. Pyydä uusi alla.",
+      "code": "Koodi on väärä tai ei ole enää voimassa. Katso uusin viesti tai pyydä uusi alla.",
+      "codeLocked": "Liian monta väärää koodia. Käytä viestin linkkiä tai odota {minutes} minuuttia.",
       "accessDenied": "Tällä tilillä ei voi kirjautua.",
       "default": "Kirjautuminen ei onnistunut. Yritä uudelleen."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Väärä osoite? Anna se uudelleen alla",
       "limit": "Enintään {limit} linkkiä {minutes} minuutissa, {daily} päivässä"
     },
+    "code": {
+      "label": "Tai anna viestissä oleva koodi",
+      "have": "Minulla on koodi"
+    },
+    "signedOut": {
+      "idle": "Sinut kirjattiin ulos {minutes} minuutin käyttämättömyyden jälkeen.",
+      "max": "Sinut kirjattiin ulos: kirjautuminen kestää enintään {hours} tuntia."
+    },
     "workEmail": "Työsähköposti",
     "enterLocal": "Siirry paikalliseen portaaliin",
     "sendLink": "Lähetä kirjautumislinkki",
     "localNote": "Paikallinen tila kirjaa sinut sisään heti. Se on olemassa vain paikallisessa asennuksessa.",
-    "mailNote": "Lähetämme sinulle linkin, joka toimii kerran ja vanhenee {minutes} minuutin kuluttua. Käytämme tätä osoitetta vain tiliisi, ilmoituksiin ja toimituskoodeihin.",
+    "mailNotes": {
+      "both": "Lähetämme sinulle linkin ja koodin",
+      "address": "Käytämme osoitettasi vain tiliisi, ilmoituksiin ja toimituskoodeihin"
+    },
     "legal": "Kirjautumalla hyväksyt {terms}. Tietojesi käsittelystä kertoo {privacy}.",
     "legalTerms": "yleiset ehdot",
     "legalPrivacy": "tietosuojaseloste",
@@ -1570,7 +1583,7 @@
       "aboutTo": "Olet kirjautumassa käyttäjänä",
       "switching": "Tämä selain on nyt kirjautunut käyttäjänä {current}. Jatkaminen vaihtaa sen yllä olevaan tiliin.",
       "button": "Kirjaudu",
-      "note": "Linkki toimii kerran ja vanhenee {minutes} minuuttia pyytämisen jälkeen. Etkö pyytänyt sitä? Sulje tämä sivu: mitään ei tapahdu ennen kuin painiketta painetaan."
+      "notAsked": "Etkö pyytänyt tätä? Sulje tämä sivu: mitään ei tapahdu ennen kuin painiketta painetaan"
     }
   },
   "confirmAddress": {
@@ -1949,8 +1962,9 @@
     "signIn": {
       "subject": "Kirjautumislinkkisi hackmywebsite.ai-palveluun",
       "title": "Kirjaudu hackmywebsite.ai-palveluun",
-      "body": "Kirjaudu alla olevalla painikkeella. Linkki toimii kerran ja vanhenee {minutes} minuutissa.",
-      "ignore": "Etkö pyytänyt tätä? Jätä viesti huomiotta. Ilman linkkiä kukaan ei pääse sisään, eikä tiliä luoda.",
+      "body": "Paina painiketta tai anna koodi kirjautumissivulla. Toimii kerran, voimassa {minutes} minuuttia.",
+      "code": "Kirjautumiskoodi",
+      "ignore": "Etkö pyytänyt tätä? Jätä viesti huomiotta: ilman sitä kukaan ei pääse sisään. Älä koskaan jaa koodia.",
       "cta": "Kirjaudu"
     },
     "accountDeletionScheduled": {

@@ -168,15 +168,21 @@ model Account {
   @@index([userId])
 }
 
+// One row per sign-in (src/lib/sessions.ts). The session itself is a signed cookie (JWT) that names its
+// row in sessionToken; the row says when the session was last used, so a session ends after a time
+// without activity (src/lib/session-core.ts). The value is no key: without the signed cookie it opens nothing.
 model Session {
   id           String   @id @default(cuid())
   sessionToken String   @unique
   userId       String
+  // When the cookie ends, whatever happens. The row is removed after it.
   expires      DateTime
+  lastSeenAt   DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@index([expires])
 }
 
 model VerificationToken {
@@ -185,6 +191,28 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+// The 6-digit code in a sign-in mail, next to its link (src/lib/sign-in-code.ts). One row per address
+// and per browser that asked: a code works in that browser only, and a new mail replaces it.
+model SignInCode {
+  id          String    @id @default(cuid())
+  email       String
+  // Keyed hash of the browser's hmw_signin cookie.
+  browserHash String    @db.Char(64)
+  // Keyed hash of the code. Null: the mail was not sent (a limit), or five wrong codes ended it.
+  codeHash    String?   @db.Char(64)
+  // The link in the same mail (VerificationToken.token). Using either one ends both.
+  tokenHash   String?
+  expiresAt   DateTime
+  // Wrong codes in a row. Five lock the code, never the link, for 15 minutes (lockedUntil).
+  wrongTries  Int       @default(0)
+  lockedUntil DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([email, browserHash])
+  @@index([expiresAt])
 }
 
 model Domain {

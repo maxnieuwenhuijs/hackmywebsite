@@ -373,9 +373,11 @@ export function renderEmail(content: MailContent, brand: MailBrand, chrome: Mail
   return { html, text };
 }
 
-/** The sign-in mail. The link is the only secret in it and is never stored. */
+/** The sign-in mail: a link and a code, either one is enough. Both are secrets, and neither is stored as it is. */
 export function signInMail(input: {
   url: string;
+  /** The six digits to type on the login page instead of opening the link. */
+  code: string;
   minutes?: number;
   /** Translator scoped to emails.signIn for another language. Left out: the English text below. */
   t?: (key: string, values?: Record<string, string | number>) => string;
@@ -385,7 +387,12 @@ export function signInMail(input: {
   if (t) {
     return {
       subject: t("subject"),
-      content: { title: t("title"), paragraphs: [t("body", { minutes }), t("ignore")], cta: { label: t("cta"), href: input.url } },
+      content: {
+        title: t("title"),
+        paragraphs: [t("body", { minutes }), t("ignore")],
+        code: { label: t("code"), value: input.code },
+        cta: { label: t("cta"), href: input.url },
+      },
     };
   }
   return {
@@ -393,10 +400,11 @@ export function signInMail(input: {
     content: {
       title: "Sign in to hackmywebsite.ai",
       paragraphs: [
-        `Use the button below to sign in. The link works once and expires in ${minutes} minutes.`,
+        `Press the button, or type the code on the sign-in page. Works once, valid for ${minutes} minutes.`,
         // The link opens a confirmation page. The sign-in, and the account for a new address, only happen at its button.
-        "Did not ask for this? Ignore this mail. Without the link nobody gets in, and no account is created.",
+        "Did not ask for this? Ignore this mail: nobody gets in without it. Never share the code.",
       ],
+      code: { label: "Sign-in code", value: input.code },
       cta: { label: "Sign in", href: input.url },
     },
   };

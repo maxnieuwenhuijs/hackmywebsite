@@ -1532,6 +1532,8 @@
       "send": "We could not send the sign-in mail just now. Try again in a minute.",
       "undeliverable": "We do not send mail to this address: earlier mail to it bounced or was reported as unwanted, so no link was sent. Write to {support} from that mailbox and we look into it. Signing in with another address opens a separate, empty account.",
       "verification": "That sign-in link is no longer valid. A link works once and expires after {minutes} minutes. Ask for a new one below.",
+      "code": "That code is wrong or no longer valid. Check the newest mail, or ask for a new one below.",
+      "codeLocked": "Too many wrong codes. Use the link in the mail, or wait {minutes} minutes.",
       "accessDenied": "This account cannot sign in.",
       "default": "Sign-in did not work. Try again."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Wrong address? Enter it again below",
       "limit": "At most {limit} links per {minutes} minutes, {daily} per day"
     },
+    "code": {
+      "label": "Or type the code from the mail",
+      "have": "I have a code"
+    },
+    "signedOut": {
+      "idle": "You were signed out after {minutes} minutes without activity.",
+      "max": "You were signed out: a sign-in lasts {hours} hours at most."
+    },
     "workEmail": "Work email",
     "enterLocal": "Enter local portal",
     "sendLink": "Send magic link",
     "localNote": "Local mode signs you in immediately. It only exists on a local deployment.",
-    "mailNote": "We mail you a link that works once and expires after {minutes} minutes. We only use this address for your account, notifications and delivery codes.",
+    "mailNotes": {
+      "both": "We mail you a link and a code",
+      "address": "We only use your address for your account, notifications and delivery codes"
+    },
     "legal": "By signing in you accept the {terms}. The {privacy} says what we do with your data.",
     "legalTerms": "general terms and conditions",
     "legalPrivacy": "privacy statement",
@@ -1570,7 +1583,7 @@
       "aboutTo": "You are about to sign in as",
       "switching": "This browser is signed in as {current} right now. Continuing switches it to the account above.",
       "button": "Sign in",
-      "note": "The link works once and expires {minutes} minutes after it was requested. Did you not ask for it? Close this page: nothing happens until the button is pressed."
+      "notAsked": "Did not ask for this? Close this page: nothing happens until the button is pressed"
     }
   },
   "confirmAddress": {
@@ -3195,8 +3208,9 @@
     "signIn": {
       "subject": "Your sign-in link for hackmywebsite.ai",
       "title": "Sign in to hackmywebsite.ai",
-      "body": "Use the button below to sign in. The link works once and expires in {minutes} minutes.",
-      "ignore": "Did not ask for this? Ignore this mail. Without the link nobody gets in, and no account is created.",
+      "body": "Press the button, or type the code on the sign-in page. Works once, valid for {minutes} minutes.",
+      "code": "Sign-in code",
+      "ignore": "Did not ask for this? Ignore this mail: nobody gets in without it. Never share the code.",
       "cta": "Sign in"
     },
     "accountDeletionScheduled": {

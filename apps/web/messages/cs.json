@@ -1532,6 +1532,8 @@
       "send": "Přihlašovací e-mail se teď nepodařilo odeslat. Zkuste to za minutu.",
       "undeliverable": "Na tuto adresu e-maily neposíláme: dřívější e-mail se vrátil nebo byl nahlášen jako nevyžádaný, takže žádný odkaz neodešel. Napište z této schránky na {support} a podíváme se na to. Přihlášení jinou adresou otevře samostatný, prázdný účet.",
       "verification": "Tento přihlašovací odkaz už neplatí. Odkaz funguje jednou a vyprší po {minutes} minutách. Níže si vyžádejte nový.",
+      "code": "Kód není správný nebo už neplatí. Podívejte se do nejnovějšího e-mailu, nebo si níže vyžádejte nový.",
+      "codeLocked": "Příliš mnoho chybných kódů. Použijte odkaz v e-mailu, nebo počkejte {minutes} minut.",
       "accessDenied": "Tento účet se nemůže přihlásit.",
       "default": "Přihlášení se nezdařilo. Zkuste to znovu."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Špatná adresa? Zadejte ji níže znovu",
       "limit": "Limit odkazů: {limit} za {minutes} minut, {daily} denně"
     },
+    "code": {
+      "label": "Nebo zadejte kód z e-mailu",
+      "have": "Mám kód"
+    },
+    "signedOut": {
+      "idle": "Po {minutes} minutách bez aktivity jsme vás odhlásili.",
+      "max": "Odhlásili jsme vás: přihlášení trvá nejvýše {hours} hodin."
+    },
     "workEmail": "Pracovní e-mail",
     "enterLocal": "Vstoupit do místního portálu",
     "sendLink": "Poslat přihlašovací odkaz",
     "localNote": "Místní režim vás přihlásí okamžitě. Existuje jen v místním nasazení.",
-    "mailNote": "Pošleme vám odkaz, který funguje jednou a vyprší po {minutes} minutách. Tuto adresu používáme jen pro váš účet, upozornění a doručovací kódy.",
+    "mailNotes": {
+      "both": "Pošleme vám odkaz a kód",
+      "address": "Vaši adresu používáme jen pro účet, upozornění a doručovací kódy"
+    },
     "legal": "Přihlášením přijímáte {terms}. Co děláme s vašimi údaji, popisuje {privacy}.",
     "legalTerms": "všeobecné obchodní podmínky",
     "legalPrivacy": "prohlášení o ochraně soukromí",
@@ -1570,7 +1583,7 @@
       "aboutTo": "Chystáte se přihlásit jako",
       "switching": "Tento prohlížeč je teď přihlášen jako {current}. Pokračováním ho přepnete na výše uvedený účet.",
       "button": "Přihlásit se",
-      "note": "Odkaz funguje jednou a vyprší {minutes} minut po vyžádání. Nežádali jste o něj? Zavřete tuto stránku: dokud nestisknete tlačítko, nic se nestane."
+      "notAsked": "Nežádali jste o to? Zavřete tuto stránku: dokud nestisknete tlačítko, nic se nestane"
     }
   },
   "confirmAddress": {
@@ -1949,8 +1962,9 @@
     "signIn": {
       "subject": "Váš odkaz pro přihlášení do hackmywebsite.ai",
       "title": "Přihlášení do hackmywebsite.ai",
-      "body": "Přihlaste se tlačítkem níže. Odkaz funguje jednou a vyprší za {minutes} minut.",
-      "ignore": "Nežádali jste o to? Tento e-mail ignorujte. Bez odkazu se nikdo nepřihlásí a žádný účet nevznikne.",
+      "body": "Stiskněte tlačítko, nebo zadejte kód na přihlašovací stránce. Funguje jednou, platí {minutes} minut.",
+      "code": "Přihlašovací kód",
+      "ignore": "Nežádali jste o to? Tento e-mail ignorujte: bez něj se nikdo nepřihlásí. Kód nikomu nesdělujte.",
       "cta": "Přihlásit se"
     },
     "accountDeletionScheduled": {

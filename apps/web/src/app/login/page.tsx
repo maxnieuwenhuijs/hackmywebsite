@@ -2,17 +2,21 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { AuthError } from "next-auth";
-import { auth, signIn, SignInMailError } from "@/auth";
+import { auth, signIn, SignInCodeError, SignInMailError } from "@/auth";
 import { Icon } from "@/components/icon";
 import { Logo } from "@/components/logo";
 import { devFlag } from "@/lib/dev-flags";
 import { SIGN_IN_LIMITS, SIGN_IN_LINK_MINUTES, normalizeAddress } from "@/lib/email-core";
 import { appBaseUrl, emailMode, supportEmail } from "@/lib/email-sender";
-import { BTN_PRIMARY } from "@/lib/ui";
+import { sessionLimits } from "@/lib/session-core";
+import { currentSession } from "@/lib/sessions";
+import { SIGN_IN_CODES_PER_IP, SIGN_IN_CODE_LOCK_MINUTES } from "@/lib/sign-in-code-core";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { LanguagePicker } from "@/components/language-picker";
 import { getT } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
 import { DEFAULT_RETURN_PATH, returnPathFromUrl, safeReturnPath } from "./return-path";
+import { CODE_INPUT } from "./two-factor/frame";
 
 export async function generateMetadata() {
   return { title: (await getT("login"))("metaTitle") };
@@ -35,12 +39,13 @@ function errorCodeFrom(target: unknown): string | null {
 }
 
 /**
- * The address that was typed, kept for the "on its way" notice so a typo is visible.
+ * The address that was typed, kept for the "on its way" notice so a typo is visible, and for the
+ * code from the mail, for as long as that code works.
  * A short-lived cookie for the login page only: the address never goes into the address bar,
  * and it is shown back to the browser that typed it, whether or not an account exists.
  */
 const TYPED_ADDRESS_COOKIE = "hmw_signin_to";
-const TYPED_ADDRESS_SECONDS = 15 * 60;
+const TYPED_ADDRESS_SECONDS = SIGN_IN_LINK_MINUTES * 60;
 
 /** "/login" with the given parameters, keeping the page the visitor asked for. */
 function loginUrl(params: Record<string, string>, next: string | null): string {
@@ -92,6 +97,28 @@ async function loginAction(formData: FormData) {
     return;
   }
   redirect(loginUrl({ error: "config" }, next));
+}
+
+/** The 6-digit code from the mail, for the address that was typed in this browser a moment ago. */
+async function codeAction(formData: FormData) {
+  "use server";
+  const next = safeReturnPath(formData.get("next"));
+  const jar = await cookies();
+  const email = normalizeAddress(jar.get(TYPED_ADDRESS_COOKIE)?.value);
+  if (emailMode() !== "resend" || !email) redirect(loginUrl({ error: "code" }, next));
+
+  let failure: string | null = null;
+  try {
+    const code = String(formData.get("code") ?? "");
+    failure = errorCodeFrom(await signIn("mail-code", { email, code, redirect: false, redirectTo: DEFAULT_RETURN_PATH }));
+  } catch (error) {
+    if (error instanceof SignInCodeError) failure = error.code === "locked" ? "codeLocked" : error.code === "rate" ? "codeRate" : "code";
+    else if (error instanceof AuthError) failure = "signin";
+    else throw error;
+  }
+  if (failure) redirect(loginUrl({ sent: "1", error: failure }, next));
+  jar.set(TYPED_ADDRESS_COOKIE, "", { path: "/login", maxAge: 0 });
+  redirect(next ?? DEFAULT_RETURN_PATH);
 }
 
 /**
@@ -151,11 +178,44 @@ function errorMessage(code: string, t: Translate): string {
       return t("errors.undeliverable", { support: supportEmail() });
     case "Verification":
       return t("errors.verification", { minutes: SIGN_IN_LINK_MINUTES });
+    case "code":
+    case "CredentialsSignin":
+      return t("errors.code");
+    case "codeLocked":
+      return t("errors.codeLocked", { minutes: SIGN_IN_CODE_LOCK_MINUTES });
+    case "codeRate":
+      return t("errors.rate", { minutes: Math.round(SIGN_IN_CODES_PER_IP.windowMs / 60_000) });
     case "AccessDenied":
       return t("errors.accessDenied");
     default:
       return t("errors.default");
   }
+}
+
+/** The sign-in of this browser ended by itself: the line that says why. Null when there is nothing to say. */
+async function endedLine(t: Translate): Promise<string | null> {
+  const past = await currentSession().catch(() => null);
+  if (!past || past.state === "active") return null;
+  const { idleMs, maxMs } = sessionLimits(past.staff);
+  return past.state === "idle"
+    ? t("signedOut.idle", { minutes: Math.round(idleMs / 60_000) })
+    : t("signedOut.max", { hours: Math.round(maxMs / 3_600_000) });
+}
+
+type Line = [icon: string, text: string];
+
+/** Short lines under a form, each with its own icon. */
+function Notes({ lines }: { lines: Line[] }) {
+  return (
+    <ul className="mt-4 grid gap-1.5 text-xs leading-5 text-slate-500">
+      {lines.map(([icon, text]) => (
+        <li key={icon} className="flex items-start gap-2">
+          <Icon name={icon} size={16} className="mt-0.5 shrink-0 text-slate-400" />
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default async function LoginPage({
@@ -175,16 +235,27 @@ export default async function LoginPage({
   const dev = !magic && devFlag("ALLOW_DEV_LOGIN");
   const sent = Boolean(params.sent) || params.type === "email";
   const error = typeof params.error === "string" && params.error ? params.error : null;
-  const typed = sent ? normalizeAddress((await cookies()).get(TYPED_ADDRESS_COOKIE)?.value) : null;
+  const asked = normalizeAddress((await cookies()).get(TYPED_ADDRESS_COOKIE)?.value);
+  const typed = sent ? asked : null;
   const perAddress = SIGN_IN_LIMITS.perAddress;
   const t = await getT("login");
+  // The code from the mail is typed here, in the browser that asked for it.
+  const codeForm = magic && typed !== null;
+  // Only when there is no newer news: a mail that is on its way, or an error.
+  const ended = sent || error ? null : await endedLine(t);
+  const expiry: Line = ["timer", t("sentNotice.expiry", { minutes: SIGN_IN_LINK_MINUTES })];
   // After a link was asked for: one short line per fact, each with its own icon.
-  const sentNotes: [icon: string, text: string][] = [
-    ["timer", t("sentNotice.expiry", { minutes: SIGN_IN_LINK_MINUTES })],
+  const sentNotes: Line[] = [
+    expiry,
     ["search", t("sentNotice.spam")],
-    ...(typed ? ([["edit", t("sentNotice.wrong")]] as [string, string][]) : []),
+    ...(typed ? ([["edit", t("sentNotice.wrong")]] as Line[]) : []),
     ["info", t("sentNotice.limit", { limit: perAddress.limit, minutes: Math.round(perAddress.windowMs / 60_000), daily: SIGN_IN_LIMITS.perAddressDaily.limit })],
   ];
+  // Before that, under the form: what the mail will be.
+  const notes: Line[] = [];
+  if (dev) notes.push(["info", t("localNote")]);
+  else if (!sent) notes.push(["mail", t("mailNotes.both")], expiry, ["shield", t("mailNotes.address")]);
+  if (next) notes.push(["arrow_forward", t("continueNote")]);
 
   return (
     <main className="mx-auto grid min-h-[80vh] max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1fr_420px] lg:items-center">
@@ -247,14 +318,23 @@ export default async function LoginPage({
                 </p>
               </div>
             </div>
-            <ul className="mt-3 grid gap-1.5 border-t border-emerald-200 pt-3 text-[13px] leading-5">
-              {sentNotes.map(([icon, text]) => (
-                <li key={icon} className="flex items-start gap-2">
-                  <Icon name={icon} size={16} className="mt-0.5 shrink-0 text-emerald-600" />
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
+            {/* With an error there is something more important to read. */}
+            {error ? null : (
+              <ul className="mt-3 grid gap-1.5 border-t border-emerald-200 pt-3 text-[13px] leading-5">
+                {sentNotes.map(([icon, text]) => (
+                  <li key={icon} className="flex items-start gap-2">
+                    <Icon name={icon} size={16} className="mt-0.5 shrink-0 text-emerald-600" />
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ) : null}
+        {ended ? (
+          <div role="status" className="mt-5 flex gap-3 rounded-[2px] border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <Icon name="timer_off" size={18} className="shrink-0 text-amber-600" />
+            <p>{ended}</p>
           </div>
         ) : null}
         {error ? (
@@ -262,6 +342,30 @@ export default async function LoginPage({
             <Icon name="error" size={18} />
             <p>{errorMessage(error, t)}</p>
           </div>
+        ) : null}
+        {codeForm ? (
+          <form action={codeAction} className="mt-6 border-b border-slate-100 pb-6" data-sign-in-code>
+            {next ? <input type="hidden" name="next" value={next} /> : null}
+            <label className="text-xs font-medium text-slate-700" htmlFor="code">
+              {t("code.label")}
+            </label>
+            <input
+              id="code"
+              name="code"
+              required
+              autoFocus
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9 ]{6,7}"
+              maxLength={7}
+              placeholder="123456"
+              className={CODE_INPUT}
+            />
+            <button type="submit" className={`${BTN_PRIMARY} mt-4 w-full px-4 py-3 text-sm`}>
+              {t("signIn")}
+              <Icon name="arrow_forward" size={18} />
+            </button>
+          </form>
         ) : null}
         <form action={loginAction} className="mt-6">
           {next ? <input type="hidden" name="next" value={next} /> : null}
@@ -280,22 +384,20 @@ export default async function LoginPage({
           />
           <button
             type="submit"
-            className={`${BTN_PRIMARY} mt-4 w-full px-4 py-3 text-sm`}
+            className={`${codeForm ? BTN_SECONDARY : BTN_PRIMARY} mt-4 w-full px-4 py-3 text-sm`}
           >
             {dev ? t("enterLocal") : t("sendLink")}
             <Icon name="arrow_forward" size={18} />
           </button>
         </form>
-        {/* Once the link is on its way the notice above says all of this already. */}
-        {dev || !sent ? (
-          <p className="mt-4 text-xs leading-5 text-slate-500">
-            {dev
-              ? t("localNote")
-              : t("mailNote", { minutes: SIGN_IN_LINK_MINUTES })}
-          </p>
+        {magic && !sent && asked ? (
+          <Link className="mt-3 inline-flex items-center gap-1.5 text-sm text-blue-700 hover:underline" href={loginUrl({ sent: "1" }, next)}>
+            <Icon name="password" size={16} />
+            {t("code.have")}
+          </Link>
         ) : null}
-        {next ? <p className="mt-2 text-xs leading-5 text-slate-500">{t("continueNote")}</p> : null}
-        <p className="mt-2 text-xs leading-5 text-slate-500" data-legal-line>
+        {notes.length ? <Notes lines={notes} /> : null}
+        <p className="mt-3 text-xs leading-5 text-slate-500" data-legal-line>
           {legalLine(t)}
         </p>
         <div className="mt-6 flex gap-4 border-t border-slate-100 pt-5 text-sm">

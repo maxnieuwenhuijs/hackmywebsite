@@ -1532,6 +1532,8 @@
       "send": "Nous n’avons pas pu envoyer l’e-mail de connexion pour le moment. Réessayez dans une minute.",
       "undeliverable": "Nous n’envoyons pas d’e-mails à cette adresse : des e-mails précédents ont été rejetés ou signalés comme indésirables, aucun lien n’a donc été envoyé. Écrivez à {support} depuis cette boîte et nous examinerons la situation. Se connecter avec une autre adresse ouvre un compte distinct et vide.",
       "verification": "Ce lien de connexion n’est plus valable. Un lien fonctionne une seule fois et expire après {minutes} minutes. Demandez-en un nouveau ci-dessous.",
+      "code": "Ce code est erroné ou n’est plus valable. Consultez l’e-mail le plus récent ou demandez-en un nouveau ci-dessous.",
+      "codeLocked": "Trop de codes erronés. Utilisez le lien de l’e-mail ou attendez {minutes} minutes.",
       "accessDenied": "Ce compte ne peut pas se connecter.",
       "default": "La connexion n’a pas fonctionné. Réessayez."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Mauvaise adresse ? Saisissez-la à nouveau ci-dessous",
       "limit": "Au maximum {limit} liens par {minutes} minutes, {daily} par jour"
     },
+    "code": {
+      "label": "Ou saisissez le code reçu par e-mail",
+      "have": "J’ai un code"
+    },
+    "signedOut": {
+      "idle": "Votre session a pris fin après {minutes} minutes sans activité.",
+      "max": "Votre session a pris fin : elle dure {hours} heures au maximum."
+    },
     "workEmail": "E-mail professionnel",
     "enterLocal": "Entrer dans le portail local",
     "sendLink": "Envoyer le lien magique",
     "localNote": "Le mode local vous connecte immédiatement. Il n’existe que sur un déploiement local.",
-    "mailNote": "Nous vous envoyons un lien qui fonctionne une seule fois et expire après {minutes} minutes. Nous utilisons cette adresse uniquement pour votre compte, les notifications et les codes de remise.",
+    "mailNotes": {
+      "both": "Nous vous envoyons un lien et un code",
+      "address": "Votre adresse sert uniquement à votre compte, aux notifications et aux codes de remise"
+    },
     "legal": "En vous connectant, vous acceptez les {terms}. La {privacy} explique ce que nous faisons de vos données.",
     "legalTerms": "conditions générales",
     "legalPrivacy": "déclaration de confidentialité",
@@ -1570,7 +1583,7 @@
       "aboutTo": "Vous allez vous connecter en tant que",
       "switching": "Ce navigateur est actuellement connecté en tant que {current}. Continuer le fera passer au compte ci-dessus.",
       "button": "Se connecter",
-      "note": "Le lien fonctionne une seule fois et expire {minutes} minutes après la demande. Vous ne l’avez pas demandé ? Fermez cette page : rien ne se passe tant que le bouton n’est pas cliqué."
+      "notAsked": "Vous n’avez rien demandé ? Fermez cette page : rien ne se passe tant que le bouton n’est pas cliqué"
     }
   },
   "confirmAddress": {
@@ -1949,8 +1962,9 @@
     "signIn": {
       "subject": "Votre lien de connexion à hackmywebsite.ai",
       "title": "Connexion à hackmywebsite.ai",
-      "body": "Utilisez le bouton ci-dessous pour vous connecter. Le lien fonctionne une fois et expire dans {minutes} minutes.",
-      "ignore": "Vous n’avez rien demandé ? Ignorez cet e-mail. Sans le lien, personne n’entre et aucun compte n’est créé.",
+      "body": "Cliquez sur le bouton ou saisissez le code sur la page de connexion. Utilisable une fois, valable {minutes} minutes.",
+      "code": "Code de connexion",
+      "ignore": "Vous n’avez rien demandé ? Ignorez cet e-mail : sans lui, personne n’entre. Ne partagez jamais le code.",
       "cta": "Se connecter"
     },
     "accountDeletionScheduled": {

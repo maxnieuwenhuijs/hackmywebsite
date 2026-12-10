@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/authz";
 import { devFlag, ignoredDevFlags, type DevFlag } from "@/lib/dev-flags";
 import { AdminShell } from "@/components/admin/shell";
+import { SessionWatch } from "@/components/session-watch";
 import { ClientMessages } from "@/i18n/client-messages";
 import { getT } from "@/i18n/server";
 
@@ -40,6 +41,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         devFlags={SWITCHES.filter((name) => devFlag(name))}
         ignoredFlags={ignoredDevFlags()}
       >
+        {/* The local dev admin has no session that could end. */}
+        {admin.dev ? null : <SessionWatch />}
         {children}
       </AdminShell>
     </ClientMessages>

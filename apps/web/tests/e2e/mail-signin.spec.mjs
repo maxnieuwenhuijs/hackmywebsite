@@ -8,7 +8,7 @@ import { TEST } from "../support/env.mjs";
 import { createCustomer, uniqueEmail } from "../support/factories.mjs";
 import { Client } from "../support/http.mjs";
 import { waitForMail } from "../support/mail.mjs";
-import { ownNetworkAddress, signInLinkFrom } from "../support/mail-area.mjs";
+import { ownNetworkAddress, signInCodeFrom, signInLinkFrom, wrongSignInCode } from "../support/mail-area.mjs";
 
 test.afterAll(async () => {
   await disconnect();
@@ -49,7 +49,7 @@ test("the login page mails a link and says how long it lasts", async ({ page }) 
   // The test stack keeps the local shortcut switched on for other suites. The page must not pretend to use it.
   await expect(page.getByText("local mode")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Enter local portal" })).toHaveCount(0);
-  await expect(page.getByText("We mail you a link that works once and expires after 30 minutes.")).toBeVisible();
+  await expect(page.getByText("We mail you a link and a code")).toBeVisible();
 
   const email = uniqueEmail("browser");
   const since = Date.now();
@@ -92,6 +92,92 @@ test("the confirmation page names the account, and a scanner that fetched the li
   // Opening the link again, already signed in as that account, just goes to the dashboard.
   await page.goto(link);
   await expect(page).toHaveURL(/\/dashboard$/);
+});
+
+test("the code from the mail signs in on the login page, without opening the link", async ({ page }) => {
+  const errors = trackPageErrors(page);
+  const email = uniqueEmail("browser");
+  await page.goto("/login");
+  await expect(page.getByLabel("Or type the code from the mail")).toHaveCount(0);
+  const since = Date.now();
+  await page.getByLabel("Work email").fill(email);
+  await page.getByRole("button", { name: "Send magic link" }).click(SUBMIT);
+
+  // The field is there at once, ready to type in, and a phone offers its digits and the code from a message.
+  const field = page.getByLabel("Or type the code from the mail");
+  await expect(field).toBeFocused();
+  await expect(field).toHaveAttribute("autocomplete", "one-time-code");
+  await expect(field).toHaveAttribute("inputmode", "numeric");
+  const code = signInCodeFrom(await waitForMail({ to: email, since }));
+
+  // Somebody reads their mail first and comes back to the login page: the field is one click away.
+  await page.goto("/login");
+  await page.getByRole("link", { name: "I have a code" }).click();
+  await expect(page).toHaveURL(/\/login\?sent=1$/);
+
+  await field.fill(wrongSignInCode(code));
+  await field.press("Enter");
+  await expect(page).toHaveURL(/\/login\?sent=1&error=code$/, SUBMIT);
+  await expect(page.getByText("That code is wrong or no longer valid. Check the newest mail, or ask for a new one below.")).toBeVisible();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue("");
+
+  await field.fill(code);
+  await page.getByRole("button", { name: "Sign in" }).click(SUBMIT);
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Welcome back");
+  // The address that was typed is not needed any more.
+  expect((await page.context().cookies()).map((cookie) => cookie.name)).not.toContain("hmw_signin_to");
+  expect(errors).toEqual([]);
+});
+
+test("a page left open goes to the login page by itself, says why, and comes back after signing in", async ({ page }) => {
+  const { user } = await createCustomer({ email: uniqueEmail("browser") });
+  await signIn(page.context(), user.email);
+  const sessions = { where: { userId: user.id } };
+  await page.goto("/wallet");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+  // Five seconds of the 60 minutes are left. The page looks again when somebody comes back to it, and does not
+  // need a click after that. It asks how long is left, which is no activity by itself.
+  const seen = new Date(Date.now() - 60 * 60_000 + 5_000);
+  await prisma.session.updateMany({ ...sessions, data: { lastSeenAt: seen } });
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(page).toHaveURL(/\/login\?next=%2Fwallet$/, SUBMIT);
+  await expect(page.getByRole("status")).toContainText("You were signed out after 60 minutes without activity.");
+  expect((await prisma.session.findFirst(sessions)).lastSeenAt.getTime()).toBe(seen.getTime());
+
+  const since = Date.now();
+  await page.getByLabel("Work email").fill(user.email);
+  await page.getByRole("button", { name: "Send magic link" }).click(SUBMIT);
+  await expect(page.getByText("You were signed out")).toHaveCount(0);
+  await page.getByLabel("Or type the code from the mail").fill(signInCodeFrom(await waitForMail({ to: user.email, since })));
+  await page.getByRole("button", { name: "Sign in" }).click(SUBMIT);
+  await expect(page).toHaveURL(/\/wallet$/);
+});
+
+test("somebody who types or scrolls on one page is not signed out", async ({ page }) => {
+  const { user } = await createCustomer({ email: uniqueEmail("browser") });
+  await signIn(page.context(), user.email);
+  await page.clock.install();
+  await page.goto("/wallet");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const where = { userId: user.id };
+  const lastSeen = async () => (await prisma.session.findFirst({ where })).lastSeenAt.getTime();
+  const longAgo = async () => prisma.session.updateMany({ where, data: { lastSeenAt: new Date(Date.now() - 50 * 60_000) } });
+
+  // Within a minute of opening the page there is nothing to report.
+  await longAgo();
+  await page.mouse.wheel(0, 200);
+  await page.waitForTimeout(1_000);
+  expect(await lastSeen()).toBeLessThan(Date.now() - 49 * 60_000);
+
+  for (const act of [() => page.mouse.wheel(0, 200), () => page.keyboard.press("Tab")]) {
+    await longAgo();
+    await page.clock.fastForward(61_000);
+    await act();
+    await expect.poll(lastSeen).toBeGreaterThan(Date.now() - 60_000);
+  }
 });
 
 test("a used link is explained and a new one can be requested from the same page", async ({ page, browser }) => {

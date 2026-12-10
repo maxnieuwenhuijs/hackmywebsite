@@ -1532,6 +1532,8 @@
       "send": "Non siamo riusciti a inviare l’email di accesso. Riprova tra un minuto.",
       "undeliverable": "Non inviamo email a questo indirizzo: email precedenti sono state respinte o segnalate come indesiderate, quindi non è stato inviato alcun link. Scrivi a {support} da quella casella e verifichiamo. Accedere con un altro indirizzo apre un account separato e vuoto.",
       "verification": "Quel link di accesso non è più valido. Un link funziona una sola volta e scade dopo {minutes} minuti. Richiedine uno nuovo qui sotto.",
+      "code": "Il codice è errato o non è più valido. Controlla l’email più recente o richiedine uno nuovo qui sotto.",
+      "codeLocked": "Troppi codici errati. Usa il link nell’email o attendi {minutes} minuti.",
       "accessDenied": "Questo account non può accedere.",
       "default": "L’accesso non è riuscito. Riprova."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Indirizzo sbagliato? Inseriscilo di nuovo qui sotto",
       "limit": "Al massimo {limit} link ogni {minutes} minuti, {daily} al giorno"
     },
+    "code": {
+      "label": "Oppure inserisci il codice dell’email",
+      "have": "Ho un codice"
+    },
+    "signedOut": {
+      "idle": "Sessione chiusa dopo {minutes} minuti senza attività.",
+      "max": "Sessione chiusa: dura al massimo {hours} ore."
+    },
     "workEmail": "Email di lavoro",
     "enterLocal": "Entra nel portale locale",
     "sendLink": "Invia magic link",
     "localNote": "La modalità locale ti fa accedere subito. Esiste solo in un’installazione locale.",
-    "mailNote": "Ti inviamo un link che funziona una sola volta e scade dopo {minutes} minuti. Usiamo questo indirizzo solo per il tuo account, le notifiche e i codici di consegna.",
+    "mailNotes": {
+      "both": "Ti inviamo un link e un codice",
+      "address": "Usiamo il tuo indirizzo solo per l’account, le notifiche e i codici di consegna"
+    },
     "legal": "Accedendo accetti le {terms}. L’{privacy} spiega cosa facciamo con i tuoi dati.",
     "legalTerms": "condizioni generali",
     "legalPrivacy": "informativa sulla privacy",
@@ -1570,7 +1583,7 @@
       "aboutTo": "Stai per accedere come",
       "switching": "Questo browser è attualmente connesso come {current}. Continuando passerai all’account qui sopra.",
       "button": "Accedi",
-      "note": "Il link funziona una sola volta e scade {minutes} minuti dopo la richiesta. Non l’hai richiesto tu? Chiudi questa pagina: non succede nulla finché non premi il pulsante."
+      "notAsked": "Non l’hai richiesto tu? Chiudi questa pagina: non succede nulla finché non premi il pulsante"
     }
   },
   "confirmAddress": {
@@ -1949,8 +1962,9 @@
     "signIn": {
       "subject": "Il tuo link di accesso a hackmywebsite.ai",
       "title": "Accedi a hackmywebsite.ai",
-      "body": "Usa il pulsante qui sotto per accedere. Il link funziona una sola volta e scade tra {minutes} minuti.",
-      "ignore": "Non l’hai richiesto? Ignora questa email. Senza il link nessuno entra e non viene creato alcun account.",
+      "body": "Premi il pulsante o inserisci il codice nella pagina di accesso. Funziona una volta, valido {minutes} minuti.",
+      "code": "Codice di accesso",
+      "ignore": "Non l’hai richiesto? Ignora questa email: senza, nessuno entra. Non condividere mai il codice.",
       "cta": "Accedi"
     },
     "accountDeletionScheduled": {

@@ -64,6 +64,21 @@ export async function requestSignInLink(client, email) {
   return client.submitActionForm("/login", 'name="email"', { email });
 }
 
+/** The six digits in the sign-in mail, to type on the login page instead of opening the link. Null when there are none. */
+export function signInCodeFrom(message) {
+  return /^Sign-in code: (\d{6})$/m.exec(message.text || "")?.[1] ?? null;
+}
+
+/** Six digits that are not `code`. Another `offset` gives another wrong code. */
+export function wrongSignInCode(code, offset = 1) {
+  return String((Number(code) + offset) % 1_000_000).padStart(6, "0");
+}
+
+/** Type a code on the login page, in the browser that asked for the mail. Returns { status, location, response }. */
+export async function enterSignInCode(client, code, page = "/login?sent=1") {
+  return client.submitActionForm(page, "data-sign-in-code", { code });
+}
+
 /** The link in the sign-in mail. It opens a confirmation page, not the session itself. */
 export function signInLinkFrom(message) {
   return linkFrom(message, /https?:\/\/[^\s"<]+\/login\/confirm\?[^\s"<]+/);

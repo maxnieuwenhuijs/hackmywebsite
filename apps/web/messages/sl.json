@@ -1532,6 +1532,8 @@
       "send": "E-pošte za prijavo trenutno nismo mogli poslati. Poskusite znova čez minuto.",
       "undeliverable": "Na ta naslov ne pošiljamo e-pošte: prejšnja sporočila so se vrnila ali so bila označena kot neželena, zato povezava ni bila poslana. Pišite na {support} iz tega poštnega predala in bomo preverili. Prijava z drugim naslovom odpre ločen, prazen račun.",
       "verification": "Ta povezava za prijavo ni več veljavna. Povezava deluje enkrat in poteče po {minutes} minutah. Spodaj zahtevajte novo.",
+      "code": "Koda je napačna ali ne velja več. Poglejte najnovejše sporočilo ali spodaj zahtevajte novo.",
+      "codeLocked": "Preveč napačnih kod. Uporabite povezavo v sporočilu ali počakajte {minutes} minut.",
       "accessDenied": "S tem računom se ni mogoče prijaviti.",
       "default": "Prijava ni uspela. Poskusite znova."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Napačen naslov? Spodaj ga vnesite znova",
       "limit": "Omejitev povezav: {limit} na {minutes} minut, {daily} na dan"
     },
+    "code": {
+      "label": "Ali vnesite kodo iz sporočila",
+      "have": "Imam kodo"
+    },
+    "signedOut": {
+      "idle": "Po {minutes} minutah brez dejavnosti smo vas odjavili.",
+      "max": "Odjavili smo vas: prijava traja največ {hours} ur."
+    },
     "workEmail": "Službeni e-poštni naslov",
     "enterLocal": "Vstop v lokalni portal",
     "sendLink": "Pošlji čarobno povezavo",
     "localNote": "Lokalni način vas prijavi takoj. Obstaja samo pri lokalni namestitvi.",
-    "mailNote": "Pošljemo vam povezavo, ki deluje enkrat in poteče po {minutes} minutah. Ta naslov uporabljamo samo za vaš račun, obvestila in kode za dostavo.",
+    "mailNotes": {
+      "both": "Pošljemo vam povezavo in kodo",
+      "address": "Vaš naslov uporabljamo samo za račun, obvestila in kode za dostavo"
+    },
     "legal": "S prijavo sprejemate {terms}. Kaj počnemo z vašimi podatki, pojasnjuje {privacy}.",
     "legalTerms": "splošne pogoje",
     "legalPrivacy": "izjava o zasebnosti",
@@ -1570,7 +1583,7 @@
       "aboutTo": "Prijavili se boste kot",
       "switching": "Ta brskalnik je trenutno prijavljen kot {current}. Z nadaljevanjem preklopite na zgornji račun.",
       "button": "Prijava",
-      "note": "Povezava deluje enkrat in poteče {minutes} minut po zahtevi. Je niste zahtevali? Zaprite to stran: dokler ne pritisnete gumba, se nič ne zgodi."
+      "notAsked": "Tega niste zahtevali? Zaprite to stran: dokler ne pritisnete gumba, se nič ne zgodi"
     }
   },
   "confirmAddress": {
@@ -1949,8 +1962,9 @@
     "signIn": {
       "subject": "Vaša povezava za prijavo v hackmywebsite.ai",
       "title": "Prijava v hackmywebsite.ai",
-      "body": "Za prijavo uporabite spodnji gumb. Povezava deluje enkrat in poteče čez {minutes} minut.",
-      "ignore": "Tega niste zahtevali? Prezrite to sporočilo. Brez povezave nihče ne vstopi in noben račun ni ustvarjen.",
+      "body": "Pritisnite gumb ali vnesite kodo na strani za prijavo. Deluje enkrat, velja {minutes} minut.",
+      "code": "Koda za prijavo",
+      "ignore": "Tega niste zahtevali? Prezrite to sporočilo: brez njega nihče ne vstopi. Kode nikomur ne zaupajte.",
       "cta": "Prijava"
     },
     "accountDeletionScheduled": {

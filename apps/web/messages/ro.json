@@ -1532,6 +1532,8 @@
       "send": "Nu am putut trimite e-mailul de autentificare acum. Încercați din nou peste un minut.",
       "undeliverable": "Nu trimitem e-mailuri la această adresă: e-mailurile anterioare au fost respinse sau raportate ca nedorite, deci nu s-a trimis niciun link. Scrieți la {support} de pe acea adresă și investigăm. Autentificarea cu altă adresă deschide un cont separat, gol.",
       "verification": "Acest link de autentificare nu mai este valabil. Un link funcționează o singură dată și expiră după {minutes} minute. Cereți unul nou mai jos.",
+      "code": "Codul este greșit sau nu mai este valabil. Verificați cel mai recent e-mail sau cereți unul nou mai jos.",
+      "codeLocked": "Prea multe coduri greșite. Folosiți linkul din e-mail sau așteptați {minutes} minute.",
       "accessDenied": "Acest cont nu se poate autentifica.",
       "default": "Autentificarea nu a reușit. Încercați din nou."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Adresă greșită? Introduceți-o din nou mai jos",
       "limit": "Cel mult {limit} linkuri la {minutes} minute, {daily} pe zi"
     },
+    "code": {
+      "label": "Sau introduceți codul din e-mail",
+      "have": "Am un cod"
+    },
+    "signedOut": {
+      "idle": "Sesiunea s-a încheiat după {minutes} de minute fără activitate.",
+      "max": "Sesiunea s-a încheiat: durează cel mult {hours, plural, one {# oră} few {# ore} other {# de ore}}."
+    },
     "workEmail": "E-mail de serviciu",
     "enterLocal": "Intrați în portalul local",
     "sendLink": "Trimiteți linkul magic",
     "localNote": "Modul local vă autentifică imediat. Există doar într-o instalare locală.",
-    "mailNote": "Vă trimitem prin e-mail un link care funcționează o singură dată și expiră după {minutes} minute. Folosim această adresă doar pentru cont, notificări și coduri de livrare.",
+    "mailNotes": {
+      "both": "Vă trimitem un link și un cod",
+      "address": "Folosim adresa dvs. doar pentru cont, notificări și coduri de livrare"
+    },
     "legal": "Prin autentificare acceptați {terms}. Ce facem cu datele dumneavoastră este explicat în {privacy}.",
     "legalTerms": "termenii și condițiile generale",
     "legalPrivacy": "declarația de confidențialitate",
@@ -1570,7 +1583,7 @@
       "aboutTo": "Urmează să vă autentificați ca",
       "switching": "Acest browser este acum autentificat ca {current}. Dacă continuați, trece la contul de mai sus.",
       "button": "Autentificare",
-      "note": "Linkul funcționează o singură dată și expiră la {minutes} minute după ce a fost cerut. Nu l-ați cerut? Închideți această pagină: nu se întâmplă nimic până nu apăsați butonul."
+      "notAsked": "Nu ați cerut asta? Închideți această pagină: nu se întâmplă nimic până nu apăsați butonul"
     }
   },
   "confirmAddress": {
@@ -1949,8 +1962,9 @@
     "signIn": {
       "subject": "Linkul dvs. de autentificare pentru hackmywebsite.ai",
       "title": "Autentificați-vă în hackmywebsite.ai",
-      "body": "Folosiți butonul de mai jos pentru a vă autentifica. Linkul funcționează o singură dată și expiră în {minutes} minute.",
-      "ignore": "Nu ați cerut asta? Ignorați acest e-mail. Fără link nu intră nimeni și nu se creează niciun cont.",
+      "body": "Apăsați butonul sau introduceți codul pe pagina de autentificare. Funcționează o dată, valabil {minutes} de minute.",
+      "code": "Cod de autentificare",
+      "ignore": "Nu ați cerut asta? Ignorați acest e-mail: fără el nu intră nimeni. Nu dați nimănui codul.",
       "cta": "Autentificare"
     },
     "accountDeletionScheduled": {

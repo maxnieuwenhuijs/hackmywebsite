@@ -1532,6 +1532,8 @@
       "send": "Šiuo metu nepavyko išsiųsti prisijungimo laiško. Bandykite po minutės.",
       "undeliverable": "Šiuo adresu laiškų nesiunčiame: ankstesni laiškai buvo atmesti arba pažymėti kaip nepageidaujami, todėl nuoroda neišsiųsta. Parašykite {support} iš tos pašto dėžutės ir mes tai išsiaiškinsime. Prisijungus kitu adresu sukuriama atskira, tuščia paskyra.",
       "verification": "Ši prisijungimo nuoroda nebegalioja. Nuoroda veikia vieną kartą ir nustoja galioti po {minutes} min. Paprašykite naujos žemiau.",
+      "code": "Kodas neteisingas arba nebegalioja. Pažiūrėkite naujausią laišką arba paprašykite naujo žemiau.",
+      "codeLocked": "Per daug neteisingų kodų. Naudokite nuorodą laiške arba palaukite {minutes} min.",
       "accessDenied": "Ši paskyra negali prisijungti.",
       "default": "Prisijungti nepavyko. Bandykite dar kartą."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Neteisingas adresas? Įveskite jį iš naujo žemiau",
       "limit": "Nuorodų riba: {limit} per {minutes} min., {daily} per dieną"
     },
+    "code": {
+      "label": "Arba įveskite kodą iš laiško",
+      "have": "Turiu kodą"
+    },
+    "signedOut": {
+      "idle": "Atjungėme jus po {minutes} min. neveiklumo.",
+      "max": "Atjungėme jus: prisijungimas galioja ne ilgiau kaip {hours} val."
+    },
     "workEmail": "Darbo el. paštas",
     "enterLocal": "Įeiti į vietinį portalą",
     "sendLink": "Siųsti stebuklingą nuorodą",
     "localNote": "Vietiniame režime prisijungiate iš karto. Jis egzistuoja tik vietiniame diegime.",
-    "mailNote": "Atsiunčiame nuorodą, kuri veikia vieną kartą ir nustoja galioti po {minutes} min. Šį adresą naudojame tik jūsų paskyrai, pranešimams ir pristatymo kodams.",
+    "mailNotes": {
+      "both": "Atsiųsime nuorodą ir kodą",
+      "address": "Jūsų adresą naudojame tik paskyrai, pranešimams ir pristatymo kodams"
+    },
     "legal": "Prisijungdami sutinkate su {terms}. Ką darome su jūsų duomenimis, paaiškina {privacy}.",
     "legalTerms": "bendrosiomis sąlygomis",
     "legalPrivacy": "privatumo pareiškimas",
@@ -1570,7 +1583,7 @@
       "aboutTo": "Ketinate prisijungti kaip",
       "switching": "Šioje naršyklėje šiuo metu prisijungta kaip {current}. Tęsdami persijungsite į aukščiau nurodytą paskyrą.",
       "button": "Prisijungti",
-      "note": "Nuoroda veikia vieną kartą ir nustoja galioti praėjus {minutes} min. nuo jos užklausos. To neprašėte? Uždarykite šį puslapį: niekas neįvyks, kol nepaspausite mygtuko."
+      "notAsked": "Neprašėte? Uždarykite šį puslapį: niekas neįvyks, kol nepaspausite mygtuko"
     }
   },
   "confirmAddress": {
@@ -1949,8 +1962,9 @@
     "signIn": {
       "subject": "Jūsų prisijungimo nuoroda į hackmywebsite.ai",
       "title": "Prisijunkite prie hackmywebsite.ai",
-      "body": "Prisijunkite paspaudę žemiau esantį mygtuką. Nuoroda veikia vieną kartą ir galioja {minutes} min.",
-      "ignore": "Neprašėte? Nekreipkite dėmesio į šį laišką. Be nuorodos niekas neprisijungs ir paskyra nebus sukurta.",
+      "body": "Paspauskite mygtuką arba įveskite kodą prisijungimo puslapyje. Veikia vieną kartą, galioja {minutes} min.",
+      "code": "Prisijungimo kodas",
+      "ignore": "Neprašėte? Nekreipkite dėmesio į šį laišką: be jo niekas neprisijungs. Niekam nesakykite kodo.",
       "cta": "Prisijungti"
     },
     "accountDeletionScheduled": {

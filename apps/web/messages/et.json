@@ -1532,6 +1532,8 @@
       "send": "Me ei saanud sisselogimiskirja praegu saata. Proovige minuti pärast uuesti.",
       "undeliverable": "Me ei saada sellele aadressile kirju: varasemad kirjad tulid tagasi või märgiti soovimatuks, seega linki ei saadetud. Kirjutage sellest postkastist aadressile {support} ja me uurime asja. Teise aadressiga sisselogimine avab eraldi, tühja konto.",
       "verification": "See sisselogimislink ei kehti enam. Link töötab üks kord ja aegub {minutes} minuti pärast. Küsige allpool uus.",
+      "code": "Kood on vale või ei kehti enam. Vaadake uusimat kirja või küsige allpool uus.",
+      "codeLocked": "Liiga palju valesid koode. Kasutage kirjas olevat linki või oodake {minutes} minutit.",
       "accessDenied": "Selle kontoga ei saa sisse logida.",
       "default": "Sisselogimine ei õnnestunud. Proovige uuesti."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Vale aadress? Sisestage see allpool uuesti",
       "limit": "Kuni {limit} linki {minutes} minuti kohta, {daily} päevas"
     },
+    "code": {
+      "label": "Või sisestage kirjas olev kood",
+      "have": "Mul on kood"
+    },
+    "signedOut": {
+      "idle": "Teid logiti välja pärast {minutes} minutit tegevusetust.",
+      "max": "Teid logiti välja: sisselogimine kehtib kuni {hours} tundi."
+    },
     "workEmail": "Töö e-post",
     "enterLocal": "Sisene kohalikku portaali",
     "sendLink": "Saada võlulink",
     "localNote": "Kohalik režiim logib teid kohe sisse. See on olemas ainult kohalikus paigalduses.",
-    "mailNote": "Saadame teile lingi, mis töötab üks kord ja aegub {minutes} minuti pärast. Kasutame seda aadressi ainult teie konto, teadete ja üleandmiskoodide jaoks.",
+    "mailNotes": {
+      "both": "Saadame teile lingi ja koodi",
+      "address": "Kasutame teie aadressi ainult konto, teadete ja üleandmiskoodide jaoks"
+    },
     "legal": "Sisse logides nõustute {terms}. Mida me teie andmetega teeme, selgitab {privacy}.",
     "legalTerms": "üldtingimustega",
     "legalPrivacy": "privaatsusavaldus",
@@ -1570,7 +1583,7 @@
       "aboutTo": "Olete sisse logimas kasutajana",
       "switching": "See brauser on praegu sisse logitud kasutajana {current}. Jätkamine vahetab selle ülaltoodud kontole.",
       "button": "Logi sisse",
-      "note": "Link töötab üks kord ja aegub {minutes} minutit pärast selle küsimist. Te ei küsinud seda? Sulgege see leht: midagi ei juhtu enne nupule vajutamist."
+      "notAsked": "Te ei küsinud seda? Sulgege see leht: midagi ei juhtu enne nupule vajutamist"
     }
   },
   "confirmAddress": {
@@ -1949,8 +1962,9 @@
     "signIn": {
       "subject": "Teie sisselogimislink hackmywebsite.ai jaoks",
       "title": "Logige sisse hackmywebsite.ai-sse",
-      "body": "Sisselogimiseks kasutage allolevat nuppu. Link töötab ühe korra ja aegub {minutes} minuti pärast.",
-      "ignore": "Te ei küsinud seda? Jätke see kiri tähelepanuta. Ilma lingita ei pääse keegi sisse ja kontot ei looda.",
+      "body": "Vajutage nuppu või sisestage kood sisselogimislehel. Töötab ühe korra, kehtib {minutes} minutit.",
+      "code": "Sisselogimiskood",
+      "ignore": "Te ei küsinud seda? Jätke see kiri tähelepanuta: ilma selleta ei pääse keegi sisse. Ärge jagage koodi kellegagi.",
       "cta": "Logi sisse"
     },
     "accountDeletionScheduled": {

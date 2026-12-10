@@ -1532,6 +1532,8 @@
       "send": "Nie udało nam się teraz wysłać wiadomości z linkiem. Spróbuj ponownie za minutę.",
       "undeliverable": "Nie wysyłamy wiadomości na ten adres: wcześniejsze wiadomości zostały odrzucone lub zgłoszone jako niechciane, więc link nie został wysłany. Napisz do {support} z tej skrzynki, a przyjrzymy się sprawie. Zalogowanie się innym adresem otworzy osobne, puste konto.",
       "verification": "Ten link do logowania jest już nieważny. Link działa raz i wygasa po {minutes} min. Poproś poniżej o nowy.",
+      "code": "Kod jest błędny lub już nieważny. Sprawdź najnowszą wiadomość albo poproś poniżej o nowy.",
+      "codeLocked": "Zbyt wiele błędnych kodów. Użyj linku z wiadomości albo odczekaj {minutes} min.",
       "accessDenied": "To konto nie może się zalogować.",
       "default": "Logowanie się nie powiodło. Spróbuj ponownie."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Zły adres? Wpisz go ponownie poniżej",
       "limit": "Limit linków: {limit} na {minutes} min, {daily} dziennie"
     },
+    "code": {
+      "label": "Albo wpisz kod z wiadomości",
+      "have": "Mam kod"
+    },
+    "signedOut": {
+      "idle": "Wylogowano po {minutes} min bez aktywności.",
+      "max": "Wylogowano: logowanie jest ważne najwyżej {hours} godz."
+    },
     "workEmail": "Służbowy e-mail",
     "enterLocal": "Wejdź do lokalnego portalu",
     "sendLink": "Wyślij magiczny link",
     "localNote": "Tryb lokalny loguje Cię od razu. Istnieje tylko we wdrożeniu lokalnym.",
-    "mailNote": "Wyślemy Ci link, który działa raz i wygasa po {minutes} min. Używamy tego adresu wyłącznie do konta, powiadomień i kodów dostarczenia.",
+    "mailNotes": {
+      "both": "Wyślemy Ci link i kod",
+      "address": "Twojego adresu używamy wyłącznie do konta, powiadomień i kodów dostarczenia"
+    },
     "legal": "Logując się, akceptujesz {terms}. To, co robimy z Twoimi danymi, opisuje {privacy}.",
     "legalTerms": "ogólne warunki",
     "legalPrivacy": "oświadczenie o ochronie prywatności",
@@ -1570,7 +1583,7 @@
       "aboutTo": "Zamierzasz zalogować się jako",
       "switching": "Ta przeglądarka jest teraz zalogowana jako {current}. Kontynuowanie przełączy ją na powyższe konto.",
       "button": "Zaloguj się",
-      "note": "Link działa raz i wygasa {minutes} min po wysłaniu prośby. Nie prosiłeś o niego? Zamknij tę stronę: nic się nie stanie, dopóki nie naciśniesz przycisku."
+      "notAsked": "To nie Twoja prośba? Zamknij tę stronę: nic się nie stanie, dopóki nie naciśniesz przycisku"
     }
   },
   "confirmAddress": {
@@ -1949,8 +1962,9 @@
     "signIn": {
       "subject": "Twój link do logowania w hackmywebsite.ai",
       "title": "Zaloguj się do hackmywebsite.ai",
-      "body": "Użyj przycisku poniżej, aby się zalogować. Link działa jeden raz i wygasa za {minutes} minut.",
-      "ignore": "To nie Twoja prośba? Zignoruj tę wiadomość. Bez linku nikt nie wejdzie i nie powstanie żadne konto.",
+      "body": "Naciśnij przycisk albo wpisz kod na stronie logowania. Działa raz, ważny przez {minutes} min.",
+      "code": "Kod logowania",
+      "ignore": "To nie Twoja prośba? Zignoruj tę wiadomość: bez niej nikt nie wejdzie. Nikomu nie podawaj kodu.",
       "cta": "Zaloguj się"
     },
     "accountDeletionScheduled": {

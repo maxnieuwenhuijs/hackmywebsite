@@ -1532,6 +1532,8 @@
       "send": "We konden de inlogmail nu niet versturen. Probeer het over een minuut opnieuw.",
       "undeliverable": "We sturen geen mail naar dit adres: eerdere mail kwam terug of werd als ongewenst gemeld, dus er is geen link verstuurd. Schrijf vanaf die mailbox naar {support} en we zoeken het uit. Inloggen met een ander adres opent een apart, leeg account.",
       "verification": "Die inloglink is niet meer geldig. Een link werkt één keer en verloopt na {minutes} minuten. Vraag hieronder een nieuwe aan.",
+      "code": "Die code klopt niet of is niet meer geldig. Kijk in de nieuwste mail of vraag hieronder een nieuwe aan.",
+      "codeLocked": "Te veel verkeerde codes. Gebruik de link in de mail of wacht {minutes} minuten.",
       "accessDenied": "Met dit account kun je niet inloggen.",
       "default": "Inloggen is niet gelukt. Probeer het opnieuw."
     },
@@ -1553,11 +1555,22 @@
       "wrong": "Verkeerd adres? Vul het hieronder opnieuw in",
       "limit": "Maximaal {limit} links per {minutes} minuten, {daily} per dag"
     },
+    "code": {
+      "label": "Of typ de code uit de mail",
+      "have": "Ik heb een code"
+    },
+    "signedOut": {
+      "idle": "Je bent uitgelogd na {minutes} minuten zonder activiteit.",
+      "max": "Je bent uitgelogd: na {hours} uur log je opnieuw in."
+    },
     "workEmail": "Zakelijk e-mailadres",
     "enterLocal": "Naar het lokale portaal",
     "sendLink": "Stuur magische link",
     "localNote": "In de lokale modus ben je direct ingelogd. Die bestaat alleen op een lokale installatie.",
-    "mailNote": "We mailen je een link die één keer werkt en na {minutes} minuten verloopt. We gebruiken dit adres alleen voor je account, meldingen en leveringscodes.",
+    "mailNotes": {
+      "both": "We mailen je een link en een code",
+      "address": "We gebruiken je adres alleen voor je account, meldingen en leveringscodes"
+    },
     "legal": "Door in te loggen ga je akkoord met de {terms}. In de {privacy} lees je wat we met je gegevens doen.",
     "legalTerms": "algemene voorwaarden",
     "legalPrivacy": "privacyverklaring",
@@ -1570,7 +1583,7 @@
       "aboutTo": "Je staat op het punt in te loggen als",
       "switching": "Deze browser is nu ingelogd als {current}. Als je doorgaat, wissel je naar het account hierboven.",
       "button": "Inloggen",
-      "note": "De link werkt één keer en verloopt {minutes} minuten nadat hij is aangevraagd. Heb je hem niet aangevraagd? Sluit deze pagina: er gebeurt niets zolang je niet op de knop drukt."
+      "notAsked": "Niet aangevraagd? Sluit deze pagina: er gebeurt niets zolang je niet op de knop drukt"
     }
   },
   "confirmAddress": {
@@ -3195,8 +3208,9 @@
     "signIn": {
       "subject": "Je inloglink voor hackmywebsite.ai",
       "title": "Inloggen bij hackmywebsite.ai",
-      "body": "Log in met de knop hieronder. De link werkt één keer en verloopt over {minutes} minuten.",
-      "ignore": "Niet aangevraagd? Negeer deze mail. Zonder de link komt niemand binnen en wordt er geen account aangemaakt.",
+      "body": "Druk op de knop of typ de code op de inlogpagina. Werkt één keer, {minutes} minuten geldig.",
+      "code": "Inlogcode",
+      "ignore": "Niet aangevraagd? Negeer deze mail: zonder deze mail komt niemand binnen. Deel de code nooit.",
       "cta": "Inloggen"
     },
     "accountDeletionScheduled": {
