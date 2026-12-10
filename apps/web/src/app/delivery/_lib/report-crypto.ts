@@ -380,9 +380,13 @@ function safeJson(value: string): unknown {
 export const REPORT_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; form-action 'none'; base-uri 'none'";
 
-/** The same report with the policy injected as the first thing the parser sees. For display and print only. */
+/**
+ * The same report with the policy injected as the first thing the parser sees. For display and print only.
+ * Always light: an older report goes dark with the computer, unless its <html> says otherwise. The parser adds the
+ * attribute of our <html> to the one of the report.
+ */
 export function hardenReportHtml(html: string): string {
-  const guard = `<meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}"><meta name="referrer" content="no-referrer">`;
+  const guard = `<meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}"><meta name="referrer" content="no-referrer"><html data-theme="light">`;
   const doctype = html.match(/^\uFEFF?\s*<!doctype[^>]*>/i);
   if (doctype) return `${doctype[0]}${guard}${html.slice(doctype[0].length)}`;
   return `<!doctype html>${guard}${html}`;

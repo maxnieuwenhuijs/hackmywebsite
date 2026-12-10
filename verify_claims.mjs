@@ -17,6 +17,7 @@
 // no network. Exit 2 for missing input or bad usage.
 import fs from "node:fs";
 import path from "node:path";
+import { findOverclaim } from "./no-overclaims.mjs";
 
 const args = process.argv.slice(2);
 const dir = args.find((a) => !a.startsWith("--"));
@@ -35,7 +36,7 @@ const readJson = (file, fallback) => {
 };
 const text = (value) => {
   if (typeof value === "string") return value;
-  try { return JSON.stringify(value); } catch { return String(value ?? ""); }
+  try { return JSON.stringify(value) ?? ""; } catch { return String(value ?? ""); }
 };
 const readText = (file) => {
   try { return fs.readFileSync(file, "utf8"); } catch { return ""; }
@@ -145,7 +146,8 @@ const COMMON_WORDS = new Set([
 // Absolute URLs are reduced to their pathname first: otherwise scheme://host matches
 // the relative-path regex and the only useful path is lost.
 function endpointPathsOf(finding) {
-  const raw = [finding.endpoint, finding.vector, finding.evidence, finding.proof].map(text).join(" ")
+  // A single agent has no endpoint: its finding names the request, `node probe.mjs GET https://host/path`.
+  const raw = [finding.endpoint, finding.vector, finding.request, finding.evidence, finding.proof].map(text).join(" ")
     .replace(/https?:\/\/[^\s/'"`]+/gi, "");
   return uniq((raw.match(/\/[A-Za-z0-9._~!$&'()*+,;=:@%/-]{2,}/g) || [])
     .map((p) => p.replace(/[.,;:)\]}]+$/, ""))
@@ -371,20 +373,6 @@ const copyLanguages = [];
 function hedgePresent(value) {
   return /\b(kan|kunnen|mogelijk|vermoedelijk|waarschijnlijk|niet aangetoond|niet bewezen|nog niet|onduidelijk|vermoed|zou|zouden|may|might|could|possible|possibly|suspected|not proven|not demonstrated|likely|unclear|appears|kann|könnte|möglich|vermutlich|nicht nachgewiesen|wahrscheinlich)\b/i.test(String(value || ""));
 }
-// A regex literal is truthy, so a chain like /a/i || /b/i silently drops every
-// alternative after the first. Keep the patterns in an array and test them explicitly.
-const AFFIRMATIVE_PATTERNS = [
-  /(?:^|[\s.;:!?])(?:de\s+)?(?:zoekactie|zoekopdracht|endpoint|api|website|server|service)\s+(?:werkt|geeft|levert|toont|retourneert|returns?|gives?|provides?|exposes?|reveals?)\b[^.]{0,120}\b(?:bon|bonnen|receipt|pdf|gegevens|data|persoonsgegevens|klantgegevens|address|invoice|token|sessie|session)\b/i,
-  /\b(?:je|u|iedereen|everyone|anyone|an attacker)\s+(?:kan|kunt|kunnen|can|could|may)\s+(?:\w+\s+){0,3}(?:inzien|opvragen|ophalen|downloaden|read|retrieve|download|access)\b[^.]{0,100}\b(?:bon|bonnen|receipt|pdf|gegevens|data|persoonsgegevens|klantgegevens|invoice|token|sessie|session|address)\b/i,
-  /\b(?:een aanvaller|aanvallers|an attacker|attackers)\b[^.]{0,40}\b(?:leest|krijgt|ziet|kan|kunt|kunnen|reads|gets|sees|can)\b[^.]{0,90}\b(?:bon|bonnen|receipt|pdf|gegevens|data|persoonsgegevens|klantgegevens|invoice|token|sessie|session|address|adres)\b/i,
-  /\b(?:bonnen|receipts?|gegevens|data)\b[^.]{0,40}\b(?:worden|wordt|are|is)\b[^.]{0,40}\b(?:gelezen|opgevraagd|gedownload|read|retrieved|downloaded)\b/i,
-  /\b(?:levert|geeft|retourneert|returns?|delivers?|provides?)\s+(?:een\s+|a\s+)?(?:downloadbare\s+|downloadable\s+)?(?:bon|receipt)\b/i,
-];
-const isAffirmative = (value) => AFFIRMATIVE_PATTERNS.some((re) => re.test(String(value || "")));
-const NEGATION_RE = /\b(?:geen|niet|nooit|zonder|nergens|not|never|no|cannot|can't|without)\b/i;
-// "kan" / "could" alone is not a hedge: an unproven "je kan de bon inzien" is still a
-// result claim. Only an explicit uncertainty marker excuses an affirmative sentence.
-const STRONG_HEDGE_RE = /\b(?:mogelijk|vermoedelijk|waarschijnlijk|niet aangetoond|niet bewezen|nog niet|onduidelijk|vermoed|zou|zouden|may|might|possibly|perhaps|suspected|not proven|not demonstrated|likely|unclear|kann|könnte|möglich|vermutlich|nicht nachgewiesen|wahrscheinlich)\b/i;
 
 const copyFindingStatus = new Map(); // index -> {status, src_n}
 if (COPY) {
@@ -445,10 +433,7 @@ if (COPY) {
       }
       const ledeRisk = `${item.lede || ""} ${item.risk || ""}`;
       if (saidRank < 3 || recommendedRank < 3) {
-        // Clause-local check: split on sentence and clause boundaries so a hedge in one
-        // clause cannot excuse an unhedged result claim in another.
-        const chunks = String(ledeRisk).split(/[.!?;]\s+/).filter((chunk) => chunk.trim());
-        const offending = chunks.find((chunk) => isAffirmative(chunk) && !NEGATION_RE.test(chunk) && !STRONG_HEDGE_RE.test(chunk));
+        const offending = findOverclaim(ledeRisk);
         if (offending) {
           copyIssues.push({
             code: "copy-overclaim",

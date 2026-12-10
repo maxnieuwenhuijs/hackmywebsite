@@ -22,7 +22,6 @@ const P = {
   'Stappenplan': { en: 'Action plan', de: 'Maßnahmenplan', fr: 'Plan d’action', es: 'Plan de acción', pt: 'Plano de ação', it: 'Piano d’azione', zh: '行动清单' },
   'Bevindingen': { en: 'Findings', de: 'Befunde', fr: 'Constats', es: 'Hallazgos', pt: 'Constatações', it: 'Risultati', zh: '发现' },
   'Achtergrond': { en: 'Background', de: 'Hintergrund', fr: 'Contexte', es: 'Contexto', pt: 'Contexto', it: 'Contesto', zh: '背景' },
-  'Donker thema': { en: 'Dark theme', de: 'Dunkles Design', fr: 'Thème sombre', es: 'Tema oscuro', pt: 'Tema escuro', it: 'Tema scuro', zh: '深色主题' },
   'Afdrukken of bewaren als PDF': { en: 'Print or save as PDF', de: 'Drucken oder als PDF speichern', fr: 'Imprimer ou enregistrer en PDF', es: 'Imprimir o guardar como PDF', pt: 'Imprimir ou guardar como PDF', it: 'Stampa o salva come PDF', zh: '打印或保存为 PDF' },
   'Afdrukken': { en: 'Print', de: 'Drucken', fr: 'Imprimer', es: 'Imprimir', pt: 'Imprimir', it: 'Stampa', zh: '打印' },
   'Beveiligingsrapport': { en: 'Security report', de: 'Sicherheitsbericht', fr: 'Rapport de sécurité', es: 'Informe de seguridad', pt: 'Relatório de segurança', it: 'Rapporto di sicurezza', zh: '安全报告' },
@@ -34,7 +33,6 @@ const P = {
   'punt is kritiek of hoog': { en: 'issue is critical or high', de: 'Punkt ist kritisch oder hoch', fr: 'point est critique ou élevé', es: 'punto es crítico o alto', pt: 'ponto é crítico ou alto', it: 'punto è critico o alto', zh: '项为严重或高危' },
   'Afgeslagen': { en: 'Blocked', de: 'Abgewehrt', fr: 'Bloquées', es: 'Bloqueados', pt: 'Bloqueados', it: 'Bloccati', zh: '已拦截' },
   'soorten aanvallen lukten niet': { en: 'attack types did not succeed', de: 'Angriffsarten scheiterten', fr: 'types d’attaque ont échoué', es: 'tipos de ataque fallaron', pt: 'tipos de ataque falharam', it: 'tipi di attacco falliti', zh: '类攻击未成功' },
-  'Bekijk punt 1': { en: 'See issue 1', de: 'Punkt 1 ansehen', fr: 'Voir le point 1', es: 'Ver punto 1', pt: 'Ver ponto 1', it: 'Vedi punto 1', zh: '查看第 1 项' },
   'Rechtsboven is het gevaarlijkst': { en: 'Top right is the most dangerous', de: 'Oben rechts ist am gefährlichsten', fr: 'En haut à droite, le plus dangereux', es: 'Arriba a la derecha es lo más peligroso', pt: 'Canto superior direito é o mais perigoso', it: 'In alto a destra è il più pericoloso', zh: '右上角最危险' },
   'Schade': { en: 'Damage', de: 'Schaden', fr: 'Dommage', es: 'Daño', pt: 'Dano', it: 'Danno', zh: '损害' },
   'Gemak van misbruik': { en: 'Ease of abuse', de: 'Leichtigkeit des Missbrauchs', fr: 'Facilité d’abus', es: 'Facilidad de abuso', pt: 'Facilidade de abuso', it: 'Facilità di abuso', zh: '利用难度' },
@@ -47,8 +45,7 @@ const P = {
   'Bevestigd met eigen test': { en: 'Confirmed with our own test', de: 'Mit eigenem Test bestätigt', fr: 'Confirmé par notre test', es: 'Confirmado con nuestra prueba', pt: 'Confirmado com o nosso teste', it: 'Confermato con il nostro test', zh: '已用自有测试确认' },
   'Hoe beoordelen we?': { en: 'How we rate', de: 'Wie wir bewerten', fr: 'Notre méthode de notation', es: 'Cómo puntuamos', pt: 'Como avaliamos', it: 'Come valutiamo', zh: '评级方法' },
   'Lees alles': { en: 'Read everything', de: 'Alles lesen', fr: 'Tout lire', es: 'Leer todo', pt: 'Ler tudo', it: 'Leggi tutto', zh: '阅读全文' },
-  'Punt': { en: 'Issue', de: 'Punkt', fr: 'Point', es: 'Punto', pt: 'Ponto', it: 'Punto', zh: '第' },
-  'Makkelijk te misbruiken': { en: 'Easy to abuse', de: 'Leicht missbrauchbar', fr: 'Facile à exploiter', es: 'Fácil de abusar', pt: 'Fácil de abusar', it: 'Facile da sfruttare', zh: '易于利用' },
+  'Punt': { en: 'Issue', de: 'Punkt', fr: 'Point', es: 'Punto', pt: 'Ponto', it: 'Punto', zh: '问题' },
   'Wat eerst, wat later': { en: 'What first, what later', de: 'Was zuerst, was später', fr: 'Quoi d’abord, quoi ensuite', es: 'Qué primero, qué después', pt: 'O que primeiro, o que depois', it: 'Cosa prima, cosa dopo', zh: '先后顺序' },
   'Begin links. Klik op een nummer om dat punt te lezen.': { en: 'Start on the left. Click a number to read that issue.', de: 'Links beginnen. Klicken Sie eine Nummer für den Punkt.', fr: 'Commencez à gauche. Cliquez un numéro pour lire le point.', es: 'Empieza por la izquierda. Haz clic en un número para leerlo.', pt: 'Comece à esquerda. Clique num número para ler o ponto.', it: 'Inizia da sinistra. Clicca un numero per leggerlo.', zh: '从左侧开始。点击编号查看该问题。' },
   'Vandaag': { en: 'Today', de: 'Heute', fr: 'Aujourd’hui', es: 'Hoy', pt: 'Hoje', it: 'Oggi', zh: '今天' },
@@ -124,21 +121,59 @@ const P = {
   'bevindingen': { en: 'findings', de: 'Befunde', fr: 'constats', es: 'hallazgos', pt: 'constatações', it: 'risultati', zh: '项发现' },
   'Wil je meer weten?': { en: 'Want to know more?', de: 'Mehr erfahren?', fr: 'En savoir plus ?', es: '¿Quieres saber más?', pt: 'Quer saber mais?', it: 'Vuoi sapere di più?', zh: '想了解更多？' },
   'Voor wie verder wil lezen. Klik een onderwerp open.': { en: 'For those who want to read on. Open a topic.', de: 'Für alle, die weiterlesen wollen. Öffnen Sie ein Thema.', fr: 'Pour ceux qui veulent aller plus loin. Ouvrez un sujet.', es: 'Para quien quiera leer más. Abre un tema.', pt: 'Para quem quiser ler mais. Abra um tema.', it: 'Per chi vuole approfondire. Apri un argomento.', zh: '供想深入了解的人阅读。打开一个主题。' },
-  'kritiek': { en: 'critical', de: 'kritisch', fr: 'critique', es: 'cr?tico', pt: 'cr?tico', it: 'critico', zh: '??' },
-  'hoog': { en: 'high', de: 'hoch', fr: '?lev?', es: 'alto', pt: 'alto', it: 'alto', zh: '??' },
-  'middel': { en: 'medium', de: 'mittel', fr: 'moyen', es: 'medio', pt: 'm?dio', it: 'medio', zh: '??' },
-  'laag': { en: 'low', de: 'niedrig', fr: 'faible', es: 'bajo', pt: 'baixo', it: 'basso', zh: '?' },
-  'Hoe hoger een punt staat, hoe groter de schade. Hoe verder naar rechts, hoe makkelijker het te misbruiken is. Wijs een nummer aan voor uitleg.': { en: 'The higher an issue sits, the greater the damage. The further right, the easier it is to abuse. Hover a number for the explanation.', de: 'Je h?her ein Punkt steht, desto gr??er der Schaden. Je weiter rechts, desto leichter missbrauchbar. Nummer f?r Erkl?rung.', fr: 'Plus un point est haut, plus le dommage est grand. Plus il est ? droite, plus il est facile ? exploiter. Survolez un num?ro.', es: 'Cuanto m?s alto el punto, mayor el da?o. Cuanto m?s a la derecha, m?s f?cil de abusar. Pasa el rat?n por un n?mero.', pt: 'Quanto mais alto o ponto, maior o dano. Quanto mais ? direita, mais f?cil de abusar. Passe o rato por um n?mero.', it: 'Pi? in alto il punto, maggiore il danno. Pi? a destra, pi? facile da sfruttare. Passa sul numero per la spiegazione.', zh: '???????????????????????????' },
+  'kritiek': { en: 'critical', de: 'kritisch', fr: 'critique', es: 'crítico', pt: 'crítico', it: 'critico', zh: '严重' },
+  'hoog': { en: 'high', de: 'hoch', fr: 'élevé', es: 'alto', pt: 'alto', it: 'alto', zh: '高危' },
+  'middel': { en: 'medium', de: 'mittel', fr: 'moyen', es: 'medio', pt: 'médio', it: 'medio', zh: '中危' },
+  'laag': { en: 'low', de: 'niedrig', fr: 'faible', es: 'bajo', pt: 'baixo', it: 'basso', zh: '低' },
+  'Hoe hoger een punt staat, hoe groter de schade. Hoe verder naar rechts, hoe makkelijker het te misbruiken is. Wijs een nummer aan voor uitleg.': {
+    en: 'The higher an issue sits, the greater the damage. The further right, the easier it is to abuse. Hover a number for the explanation.',
+    de: 'Je höher ein Punkt steht, desto größer der Schaden. Je weiter rechts, desto leichter ist er zu missbrauchen. Zeigen Sie auf eine Nummer für die Erklärung.',
+    fr: 'Plus un point est haut, plus le dommage est grand. Plus il est à droite, plus il est facile à exploiter. Survolez un numéro pour l’explication.',
+    es: 'Cuanto más alto está un punto, mayor es el daño. Cuanto más a la derecha, más fácil es abusar de él. Pasa el ratón por un número para la explicación.',
+    pt: 'Quanto mais alto está um ponto, maior é o dano. Quanto mais à direita, mais fácil é abusar dele. Passe o rato sobre um número para a explicação.',
+    it: 'Più in alto è un punto, maggiore è il danno. Più a destra, più è facile da sfruttare. Passa su un numero per la spiegazione.',
+    zh: '位置越高，损害越大。越靠右，越容易被利用。将鼠标移到数字上查看说明。',
+  },
 };
 
-// Strings added after the first translation pass. English is the fallback for
-// languages without an explicit entry.
+// Strings added after the first translation pass.
 const EXTRA_P = {
+  'Bewijs': { en: 'Proof', de: 'Nachweis', fr: 'Preuve', es: 'Prueba', pt: 'Prova', it: 'Prova', zh: '证据' },
+  'Bevestigd: we hebben het zelf aangetoond. Vermoedelijk: een scanner meldt het, maar we konden het niet zelf herhalen.': { en: 'Confirmed: we demonstrated it ourselves. Suspected: a scanner reported it, but we could not reproduce it ourselves.', de: 'Bestätigt: Wir haben es selbst nachgewiesen. Vermutet: Ein Scanner meldet es, aber wir konnten es nicht selbst reproduzieren.', fr: 'Confirmé : nous l’avons démontré nous-mêmes. Suspecté : un scanner le signale, mais nous n’avons pas pu le reproduire.', es: 'Confirmado: lo hemos demostrado nosotros mismos. Sospechado: un escáner lo indica, pero no pudimos reproducirlo.', pt: 'Confirmado: nós próprios o demonstrámos. Suspeito: um scanner indica-o, mas não o conseguimos reproduzir.', it: 'Confermato: lo abbiamo dimostrato noi. Sospetto: lo segnala uno scanner, ma non siamo riusciti a riprodurlo.', zh: '已确认：我们亲自验证过。疑似：扫描器有报告，但我们未能自行复现。' },
+  'Dit was een actieve test met toegestane wijzigingen op eigen testobjecten, in opdracht van de eigenaar van de site.': { en: 'This was an active test with permitted changes to our own test objects, commissioned by the site owner.', de: 'Dies war ein aktiver Test mit erlaubten Änderungen an eigenen Testobjekten im Auftrag des Website-Eigentümers.', fr: 'Il s’agissait d’un test actif, avec des modifications autorisées sur nos propres objets de test, à la demande du propriétaire du site.', es: 'Fue una prueba activa, con cambios permitidos en nuestros propios objetos de prueba, por encargo del propietario del sitio.', pt: 'Foi um teste ativo, com alterações permitidas nos nossos próprios objetos de teste, a pedido do proprietário do site.', it: 'È stato un test attivo, con modifiche consentite sui nostri oggetti di test, su incarico del proprietario del sito.', zh: '这是一次经网站所有者委托的主动测试，只对我们自己的测试对象做了允许的更改。' },
+  'Dit was een actieve test van buitenaf, in opdracht van de eigenaar van de site.': { en: 'This was an active external test, commissioned by the site owner.', de: 'Dies war ein aktiver externer Test im Auftrag des Website-Eigentümers.', fr: 'Il s’agissait d’un test actif de l’extérieur, à la demande du propriétaire du site.', es: 'Fue una prueba activa desde fuera, por encargo del propietario del sitio.', pt: 'Foi um teste ativo a partir do exterior, a pedido do proprietário do site.', it: 'È stato un test attivo dall’esterno, su incarico del proprietario del sito.', zh: '这是一次经网站所有者委托、从外部进行的主动测试。' },
+  'Beperkte dekking': { en: 'Limited coverage', de: 'Begrenzte Abdeckung', fr: 'Couverture limitée', es: 'Cobertura limitada', pt: 'Cobertura limitada', it: 'Copertura limitata', zh: '覆盖有限' },
+  'Niet elk pad is getest.': { en: 'Not every path was tested.', de: 'Nicht jeder Pfad wurde getestet.', fr: 'Tous les chemins n’ont pas été testés.', es: 'No se probaron todas las rutas.', pt: 'Nem todos os caminhos foram testados.', it: 'Non tutti i percorsi sono stati testati.', zh: '并非所有路径都已测试。' },
+  'De schade volgt uit de ernst van het punt. Het gemak van misbruik volgt uit het soort probleem en of er inloggegevens nodig waren. Dit zijn inschattingen op basis van het bewijs. Een': { en: 'Damage follows from the severity of the issue. Ease of abuse follows from the type of problem and whether credentials were required. These are estimates based on the evidence. A', de: 'Der Schaden folgt aus der Schwere des Punktes. Die Leichtigkeit des Missbrauchs folgt aus der Art des Problems und ob Zugangsdaten nötig waren. Das sind Einschätzungen auf Basis der Beweise. Ein', fr: 'Le dommage dépend de la gravité du point. La facilité d’abus dépend du type de problème et du besoin d’identifiants. Ce sont des estimations fondées sur les preuves. Un point', es: 'El daño depende de la gravedad del punto. La facilidad de abuso depende del tipo de problema y de si hacían falta credenciales. Son estimaciones basadas en las pruebas. Un punto', pt: 'O dano depende da gravidade do ponto. A facilidade de abuso depende do tipo de problema e da necessidade de credenciais. São estimativas com base nas provas. Um ponto', it: 'Il danno dipende dalla gravità del punto. La facilità di abuso dipende dal tipo di problema e dalla necessità di credenziali. Sono stime basate sulle prove. Un punto', zh: '损害取决于问题的严重程度。利用难度取决于问题类型以及是否需要登录凭据。这些是基于证据的估计。' },
+  'punt zetten we een stap lager.': { en: 'issue is rated one step lower.', de: 'Punkt wird eine Stufe niedriger bewertet.', fr: 'est classé un cran plus bas.', es: 'baja un nivel.', pt: 'desce um nível.', it: 'scende di un livello.', zh: '的问题降低一级。' },
+  'Beoordeling: schade': { en: 'Rating: damage', de: 'Bewertung: Schaden', fr: 'Évaluation : dommage', es: 'Valoración: daño', pt: 'Avaliação: dano', it: 'Valutazione: danno', zh: '评级：损害' },
+  ', misbruik': { en: ', abuse', de: ', Missbrauch', fr: ', abus', es: ', abuso', pt: ', abuso', it: ', abuso', zh: '，利用难度' },
+  'De beoordelingen zijn inschattingen op basis van het verzamelde bewijs. Het rapport beschrijft de site op het moment van testen. Dat we iets niet vonden, betekent niet dat het er niet is.': { en: 'The ratings are estimates based on the collected evidence. The report describes the site at the time of testing. Not finding something does not mean it is not there.', de: 'Die Bewertungen sind Einschätzungen auf Basis der gesammelten Beweise. Der Bericht beschreibt die Website zum Zeitpunkt des Tests. Etwas nicht zu finden bedeutet nicht, dass es nicht vorhanden ist.', fr: 'Les évaluations sont des estimations fondées sur les preuves recueillies. Le rapport décrit le site au moment du test. Ne rien trouver ne veut pas dire qu’il n’y a rien.', es: 'Las valoraciones son estimaciones basadas en las pruebas recogidas. El informe describe el sitio en el momento de la prueba. No encontrar algo no significa que no exista.', pt: 'As avaliações são estimativas com base nas provas recolhidas. O relatório descreve o site no momento do teste. Não encontrar algo não significa que não exista.', it: 'Le valutazioni sono stime basate sulle prove raccolte. Il rapporto descrive il sito al momento del test. Non trovare qualcosa non significa che non ci sia.', zh: '评级是基于所收集证据的估计。本报告描述的是测试时的网站状况。未发现某个问题并不代表它不存在。' },
+  'Deels bevestigd': { en: 'Partially confirmed', de: 'Teilweise bestätigt', fr: 'Partiellement confirmé', es: 'Parcialmente confirmado', pt: 'Parcialmente confirmado', it: 'Parzialmente confermato', zh: '部分确认' },
+  'Vermoedelijk, niet zelf bevestigd': { en: 'Suspected, not independently confirmed', de: 'Vermutet, nicht selbst bestätigt', fr: 'Suspecté, non confirmé par nous', es: 'Sospechado, no confirmado por nosotros', pt: 'Suspeito, não confirmado por nós', it: 'Sospetto, non confermato da noi', zh: '疑似，未自行确认' },
+  'vermoedelijk': { en: 'suspected', de: 'vermutet', fr: 'suspecté', es: 'sospechado', pt: 'suspeito', it: 'sospetto', zh: '疑似' },
+  'Makkelijk te misbruiken': { en: 'Ease of abuse', de: 'Leicht zu missbrauchen', fr: 'Facile à exploiter', es: 'Fácil de abusar', pt: 'Fácil de abusar', it: 'Facile da sfruttare', zh: '易于利用' },
+  'punten zijn kritiek of hoog': { en: 'issues are critical or high', de: 'Punkte sind kritisch oder hoch', fr: 'points sont critiques ou élevés', es: 'puntos son críticos o altos', pt: 'pontos são críticos ou altos', it: 'punti sono critici o alti', zh: '项为严重或高危' },
+  'Direct actie nodig': { en: 'Immediate action needed', de: 'Sofort handeln', fr: 'Action immédiate requise', es: 'Se necesita acción inmediata', pt: 'É preciso agir já', it: 'Serve un’azione immediata', zh: '需要立即处理' },
+  'Bekijk punt': { en: 'See issue', de: 'Zu Punkt', fr: 'Voir le point', es: 'Ver punto', pt: 'Ver ponto', it: 'Vedi punto', zh: '查看问题' },
+  'Bevinding': { en: 'Finding', de: 'Befund', fr: 'Constat', es: 'Hallazgo', pt: 'Constatação', it: 'Risultato', zh: '发现' },
+  'Moeite:': { en: 'Effort:', de: 'Aufwand:', fr: 'Effort :', es: 'Esfuerzo:', pt: 'Esforço:', it: 'Sforzo:', zh: '工作量：' },
+  'Niets nodig.': { en: 'Nothing needed.', de: 'Nichts nötig.', fr: 'Rien à faire.', es: 'Nada que hacer.', pt: 'Nada a fazer.', it: 'Niente da fare.', zh: '无需处理。' },
+  'Geen bevindingen in deze scan.': { en: 'No findings in this scan.', de: 'Keine Befunde in diesem Scan.', fr: 'Aucun constat dans ce scan.', es: 'No hay hallazgos en este escaneo.', pt: 'Sem constatações nesta análise.', it: 'Nessun risultato in questa scansione.', zh: '本次扫描没有发现问题。' },
+  'Geen bijzonderheden': { en: 'Nothing special', de: 'Nichts Besonderes', fr: 'Rien à signaler', es: 'Nada que señalar', pt: 'Nada a assinalar', it: 'Niente da segnalare', zh: '无特别情况' },
+  'Deze scan leverde geen expliciete afgeslagen aanvallen op.': { en: 'This scan recorded no attacks that were blocked.', de: 'Dieser Scan hat keine abgewehrten Angriffe festgehalten.', fr: 'Ce scan n’a relevé aucune attaque repoussée.', es: 'Este escaneo no registró ataques rechazados.', pt: 'Esta análise não registou ataques travados.', it: 'Questa scansione non ha registrato attacchi respinti.', zh: '本次扫描没有记录到被阻止的攻击。' },
+  'Begin bij het eerste punt': { en: 'Start with the first issue', de: 'Beginnen Sie mit dem ersten Punkt', fr: 'Commencez par le premier point', es: 'Empieza por el primer punto', pt: 'Comece pelo primeiro ponto', it: 'Inizia dal primo punto', zh: '从第一个问题开始' },
+  'en een AI-model': { en: 'and an AI model', de: 'und einem KI-Modell', fr: 'et un modèle d’IA', es: 'y un modelo de IA', pt: 'e um modelo de IA', it: 'e un modello di IA', zh: '和 AI 模型' },
+  'Zones': { en: 'Zones', de: 'Zonen', fr: 'Zones', es: 'Zonas', pt: 'Zonas', it: 'Zone', zh: '区域' },
+  'Symbolen': { en: 'Symbols', de: 'Symbole', fr: 'Symboles', es: 'Símbolos', pt: 'Símbolos', it: 'Simboli', zh: '符号' },
+  'Uitleg bij het gekozen punt': { en: 'About the selected issue', de: 'Erklärung zum gewählten Punkt', fr: 'Explication du point choisi', es: 'Explicación del punto elegido', pt: 'Explicação do ponto escolhido', it: 'Spiegazione del punto scelto', zh: '所选问题的说明' },
+  'punten op schade en gemak van misbruik': { en: 'issues by damage and ease of abuse', de: 'Punkte nach Schaden und Leichtigkeit des Missbrauchs', fr: 'points selon le dommage et la facilité d’abus', es: 'puntos según daño y facilidad de abuso', pt: 'pontos por dano e facilidade de abuso', it: 'punti per danno e facilità di abuso', zh: '项，按损害和利用难度排列' },
+  'Klein|Beperkt|Merkbaar|Groot|Zeer groot': { en: 'Minor|Limited|Noticeable|Large|Very large', de: 'Gering|Begrenzt|Spürbar|Groß|Sehr groß', fr: 'Faible|Limité|Notable|Grand|Très grand', es: 'Pequeño|Limitado|Apreciable|Grande|Muy grande', pt: 'Pequeno|Limitado|Notável|Grande|Muito grande', it: 'Lieve|Limitato|Evidente|Grande|Molto grande', zh: '轻微|有限|明显|较大|严重' },
+  'Zeer lastig|Lastig|Gemiddeld|Makkelijk|Heel makkelijk': { en: 'Very hard|Hard|Average|Easy|Very easy', de: 'Sehr schwer|Schwer|Mittel|Einfach|Sehr einfach', fr: 'Très difficile|Difficile|Moyen|Facile|Très facile', es: 'Muy difícil|Difícil|Medio|Fácil|Muy fácil', pt: 'Muito difícil|Difícil|Médio|Fácil|Muito fácil', it: 'Molto difficile|Difficile|Medio|Facile|Molto facile', zh: '非常难|较难|一般|容易|非常容易' },
+
+  // only in reports of our own lab, which we make in Dutch, English and German
   'Uitgevoerd door': { en: 'Executed by', de: 'Ausgeführt von' },
   'Serverantwoord': { en: 'Server response', de: 'Serverantwort' },
-  'Bewijs': { en: 'Proof', de: 'Nachweis' },
-  'Budgetplafond bereikt': { en: 'Budget limit reached', de: 'Budgetlimit erreicht' },
-  'Let op: het budgetplafond is bereikt.': { en: 'Note: the budget limit was reached.', de: 'Hinweis: Das Budgetlimit wurde erreicht.' },
   'WAARSCHUWING = belangrijk': { en: 'WARNING = important', de: 'WARNUNG = wichtig' },
   '! WAARSCHUWING': { en: '! WARNING', de: '! WARNUNG' },
   'Wat de zwerm dacht': { en: 'What the swarm thought', de: 'Was der Schwarm dachte' },
@@ -150,73 +185,28 @@ const EXTRA_P = {
     en: 'The swarm started broad and went deeper into what it found.',
     de: 'Der Schwarm begann breit und ging bei seinen Funden immer tiefer.',
   },
-  'De kaart heeft JavaScript nodig. Alle punten staan ook bij de bevindingen.': {
-    en: 'The map requires JavaScript. All issues are also listed under findings.',
-    de: 'Die Karte benötigt JavaScript. Alle Punkte stehen auch bei den Befunden.',
-  },
-  'Bevestigd en vermoedelijk': { en: 'Confirmed and suspected', de: 'Bestätigt und vermutet' },
-  'Bevestigd: we hebben het zelf aangetoond. Vermoedelijk: een scanner meldt het, maar we konden het niet zelf herhalen.': {
-    en: 'Confirmed: we demonstrated it ourselves. Suspected: a scanner reported it, but we could not reproduce it ourselves.',
-    de: 'Bestätigt: Wir haben es selbst nachgewiesen. Vermutet: Ein Scanner meldet es, aber wir konnten es nicht selbst reproduzieren.',
-  },
-  'Dit was een actieve test met toegestane wijzigingen op eigen testobjecten, in opdracht van de eigenaar van de site.': {
-    en: 'This was an active test with permitted changes to our own test objects, commissioned by the site owner.',
-    de: 'Dies war ein aktiver Test mit erlaubten Änderungen an eigenen Testobjekten im Auftrag des Website-Eigentümers.',
-  },
-  'Dit was een actieve test van buitenaf, in opdracht van de eigenaar van de site.': {
-    en: 'This was an active external test, commissioned by the site owner.',
-    de: 'Dies war ein aktiver externer Test im Auftrag des Website-Eigentümers.',
-  },
-  'Beperkte dekking': { en: 'Limited coverage', de: 'Begrenzte Abdeckung' },
-  'Niet elk pad is getest.': { en: 'Not every path was tested.', de: 'Nicht jeder Pfad wurde getestet.' },
-  'Over dit rapport': { en: 'About this report', de: 'Über diesen Bericht' },
-  'Werkwijze, privacy en gegevens van de scan': { en: 'Method, privacy and scan details', de: 'Methode, Datenschutz und Scandaten' },
-  'Gemaakt met': { en: 'Made with', de: 'Erstellt mit' },
-  'De schade volgt uit de ernst van het punt. Het gemak van misbruik volgt uit het soort probleem en of er inloggegevens nodig waren. Dit zijn inschattingen op basis van het bewijs. Een': {
-    en: 'Damage follows from the severity of the issue. Ease of abuse follows from the type of problem and whether credentials were required. These are estimates based on the evidence. A',
-    de: 'Der Schaden folgt aus der Schwere des Punktes. Die Leichtigkeit des Missbrauchs folgt aus der Art des Problems und ob Zugangsdaten nötig waren. Das sind Einschätzungen auf Basis der Beweise. Ein',
-  },
-  'punt zetten we een stap lager.': { en: 'issue is rated one step lower.', de: 'Punkt wird eine Stufe niedriger bewertet.' },
-  'Beoordeling: schade': { en: 'Rating: damage', de: 'Bewertung: Schaden' },
-  ', misbruik': { en: ', abuse', de: ', Missbrauch' },
   'Testbewijs': { en: 'Test evidence', de: 'Testnachweis' },
   'Aanvalsketen': { en: 'Attack chain', de: 'Angriffskette' },
   'Bewezen aanval': { en: 'Proven attack', de: 'Nachgewiesener Angriff' },
-  'verdeeld naar ernst': { en: 'grouped by severity', de: 'nach Schweregrad' },
-  'De beoordelingen zijn inschattingen op basis van het verzamelde bewijs. Het rapport beschrijft de site op het moment van testen. Dat we iets niet vonden, betekent niet dat het er niet is.': {
-    en: 'The ratings are estimates based on the collected evidence. The report describes the site at the time of testing. Not finding something does not mean it is not there.',
-    de: 'Die Bewertungen sind Einschätzungen auf Basis der gesammelten Beweise. Der Bericht beschreibt die Website zum Zeitpunkt des Tests. Etwas nicht zu finden bedeutet nicht, dass es nicht vorhanden ist.',
-  },
-  'Persoonsgegevens in het bewijs zijn ingekort om de privacy van klanten te beschermen.': {
-    en: 'Personal data in the evidence is shortened to protect customer privacy.',
-    de: 'Personenbezogene Daten im Nachweis sind zum Schutz der Kundendatenschutz gekürzt.',
-  },
-  'Deels bevestigd': { en: 'Partially confirmed', de: 'Teilweise bestätigt' },
-  'Bevestigd met eigen test': { en: 'Confirmed with our own test', de: 'Mit eigenem Test bestätigt' },
-  'Vermoedelijk, niet zelf bevestigd': { en: 'Suspected, not independently confirmed', de: 'Vermutet, nicht selbst bestätigt' },
-  'vermoedelijk': { en: 'suspected', de: 'vermutet' },
-  'Bevestigd': { en: 'Confirmed', de: 'Bestätigt' },
-  'Vermoedelijk': { en: 'Suspected', de: 'Vermutet' },
-  'Schade': { en: 'Damage', de: 'Schaden' },
-  'Makkelijk te misbruiken': { en: 'Ease of abuse', de: 'Leicht zu missbrauchen' },
 };
 
 /** Translate the fixed chrome of a built report. Content is already in the target language. */
 export function translateHtml(html, code) {
   if (!code || code === 'nl') return html;
-  // translate TEXT nodes only: attribute values like data-sev="kritiek" are CSS hooks
+  // Text nodes and the attributes that hold a text: a value like data-sev="kritiek" is a CSS hook and stays. So does
+  // code: what the site answered is shown as it was.
   const table = { ...P, ...EXTRA_P };
-  const entries = Object.entries(table).sort((a, b) => b[0].length - a[0].length);
-  const one = (text) => {
-    let out = text;
-    for (const [nl, row] of entries) {
-      const target = row[code] || row.en;
-      if (!target || target === nl) continue;
-      out = out.split(nl).join(target);
-    }
-    return out;
-  };
-  return html.replace(/>([^<>]+)</g, (m, inner) => '>' + one(inner) + '<');
+  // All phrases in one go, the longest first and only as whole words. One after the other, a translation was translated
+  // again: the French "Aller" holds the Dutch "Alle" and came out as "Tousr".
+  const phrases = Object.keys(table).sort((a, b) => b.length - a.length).map((nl) =>
+    `${/^[\p{L}\p{N}]/u.test(nl) ? '(?<![\\p{L}\\p{N}])' : ''}${nl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${/[\p{L}\p{N}]$/u.test(nl) ? '(?![\\p{L}\\p{N}])' : ''}`);
+  const known = new RegExp(phrases.join('|'), 'gu');
+  // "Alle" is also an Italian word, and "Ernst" a German one: these two only as the whole text, as the label they are.
+  const one = (text) => text.replace(known, (nl) => (['Alle', 'Ernst'].includes(nl) && text.trim() !== nl ? nl : table[nl][code] || table[nl].en || nl));
+  return html.replace(
+    /<(pre|code|script|style)\b[^>]*>[\s\S]*?<\/\1>|<!--[\s\S]*?-->|\b(aria-label|content|data-label-open|data-label-closed|data-x-labels|data-y-labels)="([^"]*)"|>([^<>]+)(?=<)/g,
+    (match, code_, name, value, text) => (name ? `${name}="${one(value)}"` : text !== undefined ? `>${one(text)}` : match),
+  );
 }
 
 export function langByCode(code) {

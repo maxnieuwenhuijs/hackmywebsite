@@ -139,12 +139,31 @@ const BUDGET_COPY = {
   nl: { limitTitle: 'Budgetplafond bereikt', limitText: (share) => `De run stopte op het budgetplafond${share ? ` (${share} van het budget gebruikt)` : ''}. Niet alle paden en combinaties zijn getest; een volgende run kan de rest afdekken.`, notice: (share) => `De scan stopte ${share ? `nadat ${share} van het budget was gebruikt` : 'op het budgetplafond'}. De bevindingen hieronder zijn bevestigd, maar de dekking is niet compleet: niet elk pad en elke combinatie is getest.` },
   en: BUDGET_COPY_EN,
   de: { limitTitle: 'Budgetlimit erreicht', limitText: (share) => `Der Lauf endete am Budgetlimit${share ? ` (${share} des Budgets verbraucht)` : ''}. Nicht jeder Pfad und jede Kombination wurde getestet; ein späterer Lauf kann den Rest abdecken.`, notice: (share) => `Der Scan endete, ${share ? `nachdem ${share} des Budgets verbraucht waren` : 'als das Budgetlimit erreicht war'}. Die Befunde unten sind bestätigt, aber die Abdeckung ist unvollständig: Nicht jeder Pfad und jede Kombination wurde getestet.` },
+  fr: { limitTitle: 'Plafond du budget atteint', limitText: (share) => `Le test s’est arrêté au plafond du budget${share ? ` (${share} du budget utilisé)` : ''}. Tous les chemins et toutes les combinaisons n’ont pas été testés ; un prochain test pourra couvrir le reste.`, notice: (share) => `Le test s’est arrêté ${share ? `après avoir utilisé ${share} du budget` : 'au plafond du budget'}. Les constats ci-dessous sont confirmés, mais la couverture est incomplète : tous les chemins et toutes les combinaisons n’ont pas été testés.` },
+  es: { limitTitle: 'Límite de presupuesto alcanzado', limitText: (share) => `La prueba se detuvo en el límite de presupuesto${share ? ` (${share} del presupuesto usado)` : ''}. No se probaron todas las rutas y combinaciones; una próxima prueba puede cubrir el resto.`, notice: (share) => `La prueba se detuvo ${share ? `tras usar el ${share} del presupuesto` : 'en el límite de presupuesto'}. Los hallazgos de abajo están confirmados, pero la cobertura es incompleta: no se probaron todas las rutas y combinaciones.` },
+  pt: { limitTitle: 'Limite do orçamento atingido', limitText: (share) => `O teste parou no limite do orçamento${share ? ` (${share} do orçamento usado)` : ''}. Nem todos os caminhos e combinações foram testados; um próximo teste pode cobrir o resto.`, notice: (share) => `O teste parou ${share ? `depois de usar ${share} do orçamento` : 'no limite do orçamento'}. As constatações abaixo estão confirmadas, mas a cobertura é incompleta: nem todos os caminhos e combinações foram testados.` },
+  it: { limitTitle: 'Limite di budget raggiunto', limitText: (share) => `Il test si è fermato al limite di budget${share ? ` (${share} del budget usato)` : ''}. Non tutti i percorsi e le combinazioni sono stati testati; un prossimo test può coprire il resto.`, notice: (share) => `Il test si è fermato ${share ? `dopo aver usato il ${share} del budget` : 'al limite di budget'}. I risultati qui sotto sono confermati, ma la copertura è incompleta: non tutti i percorsi e le combinazioni sono stati testati.` },
+  zh: { limitTitle: '已达到预算上限', limitText: (share) => `测试在预算上限处停止${share ? `（已用预算的 ${share}）` : ''}。并非所有路径和组合都已测试；下次测试可以覆盖其余部分。`, notice: (share) => `测试${share ? `在使用了 ${share} 的预算后停止` : '在预算上限处停止'}。以下发现已确认，但覆盖不完整：并非所有路径和组合都已测试。` },
 }[LANG] || BUDGET_COPY_EN;
 const NOSCRIPT_MAP = {
   nl: 'De kaart heeft JavaScript nodig. Alle punten staan ook bij de bevindingen.',
   en: 'The map requires JavaScript. All issues are also listed under findings.',
   de: 'Die Karte benötigt JavaScript. Alle Punkte stehen auch bei den Befunden.',
+  fr: 'La carte a besoin de JavaScript. Tous les points figurent aussi dans les constats.',
+  es: 'El mapa necesita JavaScript. Todos los puntos también están en los hallazgos.',
+  pt: 'O mapa precisa de JavaScript. Todos os pontos também estão nas constatações.',
+  it: 'La mappa richiede JavaScript. Tutti i punti sono anche tra i risultati.',
+  zh: '风险地图需要 JavaScript。所有问题也列在发现中。',
 }[LANG] || 'The map requires JavaScript. All issues are also listed under findings.';
+// Texts around a number: word by word, as the table of i18n.mjs does it, they come out crooked.
+const ALL_FINDINGS = {
+  nl: (n) => `Alle ${n} bevindingen`, en: (n) => `All ${n} findings`, de: (n) => `Alle ${n} Befunde`, fr: (n) => `Les ${n} constats`,
+  es: (n) => `Los ${n} hallazgos`, pt: (n) => `As ${n} constatações`, it: (n) => `I ${n} risultati`, zh: (n) => `全部 ${n} 项发现`,
+}[LANG] || ((n) => `All ${n} findings`);
+const SHOWN_OF = {
+  nl: (n) => `${n} van ${n} punten`, en: (n) => `${n} of ${n} issues`, de: (n) => `${n} von ${n} Punkten`, fr: (n) => `${n} sur ${n} points`,
+  es: (n) => `${n} de ${n} puntos`, pt: (n) => `${n} de ${n} pontos`, it: (n) => `${n} di ${n} punti`, zh: (n) => `${n} / ${n} 项`,
+}[LANG] || ((n) => `${n} of ${n} issues`);
 // per-language content so generating one language never overwrites another
 const contentPath = path.join(dir, `content.${LANG}.json`);
 const legacyPath = path.join(dir, 'content.json');
@@ -209,11 +228,29 @@ const textOf = (value, max = 12000) => {
   return String(value).slice(0, max);
 };
 const joinText = (values, max = 12000) => values.map((value) => textOf(value, max)).filter(Boolean).join('\n\n').slice(0, max);
+// The request as the site got it: our own tool and its options say nothing to the reader.
+const requestText = (value) => textOf(value).replace(/\bnode\s+probe\.mjs\s+/g, '').replace(/\s+--max\s+\d+/g, '');
+// The scanner proves a point with { rows: [...], count: n }. The reader gets the rows, one on a line.
+const evidenceText = (value) => {
+  if (!value || !Array.isArray(value.rows) || Object.keys(value).some((key) => key !== 'rows' && key !== 'count')) return textOf(value);
+  return value.rows.map((row) => (row && typeof row === 'object' ? JSON.stringify(row) : textOf(row))).filter(Boolean).join('\n').slice(0, 12000);
+};
+// A call from the scanner's log. What an agent wrote itself ('report') is not one: that is the proof.
+const isCall = (item) => item.tool !== 'report' && Boolean(item.command || item.result);
+// A box with code, and nothing at all when there is nothing to put in it.
+const codeBox = (title, value) => (value ? `
+                <div><h5>${title}</h5><div class="code-wrap"><pre class="code">${esc(mask(value))}</pre></div></div>` : '');
 
 // ---------- second opinion summary (verify_claims.mjs) ----------
 const VERIFY_COPY = {
   nl: { eyebrow: 'Tweede mening', supported: 'Volledig gestaafd', partial: 'Deels gestaafd', unsupported: 'Onvoldoende gestaafd', checked: 'Laatst gecontroleerd' },
   en: { eyebrow: 'Second opinion', supported: 'Supported', partial: 'Partially supported', unsupported: 'Unsupported', checked: 'Last checked' },
+  de: { eyebrow: 'Zweite Meinung', supported: 'Voll belegt', partial: 'Teilweise belegt', unsupported: 'Nicht ausreichend belegt', checked: 'Zuletzt geprüft' },
+  fr: { eyebrow: 'Deuxième avis', supported: 'Étayé', partial: 'Partiellement étayé', unsupported: 'Pas assez étayé', checked: 'Dernière vérification' },
+  es: { eyebrow: 'Segunda opinión', supported: 'Respaldado', partial: 'Respaldado en parte', unsupported: 'Sin respaldo suficiente', checked: 'Última comprobación' },
+  pt: { eyebrow: 'Segunda opinião', supported: 'Comprovado', partial: 'Comprovado em parte', unsupported: 'Sem provas suficientes', checked: 'Última verificação' },
+  it: { eyebrow: 'Secondo parere', supported: 'Comprovato', partial: 'Comprovato in parte', unsupported: 'Non abbastanza comprovato', checked: 'Ultimo controllo' },
+  zh: { eyebrow: '第二意见', supported: '证据充分', partial: '部分有证据', unsupported: '证据不足', checked: '最近检查' },
 };
 const verifyCopy = VERIFY_COPY[LANG] || VERIFY_COPY.en;
 const OVERSEER_COPY = {
@@ -336,6 +373,11 @@ const INTEL_COPY = {
   nl: { kev: 'Actief misbruikt (CISA KEV)', epss: 'EPSS-score', ransomware: 'gebruikt in ransomware-campagnes', top: 'top' },
   en: { kev: 'Actively exploited (CISA KEV)', epss: 'EPSS score', ransomware: 'used in ransomware campaigns', top: 'top' },
   de: { kev: 'Aktiv ausgenutzt (CISA KEV)', epss: 'EPSS-Score', ransomware: 'in Ransomware-Kampagnen genutzt', top: 'Top' },
+  fr: { kev: 'Exploité activement (CISA KEV)', epss: 'Score EPSS', ransomware: 'utilisé dans des campagnes de rançongiciel', top: 'top' },
+  es: { kev: 'Explotado activamente (CISA KEV)', epss: 'Puntuación EPSS', ransomware: 'usado en campañas de ransomware', top: 'top' },
+  pt: { kev: 'Explorado ativamente (CISA KEV)', epss: 'Pontuação EPSS', ransomware: 'usado em campanhas de ransomware', top: 'top' },
+  it: { kev: 'Sfruttato attivamente (CISA KEV)', epss: 'Punteggio EPSS', ransomware: 'usato in campagne ransomware', top: 'top' },
+  zh: { kev: '正被积极利用 (CISA KEV)', epss: 'EPSS 评分', ransomware: '用于勒索软件攻击', top: '前' },
 };
 const intelCopy = INTEL_COPY[LANG] || INTEL_COPY.en;
 // EPSS hands out fractions (0.999, 0.99); the report shows "99.9% (top 1%)".
@@ -382,18 +424,19 @@ const findingHtml = findings.map((f) => {
   const partial = !confirmed && (statusRaw.startsWith('deels') || statusRaw.startsWith('part'));
   // Unknown or missing status is a suspected claim, never a confirmed one.
   const suspected = !confirmed;
-  const statusLabel = partial ? ({ nl: 'Deels bevestigd', en: 'Partially confirmed', de: 'Teilweise bestätigt' }[LANG] || 'Partially confirmed') : suspected ? ({ nl: 'Vermoedelijk', en: 'Suspected', de: 'Vermutet' }[LANG] || 'Suspected') : ({ nl: 'Bevestigd', en: 'Confirmed', de: 'Bestätigt' }[LANG] || 'Confirmed');
+  const statusLabel = partial ? 'Deels bevestigd' : suspected ? 'Vermoedelijk' : 'Bevestigd';
   const statusIcon = suspected ? 'help' : 'check';
   const raw = f._raw || [];
-  const structured = (f._evidence || []).filter((e) => e.command || e.result).slice(0, 2);
-  const req = esc(mask(joinText([f.request, ...raw.map((x) => x.request || x.endpoint)])));
-  const res = esc(mask(joinText([f.response, ...raw.map((x) => x.response)])));
-  const proof = esc(mask(joinText(raw.map((x) => x.evidence ?? x.proof))));
+  const proof = esc(mask(joinText(raw.map((x) => evidenceText(x.evidence ?? x.proof)))));
   // only flags the second opinion earned for this finding are evidence
   const flags = earnedFlagsFor(f._refs, f.title);
-  const exactHtml = structured.map((item) => `
-                <div><h5>Uitgevoerd door ${esc(item.agent || 'agent')}${item.status ? ` (${esc(item.status)})` : ''}</h5><div class="code-wrap"><pre class="code">${esc(mask(textOf(item.command || '')))}</pre></div></div>
-                ${item.result ? `<div><h5>Serverantwoord</h5><div class="code-wrap"><pre class="code">${esc(mask(textOf(item.result)))}</pre></div></div>` : ''}`).join('');
+  // What went to the site and what came back: short, as the scanner noted it with the point, else from its log.
+  const noted = raw.some((x) => x.request || x.response);
+  const calls = noted ? [] : (f._evidence || []).filter(isCall).slice(0, 2);
+  const exactHtml = calls.length
+    ? calls.map((item) => codeBox('Verzoek', requestText(item.command)) + codeBox('Antwoord van de server', textOf(item.result))).join('')
+    : codeBox('Verzoek', joinText([f.request, ...raw.map((x) => x.request || x.endpoint)].map(requestText)))
+      + codeBox('Antwoord van de server', joinText([f.response, ...raw.map((x) => x.response)]));
   return `
         <details class="finding" id="punt-${f.n}" data-finding data-n="${f.n}" data-ease="${f.ease}" data-impact="${f.impact}" data-sev="${f.sev}" data-status="${partial ? 'deels_bevestigd' : suspected ? 'vermoedelijk' : 'bevestigd'}">
           <summary class="finding__row">
@@ -417,11 +460,8 @@ const findingHtml = findings.map((f) => {
             </div>
             <details class="techbox">
               <summary><svg class="i i--xs" aria-hidden="true"><use href="#i-code"/></svg>Technisch bewijs<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-              <div class="tech">
-                ${exactHtml || `
-                ${req ? `<div><h5>Verzoek</h5><div class="code-wrap"><pre class="code">${req}</pre></div></div>` : ''}
-                ${res ? `<div><h5>Antwoord van de server</h5><div class="code-wrap"><pre class="code">${res}</pre></div></div>` : ''}`}
-                ${proof ? `<div><h5>Bewijs</h5><p style="white-space:pre-wrap;font:400 13px/1.6 var(--mono);margin:0">${proof}</p></div>` : ''}
+              <div class="tech">${exactHtml}
+                ${proof ? `<div><h5>Bewijs</h5><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.6 var(--mono);margin:0">${proof}</pre></div>` : ''}
                 <div class="tech__cols">
                   <div><h5>Oorzaak</h5><p>${esc(f.cause || '')}</p></div>
                   <div><h5>Technische oplossing</h5><p>${esc(f.solution || '')}</p></div>
@@ -656,9 +696,8 @@ if (attack) {
   if (aSecrets) narrativeLines.push('De zoekfunctie gaf uiteindelijk de sleutels van de omgeving prijs.');
   if (aAdmin) narrativeLines.push('Binnen enkele stappen stond de zwerm als beheerder in de console.');
   narrativeLines.push('Wat als een losse test begon, werd een keten van de ene app naar de volgende.');
-} else {
-  narrativeLines.push('De zwerm begon breed en bleef zoeken naar de zwakste plek.');
 }
+// Without agent notes and without a proven attack there is nothing to tell, and the section stays out.
 
 // Agent notes are free text from the scan, not part of the translated report JSON.
 // Translate them before rendering; if that fails, hide the section instead of
@@ -754,7 +793,7 @@ for (const { finding, index } of rawFlagged) {
   const flag = finding.flag || (String(finding.evidence || '').match(/HMW\{[^}]+\}/) || [])[0];
   if (!flag || seenFlags.has(flag) || !earnedFlags.has(flag)) continue;
   seenFlags.add(flag);
-  flagRows.push({ flag, finding, evidenceItems: evidenceByIndex.get(index)?.items || [] });
+  flagRows.push({ flag, finding, evidenceItems: (evidenceByIndex.get(index)?.items || []).filter(isCall) });
 }
 const evidenceSection = flagRows.length ? `
   <section class="section" id="testbewijs" aria-labelledby="testbewijs-titel">
@@ -775,7 +814,7 @@ const evidenceSection = flagRows.length ? `
           <div class="acc__body">
             <p><b>Flag:</b> <code>${esc(flag)}</code></p>
             <p><b>Endpoint:</b> <code>${esc(finding.endpoint || '')}</code></p>
-            ${evidenceItems.slice(0, 2).map((item) => `<div style="margin-top:14px"><h5 style="margin:0 0 6px">Uitgevoerd door ${esc(item.agent || 'agent')}${item.status ? ` (${esc(item.status)})` : ''}</h5><div class="code-wrap"><pre class="code">${esc(mask(textOf(item.command || '')))}</pre></div>${item.result ? `<h5 style="margin:12px 0 6px">Serverantwoord</h5><div class="code-wrap"><pre class="code">${esc(mask(textOf(item.result)))}</pre></div>` : ''}</div>`).join('')}
+            ${evidenceItems.slice(0, 2).map((item) => `<div style="margin-top:14px">${item.command ? `<h5 style="margin:0 0 6px">Uitgevoerd door ${esc(item.agent || 'agent')}${item.status ? ` (${esc(item.status)})` : ''}</h5><div class="code-wrap"><pre class="code">${esc(mask(textOf(item.command)))}</pre></div>` : ''}${item.result ? `<h5 style="margin:12px 0 6px">Serverantwoord</h5><div class="code-wrap"><pre class="code">${esc(mask(textOf(item.result)))}</pre></div>` : ''}</div>`).join('')}
             ${!evidenceItems.length ? `<p style="white-space:pre-wrap;font:400 13px/1.65 var(--mono);margin:12px 0 0">${esc(mask(textOf(finding.evidence ?? finding.proof)))}</p>` : ''}
           </div>
         </details>`).join('\n        ')}
@@ -826,7 +865,7 @@ const adviceSection = adviceText ? `
 
 const head = headRaw
   .replace(/<title>[^<]*<\/title>/, `<title>Beveiligingsrapport ${esc(host)}</title>`)
-  .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="Beveiligingsrapport voor ${esc(host)} in gewone taal.">`)
+  .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="Beveiligingsrapport ${esc(host)}">`)
   .replace('<link rel="stylesheet" href="hackmywebsite-report.css">', '<link rel="stylesheet" href="../../report-kit/hackmywebsite-report.css">');
 
 const html = `${head}
@@ -836,7 +875,7 @@ ${sprite}
 
 <header class="topbar">
   <div class="wrap topbar__inner">
-    <a class="brand" href="#top" aria-label="hackmywebsite.ai, beveiligingsrapport ${esc(host)}, naar boven">
+    <a class="brand" href="#top" aria-label="Terug naar boven">
       ${BRAND_MARK}
       <span class="brand__text">${BRAND_NAME}<span class="brand__site"><span class="brand__slash" aria-hidden="true">/</span>${esc(host)}</span></span>
     </a>
@@ -850,10 +889,6 @@ ${sprite}
       <a href="#meer">Achtergrond</a>
     </nav>
     <div class="topbar__actions">
-      <button class="btn btn--ghost btn--icon" type="button" data-theme-toggle aria-label="Donker thema">
-        <svg class="i icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        <svg class="i icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-      </button>
       <button class="btn btn--primary" type="button" data-print aria-label="Afdrukken of bewaren als PDF">
         <svg class="i i--sm" aria-hidden="true"><use href="#i-printer"/></svg><span class="btn__text">Afdrukken</span>
       </button>
@@ -869,7 +904,7 @@ ${sprite}
     <p class="hero__lede" data-enter style="--i:2">${withTerms(c.verdict_lede || '')}</p>
     <div class="hero__actions" data-enter style="--i:3">
       <a class="btn btn--primary btn--lg" href="#plan">Wat moet eerst?<svg class="i i--sm go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--secondary btn--lg" href="#bevindingen">Alle ${findings.length} bevindingen</a>
+      <a class="btn btn--secondary btn--lg" href="#bevindingen">${ALL_FINDINGS(findings.length)}</a>
       ${attack ? '<a class="btn btn--secondary btn--lg" href="#aanvalsketen">Bekijk de aanvalsketen</a>' : ''}
     </div>
     <ul class="hero__meta" data-enter style="--i:4">
@@ -912,7 +947,7 @@ ${attackBanner}
         <div class="card stat">
           <p class="stat__label"><svg class="i i--xs" aria-hidden="true"><use href="#i-zap"/></svg>Vandaag oplossen</p>
           <p class="stat__value" data-count="${urgent}">${urgent}</p>
-          <p class="stat__note">punt is kritiek of hoog</p>
+          <p class="stat__note">${urgent === 1 ? 'punt is kritiek of hoog' : 'punten zijn kritiek of hoog'}</p>
         </div>
         <div class="card stat">
           <p class="stat__label"><svg class="i i--xs" aria-hidden="true"><use href="#i-shield-check"/></svg>Afgeslagen</p>
@@ -1013,9 +1048,9 @@ ${planHtml}
           <button type="button" data-filter="middel" aria-pressed="false">Middel <span class="count">${counts.middel}</span></button>
           <button type="button" data-filter="klein" aria-pressed="false">Laag <span class="count">${klein}</span></button>
         </div>
-        <span class="toolbar__status" data-filter-status aria-live="polite">${LANG === 'nl' ? `${findings.length} van ${findings.length} punten` : LANG === 'de' ? `${findings.length} von ${findings.length} Punkten` : `${findings.length} of ${findings.length} issues`}</span>
+        <span class="toolbar__status" data-filter-status aria-live="polite">${SHOWN_OF(findings.length)}</span>
         <button class="btn btn--ghost btn--sm" type="button" data-expand-all aria-pressed="false" data-label-open="Alles inklappen" data-label-closed="Alles openklappen">
-          <svg class="i i--xs" aria-hidden="true"><use href="#i-unfold"/></svg><span data-label>${LANG === 'nl' ? 'Alles openklappen' : 'Expand all'}</span>
+          <svg class="i i--xs" aria-hidden="true"><use href="#i-unfold"/></svg><span data-label>Alles openklappen</span>
         </button>
       </div>
 

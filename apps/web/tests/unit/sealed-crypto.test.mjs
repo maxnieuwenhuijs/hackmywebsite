@@ -249,6 +249,13 @@ test("the content policy is the first thing in a report that is shown or printed
   assert.ok(commentFirst.startsWith("<!doctype html><meta http-equiv=\"Content-Security-Policy\""));
 });
 
+test("a report is shown light, also an older one that goes dark with the computer", () => {
+  const report = '<html lang="nl"><head><style>@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {} }</style></head><body>x</body></html>';
+  const hardened = hardenReportHtml(`<!doctype html>${report}`);
+  // A second <html> tag gives its attributes to the first one: the page has both lang="nl" and data-theme="light".
+  assert.ok(hardened.endsWith(`<html data-theme="light">${report}`));
+});
+
 test("the content policy allows nothing but inline styles and embedded images", () => {
   assert.match(REPORT_CSP, /default-src 'none'/);
   assert.match(REPORT_CSP, /form-action 'none'/);

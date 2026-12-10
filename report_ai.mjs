@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { langByCode } from './i18n.mjs';
+import { withoutOverclaims } from './no-overclaims.mjs';
 import { translateJson } from './translate-json.mjs';
 
 const dir = process.argv[2];
@@ -308,6 +309,16 @@ function clampToVerification(json) {
     }
     if (item.status !== 'bevestigd' && !String(item.status_note || '').trim()) {
       item.status_note = notes[item.status] || notes.deels_bevestigd;
+      changed += 1;
+    }
+  }
+  // The audit also refuses a point that is not confirmed but says what somebody gets, without a word of doubt.
+  for (const item of Array.isArray(json?.findings) ? json.findings : []) {
+    if (String(item.status || '').toLowerCase() === 'bevestigd') continue;
+    for (const field of ['lede', 'risk']) {
+      const softer = withoutOverclaims(item[field], LANG);
+      if (softer === String(item[field] || '')) continue;
+      item[field] = softer;
       changed += 1;
     }
   }
