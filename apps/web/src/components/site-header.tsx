@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { LanguagePicker } from "@/components/language-picker";
 import { Logo } from "@/components/logo";
+import { SiteMenu } from "@/components/site-menu";
 
 export async function SiteHeader() {
   const t = await getT("siteHeader");
@@ -13,13 +14,13 @@ export async function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-3 text-xs sm:gap-5">
           <LanguagePicker />
-          <Link className="hidden text-slate-500 hover:text-slate-900 sm:block" href="/sample-report">
+          <Link className="hidden text-slate-500 hover:text-slate-900 lg:block" href="/sample-report">
             {t("sampleReport")}
           </Link>
-          <a className="hidden text-slate-500 hover:text-slate-900 sm:block" href="/#pricing">
+          <a className="hidden text-slate-500 hover:text-slate-900 lg:block" href="/#pricing">
             {t("pricing")}
           </a>
-          <Link className="text-slate-500 hover:text-slate-900" href="/login">
+          <Link className="hidden text-slate-500 hover:text-slate-900 lg:block" href="/login">
             {t("signIn")}
           </Link>
           <Link
@@ -28,6 +29,13 @@ export async function SiteHeader() {
           >
             {t("start")}
           </Link>
+          <SiteMenu
+            items={[
+              { href: "/sample-report", label: t("sampleReport") },
+              { href: "/#pricing", label: t("pricing") },
+              { href: "/login", label: t("signIn") },
+            ]}
+          />
         </nav>
       </div>
     </header>
