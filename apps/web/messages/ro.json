@@ -789,7 +789,7 @@
         },
         "complete": {
           "title": "Finalizat",
-          "text": "Trimitem prin e-mail un cod de livrare de 48 de ore. Raportul unui test Deep este eliberat abia după ce un expert din echipa noastră i-a verificat constatările."
+          "text": "Trimitem prin e-mail un cod de livrare de 48 de ore."
         }
       },
       "empty": "Nicio evaluare încă",
@@ -1335,7 +1335,7 @@
       },
       "duration": {
         "q": "Cât durează?",
-        "a": "O Scanare rapidă durează de obicei {recon} după pornire, un Pentest {pentest} și un test Deep {deep}. Cât așteptați, portalul vă arată locul în coadă și un interval estimat de pornire, iar când testul pornește primiți un e-mail. Raportul unui test Deep urmează după ce un expert din echipa noastră a verificat constatările."
+        "a": "O Scanare rapidă durează de obicei {recon} după pornire, un Pentest {pentest} și un test Deep {deep}. Cât așteptați, portalul vă arată locul în coadă și un interval estimat de pornire, iar când testul pornește primiți un e-mail."
       }
     },
     "severity": {

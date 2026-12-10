@@ -789,7 +789,7 @@
         },
         "complete": {
           "title": "Terminé",
-          "text": "Nous envoyons par e-mail un code de remise valable 48 heures. Le rapport d’un test Deep n’est remis qu’après qu’un expert de notre équipe a relu ses constats."
+          "text": "Nous envoyons par e-mail un code de remise valable 48 heures."
         }
       },
       "empty": "Aucune évaluation pour l’instant",
@@ -1335,7 +1335,7 @@
       },
       "duration": {
         "q": "Combien de temps cela prend-il ?",
-        "a": "Une Analyse rapide prend généralement {recon} une fois lancée, un Pentest {pentest} et un test Deep {deep}. Pendant l’attente, le portail affiche votre place dans la file et une fenêtre de démarrage estimée, et vous recevez un e-mail au démarrage du test. Le rapport d’un test Deep suit une fois qu’un expert de notre équipe a relu les constats."
+        "a": "Une Analyse rapide prend généralement {recon} une fois lancée, un Pentest {pentest} et un test Deep {deep}. Pendant l’attente, le portail affiche votre place dans la file et une fenêtre de démarrage estimée, et vous recevez un e-mail au démarrage du test."
       }
     },
     "severity": {

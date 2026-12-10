@@ -291,7 +291,7 @@ export async function ConfirmFields({
         />
       </label>
       <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
-        <input type="checkbox" name="confirm" required className="mt-0.5" />
+        <input type="checkbox" name="confirm" required />
         <span>{confirmLabel}</span>
       </label>
     </>

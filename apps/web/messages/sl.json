@@ -789,7 +789,7 @@
         },
         "complete": {
           "title": "Končano",
-          "text": "Po e-pošti pošljemo kodo za prevzem, veljavno 48 ur. Poročilo preizkusa Deep izdamo šele, ko ugotovitve pregleda strokovnjak iz naše ekipe."
+          "text": "Po e-pošti pošljemo kodo za prevzem, veljavno 48 ur."
         }
       },
       "empty": "Še ni preizkusov",
@@ -1335,7 +1335,7 @@
       },
       "duration": {
         "q": "Koliko časa traja?",
-        "a": "Hitri pregled po začetku običajno traja {recon}, Pentest {pentest} in test Deep {deep}. Med čakanjem portal prikazuje vaše mesto v vrsti in ocenjeni čas začetka, ko se test začne, pa prejmete e-pošto. Poročilo testa Deep sledi, ko strokovnjak iz naše ekipe pregleda ugotovitve."
+        "a": "Hitri pregled po začetku običajno traja {recon}, Pentest {pentest} in test Deep {deep}. Med čakanjem portal prikazuje vaše mesto v vrsti in ocenjeni čas začetka, ko se test začne, pa prejmete e-pošto."
       }
     },
     "severity": {

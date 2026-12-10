@@ -217,7 +217,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               />
               <form action={askDeletionAction} data-delete-account className="mt-4">
                 <label className="flex items-start gap-2 text-sm leading-6 text-slate-700">
-                  <input type="checkbox" name="confirm" required className="mt-1.5" />
+                  <input type="checkbox" name="confirm" required className="mt-0.5" />
                   <span>{t("confirmDelete")}</span>
                 </label>
                 <button type="submit" className={`${BTN_SECONDARY} mt-3 px-4 py-2.5 text-sm`}>

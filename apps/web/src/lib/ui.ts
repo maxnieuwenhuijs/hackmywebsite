@@ -13,8 +13,8 @@ export const BTN_SECONDARY =
 export const CHOICE =
   "rounded-[2px] border border-slate-200 bg-white transition-colors hover:border-slate-400 has-[:checked]:border-blue-700 has-[:checked]:bg-blue-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-700";
 
-/** The radio button or tick box in it. */
-export const CHOICE_INPUT = "h-[18px] w-[18px] shrink-0 accent-blue-700 outline-none";
+/** The radio button or tick box in it, as large as every tick box of the site. The card shows the keyboard focus. */
+export const CHOICE_INPUT = "h-5 w-5 shrink-0 accent-blue-700 outline-none";
 
 /** The one field of a step. Its text is 16 pixels, so a phone does not zoom in on it. */
 export const STEP_INPUT =

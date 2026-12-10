@@ -261,7 +261,7 @@ export default async function NewAssessmentPage({
         })}
       </div>
       <label className={`mt-3 flex cursor-pointer items-start gap-4 p-4 ${CHOICE}`} data-elite>
-        <input name="premium" type="checkbox" value="on" defaultChecked={premium} className={`elite-check mt-0.5 ${CHOICE_INPUT}`} />
+        <input name="premium" type="checkbox" value="on" defaultChecked={premium} className={`elite-check ${CHOICE_INPUT}`} />
         <span className="min-w-0">
           <span className="block text-sm font-semibold text-slate-900">{tAll("packages.elite.title")}</span>
           <span className="mt-0.5 block text-xs leading-5 text-slate-600">{tAll("packages.elite.note")}</span>
@@ -322,11 +322,11 @@ export default async function NewAssessmentPage({
       </div>
       <div className="border-t border-slate-200 p-4 sm:p-5">
         <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-700">
-          <input name="consent" type="checkbox" required className={`mt-[3px] ${CHOICE_INPUT}`} />
+          <input name="consent" type="checkbox" required className="mt-0.5" />
           <span>{STANDARD_AUTHORIZATION}</span>
         </label>
         {/* The four documents the statement accepts, by the titles it names them with. A new tab, so the form keeps its choices. */}
-        <p className="ms-[30px] mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-5 text-slate-500" data-agreement-links>
+        <p className="ms-8 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-5 text-slate-500" data-agreement-links>
           <span>{tAll("legal.referenced")}</span>
           {AGREEMENT_DOCS.map((doc) => (
             <a key={doc.slug} className="font-medium text-blue-700 hover:underline" href={`/legal/${doc.slug}`} target="_blank" rel="noopener">
@@ -335,7 +335,7 @@ export default async function NewAssessmentPage({
           ))}
         </p>
         <label className="mt-4 hidden cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-700 group-has-[.tier-deep:checked]:flex">
-          <TickWhen field="tier" is="DEEP" name="consentDeep" className={`mt-[3px] ${CHOICE_INPUT}`} />
+          <TickWhen field="tier" is="DEEP" name="consentDeep" className="mt-0.5" />
           <span>{DEEP_AUTHORIZATION}</span>
         </label>
         <MoreInfo className="mt-4" label={more}>

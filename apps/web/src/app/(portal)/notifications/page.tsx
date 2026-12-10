@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { Icon } from "@/components/icon";
 import { IconLines, MoreInfo } from "@/components/portal/more-info";
+import { NotificationLink } from "@/components/portal/notification-link";
 import { BTN_SECONDARY } from "@/lib/ui";
 import { markNotificationsRead } from "./actions";
 import { getI18n } from "@/i18n/server";
@@ -47,7 +47,7 @@ export default async function NotificationsPage() {
             {notifications.map((notification) => {
               const shown = renderNotification(notification, reader);
               return (
-              <Link key={notification.id} href={notification.href || "/dashboard"} className="block px-5 py-4 hover:bg-slate-50">
+              <NotificationLink key={notification.id} id={notification.id} href={notification.href || "/notifications"} unread={!notification.readAt} className="block px-5 py-4 hover:bg-slate-50">
                 <div className="flex items-start gap-3">
                   <Icon name={notification.readAt ? "notifications_none" : "notifications_active"} size={18} className={notification.readAt ? "mt-0.5 text-slate-400" : "mt-0.5 text-blue-700"} />
                   <div className="min-w-0 flex-1">
@@ -58,7 +58,7 @@ export default async function NotificationsPage() {
                     {shown.body ? <p className="mt-1 text-sm leading-6 text-slate-500">{shown.body}</p> : null}
                   </div>
                 </div>
-              </Link>
+              </NotificationLink>
               );
             })}
           </div>

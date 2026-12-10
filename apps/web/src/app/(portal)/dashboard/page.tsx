@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { availableWalletCents, briefingCount } from "@/lib/assessments";
 import { getI18n } from "@/i18n/server";
 import { i18nFor } from "@/i18n/mail";
+import { NotificationLink } from "@/components/portal/notification-link";
 import { renderNotification } from "@/lib/notifications";
 import { packageLabel, runStatusLabel } from "@/app/(portal)/run-status";
 import { walletForDisplay } from "@/lib/wallet";
@@ -219,7 +220,7 @@ export default async function DashboardPage() {
           ) : (
             <div className="divide-y divide-slate-100">
               {notifications.map((notification) => (
-                <Link key={notification.id} href={notification.href || "/notifications"} className="block px-5 py-4 hover:bg-slate-50">
+                <NotificationLink key={notification.id} id={notification.id} href={notification.href || "/notifications"} unread={!notification.readAt} className="block px-5 py-4 hover:bg-slate-50">
                   <div className="flex items-start gap-3">
                     <Icon name={notification.readAt ? "notifications_none" : "notifications_active"} size={17} className={notification.readAt ? "mt-0.5 text-slate-400" : "mt-0.5 text-blue-700"} />
                     <div>
@@ -227,7 +228,7 @@ export default async function DashboardPage() {
                       {renderNotification(notification, reader).body ? <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-500">{renderNotification(notification, reader).body}</p> : null}
                     </div>
                   </div>
-                </Link>
+                </NotificationLink>
               ))}
             </div>
           )}

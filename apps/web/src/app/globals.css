@@ -74,6 +74,89 @@
     background: #1d4ed8;
     color: #ffffff;
   }
+
+  /* Every checkbox on the site, customer and staff: larger than the browser's own, and a tick
+     answers with a short movement (the mark springs in, a ring fades out around the box), so
+     nobody gives a consent without noticing. Only transitions, so a box that is ticked when the
+     page opens stays still. The margin classes on each box keep working. */
+  input[type="checkbox"] {
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1.5px solid #94a3b8;
+    border-radius: 2px;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 0 rgb(37 99 235 / 0.5);
+    cursor: pointer;
+    vertical-align: middle;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  /* The mark: a white tick cut out of a square, at rest scaled away. */
+  input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background-color: #ffffff;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    transform: scale(0);
+    transition: transform 100ms ease-in;
+  }
+
+  input[type="checkbox"]:hover:not(:disabled) {
+    border-color: #2563eb;
+  }
+
+  input[type="checkbox"]:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  /* Ticked: the box fills, and its shadow goes from a tight blue ring to a wide clear one. */
+  input[type="checkbox"]:checked {
+    border-color: #2563eb;
+    background-color: #2563eb;
+    box-shadow: 0 0 0 0.625rem rgb(37 99 235 / 0);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 600ms ease-out;
+  }
+
+  /* The mark grows past its size and settles. */
+  input[type="checkbox"]:checked::after {
+    transform: scale(1);
+    transition: transform 320ms cubic-bezier(0.34, 1.9, 0.64, 1) 30ms;
+  }
+
+  input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    input[type="checkbox"],
+    input[type="checkbox"]:checked,
+    input[type="checkbox"]::after,
+    input[type="checkbox"]:checked::after {
+      transition: none;
+    }
+  }
+
+  /* A forced palette (Windows contrast themes) drops our colours: give the box back to the browser. */
+  @media (forced-colors: active) {
+    input[type="checkbox"] {
+      appearance: auto;
+    }
+
+    input[type="checkbox"]::after {
+      display: none;
+    }
+  }
 }
 
 /* Code in a guide: a record, a command or a tag that has to be copied exactly. The site's own

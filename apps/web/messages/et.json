@@ -789,7 +789,7 @@
         },
         "complete": {
           "title": "Valmis",
-          "text": "Saadame e-postiga 48 tunni üleandmiskoodi. Deep testi aruanne avaldatakse alles pärast seda, kui meie meeskonna ekspert on selle leiud üle vaadanud."
+          "text": "Saadame e-postiga 48 tunni üleandmiskoodi."
         }
       },
       "empty": "Hindamisi veel pole",
@@ -1335,7 +1335,7 @@
       },
       "duration": {
         "q": "Kui kaua see aega võtab?",
-        "a": "Kiirskaneerimine võtab pärast algust tavaliselt {recon}, Pentest {pentest} ja Deep test {deep}. Oodates näitab portaal teie kohta järjekorras ja hinnangulist algusaega ning saate e-kirja, kui teie käivitus algab. Deep testi aruanne tuleb pärast seda, kui meie meeskonna ekspert on leiud üle vaadanud."
+        "a": "Kiirskaneerimine võtab pärast algust tavaliselt {recon}, Pentest {pentest} ja Deep test {deep}. Oodates näitab portaal teie kohta järjekorras ja hinnangulist algusaega ning saate e-kirja, kui teie käivitus algab."
       }
     },
     "severity": {

@@ -676,7 +676,7 @@ export async function DomainScreens({
               className={`mt-6 ${STEP_INPUT}`}
             />
             <label className="mt-4 flex cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-700">
-              <input name="confirm" type="checkbox" required className={`mt-[3px] ${CHOICE_INPUT}`} />
+              <input name="confirm" type="checkbox" required className="mt-0.5" />
               <span>{t("manual.confirm", { host })}</span>
             </label>
           </>

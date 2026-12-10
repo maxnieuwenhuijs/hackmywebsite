@@ -789,7 +789,7 @@
         },
         "complete": {
           "title": "Pabeigts",
-          "text": "Mēs nosūtām 48 stundu piegādes kodu pa e-pastu. Deep testa ziņojums tiek izsniegts tikai pēc tam, kad mūsu komandas eksperts ir pārskatījis tā atradumus."
+          "text": "Mēs nosūtām 48 stundu piegādes kodu pa e-pastu."
         }
       },
       "empty": "Vēl nav novērtējumu",
@@ -1335,7 +1335,7 @@
       },
       "duration": {
         "q": "Cik ilgi tas aizņems?",
-        "a": "Ātrā skenēšana pēc sākuma parasti aizņem {recon}, Pentest {pentest} un Deep tests {deep}. Kamēr gaidāt, portālā redzama jūsu vieta rindā un aptuvenais sākuma laiks, un jūs saņemat e-pastu, kad tests sākas. Deep testa ziņojums seko, kad mūsu komandas eksperts ir pārskatījis atradumus."
+        "a": "Ātrā skenēšana pēc sākuma parasti aizņem {recon}, Pentest {pentest} un Deep tests {deep}. Kamēr gaidāt, portālā redzama jūsu vieta rindā un aptuvenais sākuma laiks, un jūs saņemat e-pastu, kad tests sākas."
       }
     },
     "severity": {
