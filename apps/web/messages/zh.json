@@ -42,6 +42,22 @@
     "orderedText": "在门户中实时跟踪测试进度。您可以看到智能体正在做什么，以及报告何时封存。",
     "openPortal": "打开门户"
   },
+  "legal": {
+    "metaTitle": "法律信息 | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai（Nerd B.V. 旗下服务）的通用条款、测试授权书、隐私声明及其他法律文件。",
+    "eyebrow": "法律信息",
+    "title": "每次测试背后的约定",
+    "intro": "我们在获得许可的前提下攻击网站。这些文件说明您允许我们做什么、我们承诺什么、我们的责任到哪里为止，以及我们如何处理您的数据。前四份文件构成您每次订购测试时接受的协议。",
+    "version": "版本 {version}，自 {date} 起生效",
+    "print": "打印或保存为 PDF",
+    "contents": "目录",
+    "languageNote": "法律文件有荷兰语和英语两个版本。您正在阅读英语文本。两者不一致时，以荷兰语文本为准。",
+    "registered": "在荷兰商会（KVK）注册，注册号 {kvk}",
+    "more": "其他文件",
+    "questionsTitle": "对这些文件有疑问？",
+    "questionsText": "hackmywebsite.ai 是 {company} 旗下的服务。欢迎来信，会有真人回复：",
+    "referenced": "本声明提及的文件："
+  },
   "languagePicker": {
     "label": "语言：{language}",
     "list": "选择语言",
@@ -68,6 +84,12 @@
       "email": "邮箱",
       "phone": "电话",
       "vat": "增值税号"
+    },
+    "legal": {
+      "terms": "条款",
+      "privacy": "隐私",
+      "cookies": "Cookie",
+      "all": "全部法律文件"
     }
   },
   "siteHeader": {
@@ -1533,6 +1555,9 @@
     "sendLink": "发送魔法链接",
     "localNote": "本地模式会立即让您登录。它只存在于本地部署中。",
     "mailNote": "我们会通过邮件向您发送一个只能使用一次、{minutes} 分钟后过期的链接。我们只将此地址用于您的账户、通知和交付代码。",
+    "legal": "登录即表示您接受{terms}。{privacy}说明了我们如何处理您的数据。",
+    "legalTerms": "通用条款",
+    "legalPrivacy": "隐私声明",
     "continueNote": "登录后，您将继续前往所请求的页面。",
     "backToSite": "返回网站",
     "needHelp": "需要帮助？",

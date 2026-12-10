@@ -42,6 +42,22 @@
     "orderedText": "Acompanhe a execução em direto no portal. Pode ver o que os agentes estão a fazer e quando o relatório é selado.",
     "openPortal": "Abrir o portal"
   },
+  "legal": {
+    "metaTitle": "Informação legal | hackmywebsite.ai",
+    "metaDescription": "As condições gerais, a autorização de teste, a declaração de privacidade e os restantes documentos legais da hackmywebsite.ai, um serviço da Nerd B.V.",
+    "eyebrow": "Informação legal",
+    "title": "Os acordos por trás de cada avaliação",
+    "intro": "Atacamos websites, com autorização. Estes documentos dizem o que nos permite fazer, o que prometemos, onde termina a nossa responsabilidade e o que fazemos com os seus dados. Os quatro primeiros formam o contrato que aceita em cada avaliação que encomenda.",
+    "version": "Versão {version}, em vigor desde {date}",
+    "print": "Imprimir ou guardar como PDF",
+    "contents": "Índice",
+    "languageNote": "Os documentos legais existem em neerlandês e em inglês. Está a ler o texto em inglês. Em caso de diferença, prevalece o texto neerlandês.",
+    "registered": "registada na Câmara de Comércio neerlandesa (KVK) com o número {kvk}",
+    "more": "Os outros documentos",
+    "questionsTitle": "Uma pergunta sobre estes documentos?",
+    "questionsText": "A hackmywebsite.ai é um serviço da {company}. Escreva-nos e responde-lhe uma pessoa:",
+    "referenced": "Os documentos que esta declaração refere:"
+  },
   "languagePicker": {
     "label": "Idioma: {language}",
     "list": "Escolha um idioma",
@@ -68,6 +84,12 @@
       "email": "E-mail",
       "phone": "Telefone",
       "vat": "IVA"
+    },
+    "legal": {
+      "terms": "Condições",
+      "privacy": "Privacidade",
+      "cookies": "Cookies",
+      "all": "Todos os documentos legais"
     }
   },
   "siteHeader": {
@@ -1533,6 +1555,9 @@
     "sendLink": "Enviar ligação mágica",
     "localNote": "O modo local inicia sessão de imediato. Só existe numa instalação local.",
     "mailNote": "Enviamos-lhe por e-mail uma ligação que funciona uma vez e expira ao fim de {minutes} minutos. Só usamos este endereço para a sua conta, notificações e códigos de entrega.",
+    "legal": "Ao iniciar sessão, aceita as {terms}. A {privacy} explica o que fazemos com os seus dados.",
+    "legalTerms": "condições gerais",
+    "legalPrivacy": "declaração de privacidade",
     "continueNote": "Depois de iniciar sessão, continua para a página que pediu.",
     "backToSite": "Voltar ao site",
     "needHelp": "Precisa de ajuda?",

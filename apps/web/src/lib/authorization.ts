@@ -14,11 +14,19 @@ import { createHash } from "node:crypto";
 // The free retest ended on 9 December 2026 (src/lib/retests.ts), and its statement with it: no new record carries
 // it. The standard and the Deep statements did not change, so the version stays. The retest records from before
 // keep their own words in RunAuthorization.statement.
-export const AUTHORIZATION_VERSION = "2026-12-03.2";
+// 2026-12-10.1: the standard statement also accepts the agreement of /legal (src/lib/legal): the general terms and
+//               conditions, the testing authorisation, the acceptable use policy and the data processing agreement,
+//               by their version (AGREEMENT_VERSION in src/lib/legal/version.ts), and says the order is a business
+//               one. The Deep statement is unchanged.
+export const AUTHORIZATION_VERSION = "2026-12-10.1";
 
-/** Accepted for every tier. */
+/**
+ * Accepted for every tier. Its last three sentences tie the order to the agreement of /legal: the four documents
+ * are named by the titles of their English text and by AGREEMENT_VERSION (src/lib/legal/version.ts), which the
+ * unit test compares with these words. The order form links each of them next to the box.
+ */
 export const STANDARD_AUTHORIZATION =
-  "I own the selected domain or I am authorized to act for its owner. I authorize hackmywebsite.ai to run this security assessment against that domain and its www host, in the package I selected. I understand that the test traffic comes from the scanner addresses hackmywebsite.ai publishes, and that the price of the package is held when the assessment is queued: a completed assessment costs that price, and one that ends early with a partial result or that I cancel while it is running costs the work done, up to that price.";
+  "I own the selected domain or I am authorized to act for its owner. I authorize hackmywebsite.ai to run this security assessment against that domain and its www host, in the package I selected. I understand that the test traffic comes from the scanner addresses hackmywebsite.ai publishes, and that the price of the package is held when the assessment is queued: a completed assessment costs that price, and one that ends early with a partial result or that I cancel while it is running costs the work done, up to that price. I order this assessment for a business or a profession, not as a consumer. I have read and I accept version 1.0 of the General terms and conditions, the Testing authorisation and rules of engagement, the Acceptable use policy and the Data processing agreement of Nerd B.V., the company behind hackmywebsite.ai. I understand that a security test can disrupt a website, that these documents limit the liability of Nerd B.V., and that I indemnify Nerd B.V. against claims of third parties about this assessment.";
 
 /** Accepted on top of the standard statement, in its own box, for a Deep run only. */
 export const DEEP_AUTHORIZATION =

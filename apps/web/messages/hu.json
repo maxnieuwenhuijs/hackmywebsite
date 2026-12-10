@@ -42,6 +42,22 @@
     "orderedText": "Kövesse élőben a futtatást a portálon. Láthatja, mit csinálnak az ügynökök, és mikor kerül lezárásra a jelentés.",
     "openPortal": "Portál megnyitása"
   },
+  "legal": {
+    "metaTitle": "Jogi információk | hackmywebsite.ai",
+    "metaDescription": "A hackmywebsite.ai általános szerződési feltételei, tesztelési felhatalmazása, adatvédelmi nyilatkozata és további jogi dokumentumai. A szolgáltatást a Nerd B.V. nyújtja.",
+    "eyebrow": "Jogi információk",
+    "title": "A megállapodások minden teszt mögött",
+    "intro": "Weboldalakat támadunk, engedéllyel. Ezek a dokumentumok rögzítik, mit enged meg nekünk, mit vállalunk, hol ér véget a felelősségünk, és mit teszünk az adataival. Az első négy alkotja azt a szerződést, amelyet minden teszt megrendelésekor elfogad.",
+    "version": "{version} verzió, hatályos: {date}",
+    "print": "Nyomtatás vagy mentés PDF-ként",
+    "contents": "Tartalom",
+    "languageNote": "A jogi dokumentumok holland és angol nyelven léteznek. Ön az angol szöveget olvassa. Eltérés esetén a holland szöveg az irányadó.",
+    "registered": "bejegyezve a holland Kereskedelmi Kamaránál (KVK) {kvk} számon",
+    "more": "A többi dokumentum",
+    "questionsTitle": "Kérdése van ezekről a dokumentumokról?",
+    "questionsText": "A hackmywebsite.ai a(z) {company} szolgáltatása. Írjon nekünk, és egy ember válaszol:",
+    "referenced": "A dokumentumok, amelyeket ez a nyilatkozat megnevez:"
+  },
   "languagePicker": {
     "label": "Nyelv: {language}",
     "list": "Válasszon nyelvet",
@@ -68,6 +84,12 @@
       "email": "E-mail",
       "phone": "Telefon",
       "vat": "Adószám"
+    },
+    "legal": {
+      "terms": "Feltételek",
+      "privacy": "Adatvédelem",
+      "cookies": "Sütik",
+      "all": "Minden jogi dokumentum"
     }
   },
   "siteHeader": {
@@ -1533,6 +1555,9 @@
     "sendLink": "Varázslink küldése",
     "localNote": "Helyi módban azonnal bejelentkezik. Ez csak helyi telepítésen létezik.",
     "mailNote": "Egy egyszer használható linket küldünk, amely {minutes} perc után lejár. Ezt a címet csak a fiókjához, az értesítésekhez és az átadási kódokhoz használjuk.",
+    "legal": "A bejelentkezéssel elfogadja az {terms}. Az {privacy} leírja, mit teszünk az adataival.",
+    "legalTerms": "általános szerződési feltételeket",
+    "legalPrivacy": "adatvédelmi nyilatkozat",
     "continueNote": "Bejelentkezés után a kért oldalra jut.",
     "backToSite": "Vissza az oldalra",
     "needHelp": "Segítségre van szüksége?",

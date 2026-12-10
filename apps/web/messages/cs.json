@@ -42,6 +42,22 @@
     "orderedText": "Sledujte test živě v portálu. Uvidíte, co agenti dělají a kdy je zpráva zapečetěna.",
     "openPortal": "Otevřít portál"
   },
+  "legal": {
+    "metaTitle": "Právní informace | hackmywebsite.ai",
+    "metaDescription": "Všeobecné obchodní podmínky, pověření k testování, prohlášení o ochraně soukromí a další právní dokumenty služby hackmywebsite.ai, kterou provozuje Nerd B.V.",
+    "eyebrow": "Právní informace",
+    "title": "Dohody za každým testem",
+    "intro": "Útočíme na weby, se svolením. Tyto dokumenty říkají, co nám dovolujete, co slibujeme, kde končí naše odpovědnost a co děláme s vašimi údaji. První čtyři tvoří smlouvu, kterou přijímáte s každou objednávkou testu.",
+    "version": "Verze {version}, platná od {date}",
+    "print": "Vytisknout nebo uložit jako PDF",
+    "contents": "Obsah",
+    "languageNote": "Právní dokumenty existují v nizozemštině a v angličtině. Čtete anglický text. Pokud se liší, rozhoduje nizozemský text.",
+    "registered": "zapsaná u nizozemské obchodní komory (KVK) pod číslem {kvk}",
+    "more": "Ostatní dokumenty",
+    "questionsTitle": "Máte otázku k těmto dokumentům?",
+    "questionsText": "hackmywebsite.ai je služba společnosti {company}. Napište nám, odpoví vám člověk:",
+    "referenced": "Dokumenty, které toto prohlášení jmenuje:"
+  },
   "languagePicker": {
     "label": "Jazyk: {language}",
     "list": "Vyberte jazyk",
@@ -68,6 +84,12 @@
       "email": "E-mail",
       "phone": "Telefon",
       "vat": "DIČ"
+    },
+    "legal": {
+      "terms": "Podmínky",
+      "privacy": "Soukromí",
+      "cookies": "Cookies",
+      "all": "Všechny právní dokumenty"
     }
   },
   "siteHeader": {
@@ -1533,6 +1555,9 @@
     "sendLink": "Poslat přihlašovací odkaz",
     "localNote": "Místní režim vás přihlásí okamžitě. Existuje jen v místním nasazení.",
     "mailNote": "Pošleme vám odkaz, který funguje jednou a vyprší po {minutes} minutách. Tuto adresu používáme jen pro váš účet, upozornění a doručovací kódy.",
+    "legal": "Přihlášením přijímáte {terms}. Co děláme s vašimi údaji, popisuje {privacy}.",
+    "legalTerms": "všeobecné obchodní podmínky",
+    "legalPrivacy": "prohlášení o ochraně soukromí",
     "continueNote": "Po přihlášení budete pokračovat na stránku, kterou jste požadovali.",
     "backToSite": "Zpět na web",
     "needHelp": "Potřebujete pomoc?",

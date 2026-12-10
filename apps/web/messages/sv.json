@@ -42,6 +42,22 @@
     "orderedText": "Följ körningen live i portalen. Du ser vad agenterna gör och när rapporten förseglas.",
     "openPortal": "Öppna portalen"
   },
+  "legal": {
+    "metaTitle": "Juridiskt | hackmywebsite.ai",
+    "metaDescription": "De allmänna villkoren, testfullmakten, integritetspolicyn och de övriga juridiska dokumenten för hackmywebsite.ai, en tjänst från Nerd B.V.",
+    "eyebrow": "Juridiskt",
+    "title": "Avtalen bakom varje test",
+    "intro": "Vi angriper webbplatser, med tillstånd. De här dokumenten säger vad du låter oss göra, vad vi lovar, var vårt ansvar slutar och vad vi gör med dina uppgifter. De fyra första utgör avtalet som du godkänner med varje test du beställer.",
+    "version": "Version {version}, gäller från {date}",
+    "print": "Skriv ut eller spara som PDF",
+    "contents": "Innehåll",
+    "languageNote": "De juridiska dokumenten finns på nederländska och engelska. Du läser den engelska texten. Om de skiljer sig åt gäller den nederländska texten.",
+    "registered": "registrerat hos den nederländska handelskammaren (KVK) under nummer {kvk}",
+    "more": "De andra dokumenten",
+    "questionsTitle": "En fråga om de här dokumenten?",
+    "questionsText": "hackmywebsite.ai är en tjänst från {company}. Skriv till oss så svarar en människa:",
+    "referenced": "Dokumenten som den här förklaringen nämner:"
+  },
   "languagePicker": {
     "label": "Språk: {language}",
     "list": "Välj ett språk",
@@ -68,6 +84,12 @@
       "email": "E-post",
       "phone": "Telefon",
       "vat": "Moms"
+    },
+    "legal": {
+      "terms": "Villkor",
+      "privacy": "Integritet",
+      "cookies": "Kakor",
+      "all": "Alla juridiska dokument"
     }
   },
   "siteHeader": {
@@ -1533,6 +1555,9 @@
     "sendLink": "Skicka magisk länk",
     "localNote": "Lokalt läge loggar in dig direkt. Det finns bara i en lokal installation.",
     "mailNote": "Vi mejlar dig en länk som fungerar en gång och går ut efter {minutes} minuter. Vi använder bara den här adressen för ditt konto, aviseringar och leveranskoder.",
+    "legal": "När du loggar in godkänner du de {terms}. I {privacy} står vad vi gör med dina uppgifter.",
+    "legalTerms": "allmänna villkoren",
+    "legalPrivacy": "integritetspolicyn",
     "continueNote": "Efter inloggningen fortsätter du till sidan du bad om.",
     "backToSite": "Tillbaka till webbplatsen",
     "needHelp": "Behöver du hjälp?",

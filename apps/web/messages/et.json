@@ -42,6 +42,22 @@
     "orderedText": "Jälgige käivitust otse portaalis. Näete, mida agendid teevad ja millal aruanne pitseeritakse.",
     "openPortal": "Ava portaal"
   },
+  "legal": {
+    "metaTitle": "Õigusteave | hackmywebsite.ai",
+    "metaDescription": "Üldtingimused, testimisvolitus, privaatsusavaldus ja teised hackmywebsite.ai õigusdokumendid. Teenust pakub Nerd B.V.",
+    "eyebrow": "Õigusteave",
+    "title": "Kokkulepped iga testi taga",
+    "intro": "Me ründame veebisaite, loaga. Need dokumendid ütlevad, mida te meil teha lubate, mida me lubame, kus meie vastutus lõpeb ja mida me teie andmetega teeme. Esimesed neli moodustavad lepingu, millega nõustute iga testi tellimisel.",
+    "version": "Versioon {version}, kehtib alates {date}",
+    "print": "Prindi või salvesta PDF-ina",
+    "contents": "Sisukord",
+    "languageNote": "Õigusdokumendid on olemas hollandi ja inglise keeles. Loete ingliskeelset teksti. Erinevuste korral kehtib hollandikeelne tekst.",
+    "registered": "registreeritud Hollandi kaubanduskojas (KVK) numbri {kvk} all",
+    "more": "Teised dokumendid",
+    "questionsTitle": "Kas teil on nende dokumentide kohta küsimus?",
+    "questionsText": "hackmywebsite.ai on ettevõtte {company} teenus. Kirjutage meile ja teile vastab inimene:",
+    "referenced": "Dokumendid, mida see avaldus nimetab:"
+  },
   "languagePicker": {
     "label": "Keel: {language}",
     "list": "Valige keel",
@@ -68,6 +84,12 @@
       "email": "E-post",
       "phone": "Telefon",
       "vat": "KMKR"
+    },
+    "legal": {
+      "terms": "Tingimused",
+      "privacy": "Privaatsus",
+      "cookies": "Küpsised",
+      "all": "Kõik õigusdokumendid"
     }
   },
   "siteHeader": {
@@ -1533,6 +1555,9 @@
     "sendLink": "Saada võlulink",
     "localNote": "Kohalik režiim logib teid kohe sisse. See on olemas ainult kohalikus paigalduses.",
     "mailNote": "Saadame teile lingi, mis töötab üks kord ja aegub {minutes} minuti pärast. Kasutame seda aadressi ainult teie konto, teadete ja üleandmiskoodide jaoks.",
+    "legal": "Sisse logides nõustute {terms}. Mida me teie andmetega teeme, selgitab {privacy}.",
+    "legalTerms": "üldtingimustega",
+    "legalPrivacy": "privaatsusavaldus",
     "continueNote": "Pärast sisselogimist jätkate soovitud lehele.",
     "backToSite": "Tagasi saidile",
     "needHelp": "Vajate abi?",

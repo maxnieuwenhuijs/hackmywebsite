@@ -42,6 +42,22 @@
     "orderedText": "Seuraa ajoa reaaliajassa portaalissa. Näet, mitä agentit tekevät ja milloin raportti sinetöidään.",
     "openPortal": "Avaa portaali"
   },
+  "legal": {
+    "metaTitle": "Oikeudelliset tiedot | hackmywebsite.ai",
+    "metaDescription": "hackmywebsite.ai:n yleiset ehdot, testausvaltuutus, tietosuojaseloste ja muut oikeudelliset asiakirjat. Palvelun tarjoaa Nerd B.V.",
+    "eyebrow": "Oikeudelliset tiedot",
+    "title": "Sopimukset jokaisen testin takana",
+    "intro": "Hyökkäämme verkkosivustoille, luvalla. Nämä asiakirjat kertovat, mitä sallit meidän tehdä, mitä lupaamme, mihin vastuumme päättyy ja mitä teemme tiedoillasi. Neljä ensimmäistä muodostavat sopimuksen, jonka hyväksyt jokaisen testin tilauksen yhteydessä.",
+    "version": "Versio {version}, voimassa {date} alkaen",
+    "print": "Tulosta tai tallenna PDF-tiedostona",
+    "contents": "Sisällys",
+    "languageNote": "Oikeudelliset asiakirjat ovat olemassa hollanniksi ja englanniksi. Luet englanninkielistä tekstiä. Jos ne eroavat toisistaan, hollanninkielinen teksti ratkaisee.",
+    "registered": "rekisteröity Alankomaiden kauppakamariin (KVK) numerolla {kvk}",
+    "more": "Muut asiakirjat",
+    "questionsTitle": "Kysyttävää näistä asiakirjoista?",
+    "questionsText": "hackmywebsite.ai on yrityksen {company} palvelu. Kirjoita meille, niin ihminen vastaa:",
+    "referenced": "Asiakirjat, jotka tämä lausuma mainitsee:"
+  },
   "languagePicker": {
     "label": "Kieli: {language}",
     "list": "Valitse kieli",
@@ -68,6 +84,12 @@
       "email": "Sähköposti",
       "phone": "Puhelin",
       "vat": "ALV"
+    },
+    "legal": {
+      "terms": "Ehdot",
+      "privacy": "Tietosuoja",
+      "cookies": "Evästeet",
+      "all": "Kaikki oikeudelliset asiakirjat"
     }
   },
   "siteHeader": {
@@ -1533,6 +1555,9 @@
     "sendLink": "Lähetä kirjautumislinkki",
     "localNote": "Paikallinen tila kirjaa sinut sisään heti. Se on olemassa vain paikallisessa asennuksessa.",
     "mailNote": "Lähetämme sinulle linkin, joka toimii kerran ja vanhenee {minutes} minuutin kuluttua. Käytämme tätä osoitetta vain tiliisi, ilmoituksiin ja toimituskoodeihin.",
+    "legal": "Kirjautumalla hyväksyt {terms}. Tietojesi käsittelystä kertoo {privacy}.",
+    "legalTerms": "yleiset ehdot",
+    "legalPrivacy": "tietosuojaseloste",
     "continueNote": "Kirjautumisen jälkeen jatkat pyytämällesi sivulle.",
     "backToSite": "Takaisin sivustolle",
     "needHelp": "Tarvitsetko apua?",

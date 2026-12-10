@@ -42,6 +42,22 @@
     "orderedText": "Segui il test in diretta nel portale. Puoi vedere cosa fanno gli agenti e quando il report viene sigillato.",
     "openPortal": "Apri il portale"
   },
+  "legal": {
+    "metaTitle": "Note legali | hackmywebsite.ai",
+    "metaDescription": "Le condizioni generali, l’autorizzazione ai test, l’informativa sulla privacy e gli altri documenti legali di hackmywebsite.ai, un servizio di Nerd B.V.",
+    "eyebrow": "Note legali",
+    "title": "Gli accordi dietro ogni analisi",
+    "intro": "Attacchiamo siti web, con il permesso. Questi documenti dicono cosa ci autorizzi a fare, cosa promettiamo, dove finisce la nostra responsabilità e cosa facciamo con i tuoi dati. I primi quattro formano il contratto che accetti a ogni analisi che ordini.",
+    "version": "Versione {version}, in vigore dal {date}",
+    "print": "Stampa o salva come PDF",
+    "contents": "Indice",
+    "languageNote": "I documenti legali esistono in neerlandese e in inglese. Stai leggendo il testo inglese. In caso di differenze prevale il testo neerlandese.",
+    "registered": "iscritta alla Camera di commercio olandese (KVK) con il numero {kvk}",
+    "more": "Gli altri documenti",
+    "questionsTitle": "Una domanda su questi documenti?",
+    "questionsText": "hackmywebsite.ai è un servizio di {company}. Scrivici e ti risponde una persona:",
+    "referenced": "I documenti citati in questa dichiarazione:"
+  },
   "languagePicker": {
     "label": "Lingua: {language}",
     "list": "Scegli una lingua",
@@ -68,6 +84,12 @@
       "email": "Email",
       "phone": "Telefono",
       "vat": "P. IVA"
+    },
+    "legal": {
+      "terms": "Condizioni",
+      "privacy": "Privacy",
+      "cookies": "Cookie",
+      "all": "Tutti i documenti legali"
     }
   },
   "siteHeader": {
@@ -1533,6 +1555,9 @@
     "sendLink": "Invia magic link",
     "localNote": "La modalità locale ti fa accedere subito. Esiste solo in un’installazione locale.",
     "mailNote": "Ti inviamo un link che funziona una sola volta e scade dopo {minutes} minuti. Usiamo questo indirizzo solo per il tuo account, le notifiche e i codici di consegna.",
+    "legal": "Accedendo accetti le {terms}. L’{privacy} spiega cosa facciamo con i tuoi dati.",
+    "legalTerms": "condizioni generali",
+    "legalPrivacy": "informativa sulla privacy",
     "continueNote": "Dopo l’accesso prosegui alla pagina che avevi richiesto.",
     "backToSite": "Torna al sito",
     "needHelp": "Serve aiuto?",
