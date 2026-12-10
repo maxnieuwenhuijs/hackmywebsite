@@ -693,7 +693,8 @@
         "waiting": "Waiting for review",
         "uploaded": "Uploaded on {date}: {file} ({size}), signed by {signer}. You get a notification and a mail when it is decided.",
         "rejected": "The last document was not accepted",
-        "download": "Download the statement",
+        "download": "Download the statement (PDF)",
+        "record": "Download the record (PDF)",
         "downloadAfter": "for {host}. It names your account and carries a reference that belongs to this domain.",
         "step2": "Have it signed by a person who may authorize testing, with name, title, organisation, business email and phone.",
         "step3": "Upload a scan or photo of the signed statement (PDF, PNG or JPG, at most 10 MB) with the same details.",
@@ -1678,8 +1679,7 @@
         "0": "Everything in the Pentest",
         "1": "Proof of impact: the agents may change objects they create themselves, and revert them",
         "2": "Only with your explicit consent for tests that change data",
-        "3": "An expert from our team reviews every finding before the report is released to you",
-        "4": "With the released report, a link to plan a call with us about it"
+        "3": "With the released report, a link to plan a call with us about it"
       }
     },
     "onRequest": {
@@ -3945,7 +3945,8 @@
       },
       "statementValidity": {
         "1": "90 days from the date of signature",
-        "2": "90 days from the day we confirm it"
+        "2": "90 days from the day we confirm it",
+        "3": "the period of its article 6, from the day we confirm it"
       }
     },
     "holdCovers": {
@@ -5684,11 +5685,13 @@
           "mustNameValue": "{host}, account {email}, reference {reference}",
           "statement": "Statement",
           "statementValue": "Version {version}: valid for {validity}.",
+          "checksum": "Text checksum",
           "uploadedFrom": "Uploaded from",
           "unknownAddress": "unknown address",
           "unknownBrowser": "unknown browser",
           "versionLine": "The document must carry the line \"Statement version: {version}\".",
-          "versionMissing": "Without that line it is the older text, which counts from the date of signature. Reject it and ask for the current statement.",
+          "checksumLine": "The foot of the signed page must carry this text checksum. Another value means another text, target, account or reference.",
+          "versionMissing": "Without that line, or with another version, it is an older text. Reject it and ask for the current statement.",
           "v1": "This request is from before the statement had versions.",
           "v1Validity": "Its words count the 90 days from the date of signature, so an approval is valid for 90 days from the day of the upload, the closest date to the signature that we hold."
         }

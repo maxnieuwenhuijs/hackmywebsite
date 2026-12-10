@@ -23,8 +23,10 @@
 // what the customer pays (see "What the customer pays" in docs/WORKER-API.md).
 import { createCipheriv, createHash, createPublicKey, randomBytes, publicEncrypt, constants } from "node:crypto";
 import { promises as fs } from "node:fs";
+import net from "node:net";
 import os from "node:os";
 import path from "node:path";
+import { spawn } from "node:child_process";
 import { createRequestLog } from "./request-log.mjs";
 import { runSwarmScan } from "./scan-adapter.mjs";
 import { buildReportHtml as buildRealReportHtml } from "./report-pipeline.mjs";
@@ -47,6 +49,21 @@ const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 // That is why every real run so far uploaded a request log with 0 rows.
 const REQUEST_LOG_ROOT = path.join(REPO_ROOT, ".scan-logs");
 const requestLogFileFor = (runId) => path.join(REQUEST_LOG_ROOT, String(runId), "requests.jsonl");
+
+// Egress logging proxy. probe.mjs only logs the requests an agent chose to make through it;
+// nuclei and any raw curl or fetch call went unlogged, so a real run could send traffic and still
+// upload an empty request log. Every run now gets its own local mitmproxy: HTTP(S)_PROXY for curl,
+// node and go, NODE_USE_ENV_PROXY for fetch, and the nuclei shim on PATH. The addon writes one row
+// per request into the same .scan-logs file the portal reads. When the proxy cannot start the run
+// falls back to probe.mjs logging and keeps scanning.
+const EGRESS_PROXY_ON = String(process.env.HMW_EGRESS_PROXY ?? "1") !== "0";
+const MITMDUMP = process.env.HMW_MITMDUMP || path.join(os.homedir(), ".venvs", "mitm", "bin", "mitmdump");
+const MITM_ADDON = path.join(REPO_ROOT, "worker", "egress-proxy.py");
+const MITM_CA = process.env.HMW_MITM_CA || path.join(os.homedir(), ".mitmproxy", "mitmproxy-ca-cert.pem");
+const MITM_CA_BUNDLE = path.join(os.homedir(), ".mitmproxy", "hmw-ca-bundle.pem");
+const PROXY_BIN_DIR = path.join(REPO_ROOT, "worker", "bin");
+// Never send our own control traffic through the logging proxy: the model endpoint and the portal.
+const PROXY_SKIP_HOSTS = ["localhost", "127.0.0.1", "::1", "api.orcarouter.ai", "hackmywebsite.ai"];
 
 /**
  * Which scan runs. `swarm` (the default) is the real DSH scan through the adapter; `mock` is the
@@ -238,9 +255,132 @@ function reportLangFor(run) {
 function prepareScanEnv(run) {
   process.env.DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), ".dsh");
   process.env.DSH_PRICING_FILE = process.env.DSH_PRICING_FILE || path.join(REPO_ROOT, "pricing.deepseek.json");
-  process.env.HMW_REQUEST_LOG = requestLogFileFor(run.id);
+  // The egress proxy writes the request log; only the fallback path turns probe.mjs logging on.
+  delete process.env.HMW_REQUEST_LOG;
   process.env.HMW_RUN_ID = run.id;
   process.env.HMW_SCANNER_USER_AGENT = SCANNER_USER_AGENT;
+}
+
+/** A free localhost port for this run's proxy. */
+function freeProxyPort() {
+  return new Promise((resolve) => {
+    const server = net.createServer();
+    server.unref();
+    server.on("error", () => resolve(0));
+    server.listen(0, "127.0.0.1", () => {
+      const { port } = server.address();
+      server.close(() => resolve(port));
+    });
+  });
+}
+
+/** Resolve once something accepts connections on the port, or after the timeout. */
+function waitForPort(port, timeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  return new Promise((resolve) => {
+    const attempt = () => {
+      const socket = net.connect({ host: "127.0.0.1", port });
+      socket.once("connect", () => { socket.destroy(); resolve(true); });
+      socket.once("error", () => {
+        socket.destroy();
+        if (Date.now() > deadline) resolve(false);
+        else setTimeout(attempt, 100);
+      });
+    };
+    attempt();
+  });
+}
+
+/** The system roots plus our mitm CA, so proxied and direct TLS both verify. */
+async function ensureCaBundle() {
+  try {
+    const roots = await fs.readFile("/etc/ssl/certs/ca-certificates.crt", "utf8");
+    const mitm = await fs.readFile(MITM_CA, "utf8");
+    await fs.writeFile(MITM_CA_BUNDLE, `${roots}\n${mitm}`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Start this run's logging proxy. Returns null when it cannot start, so the run keeps scanning. */
+async function startEgressProxy({ runId, logFile }) {
+  if (!EGRESS_PROXY_ON) return null;
+  try {
+    await fs.access(MITMDUMP);
+    await fs.access(MITM_ADDON);
+  } catch {
+    log("egress proxy: mitmdump or the addon is missing", { run: runId, mitmdump: MITMDUMP });
+    return null;
+  }
+  if (!(await ensureCaBundle())) {
+    log("egress proxy: no CA bundle", { run: runId });
+    return null;
+  }
+  const port = await freeProxyPort();
+  if (!port) {
+    log("egress proxy: no free port", { run: runId });
+    return null;
+  }
+  const skip = [...PROXY_SKIP_HOSTS, new URL(WEB).host].filter(Boolean).join(",");
+  let child;
+  try {
+    child = spawn(MITMDUMP, ["--quiet", "-p", String(port), "-s", MITM_ADDON], {
+      env: { ...process.env, HMW_PROXY_LOG: logFile, HMW_RUN_ID: runId, HMW_PROXY_SKIP_HOSTS: skip },
+      stdio: "ignore",
+    });
+  } catch (error) {
+    log("egress proxy: spawn failed", { run: runId, error: error instanceof Error ? error.message : String(error) });
+    return null;
+  }
+  let exited = false;
+  child.on("exit", (code, signal) => {
+    exited = true;
+    log("egress proxy exited", { run: runId, code, signal });
+  });
+  if (!(await waitForPort(port, 8_000))) {
+    log("egress proxy: did not start listening", { run: runId, port });
+    try { child.kill("SIGKILL"); } catch {}
+    return null;
+  }
+  if (exited) return null;
+  return { child, port, stopped: false };
+}
+
+/** Point every child process of this run at the logging proxy and at its CA. */
+function applyEgressProxyEnv(proxy) {
+  const url = `http://127.0.0.1:${proxy.port}`;
+  const skip = [...PROXY_SKIP_HOSTS, new URL(WEB).host].filter(Boolean).join(",");
+  process.env.HMW_EGRESS_PROXY = url;
+  process.env.HTTP_PROXY = url;
+  process.env.HTTPS_PROXY = url;
+  process.env.http_proxy = url;
+  process.env.https_proxy = url;
+  process.env.NO_PROXY = skip;
+  process.env.no_proxy = skip;
+  // node's fetch ignores HTTP_PROXY unless this is set (node >= 24)
+  process.env.NODE_USE_ENV_PROXY = "1";
+  process.env.NODE_EXTRA_CA_CERTS = MITM_CA;
+  process.env.SSL_CERT_FILE = MITM_CA_BUNDLE;
+  process.env.CURL_CA_BUNDLE = MITM_CA_BUNDLE;
+  process.env.REQUESTS_CA_BUNDLE = MITM_CA_BUNDLE;
+  process.env.GIT_SSL_CAINFO = MITM_CA_BUNDLE;
+  process.env.PATH = `${PROXY_BIN_DIR}${path.delimiter}${process.env.PATH || ""}`;
+}
+
+/** Stop this run's proxy; the log file stays for the upload. */
+async function stopEgressProxy(proxy) {
+  if (!proxy || !proxy.child || proxy.stopped) return;
+  proxy.stopped = true;
+  const child = proxy.child;
+  try { child.kill("SIGTERM"); } catch {}
+  await new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      try { child.kill("SIGKILL"); } catch {}
+      resolve();
+    }, 3_000);
+    child.once("exit", () => { clearTimeout(timer); resolve(); });
+  });
 }
 
 /**
@@ -273,6 +413,8 @@ async function processRun(claim) {
   const abort = new AbortController();
   // stop: the order from the portal, if any. gone: the portal no longer lets us touch the run.
   const state = { stop: null, gone: false, wrapUp: false, internalCostCents: 0 };
+  // This run's logging proxy, when it started: stopped in the finally block.
+  let egressProxy = null;
   let seq = claim.nextEventSeq || 1;
   // Every request to the target goes through this helper: one JSONL row per request in the run directory.
   const requests = createRequestLog({ runId: run.id, userAgent: SCANNER_USER_AGENT, file: requestLogFileFor(run.id) });
@@ -367,6 +509,15 @@ async function processRun(claim) {
       } else {
         await fs.mkdir(path.dirname(requestLogFileFor(run.id)), { recursive: true }).catch(() => undefined);
         prepareScanEnv(run);
+        egressProxy = await startEgressProxy({ runId: run.id, logFile: requestLogFileFor(run.id) });
+        if (egressProxy) {
+          applyEgressProxyEnv(egressProxy);
+          log("egress proxy", { run: run.id, port: egressProxy.port });
+        } else {
+          // No proxy: fall back to the rows probe.mjs writes for the calls the agents make through it.
+          process.env.HMW_REQUEST_LOG = requestLogFileFor(run.id);
+          log("egress proxy: unavailable, using probe.mjs logging", { run: run.id });
+        }
         log("scan adapter", { run: run.id, adapter: SCAN_ADAPTER, engine: SCAN_ENGINE, lang: reportLangFor(run), mode: run.mode, premium: run.premium });
         if (run.premium) log("premium run", { run: run.id, requestedModel: run.requestedModel ?? null });
         result = await runSwarmScan({ run, signal: abort.signal, state, note, report, log, loadRunner: loadScanEngine });
@@ -450,6 +601,8 @@ async function processRun(claim) {
   } finally {
     clearInterval(heartbeat);
     abort.abort();
+    // The request log is uploaded before this runs; only then does the proxy go away.
+    await stopEgressProxy(egressProxy);
     // The real scan's artifacts (evidence, dossier, verification) are not kept on the worker:
     // they go to the customer sealed, or they stay for staff review through the portal.
     if (scanDir) await fs.rm(scanDir, { recursive: true, force: true }).catch(() => undefined);

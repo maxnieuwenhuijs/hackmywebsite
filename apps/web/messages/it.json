@@ -693,7 +693,8 @@
         "waiting": "In attesa di revisione",
         "uploaded": "Caricato il {date}: {file} ({size}), firmato da {signer}. Ricevi una notifica e un’email quando viene deciso.",
         "rejected": "L’ultimo documento non è stato accettato",
-        "download": "Scarica la dichiarazione",
+        "download": "Scarica la dichiarazione (PDF)",
+        "record": "Scarica la registrazione (PDF)",
         "downloadAfter": "per {host}. Indica il tuo account e riporta un riferimento che appartiene a questo dominio.",
         "step2": "Falla firmare da una persona che può autorizzare i test, con nome, qualifica, organizzazione, email aziendale e telefono.",
         "step3": "Carica una scansione o una foto della dichiarazione firmata (PDF, PNG o JPG, al massimo 10 MB) con gli stessi dati.",
@@ -1678,8 +1679,7 @@
         "0": "Tutto ciò che include il Pentest",
         "1": "Prova dell’impatto: gli agenti possono modificare oggetti creati da loro stessi e ripristinarli",
         "2": "Solo con il tuo consenso esplicito per i test che modificano dati",
-        "3": "Un esperto del nostro team esamina ogni risultato prima che il report ti venga rilasciato",
-        "4": "Insieme al report rilasciato, un link per fissare una chiamata con noi per parlarne"
+        "3": "Insieme al report rilasciato, un link per fissare una chiamata con noi per parlarne"
       }
     },
     "onRequest": {

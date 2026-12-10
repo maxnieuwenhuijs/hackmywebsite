@@ -693,7 +693,8 @@
         "waiting": "Odottaa tarkistusta",
         "uploaded": "Ladattu {date}: {file} ({size}), allekirjoittanut {signer}. Saat ilmoituksen ja viestin, kun asia on päätetty.",
         "rejected": "Viimeisintä asiakirjaa ei hyväksytty",
-        "download": "Lataa lausunto",
+        "download": "Lataa lausunto (PDF)",
+        "record": "Lataa kirjaus (PDF)",
         "downloadAfter": "kohteelle {host}. Siinä mainitaan tilisi, ja siinä on tähän verkkotunnukseen kuuluva viite.",
         "step2": "Anna se allekirjoitettavaksi henkilölle, joka saa valtuuttaa testauksen, nimen, tehtävänimikkeen, organisaation, työsähköpostin ja puhelinnumeron kera.",
         "step3": "Lataa skannaus tai valokuva allekirjoitetusta lausunnosta (PDF, PNG tai JPG, enintään 10 Mt) samoin tiedoin.",
@@ -1678,8 +1679,7 @@
         "0": "Kaikki, mitä Pentest sisältää",
         "1": "Todiste vaikutuksesta: agentit voivat muuttaa itse luomiaan objekteja ja palauttaa ne",
         "2": "Vain nimenomaisella suostumuksellasi tietoja muuttaviin testeihin",
-        "3": "Tiimimme asiantuntija käy läpi jokaisen havainnon ennen kuin raportti luovutetaan sinulle",
-        "4": "Luovutetun raportin mukana linkki, jolla voit sopia kanssamme puhelun siitä"
+        "3": "Luovutetun raportin mukana linkki, jolla voit sopia kanssamme puhelun siitä"
       }
     },
     "onRequest": {

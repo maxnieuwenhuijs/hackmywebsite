@@ -391,11 +391,11 @@ test("a free retest of a Deep test, queued before that offer ended, goes through
 
 // ---------------------------------------------------------------------- copy
 
-test("the Deep card states the review and the call, and no other card does", async () => {
+test("the Deep card states the call and promises no review, and no other card does", async () => {
   const customer = await runCustomer({ prefix: "deep-copy", balanceCents: 0 });
   const html = await (await customer.client.get("/assessments/new")).text();
   const card = (tier) => textOf(html.match(new RegExp(`<label\\b[^>]*data-package="${tier}"[^>]*>[\\s\\S]*?</label>`, "i"))?.[0] ?? "");
-  assert.ok(card("DEEP").includes("An expert from our team reviews every finding before the report is released to you"));
+  assert.doesNotMatch(card("DEEP"), /reviews every finding/i, "the Deep card promises no review");
   assert.doesNotMatch(card("DEEP"), /retest/i, "the Deep card offers no retest");
   assert.ok(card("DEEP").includes("With the released report, a link to plan a call with us about it"));
   for (const tier of ["RECON", "PENTEST"]) {

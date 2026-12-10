@@ -102,7 +102,7 @@ test("only a Deep test waits for an expert review, and its card says so and name
   ]);
   assert.equal(needsExpertReview("deep"), false, "only the exact tier");
   const deep = packageForTier("DEEP");
-  assert.ok(deep.contents.includes("An expert from our team reviews every finding before the report is released to you"));
+  assert.ok(!deep.contents.some((line) => /reviews every finding/i.test(line)), "the Deep card promises no review");
   assert.ok(deep.contents.includes("With the released report, a link to plan a call with us about it"));
   for (const entry of PACKAGES.filter((item) => !item.expertReview)) {
     assert.ok(!entry.contents.some((line) => /review|call/i.test(line)), `${entry.tier}: no review or call is promised`);

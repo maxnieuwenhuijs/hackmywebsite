@@ -693,7 +693,8 @@
         "waiting": "Laukiama peržiūros",
         "uploaded": "Įkelta {date}: {file} ({size}), pasirašė {signer}. Kai bus nuspręsta, gausite pranešimą ir laišką.",
         "rejected": "Paskutinis dokumentas nepriimtas",
-        "download": "Atsisiųskite pareiškimą",
+        "download": "Atsisiųskite pareiškimą (PDF)",
+        "record": "Atsisiųskite įrašą (PDF)",
         "downloadAfter": "domenui {host}. Jame nurodyta jūsų paskyra ir šiam domenui priklausantis nuorodos numeris.",
         "step2": "Paprašykite, kad jį pasirašytų asmuo, galintis leisti testuoti, nurodydamas vardą, pareigas, organizaciją, darbo el. paštą ir telefoną.",
         "step3": "Įkelkite pasirašyto pareiškimo skenuotą kopiją ar nuotrauką (PDF, PNG arba JPG, ne daugiau kaip 10 MB) su tais pačiais duomenimis.",
@@ -1678,8 +1679,7 @@
         "0": "Viskas, kas įeina į Pentest",
         "1": "Poveikio įrodymas: agentai gali keisti pačių sukurtus objektus ir atkurti jų pradinę būseną",
         "2": "Tik su jūsų aiškiu sutikimu testams, kurie keičia duomenis",
-        "3": "Mūsų komandos ekspertas peržiūri kiekvieną radinį prieš išleidžiant jums ataskaitą",
-        "4": "Kartu su išleista ataskaita: nuoroda pokalbiui su mumis apie ją suplanuoti"
+        "3": "Kartu su išleista ataskaita: nuoroda pokalbiui su mumis apie ją suplanuoti"
       }
     },
     "onRequest": {

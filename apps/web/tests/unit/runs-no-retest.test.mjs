@@ -138,9 +138,9 @@ test("no customer text offers or names a retest, in any language", () => {
   assert.doesNotMatch(source("src/lib/sample-report.ts"), /\bre-?test/i, "the sample report names no retest");
 });
 
-test("an expert from our team reviews a Deep test, in the card and in the texts around the review", () => {
+test("the Deep card promises no expert review, while the review still holds a Deep report", () => {
   const deep = packages.packageForTier("DEEP");
-  assert.ok(deep.contents.includes("An expert from our team reviews every finding before the report is released to you"));
+  assert.ok(!deep.contents.some((line) => /expert from our team/i.test(line)), "the Deep card promises no expert review");
   for (const [key, value] of english) {
     assert.doesNotMatch(String(value), /a person on our team|someone (on|from) our team/i, `${key} still says a person`);
     assert.doesNotMatch(String(value), /(?<!expert from )our team (has )?review(s|ed) (the|its|every) finding/i, `${key} names no expert`);

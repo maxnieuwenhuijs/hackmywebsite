@@ -292,6 +292,33 @@ export const SIGNER = {
   signerPhone: "+31 20 123 4567",
 };
 
+const CP1252 = new TextDecoder("windows-1252");
+
+/**
+ * The text of a PDF the app made (src/lib/pdf-core.ts), page by page: the words on one line joined
+ * by a space, the lines from the top of the page down. It reads no other PDF.
+ */
+export function pdfPages(bytes) {
+  const source = Buffer.from(bytes).toString("latin1");
+  const pages = [];
+  for (const stream of source.matchAll(/stream\n([\s\S]*?)\nendstream/g)) {
+    const lines = new Map();
+    for (const op of stream[1].matchAll(/1 0 0 1 (-?[\d.]+) (-?[\d.]+) Tm \(((?:\\.|[^\\)])*)\) Tj/g)) {
+      const text = op[3].replace(/\\([0-7]{3})|\\(.)/g, (_, octal, char) => (octal ? CP1252.decode(Uint8Array.of(parseInt(octal, 8))) : char));
+      const row = lines.get(op[2]) ?? [];
+      row.push({ x: Number(op[1]), text });
+      lines.set(op[2], row);
+    }
+    pages.push(
+      [...lines.entries()]
+        .sort(([a], [b]) => Number(b) - Number(a))
+        .map(([, row]) => row.sort((a, b) => a.x - b.x).map((part) => part.text).join(" "))
+        .join("\n"),
+    );
+  }
+  return pages;
+}
+
 /** Post the upload form of the signed-authorization method. `file: null` sends no file. */
 export async function uploadAuthorization(client, domainId, { fields = SIGNER, file = { name: "signed.pdf", bytes: PDF_BYTES, type: "application/pdf" }, confirm = true, origin = TEST.appUrl } = {}) {
   const body = new FormData();

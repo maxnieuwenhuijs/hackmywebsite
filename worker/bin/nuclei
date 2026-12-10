@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# nuclei does not honour HTTP(S)_PROXY, so while a run is active the worker puts this directory
+# first on PATH: the shim adds `-proxy <this run's logging proxy>` and then execs the real nuclei.
+# Without HMW_EGRESS_PROXY in the environment it behaves exactly like nuclei, so it is harmless
+# outside a run.
+set -u
+
+self_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+rest_path=""
+if [ -n "${PATH:-}" ]; then
+  while IFS= read -r part; do
+    [ -z "$part" ] && continue
+    [ "$part" = "$self_dir" ] && continue
+    rest_path="${rest_path:+$rest_path:}$part"
+  done <<< "$(printf '%s' "$PATH" | tr ':' '\n')"
+fi
+
+has_proxy=0
+for arg in "$@"; do
+  [ "$arg" = "-proxy" ] && has_proxy=1
+done
+
+if [ -n "${HMW_EGRESS_PROXY:-}" ] && [ "$has_proxy" -eq 0 ]; then
+  PATH="$rest_path" exec nuclei -proxy "$HMW_EGRESS_PROXY" "$@"
+fi
+PATH="$rest_path" exec nuclei "$@"

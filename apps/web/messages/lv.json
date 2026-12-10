@@ -693,7 +693,8 @@
         "waiting": "Gaida pārskatīšanu",
         "uploaded": "Augšupielādēts {date}: {file} ({size}), parakstījis {signer}. Kad būs pieņemts lēmums, jūs saņemsiet paziņojumu un e-pastu.",
         "rejected": "Pēdējais dokuments netika pieņemts",
-        "download": "Lejupielādējiet apliecinājumu",
+        "download": "Lejupielādējiet apliecinājumu (PDF)",
+        "record": "Lejupielādējiet ierakstu (PDF)",
         "downloadAfter": "domēnam {host}. Tajā ir norādīts jūsu konts un atsauce, kas pieder šim domēnam.",
         "step2": "Lieciet to parakstīt personai, kas drīkst pilnvarot testēšanu, norādot vārdu, amatu, organizāciju, darba e-pastu un tālruni.",
         "step3": "Augšupielādējiet parakstītā apliecinājuma skenējumu vai fotoattēlu (PDF, PNG vai JPG, ne vairāk kā 10 MB) ar tiem pašiem datiem.",
@@ -1678,8 +1679,7 @@
         "0": "Viss, kas ietilpst Pentest",
         "1": "Ietekmes pierādījums: aģenti drīkst mainīt pašu izveidotus objektus un atjaunot tos",
         "2": "Tikai ar jūsu skaidru piekrišanu testiem, kas maina datus",
-        "3": "Mūsu komandas eksperts pārskata katru atradumu, pirms ziņojums tiek jums izsniegts",
-        "4": "Kopā ar izsniegto ziņojumu: saite, lai ieplānotu sarunu ar mums par to"
+        "3": "Kopā ar izsniegto ziņojumu: saite, lai ieplānotu sarunu ar mums par to"
       }
     },
     "onRequest": {
