@@ -1998,6 +1998,84 @@
     "questions": "Questions",
     "updated": "Updated {date}",
     "minutes": "{minutes} min read",
+    "figures": {
+      "dashboard": {
+        "alt": "The dashboard of the portal after signing in. A checklist named Getting started shows three steps: verify a domain, set your report passphrase and start an assessment.",
+        "caption": "After you sign in, the dashboard shows the three steps to a first report."
+      },
+      "domain-dns": {
+        "alt": "The Domains page for example.com with the method DNS record selected. It shows the record type TXT, the name _hackmywebsite.example.com, the value to publish and a Check now button.",
+        "caption": "The Domains page gives the exact name and value of the record. Press Check now once the record is in place."
+      },
+      "domain-file": {
+        "alt": "The Domains page with the method File on the site selected. It shows the line the text file must contain and the address to serve it at.",
+        "caption": "The file method on the Domains page: the line to put in the file, and the address it must answer at."
+      },
+      "domain-meta": {
+        "alt": "The Domains page with the method Meta tag selected. It shows the tag to place in the head of the home page.",
+        "caption": "The meta tag method on the Domains page, with the tag to copy."
+      },
+      "domain-mailbox": {
+        "alt": "The Domains page with the method Role mailbox selected. It has a field for the mailbox with a Send code button, and a field for the code from the mail with a Verify button.",
+        "caption": "The role mailbox method: choose the mailbox, send the code and enter it on the same page."
+      },
+      "domain-verified": {
+        "alt": "The Domains page after a successful check. example.com is marked Verified, with the method, the date the proof is valid until, the account and the hostnames it covers.",
+        "caption": "After a successful check the page shows the proof on record: how it was given, until when it is valid and which hostnames it covers."
+      },
+      "report-key": {
+        "alt": "The Report key page with two fields for the passphrase and a button Create report key.",
+        "caption": "Choose your passphrase on the Report key page. It cannot be reset, so store it in a password manager."
+      },
+      "report-key-ready": {
+        "alt": "The Report key page once a key exists. It shows the key id and a button Download recovery kit.",
+        "caption": "The recovery kit is on the Report key page. Download it and keep it apart from the passphrase."
+      },
+      "choose-package": {
+        "alt": "The page for a new test with the packages Quick scan, Pentest and Deep, each with its price and what it includes, and a card for larger or recurring work on request. Pentest is selected.",
+        "caption": "The packages as you choose them when you start a test."
+      },
+      "authorize-start": {
+        "alt": "The step Authorization of a new test. A ticked box confirms that you own the domain or are authorized to act for its owner, and the button under it pays for the test and starts it.",
+        "caption": "Before a test starts you confirm that you may have the site tested. We keep that record with the test."
+      },
+      "test-running": {
+        "alt": "The page of a running test of example.com. It shows how much of the price has been used, the latest note of the agents, the package, the price, the amount used so far and the progress updates.",
+        "caption": "An example test of example.com while it runs: how far it is, the latest note of the agents and how much of the price has been used."
+      },
+      "test-findings": {
+        "alt": "The list Live findings of a running test. Four findings, each with a severity from critical to medium and a mark that says confirmed or suspected.",
+        "caption": "The findings so far in the example test, each with its severity and whether it is confirmed. The evidence is only in the sealed report."
+      },
+      "test-notes": {
+        "alt": "The notes of the agents during a test. Each note names the agent and says what it is checking. A red note marks something that needs attention.",
+        "caption": "The notes of the agents in the example test, as they appear while the test runs."
+      },
+      "test-complete": {
+        "alt": "The page of a completed test. A card named Final report says the code is active and has a button Open sealed report and a button to mail a new code.",
+        "caption": "When the test is done, its page shows the final report. The link and the code are in your email too."
+      },
+      "report-open": {
+        "alt": "The page Open your report with a field for the delivery code and a field for the report passphrase.",
+        "caption": "Enter the code from the email and your passphrase. The passphrase never leaves your browser."
+      },
+      "report-opened": {
+        "alt": "A report after it was decrypted in the browser. Buttons save it as HTML or as a ZIP file or print it to PDF, and the report itself is shown under them.",
+        "caption": "The opened report of the example test, with the buttons to save a copy."
+      },
+      "report-verdict": {
+        "alt": "The verdict of the sample report: one sentence on how the site stands, a bar with the number of findings per severity and a note on where to start.",
+        "caption": "The verdict in the [sample report](/sample-report): how the site stands, the findings per severity and where to start."
+      },
+      "report-finding": {
+        "alt": "A critical finding from the sample report with three parts, What we saw, Why it matters and How to fix, and under them the request and the response that prove it.",
+        "caption": "One finding from the [sample report](/sample-report): the three parts, and the request and response that prove it."
+      },
+      "report-plan": {
+        "alt": "The fix plan of the sample report in three columns, Today, This week and This month. Each item says how much effort it takes.",
+        "caption": "The fix plan in the [sample report](/sample-report): what to do today, this week and this month."
+      }
+    },
     "items": {
       "firstTest": {
         "title": "How to run your first website security test",

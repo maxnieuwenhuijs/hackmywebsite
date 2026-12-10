@@ -9,7 +9,7 @@ import { before, test } from "node:test";
 import assert from "node:assert/strict";
 import { TEST } from "../support/env.mjs";
 import { waitForApp } from "../support/http.mjs";
-import { GUIDES, guidePath } from "../../src/lib/guides.ts";
+import { GUIDES, figuresOf, guidePath, screenPath } from "../../src/lib/guides.ts";
 
 const SITE = "https://hackmywebsite.ai";
 const DUTCH = "/nl";
@@ -100,6 +100,46 @@ test("every guide carries structured data that parses", async () => {
   }
 });
 
+test("a guide shows its screens in the language of the page, described, sized, and with a picture that loads", async () => {
+  const sitemap = await (await fetch(`${TEST.appUrl}/sitemap.xml`)).text();
+  const pictures = new Set();
+  let shown = 0;
+  for (const guide of GUIDES) {
+    const names = [...new Set(figuresOf(guide).map((figure) => figure.name))];
+    for (const [language, path] of [["en", guidePath(guide)], ["nl", dutch(guidePath(guide))]]) {
+      const { html } = await page(path);
+      // A screen is a figure with a picture in it; a code sample is a figure without one.
+      const drawn = html.match(/<figure[^>]*><picture>/g) || [];
+      assert.equal(drawn.length, figuresOf(guide).length, `${path}: every screen of the guide is on the page`);
+      const article = structured(html).find((node) => node["@type"] === "Article" || node["@type"] === "TechArticle");
+      assert.deepEqual(article.image ?? [], names.map((name) => `${SITE}${screenPath(language, name)}`), `${path}: the screens in the structured data`);
+      const entry = sitemap.split("<url>").find((part) => part.trimStart().startsWith(`<loc>${SITE}${path}</loc>`));
+      assert.ok(entry, `${path} is in the sitemap`);
+      for (const name of names) {
+        const wide = screenPath(language, name);
+        const narrow = screenPath(language, name, true);
+        const image = html.match(new RegExp(`<img[^>]*src="${wide}"[^>]*>`));
+        assert.ok(image, `${path}: ${wide} is on the page`);
+        assert.match(image[0], /alt="[^"]{60,}"/, `${path}: ${name} is described for a reader who cannot see it`);
+        assert.match(image[0], /width="[0-9]{3,4}"/, `${path}: ${name} states its width`);
+        assert.match(image[0], /height="[0-9]{3,4}"/, `${path}: ${name} states its height`);
+        assert.match(image[0], /loading="lazy"/, `${path}: ${name} loads when the reader gets near`);
+        assert.match(html, new RegExp(`<source[^>]*media="[(]max-width: 639px[)]"[^>]*srcset="${narrow}"`, "i"), `${path}: ${name} has a picture for a narrow window`);
+        assert.ok(entry.includes(`<image:loc>${SITE}${wide}</image:loc>`), `${path}: ${wide} is in the sitemap`);
+        pictures.add(wide);
+        pictures.add(narrow);
+        shown += 1;
+      }
+    }
+  }
+  assert.ok(shown >= 40, "the guides show screens in English and in Dutch");
+  for (const picture of pictures) {
+    const response = await fetch(`${TEST.appUrl}${picture}`);
+    assert.equal(response.status, 200, picture);
+    assert.equal(response.headers.get("content-type"), "image/webp", picture);
+  }
+});
+
 test("a guide shows no unfilled placeholder, no message key, no em dash and no emoji", async () => {
   for (const path of ["/guides", ...GUIDES.map((guide) => guidePath(guide))]) {
     const text = textOf((await page(path)).html);
@@ -113,7 +153,8 @@ test("a guide shows no unfilled placeholder, no message key, no em dash and no e
 test("the prices in a guide are the prices the portal sells", async () => {
   const text = textOf((await page("/guides/quick-scan-vs-pentest-vs-deep")).html);
   for (const price of ["€249", "€990", "from €2,490"]) assert.ok(text.includes(price), `${price} on the package guide`);
-  assert.match(text, /at most €50/);
+  // The guides quote the highest clean-result fee of the packages, the one of Deep (guideValues in src/lib/guide-content.ts).
+  assert.match(text, /at most €200\b/);
   assert.doesNotMatch(text, /\$\d/, "no dollar amount");
 });
 
@@ -258,7 +299,7 @@ test("a Dutch guide shows no unfilled placeholder, no message key, no em dash, a
     assert.doesNotMatch(text, /\p{Extended_Pictographic}/u, `emoji on ${path}`);
   }
   const text = textOf((await page("/nl/guides/quick-scan-vs-pentest-vs-deep")).html);
-  for (const price of [/€\s249\b/, /€\s990\b/, /vanaf €\s2\.490\b/, /maximaal €\s50\b/]) assert.match(text, price, `${price} on the Dutch package guide`);
+  for (const price of [/€\s249\b/, /€\s990\b/, /vanaf €\s2\.490\b/, /maximaal €\s200\b/]) assert.match(text, price, `${price} on the Dutch package guide`);
   assert.doesNotMatch(text, /\$\d/, "no dollar amount");
 });
 

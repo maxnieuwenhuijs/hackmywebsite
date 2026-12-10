@@ -1998,6 +1998,84 @@
     "questions": "Vragen",
     "updated": "Bijgewerkt op {date}",
     "minutes": "{minutes} min leestijd",
+    "figures": {
+      "dashboard": {
+        "alt": "Het dashboard van het portaal na het inloggen. De checklist Aan de slag toont drie stappen: verifieer een domein, stel je rapportwachtwoordzin in en start een test.",
+        "caption": "Na het inloggen toont het dashboard de drie stappen naar een eerste rapport."
+      },
+      "domain-dns": {
+        "alt": "De pagina Domeinen voor example.com met de methode DNS-record gekozen. Je ziet het recordtype TXT, de naam _hackmywebsite.example.com, de waarde die je publiceert en de knop Nu controleren.",
+        "caption": "De pagina Domeinen geeft de exacte naam en waarde van het record. Klik op Nu controleren zodra het record er staat."
+      },
+      "domain-file": {
+        "alt": "De pagina Domeinen met de methode Bestand op de site gekozen. Je ziet de regel die in het tekstbestand moet staan en het adres waarop het bereikbaar moet zijn.",
+        "caption": "De bestandsmethode op de pagina Domeinen: de regel voor in het bestand, en het adres waarop het moet antwoorden."
+      },
+      "domain-meta": {
+        "alt": "De pagina Domeinen met de methode Metatag gekozen. Je ziet de tag die in de head van de homepage moet komen.",
+        "caption": "De metatagmethode op de pagina Domeinen, met de tag om te kopiëren."
+      },
+      "domain-mailbox": {
+        "alt": "De pagina Domeinen met de methode Functioneel mailadres gekozen. Er is een veld voor het mailadres met de knop Code versturen, en een veld voor de code uit de mail met de knop Verifiëren.",
+        "caption": "De methode met een functioneel mailadres: kies het adres, verstuur de code en vul die op dezelfde pagina in."
+      },
+      "domain-verified": {
+        "alt": "De pagina Domeinen na een geslaagde controle. example.com staat op Geverifieerd, met de methode, de datum tot wanneer het bewijs geldig is, het account en de hostnamen die eronder vallen.",
+        "caption": "Na een geslaagde controle toont de pagina het vastgelegde bewijs: hoe het is geleverd, tot wanneer het geldig is en voor welke hostnamen het geldt."
+      },
+      "report-key": {
+        "alt": "De pagina Rapportsleutel met twee velden voor de wachtwoordzin en de knop Rapportsleutel maken.",
+        "caption": "Kies je wachtwoordzin op de pagina Rapportsleutel. Herstellen kan niet, dus bewaar hem in een wachtwoordmanager."
+      },
+      "report-key-ready": {
+        "alt": "De pagina Rapportsleutel zodra er een sleutel is. Je ziet het sleutel-id en de knop Herstelkit downloaden.",
+        "caption": "De herstelkit staat op de pagina Rapportsleutel. Download hem en bewaar hem apart van de wachtwoordzin."
+      },
+      "choose-package": {
+        "alt": "De pagina voor een nieuwe test met de pakketten Snelle scan, Pentest en Deep, elk met de prijs en wat erin zit, en een kaart voor groter of terugkerend werk op aanvraag. Pentest is gekozen.",
+        "caption": "De pakketten zoals je ze kiest wanneer je een test start."
+      },
+      "authorize-start": {
+        "alt": "De stap Machtiging van een nieuwe test. Een aangevinkt vakje bevestigt dat het domein van jou is of dat je bevoegd bent om namens de eigenaar te handelen, en de knop eronder betaalt de test en start hem.",
+        "caption": "Voordat een test start, bevestig je dat je de site mag laten testen. Die vastlegging bewaren we bij de test."
+      },
+      "test-running": {
+        "alt": "De pagina van een lopende test van example.com. Je ziet hoeveel van de prijs is gebruikt, de laatste notitie van de agents, het pakket, de prijs, het bedrag dat tot nu toe is gebruikt en de voortgangsupdates.",
+        "caption": "Een voorbeeldtest van example.com terwijl hij loopt: hoe ver hij is, de laatste notitie van de agents en hoeveel van de prijs is gebruikt."
+      },
+      "test-findings": {
+        "alt": "De lijst Live bevindingen van een lopende test. Vier bevindingen, elk met een ernst van kritiek tot middel en de aanduiding bevestigd of vermoed.",
+        "caption": "De bevindingen tot nu toe in de voorbeeldtest, elk met de ernst en of ze bevestigd zijn. Het bewijs staat alleen in het verzegelde rapport."
+      },
+      "test-notes": {
+        "alt": "De notities van de agents tijdens een test. Elke notitie noemt de agent en zegt wat die controleert. Een rode notitie markeert iets dat aandacht vraagt.",
+        "caption": "De notities van de agents in de voorbeeldtest, zoals ze verschijnen terwijl de test loopt."
+      },
+      "test-complete": {
+        "alt": "De pagina van een voltooide test. De kaart Eindrapport meldt dat de code actief is en heeft de knop Verzegeld rapport openen en een knop om een nieuwe code te mailen.",
+        "caption": "Als de test klaar is, toont de pagina van de test het eindrapport. De link en de code staan ook in je e-mail."
+      },
+      "report-open": {
+        "alt": "De pagina Open je rapport met een veld voor de leveringscode en een veld voor de rapportwachtwoordzin.",
+        "caption": "Vul de code uit de e-mail en je wachtwoordzin in. De wachtwoordzin verlaat je browser nooit."
+      },
+      "report-opened": {
+        "alt": "Een rapport nadat het in de browser is ontsleuteld. Met knoppen sla je het op als HTML of als ZIP-bestand of druk je het af naar PDF, en daaronder staat het rapport zelf.",
+        "caption": "Het geopende rapport van de voorbeeldtest, met de knoppen om een kopie op te slaan."
+      },
+      "report-verdict": {
+        "alt": "Het oordeel van het voorbeeldrapport: één zin over hoe de site ervoor staat, een balk met het aantal bevindingen per ernst en een aanwijzing waar je begint.",
+        "caption": "Het oordeel in het [voorbeeldrapport](/sample-report): hoe de site ervoor staat, de bevindingen per ernst en waar je begint."
+      },
+      "report-finding": {
+        "alt": "Een kritieke bevinding uit het voorbeeldrapport met drie delen, Wat we zagen, Waarom het ertoe doet en Zo los je het op, en daaronder het verzoek en het antwoord die het bewijzen.",
+        "caption": "Eén bevinding uit het [voorbeeldrapport](/sample-report): de drie delen, en het verzoek en antwoord die het bewijzen."
+      },
+      "report-plan": {
+        "alt": "Het herstelplan van het voorbeeldrapport in drie kolommen, Vandaag, Deze week en Deze maand. Bij elk punt staat hoeveel werk het is.",
+        "caption": "Het herstelplan in het [voorbeeldrapport](/sample-report): wat je vandaag, deze week en deze maand doet."
+      }
+    },
     "items": {
       "firstTest": {
         "title": "Zo start je je eerste beveiligingstest van je website",

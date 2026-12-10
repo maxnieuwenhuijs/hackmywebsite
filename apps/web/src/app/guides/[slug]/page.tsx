@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuideCard } from "@/components/guides/guide-card";
+import { GuideFigure } from "@/components/guides/guide-figure";
 import { JsonLd, RichText } from "@/components/guides/rich-text";
 import { Icon } from "@/components/icon";
 import { SiteHeader } from "@/components/site-header";
@@ -9,7 +10,7 @@ import { englishMessages } from "@/i18n/messages";
 import { leaveAddressWithoutText } from "@/i18n/page";
 import { getI18n, getT } from "@/i18n/server";
 import { createTranslator } from "@/i18n/translator";
-import { guideCard, guideValues, hasGuideText, loadGuide, type GuideSection } from "@/lib/guide-content";
+import { guideCard, guideScreens, guideValues, hasGuideText, loadGuide, type GuideSection } from "@/lib/guide-content";
 import { GUIDES_PATH, guideByKey, guideBySlug, guidePath, plainText, type Guide } from "@/lib/guides";
 import { hrefFor, pageAlternates, pageUrl } from "@/lib/page-languages";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -24,7 +25,7 @@ async function readGuide(slug: string) {
   const { locale, t, f } = await getI18n("guides");
   const values = guideValues(f, await getT("tiers.bands"));
   const english = createTranslator("en", englishMessages, englishMessages, "guides");
-  return { guide, locale, t, f, values, content: loadGuide(guide, t, english, values) };
+  return { guide, locale, t, f, values, content: loadGuide(guide, t, english, values, locale) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -64,16 +65,21 @@ function Section({ section }: { section: GuideSection }) {
       {section.steps.length ? (
         <ol className="mt-6 space-y-3">
           {section.steps.map((step, index) => (
-            <li key={index} className="flex gap-4 rounded-[2px] border border-slate-200 bg-white p-5">
-              <span aria-hidden="true" className="text-xs font-semibold leading-6 text-slate-400">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3 className="text-base font-semibold text-slate-900">{step.title}</h3>
-                <p className="mt-1 text-sm leading-6 text-slate-600">
-                  <RichText text={step.text} />
-                </p>
+            <li key={index} className="overflow-hidden rounded-[2px] border border-slate-200 bg-white p-5">
+              <div className="flex gap-4">
+                <span aria-hidden="true" className="text-xs font-semibold leading-6 text-slate-400">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="text-base font-semibold text-slate-900">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                    <RichText text={step.text} />
+                  </p>
+                </div>
               </div>
+              {step.figures.map((picture) => (
+                <GuideFigure key={picture.name} picture={picture} inStep />
+              ))}
             </li>
           ))}
         </ol>
@@ -144,6 +150,9 @@ function Section({ section }: { section: GuideSection }) {
           </pre>
         </figure>
       ))}
+      {section.figures.map((picture) => (
+        <GuideFigure key={picture.name} picture={picture} />
+      ))}
       {section.after.map((paragraph, index) => (
         <p key={index} className="mt-4 text-base leading-7 text-slate-700">
           <RichText text={paragraph} />
@@ -176,6 +185,7 @@ export default async function GuidePage({ params }: Props) {
   ];
   const howTo = guide.howToSection === undefined ? null : content.sections[guide.howToSection];
   const organisation = { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/icon.svg` };
+  const screens = guideScreens(guide, language).map((src) => `${SITE_URL}${src}`);
 
   return (
     <main className="bg-white">
@@ -192,6 +202,7 @@ export default async function GuidePage({ params }: Props) {
               inLanguage: language,
               datePublished: guide.published,
               dateModified: guide.updated,
+              ...(screens.length ? { image: screens } : {}),
               mainEntityOfPage: url,
               author: organisation,
               publisher: organisation,
@@ -229,6 +240,7 @@ export default async function GuidePage({ params }: Props) {
                       position: index + 1,
                       name: plainText(step.title),
                       text: plainText(step.text),
+                      ...(step.figures[0] ? { image: `${SITE_URL}${step.figures[0].wide.src}` } : {}),
                     })),
                   },
                 ]

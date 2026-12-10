@@ -1,0 +1,386 @@
+{
+  "en": {
+    "dashboard": {
+      "desktop": {
+        "width": 1608,
+        "height": 1296
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1330
+      }
+    },
+    "domain-dns": {
+      "desktop": {
+        "width": 1197,
+        "height": 908
+      },
+      "mobile": {
+        "width": 776,
+        "height": 1474
+      }
+    },
+    "domain-file": {
+      "desktop": {
+        "width": 1197,
+        "height": 806
+      },
+      "mobile": {
+        "width": 776,
+        "height": 1290
+      }
+    },
+    "domain-meta": {
+      "desktop": {
+        "width": 1197,
+        "height": 677
+      },
+      "mobile": {
+        "width": 776,
+        "height": 1166
+      }
+    },
+    "domain-mailbox": {
+      "desktop": {
+        "width": 1197,
+        "height": 854
+      },
+      "mobile": {
+        "width": 776,
+        "height": 1650
+      }
+    },
+    "domain-verified": {
+      "desktop": {
+        "width": 1197,
+        "height": 534
+      },
+      "mobile": {
+        "width": 776,
+        "height": 1064
+      }
+    },
+    "report-key": {
+      "desktop": {
+        "width": 1200,
+        "height": 627
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1220
+      }
+    },
+    "report-key-ready": {
+      "desktop": {
+        "width": 1200,
+        "height": 494
+      },
+      "mobile": {
+        "width": 780,
+        "height": 818
+      }
+    },
+    "choose-package": {
+      "desktop": {
+        "width": 1155,
+        "height": 1299
+      },
+      "mobile": {
+        "width": 720,
+        "height": 1728
+      }
+    },
+    "authorize-start": {
+      "desktop": {
+        "width": 1200,
+        "height": 759
+      },
+      "mobile": {
+        "width": 780,
+        "height": 2036
+      }
+    },
+    "test-running": {
+      "desktop": {
+        "width": 1200,
+        "height": 1061
+      },
+      "mobile": {
+        "width": 780,
+        "height": 2074
+      }
+    },
+    "test-findings": {
+      "desktop": {
+        "width": 1200,
+        "height": 711
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1364
+      }
+    },
+    "test-notes": {
+      "desktop": {
+        "width": 1200,
+        "height": 917
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1352
+      }
+    },
+    "test-complete": {
+      "desktop": {
+        "width": 1200,
+        "height": 1002
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1432
+      }
+    },
+    "report-open": {
+      "desktop": {
+        "width": 1128,
+        "height": 915
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1436
+      }
+    },
+    "report-opened": {
+      "desktop": {
+        "width": 1128,
+        "height": 1370
+      },
+      "mobile": {
+        "width": 780,
+        "height": 2070
+      }
+    },
+    "report-verdict": {
+      "desktop": {
+        "width": 1320,
+        "height": 803
+      },
+      "mobile": {
+        "width": 748,
+        "height": 1550
+      }
+    },
+    "report-finding": {
+      "desktop": {
+        "width": 1320,
+        "height": 875
+      },
+      "mobile": {
+        "width": 748,
+        "height": 1894
+      }
+    },
+    "report-plan": {
+      "desktop": {
+        "width": 1344,
+        "height": 971
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1960
+      }
+    }
+  },
+  "nl": {
+    "dashboard": {
+      "desktop": {
+        "width": 1608,
+        "height": 1302
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1370
+      }
+    },
+    "domain-dns": {
+      "desktop": {
+        "width": 1197,
+        "height": 908
+      },
+      "mobile": {
+        "width": 776,
+        "height": 1474
+      }
+    },
+    "domain-file": {
+      "desktop": {
+        "width": 1197,
+        "height": 806
+      },
+      "mobile": {
+        "width": 776,
+        "height": 1338
+      }
+    },
+    "domain-meta": {
+      "desktop": {
+        "width": 1197,
+        "height": 677
+      },
+      "mobile": {
+        "width": 776,
+        "height": 1166
+      }
+    },
+    "domain-mailbox": {
+      "desktop": {
+        "width": 1197,
+        "height": 890
+      },
+      "mobile": {
+        "width": 776,
+        "height": 1746
+      }
+    },
+    "domain-verified": {
+      "desktop": {
+        "width": 1197,
+        "height": 540
+      },
+      "mobile": {
+        "width": 776,
+        "height": 1024
+      }
+    },
+    "report-key": {
+      "desktop": {
+        "width": 1200,
+        "height": 657
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1308
+      }
+    },
+    "report-key-ready": {
+      "desktop": {
+        "width": 1200,
+        "height": 494
+      },
+      "mobile": {
+        "width": 780,
+        "height": 866
+      }
+    },
+    "choose-package": {
+      "desktop": {
+        "width": 1155,
+        "height": 1359
+      },
+      "mobile": {
+        "width": 720,
+        "height": 1768
+      }
+    },
+    "authorize-start": {
+      "desktop": {
+        "width": 1200,
+        "height": 789
+      },
+      "mobile": {
+        "width": 780,
+        "height": 2036
+      }
+    },
+    "test-running": {
+      "desktop": {
+        "width": 1200,
+        "height": 1127
+      },
+      "mobile": {
+        "width": 780,
+        "height": 2218
+      }
+    },
+    "test-findings": {
+      "desktop": {
+        "width": 1200,
+        "height": 711
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1406
+      }
+    },
+    "test-notes": {
+      "desktop": {
+        "width": 1200,
+        "height": 983
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1450
+      }
+    },
+    "test-complete": {
+      "desktop": {
+        "width": 1200,
+        "height": 1002
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1528
+      }
+    },
+    "report-open": {
+      "desktop": {
+        "width": 1128,
+        "height": 981
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1556
+      }
+    },
+    "report-opened": {
+      "desktop": {
+        "width": 1128,
+        "height": 1451
+      },
+      "mobile": {
+        "width": 780,
+        "height": 2202
+      }
+    },
+    "report-verdict": {
+      "desktop": {
+        "width": 1320,
+        "height": 845
+      },
+      "mobile": {
+        "width": 748,
+        "height": 1590
+      }
+    },
+    "report-finding": {
+      "desktop": {
+        "width": 1320,
+        "height": 875
+      },
+      "mobile": {
+        "width": 748,
+        "height": 1990
+      }
+    },
+    "report-plan": {
+      "desktop": {
+        "width": 1344,
+        "height": 1043
+      },
+      "mobile": {
+        "width": 780,
+        "height": 1960
+      }
+    }
+  }
+}

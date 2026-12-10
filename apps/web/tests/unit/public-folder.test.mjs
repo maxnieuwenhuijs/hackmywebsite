@@ -23,6 +23,11 @@ const ALLOWED = [
   // The 3D models of the homepage scroll scene (src/components/scroll-scene-stage.ts), built from
   // models-src/ by scripts/build-models.mjs: meshes and textures only, by name.
   /^models\/(laptop|padlock|server-rack)\.glb$/,
+  // The screens the guides show (src/lib/guides.ts), per language. scripts/capture-guide-screens.mjs
+  // makes them in the local test stack from an example account that tests example.com: pictures only,
+  // never of a customer's account or report. tests/unit/guides.test.mjs holds the folder to the
+  // screens the guides name.
+  /^guide-screens\/[a-z]{2}\/[a-z]+(-[a-z]+)*\.webp$/,
 ];
 
 function filesUnder(dir, prefix = "") {
