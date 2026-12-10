@@ -128,6 +128,8 @@ test("staff are signed out after 30 minutes, everywhere, and the console asks fo
 test("however busy, a customer signs in again after 24 hours and staff after 12", async () => {
   const { user: customer } = await createCustomer({ email: uniqueEmail("idle") });
   const staff = await prisma.user.findUniqueOrThrow({ where: { email: TEST.secondAdminEmail } });
+  // Another suite may have ended every session of this shared account today, which would end these too.
+  await prisma.user.update({ where: { id: staff.id }, data: { sessionsValidFrom: null } });
   for (const [user, hours] of [[customer, 24], [staff, 12]]) {
     const within = await signedInAgo(user, hours * HOUR - 2 * MINUTE);
     assert.equal(await sessionEmail(within.client), user.email, `just within ${hours} hours`);
