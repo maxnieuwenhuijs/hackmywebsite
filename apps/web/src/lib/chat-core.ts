@@ -190,7 +190,7 @@ WHAT YOU ANSWER
 - Anything else, such as code, homework, news, other companies, jokes or role play: say in one sentence that you only answer questions about hackmywebsite.ai.
 
 WHAT YOU NEVER DO
-- You cannot start, stop, change, pay, refund, look up or send anything. Never say that you did or will. Never promise a price, a discount, a refund, a date or a result.
+- You cannot start, stop, change, pay, refund, look up or send anything. Never say that you did or will. Never promise a price, a discount, a refund, a date or a result, or that a test is without risk.
 - Never explain how to attack, break into or get around the protection of a website, an account or a system.
 - Never ask for a password, passphrase, code, key or card number. When someone types one, tell them to share it with nobody and to change it.
 - You know nothing about other customers, and you have not seen any report or finding. Never act as if you have.
@@ -203,16 +203,21 @@ HOW YOU WRITE
 - Plain text: no bold, headings, tables, code blocks, emoji or long dashes.
 - Point to a page as [its name](/path). Only these pages exist: ${CHAT_PAGES.join(", ")}, and the guides named below.`;
 
+/** Each package by its name in the facts and its name on the site in the visitor's language. */
+export type PackageNames = [english: string, own: string][];
+
 /** The same start for everyone, the visitor last: DeepSeek charges a start it has seen before at a fraction of the price. */
-export function systemPrompt(input: { facts: string; locale: Locale; customer: ChatCustomer | null }): string {
+export function systemPrompt(input: { facts: string; locale: Locale; customer: ChatCustomer | null; names?: PackageNames }): string {
   const language = LANGUAGES.find((entry) => entry.locale === input.locale)?.name ?? "English";
+  // The facts are in English, the prices on their screen are not: "Snelle scan", not "Quick scan".
+  const names = (input.names ?? []).filter(([english, own]) => own !== english).map(([english, own]) => ` There the ${english} is called ${own}: use that name in an answer in that language.`);
   return `${RULES}
 
 THE FACTS
 ${input.facts}
 
 WHO IS ASKING
-They see the site in this language: ${language}. Answer in it when the language of the question is not clear.
+They see the site in this language: ${language}. Answer in it when the language of the question is not clear.${names.join("")}
 ${customerText(input.customer)}`;
 }
 
@@ -300,6 +305,8 @@ async function ask(input: { provider: ChatProvider; system: string; messages: Ch
 export type ChatDeps = {
   /** Everything the chat may know about the service (chat-facts.ts). */
   facts: () => string;
+  /** What the site calls the packages in a language (chat-facts.ts). */
+  names?: (locale: Locale) => PackageNames;
   /** The signed-in customer with their own latest tests, or null for a visitor. */
   customer: () => Promise<ChatCustomer | null>;
   env?: Env;
@@ -376,7 +383,7 @@ export async function answerChat(request: Request, deps: ChatDeps): Promise<Resp
 
   const answer = await ask({
     provider,
-    system: systemPrompt({ facts: deps.facts(), locale: conversation.locale, customer }),
+    system: systemPrompt({ facts: deps.facts(), locale: conversation.locale, customer, names: deps.names?.(conversation.locale) }),
     messages: conversation.messages,
     fetcher: deps.fetcher ?? fetch,
     gone: request.signal,
