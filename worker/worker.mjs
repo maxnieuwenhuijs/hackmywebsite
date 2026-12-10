@@ -3,22 +3,31 @@
 // The contract is docs/WORKER-API.md.
 //
 // This file is intentionally standalone: no database, no Next.js imports and no
-// customer secrets. The scan adapter is a mock by default; the real adapter is
-// plugged in at runScan() and must honour the same signals:
+// customer secrets. The scan itself runs through an adapter:
+//   - HMW_SCAN_ADAPTER=swarm (default): the real scan. `scan-adapter.mjs` drives the
+//     repo's DSH engine (one agent via runner.mjs, or the ten-lane swarm via swarm.mjs
+//     with HMW_SCAN_ENGINE=swarm), meters real tokens and enforces the budget; the report
+//     is built by the gated pipeline in `report-pipeline.mjs` and only leaves this worker
+//     when that pipeline publishes.
+//   - HMW_SCAN_ADAPTER=mock: the old hard-coded scan. It sends no traffic and invents its
+//     cost, and exists for local demos and a portal test without the DSH runtime.
+// The adapter must honour the same signals:
 //   - signal.aborted        stop now and kill the whole process tree (stop order, lost run)
 //   - state.wrapUp          the budget is used up: stop exploring and write the report
-//   - report(progress)      tell the portal where the run stands (cost, findings, coverage, phase)
+//   - report(progress)      tell the portal where the run stands (cost, findings, coverage, phase, tokens)
 //   - userAgent             the User-Agent every request of the scan must carry
-//   - http.fetch(url, init) the logging HTTP helper (request-log.mjs). Every request to the target
-//                           goes through it: it sends userAgent and writes the run's request log,
-//                           one JSONL row per request, which is uploaded at the end of the run
+//   - http.fetch(url, init) the logging HTTP helper (request-log.mjs); the real scan writes the
+//                           same log from `probe.mjs` through the HMW_REQUEST_LOG file
 //
 // The worker never names a price. It reports its internal cost; the portal derives
 // what the customer pays (see "What the customer pays" in docs/WORKER-API.md).
 import { createCipheriv, createHash, createPublicKey, randomBytes, publicEncrypt, constants } from "node:crypto";
 import { promises as fs } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { createRequestLog } from "./request-log.mjs";
+import { runSwarmScan } from "./scan-adapter.mjs";
+import { buildReportHtml as buildRealReportHtml } from "./report-pipeline.mjs";
 
 const WEB = (process.env.HMW_WEB_URL || "http://localhost:3123").replace(/\/+$/, "");
 const TOKEN = process.env.HMW_WORKER_TOKEN || "local-worker-token-2026";
@@ -26,7 +35,30 @@ const RUNS_DIR = process.env.HMW_RUNS_DIR || path.join(process.cwd(), "worker-ru
 const POLL_MS = Number(process.env.HMW_POLL_MS || 5_000);
 const HEARTBEAT_MS = Number(process.env.HMW_HEARTBEAT_MS || 15_000);
 const MOCK_SCAN_MS = Number(process.env.HMW_MOCK_SCAN_MS || 15_000);
-const VERSION = "worker-service-0.4";
+const VERSION = "worker-service-0.5";
+
+// The repo this worker runs from: the real scan engine, the report pipeline and the prompts
+// all live relative to it (the folder is deployed as a checkout, not as two loose files).
+const REPO_ROOT = path.resolve(import.meta.dirname, "..");
+
+/**
+ * Which scan runs. `swarm` (the default) is the real DSH scan through the adapter; `mock` is the
+ * old hard-coded scan that sends no traffic, kept for local demos and for a portal test without
+ * the DSH runtime.
+ */
+const SCAN_ADAPTER = (process.env.HMW_SCAN_ADAPTER || "swarm").trim().toLowerCase() === "mock" ? "mock" : "swarm";
+
+/**
+ * Which engine the adapter drives. `agent` starts one DSH agent through `runner.mjs` (the runner's
+ * own coverage goal decides `coverage.complete`); `swarm` starts the ten-lane swarm with the in-run
+ * Overseer through `swarm.mjs`. Both meter real tokens, enforce the budget and share the runner's
+ * bus and scan files; the swarm is the production promise, the single agent the cheaper first test.
+ */
+const SCAN_ENGINE = (process.env.HMW_SCAN_ENGINE || "agent").trim().toLowerCase() === "swarm" ? "swarm" : "agent";
+
+/** The report language when the run did not ask for one (the run carries the customer's locale). */
+const REPORT_LANG = (process.env.HMW_REPORT_LANG || "en").trim().toLowerCase().replace(/[^a-z]/g, "").slice(0, 5) || "en";
+
 // The source address is observed (observeEgress below), never taken from configuration. The one use
 // of HMW_EGRESS_IP left is a local test, where no egress tunnel stands in front of the portal: with
 // HMW_WEB_URL on localhost, the worker says that address in x-forwarded-for, as the tunnel and the
@@ -100,7 +132,7 @@ function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 }
 
-function buildReportHtml(run, findings) {
+function buildMockReportHtml(run, findings) {
   const rows = findings.map((finding) => `<article class="finding ${escapeHtml(finding.severity)}"><span class="badge">${escapeHtml(finding.severity.toUpperCase())}</span><h2>${escapeHtml(finding.title)}</h2><p>${escapeHtml(finding.endpoint)}</p></article>`).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sealed report ${escapeHtml(run.host)}</title><style>
   body{font:15px/1.6 Arial,sans-serif;background:#f1f5f9;color:#0f172a;margin:0}main{max-width:860px;margin:0 auto;padding:36px 22px}.sheet{background:#fff;border:1px solid #e2e8f0;padding:34px}.brand{font:700 11px monospace;letter-spacing:.14em;text-transform:uppercase;color:#1d4ed8}h1{font-size:32px;margin:16px 0 6px}.meta{color:#64748b;font-size:13px}.finding{border:1px solid #e2e8f0;padding:12px 14px;margin:10px 0}.badge{font:700 10px monospace;border:1px solid #cbd5e1;padding:2px 6px}.finding h2{font-size:16px;margin:6px 0 0}.finding p{color:#64748b;font:11px monospace;margin:4px 0 0}.note{border:1px solid #e2e8f0;background:#f8fafc;padding:12px;margin:18px 0;font-size:13px}.foot{border-top:1px solid #e2e8f0;margin-top:28px;padding-top:12px;color:#64748b;font-size:12px}@media(max-width:600px){.sheet{padding:22px}h1{font-size:26px}}
@@ -182,6 +214,47 @@ async function runScan({ run, signal, state, note, report }) {
     await pause(MOCK_SCAN_MS / steps, signal);
   }
   return { findings, coverage: { routesProbed: 3 * steps, complete: !signal.aborted && !state.wrapUp }, internalCostCents };
+}
+
+/** The report language: the run's own locale, sanitized like the report pipeline does. */
+function reportLangFor(run) {
+  const lang = String(run?.language || REPORT_LANG).toLowerCase().replace(/[^a-z]/g, "").slice(0, 5);
+  return lang || REPORT_LANG;
+}
+
+/**
+ * Everything the real scan and the report pipeline need in the environment before the engine is
+ * imported: the DSH home (dsh-runtime falls back to a folder that need not exist), the pricing
+ * file that matches the model actually used, and the request-log file `probe.mjs` appends to.
+ * Values already set by the operator win.
+ */
+function prepareScanEnv(runDir, run) {
+  process.env.DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), ".dsh");
+  process.env.DSH_PRICING_FILE = process.env.DSH_PRICING_FILE || path.join(REPO_ROOT, "pricing.deepseek.json");
+  process.env.HMW_REQUEST_LOG = path.join(runDir, "requests.jsonl");
+  process.env.HMW_RUN_ID = run.id;
+  process.env.HMW_SCANNER_USER_AGENT = SCANNER_USER_AGENT;
+}
+
+/**
+ * The engine the adapter drives. Only the runner is imported for its bus and its readers; with
+ * `HMW_SCAN_ENGINE=swarm` the start/stop calls go to the swarm (ten lanes plus the in-run
+ * Overseer), which writes the same scan files and emits on the same bus.
+ */
+async function loadScanEngine() {
+  const runner = await import("../runner.mjs");
+  if (SCAN_ENGINE !== "swarm") return runner;
+  const swarm = await import("../swarm.mjs");
+  return {
+    ...runner,
+    startScan: (args) => {
+      // startSwarm runs the whole engagement; the adapter follows the same bus and files.
+      swarm
+        .startSwarm({ id: args.id, url: args.url, budgetUsd: args.budgetUsd, aggressive: Boolean(args.aggressive), mode: "swarm" })
+        .catch((error) => log("swarm start failed", { run: args.id, error: error instanceof Error ? error.message : String(error) }));
+    },
+    stopScan: (id) => swarm.stopSwarm(id) || runner.stopScan(id),
+  };
 }
 
 async function processRun(claim) {
@@ -266,6 +339,8 @@ async function processRun(claim) {
     }
   };
   const complete = (body) => post(`/api/worker/runs/${run.id}/complete`, body);
+  // The real scan's own directory (repo scans/<run.id>): removed after the report is sealed.
+  let scanDir = null;
 
   try {
     let first = await beat();
@@ -278,9 +353,20 @@ async function processRun(claim) {
       if (state.gone) return;
       if (!state.stop && first?.sourceIpMeasured !== claim.egress.ip) throw new Error("The portal did not confirm the source address of this run. No scan traffic was sent.");
     }
-    const result = state.stop
-      ? { findings: [], coverage: {}, internalCostCents: 0 }
-      : await runScan({ run, claim, signal: abort.signal, state, note, report, userAgent: SCANNER_USER_AGENT, http: requests });
+    let result = { findings: [], coverage: {}, internalCostCents: 0 };
+    if (!state.stop) {
+      if (SCAN_ADAPTER === "mock") {
+        result = await runScan({ run, claim, signal: abort.signal, state, note, report, userAgent: SCANNER_USER_AGENT, http: requests });
+      } else {
+        prepareScanEnv(runDir, run);
+        log("scan adapter", { run: run.id, adapter: SCAN_ADAPTER, engine: SCAN_ENGINE, lang: reportLangFor(run), mode: run.mode, premium: run.premium });
+        if (run.premium) log("premium run on the default model", { run: run.id, requestedModel: run.requestedModel ?? null });
+        result = await runSwarmScan({ run, signal: abort.signal, state, note, report, log, loadRunner: loadScanEngine });
+        scanDir = result.scanDir || null;
+        // An adapter error means no scan ran at all: fail the run rather than deliver an empty report.
+        if (result.status === "ERROR" && !state.stop) throw new Error(result.error || "the scan adapter failed");
+      }
+    }
     state.internalCostCents = Math.max(state.internalCostCents, result.internalCostCents || 0);
     if (state.gone) return;
 
@@ -294,7 +380,27 @@ async function processRun(claim) {
 
     // Seal to the key from the claim. If the customer replaced the key meanwhile, the
     // portal answers 409 stale_key with the new one: seal again and upload once more.
-    const html = buildReportHtml(run, result.findings);
+    let html;
+    if (SCAN_ADAPTER === "mock") {
+      html = buildMockReportHtml(run, result.findings);
+    } else {
+      // The real report is built by the gated pipeline (evidence, claims, copy audit, kit).
+      // It fails closed: a blocked gate means no report leaves this worker and staff decide.
+      const built = await buildRealReportHtml({ scanDir, lang: reportLangFor(run), signal: abort.signal, log });
+      if (!built.published) {
+        await uploadRequestLog();
+        const answer = await complete({
+          status: "INCONCLUSIVE",
+          internalCostCents: state.internalCostCents,
+          coverage: result.coverage,
+          findings: result.findings,
+          error: `report gate: ${built.reasons.join(" | ")}`.slice(0, 4_000),
+        });
+        log("report blocked for review", { run: run.id, status: answer?.status, reasons: built.reasons.slice(0, 3) });
+        return;
+      }
+      html = built.html;
+    }
     let reportKey = claim.reportKey;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
@@ -312,12 +418,17 @@ async function processRun(claim) {
     await uploadRequestLog();
     // The charge is derived by the portal from the internal cost. The worker never names a price.
     // The final findings and coverage go with this call: the portal reads them, and only
-    // them, to decide whether the result is clean.
+    // them, to decide whether the result is clean. A real scan also reports its AI usage, so
+    // the portal can price and show the run.
+    const ai = result.tokens
+      ? { tokens: result.tokens, model: result.model, provider: result.provider }
+      : {};
     const done = await complete({
       status: result.coverage.complete ? "COMPLETE" : "PARTIAL",
       internalCostCents: state.internalCostCents,
       coverage: result.coverage,
       findings: result.findings,
+      ...ai,
     });
     log("completed", { run: run.id, status: done?.status, chargedCents: done?.chargedCents });
   } catch (error) {
@@ -331,6 +442,9 @@ async function processRun(claim) {
   } finally {
     clearInterval(heartbeat);
     abort.abort();
+    // The real scan's artifacts (evidence, dossier, verification) are not kept on the worker:
+    // they go to the customer sealed, or they stay for staff review through the portal.
+    if (scanDir) await fs.rm(scanDir, { recursive: true, force: true }).catch(() => undefined);
     await fs.rm(runDir, { recursive: true, force: true }).catch(() => undefined);
   }
 }

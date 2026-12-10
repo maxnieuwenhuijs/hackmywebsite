@@ -1,8 +1,38 @@
 # Worker client
 
-`worker.mjs` is the reference client for the hackmywebsite.ai worker API (`docs/WORKER-API.md`). With `request-log.mjs`, its logging HTTP helper, it is two standalone Node files without dependencies: no database, no Next.js imports, no customer secrets. Deploy the folder.
+`worker.mjs` is the reference client for the hackmywebsite.ai worker API (`docs/WORKER-API.md`). With `request-log.mjs`, its logging HTTP helper, it is a standalone Node client: no database, no Next.js imports, no customer secrets.
 
-It runs a mock scan. It proves the whole life of a run against a portal without the swarm runtime and without sending any traffic. The real scan adapter is plugged in at `runScan()`.
+**It runs the real scan by default** (`HMW_SCAN_ADAPTER=swarm`): it starts the repo's DSH engine for the claimed run, brokers stop orders and the budget, reports the real token cost, builds the report with the gated pipeline (evidence, claims, copy audit, kit) and uploads only the sealed ciphertext. `HMW_SCAN_ADAPTER=mock` keeps the old hard-coded scan that sends no traffic, for local demos and for a portal test without the DSH runtime. The real run needs a checkout of this repository (the engine, prompts and report kit live next to this folder), the DSH runtime and the model key.
+
+## Real scan (the adapter)
+
+| Variable | Meaning |
+|---|---|
+| `HMW_SCAN_ADAPTER` | `swarm` (default, real) or `mock` |
+| `HMW_SCAN_ENGINE` | `agent` (default: one DSH agent via `runner.mjs`) or `swarm` (ten lanes plus the in-run Overseer via `swarm.mjs`) |
+| `HMW_REPORT_LANG` | report language when the run carries none (default `en`) |
+| `DSH_HOME` | the DSH home with the profiles and `.credentials.yaml` (default `%USERPROFILE%\.dsh`) |
+| `DSH_PRICING_FILE` | the pricing file that matches the model actually used (for a DeepSeek run: `pricing.deepseek.json`) |
+| `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` | what the portal is told the run used (default `deepseek-flash` / `deepseek`) |
+| `AI_USD_EUR_RATE` | EUR per USD, for the cap → budget conversion (default 0.92) |
+| `HMW_SCAN_MAX_MS` | safety ceiling for one scan (default 6 hours) |
+
+The adapter (`scan-adapter.mjs`) converts the run's EUR internal cap into the engine's USD budget
+(`cap / 100 / AI_USD_EUR_RATE`), streams the engine's bus into progress and notes, stops the whole
+process tree on a stop order or when the portal says the budget is spent, and reports
+`coverage.complete` only when the engine's own goal check passed. The report (`report-pipeline.mjs`)
+runs, in order: `evidence_build`, `verify_claims`, `report_ai`, `verify_claims --copy --lang`,
+`advisor`, `report_kit_build`, `report-kit/bundle.mjs`. It **fails closed**: a blocked gate completes
+the run as `INCONCLUSIVE` for staff review and no report leaves the worker; `--force` is never passed.
+
+`probe.mjs` in the repository root appends one request-log row per probe when `HMW_REQUEST_LOG` is set;
+the adapter points it at the run's own log. Commands the agents run that do not go through `probe.mjs`
+(Chrome, nuclei) are not in that log yet.
+
+Requirements for a real run: DSH installed, a model key in `~/.dsh/.credentials.yaml` (DeepSeek works
+today; OrcaRouter for the production model), an authorized target, and the egress tunnel or the local
+`HMW_EGRESS_IP` override. A premium run is logged but still runs on the default model until the Orca
+profile is configured.
 
 ## What it does
 

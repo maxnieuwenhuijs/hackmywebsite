@@ -1,8 +1,8 @@
 # hackmywebsite.ai launch TODO
 
-Status date: 2026-11-11
+Status date: 2026-12-10
 Working preview: http://localhost:3123
-Current state: working SaaS foundation with mock scan lifecycle and a local end-to-end sealed report delivery path. Production worker and egress integration still outstanding.
+Current state: working SaaS foundation with mock scan lifecycle and a local end-to-end sealed report delivery path. Production worker and egress integration still outstanding. The real scan engine already exists and runs locally through `server.mjs` (`runner.mjs` + `swarm.mjs` + the report pipeline). Since 2026-12-10 the production worker runs it too: `worker/worker.mjs` uses `worker/scan-adapter.mjs` and `worker/report-pipeline.mjs` (real scan, gated report, sealed upload; `HMW_SCAN_ADAPTER=mock` keeps the old demo scan). What is still open is the production runtime (Orca profile, Chrome/nuclei/egress) and the real end-to-end lab run: section 3a.
 
 Portal status on 2026-12-02: sign-in, mail, ownership verification, runs and queue, money, sealed delivery, the admin area and the abuse desk were hardened in `apps/web`, with tests in `apps/web/tests`. Items in this file that the work closed are ticked below, each with a note that says where the code is. Items that are done on the portal side but still need a key, a webhook, a mailbox or the real worker stay open, with a note. The decisions are D1 to D27 in `apps/web/tests/CONTRACT.md`. Paths in the notes are relative to `apps/web`.
 
@@ -131,15 +131,94 @@ Linux worker setup: [LINUX-SERVER-TODO.md](LINUX-SERVER-TODO.md).
 - [x] Lease expiry reset foundation.
 - [x] Standalone Windows worker service client with NSSM runbook.
 - [ ] Windows service installation on the production VM.
-- [ ] Connect the real scanner, Chrome, nuclei and egress assignment.
+- [ ] Connect the real scanner, Chrome, nuclei and egress assignment. Concrete plan and order: section 3a below.
 - [ ] Linux worker: run the full ten-lane swarm plus the Overseer on the controlled lab, confirm `rosterTier`/`state.overseer` and PROVEN/PARTIAL/REJECTED handling.
 - [ ] Linux worker: run the report pipeline in the documented order (`evidence_build -> verify_claims -> report_ai -> verify_claims --copy --lang -> advisor -> report_kit_build -> bundle`) and refuse publication when the copy phase blocks.
 - [ ] Ensure `overseer.json`, `verification.json` and the dossier travel only inside the encrypted bundle, never raw to storage or the web database.
 - [ ] Kill the full process tree on cancel.
-- [ ] Replace `DEMO_MODE` mock worker in production. Portal side done 2026-12-02: `DEMO_MODE` is ignored on a deployment that is not local (`src/lib/dev-flags.ts`), so the mock worker cannot start in production. Open: the real scanner in the worker.
+- [ ] Replace `DEMO_MODE` mock worker in production. Portal side done 2026-12-02: `DEMO_MODE` is ignored on a deployment that is not local (`src/lib/dev-flags.ts`), so the mock worker cannot start in production. Open: the real scan adapter in `worker/worker.mjs` (section 3a, steps 1 to 6).
 - [x] End-to-end run through the standalone worker service with the mock scan adapter.
 - [ ] Lease reassignment test under a killed worker. Portal side done 2026-12-02, against the worker API: `tests/api/runs-recovery.test.mjs` (a worker that stops answering loses the run, another worker takes it over, the first one is locked out, the customer pays once, and after three attempts the run fails at no charge). Open: the same test with a real worker process that is killed.
 - [ ] Presigned object storage upload and worker rate limits. Partly done 2026-12-02: wrong worker tokens are rate limited per address (`src/lib/worker-auth.ts`). Open: object storage, and a request limit per worker.
+
+#### 3a. The real scan adapter in the production worker (plan of 2026-12-10)
+
+**Status 2026-12-10: steps 1 to 4 and 6 are implemented; step 5 is partial; the real end-to-end run on
+an authorized target is still to do.** The worker was started against the local portal in real mode
+(`HMW_SCAN_ADAPTER=swarm`, `HMW_SCAN_ENGINE=agent`, DeepSeek model) and is claiming runs (verified:
+`POST /api/worker/claim` 200 every 5s, worker row ONLINE). No real scan was run in this step.
+
+**Today.** `worker/worker.mjs` runs a mock: `runScan()` (line ~158) reports four hardcoded findings,
+spends a fake 75% of the internal cap and sends no traffic (see `worker/README.md` and the comment at
+the top of the file). Everything else in that file is real: claim, heartbeats, egress observation, stop
+orders, the request log, AES-256-GCM sealing with RSA-OAEP, the encrypted upload and completion.
+**The scan engine itself already exists** and runs end to end locally through `server.mjs`:
+`runner.mjs` spawns `dsh headless --json`, meters real tokens and enforces the budget; `swarm.mjs` is
+the ten-lane swarm with the in-run Overseer; the report pipeline (`evidence_build -> verify_claims ->
+report_ai -> verify_claims --copy --lang -> advisor -> report_kit_build -> bundle`) produces the
+sealed HTML. The work below connects the worker to that engine; it does not build a scanner.
+
+Order matters: 1 and 2 first (a run must start and report), then 3 and 4 (money and stop correctness),
+then 5 (egress and evidence), then 6 (the publishable report), then 7 (production runtime).
+
+1. [x] **Adapter switch in `worker/worker.mjs`.** Done 2026-12-10: `HMW_SCAN_ADAPTER=swarm|mock`
+   (swarm by default); the real adapter lives in `worker/scan-adapter.mjs` behind the same contract
+   (`signal.aborted`, `state.wrapUp`, `report(progress)`, `userAgent`, `http.fetch`). The mock stays
+   selectable: the test stack has no DSH and plays the worker API itself, and a local demo needs it.
+   The mock reproduces today's behaviour exactly.
+   *Acceptance:* `HMW_SCAN_ADAPTER=mock` reproduces today's behaviour; the real adapter is chosen on the
+   worker host without changing the portal.
+2. [x] **Start the real scan.** Done 2026-12-10: the adapter calls the engine with the claimed run's
+   host, `mode` (`recon`/`pentest` from `Run.mode`), aggression, the premium model when
+   `Run.premium` (`Run.requestedModel` is logged; the model itself follows the DSH profile), and the
+   run's User-Agent. `HMW_SCAN_ENGINE=agent` uses `runner.startScan` (one DSH agent);
+   `HMW_SCAN_ENGINE=swarm` uses `swarm.startSwarm` (ten lanes plus the Overseer). The EUR internal cap
+   is converted to the engine's USD budget with `AI_USD_EUR_RATE`. Still to do: one real run on an
+   authorized lab target (not run yet).
+   *Acceptance:* a queued run on the lab starts a real swarm, board/agent events stream in, and real
+   findings appear in the portal without the mock's canned list.
+3. [x] **Report the AI block.** Done 2026-12-10: the adapter reports `tokens { input, output,
+   cacheRead }`, `model` and `provider` in progress and complete, derived from the engine's real
+   usage. `HMW_SCAN_MODEL`/`HMW_SCAN_PROVIDER` name the model; `DSH_PRICING_FILE` must match it
+   (`pricing.deepseek.json` for a DeepSeek run). The old-meter vs token-cost currency caveat in
+   `docs/COST-MODEL.md` still stands for the settlement and must be reconciled before changing any
+   settlement rule.
+   *Acceptance:* `/admin/costs` shows a real factor for the run and `Run.apiCostEurCents` is frozen;
+   the settlement still charges what the customer was promised.
+4. [x] **Honour the signals.** Done 2026-12-10: `signal.aborted` ends the scan through `stopScan(id)`
+   (or `stopSwarm`), which kills the whole DSH process tree; `state.wrapUp` does the same when the
+   portal says the budget is spent; the adapter stops reporting at once and still reads the final
+   files. Covered by the offline adapter tests; a real-process stop test is still open.
+   *Acceptance:* a stop order ends traffic within the documented ten minutes and the run page shows the
+   metered charge; `tests/api/runs-stop.test.mjs` passes with a real worker process.
+5. [ ] **Egress and evidence.** Partly done 2026-12-10: `probe.mjs` appends one request-log row per
+   probe when `HMW_REQUEST_LOG` is set (query string stripped, no bodies/headers), and the adapter
+   points it at the run's log. Open: Chrome and nuclei traffic is not in that log yet, and the live
+   egress tunnel (`docs/EGRESS-PLAN.md`) is not wired on this machine; the local test uses the
+   `HMW_EGRESS_IP` override.
+   *Acceptance:* `probe.mjs`, Chrome and nuclei all show the pool address
+   (`infra/egress/README.md`); the request log has one row per request and no bodies, headers or query
+   strings; `tests/api/request-log.test.mjs` covers the real traffic shape.
+6. [x] **Replace the mock report with the real pipeline.** Done 2026-12-10: `worker/report-pipeline.mjs`
+   runs the seven steps in order and fails closed (a blocked step or a `copy.publishable !== true`
+   gives `INCONCLUSIVE` for staff review; `--force` is never passed). The worker seals and uploads
+   only a published report. Still to do: one real build on a real scan dir.
+   *Acceptance:* a lab run publishes only after the copy gate passes, `--force` is never used by the
+   worker, and the sealed report opens in the portal.
+7. [ ] **Production runtime.** Chrome, nuclei with templates, the DSH CLI/headless host, the DeepSeek
+   key and the OrcaRouter key on the worker image; then the Linux worker validation of the same path
+   (`docs/LINUX-WORKER.md`, `docs/LINUX-SERVER-TODO.md`).
+   *Acceptance:* the full-tier soak (ten agents plus Chromium/nuclei) passes with RAM, CPU and rate
+   limit headroom, and a full report is produced and published from the worker host.
+
+**Dependencies.** Steps 1 to 4 are testable on the local stack (`server.mjs` plus the test stack);
+step 5 needs the egress tunnel (`docs/EGRESS-PLAN.md`); step 6 needs the DeepSeek key on the worker;
+step 7 needs the Windows/Linux worker host (`docs/WINDOWS-VM.md`, `docs/LINUX-WORKER.md`). Keep the
+mock adapter in the repository for local demos and the test stack; it is also the fallback that proves
+the worker API without DSH.
+**Risk.** The adapter runs the same runtime as the local server, so the two paths can drift. Keep the
+adapter thin: start the run, forward signals, map usage, hand the report to the existing sealing code,
+and let `runner.mjs`/`swarm.mjs` stay the single place that knows how to scan.
 
 ### 4. Live egress and proxy pool
 
@@ -289,11 +368,14 @@ The portal tests were written on 2026-12-02 and live in `apps/web/tests` (see it
 - [ ] Referral credits.
 - [ ] Analytics dashboard for the customer.
 - [ ] Automated retest of fixed findings.
+- [ ] Customer data-leak check (C of `docs/INTEL-PLAN.md`): paid HIBP/vendor lookup of the customer's
+      proven addresses, shown as advisory context. Needs the vendor and DPA decision first, plus
+      consent, retention and a spend cap; not advertised before that.
 
 ## Critical path
 
 1. Final report bundle and 48-hour delivery.
-2. Real worker API and Windows/Linux worker, including the ten-lane swarm and the two-gate report pipeline.
+2. Real worker API and Windows/Linux worker, including the ten-lane swarm and the two-gate report pipeline (the adapter plan: section 3a).
 3. Live egress pool and gateway.
 4. Production auth, email, Stripe and object storage.
 5. Security, legal and backup readiness.
