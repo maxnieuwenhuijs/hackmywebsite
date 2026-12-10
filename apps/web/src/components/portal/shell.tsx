@@ -68,7 +68,7 @@ export function PortalShell({
                 <Icon name={icon} size={18} />
                 <span className="capitalize">{t(`nav.${key}`)}</span>
                 {key === "notifications" && unread > 0 ? (
-                  <span className="ml-auto rounded-full bg-blue-700 px-1.5 py-0.5 font-mono text-[10px] text-white">{unread}</span>
+                  <span data-unread-count className="ml-auto rounded-full bg-blue-700 px-1.5 py-0.5 font-mono text-[10px] text-white">{unread}</span>
                 ) : null}
               </Link>
             );
@@ -124,7 +124,7 @@ export function PortalShell({
             </Link>
             <Link href="/notifications" className="relative inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 hover:border-slate-400" aria-label={t("notifications")}>
               <Icon name="notifications" size={18} />
-              {unread > 0 ? <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-blue-700" /> : null}
+              {unread > 0 ? <span data-unread-dot className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-blue-700" /> : null}
             </Link>
             <form action={logoutAction} onSubmit={forgetChat} className="lg:hidden">
               <button
