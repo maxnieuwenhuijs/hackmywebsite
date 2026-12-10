@@ -21,6 +21,14 @@ const COMPANY: { key: "company" | "location" | "email" | "phone" | "kvk" | "vat"
   { key: "vat", value: COMPANY_DETAILS.vat },
 ];
 
+// The legal links of the footer: the three a visitor looks for, and the overview with all of them.
+const LEGAL_LINKS = [
+  { key: "terms", href: "/legal/terms" },
+  { key: "privacy", href: "/legal/privacy" },
+  { key: "cookies", href: "/legal/cookies" },
+  { key: "all", href: "/legal" },
+] as const;
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT("meta");
   return {
@@ -58,7 +66,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <I18nProvider locale={locale} messages={pickMessages(messagesFor(locale), GLOBAL_CLIENT_NAMESPACES)}>
           {children}
         </I18nProvider>
-        <footer className="border-t border-slate-200 bg-white">
+        <footer className="border-t border-slate-200 bg-white print:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
             <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
               <Logo />
@@ -102,6 +110,16 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 </div>
               ))}
             </dl>
+          </div>
+          {/* The agreements every account and every test fall under (src/lib/legal). */}
+          <div className="border-t border-slate-100">
+            <nav className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-6 py-5 text-xs text-slate-500" aria-label={t("legal.all")}>
+              {LEGAL_LINKS.map(({ key, href }) => (
+                <Link key={key} className="hover:text-slate-900" href={href}>
+                  {t(`legal.${key}`)}
+                </Link>
+              ))}
+            </nav>
           </div>
         </footer>
       </body>

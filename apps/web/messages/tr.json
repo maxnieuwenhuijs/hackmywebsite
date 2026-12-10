@@ -42,6 +42,22 @@
     "orderedText": "Çalışmayı portalda canlı takip edin. Ajanların ne yaptığını ve raporun ne zaman mühürlendiğini görebilirsiniz.",
     "openPortal": "Portalı açın"
   },
+  "legal": {
+    "metaTitle": "Yasal bilgiler | hackmywebsite.ai",
+    "metaDescription": "Nerd B.V. hizmeti olan hackmywebsite.ai için genel hüküm ve koşullar, test yetkisi, gizlilik bildirimi ve diğer yasal belgeler.",
+    "eyebrow": "Yasal bilgiler",
+    "title": "Her testin arkasındaki anlaşmalar",
+    "intro": "Web sitelerine saldırırız, izinle. Bu belgeler bize neye izin verdiğinizi, neyi taahhüt ettiğimizi, sorumluluğumuzun nerede bittiğini ve verilerinizle ne yaptığımızı anlatır. İlk dördü, sipariş ettiğiniz her testle kabul ettiğiniz sözleşmeyi oluşturur.",
+    "version": "Sürüm {version}, {date} tarihinden itibaren geçerli",
+    "print": "Yazdır veya PDF olarak kaydet",
+    "contents": "İçindekiler",
+    "languageNote": "Yasal belgeler Felemenkçe ve İngilizce olarak mevcuttur. İngilizce metni okuyorsunuz. İkisi arasında fark olursa Felemenkçe metin geçerlidir.",
+    "registered": "Hollanda Ticaret Odası (KVK) kaydı, numara {kvk}",
+    "more": "Diğer belgeler",
+    "questionsTitle": "Bu belgelerle ilgili bir sorunuz mu var?",
+    "questionsText": "hackmywebsite.ai bir {company} hizmetidir. Bize yazın, size bir insan yanıt verir:",
+    "referenced": "Bu beyanın adını andığı belgeler:"
+  },
   "languagePicker": {
     "label": "Dil: {language}",
     "list": "Bir dil seçin",
@@ -67,6 +83,12 @@
       "email": "E-posta",
       "phone": "Telefon",
       "vat": "KDV"
+    },
+    "legal": {
+      "terms": "Koşullar",
+      "privacy": "Gizlilik",
+      "cookies": "Çerezler",
+      "all": "Tüm yasal belgeler"
     }
   },
   "siteHeader": {
@@ -1524,6 +1546,9 @@
     "sendLink": "Sihirli bağlantı gönder",
     "localNote": "Yerel mod sizi hemen giriş yaptırır. Yalnızca yerel bir kurulumda vardır.",
     "mailNote": "Size bir kez çalışan ve {minutes} dakika sonra sona eren bir bağlantı göndeririz. Bu adresi yalnızca hesabınız, bildirimler ve teslim kodları için kullanırız.",
+    "legal": "Oturum açarak {terms} kabul etmiş olursunuz. Verilerinizle ne yaptığımızı {privacy} açıklar.",
+    "legalTerms": "genel hüküm ve koşulları",
+    "legalPrivacy": "gizlilik bildirimi",
     "continueNote": "Giriş yaptıktan sonra istediğiniz sayfaya devam edersiniz.",
     "backToSite": "Siteye dönün",
     "needHelp": "Yardım mı gerekiyor?",

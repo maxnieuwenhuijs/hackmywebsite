@@ -105,6 +105,10 @@ test("every run has one authorization record: who, when, from where, which words
   assert.ok(Math.abs(record.acceptedAt.getTime() - before) < 60_000);
   assert.match(record.statementVersion, /^\d{4}-\d{2}-\d{2}\.\d+$/);
   assert.match(record.statement, /I authorize hackmywebsite\.ai to run this security assessment/);
+  // The same words accept the agreement of /legal, by its version, and say the order is a business one.
+  assert.match(record.statement, /I have read and I accept version \d+\.\d+ of the General terms and conditions/);
+  assert.match(record.statement, /for a business or a profession, not as a consumer/);
+  assert.match(record.statement, /I indemnify Nerd B\.V\. against claims of third parties/);
   assert.ok(!record.statement.includes("change data"), "no consent for state-changing tests in a Recon record");
   assert.equal(record.statementHash, createHash("sha256").update(record.statement, "utf8").digest("hex"), "the hash is the hash of the stored words");
   assert.equal(record.ownership.hostname, customer.domain.hostname);
@@ -113,8 +117,13 @@ test("every run has one authorization record: who, when, from where, which words
   assert.equal(record.recheckedAt, null, "not checked again until the run starts");
 
   // The page shows the customer exactly the words that were stored.
-  const form = textOf(await (await customer.client.get("/assessments/new")).text());
+  const formHtml = await (await customer.client.get("/assessments/new")).text();
+  const form = textOf(formHtml);
   assert.ok(form.includes(record.statement), "the form shows the stored statement, word for word");
+  // And it links each of the four documents the words name, next to the box.
+  for (const slug of ["terms", "testing-authorisation", "acceptable-use", "data-processing"]) {
+    assert.ok(formHtml.includes(`href="/legal/${slug}"`), `the form links /legal/${slug}`);
+  }
 
   const audit = await prisma.auditLog.findFirstOrThrow({ where: { action: "run.queue", target: `run:${runId}` } });
   assert.equal(audit.actor, `customer:${customer.user.email}`);

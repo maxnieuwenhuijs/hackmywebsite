@@ -42,6 +42,22 @@
     "orderedText": "Stebėkite testą tiesiogiai portale. Matysite, ką daro agentai ir kada ataskaita užantspauduojama.",
     "openPortal": "Atidaryti portalą"
   },
+  "legal": {
+    "metaTitle": "Teisinė informacija | hackmywebsite.ai",
+    "metaDescription": "Bendrosios sąlygos, testavimo įgaliojimas, privatumo pareiškimas ir kiti hackmywebsite.ai teisiniai dokumentai. Paslaugą teikia Nerd B.V.",
+    "eyebrow": "Teisinė informacija",
+    "title": "Susitarimai, kuriais remiasi kiekvienas testas",
+    "intro": "Mes atakuojame svetaines, turėdami leidimą. Šiuose dokumentuose nurodyta, ką mums leidžiate, ką mes pažadame, kur baigiasi mūsų atsakomybė ir ką darome su jūsų duomenimis. Pirmieji keturi sudaro sutartį, su kuria sutinkate kaskart užsakydami testą.",
+    "version": "Versija {version}, galioja nuo {date}",
+    "print": "Spausdinti arba išsaugoti kaip PDF",
+    "contents": "Turinys",
+    "languageNote": "Teisiniai dokumentai parengti nyderlandų ir anglų kalbomis. Skaitote tekstą anglų kalba. Jei tekstai skiriasi, lemia tekstas nyderlandų kalba.",
+    "registered": "įregistruota Nyderlandų prekybos rūmuose (KVK) numeriu {kvk}",
+    "more": "Kiti dokumentai",
+    "questionsTitle": "Turite klausimą apie šiuos dokumentus?",
+    "questionsText": "hackmywebsite.ai yra {company} paslauga. Parašykite mums ir jums atsakys žmogus:",
+    "referenced": "Dokumentai, kuriuos mini šis pareiškimas:"
+  },
   "languagePicker": {
     "label": "Kalba: {language}",
     "list": "Pasirinkite kalbą",
@@ -67,6 +83,12 @@
       "email": "El. paštas",
       "phone": "Telefonas",
       "vat": "PVM kodas"
+    },
+    "legal": {
+      "terms": "Sąlygos",
+      "privacy": "Privatumas",
+      "cookies": "Slapukai",
+      "all": "Visi teisiniai dokumentai"
     }
   },
   "siteHeader": {
@@ -1524,6 +1546,9 @@
     "sendLink": "Siųsti stebuklingą nuorodą",
     "localNote": "Vietiniame režime prisijungiate iš karto. Jis egzistuoja tik vietiniame diegime.",
     "mailNote": "Atsiunčiame nuorodą, kuri veikia vieną kartą ir nustoja galioti po {minutes} min. Šį adresą naudojame tik jūsų paskyrai, pranešimams ir pristatymo kodams.",
+    "legal": "Prisijungdami sutinkate su {terms}. Ką darome su jūsų duomenimis, paaiškina {privacy}.",
+    "legalTerms": "bendrosiomis sąlygomis",
+    "legalPrivacy": "privatumo pareiškimas",
     "continueNote": "Prisijungę tęsite prašytame puslapyje.",
     "backToSite": "Grįžti į svetainę",
     "needHelp": "Reikia pagalbos?",

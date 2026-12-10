@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION, DEEP_AUTHORIZATION, STANDARD_AUTHORIZATION } from "@/lib/authorization";
+import { AGREEMENT_DOCS, legalText } from "@/lib/legal";
 import { ON_REQUEST, PACKAGES, PREMIUM_NOTE, formatPrice } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import type { PackageTier } from "@/lib/packages";
@@ -280,6 +281,15 @@ export default async function NewAssessmentPage({
               <input name="consent" type="checkbox" required className="mt-1" />
               <span>{STANDARD_AUTHORIZATION}</span>
             </label>
+            {/* The four documents the statement accepts, by the titles it names them with. A new tab, so the form keeps its choices. */}
+            <p className="ms-7 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-5 text-slate-500" data-agreement-links>
+              <span>{tAll("legal.referenced")}</span>
+              {AGREEMENT_DOCS.map((doc) => (
+                <a key={doc.slug} className="font-medium text-blue-700 hover:underline" href={`/legal/${doc.slug}`} target="_blank" rel="noopener">
+                  {legalText(doc.slug, "en").text.title}
+                </a>
+              ))}
+            </p>
             <label className="mt-4 hidden items-start gap-3 text-sm leading-6 text-slate-700 group-has-[.tier-deep:checked]:flex">
               <input name="consentDeep" type="checkbox" className="mt-1" />
               <span>{DEEP_AUTHORIZATION}</span>

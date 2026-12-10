@@ -110,6 +110,32 @@ function withBold(sentence: (marker: string) => string, value: string) {
   );
 }
 
+/**
+ * The line under the form that ties signing in to the general terms (their article 2: the agreement starts at
+ * the first sign-in) and points at the privacy statement. The sentence is formatted with a marker for each
+ * document name and split around them, so every language puts the two links where its grammar wants them.
+ */
+function legalLine(t: Translate) {
+  const TERMS = "";
+  const PRIVACY = "";
+  const link = "text-slate-700 underline underline-offset-2 hover:text-blue-700";
+  return t("legal", { terms: TERMS, privacy: PRIVACY })
+    .split(/([])/)
+    .map((part, index) =>
+      part === TERMS ? (
+        <Link key={index} className={link} href="/legal/terms">
+          {t("legalTerms")}
+        </Link>
+      ) : part === PRIVACY ? (
+        <Link key={index} className={link} href="/legal/privacy">
+          {t("legalPrivacy")}
+        </Link>
+      ) : (
+        part
+      ),
+    );
+}
+
 function errorMessage(code: string, t: Translate): string {
   switch (code) {
     case "email":
@@ -269,6 +295,9 @@ export default async function LoginPage({
           </p>
         ) : null}
         {next ? <p className="mt-2 text-xs leading-5 text-slate-500">{t("continueNote")}</p> : null}
+        <p className="mt-2 text-xs leading-5 text-slate-500" data-legal-line>
+          {legalLine(t)}
+        </p>
         <div className="mt-6 flex gap-4 border-t border-slate-100 pt-5 text-sm">
           <Link className="text-blue-700 hover:underline" href="/">
             {t("backToSite")}

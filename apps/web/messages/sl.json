@@ -42,6 +42,22 @@
     "orderedText": "Test spremljajte v živo v portalu. Vidite, kaj agenti počnejo in kdaj je poročilo zapečateno.",
     "openPortal": "Odprite portal"
   },
+  "legal": {
+    "metaTitle": "Pravne informacije | hackmywebsite.ai",
+    "metaDescription": "Splošni pogoji, pooblastilo za testiranje, izjava o zasebnosti in drugi pravni dokumenti storitve hackmywebsite.ai, ki jo zagotavlja Nerd B.V.",
+    "eyebrow": "Pravne informacije",
+    "title": "Dogovori za vsakim preverjanjem",
+    "intro": "Napadamo spletna mesta, z dovoljenjem. Ti dokumenti določajo, kaj nam dovolite, kaj obljubljamo, kje se konča naša odgovornost in kaj počnemo z vašimi podatki. Prvi štirje tvorijo pogodbo, ki jo sprejmete z vsakim naročilom preverjanja.",
+    "version": "Različica {version}, velja od {date}",
+    "print": "Natisni ali shrani kot PDF",
+    "contents": "Vsebina",
+    "languageNote": "Pravni dokumenti obstajajo v nizozemščini in angleščini. Berete angleško besedilo. Če se razlikujeta, odloča nizozemsko besedilo.",
+    "registered": "vpisana pri nizozemski gospodarski zbornici (KVK) pod številko {kvk}",
+    "more": "Drugi dokumenti",
+    "questionsTitle": "Imate vprašanje o teh dokumentih?",
+    "questionsText": "hackmywebsite.ai je storitev podjetja {company}. Pišite nam in odgovoril vam bo človek:",
+    "referenced": "Dokumenti, ki jih navaja ta izjava:"
+  },
   "languagePicker": {
     "label": "Jezik: {language}",
     "list": "Izberite jezik",
@@ -67,6 +83,12 @@
       "email": "E-pošta",
       "phone": "Telefon",
       "vat": "ID za DDV"
+    },
+    "legal": {
+      "terms": "Pogoji",
+      "privacy": "Zasebnost",
+      "cookies": "Piškotki",
+      "all": "Vsi pravni dokumenti"
     }
   },
   "siteHeader": {
@@ -1524,6 +1546,9 @@
     "sendLink": "Pošlji čarobno povezavo",
     "localNote": "Lokalni način vas prijavi takoj. Obstaja samo pri lokalni namestitvi.",
     "mailNote": "Pošljemo vam povezavo, ki deluje enkrat in poteče po {minutes} minutah. Ta naslov uporabljamo samo za vaš račun, obvestila in kode za dostavo.",
+    "legal": "S prijavo sprejemate {terms}. Kaj počnemo z vašimi podatki, pojasnjuje {privacy}.",
+    "legalTerms": "splošne pogoje",
+    "legalPrivacy": "izjava o zasebnosti",
     "continueNote": "Po prijavi nadaljujete na stran, ki ste jo zahtevali.",
     "backToSite": "Nazaj na spletno mesto",
     "needHelp": "Potrebujete pomoč?",

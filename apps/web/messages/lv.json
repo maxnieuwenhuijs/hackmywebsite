@@ -42,6 +42,22 @@
     "orderedText": "Sekojiet testam tiešraidē portālā. Jūs redzat, ko dara aģenti un kad ziņojums ir aizzīmogots.",
     "openPortal": "Atvērt portālu"
   },
+  "legal": {
+    "metaTitle": "Juridiskā informācija | hackmywebsite.ai",
+    "metaDescription": "Vispārīgie noteikumi, testēšanas pilnvarojums, privātuma paziņojums un citi hackmywebsite.ai juridiskie dokumenti. Pakalpojumu sniedz Nerd B.V.",
+    "eyebrow": "Juridiskā informācija",
+    "title": "Vienošanās, kas ir katra testa pamatā",
+    "intro": "Mēs uzbrūkam vietnēm, ar atļauju. Šie dokumenti nosaka, ko jūs mums atļaujat, ko mēs apsolām, kur beidzas mūsu atbildība un ko mēs darām ar jūsu datiem. Pirmie četri veido līgumu, kuram piekrītat ar katru testa pasūtījumu.",
+    "version": "Versija {version}, spēkā no {date}",
+    "print": "Drukāt vai saglabāt kā PDF",
+    "contents": "Saturs",
+    "languageNote": "Juridiskie dokumenti ir pieejami nīderlandiešu un angļu valodā. Jūs lasāt tekstu angļu valodā. Ja teksti atšķiras, noteicošais ir teksts nīderlandiešu valodā.",
+    "registered": "reģistrēta Nīderlandes Tirdzniecības kamerā (KVK) ar numuru {kvk}",
+    "more": "Pārējie dokumenti",
+    "questionsTitle": "Vai jums ir jautājums par šiem dokumentiem?",
+    "questionsText": "hackmywebsite.ai ir uzņēmuma {company} pakalpojums. Rakstiet mums, un jums atbildēs cilvēks:",
+    "referenced": "Dokumenti, kurus min šis paziņojums:"
+  },
   "languagePicker": {
     "label": "Valoda: {language}",
     "list": "Izvēlieties valodu",
@@ -67,6 +83,12 @@
       "email": "E-pasts",
       "phone": "Tālrunis",
       "vat": "PVN nr."
+    },
+    "legal": {
+      "terms": "Noteikumi",
+      "privacy": "Privātums",
+      "cookies": "Sīkdatnes",
+      "all": "Visi juridiskie dokumenti"
     }
   },
   "siteHeader": {
@@ -1524,6 +1546,9 @@
     "sendLink": "Sūtīt maģisko saiti",
     "localNote": "Lokālajā režīmā jūs tiekat pierakstīts uzreiz. Tas pastāv tikai lokālā izvietojumā.",
     "mailNote": "Mēs nosūtām jums saiti, kas darbojas vienu reizi un beidzas pēc {minutes} minūtēm. Šo adresi izmantojam tikai jūsu kontam, paziņojumiem un piegādes kodiem.",
+    "legal": "Pierakstoties jūs piekrītat {terms}. Ko mēs darām ar jūsu datiem, skaidro {privacy}.",
+    "legalTerms": "vispārīgajiem noteikumiem",
+    "legalPrivacy": "privātuma paziņojums",
     "continueNote": "Pēc pierakstīšanās jūs turpināt uz pieprasīto lapu.",
     "backToSite": "Atpakaļ uz vietni",
     "needHelp": "Vajadzīga palīdzība?",

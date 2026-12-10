@@ -42,6 +42,22 @@
     "orderedText": "Suivez le test en direct dans le portail. Vous voyez ce que font les agents et quand le rapport est scellé.",
     "openPortal": "Ouvrir le portail"
   },
+  "legal": {
+    "metaTitle": "Juridique | hackmywebsite.ai",
+    "metaDescription": "Les conditions générales, l’autorisation de test, la déclaration de confidentialité et les autres documents juridiques de hackmywebsite.ai, un service de Nerd B.V.",
+    "eyebrow": "Juridique",
+    "title": "Les accords derrière chaque évaluation",
+    "intro": "Nous attaquons des sites web, avec autorisation. Ces documents précisent ce que vous nous autorisez à faire, ce que nous promettons, où s’arrête notre responsabilité et ce que nous faisons de vos données. Les quatre premiers forment le contrat que vous acceptez à chaque commande d’une évaluation.",
+    "version": "Version {version}, en vigueur depuis le {date}",
+    "print": "Imprimer ou enregistrer en PDF",
+    "contents": "Sommaire",
+    "languageNote": "Les documents juridiques existent en néerlandais et en anglais. Vous lisez le texte anglais. En cas de différence, le texte néerlandais fait foi.",
+    "registered": "inscrite à la Chambre de commerce néerlandaise (KVK) sous le numéro {kvk}",
+    "more": "Les autres documents",
+    "questionsTitle": "Une question sur ces documents ?",
+    "questionsText": "hackmywebsite.ai est un service de {company}. Écrivez-nous, une personne vous répond :",
+    "referenced": "Les documents que cette déclaration cite :"
+  },
   "languagePicker": {
     "label": "Langue : {language}",
     "list": "Choisir une langue",
@@ -67,6 +83,12 @@
       "email": "E-mail",
       "phone": "Téléphone",
       "vat": "TVA"
+    },
+    "legal": {
+      "terms": "Conditions",
+      "privacy": "Confidentialité",
+      "cookies": "Cookies",
+      "all": "Tous les documents juridiques"
     }
   },
   "siteHeader": {
@@ -1524,6 +1546,9 @@
     "sendLink": "Envoyer le lien magique",
     "localNote": "Le mode local vous connecte immédiatement. Il n’existe que sur un déploiement local.",
     "mailNote": "Nous vous envoyons un lien qui fonctionne une seule fois et expire après {minutes} minutes. Nous utilisons cette adresse uniquement pour votre compte, les notifications et les codes de remise.",
+    "legal": "En vous connectant, vous acceptez les {terms}. La {privacy} explique ce que nous faisons de vos données.",
+    "legalTerms": "conditions générales",
+    "legalPrivacy": "déclaration de confidentialité",
     "continueNote": "Après la connexion, vous accédez à la page demandée.",
     "backToSite": "Retour au site",
     "needHelp": "Besoin d’aide ?",

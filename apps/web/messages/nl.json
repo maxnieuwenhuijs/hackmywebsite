@@ -42,6 +42,22 @@
     "orderedText": "Volg de test live in het portaal. Je ziet wat de agents doen en wanneer het rapport verzegeld is.",
     "openPortal": "Open het portaal"
   },
+  "legal": {
+    "metaTitle": "Juridisch | hackmywebsite.ai",
+    "metaDescription": "De algemene voorwaarden, de testmachtiging, de privacyverklaring en de andere juridische documenten van hackmywebsite.ai, een dienst van Nerd B.V.",
+    "eyebrow": "Juridisch",
+    "title": "De afspraken achter elke test",
+    "intro": "Wij vallen websites aan, met toestemming. In deze documenten staat wat je ons toestaat, wat wij beloven, waar onze verantwoordelijkheid ophoudt en wat we met je gegevens doen. De eerste vier vormen de overeenkomst die je bij elke bestelling van een test accepteert.",
+    "version": "Versie {version}, geldig vanaf {date}",
+    "print": "Printen of opslaan als pdf",
+    "contents": "Inhoud",
+    "languageNote": "De juridische documenten bestaan in het Nederlands en in het Engels. Je leest de Engelse tekst. Bij een verschil beslist de Nederlandse tekst.",
+    "registered": "ingeschreven bij de Kamer van Koophandel onder nummer {kvk}",
+    "more": "De andere documenten",
+    "questionsTitle": "Een vraag over deze documenten?",
+    "questionsText": "hackmywebsite.ai is een dienst van {company}. Schrijf ons en je krijgt antwoord van een mens:",
+    "referenced": "De documenten die deze verklaring noemt:"
+  },
   "languagePicker": {
     "label": "Taal: {language}",
     "list": "Kies een taal",
@@ -67,6 +83,12 @@
       "email": "E-mail",
       "phone": "Telefoon",
       "vat": "Btw"
+    },
+    "legal": {
+      "terms": "Voorwaarden",
+      "privacy": "Privacy",
+      "cookies": "Cookies",
+      "all": "Alle juridische documenten"
     }
   },
   "siteHeader": {
@@ -1524,6 +1546,9 @@
     "sendLink": "Stuur magische link",
     "localNote": "In de lokale modus ben je direct ingelogd. Die bestaat alleen op een lokale installatie.",
     "mailNote": "We mailen je een link die één keer werkt en na {minutes} minuten verloopt. We gebruiken dit adres alleen voor je account, meldingen en leveringscodes.",
+    "legal": "Door in te loggen ga je akkoord met de {terms}. In de {privacy} lees je wat we met je gegevens doen.",
+    "legalTerms": "algemene voorwaarden",
+    "legalPrivacy": "privacyverklaring",
     "continueNote": "Na het inloggen ga je verder naar de pagina die je had opgevraagd.",
     "backToSite": "Terug naar de site",
     "needHelp": "Hulp nodig?",

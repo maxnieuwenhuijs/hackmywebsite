@@ -42,6 +42,22 @@
     "orderedText": "Pratite test uživo na portalu. Vidite što agenti rade i kada je izvješće zapečaćeno.",
     "openPortal": "Otvori portal"
   },
+  "legal": {
+    "metaTitle": "Pravne informacije | hackmywebsite.ai",
+    "metaDescription": "Opći uvjeti, ovlaštenje za testiranje, izjava o privatnosti i ostali pravni dokumenti usluge hackmywebsite.ai, koju pruža Nerd B.V.",
+    "eyebrow": "Pravne informacije",
+    "title": "Dogovori iza svake procjene",
+    "intro": "Napadamo web-stranice, uz dopuštenje. Ovi dokumenti govore što nam dopuštate, što obećavamo, gdje prestaje naša odgovornost i što radimo s vašim podacima. Prva četiri čine ugovor koji prihvaćate sa svakom narudžbom procjene.",
+    "version": "Verzija {version}, vrijedi od {date}",
+    "print": "Ispiši ili spremi kao PDF",
+    "contents": "Sadržaj",
+    "languageNote": "Pravni dokumenti postoje na nizozemskom i na engleskom jeziku. Čitate engleski tekst. Ako se razlikuju, mjerodavan je nizozemski tekst.",
+    "registered": "upisana u nizozemskoj Gospodarskoj komori (KVK) pod brojem {kvk}",
+    "more": "Ostali dokumenti",
+    "questionsTitle": "Imate pitanje o ovim dokumentima?",
+    "questionsText": "hackmywebsite.ai je usluga tvrtke {company}. Pišite nam i odgovorit će vam osoba:",
+    "referenced": "Dokumenti koje ova izjava navodi:"
+  },
   "languagePicker": {
     "label": "Jezik: {language}",
     "list": "Odaberite jezik",
@@ -67,6 +83,12 @@
       "email": "E-pošta",
       "phone": "Telefon",
       "vat": "PDV"
+    },
+    "legal": {
+      "terms": "Uvjeti",
+      "privacy": "Privatnost",
+      "cookies": "Kolačići",
+      "all": "Svi pravni dokumenti"
     }
   },
   "siteHeader": {
@@ -1524,6 +1546,9 @@
     "sendLink": "Pošalji čarobnu poveznicu",
     "localNote": "Lokalni način odmah vas prijavljuje. Postoji samo na lokalnoj instalaciji.",
     "mailNote": "Šaljemo vam poveznicu koja radi jednom i istječe nakon {minutes} minuta. Ovu adresu koristimo samo za vaš račun, obavijesti i kodove za preuzimanje.",
+    "legal": "Prijavom prihvaćate {terms}. Što radimo s vašim podacima, objašnjava {privacy}.",
+    "legalTerms": "opće uvjete",
+    "legalPrivacy": "izjava o privatnosti",
     "continueNote": "Nakon prijave nastavljate na stranicu koju ste tražili.",
     "backToSite": "Natrag na stranicu",
     "needHelp": "Trebate pomoć?",

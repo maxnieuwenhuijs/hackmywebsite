@@ -42,6 +42,22 @@
     "orderedText": "Følg kørslen live i portalen. Du kan se, hvad agenterne laver, og hvornår rapporten forsegles.",
     "openPortal": "Åbn portalen"
   },
+  "legal": {
+    "metaTitle": "Juridisk | hackmywebsite.ai",
+    "metaDescription": "De generelle vilkår, testfuldmagten, privatlivserklæringen og de øvrige juridiske dokumenter for hackmywebsite.ai, en tjeneste fra Nerd B.V.",
+    "eyebrow": "Juridisk",
+    "title": "Aftalerne bag hver test",
+    "intro": "Vi angriber websites, med tilladelse. Disse dokumenter siger, hvad du giver os lov til, hvad vi lover, hvor vores ansvar slutter, og hvad vi gør med dine data. De første fire udgør den aftale, du accepterer med hver test, du bestiller.",
+    "version": "Version {version}, gældende fra {date}",
+    "print": "Udskriv eller gem som PDF",
+    "contents": "Indhold",
+    "languageNote": "De juridiske dokumenter findes på nederlandsk og engelsk. Du læser den engelske tekst. Hvis de afviger fra hinanden, gælder den nederlandske tekst.",
+    "registered": "registreret i det nederlandske handelskammer (KVK) under nummer {kvk}",
+    "more": "De andre dokumenter",
+    "questionsTitle": "Et spørgsmål om disse dokumenter?",
+    "questionsText": "hackmywebsite.ai er en tjeneste fra {company}. Skriv til os, så svarer et menneske:",
+    "referenced": "De dokumenter, denne erklæring nævner:"
+  },
   "languagePicker": {
     "label": "Sprog: {language}",
     "list": "Vælg et sprog",
@@ -67,6 +83,12 @@
       "email": "E-mail",
       "phone": "Telefon",
       "vat": "Moms"
+    },
+    "legal": {
+      "terms": "Vilkår",
+      "privacy": "Privatliv",
+      "cookies": "Cookies",
+      "all": "Alle juridiske dokumenter"
     }
   },
   "siteHeader": {
@@ -1524,6 +1546,9 @@
     "sendLink": "Send magisk link",
     "localNote": "Lokal tilstand logger dig ind med det samme. Den findes kun på en lokal installation.",
     "mailNote": "Vi mailer dig et link, der virker én gang og udløber efter {minutes} minutter. Vi bruger kun denne adresse til din konto, notifikationer og leveringskoder.",
+    "legal": "Når du logger ind, accepterer du de {terms}. I {privacy} står der, hvad vi gør med dine data.",
+    "legalTerms": "generelle vilkår",
+    "legalPrivacy": "privatlivserklæringen",
     "continueNote": "Når du har logget ind, fortsætter du til den side, du bad om.",
     "backToSite": "Tilbage til sitet",
     "needHelp": "Brug for hjælp?",
