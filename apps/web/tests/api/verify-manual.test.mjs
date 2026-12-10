@@ -234,7 +234,7 @@ describe("the statement and its version", () => {
     const [request] = await requests(customer.domainId);
     assert.equal(request.evidence.statementVersion, "3", "the request keeps the version that was current at the upload");
     const review = pageText(await (await admin.get(reviewPage(request.id))).text());
-    assert.match(review, /Version 3: valid for 90 days from the day we confirm it\./);
+    assert.match(review, /Version 3: valid for the period of its article 6, from the day we confirm it\./);
     assert.match(review, /The document must carry the line "Statement version: 3"\./);
     // Staff see the checksum the foot of the signed page must carry: the one the customer's download printed.
     assert.ok(review.includes(`Text checksum ${checksum}`), "the checksum of this host, account and reference");
