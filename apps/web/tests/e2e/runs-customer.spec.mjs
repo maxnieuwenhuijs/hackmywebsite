@@ -1,11 +1,11 @@
-// The customer's side of a run, in a real browser: the form that queues it (consent for
+// The customer's side of a run, in a real browser: the steps that queue it (consent for
 // every depth, a second consent for Deep), stopping it, and the live notes on its page.
 // The tests that claim from the global run queue drain it first and finish their run.
 
 import { expect, test } from "@playwright/test";
 import { signIn, trackPageErrors } from "../support/browser.mjs";
 import { disconnect, prisma } from "../support/db.mjs";
-import { appErrors, hydrated, queueAssessment, queueRunOverHttp, runIdFromUrl, runStatusBadge, statCard, swarmPanel } from "../support/journey.mjs";
+import { appErrors, backButton, chooseTest, hydrated, nextButton, queueAssessment, queueRunOverHttp, runIdFromUrl, runStatusBadge, statCard, stepHeading, swarmPanel } from "../support/journey.mjs";
 import { PRICE, claimRun, closeRuns, runCustomer, seededWorker, uploadReport } from "../support/runs.mjs";
 
 const worker = seededWorker();
@@ -22,52 +22,72 @@ test("the form asks for the authorization for every package and for a second con
   const errors = trackPageErrors(page);
   const { user, domain } = await runCustomer({ prefix: "runs-form", balanceCents: PRICE.DEEP, signIn: false });
   await signIn(context, user.email);
-  await page.goto("/assessments/new");
 
   const tier = (id) => page.locator(`input[name="tier"][value="${id}"]`);
   const consent = page.locator('input[name="consent"]');
   const deepConsent = page.locator('input[name="consentDeep"]');
   // One button per package; only the button of the chosen package shows, with its price.
   const submit = (id) => page.locator(`button[data-start="${id}"]`);
-  await hydrated(submit("PENTEST"));
+  /** From the last step back to the packages, another one, and on again. */
+  const chooseAgain = async (id) => {
+    await backButton(page).click();
+    await expect(stepHeading(page)).toHaveText("Which package?");
+    await tier(id).check();
+    await nextButton(page).click();
+    await expect(stepHeading(page)).toHaveText("Agree and start");
+  };
 
+  // Step 1, the site: the only one is chosen already. Step 2, the package: the Pentest, unless the customer says otherwise.
+  await page.goto("/assessments/new");
+  await hydrated(nextButton(page));
+  await nextButton(page).click();
+  await expect(stepHeading(page)).toHaveText("Which package?");
+  await expect(tier("PENTEST")).toBeChecked();
+  await expect(page.getByText("Usually 2 to 6 hours once it starts")).toBeVisible();
+  await nextButton(page).click();
+
+  // Step 3: the price and the authorization, on one screen.
+  await expect(stepHeading(page)).toHaveText("Agree and start");
   await expect(page.getByText("I own the selected domain or I am authorized to act for its owner.", { exact: false })).toBeVisible();
   await expect(page.getByText("Your balance: €2,490.00 available")).toBeVisible();
-  await expect(page.getByText("Usually 2 to 6 hours once it starts")).toBeVisible();
   await expect(submit("PENTEST")).toBeVisible();
   await expect(submit("PENTEST")).toHaveText(/Start with €990 from your balance/);
   await expect(submit("RECON")).toBeHidden();
 
   // The second consent is there for Deep only.
   for (const id of ["RECON", "PENTEST"]) {
-    await tier(id).check();
+    await chooseAgain(id);
     await expect(deepConsent, `${id} has one consent box`).toBeHidden();
     await expect(page.getByRole("checkbox")).toHaveCount(1);
   }
-  await tier("DEEP").check();
+  await chooseAgain("DEEP");
   await expect(deepConsent).toBeVisible();
   await expect(page.getByText(DEEP_WORDS, { exact: false })).toBeVisible();
   await expect(page.getByRole("checkbox")).toHaveCount(2);
-  await tier("PENTEST").check();
+  await chooseAgain("PENTEST");
   await expect(deepConsent).toBeHidden();
 
   // The browser stops the obvious mistake before anything is sent.
   await submit("PENTEST").click();
   expect(await consent.evaluate((element) => element.validity.valueMissing), "the authorization box is required").toBe(true);
-  await expect(page).toHaveURL(/\/assessments\/new$/);
-
-  // What the browser lets through, the server refuses with a sentence, and nothing is held.
-  await tier("DEEP").check();
+  await chooseAgain("DEEP");
   await consent.check();
   await expect(submit("DEEP")).toHaveText(/Start with €2,490 from your balance/);
   await submit("DEEP").click();
-  await expect(page).toHaveURL(/\/assessments\/new\?error=consent-deep$/);
+  expect(await deepConsent.evaluate((element) => element.validity.valueMissing), "and so is the second box, for Deep").toBe(true);
+  await expect(stepHeading(page)).toHaveText("Agree and start");
+
+  // What the browser lets through, the server refuses with a sentence, and nothing is held.
+  await deepConsent.evaluate((element) => element.removeAttribute("required"));
+  await submit("DEEP").click();
+  await expect(page).toHaveURL(/\/assessments\/new\?(.*&)?error=consent-deep(&|$)/);
   await expect(page.getByText("A Deep assessment needs your explicit consent for tests that change data. Tick the second box as well.")).toBeVisible();
+  await expect(stepHeading(page), "on the step it is about").toHaveText("Agree and start");
   expect(await prisma.run.count({ where: { userId: user.id } }), "no run was queued by a refused form").toBe(0);
   expect((await prisma.wallet.findUniqueOrThrow({ where: { userId: user.id } })).heldCents).toBe(0);
 
   // Both boxes: the run is queued from the balance and the record holds both statements.
-  await tier("DEEP").check();
+  await expect(tier("DEEP"), "the choice is kept").toBeChecked();
   await consent.check();
   await deepConsent.check();
   await submit("DEEP").click();
@@ -107,7 +127,7 @@ test("what is missing before a run can be queued is named, with the way to fix i
   const second = await browser.newContext();
   await signIn(second, poor.user.email);
   const other = await second.newPage();
-  await other.goto("/assessments/new");
+  await chooseTest(other, { host: poor.domain.hostname, tier: "PENTEST" });
   await expect(other.getByText("Your balance: €40.00 available")).toBeVisible();
   await expect(other.locator('button[data-start="PENTEST"]')).toHaveText(/Pay €990 and start/);
   await expect(other.getByText("Two things are needed before a test can start.", { exact: false })).toHaveCount(0);

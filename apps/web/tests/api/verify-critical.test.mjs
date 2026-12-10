@@ -42,20 +42,20 @@ test("hole 1: opening the role-mailbox method creates no code, shows none and ma
   assert.equal(added.notice, "added");
   for (const parameter of ["token", "code", "devCode"]) assert.ok(!(parameter in added), `the redirect after adding a domain has no ${parameter} parameter`);
 
-  // Visit every method tab, the role-mailbox tab twice.
-  for (const method of ["dns", "file", "meta", "email", "manual", "email"]) {
-    const page = await domainPage(client, added.domain, method);
+  // Visit every screen of the domain, those of the role mailbox twice.
+  for (const [method, step] of [[], ["choose"], ["dns"], ["file"], ["meta"], ["email"], ["email", "code"], ["manual"], ["email"], ["email", "code"]]) {
+    const page = await domainPage(client, added.domain, method, step);
     assert.equal(page.status, 200, method);
   }
   assert.deepEqual(await emailRows(added.domain), [], "no code exists before one is requested by mail");
 
   // The old page offered a form that minted a code without mailing it. There is no such form any more.
-  const page = await domainPage(client, added.domain, "email");
-  const forms = [...page.html.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)].map((match) => match[0]);
-  assert.ok(forms.some((form) => form.includes('name="code"')), "the code form is on the page, so the next assertion means something");
+  const pages = await Promise.all([domainPage(client, added.domain, "email", "mailbox"), domainPage(client, added.domain, "email", "code")]);
+  const forms = pages.flatMap((page) => [...page.html.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)].map((match) => match[0]));
+  assert.ok(forms.some((form) => form.includes('name="email"')) && forms.some((form) => form.includes('name="code"')), "both forms are there, so the next assertion means something");
   const prepare = forms.filter((form) => form.includes('name="method" value="email"') && !form.includes('name="code"'));
   assert.equal(prepare.length, 0, "no form sets up the email method without a code field");
-  assert.ok(!/Enter this code in the form below/i.test(page.html));
+  for (const page of pages) assert.ok(!/Enter this code in the form below/i.test(page.html));
 
   // Guessing without a mailed code gets nowhere, whatever is typed.
   for (const guess of ["00000000", "12345678", "99999999"]) {
@@ -79,9 +79,9 @@ test("hole 1: a mailed code never appears in a URL or on the page (D2)", async (
 
   assert.deepEqual(Object.keys(sent).sort(), ["domain", "method", "notice", "path", "status"], "the redirect has no extra parameters such as token or devCode");
   assert.ok(!Object.values(sent).includes(code), "the redirect after sending does not carry the code");
-  for (const method of ["email", "dns", "manual"]) {
-    const page = await domainPage(client, added.domain, method);
-    assert.ok(!standsAlone(code).test(page.html), `the code is not on the ${method} tab`);
+  for (const [method, step] of [[], ["email", "mailbox"], ["email", "code"], ["dns"], ["manual"]]) {
+    const page = await domainPage(client, added.domain, method, step);
+    assert.ok(!standsAlone(code).test(page.html), `the code is not on the page: ${method} ${step}`);
   }
   const [row] = await emailRows(added.domain);
   assert.match(row.tokenHash, /^[0-9a-f]{64}$/, "only a keyed hash is stored");

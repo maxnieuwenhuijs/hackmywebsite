@@ -226,14 +226,23 @@ export async function signedInCustomer(email) {
 
 /** Add a domain through the form. Returns the redirect outcome plus the Domain row (or null). */
 export async function addDomain(client, hostname) {
-  const result = outcome(await submitForm(client, "/domains", 'name="hostname"', { hostname }));
+  const result = outcome(await submitForm(client, "/domains?add=1", 'name="hostname"', { hostname }));
   const domain = result.domain ? await prisma.domain.findUnique({ where: { id: result.domain } }) : null;
   return { ...result, row: domain };
 }
 
-export async function domainPage(client, domainId, method = "dns") {
-  const response = await getPage(client, `/domains?domain=${domainId}&method=${method}`);
+/**
+ * The page of one domain, which shows one screen at a time. Without a method that is where the domain stands: its
+ * proof and its assessments, or the choice of a method while nothing proves it. With a method it is a step of that
+ * method, such as "email" with step "mailbox" or "code".
+ */
+export async function domainPage(client, domainId, method = null, step = null) {
+  const response = await getPage(client, domainUrl(domainId, method, step));
   return { status: response.status, html: await response.text() };
+}
+
+export function domainUrl(domainId, method = null, step = null) {
+  return `/domains?domain=${domainId}${method ? `&method=${method}` : ""}${step ? `&step=${step}` : ""}`;
 }
 
 /** The value the page tells the customer to publish. */
@@ -246,15 +255,15 @@ export async function readPublishValue(client, domainId, method = "dns") {
 
 /** Press "Check now" for the DNS, file or meta method. */
 export async function checkNow(client, domainId, method) {
-  return outcome(await submitForm(client, `/domains?domain=${domainId}&method=${method}`, (form) => form.includes(`name="method" value="${method}"`)));
+  return outcome(await submitForm(client, domainUrl(domainId, method), (form) => form.includes(`name="method" value="${method}"`)));
 }
 
 export async function sendCode(client, domainId, email) {
-  return outcome(await submitForm(client, `/domains?domain=${domainId}&method=email`, 'name="email"', { email }));
+  return outcome(await submitForm(client, domainUrl(domainId, "email", "mailbox"), 'name="email"', { email }));
 }
 
 export async function enterCode(client, domainId, code) {
-  return outcome(await submitForm(client, `/domains?domain=${domainId}&method=email`, 'name="code"', { code }));
+  return outcome(await submitForm(client, domainUrl(domainId, "email", "code"), 'name="code"', { code }));
 }
 
 /** The confirmation step of "Remove domain" on /domains. */

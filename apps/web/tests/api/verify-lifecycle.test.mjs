@@ -140,12 +140,14 @@ describe("expiry (D3)", () => {
     const { domain, proof: oldProof } = await verifiedDomainFixture(customer.user, host, { expiresInDays: -3, verifiedDaysAgo: 93 });
 
     // Before the job runs the page already treats the date as decisive.
-    let page = await domainPage(customer.client, domain.id, "email");
+    let page = await domainPage(customer.client, domain.id);
     assert.match(page.html, /data-state="expired"/);
     assert.match(page.html, /The verification expired/);
-    assert.match(page.html, /name="email"/, "the methods are offered again");
+    assert.ok(page.html.includes(`/domains?domain=${domain.id}&amp;method=choose`), "it can be verified again");
+    page = await domainPage(customer.client, domain.id, "choose");
+    for (const method of ["dns", "file", "meta", "email", "manual"]) assert.ok(page.html.includes(`/domains?domain=${domain.id}&amp;method=${method}`), `${method} is offered again`);
     await runJob("verification");
-    page = await domainPage(customer.client, domain.id, "email");
+    page = await domainPage(customer.client, domain.id);
     assert.match(page.html, /data-state="expired"/);
 
     assert.equal((await domainRow(domain.id)).status, "EXPIRED");
@@ -332,7 +334,7 @@ describe("withdrawal by staff", () => {
     assert.ok(!adminPage.includes('name="reason"'));
 
     // The customer sees it and can verify again from the same page (D3).
-    const customerPage = await domainPage(customer.client, domain.id, "email");
+    const customerPage = await domainPage(customer.client, domain.id);
     assert.match(customerPage.html, /data-state="revoked"/);
     assert.ok(customerPage.html.includes("The site owner told us this account may not order tests."));
     const sentAt = Date.now();

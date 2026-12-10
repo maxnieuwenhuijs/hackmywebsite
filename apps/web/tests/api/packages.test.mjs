@@ -72,8 +72,7 @@ test("the new-assessment page offers the three packages at their euro prices and
     assert.match(text, new RegExp(`${name}\\s+${price}(?![\\d.,])`), `${name} at ${price}`);
   }
   assert.match(text, /Larger or recurring\s+On request/);
-  assert.match(text, /Several domains/);
-  assert.match(text, /Periodic tests/);
+  assert.match(text, /Several domains or periodic tests/);
 
   // The packages are the form's only choices; the fourth card is a mail to support, not a checkout.
   const form = page.html.match(/<form\b[^>]*data-new-test[^>]*>[\s\S]*?<\/form>/i)?.[0] ?? "";

@@ -47,7 +47,7 @@ test.describe("wallet: Checkout", () => {
     expect(await walletFigures(page)).toEqual({ availableCents: 5000, balanceCents: 5000, heldCents: 0 });
     expect(await ledgerRows(page)).toEqual([{ kind: "TOPUP", cents: 5000 }]);
     await expect(lotsCard(page)).toContainText("€50.00 left");
-    await expect(lotsCard(page)).toContainText("from €50.00 · stripe");
+    await expect(lotsCard(page)).toContainText("from €50.00 · Card payment");
     await expect(lotsCard(page)).toContainText(/expires \d{2}\/\d{2}\/\d{4}/);
     await expect(paymentsCard(page)).toContainText("€50.00");
     await expect(paymentsCard(page)).toContainText("Paid");

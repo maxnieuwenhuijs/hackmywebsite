@@ -83,7 +83,7 @@ describe("the panel asks first", () => {
   test("the domain panel offers a step, only that step has the form, and a post without the confirmation removes nothing", async () => {
     const customer = await customerWithDomain();
     const panel = await domainPage(customer.client, customer.domainId);
-    assert.match(pageText(panel.html), /Remove this domain/);
+    assert.match(pageText(panel.html), /Remove domain/);
     assert.ok(panel.html.includes(`/domains?domain=${customer.domainId}&amp;remove=confirm`), "a link to the confirmation step");
     assert.ok(!panel.html.includes(REMOVE_FORM), "no removal form before the customer asked for it");
 
@@ -275,7 +275,8 @@ describe("after the removal", () => {
 
     const panel = await domainPage(customer.client, customer.domainId);
     const text = pageText(panel.html);
-    assert.match(text, /Not verified yet\. Choose one method below\. One proof is enough\./);
+    assert.match(panel.html, /data-state="pending"/);
+    assert.match(text, /How do you prove it is yours\?/);
     assert.match(text, /Given up on .+, when the domain was removed from your account\./, "the old proof is history, given up by the customer");
     assert.ok(!text.includes("Withdrawn by our staff"));
     const list = pageText(await (await getPage(customer.client, "/domains")).text());

@@ -9,7 +9,7 @@ import { signIn, trackPageErrors } from "../support/browser.mjs";
 import { disconnect, prisma } from "../support/db.mjs";
 import { TEST } from "../support/env.mjs";
 import { createCustomer, createSealedReport, uniqueEmail } from "../support/factories.mjs";
-import { appErrors, hydrated, reportFrame, submitDeliveryForm } from "../support/journey.mjs";
+import { appErrors, hydrated, nextButton, reportFrame, stepHeading, submitDeliveryForm } from "../support/journey.mjs";
 import { waitForMail } from "../support/mail.mjs";
 import { customerWithReport, deliveryMail, hostileReportHtml, kitFile } from "../support/sealed.mjs";
 
@@ -238,21 +238,25 @@ test.describe("report key page", () => {
       if (request.method() === "POST" && request.url().endsWith("/api/report-key")) posts.push(request.url());
     });
     await page.goto("/report-key");
-    const create = page.getByRole("button", { name: "Create report key" });
-    await hydrated(create);
-    const attempt = async (passphrase, repeat = passphrase) => {
+    await expect(stepHeading(page)).toHaveText("Create your report passphrase");
+    await hydrated(nextButton(page));
+    const attempt = async (passphrase) => {
       await page.getByLabel("Passphrase", { exact: true }).fill(passphrase);
-      await page.getByLabel("Repeat passphrase").fill(repeat);
-      await create.click();
+      await nextButton(page).click();
     };
 
     await attempt("password12345");
     await expect(page.locator('p[role="alert"]')).toHaveText("Too easy to guess. Use a few unrelated words instead of a common word with numbers.");
     await attempt("aaaaaaaaaaaaaaaa");
     await expect(page.locator('p[role="alert"]')).toHaveText("Too repetitive. Use several different words.");
-    await attempt("four unrelated words here", "four unrelated words there");
-    await expect(page.locator('p[role="alert"]')).toHaveText("The two passphrases do not match.");
+    await expect(stepHeading(page), "a weak one leads nowhere").toHaveText("Create your report passphrase");
+    await page.getByLabel("Passphrase", { exact: true }).fill("four unrelated words here");
     await expect(page.getByText("Strong", { exact: true })).toBeVisible();
+    await nextButton(page).click();
+    await expect(stepHeading(page)).toHaveText("Repeat passphrase");
+    await page.getByLabel("Repeat passphrase").fill("four unrelated words there");
+    await page.getByRole("button", { name: "Create report key" }).click();
+    await expect(page.locator('p[role="alert"]')).toHaveText("The two passphrases do not match.");
     expect(posts, "nothing was sent for a refused passphrase").toEqual([]);
     const user = await prisma.user.findUnique({ where: { email } });
     expect(await prisma.userKey.count({ where: { userId: user.id } })).toBe(0);
@@ -321,26 +325,38 @@ test.describe("report key page", () => {
     await signIn(context, report.user.email);
     const errors = trackPageErrors(page);
     await page.goto("/report-key");
-    await page.getByText("Lost the passphrase? Replace the report key").click();
-    const replace = page.getByRole("button", { name: "Replace report key" });
-    await hydrated(replace);
-    await expect(page.getByText(`The current key (${report.key.keyId}) is`, { exact: false })).toBeVisible();
+    await page.getByRole("link", { name: "Lost the passphrase? Replace the report key" }).click();
 
-    await page.getByLabel("New passphrase", { exact: true }).fill(newPassphrase);
-    await page.getByLabel("Repeat new passphrase").fill(newPassphrase);
-    await replace.click();
-    await expect(page.locator('p[role="alert"]')).toContainText("Tick the box");
+    // Step 1: what it means for the reports of the key there is. The box is the customer's to tick.
+    await expect(stepHeading(page)).toHaveText("Replace report key");
+    await hydrated(nextButton(page));
+    await expect(page.getByText(`The current key (${report.key.keyId}) is`, { exact: false })).toBeVisible();
+    await nextButton(page).click();
+    expect(await page.getByRole("checkbox").evaluate((element) => element.validity.valueMissing), "the box is required").toBe(true);
+    await expect(stepHeading(page)).toHaveText("Replace report key");
     await page.getByRole("checkbox").check();
+    await nextButton(page).click();
+
+    // Steps 2 and 3: the new passphrase, twice.
+    await expect(stepHeading(page)).toHaveText("New passphrase");
+    await page.getByLabel("New passphrase", { exact: true }).fill(newPassphrase);
+    await nextButton(page).click();
+    await expect(stepHeading(page)).toHaveText("Repeat new passphrase");
+    await page.getByLabel("Repeat new passphrase").fill(newPassphrase);
     const saving = page.waitForRequest((request) => request.url().endsWith("/api/report-key") && request.method() === "POST");
-    await replace.click();
+    await page.getByRole("button", { name: "Replace report key" }).click();
     const saved = await saving;
     expect(saved.postDataJSON().replace).toBe(true);
     expect(saved.postData(), "neither passphrase leaves the browser").not.toContain(newPassphrase);
 
-    await expect(page.getByText("The report key was replaced.", { exact: false })).toBeVisible({ timeout: 90_000 });
+    // Step 4: the recovery kit of the new key.
+    await expect(stepHeading(page)).toHaveText("Save your recovery kit", { timeout: 90_000 });
     const active = await prisma.userKey.findFirst({ where: { userId: report.user.id, revokedAt: null } });
     expect(active.keyId).not.toBe(report.key.keyId);
     expect(active.rotatedFrom).toBe(report.key.keyId);
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download recovery kit" }).click()]);
+    expect(download.suggestedFilename()).toBe(`hackmywebsite-report-key-${active.keyId}.json`);
+    await expect(stepHeading(page)).toHaveText("Report key is ready");
     await expect(page.getByText(`key id ${active.keyId}`)).toBeVisible();
     await expect(page.getByRole("heading", { name: "Earlier keys" })).toBeVisible();
     const earlier = page.getByRole("listitem").filter({ hasText: report.key.keyId });

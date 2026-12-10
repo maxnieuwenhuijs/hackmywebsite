@@ -250,7 +250,7 @@ test.describe("staff journey", () => {
     // Who is signed in is shown once (the shell has a second copy for a phone, hidden at this width).
     await expect(page.getByText("Signed in as")).toBeVisible();
     await expect(page.getByText(staff.email, { exact: true }).filter({ visible: true })).toHaveCount(1);
-    await expect(page.getByRole("navigation", { name: "Operations" }).getByRole("link")).toHaveCount(10);
+    await expect(page.getByRole("navigation", { name: "Operations" }).getByRole("link")).toHaveCount(11);
     state.staffCookies = await sessionCookies(context);
     expect(state.staffCookies.some((cookie) => cookie.name.includes("session-token"))).toBe(true);
 
@@ -927,7 +927,7 @@ test.describe("staff journey", () => {
     await expect(again.page.getByText("This run is paused for a review by our abuse desk.", { exact: false })).toHaveCount(0);
     // The review is closed, so the new-assessment page no longer turns the customer away.
     await again.page.goto("/assessments/new");
-    await expect(again.page.getByRole("heading", { level: 1 })).toHaveText("Choose a package.");
+    await expect(again.page.getByRole("heading", { level: 1 })).toHaveText("Which site do we test?");
     await expect(again.page.locator("[data-under-review]")).toHaveCount(0);
     await again.context.close();
     await page.goto(ticketPath);

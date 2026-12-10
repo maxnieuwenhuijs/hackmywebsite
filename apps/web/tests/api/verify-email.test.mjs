@@ -15,6 +15,7 @@ import {
   codeFromMail,
   dns,
   domainPage,
+  domainUrl,
   enterCode,
   getPage,
   networkReady,
@@ -288,12 +289,12 @@ test("another account's domain id is useless in a forged request", async () => {
   const intruder = await customerWithDomain("intruder");
   const since = Date.now();
 
-  // The intruder's own page gives a valid form. The forged post swaps in the owner's domain id.
-  const page = `/domains?domain=${intruder.domainId}&method=email`;
-  const send = await submitForged(intruder.client, page, 'name="email"', { domainId: owner.domainId, email: `security@${owner.host}` });
+  // The intruder's own pages give a valid form. The forged post swaps in the owner's domain id.
+  const step = (name) => domainUrl(intruder.domainId, "email", name);
+  const send = await submitForged(intruder.client, step("mailbox"), 'name="email"', { domainId: owner.domainId, email: `security@${owner.host}` });
   assert.equal(send.status, 303);
   assert.match(send.location, /error=domain/);
-  const verify = await submitForged(intruder.client, page, 'name="code"', { domainId: owner.domainId, method: "email", code: "12345678" });
+  const verify = await submitForged(intruder.client, step("code"), 'name="code"', { domainId: owner.domainId, method: "email", code: "12345678" });
   assert.match(verify.location, /error=domain/);
 
   assert.deepEqual(await codeRows(owner.domainId), [], "nothing was created on the owner's domain");
@@ -380,11 +381,11 @@ test("a mail-provider domain is not offered the role mailbox, and a request that
 
   // The forms of another domain in the same account, pointed at the provider domain.
   const own = await addDomain(customer.client, uniqueHost("provider"));
-  const ownTab = `/domains?domain=${own.domain}&method=email`;
+  const ownStep = (name) => domainUrl(own.domain, "email", name);
   const since = Date.now();
-  const sent = outcome(await submitForged(customer.client, ownTab, 'name="email"', { domainId: provider.domain, email: "admin@gmail.com" }));
+  const sent = outcome(await submitForged(customer.client, ownStep("mailbox"), 'name="email"', { domainId: provider.domain, email: "admin@gmail.com" }));
   assert.equal(sent.error, "mailbox-provider");
-  const entered = outcome(await submitForged(customer.client, ownTab, 'name="code"', { domainId: provider.domain, method: "email", code: "12345678" }));
+  const entered = outcome(await submitForged(customer.client, ownStep("code"), 'name="code"', { domainId: provider.domain, method: "email", code: "12345678" }));
   assert.equal(entered.error, "mailbox-provider");
   assert.deepEqual(await codeRows(provider.domain), [], "no code was made");
   await pause(800);
@@ -410,9 +411,9 @@ test("ten wrong codes for a host pause mailbox codes for 15 minutes in every acc
   const sinceB = Date.now();
   assert.equal((await sendCode(b.client, domainB, `admin@${host}`)).notice, "sent");
   const codeB = codeFromMail(await waitForMail({ to: `admin@${host}`, since: sinceB }));
-  const tabB = `/domains?domain=${domainB}&method=email`;
-  const staleCodeFormB = await captureForm(b.client, tabB, 'name="code"');
-  const staleSendFormB = await captureForm(b.client, tabB, 'name="email"');
+  const tabB = domainUrl(domainB, "email");
+  const staleCodeFormB = await captureForm(b.client, domainUrl(domainB, "email", "code"), 'name="code"');
+  const staleSendFormB = await captureForm(b.client, domainUrl(domainB, "email", "mailbox"), 'name="email"');
 
   // Nine wrong codes for this host were entered earlier today (arranged directly). The tenth comes through the page.
   for (let index = 0; index < 9; index++) {
@@ -423,8 +424,8 @@ test("ten wrong codes for a host pause mailbox codes for 15 minutes in every acc
   const sinceA = Date.now();
   assert.equal((await sendCode(a.client, domainA, `security@${host}`)).notice, "sent");
   const codeA = codeFromMail(await waitForMail({ to: `security@${host}`, since: sinceA }));
-  const tabA = `/domains?domain=${domainA}&method=email`;
-  const staleSendFormA = await captureForm(a.client, tabA, 'name="email"');
+  const tabA = domainUrl(domainA, "email");
+  const staleSendFormA = await captureForm(a.client, domainUrl(domainA, "email", "mailbox"), 'name="email"');
   assert.equal((await enterCode(a.client, domainA, otherCode(codeA))).error, "code-wrong-paused", "the tenth wrong code of the day pauses mailbox codes");
 
   // The pause is recorded once, by the system, with who entered the tenth wrong code. It lasts 15 minutes, not seven days.

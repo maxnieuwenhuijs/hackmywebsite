@@ -27,6 +27,7 @@ import { createCustomer, uniqueEmail, uniqueHost } from "../support/factories.mj
 import {
   abandonRun,
   appErrors,
+  chooseTest,
   deliveryFromMail,
   domainChip,
   domainFlash,
@@ -39,6 +40,7 @@ import {
   impossibleCode,
   ledgerOfRun,
   ledgerRows,
+  nextButton,
   patientWorker,
   queueAssessment,
   reportFrame,
@@ -49,6 +51,7 @@ import {
   runStatusBadge,
   sessionCookies,
   statCard,
+  stepHeading,
   submitDeliveryForm,
   swarmPanel,
   visitFromAnotherAddress,
@@ -159,7 +162,7 @@ test.describe("customer journey", () => {
 
     await page.getByRole("button", { name: "Sign in" }).click(SUBMIT);
     await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Welcome back, ${customer.email.split("@")[0]}.`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Welcome back.");
     expect(await signedInAs(page)).toBe(customer.email);
 
     const user = await prisma.user.findUnique({ where: { email: customer.email }, include: { wallet: true } });
@@ -212,7 +215,7 @@ test.describe("customer journey", () => {
     await expect(checklist.step(1).getByRole("link", { name: "Do this now" })).toHaveAttribute("href", "/domains");
     await checklist.callToAction.click();
     await expect(page).toHaveURL(/\/domains$/);
-    await expect(page.getByText("No domains yet")).toBeVisible();
+    await expect(stepHeading(page), "without a domain the page opens with the first step").toHaveText("What is your domain?");
     expect(errors).toEqual([]);
   });
 
@@ -240,7 +243,7 @@ test.describe("customer journey", () => {
     await expect(ledgerCard(page)).toContainText("Top-up");
     await expect(ledgerCard(page)).toContainText("available after €50.00");
     await expect(lotsCard(page)).toContainText("€50.00 left");
-    await expect(lotsCard(page)).toContainText("from €50.00 · stripe");
+    await expect(lotsCard(page)).toContainText("from €50.00 · Card payment");
     await expect(lotsCard(page)).toContainText(/expires \d{2}\/\d{2}\/\d{4}/);
     await expect(paymentsCard(page)).toContainText("€50.00");
     await expect(paymentsCard(page)).toContainText("Paid");
@@ -274,30 +277,39 @@ test.describe("customer journey", () => {
       if (frame === page.mainFrame()) addresses.push(frame.url());
     });
 
+    // Step 1: which domain. Step 2: how to prove it.
     await page.goto("/domains");
-    await expect(page.getByText("No domains yet")).toBeVisible();
+    await expect(stepHeading(page)).toHaveText("What is your domain?");
     await page.getByLabel("Domain or URL").fill(customer.host);
-    await page.getByRole("button", { name: "Add domain" }).click(SUBMIT);
-    await expect(domainFlash(page)).toContainText("Domain added");
+    await nextButton(page).click(SUBMIT);
+    await expect(stepHeading(page)).toHaveText("How do you prove it is yours?");
     const panel = domainPanel(page, customer.host);
     await expect(panel).toBeVisible();
     await expect(domainChip(panel, "pending")).toHaveText("Not verified");
 
+    // Step 3: which mailbox. The seven role mailboxes are the only answers.
     await panel.getByRole("link", { name: "Role mailbox" }).click();
-    await expect(page.getByLabel("Role mailbox")).toHaveValue(mailbox);
+    await expect(stepHeading(page)).toHaveText("Where do we mail the code?");
+    const security = page.getByRole("radio", { name: "security@" });
+    await expect(security).toBeChecked();
+    await expect(security).toHaveValue(mailbox);
     await expect(panel, "the mail will name the account that asked").toContainText(customer.email);
-    for (const name of ROLE_MAILBOXES) await expect(panel).toContainText(`${name}@`);
+    await expect(page.getByRole("radio")).toHaveCount(ROLE_MAILBOXES.length);
+    for (const name of ROLE_MAILBOXES) await expect(page.getByRole("radio", { name: `${name}@`, exact: true })).toBeVisible();
 
-    // A mailbox outside the seven role names gets no code.
+    // A mailbox outside the seven role names gets no code, also when the form is tampered with.
     const started = Date.now();
-    await page.getByLabel("Role mailbox").fill(`ceo@${customer.host}`);
+    await security.evaluate((radio, address) => {
+      radio.value = address;
+    }, `ceo@${customer.host}`);
     await page.getByRole("button", { name: "Send code" }).click(SUBMIT);
     await expect(domainFlash(page)).toContainText("The code can only go to a role mailbox: admin, administrator, hostmaster, postmaster, webmaster, security or abuse.");
 
     const since = Date.now();
-    await page.getByLabel("Role mailbox").fill(mailbox);
+    await page.reload();
+    await expect(security).toHaveValue(mailbox);
     await page.getByRole("button", { name: "Send code" }).click(SUBMIT);
-    await expect(domainFlash(page)).toContainText("The code is on its way");
+    await expect(stepHeading(page)).toHaveText("Enter the code");
     const message = await mailFor({ to: mailbox, since });
     const code = codeFromMail(message);
     expect(message.to, "one recipient: the role mailbox").toEqual([mailbox]);
@@ -312,13 +324,15 @@ test.describe("customer journey", () => {
     await page.getByLabel("Code from the mail").fill(otherCode(code));
     await page.getByRole("button", { name: "Verify", exact: true }).click(SUBMIT);
     await expect(domainFlash(page)).toContainText("That code is not correct");
-    await expect(domainChip(panel, "pending")).toHaveText("Not verified");
     await expect(panel).toContainText("1 of 5 tries used");
+    expect((await prisma.domain.findFirstOrThrow({ where: { userId: state.userId, hostname: customer.host } })).status).toBe("PENDING");
 
     await page.getByLabel("Code from the mail").fill(code);
     await page.getByRole("button", { name: "Verify", exact: true }).click(SUBMIT);
-    await expect(domainFlash(page)).toContainText("Domain verified. You can select it in a new assessment.");
+    await expect(stepHeading(page)).toHaveText(customer.host);
     await expect(domainChip(panel, "verified")).toHaveText("Verified");
+    await expect(panel.getByRole("link", { name: "Set a passphrase" }), "the next thing to do").toHaveAttribute("href", "/report-key");
+    await panel.getByText("Proof on record").click();
     await expect(panel.getByText(`The code we mailed to ${mailbox} was entered.`)).toBeVisible();
     for (const address of addresses) {
       expect(address, "no code in any address of this step").not.toContain(code);
@@ -349,29 +363,30 @@ test.describe("customer journey", () => {
     await expect(page.locator("button[data-start]")).toHaveCount(0);
     await requirementCard(page, "Report passphrase").getByRole("link", { name: "Set a passphrase" }).click();
     await expect(page).toHaveURL(/\/report-key$/);
-    await expect(page.getByRole("heading", { name: "Create your report passphrase" })).toBeVisible();
 
-    const create = page.getByRole("button", { name: "Create report key" });
-    await hydrated(create);
+    // Step 1: a passphrase.
+    await expect(stepHeading(page)).toHaveText("Create your report passphrase");
+    await hydrated(nextButton(page));
     await page.getByLabel("Passphrase", { exact: true }).fill("too short");
-    await page.getByLabel("Repeat passphrase").fill("too short");
-    await create.click();
+    await nextButton(page).click();
     await expect(page.locator('p[role="alert"]')).toHaveText("Use at least 12 characters. A longer phrase is better.");
-
     await page.getByLabel("Passphrase", { exact: true }).fill(customer.passphrase);
+    await nextButton(page).click();
+
+    // Step 2: the same one again, and the key is made.
+    await expect(stepHeading(page)).toHaveText("Repeat passphrase");
     await page.getByLabel("Repeat passphrase").fill(customer.passphrase);
     const saving = page.waitForRequest((request) => request.url().endsWith("/api/report-key") && request.method() === "POST");
-    await create.click();
+    await page.getByRole("button", { name: "Create report key" }).click();
     const saved = await saving;
     expect(saved.postData(), "the passphrase never leaves the browser").not.toContain(customer.passphrase);
     expect(saved.postDataJSON().kdfIters).toBe(600_000);
 
-    await expect(page.getByRole("heading", { name: "Report key is ready" })).toBeVisible({ timeout: 60_000 });
+    // Step 3: the recovery kit.
+    await expect(stepHeading(page)).toHaveText("Save your recovery kit", { timeout: 60_000 });
     const key = await prisma.userKey.findFirstOrThrow({ where: { userId: state.userId, revokedAt: null } });
     const modulus = createPublicKey({ key: Buffer.from(key.publicKeySpki, "base64"), format: "der", type: "spki" }).asymmetricKeyDetails.modulusLength;
     expect(modulus, "a new key is RSA 3072").toBe(3072);
-    await expect(page.getByText(`key id ${key.keyId}`)).toBeVisible();
-    await expect(page.getByText("0 reports sealed to it", { exact: false })).toBeVisible();
     state.keyId = key.keyId;
 
     // The recovery kit: the customer keeps it, to open a report on a device that is not signed in.
@@ -394,6 +409,9 @@ test.describe("customer journey", () => {
     expect(fromPage, "the kit from the page is the kit of the stored key").toEqual(fromRow);
     expect(Math.abs(new Date(madeAt).getTime() - new Date(storedAt).getTime())).toBeLessThan(60_000);
 
+    await expect(stepHeading(page)).toHaveText("Report key is ready");
+    await expect(page.getByText(`key id ${key.keyId}`)).toBeVisible();
+    await expect(page.getByText("0 reports sealed to it", { exact: false })).toBeVisible();
     await page.reload();
     await expect(page.getByRole("heading", { name: "Report key is ready" })).toBeVisible();
     await page.goto("/dashboard");
@@ -409,26 +427,39 @@ test.describe("customer journey", () => {
 
     await asCustomer(context);
     const errors = trackPageErrors(page);
+    // Step 1: the site. The only verified one is chosen already.
     await page.goto("/assessments/new");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Choose a package.");
-    await expect(page.getByText("Your balance: €50.00 available")).toBeVisible();
-    // One button per package, and only the one of the chosen package shows. The €50 balance does not
-    // cover a Quick scan, so its button pays for it at checkout.
-    const submit = page.locator('button[data-start="RECON"]');
-    const consent = page.locator('input[name="consent"]');
+    await expect(stepHeading(page)).toHaveText("Which site do we test?");
+    await expect(page.getByRole("radio", { name: new RegExp(escapeRegExp(customer.host)) })).toBeChecked();
+    await hydrated(nextButton(page));
+    await nextButton(page).click();
 
-    await page.getByRole("radio", { name: new RegExp(escapeRegExp(customer.host)) }).check();
+    // Step 2: the package.
+    await expect(stepHeading(page)).toHaveText("Which package?");
     await page.locator('label[data-package="RECON"]').click();
     await expect(page.locator('input[name="tier"][value="RECON"]')).toBeChecked();
-    await hydrated(submit);
+    await nextButton(page).click();
+
+    // Step 3: the price and the authorization, on one screen, before anything is paid. One button per package, and only
+    // the one of the chosen package shows. The €50 balance does not cover a Quick scan, so its button pays at checkout.
+    await expect(stepHeading(page)).toHaveText("Agree and start");
+    const submit = page.locator('button[data-start="RECON"]');
+    const consent = page.locator('input[name="consent"]');
+    const summary = page.locator("[data-summary]");
+    await expect(summary).toContainText(customer.host);
+    await expect(summary).toContainText("Quick scan");
+    await expect(summary.getByText("€249", { exact: true }).filter({ visible: true })).toHaveCount(1);
+    await expect(page.getByText("Your balance: €50.00 available")).toBeVisible();
     await expect(submit).toHaveText(/Pay €249 and start/);
     await expect(page.getByText("I own the selected domain or I am authorized to act for its owner.", { exact: false })).toBeVisible();
     await expect(page.getByRole("checkbox"), "a Quick scan has one consent box").toHaveCount(1);
+    await expect(consent, "the customer ticks it").not.toBeChecked();
 
     // Without the box nothing is sent.
     await submit.click();
     expect(await consent.evaluate((element) => element.validity.valueMissing), "the authorization box is required").toBe(true);
-    await expect(page).toHaveURL(/\/assessments\/new$/);
+    await expect(stepHeading(page)).toHaveText("Agree and start");
+    expect(new URL(page.url()).pathname).toBe("/assessments/new");
     expect(await prisma.run.count({ where: { userId: state.userId } })).toBe(0);
 
     // With the box: Checkout for exactly the price, with the test named on the line.
@@ -487,7 +518,7 @@ test.describe("customer journey", () => {
     await expect(ledgerCard(page)).toContainText(`run for ${customer.host}`);
     await expect(ledgerCard(page)).toContainText(`Payment for Quick scan of ${customer.host}`);
     await expect(paymentsCard(page).locator(`[data-payment-for="Quick scan of ${customer.host}"]`)).toContainText("€249.00");
-    await expect(lotsCard(page)).toContainText("from €249.00 · stripe");
+    await expect(lotsCard(page)).toContainText("from €249.00 · Card payment");
     await assertBooks(state.userId, "while the price is held");
 
     await page.goto("/assessments");
@@ -998,7 +1029,7 @@ test.describe("customer journey", () => {
     await expect(ledgerCard(page)).toContainText("-€249.00");
     // The charge is taken from the credit of the payment for this test: the top-up of step 3 is untouched.
     await expect(lotsCard(page)).toContainText("€50.00 left");
-    await expect(lotsCard(page)).toContainText("from €50.00 · stripe");
+    await expect(lotsCard(page)).toContainText("from €50.00 · Card payment");
     await expect(lotsCard(page)).not.toContainText("from €249.00");
     await assertBooks(state.userId, "after the first run");
 
@@ -1019,10 +1050,9 @@ test.describe("customer journey", () => {
     await expect(gettingStarted(page).progress).toHaveText("3 of 3 done");
 
     // €50.00 does not cover another Quick scan: nothing is missing, and the form offers to pay for it at checkout.
-    await page.goto("/assessments/new");
-    await expect(page.getByText("Your balance: €50.00 available")).toBeVisible();
+    await chooseTest(page, { host: customer.host });
     await expect(page.getByText("Two things are needed before a test can start.", { exact: false })).toHaveCount(0);
-    await page.locator('label[data-package="RECON"]').click();
+    await expect(page.getByText("Your balance: €50.00 available")).toBeVisible();
     await expect(page.locator('button[data-start="RECON"]')).toHaveText(/Pay €249 and start/);
     expect(errors).toEqual([]);
   });
@@ -1038,8 +1068,7 @@ test.describe("customer journey", () => {
 
     // The balance covers a Quick scan now: the test starts from it, without a payment.
     await drainQueue();
-    await page.goto("/assessments/new");
-    await page.locator('label[data-package="RECON"]').click();
+    await chooseTest(page, { host: customer.host });
     await expect(page.locator('button[data-start="RECON"]')).toHaveText(/Start with €249 from your balance/);
     const payments = await prisma.payment.count({ where: { userId: state.userId } });
     const runId = await queueAssessment(page, { host: customer.host });
@@ -1123,7 +1152,7 @@ test.describe("customer journey", () => {
     expect(await walletFigures(page), "the whole hold is back").toEqual({ availableCents: 50_000, balanceCents: 50_000, heldCents: 0 });
     expect((await ledgerOfRun(page, runId)).map((row) => [row[0], row[2], row[3]])).toEqual([
       ["RELEASE", 24_900, 50_000],
-      ["HOLD", -24_900, 28_600],
+      ["HOLD", -24_900, 25_100],
     ]);
     await assertBooks(state.userId, "after the cancelled run");
     expect(errors).toEqual([]);
@@ -1179,14 +1208,13 @@ test.describe("customer journey", () => {
     await expect(waiting).toContainText("1 assessment for this domain waits for a valid proof.");
     await expect(waiting.getByRole("link", { name: "Open the assessment" })).toHaveAttribute("href", `/assessments/${runId}`);
 
+    await panel.getByRole("link", { name: "Verify again" }).click();
     await panel.getByRole("link", { name: "Role mailbox" }).click();
     const sinceCode = Date.now();
     await page.getByRole("button", { name: "Send code" }).click(SUBMIT);
-    await expect(domainFlash(page)).toContainText("The code is on its way");
     const code = codeFromMail(await mailFor({ to: mailbox, since: sinceCode }));
     await page.getByLabel("Code from the mail").fill(code);
     await page.getByRole("button", { name: "Verify", exact: true }).click(SUBMIT);
-    await expect(domainFlash(page)).toContainText("Domain verified. Every assessment that waited for this proof is back in the queue, in its old place.");
     await expect(domainChip(panel, "verified")).toHaveText("Verified");
     await expect(panel.locator('[data-runs="resumed"]')).toContainText("1 assessment that waited for this proof is back in the queue, in its old place.");
     await expect(panel.locator('[data-runs="parked"]')).toHaveCount(0);

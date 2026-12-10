@@ -118,7 +118,7 @@ describe("verifying again puts parked assessments back in the queue (D4)", () =>
 
       const list = textOf(await (await getPage(client, "/domains")).text());
       assert.match(list, /1 assessment waits for this domain to be verified again\./);
-      const waiting = await domainPage(client, domain.id, "email");
+      const waiting = await domainPage(client, domain.id);
       assert.match(waiting.html, /data-runs="parked"/);
       assert.match(textOf(waiting.html), /1 assessment for this domain waits for a valid proof\. Verify the domain and it returns to its place in the queue\. A run that waits longer than 7 days is cancelled, and nothing is charged for it\./);
       assert.ok(waiting.html.includes(`/assessments/${run.id}`), "with a link to the assessment");
@@ -129,7 +129,7 @@ describe("verifying again puts parked assessments back in the queue (D4)", () =>
       await assertResumed(run, domain);
 
       const done = await (await getPage(client, `/domains?domain=${domain.id}&notice=verified-resumed`)).text();
-      assert.match(textOf(done), /Domain verified\. Every assessment that waited for this proof is back in the queue, in its old place\./);
+      assert.match(done, /data-state="verified"/);
       assert.match(done, /data-runs="resumed"/);
       assert.match(textOf(done), /1 assessment that waited for this proof is back in the queue, in its old place\./);
       assert.ok(!/data-runs="parked"/.test(done), "nothing is waiting any more");

@@ -39,6 +39,7 @@ import {
   codeFromMail,
   dns,
   domainPage,
+  domainUrl,
   enterCode,
   getPage,
   networkReady,
@@ -103,7 +104,10 @@ const hostTarget = (host) => `host:${host}`;
 const hostRows = (host, action) => prisma.auditLog.findMany({ where: { target: hostTarget(host), action }, orderBy: [{ createdAt: "asc" }, { id: "asc" }] });
 const codeRows = (domainId) => prisma.domainVerification.findMany({ where: { domainId, method: "email" }, orderBy: { createdAt: "asc" } });
 const openCode = (domainId) => prisma.domainVerification.findFirst({ where: { domainId, method: "email", usedAt: null }, orderBy: { createdAt: "desc" } });
-const tabOf = (who) => `/domains?domain=${who.domainId}&method=email`;
+// The role mailbox takes two screens: which mailbox gets the code, and the code itself.
+const tabOf = (who) => domainUrl(who.domainId, "email");
+const mailboxStep = (who) => domainUrl(who.domainId, "email", "mailbox");
+const codeStep = (who) => domainUrl(who.domainId, "email", "code");
 
 /** HH:MM of a moment the way the domains page shows it: rounded up to the next whole minute, in UTC. */
 function clock(value) {
@@ -118,8 +122,8 @@ async function requestCode(who, mailbox) {
   return codeFromMail(await waitForMail({ to: mailbox, since }));
 }
 
-async function emailTab(who) {
-  const { html } = await domainPage(who.client, who.domainId, "email");
+async function emailTab(who, step = "mailbox") {
+  const { html } = await domainPage(who.client, who.domainId, "email", step);
   return { html, text: pageText(html) };
 }
 
@@ -146,7 +150,7 @@ test("codes are eight digits: a mailed code verifies, a six-digit code is refuse
 
   const tab = await emailTab(who);
   assert.match(tab.text, /We mail an eight-digit code to one role mailbox at /);
-  assert.match(tab.html, /placeholder="00000000"/);
+  assert.match((await emailTab(who, "code")).html, /placeholder="00000000"/);
 
   const code = await requestCode(who, `security@${host}`);
   assert.match(code, /^\d{8}$/, "the mail carries eight digits");
@@ -222,9 +226,9 @@ test("ten wrong codes across codes and accounts pause mailbox codes for 15 minut
   assert.equal((await hostRows(host, "domain.mailbox.pause")).length, 0, "nine wrong codes: no pause yet");
 
   // Tabs that stay open meanwhile.
-  const staleSendA = await captureForm(a.client, tabOf(a), 'name="email"');
-  const staleSendOwner = await captureForm(owner.client, tabOf(owner), 'name="email"');
-  const staleCodeOwner = await captureForm(owner.client, tabOf(owner), 'name="code"');
+  const staleSendA = await captureForm(a.client, mailboxStep(a), 'name="email"');
+  const staleSendOwner = await captureForm(owner.client, mailboxStep(owner), 'name="email"');
+  const staleCodeOwner = await captureForm(owner.client, codeStep(owner), 'name="code"');
 
   const tenth = await enterCode(b.client, b.domainId, otherCode(codeB, 4));
   assert.equal(tenth.error, "code-wrong-paused", "the tenth wrong code pauses mailbox codes");
@@ -252,6 +256,7 @@ test("ten wrong codes across codes and accounts pause mailbox codes for 15 minut
   // The page says so, to the owner and to the strangers, and offers no form that cannot work.
   for (const who of [owner, a, b]) {
     const tab = await emailTab(who);
+    assert.ok(noForms((await emailTab(who, "code")).html), "nor does the screen of the code");
     assert.match(tab.html, /data-mailbox-off="paused"/);
     assert.ok(tab.text.includes(pausedSentence(state.pauseClock)), `the paused sentence is on the page: ${tab.text.slice(tab.text.indexOf("Mailbox codes"), tab.text.indexOf("Mailbox codes") + 160)}`);
     assert.ok(noForms(tab.html), "no form invites a request or a code");
@@ -321,7 +326,7 @@ test("after the 15 minutes the role mailbox is offered again and a new code work
 
   const tab = await emailTab(owner);
   assert.ok(!/data-mailbox-off/.test(tab.html), "no longer paused");
-  assert.ok(tab.html.includes('name="email"') && tab.html.includes('name="code"'), "both forms are back");
+  assert.ok(tab.html.includes('name="email"') && (await emailTab(owner, "code")).html.includes('name="code"'), "both forms are back");
 
   const code = await requestCode(owner, `security@${host}`);
   assert.equal((await enterCode(owner.client, owner.domainId, code)).notice, "verified");
@@ -398,7 +403,7 @@ test("only a verified owner or staff can switch mailbox codes off, a stranger ca
   assert.equal((await hostRows(host, "domain.mailbox.off")).length, 0, "nothing was switched");
 
   // The owner switches mailbox codes off: nobody gets a code, in any account.
-  const staleSendA = await captureForm(a.client, tabOf(a), 'name="email"');
+  const staleSendA = await captureForm(a.client, mailboxStep(a), 'name="email"');
   const off = outcome(await submitForm(owner.client, tabOf(owner), 'name="switch" value="off"'));
   assert.equal(off.notice, "switched-off");
   const [ownerOff] = await hostRows(host, "domain.mailbox.off");
@@ -411,7 +416,7 @@ test("only a verified owner or staff can switch mailbox codes off, a stranger ca
   const strangerTab = await emailTab(a);
   assert.match(strangerTab.html, /data-mailbox-off="switched-off"/);
   assert.ok(strangerTab.text.includes(`Mailbox codes are switched off for ${host}.`));
-  assert.ok(noForms(strangerTab.html), "no form invites a request or a code");
+  assert.ok(noForms(strangerTab.html) && noForms((await emailTab(a, "code")).html), "no form invites a request or a code");
   const since = Date.now();
   assert.equal((await staleSendA({ email: `webmaster@${host}` })).error, "mailbox-off");
   assert.match(await flashFor(a, "mailbox-off"), /No code was sent: mailbox codes are switched off for this domain\./);

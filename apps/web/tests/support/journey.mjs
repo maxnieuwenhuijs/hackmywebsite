@@ -5,6 +5,7 @@
 // global run queue forces on every suite: abandonRun() closes a run a failed test
 // left open.
 
+import fs from "node:fs";
 import { expect } from "@playwright/test";
 import { prisma } from "./db.mjs";
 import { TEST } from "./env.mjs";
@@ -165,6 +166,23 @@ export function appErrors(errors, { allowStatus = [] } = {}) {
   });
 }
 
+// ------------------------------------------------------------- step by step
+
+/** The heading of the step in view. The other steps of a flow can be on the page as well, hidden. */
+export function stepHeading(page) {
+  return page.locator("[data-step-heading]").filter({ visible: true });
+}
+
+/** The big button of the step in view that leads to the next one. */
+export function nextButton(page) {
+  return page.locator("[data-step-next]").filter({ visible: true });
+}
+
+/** "Back" above the step in view. */
+export function backButton(page) {
+  return page.locator("[data-step-back]");
+}
+
 // ---------------------------------------------------------------- dashboard
 
 /** The "Getting started" checklist on the dashboard. */
@@ -203,12 +221,18 @@ function ledgerCard(page) {
   return page.getByRole("heading", { name: "Ledger", exact: true }).locator("xpath=../..");
 }
 
+// The page shows the kind of a ledger row as a word, in capitals.
+const ENTRY_KINDS = new Map(
+  Object.entries(JSON.parse(fs.readFileSync(new URL("../../messages/en.json", import.meta.url), "utf8")).portal.wallet.entryKind).map(([kind, word]) => [word.toUpperCase(), kind]),
+);
+const entryKind = (word) => ENTRY_KINDS.get(word.toUpperCase()) ?? word;
+
 /** The ledger on /wallet as [{ kind, cents }], newest first as the page shows it. */
 export async function ledgerRows(page) {
   const texts = await ledgerCard(page).locator("xpath=./div[2]/div").allInnerTexts();
   return texts.map((text) => {
     const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
-    return { kind: lines[0], cents: cents(lines.at(-1)) };
+    return { kind: entryKind(lines[0]), cents: cents(lines.at(-1)) };
   });
 }
 
@@ -221,7 +245,7 @@ export async function ledgerOfRun(page, runId) {
   const texts = await rows.allInnerTexts();
   return texts.map((text) => {
     const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
-    return [lines[0], lines[1], cents(lines.at(-1)), cents(text.match(/available after (-?€[\d,.]+)/)[1])];
+    return [entryKind(lines[0]), lines[1], cents(lines.at(-1)), cents(text.match(/available after (-?€[\d,.]+)/)[1])];
   });
 }
 
@@ -232,7 +256,7 @@ export function domainFlash(page) {
   return page.locator("[data-flash]");
 }
 
-/** The panel of the selected domain on /domains. */
+/** The screens of one domain on /domains. */
 export function domainPanel(page, host) {
   return page.getByRole("region", { name: `Verification of ${host}` });
 }
@@ -244,14 +268,25 @@ export function domainChip(container, state) {
 
 // ---------------------------------------------------------------- run pages
 
+/** The first two steps of a new test: the site and the package. The price and the authorization are in view after it. */
+export async function chooseTest(page, { host, tier = "RECON" }) {
+  await page.goto("/assessments/new");
+  await expect(stepHeading(page)).toHaveText("Which site do we test?");
+  await hydrated(nextButton(page));
+  await page.getByRole("radio", { name: new RegExp(escapeRegExp(host)) }).check();
+  await nextButton(page).click();
+  await expect(stepHeading(page)).toHaveText("Which package?");
+  await page.locator(`input[name="tier"][value="${tier}"]`).check();
+  await nextButton(page).click();
+  await expect(stepHeading(page)).toHaveText("Agree and start");
+}
+
 /**
- * Fill the new-assessment form like a customer and start the test from the balance, which must cover
+ * Go through the steps of a new test like a customer and start it from the balance, which must cover
  * the package price. Returns the run id from the run page URL.
  */
 export async function queueAssessment(page, { host, tier = "RECON", consent = true }) {
-  await page.goto("/assessments/new");
-  await page.getByRole("radio", { name: new RegExp(escapeRegExp(host)) }).check();
-  await page.locator(`input[name="tier"][value="${tier}"]`).check();
+  await chooseTest(page, { host, tier });
   if (consent) await page.locator('input[name="consent"]').check();
   await page.locator(`button[data-start="${tier}"]`).click();
   await page.waitForURL(/\/assessments\/(?!new$)[a-z0-9]+$/);
