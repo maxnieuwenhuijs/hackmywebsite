@@ -1,6 +1,10 @@
-// The 31 languages of the customer-facing site. The locale code is used internally and in
-// the hmw-locale cookie; the picker shows the ISO 639-2/3 code next to a round flag.
-// URLs never carry a locale: see src/i18n/server.ts for how a request's locale is chosen.
+// The 31 languages of the customer-facing site. The locale code is used internally, in the
+// hmw-locale cookie and in the language addresses of the public pages ("/nl/guides/..."); the
+// picker shows the ISO 639-2/3 code next to a round flag.
+// See src/i18n/server.ts for how a request's locale is chosen, and "Language addresses" at the
+// end of this file for which pages have an address per language.
+//
+// Pure and without imports on purpose: the proxy, the language picker and the unit tests load it.
 
 export const LOCALE_COOKIE = "hmw-locale";
 export const DEFAULT_LOCALE = "en";
@@ -74,4 +78,53 @@ export function localeFromAcceptLanguage(header: string | null | undefined): Loc
 /** The locale to give Intl for dates and numbers. English keeps the en-GB formats the site always had. */
 export function intlLocale(locale: Locale): string {
   return locale === "en" ? "en-GB" : locale;
+}
+
+// ------------------------------------------------------------- language addresses
+//
+// Four kinds of page have one address per language: the homepage, the sample report, the guides
+// page and every guide. English keeps the address without a prefix ("/guides/<slug>"); every other
+// language puts its code in front ("/nl/guides/<slug>", and "/nl" for the homepage). Nothing else
+// has a language address: the portal, /admin, /login, /delivery and the API are found at one
+// address only, in the language of the cookie or the browser.
+//
+// src/proxy.ts maps a language address onto the page that serves it and tells that page which
+// language was asked for (REQUEST_LOCALE_HEADER). Whether a language really has its own text for a
+// page is not decided here: see src/lib/page-languages.ts.
+
+/** Set by the proxy on a request for a language address, and removed from every other page request. */
+export const REQUEST_LOCALE_HEADER = "x-hmw-locale";
+
+const GUIDE_ADDRESS = /^\/guides\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Whether a path (no language prefix, no query, no anchor) is a page that has language addresses. */
+export function isLocalizedPath(path: string): boolean {
+  return path === "/" || path === "/sample-report" || path === "/guides" || GUIDE_ADDRESS.test(path);
+}
+
+/**
+ * "/nl/guides/x" gives { locale: "nl", path: "/guides/x" } and "/nl" gives { locale: "nl", path: "/" }.
+ * A path that is not a language address comes back as it is, with locale null: "/guides/x",
+ * "/nl/login" and "/xx/guides" alike. "/en/guides/x" is read as English, so the proxy can send it
+ * to the address English really has.
+ */
+export function splitLocalePath(pathname: string): { locale: Locale | null; path: string } {
+  const match = /^\/([a-z]{2})(\/.*)?$/.exec(pathname);
+  if (match && isLocale(match[1])) {
+    const path = match[2] && match[2] !== "/" ? match[2] : "/";
+    if (isLocalizedPath(path)) return { locale: match[1], path };
+  }
+  return { locale: null, path: pathname };
+}
+
+/** The address of a page in a language: "/nl/guides/x" for Dutch, "/guides/x" for English. */
+export function localePath(locale: Locale, path: string): string {
+  if (locale === DEFAULT_LOCALE || !isLocalizedPath(path)) return path;
+  return path === "/" ? `/${locale}` : `/${locale}${path}`;
+}
+
+/** "/guides/x#part" gives the path "/guides/x" and the rest "#part"; "/#pricing" gives "/" and "#pricing". */
+export function splitHref(href: string): { path: string; rest: string } {
+  const at = href.search(/[?#]/);
+  return at < 0 ? { path: href, rest: "" } : { path: href.slice(0, at), rest: href.slice(at) };
 }

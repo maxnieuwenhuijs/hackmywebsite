@@ -17,14 +17,16 @@ import {
   severityCounts,
   type SampleFinding,
 } from "@/lib/sample-report";
-import { getI18n, getT } from "@/i18n/server";
+import { leaveAddressWithoutText } from "@/i18n/page";
+import { getI18n, getLocale, getT } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
+import { pageAlternates } from "@/lib/page-languages";
 
 const fid = (id: string) => id.replace("-", "");
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT("sampleReport");
-  return { title: t("metaTitle"), description: t("metaDescription"), alternates: { canonical: "/sample-report" } };
+  return { title: t("metaTitle"), description: t("metaDescription"), alternates: pageAlternates(await getLocale(), "/sample-report") };
 }
 
 function SeverityBadge({ finding, t }: { finding: SampleFinding; t: Translate }) {
@@ -48,6 +50,7 @@ function SectionTitle({ label, title, lead }: { label: string; title: string; le
 }
 
 export default async function SampleReportPage() {
+  await leaveAddressWithoutText("/sample-report");
   const { t, f } = await getI18n("sampleReport");
   const counts = severityCounts();
   const total = SAMPLE_FINDINGS.length;

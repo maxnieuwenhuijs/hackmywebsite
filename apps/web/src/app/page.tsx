@@ -22,14 +22,25 @@ import {
   SEVERITY_STYLE,
   severityCounts,
 } from "@/lib/sample-report";
-import { getI18n } from "@/i18n/server";
+import { leaveAddressWithoutText } from "@/i18n/page";
+import { getI18n, getLocale, getT } from "@/i18n/server";
 import { guideCard, guideValues, hasGuideText } from "@/lib/guide-content";
 import { GUIDES, GUIDES_PATH, GUIDE_KINDS, guidePath } from "@/lib/guides";
+import { hrefFor, pageAlternates } from "@/lib/page-languages";
+import { SITE_NAME } from "@/lib/site";
 import type { Formatters, Translate } from "@/i18n/translator";
 
 // The title and description come from the root layout. The homepage adds its own address, so a
-// link with a query string or a campaign tag still counts as this page for a search engine.
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+// link with a query string or a campaign tag still counts as this page for a search engine, and
+// the address of the homepage in every other language (src/lib/page-languages.ts).
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT("meta");
+  const alternates = pageAlternates(await getLocale(), "/");
+  return {
+    alternates,
+    openGraph: { title: t("title"), description: t("ogDescription"), url: alternates.canonical, siteName: SITE_NAME, type: "website" },
+  };
+}
 
 const promises = [
   { icon: "handshake", key: "permission" },
@@ -90,7 +101,7 @@ function Cta({ label, dark, className = "", children }: { label: string; dark?: 
   );
 }
 
-function SampleReportPreview({ t, ts }: { t: T; ts: T }) {
+function SampleReportPreview({ t, ts, href }: { t: T; ts: T; href: string }) {
   // The sample's own words come from sampleReport.data, like the sample report page.
   const fid = (id: string) => id.replace("-", "");
   const counts = severityCounts();
@@ -98,7 +109,7 @@ function SampleReportPreview({ t, ts }: { t: T; ts: T }) {
   const top = SAMPLE_FINDINGS.slice(0, 3);
   return (
     <Link
-      href="/sample-report"
+      href={href}
       className="group block rounded-[2px] border border-slate-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_24px_50px_-36px_rgba(15,23,42,0.6)] motion-reduce:transition-none"
     >
       <div className="flex items-center justify-between gap-4">
@@ -150,7 +161,10 @@ function SampleReportPreview({ t, ts }: { t: T; ts: T }) {
 }
 
 export default async function HomePage() {
-  const { t, f } = await getI18n("home");
+  await leaveAddressWithoutText("/");
+  const { locale, t, f } = await getI18n("home");
+  // The sample report and the guides have an address per language: stay in the one shown here.
+  const href = (path: string) => hrefFor(locale, path);
   const tf = await getI18n("scrollFilm");
   const tp = await getI18n("packages");
   const tb = await getI18n("tiers.bands");
@@ -360,7 +374,7 @@ export default async function HomePage() {
           </Reveal>
           <Reveal delay={120}>
             <Cta label={start} className="mt-12">
-              <Link className={QUIET_LINK} href="/sample-report">
+              <Link className={QUIET_LINK} href={href("/sample-report")}>
                 {t("evidence.cta")}
                 <Icon name="arrow_forward" size={18} className="text-blue-700 transition-transform group-hover:translate-x-0.5" />
               </Link>
@@ -384,7 +398,7 @@ export default async function HomePage() {
               </p>
             </div>
             <Link
-              href="/sample-report"
+              href={href("/sample-report")}
               className="group mt-8 inline-flex items-center gap-2 rounded-[2px] bg-linear-to-r from-blue-600 to-blue-500 px-5 py-3 text-sm font-medium text-white shadow-[0_10px_24px_-14px_rgba(37,99,235,0.55)] hover:from-blue-700 hover:to-blue-600"
             >
               {t("evidence.cta")}
@@ -392,7 +406,7 @@ export default async function HomePage() {
             </Link>
           </Reveal>
           <Reveal delay={100}>
-            <SampleReportPreview t={t} ts={(await getI18n("sampleReport")).t} />
+            <SampleReportPreview t={t} ts={(await getI18n("sampleReport")).t} href={href("/sample-report")} />
           </Reveal>
         </div>
       </section>
@@ -679,7 +693,7 @@ export default async function HomePage() {
                     .filter((entry) => entry.guide.kind === kind)
                     .map((entry) => (
                       <li key={entry.guide.key}>
-                        <Link href={guidePath(entry.guide)} className="group flex items-start gap-3 py-4">
+                        <Link href={href(guidePath(entry.guide))} className="group flex items-start gap-3 py-4">
                           <Icon name={entry.guide.icon} size={18} className="mt-0.5 shrink-0 text-slate-400 transition-colors group-hover:text-blue-700" />
                           <span>
                             <span className="block text-sm font-medium leading-6 text-slate-900 transition-colors group-hover:text-blue-700">{entry.title}</span>
@@ -694,7 +708,7 @@ export default async function HomePage() {
           </div>
           <Reveal>
             <Cta label={start} className="mt-12">
-              <Link className={QUIET_LINK} href={GUIDES_PATH}>
+              <Link className={QUIET_LINK} href={href(GUIDES_PATH)}>
                 {t("guides.all")}
                 <Icon name="arrow_forward" size={18} className="text-blue-700 transition-transform group-hover:translate-x-0.5" />
               </Link>
