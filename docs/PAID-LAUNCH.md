@@ -18,7 +18,7 @@ file is the paid-launch variant.
       CLI (`0.2.2-rc.1`, headless profile on the DeepSeek default), nuclei `v3.11.1` with 14,727
       templates are installed under `~/`. The worker runs from a tmux session `hmw-worker` with a
       restart loop (`~/run-worker.sh`, log `~/hmw-worker.log`), is registered in the portal database
-      as `leaseweb-worker` with its source address `5.79.121.17/32` in an ACTIVE egress pool, and
+      as `leaseweb-worker` with its source address **`95.211.87.72/32`** in an ACTIVE egress pool, and
       answers `POST /api/worker/claim` with `200 {"run":null}`. Its heartbeat (`Worker.lastSeenAt`)
       updates every few seconds.
       Still open on the host: the systemd unit is installed but not enabled and Chromium is not
@@ -38,7 +38,7 @@ file is the paid-launch variant.
 |---|---|---|
 | 1 | Server access | **Done.** SSH as `hmw@5.79.121.17`; the public name stays behind Cloudflare. |
 | 2 | Worker programs and host | **Done (userland).** Node `24.24.0`, DSH `0.2.2-rc.1` (headless profile on the DeepSeek default), nuclei `v3.11.1` with 14,727 templates, worker in tmux with a restart loop. Chromium and the systemd unit need `sudo` (which asks a password on this host). |
-| 3 | Worker registration and egress | **Done for this host.** `leaseweb-worker` is ONLINE, source `5.79.121.17/32` in an ACTIVE pool, claim answers `200 {"run":null}`. The real gateway/rDNS design (`EGRESS-PLAN.md`) and its abuse readiness remain the production requirement: the portal measures the source address on every heartbeat and ends a run inconclusive when it does not match. |
+| 3 | Worker registration and egress | **Partly done.** The worker is registered with the **scan address** `95.211.87.72/32` (never the website address `5.79.121.17`); claim answers `200 {"run":null}`. Scan traffic must leave from that address: both IPs are on `eno1`, the scan gateway is `95.211.87.126`, and `scripts/worker-egress-route.sh apply` (root) policy-routes the worker user out via the scan address; verify with the script before a run. Still open: the PTR of `95.211.87.72` is LeaseWeb's default `s146123.dedi.leaseweb.net` and must become `scan01.hackmywebsite.ai`, plus the abuse-desk readiness (`EGRESS-PLAN.md`). The portal measures the source address on every heartbeat and ends a run inconclusive on a mismatch, so a wrong route cannot send scan traffic from the website address. |
 | 4 | Stripe | **Test mode is set on the server** (`sk_test_...`). Live keys are the later step. |
 | 5 | Portal build | **Open.** The running containers are the previous build (`699873c`): the legal pages, `/intel` and the per-package clean fee are not live yet. `docker compose build` on the server publishes them; the database migrations are already at `20261209170000_premium_agents`. |
 | 6 | Abuse desk | **Open.** Monitored mailbox and phone, 24/7 reachability and sign-off (`ABUSE-RESPONSE.md`, `PROVIDER-AUP-LEASEWEB.md`). Required before scan traffic is advertised. |

@@ -174,6 +174,27 @@ sudo journalctl -u hmw-worker -f
 The token is copied inside `~/hmw-worker.env` and never has to be typed:
 `sudo grep -c '^HMW_WORKER_TOKEN=' /etc/hmw/worker.env` prints `1`.
 
+## Scan traffic from the scan address, never the website address
+
+On the LeaseWeb portal host the scan address (95.211.87.72/26) and the website address
+(5.79.121.17/26) are both on eno1; the default route uses the website address. A worker that
+sends traffic without a policy route would be seen by targets as the website address. Route the
+worker user out through the scan address and its gateway (95.211.87.126):
+
+`ash
+cd /opt/hackmywebsite
+sudo bash scripts/worker-egress-route.sh apply      # table 100 + uid rule + verification
+sudo bash scripts/worker-egress-route.sh install-service   # keep it across reboots
+sudo systemctl restart hmw-worker
+`
+
+erify prints the route decision for the worker user and fetches https://api.ipify.org as that
+user: it must answer 95.211.87.72. Without the route the portal's heartbeat check ends a run
+inconclusive at no charge, so no scan traffic can leave from the website address. Also keep the
+portal's egress pool on the scan address only: a pool for the website address must never be ACTIVE
+(the portal would hand it out as a scan address). The PTR of the scan address must be
+scan01.hackmywebsite.ai; until LeaseWeb changes it the reverse name stays their default.
+
 ## Switch the scan model to OrcaRouter
 
 The worker chooses the model **per claimed run**, from what the portal puts in the claim:
