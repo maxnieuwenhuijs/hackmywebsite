@@ -56,6 +56,7 @@
   "footer": {
     "tagline": "Endast behöriga tester. Ägarskapet verifieras innan en körning startar.",
     "pricing": "Priser",
+    "guides": "Guider",
     "start": "Kom igång",
     "signIn": "Logga in",
     "reportAbuse": "Anmäl missbruk",
@@ -71,6 +72,7 @@
   },
   "siteHeader": {
     "sampleReport": "Exempelrapport",
+    "guides": "Guider",
     "pricing": "Priser",
     "signIn": "Logga in",
     "start": "Kom igång"
@@ -1393,6 +1395,16 @@
       "text": "Du har sett hur ett test går till. Starta ditt eget på några minuter.",
       "start": "Starta nu",
       "prices": "Se priser"
+    },
+    "guides": {
+      "title": "Guider och användningsområden.",
+      "text": "Hur du startar ett test, vad det ger dig som ägare och hur det ser ut för din typ av webbplats.",
+      "all": "Alla guider",
+      "kinds": {
+        "tutorial": "Så använder du det",
+        "explainer": "Varför och vilket",
+        "useCase": "Användningsområden"
+      }
     }
   },
   "scrollFilm": {

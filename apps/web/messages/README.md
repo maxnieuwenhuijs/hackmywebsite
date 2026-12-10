@@ -64,6 +64,8 @@ Keys are nested by page or component, for example:
 - `meta`, `footer`, `siteHeader`, `languagePicker`: shared chrome.
 - `home`, `scrollFilm`, `swarmRoles`, `reviews`: the homepage.
 - `login`, `confirmAddress`, `abuse`, `delivery`, `sampleReport`: public pages.
+- `guides`: the guides page and the guides themselves (`guides.items.<key>`, one per page under
+  `/guides`). See "Guides" below.
 - `packages`, `tiers`: names, summaries and contents of the packages.
 - `portal.*`: the signed-in portal (`shell`, `dashboard`, `assessments`, `newTest`, `orders`,
   `run`, `status`, `runStatus`, `finalReport`, `swarm`, `explainer`, `domains`, `wallet`,
@@ -74,6 +76,29 @@ Keys are nested by page or component, for example:
 Some sentences are split over several keys (for example a part before a link, the link text and
 the part after it). Translate each part so the whole reads naturally; leave a part empty (`""`) if
 your language does not need it.
+
+## Guides
+
+`guides.items.<key>` holds one guide: `title`, `metaTitle` and `metaDescription` (what a search
+result shows: at most 55 and 160 characters), `summary` (one line, on the cards), `intro`,
+`takeaways`, `sections` and `faq`. Lists are numbered objects (`"0"`, `"1"`, ...). A section has a
+`title` and any of `p` (paragraphs), `steps` (numbered, each with `title` and `text`), `points`
+(the same without numbers), `list`, `table` (`head` and `rows`) and `after` (paragraphs under them).
+The English file decides how many there are: a translation follows its numbers. Which guides exist,
+their addresses and their code samples are in `src/lib/guides.ts`, not here.
+
+The guides are in English only for now (see `NEW-KEYS.md`). A guide that a locale file does not
+translate is shown in English and marked as English for browsers and search engines. Translate a
+guide whole, not half: its title decides whether the page counts as translated.
+
+Guide text may carry two marks. Keep them exactly as they are and translate only the words:
+
+- `` `_hackmywebsite` ``: a value between backticks is shown as code. Never translate it.
+- `[words](/guides/verify-domain-ownership)`: a link. Translate the words between the square
+  brackets and leave the address between the round brackets alone.
+
+Prices, periods and run times in a guide are placeholders (`{quick}`, `{proofDays}`, `{pentestTime}`
+and the like). Never write an amount or a number of days into the text.
 
 ## Placeholders (ICU MessageFormat)
 

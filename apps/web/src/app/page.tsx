@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ClientMessages } from "@/i18n/client-messages";
 import Link from "next/link";
@@ -22,7 +23,13 @@ import {
   severityCounts,
 } from "@/lib/sample-report";
 import { getI18n } from "@/i18n/server";
+import { guideCard, guideValues, hasGuideText } from "@/lib/guide-content";
+import { GUIDES, GUIDES_PATH, GUIDE_KINDS, guidePath } from "@/lib/guides";
 import type { Formatters, Translate } from "@/i18n/translator";
+
+// The title and description come from the root layout. The homepage adds its own address, so a
+// link with a query string or a campaign tag still counts as this page for a search engine.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const promises = [
   { icon: "handshake", key: "permission" },
@@ -161,6 +168,9 @@ export default async function HomePage() {
   };
   const caption = (key: string) => ({ title: tf.t(`captions.${key}.title`), text: tf.t(`captions.${key}.text`) });
   const start = t("cta.start");
+  const tg = await getI18n("guides");
+  const guideValuesNow = guideValues(f, tb.t);
+  const guides = GUIDES.filter(hasGuideText).map((guide) => ({ guide, ...guideCard(guide, tg.t, guideValuesNow) }));
   return (
     <main>
       <SiteHeader />
@@ -651,6 +661,46 @@ export default async function HomePage() {
         <Reveal>
           <Cta label={start} className="mt-14 justify-center px-6" />
         </Reveal>
+      </section>
+
+      {/* Every guide by name, so a visitor and a search engine reach each page from here. */}
+      <section id="guides" className="flex min-h-[90svh] flex-col justify-center border-b border-slate-200 bg-white py-28 sm:py-36">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal>
+            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{t("guides.title")}</h2>
+            <p className="mt-6 max-w-xl text-base leading-7 text-slate-600">{t("guides.text")}</p>
+          </Reveal>
+          <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-3">
+            {GUIDE_KINDS.map((kind, index) => (
+              <Reveal key={kind} delay={index * 70}>
+                <h3 className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">{t(`guides.kinds.${kind}`)}</h3>
+                <ul className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
+                  {guides
+                    .filter((entry) => entry.guide.kind === kind)
+                    .map((entry) => (
+                      <li key={entry.guide.key}>
+                        <Link href={guidePath(entry.guide)} className="group flex items-start gap-3 py-4">
+                          <Icon name={entry.guide.icon} size={18} className="mt-0.5 shrink-0 text-slate-400 transition-colors group-hover:text-blue-700" />
+                          <span>
+                            <span className="block text-sm font-medium leading-6 text-slate-900 transition-colors group-hover:text-blue-700">{entry.title}</span>
+                            <span className="mt-1 block text-sm leading-6 text-slate-500">{entry.summary}</span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal>
+            <Cta label={start} className="mt-12">
+              <Link className={QUIET_LINK} href={GUIDES_PATH}>
+                {t("guides.all")}
+                <Icon name="arrow_forward" size={18} className="text-blue-700 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </Cta>
+          </Reveal>
+        </div>
       </section>
 
       <section id="faq" className="flex min-h-[90svh] flex-col justify-center border-b border-slate-200 bg-white py-28 sm:py-36">

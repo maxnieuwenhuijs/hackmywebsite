@@ -56,6 +56,7 @@
   "footer": {
     "tagline": "Solo analisi autorizzate. La proprietà viene verificata prima dell’avvio di un test.",
     "pricing": "Prezzi",
+    "guides": "Guide",
     "start": "Inizia",
     "signIn": "Accedi",
     "reportAbuse": "Segnala un abuso",
@@ -71,6 +72,7 @@
   },
   "siteHeader": {
     "sampleReport": "Report di esempio",
+    "guides": "Guide",
     "pricing": "Prezzi",
     "signIn": "Accedi",
     "start": "Inizia"
@@ -1393,6 +1395,16 @@
       "text": "Hai visto come si svolge un test. Avvia il tuo in pochi minuti.",
       "start": "Inizia ora",
       "prices": "Vedi i prezzi"
+    },
+    "guides": {
+      "title": "Guide e casi d’uso.",
+      "text": "Come avviare un test, cosa ti dà come proprietario e come funziona per il tuo tipo di sito.",
+      "all": "Tutte le guide",
+      "kinds": {
+        "tutorial": "Come si usa",
+        "explainer": "Perché e quale",
+        "useCase": "Casi d’uso"
+      }
     }
   },
   "scrollFilm": {
