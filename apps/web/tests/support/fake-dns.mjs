@@ -3,7 +3,7 @@
 // DNS checks of domain verification run for real against records a test controls.
 //
 // DNS surface (UDP):
-//   A, AAAA and TXT answers from an in-memory table.
+//   A, AAAA, TXT, NS and CNAME answers from an in-memory table.
 //   A name that is not in the table answers NXDOMAIN. A name that is in the table
 //   but has no record of the asked type answers an empty NOERROR.
 //
@@ -19,8 +19,8 @@
 import dgram from "node:dgram";
 import http from "node:http";
 
-const TYPE = { A: 1, TXT: 16, AAAA: 28 };
-const TYPE_NAME = { 1: "A", 16: "TXT", 28: "AAAA" };
+const TYPE = { A: 1, NS: 2, CNAME: 5, TXT: 16, AAAA: 28 };
+const TYPE_NAME = Object.fromEntries(Object.entries(TYPE).map(([name, code]) => [code, name]));
 
 function readName(message, start) {
   const labels = [];
@@ -65,9 +65,16 @@ function txtBytes(value) {
   return Buffer.concat(chunks);
 }
 
+function nameBytes(name) {
+  const labels = String(name).split(".").map((label) => Buffer.from(label, "latin1"));
+  if (labels.some((label) => label.length < 1 || label.length > 63)) throw new Error(`Bad name ${name}`);
+  return Buffer.concat([...labels.flatMap((label) => [Buffer.from([label.length]), label]), Buffer.from([0])]);
+}
+
 function rdata(type, value) {
   if (type === "A") return ipv4Bytes(value);
   if (type === "AAAA") return ipv6Bytes(value);
+  if (type === "NS" || type === "CNAME") return nameBytes(value);
   return txtBytes(value);
 }
 
@@ -93,7 +100,7 @@ function answer(query, questionEnd, { rcode = 0, records = [], type }) {
 }
 
 export function startFakeDns({ port = 0, controlPort = 0, quiet = true } = {}) {
-  /** name -> { A: [...], AAAA: [...], TXT: [...] } */
+  /** name -> { A: [...], AAAA: [...], TXT: [...], NS: [...], CNAME: [...] } */
   const table = new Map();
   /** name -> { mode, times } */
   const failures = new Map();

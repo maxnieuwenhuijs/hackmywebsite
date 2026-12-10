@@ -485,6 +485,7 @@ async function liveCheck(domain: Pick<Domain, "id" | "hostname" | "verificationV
         expected: info.value,
         records: values.slice(0, 20).map((value) => value.slice(0, 300)),
         resolver: config.dnsServers?.length ? "configured" : "system",
+        ...(txt.nameServers ? { nameServers: txt.nameServers } : {}),
         addresses,
         checkedAt,
       },

@@ -31,6 +31,7 @@ import {
   isMailProviderDomain,
   isPublicAddress,
   isPublicSuffix,
+  registeredDomain,
   isRejectionChannel,
   isReviewChannel,
   metaMatches,
@@ -99,6 +100,15 @@ test("bare public suffixes are refused, names under them are not (D5)", () => {
   assert.equal(host("somebody.github.io"), "somebody.github.io");
   assert.equal(isPublicSuffix("example.com"), false);
   assert.equal(isPublicSuffix("com"), true);
+});
+
+test("the registered domain of a name", () => {
+  assert.equal(registeredDomain("_hackmywebsite.example.nl"), "example.nl");
+  assert.equal(registeredDomain("_hackmywebsite.shop.example.co.uk"), "example.co.uk");
+  assert.equal(registeredDomain("_hackmywebsite.site.github.io"), "site.github.io");
+  assert.equal(registeredDomain("example.nl"), "example.nl");
+  assert.equal(registeredDomain("co.uk"), null);
+  assert.equal(registeredDomain("nl"), null);
 });
 
 test("government and military zones are refused (D5)", () => {
