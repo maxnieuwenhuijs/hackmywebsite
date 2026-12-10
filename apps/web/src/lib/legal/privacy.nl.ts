@@ -3,7 +3,8 @@ import type { LegalText } from "./types";
 // What this statement says must be true of the code: the data per purpose follows prisma/schema.prisma, the
 // retention periods follow src/lib/account-deletion-core.ts (7 years tax, 2 years security), src/lib/request-log.ts
 // (90 days), src/lib/email-sender.ts (180 days) and src/lib/report-bundle.ts, and the recipients are the services
-// the code calls (Stripe, Resend, OrcaRouter, DeepSeek) and the host of the server. Change one of those and
+// the code calls (Stripe, Resend, OrcaRouter, DeepSeek) and the host of the server. What the chat sends to
+// DeepSeek follows src/lib/chat-core.ts. Change one of those and
 // change this text and privacy.en.ts with it.
 export const privacyNl: LegalText = {
   title: "Privacyverklaring",
@@ -86,6 +87,12 @@ export const privacyNl: LegalText = {
                 "Gerechtvaardigd belang: je vraag kunnen beantwoorden",
                 "Tot een jaar na het laatste contact, tenzij het bericht bij een van de doelen hierboven hoort",
               ],
+              [
+                "Vragen in de chat",
+                "De vragen die je stelt en de antwoorden die je krijgt. Ben je ingelogd, dan ook het pakket, de status, de website en de datum van je laatste tests. Een AI-model schrijft de antwoorden. Voordat een vraag daarheen gaat, maskeren wij e-mailadressen, sleutels en tokens die erin staan.",
+                "Gerechtvaardigd belang: je vraag meteen kunnen beantwoorden",
+                "Wij slaan het gesprek niet op. Het staat in je browser totdat je de pagina sluit of opnieuw laadt.",
+              ],
             ],
           },
         },
@@ -105,7 +112,7 @@ export const privacyNl: LegalText = {
               ["Stripe Payments Europe, Ltd.", "Betalingen, facturen en de btw-berekening", "E-mailadres, naam, factuuradres, btw-nummer, bedragen, en bij een losse test de naam van het pakket en de geteste domeinnaam", "Ierland"],
               ["Resend, Inc.", "Het verzenden van e-mail, zoals inloglinks, rapportcodes en meldingen", "Je e-mailadres en de inhoud van het bericht", "Verenigde Staten"],
               ["Continuum AI Pte. Ltd. (OrcaRouter)", "De AI-modellen waarop de testagents werken", "Het adres van de geteste website en de antwoorden die die website tijdens de test geeft. Geen accountgegevens.", "Singapore"],
-              ["Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek)", "Het AI-model dat de tekst van het rapport schrijft", "Het adres van de geteste website en de bevindingen, nadat e-mailadressen, sleutels en tokens daarin zijn gemaskeerd. Geen accountgegevens.", "China"],
+              ["Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek)", "De AI-modellen die de tekst van het rapport schrijven en vragen in de chat beantwoorden", "Voor het rapport: het adres van de geteste website en de bevindingen, nadat e-mailadressen, sleutels en tokens daarin zijn gemaskeerd. Geen accountgegevens. Voor de chat: je vragen en de antwoorden daarop, op dezelfde manier gemaskeerd, en als je bent ingelogd het pakket, de status, de website en de datum van je laatste tests. Je naam, e-mailadres en IP-adres sturen wij niet mee.", "China"],
             ],
           },
         },

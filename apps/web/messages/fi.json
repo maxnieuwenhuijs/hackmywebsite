@@ -92,6 +92,34 @@
       "all": "Kaikki oikeudelliset asiakirjat"
     }
   },
+  "chat": {
+    "title": "Kysyttävää?",
+    "assistant": "Tekoälyavustaja",
+    "intro": "Kysy tässä. Saat vastauksen heti.",
+    "suggest": {
+      "price": "Mitä testi maksaa?",
+      "how": "Miten testi etenee?",
+      "domain": "Miten varmennan verkkotunnukseni?",
+      "allowed": "Mitä sivustoja saan testata?",
+      "report": "Miten avaan raporttini?",
+      "refund": "Voinko saada rahani takaisin?",
+      "mine": "Missä vaiheessa testini on?"
+    },
+    "placeholder": "Kirjoita kysymyksesi",
+    "send": "Lähetä",
+    "thinking": "Etsin vastausta",
+    "mail": "Lähetä meille sähköpostia",
+    "restart": "Uusi keskustelu",
+    "close": "Sulje",
+    "notice": "Tekoäly voi erehtyä. Älä jaa salasanoja.",
+    "privacy": "Tietosuoja",
+    "unknown": "En tiedä sitä. Kirjoita meille, niin ihminen vastaa.",
+    "problem": {
+      "unavailable": "Chat ei toimi juuri nyt. Kirjoita meille.",
+      "wait": "Liian monta kysymystä kerralla. Yritä uudelleen minuutin kuluttua.",
+      "limit": "Tämän päivän kysymykset on käytetty. Kirjoita meille."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Esimerkkiraportti",
     "guides": "Oppaat",
@@ -115,7 +143,6 @@
       "onYourSide": "Olemme sinun puolellasi",
       "onYourSideBody": "Testaamme vain sen, minkä todistat omaksesi, ja vain sinä voit avata raportin.",
       "sampleReport": "Miltä raportti näyttää",
-      "questions": "Kysyttävää? {email}",
       "signOut": "Kirjaudu ulos",
       "authorizedOnly": "Vain valtuutettuja arviointeja",
       "notifications": "Ilmoitukset",

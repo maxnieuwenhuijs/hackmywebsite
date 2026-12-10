@@ -92,6 +92,34 @@
       "all": "Wszystkie dokumenty prawne"
     }
   },
+  "chat": {
+    "title": "Pytania?",
+    "assistant": "Asystent AI",
+    "intro": "Zapytaj tutaj. Odpowiedź dostaniesz od razu.",
+    "suggest": {
+      "price": "Ile kosztuje test?",
+      "how": "Jak przebiega test?",
+      "domain": "Jak zweryfikować domenę?",
+      "allowed": "Jakie strony mogę testować?",
+      "report": "Jak otworzyć raport?",
+      "refund": "Czy mogę odzyskać pieniądze?",
+      "mine": "Jak idzie mój test?"
+    },
+    "placeholder": "Wpisz pytanie",
+    "send": "Wyślij",
+    "thinking": "Szukam odpowiedzi",
+    "mail": "Napisz do nas e-mail",
+    "restart": "Nowy czat",
+    "close": "Zamknij",
+    "notice": "AI może się mylić. Nie podawaj haseł.",
+    "privacy": "Prywatność",
+    "unknown": "Tego nie wiem. Napisz do nas, odpowie człowiek.",
+    "problem": {
+      "unavailable": "Czat teraz nie działa. Napisz do nas.",
+      "wait": "Zbyt wiele pytań naraz. Spróbuj ponownie za minutę.",
+      "limit": "Dzisiejszy limit pytań został wykorzystany. Napisz do nas."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Przykładowy raport",
     "guides": "Poradniki",
@@ -115,7 +143,6 @@
       "onYourSide": "Jesteśmy po Twojej stronie",
       "onYourSideBody": "Testujemy tylko to, o czym udowodnisz, że jest Twoje, i tylko Ty możesz otworzyć raport.",
       "sampleReport": "Jak wygląda raport",
-      "questions": "Pytania? {email}",
       "signOut": "Wyloguj się",
       "authorizedOnly": "Tylko autoryzowane testy",
       "notifications": "Powiadomienia",

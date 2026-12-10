@@ -6,9 +6,12 @@ import { I18nProvider } from "@/i18n/client";
 import { messagesFor } from "@/i18n/messages";
 import { GLOBAL_CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
 import { getLocale, getT, getVisitorLocale } from "@/i18n/server";
+import { chatProvider } from "@/lib/chat-core";
 import { COMPANY as COMPANY_DETAILS } from "@/lib/company";
 import { hrefFor } from "@/lib/page-languages";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { ChatHost } from "@/components/chat/chat-host";
+import { ChatLink } from "@/components/chat/chat-link";
 import { LocaleSync } from "@/components/locale-sync";
 import { Logo } from "@/components/logo";
 
@@ -69,6 +72,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
         <I18nProvider locale={locale} messages={pickMessages(messagesFor(locale), GLOBAL_CLIENT_NAMESPACES)}>
           {children}
+          {/* The window behind every "Questions?". Without a key it opens with the mail button only. */}
+          <ChatHost available={chatProvider() !== null} />
         </I18nProvider>
         <LocaleSync shown={locale} visitor={visitor} />
         <footer className="border-t border-slate-200 bg-white print:hidden">
@@ -96,9 +101,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               <Link className="hover:text-slate-900" href="/abuse">
                 {t("reportAbuse")}
               </Link>
-              <a className="hover:text-slate-900" href="mailto:hello@hackmywebsite.ai">
-                {t("contact")}
-              </a>
+              <ChatLink className="hover:text-slate-900">{t("contact")}</ChatLink>
             </div>
           </div>
           {/* Who is behind the site: the company's registered details, as on nerd.nl. */}

@@ -92,6 +92,34 @@
       "all": "Alle juridiske dokumenter"
     }
   },
+  "chat": {
+    "title": "Spørsmål?",
+    "assistant": "KI-assistent",
+    "intro": "Spør her. Du får svar med en gang.",
+    "suggest": {
+      "price": "Hva koster en test?",
+      "how": "Hvordan foregår en test?",
+      "domain": "Hvordan bekrefter jeg domenet mitt?",
+      "allowed": "Hvilke nettsteder har jeg lov til å teste?",
+      "report": "Hvordan åpner jeg rapporten min?",
+      "refund": "Kan jeg få pengene tilbake?",
+      "mine": "Hvordan går det med testen min?"
+    },
+    "placeholder": "Skriv spørsmålet ditt",
+    "send": "Send",
+    "thinking": "Jeg sjekker",
+    "mail": "Send oss en e-post",
+    "restart": "Ny chat",
+    "close": "Lukk",
+    "notice": "KI kan ta feil. Ikke del passord.",
+    "privacy": "Personvern",
+    "unknown": "Det vet jeg ikke. Skriv til oss, så svarer et menneske.",
+    "problem": {
+      "unavailable": "Chatten virker ikke akkurat nå. Skriv til oss.",
+      "wait": "For mange spørsmål på én gang. Prøv igjen om et minutt.",
+      "limit": "Dagens spørsmål er brukt opp. Skriv til oss."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Eksempelrapport",
     "guides": "Guider",
@@ -115,7 +143,6 @@
       "onYourSide": "Vi er på din side",
       "onYourSideBody": "Vi tester bare det du beviser er ditt, og bare du kan åpne rapporten.",
       "sampleReport": "Slik ser en rapport ut",
-      "questions": "Spørsmål? {email}",
       "signOut": "Logg ut",
       "authorizedOnly": "Bare godkjente vurderinger",
       "notifications": "Varsler",

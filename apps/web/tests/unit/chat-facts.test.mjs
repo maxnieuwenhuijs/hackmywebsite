@@ -1,0 +1,133 @@
+// What the chat knows (src/lib/chat-facts.ts), and the fixed texts of its window (the "chat" part of
+// messages/*.json). The facts come from the price list, the homepage, the wallet page and the
+// guides: here it shows when one of those no longer gives what the chat reads from it.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { register } from "node:module";
+
+// The app's files import each other as "@/lib/x", without an extension, and its texts are JSON files.
+const src = new URL("../../src/", import.meta.url).href;
+register(
+  `data:text/javascript,${encodeURIComponent(`
+    const SRC = ${JSON.stringify(src)};
+    export async function resolve(specifier, context, next) {
+      const target = specifier.startsWith("@/") ? SRC + specifier.slice(2) : specifier;
+      if (target.endsWith(".json")) {
+        const importAttributes = { type: "json" };
+        return { ...(await next(target, { ...context, importAttributes })), importAttributes };
+      }
+      try { return await next(target, context); }
+      catch (error) {
+        if (/^(\\.|file:)/.test(target) && !/\\.[a-z]+$/i.test(target)) return next(target + ".ts", context);
+        throw error;
+      }
+    }
+  `)}`,
+  import.meta.url,
+);
+const { chatFacts } = await import("../../src/lib/chat-facts.ts");
+const { systemPrompt } = await import("../../src/lib/chat-core.ts");
+const { CONTACT_EMAIL, CHAT_PAGES, chatPage } = await import("../../src/lib/chat-shared.ts");
+const { PACKAGES, formatPrice } = await import("../../src/lib/packages.ts");
+const { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS, MARKUP, MIN_TOPUP_CENTS } = await import("../../src/lib/pricing.ts");
+
+const facts = chatFacts();
+const LONG_DASH = String.fromCharCode(0x2014);
+
+// ---------------------------------------------------------------- the facts
+
+test("every price a customer can pay is in the facts", () => {
+  const prices = PACKAGES.flatMap(({ tier, priceCents, premium }) => [priceCents, ...(premium ? [premium.priceCents] : []), CLEAN_FEE_CENTS[tier], ELITE_CLEAN_FEE_CENTS[tier]]);
+  for (const cents of [...prices, MIN_TOPUP_CENTS]) assert.ok(facts.includes(formatPrice(cents)), formatPrice(cents));
+  for (const { name } of PACKAGES) assert.ok(facts.includes(name), name);
+});
+
+test("the facts cover what the window says it can answer", () => {
+  for (const subject of [/# Packages and prices/, /# Balance, payment and refunds/, /# Permission to test/, /# The account/, /verify domain ownership/i, /passphrase/, /goes back to the card/]) {
+    assert.match(facts, subject);
+  }
+  assert.ok(facts.includes(CONTACT_EMAIL));
+});
+
+test("the facts are whole sentences: no placeholder left open and no text that is missing", () => {
+  assert.doesNotMatch(facts, /\{[a-z]\w*\}/i, "an open placeholder");
+  assert.doesNotMatch(facts, /\b(?:home|portal|guides|tiers)\.[a-z]\w*\.[a-z]/i, "the name of a text in place of the text");
+  assert.doesNotMatch(facts, /\b(?:undefined|null|NaN)\b|\[object /);
+  assert.doesNotMatch(facts, /^(?:-|Q:|A:|\d+\.) *$/m, "a point, a question or an answer without words");
+});
+
+test("the facts only hold what any visitor may read", () => {
+  assert.doesNotMatch(facts, /markup|margin|internal (?:cost|budget)|provider cost/i);
+  for (const { priceCents } of PACKAGES) {
+    const cap = (priceCents / MARKUP / 100).toFixed(2);
+    assert.ok(!facts.includes(cap), `the internal budget ${cap}`);
+  }
+});
+
+test("every page the facts and the rules name can be linked to", () => {
+  const prompt = systemPrompt({ facts, locale: "en", customer: null });
+  const links = [...prompt.matchAll(/\]\((\/[^)]*)\)/g)].map(([, path]) => path).filter((path) => path !== "/path");
+  assert.ok(links.length > 5);
+  for (const path of links) assert.ok(chatPage(path), path);
+});
+
+test("every page an answer may link to exists", () => {
+  const app = new URL("../../src/app/", import.meta.url);
+  for (const page of CHAT_PAGES) {
+    const found = ["", "(portal)/"].some((group) => fs.existsSync(new URL(`${group}${page.slice(1)}/page.tsx`, app)));
+    assert.ok(found, page);
+  }
+});
+
+test("the facts stay small enough to send along with every question", () => {
+  assert.ok(facts.length > 10_000, `${facts.length} characters`);
+  assert.ok(facts.length < 60_000, `${facts.length} characters`);
+});
+
+// ------------------------------------------------------ the texts of the window
+
+const messages = new URL("../../messages/", import.meta.url);
+const read = (file) => JSON.parse(fs.readFileSync(new URL(file, messages), "utf8"));
+const files = fs.readdirSync(messages).filter((file) => file.endsWith(".json"));
+
+function texts(node, trail = "", out = {}) {
+  for (const [key, value] of Object.entries(node)) {
+    const at = trail ? `${trail}.${key}` : key;
+    if (typeof value === "string") out[at] = value;
+    else texts(value, at, out);
+  }
+  return out;
+}
+
+test("the window has all of its texts in every language of the site", () => {
+  assert.equal(files.length, 31);
+  const keys = Object.keys(texts(read("en.json").chat)).sort();
+  for (const file of files) {
+    const own = texts(read(file).chat ?? {});
+    assert.deepEqual(Object.keys(own).sort(), keys, file);
+    for (const [key, text] of Object.entries(own)) {
+      assert.ok(text.trim(), `${file}: ${key} is empty`);
+      assert.ok(!text.includes(LONG_DASH), `${file}: ${key} has a long dash`);
+      assert.doesNotMatch(text, /\p{Extended_Pictographic}/u, `${file}: ${key} has an emoji`);
+    }
+  }
+});
+
+test("the window is translated, not English with another name", () => {
+  const english = texts(read("en.json").chat);
+  for (const file of files.filter((name) => name !== "en.json")) {
+    const own = texts(read(file).chat);
+    // A short word can be the same in two languages ("Privacy", "Send"). A sentence cannot.
+    for (const [key, text] of Object.entries(english)) {
+      if (text.split(" ").length > 2) assert.notEqual(own[key], text, `${file}: ${key}`);
+    }
+  }
+});
+
+test("a question to pick from fits the window's own cap, and every one of them has an icon", () => {
+  const source = fs.readFileSync(new URL("../../src/components/chat/chat-window.tsx", import.meta.url), "utf8");
+  for (const key of Object.keys(read("en.json").chat.suggest)) assert.match(source, new RegExp(`\\["${key}", "[a-z_]+"\\]`), key);
+  for (const file of files) for (const text of Object.values(read(file).chat.suggest)) assert.ok(text.length <= 60, `${file}: ${text}`);
+});

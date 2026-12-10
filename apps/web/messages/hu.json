@@ -92,6 +92,34 @@
       "all": "Minden jogi dokumentum"
     }
   },
+  "chat": {
+    "title": "Kérdése van?",
+    "assistant": "AI-asszisztens",
+    "intro": "Kérdezzen itt. Azonnal választ kap.",
+    "suggest": {
+      "price": "Mennyibe kerül egy teszt?",
+      "how": "Hogyan zajlik egy teszt?",
+      "domain": "Hogyan igazolom a domainemet?",
+      "allowed": "Mely oldalakat tesztelhetem?",
+      "report": "Hogyan nyitom meg a jelentésemet?",
+      "refund": "Visszakaphatom a pénzemet?",
+      "mine": "Hol tart a tesztem?"
+    },
+    "placeholder": "Írja be a kérdését",
+    "send": "Küldés",
+    "thinking": "Keresem a választ",
+    "mail": "Írjon nekünk e-mailt",
+    "restart": "Új csevegés",
+    "close": "Bezárás",
+    "notice": "Az AI hibázhat. Ne osszon meg jelszavakat.",
+    "privacy": "Adatvédelem",
+    "unknown": "Ezt nem tudom. Írjon nekünk, és egy ember válaszol.",
+    "problem": {
+      "unavailable": "A csevegés most nem működik. Írjon nekünk.",
+      "wait": "Túl sok kérdés egyszerre. Próbálja újra egy perc múlva.",
+      "limit": "A mai kérdései elfogytak. Írjon nekünk."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Mintajelentés",
     "guides": "Útmutatók",
@@ -115,7 +143,6 @@
       "onYourSide": "Az Ön oldalán állunk",
       "onYourSideBody": "Csak azt teszteljük, amiről igazolja, hogy az Öné, és a jelentést csak Ön nyithatja meg.",
       "sampleReport": "Hogyan néz ki egy jelentés",
-      "questions": "Kérdése van? {email}",
       "signOut": "Kijelentkezés",
       "authorizedOnly": "Csak engedélyezett vizsgálatok",
       "notifications": "Értesítések",
