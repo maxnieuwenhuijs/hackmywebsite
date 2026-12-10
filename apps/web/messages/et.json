@@ -918,20 +918,15 @@
       "measured": {
         "none": "Mõõdetud allikas: mõõtmata.",
         "label": "Mõõdetud allikas:",
-        "matches": "(vastab sellele käivitusele määratud aadressile).",
+        "confirmed": "Mõõdetud allikas: kinnitatud.",
         "mismatch": "(ei ole sellele käivitusele määratud aadress, seega peatas turvakontroll käivituse).",
         "unassigned": "(sellele käivitusele ei määratud aadressi)."
       },
       "allowlist": {
-        "and": " ja ",
-        "comma": ", ",
         "noneBefore": "Aadressivahemik, millest meie skaneeringud tulevad, avaldatakse",
         "noneLink": "kuritarvituste lehel",
         "noneAfter": "enne esimese tootmishindamise algust. Kuni selleni pole midagi lubada.",
-        "originRun": "Selle käivituse skaneeringud tulevad aadressilt ",
-        "origin": "Meie skaneeringud tulevad aadressilt ",
-        "allowlistRun": ". Lubage {count, plural, one {see vahemik} other {need vahemikud}} oma tulemüüris või WAF-is.",
-        "allowlist": ". Lubage {count, plural, one {see vahemik} other {need vahemikud}} oma tulemüüris või WAF-is enne järjekorda panemist, et hindamine ei katkeks.",
+        "allow": "Lubage {count, plural, one {see aadress} other {need aadressid}} oma tulemüüris või WAF-is.",
         "usesBefore": "See käivitus kasutab aadressi ",
         "usesAfter": "."
       },

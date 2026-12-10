@@ -918,20 +918,15 @@
       "measured": {
         "none": "측정된 출발지: 측정되지 않음.",
         "label": "측정된 출발지:",
-        "matches": "(이 실행에 할당된 주소와 일치).",
+        "confirmed": "측정된 출발지: 확인됨.",
         "mismatch": "(이 실행에 할당된 주소가 아니어서 안전 점검이 실행을 중단함).",
         "unassigned": "(이 실행에 할당된 주소 없음)."
       },
       "allowlist": {
-        "and": " 및 ",
-        "comma": ", ",
         "noneBefore": "저희 스캔이 나오는 주소 대역은 첫 실제 평가가 시작되기 전에",
         "noneLink": "악용 신고 페이지",
         "noneAfter": "에 게시됩니다. 그때까지는 허용 목록에 넣을 것이 없습니다.",
-        "originRun": "이 실행의 스캔은 다음에서 나옵니다: ",
-        "origin": "저희 스캔은 다음에서 나옵니다: ",
-        "allowlistRun": ". 방화벽이나 WAF에서 {count, plural, other {이 대역}}을 허용해 주세요.",
-        "allowlist": ". 평가가 중간에 끊기지 않도록, 대기열에 넣기 전에 방화벽이나 WAF에서 {count, plural, other {이 대역}}을 허용해 주세요.",
+        "allow": "방화벽이나 WAF에서 {count, plural, other {이 주소}}를 허용해 주세요.",
         "usesBefore": "이 실행은 ",
         "usesAfter": "을(를) 사용합니다."
       },

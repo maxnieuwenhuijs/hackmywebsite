@@ -918,20 +918,15 @@
       "measured": {
         "none": "Origine misurata: non misurata.",
         "label": "Origine misurata:",
-        "matches": "(corrisponde all’indirizzo assegnato a questo test).",
+        "confirmed": "Origine misurata: confermata.",
         "mismatch": "(non è l’indirizzo assegnato a questo test, quindi un controllo di sicurezza ha fermato il test).",
         "unassigned": "(a questo test non è stato assegnato alcun indirizzo)."
       },
       "allowlist": {
-        "and": " e ",
-        "comma": ", ",
         "noneBefore": "L’intervallo di indirizzi da cui partono le nostre scansioni viene pubblicato sulla",
         "noneLink": "pagina abusi",
         "noneAfter": "prima dell’avvio della prima analisi in produzione. Fino ad allora non c’è nulla da inserire in allowlist.",
-        "originRun": "Le nostre scansioni per questo test partono da ",
-        "origin": "Le nostre scansioni partono da ",
-        "allowlistRun": ". Inserisci {count, plural, one {questo intervallo} many {questi intervalli} other {questi intervalli}} in allowlist nel tuo firewall o WAF.",
-        "allowlist": ". Inserisci {count, plural, one {questo intervallo} many {questi intervalli} other {questi intervalli}} in allowlist nel tuo firewall o WAF prima di mettere in coda, così l’analisi non viene interrotta.",
+        "allow": "Inserisci {count, plural, one {questo indirizzo} many {questi indirizzi} other {questi indirizzi}} in allowlist nel tuo firewall o WAF.",
         "usesBefore": "Questo test usa ",
         "usesAfter": "."
       },

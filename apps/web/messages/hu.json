@@ -918,20 +918,15 @@
       "measured": {
         "none": "Mért forrás: nem mértük.",
         "label": "Mért forrás:",
-        "matches": "(egyezik a futtatáshoz rendelt címmel).",
+        "confirmed": "Mért forrás: megerősítve.",
         "mismatch": "(nem a futtatáshoz rendelt cím, ezért egy biztonsági ellenőrzés leállította a futtatást).",
         "unassigned": "(a futtatáshoz nem rendeltünk címet)."
       },
       "allowlist": {
-        "and": " és ",
-        "comma": ", ",
         "noneBefore": "A szkenneléseink forrásául szolgáló címtartományt az első éles vizsgálat indulása előtt közzétesszük a",
         "noneLink": "visszaélési oldalon",
         "noneAfter": ". Addig nincs mit engedélyezőlistára tenni.",
-        "originRun": "A futtatás szkennelései innen érkeznek: ",
-        "origin": "Szkenneléseink innen érkeznek: ",
-        "allowlistRun": ". Tegye {count, plural, one {ezt a tartományt} other {ezeket a tartományokat}} engedélyezőlistára a tűzfalában vagy WAF-jában.",
-        "allowlist": ". Tegye {count, plural, one {ezt a tartományt} other {ezeket a tartományokat}} engedélyezőlistára a tűzfalában vagy WAF-jában, mielőtt sorba állítja a vizsgálatot, hogy ne szakadjon meg idő előtt.",
+        "allow": "Tegye {count, plural, one {ezt a címet} other {ezeket a címeket}} engedélyezőlistára a tűzfalában vagy WAF-jában.",
         "usesBefore": "Ez a futtatás ezt használja: ",
         "usesAfter": "."
       },

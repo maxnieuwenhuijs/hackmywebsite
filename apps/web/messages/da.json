@@ -918,20 +918,15 @@
       "measured": {
         "none": "Målt kilde: ikke målt.",
         "label": "Målt kilde:",
-        "matches": "(svarer til den adresse, der er tildelt denne kørsel).",
+        "confirmed": "Målt kilde: bekræftet.",
         "mismatch": "(ikke den adresse, der er tildelt denne kørsel, så et sikkerhedstjek stoppede kørslen).",
         "unassigned": "(der blev ikke tildelt nogen adresse til denne kørsel)."
       },
       "allowlist": {
-        "and": " og ",
-        "comma": ", ",
         "noneBefore": "Det adresseområde, vores scanninger kommer fra, offentliggøres på",
         "noneLink": "siden om misbrug",
         "noneAfter": "før den første rigtige test starter. Indtil da er der intet at tillade.",
-        "originRun": "Vores scanninger for denne kørsel kommer fra ",
-        "origin": "Vores scanninger kommer fra ",
-        "allowlistRun": ". Tillad {count, plural, one {dette område} other {disse områder}} i din firewall eller WAF.",
-        "allowlist": ". Tillad {count, plural, one {dette område} other {disse områder}} i din firewall eller WAF, før du sætter testen i kø, så den ikke bliver afbrudt.",
+        "allow": "Tillad {count, plural, one {denne adresse} other {disse adresser}} i din firewall eller WAF.",
         "usesBefore": "Denne kørsel bruger ",
         "usesAfter": "."
       },

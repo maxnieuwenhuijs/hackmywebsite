@@ -78,7 +78,7 @@ export async function PoolForm({
         </label>
         <label className="block sm:col-span-2">
           <span className={FIELD_LABEL}>{t("form.ptr")}</span>
-          <input name="ptr" maxLength={253} defaultValue={pool?.ptr || ""} placeholder="scan-01.hackmywebsite.ai" className={`${INPUT} mt-1.5 font-mono`} />
+          <input name="ptr" maxLength={253} defaultValue={pool?.ptr || ""} placeholder="scan01.hackmywebsite.ai" className={`${INPUT} mt-1.5 font-mono`} />
           <span className={HINT}>{t("form.ptrHint")}</span>
         </label>
         <label className="block sm:col-span-2">

@@ -918,20 +918,15 @@
       "measured": {
         "none": "Izmerjen izvor: ni izmerjen.",
         "label": "Izmerjen izvor:",
-        "matches": "(se ujema z naslovom, dodeljenim temu zagonu).",
+        "confirmed": "Izmerjen izvor: potrjen.",
         "mismatch": "(ni naslov, dodeljen temu zagonu, zato je varnostno preverjanje ustavilo zagon).",
         "unassigned": "(temu zagonu ni bil dodeljen noben naslov)."
       },
       "allowlist": {
-        "and": " in ",
-        "comma": ", ",
         "noneBefore": "Obseg naslovov, s katerih prihajajo naša pregledovanja, je objavljen na",
         "noneLink": "strani za zlorabe",
         "noneAfter": "preden se začne prvo produkcijsko preverjanje. Do takrat ni ničesar, kar bi bilo treba dodati na seznam dovoljenih.",
-        "originRun": "Naša pregledovanja za ta zagon prihajajo z ",
-        "origin": "Naša pregledovanja prihajajo z ",
-        "allowlistRun": ". {count, plural, one {Ta obseg} two {Ta obsega} few {Te obsege} other {Te obsege}} dodajte na seznam dovoljenih v požarnem zidu ali WAF.",
-        "allowlist": ". {count, plural, one {Ta obseg} two {Ta obsega} few {Te obsege} other {Te obsege}} dodajte na seznam dovoljenih v požarnem zidu ali WAF, preden zagon postavite v vrsto, da preverjanje ne bo prekinjeno.",
+        "allow": "{count, plural, one {Ta naslov} two {Ta naslova} few {Te naslove} other {Te naslove}} dodajte na seznam dovoljenih v požarnem zidu ali WAF.",
         "usesBefore": "Ta zagon uporablja ",
         "usesAfter": "."
       },

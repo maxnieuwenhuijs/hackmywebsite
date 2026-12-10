@@ -918,20 +918,15 @@
       "measured": {
         "none": "Mitattu lähde: ei mitattu.",
         "label": "Mitattu lähde:",
-        "matches": "(vastaa tälle ajolle määritettyä osoitetta).",
+        "confirmed": "Mitattu lähde: vahvistettu.",
         "mismatch": "(ei tälle ajolle määritetty osoite, joten turvatarkistus pysäytti ajon).",
         "unassigned": "(tälle ajolle ei määritetty osoitetta)."
       },
       "allowlist": {
-        "and": " ja ",
-        "comma": ", ",
         "noneBefore": "Osoitealue, josta skannauksemme tulevat, julkaistaan",
         "noneLink": "väärinkäytössivulla",
         "noneAfter": "ennen ensimmäisen tuotantoarvioinnin alkua. Siihen asti sallittavaa ei ole.",
-        "originRun": "Tämän ajon skannaukset tulevat osoitteista ",
-        "origin": "Skannauksemme tulevat osoitteista ",
-        "allowlistRun": ". Salli {count, plural, one {tämä osoitealue} other {nämä osoitealueet}} palomuurissasi tai WAF:ssa.",
-        "allowlist": ". Salli {count, plural, one {tämä osoitealue} other {nämä osoitealueet}} palomuurissasi tai WAF:ssa ennen jonoon asettamista, jotta arviointi ei katkea kesken.",
+        "allow": "Salli {count, plural, one {tämä osoite} other {nämä osoitteet}} palomuurissasi tai WAF:ssa.",
         "usesBefore": "Tämä ajo käyttää osoitetta ",
         "usesAfter": "."
       },

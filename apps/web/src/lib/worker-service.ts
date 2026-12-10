@@ -16,6 +16,7 @@ import {
 } from "@/lib/assessments";
 import { QUEUE_ORDER, egressTables, egressVerdict, holdFor, holdIndex, type EgressVerdict } from "@/lib/queue";
 import { checkHeartbeatEgress } from "@/lib/run-egress";
+import { addressCount, scanSourceText } from "@/lib/scan-source";
 import { aiUsdEurRate, modelFor, parseTokenUsage, tokenCostUsd, usdToEurCents, type TokenUsage } from "@/lib/ai-costs";
 import {
   LEASE_MS,
@@ -415,7 +416,7 @@ export async function claimNextRun(worker: Worker, options: { demo?: boolean; sc
       if (run.attempts <= 1) {
         const allowlist =
           egress && isPublishableRange(egress.range)
-            ? ` Our scans for this run originate from ${egress.range}. Allowlist this range at your firewall or WAF.`
+            ? ` Our scans for this run originate from ${scanSourceText(egress)}. Allowlist this ${addressCount(egress.range) === 1 ? "address" : "range"} at your firewall or WAF.`
             : "";
         await tell({
           userId: run.userId,

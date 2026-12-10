@@ -918,20 +918,15 @@
       "measured": {
         "none": "Izmērītais avots: nav izmērīts.",
         "label": "Izmērītais avots:",
-        "matches": "(atbilst šim testam piešķirtajai adresei).",
+        "confirmed": "Izmērītais avots: apstiprināts.",
         "mismatch": "(nav šim testam piešķirtā adrese, tāpēc drošības pārbaude apturēja testu).",
         "unassigned": "(šim testam netika piešķirta adrese)."
       },
       "allowlist": {
-        "and": " un ",
-        "comma": ", ",
         "noneBefore": "Adrešu diapazons, no kura nāk mūsu skenēšana, tiek publicēts",
         "noneLink": "ļaunprātīgas izmantošanas lapā",
         "noneAfter": "pirms pirmā produkcijas novērtējuma sākuma. Līdz tam nav ko pievienot atļauto sarakstam.",
-        "originRun": "Mūsu skenēšana šim testam nāk no ",
-        "origin": "Mūsu skenēšana nāk no ",
-        "allowlistRun": ". Pievienojiet {count, plural, zero {šos diapazonus} one {šo diapazonu} other {šos diapazonus}} atļauto sarakstam savā ugunsmūrī vai WAF.",
-        "allowlist": ". Pievienojiet {count, plural, zero {šos diapazonus} one {šo diapazonu} other {šos diapazonus}} atļauto sarakstam savā ugunsmūrī vai WAF, pirms ievietojat testu rindā, lai novērtējums netiktu pārtraukts.",
+        "allow": "Pievienojiet {count, plural, zero {šīs adreses} one {šo adresi} other {šīs adreses}} atļauto sarakstam savā ugunsmūrī vai WAF.",
         "usesBefore": "Šis tests izmanto ",
         "usesAfter": "."
       },

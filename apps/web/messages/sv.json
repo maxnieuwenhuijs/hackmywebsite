@@ -918,20 +918,15 @@
       "measured": {
         "none": "Uppmätt källa: inte uppmätt.",
         "label": "Uppmätt källa:",
-        "matches": "(stämmer med adressen som tilldelats den här körningen).",
+        "confirmed": "Uppmätt källa: bekräftad.",
         "mismatch": "(inte adressen som tilldelats den här körningen, så en säkerhetskontroll stoppade körningen).",
         "unassigned": "(ingen adress tilldelades den här körningen)."
       },
       "allowlist": {
-        "and": " och ",
-        "comma": ", ",
         "noneBefore": "Adressintervallet som våra skanningar kommer från publiceras på",
         "noneLink": "sidan för missbruksanmälan",
         "noneAfter": "innan det första riktiga testet startar. Till dess finns det inget att vitlista.",
-        "originRun": "Våra skanningar för den här körningen kommer från ",
-        "origin": "Våra skanningar kommer från ",
-        "allowlistRun": ". Vitlista {count, plural, one {detta intervall} other {dessa intervall}} i din brandvägg eller WAF.",
-        "allowlist": ". Vitlista {count, plural, one {detta intervall} other {dessa intervall}} i din brandvägg eller WAF innan du köar, så att testet inte avbryts i förtid.",
+        "allow": "Vitlista {count, plural, one {den här adressen} other {de här adresserna}} i din brandvägg eller WAF.",
         "usesBefore": "Den här körningen använder ",
         "usesAfter": "."
       },

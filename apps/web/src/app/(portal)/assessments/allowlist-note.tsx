@@ -1,42 +1,41 @@
 import Link from "next/link";
-import { isPublishableRange } from "@/lib/abuse-contact";
-import { prisma } from "@/lib/db";
+import { IconLines, type IconLine } from "@/components/portal/more-info";
 import { getT } from "@/i18n/server";
-import type { Translate } from "@/i18n/translator";
+import { addressCount, rangeText, type ScanSource } from "@/lib/scan-source";
+import { publishedScanSources, scanSourceOf } from "@/lib/scanner-address";
 
 /** The scanner ranges a customer may be told about: active pools, never a documentation range. */
 export async function publishedScannerRanges(): Promise<string[]> {
-  const pools = await prisma.egressPool.findMany({ where: { status: "ACTIVE" }, orderBy: { cidr: "asc" }, select: { cidr: true } });
-  return pools.map((pool) => pool.cidr).filter((cidr) => isPublishableRange(cidr));
+  return (await publishedScanSources()).map((source) => source.range);
 }
 
-function list(ranges: string[], t: Translate) {
-  return ranges.map((range, index) => (
-    <span key={range}>
-      {index > 0 ? (index === ranges.length - 1 ? t("and") : t("comma")) : ""}
-      <span className="font-mono text-slate-900">{range}</span>
+/** The name first, the number under it. A range without a name shows its number alone. */
+function Source({ source }: { source: ScanSource }) {
+  const number = rangeText(source.range);
+  return (
+    <span className="font-mono" data-scan-source={source.range}>
+      {source.name ? <span className="block break-all text-slate-900">{source.name}</span> : null}
+      <span className={source.name ? "block text-slate-500" : "text-slate-900"}>{number}</span>
     </span>
-  ));
+  );
 }
 
 /**
  * Where the scan traffic comes from, so the customer can allowlist it
  * (docs/EGRESS-PLAN.md section 5). A run that has an address assigned names its own
- * range. Without a published range the note says so and invents nothing.
+ * source. Without a published range the note says so and invents nothing.
  */
 export async function AllowlistNote({
-  forRun = false,
   assignedIp = null,
   assignedRange = null,
 }: {
-  forRun?: boolean;
   assignedIp?: string | null;
   assignedRange?: string | null;
 }) {
   const t = await getT("portal.run.allowlist");
-  const ownRange = assignedRange && isPublishableRange(assignedRange) ? [assignedRange] : [];
-  const ranges = ownRange.length > 0 ? ownRange : await publishedScannerRanges();
-  if (ranges.length === 0) {
+  const own = assignedRange ? await scanSourceOf(assignedRange) : null;
+  const sources = own ? [own] : await publishedScanSources();
+  if (sources.length === 0) {
     return (
       <p className="text-sm leading-6 text-slate-500">
         {t("noneBefore")}{" "}
@@ -47,17 +46,11 @@ export async function AllowlistNote({
       </p>
     );
   }
-  return (
-    <p className="text-sm leading-6 text-slate-600">
-      {forRun ? t("originRun") : t("origin")}
-      {list(ranges, t)}
-      {t(forRun ? "allowlistRun" : "allowlist", { count: ranges.length })}
-      {assignedIp && ownRange.length > 0 ? (
-        <>
-          {" "}
-          {t("usesBefore")}<span className="font-mono text-slate-900">{assignedIp}</span>{t("usesAfter")}
-        </>
-      ) : null}
-    </p>
-  );
+  const lines: IconLine[] = sources.map((source) => ["dns", <Source key={source.range} source={source} />]);
+  // Out of a range of several addresses, the run leaves from one.
+  if (own && assignedIp && addressCount(own.range) > 1) {
+    lines.push(["lan", <span key="uses">{t("usesBefore")}<span className="font-mono text-slate-900">{assignedIp}</span>{t("usesAfter")}</span>]);
+  }
+  lines.push(["shield", t("allow", { count: sources.reduce((sum, source) => sum + addressCount(source.range), 0) })]);
+  return <IconLines lines={lines} />;
 }

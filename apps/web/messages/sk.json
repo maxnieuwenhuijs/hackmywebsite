@@ -918,20 +918,15 @@
       "measured": {
         "none": "Nameraný zdroj: nenameraný.",
         "label": "Nameraný zdroj:",
-        "matches": "(zhoduje sa s adresou pridelenou tomuto testu).",
+        "confirmed": "Nameraný zdroj: potvrdený.",
         "mismatch": "(nie je to adresa pridelená tomuto testu, preto bezpečnostná kontrola test zastavila).",
         "unassigned": "(tomuto testu nebola pridelená žiadna adresa)."
       },
       "allowlist": {
-        "and": " a ",
-        "comma": ", ",
         "noneBefore": "Rozsah adries, z ktorého prichádzajú naše skeny, zverejníme na",
         "noneLink": "stránke hlásenia zneužitia",
         "noneAfter": "pred spustením prvého ostrého testu. Dovtedy nie je čo povoliť.",
-        "originRun": "Naše skeny pre tento test prichádzajú z ",
-        "origin": "Naše skeny prichádzajú z ",
-        "allowlistRun": ". Povoľte {count, plural, one {tento rozsah} few {tieto rozsahy} many {tieto rozsahy} other {tieto rozsahy}} vo firewalle alebo WAF.",
-        "allowlist": ". Povoľte {count, plural, one {tento rozsah} few {tieto rozsahy} many {tieto rozsahy} other {tieto rozsahy}} vo firewalle alebo WAF ešte pred zaradením do poradia, aby sa test predčasne neprerušil.",
+        "allow": "Povoľte {count, plural, one {túto adresu} few {tieto adresy} many {tieto adresy} other {tieto adresy}} vo firewalle alebo WAF.",
         "usesBefore": "Tento test používa ",
         "usesAfter": "."
       },

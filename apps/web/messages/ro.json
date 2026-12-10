@@ -918,20 +918,15 @@
       "measured": {
         "none": "Sursă măsurată: nemăsurată.",
         "label": "Sursă măsurată:",
-        "matches": "(corespunde adresei alocate acestui test).",
+        "confirmed": "Sursă măsurată: confirmată.",
         "mismatch": "(nu este adresa alocată acestui test, deci o verificare de siguranță a oprit testul).",
         "unassigned": "(acestui test nu i-a fost alocată nicio adresă)."
       },
       "allowlist": {
-        "and": " și ",
-        "comma": ", ",
         "noneBefore": "Intervalul de adrese din care provin scanările noastre este publicat pe",
         "noneLink": "pagina de abuz",
         "noneAfter": "înainte de prima evaluare în producție. Până atunci nu există nimic de adăugat pe lista de permisiuni.",
-        "originRun": "Scanările noastre pentru acest test provin din ",
-        "origin": "Scanările noastre provin din ",
-        "allowlistRun": ". Adăugați {count, plural, one {acest interval} few {aceste intervale} other {aceste intervale}} pe lista de permisiuni în firewall sau WAF.",
-        "allowlist": ". Adăugați {count, plural, one {acest interval} few {aceste intervale} other {aceste intervale}} pe lista de permisiuni în firewall sau WAF înainte de a pune testul în coadă, ca evaluarea să nu fie întreruptă.",
+        "allow": "Adăugați {count, plural, one {această adresă} few {aceste adrese} other {aceste adrese}} pe lista de permisiuni în firewall sau WAF.",
         "usesBefore": "Acest test folosește ",
         "usesAfter": "."
       },

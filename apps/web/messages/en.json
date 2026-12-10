@@ -918,20 +918,15 @@
       "measured": {
         "none": "Measured source: not measured.",
         "label": "Measured source:",
-        "matches": "(matches the address assigned to this run).",
+        "confirmed": "Measured source: confirmed.",
         "mismatch": "(not the address assigned to this run, so a safety check stopped the run).",
         "unassigned": "(no address was assigned to this run)."
       },
       "allowlist": {
-        "and": " and ",
-        "comma": ", ",
         "noneBefore": "The address range our scans come from is published on the",
         "noneLink": "abuse page",
         "noneAfter": "before the first production assessment starts. Until then there is nothing to allowlist.",
-        "originRun": "Our scans for this run originate from ",
-        "origin": "Our scans originate from ",
-        "allowlistRun": ". Allowlist {count, plural, one {this range} other {these ranges}} at your firewall or WAF.",
-        "allowlist": ". Allowlist {count, plural, one {this range} other {these ranges}} at your firewall or WAF before you queue, so the assessment is not cut short.",
+        "allow": "Allowlist {count, plural, one {this address} other {these addresses}} at your firewall or WAF.",
         "usesBefore": "This run uses ",
         "usesAfter": "."
       },

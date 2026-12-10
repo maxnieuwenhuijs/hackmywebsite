@@ -918,20 +918,15 @@
       "measured": {
         "none": "Ölçülen kaynak: ölçülmedi.",
         "label": "Ölçülen kaynak:",
-        "matches": "(bu çalıştırmaya atanan adresle eşleşiyor).",
+        "confirmed": "Ölçülen kaynak: doğrulandı.",
         "mismatch": "(bu çalıştırmaya atanan adres değil, bu yüzden bir güvenlik kontrolü çalıştırmayı durdurdu).",
         "unassigned": "(bu çalıştırmaya adres atanmadı)."
       },
       "allowlist": {
-        "and": " ve ",
-        "comma": ", ",
         "noneBefore": "Taramalarımızın geldiği adres aralığı, ilk canlı değerlendirme başlamadan önce",
         "noneLink": "kötüye kullanım sayfasında",
         "noneAfter": "yayımlanır. O zamana kadar izin listesine eklenecek bir şey yoktur.",
-        "originRun": "Bu çalıştırma için taramalarımız şuradan gelir: ",
-        "origin": "Taramalarımız şuradan gelir: ",
-        "allowlistRun": ". {count, plural, one {Bu aralığı} other {Bu aralıkları}} güvenlik duvarınızda veya WAF'ınızda izin listesine ekleyin.",
-        "allowlist": ". Değerlendirmenin yarıda kesilmemesi için sıraya almadan önce {count, plural, one {bu aralığı} other {bu aralıkları}} güvenlik duvarınızda veya WAF'ınızda izin listesine ekleyin.",
+        "allow": "{count, plural, one {Bu adresi} other {Bu adresleri}} güvenlik duvarınızda veya WAF'ınızda izin listesine ekleyin.",
         "usesBefore": "Bu çalıştırma şunu kullanır: ",
         "usesAfter": "."
       },

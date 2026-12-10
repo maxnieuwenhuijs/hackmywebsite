@@ -192,8 +192,9 @@ sudo systemctl restart hmw-worker
 user: it must answer 95.211.87.72. Without the route the portal's heartbeat check ends a run
 inconclusive at no charge, so no scan traffic can leave from the website address. Also keep the
 portal's egress pool on the scan address only: a pool for the website address must never be ACTIVE
-(the portal would hand it out as a scan address). The PTR of the scan address must be
-scan01.hackmywebsite.ai; until LeaseWeb changes it the reverse name stays their default.
+(the portal would hand it out as a scan address). The PTR of the scan address is
+scan01.hackmywebsite.ai (set by LeaseWeb, checked on 2026-12-10). Customers see that name: keep
+the same one under Reverse DNS on the range in /admin/egress.
 
 ## Switch the scan model to OrcaRouter
 

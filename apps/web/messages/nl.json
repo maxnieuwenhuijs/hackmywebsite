@@ -918,20 +918,15 @@
       "measured": {
         "none": "Gemeten bron: niet gemeten.",
         "label": "Gemeten bron:",
-        "matches": "(komt overeen met het adres dat aan deze test is toegewezen).",
+        "confirmed": "Gemeten bron: klopt.",
         "mismatch": "(niet het adres dat aan deze test is toegewezen, dus een veiligheidscontrole heeft de test gestopt).",
         "unassigned": "(er is geen adres aan deze test toegewezen)."
       },
       "allowlist": {
-        "and": " en ",
-        "comma": ", ",
         "noneBefore": "De adresreeks waar onze scans vandaan komen, wordt gepubliceerd op de",
         "noneLink": "misbruikpagina",
         "noneAfter": "voordat de eerste echte test start. Tot die tijd valt er niets toe te staan.",
-        "originRun": "Onze scans voor deze test komen van ",
-        "origin": "Onze scans komen van ",
-        "allowlistRun": ". Sta {count, plural, one {deze reeks} other {deze reeksen}} toe in je firewall of WAF.",
-        "allowlist": ". Sta {count, plural, one {deze reeks} other {deze reeksen}} toe in je firewall of WAF voordat je de test in de wachtrij zet, zodat hij niet wordt afgebroken.",
+        "allow": "Sta {count, plural, one {dit adres} other {deze adressen}} toe in je firewall of WAF.",
         "usesBefore": "Deze test gebruikt ",
         "usesAfter": "."
       },

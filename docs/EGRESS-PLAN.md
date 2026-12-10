@@ -200,7 +200,7 @@ Admin:
 
 Customer-facing:
 
-- Start and run pages show: "Our scans for this run originate from `203.0.113.0/28`. Allowlist this range at your firewall or WAF."
+- Start and run pages show the name of the source in DNS with the number under it, such as `scan01.hackmywebsite.ai` and `95.211.87.72`, then "Allowlist this address at your firewall or WAF." The name is the reverse DNS set on the range in `/admin/egress` (`EgressPool.ptr`); a range without a name shows its number alone.
 - The report "Over dit rapport" section adds egress IP, range, user agent and run id.
 - Evidence cards include the source IP and timestamp.
 

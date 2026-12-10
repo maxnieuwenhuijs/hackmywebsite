@@ -918,20 +918,15 @@
       "measured": {
         "none": "Origem medida: não medida.",
         "label": "Origem medida:",
-        "matches": "(corresponde ao endereço atribuído a esta execução).",
+        "confirmed": "Origem medida: confirmada.",
         "mismatch": "(não é o endereço atribuído a esta execução, por isso uma verificação de segurança parou a execução).",
         "unassigned": "(não foi atribuído nenhum endereço a esta execução)."
       },
       "allowlist": {
-        "and": " e ",
-        "comma": ", ",
         "noneBefore": "O intervalo de endereços de onde vêm as nossas análises é publicado na",
         "noneLink": "página de abusos",
         "noneAfter": "antes do início da primeira avaliação em produção. Até lá, não há nada para colocar na lista de permissões.",
-        "originRun": "As nossas análises para esta execução vêm de ",
-        "origin": "As nossas análises vêm de ",
-        "allowlistRun": ". Coloque {count, plural, one {este intervalo} other {estes intervalos}} na lista de permissões da sua firewall ou WAF.",
-        "allowlist": ". Coloque {count, plural, one {este intervalo} other {estes intervalos}} na lista de permissões da sua firewall ou WAF antes de colocar em fila, para que a avaliação não seja interrompida.",
+        "allow": "Coloque {count, plural, one {este endereço} other {estes endereços}} na lista de permissões da sua firewall ou WAF.",
         "usesBefore": "Esta execução usa ",
         "usesAfter": "."
       },

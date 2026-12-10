@@ -918,20 +918,15 @@
       "measured": {
         "none": "Source mesurée : non mesurée.",
         "label": "Source mesurée :",
-        "matches": "(correspond à l’adresse attribuée à ce test).",
+        "confirmed": "Source mesurée : confirmée.",
         "mismatch": "(n’est pas l’adresse attribuée à ce test, un contrôle de sécurité a donc arrêté le test).",
         "unassigned": "(aucune adresse n’a été attribuée à ce test)."
       },
       "allowlist": {
-        "and": " et ",
-        "comma": ", ",
         "noneBefore": "La plage d’adresses d’où proviennent nos analyses est publiée sur la",
         "noneLink": "page abus",
         "noneAfter": "avant le début de la première évaluation en production. D’ici là, il n’y a rien à autoriser.",
-        "originRun": "Nos analyses pour ce test proviennent de ",
-        "origin": "Nos analyses proviennent de ",
-        "allowlistRun": ". Autorisez {count, plural, one {cette plage} many {ces plages} other {ces plages}} dans votre pare-feu ou votre WAF.",
-        "allowlist": ". Autorisez {count, plural, one {cette plage} many {ces plages} other {ces plages}} dans votre pare-feu ou votre WAF avant la mise en file, pour que l’évaluation ne soit pas interrompue.",
+        "allow": "Autorisez {count, plural, one {cette adresse} many {ces adresses} other {ces adresses}} dans votre pare-feu ou votre WAF.",
         "usesBefore": "Ce test utilise ",
         "usesAfter": "."
       },

@@ -467,7 +467,7 @@ export default async function AssessmentDetailPage({
           <div className="rounded-[2px] border border-slate-200 bg-white p-5">
             <CardTitle icon="router">{t("source")}</CardTitle>
             <div className="mt-2">
-              <AllowlistNote forRun assignedIp={run.egressIp} assignedRange={run.egressRange} />
+              <AllowlistNote assignedIp={run.egressIp} assignedRange={run.egressRange} />
               <MeasuredSource measured={run.sourceIpMeasured} assigned={run.egressIp} />
             </div>
           </div>

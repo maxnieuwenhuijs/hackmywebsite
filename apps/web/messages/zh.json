@@ -918,20 +918,15 @@
       "measured": {
         "none": "实测来源：未测量。",
         "label": "实测来源：",
-        "matches": "（与分配给本次测试的地址一致）。",
+        "confirmed": "实测来源：已确认。",
         "mismatch": "（不是分配给本次测试的地址，因此安全检查已停止测试）。",
         "unassigned": "（本次测试未分配地址）。"
       },
       "allowlist": {
-        "and": "和",
-        "comma": "、",
         "noneBefore": "我们扫描所用的地址段会在首次正式评估开始之前公布在",
         "noneLink": "滥用举报页面",
         "noneAfter": "上。在此之前，无需加入白名单。",
-        "originRun": "本次测试的扫描来自 ",
-        "origin": "我们的扫描来自 ",
-        "allowlistRun": "。请在防火墙或 WAF 中将{count, plural, other {这些地址段}}加入白名单。",
-        "allowlist": "。请在加入队列之前，在防火墙或 WAF 中将{count, plural, other {这些地址段}}加入白名单，以免评估被中断。",
+        "allow": "请在防火墙或 WAF 中将{count, plural, other {此地址}}加入白名单。",
         "usesBefore": "本次测试使用 ",
         "usesAfter": "。"
       },

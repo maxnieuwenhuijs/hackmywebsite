@@ -918,20 +918,15 @@
       "measured": {
         "none": "Išmatuotas šaltinis: neišmatuota.",
         "label": "Išmatuotas šaltinis:",
-        "matches": "(atitinka šiam testui priskirtą adresą).",
+        "confirmed": "Išmatuotas šaltinis: patvirtintas.",
         "mismatch": "(ne šiam testui priskirtas adresas, todėl saugos patikra sustabdė testą).",
         "unassigned": "(šiam testui adresas nepriskirtas)."
       },
       "allowlist": {
-        "and": " ir ",
-        "comma": ", ",
         "noneBefore": "Adresų diapazonas, iš kurio vykdomi mūsų skenavimai, bus paskelbtas",
         "noneLink": "piktnaudžiavimo puslapyje",
         "noneAfter": "prieš prasidedant pirmajam gamybiniam vertinimui. Iki tol nėra ką įtraukti į leidžiamųjų sąrašą.",
-        "originRun": "Mūsų šio testo skenavimai vykdomi iš ",
-        "origin": "Mūsų skenavimai vykdomi iš ",
-        "allowlistRun": ". Įtraukite {count, plural, one {šį diapazoną} few {šiuos diapazonus} many {šiuos diapazonus} other {šiuos diapazonus}} į savo ugniasienės ar WAF leidžiamųjų sąrašą.",
-        "allowlist": ". Prieš įtraukdami į eilę, įtraukite {count, plural, one {šį diapazoną} few {šiuos diapazonus} many {šiuos diapazonus} other {šiuos diapazonus}} į savo ugniasienės ar WAF leidžiamųjų sąrašą, kad vertinimas nebūtų nutrauktas.",
+        "allow": "Įtraukite {count, plural, one {šį adresą} few {šiuos adresus} many {šiuos adresus} other {šiuos adresus}} į savo ugniasienės ar WAF leidžiamųjų sąrašą.",
         "usesBefore": "Šis testas naudoja ",
         "usesAfter": "."
       },

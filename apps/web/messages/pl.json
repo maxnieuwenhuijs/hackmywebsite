@@ -918,20 +918,15 @@
       "measured": {
         "none": "Zmierzone źródło: nie zmierzono.",
         "label": "Zmierzone źródło:",
-        "matches": "(zgodne z adresem przypisanym do tego testu).",
+        "confirmed": "Zmierzone źródło: potwierdzone.",
         "mismatch": "(to nie jest adres przypisany do tego testu, więc kontrola bezpieczeństwa zatrzymała test).",
         "unassigned": "(do tego testu nie przypisano adresu)."
       },
       "allowlist": {
-        "and": " i ",
-        "comma": ", ",
         "noneBefore": "Zakres adresów, z którego pochodzą nasze skany, zostanie opublikowany na",
         "noneLink": "stronie zgłoszeń nadużyć",
         "noneAfter": "przed rozpoczęciem pierwszego testu produkcyjnego. Do tego czasu nie ma czego dodawać do listy dozwolonych.",
-        "originRun": "Nasze skany dla tego testu pochodzą z ",
-        "origin": "Nasze skany pochodzą z ",
-        "allowlistRun": ". Dodaj {count, plural, one {ten zakres} few {te zakresy} many {te zakresy} other {te zakresy}} do listy dozwolonych w zaporze lub WAF.",
-        "allowlist": ". Dodaj {count, plural, one {ten zakres} few {te zakresy} many {te zakresy} other {te zakresy}} do listy dozwolonych w zaporze lub WAF przed dodaniem testu do kolejki, aby test nie został przerwany.",
+        "allow": "Dodaj {count, plural, one {ten adres} few {te adresy} many {te adresy} other {te adresy}} do listy dozwolonych w zaporze lub WAF.",
         "usesBefore": "Ten test używa ",
         "usesAfter": "."
       },

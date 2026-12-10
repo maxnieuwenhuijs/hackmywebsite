@@ -115,13 +115,13 @@ await prisma.domain.upsert({
 
 const pool = await prisma.egressPool.upsert({
   where: { cidr: "203.0.113.0/28" },
-  update: { provider: "Demo provider", region: "EU", status: "ACTIVE", ptr: "scan-01.hackmywebsite.ai" },
+  update: { provider: "Demo provider", region: "EU", status: "ACTIVE", ptr: "scan01.hackmywebsite.ai" },
   create: {
     cidr: "203.0.113.0/28",
     provider: "Demo provider",
     region: "EU",
     status: "ACTIVE",
-    ptr: "scan-01.hackmywebsite.ai",
+    ptr: "scan01.hackmywebsite.ai",
     notes: "Demo data. Replace with the leased range before production.",
   },
 });

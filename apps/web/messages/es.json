@@ -918,20 +918,15 @@
       "measured": {
         "none": "Origen medido: no medido.",
         "label": "Origen medido:",
-        "matches": "(coincide con la dirección asignada a esta prueba).",
+        "confirmed": "Origen medido: confirmado.",
         "mismatch": "(no es la dirección asignada a esta prueba, así que un control de seguridad detuvo la prueba).",
         "unassigned": "(no se asignó ninguna dirección a esta prueba)."
       },
       "allowlist": {
-        "and": " y ",
-        "comma": ", ",
         "noneBefore": "El rango de direcciones del que salen nuestros análisis se publica en la",
         "noneLink": "página de abusos",
         "noneAfter": "antes de que empiece la primera evaluación real. Hasta entonces no hay nada que añadir a la lista de permitidos.",
-        "originRun": "Nuestros análisis de esta prueba salen de ",
-        "origin": "Nuestros análisis salen de ",
-        "allowlistRun": ". Añade {count, plural, one {este rango} many {estos rangos} other {estos rangos}} a la lista de permitidos de tu firewall o WAF.",
-        "allowlist": ". Añade {count, plural, one {este rango} many {estos rangos} other {estos rangos}} a la lista de permitidos de tu firewall o WAF antes de poner la prueba en cola, para que la evaluación no se corte.",
+        "allow": "Añade {count, plural, one {esta dirección} many {estas direcciones} other {estas direcciones}} a la lista de permitidos de tu firewall o WAF.",
         "usesBefore": "Esta prueba usa ",
         "usesAfter": "."
       },

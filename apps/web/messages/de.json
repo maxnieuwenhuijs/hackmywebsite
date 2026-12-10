@@ -918,20 +918,15 @@
       "measured": {
         "none": "Gemessene Quelle: nicht gemessen.",
         "label": "Gemessene Quelle:",
-        "matches": "(stimmt mit der diesem Lauf zugewiesenen Adresse überein).",
+        "confirmed": "Gemessene Quelle: bestätigt.",
         "mismatch": "(nicht die diesem Lauf zugewiesene Adresse, daher hat eine Sicherheitsprüfung den Lauf gestoppt).",
         "unassigned": "(diesem Lauf wurde keine Adresse zugewiesen)."
       },
       "allowlist": {
-        "and": " und ",
-        "comma": ", ",
         "noneBefore": "Der Adressbereich, aus dem unsere Scans kommen, wird auf der",
         "noneLink": "Missbrauchsseite",
         "noneAfter": "veröffentlicht, bevor die erste produktive Prüfung beginnt. Bis dahin gibt es nichts freizugeben.",
-        "originRun": "Unsere Scans für diesen Lauf kommen von ",
-        "origin": "Unsere Scans kommen von ",
-        "allowlistRun": ". Geben Sie {count, plural, one {diesen Bereich} other {diese Bereiche}} in Ihrer Firewall oder WAF frei.",
-        "allowlist": ". Geben Sie {count, plural, one {diesen Bereich} other {diese Bereiche}} vor dem Einreihen in Ihrer Firewall oder WAF frei, damit die Prüfung nicht abgebrochen wird.",
+        "allow": "Geben Sie {count, plural, one {diese Adresse} other {diese Adressen}} in Ihrer Firewall oder WAF frei.",
         "usesBefore": "Dieser Lauf verwendet ",
         "usesAfter": "."
       },

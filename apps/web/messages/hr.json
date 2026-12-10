@@ -918,20 +918,15 @@
       "measured": {
         "none": "Izmjereni izvor: nije izmjereno.",
         "label": "Izmjereni izvor:",
-        "matches": "(podudara se s adresom dodijeljenom ovom testu).",
+        "confirmed": "Izmjereni izvor: potvrđeno.",
         "mismatch": "(nije adresa dodijeljena ovom testu, pa je sigurnosna provjera zaustavila test).",
         "unassigned": "(ovom testu nije dodijeljena adresa)."
       },
       "allowlist": {
-        "and": " i ",
-        "comma": ", ",
         "noneBefore": "Raspon adresa s kojeg dolaze naša skeniranja objavljuje se na",
         "noneLink": "stranici za prijavu zlouporabe",
         "noneAfter": "prije početka prve produkcijske procjene. Do tada nema ničega što treba dopustiti.",
-        "originRun": "Naša skeniranja za ovaj test dolaze s ",
-        "origin": "Naša skeniranja dolaze s ",
-        "allowlistRun": ". Dopustite {count, plural, one {ovaj raspon} few {ove raspone} other {ove raspone}} u svom vatrozidu ili WAF-u.",
-        "allowlist": ". Dopustite {count, plural, one {ovaj raspon} few {ove raspone} other {ove raspone}} u svom vatrozidu ili WAF-u prije nego što stavite test u red, kako se procjena ne bi prekinula.",
+        "allow": "Dopustite {count, plural, one {ovu adresu} few {ove adrese} other {ove adrese}} u svom vatrozidu ili WAF-u.",
         "usesBefore": "Ovaj test koristi ",
         "usesAfter": "."
       },
