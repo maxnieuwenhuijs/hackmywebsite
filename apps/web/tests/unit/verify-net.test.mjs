@@ -28,6 +28,8 @@ const { fetchHttps, fetchSite, lookupTxt, netConfigFromEnv, resolvePublic, testH
 
 const WELL_KNOWN = "/.well-known/hackmywebsite-verification.txt";
 let dns;
+/** A second DNS server: the name servers of the domains in the tests. The first one is our resolver. */
+let own;
 let site;
 let config;
 let caDir;
@@ -35,9 +37,11 @@ let caDir;
 before(async () => {
   caDir = fs.mkdtempSync(path.join(os.tmpdir(), "hmw-verify-"));
   dns = await startFakeDns();
+  own = await startFakeDns();
   site = await startFakeSite({ caFile: path.join(caDir, "ca.pem") });
   config = {
     dnsServers: [dns.server],
+    nameServerPort: own.port,
     httpsPort: site.port,
     allowAddresses: ["127.0.0.1"],
     caFile: site.caFile,
@@ -48,6 +52,7 @@ before(async () => {
 
 after(async () => {
   await dns.close();
+  await own.close();
   await site.close();
   fs.rmSync(caDir, { recursive: true, force: true });
 });
@@ -96,6 +101,74 @@ test("a failing DNS server is a failed lookup, never an empty answer", async () 
   const timeout = await lookupTxt(silent, config);
   assert.equal(timeout.ok, false);
   assert.equal(timeout.transient, true);
+});
+
+/** A registered domain with its own name server. */
+function ownDomain() {
+  counter += 1;
+  const domain = `own-${counter}.test`;
+  dns.set(domain, "NS", [`ns.${domain}`]);
+  dns.set(`ns.${domain}`, "A", ["127.0.0.1"]);
+  return domain;
+}
+
+const askedOwn = (name) => own.queries.filter((query) => query.name === name).length;
+
+test("a record our resolver does not know yet is found at the domain's own name servers", async () => {
+  const domain = ownDomain();
+  for (const name of [`_hackmywebsite.${domain}`, `_hackmywebsite.shop.${domain}`]) {
+    assert.deepEqual(await lookupTxt(name, config), { ok: true, records: [] }, "too early: nobody has the record");
+    own.set(name, "TXT", ["hmw-verify=new"]);
+    assert.deepEqual(await lookupTxt(name, config), { ok: true, records: [["hmw-verify=new"]], nameServers: [`ns.${domain}`] }, name);
+
+    dns.fail(name, "servfail", 5);
+    assert.equal((await lookupTxt(name, config)).ok, true, "also when our resolver cannot look it up");
+    dns.remove(name);
+  }
+});
+
+test("an old value at our resolver does not hide the new one, and one record is listed once", async () => {
+  const name = `_hackmywebsite.${ownDomain()}`;
+  dns.set(name, "TXT", ["hmw-verify=old"]);
+  own.set(name, "TXT", ["hmw-verify=new"]);
+  assert.deepEqual((await lookupTxt(name, config)).records, [["hmw-verify=new"], ["hmw-verify=old"]]);
+
+  dns.set(name, "TXT", ["hmw-verify=new"]);
+  assert.deepEqual((await lookupTxt(name, config)).records, [["hmw-verify=new"]]);
+});
+
+test("without an answer from the domain's own name servers our resolver decides", async () => {
+  const name = `_hackmywebsite.${ownDomain()}`;
+  dns.set(name, "TXT", ["hmw-verify=abc"]);
+  for (const mode of [null, "servfail", "refused", "timeout"]) {
+    if (mode) own.fail(name, mode, 1);
+    assert.deepEqual(await lookupTxt(name, config), { ok: true, records: [["hmw-verify=abc"]] }, String(mode));
+  }
+
+  dns.fail(name, "servfail", 5);
+  assert.equal((await lookupTxt(name, config)).ok, false, "their 'no such record' does not turn a failed lookup into an answer");
+  dns.remove(name);
+
+  const unreachable = ownDomain();
+  dns.remove(`ns.${unreachable}`);
+  assert.deepEqual(await lookupTxt(`_hackmywebsite.${unreachable}`, config), { ok: true, records: [] }, "a name server without an address");
+});
+
+test("a name server is asked only at a public address, and an alias does not lead to somebody else's", async () => {
+  const domain = ownDomain();
+  const name = `_hackmywebsite.${domain}`;
+  own.set(name, "TXT", ["hmw-verify=planted"]);
+
+  assert.deepEqual(await lookupTxt(name, { ...config, allowAddresses: [] }), { ok: true, records: [] }, "its address is not public");
+  assert.equal(askedOwn(name), 0);
+
+  dns.set(domain, "CNAME", ["elsewhere.test"]);
+  assert.deepEqual(await lookupTxt(name, config), { ok: true, records: [] }, "the domain is an alias");
+  assert.equal(askedOwn(name), 0);
+
+  dns.set(domain, "CNAME", []);
+  assert.equal((await lookupTxt(name, config)).records.length, 1, "without those two it is asked");
+  assert.equal(askedOwn(name), 1);
 });
 
 test("addresses are accepted only when every one of them is public", async () => {
