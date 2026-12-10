@@ -92,6 +92,34 @@
       "all": "Visi juridiskie dokumenti"
     }
   },
+  "chat": {
+    "title": "Jautājumi?",
+    "assistant": "MI palīgs",
+    "intro": "Jautājiet šeit. Atbildi saņemsiet uzreiz.",
+    "suggest": {
+      "price": "Cik maksā tests?",
+      "how": "Kā norit tests?",
+      "domain": "Kā pārbaudīt savu domēnu?",
+      "allowed": "Kuras vietnes drīkstu testēt?",
+      "report": "Kā atvērt savu ziņojumu?",
+      "refund": "Vai varu atgūt naudu?",
+      "mine": "Kā veicas manam testam?"
+    },
+    "placeholder": "Ierakstiet savu jautājumu",
+    "send": "Sūtīt",
+    "thinking": "Meklēju atbildi",
+    "mail": "Rakstiet mums e-pastu",
+    "restart": "Jauna saruna",
+    "close": "Aizvērt",
+    "notice": "MI var kļūdīties. Nedalieties ar parolēm.",
+    "privacy": "Privātums",
+    "unknown": "To es nezinu. Rakstiet mums, un jums atbildēs cilvēks.",
+    "problem": {
+      "unavailable": "Tērzēšana pašlaik nedarbojas. Rakstiet mums.",
+      "wait": "Pārāk daudz jautājumu uzreiz. Mēģiniet vēlreiz pēc minūtes.",
+      "limit": "Šodienas jautājumi ir izmantoti. Rakstiet mums."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Ziņojuma paraugs",
     "guides": "Ceļveži",
@@ -115,7 +143,6 @@
       "onYourSide": "Mēs esam jūsu pusē",
       "onYourSideBody": "Mēs testējam tikai to, ko jūs pierādāt kā savu, un tikai jūs varat atvērt ziņojumu.",
       "sampleReport": "Kā izskatās ziņojums",
-      "questions": "Jautājumi? {email}",
       "signOut": "Izrakstīties",
       "authorizedOnly": "Tikai pilnvaroti novērtējumi",
       "notifications": "Paziņojumi",

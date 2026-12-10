@@ -92,6 +92,34 @@
       "all": "Všetky právne dokumenty"
     }
   },
+  "chat": {
+    "title": "Otázky?",
+    "assistant": "AI asistent",
+    "intro": "Opýtajte sa tu. Odpoveď dostanete hneď.",
+    "suggest": {
+      "price": "Koľko stojí test?",
+      "how": "Ako test prebieha?",
+      "domain": "Ako overím svoju doménu?",
+      "allowed": "Ktoré weby smiem testovať?",
+      "report": "Ako otvorím svoju správu?",
+      "refund": "Môžem dostať peniaze späť?",
+      "mine": "Ako je na tom môj test?"
+    },
+    "placeholder": "Napíšte svoju otázku",
+    "send": "Odoslať",
+    "thinking": "Hľadám odpoveď",
+    "mail": "Napíšte nám e-mail",
+    "restart": "Nový chat",
+    "close": "Zavrieť",
+    "notice": "AI sa môže mýliť. Neprezrádzajte heslá.",
+    "privacy": "Súkromie",
+    "unknown": "To neviem. Napíšte nám, odpovie vám človek.",
+    "problem": {
+      "unavailable": "Chat teraz nefunguje. Napíšte nám.",
+      "wait": "Priveľa otázok naraz. Skúste to znova o minútu.",
+      "limit": "Dnešné otázky ste vyčerpali. Napíšte nám."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Ukážková správa",
     "guides": "Návody",
@@ -115,7 +143,6 @@
       "onYourSide": "Sme na vašej strane",
       "onYourSideBody": "Testujeme len to, o čom preukážete, že je vaše, a správu otvoríte len vy.",
       "sampleReport": "Ako vyzerá správa",
-      "questions": "Otázky? {email}",
       "signOut": "Odhlásiť sa",
       "authorizedOnly": "Len oprávnené testy",
       "notifications": "Upozornenia",

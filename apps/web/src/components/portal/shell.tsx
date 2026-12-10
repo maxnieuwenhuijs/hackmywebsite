@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { forgetChat } from "@/components/chat/chat-events";
+import { ChatLink } from "@/components/chat/chat-link";
 import { Icon } from "@/components/icon";
 import { logoutAction } from "@/app/actions/auth";
-import { BTN_PRIMARY } from "@/lib/ui";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { useT } from "@/i18n/client";
 import { LanguagePicker } from "@/components/language-picker";
 import { Logo } from "@/components/logo";
@@ -36,12 +38,20 @@ export function PortalShell({
 }) {
   const pathname = usePathname();
   const t = useT("portal.shell");
+  const chat = useT("chat");
   return (
     <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:py-10">
       <aside className="lg:w-56 lg:shrink-0">
-        <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
-          <Logo />
-        </Link>
+        <div className="flex items-center justify-between gap-3">
+          <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
+            <Logo />
+          </Link>
+          {/* From lg up it is in the card below. */}
+          <ChatLink customer className={`${BTN_SECONDARY} px-3 py-2 text-xs lg:hidden`}>
+            <Icon name="forum" size={16} className="text-blue-700" />
+            {chat("title")}
+          </ChatLink>
+        </div>
         <nav className="mt-6 flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
           {nav.map(([key, href, icon]) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
@@ -78,19 +88,20 @@ export function PortalShell({
           <p className="mt-2 text-xs leading-5 text-slate-500">
             {t("onYourSideBody")}
           </p>
-          <div className="mt-3 flex flex-col gap-1.5 text-xs">
+          <div className="mt-3 flex flex-col gap-3 text-xs">
             <Link className="text-blue-700 hover:underline" href="/sample-report">
               {t("sampleReport")}
             </Link>
-            <a className="text-slate-500 hover:text-slate-900" href="mailto:hello@hackmywebsite.ai">
-              {t("questions", { email: "hello@hackmywebsite.ai" })}
-            </a>
+            <ChatLink customer className={`${BTN_SECONDARY} px-3 py-2`}>
+              <Icon name="forum" size={16} className="text-blue-700" />
+              {chat("title")}
+            </ChatLink>
           </div>
         </div>
         <div className="mt-6 hidden border-t border-slate-200 pt-5 lg:block">
           <p className="truncate text-sm font-medium text-slate-900">{name || email}</p>
           <p className="truncate text-xs text-slate-500">{email}</p>
-          <form action={logoutAction} className="mt-3">
+          <form action={logoutAction} onSubmit={forgetChat} className="mt-3">
             <button className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900" type="submit">
               <Icon name="logout" size={15} />
               {t("signOut")}
@@ -115,7 +126,7 @@ export function PortalShell({
               <Icon name="notifications" size={18} />
               {unread > 0 ? <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-blue-700" /> : null}
             </Link>
-            <form action={logoutAction} className="lg:hidden">
+            <form action={logoutAction} onSubmit={forgetChat} className="lg:hidden">
               <button
                 type="submit"
                 aria-label={t("signOut")}

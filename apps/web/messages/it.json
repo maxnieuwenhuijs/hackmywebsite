@@ -92,6 +92,34 @@
       "all": "Tutti i documenti legali"
     }
   },
+  "chat": {
+    "title": "Domande?",
+    "assistant": "Assistente IA",
+    "intro": "Chiedi qui. La risposta arriva subito.",
+    "suggest": {
+      "price": "Quanto costa un test?",
+      "how": "Come si svolge un test?",
+      "domain": "Come verifico il mio dominio?",
+      "allowed": "Quali siti posso testare?",
+      "report": "Come apro il mio report?",
+      "refund": "Posso riavere i miei soldi?",
+      "mine": "A che punto è il mio test?"
+    },
+    "placeholder": "Scrivi la tua domanda",
+    "send": "Invia",
+    "thinking": "Cerco la risposta",
+    "mail": "Scrivici un’email",
+    "restart": "Nuova chat",
+    "close": "Chiudi",
+    "notice": "L’IA può sbagliare. Non condividere password.",
+    "privacy": "Privacy",
+    "unknown": "Questo non lo so. Scrivici e ti risponde una persona.",
+    "problem": {
+      "unavailable": "La chat non funziona in questo momento. Scrivici.",
+      "wait": "Troppe domande insieme. Riprova tra un minuto.",
+      "limit": "Hai esaurito le domande di oggi. Scrivici."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Report di esempio",
     "guides": "Guide",
@@ -115,7 +143,6 @@
       "onYourSide": "Siamo dalla tua parte",
       "onYourSideBody": "Testiamo solo ciò che dimostri essere tuo, e solo tu puoi aprire il report.",
       "sampleReport": "Com’è fatto un report",
-      "questions": "Domande? {email}",
       "signOut": "Esci",
       "authorizedOnly": "Solo analisi autorizzate",
       "notifications": "Notifiche",

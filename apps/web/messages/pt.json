@@ -92,6 +92,34 @@
       "all": "Todos os documentos legais"
     }
   },
+  "chat": {
+    "title": "Dúvidas?",
+    "assistant": "Assistente de IA",
+    "intro": "Pergunte aqui. A resposta chega logo.",
+    "suggest": {
+      "price": "Quanto custa um teste?",
+      "how": "Como decorre um teste?",
+      "domain": "Como verifico o meu domínio?",
+      "allowed": "Que sites posso testar?",
+      "report": "Como abro o meu relatório?",
+      "refund": "Posso reaver o meu dinheiro?",
+      "mine": "Como está a correr o meu teste?"
+    },
+    "placeholder": "Escreva a sua pergunta",
+    "send": "Enviar",
+    "thinking": "A procurar a resposta",
+    "mail": "Envie-nos um e-mail",
+    "restart": "Nova conversa",
+    "close": "Fechar",
+    "notice": "A IA pode errar. Não partilhe palavras-passe.",
+    "privacy": "Privacidade",
+    "unknown": "Isso não sei. Escreva-nos e responde-lhe uma pessoa.",
+    "problem": {
+      "unavailable": "O chat não está a funcionar neste momento. Escreva-nos.",
+      "wait": "Demasiadas perguntas de uma vez. Tente novamente dentro de um minuto.",
+      "limit": "Já usou as perguntas de hoje. Escreva-nos."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Relatório de exemplo",
     "guides": "Guias",
@@ -115,7 +143,6 @@
       "onYourSide": "Estamos do seu lado",
       "onYourSideBody": "Só testamos o que prova ser seu, e só o senhor pode abrir o relatório.",
       "sampleReport": "Como é um relatório",
-      "questions": "Dúvidas? {email}",
       "signOut": "Terminar sessão",
       "authorizedOnly": "Apenas avaliações autorizadas",
       "notifications": "Notificações",

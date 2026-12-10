@@ -92,6 +92,34 @@
       "all": "Svi pravni dokumenti"
     }
   },
+  "chat": {
+    "title": "Pitanja?",
+    "assistant": "AI pomoćnik",
+    "intro": "Pitajte ovdje. Odgovor stiže odmah.",
+    "suggest": {
+      "price": "Koliko košta test?",
+      "how": "Kako se odvija test?",
+      "domain": "Kako da provjerim svoju domenu?",
+      "allowed": "Koje stranice smijem testirati?",
+      "report": "Kako otvaram svoje izvješće?",
+      "refund": "Mogu li dobiti novac natrag?",
+      "mine": "Kako napreduje moj test?"
+    },
+    "placeholder": "Upišite svoje pitanje",
+    "send": "Pošalji",
+    "thinking": "Tražim odgovor",
+    "mail": "Pišite nam e-poštom",
+    "restart": "Novi razgovor",
+    "close": "Zatvori",
+    "notice": "AI može pogriješiti. Ne dijelite lozinke.",
+    "privacy": "Privatnost",
+    "unknown": "To ne znam. Pišite nam i odgovorit će vam osoba.",
+    "problem": {
+      "unavailable": "Chat trenutačno ne radi. Pišite nam.",
+      "wait": "Previše pitanja odjednom. Pokušajte ponovno za minutu.",
+      "limit": "Iskoristili ste današnja pitanja. Pišite nam."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Primjer izvješća",
     "guides": "Vodiči",
@@ -115,7 +143,6 @@
       "onYourSide": "Mi smo na vašoj strani",
       "onYourSideBody": "Testiramo samo ono za što dokažete da je vaše, i samo vi možete otvoriti izvješće.",
       "sampleReport": "Kako izgleda izvješće",
-      "questions": "Pitanja? {email}",
       "signOut": "Odjava",
       "authorizedOnly": "Samo ovlaštene procjene",
       "notifications": "Obavijesti",

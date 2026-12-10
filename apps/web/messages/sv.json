@@ -92,6 +92,34 @@
       "all": "Alla juridiska dokument"
     }
   },
+  "chat": {
+    "title": "Frågor?",
+    "assistant": "AI-assistent",
+    "intro": "Fråga här. Du får svar direkt.",
+    "suggest": {
+      "price": "Vad kostar ett test?",
+      "how": "Hur går ett test till?",
+      "domain": "Hur verifierar jag min domän?",
+      "allowed": "Vilka webbplatser får jag testa?",
+      "report": "Hur öppnar jag min rapport?",
+      "refund": "Kan jag få pengarna tillbaka?",
+      "mine": "Hur går det med mitt test?"
+    },
+    "placeholder": "Skriv din fråga",
+    "send": "Skicka",
+    "thinking": "Jag letar efter svaret",
+    "mail": "Mejla oss",
+    "restart": "Ny chatt",
+    "close": "Stäng",
+    "notice": "AI kan ha fel. Dela inga lösenord.",
+    "privacy": "Integritet",
+    "unknown": "Det vet jag inte. Mejla oss så svarar en människa.",
+    "problem": {
+      "unavailable": "Chatten fungerar inte just nu. Mejla oss.",
+      "wait": "För många frågor på en gång. Försök igen om en minut.",
+      "limit": "Dina frågor för i dag är slut. Mejla oss."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Exempelrapport",
     "guides": "Guider",
@@ -115,7 +143,6 @@
       "onYourSide": "Vi står på din sida",
       "onYourSideBody": "Vi testar bara det du bevisar är ditt, och bara du kan öppna rapporten.",
       "sampleReport": "Så ser en rapport ut",
-      "questions": "Frågor? {email}",
       "signOut": "Logga ut",
       "authorizedOnly": "Endast behöriga tester",
       "notifications": "Aviseringar",

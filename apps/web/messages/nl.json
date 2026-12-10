@@ -92,6 +92,34 @@
       "all": "Alle juridische documenten"
     }
   },
+  "chat": {
+    "title": "Vragen?",
+    "assistant": "AI-assistent",
+    "intro": "Stel je vraag. Je krijgt meteen antwoord.",
+    "suggest": {
+      "price": "Wat kost een test?",
+      "how": "Hoe werkt een test?",
+      "domain": "Hoe verifieer ik mijn domein?",
+      "allowed": "Welke sites mag ik testen?",
+      "report": "Hoe open ik mijn rapport?",
+      "refund": "Kan ik mijn geld terugkrijgen?",
+      "mine": "Hoe staat het met mijn test?"
+    },
+    "placeholder": "Typ je vraag",
+    "send": "Versturen",
+    "thinking": "Ik zoek het op",
+    "mail": "Mail ons",
+    "restart": "Nieuwe chat",
+    "close": "Sluiten",
+    "notice": "AI kan fouten maken. Deel geen wachtwoorden.",
+    "privacy": "Privacy",
+    "unknown": "Dat weet ik niet. Mail ons en je krijgt antwoord van een mens.",
+    "problem": {
+      "unavailable": "De chat werkt nu even niet. Mail ons.",
+      "wait": "Te veel vragen tegelijk. Probeer het over een minuut opnieuw.",
+      "limit": "Je vragen voor vandaag zijn op. Mail ons."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Voorbeeldrapport",
     "guides": "Gidsen",
@@ -115,7 +143,6 @@
       "onYourSide": "Wij staan aan jouw kant",
       "onYourSideBody": "We testen alleen wat aantoonbaar van jou is, en alleen jij kunt het rapport openen.",
       "sampleReport": "Zo ziet een rapport eruit",
-      "questions": "Vragen? {email}",
       "signOut": "Uitloggen",
       "authorizedOnly": "Alleen geautoriseerde tests",
       "notifications": "Meldingen",

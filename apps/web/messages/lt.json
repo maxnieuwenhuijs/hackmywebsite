@@ -92,6 +92,34 @@
       "all": "Visi teisiniai dokumentai"
     }
   },
+  "chat": {
+    "title": "Turite klausimų?",
+    "assistant": "DI asistentas",
+    "intro": "Klauskite čia. Atsakymą gausite iš karto.",
+    "suggest": {
+      "price": "Kiek kainuoja testas?",
+      "how": "Kaip vyksta testas?",
+      "domain": "Kaip patvirtinti savo domeną?",
+      "allowed": "Kurias svetaines galiu testuoti?",
+      "report": "Kaip atidaryti savo ataskaitą?",
+      "refund": "Ar galiu atgauti pinigus?",
+      "mine": "Kaip sekasi mano testui?"
+    },
+    "placeholder": "Įrašykite klausimą",
+    "send": "Siųsti",
+    "thinking": "Ieškau atsakymo",
+    "mail": "Parašykite mums el. laišką",
+    "restart": "Naujas pokalbis",
+    "close": "Uždaryti",
+    "notice": "DI gali klysti. Neatskleiskite slaptažodžių.",
+    "privacy": "Privatumas",
+    "unknown": "To nežinau. Parašykite mums ir jums atsakys žmogus.",
+    "problem": {
+      "unavailable": "Pokalbis šiuo metu neveikia. Parašykite mums.",
+      "wait": "Per daug klausimų vienu metu. Bandykite po minutės.",
+      "limit": "Šiandienos klausimai išnaudoti. Parašykite mums."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Ataskaitos pavyzdys",
     "guides": "Gidai",
@@ -115,7 +143,6 @@
       "onYourSide": "Mes jūsų pusėje",
       "onYourSideBody": "Testuojame tik tai, ką įrodote esant jūsų, ir ataskaitą galite atidaryti tik jūs.",
       "sampleReport": "Kaip atrodo ataskaita",
-      "questions": "Klausimų? {email}",
       "signOut": "Atsijungti",
       "authorizedOnly": "Tik leistini vertinimai",
       "notifications": "Pranešimai",

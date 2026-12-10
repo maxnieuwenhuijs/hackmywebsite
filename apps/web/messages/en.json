@@ -92,6 +92,34 @@
       "all": "All legal documents"
     }
   },
+  "chat": {
+    "title": "Questions?",
+    "assistant": "AI assistant",
+    "intro": "Ask it here. You get an answer right away.",
+    "suggest": {
+      "price": "What does a test cost?",
+      "how": "How does a test work?",
+      "domain": "How do I verify my domain?",
+      "allowed": "Which sites may I test?",
+      "report": "How do I open my report?",
+      "refund": "Can I get my money back?",
+      "mine": "How is my test going?"
+    },
+    "placeholder": "Type your question",
+    "send": "Send",
+    "thinking": "Looking it up",
+    "mail": "Email us",
+    "restart": "New chat",
+    "close": "Close",
+    "notice": "AI can make mistakes. Share no passwords.",
+    "privacy": "Privacy",
+    "unknown": "I do not know that. Email us and a person answers.",
+    "problem": {
+      "unavailable": "The chat does not work right now. Email us.",
+      "wait": "Too many questions at once. Try again in a minute.",
+      "limit": "Your questions for today are used up. Email us."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Sample report",
     "guides": "Guides",
@@ -115,7 +143,6 @@
       "onYourSide": "We are on your side",
       "onYourSideBody": "We only test what you prove is yours, and only you can open the report.",
       "sampleReport": "What a report looks like",
-      "questions": "Questions? {email}",
       "signOut": "Sign out",
       "authorizedOnly": "Authorized assessments only",
       "notifications": "Notifications",

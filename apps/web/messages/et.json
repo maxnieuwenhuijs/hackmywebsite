@@ -92,6 +92,34 @@
       "all": "Kõik õigusdokumendid"
     }
   },
+  "chat": {
+    "title": "Küsimusi?",
+    "assistant": "AI-assistent",
+    "intro": "Küsige siin. Vastuse saate kohe.",
+    "suggest": {
+      "price": "Kui palju test maksab?",
+      "how": "Kuidas test käib?",
+      "domain": "Kuidas ma oma domeeni kontrollin?",
+      "allowed": "Milliseid saite tohin testida?",
+      "report": "Kuidas ma oma aruande avan?",
+      "refund": "Kas ma saan raha tagasi?",
+      "mine": "Kuidas mu testil läheb?"
+    },
+    "placeholder": "Kirjutage oma küsimus",
+    "send": "Saada",
+    "thinking": "Otsin vastust",
+    "mail": "Kirjutage meile e-kiri",
+    "restart": "Uus vestlus",
+    "close": "Sulge",
+    "notice": "AI võib eksida. Ärge jagage paroole.",
+    "privacy": "Privaatsus",
+    "unknown": "Seda ma ei tea. Kirjutage meile ja teile vastab inimene.",
+    "problem": {
+      "unavailable": "Vestlus praegu ei tööta. Kirjutage meile.",
+      "wait": "Liiga palju küsimusi korraga. Proovige minuti pärast uuesti.",
+      "limit": "Tänased küsimused on otsas. Kirjutage meile."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Näidisaruanne",
     "guides": "Juhendid",
@@ -115,7 +143,6 @@
       "onYourSide": "Oleme teie poolel",
       "onYourSideBody": "Testime ainult seda, mille kohta tõendate, et see on teie oma, ja ainult teie saate aruande avada.",
       "sampleReport": "Milline näeb välja aruanne",
-      "questions": "Küsimusi? {email}",
       "signOut": "Logi välja",
       "authorizedOnly": "Ainult volitatud hindamised",
       "notifications": "Teated",

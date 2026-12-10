@@ -92,6 +92,34 @@
       "all": "Todos los documentos legales"
     }
   },
+  "chat": {
+    "title": "¿Preguntas?",
+    "assistant": "Asistente de IA",
+    "intro": "Pregunta aquí. La respuesta llega al momento.",
+    "suggest": {
+      "price": "¿Cuánto cuesta una prueba?",
+      "how": "¿Cómo funciona una prueba?",
+      "domain": "¿Cómo verifico mi dominio?",
+      "allowed": "¿Qué sitios puedo probar?",
+      "report": "¿Cómo abro mi informe?",
+      "refund": "¿Puedo recuperar mi dinero?",
+      "mine": "¿Cómo va mi prueba?"
+    },
+    "placeholder": "Escribe tu pregunta",
+    "send": "Enviar",
+    "thinking": "Buscando la respuesta",
+    "mail": "Escríbenos un correo",
+    "restart": "Nuevo chat",
+    "close": "Cerrar",
+    "notice": "La IA puede equivocarse. No compartas contraseñas.",
+    "privacy": "Privacidad",
+    "unknown": "Eso no lo sé. Escríbenos y te responde una persona.",
+    "problem": {
+      "unavailable": "El chat no funciona ahora mismo. Escríbenos.",
+      "wait": "Demasiadas preguntas a la vez. Inténtalo de nuevo en un minuto.",
+      "limit": "Has agotado tus preguntas de hoy. Escríbenos."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Informe de ejemplo",
     "guides": "Guías",
@@ -115,7 +143,6 @@
       "onYourSide": "Estamos de tu lado",
       "onYourSideBody": "Solo probamos lo que demuestras que es tuyo, y solo tú puedes abrir el informe.",
       "sampleReport": "Cómo es un informe",
-      "questions": "¿Preguntas? {email}",
       "signOut": "Cerrar sesión",
       "authorizedOnly": "Solo evaluaciones autorizadas",
       "notifications": "Avisos",
