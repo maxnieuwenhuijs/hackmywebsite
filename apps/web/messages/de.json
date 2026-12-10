@@ -658,7 +658,8 @@
         "waiting": "Wartet auf Prüfung",
         "uploaded": "Hochgeladen am {date}: {file} ({size}), unterschrieben von {signer}. Sie erhalten eine Benachrichtigung und eine E-Mail, sobald entschieden ist.",
         "rejected": "Das letzte Dokument wurde nicht akzeptiert",
-        "download": "Laden Sie die Erklärung herunter",
+        "download": "Laden Sie die Erklärung herunter (PDF)",
+        "record": "Laden Sie den Nachweis herunter (PDF)",
         "downloadAfter": "für {host}. Sie nennt Ihr Konto und trägt eine Referenz, die zu dieser Domain gehört.",
         "step2": "Lassen Sie sie von einer Person unterschreiben, die Tests autorisieren darf, mit Name, Position, Organisation, geschäftlicher E-Mail und Telefon.",
         "step3": "Laden Sie einen Scan oder ein Foto der unterschriebenen Erklärung hoch (PDF, PNG oder JPG, höchstens 10 MB), mit denselben Angaben.",
@@ -1662,8 +1663,7 @@
         "0": "Alles aus dem Pentest",
         "1": "Nachweis der Auswirkung: Die Agenten dürfen selbst angelegte Objekte verändern und setzen sie wieder zurück",
         "2": "Nur mit Ihrer ausdrücklichen Zustimmung für Tests, die Daten verändern",
-        "3": "Ein Experte aus unserem Team prüft jeden Befund, bevor der Bericht für Sie freigegeben wird",
-        "4": "Mit dem freigegebenen Bericht ein Link, um ein Gespräch mit uns darüber zu planen"
+        "3": "Mit dem freigegebenen Bericht ein Link, um ein Gespräch mit uns darüber zu planen"
       }
     },
     "onRequest": {

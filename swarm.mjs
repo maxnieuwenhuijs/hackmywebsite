@@ -22,12 +22,15 @@ const DSH_CLI = 'C:\\Users\\maxni\\AppData\\Local\\Programs\\DeepSeek Harness\\r
 const DSH_HOME = path.join(ROOT, '.dsh-home');
 
 const MAX_CONCURRENT = 10;
-const MAX_ROUNDS = 8;
+// Rounds and agents are safety valves, not the way a run ends: a run stops when exploration has
+// spent its share of the budget (EXPLORE_BUDGET_FRACTION) or when no role has work left. Keeping
+// them low made a cheap run stop at 3% of a €20 budget while the customer paid for €249.
+const MAX_ROUNDS = 32;
 // Persistence: a clean area, a failed success test or a missing report gets another
 // look from a different angle before we accept the area as quiet.
 const MAX_RETRIES = 5;
 const RETRY_SLICE_FACTOR = 0.65;
-const MAX_AGENTS = 64;
+const MAX_AGENTS = 256;
 const BUDGET_STOP_FRACTION = 0.995;
 const STALL_MS = 12 * 60 * 1000;
 // The Overseer is the swarm leader and the final gate. Its budget is reserved up front:
@@ -43,7 +46,9 @@ const OVERSEER_TERMINATED_ERROR = 'terminated by the Overseer: unproven or fabri
 export function capacityFor(budgetUsd) {
   return {
     maxConcurrent: Math.min(MAX_CONCURRENT, Math.max(4, Math.ceil(budgetUsd / 3))),
-    agentCap: Math.min(MAX_AGENTS, Math.max(16, Math.ceil(budgetUsd * 2))),
+    // Three attempts per dollar of budget keeps the attempt cap above what the budget can pay
+    // for, so the exploration budget — not the cap — decides when the swarm stops.
+    agentCap: Math.min(MAX_AGENTS, Math.max(16, Math.ceil(budgetUsd * 3))),
     maxRounds: MAX_ROUNDS,
     maxRetries: MAX_RETRIES,
     retrySliceFactor: RETRY_SLICE_FACTOR,

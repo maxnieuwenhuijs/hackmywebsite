@@ -658,7 +658,8 @@
         "waiting": "Ellenőrzésre vár",
         "uploaded": "Feltöltve: {date}: {file} ({size}), aláírta: {signer}. Értesítést és levelet kap, amikor döntés születik.",
         "rejected": "Az utolsó dokumentumot nem fogadtuk el",
-        "download": "Töltse le a nyilatkozatot",
+        "download": "Töltse le a nyilatkozatot (PDF)",
+        "record": "Töltse le a nyilvántartást (PDF)",
         "downloadAfter": "a(z) {host} számára. Megnevezi a fiókját, és egy ehhez a domainhez tartozó hivatkozási számot tartalmaz.",
         "step2": "Írassa alá egy olyan személlyel, aki engedélyezheti a tesztelést, névvel, beosztással, szervezettel, üzleti e-mail-címmel és telefonszámmal.",
         "step3": "Töltse fel az aláírt nyilatkozat szkennelt képét vagy fényképét (PDF, PNG vagy JPG, legfeljebb 10 MB) ugyanezekkel az adatokkal.",
@@ -1662,8 +1663,7 @@
         "0": "Minden, ami a Pentestben benne van",
         "1": "A hatás bizonyítása: az ügynökök módosíthatják az általuk létrehozott objektumokat, majd visszaállítják őket",
         "2": "Csak az Ön kifejezett hozzájárulásával az adatot módosító tesztekhez",
-        "3": "Csapatunk egyik szakértője minden megállapítást átnéz, mielőtt a jelentést kiadjuk Önnek",
-        "4": "A kiadott jelentéssel együtt egy link, amellyel egyeztethet velünk egy hívást róla"
+        "3": "A kiadott jelentéssel együtt egy link, amellyel egyeztethet velünk egy hívást róla"
       }
     },
     "onRequest": {

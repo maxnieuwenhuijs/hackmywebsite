@@ -658,7 +658,8 @@
         "waiting": "Venter på gjennomgang",
         "uploaded": "Lastet opp {date}: {file} ({size}), signert av {signer}. Du får et varsel og en e-post når det er avgjort.",
         "rejected": "Det siste dokumentet ble ikke godtatt",
-        "download": "Last ned erklæringen",
+        "download": "Last ned erklæringen (PDF)",
+        "record": "Last ned registreringen (PDF)",
         "downloadAfter": "for {host}. Den nevner kontoen din og har en referanse som hører til dette domenet.",
         "step2": "Få den signert av en person som kan godkjenne testing, med navn, tittel, organisasjon, jobb-e-post og telefon.",
         "step3": "Last opp en skanning eller et bilde av den signerte erklæringen (PDF, PNG eller JPG, høyst 10 MB) med de samme opplysningene.",
@@ -1662,8 +1663,7 @@
         "0": "Alt i Pentest",
         "1": "Bevis på konsekvenser: agentene kan endre objekter de lager selv, og tilbakestille dem",
         "2": "Bare med ditt uttrykkelige samtykke til tester som endrer data",
-        "3": "En ekspert i teamet vårt går gjennom hvert funn før rapporten frigis til deg",
-        "4": "Med den frigitte rapporten får du en lenke for å avtale en samtale med oss om den"
+        "3": "Med den frigitte rapporten får du en lenke for å avtale en samtale med oss om den"
       }
     },
     "onRequest": {

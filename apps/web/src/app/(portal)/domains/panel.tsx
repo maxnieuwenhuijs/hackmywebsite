@@ -85,6 +85,18 @@ function RunsNote({ kind, ids, t, children }: { kind: "parked" | "resumed" | "ca
   );
 }
 
+/** The record of the signed authorization as a PDF: the statement that was signed and what we hold on the upload and the check. */
+function RecordLink({ domainId, label }: { domainId: string; label: string }) {
+  return (
+    <p className="mt-2">
+      <a data-record-download className="inline-flex items-center gap-1.5 text-blue-700 hover:underline" href={`/api/domains/${domainId}/authorization`}>
+        <Icon name="download" size={16} />
+        {label}
+      </a>
+    </p>
+  );
+}
+
 /** One line that says what the proof on record is, in words. */
 function evidenceLine(proof: OwnershipProof, t: Translate): string {
   const evidence = record(proof.evidence);
@@ -191,6 +203,8 @@ export async function DomainScreens({
     method === "email" && !providerDomain ? mailboxState(host, now) : null,
   ]);
   const manualOpen = manual && manualState(manual) === "open" ? manual : null;
+  // The record download is of the newest request: under the proof it is offered only while that request is the approved one.
+  const manualApproved = manual ? manualState(manual) === "approved" : false;
   // Only a document staff turned down. A request that closed when the domain was removed is no refusal.
   const manualRejected = manual && manualState(manual) === "rejected" && /^rejected:/.test(manual.lastError || "") ? manual : null;
 
@@ -262,6 +276,7 @@ export async function DomainScreens({
   const proofOnRecord = proof ? (
     <MoreInfo label={t("proof.title")}>
       <p>{evidenceLine(proof, t)}</p>
+      {proof.method === "manual" && manualApproved ? <RecordLink domainId={domain.id} label={t("manual.record")} /> : null}
       <dl className="mt-2 grid gap-1">
         {[
           [t("proof.method"), methodName(proof.method)],
@@ -695,14 +710,17 @@ export async function DomainScreens({
     return (
       <StepScreen flow="domain" id="waiting" label={label} back="/domains" title={t("manual.waiting")} lead={hostWithState} notice={message}>
         {manualOpen ? (
-          <p className="mt-6 rounded-[2px] border border-slate-200 bg-white p-4 text-sm leading-6 break-words text-slate-600">
-            {t("manual.uploaded", {
-              date: formatMoment(manualOpen.createdAt),
-              file: manualEvidence(manualOpen)?.document.fileName ?? "",
-              size: fileSize(manualEvidence(manualOpen)?.document.bytes ?? 0),
-              signer: manualEvidence(manualOpen)?.signer.name ?? "",
-            })}
-          </p>
+          <div className="mt-6 rounded-[2px] border border-slate-200 bg-white p-4 text-sm leading-6 break-words text-slate-600">
+            <p>
+              {t("manual.uploaded", {
+                date: formatMoment(manualOpen.createdAt),
+                file: manualEvidence(manualOpen)?.document.fileName ?? "",
+                size: fileSize(manualEvidence(manualOpen)?.document.bytes ?? 0),
+                signer: manualEvidence(manualOpen)?.signer.name ?? "",
+              })}
+            </p>
+            <RecordLink domainId={domain.id} label={t("manual.record")} />
+          </div>
         ) : null}
         {runs}
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-3">

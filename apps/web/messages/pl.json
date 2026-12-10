@@ -658,7 +658,8 @@
         "waiting": "Czeka na przegląd",
         "uploaded": "Przesłano {date}: {file} ({size}), podpisane przez: {signer}. O decyzji otrzymasz powiadomienie i wiadomość e-mail.",
         "rejected": "Ostatni dokument nie został zaakceptowany",
-        "download": "Pobierz oświadczenie",
+        "download": "Pobierz oświadczenie (PDF)",
+        "record": "Pobierz potwierdzenie (PDF)",
         "downloadAfter": "dla {host}. Podaje ono Twoje konto i zawiera numer referencyjny przypisany do tej domeny.",
         "step2": "Poproś o podpis osobę, która może upoważnić do testów, z imieniem i nazwiskiem, stanowiskiem, organizacją, służbowym e-mailem i telefonem.",
         "step3": "Prześlij skan lub zdjęcie podpisanego oświadczenia (PDF, PNG lub JPG, maksymalnie 10 MB) z tymi samymi danymi.",
@@ -1662,8 +1663,7 @@
         "0": "Wszystko, co zawiera Pentest",
         "1": "Dowód wpływu: agenci mogą zmieniać obiekty, które sami utworzyli, i przywracać je",
         "2": "Tylko za Twoją wyraźną zgodą na testy zmieniające dane",
-        "3": "Ekspert z naszego zespołu sprawdza każde ustalenie, zanim raport zostanie Ci udostępniony",
-        "4": "Wraz z udostępnionym raportem link do umówienia rozmowy z nami na jego temat"
+        "3": "Wraz z udostępnionym raportem link do umówienia rozmowy z nami na jego temat"
       }
     },
     "onRequest": {

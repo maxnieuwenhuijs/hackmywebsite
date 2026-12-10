@@ -658,7 +658,8 @@
         "waiting": "En attente d’examen",
         "uploaded": "Téléversé le {date} : {file} ({size}), signé par {signer}. Vous recevez une notification et un e-mail dès qu’une décision est prise.",
         "rejected": "Le dernier document n’a pas été accepté",
-        "download": "Téléchargez la déclaration",
+        "download": "Téléchargez la déclaration (PDF)",
+        "record": "Téléchargez le justificatif (PDF)",
         "downloadAfter": "pour {host}. Elle mentionne votre compte et porte une référence propre à ce domaine.",
         "step2": "Faites-la signer par une personne habilitée à autoriser les tests, avec nom, fonction, organisation, e-mail professionnel et téléphone.",
         "step3": "Téléversez un scan ou une photo de la déclaration signée (PDF, PNG ou JPG, 10 Mo maximum) avec les mêmes informations.",
@@ -1662,8 +1663,7 @@
         "0": "Tout ce que comprend le Pentest",
         "1": "Preuve d’impact : les agents peuvent modifier des objets qu’ils créent eux-mêmes, puis les rétablir",
         "2": "Uniquement avec votre consentement explicite pour les tests qui modifient des données",
-        "3": "Un expert de notre équipe relit chaque constat avant que le rapport ne vous soit remis",
-        "4": "Avec le rapport remis, un lien pour planifier un appel avec nous à son sujet"
+        "3": "Avec le rapport remis, un lien pour planifier un appel avec nous à son sujet"
       }
     },
     "onRequest": {

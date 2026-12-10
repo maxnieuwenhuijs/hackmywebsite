@@ -118,7 +118,6 @@ export const PACKAGES: TestPackage[] = [
       "Everything in the Pentest",
       "Proof of impact: the agents may change objects they create themselves, and revert them",
       "Only with your explicit consent for tests that change data",
-      "An expert from our team reviews every finding before the report is released to you",
       "With the released report, a link to plan a call with us about it",
     ],
   },

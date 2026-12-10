@@ -658,7 +658,8 @@
         "waiting": "Wacht op beoordeling",
         "uploaded": "Geüpload op {date}: {file} ({size}), ondertekend door {signer}. Je krijgt een melding en een mail als er een besluit is.",
         "rejected": "Het laatste document is niet geaccepteerd",
-        "download": "Download de verklaring",
+        "download": "Download de verklaring (PDF)",
+        "record": "Download de registratie (PDF)",
         "downloadAfter": "voor {host}. Hij vermeldt je account en bevat een referentie die bij dit domein hoort.",
         "step2": "Laat hem ondertekenen door iemand die toestemming mag geven voor de test, met naam, functie, organisatie, zakelijk e-mailadres en telefoonnummer.",
         "step3": "Upload een scan of foto van de ondertekende verklaring (PDF, PNG of JPG, maximaal 10 MB) met dezelfde gegevens.",
@@ -1662,8 +1663,7 @@
         "0": "Alles uit de Pentest",
         "1": "Bewijs van impact: de agents mogen objecten wijzigen die ze zelf aanmaken, en zetten ze daarna terug",
         "2": "Alleen met jouw uitdrukkelijke toestemming voor tests die gegevens wijzigen",
-        "3": "Een expert uit ons team beoordeelt elke bevinding voordat het rapport naar je gaat",
-        "4": "Bij het vrijgegeven rapport een link om een gesprek met ons erover in te plannen"
+        "3": "Bij het vrijgegeven rapport een link om een gesprek met ons erover in te plannen"
       }
     },
     "onRequest": {
@@ -3929,7 +3929,8 @@
       },
       "statementValidity": {
         "1": "90 dagen vanaf de datum van ondertekening",
-        "2": "90 dagen vanaf de dag dat wij het bevestigen"
+        "2": "90 dagen vanaf de dag dat wij het bevestigen",
+        "3": "de periode van artikel 6, vanaf de dag dat wij het bevestigen"
       }
     },
     "holdCovers": {
@@ -5668,11 +5669,13 @@
           "mustNameValue": "{host}, account {email}, referentie {reference}",
           "statement": "Verklaring",
           "statementValue": "Versie {version}: geldig voor {validity}.",
+          "checksum": "Controlegetal van de tekst",
           "uploadedFrom": "Geüpload vanaf",
           "unknownAddress": "onbekend adres",
           "unknownBrowser": "onbekende browser",
           "versionLine": "Het document moet de regel \"Statement version: {version}\" bevatten.",
-          "versionMissing": "Zonder die regel is het de oudere tekst, die telt vanaf de datum van ondertekening. Wijs hem af en vraag om de huidige verklaring.",
+          "checksumLine": "Onderaan de ondertekende pagina moet dit controlegetal staan. Een andere waarde betekent een andere tekst, een ander doel, account of een andere referentie.",
+          "versionMissing": "Zonder die regel, of met een andere versie, is het een oudere tekst. Wijs hem af en vraag om de huidige verklaring.",
           "v1": "Deze aanvraag is van voordat de verklaring versies had.",
           "v1Validity": "Volgens de tekst tellen de 90 dagen vanaf de datum van ondertekening. Een goedkeuring geldt dus 90 dagen vanaf de dag van de upload, de datum die wij hebben die het dichtst bij de ondertekening ligt."
         }

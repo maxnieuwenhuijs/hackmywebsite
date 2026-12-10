@@ -658,7 +658,8 @@
         "waiting": "Čaká na kontrolu",
         "uploaded": "Nahrané {date}: {file} ({size}), podpísal {signer}. Keď sa rozhodne, dostanete upozornenie a e-mail.",
         "rejected": "Posledný dokument nebol prijatý",
-        "download": "Stiahnite si vyhlásenie",
+        "download": "Stiahnite si vyhlásenie (PDF)",
+        "record": "Stiahnite si záznam (PDF)",
         "downloadAfter": "pre {host}. Uvádza váš účet a nesie referenciu, ktorá patrí k tejto doméne.",
         "step2": "Nechajte ho podpísať osobou, ktorá môže testovanie povoliť, s menom, pozíciou, organizáciou, pracovným e-mailom a telefónom.",
         "step3": "Nahrajte sken alebo fotografiu podpísaného vyhlásenia (PDF, PNG alebo JPG, najviac 10 MB) s rovnakými údajmi.",
@@ -1662,8 +1663,7 @@
         "0": "Všetko z Pentestu",
         "1": "Dôkaz dopadu: agenti môžu meniť objekty, ktoré sami vytvorili, a vrátiť ich späť",
         "2": "Len s vaším výslovným súhlasom s testami, ktoré menia dáta",
-        "3": "Odborník z nášho tímu skontroluje každé zistenie, kým vám správu uvoľníme",
-        "4": "S uvoľnenou správou dostanete odkaz na naplánovanie hovoru s nami o nej"
+        "3": "S uvoľnenou správou dostanete odkaz na naplánovanie hovoru s nami o nej"
       }
     },
     "onRequest": {

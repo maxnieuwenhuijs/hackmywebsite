@@ -658,7 +658,8 @@
         "waiting": "Ootab ülevaatust",
         "uploaded": "Üles laaditud {date}: {file} ({size}), allkirjastas {signer}. Saate teate ja kirja, kui otsus on tehtud.",
         "rejected": "Viimast dokumenti ei aktsepteeritud",
-        "download": "Laadige alla kinnitus",
+        "download": "Laadige alla kinnitus (PDF)",
+        "record": "Laadige alla kirje (PDF)",
         "downloadAfter": "hosti {host} jaoks. See nimetab teie kontot ja kannab sellele domeenile kuuluvat viidet.",
         "step2": "Laske see allkirjastada isikul, kes võib testimist volitada, koos nime, ametinimetuse, organisatsiooni, töö e-posti ja telefoniga.",
         "step3": "Laadige üles allkirjastatud kinnituse skaneering või foto (PDF, PNG või JPG, kõige rohkem 10 MB) samade andmetega.",
@@ -1662,8 +1663,7 @@
         "0": "Kõik, mis kuulub Pentesti",
         "1": "Mõju tõendamine: agendid võivad muuta enda loodud objekte ja need tagasi võtta",
         "2": "Ainult teie selgesõnalisel nõusolekul andmeid muutvateks testideks",
-        "3": "Meie meeskonna ekspert vaatab iga leiu üle enne, kui aruanne teile avaldatakse",
-        "4": "Koos avaldatud aruandega link, et leppida meiega kokku kõne selle üle"
+        "3": "Koos avaldatud aruandega link, et leppida meiega kokku kõne selle üle"
       }
     },
     "onRequest": {

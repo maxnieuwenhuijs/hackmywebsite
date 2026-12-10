@@ -658,7 +658,8 @@
         "waiting": "Pendiente de revisión",
         "uploaded": "Subido el {date}: {file} ({size}), firmado por {signer}. Recibirás un aviso y un correo cuando se decida.",
         "rejected": "El último documento no se aceptó",
-        "download": "Descarga la declaración",
+        "download": "Descarga la declaración (PDF)",
+        "record": "Descarga el registro (PDF)",
         "downloadAfter": "para {host}. Menciona tu cuenta y lleva una referencia propia de este dominio.",
         "step2": "Haz que la firme una persona que pueda autorizar las pruebas, con nombre, cargo, organización, correo profesional y teléfono.",
         "step3": "Sube un escaneo o una foto de la declaración firmada (PDF, PNG o JPG, de 10 MB como máximo) con los mismos datos.",
@@ -1662,8 +1663,7 @@
         "0": "Todo lo del Pentest",
         "1": "Prueba del impacto: los agentes pueden cambiar objetos que crean ellos mismos, y luego revertirlos",
         "2": "Solo con tu consentimiento explícito para pruebas que cambian datos",
-        "3": "Un experto de nuestro equipo revisa cada hallazgo antes de entregarte el informe",
-        "4": "Junto con el informe entregado, un enlace para programar una llamada con nosotros sobre él"
+        "3": "Junto con el informe entregado, un enlace para programar una llamada con nosotros sobre él"
       }
     },
     "onRequest": {
