@@ -58,6 +58,11 @@ else
   printf 'ORCAROUTER_API_KEY: %s\n' "$KEY" >> "$DSH_HOME_DIR/.credentials.yaml"
 fi
 echo "stored in $DSH_HOME_DIR/.credentials.yaml (mode $(stat -c '%a' "$DSH_HOME_DIR/.credentials.yaml"))"
+# The systemd unit may use another DSH home (/var/lib/hmw/.dsh); keep it in step when it exists.
+if [ -d /var/lib/hmw/.dsh ] && [ -w /var/lib/hmw/.dsh ]; then
+  install -m 600 "$DSH_HOME_DIR/.credentials.yaml" /var/lib/hmw/.dsh/.credentials.yaml
+  echo "also copied to /var/lib/hmw/.dsh/.credentials.yaml"
+fi
 
 echo "==> headless profile"
 PROFILE="$DSH_HOME_DIR/profiles/headless/cordis.patch.yml"
@@ -75,13 +80,23 @@ case "$MODEL" in
     ;;
 esac
 
-echo "==> worker environment ($HMW_ENV)"
-sed -i -E \
-  -e "s#^DSH_PRICING_FILE=.*#DSH_PRICING_FILE=$REPO_ROOT/$PRICING#" \
-  -e "s#^HMW_SCAN_MODEL=.*#HMW_SCAN_MODEL=$MODEL#" \
-  -e "s#^HMW_SCAN_PROVIDER=.*#HMW_SCAN_PROVIDER=orca#" "$HMW_ENV"
-grep -q '^DSH_LLM_PROVIDER=' "$HMW_ENV" || echo 'DSH_LLM_PROVIDER=orca' >> "$HMW_ENV"
-grep -E '^(DSH_PRICING_FILE|HMW_SCAN_MODEL|HMW_SCAN_PROVIDER|DSH_LLM_PROVIDER)=' "$HMW_ENV"
+echo "==> worker environment"
+for envfile in "$HMW_ENV" /etc/hmw/worker.env; do
+  [ -f "$envfile" ] || continue
+  [ -w "$envfile" ] || { echo "skip $envfile (not writable)"; continue; }
+  sed -i -E \
+    -e "s#^DSH_PRICING_FILE=.*#DSH_PRICING_FILE=$REPO_ROOT/$PRICING#" \
+    -e "s#^HMW_SCAN_MODEL=.*#HMW_SCAN_MODEL=$MODEL#" \
+    -e "s#^HMW_SCAN_PROVIDER=.*#HMW_SCAN_PROVIDER=orca#" "$envfile"
+  grep -q '^DSH_LLM_PROVIDER=' "$envfile" || echo 'DSH_LLM_PROVIDER=orca' >> "$envfile"
+  echo "updated $envfile"
+  grep -E '^(DSH_PRICING_FILE|HMW_SCAN_MODEL|HMW_SCAN_PROVIDER|DSH_LLM_PROVIDER)=' "$envfile"
+done
+# The systemd unit has its own headless profile in its DSH home.
+if [ -d /var/lib/hmw/.dsh/profiles/headless ] && [ -w /var/lib/hmw/.dsh/profiles/headless ]; then
+  cp -a "$PROFILE" /var/lib/hmw/.dsh/profiles/headless/cordis.patch.yml
+  echo "profile also installed in /var/lib/hmw/.dsh/profiles/headless/"
+fi
 
 if [ "$SMOKE" = "1" ]; then
   echo "==> smoke test through OrcaRouter"
@@ -98,7 +113,7 @@ if [ "$RESTART" = "1" ]; then
     sleep 6
     tail -3 "$HOME/hmw-worker.log"
   elif systemctl is-enabled --quiet hmw-worker 2>/dev/null; then
-    echo "==> the systemd unit runs the worker: run 'sudo systemctl restart hmw-worker'"
+    echo "==> the systemd unit runs the worker: run 'sudo systemctl restart hmw-worker' now"
   else
     echo "note: no tmux worker and no enabled unit; start it the way this host runs it"
   fi
