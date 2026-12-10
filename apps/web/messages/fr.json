@@ -92,6 +92,34 @@
       "all": "Tous les documents juridiques"
     }
   },
+  "chat": {
+    "title": "Des questions ?",
+    "assistant": "Assistant IA",
+    "intro": "Posez votre question ici. La réponse arrive aussitôt.",
+    "suggest": {
+      "price": "Combien coûte un test ?",
+      "how": "Comment se déroule un test ?",
+      "domain": "Comment vérifier mon domaine ?",
+      "allowed": "Quels sites puis-je tester ?",
+      "report": "Comment ouvrir mon rapport ?",
+      "refund": "Puis-je récupérer mon argent ?",
+      "mine": "Où en est mon test ?"
+    },
+    "placeholder": "Votre question",
+    "send": "Envoyer",
+    "thinking": "Je cherche la réponse",
+    "mail": "Nous écrire par e-mail",
+    "restart": "Nouvelle discussion",
+    "close": "Fermer",
+    "notice": "L’IA peut se tromper. Ne partagez aucun mot de passe.",
+    "privacy": "Confidentialité",
+    "unknown": "Je ne le sais pas. Écrivez-nous, une personne vous répond.",
+    "problem": {
+      "unavailable": "Le chat ne fonctionne pas pour le moment. Écrivez-nous.",
+      "wait": "Trop de questions à la fois. Réessayez dans une minute.",
+      "limit": "Vos questions du jour sont épuisées. Écrivez-nous."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Exemple de rapport",
     "guides": "Guides",
@@ -115,7 +143,6 @@
       "onYourSide": "Nous sommes de votre côté",
       "onYourSideBody": "Nous testons uniquement ce dont vous prouvez qu’il est à vous, et vous seul pouvez ouvrir le rapport.",
       "sampleReport": "À quoi ressemble un rapport",
-      "questions": "Des questions ? {email}",
       "signOut": "Se déconnecter",
       "authorizedOnly": "Évaluations autorisées uniquement",
       "notifications": "Notifications",

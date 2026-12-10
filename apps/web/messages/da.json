@@ -92,6 +92,34 @@
       "all": "Alle juridiske dokumenter"
     }
   },
+  "chat": {
+    "title": "Spørgsmål?",
+    "assistant": "AI-assistent",
+    "intro": "Spørg her. Du får svar med det samme.",
+    "suggest": {
+      "price": "Hvad koster en test?",
+      "how": "Hvordan forløber en test?",
+      "domain": "Hvordan bekræfter jeg mit domæne?",
+      "allowed": "Hvilke sites må jeg teste?",
+      "report": "Hvordan åbner jeg min rapport?",
+      "refund": "Kan jeg få mine penge tilbage?",
+      "mine": "Hvordan går det med min test?"
+    },
+    "placeholder": "Skriv dit spørgsmål",
+    "send": "Send",
+    "thinking": "Jeg slår det op",
+    "mail": "Send os en mail",
+    "restart": "Ny chat",
+    "close": "Luk",
+    "notice": "AI kan tage fejl. Del ingen adgangskoder.",
+    "privacy": "Privatliv",
+    "unknown": "Det ved jeg ikke. Skriv til os, så svarer et menneske.",
+    "problem": {
+      "unavailable": "Chatten virker ikke lige nu. Skriv til os.",
+      "wait": "For mange spørgsmål på én gang. Prøv igen om et minut.",
+      "limit": "Dagens spørgsmål er brugt op. Skriv til os."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Eksempelrapport",
     "guides": "Guider",
@@ -115,7 +143,6 @@
       "onYourSide": "Vi er på din side",
       "onYourSideBody": "Vi tester kun det, du beviser er dit, og kun du kan åbne rapporten.",
       "sampleReport": "Sådan ser en rapport ud",
-      "questions": "Spørgsmål? {email}",
       "signOut": "Log ud",
       "authorizedOnly": "Kun godkendte test",
       "notifications": "Notifikationer",

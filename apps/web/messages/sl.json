@@ -92,6 +92,34 @@
       "all": "Vsi pravni dokumenti"
     }
   },
+  "chat": {
+    "title": "Vprašanja?",
+    "assistant": "Pomočnik z umetno inteligenco",
+    "intro": "Vprašajte tukaj. Odgovor dobite takoj.",
+    "suggest": {
+      "price": "Koliko stane test?",
+      "how": "Kako poteka test?",
+      "domain": "Kako preverim svojo domeno?",
+      "allowed": "Katera spletna mesta smem testirati?",
+      "report": "Kako odprem svoje poročilo?",
+      "refund": "Ali lahko dobim denar nazaj?",
+      "mine": "Kako napreduje moj test?"
+    },
+    "placeholder": "Vpišite vprašanje",
+    "send": "Pošlji",
+    "thinking": "Iščem odgovor",
+    "mail": "Pošljite nam e-pošto",
+    "restart": "Nov klepet",
+    "close": "Zapri",
+    "notice": "Umetna inteligenca se lahko zmoti. Ne delite gesel.",
+    "privacy": "Zasebnost",
+    "unknown": "Tega ne vem. Pišite nam in odgovoril vam bo človek.",
+    "problem": {
+      "unavailable": "Klepet trenutno ne deluje. Pišite nam.",
+      "wait": "Preveč vprašanj naenkrat. Poskusite znova čez minuto.",
+      "limit": "Današnja vprašanja ste porabili. Pišite nam."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Vzorčno poročilo",
     "guides": "Vodniki",
@@ -115,7 +143,6 @@
       "onYourSide": "Smo na vaši strani",
       "onYourSideBody": "Preverjamo samo tisto, za kar dokažete, da je vaše, in poročilo lahko odprete samo vi.",
       "sampleReport": "Kako je videti poročilo",
-      "questions": "Vprašanja? {email}",
       "signOut": "Odjava",
       "authorizedOnly": "Samo pooblaščena preverjanja",
       "notifications": "Obvestila",

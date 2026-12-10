@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ClientMessages } from "@/i18n/client-messages";
 import Link from "next/link";
+import { ChatLink } from "@/components/chat/chat-link";
 import { Icon } from "@/components/icon";
 import { FindingIcon } from "@/components/finding-icon";
 import { Reveal } from "@/components/reveal";
@@ -747,9 +748,7 @@ export default async function HomePage() {
           </div>
           <Reveal>
             <Cta label={start} className="mt-12">
-              <a className={QUIET_LINK} href="mailto:hello@hackmywebsite.ai">
-                {t("final.talk")}
-              </a>
+              <ChatLink className={QUIET_LINK}>{t("final.talk")}</ChatLink>
             </Cta>
           </Reveal>
         </div>
@@ -774,12 +773,9 @@ export default async function HomePage() {
               >
                 {t("final.start")}
               </Link>
-              <a
-                className="rounded-[2px] border border-slate-600 px-7 py-3.5 text-sm font-medium text-white hover:border-slate-400"
-                href="mailto:hello@hackmywebsite.ai"
-              >
+              <ChatLink className="rounded-[2px] border border-slate-600 px-7 py-3.5 text-sm font-medium text-white hover:border-slate-400">
                 {t("final.talk")}
-              </a>
+              </ChatLink>
             </div>
           </Reveal>
         </div>

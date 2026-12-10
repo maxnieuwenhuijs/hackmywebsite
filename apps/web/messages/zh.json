@@ -92,6 +92,34 @@
       "all": "全部法律文件"
     }
   },
+  "chat": {
+    "title": "有问题？",
+    "assistant": "AI 助手",
+    "intro": "在这里提问，马上得到回答。",
+    "suggest": {
+      "price": "一次测试多少钱？",
+      "how": "测试如何进行？",
+      "domain": "如何验证我的域名？",
+      "allowed": "我可以测试哪些网站？",
+      "report": "如何打开我的报告？",
+      "refund": "可以退款吗？",
+      "mine": "我的测试进展如何？"
+    },
+    "placeholder": "输入您的问题",
+    "send": "发送",
+    "thinking": "正在查找答案",
+    "mail": "给我们发邮件",
+    "restart": "新对话",
+    "close": "关闭",
+    "notice": "AI 可能会出错。请勿分享密码。",
+    "privacy": "隐私",
+    "unknown": "这个我不知道。欢迎来信，会有真人回复。",
+    "problem": {
+      "unavailable": "聊天暂时无法使用。请给我们发邮件。",
+      "wait": "提问过于频繁。请一分钟后重试。",
+      "limit": "今天的提问次数已用完。请给我们发邮件。"
+    }
+  },
   "siteHeader": {
     "sampleReport": "示例报告",
     "guides": "指南",
@@ -115,7 +143,6 @@
       "onYourSide": "我们站在您这一边",
       "onYourSideBody": "我们只测试您证明属于您的内容，并且只有您能打开报告。",
       "sampleReport": "报告示例",
-      "questions": "有问题？{email}",
       "signOut": "退出登录",
       "authorizedOnly": "仅进行经授权的评估",
       "notifications": "通知",

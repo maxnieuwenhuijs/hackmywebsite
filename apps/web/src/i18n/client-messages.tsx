@@ -4,7 +4,7 @@ import { getLocale } from "./server";
 import type { Messages } from "./translator";
 
 /** The namespaces of the root provider: what every page's client components need. */
-export const GLOBAL_CLIENT_NAMESPACES = ["languagePicker", "portal.shell", "portal.status", "portal.explainer"];
+export const GLOBAL_CLIENT_NAMESPACES = ["languagePicker", "chat", "portal.shell", "portal.status", "portal.explainer"];
 
 /** Only the given dotted namespaces of a message tree. */
 export function pickMessages(messages: Messages, namespaces: string[]): Messages {

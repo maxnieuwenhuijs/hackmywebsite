@@ -92,6 +92,34 @@
       "all": "Všechny právní dokumenty"
     }
   },
+  "chat": {
+    "title": "Otázky?",
+    "assistant": "AI asistent",
+    "intro": "Zeptejte se tady. Odpověď dostanete hned.",
+    "suggest": {
+      "price": "Kolik stojí test?",
+      "how": "Jak test probíhá?",
+      "domain": "Jak ověřím svou doménu?",
+      "allowed": "Které weby smím testovat?",
+      "report": "Jak otevřu svou zprávu?",
+      "refund": "Mohu dostat peníze zpět?",
+      "mine": "Jak je na tom můj test?"
+    },
+    "placeholder": "Napište svou otázku",
+    "send": "Odeslat",
+    "thinking": "Hledám odpověď",
+    "mail": "Napište nám e-mail",
+    "restart": "Nový chat",
+    "close": "Zavřít",
+    "notice": "AI se může mýlit. Nesdělujte hesla.",
+    "privacy": "Soukromí",
+    "unknown": "To nevím. Napište nám, odpoví vám člověk.",
+    "problem": {
+      "unavailable": "Chat teď nefunguje. Napište nám.",
+      "wait": "Příliš mnoho otázek najednou. Zkuste to za minutu.",
+      "limit": "Dnešní otázky jste vyčerpali. Napište nám."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Ukázková zpráva",
     "guides": "Návody",
@@ -115,7 +143,6 @@
       "onYourSide": "Stojíme na vaší straně",
       "onYourSideBody": "Testujeme jen to, o čem prokážete, že je vaše, a zprávu otevřete jen vy.",
       "sampleReport": "Jak vypadá zpráva",
-      "questions": "Otázky? {email}",
       "signOut": "Odhlásit se",
       "authorizedOnly": "Pouze autorizované testy",
       "notifications": "Upozornění",

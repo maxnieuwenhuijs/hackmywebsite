@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { forgetChat } from "@/components/chat/chat-events";
 import { Icon } from "@/components/icon";
 import { Logo } from "@/components/logo";
 import { logoutAction } from "@/app/actions/auth";
@@ -48,7 +49,7 @@ function SignOut({ dev, compact }: { dev: boolean; compact: boolean }) {
     );
   }
   return (
-    <form action={logoutAction} className={compact ? "" : "mt-3"}>
+    <form action={logoutAction} onSubmit={forgetChat} className={compact ? "" : "mt-3"}>
       {button}
     </form>
   );

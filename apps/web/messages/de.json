@@ -92,6 +92,34 @@
       "all": "Alle rechtlichen Dokumente"
     }
   },
+  "chat": {
+    "title": "Fragen?",
+    "assistant": "KI-Assistent",
+    "intro": "Fragen Sie hier. Die Antwort kommt sofort.",
+    "suggest": {
+      "price": "Was kostet ein Test?",
+      "how": "Wie läuft ein Test ab?",
+      "domain": "Wie bestätige ich meine Domain?",
+      "allowed": "Welche Websites darf ich testen?",
+      "report": "Wie öffne ich meinen Bericht?",
+      "refund": "Bekomme ich mein Geld zurück?",
+      "mine": "Wie läuft mein Test?"
+    },
+    "placeholder": "Ihre Frage",
+    "send": "Senden",
+    "thinking": "Ich sehe nach",
+    "mail": "E-Mail schreiben",
+    "restart": "Neuer Chat",
+    "close": "Schließen",
+    "notice": "KI kann Fehler machen. Teilen Sie keine Passwörter.",
+    "privacy": "Datenschutz",
+    "unknown": "Das weiß ich nicht. Schreiben Sie uns, es antwortet ein Mensch.",
+    "problem": {
+      "unavailable": "Der Chat funktioniert gerade nicht. Schreiben Sie uns.",
+      "wait": "Zu viele Fragen auf einmal. Versuchen Sie es in einer Minute erneut.",
+      "limit": "Ihre Fragen für heute sind aufgebraucht. Schreiben Sie uns."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Beispielbericht",
     "guides": "Ratgeber",
@@ -115,7 +143,6 @@
       "onYourSide": "Wir sind auf Ihrer Seite",
       "onYourSideBody": "Wir testen nur, was Ihnen nachweislich gehört, und nur Sie können den Bericht öffnen.",
       "sampleReport": "So sieht ein Bericht aus",
-      "questions": "Fragen? {email}",
       "signOut": "Abmelden",
       "authorizedOnly": "Nur autorisierte Prüfungen",
       "notifications": "Benachrichtigungen",

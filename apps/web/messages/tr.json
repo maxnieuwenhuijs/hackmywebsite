@@ -92,6 +92,34 @@
       "all": "Tüm yasal belgeler"
     }
   },
+  "chat": {
+    "title": "Sorunuz mu var?",
+    "assistant": "Yapay zekâ asistanı",
+    "intro": "Sorunuzu buraya yazın. Yanıt hemen gelir.",
+    "suggest": {
+      "price": "Bir testin ücreti ne kadar?",
+      "how": "Bir test nasıl ilerler?",
+      "domain": "Alan adımı nasıl doğrularım?",
+      "allowed": "Hangi siteleri test edebilirim?",
+      "report": "Raporumu nasıl açarım?",
+      "refund": "Paramı geri alabilir miyim?",
+      "mine": "Testim ne durumda?"
+    },
+    "placeholder": "Sorunuzu yazın",
+    "send": "Gönder",
+    "thinking": "Yanıtı arıyorum",
+    "mail": "Bize e-posta gönderin",
+    "restart": "Yeni sohbet",
+    "close": "Kapat",
+    "notice": "Yapay zekâ hata yapabilir. Parola paylaşmayın.",
+    "privacy": "Gizlilik",
+    "unknown": "Bunu bilmiyorum. Bize yazın, size bir insan yanıt verir.",
+    "problem": {
+      "unavailable": "Sohbet şu anda çalışmıyor. Bize yazın.",
+      "wait": "Bir anda çok fazla soru. Bir dakika sonra tekrar deneyin.",
+      "limit": "Bugünkü soru hakkınız doldu. Bize yazın."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Örnek rapor",
     "guides": "Rehberler",
@@ -115,7 +143,6 @@
       "onYourSide": "Sizin tarafınızdayız",
       "onYourSideBody": "Yalnızca size ait olduğunu kanıtladığınız siteleri test ederiz ve raporu yalnızca siz açabilirsiniz.",
       "sampleReport": "Bir rapor nasıl görünür",
-      "questions": "Sorularınız mı var? {email}",
       "signOut": "Çıkış yap",
       "authorizedOnly": "Yalnızca yetkili testler",
       "notifications": "Bildirimler",

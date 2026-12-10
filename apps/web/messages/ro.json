@@ -92,6 +92,34 @@
       "all": "Toate documentele juridice"
     }
   },
+  "chat": {
+    "title": "Întrebări?",
+    "assistant": "Asistent AI",
+    "intro": "Întrebați aici. Primiți răspunsul imediat.",
+    "suggest": {
+      "price": "Cât costă un test?",
+      "how": "Cum decurge un test?",
+      "domain": "Cum îmi verific domeniul?",
+      "allowed": "Ce site-uri am voie să testez?",
+      "report": "Cum îmi deschid raportul?",
+      "refund": "Îmi pot recupera banii?",
+      "mine": "Cum merge testul meu?"
+    },
+    "placeholder": "Scrieți întrebarea",
+    "send": "Trimiteți",
+    "thinking": "Caut răspunsul",
+    "mail": "Scrieți-ne un e-mail",
+    "restart": "Conversație nouă",
+    "close": "Închideți",
+    "notice": "AI poate greși. Nu dezvăluiți parole.",
+    "privacy": "Confidențialitate",
+    "unknown": "Nu știu acest lucru. Scrieți-ne și vă răspunde un om.",
+    "problem": {
+      "unavailable": "Chatul nu funcționează acum. Scrieți-ne.",
+      "wait": "Prea multe întrebări deodată. Încercați din nou peste un minut.",
+      "limit": "Ați folosit întrebările de astăzi. Scrieți-ne."
+    }
+  },
   "siteHeader": {
     "sampleReport": "Raport exemplu",
     "guides": "Ghiduri",
@@ -115,7 +143,6 @@
       "onYourSide": "Suntem de partea dvs.",
       "onYourSideBody": "Testăm doar ce dovediți că vă aparține și doar dvs. puteți deschide raportul.",
       "sampleReport": "Cum arată un raport",
-      "questions": "Întrebări? {email}",
       "signOut": "Deconectare",
       "authorizedOnly": "Doar evaluări autorizate",
       "notifications": "Notificări",
