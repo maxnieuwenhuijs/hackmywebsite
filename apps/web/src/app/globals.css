@@ -66,6 +66,13 @@
   }
 }
 
+/* Code in a guide: a record, a command or a tag that has to be copied exactly. The site's own
+   "mono" face is Fira Sans, which is not fixed-width, so columns in a code block would not line up. */
+@utility font-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-feature-settings: normal;
+}
+
 /* A block that answers the pointer: it rises a hair and casts a soft shadow. Only where a real
    pointer hovers, and without the rise for people who asked for less motion. */
 @utility card-lift {

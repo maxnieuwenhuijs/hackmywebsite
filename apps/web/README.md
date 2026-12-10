@@ -272,6 +272,8 @@ No admin page shows report content or swarm notes. A run file shows how many fin
 ## Public pages
 
 - `/` (with the pricing section, `/pricing` redirects to it) and `/sample-report`
+- `/guides` and `/guides/<slug>`: tutorials, explainers and use cases for site owners, one page each, all linked from the homepage. The list is `src/lib/guides.ts` (address, kind, icon, dates, code samples, related guides); the words are in `messages/en.json` under `guides.items.<key>`. To add a guide, add an entry to the list and its text to `en.json`: the page, the homepage section, the guides page and the sitemap pick it up, and `tests/unit/guides.test.mjs` says what is missing. Prices, periods and run times are placeholders filled in from the code (`guideValues` in `src/lib/guide-content.ts`), never written out. Each guide has a canonical address, Open Graph data and structured data (article, breadcrumbs, questions, and how-to steps for a tutorial).
+- `/sitemap.xml` (`src/app/sitemap.ts`): the homepage, the sample report, the guides and `/abuse`. `public/robots.txt` names it. Nothing of the portal is listed.
 - `/abuse`: who to contact about scan traffic, what to send and what happens next. It lists the active egress ranges. A documentation range such as the seeded demo pool is never listed.
 - `/.well-known/security.txt`: the contact from `ABUSE_EMAIL` and `ABUSE_PHONE`, with `/abuse` as the policy.
 - `/delivery/<token>`: the delivery page.

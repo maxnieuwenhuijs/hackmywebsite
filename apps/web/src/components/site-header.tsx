@@ -16,6 +16,9 @@ export async function SiteHeader() {
           <Link className="hidden text-slate-500 hover:text-slate-900 sm:block" href="/sample-report">
             {t("sampleReport")}
           </Link>
+          <Link className="hidden text-slate-500 hover:text-slate-900 md:block" href="/guides">
+            {t("guides")}
+          </Link>
           <a className="hidden text-slate-500 hover:text-slate-900 sm:block" href="/#pricing">
             {t("pricing")}
           </a>

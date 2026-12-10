@@ -126,3 +126,33 @@ Amounts and dates arrive already formatted for the locale; do not write a curren
 | `tax.none.*` | 1 |
 | `tax.reverseCharge.*` | 1 |
 | `tax.vat.*` | 1 |
+
+# New keys of the guides (10 December 2026)
+
+The guides under `/guides` are written in English only. `guides.*` is in `en.json` and in no other
+locale file, so every other language shows the guides in English (the fallback) until they are
+translated. To translate a guide, copy its `guides.items.<key>` from `en.json` into the locale file and
+translate it whole; `messages/README.md` ("Guides") explains the two marks and the placeholders.
+
+| Group | Keys |
+|---|---|
+| `guides.*` without `items` (the guides page and the labels of a guide page) | 23 |
+| `guides.items.firstTest.*` | 47 |
+| `guides.items.verifyDomain.*` | 58 |
+| `guides.items.prepareSite.*` | 44 |
+| `guides.items.readReport.*` | 55 |
+| `guides.items.whyTest.*` | 57 |
+| `guides.items.choosePackage.*` | 75 |
+| `guides.items.aiPentest.*` | 52 |
+| `guides.items.onlineShop.*` | 52 |
+| `guides.items.saas.*` | 46 |
+| `guides.items.agencyClients.*` | 44 |
+| `guides.items.beforeLaunch.*` | 45 |
+
+Translated in every locale file already, because they show on pages that were translated before:
+`siteHeader.guides`, `footer.guides` and `home.guides.*` (the title, the text, the link and the three
+group headings of the homepage section). The titles and one-line summaries of the guides in that
+section come from `guides.items.<key>` and stay English until the guide is translated.
+
+Search engines read the English text: an address carries no language (`src/i18n/config.ts`), and a
+crawler sends no language preference.

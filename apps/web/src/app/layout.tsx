@@ -7,6 +7,7 @@ import { messagesFor } from "@/i18n/messages";
 import { GLOBAL_CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
 import { getLocale, getT } from "@/i18n/server";
 import { COMPANY as COMPANY_DETAILS } from "@/lib/company";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { Logo } from "@/components/logo";
 
 // The company behind the site, shown in the footer. Only the company itself is Nerd B.V.; the email address is the
@@ -26,12 +27,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("title"),
     description: t("description"),
-    metadataBase: new URL("https://hackmywebsite.ai"),
+    metadataBase: new URL(SITE_URL),
     openGraph: {
       title: t("title"),
       description: t("ogDescription"),
-      url: "https://hackmywebsite.ai",
-      siteName: "hackmywebsite.ai",
+      url: SITE_URL,
+      siteName: SITE_NAME,
       type: "website",
     },
   };
@@ -66,9 +67,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <p>
               {t("tagline")}
             </p>
-            <div className="flex gap-5">
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
               <Link className="hover:text-slate-900" href="/pricing">
                 {t("pricing")}
+              </Link>
+              <Link className="hover:text-slate-900" href="/guides">
+                {t("guides")}
               </Link>
               <Link className="hover:text-slate-900" href="/start">
                 {t("start")}

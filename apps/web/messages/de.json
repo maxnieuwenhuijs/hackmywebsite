@@ -56,6 +56,7 @@
   "footer": {
     "tagline": "Nur autorisierte Prüfungen. Das Eigentum wird vor dem Start eines Laufs geprüft.",
     "pricing": "Preise",
+    "guides": "Ratgeber",
     "start": "Starten",
     "signIn": "Anmelden",
     "reportAbuse": "Missbrauch melden",
@@ -71,6 +72,7 @@
   },
   "siteHeader": {
     "sampleReport": "Beispielbericht",
+    "guides": "Ratgeber",
     "pricing": "Preise",
     "signIn": "Anmelden",
     "start": "Starten"
@@ -1393,6 +1395,16 @@
       "text": "Sie haben gesehen, wie ein Test abläuft. Starten Sie Ihren in wenigen Minuten.",
       "start": "Jetzt starten",
       "prices": "Preise ansehen"
+    },
+    "guides": {
+      "title": "Ratgeber und Anwendungsfälle.",
+      "text": "Wie Sie einen Test starten, was er Ihnen als Inhaber bringt und wie er für Ihre Art von Website aussieht.",
+      "all": "Alle Ratgeber",
+      "kinds": {
+        "tutorial": "So nutzen Sie es",
+        "explainer": "Warum und welcher",
+        "useCase": "Anwendungsfälle"
+      }
     }
   },
   "scrollFilm": {
