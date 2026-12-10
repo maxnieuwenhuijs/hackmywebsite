@@ -759,7 +759,7 @@ Proof: `src/lib/worker-service.ts` > `heartbeatRun`, `uploadReportBundle`, `comp
 Status: works.
 
 ### R31. My firewall blocks unknown scanners. Which addresses do I allowlist?
-The public abuse page lists them under "Our scanner addresses". The first step of a new test says "Our scans originate from <range>" under "Where the scan comes from", the run page names the run's own range and address under "Where the scan comes from", and the "Your assessment started" mail repeats it. While no range is in service the customer reads "The address range our scans come from is published on the abuse page before the first production assessment starts. Until then there is nothing to allowlist."
+The public abuse page lists them under "Our scanner addresses". The first step of a new test shows them under "Where the scan comes from": the name in DNS, such as scan01.hackmywebsite.ai, with the number under it and "Allowlist this address at your firewall or WAF." The run page shows the run's own address the same way, and the "Your assessment started" mail repeats it. While no range is in service the customer reads "The address range our scans come from is published on the abuse page before the first production assessment starts. Until then there is nothing to allowlist."
 
 Proof: `src/app/(portal)/assessments/allowlist-note.tsx` > `AllowlistNote`; `src/app/abuse/page.tsx` > `publishedRanges`. Test: `tests/api/runs-pages.test.mjs` > "the customer is told which range to allowlist, and a documentation range is never shown as ours".
 

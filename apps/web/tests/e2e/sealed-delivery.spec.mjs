@@ -392,6 +392,8 @@ test.describe("run page", () => {
     await expect(card.getByText("5 of 5 downloads left", { exact: false })).toBeVisible();
     await expect(card.getByText("Open it with the link in the email", { exact: false })).toBeVisible();
     await expect(card.getByTestId("bundle-sha256")).toHaveText(report.bundle.sha256);
+    // How it is sealed is behind a toggle.
+    await card.locator("details > summary").last().click();
     await expect(card.getByText(report.key.keyId)).toBeVisible();
 
     // A new code: mailed, and the card offers the same link the mail carries, derived, not stored.

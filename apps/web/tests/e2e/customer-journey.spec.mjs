@@ -715,6 +715,8 @@ test.describe("customer journey", () => {
     await expect(card.getByText(/^The code was mailed to \S+@e2e\.test\.$/), "the card says where the code went, with the address masked").toBeVisible();
     await expect(card).not.toContainText(customer.email);
     await expect(card.getByTestId("bundle-sha256")).toHaveText(sealed.sha256);
+    // How it is sealed is behind a toggle.
+    await card.locator("details > summary").last().click();
     await expect(card.getByText(state.keyId)).toBeVisible();
     await expect(card.getByRole("button", { name: "Email me a new code" })).toBeVisible();
     await expect(card, "the code itself is never shown").not.toContainText(delivery.code);
