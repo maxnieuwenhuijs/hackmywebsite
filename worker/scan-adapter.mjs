@@ -6,6 +6,8 @@
 //
 //   run      the claimed run: { id, host, url, tier, mode, aggressive, premium,
 //            requestedModel, customerBudgetCents, internalCapCents, ... }
+//            `premium` and `requestedModel` choose the model of THIS run: a normal run goes to
+//            Orca Flash, a premium/Ultra run to Orca Ultra (see chooseRunModel() below).
 //   signal   the worker's AbortSignal. A stop order or a lost run aborts it: the scan is
 //            stopped (the whole process tree) and nothing more is reported for it.
 //   state    the worker's mutable state object. `state.wrapUp` is set when the portal says
@@ -23,6 +25,10 @@
 //            process.env (tests inject `loadRunner` instead). DSH_PRICING_FILE and DSH_HOME
 //            may be absolute or relative to the repository root; the first load wins for
 //            the life of the worker process.
+//   orcaApiKey
+//            test injection point only: a function returning the ORCAROUTER_API_KEY value.
+//            Default: orcaApiKey() from dsh-runtime.mjs, which reads the environment and
+//            ~/.dsh/.credentials.yaml. Tests that do not want a real key pass () => ''.
 //
 // Returns (never throws; on any error status is 'ERROR' and error says what happened):
 //
@@ -32,7 +38,10 @@
 //     coverage,            // { routesProbed, routes, injectionTests, nucleiRun, complete }
 //     internalCostCents,   // real metered cost in EUR cents: round(spentUsd * fx * 100)
 //     tokens,              // { input, output, cacheRead } of the whole scan
-//     model, provider,     // HMW_SCAN_MODEL / HMW_SCAN_PROVIDER, defaults deepseek-flash / deepseek
+//     model, provider,     // the model chosen for THIS run and reported to the portal: Orca
+//                          // Flash for a normal run, Orca Ultra for a premium run, or the
+//                          // HMW_SCAN_MODEL / HMW_SCAN_PROVIDER fallback when no OrcaRouter
+//                          // key is configured (deepseek-flash / deepseek by default)
 //     scanDir,             // <repo>/scans/<run.id>: the runner's scan.json / findings.json
 //     status,              // the runner's final status: COMPLETE, GOAL_NOT_MET,
 //                          // BUDGET_EXHAUSTED, ERROR (or CANCELLED before a scan started)
@@ -50,8 +59,10 @@
 // (the run's EUR internal cap divided by the FX rate) and records the findings and coverage
 // the scan reported. Coverage is only `complete` when the runner's own goal check says the
 // goal was met: a BUDGET_EXHAUSTED, ERROR or GOAL_NOT_MET run is never complete.
+import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { orcaApiKey as defaultOrcaApiKey } from '../dsh-runtime.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const SCANS_DIR = path.join(REPO_ROOT, 'scans');
@@ -60,6 +71,17 @@ const SCANS_DIR = path.join(REPO_ROOT, 'scans');
 const DEFAULT_USD_EUR_RATE = 0.92;
 const DEFAULT_MODEL = 'deepseek-flash';
 const DEFAULT_PROVIDER = 'deepseek';
+
+// The production models of a scan run. The adapter switches DSH's agent-default-model per run
+// with a --patch layer and switches the runner's cost meter with the matching pricing file.
+// HMW_SCAN_MODEL / HMW_SCAN_PROVIDER are only the fallback when no OrcaRouter key is configured.
+const FLASH_MODEL = 'orca/orcacyber-flash-1.0';
+const ULTRA_MODEL = 'orca/orcacyber-ultra-1.0';
+const ORCA_PROVIDER = 'orca';
+const FLASH_PATCH = path.join(REPO_ROOT, 'worker', 'model-orca-flash.patch.yml');
+const ULTRA_PATCH = path.join(REPO_ROOT, 'worker', 'model-orca-ultra.patch.yml');
+const FLASH_PRICING = path.join(REPO_ROOT, 'pricing.orca-flash.json');
+const ULTRA_PRICING = path.join(REPO_ROOT, 'pricing.orca-ultra.json');
 
 // How soon a stop order (signal abort) or the portal's budget news (state.wrapUp) reaches
 // stopScan. The runner kills the whole process tree itself.
@@ -91,6 +113,115 @@ function messageOf(error) {
 function envText(env, key, fallback) {
   const value = env && env[key] !== undefined && env[key] !== null ? String(env[key]).trim() : '';
   return value || fallback;
+}
+
+/**
+ * Is an OrcaRouter key configured? Asked through dsh-runtime's orcaApiKey() (environment, then
+ * ~/.dsh/.credentials.yaml) so the adapter never reads a credential file itself. `resolver` is
+ * the test injection point; a throwing resolver counts as "no key".
+ */
+function hasOrcaKey(resolver) {
+  const read = typeof resolver === 'function' ? resolver : defaultOrcaApiKey;
+  try {
+    return Boolean(String(read() || '').trim());
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Choose the model of THIS run from the claim the portal handed over. One run = one model.
+ *
+ *   requestedModel contains "ultra", or premium === true without a model -> Orca Ultra
+ *   else an OrcaRouter key is configured                             -> Orca Flash
+ *   else (no Orca key)                        -> the HMW_SCAN_MODEL / HMW_SCAN_PROVIDER fallback
+ *
+ * The chosen patch layer sets DSH's agent-default-model; the pricing file matches the model, so
+ * the cost meter is right for this run alone. Returns the model/provider to report, the absolute
+ * patch path (null for the fallback), the absolute pricing path (null restores the default), and
+ * an optional warning to log. Fails open: every problem is a warning, never a throw.
+ */
+function chooseRunModel(run, env, resolver) {
+  const requested = String(run?.requestedModel || '').trim();
+  const fallbackModel = envText(env, 'HMW_SCAN_MODEL', DEFAULT_MODEL);
+  const fallbackProvider = envText(env, 'HMW_SCAN_PROVIDER', DEFAULT_PROVIDER);
+  const hasKey = hasOrcaKey(resolver);
+  // The portal only sets requestedModel for Elite runs (today the one premium id is Ultra), but
+  // the claim is the authority: any id that says ultra is an Ultra run, and premium without a
+  // model is Elite too.
+  const wantsUltra = /ultra/i.test(requested) || (run?.premium === true && !requested);
+
+  if (wantsUltra) {
+    return {
+      model: requested || ULTRA_MODEL,
+      provider: ORCA_PROVIDER,
+      patch: ULTRA_PATCH,
+      pricing: ULTRA_PRICING,
+      warning: hasKey
+        ? null
+        : 'the OrcaRouter key is not configured; the Elite/Ultra scan cannot start until it is',
+    };
+  }
+  if (hasKey) {
+    // An orca/* id the worker has no dedicated overlay for keeps its declared model in the
+    // report and runs on the Flash overlay + Flash prices (the safe OrcaRouter default).
+    const orcaRequested = /^orca\//i.test(requested) ? requested : '';
+    return {
+      model: orcaRequested || FLASH_MODEL,
+      provider: ORCA_PROVIDER,
+      patch: FLASH_PATCH,
+      pricing: FLASH_PRICING,
+      warning: null,
+    };
+  }
+  return {
+    model: fallbackModel,
+    provider: fallbackProvider,
+    patch: null,
+    pricing: null,
+    warning: `the OrcaRouter key is not configured; falling back to the default model ${fallbackModel} (${fallbackProvider})`,
+  };
+}
+
+/**
+ * Apply the run's model choice to the process that is about to scan:
+ *   - process.env.DSH_EXTRA_PATCHES: the absolute --patch path (dsh-runtime.dshLaunch() reads it
+ *     when it builds the command line, per spawn), empty on the fallback so a previous Elite run
+ *     cannot leak its overlay into this one;
+ *   - runner.setPricingFile(): the matching price table, so the cost meter is per run.
+ * Runs BEFORE startScan; the runner is already imported by then, so setPricingFile() switches the
+ * live module value (runner.mjs still reads the default file at import, then this run switches it).
+ * Fails open: a missing patch file or a bad pricing file is logged, not thrown.
+ */
+function applyRunModel(choice, runner, runId, log) {
+  process.env.DSH_EXTRA_PATCHES = choice.patch || '';
+  if (choice.patch) {
+    let present = true;
+    try {
+      present = fs.statSync(choice.patch).isFile();
+    } catch {
+      present = false;
+    }
+    if (present) log(`scan adapter: DSH_EXTRA_PATCHES=${choice.patch}`, { run: runId, model: choice.model });
+    else log(`scan adapter: the patch file for ${choice.model} is missing: ${choice.patch}`, { run: runId, model: choice.model });
+  } else {
+    log('scan adapter: no DSH patch layer; the scan uses the profile default', { run: runId, model: choice.model });
+  }
+  if (typeof runner?.setPricingFile === 'function') {
+    try {
+      const pricing = choice.pricing ? runner.setPricingFile(choice.pricing) : runner.setPricingFile();
+      log('scan adapter: cost meter pricing file set', {
+        run: runId,
+        pricing: choice.pricing || '(default)',
+        pricingModel: pricing && typeof pricing.model === 'string' ? pricing.model : null,
+      });
+    } catch (error) {
+      log(`scan adapter: switching the cost meter pricing file failed: ${messageOf(error)}`, {
+        run: runId,
+        pricing: choice.pricing || '(default)',
+      });
+    }
+  }
 }
 
 function positive(value, fallback) {
@@ -239,17 +370,20 @@ async function defaultLoadRunner(env) {
  * progress/notes, then into the result the worker completes the run with.
  *
  * `loadRunner` is an injection point for the test suite: a function (sync or async) that
- * returns the runner-like object { startScan, stopScan, readScan, readFindings, bus }. The
- * default loads ../runner.mjs after applying `env`. Tests pass a fake and never start DSH.
+ * returns the runner-like object { startScan, stopScan, readScan, readFindings, bus, setPricingFile }.
+ * The default loads ../runner.mjs after applying `env`. Tests pass a fake and never start DSH.
+ * `orcaApiKey` is the matching injection point for the OrcaRouter key (see the contract above).
  */
 export async function runSwarmScan(options = {}) {
   const input = options && typeof options === 'object' ? options : {};
   const env = input.env && typeof input.env === 'object' ? input.env : {};
-  const model = envText(env, 'HMW_SCAN_MODEL', DEFAULT_MODEL);
-  const provider = envText(env, 'HMW_SCAN_PROVIDER', DEFAULT_PROVIDER);
+  // The model is chosen per claimed run, before anything is started, and reported back: the
+  // portal turns result.model / result.provider into what the customer sees and pays for.
+  const choice = chooseRunModel(input.run, env, input.orcaApiKey);
+  const { model, provider } = choice;
   const scanDir = scanDirFor(input.run?.id);
   try {
-    return await runSwarmScanOnce({ ...input, env, model, provider, scanDir });
+    return await runSwarmScanOnce({ ...input, env, model, provider, modelChoice: choice, scanDir });
   } catch (error) {
     const message = `scan adapter: ${messageOf(error)}`;
     try { input.log?.(message, { run: input.run?.id ?? null }); } catch {}
@@ -259,7 +393,7 @@ export async function runSwarmScan(options = {}) {
 
 async function runSwarmScanOnce({
   run, signal, state = {}, note: noteFn, report: reportFn, log: logFn,
-  env, model, provider, scanDir, loadRunner,
+  env, model, provider, modelChoice, scanDir, loadRunner,
 }) {
   const note = typeof noteFn === 'function' ? noteFn : noop;
   const report = typeof reportFn === 'function' ? reportFn : noop;
@@ -310,6 +444,13 @@ async function runSwarmScanOnce({
     return { ...base, error: message };
   }
   const bus = runner.bus;
+
+  // Switch DSH's model (--patch overlay) and the cost meter (pricing file) to THIS run's model
+  // before startScan: dshLaunch() reads DSH_EXTRA_PATCHES when it builds the command line, and
+  // the runner's import-time pricing default is replaced by setPricingFile(). Fails open: a
+  // missing patch or a bad pricing file is logged and the scan still runs on the default.
+  if (modelChoice?.warning) safeLog(`scan adapter: ${modelChoice.warning}`, { run: runId, model, provider });
+  if (modelChoice) applyRunModel(modelChoice, runner, runId, safeLog);
 
   let scanState = null;
   let lastFindings = [];
@@ -483,6 +624,7 @@ async function runSwarmScanOnce({
 
   safeLog('scan adapter: starting the scan', {
     run: runId, url, mode, aggressive, capCents, budgetUsd: Math.round(budgetUsd * 100) / 100, fx,
+    model, provider,
   });
 
   let initial = null;

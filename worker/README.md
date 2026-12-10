@@ -12,10 +12,40 @@
 | `HMW_SCAN_ENGINE` | `agent` (default: one DSH agent via `runner.mjs`) or `swarm` (ten lanes plus the in-run Overseer via `swarm.mjs`) |
 | `HMW_REPORT_LANG` | report language when the run carries none (default `en`) |
 | `DSH_HOME` | the DSH home with the profiles and `.credentials.yaml` (default `%USERPROFILE%\.dsh`) |
-| `DSH_PRICING_FILE` | the pricing file that matches the model actually used (for a DeepSeek run: `pricing.deepseek.json`) |
-| `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` | what the portal is told the run used (default `deepseek-flash` / `deepseek`) |
+| `ORCAROUTER_API_KEY` | the OrcaRouter key; normally stored in `~/.dsh/.credentials.yaml`, not exported. It is what enables the Orca models below |
+| `DSH_PRICING_FILE` | the **fallback** pricing file, used only when no OrcaRouter key is configured (for a DeepSeek run: `pricing.deepseek.json`). The worker switches the cost meter per run for Orca runs |
+| `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` | the **fallback** model/provider reported when no OrcaRouter key is configured (default `deepseek-flash` / `deepseek`); ignored for Orca runs |
 | `AI_USD_EUR_RATE` | EUR per USD, for the cap → budget conversion (default 0.92) |
 | `HMW_SCAN_MAX_MS` | safety ceiling for one scan (default 6 hours) |
+
+## The model of a run: Flash or Ultra
+
+The portal puts the customer's choice in the claim (`run.premium`, `run.requestedModel`), and the
+worker runs each claimed run on that model. The portal gives a worker one active run at a time, so
+the adapter switches the model per run inside the one worker process:
+
+| Claim | DSH model | Patch layer | Pricing file |
+|---|---|---|---|
+| normal run, OrcaRouter key present | `orca/orcacyber-flash-1.0` (Orca Flash) | `worker/model-orca-flash.patch.yml` | `pricing.orca-flash.json` |
+| Elite run: `run.premium === true` or `run.requestedModel` contains `ultra` | `orca/orcacyber-ultra-1.0` (Orca Ultra) | `worker/model-orca-ultra.patch.yml` | `pricing.orca-ultra.json` |
+| no OrcaRouter key configured (fallback) | `HMW_SCAN_MODEL` (default `deepseek-flash`) | none | `DSH_PRICING_FILE` |
+
+How the switch is applied, before every `startScan`:
+
+- **DSH model:** the adapter sets `process.env.DSH_EXTRA_PATCHES` to the absolute path of the
+  chosen overlay (empty string for the fallback, so a previous Elite run cannot leak its overlay
+  into the next one). `dsh-runtime.mjs` reads that variable at launch time and appends
+  `--patch <path>` per entry, on Windows and Linux. The two overlays define the OrcaRouter
+  provider (`apiKeyEnv: ORCAROUTER_API_KEY`, `https://api.orcarouter.ai/v1`) and
+  `agent-default-model`: Flash with `reasoningEffort: high`, Ultra without it (Ultra does not
+  support `reasoningEffort` and DSH would refuse the run). The host no longer needs an Orca
+  profile installed for this: the overlay is layered over the host's headless profile.
+- **Cost meter:** the adapter calls `runner.setPricingFile(<repo>/pricing.orca-*.json)` so the
+  metered cost belongs to the model of this run, and `runner.setPricingFile()` (no argument) on
+  the fallback to restore `DSH_PRICING_FILE`.
+- **Report:** the chosen model and provider are in the result and in every progress report, which
+  is what the portal shows and costs the run with. Proof that a worker is on Orca is its key in
+  `~/.dsh/.credentials.yaml`; `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` are only the fallback.
 
 The adapter (`scan-adapter.mjs`) converts the run's EUR internal cap into the engine's USD budget
 (`cap / 100 / AI_USD_EUR_RATE`), streams the engine's bus into progress and notes, stops the whole
@@ -29,10 +59,12 @@ the run as `INCONCLUSIVE` for staff review and no report leaves the worker; `--f
 the adapter points it at the run's own log. Commands the agents run that do not go through `probe.mjs`
 (Chrome, nuclei) are not in that log yet.
 
-Requirements for a real run: DSH installed, a model key in `~/.dsh/.credentials.yaml` (DeepSeek works
-today; OrcaRouter for the production model), an authorized target, and the egress tunnel or the local
-`HMW_EGRESS_IP` override. A premium run is logged but still runs on the default model until the Orca
-profile is configured.
+Requirements for a real run: DSH installed, a model key in `~/.dsh/.credentials.yaml` (the
+OrcaRouter key for the production models, or the DeepSeek key for the fallback), an authorized
+target, and the egress tunnel or the local `HMW_EGRESS_IP` override. A premium (Elite) run is
+logged and runs on Orca Ultra; a normal run on a host with the OrcaRouter key runs on Orca Flash;
+with neither key-configuration the run falls back to `HMW_SCAN_MODEL` (DeepSeek) with a warning in
+the worker log. The customer's choice is per run, not a host setting.
 
 ## What it does
 

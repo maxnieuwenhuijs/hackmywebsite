@@ -11,8 +11,59 @@ const ROOT = path.resolve(HERE, '..');
 const DSH_HOME = path.join(ROOT, '.dsh-home');
 const SCANS = path.join(HERE, 'scans');
 
-const PRICING = JSON.parse(fs.readFileSync(dshPricingFile(), 'utf8'));
-const R = PRICING.ratesPerMillion;
+/** Read and validate one pricing file: `model` names it, `ratesPerMillion` prices every bucket. */
+function readPricing(file) {
+  const target = String(file || '');
+  let raw;
+  try {
+    raw = fs.readFileSync(target, 'utf8');
+  } catch (error) {
+    throw new Error(`pricing file ${target || '(none)'} cannot be read: ${error && error.message ? error.message : error}`);
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    throw new Error(`pricing file ${target} is not valid JSON: ${error && error.message ? error.message : error}`);
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error(`pricing file ${target} must contain a JSON object`);
+  }
+  if (typeof parsed.model !== 'string' || !parsed.model.trim()) {
+    throw new Error(`pricing file ${target} has no "model"`);
+  }
+  if (!parsed.ratesPerMillion || typeof parsed.ratesPerMillion !== 'object') {
+    throw new Error(`pricing file ${target} has no "ratesPerMillion" object`);
+  }
+  for (const bucket of ['input', 'output', 'cacheRead']) {
+    const rate = Number(parsed.ratesPerMillion[bucket]);
+    if (!Number.isFinite(rate) || rate < 0) {
+      throw new Error(`pricing file ${target} has no valid "ratesPerMillion.${bucket}"`);
+    }
+  }
+  return parsed;
+}
+
+// The cost meter's rates. One worker process can run several models one after another (a normal
+// run on Orca Flash, a premium run on Orca Ultra), so this is a mutable module value: the worker
+// calls setPricingFile() before it starts the scan of each run.
+let PRICING = readPricing(dshPricingFile());
+let R = PRICING.ratesPerMillion;
+
+/**
+ * Switch the cost meter to another pricing file (absolute, or relative to the current directory).
+ * Without an argument (undefined/null/'') restore the default from dshPricingFile(), i.e.
+ * DSH_PRICING_FILE or the platform default. Throws a clear error on a missing or invalid file.
+ * Returns the price table that is now in use.
+ */
+export function setPricingFile(file) {
+  const restore = file === undefined || file === null || String(file).trim() === '';
+  const target = restore ? dshPricingFile() : path.resolve(String(file));
+  PRICING = readPricing(target);
+  R = PRICING.ratesPerMillion;
+  return PRICING;
+}
+
 // extra allowance for the post-budget debrief pass (it makes no new probes)
 const DEBRIEF_USD = 0.08;
 // A run that finishes on its own keeps going while budget remains, up to this many phases.

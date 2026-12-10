@@ -1,26 +1,28 @@
 #!/usr/bin/env bash
-# Switch this worker host from the DeepSeek default to OrcaRouter (the production scan model).
+# Store the OrcaRouter key for this worker host.
+#
+# That is all a worker needs to run Orca: the worker chooses the model per claimed run
+# (Elite/premium -> Orca Ultra, normal -> Orca Flash) and passes the matching DSH patch overlay
+# itself (worker/model-orca-*.patch.yml via `dsh --patch`), so no Orca profile has to be
+# installed up front and HMW_SCAN_MODEL/HMW_SCAN_PROVIDER only stay as the fallback default.
 #
 # Run it on the worker host as the worker user (no sudo):
 #
 #   ORCAROUTER_API_KEY='sk-...' bash scripts/worker-set-orca.sh
-#   ORCAROUTER_API_KEY='sk-...' bash scripts/worker-set-orca.sh --model orca/orcacyber-ultra-1.0 --pricing pricing.orca-ultra.json
+#   bash scripts/worker-set-orca.sh --key-file /run/secrets/orcarouter
 #
 # What it does:
-#   1. stores ORCAROUTER_API_KEY in ~/.dsh/.credentials.yaml (mode 600), replacing an old value;
-#   2. installs docs/deepseek/headless-orca.cordis.patch.yml as the headless DSH profile (backup first),
-#      switching the default model when --model asks for Ultra;
-#   3. points ~/hmw-worker.env at the Orca pricing file, model and provider;
-#   4. runs the DSH smoke test (skip with --no-smoke) and restarts the tmux worker if it runs.
+#   1. stores ORCAROUTER_API_KEY in $DSH_HOME/.credentials.yaml (mode 600), replacing an old value;
+#   2. copies it to /var/lib/hmw/.dsh/.credentials.yaml when that home exists (systemd unit);
+#   3. optionally runs the DSH smoke test (skip with --no-smoke) and restarts the tmux worker.
 #
-# The key never leaves the host: it is read from the environment or from --key-file.
+# The legacy flags --model / --pricing are accepted and ignored: the model and the pricing file
+# are chosen per run from the claim. The key never leaves the host: it is read from the
+# environment or from --key-file.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-HMW_ENV="${HMW_ENV:-$HOME/hmw-worker.env}"
 DSH_HOME_DIR="${DSH_HOME:-$HOME/.dsh}"
-MODEL="orca/orcacyber-flash-1.0"
-PRICING="pricing.orca-flash.json"
 KEY="${ORCAROUTER_API_KEY:-}"
 KEY_FILE=""
 SMOKE=1
@@ -28,12 +30,16 @@ RESTART=1
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --model) MODEL="$2"; shift 2 ;;
-    --pricing) PRICING="$2"; shift 2 ;;
+    --model|--pricing)
+      echo "note: $1 is ignored; the worker chooses the model per run (Elite -> Orca Ultra, normal -> Orca Flash)" >&2
+      shift
+      if [ $# -gt 0 ]; then shift; fi
+      ;;
     --key-file) KEY_FILE="$2"; shift 2 ;;
     --no-smoke) SMOKE=0; shift ;;
+    --smoke) SMOKE=1; shift ;;
     --no-restart) RESTART=0; shift ;;
-    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,21p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -44,9 +50,7 @@ if [ -z "$KEY" ] && [ -t 0 ]; then
 fi
 [ -n "$KEY" ] || { echo "error: set ORCAROUTER_API_KEY, pass --key-file, or type it at the prompt" >&2; exit 1; }
 case "$KEY" in *[!A-Za-z0-9._-]*) echo "error: the key looks malformed" >&2; exit 1 ;; esac
-[ -f "$HMW_ENV" ] || { echo "error: $HMW_ENV not found (is the worker registered?)" >&2; exit 1; }
-[ -f "$REPO_ROOT/docs/deepseek/headless-orca.cordis.patch.yml" ] || { echo "error: Orca profile missing in the checkout" >&2; exit 1; }
-[ -f "$REPO_ROOT/$PRICING" ] || { echo "error: $REPO_ROOT/$PRICING not found" >&2; exit 1; }
+[ -f "$REPO_ROOT/worker/scan-adapter.mjs" ] || { echo "error: this is not a worker checkout of the repository" >&2; exit 1; }
 
 echo "==> credentials"
 mkdir -p "$DSH_HOME_DIR"
@@ -58,50 +62,22 @@ else
   printf 'ORCAROUTER_API_KEY: %s\n' "$KEY" >> "$DSH_HOME_DIR/.credentials.yaml"
 fi
 echo "stored in $DSH_HOME_DIR/.credentials.yaml (mode $(stat -c '%a' "$DSH_HOME_DIR/.credentials.yaml"))"
+
 # The systemd unit may use another DSH home (/var/lib/hmw/.dsh); keep it in step when it exists.
 if [ -d /var/lib/hmw/.dsh ] && [ -w /var/lib/hmw/.dsh ]; then
   install -m 600 "$DSH_HOME_DIR/.credentials.yaml" /var/lib/hmw/.dsh/.credentials.yaml
   echo "also copied to /var/lib/hmw/.dsh/.credentials.yaml"
 fi
 
-echo "==> headless profile"
-PROFILE="$DSH_HOME_DIR/profiles/headless/cordis.patch.yml"
-mkdir -p "$DSH_HOME_DIR/profiles/headless"
-cp -a "$PROFILE" "$PROFILE.backup-$(date -u +%Y%m%dT%H%M%SZ)" 2>/dev/null || true
-cp "$REPO_ROOT/docs/deepseek/headless-orca.cordis.patch.yml" "$PROFILE"
-case "$MODEL" in
-  *ultra*)
-    sed -i 's#model: orca/orcacyber-flash-1.0#model: orca/orcacyber-ultra-1.0#' "$PROFILE"
-    sed -i '/reasoningEffort: high/d' "$PROFILE"
-    echo "profile set to $MODEL (reasoningEffort removed)"
-    ;;
-  *)
-    echo "profile set to $MODEL"
-    ;;
-esac
+echo "==> model selection"
+echo "the worker now picks the model per run from the claim; no profile or env change is needed."
+echo "HMW_SCAN_MODEL/HMW_SCAN_PROVIDER (if set in a worker env file) are only the DeepSeek fallback."
 
-echo "==> worker environment"
-for envfile in "$HMW_ENV" /etc/hmw/worker.env; do
-  [ -f "$envfile" ] || continue
-  [ -w "$envfile" ] || { echo "skip $envfile (not writable)"; continue; }
-  sed -i -E \
-    -e "s#^DSH_PRICING_FILE=.*#DSH_PRICING_FILE=$REPO_ROOT/$PRICING#" \
-    -e "s#^HMW_SCAN_MODEL=.*#HMW_SCAN_MODEL=$MODEL#" \
-    -e "s#^HMW_SCAN_PROVIDER=.*#HMW_SCAN_PROVIDER=orca#" "$envfile"
-  grep -q '^DSH_LLM_PROVIDER=' "$envfile" || echo 'DSH_LLM_PROVIDER=orca' >> "$envfile"
-  echo "updated $envfile"
-  grep -E '^(DSH_PRICING_FILE|HMW_SCAN_MODEL|HMW_SCAN_PROVIDER|DSH_LLM_PROVIDER)=' "$envfile"
-done
-# The systemd unit has its own headless profile in its DSH home.
-if [ -d /var/lib/hmw/.dsh/profiles/headless ] && [ -w /var/lib/hmw/.dsh/profiles/headless ]; then
-  cp -a "$PROFILE" /var/lib/hmw/.dsh/profiles/headless/cordis.patch.yml
-  echo "profile also installed in /var/lib/hmw/.dsh/profiles/headless/"
-fi
-
-if [ "$SMOKE" = "1" ]; then
-  echo "==> smoke test through OrcaRouter"
-  cd "$REPO_ROOT"
-  PATH="$HOME/.local/bin:$PATH" DSH_LLM_PROVIDER=orca node scripts/linux-dsh-smoke.mjs 2>&1 | tail -6
+if [ "$SMOKE" = "1" ] && [ -f "$REPO_ROOT/scripts/linux-dsh-smoke.mjs" ]; then
+  echo "==> optional DSH smoke test (the model switch itself is per run, not tested here)"
+  if ! ( cd "$REPO_ROOT" && PATH="$HOME/.local/bin:$PATH" node scripts/linux-dsh-smoke.mjs 2>&1 | tail -6 ); then
+    echo "warning: the smoke test failed; it is optional and does not affect the stored key" >&2
+  fi
 fi
 
 if [ "$RESTART" = "1" ]; then
@@ -120,5 +96,4 @@ if [ "$RESTART" = "1" ]; then
 fi
 
 echo
-echo "Done. The worker now reports model $MODEL and provider orca; keep HMW_SCAN_PROVIDER in the"
-echo "portal copy (/etc/hmw/worker.env) in sync if that file is used instead of ~/hmw-worker.env."
+echo "Done. The worker can now run Orca: Elite claims go to Orca Ultra, normal claims to Orca Flash."

@@ -5,7 +5,7 @@
 // Everything here runs against an injected fake runner: no DSH, no network, no real scan.
 // The fake exposes the runner's public surface (startScan/stopScan/readScan/readFindings/bus)
 // and the tests drive its bus themselves, exactly like runner.mjs does for a real scan.
-import { test } from 'node:test';
+import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import path from 'node:path';
@@ -13,15 +13,33 @@ import { runSwarmScan } from './scan-adapter.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const RUN_ID = 'run-1';
+const FLASH_PATCH = path.join(REPO_ROOT, 'worker', 'model-orca-flash.patch.yml');
+const ULTRA_PATCH = path.join(REPO_ROOT, 'worker', 'model-orca-ultra.patch.yml');
+const FLASH_PRICING = path.join(REPO_ROOT, 'pricing.orca-flash.json');
+const ULTRA_PRICING = path.join(REPO_ROOT, 'pricing.orca-ultra.json');
+const ORIGINAL_EXTRA_PATCHES = process.env.DSH_EXTRA_PATCHES;
+
+// The adapter writes DSH_EXTRA_PATCHES into the process environment (that is how the per-run
+// patch reaches dshLaunch); never let one test leak into the next or into the caller.
+afterEach(() => {
+  if (ORIGINAL_EXTRA_PATCHES === undefined) delete process.env.DSH_EXTRA_PATCHES;
+  else process.env.DSH_EXTRA_PATCHES = ORIGINAL_EXTRA_PATCHES;
+});
 
 /**
  * A fake runner plus the worker callbacks the adapter talks to. `scan` is what readScan()
  * returns (the fake scan.json), `findings` what readFindings() returns (the fake
  * findings.json). The bus is a real EventEmitter, keyed by run id like the runner's bus.
+ *
+ * By default the fake key resolver says "no OrcaRouter key", which keeps the model on the
+ * DeepSeek fallback for the everyday tests; pass `orcaKey` for a host with a key.
  */
 function harness(options = {}) {
   const bus = new EventEmitter();
-  const calls = { start: [], stop: [], readScan: 0, readFindings: 0, notes: [], reports: [], logs: [] };
+  const calls = {
+    start: [], stop: [], readScan: 0, readFindings: 0, notes: [], reports: [], logs: [],
+    setPricing: [], startExtraPatches: [],
+  };
   let scan = {
     id: RUN_ID,
     status: 'running',
@@ -36,6 +54,8 @@ function harness(options = {}) {
     bus,
     startScan(args) {
       calls.start.push(args);
+      // Capture the model switcheroo at spawn time: the adapter must have applied it already.
+      calls.startExtraPatches.push(process.env.DSH_EXTRA_PATCHES);
       if (options.startError) throw options.startError;
       return { ...scan, ...args, id: args.id };
     },
@@ -50,6 +70,11 @@ function harness(options = {}) {
     readFindings() {
       calls.readFindings += 1;
       return findings;
+    },
+    /** runner.mjs's per-run cost-meter switch; the adapter must call it before startScan. */
+    setPricingFile(file) {
+      calls.setPricing.push(file);
+      return { model: 'fake', ratesPerMillion: { input: 1, output: 1, cacheRead: 1 } };
     },
   };
   const state = options.state || {};
@@ -75,6 +100,8 @@ function harness(options = {}) {
     report: async (payload) => { calls.reports.push(payload); },
     log: (message, extra) => { calls.logs.push([message, extra]); },
     env: options.env || {},
+    // A deterministic key: tests must not see the real ~/.dsh/.credentials.yaml of the host.
+    orcaApiKey: options.orcaApiKey || (() => options.orcaKey || ''),
     loadRunner: options.loadRunner || (async () => runner),
   });
   // The adapter never rejects; this only keeps a failing assertion from becoming an
@@ -345,3 +372,96 @@ test('a startScan that throws returns status ERROR without throwing', async () =
   assert.equal(result.internalCostCents, 0);
   assert.equal(h.calls.stop.length, 0, 'nothing to stop');
 });
+
+// ------------------------------------------------------------------ per-run model choice
+// One claimed run = one model. The adapter picks it from the claim (premium/requestedModel),
+// switches DSH with DSH_EXTRA_PATCHES (read by dshLaunch at spawn time) and the runner's cost
+// meter with setPricingFile(), all BEFORE startScan, and reports the chosen model/provider.
+
+test('a premium claim runs on Orca Ultra with the Ultra patch and the Ultra pricing', async () => {
+  const h = harness({ run: { premium: true, requestedModel: 'orca/orcacyber-ultra-1.0' } });
+  await started(h);
+  const result = await finish(h);
+
+  assert.equal(result.model, 'orca/orcacyber-ultra-1.0');
+  assert.equal(result.provider, 'orca');
+  // The model switch happened before startScan: the spawn would have seen the ultra overlay.
+  assert.deepEqual(h.calls.startExtraPatches, [ULTRA_PATCH]);
+  assert.deepEqual(h.calls.setPricing, [ULTRA_PRICING]);
+  // ... and that is what the worker reports to the portal on every progress call.
+  assert.equal(h.calls.reports.at(-1).model, 'orca/orcacyber-ultra-1.0');
+  assert.equal(h.calls.reports.at(-1).provider, 'orca');
+});
+
+test('premium === true without a requestedModel still runs on Orca Ultra', async () => {
+  const h = harness({ run: { premium: true, requestedModel: null } });
+  await started(h);
+  const result = await finish(h);
+  assert.equal(result.model, 'orca/orcacyber-ultra-1.0');
+  assert.equal(result.provider, 'orca');
+  assert.deepEqual(h.calls.startExtraPatches, [ULTRA_PATCH]);
+  assert.deepEqual(h.calls.setPricing, [ULTRA_PRICING]);
+});
+
+test('a normal claim with an OrcaRouter key runs on Orca Flash', async () => {
+  const h = harness({ orcaKey: 'sk-orca-test', run: { premium: false, requestedModel: null } });
+  await started(h);
+  const result = await finish(h);
+
+  assert.equal(result.model, 'orca/orcacyber-flash-1.0');
+  assert.equal(result.provider, 'orca');
+  assert.deepEqual(h.calls.startExtraPatches, [FLASH_PATCH]);
+  assert.deepEqual(h.calls.setPricing, [FLASH_PRICING]);
+});
+
+test('a normal claim without an OrcaRouter key keeps the DeepSeek fallback and no patch', async () => {
+  const h = harness({
+    env: { HMW_SCAN_MODEL: 'deepseek-v3', HMW_SCAN_PROVIDER: 'DeepSeek' },
+    run: { premium: false, requestedModel: null },
+  });
+  await started(h);
+  const result = await finish(h);
+
+  assert.equal(result.model, 'deepseek-v3');
+  assert.equal(result.provider, 'DeepSeek');
+  assert.deepEqual(h.calls.startExtraPatches, [''], 'no patch layer for the fallback');
+  assert.deepEqual(h.calls.setPricing, [undefined], 'setPricingFile() restores the default pricing');
+  assert.ok(
+    h.calls.logs.some(([message]) => /OrcaRouter key is not configured/i.test(message)),
+    'the fallback is in the log',
+  );
+});
+
+test('an unknown orca/* requestedModel keeps that model and the orca provider', async () => {
+  const h = harness({
+    orcaKey: 'sk-orca-test',
+    run: { premium: false, requestedModel: 'orca/orcacyber-qwen3.8-flash-next' },
+  });
+  await started(h);
+  const result = await finish(h);
+
+  assert.equal(result.model, 'orca/orcacyber-qwen3.8-flash-next');
+  assert.equal(result.provider, 'orca');
+  // No overlay exists for it: it runs on the safe OrcaRouter default (Flash overlay/prices).
+  assert.deepEqual(h.calls.startExtraPatches, [FLASH_PATCH]);
+  assert.deepEqual(h.calls.setPricing, [FLASH_PRICING]);
+});
+
+test('one process switches model between runs: Ultra then the DeepSeek fallback', async () => {
+  const elite = harness({ run: { premium: true, requestedModel: 'orca/orcacyber-ultra-1.0' } });
+  await started(elite);
+  const eliteResult = await finish(elite);
+  assert.equal(eliteResult.model, 'orca/orcacyber-ultra-1.0');
+  assert.equal(process.env.DSH_EXTRA_PATCHES, ULTRA_PATCH);
+
+  // The portal hands out one active run at a time: the next run can be a normal one on a host
+  // whose key was removed, and it must not inherit the Ultra overlay or the Ultra price table.
+  const fallback = harness({ run: { premium: false, requestedModel: null } });
+  await started(fallback);
+  const fallbackResult = await finish(fallback);
+  assert.equal(fallbackResult.model, 'deepseek-flash');
+  assert.equal(fallbackResult.provider, 'deepseek');
+  assert.deepEqual(fallback.calls.startExtraPatches, [''], 'the Ultra patch does not leak into the next run');
+  assert.deepEqual(fallback.calls.setPricing, [undefined], 'the meter returns to the default pricing');
+});
+

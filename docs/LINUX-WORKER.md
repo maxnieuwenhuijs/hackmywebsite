@@ -176,21 +176,41 @@ The token is copied inside `~/hmw-worker.env` and never has to be typed:
 
 ## Switch the scan model to OrcaRouter
 
-The worker runs the DeepSeek default until an OrcaRouter key exists. On the worker host:
+The worker chooses the model **per claimed run**, from what the portal puts in the claim:
+
+| Claim | Model | Pricing | DSH overlay |
+|---|---|---|---|
+| normal run | Orca Flash `orca/orcacyber-flash-1.0` | `pricing.orca-flash.json` | `worker/model-orca-flash.patch.yml` |
+| Elite run (`run.premium === true` / `run.requestedModel` contains `ultra`) | Orca Ultra `orca/orcacyber-ultra-1.0` | `pricing.orca-ultra.json` | `worker/model-orca-ultra.patch.yml` |
+| no OrcaRouter key | `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` fallback (DeepSeek) | `DSH_PRICING_FILE` | none |
+
+The two overlays are in the checkout and are passed with `dsh --patch <file>` for the run:
+`scan-adapter.mjs` sets `DSH_EXTRA_PATCHES` to the chosen absolute path before `startScan`, and
+`dsh-runtime.mjs` appends `--patch` to the DSH command line on both platforms. They define the
+OrcaRouter provider (`apiKeyEnv: ORCAROUTER_API_KEY`) and `agent-default-model`; the Ultra overlay
+omits `reasoningEffort`, which Ultra does not support. The adapter also switches the runner's cost
+meter with `setPricingFile()`, so each run is metered with its own price table. The portal gives a
+worker one active run at a time, so this is a per-run switch in one long-lived worker process.
+
+**The OrcaRouter key is all the host needs.** Store it in the DSH home the worker uses and restart
+the worker:
 
 ```bash
 cd /opt/hackmywebsite
 ORCAROUTER_API_KEY='sk-...' bash scripts/worker-set-orca.sh
 ```
 
-The script stores the key in `~/.dsh/.credentials.yaml` (mode 600), installs
-`docs/deepseek/headless-orca.cordis.patch.yml` as the headless profile (backup first), points
-`~/hmw-worker.env` at `pricing.orca-flash.json` and `orca/orcacyber-flash-1.0`, runs the DSH smoke
-test and restarts the worker. For Ultra add
-`--model orca/orcacyber-ultra-1.0 --pricing pricing.orca-ultra.json` (the script removes
-`reasoningEffort`; the benchmark of 2026-12-09 showed Ultra still needs validation). If this host uses
-`/etc/hmw/worker.env`, update `HMW_SCAN_MODEL`, `HMW_SCAN_PROVIDER` and `DSH_PRICING_FILE` there as
-well and `sudo systemctl restart hmw-worker`.
+The script stores the key in `~/.dsh/.credentials.yaml` (mode 600) and, when that home exists, in
+`/var/lib/hmw/.dsh/.credentials.yaml`, so both the tmux worker and the systemd unit find it. It
+does **not** install the Orca profile any more: the per-run `--patch` overlay supplies the provider
+and model, so there is nothing to set up front and no Ultra host variant to configure. Re-run it
+idempotently to rotate the key.
+
+`HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` are now only the fallback default (used when no OrcaRouter
+key is configured); leave the production values out of `/etc/hmw/worker.env` or keep them as the
+DeepSeek fallback. `DSH_PRICING_FILE` is likewise only the fallback price table. For a normal run
+the worker uses Flash and for an Elite run Ultra automatically from `run.premium` — there is no
+`--model` / `--pricing` flag to pass and no DSH smoke test needed for the switch.
 
 ## Requirements if the spike passes
 

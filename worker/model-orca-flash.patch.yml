@@ -1,0 +1,67 @@
+# DSH patch overlay for a normal run: route the scan agent through OrcaRouter on Orca Flash.
+#
+# The worker passes this file per run: scan-adapter.mjs sets DSH_EXTRA_PATCHES to its absolute
+# path and dsh-runtime.dshLaunch() appends `--patch <path>` to the DSH command line. It is
+# layered over the host's headless profile, so the host needs no OrcaRouter profile installed.
+#
+# The key comes from ORCAROUTER_API_KEY in the environment; the worker reads it from
+# ~/.dsh/.credentials.yaml (or DSH_HOME's) and hands it to the DSH child.
+#
+# Modelled on docs/deepseek/headless-orca.cordis.patch.yml.
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      orcarouter:
+        displayName: OrcaRouter
+        apiKeyEnv: ORCAROUTER_API_KEY
+        api: openai-completions
+        baseURL: https://api.orcarouter.ai/v1
+        compat:
+          thinkingFormat: openrouter
+        models:
+          - id: orca/orcacyber-flash-1.0
+            name: OrcaCyber Flash 1.0 (DeepSeek V4.1)
+            contextWindow: 1048576
+            maxTokens: 65536
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+          - id: orca/orcacyber-qwen3.8-flash-next
+            name: Qwen3.8 Flash Next Abliterated / Uncensored
+            contextWindow: 262144
+            maxTokens: 65536
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              xhigh: xhigh
+            compat:
+              supportsDeveloperRole: false
+          - id: orca/orcacyber-flash-1.0-free
+            name: DeepSeek V4.1 Flash Abliterated / Uncensored (Free)
+          - id: orca/orcacyber-ultra-1.0
+            name: OrcaCyber Ultra 1.0
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: orcarouter
+    model: orca/orcacyber-flash-1.0
+    reasoningEffort: high

@@ -360,7 +360,7 @@ async function processRun(claim) {
       } else {
         prepareScanEnv(runDir, run);
         log("scan adapter", { run: run.id, adapter: SCAN_ADAPTER, engine: SCAN_ENGINE, lang: reportLangFor(run), mode: run.mode, premium: run.premium });
-        if (run.premium) log("premium run on the default model", { run: run.id, requestedModel: run.requestedModel ?? null });
+        if (run.premium) log("premium run", { run: run.id, requestedModel: run.requestedModel ?? null });
         result = await runSwarmScan({ run, signal: abort.signal, state, note, report, log, loadRunner: loadScanEngine });
         scanDir = result.scanDir || null;
         // An adapter error means no scan ran at all: fail the run rather than deliver an empty report.
