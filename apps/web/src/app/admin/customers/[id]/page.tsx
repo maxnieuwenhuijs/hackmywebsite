@@ -499,7 +499,7 @@ export default async function AdminCustomerPage({
                     className={`mt-1.5 ${INPUT}`}
                   />
                   <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
-                    <input type="checkbox" name="confirm" required className="mt-0.5" />
+                    <input type="checkbox" name="confirm" required />
                     <span>{t("factor.confirm", { email: factorEmail })}</span>
                   </label>
                   <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>
@@ -741,7 +741,7 @@ export default async function AdminCustomerPage({
                                   <form action={reissueDeliveryAction} className="mt-2 w-60 rounded-[2px] border border-slate-200 p-3">
                                     <input type="hidden" name="runId" value={run.id} />
                                     <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
-                                      <input type="checkbox" name="confirm" required className="mt-0.5" />
+                                      <input type="checkbox" name="confirm" required />
                                       <span>{t("runs.reissueConfirm", { host: run.host, email: user.email })}</span>
                                     </label>
                                     <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>

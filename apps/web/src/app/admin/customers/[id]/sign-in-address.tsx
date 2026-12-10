@@ -146,7 +146,7 @@ export async function SignInAddress({
               <form action={applyEmailChangeAction} data-apply-email-change className="mt-3 max-w-md rounded-[2px] border border-slate-200 p-4">
                 <input type="hidden" name="requestId" value={open.id} />
                 <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
-                  <input type="checkbox" name="confirm" required className="mt-0.5" />
+                  <input type="checkbox" name="confirm" required />
                   <span>{t("apply.confirm", { oldEmail: open.oldEmail, newEmail: open.newEmail })}</span>
                 </label>
                 <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>
@@ -175,7 +175,7 @@ export async function SignInAddress({
                   className={`mt-1.5 ${INPUT}`}
                 />
                 <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
-                  <input type="checkbox" name="confirm" required className="mt-0.5" />
+                  <input type="checkbox" name="confirm" required />
                   <span>{t("cancel.confirm")}</span>
                 </label>
                 <button type="submit" className={`${BTN_SECONDARY} mt-3 px-3 py-1.5 text-xs`}>
@@ -221,7 +221,7 @@ export async function SignInAddress({
               className={`mt-1.5 ${INPUT}`}
             />
             <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
-              <input type="checkbox" name="confirm" required className="mt-0.5" />
+              <input type="checkbox" name="confirm" required />
               <span>{t("log.confirm", { email: user.email })}</span>
             </label>
             <button type="submit" className={`${BTN_PRIMARY} mt-3 px-3 py-1.5 text-xs`}>

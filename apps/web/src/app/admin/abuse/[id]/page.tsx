@@ -1093,7 +1093,7 @@ export default async function AbuseTicketPage({
                 </select>
               </label>
               <label className="flex items-start gap-2 self-end pb-2 text-sm text-slate-700">
-                <input type="checkbox" name="providerConfirmed" className="mt-0.5" />
+                <input type="checkbox" name="providerConfirmed" />
                 <span>{t("close.confirmedLabel")}</span>
               </label>
             </div>
@@ -1102,7 +1102,7 @@ export default async function AbuseTicketPage({
               <textarea name="note" required minLength={10} maxLength={2000} rows={3} placeholder={t("close.noteHint")} className={`${INPUT} mt-1.5`} />
             </label>
             <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-600">
-              <input type="checkbox" name="confirm" required className="mt-0.5" />
+              <input type="checkbox" name="confirm" required />
               <span>{t("close.confirm", { reference: ticket.reference })}</span>
             </label>
             <button type="submit" className={`${BTN_PRIMARY} mt-4 px-4 py-2.5 text-sm`}>
