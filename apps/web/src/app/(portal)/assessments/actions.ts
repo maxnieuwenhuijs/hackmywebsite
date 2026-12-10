@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { RedirectType, redirect } from "next/navigation";
 import { audit, customerActor } from "@/lib/audit";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
@@ -16,9 +16,19 @@ import { queueTestRun, startTestOrder, tellQueued, testAuthorization } from "@/l
 import type { StartedOrder } from "@/lib/test-orders";
 import { isWalletError, walletForDisplay } from "@/lib/wallet";
 
-/** Back to the form with a reason it can explain. Never returns. */
-function refuse(code: string): never {
-  redirect(`/assessments/new?error=${code}`);
+/**
+ * Back to the form with a reason it can explain, and with the domain and the package that were chosen: the same
+ * answers the form keeps in its address while the customer goes through its steps. Never returns.
+ */
+function refuseForm(code: string, formData: FormData): never {
+  const query = new URLSearchParams({ error: code });
+  const domain = String(formData.get("domainId") || "");
+  const tier = getTier(String(formData.get("tier") || ""));
+  if (/^[a-z0-9]{1,64}$/i.test(domain)) query.set("domain", domain);
+  if (tier) query.set("tier", tier.id);
+  if (String(formData.get("premium") || "") === "on") query.set("premium", "1");
+  // It takes the place of the step it was sent from: the browser's back button leads to the step before.
+  redirect(`/assessments/new?${query}`, RedirectType.replace);
 }
 
 /**
@@ -28,6 +38,7 @@ function refuse(code: string): never {
  * (src/lib/test-orders.ts). Every refusal is a redirect with a reason: nothing in here throws at the customer.
  */
 export async function createAssessmentAction(formData: FormData) {
+  const refuse: (code: string) => never = (code) => refuseForm(code, formData);
   const user = await requireUser();
   // An account whose deletion is scheduled queues no new run (S3a).
   if (user.status !== "ACTIVE") refuse("deletion");

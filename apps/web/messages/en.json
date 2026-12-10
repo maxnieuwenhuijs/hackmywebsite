@@ -169,8 +169,6 @@
       "emptyText": "We will notify you when a run starts or a progress update is ready."
     },
     "reportKey": {
-      "eyebrow": "Report access",
-      "title": "Your report key.",
       "intro": "Every final report is encrypted to this key before the portal stores it, and decrypted only in your browser. The portal keeps the sealed report and your key in locked form. It does not keep your passphrase.",
       "explainer": {
         "title": "Why a passphrase, and what it protects",
@@ -182,26 +180,19 @@
         "staffText": "The final report is sealed to your key. Staff and support can handle the sealed file, not read it.",
         "note": "The sealed report is the full report with its evidence. The short live findings and progress updates you see on a run page are not sealed: the portal stores those to show them to you. There is no passphrase reset. If you lose it, reports sealed to this key stay closed, and you can replace the key for future reports."
       },
-      "dashboard": "Dashboard",
-      "assessments": "Assessments",
       "setup": {
         "strengthEmpty": "At least 12 characters. A few unrelated words work best.",
-        "placeholderFirst": "At least 12 characters",
-        "placeholderSecond": "Same passphrase",
         "noMatch": "The two passphrases do not match.",
         "noWebCrypto": "This browser does not support WebCrypto. Use a current browser over HTTPS.",
         "alreadyConfigured": "This account already has a report key ({keyId}), made in another tab or on another device. The passphrase you just typed was not saved. Use the passphrase of that key, or replace the key below.",
         "couldNotSave": "Could not save the report key.",
         "couldNotCreate": "Could not create the report key.",
         "createTitle": "Create your report passphrase",
-        "createIntro": "The browser generates a key pair. The private key is encrypted with your passphrase before it leaves this device. The server can store the encrypted key, but it cannot open a report.",
         "passphrase": "Passphrase",
         "repeatPassphrase": "Repeat passphrase",
-        "noReset": "There is no passphrase reset. If you lose it, reports sealed to this key stay closed. Keep it in a password manager, and download the recovery kit after this step: with the kit and the passphrase you can open a report on any device.",
         "generating": "Generating key...",
         "create": "Create report key",
         "readyTitle": "Report key is ready",
-        "readyText": "New final reports for this account are sealed to this key. Keep your passphrase safe. We cannot recover it.",
         "keyId": "key id {keyId}",
         "created": "Created {date} · {count, plural, one {# report} other {# reports}} sealed to it",
         "downloadKit": "Download recovery kit",
@@ -210,7 +201,6 @@
         "earlierText": "Reports sealed to an earlier key still open with the passphrase that key had. Nothing is sealed to these keys any more.",
         "replaced": "Replaced {date} · {count, plural, one {# report} other {# reports}} sealed to it",
         "kitFor": "Kit for {keyId}",
-        "wasReplaced": "The report key was replaced. New reports are sealed to {newKeyId}. Reports sealed before stay sealed to {oldKeyId} and open with its passphrase. Download the new recovery kit now.",
         "kitCurrent": "This kit belongs to your current key ({keyId}).",
         "kitEarlier": "This kit belongs to an earlier key of this account ({keyId}).",
         "kitOther": "This kit is for key {keyId}, which is not a key of this account.",
@@ -225,7 +215,6 @@
         "checkKit": "Recovery kit to check (optional)",
         "checking": "Checking...",
         "checkButton": "Check passphrase",
-        "tickBox": "Tick the box to confirm that you understand what happens to the reports sealed to the current key.",
         "couldNotReplace": "Could not replace the report key.",
         "replaceTitle": "Lost the passphrase? Replace the report key",
         "replaceText1": "A new key with a new passphrase takes over for every report from now on. The current key ({keyId}) is retired and stays listed under earlier keys.",
@@ -253,7 +242,11 @@
             "good": "A good length. Keep it in a password manager.",
             "strong": "A strong passphrase. Keep it in a password manager."
           }
-        }
+        },
+        "onlyYou": "Only you know it. If you lose it, your reports stay closed. Keep it in a password manager.",
+        "saveKit": "Save your recovery kit",
+        "saveKitLead": "With this file and your passphrase you open a report on any device.",
+        "readyLead": "Only you can open your reports."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "That did not work. Try again."
       },
       "notices": {
-        "added": "Domain added. Choose how you want to prove control.",
         "exists": "This domain is already in your account.",
-        "verified": "Domain verified. You can select it in a new assessment.",
-        "verified-resumed": "Domain verified. Every assessment that waited for this proof is back in the queue, in its old place.",
-        "sent": "The code is on its way. It expires after 15 minutes.",
         "queued": "The code is queued, but our mail provider did not accept it yet. If it has not arrived in a few minutes, request a new one.",
-        "submitted": "Document received. Our staff review it and you get a notification and a mail when it is decided.",
         "switched-off": "Mailbox codes are switched off for this domain. Nobody gets a code for it, in any account, until you switch them on again.",
         "switched-on": "Mailbox codes are switched on again for this domain.",
         "removed": "Domain removed. We keep its ownership proofs and the authorization records of earlier assessments. You can add it again at any time."
@@ -554,15 +542,6 @@
         "dev": "Local development",
         "unknown": "Unknown method"
       },
-      "phrases": {
-        "dns": "a DNS record",
-        "file": "a file on the site",
-        "meta": "a meta tag",
-        "email": "a role mailbox",
-        "manual": "a signed authorization",
-        "dev": "the local development switch",
-        "unknown": "an unknown method"
-      },
       "state": {
         "verified": "Verified",
         "pending": "Not verified",
@@ -572,30 +551,19 @@
         "revoked": "Withdrawn",
         "removed": "Removed"
       },
-      "eyebrow": "Ownership",
       "title": "Your domains.",
       "explainer": {
-        "title": "Five ways to prove control",
-        "dns": "Add a TXT record at _hackmywebsite.<your domain>.",
-        "file": "Serve a small text file at /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Put one meta tag in the head of the home page.",
-        "email": "We mail an eight-digit code to a role mailbox of the domain, such as security@ or admin@.",
-        "manual": "Upload a signed statement when the other ways are not possible.",
         "why": "Why we ask: testing a site you do not control is an attack, not an assessment.",
         "oneProof": "One proof is enough. It covers the exact hostname and its www form; other subdomains are separate domains.",
         "valid": "A proof is valid for 90 days.",
         "keep": "Keep a DNS record, file or meta tag in place: we look for it again when an assessment starts."
       },
       "listLabel": "Domains in your account",
-      "emptyTitle": "No domains yet",
-      "emptyText": "Add the domain you want assessed. After that you choose how to prove control.",
       "validUntil": "{method} · valid until {date}",
       "daysLeft": "({count, plural, one {# day} other {# days}} left)",
       "expiredOn": "Expired on {date}. Verify again to start new assessments.",
       "expired": "Expired. Verify again to start new assessments.",
       "revoked": "Withdrawn by our staff. You can verify again.",
-      "inReview": "Signed authorization waiting for review.",
-      "notVerified": "Not verified yet.",
       "waitingRuns": "{count, plural, one {# assessment waits} other {# assessments wait}} for this domain to be verified again.",
       "proofAndRenewal": "Proof and renewal",
       "verifyThis": "Verify this domain",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Verification of {host}",
-        "domain": "Domain",
-        "proven": "Proven by {phrase}. Valid until {date}. Covers {host} and www.{host}.",
         "expiredOn": "The verification expired on {date}. New assessments for this domain cannot start until you verify it again.",
         "expired": "The verification expired. New assessments for this domain cannot start until you verify it again.",
         "revokedReason": "Our staff withdrew the verification. Reason: {reason} You can verify the domain again below.",
         "revoked": "Our staff withdrew the verification. You can verify the domain again below.",
         "manualOpen": "Your signed authorization is waiting for review. You can also use another method in the meantime.",
-        "notVerified": "Not verified yet. Choose one method below. One proof is enough.",
         "chooseMethod": "Choose a method",
         "fresh90": "A new proof adds a fresh 90 days from the day it succeeds.",
         "methods": "Verification methods"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Verify without proof (local development only)",
       "remove": {
-        "title": "Remove this domain",
-        "offer": "Take {host} out of your account when you no longer need it. You are asked to confirm first. What was proven and authorized stays on file.",
         "button": "Remove domain",
         "blocked": "{count, plural, one {{host} cannot be removed while # assessment for it is queued, running or waiting for a proof. Cancel it or wait until it has finished, then remove the domain.} other {{host} cannot be removed while # assessments for it are queued, running or waiting for a proof. Cancel them or wait until they have finished, then remove the domain.}}",
         "keep": "Keep the domain",
         "confirmButton": "Remove {host}",
         "confirmTitle": "Remove {host} from your account?",
         "confirmText": "The domain leaves your list and frees its place: an account can hold {max} domains. Its verification ends now, so no new assessment can be started for it. We keep the ownership proofs and the authorization records of earlier assessments, because they show who allowed which test. You can add the domain again later and verify it once more, with a new value to publish."
+      },
+      "ask": {
+        "domain": "What is your domain?",
+        "method": "How do you prove it is yours?",
+        "mailbox": "Where do we mail the code?",
+        "code": "Enter the code",
+        "again": "Send a new code",
+        "letter": "Have the statement signed",
+        "signer": "Who signed it?",
+        "upload": "Upload the signed statement"
+      },
+      "hints": {
+        "dns": "One record in your DNS.",
+        "file": "One small file on your site.",
+        "meta": "One tag in your home page.",
+        "email": "A code by mail, to admin@ or security@.",
+        "manual": "A signed statement. Takes longer."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "not started"
     },
+    "steps": {
+      "count": "Step {step} of {total}",
+      "next": "Next",
+      "back": "Back",
+      "copy": "Copy",
+      "copied": "Copied"
+    },
     "newTest": {
       "errors": {
         "tier": "Choose a package.",
@@ -846,10 +833,8 @@
       "ready": "ready",
       "needed": "needed",
       "eyebrow": "New assessment",
-      "title": "Choose a package.",
       "intro": "One fixed price per test, excluding VAT. When your balance covers the price, the test starts from it. Otherwise you pay for this test at checkout and it starts as soon as the payment is confirmed, with an invoice of its own. The final report is sealed for your key.",
       "seeReport": "See what a report looks like.",
-      "priceLine": "One fixed price per test, excluding VAT. A test never costs more than its price.",
       "reviewBody": "Assessments you queued before keep their place in the queue and their hold while they wait, and nothing is charged for them meanwhile. Questions about the review:",
       "needsTwo": "Two things are needed before a test can start.",
       "needsWhy": "Each one protects you: the domain check makes sure nobody can point the swarm at a site that is not theirs, and the report passphrase means only you can open the final report.",
@@ -863,12 +848,10 @@
         "text": "The report is sealed to your key before it is stored.",
         "action": "Set a passphrase"
       },
-      "target": "1. Target",
       "targetNote": "The proof is checked again when the run starts, so keep the DNS record, file or meta tag in place until the run is done.",
       "domainReviewed": "Under review. No new assessment for this domain until the review is closed.",
       "proofUntil": "proof valid until {date}",
       "furtherNotice": "further notice",
-      "package": "2. Package",
       "balance": "Your balance: {amount} available",
       "packageNote1": "The Quick scan maps the site and checks it with read-only requests. The Pentest runs the full swarm without changing data. The Deep test may also prove impact by changing objects it creates itself, only with your explicit consent. Prices exclude VAT; where VAT applies, Stripe adds it at checkout.",
       "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Nothing is waiting right now.",
       "waiting": "{count, plural, one {# run is} other {# runs are}} in front of a new one right now.",
       "afterQueue": "After you queue, the run page shows your position and an estimated start.",
-      "authorization": "3. Authorization",
       "authorizationNote": "We keep a record of this authorization with every run: who gave it, when, and for which domain and package.",
       "fromBalance": "Start with {price} from your balance",
       "pay": "Pay {price} and start",
       "noPayments": "Payments are not available right now. A package your balance covers can still start.",
-      "followLive": "You can follow the run live. We notify you the moment it starts."
+      "followLive": "You can follow the run live. We notify you the moment it starts.",
+      "askDomain": "Which site do we test?",
+      "askPackage": "Which package?",
+      "priceShort": "A fixed price per test, excluding VAT.",
+      "askStart": "Agree and start"
     },
     "orders": {
       "all": "All assessments",

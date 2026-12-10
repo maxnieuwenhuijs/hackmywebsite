@@ -169,8 +169,6 @@
       "emptyText": "Obavijestit ćemo vas kada test počne ili kada je obavijest o napretku spremna."
     },
     "reportKey": {
-      "eyebrow": "Pristup izvješću",
-      "title": "Vaš ključ izvješća.",
       "intro": "Svako završno izvješće šifrira se ovim ključem prije nego što ga portal pohrani, a dešifrira se samo u vašem pregledniku. Portal čuva zapečaćeno izvješće i vaš ključ u zaključanom obliku. Vašu lozinku ne čuva.",
       "explainer": {
         "title": "Zašto lozinka i što ona štiti",
@@ -182,26 +180,19 @@
         "staffText": "Završno izvješće zapečaćeno je vašim ključem. Osoblje i podrška mogu rukovati zapečaćenom datotekom, ali je ne mogu čitati.",
         "note": "Zapečaćeno izvješće je cijelo izvješće s dokazima. Kratki nalazi uživo i obavijesti o napretku koje vidite na stranici testa nisu zapečaćeni: portal ih pohranjuje kako bi vam ih prikazao. Poništavanje lozinke ne postoji. Ako je izgubite, izvješća zapečaćena ovim ključem ostaju zatvorena, a ključ za buduća izvješća možete zamijeniti."
       },
-      "dashboard": "Nadzorna ploča",
-      "assessments": "Procjene",
       "setup": {
         "strengthEmpty": "Najmanje 12 znakova. Najbolje je nekoliko nepovezanih riječi.",
-        "placeholderFirst": "Najmanje 12 znakova",
-        "placeholderSecond": "Ista lozinka",
         "noMatch": "Dvije lozinke se ne podudaraju.",
         "noWebCrypto": "Ovaj preglednik ne podržava WebCrypto. Koristite ažurni preglednik preko HTTPS-a.",
         "alreadyConfigured": "Ovaj račun već ima ključ izvješća ({keyId}), izrađen u drugoj kartici ili na drugom uređaju. Lozinka koju ste upravo upisali nije spremljena. Koristite lozinku tog ključa ili zamijenite ključ u nastavku.",
         "couldNotSave": "Ključ izvješća nije se mogao spremiti.",
         "couldNotCreate": "Ključ izvješća nije se mogao izraditi.",
         "createTitle": "Izradite lozinku izvješća",
-        "createIntro": "Preglednik generira par ključeva. Privatni ključ šifrira se vašom lozinkom prije nego što napusti ovaj uređaj. Poslužitelj može pohraniti šifrirani ključ, ali ne može otvoriti izvješće.",
         "passphrase": "Lozinka",
         "repeatPassphrase": "Ponovite lozinku",
-        "noReset": "Poništavanje lozinke ne postoji. Ako je izgubite, izvješća zapečaćena ovim ključem ostaju zatvorena. Čuvajte je u upravitelju lozinki i nakon ovog koraka preuzmite komplet za oporavak: s kompletom i lozinkom možete otvoriti izvješće na bilo kojem uređaju.",
         "generating": "Generiranje ključa...",
         "create": "Izradi ključ izvješća",
         "readyTitle": "Ključ izvješća je spreman",
-        "readyText": "Nova završna izvješća za ovaj račun zapečaćuju se ovim ključem. Čuvajte lozinku na sigurnom. Ne možemo je vratiti.",
         "keyId": "ID ključa {keyId}",
         "created": "Izrađen {date} · {count, plural, one {# izvješće zapečaćeno} few {# izvješća zapečaćena} other {# izvješća zapečaćeno}} njime",
         "downloadKit": "Preuzmi komplet za oporavak",
@@ -210,7 +201,6 @@
         "earlierText": "Izvješća zapečaćena ranijim ključem i dalje se otvaraju lozinkom koju je taj ključ imao. Ovim se ključevima više ništa ne zapečaćuje.",
         "replaced": "Zamijenjen {date} · {count, plural, one {# izvješće zapečaćeno} few {# izvješća zapečaćena} other {# izvješća zapečaćeno}} njime",
         "kitFor": "Komplet za {keyId}",
-        "wasReplaced": "Ključ izvješća je zamijenjen. Nova izvješća zapečaćuju se ključem {newKeyId}. Ranije zapečaćena izvješća ostaju zapečaćena ključem {oldKeyId} i otvaraju se njegovom lozinkom. Sada preuzmite novi komplet za oporavak.",
         "kitCurrent": "Ovaj komplet pripada vašem trenutačnom ključu ({keyId}).",
         "kitEarlier": "Ovaj komplet pripada ranijem ključu ovog računa ({keyId}).",
         "kitOther": "Ovaj komplet je za ključ {keyId}, koji nije ključ ovog računa.",
@@ -225,7 +215,6 @@
         "checkKit": "Komplet za oporavak za provjeru (neobavezno)",
         "checking": "Provjera...",
         "checkButton": "Provjeri lozinku",
-        "tickBox": "Označite kućicu kako biste potvrdili da razumijete što se događa s izvješćima zapečaćenima trenutačnim ključem.",
         "couldNotReplace": "Ključ izvješća nije se mogao zamijeniti.",
         "replaceTitle": "Izgubili ste lozinku? Zamijenite ključ izvješća",
         "replaceText1": "Novi ključ s novom lozinkom preuzima sva izvješća od sada. Trenutačni ključ ({keyId}) povlači se i ostaje naveden među ranijim ključevima.",
@@ -253,7 +242,11 @@
             "good": "Dobra duljina. Čuvajte je u upravitelju lozinki.",
             "strong": "Jaka lozinka. Čuvajte je u upravitelju lozinki."
           }
-        }
+        },
+        "onlyYou": "Znate je samo vi. Ako je izgubite, vaša izvješća ostaju zatvorena. Čuvajte je u upravitelju lozinki.",
+        "saveKit": "Spremite komplet za oporavak",
+        "saveKitLead": "S ovom datotekom i lozinkom otvarate izvješće na bilo kojem uređaju.",
+        "readyLead": "Samo vi možete otvoriti svoja izvješća."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "To nije uspjelo. Pokušajte ponovno."
       },
       "notices": {
-        "added": "Domena je dodana. Odaberite kako želite dokazati kontrolu.",
         "exists": "Ova domena već je na vašem računu.",
-        "verified": "Domena je provjerena. Možete je odabrati u novoj procjeni.",
-        "verified-resumed": "Domena je provjerena. Svaka procjena koja je čekala ovaj dokaz vraćena je u red, na svoje staro mjesto.",
-        "sent": "Kod je na putu. Istječe nakon 15 minuta.",
         "queued": "Kod je u redu za slanje, ali naš pružatelj e-pošte ga još nije prihvatio. Ako ne stigne za nekoliko minuta, zatražite novi.",
-        "submitted": "Dokument je primljen. Naše osoblje ga pregledava, a kada se odluči, dobit ćete obavijest i poruku e-poštom.",
         "switched-off": "Kodovi za poštanski sandučić isključeni su za ovu domenu. Nitko ne dobiva kod za nju, ni na jednom računu, dok ih ponovno ne uključite.",
         "switched-on": "Kodovi za poštanski sandučić ponovno su uključeni za ovu domenu.",
         "removed": "Domena je uklonjena. Čuvamo njezine dokaze vlasništva i zapise o ovlaštenjima ranijih procjena. Možete je ponovno dodati u bilo kojem trenutku."
@@ -554,15 +542,6 @@
         "dev": "Lokalni razvoj",
         "unknown": "Nepoznata metoda"
       },
-      "phrases": {
-        "dns": "DNS zapisom",
-        "file": "datotekom na stranici",
-        "meta": "meta oznakom",
-        "email": "službenim poštanskim sandučićem",
-        "manual": "potpisanim ovlaštenjem",
-        "dev": "prekidačem za lokalni razvoj",
-        "unknown": "nepoznatom metodom"
-      },
       "state": {
         "verified": "Provjereno",
         "pending": "Nije provjereno",
@@ -572,30 +551,19 @@
         "revoked": "Povučeno",
         "removed": "Uklonjeno"
       },
-      "eyebrow": "Vlasništvo",
       "title": "Vaše domene.",
       "explainer": {
-        "title": "Pet načina da dokažete kontrolu",
-        "dns": "Dodajte TXT zapis na _hackmywebsite.<vaša domena>.",
-        "file": "Poslužite malu tekstualnu datoteku na /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Stavite jednu meta oznaku u zaglavlje početne stranice.",
-        "email": "Šaljemo osmeroznamenkasti kod na službeni poštanski sandučić domene, poput security@ ili admin@.",
-        "manual": "Učitajte potpisanu izjavu kada drugi načini nisu mogući.",
         "why": "Zašto pitamo: testiranje stranice koju ne kontrolirate je napad, a ne procjena.",
         "oneProof": "Dovoljan je jedan dokaz. Pokriva točan naziv hosta i njegov oblik s www; ostale poddomene su zasebne domene.",
         "valid": "Dokaz vrijedi 90 dana.",
         "keep": "Ostavite DNS zapis, datoteku ili meta oznaku na mjestu: ponovno ih tražimo kada procjena počne."
       },
       "listLabel": "Domene na vašem računu",
-      "emptyTitle": "Još nema domena",
-      "emptyText": "Dodajte domenu koju želite procijeniti. Nakon toga birate kako ćete dokazati kontrolu.",
       "validUntil": "{method} · vrijedi do {date}",
       "daysLeft": "({count, plural, one {preostao # dan} few {preostala # dana} other {preostalo # dana}})",
       "expiredOn": "Isteklo {date}. Ponovno provjerite kako biste pokretali nove procjene.",
       "expired": "Isteklo. Ponovno provjerite kako biste pokretali nove procjene.",
       "revoked": "Povuklo naše osoblje. Možete ponovno provjeriti.",
-      "inReview": "Potpisano ovlaštenje čeka pregled.",
-      "notVerified": "Još nije provjereno.",
       "waitingRuns": "{count, plural, one {# procjena čeka} few {# procjene čekaju} other {# procjena čeka}} da ova domena ponovno bude provjerena.",
       "proofAndRenewal": "Dokaz i obnova",
       "verifyThis": "Provjerite ovu domenu",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Provjera za {host}",
-        "domain": "Domena",
-        "proven": "Dokazano {phrase}. Vrijedi do {date}. Pokriva {host} i www.{host}.",
         "expiredOn": "Provjera je istekla {date}. Nove procjene za ovu domenu ne mogu početi dok je ponovno ne provjerite.",
         "expired": "Provjera je istekla. Nove procjene za ovu domenu ne mogu početi dok je ponovno ne provjerite.",
         "revokedReason": "Naše osoblje povuklo je provjeru. Razlog: {reason} Domenu možete ponovno provjeriti u nastavku.",
         "revoked": "Naše osoblje povuklo je provjeru. Domenu možete ponovno provjeriti u nastavku.",
         "manualOpen": "Vaše potpisano ovlaštenje čeka pregled. U međuvremenu možete koristiti i drugu metodu.",
-        "notVerified": "Još nije provjereno. Odaberite jednu metodu u nastavku. Dovoljan je jedan dokaz.",
         "chooseMethod": "Odaberite metodu",
         "fresh90": "Novi dokaz dodaje novih 90 dana od dana kada uspije.",
         "methods": "Metode provjere"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Provjeri bez dokaza (samo lokalni razvoj)",
       "remove": {
-        "title": "Uklonite ovu domenu",
-        "offer": "Uklonite {host} sa svog računa kada vam više ne treba. Najprije ćete morati potvrditi. Ono što je dokazano i ovlašteno ostaje u evidenciji.",
         "button": "Ukloni domenu",
         "blocked": "{count, plural, one {{host} ne može se ukloniti dok je # procjena za nju u redu čekanja, u tijeku ili čeka dokaz. Otkažite je ili pričekajte da završi, zatim uklonite domenu.} few {{host} ne može se ukloniti dok su # procjene za nju u redu čekanja, u tijeku ili čekaju dokaz. Otkažite ih ili pričekajte da završe, zatim uklonite domenu.} other {{host} ne može se ukloniti dok je # procjena za nju u redu čekanja, u tijeku ili čeka dokaz. Otkažite ih ili pričekajte da završe, zatim uklonite domenu.}}",
         "keep": "Zadrži domenu",
         "confirmButton": "Ukloni {host}",
         "confirmTitle": "Ukloniti {host} s vašeg računa?",
         "confirmText": "Domena napušta vaš popis i oslobađa svoje mjesto: račun može imati {max} domena. Njezina provjera sada završava, pa se za nju ne može pokrenuti nova procjena. Čuvamo dokaze vlasništva i zapise o ovlaštenjima ranijih procjena jer pokazuju tko je dopustio koji test. Domenu možete kasnije ponovno dodati i još jednom provjeriti, s novom vrijednošću za objavu."
+      },
+      "ask": {
+        "domain": "Koja je vaša domena?",
+        "method": "Kako dokazujete da je vaša?",
+        "mailbox": "Kamo šaljemo kod?",
+        "code": "Unesite kod",
+        "again": "Pošalji novi kod",
+        "letter": "Dajte izjavu na potpis",
+        "signer": "Tko ju je potpisao?",
+        "upload": "Učitajte potpisanu izjavu"
+      },
+      "hints": {
+        "dns": "Jedan zapis u vašem DNS-u.",
+        "file": "Jedna mala datoteka na vašoj stranici.",
+        "meta": "Jedna oznaka na vašoj početnoj stranici.",
+        "email": "Kod e-poštom, na admin@ ili security@.",
+        "manual": "Potpisana izjava. Traje dulje."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "nije pokrenuto"
     },
+    "steps": {
+      "count": "Korak {step} od {total}",
+      "next": "Dalje",
+      "back": "Natrag",
+      "copy": "Kopiraj",
+      "copied": "Kopirano"
+    },
     "newTest": {
       "errors": {
         "tier": "Odaberite paket.",
@@ -846,10 +833,8 @@
       "ready": "spremno",
       "needed": "potrebno",
       "eyebrow": "Nova procjena",
-      "title": "Odaberite paket.",
       "intro": "Jedna fiksna cijena po testu, bez PDV-a. Kada vaš saldo pokriva cijenu, test počinje s njega. Inače ovaj test plaćate pri plaćanju i počinje čim je uplata potvrđena, sa zasebnim računom. Završno izvješće zapečaćuje se za vaš ključ.",
       "seeReport": "Pogledajte kako izgleda izvješće.",
-      "priceLine": "Jedna fiksna cijena po testu, bez PDV-a. Test nikada ne košta više od svoje cijene.",
       "reviewBody": "Procjene koje ste ranije stavili u red zadržavaju svoje mjesto u redu i svoju rezervaciju dok čekaju, a za njih se u međuvremenu ništa ne naplaćuje. Pitanja o pregledu:",
       "needsTwo": "Prije početka testa potrebne su dvije stvari.",
       "needsWhy": "Svaka vas štiti: provjera domene osigurava da nitko ne može usmjeriti roj na stranicu koja nije njegova, a lozinka izvješća znači da samo vi možete otvoriti završno izvješće.",
@@ -863,12 +848,10 @@
         "text": "Izvješće se zapečaćuje vašim ključem prije pohrane.",
         "action": "Postavite lozinku"
       },
-      "target": "1. Cilj",
       "targetNote": "Dokaz se ponovno provjerava pri pokretanju testa, pa ostavite DNS zapis, datoteku ili meta oznaku na mjestu dok test ne završi.",
       "domainReviewed": "U pregledu. Nema nove procjene za ovu domenu dok se pregled ne zatvori.",
       "proofUntil": "dokaz vrijedi do {date}",
       "furtherNotice": "daljnje obavijesti",
-      "package": "2. Paket",
       "balance": "Vaš saldo: dostupno {amount}",
       "packageNote1": "Brzi pregled mapira stranicu i provjerava je zahtjevima samo za čitanje. Pentest pokreće cijeli roj bez mijenjanja podataka. Deep test može i dokazati utjecaj mijenjanjem objekata koje sam izradi, samo uz vašu izričitu suglasnost. Cijene su bez PDV-a; gdje se PDV primjenjuje, Stripe ga dodaje pri plaćanju.",
       "packageNote2": "Dovršeni test košta svoju cijenu, a čisti rezultat fiksni iznos po paketu (od €50). Test koji završi ranije ili koji zaustavite košta obavljeni rad, do iznosa cijene. Ono što test ne iskoristi ostaje na vašem saldu dok god je taj kredit valjan. Stranica novčanika prikazuje datume.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Trenutačno ništa ne čeka.",
       "waiting": "{count, plural, one {Ispred novog testa trenutačno je # test} few {Ispred novog testa trenutačno su # testa} other {Ispred novog testa trenutačno je # testova}}.",
       "afterQueue": "Nakon što stavite test u red, stranica testa prikazuje vaše mjesto i procijenjeni početak.",
-      "authorization": "3. Ovlaštenje",
       "authorizationNote": "Uz svaki test čuvamo zapis ovog ovlaštenja: tko ga je dao, kada te za koju domenu i paket.",
       "fromBalance": "Započni s {price} s vašeg salda",
       "pay": "Plati {price} i započni",
       "noPayments": "Plaćanja trenutačno nisu dostupna. Paket koji vaš saldo pokriva i dalje može početi.",
-      "followLive": "Test možete pratiti uživo. Obavještavamo vas čim počne."
+      "followLive": "Test možete pratiti uživo. Obavještavamo vas čim počne.",
+      "askDomain": "Koju stranicu testiramo?",
+      "askPackage": "Koji paket?",
+      "priceShort": "Jedna fiksna cijena po testu, bez PDV-a.",
+      "askStart": "Prihvati i započni"
     },
     "orders": {
       "all": "Sve procjene",

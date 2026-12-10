@@ -169,8 +169,6 @@
       "emptyText": "Teavitame teid, kui käivitus algab või edenemise ülevaade on valmis."
     },
     "reportKey": {
-      "eyebrow": "Juurdepääs aruandele",
-      "title": "Teie aruandevõti.",
       "intro": "Iga lõpparuanne krüpteeritakse selle võtmega enne, kui portaal selle salvestab, ja dekrüpteeritakse ainult teie brauseris. Portaal hoiab pitseeritud aruannet ja teie võtit lukustatud kujul. See ei hoia teie parooli.",
       "explainer": {
         "title": "Miks parool ja mida see kaitseb",
@@ -182,26 +180,19 @@
         "staffText": "Lõpparuanne pitseeritakse teie võtmega. Töötajad ja tugi saavad pitseeritud faili käsitseda, mitte lugeda.",
         "note": "Pitseeritud aruanne on täielik aruanne koos tõenditega. Lühikesed otseleiud ja edenemise ülevaated, mida näete käivituse lehel, ei ole pitseeritud: portaal salvestab need, et neid teile näidata. Parooli lähtestamist ei ole. Kui kaotate selle, jäävad selle võtmega pitseeritud aruanded suletuks ja saate võtme tulevaste aruannete jaoks asendada."
       },
-      "dashboard": "Töölaud",
-      "assessments": "Hindamised",
       "setup": {
         "strengthEmpty": "Vähemalt 12 märki. Kõige paremini sobivad mõned omavahel seosetud sõnad.",
-        "placeholderFirst": "Vähemalt 12 märki",
-        "placeholderSecond": "Sama parool",
         "noMatch": "Kaks parooli ei ühti.",
         "noWebCrypto": "See brauser ei toeta WebCryptot. Kasutage ajakohast brauserit HTTPS-i kaudu.",
         "alreadyConfigured": "Sellel kontol on juba aruandevõti ({keyId}), mis loodi teises vahekaardis või teises seadmes. Äsja sisestatud parooli ei salvestatud. Kasutage selle võtme parooli või asendage võti allpool.",
         "couldNotSave": "Aruandevõtit ei saanud salvestada.",
         "couldNotCreate": "Aruandevõtit ei saanud luua.",
         "createTitle": "Looge oma aruande parool",
-        "createIntro": "Brauser loob võtmepaari. Privaatvõti krüpteeritakse teie parooliga enne, kui see seadmest lahkub. Server saab krüpteeritud võtit salvestada, kuid ei saa aruannet avada.",
         "passphrase": "Parool",
         "repeatPassphrase": "Korrake parooli",
-        "noReset": "Parooli lähtestamist ei ole. Kui kaotate selle, jäävad selle võtmega pitseeritud aruanded suletuks. Hoidke seda paroolihalduris ja laadige pärast seda sammu alla taastekomplekt: komplekti ja parooliga saate aruande avada mis tahes seadmes.",
         "generating": "Võtme loomine...",
         "create": "Loo aruandevõti",
         "readyTitle": "Aruandevõti on valmis",
-        "readyText": "Selle konto uued lõpparuanded pitseeritakse selle võtmega. Hoidke oma parool turvaliselt. Me ei saa seda taastada.",
         "keyId": "võtme ID {keyId}",
         "created": "Loodud {date} · sellega on pitseeritud {count, plural, one {# aruanne} other {# aruannet}}",
         "downloadKit": "Laadi alla taastekomplekt",
@@ -210,7 +201,6 @@
         "earlierText": "Varasema võtmega pitseeritud aruanded avanevad endiselt selle võtme parooliga. Nende võtmetega ei pitseerita enam midagi.",
         "replaced": "Asendatud {date} · sellega on pitseeritud {count, plural, one {# aruanne} other {# aruannet}}",
         "kitFor": "Komplekt võtmele {keyId}",
-        "wasReplaced": "Aruandevõti asendati. Uued aruanded pitseeritakse võtmega {newKeyId}. Varem pitseeritud aruanded jäävad pitseerituks võtmega {oldKeyId} ja avanevad selle parooliga. Laadige uus taastekomplekt kohe alla.",
         "kitCurrent": "See komplekt kuulub teie praegusele võtmele ({keyId}).",
         "kitEarlier": "See komplekt kuulub selle konto varasemale võtmele ({keyId}).",
         "kitOther": "See komplekt on võtme {keyId} jaoks, mis ei ole selle konto võti.",
@@ -225,7 +215,6 @@
         "checkKit": "Kontrollitav taastekomplekt (valikuline)",
         "checking": "Kontrollimine...",
         "checkButton": "Kontrolli parooli",
-        "tickBox": "Märkige kast, et kinnitada, et mõistate, mis juhtub praeguse võtmega pitseeritud aruannetega.",
         "couldNotReplace": "Aruandevõtit ei saanud asendada.",
         "replaceTitle": "Kaotasite parooli? Asendage aruandevõti",
         "replaceText1": "Uus võti uue parooliga võtab nüüdsest üle iga aruande. Praegune võti ({keyId}) võetakse kasutuselt ja jääb varasemate võtmete alla nähtavaks.",
@@ -253,7 +242,11 @@
             "good": "Hea pikkus. Hoidke seda paroolihalduris.",
             "strong": "Tugev parool. Hoidke seda paroolihalduris."
           }
-        }
+        },
+        "onlyYou": "Seda teate ainult teie. Kui kaotate selle, jäävad teie aruanded suletuks. Hoidke seda paroolihalduris.",
+        "saveKit": "Salvestage taastekomplekt",
+        "saveKitLead": "Selle faili ja parooliga avate aruande mis tahes seadmes.",
+        "readyLead": "Ainult teie saate oma aruandeid avada."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "See ei õnnestunud. Proovige uuesti."
       },
       "notices": {
-        "added": "Domeen lisatud. Valige, kuidas soovite kontrolli tõendada.",
         "exists": "See domeen on juba teie kontol.",
-        "verified": "Domeen kontrollitud. Saate selle valida uues hindamises.",
-        "verified-resumed": "Domeen kontrollitud. Iga hindamine, mis seda tõendit ootas, on tagasi järjekorras oma vanal kohal.",
-        "sent": "Kood on teel. See aegub 15 minuti pärast.",
         "queued": "Kood on järjekorras, kuid meie e-posti pakkuja ei ole seda veel vastu võtnud. Kui see paari minuti jooksul ei saabu, küsige uus.",
-        "submitted": "Dokument kätte saadud. Meie töötajad vaatavad selle üle ja saate teate ning kirja, kui otsus on tehtud.",
         "switched-off": "Selle domeeni postkastikoodid on välja lülitatud. Keegi ei saa selle jaoks koodi, mitte üheski kontos, kuni lülitate need uuesti sisse.",
         "switched-on": "Selle domeeni postkastikoodid on uuesti sisse lülitatud.",
         "removed": "Domeen eemaldatud. Hoiame alles selle omandi tõendid ja varasemate hindamiste volituskirjed. Saate selle igal ajal uuesti lisada."
@@ -554,15 +542,6 @@
         "dev": "Kohalik arendus",
         "unknown": "Tundmatu viis"
       },
-      "phrases": {
-        "dns": "DNS-kirjega",
-        "file": "saidil oleva failiga",
-        "meta": "meta-sildiga",
-        "email": "rollipostkastiga",
-        "manual": "allkirjastatud volitusega",
-        "dev": "kohaliku arenduse lülitiga",
-        "unknown": "tundmatu viisiga"
-      },
       "state": {
         "verified": "Kontrollitud",
         "pending": "Kontrollimata",
@@ -572,30 +551,19 @@
         "revoked": "Tühistatud",
         "removed": "Eemaldatud"
       },
-      "eyebrow": "Omand",
       "title": "Teie domeenid.",
       "explainer": {
-        "title": "Viis viisi kontrolli tõendamiseks",
-        "dns": "Lisage TXT-kirje nimele _hackmywebsite.<teie domeen>.",
-        "file": "Serveerige väike tekstifail aadressil /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Pange üks meta-silt avalehe päisesse.",
-        "email": "Saadame kaheksakohalise koodi domeeni rollipostkasti, näiteks security@ või admin@.",
-        "manual": "Laadige üles allkirjastatud kinnitus, kui muud viisid pole võimalikud.",
         "why": "Miks me küsime: saidi testimine, mida te ei kontrolli, on rünnak, mitte hindamine.",
         "oneProof": "Ühest tõendist piisab. See katab täpse hostinime ja selle www-kuju; muud alamdomeenid on eraldi domeenid.",
         "valid": "Tõend kehtib 90 päeva.",
         "keep": "Hoidke DNS-kirje, fail või meta-silt alles: otsime seda uuesti, kui hindamine algab."
       },
       "listLabel": "Teie konto domeenid",
-      "emptyTitle": "Domeene veel pole",
-      "emptyText": "Lisage domeen, mida soovite hinnata. Seejärel valite, kuidas kontrolli tõendada.",
       "validUntil": "{method} · kehtib kuni {date}",
       "daysLeft": "({count, plural, one {# päev} other {# päeva}} jäänud)",
       "expiredOn": "Aegus {date}. Uute hindamiste alustamiseks kontrollige uuesti.",
       "expired": "Aegunud. Uute hindamiste alustamiseks kontrollige uuesti.",
       "revoked": "Meie töötajad tühistasid. Saate uuesti kontrollida.",
-      "inReview": "Allkirjastatud volitus ootab ülevaatust.",
-      "notVerified": "Veel kontrollimata.",
       "waitingRuns": "{count, plural, one {# hindamine ootab} other {# hindamist ootab}}, et see domeen uuesti kontrollitaks.",
       "proofAndRenewal": "Tõend ja uuendamine",
       "verifyThis": "Kontrolli seda domeeni",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Hosti {host} kontroll",
-        "domain": "Domeen",
-        "proven": "Tõendatud {phrase}. Kehtib kuni {date}. Katab {host} ja www.{host}.",
         "expiredOn": "Kontroll aegus {date}. Selle domeeni uusi hindamisi ei saa alustada enne, kui kontrollite seda uuesti.",
         "expired": "Kontroll aegus. Selle domeeni uusi hindamisi ei saa alustada enne, kui kontrollite seda uuesti.",
         "revokedReason": "Meie töötajad tühistasid kontrolli. Põhjus: {reason} Saate domeeni allpool uuesti kontrollida.",
         "revoked": "Meie töötajad tühistasid kontrolli. Saate domeeni allpool uuesti kontrollida.",
         "manualOpen": "Teie allkirjastatud volitus ootab ülevaatust. Vahepeal võite kasutada ka muud viisi.",
-        "notVerified": "Veel kontrollimata. Valige allpool üks viis. Ühest tõendist piisab.",
         "chooseMethod": "Valige viis",
         "fresh90": "Uus tõend lisab uued 90 päeva alates õnnestumise päevast.",
         "methods": "Kontrollimisviisid"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Kontrolli ilma tõendita (ainult kohalik arendus)",
       "remove": {
-        "title": "Eemalda see domeen",
-        "offer": "Võtke {host} oma kontolt välja, kui te seda enam ei vaja. Teil palutakse esmalt kinnitada. Tõendatu ja volitatu jääb salvestatuks.",
         "button": "Eemalda domeen",
         "blocked": "{count, plural, one {{host} ei saa eemaldada, kuni # selle hindamine on järjekorras, töös või ootab tõendit. Tühistage see või oodake, kuni see lõpeb, seejärel eemaldage domeen.} other {{host} ei saa eemaldada, kuni # selle hindamist on järjekorras, töös või ootavad tõendit. Tühistage need või oodake, kuni need lõpevad, seejärel eemaldage domeen.}}",
         "keep": "Jäta domeen alles",
         "confirmButton": "Eemalda {host}",
         "confirmTitle": "Eemaldada {host} teie kontolt?",
         "confirmText": "Domeen lahkub teie nimekirjast ja vabastab oma koha: kontol võib olla {max} domeeni. Selle kontroll lõpeb nüüd, seega selle jaoks ei saa uut hindamist alustada. Hoiame alles omandi tõendid ja varasemate hindamiste volituskirjed, sest need näitavad, kes millise testi lubas. Saate domeeni hiljem uuesti lisada ja seda veel kord kontrollida, uue avaldatava väärtusega."
+      },
+      "ask": {
+        "domain": "Mis on teie domeen?",
+        "method": "Kuidas tõendate, et see on teie oma?",
+        "mailbox": "Kuhu koodi saadame?",
+        "code": "Sisestage kood",
+        "again": "Saada uus kood",
+        "letter": "Laske kinnitus allkirjastada",
+        "signer": "Kes selle allkirjastas?",
+        "upload": "Laadige üles allkirjastatud kinnitus"
+      },
+      "hints": {
+        "dns": "Üks kirje teie DNS-is.",
+        "file": "Üks väike fail teie saidil.",
+        "meta": "Üks silt teie avalehel.",
+        "email": "Kood e-postiga aadressile admin@ või security@.",
+        "manual": "Allkirjastatud kinnitus. Võtab kauem aega."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "pole alustatud"
     },
+    "steps": {
+      "count": "Samm {step} / {total}",
+      "next": "Edasi",
+      "back": "Tagasi",
+      "copy": "Kopeeri",
+      "copied": "Kopeeritud"
+    },
     "newTest": {
       "errors": {
         "tier": "Valige pakett.",
@@ -846,10 +833,8 @@
       "ready": "valmis",
       "needed": "vajalik",
       "eyebrow": "Uus hindamine",
-      "title": "Valige pakett.",
       "intro": "Üks kindel hind testi kohta, ilma käibemaksuta. Kui teie saldo katab hinna, algab test sellest. Muidu maksate selle testi eest kassas ja see algab kohe, kui makse on kinnitatud, oma arvega. Lõpparuanne pitseeritakse teie võtmega.",
       "seeReport": "Vaadake, milline näeb välja aruanne.",
-      "priceLine": "Üks kindel hind testi kohta, ilma käibemaksuta. Test ei maksa kunagi rohkem kui selle hind.",
       "reviewBody": "Varem järjekorda pandud hindamised säilitavad ootamise ajal oma koha järjekorras ja broneeringu ning nende eest ei võeta vahepeal midagi. Küsimused ülevaatuse kohta:",
       "needsTwo": "Enne testi algust on vaja kahte asja.",
       "needsWhy": "Mõlemad kaitsevad teid: domeeni kontroll tagab, et keegi ei saa suunata parve saidile, mis pole tema oma, ja aruande parool tähendab, et ainult teie saate lõpparuande avada.",
@@ -863,12 +848,10 @@
         "text": "Aruanne pitseeritakse teie võtmega enne salvestamist.",
         "action": "Määra parool"
       },
-      "target": "1. Sihtmärk",
       "targetNote": "Tõendit kontrollitakse uuesti käivituse alguses, seega hoidke DNS-kirje, fail või meta-silt alles, kuni käivitus on lõppenud.",
       "domainReviewed": "Ülevaatusel. Selle domeeni jaoks uut hindamist ei saa enne, kui ülevaatus on suletud.",
       "proofUntil": "tõend kehtib kuni {date}",
       "furtherNotice": "edasise teateni",
-      "package": "2. Pakett",
       "balance": "Teie saldo: {amount} saadaval",
       "packageNote1": "Kiirskaneerimine kaardistab saidi ja kontrollib seda ainult lugemispäringutega. Pentest käivitab kogu parve ilma andmeid muutmata. Deep test võib ka tõendada mõju, muutes enda loodud objekte, ainult teie selgesõnalisel nõusolekul. Hinnad on ilma käibemaksuta; kui kohaldub käibemaks, lisab Stripe selle kassas.",
       "packageNote2": "Lõpetatud test maksab oma hinna, puhas tulemus paketi kindla summa (alates 50 €). Test, mis lõpeb varem või mille peatate, maksab tehtud töö, kuni hinnani. Mida käivitus ei kasuta, jääb teie saldole nii kauaks, kui see krediit kehtib. Rahakoti leht näitab kuupäevi.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Praegu ei oota midagi.",
       "waiting": "Praegu on uue käivituse ees {count, plural, one {# käivitus} other {# käivitust}}.",
       "afterQueue": "Pärast järjekorda panemist näitab käivituse leht teie kohta ja hinnangulist algust.",
-      "authorization": "3. Volitus",
       "authorizationNote": "Hoiame selle volituse kirjet iga käivitusega: kes selle andis, millal ning millise domeeni ja paketi jaoks.",
       "fromBalance": "Alusta saldost {price} eest",
       "pay": "Maksa {price} ja alusta",
       "noPayments": "Maksed ei ole praegu saadaval. Paketti, mille teie saldo katab, saab siiski alustada.",
-      "followLive": "Saate käivitust otse jälgida. Teavitame teid kohe, kui see algab."
+      "followLive": "Saate käivitust otse jälgida. Teavitame teid kohe, kui see algab.",
+      "askDomain": "Millist saiti testime?",
+      "askPackage": "Milline pakett?",
+      "priceShort": "Üks kindel hind testi kohta, ilma käibemaksuta.",
+      "askStart": "Nõustu ja alusta"
     },
     "orders": {
       "all": "Kõik hindamised",

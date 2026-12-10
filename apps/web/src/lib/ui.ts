@@ -8,3 +8,14 @@ export const BTN_PRIMARY =
 /** Secondary action on a light surface. */
 export const BTN_SECONDARY =
   "inline-flex items-center justify-center gap-2 rounded-[2px] border border-slate-300 bg-white text-slate-700 transition-colors hover:border-slate-500 hover:text-slate-900";
+
+/** One answer to choose: a card around a radio button or a tick box. The whole card can be pressed. */
+export const CHOICE =
+  "rounded-[2px] border border-slate-200 bg-white transition-colors hover:border-slate-400 has-[:checked]:border-blue-700 has-[:checked]:bg-blue-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-700";
+
+/** The radio button or tick box in it. */
+export const CHOICE_INPUT = "h-[18px] w-[18px] shrink-0 accent-blue-700 outline-none";
+
+/** The one field of a step. Its text is 16 pixels, so a phone does not zoom in on it. */
+export const STEP_INPUT =
+  "w-full rounded-[2px] border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-700/20";

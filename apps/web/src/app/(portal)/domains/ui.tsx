@@ -33,27 +33,8 @@ export function Flash({ tone, children }: { tone: "ok" | "error" | "info"; child
   return (
     <div role={tone === "error" ? "alert" : "status"} data-flash={tone} className="mt-6 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700">
       <Icon name={icon} size={18} className={`mt-0.5 ${colour}`} />
-      <p>{children}</p>
+      <p className="min-w-0">{children}</p>
     </div>
-  );
-}
-
-export function Label({ children, htmlFor }: { children: ReactNode; htmlFor?: string }) {
-  return (
-    <label htmlFor={htmlFor} className="text-xs font-medium text-slate-700">
-      {children}
-    </label>
-  );
-}
-
-export const INPUT = "mt-1.5 w-full rounded-[2px] border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-700";
-
-/** Something the customer must copy exactly. */
-export function CopyValue({ children, testId }: { children: string; testId?: string }) {
-  return (
-    <pre data-testid={testId} className="mt-2 overflow-x-auto rounded-[2px] border border-slate-200 bg-slate-50 px-3 py-2.5 font-mono text-xs leading-5 text-slate-800">
-      {children}
-    </pre>
   );
 }
 

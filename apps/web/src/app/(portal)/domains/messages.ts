@@ -103,14 +103,11 @@ export function errorMessage(code: string | undefined, t?: T): string | null {
   return ERROR_MESSAGES[code] ?? "That did not work. Try again.";
 }
 
+// Only what the next screen does not show by itself: "added", "sent", "submitted" and "verified" each lead to a
+// screen that says so.
 export const NOTICE_MESSAGES: Record<string, string> = {
-  added: "Domain added. Choose how you want to prove control.",
   exists: "This domain is already in your account.",
-  verified: "Domain verified. You can select it in a new assessment.",
-  "verified-resumed": "Domain verified. Every assessment that waited for this proof is back in the queue, in its old place.",
-  sent: "The code is on its way. It expires after 15 minutes.",
   queued: "The code is queued, but our mail provider did not accept it yet. If it has not arrived in a few minutes, request a new one.",
-  submitted: "Document received. Our staff review it and you get a notification and a mail when it is decided.",
   "switched-off": "Mailbox codes are switched off for this domain. Nobody gets a code for it, in any account, until you switch them on again.",
   "switched-on": "Mailbox codes are switched on again for this domain.",
   removed: "Domain removed. We keep its ownership proofs and the authorization records of earlier assessments. You can add it again at any time.",

@@ -169,8 +169,6 @@
       "emptyText": "Vi giver dig besked, når en kørsel starter, eller en statusopdatering er klar."
     },
     "reportKey": {
-      "eyebrow": "Adgang til rapporter",
-      "title": "Din rapportnøgle.",
       "intro": "Hver endelig rapport krypteres med denne nøgle, før portalen gemmer den, og dekrypteres kun i din browser. Portalen gemmer den forseglede rapport og din nøgle i låst form. Den gemmer ikke din adgangssætning.",
       "explainer": {
         "title": "Hvorfor en adgangssætning, og hvad den beskytter",
@@ -182,26 +180,19 @@
         "staffText": "Den endelige rapport forsegles med din nøgle. Medarbejdere og support kan håndtere den forseglede fil, ikke læse den.",
         "note": "Den forseglede rapport er den fulde rapport med beviser. De korte live-fund og statusopdateringer, du ser på en kørselsside, er ikke forseglet: portalen gemmer dem for at vise dem til dig. Adgangssætningen kan ikke nulstilles. Mister du den, forbliver rapporter forseglet med denne nøgle lukkede, og du kan erstatte nøglen til fremtidige rapporter."
       },
-      "dashboard": "Oversigt",
-      "assessments": "Test",
       "setup": {
         "strengthEmpty": "Mindst 12 tegn. Nogle få ord uden sammenhæng virker bedst.",
-        "placeholderFirst": "Mindst 12 tegn",
-        "placeholderSecond": "Samme adgangssætning",
         "noMatch": "De to adgangssætninger er ikke ens.",
         "noWebCrypto": "Denne browser understøtter ikke WebCrypto. Brug en opdateret browser over HTTPS.",
         "alreadyConfigured": "Denne konto har allerede en rapportnøgle ({keyId}), lavet i en anden fane eller på en anden enhed. Den adgangssætning, du lige har skrevet, blev ikke gemt. Brug den nøgles adgangssætning, eller erstat nøglen nedenfor.",
         "couldNotSave": "Kunne ikke gemme rapportnøglen.",
         "couldNotCreate": "Kunne ikke oprette rapportnøglen.",
         "createTitle": "Opret din rapportadgangssætning",
-        "createIntro": "Browseren genererer et nøglepar. Den private nøgle krypteres med din adgangssætning, før den forlader denne enhed. Serveren kan gemme den krypterede nøgle, men den kan ikke åbne en rapport.",
         "passphrase": "Adgangssætning",
         "repeatPassphrase": "Gentag adgangssætning",
-        "noReset": "Adgangssætningen kan ikke nulstilles. Mister du den, forbliver rapporter forseglet med denne nøgle lukkede. Gem den i en adgangskodeadministrator, og download gendannelsessættet efter dette trin: med sættet og adgangssætningen kan du åbne en rapport på enhver enhed.",
         "generating": "Genererer nøgle...",
         "create": "Opret rapportnøgle",
         "readyTitle": "Rapportnøglen er klar",
-        "readyText": "Nye endelige rapporter for denne konto forsegles med denne nøgle. Pas godt på din adgangssætning. Vi kan ikke gendanne den.",
         "keyId": "nøgle-id {keyId}",
         "created": "Oprettet {date} · {count, plural, one {# rapport} other {# rapporter}} forseglet med den",
         "downloadKit": "Download gendannelsessæt",
@@ -210,7 +201,6 @@
         "earlierText": "Rapporter forseglet med en tidligere nøgle åbner stadig med den adgangssætning, den nøgle havde. Der forsegles ikke længere noget med disse nøgler.",
         "replaced": "Erstattet {date} · {count, plural, one {# rapport} other {# rapporter}} forseglet med den",
         "kitFor": "Sæt til {keyId}",
-        "wasReplaced": "Rapportnøglen blev erstattet. Nye rapporter forsegles med {newKeyId}. Rapporter forseglet før forbliver forseglet med {oldKeyId} og åbner med dens adgangssætning. Download det nye gendannelsessæt nu.",
         "kitCurrent": "Dette sæt hører til din nuværende nøgle ({keyId}).",
         "kitEarlier": "Dette sæt hører til en tidligere nøgle på denne konto ({keyId}).",
         "kitOther": "Dette sæt er til nøgle {keyId}, som ikke er en nøgle på denne konto.",
@@ -225,7 +215,6 @@
         "checkKit": "Gendannelsessæt, der skal tjekkes (valgfrit)",
         "checking": "Tjekker...",
         "checkButton": "Tjek adgangssætning",
-        "tickBox": "Sæt kryds i feltet for at bekræfte, at du forstår, hvad der sker med de rapporter, der er forseglet med den nuværende nøgle.",
         "couldNotReplace": "Kunne ikke erstatte rapportnøglen.",
         "replaceTitle": "Mistet adgangssætningen? Erstat rapportnøglen",
         "replaceText1": "En ny nøgle med en ny adgangssætning overtager for alle rapporter fra nu af. Den nuværende nøgle ({keyId}) udfases og står fortsat under tidligere nøgler.",
@@ -253,7 +242,11 @@
             "good": "En god længde. Gem den i en adgangskodeadministrator.",
             "strong": "En stærk adgangssætning. Gem den i en adgangskodeadministrator."
           }
-        }
+        },
+        "onlyYou": "Kun du kender den. Mister du den, forbliver dine rapporter lukkede. Gem den i en adgangskodeadministrator.",
+        "saveKit": "Gem dit gendannelsessæt",
+        "saveKitLead": "Med denne fil og din adgangssætning åbner du en rapport på enhver enhed.",
+        "readyLead": "Kun du kan åbne dine rapporter."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "Det lykkedes ikke. Prøv igen."
       },
       "notices": {
-        "added": "Domæne tilføjet. Vælg, hvordan du vil bevise kontrol.",
         "exists": "Dette domæne er allerede på din konto.",
-        "verified": "Domæne bekræftet. Du kan vælge det i en ny test.",
-        "verified-resumed": "Domæne bekræftet. Alle test, der ventede på dette bevis, er tilbage i køen på deres gamle plads.",
-        "sent": "Koden er på vej. Den udløber efter 15 minutter.",
         "queued": "Koden er sat i kø, men vores mailudbyder har ikke accepteret den endnu. Er den ikke kommet om et par minutter, så bed om en ny.",
-        "submitted": "Dokument modtaget. Vores medarbejdere gennemgår det, og du får en notifikation og en mail, når der er truffet en afgørelse.",
         "switched-off": "Postkassekoder er slået fra for dette domæne. Ingen får en kode til det, på nogen konto, før du slår dem til igen.",
         "switched-on": "Postkassekoder er slået til igen for dette domæne.",
         "removed": "Domæne fjernet. Vi gemmer dets ejerskabsbeviser og tilladelserne for tidligere test. Du kan tilføje det igen når som helst."
@@ -554,15 +542,6 @@
         "dev": "Lokal udvikling",
         "unknown": "Ukendt metode"
       },
-      "phrases": {
-        "dns": "en DNS-post",
-        "file": "en fil på sitet",
-        "meta": "et meta-tag",
-        "email": "en rollepostkasse",
-        "manual": "en underskrevet tilladelse",
-        "dev": "den lokale udviklingskontakt",
-        "unknown": "en ukendt metode"
-      },
       "state": {
         "verified": "Bekræftet",
         "pending": "Ikke bekræftet",
@@ -572,30 +551,19 @@
         "revoked": "Trukket tilbage",
         "removed": "Fjernet"
       },
-      "eyebrow": "Ejerskab",
       "title": "Dine domæner.",
       "explainer": {
-        "title": "Fem måder at bevise kontrol på",
-        "dns": "Tilføj en TXT-post på _hackmywebsite.<dit domæne>.",
-        "file": "Server en lille tekstfil på /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Sæt ét meta-tag i forsidens head.",
-        "email": "Vi mailer en ottecifret kode til en rollepostkasse på domænet, som security@ eller admin@.",
-        "manual": "Upload en underskrevet erklæring, når de andre måder ikke er mulige.",
         "why": "Hvorfor vi spørger: at teste et site, du ikke har kontrol over, er et angreb, ikke en test.",
         "oneProof": "Ét bevis er nok. Det dækker præcis det hostnavn og dets www-form; andre subdomæner er separate domæner.",
         "valid": "Et bevis gælder i 90 dage.",
         "keep": "Lad en DNS-post, fil eller et meta-tag blive: vi kigger efter det igen, når en test starter."
       },
       "listLabel": "Domæner på din konto",
-      "emptyTitle": "Ingen domæner endnu",
-      "emptyText": "Tilføj det domæne, du vil have testet. Derefter vælger du, hvordan du vil bevise kontrol.",
       "validUntil": "{method} · gyldigt til {date}",
       "daysLeft": "({count, plural, one {# dag} other {# dage}} tilbage)",
       "expiredOn": "Udløb den {date}. Bekræft igen for at starte nye test.",
       "expired": "Udløbet. Bekræft igen for at starte nye test.",
       "revoked": "Trukket tilbage af vores medarbejdere. Du kan bekræfte igen.",
-      "inReview": "Underskrevet tilladelse venter på gennemgang.",
-      "notVerified": "Ikke bekræftet endnu.",
       "waitingRuns": "{count, plural, one {# test venter} other {# test venter}} på, at dette domæne bekræftes igen.",
       "proofAndRenewal": "Bevis og fornyelse",
       "verifyThis": "Bekræft dette domæne",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Bekræftelse af {host}",
-        "domain": "Domæne",
-        "proven": "Bevist med {phrase}. Gyldigt til {date}. Dækker {host} og www.{host}.",
         "expiredOn": "Bekræftelsen udløb den {date}. Nye test for dette domæne kan ikke starte, før du bekræfter det igen.",
         "expired": "Bekræftelsen er udløbet. Nye test for dette domæne kan ikke starte, før du bekræfter det igen.",
         "revokedReason": "Vores medarbejdere har trukket bekræftelsen tilbage. Årsag: {reason} Du kan bekræfte domænet igen nedenfor.",
         "revoked": "Vores medarbejdere har trukket bekræftelsen tilbage. Du kan bekræfte domænet igen nedenfor.",
         "manualOpen": "Din underskrevne tilladelse venter på gennemgang. Du kan også bruge en anden metode imens.",
-        "notVerified": "Ikke bekræftet endnu. Vælg én metode nedenfor. Ét bevis er nok.",
         "chooseMethod": "Vælg en metode",
         "fresh90": "Et nyt bevis giver 90 nye dage fra den dag, det lykkes.",
         "methods": "Bekræftelsesmetoder"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Bekræft uden bevis (kun lokal udvikling)",
       "remove": {
-        "title": "Fjern dette domæne",
-        "offer": "Fjern {host} fra din konto, når du ikke længere har brug for det. Du bliver bedt om at bekræfte først. Det, der er bevist og godkendt, forbliver registreret.",
         "button": "Fjern domæne",
         "blocked": "{count, plural, one {{host} kan ikke fjernes, mens # test for det er i kø, kører eller venter på et bevis. Annuller den, eller vent til den er færdig, og fjern så domænet.} other {{host} kan ikke fjernes, mens # test for det er i kø, kører eller venter på et bevis. Annuller dem, eller vent til de er færdige, og fjern så domænet.}}",
         "keep": "Behold domænet",
         "confirmButton": "Fjern {host}",
         "confirmTitle": "Fjern {host} fra din konto?",
         "confirmText": "Domænet forsvinder fra din liste og frigør sin plads: en konto kan have {max} domæner. Dets bekræftelse slutter nu, så der kan ikke startes en ny test for det. Vi gemmer ejerskabsbeviserne og tilladelserne for tidligere test, fordi de viser, hvem der tillod hvilken test. Du kan tilføje domænet igen senere og bekræfte det igen, med en ny værdi at offentliggøre."
+      },
+      "ask": {
+        "domain": "Hvad er dit domæne?",
+        "method": "Hvordan viser du, at det er dit?",
+        "mailbox": "Hvor skal vi sende koden hen?",
+        "code": "Indtast koden",
+        "again": "Send en ny kode",
+        "letter": "Få erklæringen underskrevet",
+        "signer": "Hvem har underskrevet den?",
+        "upload": "Upload den underskrevne erklæring"
+      },
+      "hints": {
+        "dns": "Én post i din DNS.",
+        "file": "Én lille fil på dit site.",
+        "meta": "Ét tag på din forside.",
+        "email": "En kode med mail til admin@ eller security@.",
+        "manual": "En underskrevet erklæring. Tager længere tid."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "ikke startet"
     },
+    "steps": {
+      "count": "Trin {step} af {total}",
+      "next": "Næste",
+      "back": "Tilbage",
+      "copy": "Kopiér",
+      "copied": "Kopieret"
+    },
     "newTest": {
       "errors": {
         "tier": "Vælg en pakke.",
@@ -846,10 +833,8 @@
       "ready": "klar",
       "needed": "mangler",
       "eyebrow": "Ny test",
-      "title": "Vælg en pakke.",
       "intro": "Én fast pris pr. test, ekskl. moms. Når din saldo dækker prisen, starter testen fra den. Ellers betaler du for testen ved betalingen, og den starter, så snart betalingen er bekræftet, med sin egen faktura. Den endelige rapport forsegles med din nøgle.",
       "seeReport": "Se, hvordan en rapport ser ud.",
-      "priceLine": "Én fast pris pr. test, ekskl. moms. En test koster aldrig mere end prisen.",
       "reviewBody": "Test, du satte i kø før, beholder deres plads i køen og deres reservation, mens de venter, og der trækkes intet for dem imens. Spørgsmål om gennemgangen:",
       "needsTwo": "Der skal to ting til, før en test kan starte.",
       "needsWhy": "Begge beskytter dig: domænetjekket sikrer, at ingen kan rette sværmen mod et site, der ikke er deres, og rapportadgangssætningen betyder, at kun du kan åbne den endelige rapport.",
@@ -863,12 +848,10 @@
         "text": "Rapporten forsegles med din nøgle, før den gemmes.",
         "action": "Opret en adgangssætning"
       },
-      "target": "1. Mål",
       "targetNote": "Beviset tjekkes igen, når kørslen starter, så lad DNS-posten, filen eller meta-tagget blive, til kørslen er færdig.",
       "domainReviewed": "Under gennemgang. Ingen ny test for dette domæne, før gennemgangen er afsluttet.",
       "proofUntil": "bevis gyldigt til {date}",
       "furtherNotice": "indtil videre",
-      "package": "2. Pakke",
       "balance": "Din saldo: {amount} tilgængelig",
       "packageNote1": "Hurtig scanning kortlægger sitet og tjekker det med læsende forespørgsler. Pentest kører hele sværmen uden at ændre data. Deep-testen må også bevise konsekvens ved at ændre objekter, den selv opretter, kun med dit udtrykkelige samtykke. Priserne er ekskl. moms; hvor der skal betales moms, lægger Stripe den til ved betalingen.",
       "packageNote2": "En færdig test koster sin pris, et rent resultat et fast beløb pr. pakke (fra €50). En test, der slutter tidligt, eller som du stopper, koster det udførte arbejde, op til prisen. Det, en kørsel ikke bruger, bliver på din saldo, så længe kreditten gælder. Saldosiden viser datoerne.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Intet venter lige nu.",
       "waiting": "{count, plural, one {# kørsel er} other {# kørsler er}} foran en ny lige nu.",
       "afterQueue": "Når du har sat den i kø, viser kørselssiden din plads og et forventet starttidspunkt.",
-      "authorization": "3. Tilladelse",
       "authorizationNote": "Vi gemmer denne tilladelse med hver kørsel: hvem der gav den, hvornår, og for hvilket domæne og hvilken pakke.",
       "fromBalance": "Start med {price} fra din saldo",
       "pay": "Betal {price}, og start",
       "noPayments": "Betalinger er ikke tilgængelige lige nu. En pakke, som din saldo dækker, kan stadig starte.",
-      "followLive": "Du kan følge kørslen live. Vi giver dig besked, så snart den starter."
+      "followLive": "Du kan følge kørslen live. Vi giver dig besked, så snart den starter.",
+      "askDomain": "Hvilket site skal vi teste?",
+      "askPackage": "Hvilken pakke?",
+      "priceShort": "Én fast pris pr. test, ekskl. moms.",
+      "askStart": "Accepter og start"
     },
     "orders": {
       "all": "Alle test",

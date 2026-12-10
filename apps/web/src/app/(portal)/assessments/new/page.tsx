@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ClientMessages } from "@/i18n/client-messages";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
@@ -6,7 +7,7 @@ import { AUTHORIZATION_VERSION, DEEP_AUTHORIZATION, STANDARD_AUTHORIZATION } fro
 import { AGREEMENT_DOCS, legalText } from "@/lib/legal";
 import { ON_REQUEST, PACKAGES } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
-import type { PackageTier } from "@/lib/packages";
+import type { PackageTier, TestPackage } from "@/lib/packages";
 import { getI18n } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
 import { priceLabelText, priceText } from "../../run-status";
@@ -14,24 +15,30 @@ import { supportEmail } from "@/lib/email-sender";
 import { holdHost, holdIndex, queueSnapshot } from "@/lib/queue";
 import { reportKeyFor } from "@/lib/run-lifecycle";
 import { paymentProvider } from "@/lib/stripe-payments";
+import { CHOICE, CHOICE_INPUT } from "@/lib/ui";
 import { walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
-import { BTN_PRIMARY } from "@/lib/ui";
-import { IconLines, MoreInfo } from "@/components/portal/more-info";
+import { MoreInfo } from "@/components/portal/more-info";
+import { Chosen, StepFlow, StepSubmit, TickWhen } from "@/components/portal/step-flow";
 import { createAssessmentAction } from "../actions";
-import { AllowlistNote, publishedScannerRanges } from "../allowlist-note";
+import { AllowlistNote } from "../allowlist-note";
 
 export const dynamic = "force-dynamic";
 
 const ERROR_KEYS = new Set(["tier", "consent", "consent-deep", "statement", "balance", "domain", "expired", "key", "hold", "hold-domain", "rate", "failed", "checkout", "payments", "deletion"]);
 
-/** The radio of each package carries a class, so the form shows the button of the package that is chosen (CSS only). */
+/** The step an error is about. Every other error is about the last one. */
+const ERROR_STEP: Record<string, number> = { domain: 1, expired: 1, "hold-domain": 1, tier: 2 };
+
+/** The radio of each package carries a class, so the form shows what belongs to the package that is chosen (CSS only). */
 const RADIO_CLASS: Record<PackageTier, string> = { RECON: "pkg-recon", PENTEST: "pkg-pentest", DEEP: "tier-deep" };
 const SHOW_WHEN_CHOSEN: Record<PackageTier, string> = {
-  RECON: "hidden group-has-[.pkg-recon:checked]:inline-flex",
-  PENTEST: "hidden group-has-[.pkg-pentest:checked]:inline-flex",
-  DEEP: "hidden group-has-[.tier-deep:checked]:inline-flex",
+  RECON: "hidden group-has-[.pkg-recon:checked]:contents",
+  PENTEST: "hidden group-has-[.pkg-pentest:checked]:contents",
+  DEEP: "hidden group-has-[.tier-deep:checked]:contents",
 };
+/** The answers that stay in the address while the customer goes through the steps. */
+const REMEMBER = { domainId: "domain", tier: "tier", premium: "premium" };
 
 function Requirement({ done, title, text, href, action, t }: { done: boolean; title: string; text: string; href: string; action: string; t: Translate }) {
   return (
@@ -54,7 +61,7 @@ function Requirement({ done, title, text, href, action, t }: { done: boolean; ti
 export default async function NewAssessmentPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; premium?: string }>;
+  searchParams: Promise<{ error?: string; domain?: string; tier?: string; premium?: string }>;
 }) {
   const user = await requireUser();
   const { t, f } = await getI18n("portal.newTest");
@@ -62,7 +69,7 @@ export default async function NewAssessmentPage({
   const more = tAll("portal.explainer.more");
   const params = await searchParams;
   const now = new Date();
-  const [wallet, domains, key, queue, holds, published] = await Promise.all([
+  const [wallet, domains, key, queue, holds] = await Promise.all([
     // The figure the wallet page shows: credit that passed its date is taken off first.
     walletForDisplay(user.id),
     prisma.domain.findMany({
@@ -72,8 +79,6 @@ export default async function NewAssessmentPage({
     reportKeyFor(user.id),
     queueSnapshot(),
     holdIndex(),
-    // A published range is something to allowlist before queueing: then the note is open.
-    publishedScannerRanges(),
   ]);
   // Contract D8: an account or a domain under an open hold cannot queue (the action refuses it too).
   const underReview = holds.users.has(user.id);
@@ -92,245 +97,299 @@ export default async function NewAssessmentPage({
     tAll("packages.cleanNote", { fees: PACKAGES.map(({ tier }) => `${tAll(`packages.${tier}.name`)} ${priceText(f, fees[tier])}`).join(" · ") });
   const quoteHref = `mailto:${support}?subject=${encodeURIComponent(ON_REQUEST.mailSubject)}`;
 
-  return (
-    <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{t("title")}</h1>
+  // The answers so far, as the address holds them. The only domain there is, is chosen already.
+  const asked = freeDomains.find((domain) => domain.id === params.domain);
+  const chosenDomain = asked ?? (freeDomains.length === 1 ? freeDomains[0] : undefined);
+  const askedTier = PACKAGES.find((entry) => entry.tier === params.tier)?.tier;
+  const chosenTier: PackageTier = askedTier ?? "PENTEST";
+  const premium = params.premium === "1";
+  // How far the steps are open: the package after a domain, and paying after a package.
+  const reach = !chosenDomain ? 1 : askedTier ? 3 : 2;
 
-      {error ? (
-        <div className="mt-6 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700" role="alert">
-          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
-          {error}
-        </div>
-      ) : null}
+  const notice = error ? (
+    <div className="mt-6 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700" role="alert">
+      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
+      {error}
+    </div>
+  ) : null;
 
-      {underReview ? (
-        <div className="mt-8 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-700" role="status" data-under-review="account">
-          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
-          <div>
-            <p className="font-medium text-slate-900">{t("errors.hold")}</p>
-            <p className="mt-1 text-slate-600">
-              {t("reviewBody")}{" "}
-              <a className="text-blue-700 hover:underline" href={`mailto:${support}`}>
-                {support}
-              </a>
-              .
-            </p>
-          </div>
-        </div>
-      ) : !canStart ? (
-        <>
-          <p className="mt-6 flex max-w-2xl items-start gap-2 text-sm leading-6 text-slate-700">
-            <Icon name="checklist" size={18} className="mt-0.5 shrink-0 text-blue-700" />
-            <span>{t("needsTwo")}</span>
-          </p>
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <Requirement
-              done={domains.length > 0}
-              title={t("reqDomain.title")}
-              text={t("reqDomain.text")}
-              href="/domains"
-              action={t("reqDomain.action")}
-              t={t}
-            />
-            <Requirement
-              done={Boolean(key)}
-              title={t("reqKey.title")}
-              text={t("reqKey.text")}
-              href="/report-key"
-              action={t("reqKey.action")}
-              t={t}
-            />
-          </div>
-          <MoreInfo className="mt-4" label={more}>
-            {t("needsWhy")}
-          </MoreInfo>
-        </>
-      ) : (
-        <form action={createAssessmentAction} className="group mt-6 space-y-6" data-new-test>
-          <input type="hidden" name="statementVersion" value={AUTHORIZATION_VERSION} />
-
-          <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="text-sm font-semibold text-slate-900">{t("target")}</h2>
-            <IconLines className="mt-2" lines={[["verified_user", t("targetNote")]]} />
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {domains.map((domain) => {
-                const reviewed = reviewedHost(domain.hostname);
-                return (
-                  <label
-                    key={domain.id}
-                    className={`flex items-center gap-3 rounded-[2px] border border-slate-200 p-3 text-sm has-[:checked]:border-blue-700 has-[:checked]:bg-blue-50 ${reviewed ? "bg-slate-50" : "cursor-pointer"}`}
-                  >
-                    <input
-                      type="radio"
-                      name="domainId"
-                      value={domain.id}
-                      required
-                      disabled={reviewed}
-                      defaultChecked={!reviewed && freeDomains.length === 1}
-                    />
-                    <span>
-                      <span className="block font-medium text-slate-900">{domain.hostname}</span>
-                      <span className="block text-xs text-slate-500">
-                        {reviewed
-                          ? t("domainReviewed")
-                          : t("proofUntil", { date: domain.expiresAt ? f.date(domain.expiresAt) : t("furtherNotice") })}
-                      </span>
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-            <MoreInfo className="mt-4 border-t border-slate-100 pt-4" label={tAll("portal.run.source")} open={published.length > 0}>
-              <AllowlistNote />
-            </MoreInfo>
-          </section>
-
-          <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-sm font-semibold text-slate-900">{t("package")}</h2>
-              <p className="text-xs text-slate-500" data-available={available}>
-                {t("balance", { amount: f.eur(available) })}
+  if (underReview || !canStart) {
+    return (
+      <div>
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{t("eyebrow")}</h1>
+        {notice}
+        {underReview ? (
+          <div className="mt-8 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-700" role="status" data-under-review="account">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+            <div>
+              <p className="font-medium text-slate-900">{t("errors.hold")}</p>
+              <p className="mt-1 text-slate-600">
+                {t("reviewBody")}{" "}
+                <a className="text-blue-700 hover:underline" href={`mailto:${support}`}>
+                  {support}
+                </a>
+                .
               </p>
             </div>
-            <IconLines className="mt-2" lines={[["sell", t("priceLine")]]} />
-            <div className="mt-4 grid gap-3 lg:grid-cols-2 xl:grid-cols-4">
-              {PACKAGES.map((entry) => {
-                const tier = ASSESSMENT_TIERS.find((candidate) => candidate.id === entry.tier);
-                return (
-                  <label
-                    key={entry.tier}
-                    className="flex cursor-pointer flex-col rounded-[2px] border border-slate-200 p-4 has-[:checked]:border-blue-700 has-[:checked]:bg-blue-50"
-                    data-package={entry.tier}
-                  >
-                    <input type="radio" name="tier" value={entry.tier} required defaultChecked={entry.tier === "PENTEST"} className={RADIO_CLASS[entry.tier]} />
-                    <span className="mt-2 flex items-baseline justify-between gap-2">
-                      <span className="text-sm font-semibold text-slate-900">{tAll(`packages.${entry.tier}.name`)}</span>
-                      <span className="font-mono text-sm text-slate-900">
-                        <span className="group-has-[.elite-check:checked]:hidden" data-price={entry.priceCents}>
-                          {priceLabelText(tAll, f, entry)}
+          </div>
+        ) : (
+          <>
+            <p className="mt-6 flex max-w-2xl items-start gap-2 text-sm leading-6 text-slate-700">
+              <Icon name="checklist" size={18} className="mt-0.5 shrink-0 text-blue-700" />
+              <span>{t("needsTwo")}</span>
+            </p>
+            <div className="mt-4 grid gap-4 lg:grid-cols-2">
+              <Requirement
+                done={domains.length > 0}
+                title={t("reqDomain.title")}
+                text={t("reqDomain.text")}
+                href="/domains"
+                action={t("reqDomain.action")}
+                t={t}
+              />
+              <Requirement
+                done={Boolean(key)}
+                title={t("reqKey.title")}
+                text={t("reqKey.text")}
+                href="/report-key"
+                action={t("reqKey.action")}
+                t={t}
+              />
+            </div>
+            <MoreInfo className="mt-4" label={more}>
+              {t("needsWhy")}
+            </MoreInfo>
+          </>
+        )}
+      </div>
+    );
+  }
+
+  /** The price of a package, and the price of its Elite variant while that box is ticked. */
+  const price = (entry: TestPackage, show: (cents: number) => string) => (
+    <>
+      <span className="group-has-[.elite-check:checked]:hidden" data-price={entry.priceCents}>
+        {show(entry.priceCents)}
+      </span>
+      <span className="hidden group-has-[.elite-check:checked]:inline" data-elite-price={entry.premium?.priceCents}>
+        {show(entry.premium?.priceCents ?? entry.priceCents)}
+      </span>
+    </>
+  );
+
+  const domainStep = (
+    <>
+      <div className="mt-6 grid gap-3">
+        {domains.map((domain) => {
+          const reviewed = reviewedHost(domain.hostname);
+          return (
+            <label key={domain.id} className={`flex items-center gap-4 p-4 ${CHOICE} ${reviewed ? "opacity-60" : "cursor-pointer"}`}>
+              <input
+                type="radio"
+                name="domainId"
+                value={domain.id}
+                required
+                disabled={reviewed}
+                defaultChecked={domain.id === chosenDomain?.id}
+                className={CHOICE_INPUT}
+              />
+              <span className="min-w-0">
+                <span className="block text-base font-semibold break-all text-slate-900">{domain.hostname}</span>
+                <span className="block text-xs leading-5 text-slate-500">
+                  {reviewed ? t("domainReviewed") : t("proofUntil", { date: domain.expiresAt ? f.date(domain.expiresAt) : t("furtherNotice") })}
+                </span>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+      <Link className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:underline" href="/domains?add=1">
+        <Icon name="add" size={18} />
+        {tAll("portal.domains.addTitle")}
+      </Link>
+      <MoreInfo className="mt-6" label={tAll("portal.run.source")}>
+        <AllowlistNote />
+        <p className="mt-2">{t("targetNote")}</p>
+      </MoreInfo>
+    </>
+  );
+
+  const packageStep = (
+    <>
+      <div className="mt-6 grid gap-3">
+        {PACKAGES.map((entry) => {
+          const tier = ASSESSMENT_TIERS.find((candidate) => candidate.id === entry.tier);
+          return (
+            <label key={entry.tier} className={`group/package flex cursor-pointer items-start gap-4 p-4 ${CHOICE}`} data-package={entry.tier}>
+              <input
+                type="radio"
+                name="tier"
+                value={entry.tier}
+                required
+                defaultChecked={entry.tier === chosenTier}
+                className={`${CHOICE_INPUT} mt-1 ${RADIO_CLASS[entry.tier]}`}
+              />
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <span className="text-base font-semibold text-slate-900">{tAll(`packages.${entry.tier}.name`)}</span>
+                  <span className="font-mono text-base font-medium text-slate-900">
+                    {price(entry, (cents) => priceLabelText(tAll, f, { priceCents: cents, fromPrice: entry.fromPrice }))}
+                    <span className="relative -top-0.5 ms-px text-[10px] text-slate-400">*</span>
+                  </span>
+                </span>
+                <span className="mt-1 block text-sm leading-6 text-slate-600">{tAll(`packages.${entry.tier}.summary`)}</span>
+                {/* What is in it, for the package that is chosen. */}
+                <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 group-has-[:checked]/package:grid-rows-[1fr] motion-reduce:transition-none">
+                  <span className="invisible block overflow-hidden group-has-[:checked]/package:visible">
+                    <span className="block space-y-1.5 pt-3">
+                      {[...entry.contents.map((_, index) => tAll(`packages.${entry.tier}.contents.${index}`)), ...(tier ? [tAll("tiers.briefings")] : [])].map((item) => (
+                        <span key={item} className="flex gap-2 text-[13px] leading-5 text-slate-600">
+                          <Icon name="check" size={16} className="mt-0.5 shrink-0 text-blue-700" />
+                          {item}
                         </span>
-                        <span className="hidden group-has-[.elite-check:checked]:inline" data-elite-price={entry.premium?.priceCents}>
-                          {priceLabelText(tAll, f, { priceCents: entry.premium?.priceCents ?? entry.priceCents, fromPrice: entry.fromPrice })}
-                        </span>
-                        <span className="relative -top-0.5 ml-px text-[10px] text-slate-400">*</span>
+                      ))}
+                      <span className="flex gap-2 text-[13px] leading-5 text-slate-600">
+                        <Icon name="schedule" size={16} className="mt-0.5 shrink-0 text-blue-700" />
+                        {t("usually", { typical: tAll(`tiers.bands.${durationBand(entry.priceCents).id}.typical`) })}
                       </span>
                     </span>
-                    <span className="mt-2 block text-xs leading-5 text-slate-500">{tAll(`packages.${entry.tier}.summary`)}</span>
-                    <ul className="mt-3 space-y-1.5">
-                      {entry.contents.map((_, index) => tAll(`packages.${entry.tier}.contents.${index}`)).map((item) => (
-                        <li key={item} className="flex gap-2 text-[11px] leading-5 text-slate-600">
-                          <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-700" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    {tier ? <span className="mt-3 block text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{tAll("tiers.briefings")}</span> : null}
-                    <span className="mt-2 block text-[11px] text-slate-400">{t("usually", { typical: tAll(`tiers.bands.${durationBand(entry.priceCents).id}.typical`) })}</span>
-                  </label>
-                );
-              })}
-              <div className="flex flex-col rounded-[2px] border border-slate-200 p-4" data-package="on-request">
-                <span className="flex items-baseline justify-between gap-2">
-                  <span className="text-sm font-semibold text-slate-900">{tAll("packages.onRequest.name")}</span>
-                  <span className="text-sm text-slate-900">{tAll("packages.onRequest.priceLabel")}</span>
+                  </span>
                 </span>
-                <span className="mt-2 block text-xs leading-5 text-slate-500">{tAll("packages.onRequest.summary")}</span>
-                <ul className="mt-3 space-y-1.5">
-                  {ON_REQUEST.contents.map((_, index) => tAll(`packages.onRequest.contents.${index}`)).map((item) => (
-                    <li key={item} className="flex gap-2 text-[11px] leading-5 text-slate-600">
-                      <Icon name="check" size={14} className="mt-0.5 shrink-0 text-blue-700" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <a className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-blue-700 hover:underline" href={quoteHref} data-quote>
-                  {t("quote")} <Icon name="arrow_forward" size={15} />
-                </a>
-              </div>
-            </div>
-            <div className="mt-4 rounded-[2px] border border-blue-200 bg-blue-50/60 p-4" data-elite>
-              <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
-                <input name="premium" type="checkbox" value="on" defaultChecked={params.premium === "1"} className="elite-check mt-1" />
-                <span>
-                  <span className="font-semibold text-slate-900">{tAll("packages.elite.title")}</span>
-                  <span className="mt-1 block text-xs leading-5 text-slate-600">{tAll("packages.elite.note")}</span>
-                </span>
-              </label>
-            </div>
-            <IconLines
-              className="mt-4 border-t border-slate-100 pt-4"
-              lines={[["schedule", `${t("fifo")} ${waiting === 0 ? t("nothingWaiting") : t("waiting", { count: waiting })} ${t("afterQueue")}`]]}
-            />
-            <MoreInfo className="mt-3" label={more} href="/sample-report" hrefLabel={t("seeReport")}>
-              <p>{t("intro")}</p>
-              <p className="mt-2">{t("packageNote1")}</p>
-              <p className="mt-2">{t("packageNote2")}</p>
-            </MoreInfo>
-            <p className="mt-4 text-[11px] leading-4 text-slate-500" data-clean-note>
-              <span className="group-has-[.elite-check:checked]:hidden">* {cleanNote(CLEAN_FEE_CENTS)}</span>
-              <span className="hidden group-has-[.elite-check:checked]:inline">* {cleanNote(ELITE_CLEAN_FEE_CENTS)}</span>
-            </p>
-          </section>
-
-          <section className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="text-sm font-semibold text-slate-900">{t("authorization")}</h2>
-            <IconLines className="mt-2" lines={[["gavel", t("authorizationNote")]]} />
-            <label className="mt-4 flex items-start gap-3 text-sm leading-6 text-slate-700">
-              <input name="consent" type="checkbox" required className="mt-1" />
-              <span>{STANDARD_AUTHORIZATION}</span>
+              </span>
             </label>
-            {/* The four documents the statement accepts, by the titles it names them with. A new tab, so the form keeps its choices. */}
-            <p className="ms-7 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-5 text-slate-500" data-agreement-links>
-              <span>{tAll("legal.referenced")}</span>
-              {AGREEMENT_DOCS.map((doc) => (
-                <a key={doc.slug} className="font-medium text-blue-700 hover:underline" href={`/legal/${doc.slug}`} target="_blank" rel="noopener">
-                  {legalText(doc.slug, "en").text.title}
-                </a>
-              ))}
-            </p>
-            <label className="mt-4 hidden items-start gap-3 text-sm leading-6 text-slate-700 group-has-[.tier-deep:checked]:flex">
-              <input name="consentDeep" type="checkbox" className="mt-1" />
-              <span>{DEEP_AUTHORIZATION}</span>
-            </label>
-          </section>
+          );
+        })}
+      </div>
+      <label className={`mt-3 flex cursor-pointer items-start gap-4 p-4 ${CHOICE}`} data-elite>
+        <input name="premium" type="checkbox" value="on" defaultChecked={premium} className={`elite-check mt-0.5 ${CHOICE_INPUT}`} />
+        <span className="min-w-0">
+          <span className="block text-sm font-semibold text-slate-900">{tAll("packages.elite.title")}</span>
+          <span className="mt-0.5 block text-xs leading-5 text-slate-600">{tAll("packages.elite.note")}</span>
+        </span>
+      </label>
+      <p className="mt-4 text-[11px] leading-4 text-slate-500" data-clean-note>
+        <span className="group-has-[.elite-check:checked]:hidden">* {cleanNote(CLEAN_FEE_CENTS)}</span>
+        <span className="hidden group-has-[.elite-check:checked]:inline">* {cleanNote(ELITE_CLEAN_FEE_CENTS)}</span>
+      </p>
+      <p className="mt-6 flex flex-wrap items-baseline gap-x-2 text-sm text-slate-600" data-package="on-request">
+        <span className="font-semibold text-slate-900">{tAll("packages.onRequest.name")}</span>
+        <span>{tAll("packages.onRequest.priceLabel")}</span>
+        <a className="inline-flex items-center gap-1 font-medium text-blue-700 hover:underline" href={quoteHref} data-quote>
+          {t("quote")} <Icon name="arrow_forward" size={15} className="rtl:rotate-180" />
+        </a>
+      </p>
+      <MoreInfo className="mt-4" label={more} href="/sample-report" hrefLabel={t("seeReport")}>
+        <p>{t("intro")}</p>
+        <p className="mt-2">{t("packageNote1")}</p>
+        <p className="mt-2">{t("packageNote2")}</p>
+        <p className="mt-2">{tAll("packages.onRequest.summary")}</p>
+        <p className="mt-2">{`${t("fifo")} ${waiting === 0 ? t("nothingWaiting") : t("waiting", { count: waiting })} ${t("afterQueue")} ${t("followLive")}`}</p>
+      </MoreInfo>
+    </>
+  );
 
-          <div className="flex flex-wrap items-center gap-4">
-            {PACKAGES.map((entry) => {
-              const fromBalance = available >= entry.priceCents;
-              const payable = fromBalance || provider !== "none";
-              const elitePrice = entry.premium?.priceCents ?? entry.priceCents;
-              const eliteFromBalance = available >= elitePrice;
-              return (
-                <span key={entry.tier} className={SHOW_WHEN_CHOSEN[entry.tier]}>
-                  <button
-                    className={`${BTN_PRIMARY} px-5 py-3 text-sm`}
-                    type="submit"
-                    disabled={!payable}
-                    data-start={entry.tier}
-                    data-from-balance={fromBalance ? "1" : "0"}
-                  >
-                    <span className="group-has-[.elite-check:checked]:hidden">
-                      {fromBalance ? t("fromBalance", { price: priceText(f, entry.priceCents) }) : t("pay", { price: priceText(f, entry.priceCents) })}
-                    </span>
-                    <span className="hidden items-center gap-2 group-has-[.elite-check:checked]:inline-flex">
-                      {eliteFromBalance ? t("fromBalance", { price: priceText(f, elitePrice) }) : t("pay", { price: priceText(f, elitePrice) })}
-                      <span className="rounded-[2px] border border-white/40 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]">Elite</span>
-                    </span>
-                    <Icon name="arrow_forward" size={16} />
-                  </button>
-                </span>
-              );
-            })}
-            <p className="flex items-center gap-1.5 text-xs text-slate-500">
-              <Icon name="notifications_active" size={15} className="shrink-0 text-blue-700" />
-              {provider === "none" && PACKAGES.some((entry) => available < entry.priceCents)
-                ? t("noPayments")
-                : t("followLive")}
+  const startStep = (
+    <div className="mt-6 rounded-[2px] border border-slate-200 bg-white">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-1 p-4 sm:p-5" data-summary>
+        <div className="min-w-0">
+          <p className="text-base font-semibold break-all text-slate-900">
+            <Chosen field="domainId" words={Object.fromEntries(freeDomains.map((domain) => [domain.id, domain.hostname]))} />
+          </p>
+          <p className="mt-0.5 text-sm text-slate-600">
+            {PACKAGES.map((entry) => (
+              <span key={entry.tier} className={SHOW_WHEN_CHOSEN[entry.tier]}>
+                {tAll(`packages.${entry.tier}.name`)}
+              </span>
+            ))}
+            <span className="hidden group-has-[.elite-check:checked]:inline"> Elite</span>
+          </p>
+        </div>
+        <div className="text-end">
+          <p className="font-mono text-xl font-medium text-slate-900">
+            {PACKAGES.map((entry) => (
+              <span key={entry.tier} className={SHOW_WHEN_CHOSEN[entry.tier]}>
+                {price(entry, (cents) => priceText(f, cents))}
+              </span>
+            ))}
+          </p>
+          <p className="text-xs text-slate-500">{tAll("home.pricing.exVat")}</p>
+          {available > 0 ? (
+            <p className="mt-0.5 text-xs text-slate-500" data-available={available}>
+              {t("balance", { amount: f.eur(available) })}
             </p>
-          </div>
-        </form>
-      )}
+          ) : null}
+        </div>
+      </div>
+      <div className="border-t border-slate-200 p-4 sm:p-5">
+        <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-700">
+          <input name="consent" type="checkbox" required className={`mt-[3px] ${CHOICE_INPUT}`} />
+          <span>{STANDARD_AUTHORIZATION}</span>
+        </label>
+        {/* The four documents the statement accepts, by the titles it names them with. A new tab, so the form keeps its choices. */}
+        <p className="ms-[30px] mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-5 text-slate-500" data-agreement-links>
+          <span>{tAll("legal.referenced")}</span>
+          {AGREEMENT_DOCS.map((doc) => (
+            <a key={doc.slug} className="font-medium text-blue-700 hover:underline" href={`/legal/${doc.slug}`} target="_blank" rel="noopener">
+              {legalText(doc.slug, "en").text.title}
+            </a>
+          ))}
+        </p>
+        <label className="mt-4 hidden cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-700 group-has-[.tier-deep:checked]:flex">
+          <TickWhen field="tier" is="DEEP" name="consentDeep" className={`mt-[3px] ${CHOICE_INPUT}`} />
+          <span>{DEEP_AUTHORIZATION}</span>
+        </label>
+        <MoreInfo className="mt-4" label={more}>
+          {t("authorizationNote")}
+        </MoreInfo>
+      </div>
     </div>
+  );
+
+  const startButton = (
+    <>
+      {PACKAGES.map((entry) => {
+        const elitePrice = entry.premium?.priceCents ?? entry.priceCents;
+        const button = (cents: number) => (available >= cents ? t("fromBalance", { price: priceText(f, cents) }) : t("pay", { price: priceText(f, cents) }));
+        return (
+          <span key={entry.tier} className={SHOW_WHEN_CHOSEN[entry.tier]}>
+            <StepSubmit disabled={available < entry.priceCents && provider === "none"} data-start={entry.tier} data-from-balance={available >= entry.priceCents ? "1" : "0"}>
+              <span className="group-has-[.elite-check:checked]:hidden">{button(entry.priceCents)}</span>
+              <span className="hidden items-center gap-2 group-has-[.elite-check:checked]:inline-flex">
+                {button(elitePrice)}
+                <span className="rounded-[2px] border border-white/40 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]">Elite</span>
+              </span>
+            </StepSubmit>
+          </span>
+        );
+      })}
+      {provider === "none" && PACKAGES.some((entry) => available < entry.priceCents) ? (
+        <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
+          <Icon name="info" size={15} className="shrink-0 text-blue-700" />
+          {t("noPayments")}
+        </p>
+      ) : null}
+    </>
+  );
+
+  return (
+    <ClientMessages namespaces={["portal.steps"]}>
+      <StepFlow
+        flow="new-test"
+        action={createAssessmentAction}
+        data-new-test
+        reach={reach}
+        start={params.error ? (ERROR_STEP[params.error] ?? 3) : 1}
+        remember={REMEMBER}
+        chosen={{ tier: chosenTier, ...(chosenDomain ? { domainId: chosenDomain.id } : {}), ...(premium ? { premium: "on" } : {}) }}
+        notice={notice}
+        steps={[
+          { id: "domain", title: t("askDomain"), body: domainStep },
+          { id: "package", title: t("askPackage"), lead: t("priceShort"), body: packageStep },
+          { id: "start", title: t("askStart"), body: startStep, end: startButton },
+        ]}
+      >
+        <input type="hidden" name="statementVersion" value={AUTHORIZATION_VERSION} />
+      </StepFlow>
+    </ClientMessages>
   );
 }

@@ -169,8 +169,6 @@
       "emptyText": "Ti avviseremo quando un test parte o quando è pronto un aggiornamento."
     },
     "reportKey": {
-      "eyebrow": "Accesso ai report",
-      "title": "La tua chiave del report.",
       "intro": "Ogni report finale viene cifrato con questa chiave prima che il portale lo conservi, e decifrato solo nel tuo browser. Il portale conserva il report sigillato e la tua chiave in forma bloccata. Non conserva la tua passphrase.",
       "explainer": {
         "title": "Perché una passphrase, e cosa protegge",
@@ -182,26 +180,19 @@
         "staffText": "Il report finale è sigillato con la tua chiave. Il personale e l’assistenza possono gestire il file sigillato, non leggerlo.",
         "note": "Il report sigillato è il report completo con le sue prove. I brevi risultati in diretta e gli aggiornamenti che vedi nella pagina di un test non sono sigillati: il portale li conserva per mostrarteli. Non è possibile reimpostare la passphrase. Se la perdi, i report sigillati con questa chiave restano chiusi, e puoi sostituire la chiave per i report futuri."
       },
-      "dashboard": "Dashboard",
-      "assessments": "Analisi",
       "setup": {
         "strengthEmpty": "Almeno 12 caratteri. Qualche parola senza relazione tra loro funziona meglio.",
-        "placeholderFirst": "Almeno 12 caratteri",
-        "placeholderSecond": "La stessa passphrase",
         "noMatch": "Le due passphrase non coincidono.",
         "noWebCrypto": "Questo browser non supporta WebCrypto. Usa un browser aggiornato tramite HTTPS.",
         "alreadyConfigured": "Questo account ha già una chiave del report ({keyId}), creata in un’altra scheda o su un altro dispositivo. La passphrase che hai appena digitato non è stata salvata. Usa la passphrase di quella chiave, oppure sostituisci la chiave qui sotto.",
         "couldNotSave": "Impossibile salvare la chiave del report.",
         "couldNotCreate": "Impossibile creare la chiave del report.",
         "createTitle": "Crea la passphrase del report",
-        "createIntro": "Il browser genera una coppia di chiavi. La chiave privata viene cifrata con la tua passphrase prima di lasciare questo dispositivo. Il server può conservare la chiave cifrata, ma non può aprire un report.",
         "passphrase": "Passphrase",
         "repeatPassphrase": "Ripeti la passphrase",
-        "noReset": "Non è possibile reimpostare la passphrase. Se la perdi, i report sigillati con questa chiave restano chiusi. Conservala in un password manager e scarica il kit di recupero dopo questo passaggio: con il kit e la passphrase puoi aprire un report su qualsiasi dispositivo.",
         "generating": "Generazione della chiave...",
         "create": "Crea la chiave del report",
         "readyTitle": "La chiave del report è pronta",
-        "readyText": "I nuovi report finali di questo account vengono sigillati con questa chiave. Custodisci bene la tua passphrase. Non possiamo recuperarla.",
         "keyId": "id chiave {keyId}",
         "created": "Creata il {date} · {count, plural, one {# report sigillato} many {# report sigillati} other {# report sigillati}} con essa",
         "downloadKit": "Scarica il kit di recupero",
@@ -210,7 +201,6 @@
         "earlierText": "I report sigillati con una chiave precedente si aprono ancora con la passphrase di quella chiave. Nulla viene più sigillato con queste chiavi.",
         "replaced": "Sostituita il {date} · {count, plural, one {# report sigillato} many {# report sigillati} other {# report sigillati}} con essa",
         "kitFor": "Kit per {keyId}",
-        "wasReplaced": "La chiave del report è stata sostituita. I nuovi report vengono sigillati con {newKeyId}. I report sigillati prima restano sigillati con {oldKeyId} e si aprono con la sua passphrase. Scarica ora il nuovo kit di recupero.",
         "kitCurrent": "Questo kit appartiene alla tua chiave attuale ({keyId}).",
         "kitEarlier": "Questo kit appartiene a una chiave precedente di questo account ({keyId}).",
         "kitOther": "Questo kit è per la chiave {keyId}, che non è una chiave di questo account.",
@@ -225,7 +215,6 @@
         "checkKit": "Kit di recupero da verificare (facoltativo)",
         "checking": "Verifica in corso...",
         "checkButton": "Verifica la passphrase",
-        "tickBox": "Spunta la casella per confermare che hai capito cosa succede ai report sigillati con la chiave attuale.",
         "couldNotReplace": "Impossibile sostituire la chiave del report.",
         "replaceTitle": "Hai perso la passphrase? Sostituisci la chiave del report",
         "replaceText1": "Una nuova chiave con una nuova passphrase subentra per tutti i report da ora in poi. La chiave attuale ({keyId}) viene ritirata e resta elencata tra le chiavi precedenti.",
@@ -253,7 +242,11 @@
             "good": "Una buona lunghezza. Conservala in un password manager.",
             "strong": "Una passphrase forte. Conservala in un password manager."
           }
-        }
+        },
+        "onlyYou": "La conosci solo tu. Se la perdi, i tuoi report restano chiusi. Conservala in un password manager.",
+        "saveKit": "Salva il kit di recupero",
+        "saveKitLead": "Con questo file e la passphrase apri un report su qualsiasi dispositivo.",
+        "readyLead": "Solo tu puoi aprire i tuoi report."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "Non ha funzionato. Riprova."
       },
       "notices": {
-        "added": "Dominio aggiunto. Scegli come vuoi dimostrarne il controllo.",
         "exists": "Questo dominio è già nel tuo account.",
-        "verified": "Dominio verificato. Puoi selezionarlo in una nuova analisi.",
-        "verified-resumed": "Dominio verificato. Ogni analisi in attesa di questa prova è tornata in coda, al suo posto precedente.",
-        "sent": "Il codice è in arrivo. Scade dopo 15 minuti.",
         "queued": "Il codice è in coda, ma il nostro provider di posta non lo ha ancora accettato. Se non arriva entro qualche minuto, richiedine uno nuovo.",
-        "submitted": "Documento ricevuto. Il nostro staff lo esamina e ricevi una notifica e un’email quando viene deciso.",
         "switched-off": "I codici via casella sono disattivati per questo dominio. Nessuno riceve un codice, in nessun account, finché non li riattivi.",
         "switched-on": "I codici via casella sono di nuovo attivi per questo dominio.",
         "removed": "Dominio rimosso. Conserviamo le sue prove di proprietà e le registrazioni di autorizzazione delle analisi precedenti. Puoi aggiungerlo di nuovo in qualsiasi momento."
@@ -554,15 +542,6 @@
         "dev": "Sviluppo locale",
         "unknown": "Metodo sconosciuto"
       },
-      "phrases": {
-        "dns": "un record DNS",
-        "file": "un file sul sito",
-        "meta": "un meta tag",
-        "email": "una casella di ruolo",
-        "manual": "un’autorizzazione firmata",
-        "dev": "l’interruttore di sviluppo locale",
-        "unknown": "un metodo sconosciuto"
-      },
       "state": {
         "verified": "Verificato",
         "pending": "Non verificato",
@@ -572,30 +551,19 @@
         "revoked": "Ritirato",
         "removed": "Rimosso"
       },
-      "eyebrow": "Proprietà",
       "title": "I tuoi domini.",
       "explainer": {
-        "title": "Cinque modi per dimostrare il controllo",
-        "dns": "Aggiungi un record TXT su _hackmywebsite.<your domain>.",
-        "file": "Servi un piccolo file di testo su /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Inserisci un meta tag nell’head della homepage.",
-        "email": "Inviamo un codice di otto cifre a una casella di ruolo del dominio, come security@ o admin@.",
-        "manual": "Carica una dichiarazione firmata quando gli altri modi non sono possibili.",
         "why": "Perché lo chiediamo: testare un sito che non controlli è un attacco, non un’analisi.",
         "oneProof": "Basta una prova. Copre il nome host esatto e la sua forma www; gli altri sottodomini sono domini separati.",
         "valid": "Una prova è valida 90 giorni.",
         "keep": "Lascia al suo posto il record DNS, il file o il meta tag: lo cerchiamo di nuovo all’avvio di un’analisi."
       },
       "listLabel": "Domini nel tuo account",
-      "emptyTitle": "Ancora nessun dominio",
-      "emptyText": "Aggiungi il dominio che vuoi far analizzare. Dopo scegli come dimostrarne il controllo.",
       "validUntil": "{method} · valido fino al {date}",
       "daysLeft": "({count, plural, one {# giorno rimanente} many {# giorni rimanenti} other {# giorni rimanenti}})",
       "expiredOn": "Scaduto il {date}. Verifica di nuovo per avviare nuove analisi.",
       "expired": "Scaduto. Verifica di nuovo per avviare nuove analisi.",
       "revoked": "Ritirato dal nostro staff. Puoi verificare di nuovo.",
-      "inReview": "Autorizzazione firmata in attesa di revisione.",
-      "notVerified": "Non ancora verificato.",
       "waitingRuns": "{count, plural, one {# analisi attende} many {# analisi attendono} other {# analisi attendono}} che questo dominio venga verificato di nuovo.",
       "proofAndRenewal": "Prova e rinnovo",
       "verifyThis": "Verifica questo dominio",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Verifica di {host}",
-        "domain": "Dominio",
-        "proven": "Dimostrato con {phrase}. Valido fino al {date}. Copre {host} e www.{host}.",
         "expiredOn": "La verifica è scaduta il {date}. Nuove analisi per questo dominio non possono partire finché non lo verifichi di nuovo.",
         "expired": "La verifica è scaduta. Nuove analisi per questo dominio non possono partire finché non lo verifichi di nuovo.",
         "revokedReason": "Il nostro staff ha ritirato la verifica. Motivo: {reason} Puoi verificare di nuovo il dominio qui sotto.",
         "revoked": "Il nostro staff ha ritirato la verifica. Puoi verificare di nuovo il dominio qui sotto.",
         "manualOpen": "La tua autorizzazione firmata è in attesa di revisione. Nel frattempo puoi anche usare un altro metodo.",
-        "notVerified": "Non ancora verificato. Scegli un metodo qui sotto. Basta una prova.",
         "chooseMethod": "Scegli un metodo",
         "fresh90": "Una nuova prova aggiunge 90 giorni a partire dal giorno in cui riesce.",
         "methods": "Metodi di verifica"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Verifica senza prova (solo sviluppo locale)",
       "remove": {
-        "title": "Rimuovi questo dominio",
-        "offer": "Togli {host} dal tuo account quando non ti serve più. Ti viene chiesto prima di confermare. Ciò che è stato dimostrato e autorizzato resta registrato.",
         "button": "Rimuovi dominio",
         "blocked": "{count, plural, one {{host} non può essere rimosso finché # analisi per esso è in coda, in corso o in attesa di una prova. Annullala o attendi che finisca, poi rimuovi il dominio.} many {{host} non può essere rimosso finché # analisi per esso sono in coda, in corso o in attesa di una prova. Annullale o attendi che finiscano, poi rimuovi il dominio.} other {{host} non può essere rimosso finché # analisi per esso sono in coda, in corso o in attesa di una prova. Annullale o attendi che finiscano, poi rimuovi il dominio.}}",
         "keep": "Mantieni il dominio",
         "confirmButton": "Rimuovi {host}",
         "confirmTitle": "Rimuovere {host} dal tuo account?",
         "confirmText": "Il dominio esce dal tuo elenco e libera il suo posto: un account può contenere {max} domini. La sua verifica termina ora, quindi non può essere avviata alcuna nuova analisi per esso. Conserviamo le prove di proprietà e le registrazioni di autorizzazione delle analisi precedenti, perché mostrano chi ha consentito quale test. Puoi aggiungere di nuovo il dominio più tardi e verificarlo un’altra volta, con un nuovo valore da pubblicare."
+      },
+      "ask": {
+        "domain": "Qual è il tuo dominio?",
+        "method": "Come dimostri che è tuo?",
+        "mailbox": "Dove inviamo il codice?",
+        "code": "Inserisci il codice",
+        "again": "Invia un nuovo codice",
+        "letter": "Fai firmare la dichiarazione",
+        "signer": "Chi l’ha firmata?",
+        "upload": "Carica la dichiarazione firmata"
+      },
+      "hints": {
+        "dns": "Un record nel tuo DNS.",
+        "file": "Un piccolo file sul tuo sito.",
+        "meta": "Un tag nella tua home page.",
+        "email": "Un codice via email, a admin@ o security@.",
+        "manual": "Una dichiarazione firmata. Richiede più tempo."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "non avviato"
     },
+    "steps": {
+      "count": "Passaggio {step} di {total}",
+      "next": "Avanti",
+      "back": "Indietro",
+      "copy": "Copia",
+      "copied": "Copiato"
+    },
     "newTest": {
       "errors": {
         "tier": "Scegli un pacchetto.",
@@ -846,10 +833,8 @@
       "ready": "pronto",
       "needed": "necessario",
       "eyebrow": "Nuova analisi",
-      "title": "Scegli un pacchetto.",
       "intro": "Un prezzo fisso per test, IVA esclusa. Quando il tuo saldo copre il prezzo, il test parte da lì. Altrimenti paghi questo test al checkout e parte appena il pagamento è confermato, con una fattura dedicata. Il report finale viene sigillato con la tua chiave.",
       "seeReport": "Guarda com’è fatto un report.",
-      "priceLine": "Un prezzo fisso per test, IVA esclusa. Un test non costa mai più del suo prezzo.",
       "reviewBody": "Le analisi che hai messo in coda prima mantengono il loro posto in coda e il loro blocco durante l’attesa, e nel frattempo non viene addebitato nulla. Domande sulla revisione:",
       "needsTwo": "Servono due cose prima che un test possa partire.",
       "needsWhy": "Ognuna ti protegge: il controllo del dominio garantisce che nessuno possa puntare lo sciame su un sito che non è suo, e la passphrase del report fa sì che solo tu possa aprire il report finale.",
@@ -863,12 +848,10 @@
         "text": "Il report viene sigillato con la tua chiave prima di essere conservato.",
         "action": "Imposta una passphrase"
       },
-      "target": "1. Target",
       "targetNote": "La prova viene ricontrollata all’avvio del test, quindi lascia al suo posto il record DNS, il file o il meta tag finché il test non è finito.",
       "domainReviewed": "In revisione. Nessuna nuova analisi per questo dominio finché la revisione non è chiusa.",
       "proofUntil": "prova valida fino al {date}",
       "furtherNotice": "nuovo avviso",
-      "package": "2. Pacchetto",
       "balance": "Il tuo saldo: {amount} disponibili",
       "packageNote1": "La Scansione rapida mappa il sito e lo controlla con richieste in sola lettura. Il Pentest esegue lo sciame completo senza modificare dati. Il test Deep può anche dimostrare l’impatto modificando oggetti creati da sé, solo con il tuo consenso esplicito. I prezzi sono IVA esclusa; dove si applica l’IVA, Stripe la aggiunge al checkout.",
       "packageNote2": "Un test completato costa il suo prezzo, un risultato pulito un importo fisso per pacchetto (da €50). Un test che termina prima o che interrompi costa il lavoro svolto, fino al prezzo. Ciò che un test non usa resta sul tuo saldo finché quel credito è valido. La pagina del saldo mostra le date.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Al momento non c’è nulla in attesa.",
       "waiting": "{count, plural, one {Al momento # test è} many {Al momento # test sono} other {Al momento # test sono}} davanti a uno nuovo.",
       "afterQueue": "Dopo averlo messo in coda, la pagina del test mostra la tua posizione e un avvio stimato.",
-      "authorization": "3. Autorizzazione",
       "authorizationNote": "Conserviamo una registrazione di questa autorizzazione con ogni test: chi l’ha data, quando, e per quale dominio e pacchetto.",
       "fromBalance": "Avvia con {price} dal tuo saldo",
       "pay": "Paga {price} e avvia",
       "noPayments": "I pagamenti non sono disponibili al momento. Un pacchetto coperto dal tuo saldo può comunque partire.",
-      "followLive": "Puoi seguire il test in diretta. Ti avvisiamo nel momento in cui parte."
+      "followLive": "Puoi seguire il test in diretta. Ti avvisiamo nel momento in cui parte.",
+      "askDomain": "Quale sito testiamo?",
+      "askPackage": "Quale pacchetto?",
+      "priceShort": "Un prezzo fisso per test, IVA esclusa.",
+      "askStart": "Accetta e avvia"
     },
     "orders": {
       "all": "Tutte le analisi",

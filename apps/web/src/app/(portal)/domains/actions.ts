@@ -1,15 +1,15 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { RedirectType, redirect } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { requestMeta } from "@/lib/request-meta";
 import { addDomain, confirmEmailCode, devVerify, findOwnDomain, removeDomain, sendEmailCode, switchMailboxByOwner, verifyPublished } from "@/lib/verification";
 
-// Server actions of /domains. Every action answers with a redirect back to the page.
-// The URL carries only the domain id, the open method tab, a step and a message key:
-// never a code, a token or an address (D2).
+// Server actions of /domains. Every action answers with a redirect back to the page, which shows one
+// screen at a time (page.tsx). The URL carries only the domain id, the chosen method, a step and a
+// message key: never a code, a token or an address (D2).
 
 const TABS = new Set(["dns", "file", "meta", "email", "manual"]);
 const TEN_MINUTES = 10 * 60 * 1000;
@@ -22,7 +22,9 @@ function back(domainId: string | null, params: { method?: string; error?: string
   if (params.error) query.set("error", params.error);
   if (params.notice) query.set("notice", params.notice);
   const text = query.toString();
-  redirect(text ? `/domains?${text}` : "/domains");
+  // A refusal leads back to the screen it came from: it takes that screen's place in the history, so one press
+  // on the browser's back button leads to the step before.
+  redirect(text ? `/domains?${text}` : "/domains", params.error ? RedirectType.replace : RedirectType.push);
 }
 
 /** A domain of this account that is still in it. A removed domain takes no more actions (D18). */

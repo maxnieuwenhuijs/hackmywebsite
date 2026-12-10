@@ -169,8 +169,6 @@
       "emptyText": "Wir benachrichtigen Sie, wenn ein Lauf startet oder eine Fortschrittsmeldung bereitsteht."
     },
     "reportKey": {
-      "eyebrow": "Berichtszugang",
-      "title": "Ihr Berichtsschlüssel.",
       "intro": "Jeder Abschlussbericht wird mit diesem Schlüssel verschlüsselt, bevor das Portal ihn speichert, und nur in Ihrem Browser entschlüsselt. Das Portal bewahrt den versiegelten Bericht und Ihren Schlüssel in gesperrter Form auf. Ihre Passphrase bewahrt es nicht auf.",
       "explainer": {
         "title": "Warum eine Passphrase, und was sie schützt",
@@ -182,26 +180,19 @@
         "staffText": "Der Abschlussbericht wird mit Ihrem Schlüssel versiegelt. Mitarbeiter und Support können die versiegelte Datei handhaben, aber nicht lesen.",
         "note": "Der versiegelte Bericht ist der vollständige Bericht mit seinen Nachweisen. Die kurzen Live-Befunde und Fortschrittsmeldungen auf einer Laufseite sind nicht versiegelt: Das Portal speichert sie, um sie Ihnen anzuzeigen. Es gibt kein Zurücksetzen der Passphrase. Verlieren Sie sie, bleiben mit diesem Schlüssel versiegelte Berichte verschlossen, und Sie können den Schlüssel für künftige Berichte ersetzen."
       },
-      "dashboard": "Dashboard",
-      "assessments": "Prüfungen",
       "setup": {
         "strengthEmpty": "Mindestens 12 Zeichen. Einige zusammenhanglose Wörter eignen sich am besten.",
-        "placeholderFirst": "Mindestens 12 Zeichen",
-        "placeholderSecond": "Dieselbe Passphrase",
         "noMatch": "Die beiden Passphrasen stimmen nicht überein.",
         "noWebCrypto": "Dieser Browser unterstützt kein WebCrypto. Verwenden Sie einen aktuellen Browser über HTTPS.",
         "alreadyConfigured": "Dieses Konto hat bereits einen Berichtsschlüssel ({keyId}), erstellt in einem anderen Tab oder auf einem anderen Gerät. Die gerade eingegebene Passphrase wurde nicht gespeichert. Verwenden Sie die Passphrase dieses Schlüssels, oder ersetzen Sie den Schlüssel unten.",
         "couldNotSave": "Der Berichtsschlüssel konnte nicht gespeichert werden.",
         "couldNotCreate": "Der Berichtsschlüssel konnte nicht erstellt werden.",
         "createTitle": "Erstellen Sie Ihre Berichts-Passphrase",
-        "createIntro": "Der Browser erzeugt ein Schlüsselpaar. Der private Schlüssel wird mit Ihrer Passphrase verschlüsselt, bevor er dieses Gerät verlässt. Der Server kann den verschlüsselten Schlüssel speichern, aber keinen Bericht öffnen.",
         "passphrase": "Passphrase",
         "repeatPassphrase": "Passphrase wiederholen",
-        "noReset": "Es gibt kein Zurücksetzen der Passphrase. Verlieren Sie sie, bleiben mit diesem Schlüssel versiegelte Berichte verschlossen. Bewahren Sie sie in einem Passwortmanager auf und laden Sie nach diesem Schritt das Wiederherstellungspaket herunter: Mit Paket und Passphrase können Sie einen Bericht auf jedem Gerät öffnen.",
         "generating": "Schlüssel wird erzeugt...",
         "create": "Berichtsschlüssel erstellen",
         "readyTitle": "Berichtsschlüssel ist bereit",
-        "readyText": "Neue Abschlussberichte für dieses Konto werden mit diesem Schlüssel versiegelt. Bewahren Sie Ihre Passphrase sicher auf. Wir können sie nicht wiederherstellen.",
         "keyId": "Schlüssel-ID {keyId}",
         "created": "Erstellt am {date} · {count, plural, one {# Bericht} other {# Berichte}} damit versiegelt",
         "downloadKit": "Wiederherstellungspaket herunterladen",
@@ -210,7 +201,6 @@
         "earlierText": "Mit einem früheren Schlüssel versiegelte Berichte öffnen sich weiterhin mit der Passphrase dieses Schlüssels. Mit diesen Schlüsseln wird nichts mehr versiegelt.",
         "replaced": "Ersetzt am {date} · {count, plural, one {# Bericht} other {# Berichte}} damit versiegelt",
         "kitFor": "Paket für {keyId}",
-        "wasReplaced": "Der Berichtsschlüssel wurde ersetzt. Neue Berichte werden mit {newKeyId} versiegelt. Zuvor versiegelte Berichte bleiben mit {oldKeyId} versiegelt und öffnen sich mit dessen Passphrase. Laden Sie jetzt das neue Wiederherstellungspaket herunter.",
         "kitCurrent": "Dieses Paket gehört zu Ihrem aktuellen Schlüssel ({keyId}).",
         "kitEarlier": "Dieses Paket gehört zu einem früheren Schlüssel dieses Kontos ({keyId}).",
         "kitOther": "Dieses Paket gehört zum Schlüssel {keyId}, der kein Schlüssel dieses Kontos ist.",
@@ -225,7 +215,6 @@
         "checkKit": "Zu prüfendes Wiederherstellungspaket (optional)",
         "checking": "Wird geprüft...",
         "checkButton": "Passphrase prüfen",
-        "tickBox": "Setzen Sie das Häkchen, um zu bestätigen, dass Sie verstehen, was mit den mit dem aktuellen Schlüssel versiegelten Berichten geschieht.",
         "couldNotReplace": "Der Berichtsschlüssel konnte nicht ersetzt werden.",
         "replaceTitle": "Passphrase verloren? Ersetzen Sie den Berichtsschlüssel",
         "replaceText1": "Ein neuer Schlüssel mit einer neuen Passphrase übernimmt ab jetzt für jeden Bericht. Der aktuelle Schlüssel ({keyId}) wird stillgelegt und bleibt unter früheren Schlüsseln aufgeführt.",
@@ -253,7 +242,11 @@
             "good": "Eine gute Länge. Bewahren Sie sie in einem Passwortmanager auf.",
             "strong": "Eine starke Passphrase. Bewahren Sie sie in einem Passwortmanager auf."
           }
-        }
+        },
+        "onlyYou": "Nur Sie kennen sie. Verlieren Sie sie, bleiben Ihre Berichte verschlossen. Bewahren Sie sie in einem Passwortmanager auf.",
+        "saveKit": "Sichern Sie Ihr Wiederherstellungspaket",
+        "saveKitLead": "Mit dieser Datei und Ihrer Passphrase öffnen Sie einen Bericht auf jedem Gerät.",
+        "readyLead": "Nur Sie können Ihre Berichte öffnen."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "Das hat nicht funktioniert. Versuchen Sie es erneut."
       },
       "notices": {
-        "added": "Domain hinzugefügt. Wählen Sie, wie Sie die Kontrolle nachweisen möchten.",
         "exists": "Diese Domain ist bereits in Ihrem Konto.",
-        "verified": "Domain geprüft. Sie können sie in einer neuen Prüfung auswählen.",
-        "verified-resumed": "Domain geprüft. Jede Prüfung, die auf diesen Nachweis gewartet hat, ist zurück in der Warteschlange, an ihrem alten Platz.",
-        "sent": "Der Code ist unterwegs. Er läuft nach 15 Minuten ab.",
         "queued": "Der Code ist eingereiht, aber unser E-Mail-Anbieter hat ihn noch nicht angenommen. Ist er in einigen Minuten nicht angekommen, fordern Sie einen neuen an.",
-        "submitted": "Dokument erhalten. Unsere Mitarbeiter prüfen es, und Sie erhalten eine Benachrichtigung und eine E-Mail, sobald entschieden ist.",
         "switched-off": "Postfach-Codes sind für diese Domain ausgeschaltet. Niemand erhält dafür einen Code, in keinem Konto, bis Sie sie wieder einschalten.",
         "switched-on": "Postfach-Codes sind für diese Domain wieder eingeschaltet.",
         "removed": "Domain entfernt. Wir bewahren ihre Eigentumsnachweise und die Autorisierungsnachweise früherer Prüfungen auf. Sie können sie jederzeit wieder hinzufügen."
@@ -554,15 +542,6 @@
         "dev": "Lokale Entwicklung",
         "unknown": "Unbekannte Methode"
       },
-      "phrases": {
-        "dns": "einen DNS-Eintrag",
-        "file": "eine Datei auf der Website",
-        "meta": "ein Meta-Tag",
-        "email": "ein Funktionspostfach",
-        "manual": "eine unterschriebene Autorisierung",
-        "dev": "den Schalter für lokale Entwicklung",
-        "unknown": "eine unbekannte Methode"
-      },
       "state": {
         "verified": "Geprüft",
         "pending": "Nicht geprüft",
@@ -572,30 +551,19 @@
         "revoked": "Zurückgezogen",
         "removed": "Entfernt"
       },
-      "eyebrow": "Eigentum",
       "title": "Ihre Domains.",
       "explainer": {
-        "title": "Fünf Wege, die Kontrolle nachzuweisen",
-        "dns": "Fügen Sie einen TXT-Eintrag unter _hackmywebsite.<Ihre Domain> hinzu.",
-        "file": "Stellen Sie eine kleine Textdatei unter /.well-known/hackmywebsite-verification.txt bereit.",
-        "meta": "Setzen Sie ein Meta-Tag in den Head der Startseite.",
-        "email": "Wir senden einen achtstelligen Code an ein Funktionspostfach der Domain, etwa security@ oder admin@.",
-        "manual": "Laden Sie eine unterschriebene Erklärung hoch, wenn die anderen Wege nicht möglich sind.",
         "why": "Warum wir fragen: Eine Website zu testen, die Sie nicht kontrollieren, ist ein Angriff, keine Prüfung.",
         "oneProof": "Ein Nachweis genügt. Er gilt für den exakten Hostnamen und seine www-Form; andere Subdomains sind eigene Domains.",
         "valid": "Ein Nachweis gilt 90 Tage.",
         "keep": "Lassen Sie DNS-Eintrag, Datei oder Meta-Tag bestehen: Wir suchen beim Start einer Prüfung erneut danach."
       },
       "listLabel": "Domains in Ihrem Konto",
-      "emptyTitle": "Noch keine Domains",
-      "emptyText": "Fügen Sie die Domain hinzu, die geprüft werden soll. Danach wählen Sie, wie Sie die Kontrolle nachweisen.",
       "validUntil": "{method} · gültig bis {date}",
       "daysLeft": "({count, plural, one {noch # Tag} other {noch # Tage}})",
       "expiredOn": "Abgelaufen am {date}. Prüfen Sie erneut, um neue Prüfungen zu starten.",
       "expired": "Abgelaufen. Prüfen Sie erneut, um neue Prüfungen zu starten.",
       "revoked": "Von unseren Mitarbeitern zurückgezogen. Sie können erneut prüfen.",
-      "inReview": "Unterschriebene Autorisierung wartet auf Prüfung.",
-      "notVerified": "Noch nicht geprüft.",
       "waitingRuns": "{count, plural, one {# Prüfung wartet} other {# Prüfungen warten}} darauf, dass diese Domain erneut geprüft wird.",
       "proofAndRenewal": "Nachweis und Erneuerung",
       "verifyThis": "Diese Domain prüfen",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Prüfung von {host}",
-        "domain": "Domain",
-        "proven": "Nachgewiesen durch {phrase}. Gültig bis {date}. Gilt für {host} und www.{host}.",
         "expiredOn": "Die Prüfung ist am {date} abgelaufen. Neue Prüfungen für diese Domain können erst starten, wenn Sie sie erneut prüfen.",
         "expired": "Die Prüfung ist abgelaufen. Neue Prüfungen für diese Domain können erst starten, wenn Sie sie erneut prüfen.",
         "revokedReason": "Unsere Mitarbeiter haben die Prüfung zurückgezogen. Grund: {reason} Sie können die Domain unten erneut prüfen.",
         "revoked": "Unsere Mitarbeiter haben die Prüfung zurückgezogen. Sie können die Domain unten erneut prüfen.",
         "manualOpen": "Ihre unterschriebene Autorisierung wartet auf Prüfung. In der Zwischenzeit können Sie auch eine andere Methode verwenden.",
-        "notVerified": "Noch nicht geprüft. Wählen Sie unten eine Methode. Ein Nachweis genügt.",
         "chooseMethod": "Methode wählen",
         "fresh90": "Ein neuer Nachweis gilt ab dem Tag seines Erfolgs erneut 90 Tage.",
         "methods": "Prüfmethoden"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Ohne Nachweis prüfen (nur lokale Entwicklung)",
       "remove": {
-        "title": "Diese Domain entfernen",
-        "offer": "Entfernen Sie {host} aus Ihrem Konto, wenn Sie sie nicht mehr brauchen. Sie werden zuerst um Bestätigung gebeten. Was nachgewiesen und autorisiert wurde, bleibt hinterlegt.",
         "button": "Domain entfernen",
         "blocked": "{count, plural, one {{host} kann nicht entfernt werden, solange # Prüfung dafür eingereiht ist, läuft oder auf einen Nachweis wartet. Brechen Sie sie ab oder warten Sie, bis sie fertig ist, und entfernen Sie dann die Domain.} other {{host} kann nicht entfernt werden, solange # Prüfungen dafür eingereiht sind, laufen oder auf einen Nachweis warten. Brechen Sie sie ab oder warten Sie, bis sie fertig sind, und entfernen Sie dann die Domain.}}",
         "keep": "Domain behalten",
         "confirmButton": "{host} entfernen",
         "confirmTitle": "{host} aus Ihrem Konto entfernen?",
         "confirmText": "Die Domain verschwindet aus Ihrer Liste und gibt ihren Platz frei: Ein Konto kann {max} Domains enthalten. Ihre Prüfung endet jetzt, daher kann keine neue Prüfung dafür gestartet werden. Wir bewahren die Eigentumsnachweise und die Autorisierungsnachweise früherer Prüfungen auf, weil sie zeigen, wer welchen Test erlaubt hat. Sie können die Domain später erneut hinzufügen und noch einmal prüfen, mit einem neuen zu veröffentlichenden Wert."
+      },
+      "ask": {
+        "domain": "Wie lautet Ihre Domain?",
+        "method": "Wie weisen Sie nach, dass sie Ihnen gehört?",
+        "mailbox": "Wohin senden wir den Code?",
+        "code": "Geben Sie den Code ein",
+        "again": "Neuen Code senden",
+        "letter": "Lassen Sie die Erklärung unterschreiben",
+        "signer": "Wer hat sie unterschrieben?",
+        "upload": "Laden Sie die unterschriebene Erklärung hoch"
+      },
+      "hints": {
+        "dns": "Ein Eintrag in Ihrem DNS.",
+        "file": "Eine kleine Datei auf Ihrer Website.",
+        "meta": "Ein Tag auf Ihrer Startseite.",
+        "email": "Ein Code per E-Mail an admin@ oder security@.",
+        "manual": "Eine unterschriebene Erklärung. Dauert länger."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "nicht gestartet"
     },
+    "steps": {
+      "count": "Schritt {step} von {total}",
+      "next": "Weiter",
+      "back": "Zurück",
+      "copy": "Kopieren",
+      "copied": "Kopiert"
+    },
     "newTest": {
       "errors": {
         "tier": "Wählen Sie ein Paket.",
@@ -846,10 +833,8 @@
       "ready": "bereit",
       "needed": "erforderlich",
       "eyebrow": "Neue Prüfung",
-      "title": "Wählen Sie ein Paket.",
       "intro": "Ein Festpreis pro Test, zzgl. MwSt. Deckt Ihr Guthaben den Preis, startet der Test daraus. Andernfalls bezahlen Sie diesen Test an der Kasse, und er startet, sobald die Zahlung bestätigt ist, mit einer eigenen Rechnung. Der Abschlussbericht wird für Ihren Schlüssel versiegelt.",
       "seeReport": "So sieht ein Bericht aus.",
-      "priceLine": "Ein Festpreis pro Test, zuzüglich MwSt. Ein Test kostet nie mehr als seinen Preis.",
       "reviewBody": "Bereits eingereihte Prüfungen behalten ihren Platz in der Warteschlange und ihre Reservierung, während sie warten, und solange wird nichts dafür berechnet. Fragen zur Überprüfung:",
       "needsTwo": "Bevor ein Test starten kann, werden zwei Dinge benötigt.",
       "needsWhy": "Beide schützen Sie: Die Domain-Prüfung stellt sicher, dass niemand den Schwarm auf eine fremde Website richten kann, und die Berichts-Passphrase sorgt dafür, dass nur Sie den Abschlussbericht öffnen können.",
@@ -863,12 +848,10 @@
         "text": "Der Bericht wird vor dem Speichern mit Ihrem Schlüssel versiegelt.",
         "action": "Passphrase festlegen"
       },
-      "target": "1. Ziel",
       "targetNote": "Der Nachweis wird beim Start des Laufs erneut geprüft, lassen Sie den DNS-Eintrag, die Datei oder das Meta-Tag also bestehen, bis der Lauf fertig ist.",
       "domainReviewed": "Wird überprüft. Keine neue Prüfung für diese Domain, bis die Überprüfung abgeschlossen ist.",
       "proofUntil": "Nachweis gültig bis {date}",
       "furtherNotice": "auf Weiteres",
-      "package": "2. Paket",
       "balance": "Ihr Guthaben: {amount} verfügbar",
       "packageNote1": "Der Schnellscan erfasst die Website und prüft sie mit lesenden Anfragen. Der Pentest setzt den vollständigen Schwarm ein, ohne Daten zu verändern. Der Deep-Test darf zusätzlich die Auswirkung nachweisen, indem er selbst angelegte Objekte verändert, nur mit Ihrer ausdrücklichen Zustimmung. Preise zzgl. MwSt.; wo MwSt. anfällt, schlägt Stripe sie an der Kasse auf.",
       "packageNote2": "Ein abgeschlossener Test kostet seinen Preis, ein sauberes Ergebnis einen festen Betrag je Paket (ab €50). Ein Test, der früher endet oder den Sie stoppen, kostet die geleistete Arbeit, bis zum Preis. Was ein Lauf nicht verbraucht, bleibt auf Ihrem Guthaben, solange dieses Guthaben gültig ist. Die Guthabenseite zeigt die Daten.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Gerade wartet nichts.",
       "waiting": "{count, plural, one {# Lauf ist} other {# Läufe sind}} gerade vor einem neuen.",
       "afterQueue": "Nach dem Einreihen zeigt die Laufseite Ihre Position und einen geschätzten Start.",
-      "authorization": "3. Autorisierung",
       "authorizationNote": "Wir speichern zu jedem Lauf einen Nachweis dieser Autorisierung: wer sie erteilt hat, wann und für welche Domain und welches Paket.",
       "fromBalance": "Mit {price} aus Ihrem Guthaben starten",
       "pay": "{price} bezahlen und starten",
       "noPayments": "Zahlungen sind gerade nicht verfügbar. Ein Paket, das Ihr Guthaben deckt, kann trotzdem starten.",
-      "followLive": "Sie können den Lauf live verfolgen. Wir benachrichtigen Sie, sobald er startet."
+      "followLive": "Sie können den Lauf live verfolgen. Wir benachrichtigen Sie, sobald er startet.",
+      "askDomain": "Welche Website testen wir?",
+      "askPackage": "Welches Paket?",
+      "priceShort": "Ein Festpreis pro Test, zuzüglich MwSt.",
+      "askStart": "Zustimmen und starten"
     },
     "orders": {
       "all": "Alle Prüfungen",

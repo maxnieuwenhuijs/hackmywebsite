@@ -169,8 +169,6 @@
       "emptyText": "Vă anunțăm când pornește un test sau când o actualizare de progres este gata."
     },
     "reportKey": {
-      "eyebrow": "Acces la raport",
-      "title": "Cheia dvs. de raport.",
       "intro": "Fiecare raport final este criptat cu această cheie înainte ca portalul să-l stocheze și este decriptat doar în browserul dvs. Portalul păstrează raportul sigilat și cheia dvs. în formă blocată. Nu vă păstrează parola.",
       "explainer": {
         "title": "De ce o parolă și ce protejează",
@@ -182,26 +180,19 @@
         "staffText": "Raportul final este sigilat cu cheia dvs. Personalul și asistența pot manipula fișierul sigilat, dar nu îl pot citi.",
         "note": "Raportul sigilat este raportul complet, cu dovezile sale. Constatările scurte în direct și actualizările de progres pe care le vedeți pe pagina unui test nu sunt sigilate: portalul le stochează ca să vi le arate. Parola nu poate fi resetată. Dacă o pierdeți, rapoartele sigilate cu această cheie rămân închise, iar cheia poate fi înlocuită pentru rapoartele viitoare."
       },
-      "dashboard": "Panou",
-      "assessments": "Evaluări",
       "setup": {
         "strengthEmpty": "Cel puțin 12 caractere. Câteva cuvinte fără legătură între ele funcționează cel mai bine.",
-        "placeholderFirst": "Cel puțin 12 caractere",
-        "placeholderSecond": "Aceeași parolă",
         "noMatch": "Cele două parole nu se potrivesc.",
         "noWebCrypto": "Acest browser nu acceptă WebCrypto. Folosiți un browser actual, prin HTTPS.",
         "alreadyConfigured": "Acest cont are deja o cheie de raport ({keyId}), creată în altă filă sau pe alt dispozitiv. Parola pe care tocmai ați tastat-o nu a fost salvată. Folosiți parola acelei chei sau înlocuiți cheia mai jos.",
         "couldNotSave": "Cheia de raport nu a putut fi salvată.",
         "couldNotCreate": "Cheia de raport nu a putut fi creată.",
         "createTitle": "Creați parola de raport",
-        "createIntro": "Browserul generează o pereche de chei. Cheia privată este criptată cu parola dvs. înainte să părăsească acest dispozitiv. Serverul poate stoca cheia criptată, dar nu poate deschide un raport.",
         "passphrase": "Parolă",
         "repeatPassphrase": "Repetați parola",
-        "noReset": "Parola nu poate fi resetată. Dacă o pierdeți, rapoartele sigilate cu această cheie rămân închise. Păstrați-o într-un manager de parole și descărcați kitul de recuperare după acest pas: cu kitul și parola puteți deschide un raport pe orice dispozitiv.",
         "generating": "Se generează cheia...",
         "create": "Creați cheia de raport",
         "readyTitle": "Cheia de raport este gata",
-        "readyText": "Rapoartele finale noi pentru acest cont sunt sigilate cu această cheie. Păstrați parola în siguranță. Nu o putem recupera.",
         "keyId": "id cheie {keyId}",
         "created": "Creată pe {date} · {count, plural, one {# raport sigilat} few {# rapoarte sigilate} other {# de rapoarte sigilate}} cu ea",
         "downloadKit": "Descărcați kitul de recuperare",
@@ -210,7 +201,6 @@
         "earlierText": "Rapoartele sigilate cu o cheie anterioară se deschid în continuare cu parola pe care o avea acea cheie. Nimic nu mai este sigilat cu aceste chei.",
         "replaced": "Înlocuită pe {date} · {count, plural, one {# raport sigilat} few {# rapoarte sigilate} other {# de rapoarte sigilate}} cu ea",
         "kitFor": "Kit pentru {keyId}",
-        "wasReplaced": "Cheia de raport a fost înlocuită. Rapoartele noi sunt sigilate cu {newKeyId}. Rapoartele sigilate anterior rămân sigilate cu {oldKeyId} și se deschid cu parola acesteia. Descărcați acum noul kit de recuperare.",
         "kitCurrent": "Acest kit aparține cheii dvs. actuale ({keyId}).",
         "kitEarlier": "Acest kit aparține unei chei anterioare a acestui cont ({keyId}).",
         "kitOther": "Acest kit este pentru cheia {keyId}, care nu este o cheie a acestui cont.",
@@ -225,7 +215,6 @@
         "checkKit": "Kitul de recuperare de verificat (opțional)",
         "checking": "Se verifică...",
         "checkButton": "Verificați parola",
-        "tickBox": "Bifați caseta pentru a confirma că înțelegeți ce se întâmplă cu rapoartele sigilate cu cheia actuală.",
         "couldNotReplace": "Cheia de raport nu a putut fi înlocuită.",
         "replaceTitle": "Ați pierdut parola? Înlocuiți cheia de raport",
         "replaceText1": "O cheie nouă, cu o parolă nouă, preia de acum fiecare raport. Cheia actuală ({keyId}) este retrasă și rămâne listată la cheile anterioare.",
@@ -253,7 +242,11 @@
             "good": "O lungime bună. Păstrați-o într-un manager de parole.",
             "strong": "O parolă puternică. Păstrați-o într-un manager de parole."
           }
-        }
+        },
+        "onlyYou": "Doar dvs. o știți. Dacă o pierdeți, rapoartele dvs. rămân închise. Păstrați-o într-un manager de parole.",
+        "saveKit": "Salvați kitul de recuperare",
+        "saveKitLead": "Cu acest fișier și parola deschideți un raport pe orice dispozitiv.",
+        "readyLead": "Doar dvs. vă puteți deschide rapoartele."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "Nu a funcționat. Încercați din nou."
       },
       "notices": {
-        "added": "Domeniu adăugat. Alegeți cum vreți să dovediți controlul.",
         "exists": "Acest domeniu se află deja în contul dvs.",
-        "verified": "Domeniu verificat. Îl puteți selecta într-o evaluare nouă.",
-        "verified-resumed": "Domeniu verificat. Fiecare evaluare care aștepta această dovadă a revenit în coadă, pe locul ei anterior.",
-        "sent": "Codul este pe drum. Expiră după 15 minute.",
         "queued": "Codul este în coadă, dar furnizorul nostru de e-mail nu l-a acceptat încă. Dacă nu a sosit în câteva minute, cereți unul nou.",
-        "submitted": "Document primit. Personalul nostru îl verifică și primiți o notificare și un e-mail când se ia o decizie.",
         "switched-off": "Codurile prin e-mail sunt dezactivate pentru acest domeniu. Nimeni nu primește un cod pentru el, în niciun cont, până nu le reactivați.",
         "switched-on": "Codurile prin e-mail sunt din nou activate pentru acest domeniu.",
         "removed": "Domeniu eliminat. Păstrăm dovezile lui de proprietate și înregistrările de autorizare ale evaluărilor anterioare. Îl puteți adăuga din nou oricând."
@@ -554,15 +542,6 @@
         "dev": "Dezvoltare locală",
         "unknown": "Metodă necunoscută"
       },
-      "phrases": {
-        "dns": "o înregistrare DNS",
-        "file": "un fișier pe site",
-        "meta": "o etichetă meta",
-        "email": "o adresă de rol",
-        "manual": "o autorizație semnată",
-        "dev": "comutatorul de dezvoltare locală",
-        "unknown": "o metodă necunoscută"
-      },
       "state": {
         "verified": "Verificat",
         "pending": "Neverificat",
@@ -572,30 +551,19 @@
         "revoked": "Retras",
         "removed": "Eliminat"
       },
-      "eyebrow": "Proprietate",
       "title": "Domeniile dvs.",
       "explainer": {
-        "title": "Cinci moduri de a dovedi controlul",
-        "dns": "Adăugați o înregistrare TXT la _hackmywebsite.<domeniul dvs.>.",
-        "file": "Serviți un mic fișier text la /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Puneți o etichetă meta în secțiunea head a paginii principale.",
-        "email": "Trimitem un cod de opt cifre la o adresă de rol a domeniului, precum security@ sau admin@.",
-        "manual": "Încărcați o declarație semnată când celelalte moduri nu sunt posibile.",
         "why": "De ce cerem asta: testarea unui site pe care nu îl controlați este un atac, nu o evaluare.",
         "oneProof": "O singură dovadă este suficientă. Acoperă numele exact de gazdă și forma lui cu www; alte subdomenii sunt domenii separate.",
         "valid": "O dovadă este valabilă 90 de zile.",
         "keep": "Păstrați înregistrarea DNS, fișierul sau eticheta meta la locul lor: le căutăm din nou când pornește o evaluare."
       },
       "listLabel": "Domeniile din contul dvs.",
-      "emptyTitle": "Niciun domeniu încă",
-      "emptyText": "Adăugați domeniul pe care vreți să-l evaluăm. Apoi alegeți cum dovediți controlul.",
       "validUntil": "{method} · valabil până pe {date}",
       "daysLeft": "({count, plural, one {# zi rămasă} few {# zile rămase} other {# de zile rămase}})",
       "expiredOn": "A expirat pe {date}. Verificați din nou pentru a porni evaluări noi.",
       "expired": "Expirat. Verificați din nou pentru a porni evaluări noi.",
       "revoked": "Retras de personalul nostru. Puteți verifica din nou.",
-      "inReview": "Autorizație semnată în așteptarea verificării.",
-      "notVerified": "Neverificat încă.",
       "waitingRuns": "{count, plural, one {# evaluare așteaptă} few {# evaluări așteaptă} other {# de evaluări așteaptă}} ca acest domeniu să fie verificat din nou.",
       "proofAndRenewal": "Dovadă și reînnoire",
       "verifyThis": "Verificați acest domeniu",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Verificarea pentru {host}",
-        "domain": "Domeniu",
-        "proven": "Dovedit prin {phrase}. Valabil până pe {date}. Acoperă {host} și www.{host}.",
         "expiredOn": "Verificarea a expirat pe {date}. Evaluările noi pentru acest domeniu nu pot porni până nu îl verificați din nou.",
         "expired": "Verificarea a expirat. Evaluările noi pentru acest domeniu nu pot porni până nu îl verificați din nou.",
         "revokedReason": "Personalul nostru a retras verificarea. Motiv: {reason} Puteți verifica din nou domeniul mai jos.",
         "revoked": "Personalul nostru a retras verificarea. Puteți verifica din nou domeniul mai jos.",
         "manualOpen": "Autorizația dvs. semnată așteaptă verificarea. Între timp puteți folosi și altă metodă.",
-        "notVerified": "Neverificat încă. Alegeți o metodă mai jos. O singură dovadă este suficientă.",
         "chooseMethod": "Alegeți o metodă",
         "fresh90": "O dovadă nouă adaugă încă 90 de zile din ziua în care reușește.",
         "methods": "Metode de verificare"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Verificați fără dovadă (doar dezvoltare locală)",
       "remove": {
-        "title": "Eliminați acest domeniu",
-        "offer": "Scoateți {host} din cont când nu mai aveți nevoie de el. Vi se cere mai întâi confirmarea. Ce a fost dovedit și autorizat rămâne înregistrat.",
         "button": "Eliminați domeniul",
         "blocked": "{count, plural, one {{host} nu poate fi eliminat cât # evaluare pentru el este în coadă, în desfășurare sau așteaptă o dovadă. Anulați-o sau așteptați să se termine, apoi eliminați domeniul.} few {{host} nu poate fi eliminat cât # evaluări pentru el sunt în coadă, în desfășurare sau așteaptă o dovadă. Anulați-le sau așteptați să se termine, apoi eliminați domeniul.} other {{host} nu poate fi eliminat cât # de evaluări pentru el sunt în coadă, în desfășurare sau așteaptă o dovadă. Anulați-le sau așteptați să se termine, apoi eliminați domeniul.}}",
         "keep": "Păstrați domeniul",
         "confirmButton": "Eliminați {host}",
         "confirmTitle": "Eliminați {host} din cont?",
         "confirmText": "Domeniul dispare din listă și își eliberează locul: un cont poate avea {max} domenii. Verificarea lui se încheie acum, deci nu mai poate porni nicio evaluare nouă pentru el. Păstrăm dovezile de proprietate și înregistrările de autorizare ale evaluărilor anterioare, pentru că arată cine a permis fiecare test. Puteți adăuga domeniul din nou mai târziu și îl puteți verifica încă o dată, cu o valoare nouă de publicat."
+      },
+      "ask": {
+        "domain": "Care este domeniul dvs.?",
+        "method": "Cum dovediți că este al dvs.?",
+        "mailbox": "Unde trimitem codul?",
+        "code": "Introduceți codul",
+        "again": "Trimiteți un cod nou",
+        "letter": "Dați declarația la semnat",
+        "signer": "Cine a semnat-o?",
+        "upload": "Încărcați declarația semnată"
+      },
+      "hints": {
+        "dns": "O înregistrare în DNS-ul dvs.",
+        "file": "Un fișier mic pe site-ul dvs.",
+        "meta": "O etichetă în pagina principală.",
+        "email": "Un cod prin e-mail, la admin@ sau security@.",
+        "manual": "O declarație semnată. Durează mai mult."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "nepornit"
     },
+    "steps": {
+      "count": "Pasul {step} din {total}",
+      "next": "Înainte",
+      "back": "Înapoi",
+      "copy": "Copiați",
+      "copied": "Copiat"
+    },
     "newTest": {
       "errors": {
         "tier": "Alegeți un pachet.",
@@ -846,10 +833,8 @@
       "ready": "gata",
       "needed": "necesar",
       "eyebrow": "Evaluare nouă",
-      "title": "Alegeți un pachet.",
       "intro": "Un preț fix pe test, fără TVA. Când soldul acoperă prețul, testul pornește din el. Altfel plătiți acest test la plată și pornește imediat ce plata este confirmată, cu propria factură. Raportul final este sigilat pentru cheia dvs.",
       "seeReport": "Vedeți cum arată un raport.",
-      "priceLine": "Un preț fix pe test, fără TVA. Un test nu costă niciodată mai mult decât prețul lui.",
       "reviewBody": "Evaluările puse anterior în coadă își păstrează locul și rezervarea cât așteaptă și nu se percepe nimic pentru ele între timp. Întrebări despre verificare:",
       "needsTwo": "Sunt necesare două lucruri înainte ca un test să poată porni.",
       "needsWhy": "Fiecare vă protejează: verificarea domeniului asigură că nimeni nu poate îndrepta echipa de agenți spre un site care nu este al lui, iar parola de raport înseamnă că doar dvs. puteți deschide raportul final.",
@@ -863,12 +848,10 @@
         "text": "Raportul este sigilat cu cheia dvs. înainte de a fi stocat.",
         "action": "Setați o parolă"
       },
-      "target": "1. Țintă",
       "targetNote": "Dovada este verificată din nou la pornirea testului, deci păstrați înregistrarea DNS, fișierul sau eticheta meta la locul lor până se încheie testul.",
       "domainReviewed": "În verificare. Nicio evaluare nouă pentru acest domeniu până nu se încheie verificarea.",
       "proofUntil": "dovadă valabilă până pe {date}",
       "furtherNotice": "până la noi dispoziții",
-      "package": "2. Pachet",
       "balance": "Soldul dvs.: {amount} disponibil",
       "packageNote1": "Scanarea rapidă cartografiază site-ul și îl verifică cu cereri doar de citire. Pentest rulează întreaga echipă de agenți fără a modifica date. Testul Deep poate dovedi și impactul modificând obiecte create chiar de el, doar cu acordul dvs. explicit. Prețurile nu includ TVA; acolo unde se aplică TVA, Stripe o adaugă la plată.",
       "packageNote2": "Un test finalizat costă prețul lui, un rezultat curat o sumă fixă pe pachet (de la 50 €). Un test care se încheie mai devreme sau pe care îl opriți costă munca făcută, până la preț. Ce nu folosește un test rămâne în sold cât timp acel credit este valabil. Pagina portofelului arată datele.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Nu așteaptă nimic acum.",
       "waiting": "{count, plural, one {# test este} few {# teste sunt} other {# de teste sunt}} acum înaintea unuia nou.",
       "afterQueue": "După ce puneți testul în coadă, pagina lui arată poziția și o pornire estimată.",
-      "authorization": "3. Autorizare",
       "authorizationNote": "Păstrăm o înregistrare a acestei autorizații pentru fiecare test: cine a dat-o, când și pentru ce domeniu și pachet.",
       "fromBalance": "Porniți cu {price} din sold",
       "pay": "Plătiți {price} și porniți",
       "noPayments": "Plățile nu sunt disponibile acum. Un pachet acoperit de sold poate porni în continuare.",
-      "followLive": "Puteți urmări testul în direct. Vă anunțăm în momentul în care pornește."
+      "followLive": "Puteți urmări testul în direct. Vă anunțăm în momentul în care pornește.",
+      "askDomain": "Ce site testăm?",
+      "askPackage": "Ce pachet?",
+      "priceShort": "Un preț fix pe test, fără TVA.",
+      "askStart": "Acceptați și porniți"
     },
     "orders": {
       "all": "Toate evaluările",

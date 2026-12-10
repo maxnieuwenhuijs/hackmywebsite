@@ -169,8 +169,6 @@
       "emptyText": "Vi meddelar dig när en körning startar eller en lägesrapport är klar."
     },
     "reportKey": {
-      "eyebrow": "Åtkomst till rapporter",
-      "title": "Din rapportnyckel.",
       "intro": "Varje slutrapport krypteras med den här nyckeln innan portalen lagrar den, och dekrypteras bara i din webbläsare. Portalen sparar den förseglade rapporten och din nyckel i låst form. Den sparar inte din lösenfras.",
       "explainer": {
         "title": "Varför en lösenfras, och vad den skyddar",
@@ -182,26 +180,19 @@
         "staffText": "Slutrapporten förseglas med din nyckel. Personal och support kan hantera den förseglade filen, men inte läsa den.",
         "note": "Den förseglade rapporten är hela rapporten med bevis. De korta livefynden och lägesrapporterna du ser på en körningssida är inte förseglade: portalen lagrar dem för att kunna visa dem för dig. Det finns ingen återställning av lösenfrasen. Om du tappar bort den förblir rapporter som förseglats med den här nyckeln stängda, och du kan byta nyckel för framtida rapporter."
       },
-      "dashboard": "Översikt",
-      "assessments": "Tester",
       "setup": {
         "strengthEmpty": "Minst 12 tecken. Några orelaterade ord fungerar bäst.",
-        "placeholderFirst": "Minst 12 tecken",
-        "placeholderSecond": "Samma lösenfras",
         "noMatch": "De två lösenfraserna stämmer inte överens.",
         "noWebCrypto": "Den här webbläsaren stöder inte WebCrypto. Använd en aktuell webbläsare via HTTPS.",
         "alreadyConfigured": "Det här kontot har redan en rapportnyckel ({keyId}), skapad i en annan flik eller på en annan enhet. Lösenfrasen du just skrev sparades inte. Använd lösenfrasen för den nyckeln, eller byt nyckel nedan.",
         "couldNotSave": "Det gick inte att spara rapportnyckeln.",
         "couldNotCreate": "Det gick inte att skapa rapportnyckeln.",
         "createTitle": "Skapa din rapportlösenfras",
-        "createIntro": "Webbläsaren skapar ett nyckelpar. Den privata nyckeln krypteras med din lösenfras innan den lämnar den här enheten. Servern kan lagra den krypterade nyckeln, men den kan inte öppna en rapport.",
         "passphrase": "Lösenfras",
         "repeatPassphrase": "Upprepa lösenfrasen",
-        "noReset": "Det finns ingen återställning av lösenfrasen. Om du tappar bort den förblir rapporter som förseglats med den här nyckeln stängda. Spara den i en lösenordshanterare och ladda ner återställningspaketet efter det här steget: med paketet och lösenfrasen kan du öppna en rapport på vilken enhet som helst.",
         "generating": "Skapar nyckel...",
         "create": "Skapa rapportnyckel",
         "readyTitle": "Rapportnyckeln är klar",
-        "readyText": "Nya slutrapporter för det här kontot förseglas med den här nyckeln. Förvara din lösenfras säkert. Vi kan inte återskapa den.",
         "keyId": "nyckel-id {keyId}",
         "created": "Skapad {date} · {count, plural, one {# rapport} other {# rapporter}} förseglade med den",
         "downloadKit": "Ladda ner återställningspaket",
@@ -210,7 +201,6 @@
         "earlierText": "Rapporter som förseglats med en tidigare nyckel öppnas fortfarande med den lösenfras som nyckeln hade. Inget förseglas längre med dessa nycklar.",
         "replaced": "Ersatt {date} · {count, plural, one {# rapport} other {# rapporter}} förseglade med den",
         "kitFor": "Paket för {keyId}",
-        "wasReplaced": "Rapportnyckeln har bytts. Nya rapporter förseglas med {newKeyId}. Rapporter som förseglats tidigare förblir förseglade med {oldKeyId} och öppnas med dess lösenfras. Ladda ner det nya återställningspaketet nu.",
         "kitCurrent": "Det här paketet hör till din nuvarande nyckel ({keyId}).",
         "kitEarlier": "Det här paketet hör till en tidigare nyckel för det här kontot ({keyId}).",
         "kitOther": "Det här paketet är för nyckeln {keyId}, som inte är en nyckel för det här kontot.",
@@ -225,7 +215,6 @@
         "checkKit": "Återställningspaket att kontrollera (valfritt)",
         "checking": "Kontrollerar...",
         "checkButton": "Kontrollera lösenfrasen",
-        "tickBox": "Kryssa i rutan för att bekräfta att du förstår vad som händer med rapporterna som förseglats med den nuvarande nyckeln.",
         "couldNotReplace": "Det gick inte att byta rapportnyckeln.",
         "replaceTitle": "Tappat bort lösenfrasen? Byt rapportnyckel",
         "replaceText1": "En ny nyckel med en ny lösenfras tar över för varje rapport från och med nu. Den nuvarande nyckeln ({keyId}) tas ur bruk och finns kvar under tidigare nycklar.",
@@ -253,7 +242,11 @@
             "good": "En bra längd. Spara den i en lösenordshanterare.",
             "strong": "En stark lösenfras. Spara den i en lösenordshanterare."
           }
-        }
+        },
+        "onlyYou": "Bara du känner till den. Tappar du bort den förblir dina rapporter stängda. Spara den i en lösenordshanterare.",
+        "saveKit": "Spara ditt återställningspaket",
+        "saveKitLead": "Med den här filen och din lösenfras öppnar du en rapport på vilken enhet som helst.",
+        "readyLead": "Bara du kan öppna dina rapporter."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "Det fungerade inte. Försök igen."
       },
       "notices": {
-        "added": "Domänen har lagts till. Välj hur du vill bevisa kontroll.",
         "exists": "Den här domänen finns redan i ditt konto.",
-        "verified": "Domänen är verifierad. Du kan välja den i ett nytt test.",
-        "verified-resumed": "Domänen är verifierad. Varje test som väntade på det här beviset är tillbaka i kön, på sin gamla plats.",
-        "sent": "Koden är på väg. Den går ut efter 15 minuter.",
         "queued": "Koden är köad, men vår e-postleverantör har inte tagit emot den ännu. Om den inte har kommit fram inom några minuter, begär en ny.",
-        "submitted": "Dokumentet har tagits emot. Vår personal granskar det och du får en avisering och ett mejl när beslutet är fattat.",
         "switched-off": "Brevlådekoder är avstängda för den här domänen. Ingen får en kod för den, i något konto, förrän du slår på dem igen.",
         "switched-on": "Brevlådekoder är påslagna igen för den här domänen.",
         "removed": "Domänen har tagits bort. Vi sparar dess ägarskapsbevis och behörighetsuppgifterna för tidigare tester. Du kan lägga till den igen när som helst."
@@ -554,15 +542,6 @@
         "dev": "Lokal utveckling",
         "unknown": "Okänd metod"
       },
-      "phrases": {
-        "dns": "en DNS-post",
-        "file": "en fil på webbplatsen",
-        "meta": "en metatagg",
-        "email": "en funktionsadress",
-        "manual": "en undertecknad behörighet",
-        "dev": "brytaren för lokal utveckling",
-        "unknown": "en okänd metod"
-      },
       "state": {
         "verified": "Verifierad",
         "pending": "Inte verifierad",
@@ -572,30 +551,19 @@
         "revoked": "Återkallad",
         "removed": "Borttagen"
       },
-      "eyebrow": "Ägarskap",
       "title": "Dina domäner.",
       "explainer": {
-        "title": "Fem sätt att bevisa kontroll",
-        "dns": "Lägg till en TXT-post på _hackmywebsite.<din domän>.",
-        "file": "Servera en liten textfil på /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Lägg in en metatagg i head på startsidan.",
-        "email": "Vi mejlar en åttasiffrig kod till en funktionsadress på domänen, till exempel security@ eller admin@.",
-        "manual": "Ladda upp en undertecknad förklaring när de andra sätten inte är möjliga.",
         "why": "Varför vi frågar: att testa en webbplats som du inte kontrollerar är en attack, inte ett test.",
         "oneProof": "Ett bevis räcker. Det täcker exakt det värdnamnet och dess www-variant; andra underdomäner är separata domäner.",
         "valid": "Ett bevis gäller i 90 dagar.",
         "keep": "Låt DNS-posten, filen eller metataggen ligga kvar: vi letar efter den igen när ett test startar."
       },
       "listLabel": "Domäner i ditt konto",
-      "emptyTitle": "Inga domäner ännu",
-      "emptyText": "Lägg till domänen du vill testa. Därefter väljer du hur du bevisar kontroll.",
       "validUntil": "{method} · gäller till {date}",
       "daysLeft": "({count, plural, one {# dag} other {# dagar}} kvar)",
       "expiredOn": "Gick ut {date}. Verifiera igen för att starta nya tester.",
       "expired": "Utgången. Verifiera igen för att starta nya tester.",
       "revoked": "Återkallad av vår personal. Du kan verifiera igen.",
-      "inReview": "Undertecknad behörighet väntar på granskning.",
-      "notVerified": "Inte verifierad ännu.",
       "waitingRuns": "{count, plural, one {# test väntar} other {# tester väntar}} på att den här domänen ska verifieras igen.",
       "proofAndRenewal": "Bevis och förnyelse",
       "verifyThis": "Verifiera den här domänen",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Verifiering av {host}",
-        "domain": "Domän",
-        "proven": "Bevisat med {phrase}. Gäller till {date}. Täcker {host} och www.{host}.",
         "expiredOn": "Verifieringen gick ut {date}. Nya tester för den här domänen kan inte starta förrän du verifierar den igen.",
         "expired": "Verifieringen har gått ut. Nya tester för den här domänen kan inte starta förrän du verifierar den igen.",
         "revokedReason": "Vår personal har återkallat verifieringen. Anledning: {reason} Du kan verifiera domänen igen nedan.",
         "revoked": "Vår personal har återkallat verifieringen. Du kan verifiera domänen igen nedan.",
         "manualOpen": "Din undertecknade behörighet väntar på granskning. Du kan också använda en annan metod under tiden.",
-        "notVerified": "Inte verifierad ännu. Välj en metod nedan. Ett bevis räcker.",
         "chooseMethod": "Välj en metod",
         "fresh90": "Ett nytt bevis ger 90 nya dagar från dagen det lyckas.",
         "methods": "Verifieringsmetoder"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Verifiera utan bevis (endast lokal utveckling)",
       "remove": {
-        "title": "Ta bort den här domänen",
-        "offer": "Ta bort {host} från ditt konto när du inte längre behöver den. Du ombeds bekräfta först. Det som har bevisats och godkänts finns kvar registrerat.",
         "button": "Ta bort domän",
         "blocked": "{count, plural, one {{host} kan inte tas bort medan # test för den är i kö, pågår eller väntar på ett bevis. Avbryt det eller vänta tills det är klart, och ta sedan bort domänen.} other {{host} kan inte tas bort medan # tester för den är i kö, pågår eller väntar på ett bevis. Avbryt dem eller vänta tills de är klara, och ta sedan bort domänen.}}",
         "keep": "Behåll domänen",
         "confirmButton": "Ta bort {host}",
         "confirmTitle": "Ta bort {host} från ditt konto?",
         "confirmText": "Domänen försvinner från din lista och frigör sin plats: ett konto kan ha {max} domäner. Dess verifiering upphör nu, så inget nytt test kan startas för den. Vi sparar ägarskapsbevisen och behörighetsuppgifterna för tidigare tester, eftersom de visar vem som tillät vilket test. Du kan lägga till domänen igen senare och verifiera den en gång till, med ett nytt värde att publicera."
+      },
+      "ask": {
+        "domain": "Vilken är din domän?",
+        "method": "Hur visar du att den är din?",
+        "mailbox": "Vart ska vi skicka koden?",
+        "code": "Ange koden",
+        "again": "Skicka en ny kod",
+        "letter": "Få förklaringen undertecknad",
+        "signer": "Vem har undertecknat den?",
+        "upload": "Ladda upp den undertecknade förklaringen"
+      },
+      "hints": {
+        "dns": "En post i din DNS.",
+        "file": "En liten fil på din webbplats.",
+        "meta": "En tagg på din startsida.",
+        "email": "En kod via mejl till admin@ eller security@.",
+        "manual": "En undertecknad förklaring. Tar längre tid."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "inte startad"
     },
+    "steps": {
+      "count": "Steg {step} av {total}",
+      "next": "Nästa",
+      "back": "Tillbaka",
+      "copy": "Kopiera",
+      "copied": "Kopierat"
+    },
     "newTest": {
       "errors": {
         "tier": "Välj ett paket.",
@@ -846,10 +833,8 @@
       "ready": "klart",
       "needed": "behövs",
       "eyebrow": "Nytt test",
-      "title": "Välj ett paket.",
       "intro": "Ett fast pris per test, exklusive moms. När ditt saldo täcker priset startar testet från det. Annars betalar du för testet i kassan och det startar så fort betalningen är bekräftad, med en egen faktura. Slutrapporten förseglas med din nyckel.",
       "seeReport": "Se hur en rapport ser ut.",
-      "priceLine": "Ett fast pris per test, exklusive moms. Ett test kostar aldrig mer än sitt pris.",
       "reviewBody": "Tester som du köade tidigare behåller sin plats i kön och sin reservation medan de väntar, och inget debiteras för dem under tiden. Frågor om granskningen:",
       "needsTwo": "Två saker behövs innan ett test kan starta.",
       "needsWhy": "Var och en skyddar dig: domänkontrollen ser till att ingen kan rikta svärmen mot en webbplats som inte är deras, och rapportlösenfrasen gör att bara du kan öppna slutrapporten.",
@@ -863,12 +848,10 @@
         "text": "Rapporten förseglas med din nyckel innan den lagras.",
         "action": "Ange en lösenfras"
       },
-      "target": "1. Mål",
       "targetNote": "Beviset kontrolleras igen när körningen startar, så låt DNS-posten, filen eller metataggen ligga kvar tills körningen är klar.",
       "domainReviewed": "Granskas. Inget nytt test för den här domänen förrän granskningen är avslutad.",
       "proofUntil": "beviset gäller till {date}",
       "furtherNotice": "tills vidare",
-      "package": "2. Paket",
       "balance": "Ditt saldo: {amount} tillgängligt",
       "packageNote1": "Snabbskanningen kartlägger webbplatsen och kontrollerar den med enbart läsande förfrågningar. Pentest kör hela svärmen utan att ändra data. Deep-testet kan också bevisa påverkan genom att ändra objekt som det själv skapar, bara med ditt uttryckliga samtycke. Priserna är exklusive moms; där moms gäller lägger Stripe till den i kassan.",
       "packageNote2": "Ett avslutat test kostar sitt pris, ett rent resultat ett fast belopp per paket (från €50). Ett test som slutar i förtid eller som du stoppar kostar det utförda arbetet, upp till priset. Det som en körning inte använder stannar på ditt saldo så länge den krediten gäller. Saldosidan visar datumen.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Inget väntar just nu.",
       "waiting": "{count, plural, one {# körning ligger} other {# körningar ligger}} före en ny just nu.",
       "afterQueue": "När du har köat visar körningssidan din plats och en uppskattad start.",
-      "authorization": "3. Behörighet",
       "authorizationNote": "Vi sparar en uppgift om den här behörigheten med varje körning: vem som gav den, när, och för vilken domän och vilket paket.",
       "fromBalance": "Starta med {price} från ditt saldo",
       "pay": "Betala {price} och starta",
       "noPayments": "Betalningar är inte tillgängliga just nu. Ett paket som ditt saldo täcker kan ändå starta.",
-      "followLive": "Du kan följa körningen live. Vi meddelar dig så fort den startar."
+      "followLive": "Du kan följa körningen live. Vi meddelar dig så fort den startar.",
+      "askDomain": "Vilken webbplats ska vi testa?",
+      "askPackage": "Vilket paket?",
+      "priceShort": "Ett fast pris per test, exklusive moms.",
+      "askStart": "Godkänn och starta"
     },
     "orders": {
       "all": "Alla tester",

@@ -169,8 +169,6 @@
       "emptyText": "We laten het je weten als een test start of als er een voortgangsupdate klaarstaat."
     },
     "reportKey": {
-      "eyebrow": "Toegang tot rapporten",
-      "title": "Je rapportsleutel.",
       "intro": "Elk eindrapport wordt met deze sleutel versleuteld voordat het portaal het opslaat, en alleen in jouw browser ontsleuteld. Het portaal bewaart het verzegelde rapport en je sleutel in vergrendelde vorm. Je wachtwoordzin bewaart het niet.",
       "explainer": {
         "title": "Waarom een wachtwoordzin, en wat die beschermt",
@@ -182,26 +180,19 @@
         "staffText": "Het eindrapport is verzegeld met jouw sleutel. Medewerkers en support kunnen het verzegelde bestand verwerken, maar niet lezen.",
         "note": "Het verzegelde rapport is het volledige rapport met het bewijs. De korte live bevindingen en voortgangsupdates op een testpagina zijn niet verzegeld: het portaal slaat die op om ze aan je te tonen. Een wachtwoordzin kan niet worden hersteld. Raak je hem kwijt, dan blijven rapporten die met deze sleutel verzegeld zijn dicht, en kun je de sleutel vervangen voor toekomstige rapporten."
       },
-      "dashboard": "Dashboard",
-      "assessments": "Tests",
       "setup": {
         "strengthEmpty": "Minstens 12 tekens. Een paar woorden die niets met elkaar te maken hebben, werken het best.",
-        "placeholderFirst": "Minstens 12 tekens",
-        "placeholderSecond": "Dezelfde wachtwoordzin",
         "noMatch": "De twee wachtwoordzinnen komen niet overeen.",
         "noWebCrypto": "Deze browser ondersteunt geen WebCrypto. Gebruik een actuele browser via HTTPS.",
         "alreadyConfigured": "Dit account heeft al een rapportsleutel ({keyId}), gemaakt in een ander tabblad of op een ander apparaat. De wachtwoordzin die je net intypte, is niet opgeslagen. Gebruik de wachtwoordzin van die sleutel, of vervang de sleutel hieronder.",
         "couldNotSave": "De rapportsleutel kon niet worden opgeslagen.",
         "couldNotCreate": "De rapportsleutel kon niet worden gemaakt.",
         "createTitle": "Maak je rapportwachtwoordzin",
-        "createIntro": "De browser maakt een sleutelpaar. De privésleutel wordt met je wachtwoordzin versleuteld voordat hij dit apparaat verlaat. De server kan de versleutelde sleutel bewaren, maar kan geen rapport openen.",
         "passphrase": "Wachtwoordzin",
         "repeatPassphrase": "Herhaal de wachtwoordzin",
-        "noReset": "Een wachtwoordzin kan niet worden hersteld. Raak je hem kwijt, dan blijven rapporten die met deze sleutel verzegeld zijn dicht. Bewaar hem in een wachtwoordmanager en download na deze stap de herstelkit: met de kit en de wachtwoordzin open je een rapport op elk apparaat.",
         "generating": "Sleutel wordt gemaakt...",
         "create": "Rapportsleutel maken",
         "readyTitle": "Rapportsleutel is klaar",
-        "readyText": "Nieuwe eindrapporten voor dit account worden met deze sleutel verzegeld. Bewaar je wachtwoordzin goed. Wij kunnen hem niet herstellen.",
         "keyId": "sleutel-id {keyId}",
         "created": "Gemaakt op {date} · {count, plural, one {# rapport} other {# rapporten}} mee verzegeld",
         "downloadKit": "Herstelkit downloaden",
@@ -210,7 +201,6 @@
         "earlierText": "Rapporten die met een eerdere sleutel zijn verzegeld, openen nog steeds met de wachtwoordzin van die sleutel. Met deze sleutels wordt niets meer verzegeld.",
         "replaced": "Vervangen op {date} · {count, plural, one {# rapport} other {# rapporten}} mee verzegeld",
         "kitFor": "Kit voor {keyId}",
-        "wasReplaced": "De rapportsleutel is vervangen. Nieuwe rapporten worden verzegeld met {newKeyId}. Eerder verzegelde rapporten blijven verzegeld met {oldKeyId} en openen met de wachtwoordzin daarvan. Download nu de nieuwe herstelkit.",
         "kitCurrent": "Deze kit hoort bij je huidige sleutel ({keyId}).",
         "kitEarlier": "Deze kit hoort bij een eerdere sleutel van dit account ({keyId}).",
         "kitOther": "Deze kit is voor sleutel {keyId}, en dat is geen sleutel van dit account.",
@@ -225,7 +215,6 @@
         "checkKit": "Te controleren herstelkit (optioneel)",
         "checking": "Bezig met controleren...",
         "checkButton": "Wachtwoordzin controleren",
-        "tickBox": "Vink het vakje aan om te bevestigen dat je begrijpt wat er gebeurt met de rapporten die met de huidige sleutel zijn verzegeld.",
         "couldNotReplace": "De rapportsleutel kon niet worden vervangen.",
         "replaceTitle": "Wachtwoordzin kwijt? Vervang de rapportsleutel",
         "replaceText1": "Een nieuwe sleutel met een nieuwe wachtwoordzin neemt het over voor elk rapport vanaf nu. De huidige sleutel ({keyId}) wordt buiten gebruik gesteld en blijft vermeld onder eerdere sleutels.",
@@ -253,7 +242,11 @@
             "good": "Een goede lengte. Bewaar hem in een wachtwoordmanager.",
             "strong": "Een sterke wachtwoordzin. Bewaar hem in een wachtwoordmanager."
           }
-        }
+        },
+        "onlyYou": "Alleen jij kent hem. Kwijt? Dan blijven je rapporten dicht. Bewaar hem in een wachtwoordmanager.",
+        "saveKit": "Bewaar je herstelkit",
+        "saveKitLead": "Met dit bestand en je wachtwoordzin open je een rapport op elk apparaat.",
+        "readyLead": "Alleen jij kunt je rapporten openen."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "Dat is niet gelukt. Probeer het opnieuw."
       },
       "notices": {
-        "added": "Domein toegevoegd. Kies hoe je wilt aantonen dat je het beheert.",
         "exists": "Dit domein staat al in je account.",
-        "verified": "Domein geverifieerd. Je kunt het kiezen bij een nieuwe test.",
-        "verified-resumed": "Domein geverifieerd. Elke test die op dit bewijs wachtte, staat weer in de wachtrij, op zijn oude plek.",
-        "sent": "De code is onderweg. Hij verloopt na 15 minuten.",
         "queued": "De code staat klaar, maar onze mailprovider heeft hem nog niet geaccepteerd. Is hij er over een paar minuten nog niet, vraag dan een nieuwe aan.",
-        "submitted": "Document ontvangen. Onze medewerkers beoordelen het en je krijgt een melding en een mail als er een besluit is.",
         "switched-off": "Codes per mail staan uit voor dit domein. Niemand krijgt er een code voor, in welk account dan ook, totdat je ze weer aanzet.",
         "switched-on": "Codes per mail staan weer aan voor dit domein.",
         "removed": "Domein verwijderd. We bewaren de eigendomsbewijzen en de machtigingen van eerdere tests. Je kunt het op elk moment opnieuw toevoegen."
@@ -554,15 +542,6 @@
         "dev": "Lokale ontwikkeling",
         "unknown": "Onbekende methode"
       },
-      "phrases": {
-        "dns": "een DNS-record",
-        "file": "een bestand op de site",
-        "meta": "een metatag",
-        "email": "een functioneel mailadres",
-        "manual": "een ondertekende machtiging",
-        "dev": "de schakelaar voor lokale ontwikkeling",
-        "unknown": "een onbekende methode"
-      },
       "state": {
         "verified": "Geverifieerd",
         "pending": "Niet geverifieerd",
@@ -572,30 +551,19 @@
         "revoked": "Ingetrokken",
         "removed": "Verwijderd"
       },
-      "eyebrow": "Eigendom",
       "title": "Je domeinen.",
       "explainer": {
-        "title": "Vijf manieren om aan te tonen dat je het domein beheert",
-        "dns": "Voeg een TXT-record toe bij _hackmywebsite.<jouw domein>.",
-        "file": "Zet een klein tekstbestand op /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Zet één metatag in de head van de homepage.",
-        "email": "We mailen een code van acht cijfers naar een functioneel mailadres van het domein, zoals security@ of admin@.",
-        "manual": "Upload een ondertekende verklaring als de andere manieren niet mogelijk zijn.",
         "why": "Waarom we dit vragen: een site testen die je niet beheert, is een aanval en geen test.",
         "oneProof": "Eén bewijs is genoeg. Het geldt voor de exacte hostnaam en de www-variant; andere subdomeinen zijn aparte domeinen.",
         "valid": "Een bewijs is 90 dagen geldig.",
         "keep": "Laat een DNS-record, bestand of metatag staan: we zoeken er opnieuw naar als een test start."
       },
       "listLabel": "Domeinen in je account",
-      "emptyTitle": "Nog geen domeinen",
-      "emptyText": "Voeg het domein toe dat je wilt laten testen. Daarna kies je hoe je aantoont dat je het beheert.",
       "validUntil": "{method} · geldig tot {date}",
       "daysLeft": "(nog {count, plural, one {# dag} other {# dagen}})",
       "expiredOn": "Verlopen op {date}. Verifieer opnieuw om nieuwe tests te starten.",
       "expired": "Verlopen. Verifieer opnieuw om nieuwe tests te starten.",
       "revoked": "Ingetrokken door onze medewerkers. Je kunt opnieuw verifiëren.",
-      "inReview": "Ondertekende machtiging wacht op beoordeling.",
-      "notVerified": "Nog niet geverifieerd.",
       "waitingRuns": "{count, plural, one {# test wacht} other {# tests wachten}} tot dit domein opnieuw is geverifieerd.",
       "proofAndRenewal": "Bewijs en verlenging",
       "verifyThis": "Verifieer dit domein",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Verificatie van {host}",
-        "domain": "Domein",
-        "proven": "Aangetoond met {phrase}. Geldig tot {date}. Geldt voor {host} en www.{host}.",
         "expiredOn": "De verificatie is verlopen op {date}. Nieuwe tests voor dit domein kunnen pas starten als je het opnieuw verifieert.",
         "expired": "De verificatie is verlopen. Nieuwe tests voor dit domein kunnen pas starten als je het opnieuw verifieert.",
         "revokedReason": "Onze medewerkers hebben de verificatie ingetrokken. Reden: {reason} Je kunt het domein hieronder opnieuw verifiëren.",
         "revoked": "Onze medewerkers hebben de verificatie ingetrokken. Je kunt het domein hieronder opnieuw verifiëren.",
         "manualOpen": "Je ondertekende machtiging wacht op beoordeling. Je kunt intussen ook een andere methode gebruiken.",
-        "notVerified": "Nog niet geverifieerd. Kies hieronder een methode. Eén bewijs is genoeg.",
         "chooseMethod": "Kies een methode",
         "fresh90": "Een nieuw bewijs geeft opnieuw 90 dagen vanaf de dag dat het lukt.",
         "methods": "Verificatiemethoden"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Verifiëren zonder bewijs (alleen lokale ontwikkeling)",
       "remove": {
-        "title": "Dit domein verwijderen",
-        "offer": "Haal {host} uit je account als je het niet meer nodig hebt. Je wordt eerst om bevestiging gevraagd. Wat is aangetoond en gemachtigd, blijft bewaard.",
         "button": "Domein verwijderen",
         "blocked": "{count, plural, one {{host} kan niet worden verwijderd zolang er # test voor in de wachtrij staat, bezig is of op een bewijs wacht. Annuleer die of wacht tot hij klaar is, en verwijder daarna het domein.} other {{host} kan niet worden verwijderd zolang er # tests voor in de wachtrij staan, bezig zijn of op een bewijs wachten. Annuleer ze of wacht tot ze klaar zijn, en verwijder daarna het domein.}}",
         "keep": "Domein behouden",
         "confirmButton": "{host} verwijderen",
         "confirmTitle": "{host} uit je account verwijderen?",
         "confirmText": "Het domein verdwijnt uit je lijst en maakt zijn plek vrij: een account kan {max} domeinen hebben. De verificatie eindigt nu, dus er kan geen nieuwe test voor worden gestart. We bewaren de eigendomsbewijzen en de machtigingen van eerdere tests, omdat die laten zien wie welke test heeft toegestaan. Je kunt het domein later opnieuw toevoegen en opnieuw verifiëren, met een nieuwe waarde om te publiceren."
+      },
+      "ask": {
+        "domain": "Wat is je domein?",
+        "method": "Hoe toon je aan dat het van jou is?",
+        "mailbox": "Waar mailen we de code naartoe?",
+        "code": "Vul de code in",
+        "again": "Nieuwe code versturen",
+        "letter": "Laat de verklaring ondertekenen",
+        "signer": "Wie heeft ondertekend?",
+        "upload": "Upload de ondertekende verklaring"
+      },
+      "hints": {
+        "dns": "Eén record in je DNS.",
+        "file": "Eén klein bestand op je site.",
+        "meta": "Eén tag in je homepage.",
+        "email": "Een code per mail, naar admin@ of security@.",
+        "manual": "Een ondertekende verklaring. Duurt langer."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "niet gestart"
     },
+    "steps": {
+      "count": "Stap {step} van {total}",
+      "next": "Volgende",
+      "back": "Terug",
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd"
+    },
     "newTest": {
       "errors": {
         "tier": "Kies een pakket.",
@@ -846,10 +833,8 @@
       "ready": "klaar",
       "needed": "nodig",
       "eyebrow": "Nieuwe test",
-      "title": "Kies een pakket.",
       "intro": "Eén vaste prijs per test, exclusief btw. Dekt je saldo de prijs, dan start de test daarvan. Anders betaal je deze test bij het afrekenen en start hij zodra de betaling is bevestigd, met een eigen factuur. Het eindrapport wordt verzegeld met jouw sleutel.",
       "seeReport": "Bekijk hoe een rapport eruitziet.",
-      "priceLine": "Eén vaste prijs per test, exclusief btw. Een test kost nooit meer dan de prijs.",
       "reviewBody": "Tests die je eerder in de wachtrij hebt gezet, houden hun plek en hun reservering terwijl ze wachten, en er wordt intussen niets voor afgeschreven. Vragen over de beoordeling:",
       "needsTwo": "Er zijn twee dingen nodig voordat een test kan starten.",
       "needsWhy": "Elk daarvan beschermt jou: de domeincontrole zorgt dat niemand de swarm op een site kan richten die niet van hem is, en de rapportwachtwoordzin zorgt dat alleen jij het eindrapport kunt openen.",
@@ -863,12 +848,10 @@
         "text": "Het rapport wordt met jouw sleutel verzegeld voordat het wordt opgeslagen.",
         "action": "Stel een wachtwoordzin in"
       },
-      "target": "1. Doel",
       "targetNote": "Het bewijs wordt opnieuw gecontroleerd als de test start, dus laat het DNS-record, het bestand of de metatag staan tot de test klaar is.",
       "domainReviewed": "Wordt beoordeeld. Geen nieuwe test voor dit domein tot de beoordeling is afgerond.",
       "proofUntil": "bewijs geldig tot {date}",
       "furtherNotice": "nader bericht",
-      "package": "2. Pakket",
       "balance": "Je saldo: {amount} beschikbaar",
       "packageNote1": "De Snelle scan brengt de site in kaart en controleert hem met lezende verzoeken. De Pentest zet de volledige swarm in zonder gegevens te wijzigen. De Deep-test mag ook impact bewijzen door objecten te wijzigen die hij zelf aanmaakt, alleen met jouw uitdrukkelijke toestemming. Prijzen zijn exclusief btw; waar btw van toepassing is, telt Stripe die op bij het afrekenen.",
       "packageNote2": "Een afgeronde test kost de prijs, een schoon resultaat een vast bedrag per pakket (vanaf €50). Een test die vroegtijdig eindigt of die je stopt, kost het geleverde werk, tot de prijs. Wat een test niet gebruikt, blijft op je saldo staan zolang dat krediet geldig is. De saldopagina toont de data.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Er wacht nu niets.",
       "waiting": "Er {count, plural, one {staat nu # test} other {staan nu # tests}} voor een nieuwe test.",
       "afterQueue": "Nadat je de test in de wachtrij hebt gezet, toont de testpagina je plek en een verwachte start.",
-      "authorization": "3. Machtiging",
       "authorizationNote": "Bij elke test bewaren we een registratie van deze machtiging: wie hem gaf, wanneer, en voor welk domein en pakket.",
       "fromBalance": "Start met {price} van je saldo",
       "pay": "Betaal {price} en start",
       "noPayments": "Betalen is op dit moment niet mogelijk. Een pakket dat je saldo dekt, kan wel starten.",
-      "followLive": "Je kunt de test live volgen. We laten het je weten zodra hij start."
+      "followLive": "Je kunt de test live volgen. We laten het je weten zodra hij start.",
+      "askDomain": "Welke site testen we?",
+      "askPackage": "Welk pakket?",
+      "priceShort": "Een vaste prijs per test, exclusief btw.",
+      "askStart": "Akkoord en starten"
     },
     "orders": {
       "all": "Alle tests",

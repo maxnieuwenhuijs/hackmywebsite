@@ -169,8 +169,6 @@
       "emptyText": "Notificamo-lo quando uma execução começar ou houver uma atualização de progresso."
     },
     "reportKey": {
-      "eyebrow": "Acesso ao relatório",
-      "title": "A sua chave de relatório.",
       "intro": "Cada relatório final é encriptado com esta chave antes de o portal o guardar, e só é desencriptado no seu navegador. O portal guarda o relatório selado e a sua chave de forma bloqueada. Não guarda a sua frase-passe.",
       "explainer": {
         "title": "Porquê uma frase-passe, e o que protege",
@@ -182,26 +180,19 @@
         "staffText": "O relatório final é selado com a sua chave. A equipa e o apoio ao cliente podem manusear o ficheiro selado, mas não o podem ler.",
         "note": "O relatório selado é o relatório completo com as provas. As conclusões curtas em direto e as atualizações de progresso que vê na página de uma execução não são seladas: o portal guarda-as para lhas mostrar. Não há reposição da frase-passe. Se a perder, os relatórios selados com esta chave ficam fechados, e pode substituir a chave para relatórios futuros."
       },
-      "dashboard": "Painel",
-      "assessments": "Avaliações",
       "setup": {
         "strengthEmpty": "Pelo menos 12 caracteres. Algumas palavras sem relação entre si funcionam melhor.",
-        "placeholderFirst": "Pelo menos 12 caracteres",
-        "placeholderSecond": "A mesma frase-passe",
         "noMatch": "As duas frases-passe não coincidem.",
         "noWebCrypto": "Este navegador não suporta WebCrypto. Use um navegador atual através de HTTPS.",
         "alreadyConfigured": "Esta conta já tem uma chave de relatório ({keyId}), criada noutro separador ou noutro dispositivo. A frase-passe que acabou de escrever não foi guardada. Use a frase-passe dessa chave, ou substitua a chave abaixo.",
         "couldNotSave": "Não foi possível guardar a chave de relatório.",
         "couldNotCreate": "Não foi possível criar a chave de relatório.",
         "createTitle": "Crie a sua frase-passe do relatório",
-        "createIntro": "O navegador gera um par de chaves. A chave privada é encriptada com a sua frase-passe antes de sair deste dispositivo. O servidor pode guardar a chave encriptada, mas não consegue abrir um relatório.",
         "passphrase": "Frase-passe",
         "repeatPassphrase": "Repita a frase-passe",
-        "noReset": "Não há reposição da frase-passe. Se a perder, os relatórios selados com esta chave ficam fechados. Guarde-a num gestor de palavras-passe e transfira o kit de recuperação depois deste passo: com o kit e a frase-passe pode abrir um relatório em qualquer dispositivo.",
         "generating": "A gerar a chave...",
         "create": "Criar chave de relatório",
         "readyTitle": "A chave de relatório está pronta",
-        "readyText": "Os novos relatórios finais desta conta são selados com esta chave. Guarde bem a sua frase-passe. Não a conseguimos recuperar.",
         "keyId": "id da chave {keyId}",
         "created": "Criada em {date} · {count, plural, one {# relatório selado} other {# relatórios selados}} com ela",
         "downloadKit": "Transferir kit de recuperação",
@@ -210,7 +201,6 @@
         "earlierText": "Os relatórios selados com uma chave anterior continuam a abrir com a frase-passe dessa chave. Já nada é selado com estas chaves.",
         "replaced": "Substituída em {date} · {count, plural, one {# relatório selado} other {# relatórios selados}} com ela",
         "kitFor": "Kit de {keyId}",
-        "wasReplaced": "A chave de relatório foi substituída. Os novos relatórios são selados com {newKeyId}. Os relatórios selados antes continuam selados com {oldKeyId} e abrem com a respetiva frase-passe. Transfira já o novo kit de recuperação.",
         "kitCurrent": "Este kit pertence à sua chave atual ({keyId}).",
         "kitEarlier": "Este kit pertence a uma chave anterior desta conta ({keyId}).",
         "kitOther": "Este kit é da chave {keyId}, que não é uma chave desta conta.",
@@ -225,7 +215,6 @@
         "checkKit": "Kit de recuperação a verificar (opcional)",
         "checking": "A verificar...",
         "checkButton": "Verificar frase-passe",
-        "tickBox": "Assinale a caixa para confirmar que compreende o que acontece aos relatórios selados com a chave atual.",
         "couldNotReplace": "Não foi possível substituir a chave de relatório.",
         "replaceTitle": "Perdeu a frase-passe? Substitua a chave de relatório",
         "replaceText1": "Uma nova chave com uma nova frase-passe passa a ser usada em todos os relatórios a partir de agora. A chave atual ({keyId}) é retirada e continua listada nas chaves anteriores.",
@@ -253,7 +242,11 @@
             "good": "Um bom comprimento. Guarde-a num gestor de palavras-passe.",
             "strong": "Uma frase-passe forte. Guarde-a num gestor de palavras-passe."
           }
-        }
+        },
+        "onlyYou": "Só você a conhece. Se a perder, os seus relatórios ficam fechados. Guarde-a num gestor de palavras-passe.",
+        "saveKit": "Guarde o seu kit de recuperação",
+        "saveKitLead": "Com este ficheiro e a sua frase-passe abre um relatório em qualquer dispositivo.",
+        "readyLead": "Só você pode abrir os seus relatórios."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "Isso não funcionou. Tente novamente."
       },
       "notices": {
-        "added": "Domínio adicionado. Escolha como quer provar o controlo.",
         "exists": "Este domínio já está na sua conta.",
-        "verified": "Domínio verificado. Pode selecioná-lo numa nova avaliação.",
-        "verified-resumed": "Domínio verificado. Todas as avaliações que esperavam por esta prova voltaram para a fila, no seu lugar anterior.",
-        "sent": "O código vai a caminho. Expira ao fim de 15 minutos.",
         "queued": "O código está em fila, mas o nosso fornecedor de e-mail ainda não o aceitou. Se não chegar dentro de alguns minutos, peça um novo.",
-        "submitted": "Documento recebido. A nossa equipa analisa-o e recebe uma notificação e um e-mail quando for decidido.",
         "switched-off": "Os códigos por caixa de correio estão desligados para este domínio. Ninguém recebe um código para ele, em nenhuma conta, até os voltar a ligar.",
         "switched-on": "Os códigos por caixa de correio voltaram a estar ligados para este domínio.",
         "removed": "Domínio removido. Guardamos as provas de propriedade e os registos de autorização de avaliações anteriores. Pode adicioná-lo novamente a qualquer momento."
@@ -554,15 +542,6 @@
         "dev": "Desenvolvimento local",
         "unknown": "Método desconhecido"
       },
-      "phrases": {
-        "dns": "um registo DNS",
-        "file": "um ficheiro no site",
-        "meta": "uma meta tag",
-        "email": "uma caixa de correio funcional",
-        "manual": "uma autorização assinada",
-        "dev": "o interruptor de desenvolvimento local",
-        "unknown": "um método desconhecido"
-      },
       "state": {
         "verified": "Verificado",
         "pending": "Não verificado",
@@ -572,30 +551,19 @@
         "revoked": "Retirado",
         "removed": "Removido"
       },
-      "eyebrow": "Propriedade",
       "title": "Os seus domínios.",
       "explainer": {
-        "title": "Cinco formas de provar o controlo",
-        "dns": "Adicione um registo TXT em _hackmywebsite.<o seu domínio>.",
-        "file": "Sirva um pequeno ficheiro de texto em /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Coloque uma meta tag no head da página inicial.",
-        "email": "Enviamos um código de oito dígitos para uma caixa de correio funcional do domínio, como security@ ou admin@.",
-        "manual": "Carregue uma declaração assinada quando as outras formas não forem possíveis.",
         "why": "Porque pedimos: testar um site que não controla é um ataque, não uma avaliação.",
         "oneProof": "Basta uma prova. Abrange o nome de host exato e a sua forma com www; outros subdomínios são domínios separados.",
         "valid": "Uma prova é válida durante 90 dias.",
         "keep": "Mantenha o registo DNS, o ficheiro ou a meta tag no lugar: voltamos a procurá-lo quando uma avaliação começa."
       },
       "listLabel": "Domínios na sua conta",
-      "emptyTitle": "Ainda não há domínios",
-      "emptyText": "Adicione o domínio que quer avaliar. Depois escolhe como provar o controlo.",
       "validUntil": "{method} · válido até {date}",
       "daysLeft": "({count, plural, one {resta # dia} other {restam # dias}})",
       "expiredOn": "Expirou em {date}. Verifique novamente para iniciar novas avaliações.",
       "expired": "Expirado. Verifique novamente para iniciar novas avaliações.",
       "revoked": "Retirado pela nossa equipa. Pode verificar novamente.",
-      "inReview": "Autorização assinada à espera de análise.",
-      "notVerified": "Ainda não verificado.",
       "waitingRuns": "{count, plural, one {# avaliação espera} other {# avaliações esperam}} que este domínio seja verificado novamente.",
       "proofAndRenewal": "Prova e renovação",
       "verifyThis": "Verificar este domínio",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Verificação de {host}",
-        "domain": "Domínio",
-        "proven": "Provado através de {phrase}. Válido até {date}. Abrange {host} e www.{host}.",
         "expiredOn": "A verificação expirou em {date}. Não podem começar novas avaliações para este domínio até o verificar novamente.",
         "expired": "A verificação expirou. Não podem começar novas avaliações para este domínio até o verificar novamente.",
         "revokedReason": "A nossa equipa retirou a verificação. Motivo: {reason} Pode verificar novamente o domínio abaixo.",
         "revoked": "A nossa equipa retirou a verificação. Pode verificar novamente o domínio abaixo.",
         "manualOpen": "A sua autorização assinada está à espera de análise. Entretanto, também pode usar outro método.",
-        "notVerified": "Ainda não verificado. Escolha um método abaixo. Basta uma prova.",
         "chooseMethod": "Escolha um método",
         "fresh90": "Uma nova prova acrescenta 90 dias a contar do dia em que for bem-sucedida.",
         "methods": "Métodos de verificação"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Verificar sem prova (apenas desenvolvimento local)",
       "remove": {
-        "title": "Remover este domínio",
-        "offer": "Retire {host} da sua conta quando já não precisar dele. É-lhe pedido que confirme primeiro. O que foi provado e autorizado fica registado.",
         "button": "Remover domínio",
         "blocked": "{count, plural, one {{host} não pode ser removido enquanto # avaliação para ele estiver em fila, em curso ou à espera de uma prova. Cancele-a ou aguarde até terminar, e depois remova o domínio.} other {{host} não pode ser removido enquanto # avaliações para ele estiverem em fila, em curso ou à espera de uma prova. Cancele-as ou aguarde até terminarem, e depois remova o domínio.}}",
         "keep": "Manter o domínio",
         "confirmButton": "Remover {host}",
         "confirmTitle": "Remover {host} da sua conta?",
         "confirmText": "O domínio sai da sua lista e liberta o seu lugar: uma conta pode ter {max} domínios. A verificação termina agora, por isso não pode ser iniciada nenhuma nova avaliação para ele. Guardamos as provas de propriedade e os registos de autorização de avaliações anteriores, porque mostram quem permitiu que teste. Pode adicionar o domínio novamente mais tarde e verificá-lo outra vez, com um novo valor a publicar."
+      },
+      "ask": {
+        "domain": "Qual é o seu domínio?",
+        "method": "Como prova que é seu?",
+        "mailbox": "Para onde enviamos o código?",
+        "code": "Introduza o código",
+        "again": "Enviar um novo código",
+        "letter": "Peça a assinatura da declaração",
+        "signer": "Quem a assinou?",
+        "upload": "Carregue a declaração assinada"
+      },
+      "hints": {
+        "dns": "Um registo no seu DNS.",
+        "file": "Um pequeno ficheiro no seu site.",
+        "meta": "Uma tag na sua página inicial.",
+        "email": "Um código por e-mail, para admin@ ou security@.",
+        "manual": "Uma declaração assinada. Demora mais tempo."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "não iniciada"
     },
+    "steps": {
+      "count": "Passo {step} de {total}",
+      "next": "Seguinte",
+      "back": "Voltar",
+      "copy": "Copiar",
+      "copied": "Copiado"
+    },
     "newTest": {
       "errors": {
         "tier": "Escolha um pacote.",
@@ -846,10 +833,8 @@
       "ready": "pronto",
       "needed": "em falta",
       "eyebrow": "Nova avaliação",
-      "title": "Escolha um pacote.",
       "intro": "Um preço fixo por teste, sem IVA. Quando o seu saldo cobre o preço, o teste começa a partir dele. Caso contrário, paga este teste no pagamento e ele começa assim que o pagamento for confirmado, com uma fatura própria. O relatório final é selado com a sua chave.",
       "seeReport": "Veja como é um relatório.",
-      "priceLine": "Um preço fixo por teste, sem IVA. Um teste nunca custa mais do que o seu preço.",
       "reviewBody": "As avaliações que colocou em fila antes mantêm o lugar na fila e a retenção enquanto esperam, e entretanto nada é cobrado por elas. Dúvidas sobre a análise:",
       "needsTwo": "São precisas duas coisas antes de um teste poder começar.",
       "needsWhy": "Cada uma protege-o: a verificação do domínio garante que ninguém pode apontar o enxame a um site que não é seu, e a frase-passe do relatório faz com que só o senhor possa abrir o relatório final.",
@@ -863,12 +848,10 @@
         "text": "O relatório é selado com a sua chave antes de ser guardado.",
         "action": "Definir uma frase-passe"
       },
-      "target": "1. Alvo",
       "targetNote": "A prova é verificada novamente quando a execução começa, por isso mantenha o registo DNS, o ficheiro ou a meta tag no lugar até a execução terminar.",
       "domainReviewed": "Em análise. Nenhuma nova avaliação para este domínio até a análise estar encerrada.",
       "proofUntil": "prova válida até {date}",
       "furtherNotice": "novo aviso",
-      "package": "2. Pacote",
       "balance": "O seu saldo: {amount} disponível",
       "packageNote1": "A Análise rápida mapeia o site e verifica-o com pedidos só de leitura. O Pentest usa o enxame completo sem alterar dados. O teste Deep também pode provar impacto alterando objetos que ele próprio cria, apenas com o seu consentimento explícito. Os preços não incluem IVA; quando se aplica IVA, a Stripe adiciona-o no pagamento.",
       "packageNote2": "Um teste concluído custa o seu preço, um resultado limpo um valor fixo por pacote (a partir de €50). Um teste que termina mais cedo ou que interrompa custa o trabalho feito, até ao preço. O que uma execução não usa fica no seu saldo enquanto esse crédito for válido. A página da carteira mostra as datas.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Neste momento não há nada à espera.",
       "waiting": "{count, plural, one {Neste momento está # execução} other {Neste momento estão # execuções}} à frente de uma nova.",
       "afterQueue": "Depois de colocar em fila, a página da execução mostra a sua posição e um início estimado.",
-      "authorization": "3. Autorização",
       "authorizationNote": "Guardamos um registo desta autorização com cada execução: quem a deu, quando, e para que domínio e pacote.",
       "fromBalance": "Começar com {price} do seu saldo",
       "pay": "Pagar {price} e começar",
       "noPayments": "Os pagamentos não estão disponíveis neste momento. Um pacote coberto pelo seu saldo pode ainda assim começar.",
-      "followLive": "Pode acompanhar a execução em direto. Notificamo-lo no momento em que começa."
+      "followLive": "Pode acompanhar a execução em direto. Notificamo-lo no momento em que começa.",
+      "askDomain": "Que site testamos?",
+      "askPackage": "Que pacote?",
+      "priceShort": "Um preço fixo por teste, sem IVA.",
+      "askStart": "Aceitar e começar"
     },
     "orders": {
       "all": "Todas as avaliações",

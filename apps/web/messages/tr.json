@@ -169,8 +169,6 @@
       "emptyText": "Bir test başladığında veya bir ilerleme güncellemesi hazır olduğunda sizi bilgilendireceğiz."
     },
     "reportKey": {
-      "eyebrow": "Rapor erişimi",
-      "title": "Rapor anahtarınız.",
       "intro": "Her son rapor, portal tarafından saklanmadan önce bu anahtarla şifrelenir ve yalnızca tarayıcınızda çözülür. Portal, mühürlü raporu ve anahtarınızı kilitli halde saklar. Parolanızı saklamaz.",
       "explainer": {
         "title": "Neden bir parola ve neyi korur",
@@ -182,26 +180,19 @@
         "staffText": "Son rapor sizin anahtarınızla mühürlenir. Personel ve destek ekibi mühürlü dosyayı taşıyabilir ama okuyamaz.",
         "note": "Mühürlü rapor, kanıtlarıyla birlikte tam rapordur. Bir test sayfasında gördüğünüz kısa canlı bulgular ve ilerleme güncellemeleri mühürlü değildir: portal bunları size göstermek için saklar. Parola sıfırlama yoktur. Parolanızı kaybederseniz bu anahtarla mühürlenmiş raporlar kapalı kalır ve gelecekteki raporlar için anahtarı değiştirebilirsiniz."
       },
-      "dashboard": "Panel",
-      "assessments": "Testler",
       "setup": {
         "strengthEmpty": "En az 12 karakter. Birbiriyle ilgisiz birkaç kelime en iyisidir.",
-        "placeholderFirst": "En az 12 karakter",
-        "placeholderSecond": "Aynı parola",
         "noMatch": "İki parola eşleşmiyor.",
         "noWebCrypto": "Bu tarayıcı WebCrypto desteklemiyor. HTTPS üzerinden güncel bir tarayıcı kullanın.",
         "alreadyConfigured": "Bu hesabın başka bir sekmede veya başka bir cihazda oluşturulmuş bir rapor anahtarı ({keyId}) zaten var. Az önce yazdığınız parola kaydedilmedi. O anahtarın parolasını kullanın veya aşağıdan anahtarı değiştirin.",
         "couldNotSave": "Rapor anahtarı kaydedilemedi.",
         "couldNotCreate": "Rapor anahtarı oluşturulamadı.",
         "createTitle": "Rapor parolanızı oluşturun",
-        "createIntro": "Tarayıcı bir anahtar çifti oluşturur. Özel anahtar bu cihazdan çıkmadan önce parolanızla şifrelenir. Sunucu şifreli anahtarı saklayabilir ama bir raporu açamaz.",
         "passphrase": "Parola",
         "repeatPassphrase": "Parolayı tekrarlayın",
-        "noReset": "Parola sıfırlama yoktur. Parolanızı kaybederseniz bu anahtarla mühürlenmiş raporlar kapalı kalır. Parolanızı bir parola yöneticisinde saklayın ve bu adımdan sonra kurtarma kitini indirin: kit ve parolayla bir raporu herhangi bir cihazda açabilirsiniz.",
         "generating": "Anahtar oluşturuluyor...",
         "create": "Rapor anahtarı oluştur",
         "readyTitle": "Rapor anahtarı hazır",
-        "readyText": "Bu hesabın yeni son raporları bu anahtarla mühürlenir. Parolanızı güvende tutun. Onu kurtaramayız.",
         "keyId": "anahtar kimliği {keyId}",
         "created": "Oluşturulma: {date} · bu anahtarla mühürlenmiş {count, plural, one {# rapor} other {# rapor}}",
         "downloadKit": "Kurtarma kitini indir",
@@ -210,7 +201,6 @@
         "earlierText": "Önceki bir anahtarla mühürlenmiş raporlar, o anahtarın parolasıyla hâlâ açılır. Bu anahtarlarla artık hiçbir şey mühürlenmez.",
         "replaced": "Değiştirilme: {date} · bu anahtarla mühürlenmiş {count, plural, one {# rapor} other {# rapor}}",
         "kitFor": "{keyId} için kit",
-        "wasReplaced": "Rapor anahtarı değiştirildi. Yeni raporlar {newKeyId} ile mühürlenir. Daha önce mühürlenen raporlar {oldKeyId} ile mühürlü kalır ve onun parolasıyla açılır. Yeni kurtarma kitini şimdi indirin.",
         "kitCurrent": "Bu kit mevcut anahtarınıza ({keyId}) aittir.",
         "kitEarlier": "Bu kit bu hesabın önceki bir anahtarına ({keyId}) aittir.",
         "kitOther": "Bu kit, bu hesaba ait olmayan {keyId} anahtarı içindir.",
@@ -225,7 +215,6 @@
         "checkKit": "Kontrol edilecek kurtarma kiti (isteğe bağlı)",
         "checking": "Kontrol ediliyor...",
         "checkButton": "Parolayı kontrol et",
-        "tickBox": "Mevcut anahtarla mühürlenmiş raporlara ne olacağını anladığınızı onaylamak için kutuyu işaretleyin.",
         "couldNotReplace": "Rapor anahtarı değiştirilemedi.",
         "replaceTitle": "Parolanızı mı kaybettiniz? Rapor anahtarını değiştirin",
         "replaceText1": "Bundan sonraki tüm raporlar için yeni parolalı yeni bir anahtar devreye girer. Mevcut anahtar ({keyId}) kullanımdan kaldırılır ve önceki anahtarlar altında listelenmeye devam eder.",
@@ -253,7 +242,11 @@
             "good": "İyi bir uzunluk. Bir parola yöneticisinde saklayın.",
             "strong": "Güçlü bir parola. Bir parola yöneticisinde saklayın."
           }
-        }
+        },
+        "onlyYou": "Onu yalnızca siz bilirsiniz. Kaybederseniz raporlarınız kapalı kalır. Bir parola yöneticisinde saklayın.",
+        "saveKit": "Kurtarma kitinizi kaydedin",
+        "saveKitLead": "Bu dosya ve parolanızla bir raporu herhangi bir cihazda açarsınız.",
+        "readyLead": "Raporlarınızı yalnızca siz açabilirsiniz."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "Bu işlem olmadı. Tekrar deneyin."
       },
       "notices": {
-        "added": "Alan adı eklendi. Kontrolü nasıl kanıtlamak istediğinizi seçin.",
         "exists": "Bu alan adı zaten hesabınızda.",
-        "verified": "Alan adı doğrulandı. Yeni bir değerlendirmede seçebilirsiniz.",
-        "verified-resumed": "Alan adı doğrulandı. Bu kanıtı bekleyen tüm değerlendirmeler eski yerlerinde yeniden sırada.",
-        "sent": "Kod yolda. 15 dakika sonra süresi dolar.",
         "queued": "Kod sıraya alındı, ancak e-posta sağlayıcımız henüz kabul etmedi. Birkaç dakika içinde gelmezse yeni bir kod isteyin.",
-        "submitted": "Belge alındı. Ekibimiz inceler; karar verildiğinde bir bildirim ve bir e-posta alırsınız.",
         "switched-off": "Bu alan adı için posta kutusu kodları kapatıldı. Siz yeniden açana kadar hiçbir hesapta kimse bu alan adı için kod alamaz.",
         "switched-on": "Bu alan adı için posta kutusu kodları yeniden açıldı.",
         "removed": "Alan adı kaldırıldı. Sahiplik kanıtlarını ve önceki değerlendirmelerin yetki kayıtlarını saklıyoruz. İstediğiniz zaman yeniden ekleyebilirsiniz."
@@ -554,15 +542,6 @@
         "dev": "Yerel geliştirme",
         "unknown": "Bilinmeyen yöntem"
       },
-      "phrases": {
-        "dns": "bir DNS kaydı",
-        "file": "sitede bir dosya",
-        "meta": "bir meta etiketi",
-        "email": "bir rol posta kutusu",
-        "manual": "imzalı bir yetki belgesi",
-        "dev": "yerel geliştirme anahtarı",
-        "unknown": "bilinmeyen bir yöntem"
-      },
       "state": {
         "verified": "Doğrulandı",
         "pending": "Doğrulanmadı",
@@ -572,30 +551,19 @@
         "revoked": "Geri çekildi",
         "removed": "Kaldırıldı"
       },
-      "eyebrow": "Sahiplik",
       "title": "Alan adlarınız.",
       "explainer": {
-        "title": "Kontrolü kanıtlamanın beş yolu",
-        "dns": "_hackmywebsite.<alan adınız> adresine bir TXT kaydı ekleyin.",
-        "file": "/.well-known/hackmywebsite-verification.txt adresinde küçük bir metin dosyası sunun.",
-        "meta": "Ana sayfanın head bölümüne bir meta etiketi ekleyin.",
-        "email": "Alan adının security@ veya admin@ gibi bir rol posta kutusuna sekiz haneli bir kod göndeririz.",
-        "manual": "Diğer yollar mümkün değilse imzalı bir beyan yükleyin.",
         "why": "Neden soruyoruz: kontrol etmediğiniz bir siteyi test etmek bir saldırıdır, değerlendirme değil.",
         "oneProof": "Tek bir kanıt yeterlidir. Kanıt tam ana makine adını ve www biçimini kapsar; diğer alt alan adları ayrı alan adlarıdır.",
         "valid": "Bir kanıt 90 gün geçerlidir.",
         "keep": "DNS kaydını, dosyayı veya meta etiketini yerinde bırakın: bir değerlendirme başladığında onu yeniden ararız."
       },
       "listLabel": "Hesabınızdaki alan adları",
-      "emptyTitle": "Henüz alan adı yok",
-      "emptyText": "Değerlendirilmesini istediğiniz alan adını ekleyin. Ardından kontrolü nasıl kanıtlayacağınızı seçersiniz.",
       "validUntil": "{method} · {date} tarihine kadar geçerli",
       "daysLeft": "({count, plural, one {# gün} other {# gün}} kaldı)",
       "expiredOn": "{date} tarihinde süresi doldu. Yeni değerlendirmeler başlatmak için yeniden doğrulayın.",
       "expired": "Süresi doldu. Yeni değerlendirmeler başlatmak için yeniden doğrulayın.",
       "revoked": "Ekibimiz tarafından geri çekildi. Yeniden doğrulayabilirsiniz.",
-      "inReview": "İmzalı yetki belgesi incelenmeyi bekliyor.",
-      "notVerified": "Henüz doğrulanmadı.",
       "waitingRuns": "{count, plural, one {# değerlendirme} other {# değerlendirme}} bu alan adının yeniden doğrulanmasını bekliyor.",
       "proofAndRenewal": "Kanıt ve yenileme",
       "verifyThis": "Bu alan adını doğrulayın",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "{host} doğrulaması",
-        "domain": "Alan adı",
-        "proven": "{phrase} ile kanıtlandı. {date} tarihine kadar geçerli. {host} ve www.{host} adreslerini kapsar.",
         "expiredOn": "Doğrulamanın süresi {date} tarihinde doldu. Yeniden doğrulayana kadar bu alan adı için yeni değerlendirmeler başlatılamaz.",
         "expired": "Doğrulamanın süresi doldu. Yeniden doğrulayana kadar bu alan adı için yeni değerlendirmeler başlatılamaz.",
         "revokedReason": "Ekibimiz doğrulamayı geri çekti. Neden: {reason} Alan adını aşağıdan yeniden doğrulayabilirsiniz.",
         "revoked": "Ekibimiz doğrulamayı geri çekti. Alan adını aşağıdan yeniden doğrulayabilirsiniz.",
         "manualOpen": "İmzalı yetki belgeniz incelenmeyi bekliyor. Bu sırada başka bir yöntem de kullanabilirsiniz.",
-        "notVerified": "Henüz doğrulanmadı. Aşağıdan bir yöntem seçin. Tek bir kanıt yeterlidir.",
         "chooseMethod": "Bir yöntem seçin",
         "fresh90": "Yeni bir kanıt, başarılı olduğu günden itibaren yeni bir 90 gün ekler.",
         "methods": "Doğrulama yöntemleri"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Kanıt olmadan doğrula (yalnızca yerel geliştirme)",
       "remove": {
-        "title": "Bu alan adını kaldırın",
-        "offer": "Artık ihtiyacınız olmadığında {host} alan adını hesabınızdan çıkarın. Önce onaylamanız istenir. Kanıtlanan ve yetkilendirilen her şey kayıtlarda kalır.",
         "button": "Alan adını kaldır",
         "blocked": "{count, plural, one {{host} için # değerlendirme sırada, çalışıyor veya kanıt bekliyorken bu alan adı kaldırılamaz. Onu iptal edin veya bitmesini bekleyin, sonra alan adını kaldırın.} other {{host} için # değerlendirme sırada, çalışıyor veya kanıt bekliyorken bu alan adı kaldırılamaz. Onları iptal edin veya bitmelerini bekleyin, sonra alan adını kaldırın.}}",
         "keep": "Alan adını koru",
         "confirmButton": "{host} alan adını kaldır",
         "confirmTitle": "{host} hesabınızdan kaldırılsın mı?",
         "confirmText": "Alan adı listenizden çıkar ve yerini boşaltır: bir hesapta en fazla {max} alan adı olabilir. Doğrulaması şimdi sona erer, bu yüzden onun için yeni bir değerlendirme başlatılamaz. Sahiplik kanıtlarını ve önceki değerlendirmelerin yetki kayıtlarını saklıyoruz, çünkü bunlar hangi teste kimin izin verdiğini gösterir. Alan adını daha sonra yeniden ekleyip yayınlanacak yeni bir değerle tekrar doğrulayabilirsiniz."
+      },
+      "ask": {
+        "domain": "Alan adınız nedir?",
+        "method": "Size ait olduğunu nasıl kanıtlarsınız?",
+        "mailbox": "Kodu nereye gönderelim?",
+        "code": "Kodu girin",
+        "again": "Yeni kod gönder",
+        "letter": "Beyanı imzalatın",
+        "signer": "Kim imzaladı?",
+        "upload": "İmzalı beyanı yükleyin"
+      },
+      "hints": {
+        "dns": "DNS'inizde bir kayıt.",
+        "file": "Sitenizde küçük bir dosya.",
+        "meta": "Ana sayfanızda bir etiket.",
+        "email": "admin@ veya security@ adresine e-postayla bir kod.",
+        "manual": "İmzalı bir beyan. Daha uzun sürer."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "başlamadı"
     },
+    "steps": {
+      "count": "Adım {step} / {total}",
+      "next": "İleri",
+      "back": "Geri",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı"
+    },
     "newTest": {
       "errors": {
         "tier": "Bir paket seçin.",
@@ -846,10 +833,8 @@
       "ready": "hazır",
       "needed": "gerekli",
       "eyebrow": "Yeni test",
-      "title": "Bir paket seçin.",
       "intro": "Test başına KDV hariç tek bir sabit fiyat. Bakiyeniz fiyatı karşıladığında test bakiyenizden başlar. Aksi halde bu testin ücretini ödeme sırasında ödersiniz, test ödeme onaylanır onaylanmaz başlar ve ayrı bir faturası olur. Son rapor sizin anahtarınızla mühürlenir.",
       "seeReport": "Bir raporun nasıl göründüğüne bakın.",
-      "priceLine": "Test başına tek bir sabit fiyat, KDV hariç. Bir test asla fiyatından fazlasına mal olmaz.",
       "reviewBody": "Daha önce sıraya aldığınız testler beklerken sıradaki yerlerini ve blokelerini korur ve bu sürede onlar için hiçbir ücret alınmaz. İncelemeyle ilgili sorularınız için:",
       "needsTwo": "Bir testin başlayabilmesi için iki şey gerekir.",
       "needsWhy": "Her biri sizi korur: alan adı kontrolü, kimsenin ekibi kendisine ait olmayan bir siteye yönlendirememesini sağlar ve rapor parolası, son raporu yalnızca sizin açabilmenizi sağlar.",
@@ -863,12 +848,10 @@
         "text": "Rapor saklanmadan önce anahtarınızla mühürlenir.",
         "action": "Bir parola belirleyin"
       },
-      "target": "1. Hedef",
       "targetNote": "Kanıt test başladığında yeniden kontrol edilir, bu yüzden DNS kaydını, dosyayı veya meta etiketini test bitene kadar yerinde bırakın.",
       "domainReviewed": "İnceleniyor. İnceleme kapanana kadar bu alan adı için yeni test yapılamaz.",
       "proofUntil": "kanıt {date} tarihine kadar geçerli",
       "furtherNotice": "aksi bildirilene kadar",
-      "package": "2. Paket",
       "balance": "Bakiyeniz: {amount} kullanılabilir",
       "packageNote1": "Hızlı tarama siteyi haritalar ve yalnızca okuma istekleriyle kontrol eder. Pentest, veri değiştirmeden tüm ekibi çalıştırır. Deep test, yalnızca açık onayınızla, kendi oluşturduğu nesneleri değiştirerek etkiyi de kanıtlayabilir. Fiyatlara KDV dahil değildir; KDV uygulandığında Stripe bunu ödeme sırasında ekler.",
       "packageNote2": "Tamamlanan bir test fiyatına, temiz bir sonuç ise pakete göre sabit bir tutara (€50'den başlar) mal olur. Erken biten veya sizin durdurduğunuz bir test, fiyatı aşmamak üzere yapılan iş kadar tutar. Bir testin kullanmadığı tutar, o bakiye geçerli olduğu sürece bakiyenizde kalır. Tarihler cüzdan sayfasında gösterilir.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Şu anda bekleyen bir şey yok.",
       "waiting": "Şu anda yeni bir testin önünde {count, plural, one {# test} other {# test}} var.",
       "afterQueue": "Sıraya aldıktan sonra test sayfası sıradaki yerinizi ve tahmini başlangıcı gösterir.",
-      "authorization": "3. Yetki",
       "authorizationNote": "Her testle birlikte bu yetkinin kaydını tutarız: kimin verdiği, ne zaman verdiği ve hangi alan adı ve paket için verdiği.",
       "fromBalance": "Bakiyenizden {price} ile başlatın",
       "pay": "{price} öde ve başlat",
       "noPayments": "Ödemeler şu anda kullanılamıyor. Bakiyenizin karşıladığı bir paket yine de başlatılabilir.",
-      "followLive": "Testi canlı takip edebilirsiniz. Başladığı anda sizi bilgilendiririz."
+      "followLive": "Testi canlı takip edebilirsiniz. Başladığı anda sizi bilgilendiririz.",
+      "askDomain": "Hangi siteyi test edelim?",
+      "askPackage": "Hangi paket?",
+      "priceShort": "Test başına tek bir sabit fiyat, KDV hariç.",
+      "askStart": "Kabul et ve başlat"
     },
     "orders": {
       "all": "Tüm testler",

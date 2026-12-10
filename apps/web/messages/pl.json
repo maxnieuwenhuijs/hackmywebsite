@@ -169,8 +169,6 @@
       "emptyText": "Powiadomimy Cię, gdy test wystartuje lub gdy aktualizacja postępu będzie gotowa."
     },
     "reportKey": {
-      "eyebrow": "Dostęp do raportu",
-      "title": "Twój klucz raportu.",
       "intro": "Każdy raport końcowy jest szyfrowany tym kluczem, zanim portal go zapisze, i odszyfrowywany tylko w Twojej przeglądarce. Portal przechowuje zapieczętowany raport i Twój klucz w zablokowanej postaci. Nie przechowuje Twojego hasła.",
       "explainer": {
         "title": "Dlaczego hasło i co chroni",
@@ -182,26 +180,19 @@
         "staffText": "Raport końcowy jest zapieczętowany Twoim kluczem. Zespół i pomoc techniczna mogą obsługiwać zapieczętowany plik, ale nie mogą go czytać.",
         "note": "Zapieczętowany raport to pełny raport z dowodami. Krótkie ustalenia na żywo i aktualizacje postępu widoczne na stronie testu nie są zapieczętowane: portal przechowuje je, aby Ci je pokazać. Nie ma resetu hasła. Jeśli je zgubisz, raporty zapieczętowane tym kluczem pozostaną zamknięte, a klucz dla przyszłych raportów możesz wymienić."
       },
-      "dashboard": "Pulpit",
-      "assessments": "Testy",
       "setup": {
         "strengthEmpty": "Co najmniej 12 znaków. Najlepiej sprawdza się kilka niepowiązanych słów.",
-        "placeholderFirst": "Co najmniej 12 znaków",
-        "placeholderSecond": "To samo hasło",
         "noMatch": "Hasła nie są takie same.",
         "noWebCrypto": "Ta przeglądarka nie obsługuje WebCrypto. Użyj aktualnej przeglądarki przez HTTPS.",
         "alreadyConfigured": "To konto ma już klucz raportu ({keyId}), utworzony w innej karcie lub na innym urządzeniu. Wpisane właśnie hasło nie zostało zapisane. Użyj hasła tego klucza albo wymień klucz poniżej.",
         "couldNotSave": "Nie udało się zapisać klucza raportu.",
         "couldNotCreate": "Nie udało się utworzyć klucza raportu.",
         "createTitle": "Utwórz hasło do raportu",
-        "createIntro": "Przeglądarka generuje parę kluczy. Klucz prywatny jest szyfrowany Twoim hasłem, zanim opuści to urządzenie. Serwer może przechowywać zaszyfrowany klucz, ale nie może otworzyć raportu.",
         "passphrase": "Hasło",
         "repeatPassphrase": "Powtórz hasło",
-        "noReset": "Nie ma resetu hasła. Jeśli je zgubisz, raporty zapieczętowane tym kluczem pozostaną zamknięte. Przechowuj je w menedżerze haseł i po tym kroku pobierz zestaw odzyskiwania: z zestawem i hasłem otworzysz raport na dowolnym urządzeniu.",
         "generating": "Generowanie klucza...",
         "create": "Utwórz klucz raportu",
         "readyTitle": "Klucz raportu jest gotowy",
-        "readyText": "Nowe raporty końcowe dla tego konta są pieczętowane tym kluczem. Chroń swoje hasło. Nie możemy go odzyskać.",
         "keyId": "identyfikator klucza {keyId}",
         "created": "Utworzono {date} · {count, plural, one {# raport zapieczętowany} few {# raporty zapieczętowane} many {# raportów zapieczętowanych} other {# raportu zapieczętowanego}} tym kluczem",
         "downloadKit": "Pobierz zestaw odzyskiwania",
@@ -210,7 +201,6 @@
         "earlierText": "Raporty zapieczętowane wcześniejszym kluczem nadal otwierają się hasłem tego klucza. Tymi kluczami nic już nie jest pieczętowane.",
         "replaced": "Wymieniono {date} · {count, plural, one {# raport zapieczętowany} few {# raporty zapieczętowane} many {# raportów zapieczętowanych} other {# raportu zapieczętowanego}} tym kluczem",
         "kitFor": "Zestaw dla {keyId}",
-        "wasReplaced": "Klucz raportu został wymieniony. Nowe raporty są pieczętowane kluczem {newKeyId}. Wcześniej zapieczętowane raporty pozostają zapieczętowane kluczem {oldKeyId} i otwierają się jego hasłem. Pobierz teraz nowy zestaw odzyskiwania.",
         "kitCurrent": "Ten zestaw należy do Twojego obecnego klucza ({keyId}).",
         "kitEarlier": "Ten zestaw należy do wcześniejszego klucza tego konta ({keyId}).",
         "kitOther": "Ten zestaw jest dla klucza {keyId}, który nie jest kluczem tego konta.",
@@ -225,7 +215,6 @@
         "checkKit": "Zestaw odzyskiwania do sprawdzenia (opcjonalnie)",
         "checking": "Sprawdzanie...",
         "checkButton": "Sprawdź hasło",
-        "tickBox": "Zaznacz pole, aby potwierdzić, że rozumiesz, co stanie się z raportami zapieczętowanymi obecnym kluczem.",
         "couldNotReplace": "Nie udało się wymienić klucza raportu.",
         "replaceTitle": "Zgubiłeś hasło? Wymień klucz raportu",
         "replaceText1": "Nowy klucz z nowym hasłem przejmuje od teraz wszystkie raporty. Obecny klucz ({keyId}) zostaje wycofany i pozostaje na liście wcześniejszych kluczy.",
@@ -253,7 +242,11 @@
             "good": "Dobra długość. Przechowuj je w menedżerze haseł.",
             "strong": "Silne hasło. Przechowuj je w menedżerze haseł."
           }
-        }
+        },
+        "onlyYou": "Znasz je tylko Ty. Jeśli je zgubisz, Twoje raporty pozostaną zamknięte. Przechowuj je w menedżerze haseł.",
+        "saveKit": "Zapisz zestaw odzyskiwania",
+        "saveKitLead": "Z tym plikiem i hasłem otworzysz raport na dowolnym urządzeniu.",
+        "readyLead": "Tylko Ty możesz otworzyć swoje raporty."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "To się nie udało. Spróbuj ponownie."
       },
       "notices": {
-        "added": "Domena dodana. Wybierz, jak chcesz udowodnić kontrolę.",
         "exists": "Ta domena jest już na Twoim koncie.",
-        "verified": "Domena zweryfikowana. Możesz ją wybrać w nowym teście.",
-        "verified-resumed": "Domena zweryfikowana. Każdy test, który czekał na ten dowód, wrócił do kolejki na swoje dawne miejsce.",
-        "sent": "Kod jest w drodze. Wygasa po 15 minutach.",
         "queued": "Kod jest w kolejce, ale nasz dostawca poczty jeszcze go nie przyjął. Jeśli nie dotrze w ciągu kilku minut, poproś o nowy.",
-        "submitted": "Dokument otrzymany. Nasz zespół go sprawdzi, a o decyzji otrzymasz powiadomienie i wiadomość e-mail.",
         "switched-off": "Kody na skrzynkę są wyłączone dla tej domeny. Nikt nie otrzyma dla niej kodu, na żadnym koncie, dopóki ich ponownie nie włączysz.",
         "switched-on": "Kody na skrzynkę są ponownie włączone dla tej domeny.",
         "removed": "Domena usunięta. Zachowujemy jej dowody własności i zapisy upoważnień wcześniejszych testów. Możesz ją dodać ponownie w każdej chwili."
@@ -554,15 +542,6 @@
         "dev": "Rozwój lokalny",
         "unknown": "Nieznana metoda"
       },
-      "phrases": {
-        "dns": "rekord DNS",
-        "file": "plik na stronie",
-        "meta": "tag meta",
-        "email": "skrzynkę funkcyjną",
-        "manual": "podpisane upoważnienie",
-        "dev": "lokalny przełącznik deweloperski",
-        "unknown": "nieznaną metodę"
-      },
       "state": {
         "verified": "Zweryfikowana",
         "pending": "Niezweryfikowana",
@@ -572,30 +551,19 @@
         "revoked": "Wycofana",
         "removed": "Usunięta"
       },
-      "eyebrow": "Własność",
       "title": "Twoje domeny.",
       "explainer": {
-        "title": "Pięć sposobów na udowodnienie kontroli",
-        "dns": "Dodaj rekord TXT pod _hackmywebsite.<twoja domena>.",
-        "file": "Udostępnij mały plik tekstowy pod adresem /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Umieść jeden tag meta w sekcji head strony głównej.",
-        "email": "Wysyłamy ośmiocyfrowy kod na skrzynkę funkcyjną domeny, taką jak security@ lub admin@.",
-        "manual": "Prześlij podpisane oświadczenie, gdy inne sposoby nie są możliwe.",
         "why": "Dlaczego o to prosimy: testowanie strony, której nie kontrolujesz, jest atakiem, a nie testem.",
         "oneProof": "Wystarczy jeden dowód. Obejmuje dokładną nazwę hosta i jej wersję z www; inne subdomeny są osobnymi domenami.",
         "valid": "Dowód jest ważny 90 dni.",
         "keep": "Pozostaw rekord DNS, plik lub tag meta na miejscu: sprawdzamy je ponownie przy starcie testu."
       },
       "listLabel": "Domeny na Twoim koncie",
-      "emptyTitle": "Brak domen",
-      "emptyText": "Dodaj domenę, którą chcesz przetestować. Następnie wybierzesz, jak udowodnić kontrolę.",
       "validUntil": "{method} · ważne do {date}",
       "daysLeft": "({count, plural, one {pozostał # dzień} few {pozostały # dni} many {pozostało # dni} other {pozostało # dnia}})",
       "expiredOn": "Wygasła {date}. Zweryfikuj ponownie, aby uruchamiać nowe testy.",
       "expired": "Wygasła. Zweryfikuj ponownie, aby uruchamiać nowe testy.",
       "revoked": "Wycofana przez nasz zespół. Możesz zweryfikować ponownie.",
-      "inReview": "Podpisane upoważnienie czeka na przegląd.",
-      "notVerified": "Jeszcze niezweryfikowana.",
       "waitingRuns": "{count, plural, one {# test czeka} few {# testy czekają} many {# testów czeka} other {# testu czeka}} na ponowną weryfikację tej domeny.",
       "proofAndRenewal": "Dowód i odnowienie",
       "verifyThis": "Zweryfikuj tę domenę",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Weryfikacja {host}",
-        "domain": "Domena",
-        "proven": "Udowodniono przez {phrase}. Ważne do {date}. Obejmuje {host} i www.{host}.",
         "expiredOn": "Weryfikacja wygasła {date}. Nowe testy dla tej domeny nie mogą wystartować, dopóki nie zweryfikujesz jej ponownie.",
         "expired": "Weryfikacja wygasła. Nowe testy dla tej domeny nie mogą wystartować, dopóki nie zweryfikujesz jej ponownie.",
         "revokedReason": "Nasz zespół wycofał weryfikację. Powód: {reason} Możesz zweryfikować domenę ponownie poniżej.",
         "revoked": "Nasz zespół wycofał weryfikację. Możesz zweryfikować domenę ponownie poniżej.",
         "manualOpen": "Twoje podpisane upoważnienie czeka na przegląd. W międzyczasie możesz też użyć innej metody.",
-        "notVerified": "Jeszcze niezweryfikowana. Wybierz poniżej jedną metodę. Wystarczy jeden dowód.",
         "chooseMethod": "Wybierz metodę",
         "fresh90": "Nowy dowód daje świeże 90 dni od dnia, w którym się powiedzie.",
         "methods": "Metody weryfikacji"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Zweryfikuj bez dowodu (tylko rozwój lokalny)",
       "remove": {
-        "title": "Usuń tę domenę",
-        "offer": "Usuń {host} ze swojego konta, gdy nie jest już potrzebna. Najpierw zostaniesz poproszony o potwierdzenie. To, co zostało udowodnione i upoważnione, pozostaje w zapisach.",
         "button": "Usuń domenę",
         "blocked": "{count, plural, one {Nie można usunąć {host}, dopóki # test dla niej jest w kolejce, w toku lub czeka na dowód. Anuluj go lub poczekaj na jego zakończenie, a następnie usuń domenę.} few {Nie można usunąć {host}, dopóki # testy dla niej są w kolejce, w toku lub czekają na dowód. Anuluj je lub poczekaj na ich zakończenie, a następnie usuń domenę.} many {Nie można usunąć {host}, dopóki # testów dla niej jest w kolejce, w toku lub czeka na dowód. Anuluj je lub poczekaj na ich zakończenie, a następnie usuń domenę.} other {Nie można usunąć {host}, dopóki # testu dla niej jest w kolejce, w toku lub czeka na dowód. Anuluj je lub poczekaj na ich zakończenie, a następnie usuń domenę.}}",
         "keep": "Zachowaj domenę",
         "confirmButton": "Usuń {host}",
         "confirmTitle": "Usunąć {host} z Twojego konta?",
         "confirmText": "Domena znika z Twojej listy i zwalnia miejsce: konto może mieć {max} domen. Jej weryfikacja kończy się teraz, więc nie można dla niej uruchomić nowego testu. Zachowujemy dowody własności i zapisy upoważnień wcześniejszych testów, bo pokazują, kto zezwolił na który test. Możesz dodać domenę ponownie później i zweryfikować ją jeszcze raz, z nową wartością do opublikowania."
+      },
+      "ask": {
+        "domain": "Jaka jest Twoja domena?",
+        "method": "Jak udowodnisz, że jest Twoja?",
+        "mailbox": "Dokąd wysłać kod?",
+        "code": "Wpisz kod",
+        "again": "Wyślij nowy kod",
+        "letter": "Daj oświadczenie do podpisu",
+        "signer": "Kto je podpisał?",
+        "upload": "Prześlij podpisane oświadczenie"
+      },
+      "hints": {
+        "dns": "Jeden rekord w Twoim DNS.",
+        "file": "Jeden mały plik na Twojej stronie.",
+        "meta": "Jeden tag na stronie głównej.",
+        "email": "Kod e-mailem na admin@ lub security@.",
+        "manual": "Podpisane oświadczenie. Trwa dłużej."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "nie rozpoczęto"
     },
+    "steps": {
+      "count": "Krok {step} z {total}",
+      "next": "Dalej",
+      "back": "Wstecz",
+      "copy": "Kopiuj",
+      "copied": "Skopiowano"
+    },
     "newTest": {
       "errors": {
         "tier": "Wybierz pakiet.",
@@ -846,10 +833,8 @@
       "ready": "gotowe",
       "needed": "wymagane",
       "eyebrow": "Nowy test",
-      "title": "Wybierz pakiet.",
       "intro": "Jedna stała cena za test, bez VAT. Gdy saldo pokrywa cenę, test startuje z salda. W przeciwnym razie płacisz za ten test przy kasie, a startuje on, gdy tylko płatność zostanie potwierdzona, z osobną fakturą. Raport końcowy jest pieczętowany Twoim kluczem.",
       "seeReport": "Zobacz, jak wygląda raport.",
-      "priceLine": "Jedna stała cena za test, bez VAT. Test nigdy nie kosztuje więcej niż jego cena.",
       "reviewBody": "Testy dodane wcześniej do kolejki zachowują swoje miejsce i blokadę podczas oczekiwania, a w tym czasie nic nie jest za nie pobierane. Pytania dotyczące przeglądu:",
       "needsTwo": "Zanim test wystartuje, potrzebne są dwie rzeczy.",
       "needsWhy": "Każda Cię chroni: weryfikacja domeny gwarantuje, że nikt nie skieruje roju na cudzą stronę, a hasło do raportu sprawia, że tylko Ty możesz otworzyć raport końcowy.",
@@ -863,12 +848,10 @@
         "text": "Raport jest pieczętowany Twoim kluczem przed zapisaniem.",
         "action": "Ustaw hasło"
       },
-      "target": "1. Cel",
       "targetNote": "Dowód jest sprawdzany ponownie przy starcie testu, więc pozostaw rekord DNS, plik lub tag meta na miejscu do zakończenia testu.",
       "domainReviewed": "W trakcie przeglądu. Brak nowych testów dla tej domeny, dopóki przegląd nie zostanie zamknięty.",
       "proofUntil": "dowód ważny do {date}",
       "furtherNotice": "odwołania",
-      "package": "2. Pakiet",
       "balance": "Twoje saldo: dostępne {amount}",
       "packageNote1": "Szybki skan mapuje stronę i sprawdza ją żądaniami tylko do odczytu. Pentest uruchamia pełny rój bez zmieniania danych. Test Deep może też udowodnić wpływ, zmieniając obiekty, które sam tworzy, wyłącznie za Twoją wyraźną zgodą. Ceny nie zawierają VAT; tam, gdzie obowiązuje VAT, Stripe dolicza go przy kasie.",
       "packageNote2": "Zakończony test kosztuje swoją cenę, czysty wynik stałą kwotę za dany pakiet (od €50). Test, który kończy się wcześniej lub który zatrzymasz, kosztuje wykonaną pracę, do wysokości ceny. To, czego test nie wykorzysta, pozostaje na saldzie tak długo, jak te środki są ważne. Strona portfela pokazuje daty.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Obecnie nic nie czeka.",
       "waiting": "{count, plural, one {Przed nowym testem jest teraz # test} few {Przed nowym testem są teraz # testy} many {Przed nowym testem jest teraz # testów} other {Przed nowym testem jest teraz # testu}}.",
       "afterQueue": "Po dodaniu do kolejki strona testu pokaże Twoją pozycję i szacowany start.",
-      "authorization": "3. Upoważnienie",
       "authorizationNote": "Przy każdym teście przechowujemy zapis tego upoważnienia: kto je udzielił, kiedy oraz dla jakiej domeny i pakietu.",
       "fromBalance": "Rozpocznij za {price} z salda",
       "pay": "Zapłać {price} i rozpocznij",
       "noPayments": "Płatności są teraz niedostępne. Pakiet pokryty przez saldo nadal może wystartować.",
-      "followLive": "Możesz śledzić test na żywo. Powiadomimy Cię w chwili jego startu."
+      "followLive": "Możesz śledzić test na żywo. Powiadomimy Cię w chwili jego startu.",
+      "askDomain": "Którą stronę testujemy?",
+      "askPackage": "Który pakiet?",
+      "priceShort": "Jedna stała cena za test, bez VAT.",
+      "askStart": "Zaakceptuj i rozpocznij"
     },
     "orders": {
       "all": "Wszystkie testy",

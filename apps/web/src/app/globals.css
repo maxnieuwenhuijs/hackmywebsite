@@ -10,10 +10,20 @@
   --animate-swarm-in: swarm-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-swarm-scan: swarm-scan 1.1s ease-out forwards;
 
+  /* The next screen of a step-by-step page (src/components/portal/step-flow.tsx). */
+  --animate-step-in: step-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
   @keyframes swarm-in {
     from {
       opacity: 0;
       transform: translateY(8px);
+    }
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--step-from, 0));
     }
   }
 

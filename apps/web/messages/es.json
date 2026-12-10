@@ -169,8 +169,6 @@
       "emptyText": "Te avisaremos cuando empiece una prueba o haya una actualización de progreso."
     },
     "reportKey": {
-      "eyebrow": "Acceso al informe",
-      "title": "Tu clave de informe.",
       "intro": "Cada informe final se cifra con esta clave antes de que el portal lo guarde, y solo se descifra en tu navegador. El portal guarda el informe sellado y tu clave en forma bloqueada. No guarda tu frase de contraseña.",
       "explainer": {
         "title": "Por qué una frase de contraseña y qué protege",
@@ -182,26 +180,19 @@
         "staffText": "El informe final está sellado con tu clave. El equipo y el soporte pueden manejar el archivo sellado, pero no leerlo.",
         "note": "El informe sellado es el informe completo con sus pruebas. Los hallazgos breves en directo y las actualizaciones de progreso que ves en la página de una prueba no están sellados: el portal los guarda para mostrártelos. No se puede restablecer la frase de contraseña. Si la pierdes, los informes sellados con esta clave siguen cerrados, y puedes sustituir la clave para futuros informes."
       },
-      "dashboard": "Panel",
-      "assessments": "Evaluaciones",
       "setup": {
         "strengthEmpty": "Al menos 12 caracteres. Lo mejor son unas cuantas palabras sin relación entre sí.",
-        "placeholderFirst": "Al menos 12 caracteres",
-        "placeholderSecond": "La misma frase de contraseña",
         "noMatch": "Las dos frases de contraseña no coinciden.",
         "noWebCrypto": "Este navegador no es compatible con WebCrypto. Usa un navegador actualizado a través de HTTPS.",
         "alreadyConfigured": "Esta cuenta ya tiene una clave de informe ({keyId}), creada en otra pestaña o en otro dispositivo. La frase de contraseña que acabas de escribir no se ha guardado. Usa la frase de contraseña de esa clave, o sustituye la clave abajo.",
         "couldNotSave": "No se ha podido guardar la clave de informe.",
         "couldNotCreate": "No se ha podido crear la clave de informe.",
         "createTitle": "Crea tu frase de contraseña del informe",
-        "createIntro": "El navegador genera un par de claves. La clave privada se cifra con tu frase de contraseña antes de salir de este dispositivo. El servidor puede guardar la clave cifrada, pero no puede abrir ningún informe.",
         "passphrase": "Frase de contraseña",
         "repeatPassphrase": "Repite la frase de contraseña",
-        "noReset": "No se puede restablecer la frase de contraseña. Si la pierdes, los informes sellados con esta clave siguen cerrados. Guárdala en un gestor de contraseñas y descarga el kit de recuperación después de este paso: con el kit y la frase de contraseña puedes abrir un informe en cualquier dispositivo.",
         "generating": "Generando la clave...",
         "create": "Crear la clave de informe",
         "readyTitle": "La clave de informe está lista",
-        "readyText": "Los nuevos informes finales de esta cuenta se sellan con esta clave. Guarda bien tu frase de contraseña. No podemos recuperarla.",
         "keyId": "id de clave {keyId}",
         "created": "Creada el {date} · {count, plural, one {# informe sellado} many {# informes sellados} other {# informes sellados}} con ella",
         "downloadKit": "Descargar el kit de recuperación",
@@ -210,7 +201,6 @@
         "earlierText": "Los informes sellados con una clave anterior se siguen abriendo con la frase de contraseña que tenía esa clave. Ya no se sella nada con estas claves.",
         "replaced": "Sustituida el {date} · {count, plural, one {# informe sellado} many {# informes sellados} other {# informes sellados}} con ella",
         "kitFor": "Kit de {keyId}",
-        "wasReplaced": "Se ha sustituido la clave de informe. Los informes nuevos se sellan con {newKeyId}. Los informes sellados antes siguen sellados con {oldKeyId} y se abren con su frase de contraseña. Descarga ahora el nuevo kit de recuperación.",
         "kitCurrent": "Este kit pertenece a tu clave actual ({keyId}).",
         "kitEarlier": "Este kit pertenece a una clave anterior de esta cuenta ({keyId}).",
         "kitOther": "Este kit es para la clave {keyId}, que no es una clave de esta cuenta.",
@@ -225,7 +215,6 @@
         "checkKit": "Kit de recuperación que quieres comprobar (opcional)",
         "checking": "Comprobando...",
         "checkButton": "Comprobar la frase de contraseña",
-        "tickBox": "Marca la casilla para confirmar que entiendes lo que pasa con los informes sellados con la clave actual.",
         "couldNotReplace": "No se ha podido sustituir la clave de informe.",
         "replaceTitle": "¿Has perdido la frase de contraseña? Sustituye la clave de informe",
         "replaceText1": "Una clave nueva con una frase de contraseña nueva se usa para todos los informes a partir de ahora. La clave actual ({keyId}) se retira y sigue apareciendo en claves anteriores.",
@@ -253,7 +242,11 @@
             "good": "Buena longitud. Guárdala en un gestor de contraseñas.",
             "strong": "Una frase de contraseña fuerte. Guárdala en un gestor de contraseñas."
           }
-        }
+        },
+        "onlyYou": "Solo tú la conoces. Si la pierdes, tus informes se quedan cerrados. Guárdala en un gestor de contraseñas.",
+        "saveKit": "Guarda tu kit de recuperación",
+        "saveKitLead": "Con este archivo y tu frase de contraseña abres un informe en cualquier dispositivo.",
+        "readyLead": "Solo tú puedes abrir tus informes."
       }
     },
     "account": {
@@ -534,13 +527,8 @@
         "generic": "No ha funcionado. Inténtalo de nuevo."
       },
       "notices": {
-        "added": "Dominio añadido. Elige cómo quieres demostrar que lo controlas.",
         "exists": "Este dominio ya está en tu cuenta.",
-        "verified": "Dominio verificado. Puedes seleccionarlo en una nueva evaluación.",
-        "verified-resumed": "Dominio verificado. Todas las evaluaciones que esperaban esta prueba han vuelto a la cola, en su puesto anterior.",
-        "sent": "El código va de camino. Caduca a los 15 minutos.",
         "queued": "El código está en cola, pero nuestro proveedor de correo aún no lo ha aceptado. Si no ha llegado en unos minutos, pide uno nuevo.",
-        "submitted": "Documento recibido. Nuestro equipo lo revisa y recibirás un aviso y un correo cuando se decida.",
         "switched-off": "Los códigos por buzón están desactivados para este dominio. Nadie recibe un código para él, en ninguna cuenta, hasta que vuelvas a activarlos.",
         "switched-on": "Los códigos por buzón vuelven a estar activados para este dominio.",
         "removed": "Dominio eliminado. Conservamos sus pruebas de propiedad y los registros de autorización de las evaluaciones anteriores. Puedes volver a añadirlo cuando quieras."
@@ -554,15 +542,6 @@
         "dev": "Desarrollo local",
         "unknown": "Método desconocido"
       },
-      "phrases": {
-        "dns": "un registro DNS",
-        "file": "un archivo en el sitio",
-        "meta": "una metaetiqueta",
-        "email": "un buzón genérico",
-        "manual": "una autorización firmada",
-        "dev": "el interruptor de desarrollo local",
-        "unknown": "un método desconocido"
-      },
       "state": {
         "verified": "Verificado",
         "pending": "Sin verificar",
@@ -572,30 +551,19 @@
         "revoked": "Retirado",
         "removed": "Eliminado"
       },
-      "eyebrow": "Propiedad",
       "title": "Tus dominios.",
       "explainer": {
-        "title": "Cinco formas de demostrar que lo controlas",
-        "dns": "Añade un registro TXT en _hackmywebsite.<tu dominio>.",
-        "file": "Sirve un pequeño archivo de texto en /.well-known/hackmywebsite-verification.txt.",
-        "meta": "Pon una metaetiqueta en el head de la página de inicio.",
-        "email": "Enviamos un código de ocho dígitos a un buzón genérico del dominio, como security@ o admin@.",
-        "manual": "Sube una declaración firmada cuando las otras formas no son posibles.",
         "why": "Por qué lo pedimos: probar un sitio que no controlas es un ataque, no una evaluación.",
         "oneProof": "Basta con una prueba. Cubre el nombre de host exacto y su forma con www; los demás subdominios son dominios aparte.",
         "valid": "Una prueba de propiedad es válida durante 90 días.",
         "keep": "Mantén el registro DNS, el archivo o la metaetiqueta: lo volvemos a buscar cuando empieza una evaluación."
       },
       "listLabel": "Dominios de tu cuenta",
-      "emptyTitle": "Aún no hay dominios",
-      "emptyText": "Añade el dominio que quieres evaluar. Después eliges cómo demostrar que lo controlas.",
       "validUntil": "{method} · válido hasta el {date}",
       "daysLeft": "({count, plural, one {queda # día} many {quedan # días} other {quedan # días}})",
       "expiredOn": "Caducó el {date}. Vuelve a verificarlo para iniciar nuevas evaluaciones.",
       "expired": "Caducado. Vuelve a verificarlo para iniciar nuevas evaluaciones.",
       "revoked": "Retirado por nuestro equipo. Puedes volver a verificarlo.",
-      "inReview": "Autorización firmada pendiente de revisión.",
-      "notVerified": "Aún sin verificar.",
       "waitingRuns": "{count, plural, one {# evaluación espera} many {# evaluaciones esperan} other {# evaluaciones esperan}} a que este dominio se vuelva a verificar.",
       "proofAndRenewal": "Prueba y renovación",
       "verifyThis": "Verificar este dominio",
@@ -622,14 +590,11 @@
       },
       "panel": {
         "label": "Verificación de {host}",
-        "domain": "Dominio",
-        "proven": "Demostrado con {phrase}. Válido hasta el {date}. Cubre {host} y www.{host}.",
         "expiredOn": "La verificación caducó el {date}. No se pueden iniciar nuevas evaluaciones de este dominio hasta que vuelvas a verificarlo.",
         "expired": "La verificación ha caducado. No se pueden iniciar nuevas evaluaciones de este dominio hasta que vuelvas a verificarlo.",
         "revokedReason": "Nuestro equipo ha retirado la verificación. Motivo: {reason} Puedes volver a verificar el dominio abajo.",
         "revoked": "Nuestro equipo ha retirado la verificación. Puedes volver a verificar el dominio abajo.",
         "manualOpen": "Tu autorización firmada está pendiente de revisión. Mientras tanto también puedes usar otro método.",
-        "notVerified": "Aún sin verificar. Elige un método abajo. Basta con una prueba.",
         "chooseMethod": "Elige un método",
         "fresh90": "Una nueva prueba añade 90 días a partir del día en que se completa con éxito.",
         "methods": "Métodos de verificación"
@@ -708,14 +673,29 @@
       },
       "devVerify": "Verificar sin prueba (solo desarrollo local)",
       "remove": {
-        "title": "Eliminar este dominio",
-        "offer": "Quita {host} de tu cuenta cuando ya no lo necesites. Primero se te pide confirmación. Lo que se demostró y autorizó sigue registrado.",
         "button": "Eliminar dominio",
         "blocked": "{count, plural, one {{host} no se puede eliminar mientras # evaluación suya esté en cola, en curso o esperando una prueba. Cancélala o espera a que termine y después elimina el dominio.} many {{host} no se puede eliminar mientras # evaluaciones suyas estén en cola, en curso o esperando una prueba. Cancélalas o espera a que terminen y después elimina el dominio.} other {{host} no se puede eliminar mientras # evaluaciones suyas estén en cola, en curso o esperando una prueba. Cancélalas o espera a que terminen y después elimina el dominio.}}",
         "keep": "Conservar el dominio",
         "confirmButton": "Eliminar {host}",
         "confirmTitle": "¿Eliminar {host} de tu cuenta?",
         "confirmText": "El dominio sale de tu lista y libera su sitio: una cuenta puede tener {max} dominios. Su verificación termina ahora, así que no se puede iniciar ninguna evaluación nueva para él. Conservamos las pruebas de propiedad y los registros de autorización de las evaluaciones anteriores, porque muestran quién permitió cada prueba. Puedes volver a añadir el dominio más adelante y verificarlo otra vez, con un nuevo valor que publicar."
+      },
+      "ask": {
+        "domain": "¿Cuál es tu dominio?",
+        "method": "¿Cómo demuestras que es tuyo?",
+        "mailbox": "¿Adónde enviamos el código?",
+        "code": "Introduce el código",
+        "again": "Enviar un código nuevo",
+        "letter": "Haz firmar la declaración",
+        "signer": "¿Quién la ha firmado?",
+        "upload": "Sube la declaración firmada"
+      },
+      "hints": {
+        "dns": "Un registro en tu DNS.",
+        "file": "Un archivo pequeño en tu sitio.",
+        "meta": "Una etiqueta en tu página de inicio.",
+        "email": "Un código por correo, a admin@ o security@.",
+        "manual": "Una declaración firmada. Tarda más."
       }
     },
     "runStatus": {
@@ -824,6 +804,13 @@
       },
       "notStarted": "sin iniciar"
     },
+    "steps": {
+      "count": "Paso {step} de {total}",
+      "next": "Siguiente",
+      "back": "Atrás",
+      "copy": "Copiar",
+      "copied": "Copiado"
+    },
     "newTest": {
       "errors": {
         "tier": "Elige un paquete.",
@@ -846,10 +833,8 @@
       "ready": "listo",
       "needed": "necesario",
       "eyebrow": "Nueva evaluación",
-      "title": "Elige un paquete.",
       "intro": "Un precio fijo por prueba, IVA no incluido. Si tu saldo cubre el precio, la prueba se paga con él. Si no, pagas esta prueba en el pago y empieza en cuanto se confirma el pago, con su propia factura. El informe final se sella para tu clave.",
       "seeReport": "Mira cómo es un informe.",
-      "priceLine": "Un precio fijo por prueba, IVA no incluido. Una prueba nunca cuesta más que su precio.",
       "reviewBody": "Las evaluaciones que pusiste en cola antes conservan su puesto en la cola y su retención mientras esperan, y mientras tanto no se cobra nada por ellas. Preguntas sobre la revisión:",
       "needsTwo": "Hacen falta dos cosas antes de que pueda empezar una prueba.",
       "needsWhy": "Cada una te protege: la comprobación del dominio garantiza que nadie pueda dirigir el enjambre contra un sitio que no es suyo, y la frase de contraseña del informe hace que solo tú puedas abrir el informe final.",
@@ -863,12 +848,10 @@
         "text": "El informe se sella con tu clave antes de guardarse.",
         "action": "Crear una frase de contraseña"
       },
-      "target": "1. Objetivo",
       "targetNote": "La prueba se vuelve a comprobar cuando empieza la prueba, así que mantén el registro DNS, el archivo o la metaetiqueta hasta que termine.",
       "domainReviewed": "En revisión. No se pueden hacer nuevas evaluaciones de este dominio hasta que se cierre la revisión.",
       "proofUntil": "prueba válida hasta el {date}",
       "furtherNotice": "nuevo aviso",
-      "package": "2. Paquete",
       "balance": "Tu saldo: {amount} disponible",
       "packageNote1": "El Análisis rápido traza el mapa del sitio y lo comprueba con peticiones de solo lectura. El Pentest usa el enjambre completo sin cambiar datos. La prueba Deep también puede demostrar el impacto cambiando objetos que crea ella misma, solo con tu consentimiento explícito. Los precios no incluyen IVA; cuando corresponde, Stripe lo añade en el pago.",
       "packageNote2": "Una prueba completada cuesta su precio, y un resultado limpio, un importe fijo por paquete (desde 50 €). Una prueba que termina antes o que detienes cuesta el trabajo hecho, hasta el precio. Lo que una prueba no usa se queda en tu saldo mientras ese saldo sea válido. La página de saldo muestra las fechas.",
@@ -878,12 +861,15 @@
       "nothingWaiting": "Ahora mismo no hay nada esperando.",
       "waiting": "{count, plural, one {Ahora mismo hay # prueba} many {Ahora mismo hay # pruebas} other {Ahora mismo hay # pruebas}} delante de una nueva.",
       "afterQueue": "Cuando la pones en cola, la página de la prueba muestra tu puesto y un inicio estimado.",
-      "authorization": "3. Autorización",
       "authorizationNote": "Guardamos un registro de esta autorización con cada prueba: quién la dio, cuándo y para qué dominio y paquete.",
       "fromBalance": "Empezar con {price} de tu saldo",
       "pay": "Pagar {price} y empezar",
       "noPayments": "Los pagos no están disponibles ahora mismo. Un paquete que tu saldo cubre todavía puede empezar.",
-      "followLive": "Puedes seguir la prueba en directo. Te avisamos en cuanto empieza."
+      "followLive": "Puedes seguir la prueba en directo. Te avisamos en cuanto empieza.",
+      "askDomain": "¿Qué sitio probamos?",
+      "askPackage": "¿Qué paquete?",
+      "priceShort": "Un precio fijo por prueba, IVA no incluido.",
+      "askStart": "Aceptar y empezar"
     },
     "orders": {
       "all": "Todas las evaluaciones",
