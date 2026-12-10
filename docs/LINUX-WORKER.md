@@ -143,6 +143,55 @@ The script installs the **worker** host; the portal host needs only Docker and C
 command in `prompts/pentest.md` is portable now: on Linux it runs `nuclei` from PATH with
 `$HMW_NUCLEI_TEMPLATES`, and the legacy Windows path is kept for the current laptop worker.
 
+## From the userland worker (tmux) to the systemd service
+
+The first setup on a host can run without sudo (Node/DSH/nuclei under `~/`, the worker in tmux). To
+move that worker to the service, once `sudo` is available:
+
+```bash
+# one command that installs the system packages, Chromium, /etc/hmw and the unit
+sudo bash /opt/hackmywebsite/scripts/install-worker-ubuntu.sh
+
+# the env for systemd: EnvironmentFile does not expand $HOME, so write absolute paths
+sudo install -d -m 700 -o hmw -g hmw /etc/hmw
+sudo install -d -m 750 -o hmw -g hmw /var/lib/hmw /var/lib/hmw/.dsh /var/lib/hmw/worker-runs
+sed -e 's|^HMW_RUNS_DIR=.*|HMW_RUNS_DIR=/var/lib/hmw/worker-runs|' \
+    -e 's|^DSH_HOME=.*|DSH_HOME=/var/lib/hmw/.dsh|' \
+    -e 's|^HMW_NUCLEI_TEMPLATES=.*|HMW_NUCLEI_TEMPLATES=/opt/hmw/nuclei-templates|' \
+    -e 's|^HOME=.*|HOME=/var/lib/hmw|' \
+    ~/hmw-worker.env | sudo tee /etc/hmw/worker.env >/dev/null
+sudo chown hmw:hmw /etc/hmw/worker.env && sudo chmod 600 /etc/hmw/worker.env
+
+# the model key travels with the credentials file the unit's DSH home uses
+install -m 600 ~/.dsh/.credentials.yaml /var/lib/hmw/.dsh/.credentials.yaml
+
+# switch over
+sudo systemctl enable --now hmw-worker
+tmux kill-session -t hmw-worker 2>/dev/null || true
+sudo journalctl -u hmw-worker -f
+```
+
+The token is copied inside `~/hmw-worker.env` and never has to be typed:
+`sudo grep -c '^HMW_WORKER_TOKEN=' /etc/hmw/worker.env` prints `1`.
+
+## Switch the scan model to OrcaRouter
+
+The worker runs the DeepSeek default until an OrcaRouter key exists. On the worker host:
+
+```bash
+cd /opt/hackmywebsite
+ORCAROUTER_API_KEY='sk-...' bash scripts/worker-set-orca.sh
+```
+
+The script stores the key in `~/.dsh/.credentials.yaml` (mode 600), installs
+`docs/deepseek/headless-orca.cordis.patch.yml` as the headless profile (backup first), points
+`~/hmw-worker.env` at `pricing.orca-flash.json` and `orca/orcacyber-flash-1.0`, runs the DSH smoke
+test and restarts the worker. For Ultra add
+`--model orca/orcacyber-ultra-1.0 --pricing pricing.orca-ultra.json` (the script removes
+`reasoningEffort`; the benchmark of 2026-12-09 showed Ultra still needs validation). If this host uses
+`/etc/hmw/worker.env`, update `HMW_SCAN_MODEL`, `HMW_SCAN_PROVIDER` and `DSH_PRICING_FILE` there as
+well and `sudo systemctl restart hmw-worker`.
+
 ## Requirements if the spike passes
 
 - Ubuntu 24.04 LTS
