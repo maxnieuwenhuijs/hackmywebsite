@@ -82,6 +82,9 @@ Some sentences are split over several keys (for example a part before a link, th
 the part after it). Translate each part so the whole reads naturally; leave a part empty (`""`) if
 your language does not need it.
 
+`notifications.lines.*` are whole sentences. A notice is a few of them after each other, so each one
+has to read well on its own.
+
 ## Guides
 
 `guides.items.<key>` holds one guide: `title`, `metaTitle` and `metaDescription` (what a search

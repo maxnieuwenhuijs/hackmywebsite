@@ -17,7 +17,7 @@ import { abuseEmail } from "@/lib/abuse-contact";
 import { audit, customerActor } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { devFlag, isLocalDeployment } from "@/lib/dev-flags";
-import { notify } from "@/lib/notifications";
+import { notify, type NoticeLine, type NotifyInput } from "@/lib/notifications";
 import { mailI18n } from "@/lib/user-locale";
 import type { RequestMeta } from "@/lib/request-meta";
 import {
@@ -78,23 +78,9 @@ export const METHOD_NAMES = {
   manual: "Signed authorization",
 } as const;
 
-const METHOD_PHRASES: Record<string, string> = {
-  dns: "a DNS record",
-  file: "a file on the site",
-  meta: "a meta tag",
-  email: "a role mailbox",
-  manual: "a signed authorization",
-  dev: "the local development switch",
-};
-
 export function methodLabel(method: string | null | undefined): string {
   if (method === "dev") return "Local development";
   return (method && (METHOD_NAMES as Record<string, string>)[method]) || "Unknown method";
-}
-
-/** The method inside a sentence: "Proven by a DNS record." */
-export function methodPhrase(method: string | null | undefined): string {
-  return (method && METHOD_PHRASES[method]) || "an unknown method";
 }
 
 export function isLiveMethod(method: string | null | undefined): method is LiveMethod {
@@ -120,6 +106,11 @@ function asRecord(value: unknown): Record<string, unknown> {
 
 export function formatDay(date: Date) {
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** "2027-03-10": a day as a notice stores it (withWritten in src/i18n/mail.ts writes it out). */
+function isoDay(date: Date) {
+  return date.toISOString().slice(0, 10);
 }
 
 /**
@@ -638,20 +629,15 @@ export async function completeVerification(input: {
  * The body is one self-contained paragraph: the mail shows exactly that text and a
  * button to `href`. A notice that fails never undoes what already happened.
  */
-async function tellOwner(input: { userId: string; kind: string; title?: string; body: string; key?: string; params?: Record<string, string | number>; href: string; email?: boolean }) {
+async function tellOwner(input: NotifyInput & { href: string }) {
   try {
-    await notify({ userId: input.userId, kind: input.kind, title: input.title, body: input.body, key: input.key, params: input.params, href: input.href, email: input.email === true });
+    await notify(input);
   } catch (error) {
     console.error("[verification] notification failed:", error instanceof Error ? error.message : error);
   }
 }
 
 export { tellOwner as tellDomainOwner };
-
-/** "1 assessment", "3 assessments". */
-export function countAssessments(count: number) {
-  return `${count} assessment${count === 1 ? "" : "s"}`;
-}
 
 // ---------------------------------------------------- runs that wait or run
 //
@@ -701,7 +687,7 @@ export async function parkedRuns(domainId: string) {
 export async function afterVerified(
   domain: Pick<Domain, "id" | "hostname" | "userId">,
   proof: OwnershipProof,
-  notice?: { kind: string; title: string; lead: string },
+  notice?: { kind: string; key: string; lead: NoticeLine },
 ): Promise<{ resumed: string[] }> {
   const resumed = await resumeParkedRuns(domain.id);
   if (resumed.length) {
@@ -713,14 +699,12 @@ export async function afterVerified(
       })
       .catch((error: unknown) => console.error("[verification] resumed runs were not recorded:", error instanceof Error ? error.message : error));
   }
-  const back = resumed.length ? ` ${countAssessments(resumed.length)} that waited for this proof ${resumed.length === 1 ? "is" : "are"} back in the queue.` : "";
   await tellOwner({
     userId: domain.userId,
     kind: notice?.kind ?? "verification",
-    title: notice?.title,
-    key: notice ? undefined : "verificationVerified",
-    params: { host: domain.hostname },
-    body: `${notice?.lead ?? `Proven by ${methodPhrase(proof.method)}.`} The verification is valid until ${formatDay(proof.validUntil)}.${back}`,
+    key: notice?.key ?? "verificationVerified",
+    params: { host: domain.hostname, method: proof.method, untilDay: isoDay(proof.validUntil), resumed: resumed.length },
+    lines: [notice?.lead ?? "provenBy", "validUntil", resumed.length ? "runsResumed" : null],
     href: `/domains?domain=${domain.id}`,
     email: Boolean(notice),
   });
@@ -1028,7 +1012,6 @@ async function announcePause(domain: Pick<Domain, "id" | "hostname">, pause: Sta
           kind: "mailbox_paused",
           key: "verificationMailboxPaused",
           params: { host: domain.hostname, tries: String(pause.wrongTries), until: formatClock(pause.until) },
-          body: "",
           href: `/domains?domain=${owner.id}&method=email`,
           email: true,
         });
@@ -1642,19 +1625,12 @@ export async function revokeDomain(input: { domainId: string; actor: string; rea
     ? await prisma.run.count({ where: { id: { in: cancelled }, status: { in: ["RUNNING", "REPORTING"] } } }).catch(() => cancelled.length)
     : 0;
   const ended = cancelled.length - stopping;
-  const runs =
-    (ended
-      ? ` ${countAssessments(ended)} for this domain ${ended === 1 ? "was" : "were"} cancelled. Nothing was charged for ${ended === 1 ? "it" : "them"}, and what was held for ${ended === 1 ? "it" : "them"} is back on your balance.`
-      : "") +
-    (stopping
-      ? ` ${countAssessments(stopping)} that ${stopping === 1 ? "was" : "were"} running ${stopping === 1 ? "is" : "are"} being stopped. Nothing is charged for ${stopping === 1 ? "it" : "them"}, and what is held for ${stopping === 1 ? "it" : "them"} returns to your balance when ${stopping === 1 ? "it has" : "they have"} stopped.`
-      : "");
   await tellOwner({
     userId: domain.userId,
     kind: "verification_revoked",
     key: "verificationRevoked",
-    params: { host: domain.hostname },
-    body: `Our staff withdrew the verification of ${domain.hostname}. Reason: ${reason}${/[.!?]$/.test(reason) ? "" : "."}${runs} New assessments for this domain cannot start until it is verified again. You can do that from the Domains page. The value to publish for a DNS record, a file or a meta tag has changed: the page shows the new one.`,
+    params: { host: domain.hostname, reason, period: /[.!?]$/.test(reason) ? "no" : "yes", ended, stopping },
+    lines: ["withdrawn", ended ? "runsCancelled" : null, stopping ? "runsStopping" : null, "newProof"],
     href: `/domains?domain=${domain.id}`,
     email: true,
   });
@@ -1696,15 +1672,12 @@ export async function runVerificationJobs(): Promise<{ expired: number; reminded
     });
     // Assessments that are already queued for this domain make this a "verification needed" notice.
     const waiting = await prisma.run.count({ where: { domainId: domain.id, status: { in: ["QUEUED", "PENDING_VERIFICATION"] } } });
-    const queued = waiting
-      ? ` You have ${countAssessments(waiting)} queued for this domain. ${waiting === 1 ? "It starts" : "They start"} only after you verify the domain again.`
-      : "";
     await tellOwner({
       userId: domain.userId,
       kind: "verification_expired",
       key: "verificationExpired",
-      params: { host: domain.hostname },
-      body: `The verification of ${domain.hostname} has expired: a verification is valid for 90 days. New assessments for this domain cannot start until you verify it again.${queued} If your DNS record, file or meta tag is still in place, one press on Check now is enough.`,
+      params: { host: domain.hostname, waiting },
+      lines: ["expired", waiting ? "runsWaiting" : null, "checkNow"],
       href: `/domains?domain=${domain.id}`,
       email: true,
     });
@@ -1733,8 +1706,8 @@ export async function runVerificationJobs(): Promise<{ expired: number; reminded
       userId: domain.userId,
       kind: "verification_expiring",
       key: "verificationExpiring",
-      params: { host: domain.hostname, days },
-      body: `The verification of ${domain.hostname} is valid until ${formatDay(domain.expiresAt)}. After that date new assessments for this domain cannot start until you verify it again. You can do that today: it adds a fresh 90 days. If your DNS record, file or meta tag is still in place, one press on Check now is enough.`,
+      params: { host: domain.hostname, days, untilDay: isoDay(domain.expiresAt) },
+      lines: ["expiring", "checkNow"],
       href: `/domains?domain=${domain.id}`,
       email: true,
     });

@@ -333,10 +333,10 @@ test("staff export the summary and the 12 rows as CSV from the abuse ticket; the
   assert.equal(ticketExport.requestLog.summary.requests, 12);
   assert.equal(ticketExport.requestLog.summary.sourceIp, ASSIGNED);
 
-  // The full log is for staff and the abuse desk only. The customer sees the measured address, not the rows.
+  // The full log is for staff and the abuse desk only. The customer sees that the source was measured, not the rows.
   assert.equal((await customer.client.fetch(`/admin/abuse/${ticket.id}/request-log`)).status, 404);
   const runPage = textOf(await (await customer.client.get(`/assessments/${runId}`)).text());
-  assert.ok(runPage.includes(`Measured source: ${ASSIGNED} (matches the address assigned to this run).`));
+  assert.ok(runPage.includes("Measured source: confirmed."));
   assert.ok(!runPage.includes("/page-3"), "no request rows on the customer's page");
 });
 

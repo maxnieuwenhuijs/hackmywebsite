@@ -905,20 +905,15 @@
       "measured": {
         "none": "Izmerjen izvor: ni izmerjen.",
         "label": "Izmerjen izvor:",
-        "matches": "(se ujema z naslovom, dodeljenim temu zagonu).",
+        "confirmed": "Izmerjen izvor: potrjen.",
         "mismatch": "(ni naslov, dodeljen temu zagonu, zato je varnostno preverjanje ustavilo zagon).",
         "unassigned": "(temu zagonu ni bil dodeljen noben naslov)."
       },
       "allowlist": {
-        "and": " in ",
-        "comma": ", ",
         "noneBefore": "Obseg naslovov, s katerih prihajajo naša pregledovanja, je objavljen na",
         "noneLink": "strani za zlorabe",
         "noneAfter": "preden se začne prvo produkcijsko preverjanje. Do takrat ni ničesar, kar bi bilo treba dodati na seznam dovoljenih.",
-        "originRun": "Naša pregledovanja za ta zagon prihajajo z ",
-        "origin": "Naša pregledovanja prihajajo z ",
-        "allowlistRun": ". {count, plural, one {Ta obseg} two {Ta obsega} few {Te obsege} other {Te obsege}} dodajte na seznam dovoljenih v požarnem zidu ali WAF.",
-        "allowlist": ". {count, plural, one {Ta obseg} two {Ta obsega} few {Te obsege} other {Te obsege}} dodajte na seznam dovoljenih v požarnem zidu ali WAF, preden zagon postavite v vrsto, da preverjanje ne bo prekinjeno.",
+        "allow": "{count, plural, one {Ta naslov} two {Ta naslova} few {Te naslove} other {Te naslove}} dodajte na seznam dovoljenih v požarnem zidu ali WAF.",
         "usesBefore": "Ta zagon uporablja ",
         "usesAfter": "."
       },
@@ -2172,6 +2167,30 @@
       "title": "Dobropis za čist rezultat ni bil uveljavljen",
       "body": "Preverili smo čist rezultat vaše ocene in dobropisa v višini {amount} nismo uveljavili. Pišite na {support} in skupaj ga bomo pregledali."
     },
+    "walletCleanResult": {
+      "title": "Čist rezultat: vrnili smo vam {credit}",
+      "body": "Preizkus domene {host} je dal čist rezultat: pokritost je bila popolna in nič srednje ali višje resnosti ni bilo potrjeno. Obdržali smo {kept}, v vaše dobroimetje pa smo vrnili {credit}."
+    },
+    "walletCleanResultCheck": {
+      "title": "Dobropis za čist rezultat se preverja",
+      "body": "Preizkus domene {host} je dal čist rezultat. Dobropis v višini {credit} presega 250 €, zato ga naša ekipa preveri, preden ga dodamo. Ko bo odločeno, prejmete sporočilo in vam ni treba storiti ničesar."
+    },
+    "walletCreditKept": {
+      "title": "Sproščeno dobroimetje velja do {date}",
+      "body": "Od zneska, zadržanega za preizkus domene {host}, se je vrnilo {amount}. 42-dnevni rok tega dobroimetja je potekel ali skoraj potekel, zato dobroimetje velja še {days} dni, do {date}. Da ga porabite, pred tem dodajte preizkus v čakalno vrsto."
+    },
+    "walletDisputeOpened": {
+      "title": "Spor glede kartičnega plačila je odprt",
+      "body": "Vaša banka je odprla spor glede vašega polnjenja v višini {topup}.{took, select, yes { Do odločitve banke smo vam odvzeli {taken} neporabljenega dobroimetja.} other {}} Če tega plačila niste želeli izpodbijati, pišite na {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Spor glede kartičnega plačila je zaključen",
+      "body": "Spor glede vašega polnjenja v višini {topup} je zaključen in plačilo ostane v veljavi.{back, select, yes { {restored} je spet v vašem dobroimetju.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Spor glede kartičnega plačila je zaključen",
+      "body": "Spor glede vašega polnjenja v višini {topup} je bil odločen v korist imetnika kartice in vaša banka je plačilo stornirala. Dobroimetje, odvzeto zaradi tega spora, se ne vrne."
+    },
     "walletAdjustmentAdded": {
       "title": "Podpora je v vaše dobroimetje dodala {amount}",
       "body": "Naša ekipa za podporo je v vaše dobroimetje dodala {amount}. Uporabite ga lahko 42 dni. Navedeni razlog: {reason}{period, select, yes {.} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} je preverjen"
     },
+    "verificationApproved": {
+      "title": "Podpisano pooblastilo za {host} je odobreno"
+    },
     "verificationRevoked": {
       "title": "Preverjanje {host} je bilo preklicano"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "Nastavite geslo za poročilo",
       "body": "Ocena za {host} je končana. Nastavite geslo za poročilo in poročilo bo takoj zaklenjeno z vašim novim ključem."
+    },
+    "lines": {
+      "runStarted": "Roj zdaj preizkuša {host}. Posodobitev napredka prejmete pri {at} proračuna.",
+      "scanSource": "Naše pregledovanje za ta preizkus prihaja {one, select, yes {z naslova {source}. Ta naslov} other {iz obsega {source}. Ta obseg}} dodajte na seznam dovoljenih v požarnem zidu ali WAF.",
+      "runCancelled": "Preizkus je bil preklican.",
+      "runStopped": "Preizkus je bil ustavljen. Delo, opravljeno pred ustavitvijo, je bilo zaračunano: {charged}. Preostanek zadržanega zneska je spet v vašem dobroimetju.",
+      "runInconclusive": "Preizkus se je končal brez uporabnega rezultata, zato poročila ni.",
+      "runFailed": "Preizkus se je končal, preden je bilo mogoče zapečatiti poročilo.",
+      "nothingCharged": "{held, select, yes {Nič ni bilo zaračunano in celotni zadržani znesek je spet v vašem dobroimetju.} other {Nič ni bilo zaračunano.}}",
+      "noteTries": "Poskusili smo večkrat, vendar preizkusa nismo mogli dokončati.",
+      "noteTimeLimit": "Preizkus je presegel časovno omejitev.",
+      "noteReview": "Naša ekipa je ta preizkus po pregledu ustavila. Vprašanja o tem: {support}.",
+      "noteStaff": "Naši sodelavci so ta preizkus ustavili.",
+      "noteNotVerified": "Domena v {days} dneh ni bila znova preverjena.",
+      "noteNoPassphrase": "Geslo za poročilo v {days} dneh ni bilo nastavljeno.",
+      "noteWrongAddress": "Promet našega skenerja ni prihajal z naslova, dodeljenega temu preizkusu, zato je varnostna kontrola preizkus ustavila.",
+      "noteNoAddress": "Nismo mogli potrditi, s katerega naslova je prihajal promet našega skenerja, zato je varnostna kontrola preizkus ustavila.",
+      "reportRemoved": "Skener je pred tem že naložil poročilo za ta preizkus. Preizkus, ki se konča tako, nima poročila, zato je bila datoteka odstranjena in je ni mogoče odpreti.",
+      "queueAgain": "V portalu lahko v čakalno vrsto dodate nov preizkus.",
+      "siteDown": "Če vaše spletno mesto ni delovalo ali je blokiralo naš skener, najprej počakajte, da bo spet dosegljivo.",
+      "walletShows": "V denarnici vidite, kako dolgo to dobroimetje ostane veljavno.",
+      "proofExpired": "Dokaz lastništva domene {host} je potekel.",
+      "proofInvalid": "Dokaz lastništva domene {host} ni več veljaven.",
+      "proofUnknown": "Nismo več mogli potrditi, da imate nadzor nad domeno {host}.",
+      "verifyAgain": "Domeno znova preverite v {days} dneh, da preizkus obdrži svoje mesto v čakalni vrsti. Po tem roku se preizkus prekliče{held, select, yes {, zadržani znesek se sprosti} other {}} in nič se ne zaračuna.",
+      "proofMissing": "Ko bi se moral vaš preizkus začeti, nismo več našli dokaza, da imate nadzor nad domeno {host}: zapisa DNS, datoteke ali oznake meta. Znova ga objavite in preizkus se v četrt ure sam vrne na svoje prejšnje mesto v čakalni vrsti. Če dokaza tudi po {days} dneh ni, se preizkus prekliče{held, select, yes {, zadržani znesek se sprosti} other {}} in nič se ne zaračuna.",
+      "privateAddress": "Domena {host} zdaj kaže na zasebni ali rezervirani naslov, takih naslovov pa nikoli ne preizkušamo. Znova jo usmerite na javni naslov in preizkus se v četrt ure sam vrne na svoje prejšnje mesto v čakalni vrsti. Če po {days} dneh še vedno kaže na zasebni naslov, se preizkus prekliče{held, select, yes {, zadržani znesek se sprosti} other {}} in nič se ne zaračuna.",
+      "lookupFailed": "Pol ure nismo mogli preveriti, ali imate še vedno nadzor nad domeno {host}: noben poskus ni uspel. Takoj ko bo preverjanje spet delovalo, se bo preizkus sam vrnil na svoje prejšnje mesto v čakalni vrsti. Če preverjanje tudi po {days} dneh ne deluje, se preizkus prekliče{held, select, yes {, zadržani znesek se sprosti} other {}} in nič se ne zaračuna.",
+      "provenBy": "Dokazano {method, select, dns {z zapisom DNS} file {z datoteko na spletnem mestu} meta {z oznako meta} email {s službenim predalom} manual {s podpisanim pooblastilom} dev {s stikalom za lokalni razvoj} other {na neznan način}}.",
+      "approved": "Naši sodelavci so potrdili podpisnika in odobrili podpisano pooblastilo za {host}. To domeno lahko zdaj izberete za nov preizkus.",
+      "validUntil": "Zadnji dan veljavnosti preverjanja je {until}.",
+      "runsResumed": "{resumed, plural, one {# preizkus, ki je čakal na ta dokaz, je spet v čakalni vrsti.} two {# preizkusa, ki sta čakala na ta dokaz, sta spet v čakalni vrsti.} few {# preizkusi, ki so čakali na ta dokaz, so spet v čakalni vrsti.} other {# preizkusov, ki so čakali na ta dokaz, je spet v čakalni vrsti.}}",
+      "withdrawn": "Naši sodelavci so preklicali preverjanje domene {host}. Razlog: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# preizkus za to domeno je bil preklican. Zanj ni bilo nič zaračunano, zadržani znesek pa je spet v vašem dobroimetju.} two {# preizkusa za to domeno sta bila preklicana. Zanju ni bilo nič zaračunano, zadržani znesek pa je spet v vašem dobroimetju.} few {# preizkusi za to domeno so bili preklicani. Zanje ni bilo nič zaračunano, zadržani znesek pa je spet v vašem dobroimetju.} other {# preizkusov za to domeno je bilo preklicanih. Zanje ni bilo nič zaračunano, zadržani znesek pa je spet v vašem dobroimetju.}}",
+      "runsStopping": "{stopping, plural, one {# preizkus, ki je tekel, se ustavlja. Zanj ne zaračunamo ničesar, zadržani znesek pa se vrne v vaše dobroimetje, ko se preizkus ustavi.} two {# preizkusa, ki sta tekla, se ustavljata. Zanju ne zaračunamo ničesar, zadržani znesek pa se vrne v vaše dobroimetje, ko se preizkusa ustavita.} few {# preizkusi, ki so tekli, se ustavljajo. Zanje ne zaračunamo ničesar, zadržani znesek pa se vrne v vaše dobroimetje, ko se preizkusi ustavijo.} other {# preizkusov, ki so tekli, se ustavlja. Zanje ne zaračunamo ničesar, zadržani znesek pa se vrne v vaše dobroimetje, ko se preizkusi ustavijo.}}",
+      "newProof": "Novi preizkusi za to domeno se ne morejo začeti, dokler je znova ne preverite. To lahko storite na strani Domene. Vrednost za objavo v zapisu DNS, datoteki ali oznaki meta se je spremenila: novo najdete na tej strani.",
+      "expired": "Preverjanje domene {host} je poteklo: vsako preverjanje velja 90 dni. Novi preizkusi za to domeno se ne morejo začeti, dokler je znova ne preverite.",
+      "runsWaiting": "{waiting, plural, one {V čakalni vrsti imate # preizkus za to domeno. Začne se šele, ko domeno znova preverite.} two {V čakalni vrsti imate # preizkusa za to domeno. Začneta se šele, ko domeno znova preverite.} few {V čakalni vrsti imate # preizkuse za to domeno. Začnejo se šele, ko domeno znova preverite.} other {V čakalni vrsti imate # preizkusov za to domeno. Začnejo se šele, ko domeno znova preverite.}}",
+      "expiring": "Zadnji dan veljavnosti preverjanja domene {host} je {until}. Po tem dnevu se novi preizkusi za to domeno ne morejo začeti, dokler je znova ne preverite. To lahko storite že danes: s tem dobite novih 90 dni.",
+      "checkNow": "Če je vaš zapis DNS, datoteka ali oznaka meta še vedno na mestu, zadostuje en klik na gumb Preveri zdaj."
     }
   },
   "queue": {

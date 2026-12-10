@@ -3,7 +3,7 @@ import type { Prisma, Run, RunAuthorization, RunStatus, Worker } from "@prisma/c
 import { prisma } from "@/lib/db";
 import { isPublishableRange } from "@/lib/abuse-contact";
 import { audit } from "@/lib/audit";
-import { notify } from "@/lib/notifications";
+import { notify, type NotifyInput } from "@/lib/notifications";
 import { createDeliveryForBundle, removeBundleFile, validateBundleUpload, writeBundleFile } from "@/lib/report-bundle";
 import {
   cleanFindings,
@@ -16,6 +16,7 @@ import {
 } from "@/lib/assessments";
 import { QUEUE_ORDER, egressTables, egressVerdict, holdFor, holdIndex, type EgressVerdict } from "@/lib/queue";
 import { checkHeartbeatEgress } from "@/lib/run-egress";
+import { addressCount, scanSourceText } from "@/lib/scan-source";
 import { aiUsdEurRate, modelFor, parseTokenUsage, tokenCostUsd, usdToEurCents, type TokenUsage } from "@/lib/ai-costs";
 import {
   LEASE_MS,
@@ -137,7 +138,7 @@ function aiUsageUpdate(run: Run, report: AiReport): Prisma.RunUpdateManyMutation
   return data;
 }
 
-async function tell(input: { userId: string; kind: string; title?: string; body?: string; key?: string; params?: Record<string, string | number>; href?: string; email?: boolean }) {
+async function tell(input: NotifyInput) {
   try {
     await notify(input);
   } catch (error) {
@@ -292,12 +293,6 @@ async function startGate(run: Run, now: Date): Promise<Gate> {
   return { ok: false };
 }
 
-function thresholdWords(thresholds: number[]): string {
-  const parts = thresholds.map((value) => `${value}%`);
-  if (parts.length <= 1) return parts.join("");
-  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
-}
-
 /**
  * Hand the oldest run that may start to this worker. Answers { run: null } when
  * there is nothing to do, with a reason when the worker itself is the cause.
@@ -413,15 +408,17 @@ export async function claimNextRun(worker: Worker, options: { demo?: boolean; sc
         }),
       );
       if (run.attempts <= 1) {
-        const allowlist =
-          egress && isPublishableRange(egress.range)
-            ? ` Our scans for this run originate from ${egress.range}. Allowlist this range at your firewall or WAF.`
-            : "";
+        const source = egress && isPublishableRange(egress.range) ? egress : null;
         await tell({
           userId: run.userId,
           kind: "started",
           key: "runStarted",
-          body: `The swarm is now working on ${run.host}. You get a progress update at ${thresholdWords(thresholds)} of the budget.${allowlist}`,
+          params: {
+            host: run.host,
+            atPcts: thresholds.join(","),
+            ...(source ? { source: scanSourceText(source), one: addressCount(source.range) === 1 ? "yes" : "no" } : {}),
+          },
+          lines: ["runStarted", source ? "scanSource" : null],
           href: `/assessments/${run.id}`,
           email: true,
         });

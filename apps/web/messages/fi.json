@@ -905,20 +905,15 @@
       "measured": {
         "none": "Mitattu lähde: ei mitattu.",
         "label": "Mitattu lähde:",
-        "matches": "(vastaa tälle ajolle määritettyä osoitetta).",
+        "confirmed": "Mitattu lähde: vahvistettu.",
         "mismatch": "(ei tälle ajolle määritetty osoite, joten turvatarkistus pysäytti ajon).",
         "unassigned": "(tälle ajolle ei määritetty osoitetta)."
       },
       "allowlist": {
-        "and": " ja ",
-        "comma": ", ",
         "noneBefore": "Osoitealue, josta skannauksemme tulevat, julkaistaan",
         "noneLink": "väärinkäytössivulla",
         "noneAfter": "ennen ensimmäisen tuotantoarvioinnin alkua. Siihen asti sallittavaa ei ole.",
-        "originRun": "Tämän ajon skannaukset tulevat osoitteista ",
-        "origin": "Skannauksemme tulevat osoitteista ",
-        "allowlistRun": ". Salli {count, plural, one {tämä osoitealue} other {nämä osoitealueet}} palomuurissasi tai WAF:ssa.",
-        "allowlist": ". Salli {count, plural, one {tämä osoitealue} other {nämä osoitealueet}} palomuurissasi tai WAF:ssa ennen jonoon asettamista, jotta arviointi ei katkea kesken.",
+        "allow": "Salli {count, plural, one {tämä osoite} other {nämä osoitteet}} palomuurissasi tai WAF:ssa.",
         "usesBefore": "Tämä ajo käyttää osoitetta ",
         "usesAfter": "."
       },
@@ -2172,6 +2167,30 @@
       "title": "Puhtaan tuloksen hyvitystä ei myönnetty",
       "body": "Tarkistimme arviointisi puhtaan tuloksen emmekä myöntäneet {amount} hyvitystä. Lähetä sähköpostia osoitteeseen {support}, niin käymme sen läpi kanssasi."
     },
+    "walletCleanResult": {
+      "title": "Puhdas tulos: {credit} hyvitetty",
+      "body": "Kohteen {host} arvioinnin tulos oli puhdas: kattavuus oli täydellinen, eikä mitään keskitason tai vakavampaa vahvistettu. Pidimme {kept} ja hyvitimme saldollesi {credit}."
+    },
+    "walletCleanResultCheck": {
+      "title": "Puhtaan tuloksen hyvitystä tarkistetaan",
+      "body": "Kohteen {host} arvioinnin tulos oli puhdas. Hyvitys ({credit}) on yli 250 €, joten tiimimme tarkistaa sen, ennen kuin se lisätään. Saat viestin, kun asia on päätetty, eikä sinun tarvitse tehdä mitään."
+    },
+    "walletCreditKept": {
+      "title": "Vapautettu saldo on voimassa {date} asti",
+      "body": "Kohteen {host} arviointisi varauksesta palautui {amount}. Tämän saldon 42 päivän voimassaoloaika oli päättynyt tai melkein päättynyt, joten saldo on voimassa vielä {days} päivää, {date} asti. Aseta arviointi jonoon ennen sitä, jos haluat käyttää sen."
+    },
+    "walletDisputeOpened": {
+      "title": "Korttikiista avattu",
+      "body": "Pankkisi avasi korttikiistan latauksestasi ({topup}).{took, select, yes { Saldostasi on otettu pois {taken} käyttämätöntä saldoa, kunnes pankki tekee päätöksen.} other {}} Jos et tarkoittanut riitauttaa tätä maksua, lähetä sähköpostia osoitteeseen {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Korttikiista päättynyt",
+      "body": "Latauksesi ({topup}) korttikiista on päättynyt, ja maksu jää voimaan.{back, select, yes { {restored} on palautettu saldollesi.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Korttikiista päättynyt",
+      "body": "Latauksesi ({topup}) korttikiista ratkaistiin kortinhaltijan hyväksi, ja pankkisi perui maksun. Kiistan vuoksi pois otettua saldoa ei palauteta."
+    },
     "walletAdjustmentAdded": {
       "title": "Tuki lisäsi saldollesi {amount}",
       "body": "Tukitiimimme lisäsi saldollesi {amount}. Sitä voi käyttää 42 päivän ajan. Annettu syy: {reason}{period, select, yes {.} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} varmennettu"
     },
+    "verificationApproved": {
+      "title": "Kohteen {host} allekirjoitettu valtuutus hyväksytty"
+    },
     "verificationRevoked": {
       "title": "Kohteen {host} varmennus peruttiin"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "Aseta raportin tunnuslause",
       "body": "Kohteen {host} arviointi on valmis. Aseta raportin tunnuslause, niin raportti sinetöidään heti uudelle avaimellesi."
+    },
+    "lines": {
+      "runStarted": "Parvi testaa nyt kohdetta {host}. Saat tilannepäivityksen, kun budjetista on käytetty {at}.",
+      "scanSource": "{one, select, yes {Tämän arvioinnin skannaukset tulevat osoitteesta {source}. Salli tämä osoite palomuurissasi tai WAF:ssa.} other {Tämän arvioinnin skannaukset tulevat osoitealueelta {source}. Salli tämä osoitealue palomuurissasi tai WAF:ssa.}}",
+      "runCancelled": "Arviointi peruttiin.",
+      "runStopped": "Arviointi pysäytettiin. Ennen pysäytystä tehdystä työstä veloitettiin {charged}. Loput varauksesta on palannut saldoosi.",
+      "runInconclusive": "Arviointi päättyi ilman käyttökelpoista tulosta, joten raporttia ei ole.",
+      "runFailed": "Arviointi päättyi, ennen kuin raportti voitiin sinetöidä.",
+      "nothingCharged": "{held, select, yes {Mitään ei veloitettu, ja koko varaus on palannut saldoosi.} other {Mitään ei veloitettu.}}",
+      "noteTries": "Yritimme useita kertoja, mutta emme saaneet arviointia valmiiksi.",
+      "noteTimeLimit": "Arviointi ylitti aikarajansa.",
+      "noteReview": "Tiimimme pysäytti tämän arvioinnin tarkistuksen jälkeen. Kysymykset tästä: {support}.",
+      "noteStaff": "Henkilökuntamme pysäytti tämän arvioinnin.",
+      "noteNotVerified": "Verkkotunnusta ei varmennettu uudelleen {days} päivän kuluessa.",
+      "noteNoPassphrase": "Raportin tunnuslausetta ei asetettu {days} päivän kuluessa.",
+      "noteWrongAddress": "Skannerimme liikenne ei tullut tälle arvioinnille määritetystä osoitteesta, joten turvatarkistus pysäytti arvioinnin.",
+      "noteNoAddress": "Emme voineet vahvistaa, mistä osoitteesta skannerimme liikenne tuli, joten turvatarkistus pysäytti arvioinnin.",
+      "reportRemoved": "Skanneri oli jo lähettänyt raportin tästä arvioinnista. Näin päättyvästä arvioinnista ei anneta raporttia, joten tiedosto poistettiin eikä sitä voi avata.",
+      "queueAgain": "Voit asettaa uuden arvioinnin jonoon portaalissa.",
+      "siteDown": "Jos sivustosi ei ollut tavoitettavissa tai se esti skannerimme, odota ensin, että sivusto toimii taas.",
+      "walletShows": "Saldosivu näyttää, kuinka kauan palautunut saldo on voimassa.",
+      "proofExpired": "Verkkotunnuksen {host} omistajuustodistus on vanhentunut.",
+      "proofInvalid": "Verkkotunnuksen {host} omistajuustodistus ei ole enää voimassa.",
+      "proofUnknown": "Emme voineet enää vahvistaa, että hallitset verkkotunnusta {host}.",
+      "verifyAgain": "Varmenna verkkotunnus uudelleen {days} päivän kuluessa, niin arviointi säilyttää paikkansa jonossa. Muuten arviointi perutaan{held, select, yes {, varaus vapautetaan} other {}}, eikä mitään veloiteta.",
+      "proofMissing": "Kun arviointisi oli alkamassa, emme enää löytäneet DNS-tietuetta, tiedostoa tai meta-tagia, joka todistaa, että hallitset verkkotunnusta {host}. Palauta se, niin arviointi palaa itsestään jonoon vanhalle paikalleen 15 minuutin kuluessa. Jos todistus ei ole taas paikallaan {days} päivän kuluessa, arviointi perutaan{held, select, yes {, varaus vapautetaan} other {}}, eikä mitään veloiteta.",
+      "privateAddress": "{host} osoittaa nyt yksityiseen tai varattuun osoitteeseen, emmekä koskaan testaa sellaisia. Ohjaa verkkotunnus taas julkiseen osoitteeseen, niin arviointi palaa itsestään jonoon vanhalle paikalleen 15 minuutin kuluessa. Jos verkkotunnus osoittaa vielä {days} päivän kuluttua yksityiseen osoitteeseen, arviointi perutaan{held, select, yes {, varaus vapautetaan} other {}}, eikä mitään veloiteta.",
+      "lookupFailed": "Emme puoleen tuntiin pystyneet tarkistamaan, hallitsetko yhä verkkotunnusta {host}: haku epäonnistui joka kerta. Arviointi palaa itsestään jonoon vanhalle paikalleen heti, kun tarkistus taas toimii. Jos tarkistus epäonnistuu vielä {days} päivän kuluttua, arviointi perutaan{held, select, yes {, varaus vapautetaan} other {}}, eikä mitään veloiteta.",
+      "provenBy": "Todistettu {method, select, dns {DNS-tietueella} file {sivustolla olevalla tiedostolla} meta {meta-tagilla} email {rooliosoitteella} manual {allekirjoitetulla valtuutuksella} dev {paikallisen kehityksen kytkimellä} other {tuntemattomalla tavalla}}.",
+      "approved": "Henkilökuntamme vahvisti allekirjoittajan ja hyväksyi verkkotunnuksen {host} allekirjoitetun valtuutuksen. Voit nyt valita tämän verkkotunnuksen uuteen arviointiin.",
+      "validUntil": "Varmennus on voimassa {until} asti.",
+      "runsResumed": "{resumed, plural, one {# tätä todistusta odottanut arviointi on palannut jonoon.} other {# tätä todistusta odottanutta arviointia on palannut jonoon.}}",
+      "withdrawn": "Henkilökuntamme perui verkkotunnuksen {host} varmennuksen. Syy: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# tämän verkkotunnuksen arviointi peruttiin. Siitä ei veloitettu mitään, ja sille varattu summa on palannut saldoosi.} other {# tämän verkkotunnuksen arviointia peruttiin. Niistä ei veloitettu mitään, ja niille varattu summa on palannut saldoosi.}}",
+      "runsStopping": "{stopping, plural, one {# käynnissä ollut arviointi pysäytetään. Siitä ei veloiteta mitään, ja sille varattu summa palaa saldoosi, kun arviointi on pysähtynyt.} other {# käynnissä ollutta arviointia pysäytetään. Niistä ei veloiteta mitään, ja niille varattu summa palaa saldoosi, kun arvioinnit ovat pysähtyneet.}}",
+      "newProof": "Tämän verkkotunnuksen uusia arviointeja ei voi aloittaa, ennen kuin verkkotunnus on varmennettu uudelleen. Voit varmentaa sen Verkkotunnukset-sivulla. DNS-tietueessa, tiedostossa tai meta-tagissa julkaistava arvo on vaihtunut: uusi arvo näkyy sivulla.",
+      "expired": "Verkkotunnuksen {host} varmennus on vanhentunut: varmennus on voimassa 90 päivää. Tämän verkkotunnuksen uusia arviointeja ei voi aloittaa, ennen kuin varmennat sen uudelleen.",
+      "runsWaiting": "{waiting, plural, one {Sinulla on jonossa # tämän verkkotunnuksen arviointi. Se alkaa vasta, kun olet varmentanut verkkotunnuksen uudelleen.} other {Sinulla on jonossa # tämän verkkotunnuksen arviointia. Ne alkavat vasta, kun olet varmentanut verkkotunnuksen uudelleen.}}",
+      "expiring": "Verkkotunnuksen {host} varmennus on voimassa {until} asti. Sen jälkeen tämän verkkotunnuksen uusia arviointeja ei voi aloittaa, ennen kuin varmennat sen uudelleen. Voit tehdä sen jo tänään: silloin varmennus on taas voimassa 90 päivää.",
+      "checkNow": "Jos DNS-tietueesi, tiedostosi tai meta-tagisi on yhä paikallaan, yksi Tarkista nyt -painikkeen painallus riittää."
     }
   },
   "queue": {

@@ -905,20 +905,15 @@
       "measured": {
         "none": "Mért forrás: nem mértük.",
         "label": "Mért forrás:",
-        "matches": "(egyezik a futtatáshoz rendelt címmel).",
+        "confirmed": "Mért forrás: megerősítve.",
         "mismatch": "(nem a futtatáshoz rendelt cím, ezért egy biztonsági ellenőrzés leállította a futtatást).",
         "unassigned": "(a futtatáshoz nem rendeltünk címet)."
       },
       "allowlist": {
-        "and": " és ",
-        "comma": ", ",
         "noneBefore": "A szkenneléseink forrásául szolgáló címtartományt az első éles vizsgálat indulása előtt közzétesszük a",
         "noneLink": "visszaélési oldalon",
         "noneAfter": ". Addig nincs mit engedélyezőlistára tenni.",
-        "originRun": "A futtatás szkennelései innen érkeznek: ",
-        "origin": "Szkenneléseink innen érkeznek: ",
-        "allowlistRun": ". Tegye {count, plural, one {ezt a tartományt} other {ezeket a tartományokat}} engedélyezőlistára a tűzfalában vagy WAF-jában.",
-        "allowlist": ". Tegye {count, plural, one {ezt a tartományt} other {ezeket a tartományokat}} engedélyezőlistára a tűzfalában vagy WAF-jában, mielőtt sorba állítja a vizsgálatot, hogy ne szakadjon meg idő előtt.",
+        "allow": "Tegye {count, plural, one {ezt a címet} other {ezeket a címeket}} engedélyezőlistára a tűzfalában vagy WAF-jában.",
         "usesBefore": "Ez a futtatás ezt használja: ",
         "usesAfter": "."
       },
@@ -2172,6 +2167,30 @@
       "title": "Tiszta eredmény jóváírása nem alkalmazva",
       "body": "Ellenőriztük vizsgálata tiszta eredményét, és nem alkalmaztuk a(z) {amount} jóváírást. Írjon ide: {support}, és átnézzük Önnel."
     },
+    "walletCleanResult": {
+      "title": "Tiszta eredmény: {credit} jóváírva",
+      "body": "A(z) {host} vizsgálata tiszta eredményt hozott: a lefedettség teljes volt, és semmi sem igazolódott közepes vagy magasabb súlyossággal. Megtartottunk {kept} összeget, és jóváírtunk {credit} összeget az egyenlegén."
+    },
+    "walletCleanResultCheck": {
+      "title": "A tiszta eredmény jóváírását ellenőrizzük",
+      "body": "A(z) {host} vizsgálata tiszta eredményt hozott. A jóváírás összege {credit}, ez több mint 250 EUR, ezért csapatunk ellenőrzi, mielőtt hozzáadja az egyenlegéhez. Üzenetet kap a döntésről, és semmit sem kell tennie."
+    },
+    "walletCreditKept": {
+      "title": "A felszabadult egyenleg eddig érvényes: {date}",
+      "body": "A(z) {host} vizsgálatához zárolt összegből {amount} visszakerült az egyenlegére. Ennek a 42 napja letelt vagy hamarosan letelik, ezért még {days} napig érvényes, eddig: {date}. Ha fel szeretné használni, e dátum előtt állítson sorba egy vizsgálatot."
+    },
+    "walletDisputeOpened": {
+      "title": "Kártyás vitatás indult",
+      "body": "A bankja vitatást indított az Ön {topup} összegű feltöltése ügyében.{took, select, yes { A bank döntéséig {taken} összeget levontunk a fel nem használt egyenlegéből.} other {}} Ha nem állt szándékában vitatni ezt a fizetést, írjon ide: {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Kártyás vitatás lezárva",
+      "body": "Az Ön {topup} összegű feltöltésének vitatása lezárult, és a fizetés érvényben marad.{back, select, yes { {restored} visszakerült az egyenlegére.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Kártyás vitatás lezárva",
+      "body": "Az Ön {topup} összegű feltöltésének vitatása a kártyabirtokos javára dőlt el, és a bankja visszavonta a fizetést. A vitatás miatt az egyenlegéből levont összeg nem kerül vissza."
+    },
     "walletAdjustmentAdded": {
       "title": "Az ügyfélszolgálat {amount} összeget adott az egyenlegéhez",
       "body": "Ügyfélszolgálatunk {amount} összeget adott az egyenlegéhez. 42 napig használható. A megadott indok: {reason}{period, select, yes {.} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} igazolva"
     },
+    "verificationApproved": {
+      "title": "A(z) {host} aláírt meghatalmazását jóváhagytuk"
+    },
     "verificationRevoked": {
       "title": "A(z) {host} igazolását visszavonták"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "Állítson be jelentésjelmondatot",
       "body": "A(z) {host} vizsgálata befejeződött. Állítson be jelentésjelmondatot, és a jelentést azonnal lezárjuk az új kulcsával."
+    },
+    "lines": {
+      "runStarted": "A raj most a(z) {host} vizsgálatán dolgozik. A keret {at}-ánál állapotjelentést kap.",
+      "scanSource": "Ennél a vizsgálatnál a szkennelések innen érkeznek: {source}. Tegye ezt a {one, select, yes {címet} other {tartományt}} engedélyezőlistára a tűzfalában vagy WAF-jában.",
+      "runCancelled": "A vizsgálatot törölték.",
+      "runStopped": "A vizsgálatot leállították. A leállítás előtt elvégzett munkáért felszámolt díj: {charged}. A zárolt összeg többi része visszakerült az egyenlegére.",
+      "runInconclusive": "A vizsgálat használható eredmény nélkül ért véget, ezért nincs jelentés.",
+      "runFailed": "A vizsgálat véget ért, mielőtt a jelentést le lehetett volna zárni.",
+      "nothingCharged": "{held, select, yes {Semmit sem számoltunk fel, és a teljes zárolt összeg visszakerült az egyenlegére.} other {Semmit sem számoltunk fel.}}",
+      "noteTries": "Többször is megpróbáltuk, de nem sikerült befejezni a vizsgálatot.",
+      "noteTimeLimit": "A vizsgálat túllépte az időkorlátot.",
+      "noteReview": "Csapatunk egy ellenőrzés után leállította ezt a vizsgálatot. Kérdések ezzel kapcsolatban: {support}.",
+      "noteStaff": "Munkatársaink leállították ezt a vizsgálatot.",
+      "noteNotVerified": "A domaint {days} napon belül nem igazolták újra.",
+      "noteNoPassphrase": "A jelentésjelmondatot {days} napon belül nem állították be.",
+      "noteWrongAddress": "A szkennerünk forgalma nem a vizsgálathoz rendelt címről indult, ezért egy biztonsági ellenőrzés leállította a vizsgálatot.",
+      "noteNoAddress": "Nem tudtuk megerősíteni, melyik címről indult a szkennerünk forgalma, ezért egy biztonsági ellenőrzés leállította a vizsgálatot.",
+      "reportRemoved": "A szkenner már feltöltött egy jelentést ehhez a vizsgálathoz. Az így véget érő vizsgálathoz nem tartozik jelentés, ezért a fájlt eltávolítottuk, és nem nyitható meg.",
+      "queueAgain": "Új vizsgálatot a portálon állíthat sorba.",
+      "siteDown": "Ha az oldala nem működött, vagy blokkolta a szkennerünket, először várja meg, amíg újra elérhető lesz.",
+      "walletShows": "A pénztárca oldalon láthatja, meddig érvényes a visszakapott egyenleg.",
+      "proofExpired": "A(z) {host} domain tulajdonjog-igazolása lejárt.",
+      "proofInvalid": "A(z) {host} domain tulajdonjog-igazolása már nem érvényes.",
+      "proofUnknown": "Már nem tudjuk megerősíteni, hogy Ön rendelkezik a(z) {host} domain felett.",
+      "verifyAgain": "Igazolja újra a domaint {days} napon belül, és a vizsgálat megtartja a helyét a sorban. A határidő után a vizsgálatot töröljük{held, select, yes {, a zárolást feloldjuk} other {}}, és semmit sem számolunk fel.",
+      "proofMissing": "Amikor a vizsgálata elindult volna, már nem volt a helyén az a DNS-rekord, fájl vagy meta tag, amely igazolja, hogy Ön rendelkezik a(z) {host} domain felett. Tegye vissza, és a vizsgálat negyedórán belül magától visszakerül a sorba, a korábbi helyére. Ha az igazolás {days} napon belül nem kerül vissza, a vizsgálatot töröljük{held, select, yes {, a zárolást feloldjuk} other {}}, és semmit sem számolunk fel.",
+      "privateAddress": "A(z) {host} domain most privát vagy fenntartott címre mutat, és ilyen címeket soha nem vizsgálunk. Irányítsa újra nyilvános címre, és a vizsgálat negyedórán belül magától visszakerül a sorba, a korábbi helyére. Ha {days} nap múlva is privát címre mutat, a vizsgálatot töröljük{held, select, yes {, a zárolást feloldjuk} other {}}, és semmit sem számolunk fel.",
+      "lookupFailed": "Fél órán át nem tudtuk ellenőrizni, hogy Ön továbbra is rendelkezik-e a(z) {host} domain felett: a lekérdezés minden alkalommal meghiúsult. Amint az ellenőrzés újra működik, a vizsgálat magától visszakerül a sorba, a korábbi helyére. Ha az ellenőrzés {days} nap múlva sem sikerül, a vizsgálatot töröljük{held, select, yes {, a zárolást feloldjuk} other {}}, és semmit sem számolunk fel.",
+      "provenBy": "Igazolva {method, select, dns {DNS-rekorddal} file {az oldalon elhelyezett fájllal} meta {meta taggel} email {szerepkör-postafiókkal} manual {aláírt meghatalmazással} dev {a helyi fejlesztői kapcsolóval} other {ismeretlen módon}}.",
+      "approved": "Munkatársaink megerősítették az aláíró személyét, és jóváhagyták a(z) {host} domain aláírt meghatalmazását. Mostantól kiválaszthatja ezt a domaint egy új vizsgálathoz.",
+      "validUntil": "Az igazolás eddig érvényes: {until}",
+      "runsResumed": "{resumed, plural, one {Visszakerült a sorba # vizsgálat, amely erre az igazolásra várt.} other {Visszakerült a sorba # vizsgálat, amely erre az igazolásra várt.}}",
+      "withdrawn": "Munkatársaink visszavonták a(z) {host} domain igazolását. Indok: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {Ehhez a domainhez # vizsgálatot töröltünk. Semmit sem számoltunk fel érte, és az érte zárolt összeg visszakerült az egyenlegére.} other {Ehhez a domainhez # vizsgálatot töröltünk. Semmit sem számoltunk fel értük, és az értük zárolt összeg visszakerült az egyenlegére.}}",
+      "runsStopping": "{stopping, plural, one {Most leállítunk # futó vizsgálatot. Semmit sem számolunk fel érte, és az érte zárolt összeg a leállás után visszakerül az egyenlegére.} other {Most leállítunk # futó vizsgálatot. Semmit sem számolunk fel értük, és az értük zárolt összeg a leállásuk után visszakerül az egyenlegére.}}",
+      "newProof": "Ehhez a domainhez új vizsgálat nem indulhat, amíg újra nem igazolja. Ezt a Domainek oldalon teheti meg. A DNS-rekordban, fájlban vagy meta tagben közzéteendő érték megváltozott: az új ugyanott látható.",
+      "expired": "A(z) {host} domain igazolása lejárt: egy igazolás 90 napig érvényes. Ehhez a domainhez új vizsgálat nem indulhat, amíg újra nem igazolja.",
+      "runsWaiting": "{waiting, plural, one {Ehhez a domainhez # vizsgálata vár a sorban. Ez csak akkor indul el, ha újra igazolja a domaint.} other {Ehhez a domainhez # vizsgálata vár a sorban. Ezek csak akkor indulnak el, ha újra igazolja a domaint.}}",
+      "expiring": "A(z) {host} domain igazolása eddig érvényes: {until} Ezután ehhez a domainhez új vizsgálat nem indulhat, amíg újra nem igazolja. Ezt már ma megteheti, és az igazolás újabb 90 napig lesz érvényes.",
+      "checkNow": "Ha a DNS-rekord, a fájl vagy a meta tag még a helyén van, elég egyszer megnyomnia az „Ellenőrzés most” gombot."
     }
   },
   "queue": {

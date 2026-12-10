@@ -905,20 +905,15 @@
       "measured": {
         "none": "측정된 출발지: 측정되지 않음.",
         "label": "측정된 출발지:",
-        "matches": "(이 실행에 할당된 주소와 일치).",
+        "confirmed": "측정된 출발지: 확인됨.",
         "mismatch": "(이 실행에 할당된 주소가 아니어서 안전 점검이 실행을 중단함).",
         "unassigned": "(이 실행에 할당된 주소 없음)."
       },
       "allowlist": {
-        "and": " 및 ",
-        "comma": ", ",
         "noneBefore": "저희 스캔이 나오는 주소 대역은 첫 실제 평가가 시작되기 전에",
         "noneLink": "악용 신고 페이지",
         "noneAfter": "에 게시됩니다. 그때까지는 허용 목록에 넣을 것이 없습니다.",
-        "originRun": "이 실행의 스캔은 다음에서 나옵니다: ",
-        "origin": "저희 스캔은 다음에서 나옵니다: ",
-        "allowlistRun": ". 방화벽이나 WAF에서 {count, plural, other {이 대역}}을 허용해 주세요.",
-        "allowlist": ". 평가가 중간에 끊기지 않도록, 대기열에 넣기 전에 방화벽이나 WAF에서 {count, plural, other {이 대역}}을 허용해 주세요.",
+        "allow": "방화벽이나 WAF에서 {count, plural, other {이 주소}}를 허용해 주세요.",
         "usesBefore": "이 실행은 ",
         "usesAfter": "을(를) 사용합니다."
       },
@@ -2172,6 +2167,30 @@
       "title": "클린 결과 환급 미적용",
       "body": "평가의 클린 결과를 확인했으며 {amount} 환급은 적용하지 않았습니다. {support}에 이메일을 보내 주시면 함께 살펴보겠습니다."
     },
+    "walletCleanResult": {
+      "title": "깨끗한 결과: {credit} 환급됨",
+      "body": "{host} 평가 결과가 깨끗합니다. 범위를 모두 점검했고 중간 이상의 심각도로 확인된 문제가 없습니다. 저희는 {kept}만 받고 {credit}을(를) 잔액으로 돌려 드렸습니다."
+    },
+    "walletCleanResultCheck": {
+      "title": "깨끗한 결과 환급 확인 중",
+      "body": "{host} 평가 결과가 깨끗합니다. 환급액 {credit}은(는) €250를 넘으므로 저희 팀이 확인한 뒤 잔액에 추가됩니다. 결정되면 메시지를 보내 드리며, 따로 하실 일은 없습니다."
+    },
+    "walletCreditKept": {
+      "title": "돌아온 크레딧은 {date}까지 유효합니다",
+      "body": "{host} 평가를 위해 보류되었던 금액 중 {amount}이(가) 잔액으로 돌아왔습니다. 이 크레딧의 유효 기간 42일이 지났거나 거의 끝났으므로 {days}일 더, {date}까지 유효합니다. 사용하려면 그 전에 평가를 대기열에 등록하세요."
+    },
+    "walletDisputeOpened": {
+      "title": "카드 이의 제기가 시작되었습니다",
+      "body": "회원님의 {topup} 충전에 대해 카드사가 이의 제기 절차를 시작했습니다.{took, select, yes { 사용하지 않은 크레딧 {taken}은(는) 카드사의 결정이 나올 때까지 잔액에서 차감해 두었습니다.} other {}} 이 결제에 이의를 제기할 의도가 없었다면 {support}에 이메일을 보내 주세요."
+    },
+    "walletDisputeWon": {
+      "title": "카드 이의 제기가 종결되었습니다",
+      "body": "회원님의 {topup} 충전에 대한 이의 제기가 종결되었으며 결제는 그대로 유지됩니다.{back, select, yes { {restored}은(는) 잔액으로 돌아왔습니다.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "카드 이의 제기가 종결되었습니다",
+      "body": "회원님의 {topup} 충전에 대한 이의 제기에서 카드 소지자의 주장이 받아들여져 카드사가 결제를 취소했습니다. 이번 이의 제기로 잔액에서 차감된 크레딧은 반환되지 않습니다."
+    },
     "walletAdjustmentAdded": {
       "title": "지원팀이 잔액에 {amount}을(를) 추가했습니다",
       "body": "지원팀이 잔액에 {amount}을(를) 추가했습니다. 42일 동안 사용할 수 있습니다. 사유: {reason}{period, select, yes {.} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} 확인됨"
     },
+    "verificationApproved": {
+      "title": "{host} 서명된 승인서가 승인되었습니다"
+    },
     "verificationRevoked": {
       "title": "{host} 확인이 철회되었습니다"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "보고서 암호를 설정하세요",
       "body": "{host} 평가가 끝났습니다. 보고서 암호를 설정하면 보고서가 즉시 새 키로 봉인됩니다."
+    },
+    "lines": {
+      "runStarted": "스웜이 지금 {host} 평가를 진행하고 있습니다. 예산의 {at} 시점에 진행 상황 업데이트를 보내 드립니다.",
+      "scanSource": "이 평가의 스캔은 {source}에서 실행됩니다. 방화벽이나 WAF에서 {one, select, yes {이 주소를} other {이 주소 대역을}} 허용해 주세요.",
+      "runCancelled": "평가가 취소되었습니다.",
+      "runStopped": "평가가 중단되었습니다. 중단 전까지 한 작업이 청구되었고({charged}), 나머지 보류 금액은 잔액으로 돌아갔습니다.",
+      "runInconclusive": "쓸 만한 결과 없이 평가가 끝나 보고서가 없습니다.",
+      "runFailed": "보고서가 봉인되기 전에 평가가 끝났습니다.",
+      "nothingCharged": "{held, select, yes {청구된 금액은 없으며 보류 금액은 전액 잔액으로 돌아갔습니다.} other {청구된 금액은 없습니다.}}",
+      "noteTries": "여러 번 시도했지만 평가를 끝내지 못했습니다.",
+      "noteTimeLimit": "평가가 제한 시간을 넘겼습니다.",
+      "noteReview": "저희 팀이 검토 후 이 평가를 중단했습니다. 관련 문의: {support}.",
+      "noteStaff": "저희 직원이 이 평가를 중단했습니다.",
+      "noteNotVerified": "{days}일 안에 도메인이 다시 확인되지 않았습니다.",
+      "noteNoPassphrase": "{days}일 안에 보고서 암호가 설정되지 않았습니다.",
+      "noteWrongAddress": "저희 스캐너의 트래픽이 이 평가에 할당된 주소에서 나가지 않아 안전 점검이 평가를 중단했습니다.",
+      "noteNoAddress": "저희 스캐너의 트래픽이 어느 주소에서 나갔는지 확인할 수 없어 안전 점검이 평가를 중단했습니다.",
+      "reportRemoved": "스캐너가 이 평가의 보고서를 이미 업로드한 상태였습니다. 이렇게 끝난 평가에는 보고서가 제공되지 않으므로 해당 파일은 삭제되었으며 열 수 없습니다.",
+      "queueAgain": "포털에서 새 평가를 대기열에 등록할 수 있습니다.",
+      "siteDown": "사이트가 다운되었거나 저희 스캐너를 차단했다면, 먼저 사이트에 다시 접속할 수 있을 때까지 기다려 주세요.",
+      "walletShows": "돌아온 크레딧의 유효 기간은 지갑에서 확인할 수 있습니다.",
+      "proofExpired": "{host}의 소유권 증명이 만료되었습니다.",
+      "proofInvalid": "{host}의 소유권 증명이 더 이상 유효하지 않습니다.",
+      "proofUnknown": "{host}에 대한 회원님의 관리 권한을 더 이상 확인할 수 없습니다.",
+      "verifyAgain": "{days}일 안에 도메인을 다시 확인하면 평가가 대기열 순서를 유지합니다. 기한이 지나면 평가가 취소되고{held, select, yes { 보류 금액이 해제되며} other {}} 비용은 청구되지 않습니다.",
+      "proofMissing": "평가를 시작하려고 할 때 {host}의 관리 권한을 증명하는 DNS 레코드, 파일 또는 메타 태그를 더 이상 찾을 수 없었습니다. 다시 추가하면 15분 안에 평가가 자동으로 대기열의 원래 자리로 돌아갑니다. {days}일 안에 증명이 복구되지 않으면 평가가 취소되고{held, select, yes { 보류 금액이 해제되며} other {}} 비용은 청구되지 않습니다.",
+      "privateAddress": "{host}이(가) 현재 사설 또는 예약된 주소를 가리키고 있습니다. 저희는 이런 주소를 테스트하지 않습니다. 다시 공개 주소를 가리키도록 하면 15분 안에 평가가 자동으로 대기열의 원래 자리로 돌아갑니다. {days}일이 지나도 여전히 사설 주소를 가리키면 평가가 취소되고{held, select, yes { 보류 금액이 해제되며} other {}} 비용은 청구되지 않습니다.",
+      "lookupFailed": "30분 동안 회원님이 여전히 {host}의 관리 권한을 가지고 있는지 확인하지 못했습니다. 조회가 계속 실패했기 때문입니다. 확인이 다시 가능해지면 평가가 자동으로 대기열의 원래 자리로 돌아갑니다. {days}일이 지나도 확인이 계속 실패하면 평가가 취소되고{held, select, yes { 보류 금액이 해제되며} other {}} 비용은 청구되지 않습니다.",
+      "provenBy": "{method, select, dns {DNS 레코드로} file {사이트의 파일로} meta {메타 태그로} email {역할 메일함으로} manual {서명된 승인서로} dev {로컬 개발 스위치로} other {알 수 없는 방법으로}} 증명되었습니다.",
+      "approved": "저희 직원이 서명자를 확인하고 {host}의 서명된 승인서를 승인했습니다. 이제 새 평가에서 이 도메인을 선택할 수 있습니다.",
+      "validUntil": "확인은 {until}까지 유효합니다.",
+      "runsResumed": "{resumed, plural, other {이 증명을 기다리던 평가 #건이 대기열로 돌아갔습니다.}}",
+      "withdrawn": "저희 직원이 {host}의 확인을 철회했습니다. 사유: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, other {이 도메인의 평가 #건이 취소되었습니다. 청구된 금액은 없으며, 보류되었던 금액은 잔액으로 돌아갔습니다.}}",
+      "runsStopping": "{stopping, plural, other {실행 중이던 평가 #건을 중단하고 있습니다. 청구되는 금액은 없으며, 보류된 금액은 중단이 끝나면 잔액으로 돌아갑니다.}}",
+      "newProof": "다시 확인하기 전에는 이 도메인의 새 평가를 시작할 수 없습니다. 도메인 페이지에서 다시 확인할 수 있습니다. DNS 레코드, 파일 또는 메타 태그로 게시할 값이 변경되었으며, 새 값은 도메인 페이지에 표시됩니다.",
+      "expired": "{host} 확인이 만료되었습니다. 확인은 90일 동안 유효합니다. 다시 확인하기 전에는 이 도메인의 새 평가를 시작할 수 없습니다.",
+      "runsWaiting": "{waiting, plural, other {이 도메인의 평가 #건이 대기열에 있습니다. 도메인을 다시 확인해야 시작됩니다.}}",
+      "expiring": "{host} 확인은 {until}까지 유효합니다. 이 날짜가 지나면 다시 확인하기 전에는 이 도메인의 새 평가를 시작할 수 없습니다. 오늘 바로 다시 확인할 수 있으며, 그러면 90일이 새로 적용됩니다.",
+      "checkNow": "DNS 레코드, 파일 또는 메타 태그가 그대로 있다면 ‘지금 확인’을 한 번 누르기만 하면 됩니다."
     }
   },
   "queue": {

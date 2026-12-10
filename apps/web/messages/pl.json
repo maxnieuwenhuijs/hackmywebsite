@@ -905,20 +905,15 @@
       "measured": {
         "none": "Zmierzone źródło: nie zmierzono.",
         "label": "Zmierzone źródło:",
-        "matches": "(zgodne z adresem przypisanym do tego testu).",
+        "confirmed": "Zmierzone źródło: potwierdzone.",
         "mismatch": "(to nie jest adres przypisany do tego testu, więc kontrola bezpieczeństwa zatrzymała test).",
         "unassigned": "(do tego testu nie przypisano adresu)."
       },
       "allowlist": {
-        "and": " i ",
-        "comma": ", ",
         "noneBefore": "Zakres adresów, z którego pochodzą nasze skany, zostanie opublikowany na",
         "noneLink": "stronie zgłoszeń nadużyć",
         "noneAfter": "przed rozpoczęciem pierwszego testu produkcyjnego. Do tego czasu nie ma czego dodawać do listy dozwolonych.",
-        "originRun": "Nasze skany dla tego testu pochodzą z ",
-        "origin": "Nasze skany pochodzą z ",
-        "allowlistRun": ". Dodaj {count, plural, one {ten zakres} few {te zakresy} many {te zakresy} other {te zakresy}} do listy dozwolonych w zaporze lub WAF.",
-        "allowlist": ". Dodaj {count, plural, one {ten zakres} few {te zakresy} many {te zakresy} other {te zakresy}} do listy dozwolonych w zaporze lub WAF przed dodaniem testu do kolejki, aby test nie został przerwany.",
+        "allow": "Dodaj {count, plural, one {ten adres} few {te adresy} many {te adresy} other {te adresy}} do listy dozwolonych w zaporze lub WAF.",
         "usesBefore": "Ten test używa ",
         "usesAfter": "."
       },
@@ -2172,6 +2167,30 @@
       "title": "Zwrot za czysty wynik nie został przyznany",
       "body": "Sprawdziliśmy czysty wynik Twojego testu i nie przyznaliśmy zwrotu {amount}. Napisz na {support}, a omówimy to razem."
     },
+    "walletCleanResult": {
+      "title": "Czysty wynik: zwrócono {credit}",
+      "body": "Test {host} zakończył się czystym wynikiem: pokrycie było pełne i nie potwierdzono niczego o wadze średniej lub wyższej. Zatrzymaliśmy {kept} i zwróciliśmy {credit} na Twoje saldo."
+    },
+    "walletCleanResultCheck": {
+      "title": "Zwrot za czysty wynik jest sprawdzany",
+      "body": "Test {host} zakończył się czystym wynikiem. Zwrot w kwocie {credit} przekracza 250 €, więc nasz zespół sprawdzi go przed dodaniem do salda. Otrzymasz wiadomość, gdy zapadnie decyzja, i nie musisz nic robić."
+    },
+    "walletCreditKept": {
+      "title": "Zwolnione środki pozostają ważne do {date}",
+      "body": "Z blokady dla Twojego testu {host} wróciło {amount}. 42-dniowy okres ważności tych środków minął lub prawie minął, więc pozostają one ważne jeszcze przez {days} dni, do {date}. Dodaj test do kolejki przed tym terminem, aby je wykorzystać."
+    },
+    "walletDisputeOpened": {
+      "title": "Otwarto spór dotyczący płatności kartą",
+      "body": "Twój bank otworzył spór dotyczący Twojego doładowania w kwocie {topup}.{took, select, yes { Do czasu decyzji banku zdjęliśmy z Twojego salda {taken} niewykorzystanych środków.} other {}} Jeśli ten spór to pomyłka, napisz na {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Zamknięto spór dotyczący płatności kartą",
+      "body": "Spór dotyczący Twojego doładowania w kwocie {topup} został zamknięty, a płatność pozostaje ważna.{back, select, yes { {restored} wróciło na Twoje saldo.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Zamknięto spór dotyczący płatności kartą",
+      "body": "Spór dotyczący Twojego doładowania w kwocie {topup} rozstrzygnięto na korzyść posiadacza karty, a Twój bank cofnął płatność. Środki zdjęte z Twojego salda w związku z tym sporem nie zostaną zwrócone."
+    },
     "walletAdjustmentAdded": {
       "title": "Wsparcie dodało {amount} do Twojego salda",
       "body": "Nasz zespół wsparcia dodał {amount} do Twojego salda. Można je wykorzystać przez 42 dni. Podany powód: {reason}{period, select, yes {.} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} zweryfikowana"
     },
+    "verificationApproved": {
+      "title": "Zatwierdzono podpisane upoważnienie dla {host}"
+    },
     "verificationRevoked": {
       "title": "Weryfikacja {host} została cofnięta"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "Ustaw hasło do raportu",
       "body": "Test {host} został zakończony. Ustaw hasło do raportu, a raport zostanie od razu zapieczętowany Twoim nowym kluczem."
+    },
+    "lines": {
+      "runStarted": "Rój testuje teraz {host}. Aktualizację postępu otrzymasz przy {at} budżetu.",
+      "scanSource": "Nasze skany w tym teście pochodzą {one, select, yes {z adresu {source}. Dodaj ten adres} other {z zakresu {source}. Dodaj ten zakres}} do listy dozwolonych w zaporze lub WAF.",
+      "runCancelled": "Test został anulowany.",
+      "runStopped": "Test został zatrzymany. Pobrano opłatę za pracę wykonaną przed zatrzymaniem: {charged}. Reszta blokady wróciła na Twoje saldo.",
+      "runInconclusive": "Test zakończył się bez użytecznego wyniku, więc nie ma raportu.",
+      "runFailed": "Test zakończył się, zanim raport mógł zostać zapieczętowany.",
+      "nothingCharged": "{held, select, yes {Nic nie zostało pobrane, a cała blokada wróciła na Twoje saldo.} other {Nic nie zostało pobrane.}}",
+      "noteTries": "Próbowaliśmy kilka razy, ale nie udało się dokończyć testu.",
+      "noteTimeLimit": "Test przekroczył limit czasu.",
+      "noteReview": "Nasz zespół zatrzymał ten test po przeglądzie. Pytania w tej sprawie: {support}.",
+      "noteStaff": "Nasz zespół zatrzymał ten test.",
+      "noteNotVerified": "Domena nie została ponownie zweryfikowana w ciągu {days} dni.",
+      "noteNoPassphrase": "W ciągu {days} dni nie ustawiono hasła do raportu.",
+      "noteWrongAddress": "Ruch naszego skanera nie wychodził z adresu przypisanego do tego testu, więc kontrola bezpieczeństwa zatrzymała test.",
+      "noteNoAddress": "Nie udało nam się potwierdzić, z jakiego adresu wychodził ruch naszego skanera, więc kontrola bezpieczeństwa zatrzymała test.",
+      "reportRemoved": "Skaner zdążył już przesłać raport z tego testu. Test, który kończy się w ten sposób, nie ma raportu, więc ten plik został usunięty i nie można go otworzyć.",
+      "queueAgain": "W portalu możesz dodać do kolejki nowy test.",
+      "siteDown": "Jeśli Twoja strona nie działała lub blokowała nasz skaner, najpierw poczekaj, aż znów będzie dostępna.",
+      "walletShows": "W portfelu zobaczysz, jak długo te środki pozostaną ważne.",
+      "proofExpired": "Dowód własności domeny {host} wygasł.",
+      "proofInvalid": "Dowód własności domeny {host} nie jest już ważny.",
+      "proofUnknown": "Nie mogliśmy już potwierdzić, że masz kontrolę nad domeną {host}.",
+      "verifyAgain": "Zweryfikuj domenę ponownie w ciągu {days} dni, a test zachowa swoje miejsce w kolejce. Po tym terminie test zostanie anulowany{held, select, yes {, blokada zostanie zwolniona} other {}} i nic nie zostanie pobrane.",
+      "proofMissing": "Gdy Twój test miał się rozpocząć, nie znaleźliśmy już rekordu DNS, pliku lub tagu meta, który dowodzi, że masz kontrolę nad domeną {host}. Przywróć go, a test w ciągu kwadransa sam wróci do kolejki na swoje dawne miejsce. Jeśli dowód nie pojawi się ponownie w ciągu {days} dni, test zostanie anulowany{held, select, yes {, blokada zostanie zwolniona} other {}} i nic nie zostanie pobrane.",
+      "privateAddress": "Domena {host} wskazuje teraz na adres prywatny lub zarezerwowany, a takich adresów nigdy nie testujemy. Skieruj ją ponownie na adres publiczny, a test w ciągu kwadransa sam wróci do kolejki na swoje dawne miejsce. Jeśli po {days} dniach domena nadal będzie wskazywać na adres prywatny, test zostanie anulowany{held, select, yes {, blokada zostanie zwolniona} other {}} i nic nie zostanie pobrane.",
+      "lookupFailed": "Przez pół godziny nie mogliśmy sprawdzić, czy nadal masz kontrolę nad domeną {host}: każda próba kończyła się błędem. Test sam wróci do kolejki na swoje dawne miejsce, gdy tylko sprawdzanie znów zadziała. Jeśli po {days} dniach sprawdzanie nadal nie będzie działać, test zostanie anulowany{held, select, yes {, blokada zostanie zwolniona} other {}} i nic nie zostanie pobrane.",
+      "provenBy": "Udowodniono przez {method, select, dns {rekord DNS} file {plik na stronie} meta {tag meta} email {skrzynkę funkcyjną} manual {podpisane upoważnienie} dev {lokalny przełącznik deweloperski} other {nieznaną metodę}}.",
+      "approved": "Nasz zespół potwierdził tożsamość podpisującego i zatwierdził podpisane upoważnienie dla {host}. Możesz teraz wybrać tę domenę do nowego testu.",
+      "validUntil": "Weryfikacja jest ważna do {until}.",
+      "runsResumed": "{resumed, plural, one {# test, który czekał na ten dowód, wrócił do kolejki.} few {# testy, które czekały na ten dowód, wróciły do kolejki.} many {# testów, które czekały na ten dowód, wróciło do kolejki.} other {# testu, które czekały na ten dowód, wróciło do kolejki.}}",
+      "withdrawn": "Nasz zespół wycofał weryfikację domeny {host}. Powód: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# test dla tej domeny został anulowany. Nie pobrano za niego żadnej opłaty, a zablokowane środki wróciły na Twoje saldo.} few {# testy dla tej domeny zostały anulowane. Nie pobrano za nie żadnej opłaty, a zablokowane środki wróciły na Twoje saldo.} many {# testów dla tej domeny zostało anulowanych. Nie pobrano za nie żadnej opłaty, a zablokowane środki wróciły na Twoje saldo.} other {# testu dla tej domeny zostało anulowane. Nie pobrano za nie żadnej opłaty, a zablokowane środki wróciły na Twoje saldo.}}",
+      "runsStopping": "{stopping, plural, one {# test, który był w toku, jest zatrzymywany. Nie pobierzemy za niego żadnej opłaty, a zablokowane środki wrócą na Twoje saldo po jego zatrzymaniu.} few {# testy, które były w toku, są zatrzymywane. Nie pobierzemy za nie żadnej opłaty, a zablokowane środki wrócą na Twoje saldo po ich zatrzymaniu.} many {# testów, które były w toku, jest zatrzymywanych. Nie pobierzemy za nie żadnej opłaty, a zablokowane środki wrócą na Twoje saldo po ich zatrzymaniu.} other {# testu, które były w toku, jest zatrzymywane. Nie pobierzemy za nie żadnej opłaty, a zablokowane środki wrócą na Twoje saldo po ich zatrzymaniu.}}",
+      "newProof": "Nowe testy dla tej domeny nie mogą wystartować, dopóki nie zweryfikujesz jej ponownie. Możesz to zrobić na stronie Domeny. Zmieniła się wartość do opublikowania w rekordzie DNS, pliku lub tagu meta: nową znajdziesz na tej stronie.",
+      "expired": "Weryfikacja domeny {host} wygasła: każda weryfikacja jest ważna 90 dni. Nowe testy dla tej domeny nie mogą wystartować, dopóki nie zweryfikujesz jej ponownie.",
+      "runsWaiting": "{waiting, plural, one {W kolejce masz # test dla tej domeny. Rozpocznie się dopiero wtedy, gdy ponownie zweryfikujesz domenę.} few {W kolejce masz # testy dla tej domeny. Rozpoczną się dopiero wtedy, gdy ponownie zweryfikujesz domenę.} many {W kolejce masz # testów dla tej domeny. Rozpoczną się dopiero wtedy, gdy ponownie zweryfikujesz domenę.} other {W kolejce masz # testu dla tej domeny. Rozpoczną się dopiero wtedy, gdy ponownie zweryfikujesz domenę.}}",
+      "expiring": "Weryfikacja domeny {host} jest ważna do {until}. Po tym dniu nowe testy dla tej domeny nie będą mogły wystartować, dopóki nie zweryfikujesz jej ponownie. Możesz to zrobić już dziś: daje to nowe 90 dni.",
+      "checkNow": "Jeśli Twój rekord DNS, plik lub tag meta nadal jest na miejscu, wystarczy jedno kliknięcie przycisku Sprawdź teraz."
     }
   },
   "queue": {

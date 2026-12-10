@@ -5,7 +5,18 @@ import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { disconnect, prisma } from "../support/db.mjs";
 import { waitForApp } from "../support/http.mjs";
-import { claimRun, closeRuns, drainQueue, mustQueue, runCustomer, seededWorker, textOf, waitFor } from "../support/runs.mjs";
+import {
+  claimRun,
+  closeRuns,
+  createWorker,
+  drainQueue,
+  mustQueue,
+  removeWorker,
+  runCustomer,
+  seededWorker,
+  textOf,
+  waitFor,
+} from "../support/runs.mjs";
 
 const worker = seededWorker();
 const created = [];
@@ -58,12 +69,53 @@ test("the customer is told which range to allowlist, and a documentation range i
   const real = await view(customer.client, `/assessments/${runId}`);
   assert.match(
     real.text,
-    /Our scans for this run originate from\s*198\.18\.7\.8\/29\s*\. Allowlist this range at your firewall or WAF\s*\.\s*This run uses\s*198\.18\.7\.10\s*\./,
+    /198\.18\.7\.8\/29\s+lan\s+This run uses\s*198\.18\.7\.10\s*\.\s+shield\s+Allowlist these addresses at your firewall or WAF\./,
   );
   assert.ok(!real.text.includes("nothing to allowlist"));
 
   await prisma.run.update({ where: { id: runId }, data: { egressIp: claim.egress.ip, egressRange: claim.egress.range } });
   assert.equal((await worker.complete(runId, { status: "FAILED", error: "allowlist fixture" })).status, 200);
+});
+
+test("an address of ours is shown by its name in DNS, with the number under it", async () => {
+  await drainQueue();
+  const pool = await prisma.egressPool.create({
+    data: { cidr: "198.18.7.20/32", region: "EU", provider: "runs-pages fixture", status: "ACTIVE", ptr: "scan01.e2e.test" },
+  });
+  const named = await createWorker({ egressIp: "198.18.7.20", egressRange: pool.cidr });
+  try {
+    const customer = await runCustomer({ prefix: "runs-named" });
+    const SOURCE = /dns\s+scan01\.e2e\.test\s+198\.18\.7\.20\s+shield\s+Allowlist this address at your firewall or WAF\./;
+    const form = await view(customer.client, "/assessments/new");
+    assert.match(form.text, SOURCE, "the order page");
+
+    const runId = await mustQueue(customer.client, { domainId: customer.domain.id });
+    created.push(runId);
+    const claim = await claimRun(named, runId);
+    assert.deepEqual(claim.egress, { ip: "198.18.7.20", range: "198.18.7.20/32", region: "EU" }, "the worker is told its address as before");
+
+    const started = await prisma.notification.findFirstOrThrow({ where: { userId: customer.user.id, kind: "started" } });
+    assert.match(
+      started.body,
+      / Our scans for this run originate from scan01\.e2e\.test \(198\.18\.7\.20\)\. Allowlist this address at your firewall or WAF\.$/,
+      "the start notice",
+    );
+
+    const before = await view(customer.client, `/assessments/${runId}`);
+    assert.match(before.text, SOURCE, "the run page");
+    assert.match(before.text, /schedule\s+Measured source: not measured\./);
+    // One address needs no "/32" behind it, and is not named a second time as the address of this run.
+    assert.ok(!before.text.includes("198.18.7.20/32"));
+    assert.ok(!before.text.includes("This run uses"));
+
+    assert.equal((await named.heartbeat(runId, { version: "runs-pages-1" })).status, 200);
+    const measured = await view(customer.client, `/assessments/${runId}`);
+    assert.match(measured.text, /check_circle\s+Measured source: confirmed\./);
+    assert.equal((await named.complete(runId, { status: "FAILED", error: "named source fixture" })).status, 200);
+  } finally {
+    await removeWorker(named);
+    await prisma.egressPool.delete({ where: { id: pool.id } });
+  }
 });
 
 test("the form and the notifications page promise only what the portal does", async () => {

@@ -26,21 +26,21 @@ export function isWorkerLive(worker: { status: string; lastSeenAt: Date | null }
 
 // ------------------------------------------------------------- source address
 
-type EgressPoolRow = { id: string; cidr: string; region: string | null; status: string };
+type EgressPoolRow = { id: string; cidr: string; region: string | null; status: string; ptr: string | null };
 
 /** The egress pools and the per-address states, read once for a whole decision. */
 export type EgressTables = { pools: EgressPoolRow[]; ipStatus: Map<string, string> };
 
 export async function egressTables(): Promise<EgressTables> {
   const [pools, states] = await Promise.all([
-    prisma.egressPool.findMany({ select: { id: true, cidr: true, region: true, status: true } }),
+    prisma.egressPool.findMany({ select: { id: true, cidr: true, region: true, status: true, ptr: true } }),
     prisma.egressIpState.findMany({ select: { ip: true, status: true } }),
   ]);
   return { pools, ipStatus: new Map(states.map((state) => [state.ip, state.status])) };
 }
 
 export type EgressVerdict =
-  | { ok: true; ip: string; range: string; region: string | null; poolId: string }
+  | { ok: true; ip: string; range: string; name: string | null; region: string | null; poolId: string }
   | { ok: false; reason: "egress_not_configured" | "egress_quarantined"; detail: "no-address" | "address-quarantined" | "no-pool" | "pool-quarantined"; status?: string };
 
 /**
@@ -57,7 +57,7 @@ export function egressVerdict(worker: { egressIp: string | null; egressRange: st
   const pool = tables.pools.find((item) => ipv4InCidr(ip, item.cidr)) ?? tables.pools.find((item) => item.cidr === worker.egressRange);
   if (!pool) return { ok: false, reason: "egress_not_configured", detail: "no-pool" };
   if (pool.status !== "ACTIVE") return { ok: false, reason: "egress_quarantined", detail: "pool-quarantined", status: pool.status };
-  return { ok: true, ip, range: pool.cidr, region: pool.region, poolId: pool.id };
+  return { ok: true, ip, range: pool.cidr, name: pool.ptr, region: pool.region, poolId: pool.id };
 }
 
 /**

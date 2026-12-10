@@ -905,20 +905,15 @@
       "measured": {
         "none": "Measured source: not measured.",
         "label": "Measured source:",
-        "matches": "(matches the address assigned to this run).",
+        "confirmed": "Measured source: confirmed.",
         "mismatch": "(not the address assigned to this run, so a safety check stopped the run).",
         "unassigned": "(no address was assigned to this run)."
       },
       "allowlist": {
-        "and": " and ",
-        "comma": ", ",
         "noneBefore": "The address range our scans come from is published on the",
         "noneLink": "abuse page",
         "noneAfter": "before the first production assessment starts. Until then there is nothing to allowlist.",
-        "originRun": "Our scans for this run originate from ",
-        "origin": "Our scans originate from ",
-        "allowlistRun": ". Allowlist {count, plural, one {this range} other {these ranges}} at your firewall or WAF.",
-        "allowlist": ". Allowlist {count, plural, one {this range} other {these ranges}} at your firewall or WAF before you queue, so the assessment is not cut short.",
+        "allow": "Allowlist {count, plural, one {this address} other {these addresses}} at your firewall or WAF.",
         "usesBefore": "This run uses ",
         "usesAfter": "."
       },
@@ -3496,6 +3491,30 @@
       "title": "Clean result credit not applied",
       "body": "We checked the clean result of your assessment and did not apply the credit of {amount}. Email {support} and we will go through it with you."
     },
+    "walletCleanResult": {
+      "title": "Clean result: {credit} credited back",
+      "body": "The assessment of {host} came back clean: coverage was complete and nothing of medium severity or higher was confirmed. We kept {kept} and credited {credit} back to your balance."
+    },
+    "walletCleanResultCheck": {
+      "title": "Clean result credit is being checked",
+      "body": "The assessment of {host} came back clean. The credit of {credit} is above €250, so our team checks it before it is added. You get a message when that is decided, and you do not need to do anything."
+    },
+    "walletCreditKept": {
+      "title": "Released credit stays valid until {date}",
+      "body": "{amount} came back from the hold for your assessment of {host}. The 42 days of that credit were over or nearly over, so it stays valid for {days} more days, until {date}. Queue an assessment before then to use it."
+    },
+    "walletDisputeOpened": {
+      "title": "Card dispute opened",
+      "body": "Your bank opened a dispute for your top-up of {topup}.{took, select, yes { {taken} of unused credit was taken off your balance until the bank decides.} other {}} If you did not mean to dispute this payment, email {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Card dispute closed",
+      "body": "The dispute for your top-up of {topup} was closed and the payment stands.{back, select, yes { {restored} is back in your balance.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Card dispute closed",
+      "body": "The dispute for your top-up of {topup} was decided for the cardholder and your bank reversed the payment. Credit that was taken off your balance for this dispute is not returned."
+    },
     "walletAdjustmentAdded": {
       "title": "Support added {amount} to your balance",
       "body": "Our support team added {amount} to your balance. It can be used for 42 days. The reason given: {reason}{period, select, yes {.} other {}}"
@@ -3577,6 +3596,9 @@
     "verificationVerified": {
       "title": "{host} verified"
     },
+    "verificationApproved": {
+      "title": "Signed authorization for {host} approved"
+    },
     "verificationRevoked": {
       "title": "Verification of {host} was withdrawn"
     },
@@ -3617,6 +3639,46 @@
     "reportKeyNeeded": {
       "title": "Set a report passphrase",
       "body": "The assessment for {host} is finished. Set a report passphrase and the report is sealed to your new key right away."
+    },
+    "lines": {
+      "runStarted": "The swarm is now working on {host}. You get a progress update at {at} of the budget.",
+      "scanSource": "Our scans for this run originate from {source}. Allowlist this {one, select, yes {address} other {range}} at your firewall or WAF.",
+      "runCancelled": "The run was cancelled.",
+      "runStopped": "The run was stopped. The work done before the stop was charged: {charged}. The rest of the hold is back on your balance.",
+      "runInconclusive": "The run ended without a usable result, so there is no report.",
+      "runFailed": "The run ended before a report could be sealed.",
+      "nothingCharged": "{held, select, yes {Nothing was charged and the full hold is back on your balance.} other {Nothing was charged.}}",
+      "noteTries": "We tried several times and could not finish it.",
+      "noteTimeLimit": "It ran past its time limit.",
+      "noteReview": "Our team stopped this run after a review. Questions about it: {support}.",
+      "noteStaff": "Our staff stopped this run.",
+      "noteNotVerified": "The domain was not verified again within {days} days.",
+      "noteNoPassphrase": "No report passphrase was set within {days} days.",
+      "noteWrongAddress": "Our scanner's traffic did not leave from the address assigned to this run, so a safety check stopped it.",
+      "noteNoAddress": "We could not confirm the address our scanner's traffic left from, so a safety check stopped it.",
+      "reportRemoved": "The scanner had already uploaded a report for this run. A run that ends this way has no report, so that file was removed and cannot be opened.",
+      "queueAgain": "You can queue a new assessment from the portal.",
+      "siteDown": "If your site was down or blocked our scanner, wait until it is reachable again first.",
+      "walletShows": "Your wallet shows how long that credit stays valid.",
+      "proofExpired": "The ownership proof for {host} has expired.",
+      "proofInvalid": "The ownership proof for {host} is no longer valid.",
+      "proofUnknown": "We could not confirm any more that you control {host}.",
+      "verifyAgain": "Verify the domain again within {days} days and the run keeps its place in the queue. After that it is cancelled{held, select, yes {, the hold is released} other {}} and nothing is charged.",
+      "proofMissing": "When your run was about to start, the DNS record, file or meta tag that proves you control {host} was not there any more. Put it back and the run returns to the queue by itself within a quarter of an hour, at its old place. If the proof is not back within {days} days, the run is cancelled{held, select, yes {, the hold is released} other {}} and nothing is charged.",
+      "privateAddress": "{host} now points at a private or reserved address, which we never test. Point it at a public address again and the run returns to the queue by itself within a quarter of an hour, at its old place. If it still points at a private address after {days} days, the run is cancelled{held, select, yes {, the hold is released} other {}} and nothing is charged.",
+      "lookupFailed": "For half an hour we could not check whether you still control {host}: the look-up kept failing. The run returns to the queue by itself, at its old place, as soon as the check works again. If the check still fails after {days} days, the run is cancelled{held, select, yes {, the hold is released} other {}} and nothing is charged.",
+      "provenBy": "Proven by {method, select, dns {a DNS record} file {a file on the site} meta {a meta tag} email {a role mailbox} manual {a signed authorization} dev {the local development switch} other {an unknown method}}.",
+      "approved": "Our staff confirmed the signer and approved the signed authorization for {host}. You can now choose this domain for a new assessment.",
+      "validUntil": "The verification is valid until {until}.",
+      "runsResumed": "{resumed, plural, one {# assessment that waited for this proof is back in the queue.} other {# assessments that waited for this proof are back in the queue.}}",
+      "withdrawn": "Our staff withdrew the verification of {host}. Reason: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# assessment for this domain was cancelled. Nothing was charged for it, and what was held for it is back on your balance.} other {# assessments for this domain were cancelled. Nothing was charged for them, and what was held for them is back on your balance.}}",
+      "runsStopping": "{stopping, plural, one {# assessment that was running is being stopped. Nothing is charged for it, and what is held for it returns to your balance when it has stopped.} other {# assessments that were running are being stopped. Nothing is charged for them, and what is held for them returns to your balance when they have stopped.}}",
+      "newProof": "New assessments for this domain cannot start until it is verified again. You can do that from the Domains page. The value to publish for a DNS record, a file or a meta tag has changed: the page shows the new one.",
+      "expired": "The verification of {host} has expired: a verification is valid for 90 days. New assessments for this domain cannot start until you verify it again.",
+      "runsWaiting": "{waiting, plural, one {You have # assessment queued for this domain. It starts only after you verify the domain again.} other {You have # assessments queued for this domain. They start only after you verify the domain again.}}",
+      "expiring": "The verification of {host} is valid until {until}. After that date new assessments for this domain cannot start until you verify it again. You can do that today: it adds a fresh 90 days.",
+      "checkNow": "If your DNS record, file or meta tag is still in place, one press on Check now is enough."
     }
   },
   "queue": {

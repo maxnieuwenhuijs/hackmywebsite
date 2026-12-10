@@ -905,20 +905,15 @@
       "measured": {
         "none": "实测来源：未测量。",
         "label": "实测来源：",
-        "matches": "（与分配给本次测试的地址一致）。",
+        "confirmed": "实测来源：已确认。",
         "mismatch": "（不是分配给本次测试的地址，因此安全检查已停止测试）。",
         "unassigned": "（本次测试未分配地址）。"
       },
       "allowlist": {
-        "and": "和",
-        "comma": "、",
         "noneBefore": "我们扫描所用的地址段会在首次正式评估开始之前公布在",
         "noneLink": "滥用举报页面",
         "noneAfter": "上。在此之前，无需加入白名单。",
-        "originRun": "本次测试的扫描来自 ",
-        "origin": "我们的扫描来自 ",
-        "allowlistRun": "。请在防火墙或 WAF 中将{count, plural, other {这些地址段}}加入白名单。",
-        "allowlist": "。请在加入队列之前，在防火墙或 WAF 中将{count, plural, other {这些地址段}}加入白名单，以免评估被中断。",
+        "allow": "请在防火墙或 WAF 中将{count, plural, other {此地址}}加入白名单。",
         "usesBefore": "本次测试使用 ",
         "usesAfter": "。"
       },
@@ -2172,6 +2167,30 @@
       "title": "未发放干净结果退款",
       "body": "我们检查了您评估的干净结果，未发放 {amount} 的退款。请发送邮件至 {support}，我们会与您一起查看。"
     },
+    "walletCleanResult": {
+      "title": "无问题结果：{credit} 已退回",
+      "body": "{host} 的测试结果为无问题：覆盖范围完整，且没有确认中危或以上的问题。我们收取了 {kept}，并将 {credit} 退回您的余额。"
+    },
+    "walletCleanResultCheck": {
+      "title": "无问题结果退款正在核查中",
+      "body": "{host} 的测试结果为无问题。{credit} 的退款超过 €250，因此需经我们团队核查后才会到账。决定后您会收到消息，您无需进行任何操作。"
+    },
+    "walletCreditKept": {
+      "title": "退回的额度有效期至 {date}",
+      "body": "为 {host} 的测试冻结的金额中，有 {amount} 已退回。该额度的 42 天有效期已过或即将结束，因此会再保留 {days} 天，有效期至 {date}。请在此之前排队一项测试以使用它。"
+    },
+    "walletDisputeOpened": {
+      "title": "银行卡争议已发起",
+      "body": "您的银行已就您 {topup} 的充值发起争议。{took, select, yes {在银行做出决定之前，{taken} 未使用额度已从您的余额中暂时扣除。} other {}}如果您无意对这笔付款提出争议，请发送邮件至 {support}。"
+    },
+    "walletDisputeWon": {
+      "title": "银行卡争议已结束",
+      "body": "您 {topup} 充值的争议已结束，付款维持有效。{back, select, yes {{restored} 已退回您的余额。} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "银行卡争议已结束",
+      "body": "您 {topup} 充值的争议以持卡人胜诉告终，您的银行已撤销这笔付款。因该争议从您余额中扣除的额度不会退回。"
+    },
     "walletAdjustmentAdded": {
       "title": "支持团队向您的余额添加了 {amount}",
       "body": "我们的支持团队向您的余额添加了 {amount}，可使用 42 天。给出的原因：{reason}{period, select, yes {。} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} 已验证"
     },
+    "verificationApproved": {
+      "title": "{host} 的签署授权书已批准"
+    },
     "verificationRevoked": {
       "title": "{host} 的验证已撤销"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "设置报告密码短语",
       "body": "对 {host} 的评估已完成。设置报告密码短语后，报告会立即用您的新密钥封存。"
+    },
+    "lines": {
+      "runStarted": "智能体团队正在测试 {host}。预算用到 {at} 时，您会收到进度更新。",
+      "scanSource": "本次测试的扫描来自 {source}。请在防火墙或 WAF 中将此{one, select, yes {地址} other {地址段}}加入白名单。",
+      "runCancelled": "测试已取消。",
+      "runStopped": "测试已停止。已对停止前完成的工作收费 {charged}，其余冻结金额已退回您的余额。",
+      "runInconclusive": "测试结束时未产生可用结果，因此没有报告。",
+      "runFailed": "测试在报告封存前结束。",
+      "nothingCharged": "{held, select, yes {未收取任何费用，全部冻结金额已退回您的余额。} other {未收取任何费用。}}",
+      "noteTries": "我们尝试了多次，但未能完成测试。",
+      "noteTimeLimit": "测试超出了时间限制。",
+      "noteReview": "我们的团队审核后停止了此测试。如有疑问，请联系：{support}。",
+      "noteStaff": "我们的工作人员停止了此测试。",
+      "noteNotVerified": "域名未在 {days} 天内重新验证。",
+      "noteNoPassphrase": "未在 {days} 天内设置报告密码短语。",
+      "noteWrongAddress": "我们扫描器的流量不是从分配给本次测试的地址发出的，因此安全检查停止了测试。",
+      "noteNoAddress": "我们无法确认扫描器的流量是从哪个地址发出的，因此安全检查停止了测试。",
+      "reportRemoved": "扫描器当时已上传了此测试的报告。以这种方式结束的测试不提供报告，因此该文件已删除，无法打开。",
+      "queueAgain": "您可以在门户中将一项新的测试加入队列。",
+      "siteDown": "如果您的网站当时无法访问或拦截了我们的扫描器，请先等网站恢复正常访问。",
+      "walletShows": "退回额度的有效期可在钱包中查看。",
+      "proofExpired": "{host} 的所有权证明已过期。",
+      "proofInvalid": "{host} 的所有权证明已失效。",
+      "proofUnknown": "我们无法再确认您对 {host} 的控制权。",
+      "verifyAgain": "请在 {days} 天内重新验证域名，测试会保留其在队列中的位置。逾期后，测试将被取消，{held, select, yes {冻结金额随之释放，} other {}}且不收取任何费用。",
+      "proofMissing": "测试即将开始时，用于证明您控制 {host} 的 DNS 记录、文件或 meta 标签已不存在。请将其恢复，测试会在 15 分钟内自动回到队列中原来的位置。如果 {days} 天内未恢复证明，测试将被取消，{held, select, yes {冻结金额随之释放，} other {}}且不收取任何费用。",
+      "privateAddress": "{host} 现在指向私有或保留地址，我们从不测试这类地址。请将其重新指向公网地址，测试会在 15 分钟内自动回到队列中原来的位置。如果 {days} 天后仍指向私有地址，测试将被取消，{held, select, yes {冻结金额随之释放，} other {}}且不收取任何费用。",
+      "lookupFailed": "半小时以来，我们一直无法确认您是否仍控制 {host}：查询持续失败。检查恢复正常后，测试会自动回到队列中原来的位置。如果 {days} 天后检查仍然失败，测试将被取消，{held, select, yes {冻结金额随之释放，} other {}}且不收取任何费用。",
+      "provenBy": "已通过{method, select, dns { DNS 记录} file {网站上的文件} meta { meta 标签} email {角色邮箱} manual {签署的授权书} dev {本地开发开关} other {未知方式}}证明。",
+      "approved": "我们的工作人员已确认签署人，并批准了 {host} 的签署授权书。您现在可以选择此域名进行新的测试。",
+      "validUntil": "验证有效期至 {until}。",
+      "runsResumed": "{resumed, plural, other {# 项等待此证明的测试已回到队列。}}",
+      "withdrawn": "我们的工作人员撤销了 {host} 的验证。原因：{reason}{period, select, yes {。} other {}}",
+      "runsCancelled": "{ended, plural, other {此域名的 # 项测试已被取消。未收取任何费用，为其冻结的金额已退回您的余额。}}",
+      "runsStopping": "{stopping, plural, other {# 项运行中的测试正在停止。不收取任何费用，停止后为其冻结的金额将退回您的余额。}}",
+      "newProof": "在重新验证之前，无法为此域名开始新的测试。您可以在“域名”页面进行验证。需要在 DNS 记录、文件或 meta 标签中发布的值已更改：该页面会显示新的值。",
+      "expired": "{host} 的验证已过期：验证有效期为 90 天。在您重新验证之前，无法为此域名开始新的测试。",
+      "runsWaiting": "{waiting, plural, other {此域名有 # 项测试正在排队，您重新验证域名后才会开始。}}",
+      "expiring": "{host} 的验证有效期至 {until}。此后，在您重新验证之前，无法为此域名开始新的测试。您今天就可以重新验证，有效期将重新计算 90 天。",
+      "checkNow": "如果您的 DNS 记录、文件或 meta 标签仍在原处，只需点击一次“立即检查”即可。"
     }
   },
   "queue": {

@@ -905,20 +905,15 @@
       "measured": {
         "none": "Nameraný zdroj: nenameraný.",
         "label": "Nameraný zdroj:",
-        "matches": "(zhoduje sa s adresou pridelenou tomuto testu).",
+        "confirmed": "Nameraný zdroj: potvrdený.",
         "mismatch": "(nie je to adresa pridelená tomuto testu, preto bezpečnostná kontrola test zastavila).",
         "unassigned": "(tomuto testu nebola pridelená žiadna adresa)."
       },
       "allowlist": {
-        "and": " a ",
-        "comma": ", ",
         "noneBefore": "Rozsah adries, z ktorého prichádzajú naše skeny, zverejníme na",
         "noneLink": "stránke hlásenia zneužitia",
         "noneAfter": "pred spustením prvého ostrého testu. Dovtedy nie je čo povoliť.",
-        "originRun": "Naše skeny pre tento test prichádzajú z ",
-        "origin": "Naše skeny prichádzajú z ",
-        "allowlistRun": ". Povoľte {count, plural, one {tento rozsah} few {tieto rozsahy} many {tieto rozsahy} other {tieto rozsahy}} vo firewalle alebo WAF.",
-        "allowlist": ". Povoľte {count, plural, one {tento rozsah} few {tieto rozsahy} many {tieto rozsahy} other {tieto rozsahy}} vo firewalle alebo WAF ešte pred zaradením do poradia, aby sa test predčasne neprerušil.",
+        "allow": "Povoľte {count, plural, one {túto adresu} few {tieto adresy} many {tieto adresy} other {tieto adresy}} vo firewalle alebo WAF.",
         "usesBefore": "Tento test používa ",
         "usesAfter": "."
       },
@@ -2172,6 +2167,30 @@
       "title": "Kredit za čistý výsledok nebol uplatnený",
       "body": "Skontrolovali sme čistý výsledok vášho testu a kredit {amount} sme neuplatnili. Napíšte na {support} a prejdeme to spolu."
     },
+    "walletCleanResult": {
+      "title": "Čistý výsledok: vrátili sme vám {credit}",
+      "body": "Test pre {host} skončil čistým výsledkom: pokrytie bolo úplné a nič strednej alebo vyššej závažnosti nebolo potvrdené. Ponechali sme si {kept} a na váš zostatok sme vrátili {credit}."
+    },
+    "walletCleanResultCheck": {
+      "title": "Kredit za čistý výsledok sa kontroluje",
+      "body": "Test pre {host} skončil čistým výsledkom. Kredit {credit} je vyšší ako 250 €, preto ho náš tím pred pridaním skontroluje. Keď sa rozhodne, dostanete správu a nemusíte nič robiť."
+    },
+    "walletCreditKept": {
+      "title": "Uvoľnený kredit platí do {date}",
+      "body": "Z blokácie vášho testu pre {host} sa vrátilo {amount}. Lehota 42 dní pre tento kredit už uplynula alebo takmer uplynula, preto kredit platí ešte {days} dní, do {date}. Ak ho chcete využiť, zaraďte do poradia test ešte predtým."
+    },
+    "walletDisputeOpened": {
+      "title": "Reklamácia platby kartou otvorená",
+      "body": "Vaša banka otvorila reklamáciu vášho dobitia vo výške {topup}.{took, select, yes { Do rozhodnutia banky sme z vášho zostatku odobrali {taken} nevyužitého kreditu.} other {}} Ak ste túto platbu nechceli reklamovať, napíšte na {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Reklamácia platby kartou uzavretá",
+      "body": "Reklamácia vášho dobitia vo výške {topup} bola uzavretá a platba zostáva v platnosti.{back, select, yes { {restored} je späť na vašom zostatku.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Reklamácia platby kartou uzavretá",
+      "body": "O reklamácii vášho dobitia vo výške {topup} sa rozhodlo v prospech držiteľa karty a vaša banka platbu stornovala. Kredit, ktorý bol pre túto reklamáciu odobratý z vášho zostatku, sa nevracia."
+    },
     "walletAdjustmentAdded": {
       "title": "Podpora pridala {amount} k vášmu zostatku",
       "body": "Náš tím podpory pridal {amount} k vášmu zostatku. Môžete ho využiť 42 dní. Uvedený dôvod: {reason}{period, select, yes {.} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} je overený"
     },
+    "verificationApproved": {
+      "title": "Podpísané oprávnenie pre {host} schválené"
+    },
     "verificationRevoked": {
       "title": "Overenie {host} bolo odvolané"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "Nastavte heslo k správam",
       "body": "Test pre {host} je dokončený. Nastavte heslo k správam a správa sa hneď zapečatí vaším novým kľúčom."
+    },
+    "lines": {
+      "runStarted": "Roj teraz testuje {host}. Priebežnú správu dostanete pri {at} rozpočtu.",
+      "scanSource": "Naše skeny pre tento test prichádzajú {one, select, yes {z adresy {source}. Povoľte túto adresu} other {z rozsahu {source}. Povoľte tento rozsah}} vo svojom firewalle alebo WAF.",
+      "runCancelled": "Test bol zrušený.",
+      "runStopped": "Test bol zastavený. Práca vykonaná pred zastavením bola účtovaná: {charged}. Zvyšok blokácie je späť na vašom zostatku.",
+      "runInconclusive": "Test skončil bez použiteľného výsledku, takže k nemu nie je žiadna správa.",
+      "runFailed": "Test skončil skôr, než sa dala zapečatiť správa.",
+      "nothingCharged": "{held, select, yes {Nič sa nestrhlo a celá blokácia je späť na vašom zostatku.} other {Nič sa nestrhlo.}}",
+      "noteTries": "Skúsili sme to niekoľkokrát, ale test sa nepodarilo dokončiť.",
+      "noteTimeLimit": "Test prekročil časový limit.",
+      "noteReview": "Náš tím tento test po kontrole zastavil. Otázky k tomu: {support}.",
+      "noteStaff": "Náš tím tento test zastavil.",
+      "noteNotVerified": "Doména nebola do {days} dní znova overená.",
+      "noteNoPassphrase": "Do {days} dní nebolo nastavené heslo k správam.",
+      "noteWrongAddress": "Prevádzka nášho skenera neodchádzala z adresy pridelenej tomuto testu, preto bezpečnostná kontrola test zastavila.",
+      "noteNoAddress": "Nepodarilo sa nám potvrdiť, z akej adresy prevádzka nášho skenera odchádzala, preto bezpečnostná kontrola test zastavila.",
+      "reportRemoved": "Skener už stihol nahrať správu k tomuto testu. Test, ktorý skončí takto, nemá žiadnu správu, preto bol súbor odstránený a nedá sa otvoriť.",
+      "queueAgain": "V portáli môžete zaradiť do poradia nový test.",
+      "siteDown": "Ak váš web nefungoval alebo blokoval náš skener, najprv počkajte, kým bude znova dostupný.",
+      "walletShows": "V peňaženke uvidíte, ako dlho tento kredit platí.",
+      "proofExpired": "Platnosť dôkazu vlastníctva domény {host} vypršala.",
+      "proofInvalid": "Dôkaz vlastníctva domény {host} už nie je platný.",
+      "proofUnknown": "Už sme nemohli potvrdiť, že máte doménu {host} pod kontrolou.",
+      "verifyAgain": "Overte doménu znova do {days} dní a test si ponechá svoje miesto v poradí. Po uplynutí tejto lehoty sa test zruší{held, select, yes {, blokácia sa uvoľní} other {}} a nič sa nestrhne.",
+      "proofMissing": "Keď sa mal váš test spustiť, nenašli sme už dôkaz, že máte doménu {host} pod kontrolou: DNS záznam, súbor alebo meta značku. Obnovte ho a test sa do štvrťhodiny sám vráti do poradia na svoje pôvodné miesto. Ak sa dôkaz do {days} dní znova neobjaví, test sa zruší{held, select, yes {, blokácia sa uvoľní} other {}} a nič sa nestrhne.",
+      "privateAddress": "Doména {host} teraz smeruje na súkromnú alebo rezervovanú adresu a také adresy nikdy netestujeme. Nasmerujte ju znova na verejnú adresu a test sa do štvrťhodiny sám vráti do poradia na svoje pôvodné miesto. Ak bude po {days} dňoch stále smerovať na súkromnú adresu, test sa zruší{held, select, yes {, blokácia sa uvoľní} other {}} a nič sa nestrhne.",
+      "lookupFailed": "Pol hodiny sme nemohli overiť, či máte doménu {host} stále pod kontrolou: každý pokus skončil chybou. Hneď ako bude overenie znova fungovať, test sa sám vráti do poradia na svoje pôvodné miesto. Ak overenie nebude fungovať ani po {days} dňoch, test sa zruší{held, select, yes {, blokácia sa uvoľní} other {}} a nič sa nestrhne.",
+      "provenBy": "Preukázané {method, select, dns {DNS záznamom} file {súborom na webe} meta {meta značkou} email {rolovou schránkou} manual {podpísaným oprávnením} dev {lokálnym vývojárskym prepínačom} other {neznámym spôsobom}}.",
+      "approved": "Náš tím overil podpisujúceho a schválil podpísané oprávnenie pre {host}. Túto doménu si teraz môžete vybrať na nový test.",
+      "validUntil": "Overenie platí do {until}.",
+      "runsResumed": "{resumed, plural, one {# test, ktorý čakal na tento dôkaz, je späť v poradí.} few {# testy, ktoré čakali na tento dôkaz, sú späť v poradí.} many {# testu, ktoré čakali na tento dôkaz, je späť v poradí.} other {# testov, ktoré čakali na tento dôkaz, je späť v poradí.}}",
+      "withdrawn": "Náš tím odvolal overenie domény {host}. Dôvod: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# test pre túto doménu bol zrušený. Nič sa zaň nestrhlo a to, čo bolo preň zablokované, je späť na vašom zostatku.} few {# testy pre túto doménu boli zrušené. Nič sa za ne nestrhlo a to, čo bolo pre ne zablokované, je späť na vašom zostatku.} many {# testu pre túto doménu bolo zrušených. Nič sa za ne nestrhlo a to, čo bolo pre ne zablokované, je späť na vašom zostatku.} other {# testov pre túto doménu bolo zrušených. Nič sa za ne nestrhlo a to, čo bolo pre ne zablokované, je späť na vašom zostatku.}}",
+      "runsStopping": "{stopping, plural, one {# prebiehajúci test sa zastavuje. Nič sa zaň nestrhne a to, čo je preň zablokované, sa po jeho zastavení vráti na váš zostatok.} few {# prebiehajúce testy sa zastavujú. Nič sa za ne nestrhne a to, čo je pre ne zablokované, sa po ich zastavení vráti na váš zostatok.} many {# prebiehajúceho testu sa zastavuje. Nič sa za ne nestrhne a to, čo je pre ne zablokované, sa po ich zastavení vráti na váš zostatok.} other {# prebiehajúcich testov sa zastavuje. Nič sa za ne nestrhne a to, čo je pre ne zablokované, sa po ich zastavení vráti na váš zostatok.}}",
+      "newProof": "Nové testy pre túto doménu sa nemôžu spustiť, kým ju znova neoveríte. Môžete to urobiť na stránke Domény. Hodnota, ktorú treba zverejniť v DNS zázname, súbore alebo meta značke, sa zmenila: novú nájdete na tejto stránke.",
+      "expired": "Platnosť overenia domény {host} vypršala: každé overenie platí 90 dní. Nové testy pre túto doménu sa nemôžu spustiť, kým ju znova neoveríte.",
+      "runsWaiting": "{waiting, plural, one {V poradí máte # test pre túto doménu. Spustí sa, až keď doménu znova overíte.} few {V poradí máte # testy pre túto doménu. Spustia sa, až keď doménu znova overíte.} many {V poradí máte # testu pre túto doménu. Spustia sa, až keď doménu znova overíte.} other {V poradí máte # testov pre túto doménu. Spustia sa, až keď doménu znova overíte.}}",
+      "expiring": "Overenie domény {host} platí do {until}. Po tomto dátume sa nové testy pre túto doménu nebudú môcť spustiť, kým ju znova neoveríte. Môžete to urobiť už dnes: získate tým nových 90 dní.",
+      "checkNow": "Ak je váš DNS záznam, súbor alebo meta značka stále na mieste, stačí raz kliknúť na tlačidlo Skontrolovať teraz."
     }
   },
   "queue": {

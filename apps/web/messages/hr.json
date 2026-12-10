@@ -905,20 +905,15 @@
       "measured": {
         "none": "Izmjereni izvor: nije izmjereno.",
         "label": "Izmjereni izvor:",
-        "matches": "(podudara se s adresom dodijeljenom ovom testu).",
+        "confirmed": "Izmjereni izvor: potvrđeno.",
         "mismatch": "(nije adresa dodijeljena ovom testu, pa je sigurnosna provjera zaustavila test).",
         "unassigned": "(ovom testu nije dodijeljena adresa)."
       },
       "allowlist": {
-        "and": " i ",
-        "comma": ", ",
         "noneBefore": "Raspon adresa s kojeg dolaze naša skeniranja objavljuje se na",
         "noneLink": "stranici za prijavu zlouporabe",
         "noneAfter": "prije početka prve produkcijske procjene. Do tada nema ničega što treba dopustiti.",
-        "originRun": "Naša skeniranja za ovaj test dolaze s ",
-        "origin": "Naša skeniranja dolaze s ",
-        "allowlistRun": ". Dopustite {count, plural, one {ovaj raspon} few {ove raspone} other {ove raspone}} u svom vatrozidu ili WAF-u.",
-        "allowlist": ". Dopustite {count, plural, one {ovaj raspon} few {ove raspone} other {ove raspone}} u svom vatrozidu ili WAF-u prije nego što stavite test u red, kako se procjena ne bi prekinula.",
+        "allow": "Dopustite {count, plural, one {ovu adresu} few {ove adrese} other {ove adrese}} u svom vatrozidu ili WAF-u.",
         "usesBefore": "Ovaj test koristi ",
         "usesAfter": "."
       },
@@ -2172,6 +2167,30 @@
       "title": "Kredit za čisti rezultat nije primijenjen",
       "body": "Provjerili smo čisti rezultat vaše procjene i nismo primijenili kredit od {amount}. Pišite na {support} i proći ćemo to s vama."
     },
+    "walletCleanResult": {
+      "title": "Čisti rezultat: vraćeno {credit}",
+      "body": "Test za {host} završio je čistim rezultatom: pokrivenost je bila potpuna i ništa srednje ili više ozbiljnosti nije potvrđeno. Zadržali smo {kept}, a na vaš saldo vratili {credit}."
+    },
+    "walletCleanResultCheck": {
+      "title": "Kredit za čisti rezultat se provjerava",
+      "body": "Test za {host} završio je čistim rezultatom. Kredit od {credit} veći je od 250 €, pa ga naš tim provjerava prije nego što se doda. Kada se odluči, dobit ćete poruku i ne morate ništa poduzimati."
+    },
+    "walletCreditKept": {
+      "title": "Oslobođeni kredit vrijedi do {date}",
+      "body": "Iz rezervacije za vaš test domene {host} vraćeno je {amount}. Rok od 42 dana za taj kredit istekao je ili gotovo istekao, pa kredit vrijedi još {days} dana, do {date}. Stavite test u red prije toga kako biste ga iskoristili."
+    },
+    "walletDisputeOpened": {
+      "title": "Osporavanje kartične transakcije pokrenuto",
+      "body": "Vaša banka pokrenula je osporavanje vaše uplate od {topup}.{took, select, yes { Do odluke banke s vašeg salda uklonjeno je {taken} neiskorištenog kredita.} other {}} Ako niste namjeravali osporiti ovu uplatu, pišite na {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Osporavanje kartične transakcije zaključeno",
+      "body": "Osporavanje vaše uplate od {topup} je zaključeno i uplata ostaje valjana.{back, select, yes { {restored} vraćeno je na vaš saldo.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Osporavanje kartične transakcije zaključeno",
+      "body": "Osporavanje vaše uplate od {topup} riješeno je u korist vlasnika kartice i vaša je banka poništila uplatu. Kredit koji je zbog tog osporavanja uklonjen s vašeg salda ne vraća se."
+    },
     "walletAdjustmentAdded": {
       "title": "Podrška je dodala {amount} na vaš saldo",
       "body": "Naš tim podrške dodao je {amount} na vaš saldo. Može se koristiti 42 dana. Navedeni razlog: {reason}{period, select, yes {.} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} potvrđena"
     },
+    "verificationApproved": {
+      "title": "Potpisano ovlaštenje za {host} odobreno"
+    },
     "verificationRevoked": {
       "title": "Potvrda za {host} je povučena"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "Postavite lozinku izvješća",
       "body": "Procjena za {host} je završena. Postavite lozinku izvješća i izvješće će odmah biti zapečaćeno vašim novim ključem."
+    },
+    "lines": {
+      "runStarted": "Roj sada testira {host}. Obavijest o napretku dobivate pri {at} proračuna.",
+      "scanSource": "Naša skeniranja za ovaj test dolaze {one, select, yes {s adrese {source}. Dopustite ovu adresu} other {iz raspona {source}. Dopustite ovaj raspon}} u svom vatrozidu ili WAF-u.",
+      "runCancelled": "Test je otkazan.",
+      "runStopped": "Test je zaustavljen. Rad obavljen prije zaustavljanja je naplaćen: {charged}. Ostatak rezervacije vraćen je na vaš saldo.",
+      "runInconclusive": "Test je završio bez upotrebljivog rezultata, pa nema izvješća.",
+      "runFailed": "Test je završio prije nego što se izvješće moglo zapečatiti.",
+      "nothingCharged": "{held, select, yes {Ništa nije naplaćeno, a cijela rezervacija vraćena je na vaš saldo.} other {Ništa nije naplaćeno.}}",
+      "noteTries": "Pokušali smo nekoliko puta, ali test nismo uspjeli dovršiti.",
+      "noteTimeLimit": "Test je prekoračio vremensko ograničenje.",
+      "noteReview": "Naš tim zaustavio je ovaj test nakon pregleda. Pitanja o tome: {support}.",
+      "noteStaff": "Naše osoblje zaustavilo je ovaj test.",
+      "noteNotVerified": "Domena nije ponovno potvrđena u roku od {days} dana.",
+      "noteNoPassphrase": "Lozinka izvješća nije postavljena u roku od {days} dana.",
+      "noteWrongAddress": "Promet našeg skenera nije dolazio s adrese dodijeljene ovom testu, pa je sigurnosna provjera zaustavila test.",
+      "noteNoAddress": "Nismo mogli potvrditi s koje je adrese dolazio promet našeg skenera, pa je sigurnosna provjera zaustavila test.",
+      "reportRemoved": "Skener je već prenio izvješće za ovaj test. Test koji ovako završi nema izvješće, pa je ta datoteka uklonjena i ne može se otvoriti.",
+      "queueAgain": "Na portalu možete staviti novi test u red.",
+      "siteDown": "Ako vaša stranica nije radila ili je blokirala naš skener, najprije pričekajte da opet bude dostupna.",
+      "walletShows": "U novčaniku možete vidjeti koliko dugo taj kredit vrijedi.",
+      "proofExpired": "Dokaz vlasništva nad domenom {host} je istekao.",
+      "proofInvalid": "Dokaz vlasništva nad domenom {host} više nije valjan.",
+      "proofUnknown": "Više nismo mogli potvrditi da kontrolirate domenu {host}.",
+      "verifyAgain": "Ponovno potvrdite domenu u roku od {days} dana kako bi test zadržao svoje mjesto u redu. Nakon tog roka test se otkazuje{held, select, yes {, rezervacija se oslobađa} other {}} i ništa se ne naplaćuje.",
+      "proofMissing": "Kada je vaš test trebao započeti, nismo više mogli pronaći dokaz da kontrolirate domenu {host}: DNS zapis, datoteku ili meta oznaku. Vratite ga i test se u roku od četvrt sata sam vraća na svoje staro mjesto u redu. Ako dokaz ne bude vraćen u roku od {days} dana, test se otkazuje{held, select, yes {, rezervacija se oslobađa} other {}} i ništa se ne naplaćuje.",
+      "privateAddress": "Domena {host} sada upućuje na privatnu ili rezerviranu adresu, a takve adrese nikada ne testiramo. Ponovno je usmjerite na javnu adresu i test se u roku od četvrt sata sam vraća na svoje staro mjesto u redu. Ako i nakon {days} dana upućuje na privatnu adresu, test se otkazuje{held, select, yes {, rezervacija se oslobađa} other {}} i ništa se ne naplaćuje.",
+      "lookupFailed": "Pola sata nismo mogli provjeriti kontrolirate li još uvijek domenu {host}: nijedan pokušaj nije uspio. Čim provjera ponovno proradi, test se sam vraća na svoje staro mjesto u redu. Ako provjera ni nakon {days} dana ne radi, test se otkazuje{held, select, yes {, rezervacija se oslobađa} other {}} i ništa se ne naplaćuje.",
+      "provenBy": "Dokazano {method, select, dns {DNS zapisom} file {datotekom na stranici} meta {meta oznakom} email {službenim poštanskim sandučićem} manual {potpisanim ovlaštenjem} dev {prekidačem za lokalni razvoj} other {nepoznatom metodom}}.",
+      "approved": "Naše osoblje potvrdilo je potpisnika i odobrilo potpisano ovlaštenje za {host}. Ovu domenu sada možete odabrati za novi test.",
+      "validUntil": "Potvrda vrijedi do {until}",
+      "runsResumed": "{resumed, plural, one {# test koji je čekao ovaj dokaz vraćen je u red.} few {# testa koja su čekala ovaj dokaz vraćena su u red.} other {# testova koji su čekali ovaj dokaz vraćeno je u red.}}",
+      "withdrawn": "Naše osoblje povuklo je potvrdu za {host}. Razlog: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# test za ovu domenu je otkazan. Za njega ništa nije naplaćeno, a ono što je za njega bilo rezervirano vraćeno je na vaš saldo.} few {# testa za ovu domenu su otkazana. Za njih ništa nije naplaćeno, a ono što je za njih bilo rezervirano vraćeno je na vaš saldo.} other {# testova za ovu domenu je otkazano. Za njih ništa nije naplaćeno, a ono što je za njih bilo rezervirano vraćeno je na vaš saldo.}}",
+      "runsStopping": "{stopping, plural, one {# test koji je bio u tijeku zaustavlja se. Za njega se ništa ne naplaćuje, a ono što je za njega rezervirano vraća se na vaš saldo kada se test zaustavi.} few {# testa koja su bila u tijeku zaustavljaju se. Za njih se ništa ne naplaćuje, a ono što je za njih rezervirano vraća se na vaš saldo kada se testovi zaustave.} other {# testova koji su bili u tijeku zaustavlja se. Za njih se ništa ne naplaćuje, a ono što je za njih rezervirano vraća se na vaš saldo kada se testovi zaustave.}}",
+      "newProof": "Novi testovi za ovu domenu ne mogu započeti dok je ponovno ne potvrdite. To možete učiniti na stranici Domene. Promijenila se vrijednost koju treba objaviti u DNS zapisu, datoteci ili meta oznaci: novu ćete naći na toj stranici.",
+      "expired": "Potvrda za {host} je istekla: svaka potvrda vrijedi 90 dana. Novi testovi za ovu domenu ne mogu započeti dok je ponovno ne potvrdite.",
+      "runsWaiting": "{waiting, plural, one {U redu čekanja imate # test za ovu domenu. Započet će tek kada ponovno potvrdite domenu.} few {U redu čekanja imate # testa za ovu domenu. Započet će tek kada ponovno potvrdite domenu.} other {U redu čekanja imate # testova za ovu domenu. Započet će tek kada ponovno potvrdite domenu.}}",
+      "expiring": "Potvrda za {host} vrijedi do {until} Nakon tog datuma novi testovi za ovu domenu ne mogu započeti dok je ponovno ne potvrdite. To možete učiniti već danas: time dobivate novih 90 dana.",
+      "checkNow": "Ako je vaš DNS zapis, datoteka ili meta oznaka još na mjestu, dovoljan je jedan klik na gumb Provjeri sada."
     }
   },
   "queue": {

@@ -148,11 +148,11 @@ test("a matching address passes: the portal stores what it measured, and the run
   assert.equal(run.status, "RUNNING");
 
   const text = await runPageText(customer.client, runId);
-  assert.ok(text.includes(`Measured source: ${ASSIGNED} (matches the address assigned to this run).`), "the customer sees the measured address and that it matches");
+  assert.ok(text.includes("Measured source: confirmed."), "the customer sees that the measured address is the one assigned");
 
   assert.equal((await worker.complete(runId, { status: "FAILED", error: "egress match test" })).status, 200);
   const afterwards = await runPageText(customer.client, runId);
-  assert.ok(afterwards.includes(`Measured source: ${ASSIGNED} (matches the address assigned to this run).`), "the measurement stays with the run when it has ended");
+  assert.ok(afterwards.includes("Measured source: confirmed."), "the measurement stays with the run when it has ended");
 });
 
 test("no measured address on two heartbeats stops the run: INCONCLUSIVE, reason \"egress address not measured\", hold released", async () => {
@@ -243,7 +243,7 @@ test("another address stops the run at once: INCONCLUSIVE, reason \"egress addre
   assert.ok(told && told.body.includes("Nothing was charged"), "the customer is told, and that nothing was charged");
   const text = await runPageText(customer.client, runId);
   assert.ok(text.includes(`Measured source: ${ELSEWHERE}`), "the run page names the measured address");
-  assert.ok(!text.includes("(matches the address assigned to this run)"), "and does not claim it matches");
+  assert.ok(!text.includes("Measured source: confirmed."), "and does not claim it matches");
 
   // A second run that leaves from the same wrong address updates the open alert instead of opening another.
   const runId2 = await mustQueue(customer.client, { domainId: customer.domain.id });

@@ -1,5 +1,23 @@
 import { isPublishableRange } from "@/lib/abuse-contact";
 import { prisma } from "@/lib/db";
+import { rangeText, type ScanSource } from "@/lib/scan-source";
+
+/** Where a customer may be told our scans come from: the active ranges, never a documentation range. */
+export async function publishedScanSources(): Promise<ScanSource[]> {
+  const pools = await prisma.egressPool.findMany({
+    where: { status: "ACTIVE" },
+    orderBy: { cidr: "asc" },
+    select: { cidr: true, ptr: true },
+  });
+  return pools.filter((pool) => isPublishableRange(pool.cidr)).map((pool) => ({ range: pool.cidr, name: pool.ptr }));
+}
+
+/** The source of one run, from the range it was given. Null for a documentation range: that is not ours. */
+export async function scanSourceOf(range: string): Promise<ScanSource | null> {
+  if (!isPublishableRange(range)) return null;
+  const pool = await prisma.egressPool.findUnique({ where: { cidr: range }, select: { ptr: true } });
+  return { range, name: pool?.ptr ?? null };
+}
 
 const KEEP_MS = 5 * 60 * 1000;
 let kept: { at: number; value: string | null } | undefined;
@@ -20,7 +38,7 @@ export async function publishedScannerAddress(): Promise<string | null> {
       select: { cidr: true },
     });
     const first = pools.find((pool) => isPublishableRange(pool.cidr));
-    value = first ? first.cidr.replace(/\/32$/, "") : null;
+    value = first ? rangeText(first.cidr) : null;
   } catch {
     // The homepage renders without the database too: the tag then shows no address.
     value = null;

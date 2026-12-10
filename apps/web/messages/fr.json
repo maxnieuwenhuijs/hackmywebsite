@@ -905,20 +905,15 @@
       "measured": {
         "none": "Source mesurée : non mesurée.",
         "label": "Source mesurée :",
-        "matches": "(correspond à l’adresse attribuée à ce test).",
+        "confirmed": "Source mesurée : confirmée.",
         "mismatch": "(n’est pas l’adresse attribuée à ce test, un contrôle de sécurité a donc arrêté le test).",
         "unassigned": "(aucune adresse n’a été attribuée à ce test)."
       },
       "allowlist": {
-        "and": " et ",
-        "comma": ", ",
         "noneBefore": "La plage d’adresses d’où proviennent nos analyses est publiée sur la",
         "noneLink": "page abus",
         "noneAfter": "avant le début de la première évaluation en production. D’ici là, il n’y a rien à autoriser.",
-        "originRun": "Nos analyses pour ce test proviennent de ",
-        "origin": "Nos analyses proviennent de ",
-        "allowlistRun": ". Autorisez {count, plural, one {cette plage} many {ces plages} other {ces plages}} dans votre pare-feu ou votre WAF.",
-        "allowlist": ". Autorisez {count, plural, one {cette plage} many {ces plages} other {ces plages}} dans votre pare-feu ou votre WAF avant la mise en file, pour que l’évaluation ne soit pas interrompue.",
+        "allow": "Autorisez {count, plural, one {cette adresse} many {ces adresses} other {ces adresses}} dans votre pare-feu ou votre WAF.",
         "usesBefore": "Ce test utilise ",
         "usesAfter": "."
       },
@@ -2172,6 +2167,30 @@
       "title": "Crédit résultat sans faille non appliqué",
       "body": "Nous avons vérifié le résultat sans faille de votre évaluation et n’avons pas appliqué le crédit de {amount}. Écrivez à {support} et nous l’examinerons avec vous."
     },
+    "walletCleanResult": {
+      "title": "Résultat sans problème : {credit} recrédités",
+      "body": "L’évaluation de {host} s’est terminée par un résultat sans problème : la couverture était complète et rien de gravité moyenne ou plus n’a été confirmé. Nous avons gardé {kept} et recrédité {credit} sur votre solde."
+    },
+    "walletCleanResultCheck": {
+      "title": "Crédit de résultat sans problème en cours de vérification",
+      "body": "L’évaluation de {host} s’est terminée par un résultat sans problème. Le crédit de {credit} est supérieur à 250 €, notre équipe le vérifie donc avant de l’ajouter. Vous recevrez un message dès que la décision sera prise, et vous n’avez rien à faire."
+    },
+    "walletCreditKept": {
+      "title": "Le crédit libéré reste valable jusqu’au {date}",
+      "body": "{amount} de la réservation pour votre évaluation de {host} sont revenus sur votre solde. Les 42 jours de ce crédit étaient écoulés ou presque, il reste donc valable {days} jours de plus, jusqu’au {date}. Mettez une évaluation en file d’attente avant cette date pour l’utiliser."
+    },
+    "walletDisputeOpened": {
+      "title": "Contestation de carte ouverte",
+      "body": "Votre banque a ouvert une contestation pour votre rechargement de {topup}.{took, select, yes { Nous avons retiré {taken} de crédit non utilisé de votre solde jusqu’à la décision de la banque.} other {}} Si vous ne vouliez pas contester ce paiement, écrivez à {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Contestation de carte close",
+      "body": "La contestation de votre rechargement de {topup} est close et le paiement est maintenu.{back, select, yes { {restored} sont de retour sur votre solde.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Contestation de carte close",
+      "body": "La contestation de votre rechargement de {topup} a été tranchée en faveur du titulaire de la carte et votre banque a annulé le paiement. Le crédit retiré de votre solde pour cette contestation n’est pas restitué."
+    },
     "walletAdjustmentAdded": {
       "title": "L’assistance a ajouté {amount} à votre solde",
       "body": "Notre équipe d’assistance a ajouté {amount} à votre solde. Il est utilisable pendant 42 jours. Motif indiqué : {reason}{period, select, yes {.} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} vérifié"
     },
+    "verificationApproved": {
+      "title": "Autorisation signée pour {host} approuvée"
+    },
     "verificationRevoked": {
       "title": "La vérification de {host} a été retirée"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "Définissez une phrase secrète de rapport",
       "body": "L’évaluation de {host} est terminée. Définissez une phrase secrète de rapport et le rapport est immédiatement scellé avec votre nouvelle clé."
+    },
+    "lines": {
+      "runStarted": "L’essaim travaille maintenant sur {host}. Vous recevrez un point d’avancement à {at} du budget.",
+      "scanSource": "Nos analyses pour cette évaluation proviennent de {source}. Autorisez {one, select, yes {cette adresse} other {cette plage d’adresses}} dans votre pare-feu ou votre WAF.",
+      "runCancelled": "L’évaluation a été annulée.",
+      "runStopped": "L’évaluation a été arrêtée. Le travail effectué avant l’arrêt a été facturé : {charged}. Le reste de la réservation est revenu sur votre solde.",
+      "runInconclusive": "L’évaluation s’est terminée sans résultat exploitable, il n’y a donc pas de rapport.",
+      "runFailed": "L’évaluation s’est terminée avant qu’un rapport puisse être scellé.",
+      "nothingCharged": "{held, select, yes {Rien n’a été facturé et toute la réservation est revenue sur votre solde.} other {Rien n’a été facturé.}}",
+      "noteTries": "Nous avons essayé plusieurs fois, sans parvenir à terminer l’évaluation.",
+      "noteTimeLimit": "L’évaluation a dépassé sa limite de temps.",
+      "noteReview": "Notre équipe a arrêté cette évaluation après un examen. Questions à ce sujet : {support}.",
+      "noteStaff": "Notre équipe a arrêté cette évaluation.",
+      "noteNotVerified": "Le domaine n’a pas été vérifié à nouveau dans les {days} jours.",
+      "noteNoPassphrase": "Aucune phrase secrète de rapport n’a été définie dans les {days} jours.",
+      "noteWrongAddress": "Le trafic de notre scanner ne provenait pas de l’adresse attribuée à cette évaluation, un contrôle de sécurité l’a donc arrêtée.",
+      "noteNoAddress": "Nous n’avons pas pu confirmer de quelle adresse provenait le trafic de notre scanner, un contrôle de sécurité a donc arrêté l’évaluation.",
+      "reportRemoved": "Le scanner avait déjà envoyé un rapport pour cette évaluation. Une évaluation qui se termine ainsi n’a pas de rapport, ce fichier a donc été supprimé et ne peut pas être ouvert.",
+      "queueAgain": "Vous pouvez mettre une nouvelle évaluation en file d’attente depuis le portail.",
+      "siteDown": "Si votre site était hors ligne ou bloquait notre scanner, attendez d’abord qu’il soit de nouveau accessible.",
+      "walletShows": "La page Solde indique combien de temps ce crédit reste valable.",
+      "proofExpired": "La preuve de propriété de {host} a expiré.",
+      "proofInvalid": "La preuve de propriété de {host} n’est plus valide.",
+      "proofUnknown": "Nous n’avons pas pu confirmer que vous contrôlez toujours {host}.",
+      "verifyAgain": "Vérifiez à nouveau le domaine dans les {days} jours et l’évaluation gardera sa place dans la file. Passé ce délai, elle sera annulée{held, select, yes {, la réservation sera libérée} other {}} et rien ne sera facturé.",
+      "proofMissing": "Au moment où votre évaluation allait démarrer, l’enregistrement DNS, le fichier ou la balise meta qui prouve que vous contrôlez {host} n’était plus là. Remettez-le en place et l’évaluation retrouvera d’elle-même son ancienne place dans la file, en moins d’un quart d’heure. Si la preuve n’est pas rétablie dans les {days} jours, l’évaluation sera annulée{held, select, yes {, la réservation sera libérée} other {}} et rien ne sera facturé.",
+      "privateAddress": "{host} pointe maintenant vers une adresse privée ou réservée, et nous ne testons jamais ce type d’adresse. Faites-le de nouveau pointer vers une adresse publique et l’évaluation retrouvera d’elle-même son ancienne place dans la file, en moins d’un quart d’heure. S’il pointe toujours vers une adresse privée après {days} jours, l’évaluation sera annulée{held, select, yes {, la réservation sera libérée} other {}} et rien ne sera facturé.",
+      "lookupFailed": "Pendant une demi-heure, nous n’avons pas pu vérifier si vous contrôlez toujours {host} : toutes nos tentatives ont échoué. L’évaluation retrouvera d’elle-même son ancienne place dans la file dès que la vérification fonctionnera à nouveau. Si la vérification échoue toujours après {days} jours, l’évaluation sera annulée{held, select, yes {, la réservation sera libérée} other {}} et rien ne sera facturé.",
+      "provenBy": "Prouvé par {method, select, dns {un enregistrement DNS} file {un fichier sur le site} meta {une balise meta} email {une adresse générique} manual {une autorisation signée} dev {l’option de développement local} other {une méthode inconnue}}.",
+      "approved": "Notre équipe a confirmé l’identité du signataire et approuvé l’autorisation signée pour {host}. Vous pouvez maintenant choisir ce domaine pour une nouvelle évaluation.",
+      "validUntil": "La vérification est valable jusqu’au {until}.",
+      "runsResumed": "{resumed, plural, one {# évaluation qui attendait cette preuve est de retour dans la file.} many {# évaluations qui attendaient cette preuve sont de retour dans la file.} other {# évaluations qui attendaient cette preuve sont de retour dans la file.}}",
+      "withdrawn": "Notre équipe a retiré la vérification de {host}. Motif : {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# évaluation pour ce domaine a été annulée. Rien n’a été facturé pour elle, et ce qui était réservé est revenu sur votre solde.} many {# évaluations pour ce domaine ont été annulées. Rien n’a été facturé pour elles, et ce qui était réservé est revenu sur votre solde.} other {# évaluations pour ce domaine ont été annulées. Rien n’a été facturé pour elles, et ce qui était réservé est revenu sur votre solde.}}",
+      "runsStopping": "{stopping, plural, one {# évaluation en cours est en train d’être arrêtée. Rien n’est facturé pour elle, et ce qui est réservé reviendra sur votre solde dès qu’elle sera arrêtée.} many {# évaluations en cours sont en train d’être arrêtées. Rien n’est facturé pour elles, et ce qui est réservé reviendra sur votre solde dès qu’elles seront arrêtées.} other {# évaluations en cours sont en train d’être arrêtées. Rien n’est facturé pour elles, et ce qui est réservé reviendra sur votre solde dès qu’elles seront arrêtées.}}",
+      "newProof": "Les nouvelles évaluations pour ce domaine ne peuvent pas démarrer tant qu’il n’a pas été vérifié à nouveau. Vous pouvez le faire depuis la page Domaines. La valeur à publier pour un enregistrement DNS, un fichier ou une balise meta a changé : vous y trouverez la nouvelle.",
+      "expired": "La vérification de {host} a expiré : une vérification est valable 90 jours. Les nouvelles évaluations pour ce domaine ne peuvent pas démarrer tant que vous ne l’avez pas vérifié à nouveau.",
+      "runsWaiting": "{waiting, plural, one {Vous avez # évaluation en file d’attente pour ce domaine. Elle ne démarrera qu’une fois le domaine vérifié à nouveau.} many {Vous avez # évaluations en file d’attente pour ce domaine. Elles ne démarreront qu’une fois le domaine vérifié à nouveau.} other {Vous avez # évaluations en file d’attente pour ce domaine. Elles ne démarreront qu’une fois le domaine vérifié à nouveau.}}",
+      "expiring": "La vérification de {host} est valable jusqu’au {until}. Après cette date, les nouvelles évaluations pour ce domaine ne pourront pas démarrer tant que vous ne l’aurez pas vérifié à nouveau. Vous pouvez le faire dès aujourd’hui : la vérification sera alors de nouveau valable 90 jours.",
+      "checkNow": "Si votre enregistrement DNS, votre fichier ou votre balise meta est toujours en place, un clic sur Vérifier maintenant suffit."
     }
   },
   "queue": {

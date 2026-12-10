@@ -905,20 +905,15 @@
       "measured": {
         "none": "Išmatuotas šaltinis: neišmatuota.",
         "label": "Išmatuotas šaltinis:",
-        "matches": "(atitinka šiam testui priskirtą adresą).",
+        "confirmed": "Išmatuotas šaltinis: patvirtintas.",
         "mismatch": "(ne šiam testui priskirtas adresas, todėl saugos patikra sustabdė testą).",
         "unassigned": "(šiam testui adresas nepriskirtas)."
       },
       "allowlist": {
-        "and": " ir ",
-        "comma": ", ",
         "noneBefore": "Adresų diapazonas, iš kurio vykdomi mūsų skenavimai, bus paskelbtas",
         "noneLink": "piktnaudžiavimo puslapyje",
         "noneAfter": "prieš prasidedant pirmajam gamybiniam vertinimui. Iki tol nėra ką įtraukti į leidžiamųjų sąrašą.",
-        "originRun": "Mūsų šio testo skenavimai vykdomi iš ",
-        "origin": "Mūsų skenavimai vykdomi iš ",
-        "allowlistRun": ". Įtraukite {count, plural, one {šį diapazoną} few {šiuos diapazonus} many {šiuos diapazonus} other {šiuos diapazonus}} į savo ugniasienės ar WAF leidžiamųjų sąrašą.",
-        "allowlist": ". Prieš įtraukdami į eilę, įtraukite {count, plural, one {šį diapazoną} few {šiuos diapazonus} many {šiuos diapazonus} other {šiuos diapazonus}} į savo ugniasienės ar WAF leidžiamųjų sąrašą, kad vertinimas nebūtų nutrauktas.",
+        "allow": "Įtraukite {count, plural, one {šį adresą} few {šiuos adresus} many {šiuos adresus} other {šiuos adresus}} į savo ugniasienės ar WAF leidžiamųjų sąrašą.",
         "usesBefore": "Šis testas naudoja ",
         "usesAfter": "."
       },
@@ -2172,6 +2167,30 @@
       "title": "Kreditas už švarų rezultatą nepritaikytas",
       "body": "Patikrinome jūsų vertinimo švarų rezultatą ir nepritaikėme {amount} kredito. Parašykite {support} ir aptarsime tai su jumis."
     },
+    "walletCleanResult": {
+      "title": "Švarus rezultatas: grąžinta {credit}",
+      "body": "Domeno {host} testo rezultatas švarus: apimtis buvo pilna ir nepatvirtinta nieko vidutinio ar aukštesnio lygio. Pasilikome {kept}, o {credit} grąžinome į jūsų balansą."
+    },
+    "walletCleanResultCheck": {
+      "title": "Kreditas už švarų rezultatą tikrinamas",
+      "body": "Domeno {host} testo rezultatas švarus. Jūsų {credit} kreditas yra didesnis nei 250 €, todėl prieš pridedant jį tikrina mūsų komanda. Kai bus nuspręsta, gausite žinutę, o jums nieko daryti nereikia."
+    },
+    "walletCreditKept": {
+      "title": "Atlaisvintas kreditas galioja iki {date}",
+      "body": "Iš sumos, rezervuotos jūsų {host} testui, grįžo {amount}. Šio kredito 42 dienos jau baigėsi arba beveik baigėsi, todėl jis galioja dar {days} dienas, iki {date}. Kad jį panaudotumėte, iki tol įtraukite testą į eilę."
+    },
+    "walletDisputeOpened": {
+      "title": "Pradėtas ginčas dėl kortelės mokėjimo",
+      "body": "Jūsų bankas pradėjo ginčą dėl jūsų {topup} papildymo.{took, select, yes { Iš jūsų balanso išskaičiuota {taken} nepanaudoto kredito, kol bankas priims sprendimą.} other {}} Jei neketinote ginčyti šio mokėjimo, parašykite {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Ginčas dėl kortelės mokėjimo užbaigtas",
+      "body": "Ginčas dėl jūsų {topup} papildymo užbaigtas, o mokėjimas lieka galioti.{back, select, yes { {restored} grąžinta į jūsų balansą.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Ginčas dėl kortelės mokėjimo užbaigtas",
+      "body": "Ginčas dėl jūsų {topup} papildymo išspręstas kortelės turėtojo naudai, ir jūsų bankas atšaukė mokėjimą. Dėl šio ginčo iš jūsų balanso išskaičiuotas kreditas negrąžinamas."
+    },
     "walletAdjustmentAdded": {
       "title": "Pagalbos tarnyba pridėjo {amount} prie jūsų balanso",
       "body": "Mūsų pagalbos komanda pridėjo {amount} prie jūsų balanso. Juo galima naudotis 42 dienas. Nurodyta priežastis: {reason}{period, select, yes {.} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} patvirtintas"
     },
+    "verificationApproved": {
+      "title": "Pasirašytas {host} leidimas patvirtintas"
+    },
     "verificationRevoked": {
       "title": "{host} patvirtinimas atšauktas"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "Nustatykite ataskaitos slaptafrazę",
       "body": "{host} vertinimas baigtas. Nustatykite ataskaitos slaptafrazę ir ataskaita iškart bus užantspauduota jūsų nauju raktu."
+    },
+    "lines": {
+      "runStarted": "Spiečius jau tikrina {host}. Pasiekus {at} biudžeto, gausite eigos atnaujinimą.",
+      "scanSource": "Šio testo skenavimas vykdomas iš {one, select, yes {adreso} other {diapazono}} {source}. Įtraukite {one, select, yes {šį adresą} other {šį diapazoną}} į savo ugniasienės ar WAF leidžiamųjų sąrašą.",
+      "runCancelled": "Testas atšauktas.",
+      "runStopped": "Testas sustabdytas. Už iki sustabdymo atliktą darbą nuskaičiuota {charged}. Likusi rezervuotos sumos dalis grąžinta į jūsų balansą.",
+      "runInconclusive": "Testas baigėsi be naudingo rezultato, todėl ataskaitos nėra.",
+      "runFailed": "Testas baigėsi anksčiau, nei buvo galima užantspauduoti ataskaitą.",
+      "nothingCharged": "{held, select, yes {Nieko nenuskaičiuota, o visa rezervuota suma grąžinta į jūsų balansą.} other {Nieko nenuskaičiuota.}}",
+      "noteTries": "Kelis kartus bandėme užbaigti šį testą, bet nepavyko.",
+      "noteTimeLimit": "Testas viršijo jam skirtą laiką.",
+      "noteReview": "Mūsų komanda po peržiūros sustabdė šį testą. Klausimai apie tai: {support}.",
+      "noteStaff": "Mūsų darbuotojai sustabdė šį testą.",
+      "noteNotVerified": "Per {days} dienas domenas nebuvo dar kartą patvirtintas.",
+      "noteNoPassphrase": "Per {days} dienas nebuvo nustatyta ataskaitos slaptafrazė.",
+      "noteWrongAddress": "Mūsų skenerio srautas ėjo ne iš šiam testui priskirto adreso, todėl saugos patikra sustabdė testą.",
+      "noteNoAddress": "Nepavyko patvirtinti, iš kurio adreso ėjo mūsų skenerio srautas, todėl saugos patikra sustabdė testą.",
+      "reportRemoved": "Skeneris jau buvo įkėlęs šio testo ataskaitą. Taip pasibaigęs testas ataskaitos neturi, todėl failas pašalintas ir jo atidaryti negalima.",
+      "queueAgain": "Naują testą galite įtraukti į eilę portale.",
+      "siteDown": "Jei jūsų svetainė neveikė arba blokavo mūsų skenerį, pirmiausia palaukite, kol ji vėl bus pasiekiama.",
+      "walletShows": "Piniginėje matysite, kiek laiko galioja grąžintas kreditas.",
+      "proofExpired": "Domeno {host} nuosavybės įrodymo galiojimas baigėsi.",
+      "proofInvalid": "Domeno {host} nuosavybės įrodymas nebegalioja.",
+      "proofUnknown": "Nebegalime patvirtinti, kad valdote domeną {host}.",
+      "verifyAgain": "Dar kartą patvirtinkite domeną per {days} dienas, ir testas išlaikys savo vietą eilėje. Praėjus šiam terminui, testas atšaukiamas{held, select, yes {, rezervuota suma atlaisvinama} other {}} ir nieko nenuskaičiuojama.",
+      "proofMissing": "Kai jūsų testas turėjo prasidėti, neberadome DNS įrašo, failo ar meta žymos, įrodančių, kad valdote domeną {host}. Grąžinkite įrodymą į vietą, ir testas per ketvirtį valandos pats grįš į eilę, į savo ankstesnę vietą. Jei per {days} dienas įrodymas nebus grąžintas, testas atšaukiamas{held, select, yes {, rezervuota suma atlaisvinama} other {}} ir nieko nenuskaičiuojama.",
+      "privateAddress": "Domenas {host} dabar nukreiptas į privatų ar rezervuotą adresą, o tokių adresų niekada netestuojame. Vėl nukreipkite jį į viešą adresą, ir testas per ketvirtį valandos pats grįš į eilę, į savo ankstesnę vietą. Jei po {days} dienų domenas vis dar bus nukreiptas į privatų adresą, testas atšaukiamas{held, select, yes {, rezervuota suma atlaisvinama} other {}} ir nieko nenuskaičiuojama.",
+      "lookupFailed": "Pusvalandį negalėjome patikrinti, ar vis dar valdote domeną {host}: užklausa kaskart baigdavosi klaida. Kai tik patikra vėl veiks, testas pats grįš į eilę, į savo ankstesnę vietą. Jei po {days} dienų patikra vis dar neveiks, testas atšaukiamas{held, select, yes {, rezervuota suma atlaisvinama} other {}} ir nieko nenuskaičiuojama.",
+      "provenBy": "Įrodyta {method, select, dns {DNS įrašu} file {failu svetainėje} meta {meta žyma} email {funkcine pašto dėžute} manual {pasirašytu leidimu} dev {vietinės plėtros jungikliu} other {nežinomu būdu}}.",
+      "approved": "Mūsų darbuotojai patikrino pasirašiusį asmenį ir patvirtino pasirašytą {host} leidimą. Dabar galite pasirinkti šį domeną naujam testui.",
+      "validUntil": "Patvirtinimas galioja iki {until}",
+      "runsResumed": "{resumed, plural, one {Į eilę grįžo # šio įrodymo laukęs testas.} few {Į eilę grįžo # šio įrodymo laukę testai.} many {Į eilę grįžo # šio įrodymo laukusio testo.} other {Į eilę grįžo # šio įrodymo laukusių testų.}}",
+      "withdrawn": "Mūsų darbuotojai atšaukė domeno {host} patvirtinimą. Priežastis: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {Atšauktas # šio domeno testas. Už jį nieko nenuskaičiuota, o jam rezervuota suma grąžinta į jūsų balansą.} few {Atšaukti # šio domeno testai. Už juos nieko nenuskaičiuota, o jiems rezervuota suma grąžinta į jūsų balansą.} many {Atšaukta # šio domeno testo. Už juos nieko nenuskaičiuota, o jiems rezervuota suma grąžinta į jūsų balansą.} other {Atšaukta # šio domeno testų. Už juos nieko nenuskaičiuota, o jiems rezervuota suma grąžinta į jūsų balansą.}}",
+      "runsStopping": "{stopping, plural, one {Stabdomas # vykdomas testas. Už jį nieko nenuskaičiuojama, o jam rezervuota suma grįš į jūsų balansą, kai jis sustos.} few {Stabdomi # vykdomi testai. Už juos nieko nenuskaičiuojama, o jiems rezervuota suma grįš į jūsų balansą, kai jie sustos.} many {Stabdoma # vykdomo testo. Už juos nieko nenuskaičiuojama, o jiems rezervuota suma grįš į jūsų balansą, kai jie sustos.} other {Stabdoma # vykdomų testų. Už juos nieko nenuskaičiuojama, o jiems rezervuota suma grįš į jūsų balansą, kai jie sustos.}}",
+      "newProof": "Nauji šio domeno testai negali prasidėti, kol domenas nebus dar kartą patvirtintas. Tai galite padaryti puslapyje „Domenai“. Reikšmė, kurią reikia paskelbti DNS įraše, faile ar meta žymoje, pasikeitė: nauja rodoma tame pačiame puslapyje.",
+      "expired": "Domeno {host} patvirtinimo galiojimas baigėsi: patvirtinimas galioja 90 dienų. Nauji šio domeno testai negali prasidėti, kol jo dar kartą nepatvirtinsite.",
+      "runsWaiting": "{waiting, plural, one {Eilėje yra # šio domeno testas. Jis prasidės tik tada, kai dar kartą patvirtinsite domeną.} few {Eilėje yra # šio domeno testai. Jie prasidės tik tada, kai dar kartą patvirtinsite domeną.} many {Eilėje yra # šio domeno testo. Jie prasidės tik tada, kai dar kartą patvirtinsite domeną.} other {Eilėje yra # šio domeno testų. Jie prasidės tik tada, kai dar kartą patvirtinsite domeną.}}",
+      "expiring": "Domeno {host} patvirtinimas galioja iki {until} Po šios datos nauji šio domeno testai negalės prasidėti, kol jo dar kartą nepatvirtinsite. Tai galite padaryti jau šiandien, tada patvirtinimas vėl galios 90 dienų.",
+      "checkNow": "Jei jūsų DNS įrašas, failas ar meta žyma vis dar yra vietoje, užtenka vieną kartą paspausti „Tikrinti dabar“."
     }
   },
   "queue": {

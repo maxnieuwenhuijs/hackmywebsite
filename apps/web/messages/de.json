@@ -905,20 +905,15 @@
       "measured": {
         "none": "Gemessene Quelle: nicht gemessen.",
         "label": "Gemessene Quelle:",
-        "matches": "(stimmt mit der diesem Lauf zugewiesenen Adresse überein).",
+        "confirmed": "Gemessene Quelle: bestätigt.",
         "mismatch": "(nicht die diesem Lauf zugewiesene Adresse, daher hat eine Sicherheitsprüfung den Lauf gestoppt).",
         "unassigned": "(diesem Lauf wurde keine Adresse zugewiesen)."
       },
       "allowlist": {
-        "and": " und ",
-        "comma": ", ",
         "noneBefore": "Der Adressbereich, aus dem unsere Scans kommen, wird auf der",
         "noneLink": "Missbrauchsseite",
         "noneAfter": "veröffentlicht, bevor die erste produktive Prüfung beginnt. Bis dahin gibt es nichts freizugeben.",
-        "originRun": "Unsere Scans für diesen Lauf kommen von ",
-        "origin": "Unsere Scans kommen von ",
-        "allowlistRun": ". Geben Sie {count, plural, one {diesen Bereich} other {diese Bereiche}} in Ihrer Firewall oder WAF frei.",
-        "allowlist": ". Geben Sie {count, plural, one {diesen Bereich} other {diese Bereiche}} vor dem Einreihen in Ihrer Firewall oder WAF frei, damit die Prüfung nicht abgebrochen wird.",
+        "allow": "Geben Sie {count, plural, one {diese Adresse} other {diese Adressen}} in Ihrer Firewall oder WAF frei.",
         "usesBefore": "Dieser Lauf verwendet ",
         "usesAfter": "."
       },
@@ -2172,6 +2167,30 @@
       "title": "Gutschrift ohne Befund nicht angewendet",
       "body": "Wir haben das befundfreie Ergebnis Ihrer Prüfung kontrolliert und die Gutschrift von {amount} nicht angewendet. Schreiben Sie an {support}, und wir gehen es mit Ihnen durch."
     },
+    "walletCleanResult": {
+      "title": "Sauberes Ergebnis: {credit} gutgeschrieben",
+      "body": "Die Prüfung von {host} hatte ein sauberes Ergebnis: Die Abdeckung war vollständig, und nichts ab mittlerem Schweregrad wurde bestätigt. Wir haben {kept} behalten und Ihrem Guthaben {credit} wieder gutgeschrieben."
+    },
+    "walletCleanResultCheck": {
+      "title": "Gutschrift für sauberes Ergebnis wird geprüft",
+      "body": "Die Prüfung von {host} hatte ein sauberes Ergebnis. Die Gutschrift von {credit} liegt über 250 €, daher kontrolliert unser Team sie, bevor sie gebucht wird. Sie erhalten eine Nachricht, sobald entschieden ist, und müssen nichts tun."
+    },
+    "walletCreditKept": {
+      "title": "Freigegebenes Guthaben bleibt bis {date} gültig",
+      "body": "Aus der Reservierung für Ihre Prüfung von {host} haben Sie {amount} zurückerhalten. Die 42 Tage Gültigkeit dieses Guthabens waren vorbei oder fast vorbei, daher bleibt es noch {days} Tage gültig, bis {date}. Reihen Sie vorher eine Prüfung ein, um es zu nutzen."
+    },
+    "walletDisputeOpened": {
+      "title": "Kartenreklamation eröffnet",
+      "body": "Ihre Bank hat eine Reklamation zu Ihrer Aufladung von {topup} eröffnet.{took, select, yes { Bis die Bank entscheidet, haben wir {taken} nicht genutztes Guthaben abgezogen.} other {}} Wenn Sie diese Zahlung nicht reklamieren wollten, schreiben Sie an {support}."
+    },
+    "walletDisputeWon": {
+      "title": "Kartenreklamation abgeschlossen",
+      "body": "Die Reklamation zu Ihrer Aufladung von {topup} wurde abgeschlossen, und die Zahlung bleibt bestehen.{back, select, yes { {restored} wurden Ihrem Guthaben wieder gutgeschrieben.} other {}}"
+    },
+    "walletDisputeLost": {
+      "title": "Kartenreklamation abgeschlossen",
+      "body": "Die Reklamation zu Ihrer Aufladung von {topup} wurde zugunsten des Karteninhabers entschieden, und Ihre Bank hat die Zahlung rückgängig gemacht. Guthaben, das wegen dieser Reklamation abgezogen wurde, wird nicht zurückgebucht."
+    },
     "walletAdjustmentAdded": {
       "title": "Der Support hat {amount} zu Ihrem Guthaben hinzugefügt",
       "body": "Unser Support-Team hat {amount} zu Ihrem Guthaben hinzugefügt. Es ist 42 Tage nutzbar. Angegebener Grund: {reason}{period, select, yes {.} other {}}"
@@ -2253,6 +2272,9 @@
     "verificationVerified": {
       "title": "{host} verifiziert"
     },
+    "verificationApproved": {
+      "title": "Unterschriebene Autorisierung für {host} genehmigt"
+    },
     "verificationRevoked": {
       "title": "Verifizierung von {host} wurde zurückgezogen"
     },
@@ -2293,6 +2315,46 @@
     "reportKeyNeeded": {
       "title": "Legen Sie eine Berichts-Passphrase fest",
       "body": "Die Prüfung von {host} ist abgeschlossen. Legen Sie eine Berichts-Passphrase fest, dann wird der Bericht sofort mit Ihrem neuen Schlüssel versiegelt."
+    },
+    "lines": {
+      "runStarted": "Der Schwarm prüft jetzt {host}. Sie erhalten bei {at} des Budgets eine Fortschrittsmeldung.",
+      "scanSource": "Unsere Scans für diese Prüfung kommen von {source}. Geben Sie {one, select, yes {diese Adresse} other {diesen Adressbereich}} in Ihrer Firewall oder WAF frei.",
+      "runCancelled": "Die Prüfung wurde abgebrochen.",
+      "runStopped": "Die Prüfung wurde gestoppt. Die vor dem Stopp geleistete Arbeit wurde berechnet: {charged}. Der Rest der Reservierung ist zurück auf Ihrem Guthaben.",
+      "runInconclusive": "Die Prüfung endete ohne brauchbares Ergebnis, daher gibt es keinen Bericht.",
+      "runFailed": "Die Prüfung endete, bevor ein Bericht versiegelt werden konnte.",
+      "nothingCharged": "{held, select, yes {Es wurde nichts berechnet, und die gesamte Reservierung ist zurück auf Ihrem Guthaben.} other {Es wurde nichts berechnet.}}",
+      "noteTries": "Wir haben es mehrmals versucht, konnten die Prüfung aber nicht abschließen.",
+      "noteTimeLimit": "Die Prüfung hat ihr Zeitlimit überschritten.",
+      "noteReview": "Nach einer Überprüfung hat unser Team diese Prüfung gestoppt. Fragen dazu: {support}.",
+      "noteStaff": "Unser Team hat diese Prüfung gestoppt.",
+      "noteNotVerified": "Die Domain wurde innerhalb von {days} Tagen nicht erneut verifiziert.",
+      "noteNoPassphrase": "Innerhalb von {days} Tagen wurde keine Berichts-Passphrase festgelegt.",
+      "noteWrongAddress": "Der Datenverkehr unseres Scanners kam nicht von der Adresse, die dieser Prüfung zugewiesen war. Deshalb hat eine Sicherheitskontrolle die Prüfung gestoppt.",
+      "noteNoAddress": "Wir konnten nicht bestätigen, von welcher Adresse der Datenverkehr unseres Scanners kam. Deshalb hat eine Sicherheitskontrolle die Prüfung gestoppt.",
+      "reportRemoved": "Der Scanner hatte für diese Prüfung bereits einen Bericht hochgeladen. Zu einer Prüfung, die so endet, gibt es keinen Bericht. Die Datei wurde daher entfernt und kann nicht geöffnet werden.",
+      "queueAgain": "Sie können im Portal eine neue Prüfung einreihen.",
+      "siteDown": "Falls Ihre Website nicht erreichbar war oder unseren Scanner blockiert hat, warten Sie zuerst, bis sie wieder erreichbar ist.",
+      "walletShows": "Auf der Guthabenseite sehen Sie, wie lange der zurückgebuchte Betrag gültig bleibt.",
+      "proofExpired": "Der Eigentumsnachweis für {host} ist abgelaufen.",
+      "proofInvalid": "Der Eigentumsnachweis für {host} ist nicht mehr gültig.",
+      "proofUnknown": "Wir konnten nicht mehr bestätigen, dass Sie die Kontrolle über {host} haben.",
+      "verifyAgain": "Verifizieren Sie die Domain innerhalb von {days} Tagen erneut, dann behält die Prüfung ihren Platz in der Warteschlange. Andernfalls wird die Prüfung abgebrochen{held, select, yes {, die Reservierung wird freigegeben} other {}}, und es wird nichts berechnet.",
+      "proofMissing": "Als Ihre Prüfung starten sollte, war der DNS-Eintrag, die Datei oder das Meta-Tag zum Nachweis Ihrer Kontrolle über {host} nicht mehr da. Stellen Sie den Nachweis wieder her, dann kehrt die Prüfung innerhalb einer Viertelstunde von selbst an ihren alten Platz in der Warteschlange zurück. Ist der Nachweis nicht innerhalb von {days} Tagen wieder da, wird die Prüfung abgebrochen{held, select, yes {, die Reservierung wird freigegeben} other {}}, und es wird nichts berechnet.",
+      "privateAddress": "{host} zeigt jetzt auf eine private oder reservierte Adresse, und solche Adressen testen wir nie. Richten Sie die Domain wieder auf eine öffentliche Adresse, dann kehrt die Prüfung innerhalb einer Viertelstunde von selbst an ihren alten Platz in der Warteschlange zurück. Zeigt die Domain nach {days} Tagen immer noch auf eine private Adresse, wird die Prüfung abgebrochen{held, select, yes {, die Reservierung wird freigegeben} other {}}, und es wird nichts berechnet.",
+      "lookupFailed": "Eine halbe Stunde lang konnten wir nicht prüfen, ob Sie noch die Kontrolle über {host} haben: Die Abfrage schlug immer wieder fehl. Die Prüfung kehrt von selbst an ihren alten Platz in der Warteschlange zurück, sobald die Abfrage wieder funktioniert. Schlägt sie nach {days} Tagen immer noch fehl, wird die Prüfung abgebrochen{held, select, yes {, die Reservierung wird freigegeben} other {}}, und es wird nichts berechnet.",
+      "provenBy": "Nachgewiesen durch {method, select, dns {einen DNS-Eintrag} file {eine Datei auf der Website} meta {ein Meta-Tag} email {ein Funktionspostfach} manual {eine unterschriebene Autorisierung} dev {den Schalter für lokale Entwicklung} other {eine unbekannte Methode}}.",
+      "approved": "Unser Team hat den Unterzeichner bestätigt und die unterschriebene Autorisierung für {host} genehmigt. Sie können diese Domain jetzt für eine neue Prüfung auswählen.",
+      "validUntil": "Die Verifizierung ist bis zum {until} gültig.",
+      "runsResumed": "{resumed, plural, one {# Prüfung, die auf diesen Nachweis gewartet hat, ist zurück in der Warteschlange.} other {# Prüfungen, die auf diesen Nachweis gewartet haben, sind zurück in der Warteschlange.}}",
+      "withdrawn": "Unser Team hat die Verifizierung von {host} zurückgezogen. Grund: {reason}{period, select, yes {.} other {}}",
+      "runsCancelled": "{ended, plural, one {# Prüfung für diese Domain wurde abgebrochen. Es wurde nichts dafür berechnet, und was dafür reserviert war, ist zurück auf Ihrem Guthaben.} other {# Prüfungen für diese Domain wurden abgebrochen. Es wurde nichts dafür berechnet, und was dafür reserviert war, ist zurück auf Ihrem Guthaben.}}",
+      "runsStopping": "{stopping, plural, one {# laufende Prüfung wird gestoppt. Es wird nichts dafür berechnet, und was dafür reserviert ist, geht nach dem Stopp zurück auf Ihr Guthaben.} other {# laufende Prüfungen werden gestoppt. Es wird nichts dafür berechnet, und was dafür reserviert ist, geht nach dem Stopp zurück auf Ihr Guthaben.}}",
+      "newProof": "Neue Prüfungen für diese Domain können erst starten, wenn die Domain erneut verifiziert ist. Das können Sie auf der Seite Domains erledigen. Der Wert für den DNS-Eintrag, die Datei oder das Meta-Tag hat sich geändert: Die Seite zeigt den neuen.",
+      "expired": "Die Verifizierung von {host} ist abgelaufen: Eine Verifizierung gilt 90 Tage. Neue Prüfungen für diese Domain können erst starten, wenn Sie die Domain erneut verifizieren.",
+      "runsWaiting": "{waiting, plural, one {Sie haben # Prüfung für diese Domain in der Warteschlange. Diese startet erst, wenn Sie die Domain erneut verifiziert haben.} other {Sie haben # Prüfungen für diese Domain in der Warteschlange. Diese starten erst, wenn Sie die Domain erneut verifiziert haben.}}",
+      "expiring": "Die Verifizierung von {host} ist bis zum {until} gültig. Danach können neue Prüfungen für diese Domain erst starten, wenn Sie die Domain erneut verifizieren. Das können Sie schon heute tun: Dann ist die Verifizierung wieder volle 90 Tage gültig.",
+      "checkNow": "Wenn Ihr DNS-Eintrag, Ihre Datei oder Ihr Meta-Tag noch vorhanden ist, genügt ein Klick auf „Jetzt prüfen“."
     }
   },
   "queue": {
