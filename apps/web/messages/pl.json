@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Ile to potrwa?",
-        "a": "Szybki skan po starcie trwa zwykle {recon}, Pentest {pentest}, a test Deep {deep}. Podczas oczekiwania portal pokazuje Twoje miejsce w kolejce i szacowany czas startu, a gdy test się rozpocznie, dostaniesz e-mail. Raport z testu Deep przychodzi po sprawdzeniu ustaleń przez nasz zespół."
+        "a": "Szybki skan po starcie trwa zwykle {recon}, Pentest {pentest}, a test Deep {deep}. Podczas oczekiwania portal pokazuje Twoje miejsce w kolejce i szacowany czas startu, a gdy test się rozpocznie, dostaniesz e-mail. Raport z testu Deep przychodzi po sprawdzeniu ustaleń przez eksperta z naszego zespołu."
       }
     },
     "severity": {

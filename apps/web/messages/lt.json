@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Kiek laiko tai užtruks?",
-        "a": "Greitasis skenavimas nuo pradžios paprastai trunka {recon}, Pentest {pentest}, o Deep testas {deep}. Kol laukiate, portalas rodo jūsų vietą eilėje ir numatomą pradžios laikotarpį, o testui prasidėjus gaunate laišką. Deep testo ataskaita pateikiama, kai mūsų komanda peržiūri radinius."
+        "a": "Greitasis skenavimas nuo pradžios paprastai trunka {recon}, Pentest {pentest}, o Deep testas {deep}. Kol laukiate, portalas rodo jūsų vietą eilėje ir numatomą pradžios laikotarpį, o testui prasidėjus gaunate laišką. Deep testo ataskaita pateikiama, kai mūsų komandos ekspertas peržiūri radinius."
       }
     },
     "severity": {

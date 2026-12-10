@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Hoe lang duurt het?",
-        "a": "Een Snelle scan duurt meestal {recon} zodra hij start, een Pentest {pentest} en een Deep-test {deep}. Terwijl je wacht, toont het portaal je plek in de wachtrij en een verwachte starttijd, en je krijgt een e-mail als je test start. Het rapport van een Deep-test volgt zodra ons team de bevindingen heeft beoordeeld."
+        "a": "Een Snelle scan duurt meestal {recon} zodra hij start, een Pentest {pentest} en een Deep-test {deep}. Terwijl je wacht, toont het portaal je plek in de wachtrij en een verwachte starttijd, en je krijgt een e-mail als je test start. Het rapport van een Deep-test volgt zodra een expert uit ons team de bevindingen heeft beoordeeld."
       }
     },
     "severity": {
@@ -2059,7 +2059,7 @@
           },
           "1": {
             "q": "Hoe lang duurt een eerste test?",
-            "a": "Het instellen kost een paar minuten. Een Snelle scan duurt meestal {quickTime} zodra hij start, een Pentest {pentestTime} en een Deep-test {deepTime}. Het rapport van een Deep-test volgt zodra ons team de bevindingen heeft beoordeeld."
+            "a": "Het instellen kost een paar minuten. Een Snelle scan duurt meestal {quickTime} zodra hij start, een Pentest {pentestTime} en een Deep-test {deepTime}. Het rapport van een Deep-test volgt zodra een expert uit ons team de bevindingen heeft beoordeeld."
           },
           "2": {
             "q": "Verstoort de test mijn site?",

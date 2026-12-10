@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Combien de temps cela prend-il ?",
-        "a": "Une Analyse rapide prend généralement {recon} une fois lancée, un Pentest {pentest} et un test Deep {deep}. Pendant l’attente, le portail affiche votre place dans la file et une fenêtre de démarrage estimée, et vous recevez un e-mail au démarrage du test. Le rapport d’un test Deep suit une fois que notre équipe a relu les constats."
+        "a": "Une Analyse rapide prend généralement {recon} une fois lancée, un Pentest {pentest} et un test Deep {deep}. Pendant l’attente, le portail affiche votre place dans la file et une fenêtre de démarrage estimée, et vous recevez un e-mail au démarrage du test. Le rapport d’un test Deep suit une fois qu’un expert de notre équipe a relu les constats."
       }
     },
     "severity": {

@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Mennyi ideig tart?",
-        "a": "Egy Gyors szkennelés az indulás után általában {recon}, egy Pentest {pentest}, egy Deep teszt {deep} ideig tart. Várakozás közben a portál mutatja a helyét a sorban és a várható indulási időablakot, és e-mailt kap, amikor a futtatás elindul. Egy Deep teszt jelentése azután érkezik, hogy csapatunk átnézte a megállapításokat."
+        "a": "Egy Gyors szkennelés az indulás után általában {recon}, egy Pentest {pentest}, egy Deep teszt {deep} ideig tart. Várakozás közben a portál mutatja a helyét a sorban és a várható indulási időablakot, és e-mailt kap, amikor a futtatás elindul. Egy Deep teszt jelentése azután érkezik, hogy csapatunk egyik szakértője átnézte a megállapításokat."
       }
     },
     "severity": {

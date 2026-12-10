@@ -31,7 +31,7 @@ export const SAMPLE_VERDICT = {
   lede: "The site lets strangers do far too much. A visitor who never signs in can read files and staff passwords, and from there take over the admin account.",
   nextTitle: "Start here: close the download link",
   nextText:
-    "This is the most dangerous flaw, because one request from a stranger returns the full source code. Fix it today, then retest with double-encoded paths.",
+    "This is the most dangerous flaw, because one request from a stranger returns the full source code. Fix it today, then test again with double-encoded paths.",
 };
 
 export const SAMPLE_FINDINGS: SampleFinding[] = [
@@ -43,7 +43,7 @@ export const SAMPLE_FINDINGS: SampleFinding[] = [
     where: "GET /api/files/{id}",
     seen: "Sign in with an ordinary account, change the number in the link and you open someone else's file. The app never checks who owns it.",
     risk: "A stranger with a free account reads every private drop, the admin's included. If those files hold personal data, that is a reportable breach under GDPR.",
-    fix: "Check ownership on every file request and return 403 or 404 otherwise. Retest with two accounts that try to open each other's files.",
+    fix: "Check ownership on every file request and return 403 or 404 otherwise. Test again with two accounts that try to open each other's files.",
   },
   {
     id: "F-02",
@@ -53,7 +53,7 @@ export const SAMPLE_FINDINGS: SampleFinding[] = [
     where: "GET /download?file=",
     seen: "The download link accepts paths that escape the drop folder. Without signing in, one request returns the secret key file and the application source.",
     risk: "The source code contains staff passwords, so this single flaw opens the admin account.",
-    fix: "Decode the path once, resolve it properly and only serve files inside the drop folder. Retest with double-encoded paths and with a normal file.",
+    fix: "Decode the path once, resolve it properly and only serve files inside the drop folder. Test again with double-encoded paths and with a normal file.",
   },
   {
     id: "F-03",
@@ -73,7 +73,7 @@ export const SAMPLE_FINDINGS: SampleFinding[] = [
     where: "/download, internal folder",
     seen: "The app compares the folder name as plain text, so a slightly different spelling of the same path gets through. No sign-in needed.",
     risk: "Files meant only for the safety team are public, while the admin is the one who gets refused.",
-    fix: "Normalise the path before the access check and fail closed when in doubt. Retest with several spellings, signed in and signed out.",
+    fix: "Normalise the path before the access check and fail closed when in doubt. Test again with several spellings, signed in and signed out.",
   },
   {
     id: "F-05",
@@ -120,7 +120,7 @@ export const SAMPLE_FINDINGS: SampleFinding[] = [
     status: "suspected",
     where: "/upload and /logout",
     seen: "The upload form has no token of its own, and logging out works through a plain link that another site could trigger.",
-    fix: "Add a token to every form and make logout a POST. Retest with a copied form on another site.",
+    fix: "Add a token to every form and make logout a POST. Test again with a copied form on another site.",
   },
   {
     id: "F-10",
@@ -138,7 +138,7 @@ export const SAMPLE_FINDINGS: SampleFinding[] = [
     status: "confirmed",
     where: "/login",
     seen: "The app never slows down or stops after failed attempts, so passwords can be guessed endlessly.",
-    fix: "Limit attempts per account and per address. Retest with ten wrong passwords in a row.",
+    fix: "Limit attempts per account and per address. Test again with ten wrong passwords in a row.",
   },
   {
     id: "F-12",
@@ -165,7 +165,7 @@ export const SAMPLE_FINDINGS: SampleFinding[] = [
     status: "confirmed",
     where: "/download",
     seen: "The error after a failed download differs per case, which tells a stranger whether a file or folder exists.",
-    fix: "Return one fixed error message. Retest with an existing and a missing file.",
+    fix: "Return one fixed error message. Test again with an existing and a missing file.",
   },
   {
     id: "F-15",

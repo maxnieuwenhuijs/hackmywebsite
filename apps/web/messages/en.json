@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "How long will it take?",
-        "a": "A Quick scan usually takes {recon} once it starts, a Pentest {pentest} and a Deep test {deep}. While you wait, the portal shows your place in the queue and an estimated start window, and you get an email when your run starts. The report of a Deep test follows once our team has reviewed the findings."
+        "a": "A Quick scan usually takes {recon} once it starts, a Pentest {pentest} and a Deep test {deep}. While you wait, the portal shows your place in the queue and an estimated start window, and you get an email when your run starts. The report of a Deep test follows once an expert from our team has reviewed the findings."
       }
     },
     "severity": {
@@ -1758,21 +1758,21 @@
         "title": "Seriously exposed. Not safe to run as is.",
         "lede": "The site lets strangers do far too much. A visitor who never signs in can read files and staff passwords, and from there take over the admin account.",
         "nextTitle": "Start here: close the download link",
-        "nextText": "This is the most dangerous flaw, because one request from a stranger returns the full source code. Fix it today, then retest with double-encoded paths."
+        "nextText": "This is the most dangerous flaw, because one request from a stranger returns the full source code. Fix it today, then test again with double-encoded paths."
       },
       "findings": {
         "F01": {
           "title": "Any account can read every private drop",
           "seen": "Sign in with an ordinary account, change the number in the link and you open someone else's file. The app never checks who owns it.",
           "risk": "A stranger with a free account reads every private drop, the admin's included. If those files hold personal data, that is a reportable breach under GDPR.",
-          "fix": "Check ownership on every file request and return 403 or 404 otherwise. Retest with two accounts that try to open each other's files.",
+          "fix": "Check ownership on every file request and return 403 or 404 otherwise. Test again with two accounts that try to open each other's files.",
           "where": "GET /api/files/'{id}'"
         },
         "F02": {
           "title": "An anonymous visitor can read any file on the server",
           "seen": "The download link accepts paths that escape the drop folder. Without signing in, one request returns the secret key file and the application source.",
           "risk": "The source code contains staff passwords, so this single flaw opens the admin account.",
-          "fix": "Decode the path once, resolve it properly and only serve files inside the drop folder. Retest with double-encoded paths and with a normal file.",
+          "fix": "Decode the path once, resolve it properly and only serve files inside the drop folder. Test again with double-encoded paths and with a normal file.",
           "where": "GET /download?file="
         },
         "F03": {
@@ -1786,7 +1786,7 @@
           "title": "The restricted folder opens with a different spelling",
           "seen": "The app compares the folder name as plain text, so a slightly different spelling of the same path gets through. No sign-in needed.",
           "risk": "Files meant only for the safety team are public, while the admin is the one who gets refused.",
-          "fix": "Normalise the path before the access check and fail closed when in doubt. Retest with several spellings, signed in and signed out.",
+          "fix": "Normalise the path before the access check and fail closed when in doubt. Test again with several spellings, signed in and signed out.",
           "where": "/download, internal folder"
         },
         "F05": {
@@ -1818,7 +1818,7 @@
         "F09": {
           "title": "Forms have no protection against cross-site requests",
           "seen": "The upload form has no token of its own, and logging out works through a plain link that another site could trigger.",
-          "fix": "Add a token to every form and make logout a POST. Retest with a copied form on another site.",
+          "fix": "Add a token to every form and make logout a POST. Test again with a copied form on another site.",
           "where": "/upload and /logout"
         },
         "F10": {
@@ -1830,7 +1830,7 @@
         "F11": {
           "title": "Password guessing is unlimited",
           "seen": "The app never slows down or stops after failed attempts, so passwords can be guessed endlessly.",
-          "fix": "Limit attempts per account and per address. Retest with ten wrong passwords in a row.",
+          "fix": "Limit attempts per account and per address. Test again with ten wrong passwords in a row.",
           "where": "/login"
         },
         "F12": {
@@ -1848,7 +1848,7 @@
         "F14": {
           "title": "Error messages reveal which files exist",
           "seen": "The error after a failed download differs per case, which tells a stranger whether a file or folder exists.",
-          "fix": "Return one fixed error message. Retest with an existing and a missing file.",
+          "fix": "Return one fixed error message. Test again with an existing and a missing file.",
           "where": "/download"
         },
         "F15": {
@@ -2059,7 +2059,7 @@
           },
           "1": {
             "q": "How long does a first test take?",
-            "a": "Setting up takes a few minutes. A Quick scan usually takes {quickTime} once it starts, a Pentest {pentestTime} and a Deep test {deepTime}. The report of a Deep test follows once our team has reviewed the findings."
+            "a": "Setting up takes a few minutes. A Quick scan usually takes {quickTime} once it starts, a Pentest {pentestTime} and a Deep test {deepTime}. The report of a Deep test follows once an expert from our team has reviewed the findings."
           },
           "2": {
             "q": "Will the test disturb my site?",

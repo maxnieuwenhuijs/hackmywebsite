@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Jak dlouho to potrvá?",
-        "a": "Rychlý sken po spuštění obvykle trvá {recon}, Pentest {pentest} a test Deep {deep}. Během čekání portál ukazuje vaše pořadí ve frontě a odhadované okno spuštění a při spuštění testu dostanete e-mail. Zpráva z testu Deep následuje, jakmile náš tým nálezy zkontroluje."
+        "a": "Rychlý sken po spuštění obvykle trvá {recon}, Pentest {pentest} a test Deep {deep}. Během čekání portál ukazuje vaše pořadí ve frontě a odhadované okno spuštění a při spuštění testu dostanete e-mail. Zpráva z testu Deep následuje, jakmile odborník z našeho týmu nálezy zkontroluje."
       }
     },
     "severity": {

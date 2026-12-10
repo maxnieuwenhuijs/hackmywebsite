@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Ne kadar sürer?",
-        "a": "Hızlı tarama başladıktan sonra genellikle {recon}, Pentest {pentest} ve Deep testi {deep} sürer. Beklerken portal sıradaki yerinizi ve tahmini bir başlangıç aralığını gösterir, testiniz başladığında da bir e-posta alırsınız. Deep testinin raporu, ekibimiz bulguları inceledikten sonra gelir."
+        "a": "Hızlı tarama başladıktan sonra genellikle {recon}, Pentest {pentest} ve Deep testi {deep} sürer. Beklerken portal sıradaki yerinizi ve tahmini bir başlangıç aralığını gösterir, testiniz başladığında da bir e-posta alırsınız. Deep testinin raporu, ekibimizden bir uzman bulguları inceledikten sonra gelir."
       }
     },
     "severity": {

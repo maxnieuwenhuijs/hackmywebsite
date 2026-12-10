@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Koliko časa traja?",
-        "a": "Hitri pregled po začetku običajno traja {recon}, Pentest {pentest} in test Deep {deep}. Med čakanjem portal prikazuje vaše mesto v vrsti in ocenjeni čas začetka, ko se test začne, pa prejmete e-pošto. Poročilo testa Deep sledi, ko naša ekipa pregleda ugotovitve."
+        "a": "Hitri pregled po začetku običajno traja {recon}, Pentest {pentest} in test Deep {deep}. Med čakanjem portal prikazuje vaše mesto v vrsti in ocenjeni čas začetka, ko se test začne, pa prejmete e-pošto. Poročilo testa Deep sledi, ko strokovnjak iz naše ekipe pregleda ugotovitve."
       }
     },
     "severity": {

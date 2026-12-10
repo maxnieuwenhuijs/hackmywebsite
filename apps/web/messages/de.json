@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Wie lange dauert es?",
-        "a": "Ein Schnellscan dauert nach dem Start meist {recon}, ein Pentest {pentest} und ein Deep-Test {deep}. Während Sie warten, zeigt das Portal Ihren Platz in der Warteschlange und ein geschätztes Startfenster, und Sie erhalten eine E-Mail, wenn Ihr Lauf beginnt. Der Bericht eines Deep-Tests folgt, sobald unser Team die Befunde geprüft hat."
+        "a": "Ein Schnellscan dauert nach dem Start meist {recon}, ein Pentest {pentest} und ein Deep-Test {deep}. Während Sie warten, zeigt das Portal Ihren Platz in der Warteschlange und ein geschätztes Startfenster, und Sie erhalten eine E-Mail, wenn Ihr Lauf beginnt. Der Bericht eines Deep-Tests folgt, sobald ein Experte aus unserem Team die Befunde geprüft hat."
       }
     },
     "severity": {

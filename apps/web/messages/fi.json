@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Kauanko se kestää?",
-        "a": "Pikaskannaus kestää yleensä {recon} alkamisesta, Pentest {pentest} ja Deep-testi {deep}. Odottaessasi portaali näyttää paikkasi jonossa ja arvioidun aloitusajan, ja saat sähköpostin, kun ajosi alkaa. Deep-testin raportti tulee, kun tiimimme on käynyt havainnot läpi."
+        "a": "Pikaskannaus kestää yleensä {recon} alkamisesta, Pentest {pentest} ja Deep-testi {deep}. Odottaessasi portaali näyttää paikkasi jonossa ja arvioidun aloitusajan, ja saat sähköpostin, kun ajosi alkaa. Deep-testin raportti tulee, kun tiimimme asiantuntija on käynyt havainnot läpi."
       }
     },
     "severity": {

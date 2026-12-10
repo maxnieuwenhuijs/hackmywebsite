@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "¿Cuánto tarda?",
-        "a": "Un Análisis rápido suele tardar {recon} desde que empieza, un Pentest {pentest} y una prueba Deep {deep}. Mientras esperas, el portal muestra tu puesto en la cola y una franja estimada de inicio, y recibes un correo cuando empieza tu prueba. El informe de una prueba Deep llega cuando nuestro equipo ha revisado los hallazgos."
+        "a": "Un Análisis rápido suele tardar {recon} desde que empieza, un Pentest {pentest} y una prueba Deep {deep}. Mientras esperas, el portal muestra tu puesto en la cola y una franja estimada de inicio, y recibes un correo cuando empieza tu prueba. El informe de una prueba Deep llega cuando un experto de nuestro equipo ha revisado los hallazgos."
       }
     },
     "severity": {

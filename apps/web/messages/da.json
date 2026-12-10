@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Hvor lang tid tager det?",
-        "a": "En Hurtig scanning tager som regel {recon}, når den er startet, en Pentest {pentest} og en Deep-test {deep}. Mens du venter, viser portalen din plads i køen og et forventet starttidspunkt, og du får en e-mail, når din kørsel starter. Rapporten for en Deep-test følger, når vores team har gennemgået fundene."
+        "a": "En Hurtig scanning tager som regel {recon}, når den er startet, en Pentest {pentest} og en Deep-test {deep}. Mens du venter, viser portalen din plads i køen og et forventet starttidspunkt, og du får en e-mail, når din kørsel starter. Rapporten for en Deep-test følger, når en ekspert fra vores team har gennemgået fundene."
       }
     },
     "severity": {

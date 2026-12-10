@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Quanto tempo ci vuole?",
-        "a": "Una Scansione rapida richiede di solito {recon} dall’avvio, un Pentest {pentest} e un test Deep {deep}. Durante l’attesa, il portale mostra la tua posizione in coda e una finestra di avvio stimata, e ricevi un’email quando il test parte. Il report di un test Deep arriva dopo che il nostro team ha esaminato i risultati."
+        "a": "Una Scansione rapida richiede di solito {recon} dall’avvio, un Pentest {pentest} e un test Deep {deep}. Durante l’attesa, il portale mostra la tua posizione in coda e una finestra di avvio stimata, e ricevi un’email quando il test parte. Il report di un test Deep arriva dopo che un esperto del nostro team ha esaminato i risultati."
       }
     },
     "severity": {
@@ -1758,21 +1758,21 @@
         "title": "Gravemente esposto. Non è sicuro usarlo così com’è.",
         "lede": "Il sito permette agli sconosciuti di fare troppo. Un visitatore che non accede mai può leggere file e password del personale, e da lì prendere il controllo dell’account amministratore.",
         "nextTitle": "Inizia da qui: chiudi il link di download",
-        "nextText": "Questa è la falla più pericolosa, perché una sola richiesta di uno sconosciuto restituisce tutto il codice sorgente. Correggila oggi, poi ritesta con percorsi a doppia codifica."
+        "nextText": "Questa è la falla più pericolosa, perché una sola richiesta di uno sconosciuto restituisce tutto il codice sorgente. Correggila oggi, poi rifai il test con percorsi a doppia codifica."
       },
       "findings": {
         "F01": {
           "title": "Qualsiasi account può leggere tutti i drop privati",
           "seen": "Accedi con un account normale, cambia il numero nel link e apri il file di qualcun altro. L’app non controlla mai chi ne è il proprietario.",
           "risk": "Uno sconosciuto con un account gratuito legge tutti i drop privati, compresi quelli dell’amministratore. Se quei file contengono dati personali, è una violazione da notificare ai sensi del GDPR.",
-          "fix": "Controlla la proprietà a ogni richiesta di file e restituisci altrimenti 403 o 404. Ritesta con due account che provano ad aprire i file l’uno dell’altro.",
+          "fix": "Controlla la proprietà a ogni richiesta di file e restituisci altrimenti 403 o 404. Rifai il test con due account che provano ad aprire i file l’uno dell’altro.",
           "where": "GET /api/files/'{id}'"
         },
         "F02": {
           "title": "Un visitatore anonimo può leggere qualsiasi file sul server",
           "seen": "Il link di download accetta percorsi che escono dalla cartella dei drop. Senza accedere, una sola richiesta restituisce il file della chiave segreta e il sorgente dell’applicazione.",
           "risk": "Il codice sorgente contiene le password del personale, quindi questa sola falla apre l’account amministratore.",
-          "fix": "Decodifica il percorso una volta, risolvilo correttamente e servi solo file dentro la cartella dei drop. Ritesta con percorsi a doppia codifica e con un file normale.",
+          "fix": "Decodifica il percorso una volta, risolvilo correttamente e servi solo file dentro la cartella dei drop. Rifai il test con percorsi a doppia codifica e con un file normale.",
           "where": "GET /download?file="
         },
         "F03": {
@@ -1786,7 +1786,7 @@
           "title": "La cartella riservata si apre con una grafia diversa",
           "seen": "L’app confronta il nome della cartella come testo semplice, quindi una grafia leggermente diversa dello stesso percorso passa. Non serve accedere.",
           "risk": "I file destinati solo al team di sicurezza sono pubblici, mentre è l’amministratore a essere rifiutato.",
-          "fix": "Normalizza il percorso prima del controllo di accesso e, in caso di dubbio, nega l’accesso. Ritesta con diverse grafie, con e senza accesso.",
+          "fix": "Normalizza il percorso prima del controllo di accesso e, in caso di dubbio, nega l’accesso. Rifai il test con diverse grafie, con e senza accesso.",
           "where": "/download, cartella interna"
         },
         "F05": {
@@ -1818,7 +1818,7 @@
         "F09": {
           "title": "I moduli non hanno protezione contro le richieste cross-site",
           "seen": "Il modulo di upload non ha un proprio token, e il logout funziona tramite un semplice link che un altro sito potrebbe attivare.",
-          "fix": "Aggiungi un token a ogni modulo e rendi il logout un POST. Ritesta con un modulo copiato su un altro sito.",
+          "fix": "Aggiungi un token a ogni modulo e rendi il logout un POST. Rifai il test con un modulo copiato su un altro sito.",
           "where": "/upload e /logout"
         },
         "F10": {
@@ -1830,7 +1830,7 @@
         "F11": {
           "title": "I tentativi di indovinare la password sono illimitati",
           "seen": "L’app non rallenta né si ferma mai dopo tentativi falliti, quindi le password possono essere provate all’infinito.",
-          "fix": "Limita i tentativi per account e per indirizzo. Ritesta con dieci password errate di fila.",
+          "fix": "Limita i tentativi per account e per indirizzo. Rifai il test con dieci password errate di fila.",
           "where": "/login"
         },
         "F12": {
@@ -1848,7 +1848,7 @@
         "F14": {
           "title": "I messaggi di errore rivelano quali file esistono",
           "seen": "L’errore dopo un download fallito cambia a seconda del caso, e questo dice a uno sconosciuto se un file o una cartella esiste.",
-          "fix": "Restituisci un unico messaggio di errore fisso. Ritesta con un file esistente e uno mancante.",
+          "fix": "Restituisci un unico messaggio di errore fisso. Rifai il test con un file esistente e uno mancante.",
           "where": "/download"
         },
         "F15": {

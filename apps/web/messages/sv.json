@@ -1322,7 +1322,7 @@
       },
       "duration": {
         "q": "Hur lång tid tar det?",
-        "a": "En snabbskanning tar oftast {recon} när den har startat, ett Pentest {pentest} och ett Deep-test {deep}. Medan du väntar visar portalen din plats i kön och ett uppskattat startfönster, och du får ett mejl när din körning startar. Rapporten från ett Deep-test kommer när vårt team har granskat fynden."
+        "a": "En snabbskanning tar oftast {recon} när den har startat, ett Pentest {pentest} och ett Deep-test {deep}. Medan du väntar visar portalen din plats i kön och ett uppskattat startfönster, och du får ett mejl när din körning startar. Rapporten från ett Deep-test kommer när en expert i vårt team har granskat fynden."
       }
     },
     "severity": {
