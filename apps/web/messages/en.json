@@ -2007,27 +2007,27 @@
         "caption": "After you sign in, the dashboard shows the three steps to a first report."
       },
       "domain-dns": {
-        "alt": "The Domains page for example.com with the method DNS record selected. It shows the record type TXT, the name _hackmywebsite.example.com, the value to publish and a Check now button.",
+        "alt": "The step DNS record for example.com. It shows the record type TXT, the name _hackmywebsite.example.com, the value to publish and a Check now button.",
         "caption": "The Domains page gives the exact name and value of the record. Press Check now once the record is in place."
       },
       "domain-file": {
-        "alt": "The Domains page with the method File on the site selected. It shows the line the text file must contain and the address to serve it at.",
+        "alt": "The step File on the site. It shows the line the text file must contain, the address to serve it at and a Check now button.",
         "caption": "The file method on the Domains page: the line to put in the file, and the address it must answer at."
       },
       "domain-meta": {
-        "alt": "The Domains page with the method Meta tag selected. It shows the tag to place in the head of the home page.",
+        "alt": "The step Meta tag. It shows the tag to place in the head of the home page and a Check now button.",
         "caption": "The meta tag method on the Domains page, with the tag to copy."
       },
       "domain-mailbox": {
-        "alt": "The Domains page with the method Role mailbox selected. It has a field for the mailbox with a Send code button, and a field for the code from the mail with a Verify button.",
-        "caption": "The role mailbox method: choose the mailbox, send the code and enter it on the same page."
+        "alt": "The step that asks where we mail the code. Seven mailboxes to choose from, such as admin@ and security@, and a button Send code.",
+        "caption": "The role mailbox method: choose the mailbox and send the code. You enter it on the next screen."
       },
       "domain-verified": {
-        "alt": "The Domains page after a successful check. example.com is marked Verified, with the method, the date the proof is valid until, the account and the hostnames it covers.",
-        "caption": "After a successful check the page shows the proof on record: how it was given, until when it is valid and which hostnames it covers."
+        "alt": "The Domains page after a successful check. example.com is marked Verified. The proof on record is opened: the method, the date it is valid until, the account and the hostnames it covers.",
+        "caption": "After a successful check, Proof on record shows how the proof was given, until when it is valid and which hostnames it covers."
       },
       "report-key": {
-        "alt": "The Report key page with two fields for the passphrase and a button Create report key.",
+        "alt": "The first step on the Report key page: a field for the passphrase and a button Next.",
         "caption": "Choose your passphrase on the Report key page. It cannot be reset, so store it in a password manager."
       },
       "report-key-ready": {
@@ -2035,11 +2035,11 @@
         "caption": "The recovery kit is on the Report key page. Download it and keep it apart from the passphrase."
       },
       "choose-package": {
-        "alt": "The page for a new test with the packages Quick scan, Pentest and Deep, each with its price and what it includes, and a card for larger or recurring work on request. Pentest is selected.",
+        "alt": "The step of a new test that asks which package: Quick scan, Pentest or Deep, each with its price. Pentest is selected and shows what it includes.",
         "caption": "The packages as you choose them when you start a test."
       },
       "authorize-start": {
-        "alt": "The step Authorization of a new test. A ticked box confirms that you own the domain or are authorized to act for its owner, and the button under it pays for the test and starts it.",
+        "alt": "The last step of a new test, with the domain, the package and the price. A ticked box confirms that you own the domain or are authorized to act for its owner, and the button under it pays for the test and starts it.",
         "caption": "Before a test starts you confirm that you may have the site tested. We keep that record with the test."
       },
       "test-running": {

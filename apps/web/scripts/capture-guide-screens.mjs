@@ -31,7 +31,7 @@ import { sealForKey } from "../tests/support/crypto.mjs";
 import { disconnect, prisma } from "../tests/support/db.mjs";
 import { TEST, WEB_ROOT } from "../tests/support/env.mjs";
 import { waitForApp } from "../tests/support/http.mjs";
-import { deliveryFromMail, hydrated, patientWorker } from "../tests/support/journey.mjs";
+import { deliveryFromMail, hydrated, nextButton, patientWorker } from "../tests/support/journey.mjs";
 import { inbox } from "../tests/support/mail.mjs";
 import { payFakeCheckout } from "../tests/support/money.mjs";
 import { drainQueue } from "../tests/support/queue.mjs";
@@ -337,9 +337,12 @@ async function run(browser, locale) {
 
   // The parts of the pages the pictures show.
   const room = { x: 16, top: 16, bottom: 16 };
-  const domainHead = (target) => target.locator("[data-method]").locator("xpath=ancestor::section[1]/div[1]");
-  const domainProof = (target) => target.locator("[data-method]").locator("xpath=ancestor::section[1]/div[./dl]");
-  const method = { around: [domainHead, "[data-method]"], pad: { ...room, bottom: 12 } };
+  // One step of a flow, from "Step 2 of 3" down to its big button. On a phone that button stays at the bottom of
+  // the window; a picture is longer than the window, so there it stands under the answers.
+  const step = {
+    css: "[data-step-screen] .sticky{position:static!important}",
+    clip: (kind) => ({ around: ["[data-steps]"], pad: kind === "desktop" ? { x: 63, top: 16, bottom: 20 } : room }),
+  };
   const status = (target) => target.locator("h1").locator("xpath=../following-sibling::span[1]");
   const notes = (target) => target.locator(icon("psychology")).first().locator("xpath=ancestor::section[1]");
   const findingsCard = (target) => target.locator(icon("bug_report")).first().locator('xpath=ancestor::div[contains(@class,"rounded")][1]');
@@ -358,54 +361,47 @@ async function run(browser, locale) {
 
   // 2. The domain, and the DNS record that proves control of it.
   await page.goto("/domains");
-  await page.locator("#hostname").fill(HOST);
-  await page.locator("form:has(#hostname) button").click();
+  await hydrated(nextButton(page));
+  await page.locator('input[name="hostname"]').fill(HOST);
+  await nextButton(page).click();
   const domain = await until(() => prisma.domain.findFirst({ where: { userId: user.id, hostname: HOST } }), "the domain row");
   const panel = `/domains?domain=${domain.id}`;
-  await shot("domain-dns", { url: `${panel}&method=dns`, clip: method });
-  await shot("domain-file", { url: `${panel}&method=file`, clip: method });
-  await shot("domain-meta", { url: `${panel}&method=meta`, clip: method });
-  await shot("domain-mailbox", { url: `${panel}&method=email`, clip: method });
+  await shot("domain-dns", { url: `${panel}&method=dns`, ...step });
+  await shot("domain-file", { url: `${panel}&method=file`, ...step });
+  await shot("domain-meta", { url: `${panel}&method=meta`, ...step });
+  await shot("domain-mailbox", { url: `${panel}&method=email&step=mailbox`, ...step });
 
   await publishTxt(HOST, publishValueFor(domain));
   await page.goto(`${panel}&method=dns`);
-  await page.locator('form:has(input[name="method"][value="dns"]) button').first().click();
+  await page.locator('form[data-method="dns"] button[type="submit"]').click();
   await until(async () => (await prisma.domain.findUnique({ where: { id: domain.id } })).status === "VERIFIED", "the DNS check to verify the domain");
-  await shot("domain-verified", { url: panel, clip: { around: [domainHead, domainProof], pad: { ...room, bottom: 0 } } });
+  // The proof on record is behind a toggle.
+  await shot("domain-verified", { url: panel, prepare: (target) => target.locator("[data-steps] details > summary").first().click(), ...step });
 
   // 3. The report passphrase, and the recovery kit that comes with the key.
-  await shot("report-key", { url: "/report-key", clip: { around: [{ card: 'input[type="password"]' }] } });
+  await shot("report-key", { url: "/report-key", ...step });
   await page.goto("/report-key");
-  const create = page.getByRole("button", { name: "Create report key" });
-  await hydrated(create);
+  await hydrated(nextButton(page));
   await page.getByLabel("Passphrase", { exact: true }).fill(PASSPHRASE);
+  await nextButton(page).click();
   await page.getByLabel("Repeat passphrase").fill(PASSPHRASE);
-  await create.click();
-  await page.getByRole("heading", { name: "Report key is ready" }).waitFor({ timeout: 120_000 });
-  await shot("report-key-ready", { url: "/report-key", clip: { around: [{ card: icon("download") }] } });
+  await page.getByRole("button", { name: "Create report key" }).click();
+  await page.getByRole("heading", { name: "Save your recovery kit" }).waitFor({ timeout: 120_000 });
+  await shot("report-key-ready", { url: "/report-key", ...step });
 
   // 4. The package and the authorization. An empty queue and a scanner that asks for work give the run page an estimate.
   const worker = patientWorker();
   await drainQueue();
   await worker.claim();
-  const choose = async (target) => {
-    await target.locator('input[name="domainId"]').first().check({ force: true });
-    await target.locator(`label[data-package="${TIER}"]`).click();
-    await target.locator(`button[data-start="${TIER}"]`).waitFor({ state: "visible", timeout: 30_000 });
-    await target.locator('input[name="consent"]').check({ force: true });
+  const order = `/assessments/new?domain=${domain.id}&tier=${TIER}`;
+  const authorize = async (target) => {
+    await hydrated(target.locator(`button[data-start="${TIER}"]`));
+    await target.locator('input[name="consent"]').check();
   };
-  await shot("choose-package", {
-    url: "/assessments/new",
-    prepare: choose,
-    clip: (kind) =>
-      kind === "desktop"
-        ? { around: ['label[data-package="RECON"]', '[data-package="on-request"]'], pad: { x: 26, top: 102, bottom: 12 } }
-        : { around: ['label[data-package="RECON"]', 'label[data-package="PENTEST"]'], pad: { x: 22, top: 110, bottom: 14 } },
-  });
-  await shot("authorize-start", { clip: { around: [{ card: 'input[name="consent"]' }, `button[data-start="${TIER}"]`] } });
-  await page.goto("/assessments/new");
-  await choose(page);
-  await hydrated(page.locator(`button[data-start="${TIER}"]`));
+  await shot("choose-package", { url: `${order}&step=2`, ...step });
+  await shot("authorize-start", { url: `${order}&step=3`, prepare: authorize, ...step });
+  await page.goto(`${order}&step=3`);
+  await authorize(page);
   const queuedSince = Date.now();
   await page.locator(`button[data-start="${TIER}"]`).click();
   await payFakeCheckout(page);

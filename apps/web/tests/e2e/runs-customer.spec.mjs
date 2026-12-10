@@ -43,7 +43,9 @@ test("the form asks for the authorization for every package and for a second con
   await nextButton(page).click();
   await expect(stepHeading(page)).toHaveText("Which package?");
   await expect(tier("PENTEST")).toBeChecked();
-  await expect(page.getByText("Usually 2 to 6 hours once it starts")).toBeVisible();
+  // What is in a package shows for the one that is chosen.
+  await expect(page.getByText("Usually 12 to 24 hours once it starts")).toBeVisible();
+  await expect(page.getByText("Usually 2 to 6 hours once it starts")).toBeHidden();
   await nextButton(page).click();
 
   // Step 3: the price and the authorization, on one screen.

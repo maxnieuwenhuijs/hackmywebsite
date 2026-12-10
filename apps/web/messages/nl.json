@@ -2007,27 +2007,27 @@
         "caption": "Na het inloggen toont het dashboard de drie stappen naar een eerste rapport."
       },
       "domain-dns": {
-        "alt": "De pagina Domeinen voor example.com met de methode DNS-record gekozen. Je ziet het recordtype TXT, de naam _hackmywebsite.example.com, de waarde die je publiceert en de knop Nu controleren.",
+        "alt": "De stap DNS-record voor example.com. Je ziet het recordtype TXT, de naam _hackmywebsite.example.com, de waarde die je publiceert en de knop Nu controleren.",
         "caption": "De pagina Domeinen geeft de exacte naam en waarde van het record. Klik op Nu controleren zodra het record er staat."
       },
       "domain-file": {
-        "alt": "De pagina Domeinen met de methode Bestand op de site gekozen. Je ziet de regel die in het tekstbestand moet staan en het adres waarop het bereikbaar moet zijn.",
+        "alt": "De stap Bestand op de site. Je ziet de regel die in het tekstbestand moet staan, het adres waarop het bereikbaar moet zijn en de knop Nu controleren.",
         "caption": "De bestandsmethode op de pagina Domeinen: de regel voor in het bestand, en het adres waarop het moet antwoorden."
       },
       "domain-meta": {
-        "alt": "De pagina Domeinen met de methode Metatag gekozen. Je ziet de tag die in de head van de homepage moet komen.",
+        "alt": "De stap Metatag. Je ziet de tag die in de head van de homepage moet komen en de knop Nu controleren.",
         "caption": "De metatagmethode op de pagina Domeinen, met de tag om te kopiëren."
       },
       "domain-mailbox": {
-        "alt": "De pagina Domeinen met de methode Functioneel mailadres gekozen. Er is een veld voor het mailadres met de knop Code versturen, en een veld voor de code uit de mail met de knop Verifiëren.",
-        "caption": "De methode met een functioneel mailadres: kies het adres, verstuur de code en vul die op dezelfde pagina in."
+        "alt": "De stap die vraagt waar we de code naartoe mailen. Je kiest uit zeven mailadressen, zoals admin@ en security@, en er is een knop Code versturen.",
+        "caption": "De methode met een functioneel mailadres: kies het adres en verstuur de code. Op het volgende scherm vul je hem in."
       },
       "domain-verified": {
-        "alt": "De pagina Domeinen na een geslaagde controle. example.com staat op Geverifieerd, met de methode, de datum tot wanneer het bewijs geldig is, het account en de hostnamen die eronder vallen.",
-        "caption": "Na een geslaagde controle toont de pagina het vastgelegde bewijs: hoe het is geleverd, tot wanneer het geldig is en voor welke hostnamen het geldt."
+        "alt": "De pagina Domeinen na een geslaagde controle. example.com staat op Geverifieerd. Het vastgelegde bewijs is opengeklapt: de methode, de datum tot wanneer het geldig is, het account en de hostnamen die eronder vallen.",
+        "caption": "Na een geslaagde controle zie je bij Vastgelegd bewijs hoe het is geleverd, tot wanneer het geldig is en voor welke hostnamen het geldt."
       },
       "report-key": {
-        "alt": "De pagina Rapportsleutel met twee velden voor de wachtwoordzin en de knop Rapportsleutel maken.",
+        "alt": "De eerste stap op de pagina Rapportsleutel: een veld voor de wachtwoordzin en de knop Volgende.",
         "caption": "Kies je wachtwoordzin op de pagina Rapportsleutel. Herstellen kan niet, dus bewaar hem in een wachtwoordmanager."
       },
       "report-key-ready": {
@@ -2035,11 +2035,11 @@
         "caption": "De herstelkit staat op de pagina Rapportsleutel. Download hem en bewaar hem apart van de wachtwoordzin."
       },
       "choose-package": {
-        "alt": "De pagina voor een nieuwe test met de pakketten Snelle scan, Pentest en Deep, elk met de prijs en wat erin zit, en een kaart voor groter of terugkerend werk op aanvraag. Pentest is gekozen.",
+        "alt": "De stap van een nieuwe test die vraagt welk pakket: Snelle scan, Pentest of Deep, elk met de prijs. Pentest is gekozen en laat zien wat erin zit.",
         "caption": "De pakketten zoals je ze kiest wanneer je een test start."
       },
       "authorize-start": {
-        "alt": "De stap Machtiging van een nieuwe test. Een aangevinkt vakje bevestigt dat het domein van jou is of dat je bevoegd bent om namens de eigenaar te handelen, en de knop eronder betaalt de test en start hem.",
+        "alt": "De laatste stap van een nieuwe test, met het domein, het pakket en de prijs. Een aangevinkt vakje bevestigt dat het domein van jou is of dat je bevoegd bent om namens de eigenaar te handelen, en de knop eronder betaalt de test en start hem.",
         "caption": "Voordat een test start, bevestig je dat je de site mag laten testen. Die vastlegging bewaren we bij de test."
       },
       "test-running": {
