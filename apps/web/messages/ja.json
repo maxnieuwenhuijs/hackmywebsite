@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "承諾済みの評価のみ。テスト開始前に所有を確認します。",
     "pricing": "料金",
+    "guides": "ガイド",
     "start": "始める",
     "signIn": "ログイン",
     "reportAbuse": "不正利用を報告",
@@ -93,9 +94,11 @@
   },
   "siteHeader": {
     "sampleReport": "サンプルレポート",
+    "guides": "ガイド",
     "pricing": "料金",
     "signIn": "ログイン",
-    "start": "始める"
+    "start": "始める",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -405,7 +408,7 @@
       "amounts": {
         "errorAmount": "{min} 以上の金額を入力してください。",
         "errorMax": "1 回のチャージの上限は {max} です。",
-        "cleanText": "テストの結果がクリーンだった場合、請求額と {keep} のうち低い方を当社が受け取り、残りを残高に戻します。{review} を超える返金は、追加前に当社チームが確認します。",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "チャージは任意です。{min}(税抜)からクレジットを追加でき、テストはそこから開始されます。各チャージは 42 日間使用でき、その後の残額は失効します。"
       },
       "lotSource": {
@@ -841,7 +844,8 @@
       "package": "2. パッケージ",
       "balance": "あなたの残高: {amount} 利用可能",
       "packageNote1": "クイックスキャンはサイトをマッピングし、読み取り専用のリクエストでチェックします。Pentest はデータを変更せずにスウォーム全体を実行します。Deep テストは、明示的な同意がある場合に限り、自身が作成したオブジェクトを変更して影響を証明することもあります。価格は税抜です。VAT が適用される場合は、Stripe がチェックアウト時に加算します。",
-      "packageNote2": "完了したテストは価格どおり、問題なしの結果なら最大 €50 です。早期に終了したテストや停止したテストは、価格を上限として作業分の料金となります。テストで使わなかった分は、そのクレジットが有効な間、残高に残ります。日付はウォレットのページに表示されます。",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "cleanFee": "Clean result: we keep {fee}",
       "usually": "開始後、通常 {typical}",
       "quote": "見積りを依頼",
       "fifo": "テストは先着順で処理されます。",
@@ -1278,7 +1282,7 @@
       },
       "clean": {
         "q": "何も見つからなかった場合は?",
-        "a": "カバー範囲が完全で、中以上の確認済み指摘がなく、高または重大の疑いもない場合、結果は問題なしと見なされます。その場合のお支払いは最大 €50 です。残りの金額はすぐに残高へ返金されます。€250 を超える場合は、当社チームの確認後に返金されます。"
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "テストが失敗した場合は?",
@@ -1364,7 +1368,8 @@
       "exVat": "税抜",
       "start": "始める",
       "quote": "見積りを依頼",
-      "footnote": "VAT が適用される場合は、Stripe がチェックアウト時に加算します。未使用の残高は 42 日間有効です。何も見つからなかった場合のお支払いは最大 €50 です。"
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "レポートを読めるのはあなただけです。",
@@ -1415,6 +1420,16 @@
       "text": "テストの流れはご覧のとおりです。数分で始められます。",
       "start": "今すぐ始める",
       "prices": "料金を見る"
+    },
+    "guides": {
+      "title": "ガイドと活用例。",
+      "text": "テストの始め方、サイトの所有者にとっての利点、そしてサイトの種類ごとの進め方。",
+      "all": "すべてのガイド",
+      "kinds": {
+        "tutorial": "使い方",
+        "explainer": "理由と選び方",
+        "useCase": "活用例"
+      }
     }
   },
   "scrollFilm": {
@@ -2307,5 +2322,28 @@
     "findingsHint": "テスト終了時のスナップショット",
     "progressHint": "テスト中に公開",
     "foot": "hackmywebsite.ai のローカルプレビューで生成されました。実際の評価レポートはワーカーが作成して封印し、すべての検出結果の証拠を含みます。"
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

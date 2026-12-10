@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Nur autorisierte Prüfungen. Das Eigentum wird vor dem Start eines Laufs geprüft.",
     "pricing": "Preise",
+    "guides": "Ratgeber",
     "start": "Starten",
     "signIn": "Anmelden",
     "reportAbuse": "Missbrauch melden",
@@ -93,9 +94,11 @@
   },
   "siteHeader": {
     "sampleReport": "Beispielbericht",
+    "guides": "Ratgeber",
     "pricing": "Preise",
     "signIn": "Anmelden",
-    "start": "Starten"
+    "start": "Starten",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -405,7 +408,7 @@
       "amounts": {
         "errorAmount": "Geben Sie einen Betrag von mindestens {min} ein.",
         "errorMax": "Eine einzelne Aufladung darf höchstens {max} betragen.",
-        "cleanText": "Wenn ein Lauf ohne Befund endet, behalten wir den niedrigeren Betrag aus Abbuchung und {keep} und schreiben den Rest Ihrem Guthaben gut. Eine Gutschrift über {review} prüft unser Team, bevor sie hinzugefügt wird.",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "Eine Aufladung ist optional: Laden Sie ab {min} zzgl. MwSt. Guthaben auf, und Tests starten daraus. Jede Aufladung ist 42 Tage nutzbar. Was danach übrig ist, verfällt."
       },
       "lotSource": {
@@ -841,7 +844,8 @@
       "package": "2. Paket",
       "balance": "Ihr Guthaben: {amount} verfügbar",
       "packageNote1": "Der Schnellscan erfasst die Website und prüft sie mit lesenden Anfragen. Der Pentest setzt den vollständigen Schwarm ein, ohne Daten zu verändern. Der Deep-Test darf zusätzlich die Auswirkung nachweisen, indem er selbst angelegte Objekte verändert, nur mit Ihrer ausdrücklichen Zustimmung. Preise zzgl. MwSt.; wo MwSt. anfällt, schlägt Stripe sie an der Kasse auf.",
-      "packageNote2": "Ein abgeschlossener Test kostet seinen Preis, ein sauberes Ergebnis höchstens €50. Ein Test, der früher endet oder den Sie stoppen, kostet die geleistete Arbeit, bis zum Preis. Was ein Lauf nicht verbraucht, bleibt auf Ihrem Guthaben, solange dieses Guthaben gültig ist. Die Guthabenseite zeigt die Daten.",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "cleanFee": "Clean result: we keep {fee}",
       "usually": "Meist {typical} nach dem Start",
       "quote": "Angebot anfragen",
       "fifo": "Läufe werden in der Reihenfolge des Eingangs bearbeitet.",
@@ -1278,7 +1282,7 @@
       },
       "clean": {
         "q": "Was, wenn nichts gefunden wird?",
-        "a": "Ein Ergebnis gilt als sauber, wenn die Abdeckung vollständig war, nichts ab mittlerer Stufe bestätigt wurde und nichts als hoch oder kritisch vermutet wird. Sie zahlen dann höchstens €50: Der Rest des Preises wird Ihrem Guthaben sofort gutgeschrieben, oder nach einer Prüfung durch unser Team, wenn es mehr als €250 sind."
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "Was, wenn der Lauf fehlschlägt?",
@@ -1364,7 +1368,8 @@
       "exVat": "zzgl. MwSt.",
       "start": "Starten",
       "quote": "Angebot anfragen",
-      "footnote": "Wo MwSt. anfällt, schlägt Stripe sie an der Kasse auf. Ungenutztes Guthaben bleibt 42 Tage gültig. Finden wir nichts, zahlen Sie höchstens €50."
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "Nur Sie können Ihren Bericht lesen.",
@@ -1415,6 +1420,16 @@
       "text": "Sie haben gesehen, wie ein Test abläuft. Starten Sie Ihren in wenigen Minuten.",
       "start": "Jetzt starten",
       "prices": "Preise ansehen"
+    },
+    "guides": {
+      "title": "Ratgeber und Anwendungsfälle.",
+      "text": "Wie Sie einen Test starten, was er Ihnen als Inhaber bringt und wie er für Ihre Art von Website aussieht.",
+      "all": "Alle Ratgeber",
+      "kinds": {
+        "tutorial": "So nutzen Sie es",
+        "explainer": "Warum und welcher",
+        "useCase": "Anwendungsfälle"
+      }
     }
   },
   "scrollFilm": {
@@ -2307,5 +2322,28 @@
     "findingsHint": "Stand am Ende des Laufs",
     "progressHint": "Während des Laufs veröffentlicht",
     "foot": "Erstellt von der lokalen Vorschau von hackmywebsite.ai. Ein echter Prüfbericht wird vom Worker geschrieben und versiegelt und enthält die Belege zu jedem Befund."
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

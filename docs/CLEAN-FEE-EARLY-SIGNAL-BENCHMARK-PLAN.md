@@ -1,6 +1,13 @@
 # Early clean-signal benchmark plan — Flash vs Elite
 
 Status: **plan only, not run**. Date: 2026-12-10.
+
+**Update, later on 2026-12-10:** the flat €50/€100 clean fee became a fee per package and model:
+Quick scan €50/€100, Pentest €100/€150, Deep €200/€300 (Flash/Elite). See
+[`CLEAN-FEE-PER-PACKAGE.md`](CLEAN-FEE-PER-PACKAGE.md). The questions and decision rules below stay
+as they are, but read "€50 / €100" as the Quick-scan pair and compare each package's early cost with
+its own fee.
+
 Decision this unblocks: whether the €50 / €100 clean-result fee also covers an **initial research
 phase**, so we can tell a customer early that “nothing is coming out”, and whether we can sell or
 advertise that early conclusion.
@@ -182,7 +189,7 @@ Store the raw runs in `scans/` (gitignored) and put only the aggregate results i
 | Hard cap before explicit approval | — | **$100 for the pilot** |
 
 Do not start the confirm phase on the pilot’s budget. The pilot is enough to reject an unsafe early
-signal. The existing clean fee is unchanged while this runs.
+signal. The existing clean fee is not changed again while this runs.
 
 ## 8. Deliverables
 

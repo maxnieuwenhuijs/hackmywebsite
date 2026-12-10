@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Solo analisi autorizzate. La proprietà viene verificata prima dell’avvio di un test.",
     "pricing": "Prezzi",
+    "guides": "Guide",
     "start": "Inizia",
     "signIn": "Accedi",
     "reportAbuse": "Segnala un abuso",
@@ -93,9 +94,11 @@
   },
   "siteHeader": {
     "sampleReport": "Report di esempio",
+    "guides": "Guide",
     "pricing": "Prezzi",
     "signIn": "Accedi",
-    "start": "Inizia"
+    "start": "Inizia",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -405,7 +408,7 @@
       "amounts": {
         "errorAmount": "Inserisci un importo di almeno {min}.",
         "errorMax": "Una singola ricarica può essere al massimo di {max}.",
-        "cleanText": "Quando un test si chiude senza risultati, tratteniamo il minore tra l’addebito e {keep} e riaccreditiamo il resto sul tuo saldo. Un accredito superiore a {review} viene controllato dal nostro team prima di essere aggiunto.",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "La ricarica è facoltativa: aggiungi credito da {min}, IVA esclusa, e i test partono da lì. Ogni ricarica si può usare per 42 giorni. Quello che ne resta dopo scade."
       },
       "lotSource": {
@@ -841,7 +844,8 @@
       "package": "2. Pacchetto",
       "balance": "Il tuo saldo: {amount} disponibili",
       "packageNote1": "La Scansione rapida mappa il sito e lo controlla con richieste in sola lettura. Il Pentest esegue lo sciame completo senza modificare dati. Il test Deep può anche dimostrare l’impatto modificando oggetti creati da sé, solo con il tuo consenso esplicito. I prezzi sono IVA esclusa; dove si applica l’IVA, Stripe la aggiunge al checkout.",
-      "packageNote2": "Un test completato costa il suo prezzo, un risultato pulito al massimo €50. Un test che termina prima o che interrompi costa il lavoro svolto, fino al prezzo. Ciò che un test non usa resta sul tuo saldo finché quel credito è valido. La pagina del saldo mostra le date.",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "cleanFee": "Clean result: we keep {fee}",
       "usually": "Di solito {typical} dall’avvio",
       "quote": "Chiedi un preventivo",
       "fifo": "I test vengono gestiti in ordine di arrivo.",
@@ -1278,7 +1282,7 @@
       },
       "clean": {
         "q": "E se non viene trovato nulla?",
-        "a": "Un risultato è pulito quando la copertura è stata completa, nulla è stato confermato a livello medio o superiore e nulla è sospetto a livello alto o critico. In quel caso paghi al massimo €50: il resto del prezzo viene riaccreditato subito sul tuo saldo, oppure dopo un controllo del nostro team se supera €250."
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "E se il test fallisce?",
@@ -1364,7 +1368,8 @@
       "exVat": "IVA esclusa",
       "start": "Inizia",
       "quote": "Chiedi un preventivo",
-      "footnote": "Dove si applica l’IVA, Stripe la aggiunge al checkout. Il saldo non usato resta valido 42 giorni. Se non troviamo nulla, paghi al massimo €50."
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "Solo tu puoi leggere il tuo report.",
@@ -1415,6 +1420,16 @@
       "text": "Hai visto come si svolge un test. Avvia il tuo in pochi minuti.",
       "start": "Inizia ora",
       "prices": "Vedi i prezzi"
+    },
+    "guides": {
+      "title": "Guide e casi d’uso.",
+      "text": "Come avviare un test, cosa ti dà come proprietario e come funziona per il tuo tipo di sito.",
+      "all": "Tutte le guide",
+      "kinds": {
+        "tutorial": "Come si usa",
+        "explainer": "Perché e quale",
+        "useCase": "Casi d’uso"
+      }
     }
   },
   "scrollFilm": {
@@ -2307,5 +2322,28 @@
     "findingsHint": "Stato alla fine del test",
     "progressHint": "Pubblicati durante il test",
     "foot": "Generato dall’anteprima locale di hackmywebsite.ai. Un vero report di valutazione viene scritto e sigillato dal worker e contiene le prove di ogni risultato."
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

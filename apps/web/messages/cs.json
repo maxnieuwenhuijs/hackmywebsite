@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Pouze autorizované testy. Vlastnictví ověřujeme před spuštěním testu.",
     "pricing": "Ceník",
+    "guides": "Návody",
     "start": "Začít",
     "signIn": "Přihlásit se",
     "reportAbuse": "Nahlásit zneužití",
@@ -93,9 +94,11 @@
   },
   "siteHeader": {
     "sampleReport": "Ukázková zpráva",
+    "guides": "Návody",
     "pricing": "Ceník",
     "signIn": "Přihlásit se",
-    "start": "Začít"
+    "start": "Začít",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -405,7 +408,7 @@
       "amounts": {
         "errorAmount": "Zadejte částku alespoň {min}.",
         "errorMax": "Jedno dobití může být nejvýše {max}.",
-        "cleanText": "Když test skončí s čistým výsledkem, ponecháme si nižší z částek: poplatek, nebo {keep}, a zbytek vrátíme na váš zůstatek. Kredit nad {review} před připsáním zkontroluje náš tým.",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "Dobití je volitelné: přidejte kredit od {min} bez DPH a testy se z něj spouštějí. Každé dobití lze využít 42 dní. Co z něj potom zbude, propadne."
       },
       "lotSource": {
@@ -841,7 +844,8 @@
       "package": "2. Balíček",
       "balance": "Váš zůstatek: k dispozici {amount}",
       "packageNote1": "Rychlý sken zmapuje web a zkontroluje ho čtecími požadavky. Pentest spustí celý roj bez změny dat. Test Deep smí navíc prokázat dopad změnou objektů, které sám vytvoří, jen s vaším výslovným souhlasem. Ceny jsou bez DPH; kde se DPH uplatňuje, připočte ji Stripe při platbě.",
-      "packageNote2": "Dokončený test stojí svou cenu, čistý výsledek nejvýše €50. Test, který skončí předčasně nebo který zastavíte, stojí odvedenou práci, nejvýše však cenu. Co test nevyužije, zůstane na vašem zůstatku, dokud je kredit platný. Data najdete na stránce peněženky.",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "cleanFee": "Clean result: we keep {fee}",
       "usually": "Po spuštění obvykle {typical}",
       "quote": "Požádat o nabídku",
       "fifo": "Testy se zpracovávají v pořadí příchodu.",
@@ -1278,7 +1282,7 @@
       },
       "clean": {
         "q": "Co když se nic nenajde?",
-        "a": "Výsledek je čistý, když bylo pokrytí úplné, nic nebylo potvrzeno se střední nebo vyšší závažností a nic není podezřelé s vysokou nebo kritickou závažností. Pak zaplatíte nejvýše €50: zbytek ceny se vám hned vrátí na zůstatek, nebo po kontrole naším týmem, pokud jde o víc než €250."
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "Co když test selže?",
@@ -1364,7 +1368,8 @@
       "exVat": "bez DPH",
       "start": "Začít",
       "quote": "Požádat o nabídku",
-      "footnote": "Kde se DPH uplatňuje, připočte ji Stripe při platbě. Nevyužitý zůstatek platí 42 dnů. Pokud nic nenajdeme, zaplatíte nejvýše €50."
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "Vaši zprávu můžete číst jen vy.",
@@ -1415,6 +1420,16 @@
       "text": "Viděli jste, jak test probíhá. Ten svůj spustíte za pár minut.",
       "start": "Začít hned",
       "prices": "Zobrazit ceny"
+    },
+    "guides": {
+      "title": "Návody a příklady použití.",
+      "text": "Jak spustit test, co vám jako majiteli přinese a jak vypadá pro váš typ webu.",
+      "all": "Všechny návody",
+      "kinds": {
+        "tutorial": "Jak na to",
+        "explainer": "Proč a který",
+        "useCase": "Příklady použití"
+      }
     }
   },
   "scrollFilm": {
@@ -2307,5 +2322,28 @@
     "findingsHint": "Stav na konci testu",
     "progressHint": "Zveřejněno během testu",
     "foot": "Vygenerováno lokálním náhledem hackmywebsite.ai. Skutečnou zprávu z testu píše a pečetí worker a obsahuje důkazy ke každému nálezu."
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

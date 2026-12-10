@@ -207,6 +207,7 @@ export default async function NewAssessmentPage({
                         {priceLabelText(tAll, f, entry)}
                       </span>
                     </span>
+                    <span className="mt-1 block text-[11px] text-slate-500" data-clean-fee={CLEAN_FEE_CENTS[entry.tier]}>{t("cleanFee", { fee: f.eur(CLEAN_FEE_CENTS[entry.tier]) })}</span>
                     <span className="mt-2 block text-xs leading-5 text-slate-500">{tAll(`packages.${entry.tier}.summary`)}</span>
                     <ul className="mt-3 space-y-1.5">
                       {entry.contents.map((_, index) => tAll(`packages.${entry.tier}.contents.${index}`)).map((item) => (
@@ -256,7 +257,8 @@ export default async function NewAssessmentPage({
                     (excl. VAT). Tick this box and the package you start is the Elite variant at that price.
                   </span>
                   <span className="mt-1 block text-xs leading-5 text-slate-600">
-                    If Elite finds nothing, we keep {f.eur(ELITE_CLEAN_FEE_CENTS)} instead of {f.eur(CLEAN_FEE_CENTS)}.
+                    If Elite finds nothing, we keep{" "}
+                    {PACKAGES.filter((entry) => entry.premium).map((entry) => `${entry.name} ${f.eur(ELITE_CLEAN_FEE_CENTS[entry.tier])}`).join(" · ")}.
                   </span>
                 </span>
               </label>

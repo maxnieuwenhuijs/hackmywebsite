@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "केवल अनुमति प्राप्त जाँचें। जाँच शुरू होने से पहले स्वामित्व सत्यापित किया जाता है।",
     "pricing": "कीमतें",
+    "guides": "गाइड",
     "start": "शुरू करें",
     "signIn": "साइन इन करें",
     "reportAbuse": "दुरुपयोग की रिपोर्ट करें",
@@ -93,9 +94,11 @@
   },
   "siteHeader": {
     "sampleReport": "नमूना रिपोर्ट",
+    "guides": "गाइड",
     "pricing": "कीमतें",
     "signIn": "साइन इन करें",
-    "start": "शुरू करें"
+    "start": "शुरू करें",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -405,7 +408,7 @@
       "amounts": {
         "errorAmount": "कम से कम {min} की राशि डालें।",
         "errorMax": "एक टॉप-अप अधिकतम {max} का हो सकता है।",
-        "cleanText": "जब कोई जाँच साफ़ नतीजे के साथ लौटती है, तो हम शुल्क और {keep} में से कम राशि रखते हैं और बाकी आपके बैलेंस में वापस जमा करते हैं। {review} से ज़्यादा का क्रेडिट जोड़ने से पहले हमारी टीम उसे जाँचती है।",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "टॉप-अप वैकल्पिक है: {min} से क्रेडिट जोड़ें, VAT के बिना, और जाँचें उसी से शुरू होती हैं। हर टॉप-अप 42 दिनों तक इस्तेमाल किया जा सकता है। उसके बाद जो बचता है, वह समाप्त हो जाता है।"
       },
       "lotSource": {
@@ -841,7 +844,8 @@
       "package": "2. पैकेज",
       "balance": "आपका बैलेंस: {amount} उपलब्ध",
       "packageNote1": "क्विक स्कैन साइट का नक्शा बनाता है और केवल पढ़ने वाली रिक्वेस्ट से उसकी जाँच करता है। Pentest डेटा बदले बिना पूरा स्वॉर्म चलाता है। Deep टेस्ट अपने खुद बनाए ऑब्जेक्ट बदलकर असर भी साबित कर सकता है, केवल आपकी स्पष्ट सहमति से। कीमतें VAT के बिना हैं; जहाँ VAT लागू होता है, Stripe उसे चेकआउट पर जोड़ता है।",
-      "packageNote2": "पूरे हुए टेस्ट की कीमत उसकी तय कीमत है, साफ़ नतीजे की अधिकतम €50। जो टेस्ट जल्दी खत्म हो या जिसे आप रोकें, उसकी कीमत किए गए काम जितनी है, तय कीमत तक। जाँच में जो इस्तेमाल न हो, वह तब तक आपके बैलेंस में रहता है जब तक वह क्रेडिट मान्य है। वॉलेट पेज तारीखें दिखाता है।",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "cleanFee": "Clean result: we keep {fee}",
       "usually": "शुरू होने के बाद आमतौर पर {typical}",
       "quote": "कोटेशन माँगें",
       "fifo": "जाँचें उसी क्रम में होती हैं जिसमें वे आती हैं।",
@@ -1278,7 +1282,7 @@
       },
       "clean": {
         "q": "अगर कुछ न मिले तो?",
-        "a": "नतीजा साफ़ तब माना जाता है जब कवरेज पूरी हो, मध्यम या उससे ऊपर का कुछ भी पक्का न हुआ हो, और उच्च या गंभीर स्तर का कुछ भी संदिग्ध न हो। तब आप अधिकतम €50 चुकाते हैं: बाकी कीमत तुरंत आपके बैलेंस में वापस जमा हो जाती है, या €250 से ज़्यादा होने पर हमारी टीम की जाँच के बाद।"
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "अगर जाँच विफल हो जाए तो?",
@@ -1364,7 +1368,8 @@
       "exVat": "VAT के बिना",
       "start": "शुरू करें",
       "quote": "कोटेशन माँगें",
-      "footnote": "जहाँ VAT लागू होता है, Stripe उसे चेकआउट पर जोड़ता है। बिना इस्तेमाल हुआ बैलेंस 42 दिनों तक मान्य रहता है। अगर हमें कुछ नहीं मिलता, तो आप अधिकतम €50 चुकाते हैं।"
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "आपकी रिपोर्ट केवल आप पढ़ सकते हैं।",
@@ -1415,6 +1420,16 @@
       "text": "आपने देखा कि टेस्ट कैसे होता है। कुछ ही मिनटों में अपना टेस्ट शुरू करें।",
       "start": "अभी शुरू करें",
       "prices": "कीमतें देखें"
+    },
+    "guides": {
+      "title": "गाइड और उपयोग के मामले।",
+      "text": "टेस्ट कैसे शुरू करें, मालिक के रूप में आपको इससे क्या मिलता है और आपकी तरह की साइट के लिए यह कैसा दिखता है।",
+      "all": "सभी गाइड",
+      "kinds": {
+        "tutorial": "इस्तेमाल कैसे करें",
+        "explainer": "क्यों और कौन सा",
+        "useCase": "उपयोग के मामले"
+      }
     }
   },
   "scrollFilm": {
@@ -2307,5 +2322,28 @@
     "findingsHint": "जाँच के अंत का स्नैपशॉट",
     "progressHint": "जाँच के दौरान प्रकाशित",
     "foot": "hackmywebsite.ai के लोकल प्रीव्यू से बनाई गई। असली जाँच रिपोर्ट वर्कर लिखता और सील करता है, और उसमें हर नतीजे का सबूत होता है।"
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

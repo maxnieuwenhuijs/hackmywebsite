@@ -109,6 +109,130 @@ The test container was removed after the check. No API key was written to the wo
 - [ ] Compare a full report against a Windows run.
 - [ ] Decide: Linux becomes primary, or Windows remains the fallback.
 
+## Install a fresh worker host (2026-12-10)
+
+`scripts/install-worker-ubuntu.sh` installs everything the worker needs on Ubuntu 24.04 and is safe to
+run again:
+
+```bash
+sudo bash scripts/install-worker-ubuntu.sh            # install and verify
+sudo bash scripts/install-worker-ubuntu.sh --check    # only show what is there and what is missing
+```
+
+It installs Node 24 (NodeSource), `@deepseek-ai/dsh` globally with the documented allow-scripts list,
+nuclei from the signed release (checksum verified) into `/usr/local/bin`, the nuclei templates into
+`/opt/hmw/nuclei-templates`, Chromium (native package when the distro has one; on Ubuntu 24.04, where
+`chromium` is a snap stub, it installs Google Chrome stable instead), the Playwright browser
+dependencies when `apps/web/node_modules` exists, creates the `hmw` user and `/var/lib/hmw`, copies
+`deploy/worker.env.example` to `/etc/hmw/worker.env` (mode 600) and installs
+`deploy/hmw-worker.service`.
+
+Verified in a clean `ubuntu:24.04` container on 2026-12-10 (with Chromium skipped): Node `v24.24.0`,
+`dsh 0.2.2-rc.5`, nuclei `v3.11.1` with a verified checksum, 14,727 templates, the worker user and
+the mode-600 env file. The Chromium fallback path is exercised on the host itself, not in the
+container.
+
+Then:
+
+1. fill `/etc/hmw/worker.env` (portal URL, worker token, model, pricing file),
+2. write the model key to `/var/lib/hmw/.dsh/.credentials.yaml` (`DEEPSEEK_API_KEY`, `ORCAROUTER_API_KEY`),
+3. register the host on `/admin/workers` and its source address on `/admin/egress`,
+4. `systemctl enable --now hmw-worker` and watch `journalctl -u hmw-worker -f`.
+
+The script installs the **worker** host; the portal host needs only Docker and Compose. The nuclei
+command in `prompts/pentest.md` is portable now: on Linux it runs `nuclei` from PATH with
+`$HMW_NUCLEI_TEMPLATES`, and the legacy Windows path is kept for the current laptop worker.
+
+## From the userland worker (tmux) to the systemd service
+
+The first setup on a host can run without sudo (Node/DSH/nuclei under `~/`, the worker in tmux). To
+move that worker to the service, once `sudo` is available:
+
+```bash
+# one command that installs the system packages, Chromium, /etc/hmw and the unit
+sudo bash /opt/hackmywebsite/scripts/install-worker-ubuntu.sh
+
+# the env for systemd: EnvironmentFile does not expand $HOME, so write absolute paths
+sudo install -d -m 700 -o hmw -g hmw /etc/hmw
+sudo install -d -m 750 -o hmw -g hmw /var/lib/hmw /var/lib/hmw/.dsh /var/lib/hmw/worker-runs
+sed -e 's|^HMW_RUNS_DIR=.*|HMW_RUNS_DIR=/var/lib/hmw/worker-runs|' \
+    -e 's|^DSH_HOME=.*|DSH_HOME=/var/lib/hmw/.dsh|' \
+    -e 's|^HMW_NUCLEI_TEMPLATES=.*|HMW_NUCLEI_TEMPLATES=/opt/hmw/nuclei-templates|' \
+    -e 's|^HOME=.*|HOME=/var/lib/hmw|' \
+    ~/hmw-worker.env | sudo tee /etc/hmw/worker.env >/dev/null
+sudo chown hmw:hmw /etc/hmw/worker.env && sudo chmod 600 /etc/hmw/worker.env
+
+# the model key travels with the credentials file the unit's DSH home uses
+install -m 600 ~/.dsh/.credentials.yaml /var/lib/hmw/.dsh/.credentials.yaml
+
+# switch over
+sudo systemctl enable --now hmw-worker
+tmux kill-session -t hmw-worker 2>/dev/null || true
+sudo journalctl -u hmw-worker -f
+```
+
+The token is copied inside `~/hmw-worker.env` and never has to be typed:
+`sudo grep -c '^HMW_WORKER_TOKEN=' /etc/hmw/worker.env` prints `1`.
+
+## Scan traffic from the scan address, never the website address
+
+On the LeaseWeb portal host the scan address (95.211.87.72/26) and the website address
+(5.79.121.17/26) are both on eno1; the default route uses the website address. A worker that
+sends traffic without a policy route would be seen by targets as the website address. Route the
+worker user out through the scan address and its gateway (95.211.87.126):
+
+`ash
+cd /opt/hackmywebsite
+sudo bash scripts/worker-egress-route.sh apply      # table 100 + uid rule + verification
+sudo bash scripts/worker-egress-route.sh install-service   # keep it across reboots
+sudo systemctl restart hmw-worker
+`
+
+erify prints the route decision for the worker user and fetches https://api.ipify.org as that
+user: it must answer 95.211.87.72. Without the route the portal's heartbeat check ends a run
+inconclusive at no charge, so no scan traffic can leave from the website address. Also keep the
+portal's egress pool on the scan address only: a pool for the website address must never be ACTIVE
+(the portal would hand it out as a scan address). The PTR of the scan address must be
+scan01.hackmywebsite.ai; until LeaseWeb changes it the reverse name stays their default.
+
+## Switch the scan model to OrcaRouter
+
+The worker chooses the model **per claimed run**, from what the portal puts in the claim:
+
+| Claim | Model | Pricing | DSH overlay |
+|---|---|---|---|
+| normal run | Orca Flash `orca/orcacyber-flash-1.0` | `pricing.orca-flash.json` | `worker/model-orca-flash.patch.yml` |
+| Elite run (`run.premium === true` / `run.requestedModel` contains `ultra`) | Orca Ultra `orca/orcacyber-ultra-1.0` | `pricing.orca-ultra.json` | `worker/model-orca-ultra.patch.yml` |
+| no OrcaRouter key | `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` fallback (DeepSeek) | `DSH_PRICING_FILE` | none |
+
+The two overlays are in the checkout and are passed with `dsh --patch <file>` for the run:
+`scan-adapter.mjs` sets `DSH_EXTRA_PATCHES` to the chosen absolute path before `startScan`, and
+`dsh-runtime.mjs` appends `--patch` to the DSH command line on both platforms. They define the
+OrcaRouter provider (`apiKeyEnv: ORCAROUTER_API_KEY`) and `agent-default-model`; the Ultra overlay
+omits `reasoningEffort`, which Ultra does not support. The adapter also switches the runner's cost
+meter with `setPricingFile()`, so each run is metered with its own price table. The portal gives a
+worker one active run at a time, so this is a per-run switch in one long-lived worker process.
+
+**The OrcaRouter key is all the host needs.** Store it in the DSH home the worker uses and restart
+the worker:
+
+```bash
+cd /opt/hackmywebsite
+ORCAROUTER_API_KEY='sk-...' bash scripts/worker-set-orca.sh
+```
+
+The script stores the key in `~/.dsh/.credentials.yaml` (mode 600) and, when that home exists, in
+`/var/lib/hmw/.dsh/.credentials.yaml`, so both the tmux worker and the systemd unit find it. It
+does **not** install the Orca profile any more: the per-run `--patch` overlay supplies the provider
+and model, so there is nothing to set up front and no Ultra host variant to configure. Re-run it
+idempotently to rotate the key.
+
+`HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` are now only the fallback default (used when no OrcaRouter
+key is configured); leave the production values out of `/etc/hmw/worker.env` or keep them as the
+DeepSeek fallback. `DSH_PRICING_FILE` is likewise only the fallback price table. For a normal run
+the worker uses Flash and for an Elite run Ultra automatically from `run.premium` — there is no
+`--model` / `--pricing` flag to pass and no DSH smoke test needed for the switch.
+
 ## Requirements if the spike passes
 
 - Ubuntu 24.04 LTS

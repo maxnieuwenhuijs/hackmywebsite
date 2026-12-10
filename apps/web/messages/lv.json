@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Tikai pilnvaroti novērtējumi. Īpašumtiesības tiek pārbaudītas pirms testa sākuma.",
     "pricing": "Cenas",
+    "guides": "Ceļveži",
     "start": "Sākt",
     "signIn": "Pierakstīties",
     "reportAbuse": "Ziņot par ļaunprātīgu izmantošanu",
@@ -93,9 +94,11 @@
   },
   "siteHeader": {
     "sampleReport": "Ziņojuma paraugs",
+    "guides": "Ceļveži",
     "pricing": "Cenas",
     "signIn": "Pierakstīties",
-    "start": "Sākt"
+    "start": "Sākt",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -405,7 +408,7 @@
       "amounts": {
         "errorAmount": "Ievadiet summu vismaz {min}.",
         "errorMax": "Viens papildinājums var būt ne vairāk kā {max}.",
-        "cleanText": "Ja palaišana atgriežas tīra, mēs paturam mazāko no maksas un {keep} un atlikušo atgriežam jūsu atlikumā. Kredītu virs {review} pirms pievienošanas pārbauda mūsu komanda.",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "Papildinājums nav obligāts: pievienojiet kredītu no {min} bez PVN, un testi sāksies no tā. Katru papildinājumu var izmantot 42 dienas. Pēc tam atlikušais zaudē derīgumu."
       },
       "lotSource": {
@@ -841,7 +844,8 @@
       "package": "2. Pakete",
       "balance": "Jūsu atlikums: pieejami {amount}",
       "packageNote1": "Ātrā skenēšana kartē vietni un pārbauda to ar tikai lasīšanas pieprasījumiem. Pentest darbina pilnu spietu, nemainot datus. Deep tests var arī pierādīt ietekmi, mainot paša izveidotus objektus, tikai ar jūsu skaidru piekrišanu. Cenas norādītas bez PVN; ja piemērojams PVN, Stripe to pievieno norēķinoties.",
-      "packageNote2": "Pabeigts tests maksā savu cenu, tīrs rezultāts ne vairāk kā €50. Tests, kas beidzas agri vai ko jūs apturat, maksā paveikto darbu, līdz cenai. Tas, ko tests neizmanto, paliek jūsu atlikumā tik ilgi, kamēr šis kredīts ir derīgs. Maka lapā redzami datumi.",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "cleanFee": "Clean result: we keep {fee}",
       "usually": "Parasti {typical} pēc sākuma",
       "quote": "Pieprasīt piedāvājumu",
       "fifo": "Testi tiek apstrādāti secībā, kādā tie ienāk.",
@@ -1278,7 +1282,7 @@
       },
       "clean": {
         "q": "Ko darīt, ja nekas netiek atrasts?",
-        "a": "Rezultāts skaitās tīrs, ja pārklājums bija pilnīgs, nekas netika apstiprināts vidējā vai augstākā līmenī un nekas nav aizdomās augstā vai kritiskā līmenī. Tad jūs maksājat ne vairāk kā €50: pārējā cenas daļa uzreiz tiek atgriezta jūsu atlikumā vai pēc mūsu komandas pārbaudes, ja tā ir vairāk nekā €250."
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "Ko darīt, ja tests neizdodas?",
@@ -1364,7 +1368,8 @@
       "exVat": "bez PVN",
       "start": "Sākt",
       "quote": "Pieprasīt piedāvājumu",
-      "footnote": "Ja piemērojams PVN, Stripe to pievieno norēķinoties. Neizmantotais atlikums paliek derīgs 42 dienas. Ja neko neatrodam, jūs maksājat ne vairāk kā €50."
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "Tikai jūs varat izlasīt savu ziņojumu.",
@@ -1415,6 +1420,16 @@
       "text": "Jūs redzējāt, kā norit tests. Sāciet savu dažu minūšu laikā.",
       "start": "Sākt tagad",
       "prices": "Skatīt cenas"
+    },
+    "guides": {
+      "title": "Ceļveži un lietošanas gadījumi.",
+      "text": "Kā sākt testu, ko tas jums kā īpašniekam dod un kā tas izskatās jūsu vietnes veidam.",
+      "all": "Visi ceļveži",
+      "kinds": {
+        "tutorial": "Kā lietot",
+        "explainer": "Kāpēc un kurš",
+        "useCase": "Lietošanas gadījumi"
+      }
     }
   },
   "scrollFilm": {
@@ -2307,5 +2322,28 @@
     "findingsHint": "Stāvoklis palaišanas beigās",
     "progressHint": "Publicēts palaišanas laikā",
     "foot": "Ģenerēts hackmywebsite.ai lokālajā priekšskatījumā. Īstu novērtējuma ziņojumu raksta un aizzīmogo darbinieks, un tajā ir pierādījumi katram atradumam."
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

@@ -415,9 +415,13 @@ export async function heldRun({ userId, domain, budgetCents = 5000, tier = "RECO
   return run;
 }
 
+/** The clean fee per package, for the fixture below. Mirrors CLEAN_FEE_CENTS in src/lib/pricing.ts. */
+const CLEAN_FEE = { RECON: 5_000, PENTEST: 10_000, DEEP: 20_000 };
+
 /**
- * The state settleRun() leaves behind for a clean COMPLETE run whose credit is above
- * the review threshold: the full charge taken, a Refund row waiting for an admin, and the
+ * The state settleRun() leaves behind for a clean COMPLETE run of package `tier` (Deep by
+ * default) whose credit is above the review threshold: the full charge taken, a Refund row
+ * for the credit (the budget minus the clean fee of that tier) waiting for an admin, and the
  * audit row that remembers which top-up paid the charge (an approved credit goes back to
  * that top-up, see cleanCreditParts in src/lib/wallet.ts).
  * Written straight to the database for tests that cannot call settleRun() themselves
@@ -426,9 +430,9 @@ export async function heldRun({ userId, domain, budgetCents = 5000, tier = "RECO
  * exactly `budgetCents`; without it a new top-up of `budgetCents` is added first.
  * Returns { run, refund, creditCents, payment }.
  */
-export async function cleanCreditAwaitingReview({ userId, domain, budgetCents = 100_000, payment = null }) {
+export async function cleanCreditAwaitingReview({ userId, domain, budgetCents = 100_000, tier = "DEEP", payment = null }) {
   const topup = payment ?? (await addLot(userId, budgetCents)).payment;
-  const held = await heldRun({ userId, domain, budgetCents, tier: "DEEP" });
+  const held = await heldRun({ userId, domain, budgetCents, tier });
   const wallet = await prisma.wallet.findUniqueOrThrow({ where: { userId } });
   const available = wallet.balanceCents - wallet.heldCents;
   const at = Date.now();
@@ -445,7 +449,8 @@ export async function cleanCreditAwaitingReview({ userId, domain, budgetCents = 
     where: { id: held.id },
     data: { status: "COMPLETE", chargedCents: budgetCents, internalCostCents: Math.floor(budgetCents / 12.5), cleanCert: true, finishedAt: new Date(), findings: [], coverage: { complete: true } },
   });
-  const creditCents = budgetCents - 5000;
+  const fee = CLEAN_FEE[tier] ?? CLEAN_FEE.RECON;
+  const creditCents = Math.max(0, budgetCents - fee);
   const refund = await prisma.refund.create({
     data: { userId, runId: run.id, amountCents: creditCents, reason: "clean_result", status: "pending_review" },
   });

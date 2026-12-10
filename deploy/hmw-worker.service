@@ -1,0 +1,30 @@
+[Unit]
+Description=hackmywebsite.ai scan worker
+Documentation=https://github.com/maxnieuwenhuijs/hackmywebsite
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hmw
+Group=hmw
+WorkingDirectory=/opt/hackmywebsite
+EnvironmentFile=/etc/hmw/worker.env
+# A writable home for Chromium and DSH temp files; the model keys live in $DSH_HOME/.credentials.yaml.
+Environment=HOME=/var/lib/hmw
+ExecStart=/usr/bin/node worker/worker.mjs
+Restart=always
+RestartSec=10
+# The scan and the report pipeline write only under the checkout and the state directory.
+ReadWritePaths=/opt/hackmywebsite /var/lib/hmw /etc/hmw
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+LimitNOFILE=65536
+# Give the engine room to kill its whole process tree on a stop order.
+KillMode=mixed
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

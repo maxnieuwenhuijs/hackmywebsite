@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Endast behöriga tester. Ägarskapet verifieras innan en körning startar.",
     "pricing": "Priser",
+    "guides": "Guider",
     "start": "Kom igång",
     "signIn": "Logga in",
     "reportAbuse": "Anmäl missbruk",
@@ -93,9 +94,11 @@
   },
   "siteHeader": {
     "sampleReport": "Exempelrapport",
+    "guides": "Guider",
     "pricing": "Priser",
     "signIn": "Logga in",
-    "start": "Kom igång"
+    "start": "Kom igång",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -405,7 +408,7 @@
       "amounts": {
         "errorAmount": "Ange ett belopp på minst {min}.",
         "errorMax": "En enskild påfyllning får vara högst {max}.",
-        "cleanText": "När en körning kommer tillbaka ren behåller vi det lägsta av avgiften och {keep} och krediterar resten tillbaka till ditt saldo. En kredit över {review} kontrolleras av vårt team innan den läggs till.",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "En påfyllning är valfri: lägg till kredit från {min}, exklusive moms, så startar testerna från den. Varje påfyllning kan användas i 42 dagar. Det som återstår efter det förfaller."
       },
       "lotSource": {
@@ -841,7 +844,8 @@
       "package": "2. Paket",
       "balance": "Ditt saldo: {amount} tillgängligt",
       "packageNote1": "Snabbskanningen kartlägger webbplatsen och kontrollerar den med enbart läsande förfrågningar. Pentest kör hela svärmen utan att ändra data. Deep-testet kan också bevisa påverkan genom att ändra objekt som det själv skapar, bara med ditt uttryckliga samtycke. Priserna är exklusive moms; där moms gäller lägger Stripe till den i kassan.",
-      "packageNote2": "Ett avslutat test kostar sitt pris, ett rent resultat högst €50. Ett test som slutar i förtid eller som du stoppar kostar det utförda arbetet, upp till priset. Det som en körning inte använder stannar på ditt saldo så länge den krediten gäller. Saldosidan visar datumen.",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "cleanFee": "Clean result: we keep {fee}",
       "usually": "Oftast {typical} när det har startat",
       "quote": "Begär en offert",
       "fifo": "Körningar hanteras i turordning, först in, först ut.",
@@ -1278,7 +1282,7 @@
       },
       "clean": {
         "q": "Vad händer om inget hittas?",
-        "a": "Ett resultat räknas som rent när täckningen var fullständig, inget bekräftades på medel eller högre och inget misstänks på hög eller kritisk nivå. Då betalar du högst €50: resten av priset krediteras ditt saldo direkt, eller efter en kontroll av vårt team om det är mer än €250."
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "Vad händer om körningen misslyckas?",
@@ -1364,7 +1368,8 @@
       "exVat": "exklusive moms",
       "start": "Kom igång",
       "quote": "Begär en offert",
-      "footnote": "Där moms gäller lägger Stripe till den i kassan. Oanvänt saldo gäller i 42 dagar. Om vi inte hittar något betalar du högst €50."
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "Bara du kan läsa din rapport.",
@@ -1415,6 +1420,16 @@
       "text": "Du har sett hur ett test går till. Starta ditt eget på några minuter.",
       "start": "Starta nu",
       "prices": "Se priser"
+    },
+    "guides": {
+      "title": "Guider och användningsområden.",
+      "text": "Hur du startar ett test, vad det ger dig som ägare och hur det ser ut för din typ av webbplats.",
+      "all": "Alla guider",
+      "kinds": {
+        "tutorial": "Så använder du det",
+        "explainer": "Varför och vilket",
+        "useCase": "Användningsområden"
+      }
     }
   },
   "scrollFilm": {
@@ -2307,5 +2322,28 @@
     "findingsHint": "Ögonblicksbild vid körningens slut",
     "progressHint": "Publicerade under körningen",
     "foot": "Genererad av den lokala förhandsvisningen av hackmywebsite.ai. En riktig bedömningsrapport skrivs och förseglas av arbetsprocessen och innehåller bevisen för varje fynd."
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

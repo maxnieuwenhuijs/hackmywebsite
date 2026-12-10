@@ -5,8 +5,11 @@ import { directionOf } from "@/i18n/config";
 import { I18nProvider } from "@/i18n/client";
 import { messagesFor } from "@/i18n/messages";
 import { GLOBAL_CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
-import { getLocale, getT } from "@/i18n/server";
+import { getLocale, getT, getVisitorLocale } from "@/i18n/server";
 import { COMPANY as COMPANY_DETAILS } from "@/lib/company";
+import { hrefFor } from "@/lib/page-languages";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { LocaleSync } from "@/components/locale-sync";
 import { Logo } from "@/components/logo";
 
 // The company behind the site, shown in the footer. Only the company itself is Nerd B.V.; the email address is the
@@ -34,12 +37,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("title"),
     description: t("description"),
-    metadataBase: new URL("https://hackmywebsite.ai"),
+    metadataBase: new URL(SITE_URL),
     openGraph: {
       title: t("title"),
       description: t("ogDescription"),
-      url: "https://hackmywebsite.ai",
-      siteName: "hackmywebsite.ai",
+      url: SITE_URL,
+      siteName: SITE_NAME,
       type: "website",
     },
   };
@@ -47,6 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLocale();
+  const visitor = await getVisitorLocale();
   const t = await getT("footer");
   return (
     <html lang={locale} dir={directionOf(locale)}>
@@ -66,17 +70,22 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <I18nProvider locale={locale} messages={pickMessages(messagesFor(locale), GLOBAL_CLIENT_NAMESPACES)}>
           {children}
         </I18nProvider>
+        <LocaleSync shown={locale} visitor={visitor} />
         <footer className="border-t border-slate-200 bg-white print:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-            <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
+            <Link className="flex w-fit" href={hrefFor(locale, "/")} aria-label="hackmywebsite.ai">
               <Logo />
             </Link>
             <p>
               {t("tagline")}
             </p>
-            <div className="flex gap-5">
-              <Link className="hover:text-slate-900" href="/pricing">
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              {/* A plain link, like the one in the header: the page loads at the pricing section. */}
+              <a className="hover:text-slate-900" href={hrefFor(locale, "/#pricing")}>
                 {t("pricing")}
+              </a>
+              <Link className="hover:text-slate-900" href={hrefFor(locale, "/guides")}>
+                {t("guides")}
               </Link>
               <Link className="hover:text-slate-900" href="/start">
                 {t("start")}

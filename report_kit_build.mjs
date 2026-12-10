@@ -7,6 +7,7 @@ import path from 'node:path';
 import { translateHtml, langByCode } from './i18n.mjs';
 import { translateJson } from './translate-json.mjs';
 import { EXTRA_STEP, PACKAGE_HEADLINE, titleWithoutAmount, withoutAmounts, withoutCostNotes, withoutScanCosts } from './no-amounts.mjs';
+import { enrichFindings } from './intel.mjs';
 
 const HERE = import.meta.dirname;
 const dir = process.argv[2];
@@ -268,6 +269,17 @@ const findings = (c.findings || []).map((f, i) => {
 findings.sort((a, b) => (b.zone - a.zone) || ((SEV_RANK[a.sev] ?? 9) - (SEV_RANK[b.sev] ?? 9)) || (b.ease - a.ease));
 findings.forEach((f, i) => { f.n = i + 1; origToNew.set(f._orig, i + 1); });
 
+// ---------- threat intelligence (CISA KEV + FIRST EPSS) ----------
+// Fail-open: intel.mjs bounds every request (8s), caches on disk (data/intel, 6h)
+// and returns empty enrichment instead of throwing. The try/catch here is belt
+// and braces; a missing feed must never block or change the report itself.
+try {
+  const intel = await enrichFindings(findings, { cacheDir: path.join(HERE, 'data', 'intel') });
+  findings.forEach((f, i) => { f.intel = intel[i] || null; });
+} catch {
+  findings.forEach((f) => { f.intel = null; });
+}
+
 const counts = { kritiek: 0, hoog: 0, middel: 0, laag: 0, info: 0 };
 findings.forEach((f) => { counts[f.sev] = (counts[f.sev] || 0) + 1; });
 const urgent = counts.kritiek + counts.hoog;
@@ -318,6 +330,51 @@ const alertBlock = urgent > 0 ? `
       </div>` : '';
 
 // ---------- findings ----------
+// Threat intelligence labels: CISA KEV and FIRST EPSS. In a language without a
+// row the English label is used; CVE ids themselves are never translated.
+const INTEL_COPY = {
+  nl: { kev: 'Actief misbruikt (CISA KEV)', epss: 'EPSS-score', ransomware: 'gebruikt in ransomware-campagnes', top: 'top' },
+  en: { kev: 'Actively exploited (CISA KEV)', epss: 'EPSS score', ransomware: 'used in ransomware campaigns', top: 'top' },
+  de: { kev: 'Aktiv ausgenutzt (CISA KEV)', epss: 'EPSS-Score', ransomware: 'in Ransomware-Kampagnen genutzt', top: 'Top' },
+};
+const intelCopy = INTEL_COPY[LANG] || INTEL_COPY.en;
+// EPSS hands out fractions (0.999, 0.99); the report shows "99.9% (top 1%)".
+const intelPercent = (value) => {
+  const number = Number(value);
+  return Number.isFinite(number) ? `${(number * 100).toFixed(1)}%` : '';
+};
+const intelTopShare = (percentile) => {
+  const number = Number(percentile);
+  return Number.isFinite(number) ? Math.max(1, Math.round((1 - number) * 100)) : null;
+};
+// Plain static HTML (no JS), escaped at the edge, rendered above the .qa list so
+// the KEV mark is visible without opening any extra section.
+const findingIntelHtml = (intel) => {
+  const cves = (Array.isArray(intel?.cves) ? intel.cves : []).filter((cve) => /^CVE-\d{4}-\d{4,}$/.test(String(cve).toUpperCase()));
+  if (!cves.length) return '';
+  const kevByCve = new Map((Array.isArray(intel.kev) ? intel.kev : [])
+    .filter((entry) => entry && entry.cve)
+    .map((entry) => [String(entry.cve).toUpperCase(), entry]));
+  const cveItems = cves.map((cve) => {
+    const id = String(cve).toUpperCase();
+    const kev = kevByCve.get(id);
+    if (!kev) return `<span class="intel__item"><code>${esc(id)}</code></span>`;
+    const ransomware = String(kev.ransomware || '').toLowerCase() === 'known'
+      ? ` <span class="intel__ransom">${esc(intelCopy.ransomware)}</span>`
+      : '';
+    const dateAdded = kev.dateAdded ? ` <span class="intel__date">${esc(kev.dateAdded)}</span>` : '';
+    return `<span class="intel__item"><code>${esc(id)}</code><span class="chip chip--kev">${esc(intelCopy.kev)}${dateAdded}${ransomware}</span></span>`;
+  }).join('');
+  const epss = intel?.epss && typeof intel.epss.score === 'number' && Number.isFinite(intel.epss.score) ? intel.epss : null;
+  const topShare = epss ? intelTopShare(epss.percentile) : null;
+  const epssHtml = epss
+    ? `<span class="intel__epss"><span class="intel__label">${esc(intelCopy.epss)}</span> <b>${esc(intelPercent(epss.score))}</b>${topShare !== null ? ` <span class="intel__top">(${esc(intelCopy.top)} ${topShare}%)</span>` : ''}</span>`
+    : '';
+  return `
+            <div class="finding__intel">
+              ${cveItems}${epssHtml}
+            </div>`;
+};
 const findingHtml = findings.map((f) => {
   const sevLabel = SEV_LABEL[f.sev] || 'Info';
   const statusRaw = String(f.status || '').toLowerCase();
@@ -346,6 +403,7 @@ const findingHtml = findings.map((f) => {
             <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
           </summary>
           <div class="finding__body">
+            ${findingIntelHtml(f.intel)}
             <dl class="qa">
               <div><dt><svg class="i i--sm" aria-hidden="true"><use href="#i-eye"/></svg>Wat is er aan de hand?</dt><dd data-lede>${withTerms(f.lede)}</dd></div>
               <div class="qa__risk"><dt><svg class="i i--sm" aria-hidden="true"><use href="#i-alert"/></svg>Wat kan er misgaan?</dt><dd>${withTerms(f.risk)}</dd></div>

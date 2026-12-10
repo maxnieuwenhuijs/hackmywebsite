@@ -10,6 +10,7 @@ import {
   HOLD_RELEASE_GRACE_DAYS,
   availableCents,
   budgetProblem,
+  cleanFeeCents,
   computeSettlement,
   creditExpiryDate,
   dueLotReminders,
@@ -23,6 +24,7 @@ import {
   planLotExpiry,
   sortLotsFifo,
 } from "../../src/lib/pricing.ts";
+import { PACKAGES, priceForTier } from "../../src/lib/packages.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = new Date("2026-12-02T12:00:00Z");
@@ -188,16 +190,16 @@ test("a free retest queued before the offer ended costs nothing whatever its sta
     const settled = computeSettlement({ status, budgetCents: 99_000, internalCostCents: 6_000, free: true });
     assert.deepEqual([settled.grossChargeCents, settled.netChargeCents, settled.cleanCreditCents, settled.reviewCreditCents], [0, 0, 0, 0], status);
   }
-  // For a paid Pentest this result is €990.00 with €975.00 waiting for review. For its retest: nothing.
+  // For a paid Pentest with the default Quick-scan fee this result is €990.00 with €940.00 waiting for review. For its retest: nothing.
   const clean = computeSettlement({ status: "COMPLETE", budgetCents: 99_000, internalCostCents: 240, clean: true, free: true });
   assert.deepEqual(clean, { grossChargeCents: 0, keepCents: 0, cleanCreditCents: 0, reviewCreditCents: 0, netChargeCents: 0, clean: true });
 });
 
-test("a clean result keeps min(charge, €50) and credits the rest of the price", () => {
+test("a clean result keeps min(charge, €50) by default and credits the rest of the price", () => {
   const settled = computeSettlement({ status: "COMPLETE", budgetCents: 24_900, internalCostCents: 240, clean: true });
   assert.deepEqual(settled, {
     grossChargeCents: 24_900,
-    keepCents: CLEAN_FEE_CENTS,
+    keepCents: CLEAN_FEE_CENTS.RECON,
     cleanCreditCents: 19_900,
     reviewCreditCents: 0,
     netChargeCents: 5000,
@@ -211,19 +213,77 @@ test("a clean result keeps min(charge, €50) and credits the rest of the price"
   );
 });
 
-test("an Elite clean result keeps €100 instead of €50", () => {
-  const quick = computeSettlement({ status: "COMPLETE", budgetCents: 34_900, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS });
+test("an Elite clean result keeps the Elite fee of its package", () => {
+  const quick = computeSettlement({ status: "COMPLETE", budgetCents: 34_900, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS.RECON });
   assert.deepEqual(quick, {
     grossChargeCents: 34_900,
-    keepCents: ELITE_CLEAN_FEE_CENTS,
+    keepCents: ELITE_CLEAN_FEE_CENTS.RECON,
     cleanCreditCents: 24_900,
     reviewCreditCents: 0,
-    netChargeCents: ELITE_CLEAN_FEE_CENTS,
+    netChargeCents: ELITE_CLEAN_FEE_CENTS.RECON,
     clean: true,
   });
-  const pentest = computeSettlement({ status: "COMPLETE", budgetCents: 139_000, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS });
-  assert.equal(pentest.keepCents, ELITE_CLEAN_FEE_CENTS);
-  assert.equal(pentest.reviewCreditCents, 129_000);
+  const pentest = computeSettlement({ status: "COMPLETE", budgetCents: 139_000, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS.PENTEST });
+  assert.equal(pentest.keepCents, ELITE_CLEAN_FEE_CENTS.PENTEST);
+  assert.equal(pentest.reviewCreditCents, 124_000);
+});
+
+test("the clean fee is per package and per model", () => {
+  // Flash agents: Quick scan €50, Pentest €100, Deep €200.
+  assert.equal(cleanFeeCents("RECON"), 5_000);
+  assert.equal(cleanFeeCents("PENTEST"), 10_000);
+  assert.equal(cleanFeeCents("DEEP"), 20_000);
+  // Elite agents: €100, €150, €300.
+  assert.equal(cleanFeeCents("RECON", true), 10_000);
+  assert.equal(cleanFeeCents("PENTEST", true), 15_000);
+  assert.equal(cleanFeeCents("DEEP", true), 30_000);
+  assert.deepEqual(CLEAN_FEE_CENTS, { RECON: 5_000, PENTEST: 10_000, DEEP: 20_000 });
+  assert.deepEqual(ELITE_CLEAN_FEE_CENTS, { RECON: 10_000, PENTEST: 15_000, DEEP: 30_000 });
+  // A tier from before the packages, or one we do not know, gets the Quick-scan fee.
+  for (const tier of ["LEGACY", null, undefined, ""]) {
+    assert.equal(cleanFeeCents(tier), 5_000, `Flash ${String(tier)}`);
+    assert.equal(cleanFeeCents(tier, true), 10_000, `Elite ${String(tier)}`);
+  }
+  // computeSettlement's default is still the Quick-scan fee.
+  assert.equal(computeSettlement({ status: "COMPLETE", budgetCents: 99_000, internalCostCents: 0, clean: true }).keepCents, 5_000);
+});
+
+test("every clean fee covers the internal budget of its own package, on Flash and Elite", () => {
+  // The owner's rule rests on this: a clean run that spends its whole cap cannot cost us money.
+  for (const entry of PACKAGES) {
+    for (const premium of [false, true]) {
+      const cap = internalCapCents(priceForTier(entry.tier, premium));
+      assert.ok(
+        cleanFeeCents(entry.tier, premium) >= cap,
+        `${entry.tier} ${premium ? "Elite" : "Flash"}: the fee ${cleanFeeCents(entry.tier, premium)} must cover the cap ${cap}`,
+      );
+    }
+  }
+});
+
+test("a clean Pentest and a clean Deep test keep their package's fee and the rest waits for review", () => {
+  const pentest = computeSettlement({ status: "COMPLETE", budgetCents: 99_000, internalCostCents: 3200, clean: true, cleanFeeCents: cleanFeeCents("PENTEST") });
+  assert.deepEqual(
+    {
+      gross: pentest.grossChargeCents,
+      keep: pentest.keepCents,
+      credit: pentest.cleanCreditCents,
+      review: pentest.reviewCreditCents,
+      net: pentest.netChargeCents,
+    },
+    { gross: 99_000, keep: 10_000, credit: 0, review: 89_000, net: 99_000 },
+  );
+  const deep = computeSettlement({ status: "COMPLETE", budgetCents: 249_000, internalCostCents: 19_920, clean: true, cleanFeeCents: cleanFeeCents("DEEP") });
+  assert.deepEqual(
+    {
+      gross: deep.grossChargeCents,
+      keep: deep.keepCents,
+      credit: deep.cleanCreditCents,
+      review: deep.reviewCreditCents,
+      net: deep.netChargeCents,
+    },
+    { gross: 249_000, keep: 20_000, credit: 0, review: 229_000, net: 249_000 },
+  );
 });
 
 test("the clean rule only applies to COMPLETE", () => {

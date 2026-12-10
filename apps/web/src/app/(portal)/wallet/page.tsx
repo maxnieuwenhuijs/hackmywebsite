@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { describeTax } from "@/lib/invoice-core";
 import { packageForTier, testLabel } from "@/lib/packages";
-import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, MAX_TOPUP_CENTS, MIN_TOPUP_CENTS, TOPUP_PRESETS, availableCents } from "@/lib/pricing";
+import { CLEAN_REVIEW_THRESHOLD_CENTS, MAX_TOPUP_CENTS, MIN_TOPUP_CENTS, TOPUP_PRESETS, availableCents, cleanFeeCents } from "@/lib/pricing";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { cancelStripeCheckout, paymentProvider, resyncStripePayment } from "@/lib/stripe-payments";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
@@ -145,7 +145,7 @@ export default async function WalletPage({
   const formatSignedEur = (cents: number) => (cents > 0 ? `+${f.eur(cents)}` : f.eur(cents));
   // Whole-euro amounts in sentences ("€50"), written the locale's way.
   const whole = (cents: number) => new Intl.NumberFormat(f.intl, { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(cents / 100);
-  const amounts = { min: whole(MIN_TOPUP_CENTS), max: whole(MAX_TOPUP_CENTS), keep: whole(CLEAN_FEE_CENTS), review: whole(CLEAN_REVIEW_THRESHOLD_CENTS) };
+  const amounts = { min: whole(MIN_TOPUP_CENTS), max: whole(MAX_TOPUP_CENTS), keep: whole(cleanFeeCents("RECON")), review: whole(CLEAN_REVIEW_THRESHOLD_CENTS) };
   const taxI18n = { t: (key: string, values?: Record<string, string>) => tAll(`tax.${key}`, values), eur: f.eur };
   const ledgerI18n = { t: (key: string, values?: Record<string, string | number>) => t(`ledger.${key}`, values), eur: f.eur, intl: f.intl };
   const { banner, refreshTo } = await returnBanner(user.id, params, t);

@@ -63,7 +63,9 @@ Keys are nested by page or component, for example:
 
 - `meta`, `footer`, `siteHeader`, `languagePicker`: shared chrome.
 - `home`, `scrollFilm`, `swarmRoles`, `reviews`: the homepage.
-- `login`, `confirmAddress`, `abuse`, `delivery`, `sampleReport`: public pages.
+- `login`, `confirmAddress`, `abuse`, `delivery`, `sampleReport`, `intel`: public pages.
+- `guides`: the guides page and the guides themselves (`guides.items.<key>`, one per page under
+  `/guides`). See "Guides" below.
 - `packages`, `tiers`: names, summaries and contents of the packages.
 - `portal.*`: the signed-in portal (`shell`, `dashboard`, `assessments`, `newTest`, `orders`,
   `run`, `status`, `runStatus`, `finalReport`, `swarm`, `explainer`, `domains`, `wallet`,
@@ -74,6 +76,59 @@ Keys are nested by page or component, for example:
 Some sentences are split over several keys (for example a part before a link, the link text and
 the part after it). Translate each part so the whole reads naturally; leave a part empty (`""`) if
 your language does not need it.
+
+## Guides
+
+`guides.items.<key>` holds one guide: `title`, `metaTitle` and `metaDescription` (what a search
+result shows: at most 55 and 160 characters), `summary` (one line, on the cards), `intro`,
+`takeaways`, `sections` and `faq`. Lists are numbered objects (`"0"`, `"1"`, ...). A section has a
+`title` and any of `p` (paragraphs), `steps` (numbered, each with `title` and `text`), `points`
+(the same without numbers), `list`, `table` (`head` and `rows`) and `after` (paragraphs under them).
+The English file decides how many there are: a translation follows its numbers. Which guides exist,
+their addresses and their code samples are in `src/lib/guides.ts`, not here.
+
+The guides are in English and Dutch (see `NEW-KEYS.md`). A guide that a locale file does not
+translate is shown in English and marked as English for browsers and search engines. Translate a
+guide whole, not half: its title decides whether the page counts as translated, and a translated
+guide gets its own address in that language (see "Language addresses" below). Translate the
+labels of the guides page (`guides.*` without `items`) in the same go, all of them.
+`tests/unit/guides.test.mjs` refuses a half guide, a title that is still English, and a
+`metaTitle`, `metaDescription` or `summary` that is too long for a search result or a card.
+
+Guide text may carry two marks. Keep them exactly as they are and translate only the words:
+
+- `` `_hackmywebsite` ``: a value between backticks is shown as code. Never translate it.
+- `[words](/guides/verify-domain-ownership)`: a link. Translate the words between the square
+  brackets and leave the address between the round brackets alone.
+
+Prices, periods and run times in a guide are placeholders (`{quick}`, `{proofDays}`, `{pentestTime}`
+and the like). Never write an amount or a number of days into the text.
+
+## Language addresses
+
+Four kinds of public page have an address per language: the homepage, the sample report, the guides
+page and every guide. English has the address without a prefix (`/guides/<slug>`); every other
+language has its code in front (`/nl/guides/<slug>`, and `/nl` for the homepage). Search engines
+index each address in its own language, and each page names the others (`hreflang`) and is listed
+in the sitemap. Every other page keeps one address and follows the cookie or the browser language.
+
+A language only gets its address for a page when its file has its own text for it. One message per
+page decides that: the language counts when its file has the message and it differs from English.
+
+| Page | The message that decides |
+|---|---|
+| `/` | `meta.description` |
+| `/sample-report` | `sampleReport.metaTitle` |
+| `/guides` | `guides.metaTitle` |
+| `/guides/<slug>` | `guides.items.<key>.title` |
+
+So translating a page is all it takes: its address, its `hreflang` line and its sitemap entry
+follow by themselves (`src/lib/page-languages.ts`). Until then the language's address for that page
+leads to the English one, so an English fallback is never offered as a translation. Do not
+translate one of these four messages before the rest of its page.
+
+Links in a message always carry the plain address (`/guides/<slug>`, `/sample-report`), in every
+language: the page turns them into the address of the language it is shown in.
 
 ## Placeholders (ICU MessageFormat)
 

@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Само разрешени тестове. Собствеността се проверява преди старта на теста.",
     "pricing": "Цени",
+    "guides": "Ръководства",
     "start": "Начало",
     "signIn": "Вход",
     "reportAbuse": "Сигнал за злоупотреба",
@@ -93,9 +94,11 @@
   },
   "siteHeader": {
     "sampleReport": "Примерен доклад",
+    "guides": "Ръководства",
     "pricing": "Цени",
     "signIn": "Вход",
-    "start": "Начало"
+    "start": "Начало",
+    "intel": "Threat intel"
   },
   "portal": {
     "shell": {
@@ -405,7 +408,7 @@
       "amounts": {
         "errorAmount": "Въведете сума от поне {min}.",
         "errorMax": "Едно зареждане може да е най-много {max}.",
-        "cleanText": "Когато тест завърши с чист резултат, задържаме по-малката сума от таксата и {keep} и връщаме останалото в баланса ви. Кредит над {review} се проверява от нашия екип, преди да бъде добавен.",
+        "cleanText": "When a run comes back clean, we keep the package's clean fee (from {keep}) and credit the rest back to your balance. A credit above {review} is checked by our team before it is added.",
         "topup": "Зареждането не е задължително: добавете кредит от {min} без ДДС и тестовете се стартират от него. Всяко зареждане може да се използва 42 дни. Остатъкът след това изтича."
       },
       "lotSource": {
@@ -841,7 +844,8 @@
       "package": "2. Пакет",
       "balance": "Вашият баланс: {amount} налични",
       "packageNote1": "Бързото сканиране картографира сайта и го проверява със заявки само за четене. Pentest пуска целия рой без промяна на данни. Deep тестът може също да докаже въздействие, като променя обекти, които сам създава, само с изричното ви съгласие. Цените са без ДДС; когато се дължи ДДС, Stripe го добавя при плащане.",
-      "packageNote2": "Завършеният тест струва цената си, а чистият резултат най-много €50. Тест, който приключи рано или който спрете, струва свършената работа, до цената. Това, което тестът не използва, остава в баланса ви, докато този кредит е валиден. Страницата на портфейла показва датите.",
+      "packageNote2": "A completed test costs its price; a clean result keeps the package's clean fee (from €50). A test that ends early or that you stop costs the work done, up to the price. What a run does not use stays on your balance for as long as that credit is valid. The wallet page shows the dates.",
+      "cleanFee": "Clean result: we keep {fee}",
       "usually": "Обикновено {typical} след старта",
       "quote": "Поискайте оферта",
       "fifo": "Тестовете се обработват по реда на постъпване.",
@@ -1278,7 +1282,7 @@
       },
       "clean": {
         "q": "Ами ако нищо не бъде открито?",
-        "a": "Резултатът се смята за чист, когато обхватът е пълен, нищо не е потвърдено със средна или по-висока сериозност и няма съмнения за висока или критична. Тогава плащате най-много €50: остатъкът от цената се връща в баланса ви веднага или след проверка от нашия екип, когато е над €250."
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
       },
       "fails": {
         "q": "Ами ако тестът се провали?",
@@ -1364,7 +1368,8 @@
       "exVat": "без ДДС",
       "start": "Започнете",
       "quote": "Поискайте оферта",
-      "footnote": "Когато се дължи ДДС, Stripe го добавя при плащане. Неизползваният баланс остава валиден 42 дни. Ако не открием нищо, плащате най-много €50."
+      "footnote": "Where VAT applies, Stripe adds it at checkout. Unused balance stays valid for 42 days. If we find nothing, you pay only the package's clean fee: from €50.",
+      "cleanFee": "Clean result: we keep {fee}"
     },
     "sealed": {
       "title": "Само вие можете да прочетете доклада си.",
@@ -1415,6 +1420,16 @@
       "text": "Видяхте как протича един тест. Започнете своя за няколко минути.",
       "start": "Започнете сега",
       "prices": "Вижте цените"
+    },
+    "guides": {
+      "title": "Ръководства и случаи на употреба.",
+      "text": "Как да започнете тест, какво ви дава като собственик и как изглежда за вашия тип сайт.",
+      "all": "Всички ръководства",
+      "kinds": {
+        "tutorial": "Как се използва",
+        "explainer": "Защо и кой",
+        "useCase": "Случаи на употреба"
+      }
     }
   },
   "scrollFilm": {
@@ -2307,5 +2322,28 @@
     "findingsHint": "Състояние в края на теста",
     "progressHint": "Публикувани по време на теста",
     "foot": "Генерирано от локалния преглед на hackmywebsite.ai. Истинският доклад от оценка се пише и запечатва от работния процес и съдържа доказателствата за всяка находка."
+  },
+  "intel": {
+    "metaTitle": "Recent breaches and exploits | hackmywebsite.ai",
+    "metaDescription": "The vulnerabilities attackers are exploiting right now, from CISA's known exploited vulnerabilities catalog, and the latest data breaches from Have I Been Pwned.",
+    "title": "Recent breaches and exploits",
+    "intro": "What attackers are exploiting right now, and which breaches exposed the most accounts. Both feeds come from public sources and refresh every hour.",
+    "exploits": {
+      "title": "Recently exploited",
+      "intro": "Vulnerabilities that attackers are exploiting in the wild, newest first. These are the holes worth patching today.",
+      "empty": "No new exploits are listed right now.",
+      "source": "Source: CISA's known exploited vulnerabilities catalog"
+    },
+    "breaches": {
+      "title": "Recently breached",
+      "intro": "Breaches added to Have I Been Pwned most recently, newest first.",
+      "empty": "No new breaches are listed right now.",
+      "source": "Source: Have I Been Pwned"
+    },
+    "unavailable": "This feed is unavailable right now. It is tried again at the next refresh.",
+    "ransomware": "Used in ransomware campaigns",
+    "kevBadge": "Actively exploited",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }

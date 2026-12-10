@@ -764,6 +764,56 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .finding__row .chip { justify-self: start; }
 .finding__body { padding: 20px 16px 24px 68px; border-top: 1px solid var(--line); }
 
+/* threat intelligence: CISA KEV and FIRST EPSS, one compact row above the qa */
+.finding__intel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--warn-line);
+  border-left: 3px solid var(--warn);
+  border-radius: var(--r);
+  background: var(--warn-bg);
+}
+.finding__intel .intel__item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.finding__intel code {
+  padding: 1px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 12px/16px var(--mono);
+  overflow-wrap: anywhere;
+}
+.finding__intel .chip { white-space: normal; }
+.finding__intel .chip--kev {
+  min-width: 0;
+  max-width: 100%;
+  background: var(--crit-solid);
+  border-color: var(--crit-solid);
+  color: #FFFFFF;
+}
+.finding__intel .chip--kev .intel__date { font-weight: 400; opacity: .85; }
+.finding__intel .chip--kev .intel__ransom {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.finding__intel .intel__epss {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-left: auto;
+  font: 500 11px/16px var(--mono);
+  color: var(--ink-2);
+}
+.finding__intel .intel__label { color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.finding__intel .intel__epss b { color: var(--warn-ink); font-weight: 700; }
+.finding__intel .intel__top { color: var(--muted); }
+
 .qa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .qa dt { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--ink); }
 .qa dt .i { color: var(--muted); }
@@ -1132,3 +1182,12 @@ details[open] > p { animation: rise .3s var(--ease); }
 [data-theme="dark"] .meter[data-value="3"] b { color: #FB923C; }
 [data-theme="dark"] .meter[data-value="4"] b { color: #F87171; }
 [data-theme="dark"] .meter[data-value="5"] b { color: #FCA5A5; }
+
+/* dark theme: the intel strip keeps the amber frame but drops the light wash */
+:root[data-theme="dark"] .finding__intel {
+  border-color: var(--line-strong);
+  border-left-color: var(--crit-solid);
+  background: var(--well);
+}
+:root[data-theme="dark"] .finding__intel code { border-color: var(--line-strong); background: var(--bg); }
+:root[data-theme="dark"] .finding__intel .intel__epss b { color: var(--warn); }

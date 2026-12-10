@@ -13,9 +13,43 @@ export const MAX_BUDGET_CENTS = 1_000_000;
 export const MIN_TOPUP_CENTS = 5_000;
 export const MAX_TOPUP_CENTS = 10_000_000;
 export const TOPUP_PRESETS = [5_000, 20_000, 50_000, 100_000, 250_000];
-export const CLEAN_FEE_CENTS = 5_000;
-/** A clean Elite run costs us more to produce, so we keep a higher fee of it. */
-export const ELITE_CLEAN_FEE_CENTS = 10_000;
+/**
+ * What we keep of a clean result, per package (2026-12-10: one fee per package, not one for
+ * every test). The owner's rule: the fee covers the run's whole internal budget (the price of
+ * packages.ts divided by MARKUP), because a clean run may spend its entire cap before the final
+ * gate, rounded up to the next €50 and never below €50.
+ *
+ *   Quick scan  cap €19.92  -> €50
+ *   Pentest     cap €79.20  -> €100
+ *   Deep        cap €199.20 -> €200
+ */
+export type CleanFeeTier = "RECON" | "PENTEST" | "DEEP";
+
+/** The clean fee of a package on the Flash agents. */
+export const CLEAN_FEE_CENTS: Record<CleanFeeTier, number> = { RECON: 5_000, PENTEST: 10_000, DEEP: 20_000 };
+
+/**
+ * Elite agents cost more, so a clean Elite run keeps a higher fee: at least €100, and the run's
+ * own cap rounded up to the next €50.
+ *
+ *   Quick scan  cap €27.92  -> €100
+ *   Pentest     cap €111.20 -> €150
+ *   Deep        cap €279.20 -> €300
+ */
+export const ELITE_CLEAN_FEE_CENTS: Record<CleanFeeTier, number> = { RECON: 10_000, PENTEST: 15_000, DEEP: 30_000 };
+
+/**
+ * The clean fee of one run: its package (Run.tier) and model (Run.premium). A tier from before the
+ * packages, or one we do not know, gets the Quick-scan fee.
+ *
+ * The invariant a unit test holds (money-pricing.test.mjs): every fee covers the internal budget of
+ * its own package, so a clean run that uses its whole cap never costs us money.
+ */
+export function cleanFeeCents(tier: string | null | undefined, premium = false): number {
+  const key: CleanFeeTier = tier === "PENTEST" || tier === "DEEP" ? tier : "RECON";
+  return premium ? ELITE_CLEAN_FEE_CENTS[key] : CLEAN_FEE_CENTS[key];
+}
+
 export const CLEAN_REVIEW_THRESHOLD_CENTS = 25_000;
 export const CREDIT_EXPIRY_DAYS = 42;
 /** Days after a top-up on which we remind the customer that its credit will expire. */
@@ -75,11 +109,11 @@ export function chargeCents(internalCostCents: number): number {
   return Math.ceil(internalCostCents * MARKUP);
 }
 
-export function cleanKeepCents(chargedCents: number, cleanFeeCents = CLEAN_FEE_CENTS): number {
+export function cleanKeepCents(chargedCents: number, cleanFeeCents = CLEAN_FEE_CENTS.RECON): number {
   return Math.min(chargedCents, cleanFeeCents);
 }
 
-export function cleanCreditCents(chargedCents: number, cleanFeeCents = CLEAN_FEE_CENTS): number {
+export function cleanCreditCents(chargedCents: number, cleanFeeCents = CLEAN_FEE_CENTS.RECON): number {
   return Math.max(0, chargedCents - cleanKeepCents(chargedCents, cleanFeeCents));
 }
 
@@ -141,9 +175,10 @@ export type Settlement = {
  * worked on (CANCELLED), pays the work done: min(price, ceil(cost x 12.5)). A run cancelled
  * before it started has no cost and pays nothing. FAILED and INCONCLUSIVE cost nothing, and so
  * does a run whose charge is waived (an abuse stop without valid authorization).
- * A clean COMPLETE result keeps min(charge, €50) and credits the rest: at once when
- * the credit is at most €250, after admin review above that. An Elite run passes
- * ELITE_CLEAN_FEE_CENTS (€100) instead, because its agents cost us more.
+ * A clean COMPLETE result keeps min(charge, cleanFeeCents) and credits the rest: at once when
+ * the credit is at most €250, after admin review above that. The fee is per package and model
+ * (cleanFeeCents(): €50/€100/€200 on Flash, €100/€150/€300 on Elite), and the caller passes it in,
+ * because a Run knows its tier and whether it used the Elite agents.
  *
  * `free` is a free retest of a Pentest or a Deep test that was queued before that offer ended (retests.ts):
  * it held nothing and costs nothing, whatever its status, so a clean retest has nothing to credit either.
@@ -158,7 +193,7 @@ export function computeSettlement(input: {
   waiveCharge?: boolean;
   free?: boolean;
   maxChargeCents?: number;
-  /** The amount kept on a clean result; defaults to the normal €50 fee. */
+  /** The amount kept on a clean result: the package's clean fee (cleanFeeCents); defaults to the Quick-scan fee. */
   cleanFeeCents?: number;
 }): Settlement {
   const cost = input.internalCostCents;

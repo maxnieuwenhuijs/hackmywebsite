@@ -46,3 +46,19 @@ export function messagesFor(locale: Locale): Messages {
   }
   return out;
 }
+
+/**
+ * The text a language has of its own at a key ("guides.items.firstTest.title"): null when its file
+ * has nothing there or repeats the English. This is how a page tells a translation from a fallback.
+ */
+export function ownText(locale: Locale, key: string): string | null {
+  const at = (messages: Messages): string | null => {
+    let node: Messages | string | undefined = messages;
+    for (const part of key.split(".")) node = node && typeof node === "object" ? node[part] : undefined;
+    return typeof node === "string" ? node : null;
+  };
+  const english = at(RAW.en);
+  if (locale === "en") return english;
+  const own = at(RAW[locale] || {});
+  return own !== null && english !== null && own !== english ? own : null;
+}

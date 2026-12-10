@@ -5,13 +5,12 @@ import { prisma } from "@/lib/db";
 import { chargedCents, walletShareOfCard } from "@/lib/invoice-core";
 import { packageForTier, testLabel } from "@/lib/packages";
 import {
-  CLEAN_FEE_CENTS,
-  ELITE_CLEAN_FEE_CENTS,
   HOLD_RELEASE_GRACE_DAYS,
   MAX_TOPUP_CENTS,
   MIN_TOPUP_CENTS,
   availableCents,
   budgetProblem,
+  cleanFeeCents,
   computeSettlement,
   creditExpiryDate,
   dueLotReminders,
@@ -850,8 +849,9 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
     // A free retest of a Pentest or a Deep test, queued before that offer ended (retests.ts), has no hold: it releases
     // nothing and costs nothing, so its settlement writes no ledger row and leaves the wallet as it is.
     const free = Boolean(current.retestOfRunId);
-    // Elite agents cost more, so a clean Elite run keeps €100 instead of the normal €50.
-    const cleanFeeCents = current.premium ? ELITE_CLEAN_FEE_CENTS : CLEAN_FEE_CENTS;
+    // The clean fee is the package's own: the Quick scan keeps €50, the Pentest €100, the Deep
+    // €200 (Elite: €100, €150, €300), because a clean run may spend its whole internal cap.
+    const cleanFee = cleanFeeCents(current.tier, current.premium);
     const plan = computeSettlement({
       status: input.status as SettlementStatus,
       budgetCents: current.customerBudgetCents,
@@ -860,7 +860,7 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
       waiveCharge: input.waiveCharge,
       free,
       maxChargeCents: wallet.balanceCents,
-      cleanFeeCents,
+      cleanFeeCents: cleanFee,
     });
     const intended = computeSettlement({
       status: input.status as SettlementStatus,
@@ -869,7 +869,7 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
       clean: input.clean,
       waiveCharge: input.waiveCharge,
       free,
-      cleanFeeCents,
+      cleanFeeCents: cleanFee,
     });
     const held = free ? 0 : current.customerBudgetCents;
     const released = Math.min(held, wallet.heldCents);

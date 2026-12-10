@@ -10,3 +10,5 @@ Disallow: /wallet
 Disallow: /notifications
 Disallow: /report-key
 Disallow: /dev-login
+
+Sitemap: https://hackmywebsite.ai/sitemap.xml

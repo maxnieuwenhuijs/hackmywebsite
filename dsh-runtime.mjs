@@ -46,9 +46,34 @@ export function dshHome() {
   return isWindowsDesktop() ? path.join(ROOT, ".dsh-home") : path.join(os.homedir(), ".dsh");
 }
 
+/**
+ * Extra profile patch layers from DSH_EXTRA_PATCHES: a path-list (path.delimiter separated)
+ * read at call time, so one worker process can switch the model per run. A relative path
+ * resolves against the current directory; entries that are not an existing file are ignored.
+ * `--patch` is repeatable; no variable means no extra patch, i.e. exactly the old arguments.
+ */
+function extraPatchArgs() {
+  const raw = process.env.DSH_EXTRA_PATCHES;
+  if (!raw) return [];
+  const args = [];
+  for (const entry of String(raw).split(path.delimiter)) {
+    const value = entry.trim();
+    if (!value) continue;
+    const file = path.resolve(value);
+    try {
+      if (!fs.statSync(file).isFile()) continue;
+    } catch {
+      continue;
+    }
+    args.push("--patch", file);
+  }
+  return args;
+}
+
 export function dshLaunch(sessionId) {
+  const patches = extraPatchArgs();
   if (isWindowsDesktop()) {
-    const args = ["--expose-internals", WINDOWS_CLI, "headless", "--json"];
+    const args = ["--expose-internals", WINDOWS_CLI, "headless", ...patches, "--json"];
     if (sessionId) args.push("--session-id", sessionId);
     args.push("-");
     return {
@@ -64,12 +89,13 @@ export function dshLaunch(sessionId) {
     };
   }
 
-  const args = ["--profile", "headless", "--json"];
+  const args = ["--profile", "headless", ...patches, "--json"];
   if (sessionId) args.push("--session-id", sessionId);
   args.push("-");
   return {
-    // Cosmetic only: which provider the caller reports. The DSH profile decides the
-    // real model. Set DSH_LLM_PROVIDER=orca when the headless profile routes to OrcaRouter.
+    // Cosmetic only: which provider the caller reports. The patch layer (DSH_EXTRA_PATCHES,
+    // set per run by the worker) and the headless profile decide the real model. Set
+    // DSH_LLM_PROVIDER only when the headless profile routes to OrcaRouter by itself.
     provider: (process.env.DSH_LLM_PROVIDER || "deepseek").trim() || "deepseek",
     command: process.env.DSH_BIN || "dsh",
     args,

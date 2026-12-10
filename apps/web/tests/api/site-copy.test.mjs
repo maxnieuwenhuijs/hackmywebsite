@@ -73,9 +73,9 @@ test("no em dash and no emoji in the public copy", async () => {
 });
 
 test("money and stop claims say what the code does", async () => {
-  // The clean-result rule keeps the lower of the charge and €50: it is not a flat fee.
+  // The clean-result rule keeps the package's clean fee (from €50 on a Quick scan, more for a larger test): it is not one flat fee.
   assert.doesNotMatch(home, /flat [€$]50/i);
-  assert.match(home, /at most €50/);
+  assert.match(home, /clean fee: from €50/);
   // Unused budget goes back to the balance, which expires: it does not simply "stay".
   assert.doesNotMatch(home, /stays on your account/i);
   assert.match(home, /42 days/);

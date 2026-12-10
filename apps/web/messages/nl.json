@@ -72,6 +72,7 @@
   "footer": {
     "tagline": "Alleen geautoriseerde tests. Eigendom wordt gecontroleerd voordat een test start.",
     "pricing": "Prijzen",
+    "guides": "Gidsen",
     "start": "Starten",
     "signIn": "Inloggen",
     "reportAbuse": "Misbruik melden",
@@ -93,9 +94,11 @@
   },
   "siteHeader": {
     "sampleReport": "Voorbeeldrapport",
+    "guides": "Gidsen",
     "pricing": "Prijzen",
     "signIn": "Inloggen",
-    "start": "Starten"
+    "start": "Starten",
+    "intel": "Dreigingsinformatie"
   },
   "portal": {
     "shell": {
@@ -405,7 +408,7 @@
       "amounts": {
         "errorAmount": "Vul een bedrag in van minstens {min}.",
         "errorMax": "Eén opwaardering mag hoogstens {max} zijn.",
-        "cleanText": "Komt een test schoon terug, dan houden we het laagste van de afschrijving en {keep} en schrijven we de rest terug op je saldo. Een tegoed boven {review} controleert ons team voordat het wordt toegevoegd.",
+        "cleanText": "Wanneer een test schoon terugkomt, houden we de clean fee van het pakket (vanaf {keep}) en schrijven we de rest terug op je saldo. Een credit boven {review} wordt door ons team gecontroleerd voordat het wordt toegevoegd.",
         "topup": "Opwaarderen is optioneel: voeg tegoed toe vanaf {min}, exclusief btw, en tests starten daaruit. Elke opwaardering is 42 dagen bruikbaar. Wat er daarna van over is, vervalt."
       },
       "lotSource": {
@@ -841,7 +844,7 @@
       "package": "2. Pakket",
       "balance": "Je saldo: {amount} beschikbaar",
       "packageNote1": "De Snelle scan brengt de site in kaart en controleert hem met lezende verzoeken. De Pentest zet de volledige swarm in zonder gegevens te wijzigen. De Deep-test mag ook impact bewijzen door objecten te wijzigen die hij zelf aanmaakt, alleen met jouw uitdrukkelijke toestemming. Prijzen zijn exclusief btw; waar btw van toepassing is, telt Stripe die op bij het afrekenen.",
-      "packageNote2": "Een voltooide test kost de prijs, een schoon resultaat maximaal €50. Een test die eerder eindigt of die je stopt, kost het gedane werk, tot maximaal de prijs. Wat een test niet gebruikt, blijft op je saldo staan zolang dat tegoed geldig is. De saldopagina toont de data.",
+      "packageNote2": "Een afgeronde test kost de prijs; een schoon resultaat houdt de clean fee van het pakket (vanaf €50). Een test die vroegtijdig eindigt of die je stopt, kost het geleverde werk, tot de prijs. Wat een test niet gebruikt, blijft op je saldo staan zolang dat krediet geldig is. De saldopagina toont de data.",
       "usually": "Meestal {typical} zodra hij start",
       "quote": "Vraag een offerte aan",
       "fifo": "Tests worden op volgorde van binnenkomst behandeld.",
@@ -853,7 +856,8 @@
       "fromBalance": "Start met {price} van je saldo",
       "pay": "Betaal {price} en start",
       "noPayments": "Betalen is op dit moment niet mogelijk. Een pakket dat je saldo dekt, kan wel starten.",
-      "followLive": "Je kunt de test live volgen. We laten het je weten zodra hij start."
+      "followLive": "Je kunt de test live volgen. We laten het je weten zodra hij start.",
+      "cleanFee": "Schoon resultaat: we houden {fee}"
     },
     "orders": {
       "all": "Alle tests",
@@ -945,7 +949,7 @@
         "chipDeclined": "Tegoed niet toegepast",
         "chipCredited": "Teruggestort",
         "title": "Schoon resultaat",
-        "intro": "De dekking was volledig en er is niets van niveau middel of hoger bevestigd. Bij een schoon resultaat houden we maximaal {fee} en storten we de rest van het bedrag terug.",
+        "intro": "De dekking was volledig en er is niets van niveau middel of hoger bevestigd. Bij een schoon resultaat houden we {fee} en storten we de rest van het bedrag terug.",
         "review": "Het tegoed van {credit} wordt beoordeeld: een tegoed boven {threshold} wordt eerst door ons team gecontroleerd. Tot er een besluit is, blijft de afschrijving van {charged} staan. Je krijgt een bericht als er een besluit is, en je hoeft niets te doen.",
         "declined": "We hebben dit resultaat gecontroleerd en het tegoed van {credit} niet toegepast, dus de afschrijving van {charged} blijft staan. Mail {support} en we nemen het met je door.",
         "credited": "We hebben {credit} teruggestort op je saldo. Deze test heeft je {charged} gekost.",
@@ -1278,7 +1282,7 @@
       },
       "clean": {
         "q": "Wat als er niets wordt gevonden?",
-        "a": "Een resultaat telt als schoon als de dekking volledig was, er niets van niveau middel of hoger is bevestigd en er niets van niveau hoog of kritiek wordt vermoed. Je betaalt dan maximaal €50: de rest van de prijs komt direct terug op je saldo, of na een controle door ons team als het om meer dan €250 gaat."
+        "a": "Een resultaat telt als schoon wanneer de dekking volledig was, niets van niveau middel of hoger is bevestigd en niets van niveau hoog of kritiek wordt vermoed. Je betaalt dan alleen de clean fee van het pakket (vanaf €50): de rest van de prijs gaat meteen terug naar je saldo, of na controle door ons team wanneer het meer is dan €250."
       },
       "fails": {
         "q": "Wat als de test mislukt?",
@@ -1364,7 +1368,8 @@
       "exVat": "exclusief btw",
       "start": "Starten",
       "quote": "Vraag een offerte aan",
-      "footnote": "Waar btw van toepassing is, telt Stripe die op bij het afrekenen. Ongebruikt saldo blijft 42 dagen geldig. Vinden we niets, dan betaal je maximaal €50."
+      "footnote": "Waar btw geldt, voegt Stripe die toe bij het afrekenen. Ongebruikt saldo blijft 42 dagen geldig. Als we niets vinden, betaal je alleen de clean fee van het pakket: vanaf €50.",
+      "cleanFee": "Schoon resultaat: we houden {fee}"
     },
     "sealed": {
       "title": "Alleen jij kunt je rapport lezen.",
@@ -1415,6 +1420,16 @@
       "text": "Je hebt gezien hoe een test verloopt. Start de jouwe in een paar minuten.",
       "start": "Start nu",
       "prices": "Bekijk prijzen"
+    },
+    "guides": {
+      "title": "Gidsen en toepassingen.",
+      "text": "Hoe je een test start, wat het je als eigenaar oplevert en hoe het eruitziet voor jouw soort site.",
+      "all": "Alle gidsen",
+      "kinds": {
+        "tutorial": "Zo gebruik je het",
+        "explainer": "Waarom en welke",
+        "useCase": "Toepassingen"
+      }
     }
   },
   "scrollFilm": {
@@ -1920,6 +1935,1252 @@
         "2": {
           "title": "Testuploads staan er nog",
           "text": "Een paar testbestanden staan nog in de testomgeving."
+        }
+      }
+    }
+  },
+  "guides": {
+    "eyebrow": "Gidsen",
+    "metaTitle": "Websitebeveiliging testen: gidsen en toepassingen",
+    "metaDescription": "Handleidingen, heldere uitleg en toepassingen voor het testen van je eigen website: hoe je begint, wat een test vindt en wat het je als eigenaar oplevert.",
+    "title": "Gidsen voor site-eigenaren.",
+    "intro": "Hoe je je eigen website test, waarom dat de moeite waard is en hoe het eruitziet voor een webwinkel, een webapp of een bureau. Geschreven voor eigenaren, niet voor beveiligingsexperts.",
+    "kinds": {
+      "tutorial": {
+        "label": "Handleiding",
+        "title": "Zo gebruik je het",
+        "text": "Stap voor stap, van de eerste keer inloggen tot het rapport in je handen."
+      },
+      "explainer": {
+        "label": "Uitleg",
+        "title": "Waarom en welke",
+        "text": "Wat een test je als eigenaar oplevert, hoe hij werkt en welk pakket bij je site past."
+      },
+      "useCase": {
+        "label": "Toepassing",
+        "title": "Toepassingen",
+        "text": "Hoe een test eruitziet voor jouw soort site, en wat je eraan hebt."
+      }
+    },
+    "read": "Lees de gids",
+    "all": "Alle gidsen",
+    "home": "Home",
+    "inShort": "In het kort",
+    "onThisPage": "Op deze pagina",
+    "related": "Verwante gidsen",
+    "questions": "Vragen",
+    "updated": "Bijgewerkt op {date}",
+    "minutes": "{minutes} min leestijd",
+    "items": {
+      "firstTest": {
+        "title": "Zo start je je eerste beveiligingstest van je website",
+        "metaTitle": "Je eerste beveiligingstest van je website starten",
+        "metaDescription": "Stap voor stap voor site-eigenaren: verifieer je domein, stel een wachtwoordzin in, kies een pakket, volg de test live en open je verzegelde rapport.",
+        "summary": "Van inloggen tot verzegeld rapport in zes stappen: wat je nodig hebt, waar elke stap voor dient en hoe lang het duurt.",
+        "intro": {
+          "0": "Voor een beveiligingstest van je eigen website heb je geen vergadering, geen contractronde en geen securityteam nodig. Je hebt twee dingen nodig: bewijs dat de site van jou is, en een wachtwoordzin die het rapport privé houdt.",
+          "1": "Deze handleiding loopt de hele route door, van de eerste keer inloggen tot het moment dat je je rapport opent. Het instellen kost een paar minuten. Daarna loopt de test vanzelf: een Snelle scan duurt meestal {quickTime} zodra hij start, een Pentest {pentestTime}."
+        },
+        "takeaways": {
+          "0": "Je hebt een geverifieerd domein en een rapportwachtwoordzin nodig voordat een test kan starten.",
+          "1": "Elke test heeft één vaste prijs, exclusief btw. Een test kost nooit meer dan de prijs.",
+          "2": "Je kunt de test live volgen en op elk moment stoppen.",
+          "3": "Het rapport is verzegeld met jouw sleutel. Je opent het met een code uit je e-mail en je wachtwoordzin."
+        },
+        "sections": {
+          "0": {
+            "title": "Wat je nodig hebt voordat je begint",
+            "p": {
+              "0": "Leg dit klaar, dan regel je alles in één keer:"
+            },
+            "list": {
+              "0": "Toegang tot de DNS-instellingen van je domein, tot de bestanden van de site, of tot een functioneel mailadres zoals `admin@` of `security@` op het domein. Eén daarvan is genoeg om te bewijzen dat de site van jou is.",
+              "1": "Een wachtwoordmanager om je rapportwachtwoordzin in te bewaren. Wij kunnen hem niet herstellen.",
+              "2": "Een betaalkaart, of saldo dat je eerder hebt opgewaardeerd."
+            },
+            "after": {
+              "0": "Host of bouwt iemand anders de site voor je? Laat diegene weten dat er een test aankomt. In [Zo bereid je je website voor op een penetratietest](/guides/prepare-website-for-penetration-test) staat wat je moet regelen."
+            }
+          },
+          "1": {
+            "title": "Je eerste test in zes stappen",
+            "steps": {
+              "0": {
+                "title": "Log in",
+                "text": "Ga naar [Starten](/start) en log in met je e-mailadres. We mailen je een inloglink, dus je hoeft geen wachtwoord te onthouden."
+              },
+              "1": {
+                "title": "Bewijs dat de site van jou is",
+                "text": "Open Domeinen, voeg je domein toe en kies een van de vijf manieren om te bewijzen dat je het beheert: een DNS-record, een bestand op de site, een metatag, een code naar een functioneel mailadres, of een ondertekende machtiging. Eén bewijs is genoeg en het is {proofDays} dagen geldig. [Zo verifieer je het eigendom van je domein](/guides/verify-domain-ownership) laat elke methode zien."
+              },
+              "2": {
+                "title": "Stel je rapportwachtwoordzin in",
+                "text": "Open Rapportsleutel en kies een wachtwoordzin van minstens 12 tekens. Je browser maakt een sleutelpaar en vergrendelt de privéhelft met je wachtwoordzin. Elk eindrapport wordt met die sleutel verzegeld. Bewaar de wachtwoordzin in een wachtwoordmanager en download de herstelkit: herstellen kan niet."
+              },
+              "3": {
+                "title": "Kies een pakket en start",
+                "text": "Kies je geverifieerde domein en een pakket: Snelle scan ({quick}), Pentest ({pentest}) of Deep (vanaf {deep}). Bevestig dat je bevoegd bent om de site te laten testen. Dekt je saldo de prijs, dan start de test daarvan. Anders betaal je deze test bij het afrekenen en start hij zodra de betaling is bevestigd. [Snelle scan, Pentest of Deep](/guides/quick-scan-vs-pentest-vs-deep) vergelijkt de drie."
+              },
+              "4": {
+                "title": "Volg de test live",
+                "text": "De pagina van je test toont je plek in de wachtrij en een verwachte starttijd, en je krijgt een e-mail als de test start. Terwijl de agents werken, zie je wat ze doen, de bevindingen tot nu toe met hun ernst, en hoeveel van de prijs is gebruikt. Je kunt de test op elk moment stoppen."
+              },
+              "5": {
+                "title": "Open je verzegelde rapport",
+                "text": "Als de test klaar is, mailen we je een link en een code die {codeHours} uur geldig is. Open de link, vul de code en je wachtwoordzin in, en het rapport wordt in je browser ontsleuteld. Je kunt het opslaan als HTML of als ZIP-bestand, of afdrukken naar PDF. [Zo open en lees je je rapport](/guides/read-penetration-test-report) legt uit wat erin staat."
+              }
+            }
+          },
+          "2": {
+            "title": "Wat het kost, en wat als er niets wordt gevonden",
+            "p": {
+              "0": "De prijzen zijn vast en exclusief btw: Snelle scan {quick}, Pentest {pentest}, Deep vanaf {deep}. Waar btw van toepassing is, komt die er bij het afrekenen bij. Voor een test die je bij het afrekenen betaalt, krijg je een eigen factuur.",
+              "1": "Is het resultaat schoon, dan betaal je maximaal {cleanFee} en gaat de rest van de prijs terug naar je saldo. Schoon betekent dat de dekking volledig was, er niets van niveau middel of hoger is bevestigd en er niets van niveau hoog of kritiek wordt vermoed."
+            },
+            "list": {
+              "0": "Een test die mislukt of eindigt zonder bruikbaar resultaat kost niets.",
+              "1": "Een wachtende test wordt kosteloos geannuleerd.",
+              "2": "Een lopende test die je stopt, eindigt binnen ongeveer tien minuten. Je betaalt voor het werk dat tot dan toe is gedaan, nooit meer dan de prijs.",
+              "3": "Saldo dat je opwaardeert is {creditDays} dagen geldig."
+            }
+          },
+          "3": {
+            "title": "Na het rapport",
+            "p": {
+              "0": "Geef het herstelplan aan degene die de site onderhoudt. Bij elke bevinding zit het verzoek en het antwoord dat hem bewijst, zodat een developer het probleem zelf kan zien en kan controleren of de oplossing werkt.",
+              "1": "Staan de oplossingen live, dan laat een nieuwe test van hetzelfde domein zien of de gaten dicht zijn. Een nieuwe test is een nieuwe test en kost de prijs van het pakket."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Heb ik technische kennis nodig om een test te starten?",
+            "a": "Nee. Het portaal laat zien welke stap nog ontbreekt. De enige technische stap is bewijzen dat de site van jou is, en voor de methode met het functionele mailadres hoef je alleen een e-mail op je domein te lezen."
+          },
+          "1": {
+            "q": "Hoe lang duurt een eerste test?",
+            "a": "Het instellen kost een paar minuten. Een Snelle scan duurt meestal {quickTime} zodra hij start, een Pentest {pentestTime} en een Deep-test {deepTime}. Het rapport van een Deep-test volgt zodra ons team de bevindingen heeft beoordeeld."
+          },
+          "2": {
+            "q": "Verstoort de test mijn site?",
+            "a": "Onze regels voor elke test zijn: geen denial-of-service, geen volumetests, en niets dat gegevens wijzigt zonder jouw uitdrukkelijke toestemming. Je kunt een lopende test op elk moment stoppen, en hij eindigt dan binnen ongeveer tien minuten."
+          },
+          "3": {
+            "q": "Kan ik een site testen die niet van mij is?",
+            "a": "Alleen met bewijs van de eigenaar. [Beveiligingstests voor bureaus](/guides/agency-client-website-security-test) legt uit hoe dat werkt voor een site die je voor een klant beheert."
+          }
+        }
+      },
+      "verifyDomain": {
+        "title": "Zo verifieer je het eigendom van je domein voor een beveiligingstest",
+        "metaTitle": "Domeineigendom verifiëren voor een beveiligingstest",
+        "metaDescription": "Bewijs op vijf manieren dat een site van jou is voor een beveiligingstest: DNS-record, bestand, metatag, functioneel mailadres of machtiging. Met voorbeelden.",
+        "summary": "Vijf manieren om te bewijzen dat een site van jou is, met het exacte record, bestand en de tag, en wat je doet als de controle mislukt.",
+        "intro": {
+          "0": "Een site testen die je niet beheert is een aanval, geen test. Daarom laat je voordat een test start zien dat de site van jou is. Daar is één bewijs voor nodig, en je kunt het op vijf manieren leveren.",
+          "1": "Deze handleiding laat elke methode zien met een voorbeeld, helpt je de methode te kiezen die bij jouw situatie past, en noemt de gebruikelijke redenen waarom een controle mislukt."
+        },
+        "takeaways": {
+          "0": "Eén bewijs is genoeg. Het geldt voor de exacte hostnaam en de `www`-variant.",
+          "1": "Een bewijs is {proofDays} dagen geldig en wordt opnieuw gecontroleerd als een test start.",
+          "2": "Het DNS-record is de meest robuuste methode: het hangt niet af van je site of je firewall.",
+          "3": "Andere subdomeinen staan los. Voeg elk subdomein apart toe en verifieer het apart."
+        },
+        "sections": {
+          "0": {
+            "title": "Welke methode kies je?",
+            "p": {
+              "0": "Alle vijf geven hetzelfde resultaat. Kies op basis van waar je toegang toe hebt:"
+            },
+            "list": {
+              "0": "Je beheert de DNS van het domein: gebruik het DNS-record. Het blijft werken als de site opnieuw wordt gebouwd, en geen firewall kan ertussen komen.",
+              "1": "Je kunt bestanden naar de site uploaden: gebruik het bestand.",
+              "2": "Je kunt de head van de homepage aanpassen, bijvoorbeeld in je CMS of thema: gebruik de metatag.",
+              "3": "Je hebt alleen e-mail op het domein: gebruik het functionele mailadres.",
+              "4": "Geen van deze is mogelijk: gebruik een ondertekende machtiging. Dat duurt langer, omdat onze medewerkers die met de hand controleren."
+            },
+            "after": {
+              "0": "Begin op de pagina Domeinen van je account: voeg het domein toe, open het en kies een methode. De pagina toont de exacte waarde die je moet gebruiken. Die waarde verandert nooit vanzelf, dus je kunt de pagina verlaten en later terugkomen. Een domein toevoegen start nog niets."
+            }
+          },
+          "1": {
+            "title": "Methode 1: DNS-record",
+            "p": {
+              "0": "Voeg een TXT-record toe op de plek waar je de DNS van je domein beheert. De naam is `_hackmywebsite` gevolgd door je hostnaam, en de waarde is die van je pagina Domeinen. In dit voorbeeld is de site `example.com`:"
+            },
+            "after": {
+              "0": "Sommige DNS-providers voegen de domeinnaam zelf toe. Vul in dat geval alleen `_hackmywebsite` in als naam.",
+              "1": "Het kan even duren voordat DNS-wijzigingen zichtbaar zijn. Zoek het record op met een van de opdrachten hierboven en klik dan op Nu controleren op de pagina Domeinen.",
+              "2": "Laat het record staan. We zoeken het opnieuw op als een test start."
+            }
+          },
+          "2": {
+            "title": "Methode 2: bestand op de site",
+            "p": {
+              "0": "Maak een tekstbestand met exact de waarde van je pagina Domeinen op een eigen regel, en bied het via HTTPS aan op dit adres:"
+            },
+            "after": {
+              "0": "Het adres moet antwoorden met status 200. We volgen een redirect naar de `www`-variant van dezelfde host, en geen andere redirect.",
+              "1": "Laat het bestand staan. We halen het opnieuw op als een test start."
+            }
+          },
+          "3": {
+            "title": "Methode 3: metatag",
+            "p": {
+              "0": "Voeg één tag toe in de head van je homepage:"
+            },
+            "after": {
+              "0": "De tag moet in de head zelf staan. Een tag in de body van de pagina, in een commentaar of in een script telt niet, en een tag die een script in de browser toevoegt, wordt niet gezien.",
+              "1": "Laat de tag staan. We halen de pagina opnieuw op als een test start."
+            }
+          },
+          "4": {
+            "title": "Methode 4: functioneel mailadres",
+            "p": {
+              "0": "We mailen een code van acht cijfers naar één functioneel mailadres op je domein: `admin@`, `administrator@`, `hostmaster@`, `postmaster@`, `webmaster@`, `security@` of `abuse@`. Geen enkel ander adres kan hem ontvangen. Vul de code in op de pagina Domeinen.",
+              "1": "De code verloopt na {codeMinutes} minuten, en een nieuwe code vervangt de vorige. In de mail staat je account en dat de code toestemming geeft voor beveiligingstests van het domein, zodat wie dat adres leest weet wat er wordt goedgekeurd."
+            },
+            "after": {
+              "0": "Als geverifieerde eigenaar kun je codes per mail voor je domein uitzetten. Een DNS-record, een bestand en een metatag blijven werken."
+            }
+          },
+          "5": {
+            "title": "Methode 5: ondertekende machtiging",
+            "p": {
+              "0": "Dit is voor hosts waar een DNS-record, een bestand en een functioneel mailadres niet mogelijk zijn. Download de verklaring voor je domein, laat die ondertekenen door iemand die toestemming mag geven voor beveiligingstests van de site, en upload er een scan of foto van."
+            },
+            "list": {
+              "0": "De ondertekenaar geeft een naam, functie, organisatie, zakelijk e-mailadres en telefoonnummer op.",
+              "1": "De upload is een PDF, PNG of JPG van maximaal 10 MB.",
+              "2": "Onze medewerkers bevestigen de ondertekenaar via een apart kanaal voordat ze beslissen. Je krijgt een melding en een e-mail als de beslissing is genomen."
+            }
+          },
+          "6": {
+            "title": "Als de controle mislukt",
+            "list": {
+              "0": "Het DNS-record wordt niet gevonden: geef de wijziging tijd om zich te verspreiden, en controleer of je provider de naam niet heeft veranderd in `_hackmywebsite.example.com.example.com`.",
+              "1": "De site antwoordde niet op tijd via HTTPS: heeft de site geen HTTPS, of houdt een firewall ons verzoek tegen, gebruik dan het DNS-record.",
+              "2": "De site weigerde ons verzoek om het bestand of de homepage: waarschijnlijk houdt een firewall of botbeveiliging ons tegen. Laat ons verzoek door, of gebruik het DNS-record. De controle noemt zichzelf `hackmywebsite-verification` in de user agent.",
+              "3": "De metatag wordt niet gevonden: zorg dat hij in de HTML van de homepage zelf staat, in de head.",
+              "4": "De code komt niet aan: controleer of het functionele mailadres bestaat en kijk in de spammap. Een nieuwe code vervangt de vorige."
+            }
+          },
+          "7": {
+            "title": "Hoe lang een bewijs geldt, en waarvoor",
+            "p": {
+              "0": "Een bewijs is {proofDays} dagen geldig vanaf de dag dat het slaagt. We laten het je weten voordat het verloopt, en een nieuw bewijs geeft opnieuw {proofDays} dagen.",
+              "1": "De controle wordt herhaald als een test start. Is het bewijs dan weg, dan start de test pas als je het domein opnieuw hebt geverifieerd.",
+              "2": "Een bewijs geldt voor de exacte hostnaam en de `www`-variant. `shop.example.com` en `example.com` staan los van elkaar: voeg elk apart toe en verifieer elk apart."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Is de verificatiewaarde geheim?",
+            "a": "Nee. De waarde is bewust openbaar. Hij telt alleen als hij op je eigen domein staat, en hij hoort bij jouw account."
+          },
+          "1": {
+            "q": "Mag ik het DNS-record, het bestand of de metatag weghalen na het verifiëren?",
+            "a": "Laat het staan zolang je tests wilt uitvoeren. We zoeken het elke keer opnieuw op als een test start."
+          },
+          "2": {
+            "q": "Kan ik een site verifiëren die ik voor een klant beheer?",
+            "a": "Ja, met bewijs van de eigenaar: de klant plaatst het DNS-record, het bestand of de metatag, of ondertekent een machtiging die jij uploadt en die wij bij de ondertekenaar bevestigen. Zie [beveiligingstests voor bureaus](/guides/agency-client-website-security-test)."
+          },
+          "3": {
+            "q": "Welke domeinen kan ik toevoegen?",
+            "a": "Alleen openbare domeinnamen. Geen IP-adressen, geen interne namen, en geen domeinen van overheid of defensie."
+          }
+        }
+      },
+      "prepareSite": {
+        "title": "Zo bereid je je website voor op een penetratietest",
+        "metaTitle": "Je website voorbereiden op een penetratietest",
+        "metaDescription": "Een praktische checklist voor een penetratietest van je website: wie je inlicht, wat je toestaat in je firewall of WAF, wanneer je test en wie wat oplost.",
+        "summary": "Een korte checklist: wie je inlicht, wat je toestaat, wanneer je de test doet en wie oplost wat hij vindt.",
+        "intro": {
+          "0": "Een test gaat het best als niets hem in de weg staat en niemand erdoor wordt verrast. De voorbereiding bestaat vooral uit de juiste mensen inlichten en zorgen dat je eigen verdediging de test niet voortijdig afbreekt.",
+          "1": "Niets hiervan is verplicht om te starten. Het is een checklist van wat het resultaat bruikbaarder maakt. Nieuw hier? Lees dan eerst [zo start je je eerste beveiligingstest van je website](/guides/first-website-security-test)."
+        },
+        "takeaways": {
+          "0": "Laat je hostingprovider en degene die de site onderhoudt weten dat er een test aankomt.",
+          "1": "Sta onze scanneradressen toe in je firewall of WAF, anders kan de test worden afgebroken.",
+          "2": "Laat je eigendomsbewijs staan tot de test klaar is.",
+          "3": "Bepaal wie de bevindingen oplost voordat het rapport binnenkomt."
+        },
+        "sections": {
+          "0": {
+            "title": "Waarom zou je je voorbereiden?",
+            "p": {
+              "0": "Onze agents testen je site zoals een aanvaller dat zou doen. Een firewall, een botfilter of een hostingprovider die zijn werk doet, kan dat verkeer blokkeren. Dat is goed om te weten, maar het betekent ook dat de test minder van je site ziet. Wil je weten hoe de site zelf standhoudt, laat de test dan door.",
+              "1": "Voorbereiding houdt mensen ook rustig. Een developer die ’s nachts vreemde verzoeken in de logs ziet, moet weten dat ze van jou komen."
+            }
+          },
+          "1": {
+            "title": "De checklist",
+            "steps": {
+              "0": {
+                "title": "Licht de mensen in die de site beheren",
+                "text": "Licht je hostingprovider, je developer of bureau en iedereen die de logs in de gaten houdt in. Zeg welke site wordt getest, wanneer, en dat het verkeer van hackmywebsite.ai komt. De adressen waar onze tests vandaan komen, staan op de [misbruikpagina](/abuse) en op de pagina van je test."
+              },
+              "1": {
+                "title": "Sta onze scanneradressen toe",
+                "text": "Gebruik je een firewall, een web application firewall (WAF) of botbeveiliging? Sta die adressen dan toe voordat je de test in de wachtrij zet, zodat hij niet wordt afgebroken. Haal de regel weer weg als de test klaar is."
+              },
+              "2": {
+                "title": "Laat je eigendomsbewijs staan",
+                "text": "Het DNS-record, het bestand of de metatag wordt opnieuw gecontroleerd als de test start. Laat het staan tot de test klaar is."
+              },
+              "3": {
+                "title": "Kies een moment",
+                "text": "Een test start als hij vooraan in de wachtrij staat, en de pagina van je test toont een verwachte starttijd. Een Snelle scan duurt meestal {quickTime}, een Pentest {pentestTime} en een Deep-test {deepTime}. Start er geen vlak voor een grote verkoopactie, een release of een migratie."
+              },
+              "4": {
+                "title": "Maak een back-up als je Deep kiest",
+                "text": "Een Snelle scan en een Pentest wijzigen geen gegevens op je site. Een Deep-test mag objecten wijzigen die de agents zelf aanmaken, en zet ze daarna terug, alleen met jouw uitdrukkelijke toestemming. Een recente back-up is verstandig voor elke test die mag schrijven."
+              },
+              "5": {
+                "title": "Bepaal wie wat oplost",
+                "text": "Spreek vooraf af wie het rapport leest en wie de bevindingen oplost. Het rapport gaat open met jouw wachtwoordzin. Als het open is, kun je het opslaan als bestand en aan je developer geven."
+              }
+            }
+          },
+          "2": {
+            "title": "Wat we tijdens een test nooit doen",
+            "p": {
+              "0": "Deze regels gelden voor elke test, welk pakket je ook kiest:"
+            },
+            "list": {
+              "0": "Geen denial-of-service en geen volumetests.",
+              "1": "Niets dat gegevens wijzigt zonder jouw uitdrukkelijke toestemming.",
+              "2": "Alleen de site waarvan je hebt bewezen dat hij van jou is. Iets anders testen we nooit."
+            },
+            "after": {
+              "0": "Je kunt een lopende test op elk moment stoppen. Hij eindigt dan binnen ongeveer tien minuten, en je betaalt voor het werk dat tot dan toe is gedaan, nooit meer dan de prijs."
+            }
+          },
+          "3": {
+            "title": "De live site testen of een kopie?",
+            "p": {
+              "0": "Test wat je bezoekers gebruiken. Een stagingkopie verschilt vaak van de live site in instellingen, gegevens en beveiliging, dus een schoon resultaat zegt daar minder.",
+              "1": "Wil je toch eerst een kopie testen, dan heeft die een eigen openbare hostnaam nodig, toegevoegd en geverifieerd zoals elk ander domein. Een site op een intern adres kan niet worden getest."
+            }
+          },
+          "4": {
+            "title": "Tijdens en na de test",
+            "p": {
+              "0": "Volg de pagina van je test terwijl de agents werken. Je ziet wat ze doen en wat ze tot nu toe hebben gevonden. Ziet er iets niet goed uit op je site, stop dan de test en laat het ons weten.",
+              "1": "Haal daarna de regel voor onze adressen weer weg, lees het herstelplan en begin bovenaan de lijst. [Zo open en lees je je rapport](/guides/read-penetration-test-report) legt elk onderdeel van het rapport uit."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Moet ik mijn hostingprovider over de test vertellen?",
+            "a": "Dat raden we aan. Ons testverkeer komt van onze eigen adressen en draagt onze naam, zodat je hosting precies kan zien wat we doen. Sommige providers vragen in hun voorwaarden ook om beveiligingstests te melden. Controleer die van jou."
+          },
+          "1": {
+            "q": "Wat gebeurt er als mijn firewall de test blokkeert?",
+            "a": "De agents zien minder van je site, en het rapport kan alleen dekken wat ze konden bereiken. Dan weet je dat de firewall werkt, maar niet wat erachter zit. Sta onze adressen toe als je de site zelf getest wilt hebben."
+          },
+          "2": {
+            "q": "Iemand anders zag het testverkeer en verwachtte het niet. Wat nu?",
+            "a": "Diegene kan het melden op de [misbruikpagina](/abuse). Wij kunnen de test laten stoppen, en we vertellen onder welke machtiging hij liep."
+          }
+        }
+      },
+      "readReport": {
+        "title": "Zo open en lees je het rapport van je penetratietest",
+        "metaTitle": "Zo lees je het rapport van een penetratietest",
+        "metaDescription": "Wat er in het rapport van een penetratietest staat en hoe je het gebruikt: ernst, bevestigde en vermoede bevindingen, het bewijs en het herstelplan.",
+        "summary": "Open het verzegelde rapport en lees het in de juiste volgorde: oordeel, bevindingen, bewijs en het herstelplan.",
+        "intro": {
+          "0": "Een beveiligingsrapport is pas iets waard als het tot oplossingen leidt. Het onze is eerst voor de eigenaar geschreven: een oordeel in gewone woorden, dan elk probleem met zijn bewijs en zijn oplossing, en dan een plan op volgorde van urgentie.",
+          "1": "Deze handleiding laat zien hoe je het verzegelde rapport opent en hoe je elk onderdeel leest. Houd het [voorbeeldrapport](/sample-report) ernaast open om een echt rapport te zien."
+        },
+        "takeaways": {
+          "0": "Je opent het rapport met de code uit je e-mail en je wachtwoordzin. Het wordt in je browser ontsleuteld.",
+          "1": "Begin met het oordeel en de bovenkant van het herstelplan, niet met de volledige lijst.",
+          "2": "Bevestigd betekent bewezen met een echt verzoek en antwoord. Vermoed betekent dat de aanwijzingen er zijn, maar het bewijs niet compleet is.",
+          "3": "Wat standhield is net zo nuttig als wat faalde: het vertelt je waar je je geen zorgen meer over hoeft te maken."
+        },
+        "sections": {
+          "0": {
+            "title": "Open het verzegelde rapport",
+            "steps": {
+              "0": {
+                "title": "Open de link uit de e-mail",
+                "text": "Als de test klaar is, mailen we een link en een code. De code is {codeHours} uur geldig."
+              },
+              "1": {
+                "title": "Vul de code en je wachtwoordzin in",
+                "text": "Het rapport wordt in je browser ontsleuteld. Een verkeerde wachtwoordzin intypen verbruikt de code niet."
+              },
+              "2": {
+                "title": "Laad op een ander apparaat je herstelkit",
+                "text": "Ben je niet ingelogd als eigenaar van het account, dan vraagt de pagina ook om het bestand van je herstelkit. Het bestand blijft in je browser."
+              },
+              "3": {
+                "title": "Bewaar een kopie",
+                "text": "Download het rapport als HTML of als ZIP-bestand, of druk het af naar PDF. Bewaar het op een veilige plek: het beschrijft hoe je je site binnenkomt."
+              }
+            },
+            "after": {
+              "0": "Is de code verlopen? Vraag een nieuwe aan op de pagina van je test. Het verzegelde rapport zelf blijft bewaard.",
+              "1": "Wachtwoordzin kwijt? We kunnen hem niet herstellen, want we ontvangen hem nooit. Rapporten die ermee verzegeld zijn, blijven dicht, en je kunt een nieuwe sleutel instellen voor toekomstige rapporten."
+            }
+          },
+          "1": {
+            "title": "Begin met het oordeel",
+            "p": {
+              "0": "Het eerste blok zegt in één zin hoe de site ervoor staat, en waar je moet beginnen. Lees je vandaag niets anders, lees dan dat en het eerste punt van het herstelplan.",
+              "1": "Daaronder zie je hoeveel bevindingen er per ernstniveau zijn."
+            }
+          },
+          "2": {
+            "title": "Ernst: hoe erg is het?",
+            "p": {
+              "0": "Elke bevinding heeft een ernst. Grofweg:"
+            },
+            "list": {
+              "0": "Kritiek: een vreemde kan de site overnemen of bij de gegevens komen. Los dit als eerste op.",
+              "1": "Hoog: ernstige schade is mogelijk, vaak met één extra stap of een gewoon account.",
+              "2": "Middel: een echte zwakke plek die iets anders nodig heeft om gevaarlijk te worden.",
+              "3": "Laag en info: op zichzelf klein, maar het helpt een aanvaller de grotere gaten te vinden."
+            }
+          },
+          "3": {
+            "title": "Bevestigd of vermoed, en het bewijs",
+            "p": {
+              "0": "Elke bevinding heeft ook een status. Bevestigd betekent dat de agents het hebben bewezen met een echt verzoek en antwoord. Vermoed betekent dat de aanwijzingen er zijn, maar het bewijs niet compleet is.",
+              "1": "Bij een bevestigde bevinding toont het rapport dat verzoek en het antwoord van je site. Dat maakt een bevinding controleerbaar: je developer kan hetzelfde verzoek sturen en hetzelfde antwoord zien. Een voorbeeld van hoe zulk bewijs eruitziet, voor een webwinkel die de ene klant de factuur van een andere laat zien:"
+            },
+            "after": {
+              "0": "Het verzoek vraagt factuur 1042 op met de sessie van klant A. De site antwoordt met 200 en geeft een factuur terug die van klant B is. Dat is het hele bewijs: geen mening, alleen wat er is gevraagd en wat er terugkwam."
+            }
+          },
+          "4": {
+            "title": "Wat we zagen, waarom het ertoe doet, zo los je het op",
+            "p": {
+              "0": "Elke bevinding heeft drie delen:"
+            },
+            "list": {
+              "0": "Wat we zagen: waar het probleem zit en wat er gebeurde.",
+              "1": "Waarom het ertoe doet: wat een aanvaller ermee zou kunnen doen, in gewone woorden.",
+              "2": "Zo los je het op: de wijziging die het gat dicht."
+            },
+            "after": {
+              "0": "Geef het derde deel zoals het is aan je developer. Samen met het bewijs is het een complete werkopdracht."
+            }
+          },
+          "5": {
+            "title": "Het herstelplan: wat je eerst doet",
+            "p": {
+              "0": "Het rapport zet de bevindingen om in een plan, op volgorde. Bovenaan staan de stappen die de wegen met de meeste schade afsluiten, en bij elk punt staat hoeveel werk het is: weinig, gemiddeld of veel.",
+              "1": "Werk van boven naar beneden. Begin niet met de lage bevindingen omdat ze makkelijk zijn: één afgesloten kritieke weg is meer waard dan tien kleine.",
+              "2": "Staat een oplossing live, controleer hem dan met het bewijs uit het rapport: hetzelfde verzoek hoort niet meer hetzelfde antwoord te krijgen."
+            }
+          },
+          "6": {
+            "title": "Wat standhield, en de grenzen",
+            "p": {
+              "0": "Een goed rapport vertelt je ook wat er is geprobeerd en niet werkte. Die controles zijn doorstaan, dus daar hoef je je voorlopig geen zorgen over te maken.",
+              "1": "Het laatste deel zegt wat het rapport niet dekt. Lees het: een test laat zien wat er binnen het pakket en de tijd is gevonden. Het is geen garantie dat er niets anders is."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Wie kan mijn rapport lezen?",
+            "a": "Alleen jij. Het eindrapport is verzegeld met jouw rapportsleutel, en alleen jouw wachtwoordzin ontgrendelt die sleutel. Onze medewerkers kunnen het verzegelde bestand verwerken, maar niet lezen. De pagina van je test toont wel de titels van bevindingen met hun ernst en endpoint, en de voortgang."
+          },
+          "1": {
+            "q": "Kan ik het rapport delen met mijn developer?",
+            "a": "Ja. Als je het hebt geopend, sla je het op als HTML, ZIP of PDF en deel je dat bestand zoals je andere vertrouwelijke documenten deelt."
+          },
+          "2": {
+            "q": "Wat doe ik met een vermoede bevinding?",
+            "a": "Zie het als een aanwijzing die het controleren waard is, niet als een bewezen gat. Vraag je developer om naar die plek te kijken, en los het op als de zwakke plek echt is."
+          },
+          "3": {
+            "q": "De code in mijn e-mail werkt niet meer. Wat nu?",
+            "a": "Een code is {codeHours} uur geldig. Log in, open de pagina van je test en vraag een nieuwe aan. De nieuwe code vervangt de oude en gaat naar het adres van je account."
+          }
+        }
+      },
+      "whyTest": {
+        "title": "Waarom zou je de beveiliging van je eigen website testen?",
+        "metaTitle": "Waarom je de beveiliging van je website laat testen",
+        "metaDescription": "Wat een beveiligingstest je als ondernemer oplevert: zwakke plekken vinden voor een aanvaller dat doet, een herstellijst op urgentie en bewijs voor je klanten.",
+        "summary": "Wat een inbraak een bedrijf kost, wat een test je teruggeeft, en waarom een vaste prijs de beslissing verandert.",
+        "intro": {
+          "0": "Vroeg of laat probeert iemand in te breken op je website. Niet omdat jouw bedrijf bijzonder is, maar omdat scripts de hele dag elke site op internet afgaan, ongeacht van wie hij is.",
+          "1": "De vraag voor een eigenaar is niet of dat gebeurt. De vraag is of jij je zwakke plekken kent voordat een ander ze kent. Deze pagina gaat over wat die kennis waard is."
+        },
+        "takeaways": {
+          "0": "Een test vindt de gaten terwijl het oplossen nog goedkoop is.",
+          "1": "Je krijgt een herstellijst op volgorde van urgentie, zodat de tijd van je developer naar de dingen gaat die ertoe doen.",
+          "2": "Bij elke bevinding zit bewijs, dus niemand hoeft het op goed vertrouwen aan te nemen.",
+          "3": "Eén vaste prijs per test. Wordt er niets gevonden, dan betaal je maximaal {cleanFee}."
+        },
+        "sections": {
+          "0": {
+            "title": "Wat een inbraak een bedrijf kost",
+            "p": {
+              "0": "De schade van een gehackte website is zelden de hack zelf. Het is alles wat daarna komt:"
+            },
+            "list": {
+              "0": "Uitval: een webwinkel die offline is verkoopt niets, en een boekingssysteem dat offline is neemt geen boekingen aan.",
+              "1": "Opruimen: uitzoeken wat er is gebeurd, back-ups terugzetten en het vertrouwen in je eigen systemen herstellen kost dagen aan specialistenwerk.",
+              "2": "Klantgegevens: zijn er persoonsgegevens gelekt, dan heb je te maken met de mensen van wie ze zijn. In de EU moet je het lek mogelijk ook binnen 72 uur melden bij de privacytoezichthouder.",
+              "3": "Reputatie: browsers en zoekmachines kunnen bezoekers waarschuwen voor een site die is gehackt, en klanten onthouden het."
+            },
+            "after": {
+              "0": "Niets hiervan staat vooraf op een factuur. Een test wel: hij heeft een prijs, en die ken je voordat je begint."
+            }
+          },
+          "1": {
+            "title": "Wat een test je als eigenaar oplevert",
+            "points": {
+              "0": {
+                "title": "Jij weet het eerder dan zij",
+                "text": "Onze agents testen je site zoals een aanvaller dat zou doen, met jouw toestemming. Wat zij vinden, kun jij oplossen. Wat een aanvaller vindt, hoor je pas later."
+              },
+              "1": {
+                "title": "Je weet wat je eerst moet oplossen",
+                "text": "Het rapport sorteert de bevindingen op ernst en maakt er een plan van. De uren van je developer gaan naar de paar dingen die ertoe doen."
+              },
+              "2": {
+                "title": "Je krijgt bewijs, geen meningen",
+                "text": "Bij elke bevinding zit het verzoek en het antwoord dat hem bewijst. Je developer of bureau kan elke bevinding controleren, en controleren of de oplossing werkt."
+              },
+              "3": {
+                "title": "Je hebt iets om te laten zien",
+                "text": "Klanten, partners en verzekeraars vragen soms of je je beveiliging test. Een gedateerd rapport van een test door een externe partij is een concreet antwoord."
+              },
+              "4": {
+                "title": "Het blijft privé",
+                "text": "Een rapport beschrijft hoe je je site binnenkomt, dus het is verzegeld met je eigen sleutel. Wij kunnen opgeslagen rapporten niet lezen."
+              },
+              "5": {
+                "title": "Je kent de prijs",
+                "text": "Eén vaste prijs per test, vanaf {quick} voor een Snelle scan. Een test kost nooit meer dan de prijs."
+              }
+            }
+          },
+          "2": {
+            "title": "Waarom eigenaren het uitstellen, en waarom dat niet meer opgaat",
+            "p": {
+              "0": "Een klassieke penetratietest wordt vaak weken vooruit gepland, per dag afgerekend en opgeleverd als een lang document. Voor een klein bedrijf is dat een echte drempel, dus de test komt er niet. Op elk van de gebruikelijke bezwaren is hier een antwoord:"
+            },
+            "list": {
+              "0": "Kosten die je niet kunt voorspellen: elke test heeft één vaste prijs, die je kent voordat je begint.",
+              "1": "Tijd die je niet hebt: het instellen kost een paar minuten, en een Snelle scan duurt meestal {quickTime} zodra hij start.",
+              "2": "Betalen voor niets: is het resultaat schoon, dan betaal je maximaal {cleanFee}, en een test die mislukt kost niets.",
+              "3": "Een rapport dat je niet kunt lezen: bij elk probleem krijg je een heldere uitleg en de stappen om het op te lossen."
+            }
+          },
+          "3": {
+            "title": "Beveiligingstests en de wet",
+            "p": {
+              "0": "Verwerkt je site persoonsgegevens van mensen in de EU, dan vraagt de AVG je om passende beveiligingsmaatregelen te nemen, en noemt hij het regelmatig testen van die maatregelen als een daarvan (artikel 32). Een testrapport is één manier om te laten zien dat je dat doet.",
+              "1": "Het is geen certificaat, en een test alleen maakt een site niet compliant. Het is bewijs dat je hebt gekeken, en een lijst van wat je eraan hebt gedaan."
+            }
+          },
+          "4": {
+            "title": "Hoe vaak moet je testen?",
+            "p": {
+              "0": "Een site verandert: nieuwe functies, nieuwe plugins, nieuwe mensen. Een verstandig ritme voor de meeste bedrijven:"
+            },
+            "list": {
+              "0": "Voor een lancering of een grote release.",
+              "1": "Na een grote wijziging, zoals een nieuwe checkout, een nieuwe login of een verhuizing naar een andere host.",
+              "2": "Periodiek, zodat je vindt wat er ongemerkt is ingeslopen. Periodieke tests van één of meer domeinen kun je op aanvraag met ons afspreken."
+            },
+            "after": {
+              "0": "[Beveiligingstest voor een lancering](/guides/security-test-before-launch) geeft een tijdlijn voor het eerste moment."
+            }
+          },
+          "5": {
+            "title": "Wat een test niet doet",
+            "p": {
+              "0": "Een test laat zien wat er binnen het pakket en de tijd is gevonden. Het is geen garantie dat er niets anders is, en hij lost zelf niets op. Hij test je website, niet je kantoornetwerk of de inboxen van je medewerkers.",
+              "1": "Wat hij wel doet: een vage zorg vervangen door een korte lijst."
+            },
+            "after": {
+              "0": "Klaar om het uit te zoeken? [Zo start je je eerste beveiligingstest van je website](/guides/first-website-security-test) loopt het stap voor stap met je door."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Mijn site is klein. Zou iemand hem aanvallen?",
+            "a": "De meeste aanvallen zijn niet gericht. Scripts lopen elke site die ze kunnen bereiken na op bekende zwakke plekken. Een kleine site met een oude plugin of een open beheerpagina wordt op dezelfde manier gevonden als een grote."
+          },
+          "1": {
+            "q": "Is een test de moeite waard als er niets wordt gevonden?",
+            "a": "Een schoon resultaat is ook een antwoord, en het kost minder. Je betaalt maximaal {cleanFee} als de dekking volledig was, er niets van niveau middel of hoger is bevestigd en er niets van niveau hoog of kritiek wordt vermoed."
+          },
+          "2": {
+            "q": "Kunnen jullie garanderen dat mijn site na een test veilig is?",
+            "a": "Nee, en niemand kan dat eerlijk beloven. Een test laat zien wat er is gevonden en bewijst het. Die bevindingen oplossen maakt het moeilijker om in de site in te breken."
+          },
+          "3": {
+            "q": "Heb ik een developer nodig om iets met het rapport te doen?",
+            "a": "Voor de meeste oplossingen wel. Het rapport is zo geschreven dat jij het risico begrijpt en je developer heeft wat nodig is: waar het probleem zit, het bewijs en hoe je het oplost."
+          }
+        }
+      },
+      "choosePackage": {
+        "title": "Snelle scan, Pentest of Deep: welke test past bij je site?",
+        "metaTitle": "Kwetsbaarhedenscan of penetratietest: welke kies je?",
+        "metaDescription": "Vergelijk een snelle scan, een pentest en een deep-test van je website: wat elk controleert, wat het mag wijzigen, hoe lang het duurt en wat het kost.",
+        "summary": "Wat elk pakket controleert, wat het mag aanraken, hoe lang het duurt en wat het kost, met een vuistregel per pakket.",
+        "intro": {
+          "0": "Er zijn drie pakketten, elk voor één vaste prijs. Ze verschillen in hoe diep de agents gaan en in wat ze op je site mogen doen.",
+          "1": "In het kort: een Snelle scan kijkt, een Pentest probeert, een Deep-test bewijst. Deze pagina helpt je kiezen."
+        },
+        "takeaways": {
+          "0": "Snelle scan ({quick}): brengt de site in kaart en doet lichte controles met lezende verzoeken.",
+          "1": "Pentest ({pentest}): de volledige agent-swarm test de site actief, zonder gegevens te wijzigen.",
+          "2": "Deep (vanaf {deep}): als de Pentest, plus bewijs van impact met jouw toestemming en een beoordeling door een expert.",
+          "3": "Alle drie eindigen in een verzegeld rapport met bewijs en oplossingen."
+        },
+        "sections": {
+          "0": {
+            "title": "De drie pakketten naast elkaar",
+            "table": {
+              "head": {
+                "0": "",
+                "1": "Snelle scan",
+                "2": "Pentest",
+                "3": "Deep"
+              },
+              "rows": {
+                "0": {
+                  "0": "Prijs, exclusief btw",
+                  "1": "{quick}",
+                  "2": "{pentest}",
+                  "3": "vanaf {deep}"
+                },
+                "1": {
+                  "0": "Wat het doet",
+                  "1": "Brengt de pagina’s, routes en endpoints in kaart die de site toont, en doet lichte controles van toegangsbeheer en invoerverwerking",
+                  "2": "De volledige agent-swarm test actief toegangsbeheer, injectie, sessies, API’s en bedrijfslogica",
+                  "3": "Alles uit de Pentest, plus bewijs van impact"
+                },
+                "2": {
+                  "0": "Wat het op je site mag doen",
+                  "1": "Alleen lezende verzoeken: GET, HEAD en OPTIONS. Er wordt niets misbruikt en niets gewijzigd",
+                  "2": "Actieve tests, zonder gegevens op de site te wijzigen",
+                  "3": "Mag objecten wijzigen die de agents zelf aanmaken, en zet ze daarna terug, alleen met jouw uitdrukkelijke toestemming"
+                },
+                "3": {
+                  "0": "Beoordeling door een expert uit ons team",
+                  "1": "Nee",
+                  "2": "Nee",
+                  "3": "Ja, elke bevinding voordat het rapport wordt vrijgegeven"
+                },
+                "4": {
+                  "0": "Gebruikelijke looptijd zodra hij start",
+                  "1": "{quickTime}",
+                  "2": "{pentestTime}",
+                  "3": "{deepTime}, daarna de beoordeling"
+                },
+                "5": {
+                  "0": "Resultaat",
+                  "1": "Verzegeld rapport",
+                  "2": "Verzegeld rapport",
+                  "3": "Verzegeld rapport, en een link om er een gesprek met ons over in te plannen"
+                }
+              }
+            },
+            "after": {
+              "0": "Grotere opdrachten, meerdere domeinen en periodieke tests spreek je op aanvraag met ons af."
+            }
+          },
+          "1": {
+            "title": "Kwetsbaarhedenscan of penetratietest: wat is het verschil?",
+            "p": {
+              "0": "Een kwetsbaarhedenscan bekijkt een site van buitenaf en somt op wat zwak zou kunnen zijn. Een penetratietest gaat verder: hij probeert binnen te komen, zoals een aanvaller dat zou doen, en laat zien wat echt werkt.",
+              "1": "Onze Snelle scan zit ertussenin. Hij is meer dan een lijst versienummers, want de agents brengen je site in kaart en tasten toegangsbeheer en invoerverwerking af. Maar hij stuurt alleen lezende verzoeken en misbruikt niets. De Pentest is de stap waarin de agents actief proberen binnen te komen."
+            }
+          },
+          "2": {
+            "title": "Kies een Snelle scan als",
+            "list": {
+              "0": "Je de site nog nooit hebt getest en een eerste beeld wilt.",
+              "1": "De site vooral uit content bestaat: pagina’s, een blog, een contactformulier.",
+              "2": "Je wilt weten wat je site toont voordat je over meer beslist."
+            }
+          },
+          "3": {
+            "title": "Kies een Pentest als",
+            "list": {
+              "0": "Bezoekers kunnen inloggen, bestellen, betalen of uploaden.",
+              "1": "De site klantgegevens bevat.",
+              "2": "Je op het punt staat te lanceren, of iets belangrijks hebt gewijzigd.",
+              "3": "Een klant of partner vraagt of de site is getest."
+            },
+            "after": {
+              "0": "Voor de meeste sites met accounts is de Pentest een goede eerste keuze. Bekijk wat hij controleert in [een webapp](/guides/saas-penetration-test) of in [een webwinkel](/guides/online-shop-security-test)."
+            }
+          },
+          "4": {
+            "title": "Kies Deep als",
+            "list": {
+              "0": "Een zwakke plek in je site ernstig zou zijn: geld, gevoelige gegevens of veel klanten.",
+              "1": "Je bewijs wilt van wat een aanvaller echt zou kunnen doen, niet alleen dat er een deur openstaat.",
+              "2": "Je wilt dat een expert uit ons team elke bevinding beoordeelt en het rapport met je doorneemt."
+            },
+            "after": {
+              "0": "Voor een Deep-test is jouw uitdrukkelijke toestemming nodig voor tests die gegevens wijzigen. De agents wijzigen alleen objecten die ze zelf hebben aangemaakt, en zetten ze daarna terug."
+            }
+          },
+          "5": {
+            "title": "Elite-agents",
+            "p": {
+              "0": "Elk pakket kan ook draaien met onze nieuwste Elite-agents. Ze werken grondiger en gebruiken meer tokens per taak, dus de prijs is hoger: Snelle scan {eliteQuick}, Pentest {elitePentest}, Deep vanaf {eliteDeep}."
+            }
+          },
+          "6": {
+            "title": "Wat alle drie gemeen hebben",
+            "list": {
+              "0": "Eén vaste prijs. Een test kost nooit meer dan de prijs.",
+              "1": "Je bewijst dat de site van jou is voordat de test start.",
+              "2": "Je kunt de test live volgen en stoppen.",
+              "3": "Het rapport is verzegeld met jouw sleutel, en alleen jij kunt het openen.",
+              "4": "Is het resultaat schoon, dan betaal je maximaal {cleanFee}, of {eliteCleanFee} voor een test met Elite-agents."
+            },
+            "after": {
+              "0": "Klaar om te beginnen? [Zo start je je eerste test](/guides/first-website-security-test) loopt de stappen door."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Kan ik beginnen met een Snelle scan en later een Pentest doen?",
+            "a": "Ja. Elke test staat op zichzelf. Een Snelle scan laat zien wat de site toont, en een Pentest test dat daarna actief."
+          },
+          "1": {
+            "q": "Wijzigt een Pentest iets op mijn site?",
+            "a": "Nee. Een Pentest test actief, maar wijzigt geen gegevens op de site. Alleen een Deep-test mag gegevens wijzigen, op objecten die de agents zelf aanmaken, en alleen met jouw uitdrukkelijke toestemming."
+          },
+          "2": {
+            "q": "Is een Snelle scan genoeg voor een webwinkel?",
+            "a": "Het is een begin, maar een webwinkel heeft logins, bestellingen en klantgegevens. Juist die test een Pentest actief. Zie [beveiligingstests voor webwinkels](/guides/online-shop-security-test)."
+          },
+          "3": {
+            "q": "Wat als ik meer dan één site heb?",
+            "a": "Elk domein wordt apart toegevoegd en geverifieerd, en een test dekt er één. Meerdere domeinen of periodieke tests spreek je op aanvraag met ons af: mail naar hello@hackmywebsite.ai."
+          }
+        }
+      },
+      "aiPentest": {
+        "title": "AI-penetratietest: zo test een team van agents je site",
+        "metaTitle": "AI-penetratietest uitgelegd voor site-eigenaren",
+        "metaDescription": "Hoe een team van AI-agents een website test: één agent per taak, een leidende agent die elk resultaat opnieuw controleert, en bewijs bij elke bevinding.",
+        "summary": "Eén agent per taak, een leidende agent die elk resultaat dubbel controleert, en de regel dat alleen bewijs telt.",
+        "intro": {
+          "0": "Een AI-penetratietest is een beveiligingstest die wordt uitgevoerd door softwareagents in plaats van door een persoon achter een toetsenbord. Elke agent is getraind voor één taak, ze werken tegelijk aan je site, en een leidende agent controleert elk resultaat voordat het bij jou komt.",
+          "1": "Deze pagina legt uit hoe dat werkt, waarom je kunt vertrouwen op wat er in het rapport staat, en waar de grenzen liggen."
+        },
+        "takeaways": {
+          "0": "Vier gespecialiseerde agents testen de site tegelijk en geven elkaar aanwijzingen door.",
+          "1": "Een vijfde, de Overseer, controleert elk resultaat nog eens voordat het in het rapport komt.",
+          "2": "Een bevinding telt alleen met het verzoek en het antwoord dat hem bewijst.",
+          "3": "Het test je website. Het vervangt niet elk soort beveiligingswerk."
+        },
+        "sections": {
+          "0": {
+            "title": "Het team",
+            "points": {
+              "0": {
+                "title": "Mapper, de verkenner",
+                "text": "Vindt elke pagina, elk formulier en elke verborgen ingang op je site, zodat de rest van het team precies weet waar ze moeten zoeken."
+              },
+              "1": {
+                "title": "Access, de slotentester",
+                "text": "Controleert of iemand binnen kan komen waar dat niet mag: in gegevens van andere klanten, beheerpagina’s of oude sessies."
+              },
+              "2": {
+                "title": "Injector, de stresstester",
+                "text": "Vult elk veld met invoer die je site niet verwacht, en kijkt of er iets breekt of te veel wordt prijsgegeven."
+              },
+              "3": {
+                "title": "Impact, de bewijsbouwer",
+                "text": "Laat zien wat een aanvaller echt met een zwakke plek kan doen, zodat je weet welke problemen je eerst moet oplossen."
+              },
+              "4": {
+                "title": "Overseer, de leidende agent",
+                "text": "Controleert de beweringen van de andere agents opnieuw en speelt elke hoge en kritieke bevinding zelf na. Een bewering die hij niet kan bewijzen, wordt hooguit als vermoed gemeld, of weggelaten."
+              }
+            }
+          },
+          "1": {
+            "title": "Waarom de agents als team werken",
+            "p": {
+              "0": "Een zwakke plek wordt zelden met één truc gevonden. Mapper vindt een vergeten pagina. Access merkt dat die antwoordt zonder login. Injector vindt er een veld op dat te veel accepteert. Impact laat zien waar dat bij elkaar op neerkomt. Omdat de agents delen wat ze vinden, wordt een aanwijzing van de een werk voor de volgende.",
+              "1": "Ze werken tegelijk, dus een Pentest is meestal {pentestTime} na de start klaar."
+            }
+          },
+          "2": {
+            "title": "Alleen bewijs telt",
+            "p": {
+              "0": "Geautomatiseerde tools hebben een slechte naam vanwege lange lijsten met problemen die er misschien zijn. Hier is de regel omgekeerd: een bevinding is pas echt als er een verzoek en een antwoord zijn die hem bewijzen."
+            },
+            "list": {
+              "0": "Bevestigd: bewezen met een echt verzoek en antwoord, en opnieuw gecontroleerd.",
+              "1": "Vermoed: de aanwijzingen zijn er, maar het bewijs is niet compleet. Dat staat erbij in het rapport.",
+              "2": "Niet bewezen: het komt niet in het rapport."
+            },
+            "after": {
+              "0": "Daarom is een open deur alleen ook niet de bevinding. Het gaat om wat een aanvaller erdoor zou kunnen doen: gegevens bereiken, een account overnemen, een regel van je bedrijf breken."
+            }
+          },
+          "3": {
+            "title": "Wat de agents niet mogen doen",
+            "list": {
+              "0": "Geen denial-of-service en geen volumetests.",
+              "1": "Niets dat gegevens wijzigt zonder jouw uitdrukkelijke toestemming.",
+              "2": "Niets buiten de site waarvan je hebt bewezen dat hij van jou is.",
+              "3": "In een Snelle scan: alleen lezende verzoeken."
+            },
+            "after": {
+              "0": "Ons testverkeer komt van onze eigen adressen en draagt onze naam, zodat jij en je hosting altijd kunnen zien dat wij het zijn."
+            }
+          },
+          "4": {
+            "title": "AI-test of een menselijke tester?",
+            "p": {
+              "0": "Beide hebben hun plek:"
+            },
+            "list": {
+              "0": "Een team van agents is snel, heeft een vaste prijs en kan vandaag starten. Dat maakt het praktisch om voor elke lancering te testen, niet eens in de paar jaar.",
+              "1": "Een menselijke tester is de betere keuze voor werk dat geen website is: een kantoornetwerk, fysieke toegang of bewustzijn bij medewerkers. Hetzelfde geldt als een regel of een klant om een bij naam genoemde, gecertificeerde tester vraagt.",
+              "2": "In een Deep-test krijg je beide: de agents doen het testwerk, en een expert uit ons team beoordeelt elke bevinding voordat het rapport wordt vrijgegeven."
+            }
+          },
+          "5": {
+            "title": "Waar de grenzen liggen",
+            "p": {
+              "0": "Een test laat zien wat de agents binnen het pakket en de tijd hebben gevonden. Het is geen garantie dat er niets anders is. Delen van een site die de agents niet kunnen bereiken, bijvoorbeeld achter een firewall die hen blokkeert, worden niet getest. Het rapport zegt wat het niet dekt."
+            },
+            "after": {
+              "0": "[Snelle scan, Pentest of Deep](/guides/quick-scan-vs-pentest-vs-deep) laat zien hoe diep elk pakket gaat."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Is een AI-penetratietest een echte penetratietest?",
+            "a": "Het is een geautoriseerde beveiligingstest, uitgevoerd door agents. Bij elke bevinding zit het verzoek en het antwoord dat hem bewijst. Exploitatie die iets wijzigt, gebeurt alleen met uitdrukkelijke toestemming op een geverifieerd doel."
+          },
+          "1": {
+            "q": "Hoe verschilt dit van een kwetsbaarhedenscanner?",
+            "a": "Een scanner vergelijkt je site met een lijst bekende zwakke plekken en meldt wat van toepassing zou kunnen zijn. De agents volgen aanwijzingen zoals een tester dat doet: ze verwisselen account- en record-ID’s, roepen beschermde pagina’s aan zonder sessie, spelen oude tokens opnieuw af en koppelen bevindingen aan elkaar tot een aanvalspad. En ze moeten bewijzen wat ze beweren."
+          },
+          "2": {
+            "q": "Kunnen de agents mijn site beschadigen?",
+            "a": "Ze volgen vaste regels: geen denial-of-service, geen volumetests, en niets dat gegevens wijzigt zonder jouw uitdrukkelijke toestemming. Je kunt een test op elk moment stoppen."
+          },
+          "3": {
+            "q": "Kan ik de agents zien werken?",
+            "a": "Ja. De pagina van je test toont wat de agents doen, wat ze tot nu toe hebben gevonden en hoeveel van de prijs is gebruikt."
+          }
+        }
+      },
+      "onlineShop": {
+        "title": "Beveiligingstests voor webwinkels",
+        "metaTitle": "Beveiligingstests voor webwinkels en webshops",
+        "metaDescription": "Wat een beveiligingstest controleert in een webwinkel: klantaccounts, bestellingen, het beheerpaneel, zoeken en formulieren. En welk pakket je kiest.",
+        "summary": "Klantaccounts, bestellingen, het beheerpaneel en de formulieren: waar webwinkels lekken, en welke test dat vindt.",
+        "intro": {
+          "0": "Een webwinkel bewaart namen, adressen en bestellingen van andere mensen, en neemt hun geld aan. Dat maakt hem de moeite waard om aan te vallen, en het maakt een zwakke plek duur: een winkel die offline is of niet wordt vertrouwd, verkoopt niets.",
+          "1": "Deze pagina laat zien waar een test in een webwinkel naar kijkt, welk pakket past, en wat je er als eigenaar aan hebt."
+        },
+        "takeaways": {
+          "0": "De gebruikelijke zwakke plekken in een webwinkel zijn klantaccounts, bestelpagina’s, het beheerpaneel en plugins.",
+          "1": "Een Pentest test logins, toegang tot bestellingen en invoervelden actief, zonder gegevens te wijzigen.",
+          "2": "Alleen de hostnaam die je hebt geverifieerd wordt getest. Een betaalpagina op het domein van je betaalprovider niet.",
+          "3": "Je krijgt een herstellijst die je developer of bureau kan afwerken."
+        },
+        "sections": {
+          "0": {
+            "title": "Waar het bij webwinkels misgaat",
+            "list": {
+              "0": "Bestel- en factuurpagina’s die de gegevens van een andere klant tonen als je een nummer in het adres verandert.",
+              "1": "Een beheerpaneel of een oude kopie van de winkel die antwoordt zonder login.",
+              "2": "Zoekvelden, filters en formulieren die invoer accepteren die ze zouden moeten weigeren.",
+              "3": "Sessies die geldig blijven na het uitloggen, of accountherstel dat kan worden misbruikt.",
+              "4": "Plugins en thema’s die verouderd zijn, of die bestanden tonen die ze niet zouden moeten tonen.",
+              "5": "Prijzen, kortingen of voorraad die de browser kan beïnvloeden."
+            },
+            "after": {
+              "0": "Voor geen van deze is een ervaren aanvaller nodig. De meeste worden gevonden door te proberen."
+            }
+          },
+          "1": {
+            "title": "Wat de agents in een webwinkel controleren",
+            "points": {
+              "0": {
+                "title": "Mapper",
+                "text": "Zet elke pagina, elk formulier en elke API-route van de winkel op een rij, ook die waar geen menu naar verwijst."
+              },
+              "1": {
+                "title": "Access",
+                "text": "Probeert bij bestellingen van andere klanten, de beheerpagina’s en oude sessies te komen."
+              },
+              "2": {
+                "title": "Injector",
+                "text": "Geeft zoekvelden, filters, formulieren en headers invoer die de winkel niet verwacht."
+              },
+              "3": {
+                "title": "Impact",
+                "text": "Koppelt bevindingen aan elkaar tot een aanvalspad en laat zien wat er echt blootligt."
+              }
+            },
+            "after": {
+              "0": "Elk resultaat wordt opnieuw gecontroleerd door de leidende agent voordat het in je rapport komt. [Zo werkt het team van agents](/guides/ai-penetration-testing-explained)."
+            }
+          },
+          "2": {
+            "title": "Welk pakket voor een webwinkel?",
+            "p": {
+              "0": "Een webwinkel heeft accounts, bestellingen en klantgegevens, dus een Pentest ({pentest}) is de gebruikelijke keuze. Hij test actief toegangsbeheer, injectie, sessies, API’s en bedrijfslogica, zonder gegevens in je winkel te wijzigen.",
+              "1": "Een Snelle scan ({quick}) is een eerste blik op wat de winkel toont. Een Deep-test (vanaf {deep}) voegt bewijs van impact toe op objecten die de agents zelf aanmaken, met jouw toestemming, en een beoordeling van elke bevinding door een expert."
+            },
+            "after": {
+              "0": "[Vergelijk de drie pakketten](/guides/quick-scan-vs-pentest-vs-deep)."
+            }
+          },
+          "3": {
+            "title": "Wat wordt getest, en wat niet",
+            "list": {
+              "0": "Getest: de hostnaam die je hebt geverifieerd, en de `www`-variant.",
+              "1": "Niet getest: andere subdomeinen, tenzij je ze toevoegt en verifieert en er een test voor start.",
+              "2": "Niet getest: pagina’s op het domein van iemand anders, zoals een checkout die bij je betaalprovider staat.",
+              "3": "Nooit: denial-of-service of volumetests."
+            },
+            "after": {
+              "0": "Start geen test vlak voor een verkoopactie of in je drukste week. [Zo bereid je je website voor](/guides/prepare-website-for-penetration-test) heeft de checklist."
+            }
+          },
+          "4": {
+            "title": "Wat het je als winkeleigenaar oplevert",
+            "list": {
+              "0": "Je vindt het lek voordat een klant of een aanvaller dat doet.",
+              "1": "Je kunt een klant of zakenpartner die ernaar vraagt laten zien dat de winkel is getest, met een gedateerd rapport.",
+              "2": "Je developer of bureau krijgt bevindingen met bewijs en een oplossing, geen vaag verzoek om het veilig te maken.",
+              "3": "De prijs is vast, en je kent hem voordat je begint."
+            },
+            "after": {
+              "0": "[Waarom zou je de beveiliging van je eigen website testen](/guides/why-test-your-website-security) gaat dieper in op wat een inbraak een bedrijf kost."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Plaatst de test echte bestellingen in mijn winkel?",
+            "a": "Een Snelle scan en een Pentest wijzigen geen gegevens op de site. Alleen een Deep-test mag gegevens wijzigen, op objecten die de agents zelf aanmaken, met jouw uitdrukkelijke toestemming, en de agents zetten ze daarna terug."
+          },
+          "1": {
+            "q": "Mijn winkel draait op een gehost platform. Kan hij worden getest?",
+            "a": "Het maakt niet uit waar je site draait. Je moet wel bewijzen dat je het domein beheert, bijvoorbeeld met een DNS-record of een functioneel mailadres. Controleer ook de voorwaarden van je platform: sommige vragen om beveiligingstests te melden."
+          },
+          "2": {
+            "q": "Maakt een test mijn winkel PCI DSS-compliant?",
+            "a": "Nee. Een rapport is bewijs dat de winkel is getest, geen verklaring voor een formele norm. Moet je aan een norm voldoen, vraag dan je betaalprovider of auditor wat zij accepteren."
+          },
+          "3": {
+            "q": "Hoe vaak moet een webwinkel worden getest?",
+            "a": "Voor een lancering, na een grote wijziging zoals een nieuwe checkout of een nieuwe plugin, en periodiek tussendoor. Periodieke tests kun je op aanvraag met ons afspreken."
+          }
+        }
+      },
+      "saas": {
+        "title": "Penetratietests voor SaaS en webapps",
+        "metaTitle": "Penetratietests voor SaaS en webapps",
+        "metaDescription": "Wat een penetratietest controleert in een SaaS-product: scheiding tussen klanten, API’s, sessies en bedrijfslogica. En wat oprichters met het rapport doen.",
+        "summary": "Scheiding tussen klanten, API’s, sessies en bedrijfslogica: wat een test in een webapp controleert, en wat je met het rapport doet.",
+        "intro": {
+          "0": "In een SaaS-product staan de gegevens van elke klant in dezelfde applicatie. Het hele product rust op één belofte: klant A ziet nooit wat van klant B is. Een penetratietest controleert of die belofte standhoudt als iemand hem probeert te breken.",
+          "1": "Deze pagina is voor oprichters en developers: wat er wordt getest, hoe het bewijs eruitziet, en waar het rapport goed voor is."
+        },
+        "takeaways": {
+          "0": "De schadelijkste fouten in webapps zitten in het toegangsbeheer: het ene account leest de gegevens van het andere.",
+          "1": "De agents testen toegangsbeheer, injectie, sessies, API’s en bedrijfslogica.",
+          "2": "Bij elke bevinding zit het verzoek en het antwoord, zodat een developer hem kan naspelen.",
+          "3": "Een gedateerd rapport helpt als een klant een beveiligingsvragenlijst stuurt."
+        },
+        "sections": {
+          "0": {
+            "title": "Wat er mis kan gaan in een webapp",
+            "list": {
+              "0": "Kapot toegangsbeheer: een ID in een verzoek veranderen geeft het record van een andere klant terug.",
+              "1": "Ontbrekende controles op de API: het scherm verbergt een knop, maar de API erachter antwoordt nog steeds.",
+              "2": "Sessieproblemen: tokens die te lang leven, of die nog werken na het uitloggen.",
+              "3": "Injectie: invoer die in een databasequery, een template of een pagina terechtkomt.",
+              "4": "Bedrijfslogica: stappen die je kunt overslaan, herhalen of in de verkeerde volgorde kunt doen."
+            }
+          },
+          "1": {
+            "title": "Hoe de test eruitziet: toegangsbeheer",
+            "p": {
+              "0": "De agent Access doet wat een nieuwsgierige klant zou kunnen doen. Hij neemt een verzoek dat werkt en verandert het ID erin:"
+            },
+            "after": {
+              "0": "Geeft het tweede verzoek ook 200 terug, dan kan de ene klant de facturen van de andere lezen. Het rapport toont dan precies deze twee verzoeken en de antwoorden, en dat is wat een developer nodig heeft om de ontbrekende controle te vinden."
+            }
+          },
+          "2": {
+            "title": "Wat de agents nog meer testen",
+            "list": {
+              "0": "Beschermde routes, aangeroepen zonder sessie.",
+              "1": "Oude en verlopen tokens, opnieuw afgespeeld.",
+              "2": "Formulieren, headers en queryparameters, op SQL-, script- en template-injectie.",
+              "3": "API-routes waar de interface niet naar verwijst.",
+              "4": "Bevindingen aan elkaar gekoppeld tot een aanvalspad, om te laten zien wat er echt blootligt."
+            },
+            "after": {
+              "0": "[Zo werkt het team van agents](/guides/ai-penetration-testing-explained) legt elke agent en de bewijsregel uit."
+            }
+          },
+          "3": {
+            "title": "Welk pakket voor een webapp?",
+            "p": {
+              "0": "Voor een product met accounts en een API is de Pentest ({pentest}) de gebruikelijke keuze: de volledige agent-swarm, zonder gegevens te wijzigen. Kies Deep (vanaf {deep}) als je bewijs van impact wilt en een beoordeling van elke bevinding door een expert, bijvoorbeeld voordat een grote klant tekent."
+            },
+            "after": {
+              "0": "[Vergelijk de pakketten](/guides/quick-scan-vs-pentest-vs-deep)."
+            }
+          },
+          "4": {
+            "title": "Waar oprichters het rapport voor gebruiken",
+            "list": {
+              "0": "Eerst de juiste dingen oplossen: het herstelplan staat op volgorde van urgentie.",
+              "1": "Klanten antwoord geven: grotere klanten kunnen vragen of en wanneer het product voor het laatst is getest.",
+              "2": "Testen voor een release, niet na een incident.",
+              "3": "Een oplossing controleren: hetzelfde verzoek hoort niet meer hetzelfde antwoord te krijgen."
+            },
+            "after": {
+              "0": "Het rapport is geen certificaat. Eist een klant een bepaalde norm of een bij naam genoemd testbedrijf, vraag dan wat die klant accepteert."
+            }
+          },
+          "5": {
+            "title": "Neem het op in je releaseritme",
+            "p": {
+              "0": "Een test heeft een vaste prijs en staat in een paar minuten in de wachtrij, dus hij kan je releases volgen: voor een lancering, na een wijziging in login, rechten of facturering, en periodiek tussendoor. Periodieke tests kun je op aanvraag met ons afspreken."
+            },
+            "after": {
+              "0": "[Beveiligingstest voor een lancering](/guides/security-test-before-launch) heeft een tijdlijn."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Kan ik mijn stagingomgeving testen?",
+            "a": "Ja, als die een eigen openbare hostnaam heeft. Voeg hem toe en verifieer hem zoals elk ander domein. Een bewijs geldt voor de exacte hostnaam en de www-variant."
+          },
+          "1": {
+            "q": "Hebben jullie onze broncode nodig?",
+            "a": "Nee. De agents testen van buitenaf, zoals een aanvaller dat zou doen."
+          },
+          "2": {
+            "q": "Wijzigt een Pentest gegevens in productie?",
+            "a": "Nee. Alleen een Deep-test mag gegevens wijzigen, op objecten die de agents zelf aanmaken, en alleen met jouw uitdrukkelijke toestemming."
+          },
+          "3": {
+            "q": "Kunnen we meerdere apps of subdomeinen testen?",
+            "a": "Elke hostnaam wordt apart toegevoegd en geverifieerd, en een test dekt er één. Meerdere domeinen of periodieke tests spreek je op aanvraag met ons af."
+          }
+        }
+      },
+      "agencyClients": {
+        "title": "Beveiligingstests voor bureaus en freelancers: de site van een klant testen",
+        "metaTitle": "Beveiligingstests voor bureaus: test een klantsite",
+        "metaDescription": "Hoe webbureaus en freelancers de website van een klant testen: bewijs van de eigenaar, één vaste prijs per test en een rapport met oplossingen voor je werk.",
+        "summary": "Zo test je een site die je voor iemand anders bouwt of beheert: eerst bewijs van de eigenaar, dan een rapport waar je mee kunt werken.",
+        "intro": {
+          "0": "Bouw of beheer je websites voor klanten, dan is hun beveiliging voor een deel jouw reputatie. Een test voor de oplevering laat zien dat de site die je overdraagt standhoudt, en vindt de problemen terwijl jij nog degene bent die ze kan oplossen.",
+          "1": "Je kunt een site testen die je voor een klant beheert, op één voorwaarde: de eigenaar stemt in, en laat dat zien."
+        },
+        "takeaways": {
+          "0": "Je kunt de site van een klant testen met bewijs van de eigenaar.",
+          "1": "De klant plaatst een DNS-record, bestand of metatag, of ondertekent een machtiging.",
+          "2": "Het rapport geeft je bevindingen met bewijs en een oplossing, klaar om er werk van te maken.",
+          "3": "Eén vaste prijs per test zet je makkelijk in een offerte."
+        },
+        "sections": {
+          "0": {
+            "title": "Waarom de eigenaar moet instemmen",
+            "p": {
+              "0": "Een site testen die je niet beheert is een aanval, geen test. Dat je een site voor iemand bouwt, maakt hem niet van jou. Dus voordat een test start, bewijst de eigenaar het domein te beheren, of tekent de eigenaar ervoor.",
+              "1": "Bij elke test bewaren we de machtiging: wie hem gaf, wanneer, en voor welk domein en pakket."
+            }
+          },
+          "1": {
+            "title": "Zo krijg je het bewijs",
+            "steps": {
+              "0": {
+                "title": "Vraag de klant een bewijs te plaatsen",
+                "text": "Voeg het domein van de klant toe aan je account en stuur de klant de waarde van je pagina Domeinen. De klant plaatst die als DNS-record, als bestand op de site of als metatag."
+              },
+              "1": {
+                "title": "Of gebruik een ondertekende machtiging",
+                "text": "Download de verklaring voor het domein en laat die ondertekenen door iemand bij de klant die toestemming mag geven voor beveiligingstests. Upload hem, en onze medewerkers bevestigen bij de ondertekenaar voordat ze beslissen."
+              },
+              "2": {
+                "title": "Bevestig de machtiging als je start",
+                "text": "Als je de test start, bevestig je dat je bevoegd bent om de site te laten testen. Die bevestiging wordt bij de test bewaard."
+              }
+            },
+            "after": {
+              "0": "Een bewijs is {proofDays} dagen geldig. [Zo verifieer je het eigendom van je domein](/guides/verify-domain-ownership) laat elke methode uitgebreid zien."
+            }
+          },
+          "2": {
+            "title": "Wanneer je test in een project",
+            "list": {
+              "0": "Voor de oplevering: test de afgeronde site op zijn openbare adres, en los op wat eruit komt voordat de klant akkoord geeft.",
+              "1": "Na een grote wijziging: een nieuwe checkout, een nieuwe login of een nieuwe plugin.",
+              "2": "Als onderdeel van onderhoud: periodieke tests van meerdere klantdomeinen kun je op aanvraag met ons afspreken."
+            }
+          },
+          "3": {
+            "title": "Werken met het rapport",
+            "p": {
+              "0": "Het rapport is verzegeld met de rapportsleutel van het account dat de test heeft besteld. Is dat jouw account, dan open je het met jouw wachtwoordzin, en kun je het opslaan als HTML, ZIP of PDF om met de klant te delen.",
+              "1": "Bij elke bevinding staat wat we zagen, waarom het ertoe doet en hoe je het oplost, met het verzoek en het antwoord als bewijs. Dat zet je zonder herschrijven om in tickets.",
+              "2": "Een rapport beschrijft hoe je de site van de klant binnenkomt. Deel het zoals je ander vertrouwelijk materiaal deelt, en spreek met de klant af wie het bewaart."
+            },
+            "after": {
+              "0": "[Zo open en lees je het rapport](/guides/read-penetration-test-report)."
+            }
+          },
+          "4": {
+            "title": "Wat het je bureau oplevert",
+            "list": {
+              "0": "Een site die je kunt overdragen met bewijs dat hij is getest.",
+              "1": "Problemen gevonden voor de oplevering, terwijl het oplossen nog bij het project hoort.",
+              "2": "Een vaste prijs per test die in een offerte past: {quick}, {pentest} of vanaf {deep}, exclusief btw.",
+              "3": "Een helder antwoord als een klant vraagt wat je aan beveiliging doet."
+            },
+            "after": {
+              "0": "Moet een klant nog overtuigd worden? [Waarom zou je de beveiliging van je eigen website testen](/guides/why-test-your-website-security) is geschreven voor eigenaren."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Welk account bestelt de test, het mijne of dat van de klant?",
+            "a": "Beide kan. Het rapport is verzegeld met de sleutel van het account dat bestelt, dus bepaal eerst wie het moet kunnen openen. Het eigendomsbewijs komt in beide gevallen van de eigenaar."
+          },
+          "1": {
+            "q": "Kan ik de site van een klant testen zonder het te vertellen?",
+            "a": "Nee. Voor een test is bewijs van de eigenaar nodig, en we bewaren bij elke test de machtiging."
+          },
+          "2": {
+            "q": "Kan ik verifiëren met een functioneel mailadres op het domein van de klant?",
+            "a": "Ja, als degene die dat adres leest de code aan je doorgeeft. In de mail staat jouw account en dat de code toestemming geeft voor beveiligingstests van het domein."
+          },
+          "3": {
+            "q": "Kan ik veel klantsites testen?",
+            "a": "Elk domein wordt apart toegevoegd en geverifieerd, en een test dekt er één. Meerdere domeinen of periodieke tests spreek je op aanvraag met ons af: mail naar hello@hackmywebsite.ai."
+          }
+        }
+      },
+      "beforeLaunch": {
+        "title": "Beveiligingstest voor een lancering, herlancering of migratie",
+        "metaTitle": "Beveiligingstest voordat je een website lanceert",
+        "metaDescription": "Wanneer je de beveiliging van een nieuwe of herbouwde website test: voor de lancering, na een migratie en na grote wijzigingen. Met tijdlijn en kosten per test.",
+        "summary": "Wanneer in een project je test, hoeveel tijd je overhoudt voor oplossingen, en wat je na de livegang opnieuw test.",
+        "intro": {
+          "0": "Het goedkoopste moment om een beveiligingsprobleem te vinden is voordat iemand van de site afhankelijk is. Na de lancering kost hetzelfde probleem uitval, een spoedreparatie en een ongemakkelijk bericht aan klanten.",
+          "1": "Deze pagina geeft een eenvoudige tijdlijn voor een lancering, een herbouw of een verhuizing naar een andere host."
+        },
+        "takeaways": {
+          "0": "Test als de site functioneel af is, op een openbaar adres, met tijd over om op te lossen.",
+          "1": "Houd ruimte tussen het rapport en de lanceerdatum voor de oplossingen.",
+          "2": "Een verhuizing naar een andere host of een ander platform verandert instellingen: test daarna opnieuw.",
+          "3": "Een test heeft een vaste prijs, dus hij past in een projectbudget."
+        },
+        "sections": {
+          "0": {
+            "title": "Waarom lanceringen riskant zijn",
+            "list": {
+              "0": "Debuginstellingen, testaccounts en voorbeeldgegevens die tijdelijk bedoeld waren.",
+              "1": "Beheerpagina’s en oude kopieën die nooit openbaar bedoeld waren.",
+              "2": "Nieuwe functies waarvan is getest of ze werken, niet of ze misbruikt kunnen worden.",
+              "3": "Een nieuwe server of een nieuw platform dat nog de standaardinstellingen heeft."
+            }
+          },
+          "1": {
+            "title": "Een eenvoudige tijdlijn",
+            "steps": {
+              "0": {
+                "title": "Zet de afgeronde site op een openbaar adres",
+                "text": "De agents testen van buitenaf, dus de site heeft een openbare hostnaam nodig. Voeg hem toe aan je account en [verifieer hem](/guides/verify-domain-ownership)."
+              },
+              "1": {
+                "title": "Voer de test uit",
+                "text": "Een Snelle scan duurt meestal {quickTime} zodra hij start, een Pentest {pentestTime} en een Deep-test {deepTime}. Start hem met genoeg dagen over voor de lancering."
+              },
+              "2": {
+                "title": "Los op vanaf de bovenkant van het plan",
+                "text": "Het rapport zet de bevindingen op volgorde. Los alles op wat kritiek en hoog is voor de lancering, en beslis voor de rest per punt."
+              },
+              "3": {
+                "title": "Controleer de oplossingen",
+                "text": "Stuur het verzoek uit het bewijs opnieuw: het hoort niet meer hetzelfde antwoord te krijgen. Voor de zekerheid voer je een nieuwe test uit."
+              },
+              "4": {
+                "title": "Ga live, en test wat is veranderd",
+                "text": "Bij de livegang veranderen het adres, de server en de instellingen vaak. Een Snelle scan van het live adres laat zien wat de site nu toont."
+              }
+            }
+          },
+          "2": {
+            "title": "Na een migratie of een herbouw",
+            "p": {
+              "0": "Een verhuizing naar een andere host, een nieuw CMS of een nieuw thema laat de content hetzelfde en verandert alles daaronder: serverinstellingen, headers, plugins en redirects. Wat dicht was, kan weer open zijn.",
+              "1": "Je eigendomsbewijs moet de verhuizing ook overleven. Een DNS-record doet dat meestal. Een bestand of een metatag moet je opnieuw plaatsen op de nieuwe site, want we zoeken het bewijs opnieuw op als een test start."
+            }
+          },
+          "3": {
+            "title": "Welke test voor welk moment",
+            "list": {
+              "0": "Een nieuwe site met accounts, bestellingen of klantgegevens: een Pentest ({pentest}) voor de lancering.",
+              "1": "Vooral content en geen logins: een Snelle scan ({quick}).",
+              "2": "Veel op het spel, of een klant die bewijs van impact wil: Deep (vanaf {deep}). Reken de beoordeling door de expert mee in je planning.",
+              "3": "Na de livegang of een migratie: een Snelle scan van het live adres."
+            },
+            "after": {
+              "0": "[Vergelijk de pakketten](/guides/quick-scan-vs-pentest-vs-deep), of lees [zo bereid je je website voor](/guides/prepare-website-for-penetration-test)."
+            }
+          },
+          "4": {
+            "title": "Wat het je oplevert",
+            "list": {
+              "0": "Minder verrassingen in de eerste weken na de lancering.",
+              "1": "Een gedateerd rapport dat de nieuwe site is getest voordat hij live ging.",
+              "2": "Herstelkosten die bij het project horen, in plaats van een spoedklus achteraf."
+            }
+          }
+        },
+        "faq": {
+          "0": {
+            "q": "Hoe lang voor de lancering moet ik testen?",
+            "a": "Reken terug vanaf de lanceerdatum: de looptijd van het pakket, plus de tijd die je developer nodig heeft voor de oplossingen. Voor een Pentest is een week of twee voor de lancering voor de meeste sites een werkbare marge."
+          },
+          "1": {
+            "q": "Kan ik een site testen die nog niet openbaar is?",
+            "a": "Hij heeft een openbare hostnaam nodig, omdat de agents van buitenaf testen. Een site op een intern adres kan niet worden getest."
+          },
+          "2": {
+            "q": "Moet ik na de lancering opnieuw testen?",
+            "a": "Als de live site in adres, server of instellingen verschilt van de geteste site: ja. Een Snelle scan laat zien wat de live site toont."
+          }
         }
       }
     }
@@ -4556,7 +5817,7 @@
       },
       "reviews": {
         "heading": "Schone resultaten die wachten op een besluit",
-        "help": "Bij een schoon resultaat houden we het laagste van de kosten en €50, en boeken we de rest terug als tegoed. Een tegoed boven €250 wordt pas toegepast als iemand hier het goedkeurt.",
+        "help": "Bij een schoon resultaat houden we de clean fee van het pakket van de test en schrijven we de rest terug. Een credit boven €250 wordt pas toegepast als iemand hier het goedkeurt.",
         "more": {
           "unused": "Een goedgekeurd tegoed wordt ongebruikt tegoed van de opwaarderingen die de test betaalden. Wil de klant het terug op de kaart, doe dan een gewone terugbetaling van zo'n opwaardering in de lijst hieronder ({action}), tot het bedrag dat daar als ongebruikt staat.",
           "approver": "Een tegoed boven {threshold} goedkeuren wacht op een tweede goedkeurder, net als elke geldactie van die grootte."
@@ -5295,5 +6556,28 @@
         "fileText": "Elke code opent de beheeromgeving één keer."
       }
     }
+  },
+  "intel": {
+    "metaTitle": "Recente datalekken en exploits | hackmywebsite.ai",
+    "metaDescription": "De kwetsbaarheden die aanvallers nu misbruiken, uit de catalogus met misbruikte kwetsbaarheden van CISA, en de nieuwste datalekken van Have I Been Pwned.",
+    "title": "Recente datalekken en exploits",
+    "intro": "Wat aanvallers nu misbruiken, en welke datalekken de meeste accounts hebben blootgelegd. Beide feeds komen uit openbare bronnen en verversen elk uur.",
+    "exploits": {
+      "title": "Onlangs misbruikt",
+      "intro": "Kwetsbaarheden die aanvallers in het wild misbruiken, nieuwste eerst. Dit zijn de gaten die vandaag een patch verdienen.",
+      "empty": "Er staan op dit moment geen nieuwe exploits in de lijst.",
+      "source": "Bron: de catalogus met misbruikte kwetsbaarheden van CISA"
+    },
+    "breaches": {
+      "title": "Onlangs getroffen",
+      "intro": "Datalekken die het laatst aan Have I Been Pwned zijn toegevoegd, nieuwste eerst.",
+      "empty": "Er staan op dit moment geen nieuwe datalekken in de lijst.",
+      "source": "Bron: Have I Been Pwned"
+    },
+    "unavailable": "Deze feed is nu niet beschikbaar. Bij de volgende verversing wordt het opnieuw geprobeerd.",
+    "ransomware": "Misbruikt in ransomwarecampagnes",
+    "kevBadge": "Actief misbruikt",
+    "epssBadge": "EPSS {pct}",
+    "affected": "{count, plural, one {# account} other {# accounts}}"
   }
 }
