@@ -1002,7 +1002,7 @@
         "priceRetest": "niets gereserveerd",
         "priceHeld": "gereserveerd zolang de test openstaat",
         "priceReleased": "reservering vrijgegeven",
-        "charged": "Afgeschreven",
+        "charged": "Budget gebruikt",
         "chargedRetest": "voor deze test wordt niets afgeschreven",
         "chargedNothing": "nog niets",
         "chargedSoFar": "tot nu toe gebruikt",
@@ -1029,6 +1029,14 @@
         "delivered": "We mailen een code die 48 uur geldig is. Je opent het rapport in je browser met je wachtwoordzin."
       },
       "findings": {
+        "shownOf": "{shown} van {total}",
+        "sort": "Sorteren",
+        "sortStrong": "Hoog naar laag",
+        "sortWeak": "Laag naar hoog",
+        "sortStatus": "Op status",
+        "severity": "Ernst",
+        "all": "Alles",
+        "noMatches": "Geen bevindingen met deze filter.",
         "title": "Live bevindingen",
         "subtitle": "Het bewijs staat in het verzegelde eindrapport.",
         "found": "{count} gevonden",
@@ -1158,6 +1166,11 @@
         "agentStopped": "Gestopt. Bevindingen: {findings}.",
         "overseer": "Bevindingen gecontroleerd. Bewezen: {proven}. Deels bewezen: {partial}. Afgewezen: {rejected}."
       },
+      "detailOpen": "Wat deze lane deed",
+      "goal": "Doel",
+      "angle": "Invalshoek",
+      "tested": "Checks",
+      "noFindings": "Deze lane vond niets.",
       "roles": {
         "mapper": "Aanvalsoppervlak in kaart",
         "authz": "Toegangscontrole",

@@ -20,6 +20,7 @@ import { findingKind } from "@/lib/finding-kinds";
 import { enrichRunFindings, formatPercent, type EnrichedFinding } from "@/lib/vuln-intel";
 import { FinalReportCard } from "@/components/portal/final-report-card";
 import { SwarmThinking } from "@/components/portal/swarm-thinking";
+import { FindingsControls } from "@/components/portal/findings-controls";
 import { IconLines, MoreInfo } from "@/components/portal/more-info";
 import { BTN_SECONDARY } from "@/lib/ui";
 import { cancelAssessmentAction } from "../actions";
@@ -194,7 +195,7 @@ export default async function AssessmentDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ reissued?: string; reissue?: string; error?: string; cancel?: string }>;
+  searchParams: Promise<{ reissued?: string; reissue?: string; error?: string; cancel?: string; sev?: string; sort?: string }>;
 }) {
   const user = await requireUser();
   const { id } = await params;
@@ -221,6 +222,31 @@ export default async function AssessmentDetailPage({
   } catch {
     // The badges are optional; the findings list keeps its plain shape.
   }
+  // The live list is sorted strongest first and can be narrowed to one severity, so a run that is
+  // still producing findings stays readable. The choice lives in the query, so a page refresh keeps it.
+  const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+  // The same colour the finding rows use for their severity dot, so the filter reads at a glance.
+  const SEVERITY_DOT: Record<string, string> = {
+    critical: "bg-red-600",
+    high: "bg-red-500",
+    medium: "bg-amber-400",
+    low: "bg-blue-400",
+    info: "bg-slate-300",
+  };
+  const severityOf = (finding: { severity?: string }) => (finding.severity || "info").toLowerCase();
+  const severityFilter = typeof query.sev === "string" ? query.sev.toLowerCase() : "all";
+  const sortOrder = query.sort === "weak" || query.sort === "status" ? query.sort : "strong";
+  const severityChoices = [...new Set(findingsWithIntel.map(severityOf))].sort(
+    (left, right) => (SEVERITY_RANK[left] ?? 9) - (SEVERITY_RANK[right] ?? 9),
+  );
+  const shownFindings = findingsWithIntel
+    .filter((finding) => severityFilter === "all" || severityOf(finding) === severityFilter)
+    .slice()
+    .sort((left, right) => {
+      if (sortOrder === "status") return String(left.status || "").localeCompare(String(right.status || ""));
+      const distance = (SEVERITY_RANK[severityOf(left)] ?? 9) - (SEVERITY_RANK[severityOf(right)] ?? 9);
+      return sortOrder === "weak" ? -distance : distance;
+    });
   const thresholds = planThresholds(run.briefingPlan, run.customerBudgetCents);
   const expected = thresholds.length;
   // Rounded down, like the briefing thresholds: "50% of cap" means the 50% briefing is due.
@@ -386,13 +412,42 @@ export default async function AssessmentDetailPage({
               </div>
               <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("findings.found", { count: findings.length })}</span>
             </div>
+            {findings.length > 0 ? (
+              <FindingsControls
+                sort={sortOrder}
+                severity={severityFilter}
+                sortLabel={t("findings.sort")}
+                severityLabel={t("findings.severity")}
+                countLabel={
+                  shownFindings.length === findings.length
+                    ? ""
+                    : t("findings.shownOf", { shown: String(shownFindings.length), total: String(findings.length) })
+                }
+                sortOptions={[
+                  { value: "strong", label: t("findings.sortStrong"), icon: "arrow_downward", tone: "text-blue-700" },
+                  { value: "weak", label: t("findings.sortWeak"), icon: "arrow_upward", tone: "text-blue-700" },
+                  { value: "status", label: t("findings.sortStatus"), icon: "sort", tone: "text-slate-500" },
+                ]}
+                severityOptions={[
+                  { value: "all", label: t("findings.all") },
+                  ...severityChoices.map((severity) => ({
+                    value: severity,
+                    label: findingWord(root, "severity", severity),
+                    dot: SEVERITY_DOT[severity] ?? "bg-slate-300",
+                  })),
+                ]}
+              />
+            ) : null}
+            {findings.length > 0 && shownFindings.length === 0 ? (
+              <p className="px-5 py-6 text-sm text-slate-500">{t("findings.noMatches")}</p>
+            ) : null}
             {findings.length === 0 ? (
               <p className="px-5 py-8 text-sm text-slate-500">
                 {open ? t("findings.emptyOpen") : t("findings.empty")}
               </p>
             ) : (
               <div className="divide-y divide-slate-100">
-                {findingsWithIntel.map((finding, index) => (
+                {shownFindings.map((finding, index) => (
                   <div key={`${finding.title}-${index}`} className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
                     <div className="flex min-w-0 items-start gap-3">
                       <FindingIcon title={finding.title} endpoint={finding.endpoint} />

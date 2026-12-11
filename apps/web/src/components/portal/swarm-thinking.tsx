@@ -13,6 +13,15 @@ const SETTLE_POLLS = 6;
 /** Notes kept in the browser. Older ones stay on the server and in the sealed report. */
 const KEEP = 400;
 
+/** The colour of a finding's severity in the expanded note. */
+function severityTone(severity: string): string {
+  const value = (severity || "").toLowerCase();
+  if (value === "critical" || value === "high") return "text-red-700";
+  if (value === "medium") return "text-amber-700";
+  if (value === "low") return "text-blue-700";
+  return "text-slate-500";
+}
+
 type Feed = {
   status?: string;
   version?: string;
@@ -207,6 +216,47 @@ export function SwarmThinking({
                       >
                         {noteText(thought, t)}
                       </p>
+                      {thought.detail ? (
+                        <details className="mt-2">
+                          <summary className="cursor-pointer list-none text-[11px] font-medium text-blue-700 hover:underline">
+                            {t("detailOpen")}
+                          </summary>
+                          <div className="mt-2 space-y-1.5 rounded-[2px] border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-600">
+                            {thought.detail.objective ? (
+                              <p>
+                                <span className="font-semibold text-slate-700">{t("goal")}: </span>
+                                {thought.detail.objective}
+                              </p>
+                            ) : null}
+                            {thought.detail.angle ? (
+                              <p>
+                                <span className="font-semibold text-slate-700">{t("angle")}: </span>
+                                {thought.detail.angle}
+                              </p>
+                            ) : null}
+                            {thought.detail.tested !== undefined ? (
+                              <p>
+                                <span className="font-semibold text-slate-700">{t("tested")}: </span>
+                                {String(thought.detail.tested)}
+                              </p>
+                            ) : null}
+                            {thought.detail.findings && thought.detail.findings.length > 0 ? (
+                              <ul className="space-y-1 pt-0.5">
+                                {thought.detail.findings.map((finding) => (
+                                  <li key={`${thought.id}-${finding.title}`} className="flex gap-2">
+                                    <span className={`shrink-0 font-semibold uppercase tracking-[0.04em] ${severityTone(finding.severity)}`}>
+                                      {finding.severity || "info"}
+                                    </span>
+                                    <span className="break-words">{finding.title}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : thought.detail.tested !== undefined ? (
+                              <p className="text-slate-500">{t("noFindings")}</p>
+                            ) : null}
+                          </div>
+                        </details>
+                      ) : null}
                     </div>
                   </article>
                 );

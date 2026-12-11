@@ -1002,7 +1002,7 @@
         "priceRetest": "nothing held",
         "priceHeld": "held while the run is open",
         "priceReleased": "hold released",
-        "charged": "Charged",
+        "charged": "Budget used",
         "chargedRetest": "nothing is charged for this run",
         "chargedNothing": "nothing yet",
         "chargedSoFar": "used so far",
@@ -1029,6 +1029,14 @@
         "delivered": "We email a 48-hour code. You open the report in your browser with your passphrase."
       },
       "findings": {
+        "shownOf": "{shown} of {total}",
+        "sort": "Sort",
+        "sortStrong": "High to low",
+        "sortWeak": "Low to high",
+        "sortStatus": "By status",
+        "severity": "Severity",
+        "all": "All",
+        "noMatches": "No findings match this filter.",
         "title": "Live findings",
         "subtitle": "The evidence is in the sealed final report.",
         "found": "{count} found",
@@ -1158,6 +1166,11 @@
         "agentStopped": "Stopped. Findings: {findings}.",
         "overseer": "Findings checked. Proven: {proven}. Partly proven: {partial}. Rejected: {rejected}."
       },
+      "detailOpen": "What this lane did",
+      "goal": "Goal",
+      "angle": "Angle",
+      "tested": "Checks",
+      "noFindings": "This lane found nothing.",
       "roles": {
         "mapper": "Surface mapping",
         "authz": "Access control",

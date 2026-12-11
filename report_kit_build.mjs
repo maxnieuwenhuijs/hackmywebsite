@@ -822,14 +822,14 @@ const evidenceSection = flagRows.length ? `
 // headline or title with nothing left falls back to a generic one. extraBudgetUsd stays
 // in the file for staff and is not printed.
 const adviceText = advice ? {
-  headline: withoutAmounts(advice.headline) || PACKAGE_HEADLINE[LANG] || PACKAGE_HEADLINE.en,
-  summary: withoutAmounts(advice.summary),
-  limits: withoutAmounts(advice.limits) || adviceCopy.limits,
+  headline: withoutCostNotes(withoutAmounts(advice.headline)) || PACKAGE_HEADLINE[LANG] || PACKAGE_HEADLINE.en,
+  summary: withoutCostNotes(withoutAmounts(advice.summary)),
+  limits: withoutCostNotes(withoutAmounts(advice.limits)) || adviceCopy.limits,
   items: (Array.isArray(advice.items) ? advice.items : []).map((item, index) => ({
     title: titleWithoutAmount(item?.title) || `${EXTRA_STEP[LANG] || EXTRA_STEP.en} ${index + 1}`,
-    what: withoutAmounts(item?.what),
-    why: withoutAmounts(item?.why),
-    expected: withoutAmounts(item?.expected),
+    what: withoutCostNotes(withoutAmounts(item?.what)),
+    why: withoutCostNotes(withoutAmounts(item?.why)),
+    expected: withoutCostNotes(withoutAmounts(item?.expected)),
   })),
 } : null;
 const adviceSection = adviceText ? `
