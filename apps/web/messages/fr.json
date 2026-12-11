@@ -1149,13 +1149,13 @@
       "error": "Le flux en direct n’a pas pu être actualisé. Il réessaie de lui-même.",
       "scanner": {
         "error": "Le scanner a signalé une erreur : {message}",
-        "budget": "Budget atteint. Le scanner arrête les tests et rédige son rapport à partir de ce qu’il a déjà observé.",
+        "budget": "Limite atteinte. Le scanner arrête les tests et rédige son rapport à partir de ce qu’il a déjà observé.",
         "stalled": "L’analyse s’est bloquée. L’étape bloquée a été arrêtée.",
-        "started": "L’analyse de {host} a démarré avec un budget de {budget}. Les agents se signalent quand ils commencent et quand ils ont terminé.",
+        "started": "L’analyse de {host} a démarré. Les agents se signalent quand ils commencent et quand ils ont terminé.",
         "agentStarted": "Démarré.",
         "agentRound": "Démarré au tour {round}.",
-        "agentFinished": "Terminé. Étapes : {steps}. Constats : {findings}.",
-        "agentStopped": "Arrêté. Étapes : {steps}. Constats : {findings}.",
+        "agentFinished": "Terminé. Constats : {findings}.",
+        "agentStopped": "Arrêté. Constats : {findings}.",
         "overseer": "Constats vérifiés. Prouvés : {proven}. Partiellement prouvés : {partial}. Rejetés : {rejected}."
       },
       "roles": {

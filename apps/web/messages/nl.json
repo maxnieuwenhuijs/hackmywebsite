@@ -1157,13 +1157,13 @@
       "error": "De live feed kon niet worden ververst. Hij probeert het vanzelf opnieuw.",
       "scanner": {
         "error": "De scanner meldde een fout: {message}",
-        "budget": "Budget bereikt. De scanner stopt met testen en schrijft het rapport met wat hij al heeft gezien.",
+        "budget": "Limiet bereikt. De scanner stopt met testen en schrijft het rapport met wat hij al heeft gezien.",
         "stalled": "De scan liep vast. De vastgelopen stap is gestopt.",
-        "started": "De scan van {host} is gestart met een budget van {budget}. De agents melden zich als ze beginnen en als ze klaar zijn.",
+        "started": "De scan van {host} is gestart. De agents melden zich als ze beginnen en als ze klaar zijn.",
         "agentStarted": "Gestart.",
         "agentRound": "Gestart in ronde {round}.",
-        "agentFinished": "Klaar. Stappen: {steps}. Bevindingen: {findings}.",
-        "agentStopped": "Gestopt. Stappen: {steps}. Bevindingen: {findings}.",
+        "agentFinished": "Klaar. Bevindingen: {findings}.",
+        "agentStopped": "Gestopt. Bevindingen: {findings}.",
         "overseer": "Bevindingen gecontroleerd. Bewezen: {proven}. Deels bewezen: {partial}. Afgewezen: {rejected}."
       },
       "detailOpen": "Wat deze lane deed",

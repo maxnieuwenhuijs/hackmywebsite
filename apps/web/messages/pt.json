@@ -1149,13 +1149,13 @@
       "error": "Não foi possível atualizar o feed em direto. Volta a tentar sozinho.",
       "scanner": {
         "error": "O scanner comunicou um erro: {message}",
-        "budget": "Orçamento atingido. O scanner deixa de testar e escreve o relatório com o que já observou.",
+        "budget": "Limite atingido. O scanner deixa de testar e escreve o relatório com o que já observou.",
         "stalled": "A análise bloqueou. O passo bloqueado foi interrompido.",
-        "started": "A análise de {host} começou com um orçamento de {budget}. Os agentes dão sinal quando começam e quando terminam.",
+        "started": "A análise de {host} começou. Os agentes dão sinal quando começam e quando terminam.",
         "agentStarted": "Iniciado.",
         "agentRound": "Iniciado na ronda {round}.",
-        "agentFinished": "Concluído. Passos: {steps}. Conclusões: {findings}.",
-        "agentStopped": "Interrompido. Passos: {steps}. Conclusões: {findings}.",
+        "agentFinished": "Concluído. Conclusões: {findings}.",
+        "agentStopped": "Interrompido. Conclusões: {findings}.",
         "overseer": "Conclusões verificadas. Provadas: {proven}. Provadas em parte: {partial}. Rejeitadas: {rejected}."
       },
       "roles": {

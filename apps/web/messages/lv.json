@@ -1149,13 +1149,13 @@
       "error": "Tiešraides plūsmu neizdevās atsvaidzināt. Tā mēģina vēlreiz pati.",
       "scanner": {
         "error": "Skeneris ziņoja par kļūdu: {message}",
-        "budget": "Budžets ir iztērēts. Skeneris pārtrauc testēšanu un raksta ziņojumu no jau novērotā.",
+        "budget": "Limits ir sasniegts. Skeneris pārtrauc testēšanu un raksta ziņojumu no jau novērotā.",
         "stalled": "Skenēšana iestrēga. Iestrēgušais solis tika apturēts.",
-        "started": "Vietnes {host} skenēšana sākās ar budžetu {budget}. Aģenti ziņo, kad sāk un kad pabeidz.",
+        "started": "Vietnes {host} skenēšana sākās. Aģenti ziņo, kad sāk un kad pabeidz.",
         "agentStarted": "Sākts.",
         "agentRound": "Sākts {round}. kārtā.",
-        "agentFinished": "Pabeigts. Soļi: {steps}. Atradumi: {findings}.",
-        "agentStopped": "Apturēts. Soļi: {steps}. Atradumi: {findings}.",
+        "agentFinished": "Pabeigts. Atradumi: {findings}.",
+        "agentStopped": "Apturēts. Atradumi: {findings}.",
         "overseer": "Atradumi pārbaudīti. Pierādīti: {proven}. Daļēji pierādīti: {partial}. Noraidīti: {rejected}."
       },
       "roles": {

@@ -1149,13 +1149,13 @@
       "error": "Der Live-Feed konnte nicht aktualisiert werden. Er versucht es selbst erneut.",
       "scanner": {
         "error": "Der Scanner hat einen Fehler gemeldet: {message}",
-        "budget": "Budget erreicht. Der Scanner testet nicht weiter und schreibt den Bericht aus dem, was er bereits beobachtet hat.",
+        "budget": "Limit erreicht. Der Scanner testet nicht weiter und schreibt den Bericht aus dem, was er bereits beobachtet hat.",
         "stalled": "Der Scan blieb hängen. Der hängende Schritt wurde beendet.",
-        "started": "Der Scan von {host} wurde mit einem Budget von {budget} gestartet. Die Agenten melden sich, wenn sie beginnen und wenn sie fertig sind.",
+        "started": "Der Scan von {host} wurde gestartet. Die Agenten melden sich, wenn sie beginnen und wenn sie fertig sind.",
         "agentStarted": "Gestartet.",
         "agentRound": "Gestartet in Runde {round}.",
-        "agentFinished": "Fertig. Schritte: {steps}. Befunde: {findings}.",
-        "agentStopped": "Gestoppt. Schritte: {steps}. Befunde: {findings}.",
+        "agentFinished": "Fertig. Befunde: {findings}.",
+        "agentStopped": "Gestoppt. Befunde: {findings}.",
         "overseer": "Befunde geprüft. Bewiesen: {proven}. Teilweise bewiesen: {partial}. Verworfen: {rejected}."
       },
       "roles": {

@@ -1149,13 +1149,13 @@
       "error": "Otsevoogu ei saanud värskendada. See proovib ise uuesti.",
       "scanner": {
         "error": "Skanner teatas veast: {message}",
-        "budget": "Eelarve on täis. Skanner lõpetab testimise ja kirjutab aruande juba nähtu põhjal.",
+        "budget": "Limiit on täis. Skanner lõpetab testimise ja kirjutab aruande juba nähtu põhjal.",
         "stalled": "Skaneerimine jäi kinni. Kinnijäänud samm peatati.",
-        "started": "Saidi {host} skaneerimine algas eelarvega {budget}. Agendid annavad teada, kui alustavad ja kui lõpetavad.",
+        "started": "Saidi {host} skaneerimine algas. Agendid annavad teada, kui alustavad ja kui lõpetavad.",
         "agentStarted": "Alustas.",
         "agentRound": "Alustas voorus {round}.",
-        "agentFinished": "Valmis. Samme: {steps}. Leide: {findings}.",
-        "agentStopped": "Peatati. Samme: {steps}. Leide: {findings}.",
+        "agentFinished": "Valmis. Leide: {findings}.",
+        "agentStopped": "Peatati. Leide: {findings}.",
         "overseer": "Leiud on kontrollitud. Tõendatud: {proven}. Osaliselt tõendatud: {partial}. Tagasi lükatud: {rejected}."
       },
       "roles": {

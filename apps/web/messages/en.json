@@ -1157,13 +1157,13 @@
       "error": "The live feed could not be refreshed. It tries again by itself.",
       "scanner": {
         "error": "The scanner reported an error: {message}",
-        "budget": "Budget reached. The scanner stops probing and writes its report from what it already observed.",
+        "budget": "The scan reached its limit and writes its report from what it already observed.",
         "stalled": "The scan stalled, so the runner killed the stuck call.",
-        "started": "The scan of {host} started with a budget of {budget}. The agents report in as they start and when they finish.",
+        "started": "The scan of {host} has started. The agents report in as they begin and when they finish.",
         "agentStarted": "Started.",
         "agentRound": "Started in round {round}.",
-        "agentFinished": "Finished. Steps: {steps}. Findings: {findings}.",
-        "agentStopped": "Stopped. Steps: {steps}. Findings: {findings}.",
+        "agentFinished": "Finished. Findings: {findings}.",
+        "agentStopped": "Stopped. Findings: {findings}.",
         "overseer": "Findings checked. Proven: {proven}. Partly proven: {partial}. Rejected: {rejected}."
       },
       "detailOpen": "What this lane did",

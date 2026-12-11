@@ -1149,13 +1149,13 @@
       "error": "ライブフィードを更新できませんでした。自動的に再試行します。",
       "scanner": {
         "error": "スキャナーがエラーを報告しました: {message}",
-        "budget": "予算に達しました。スキャナーはテストを終了し、これまでに確認した内容からレポートを作成します。",
+        "budget": "上限に達しました。スキャナーはテストを終了し、これまでに確認した内容からレポートを作成します。",
         "stalled": "スキャンが止まったため、止まった処理を終了しました。",
-        "started": "{host} のスキャンを予算 {budget} で開始しました。エージェントは開始時と終了時に報告します。",
+        "started": "{host} のスキャンを開始しました。エージェントは開始時と終了時に報告します。",
         "agentStarted": "開始しました。",
         "agentRound": "第 {round} ラウンドで開始しました。",
-        "agentFinished": "完了しました。ステップ数: {steps}。指摘事項: {findings} 件。",
-        "agentStopped": "停止しました。ステップ数: {steps}。指摘事項: {findings} 件。",
+        "agentFinished": "完了しました。指摘事項: {findings} 件。",
+        "agentStopped": "停止しました。指摘事項: {findings} 件。",
         "overseer": "指摘事項を確認しました。証明済み: {proven} 件。一部証明済み: {partial} 件。却下: {rejected} 件。"
       },
       "roles": {

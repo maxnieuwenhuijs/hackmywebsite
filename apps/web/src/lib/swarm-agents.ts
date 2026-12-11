@@ -201,18 +201,19 @@ export type SwarmThought = {
 
 /**
  * What the runner itself says in the feed, in fixed English sentences (worker/scan-adapter.mjs), and where each is
- * translated (portal.swarm). The name of the agent stands next to a note already, so no translation repeats it.
+ * translated (portal.swarm). The name of the agent stands next to a note already, so no translation repeats it. The
+ * notes of runs before 11 December 2026 also named the budget and the steps: what a scan costs us is not shown.
  */
 const RUNNER_NOTES: [says: RegExp, key: string][] = [
-  [/^Budget reached\. The scanner stops probing/, "scanner.budget"],
+  [/^(?:The scan reached its limit and writes its report|Budget reached\. The scanner stops probing)\b/, "scanner.budget"],
   [/^The scan stalled, so the runner killed the stuck call\.$/, "scanner.stalled"],
   [/^The scanner reported an error: (?<message>[^]*)$/, "scanner.error"],
-  [/^The scan of (?<host>\S+) started with a budget of (?<budget>\$[\d.]+)\. /, "scanner.started"],
+  [/^The scan of (?<host>\S+) (?:has started|started with a budget of \$[\d.]+)\. /, "scanner.started"],
   [/ started(?: \(retry \d+, new angle\))?\.$/, "scanner.agentStarted"],
   [/ started in round (?<round>\d+)(?: \(retry \d+, new angle\))?\.$/, "scanner.agentRound"],
   // What follows the findings is why the agent ended. These two mean it did its work; any other cut it short.
-  [/ finished after (?<steps>\d+) steps?: (?<findings>no|\d+) findings?\.(?: terminated without findings\b.*| terminated: did not meet\b.*)?$/, "scanner.agentFinished"],
-  [/ finished after (?<steps>\d+) steps?: (?<findings>no|\d+) findings?\. [^]+$/, "scanner.agentStopped"],
+  [/ finished(?: after \d+ steps?)?: (?<findings>no|\d+) findings?\.(?: terminated without findings\b.*| terminated: did not meet\b.*)?$/, "scanner.agentFinished"],
+  [/ finished(?: after \d+ steps?)?: (?<findings>no|\d+) findings?\. [^]+$/, "scanner.agentStopped"],
   [/^The Overseer\b.* judged \d+ claims?: (?<proven>\d+) proven, (?<partial>\d+) partial, (?<rejected>\d+) rejected\.$/, "scanner.overseer"],
 ];
 

@@ -1149,13 +1149,13 @@
       "error": "Fluxul în direct nu a putut fi reîmprospătat. Încearcă din nou singur.",
       "scanner": {
         "error": "Scanerul a raportat o eroare: {message}",
-        "budget": "Buget atins. Scanerul oprește testarea și scrie raportul din ce a observat deja.",
+        "budget": "Limită atinsă. Scanerul oprește testarea și scrie raportul din ce a observat deja.",
         "stalled": "Scanarea s-a blocat. Pasul blocat a fost oprit.",
-        "started": "Scanarea pentru {host} a început cu un buget de {budget}. Agenții anunță când încep și când termină.",
+        "started": "Scanarea pentru {host} a început. Agenții anunță când încep și când termină.",
         "agentStarted": "Pornit.",
         "agentRound": "Pornit în runda {round}.",
-        "agentFinished": "Terminat. Pași: {steps}. Constatări: {findings}.",
-        "agentStopped": "Oprit. Pași: {steps}. Constatări: {findings}.",
+        "agentFinished": "Terminat. Constatări: {findings}.",
+        "agentStopped": "Oprit. Constatări: {findings}.",
         "overseer": "Constatări verificate. Dovedite: {proven}. Dovedite parțial: {partial}. Respinse: {rejected}."
       },
       "roles": {

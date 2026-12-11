@@ -1149,13 +1149,13 @@
       "error": "실시간 피드를 새로고침할 수 없습니다. 자동으로 다시 시도합니다.",
       "scanner": {
         "error": "스캐너가 오류를 보고했습니다: {message}",
-        "budget": "예산에 도달했습니다. 스캐너는 테스트를 멈추고 지금까지 관찰한 내용으로 보고서를 작성합니다.",
+        "budget": "한도에 도달했습니다. 스캐너는 테스트를 멈추고 지금까지 관찰한 내용으로 보고서를 작성합니다.",
         "stalled": "스캔이 멈춰서 멈춘 단계를 종료했습니다.",
-        "started": "{host} 스캔을 시작했습니다. 예산: {budget}. 에이전트는 시작할 때와 끝날 때 보고합니다.",
+        "started": "{host} 스캔을 시작했습니다. 에이전트는 시작할 때와 끝날 때 보고합니다.",
         "agentStarted": "시작했습니다.",
         "agentRound": "{round}라운드에서 시작했습니다.",
-        "agentFinished": "완료했습니다. 단계: {steps}. 발견 사항: {findings}.",
-        "agentStopped": "중지되었습니다. 단계: {steps}. 발견 사항: {findings}.",
+        "agentFinished": "완료했습니다. 발견 사항: {findings}.",
+        "agentStopped": "중지되었습니다. 발견 사항: {findings}.",
         "overseer": "발견 사항을 확인했습니다. 입증됨: {proven}. 일부 입증됨: {partial}. 기각됨: {rejected}."
       },
       "roles": {
