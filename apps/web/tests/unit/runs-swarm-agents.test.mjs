@@ -73,26 +73,36 @@ test("what the agents report is shown in the customer's language", () => {
     assert.ok(sentence, `the runner has no sentence with "${start}"`);
     return new Function(...Object.keys(names), `return ${sentence}`)(...Object.values(names));
   };
-  const lane = { title: "Access-control breaker", round: 1, retry: 0, steps: 12, what: "no findings", error: "" };
+  const lane = { title: "Access-control breaker", round: 1, retry: 0, what: "no findings", error: "" };
   const gate = { pass: "final", total: 4, proven: 2, partial: 1, rejected: 1 };
   const shown = (start, names, tag) => noteText({ text: say(start, names), tag }, t);
 
-  const scan = { URL, url: "https://example.com/", budgetUsd: 25 };
-  assert.equal(shown("The scan of", scan, "start"), "The scan of example.com started with a budget of $25.00. The agents report in as they start and when they finish.");
+  const start = "The scan of example.com has started. The agents report in as they begin and when they finish.";
+  assert.equal(shown("The scan of", { URL, url: "https://example.com/" }, "start"), start);
   assert.equal(shown(" started", lane, "agent"), "Started.");
   assert.equal(shown(" started", { ...lane, retry: 2 }, "agent"), "Started.");
   assert.equal(shown(" started", { ...lane, round: 3 }, "agent"), "Started in round 3.");
   assert.equal(shown(" started", { ...lane, round: 3, retry: 1 }, "agent"), "Started in round 3.");
-  assert.equal(shown(" finished after", lane, "agent"), "Finished. Steps: 12. Findings: 0.");
-  assert.equal(shown(" finished after", { ...lane, steps: 1, what: "1 finding" }, "finding"), "Finished. Steps: 1. Findings: 1.");
+  assert.equal(shown(" finished: ", lane, "agent"), "Finished. Findings: 0.");
+  assert.equal(shown(" finished: ", { ...lane, what: "1 finding" }, "finding"), "Finished. Findings: 1.");
   for (const error of ["terminated without findings - area may be clean", "terminated: did not meet its success test"]) {
-    assert.equal(shown(" finished after", { ...lane, what: "3 findings", error: ` ${error}.` }, "finding"), "Finished. Steps: 12. Findings: 3.");
+    assert.equal(shown(" finished: ", { ...lane, what: "3 findings", error: ` ${error}.` }, "finding"), "Finished. Findings: 3.");
   }
   for (const error of ["stalled - killed", "budget slice exhausted", "terminated: no report produced"]) {
-    assert.equal(shown(" finished after", { ...lane, error: ` ${error}.` }, "agent"), "Stopped. Steps: 12. Findings: 0.");
+    assert.equal(shown(" finished: ", { ...lane, error: ` ${error}.` }, "agent"), "Stopped. Findings: 0.");
   }
   assert.equal(shown("The Overseer", gate, "warning"), "Findings checked. Proven: 2. Partly proven: 1. Rejected: 1.");
   assert.equal(shown("The Overseer", { ...gate, pass: "", total: 1 }, "overseer"), "Findings checked. Proven: 2. Partly proven: 1. Rejected: 1.");
+
+  // An older run named the budget and the steps. A customer does not see what a scan costs us there either.
+  for (const [text, words] of [
+    ["The scan of example.com started with a budget of $86.09. The lanes report in as they start and when they finish.", start],
+    ["Surface mapper finished after 41 steps: 2 findings.", "Finished. Findings: 2."],
+    ["Impact prover finished after 1 step: no findings. budget slice exhausted.", "Stopped. Findings: 0."],
+    ["Budget reached. The scanner stops probing and writes its report from what it already observed.", texts.budget],
+  ]) {
+    assert.equal(noteText({ text, tag: "agent" }, t), words);
+  }
 
   // The scanner's own words stay the scanner's, whatever they look like.
   assert.equal(noteText({ text: "The upload test started.", tag: "scan" }, t), "The upload test started.");

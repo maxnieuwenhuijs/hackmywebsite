@@ -233,7 +233,7 @@ test('bus events become progress: cost, live findings, coverage and phase', asyn
   assert.equal(h.calls.reports[2].phase, 'reporting');
   const [start, words, budget] = h.calls.notes;
   assert.equal(start.tag, 'start');
-  assert.match(start.text, /^The scan of example\.com started with a budget of \$/);
+  assert.match(start.text, /^The scan of example\.com has started\./);
   assert.deepEqual(words, { agent: 'scan', text: 'Mapping the API surface.', important: false, tag: 'scan' });
   assert.equal(budget.important, true);
   assert.equal(budget.tag, 'budget');

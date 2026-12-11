@@ -1149,13 +1149,13 @@
       "error": "Nie udało się odświeżyć kanału na żywo. Spróbuje ponownie sam.",
       "scanner": {
         "error": "Skaner zgłosił błąd: {message}",
-        "budget": "Budżet został wykorzystany. Skaner kończy testowanie i pisze raport z tego, co już zaobserwował.",
+        "budget": "Osiągnięto limit. Skaner kończy testowanie i pisze raport z tego, co już zaobserwował.",
         "stalled": "Skan się zawiesił. Zablokowany krok został zatrzymany.",
-        "started": "Skan {host} rozpoczął się z budżetem {budget}. Agenci zgłaszają się, gdy zaczynają i gdy kończą.",
+        "started": "Skan {host} rozpoczął się. Agenci zgłaszają się, gdy zaczynają i gdy kończą.",
         "agentStarted": "Rozpoczęto.",
         "agentRound": "Rozpoczęto w rundzie {round}.",
-        "agentFinished": "Zakończono. Kroki: {steps}. Ustalenia: {findings}.",
-        "agentStopped": "Zatrzymano. Kroki: {steps}. Ustalenia: {findings}.",
+        "agentFinished": "Zakończono. Ustalenia: {findings}.",
+        "agentStopped": "Zatrzymano. Ustalenia: {findings}.",
         "overseer": "Ustalenia sprawdzone. Udowodnione: {proven}. Częściowo udowodnione: {partial}. Odrzucone: {rejected}."
       },
       "roles": {

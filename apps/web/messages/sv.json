@@ -1149,13 +1149,13 @@
       "error": "Liveflödet kunde inte uppdateras. Det försöker igen automatiskt.",
       "scanner": {
         "error": "Skannern rapporterade ett fel: {message}",
-        "budget": "Budgeten är nådd. Skannern slutar testa och skriver rapporten utifrån det den redan har sett.",
+        "budget": "Gränsen är nådd. Skannern slutar testa och skriver rapporten utifrån det den redan har sett.",
         "stalled": "Skanningen hängde sig. Steget som hängde avbröts.",
-        "started": "Skanningen av {host} startade med en budget på {budget}. Agenterna hör av sig när de börjar och när de är klara.",
+        "started": "Skanningen av {host} har startat. Agenterna hör av sig när de börjar och när de är klara.",
         "agentStarted": "Startad.",
         "agentRound": "Startad i omgång {round}.",
-        "agentFinished": "Klar. Steg: {steps}. Fynd: {findings}.",
-        "agentStopped": "Stoppad. Steg: {steps}. Fynd: {findings}.",
+        "agentFinished": "Klar. Fynd: {findings}.",
+        "agentStopped": "Stoppad. Fynd: {findings}.",
         "overseer": "Fynden är kontrollerade. Bevisade: {proven}. Delvis bevisade: {partial}. Avvisade: {rejected}."
       },
       "roles": {
