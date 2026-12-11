@@ -418,6 +418,11 @@ export default async function AssessmentDetailPage({
                 severity={severityFilter}
                 sortLabel={t("findings.sort")}
                 severityLabel={t("findings.severity")}
+                countLabel={
+                  shownFindings.length === findings.length
+                    ? ""
+                    : t("findings.shownOf", { shown: String(shownFindings.length), total: String(findings.length) })
+                }
                 sortOptions={[
                   { value: "strong", label: t("findings.sortStrong"), icon: "arrow_downward", tone: "text-blue-700" },
                   { value: "weak", label: t("findings.sortWeak"), icon: "arrow_upward", tone: "text-blue-700" },

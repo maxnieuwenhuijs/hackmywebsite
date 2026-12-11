@@ -1029,6 +1029,7 @@
         "delivered": "We email a 48-hour code. You open the report in your browser with your passphrase."
       },
       "findings": {
+        "shownOf": "{shown} of {total}",
         "sort": "Sort",
         "sortStrong": "High to low",
         "sortWeak": "Low to high",

@@ -1029,6 +1029,7 @@
         "delivered": "We mailen een code die 48 uur geldig is. Je opent het rapport in je browser met je wachtwoordzin."
       },
       "findings": {
+        "shownOf": "{shown} van {total}",
         "sort": "Sorteren",
         "sortStrong": "Hoog naar laag",
         "sortWeak": "Laag naar hoog",

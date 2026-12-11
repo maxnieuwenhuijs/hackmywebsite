@@ -99,6 +99,7 @@ export function FindingsControls({
   severityOptions,
   sortLabel,
   severityLabel,
+  countLabel,
 }: {
   sort: string;
   severity: string;
@@ -106,6 +107,8 @@ export function FindingsControls({
   severityOptions: FindingOption[];
   sortLabel: string;
   severityLabel: string;
+  /** "5 of 44" while a filter is on; empty when everything is shown. */
+  countLabel: string;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -146,6 +149,7 @@ export function FindingsControls({
         setOpen={setOpen}
         onPick={(value) => go({ sev: value })}
       />
+      {countLabel ? <span className="ml-auto text-[11px] font-medium text-slate-500">{countLabel}</span> : null}
       {pending ? <span className="text-[10px] text-slate-400">…</span> : null}
     </div>
   );
