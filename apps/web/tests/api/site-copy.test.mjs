@@ -102,3 +102,16 @@ test("the ways to prove ownership carry the names the portal uses", () => {
   }
   assert.doesNotMatch(home, /work email/i);
 });
+
+test("the home page shows no reviews while the only ones we have are invented examples", async () => {
+  // src/app/page.tsx switches the section off (SHOW_REVIEWS). The cards in src/components/review-marquee.tsx
+  // are placeholders: no visitor may read them as words of real customers.
+  const html = await (await fetch(`${TEST.appUrl}/`)).text();
+  assert.ok(!html.includes("data-reviews"), "the section is not on the page");
+  assert.ok(!home.includes("What others say about us."), "its title is gone");
+  for (const placeholder of ["shopnorth.example", "fitplan.example", "studioark.example", "bookly.example", "greenbox.example", "lumen-legal.example", "Laura M."]) {
+    assert.ok(!html.includes(placeholder), `${placeholder} is not on the page`);
+  }
+  // The sections around it are still there.
+  assert.ok(html.includes('id="guides"'));
+});
