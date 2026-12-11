@@ -149,12 +149,12 @@ function build(scanDir) {
   const rosterSection = agents.length ? `
   <section class="card">
     <h2>Engagement roster: every agent, and whether it survived</h2>
-    <p class="lede">Agents ran concurrently with their own objective and budget slice. An agent that
+    <p class="lede">Agents ran concurrently with their own objective. An agent that
     could not prove its objective was terminated; survivors were re-briefed for another round.
     An agent that did the work and found nothing is marked <b>may be clean</b>, not failed.
     Each agent's raw log is kept in <code>agents/&lt;id&gt;/events.jsonl</code>.</p>
     <table class="writes">
-      <thead><tr><th>Agent</th><th>Objective</th><th>Slice</th><th>Spent</th><th>Steps</th><th>Findings</th><th>Outcome</th></tr></thead>
+      <thead><tr><th>Agent</th><th>Objective</th><th>Steps</th><th>Findings</th><th>Outcome</th></tr></thead>
       <tbody>${agents.map((a) => {
         const outcome = a.outcome || (a.survived ? 'survived' : 'test-failed');
         const chip = {
@@ -166,8 +166,6 @@ function build(scanDir) {
         return `<tr>
         <td class="mono">${esc(a.id || '')}<div class="note">${esc(a.title || '')}</div></td>
         <td>${esc(String(a.objective || '').slice(0, 130))}</td>
-        <td class="mono">$${Number(a.sliceUsd || 0).toFixed(2)}</td>
-        <td class="mono">$${Number(a.spentUsd || 0).toFixed(2)}</td>
         <td class="mono">${a.steps || 0}</td>
         <td class="mono">${a.findings || 0}</td>
         <td>${chip}
@@ -395,7 +393,7 @@ function build(scanDir) {
     <div class="meta">
       <div><span>Taken</span><b>${esc(started)}</b></div>
       <div><span>Findings</span><b>${findings.length}</b></div>
-      <div><span>Cost</span><b>$${(scan.spentUsd || 0).toFixed(2)}</b></div>
+      <div><span>Agents</span><b>${agents.length}</b></div>
       <div><span>Steps</span><b>${scan.steps || 0}</b></div>
     </div>
   </header>
