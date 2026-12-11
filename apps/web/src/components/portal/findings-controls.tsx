@@ -7,11 +7,24 @@ import { Icon } from "@/components/icon";
 export type FindingOption = {
   value: string;
   label: string;
-  /** Material symbol shown before the label. */
-  icon: string;
-  /** Colour of that icon, so severity reads at a glance. */
-  tone: string;
+  /** Material symbol shown before the label (the sort options use it). */
+  icon?: string;
+  /** Colour of that icon. */
+  tone?: string;
+  /** A coloured dot instead of an icon (the severity options use it), e.g. "bg-red-500". */
+  dot?: string;
 };
+
+/** The mark in front of an option: a dot, an icon, or nothing. */
+function Mark({ option, size = 15 }: { option: FindingOption; size?: number }) {
+  if (option.dot) {
+    return <span className={`h-2 w-2 shrink-0 rounded-full ${option.dot}`} />;
+  }
+  if (option.icon) {
+    return <Icon name={option.icon} size={size} className={option.tone ?? "text-slate-400"} />;
+  }
+  return <span className="h-2 w-2 shrink-0" />;
+}
 
 function Dropdown({
   name,
@@ -39,7 +52,7 @@ function Dropdown({
         aria-expanded={isOpen}
         className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
       >
-        <Icon name={current.icon} size={15} className={current.tone} />
+        <Mark option={current} />
         <span className="text-slate-500">{label}</span>
         <span className="font-medium">{current.label}</span>
         <Icon name="expand_more" size={15} className={`text-slate-400 transition ${isOpen ? "rotate-180" : ""}`} />
@@ -63,7 +76,7 @@ function Dropdown({
                   option.value === current.value ? "font-semibold text-blue-700" : "text-slate-700"
                 }`}
               >
-                <Icon name={option.icon} size={15} className={option.tone} />
+                <Mark option={option} />
                 <span className="flex-1">{option.label}</span>
                 {option.value === current.value ? <Icon name="check" size={14} className="text-blue-700" /> : null}
               </button>

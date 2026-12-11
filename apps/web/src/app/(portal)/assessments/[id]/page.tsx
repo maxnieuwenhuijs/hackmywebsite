@@ -225,13 +225,13 @@ export default async function AssessmentDetailPage({
   // The live list is sorted strongest first and can be narrowed to one severity, so a run that is
   // still producing findings stays readable. The choice lives in the query, so a page refresh keeps it.
   const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
-  // The same colour and symbol the finding rows use, so the filter reads at a glance.
-  const SEVERITY_ICON: Record<string, { icon: string; tone: string }> = {
-    critical: { icon: "dangerous", tone: "text-red-600" },
-    high: { icon: "warning", tone: "text-red-500" },
-    medium: { icon: "priority_high", tone: "text-amber-500" },
-    low: { icon: "info", tone: "text-blue-500" },
-    info: { icon: "info", tone: "text-slate-400" },
+  // The same colour the finding rows use for their severity dot, so the filter reads at a glance.
+  const SEVERITY_DOT: Record<string, string> = {
+    critical: "bg-red-600",
+    high: "bg-red-500",
+    medium: "bg-amber-400",
+    low: "bg-blue-400",
+    info: "bg-slate-300",
   };
   const severityOf = (finding: { severity?: string }) => (finding.severity || "info").toLowerCase();
   const severityFilter = typeof query.sev === "string" ? query.sev.toLowerCase() : "all";
@@ -424,12 +424,11 @@ export default async function AssessmentDetailPage({
                   { value: "status", label: t("findings.sortStatus"), icon: "sort", tone: "text-slate-500" },
                 ]}
                 severityOptions={[
-                  { value: "all", label: t("findings.all"), icon: "filter_list", tone: "text-slate-500" },
+                  { value: "all", label: t("findings.all") },
                   ...severityChoices.map((severity) => ({
                     value: severity,
                     label: findingWord(root, "severity", severity),
-                    icon: SEVERITY_ICON[severity]?.icon ?? "info",
-                    tone: SEVERITY_ICON[severity]?.tone ?? "text-slate-400",
+                    dot: SEVERITY_DOT[severity] ?? "bg-slate-300",
                   })),
                 ]}
               />
