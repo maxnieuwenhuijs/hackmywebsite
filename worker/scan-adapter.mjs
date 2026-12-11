@@ -605,11 +605,10 @@ async function runSwarmScanOnce({
             } else if (!finishedLanes.has(lane.id)) {
               finishedLanes.add(lane.id);
               const found = Number(lane.findings) || 0;
-              const steps = Number(lane.steps) || 0;
               const what = found > 0 ? `${found} finding${found === 1 ? '' : 's'}` : 'no findings';
               const error = lane.error ? ` ${String(lane.error)}.` : '';
               queueThought(
-                `${title} finished after ${steps} step${steps === 1 ? '' : 's'}: ${what}.${error}`,
+                `${title} finished: ${what}.${error}`,
                 found > 0,
                 found > 0 ? 'finding' : 'agent',
                 role,
@@ -663,7 +662,7 @@ async function runSwarmScanOnce({
         case 'debrief':
           // Post-budget pass: no new probing, the report comes from what was observed.
           phase = 'reporting';
-          queueThought('Budget reached. The scanner stops probing and writes its report from what it already observed.', true, 'budget');
+          queueThought('The scan reached its limit and writes its report from what it already observed.', true, 'budget');
           queueProgress();
           break;
         case 'stall':
@@ -702,6 +701,14 @@ async function runSwarmScanOnce({
     model, provider,
   });
 
+  // The customer should never stare at an empty panel: say that the scan started before the first
+  // lane reports in. The note carries no budget or cost figure: what a run costs us is ours.
+  queueThought(
+    `The scan of ${new URL(url).host || url} has started. The lanes report in as they begin and when they finish.`,
+    false,
+    'start',
+    'scan',
+  );
   let initial = null;
   try {
     initial = runner.startScan({ id: runId, url, budgetUsd, mode, aggressive });
@@ -712,14 +719,6 @@ async function runSwarmScanOnce({
     return { ...base, error: message };
   }
   rememberState(initial);
-  // The customer should never stare at an empty panel: say what started, with which budget, before
-  // the first lane has reported. The swarm's own lanes then report in one by one (see 'agent').
-  queueThought(
-    `The scan of ${new URL(url).host || url} started with a budget of $${budgetUsd.toFixed(2)}. The lanes report in as they start and when they finish.`,
-    false,
-    'start',
-    'scan',
-  );
 
   stopWatcher = setInterval(checkStop, STOP_POLL_MS);
   statusWatcher = setInterval(() => {
