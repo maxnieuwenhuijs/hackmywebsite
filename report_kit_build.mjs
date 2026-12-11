@@ -128,49 +128,81 @@ const ADVICE_COPY = {
 };
 const adviceCopy = ADVICE_COPY[LANG] || ADVICE_COPY.en;
 const LOCALE = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', pt: 'pt-PT', it: 'it-IT', zh: 'zh-CN' }[LANG] || 'en-GB';
-// An incomplete run says so, but never in the customer's report does a budget, a cost or a
-// share of either appear: that is our internal meter (no-amounts.mjs keeps amounts out of the copy).
+// An incomplete run says so, but a budget, a cost or a share of either is ours and stays out of
+// the customer's report (no-amounts.mjs keeps amounts out of the copy as well).
+const BUDGET_COPY_EN = {
+  limitTitle: 'Coverage is incomplete',
+  limitText: 'The run stopped before every path and combination was tested. The findings below are confirmed; a later run can cover the rest.',
+  notice: 'The scan stopped before every path and combination was tested. The findings below are confirmed, but coverage is incomplete.',
+};
 const BUDGET_COPY = {
-  en: {
-    limitTitle: 'Coverage is incomplete',
-    limitText: 'The run stopped before every path and combination was tested. The findings below are confirmed; a later run can cover the rest.',
-    notice: 'The scan stopped before every path and combination was tested. The findings below are confirmed, but coverage is incomplete.',
-  },
-  nl: {
-    limitTitle: 'Dekking niet compleet',
-    limitText: 'De run stopte voordat alle paden en combinaties waren getest. De bevindingen hieronder zijn bevestigd; een volgende run kan de rest afdekken.',
-    notice: 'De scan stopte voordat alle paden en combinaties waren getest. De bevindingen hieronder zijn bevestigd, maar de dekking is niet compleet.',
-  },
-  de: {
-    limitTitle: 'Abdeckung unvollständig',
-    limitText: 'Der Lauf endete, bevor jeder Pfad und jede Kombination getestet war. Die Befunde unten sind bestätigt; ein späterer Lauf kann den Rest abdecken.',
-    notice: 'Der Scan endete, bevor jeder Pfad und jede Kombination getestet war. Die Befunde unten sind bestätigt, aber die Abdeckung ist unvollständig.',
-  },
-  fr: {
-    limitTitle: 'Couverture incomplète',
-    limitText: 'Le test s’est arrêté avant que tous les chemins et toutes les combinaisons soient testés. Les constats ci-dessous sont confirmés ; un prochain test pourra couvrir le reste.',
-    notice: 'Le test s’est arrêté avant que tous les chemins et toutes les combinaisons soient testés. Les constats ci-dessous sont confirmés, mais la couverture est incomplète.',
-  },
-  es: {
-    limitTitle: 'Cobertura incompleta',
-    limitText: 'La prueba se detuvo antes de probar todas las rutas y combinaciones. Los hallazgos de abajo están confirmados; una próxima prueba puede cubrir el resto.',
-    notice: 'La prueba se detuvo antes de probar todas las rutas y combinaciones. Los hallazgos de abajo están confirmados, pero la cobertura es incompleta.',
-  },
-  pt: {
-    limitTitle: 'Cobertura incompleta',
-    limitText: 'O teste parou antes de testar todos os caminhos e combinações. As constatações abaixo estão confirmadas; um próximo teste pode cobrir o resto.',
-    notice: 'O teste parou antes de testar todos os caminhos e combinações. As constatações abaixo estão confirmadas, mas a cobertura é incompleta.',
-  },
-  it: {
-    limitTitle: 'Copertura incompleta',
-    limitText: 'Il test si è fermato prima di testare tutti i percorsi e le combinazioni. I risultati qui sotto sono confermati; un prossimo test può coprire il resto.',
-    notice: 'Il test si è fermato prima di testare tutti i percorsi e le combinazioni. I risultati qui sotto sono confermati, ma la copertura è incompleta.',
-  },
-  zh: {
-    limitTitle: '覆盖不完整',
-    limitText: '本次运行在测试完所有路径和组合之前结束。以下发现均已确认；下次运行可以覆盖其余部分。',
-    notice: '本次扫描在测试完所有路径和组合之前结束。以下发现均已确认，但覆盖不完整。',
-  },
+  nl: { limitTitle: 'Dekking niet compleet', limitText: 'De run stopte voordat alle paden en combinaties waren getest. De bevindingen hieronder zijn bevestigd; een volgende run kan de rest afdekken.', notice: 'De scan stopte voordat alle paden en combinaties waren getest. De bevindingen hieronder zijn bevestigd, maar de dekking is niet compleet.' },
+  en: BUDGET_COPY_EN,
+  de: { limitTitle: 'Abdeckung unvollständig', limitText: 'Der Lauf endete, bevor jeder Pfad und jede Kombination getestet war. Die Befunde unten sind bestätigt; ein späterer Lauf kann den Rest abdecken.', notice: 'Der Scan endete, bevor jeder Pfad und jede Kombination getestet war. Die Befunde unten sind bestätigt, aber die Abdeckung ist unvollständig.' },
+  fr: { limitTitle: 'Couverture incomplète', limitText: 'Le test s’est arrêté avant que tous les chemins et toutes les combinaisons soient testés. Les constats ci-dessous sont confirmés ; un prochain test pourra couvrir le reste.', notice: 'Le test s’est arrêté avant que tous les chemins et toutes les combinaisons soient testés. Les constats ci-dessous sont confirmés, mais la couverture est incomplète.' },
+  es: { limitTitle: 'Cobertura incompleta', limitText: 'La prueba se detuvo antes de probar todas las rutas y combinaciones. Los hallazgos de abajo están confirmados; una próxima prueba puede cubrir el resto.', notice: 'La prueba se detuvo antes de probar todas las rutas y combinaciones. Los hallazgos de abajo están confirmados, pero la cobertura es incompleta.' },
+  pt: { limitTitle: 'Cobertura incompleta', limitText: 'O teste parou antes de testar todos os caminhos e combinações. As constatações abaixo estão confirmadas; um próximo teste pode cobrir o resto.', notice: 'O teste parou antes de testar todos os caminhos e combinações. As constatações abaixo estão confirmadas, mas a cobertura é incompleta.' },
+  it: { limitTitle: 'Copertura incompleta', limitText: 'Il test si è fermato prima di testare tutti i percorsi e le combinazioni. I risultati qui sotto sono confermati; un prossimo test può coprire il resto.', notice: 'Il test si è fermato prima di testare tutti i percorsi e le combinazioni. I risultati qui sotto sono confermati, ma la copertura è incompleta.' },
+  zh: { limitTitle: '覆盖不完整', limitText: '本次运行在测试完所有路径和组合之前结束。以下发现均已确认；下次运行可以覆盖其余部分。', notice: '本次扫描在测试完所有路径和组合之前结束。以下发现均已确认，但覆盖不完整。' },
+}[LANG] || BUDGET_COPY_EN;
+const NOSCRIPT_MAP = {
+  nl: 'De kaart heeft JavaScript nodig. Alle punten staan ook bij de bevindingen.',
+  en: 'The map requires JavaScript. All issues are also listed under findings.',
+  de: 'Die Karte benötigt JavaScript. Alle Punkte stehen auch bei den Befunden.',
+  fr: 'La carte a besoin de JavaScript. Tous les points figurent aussi dans les constats.',
+  es: 'El mapa necesita JavaScript. Todos los puntos también están en los hallazgos.',
+  pt: 'O mapa precisa de JavaScript. Todos os pontos também estão nas constatações.',
+  it: 'La mappa richiede JavaScript. Tutti i punti sono anche tra i risultati.',
+  zh: '风险地图需要 JavaScript。所有问题也列在发现中。',
+}[LANG] || 'The map requires JavaScript. All issues are also listed under findings.';
+// Texts around a number: word by word, as the table of i18n.mjs does it, they come out crooked.
+const ALL_FINDINGS = {
+  nl: (n) => `Alle ${n} bevindingen`, en: (n) => `All ${n} findings`, de: (n) => `Alle ${n} Befunde`, fr: (n) => `Les ${n} constats`,
+  es: (n) => `Los ${n} hallazgos`, pt: (n) => `As ${n} constatações`, it: (n) => `I ${n} risultati`, zh: (n) => `全部 ${n} 项发现`,
+}[LANG] || ((n) => `All ${n} findings`);
+const SHOWN_OF = {
+  nl: (n) => `${n} van ${n} punten`, en: (n) => `${n} of ${n} issues`, de: (n) => `${n} von ${n} Punkten`, fr: (n) => `${n} sur ${n} points`,
+  es: (n) => `${n} de ${n} puntos`, pt: (n) => `${n} de ${n} pontos`, it: (n) => `${n} di ${n} punti`, zh: (n) => `${n} / ${n} 项`,
+}[LANG] || ((n) => `${n} of ${n} issues`);
+// per-language content so generating one language never overwrites another
+const contentPath = path.join(dir, `content.${LANG}.json`);
+const legacyPath = path.join(dir, 'content.json');
+const c = JSON.parse(fs.readFileSync(fs.existsSync(contentPath) ? contentPath : legacyPath, 'utf8'));
+
+const example = fs.readFileSync(path.join(HERE, 'report-kit', 'voorbeeld.html'), 'utf8');
+const sprite = (example.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/) || [''])[0];
+const headRaw = example.slice(0, example.indexOf('</head>') + 7);
+// The logo of the site (apps/web/src/components/logo.tsx), the same as in voorbeeld.html: the mark,
+// then .brand__text with the name and the host (top bar) or the scan id (footer). The mark is drawn
+// inline because the portal shows a report under a policy that allows no outside images. The
+// stroke attribute of the cursor is the fallback for when the stylesheet is missing.
+const BRAND_MARK = '<svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6.5 5L4 17" stroke="currentColor"/><path class="brand__cursor" d="M13 17h7" stroke="#155DFC"/></svg>';
+const BRAND_NAME = '<span class="brand__name">hackmywebsite<span class="brand__ai">.ai</span></span>';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+// A testflag that the target never returned is not evidence: mask it in raw text.
+const UNEARNED_FLAG = LANG === 'nl' ? '[testflag: niet door het doel teruggegeven]' : '[testflag: not returned by the target]';
+const mask = (s) => String(s || '')
+  .replace(/HMW\{[^}\s]{1,160}\}/g, (flag) => (earnedFlags.has(flag) ? flag : UNEARNED_FLAG))
+  .replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*\b/g, '[JWT]')
+  .replace(/([?&](?:token|key|secret|code|session)=)[^&\s]+/gi, '$1[REDACTED]')
+  .replace(/\b(password|passwd|pwd|secret|token|session|authorization|cookie)\b\s*[:=]\s*["']?[^"'\s,}]+/gi, '$1: [REDACTED]')
+  .replace(/\b[A-Za-z0-9+/=_-]{60,}\b/g, '[REDACTED]')
+  .replace(/([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, '$1***@$2')
+  .replace(/\b(sk|pk|api|tok)[-_][A-Za-z0-9_-]{6,}/gi, '***')
+  .replace(/\b[A-Fa-f0-9]{32,}\b/g, '***');
+
+// Report copy is rendered with esc(), not through mask(). Mask the content object once
+// at load so an unearned HMW flag, a secret or an address can never leak through the
+// writer output either. A sentence about what the scan cost, or a token count, goes too.
+const maskDeep = (value) => {
+  if (typeof value === 'string') return withoutScanCosts(mask(value));
+  if (Array.isArray(value)) return value.map(maskDeep);
+  if (value && typeof value === 'object') {
+    for (const key of Object.keys(value)) value[key] = maskDeep(value[key]);
+    return value;
+  }
+  return value;
 };
 maskDeep(c);
 
@@ -469,11 +501,11 @@ const goodHtml = (c.good || []).map((g) => `<li><svg class="i i--sm" aria-hidden
 const budgetExhausted = scan.status === 'BUDGET_EXHAUSTED'
   || (Number(scan.budgetUsd) > 0 && Number(scan.spentUsd || 0) / Number(scan.budgetUsd) >= 0.97);
 const budgetLimitHtml = budgetExhausted
-  ? `<li><svg class="i i--sm" aria-hidden="true"><use href="#i-help"/></svg><div><b>${esc(BUDGET_COPY.limitTitle)}</b><span>${esc(BUDGET_COPY.limitText())}</span></div></li>`
+  ? `<li><svg class="i i--sm" aria-hidden="true"><use href="#i-help"/></svg><div><b>${esc(BUDGET_COPY.limitTitle)}</b><span>${esc(BUDGET_COPY.limitText)}</span></div></li>`
   : '';
 const limitsHtml = (c.limits || []).map((l) => `<li><svg class="i i--sm" aria-hidden="true"><use href="#i-help"/></svg><div><b>${esc(l.title)}</b><span>${esc(l.text)}</span></div></li>`).join('\n              ') + budgetLimitHtml;
 const budgetNotice = budgetExhausted
-  ? `<div style="border:1px solid #F59E0B;background:#FFFBEB;padding:16px 20px;margin:0 0 24px;border-radius:2px;font-size:14px;line-height:1.65;color:#78350F"><b>${esc(BUDGET_COPY.limitTitle)}.</b> ${esc(BUDGET_COPY.notice())}</div>`
+  ? `<div style="border:1px solid #F59E0B;background:#FFFBEB;padding:16px 20px;margin:0 0 24px;border-radius:2px;font-size:14px;line-height:1.65;color:#78350F"><b>${esc(BUDGET_COPY.limitTitle)}.</b> ${esc(BUDGET_COPY.notice)}</div>`
   : '';
 const glossHtml = glossary.map((g) => `<div id="woord-${g.id}"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('\n              ');
 
