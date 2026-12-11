@@ -505,6 +505,20 @@ async function runSwarmScanOnce({
     }
   }
 
+  /**
+   * Findings the swarm wrote to disk, pushed to the portal while the run is still going. A swarm
+   * never emits a 'findings' event, so without this read the portal showed "0 found" for a run
+   * that had already written 25 findings (reislastminute.nl, 2026-12-11) until the very end.
+   * Reading is throttled: a metered step fires many times a second across ten lanes.
+   */
+  let lastFindingsReadAt = 0;
+  function refreshFindings(force = false) {
+    const now = Date.now();
+    if (!force && now - lastFindingsReadAt < 2_000) return;
+    lastFindingsReadAt = now;
+    readFindingsFile();
+  }
+
   function progressPayload() {
     return {
       internalCostCents: centsFromUsd(scanState?.spentUsd, fx),
@@ -519,6 +533,9 @@ async function runSwarmScanOnce({
 
   function queueProgress() {
     if (!alive()) return;
+    // Every progress report carries the findings the engine has written so far, so the portal's
+    // live list fills in while the run is still going.
+    refreshFindings();
     const payload = progressPayload();
     enqueue('progress', async () => {
       if (!alive()) return;
@@ -597,6 +614,8 @@ async function runSwarmScanOnce({
                 found > 0 ? 'finding' : 'agent',
                 role,
               );
+              // Its report was merged into findings.json just before this event: show it at once.
+              refreshFindings(true);
             }
           }
           queueProgress();
