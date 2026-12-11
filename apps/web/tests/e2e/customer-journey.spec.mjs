@@ -484,8 +484,8 @@ test.describe("customer journey", () => {
     await expect(statCard(page, "Package")).toContainText("Quick scan");
     await expect(statCard(page, "Price")).toContainText("€249.00");
     await expect(statCard(page, "Price")).toContainText("held while the run is open");
-    await expect(statCard(page, "Charged")).toContainText("€0.00");
-    await expect(statCard(page, "Charged")).toContainText("nothing yet");
+    await expect(statCard(page, "Budget used")).toContainText("€0.00");
+    await expect(statCard(page, "Budget used")).toContainText("nothing yet");
     await expect(statCard(page, "Progress updates")).toContainText("0 / 1");
     await expect(statCard(page, "Progress updates")).toContainText("50%");
     await expect(page.getByText("Position 1 of 1")).toBeVisible();
@@ -593,8 +593,8 @@ test.describe("customer journey", () => {
     const quarter = await worker.progress(state.runId, { internalCostCents: 498, findings: [withEvidence(findings[0])] });
     expect(quarter.status).toBe(200);
     expect(quarter.body.briefingsCreated).toEqual([]);
-    await expect(statCard(page, "Charged")).toContainText("€62.25", { timeout: 60_000 });
-    await expect(statCard(page, "Charged")).toContainText("used so far");
+    await expect(statCard(page, "Budget used")).toContainText("€62.25", { timeout: 60_000 });
+    await expect(statCard(page, "Budget used")).toContainText("used so far");
     await expect(page.getByText("25% of cap")).toBeVisible();
     await expect(findingsCard(page)).toContainText("1 found");
     await expect(findingsCard(page).getByText(findings[0].title, { exact: true })).toBeVisible();
@@ -608,7 +608,7 @@ test.describe("customer journey", () => {
     await expect(briefingsCard(page).getByText(summary), "the open page shows it").toBeVisible({ timeout: 60_000 });
     await expect(briefingsCard(page).getByText("Update 1 of 1", { exact: true })).toBeVisible();
     await expect(statCard(page, "Progress updates")).toContainText("1 / 1");
-    await expect(statCard(page, "Charged")).toContainText("€124.50");
+    await expect(statCard(page, "Budget used")).toContainText("€124.50");
     await expect(page.getByText("50% of cap")).toBeVisible();
     await expect(findingsCard(page)).toContainText("2 found");
     for (const finding of findings.slice(0, 2)) await expect(findingsCard(page).getByText(finding.title, { exact: true })).toBeVisible();
@@ -1038,8 +1038,8 @@ test.describe("customer journey", () => {
     await page.goto(`/assessments/${state.runId}`);
     await expect(statCard(page, "Price")).toContainText("€249.00");
     await expect(statCard(page, "Price")).toContainText("hold released");
-    await expect(statCard(page, "Charged")).toContainText("€249.00");
-    await expect(statCard(page, "Charged")).toContainText("final amount");
+    await expect(statCard(page, "Budget used")).toContainText("€249.00");
+    await expect(statCard(page, "Budget used")).toContainText("final amount");
     await expect(page.getByRole("heading", { name: "Clean result" }), "a run with a high finding is not a clean result").toHaveCount(0);
     const run = await prisma.run.findUniqueOrThrow({ where: { id: state.runId } });
     expect({ status: run.status, charged: run.chargedCents, cost: run.internalCostCents }).toEqual({ status: "COMPLETE", charged: 24_900, cost: 1_200 });
@@ -1102,8 +1102,8 @@ test.describe("customer journey", () => {
     await expect(page.getByRole("heading", { name: "Clean result" })).toBeVisible();
     await expect(result).toContainText("Coverage was complete and nothing of medium severity or higher was confirmed.");
     await expect(result).toContainText("We credited €199.00 back to your balance. This run cost you €50.00.");
-    await expect(statCard(page, "Charged")).toContainText("€50.00");
-    await expect(statCard(page, "Charged")).toContainText("final amount");
+    await expect(statCard(page, "Budget used")).toContainText("€50.00");
+    await expect(statCard(page, "Budget used")).toContainText("final amount");
     await expect(finalReportCard(page)).toHaveAttribute("data-final-report-card", "active");
 
     await page.goto("/wallet");
@@ -1142,7 +1142,7 @@ test.describe("customer journey", () => {
     await expect(page).toHaveURL(new RegExp(`/assessments/${runId}\\?cancel=done$`));
     await expect(page.getByText("The assessment was cancelled before it started. Nothing was charged and the hold is back on your balance.")).toBeVisible();
     await expect(runStatusBadge(page)).toHaveText("CANCELLED");
-    await expect(statCard(page, "Charged")).toContainText("€0.00");
+    await expect(statCard(page, "Budget used")).toContainText("€0.00");
     await expect(statCard(page, "Price")).toContainText("hold released");
     await expect(page.getByRole("heading", { name: "Need to stop?" })).toHaveCount(0);
     expect((await worker.claim()).body.run, "a cancelled run is never handed to a worker").toBeNull();
@@ -1187,7 +1187,7 @@ test.describe("customer journey", () => {
     await expect(runStatusBadge(page)).toHaveText("PENDING VERIFICATION");
     await expect(page.getByText("This run waits for a new ownership proof of its domain. Verify the domain again and it takes its place in the queue back.")).toBeVisible();
     await expect(statCard(page, "Price"), "the hold is kept while it waits").toContainText("held while the run is open");
-    await expect(statCard(page, "Charged")).toContainText("€0.00");
+    await expect(statCard(page, "Budget used")).toContainText("€0.00");
 
     // An expired domain cannot be chosen for a new run either.
     await page.goto("/assessments/new");

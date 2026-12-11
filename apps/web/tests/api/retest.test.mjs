@@ -60,7 +60,7 @@ test("a retest queued before the offer ended stays free to the end, and staff st
   // The customer's page: free, nothing held, nothing charged.
   const waiting = await textAt(customer.client, `/assessments/${retest.id}`);
   assert.match(waiting, /Price sell Free nothing held/);
-  assert.match(waiting, /Charged payments €0\.00 nothing is charged for this run/);
+  assert.match(waiting, /Budget used payments €0\.00 nothing is charged for this run/);
   assert.ok(waiting.includes("This run has not started. Cancelling it costs nothing."));
   assert.ok(!waiting.includes("full hold"), "no hold to speak of");
 
@@ -87,7 +87,7 @@ test("a retest queued before the offer ended stays free to the end, and staff st
   assert.deepEqual([progress.status, progress.body.spentPct], [200, 37]);
   assert.equal((await prisma.run.findUniqueOrThrow({ where: { id: retest.id } })).chargedCents, 0);
   const working = await textAt(customer.client, `/assessments/${retest.id}`);
-  assert.match(working, /Charged payments €0\.00 nothing is charged for this run/);
+  assert.match(working, /Budget used payments €0\.00 nothing is charged for this run/);
   assert.ok(working.includes("37% of cap"), "the bar follows its cost");
   assert.ok(working.includes("The worker stops within ten minutes. Stopping it costs nothing."));
 

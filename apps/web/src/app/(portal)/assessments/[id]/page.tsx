@@ -371,7 +371,7 @@ export default async function AssessmentDetailPage({
       ) : null}
 
       <div className="mt-6">
-        <ClientMessages namespaces={["portal.swarm"]}>
+        <ClientMessages namespaces={["portal.swarm", "sampleReport.severity"]}>
           <SwarmThinking
             runId={run.id}
             initialThoughts={thoughts}

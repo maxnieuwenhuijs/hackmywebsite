@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { isOpenStatus } from "@/lib/assessments";
-import { getSwarmAgent, noteText, SWARM_AGENTS, type SwarmThought } from "@/lib/swarm-agents";
+import { getSwarmAgent, goalText, noteText, SWARM_AGENTS, type SwarmThought } from "@/lib/swarm-agents";
+import { findingWord } from "@/app/(portal)/run-status";
 import { useFormat, useT } from "@/i18n/client";
 
 const POLL_MS = 3_500;
@@ -51,6 +52,7 @@ export function SwarmThinking({
 }) {
   const router = useRouter();
   const t = useT("portal.swarm");
+  const root = useT();
   const f = useFormat();
   const [thoughts, setThoughts] = useState(initialThoughts);
   const [total, setTotal] = useState(initialTotal);
@@ -225,13 +227,13 @@ export function SwarmThinking({
                             {thought.detail.objective ? (
                               <p>
                                 <span className="font-semibold text-slate-700">{t("goal")}: </span>
-                                {thought.detail.objective}
+                                {goalText(thought.agent, thought.detail.objective, t)}
                               </p>
                             ) : null}
                             {thought.detail.angle ? (
                               <p>
                                 <span className="font-semibold text-slate-700">{t("angle")}: </span>
-                                {thought.detail.angle}
+                                {t("newAngle")}
                               </p>
                             ) : null}
                             {thought.detail.tested !== undefined ? (
@@ -245,7 +247,7 @@ export function SwarmThinking({
                                 {thought.detail.findings.map((finding) => (
                                   <li key={`${thought.id}-${finding.title}`} className="flex gap-2">
                                     <span className={`shrink-0 font-semibold uppercase tracking-[0.04em] ${severityTone(finding.severity)}`}>
-                                      {finding.severity || "info"}
+                                      {findingWord(root, "severity", finding.severity || "info")}
                                     </span>
                                     <span className="break-words">{finding.title}</span>
                                   </li>

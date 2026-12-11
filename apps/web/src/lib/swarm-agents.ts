@@ -236,6 +236,16 @@ export function noteText(
   return note.text;
 }
 
+/**
+ * What an agent sets out to do, as the customer reads it (portal.swarm). The worker sends the first line of the
+ * agent's own instruction, in English: only an agent the site does not know is shown with that line.
+ */
+export function goalText(agent: string, objective: string, t: (key: string) => string): string {
+  const key = `goals.${getSwarmAgent(agent).id}`;
+  const goal = t(key);
+  return goal.endsWith(key) ? objective : goal;
+}
+
 export const MAX_THOUGHT_CHARS = 2_000;
 export const MAX_TAG_CHARS = 24;
 
