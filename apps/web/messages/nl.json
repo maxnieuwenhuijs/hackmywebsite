@@ -1002,7 +1002,7 @@
         "priceRetest": "niets gereserveerd",
         "priceHeld": "gereserveerd zolang de test openstaat",
         "priceReleased": "reservering vrijgegeven",
-        "charged": "Afgeschreven",
+        "charged": "Budget gebruikt",
         "chargedRetest": "voor deze test wordt niets afgeschreven",
         "chargedNothing": "nog niets",
         "chargedSoFar": "tot nu toe gebruikt",

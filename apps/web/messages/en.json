@@ -1002,7 +1002,7 @@
         "priceRetest": "nothing held",
         "priceHeld": "held while the run is open",
         "priceReleased": "hold released",
-        "charged": "Charged",
+        "charged": "Budget used",
         "chargedRetest": "nothing is charged for this run",
         "chargedNothing": "nothing yet",
         "chargedSoFar": "used so far",
