@@ -28,9 +28,9 @@ The 66 questions of the first audit are all in here, together with the questions
 ## 1. Account and sign-in
 
 ### A1. I made a typo in my email address when I signed up. Where did the link go?
-The link goes to the address as typed, so whoever owns that mailbox receives it. Asking for a link creates no account; one only appears when somebody opens that mail and presses "Sign in", or types the code from it. The page shows the typed address back: "A sign-in link is on its way to <address>, if that address can receive our mail." with "Not your address? Enter the right one below." The address is kept for 30 minutes in a cookie of the sign-in page only, never in the address bar. Ask again with the right address.
+The link goes to the address as typed, so whoever owns that mailbox receives it. Asking for a link creates no account; one only appears when somebody opens that mail and presses "Sign in", or types the code from it. The next screen shows the typed address back: "Sign-in link on its way to <address>". Is it wrong, then "Back" leads to the screen before, where the address still stands and can be corrected. The address is kept for 30 minutes in a cookie of the sign-in page only, never in the address bar.
 
-Proof: `src/app/login/page.tsx` > `LoginPage`, `loginAction`. Test: `tests/api/mail-signin.test.mjs` > "a new customer signs in with the link from the mail and gets a complete account" (asserts that a request alone creates no account). Showing the address: no test.
+Proof: `src/app/login/page.tsx` > `LoginPage`, `loginAction`. Test: `tests/api/mail-signin.test.mjs` > "a new customer signs in with the link from the mail and gets a complete account" (asserts that a request alone creates no account). Showing the address: `tests/e2e/mail-signin.spec.mjs` > "the login page mails a link and says how long it lasts"; going back to it: "the code from the mail signs in on the login page, without opening the link".
 
 Status: works.
 
@@ -70,7 +70,7 @@ Proof: `src/auth.ts` > `deliverSignInLink`; `src/app/login/confirm/page.tsx` > `
 Status: works.
 
 ### A7. The sign-in mail does not arrive. What can I do, and what can staff see?
-The page says the link is on its way to the typed address, and "Nothing after a few minutes? Look in the spam folder. One address gets at most 3 links per 15 minutes and 10 per day: a request above that is dropped without a message." The subject is "Your sign-in link for hackmywebsite.ai". A sign-in mail gets one try and is not sent again by itself, so the customer asks again. Staff find each sign-in mail on the Email page by searching the recipient, with its state (Sent, Failed, Bounced or reported) and the provider's error; "Sent" means the provider accepted it, not that it reached the inbox. Staff cannot resend a link, but they can reset the limit of the address (A9).
+The page says the link is on its way to the typed address, with "Nothing yet? Check your spam folder" and a button "Send a new code", which mails a new link and a new code. Under it stands "At most 3 links per 15 minutes, 10 per day": a request above that is dropped without a message. The subject is "Your sign-in link for hackmywebsite.ai". A sign-in mail gets one try and is not sent again by itself, so the customer asks again. Staff find each sign-in mail on the Email page by searching the recipient, with its state (Sent, Failed, Bounced or reported) and the provider's error; "Sent" means the provider accepted it, not that it reached the inbox. Staff cannot resend a link, but they can reset the limit of the address (A9).
 
 Proof: `src/app/login/page.tsx` > `LoginPage`; `src/lib/email-sender.ts` > `sendSignInEmail`; `src/app/admin/email/page.tsx` > `AdminEmailPage`. Test: `tests/api/mail-admin.test.mjs` > "the console shows why a mail did not leave, never what was in it" and "the console finds mail and suppressed addresses by recipient".
 

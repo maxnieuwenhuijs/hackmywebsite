@@ -1562,11 +1562,12 @@
       "anon": "Innloggingslenke på vei til adressen du skrev inn",
       "expiry": "Virker én gang, gyldig i {minutes} minutter",
       "spam": "Ingenting ennå? Se i søppelpostmappen",
-      "wrong": "Feil adresse? Skriv den inn på nytt nedenfor",
       "limit": "Høyst {limit} lenker per {minutes} minutter, {daily} per dag"
     },
     "code": {
       "label": "Eller skriv inn koden fra e-posten",
+      "again": "Send en ny kode",
+      "sentAgain": "Ny kode er sendt",
       "have": "Jeg har en kode"
     },
     "signedOut": {

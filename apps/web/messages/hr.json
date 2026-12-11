@@ -1562,11 +1562,12 @@
       "anon": "Poveznica za prijavu na putu je prema unesenoj adresi",
       "expiry": "Radi jednom, vrijedi {minutes} minuta",
       "spam": "Još ništa? Pogledajte neželjenu poštu",
-      "wrong": "Pogrešna adresa? Unesite je ponovno u nastavku",
       "limit": "Najviše {limit} poveznica u {minutes} minuta, {daily} dnevno"
     },
     "code": {
       "label": "Ili unesite kod iz poruke",
+      "again": "Pošalji novi kod",
+      "sentAgain": "Novi kod je poslan",
       "have": "Imam kod"
     },
     "signedOut": {

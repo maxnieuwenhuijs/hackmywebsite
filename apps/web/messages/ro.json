@@ -1562,11 +1562,12 @@
       "anon": "Link de autentificare în drum spre adresa introdusă",
       "expiry": "Funcționează o dată, valabil {minutes} minute",
       "spam": "Încă nimic? Uitați-vă în dosarul de spam",
-      "wrong": "Adresă greșită? Introduceți-o din nou mai jos",
       "limit": "Cel mult {limit} linkuri la {minutes} minute, {daily} pe zi"
     },
     "code": {
       "label": "Sau introduceți codul din e-mail",
+      "again": "Trimiteți un cod nou",
+      "sentAgain": "Codul nou a fost trimis",
       "have": "Am un cod"
     },
     "signedOut": {

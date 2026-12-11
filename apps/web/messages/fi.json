@@ -1562,11 +1562,12 @@
       "anon": "Kirjautumislinkki on matkalla antamaasi osoitteeseen",
       "expiry": "Toimii kerran, voimassa {minutes} minuuttia",
       "spam": "Eikö vielä mitään? Katso roskapostikansio",
-      "wrong": "Väärä osoite? Anna se uudelleen alla",
       "limit": "Enintään {limit} linkkiä {minutes} minuutissa, {daily} päivässä"
     },
     "code": {
       "label": "Tai anna viestissä oleva koodi",
+      "again": "Lähetä uusi koodi",
+      "sentAgain": "Uusi koodi lähetetty",
       "have": "Minulla on koodi"
     },
     "signedOut": {

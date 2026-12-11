@@ -1562,11 +1562,12 @@
       "anon": "A bejelentkezési link úton van a megadott címre",
       "expiry": "Egyszer használható, {minutes} percig érvényes",
       "spam": "Még semmi? Nézze meg a levélszemét mappát",
-      "wrong": "Rossz cím? Adja meg újra alább",
       "limit": "Legfeljebb {limit} link {minutes} percenként, napi {daily}"
     },
     "code": {
       "label": "Vagy írja be a levélben kapott kódot",
+      "again": "Új kód küldése",
+      "sentAgain": "Új kód elküldve",
       "have": "Van kódom"
     },
     "signedOut": {

@@ -1562,11 +1562,12 @@
       "anon": "Ligação de início de sessão a caminho do endereço indicado",
       "expiry": "Funciona uma vez, válida durante {minutes} minutos",
       "spam": "Ainda nada? Veja na pasta de spam",
-      "wrong": "Endereço errado? Introduza-o de novo abaixo",
       "limit": "No máximo {limit} ligações por {minutes} minutos, {daily} por dia"
     },
     "code": {
       "label": "Ou introduza o código do e-mail",
+      "again": "Enviar um novo código",
+      "sentAgain": "Novo código enviado",
       "have": "Tenho um código"
     },
     "signedOut": {

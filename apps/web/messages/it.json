@@ -1562,11 +1562,12 @@
       "anon": "Link di accesso in arrivo all’indirizzo inserito",
       "expiry": "Funziona una volta, valido {minutes} minuti",
       "spam": "Ancora nulla? Controlla la cartella spam",
-      "wrong": "Indirizzo sbagliato? Inseriscilo di nuovo qui sotto",
       "limit": "Al massimo {limit} link ogni {minutes} minuti, {daily} al giorno"
     },
     "code": {
       "label": "Oppure inserisci il codice dell’email",
+      "again": "Invia un nuovo codice",
+      "sentAgain": "Nuovo codice inviato",
       "have": "Ho un codice"
     },
     "signedOut": {

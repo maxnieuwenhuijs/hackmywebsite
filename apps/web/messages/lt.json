@@ -1562,11 +1562,12 @@
       "anon": "Prisijungimo nuoroda siunčiama įvestu adresu",
       "expiry": "Veikia vieną kartą, galioja {minutes} min.",
       "spam": "Dar nieko? Pažiūrėkite šlamšto aplanke",
-      "wrong": "Neteisingas adresas? Įveskite jį iš naujo žemiau",
       "limit": "Nuorodų riba: {limit} per {minutes} min., {daily} per dieną"
     },
     "code": {
       "label": "Arba įveskite kodą iš laiško",
+      "again": "Siųsti naują kodą",
+      "sentAgain": "Naujas kodas išsiųstas",
       "have": "Turiu kodą"
     },
     "signedOut": {

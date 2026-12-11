@@ -1562,11 +1562,12 @@
       "anon": "Anmeldelink unterwegs an die eingegebene Adresse",
       "expiry": "Einmal nutzbar, {minutes} Minuten gültig",
       "spam": "Noch nichts da? Sehen Sie im Spam-Ordner nach",
-      "wrong": "Falsche Adresse? Geben Sie sie unten neu ein",
       "limit": "Höchstens {limit} Links pro {minutes} Minuten, {daily} pro Tag"
     },
     "code": {
       "label": "Oder geben Sie den Code aus der E-Mail ein",
+      "again": "Neuen Code senden",
+      "sentAgain": "Neuer Code gesendet",
       "have": "Ich habe einen Code"
     },
     "signedOut": {

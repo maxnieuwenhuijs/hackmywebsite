@@ -1562,11 +1562,12 @@
       "anon": "Prihlasovací odkaz je na ceste na zadanú adresu",
       "expiry": "Funguje raz, platí {minutes} minút",
       "spam": "Stále nič? Pozrite sa do spamu",
-      "wrong": "Nesprávna adresa? Zadajte ju nižšie znova",
       "limit": "Limit odkazov: {limit} za {minutes} minút, {daily} za deň"
     },
     "code": {
       "label": "Alebo zadajte kód z e-mailu",
+      "again": "Poslať nový kód",
+      "sentAgain": "Nový kód odoslaný",
       "have": "Mám kód"
     },
     "signedOut": {

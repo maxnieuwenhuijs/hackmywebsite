@@ -1562,11 +1562,12 @@
       "anon": "Lien de connexion en route vers l’adresse saisie",
       "expiry": "Utilisable une fois, valable {minutes} minutes",
       "spam": "Toujours rien ? Regardez dans vos spams",
-      "wrong": "Mauvaise adresse ? Saisissez-la à nouveau ci-dessous",
       "limit": "Au maximum {limit} liens par {minutes} minutes, {daily} par jour"
     },
     "code": {
       "label": "Ou saisissez le code reçu par e-mail",
+      "again": "Envoyer un nouveau code",
+      "sentAgain": "Nouveau code envoyé",
       "have": "J’ai un code"
     },
     "signedOut": {

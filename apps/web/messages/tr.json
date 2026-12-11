@@ -1562,11 +1562,12 @@
       "anon": "Giriş bağlantısı girdiğiniz adrese gönderiliyor",
       "expiry": "Bir kez çalışır, {minutes} dakika geçerlidir",
       "spam": "Hâlâ yok mu? İstenmeyen klasörüne bakın",
-      "wrong": "Adres yanlış mı? Aşağıya yeniden girin",
       "limit": "{minutes} dakikada en fazla {limit} bağlantı, günde {daily}"
     },
     "code": {
       "label": "Ya da e-postadaki kodu girin",
+      "again": "Yeni kod gönder",
+      "sentAgain": "Yeni kod gönderildi",
       "have": "Kodum var"
     },
     "signedOut": {

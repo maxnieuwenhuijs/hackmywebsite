@@ -1,13 +1,14 @@
 "use client";
 
-// One screen per step, for the pages where a customer does a few things in a row: a new test, the report key and
-// the proof of a domain. A step is one question, very little text and one big button.
+// One screen per step, for the pages where a customer does a few things in a row: a new test, the report key,
+// the proof of a domain and signing in. A step is one question, very little text and one big button.
 //
-// Two ways to use it:
+// Three ways to use it:
 //   StepFlow    every step is on the page and one is in view. Next and Back change the screen at once, without
 //               asking the server. The step is in the address (?step=2), so the browser's own back button and a
 //               reload work, and so are the choices named in `remember`, so they survive a reload as well.
 //   StepScreen  one step that is a page of its own (the next step is another address). Same look, same behaviour.
+//   StepCard    the same, in a card on a page with a look of its own: signing in.
 //
 // Steps are presentation only. A server action checks everything again, whatever step it was sent from.
 
@@ -35,10 +36,14 @@ let goingBack = false;
 const FROM_NEXT = "[--step-from:1.75rem] rtl:[--step-from:-1.75rem]";
 const FROM_BACK = "[--step-from:-1.75rem] rtl:[--step-from:1.75rem]";
 
+const flowOf = (screen: string) => screen.split(":")[0];
+
 /** How a screen comes in. The same screen again, after a refused answer for example, does not move. */
 function entrance(screen: string, order: number) {
   if (!previous || previous.screen === screen) return "";
-  return `animate-step-in motion-reduce:animate-none ${goingBack || order < previous.order ? FROM_BACK : FROM_NEXT}`;
+  // An earlier step is the way back in the same flow only: the first step of a new flow is not.
+  const back = goingBack || (order < previous.order && flowOf(screen) === flowOf(previous.screen));
+  return `animate-step-in motion-reduce:animate-none ${back ? FROM_BACK : FROM_NEXT}`;
 }
 
 /** Brings a screen to the visitor: it moves in, its top is in view and its heading has the focus. */
@@ -314,6 +319,47 @@ export function StepScreen({
           {children}
         </div>
       </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------ one step, one card
+
+/**
+ * One step in a card, on a page that is no portal page. The step moves in; what stands above and below it in the
+ * card is the same on every step, and stays where it is.
+ */
+export function StepCard({
+  flow,
+  id,
+  step,
+  top,
+  bottom,
+  className = "",
+  children,
+}: {
+  /** The name of the flow, for the tests. */
+  flow: string;
+  /** The name of this step: another name is another screen, which moves in. */
+  id: string;
+  step: number;
+  top: React.ReactNode;
+  bottom: React.ReactNode;
+  /** A height that fits every step keeps the card from jumping. */
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const { frame, motion } = useArrival(`${flow}:${id}`, step);
+  return (
+    <div ref={frame} className={`flex flex-col rounded-[2px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8 ${className}`} data-steps={flow}>
+      <div>{top}</div>
+      {/* A step that moves in is cut off at the edge of the card. */}
+      <div className="-mx-6 overflow-x-clip px-6 sm:-mx-8 sm:px-8">
+        <div key={id} data-step-screen={id} className={motion}>
+          {children}
+        </div>
+      </div>
+      <div className="mt-auto">{bottom}</div>
     </div>
   );
 }

@@ -1562,11 +1562,12 @@
       "anon": "Inloglink onderweg naar het adres dat je invulde",
       "expiry": "Werkt één keer, {minutes} minuten geldig",
       "spam": "Niets binnen? Kijk in je spam",
-      "wrong": "Verkeerd adres? Vul het hieronder opnieuw in",
       "limit": "Maximaal {limit} links per {minutes} minuten, {daily} per dag"
     },
     "code": {
       "label": "Of typ de code uit de mail",
+      "again": "Nieuwe code versturen",
+      "sentAgain": "Nieuwe code verstuurd",
       "have": "Ik heb een code"
     },
     "signedOut": {
