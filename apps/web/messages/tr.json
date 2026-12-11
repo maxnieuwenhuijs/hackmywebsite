@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Tarayıcı bir hata bildirdi: {message}",
         "budget": "Bütçe doldu. Tarayıcı testi durdurur ve raporu şimdiye kadar gözlemlediklerinden yazar.",
-        "stalled": "Tarama takıldı. Takılan adım durduruldu."
+        "stalled": "Tarama takıldı. Takılan adım durduruldu.",
+        "started": "{host} taraması {budget} bütçeyle başladı. Ajanlar başladıklarında ve bitirdiklerinde haber verir.",
+        "agentStarted": "Başladı.",
+        "agentRound": "{round}. turda başladı.",
+        "agentFinished": "Bitti. Adım: {steps}. Bulgu: {findings}.",
+        "agentStopped": "Durduruldu. Adım: {steps}. Bulgu: {findings}.",
+        "overseer": "Bulgular kontrol edildi. Kanıtlanan: {proven}. Kısmen kanıtlanan: {partial}. Reddedilen: {rejected}."
       },
       "roles": {
         "mapper": "Yüzey haritalama",

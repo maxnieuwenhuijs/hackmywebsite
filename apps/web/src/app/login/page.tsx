@@ -303,7 +303,7 @@ export default async function LoginPage({
           type="email"
           required
           autoComplete="email"
-          placeholder="you@company.com"
+          placeholder={tAll("portal.account.newAddressPlaceholder")}
           defaultValue={dev ? "admin@hackmywebsite.test" : (typed ?? "")}
           className="mt-2 w-full rounded-[2px] border border-slate-300 px-3 py-3 text-sm outline-none transition focus:border-blue-700"
         />

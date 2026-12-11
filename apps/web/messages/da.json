@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Scanneren meldte en fejl: {message}",
         "budget": "Budgettet er nået. Scanneren holder op med at teste og skriver rapporten ud fra det, den allerede har set.",
-        "stalled": "Scanningen gik i stå. Det fastlåste trin blev stoppet."
+        "stalled": "Scanningen gik i stå. Det fastlåste trin blev stoppet.",
+        "started": "Scanningen af {host} er startet med et budget på {budget}. Agenterne melder sig, når de går i gang, og når de er færdige.",
+        "agentStarted": "Startet.",
+        "agentRound": "Startet i runde {round}.",
+        "agentFinished": "Færdig. Trin: {steps}. Fund: {findings}.",
+        "agentStopped": "Stoppet. Trin: {steps}. Fund: {findings}.",
+        "overseer": "Fundene er kontrolleret. Bevist: {proven}. Delvist bevist: {partial}. Afvist: {rejected}."
       },
       "roles": {
         "mapper": "Kortlægning af overfladen",

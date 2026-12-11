@@ -188,18 +188,38 @@ export type SwarmThought = {
 
 /**
  * What the runner itself says in the feed, in fixed English sentences (worker/scan-adapter.mjs), and where each is
- * translated (portal.swarm). Every other note is the scanner's own words.
+ * translated (portal.swarm). The name of the agent stands next to a note already, so no translation repeats it.
  */
-const RUNNER_NOTES = [
-  ["Budget reached. The scanner stops probing and writes its report from what it already observed.", "scanner.budget"],
-  ["The scan stalled, so the runner killed the stuck call.", "scanner.stalled"],
-  ["The scanner reported an error: ", "scanner.error"],
+const RUNNER_NOTES: [says: RegExp, key: string][] = [
+  [/^Budget reached\. The scanner stops probing/, "scanner.budget"],
+  [/^The scan stalled, so the runner killed the stuck call\.$/, "scanner.stalled"],
+  [/^The scanner reported an error: (?<message>[^]*)$/, "scanner.error"],
+  [/^The scan of (?<host>\S+) started with a budget of (?<budget>\$[\d.]+)\. /, "scanner.started"],
+  [/ started(?: \(retry \d+, new angle\))?\.$/, "scanner.agentStarted"],
+  [/ started in round (?<round>\d+)(?: \(retry \d+, new angle\))?\.$/, "scanner.agentRound"],
+  // What follows the findings is why the agent ended. These two mean it did its work; any other cut it short.
+  [/ finished after (?<steps>\d+) steps?: (?<findings>no|\d+) findings?\.(?: terminated without findings\b.*| terminated: did not meet\b.*)?$/, "scanner.agentFinished"],
+  [/ finished after (?<steps>\d+) steps?: (?<findings>no|\d+) findings?\. [^]+$/, "scanner.agentStopped"],
+  [/^The Overseer\b.* judged \d+ claims?: (?<proven>\d+) proven, (?<partial>\d+) partial, (?<rejected>\d+) rejected\.$/, "scanner.overseer"],
 ];
 
-/** A note as the customer reads it. `t` translates portal.swarm. */
-export function noteText(text: string, t: (key: string, values?: Record<string, string>) => string): string {
-  const known = RUNNER_NOTES.find(([sentence]) => text.startsWith(sentence));
-  return known ? t(known[1], { message: text.slice(known[0].length) }) : text;
+/**
+ * A note as the customer reads it. `t` translates portal.swarm. The scanner's own words carry the tag "scan" and
+ * are shown as they are, also when they look like a sentence of the runner.
+ */
+export function noteText(
+  note: { text: string; tag: string | null },
+  t: (key: string, values?: Record<string, string>) => string,
+): string {
+  if (note.tag === "scan") return note.text;
+  for (const [says, key] of RUNNER_NOTES) {
+    const found = says.exec(note.text);
+    if (!found) continue;
+    const values = { ...found.groups };
+    if (values.findings === "no") values.findings = "0";
+    return t(key, values);
+  }
+  return note.text;
 }
 
 export const MAX_THOUGHT_CHARS = 2_000;

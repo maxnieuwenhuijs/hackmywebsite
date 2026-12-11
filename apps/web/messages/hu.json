@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "A szkenner hibát jelzett: {message}",
         "budget": "A keret elfogyott. A szkenner befejezi a tesztelést, és az eddig megfigyeltekből írja meg a jelentést.",
-        "stalled": "A szkennelés elakadt. Az elakadt lépést leállítottuk."
+        "stalled": "A szkennelés elakadt. Az elakadt lépést leállítottuk.",
+        "started": "A(z) {host} szkennelése {budget} kerettel elindult. Az ügynökök jelentkeznek, amikor elkezdik és amikor befejezik.",
+        "agentStarted": "Elindult.",
+        "agentRound": "Elindult a(z) {round}. körben.",
+        "agentFinished": "Kész. Lépések: {steps}. Megállapítások: {findings}.",
+        "agentStopped": "Leállt. Lépések: {steps}. Megállapítások: {findings}.",
+        "overseer": "Megállapítások ellenőrizve. Bizonyított: {proven}. Részben bizonyított: {partial}. Elutasított: {rejected}."
       },
       "roles": {
         "mapper": "Felület feltérképezése",

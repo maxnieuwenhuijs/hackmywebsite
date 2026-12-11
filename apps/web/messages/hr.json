@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Skener je prijavio pogrešku: {message}",
         "budget": "Proračun je iskorišten. Skener prestaje testirati i piše izvještaj iz onoga što je već opazio.",
-        "stalled": "Pregled je zapeo. Zapeli korak je zaustavljen."
+        "stalled": "Pregled je zapeo. Zapeli korak je zaustavljen.",
+        "started": "Pregled za {host} započeo je s proračunom od {budget}. Agenti se javljaju kad počnu i kad završe.",
+        "agentStarted": "Započeto.",
+        "agentRound": "Započeto u krugu {round}.",
+        "agentFinished": "Gotovo. Koraci: {steps}. Nalazi: {findings}.",
+        "agentStopped": "Zaustavljeno. Koraci: {steps}. Nalazi: {findings}.",
+        "overseer": "Nalazi su provjereni. Dokazano: {proven}. Djelomično dokazano: {partial}. Odbijeno: {rejected}."
       },
       "roles": {
         "mapper": "Mapiranje površine",

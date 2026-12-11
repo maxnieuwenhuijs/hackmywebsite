@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "El escáner informó de un error: {message}",
         "budget": "Presupuesto alcanzado. El escáner deja de probar y escribe el informe con lo que ya ha observado.",
-        "stalled": "El análisis se atascó. Se detuvo el paso bloqueado."
+        "stalled": "El análisis se atascó. Se detuvo el paso bloqueado.",
+        "started": "El análisis de {host} ha empezado con un presupuesto de {budget}. Los agentes avisan cuando empiezan y cuando terminan.",
+        "agentStarted": "Iniciado.",
+        "agentRound": "Iniciado en la ronda {round}.",
+        "agentFinished": "Terminado. Pasos: {steps}. Hallazgos: {findings}.",
+        "agentStopped": "Detenido. Pasos: {steps}. Hallazgos: {findings}.",
+        "overseer": "Hallazgos comprobados. Probados: {proven}. Probados en parte: {partial}. Rechazados: {rejected}."
       },
       "roles": {
         "mapper": "Mapeo de superficie",

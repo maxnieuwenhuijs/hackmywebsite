@@ -48,14 +48,55 @@ test("markup in a note stays text", () => {
 test("what the runner itself says is shown in the customer's language, and the scanner's own words as they are", () => {
   const texts = JSON.parse(fs.readFileSync(new URL("../../messages/en.json", import.meta.url), "utf8")).portal.swarm.scanner;
   const runner = fs.readFileSync(new URL("../../../../worker/scan-adapter.mjs", import.meta.url), "utf8");
-  const t = (key, values) => `${key} ${values.message}`;
+  const t = (key, values) => [key, ...Object.values(values)].join(" ");
   for (const key of ["budget", "stalled"]) {
     assert.ok(runner.includes(`queueThought('${texts[key]}'`), `the runner says: ${texts[key]}`);
-    assert.equal(noteText(texts[key], t), `scanner.${key} `);
+    assert.equal(noteText({ text: texts[key], tag: "warning" }, t), `scanner.${key}`);
   }
   assert.ok(runner.includes(`queueThought(\`${texts.error.replace("{message}", "${")}`));
-  assert.equal(noteText(texts.error.replace("{message}", "connection reset"), t), "scanner.error connection reset");
-  assert.equal(noteText("Mapping the API surface.", t), "Mapping the API surface.");
+  assert.equal(noteText({ text: texts.error.replace("{message}", "connection reset"), tag: "warning" }, t), "scanner.error connection reset");
+  assert.equal(noteText({ text: "Mapping the API surface.", tag: "scan" }, t), "Mapping the API surface.");
+});
+
+test("what the agents report is shown in the customer's language", () => {
+  const texts = JSON.parse(fs.readFileSync(new URL("../../messages/en.json", import.meta.url), "utf8")).portal.swarm.scanner;
+  const t = (key, values = {}) =>
+    texts[key.replace("scanner.", "")].replace(/\{(\w+)\}/g, (_, name) => {
+      assert.ok(values[name] !== undefined, `${key} has no value for ${name}`);
+      return values[name];
+    });
+  // The sentences are taken from the runner itself: when it words one differently, this test says so.
+  const runner = fs.readFileSync(new URL("../../../../worker/scan-adapter.mjs", import.meta.url), "utf8");
+  const said = [...runner.matchAll(/queueThought\(\s*(`(?:[^`\\$]|\$(?!\{)|\$\{(?:[^`{}]|`[^`]*`|\{[^{}]*\})*\})*`)/g)].map((m) => m[1]);
+  const say = (start, names) => {
+    const sentence = said.find((text) => text.includes(start));
+    assert.ok(sentence, `the runner has no sentence with "${start}"`);
+    return new Function(...Object.keys(names), `return ${sentence}`)(...Object.values(names));
+  };
+  const lane = { title: "Access-control breaker", round: 1, retry: 0, steps: 12, what: "no findings", error: "" };
+  const gate = { pass: "final", total: 4, proven: 2, partial: 1, rejected: 1 };
+  const shown = (start, names, tag) => noteText({ text: say(start, names), tag }, t);
+
+  const scan = { URL, url: "https://example.com/", budgetUsd: 25 };
+  assert.equal(shown("The scan of", scan, "start"), "The scan of example.com started with a budget of $25.00. The agents report in as they start and when they finish.");
+  assert.equal(shown(" started", lane, "agent"), "Started.");
+  assert.equal(shown(" started", { ...lane, retry: 2 }, "agent"), "Started.");
+  assert.equal(shown(" started", { ...lane, round: 3 }, "agent"), "Started in round 3.");
+  assert.equal(shown(" started", { ...lane, round: 3, retry: 1 }, "agent"), "Started in round 3.");
+  assert.equal(shown(" finished after", lane, "agent"), "Finished. Steps: 12. Findings: 0.");
+  assert.equal(shown(" finished after", { ...lane, steps: 1, what: "1 finding" }, "finding"), "Finished. Steps: 1. Findings: 1.");
+  for (const error of ["terminated without findings - area may be clean", "terminated: did not meet its success test"]) {
+    assert.equal(shown(" finished after", { ...lane, what: "3 findings", error: ` ${error}.` }, "finding"), "Finished. Steps: 12. Findings: 3.");
+  }
+  for (const error of ["stalled - killed", "budget slice exhausted", "terminated: no report produced"]) {
+    assert.equal(shown(" finished after", { ...lane, error: ` ${error}.` }, "agent"), "Stopped. Steps: 12. Findings: 0.");
+  }
+  assert.equal(shown("The Overseer", gate, "warning"), "Findings checked. Proven: 2. Partly proven: 1. Rejected: 1.");
+  assert.equal(shown("The Overseer", { ...gate, pass: "", total: 1 }, "overseer"), "Findings checked. Proven: 2. Partly proven: 1. Rejected: 1.");
+
+  // The scanner's own words stay the scanner's, whatever they look like.
+  assert.equal(noteText({ text: "The upload test started.", tag: "scan" }, t), "The upload test started.");
+  assert.equal(noteText({ text: "The admin route checks the role claim in the request body.", tag: "warning" }, t), "The admin route checks the role claim in the request body.");
 });
 
 test("a note from an agent the page does not know is not credited to another agent", () => {

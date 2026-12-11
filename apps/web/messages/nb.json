@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Skanneren meldte en feil: {message}",
         "budget": "Budsjettet er nådd. Skanneren slutter å teste og skriver rapporten ut fra det den allerede har sett.",
-        "stalled": "Skanningen stoppet opp. Trinnet som hang, ble avsluttet."
+        "stalled": "Skanningen stoppet opp. Trinnet som hang, ble avsluttet.",
+        "started": "Skanningen av {host} startet med et budsjett på {budget}. Agentene melder fra når de starter, og når de er ferdige.",
+        "agentStarted": "Startet.",
+        "agentRound": "Startet i runde {round}.",
+        "agentFinished": "Ferdig. Trinn: {steps}. Funn: {findings}.",
+        "agentStopped": "Stoppet. Trinn: {steps}. Funn: {findings}.",
+        "overseer": "Funnene er kontrollert. Bevist: {proven}. Delvis bevist: {partial}. Avvist: {rejected}."
       },
       "roles": {
         "mapper": "Kartlegging av angrepsflate",

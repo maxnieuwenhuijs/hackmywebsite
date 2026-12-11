@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "The scanner reported an error: {message}",
         "budget": "Budget reached. The scanner stops probing and writes its report from what it already observed.",
-        "stalled": "The scan stalled, so the runner killed the stuck call."
+        "stalled": "The scan stalled, so the runner killed the stuck call.",
+        "started": "The scan of {host} started with a budget of {budget}. The agents report in as they start and when they finish.",
+        "agentStarted": "Started.",
+        "agentRound": "Started in round {round}.",
+        "agentFinished": "Finished. Steps: {steps}. Findings: {findings}.",
+        "agentStopped": "Stopped. Steps: {steps}. Findings: {findings}.",
+        "overseer": "Findings checked. Proven: {proven}. Partly proven: {partial}. Rejected: {rejected}."
       },
       "roles": {
         "mapper": "Surface mapping",

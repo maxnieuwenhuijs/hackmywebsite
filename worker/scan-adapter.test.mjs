@@ -229,11 +229,14 @@ test('bus events become progress: cost, live findings, coverage and phase', asyn
 
   h.bus.emit(RUN_ID, { type: 'text', state: costState, text: '  Mapping the API surface.  ' });
   h.bus.emit(RUN_ID, { type: 'debrief', state: costState });
-  await waitFor(() => h.calls.reports.length >= 3 && h.calls.notes.length >= 2, 'the reporting phase');
+  await waitFor(() => h.calls.reports.length >= 3 && h.calls.notes.length >= 3, 'the reporting phase');
   assert.equal(h.calls.reports[2].phase, 'reporting');
-  assert.deepEqual(h.calls.notes[0], { agent: 'scan', text: 'Mapping the API surface.', important: false, tag: 'scan' });
-  assert.equal(h.calls.notes[1].important, true);
-  assert.equal(h.calls.notes[1].tag, 'budget');
+  const [start, words, budget] = h.calls.notes;
+  assert.equal(start.tag, 'start');
+  assert.match(start.text, /^The scan of example\.com started with a budget of \$/);
+  assert.deepEqual(words, { agent: 'scan', text: 'Mapping the API surface.', important: false, tag: 'scan' });
+  assert.equal(budget.important, true);
+  assert.equal(budget.tag, 'budget');
 
   const result = await finish(h);
   assert.equal(result.status, 'COMPLETE');

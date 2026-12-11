@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Der Scanner hat einen Fehler gemeldet: {message}",
         "budget": "Budget erreicht. Der Scanner testet nicht weiter und schreibt den Bericht aus dem, was er bereits beobachtet hat.",
-        "stalled": "Der Scan blieb hängen. Der hängende Schritt wurde beendet."
+        "stalled": "Der Scan blieb hängen. Der hängende Schritt wurde beendet.",
+        "started": "Der Scan von {host} wurde mit einem Budget von {budget} gestartet. Die Agenten melden sich, wenn sie beginnen und wenn sie fertig sind.",
+        "agentStarted": "Gestartet.",
+        "agentRound": "Gestartet in Runde {round}.",
+        "agentFinished": "Fertig. Schritte: {steps}. Befunde: {findings}.",
+        "agentStopped": "Gestoppt. Schritte: {steps}. Befunde: {findings}.",
+        "overseer": "Befunde geprüft. Bewiesen: {proven}. Teilweise bewiesen: {partial}. Verworfen: {rejected}."
       },
       "roles": {
         "mapper": "Erfassung der Angriffsfläche",

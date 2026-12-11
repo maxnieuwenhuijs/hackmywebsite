@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Skener nahlásil chybu: {message}",
         "budget": "Rozpočet je vyčerpán. Skener přestává testovat a píše zprávu z toho, co už zjistil.",
-        "stalled": "Sken se zasekl. Zaseknutý krok byl ukončen."
+        "stalled": "Sken se zasekl. Zaseknutý krok byl ukončen.",
+        "started": "Sken {host} začal s rozpočtem {budget}. Agenti se hlásí, když začnou a když skončí.",
+        "agentStarted": "Zahájeno.",
+        "agentRound": "Zahájeno v kole {round}.",
+        "agentFinished": "Hotovo. Kroky: {steps}. Nálezy: {findings}.",
+        "agentStopped": "Zastaveno. Kroky: {steps}. Nálezy: {findings}.",
+        "overseer": "Nálezy zkontrolovány. Prokázané: {proven}. Částečně prokázané: {partial}. Zamítnuté: {rejected}."
       },
       "roles": {
         "mapper": "Mapování povrchu",

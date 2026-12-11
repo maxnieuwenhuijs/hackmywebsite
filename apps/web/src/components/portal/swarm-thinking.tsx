@@ -205,7 +205,7 @@ export function SwarmThinking({
                           thought.important ? "font-medium text-red-800 underline decoration-red-400 underline-offset-4" : "text-slate-700"
                         }`}
                       >
-                        {noteText(thought.text, t)}
+                        {noteText(thought, t)}
                       </p>
                     </div>
                   </article>
@@ -233,7 +233,7 @@ export function SwarmThinking({
                   latest.important ? "text-red-800 underline decoration-red-400 underline-offset-2" : "text-slate-600"
                 }`}
               >
-                {noteText(latest.text, t)}
+                {noteText(latest, t)}
               </span>
             </>
           ) : (

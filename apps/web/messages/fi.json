@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Skanneri ilmoitti virheestä: {message}",
         "budget": "Budjetti on käytetty. Skanneri lopettaa testaamisen ja kirjoittaa raportin jo havaitun perusteella.",
-        "stalled": "Skannaus jumiutui. Jumiutunut vaihe keskeytettiin."
+        "stalled": "Skannaus jumiutui. Jumiutunut vaihe keskeytettiin.",
+        "started": "Kohteen {host} skannaus alkoi budjetilla {budget}. Agentit ilmoittavat, kun ne aloittavat ja kun ne ovat valmiita.",
+        "agentStarted": "Aloitettu.",
+        "agentRound": "Aloitettu kierroksella {round}.",
+        "agentFinished": "Valmis. Vaiheita: {steps}. Havaintoja: {findings}.",
+        "agentStopped": "Keskeytetty. Vaiheita: {steps}. Havaintoja: {findings}.",
+        "overseer": "Havainnot tarkistettu. Todistettu: {proven}. Osittain todistettu: {partial}. Hylätty: {rejected}."
       },
       "roles": {
         "mapper": "Pinnan kartoitus",

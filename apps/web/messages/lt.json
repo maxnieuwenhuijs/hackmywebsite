@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Skeneris pranešė apie klaidą: {message}",
         "budget": "Biudžetas išnaudotas. Skeneris nustoja testuoti ir rašo ataskaitą iš to, ką jau pastebėjo.",
-        "stalled": "Skenavimas užstrigo. Užstrigęs žingsnis sustabdytas."
+        "stalled": "Skenavimas užstrigo. Užstrigęs žingsnis sustabdytas.",
+        "started": "Svetainės {host} skenavimas pradėtas su {budget} biudžetu. Agentai praneša, kada pradeda ir kada baigia.",
+        "agentStarted": "Pradėta.",
+        "agentRound": "Pradėta. Ratas: {round}.",
+        "agentFinished": "Baigta. Žingsniai: {steps}. Radiniai: {findings}.",
+        "agentStopped": "Sustabdyta. Žingsniai: {steps}. Radiniai: {findings}.",
+        "overseer": "Radiniai patikrinti. Įrodyti: {proven}. Iš dalies įrodyti: {partial}. Atmesti: {rejected}."
       },
       "roles": {
         "mapper": "Paviršiaus žemėlapis",

@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Pregledovalnik je sporočil napako: {message}",
         "budget": "Proračun je porabljen. Pregledovalnik preneha testirati in napiše poročilo iz že opaženega.",
-        "stalled": "Pregled se je zataknil. Zataknjeni korak je bil ustavljen."
+        "stalled": "Pregled se je zataknil. Zataknjeni korak je bil ustavljen.",
+        "started": "Pregled za {host} se je začel s proračunom {budget}. Agenti se oglasijo, ko začnejo in ko končajo.",
+        "agentStarted": "Začeto.",
+        "agentRound": "Začeto v krogu {round}.",
+        "agentFinished": "Končano. Koraki: {steps}. Ugotovitve: {findings}.",
+        "agentStopped": "Ustavljeno. Koraki: {steps}. Ugotovitve: {findings}.",
+        "overseer": "Ugotovitve so preverjene. Dokazane: {proven}. Delno dokazane: {partial}. Zavrnjene: {rejected}."
       },
       "roles": {
         "mapper": "Popis površine",

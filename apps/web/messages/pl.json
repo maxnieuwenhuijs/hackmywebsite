@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Skaner zgłosił błąd: {message}",
         "budget": "Budżet został wykorzystany. Skaner kończy testowanie i pisze raport z tego, co już zaobserwował.",
-        "stalled": "Skan się zawiesił. Zablokowany krok został zatrzymany."
+        "stalled": "Skan się zawiesił. Zablokowany krok został zatrzymany.",
+        "started": "Skan {host} rozpoczął się z budżetem {budget}. Agenci zgłaszają się, gdy zaczynają i gdy kończą.",
+        "agentStarted": "Rozpoczęto.",
+        "agentRound": "Rozpoczęto w rundzie {round}.",
+        "agentFinished": "Zakończono. Kroki: {steps}. Ustalenia: {findings}.",
+        "agentStopped": "Zatrzymano. Kroki: {steps}. Ustalenia: {findings}.",
+        "overseer": "Ustalenia sprawdzone. Udowodnione: {proven}. Częściowo udowodnione: {partial}. Odrzucone: {rejected}."
       },
       "roles": {
         "mapper": "Mapowanie powierzchni",

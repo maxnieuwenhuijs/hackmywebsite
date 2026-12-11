@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Lo scanner ha segnalato un errore: {message}",
         "budget": "Budget raggiunto. Lo scanner smette di testare e scrive il report con ciò che ha già osservato.",
-        "stalled": "La scansione si è bloccata. Il passaggio bloccato è stato interrotto."
+        "stalled": "La scansione si è bloccata. Il passaggio bloccato è stato interrotto.",
+        "started": "La scansione di {host} è iniziata con un budget di {budget}. Gli agenti si fanno sentire quando iniziano e quando finiscono.",
+        "agentStarted": "Avviato.",
+        "agentRound": "Avviato al giro {round}.",
+        "agentFinished": "Finito. Passaggi: {steps}. Risultati: {findings}.",
+        "agentStopped": "Interrotto. Passaggi: {steps}. Risultati: {findings}.",
+        "overseer": "Risultati verificati. Dimostrati: {proven}. Dimostrati in parte: {partial}. Respinti: {rejected}."
       },
       "roles": {
         "mapper": "Mappatura della superficie",

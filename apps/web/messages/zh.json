@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "扫描器报告了一个错误：{message}",
         "budget": "已达到预算。扫描器停止测试，并根据已观察到的内容撰写报告。",
-        "stalled": "扫描卡住了，卡住的步骤已被终止。"
+        "stalled": "扫描卡住了，卡住的步骤已被终止。",
+        "started": "{host} 的扫描已开始，预算为 {budget}。智能体会在开始和完成时报告。",
+        "agentStarted": "已开始。",
+        "agentRound": "已在第 {round} 轮开始。",
+        "agentFinished": "已完成。步骤：{steps}。发现：{findings}。",
+        "agentStopped": "已停止。步骤：{steps}。发现：{findings}。",
+        "overseer": "发现已核查。已证实：{proven}。部分证实：{partial}。已否决：{rejected}。"
       },
       "roles": {
         "mapper": "攻击面测绘",

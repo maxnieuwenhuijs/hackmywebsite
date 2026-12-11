@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Skanner teatas veast: {message}",
         "budget": "Eelarve on täis. Skanner lõpetab testimise ja kirjutab aruande juba nähtu põhjal.",
-        "stalled": "Skaneerimine jäi kinni. Kinnijäänud samm peatati."
+        "stalled": "Skaneerimine jäi kinni. Kinnijäänud samm peatati.",
+        "started": "Saidi {host} skaneerimine algas eelarvega {budget}. Agendid annavad teada, kui alustavad ja kui lõpetavad.",
+        "agentStarted": "Alustas.",
+        "agentRound": "Alustas voorus {round}.",
+        "agentFinished": "Valmis. Samme: {steps}. Leide: {findings}.",
+        "agentStopped": "Peatati. Samme: {steps}. Leide: {findings}.",
+        "overseer": "Leiud on kontrollitud. Tõendatud: {proven}. Osaliselt tõendatud: {partial}. Tagasi lükatud: {rejected}."
       },
       "roles": {
         "mapper": "Pinna kaardistamine",

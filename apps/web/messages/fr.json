@@ -1150,7 +1150,13 @@
       "scanner": {
         "error": "Le scanner a signalé une erreur : {message}",
         "budget": "Budget atteint. Le scanner arrête les tests et rédige son rapport à partir de ce qu’il a déjà observé.",
-        "stalled": "L’analyse s’est bloquée. L’étape bloquée a été arrêtée."
+        "stalled": "L’analyse s’est bloquée. L’étape bloquée a été arrêtée.",
+        "started": "L’analyse de {host} a démarré avec un budget de {budget}. Les agents se signalent quand ils commencent et quand ils ont terminé.",
+        "agentStarted": "Démarré.",
+        "agentRound": "Démarré au tour {round}.",
+        "agentFinished": "Terminé. Étapes : {steps}. Constats : {findings}.",
+        "agentStopped": "Arrêté. Étapes : {steps}. Constats : {findings}.",
+        "overseer": "Constats vérifiés. Prouvés : {proven}. Partiellement prouvés : {partial}. Rejetés : {rejected}."
       },
       "roles": {
         "mapper": "Cartographie de la surface",
