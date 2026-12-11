@@ -1158,6 +1158,11 @@
         "agentStopped": "Gestopt. Stappen: {steps}. Bevindingen: {findings}.",
         "overseer": "Bevindingen gecontroleerd. Bewezen: {proven}. Deels bewezen: {partial}. Afgewezen: {rejected}."
       },
+      "detailOpen": "Wat deze lane deed",
+      "goal": "Doel",
+      "angle": "Invalshoek",
+      "tested": "Checks",
+      "noFindings": "Deze lane vond niets.",
       "roles": {
         "mapper": "Aanvalsoppervlak in kaart",
         "authz": "Toegangscontrole",

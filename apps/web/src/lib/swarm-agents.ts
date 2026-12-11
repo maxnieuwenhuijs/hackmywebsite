@@ -176,6 +176,17 @@ export function getSwarmAgent(id: string | null | undefined): SwarmAgentDefiniti
   return SWARM_AGENTS.find((agent) => agent.id === id) ?? UNNAMED_AGENT;
 }
 
+export type SwarmThoughtDetail = {
+  /** What the lane was asked to do. */
+  objective?: string;
+  /** The fresh angle of a retry. */
+  angle?: string | null;
+  /** How many checks the lane recorded. */
+  tested?: number;
+  /** The findings this lane produced, strongest first. */
+  findings?: Array<{ title: string; severity: string }>;
+};
+
 export type SwarmThought = {
   id: string;
   seq: number;
@@ -184,6 +195,8 @@ export type SwarmThought = {
   important: boolean;
   tag: string | null;
   createdAt: string;
+  /** Optional substance behind a note, so the customer can expand it and read what it was about. */
+  detail?: SwarmThoughtDetail;
 };
 
 /**
@@ -235,6 +248,7 @@ export function thoughtFromEvent(event: {
   const payload = event.payload as Record<string, unknown>;
   if (typeof payload.text !== "string" || !payload.text.trim()) return null;
   const tag = typeof payload.tag === "string" ? payload.tag.trim().slice(0, MAX_TAG_CHARS) : "";
+  const detail = thoughtDetail(payload.detail);
   return {
     id: event.id,
     seq: event.seq,
@@ -244,5 +258,44 @@ export function thoughtFromEvent(event: {
     important: payload.important === true,
     tag: tag || null,
     createdAt: event.createdAt.toISOString(),
+    ...(detail ? { detail } : {}),
   };
+}
+
+/**
+ * The substance a worker may attach to a note (what a lane was asked to do and what it found).
+ * Everything is capped and typed here: the payload comes from the worker, not from this app.
+ */
+function thoughtDetail(value: unknown): SwarmThoughtDetail | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const raw = value as Record<string, unknown>;
+  const text = (input: unknown, max: number): string | undefined => {
+    if (typeof input !== "string") return undefined;
+    const clean = input.trim();
+    return clean ? clean.slice(0, max) : undefined;
+  };
+  const findings = Array.isArray(raw.findings)
+    ? raw.findings
+        .slice(0, 8)
+        .flatMap((item) => {
+          if (!item || typeof item !== "object" || Array.isArray(item)) return [];
+          const finding = item as Record<string, unknown>;
+          const title = text(finding.title, 220);
+          if (!title) return [];
+          const severity = typeof finding.severity === "string" ? finding.severity.trim().toLowerCase().slice(0, 12) : "";
+          return [{ title, severity }];
+        })
+    : undefined;
+  const tested =
+    typeof raw.tested === "number" && Number.isFinite(raw.tested) && raw.tested >= 0
+      ? Math.min(Math.round(raw.tested), 100_000)
+      : undefined;
+  const detail: SwarmThoughtDetail = {
+    objective: text(raw.objective, 240),
+    angle: text(raw.angle, 180) ?? null,
+    tested,
+    findings: findings && findings.length > 0 ? findings : undefined,
+  };
+  const hasSomething = Boolean(detail.objective || detail.angle || detail.tested !== undefined || detail.findings);
+  return hasSomething ? detail : undefined;
 }

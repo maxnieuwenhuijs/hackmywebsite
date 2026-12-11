@@ -1158,6 +1158,11 @@
         "agentStopped": "Stopped. Steps: {steps}. Findings: {findings}.",
         "overseer": "Findings checked. Proven: {proven}. Partly proven: {partial}. Rejected: {rejected}."
       },
+      "detailOpen": "What this lane did",
+      "goal": "Goal",
+      "angle": "Angle",
+      "tested": "Checks",
+      "noFindings": "This lane found nothing.",
       "roles": {
         "mapper": "Surface mapping",
         "authz": "Access control",

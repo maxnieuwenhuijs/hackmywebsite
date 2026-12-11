@@ -543,14 +543,30 @@ async function runSwarmScanOnce({
     });
   }
 
-  function queueThought(text, important = false, tag = 'scan', agent = 'scan') {
+  function queueThought(text, important = false, tag = 'scan', agent = 'scan', detail = null) {
     if (stopped || !text) return;
     const clean = String(text).trim().slice(0, 2_000);
     if (!clean) return;
     enqueue('note', async () => {
       if (stopped) return;
-      await note({ agent, text: clean, important, tag });
+      await note({ agent, text: clean, important, tag, ...(detail && typeof detail === 'object' ? { detail } : {}) });
     });
+  }
+
+  /** The findings one lane produced, for the note the customer can expand. */
+  const LANE_SEVERITY = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+  function laneFindings(laneId) {
+    try {
+      const file = typeof runner.readFindings === 'function' ? runner.readFindings(runId) : null;
+      const list = Array.isArray(file?.findings) ? file.findings : [];
+      return list
+        .filter((finding) => String(finding?.agent || '') === String(laneId))
+        .sort((left, right) => (LANE_SEVERITY[left?.severity] ?? 9) - (LANE_SEVERITY[right?.severity] ?? 9))
+        .slice(0, 6)
+        .map((finding) => ({ title: String(finding?.title || '').slice(0, 180), severity: String(finding?.severity || '') }));
+    } catch {
+      return [];
+    }
   }
 
   /** Stop exploring: kill the scan's process tree. Reporting stops at once, the runner still
@@ -600,6 +616,7 @@ async function runSwarmScanOnce({
                   false,
                   'agent',
                   role,
+                  { objective: String(lane.objective || '').slice(0, 220), angle: lane.angle ? String(lane.angle).slice(0, 160) : null },
                 );
               }
             } else if (!finishedLanes.has(lane.id)) {
@@ -612,6 +629,12 @@ async function runSwarmScanOnce({
                 found > 0,
                 found > 0 ? 'finding' : 'agent',
                 role,
+                {
+                  objective: String(lane.objective || '').slice(0, 220),
+                  angle: lane.angle ? String(lane.angle).slice(0, 160) : null,
+                  tested: Number(lane.tested) || 0,
+                  findings: laneFindings(lane.id),
+                },
               );
               // Its report was merged into findings.json just before this event: show it at once.
               refreshFindings(true);
