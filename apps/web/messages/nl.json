@@ -1029,6 +1029,13 @@
         "delivered": "We mailen een code die 48 uur geldig is. Je opent het rapport in je browser met je wachtwoordzin."
       },
       "findings": {
+        "sort": "Sorteren",
+        "sortStrong": "Hoog naar laag",
+        "sortWeak": "Laag naar hoog",
+        "sortStatus": "Op status",
+        "severity": "Ernst",
+        "all": "Alles",
+        "noMatches": "Geen bevindingen met deze filter.",
         "title": "Live bevindingen",
         "subtitle": "Het bewijs staat in het verzegelde eindrapport.",
         "found": "{count} gevonden",

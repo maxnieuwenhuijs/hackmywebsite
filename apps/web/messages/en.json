@@ -1029,6 +1029,13 @@
         "delivered": "We email a 48-hour code. You open the report in your browser with your passphrase."
       },
       "findings": {
+        "sort": "Sort",
+        "sortStrong": "High to low",
+        "sortWeak": "Low to high",
+        "sortStatus": "By status",
+        "severity": "Severity",
+        "all": "All",
+        "noMatches": "No findings match this filter.",
         "title": "Live findings",
         "subtitle": "The evidence is in the sealed final report.",
         "found": "{count} found",

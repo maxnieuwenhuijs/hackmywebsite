@@ -194,7 +194,7 @@ export default async function AssessmentDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ reissued?: string; reissue?: string; error?: string; cancel?: string }>;
+  searchParams: Promise<{ reissued?: string; reissue?: string; error?: string; cancel?: string; sev?: string; sort?: string }>;
 }) {
   const user = await requireUser();
   const { id } = await params;
@@ -221,6 +221,23 @@ export default async function AssessmentDetailPage({
   } catch {
     // The badges are optional; the findings list keeps its plain shape.
   }
+  // The live list is sorted strongest first and can be narrowed to one severity, so a run that is
+  // still producing findings stays readable. The choice lives in the query, so a page refresh keeps it.
+  const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+  const severityOf = (finding: { severity?: string }) => (finding.severity || "info").toLowerCase();
+  const severityFilter = typeof query.sev === "string" ? query.sev.toLowerCase() : "all";
+  const sortOrder = query.sort === "weak" || query.sort === "status" ? query.sort : "strong";
+  const severityChoices = [...new Set(findingsWithIntel.map(severityOf))].sort(
+    (left, right) => (SEVERITY_RANK[left] ?? 9) - (SEVERITY_RANK[right] ?? 9),
+  );
+  const shownFindings = findingsWithIntel
+    .filter((finding) => severityFilter === "all" || severityOf(finding) === severityFilter)
+    .slice()
+    .sort((left, right) => {
+      if (sortOrder === "status") return String(left.status || "").localeCompare(String(right.status || ""));
+      const distance = (SEVERITY_RANK[severityOf(left)] ?? 9) - (SEVERITY_RANK[severityOf(right)] ?? 9);
+      return sortOrder === "weak" ? -distance : distance;
+    });
   const thresholds = planThresholds(run.briefingPlan, run.customerBudgetCents);
   const expected = thresholds.length;
   // Rounded down, like the briefing thresholds: "50% of cap" means the 50% briefing is due.
@@ -386,13 +403,50 @@ export default async function AssessmentDetailPage({
               </div>
               <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("findings.found", { count: findings.length })}</span>
             </div>
+            {findings.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-100 px-5 py-2.5 text-[11px]">
+                <span className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("findings.sort")}</span>
+                {[
+                  { key: "strong", label: t("findings.sortStrong") },
+                  { key: "weak", label: t("findings.sortWeak") },
+                  { key: "status", label: t("findings.sortStatus") },
+                ].map((option) => (
+                  <a
+                    key={option.key}
+                    href={`?sev=${encodeURIComponent(severityFilter)}&sort=${option.key}`}
+                    className={sortOrder === option.key ? "font-semibold text-blue-700 underline" : "text-slate-600 hover:underline"}
+                  >
+                    {option.label}
+                  </a>
+                ))}
+                <span className="ml-2 font-semibold uppercase tracking-[0.06em] text-slate-500">{t("findings.severity")}</span>
+                <a
+                  href={`?sev=all&sort=${sortOrder}`}
+                  className={severityFilter === "all" ? "font-semibold text-blue-700 underline" : "text-slate-600 hover:underline"}
+                >
+                  {t("findings.all")}
+                </a>
+                {severityChoices.map((severity) => (
+                  <a
+                    key={severity}
+                    href={`?sev=${encodeURIComponent(severity)}&sort=${sortOrder}`}
+                    className={severityFilter === severity ? "font-semibold text-blue-700 underline" : "text-slate-600 hover:underline"}
+                  >
+                    {findingWord(root, "severity", severity)}
+                  </a>
+                ))}
+              </div>
+            ) : null}
+            {findings.length > 0 && shownFindings.length === 0 ? (
+              <p className="px-5 py-6 text-sm text-slate-500">{t("findings.noMatches")}</p>
+            ) : null}
             {findings.length === 0 ? (
               <p className="px-5 py-8 text-sm text-slate-500">
                 {open ? t("findings.emptyOpen") : t("findings.empty")}
               </p>
             ) : (
               <div className="divide-y divide-slate-100">
-                {findingsWithIntel.map((finding, index) => (
+                {shownFindings.map((finding, index) => (
                   <div key={`${finding.title}-${index}`} className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
                     <div className="flex min-w-0 items-start gap-3">
                       <FindingIcon title={finding.title} endpoint={finding.endpoint} />
