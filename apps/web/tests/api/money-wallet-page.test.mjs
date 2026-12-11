@@ -24,10 +24,10 @@ async function customer(options = {}) {
   return { ...created, client };
 }
 
-/** The ledger rows on the page as [kind, signed cents], in page order. */
+/** The ledger rows on the page as [kind, signed cents], in page order. The kind is the word the page shows. */
 function ledgerRows(html) {
   const card = html.match(/<h2[^>]*>Ledger<\/h2>[\s\S]*?(?=<aside)/)?.[0] ?? "";
-  return [...card.matchAll(/tracking-\[0\.06em\] text-slate-500">([A-Z_]+)<\/p>[\s\S]*?font-mono[^"]*">([+-]?)€([0-9.]+)<\/p>/g)].map((match) => [
+  return [...card.matchAll(/tracking-\[0\.06em\] text-slate-500">([^<]+)<\/p>[\s\S]*?font-mono[^"]*">([+-]?)€([0-9.]+)<\/p>/g)].map((match) => [
     match[1],
     Math.round(Number(match[3]) * 100) * (match[2] === "-" ? -1 : 1),
   ]);
@@ -87,11 +87,11 @@ test("figures, lots and ledger agree with the books, with a link from a run's ro
   assert.match(page.text, /€50\.00 left from €50\.00 · test expires \d{2}\/\d{2}\/\d{4} 4 days left/);
   assert.match(page.text, /€200\.00 left from €200\.00 · test expires \d{2}\/\d{2}\/\d{4}(?! \d+ days left)/);
   assert.deepEqual(ledgerRows(page.html), [
-    ["HOLD", -15_000],
-    ["TOPUP", 20_000],
-    ["TOPUP", 5000],
+    ["Hold", -15_000],
+    ["Top-up", 20_000],
+    ["Top-up", 5000],
   ]);
-  assert.match(page.text, /HOLD Price held for a run/);
+  assert.match(page.text, /Hold Price held for a run/);
   assert.match(page.text, new RegExp(`run for ${domain.hostname.replaceAll(".", "\\.")} · available after \€100\\.00`));
   assert.match(page.html, new RegExp(`href="/assessments/${run.id}"`));
   assert.match(page.text, /3 entries, newest first/);
@@ -108,7 +108,7 @@ test("the ledger is paged, twenty rows at a time, newest first", async () => {
   const first = await readPage(client, "/wallet");
   const firstRows = ledgerRows(first.html);
   assert.equal(firstRows.length, 20);
-  assert.deepEqual(firstRows[0], ["TOPUP", 5022], "the newest row is on top");
+  assert.deepEqual(firstRows[0], ["Top-up", 5022], "the newest row is on top");
   assert.match(first.text, /23 entries, newest first/);
   assert.match(first.text, /Page 1 of 2/);
   assert.match(first.html, /href="\/wallet\?ledger=2"[^>]*>Older</);
@@ -117,9 +117,9 @@ test("the ledger is paged, twenty rows at a time, newest first", async () => {
   const second = await readPage(client, "/wallet?ledger=2");
   const secondRows = ledgerRows(second.html);
   assert.deepEqual(secondRows, [
-    ["TOPUP", 5002],
-    ["TOPUP", 5001],
-    ["TOPUP", 5000],
+    ["Top-up", 5002],
+    ["Top-up", 5001],
+    ["Top-up", 5000],
   ]);
   assert.match(second.text, /Page 2 of 2/);
   assert.match(second.html, /href="\/wallet"[^>]*>Newer</);
@@ -159,7 +159,7 @@ test("credit that came back from a run at the end of its 42 days is shown with i
   assert.match(page.text, /Available now €70\.00 Balance €70\.00 Held €0\.00/);
   assert.match(page.text, new RegExp(`\€20\\.00 left came back from a run, valid 7 days from then · test expires ${date} 7 days left`), "the kept credit, with its real date");
   assert.match(page.text, /€50\.00 left from €50\.00 · test expires \d{2}\/\d{2}\/\d{4} 8 days left/, "ordinary credit reads as before");
-  assert.match(page.text, new RegExp(`RELEASE Hold released: \€20\\.00 of it stays valid until ${date}`));
+  assert.match(page.text, new RegExp(`Release Hold released: \€20\\.00 of it stays valid until ${date}`));
   assert.doesNotMatch(page.text, /past its date|kept for your active run/);
 
   // Looking at the page removes nothing: the credit is not expired.
@@ -213,7 +213,7 @@ test("used-up credit is not offered as a lot", async () => {
   const page = await readPage(client, "/wallet");
   assert.match(page.text, /All credit is used up\./);
   assert.doesNotMatch(page.text, /€0\.00 left/);
-  assert.match(page.text, /CHARGE Charged for the run/);
+  assert.match(page.text, /Charge Charged for the run/);
   await assertBooks(user.id);
 });
 

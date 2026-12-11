@@ -26,7 +26,6 @@ import { waitForApp } from "../support/http.mjs";
 import { runJob } from "../support/jobs.mjs";
 import {
   adminClient,
-  claimRun,
   closeRuns,
   createWorker,
   drainQueue,

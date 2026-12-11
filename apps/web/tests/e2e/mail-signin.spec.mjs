@@ -1,5 +1,6 @@
 // Sign-in and sign-out in a real browser: what the customer sees on the login page, on the
-// confirmation page, when something goes wrong, and after signing out.
+// confirmation page, when something goes wrong, and after signing out on a phone. That signing out also ends
+// the session in every other browser is step 12c of customer-journey.spec.mjs.
 
 import { expect, test } from "@playwright/test";
 import { signIn, trackPageErrors } from "../support/browser.mjs";
@@ -266,30 +267,6 @@ test("an address that is not a mailbox, and a mail that cannot be sent, are answ
   await expect(page.getByText("We could not send the sign-in mail just now. Try again in a minute.")).toBeVisible();
   await expect(page.getByText("Sign-in link on its way", { exact: false })).toHaveCount(0);
   await expect(page.getByLabel("Work email")).toBeVisible();
-});
-
-test("signing out ends the session here and in every other browser", async ({ page, browser }) => {
-  const email = uniqueEmail("browser");
-  await signInWithLink(page, email);
-
-  // A second browser holds a copy of the session cookie (a shared computer, or a stolen cookie).
-  const copy = await browser.newContext();
-  await copy.addCookies(await page.context().cookies());
-  const copyPage = await copy.newPage();
-  await copyPage.goto("/dashboard");
-  await expect(copyPage.getByRole("heading", { level: 1 })).toContainText("Welcome back");
-
-  await page.getByRole("button", { name: "Sign out" }).click(SUBMIT);
-  await expect(page).toHaveURL(new RegExp(`^${TEST.appUrl}/$`));
-  await page.goto("/dashboard");
-  await expect(page).toHaveURL(/\/login$/);
-
-  await copyPage.goto("/dashboard");
-  await expect(copyPage, "the copied session is dead as well").toHaveURL(/\/login$/);
-  await copy.close();
-
-  const user = await prisma.user.findUnique({ where: { email } });
-  expect(user?.sessionsValidFrom).toBeTruthy();
 });
 
 test("on a phone the customer can sign out too", async ({ browser }) => {

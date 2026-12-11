@@ -1,5 +1,5 @@
 // Helpers for the customer-journey browser specs (customer-journey, queue,
-// live-updates, magic-link), and a few page helpers the area specs share
+// live-updates), and a few page helpers the area specs share
 // (wallet figures, run page, delivery form). Only what the other helpers in this
 // folder do not offer. Everything goes through the app, with one exception that the
 // global run queue forces on every suite: abandonRun() closes a run a failed test
@@ -13,15 +13,6 @@ import { Client, uniqueIp, waitForApp } from "./http.mjs";
 import { linkFrom, matchFrom, waitForMail } from "./mail.mjs";
 import { closeRuns } from "./runs.mjs";
 import { WorkerClient } from "./worker.mjs";
-
-/**
- * A known gap in the app is written as a normal test that starts with
- *   test.fixme(!RUN_FIXME, "one-line reason");
- * so it is skipped by default. Run such tests (to see the failure, its trace and
- * its screenshot, or to check that a fix closed the gap) with:
- *   HMW_RUN_FIXME=1 npx playwright test tests/e2e/<file>
- */
-export const RUN_FIXME = process.env.HMW_RUN_FIXME === "1";
 
 const OPEN = ["QUEUED", "PENDING_VERIFICATION", "RUNNING", "REPORTING"];
 const WORKING = ["RUNNING", "REPORTING"];

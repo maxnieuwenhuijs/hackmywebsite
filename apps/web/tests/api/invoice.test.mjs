@@ -545,10 +545,10 @@ test("clean-result credits and manual adjustments move only the wallet: no credi
   const before = await invoiceSnapshot(payment.id);
   const requestsBefore = (await fakeState()).requests.length;
 
-  // A clean-result credit of €85.00 for a run paid from this top-up, approved by staff.
+  // A clean-result credit of €50.00 for a Quick scan paid from this top-up, approved by staff.
   const domain = await createVerifiedDomain(user.id);
-  const { refund, creditCents } = await cleanCreditAwaitingReview({ userId: user.id, domain, budgetCents: 10_000, payment });
-  assert.equal(creditCents, 8_500);
+  const { refund, creditCents } = await cleanCreditAwaitingReview({ userId: user.id, domain, budgetCents: 10_000, tier: "RECON", payment });
+  assert.equal(creditCents, 5_000);
   const decided = await postForm(admin, "/admin/payments", `value="${refund.id}"`, { decision: "approve", note: "Checked the run" });
   assert.equal(decided.location, "/admin/payments?ok=credit-approved");
 
@@ -559,7 +559,7 @@ test("clean-result credits and manual adjustments move only the wallet: no credi
   }
 
   const books = await assertBooks(user.id);
-  assert.equal(books.balanceCents, 10_000 - 10_000 + 8_500 - 2_000 + 3_000);
+  assert.equal(books.balanceCents, 10_000 - 10_000 + 5_000 - 2_000 + 3_000);
   const state = await fakeState();
   assert.equal(state.requests.length, requestsBefore, "nothing went to Stripe");
   assert.equal(state.creditNotes.filter((note) => note.invoice === invoice.id).length, 0);

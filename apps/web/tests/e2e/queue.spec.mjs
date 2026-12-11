@@ -1,12 +1,11 @@
-// The waiting queue: several customers queue a run, a worker takes them in order,
-// and every customer sees where they stand (contract D14).
-// Both tests claim from the global run queue, so they drain it first and finish
-// every run they create.
+// The waiting queue on the open run page (contract D14). Who gets the next run, and that nobody jumps
+// the line, is checked in tests/api/runs-queue.test.mjs.
+// The test claims from the global run queue, so it drains it first and finishes every run it creates.
 
 import { expect, test } from "@playwright/test";
 import { signIn } from "../support/browser.mjs";
 import { disconnect } from "../support/db.mjs";
-import { abandonRun, queueAssessment, queueRunOverHttp, runStatusBadge } from "../support/journey.mjs";
+import { abandonRun, queueRunOverHttp, runStatusBadge } from "../support/journey.mjs";
 import { drainQueue, runCustomer } from "../support/runs.mjs";
 import { WorkerClient } from "../support/worker.mjs";
 
@@ -16,41 +15,6 @@ const runIds = [];
 test.afterAll(async () => {
   for (const runId of runIds) await abandonRun(runId, worker).catch(() => undefined);
   await disconnect();
-});
-
-test("13. three customers queue; each sees a waiting run; the worker gets them first in, first out", async ({ browser }) => {
-  await drainQueue();
-  const customers = [];
-  for (const name of ["first", "second", "third"]) {
-    const { user, domain } = await runCustomer({ prefix: `queue-${name}`, signIn: false });
-    const context = await browser.newContext();
-    await signIn(context, user.email);
-    const page = await context.newPage();
-    const runId = await queueAssessment(page, { host: domain.hostname });
-    runIds.push(runId);
-    customers.push({ user, domain, context, page, runId });
-  }
-
-  for (const [index, customer] of customers.entries()) {
-    await expect(runStatusBadge(customer.page)).toHaveText("QUEUED");
-    await expect(customer.page.getByText("Waiting for a worker. You will get a notification when it starts.")).toBeVisible();
-    await expect(customer.page.getByText(`Position ${index + 1} of`, { exact: false }), "each customer sees their own place").toBeVisible();
-  }
-
-  for (const [index, customer] of customers.entries()) {
-    const claim = await worker.claim();
-    expect(claim.body.run?.id, `claim ${index + 1} is the run that was queued as number ${index + 1}`).toBe(customer.runId);
-    await customer.page.reload();
-    await expect(runStatusBadge(customer.page)).toHaveText("RUNNING");
-    for (const waiting of customers.slice(index + 1)) {
-      await waiting.page.reload();
-      await expect(runStatusBadge(waiting.page), "the customers behind keep waiting").toHaveText("QUEUED");
-    }
-    const done = await worker.complete(customer.runId, { status: "FAILED", error: "Finished by the queue test" });
-    expect(done.status).toBe(200);
-  }
-  expect((await worker.claim()).body, "nothing is left in the queue").toEqual({ run: null });
-  for (const customer of customers) await customer.context.close();
 });
 
 test("13. a queued run shows its position in the queue and an ETA, and moves up without a reload", async ({ page, context }) => {

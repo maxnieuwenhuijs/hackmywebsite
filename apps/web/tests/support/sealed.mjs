@@ -1,7 +1,6 @@
 // Helpers for the sealed-report tests (tests/api/sealed-*, tests/e2e/sealed-*).
 
 import { createHash, createHmac, randomUUID } from "node:crypto";
-import { promises as fs } from "node:fs";
 import path from "node:path";
 import { recoveryKitFor } from "./crypto.mjs";
 import { prisma } from "./db.mjs";
@@ -153,9 +152,4 @@ export async function postForm(client, captured, extra = {}) {
   const location = response.headers.get("location");
   await response.arrayBuffer().catch(() => undefined);
   return { status: response.status, location };
-}
-
-/** Remove what a test put into the storage directory itself. */
-export async function removeFile(file) {
-  await fs.unlink(file).catch(() => undefined);
 }

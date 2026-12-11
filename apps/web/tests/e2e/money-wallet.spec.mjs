@@ -1,6 +1,7 @@
-// The wallet in a real browser: topping up through Checkout (the fake Stripe server's
-// hosted page), coming back before the webhook, cancelling, the paged ledger, a refund
-// by staff that the customer then sees, and a card refund that fails at the bank later.
+// The wallet in a real browser: coming back from Checkout (the fake Stripe server's hosted
+// page) before the webhook, cancelling, the paged ledger, a refund by staff that the customer
+// then sees, and a card refund that fails at the bank later. A top-up that simply goes well
+// is step 3 of customer-journey.spec.mjs.
 
 import { expect, test } from "@playwright/test";
 import { signIn, trackPageErrors } from "../support/browser.mjs";
@@ -26,39 +27,6 @@ const paymentsCard = (page) => page.getByRole("heading", { name: "Payment histor
 
 test.describe("wallet: Checkout", () => {
   test.skip(Boolean(SKIP_NO_CHECKOUT), String(SKIP_NO_CHECKOUT));
-
-  test("a top-up goes through the payment page and comes back with the balance", async ({ page, context }) => {
-    const { user, email } = await newCustomer(context);
-    const errors = trackPageErrors(page);
-    await page.goto("/wallet");
-    await expect(page.getByText("Secure checkout by Stripe.")).toBeVisible();
-    expect(await walletFigures(page)).toEqual({ availableCents: 0, balanceCents: 0, heldCents: 0 });
-
-    await page.getByRole("button", { name: "Add €50.00", exact: true }).click();
-    await page.waitForURL(/\/pay\/cs_test_/);
-    await expect(page.getByTestId("amount")).toHaveText("€50.00");
-    await expect(page.getByTestId("product")).toHaveText("hackmywebsite.ai account balance");
-    await expect(page.getByTestId("email")).toHaveText(email);
-    expect((await assertBooks(user.id)).balanceCents, "nothing is credited while the customer is on the payment page").toBe(0);
-
-    await payFakeCheckout(page);
-    await expect(page).toHaveURL(/\/wallet\?topup=success&payment=[a-z0-9]+$/);
-    await expect(page.getByRole("status")).toContainText("Balance added. You can start an assessment now.");
-    expect(await walletFigures(page)).toEqual({ availableCents: 5000, balanceCents: 5000, heldCents: 0 });
-    expect(await ledgerRows(page)).toEqual([{ kind: "TOPUP", cents: 5000 }]);
-    await expect(lotsCard(page)).toContainText("€50.00 left");
-    await expect(lotsCard(page)).toContainText("from €50.00 · Card payment");
-    await expect(lotsCard(page)).toContainText(/expires \d{2}\/\d{2}\/\d{4}/);
-    await expect(paymentsCard(page)).toContainText("€50.00");
-    await expect(paymentsCard(page)).toContainText("Paid");
-    await expect(paymentsCard(page).getByRole("link", { name: "Receipt" })).toHaveAttribute("href", /\/receipts\/cs_test_/);
-
-    await page.goto("/wallet");
-    await expect(page.getByText("Balance added. You can start an assessment now.")).toHaveCount(0);
-    expect(await walletFigures(page)).toEqual({ availableCents: 5000, balanceCents: 5000, heldCents: 0 });
-    await assertBooks(user.id);
-    expect(errors).toEqual([]);
-  });
 
   test("back before the webhook: the balance is there at once and the late webhook adds nothing", async ({ page, context }) => {
     const { user } = await newCustomer(context);

@@ -23,7 +23,6 @@ import {
   publishTxt,
   publishValueFor,
   readPublishValue,
-  removeTxt,
   signedInCustomer,
   site,
 } from "../support/verify.mjs";

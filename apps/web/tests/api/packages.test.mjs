@@ -463,7 +463,7 @@ test("euros on the wallet page, the staff payments page and the invoice of a pai
   assert.match(wallet.text, /Balance €249\.00/);
   assert.match(wallet.text, /Held €249\.00/);
   assert.match(wallet.text, new RegExp(`Payment for Quick scan of ${host.replaceAll(".", "\\.")}`), "the ledger names the test");
-  assert.match(wallet.text, /HOLD Price held for a run/);
+  assert.match(wallet.text, /Hold Price held for a run/);
   assert.match(wallet.text, new RegExp(`Quick scan of ${host.replaceAll(".", "\\.")} · stripe · \\d{2}/\\d{2}/\\d{4} €249\\.00`), "the payment history names the test");
   assert.match(wallet.text, new RegExp(`${invoice.number.replaceAll("-", "\\-")} €249\\.00`), "the invoice in euros");
   assert.match(wallet.text, /€249\.00, no VAT charged/);

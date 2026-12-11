@@ -1,6 +1,7 @@
 // Sealed reports in a real browser (contract D20 to D23): who gets the wrapped key,
 // what a passphrase typo costs, the recovery kit, replacing a key, and a report that
-// was shaped by a hostile website.
+// was shaped by a hostile website. Another customer's link and an expired code are steps
+// 10b and 10d of customer-journey.spec.mjs.
 
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
@@ -132,27 +133,6 @@ test.describe("delivery page", () => {
     expect(uploads, "the kit never left the browser").toEqual([]);
     expect(unlocks.length).toBe(1);
     expect(appErrors(errors)).toEqual([]);
-  });
-
-  test("a signed-in customer who does not own the report is treated like any visitor", async ({ page, context }) => {
-    const report = await customerWithReport({ prefix: "sealed-notmine" });
-    await signIn(context, uniqueEmail("sealed-stranger"));
-    await page.goto(`/delivery/${report.token}`);
-    await expect(page.getByLabel("Recovery kit file")).toBeVisible();
-    await expect(page.getByText("You are signed in to an account that does not own this report.", { exact: false })).toBeVisible();
-    expect(await page.content()).not.toContain(JSON.parse(report.key.encryptedPrivateKey).ciphertext.slice(0, 40));
-  });
-
-  test("an expired link tells the owner where to get a new code", async ({ page, context }) => {
-    const report = await customerWithReport({ prefix: "sealed-expired", expiresAt: new Date(Date.now() - 60_000) });
-    await page.goto(`/delivery/${report.token}`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("This delivery link is not available.");
-    await expect(page.getByText("This delivery code has expired. A code is valid for 48 hours.", { exact: false })).toBeVisible();
-    await expect(page.getByText(report.domain.hostname)).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Sign in to reissue" })).toHaveAttribute("href", "/login");
-    await signIn(context, report.user.email);
-    await page.reload();
-    await expect(page.getByRole("link", { name: "Request a new code" })).toHaveAttribute("href", `/assessments/${report.run.id}`);
   });
 });
 

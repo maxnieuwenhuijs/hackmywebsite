@@ -393,7 +393,7 @@ test("a card refund that fails at the bank later returns to the wallet and waits
   assert.match(after.text, /Marked as handled\. Your note is in the audit log\./);
 
   const wallet = await readPage(client, "/wallet");
-  assert.match(wallet.text, /ADJUSTMENT Refund could not be sent: credit returned/);
+  assert.match(wallet.text, /Adjustment Refund could not be sent: credit returned/);
   assert.match(wallet.text, /Available now €50\.00/);
   const notices = await prisma.notification.findMany({ where: { userId: user.id }, orderBy: { createdAt: "asc" }, select: { title: true } });
   assert.deepEqual(notices.map((notice) => notice.title), ["Balance added", "Refund sent", "Refund could not be sent"]);
@@ -577,7 +577,7 @@ test("a manual adjustment adds or removes credit, shows its reason to the custom
   const owner = new Client();
   await owner.loginAs(user.email);
   const wallet = await readPage(owner, "/wallet");
-  assert.match(wallet.text, /ADJUSTMENT Adjustment by support: Goodwill for a delayed run/);
+  assert.match(wallet.text, /Adjustment Adjustment by support: Goodwill for a delayed run/);
   assert.match(wallet.text, /Available now €65\.50/);
 });
 
@@ -652,7 +652,7 @@ test("a clean credit above €250 waits in the review queue; approving it credit
   assert.equal(after.html.includes(`value="${refund.id}"`), false, "it left the queue");
 
   const wallet = await readPage(owner, "/wallet");
-  assert.match(wallet.text, /CLEAN_CREDIT Clean result: charge credited back/);
+  assert.match(wallet.text, /Credit for a clean result Clean result: charge credited back/);
   assert.match(wallet.text, /Available now €800\.00/);
   assert.doesNotMatch(wallet.text, /is being checked by our team/);
   assert.ok(await prisma.notification.findFirst({ where: { userId: user.id, title: "Clean result credit added" } }));
@@ -723,7 +723,7 @@ test("an approved clean credit is unused credit of the top-up that paid for the 
   assert.equal(state.payments[0].status, "PAID", "partly refunded: €200.00 of it paid for the run");
   assert.ok(await prisma.notification.findFirst({ where: { userId: user.id, title: "Refund sent", body: { startsWith: "€800.00 of unused credit is on its way back to your card." } } }));
   const wallet = await readPage(client, "/wallet");
-  assert.match(wallet.text, /REFUND Refunded to your card/);
+  assert.match(wallet.text, /Refund Refunded to your card/);
   assert.match(wallet.text, /Available now €0\.00/);
   assert.match(wallet.text, /€1,000\.00 Paid, partly refunded/);
 });

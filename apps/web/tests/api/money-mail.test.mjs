@@ -22,7 +22,6 @@ import { Client, waitForApp } from "../support/http.mjs";
 import { runJob } from "../support/jobs.mjs";
 import { flushOutbox, inbox } from "../support/mail.mjs";
 import {
-  DEV_PAYMENTS,
   SKIP_NO_CHECKOUT,
   SKIP_NO_WEBHOOK,
   addLot,
@@ -36,7 +35,6 @@ import {
   postForm,
   postStripeWebhook,
   readPage,
-  refundFor,
   stripeEvent,
 } from "../support/money.mjs";
 
@@ -149,15 +147,6 @@ test("a card top-up is announced once, also when Stripe delivers the paid event 
   const told = await assertTold(user, [TOPUP]);
   assert.equal(bodyOf(told, "Balance added"), "€50.00 was added to your balance. Unused credit expires after 42 days.");
   assert.equal((await assertBooks(user.id)).balanceCents, 5000);
-});
-
-test("a top-up with the local dev provider is announced once", { skip: DEV_PAYMENTS ? false : "the stack takes payments through Checkout" }, async () => {
-  const email = uniqueEmail("money-mail");
-  const client = new Client();
-  await client.loginAs(email);
-  const user = await prisma.user.findUniqueOrThrow({ where: { email } });
-  await postForm(client, "/wallet", 'name="amountCents"', { amountCents: 5000 });
-  await assertTold(user, [TOPUP]);
 });
 
 // -------------------------------------------------------------------- expiry

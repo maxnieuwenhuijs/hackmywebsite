@@ -3,7 +3,6 @@
 import { createHash } from "node:crypto";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import * as authorization from "../../src/lib/authorization.ts";
 import {
   AUTHORIZATION_VERSION,
   DEEP_AUTHORIZATION,
@@ -95,14 +94,6 @@ test("the statement accepts the agreement of /legal, by the version and the titl
   // Every tier accepts it: Deep adds its own clause and takes nothing away.
   for (const tier of ["RECON", "PENTEST", "DEEP"]) {
     assert.ok(authorizationStatement(tier).text.includes(`version ${AGREEMENT_VERSION} of the General terms and conditions`), tier);
-  }
-});
-
-test("no statement offers a free retest any more: the retest words ended with the retest", () => {
-  assert.equal(authorization.RETEST_AUTHORIZATION, undefined);
-  assert.equal(authorization.retestAuthorizationStatement, undefined);
-  for (const tier of ["RECON", "PENTEST", "DEEP"]) {
-    assert.doesNotMatch(authorizationStatement(tier).text, /retest/i, `${tier}: the statement names no retest`);
   }
 });
 

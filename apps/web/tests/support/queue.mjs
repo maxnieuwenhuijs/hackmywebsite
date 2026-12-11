@@ -44,16 +44,3 @@ export async function expireLease(runId, { secondsAgo = 60 } = {}) {
   const past = new Date(Date.now() - secondsAgo * 1000);
   return prisma.run.update({ where: { id: runId }, data: { leaseExpiresAt: past, heartbeatAt: past } });
 }
-
-/** Poll the database until the run reaches one of the given statuses. Returns the run row. */
-export async function waitForRunStatus(runId, statuses, { timeoutMs = 20_000 } = {}) {
-  const wanted = Array.isArray(statuses) ? statuses : [statuses];
-  const deadline = Date.now() + timeoutMs;
-  let last = null;
-  while (Date.now() < deadline) {
-    last = await prisma.run.findUnique({ where: { id: runId } });
-    if (last && wanted.includes(last.status)) return last;
-    await new Promise((resolve) => setTimeout(resolve, 250));
-  }
-  throw new Error(`Run ${runId} did not reach ${wanted.join(" or ")} within ${timeoutMs} ms (last status: ${last?.status ?? "missing"})`);
-}

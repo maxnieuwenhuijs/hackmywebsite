@@ -21,22 +21,6 @@ import { APP_ENV, TEST } from "./env.mjs";
 const BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 export const STEP_MS = 30_000;
 
-/** True for an address on one of the test stack's staff lists (ADMIN_EMAILS, OPS_EMAILS, SUPPORT_EMAILS). */
-export function isStaffAddress(email) {
-  return TEST.staffEmails.includes(String(email || "").trim().toLowerCase());
-}
-
-/** The role the test stack gives an address: "ADMIN", "OPS", "SUPPORT" (the highest list it is on), or null. */
-export function staffRoleOf(email) {
-  const wanted = String(email || "").trim().toLowerCase();
-  const on = (list) => String(list || "").split(",").map((value) => value.trim().toLowerCase()).includes(wanted);
-  if (!wanted) return null;
-  if (on(APP_ENV.ADMIN_EMAILS)) return "ADMIN";
-  if (on(APP_ENV.OPS_EMAILS)) return "OPS";
-  if (on(APP_ENV.SUPPORT_EMAILS)) return "SUPPORT";
-  return null;
-}
-
 export function base32Decode(text) {
   const clean = String(text).toUpperCase().replace(/[\s=-]/g, "");
   const out = [];

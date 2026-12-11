@@ -77,7 +77,7 @@ test("the credits job removes credit that passed its 42 days and leaves valid cr
   await owner.loginAs(user.email);
   const page = await readPage(owner, "/wallet");
   assert.match(page.text, /Available now €70\.00/);
-  assert.match(page.text, /EXPIRY Unused credit expired after 42 days/);
+  assert.match(page.text, /Expiry Unused credit expired after 42 days/);
   assert.match(page.text, /-€50\.00/);
   assert.doesNotMatch(page.text, /€50\.00 left/, "the expired lot is no longer offered as credit");
 });
