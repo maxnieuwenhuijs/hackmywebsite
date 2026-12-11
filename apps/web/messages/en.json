@@ -1166,11 +1166,25 @@
         "agentStopped": "Stopped. Findings: {findings}.",
         "overseer": "Findings checked. Proven: {proven}. Partly proven: {partial}. Rejected: {rejected}."
       },
-      "detailOpen": "What this lane did",
+      "detailOpen": "What this agent did",
       "goal": "Goal",
       "angle": "Angle",
+      "newAngle": "Different from last time.",
       "tested": "Checks",
-      "noFindings": "This lane found nothing.",
+      "noFindings": "This agent found nothing.",
+      "goals": {
+        "mapper": "Find every page, form and entrance.",
+        "authz": "See whether someone can get in where they should not.",
+        "injector": "See whether unexpected input breaks the site or leaks data.",
+        "chain": "Link separate findings into one attack path.",
+        "exploiter": "Show what an attacker could really do.",
+        "frontend": "Check everything the site sends to the browser.",
+        "api": "Test the interfaces behind the pages (API).",
+        "cloud": "Check the servers, storage and settings around the site.",
+        "session": "Test sign-in, sessions and password reset.",
+        "logic": "Test the rules of the site, such as prices, orders and refunds.",
+        "overseer": "Check every finding again before it goes into the report."
+      },
       "roles": {
         "mapper": "Surface mapping",
         "authz": "Access control",

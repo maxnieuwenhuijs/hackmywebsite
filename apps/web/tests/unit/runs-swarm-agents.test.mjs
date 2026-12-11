@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { MAX_TAG_CHARS, MAX_THOUGHT_CHARS, SWARM_AGENTS, getSwarmAgent, noteText, thoughtFromEvent } from "../../src/lib/swarm-agents.ts";
+import { MAX_TAG_CHARS, MAX_THOUGHT_CHARS, SWARM_AGENTS, getSwarmAgent, goalText, noteText, thoughtFromEvent } from "../../src/lib/swarm-agents.ts";
 
 const at = new Date("2026-12-02T10:00:00.000Z");
 const event = (payload, seq = 1) => ({ id: `event-${seq}`, seq, payload, createdAt: at });
@@ -107,6 +107,19 @@ test("what the agents report is shown in the customer's language", () => {
   // The scanner's own words stay the scanner's, whatever they look like.
   assert.equal(noteText({ text: "The upload test started.", tag: "scan" }, t), "The upload test started.");
   assert.equal(noteText({ text: "The admin route checks the role claim in the request body.", tag: "warning" }, t), "The admin route checks the role claim in the request body.");
+});
+
+test("what an agent sets out to do is shown in the customer's language, not in the words of its instruction", () => {
+  const { goals } = JSON.parse(fs.readFileSync(new URL("../../messages/en.json", import.meta.url), "utf8")).portal.swarm;
+  const t = (key) => (Object.hasOwn(goals, key.replace("goals.", "")) ? goals[key.replace("goals.", "")] : `portal.swarm.${key}`);
+  const swarm = fs.readFileSync(new URL("../../../../swarm.mjs", import.meta.url), "utf8");
+  const roles = [...swarm.matchAll(/^    id: '(\w+)',\r?\n    title: /gm)].map((m) => m[1]);
+  assert.ok(roles.length >= 11, `the roles of the scanner: ${roles}`);
+  for (const role of roles) {
+    assert.ok(goals[role], `portal.swarm.goals.${role} is missing`);
+    assert.equal(goalText(role, "Break access control. This is the highest-value role.", t), goals[role]);
+  }
+  for (const unknown of ["nobody", "swarm", "constructor"]) assert.equal(goalText(unknown, "Look around.", t), "Look around.");
 });
 
 test("a note from an agent the page does not know is not credited to another agent", () => {

@@ -1166,11 +1166,25 @@
         "agentStopped": "Gestopt. Bevindingen: {findings}.",
         "overseer": "Bevindingen gecontroleerd. Bewezen: {proven}. Deels bewezen: {partial}. Afgewezen: {rejected}."
       },
-      "detailOpen": "Wat deze lane deed",
+      "detailOpen": "Wat deze agent deed",
       "goal": "Doel",
       "angle": "Invalshoek",
+      "newAngle": "Anders dan de vorige keer.",
       "tested": "Checks",
-      "noFindings": "Deze lane vond niets.",
+      "noFindings": "Deze agent vond niets.",
+      "goals": {
+        "mapper": "Elke pagina, elk formulier en elke ingang vinden.",
+        "authz": "Kijken of iemand binnenkomt waar dat niet mag.",
+        "injector": "Kijken of onverwachte invoer de site breekt of gegevens lekt.",
+        "chain": "Losse bevindingen tot één aanvalspad verbinden.",
+        "exploiter": "Laten zien wat een aanvaller echt zou kunnen doen.",
+        "frontend": "Alles controleren wat de site naar de browser stuurt.",
+        "api": "De koppelingen achter de pagina’s testen (API).",
+        "cloud": "De servers, opslag en instellingen rond de site controleren.",
+        "session": "Inloggen, sessies en wachtwoordherstel testen.",
+        "logic": "De regels van de site testen, zoals prijzen, bestellingen en terugbetalingen.",
+        "overseer": "Elke bevinding nog eens controleren voordat die in het rapport komt."
+      },
       "roles": {
         "mapper": "Aanvalsoppervlak in kaart",
         "authz": "Toegangscontrole",
