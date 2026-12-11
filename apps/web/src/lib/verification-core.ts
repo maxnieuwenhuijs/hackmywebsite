@@ -19,6 +19,7 @@ export const VALUE_PREFIX = "hmw-verify=";
 
 export const CODE_TTL_MINUTES = 15;
 export const CODE_MAX_ATTEMPTS = 5;
+
 /**
  * What of a failed check is worth showing next to what it means: an address, a status or an error code, without
  * the English sentence around it. Null when the sentence (verification.ts, verification-net.ts) holds nothing that
