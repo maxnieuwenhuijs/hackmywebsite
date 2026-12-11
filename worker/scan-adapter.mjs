@@ -459,6 +459,9 @@ async function runSwarmScanOnce({
   let closed = false;
   let reporting = true;
   let phase = 'scanning';
+  // Lanes of a swarm run talk in the portal: one note when a lane starts, one when it reports.
+  const startedLanes = new Set();
+  const finishedLanes = new Set();
   let stopWatcher = null;
   let statusWatcher = null;
   let chain = Promise.resolve();
@@ -523,13 +526,13 @@ async function runSwarmScanOnce({
     });
   }
 
-  function queueThought(text, important = false, tag = 'scan') {
+  function queueThought(text, important = false, tag = 'scan', agent = 'scan') {
     if (stopped || !text) return;
     const clean = String(text).trim().slice(0, 2_000);
     if (!clean) return;
     enqueue('note', async () => {
       if (stopped) return;
-      await note({ agent: 'scan', text: clean, important, tag });
+      await note({ agent, text: clean, important, tag });
     });
   }
 
@@ -563,6 +566,59 @@ async function runSwarmScanOnce({
           // The runner emits this after every metered step: real tokens, real USD.
           queueProgress();
           break;
+        case 'agent': {
+          // A swarm lane starts or reports. Without these notes a swarm run showed an empty panel
+          // for its whole first phase, because the ten lanes never emit 'text'.
+          const lane = payload.agent && typeof payload.agent === 'object' ? payload.agent : null;
+          if (lane && lane.id) {
+            const role = String(lane.role || 'scan');
+            const title = String(lane.title || role);
+            const round = Number(lane.round) || 1;
+            if (lane.status === 'running') {
+              if (!startedLanes.has(lane.id)) {
+                startedLanes.add(lane.id);
+                const retry = Number(lane.retry) || 0;
+                queueThought(
+                  `${title} started${round > 1 ? ` in round ${round}` : ''}${retry > 0 ? ` (retry ${retry}, new angle)` : ''}.`,
+                  false,
+                  'agent',
+                  role,
+                );
+              }
+            } else if (!finishedLanes.has(lane.id)) {
+              finishedLanes.add(lane.id);
+              const found = Number(lane.findings) || 0;
+              const steps = Number(lane.steps) || 0;
+              const what = found > 0 ? `${found} finding${found === 1 ? '' : 's'}` : 'no findings';
+              const error = lane.error ? ` ${String(lane.error)}.` : '';
+              queueThought(
+                `${title} finished after ${steps} step${steps === 1 ? '' : 's'}: ${what}.${error}`,
+                found > 0,
+                found > 0 ? 'finding' : 'agent',
+                role,
+              );
+            }
+          }
+          queueProgress();
+          break;
+        }
+        case 'overseer': {
+          const gate = payload.overseer && typeof payload.overseer === 'object' ? payload.overseer : {};
+          const verdicts = gate.verdicts && typeof gate.verdicts === 'object' ? gate.verdicts : {};
+          const proven = Number(verdicts.proven) || 0;
+          const partial = Number(verdicts.partial) || 0;
+          const rejected = Number(verdicts.rejected) || 0;
+          const total = proven + partial + rejected;
+          const pass = String(gate.pass || '').trim();
+          queueThought(
+            `The Overseer${pass ? ` (${pass} pass)` : ''} judged ${total} claim${total === 1 ? '' : 's'}: ${proven} proven, ${partial} partial, ${rejected} rejected.`,
+            rejected > 0,
+            rejected > 0 ? 'warning' : 'overseer',
+            'overseer',
+          );
+          queueProgress();
+          break;
+        }
         case 'text':
           queueThought(payload.text);
           break;
@@ -637,6 +693,14 @@ async function runSwarmScanOnce({
     return { ...base, error: message };
   }
   rememberState(initial);
+  // The customer should never stare at an empty panel: say what started, with which budget, before
+  // the first lane has reported. The swarm's own lanes then report in one by one (see 'agent').
+  queueThought(
+    `The scan of ${new URL(url).host || url} started with a budget of $${budgetUsd.toFixed(2)}. The lanes report in as they start and when they finish.`,
+    false,
+    'start',
+    'scan',
+  );
 
   stopWatcher = setInterval(checkStop, STOP_POLL_MS);
   statusWatcher = setInterval(() => {
