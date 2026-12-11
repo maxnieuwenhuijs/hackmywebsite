@@ -4,11 +4,9 @@
 // Every test that claims starts with drainQueue() and finishes its own runs.
 
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
 import { createReportKey, sealForKey } from "./crypto.mjs";
 import { prisma } from "./db.mjs";
-import { TEST, WEB_ROOT } from "./env.mjs";
+import { TEST } from "./env.mjs";
 import { createCustomer, unique, uniqueEmail } from "./factories.mjs";
 import { Client } from "./http.mjs";
 import { drainQueue as drainQueueOnce } from "./queue.mjs";
@@ -400,13 +398,4 @@ export function textOf(html) {
     .replaceAll("&amp;", "&")
     .replaceAll("&quot;", '"')
     .replace(/\s+/g, " ");
-}
-
-/** Whether the mail side of notify({ email: true }) is in place (owned by the mail area). */
-export function mailFromNotifyIsLive() {
-  try {
-    return fs.readFileSync(path.join(WEB_ROOT, "src", "lib", "notifications.ts"), "utf8").includes("queueEmail");
-  } catch {
-    return false;
-  }
 }

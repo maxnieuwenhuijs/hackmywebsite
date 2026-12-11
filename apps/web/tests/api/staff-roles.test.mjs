@@ -246,7 +246,8 @@ test("SUPPORT sees no refund button on the payments page, and a forged refund or
   assert.ok(/>Refund unused credit<\/summary>/.test(forAdmin.html) && forAdmin.text.includes("Remove credit"), "an admin is given the refund on the same page");
   assert.ok(page.html.includes("data-role-note"), "the page says which role the money actions need");
 
-  const since = new Date(Date.now() - 1000);
+  // No slack: the test before this one ends with a refusal of its own, which can be less than a second old.
+  const since = new Date();
   const refund = pickForm(await captureForms(admin, pageFor(user.email)), `value="${payment.id}"`);
   await expectRefused(support, await replayForm(support, refund, { amountEur: "10", reason: "Forged by the support role" }), { action: "payment.refund", role: "SUPPORT", needs: "OPS" });
   const adjust = pickForm(await captureForms(admin, "/admin/payments"), 'name="email"');

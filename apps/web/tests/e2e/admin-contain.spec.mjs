@@ -1,7 +1,7 @@
 // Containment in a real browser (docs/ABUSE-RESPONSE.md step 5): staff stop the run of a
 // ticket with a reason and a tick, see what happened and who pays where they are looking,
-// place a hold and release it on the holds page. Plus the one thing staff can do with a
-// sealed report: have a new delivery code mailed to its owner, without seeing it.
+// place a hold and release it on the holds page. The new delivery code that staff can have
+// mailed to the owner of a report is step 10 of admin-journey.spec.mjs.
 //
 // No worker claims anything: runs are fixtures. A scenario whose fixture run was swept
 // out of the global queue by another suite is arranged again.
@@ -172,41 +172,6 @@ test("a ticket stops its run and places a hold, and the holds page releases it",
     await page.goto(`/admin/customers/${customer.user.id}`);
     await expect(page.locator("[data-under-hold]")).toHaveCount(0);
   });
-
-  expect(appErrors(errors)).toEqual([]);
-});
-
-test("the customer page sends the owner a new delivery code and shows neither the code nor the link", async ({ page, context }) => {
-  const errors = trackPageErrors(page);
-  const { customer, sealed } = await sealedCustomer();
-  await signIn(context, TEST.adminEmail);
-  await page.goto(`/admin/customers/${customer.user.id}`);
-
-  const cell = page.locator(`[data-reissue="${sealed.run.id}"]`);
-  await expect(cell).toContainText("It goes to the account address only. You never see the code or the link.");
-  await cell.locator("summary").click();
-  // The browser refuses the form without the tick.
-  await cell.getByRole("button", { name: "Send", exact: true }).click();
-  await expect(page).not.toHaveURL(/[?&](ok|error)=/);
-  await expect(cell.locator("form")).toContainText(`Mail a new code for ${customer.domain.hostname} to ${customer.user.email}. The current code stops working.`);
-  await cell.locator('input[name="confirm"]').check();
-  await shot(page, "customer-reissue");
-  await cell.getByRole("button", { name: "Send", exact: true }).click();
-
-  await expect(page).toHaveURL(/ok=reissue-(sent|pending)&run=[a-z0-9]+#runs$/);
-  const notice = page.locator('#runs [data-notice="ok"]');
-  await expect(notice).toBeInViewport();
-  await expect(notice).toContainText(`A new code for the report of ${customer.domain.hostname}`);
-  await expect(notice).toContainText("The old code no longer works.");
-  await shot(page, "customer-reissued");
-
-  // Nothing on the page is a delivery code or a delivery link.
-  const visible = await page.locator("body").innerText();
-  expect(visible).not.toMatch(/\b[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}\b/);
-  const source = await page.content();
-  expect(source).not.toContain(sealed.token);
-  expect(source).not.toContain("/delivery/");
-  expect(await prisma.deliveryCode.count({ where: { bundleId: sealed.bundle.id } })).toBe(2);
 
   expect(appErrors(errors)).toEqual([]);
 });

@@ -1,11 +1,12 @@
 // The customer's side of a run, in a real browser: the steps that queue it (consent for
-// every depth, a second consent for Deep), stopping it, and the live notes on its page.
+// every depth, a second consent for Deep), stopping it, and the live notes on its page. Cancelling one that
+// still waits is step 12a of customer-journey.spec.mjs.
 // The tests that claim from the global run queue drain it first and finish their run.
 
 import { expect, test } from "@playwright/test";
 import { signIn, trackPageErrors } from "../support/browser.mjs";
 import { disconnect, prisma } from "../support/db.mjs";
-import { appErrors, backButton, chooseTest, hydrated, nextButton, queueAssessment, queueRunOverHttp, runIdFromUrl, runStatusBadge, statCard, stepHeading, swarmPanel } from "../support/journey.mjs";
+import { appErrors, backButton, chooseTest, hydrated, nextButton, queueRunOverHttp, runIdFromUrl, runStatusBadge, statCard, stepHeading, swarmPanel } from "../support/journey.mjs";
 import { PRICE, claimRun, closeRuns, runCustomer, seededWorker, uploadReport } from "../support/runs.mjs";
 
 const worker = seededWorker();
@@ -134,38 +135,6 @@ test("what is missing before a run can be queued is named, with the way to fix i
   await expect(other.locator('button[data-start="PENTEST"]')).toHaveText(/Pay €990 and start/);
   await expect(other.getByText("Two things are needed before a test can start.", { exact: false })).toHaveCount(0);
   await second.close();
-});
-
-test("a customer cancels a run that waits: one tick, one click, nothing charged (D17)", async ({ page, context }) => {
-  const errors = trackPageErrors(page);
-  const { user, domain } = await runCustomer({ prefix: "runs-cancel-q", signIn: false });
-  await signIn(context, user.email);
-  const runId = await queueAssessment(page, { host: domain.hostname });
-  runIds.push(runId);
-
-  await expect(page.getByRole("heading", { name: "Need to stop?" })).toBeVisible();
-  await expect(page.getByText("This run has not started. Cancelling it costs nothing and the full hold goes back to your balance.")).toBeVisible();
-  const confirm = page.locator('input[name="confirm"]');
-  await page.getByRole("button", { name: "Cancel assessment" }).click();
-  expect(await confirm.evaluate((element) => element.validity.valueMissing), "the tick is required").toBe(true);
-  await expect(runStatusBadge(page)).toHaveText("QUEUED");
-
-  await confirm.check();
-  await page.getByRole("button", { name: "Cancel assessment" }).click();
-  await expect(page).toHaveURL(new RegExp(`/assessments/${runId}\\?cancel=done$`));
-  await expect(page.getByText("The assessment was cancelled before it started. Nothing was charged and the hold is back on your balance.")).toBeVisible();
-  await expect(runStatusBadge(page)).toHaveText("CANCELLED");
-  await expect(statCard(page, "Charged")).toContainText("€0.00");
-  await expect(statCard(page, "Price")).toContainText("hold released");
-  await expect(page.getByRole("heading", { name: "Need to stop?" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Run again?" })).toBeVisible();
-  await expect(swarmPanel(page)).toContainText("archive");
-
-  const wallet = await prisma.wallet.findUniqueOrThrow({ where: { userId: user.id } });
-  expect([wallet.balanceCents, wallet.heldCents]).toEqual([PRICE.RECON, 0]);
-  await page.goto("/notifications");
-  await expect(page.getByText(`Assessment cancelled for ${domain.hostname}`)).toHaveCount(1);
-  expect(appErrors(errors)).toEqual([]);
 });
 
 test("a customer stops a run that is being worked on: the page follows the stop to its end and shows what was charged (D17, D18)", async ({ page, context }) => {

@@ -1,7 +1,8 @@
 // Domain ownership in the browser, as a customer and as staff see it, one screen per step:
-// add a domain, come back to the same value, verify by DNS and by role mailbox, upload a
-// signed authorization and have it approved, find the way out of an expired proof, and
-// remove a domain after confirming.
+// add a domain, come back to the same value, verify by DNS, upload a signed authorization
+// and have it approved, find the way out of an expired proof, and remove a domain after
+// confirming. The role mailbox and a run that waits for a lapsed proof are steps 4 and 12b
+// of customer-journey.spec.mjs.
 
 import { expect, test } from "@playwright/test";
 import { signIn, trackPageErrors } from "../support/browser.mjs";
@@ -9,8 +10,7 @@ import { disconnect, prisma } from "../support/db.mjs";
 import { TEST } from "../support/env.mjs";
 import { uniqueEmail, uniqueHost } from "../support/factories.mjs";
 import { hydrated, nextButton, stepHeading } from "../support/journey.mjs";
-import { waitForMail } from "../support/mail.mjs";
-import { PDF_BYTES, SIGNER, closeRunFixtures, closedByAnotherSuite, codeFromMail, networkReady, openRunFixture, publishTxt, verifiedDomainFixture } from "../support/verify.mjs";
+import { PDF_BYTES, SIGNER, networkReady, publishTxt, verifiedDomainFixture } from "../support/verify.mjs";
 
 test.afterAll(async () => {
   await disconnect();
@@ -83,50 +83,6 @@ test("a customer adds a domain, comes back later to the same value and verifies 
   await expect(panel(page, host).getByText(`The TXT record _hackmywebsite.${host} carried your value.`)).toBeVisible();
   await page.goto("/domains");
   await expect(page.getByRole("link", { name: "Proof and renewal" })).toBeVisible();
-  expect(errors).toEqual([]);
-});
-
-test("the role-mailbox code arrives by mail only and verifies the domain", async ({ page, context }) => {
-  const errors = trackPageErrors(page);
-  const host = uniqueHost("ui");
-  const email = uniqueEmail("ui");
-  await signIn(context, email);
-  await addDomain(page, host);
-
-  await chooseMethod(page, host, "Role mailbox");
-  await onScreen(page, "Where do we mail the code?");
-  const mailbox = page.getByRole("radio", { name: "security@" });
-  await expect(mailbox).toBeChecked();
-  await expect(panel(page, host)).toContainText(email);
-
-  // An ordinary mailbox is not one of the answers, and the server refuses it in words a customer understands.
-  await expect(page.getByRole("radio")).toHaveCount(7);
-  await mailbox.evaluate((radio, address) => {
-    radio.value = address;
-  }, `ceo@${host}`);
-  await page.getByRole("button", { name: "Send code" }).click();
-  await flashed(page, "The code can only go to a role mailbox");
-  await page.reload();
-  await expect(mailbox).toBeChecked();
-
-  const since = Date.now();
-  await page.getByRole("button", { name: "Send code" }).click();
-  await onScreen(page, "Enter the code");
-  const code = codeFromMail(await waitForMail({ to: `security@${host}`, since }));
-  await expect(page.locator("body")).not.toContainText(code);
-  expect(page.url()).not.toContain(code);
-  await expect(panel(page, host)).toContainText(`A code went to security@${host}`);
-
-  await page.getByLabel("Code from the mail").fill("00000000" === code ? "11111111" : "00000000");
-  await page.getByRole("button", { name: "Verify", exact: true }).click();
-  await flashed(page, "That code is not correct");
-
-  await page.getByLabel("Code from the mail").fill(code);
-  await page.getByRole("button", { name: "Verify", exact: true }).click();
-  await onScreen(page, host);
-  await expect(chip(panel(page, host), "verified")).toHaveText("Verified");
-  await panel(page, host).getByText("Proof on record").click();
-  await expect(panel(page, host).getByText(`The code we mailed to security@${host} was entered.`)).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -232,49 +188,5 @@ test("a customer removes a domain after confirming, and can add it again", async
   // Added again: the same name comes back, not verified, ready for a new proof.
   await addDomain(page, host);
   await expect(chip(panel(page, host), "pending")).toHaveText("Not verified");
-  expect(errors).toEqual([]);
-});
-
-test("an assessment that waits for a lapsed proof is back in the queue once the customer verifies again", async ({ page, context }) => {
-  const errors = trackPageErrors(page);
-  // The queue is one line for every suite, and the suites that claim runs empty it first. If that
-  // closed the run in the moment it was queued here, the scenario is played again from the start.
-  for (let attempt = 1; ; attempt++) {
-    const host = uniqueHost("ui");
-    const email = uniqueEmail("ui");
-    await signIn(context, email);
-    const user = await prisma.user.findUniqueOrThrow({ where: { email } });
-    const { domain } = await verifiedDomainFixture(user, host, { expiresInDays: -2, verifiedDaysAgo: 92 });
-    // Parked in the database, never claimed: the worker queue belongs to the run tests.
-    const run = await openRunFixture(user, domain);
-    try {
-      await page.goto("/domains");
-      const card = page.getByRole("region", { name: "Domains in your account" });
-      await expect(card).toContainText("1 assessment waits for this domain to be verified again.");
-      await card.getByRole("link", { name: "Verify again" }).click();
-      const waiting = panel(page, host).locator('[data-runs="parked"]');
-      await expect(waiting).toContainText("1 assessment for this domain waits for a valid proof.");
-      await expect(waiting.getByRole("link", { name: "Open the assessment" })).toHaveAttribute("href", `/assessments/${run.id}`);
-
-      await panel(page, host).getByRole("link", { name: "Verify again" }).click();
-      await onScreen(page, "How do you prove it is yours?");
-      await chooseMethod(page, host, "Role mailbox");
-      const since = Date.now();
-      await page.getByRole("button", { name: "Send code" }).click();
-      const code = codeFromMail(await waitForMail({ to: `security@${host}`, since }));
-      await page.getByLabel("Code from the mail").fill(code);
-      await page.getByRole("button", { name: "Verify", exact: true }).click();
-
-      await onScreen(page, host);
-      await expect(chip(panel(page, host), "verified")).toHaveText("Verified");
-      await expect(panel(page, host).locator('[data-runs="resumed"]')).toContainText("1 assessment that waited for this proof is back in the queue, in its old place.");
-      await expect(panel(page, host).locator('[data-runs="parked"]')).toHaveCount(0);
-      break;
-    } catch (error) {
-      if (attempt >= 3 || !(await closedByAnotherSuite([run.id]))) throw error;
-    } finally {
-      await closeRunFixtures([run.id]);
-    }
-  }
   expect(errors).toEqual([]);
 });

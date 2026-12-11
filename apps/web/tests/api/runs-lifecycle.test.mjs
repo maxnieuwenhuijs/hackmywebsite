@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { disconnect, prisma } from "../support/db.mjs";
 import { waitForApp } from "../support/http.mjs";
 import { waitForMail } from "../support/mail.mjs";
-import { PRICE, claimRun, closeRuns, drainQueue, feed, mustQueue, runCustomer, seededWorker, uploadReport, waitFor } from "../support/runs.mjs";
+import { PRICE, claimRun, closeRuns, drainQueue, feed, mustQueue, runCustomer, seededWorker, uploadReport } from "../support/runs.mjs";
 
 const worker = seededWorker();
 const created = [];

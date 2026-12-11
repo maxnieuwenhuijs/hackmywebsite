@@ -1,11 +1,11 @@
 // What the customer sees after a run is settled: the wallet page and the run page must
 // tell the same story about the same money. The runs are driven through the worker API,
-// the browser only reads.
+// the browser only reads. One run at a time is in steps 11a and 11b of customer-journey.spec.mjs.
 
 import { expect, test } from "@playwright/test";
-import { signIn, trackPageErrors } from "../support/browser.mjs";
+import { signIn } from "../support/browser.mjs";
 import { disconnect, prisma } from "../support/db.mjs";
-import { cents, ledgerRows, statCard, walletFigures } from "../support/journey.mjs";
+import { cents, ledgerOfRun, statCard, walletFigures } from "../support/journey.mjs";
 import { assertBooks } from "../support/money.mjs";
 import { PRICE, cancelAsCustomer, claimRun, closeRuns, drainQueue, mustQueue, runCustomer, seededWorker, uploadReport } from "../support/runs.mjs";
 
@@ -18,17 +18,6 @@ test.afterAll(async () => {
 });
 
 const ledgerCard = (page) => page.getByRole("heading", { name: "Ledger", exact: true }).locator("xpath=../..");
-const lotsCard = (page) => page.getByRole("heading", { name: "Credit lots" }).locator("xpath=../..");
-
-/** The ledger rows on /wallet that link to one run, newest first, as [kind, text, cents, available after]. */
-async function ledgerOfRun(page, runId) {
-  const rows = ledgerCard(page).locator("xpath=./div[2]/div").filter({ has: page.locator(`a[href="/assessments/${runId}"]`) });
-  const texts = await rows.allInnerTexts();
-  return texts.map((text) => {
-    const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
-    return [lines[0], lines[1], cents(lines.at(-1)), cents(text.match(/available after (-?€[\d,.]+)/)[1])];
-  });
-}
 
 /** One run of this customer, from the form to the end the test asks for. Returns the run id. */
 async function settle(customer, how) {
@@ -56,70 +45,6 @@ async function settle(customer, how) {
   expect(done.status).toBe(200);
   return runId;
 }
-
-test("after a normal completion of a Quick scan the wallet and the run page show the €249.00 price charged and €51.00 left", async ({ page, context }) => {
-  const customer = await runCustomer({ prefix: "money-e2e-normal", balanceCents: 30_000 });
-  const runId = await settle(customer, "normal");
-  await signIn(context, customer.user.email);
-  const errors = trackPageErrors(page);
-
-  await page.goto("/wallet");
-  expect(await walletFigures(page)).toEqual({ availableCents: 5_100, balanceCents: 5_100, heldCents: 0 });
-  expect(await ledgerRows(page)).toEqual([
-    { kind: "CHARGE", cents: -24_900 },
-    { kind: "RELEASE", cents: 24_900 },
-    { kind: "HOLD", cents: -24_900 },
-    { kind: "TOPUP", cents: 30_000 },
-  ]);
-  expect(await ledgerOfRun(page, runId)).toEqual([
-    ["CHARGE", "Charged for the run", -24_900, 5_100],
-    ["RELEASE", "Hold released", 24_900, 30_000],
-    ["HOLD", "Price held for a run", -24_900, 5_100],
-  ]);
-  await expect(ledgerCard(page)).toContainText("4 entries, newest first");
-  await expect(ledgerCard(page)).toContainText(`run for ${customer.domain.hostname}`);
-  await expect(ledgerCard(page)).toContainText("-€249.00");
-  await expect(ledgerCard(page)).toContainText("available after €51.00");
-  await expect(lotsCard(page)).toContainText("€51.00 left");
-  await expect(lotsCard(page)).toContainText("from €300.00");
-
-  await page.goto(`/assessments/${runId}`);
-  await expect(statCard(page, "Price")).toContainText("€249.00");
-  await expect(statCard(page, "Price")).toContainText("hold released");
-  await expect(statCard(page, "Charged")).toContainText("€249.00");
-  await expect(statCard(page, "Charged")).toContainText("final amount");
-  await expect(page.getByRole("heading", { name: "Clean result" })).toHaveCount(0);
-  await assertBooks(customer.user.id);
-  expect(errors).toEqual([]);
-});
-
-test("after a clean completion of a Quick scan both pages show €50.00 kept and €199.00 credited back", async ({ page, context }) => {
-  const customer = await runCustomer({ prefix: "money-e2e-clean", balanceCents: PRICE.RECON });
-  const runId = await settle(customer, "clean");
-  await signIn(context, customer.user.email);
-  const errors = trackPageErrors(page);
-
-  await page.goto("/wallet");
-  expect(await walletFigures(page)).toEqual({ availableCents: 19_900, balanceCents: 19_900, heldCents: 0 });
-  expect(await ledgerOfRun(page, runId)).toEqual([
-    ["CLEAN_CREDIT", "Clean result: charge credited back", 19_900, 19_900],
-    ["CHARGE", "Charged for the run", -24_900, 0],
-    ["RELEASE", "Hold released", 24_900, 24_900],
-    ["HOLD", "Price held for a run", -24_900, 0],
-  ]);
-  await expect(ledgerCard(page)).toContainText("5 entries, newest first");
-  await expect(ledgerCard(page)).toContainText("+€199.00");
-  await expect(ledgerCard(page)).toContainText("available after €199.00");
-  await expect(lotsCard(page)).toContainText("€199.00 left");
-
-  await page.goto(`/assessments/${runId}`);
-  await expect(statCard(page, "Charged")).toContainText("€50.00");
-  await expect(statCard(page, "Charged")).toContainText("final amount");
-  await expect(page.getByRole("heading", { name: "Clean result" })).toBeVisible();
-  await expect(page.getByText("We credited €199.00 back to your balance. This run cost you €50.00.")).toBeVisible();
-  await assertBooks(customer.user.id);
-  expect(errors).toEqual([]);
-});
 
 test("four runs with four endings: for each one the wallet's rows add up to what its run page says was charged", async ({ page, context }) => {
   const customer = await runCustomer({ prefix: "money-e2e-four", balanceCents: 4 * PRICE.RECON });

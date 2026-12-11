@@ -32,8 +32,6 @@ export const STRIPE = {
 export const STRIPE_CHECKOUT = Boolean(STRIPE.secretKey && STRIPE.webhookSecret && STRIPE.apiBase);
 /** The webhook endpoint can verify what a test signs. */
 export const STRIPE_WEBHOOK = Boolean(STRIPE.webhookSecret);
-/** The wallet uses the local dev provider (no Stripe keys in the stack). */
-export const DEV_PAYMENTS = !STRIPE_CHECKOUT && APP_ENV.ALLOW_DEV_PAYMENTS === "1" && !(STRIPE.secretKey && STRIPE.webhookSecret);
 
 export const SKIP_NO_CHECKOUT = STRIPE_CHECKOUT
   ? false

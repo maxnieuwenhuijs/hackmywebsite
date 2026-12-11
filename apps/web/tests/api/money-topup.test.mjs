@@ -150,7 +150,7 @@ test("paying credits the wallet once: balance, a 42-day lot, a TOPUP row, a noti
 
   const page = await readPage(client, "/wallet");
   assert.match(page.text, /Available now €200\.00/);
-  assert.match(page.text, /€200\.00 left from €200\.00 · stripe expires \d{2}\/\d{2}\/\d{4}/);
+  assert.match(page.text, /€200\.00 left from €200\.00 · Card payment expires \d{2}\/\d{2}\/\d{4}/);
   assert.match(page.text, /Paid/);
   assert.match(page.html, new RegExp(`href="${done.charge.receipt_url.replaceAll("/", "\\/")}"`), "the payment history links the receipt");
 });
