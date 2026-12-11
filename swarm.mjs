@@ -325,6 +325,9 @@ function rosterTierFor({ mode = 'swarm', aggressive = false, budgetUsd = 0 } = {
 }
 
 const live = new Map();
+// Stop orders per engagement. Killing the running lanes is not enough: the round loop would
+// simply start the next round, so a stopped run kept scanning (2026-12-11, a customer cancel).
+const cancelled = new Set();
 export const swarmBus = new Map(); // id -> EventEmitter-like via callback list
 
 function save(dir, state) {
@@ -420,8 +423,17 @@ export function parseJson(text) {
 function killTree(child) {
   if (!child || child.killed) return;
   try {
-    if (process.platform === 'win32') spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-    else child.kill('SIGTERM');
+    if (process.platform === 'win32') {
+      spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+      return;
+    }
+    child.kill('SIGTERM');
+    // A lane that ignores SIGTERM (or waits on a child that does) kept scanning after a stop
+    // order; escalate once so a cancelled engagement really ends.
+    const pid = child.pid;
+    setTimeout(() => {
+      try { process.kill(pid, 'SIGKILL'); } catch {}
+    }, 5_000).unref();
   } catch {}
 }
 
@@ -693,7 +705,10 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
   child.stderr.on('data', (c) => { if (rec.stderr) rec.stderr += c; else rec.stderr = c; });
 
   return new Promise((resolve) => {
+    let settled = false;
     const done = () => {
+      if (settled) return;
+      settled = true;
       clearTimeout(hardStop);
       clearInterval(wd);
       events.end();
@@ -731,6 +746,9 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
     };
     child.on('error', done);
     child.on('close', done);
+    // 'exit' fires when the direct child dies; 'close' waits for every pipe holder, including
+    // grandchildren a killed lane left behind. Waiting for 'close' alone can hang a stop order.
+    child.on('exit', () => setTimeout(done, 250));
   });
 }
 
@@ -971,6 +989,8 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
 }
 
 export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode = 'swarm' }) {
+  const runKey = String(id);
+  cancelled.delete(runKey);
   const dir = path.join(SCANS, id);
   fs.mkdirSync(path.join(dir, 'agents'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'board.jsonl'), '');
@@ -1070,6 +1090,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
 
   let active = exploreRoles.map((r) => ({ role: r, round: 1, retry: 0, angle: null }));
   for (let round = 1; round <= MAX_ROUNDS; round++) {
+    if (cancelled.has(runKey)) { state.status = 'CANCELLED'; break; }
     state.rounds = round;
     const queue = active.slice();
     const survivors = [];
@@ -1077,6 +1098,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
 
     const worker = async () => {
       while (queue.length) {
+        if (cancelled.has(runKey)) break;
         if (state.spentUsd >= exploreCapUsd) break;
         if (Object.keys(state.agents).length >= agentCap) break;
         const job = queue.shift();
@@ -1138,11 +1160,12 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
 
   // The final gate. After this pass findings.json holds only what the Overseer re-proved or
   // partially confirmed; report_ai.mjs and verify_claims.mjs never see rejected claims.
-  if (overseerRole && (readFindings(dir).findings || []).length) {
+  if (!cancelled.has(runKey) && overseerRole && (readFindings(dir).findings || []).length) {
     await runOverseerPass('final');
   }
   state.findings = (readFindings(dir).findings || []).length;
 
+  if (cancelled.has(runKey)) state.status = 'CANCELLED';
   state.status = state.status === 'running' ? 'COMPLETE' : state.status;
   state.phase = 'done';
   state.endedAt = Date.now();
@@ -1178,15 +1201,18 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
   save(dir, state);
   emit({ type: 'done', state });
   swarmBus.delete(id);
+  cancelled.delete(runKey);
   return state;
 }
 
 export function stopSwarm(id) {
+  // Record the stop first: a lane that dies now must not be replaced by the next round.
+  cancelled.add(String(id));
   let stopped = false;
   for (const [, entry] of live) {
     if (entry.scanId !== id) continue; // only this engagement's agents
     killTree(entry.child);
     stopped = true;
   }
-  return stopped;
+  return true;
 }
