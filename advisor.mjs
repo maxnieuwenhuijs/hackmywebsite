@@ -62,14 +62,14 @@ function fallbackAdvice(reason) {
       generatedAt: new Date().toISOString(),
       reason,
       headline: PACKAGE_HEADLINE.en,
-      summary: "This run stopped at the budget limit. More budget buys coverage and verification, not a guarantee of new findings.",
+      summary: "This run stopped before coverage was complete. More coverage buys checking and depth, not a guarantee of new findings.",
       confidence: "medium",
       items: [
         { title: "Test authentication and roles systematically", extraBudgetUsd: extra, what: "Test every role and object with two accounts, including vertical privileges.", why: "The current run stopped before every role and object was tested.", expected: "More confidence in access-control findings." },
         { title: "Verify the impact of the findings", extraBudgetUsd: Math.round(extra * 0.8), what: "Try to prove the reported access problems with your own test data and restore it.", why: "Access without login is not yet proven data exposure.", expected: "Evidence of real impact instead of a suspicion." },
         { title: "Finish browser and chain tests", extraBudgetUsd: Math.round(extra * 0.6), what: "Test the full browser flow, rate limiting and combinations between findings.", why: "Single endpoints say little about an exploitable chain.", expected: "Better prioritisation and less manual work." },
       ],
-      limits: "More budget increases coverage, but not automatically the number of findings. A clean run remains a valid result.",
+      limits: "More coverage increases the tested surface, but not automatically the number of findings. A clean run remains a valid result.",
     };
   }
   return {
@@ -78,14 +78,14 @@ function fallbackAdvice(reason) {
     generatedAt: new Date().toISOString(),
     reason,
     headline: PACKAGE_HEADLINE.nl,
-    summary: "Deze run is gestopt door het budget. Meer budget koopt extra dekking en verificatie, geen garantie op nieuwe kwetsbaarheden.",
+    summary: "Deze run stopte voordat de dekking compleet was. Meer dekking koopt extra controle en diepgang, geen garantie op nieuwe kwetsbaarheden.",
     confidence: "middel",
     items: [
       { title: "Authenticatie en rollen systematisch testen", extraBudgetUsd: extra, what: "Test elke rol en elk object met twee accounts, inclusief verticale rechten.", why: "De huidige run stopte voordat alle rollen en objecten waren getest.", expected: "Meer zekerheid over access-control fouten." },
       { title: "Bevindingen exploitationeel verifiëren", extraBudgetUsd: Math.round(extra * 0.8), what: "Probeer de gemelde toegangsproblemen met eigen testdata aantoonbaar te maken en weer te herstellen.", why: "Toegang zonder login is nog geen bewezen datalek.", expected: "Bewijs of de impact echt is, in plaats van vermoedelijk." },
       { title: "Browser- en ketentests afmaken", extraBudgetUsd: Math.round(extra * 0.6), what: "Test de volledige browserflow, rate limiting en combinaties tussen bevindingen.", why: "Losse endpoints zeggen weinig over een exploiteerbare keten.", expected: "Betere prioritering en minder handmatig werk." },
     ],
-    limits: "Meer budget verhoogt de dekking, maar niet automatisch het aantal kwetsbaarheden. Een schone run blijft een geldig resultaat.",
+    limits: "Meer dekking vergroot het geteste oppervlak, maar niet automatisch het aantal kwetsbaarheden. Een schone run blijft een geldig resultaat.",
   };
 }
 
@@ -167,13 +167,13 @@ Schrijf alleen geldige JSON in deze vorm:
 
 Regels:
 - Baseer je alleen op deze run en de vorige run. Verzin geen kwetsbaarheden of coverage.
-- Meer budget koopt tijd, dekking, verificatie en diepgang. Het garandeert geen nieuwe kwetsbaarheden.
+- Een groter pakket koopt tijd, dekking, verificatie en diepgang. Het garandeert geen nieuwe kwetsbaarheden.
 - Geef 2 tot 4 items, gesorteerd op prioriteit.
 - Noem geen tokens, wachtwoorden, persoonsgegevens of klantgegevens.
 - Als een punt al bevestigd is, stel dan verificatie of impactmeting voor, niet opnieuw zoeken.
 - Als de vorige run iets al heeft getest, stel dan iets anders voor.
 - extraBudgetUsd is een realistische extra opdracht, geen exacte prijs. Het getal is alleen voor intern gebruik.
-- Noem in headline, summary, items en limits nooit een bedrag, prijs, valuta (zoals $, €, dollar of euro), punten of credits, en geen tokens of kosten van de scan. Ook niet als de vorige run of het vorige advies dat wel deed. Schrijf "een groter pakket" of "meer budget", zonder getal.
+- Noem in headline, summary, items en limits nooit een bedrag, prijs, valuta (zoals $, €, dollar of euro), punten of credits, en geen tokens of kosten van de scan. Ook niet als de vorige run of het vorige advies dat wel deed. Schrijf "een groter pakket", zonder getal.
 - Geen markdown, geen codeblokken, alleen JSON.`;
 
 async function runModel() {
