@@ -20,6 +20,7 @@ import { findingKind } from "@/lib/finding-kinds";
 import { enrichRunFindings, formatPercent, type EnrichedFinding } from "@/lib/vuln-intel";
 import { FinalReportCard } from "@/components/portal/final-report-card";
 import { SwarmThinking } from "@/components/portal/swarm-thinking";
+import { FindingsControls } from "@/components/portal/findings-controls";
 import { IconLines, MoreInfo } from "@/components/portal/more-info";
 import { BTN_SECONDARY } from "@/lib/ui";
 import { cancelAssessmentAction } from "../actions";
@@ -224,6 +225,14 @@ export default async function AssessmentDetailPage({
   // The live list is sorted strongest first and can be narrowed to one severity, so a run that is
   // still producing findings stays readable. The choice lives in the query, so a page refresh keeps it.
   const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+  // The same colour and symbol the finding rows use, so the filter reads at a glance.
+  const SEVERITY_ICON: Record<string, { icon: string; tone: string }> = {
+    critical: { icon: "dangerous", tone: "text-red-600" },
+    high: { icon: "warning", tone: "text-red-500" },
+    medium: { icon: "priority_high", tone: "text-amber-500" },
+    low: { icon: "info", tone: "text-blue-500" },
+    info: { icon: "info", tone: "text-slate-400" },
+  };
   const severityOf = (finding: { severity?: string }) => (finding.severity || "info").toLowerCase();
   const severityFilter = typeof query.sev === "string" ? query.sev.toLowerCase() : "all";
   const sortOrder = query.sort === "weak" || query.sort === "status" ? query.sort : "strong";
@@ -404,38 +413,26 @@ export default async function AssessmentDetailPage({
               <span className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("findings.found", { count: findings.length })}</span>
             </div>
             {findings.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-100 px-5 py-2.5 text-[11px]">
-                <span className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("findings.sort")}</span>
-                {[
-                  { key: "strong", label: t("findings.sortStrong") },
-                  { key: "weak", label: t("findings.sortWeak") },
-                  { key: "status", label: t("findings.sortStatus") },
-                ].map((option) => (
-                  <a
-                    key={option.key}
-                    href={`?sev=${encodeURIComponent(severityFilter)}&sort=${option.key}`}
-                    className={sortOrder === option.key ? "font-semibold text-blue-700 underline" : "text-slate-600 hover:underline"}
-                  >
-                    {option.label}
-                  </a>
-                ))}
-                <span className="ml-2 font-semibold uppercase tracking-[0.06em] text-slate-500">{t("findings.severity")}</span>
-                <a
-                  href={`?sev=all&sort=${sortOrder}`}
-                  className={severityFilter === "all" ? "font-semibold text-blue-700 underline" : "text-slate-600 hover:underline"}
-                >
-                  {t("findings.all")}
-                </a>
-                {severityChoices.map((severity) => (
-                  <a
-                    key={severity}
-                    href={`?sev=${encodeURIComponent(severity)}&sort=${sortOrder}`}
-                    className={severityFilter === severity ? "font-semibold text-blue-700 underline" : "text-slate-600 hover:underline"}
-                  >
-                    {findingWord(root, "severity", severity)}
-                  </a>
-                ))}
-              </div>
+              <FindingsControls
+                sort={sortOrder}
+                severity={severityFilter}
+                sortLabel={t("findings.sort")}
+                severityLabel={t("findings.severity")}
+                sortOptions={[
+                  { value: "strong", label: t("findings.sortStrong"), icon: "arrow_downward", tone: "text-blue-700" },
+                  { value: "weak", label: t("findings.sortWeak"), icon: "arrow_upward", tone: "text-blue-700" },
+                  { value: "status", label: t("findings.sortStatus"), icon: "sort", tone: "text-slate-500" },
+                ]}
+                severityOptions={[
+                  { value: "all", label: t("findings.all"), icon: "filter_list", tone: "text-slate-500" },
+                  ...severityChoices.map((severity) => ({
+                    value: severity,
+                    label: findingWord(root, "severity", severity),
+                    icon: SEVERITY_ICON[severity]?.icon ?? "info",
+                    tone: SEVERITY_ICON[severity]?.tone ?? "text-slate-400",
+                  })),
+                ]}
+              />
             ) : null}
             {findings.length > 0 && shownFindings.length === 0 ? (
               <p className="px-5 py-6 text-sm text-slate-500">{t("findings.noMatches")}</p>
