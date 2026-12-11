@@ -51,13 +51,15 @@ test("the login page mails a link and says how long it lasts", async ({ page }) 
   await expect(page.getByText("local mode")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Enter local portal" })).toHaveCount(0);
   await expect(page.getByText("We mail you a link and a code")).toBeVisible();
+  await expect(page.getByText("Works once, valid for 30 minutes")).toBeVisible();
 
   const email = uniqueEmail("browser");
   const since = Date.now();
   await page.getByLabel("Work email").fill(email);
   await page.getByRole("button", { name: "Send magic link" }).click(SUBMIT);
-  await expect(page.getByRole("status")).toContainText("Sign-in link on its way");
-  await expect(page.getByRole("status")).toContainText("Works once, valid for 30 minutes");
+  await expect(page.getByRole("status")).toContainText(`Sign-in link on its way to ${email}`);
+  // One thing to do per screen: the address was the step before.
+  await expect(page.getByLabel("Work email")).toHaveCount(0);
 
   const message = await waitForMail({ to: email, since });
   expect(message.subject).toBe("Your sign-in link for hackmywebsite.ai");
@@ -111,6 +113,12 @@ test("the code from the mail signs in on the login page, without opening the lin
   await expect(field).toHaveAttribute("inputmode", "numeric");
   const code = signInCodeFrom(await waitForMail({ to: email, since }));
 
+  // A typing error in the address: one step back, where it still stands and can be corrected.
+  await page.getByRole("link", { name: "Back", exact: true }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByLabel("Work email")).toHaveValue(email);
+  await expect(field).toHaveCount(0);
+
   // Somebody reads their mail first and comes back to the login page: the field is one click away.
   await page.goto("/login");
   await page.getByRole("link", { name: "I have a code" }).click();
@@ -129,6 +137,27 @@ test("the code from the mail signs in on the login page, without opening the lin
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Welcome back");
   // The address that was typed is not needed any more.
   expect((await page.context().cookies()).map((cookie) => cookie.name)).not.toContain("hmw_signin_to");
+  expect(errors).toEqual([]);
+});
+
+test("a new code comes with one press, on the same screen", async ({ page }) => {
+  const errors = trackPageErrors(page);
+  const email = uniqueEmail("browser");
+  await requestLink(page, email);
+  const field = page.getByLabel("Or type the code from the mail");
+  await field.fill("123");
+
+  const since = Date.now();
+  await page.getByRole("button", { name: "Send a new code" }).click(SUBMIT);
+  await expect(page).toHaveURL(/\/login\?sent=again$/, SUBMIT);
+  await expect(page.getByText("New code sent")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send a new code" })).toHaveCount(0);
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue("");
+
+  await field.fill(signInCodeFrom(await waitForMail({ to: email, since })));
+  await page.getByRole("button", { name: "Sign in" }).click(SUBMIT);
+  await expect(page).toHaveURL(/\/dashboard$/);
   expect(errors).toEqual([]);
 });
 

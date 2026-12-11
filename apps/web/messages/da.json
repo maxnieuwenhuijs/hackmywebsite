@@ -1581,11 +1581,12 @@
       "anon": "Loginlink på vej til den adresse, du indtastede",
       "expiry": "Virker én gang, gælder i {minutes} minutter",
       "spam": "Intet endnu? Kig i spammappen",
-      "wrong": "Forkert adresse? Indtast den igen nedenfor",
       "limit": "Højst {limit} links pr. {minutes} minutter, {daily} pr. dag"
     },
     "code": {
       "label": "Eller indtast koden fra mailen",
+      "again": "Send en ny kode",
+      "sentAgain": "Ny kode sendt",
       "have": "Jeg har en kode"
     },
     "signedOut": {

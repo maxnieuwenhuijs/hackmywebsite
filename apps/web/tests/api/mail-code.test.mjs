@@ -18,6 +18,7 @@ const SENT = /\/login\?sent=1$/;
 const WRONG = /\/login\?sent=1&error=code$/;
 const LOCKED = /\/login\?sent=1&error=codeLocked$/;
 const CODE_FORM = "data-sign-in-code";
+const AGAIN_FORM = "data-send-again";
 
 before(async () => {
   await waitForApp();
@@ -161,6 +162,43 @@ test("a newer mail replaces the code of the earlier one", async () => {
   const second = await askForMail(client, email);
   if (first.code !== second.code) assert.match((await enterSignInCode(client, first.code)).location, WRONG, "the older code");
   assert.match((await enterSignInCode(client, second.code)).location, /\/dashboard$/, "the newest code");
+});
+
+test("the screen after the mail has one thing to do, and a new code comes with one press", async () => {
+  const email = uniqueEmail("code");
+  const client = new Client();
+  assert.ok((await (await client.get("/login")).text()).includes('name="email"'));
+  const first = await askForMail(client, email);
+
+  // The address was the step before. The way back there, and the new mail, keep the page that was asked for.
+  const page = "/login?sent=1&next=%2Fwallet";
+  const html = await (await client.get(page)).text();
+  assert.ok(!html.includes('name="email"'), "no second form to fill in");
+  assert.match(html, /<a\b[^>]*href="\/login\?next=%2Fwallet"[^>]*>[\s\S]*?Back/);
+  const since = Date.now();
+  const asked = await client.submitActionForm(page, AGAIN_FORM);
+  assert.equal(asked.status, 303);
+  assert.match(asked.location, /\/login\?sent=again&next=%2Fwallet$/);
+  const code = signInCodeFrom(await waitForMail({ to: email, subject: "sign-in link", since }));
+  assert.match(code ?? "", /^\d{6}$/);
+  assert.match(await pageText(client, asked.location), /Sign-in link on its way to .+New code sent/);
+
+  if (first.code !== code) assert.match((await enterSignInCode(client, first.code)).location, WRONG, "the code of the first mail");
+  assert.match((await enterSignInCode(client, code, asked.location.replace(/^https?:\/\/[^/]+/, ""))).location, /\/wallet$/);
+  assert.equal(await sessionEmail(client), email);
+
+  // A browser that typed no address, or typed it too long ago, has nothing to send again.
+  const other = new Client();
+  assert.ok(!(await (await other.get("/login?sent=1")).text()).includes(AGAIN_FORM));
+  const late = uniqueEmail("code");
+  await askForMail(other, late);
+  const fields = actionFormFields(await (await other.get("/login?sent=1")).text(), AGAIN_FORM);
+  other.cookies.delete("hmw_signin_to");
+  const mails = await prisma.emailOutbox.count({ where: { toAddress: late } });
+  const refused = await postActionForm(other, "/login?sent=1", fields, {});
+  await refused.arrayBuffer().catch(() => undefined);
+  assert.match(refused.headers.get("location") || "", /\/login$/);
+  assert.equal(await prisma.emailOutbox.count({ where: { toAddress: late } }), mails, "no mail");
 });
 
 test("a code only works in the browser that asked for the mail, and nobody else can use up its tries", async () => {
@@ -307,6 +345,8 @@ test("a request past the mail limit keeps the code of the mail that did arrive",
   for (let mail = 0; mail < 3; mail++) last = await askForMail(client, email);
   const dropped = await requestSignInLink(client, email);
   assert.match(dropped.location, SENT, "the fourth mail is dropped, and the answer is the same");
+  const pressed = await client.submitActionForm("/login?sent=1", AGAIN_FORM);
+  assert.match(pressed.location, /\/login\?sent=again$/, "and so is the one asked for with the button");
   assert.match((await enterSignInCode(client, last.code)).location, /\/dashboard$/);
 });
 

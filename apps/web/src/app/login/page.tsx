@@ -5,13 +5,14 @@ import { AuthError } from "next-auth";
 import { auth, signIn, SignInCodeError, SignInMailError } from "@/auth";
 import { Icon } from "@/components/icon";
 import { Logo } from "@/components/logo";
+import { StepCard } from "@/components/portal/step-flow";
 import { devFlag } from "@/lib/dev-flags";
 import { SIGN_IN_LIMITS, SIGN_IN_LINK_MINUTES, normalizeAddress } from "@/lib/email-core";
 import { appBaseUrl, emailMode, supportEmail } from "@/lib/email-sender";
 import { sessionLimits } from "@/lib/session-core";
 import { currentSession } from "@/lib/sessions";
 import { SIGN_IN_CODES_PER_IP, SIGN_IN_CODE_LOCK_MINUTES } from "@/lib/sign-in-code-core";
-import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
+import { BTN_PRIMARY } from "@/lib/ui";
 import { LanguagePicker } from "@/components/language-picker";
 import { getT } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
@@ -39,8 +40,8 @@ function errorCodeFrom(target: unknown): string | null {
 }
 
 /**
- * The address that was typed, kept for the "on its way" notice so a typo is visible, and for the
- * code from the mail, for as long as that code works.
+ * The address that was typed, kept for the "on its way" notice so a typo is visible, for correcting it,
+ * and for the code from the mail, for as long as that code works.
  * A short-lived cookie for the login page only: the address never goes into the address bar,
  * and it is shown back to the browser that typed it, whether or not an account exists.
  */
@@ -55,41 +56,48 @@ function loginUrl(params: Record<string, string>, next: string | null): string {
   return text ? `/login?${text}` : "/login";
 }
 
+/**
+ * Mails the sign-in link and its code, and remembers the address for the next screen. The answer is the
+ * same whether or not an account exists for this address, and also when a limit quietly dropped the
+ * request. Gives the code of the error when no mail could be sent.
+ */
+async function mailLink(email: string, next: string | null): Promise<string | null> {
+  let failure: string | null = null;
+  try {
+    const result = await signIn("resend", { email, redirect: false, redirectTo: next ?? DEFAULT_RETURN_PATH });
+    failure = errorCodeFrom(result);
+  } catch (error) {
+    if (error instanceof SignInMailError) failure = error.reason;
+    else if (error instanceof AuthError) failure = "send";
+    else throw error;
+  }
+  if (failure) return failure;
+  (await cookies()).set(TYPED_ADDRESS_COOKIE, email, {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/login",
+    maxAge: TYPED_ADDRESS_SECONDS,
+    secure: appBaseUrl().startsWith("https://"),
+  });
+  return null;
+}
+
 async function loginAction(formData: FormData) {
   "use server";
   // The page the visitor wanted comes back from a hidden field: check it again, it is input.
   const next = safeReturnPath(formData.get("next"));
   const email = normalizeAddress(formData.get("email"));
   if (!email) redirect(loginUrl({ error: "email" }, next));
-  const destination = next ?? DEFAULT_RETURN_PATH;
 
   if (emailMode() === "resend") {
-    // The answer is the same whether or not an account exists for this address,
-    // and also when a limit quietly dropped the request.
-    let failure: string | null = null;
-    try {
-      const result = await signIn("resend", { email, redirect: false, redirectTo: destination });
-      failure = errorCodeFrom(result);
-    } catch (error) {
-      if (error instanceof SignInMailError) failure = error.reason;
-      else if (error instanceof AuthError) failure = "send";
-      else throw error;
-    }
-    if (failure) redirect(loginUrl({ error: failure }, next));
-    (await cookies()).set(TYPED_ADDRESS_COOKIE, email, {
-      httpOnly: true,
-      sameSite: "lax",
-      path: "/login",
-      maxAge: TYPED_ADDRESS_SECONDS,
-      secure: appBaseUrl().startsWith("https://"),
-    });
-    redirect(loginUrl({ sent: "1" }, next));
+    const failure = await mailLink(email, next);
+    redirect(loginUrl(failure ? { error: failure } : { sent: "1" }, next));
   }
 
   // Local deployments only: sign in at once, without mail.
   if (devFlag("ALLOW_DEV_LOGIN")) {
     try {
-      await signIn("dev", { email, redirectTo: destination });
+      await signIn("dev", { email, redirectTo: next ?? DEFAULT_RETURN_PATH });
     } catch (error) {
       if (error instanceof AuthError) redirect(loginUrl({ error: "signin" }, next));
       throw error;
@@ -97,6 +105,16 @@ async function loginAction(formData: FormData) {
     return;
   }
   redirect(loginUrl({ error: "config" }, next));
+}
+
+/** Another mail to the address that was typed in this browser a moment ago. */
+async function againAction(formData: FormData) {
+  "use server";
+  const next = safeReturnPath(formData.get("next"));
+  const email = normalizeAddress((await cookies()).get(TYPED_ADDRESS_COOKIE)?.value);
+  if (emailMode() !== "resend" || !email) redirect(loginUrl({}, next));
+  const failure = await mailLink(email, next);
+  redirect(loginUrl(failure ? { sent: "1", error: failure } : { sent: "again" }, next));
 }
 
 /** The 6-digit code from the mail, for the address that was typed in this browser a moment ago. */
@@ -205,7 +223,7 @@ async function endedLine(t: Translate): Promise<string | null> {
 type Line = [icon: string, text: string];
 
 /** Short lines under a form, each with its own icon. */
-function Notes({ lines }: { lines: Line[] }) {
+function Notes({ lines, children }: { lines: Line[]; children?: React.ReactNode }) {
   return (
     <ul className="mt-4 grid gap-1.5 text-xs leading-5 text-slate-500">
       {lines.map(([icon, text]) => (
@@ -214,6 +232,7 @@ function Notes({ lines }: { lines: Line[] }) {
           <span>{text}</span>
         </li>
       ))}
+      {children}
     </ul>
   );
 }
@@ -233,29 +252,143 @@ export default async function LoginPage({
   // and the local shortcut only exists where there is none.
   const magic = emailMode() === "resend";
   const dev = !magic && devFlag("ALLOW_DEV_LOGIN");
+  // Two screens: the address, and once a mail is on its way only that mail and its code.
   const sent = Boolean(params.sent) || params.type === "email";
+  const again = params.sent === "again";
   const error = typeof params.error === "string" && params.error ? params.error : null;
-  const asked = normalizeAddress((await cookies()).get(TYPED_ADDRESS_COOKIE)?.value);
-  const typed = sent ? asked : null;
-  const perAddress = SIGN_IN_LIMITS.perAddress;
-  const t = await getT("login");
+  const typed = normalizeAddress((await cookies()).get(TYPED_ADDRESS_COOKIE)?.value);
   // The code from the mail is typed here, in the browser that asked for it.
   const codeForm = magic && typed !== null;
+  const perAddress = SIGN_IN_LIMITS.perAddress;
+  const t = await getT("login");
+  const tAll = await getT();
   // Only when there is no newer news: a mail that is on its way, or an error.
   const ended = sent || error ? null : await endedLine(t);
-  const expiry: Line = ["timer", t("sentNotice.expiry", { minutes: SIGN_IN_LINK_MINUTES })];
-  // After a link was asked for: one short line per fact, each with its own icon.
-  const sentNotes: Line[] = [
-    expiry,
-    ["search", t("sentNotice.spam")],
-    ...(typed ? ([["edit", t("sentNotice.wrong")]] as Line[]) : []),
-    ["info", t("sentNotice.limit", { limit: perAddress.limit, minutes: Math.round(perAddress.windowMs / 60_000), daily: SIGN_IN_LIMITS.perAddressDaily.limit })],
-  ];
-  // Before that, under the form: what the mail will be.
-  const notes: Line[] = [];
-  if (dev) notes.push(["info", t("localNote")]);
-  else if (!sent) notes.push(["mail", t("mailNotes.both")], expiry, ["shield", t("mailNotes.address")]);
+  const nextField = next ? <input type="hidden" name="next" value={next} /> : null;
+
+  const alert = error ? (
+    <div role="alert" className="mt-5 flex gap-3 rounded-[2px] border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+      <Icon name="error" size={18} />
+      <p>{errorMessage(error, t)}</p>
+    </div>
+  ) : null;
+
+  // Under the address: what the mail will be.
+  const notes: Line[] = dev
+    ? [["info", t("localNote")]]
+    : [
+        ["mail", t("mailNotes.both")],
+        ["timer", t("sentNotice.expiry", { minutes: SIGN_IN_LINK_MINUTES })],
+        ["shield", t("mailNotes.address")],
+      ];
   if (next) notes.push(["arrow_forward", t("continueNote")]);
+
+  const addressScreen = (
+    <>
+      {ended ? (
+        <div role="status" className="mt-5 flex gap-3 rounded-[2px] border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <Icon name="timer_off" size={18} className="shrink-0 text-amber-600" />
+          <p>{ended}</p>
+        </div>
+      ) : null}
+      {alert}
+      <form action={loginAction} className="mt-6">
+        {nextField}
+        <label className="text-xs font-medium text-slate-700" htmlFor="email">
+          {t("workEmail")}
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@company.com"
+          defaultValue={dev ? "admin@hackmywebsite.test" : (typed ?? "")}
+          className="mt-2 w-full rounded-[2px] border border-slate-300 px-3 py-3 text-sm outline-none transition focus:border-blue-700"
+        />
+        <button type="submit" className={`${BTN_PRIMARY} mt-4 w-full px-4 py-3 text-sm`}>
+          {dev ? t("enterLocal") : t("sendLink")}
+          <Icon name="arrow_forward" size={18} />
+        </button>
+      </form>
+      {codeForm ? (
+        <Link className="mt-3 inline-flex items-center gap-1.5 text-sm text-blue-700 hover:underline" href={loginUrl({ sent: "1" }, next)}>
+          <Icon name="password" size={16} />
+          {t("code.have")}
+        </Link>
+      ) : null}
+      <Notes lines={notes} />
+    </>
+  );
+
+  const codeScreen = (
+    <>
+      <div role="status" className="mt-4 flex items-start gap-3 rounded-[2px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-emerald-200 bg-white text-emerald-700">
+          <Icon name="mark_email_read" size={20} />
+        </span>
+        <div className="min-w-0">
+          <h2 className="font-semibold leading-5 text-emerald-900">{t("sentNotice.title")}</h2>
+          <p className="mt-0.5 break-words leading-5">
+            {typed ? withBold((marker) => t("sentNotice.to", { email: marker }), typed) : t("sentNotice.anon")}
+          </p>
+        </div>
+      </div>
+      {alert}
+      {codeForm ? (
+        // After a new mail the field starts anew: empty, and ready to type in.
+        <form key={again ? "again" : "first"} action={codeAction} className="mt-6" data-sign-in-code>
+          {nextField}
+          <label className="text-xs font-medium text-slate-700" htmlFor="code">
+            {t("code.label")}
+          </label>
+          <input
+            id="code"
+            name="code"
+            required
+            autoFocus
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            pattern="[0-9 ]{6,7}"
+            maxLength={7}
+            placeholder="123456"
+            className={CODE_INPUT}
+          />
+          <button type="submit" className={`${BTN_PRIMARY} mt-4 w-full px-4 py-3 text-sm`}>
+            {t("signIn")}
+            <Icon name="arrow_forward" size={18} />
+          </button>
+        </form>
+      ) : null}
+      <Notes lines={[["search", t("sentNotice.spam")]]}>
+        {codeForm && again ? (
+          <li className="flex items-start gap-2 font-medium text-emerald-700" role="status">
+            <Icon name="check" size={16} className="mt-0.5 shrink-0" />
+            <span>{t("code.sentAgain")}</span>
+          </li>
+        ) : codeForm ? (
+          <li>
+            <form action={againAction} data-send-again>
+              {nextField}
+              <button type="submit" className="flex items-start gap-2 text-start font-medium text-blue-700 hover:underline">
+                <Icon name="refresh" size={16} className="mt-0.5 shrink-0" />
+                <span>
+                  {t("code.again")}
+                  <span className="relative -top-0.5 ms-px text-[10px] text-slate-400">*</span>
+                </span>
+              </button>
+            </form>
+          </li>
+        ) : null}
+      </Notes>
+      {codeForm && !again ? (
+        <p className="mt-2 text-[11px] leading-4 text-slate-500">
+          * {t("sentNotice.limit", { limit: perAddress.limit, minutes: Math.round(perAddress.windowMs / 60_000), daily: SIGN_IN_LIMITS.perAddressDaily.limit })}
+        </p>
+      ) : null}
+    </>
+  );
 
   return (
     <main className="mx-auto grid min-h-[80vh] max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1fr_420px] lg:items-center">
@@ -263,152 +396,86 @@ export default async function LoginPage({
         <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
           <Logo />
         </Link>
-        <p className="mt-16 text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
-        <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-[-0.04em] text-slate-900 sm:text-6xl">
-          {t("title")}
-        </h1>
-        <p className="mt-6 max-w-md text-base leading-7 text-slate-600">
-          {t("intro")}
-        </p>
-        <div className="mt-10 grid max-w-md gap-4 text-sm text-slate-600">
-          {[
-            ["verified_user", t("point1")],
-            ["payments", t("point2")],
-            ["monitoring", t("point3")],
-          ].map(([icon, text]) => (
-            <div key={text} className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-500">
-                <Icon name={icon} size={18} />
-              </span>
-              <p className="leading-6">{text}</p>
-            </div>
-          ))}
+        {/* On a phone the second screen is the card alone. */}
+        <div className={sent ? "max-lg:hidden" : undefined}>
+          <p className="mt-16 text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
+          <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-[-0.04em] text-slate-900 sm:text-6xl">
+            {t("title")}
+          </h1>
+          <p className="mt-6 max-w-md text-base leading-7 text-slate-600">
+            {t("intro")}
+          </p>
+          <div className="mt-10 grid max-w-md gap-4 text-sm text-slate-600">
+            {[
+              ["verified_user", t("point1")],
+              ["payments", t("point2")],
+              ["monitoring", t("point3")],
+            ].map(([icon, text]) => (
+              <div key={text} className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-500">
+                  <Icon name={icon} size={18} />
+                </span>
+                <p className="leading-6">{text}</p>
+              </div>
+            ))}
+          </div>
+          <Link
+            className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:underline"
+            href="/sample-report"
+          >
+            {t("sampleReport")}
+            <Icon name="arrow_forward" size={16} className="transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
-        <Link
-          className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:underline"
-          href="/sample-report"
-        >
-          {t("sampleReport")}
-          <Icon name="arrow_forward" size={16} className="transition-transform group-hover:translate-x-0.5" />
-        </Link>
       </section>
 
-      <section className="rounded-[2px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">{t("signIn")}</h2>
-          <div className="flex items-center gap-2">
-            {dev ? (
-              <span className="rounded-[2px] border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-amber-700">
-                {t("localMode")}
-              </span>
-            ) : null}
-            <LanguagePicker />
-          </div>
-        </div>
-        {sent ? (
-          <div role="status" className="mt-5 rounded-[2px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-            <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-emerald-200 bg-white text-emerald-700">
-                <Icon name="mark_email_read" size={20} />
-              </span>
-              <div className="min-w-0">
-                <p className="font-semibold leading-5 text-emerald-900">{t("sentNotice.title")}</p>
-                <p className="mt-0.5 break-words leading-5">
-                  {typed ? withBold((marker) => t("sentNotice.to", { email: marker }), typed) : t("sentNotice.anon")}
-                </p>
-              </div>
-            </div>
-            {/* With an error there is something more important to read. */}
-            {error ? null : (
-              <ul className="mt-3 grid gap-1.5 border-t border-emerald-200 pt-3 text-[13px] leading-5">
-                {sentNotes.map(([icon, text]) => (
-                  <li key={icon} className="flex items-start gap-2">
-                    <Icon name={icon} size={16} className="mt-0.5 shrink-0 text-emerald-600" />
-                    <span>{text}</span>
-                  </li>
-                ))}
-              </ul>
+      <StepCard
+        flow="sign-in"
+        id={sent ? "code" : "address"}
+        step={sent ? 2 : 1}
+        className="lg:min-h-[38rem]"
+        top={
+          <div className="flex min-h-9 items-center justify-between gap-3">
+            {sent ? (
+              <Link
+                className="-ms-1 inline-flex items-center gap-1.5 rounded-[2px] px-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900"
+                href={loginUrl({}, next)}
+                data-step-back
+              >
+                <Icon name="arrow_back" size={18} className="rtl:rotate-180" />
+                {tAll("portal.steps.back")}
+              </Link>
+            ) : (
+              <h2 className="text-lg font-semibold text-slate-900">{t("signIn")}</h2>
             )}
+            <div className="flex items-center gap-2">
+              {dev ? (
+                <span className="rounded-[2px] border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-amber-700">
+                  {t("localMode")}
+                </span>
+              ) : null}
+              <LanguagePicker />
+            </div>
           </div>
-        ) : null}
-        {ended ? (
-          <div role="status" className="mt-5 flex gap-3 rounded-[2px] border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-            <Icon name="timer_off" size={18} className="shrink-0 text-amber-600" />
-            <p>{ended}</p>
-          </div>
-        ) : null}
-        {error ? (
-          <div role="alert" className="mt-5 flex gap-3 rounded-[2px] border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-            <Icon name="error" size={18} />
-            <p>{errorMessage(error, t)}</p>
-          </div>
-        ) : null}
-        {codeForm ? (
-          <form action={codeAction} className="mt-6 border-b border-slate-100 pb-6" data-sign-in-code>
-            {next ? <input type="hidden" name="next" value={next} /> : null}
-            <label className="text-xs font-medium text-slate-700" htmlFor="code">
-              {t("code.label")}
-            </label>
-            <input
-              id="code"
-              name="code"
-              required
-              autoFocus
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="[0-9 ]{6,7}"
-              maxLength={7}
-              placeholder="123456"
-              className={CODE_INPUT}
-            />
-            <button type="submit" className={`${BTN_PRIMARY} mt-4 w-full px-4 py-3 text-sm`}>
-              {t("signIn")}
-              <Icon name="arrow_forward" size={18} />
-            </button>
-          </form>
-        ) : null}
-        <form action={loginAction} className="mt-6">
-          {next ? <input type="hidden" name="next" value={next} /> : null}
-          <label className="text-xs font-medium text-slate-700" htmlFor="email">
-            {t("workEmail")}
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="you@company.com"
-            defaultValue={dev ? "admin@hackmywebsite.test" : ""}
-            className="mt-2 w-full rounded-[2px] border border-slate-300 px-3 py-3 text-sm outline-none transition focus:border-blue-700"
-          />
-          <button
-            type="submit"
-            className={`${codeForm ? BTN_SECONDARY : BTN_PRIMARY} mt-4 w-full px-4 py-3 text-sm`}
-          >
-            {dev ? t("enterLocal") : t("sendLink")}
-            <Icon name="arrow_forward" size={18} />
-          </button>
-        </form>
-        {magic && !sent && asked ? (
-          <Link className="mt-3 inline-flex items-center gap-1.5 text-sm text-blue-700 hover:underline" href={loginUrl({ sent: "1" }, next)}>
-            <Icon name="password" size={16} />
-            {t("code.have")}
-          </Link>
-        ) : null}
-        {notes.length ? <Notes lines={notes} /> : null}
-        <p className="mt-3 text-xs leading-5 text-slate-500" data-legal-line>
-          {legalLine(t)}
-        </p>
-        <div className="mt-6 flex gap-4 border-t border-slate-100 pt-5 text-sm">
-          <Link className="text-blue-700 hover:underline" href="/">
-            {t("backToSite")}
-          </Link>
-          <a className="text-slate-500 hover:underline" href={`mailto:${supportEmail()}`}>
-            {t("needHelp")}
-          </a>
-        </div>
-      </section>
+        }
+        bottom={
+          <>
+            <p className="mt-3 text-xs leading-5 text-slate-500" data-legal-line>
+              {legalLine(t)}
+            </p>
+            <div className="mt-6 flex gap-4 border-t border-slate-100 pt-5 text-sm">
+              <Link className="text-blue-700 hover:underline" href="/">
+                {t("backToSite")}
+              </Link>
+              <a className="text-slate-500 hover:underline" href={`mailto:${supportEmail()}`}>
+                {t("needHelp")}
+              </a>
+            </div>
+          </>
+        }
+      >
+        {sent ? codeScreen : addressScreen}
+      </StepCard>
     </main>
   );
 }

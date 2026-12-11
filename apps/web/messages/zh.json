@@ -1581,11 +1581,12 @@
       "anon": "登录链接已发送至您输入的地址",
       "expiry": "仅可使用一次，{minutes} 分钟内有效",
       "spam": "还没收到？请查看垃圾邮件文件夹",
-      "wrong": "地址有误？请在下方重新输入",
       "limit": "每 {minutes} 分钟最多 {limit} 个链接，每天最多 {daily} 个"
     },
     "code": {
       "label": "或输入邮件中的代码",
+      "again": "发送新代码",
+      "sentAgain": "新代码已发送",
       "have": "我有代码"
     },
     "signedOut": {

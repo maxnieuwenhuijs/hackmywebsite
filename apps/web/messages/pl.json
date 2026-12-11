@@ -1581,11 +1581,12 @@
       "anon": "Link do logowania jest w drodze na podany adres",
       "expiry": "Działa raz, ważny przez {minutes} min",
       "spam": "Nadal nic? Sprawdź folder spam",
-      "wrong": "Zły adres? Wpisz go ponownie poniżej",
       "limit": "Limit linków: {limit} na {minutes} min, {daily} dziennie"
     },
     "code": {
       "label": "Albo wpisz kod z wiadomości",
+      "again": "Wyślij nowy kod",
+      "sentAgain": "Wysłano nowy kod",
       "have": "Mam kod"
     },
     "signedOut": {

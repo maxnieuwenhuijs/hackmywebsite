@@ -1581,11 +1581,12 @@
       "anon": "Sisselogimislink on teel sisestatud aadressile",
       "expiry": "Töötab ühe korra, kehtib {minutes} minutit",
       "spam": "Ikka midagi pole? Vaadake rämpsposti",
-      "wrong": "Vale aadress? Sisestage see allpool uuesti",
       "limit": "Kuni {limit} linki {minutes} minuti kohta, {daily} päevas"
     },
     "code": {
       "label": "Või sisestage kirjas olev kood",
+      "again": "Saada uus kood",
+      "sentAgain": "Uus kood saadetud",
       "have": "Mul on kood"
     },
     "signedOut": {

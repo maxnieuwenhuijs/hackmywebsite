@@ -70,6 +70,10 @@ const ownership = [
 const quoteHref = `mailto:hello@hackmywebsite.ai?subject=${encodeURIComponent(ON_REQUEST.mailSubject)}`;
 const FAQ_KEYS = ["pentest", "firstRun", "cost", "clean", "fails", "cancel", "expire", "read", "open", "passphrase", "own", "subdomains", "client", "duration"];
 
+// The reviews section is off for now: its cards are invented examples (src/components/review-marquee.tsx).
+// Switch it on again once there are real quotes that customers approved.
+const SHOW_REVIEWS: boolean = false;
+
 type T = Translate;
 
 /** "€249" in English as before; other locales get their own currency format, without cents for whole euros. */
@@ -658,7 +662,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="flex min-h-[90svh] flex-col justify-center overflow-hidden border-b border-slate-200 bg-slate-50 py-28 sm:py-36">
+      {SHOW_REVIEWS ? (
+      <section data-reviews className="flex min-h-[90svh] flex-col justify-center overflow-hidden border-b border-slate-200 bg-slate-50 py-28 sm:py-36">
         <div className="mx-auto max-w-6xl px-6 text-center">
           <Reveal>
             <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{t("reviews.title")}</h2>
@@ -676,6 +681,7 @@ export default async function HomePage() {
           <Cta label={start} className="mt-14 justify-center px-6" />
         </Reveal>
       </section>
+      ) : null}
 
       {/* Every guide by name, so a visitor and a search engine reach each page from here. */}
       <section id="guides" className="flex min-h-[90svh] flex-col justify-center border-b border-slate-200 bg-white py-28 sm:py-36">

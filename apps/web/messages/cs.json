@@ -1581,11 +1581,12 @@
       "anon": "Přihlašovací odkaz je na cestě na zadanou adresu",
       "expiry": "Funguje jednou, platí {minutes} minut",
       "spam": "Stále nic? Podívejte se do spamu",
-      "wrong": "Špatná adresa? Zadejte ji níže znovu",
       "limit": "Limit odkazů: {limit} za {minutes} minut, {daily} denně"
     },
     "code": {
       "label": "Nebo zadejte kód z e-mailu",
+      "again": "Poslat nový kód",
+      "sentAgain": "Nový kód odeslán",
       "have": "Mám kód"
     },
     "signedOut": {

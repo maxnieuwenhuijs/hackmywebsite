@@ -1581,11 +1581,12 @@
       "anon": "Inloggningslänk på väg till adressen du angav",
       "expiry": "Fungerar en gång, giltig i {minutes} minuter",
       "spam": "Inget ännu? Titta i skräpposten",
-      "wrong": "Fel adress? Ange den igen nedan",
       "limit": "Högst {limit} länkar per {minutes} minuter, {daily} per dag"
     },
     "code": {
       "label": "Eller skriv in koden från mejlet",
+      "again": "Skicka en ny kod",
+      "sentAgain": "Ny kod skickad",
       "have": "Jag har en kod"
     },
     "signedOut": {

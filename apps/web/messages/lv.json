@@ -1581,11 +1581,12 @@
       "anon": "Pierakstīšanās saite ir ceļā uz ievadīto adresi",
       "expiry": "Darbojas vienreiz, derīga {minutes} minūtes",
       "spam": "Vēl nekā? Paskatieties surogātpasta mapē",
-      "wrong": "Nepareiza adrese? Ievadiet to vēlreiz zemāk",
       "limit": "Ne vairāk kā {limit} saites {minutes} minūtēs, {daily} dienā"
     },
     "code": {
       "label": "Vai ievadiet kodu no e-pasta",
+      "again": "Sūtīt jaunu kodu",
+      "sentAgain": "Jauns kods nosūtīts",
       "have": "Man ir kods"
     },
     "signedOut": {

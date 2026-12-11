@@ -1581,11 +1581,12 @@
       "anon": "Sign-in link on its way to the address you entered",
       "expiry": "Works once, valid for {minutes} minutes",
       "spam": "Nothing yet? Check your spam folder",
-      "wrong": "Wrong address? Enter it again below",
       "limit": "At most {limit} links per {minutes} minutes, {daily} per day"
     },
     "code": {
       "label": "Or type the code from the mail",
+      "again": "Send a new code",
+      "sentAgain": "New code sent",
       "have": "I have a code"
     },
     "signedOut": {
