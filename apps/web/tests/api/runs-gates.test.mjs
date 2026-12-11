@@ -139,6 +139,38 @@ test("every run has one authorization record: who, when, from where, which words
   assert.equal((await worker.complete(runId, { status: "FAILED" })).status, 200);
 });
 
+test("a customer who reads the site in Dutch accepts the statement in Dutch, and staff can read it in English (D7)", async () => {
+  const customer = await runCustomer({ prefix: "runs-dutch" });
+  customer.client.cookies.set("hmw-locale", "nl");
+  await drainQueue();
+  const odd = await submitForHtml(customer.client, "/assessments/new", "data-new-test", { domainId: customer.domain.id, tier: "RECON", consent: true, statementLocale: "xx" });
+  assert.equal(odd.error, "statement", "a language the site does not have is refused: the words could not be stored");
+
+  const formHtml = await (await customer.client.get("/assessments/new")).text();
+  const form = textOf(formHtml);
+  for (const title of ["Algemene voorwaarden", "Testmachtiging en spelregels", "Gebruiksregels", "Verwerkersovereenkomst"]) {
+    assert.ok(form.includes(title), `the form links: ${title}`);
+  }
+  for (const english of ["I own the selected domain", "General terms and conditions", "For this Deep assessment"]) {
+    assert.ok(!formHtml.includes(english), `no English left in the form: ${english}`);
+  }
+
+  const runId = await mustQueue(customer.client, { domainId: customer.domain.id, tier: "RECON" });
+  created.push(runId);
+  const record = await prisma.runAuthorization.findUniqueOrThrow({ where: { runId } });
+  assert.match(record.statement, /^Ik ben eigenaar van het gekozen domein of ik ben gemachtigd/);
+  assert.ok(form.includes(record.statement), "the words that were shown are the words that are stored");
+  assert.equal(record.statementHash, createHash("sha256").update(record.statement, "utf8").digest("hex"));
+
+  const admin = await adminClient();
+  const dossier = textOf(await (await admin.get(`/admin/runs/${runId}`)).text());
+  assert.ok(dossier.includes(record.statement), "staff see the words the customer accepted");
+  assert.match(dossier, /The same statement in English I own the selected domain or I am authorized to act for its owner/);
+  const { authorization } = JSON.parse(await (await admin.get(`/admin/runs/${runId}/export`)).text());
+  assert.equal(authorization.statement, record.statement);
+  assert.match(authorization.statementEnglish, /^I own the selected domain/);
+});
+
 test("a run without an authorization record is never handed to a worker, and does not block the line (D8)", async () => {
   await drainQueue();
   const first = await runCustomer({ prefix: "runs-norecord" });

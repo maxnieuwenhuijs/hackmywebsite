@@ -25,6 +25,7 @@ import { BTN_SECONDARY } from "@/lib/ui";
 import { cancelAssessmentAction } from "../actions";
 import { AllowlistNote } from "../allowlist-note";
 import { MeasuredSource } from "../measured-source";
+import { findingWord } from "../../run-status";
 import { ReviewCard } from "../review-card";
 import { runLive, type RunLive } from "../live";
 import { StatusChip } from "../status-chip";
@@ -44,6 +45,11 @@ type RunView = {
   retestOfRunId: string | null;
   review?: { status: string } | null;
 };
+
+// The title and the summary the portal itself gives a progress update (reportProgress in src/lib/worker-service.ts)
+// are stored in English. The page says the same in the visitor's language: "Update 1 of 3", "4 found".
+const PORTAL_UPDATE_TITLE = /^Progress update \d+ of \d+$/;
+const PORTAL_UPDATE_SUMMARY = /^(\d+) findings? so far at \d+% of the budget\./;
 
 /**
  * What a stop order means for the customer. A cancel or a stop by staff ends the run.
@@ -231,6 +237,8 @@ export default async function AssessmentDetailPage({
   const { t, f } = await getI18n("portal.run");
   const root = await getT();
   const tq: Translate = (key, values) => root(`queue.${key}`, values);
+  // A finding that came without a title is stored under this one (cleanFindings in src/lib/assessments.ts).
+  const titleOf = (finding: { title?: string }) => (finding.title && finding.title !== "Untitled finding" ? finding.title : t("findings.untitled"));
   const formatEur = (cents: number) => f.eur(cents);
   const time = (d: Date) => f.time(d, { hour: "2-digit", minute: "2-digit" });
 
@@ -312,7 +320,10 @@ export default async function AssessmentDetailPage({
                     : t("queue.soon")}
               </p>
               <MoreInfo className="mt-3" label={root("portal.explainer.more")}>
-                {t("queue.fifo", { test: sold ? root(`packages.${run.tier}.testName`) : t("queue.bandRun", { band: band.label }), typical: band.typical })}
+                {t("queue.fifo", {
+                  test: sold ? root(`packages.${run.tier}.testName`) : t("queue.bandRun", { band: root(`tiers.bands.${band.id}.label`) }),
+                  typical: root(`tiers.bands.${band.id}.typical`),
+                })}
               </MoreInfo>
             </>
           ) : (
@@ -347,7 +358,7 @@ export default async function AssessmentDetailPage({
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          [t("stats.package"), sold ? root(`packages.${run.tier}.name`) : run.tier, t("stats.mode", { mode: run.tier.toLowerCase() }), "inventory_2"],
+          [t("stats.package"), sold ? root(`packages.${run.tier}.name`) : run.tier, "", "inventory_2"],
           [t("stats.price"), run.retestOfRunId ? t("stats.free") : formatEur(run.customerBudgetCents), run.retestOfRunId ? t("stats.priceRetest") : open ? t("stats.priceHeld") : t("stats.priceReleased"), "sell"],
           [t("stats.charged"), formatEur(run.chargedCents), run.retestOfRunId ? t("stats.chargedRetest") : waiting ? t("stats.chargedNothing") : working ? t("stats.chargedSoFar") : t("stats.chargedFinal"), "payments"],
           [t("stats.updates"), `${run.briefingsSent} / ${expected}`, thresholds.map((pct) => `${pct}%`).join(" · "), "summarize"],
@@ -358,7 +369,7 @@ export default async function AssessmentDetailPage({
               <Icon name={icon} size={17} className="text-slate-400" />
             </div>
             <p className="mt-2 text-xl font-semibold text-slate-900">{value}</p>
-            <p className="mt-1 text-xs text-slate-500">{note}</p>
+            {note ? <p className="mt-1 text-xs text-slate-500">{note}</p> : null}
           </div>
         ))}
       </div>
@@ -386,17 +397,17 @@ export default async function AssessmentDetailPage({
                     <div className="flex min-w-0 items-start gap-3">
                       <FindingIcon title={finding.title} endpoint={finding.endpoint} />
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-slate-900">{finding.title || t("findings.untitled")}</p>
-                      <p className="mt-0.5 text-[11px] text-slate-500">{findingKind(finding).label}</p>
+                      <p className="text-sm font-medium text-slate-900">{titleOf(finding)}</p>
+                      <p className="mt-0.5 text-[11px] text-slate-500">{root(`findingKinds.${findingKind(finding).id}`)}</p>
                       <p className="mt-1 break-all font-mono text-[11px] text-slate-500">{finding.endpoint || t("findings.noEndpoint")}</p>
                     </div>
                     </div>
                     <div className="flex flex-wrap items-start justify-end gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2 py-1 text-xs font-medium capitalize text-slate-700">
                         <span className={`h-1.5 w-1.5 rounded-full ${isImportantFinding(finding.severity) ? "bg-red-500" : finding.severity === "medium" ? "bg-amber-400" : "bg-slate-300"}`} />
-                        {finding.severity || "info"}
+                        {findingWord(root, "severity", finding.severity || "info")}
                       </span>
-                      <span className="rounded-[2px] border border-slate-200 bg-slate-50 px-2 py-1 text-xs capitalize text-slate-600">{(finding.status || "confirmed").toLowerCase()}</span>
+                      <span className="rounded-[2px] border border-slate-200 bg-slate-50 px-2 py-1 text-xs capitalize text-slate-600">{findingWord(root, "status", (finding.status || "confirmed").toLowerCase())}</span>
                       {finding.kev ? (
                         <span
                           className="inline-flex items-center gap-1.5 rounded-[2px] border border-red-200 bg-red-50 px-2 py-1 text-xs font-medium text-red-700"
@@ -427,23 +438,31 @@ export default async function AssessmentDetailPage({
               <p className="px-5 py-8 text-sm text-slate-500">{t("updates.empty")}</p>
             ) : (
               <div className="space-y-4 p-5">
-                {run.briefings.map((briefing) => (
-                  <article key={briefing.id} className="rounded-[2px] border border-slate-200 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-sm font-semibold text-slate-900">{briefing.title}</p>
-                      <span className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("updates.seq", { seq: briefing.seq, total: expected })}</span>
-                    </div>
-                    {briefing.summary ? <p className="mt-2 text-sm leading-6 text-slate-600">{briefing.summary}</p> : null}
-                    {Array.isArray(briefing.findings) && briefing.findings.length > 0 ? (
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {(briefing.findings as Array<{ title?: string; severity?: string }>).slice(0, 6).map((finding, index) => (
-                          <span key={`${briefing.id}-${index}`} className="rounded-[2px] border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] text-slate-600">{finding.title} · {finding.severity}</span>
-                        ))}
+                {run.briefings.map((briefing) => {
+                  const seq = t("updates.seq", { seq: briefing.seq, total: expected });
+                  const title = PORTAL_UPDATE_TITLE.test(briefing.title) ? null : briefing.title;
+                  const counted = PORTAL_UPDATE_SUMMARY.exec(briefing.summary ?? "");
+                  const summary = counted ? t("findings.found", { count: Number(counted[1]) }) : briefing.summary;
+                  return (
+                    <article key={briefing.id} className="rounded-[2px] border border-slate-200 p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-sm font-semibold text-slate-900">{title ?? seq}</p>
+                        {title ? <span className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{seq}</span> : null}
                       </div>
-                    ) : null}
-                    <p className="mt-3 text-[11px] text-slate-400">{t("updates.meta", { pct: briefing.thresholdPct, date: f.dateTime(briefing.createdAt) })}</p>
-                  </article>
-                ))}
+                      {summary ? <p className="mt-2 text-sm leading-6 text-slate-600">{summary}</p> : null}
+                      {Array.isArray(briefing.findings) && briefing.findings.length > 0 ? (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {(briefing.findings as Array<{ title?: string; severity?: string }>).slice(0, 6).map((finding, index) => (
+                            <span key={`${briefing.id}-${index}`} className="rounded-[2px] border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] text-slate-600">
+                              {titleOf(finding)} · {findingWord(root, "severity", finding.severity || "info")}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
+                      <p className="mt-3 text-[11px] text-slate-400">{t("updates.meta", { pct: briefing.thresholdPct, date: f.dateTime(briefing.createdAt) })}</p>
+                    </article>
+                  );
+                })}
               </div>
             )}
           </div>

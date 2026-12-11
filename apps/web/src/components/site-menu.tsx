@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 export type SiteMenuItem = { href: string; label: string };
 
 /** The hamburger menu of the public header, shown on phones and tablets (below `lg`). */
-export function SiteMenu({ items }: { items: SiteMenuItem[] }) {
+export function SiteMenu({ label, items }: { label: string; items: SiteMenuItem[] }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
@@ -31,7 +31,7 @@ export function SiteMenu({ items }: { items: SiteMenuItem[] }) {
       <button
         aria-controls="site-menu"
         aria-expanded={open}
-        aria-label="Menu"
+        aria-label={label}
         className="flex h-9 w-9 items-center justify-center rounded-[2px] border border-slate-200 text-slate-700 hover:bg-slate-50"
         onClick={() => setOpen((value) => !value)}
         type="button"

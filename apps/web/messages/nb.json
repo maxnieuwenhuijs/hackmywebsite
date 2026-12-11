@@ -126,7 +126,11 @@
     "pricing": "Priser",
     "signIn": "Logg inn",
     "start": "Kom i gang",
-    "intel": "Trusler"
+    "intel": "Trusler",
+    "menu": "Meny"
+  },
+  "notFound": {
+    "title": "Fant ikke denne siden."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "Når du har satt den i kø, viser kjøringssiden plassen din og en anslått starttid.",
       "reportLanguage": "Rapportens språk",
       "authorizationNote": "Vi lagrer denne fullmakten med hver kjøring: hvem som ga den, når, og for hvilket domene og hvilken pakke.",
+      "statement": {
+        "standard": "Jeg eier det valgte domenet, eller jeg har fullmakt til å handle på vegne av eieren. Jeg gir hackmywebsite.ai fullmakt til å utføre denne sikkerhetsvurderingen på domenet og www-verten til domenet, med pakken jeg har valgt. Jeg forstår at testtrafikken kommer fra skanneradressene som hackmywebsite.ai publiserer, og at prisen på pakken reserveres når vurderingen settes i kø: En fullført vurdering koster den prisen, og en vurdering som slutter før tiden med et delvis resultat, eller som jeg avbryter mens den pågår, koster det utførte arbeidet, høyst den prisen. Jeg bestiller denne vurderingen for en virksomhet eller et yrke, ikke som forbruker. Jeg har lest og godtar versjon 1.0 av disse dokumentene fra Nerd B.V., selskapet bak hackmywebsite.ai: Generelle vilkår, Testfullmakt og testregler, Regler for akseptabel bruk og Databehandleravtale. Jeg forstår at en sikkerhetstest kan forstyrre et nettsted, at disse dokumentene begrenser ansvaret til Nerd B.V., og at jeg holder Nerd B.V. skadesløs for krav fra tredjeparter om denne vurderingen.",
+        "deep": "For denne Deep-vurderingen samtykker jeg uttrykkelig til tester som endrer data. Agentene kan opprette egne testobjekter på målet, kan bare endre disse objektene og må tilbakestille endringene når de er ferdige."
+      },
+      "documents": {
+        "terms": "Generelle vilkår",
+        "testing-authorisation": "Testfullmakt og testregler",
+        "acceptable-use": "Regler for akseptabel bruk",
+        "data-processing": "Databehandleravtale"
+      },
       "fromBalance": "Start med {price} fra saldoen din",
       "pay": "Betal {price} og start",
       "noPayments": "Betaling er ikke tilgjengelig akkurat nå. En pakke som saldoen din dekker, kan likevel starte.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Pakke",
-        "mode": "{mode}-modus",
         "price": "Pris",
         "free": "Gratis",
         "priceRetest": "ingenting reservert",
@@ -1134,6 +1147,11 @@
       "updates": "Oppdateres med noen sekunders mellomrom mens kjøringen er åpen.",
       "read": "Les notater",
       "error": "Direktestrømmen kunne ikke oppdateres. Den prøver igjen av seg selv.",
+      "scanner": {
+        "error": "Skanneren meldte en feil: {message}",
+        "budget": "Budsjettet er nådd. Skanneren slutter å teste og skriver rapporten ut fra det den allerede har sett.",
+        "stalled": "Skanningen stoppet opp. Trinnet som hang, ble avsluttet."
+      },
       "roles": {
         "mapper": "Kartlegging av angrepsflate",
         "authz": "Tilgangskontroll",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Skriv inn rapportpassfrasen din.",
       "couldNotOpenLink": "Kunne ikke åpne denne leveringslenken.",
       "codeNotUsed": "{message} Koden din ble ikke brukt.",
+      "contactSupport": "Kontakt kundestøtte og oppgi det testede nettstedet: {host}.",
       "printTitle": "Utskrift av rapporten",
       "printBlocked": "Denne nettleseren blokkerte utskrift fra siden. Last ned HTML-filen og skriv ut den.",
       "decryptedFor": "Rapport dekryptert for {host}",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Databaseinjeksjon",
+    "xss": "Skriptinjeksjon",
+    "command": "Kjøring av kommandoer",
+    "ssrf": "Forespørsler fra serveren",
+    "xxe": "XML-injeksjon",
+    "ssti": "Malinjeksjon",
+    "deserialization": "Usikker deserialisering",
+    "prompt": "KI-promptinjeksjon",
+    "idor": "Andres data",
+    "privilege": "Administratortilgang",
+    "authBypass": "Innlogging ikke nødvendig",
+    "bypass": "Omgåelse av begrensning",
+    "rateLimit": "Ubegrensede forsøk",
+    "passwords": "Passord",
+    "session": "Økter",
+    "enumAccounts": "Avslører kontoer",
+    "resetFlaw": "Tilbakestilling av passord",
+    "mfa": "Totrinnsinnlogging",
+    "csrf": "Forespørsler fra andre nettsteder",
+    "redirect": "Åpen omdirigering",
+    "clickjacking": "Clickjacking",
+    "cors": "Tilgang fra andre nettsteder",
+    "traversal": "Filtilgang",
+    "exposedFiles": "Eksponerte filer",
+    "secrets": "Hemmeligheter og nøkler",
+    "personalData": "Personopplysninger",
+    "disclosure": "Informasjonslekkasje",
+    "enumFiles": "Avslører filer",
+    "hiddenPaths": "Skjulte stier",
+    "debug": "Feildetaljer",
+    "health": "Statusside",
+    "fingerprint": "Serveropplysninger",
+    "audit": "Ingen hendelseslogg",
+    "headers": "Sikkerhetsheadere",
+    "tls": "Kryptert overføring",
+    "outdated": "Utdatert programvare",
+    "config": "Feilkonfigurasjon",
+    "api": "Eksponert API",
+    "cloud": "Skylagring",
+    "subdomain": "Domener og DNS",
+    "email": "E-post",
+    "cache": "Hurtigbufring",
+    "upload": "Filopplasting",
+    "logic": "Betalinger og logikk",
+    "integrity": "Dataintegritet",
+    "race": "Kappløpssituasjon",
+    "dos": "Tilgjengelighet",
+    "other": "Sikkerhetsfunn"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai utfører sikkerhetsvurderinger bare for eiere som har bevist at de kontrollerer nettstedet sitt. Bevis og rapportinnhold sendes aldri på e-post.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "test"
   },
+  "checkout": {
+    "testDescription": "Pakken {package} fra hackmywebsite.ai for {host}: én test til fast pris. Den starter så snart betalingen er bekreftet.",
+    "balanceName": "Saldo på hackmywebsite.ai-kontoen",
+    "balanceDescription": "Forhåndsbetalt saldo for sikkerhetsvurderinger. Ubrukt kreditt utløper 42 dager etter denne påfyllingen.",
+    "invoiceTest": "Sikkerhetstest på hackmywebsite.ai: {test}.",
+    "invoiceBalance": "Forhåndsbetalt saldo for sikkerhetsvurderinger på hackmywebsite.ai.",
+    "reference": "Betalingsreferanse"
+  },
   "tax": {
     "vat": "{subtotal} pluss {tax} mva.",
     "reverseCharge": "{subtotal}, omvendt avgiftsplikt",
@@ -2439,6 +2516,62 @@
     "ransomware": "Brukt i løsepengeangrep",
     "kevBadge": "Utnyttes aktivt",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# konto} other {# kontoer}}"
+    "affected": "{count, plural, one {# konto} other {# kontoer}}",
+    "dataClasses": {
+      "email-addresses": "E-postadresser",
+      "names": "Navn",
+      "phone-numbers": "Telefonnumre",
+      "physical-addresses": "Adresser",
+      "passwords": "Passord",
+      "usernames": "Brukernavn",
+      "dates-of-birth": "Fødselsdatoer",
+      "genders": "Kjønn",
+      "ip-addresses": "IP-adresser",
+      "geographic-locations": "Posisjoner",
+      "purchases": "Kjøp",
+      "social-media-profiles": "Profiler i sosiale medier",
+      "job-titles": "Stillingstitler",
+      "employers": "Arbeidsgivere",
+      "private-messages": "Private meldinger",
+      "partial-credit-card-data": "Delvise kortopplysninger",
+      "bank-account-numbers": "Bankkontonumre",
+      "government-issued-ids": "Offentlige ID-dokumenter",
+      "social-security-numbers": "Personnumre",
+      "passport-numbers": "Passnumre",
+      "drivers-licenses": "Førerkort",
+      "support-tickets": "Støttesaker",
+      "device-information": "Enhetsinformasjon",
+      "nationalities": "Nasjonaliteter",
+      "health-insurance-information": "Helseforsikringsopplysninger",
+      "personal-health-data": "Helseopplysninger",
+      "display-names": "Visningsnavn",
+      "payment-histories": "Betalingshistorikk",
+      "forum-posts": "Foruminnlegg",
+      "loyalty-program-details": "Opplysninger fra lojalitetsprogrammer",
+      "customer-feedback": "Tilbakemeldinger fra kunder",
+      "survey-results": "Resultater fra undersøkelser",
+      "appointments": "Avtaler",
+      "academic-records": "Studieresultater",
+      "castes": "Kaster",
+      "bank-card-numbers": "Bankkortnumre",
+      "places-of-birth": "Fødesteder",
+      "marital-statuses": "Sivilstand",
+      "salutations": "Tiltaleformer",
+      "profile-photos": "Profilbilder",
+      "website-activity": "Aktivitet på nettstedet",
+      "ages": "Alder",
+      "spoken-languages": "Talte språk",
+      "photos": "Bilder",
+      "bios": "Biografier",
+      "credit-cards": "Kredittkort",
+      "income-levels": "Inntektsnivåer",
+      "ethnicities": "Etnisitet",
+      "vehicle-details": "Kjøretøyopplysninger",
+      "email-messages": "E-postmeldinger",
+      "nicknames": "Kallenavn",
+      "auth-tokens": "Innloggingstokener",
+      "browser-user-agent-details": "Nettleseropplysninger",
+      "education-levels": "Utdanningsnivåer"
+    }
   }
 }

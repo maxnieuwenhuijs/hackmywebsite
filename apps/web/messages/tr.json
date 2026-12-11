@@ -126,7 +126,11 @@
     "pricing": "Fiyatlar",
     "signIn": "Giriş yapın",
     "start": "Başlayın",
-    "intel": "Tehditler"
+    "intel": "Tehditler",
+    "menu": "Menü"
+  },
+  "notFound": {
+    "title": "Bu sayfa bulunamadı."
   },
   "portal": {
     "shell": {
@@ -432,7 +436,7 @@
         "topup": "Bakiye yüklemek isteğe bağlıdır: KDV hariç {min} tutarından itibaren kredi ekleyin, testler bu krediden başlar. Her yükleme 42 gün boyunca kullanılabilir. Bu sürenin sonunda kalan kısım sona erer."
       },
       "lotSource": {
-        "stripe": "Stripe",
+        "stripe": "Kart ödemesi",
         "dev": "Test ödemesi",
         "mock": "Simülasyon",
         "clean_credit": "Temiz sonuç kredisi",
@@ -864,6 +868,16 @@
       "afterQueue": "Sıraya aldıktan sonra test sayfası sıradaki yerinizi ve tahmini başlangıcı gösterir.",
       "reportLanguage": "Rapor dili",
       "authorizationNote": "Her testle birlikte bu yetkinin kaydını tutarız: kimin verdiği, ne zaman verdiği ve hangi alan adı ve paket için verdiği.",
+      "statement": {
+        "standard": "Seçilen alan adı bana ait veya sahibi adına hareket etme yetkim var. hackmywebsite.ai'ye, seçtiğim paketle bu alan adında ve www ana bilgisayarında bu güvenlik testini yapma yetkisi veriyorum. Test trafiğinin hackmywebsite.ai'nin yayımladığı tarayıcı adreslerinden geldiğini ve test sıraya alındığında paket fiyatının bloke edildiğini anlıyorum: tamamlanan bir test bu fiyata mal olur; kısmi sonuçla erken biten veya çalışırken iptal ettiğim bir test ise yapılan iş kadar, en fazla bu fiyat kadar tutar. Bu testi tüketici olarak değil, bir işletme veya meslek için sipariş ediyorum. hackmywebsite.ai'nin arkasındaki şirket olan Nerd B.V. tarafından yayımlanan şu belgelerin 1.0 sürümünü okudum ve kabul ediyorum: Genel hüküm ve koşullar, Test yetkisi ve test kuralları, Kabul edilebilir kullanım politikası ve Veri işleme sözleşmesi. Bir güvenlik testinin bir web sitesini aksatabileceğini, bu belgelerin Nerd B.V. şirketinin sorumluluğunu sınırladığını ve bu testle ilgili üçüncü taraf taleplerine karşı Nerd B.V. şirketini tazmin edeceğimi anlıyorum.",
+        "deep": "Bu Deep test için veri değiştiren testlere açıkça onay veriyorum. Ajanlar hedefte kendi test nesnelerini oluşturabilir, yalnızca bu nesneleri değiştirebilir ve işleri bitince değişiklikleri geri almak zorundadır."
+      },
+      "documents": {
+        "terms": "Genel hüküm ve koşullar",
+        "testing-authorisation": "Test yetkisi ve test kuralları",
+        "acceptable-use": "Kabul edilebilir kullanım politikası",
+        "data-processing": "Veri işleme sözleşmesi"
+      },
       "fromBalance": "Bakiyenizden {price} ile başlatın",
       "pay": "{price} öde ve başlat",
       "noPayments": "Ödemeler şu anda kullanılamıyor. Bakiyenizin karşıladığı bir paket yine de başlatılabilir.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Paket",
-        "mode": "{mode} modu",
         "price": "Fiyat",
         "free": "Ücretsiz",
         "priceRetest": "bloke edilen tutar yok",
@@ -1134,6 +1147,11 @@
       "updates": "Çalıştırma açıkken birkaç saniyede bir güncellenir.",
       "read": "Notları okuyun",
       "error": "Canlı akış yenilenemedi. Kendiliğinden tekrar dener.",
+      "scanner": {
+        "error": "Tarayıcı bir hata bildirdi: {message}",
+        "budget": "Bütçe doldu. Tarayıcı testi durdurur ve raporu şimdiye kadar gözlemlediklerinden yazar.",
+        "stalled": "Tarama takıldı. Takılan adım durduruldu."
+      },
       "roles": {
         "mapper": "Yüzey haritalama",
         "authz": "Erişim kontrolü",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Rapor parolanızı girin.",
       "couldNotOpenLink": "Bu teslim bağlantısı açılamadı.",
       "codeNotUsed": "{message} Kodunuz kullanılmadı.",
+      "contactSupport": "Destekle iletişime geçin ve test edilen siteyi belirtin: {host}.",
       "printTitle": "Raporun yazdırma kopyası",
       "printBlocked": "Bu tarayıcı sayfadan yazdırmayı engelledi. HTML dosyasını indirip onu yazdırın.",
       "decryptedFor": "{host} raporunun şifresi çözüldü",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Veritabanı enjeksiyonu",
+    "xss": "Betik enjeksiyonu",
+    "command": "Komut çalıştırma",
+    "ssrf": "Sunucu taraflı istekler",
+    "xxe": "XML enjeksiyonu",
+    "ssti": "Şablon enjeksiyonu",
+    "deserialization": "Güvensiz seri durumdan çıkarma",
+    "prompt": "Yapay zekâ istem enjeksiyonu",
+    "idor": "Başkalarının verileri",
+    "privilege": "Yönetici erişimi",
+    "authBypass": "Giriş gerekmiyor",
+    "bypass": "Kısıtlamayı aşma",
+    "rateLimit": "Sınırsız deneme",
+    "passwords": "Parolalar",
+    "session": "Oturumlar",
+    "enumAccounts": "Hesapları ele veriyor",
+    "resetFlaw": "Parola sıfırlama",
+    "mfa": "İki adımlı giriş",
+    "csrf": "Siteler arası istekler",
+    "redirect": "Açık yönlendirme",
+    "clickjacking": "Tıklama hırsızlığı",
+    "cors": "Başka sitelerden erişim",
+    "traversal": "Dosya erişimi",
+    "exposedFiles": "Açıkta kalan dosyalar",
+    "secrets": "Gizli bilgiler ve anahtarlar",
+    "personalData": "Kişisel veriler",
+    "disclosure": "Bilgi sızıntısı",
+    "enumFiles": "Dosyaları ele veriyor",
+    "hiddenPaths": "Gizli yollar",
+    "debug": "Hata ayrıntıları",
+    "health": "Durum sayfası",
+    "fingerprint": "Sunucu bilgileri",
+    "audit": "Denetim kaydı yok",
+    "headers": "Güvenlik başlıkları",
+    "tls": "Aktarımda şifreleme",
+    "outdated": "Eski yazılım",
+    "config": "Yanlış yapılandırma",
+    "api": "Açıkta kalan API",
+    "cloud": "Bulut depolama",
+    "subdomain": "Alan adları ve DNS",
+    "email": "E-posta",
+    "cache": "Önbellek",
+    "upload": "Dosya yükleme",
+    "logic": "Ödemeler ve iş mantığı",
+    "integrity": "Veri bütünlüğü",
+    "race": "Yarış durumu",
+    "dos": "Erişilebilirlik",
+    "other": "Güvenlik bulgusu"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai yalnızca sitesinin kontrolünü kanıtlamış sahipler için güvenlik değerlendirmeleri yapar. Kanıtlar ve rapor içeriği asla e-postayla gönderilmez.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "test"
   },
+  "checkout": {
+    "testDescription": "{host} için hackmywebsite.ai {package} paketi: sabit fiyatla tek bir test. Ödeme onaylanır onaylanmaz başlar.",
+    "balanceName": "hackmywebsite.ai hesap bakiyesi",
+    "balanceDescription": "Güvenlik testleri için ön ödemeli bakiye. Kullanılmayan bakiyenin süresi bu yüklemeden 42 gün sonra dolar.",
+    "invoiceTest": "hackmywebsite.ai güvenlik testi: {test}.",
+    "invoiceBalance": "hackmywebsite.ai güvenlik testleri için ön ödemeli bakiye.",
+    "reference": "Ödeme referansı"
+  },
   "tax": {
     "vat": "{subtotal} artı {tax} KDV",
     "reverseCharge": "{subtotal}, KDV sorumlu sıfatıyla alıcı tarafından beyan edilir",
@@ -2439,6 +2516,62 @@
     "ransomware": "Fidye yazılımı saldırılarında kullanıldı",
     "kevBadge": "Etkin olarak istismar ediliyor",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# hesap} other {# hesap}}"
+    "affected": "{count, plural, one {# hesap} other {# hesap}}",
+    "dataClasses": {
+      "email-addresses": "E-posta adresleri",
+      "names": "Adlar",
+      "phone-numbers": "Telefon numaraları",
+      "physical-addresses": "Adresler",
+      "passwords": "Parolalar",
+      "usernames": "Kullanıcı adları",
+      "dates-of-birth": "Doğum tarihleri",
+      "genders": "Cinsiyet",
+      "ip-addresses": "IP adresleri",
+      "geographic-locations": "Konumlar",
+      "purchases": "Satın alımlar",
+      "social-media-profiles": "Sosyal medya profilleri",
+      "job-titles": "İş unvanları",
+      "employers": "İşverenler",
+      "private-messages": "Özel mesajlar",
+      "partial-credit-card-data": "Kısmi kart bilgileri",
+      "bank-account-numbers": "Banka hesap numaraları",
+      "government-issued-ids": "Resmi kimlik belgeleri",
+      "social-security-numbers": "Sosyal güvenlik numaraları",
+      "passport-numbers": "Pasaport numaraları",
+      "drivers-licenses": "Sürücü belgeleri",
+      "support-tickets": "Destek talepleri",
+      "device-information": "Cihaz bilgileri",
+      "nationalities": "Uyruklar",
+      "health-insurance-information": "Sağlık sigortası bilgileri",
+      "personal-health-data": "Sağlık verileri",
+      "display-names": "Görünen adlar",
+      "payment-histories": "Ödeme geçmişi",
+      "forum-posts": "Forum gönderileri",
+      "loyalty-program-details": "Sadakat programı bilgileri",
+      "customer-feedback": "Müşteri geri bildirimleri",
+      "survey-results": "Anket sonuçları",
+      "appointments": "Randevular",
+      "academic-records": "Akademik kayıtlar",
+      "castes": "Kastlar",
+      "bank-card-numbers": "Banka kartı numaraları",
+      "places-of-birth": "Doğum yerleri",
+      "marital-statuses": "Medeni durum",
+      "salutations": "Hitap biçimleri",
+      "profile-photos": "Profil fotoğrafları",
+      "website-activity": "Site etkinliği",
+      "ages": "Yaşlar",
+      "spoken-languages": "Konuşulan diller",
+      "photos": "Fotoğraflar",
+      "bios": "Biyografiler",
+      "credit-cards": "Kredi kartları",
+      "income-levels": "Gelir düzeyleri",
+      "ethnicities": "Etnik köken",
+      "vehicle-details": "Araç bilgileri",
+      "email-messages": "E-posta mesajları",
+      "nicknames": "Takma adlar",
+      "auth-tokens": "Oturum belirteçleri",
+      "browser-user-agent-details": "Tarayıcı bilgileri",
+      "education-levels": "Eğitim düzeyleri"
+    }
   }
 }

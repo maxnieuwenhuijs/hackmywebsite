@@ -35,7 +35,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ tok
   }
   const code = (body as { code?: unknown }).code;
   if (typeof code !== "string" || !code.trim()) {
-    return NextResponse.json({ error: "Enter the delivery code" }, { status: 400 });
+    return NextResponse.json({ error: "Enter the delivery code", reason: "empty" }, { status: 400 });
   }
 
   const meta = requestMetaFrom(request);
@@ -43,7 +43,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ tok
     const viewer = await getSessionUser();
     // A code is 14 characters. Anything much longer is a wrong code; do not hash a novel.
     const result = await unlockDelivery({ token, code: code.slice(0, 64), viewerUserId: viewer?.id ?? null, ip: meta.ip, userAgent: meta.userAgent });
-    if (!result.ok) return NextResponse.json({ error: result.error }, { status: result.status });
+    if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
     return NextResponse.json(result.body, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("[delivery] unlock failed", error instanceof Error ? error.message : error);

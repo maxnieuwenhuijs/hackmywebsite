@@ -54,7 +54,7 @@ export default async function ReportKeyPage() {
   );
 
   return (
-    <ClientMessages namespaces={["portal.steps", "portal.reportKey.setup"]}>
+    <ClientMessages namespaces={["portal.steps", "portal.reportKey.setup", "delivery.unlock.crypto", "portal.run.notice.cancelRate"]}>
       <ReportKeySetup
         account={user.email || ""}
         activeKey={active ? toData(active) : null}

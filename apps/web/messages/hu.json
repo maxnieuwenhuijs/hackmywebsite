@@ -126,7 +126,11 @@
     "pricing": "Árak",
     "signIn": "Bejelentkezés",
     "start": "Kezdés",
-    "intel": "Fenyegetések"
+    "intel": "Fenyegetések",
+    "menu": "Menü"
+  },
+  "notFound": {
+    "title": "Ez az oldal nem található."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "A sorba állítás után a futtatás oldala mutatja a helyét és a várható indulást.",
       "reportLanguage": "A jelentés nyelve",
       "authorizationNote": "Minden futtatáshoz megőrizzük ennek a meghatalmazásnak a nyilvántartását: ki adta, mikor, és melyik domainre és csomagra.",
+      "statement": {
+        "standard": "A kiválasztott domain az enyém, vagy jogosult vagyok a tulajdonosa nevében eljárni. Felhatalmazom a hackmywebsite.ai-t, hogy ezt a biztonsági vizsgálatot az általam választott csomagban elvégezze ezen a domainen és annak www hosztján. Tudomásul veszem, hogy a tesztforgalom a hackmywebsite.ai által közzétett szkennercímekről érkezik, és hogy a csomag ára a vizsgálat sorba állításakor zárolásra kerül: a befejezett vizsgálat ennyibe kerül, az a vizsgálat pedig, amely részeredménnyel idő előtt véget ér, vagy amelyet futás közben megszakítok, az elvégzett munka árába kerül, legfeljebb a csomag áráig. Ezt a vizsgálatot vállalkozás vagy szakma céljára rendelem meg, nem fogyasztóként. Elolvastam és elfogadom a hackmywebsite.ai mögött álló Nerd B.V. alábbi dokumentumainak 1.0 verzióját: Általános szerződési feltételek, Tesztelési felhatalmazás és tesztelési szabályok, Az elfogadható használat szabályai és Adatfeldolgozási megállapodás. Tudomásul veszem, hogy egy biztonsági teszt megzavarhatja egy weboldal működését, hogy ezek a dokumentumok korlátozzák a Nerd B.V. felelősségét, és hogy mentesítem a Nerd B.V.-t harmadik felek e vizsgálattal kapcsolatos követelései alól.",
+        "deep": "Ehhez a Deep vizsgálathoz kifejezetten hozzájárulok az adatokat módosító tesztekhez. Az ügynökök létrehozhatják a saját tesztobjektumaikat a célponton, csak ezeket az objektumokat módosíthatják, és a végén vissza kell vonniuk a módosításokat."
+      },
+      "documents": {
+        "terms": "Általános szerződési feltételek",
+        "testing-authorisation": "Tesztelési felhatalmazás és tesztelési szabályok",
+        "acceptable-use": "Az elfogadható használat szabályai",
+        "data-processing": "Adatfeldolgozási megállapodás"
+      },
       "fromBalance": "Indítás {price} összeggel az egyenlegéből",
       "pay": "{price} kifizetése és indítás",
       "noPayments": "A fizetés most nem érhető el. Az egyenlege által fedezett csomag így is elindulhat.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Csomag",
-        "mode": "{mode} mód",
         "price": "Ár",
         "free": "Ingyenes",
         "priceRetest": "nincs zárolt összeg",
@@ -1134,6 +1147,11 @@
       "updates": "Néhány másodpercenként frissül, amíg a futtatás nyitva van.",
       "read": "Jegyzetek olvasása",
       "error": "Az élő hírfolyamot nem sikerült frissíteni. Magától újra próbálkozik.",
+      "scanner": {
+        "error": "A szkenner hibát jelzett: {message}",
+        "budget": "A keret elfogyott. A szkenner befejezi a tesztelést, és az eddig megfigyeltekből írja meg a jelentést.",
+        "stalled": "A szkennelés elakadt. Az elakadt lépést leállítottuk."
+      },
       "roles": {
         "mapper": "Felület feltérképezése",
         "authz": "Hozzáférés-szabályozás",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Adja meg a jelentésjelmondatát.",
       "couldNotOpenLink": "Nem sikerült megnyitni ezt az átadási linket.",
       "codeNotUsed": "{message} A kódját nem használtuk fel.",
+      "contactSupport": "Forduljon az ügyfélszolgálathoz, és adja meg a tesztelt oldalt: {host}.",
       "printTitle": "A jelentés nyomtatható példánya",
       "printBlocked": "Ez a böngésző letiltotta az oldalról történő nyomtatást. Töltse le a HTML-t, és azt a fájlt nyomtassa ki.",
       "decryptedFor": "A(z) {host} jelentése visszafejtve",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Adatbázis-injekció",
+    "xss": "Szkriptinjekció",
+    "command": "Parancsok futtatása",
+    "ssrf": "Szerveroldali kérések",
+    "xxe": "XML-injekció",
+    "ssti": "Sabloninjekció",
+    "deserialization": "Nem biztonságos deszerializálás",
+    "prompt": "AI-promptinjekció",
+    "idor": "Mások adatai",
+    "privilege": "Rendszergazdai hozzáférés",
+    "authBypass": "Nem kell bejelentkezni",
+    "bypass": "Korlátozás megkerülése",
+    "rateLimit": "Korlátlan próbálkozás",
+    "passwords": "Jelszavak",
+    "session": "Munkamenetek",
+    "enumAccounts": "Fiókokat fed fel",
+    "resetFlaw": "Jelszó-visszaállítás",
+    "mfa": "Kétlépcsős bejelentkezés",
+    "csrf": "Webhelyek közötti kérések",
+    "redirect": "Nyílt átirányítás",
+    "clickjacking": "Clickjacking",
+    "cors": "Hozzáférés más webhelyekről",
+    "traversal": "Fájlhozzáférés",
+    "exposedFiles": "Nyilvános fájlok",
+    "secrets": "Titkok és kulcsok",
+    "personalData": "Személyes adatok",
+    "disclosure": "Információszivárgás",
+    "enumFiles": "Fájlokat fed fel",
+    "hiddenPaths": "Rejtett útvonalak",
+    "debug": "Hibarészletek",
+    "health": "Állapotoldal",
+    "fingerprint": "Szerveradatok",
+    "audit": "Nincs naplózás",
+    "headers": "Biztonsági fejlécek",
+    "tls": "Titkosított átvitel",
+    "outdated": "Elavult szoftver",
+    "config": "Hibás beállítás",
+    "api": "Nyilvános API",
+    "cloud": "Felhőtárhely",
+    "subdomain": "Domainek és DNS",
+    "email": "E-mail",
+    "cache": "Gyorsítótárazás",
+    "upload": "Fájlfeltöltés",
+    "logic": "Fizetés és logika",
+    "integrity": "Adatintegritás",
+    "race": "Versenyhelyzet",
+    "dos": "Rendelkezésre állás",
+    "other": "Biztonsági megállapítás"
+  },
   "emails": {
     "layout": {
       "about": "A hackmywebsite.ai csak olyan tulajdonosoknak végez biztonsági vizsgálatot, akik igazolták, hogy rendelkeznek az oldaluk felett. Bizonyítékokat és jelentéstartalmat soha nem küldünk e-mailben.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "teszt"
   },
+  "checkout": {
+    "testDescription": "A hackmywebsite.ai {package} csomagja ehhez: {host}. Egy teszt fix áron. A fizetés megerősítése után azonnal indul.",
+    "balanceName": "hackmywebsite.ai-fiók egyenlege",
+    "balanceDescription": "Előre fizetett egyenleg biztonsági vizsgálatokra. A fel nem használt egyenleg 42 nappal a feltöltés után lejár.",
+    "invoiceTest": "Biztonsági teszt a hackmywebsite.ai oldalon ({test}).",
+    "invoiceBalance": "Előre fizetett egyenleg biztonsági vizsgálatokra a hackmywebsite.ai oldalon.",
+    "reference": "Fizetési azonosító"
+  },
   "tax": {
     "vat": "{subtotal} + {tax} áfa",
     "reverseCharge": "{subtotal}, fordított adózás",
@@ -2439,6 +2516,62 @@
     "ransomware": "Zsarolóvírus-támadásokban használják",
     "kevBadge": "Aktívan kihasználják",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# fiók} other {# fiók}}"
+    "affected": "{count, plural, one {# fiók} other {# fiók}}",
+    "dataClasses": {
+      "email-addresses": "E-mail-címek",
+      "names": "Nevek",
+      "phone-numbers": "Telefonszámok",
+      "physical-addresses": "Lakcímek",
+      "passwords": "Jelszavak",
+      "usernames": "Felhasználónevek",
+      "dates-of-birth": "Születési dátumok",
+      "genders": "Nem",
+      "ip-addresses": "IP-címek",
+      "geographic-locations": "Tartózkodási helyek",
+      "purchases": "Vásárlások",
+      "social-media-profiles": "Közösségimédia-profilok",
+      "job-titles": "Beosztások",
+      "employers": "Munkáltatók",
+      "private-messages": "Privát üzenetek",
+      "partial-credit-card-data": "Részleges bankkártyaadatok",
+      "bank-account-numbers": "Bankszámlaszámok",
+      "government-issued-ids": "Hivatalos okmányok",
+      "social-security-numbers": "Társadalombiztosítási számok",
+      "passport-numbers": "Útlevélszámok",
+      "drivers-licenses": "Jogosítványok",
+      "support-tickets": "Támogatási jegyek",
+      "device-information": "Eszközadatok",
+      "nationalities": "Állampolgárságok",
+      "health-insurance-information": "Egészségbiztosítási adatok",
+      "personal-health-data": "Egészségügyi adatok",
+      "display-names": "Megjelenített nevek",
+      "payment-histories": "Fizetési előzmények",
+      "forum-posts": "Fórumbejegyzések",
+      "loyalty-program-details": "Hűségprogram-adatok",
+      "customer-feedback": "Ügyfél-visszajelzések",
+      "survey-results": "Felmérések eredményei",
+      "appointments": "Időpontfoglalások",
+      "academic-records": "Tanulmányi adatok",
+      "castes": "Kasztok",
+      "bank-card-numbers": "Bankkártyaszámok",
+      "places-of-birth": "Születési helyek",
+      "marital-statuses": "Családi állapot",
+      "salutations": "Megszólítások",
+      "profile-photos": "Profilképek",
+      "website-activity": "Webhelyes tevékenység",
+      "ages": "Életkorok",
+      "spoken-languages": "Beszélt nyelvek",
+      "photos": "Fényképek",
+      "bios": "Bemutatkozások",
+      "credit-cards": "Hitelkártyák",
+      "income-levels": "Jövedelmi szintek",
+      "ethnicities": "Etnikai származás",
+      "vehicle-details": "Járműadatok",
+      "email-messages": "E-mail-üzenetek",
+      "nicknames": "Becenevek",
+      "auth-tokens": "Bejelentkezési tokenek",
+      "browser-user-agent-details": "Böngészőadatok",
+      "education-levels": "Iskolai végzettség"
+    }
   }
 }

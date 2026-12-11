@@ -8,6 +8,7 @@ import { parseTopupAmount } from "@/lib/pricing";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { createStripeTopup, paymentProvider } from "@/lib/stripe-payments";
 import { topUpDev } from "@/lib/wallet";
+import { getLocale } from "@/i18n/server";
 
 export async function topUpAction(formData: FormData) {
   const user = await requireUser();
@@ -23,7 +24,7 @@ export async function topUpAction(formData: FormData) {
   if (provider === "stripe") {
     let checkoutUrl: string | null = null;
     try {
-      checkoutUrl = await createStripeTopup({ userId: user.id, cents: amount.cents });
+      checkoutUrl = await createStripeTopup({ userId: user.id, cents: amount.cents, locale: await getLocale() });
     } catch (error) {
       console.error("[wallet] checkout could not be started:", error instanceof Error ? error.message : error);
     }

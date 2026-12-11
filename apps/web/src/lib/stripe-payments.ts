@@ -21,6 +21,8 @@ import {
   stripeKeys,
 } from "@/lib/stripe-core";
 import type { CheckoutTest, PaymentProvider, SessionLike } from "@/lib/stripe-core";
+import type { Locale } from "@/i18n/config";
+import { i18nFor } from "@/i18n/mail";
 import {
   WalletError,
   annotatePayment,
@@ -146,6 +148,13 @@ async function stripeCustomerFor(stripe: Stripe, userId: string, replacing?: str
   return stored?.stripeCustomerId || customer.id;
 }
 
+/** Stripe writes the customer's next invoice and receipt in this language. Never a reason not to take a payment. */
+async function setStripeCustomerLanguage(stripe: Stripe, customerId: string, locale: Locale): Promise<void> {
+  await stripe.customers
+    .update(customerId, { preferred_locales: [locale] })
+    .catch((error: unknown) => console.error("[stripe] the language of a customer was not set:", message(error)));
+}
+
 /** True when Stripe does not know the customer a request named: removed in the Dashboard, or made with other keys. */
 function missingCustomer(error: unknown): boolean {
   const failure = error as { code?: unknown; param?: unknown } | null;
@@ -206,7 +215,7 @@ async function openCheckoutUrl(stripe: Stripe, paymentId: string): Promise<strin
  * Throws when Stripe refuses or cannot be reached; the payment is then closed as FAILED
  * and nothing can be charged.
  */
-export async function createStripeTopup(input: { userId: string; cents: number }): Promise<string> {
+export async function createStripeTopup(input: { userId: string; cents: number; locale: Locale }): Promise<string> {
   if (!stripeConfigured()) throw new Error("Stripe is not configured");
   const stripe = stripeClient();
   // A second press on the button, or a double click: when this customer opened a checkout
@@ -218,7 +227,7 @@ export async function createStripeTopup(input: { userId: string; cents: number }
     if (open) return open;
     opened = await openTopupPayment({ userId: input.userId, cents: input.cents, provider: "stripe", reuseWithinMs: 0 });
   }
-  return startSession(stripe, { userId: input.userId, payment: opened.payment });
+  return startSession(stripe, { userId: input.userId, payment: opened.payment, locale: input.locale });
 }
 
 /**
@@ -227,9 +236,9 @@ export async function createStripeTopup(input: { userId: string; cents: number }
  * the checkout address. Throws when Stripe refuses or cannot be reached; the payment is then closed and the order
  * cancelled, and nothing can be charged.
  */
-export async function createStripeTestCheckout(input: { userId: string; payment: Payment; test: CheckoutTest }): Promise<string> {
+export async function createStripeTestCheckout(input: { userId: string; payment: Payment; test: CheckoutTest; locale: Locale }): Promise<string> {
   if (!stripeConfigured()) throw new Error("Stripe is not configured");
-  return startSession(stripeClient(), { userId: input.userId, payment: input.payment, test: input.test });
+  return startSession(stripeClient(), input);
 }
 
 /** The checkout of a payment that this customer can still pay, or null (paid, cancelled, expired, or none yet). */
@@ -239,21 +248,25 @@ export async function openCheckoutUrlFor(paymentId: string): Promise<string | nu
 }
 
 /** The Checkout Session of one of our payments: created, then written on the payment. Closes the payment when it fails. */
-async function startSession(stripe: Stripe, input: { userId: string; payment: Payment; test?: CheckoutTest }): Promise<string> {
-  const payment = input.payment;
+async function startSession(stripe: Stripe, input: { userId: string; payment: Payment; test?: CheckoutTest; locale: Locale }): Promise<string> {
+  const { payment, locale } = input;
   let session: Stripe.Checkout.Session;
   let customerId: string;
   try {
     customerId = await stripeCustomerFor(stripe, input.userId);
-    const params = (customer: string) =>
-      buildCheckoutParams({ paymentId: payment.id, userId: input.userId, cents: payment.amountCents, appUrl: serverAppUrl(), customerId: customer, test: input.test });
+    const { t } = i18nFor(locale, "checkout");
+    const create = async (customer: string, idempotencyKey: string) => {
+      await setStripeCustomerLanguage(stripe, customer, locale);
+      const params = buildCheckoutParams({ paymentId: payment.id, userId: input.userId, cents: payment.amountCents, appUrl: serverAppUrl(), customerId: customer, test: input.test, locale, t });
+      return stripe.checkout.sessions.create(params, { idempotencyKey });
+    };
     try {
-      session = await stripe.checkout.sessions.create(params(customerId), { idempotencyKey: `hmw-topup-${payment.id}` });
+      session = await create(customerId, `hmw-topup-${payment.id}`);
     } catch (error) {
       if (!missingCustomer(error)) throw error;
       // The stored customer is gone at Stripe: one new customer, and the checkout once more.
       customerId = await stripeCustomerFor(stripe, input.userId, customerId);
-      session = await stripe.checkout.sessions.create(params(customerId), { idempotencyKey: `hmw-topup-${payment.id}-${customerId}` });
+      session = await create(customerId, `hmw-topup-${payment.id}-${customerId}`);
     }
     if (!session.url) throw new Error("Stripe did not return a checkout address");
   } catch (error) {

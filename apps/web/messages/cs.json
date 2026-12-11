@@ -126,7 +126,11 @@
     "pricing": "Ceník",
     "signIn": "Přihlásit se",
     "start": "Začít",
-    "intel": "Hrozby"
+    "intel": "Hrozby",
+    "menu": "Nabídka"
+  },
+  "notFound": {
+    "title": "Tato stránka nebyla nalezena."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "Po zařazení do fronty ukáže stránka testu vaše pořadí a odhadovaný začátek.",
       "reportLanguage": "Jazyk zprávy",
       "authorizationNote": "U každého testu uchováváme záznam o tomto pověření: kdo ho dal, kdy a pro jakou doménu a balíček.",
+      "statement": {
+        "standard": "Vybraná doména patří mně, nebo mám oprávnění jednat jménem jejího vlastníka. Pověřuji hackmywebsite.ai provedením tohoto bezpečnostního testu na této doméně a jejím hostiteli www ve zvoleném balíčku. Rozumím, že testovací provoz přichází z adres skeneru, které hackmywebsite.ai zveřejňuje, a že cena balíčku se zablokuje, jakmile je test zařazen do fronty: dokončený test stojí tuto cenu a test, který skončí dříve s částečným výsledkem nebo který za běhu zruším, stojí odvedenou práci, nejvýše však tuto cenu. Tento test objednávám pro podnikání nebo povolání, nikoli jako spotřebitel. Potvrzuji přečtení a přijetí verze 1.0 těchto dokumentů společnosti Nerd B.V., která stojí za hackmywebsite.ai: Všeobecné obchodní podmínky, Pověření k testování a pravidla testu, Zásady přijatelného užívání a Smlouva o zpracování osobních údajů. Rozumím, že bezpečnostní test může narušit provoz webu, že tyto dokumenty omezují odpovědnost společnosti Nerd B.V. a že společnost Nerd B.V. odškodním za nároky třetích osob týkající se tohoto testu.",
+        "deep": "U tohoto testu Deep výslovně souhlasím s testy, které mění data. Agenti si mohou na cíli vytvořit vlastní testovací objekty, smějí měnit jen tyto objekty a po skončení musí změny vrátit zpět."
+      },
+      "documents": {
+        "terms": "Všeobecné obchodní podmínky",
+        "testing-authorisation": "Pověření k testování a pravidla testu",
+        "acceptable-use": "Zásady přijatelného užívání",
+        "data-processing": "Smlouva o zpracování osobních údajů"
+      },
       "fromBalance": "Spustit za {price} ze zůstatku",
       "pay": "Zaplatit {price} a spustit",
       "noPayments": "Platby teď nejsou k dispozici. Balíček, který váš zůstatek pokryje, lze stále spustit.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Balíček",
-        "mode": "Režim {mode}",
         "price": "Cena",
         "free": "Zdarma",
         "priceRetest": "bez blokace",
@@ -1134,6 +1147,11 @@
       "updates": "Aktualizuje se každých pár sekund, dokud je test otevřený.",
       "read": "Číst poznámky",
       "error": "Živý přehled se nepodařilo obnovit. Zkusí to znovu sám.",
+      "scanner": {
+        "error": "Skener nahlásil chybu: {message}",
+        "budget": "Rozpočet je vyčerpán. Skener přestává testovat a píše zprávu z toho, co už zjistil.",
+        "stalled": "Sken se zasekl. Zaseknutý krok byl ukončen."
+      },
       "roles": {
         "mapper": "Mapování povrchu",
         "authz": "Řízení přístupu",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Zadejte heslo ke zprávám.",
       "couldNotOpenLink": "Tento doručovací odkaz se nepodařilo otevřít.",
       "codeNotUsed": "{message} Váš kód nebyl použit.",
+      "contactSupport": "Kontaktujte podporu a uveďte testovaný web: {host}.",
       "printTitle": "Tisková kopie zprávy",
       "printBlocked": "Tento prohlížeč zablokoval tisk ze stránky. Stáhněte HTML a vytiskněte tento soubor.",
       "decryptedFor": "Zpráva pro {host} dešifrována",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Injekce do databáze",
+    "xss": "Injekce skriptu",
+    "command": "Spouštění příkazů",
+    "ssrf": "Požadavky ze serveru",
+    "xxe": "Injekce XML",
+    "ssti": "Injekce do šablony",
+    "deserialization": "Nebezpečná deserializace",
+    "prompt": "Injekce AI promptu",
+    "idor": "Data jiných lidí",
+    "privilege": "Přístup správce",
+    "authBypass": "Přihlášení není potřeba",
+    "bypass": "Obejití omezení",
+    "rateLimit": "Neomezené pokusy",
+    "passwords": "Hesla",
+    "session": "Relace",
+    "enumAccounts": "Prozrazuje účty",
+    "resetFlaw": "Obnovení hesla",
+    "mfa": "Dvoufázové přihlášení",
+    "csrf": "Požadavky z cizích webů",
+    "redirect": "Otevřené přesměrování",
+    "clickjacking": "Clickjacking",
+    "cors": "Přístup z cizích webů",
+    "traversal": "Přístup k souborům",
+    "exposedFiles": "Vystavené soubory",
+    "secrets": "Tajné údaje a klíče",
+    "personalData": "Osobní údaje",
+    "disclosure": "Únik informací",
+    "enumFiles": "Prozrazuje soubory",
+    "hiddenPaths": "Skryté cesty",
+    "debug": "Podrobnosti chyb",
+    "health": "Stavová stránka",
+    "fingerprint": "Údaje o serveru",
+    "audit": "Chybí auditní záznam",
+    "headers": "Bezpečnostní hlavičky",
+    "tls": "Šifrovaný přenos",
+    "outdated": "Zastaralý software",
+    "config": "Chybná konfigurace",
+    "api": "Vystavené API",
+    "cloud": "Cloudové úložiště",
+    "subdomain": "Domény a DNS",
+    "email": "E-mail",
+    "cache": "Mezipaměť",
+    "upload": "Nahrávání souborů",
+    "logic": "Platby a logika",
+    "integrity": "Integrita dat",
+    "race": "Souběh požadavků",
+    "dos": "Dostupnost",
+    "other": "Bezpečnostní nález"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai provádí bezpečnostní testy jen pro vlastníky, kteří prokázali kontrolu nad svým webem. Důkazy a obsah zpráv se nikdy neposílají e-mailem.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "test"
   },
+  "checkout": {
+    "testDescription": "Balíček {package} od hackmywebsite.ai pro {host}: jeden test za pevnou cenu. Začne, jakmile bude platba potvrzena.",
+    "balanceName": "Zůstatek účtu hackmywebsite.ai",
+    "balanceDescription": "Předplacený zůstatek na bezpečnostní testy. Nevyužitý kredit vyprší 42 dní po tomto dobití.",
+    "invoiceTest": "Bezpečnostní test na hackmywebsite.ai ({test}).",
+    "invoiceBalance": "Předplacený zůstatek na bezpečnostní testy na hackmywebsite.ai.",
+    "reference": "Referenční číslo platby"
+  },
   "tax": {
     "vat": "{subtotal} plus {tax} DPH",
     "reverseCharge": "{subtotal}, DPH v režimu přenesené daňové povinnosti",
@@ -2439,6 +2516,62 @@
     "ransomware": "Zneužito v ransomwarových kampaních",
     "kevBadge": "Aktivně zneužíváno",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# účet} few {# účty} many {# účtu} other {# účtů}}"
+    "affected": "{count, plural, one {# účet} few {# účty} many {# účtu} other {# účtů}}",
+    "dataClasses": {
+      "email-addresses": "E-mailové adresy",
+      "names": "Jména",
+      "phone-numbers": "Telefonní čísla",
+      "physical-addresses": "Poštovní adresy",
+      "passwords": "Hesla",
+      "usernames": "Uživatelská jména",
+      "dates-of-birth": "Data narození",
+      "genders": "Pohlaví",
+      "ip-addresses": "IP adresy",
+      "geographic-locations": "Polohy",
+      "purchases": "Nákupy",
+      "social-media-profiles": "Profily na sociálních sítích",
+      "job-titles": "Pracovní pozice",
+      "employers": "Zaměstnavatelé",
+      "private-messages": "Soukromé zprávy",
+      "partial-credit-card-data": "Částečné údaje o kartách",
+      "bank-account-numbers": "Čísla bankovních účtů",
+      "government-issued-ids": "Doklady totožnosti",
+      "social-security-numbers": "Čísla sociálního pojištění",
+      "passport-numbers": "Čísla pasů",
+      "drivers-licenses": "Řidičské průkazy",
+      "support-tickets": "Požadavky na podporu",
+      "device-information": "Údaje o zařízení",
+      "nationalities": "Národnosti",
+      "health-insurance-information": "Údaje o zdravotním pojištění",
+      "personal-health-data": "Zdravotní údaje",
+      "display-names": "Zobrazovaná jména",
+      "payment-histories": "Historie plateb",
+      "forum-posts": "Příspěvky na fóru",
+      "loyalty-program-details": "Údaje věrnostních programů",
+      "customer-feedback": "Zpětná vazba zákazníků",
+      "survey-results": "Výsledky průzkumů",
+      "appointments": "Schůzky",
+      "academic-records": "Studijní výsledky",
+      "castes": "Kasty",
+      "bank-card-numbers": "Čísla platebních karet",
+      "places-of-birth": "Místa narození",
+      "marital-statuses": "Rodinný stav",
+      "salutations": "Oslovení",
+      "profile-photos": "Profilové fotky",
+      "website-activity": "Aktivita na webu",
+      "ages": "Věk",
+      "spoken-languages": "Používané jazyky",
+      "photos": "Fotografie",
+      "bios": "Medailonky",
+      "credit-cards": "Kreditní karty",
+      "income-levels": "Výše příjmů",
+      "ethnicities": "Etnický původ",
+      "vehicle-details": "Údaje o vozidlech",
+      "email-messages": "E-mailové zprávy",
+      "nicknames": "Přezdívky",
+      "auth-tokens": "Přihlašovací tokeny",
+      "browser-user-agent-details": "Údaje o prohlížeči",
+      "education-levels": "Vzdělání"
+    }
   }
 }

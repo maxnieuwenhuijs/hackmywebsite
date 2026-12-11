@@ -12,7 +12,7 @@ import { errorMessage, noticeMessage } from "./messages";
 import { DomainScreens } from "./panel";
 import { Flash, StateChip } from "./ui";
 import { ClientMessages } from "@/i18n/client-messages";
-import { getI18n } from "@/i18n/server";
+import { getI18n, getLocale, getT } from "@/i18n/server";
 
 // One screen at a time, one address per screen:
 //   /domains                              the domains of the account, or the first step when there are none
@@ -24,7 +24,10 @@ import { getI18n } from "@/i18n/server";
 // The steps are presentation only. Every action (./actions.ts) checks everything itself.
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Domains | hackmywebsite.ai" };
+export async function generateMetadata() {
+  const name = (await getT("portal.shell.nav"))("domains");
+  return { title: `${name.charAt(0).toLocaleUpperCase(await getLocale())}${name.slice(1)} | hackmywebsite.ai` };
+}
 
 const DAY = 24 * 60 * 60 * 1000;
 

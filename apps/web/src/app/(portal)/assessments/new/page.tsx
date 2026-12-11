@@ -3,8 +3,8 @@ import { ClientMessages } from "@/i18n/client-messages";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
-import { AUTHORIZATION_VERSION, DEEP_AUTHORIZATION, STANDARD_AUTHORIZATION } from "@/lib/authorization";
-import { AGREEMENT_DOCS, legalText } from "@/lib/legal";
+import { AUTHORIZATION_VERSION } from "@/lib/authorization";
+import { AGREEMENT_DOCS } from "@/lib/legal";
 import { ON_REQUEST, PACKAGES } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import type { PackageTier, TestPackage } from "@/lib/packages";
@@ -329,20 +329,20 @@ export default async function NewAssessmentPage({
       <div className="border-t border-slate-200 p-4 sm:p-5">
         <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-700">
           <input name="consent" type="checkbox" required className="mt-0.5" />
-          <span>{STANDARD_AUTHORIZATION}</span>
+          <span>{t("statement.standard")}</span>
         </label>
         {/* The four documents the statement accepts, by the titles it names them with. A new tab, so the form keeps its choices. */}
         <p className="ms-8 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-5 text-slate-500" data-agreement-links>
           <span>{tAll("legal.referenced")}</span>
           {AGREEMENT_DOCS.map((doc) => (
             <a key={doc.slug} className="font-medium text-blue-700 hover:underline" href={`/legal/${doc.slug}`} target="_blank" rel="noopener">
-              {legalText(doc.slug, "en").text.title}
+              {t(`documents.${doc.slug}`)}
             </a>
           ))}
         </p>
         <label className="mt-4 hidden cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-700 group-has-[.tier-deep:checked]:flex">
           <TickWhen field="tier" is="DEEP" name="consentDeep" className="mt-0.5" />
-          <span>{DEEP_AUTHORIZATION}</span>
+          <span>{t("statement.deep")}</span>
         </label>
         <MoreInfo className="mt-4" label={more}>
           {t("authorizationNote")}
@@ -395,7 +395,9 @@ export default async function NewAssessmentPage({
           { id: "start", title: t("askStart"), body: startStep, end: startButton },
         ]}
       >
+        {/* What is stored with the test: this version of the statement, in the language it is shown in. */}
         <input type="hidden" name="statementVersion" value={AUTHORIZATION_VERSION} />
+        <input type="hidden" name="statementLocale" value={locale} />
       </StepFlow>
     </ClientMessages>
   );

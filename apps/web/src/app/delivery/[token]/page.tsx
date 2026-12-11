@@ -110,11 +110,12 @@ export default async function DeliveryPage({ params }: { params: Promise<{ token
         </p>
       </div>
       <div className="mt-6">
-        <ClientMessages namespaces={["delivery.unlock"]}>
+        <ClientMessages namespaces={["delivery.unlock", "delivery.problem", "delivery.stillStored", "portal.domains.errors.code-wrong", "portal.run.notice.cancelRate"]}>
         <DeliveryUnlock
           token={token}
           host={delivery.bundle.run.host}
           keyId={delivery.bundle.keyId}
+          maxDownloads={delivery.maxDownloads}
           viewer={isOwner ? "owner" : viewer ? "other" : "anonymous"}
           ownerKey={
             ownerKey?.encryptedPrivateKey && ownerKey.kdfSalt && ownerKey.kdfIters

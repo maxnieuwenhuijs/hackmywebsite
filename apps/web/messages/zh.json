@@ -126,7 +126,11 @@
     "pricing": "价格",
     "signIn": "登录",
     "start": "开始",
-    "intel": "威胁情报"
+    "intel": "威胁情报",
+    "menu": "菜单"
+  },
+  "notFound": {
+    "title": "找不到此页面。"
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "加入队列后，测试页面会显示您的位置和预计开始时间。",
       "reportLanguage": "报告语言",
       "authorizationNote": "我们会为每次测试保留此授权的记录：由谁授权、何时授权、针对哪个域名和套餐。",
+      "statement": {
+        "standard": "所选域名归我所有，或者我有权代表其所有者行事。我授权 hackmywebsite.ai 按我选择的套餐，对该域名及其 www 主机进行本次安全评估。我了解，测试流量来自 hackmywebsite.ai 公布的扫描器地址，并且评估加入队列时会冻结套餐价格：完成的评估按该价格收费；提前结束且只有部分结果的评估，或在运行期间由我取消的评估，按已完成的工作收费，最高不超过该价格。我为企业或职业用途订购本次评估，而不是作为消费者。我已阅读并接受 hackmywebsite.ai 背后的公司 Nerd B.V. 的以下文件的 1.0 版：通用条款、测试授权书与测试规则、可接受使用政策和数据处理协议。我了解，安全测试可能会干扰网站运行，这些文件限制了 Nerd B.V. 的责任，并且对于第三方就本次评估提出的索赔，我将向 Nerd B.V. 作出赔偿。",
+        "deep": "对于本次 Deep 评估，我明确同意进行会更改数据的测试。智能体可以在目标上创建自己的测试对象，只能更改这些对象，并且完成后必须撤销更改。"
+      },
+      "documents": {
+        "terms": "通用条款",
+        "testing-authorisation": "测试授权书与测试规则",
+        "acceptable-use": "可接受使用政策",
+        "data-processing": "数据处理协议"
+      },
       "fromBalance": "从余额中扣除 {price} 并开始",
       "pay": "支付 {price} 并开始",
       "noPayments": "目前无法付款。余额足够支付的套餐仍可开始。",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "套餐",
-        "mode": "{mode} 模式",
         "price": "价格",
         "free": "免费",
         "priceRetest": "无冻结金额",
@@ -1134,6 +1147,11 @@
       "updates": "测试页面打开期间每隔几秒更新一次。",
       "read": "阅读说明",
       "error": "无法刷新实时信息流。它会自动重试。",
+      "scanner": {
+        "error": "扫描器报告了一个错误：{message}",
+        "budget": "已达到预算。扫描器停止测试，并根据已观察到的内容撰写报告。",
+        "stalled": "扫描卡住了，卡住的步骤已被终止。"
+      },
       "roles": {
         "mapper": "攻击面测绘",
         "authz": "访问控制",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "请输入您的报告密码短语。",
       "couldNotOpenLink": "无法打开此交付链接。",
       "codeNotUsed": "{message} 您的代码未被使用。",
+      "contactSupport": "请联系客服，并说明被测试的网站：{host}。",
       "printTitle": "报告打印版",
       "printBlocked": "此浏览器阻止了从页面打印。请下载 HTML 文件后打印该文件。",
       "decryptedFor": "已为 {host} 解密报告",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "数据库注入",
+    "xss": "脚本注入",
+    "command": "命令执行",
+    "ssrf": "服务器端请求",
+    "xxe": "XML 注入",
+    "ssti": "模板注入",
+    "deserialization": "不安全的反序列化",
+    "prompt": "AI 提示词注入",
+    "idor": "他人的数据",
+    "privilege": "管理员访问",
+    "authBypass": "无需登录",
+    "bypass": "绕过限制",
+    "rateLimit": "尝试次数无限制",
+    "passwords": "密码",
+    "session": "会话",
+    "enumAccounts": "暴露账户",
+    "resetFlaw": "密码重置",
+    "mfa": "双重验证登录",
+    "csrf": "跨站请求",
+    "redirect": "开放重定向",
+    "clickjacking": "点击劫持",
+    "cors": "来自其他网站的访问",
+    "traversal": "文件访问",
+    "exposedFiles": "暴露的文件",
+    "secrets": "机密和密钥",
+    "personalData": "个人数据",
+    "disclosure": "信息泄露",
+    "enumFiles": "暴露文件存在",
+    "hiddenPaths": "隐藏路径",
+    "debug": "错误详情",
+    "health": "状态页面",
+    "fingerprint": "服务器信息",
+    "audit": "无审计记录",
+    "headers": "安全标头",
+    "tls": "传输加密",
+    "outdated": "过时的软件",
+    "config": "配置错误",
+    "api": "API 暴露",
+    "cloud": "云存储",
+    "subdomain": "域名与 DNS",
+    "email": "电子邮件",
+    "cache": "缓存",
+    "upload": "文件上传",
+    "logic": "支付与业务逻辑",
+    "integrity": "数据完整性",
+    "race": "竞态条件",
+    "dos": "可用性",
+    "other": "安全发现"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai 只为已证明控制其网站的所有者进行安全评估。证据和报告内容绝不会通过邮件发送。",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "测试"
   },
+  "checkout": {
+    "testDescription": "hackmywebsite.ai 的{package}套餐，用于 {host}：一次固定价格的测试。付款确认后立即开始。",
+    "balanceName": "hackmywebsite.ai 账户余额",
+    "balanceDescription": "用于安全评估的预付余额。未使用的余额在本次充值 42 天后过期。",
+    "invoiceTest": "hackmywebsite.ai 安全测试：{test}。",
+    "invoiceBalance": "hackmywebsite.ai 安全评估的预付余额。",
+    "reference": "付款编号"
+  },
   "tax": {
     "vat": "{subtotal}，另加增值税 {tax}",
     "reverseCharge": "{subtotal}，增值税反向征收",
@@ -2439,6 +2516,62 @@
     "ransomware": "被用于勒索软件攻击",
     "kevBadge": "正被利用",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, other {# 个账户}}"
+    "affected": "{count, plural, other {# 个账户}}",
+    "dataClasses": {
+      "email-addresses": "电子邮件地址",
+      "names": "姓名",
+      "phone-numbers": "电话号码",
+      "physical-addresses": "住址",
+      "passwords": "密码",
+      "usernames": "用户名",
+      "dates-of-birth": "出生日期",
+      "genders": "性别",
+      "ip-addresses": "IP 地址",
+      "geographic-locations": "地理位置",
+      "purchases": "购买记录",
+      "social-media-profiles": "社交媒体资料",
+      "job-titles": "职位",
+      "employers": "雇主",
+      "private-messages": "私信",
+      "partial-credit-card-data": "部分信用卡信息",
+      "bank-account-numbers": "银行账号",
+      "government-issued-ids": "政府签发的证件",
+      "social-security-numbers": "社会保障号码",
+      "passport-numbers": "护照号码",
+      "drivers-licenses": "驾驶证",
+      "support-tickets": "支持工单",
+      "device-information": "设备信息",
+      "nationalities": "国籍",
+      "health-insurance-information": "医疗保险信息",
+      "personal-health-data": "健康数据",
+      "display-names": "显示名称",
+      "payment-histories": "付款记录",
+      "forum-posts": "论坛帖子",
+      "loyalty-program-details": "会员积分信息",
+      "customer-feedback": "客户反馈",
+      "survey-results": "调查结果",
+      "appointments": "预约信息",
+      "academic-records": "学业记录",
+      "castes": "种姓",
+      "bank-card-numbers": "银行卡号",
+      "places-of-birth": "出生地",
+      "marital-statuses": "婚姻状况",
+      "salutations": "称谓",
+      "profile-photos": "头像照片",
+      "website-activity": "网站活动",
+      "ages": "年龄",
+      "spoken-languages": "语言",
+      "photos": "照片",
+      "bios": "个人简介",
+      "credit-cards": "信用卡",
+      "income-levels": "收入水平",
+      "ethnicities": "民族",
+      "vehicle-details": "车辆信息",
+      "email-messages": "电子邮件内容",
+      "nicknames": "昵称",
+      "auth-tokens": "登录令牌",
+      "browser-user-agent-details": "浏览器信息",
+      "education-levels": "教育程度"
+    }
   }
 }

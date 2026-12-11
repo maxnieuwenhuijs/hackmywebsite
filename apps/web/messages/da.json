@@ -126,7 +126,11 @@
     "pricing": "Priser",
     "signIn": "Log ind",
     "start": "Start",
-    "intel": "Trusler"
+    "intel": "Trusler",
+    "menu": "Menu"
+  },
+  "notFound": {
+    "title": "Siden blev ikke fundet."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "Når du har sat den i kø, viser kørselssiden din plads og et forventet starttidspunkt.",
       "reportLanguage": "Rapportens sprog",
       "authorizationNote": "Vi gemmer denne tilladelse med hver kørsel: hvem der gav den, hvornår, og for hvilket domæne og hvilken pakke.",
+      "statement": {
+        "standard": "Jeg ejer det valgte domæne, eller jeg har fuldmagt til at handle på ejerens vegne. Jeg giver hackmywebsite.ai tilladelse til at udføre denne sikkerhedstest på domænet og dets www-host med den pakke, jeg har valgt. Jeg forstår, at testtrafikken kommer fra de scanneradresser, som hackmywebsite.ai offentliggør, og at pakkens pris reserveres, når testen sættes i kø: En gennemført test koster den pris, og en test, der slutter før tid med et delvist resultat, eller som jeg annullerer, mens den kører, koster det udførte arbejde, højst den pris. Jeg bestiller denne test til en virksomhed eller et erhverv, ikke som forbruger. Jeg har læst og accepterer version 1.0 af disse dokumenter fra Nerd B.V., virksomheden bag hackmywebsite.ai: Generelle vilkår, Testfuldmagt og testregler, Regler for acceptabel brug og Databehandleraftale. Jeg forstår, at en sikkerhedstest kan forstyrre et website, at disse dokumenter begrænser Nerd B.V.s ansvar, og at jeg holder Nerd B.V. skadesløs for krav fra tredjeparter om denne test.",
+        "deep": "Til denne Deep-test giver jeg udtrykkeligt samtykke til test, der ændrer data. Agenterne må oprette deres egne testobjekter på målet, må kun ændre disse objekter og skal rulle ændringerne tilbage, når de er færdige."
+      },
+      "documents": {
+        "terms": "Generelle vilkår",
+        "testing-authorisation": "Testfuldmagt og testregler",
+        "acceptable-use": "Regler for acceptabel brug",
+        "data-processing": "Databehandleraftale"
+      },
       "fromBalance": "Start med {price} fra din saldo",
       "pay": "Betal {price}, og start",
       "noPayments": "Betalinger er ikke tilgængelige lige nu. En pakke, som din saldo dækker, kan stadig starte.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Pakke",
-        "mode": "{mode}-tilstand",
         "price": "Pris",
         "free": "Gratis",
         "priceRetest": "intet reserveret",
@@ -1134,6 +1147,11 @@
       "updates": "Opdateres med få sekunders mellemrum, mens kørslen er åben.",
       "read": "Læs noter",
       "error": "Live-feedet kunne ikke opdateres. Det prøver igen af sig selv.",
+      "scanner": {
+        "error": "Scanneren meldte en fejl: {message}",
+        "budget": "Budgettet er nået. Scanneren holder op med at teste og skriver rapporten ud fra det, den allerede har set.",
+        "stalled": "Scanningen gik i stå. Det fastlåste trin blev stoppet."
+      },
       "roles": {
         "mapper": "Kortlægning af overfladen",
         "authz": "Adgangskontrol",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Indtast din rapportadgangssætning.",
       "couldNotOpenLink": "Kunne ikke åbne dette leveringslink.",
       "codeNotUsed": "{message} Din kode blev ikke brugt.",
+      "contactSupport": "Kontakt support, og oplys det testede site: {host}.",
       "printTitle": "Udskriftskopi af rapporten",
       "printBlocked": "Denne browser blokerede udskrivning fra siden. Download HTML-filen, og udskriv den.",
       "decryptedFor": "Rapport dekrypteret for {host}",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Databaseinjektion",
+    "xss": "Scriptinjektion",
+    "command": "Kørsel af kommandoer",
+    "ssrf": "Forespørgsler fra serveren",
+    "xxe": "XML-injektion",
+    "ssti": "Skabeloninjektion",
+    "deserialization": "Usikker deserialisering",
+    "prompt": "AI-promptinjektion",
+    "idor": "Andres data",
+    "privilege": "Administratoradgang",
+    "authBypass": "Login ikke nødvendigt",
+    "bypass": "Omgåelse af begrænsning",
+    "rateLimit": "Ubegrænsede forsøg",
+    "passwords": "Adgangskoder",
+    "session": "Sessioner",
+    "enumAccounts": "Afslører konti",
+    "resetFlaw": "Nulstilling af adgangskode",
+    "mfa": "Totrinslogin",
+    "csrf": "Forespørgsler fra andre sites",
+    "redirect": "Åben omdirigering",
+    "clickjacking": "Clickjacking",
+    "cors": "Adgang fra andre sites",
+    "traversal": "Filadgang",
+    "exposedFiles": "Blotlagte filer",
+    "secrets": "Hemmeligheder og nøgler",
+    "personalData": "Persondata",
+    "disclosure": "Informationslæk",
+    "enumFiles": "Afslører filer",
+    "hiddenPaths": "Skjulte stier",
+    "debug": "Fejldetaljer",
+    "health": "Statusside",
+    "fingerprint": "Serveroplysninger",
+    "audit": "Ingen revisionslog",
+    "headers": "Sikkerhedsheadere",
+    "tls": "Krypteret forbindelse",
+    "outdated": "Forældet software",
+    "config": "Fejlkonfiguration",
+    "api": "Blotlagt API",
+    "cloud": "Cloudlager",
+    "subdomain": "Domæner og DNS",
+    "email": "E-mail",
+    "cache": "Caching",
+    "upload": "Upload af filer",
+    "logic": "Betalinger og logik",
+    "integrity": "Dataintegritet",
+    "race": "Race condition",
+    "dos": "Tilgængelighed",
+    "other": "Sikkerhedsfund"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai udfører kun sikkerhedsvurderinger for ejere, der har bevist kontrol over deres site. Beviser og rapportindhold sendes aldrig med mail.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "test"
   },
+  "checkout": {
+    "testDescription": "Pakken {package} fra hackmywebsite.ai til {host}: én test til fast pris. Den starter, så snart betalingen er bekræftet.",
+    "balanceName": "Saldo på hackmywebsite.ai-kontoen",
+    "balanceDescription": "Forudbetalt saldo til sikkerhedstest. Ubrugt kredit udløber 42 dage efter denne indbetaling.",
+    "invoiceTest": "Sikkerhedstest på hackmywebsite.ai: {test}.",
+    "invoiceBalance": "Forudbetalt saldo til sikkerhedstest på hackmywebsite.ai.",
+    "reference": "Betalingsreference"
+  },
   "tax": {
     "vat": "{subtotal} plus {tax} moms",
     "reverseCharge": "{subtotal}, moms efter omvendt betalingspligt",
@@ -2439,6 +2516,62 @@
     "ransomware": "Brugt i ransomware-kampagner",
     "kevBadge": "Udnyttes aktivt",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# konto} other {# konti}}"
+    "affected": "{count, plural, one {# konto} other {# konti}}",
+    "dataClasses": {
+      "email-addresses": "E-mailadresser",
+      "names": "Navne",
+      "phone-numbers": "Telefonnumre",
+      "physical-addresses": "Adresser",
+      "passwords": "Adgangskoder",
+      "usernames": "Brugernavne",
+      "dates-of-birth": "Fødselsdatoer",
+      "genders": "Køn",
+      "ip-addresses": "IP-adresser",
+      "geographic-locations": "Placeringer",
+      "purchases": "Køb",
+      "social-media-profiles": "Profiler på sociale medier",
+      "job-titles": "Jobtitler",
+      "employers": "Arbejdsgivere",
+      "private-messages": "Private beskeder",
+      "partial-credit-card-data": "Delvise kortoplysninger",
+      "bank-account-numbers": "Bankkontonumre",
+      "government-issued-ids": "Officielle id-dokumenter",
+      "social-security-numbers": "Personnumre",
+      "passport-numbers": "Pasnumre",
+      "drivers-licenses": "Kørekort",
+      "support-tickets": "Supportsager",
+      "device-information": "Enhedsoplysninger",
+      "nationalities": "Nationaliteter",
+      "health-insurance-information": "Sygesikringsoplysninger",
+      "personal-health-data": "Helbredsoplysninger",
+      "display-names": "Viste navne",
+      "payment-histories": "Betalingshistorik",
+      "forum-posts": "Forumindlæg",
+      "loyalty-program-details": "Oplysninger fra loyalitetsprogrammer",
+      "customer-feedback": "Kundefeedback",
+      "survey-results": "Undersøgelsesresultater",
+      "appointments": "Aftaler",
+      "academic-records": "Studieresultater",
+      "castes": "Kaster",
+      "bank-card-numbers": "Bankkortnumre",
+      "places-of-birth": "Fødesteder",
+      "marital-statuses": "Civilstand",
+      "salutations": "Tiltaleformer",
+      "profile-photos": "Profilbilleder",
+      "website-activity": "Aktivitet på sitet",
+      "ages": "Alder",
+      "spoken-languages": "Talte sprog",
+      "photos": "Billeder",
+      "bios": "Biografier",
+      "credit-cards": "Kreditkort",
+      "income-levels": "Indkomstniveauer",
+      "ethnicities": "Etnicitet",
+      "vehicle-details": "Køretøjsoplysninger",
+      "email-messages": "E-mailbeskeder",
+      "nicknames": "Kaldenavne",
+      "auth-tokens": "Login-tokens",
+      "browser-user-agent-details": "Browseroplysninger",
+      "education-levels": "Uddannelsesniveauer"
+    }
   }
 }

@@ -15,8 +15,8 @@ import { StepFlow, StepFooter, StepLink, StepScreen, StepSubmit, type FlowStep }
 import { BTN_SECONDARY, CHOICE, CHOICE_INPUT, STEP_INPUT } from "@/lib/ui";
 import { useLocale, useT } from "@/i18n/client";
 import { intlLocale } from "@/i18n/config";
+import { cryptoText } from "@/app/delivery/_lib/crypto-text";
 import {
-  ReportCryptoError,
   buildRecoveryKit,
   createReportKeyMaterial,
   parseRecoveryKit,
@@ -45,12 +45,6 @@ function day(value: string | null | undefined, intl = "en-GB") {
   return new Date(value).toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-function message(error: unknown, fallback: string) {
-  if (error instanceof ReportCryptoError) return error.message;
-  if (error instanceof Error && error.message) return error.message;
-  return fallback;
-}
-
 function kitName(keyId: string) {
   return `hackmywebsite-report-key-${keyId}.json`;
 }
@@ -76,7 +70,7 @@ async function registerKey(passphrase: string, replace: boolean) {
     body: JSON.stringify(replace ? { ...material, replace: true } : material),
   });
   const data = (await response.json().catch(() => ({}))) as { keyId?: string; error?: string };
-  return { ok: response.ok, data };
+  return { status: response.status, data };
 }
 
 const STRENGTH = ["bg-amber-400", "bg-slate-400", "bg-emerald-400", "bg-emerald-500"];
@@ -157,6 +151,8 @@ function KeySteps({
   onKit: () => void;
 }) {
   const t = useT("portal.reportKey.setup");
+  const tUnlock = useT("delivery.unlock");
+  const tooMany = useT("portal.run.notice")("cancelRate");
   const pathname = usePathname();
   const [passphrase, setPassphrase] = useState("");
   const [again, setAgain] = useState("");
@@ -177,13 +173,13 @@ function KeySteps({
     try {
       const saved = await registerKey(passphrase, replace);
       const taken = !replace && saved.data.error === "already_configured";
-      if (!saved.data.keyId || !(saved.ok || taken)) throw new Error(saved.data.error || t(replace ? "couldNotReplace" : "couldNotSave"));
+      if (!saved.data.keyId || !(saved.status === 200 || taken)) return refuse("repeat", saved.status === 429 ? tooMany : t(replace ? "couldNotReplace" : "couldNotSave"));
       setPassphrase("");
       setAgain("");
       if (taken) onTaken(saved.data.keyId);
       else onMade();
     } catch (err) {
-      refuse("repeat", message(err, t(replace ? "couldNotReplace" : "couldNotCreate")));
+      refuse("repeat", cryptoText(err, tUnlock) ?? t(replace ? "couldNotReplace" : "couldNotCreate"));
     } finally {
       setMaking(false);
     }
@@ -437,6 +433,7 @@ function PassphraseCheck({ current, retiredKeys }: { current: ReportKeyData; ret
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<{ ok: boolean; text: string } | null>(null);
   const t = useT("portal.reportKey.setup");
+  const tUnlock = useT("delivery.unlock");
 
   async function loadKit(file: File | undefined) {
     setKit(null);
@@ -450,7 +447,7 @@ function PassphraseCheck({ current, retiredKeys }: { current: ReportKeyData; ret
       else if (retiredKeys.some((key) => key.keyId === parsed.keyId)) setKitNote(t("kitEarlier", { keyId: parsed.keyId }));
       else setKitNote(t("kitOther", { keyId: parsed.keyId }));
     } catch (err) {
-      setOutcome({ ok: false, text: message(err, t("fileUnreadable")) });
+      setOutcome({ ok: false, text: cryptoText(err, tUnlock) ?? t("fileUnreadable") });
     }
   }
 
@@ -471,7 +468,7 @@ function PassphraseCheck({ current, retiredKeys }: { current: ReportKeyData; ret
       );
       setPassphrase("");
     } catch (err) {
-      setOutcome({ ok: false, text: message(err, t("checkFailed")) });
+      setOutcome({ ok: false, text: cryptoText(err, tUnlock) ?? t("checkFailed") });
     } finally {
       setBusy(false);
     }

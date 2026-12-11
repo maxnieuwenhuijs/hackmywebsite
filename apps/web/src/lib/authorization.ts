@@ -18,7 +18,10 @@ import { createHash } from "node:crypto";
 //               conditions, the testing authorisation, the acceptable use policy and the data processing agreement,
 //               by their version (AGREEMENT_VERSION in src/lib/legal/version.ts), and says the order is a business
 //               one. The Deep statement is unchanged.
-export const AUTHORIZATION_VERSION = "2026-12-10.1";
+// 2026-12-11.1: the words are the same, and from this version on the customer reads and accepts them in the language of
+//               the site: messages/<locale>.json, portal.newTest.statement. The English below is the source of those
+//               translations. A record keeps the words the customer read, in that language.
+export const AUTHORIZATION_VERSION = "2026-12-11.1";
 
 /**
  * Accepted for every tier. Its last three sentences tie the order to the agreement of /legal: the four documents
@@ -31,6 +34,17 @@ export const STANDARD_AUTHORIZATION =
 /** Accepted on top of the standard statement, in its own box, for a Deep run only. */
 export const DEEP_AUTHORIZATION =
   "For this Deep assessment I explicitly consent to tests that change data. The agents may create their own test objects on the target, may change only those objects, and must revert them when they are done.";
+
+/** The statement in one language: one entry per box. */
+export type StatementWords = { standard: string; deep: string };
+
+const ENGLISH: StatementWords = { standard: STANDARD_AUTHORIZATION, deep: DEEP_AUTHORIZATION };
+
+/**
+ * The English words of every version that customers also accepted in another language. A new version gets a new line,
+ * and the words of the version before it stay here, spelled out: staff must be able to read an older record.
+ */
+const ENGLISH_BY_VERSION: Record<string, StatementWords> = { "2026-12-11.1": ENGLISH };
 
 export type AuthorizationStatement = {
   version: string;
@@ -48,9 +62,21 @@ export function statementHash(text: string): string {
   return createHash("sha256").update(text, "utf8").digest("hex");
 }
 
-export function authorizationStatement(tier: "RECON" | "PENTEST" | "DEEP"): AuthorizationStatement {
+function clausesOf(words: StatementWords, aggressive: boolean): string[] {
+  return aggressive ? [words.standard, words.deep] : [words.standard];
+}
+
+/** What the customer accepts for a test of this tier, in the words the customer read: English unless told otherwise. */
+export function authorizationStatement(tier: "RECON" | "PENTEST" | "DEEP", words: StatementWords = ENGLISH): AuthorizationStatement {
   const aggressive = tier === "DEEP";
-  const clauses = aggressive ? [STANDARD_AUTHORIZATION, DEEP_AUTHORIZATION] : [STANDARD_AUTHORIZATION];
+  const clauses = clausesOf(words, aggressive);
   const text = clauses.join("\n\n");
   return { version: AUTHORIZATION_VERSION, clauses, text, hash: statementHash(text), aggressive };
+}
+
+/** The English words of a record that was accepted in another language, for staff. Null when the record is in English itself. */
+export function statementInEnglish(record: { statementVersion: string; statement: string; aggressive: boolean }): string | null {
+  const words = ENGLISH_BY_VERSION[record.statementVersion];
+  const english = words ? clausesOf(words, record.aggressive).join("\n\n") : null;
+  return english === record.statement ? null : english;
 }

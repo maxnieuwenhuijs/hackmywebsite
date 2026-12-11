@@ -18,6 +18,7 @@ import {
   STATEMENT_VERSION,
   blockedAddresses,
   canonicalJson,
+  checkFacts,
   checkHost,
   cleanFileName,
   codeRequestRefusal,
@@ -432,6 +433,30 @@ test("new statements are version 3 and count the 90 days from the day we confirm
   assert.equal(STATEMENT_VERSION, "3");
   assert.equal(STATEMENT_VALIDITY[STATEMENT_VERSION], "90 days from the day we confirm it");
   assert.equal(STATEMENT_VALIDITY["2"], STATEMENT_VALIDITY["3"]);
+});
+
+test("a check that failed shows its facts and none of the English around them, so it reads the same in every language", () => {
+  const file = "https://www.example.com/.well-known/hackmywebsite-verification.txt";
+  for (const [detail, facts] of [
+    [`${file} answered with status 403.`, `${file} · HTTP 403`],
+    [`The file at ${file} does not contain the expected value on a line of its own.`, file],
+    ["The head of https://example.com/ has no hackmywebsite-verification meta tag.", "https://example.com/"],
+    ["The hackmywebsite-verification meta tag at https://example.com/ does not carry the expected value.", "https://example.com/"],
+    ["The TXT lookup for _hackmywebsite.example.com failed (ESERVFAIL).", "_hackmywebsite.example.com · ESERVFAIL"],
+    ["The A lookup for www.example.com failed (ETIMEOUT).", "www.example.com · ETIMEOUT"],
+    ["The HTTPS certificate of example.com was not accepted (CERT_HAS_EXPIRED).", "example.com · CERT_HAS_EXPIRED"],
+    ["Could not connect to example.com (ECONNREFUSED).", "example.com · ECONNREFUSED"],
+    ["example.com resolves to 10.0.0.1, 10.0.0.2, which is not a public address.", "example.com · 10.0.0.1, 10.0.0.2"],
+    ["The host redirects to http://example.com, which is not followed.", "http://example.com"],
+    ["There is no TXT record at _hackmywebsite.example.com.", null],
+    ["The TXT record at _hackmywebsite.example.com does not carry the expected value.", null],
+    ["example.com has no address in the DNS.", null],
+    ["The host did not answer in time.", null],
+    ["The host redirects too many times.", null],
+    ["", null],
+  ]) {
+    assert.equal(checkFacts(detail), facts, detail);
+  }
 });
 
 test("a version 2 statement keeps its own words", () => {

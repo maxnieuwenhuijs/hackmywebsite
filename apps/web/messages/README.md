@@ -17,6 +17,10 @@ The two PDF files of a signed authorization on the Domains page are English too:
 signer signs and the record of it (`src/lib/authorization-letter.ts`). Staff check the signed copy
 against that text, and the PDF writer holds Latin letters only. Only the labels of their download
 links are in these files (`portal.domains.manual.download` and `.record`).
+The statement a customer accepts with a test (`portal.newTest.statement`, and the names of the four
+documents in `portal.newTest.documents`) is legal text. Its English is the copy of
+`src/lib/authorization.ts`, and a change in any language needs a new `AUTHORIZATION_VERSION`:
+`tests/unit/runs-authorization.test.mjs` says how.
 Customer mail (`emails.*`), notifications (`notifications.*`) and the sealed report (`report.*`) are
 written in the account's language (`User.locale`, see `src/lib/user-locale.ts`). `NEW-KEYS.md` lists
 the keys added for them that still need translating.

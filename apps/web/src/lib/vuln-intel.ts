@@ -178,6 +178,11 @@ export function recentBreaches(list: HibpBreach[], limit = 12): BreachSummary[] 
     .slice(0, take);
 }
 
+/** Where the name that Have I Been Pwned gives a kind of data is translated: "Driver's licenses" is intel.dataClasses.drivers-licenses. */
+export function dataClassKey(name: string): string {
+  return `dataClasses.${name.toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-")}`;
+}
+
 /** An EPSS fraction as a percentage for the locale, e.g. 0.999 -> "99.9%" ("99,9%" in Dutch). */
 export function formatPercent(fraction: number, locale = "en"): string {
   const clamped = Number.isFinite(fraction) ? Math.min(1, Math.max(0, fraction)) : 0;

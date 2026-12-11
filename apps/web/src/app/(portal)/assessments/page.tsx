@@ -7,6 +7,7 @@ import { etaTextIn, queueSnapshot, queueViewFrom } from "@/lib/queue";
 import { Icon } from "@/components/icon";
 import { IconLines, MoreInfo } from "@/components/portal/more-info";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
+import { packageLabel } from "../run-status";
 import { StatusChip } from "./status-chip";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +16,7 @@ export default async function AssessmentsPage() {
   const user = await requireUser();
   const { t, f } = await getI18n("portal.assessments");
   const tq = await getT("queue");
+  const tAll = await getT();
   // A run that was queued as a free retest before that offer ended (src/lib/retests.ts) cost nothing: "Free".
   const free = (await getT("portal.run.stats"))("free");
   const runs = await prisma.run.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" } });
@@ -72,7 +74,7 @@ export default async function AssessmentsPage() {
                   return (
                     <tr key={run.id} className="hover:bg-slate-50">
                       <td className="px-5 py-4"><Link className="font-medium text-slate-900 hover:text-blue-700" href={`/assessments/${run.id}`}>{run.host}</Link><p className="mt-1 font-mono text-[10px] text-slate-400">{run.id}</p></td>
-                      <td className="px-5 py-4 text-slate-600">{run.tier}</td>
+                      <td className="px-5 py-4 text-slate-600">{packageLabel(tAll, run.tier)}</td>
                       <td className="px-5 py-4 font-mono text-slate-700">{run.retestOfRunId ? free : f.eur(run.customerBudgetCents)}</td>
                       <td className="px-5 py-4 text-slate-600">{run.briefingsSent} / {planThresholds(run.briefingPlan, run.customerBudgetCents).length}</td>
                       <td className="px-5 py-4">

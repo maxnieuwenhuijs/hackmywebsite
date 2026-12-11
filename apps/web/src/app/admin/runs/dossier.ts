@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { cleanFindings, parseStopReason, planThresholds } from "@/lib/assessments";
+import { statementInEnglish } from "@/lib/authorization";
 import { holdHost } from "@/lib/queue";
 import { STOP_GRACE_MS } from "@/lib/run-lifecycle";
 
@@ -153,6 +154,8 @@ export async function loadRunDossier(runId: string) {
           statementVersion: authorization.statementVersion,
           statementHash: authorization.statementHash,
           statement: authorization.statement,
+          // Null when the customer accepted it in English: then `statement` is the English text.
+          statementEnglish: statementInEnglish(authorization),
           ownershipAtQueue: authorization.ownership,
           recheckedAt: iso(authorization.recheckedAt),
           recheck: authorization.recheck,

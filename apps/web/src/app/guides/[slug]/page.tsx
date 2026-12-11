@@ -252,7 +252,7 @@ export default async function GuidePage({ params }: Props) {
       <article lang={language}>
         <header className="border-b border-slate-200 pb-14 pt-32 sm:pt-36">
           <div className="mx-auto max-w-6xl px-6">
-            <nav aria-label="Breadcrumb">
+            <nav aria-label={t("breadcrumb")}>
               <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <li>
                   <Link className="hover:text-slate-900" href={href("/")}>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { describeTax } from "@/lib/invoice-core";
-import { packageForTier, testLabel } from "@/lib/packages";
 import { CLEAN_REVIEW_THRESHOLD_CENTS, MAX_TOPUP_CENTS, MIN_TOPUP_CENTS, TOPUP_PRESETS, availableCents, cleanFeeCents } from "@/lib/pricing";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { cancelStripeCheckout, paymentProvider, resyncStripePayment } from "@/lib/stripe-payments";
@@ -11,6 +10,7 @@ import { KEPT_ACTION, walletForDisplay } from "@/lib/wallet";
 import { ChatLink } from "@/components/chat/chat-link";
 import { Icon } from "@/components/icon";
 import { IconLines, MoreInfo } from "@/components/portal/more-info";
+import { storedTestText, testText } from "../run-status";
 import { topUpAction } from "./actions";
 import { describeLedgerEntry, describePayment } from "./ledger-text";
 import type { StatusTone } from "./ledger-text";
@@ -39,7 +39,7 @@ const DOT: Record<StatusTone, string> = {
   red: "bg-red-500",
 };
 
-/** Lot sources with a label in portal.wallet.lotSource; anything else shows as stored. */
+/** The sources with a label in portal.wallet.lotSource. */
 const LOT_SOURCES = ["stripe", "dev", "mock", "clean_credit", "refund_reversal", "dispute_won", "adjustment"];
 const ERRORS = ["amount", "max", "rate", "payments", "checkout", "deletion"];
 
@@ -148,7 +148,14 @@ export default async function WalletPage({
   const whole = (cents: number) => new Intl.NumberFormat(f.intl, { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(cents / 100);
   const amounts = { min: whole(MIN_TOPUP_CENTS), max: whole(MAX_TOPUP_CENTS), keep: whole(cleanFeeCents("RECON")), review: whole(CLEAN_REVIEW_THRESHOLD_CENTS) };
   const taxI18n = { t: (key: string, values?: Record<string, string>) => tAll(`tax.${key}`, values), eur: f.eur };
-  const ledgerI18n = { t: (key: string, values?: Record<string, string | number>) => t(`ledger.${key}`, values), eur: f.eur, intl: f.intl };
+  const ledgerI18n = {
+    t: (key: string, values?: Record<string, string | number>) => t(`ledger.${key}`, values),
+    eur: f.eur,
+    intl: f.intl,
+    test: (stored: string) => storedTestText(tAll, stored),
+  };
+  // Where credit or a payment came from: "Card payment". A source without a label shows as stored.
+  const sourceText = (source: string) => (LOT_SOURCES.includes(source) ? t(`lotSource.${source}`) : source);
   const { banner, refreshTo } = await returnBanner(user.id, params, t);
 
   // Credit that passed its date is taken off before anything is shown.
@@ -189,12 +196,7 @@ export default async function WalletPage({
     where: { userId: user.id, paymentId: { in: [...payments.map((payment) => payment.id), ...invoices.map((invoice) => invoice.paymentId)] } },
     select: { paymentId: true, tier: true, host: true },
   });
-  const testOf = new Map(
-    orders.map((order) => {
-      const sold = packageForTier(order.tier);
-      return [order.paymentId, sold ? testLabel(sold, order.host) : order.host] as const;
-    }),
-  );
+  const testOf = new Map(orders.map((order) => [order.paymentId, testText(tAll, order.tier, order.host)] as const));
   const available = availableCents(wallet);
   const pages = Math.max(1, Math.ceil(ledgerCount / LEDGER_PAGE_SIZE));
   // Lots whose date was set when a run gave the credit back (see settleRun in wallet.ts).
@@ -358,7 +360,7 @@ export default async function WalletPage({
                       <div>
                         <p className="font-medium text-slate-900">{t("left", { amount: formatEur(lot.remainingCents) })}</p>
                         <p className="text-xs text-slate-500">
-                          {kept ? t("keptLot") : t("fromAmount", { amount: formatEur(lot.cents) })} · {LOT_SOURCES.includes(lot.source) ? t(`lotSource.${lot.source}`) : lot.source}
+                          {kept ? t("keptLot") : t("fromAmount", { amount: formatEur(lot.cents) })} · {sourceText(lot.source)}
                         </p>
                       </div>
                       <div className="text-right">
@@ -462,7 +464,7 @@ export default async function WalletPage({
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-slate-500">
                           {testOf.has(payment.id) ? `${testOf.get(payment.id)} · ` : ""}
-                          {payment.provider} · {payment.createdAt.toLocaleDateString(f.intl)}
+                          {sourceText(payment.provider)} · {payment.createdAt.toLocaleDateString(f.intl)}
                         </span>
                         <span className="font-mono text-slate-700">{formatEur(payment.amountCents)}</span>
                       </div>

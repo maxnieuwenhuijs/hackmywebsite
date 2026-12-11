@@ -1,14 +1,15 @@
 import type { Run, TestOrder } from "@prisma/client";
 import { audit, customerActor } from "@/lib/audit";
 import { briefingThresholds, getTier } from "@/lib/assessments";
-import { authorizationStatement } from "@/lib/authorization";
+import { authorizationStatement, type StatementWords } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { notify } from "@/lib/notifications";
-import { packageForTier, premiumForTier, priceForTier, testLabel } from "@/lib/packages";
+import { packageForTier, premiumForTier, priceForTier } from "@/lib/packages";
 import type { PackageTier } from "@/lib/packages";
 import { internalCapCents } from "@/lib/pricing";
 import { etaTextIn, holdHost, holdIndex, queueViewForRun, type QueueView } from "@/lib/queue";
 import { reportLanguage } from "@/lib/report-languages";
+import type { Locale } from "@/i18n/config";
 import { i18nFor } from "@/i18n/mail";
 import type { Translate } from "@/i18n/translator";
 import { userLocale } from "@/lib/user-locale";
@@ -49,12 +50,14 @@ export type TestAuthorization = {
 
 export function testAuthorization(input: {
   tier: PackageTier;
+  /** The statement in the language the customer read it in. */
+  words: StatementWords;
   accountEmail: string | null | undefined;
   ip: string | null;
   userAgent: string | null;
   at?: Date;
 }): TestAuthorization {
-  const statement = authorizationStatement(input.tier);
+  const statement = authorizationStatement(input.tier, input.words);
   return {
     statementVersion: statement.version,
     statementHash: statement.hash,
@@ -421,6 +424,8 @@ export async function startTestOrder(input: {
   premium?: boolean;
   /** The language of the report (src/lib/report-languages.ts). */
   language?: string;
+  /** The language of the site, for the payment page and the invoice. */
+  locale: Locale;
 }): Promise<StartedOrder> {
   const provider = paymentProvider();
   const sold = packageForTier(input.tier);
@@ -469,15 +474,18 @@ export async function startTestOrder(input: {
     await fulfilOrder(order.id, "dev");
     return { kind: "order", orderId: order.id };
   }
+  const { t } = i18nFor(input.locale, "packages");
+  const host = input.domain.hostname;
   const url = await createStripeTestCheckout({
     userId: input.userId,
     payment,
     test: {
       orderId: order.id,
-      label: `${testLabel(sold, input.domain.hostname)}${premium ? " (Premium agents)" : ""}`,
-      packageName: premium ? `${sold.name} Premium` : sold.name,
-      host: input.domain.hostname,
+      label: `${t("testLabel", { test: t(`${input.tier}.testName`), host })}${premium ? " (Elite)" : ""}`,
+      packageName: `${t(`${input.tier}.name`)}${premium ? " Elite" : ""}`,
+      host,
     },
+    locale: input.locale,
   });
   return { kind: "checkout", url, orderId: order.id };
 }

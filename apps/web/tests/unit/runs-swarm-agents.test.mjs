@@ -2,7 +2,8 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MAX_TAG_CHARS, MAX_THOUGHT_CHARS, SWARM_AGENTS, getSwarmAgent, thoughtFromEvent } from "../../src/lib/swarm-agents.ts";
+import fs from "node:fs";
+import { MAX_TAG_CHARS, MAX_THOUGHT_CHARS, SWARM_AGENTS, getSwarmAgent, noteText, thoughtFromEvent } from "../../src/lib/swarm-agents.ts";
 
 const at = new Date("2026-12-02T10:00:00.000Z");
 const event = (payload, seq = 1) => ({ id: `event-${seq}`, seq, payload, createdAt: at });
@@ -42,6 +43,19 @@ test("markup in a note stays text", () => {
   const thought = thoughtFromEvent(event({ text: '<script>alert(1)</script><img src=x onerror="alert(2)">', tag: "<b>" }));
   assert.equal(thought.text, '<script>alert(1)</script><img src=x onerror="alert(2)">');
   assert.equal(thought.tag, "<b>");
+});
+
+test("what the runner itself says is shown in the customer's language, and the scanner's own words as they are", () => {
+  const texts = JSON.parse(fs.readFileSync(new URL("../../messages/en.json", import.meta.url), "utf8")).portal.swarm.scanner;
+  const runner = fs.readFileSync(new URL("../../../../worker/scan-adapter.mjs", import.meta.url), "utf8");
+  const t = (key, values) => `${key} ${values.message}`;
+  for (const key of ["budget", "stalled"]) {
+    assert.ok(runner.includes(`queueThought('${texts[key]}'`), `the runner says: ${texts[key]}`);
+    assert.equal(noteText(texts[key], t), `scanner.${key} `);
+  }
+  assert.ok(runner.includes(`queueThought(\`${texts.error.replace("{message}", "${")}`));
+  assert.equal(noteText(texts.error.replace("{message}", "connection reset"), t), "scanner.error connection reset");
+  assert.equal(noteText("Mapping the API surface.", t), "Mapping the API surface.");
 });
 
 test("a note from an agent the page does not know is not credited to another agent", () => {

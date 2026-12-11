@@ -126,7 +126,11 @@
     "pricing": "Cenas",
     "signIn": "Pierakstīties",
     "start": "Sākt",
-    "intel": "Draudi"
+    "intel": "Draudi",
+    "menu": "Izvēlne"
+  },
+  "notFound": {
+    "title": "Šī lapa nav atrasta."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "Pēc ievietošanas rindā testa lapā redzama jūsu vieta un aptuvenais sākums.",
       "reportLanguage": "Ziņojuma valoda",
       "authorizationNote": "Mēs saglabājam šī pilnvarojuma ierakstu katram testam: kas to deva, kad un kuram domēnam un paketei.",
+      "statement": {
+        "standard": "Izvēlētais domēns pieder man, vai arī man ir pilnvaras rīkoties tā īpašnieka vārdā. Es pilnvaroju hackmywebsite.ai veikt šo drošības novērtējumu šim domēnam un tā www resursdatoram manis izvēlētajā paketē. Es saprotu, ka testa datplūsma nāk no skenera adresēm, ko hackmywebsite.ai publicē, un ka paketes cena tiek rezervēta, kad novērtējums tiek ievietots rindā: pabeigts novērtējums maksā šo cenu, bet novērtējums, kas beidzas agrāk ar daļēju rezultātu vai ko es atceļu tā norises laikā, maksā paveikto darbu, nepārsniedzot šo cenu. Es pasūtu šo novērtējumu uzņēmumam vai profesijai, nevis kā patērētājs. Es izlasīju un pieņemu versiju 1.0 šiem dokumentiem, ko izdevis Nerd B.V., uzņēmums aiz hackmywebsite.ai: Vispārīgie noteikumi, Testēšanas pilnvarojums un testēšanas noteikumi, Pieļaujamās lietošanas noteikumi un Datu apstrādes līgums. Es saprotu, ka drošības tests var traucēt vietnes darbību, ka šie dokumenti ierobežo Nerd B.V. atbildību un ka es atlīdzinu Nerd B.V. trešo personu prasības saistībā ar šo novērtējumu.",
+        "deep": "Šim Deep novērtējumam es skaidri piekrītu testiem, kas maina datus. Aģenti drīkst mērķī izveidot savus testa objektus, drīkst mainīt tikai šos objektus, un, pabeidzot darbu, tiem izmaiņas ir jāatceļ."
+      },
+      "documents": {
+        "terms": "Vispārīgie noteikumi",
+        "testing-authorisation": "Testēšanas pilnvarojums un testēšanas noteikumi",
+        "acceptable-use": "Pieļaujamās lietošanas noteikumi",
+        "data-processing": "Datu apstrādes līgums"
+      },
       "fromBalance": "Sākt ar {price} no atlikuma",
       "pay": "Maksāt {price} un sākt",
       "noPayments": "Maksājumi pašlaik nav pieejami. Pakete, ko sedz jūsu atlikums, joprojām var sākties.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Pakete",
-        "mode": "Režīms: {mode}",
         "price": "Cena",
         "free": "Bez maksas",
         "priceRetest": "nekas nav rezervēts",
@@ -1134,6 +1147,11 @@
       "updates": "Atjaunojas ik pēc dažām sekundēm, kamēr tests ir atvērts.",
       "read": "Lasīt piezīmes",
       "error": "Tiešraides plūsmu neizdevās atsvaidzināt. Tā mēģina vēlreiz pati.",
+      "scanner": {
+        "error": "Skeneris ziņoja par kļūdu: {message}",
+        "budget": "Budžets ir iztērēts. Skeneris pārtrauc testēšanu un raksta ziņojumu no jau novērotā.",
+        "stalled": "Skenēšana iestrēga. Iestrēgušais solis tika apturēts."
+      },
       "roles": {
         "mapper": "Virsmas kartēšana",
         "authz": "Piekļuves kontrole",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Ievadiet savu ziņojuma paroles frāzi.",
       "couldNotOpenLink": "Neizdevās atvērt šo piegādes saiti.",
       "codeNotUsed": "{message} Jūsu kods netika izmantots.",
+      "contactSupport": "Sazinieties ar atbalstu un nosauciet testēto vietni: {host}.",
       "printTitle": "Ziņojuma drukas kopija",
       "printBlocked": "Šis pārlūks bloķēja drukāšanu no lapas. Lejupielādējiet HTML un izdrukājiet šo failu.",
       "decryptedFor": "Ziņojums atšifrēts: {host}",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Datubāzes injekcija",
+    "xss": "Skripta injekcija",
+    "command": "Komandu izpilde",
+    "ssrf": "Servera puses pieprasījumi",
+    "xxe": "XML injekcija",
+    "ssti": "Veidnes injekcija",
+    "deserialization": "Nedroša deserializācija",
+    "prompt": "MI uzvednes injekcija",
+    "idor": "Citu cilvēku dati",
+    "privilege": "Administratora piekļuve",
+    "authBypass": "Pierakstīšanās nav vajadzīga",
+    "bypass": "Ierobežojuma apiešana",
+    "rateLimit": "Neierobežoti mēģinājumi",
+    "passwords": "Paroles",
+    "session": "Sesijas",
+    "enumAccounts": "Atklāj kontus",
+    "resetFlaw": "Paroles atiestatīšana",
+    "mfa": "Divpakāpju pierakstīšanās",
+    "csrf": "Starpvietņu pieprasījumi",
+    "redirect": "Atvērta pāradresācija",
+    "clickjacking": "Clickjacking",
+    "cors": "Piekļuve no citām vietnēm",
+    "traversal": "Piekļuve failiem",
+    "exposedFiles": "Publiski redzami faili",
+    "secrets": "Noslēpumi un atslēgas",
+    "personalData": "Personas dati",
+    "disclosure": "Informācijas noplūde",
+    "enumFiles": "Atklāj failus",
+    "hiddenPaths": "Slēpti ceļi",
+    "debug": "Kļūdu detaļas",
+    "health": "Stāvokļa lapa",
+    "fingerprint": "Servera dati",
+    "audit": "Nav notikumu žurnāla",
+    "headers": "Drošības galvenes",
+    "tls": "Šifrēta pārraide",
+    "outdated": "Novecojusi programmatūra",
+    "config": "Nepareiza konfigurācija",
+    "api": "Publiski redzama API",
+    "cloud": "Mākoņkrātuve",
+    "subdomain": "Domēni un DNS",
+    "email": "E-pasts",
+    "cache": "Kešatmiņa",
+    "upload": "Failu augšupielāde",
+    "logic": "Maksājumi un loģika",
+    "integrity": "Datu integritāte",
+    "race": "Sacensību stāvoklis",
+    "dos": "Pieejamība",
+    "other": "Drošības atradums"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai veic drošības novērtējumus tikai īpašniekiem, kuri ir pierādījuši kontroli pār savu vietni. Pierādījumi un ziņojuma saturs nekad netiek sūtīti pa e-pastu.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "tests"
   },
+  "checkout": {
+    "testDescription": "hackmywebsite.ai pakete {package} vietnei {host}: viens tests par fiksētu cenu. Tas sākas, tiklīdz maksājums ir apstiprināts.",
+    "balanceName": "hackmywebsite.ai konta atlikums",
+    "balanceDescription": "Priekšapmaksas atlikums drošības novērtējumiem. Neizmantotais kredīts zaudē derīgumu 42 dienas pēc šī papildinājuma.",
+    "invoiceTest": "Drošības tests vietnē hackmywebsite.ai ({test}).",
+    "invoiceBalance": "Priekšapmaksas atlikums drošības novērtējumiem vietnē hackmywebsite.ai.",
+    "reference": "Maksājuma atsauce"
+  },
   "tax": {
     "vat": "{subtotal} plus {tax} PVN",
     "reverseCharge": "{subtotal}, PVN apgrieztā maksāšana",
@@ -2439,6 +2516,62 @@
     "ransomware": "Izmantota izspiedējvīrusu uzbrukumos",
     "kevBadge": "Aktīvi izmantota",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, zero {# kontu} one {# konts} other {# konti}}"
+    "affected": "{count, plural, zero {# kontu} one {# konts} other {# konti}}",
+    "dataClasses": {
+      "email-addresses": "E-pasta adreses",
+      "names": "Vārdi",
+      "phone-numbers": "Tālruņa numuri",
+      "physical-addresses": "Adreses",
+      "passwords": "Paroles",
+      "usernames": "Lietotājvārdi",
+      "dates-of-birth": "Dzimšanas datumi",
+      "genders": "Dzimums",
+      "ip-addresses": "IP adreses",
+      "geographic-locations": "Atrašanās vietas",
+      "purchases": "Pirkumi",
+      "social-media-profiles": "Sociālo tīklu profili",
+      "job-titles": "Amati",
+      "employers": "Darba devēji",
+      "private-messages": "Privātas ziņas",
+      "partial-credit-card-data": "Daļēji karšu dati",
+      "bank-account-numbers": "Bankas kontu numuri",
+      "government-issued-ids": "Personu apliecinoši dokumenti",
+      "social-security-numbers": "Sociālās apdrošināšanas numuri",
+      "passport-numbers": "Pasu numuri",
+      "drivers-licenses": "Vadītāja apliecības",
+      "support-tickets": "Atbalsta pieteikumi",
+      "device-information": "Ierīces informācija",
+      "nationalities": "Valstspiederība",
+      "health-insurance-information": "Veselības apdrošināšanas dati",
+      "personal-health-data": "Veselības dati",
+      "display-names": "Parādāmie vārdi",
+      "payment-histories": "Maksājumu vēsture",
+      "forum-posts": "Foruma ieraksti",
+      "loyalty-program-details": "Lojalitātes programmu dati",
+      "customer-feedback": "Klientu atsauksmes",
+      "survey-results": "Aptauju rezultāti",
+      "appointments": "Tikšanās",
+      "academic-records": "Mācību rezultāti",
+      "castes": "Kastas",
+      "bank-card-numbers": "Bankas karšu numuri",
+      "places-of-birth": "Dzimšanas vietas",
+      "marital-statuses": "Ģimenes stāvoklis",
+      "salutations": "Uzrunas",
+      "profile-photos": "Profila fotoattēli",
+      "website-activity": "Darbības vietnē",
+      "ages": "Vecums",
+      "spoken-languages": "Valodas",
+      "photos": "Fotoattēli",
+      "bios": "Biogrāfijas",
+      "credit-cards": "Kredītkartes",
+      "income-levels": "Ienākumu līmenis",
+      "ethnicities": "Etniskā izcelsme",
+      "vehicle-details": "Transportlīdzekļu dati",
+      "email-messages": "E-pasta ziņas",
+      "nicknames": "Segvārdi",
+      "auth-tokens": "Pierakstīšanās tokeni",
+      "browser-user-agent-details": "Pārlūka dati",
+      "education-levels": "Izglītības līmenis"
+    }
   }
 }

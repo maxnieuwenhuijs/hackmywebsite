@@ -3,7 +3,8 @@ import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { getI18n, getT } from "@/i18n/server";
-import { getKevCatalog, getRecentBreaches } from "@/lib/vuln-intel";
+import type { Translate } from "@/i18n/translator";
+import { dataClassKey, getKevCatalog, getRecentBreaches } from "@/lib/vuln-intel";
 import type { BreachSummary, KevEntry } from "@/lib/vuln-intel";
 
 // The two public feeds change slowly and both fetchers cache for six hours. An hourly page
@@ -34,6 +35,13 @@ function newestExploits(byCve: Map<string, KevEntry>, limit: number): KevEntry[]
   return [...byCve.values()]
     .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded))
     .slice(0, limit);
+}
+
+/** A kind of leaked data in the visitor's language. One we have no text for stays as the source names it. */
+function dataClassText(name: string, t: Translate): string {
+  const key = dataClassKey(name);
+  const text = t(key);
+  return text.endsWith(key) ? name : text;
 }
 
 function hibpEntryUrl(name: string): string {
@@ -164,7 +172,7 @@ export default async function IntelPage() {
                         {t("affected", { count: breach.PwnCount })}
                       </p>
                       {breach.DataClasses.length > 0 ? (
-                        <p className="mt-2 text-xs leading-5 text-slate-600">{breach.DataClasses.join(", ")}</p>
+                        <p className="mt-2 text-xs leading-5 text-slate-600">{breach.DataClasses.map((name) => dataClassText(name, t)).join(", ")}</p>
                       ) : null}
                     </div>
                   </Reveal>

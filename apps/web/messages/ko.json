@@ -126,7 +126,11 @@
     "pricing": "가격",
     "signIn": "로그인",
     "start": "시작하기",
-    "intel": "위협 정보"
+    "intel": "위협 정보",
+    "menu": "메뉴"
+  },
+  "notFound": {
+    "title": "이 페이지를 찾을 수 없습니다."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "대기열에 넣으면 실행 페이지에 대기 순서와 예상 시작 시간이 표시됩니다.",
       "reportLanguage": "보고서 언어",
       "authorizationNote": "모든 실행에 대해 이 승인 기록을 보관합니다. 누가, 언제, 어떤 도메인과 패키지에 대해 승인했는지입니다.",
+      "statement": {
+        "standard": "선택한 도메인은 제 소유이거나, 저는 소유자를 대신해 행동할 권한이 있습니다. 저는 hackmywebsite.ai가 제가 선택한 패키지로 해당 도메인과 그 www 호스트에 대해 이 보안 평가를 수행하는 것을 승인합니다. 테스트 트래픽은 hackmywebsite.ai가 공개하는 스캐너 주소에서 오며, 평가가 대기열에 들어가면 패키지 가격이 보류된다는 점을 이해합니다. 완료된 평가에는 그 가격이 청구되고, 부분 결과로 일찍 끝나거나 실행 중에 제가 취소한 평가에는 그 가격을 한도로 수행된 작업만큼 청구됩니다. 저는 소비자가 아니라 사업 또는 직업을 위해 이 평가를 주문합니다. 저는 hackmywebsite.ai를 운영하는 회사 Nerd B.V.의 다음 문서 버전 1.0을 읽었으며 이에 동의합니다: 일반 이용약관, 테스트 승인서 및 테스트 규칙, 허용 가능한 사용 정책, 데이터 처리 계약. 보안 테스트가 웹사이트에 지장을 줄 수 있고, 이 문서들이 Nerd B.V.의 책임을 제한하며, 이 평가와 관련된 제3자의 청구에 대해 제가 Nerd B.V.에 보상한다는 점을 이해합니다.",
+        "deep": "이 Deep 평가에 대해 저는 데이터를 변경하는 테스트에 명시적으로 동의합니다. 에이전트는 대상에 자체 테스트 객체를 만들 수 있고, 그 객체만 변경할 수 있으며, 작업이 끝나면 변경 사항을 되돌려야 합니다."
+      },
+      "documents": {
+        "terms": "일반 이용약관",
+        "testing-authorisation": "테스트 승인서 및 테스트 규칙",
+        "acceptable-use": "허용 가능한 사용 정책",
+        "data-processing": "데이터 처리 계약"
+      },
       "fromBalance": "잔액에서 {price}(으)로 시작",
       "pay": "{price} 결제하고 시작",
       "noPayments": "지금은 결제를 이용할 수 없습니다. 잔액으로 충당되는 패키지는 시작할 수 있습니다.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "패키지",
-        "mode": "{mode} 모드",
         "price": "가격",
         "free": "무료",
         "priceRetest": "보류 없음",
@@ -1134,6 +1147,11 @@
       "updates": "실행이 열려 있는 동안 몇 초마다 업데이트됩니다.",
       "read": "메모 읽기",
       "error": "실시간 피드를 새로고침할 수 없습니다. 자동으로 다시 시도합니다.",
+      "scanner": {
+        "error": "스캐너가 오류를 보고했습니다: {message}",
+        "budget": "예산에 도달했습니다. 스캐너는 테스트를 멈추고 지금까지 관찰한 내용으로 보고서를 작성합니다.",
+        "stalled": "스캔이 멈춰서 멈춘 단계를 종료했습니다."
+      },
       "roles": {
         "mapper": "공격 표면 매핑",
         "authz": "접근 제어",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "보고서 암호를 입력해 주세요.",
       "couldNotOpenLink": "이 전달 링크를 열 수 없습니다.",
       "codeNotUsed": "{message} 코드는 사용되지 않았습니다.",
+      "contactSupport": "테스트한 사이트({host})를 적어 고객 지원팀에 문의해 주세요.",
       "printTitle": "보고서 인쇄본",
       "printBlocked": "이 브라우저가 페이지에서의 인쇄를 차단했습니다. HTML을 다운로드한 뒤 그 파일을 인쇄해 주세요.",
       "decryptedFor": "{host}의 보고서가 복호화되었습니다",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "데이터베이스 인젝션",
+    "xss": "스크립트 인젝션",
+    "command": "명령 실행",
+    "ssrf": "서버 측 요청",
+    "xxe": "XML 인젝션",
+    "ssti": "템플릿 인젝션",
+    "deserialization": "안전하지 않은 역직렬화",
+    "prompt": "AI 프롬프트 인젝션",
+    "idor": "다른 사람의 데이터",
+    "privilege": "관리자 접근",
+    "authBypass": "로그인 불필요",
+    "bypass": "제한 우회",
+    "rateLimit": "시도 횟수 제한 없음",
+    "passwords": "비밀번호",
+    "session": "세션",
+    "enumAccounts": "계정 존재 노출",
+    "resetFlaw": "비밀번호 재설정",
+    "mfa": "2단계 로그인",
+    "csrf": "교차 사이트 요청",
+    "redirect": "오픈 리디렉션",
+    "clickjacking": "클릭재킹",
+    "cors": "다른 사이트에서의 접근",
+    "traversal": "파일 접근",
+    "exposedFiles": "노출된 파일",
+    "secrets": "비밀 정보와 키",
+    "personalData": "개인정보",
+    "disclosure": "정보 유출",
+    "enumFiles": "파일 존재 노출",
+    "hiddenPaths": "숨겨진 경로",
+    "debug": "오류 세부 정보",
+    "health": "상태 페이지",
+    "fingerprint": "서버 정보",
+    "audit": "감사 기록 없음",
+    "headers": "보안 헤더",
+    "tls": "전송 암호화",
+    "outdated": "오래된 소프트웨어",
+    "config": "잘못된 설정",
+    "api": "API 노출",
+    "cloud": "클라우드 저장소",
+    "subdomain": "도메인과 DNS",
+    "email": "이메일",
+    "cache": "캐싱",
+    "upload": "파일 업로드",
+    "logic": "결제와 로직",
+    "integrity": "데이터 무결성",
+    "race": "경쟁 상태",
+    "dos": "가용성",
+    "other": "보안 발견 사항"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai는 사이트 관리 권한을 증명한 소유자에게만 보안 평가를 수행합니다. 증거와 보고서 내용은 절대 메일로 보내지 않습니다.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "테스트"
   },
+  "checkout": {
+    "testDescription": "{host}에 대한 hackmywebsite.ai의 {package} 패키지입니다. 고정 가격의 테스트 1회이며, 결제가 확인되는 즉시 시작됩니다.",
+    "balanceName": "hackmywebsite.ai 계정 잔액",
+    "balanceDescription": "보안 평가를 위한 선불 잔액입니다. 사용하지 않은 크레딧은 이 충전 후 42일이 지나면 만료됩니다.",
+    "invoiceTest": "hackmywebsite.ai 보안 테스트: {test}.",
+    "invoiceBalance": "hackmywebsite.ai 보안 평가를 위한 선불 잔액.",
+    "reference": "결제 참조 번호"
+  },
   "tax": {
     "vat": "{subtotal} + 부가세 {tax}",
     "reverseCharge": "{subtotal}, 부가세 역과세",
@@ -2439,6 +2516,62 @@
     "ransomware": "랜섬웨어 공격에 사용됨",
     "kevBadge": "실제 악용 중",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, other {계정 #개}}"
+    "affected": "{count, plural, other {계정 #개}}",
+    "dataClasses": {
+      "email-addresses": "이메일 주소",
+      "names": "이름",
+      "phone-numbers": "전화번호",
+      "physical-addresses": "주소",
+      "passwords": "비밀번호",
+      "usernames": "사용자 이름",
+      "dates-of-birth": "생년월일",
+      "genders": "성별",
+      "ip-addresses": "IP 주소",
+      "geographic-locations": "위치",
+      "purchases": "구매 내역",
+      "social-media-profiles": "소셜 미디어 프로필",
+      "job-titles": "직함",
+      "employers": "직장",
+      "private-messages": "비공개 메시지",
+      "partial-credit-card-data": "일부 카드 정보",
+      "bank-account-numbers": "은행 계좌 번호",
+      "government-issued-ids": "공식 신분증",
+      "social-security-numbers": "사회보장번호",
+      "passport-numbers": "여권 번호",
+      "drivers-licenses": "운전면허증",
+      "support-tickets": "지원 티켓",
+      "device-information": "기기 정보",
+      "nationalities": "국적",
+      "health-insurance-information": "건강보험 정보",
+      "personal-health-data": "건강 데이터",
+      "display-names": "표시 이름",
+      "payment-histories": "결제 내역",
+      "forum-posts": "포럼 게시물",
+      "loyalty-program-details": "멤버십 정보",
+      "customer-feedback": "고객 의견",
+      "survey-results": "설문 결과",
+      "appointments": "예약 정보",
+      "academic-records": "학업 기록",
+      "castes": "카스트",
+      "bank-card-numbers": "은행 카드 번호",
+      "places-of-birth": "출생지",
+      "marital-statuses": "결혼 여부",
+      "salutations": "호칭",
+      "profile-photos": "프로필 사진",
+      "website-activity": "사이트 활동",
+      "ages": "나이",
+      "spoken-languages": "사용 언어",
+      "photos": "사진",
+      "bios": "자기소개",
+      "credit-cards": "신용카드",
+      "income-levels": "소득 수준",
+      "ethnicities": "민족",
+      "vehicle-details": "차량 정보",
+      "email-messages": "이메일 내용",
+      "nicknames": "별명",
+      "auth-tokens": "로그인 토큰",
+      "browser-user-agent-details": "브라우저 정보",
+      "education-levels": "학력"
+    }
   }
 }

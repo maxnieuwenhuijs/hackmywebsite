@@ -24,7 +24,10 @@ export type FindingKindId =
 
 export type FindingKind = {
   id: FindingKindId;
-  /** A few words in plain English for what the finding is about, shown next to its endpoint. */
+  /**
+   * A few words in plain English for what the finding is about. The site shows it in the visitor's language, from
+   * findingKinds.<id> in messages/*.json (en.json holds the same words: tests/unit/finding-kinds.test.mjs).
+   */
   label: string;
   /** The Material Symbols name of its icon. */
   icon: string;

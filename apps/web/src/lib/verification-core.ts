@@ -19,6 +19,28 @@ export const VALUE_PREFIX = "hmw-verify=";
 
 export const CODE_TTL_MINUTES = 15;
 export const CODE_MAX_ATTEMPTS = 5;
+/**
+ * What of a failed check is worth showing next to what it means: an address, a status or an error code, without
+ * the English sentence around it. Null when the sentence (verification.ts, verification-net.ts) holds nothing that
+ * reads the same in every language.
+ */
+export function checkFacts(detail: string): string | null {
+  const status = /^(\S+) answered with status (\d+)\.$/.exec(detail);
+  if (status) return `${status[1]} · HTTP ${status[2]}`;
+  for (const sentence of [
+    /^The (?:file at|head of) (\S+) (?:does not|has no) /,
+    /^The \S+ meta tag at (\S+) does not /,
+    /^The \S+ lookup for (\S+) failed \((\S+)\)\.$/,
+    /^(?:The HTTPS certificate of|Could not connect to) (\S+) (?:was not accepted )?\((\S+)\)\.$/,
+    /^(\S+) resolves to (.+), which is not a public address\.$/,
+    /^The host redirects to (\S+), which is not followed\.$/,
+  ]) {
+    const found = sentence.exec(detail);
+    if (found) return found.slice(1).join(" · ");
+  }
+  return null;
+}
+
 /** Digits of a role-mailbox code: 100,000,000 possible codes (S4). */
 export const CODE_DIGITS = 8;
 

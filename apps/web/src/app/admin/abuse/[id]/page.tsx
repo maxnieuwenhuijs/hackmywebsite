@@ -21,6 +21,7 @@ import {
 } from "@/lib/abuse";
 import { abuseEmail, abusePhone } from "@/lib/abuse-contact";
 import { parseStopReason } from "@/lib/assessments";
+import { statementInEnglish } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { formatEur } from "@/lib/pricing";
 import { runHasReport } from "@/lib/report-bundle";
@@ -220,6 +221,7 @@ export default async function AbuseTicketPage({
   const now = new Date();
   const closed = ticket.status === "closed";
   const snapshot = readSnapshot(ticket.authorization);
+  const statementEnglish = snapshot?.authorization ? statementInEnglish(snapshot.authorization) : null;
   const deadline = deadlineState(ticket.deadlineAt, now, closed);
 
   // The sentence for the last action. A stop says what happened to the run and who pays.
@@ -678,6 +680,14 @@ export default async function AbuseTicketPage({
               <div className="mt-5">
                 <p className={`${LABEL} text-slate-500`}>{t("record.agreed", { version: String(snapshot.authorization.statementVersion) })}</p>
                 <p className="mt-1 whitespace-pre-line text-sm leading-6 text-slate-700">{snapshot.authorization.statement}</p>
+                {statementEnglish ? (
+                  <>
+                    <p className={`${LABEL} mt-4 text-slate-500`}>{t("record.agreedEnglish")}</p>
+                    <p className="mt-1 whitespace-pre-line text-sm leading-6 text-slate-700" data-statement-english>
+                      {statementEnglish}
+                    </p>
+                  </>
+                ) : null}
               </div>
             ) : null}
             {snapshot.ownership ? (

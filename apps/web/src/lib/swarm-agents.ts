@@ -186,6 +186,22 @@ export type SwarmThought = {
   createdAt: string;
 };
 
+/**
+ * What the runner itself says in the feed, in fixed English sentences (worker/scan-adapter.mjs), and where each is
+ * translated (portal.swarm). Every other note is the scanner's own words.
+ */
+const RUNNER_NOTES = [
+  ["Budget reached. The scanner stops probing and writes its report from what it already observed.", "scanner.budget"],
+  ["The scan stalled, so the runner killed the stuck call.", "scanner.stalled"],
+  ["The scanner reported an error: ", "scanner.error"],
+];
+
+/** A note as the customer reads it. `t` translates portal.swarm. */
+export function noteText(text: string, t: (key: string, values?: Record<string, string>) => string): string {
+  const known = RUNNER_NOTES.find(([sentence]) => text.startsWith(sentence));
+  return known ? t(known[1], { message: text.slice(known[0].length) }) : text;
+}
+
 export const MAX_THOUGHT_CHARS = 2_000;
 export const MAX_TAG_CHARS = 24;
 

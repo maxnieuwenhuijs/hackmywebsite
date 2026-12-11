@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { isOpenStatus } from "@/lib/assessments";
-import { getSwarmAgent, SWARM_AGENTS, type SwarmThought } from "@/lib/swarm-agents";
+import { getSwarmAgent, noteText, SWARM_AGENTS, type SwarmThought } from "@/lib/swarm-agents";
 import { useFormat, useT } from "@/i18n/client";
 
 const POLL_MS = 3_500;
@@ -195,9 +195,6 @@ export function SwarmThinking({
                       <div className="flex flex-wrap items-center gap-2">
                         <span className={`text-xs font-semibold uppercase tracking-[0.06em] ${agent.lightText}`}>{agent.name}</span>
                         <span className="font-mono text-[10px] text-slate-500">{t(`roles.${agent.id}`)}</span>
-                        {thought.tag && !(thought.important && thought.tag === "warning") ? (
-                          <span className={`rounded-[2px] border px-1.5 py-0.5 text-xs font-semibold uppercase tracking-[0.06em] ${agent.lightChip}`}>{thought.tag}</span>
-                        ) : null}
                         {thought.important ? warningChip : null}
                         <time className="ml-auto font-mono text-[9px] text-slate-400" dateTime={thought.createdAt}>
                           {f.time(thought.createdAt, { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
@@ -208,7 +205,7 @@ export function SwarmThinking({
                           thought.important ? "font-medium text-red-800 underline decoration-red-400 underline-offset-4" : "text-slate-700"
                         }`}
                       >
-                        {thought.text}
+                        {noteText(thought.text, t)}
                       </p>
                     </div>
                   </article>
@@ -236,7 +233,7 @@ export function SwarmThinking({
                   latest.important ? "text-red-800 underline decoration-red-400 underline-offset-2" : "text-slate-600"
                 }`}
               >
-                {latest.text}
+                {noteText(latest.text, t)}
               </span>
             </>
           ) : (

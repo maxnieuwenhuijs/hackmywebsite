@@ -126,7 +126,11 @@
     "pricing": "Hinnat",
     "signIn": "Kirjaudu",
     "start": "Aloita",
-    "intel": "Uhat"
+    "intel": "Uhat",
+    "menu": "Valikko"
+  },
+  "notFound": {
+    "title": "Sivua ei löytynyt."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "Kun olet asettanut ajon jonoon, ajosivu näyttää sijasi ja arvioidun alkamisajan.",
       "reportLanguage": "Raportin kieli",
       "authorizationNote": "Säilytämme tiedon tästä valtuutuksesta jokaisen ajon yhteydessä: kuka sen antoi, milloin ja mille verkkotunnukselle ja paketille.",
+      "statement": {
+        "standard": "Omistan valitun verkkotunnuksen tai minulla on valtuudet toimia sen omistajan puolesta. Valtuutan hackmywebsite.ai:n tekemään tämän tietoturva-arvioinnin kyseiselle verkkotunnukselle ja sen www-isännälle valitsemassani paketissa. Ymmärrän, että testiliikenne tulee skannerin osoitteista, jotka hackmywebsite.ai julkaisee, ja että paketin hinta varataan, kun arviointi asetetaan jonoon: valmis arviointi maksaa tämän hinnan, ja arviointi, joka päättyy ennenaikaisesti osittaiseen tulokseen tai jonka peruutan sen ollessa käynnissä, maksaa tehdyn työn verran, enintään tämän hinnan. Tilaan tämän arvioinnin yritystä tai ammattia varten, en kuluttajana. Olen lukenut ja hyväksyn version 1.0 näistä Nerd B.V.:n, hackmywebsite.ai:n takana olevan yrityksen, asiakirjoista: Yleiset ehdot, Testausvaltuutus ja testaussäännöt, Hyväksyttävän käytön säännöt ja Tietojenkäsittelysopimus. Ymmärrän, että tietoturvatesti voi häiritä verkkosivustoa, että nämä asiakirjat rajoittavat Nerd B.V.:n vastuuta ja että vapautan Nerd B.V.:n vastuusta tätä arviointia koskevissa kolmansien osapuolten vaatimuksissa.",
+        "deep": "Tätä Deep-arviointia varten annan nimenomaisen suostumukseni testeihin, jotka muuttavat tietoja. Agentit saavat luoda kohteeseen omia testiobjekteja, saavat muuttaa vain niitä ja niiden on palautettava muutokset, kun ne ovat valmiita."
+      },
+      "documents": {
+        "terms": "Yleiset ehdot",
+        "testing-authorisation": "Testausvaltuutus ja testaussäännöt",
+        "acceptable-use": "Hyväksyttävän käytön säännöt",
+        "data-processing": "Tietojenkäsittelysopimus"
+      },
       "fromBalance": "Aloita, {price} saldostasi",
       "pay": "Maksa {price} ja aloita",
       "noPayments": "Maksut eivät ole juuri nyt käytettävissä. Saldosi kattama paketti voidaan silti aloittaa.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Paketti",
-        "mode": "Tila: {mode}",
         "price": "Hinta",
         "free": "Maksuton",
         "priceRetest": "ei varausta",
@@ -1134,6 +1147,11 @@
       "updates": "Päivittyy muutaman sekunnin välein, kun ajo on avoinna.",
       "read": "Lue muistiinpanot",
       "error": "Reaaliaikaista syötettä ei voitu päivittää. Se yrittää uudelleen itsestään.",
+      "scanner": {
+        "error": "Skanneri ilmoitti virheestä: {message}",
+        "budget": "Budjetti on käytetty. Skanneri lopettaa testaamisen ja kirjoittaa raportin jo havaitun perusteella.",
+        "stalled": "Skannaus jumiutui. Jumiutunut vaihe keskeytettiin."
+      },
       "roles": {
         "mapper": "Pinnan kartoitus",
         "authz": "Pääsynhallinta",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Anna raportin tunnuslause.",
       "couldNotOpenLink": "Tätä toimituslinkkiä ei voitu avata.",
       "codeNotUsed": "{message} Koodiasi ei käytetty.",
+      "contactSupport": "Ota yhteyttä tukeen ja mainitse testattu sivusto: {host}.",
       "printTitle": "Raportin tulostettava kopio",
       "printBlocked": "Tämä selain esti tulostamisen sivulta. Lataa HTML ja tulosta se tiedosto.",
       "decryptedFor": "Raportin salaus purettu kohteelle {host}",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Tietokantainjektio",
+    "xss": "Skripti-injektio",
+    "command": "Komentojen suoritus",
+    "ssrf": "Palvelimen tekemät pyynnöt",
+    "xxe": "XML-injektio",
+    "ssti": "Mallipohjainjektio",
+    "deserialization": "Turvaton deserialisointi",
+    "prompt": "Tekoälyn kehoteinjektio",
+    "idor": "Muiden ihmisten tiedot",
+    "privilege": "Ylläpitäjän pääsy",
+    "authBypass": "Kirjautumista ei tarvita",
+    "bypass": "Rajoituksen ohitus",
+    "rateLimit": "Rajattomat yritykset",
+    "passwords": "Salasanat",
+    "session": "Istunnot",
+    "enumAccounts": "Paljastaa tilejä",
+    "resetFlaw": "Salasanan palautus",
+    "mfa": "Kaksivaiheinen kirjautuminen",
+    "csrf": "Sivustojen väliset pyynnöt",
+    "redirect": "Avoin uudelleenohjaus",
+    "clickjacking": "Clickjacking",
+    "cors": "Pääsy muilta sivustoilta",
+    "traversal": "Pääsy tiedostoihin",
+    "exposedFiles": "Näkyvillä olevat tiedostot",
+    "secrets": "Salaisuudet ja avaimet",
+    "personalData": "Henkilötiedot",
+    "disclosure": "Tietovuoto",
+    "enumFiles": "Paljastaa tiedostoja",
+    "hiddenPaths": "Piilotetut polut",
+    "debug": "Virhetiedot",
+    "health": "Tilasivu",
+    "fingerprint": "Palvelimen tiedot",
+    "audit": "Ei tapahtumalokia",
+    "headers": "Suojausotsakkeet",
+    "tls": "Salattu yhteys",
+    "outdated": "Vanhentunut ohjelmisto",
+    "config": "Virheellinen asetus",
+    "api": "Näkyvillä oleva API",
+    "cloud": "Pilvitallennus",
+    "subdomain": "Verkkotunnukset ja DNS",
+    "email": "Sähköposti",
+    "cache": "Välimuisti",
+    "upload": "Tiedostojen lähetys",
+    "logic": "Maksut ja logiikka",
+    "integrity": "Tietojen eheys",
+    "race": "Kilpailutilanne",
+    "dos": "Saatavuus",
+    "other": "Tietoturvahavainto"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai tekee tietoturva-arviointeja vain omistajille, jotka ovat todistaneet hallitsevansa sivustoaan. Todisteita ja raportin sisältöä ei koskaan lähetetä sähköpostilla.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "testi"
   },
+  "checkout": {
+    "testDescription": "hackmywebsite.ai:n paketti {package} kohteelle {host}: yksi testi kiinteään hintaan. Se alkaa heti, kun maksu on vahvistettu.",
+    "balanceName": "hackmywebsite.ai-tilin saldo",
+    "balanceDescription": "Ennakkoon maksettu saldo tietoturva-arviointeihin. Käyttämätön saldo vanhenee 42 päivän kuluttua tästä latauksesta.",
+    "invoiceTest": "Tietoturvatesti hackmywebsite.ai-palvelussa ({test}).",
+    "invoiceBalance": "Ennakkoon maksettu saldo tietoturva-arviointeihin hackmywebsite.ai-palvelussa.",
+    "reference": "Maksun viite"
+  },
   "tax": {
     "vat": "{subtotal} + ALV {tax}",
     "reverseCharge": "{subtotal}, ALV käännetty verovelvollisuus",
@@ -2439,6 +2516,62 @@
     "ransomware": "Käytetty kiristysohjelmahyökkäyksissä",
     "kevBadge": "Käytetään aktiivisesti hyväksi",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# tili} other {# tiliä}}"
+    "affected": "{count, plural, one {# tili} other {# tiliä}}",
+    "dataClasses": {
+      "email-addresses": "Sähköpostiosoitteet",
+      "names": "Nimet",
+      "phone-numbers": "Puhelinnumerot",
+      "physical-addresses": "Postiosoitteet",
+      "passwords": "Salasanat",
+      "usernames": "Käyttäjänimet",
+      "dates-of-birth": "Syntymäajat",
+      "genders": "Sukupuoli",
+      "ip-addresses": "IP-osoitteet",
+      "geographic-locations": "Sijainnit",
+      "purchases": "Ostokset",
+      "social-media-profiles": "Someprofiilit",
+      "job-titles": "Ammattinimikkeet",
+      "employers": "Työnantajat",
+      "private-messages": "Yksityisviestit",
+      "partial-credit-card-data": "Osittaiset korttitiedot",
+      "bank-account-numbers": "Tilinumerot",
+      "government-issued-ids": "Viralliset henkilöasiakirjat",
+      "social-security-numbers": "Henkilötunnukset",
+      "passport-numbers": "Passinumerot",
+      "drivers-licenses": "Ajokortit",
+      "support-tickets": "Tukipyynnöt",
+      "device-information": "Laitetiedot",
+      "nationalities": "Kansalaisuudet",
+      "health-insurance-information": "Sairausvakuutustiedot",
+      "personal-health-data": "Terveystiedot",
+      "display-names": "Näyttönimet",
+      "payment-histories": "Maksuhistoria",
+      "forum-posts": "Foorumiviestit",
+      "loyalty-program-details": "Kanta-asiakastiedot",
+      "customer-feedback": "Asiakaspalaute",
+      "survey-results": "Kyselyjen tulokset",
+      "appointments": "Ajanvaraukset",
+      "academic-records": "Opintosuoritukset",
+      "castes": "Kastit",
+      "bank-card-numbers": "Pankkikorttien numerot",
+      "places-of-birth": "Syntymäpaikat",
+      "marital-statuses": "Siviilisääty",
+      "salutations": "Puhuttelumuodot",
+      "profile-photos": "Profiilikuvat",
+      "website-activity": "Toiminta sivustolla",
+      "ages": "Iät",
+      "spoken-languages": "Puhutut kielet",
+      "photos": "Valokuvat",
+      "bios": "Esittelytekstit",
+      "credit-cards": "Luottokortit",
+      "income-levels": "Tulotasot",
+      "ethnicities": "Etninen tausta",
+      "vehicle-details": "Ajoneuvotiedot",
+      "email-messages": "Sähköpostiviestit",
+      "nicknames": "Lempinimet",
+      "auth-tokens": "Kirjautumistunnisteet",
+      "browser-user-agent-details": "Selaintiedot",
+      "education-levels": "Koulutustasot"
+    }
   }
 }

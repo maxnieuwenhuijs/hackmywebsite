@@ -1,6 +1,7 @@
 // Which icon a finding gets: its kind is read from the title, then the endpoint (src/lib/finding-kinds.ts).
 // The kinds and icons are the ones the owner approved on 4 December 2026.
 
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FINDING_KINDS, findingKind } from "../../src/lib/finding-kinds.ts";
@@ -19,6 +20,11 @@ test("every kind has a short label and an icon of its own", () => {
     assert.ok(!kind.label.includes(String.fromCharCode(0x2014)), `${id}: no em dash`);
   }
   assert.deepEqual([FINDING_KINDS.authBypass.icon, FINDING_KINDS.exposedFiles.icon], ["person_off", "folder_zip"], "the two icons the owner picked instead of the proposal");
+});
+
+test("the site shows the labels from its messages: the English there is the label here", () => {
+  const english = JSON.parse(readFileSync(new URL("../../messages/en.json", import.meta.url), "utf8")).findingKinds;
+  assert.deepEqual(english, Object.fromEntries(Object.entries(FINDING_KINDS).map(([id, kind]) => [id, kind.label])));
 });
 
 test("each finding in the sample report gets its own kind, none the neutral one", () => {

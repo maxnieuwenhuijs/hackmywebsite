@@ -22,6 +22,7 @@ import {
   PARKED_RUN_DAYS,
   ROLE_MAILBOXES,
   TXT_LABEL,
+  checkFacts,
   isMailProviderDomain,
 } from "@/lib/verification-core";
 import { latestManualRequest, manualEvidence, manualState } from "@/lib/verification-manual";
@@ -117,7 +118,7 @@ function lastResult(attempt: DomainVerification | undefined) {
   const split = attempt.lastError.indexOf(":");
   return {
     key: split > 0 ? attempt.lastError.slice(0, split) : attempt.lastError,
-    detail: split > 0 ? attempt.lastError.slice(split + 1).trim() : "",
+    detail: split > 0 ? checkFacts(attempt.lastError.slice(split + 1).trim()) : null,
     count: attempt.attempts,
   };
 }
@@ -224,7 +225,7 @@ export async function DomainScreens({
   const errorText = errorMessage(error, t);
   const noticeText = noticeMessage(notice, t);
   /** What the last action led to, with what we received when it was a check that failed. */
-  const messageWith = (detail?: string) =>
+  const messageWith = (detail?: string | null) =>
     errorText ? (
       <Flash tone="error">
         {errorText}

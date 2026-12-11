@@ -126,7 +126,11 @@
     "pricing": "Cene",
     "signIn": "Prijava",
     "start": "Začni",
-    "intel": "Grožnje"
+    "intel": "Grožnje",
+    "menu": "Meni"
+  },
+  "notFound": {
+    "title": "Te strani ni mogoče najti."
   },
   "portal": {
     "shell": {
@@ -432,7 +436,7 @@
         "topup": "Polnjenje ni obvezno: dodajte dobroimetje od {min} brez DDV, preizkusi pa se začnejo iz njega. Vsako polnjenje lahko uporabljate 42 dni. Kar ostane po tem, poteče."
       },
       "lotSource": {
-        "stripe": "Stripe",
+        "stripe": "Plačilo s kartico",
         "dev": "Testno plačilo",
         "mock": "Simulirano",
         "clean_credit": "Dobropis za čist rezultat",
@@ -864,6 +868,16 @@
       "afterQueue": "Ko test postavite v vrsto, stran testa prikaže vaše mesto in predviden začetek.",
       "reportLanguage": "Jezik poročila",
       "authorizationNote": "Pri vsakem testu hranimo zapis o tem pooblastilu: kdo ga je dal, kdaj ter za katero domeno in paket.",
+      "statement": {
+        "standard": "Izbrana domena je moja ali pa imam pooblastilo za ravnanje v imenu njenega lastnika. Pooblaščam hackmywebsite.ai, da izvede ta varnostni test na tej domeni in njenem gostitelju www v izbranem paketu. Razumem, da testni promet prihaja z naslovov pregledovalnika, ki jih objavlja hackmywebsite.ai, in da se cena paketa zadrži, ko je test postavljen v čakalno vrsto: dokončan test stane to ceno, test, ki se konča predčasno z delnim rezultatom ali ki ga med izvajanjem prekličem, pa stane opravljeno delo, vendar največ to ceno. Ta test naročam za podjetje ali poklic, ne kot potrošnik. Potrjujem seznanitev z različico 1.0 teh dokumentov družbe Nerd B.V., ki stoji za hackmywebsite.ai, in jih sprejemam: Splošni pogoji, Pooblastilo za testiranje in pravila testiranja, Pravila sprejemljive uporabe in Pogodba o obdelavi podatkov. Razumem, da lahko varnostni test moti delovanje spletnega mesta, da ti dokumenti omejujejo odgovornost družbe Nerd B.V. in da prevzemam odgovornost za zahtevke tretjih oseb do družbe Nerd B.V. v zvezi s tem testom.",
+        "deep": "Za ta test Deep izrecno soglašam s testi, ki spreminjajo podatke. Agenti lahko na cilju ustvarijo svoje testne objekte, spreminjati smejo samo te objekte in morajo spremembe razveljaviti, ko končajo."
+      },
+      "documents": {
+        "terms": "Splošni pogoji",
+        "testing-authorisation": "Pooblastilo za testiranje in pravila testiranja",
+        "acceptable-use": "Pravila sprejemljive uporabe",
+        "data-processing": "Pogodba o obdelavi podatkov"
+      },
       "fromBalance": "Začnite s {price} iz svojega stanja",
       "pay": "Plačajte {price} in začnite",
       "noPayments": "Plačila trenutno niso na voljo. Paket, ki ga pokrije vaše stanje, se še vedno lahko začne.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Paket",
-        "mode": "Način {mode}",
         "price": "Cena",
         "free": "Brezplačno",
         "priceRetest": "brez zadržanja",
@@ -1134,6 +1147,11 @@
       "updates": "Med zagonom se osveži na nekaj sekund.",
       "read": "Preberi zapiske",
       "error": "Prikaza v živo ni bilo mogoče osvežiti. Znova bo poskusil sam.",
+      "scanner": {
+        "error": "Pregledovalnik je sporočil napako: {message}",
+        "budget": "Proračun je porabljen. Pregledovalnik preneha testirati in napiše poročilo iz že opaženega.",
+        "stalled": "Pregled se je zataknil. Zataknjeni korak je bil ustavljen."
+      },
       "roles": {
         "mapper": "Popis površine",
         "authz": "Nadzor dostopa",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Vnesite geslo poročila.",
       "couldNotOpenLink": "Te povezave za dostavo ni bilo mogoče odpreti.",
       "codeNotUsed": "{message} Vaša koda ni bila porabljena.",
+      "contactSupport": "Obrnite se na podporo in navedite testirano spletno mesto: {host}.",
       "printTitle": "Natisnjena kopija poročila",
       "printBlocked": "Ta brskalnik je onemogočil tiskanje s strani. Prenesite HTML in natisnite to datoteko.",
       "decryptedFor": "Poročilo dešifrirano za {host}",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Vrivanje v zbirko podatkov",
+    "xss": "Vrivanje skripta",
+    "command": "Izvajanje ukazov",
+    "ssrf": "Zahteve s strežnika",
+    "xxe": "Vrivanje XML",
+    "ssti": "Vrivanje v predlogo",
+    "deserialization": "Nevarna deserializacija",
+    "prompt": "Vrivanje pozivov AI",
+    "idor": "Podatki drugih ljudi",
+    "privilege": "Skrbniški dostop",
+    "authBypass": "Prijava ni potrebna",
+    "bypass": "Obhod omejitve",
+    "rateLimit": "Neomejeni poskusi",
+    "passwords": "Gesla",
+    "session": "Seje",
+    "enumAccounts": "Razkriva račune",
+    "resetFlaw": "Ponastavitev gesla",
+    "mfa": "Dvostopenjska prijava",
+    "csrf": "Medstranske zahteve",
+    "redirect": "Odprta preusmeritev",
+    "clickjacking": "Clickjacking",
+    "cors": "Dostop z drugih strani",
+    "traversal": "Dostop do datotek",
+    "exposedFiles": "Izpostavljene datoteke",
+    "secrets": "Skrivnosti in ključi",
+    "personalData": "Osebni podatki",
+    "disclosure": "Uhajanje informacij",
+    "enumFiles": "Razkriva datoteke",
+    "hiddenPaths": "Skrite poti",
+    "debug": "Podrobnosti o napakah",
+    "health": "Stran o stanju",
+    "fingerprint": "Podatki o strežniku",
+    "audit": "Ni revizijske sledi",
+    "headers": "Varnostne glave",
+    "tls": "Šifriran prenos",
+    "outdated": "Zastarela programska oprema",
+    "config": "Napačna nastavitev",
+    "api": "Izpostavljen API",
+    "cloud": "Shramba v oblaku",
+    "subdomain": "Domene in DNS",
+    "email": "E-pošta",
+    "cache": "Predpomnjenje",
+    "upload": "Nalaganje datotek",
+    "logic": "Plačila in logika",
+    "integrity": "Celovitost podatkov",
+    "race": "Tekmovalno stanje",
+    "dos": "Razpoložljivost",
+    "other": "Varnostna ugotovitev"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai izvaja varnostne ocene samo za lastnike, ki so dokazali, da upravljajo svoje spletno mesto. Dokazi in vsebina poročil se nikoli ne pošiljajo po e-pošti.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "preizkus"
   },
+  "checkout": {
+    "testDescription": "Paket {package} storitve hackmywebsite.ai za {host}: en test po fiksni ceni. Začne se takoj, ko je plačilo potrjeno.",
+    "balanceName": "Dobroimetje računa hackmywebsite.ai",
+    "balanceDescription": "Vnaprej plačano dobroimetje za varnostne teste. Neporabljeno dobroimetje poteče 42 dni po tem polnjenju.",
+    "invoiceTest": "Varnostni test na hackmywebsite.ai: {test}.",
+    "invoiceBalance": "Vnaprej plačano dobroimetje za varnostne teste na hackmywebsite.ai.",
+    "reference": "Referenca plačila"
+  },
   "tax": {
     "vat": "{subtotal} plus {tax} DDV",
     "reverseCharge": "{subtotal}, obrnjena davčna obveznost za DDV",
@@ -2439,6 +2516,62 @@
     "ransomware": "Uporabljena v izsiljevalskih napadih",
     "kevBadge": "Aktivno izkoriščana",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# račun} two {# računa} few {# računi} other {# računov}}"
+    "affected": "{count, plural, one {# račun} two {# računa} few {# računi} other {# računov}}",
+    "dataClasses": {
+      "email-addresses": "E-poštni naslovi",
+      "names": "Imena",
+      "phone-numbers": "Telefonske številke",
+      "physical-addresses": "Poštni naslovi",
+      "passwords": "Gesla",
+      "usernames": "Uporabniška imena",
+      "dates-of-birth": "Datumi rojstva",
+      "genders": "Spol",
+      "ip-addresses": "Naslovi IP",
+      "geographic-locations": "Lokacije",
+      "purchases": "Nakupi",
+      "social-media-profiles": "Profili na družbenih omrežjih",
+      "job-titles": "Delovna mesta",
+      "employers": "Delodajalci",
+      "private-messages": "Zasebna sporočila",
+      "partial-credit-card-data": "Delni podatki o karticah",
+      "bank-account-numbers": "Številke bančnih računov",
+      "government-issued-ids": "Osebni dokumenti",
+      "social-security-numbers": "Številke socialnega zavarovanja",
+      "passport-numbers": "Številke potnih listov",
+      "drivers-licenses": "Vozniška dovoljenja",
+      "support-tickets": "Zahtevki za podporo",
+      "device-information": "Podatki o napravi",
+      "nationalities": "Narodnosti",
+      "health-insurance-information": "Podatki o zdravstvenem zavarovanju",
+      "personal-health-data": "Zdravstveni podatki",
+      "display-names": "Prikazna imena",
+      "payment-histories": "Zgodovina plačil",
+      "forum-posts": "Objave na forumu",
+      "loyalty-program-details": "Podatki programov zvestobe",
+      "customer-feedback": "Mnenja strank",
+      "survey-results": "Rezultati anket",
+      "appointments": "Termini",
+      "academic-records": "Študijski rezultati",
+      "castes": "Kaste",
+      "bank-card-numbers": "Številke bančnih kartic",
+      "places-of-birth": "Kraji rojstva",
+      "marital-statuses": "Zakonski stan",
+      "salutations": "Nazivi",
+      "profile-photos": "Profilne fotografije",
+      "website-activity": "Dejavnost na spletnem mestu",
+      "ages": "Starost",
+      "spoken-languages": "Govorjeni jeziki",
+      "photos": "Fotografije",
+      "bios": "Življenjepisi",
+      "credit-cards": "Kreditne kartice",
+      "income-levels": "Ravni dohodka",
+      "ethnicities": "Etnična pripadnost",
+      "vehicle-details": "Podatki o vozilih",
+      "email-messages": "E-poštna sporočila",
+      "nicknames": "Vzdevki",
+      "auth-tokens": "Žetoni za prijavo",
+      "browser-user-agent-details": "Podatki o brskalniku",
+      "education-levels": "Stopnja izobrazbe"
+    }
   }
 }

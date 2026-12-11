@@ -126,7 +126,11 @@
     "pricing": "Prețuri",
     "signIn": "Autentificare",
     "start": "Începeți",
-    "intel": "Amenințări"
+    "intel": "Amenințări",
+    "menu": "Meniu"
+  },
+  "notFound": {
+    "title": "Această pagină nu a fost găsită."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "După ce puneți testul în coadă, pagina lui arată poziția și o pornire estimată.",
       "reportLanguage": "Limba raportului",
       "authorizationNote": "Păstrăm o înregistrare a acestei autorizații pentru fiecare test: cine a dat-o, când și pentru ce domeniu și pachet.",
+      "statement": {
+        "standard": "Domeniul selectat îmi aparține sau am autorizarea de a acționa în numele proprietarului său. Autorizez hackmywebsite.ai să efectueze această evaluare de securitate asupra acelui domeniu și a gazdei sale www, în pachetul pe care l-am ales. Înțeleg că traficul de test vine de la adresele scanerului pe care le publică hackmywebsite.ai și că prețul pachetului este rezervat când evaluarea intră în coadă: o evaluare finalizată costă acest preț, iar una care se încheie mai devreme cu un rezultat parțial sau pe care o anulez în timp ce rulează costă munca efectuată, cel mult acest preț. Comand această evaluare pentru o firmă sau o profesie, nu în calitate de consumator. Am citit și accept versiunea 1.0 a acestor documente ale Nerd B.V., compania din spatele hackmywebsite.ai: Termenii și condițiile generale, Autorizarea de testare și regulile testului, Politica de utilizare acceptabilă și Acordul de prelucrare a datelor. Înțeleg că un test de securitate poate perturba un site web, că aceste documente limitează răspunderea Nerd B.V. și că voi despăgubi Nerd B.V. pentru pretențiile terților privind această evaluare.",
+        "deep": "Pentru această evaluare Deep îmi dau acordul explicit pentru teste care modifică date. Agenții pot crea propriile obiecte de test pe țintă, pot modifica doar acele obiecte și trebuie să anuleze modificările când termină."
+      },
+      "documents": {
+        "terms": "Termenii și condițiile generale",
+        "testing-authorisation": "Autorizarea de testare și regulile testului",
+        "acceptable-use": "Politica de utilizare acceptabilă",
+        "data-processing": "Acordul de prelucrare a datelor"
+      },
       "fromBalance": "Porniți cu {price} din sold",
       "pay": "Plătiți {price} și porniți",
       "noPayments": "Plățile nu sunt disponibile acum. Un pachet acoperit de sold poate porni în continuare.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Pachet",
-        "mode": "Mod {mode}",
         "price": "Preț",
         "free": "Gratuit",
         "priceRetest": "nicio rezervare",
@@ -1134,6 +1147,11 @@
       "updates": "Se actualizează la câteva secunde cât testul este deschis.",
       "read": "Citiți notele",
       "error": "Fluxul în direct nu a putut fi reîmprospătat. Încearcă din nou singur.",
+      "scanner": {
+        "error": "Scanerul a raportat o eroare: {message}",
+        "budget": "Buget atins. Scanerul oprește testarea și scrie raportul din ce a observat deja.",
+        "stalled": "Scanarea s-a blocat. Pasul blocat a fost oprit."
+      },
       "roles": {
         "mapper": "Cartografierea suprafeței",
         "authz": "Controlul accesului",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Introduceți parola raportului.",
       "couldNotOpenLink": "Acest link de livrare nu a putut fi deschis.",
       "codeNotUsed": "{message} Codul dvs. nu a fost folosit.",
+      "contactSupport": "Contactați asistența și indicați site-ul testat: {host}.",
       "printTitle": "Copie de tipărit a raportului",
       "printBlocked": "Acest browser a blocat tipărirea din pagină. Descărcați fișierul HTML și tipăriți-l pe acela.",
       "decryptedFor": "Raport decriptat pentru {host}",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Injecție în baza de date",
+    "xss": "Injecție de script",
+    "command": "Executare de comenzi",
+    "ssrf": "Cereri făcute de server",
+    "xxe": "Injecție XML",
+    "ssti": "Injecție în șabloane",
+    "deserialization": "Deserializare nesigură",
+    "prompt": "Injecție de prompt AI",
+    "idor": "Datele altor persoane",
+    "privilege": "Acces de administrator",
+    "authBypass": "Fără autentificare",
+    "bypass": "Ocolirea restricțiilor",
+    "rateLimit": "Încercări nelimitate",
+    "passwords": "Parole",
+    "session": "Sesiuni",
+    "enumAccounts": "Dezvăluie conturi",
+    "resetFlaw": "Resetarea parolei",
+    "mfa": "Autentificare în doi pași",
+    "csrf": "Cereri între site-uri",
+    "redirect": "Redirecționare deschisă",
+    "clickjacking": "Clickjacking",
+    "cors": "Acces de pe alte site-uri",
+    "traversal": "Acces la fișiere",
+    "exposedFiles": "Fișiere expuse",
+    "secrets": "Secrete și chei",
+    "personalData": "Date personale",
+    "disclosure": "Scurgere de informații",
+    "enumFiles": "Dezvăluie fișiere",
+    "hiddenPaths": "Căi ascunse",
+    "debug": "Detalii de eroare",
+    "health": "Pagină de stare",
+    "fingerprint": "Detalii despre server",
+    "audit": "Fără jurnal de audit",
+    "headers": "Antete de securitate",
+    "tls": "Criptare în tranzit",
+    "outdated": "Software învechit",
+    "config": "Configurare greșită",
+    "api": "API expus",
+    "cloud": "Stocare în cloud",
+    "subdomain": "Domenii și DNS",
+    "email": "E-mail",
+    "cache": "Cache",
+    "upload": "Încărcare de fișiere",
+    "logic": "Plăți și logică",
+    "integrity": "Integritatea datelor",
+    "race": "Condiție de concurență",
+    "dos": "Disponibilitate",
+    "other": "Constatare de securitate"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai efectuează evaluări de securitate doar pentru proprietarii care au dovedit că își controlează site-ul. Dovezile și conținutul rapoartelor nu sunt trimise niciodată prin e-mail.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "testul"
   },
+  "checkout": {
+    "testDescription": "Pachetul {package} de la hackmywebsite.ai pentru {host}: un test la preț fix. Începe imediat ce plata este confirmată.",
+    "balanceName": "Soldul contului hackmywebsite.ai",
+    "balanceDescription": "Sold preplătit pentru evaluări de securitate. Creditul nefolosit expiră la 42 de zile după această alimentare.",
+    "invoiceTest": "Test de securitate pe hackmywebsite.ai: {test}.",
+    "invoiceBalance": "Sold preplătit pentru evaluări de securitate pe hackmywebsite.ai.",
+    "reference": "Referința plății"
+  },
   "tax": {
     "vat": "{subtotal} plus {tax} TVA",
     "reverseCharge": "{subtotal}, TVA cu taxare inversă",
@@ -2439,6 +2516,62 @@
     "ransomware": "Folosită în campanii ransomware",
     "kevBadge": "Exploatată activ",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# cont} few {# conturi} other {# de conturi}}"
+    "affected": "{count, plural, one {# cont} few {# conturi} other {# de conturi}}",
+    "dataClasses": {
+      "email-addresses": "Adrese de e-mail",
+      "names": "Nume",
+      "phone-numbers": "Numere de telefon",
+      "physical-addresses": "Adrese",
+      "passwords": "Parole",
+      "usernames": "Nume de utilizator",
+      "dates-of-birth": "Date de naștere",
+      "genders": "Gen",
+      "ip-addresses": "Adrese IP",
+      "geographic-locations": "Locații",
+      "purchases": "Achiziții",
+      "social-media-profiles": "Profiluri de social media",
+      "job-titles": "Funcții",
+      "employers": "Angajatori",
+      "private-messages": "Mesaje private",
+      "partial-credit-card-data": "Date parțiale de card",
+      "bank-account-numbers": "Numere de cont bancar",
+      "government-issued-ids": "Acte de identitate",
+      "social-security-numbers": "Numere de asigurări sociale",
+      "passport-numbers": "Numere de pașaport",
+      "drivers-licenses": "Permise de conducere",
+      "support-tickets": "Tichete de asistență",
+      "device-information": "Date despre dispozitiv",
+      "nationalities": "Naționalități",
+      "health-insurance-information": "Date de asigurare medicală",
+      "personal-health-data": "Date medicale",
+      "display-names": "Nume afișate",
+      "payment-histories": "Istoric de plăți",
+      "forum-posts": "Postări pe forum",
+      "loyalty-program-details": "Date din programe de loialitate",
+      "customer-feedback": "Feedback de la clienți",
+      "survey-results": "Rezultate de sondaje",
+      "appointments": "Programări",
+      "academic-records": "Rezultate școlare",
+      "castes": "Caste",
+      "bank-card-numbers": "Numere de card bancar",
+      "places-of-birth": "Locuri de naștere",
+      "marital-statuses": "Stare civilă",
+      "salutations": "Formule de adresare",
+      "profile-photos": "Fotografii de profil",
+      "website-activity": "Activitate pe site",
+      "ages": "Vârste",
+      "spoken-languages": "Limbi vorbite",
+      "photos": "Fotografii",
+      "bios": "Biografii",
+      "credit-cards": "Carduri de credit",
+      "income-levels": "Niveluri de venit",
+      "ethnicities": "Origine etnică",
+      "vehicle-details": "Date despre vehicule",
+      "email-messages": "Mesaje e-mail",
+      "nicknames": "Porecle",
+      "auth-tokens": "Tokenuri de autentificare",
+      "browser-user-agent-details": "Date despre browser",
+      "education-levels": "Niveluri de educație"
+    }
   }
 }

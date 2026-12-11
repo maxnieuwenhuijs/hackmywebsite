@@ -528,9 +528,16 @@ export type UnlockBody = {
   delivery: { expiresAt: string; downloads: number; maxDownloads: number };
 };
 
-export type UnlockResult = { ok: true; body: UnlockBody } | { ok: false; status: 400 | 401 | 404 | 410 | 423; error: string };
+/**
+ * Why a delivery was refused. The delivery page shows the reason in the visitor's language (the texts of
+ * delivery.problem for a link or a code that does not work, src/components/delivery-unlock.tsx); `error` is English.
+ */
+export type UnlockRefusal = "empty" | "unknown" | "replaced" | "locked" | "expired" | "used" | "wrong" | "damaged";
+
+export type UnlockResult = { ok: true; body: UnlockBody } | { ok: false; status: 400 | 401 | 404 | 410 | 423; reason: UnlockRefusal; error: string };
 
 const UNLOCK_ERRORS = {
+  replaced: { status: 423, error: "This delivery code is locked" },
   locked: { status: 423, error: "This delivery code is locked" },
   expired: { status: 410, error: "This delivery code has expired" },
   used: { status: 410, error: "This delivery code has reached its download limit" },
@@ -552,18 +559,19 @@ export async function unlockDelivery(input: {
   ip: string | null;
   userAgent: string | null;
 }): Promise<UnlockResult> {
-  const refuse = (kind: keyof typeof UNLOCK_ERRORS): UnlockResult => ({ ok: false, ...UNLOCK_ERRORS[kind] });
+  const refuse = (reason: keyof typeof UNLOCK_ERRORS): UnlockResult => ({ ok: false, reason, ...UNLOCK_ERRORS[reason] });
   const code = String(input.code || "").trim();
-  if (!code) return { ok: false, status: 400, error: "Enter the delivery code" };
+  if (!code) return { ok: false, status: 400, reason: "empty", error: "Enter the delivery code" };
 
   const delivery = await prisma.deliveryCode.findUnique({
     where: { tokenHash: hashDeliveryToken(input.token) },
     include: { bundle: { include: { run: { select: { id: true, host: true, status: true, userId: true } } } } },
   });
-  if (!delivery) return { ok: false, status: 404, error: "This delivery link is not valid" };
+  if (!delivery) return { ok: false, status: 404, reason: "unknown", error: "This delivery link is not valid" };
   // Before anything about the code: a run that did not end with a report has none to hand out.
-  if (!runHasReport(delivery.bundle.run.status)) return { ok: false, status: 410, error: "This report is not available" };
-  if (delivery.lockedAt) return refuse("locked");
+  if (!runHasReport(delivery.bundle.run.status)) return { ok: false, status: 410, reason: "unknown", error: "This report is not available" };
+  // A newer code locks the ones before it.
+  if (delivery.lockedAt) return refuse(delivery.attempts >= MAX_WRONG_CODES ? "locked" : "replaced");
   if (delivery.expiresAt <= new Date()) return refuse("expired");
   if (delivery.downloads >= delivery.maxDownloads) return refuse("used");
 
@@ -595,7 +603,7 @@ export async function unlockDelivery(input: {
         email: true,
       }).catch((error) => console.error("[delivery] notify lock", error));
     }
-    return { ok: false, status: 401, error: "That delivery code is not correct" };
+    return { ok: false, status: 401, reason: "wrong", error: "That delivery code is not correct" };
   }
 
   const stored = await readBundleCiphertext(bundle);
@@ -613,6 +621,7 @@ export async function unlockDelivery(input: {
     return {
       ok: false,
       status: 410,
+      reason: "damaged",
       // The delivery page shows the tested site, not a run id: that is what support can be told.
       error:
         stored.reason === "missing"

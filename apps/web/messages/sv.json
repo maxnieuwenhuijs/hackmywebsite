@@ -126,7 +126,11 @@
     "pricing": "Priser",
     "signIn": "Logga in",
     "start": "Kom igång",
-    "intel": "Hotbild"
+    "intel": "Hotbild",
+    "menu": "Meny"
+  },
+  "notFound": {
+    "title": "Sidan hittades inte."
   },
   "portal": {
     "shell": {
@@ -432,7 +436,7 @@
         "topup": "En påfyllning är valfri: lägg till kredit från {min}, exklusive moms, så startar testerna från den. Varje påfyllning kan användas i 42 dagar. Det som återstår efter det förfaller."
       },
       "lotSource": {
-        "stripe": "Stripe",
+        "stripe": "Kortbetalning",
         "dev": "Testbetalning",
         "mock": "Simulerad",
         "clean_credit": "Kredit för rent resultat",
@@ -864,6 +868,16 @@
       "afterQueue": "När du har köat visar körningssidan din plats och en uppskattad start.",
       "reportLanguage": "Rapportens språk",
       "authorizationNote": "Vi sparar en uppgift om den här behörigheten med varje körning: vem som gav den, när, och för vilken domän och vilket paket.",
+      "statement": {
+        "standard": "Jag äger den valda domänen eller har behörighet att företräda dess ägare. Jag ger hackmywebsite.ai behörighet att utföra det här säkerhetstestet mot domänen och dess www-värd, med det paket jag har valt. Jag förstår att testtrafiken kommer från de skanneradresser som hackmywebsite.ai publicerar och att priset för paketet reserveras när testet läggs i kö: ett slutfört test kostar det priset, och ett test som slutar i förtid med ett delresultat eller som jag avbryter medan det pågår kostar det utförda arbetet, högst det priset. Jag beställer det här testet för ett företag eller ett yrke, inte som konsument. Jag har läst och godkänner version 1.0 av de här dokumenten från Nerd B.V., företaget bakom hackmywebsite.ai: Allmänna villkor, Testfullmakt och testregler, Regler för godtagbar användning och Personuppgiftsbiträdesavtal. Jag förstår att ett säkerhetstest kan störa en webbplats, att de här dokumenten begränsar ansvaret för Nerd B.V. och att jag håller Nerd B.V. skadeslöst mot krav från tredje part som gäller det här testet.",
+        "deep": "För det här Deep-testet samtycker jag uttryckligen till tester som ändrar data. Agenterna får skapa egna testobjekt på målet, får bara ändra de objekten och måste återställa ändringarna när de är klara."
+      },
+      "documents": {
+        "terms": "Allmänna villkor",
+        "testing-authorisation": "Testfullmakt och testregler",
+        "acceptable-use": "Regler för godtagbar användning",
+        "data-processing": "Personuppgiftsbiträdesavtal"
+      },
       "fromBalance": "Starta med {price} från ditt saldo",
       "pay": "Betala {price} och starta",
       "noPayments": "Betalningar är inte tillgängliga just nu. Ett paket som ditt saldo täcker kan ändå starta.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Paket",
-        "mode": "Läge: {mode}",
         "price": "Pris",
         "free": "Kostnadsfritt",
         "priceRetest": "inget reserverat",
@@ -1134,6 +1147,11 @@
       "updates": "Uppdateras med några sekunders mellanrum medan körningen är öppen.",
       "read": "Läs anteckningar",
       "error": "Liveflödet kunde inte uppdateras. Det försöker igen automatiskt.",
+      "scanner": {
+        "error": "Skannern rapporterade ett fel: {message}",
+        "budget": "Budgeten är nådd. Skannern slutar testa och skriver rapporten utifrån det den redan har sett.",
+        "stalled": "Skanningen hängde sig. Steget som hängde avbröts."
+      },
       "roles": {
         "mapper": "Kartläggning av ytan",
         "authz": "Åtkomstkontroll",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Ange din rapportlösenfras.",
       "couldNotOpenLink": "Det gick inte att öppna den här leveranslänken.",
       "codeNotUsed": "{message} Din kod användes inte.",
+      "contactSupport": "Kontakta supporten och ange den testade webbplatsen: {host}.",
       "printTitle": "Utskriftskopia av rapporten",
       "printBlocked": "Den här webbläsaren blockerade utskrift från sidan. Ladda ner HTML-filen och skriv ut den.",
       "decryptedFor": "Rapporten dekrypterad för {host}",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Databasinjektion",
+    "xss": "Skriptinjektion",
+    "command": "Körning av kommandon",
+    "ssrf": "Förfrågningar från servern",
+    "xxe": "XML-injektion",
+    "ssti": "Mallinjektion",
+    "deserialization": "Osäker deserialisering",
+    "prompt": "AI-promptinjektion",
+    "idor": "Andras data",
+    "privilege": "Administratörsåtkomst",
+    "authBypass": "Ingen inloggning krävs",
+    "bypass": "Kringgången spärr",
+    "rateLimit": "Obegränsade försök",
+    "passwords": "Lösenord",
+    "session": "Sessioner",
+    "enumAccounts": "Avslöjar konton",
+    "resetFlaw": "Återställning av lösenord",
+    "mfa": "Tvåstegsinloggning",
+    "csrf": "Förfrågningar från andra webbplatser",
+    "redirect": "Öppen omdirigering",
+    "clickjacking": "Clickjacking",
+    "cors": "Åtkomst från andra webbplatser",
+    "traversal": "Filåtkomst",
+    "exposedFiles": "Exponerade filer",
+    "secrets": "Hemligheter och nycklar",
+    "personalData": "Personuppgifter",
+    "disclosure": "Informationsläcka",
+    "enumFiles": "Avslöjar filer",
+    "hiddenPaths": "Dolda sökvägar",
+    "debug": "Feldetaljer",
+    "health": "Statussida",
+    "fingerprint": "Serveruppgifter",
+    "audit": "Ingen händelselogg",
+    "headers": "Säkerhetsheaders",
+    "tls": "Krypterad överföring",
+    "outdated": "Föråldrad programvara",
+    "config": "Felkonfiguration",
+    "api": "Exponerat API",
+    "cloud": "Molnlagring",
+    "subdomain": "Domäner och DNS",
+    "email": "E-post",
+    "cache": "Cachning",
+    "upload": "Filuppladdning",
+    "logic": "Betalningar och logik",
+    "integrity": "Dataintegritet",
+    "race": "Kapplöpningstillstånd",
+    "dos": "Tillgänglighet",
+    "other": "Säkerhetsfynd"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai utför säkerhetsbedömningar endast för ägare som har bevisat att de kontrollerar sin webbplats. Bevis och rapportinnehåll skickas aldrig via e-post.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "test"
   },
+  "checkout": {
+    "testDescription": "Paketet {package} från hackmywebsite.ai för {host}: ett test till fast pris. Det startar så snart betalningen är bekräftad.",
+    "balanceName": "Saldo på hackmywebsite.ai-kontot",
+    "balanceDescription": "Förbetalt saldo för säkerhetstester. Oanvänd kredit går ut 42 dagar efter den här påfyllningen.",
+    "invoiceTest": "Säkerhetstest på hackmywebsite.ai: {test}.",
+    "invoiceBalance": "Förbetalt saldo för säkerhetstester på hackmywebsite.ai.",
+    "reference": "Betalningsreferens"
+  },
   "tax": {
     "vat": "{subtotal} plus {tax} moms",
     "reverseCharge": "{subtotal}, omvänd skattskyldighet för moms",
@@ -2439,6 +2516,62 @@
     "ransomware": "Används i utpressningsattacker",
     "kevBadge": "Utnyttjas aktivt",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# konto} other {# konton}}"
+    "affected": "{count, plural, one {# konto} other {# konton}}",
+    "dataClasses": {
+      "email-addresses": "E-postadresser",
+      "names": "Namn",
+      "phone-numbers": "Telefonnummer",
+      "physical-addresses": "Adresser",
+      "passwords": "Lösenord",
+      "usernames": "Användarnamn",
+      "dates-of-birth": "Födelsedatum",
+      "genders": "Kön",
+      "ip-addresses": "IP-adresser",
+      "geographic-locations": "Platser",
+      "purchases": "Köp",
+      "social-media-profiles": "Profiler i sociala medier",
+      "job-titles": "Befattningar",
+      "employers": "Arbetsgivare",
+      "private-messages": "Privata meddelanden",
+      "partial-credit-card-data": "Delvisa kortuppgifter",
+      "bank-account-numbers": "Bankkontonummer",
+      "government-issued-ids": "Officiella id-handlingar",
+      "social-security-numbers": "Personnummer",
+      "passport-numbers": "Passnummer",
+      "drivers-licenses": "Körkort",
+      "support-tickets": "Supportärenden",
+      "device-information": "Enhetsinformation",
+      "nationalities": "Nationaliteter",
+      "health-insurance-information": "Sjukförsäkringsuppgifter",
+      "personal-health-data": "Hälsouppgifter",
+      "display-names": "Visningsnamn",
+      "payment-histories": "Betalningshistorik",
+      "forum-posts": "Foruminlägg",
+      "loyalty-program-details": "Uppgifter från lojalitetsprogram",
+      "customer-feedback": "Kundomdömen",
+      "survey-results": "Enkätsvar",
+      "appointments": "Bokade tider",
+      "academic-records": "Studieresultat",
+      "castes": "Kast",
+      "bank-card-numbers": "Bankkortsnummer",
+      "places-of-birth": "Födelseorter",
+      "marital-statuses": "Civilstånd",
+      "salutations": "Tilltalsformer",
+      "profile-photos": "Profilbilder",
+      "website-activity": "Aktivitet på webbplatsen",
+      "ages": "Ålder",
+      "spoken-languages": "Talade språk",
+      "photos": "Foton",
+      "bios": "Biografier",
+      "credit-cards": "Kreditkort",
+      "income-levels": "Inkomstnivåer",
+      "ethnicities": "Etnicitet",
+      "vehicle-details": "Fordonsuppgifter",
+      "email-messages": "E-postmeddelanden",
+      "nicknames": "Smeknamn",
+      "auth-tokens": "Inloggningstoken",
+      "browser-user-agent-details": "Webbläsaruppgifter",
+      "education-levels": "Utbildningsnivåer"
+    }
   }
 }

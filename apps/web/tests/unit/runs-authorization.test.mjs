@@ -1,19 +1,26 @@
 // The authorization statement a customer accepts when a run is queued (contract D7).
 
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { LOCALES } from "../../src/i18n/config.ts";
 import {
   AUTHORIZATION_VERSION,
   DEEP_AUTHORIZATION,
   STANDARD_AUTHORIZATION,
   authorizationStatement,
   statementHash,
+  statementInEnglish,
 } from "../../src/lib/authorization.ts";
 import { acceptableUseEn } from "../../src/lib/legal/acceptable-use.en.ts";
+import { acceptableUseNl } from "../../src/lib/legal/acceptable-use.nl.ts";
 import { dataProcessingEn } from "../../src/lib/legal/data-processing.en.ts";
+import { dataProcessingNl } from "../../src/lib/legal/data-processing.nl.ts";
 import { termsEn } from "../../src/lib/legal/terms.en.ts";
+import { termsNl } from "../../src/lib/legal/terms.nl.ts";
 import { testingAuthorisationEn } from "../../src/lib/legal/testing-authorisation.en.ts";
+import { testingAuthorisationNl } from "../../src/lib/legal/testing-authorisation.nl.ts";
 import { AGREEMENT_VERSION } from "../../src/lib/legal/version.ts";
 
 // The words of each version, by their hash. When the words change, the version must
@@ -42,7 +49,21 @@ const PINNED = {
     standard: "0c3ca2449053ae392c1c0cc538571186879b062b6359936cca49c76545931038",
     deep: "675235d8c6ce4a7aa27db9fa00c7ccaf8483c2e2c1c0f04a05d45c80ad9d0d6d",
   },
+  // The same words, and from here on customers accept them in the language of the site: one hash over all languages.
+  "2026-12-11.1": {
+    standard: "0c3ca2449053ae392c1c0cc538571186879b062b6359936cca49c76545931038",
+    deep: "675235d8c6ce4a7aa27db9fa00c7ccaf8483c2e2c1c0f04a05d45c80ad9d0d6d",
+    languages: "567f4736a2a55cb6fbd0be9a478fdbd24bf1e352ae48ea3be83a912a6ebae12c",
+  },
 };
+
+/** What the order form shows in one language: the two statements, and the names of the four documents. */
+const shown = Object.fromEntries(
+  LOCALES.map((locale) => {
+    const { statement, documents } = JSON.parse(readFileSync(new URL(`../../messages/${locale}.json`, import.meta.url), "utf8")).portal.newTest;
+    return [locale, { statement, documents }];
+  }),
+);
 
 test("the statement for Recon and Pentest is the standard clause alone", () => {
   for (const tier of ["RECON", "PENTEST"]) {
@@ -102,4 +123,39 @@ test("the words of a version never change without a new version", () => {
   assert.ok(pinned, `add the hashes of version ${AUTHORIZATION_VERSION} to PINNED in this test`);
   assert.equal(statementHash(STANDARD_AUTHORIZATION), pinned.standard, "STANDARD_AUTHORIZATION changed: bump AUTHORIZATION_VERSION and pin the new hash");
   assert.equal(statementHash(DEEP_AUTHORIZATION), pinned.deep, "DEEP_AUTHORIZATION changed: bump AUTHORIZATION_VERSION and pin the new hash");
+  const all = [...LOCALES].sort().map((locale) => [locale, shown[locale].statement.standard, shown[locale].statement.deep].join("\n"));
+  assert.equal(statementHash(all.join("\n\n")), pinned.languages, "portal.newTest.statement changed in a language: bump AUTHORIZATION_VERSION and pin the new hash");
+});
+
+test("the English the customer reads is the statement itself, and the documents carry their own titles", () => {
+  assert.deepEqual(shown.en.statement, { standard: STANDARD_AUTHORIZATION, deep: DEEP_AUTHORIZATION });
+  const titles = (terms, testing, use, data) => ({ terms: terms.title, "testing-authorisation": testing.title, "acceptable-use": use.title, "data-processing": data.title });
+  assert.deepEqual(shown.en.documents, titles(termsEn, testingAuthorisationEn, acceptableUseEn, dataProcessingEn));
+  assert.deepEqual(shown.nl.documents, titles(termsNl, testingAuthorisationNl, acceptableUseNl, dataProcessingNl));
+});
+
+for (const locale of LOCALES) {
+  test(`${locale}: the statement names the domain, the company, the version and the four documents`, () => {
+    const { statement, documents } = shown[locale];
+    for (const part of ["hackmywebsite.ai", "www", "Nerd B.V.", AGREEMENT_VERSION, ...Object.values(documents)]) {
+      assert.ok(statement.standard.includes(part), `the statement says "${part}"`);
+    }
+    assert.ok(statement.deep.includes("Deep"), "the second statement names the Deep test");
+    for (const text of [statement.standard, statement.deep, ...Object.values(documents)]) {
+      assert.ok(!text.includes(String.fromCharCode(0x2014)), "no em dash");
+      assert.doesNotMatch(text, /\p{Extended_Pictographic}/u, "no emoji");
+    }
+  });
+}
+
+test("a record in another language keeps those words, and staff can read them in English", () => {
+  const dutch = authorizationStatement("DEEP", shown.nl.statement);
+  assert.equal(dutch.text, `${shown.nl.statement.standard}\n\n${shown.nl.statement.deep}`);
+  assert.equal(dutch.hash, statementHash(dutch.text));
+  assert.equal(dutch.version, AUTHORIZATION_VERSION);
+  const record = (statement) => ({ statementVersion: statement.version, statement: statement.text, aggressive: statement.aggressive });
+  assert.equal(statementInEnglish(record(dutch)), authorizationStatement("DEEP").text);
+  assert.equal(statementInEnglish(record(authorizationStatement("RECON", shown.ja.statement))), STANDARD_AUTHORIZATION);
+  assert.equal(statementInEnglish(record(authorizationStatement("PENTEST"))), null, "nothing to add to a record in English");
+  assert.equal(statementInEnglish({ statementVersion: "2026-12-03.1", statement: "Other words.", aggressive: false }), null, "older versions were only ever English");
 });

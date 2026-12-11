@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/authz";
 import { NATURE_LABELS, methodLabel, readSnapshot, type AbuseNature } from "@/lib/abuse";
 import { abuseEmail } from "@/lib/abuse-contact";
 import { audit } from "@/lib/audit";
+import { statementInEnglish } from "@/lib/authorization";
 import { prisma } from "@/lib/db";
 import { formatEur } from "@/lib/pricing";
 import { BTN_SECONDARY } from "@/lib/ui";
@@ -57,6 +58,7 @@ export default async function AbuseRecordPage({
   const ticket = await prisma.abuseTicket.findUnique({ where: { id } });
   if (!ticket) notFound();
   const snapshot = readSnapshot(ticket.authorization);
+  const statementEnglish = snapshot?.authorization ? statementInEnglish(snapshot.authorization) : null;
   const personal = (value: string | null | undefined, fallback = "not recorded") => (redact ? REDACTED : value || fallback);
 
   // Opening the record is opening personal data: it goes on the ticket's timeline.
@@ -189,6 +191,13 @@ export default async function AbuseRecordPage({
                 <Row label={`Statement (version ${snapshot.authorization.statementVersion})`}>
                   <span className="whitespace-pre-line">{snapshot.authorization.statement}</span>
                 </Row>
+                {statementEnglish ? (
+                  <Row label="The same statement in English">
+                    <span className="whitespace-pre-line" data-statement-english>
+                      {statementEnglish}
+                    </span>
+                  </Row>
+                ) : null}
                 <Row label="Statement hash (SHA-256)">
                   <span className="font-mono text-xs">{snapshot.authorization.statementHash}</span>
                 </Row>

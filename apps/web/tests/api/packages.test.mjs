@@ -162,6 +162,19 @@ test("without a pick, or with one that does not exist, the report comes in the l
 
 // ------------------------------------------------------------ paying a test
 
+test("the payment page and the invoice are in the language of the site", { skip }, async () => {
+  const customer = await runCustomer({ prefix: "pkg-pay-language", balanceCents: 0 });
+  customer.client.cookies.set("hmw-locale", "nl");
+  const { session } = await startPaying(customer, "RECON", { fields: { premium: "on" } });
+  const sent = session.params;
+  assert.equal(sent.locale, "nl");
+  assert.equal(sent.line_items[0].price_data.product_data.name, `Snelle scan van ${customer.domain.hostname} (Elite)`);
+  assert.match(sent.line_items[0].price_data.product_data.description, /^Het pakket Snelle scan Elite van hackmywebsite\.ai voor /);
+  assert.equal(sent.invoice_creation.invoice_data.custom_fields[0].name, "Betalingskenmerk");
+  const { customers } = await fakeStripe("/__state");
+  assert.deepEqual(customers.find((entry) => entry.id === sent.customer).preferred_locales, ["nl"], "Stripe writes the invoice in Dutch");
+});
+
 test("paying for one test: one checkout for exactly the euro price whose line names the test, and the webhook queues the run once", { skip }, async () => {
   // €100 on the balance does not cover a Pentest: the test is paid for in full and the €100 stays where it is.
   const customer = await runCustomer({ prefix: "pkg-pay", balanceCents: 10_000 });
@@ -464,7 +477,7 @@ test("euros on the wallet page, the staff payments page and the invoice of a pai
   assert.match(wallet.text, /Held €249\.00/);
   assert.match(wallet.text, new RegExp(`Payment for Quick scan of ${host.replaceAll(".", "\\.")}`), "the ledger names the test");
   assert.match(wallet.text, /Hold Price held for a run/);
-  assert.match(wallet.text, new RegExp(`Quick scan of ${host.replaceAll(".", "\\.")} · stripe · \\d{2}/\\d{2}/\\d{4} €249\\.00`), "the payment history names the test");
+  assert.match(wallet.text, new RegExp(`Quick scan of ${host.replaceAll(".", "\\.")} · Card payment · \\d{2}/\\d{2}/\\d{4} €249\\.00`), "the payment history names the test");
   assert.match(wallet.text, new RegExp(`${invoice.number.replaceAll("-", "\\-")} €249\\.00`), "the invoice in euros");
   assert.match(wallet.text, /€249\.00, no VAT charged/);
   assert.match(wallet.text, /Custom amount \(EUR\)/);

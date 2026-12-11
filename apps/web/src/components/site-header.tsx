@@ -40,6 +40,7 @@ export async function SiteHeader() {
             {t("start")}
           </Link>
           <SiteMenu
+            label={t("menu")}
             items={[
               { href: href("/sample-report"), label: t("sampleReport") },
               { href: href("/intel"), label: t("intel") },

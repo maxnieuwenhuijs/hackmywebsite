@@ -2,9 +2,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { packageForTier } from "@/lib/packages";
 import { getI18n } from "@/i18n/server";
-import { packageLabel } from "../../run-status";
+import { testText } from "../../run-status";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { cancelStripeCheckout, resyncStripePayment } from "@/lib/stripe-payments";
 import { fulfilOrder, orderFailureSentence } from "@/lib/test-orders";
@@ -73,8 +72,7 @@ export default async function OrderPage({
   }
   if (order.runId) redirect(`/assessments/${order.runId}`);
 
-  const sold = packageForTier(order.tier);
-  const label = sold ? tAll("packages.testLabel", { test: packageLabel(tAll, sold.tier, "testName"), host: order.host }) : order.host;
+  const label = testText(tAll, order.tier, order.host);
   const price = f.eur(order.priceCents);
   const checkoutUrl = payment?.status === "PENDING" ? rawObject(payment.raw).checkoutUrl : null;
   const attempt = Math.max(1, Math.min(MAX_CONFIRM_ATTEMPTS, Number(query.attempt) || 1));

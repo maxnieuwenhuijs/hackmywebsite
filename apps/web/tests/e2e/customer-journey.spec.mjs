@@ -860,7 +860,7 @@ test.describe("customer journey", () => {
     // The old code, in a tab that was still open, and the old link opened again.
     const refused = await submitDeliveryForm(staleTab, { code: old.code, passphrase: customer.passphrase, kit: state.kit });
     expect(refused.status).toBe(423);
-    await expect(staleTab.getByText("This delivery code is locked")).toBeVisible();
+    await expect(staleTab.getByText("A newer code was issued for this report, so this code and its link no longer work.")).toBeVisible();
     await staleTab.goto(old.link);
     await expect(staleTab.getByRole("heading", { level: 1 })).toHaveText(NOT_AVAILABLE);
 
@@ -869,7 +869,7 @@ test.describe("customer journey", () => {
     await tab.goto(fresh.link);
     const wrong = await submitDeliveryForm(tab, { code: old.code, passphrase: customer.passphrase, kit: state.kit });
     expect(wrong.status).toBe(401);
-    await expect(tab.getByText("That delivery code is not correct")).toBeVisible();
+    await expect(tab.getByText("That code is not correct.")).toBeVisible();
     const right = await submitDeliveryForm(tab, { code: fresh.code, passphrase: customer.passphrase, kit: state.kit });
     expect(right.status).toBe(200);
     await expect(tab.getByText(/1 of 5 downloads used/)).toBeVisible({ timeout: 60_000 });
@@ -935,7 +935,7 @@ test.describe("customer journey", () => {
     // A sixth use, in a tab that loaded the form while one download was left.
     const sixth = await submitDeliveryForm(openEarlier, { code: delivery.code, passphrase: customer.passphrase, kit: state.kit });
     expect(sixth.status).toBe(410);
-    await expect(openEarlier.getByText("This delivery code has reached its download limit")).toBeVisible();
+    await expect(openEarlier.getByText("This delivery code has been used 5 times, which is its limit.")).toBeVisible();
     await expect(openEarlier.locator("iframe")).toHaveCount(0);
     // A sixth use, opening the link again.
     await tab.goto(delivery.link);
@@ -960,7 +960,7 @@ test.describe("customer journey", () => {
     for (let attempt = 1; attempt <= 3; attempt++) {
       const answer = await submitDeliveryForm(tab, { code: impossibleCode(attempt), passphrase: customer.passphrase, kit: state.kit });
       expect(answer.status, `wrong code ${attempt}`).toBe(401);
-      await expect(tab.getByText("That delivery code is not correct")).toBeVisible();
+      await expect(tab.getByText("That code is not correct.")).toBeVisible();
     }
     const stillGood = await submitDeliveryForm(tab, { code: delivery.code, passphrase: customer.passphrase, kit: state.kit });
     expect(stillGood.status, "three wrong codes do not block the right one").toBe(200);
@@ -974,7 +974,7 @@ test.describe("customer journey", () => {
     // That was the eighth request from this visitor for this link within ten minutes.
     const limited = await submitDeliveryForm(tab, { code: delivery.code, passphrase: customer.passphrase, kit: state.kit });
     expect(limited.status, "the ninth request from one address is rate limited, the right code included").toBe(429);
-    await expect(tab.getByText("Too many requests. Try again shortly.")).toBeVisible();
+    await expect(tab.getByText("Too many requests. Try again in a while.")).toBeVisible();
     expect((await latestCode()).attempts, "a rate-limited request is not counted as a wrong code").toBe(7);
 
     // Wrong codes count across visitors: the tenth locks the code for everybody.
@@ -990,7 +990,7 @@ test.describe("customer journey", () => {
     expect({ attempts: locked.attempts, locked: Boolean(locked.lockedAt) }).toEqual({ attempts: 10, locked: true });
     const afterLock = await submitDeliveryForm(other, { code: delivery.code, passphrase: customer.passphrase, kit: state.kit });
     expect(afterLock.status, "the right code after the lock").toBe(423);
-    await expect(other.getByText("This delivery code is locked")).toBeVisible();
+    await expect(other.getByText("This delivery code was locked after too many wrong codes and no longer works.")).toBeVisible();
     await other.goto(delivery.link);
     await expect(other.getByRole("heading", { level: 1 })).toHaveText(NOT_AVAILABLE);
 

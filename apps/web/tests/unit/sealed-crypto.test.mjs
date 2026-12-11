@@ -6,6 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createPublicKey } from "node:crypto";
+import fs from "node:fs";
 import {
   KDF_ITERATIONS,
   REPORT_CSP,
@@ -97,6 +98,15 @@ test("a wrong passphrase is refused with the sentence the page shows", async () 
   assert.equal(await passphraseOpensKey(browserKey, `${PASSPHRASE}!`), false);
   assert.equal(await passphraseOpensKey(browserKey, PASSPHRASE), true);
   await assert.rejects(mirror.openDelivery(sealed, "not the passphrase", { key: browserKey }), /Wrong passphrase/);
+});
+
+test("everything that can go wrong is told in the visitor's language", () => {
+  const lib = (name) => fs.readFileSync(new URL(`../../src/app/delivery/_lib/${name}`, import.meta.url), "utf8");
+  const thrown = new Set([...lib("report-crypto.ts").matchAll(/new ReportCryptoError\("[^"]+", "([^"]+)"\)/g)].map((match) => match[1]));
+  const translated = new Map([...lib("crypto-text.ts").matchAll(/^ {2}"([^"]+)": "([^"]+)",$/gm)].map((match) => [match[1], match[2]]));
+  const texts = JSON.parse(fs.readFileSync(new URL("../../messages/en.json", import.meta.url), "utf8")).delivery.unlock.crypto;
+  assert.ok(thrown.size > 5);
+  for (const message of thrown) assert.equal(texts[translated.get(message)], message);
 });
 
 test("a download that differs from the stored hash is refused before anything is decrypted", async () => {

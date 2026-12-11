@@ -101,6 +101,9 @@ test("a delivery link that cannot be used says why, in its own words, and tells 
       if (other !== state) assert.ok(!page.text.includes(words), `${label} does not also say: ${words}`);
     }
     assert.ok(!page.html.includes("48-hour delivery code"), `${label}: no form to type a code into`);
+    // A tab that was still open sends the code all the same: the answer names the same case.
+    const late = await new Client().fetch(`/api/delivery/${token}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: "WRNG-CODE-0001" }) });
+    assert.equal((await late.json()).reason, state, `${label}: the answer to a code`);
     assert.ok(!page.text.includes("The code may have expired, reached its download limit or been locked"), `${label}: not the old catch-all text`);
     if (report) {
       // What a stranger with the link must not learn here: the tested site, the run, the owner.

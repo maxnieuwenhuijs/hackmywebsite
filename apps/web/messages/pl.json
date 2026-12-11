@@ -126,7 +126,11 @@
     "pricing": "Cennik",
     "signIn": "Zaloguj się",
     "start": "Zacznij",
-    "intel": "Zagrożenia"
+    "intel": "Zagrożenia",
+    "menu": "Menu"
+  },
+  "notFound": {
+    "title": "Nie znaleziono tej strony."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "Po dodaniu do kolejki strona testu pokaże Twoją pozycję i szacowany start.",
       "reportLanguage": "Język raportu",
       "authorizationNote": "Przy każdym teście przechowujemy zapis tego upoważnienia: kto je udzielił, kiedy oraz dla jakiej domeny i pakietu.",
+      "statement": {
+        "standard": "Wybrana domena należy do mnie lub mam upoważnienie do działania w imieniu jej właściciela. Upoważniam hackmywebsite.ai do przeprowadzenia tego testu bezpieczeństwa na tej domenie i jej hoście www, w wybranym przeze mnie pakiecie. Rozumiem, że ruch testowy pochodzi z adresów skanera, które publikuje hackmywebsite.ai, oraz że cena pakietu zostaje zablokowana, gdy test trafia do kolejki: ukończony test kosztuje tę cenę, a test, który kończy się wcześniej z wynikiem częściowym lub który anuluję w trakcie, kosztuje wykonaną pracę, najwyżej tę cenę. Zamawiam ten test w ramach działalności gospodarczej lub zawodowej, a nie jako konsument. Potwierdzam zapoznanie się z wersją 1.0 następujących dokumentów Nerd B.V., firmy stojącej za hackmywebsite.ai, i akceptuję je: Ogólne warunki, Upoważnienie do testów i zasady testu, Zasady dopuszczalnego użytkowania oraz Umowa powierzenia przetwarzania danych. Rozumiem, że test bezpieczeństwa może zakłócić działanie strony, że te dokumenty ograniczają odpowiedzialność Nerd B.V. i że zwalniam Nerd B.V. z odpowiedzialności z tytułu roszczeń osób trzecich dotyczących tego testu.",
+        "deep": "W przypadku tego testu Deep wyraźnie zgadzam się na testy zmieniające dane. Agenci mogą tworzyć na testowanej stronie własne obiekty testowe, mogą zmieniać tylko te obiekty i po zakończeniu muszą cofnąć zmiany."
+      },
+      "documents": {
+        "terms": "Ogólne warunki",
+        "testing-authorisation": "Upoważnienie do testów i zasady testu",
+        "acceptable-use": "Zasady dopuszczalnego użytkowania",
+        "data-processing": "Umowa powierzenia przetwarzania danych"
+      },
       "fromBalance": "Rozpocznij za {price} z salda",
       "pay": "Zapłać {price} i rozpocznij",
       "noPayments": "Płatności są teraz niedostępne. Pakiet pokryty przez saldo nadal może wystartować.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Pakiet",
-        "mode": "Tryb {mode}",
         "price": "Cena",
         "free": "Bezpłatnie",
         "priceRetest": "bez blokady środków",
@@ -1134,6 +1147,11 @@
       "updates": "Aktualizuje się co kilka sekund, gdy test jest otwarty.",
       "read": "Czytaj notatki",
       "error": "Nie udało się odświeżyć kanału na żywo. Spróbuje ponownie sam.",
+      "scanner": {
+        "error": "Skaner zgłosił błąd: {message}",
+        "budget": "Budżet został wykorzystany. Skaner kończy testowanie i pisze raport z tego, co już zaobserwował.",
+        "stalled": "Skan się zawiesił. Zablokowany krok został zatrzymany."
+      },
       "roles": {
         "mapper": "Mapowanie powierzchni",
         "authz": "Kontrola dostępu",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Wpisz hasło do raportu.",
       "couldNotOpenLink": "Nie udało się otworzyć tego linku dostarczenia.",
       "codeNotUsed": "{message} Twój kod nie został użyty.",
+      "contactSupport": "Skontaktuj się z pomocą techniczną i podaj testowaną stronę: {host}.",
       "printTitle": "Kopia raportu do druku",
       "printBlocked": "Ta przeglądarka zablokowała drukowanie ze strony. Pobierz plik HTML i wydrukuj go.",
       "decryptedFor": "Raport odszyfrowany dla {host}",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Wstrzyknięcie do bazy danych",
+    "xss": "Wstrzyknięcie skryptu",
+    "command": "Wykonywanie poleceń",
+    "ssrf": "Żądania po stronie serwera",
+    "xxe": "Wstrzyknięcie XML",
+    "ssti": "Wstrzyknięcie szablonu",
+    "deserialization": "Niebezpieczna deserializacja",
+    "prompt": "Wstrzyknięcie promptu AI",
+    "idor": "Dane innych osób",
+    "privilege": "Dostęp administratora",
+    "authBypass": "Logowanie niepotrzebne",
+    "bypass": "Obejście ograniczeń",
+    "rateLimit": "Brak limitu prób",
+    "passwords": "Hasła",
+    "session": "Sesje",
+    "enumAccounts": "Ujawnia konta",
+    "resetFlaw": "Resetowanie hasła",
+    "mfa": "Logowanie dwuskładnikowe",
+    "csrf": "Żądania z innych witryn",
+    "redirect": "Otwarte przekierowanie",
+    "clickjacking": "Clickjacking",
+    "cors": "Dostęp z innych witryn",
+    "traversal": "Dostęp do plików",
+    "exposedFiles": "Odsłonięte pliki",
+    "secrets": "Sekrety i klucze",
+    "personalData": "Dane osobowe",
+    "disclosure": "Wyciek informacji",
+    "enumFiles": "Ujawnia pliki",
+    "hiddenPaths": "Ukryte ścieżki",
+    "debug": "Szczegóły błędów",
+    "health": "Strona stanu",
+    "fingerprint": "Szczegóły serwera",
+    "audit": "Brak dziennika zdarzeń",
+    "headers": "Nagłówki bezpieczeństwa",
+    "tls": "Szyfrowanie transmisji",
+    "outdated": "Nieaktualne oprogramowanie",
+    "config": "Błędna konfiguracja",
+    "api": "Odsłonięte API",
+    "cloud": "Pamięć w chmurze",
+    "subdomain": "Domeny i DNS",
+    "email": "E-mail",
+    "cache": "Pamięć podręczna",
+    "upload": "Przesyłanie plików",
+    "logic": "Płatności i logika",
+    "integrity": "Integralność danych",
+    "race": "Sytuacja wyścigu",
+    "dos": "Dostępność",
+    "other": "Ustalenie dotyczące bezpieczeństwa"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai przeprowadza testy bezpieczeństwa wyłącznie dla właścicieli, którzy udowodnili kontrolę nad swoją stroną. Dowody i treść raportów nigdy nie są wysyłane mailem.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "test"
   },
+  "checkout": {
+    "testDescription": "Pakiet {package} od hackmywebsite.ai dla {host}: jeden test w stałej cenie. Rozpoczyna się, gdy tylko płatność zostanie potwierdzona.",
+    "balanceName": "Saldo konta hackmywebsite.ai",
+    "balanceDescription": "Przedpłacone saldo na testy bezpieczeństwa. Niewykorzystane środki wygasają 42 dni po tym doładowaniu.",
+    "invoiceTest": "Test bezpieczeństwa w hackmywebsite.ai ({test}).",
+    "invoiceBalance": "Przedpłacone saldo na testy bezpieczeństwa w hackmywebsite.ai.",
+    "reference": "Numer referencyjny płatności"
+  },
   "tax": {
     "vat": "{subtotal} plus {tax} VAT",
     "reverseCharge": "{subtotal}, odwrotne obciążenie VAT",
@@ -2439,6 +2516,62 @@
     "ransomware": "Używana w kampaniach ransomware",
     "kevBadge": "Aktywnie wykorzystywana",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# konto} few {# konta} many {# kont} other {# konta}}"
+    "affected": "{count, plural, one {# konto} few {# konta} many {# kont} other {# konta}}",
+    "dataClasses": {
+      "email-addresses": "Adresy e-mail",
+      "names": "Imiona i nazwiska",
+      "phone-numbers": "Numery telefonów",
+      "physical-addresses": "Adresy",
+      "passwords": "Hasła",
+      "usernames": "Nazwy użytkowników",
+      "dates-of-birth": "Daty urodzenia",
+      "genders": "Płeć",
+      "ip-addresses": "Adresy IP",
+      "geographic-locations": "Lokalizacje",
+      "purchases": "Zakupy",
+      "social-media-profiles": "Profile społecznościowe",
+      "job-titles": "Stanowiska",
+      "employers": "Pracodawcy",
+      "private-messages": "Prywatne wiadomości",
+      "partial-credit-card-data": "Częściowe dane kart",
+      "bank-account-numbers": "Numery kont bankowych",
+      "government-issued-ids": "Dokumenty tożsamości",
+      "social-security-numbers": "Numery ubezpieczenia społecznego",
+      "passport-numbers": "Numery paszportów",
+      "drivers-licenses": "Prawa jazdy",
+      "support-tickets": "Zgłoszenia do pomocy",
+      "device-information": "Dane urządzeń",
+      "nationalities": "Narodowości",
+      "health-insurance-information": "Dane ubezpieczenia zdrowotnego",
+      "personal-health-data": "Dane o zdrowiu",
+      "display-names": "Nazwy wyświetlane",
+      "payment-histories": "Historia płatności",
+      "forum-posts": "Posty na forum",
+      "loyalty-program-details": "Dane programów lojalnościowych",
+      "customer-feedback": "Opinie klientów",
+      "survey-results": "Wyniki ankiet",
+      "appointments": "Terminy wizyt",
+      "academic-records": "Wyniki w nauce",
+      "castes": "Kasty",
+      "bank-card-numbers": "Numery kart bankowych",
+      "places-of-birth": "Miejsca urodzenia",
+      "marital-statuses": "Stan cywilny",
+      "salutations": "Zwroty grzecznościowe",
+      "profile-photos": "Zdjęcia profilowe",
+      "website-activity": "Aktywność w witrynie",
+      "ages": "Wiek",
+      "spoken-languages": "Znane języki",
+      "photos": "Zdjęcia",
+      "bios": "Biogramy",
+      "credit-cards": "Karty kredytowe",
+      "income-levels": "Poziom dochodów",
+      "ethnicities": "Pochodzenie etniczne",
+      "vehicle-details": "Dane pojazdów",
+      "email-messages": "Wiadomości e-mail",
+      "nicknames": "Pseudonimy",
+      "auth-tokens": "Tokeny logowania",
+      "browser-user-agent-details": "Dane przeglądarki",
+      "education-levels": "Wykształcenie"
+    }
   }
 }

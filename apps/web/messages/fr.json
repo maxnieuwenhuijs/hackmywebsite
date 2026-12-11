@@ -126,7 +126,11 @@
     "pricing": "Tarifs",
     "signIn": "Se connecter",
     "start": "Commencer",
-    "intel": "Menaces"
+    "intel": "Menaces",
+    "menu": "Menu"
+  },
+  "notFound": {
+    "title": "Cette page est introuvable."
   },
   "portal": {
     "shell": {
@@ -432,7 +436,7 @@
         "topup": "Le rechargement est facultatif : ajoutez du crédit à partir de {min} HT, et les tests démarrent dessus. Chaque rechargement est utilisable pendant 42 jours. Ce qu’il en reste ensuite expire."
       },
       "lotSource": {
-        "stripe": "Stripe",
+        "stripe": "Paiement par carte",
         "dev": "Dev",
         "mock": "Simulation",
         "clean_credit": "Crédit résultat sans faille",
@@ -864,6 +868,16 @@
       "afterQueue": "Une fois en file, la page du test affiche votre position et un démarrage estimé.",
       "reportLanguage": "Langue du rapport",
       "authorizationNote": "Nous conservons une trace de cette autorisation avec chaque test : qui l’a donnée, quand, et pour quel domaine et quelle formule.",
+      "statement": {
+        "standard": "Le domaine sélectionné m’appartient ou j’ai le pouvoir d’agir au nom de son propriétaire. J’autorise hackmywebsite.ai à effectuer cette évaluation de sécurité sur ce domaine et son hôte www, dans la formule que j’ai choisie. Je comprends que le trafic du test provient des adresses de scanner que hackmywebsite.ai publie et que le prix de la formule est réservé dès que l’évaluation est mise en file : une évaluation terminée coûte ce prix, et une évaluation qui s’arrête plus tôt avec un résultat partiel, ou que j’annule pendant qu’elle est en cours, coûte le travail effectué, dans la limite de ce prix. Je commande cette évaluation pour une entreprise ou une profession, et non en tant que consommateur. J’ai lu et j’accepte la version 1.0 de ces documents de Nerd B.V., la société derrière hackmywebsite.ai : Conditions générales, Autorisation de test et règles d’engagement, Règles d’utilisation acceptable et Accord de traitement des données. Je comprends qu’un test de sécurité peut perturber un site web, que ces documents limitent la responsabilité de Nerd B.V. et que je garantis Nerd B.V. contre les réclamations de tiers concernant cette évaluation.",
+        "deep": "Pour cette évaluation Deep, je consens expressément à des tests qui modifient des données. Les agents peuvent créer leurs propres objets de test sur la cible, ne peuvent modifier que ces objets et doivent annuler ces modifications quand ils ont terminé."
+      },
+      "documents": {
+        "terms": "Conditions générales",
+        "testing-authorisation": "Autorisation de test et règles d’engagement",
+        "acceptable-use": "Règles d’utilisation acceptable",
+        "data-processing": "Accord de traitement des données"
+      },
       "fromBalance": "Démarrer avec {price} de votre solde",
       "pay": "Payer {price} et démarrer",
       "noPayments": "Les paiements ne sont pas disponibles pour le moment. Une formule couverte par votre solde peut quand même démarrer.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Formule",
-        "mode": "Mode {mode}",
         "price": "Prix",
         "free": "Gratuit",
         "priceRetest": "aucune réservation",
@@ -1134,6 +1147,11 @@
       "updates": "Mise à jour toutes les quelques secondes tant que le test est ouvert.",
       "read": "Lire les notes",
       "error": "Le flux en direct n’a pas pu être actualisé. Il réessaie de lui-même.",
+      "scanner": {
+        "error": "Le scanner a signalé une erreur : {message}",
+        "budget": "Budget atteint. Le scanner arrête les tests et rédige son rapport à partir de ce qu’il a déjà observé.",
+        "stalled": "L’analyse s’est bloquée. L’étape bloquée a été arrêtée."
+      },
       "roles": {
         "mapper": "Cartographie de la surface",
         "authz": "Contrôle d’accès",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Saisissez votre phrase secrète de rapport.",
       "couldNotOpenLink": "Impossible d’ouvrir ce lien de remise.",
       "codeNotUsed": "{message} Votre code n’a pas été utilisé.",
+      "contactSupport": "Contactez le support en indiquant le site testé : {host}.",
       "printTitle": "Copie imprimable du rapport",
       "printBlocked": "Ce navigateur a bloqué l’impression depuis la page. Téléchargez le HTML et imprimez ce fichier.",
       "decryptedFor": "Rapport déchiffré pour {host}",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Injection dans la base de données",
+    "xss": "Injection de script",
+    "command": "Exécution de commandes",
+    "ssrf": "Requêtes côté serveur",
+    "xxe": "Injection XML",
+    "ssti": "Injection de modèle",
+    "deserialization": "Désérialisation non sécurisée",
+    "prompt": "Injection de prompt IA",
+    "idor": "Données d’autrui",
+    "privilege": "Accès administrateur",
+    "authBypass": "Aucune connexion requise",
+    "bypass": "Contournement de restriction",
+    "rateLimit": "Tentatives illimitées",
+    "passwords": "Mots de passe",
+    "session": "Sessions",
+    "enumAccounts": "Révèle des comptes",
+    "resetFlaw": "Réinitialisation du mot de passe",
+    "mfa": "Connexion à deux facteurs",
+    "csrf": "Requêtes intersites",
+    "redirect": "Redirection ouverte",
+    "clickjacking": "Détournement de clic",
+    "cors": "Accès depuis d’autres sites",
+    "traversal": "Accès aux fichiers",
+    "exposedFiles": "Fichiers exposés",
+    "secrets": "Secrets et clés",
+    "personalData": "Données personnelles",
+    "disclosure": "Fuite d’informations",
+    "enumFiles": "Révèle des fichiers",
+    "hiddenPaths": "Chemins cachés",
+    "debug": "Détails d’erreur",
+    "health": "Page d’état",
+    "fingerprint": "Détails du serveur",
+    "audit": "Aucun journal d’audit",
+    "headers": "En-têtes de sécurité",
+    "tls": "Chiffrement en transit",
+    "outdated": "Logiciel obsolète",
+    "config": "Mauvaise configuration",
+    "api": "API exposée",
+    "cloud": "Stockage cloud",
+    "subdomain": "Domaines et DNS",
+    "email": "E-mail",
+    "cache": "Mise en cache",
+    "upload": "Envoi de fichiers",
+    "logic": "Paiements et logique",
+    "integrity": "Intégrité des données",
+    "race": "Situation de concurrence",
+    "dos": "Disponibilité",
+    "other": "Constat de sécurité"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai réalise des évaluations de sécurité uniquement pour les propriétaires qui ont prouvé contrôler leur site. Les preuves et le contenu des rapports ne sont jamais envoyés par e-mail.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "test"
   },
+  "checkout": {
+    "testDescription": "La formule {package} de hackmywebsite.ai pour {host} : un test à prix fixe. Il démarre dès que le paiement est confirmé.",
+    "balanceName": "Solde du compte hackmywebsite.ai",
+    "balanceDescription": "Solde prépayé pour des évaluations de sécurité. Le crédit non utilisé expire 42 jours après ce rechargement.",
+    "invoiceTest": "Test de sécurité sur hackmywebsite.ai : {test}.",
+    "invoiceBalance": "Solde prépayé pour des évaluations de sécurité sur hackmywebsite.ai.",
+    "reference": "Référence de paiement"
+  },
   "tax": {
     "vat": "{subtotal} plus {tax} de TVA",
     "reverseCharge": "{subtotal}, autoliquidation de la TVA",
@@ -2439,6 +2516,62 @@
     "ransomware": "Utilisée dans des campagnes de rançongiciels",
     "kevBadge": "Activement exploitée",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# compte} other {# comptes}}"
+    "affected": "{count, plural, one {# compte} other {# comptes}}",
+    "dataClasses": {
+      "email-addresses": "Adresses e-mail",
+      "names": "Noms",
+      "phone-numbers": "Numéros de téléphone",
+      "physical-addresses": "Adresses postales",
+      "passwords": "Mots de passe",
+      "usernames": "Noms d’utilisateur",
+      "dates-of-birth": "Dates de naissance",
+      "genders": "Genre",
+      "ip-addresses": "Adresses IP",
+      "geographic-locations": "Localisations",
+      "purchases": "Achats",
+      "social-media-profiles": "Profils de réseaux sociaux",
+      "job-titles": "Intitulés de poste",
+      "employers": "Employeurs",
+      "private-messages": "Messages privés",
+      "partial-credit-card-data": "Données partielles de carte bancaire",
+      "bank-account-numbers": "Numéros de compte bancaire",
+      "government-issued-ids": "Pièces d’identité officielles",
+      "social-security-numbers": "Numéros de sécurité sociale",
+      "passport-numbers": "Numéros de passeport",
+      "drivers-licenses": "Permis de conduire",
+      "support-tickets": "Tickets d’assistance",
+      "device-information": "Données de l’appareil",
+      "nationalities": "Nationalités",
+      "health-insurance-information": "Données d’assurance maladie",
+      "personal-health-data": "Données de santé",
+      "display-names": "Noms affichés",
+      "payment-histories": "Historiques de paiement",
+      "forum-posts": "Messages de forum",
+      "loyalty-program-details": "Données de programme de fidélité",
+      "customer-feedback": "Avis de clients",
+      "survey-results": "Résultats d’enquêtes",
+      "appointments": "Rendez-vous",
+      "academic-records": "Dossiers scolaires",
+      "castes": "Castes",
+      "bank-card-numbers": "Numéros de carte bancaire",
+      "places-of-birth": "Lieux de naissance",
+      "marital-statuses": "Situation familiale",
+      "salutations": "Civilités",
+      "profile-photos": "Photos de profil",
+      "website-activity": "Activité sur le site",
+      "ages": "Âges",
+      "spoken-languages": "Langues parlées",
+      "photos": "Photos",
+      "bios": "Biographies",
+      "credit-cards": "Cartes de crédit",
+      "income-levels": "Niveaux de revenu",
+      "ethnicities": "Origines ethniques",
+      "vehicle-details": "Données de véhicules",
+      "email-messages": "E-mails",
+      "nicknames": "Surnoms",
+      "auth-tokens": "Jetons de connexion",
+      "browser-user-agent-details": "Données du navigateur",
+      "education-levels": "Niveaux d’études"
+    }
   }
 }

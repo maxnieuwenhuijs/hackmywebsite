@@ -3,6 +3,9 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import { LOCALES } from "../../src/i18n/config.ts";
+import { createTranslator } from "../../src/i18n/core.ts";
 import {
   TOPUP_KIND,
   buildCheckoutParams,
@@ -19,6 +22,9 @@ import {
 import { parseStripeForm, signStripePayload, stripeEvent } from "../support/fake-stripe.mjs";
 
 const payment = { id: "pay_1", userId: "user_1", amountCents: 5000, status: "PENDING" };
+const texts = Object.fromEntries(LOCALES.map((locale) => [locale, JSON.parse(fs.readFileSync(new URL(`../../messages/${locale}.json`, import.meta.url), "utf8"))]));
+/** The language of a checkout, as stripe-payments.ts passes it. */
+const speaking = (locale) => ({ locale, t: createTranslator(locale, texts[locale], texts.en, "checkout") });
 const paid = (overrides = {}) => ({
   id: "cs_test_1",
   payment_status: "paid",
@@ -71,7 +77,7 @@ test("the return address is read at run time and has no trailing slash", () => {
 });
 
 test("what we ask Checkout for: our payment, cards only, euros, the amount in cents", () => {
-  const params = buildCheckoutParams({ paymentId: "pay_1", userId: "user_1", cents: 25_050, appUrl: "https://app.example.com/", customerId: "cus_1" });
+  const params = buildCheckoutParams({ ...speaking("en"), paymentId: "pay_1", userId: "user_1", cents: 25_050, appUrl: "https://app.example.com/", customerId: "cus_1" });
   assert.equal(params.mode, "payment");
   assert.deepEqual(params.allowed_payment_method_types, ["card"], "a card payment is final when Checkout completes");
   assert.deepEqual(params.adaptive_pricing, { enabled: false }, "always charged in euros");
@@ -91,7 +97,7 @@ test("what we ask Checkout for: our payment, cards only, euros, the amount in ce
 
 test("the checkout of one test: exactly its price in euros, one line that names the test, back to the order", () => {
   const order = { orderId: "ord_1", label: "Pentest of example.com", packageName: "Pentest", host: "example.com" };
-  const params = buildCheckoutParams({ paymentId: "pay_1", userId: "user_1", cents: 99_000, appUrl: "https://app.example.com/", customerId: "cus_1", test: order });
+  const params = buildCheckoutParams({ ...speaking("en"), paymentId: "pay_1", userId: "user_1", cents: 99_000, appUrl: "https://app.example.com/", customerId: "cus_1", test: order });
   assert.deepEqual(
     params.line_items.map((item) => [item.quantity, item.price_data.currency, item.price_data.unit_amount, item.price_data.tax_behavior, item.price_data.product_data.name]),
     [[1, "eur", 99_000, "exclusive", "Pentest of example.com"]],
@@ -108,13 +114,32 @@ test("the checkout of one test: exactly its price in euros, one line that names 
 });
 
 test("nothing internal reaches the Checkout page, the receipt or the invoice", () => {
-  const text = JSON.stringify(buildCheckoutParams({ paymentId: "p", userId: "u", cents: 5000, appUrl: "http://x", customerId: "cus_1" }));
+  const text = JSON.stringify(buildCheckoutParams({ ...speaking("en"), paymentId: "p", userId: "u", cents: 5000, appUrl: "http://x", customerId: "cus_1" }));
   assert.doesNotMatch(text, /12\.5|markup|internal|cost/i);
   assert.match(text, /expires 42 days after this top-up/);
 });
 
+test("the payment page and the invoice are in the customer's language", () => {
+  const order = { orderId: "ord_1", label: "Pentest van example.com", packageName: "Pentest", host: "example.com" };
+  const params = buildCheckoutParams({ ...speaking("nl"), paymentId: "pay_1", userId: "user_1", cents: 99_000, appUrl: "https://app.example.com", customerId: "cus_1", test: order });
+  assert.equal(params.locale, "nl");
+  assert.equal(params.line_items[0].price_data.product_data.name, "Pentest van example.com");
+  assert.equal(params.line_items[0].price_data.product_data.description, "Het pakket Pentest van hackmywebsite.ai voor example.com: één test voor een vaste prijs. De test start zodra de betaling is bevestigd.");
+  assert.equal(params.invoice_creation.invoice_data.description, "Beveiligingstest via hackmywebsite.ai: Pentest van example.com.");
+
+  for (const locale of LOCALES) {
+    const own = buildCheckoutParams({ ...speaking(locale), paymentId: "pay_1", userId: "user_1", cents: 5_000, appUrl: "https://app.example.com", customerId: "cus_1" });
+    // Stripe has no payment page in these three, and refuses a language it does not know.
+    assert.equal(own.locale, ["uk", "hi", "ar"].includes(locale) ? "auto" : locale);
+    assert.match(own.line_items[0].price_data.product_data.description, /42/, `${locale}: when the credit expires`);
+    const [field] = own.invoice_creation.invoice_data.custom_fields;
+    assert.ok(field.name.length <= 40, `${locale}: Stripe takes 40 characters`);
+    if (locale !== "en") assert.notEqual(field.name, "Payment reference", locale);
+  }
+});
+
 test("VAT and the invoice are Stripe's (S3f): the account's customer, tax on top, VAT numbers, an invoice of the payment", () => {
-  const params = buildCheckoutParams({ paymentId: "pay_1", userId: "user_1", cents: 10_000, appUrl: "https://app.example.com", customerId: "cus_1" });
+  const params = buildCheckoutParams({ ...speaking("en"), paymentId: "pay_1", userId: "user_1", cents: 10_000, appUrl: "https://app.example.com", customerId: "cus_1" });
   const reference = { kind: TOPUP_KIND, paymentId: "pay_1", userId: "user_1", topupCents: "10000" };
   assert.equal(params.customer, "cus_1", "one Stripe Customer per account, reused");
   assert.equal("customer_email" in params, false, "Stripe refuses customer_email next to customer");

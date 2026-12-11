@@ -126,7 +126,11 @@
     "pricing": "Prijzen",
     "signIn": "Inloggen",
     "start": "Starten",
-    "intel": "Dreigingsinformatie"
+    "intel": "Dreigingsinformatie",
+    "menu": "Menu"
+  },
+  "notFound": {
+    "title": "Deze pagina is niet gevonden."
   },
   "portal": {
     "shell": {
@@ -432,7 +436,7 @@
         "topup": "Opwaarderen is optioneel: voeg tegoed toe vanaf {min}, exclusief btw, en tests starten daaruit. Elke opwaardering is 42 dagen bruikbaar. Wat er daarna van over is, vervalt."
       },
       "lotSource": {
-        "stripe": "Stripe",
+        "stripe": "Kaartbetaling",
         "dev": "Dev",
         "mock": "Test",
         "clean_credit": "Tegoed bij schoon resultaat",
@@ -864,6 +868,16 @@
       "afterQueue": "Nadat je de test in de wachtrij hebt gezet, toont de testpagina je plek en een verwachte start.",
       "reportLanguage": "Taal van het rapport",
       "authorizationNote": "Bij elke test bewaren we een registratie van deze machtiging: wie hem gaf, wanneer, en voor welk domein en pakket.",
+      "statement": {
+        "standard": "Ik ben eigenaar van het gekozen domein of ik ben gemachtigd om namens de eigenaar te handelen. Ik machtig hackmywebsite.ai om deze beveiligingstest uit te voeren op dat domein en de bijbehorende www-host, met het pakket dat ik heb gekozen. Ik begrijp dat het testverkeer komt van de scanneradressen die hackmywebsite.ai publiceert, en dat de prijs van het pakket wordt gereserveerd zodra de test in de wachtrij staat: een voltooide test kost die prijs, en een test die eerder eindigt met een gedeeltelijk resultaat of die ik stop terwijl hij loopt, kost het gedane werk, tot maximaal die prijs. Ik bestel deze test voor een bedrijf of beroep, niet als consument. Ik heb versie 1.0 van deze documenten van Nerd B.V., het bedrijf achter hackmywebsite.ai, gelezen en ga ermee akkoord: Algemene voorwaarden, Testmachtiging en spelregels, Gebruiksregels en Verwerkersovereenkomst. Ik begrijp dat een beveiligingstest een website kan verstoren, dat deze documenten de aansprakelijkheid van Nerd B.V. beperken, en dat ik Nerd B.V. vrijwaar tegen aanspraken van derden over deze test.",
+        "deep": "Voor deze Deep-test geef ik uitdrukkelijk toestemming voor tests die gegevens wijzigen. De agents mogen op het doel hun eigen testobjecten aanmaken, mogen alleen die objecten wijzigen en moeten de wijzigingen terugdraaien als ze klaar zijn."
+      },
+      "documents": {
+        "terms": "Algemene voorwaarden",
+        "testing-authorisation": "Testmachtiging en spelregels",
+        "acceptable-use": "Gebruiksregels",
+        "data-processing": "Verwerkersovereenkomst"
+      },
       "fromBalance": "Start met {price} van je saldo",
       "pay": "Betaal {price} en start",
       "noPayments": "Betalen is op dit moment niet mogelijk. Een pakket dat je saldo dekt, kan wel starten.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Pakket",
-        "mode": "Modus {mode}",
         "price": "Prijs",
         "free": "Gratis",
         "priceRetest": "niets gereserveerd",
@@ -1134,6 +1147,11 @@
       "updates": "Wordt elke paar seconden bijgewerkt zolang de test openstaat.",
       "read": "Notities lezen",
       "error": "De live feed kon niet worden ververst. Hij probeert het vanzelf opnieuw.",
+      "scanner": {
+        "error": "De scanner meldde een fout: {message}",
+        "budget": "Budget bereikt. De scanner stopt met testen en schrijft het rapport met wat hij al heeft gezien.",
+        "stalled": "De scan liep vast. De vastgelopen stap is gestopt."
+      },
       "roles": {
         "mapper": "Aanvalsoppervlak in kaart",
         "authz": "Toegangscontrole",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Vul je rapportwachtwoordzin in.",
       "couldNotOpenLink": "Deze leveringslink kon niet worden geopend.",
       "codeNotUsed": "{message} Je code is niet gebruikt.",
+      "contactSupport": "Neem contact op met support en noem de geteste site: {host}.",
       "printTitle": "Afdrukversie van het rapport",
       "printBlocked": "Deze browser blokkeerde afdrukken vanaf de pagina. Download de HTML en druk dat bestand af.",
       "decryptedFor": "Rapport ontsleuteld voor {host}",
@@ -1966,8 +1985,59 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Database-injectie",
+    "xss": "Script-injectie",
+    "command": "Uitvoeren van commando's",
+    "ssrf": "Verzoeken vanaf de server",
+    "xxe": "XML-injectie",
+    "ssti": "Template-injectie",
+    "deserialization": "Onveilige deserialisatie",
+    "prompt": "AI-promptinjectie",
+    "idor": "Gegevens van anderen",
+    "privilege": "Beheerderstoegang",
+    "authBypass": "Geen inlog nodig",
+    "bypass": "Omzeilen van een beperking",
+    "rateLimit": "Geen limiet op pogingen",
+    "passwords": "Wachtwoorden",
+    "session": "Sessies",
+    "enumAccounts": "Verraadt accounts",
+    "resetFlaw": "Wachtwoordherstel",
+    "mfa": "Inloggen in twee stappen",
+    "csrf": "Verzoeken vanaf andere sites",
+    "redirect": "Open doorverwijzing",
+    "clickjacking": "Clickjacking",
+    "cors": "Toegang vanaf andere sites",
+    "traversal": "Toegang tot bestanden",
+    "exposedFiles": "Openbare bestanden",
+    "secrets": "Geheimen en sleutels",
+    "personalData": "Persoonsgegevens",
+    "disclosure": "Informatielek",
+    "enumFiles": "Verraadt bestanden",
+    "hiddenPaths": "Verborgen paden",
+    "debug": "Foutdetails",
+    "health": "Statuspagina",
+    "fingerprint": "Servergegevens",
+    "audit": "Geen logboek",
+    "headers": "Beveiligingsheaders",
+    "tls": "Versleutelde verbinding",
+    "outdated": "Verouderde software",
+    "config": "Verkeerde instelling",
+    "api": "Openbare API",
+    "cloud": "Cloudopslag",
+    "subdomain": "Domeinen en DNS",
+    "email": "E-mail",
+    "cache": "Caching",
+    "upload": "Bestanden uploaden",
+    "logic": "Betalingen en logica",
+    "integrity": "Juistheid van gegevens",
+    "race": "Race condition",
+    "dos": "Beschikbaarheid",
+    "other": "Beveiligingsbevinding"
+  },
   "guides": {
     "eyebrow": "Gidsen",
+    "breadcrumb": "Kruimelpad",
     "metaTitle": "Websitebeveiliging testen: gidsen en toepassingen",
     "metaDescription": "Handleidingen, heldere uitleg en toepassingen voor het testen van je eigen website: hoe je begint, wat een test vindt en wat het je als eigenaar oplevert.",
     "title": "Gidsen voor site-eigenaren.",
@@ -3718,6 +3788,14 @@
     },
     "testFallback": "test"
   },
+  "checkout": {
+    "testDescription": "Het pakket {package} van hackmywebsite.ai voor {host}: één test voor een vaste prijs. De test start zodra de betaling is bevestigd.",
+    "balanceName": "Saldo van je hackmywebsite.ai-account",
+    "balanceDescription": "Vooruitbetaald saldo voor beveiligingstests. Ongebruikt tegoed vervalt 42 dagen na deze opwaardering.",
+    "invoiceTest": "Beveiligingstest via hackmywebsite.ai: {test}.",
+    "invoiceBalance": "Vooruitbetaald saldo voor beveiligingstests via hackmywebsite.ai.",
+    "reference": "Betalingskenmerk"
+  },
   "tax": {
     "vat": "{subtotal} plus {tax} btw",
     "reverseCharge": "{subtotal}, btw verlegd",
@@ -4455,6 +4533,7 @@
         "scanWindowValue": "{from} tot {until}",
         "userAgent": "User-agent van de scanner",
         "agreed": "Waarmee de klant akkoord ging (versie {version})",
+        "agreedEnglish": "Dezelfde verklaring in het Engels",
         "evidence": "Eigendomsbewijs",
         "frozen": "Vastgezet {at}. {printable} om het bij het antwoord te voegen, of {redacted}.",
         "printableLink": "Open het afdrukbare dossier",
@@ -4821,6 +4900,7 @@
         "statementVersion": "Versie van de verklaring",
         "statementHash": "Hash van de verklaring (SHA-256)",
         "statement": "Verklaring zoals geaccepteerd",
+        "statementEnglish": "Dezelfde verklaring in het Engels",
         "none": "Er is geen machtigingsdossier voor deze test. Een test zonder dossier gaat nooit naar een worker."
       },
       "proof": {
@@ -6754,6 +6834,62 @@
     "ransomware": "Misbruikt in ransomwarecampagnes",
     "kevBadge": "Actief misbruikt",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# account} other {# accounts}}"
+    "affected": "{count, plural, one {# account} other {# accounts}}",
+    "dataClasses": {
+      "email-addresses": "E-mailadressen",
+      "names": "Namen",
+      "phone-numbers": "Telefoonnummers",
+      "physical-addresses": "Adressen",
+      "passwords": "Wachtwoorden",
+      "usernames": "Gebruikersnamen",
+      "dates-of-birth": "Geboortedatums",
+      "genders": "Geslacht",
+      "ip-addresses": "IP-adressen",
+      "geographic-locations": "Locaties",
+      "purchases": "Aankopen",
+      "social-media-profiles": "Socialmediaprofielen",
+      "job-titles": "Functietitels",
+      "employers": "Werkgevers",
+      "private-messages": "Privéberichten",
+      "partial-credit-card-data": "Gedeeltelijke creditcardgegevens",
+      "bank-account-numbers": "Bankrekeningnummers",
+      "government-issued-ids": "Identiteitsbewijzen",
+      "social-security-numbers": "Socialezekerheidsnummers",
+      "passport-numbers": "Paspoortnummers",
+      "drivers-licenses": "Rijbewijzen",
+      "support-tickets": "Supporttickets",
+      "device-information": "Apparaatgegevens",
+      "nationalities": "Nationaliteiten",
+      "health-insurance-information": "Zorgverzekeringsgegevens",
+      "personal-health-data": "Gezondheidsgegevens",
+      "display-names": "Weergavenamen",
+      "payment-histories": "Betaalgeschiedenis",
+      "forum-posts": "Forumberichten",
+      "loyalty-program-details": "Klantenkaartgegevens",
+      "customer-feedback": "Klantfeedback",
+      "survey-results": "Enquêteresultaten",
+      "appointments": "Afspraken",
+      "academic-records": "Studieresultaten",
+      "castes": "Kasten",
+      "bank-card-numbers": "Bankpasnummers",
+      "places-of-birth": "Geboorteplaatsen",
+      "marital-statuses": "Burgerlijke staat",
+      "salutations": "Aanhef",
+      "profile-photos": "Profielfoto's",
+      "website-activity": "Websiteactiviteit",
+      "ages": "Leeftijden",
+      "spoken-languages": "Gesproken talen",
+      "photos": "Foto's",
+      "bios": "Biografieën",
+      "credit-cards": "Creditcards",
+      "income-levels": "Inkomensniveaus",
+      "ethnicities": "Etniciteit",
+      "vehicle-details": "Voertuiggegevens",
+      "email-messages": "E-mailberichten",
+      "nicknames": "Bijnamen",
+      "auth-tokens": "Inlogtokens",
+      "browser-user-agent-details": "Browsergegevens",
+      "education-levels": "Opleidingsniveaus"
+    }
   }
 }

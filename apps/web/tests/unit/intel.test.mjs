@@ -4,6 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { register } from "node:module";
 
 // The app's TypeScript files import each other without an extension. Node needs one.
@@ -21,6 +22,7 @@ register(
 );
 
 const {
+  dataClassKey,
   extractCves,
   stripHtml,
   recentBreaches,
@@ -298,6 +300,12 @@ test("a failed EPSS request leaves the map empty instead of throwing", async () 
   resetIntelCache();
   const scores = await getEpss(["CVE-2024-3400"], async () => answer({}, false, 429));
   assert.equal(scores.size, 0);
+});
+
+test("the kinds of leaked data have a text in the visitor's language", () => {
+  const texts = JSON.parse(fs.readFileSync(new URL("../../messages/en.json", import.meta.url), "utf8")).intel.dataClasses;
+  for (const [key, name] of Object.entries(texts)) assert.equal(dataClassKey(name), `dataClasses.${key}`, "the source's own name leads to its text");
+  assert.equal(dataClassKey("Driver's licenses"), "dataClasses.drivers-licenses");
 });
 
 test("getRecentBreaches parses the HIBP list and marks a failed source unavailable", async () => {

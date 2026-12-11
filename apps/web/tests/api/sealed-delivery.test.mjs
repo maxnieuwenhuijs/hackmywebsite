@@ -95,6 +95,7 @@ test("a code works exactly five times", async () => {
   const sixth = await unlock(client, report.token, report.code);
   assert.equal(sixth.status, 410);
   assert.equal(sixth.body.error, "This delivery code has reached its download limit");
+  assert.equal(sixth.body.reason, "used", "the page explains it in the visitor's language");
   assert.equal(sixth.body.ciphertext, undefined);
 
   const stored = await row(report.delivery.id);
@@ -130,6 +131,7 @@ test("wrong codes are counted, the tenth locks the code, and the owner is told i
     const answer = await unlock(visitor(), report.token, `WRNG-CODE-${String(attempt).padStart(4, "0")}`);
     assert.equal(answer.status, 401, `wrong code ${attempt}`);
     assert.equal(answer.body.error, "That delivery code is not correct");
+    assert.equal(answer.body.reason, "wrong");
     assert.equal((await row(report.delivery.id)).attempts, attempt);
   }
   const locked = await row(report.delivery.id);
@@ -139,6 +141,7 @@ test("wrong codes are counted, the tenth locks the code, and the owner is told i
   const right = await unlock(visitor(), report.token, report.code);
   assert.equal(right.status, 423);
   assert.equal(right.body.error, "This delivery code is locked");
+  assert.equal(right.body.reason, "locked");
   const more = await unlock(visitor(), report.token, "WRNG-CODE-9999");
   assert.equal(more.status, 423, "a locked code does not count further attempts");
   assert.equal((await row(report.delivery.id)).attempts, 10);
@@ -199,6 +202,7 @@ test("an expired code is refused and nothing is counted", async () => {
   const answer = await unlock(visitor(), report.token, report.code);
   assert.equal(answer.status, 410);
   assert.equal(answer.body.error, "This delivery code has expired");
+  assert.equal(answer.body.reason, "expired");
   const wrong = await unlock(visitor(), report.token, "WRNG-CODE-0001");
   assert.equal(wrong.status, 410, "an expired code does not even check the code");
   const stored = await row(report.delivery.id);
@@ -220,6 +224,7 @@ test("an unknown link and a malformed request are refused cleanly", async () => 
   const unknown = await unlock(visitor(), "not-a-real-token", report.code);
   assert.equal(unknown.status, 404);
   assert.equal(unknown.body.error, "This delivery link is not valid");
+  assert.equal(unknown.body.reason, "unknown");
 
   for (const body of ["null", "[]", '"code"', "{}", '{"code":""}', '{"code":5}', '{"code":null}', "not json"]) {
     const response = await visitor().fetch(`/api/delivery/${report.token}`, { method: "POST", headers: { "content-type": "application/json" }, body });
@@ -245,6 +250,7 @@ test("a damaged bundle is not delivered and does not use up the code", async () 
     const answer = await unlock(visitor(), report.token, report.code);
     assert.equal(answer.status, 410);
     assert.match(answer.body.error, /integrity check/);
+    assert.equal(answer.body.reason, "damaged");
     assert.match(answer.body.error, /Nothing was used up/);
     assert.ok(answer.body.error.endsWith(`Contact support and name the tested site, ${report.domain.hostname}.`), answer.body.error);
     assert.equal(answer.body.ciphertext, undefined);

@@ -126,7 +126,11 @@
     "pricing": "Kainos",
     "signIn": "Prisijungti",
     "start": "Pradėti",
-    "intel": "Grėsmės"
+    "intel": "Grėsmės",
+    "menu": "Meniu"
+  },
+  "notFound": {
+    "title": "Šis puslapis nerastas."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "Įtraukus į eilę, testo puslapyje rodoma jūsų vieta ir numatomas pradžios laikas.",
       "reportLanguage": "Ataskaitos kalba",
       "authorizationNote": "Su kiekvienu testu saugome šio leidimo įrašą: kas jį davė, kada ir kuriam domenui bei paketui.",
+      "statement": {
+        "standard": "Pasirinktas domenas priklauso man arba turiu įgaliojimą veikti jo savininko vardu. Įgalioju hackmywebsite.ai atlikti šį saugumo vertinimą tame domene ir jo www serveryje pagal mano pasirinktą paketą. Suprantu, kad testavimo srautas ateina iš skenerio adresų, kuriuos skelbia hackmywebsite.ai, ir kad paketo kaina rezervuojama, kai vertinimas įtraukiamas į eilę: užbaigtas vertinimas kainuoja tą kainą, o vertinimas, kuris baigiasi anksčiau su daliniu rezultatu arba kurį atšaukiu jam vykstant, kainuoja atliktą darbą, bet ne daugiau nei tą kainą. Šį vertinimą užsakau verslui ar profesijai, o ne kaip vartotojas. Perskaičiau ir priimu šių Nerd B.V., įmonės, kuriai priklauso hackmywebsite.ai, dokumentų 1.0 versiją: Bendrosios sąlygos, Testavimo įgaliojimas ir testavimo taisyklės, Priimtino naudojimo taisyklės ir Duomenų tvarkymo sutartis. Suprantu, kad saugumo testas gali sutrikdyti svetainės veikimą, kad šie dokumentai riboja Nerd B.V. atsakomybę ir kad atlyginsiu Nerd B.V. trečiųjų šalių reikalavimus dėl šio vertinimo.",
+        "deep": "Šiam Deep vertinimui aiškiai sutinku su testais, kurie keičia duomenis. Agentai gali taikinyje susikurti savo testinius objektus, gali keisti tik tuos objektus ir baigę privalo pakeitimus atšaukti."
+      },
+      "documents": {
+        "terms": "Bendrosios sąlygos",
+        "testing-authorisation": "Testavimo įgaliojimas ir testavimo taisyklės",
+        "acceptable-use": "Priimtino naudojimo taisyklės",
+        "data-processing": "Duomenų tvarkymo sutartis"
+      },
       "fromBalance": "Pradėti su {price} iš balanso",
       "pay": "Sumokėti {price} ir pradėti",
       "noPayments": "Mokėjimai šiuo metu negalimi. Paketą, kurį padengia jūsų balansas, vis tiek galima pradėti.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Paketas",
-        "mode": "Režimas: {mode}",
         "price": "Kaina",
         "free": "Nemokamai",
         "priceRetest": "nieko nerezervuota",
@@ -1134,6 +1147,11 @@
       "updates": "Atnaujinama kas kelias sekundes, kol testas vyksta.",
       "read": "Skaityti pastabas",
       "error": "Nepavyko atnaujinti tiesioginio srauto. Bandoma dar kartą automatiškai.",
+      "scanner": {
+        "error": "Skeneris pranešė apie klaidą: {message}",
+        "budget": "Biudžetas išnaudotas. Skeneris nustoja testuoti ir rašo ataskaitą iš to, ką jau pastebėjo.",
+        "stalled": "Skenavimas užstrigo. Užstrigęs žingsnis sustabdytas."
+      },
       "roles": {
         "mapper": "Paviršiaus žemėlapis",
         "authz": "Prieigos kontrolė",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Įveskite ataskaitos slaptafrazę.",
       "couldNotOpenLink": "Nepavyko atidaryti šios pristatymo nuorodos.",
       "codeNotUsed": "{message} Jūsų kodas nepanaudotas.",
+      "contactSupport": "Susisiekite su pagalbos tarnyba ir nurodykite testuotą svetainę: {host}.",
       "printTitle": "Ataskaitos spausdinimo kopija",
       "printBlocked": "Ši naršyklė užblokavo spausdinimą iš puslapio. Atsisiųskite HTML ir išspausdinkite tą failą.",
       "decryptedFor": "{host} ataskaita iššifruota",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Injekcija į duomenų bazę",
+    "xss": "Skripto injekcija",
+    "command": "Komandų vykdymas",
+    "ssrf": "Serverio siunčiamos užklausos",
+    "xxe": "XML injekcija",
+    "ssti": "Šablono injekcija",
+    "deserialization": "Nesaugus deserializavimas",
+    "prompt": "DI raginimo injekcija",
+    "idor": "Kitų žmonių duomenys",
+    "privilege": "Administratoriaus prieiga",
+    "authBypass": "Prisijungti nereikia",
+    "bypass": "Apribojimo apėjimas",
+    "rateLimit": "Neriboti bandymai",
+    "passwords": "Slaptažodžiai",
+    "session": "Sesijos",
+    "enumAccounts": "Atskleidžia paskyras",
+    "resetFlaw": "Slaptažodžio atkūrimas",
+    "mfa": "Dviejų veiksnių prisijungimas",
+    "csrf": "Tarpsvetainės užklausos",
+    "redirect": "Atviras peradresavimas",
+    "clickjacking": "Clickjacking",
+    "cors": "Prieiga iš kitų svetainių",
+    "traversal": "Prieiga prie failų",
+    "exposedFiles": "Viešai matomi failai",
+    "secrets": "Paslaptys ir raktai",
+    "personalData": "Asmens duomenys",
+    "disclosure": "Informacijos nutekėjimas",
+    "enumFiles": "Atskleidžia failus",
+    "hiddenPaths": "Paslėpti keliai",
+    "debug": "Klaidų informacija",
+    "health": "Būklės puslapis",
+    "fingerprint": "Serverio informacija",
+    "audit": "Nėra įvykių žurnalo",
+    "headers": "Saugumo antraštės",
+    "tls": "Šifruotas perdavimas",
+    "outdated": "Pasenusi programinė įranga",
+    "config": "Netinkama konfigūracija",
+    "api": "Viešai matoma API",
+    "cloud": "Debesies saugykla",
+    "subdomain": "Domenai ir DNS",
+    "email": "El. paštas",
+    "cache": "Podėlis",
+    "upload": "Failų įkėlimas",
+    "logic": "Mokėjimai ir logika",
+    "integrity": "Duomenų vientisumas",
+    "race": "Lenktynių būsena",
+    "dos": "Prieinamumas",
+    "other": "Saugumo radinys"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai atlieka saugumo vertinimus tik savininkams, įrodžiusiems, kad valdo savo svetainę. Įrodymai ir ataskaitos turinys niekada nesiunčiami el. paštu.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "testas"
   },
+  "checkout": {
+    "testDescription": "hackmywebsite.ai paketas {package} svetainei {host}: vienas testas už fiksuotą kainą. Jis prasideda, kai tik patvirtinamas mokėjimas.",
+    "balanceName": "hackmywebsite.ai paskyros balansas",
+    "balanceDescription": "Iš anksto apmokėtas balansas saugumo vertinimams. Nepanaudotas kreditas nustoja galioti praėjus 42 dienoms po šio papildymo.",
+    "invoiceTest": "Saugumo testas svetainėje hackmywebsite.ai ({test}).",
+    "invoiceBalance": "Iš anksto apmokėtas balansas saugumo vertinimams svetainėje hackmywebsite.ai.",
+    "reference": "Mokėjimo numeris"
+  },
   "tax": {
     "vat": "{subtotal} plius {tax} PVM",
     "reverseCharge": "{subtotal}, PVM atvirkštinis apmokestinimas",
@@ -2439,6 +2516,62 @@
     "ransomware": "Naudojamas išpirkos reikalaujančių programų atakose",
     "kevBadge": "Aktyviai išnaudojamas",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# paskyra} few {# paskyros} many {# paskyros} other {# paskyrų}}"
+    "affected": "{count, plural, one {# paskyra} few {# paskyros} many {# paskyros} other {# paskyrų}}",
+    "dataClasses": {
+      "email-addresses": "El. pašto adresai",
+      "names": "Vardai",
+      "phone-numbers": "Telefono numeriai",
+      "physical-addresses": "Adresai",
+      "passwords": "Slaptažodžiai",
+      "usernames": "Naudotojų vardai",
+      "dates-of-birth": "Gimimo datos",
+      "genders": "Lytis",
+      "ip-addresses": "IP adresai",
+      "geographic-locations": "Vietovės",
+      "purchases": "Pirkiniai",
+      "social-media-profiles": "Socialinių tinklų profiliai",
+      "job-titles": "Pareigos",
+      "employers": "Darbdaviai",
+      "private-messages": "Asmeninės žinutės",
+      "partial-credit-card-data": "Daliniai kortelių duomenys",
+      "bank-account-numbers": "Banko sąskaitų numeriai",
+      "government-issued-ids": "Asmens dokumentai",
+      "social-security-numbers": "Socialinio draudimo numeriai",
+      "passport-numbers": "Pasų numeriai",
+      "drivers-licenses": "Vairuotojo pažymėjimai",
+      "support-tickets": "Pagalbos užklausos",
+      "device-information": "Įrenginio informacija",
+      "nationalities": "Tautybės",
+      "health-insurance-information": "Sveikatos draudimo duomenys",
+      "personal-health-data": "Sveikatos duomenys",
+      "display-names": "Rodomi vardai",
+      "payment-histories": "Mokėjimų istorija",
+      "forum-posts": "Forumo įrašai",
+      "loyalty-program-details": "Lojalumo programų duomenys",
+      "customer-feedback": "Klientų atsiliepimai",
+      "survey-results": "Apklausų rezultatai",
+      "appointments": "Susitikimai",
+      "academic-records": "Mokymosi rezultatai",
+      "castes": "Kastos",
+      "bank-card-numbers": "Banko kortelių numeriai",
+      "places-of-birth": "Gimimo vietos",
+      "marital-statuses": "Šeiminė padėtis",
+      "salutations": "Kreipiniai",
+      "profile-photos": "Profilio nuotraukos",
+      "website-activity": "Veikla svetainėje",
+      "ages": "Amžius",
+      "spoken-languages": "Kalbos",
+      "photos": "Nuotraukos",
+      "bios": "Biografijos",
+      "credit-cards": "Kredito kortelės",
+      "income-levels": "Pajamų lygis",
+      "ethnicities": "Etninė kilmė",
+      "vehicle-details": "Transporto priemonių duomenys",
+      "email-messages": "El. laiškai",
+      "nicknames": "Slapyvardžiai",
+      "auth-tokens": "Prisijungimo žetonai",
+      "browser-user-agent-details": "Naršyklės duomenys",
+      "education-levels": "Išsilavinimas"
+    }
   }
 }

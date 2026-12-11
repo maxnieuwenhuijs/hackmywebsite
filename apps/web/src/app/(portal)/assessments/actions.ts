@@ -16,6 +16,8 @@ import { reportKeyFor, stopRun } from "@/lib/run-lifecycle";
 import { queueTestRun, startTestOrder, tellQueued, testAuthorization } from "@/lib/test-orders";
 import type { StartedOrder } from "@/lib/test-orders";
 import { isWalletError, walletForDisplay } from "@/lib/wallet";
+import { isLocale } from "@/i18n/config";
+import { i18nFor } from "@/i18n/mail";
 import { getLocale } from "@/i18n/server";
 
 /**
@@ -63,6 +65,9 @@ export async function createAssessmentAction(formData: FormData) {
   if (tier.id === "DEEP" && String(formData.get("consentDeep") || "") !== "on") refuse("consent-deep");
   // The customer must have seen the words we are about to store.
   if (String(formData.get("statementVersion") || "") !== AUTHORIZATION_VERSION) refuse("statement");
+  // In the language the form showed them in: the language of the site can change while the page is open.
+  const statementLocale = String(formData.get("statementLocale") || "");
+  if (!isLocale(statementLocale)) refuse("statement");
 
   const limit = checkRateLimit({ key: `assessment:${user.id}`, limit: 10, windowMs: 60 * 60 * 1000 });
   if (!limit.allowed) refuse("rate");
@@ -108,7 +113,14 @@ export async function createAssessmentAction(formData: FormData) {
 
   // What the customer accepts now is stored with the run: at once from credit, or when the payment is in.
   const meta = await requestMeta();
-  const authorization = testAuthorization({ tier: tier.id, accountEmail: user.email, ip: meta.ip, userAgent: meta.userAgent });
+  const { t: statement } = i18nFor(statementLocale, "portal.newTest.statement");
+  const authorization = testAuthorization({
+    tier: tier.id,
+    words: { standard: statement("standard"), deep: statement("deep") },
+    accountEmail: user.email,
+    ip: meta.ip,
+    userAgent: meta.userAgent,
+  });
 
   // The balance as the wallet page shows it: credit that passed its date is not counted.
   const wallet = await walletForDisplay(user.id);
@@ -116,7 +128,7 @@ export async function createAssessmentAction(formData: FormData) {
     // Not enough credit: the customer pays for exactly this test, and it starts once the payment is in.
     let started: StartedOrder;
     try {
-      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, authorization });
+      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, authorization, locale: statementLocale });
     } catch (error) {
       const code = isWalletError(error) ? error.code : null;
       console.error("[assessments] checkout could not be started:", error instanceof Error ? error.message : error);

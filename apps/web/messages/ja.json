@@ -126,7 +126,11 @@
     "pricing": "料金",
     "signIn": "ログイン",
     "start": "始める",
-    "intel": "脅威情報"
+    "intel": "脅威情報",
+    "menu": "メニュー"
+  },
+  "notFound": {
+    "title": "このページは見つかりませんでした。"
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "キューに追加すると、テストのページに順番と開始予定が表示されます。",
       "reportLanguage": "レポートの言語",
       "authorizationNote": "すべてのテストについて、この承諾の記録を保管します。誰が、いつ、どのドメインとパッケージについて承諾したかです。",
+      "statement": {
+        "standard": "選択したドメインは私が所有しているか、私には所有者の代理として行動する権限があります。私は hackmywebsite.ai に対し、選択したパッケージで、このドメインとその www ホストに対するこのセキュリティ評価を実施することを承諾します。テストの通信は hackmywebsite.ai が公開しているスキャナーのアドレスから送られること、また、評価がキューに追加された時点でパッケージの料金が確保されることを理解しています。完了した評価の費用はこの料金です。部分的な結果で早く終了した評価や、実行中に私がキャンセルした評価の費用は、この料金を上限として、行われた作業の分です。私は消費者としてではなく、事業または職業のためにこの評価を注文します。hackmywebsite.ai を運営する会社 Nerd B.V. の次の文書のバージョン 1.0 を読み、これに同意します：一般利用規約、テスト承諾書と実施ルール、適正利用ポリシー、データ処理契約。セキュリティテストがウェブサイトに支障をきたす可能性があること、これらの文書が Nerd B.V. の責任を制限していること、この評価に関する第三者からの請求について私が Nerd B.V. に補償することを理解しています。",
+        "deep": "この Deep の評価について、私はデータを変更するテストに明示的に同意します。エージェントは対象に自分のテスト用オブジェクトを作成でき、変更できるのはそのオブジェクトだけで、終わったら変更を元に戻さなければなりません。"
+      },
+      "documents": {
+        "terms": "一般利用規約",
+        "testing-authorisation": "テスト承諾書と実施ルール",
+        "acceptable-use": "適正利用ポリシー",
+        "data-processing": "データ処理契約"
+      },
       "fromBalance": "残高から {price} で開始",
       "pay": "{price} を支払って開始",
       "noPayments": "現在お支払いはご利用いただけません。残高でまかなえるパッケージは引き続き開始できます。",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "パッケージ",
-        "mode": "{mode} モード",
         "price": "価格",
         "free": "無料",
         "priceRetest": "確保なし",
@@ -1134,6 +1147,11 @@
       "updates": "テスト中は数秒ごとに更新されます。",
       "read": "メモを読む",
       "error": "ライブフィードを更新できませんでした。自動的に再試行します。",
+      "scanner": {
+        "error": "スキャナーがエラーを報告しました: {message}",
+        "budget": "予算に達しました。スキャナーはテストを終了し、これまでに確認した内容からレポートを作成します。",
+        "stalled": "スキャンが止まったため、止まった処理を終了しました。"
+      },
       "roles": {
         "mapper": "攻撃対象領域のマッピング",
         "authz": "アクセス制御",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "レポート用パスフレーズを入力してください。",
       "couldNotOpenLink": "この配信リンクを開けませんでした。",
       "codeNotUsed": "{message} コードは使用されていません。",
+      "contactSupport": "テストしたサイト名（{host}）を添えてサポートにご連絡ください。",
       "printTitle": "レポートの印刷用コピー",
       "printBlocked": "このブラウザはページからの印刷をブロックしました。HTML をダウンロードして、そのファイルを印刷してください。",
       "decryptedFor": "{host} のレポートを復号しました",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "データベースインジェクション",
+    "xss": "スクリプトインジェクション",
+    "command": "コマンドの実行",
+    "ssrf": "サーバー側リクエスト",
+    "xxe": "XML インジェクション",
+    "ssti": "テンプレートインジェクション",
+    "deserialization": "安全でないデシリアライズ",
+    "prompt": "AI プロンプトインジェクション",
+    "idor": "他人のデータ",
+    "privilege": "管理者アクセス",
+    "authBypass": "ログイン不要",
+    "bypass": "制限の回避",
+    "rateLimit": "試行回数の制限なし",
+    "passwords": "パスワード",
+    "session": "セッション",
+    "enumAccounts": "アカウントの存在が判明",
+    "resetFlaw": "パスワードのリセット",
+    "mfa": "2 要素ログイン",
+    "csrf": "クロスサイトリクエスト",
+    "redirect": "オープンリダイレクト",
+    "clickjacking": "クリックジャッキング",
+    "cors": "別サイトからのアクセス",
+    "traversal": "ファイルアクセス",
+    "exposedFiles": "公開状態のファイル",
+    "secrets": "シークレットとキー",
+    "personalData": "個人データ",
+    "disclosure": "情報漏えい",
+    "enumFiles": "ファイルの存在が判明",
+    "hiddenPaths": "隠しパス",
+    "debug": "エラーの詳細",
+    "health": "ステータスページ",
+    "fingerprint": "サーバー情報",
+    "audit": "監査記録なし",
+    "headers": "セキュリティヘッダー",
+    "tls": "通信の暗号化",
+    "outdated": "古いソフトウェア",
+    "config": "設定ミス",
+    "api": "公開状態の API",
+    "cloud": "クラウドストレージ",
+    "subdomain": "ドメインと DNS",
+    "email": "メール",
+    "cache": "キャッシュ",
+    "upload": "ファイルのアップロード",
+    "logic": "決済とロジック",
+    "integrity": "データの整合性",
+    "race": "競合状態",
+    "dos": "可用性",
+    "other": "セキュリティの指摘事項"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai は、サイトの管理権を証明した所有者に対してのみセキュリティ評価を行います。証拠やレポートの内容がメールで送られることはありません。",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "テスト"
   },
+  "checkout": {
+    "testDescription": "{host} のための hackmywebsite.ai の {package} パッケージです。固定料金のテスト 1 回分で、お支払いが確認されるとすぐに開始します。",
+    "balanceName": "hackmywebsite.ai アカウントの残高",
+    "balanceDescription": "セキュリティ評価のための前払い残高です。未使用のクレジットは、このチャージから 42 日後に失効します。",
+    "invoiceTest": "hackmywebsite.ai のセキュリティテスト: {test}。",
+    "invoiceBalance": "hackmywebsite.ai のセキュリティ評価のための前払い残高。",
+    "reference": "支払い参照番号"
+  },
   "tax": {
     "vat": "{subtotal} + 消費税 {tax}",
     "reverseCharge": "{subtotal}、消費税はリバースチャージ",
@@ -2439,6 +2516,62 @@
     "ransomware": "ランサムウェア攻撃で使用",
     "kevBadge": "悪用を確認済み",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, other {# 件のアカウント}}"
+    "affected": "{count, plural, other {# 件のアカウント}}",
+    "dataClasses": {
+      "email-addresses": "メールアドレス",
+      "names": "氏名",
+      "phone-numbers": "電話番号",
+      "physical-addresses": "住所",
+      "passwords": "パスワード",
+      "usernames": "ユーザー名",
+      "dates-of-birth": "生年月日",
+      "genders": "性別",
+      "ip-addresses": "IP アドレス",
+      "geographic-locations": "位置情報",
+      "purchases": "購入履歴",
+      "social-media-profiles": "SNS プロフィール",
+      "job-titles": "役職",
+      "employers": "勤務先",
+      "private-messages": "プライベートメッセージ",
+      "partial-credit-card-data": "カード情報の一部",
+      "bank-account-numbers": "銀行口座番号",
+      "government-issued-ids": "公的身分証明書",
+      "social-security-numbers": "社会保障番号",
+      "passport-numbers": "パスポート番号",
+      "drivers-licenses": "運転免許証",
+      "support-tickets": "サポートチケット",
+      "device-information": "デバイス情報",
+      "nationalities": "国籍",
+      "health-insurance-information": "健康保険情報",
+      "personal-health-data": "健康データ",
+      "display-names": "表示名",
+      "payment-histories": "支払い履歴",
+      "forum-posts": "フォーラムの投稿",
+      "loyalty-program-details": "ポイントプログラム情報",
+      "customer-feedback": "顧客の意見",
+      "survey-results": "アンケート結果",
+      "appointments": "予約情報",
+      "academic-records": "学業成績",
+      "castes": "カースト",
+      "bank-card-numbers": "銀行カード番号",
+      "places-of-birth": "出生地",
+      "marital-statuses": "婚姻状況",
+      "salutations": "敬称",
+      "profile-photos": "プロフィール写真",
+      "website-activity": "サイト上の行動",
+      "ages": "年齢",
+      "spoken-languages": "使用言語",
+      "photos": "写真",
+      "bios": "自己紹介",
+      "credit-cards": "クレジットカード",
+      "income-levels": "所得水準",
+      "ethnicities": "民族",
+      "vehicle-details": "車両情報",
+      "email-messages": "メールの内容",
+      "nicknames": "ニックネーム",
+      "auth-tokens": "ログイントークン",
+      "browser-user-agent-details": "ブラウザー情報",
+      "education-levels": "学歴"
+    }
   }
 }

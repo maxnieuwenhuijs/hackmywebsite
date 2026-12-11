@@ -15,9 +15,15 @@ function eur(cents: number): string {
 
 /**
  * Optional translation hooks (src/i18n): a translator scoped to portal.wallet.ledger, the amount
- * formatter and the Intl locale. Without them the English text below is returned, as the unit tests expect.
+ * formatter, the Intl locale, and what turns the English name of a test ("Pentest of example.com") into
+ * the reader's language. Without them the English text below is returned, as the unit tests expect.
  */
-export type LedgerI18n = { t: (key: string, values?: Record<string, string | number>) => string; eur?: (cents: number) => string; intl?: string };
+export type LedgerI18n = {
+  t: (key: string, values?: Record<string, string | number>) => string;
+  eur?: (cents: number) => string;
+  intl?: string;
+  test?: (stored: string) => string;
+};
 
 function say(i18n: LedgerI18n | undefined, key: string, english: string, values?: Record<string, string | number>): string {
   return i18n ? i18n.t(key, values) : english;
@@ -29,7 +35,7 @@ export function describeLedgerEntry(entry: { kind: string; amountCents: number; 
   switch (entry.kind) {
     case "TOPUP":
       // The payment of one test (test-orders.ts) names the test: "Payment for Pentest of example.com".
-      if (typeof meta.test === "string" && meta.test) return say(i18n, "paymentFor", `Payment for ${meta.test}`, { test: meta.test });
+      if (typeof meta.test === "string" && meta.test) return say(i18n, "paymentFor", `Payment for ${meta.test}`, { test: i18n?.test ? i18n.test(meta.test) : meta.test });
       return meta.provider === "dev" ? say(i18n, "topupDev", "Top-up with the local dev provider") : say(i18n, "topup", "Top-up");
     case "HOLD":
       return say(i18n, "hold", "Price held for a run");

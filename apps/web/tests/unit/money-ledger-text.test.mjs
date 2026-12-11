@@ -26,6 +26,11 @@ test("every ledger kind has a plain sentence", () => {
   assert.equal(describeLedgerEntry(entry("EXPIRY")), "Unused credit expired after 42 days");
 });
 
+test("in another language the hooks give the words, the name of a test included", () => {
+  const i18n = { t: (key, values) => `${key}: ${values?.test ?? ""}`, test: (stored) => stored.replace("Deep test of", "Deep-test van") };
+  assert.equal(describeLedgerEntry(entry("TOPUP", { test: "Deep test of example.com" }), i18n), "paymentFor: Deep-test van example.com");
+});
+
 test("refunds and adjustments say where they came from", () => {
   assert.equal(describeLedgerEntry(entry("REFUND", {})), "Refunded to your card");
   assert.equal(describeLedgerEntry(entry("REFUND", { provider: "stripe" })), "Refunded to your card");

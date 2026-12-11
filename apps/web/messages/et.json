@@ -126,7 +126,11 @@
     "pricing": "Hinnad",
     "signIn": "Logi sisse",
     "start": "Alusta",
-    "intel": "Ohud"
+    "intel": "Ohud",
+    "menu": "Menüü"
+  },
+  "notFound": {
+    "title": "Seda lehte ei leitud."
   },
   "portal": {
     "shell": {
@@ -864,6 +868,16 @@
       "afterQueue": "Pärast järjekorda panemist näitab käivituse leht teie kohta ja hinnangulist algust.",
       "reportLanguage": "Aruande keel",
       "authorizationNote": "Hoiame selle volituse kirjet iga käivitusega: kes selle andis, millal ning millise domeeni ja paketi jaoks.",
+      "statement": {
+        "standard": "Valitud domeen kuulub mulle või mul on õigus tegutseda selle omaniku nimel. Volitan hackmywebsite.ai-d tegema selle turvahindamise sellel domeenil ja selle www-hostil minu valitud paketis. Mõistan, et testiliiklus tuleb skanneri aadressidelt, mille hackmywebsite.ai avaldab, ja et paketi hind broneeritakse, kui hindamine järjekorda pannakse: lõpetatud hindamine maksab selle hinna ning hindamine, mis lõpeb varem osalise tulemusega või mille ma selle ajal tühistan, maksab tehtud töö eest, kuid mitte üle selle hinna. Tellin selle hindamise ettevõtte või kutsetegevuse jaoks, mitte tarbijana. Olen lugenud hackmywebsite.ai taga oleva ettevõtte Nerd B.V. järgmiste dokumentide versiooni 1.0 ja nõustun nendega: Üldtingimused, Testimisvolitus ja testimisreeglid, Lubatud kasutuse reeglid ning Andmetöötlusleping. Mõistan, et turvatest võib veebisaidi tööd häirida, et need dokumendid piiravad Nerd B.V. vastutust ja et hüvitan Nerd B.V.-le kolmandate isikute nõuded seoses selle hindamisega.",
+        "deep": "Selle Deep hindamise puhul nõustun selgesõnaliselt testidega, mis muudavad andmeid. Agendid võivad luua sihtmärgis oma testobjekte, tohivad muuta ainult neid objekte ja peavad muudatused lõpetamisel tagasi võtma."
+      },
+      "documents": {
+        "terms": "Üldtingimused",
+        "testing-authorisation": "Testimisvolitus ja testimisreeglid",
+        "acceptable-use": "Lubatud kasutuse reeglid",
+        "data-processing": "Andmetöötlusleping"
+      },
       "fromBalance": "Alusta saldost {price} eest",
       "pay": "Maksa {price} ja alusta",
       "noPayments": "Maksed ei ole praegu saadaval. Paketti, mille teie saldo katab, saab siiski alustada.",
@@ -983,7 +997,6 @@
       },
       "stats": {
         "package": "Pakett",
-        "mode": "Režiim: {mode}",
         "price": "Hind",
         "free": "Tasuta",
         "priceRetest": "broneeringut pole",
@@ -1134,6 +1147,11 @@
       "updates": "Uueneb iga paari sekundi järel, kui käivitus on avatud.",
       "read": "Loe märkmeid",
       "error": "Otsevoogu ei saanud värskendada. See proovib ise uuesti.",
+      "scanner": {
+        "error": "Skanner teatas veast: {message}",
+        "budget": "Eelarve on täis. Skanner lõpetab testimise ja kirjutab aruande juba nähtu põhjal.",
+        "stalled": "Skaneerimine jäi kinni. Kinnijäänud samm peatati."
+      },
       "roles": {
         "mapper": "Pinna kaardistamine",
         "authz": "Juurdepääsu kontroll",
@@ -1193,6 +1211,7 @@
       "enterPassphrase": "Sisestage oma aruande parool.",
       "couldNotOpenLink": "Seda üleandmislinki ei saanud avada.",
       "codeNotUsed": "{message} Teie koodi ei kasutatud.",
+      "contactSupport": "Võtke ühendust toega ja nimetage testitud sait: {host}.",
       "printTitle": "Aruande prinditav koopia",
       "printBlocked": "See brauser blokeeris lehelt printimise. Laadige HTML alla ja printige see fail.",
       "decryptedFor": "Aruanne dekrüpteeritud: {host}",
@@ -1966,6 +1985,56 @@
       }
     }
   },
+  "findingKinds": {
+    "sqli": "Andmebaasi süst",
+    "xss": "Skripti süst",
+    "command": "Käskude käivitamine",
+    "ssrf": "Serveripoolsed päringud",
+    "xxe": "XML-i süst",
+    "ssti": "Malli süst",
+    "deserialization": "Ebaturvaline deserialiseerimine",
+    "prompt": "AI-viiba süst",
+    "idor": "Teiste inimeste andmed",
+    "privilege": "Halduri ligipääs",
+    "authBypass": "Sisselogimist pole vaja",
+    "bypass": "Piirangust möödumine",
+    "rateLimit": "Piiramatu arv katseid",
+    "passwords": "Paroolid",
+    "session": "Seansid",
+    "enumAccounts": "Paljastab kontosid",
+    "resetFlaw": "Parooli lähtestamine",
+    "mfa": "Kaheastmeline sisselogimine",
+    "csrf": "Saidiülesed päringud",
+    "redirect": "Avatud ümbersuunamine",
+    "clickjacking": "Klikirööv",
+    "cors": "Ligipääs teistelt saitidelt",
+    "traversal": "Ligipääs failidele",
+    "exposedFiles": "Avalikud failid",
+    "secrets": "Saladused ja võtmed",
+    "personalData": "Isikuandmed",
+    "disclosure": "Infoleke",
+    "enumFiles": "Paljastab faile",
+    "hiddenPaths": "Peidetud teed",
+    "debug": "Vigade üksikasjad",
+    "health": "Olekuleht",
+    "fingerprint": "Serveri andmed",
+    "audit": "Auditilogi puudub",
+    "headers": "Turvapäised",
+    "tls": "Krüpteeritud ühendus",
+    "outdated": "Aegunud tarkvara",
+    "config": "Vale seadistus",
+    "api": "Avalik API",
+    "cloud": "Pilvesalvestus",
+    "subdomain": "Domeenid ja DNS",
+    "email": "E-post",
+    "cache": "Vahemälu",
+    "upload": "Failide üleslaadimine",
+    "logic": "Maksed ja loogika",
+    "integrity": "Andmete terviklus",
+    "race": "Võidujooksu olukord",
+    "dos": "Käideldavus",
+    "other": "Turvaleid"
+  },
   "emails": {
     "layout": {
       "about": "hackmywebsite.ai teeb turvahindamisi ainult omanikele, kes on tõendanud oma saidi üle kontrolli. Tõendeid ja aruande sisu ei saadeta kunagi e-postiga.",
@@ -2394,6 +2463,14 @@
     },
     "testFallback": "test"
   },
+  "checkout": {
+    "testDescription": "hackmywebsite.ai pakett {package} saidile {host}: üks test kindla hinnaga. See algab kohe, kui makse on kinnitatud.",
+    "balanceName": "hackmywebsite.ai konto saldo",
+    "balanceDescription": "Ettemakstud saldo turvahindamiste jaoks. Kasutamata krediit aegub 42 päeva pärast seda laadimist.",
+    "invoiceTest": "Turvatest saidil hackmywebsite.ai ({test}).",
+    "invoiceBalance": "Ettemakstud saldo turvahindamiste jaoks saidil hackmywebsite.ai.",
+    "reference": "Makse viitenumber"
+  },
   "tax": {
     "vat": "{subtotal} pluss käibemaks {tax}",
     "reverseCharge": "{subtotal}, käibemaksu pöördmaksustamine",
@@ -2439,6 +2516,62 @@
     "ransomware": "Kasutatud lunavararünnetes",
     "kevBadge": "Aktiivselt ära kasutatav",
     "epssBadge": "EPSS {pct}",
-    "affected": "{count, plural, one {# konto} other {# kontot}}"
+    "affected": "{count, plural, one {# konto} other {# kontot}}",
+    "dataClasses": {
+      "email-addresses": "E-posti aadressid",
+      "names": "Nimed",
+      "phone-numbers": "Telefoninumbrid",
+      "physical-addresses": "Aadressid",
+      "passwords": "Paroolid",
+      "usernames": "Kasutajanimed",
+      "dates-of-birth": "Sünnikuupäevad",
+      "genders": "Sugu",
+      "ip-addresses": "IP-aadressid",
+      "geographic-locations": "Asukohad",
+      "purchases": "Ostud",
+      "social-media-profiles": "Sotsiaalmeedia profiilid",
+      "job-titles": "Ametinimetused",
+      "employers": "Tööandjad",
+      "private-messages": "Privaatsõnumid",
+      "partial-credit-card-data": "Osalised kaardiandmed",
+      "bank-account-numbers": "Pangakonto numbrid",
+      "government-issued-ids": "Isikut tõendavad dokumendid",
+      "social-security-numbers": "Isikukoodid",
+      "passport-numbers": "Passinumbrid",
+      "drivers-licenses": "Juhiload",
+      "support-tickets": "Tugipöördumised",
+      "device-information": "Seadme andmed",
+      "nationalities": "Kodakondsused",
+      "health-insurance-information": "Ravikindlustuse andmed",
+      "personal-health-data": "Terviseandmed",
+      "display-names": "Kuvatavad nimed",
+      "payment-histories": "Maksete ajalugu",
+      "forum-posts": "Foorumipostitused",
+      "loyalty-program-details": "Püsikliendiprogrammi andmed",
+      "customer-feedback": "Klientide tagasiside",
+      "survey-results": "Küsitluste tulemused",
+      "appointments": "Kohtumised",
+      "academic-records": "Õpitulemused",
+      "castes": "Kastid",
+      "bank-card-numbers": "Pangakaardi numbrid",
+      "places-of-birth": "Sünnikohad",
+      "marital-statuses": "Perekonnaseis",
+      "salutations": "Pöördumisvormid",
+      "profile-photos": "Profiilifotod",
+      "website-activity": "Tegevus veebisaidil",
+      "ages": "Vanus",
+      "spoken-languages": "Kõneldavad keeled",
+      "photos": "Fotod",
+      "bios": "Elulood",
+      "credit-cards": "Krediitkaardid",
+      "income-levels": "Sissetulekutasemed",
+      "ethnicities": "Etniline päritolu",
+      "vehicle-details": "Sõidukite andmed",
+      "email-messages": "E-kirjad",
+      "nicknames": "Hüüdnimed",
+      "auth-tokens": "Sisselogimise võtmed",
+      "browser-user-agent-details": "Brauseri andmed",
+      "education-levels": "Haridustase"
+    }
   }
 }

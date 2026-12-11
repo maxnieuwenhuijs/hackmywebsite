@@ -67,7 +67,7 @@ export function serverAppUrl(env: Env = process.env): string {
   return raw.replace(/\/+$/, "");
 }
 
-/** The test a checkout pays for, when it is not a top-up (test-orders.ts). */
+/** The test a checkout pays for, when it is not a top-up (test-orders.ts). Its names are in the customer's language. */
 export type CheckoutTest = {
   orderId: string;
   /** "Pentest of example.com": the line item, so the invoice names the test. */
@@ -76,6 +76,9 @@ export type CheckoutTest = {
   packageName: string;
   host: string;
 };
+
+/** The languages of the site that Stripe's payment page has too. In any other, the page follows the customer's browser. */
+const CHECKOUT_LANGUAGES = "bg cs da de el en es et fi fr hr hu it ja ko lt lv nb nl pl pt ro ru sk sl sv tr zh".split(" ");
 
 /**
  * Everything we ask Stripe for when a customer tops up, or pays for one test.
@@ -101,6 +104,9 @@ export function buildCheckoutParams(input: {
   /** The account's Stripe Customer (User.stripeCustomerId). */
   customerId: string;
   test?: CheckoutTest;
+  /** The customer's language, and the texts of "checkout" in it (messages/<language>.json). */
+  locale: string;
+  t: (key: string, values?: Record<string, string>) => string;
 }): Stripe.Checkout.SessionCreateParams {
   const reference: Record<string, string> = {
     kind: TOPUP_KIND,
@@ -110,16 +116,10 @@ export function buildCheckoutParams(input: {
     ...(input.test ? { orderId: input.test.orderId } : {}),
   };
   const base = input.appUrl.replace(/\/+$/, "");
-  const test = input.test;
+  const { test, t } = input;
   const product = test
-    ? {
-        name: test.label,
-        description: `The ${test.packageName} package of hackmywebsite.ai for ${test.host}, one test at a fixed price. It starts as soon as the payment is confirmed.`,
-      }
-    : {
-        name: "hackmywebsite.ai account balance",
-        description: "Prepaid balance for security assessments. Unused credit expires 42 days after this top-up.",
-      };
+    ? { name: test.label, description: t("testDescription", { package: test.packageName, host: test.host }) }
+    : { name: t("balanceName"), description: t("balanceDescription") };
   const back = test
     ? {
         success_url: `${base}/orders/${encodeURIComponent(test.orderId)}?checkout=success`,
@@ -139,6 +139,7 @@ export function buildCheckoutParams(input: {
     submit_type: "auto",
     integration_identifier: "hosted_web_0001",
     origin_context: "web",
+    locale: CHECKOUT_LANGUAGES.includes(input.locale) ? input.locale : "auto",
     mode: "payment",
     allowed_payment_method_types: ["card"],
     adaptive_pricing: { enabled: false },
@@ -152,9 +153,9 @@ export function buildCheckoutParams(input: {
     invoice_creation: {
       enabled: true,
       invoice_data: {
-        description: test ? `Security test on hackmywebsite.ai: ${test.label}.` : "Prepaid balance for security assessments on hackmywebsite.ai.",
+        description: test ? t("invoiceTest", { test: test.label }) : t("invoiceBalance"),
         metadata: reference,
-        custom_fields: [{ name: "Payment reference", value: input.paymentId }],
+        custom_fields: [{ name: t("reference"), value: input.paymentId }],
         rendering_options: { amount_tax_display: "exclude_tax" },
       },
     },

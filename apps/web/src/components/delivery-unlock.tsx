@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
+import type { UnlockRefusal } from "@/lib/report-bundle";
+import { cryptoText } from "@/app/delivery/_lib/crypto-text";
 import {
   ReportCryptoError,
   hardenReportHtml,
@@ -15,24 +17,6 @@ import {
 } from "@/app/delivery/_lib/report-crypto";
 import { useFormat, useT } from "@/i18n/client";
 import type { Translate } from "@/i18n/translator";
-
-/** The English messages of report-crypto.ts, mapped to their keys, so they show in the visitor's language. */
-const CRYPTO_KEYS: Record<string, string> = {
-  "This browser does not support WebCrypto. Use a current browser over HTTPS.": "unsupported",
-  "The report data is malformed and could not be read.": "malformedData",
-  "The report key is malformed and could not be read.": "malformedKey",
-  "Wrong passphrase. The report was not decrypted.": "wrongPassphrase",
-  "The download does not match the stored report (its SHA-256 differs). Nothing was opened. Try again.": "damaged",
-  "This report was sealed to a different report key. Use the passphrase or recovery kit of the key it was sealed to.": "wrongKey",
-  "The report failed its integrity check and was not opened. The stored bundle may be damaged.": "integrity",
-  "This file is not a hackmywebsite.ai recovery kit.": "badKit",
-  "This recovery kit has a newer format than this page understands.": "newerKit",
-};
-
-function cryptoText(error: ReportCryptoError, t: Translate) {
-  const key = CRYPTO_KEYS[error.message];
-  return key ? t(`crypto.${key}`) : error.message;
-}
 
 type UnlockResponse = {
   report: { host: string; createdAt: string };
@@ -65,16 +49,15 @@ function safeFilename(value: string | undefined) {
 }
 
 function readable(error: unknown, t: Translate) {
-  if (error instanceof ReportCryptoError) return cryptoText(error, t);
   if (error instanceof TypeError) return t("unreachable");
-  if (error instanceof Error && error.message) return error.message;
-  return t("notOpened");
+  return cryptoText(error, t) ?? t("notOpened");
 }
 
 export function DeliveryUnlock({
   token,
   host,
   keyId,
+  maxDownloads,
   viewer,
   ownerKey,
   keyRetired = false,
@@ -84,6 +67,8 @@ export function DeliveryUnlock({
   host: string;
   /** The report key this bundle is sealed to. */
   keyId: string;
+  /** How often the code can be used. */
+  maxDownloads: number;
   viewer: "owner" | "other" | "anonymous";
   /** The passphrase-wrapped private key. Present only for the signed-in owner of the run. */
   ownerKey: WrappedKey | null;
@@ -91,6 +76,7 @@ export function DeliveryUnlock({
   devCode?: string | null;
 }) {
   const t = useT("delivery.unlock");
+  const root = useT();
   const f = useFormat();
   const [code, setCode] = useState(devCode || "");
   const [passphrase, setPassphrase] = useState("");
@@ -119,6 +105,15 @@ export function DeliveryUnlock({
     } catch (err) {
       setError(readable(err, t));
     }
+  }
+
+  /** Why the server did not hand out the report, in the visitor's language. Its own words for it are English. */
+  function refusal(status: number, reason?: UnlockRefusal): string {
+    if (status === 429) return root("portal.run.notice.cancelRate");
+    if (reason === "wrong") return root("portal.domains.errors.code-wrong");
+    if (reason === "damaged") return `${t("codeNotUsed", { message: t("notOpened") })} ${t("contactSupport", { host })}`;
+    if (reason && reason !== "empty") return root(`delivery.problem.${reason}`, { max: maxDownloads, stillStored: root("delivery.stillStored") });
+    return status >= 500 ? t("codeNotUsed", { message: t("notOpened") }) : t("couldNotOpenLink");
   }
 
   async function open() {
@@ -151,8 +146,11 @@ export function DeliveryUnlock({
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ code: typed }),
         });
-        const answer = (await response.json().catch(() => ({}))) as Partial<UnlockResponse> & { error?: string };
-        if (!response.ok) throw new Error(answer.error || t("couldNotOpenLink"));
+        const answer = (await response.json().catch(() => ({}))) as Partial<UnlockResponse> & { reason?: UnlockRefusal };
+        if (!response.ok) {
+          setError(refusal(response.status, answer.reason));
+          return;
+        }
         data = answer as UnlockResponse;
         unlocked.current = { code: typed, data };
       }
@@ -176,7 +174,7 @@ export function DeliveryUnlock({
     } catch (err) {
       // A wrong passphrase is found before the code is sent. Say so: people worry about their five uses.
       const untouched = err instanceof ReportCryptoError && err.code === "wrong-passphrase" && !unlocked.current;
-      setError(untouched ? t("codeNotUsed", { message: cryptoText(err, t) }) : readable(err, t));
+      setError(untouched ? t("codeNotUsed", { message: readable(err, t) }) : readable(err, t));
     } finally {
       setBusy(false);
     }

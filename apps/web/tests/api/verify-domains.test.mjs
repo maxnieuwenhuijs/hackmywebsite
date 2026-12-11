@@ -372,24 +372,24 @@ describe("file on the site", { skip: needsNetwork() }, () => {
     assert.equal(last.key, "file-blocked");
     assert.equal(
       last.text,
-      `Checked 1 time. Last result: The site refused our request for the file. A firewall or bot protection is probably turning us away. Let our request through, or use the DNS record. What we received: ${fileAddress} answered with status 403.`,
+      `Checked 1 time. Last result: The site refused our request for the file. A firewall or bot protection is probably turning us away. Let our request through, or use the DNS record. What we received: ${fileAddress} · HTTP 403`,
     );
 
     last = await check({ status: 404, body: "Not here" }, "file-missing");
     assert.match(last.text, /^Checked 2 times\. Last result: The site answered that there is no file at that address\./);
-    assert.ok(last.text.endsWith(`What we received: ${fileAddress} answered with status 404.`), last.text);
+    assert.ok(last.text.endsWith(`What we received: ${fileAddress} · HTTP 404`), last.text);
 
     last = await check({ body: `hmw-verify=${"0".repeat(40)}\n` }, "file-mismatch");
     assert.match(last.text, /Last result: We found the file, but your value is not in it on a line of its own\./);
-    assert.ok(last.text.endsWith(`What we received: The file at ${fileAddress} does not contain the expected value on a line of its own.`), last.text);
+    assert.ok(last.text.endsWith(`What we received: ${fileAddress}`), last.text);
 
     last = await check({ status: 301, location: `http://${customer.host}${WELL_KNOWN}` }, "redirect-insecure");
     assert.match(last.text, /Last result: The site redirects to an address without HTTPS\./);
-    assert.ok(last.text.endsWith(`What we received: The host redirects to http://${customer.host}, which is not followed.`), last.text);
+    assert.ok(last.text.endsWith(`What we received: http://${customer.host}`), last.text);
 
     last = await check({ status: 302, location: `https://elsewhere.${customer.host}/hackmywebsite.txt` }, "redirect");
     assert.match(last.text, /Last result: The site redirects to an address we do not follow\. We only follow redirects to the same host or its www form, over HTTPS on the standard port\./);
-    assert.ok(last.text.endsWith(`What we received: The host redirects to https://elsewhere.${customer.host}, which is not followed.`), last.text);
+    assert.ok(last.text.endsWith(`What we received: https://elsewhere.${customer.host}`), last.text);
     assert.equal((await domainRow(customer.domainId)).status, "PENDING");
 
     // Once the file is right, the domain is verified and the line is gone.

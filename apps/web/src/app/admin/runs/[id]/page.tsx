@@ -105,6 +105,7 @@ export default async function AdminRunDossierPage({
   await recordStaffView(admin, { kind: "run", id: dossier.run.id, userId: dossier.customer.userId });
 
   const { run, customer, authorization, ownership, worker, scanner, egress, stop, holds, report, timeline } = dossier;
+  const statementEnglish = authorization?.statementEnglish ?? null;
   // Cost & margin: use the token-derived provider cost when the worker reported it,
   // otherwise fall back to the metered internal cost (src/lib/ai-costs.ts).
   const aiRate = run.aiUsdEurRate ?? aiUsdEurRate();
@@ -486,6 +487,14 @@ export default async function AdminRunDossierPage({
             <p className={`${LABEL} mt-5`}>{t("authorization.statement")}</p>
             {/* The words the customer accepted, as stored: never translated. */}
             <p className="mt-1.5 whitespace-pre-line rounded-[2px] border border-slate-200 bg-slate-50 p-3 text-sm leading-6 text-slate-700">{authorization.statement}</p>
+            {statementEnglish ? (
+              <>
+                <p className={`${LABEL} mt-4`}>{t("authorization.statementEnglish")}</p>
+                <p className="mt-1.5 whitespace-pre-line rounded-[2px] border border-slate-200 bg-slate-50 p-3 text-sm leading-6 text-slate-700" data-statement-english>
+                  {statementEnglish}
+                </p>
+              </>
+            ) : null}
           </>
         ) : (
           <p className="text-sm leading-6 text-slate-600">{t("authorization.none")}</p>
