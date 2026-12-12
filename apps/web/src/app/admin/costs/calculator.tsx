@@ -48,10 +48,10 @@ export function CostCalculator({
   const tc = useT("admin.common");
   const [modelId, setModelId] = useState(defaultModelId);
   // What a full swarm run really uses: about twenty dollars of Flash tokens at the internal budget.
-  // The panel below shows this assumption, so nobody reads the number as a measured cost.
   const [inputTokens, setInputTokens] = useState("10000000");
   const [outputTokens, setOutputTokens] = useState("5000000");
   const [cacheTokens, setCacheTokens] = useState("20000000");
+  const [share, setShare] = useState("85");
   const [rate, setRate] = useState(String(defaultRate));
   const model = models.find((entry) => entry.id === modelId) ?? models[0];
   const eliteModel = models.find((entry) => entry.id === eliteModelId) ?? null;
@@ -72,6 +72,7 @@ export function CostCalculator({
     const eliteEurCents = eliteModel ? usdToEurCents(tokenCostUsd(tokens, eliteModel), fx) : null;
     const atTen = recommendedPriceCents(eurCents, TARGET_FACTOR_MIN);
     const atTwelve = recommendedPriceCents(eurCents, TARGET_FACTOR_MAX);
+    const sharePct = Math.min(100, Math.max(0, Number(share) || 0));
 
     type Row = {
       key: string;
@@ -83,25 +84,30 @@ export function CostCalculator({
       factor: number | null;
       margin: number;
     };
-    const row = (entry: PackageOption, priceCents: number, costCents: number, elite: boolean): Row => ({
-      key: `${entry.tier}-${elite ? "elite" : "standard"}`,
-      name: entry.name,
-      elite,
-      priceCents,
-      roomCents: Math.floor(priceCents / MARKUP),
-      costCents,
-      factor: markupFactor(priceCents, costCents),
-      margin: marginCents(priceCents, costCents),
-    });
+    // Each package is priced against what its own budget allows: the room is the price divided by
+    // the markup, and a run is assumed to use `share` of it. That is why every package has its own
+    // cost: a Deep test has a far larger room than a Quick scan.
+    const row = (entry: PackageOption, priceCents: number, elite: boolean): Row => {
+      const roomCents = Math.floor(priceCents / MARKUP);
+      const costCents = Math.round((roomCents * sharePct) / 100);
+      return {
+        key: `${entry.tier}-${elite ? "elite" : "standard"}`,
+        name: entry.name,
+        elite,
+        priceCents,
+        roomCents,
+        costCents,
+        factor: markupFactor(priceCents, costCents),
+        margin: marginCents(priceCents, costCents),
+      };
+    };
     const packageRows: Row[] = [];
     for (const entry of packages) {
-      packageRows.push(row(entry, entry.priceCents, eurCents, false));
-      if (entry.elitePriceCents && eliteEurCents !== null) {
-        packageRows.push(row(entry, entry.elitePriceCents, eliteEurCents, true));
-      }
+      packageRows.push(row(entry, entry.priceCents, false));
+      if (entry.elitePriceCents) packageRows.push(row(entry, entry.elitePriceCents, true));
     }
-    return { tokens, usd, fx, eurCents, eliteEurCents, atTen, atTwelve, packageRows };
-  }, [inputTokens, outputTokens, cacheTokens, model, eliteModel, rate, defaultRate, packages]);
+    return { tokens, usd, fx, eurCents, eliteEurCents, atTen, atTwelve, sharePct, packageRows };
+  }, [inputTokens, outputTokens, cacheTokens, model, eliteModel, rate, defaultRate, share, packages]);
 
   const factorTone = (factor: number | null) =>
     factor === null
@@ -131,6 +137,14 @@ export function CostCalculator({
             </select>
           </label>
           <label className={LABEL}>
+            {t("share")}
+            <input value={share} onChange={(event) => setShare(event.target.value)} inputMode="numeric" className={INPUT} />
+          </label>
+          <label className={LABEL}>
+            {t("rate")}
+            <input value={rate} onChange={(event) => setRate(event.target.value)} inputMode="decimal" className={INPUT} />
+          </label>
+          <label className={LABEL}>
             {t("input")}
             <input value={inputTokens} onChange={(event) => setInputTokens(event.target.value)} inputMode="numeric" className={INPUT} />
           </label>
@@ -141,10 +155,6 @@ export function CostCalculator({
           <label className={LABEL}>
             {t("cache")}
             <input value={cacheTokens} onChange={(event) => setCacheTokens(event.target.value)} inputMode="numeric" className={INPUT} />
-          </label>
-          <label className={LABEL}>
-            {t("rate")}
-            <input value={rate} onChange={(event) => setRate(event.target.value)} inputMode="decimal" className={INPUT} />
           </label>
         </div>
         <p className="mt-3 flex items-start gap-1.5 text-xs leading-5 text-slate-500">
@@ -161,7 +171,7 @@ export function CostCalculator({
       <div className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-[2px] border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("apiCost")}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("scenario")}</p>
             <p className="mt-1 font-mono text-2xl text-slate-900">{formatUsdCents(Math.round(result.usd * 100))}</p>
             <p className="mt-1 font-mono text-sm text-slate-600">{t("rateLine", { amount: formatEur(result.eurCents), rate: result.fx.toFixed(2) })}</p>
             <p className="mt-2 text-[11px] leading-4 text-slate-500">
@@ -186,6 +196,7 @@ export function CostCalculator({
             <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("priceAt", band)}</p>
             <p className="mt-1 font-mono text-2xl text-slate-900">{formatEur(result.atTen)}</p>
             <p className="mt-1 font-mono text-sm text-slate-600">{t("atFactor", { amount: formatEur(result.atTwelve), factor: band.max })}</p>
+            <p className="mt-2 text-[11px] leading-4 text-slate-500">{t("scenarioHint")}</p>
           </div>
         </div>
 
@@ -230,6 +241,7 @@ export function CostCalculator({
           <p>{t("legendBand", band)}</p>
           <p>{t("legendTones")}</p>
           <p>{t("legendRoom", { markup: String(MARKUP) })}</p>
+          <p>{t("legendSpend", { share: String(result.sharePct) })}</p>
         </div>
       </div>
     </div>
