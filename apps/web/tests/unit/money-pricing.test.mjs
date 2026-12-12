@@ -214,18 +214,18 @@ test("a clean result keeps min(charge, €50) by default and credits the rest of
 });
 
 test("an Elite clean result keeps the Elite fee of its package", () => {
-  const quick = computeSettlement({ status: "COMPLETE", budgetCents: 34_900, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS.RECON });
+  const quick = computeSettlement({ status: "COMPLETE", budgetCents: 36_100, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS.RECON });
   assert.deepEqual(quick, {
-    grossChargeCents: 34_900,
+    grossChargeCents: 36_100,
     keepCents: ELITE_CLEAN_FEE_CENTS.RECON,
-    cleanCreditCents: 24_900,
+    cleanCreditCents: 26_100,
     reviewCreditCents: 0,
     netChargeCents: ELITE_CLEAN_FEE_CENTS.RECON,
     clean: true,
   });
-  const pentest = computeSettlement({ status: "COMPLETE", budgetCents: 139_000, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS.PENTEST });
+  const pentest = computeSettlement({ status: "COMPLETE", budgetCents: 143_600, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS.PENTEST });
   assert.equal(pentest.keepCents, ELITE_CLEAN_FEE_CENTS.PENTEST);
-  assert.equal(pentest.reviewCreditCents, 124_000);
+  assert.equal(pentest.reviewCreditCents, 128_600);
 });
 
 test("the clean fee is per package and per model", () => {

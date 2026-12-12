@@ -8,20 +8,20 @@ import { PACKAGES, PREMIUM_MODEL, packageForTier, premiumForTier, priceForTier }
 test("every package has an Elite option priced above the normal package", () => {
   const quick = premiumForTier("RECON");
   assert.ok(quick);
-  assert.equal(quick.priceCents, 34_900);
+  assert.equal(quick.priceCents, 36_100);
   assert.equal(quick.model, PREMIUM_MODEL);
-  assert.equal(premiumForTier("PENTEST")?.priceCents, 139_000);
-  assert.equal(premiumForTier("DEEP")?.priceCents, 349_000);
+  assert.equal(premiumForTier("PENTEST")?.priceCents, 143_600);
+  assert.equal(premiumForTier("DEEP")?.priceCents, 361_100);
   assert.equal(premiumForTier("nope"), null);
 });
 
 test("the normal package prices are unchanged and Elite adds the uplift", () => {
   assert.equal(priceForTier("RECON", false), 24_900);
-  assert.equal(priceForTier("RECON", true), 34_900);
+  assert.equal(priceForTier("RECON", true), 36_100);
   assert.equal(priceForTier("PENTEST", false), 99_000);
-  assert.equal(priceForTier("PENTEST", true), 139_000);
+  assert.equal(priceForTier("PENTEST", true), 143_600);
   assert.equal(priceForTier("DEEP", false), 249_000);
-  assert.equal(priceForTier("DEEP", true), 349_000);
+  assert.equal(priceForTier("DEEP", true), 361_100);
 });
 
 test("a premium price on an unknown tier is refused", () => {
