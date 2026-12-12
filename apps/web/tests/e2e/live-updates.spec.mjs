@@ -53,7 +53,7 @@ test("8. the open run page follows the run from REPORTING to COMPLETE without a 
     const open = page.getByRole("link", { name: "Open sealed report" });
     await expect(open).toBeVisible({ timeout: 20_000 });
     await expect(open, "the link goes to the delivery page of this report, not back to this page").toHaveAttribute("href", /^\/delivery\/[A-Za-z0-9_-]+$/);
-    await expect(statCard(page, "Charged")).toContainText("€249.00");
+    await expect(statCard(page, "Budget used")).toContainText("€249.00");
     expect(await page.evaluate(() => window.__sameDocument), "the page updated itself: it was not reloaded").toBe(true);
   } finally {
     await abandonRun(runId, worker);

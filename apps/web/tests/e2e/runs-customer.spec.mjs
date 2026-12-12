@@ -170,8 +170,8 @@ test("a customer stops a run that is being worked on: the page follows the stop 
   expect(done.body).toEqual({ status: "CANCELLED", chargedCents: 1250, bundleId: null });
 
   await expect(runStatusBadge(page), "the open page learns that the run ended").toHaveText("CANCELLED", { timeout: 20_000 });
-  await expect(statCard(page, "Charged")).toContainText("€12.50");
-  await expect(statCard(page, "Charged")).toContainText("final amount");
+  await expect(statCard(page, "Budget used")).toContainText("€12.50");
+  await expect(statCard(page, "Budget used")).toContainText("final amount");
   await expect(page.getByText("The run was cancelled. The work done before the stop was charged and the rest of the hold is back on your balance.")).toBeVisible();
   expect(await page.evaluate(() => window.__sameDocument), "without a reload").toBe(true);
   const wallet = await prisma.wallet.findUniqueOrThrow({ where: { userId: user.id } });
@@ -277,7 +277,7 @@ test("a clean result: the open run page shows what was kept and what was credite
   await expect(card).toHaveAttribute("data-clean-result", "credited", { timeout: 20_000 });
   await expect(card).toContainText("Coverage was complete and nothing of medium severity or higher was confirmed.");
   await expect(card).toContainText("We credited €199.00 back to your balance. This run cost you €50.00.");
-  await expect(statCard(page, "Charged")).toContainText("€50.00");
+  await expect(statCard(page, "Budget used")).toContainText("€50.00");
   await expect(page.getByRole("link", { name: "Open sealed report" })).toBeVisible({ timeout: 20_000 });
   expect(await page.evaluate(() => window.__sameDocument), "the page updated itself").toBe(true);
 

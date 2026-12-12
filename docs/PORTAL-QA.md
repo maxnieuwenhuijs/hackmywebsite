@@ -605,7 +605,7 @@ Proof: `src/app/(portal)/assessments/[id]/page.tsx` > `statusSentence`. Test: `t
 Status: works.
 
 ### R9. What does the run page show while the run is active?
-Status, the package and its price ("Package", "Price"), "Charged" ("used so far"), a bar "% of cap" (the part of the price used, not site covered), briefings, live findings (title, endpoint, severity and status, never the evidence) and the "Swarm thinking" notes. The page asks for news about every 3.5 seconds and updates itself. It opens with the newest 100 notes and keeps at most 400 ("Showing the latest 400 of 670 notes.").
+Status, the package and its price ("Package", "Price"), "Budget used" ("used so far"), a bar "% of cap" (the part of the price used, not site covered), briefings, live findings (title, endpoint, severity and status, never the evidence) and the "Swarm thinking" notes. The page asks for news about every 3.5 seconds and updates itself. It opens with the newest 100 notes and keeps at most 400 ("Showing the latest 400 of 670 notes.").
 
 Proof: `src/components/portal/swarm-thinking.tsx` > `SwarmThinking`; `src/app/api/assessments/[id]/events/route.ts` > `GET`. Test: `tests/e2e/runs-customer.spec.mjs` > "the live notes keep coming, also past the first hundreds, and the page stays light".
 

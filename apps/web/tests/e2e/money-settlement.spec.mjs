@@ -75,9 +75,9 @@ test("four runs with four endings: for each one the wallet's rows add up to what
 
   for (const [name, runId] of Object.entries(runs)) {
     await page.goto(`/assessments/${runId}`);
-    const charged = await statCard(page, "Charged").locator("p").nth(1).innerText();
+    const charged = await statCard(page, "Budget used").locator("p").nth(1).innerText();
     expect(cents(charged), `${name}: the run page shows what the wallet shows`).toBe(inWallet[name]);
-    await expect(statCard(page, "Charged")).toContainText("final amount");
+    await expect(statCard(page, "Budget used")).toContainText("final amount");
     await expect(statCard(page, "Price")).toContainText("hold released");
   }
   await expect(page.getByText("The work done before the stop was charged and the rest of the hold is back on your balance.").first()).toBeVisible();
