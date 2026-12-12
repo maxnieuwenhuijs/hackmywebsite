@@ -65,7 +65,7 @@
     "none": "No language found"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Security test for your website by AI agents | hackmywebsite.ai",
     "description": "Fixed-price security tests of a site you own, run by specialist agents. Get evidence-backed findings and a sealed report only you can open.",
     "ogDescription": "Agent-run security assessments at a fixed price per package, with verified ownership and a sealed report delivered by a 48-hour code."
   },
@@ -1385,8 +1385,11 @@
       "more": "{count} more findings, the fix plan and what held up"
     },
     "hero": {
-      "start": "Start an assessment",
-      "how": "How it works"
+      "how": "See how a test goes",
+      "title": "Have your website tested by AI agents, before a hacker does it.",
+      "text": "A security test at a fixed price, from {price}. Only your own site, and only you read the report.",
+      "packages": "View the packages",
+      "service": "Website security test"
     },
     "side": {
       "title": "We are on your side.",
@@ -1396,7 +1399,7 @@
     },
     "method": {
       "title": "How it works, in four steps.",
-      "text": "You choose what we test and the most you want to spend. You can follow every step in your account."
+      "text": "You choose what we test and which package fits. You can follow every step in your account."
     },
     "team": {
       "title": "A dedicated team of trained AI agents.",
@@ -1410,7 +1413,7 @@
     },
     "pricing": {
       "title": "Prices.",
-      "text": "One fixed price per test, excluding VAT. A test never costs more than its price.",
+      "text": "You pay the package price up front, excluding VAT, and a test never costs more. If you stop a test early or we find nothing, the rest goes back to your balance.",
       "featured": "good first choice",
       "from": "from",
       "exVat": "excluding VAT",
@@ -1438,7 +1441,7 @@
       "text": "No black box. While the agents work, you see in your account what they are doing, what they found so far and how much of the price is used so far. You can stop the test at any moment.",
       "b1": "Updates while the test runs",
       "b2": "An email when it starts and when your report is ready",
-      "b3": "Stop any time, you only pay for what was used",
+      "b3": "Stop any time: you then pay only for the work done",
       "running": "Test running for 1 h 12 min",
       "badge": "Live",
       "used": "Used so far",
@@ -1464,10 +1467,8 @@
       "talk": "Talk to us"
     },
     "cta": {
-      "title": "Now it is your site's turn.",
-      "text": "You have seen how a test goes. Start yours in a few minutes.",
       "start": "Start now",
-      "prices": "View prices"
+      "choose": "Choose your package"
     },
     "guides": {
       "title": "Guides and use cases.",
@@ -1518,7 +1519,8 @@
         "title": "Only you can read it.",
         "text": "Your report is locked. Only you can open it. Each test has one fixed price."
       }
-    }
+    },
+    "skip": "Skip"
   },
   "swarmRoles": {
     "tablist": "Swarm agents",
@@ -1633,6 +1635,13 @@
       "switching": "This browser is signed in as {current} right now. Continuing switches it to the account above.",
       "button": "Sign in",
       "notAsked": "Did not ask for this? Close this page: nothing happens until the button is pressed"
+    },
+    "start": {
+      "eyebrow": "New test",
+      "title": "Start your first test.",
+      "intro": "Fill in your email address. If you are new, that makes your account. If you have been here before, it signs you in.",
+      "card": "Sign in or create an account",
+      "change": "Change"
     }
   },
   "confirmAddress": {
@@ -1709,12 +1718,14 @@
       "contents": {
         "0": "Several domains",
         "1": "Periodic tests"
-      }
+      },
+      "mailSubject": "Larger or recurring tests"
     },
     "elite": {
       "title": "Try our latest Elite agents",
       "note": "They work more thoroughly and use more tokens per task, so the price is higher."
-    }
+    },
+    "yours": "Your package"
   },
   "tiers": {
     "briefings": "Progress updates during the test",
@@ -2867,7 +2878,7 @@
           },
           "3": {
             "q": "What if I have more than one site?",
-            "a": "Each domain is added and verified on its own, and a test covers one of them. Several domains or periodic tests are agreed with us on request: write to hello@hackmywebsite.ai."
+            "a": "Each domain is added and verified on its own, and a test covers one of them. Several domains or periodic tests are agreed with us on request: write to info@hackmywebsite.ai."
           }
         }
       },
@@ -3281,7 +3292,7 @@
           },
           "3": {
             "q": "Can I test many client sites?",
-            "a": "Each domain is added and verified on its own, and a test covers one of them. Several domains or periodic tests are agreed with us on request: write to hello@hackmywebsite.ai."
+            "a": "Each domain is added and verified on its own, and a test covers one of them. Several domains or periodic tests are agreed with us on request: write to info@hackmywebsite.ai."
           }
         }
       },

@@ -6,6 +6,7 @@ import { CLEAN_REVIEW_THRESHOLD_CENTS, MAX_TOPUP_CENTS, MIN_TOPUP_CENTS, TOPUP_P
 import { checkRateLimit } from "@/lib/rate-limit";
 import { cancelStripeCheckout, paymentProvider, resyncStripePayment } from "@/lib/stripe-payments";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
+import { supportEmail } from "@/lib/email-sender";
 import { KEPT_ACTION, walletForDisplay } from "@/lib/wallet";
 import { ChatLink } from "@/components/chat/chat-link";
 import { Icon } from "@/components/icon";
@@ -441,7 +442,7 @@ export default async function WalletPage({
             <h2 className="mt-3 text-sm font-semibold text-slate-900">{t("questionsTitle")}</h2>
             <p className="mt-2 text-sm leading-6 text-slate-500">
               {t("questionsBefore")}{" "}
-              <a className="text-blue-700 hover:underline" href="mailto:hello@hackmywebsite.ai">hello@hackmywebsite.ai</a>{" "}
+              <a className="text-blue-700 hover:underline" href={`mailto:${supportEmail()}`}>{supportEmail()}</a>{" "}
               {t("questionsAfter")}
             </p>
             <ChatLink customer className={`${BTN_SECONDARY} mt-3 px-3 py-2 text-xs`}>

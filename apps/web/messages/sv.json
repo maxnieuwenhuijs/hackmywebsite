@@ -65,7 +65,7 @@
     "none": "Inget språk hittades"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Säkerhetstest av din webbplats med AI-agenter | hackmywebsite.ai",
     "description": "Säkerhetstester till fast pris av en webbplats du äger, utförda av specialiserade agenter. Få belagda fynd och en förseglad rapport som bara du kan öppna.",
     "ogDescription": "Säkerhetstester utförda av agenter till fast pris per paket, med verifierat ägarskap och en förseglad rapport som levereras med en kod som gäller i 48 timmar."
   },
@@ -1372,8 +1372,11 @@
       "more": "{count} fynd till, åtgärdsplanen och det som höll"
     },
     "hero": {
-      "start": "Starta ett test",
-      "how": "Så fungerar det"
+      "how": "Se hur ett test går till",
+      "title": "Låt AI-agenter testa din webbplats, innan en hackare gör det.",
+      "text": "Ett säkerhetstest till fast pris, från {price}. Bara din egen webbplats, och bara du läser rapporten.",
+      "packages": "Se paketen",
+      "service": "Säkerhetstest av webbplatser"
     },
     "side": {
       "title": "Vi står på din sida.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Så fungerar det, i fyra steg.",
-      "text": "Du väljer vad vi testar och hur mycket du högst vill lägga. Du kan följa varje steg i ditt konto."
+      "text": "Du väljer vad vi testar och vilket paket som passar. Du kan följa varje steg i ditt konto."
     },
     "team": {
       "title": "Ett eget team av tränade AI-agenter.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Priser.",
-      "text": "Ett fast pris per test, exklusive moms. Ett test kostar aldrig mer än sitt pris.",
+      "text": "Du betalar paketpriset i förväg, exklusive moms, och ett test kostar aldrig mer. Om du stoppar ett test i förtid eller om vi inte hittar något går resten tillbaka till ditt saldo.",
       "featured": "bra förstaval",
       "from": "från",
       "exVat": "exklusive moms",
@@ -1425,7 +1428,7 @@
       "text": "Ingen svart låda. Medan agenterna arbetar ser du i ditt konto vad de gör, vad de har hittat hittills och hur mycket av priset som har använts. Du kan stoppa testet när som helst.",
       "b1": "Uppdateringar medan testet pågår",
       "b2": "Ett mejl när det startar och när din rapport är klar",
-      "b3": "Stoppa när som helst, du betalar bara för det som använts",
+      "b3": "Stoppa när som helst: då betalar du bara för det utförda arbetet",
       "running": "Testet har pågått i 1 h 12 min",
       "badge": "Live",
       "used": "Använt hittills",
@@ -1451,10 +1454,8 @@
       "talk": "Prata med oss"
     },
     "cta": {
-      "title": "Nu är det din webbplats tur.",
-      "text": "Du har sett hur ett test går till. Starta ditt eget på några minuter.",
       "start": "Starta nu",
-      "prices": "Se priser"
+      "choose": "Välj ditt paket"
     },
     "guides": {
       "title": "Guider och användningsområden.",
@@ -1505,7 +1506,8 @@
         "title": "Bara du kan läsa den.",
         "text": "Din rapport är låst. Bara du kan öppna den. Varje test har ett fast pris."
       }
-    }
+    },
+    "skip": "Hoppa över"
   },
   "swarmRoles": {
     "tablist": "Agenter i svärmen",
@@ -1620,6 +1622,13 @@
       "switching": "Den här webbläsaren är just nu inloggad som {current}. Om du fortsätter byter den till kontot ovan.",
       "button": "Logga in",
       "notAsked": "Bad du inte om det? Stäng den här sidan: inget händer förrän knappen trycks"
+    },
+    "start": {
+      "eyebrow": "Nytt test",
+      "title": "Starta ditt första test.",
+      "intro": "Fyll i din e-postadress. Är du ny skapar vi ditt konto med den. Har du varit här förut loggar du in med den.",
+      "card": "Logga in eller skapa ett konto",
+      "change": "Ändra"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Flera domäner",
         "1": "Återkommande tester"
-      }
+      },
+      "mailSubject": "Större eller återkommande tester"
     },
     "elite": {
       "title": "Prova våra senaste Elite-agenter",
       "note": "De arbetar grundligare och använder fler tokens per uppgift, så priset är högre."
-    }
+    },
+    "yours": "Ditt paket"
   },
   "tiers": {
     "briefings": "Lägesrapporter under testet",

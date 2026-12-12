@@ -123,17 +123,71 @@ export const PACKAGES: TestPackage[] = [
   },
 ];
 
-/** The fourth card: no checkout, a mail to support. */
+/** The fourth card: no checkout, a mail to us. The subject of that mail is packages.onRequest.mailSubject, in the visitor's language. */
 export const ON_REQUEST = {
   name: "Larger or recurring",
   priceLabel: "On request",
   summary: "Several domains or periodic tests, agreed with us first.",
   contents: ["Several domains", "Periodic tests"],
-  mailSubject: "Larger or recurring tests",
 } as const;
 
 export function packageForTier(tier: string | null | undefined): TestPackage | null {
   return PACKAGES.find((entry) => entry.tier === tier) ?? null;
+}
+
+// ------------------------------------------------------------ the package a visitor picked
+//
+// A "Start" button on a price card names its package: "/start?package=pentest", with "&premium=1" for the
+// Elite agents. /start hands the choice to the order page ("/assessments/new?tier=PENTEST"), the sign-in
+// page shows it while the visitor signs in, and a cookie keeps it for a new customer who first has to
+// prove a domain and make a report key (src/app/start/route.ts).
+
+/** The name of a package in an address. */
+export const PACKAGE_SLUGS: Record<PackageTier, string> = { RECON: "quick-scan", PENTEST: "pentest", DEEP: "deep" };
+
+/** The package an address names, by its slug ("quick-scan") or its tier ("RECON"), in any case. Null for anything else. */
+export function tierFromAddress(value: unknown): PackageTier | null {
+  if (typeof value !== "string") return null;
+  const asked = value.trim().toLowerCase();
+  if (!asked || asked.length > 20) return null;
+  return PACKAGES.find((entry) => PACKAGE_SLUGS[entry.tier] === asked || entry.tier.toLowerCase() === asked)?.tier ?? null;
+}
+
+/** The address behind a "Start" button: "/start", "/start?package=pentest", "/start?package=pentest&premium=1". */
+export function startPath(tier?: PackageTier | null, premium = false): string {
+  const query = [tier ? `package=${PACKAGE_SLUGS[tier]}` : "", premium ? "premium=1" : ""].filter(Boolean).join("&");
+  return query ? `/start?${query}` : "/start";
+}
+
+/** The order page with the choice filled in: "/assessments/new?tier=PENTEST&premium=1". */
+export function orderPath(tier?: PackageTier | null, premium = false): string {
+  const query = [tier ? `tier=${tier}` : "", premium ? "premium=1" : ""].filter(Boolean).join("&");
+  return query ? `/assessments/new?${query}` : "/assessments/new";
+}
+
+export type PackageChoice = { tier: PackageTier | null; premium: boolean };
+
+/**
+ * The cookie that keeps the choice until the test is ordered, and how long it lasts: a new customer first proves
+ * a domain, which can take a few days. It is in the cookie statement (src/lib/legal/cookies.*.ts).
+ */
+export const PACKAGE_CHOICE_COOKIE = "hmw_package";
+export const PACKAGE_CHOICE_DAYS = 7;
+
+/** The value of that cookie: "PENTEST", "PENTEST.elite", or ".elite" when only the Elite box was ticked. */
+export function packageChoiceValue(choice: PackageChoice): string {
+  return `${choice.tier ?? ""}${choice.premium ? ".elite" : ""}`;
+}
+
+/** The choice a cookie value names. The value comes from a browser, so anything unknown means no choice. */
+export function packageChoiceFrom(value: unknown): PackageChoice | null {
+  if (typeof value !== "string" || !value || value.length > 20) return null;
+  const [name, flag, ...rest] = value.split(".");
+  if (rest.length || (flag !== undefined && flag !== "elite")) return null;
+  const tier = name ? (packageForTier(name)?.tier ?? null) : null;
+  if (name && !tier) return null;
+  const premium = flag === "elite";
+  return tier || premium ? { tier, premium } : null;
 }
 
 /** The price of a tier's package in euro cents. Throws for a tier that is not sold. */

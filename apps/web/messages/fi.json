@@ -65,7 +65,7 @@
     "none": "Kieltä ei löytynyt"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Tekoälyagenttien tietoturvatesti sivustollesi | hackmywebsite.ai",
     "description": "Kiinteähintaisia tietoturvatestejä omistamallesi sivustolle, erikoistuneiden agenttien tekemänä. Saat todisteisiin perustuvat havainnot ja sinetöidyn raportin, jonka vain sinä voit avata.",
     "ogDescription": "Agenttien tekemiä tietoturva-arviointeja kiinteään pakettihintaan, varmennetulla omistajuudella ja sinetöidyllä raportilla, joka toimitetaan 48 tuntia voimassa olevalla koodilla."
   },
@@ -1372,8 +1372,11 @@
       "more": "{count} havaintoa lisää, korjaussuunnitelma ja se, mikä kesti"
     },
     "hero": {
-      "start": "Aloita arviointi",
-      "how": "Miten se toimii"
+      "how": "Katso, miten testi etenee",
+      "title": "Anna tekoälyagenttien testata sivustosi, ennen kuin hakkeri tekee sen.",
+      "text": "Tietoturvatesti kiinteään hintaan, alkaen {price}. Vain oma sivustosi, ja vain sinä luet raportin.",
+      "packages": "Katso paketit",
+      "service": "Verkkosivuston tietoturvatesti"
     },
     "side": {
       "title": "Olemme sinun puolellasi.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Näin se toimii, neljässä vaiheessa.",
-      "text": "Valitset, mitä testaamme ja paljonko haluat enintään käyttää. Voit seurata jokaista vaihetta tililläsi."
+      "text": "Valitset, mitä testaamme ja mikä paketti sopii. Voit seurata jokaista vaihetta tililläsi."
     },
     "team": {
       "title": "Oma tiimi koulutettuja tekoälyagentteja.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Hinnat.",
-      "text": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa. Testi ei koskaan maksa enempää kuin sen hinta.",
+      "text": "Maksat paketin hinnan etukäteen, ilman arvonlisäveroa, eikä testi koskaan maksa enempää. Jos pysäytät testin kesken tai emme löydä mitään, loput palautuu saldoosi.",
       "featured": "hyvä ensimmäinen valinta",
       "from": "alkaen",
       "exVat": "ilman arvonlisäveroa",
@@ -1425,7 +1428,7 @@
       "text": "Ei mustaa laatikkoa. Agenttien työskennellessä näet tililläsi, mitä ne tekevät, mitä ne ovat tähän mennessä löytäneet ja paljonko hinnasta on käytetty. Voit pysäyttää testin milloin tahansa.",
       "b1": "Päivityksiä testin aikana",
       "b2": "Sähköposti, kun testi alkaa ja kun raporttisi on valmis",
-      "b3": "Pysäytä milloin vain, maksat vain käytetystä",
+      "b3": "Pysäytä milloin vain: maksat silloin vain tehdystä työstä",
       "running": "Testi käynnissä 1 h 12 min",
       "badge": "Live",
       "used": "Käytetty tähän mennessä",
@@ -1451,10 +1454,8 @@
       "talk": "Ota yhteyttä"
     },
     "cta": {
-      "title": "Nyt on sivustosi vuoro.",
-      "text": "Näit, miten testi etenee. Aloita omasi muutamassa minuutissa.",
       "start": "Aloita nyt",
-      "prices": "Katso hinnat"
+      "choose": "Valitse pakettisi"
     },
     "guides": {
       "title": "Oppaat ja käyttötapaukset.",
@@ -1505,7 +1506,8 @@
         "title": "Vain sinä voit lukea sen.",
         "text": "Raporttisi on lukittu. Vain sinä voit avata sen. Jokaisella testillä on yksi kiinteä hinta."
       }
-    }
+    },
+    "skip": "Ohita"
   },
   "swarmRoles": {
     "tablist": "Parven agentit",
@@ -1620,6 +1622,13 @@
       "switching": "Tämä selain on nyt kirjautunut käyttäjänä {current}. Jatkaminen vaihtaa sen yllä olevaan tiliin.",
       "button": "Kirjaudu",
       "notAsked": "Etkö pyytänyt tätä? Sulje tämä sivu: mitään ei tapahdu ennen kuin painiketta painetaan"
+    },
+    "start": {
+      "eyebrow": "Uusi testi",
+      "title": "Aloita ensimmäinen testisi.",
+      "intro": "Kirjoita sähköpostiosoitteesi. Jos olet uusi, luomme sillä tilisi. Jos olet käynyt täällä aiemmin, kirjaudut sillä sisään.",
+      "card": "Kirjaudu tai luo tili",
+      "change": "Vaihda"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Useita verkkotunnuksia",
         "1": "Säännölliset testit"
-      }
+      },
+      "mailSubject": "Laajemmat tai toistuvat testit"
     },
     "elite": {
       "title": "Kokeile uusimpia Elite-agenttejamme",
       "note": "Ne työskentelevät perusteellisemmin ja käyttävät enemmän tokeneita tehtävää kohden, joten hinta on korkeampi."
-    }
+    },
+    "yours": "Pakettisi"
   },
   "tiers": {
     "briefings": "Tilannepäivitykset testin aikana",

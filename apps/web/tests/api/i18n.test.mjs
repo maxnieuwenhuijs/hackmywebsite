@@ -48,8 +48,8 @@ test("every key renders as text in another locale, none as a raw key path", asyn
   // The locale files fall back to English per key (tests/unit/i18n-translator.test.mjs checks
   // that rule on the translator itself, without rewriting files under the running app).
   const html = await home({ cookie: "hmw-locale=de" });
-  // The footer is translated now; the brand title stays English in every locale.
+  // The footer and the title of the tab are translated; the name of the site stays as it is.
   assert.match(html, /Nur autorisierte Prüfungen\. Das Eigentum wird vor dem Start eines Laufs geprüft\./);
-  assert.match(html, /<title>You gotta hack yourself before they wreck yourself<\/title>/);
+  assert.match(html, /<title>Sicherheitstest für Ihre Website durch KI-Agenten \| hackmywebsite\.ai<\/title>/);
   assert.doesNotMatch(html, />s*(footer|siteHeader|home).[a-zA-Z.]+s*</);
 });

@@ -65,7 +65,7 @@
     "none": "Nenhum idioma encontrado"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Teste de segurança do seu site por agentes de IA | hackmywebsite.ai",
     "description": "Testes de segurança a preço fixo de um site que é seu, feitos por agentes especializados. Receba conclusões fundamentadas em provas e um relatório selado que só o senhor pode abrir.",
     "ogDescription": "Avaliações de segurança feitas por agentes, a preço fixo por pacote, com propriedade verificada e um relatório selado entregue através de um código válido por 48 horas."
   },
@@ -1372,8 +1372,11 @@
       "more": "Mais {count} conclusões, o plano de correção e o que resistiu"
     },
     "hero": {
-      "start": "Iniciar uma avaliação",
-      "how": "Como funciona"
+      "how": "Veja como decorre um teste",
+      "title": "Ponha agentes de IA a testar o seu site, antes que um hacker o faça.",
+      "text": "Um teste de segurança a preço fixo, a partir de {price}. Apenas o seu próprio site, e o relatório só é lido por si.",
+      "packages": "Ver os pacotes",
+      "service": "Teste de segurança de sites"
     },
     "side": {
       "title": "Estamos do seu lado.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Como funciona, em quatro passos.",
-      "text": "Escolhe o que testamos e o máximo que quer gastar. Pode acompanhar cada passo na sua conta."
+      "text": "Escolhe o que testamos e que pacote se adequa. Pode acompanhar cada passo na sua conta."
     },
     "team": {
       "title": "Uma equipa dedicada de agentes de IA treinados.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Preços.",
-      "text": "Um preço fixo por teste, sem IVA. Um teste nunca custa mais do que o seu preço.",
+      "text": "Paga o preço do pacote antecipadamente, sem IVA, e um teste nunca custa mais. Se parar um teste antes do fim ou se não encontrarmos nada, o resto volta para o seu saldo.",
       "featured": "boa primeira escolha",
       "from": "desde",
       "exVat": "sem IVA",
@@ -1425,7 +1428,7 @@
       "text": "Nada de caixa negra. Enquanto os agentes trabalham, vê na sua conta o que estão a fazer, o que encontraram até agora e quanto do preço já foi usado. Pode parar o teste a qualquer momento.",
       "b1": "Atualizações enquanto o teste decorre",
       "b2": "Um e-mail quando começa e quando o seu relatório está pronto",
-      "b3": "Pare quando quiser, paga apenas o que foi usado",
+      "b3": "Pare quando quiser: nesse caso paga apenas o trabalho feito",
       "running": "Teste em curso há 1 h 12 min",
       "badge": "Em direto",
       "used": "Usado até agora",
@@ -1451,10 +1454,8 @@
       "talk": "Fale connosco"
     },
     "cta": {
-      "title": "Agora é a vez do seu site.",
-      "text": "Viu como decorre um teste. Inicie o seu em poucos minutos.",
       "start": "Começar agora",
-      "prices": "Ver preços"
+      "choose": "Escolha o seu pacote"
     },
     "guides": {
       "title": "Guias e casos de utilização.",
@@ -1505,7 +1506,8 @@
         "title": "Só o senhor o pode ler.",
         "text": "O seu relatório está trancado. Só o senhor o pode abrir. Cada teste tem um preço fixo."
       }
-    }
+    },
+    "skip": "Saltar"
   },
   "swarmRoles": {
     "tablist": "Agentes do enxame",
@@ -1620,6 +1622,13 @@
       "switching": "Este navegador tem neste momento sessão iniciada como {current}. Se continuar, muda para a conta acima.",
       "button": "Iniciar sessão",
       "notAsked": "Não pediu isto? Feche esta página: nada acontece até carregar no botão"
+    },
+    "start": {
+      "eyebrow": "Novo teste",
+      "title": "Inicie o seu primeiro teste.",
+      "intro": "Introduza o seu endereço de email. Se é novo, criamos a sua conta com ele. Se já esteve aqui, inicia sessão com ele.",
+      "card": "Iniciar sessão ou criar conta",
+      "change": "Alterar"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Vários domínios",
         "1": "Testes periódicos"
-      }
+      },
+      "mailSubject": "Testes maiores ou recorrentes"
     },
     "elite": {
       "title": "Experimente os nossos agentes Elite mais recentes",
       "note": "Trabalham mais a fundo e usam mais tokens por tarefa, por isso o preço é mais alto."
-    }
+    },
+    "yours": "O seu pacote"
   },
   "tiers": {
     "briefings": "Atualizações de progresso durante o teste",

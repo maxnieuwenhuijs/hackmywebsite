@@ -5,10 +5,12 @@ import Link from "next/link";
 import { ChatLink } from "@/components/chat/chat-link";
 import { Icon } from "@/components/icon";
 import { FindingIcon } from "@/components/finding-icon";
+import { JsonLd } from "@/components/guides/rich-text";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { durationBand } from "@/lib/assessments";
-import { ON_REQUEST, PACKAGES, formatPrice, packagePriceCents } from "@/lib/packages";
+import { COMPANY } from "@/lib/company";
+import { ON_REQUEST, PACKAGES, PRICE_CURRENCY, formatPrice, packagePriceCents, startPath } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import type { PackageTier } from "@/lib/packages";
 import { scannerAddressForTags } from "@/lib/scanner-address";
@@ -28,8 +30,9 @@ import { leaveAddressWithoutText } from "@/i18n/page";
 import { getI18n, getLocale, getT } from "@/i18n/server";
 import { guideCard, guideValues, hasGuideText } from "@/lib/guide-content";
 import { GUIDES, GUIDES_PATH, GUIDE_KINDS, guidePath } from "@/lib/guides";
-import { hrefFor, pageAlternates } from "@/lib/page-languages";
-import { SITE_NAME } from "@/lib/site";
+import { hrefFor, pageAlternates, pageUrl } from "@/lib/page-languages";
+import { shareImages } from "@/lib/share-image";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Formatters, Translate } from "@/i18n/translator";
 
 // The title and description come from the root layout. The homepage adds its own address, so a
@@ -37,10 +40,13 @@ import type { Formatters, Translate } from "@/i18n/translator";
 // the address of the homepage in every other language (src/lib/page-languages.ts).
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT("meta");
-  const alternates = pageAlternates(await getLocale(), "/");
+  const locale = await getLocale();
+  const alternates = pageAlternates(locale, "/");
+  const images = shareImages(locale, (await getT("home"))("hero.title"));
   return {
     alternates,
-    openGraph: { title: t("title"), description: t("ogDescription"), url: alternates.canonical, siteName: SITE_NAME, type: "website" },
+    openGraph: { title: t("title"), description: t("ogDescription"), url: alternates.canonical, siteName: SITE_NAME, type: "website", images },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("ogDescription"), images },
   };
 }
 
@@ -67,7 +73,6 @@ const ownership = [
 ];
 
 // Prices and run times come from the packages the portal sells (src/lib/packages.ts), so this page cannot drift from them.
-const quoteHref = `mailto:hello@hackmywebsite.ai?subject=${encodeURIComponent(ON_REQUEST.mailSubject)}`;
 const FAQ_KEYS = ["pentest", "firstRun", "cost", "clean", "fails", "cancel", "expire", "read", "open", "passphrase", "own", "subdomains", "client", "duration"];
 
 // The reviews section is off for now: its cards are invented examples (src/components/review-marquee.tsx).
@@ -90,26 +95,51 @@ const CARD_BUTTON = `${BTN_PRIMARY} w-full px-4 py-3 text-center text-sm`;
 /** Points at the note about a clean result under the packages. Small, and up where the price ends. */
 const STAR = <span className="relative -top-2.5 ml-0.5 text-sm font-normal text-slate-400">*</span>;
 
+/** Where the packages are on this page. */
+const PRICING = "#pricing";
+
 /**
- * The same way in from every section: one button to the start of a test, with at most one quieter
- * link. The link comes first and the button last, where a left-to-right reader ends up.
+ * The same way on from every section: one button, with at most one quieter link. The link comes first
+ * and the button last, where a left-to-right reader ends up.
+ *
+ * Above the packages the button leads down to them (href={PRICING}): a visitor who has not picked a
+ * package yet has nothing to start. From the packages on it leads to the start of a test.
  */
-function Cta({ label, dark, className = "", children }: { label: string; dark?: boolean; className?: string; children?: ReactNode }) {
+function Cta({ label, href = "/start", dark, className = "", children }: { label: string; href?: string; dark?: boolean; className?: string; children?: ReactNode }) {
+  const down = href.startsWith("#");
+  const look = `group inline-flex items-center gap-2 rounded-[2px] px-5 py-3 text-sm font-medium transition-colors ${
+    dark
+      ? "bg-linear-to-r from-white to-blue-100 text-slate-900 hover:to-blue-200"
+      : "bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-[0_10px_24px_-14px_rgba(37,99,235,0.55)] hover:from-blue-700 hover:to-blue-600"
+  }`;
   return (
     <div className={`flex flex-wrap items-center gap-x-8 gap-y-4 ${className}`}>
       {children}
-      <Link
-        href="/start"
-        className={`group inline-flex items-center gap-2 rounded-[2px] px-5 py-3 text-sm font-medium transition-colors ${
-          dark
-            ? "bg-linear-to-r from-white to-blue-100 text-slate-900 hover:to-blue-200"
-            : "bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-[0_10px_24px_-14px_rgba(37,99,235,0.55)] hover:from-blue-700 hover:to-blue-600"
-        }`}
-      >
-        {label}
-        <Icon name="arrow_forward" size={18} className="transition-transform group-hover:translate-x-0.5" />
-      </Link>
+      {down ? (
+        <a href={href} className={look} data-cta="packages">
+          {label}
+          <Icon name="arrow_downward" size={18} className="transition-transform group-hover:translate-y-0.5" />
+        </a>
+      ) : (
+        <Link href={href} className={look} data-cta="start">
+          {label}
+          <Icon name="arrow_forward" size={18} className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+        </Link>
+      )}
     </div>
+  );
+}
+
+/** A translated sentence with one value set in bold, wherever the language puts it. */
+function withStrong(sentence: (marker: string) => string, value: string) {
+  const MARKER = "\uE000";
+  const [before, after = ""] = sentence(MARKER).split(MARKER);
+  return (
+    <>
+      {before}
+      <strong className="font-semibold text-slate-900">{value}</strong>
+      {after}
+    </>
   );
 }
 
@@ -197,6 +227,14 @@ export default async function HomePage() {
   };
   const caption = (key: string) => ({ title: tf.t(`captions.${key}.title`), text: tf.t(`captions.${key}.text`) });
   const start = t("cta.start");
+  const choose = t("cta.choose");
+  // The cheapest package, for "from" in the hero.
+  const lowest = Math.min(...PACKAGES.map((entry) => entry.priceCents));
+  // One address for a quote, with the subject in the visitor's language.
+  const quoteHref = `mailto:${COMPANY.email}?subject=${encodeURIComponent(tp.t("onRequest.mailSubject"))}`;
+  const url = pageUrl(locale, "/");
+  const metaDescription = (await getT("meta"))("description");
+  const faq = FAQ_KEYS.map((key) => ({ question: t(`faq.${key}.q`), answer: t(`faq.${key}.a`, faqValues) }));
   const tg = await getI18n("guides");
   const guideValuesNow = guideValues(f, tb.t);
   const guides = GUIDES.filter(hasGuideText).map((guide) => ({ guide, ...guideCard(guide, tg.t, guideValuesNow) }));
@@ -204,28 +242,74 @@ export default async function HomePage() {
     <main>
       <SiteHeader />
 
+      {/* Who we are, what we sell and what it costs, for a search engine and for a card on LinkedIn or WhatsApp. */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: SITE_NAME,
+              legalName: COMPANY.name,
+              url: SITE_URL,
+              logo: `${SITE_URL}/icon.svg`,
+              email: COMPANY.email,
+              telephone: COMPANY.phoneHref.replace("tel:", ""),
+              vatID: COMPANY.vat,
+              address: { "@type": "PostalAddress", addressLocality: "Almere", addressCountry: "NL" },
+            },
+            {
+              "@type": "Service",
+              "@id": `${url}#service`,
+              name: t("hero.service"),
+              description: metaDescription,
+              url,
+              inLanguage: locale,
+              provider: { "@id": `${SITE_URL}/#organization` },
+              offers: PACKAGES.map((entry) => ({
+                "@type": "Offer",
+                name: tp.t(`${entry.tier}.name`),
+                description: tp.t(`${entry.tier}.summary`),
+                url: `${SITE_URL}${startPath(entry.tier)}`,
+                priceCurrency: PRICE_CURRENCY.toUpperCase(),
+                ...(entry.fromPrice
+                  ? { priceSpecification: { "@type": "PriceSpecification", minPrice: entry.priceCents / 100, priceCurrency: PRICE_CURRENCY.toUpperCase(), valueAddedTaxIncluded: false } }
+                  : { price: entry.priceCents / 100, priceSpecification: { "@type": "PriceSpecification", price: entry.priceCents / 100, priceCurrency: PRICE_CURRENCY.toUpperCase(), valueAddedTaxIncluded: false } }),
+              })),
+            },
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              inLanguage: locale,
+              mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
+            },
+          ],
+        }}
+      />
+
       <section className="flex min-h-[100svh] items-center border-b border-slate-200 bg-white pb-24 pt-36">
         <div className="mx-auto w-full max-w-6xl px-6">
           <div className="max-w-3xl">
-            <h1 className="font-display text-[clamp(1.7rem,5.2vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.035em] text-slate-900">
-              <span className="block">You gotta hack yourself</span>
-              <span className="mt-1 block w-fit font-accent text-[0.78em] font-normal italic tracking-[-0.01em] bg-linear-to-r from-slate-400 via-slate-400 to-blue-400 bg-clip-text pb-[0.06em] text-transparent">
-                before they wreck yourself.
-              </span>
+            {/* The line the site is named after: a small one above the headline, English in every language. */}
+            <p lang="en" className="font-accent text-base italic text-slate-500 sm:text-lg" data-hero-line>
+              You gotta hack yourself before they wreck yourself.
+            </p>
+            <h1 className="mt-5 font-display text-[clamp(2rem,5.2vw,3.75rem)] font-medium leading-[1.08] tracking-[-0.035em] text-slate-900">
+              {t("hero.title")}
             </h1>
-            <div className="mt-10 space-y-1 text-base leading-7 text-slate-500">
-              <p>Cause they&apos;ll be bad for your health</p>
-              <p>They come real stealth, dropping swarms on your .coms</p>
-              <p>Sounding no alarms</p>
-            </div>
-            <div className="mt-12 flex flex-wrap items-center gap-8">
-              <Link
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-600" data-hero-text>
+              {withStrong((marker) => t("hero.text", { price: marker }), price(lowest))}
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-8">
+              <a
                 className="rounded-[2px] bg-linear-to-r from-blue-600 to-blue-500 px-5 py-3 text-sm font-medium text-white shadow-[0_10px_24px_-14px_rgba(37,99,235,0.55)] transition-colors hover:from-blue-700 hover:to-blue-600"
-                href="/start"
+                href={PRICING}
+                data-hero-packages
               >
-                {t("hero.start")}
-              </Link>
-              <a className="group inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900" href="#how">
+                {t("hero.packages")}
+              </a>
+              <a className="group inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900" href="#how" data-hero-how>
                 {t("hero.how")}
                 <Icon
                   name="arrow_downward"
@@ -284,26 +368,6 @@ export default async function HomePage() {
         />
       </ClientMessages>
 
-      {/* Straight after the film: whoever has seen enough can start here. Same ground as the film's last frame. */}
-      <section className="relative flex min-h-[70svh] flex-col items-center justify-center overflow-hidden border-b border-slate-200 bg-slate-50 py-28 text-center sm:py-36">
-        <div className="relative mx-auto flex max-w-2xl flex-col items-center px-6">
-          <Reveal>
-            <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{t("cta.title")}</h2>
-            <p className="mx-auto mt-6 max-w-md text-base leading-7 text-slate-600">
-              {t("cta.text")}
-            </p>
-          </Reveal>
-          <Reveal delay={80}>
-            <Cta label={start} className="mt-10 justify-center">
-              <a className={QUIET_LINK} href="#pricing">
-                {t("cta.prices")}
-                <Icon name="arrow_downward" size={18} className="text-blue-700 transition-transform group-hover:translate-y-0.5" />
-              </a>
-            </Cta>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="flex min-h-[90svh] flex-col justify-center border-b border-slate-200 bg-slate-50 py-28 sm:py-36">
         <div className="mx-auto grid max-w-6xl gap-16 px-6 lg:grid-cols-[1fr_1fr] lg:items-start">
           <Reveal>
@@ -321,7 +385,7 @@ export default async function HomePage() {
                 {t("side.p3")}
               </p>
             </div>
-            <Cta label={start} className="mt-8" />
+            <Cta label={choose} href={PRICING} className="mt-8" />
           </Reveal>
           <div className="grid gap-4">
             {promises.map((item, index) => (
@@ -365,7 +429,7 @@ export default async function HomePage() {
             ))}
           </div>
           <Reveal delay={steps.length * 70}>
-            <Cta label={start} className="mt-12" />
+            <Cta label={choose} href={PRICING} className="mt-12" />
           </Reveal>
         </div>
       </section>
@@ -388,7 +452,7 @@ export default async function HomePage() {
             </ClientMessages>
           </Reveal>
           <Reveal delay={120}>
-            <Cta label={start} className="mt-12">
+            <Cta label={choose} href={PRICING} className="mt-12">
               <Link className={QUIET_LINK} href={href("/sample-report")}>
                 {t("evidence.cta")}
                 <Icon name="arrow_forward" size={18} className="text-blue-700 transition-transform group-hover:translate-x-0.5" />
@@ -489,12 +553,12 @@ export default async function HomePage() {
                     </ul>
                     <div className="mt-auto pt-10">
                       <div className="group-has-[.elite-check:checked]:hidden">
-                        <Link className={CARD_BUTTON} href="/start">
+                        <Link className={CARD_BUTTON} href={startPath(entry.tier)} data-start-package={entry.tier}>
                           {t("pricing.start")}
                         </Link>
                       </div>
                       <div className="hidden group-has-[.elite-check:checked]:block">
-                        <Link className={CARD_BUTTON} href="/start?premium=1">
+                        <Link className={CARD_BUTTON} href={startPath(entry.tier, true)} data-start-package={`${entry.tier}-elite`}>
                           {t("pricing.startElite")}
                         </Link>
                       </div>
@@ -517,9 +581,15 @@ export default async function HomePage() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-10">
-                  <a className={CARD_BUTTON} href={quoteHref}>
+                  <a className={CARD_BUTTON} href={quoteHref} data-quote>
                     {t("pricing.quote")}
                   </a>
+                  {/* The same address and number as text: a mail link does nothing on a computer without a mail program. */}
+                  <p className="mt-3 text-xs leading-5 text-slate-500" data-quote-contact>
+                    <a className="hover:text-slate-900" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+                    <br />
+                    <a className="hover:text-slate-900" href={COMPANY.phoneHref} dir="ltr">{COMPANY.phone}</a>
+                  </p>
                 </div>
               </div>
             </Reveal>
@@ -729,7 +799,7 @@ export default async function HomePage() {
             <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{t("questions")}</h2>
           </Reveal>
           <div className="mt-12 grid gap-x-12 md:grid-cols-2 md:items-start">
-            {FAQ_KEYS.map((key) => [t(`faq.${key}.q`), t(`faq.${key}.a`, faqValues)]).map(([question, answer], index) => (
+            {faq.map(({ question, answer }, index) => (
               <Reveal key={question} delay={index * 40}>
                 <details className="group border-b border-slate-200 py-5">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-medium text-slate-900 [&::-webkit-details-marker]:hidden">

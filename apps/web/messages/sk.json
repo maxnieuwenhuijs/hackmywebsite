@@ -65,7 +65,7 @@
     "none": "Žiadny jazyk sa nenašiel"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Bezpečnostný test vášho webu od AI agentov | hackmywebsite.ai",
     "description": "Bezpečnostné testy vášho webu za pevnú cenu, ktoré vykonávajú špecializovaní agenti. Získajte zistenia podložené dôkazmi a zapečatenú správu, ktorú otvoríte len vy.",
     "ogDescription": "Bezpečnostné testy vykonávané agentmi za pevnú cenu za balík, s overeným vlastníctvom a zapečatenou správou doručenou pomocou kódu platného 48 hodín."
   },
@@ -1372,8 +1372,11 @@
       "more": "{count, plural, one {Ešte # zistenie} few {Ešte # zistenia} many {Ešte # zistenia} other {Ešte # zistení}}, plán opráv a čo obstálo"
     },
     "hero": {
-      "start": "Spustiť test",
-      "how": "Ako to funguje"
+      "how": "Pozrite si, ako test prebieha",
+      "title": "Nechajte svoj web otestovať AI agentmi skôr, než to urobí hacker.",
+      "text": "Bezpečnostný test za pevnú cenu, od {price}. Len váš vlastný web a správu čítate len vy.",
+      "packages": "Pozrieť balíky",
+      "service": "Bezpečnostný test webu"
     },
     "side": {
       "title": "Sme na vašej strane.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Ako to funguje, v štyroch krokoch.",
-      "text": "Vyberiete si, čo otestujeme a koľko najviac chcete minúť. Každý krok môžete sledovať vo svojom účte."
+      "text": "Vyberiete si, čo otestujeme a ktorý balík sa hodí. Každý krok môžete sledovať vo svojom účte."
     },
     "team": {
       "title": "Vyhradený tím vyškolených AI agentov.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Ceny.",
-      "text": "Jedna pevná cena za test, bez DPH. Test nikdy nestojí viac, než je jeho cena.",
+      "text": "Cenu balíka platíte vopred, bez DPH, a test nikdy nestojí viac. Ak test zastavíte skôr alebo nič nenájdeme, zvyšok sa vráti do vášho zostatku.",
       "featured": "dobrá prvá voľba",
       "from": "od",
       "exVat": "bez DPH",
@@ -1425,7 +1428,7 @@
       "text": "Žiadna čierna skrinka. Kým agenti pracujú, vo svojom účte vidíte, čo robia, čo zatiaľ našli a koľko z ceny sa zatiaľ využilo. Test môžete kedykoľvek zastaviť.",
       "b1": "Aktualizácie počas testu",
       "b2": "E-mail pri spustení a keď je správa pripravená",
-      "b3": "Zastavte kedykoľvek, platíte len za využité",
+      "b3": "Zastavte kedykoľvek: vtedy platíte len za vykonanú prácu",
       "running": "Test beží 1 h 12 min",
       "badge": "Naživo",
       "used": "Zatiaľ využité",
@@ -1451,10 +1454,8 @@
       "talk": "Napíšte nám"
     },
     "cta": {
-      "title": "Teraz je na rade váš web.",
-      "text": "Videli ste, ako test prebieha. Ten svoj spustíte za pár minút.",
       "start": "Začať hneď",
-      "prices": "Zobraziť ceny"
+      "choose": "Vyberte si svoj balík"
     },
     "guides": {
       "title": "Návody a príklady použitia.",
@@ -1505,7 +1506,8 @@
         "title": "Prečítať si ju môžete len vy.",
         "text": "Vaša správa je zamknutá. Otvoriť ju môžete len vy. Každý test má jednu pevnú cenu."
       }
-    }
+    },
+    "skip": "Preskočiť"
   },
   "swarmRoles": {
     "tablist": "Agenti roja",
@@ -1620,6 +1622,13 @@
       "switching": "Tento prehliadač je práve prihlásený ako {current}. Pokračovaním ho prepnete na účet uvedený vyššie.",
       "button": "Prihlásiť sa",
       "notAsked": "Nežiadali ste o to? Zatvorte túto stránku: kým nestlačíte tlačidlo, nič sa nestane"
+    },
+    "start": {
+      "eyebrow": "Nový test",
+      "title": "Spustite svoj prvý test.",
+      "intro": "Zadajte svoju e-mailovú adresu. Ak ste tu prvýkrát, vytvoríme vám s ňou účet. Ak už účet máte, prihlásite sa ňou.",
+      "card": "Prihlásiť sa alebo vytvoriť účet",
+      "change": "Zmeniť"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Viacero domén",
         "1": "Pravidelné testy"
-      }
+      },
+      "mailSubject": "Väčšie alebo opakované testy"
     },
     "elite": {
       "title": "Vyskúšajte našich najnovších agentov Elite",
       "note": "Pracujú dôkladnejšie a na každú úlohu spotrebujú viac tokenov, preto je cena vyššia."
-    }
+    },
+    "yours": "Váš balík"
   },
   "tiers": {
     "briefings": "Priebežné správy počas testu",

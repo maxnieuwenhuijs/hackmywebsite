@@ -65,7 +65,7 @@
     "none": "Intet sprog fundet"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Sikkerhedstest af dit site med AI-agenter | hackmywebsite.ai",
     "description": "Sikkerhedstest til fast pris af et site, du ejer, udført af specialiserede agenter. Få dokumenterede fund og en forseglet rapport, som kun du kan åbne.",
     "ogDescription": "Sikkerhedstest udført af agenter til fast pris pr. pakke, med bekræftet ejerskab og en forseglet rapport, der leveres med en kode, som gælder i 48 timer."
   },
@@ -1372,8 +1372,11 @@
       "more": "{count} fund mere, løsningsplanen og det, der holdt"
     },
     "hero": {
-      "start": "Start en test",
-      "how": "Sådan virker det"
+      "how": "Se, hvordan en test forløber",
+      "title": "Lad AI-agenter teste dit site, før en hacker gør det.",
+      "text": "En sikkerhedstest til fast pris, fra {price}. Kun dit eget site, og kun du læser rapporten.",
+      "packages": "Se pakkerne",
+      "service": "Sikkerhedstest af websites"
     },
     "side": {
       "title": "Vi er på din side.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Sådan virker det, i fire trin.",
-      "text": "Du vælger, hvad vi tester, og det højeste beløb, du vil bruge. Du kan følge hvert trin på din konto."
+      "text": "Du vælger, hvad vi tester, og hvilken pakke der passer. Du kan følge hvert trin på din konto."
     },
     "team": {
       "title": "Et dedikeret team af trænede AI-agenter.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Priser.",
-      "text": "Én fast pris pr. test, ekskl. moms. En test koster aldrig mere end prisen.",
+      "text": "Du betaler pakkeprisen på forhånd, ekskl. moms, og en test koster aldrig mere. Stopper du en test før tid, eller finder vi intet, går resten tilbage til din saldo.",
       "featured": "godt første valg",
       "from": "fra",
       "exVat": "ekskl. moms",
@@ -1425,7 +1428,7 @@
       "text": "Ingen sort boks. Mens agenterne arbejder, ser du på din konto, hvad de laver, hvad de har fundet indtil nu, og hvor meget af prisen der er brugt. Du kan stoppe testen når som helst.",
       "b1": "Opdateringer, mens testen kører",
       "b2": "En e-mail, når den starter, og når din rapport er klar",
-      "b3": "Stop når som helst, du betaler kun for det brugte",
+      "b3": "Stop når som helst: så betaler du kun for det udførte arbejde",
       "running": "Testen har kørt i 1 t 12 min",
       "badge": "Live",
       "used": "Brugt indtil nu",
@@ -1451,10 +1454,8 @@
       "talk": "Tal med os"
     },
     "cta": {
-      "title": "Nu er det dit sites tur.",
-      "text": "Du har set, hvordan en test forløber. Start din egen på få minutter.",
       "start": "Start nu",
-      "prices": "Se priser"
+      "choose": "Vælg din pakke"
     },
     "guides": {
       "title": "Guider og anvendelser.",
@@ -1505,7 +1506,8 @@
         "title": "Kun du kan læse den.",
         "text": "Din rapport er låst. Kun du kan åbne den. Hver test har én fast pris."
       }
-    }
+    },
+    "skip": "Spring over"
   },
   "swarmRoles": {
     "tablist": "Agenter i sværmen",
@@ -1620,6 +1622,13 @@
       "switching": "Denne browser er lige nu logget ind som {current}. Fortsætter du, skifter den til kontoen ovenfor.",
       "button": "Log ind",
       "notAsked": "Har du ikke bedt om det? Luk denne side: der sker intet, før der trykkes på knappen"
+    },
+    "start": {
+      "eyebrow": "Ny test",
+      "title": "Start din første test.",
+      "intro": "Skriv din e-mailadresse. Er du ny, opretter vi din konto med den. Har du været her før, logger du ind med den.",
+      "card": "Log ind eller opret en konto",
+      "change": "Skift"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Flere domæner",
         "1": "Periodiske test"
-      }
+      },
+      "mailSubject": "Større eller tilbagevendende tests"
     },
     "elite": {
       "title": "Prøv vores nyeste Elite-agenter",
       "note": "De arbejder grundigere og bruger flere tokens pr. opgave, så prisen er højere."
-    }
+    },
+    "yours": "Din pakke"
   },
   "tiers": {
     "briefings": "Statusopdateringer under testen",

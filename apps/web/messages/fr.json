@@ -65,7 +65,7 @@
     "none": "Aucune langue trouvée"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Test de sécurité de votre site web par des agents IA | hackmywebsite.ai",
     "description": "Des tests de sécurité à prix fixe d’un site qui vous appartient, menés par des agents spécialisés. Recevez des constats étayés par des preuves et un rapport scellé que vous seul pouvez ouvrir.",
     "ogDescription": "Des évaluations de sécurité menées par des agents, à prix fixe par formule, avec propriété vérifiée et un rapport scellé remis via un code valable 48 heures."
   },
@@ -1372,8 +1372,11 @@
       "more": "{count} constats de plus, le plan de correction et ce qui a tenu bon"
     },
     "hero": {
-      "start": "Lancer une évaluation",
-      "how": "Comment ça marche"
+      "how": "Voir comment se déroule un test",
+      "title": "Faites tester votre site web par des agents IA, avant qu’un hacker ne le fasse.",
+      "text": "Un test de sécurité à prix fixe, à partir de {price}. Uniquement votre propre site, et vous seul lisez le rapport.",
+      "packages": "Voir les formules",
+      "service": "Test de sécurité de sites web"
     },
     "side": {
       "title": "Nous sommes de votre côté.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Comment ça marche, en quatre étapes.",
-      "text": "Vous choisissez ce que nous testons et le montant maximal que vous voulez dépenser. Vous pouvez suivre chaque étape dans votre compte."
+      "text": "Vous choisissez ce que nous testons et la formule qui convient. Vous pouvez suivre chaque étape dans votre compte."
     },
     "team": {
       "title": "Une équipe dédiée d’agents IA formés.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Tarifs.",
-      "text": "Un prix fixe par test, hors TVA. Un test ne coûte jamais plus que son prix.",
+      "text": "Vous payez le prix de la formule à l’avance, hors TVA, et un test ne coûte jamais plus. Si vous arrêtez un test avant la fin ou si nous ne trouvons rien, le reste revient sur votre solde.",
       "featured": "bon premier choix",
       "from": "à partir de",
       "exVat": "hors TVA",
@@ -1425,7 +1428,7 @@
       "text": "Pas de boîte noire. Pendant que les agents travaillent, vous voyez dans votre compte ce qu’ils font, ce qu’ils ont trouvé jusqu’ici et quelle part du prix est déjà utilisée. Vous pouvez arrêter le test à tout moment.",
       "b1": "Des mises à jour pendant le test",
       "b2": "Un e-mail au démarrage et quand votre rapport est prêt",
-      "b3": "Arrêtez quand vous voulez, vous ne payez que ce qui a été utilisé",
+      "b3": "Arrêtez quand vous voulez : vous ne payez alors que le travail effectué",
       "running": "Test en cours depuis 1 h 12 min",
       "badge": "En direct",
       "used": "Utilisé jusqu’ici",
@@ -1451,10 +1454,8 @@
       "talk": "Nous contacter"
     },
     "cta": {
-      "title": "Maintenant, c'est au tour de votre site.",
-      "text": "Vous avez vu comment se déroule un test. Lancez le vôtre en quelques minutes.",
       "start": "Commencer maintenant",
-      "prices": "Voir les tarifs"
+      "choose": "Choisissez votre formule"
     },
     "guides": {
       "title": "Guides et cas d’usage.",
@@ -1505,7 +1506,8 @@
         "title": "Vous seul pouvez le lire.",
         "text": "Votre rapport est verrouillé. Vous seul pouvez l’ouvrir. Chaque test a un prix fixe."
       }
-    }
+    },
+    "skip": "Passer"
   },
   "swarmRoles": {
     "tablist": "Agents de l’essaim",
@@ -1620,6 +1622,13 @@
       "switching": "Ce navigateur est actuellement connecté en tant que {current}. Continuer le fera passer au compte ci-dessus.",
       "button": "Se connecter",
       "notAsked": "Vous n’avez rien demandé ? Fermez cette page : rien ne se passe tant que le bouton n’est pas cliqué"
+    },
+    "start": {
+      "eyebrow": "Nouveau test",
+      "title": "Lancez votre premier test.",
+      "intro": "Saisissez votre adresse e-mail. Si vous êtes nouveau, elle sert à créer votre compte. Si vous êtes déjà venu, elle vous connecte.",
+      "card": "Se connecter ou créer un compte",
+      "change": "Modifier"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Plusieurs domaines",
         "1": "Tests périodiques"
-      }
+      },
+      "mailSubject": "Tests plus grands ou récurrents"
     },
     "elite": {
       "title": "Essayez nos derniers agents Elite",
       "note": "Ils travaillent plus en profondeur et utilisent plus de tokens par tâche, d’où un prix plus élevé."
-    }
+    },
+    "yours": "Votre formule"
   },
   "tiers": {
     "briefings": "Points d’avancement pendant le test",

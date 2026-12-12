@@ -1,16 +1,63 @@
 import type { NextConfig } from "next";
 import path from "node:path";
 
+// `next dev` (also the test stack) against a build.
+const development = process.env.NODE_ENV !== "production";
+
+/** The local stand-in for Stripe of a test stack (STRIPE_API_BASE): its checkout page is where the order form ends. */
+function stripeStandIn(): string {
+  try {
+    return development && process.env.STRIPE_API_BASE ? ` ${new URL(process.env.STRIPE_API_BASE).origin}` : "";
+  } catch {
+    return "";
+  }
+}
+
+// The content security policy: a page loads from this site and from nowhere else. Scripts, styles,
+// pictures, fonts and requests of another host are refused by the browser, so a script that got
+// into a page cannot fetch more code or send data to another server. The fonts and the flags are
+// our own files for that reason (src/lib/site-assets.ts).
+//
+// - script-src and style-src allow inline code: Next writes the page's data in inline scripts, and
+//   React writes style attributes. Refusing inline scripts takes a nonce per request on every
+//   script Next renders; that is the next step and needs a test on a production build first.
+// - data: and blob: are what the page makes itself: a QR code, the textures inside the 3D models of
+//   the homepage (three.js fetches them from a blob: address, hence connect-src), and the pictures,
+//   fonts and media a sealed report carries inside it (its frame inherits this policy and adds a
+//   stricter one of its own, REPORT_CSP in src/app/delivery/_lib/report-crypto.ts).
+// - form-action names Stripe: paying is a form on our site that ends on Stripe's checkout page.
+// - A service that adds a script or a picture of another host (an analytics script, a chat widget)
+//   must be added here, or the browser blocks it.
+// - In development React and Turbopack need eval and a websocket for live reload.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "media-src 'self' data:",
+  `connect-src 'self' blob:${development ? " ws: wss:" : ""}`,
+  "worker-src 'self'",
+  "frame-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  `form-action 'self' https://checkout.stripe.com${stripeStandIn()}`,
+  "frame-ancestors 'none'",
+].join("; ");
+
 // Sent with every response, whatever proxy stands in front (deploy/Caddyfile only fills
-// in the ones a response lacks). No full content security policy yet: that needs a nonce
-// for every script Next renders.
+// in the ones a response lacks).
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
-  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'" },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
 ];
+
+// The fonts and the flags sit in a folder with a version in its name (src/lib/site-assets.ts), so a
+// browser may keep them for a year: a changed file gets a new address.
+const versionedAssetHeaders = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
 
 // A delivery link and a sign-in link are secrets inside the address. A page under these
 // paths never passes its address on to another site, or to our own next page.
@@ -39,6 +86,8 @@ const nextConfig: NextConfig = {
       // Later rules win for the same header name.
       { source: "/delivery/:path*", headers: secretLinkHeaders },
       { source: "/login/:path*", headers: secretLinkHeaders },
+      { source: "/fonts/:path*", headers: versionedAssetHeaders },
+      { source: "/flags/:path*", headers: versionedAssetHeaders },
     ];
   },
 };

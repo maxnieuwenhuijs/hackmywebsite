@@ -65,7 +65,7 @@
     "none": "Valoda nav atrasta"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Jūsu vietnes drošības tests, ko veic MI aģenti | hackmywebsite.ai",
     "description": "Fiksētas cenas drošības testi jums piederošai vietnei, ko veic specializēti aģenti. Saņemiet ar pierādījumiem pamatotus atradumus un aizzīmogotu ziņojumu, ko varat atvērt tikai jūs.",
     "ogDescription": "Aģentu veikti drošības novērtējumi par fiksētu cenu katrai paketei, ar pārbaudītām īpašumtiesībām un aizzīmogotu ziņojumu, kas tiek piegādāts ar 48 stundu kodu."
   },
@@ -1372,8 +1372,11 @@
       "more": "Vēl {count} atradumi, labošanas plāns un tas, kas izturēja"
     },
     "hero": {
-      "start": "Sākt novērtējumu",
-      "how": "Kā tas darbojas"
+      "how": "Skatiet, kā norit tests",
+      "title": "Ļaujiet MI aģentiem pārbaudīt jūsu vietni, pirms to izdara hakeris.",
+      "text": "Drošības tests par fiksētu cenu, no {price}. Tikai jūsu pašu vietne, un ziņojumu lasāt tikai jūs.",
+      "packages": "Skatīt paketes",
+      "service": "Vietnes drošības tests"
     },
     "side": {
       "title": "Mēs esam jūsu pusē.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Kā tas darbojas: četri soļi.",
-      "text": "Jūs izvēlaties, ko mēs testējam un cik daudz vēlaties tērēt. Katru soli varat sekot savā kontā."
+      "text": "Jūs izvēlaties, ko mēs testējam un kura pakete der. Katram solim varat sekot savā kontā."
     },
     "team": {
       "title": "Īpaša apmācītu MI aģentu komanda.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Cenas.",
-      "text": "Viena fiksēta cena par testu, bez PVN. Tests nekad nemaksā vairāk par savu cenu.",
+      "text": "Paketes cenu maksājat iepriekš, bez PVN, un tests nekad nemaksā vairāk. Ja apturat testu agrāk vai mēs neko neatrodam, pārējais atgriežas jūsu atlikumā.",
       "featured": "laba pirmā izvēle",
       "from": "no",
       "exVat": "bez PVN",
@@ -1425,7 +1428,7 @@
       "text": "Nekādas melnās kastes. Kamēr aģenti strādā, jūs savā kontā redzat, ko viņi dara, ko līdz šim atraduši un cik daudz no cenas līdz šim izmantots. Jūs varat apturēt testu jebkurā brīdī.",
       "b1": "Atjauninājumi testa laikā",
       "b2": "E-pasts, kad tests sākas un kad ziņojums ir gatavs",
-      "b3": "Apturiet jebkurā laikā, maksājat tikai par izmantoto",
+      "b3": "Apturiet jebkurā laikā: tad maksājat tikai par paveikto darbu",
       "running": "Tests darbojas 1 h 12 min",
       "badge": "Tiešraide",
       "used": "Līdz šim izmantots",
@@ -1451,10 +1454,8 @@
       "talk": "Sazinieties ar mums"
     },
     "cta": {
-      "title": "Tagad ir jūsu vietnes kārta.",
-      "text": "Jūs redzējāt, kā norit tests. Sāciet savu dažu minūšu laikā.",
       "start": "Sākt tagad",
-      "prices": "Skatīt cenas"
+      "choose": "Izvēlieties savu paketi"
     },
     "guides": {
       "title": "Ceļveži un lietošanas gadījumi.",
@@ -1505,7 +1506,8 @@
         "title": "Tikai jūs varat to izlasīt.",
         "text": "Jūsu ziņojums ir aizslēgts. Tikai jūs varat to atvērt. Katram testam ir viena fiksēta cena."
       }
-    }
+    },
+    "skip": "Izlaist"
   },
   "swarmRoles": {
     "tablist": "Spieta aģenti",
@@ -1620,6 +1622,13 @@
       "switching": "Šis pārlūks pašlaik ir pierakstīts kā {current}. Turpinot tas tiks pārslēgts uz augstāk norādīto kontu.",
       "button": "Pierakstīties",
       "notAsked": "Jūs to nepieprasījāt? Aizveriet šo lapu: nekas nenotiek, kamēr poga nav nospiesta"
+    },
+    "start": {
+      "eyebrow": "Jauns tests",
+      "title": "Sāciet savu pirmo testu.",
+      "intro": "Ievadiet savu e-pasta adresi. Ja esat jauns klients, ar to izveidosim jūsu kontu. Ja jums jau ir konts, ar to pierakstīsieties.",
+      "card": "Pierakstīties vai izveidot kontu",
+      "change": "Mainīt"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Vairāki domēni",
         "1": "Periodiski testi"
-      }
+      },
+      "mailSubject": "Lielāki vai regulāri testi"
     },
     "elite": {
       "title": "Izmēģiniet mūsu jaunākos Elite aģentus",
       "note": "Tie strādā pamatīgāk un katram uzdevumam izmanto vairāk tokenu, tāpēc cena ir augstāka."
-    }
+    },
+    "yours": "Jūsu pakete"
   },
   "tiers": {
     "briefings": "Progresa atjauninājumi testa laikā",

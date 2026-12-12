@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { SiteHeader } from "@/components/site-header";
 import { getLocale, getT } from "@/i18n/server";
 import { hrefFor } from "@/lib/page-languages";
+import { SITE_NAME } from "@/lib/site";
 import { BTN_PRIMARY } from "@/lib/ui";
+
+/** The tab says what the page says, not the headline of the homepage. */
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: `${t("notFound.title").replace(/[.。।]$/u, "")} | ${SITE_NAME}` };
+}
 
 /** An address that leads nowhere, or to something this visitor may not see. */
 export default async function NotFound() {

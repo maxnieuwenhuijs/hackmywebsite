@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { DEFAULT_LOCALE, REQUEST_LOCALE_HEADER, splitLocalePath } from "@/i18n/config";
+import { DEFAULT_LOCALE, REQUEST_LOCALE_HEADER, prefixLocale, splitLocalePath } from "@/i18n/config";
 
 // Tells server components which page was asked for, and in which language.
 //
@@ -14,8 +14,9 @@ import { DEFAULT_LOCALE, REQUEST_LOCALE_HEADER, splitLocalePath } from "@/i18n/c
 //    a prefix, so a language address is rewritten to it and the language travels in a second
 //    header, which getLocale() reads before the cookie (src/i18n/server.ts). English has no
 //    prefix: "/en/guides/<slug>" is sent on to "/guides/<slug>" for good, so English never has
-//    two addresses. A prefix in front of any other page ("/nl/login") is not an address: the
-//    request passes through untouched and is not found.
+//    two addresses. A prefix in front of any other page ("/nl/login", "/nl/nothing-here") is not
+//    an address: the request is not rewritten and is not found. Only the language travels along,
+//    so the page that says "not found" is in the language that was asked for.
 //
 // Both headers are always overwritten or removed here, so a value sent by a client never survives
 // on a page request. The first name is repeated in the guards: keep the two in step.
@@ -32,7 +33,11 @@ export function proxy(request: NextRequest) {
   headers.delete(REQUEST_LOCALE_HEADER);
 
   const address = splitLocalePath(pathname);
-  if (!address.locale) return NextResponse.next({ request: { headers } });
+  if (!address.locale) {
+    const asked = prefixLocale(pathname);
+    if (asked) headers.set(REQUEST_LOCALE_HEADER, asked);
+    return NextResponse.next({ request: { headers } });
+  }
 
   const target = request.nextUrl.clone();
   target.pathname = address.path;

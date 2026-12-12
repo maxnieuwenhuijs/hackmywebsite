@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Payment, Prisma, Refund, Run, TestOrder, Wallet } from "@prisma/client";
 import { audit } from "@/lib/audit";
+import { COMPANY } from "@/lib/company";
 import { prisma } from "@/lib/db";
 import { chargedCents, walletShareOfCard } from "@/lib/invoice-core";
 import type { NotifyInput } from "@/lib/notifications";
@@ -376,7 +377,7 @@ function dateLabel(value: Date) {
 }
 
 function supportAddress() {
-  return (process.env.SUPPORT_EMAIL || "hello@hackmywebsite.ai").trim();
+  return (process.env.SUPPORT_EMAIL || COMPANY.email).trim();
 }
 
 // ------------------------------------------------------- the second approver

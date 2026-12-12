@@ -1,13 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { RedirectType, redirect } from "next/navigation";
 import { audit, customerActor } from "@/lib/audit";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { availableWalletCents, getTier, isOpenStatus } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION } from "@/lib/authorization";
-import { packageForTier, premiumForTier, priceForTier } from "@/lib/packages";
+import { PACKAGE_CHOICE_COOKIE, packageForTier, premiumForTier, priceForTier } from "@/lib/packages";
 import { holdHost, holdIndex } from "@/lib/queue";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isReportLanguage, reportLanguage } from "@/lib/report-languages";
@@ -43,6 +44,11 @@ function refuseForm(code: string, formData: FormData): never {
  * for exactly this test: a checkout for the package price, after which the test is queued by itself
  * (src/lib/test-orders.ts). Every refusal is a redirect with a reason: nothing in here throws at the customer.
  */
+/** The package picked on the public site (src/app/start/route.ts) has become an order: the cookie has done its work. */
+async function forgetPackageChoice() {
+  (await cookies()).delete(PACKAGE_CHOICE_COOKIE);
+}
+
 export async function createAssessmentAction(formData: FormData) {
   const refuse: (code: string) => never = (code) => refuseForm(code, formData);
   const user = await requireUser();
@@ -135,6 +141,7 @@ export async function createAssessmentAction(formData: FormData) {
       refuse(code === "ACCOUNT_CLOSING" ? "deletion" : "checkout");
     }
     if (started.kind === "unavailable") refuse("payments");
+    await forgetPackageChoice();
     redirect(started.kind === "checkout" ? started.url : `/orders/${started.orderId}`);
   }
 
@@ -160,6 +167,7 @@ export async function createAssessmentAction(formData: FormData) {
   }
 
   await tellQueued({ userId: user.id, runId: run.id, host: run.host });
+  await forgetPackageChoice();
   revalidatePath("/assessments");
   revalidatePath("/dashboard");
   redirect(`/assessments/${run.id}`);

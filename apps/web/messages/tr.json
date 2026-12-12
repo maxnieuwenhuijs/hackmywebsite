@@ -65,7 +65,7 @@
     "none": "Dil bulunamadı"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Yapay zekâ ajanlarıyla web siteniz için güvenlik testi | hackmywebsite.ai",
     "description": "Sahibi olduğunuz bir site için uzman ajanların yürüttüğü sabit fiyatlı güvenlik testleri. Kanıta dayalı bulgular ve yalnızca sizin açabileceğiniz mühürlü bir rapor alın.",
     "ogDescription": "Paket başına sabit fiyatla ajanların yürüttüğü güvenlik değerlendirmeleri; sahiplik doğrulanır ve mühürlü rapor 48 saatlik bir kodla teslim edilir."
   },
@@ -1372,8 +1372,11 @@
       "more": "{count} bulgu daha, düzeltme planı ve sağlam kalanlar"
     },
     "hero": {
-      "start": "Değerlendirme başlatın",
-      "how": "Nasıl çalışır"
+      "how": "Bir testin nasıl ilerlediğini görün",
+      "title": "Bir hacker yapmadan önce web sitenizi yapay zekâ ajanlarına test ettirin.",
+      "text": "Sabit fiyatlı bir güvenlik testi, {price} tutarından başlar. Yalnızca kendi siteniz, raporu da yalnızca siz okursunuz.",
+      "packages": "Paketleri görün",
+      "service": "Web sitesi güvenlik testi"
     },
     "side": {
       "title": "Sizin tarafınızdayız.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Dört adımda nasıl çalışır.",
-      "text": "Neyi test edeceğimizi ve en fazla ne kadar harcamak istediğinizi siz seçersiniz. Her adımı hesabınızdan takip edebilirsiniz."
+      "text": "Neyi test edeceğimizi ve hangi paketin uygun olduğunu siz seçersiniz. Her adımı hesabınızdan takip edebilirsiniz."
     },
     "team": {
       "title": "Eğitimli yapay zekâ ajanlarından oluşan özel bir ekip.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Fiyatlar.",
-      "text": "Test başına tek bir sabit fiyat, KDV hariç. Bir test asla fiyatından fazlasına mal olmaz.",
+      "text": "Paket fiyatını peşin ödersiniz, KDV hariç, ve bir test asla daha fazlasına mal olmaz. Bir testi erken durdurursanız veya hiçbir şey bulamazsak kalan tutar bakiyenize geri döner.",
       "featured": "iyi bir ilk seçim",
       "from": "başlangıç",
       "exVat": "KDV hariç",
@@ -1425,7 +1428,7 @@
       "text": "Kara kutu yok. Ajanlar çalışırken hesabınızda ne yaptıklarını, şu ana kadar ne bulduklarını ve fiyatın ne kadarının kullanıldığını görürsünüz. Testi istediğiniz an durdurabilirsiniz.",
       "b1": "Test sürerken güncellemeler",
       "b2": "Test başladığında ve raporunuz hazır olduğunda bir e-posta",
-      "b3": "İstediğiniz zaman durdurun, yalnızca kullanılan kadar ödersiniz",
+      "b3": "İstediğiniz zaman durdurun: o zaman yalnızca yapılan iş için ödersiniz",
       "running": "Test 1 sa 12 dk'dır çalışıyor",
       "badge": "Canlı",
       "used": "Şu ana kadar kullanılan",
@@ -1451,10 +1454,8 @@
       "talk": "Bize ulaşın"
     },
     "cta": {
-      "title": "Şimdi sıra sizin sitenizde.",
-      "text": "Bir testin nasıl ilerlediğini gördünüz. Kendi testinizi birkaç dakikada başlatın.",
       "start": "Şimdi başlayın",
-      "prices": "Fiyatları görün"
+      "choose": "Paketinizi seçin"
     },
     "guides": {
       "title": "Rehberler ve kullanım senaryoları.",
@@ -1505,7 +1506,8 @@
         "title": "Yalnızca siz okuyabilirsiniz.",
         "text": "Raporunuz kilitlidir. Yalnızca siz açabilirsiniz. Her testin tek bir sabit fiyatı vardır."
       }
-    }
+    },
+    "skip": "Geç"
   },
   "swarmRoles": {
     "tablist": "Sürü ajanları",
@@ -1620,6 +1622,13 @@
       "switching": "Bu tarayıcıda şu anda {current} olarak giriş yapılmış. Devam ederseniz yukarıdaki hesaba geçilir.",
       "button": "Giriş yapın",
       "notAsked": "Bunu siz istemediniz mi? Bu sayfayı kapatın: düğmeye basılana kadar hiçbir şey olmaz"
+    },
+    "start": {
+      "eyebrow": "Yeni test",
+      "title": "İlk testinizi başlatın.",
+      "intro": "E-posta adresinizi yazın. Yeniyseniz hesabınızı bu adresle oluştururuz. Daha önce geldiyseniz bu adresle giriş yaparsınız.",
+      "card": "Giriş yapın veya hesap oluşturun",
+      "change": "Değiştir"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Birden fazla alan adı",
         "1": "Düzenli testler"
-      }
+      },
+      "mailSubject": "Daha büyük veya düzenli testler"
     },
     "elite": {
       "title": "En yeni Elite ajanlarımızı deneyin",
       "note": "Daha kapsamlı çalışır ve görev başına daha çok token kullanırlar, bu yüzden fiyat daha yüksektir."
-    }
+    },
+    "yours": "Paketiniz"
   },
   "tiers": {
     "briefings": "Test sırasında ilerleme güncellemeleri",

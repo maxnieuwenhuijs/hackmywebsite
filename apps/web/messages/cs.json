@@ -65,7 +65,7 @@
     "none": "Žádný jazyk nenalezen"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Bezpečnostní test vašeho webu od AI agentů | hackmywebsite.ai",
     "description": "Bezpečnostní testy vašeho webu za pevnou cenu, které provádějí specializovaní agenti. Získáte nálezy podložené důkazy a zapečetěnou zprávu, kterou otevřete jen vy.",
     "ogDescription": "Bezpečnostní testy prováděné agenty za pevnou cenu za balíček, s ověřeným vlastnictvím a zapečetěnou zprávou doručenou pomocí kódu platného 48 hodin."
   },
@@ -1372,8 +1372,11 @@
       "more": "Dalších {count} nálezů, plán oprav a co obstálo"
     },
     "hero": {
-      "start": "Spustit test",
-      "how": "Jak to funguje"
+      "how": "Podívejte se, jak test probíhá",
+      "title": "Nechte svůj web otestovat AI agenty, než to udělá hacker.",
+      "text": "Bezpečnostní test za pevnou cenu, od {price}. Jen váš vlastní web a zprávu čtete jen vy.",
+      "packages": "Zobrazit balíčky",
+      "service": "Bezpečnostní test webu"
     },
     "side": {
       "title": "Stojíme na vaší straně.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Jak to funguje, ve čtyřech krocích.",
-      "text": "Vyberete, co testujeme a kolik nejvýše chcete utratit. Každý krok můžete sledovat ve svém účtu."
+      "text": "Vyberete, co testujeme a který balíček se hodí. Každý krok můžete sledovat ve svém účtu."
     },
     "team": {
       "title": "Vyhrazený tým vyškolených AI agentů.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Ceny.",
-      "text": "Jedna pevná cena za test, bez DPH. Test nikdy nestojí víc než jeho cena.",
+      "text": "Cenu balíčku platíte předem, bez DPH, a test nikdy nestojí víc. Pokud test zastavíte dřív nebo nic nenajdeme, zbytek se vrátí do vašeho zůstatku.",
       "featured": "dobrá první volba",
       "from": "od",
       "exVat": "bez DPH",
@@ -1425,7 +1428,7 @@
       "text": "Žádná černá skříňka. Zatímco agenti pracují, vidíte ve svém účtu, co dělají, co zatím našli a kolik z ceny je zatím využito. Test můžete kdykoli zastavit.",
       "b1": "Průběžné informace během testu",
       "b2": "E-mail při spuštění a když je zpráva připravena",
-      "b3": "Zastavte kdykoli, platíte jen za využité",
+      "b3": "Zastavte kdykoli: pak platíte jen za odvedenou práci",
       "running": "Test běží 1 h 12 min",
       "badge": "Živě",
       "used": "Zatím využito",
@@ -1451,10 +1454,8 @@
       "talk": "Promluvte si s námi"
     },
     "cta": {
-      "title": "Teď je na řadě váš web.",
-      "text": "Viděli jste, jak test probíhá. Ten svůj spustíte za pár minut.",
       "start": "Začít hned",
-      "prices": "Zobrazit ceny"
+      "choose": "Vyberte si svůj balíček"
     },
     "guides": {
       "title": "Návody a příklady použití.",
@@ -1505,7 +1506,8 @@
         "title": "Číst ji můžete jen vy.",
         "text": "Vaše zpráva je zamčená. Otevřít ji můžete jen vy. Každý test má jednu pevnou cenu."
       }
-    }
+    },
+    "skip": "Přeskočit"
   },
   "swarmRoles": {
     "tablist": "Agenti roje",
@@ -1620,6 +1622,13 @@
       "switching": "Tento prohlížeč je teď přihlášen jako {current}. Pokračováním ho přepnete na výše uvedený účet.",
       "button": "Přihlásit se",
       "notAsked": "Nežádali jste o to? Zavřete tuto stránku: dokud nestisknete tlačítko, nic se nestane"
+    },
+    "start": {
+      "eyebrow": "Nový test",
+      "title": "Spusťte svůj první test.",
+      "intro": "Zadejte svou e-mailovou adresu. Pokud jste tu poprvé, založíme vám s ní účet. Pokud už účet máte, přihlásíte se jí.",
+      "card": "Přihlásit se nebo vytvořit účet",
+      "change": "Změnit"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Více domén",
         "1": "Pravidelné testy"
-      }
+      },
+      "mailSubject": "Větší nebo opakované testy"
     },
     "elite": {
       "title": "Vyzkoušejte naše nejnovější agenty Elite",
       "note": "Pracují důkladněji a na každý úkol spotřebují víc tokenů, proto je cena vyšší."
-    }
+    },
+    "yours": "Váš balíček"
   },
   "tiers": {
     "briefings": "Průběžné informace během testu",

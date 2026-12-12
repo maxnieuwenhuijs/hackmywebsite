@@ -65,7 +65,7 @@
     "none": "No se ha encontrado ningún idioma"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Prueba de seguridad de tu sitio web con agentes de IA | hackmywebsite.ai",
     "description": "Pruebas de seguridad a precio fijo de un sitio que es tuyo, realizadas por agentes especializados. Recibe hallazgos respaldados por pruebas y un informe sellado que solo tú puedes abrir.",
     "ogDescription": "Evaluaciones de seguridad realizadas por agentes a un precio fijo por paquete, con propiedad verificada y un informe sellado que se entrega con un código válido 48 horas."
   },
@@ -1372,8 +1372,11 @@
       "more": "{count} hallazgos más, el plan de solución y lo que resistió"
     },
     "hero": {
-      "start": "Iniciar una evaluación",
-      "how": "Cómo funciona"
+      "how": "Mira cómo transcurre una prueba",
+      "title": "Haz que agentes de IA prueben tu sitio web, antes de que lo haga un hacker.",
+      "text": "Una prueba de seguridad a precio fijo, desde {price}. Solo tu propio sitio, y solo tú lees el informe.",
+      "packages": "Ver los paquetes",
+      "service": "Prueba de seguridad de sitios web"
     },
     "side": {
       "title": "Estamos de tu lado.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Cómo funciona, en cuatro pasos.",
-      "text": "Tú eliges qué probamos y lo máximo que quieres gastar. Puedes seguir cada paso en tu cuenta."
+      "text": "Tú eliges qué probamos y qué paquete encaja. Puedes seguir cada paso en tu cuenta."
     },
     "team": {
       "title": "Un equipo dedicado de agentes de IA entrenados.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Precios.",
-      "text": "Un precio fijo por prueba, IVA no incluido. Una prueba nunca cuesta más que su precio.",
+      "text": "Pagas el precio del paquete por adelantado, IVA no incluido, y una prueba nunca cuesta más. Si detienes una prueba antes de tiempo o no encontramos nada, el resto vuelve a tu saldo.",
       "featured": "buena primera opción",
       "from": "desde",
       "exVat": "IVA no incluido",
@@ -1425,7 +1428,7 @@
       "text": "Sin caja negra. Mientras los agentes trabajan, ves en tu cuenta qué están haciendo, qué han encontrado hasta ahora y cuánto del precio se ha usado. Puedes detener la prueba en cualquier momento.",
       "b1": "Actualizaciones mientras se hace la prueba",
       "b2": "Un correo cuando empieza y cuando tu informe está listo",
-      "b3": "Detenla cuando quieras, solo pagas lo que se ha usado",
+      "b3": "Detenla cuando quieras: entonces solo pagas el trabajo hecho",
       "running": "Prueba en curso desde hace 1 h 12 min",
       "badge": "En directo",
       "used": "Usado hasta ahora",
@@ -1451,10 +1454,8 @@
       "talk": "Habla con nosotros"
     },
     "cta": {
-      "title": "Ahora le toca a tu sitio.",
-      "text": "Ya has visto cómo va una prueba. Empieza la tuya en unos minutos.",
       "start": "Empieza ahora",
-      "prices": "Ver precios"
+      "choose": "Elige tu paquete"
     },
     "guides": {
       "title": "Guías y casos de uso.",
@@ -1505,7 +1506,8 @@
         "title": "Solo tú puedes leerlo.",
         "text": "Tu informe está bloqueado. Solo tú puedes abrirlo. Cada prueba tiene un precio fijo."
       }
-    }
+    },
+    "skip": "Saltar"
   },
   "swarmRoles": {
     "tablist": "Agentes del enjambre",
@@ -1620,6 +1622,13 @@
       "switching": "Ahora mismo este navegador tiene la sesión iniciada como {current}. Si continúas, cambia a la cuenta de arriba.",
       "button": "Iniciar sesión",
       "notAsked": "¿No lo has pedido tú? Cierra esta página: no pasa nada hasta que pulses el botón"
+    },
+    "start": {
+      "eyebrow": "Nueva prueba",
+      "title": "Inicia tu primera prueba.",
+      "intro": "Escribe tu dirección de correo. Si eres nuevo, con ella creamos tu cuenta. Si ya has estado aquí, con ella inicias sesión.",
+      "card": "Inicia sesión o crea una cuenta",
+      "change": "Cambiar"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Varios dominios",
         "1": "Pruebas periódicas"
-      }
+      },
+      "mailSubject": "Pruebas más grandes o periódicas"
     },
     "elite": {
       "title": "Prueba nuestros agentes Elite más recientes",
       "note": "Trabajan más a fondo y usan más tokens por tarea, por eso el precio es más alto."
-    }
+    },
+    "yours": "Tu paquete"
   },
   "tiers": {
     "briefings": "Actualizaciones de progreso durante la prueba",

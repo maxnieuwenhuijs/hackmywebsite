@@ -65,7 +65,7 @@
     "none": "Keelt ei leitud"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Teie veebisaidi turvatest AI-agentidelt | hackmywebsite.ai",
     "description": "Kindla hinnaga turvatestid teie oma saidile, mida teevad spetsialiseerunud agendid. Saate tõenditega leiud ja pitseeritud aruande, mida saate avada ainult teie.",
     "ogDescription": "Agentide tehtud turvahindamised kindla paketihinnaga, kontrollitud omandiga ja pitseeritud aruandega, mis antakse üle 48 tunni koodiga."
   },
@@ -1372,8 +1372,11 @@
       "more": "Veel {count} leidu, parandusplaan ja see, mis vastu pidas"
     },
     "hero": {
-      "start": "Alusta hindamist",
-      "how": "Kuidas see töötab"
+      "how": "Vaadake, kuidas test kulgeb",
+      "title": "Laske AI-agentidel oma veebisaiti testida, enne kui seda teeb häkker.",
+      "text": "Turvatest kindla hinnaga, alates {price}. Ainult teie enda sait ja aruannet loete ainult teie.",
+      "packages": "Vaadake pakette",
+      "service": "Veebisaidi turvatest"
     },
     "side": {
       "title": "Oleme teie poolel.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Kuidas see töötab, neljas sammus.",
-      "text": "Teie valite, mida me testime ja kui palju soovite kõige rohkem kulutada. Saate iga sammu oma kontol jälgida."
+      "text": "Teie valite, mida me testime ja milline pakett sobib. Saate iga sammu oma kontol jälgida."
     },
     "team": {
       "title": "Pühendunud väljaõppinud AI-agentide meeskond.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Hinnad.",
-      "text": "Üks kindel hind testi kohta, ilma käibemaksuta. Test ei maksa kunagi rohkem kui selle hind.",
+      "text": "Maksate paketi hinna ette, ilma käibemaksuta, ja test ei maksa kunagi rohkem. Kui peatate testi varem või me ei leia midagi, läheb ülejäänu tagasi teie saldole.",
       "featured": "hea esimene valik",
       "from": "alates",
       "exVat": "ilma käibemaksuta",
@@ -1425,7 +1428,7 @@
       "text": "Ei mingit musta kasti. Kui agendid töötavad, näete oma kontol, mida nad teevad, mida nad seni leidsid ja kui suur osa hinnast on seni kasutatud. Saate testi igal hetkel peatada.",
       "b1": "Uuendused testi käigus",
       "b2": "E-kiri, kui see algab ja kui teie aruanne on valmis",
-      "b3": "Peatage igal ajal, maksate ainult kasutatu eest",
+      "b3": "Peatage igal ajal: siis maksate ainult tehtud töö eest",
       "running": "Test on käinud 1 h 12 min",
       "badge": "Otse",
       "used": "Seni kasutatud",
@@ -1451,10 +1454,8 @@
       "talk": "Võtke meiega ühendust"
     },
     "cta": {
-      "title": "Nüüd on teie saidi kord.",
-      "text": "Nägite, kuidas test käib. Alustage oma testi mõne minutiga.",
       "start": "Alusta kohe",
-      "prices": "Vaata hindu"
+      "choose": "Valige oma pakett"
     },
     "guides": {
       "title": "Juhendid ja kasutusjuhud.",
@@ -1505,7 +1506,8 @@
         "title": "Ainult teie saate seda lugeda.",
         "text": "Teie aruanne on lukus. Ainult teie saate selle avada. Igal testil on üks kindel hind."
       }
-    }
+    },
+    "skip": "Jäta vahele"
   },
   "swarmRoles": {
     "tablist": "Parve agendid",
@@ -1620,6 +1622,13 @@
       "switching": "See brauser on praegu sisse logitud kasutajana {current}. Jätkamine vahetab selle ülaltoodud kontole.",
       "button": "Logi sisse",
       "notAsked": "Te ei küsinud seda? Sulgege see leht: midagi ei juhtu enne nupule vajutamist"
+    },
+    "start": {
+      "eyebrow": "Uus test",
+      "title": "Alustage oma esimest testi.",
+      "intro": "Sisestage oma e-posti aadress. Kui olete uus, loome sellega teie konto. Kui olete siin varem käinud, logite sellega sisse.",
+      "card": "Logi sisse või loo konto",
+      "change": "Muuda"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Mitu domeeni",
         "1": "Perioodilised testid"
-      }
+      },
+      "mailSubject": "Suuremad või korduvad testid"
     },
     "elite": {
       "title": "Proovige meie uusimaid Elite-agente",
       "note": "Nad töötavad põhjalikumalt ja kasutavad ülesande kohta rohkem tokeneid, seega on hind kõrgem."
-    }
+    },
+    "yours": "Teie pakett"
   },
   "tiers": {
     "briefings": "Edenemise ülevaated testi ajal",

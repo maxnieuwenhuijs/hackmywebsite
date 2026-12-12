@@ -65,7 +65,7 @@
     "none": "Nincs ilyen nyelv"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Weboldala biztonsági tesztje AI-ügynökökkel | hackmywebsite.ai",
     "description": "Fix áras biztonsági tesztek a saját oldalára, szakosodott ügynökök végzik. Bizonyítékokkal alátámasztott eredményeket és lezárt jelentést kap, amelyet csak Ön nyithat meg.",
     "ogDescription": "Ügynökök által végzett biztonsági vizsgálatok csomagonként fix áron, igazolt tulajdonjoggal és 48 órás kóddal átadott lezárt jelentéssel."
   },
@@ -1372,8 +1372,11 @@
       "more": "További {count} megállapítás, a javítási terv és ami ellenállt"
     },
     "hero": {
-      "start": "Vizsgálat indítása",
-      "how": "Hogyan működik"
+      "how": "Nézze meg, hogyan zajlik egy teszt",
+      "title": "Teszteltesse weboldalát AI-ügynökökkel, mielőtt egy hacker teszi meg.",
+      "text": "Biztonsági teszt fix áron, {price} összegtől. Csak a saját oldala, és a jelentést csak Ön olvassa.",
+      "packages": "Csomagok megtekintése",
+      "service": "Weboldal biztonsági tesztje"
     },
     "side": {
       "title": "Az Ön oldalán állunk.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Így működik, négy lépésben.",
-      "text": "Ön választja ki, mit teszteljünk, és mennyit szeretne legfeljebb költeni. Minden lépést követhet a fiókjában."
+      "text": "Ön választja ki, mit teszteljünk, és melyik csomag illik hozzá. Minden lépést követhet a fiókjában."
     },
     "team": {
       "title": "Képzett AI-ügynökök elkötelezett csapata.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Árak.",
-      "text": "Tesztenként egy fix ár, áfa nélkül. Egy teszt soha nem kerül többe az áránál.",
+      "text": "A csomag árát előre fizeti, áfa nélkül, és egy teszt soha nem kerül többe. Ha korábban leállít egy tesztet, vagy nem találunk semmit, a maradék visszakerül az egyenlegére.",
       "featured": "jó első választás",
       "from": "már",
       "exVat": "áfa nélkül",
@@ -1425,7 +1428,7 @@
       "text": "Nincs fekete doboz. Amíg az ügynökök dolgoznak, a fiókjában látja, mit csinálnak, mit találtak eddig, és az árból mennyi fogyott el eddig. A tesztet bármikor leállíthatja.",
       "b1": "Frissítések a teszt futása közben",
       "b2": "E-mail az induláskor és amikor elkészül a jelentése",
-      "b3": "Bármikor leállíthatja, csak a felhasznált részért fizet",
+      "b3": "Bármikor leállíthatja: ekkor csak az elvégzett munkáért fizet",
       "running": "A teszt 1 ó 12 perce fut",
       "badge": "Élő",
       "used": "Eddig felhasználva",
@@ -1451,10 +1454,8 @@
       "talk": "Beszéljen velünk"
     },
     "cta": {
-      "title": "Most az Ön oldalán a sor.",
-      "text": "Látta, hogyan zajlik egy teszt. Indítsa el a sajátját néhány perc alatt.",
       "start": "Kezdés most",
-      "prices": "Árak megtekintése"
+      "choose": "Válassza ki a csomagját"
     },
     "guides": {
       "title": "Útmutatók és felhasználási esetek.",
@@ -1505,7 +1506,8 @@
         "title": "Csak Ön olvashatja.",
         "text": "A jelentése le van zárva. Csak Ön nyithatja meg. Minden tesztnek egy fix ára van."
       }
-    }
+    },
+    "skip": "Kihagyás"
   },
   "swarmRoles": {
     "tablist": "A raj ügynökei",
@@ -1620,6 +1622,13 @@
       "switching": "Ebben a böngészőben jelenleg {current} néven van bejelentkezve. Ha folytatja, a böngésző a fenti fiókra vált.",
       "button": "Bejelentkezés",
       "notAsked": "Nem Ön kérte? Zárja be ezt az oldalt: semmi sem történik, amíg nem nyomja meg a gombot"
+    },
+    "start": {
+      "eyebrow": "Új teszt",
+      "title": "Indítsa el az első tesztjét.",
+      "intro": "Adja meg az e-mail-címét. Ha új nálunk, ezzel hozzuk létre a fiókját. Ha járt már itt, ezzel jelentkezik be.",
+      "card": "Bejelentkezés vagy fiók létrehozása",
+      "change": "Módosítás"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Több domain",
         "1": "Rendszeres tesztek"
-      }
+      },
+      "mailSubject": "Nagyobb vagy ismétlődő tesztek"
     },
     "elite": {
       "title": "Próbálja ki legújabb Elite ügynökeinket",
       "note": "Alaposabban dolgoznak, és feladatonként több tokent használnak, ezért az ár magasabb."
-    }
+    },
+    "yours": "Az Ön csomagja"
   },
   "tiers": {
     "briefings": "Állapotjelentések a teszt közben",

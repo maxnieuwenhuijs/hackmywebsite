@@ -50,8 +50,8 @@ function wordsIn(message) {
   return text.split(/\s+/).filter((word) => /^[(“"]?\p{L}[\p{L}'’-]*[)”".,:;!?]*$/u.test(word)).length;
 }
 
-/** The staff console is English, and a guide is until it is translated. The hero line stays English everywhere. */
-const staysEnglish = (key) => /^(admin|guides)\./.test(key) || key === "meta.title";
+/** The staff console is English, and a guide is until it is translated. */
+const staysEnglish = (key) => /^(admin|guides)\./.test(key);
 
 const english = flatten(read("en.json"));
 const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
@@ -67,6 +67,15 @@ test("English messages are strings that parse, without em dash or emoji", () => 
     assert.doesNotThrow(() => argumentsOf(message), key);
     assert.ok(!message.includes("—"), `em dash in ${key}`);
     assert.ok(!/\p{Extended_Pictographic}/u.test(message), `emoji in ${key}`);
+  }
+});
+
+test("a text that names our address names the one a customer is given", () => {
+  // src/lib/company.ts: one address for contact. A text that writes another one out sends mail to a box nobody reads.
+  for (const file of files) {
+    for (const [key, message] of flatten(read(file))) {
+      for (const address of String(message).match(/[\w.-]+@hackmywebsite\.ai/g) ?? []) assert.equal(address, "info@hackmywebsite.ai", `${file}: ${key}`);
+    }
   }
 });
 

@@ -6,8 +6,9 @@ import { CircleFlag } from "react-circle-flags";
 import { LANGUAGES, LOCALE_COOKIE, isLocale, isLocalizedPath, localePath, splitLocalePath } from "@/i18n/config";
 import { rememberLocale } from "@/i18n/actions";
 import { useLocale, useT } from "@/i18n/client";
+import { FLAGS_URL } from "@/lib/site-assets";
 
-// The language picker: a round flag and the three-letter code; the open list has a search
+// The language picker: a round flag (our own file, public/flags) and the three-letter code; the open list has a search
 // field (code or native name) and shows each language's own name. Choosing a language sets
 // the hmw-locale cookie for a year. On a page that has an address per language (the homepage, the
 // sample report, the guides: see src/i18n/config.ts) it then goes to the address of the chosen
@@ -118,7 +119,7 @@ export function LanguagePicker({ className = "" }: { className?: string }) {
         }}
         className={`inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2 py-1.5 font-mono text-[11px] tracking-[0.08em] text-slate-700 hover:border-slate-400 ${pending ? "opacity-60" : ""}`}
       >
-        <CircleFlag countryCode={current.flag} height={14} width={14} className="h-3.5 w-3.5" alt="" />
+        <CircleFlag countryCode={current.flag} cdnUrl={FLAGS_URL} height={14} width={14} className="h-3.5 w-3.5" alt="" />
         {current.code}
       </button>
       {open ? (
@@ -160,7 +161,7 @@ export function LanguagePicker({ className = "" }: { className?: string }) {
                     selected ? "text-blue-700" : "text-slate-700"
                   }`}
                 >
-                  <CircleFlag countryCode={language.flag} height={16} width={16} className="h-4 w-4 shrink-0" alt="" />
+                  <CircleFlag countryCode={language.flag} cdnUrl={FLAGS_URL} height={16} width={16} className="h-4 w-4 shrink-0" alt="" />
                   <span className="w-9 font-mono text-[11px] tracking-[0.08em] text-slate-500">{language.code}</span>
                   <span className="truncate">{language.name}</span>
                 </li>

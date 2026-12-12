@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { ClientMessages } from "@/i18n/client-messages";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION } from "@/lib/authorization";
 import { AGREEMENT_DOCS } from "@/lib/legal";
-import { ON_REQUEST, PACKAGES } from "@/lib/packages";
+import { PACKAGES, PACKAGE_CHOICE_COOKIE, packageChoiceFrom, priceForTier } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import type { PackageTier, TestPackage } from "@/lib/packages";
 import { getI18n } from "@/i18n/server";
@@ -97,14 +98,17 @@ export default async function NewAssessmentPage({
   // What each package costs when nothing is found, for the note under the packages.
   const cleanNote = (fees: Record<PackageTier, number>) =>
     tAll("packages.cleanNote", { fees: PACKAGES.map(({ tier }) => `${tAll(`packages.${tier}.name`)} ${priceText(f, fees[tier])}`).join(" · ") });
-  const quoteHref = `mailto:${support}?subject=${encodeURIComponent(ON_REQUEST.mailSubject)}`;
+  const quoteHref = `mailto:${support}?subject=${encodeURIComponent(tAll("packages.onRequest.mailSubject"))}`;
 
   // The answers so far, as the address holds them. The only domain there is, is chosen already.
   const asked = freeDomains.find((domain) => domain.id === params.domain);
   const chosenDomain = asked ?? (freeDomains.length === 1 ? freeDomains[0] : undefined);
-  const askedTier = PACKAGES.find((entry) => entry.tier === params.tier)?.tier;
+  // The package comes from the address. An address without one leaves it to what the visitor picked on the
+  // public site: /start keeps that in a cookie, for a new customer who had a domain to prove first.
+  const picked = params.tier ? null : packageChoiceFrom((await cookies()).get(PACKAGE_CHOICE_COOKIE)?.value);
+  const askedTier = PACKAGES.find((entry) => entry.tier === params.tier)?.tier ?? picked?.tier ?? undefined;
   const chosenTier: PackageTier = askedTier ?? "PENTEST";
-  const premium = params.premium === "1";
+  const premium = params.premium === "1" || (picked?.premium ?? false);
   // The report opens on the language of the site. The address names the language only when the customer picked another.
   const siteLanguage = reportLanguage(locale);
   const language = reportLanguage(params.language, siteLanguage);
@@ -139,7 +143,20 @@ export default async function NewAssessmentPage({
           </div>
         ) : (
           <>
-            <p className="mt-6 flex max-w-2xl items-start gap-2 text-sm leading-6 text-slate-700">
+            {askedTier ? (
+              // The package picked on the public site is still there after these two steps.
+              <p className="mt-6 flex max-w-2xl flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 text-slate-600" data-picked-package={askedTier}>
+                <span>{tAll("packages.yours")}</span>
+                <span className="font-semibold text-slate-900">
+                  {tAll(`packages.${askedTier}.name`)}
+                  {premium ? " Elite" : ""}
+                </span>
+                <span className="font-mono text-slate-900">
+                  {priceLabelText(tAll, f, { priceCents: priceForTier(askedTier, premium), fromPrice: PACKAGES.some((entry) => entry.tier === askedTier && entry.fromPrice) })}
+                </span>
+              </p>
+            ) : null}
+            <p className={`${askedTier ? "mt-3" : "mt-6"} flex max-w-2xl items-start gap-2 text-sm leading-6 text-slate-700`}>
               <Icon name="checklist" size={18} className="mt-0.5 shrink-0 text-blue-700" />
               <span>{t("needsTwo")}</span>
             </p>

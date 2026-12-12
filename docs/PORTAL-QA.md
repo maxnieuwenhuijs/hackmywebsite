@@ -1056,7 +1056,7 @@ Proof: `src/lib/worker-service.ts` > `reportProgress`; `src/lib/wallet.ts` > `se
 Status: works.
 
 ### L3. Which sender address do the mails use, and is there a reply address?
-Unless the server settings say otherwise: sender "hackmywebsite.ai <no-reply@hackmywebsite.ai>", replies go to the support address hello@hackmywebsite.ai. The footer reads "Questions: <support>. Did not expect this mail, or seeing traffic you did not ask for? <abuse contact>". There is no unsubscribe line.
+Unless the server settings say otherwise: sender "hackmywebsite.ai <no-reply@hackmywebsite.ai>", replies go to the support address info@hackmywebsite.ai. The footer reads "Questions: <support>. Did not expect this mail, or seeing traffic you did not ask for? <abuse contact>". There is no unsubscribe line.
 
 Proof: `src/lib/email-sender.ts` > `mailFrom`, `mailReplyTo`; `src/lib/email-core.ts` > `contactLine`. Test: `tests/api/mail-queue.test.mjs` > "queueEmail sends a house-style mail at once and removes the body afterwards".
 

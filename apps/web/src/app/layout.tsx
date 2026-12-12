@@ -9,6 +9,8 @@ import { getLocale, getT, getVisitorLocale } from "@/i18n/server";
 import { chatProvider } from "@/lib/chat-core";
 import { COMPANY as COMPANY_DETAILS } from "@/lib/company";
 import { hrefFor } from "@/lib/page-languages";
+import { shareImages } from "@/lib/share-image";
+import { FIRST_FONTS, FONTS_URL } from "@/lib/site-assets";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { ChatHost } from "@/components/chat/chat-host";
 import { ChatLink } from "@/components/chat/chat-link";
@@ -37,6 +39,8 @@ const LEGAL_LINKS = [
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT("meta");
+  // The picture of a shared link, in the language of the page (src/lib/share-image.ts).
+  const images = shareImages(await getLocale(), (await getT("home"))("hero.title"));
   return {
     title: t("title"),
     description: t("description"),
@@ -47,7 +51,9 @@ export async function generateMetadata(): Promise<Metadata> {
       url: SITE_URL,
       siteName: SITE_NAME,
       type: "website",
+      images,
     },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("ogDescription"), images },
   };
 }
 
@@ -58,16 +64,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang={locale} dir={directionOf(locale)}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:wght@400;500;600;700&family=Reddit+Sans:ital,wght@0,400;0,500;1,400;1,500&family=Fira+Sans:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
-          rel="stylesheet"
-        />
+        {/* Our own files (src/lib/site-assets.ts): no other party is asked for a font. */}
+        {FIRST_FONTS.map((file) => (
+          <link key={file} rel="preload" href={`${FONTS_URL}/${file}`} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
+        <link href={`${FONTS_URL}/fonts.css`} rel="stylesheet" />
       </head>
       <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
         <I18nProvider locale={locale} messages={pickMessages(messagesFor(locale), GLOBAL_CLIENT_NAMESPACES)}>

@@ -1,8 +1,10 @@
 import type { LegalText } from "./types";
 
 // Every cookie named here is one the code sets: the Auth.js session cookies (src/auth.ts), hmw_signin_to
-// (src/app/login/page.tsx), hmw_signin (src/lib/sign-in-code.ts), hmw-locale (src/i18n/config.ts) and the
-// staff cookies (src/lib/staff-2fa.ts).
+// (src/app/login/page.tsx), hmw_signin (src/lib/sign-in-code.ts), hmw-locale (src/i18n/config.ts), hmw_package
+// (src/app/start/route.ts) and the staff cookies (src/lib/staff-2fa.ts).
+// The fonts, icons and flags are files of the site itself (src/lib/site-assets.ts) and the content security
+// policy lets a page load from this site only (next.config.ts): keep the article on other parties true to that.
 // Add a cookie to the code and it must be added here and in cookies.en.ts.
 export const cookiesNl: LegalText = {
   title: "Cookieverklaring",
@@ -27,7 +29,7 @@ export const cookiesNl: LegalText = {
       title: "De cookies die wij plaatsen",
       clauses: [
         {
-          text: "Wij plaatsen uitsluitend functionele cookies. Zonder deze cookies kun je niet inloggen of onthoudt de site je taal niet.",
+          text: "Wij plaatsen uitsluitend functionele cookies. Zonder deze cookies kun je niet inloggen, of onthoudt de site je taal of je gekozen pakket niet.",
           table: {
             head: ["Cookie", "Waarvoor", "Hoe lang"],
             rows: [
@@ -37,6 +39,7 @@ export const cookiesNl: LegalText = {
               ["hmw_signin_to", "Onthoudt het e-mailadres waarnaar wij je inlogmail hebben gestuurd, zodat de inlogpagina dat kan tonen en je code kan controleren.", "30 minuten"],
               ["hmw_signin", "Herkent de browser waarin je om de inlogmail hebt gevraagd, zodat de code uit die mail alleen daar werkt.", "30 minuten"],
               ["hmw-locale", "Onthoudt de taal die je in de taalkiezer hebt gekozen.", "1 jaar"],
+              ["hmw_package", "Onthoudt het pakket dat je op de site hebt gekozen, zodat je het na het inloggen niet opnieuw hoeft te kiezen.", "Maximaal 7 dagen, of tot je de test bestelt"],
             ],
           },
         },
@@ -52,10 +55,9 @@ export const cookiesNl: LegalText = {
       ],
     },
     {
-      title: "Bestanden van andere partijen",
+      title: "Andere partijen",
       clauses: [
-        "De lettertypen en pictogrammen van de site worden geladen van Google Fonts (fonts.googleapis.com en fonts.gstatic.com). Je browser haalt die bestanden rechtstreeks bij Google op. Google ontvangt daarbij je IP-adres en gegevens over je browser. Google plaatst daarbij geen cookies.",
-        "De vlaggetjes in de taalkiezer worden geladen van react-circle-flags.pages.dev, een adres dat bij Cloudflare wordt gehost. Ook daarbij ontvangt de host je IP-adres en gegevens over je browser, en worden geen cookies geplaatst.",
+        "De lettertypen, de pictogrammen en de vlaggetjes van de site komen van hackmywebsite.ai zelf. Je browser haalt daarvoor geen bestanden op bij andere partijen.",
         "Betalen gaat via een betaalpagina van Stripe. Op die pagina, en op de factuurpagina's van Stripe, plaatst Stripe eigen cookies, onder meer om fraude te voorkomen. Daarop is het cookiebeleid van Stripe van toepassing.",
       ],
     },

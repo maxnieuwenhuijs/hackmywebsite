@@ -24,7 +24,7 @@ export const cookiesEn: LegalText = {
       title: "The cookies we set",
       clauses: [
         {
-          text: "We set functional cookies only. Without them you cannot sign in, or the site does not remember your language.",
+          text: "We set functional cookies only. Without them you cannot sign in, or the site does not remember your language or the package you chose.",
           table: {
             head: ["Cookie", "What it is for", "How long"],
             rows: [
@@ -34,6 +34,7 @@ export const cookiesEn: LegalText = {
               ["hmw_signin_to", "Remembers the email address we sent your sign-in mail to, so the sign-in page can show it and check your code.", "30 minutes"],
               ["hmw_signin", "Recognises the browser in which you asked for the sign-in mail, so the code in that mail works only there.", "30 minutes"],
               ["hmw-locale", "Remembers the language you chose in the language picker.", "1 year"],
+              ["hmw_package", "Remembers the package you chose on the site, so you do not have to choose it again after you sign in.", "7 days at most, or until you order the test"],
             ],
           },
         },
@@ -49,10 +50,9 @@ export const cookiesEn: LegalText = {
       ],
     },
     {
-      title: "Files from other parties",
+      title: "Other parties",
       clauses: [
-        "The fonts and icons of the site are loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Your browser fetches those files from Google directly. Google receives your IP address and details of your browser when it does. Google sets no cookies in the process.",
-        "The flags in the language picker are loaded from react-circle-flags.pages.dev, an address hosted by Cloudflare. There too the host receives your IP address and details of your browser, and no cookies are set.",
+        "The fonts, the icons and the flags of the site come from hackmywebsite.ai itself. Your browser fetches no files from other parties for them.",
         "Payment goes through a payment page of Stripe. On that page, and on Stripe's invoice pages, Stripe sets cookies of its own, among other things to prevent fraud. Stripe's cookie policy applies there.",
       ],
     },

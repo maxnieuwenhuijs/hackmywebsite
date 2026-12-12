@@ -65,7 +65,7 @@
     "none": "Jezik nije pronađen"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Sigurnosni test vaše web-stranice koji izvode AI agenti | hackmywebsite.ai",
     "description": "Sigurnosni testovi stranice koju posjedujete, po fiksnoj cijeni, koje izvode specijalizirani agenti. Dobijte nalaze potkrijepljene dokazima i zapečaćeno izvješće koje samo vi možete otvoriti.",
     "ogDescription": "Sigurnosne procjene koje izvode agenti, po fiksnoj cijeni po paketu, s provjerenim vlasništvom i zapečaćenim izvješćem koje se otvara kodom valjanim 48 sati."
   },
@@ -1372,8 +1372,11 @@
       "more": "Još {count, plural, one {# nalaz} few {# nalaza} other {# nalaza}}, plan popravaka i ono što je izdržalo"
     },
     "hero": {
-      "start": "Započnite procjenu",
-      "how": "Kako funkcionira"
+      "how": "Pogledajte kako teče test",
+      "title": "Neka AI agenti testiraju vašu web-stranicu, prije nego što to učini haker.",
+      "text": "Sigurnosni test po fiksnoj cijeni, od {price}. Samo vaša vlastita stranica, a izvješće čitate samo vi.",
+      "packages": "Pogledajte pakete",
+      "service": "Sigurnosni test web-stranica"
     },
     "side": {
       "title": "Mi smo na vašoj strani.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Kako funkcionira, u četiri koraka.",
-      "text": "Vi birate što testiramo i najviše koliko želite potrošiti. Svaki korak možete pratiti na svom računu."
+      "text": "Vi birate što testiramo i koji paket odgovara. Svaki korak možete pratiti na svom računu."
     },
     "team": {
       "title": "Posvećen tim obučenih AI agenata.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Cijene.",
-      "text": "Jedna fiksna cijena po testu, bez PDV-a. Test nikada ne košta više od svoje cijene.",
+      "text": "Cijenu paketa plaćate unaprijed, bez PDV-a, i test nikada ne košta više. Ako test zaustavite ranije ili ništa ne pronađemo, ostatak se vraća na vaš saldo.",
       "featured": "dobar prvi izbor",
       "from": "od",
       "exVat": "bez PDV-a",
@@ -1425,7 +1428,7 @@
       "text": "Nema crne kutije. Dok agenti rade, na svom računu vidite što rade, što su dosad pronašli i koliko je cijene dosad iskorišteno. Test možete zaustaviti u bilo kojem trenutku.",
       "b1": "Novosti dok test traje",
       "b2": "E-pošta kada počne i kada je vaše izvješće spremno",
-      "b3": "Zaustavite kad god želite, plaćate samo ono što je iskorišteno",
+      "b3": "Zaustavite kad god želite: tada plaćate samo obavljeni rad",
       "running": "Test traje 1 h 12 min",
       "badge": "Uživo",
       "used": "Dosad iskorišteno",
@@ -1451,10 +1454,8 @@
       "talk": "Razgovarajte s nama"
     },
     "cta": {
-      "title": "Sada je red na vašu stranicu.",
-      "text": "Vidjeli ste kako test izgleda. Započnite svoj za nekoliko minuta.",
       "start": "Započnite sada",
-      "prices": "Pogledajte cijene"
+      "choose": "Odaberite svoj paket"
     },
     "guides": {
       "title": "Vodiči i primjeri primjene.",
@@ -1505,7 +1506,8 @@
         "title": "Samo vi ga možete pročitati.",
         "text": "Vaše izvješće je zaključano. Samo ga vi možete otvoriti. Svaki test ima jednu fiksnu cijenu."
       }
-    }
+    },
+    "skip": "Preskoči"
   },
   "swarmRoles": {
     "tablist": "Agenti roja",
@@ -1620,6 +1622,13 @@
       "switching": "Ovaj preglednik trenutačno je prijavljen kao {current}. Nastavkom se prebacuje na gornji račun.",
       "button": "Prijava",
       "notAsked": "Niste to zatražili? Zatvorite ovu stranicu: ništa se ne događa dok se ne pritisne gumb"
+    },
+    "start": {
+      "eyebrow": "Novi test",
+      "title": "Pokrenite svoj prvi test.",
+      "intro": "Upišite svoju adresu e-pošte. Ako ste novi, njome otvaramo vaš račun. Ako ste već bili ovdje, njome se prijavljujete.",
+      "card": "Prijava ili otvaranje računa",
+      "change": "Promijeni"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Više domena",
         "1": "Periodični testovi"
-      }
+      },
+      "mailSubject": "Veći ili ponavljajući testovi"
     },
     "elite": {
       "title": "Isprobajte naše najnovije Elite agente",
       "note": "Rade temeljitije i troše više tokena po zadatku, pa je cijena viša."
-    }
+    },
+    "yours": "Vaš paket"
   },
   "tiers": {
     "briefings": "Obavijesti o napretku tijekom testa",

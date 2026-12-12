@@ -27,7 +27,7 @@ import {
   plainText,
   screenPath,
 } from "../../src/lib/guides.ts";
-import { DEFAULT_LOCALE, LOCALES, isLocalizedPath, localePath, splitHref, splitLocalePath } from "../../src/i18n/config.ts";
+import { DEFAULT_LOCALE, LOCALES, isLocalizedPath, localePath, prefixLocale, splitHref, splitLocalePath } from "../../src/i18n/config.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.join(here, "../../messages");
@@ -459,6 +459,26 @@ test("only a language we offer, in front of a page that has language addresses, 
   for (const address of ["/nl/login", "/nl/dashboard", "/nl/start", "/nl/abuse", "/nl/admin", "/nl/api/health", "/xx/guides", "/NL/guides", "/nld/guides", "/nl/nl/guides", "/nlguides", "/guides/nl"]) {
     assert.deepEqual(splitLocalePath(address), { locale: null, path: address }, address);
   }
+});
+
+test("an address that is not found is answered in the language in front of it", () => {
+  // The proxy passes this language to the page that says "not found" (src/proxy.ts).
+  for (const address of ["/nl/nothing-here", "/nl/login", "/nl/guides/no-such-guide/x", "/nl"]) assert.equal(prefixLocale(address), "nl", address);
+  assert.equal(prefixLocale("/ar/x"), "ar");
+  for (const address of ["/", "/login", "/nothing-here", "/xx/guides", "/NL/guides", "/nld/guides", "/nlguides", "/guides/nl", "nl/guides", ""]) {
+    assert.equal(prefixLocale(address), null, address);
+  }
+  // That only works while no page of ours has a language code as its first part: such a page would be shown in that language.
+  const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "app");
+  const firstParts = (dir) =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      if (!entry.isDirectory()) return [];
+      // A route group ("(portal)") adds nothing to the address: its folders are first parts themselves.
+      return /^\(.*\)$/.test(entry.name) ? firstParts(path.join(dir, entry.name)) : [entry.name];
+    });
+  const parts = firstParts(app);
+  assert.ok(parts.includes("login") && parts.includes("dashboard"), "the folders of the app are read");
+  for (const part of parts) assert.ok(!LOCALES.includes(part), `src/app/${part} is the code of a language`);
 });
 
 test("a link is split into its page and what follows it", () => {

@@ -65,7 +65,7 @@
     "none": "Keine Sprache gefunden"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Sicherheitstest für Ihre Website durch KI-Agenten | hackmywebsite.ai",
     "description": "Sicherheitstests zum Festpreis für eine Website, die Ihnen gehört, durchgeführt von spezialisierten Agenten. Sie erhalten belegte Befunde und einen versiegelten Bericht, den nur Sie öffnen können.",
     "ogDescription": "Sicherheitsprüfungen durch Agenten zum Festpreis pro Paket, mit geprüftem Eigentum und einem versiegelten Bericht, zugestellt mit einem 48-Stunden-Code."
   },
@@ -1372,8 +1372,11 @@
       "more": "{count} weitere Befunde, der Behebungsplan und was standgehalten hat"
     },
     "hero": {
-      "start": "Prüfung starten",
-      "how": "So funktioniert es"
+      "how": "So läuft ein Test ab",
+      "title": "Lassen Sie Ihre Website von KI-Agenten testen, bevor es ein Hacker tut.",
+      "text": "Ein Sicherheitstest zum Festpreis, ab {price}. Nur Ihre eigene Website, und nur Sie lesen den Bericht.",
+      "packages": "Pakete ansehen",
+      "service": "Sicherheitstest für Websites"
     },
     "side": {
       "title": "Wir sind auf Ihrer Seite.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "So funktioniert es, in vier Schritten.",
-      "text": "Sie wählen, was wir testen und wie viel Sie höchstens ausgeben möchten. Jeden Schritt können Sie in Ihrem Konto verfolgen."
+      "text": "Sie wählen, was wir testen und welches Paket passt. Jeden Schritt können Sie in Ihrem Konto verfolgen."
     },
     "team": {
       "title": "Ein eigenes Team geschulter KI-Agenten.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Preise.",
-      "text": "Ein Festpreis pro Test, zuzüglich MwSt. Ein Test kostet nie mehr als seinen Preis.",
+      "text": "Sie zahlen den Paketpreis im Voraus, zuzüglich MwSt., und ein Test kostet nie mehr. Wenn Sie einen Test vorzeitig stoppen oder wir nichts finden, geht der Rest zurück auf Ihr Guthaben.",
       "featured": "gute erste Wahl",
       "from": "ab",
       "exVat": "zzgl. MwSt.",
@@ -1425,7 +1428,7 @@
       "text": "Keine Blackbox. Während die Agenten arbeiten, sehen Sie in Ihrem Konto, was sie tun, was sie bisher gefunden haben und wie viel vom Preis bisher verbraucht ist. Sie können den Test jederzeit stoppen.",
       "b1": "Updates während der Test läuft",
       "b2": "Eine E-Mail beim Start und wenn Ihr Bericht fertig ist",
-      "b3": "Jederzeit stoppen, Sie zahlen nur, was verbraucht wurde",
+      "b3": "Jederzeit stoppen: Sie zahlen dann nur die geleistete Arbeit",
       "running": "Test läuft seit 1 Std. 12 Min.",
       "badge": "Live",
       "used": "Bisher verbraucht",
@@ -1451,10 +1454,8 @@
       "talk": "Sprechen Sie mit uns"
     },
     "cta": {
-      "title": "Jetzt ist Ihre Website dran.",
-      "text": "Sie haben gesehen, wie ein Test abläuft. Starten Sie Ihren in wenigen Minuten.",
       "start": "Jetzt starten",
-      "prices": "Preise ansehen"
+      "choose": "Ihr Paket wählen"
     },
     "guides": {
       "title": "Ratgeber und Anwendungsfälle.",
@@ -1505,7 +1506,8 @@
         "title": "Nur Sie können ihn lesen.",
         "text": "Ihr Bericht ist verschlossen. Nur Sie können ihn öffnen. Jeder Test hat einen Festpreis."
       }
-    }
+    },
+    "skip": "Überspringen"
   },
   "swarmRoles": {
     "tablist": "Agenten des Schwarms",
@@ -1620,6 +1622,13 @@
       "switching": "Dieser Browser ist gerade als {current} angemeldet. Wenn Sie fortfahren, wechselt er zum obigen Konto.",
       "button": "Anmelden",
       "notAsked": "Nicht angefordert? Schließen Sie diese Seite: Es passiert nichts, solange die Schaltfläche nicht gedrückt wird"
+    },
+    "start": {
+      "eyebrow": "Neuer Test",
+      "title": "Starten Sie Ihren ersten Test.",
+      "intro": "Geben Sie Ihre E-Mail-Adresse ein. Wenn Sie neu sind, legen wir damit Ihr Konto an. Wenn Sie schon einmal hier waren, melden Sie sich damit an.",
+      "card": "Anmelden oder Konto erstellen",
+      "change": "Ändern"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Mehrere Domains",
         "1": "Regelmäßige Tests"
-      }
+      },
+      "mailSubject": "Größere oder wiederkehrende Tests"
     },
     "elite": {
       "title": "Testen Sie unsere neuesten Elite-Agenten",
       "note": "Diese Agenten arbeiten gründlicher und verbrauchen pro Aufgabe mehr Tokens, deshalb ist der Preis höher."
-    }
+    },
+    "yours": "Ihr Paket"
   },
   "tiers": {
     "briefings": "Fortschrittsmeldungen während des Tests",

@@ -65,7 +65,7 @@
     "none": "Geen taal gevonden"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Beveiligingstest voor je website door AI-agents | hackmywebsite.ai",
     "description": "Beveiligingstests tegen een vaste prijs van een site die van jou is, uitgevoerd door gespecialiseerde agents. Je krijgt onderbouwde bevindingen en een verzegeld rapport dat alleen jij kunt openen.",
     "ogDescription": "Beveiligingstests door agents tegen een vaste prijs per pakket, met gecontroleerd eigendom en een verzegeld rapport dat je ontvangt met een code die 48 uur geldig is."
   },
@@ -1385,8 +1385,11 @@
       "more": "Nog {count} bevindingen, het herstelplan en wat standhield"
     },
     "hero": {
-      "start": "Start een test",
-      "how": "Hoe het werkt"
+      "how": "Bekijk hoe een test verloopt",
+      "title": "Laat je website testen door AI-agents, voordat een hacker het doet.",
+      "text": "Een beveiligingstest tegen een vaste prijs, vanaf {price}. Alleen jouw eigen site, en alleen jij leest het rapport.",
+      "packages": "Bekijk de pakketten",
+      "service": "Beveiligingstest voor websites"
     },
     "side": {
       "title": "Wij staan aan jouw kant.",
@@ -1396,7 +1399,7 @@
     },
     "method": {
       "title": "Hoe het werkt, in vier stappen.",
-      "text": "Jij kiest wat we testen en hoeveel je maximaal wilt uitgeven. Je kunt elke stap volgen in je account."
+      "text": "Jij kiest wat we testen en welk pakket past. Je kunt elke stap volgen in je account."
     },
     "team": {
       "title": "Een vast team van getrainde AI-agents.",
@@ -1410,7 +1413,7 @@
     },
     "pricing": {
       "title": "Prijzen.",
-      "text": "Eén vaste prijs per test, exclusief btw. Een test kost nooit meer dan de prijs.",
+      "text": "Je betaalt de pakketprijs vooraf, exclusief btw, en een test kost nooit meer. Stop je een test eerder of vinden we niets, dan gaat de rest terug naar je saldo.",
       "featured": "goede eerste keuze",
       "from": "vanaf",
       "exVat": "exclusief btw",
@@ -1438,7 +1441,7 @@
       "text": "Geen zwarte doos. Terwijl de agents werken, zie je in je account wat ze doen, wat ze tot nu toe hebben gevonden en hoeveel van de prijs al is gebruikt. Je kunt de test op elk moment stoppen.",
       "b1": "Updates terwijl de test loopt",
       "b2": "Een e-mail als hij start en als je rapport klaar is",
-      "b3": "Altijd te stoppen, je betaalt alleen wat is gebruikt",
+      "b3": "Altijd te stoppen: je betaalt dan alleen het gedane werk",
       "running": "Test loopt al 1 u 12 min",
       "badge": "Live",
       "used": "Tot nu toe gebruikt",
@@ -1464,10 +1467,8 @@
       "talk": "Neem contact op"
     },
     "cta": {
-      "title": "Nu is jouw site aan de beurt.",
-      "text": "Je hebt gezien hoe een test verloopt. Start de jouwe in een paar minuten.",
       "start": "Start nu",
-      "prices": "Bekijk prijzen"
+      "choose": "Kies je pakket"
     },
     "guides": {
       "title": "Gidsen en toepassingen.",
@@ -1518,7 +1519,8 @@
         "title": "Alleen jij kunt het lezen.",
         "text": "Je rapport is vergrendeld. Alleen jij kunt het openen. Elke test heeft één vaste prijs."
       }
-    }
+    },
+    "skip": "Sla over"
   },
   "swarmRoles": {
     "tablist": "Swarm-agents",
@@ -1633,6 +1635,13 @@
       "switching": "Deze browser is nu ingelogd als {current}. Als je doorgaat, wissel je naar het account hierboven.",
       "button": "Inloggen",
       "notAsked": "Niet aangevraagd? Sluit deze pagina: er gebeurt niets zolang je niet op de knop drukt"
+    },
+    "start": {
+      "eyebrow": "Nieuwe test",
+      "title": "Start je eerste test.",
+      "intro": "Vul je e-mailadres in. Ben je nieuw, dan maken we daarmee je account aan. Was je hier al eerder, dan log je ermee in.",
+      "card": "Inloggen of account maken",
+      "change": "Wijzig"
     }
   },
   "confirmAddress": {
@@ -1709,12 +1718,14 @@
       "contents": {
         "0": "Meerdere domeinen",
         "1": "Periodieke tests"
-      }
+      },
+      "mailSubject": "Grotere of terugkerende tests"
     },
     "elite": {
       "title": "Probeer onze nieuwste Elite-agents",
       "note": "Ze werken grondiger en gebruiken meer tokens per taak, dus de prijs is hoger."
-    }
+    },
+    "yours": "Je pakket"
   },
   "tiers": {
     "briefings": "Voortgangsupdates tijdens de test",
@@ -2867,7 +2878,7 @@
           },
           "3": {
             "q": "Wat als ik meer dan één site heb?",
-            "a": "Elk domein wordt apart toegevoegd en geverifieerd, en een test dekt er één. Meerdere domeinen of periodieke tests spreek je op aanvraag met ons af: mail naar hello@hackmywebsite.ai."
+            "a": "Elk domein wordt apart toegevoegd en geverifieerd, en een test dekt er één. Meerdere domeinen of periodieke tests spreek je op aanvraag met ons af: mail naar info@hackmywebsite.ai."
           }
         }
       },
@@ -3281,7 +3292,7 @@
           },
           "3": {
             "q": "Kan ik veel klantsites testen?",
-            "a": "Elk domein wordt apart toegevoegd en geverifieerd, en een test dekt er één. Meerdere domeinen of periodieke tests spreek je op aanvraag met ons af: mail naar hello@hackmywebsite.ai."
+            "a": "Elk domein wordt apart toegevoegd en geverifieerd, en een test dekt er één. Meerdere domeinen of periodieke tests spreek je op aanvraag met ons af: mail naar info@hackmywebsite.ai."
           }
         }
       },

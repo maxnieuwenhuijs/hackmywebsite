@@ -65,7 +65,7 @@
     "none": "Nu s-a găsit nicio limbă"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Test de securitate pentru site-ul dvs., făcut de agenți AI | hackmywebsite.ai",
     "description": "Teste de securitate la preț fix pentru un site care vă aparține, efectuate de agenți specializați. Primiți constatări susținute de dovezi și un raport sigilat pe care doar dvs. îl puteți deschide.",
     "ogDescription": "Evaluări de securitate efectuate de agenți, la preț fix pe pachet, cu proprietate verificată și un raport sigilat livrat printr-un cod valabil 48 de ore."
   },
@@ -1372,8 +1372,11 @@
       "more": "Încă {count} constatări, planul de remediere și ce a rezistat"
     },
     "hero": {
-      "start": "Începeți o evaluare",
-      "how": "Cum funcționează"
+      "how": "Vedeți cum decurge un test",
+      "title": "Lăsați agenții AI să vă testeze site-ul, înainte să o facă un hacker.",
+      "text": "Un test de securitate la preț fix, de la {price}. Doar propriul dvs. site, și doar dvs. citiți raportul.",
+      "packages": "Vedeți pachetele",
+      "service": "Test de securitate pentru site-uri web"
     },
     "side": {
       "title": "Suntem de partea dvs.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Cum funcționează, în patru pași.",
-      "text": "Alegeți ce testăm și suma maximă pe care vreți să o cheltuiți. Puteți urmări fiecare pas în contul dvs."
+      "text": "Alegeți ce testăm și ce pachet se potrivește. Puteți urmări fiecare pas în contul dvs."
     },
     "team": {
       "title": "O echipă dedicată de agenți AI instruiți.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Prețuri.",
-      "text": "Un preț fix pe test, fără TVA. Un test nu costă niciodată mai mult decât prețul lui.",
+      "text": "Plătiți prețul pachetului în avans, fără TVA, și un test nu costă niciodată mai mult. Dacă opriți un test mai devreme sau nu găsim nimic, restul se întoarce în soldul dvs.",
       "featured": "o primă alegere bună",
       "from": "de la",
       "exVat": "fără TVA",
@@ -1425,7 +1428,7 @@
       "text": "Nicio cutie neagră. Cât lucrează agenții, vedeți în cont ce fac, ce au găsit până acum și cât din preț s-a consumat. Puteți opri testul în orice moment.",
       "b1": "Actualizări cât rulează testul",
       "b2": "Un e-mail la pornire și când raportul este gata",
-      "b3": "Opriți oricând, plătiți doar ce s-a folosit",
+      "b3": "Opriți oricând: atunci plătiți doar munca făcută",
       "running": "Test în desfășurare de 1 h 12 min",
       "badge": "Live",
       "used": "Folosit până acum",
@@ -1451,10 +1454,8 @@
       "talk": "Vorbiți cu noi"
     },
     "cta": {
-      "title": "Acum este rândul site-ului dvs.",
-      "text": "Ați văzut cum decurge un test. Începeți-l pe al dvs. în câteva minute.",
       "start": "Începeți acum",
-      "prices": "Vedeți prețurile"
+      "choose": "Alegeți-vă pachetul"
     },
     "guides": {
       "title": "Ghiduri și cazuri de utilizare.",
@@ -1505,7 +1506,8 @@
         "title": "Doar dvs. îl puteți citi.",
         "text": "Raportul dvs. este încuiat. Doar dvs. îl puteți deschide. Fiecare test are un preț fix."
       }
-    }
+    },
+    "skip": "Omiteți"
   },
   "swarmRoles": {
     "tablist": "Agenții echipei",
@@ -1620,6 +1622,13 @@
       "switching": "Acest browser este acum autentificat ca {current}. Dacă continuați, trece la contul de mai sus.",
       "button": "Autentificare",
       "notAsked": "Nu ați cerut asta? Închideți această pagină: nu se întâmplă nimic până nu apăsați butonul"
+    },
+    "start": {
+      "eyebrow": "Test nou",
+      "title": "Porniți primul dvs. test.",
+      "intro": "Introduceți adresa dvs. de e-mail. Dacă sunteți nou, cu ea vă creăm contul. Dacă ați mai fost aici, cu ea vă autentificați.",
+      "card": "Autentificare sau creare de cont",
+      "change": "Schimbați"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Mai multe domenii",
         "1": "Teste periodice"
-      }
+      },
+      "mailSubject": "Teste mai mari sau recurente"
     },
     "elite": {
       "title": "Încercați cei mai noi agenți Elite",
       "note": "Lucrează mai amănunțit și folosesc mai mulți tokeni pe sarcină, de aceea prețul este mai mare."
-    }
+    },
+    "yours": "Pachetul dvs."
   },
   "tiers": {
     "briefings": "Actualizări de progres în timpul testului",

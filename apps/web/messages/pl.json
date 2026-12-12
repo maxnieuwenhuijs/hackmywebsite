@@ -65,7 +65,7 @@
     "none": "Nie znaleziono języka"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Test bezpieczeństwa Twojej strony przez agentów AI | hackmywebsite.ai",
     "description": "Testy bezpieczeństwa Twojej strony w stałej cenie, prowadzone przez wyspecjalizowanych agentów. Otrzymasz ustalenia poparte dowodami i zapieczętowany raport, który tylko Ty możesz otworzyć.",
     "ogDescription": "Testy bezpieczeństwa prowadzone przez agentów, w stałej cenie za pakiet, ze zweryfikowaną własnością i zapieczętowanym raportem dostarczanym z kodem ważnym 48 godzin."
   },
@@ -1372,8 +1372,11 @@
       "more": "Kolejne ustalenia ({count}), plan naprawy i to, co wytrzymało"
     },
     "hero": {
-      "start": "Rozpocznij test",
-      "how": "Jak to działa"
+      "how": "Zobacz, jak przebiega test",
+      "title": "Zleć agentom AI test swojej strony, zanim zrobi to haker.",
+      "text": "Test bezpieczeństwa w stałej cenie, od {price}. Tylko Twoja własna strona i tylko Ty czytasz raport.",
+      "packages": "Zobacz pakiety",
+      "service": "Test bezpieczeństwa stron internetowych"
     },
     "side": {
       "title": "Jesteśmy po Twojej stronie.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Jak to działa, w czterech krokach.",
-      "text": "Wybierasz, co testujemy i ile maksymalnie chcesz wydać. Każdy krok możesz śledzić na swoim koncie."
+      "text": "Wybierasz, co testujemy i który pakiet pasuje. Każdy krok możesz śledzić na swoim koncie."
     },
     "team": {
       "title": "Oddany zespół wyszkolonych agentów AI.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Ceny.",
-      "text": "Jedna stała cena za test, bez VAT. Test nigdy nie kosztuje więcej niż jego cena.",
+      "text": "Płacisz cenę pakietu z góry, bez VAT, a test nigdy nie kosztuje więcej. Jeśli zatrzymasz test wcześniej albo niczego nie znajdziemy, reszta wraca na Twoje saldo.",
       "featured": "dobry pierwszy wybór",
       "from": "od",
       "exVat": "bez VAT",
@@ -1425,7 +1428,7 @@
       "text": "Żadnej czarnej skrzynki. Podczas pracy agentów widzisz na koncie, co robią, co do tej pory znaleźli i jaka część ceny została już wykorzystana. Możesz zatrzymać test w każdej chwili.",
       "b1": "Aktualizacje w trakcie testu",
       "b2": "E-mail przy starcie i gdy raport jest gotowy",
-      "b3": "Zatrzymaj w każdej chwili, płacisz tylko za to, co wykorzystano",
+      "b3": "Zatrzymaj w każdej chwili: wtedy płacisz tylko za wykonaną pracę",
       "running": "Test trwa od 1 h 12 min",
       "badge": "Na żywo",
       "used": "Wykorzystano dotąd",
@@ -1451,10 +1454,8 @@
       "talk": "Porozmawiaj z nami"
     },
     "cta": {
-      "title": "Teraz kolej na Twoją stronę.",
-      "text": "Wiesz już, jak przebiega test. Rozpocznij swój w kilka minut.",
       "start": "Zacznij teraz",
-      "prices": "Zobacz ceny"
+      "choose": "Wybierz swój pakiet"
     },
     "guides": {
       "title": "Poradniki i zastosowania.",
@@ -1505,7 +1506,8 @@
         "title": "Tylko Ty możesz go przeczytać.",
         "text": "Twój raport jest zablokowany. Tylko Ty możesz go otworzyć. Każdy test ma jedną stałą cenę."
       }
-    }
+    },
+    "skip": "Pomiń"
   },
   "swarmRoles": {
     "tablist": "Agenci roju",
@@ -1620,6 +1622,13 @@
       "switching": "Ta przeglądarka jest teraz zalogowana jako {current}. Kontynuowanie przełączy ją na powyższe konto.",
       "button": "Zaloguj się",
       "notAsked": "To nie Twoja prośba? Zamknij tę stronę: nic się nie stanie, dopóki nie naciśniesz przycisku"
+    },
+    "start": {
+      "eyebrow": "Nowy test",
+      "title": "Rozpocznij swój pierwszy test.",
+      "intro": "Wpisz swój adres e-mail. Jeśli jesteś tu pierwszy raz, założymy na niego konto. Jeśli masz już konto, zalogujesz się nim.",
+      "card": "Zaloguj się lub załóż konto",
+      "change": "Zmień"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Kilka domen",
         "1": "Testy okresowe"
-      }
+      },
+      "mailSubject": "Większe lub cykliczne testy"
     },
     "elite": {
       "title": "Wypróbuj naszych najnowszych agentów Elite",
       "note": "Pracują dokładniej i zużywają więcej tokenów na zadanie, dlatego cena jest wyższa."
-    }
+    },
+    "yours": "Twój pakiet"
   },
   "tiers": {
     "briefings": "Aktualizacje postępu w trakcie testu",

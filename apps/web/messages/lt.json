@@ -65,7 +65,7 @@
     "none": "Kalba nerasta"
   },
   "meta": {
-    "title": "You gotta hack yourself before they wreck yourself",
+    "title": "Jūsų svetainės saugumo testas, kurį atlieka DI agentai | hackmywebsite.ai",
     "description": "Fiksuotos kainos jums priklausančios svetainės saugumo testai, kuriuos atlieka specializuoti agentai. Gaukite įrodymais pagrįstas išvadas ir užantspauduotą ataskaitą, kurią galite atidaryti tik jūs.",
     "ogDescription": "Agentų atliekami saugumo vertinimai už fiksuotą paketo kainą, su patvirtinta nuosavybe ir užantspauduota ataskaita, pristatoma su 48 valandų kodu."
   },
@@ -1372,8 +1372,11 @@
       "more": "Dar {count} radiniai, taisymo planas ir kas atlaikė"
     },
     "hero": {
-      "start": "Pradėti vertinimą",
-      "how": "Kaip tai veikia"
+      "how": "Pažiūrėkite, kaip vyksta testas",
+      "title": "Leiskite DI agentams ištestuoti jūsų svetainę, kol to nepadarė įsilaužėlis.",
+      "text": "Saugumo testas už fiksuotą kainą, nuo {price}. Tik jūsų pačių svetainė, o ataskaitą skaitote tik jūs.",
+      "packages": "Peržiūrėti paketus",
+      "service": "Svetainės saugumo testas"
     },
     "side": {
       "title": "Mes jūsų pusėje.",
@@ -1383,7 +1386,7 @@
     },
     "method": {
       "title": "Kaip tai veikia: keturi žingsniai.",
-      "text": "Jūs pasirenkate, ką testuojame ir kiek daugiausia norite išleisti. Kiekvieną žingsnį galite stebėti savo paskyroje."
+      "text": "Jūs pasirenkate, ką testuojame ir kuris paketas tinka. Kiekvieną žingsnį galite stebėti savo paskyroje."
     },
     "team": {
       "title": "Atsidavusi apmokytų DI agentų komanda.",
@@ -1397,7 +1400,7 @@
     },
     "pricing": {
       "title": "Kainos.",
-      "text": "Viena fiksuota kaina už testą, be PVM. Testas niekada nekainuoja daugiau nei jo kaina.",
+      "text": "Paketo kainą sumokate iš anksto, be PVM, ir testas niekada nekainuoja daugiau. Jei testą sustabdote anksčiau arba nieko nerandame, likutis grįžta į jūsų balansą.",
       "featured": "geras pirmas pasirinkimas",
       "from": "nuo",
       "exVat": "be PVM",
@@ -1425,7 +1428,7 @@
       "text": "Jokios juodosios dėžės. Kol agentai dirba, savo paskyroje matote, ką jie daro, ką rado iki šiol ir kiek kainos jau sunaudota. Testą galite sustabdyti bet kuriuo metu.",
       "b1": "Atnaujinimai testo metu",
       "b2": "Laiškas, kai testas prasideda ir kai jūsų ataskaita paruošta",
-      "b3": "Sustabdykite bet kada, mokate tik už tai, kas sunaudota",
+      "b3": "Sustabdykite bet kada: tada mokate tik už atliktą darbą",
       "running": "Testas vyksta 1 val. 12 min.",
       "badge": "Tiesiogiai",
       "used": "Sunaudota iki šiol",
@@ -1451,10 +1454,8 @@
       "talk": "Susisiekite su mumis"
     },
     "cta": {
-      "title": "Dabar jūsų svetainės eilė.",
-      "text": "Matėte, kaip vyksta testas. Pradėkite savąjį per kelias minutes.",
       "start": "Pradėti dabar",
-      "prices": "Žiūrėti kainas"
+      "choose": "Pasirinkite savo paketą"
     },
     "guides": {
       "title": "Gidai ir naudojimo atvejai.",
@@ -1505,7 +1506,8 @@
         "title": "Perskaityti galite tik jūs.",
         "text": "Jūsų ataskaita užrakinta. Atidaryti ją galite tik jūs. Kiekvienas testas turi vieną fiksuotą kainą."
       }
-    }
+    },
+    "skip": "Praleisti"
   },
   "swarmRoles": {
     "tablist": "Spiečiaus agentai",
@@ -1620,6 +1622,13 @@
       "switching": "Šioje naršyklėje šiuo metu prisijungta kaip {current}. Tęsdami persijungsite į aukščiau nurodytą paskyrą.",
       "button": "Prisijungti",
       "notAsked": "Neprašėte? Uždarykite šį puslapį: niekas neįvyks, kol nepaspausite mygtuko"
+    },
+    "start": {
+      "eyebrow": "Naujas testas",
+      "title": "Pradėkite savo pirmąjį testą.",
+      "intro": "Įveskite savo el. pašto adresą. Jei esate naujas klientas, juo sukursime jūsų paskyrą. Jei paskyrą jau turite, juo prisijungsite.",
+      "card": "Prisijungti arba sukurti paskyrą",
+      "change": "Keisti"
     }
   },
   "confirmAddress": {
@@ -1696,12 +1705,14 @@
       "contents": {
         "0": "Keli domenai",
         "1": "Periodiniai testai"
-      }
+      },
+      "mailSubject": "Didesni arba periodiniai testai"
     },
     "elite": {
       "title": "Išbandykite naujausius mūsų Elite agentus",
       "note": "Jie dirba kruopščiau ir kiekvienai užduočiai sunaudoja daugiau žetonų, todėl kaina didesnė."
-    }
+    },
+    "yours": "Jūsų paketas"
   },
   "tiers": {
     "briefings": "Eigos atnaujinimai testo metu",

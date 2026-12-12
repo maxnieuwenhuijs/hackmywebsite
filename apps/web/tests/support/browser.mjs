@@ -27,6 +27,33 @@ export async function signIn(context, email, options = {}) {
   return client;
 }
 
+/**
+ * What a page does that the content security policy of the site forbids, or that leaves the site:
+ * every rule it breaks and every request to another host. Call it before the first goto, and read
+ * `await policy.found()` at the end: an empty list means the page lives on this site alone.
+ */
+export function trackPolicy(page) {
+  const outside = [];
+  const own = new URL(TEST.appUrl).hostname;
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (["data:", "blob:", "about:"].includes(url.protocol)) return;
+    if (url.hostname !== own && url.hostname !== "127.0.0.1" && url.hostname !== "localhost") outside.push(`outside: ${url.origin}${url.pathname}`);
+  });
+  const ready = page.addInitScript(() => {
+    window.__policy = [];
+    document.addEventListener("securitypolicyviolation", (event) => window.__policy.push(`${event.violatedDirective} blocks ${event.blockedURI.slice(0, 120)}`));
+  });
+  return {
+    ready,
+    /** What was found since the last call, on the page that is open now. */
+    async found() {
+      const broken = await page.evaluate(() => window.__policy?.splice(0) ?? []);
+      return [...new Set([...outside.splice(0), ...broken])];
+    },
+  };
+}
+
 /** Fail the test when the page logs a console error or throws, hydration warnings included. */
 export function trackPageErrors(page) {
   const errors = [];
