@@ -39,10 +39,10 @@ export const AI_MODELS: AiModel[] = [
     provider: "OrcaRouter",
     inputUsdPerMillion: 5,
     outputUsdPerMillion: 10,
-    cacheReadUsdPerMillion: null,
+    cacheReadUsdPerMillion: 0.75,
     contextTokens: 1_000_000,
     sourceUrl: "https://www.orcarouter.ai/nl/models/orca/orcacyber-ultra-1.0",
-    note: "The model these prices are built on. Cache-read has no published rate; the estimate bills it at the input rate.",
+    note: "The model these prices are built on. Cache-read is $0.75 per million, as the worker's pricing.orca-ultra.json records.",
   },
   {
     id: "orca/orcacyber-flash-1.0",

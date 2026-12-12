@@ -5122,7 +5122,7 @@
       "cacheAtInput": "Cache-read for {model} is billed at the input price (${rate}/M), because the provider publishes no separate cache-read price.",
       "cacheAt": "Cache-read for {model} is billed at ${rate}/M.",
       "modelNote": {
-        "orca/orcacyber-ultra-1_0": "The model these prices are built on. Cache-read has no published rate; the estimate bills it at the input rate.",
+        "orca/orcacyber-ultra-1_0": "The model these prices are built on. Cache-read is $0.75 per million, as pricing.orca-ultra.json records.",
         "orca/orcacyber-flash-1_0": "The agent model used before Ultra; kept for comparison with existing runs.",
         "deepseek-flash": "Peak-rate reference from pricing.deepseek.json."
       },

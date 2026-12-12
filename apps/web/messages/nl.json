@@ -5122,7 +5122,7 @@
       "cacheAtInput": "Cache-read wordt bij {model} gerekend tegen de inputprijs (${rate}/M), omdat de provider geen aparte prijs voor cache-read noemt.",
       "cacheAt": "Cache-read wordt bij {model} gerekend tegen ${rate}/M.",
       "modelNote": {
-        "orca/orcacyber-ultra-1_0": "Het model waarop deze prijzen zijn gebouwd. Voor cache-read is geen tarief gepubliceerd; de schatting rekent het inputtarief.",
+        "orca/orcacyber-ultra-1_0": "Het model waarop deze prijzen zijn gebouwd. Cache-read kost $0,75 per miljoen, net als in pricing.orca-ultra.json.",
         "orca/orcacyber-flash-1_0": "Het agentmodel van voor Ultra; bewaard om met bestaande tests te vergelijken.",
         "deepseek-flash": "Piektarief als referentie, uit pricing.deepseek.json."
       },
