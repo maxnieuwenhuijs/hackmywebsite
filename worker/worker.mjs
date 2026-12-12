@@ -530,9 +530,17 @@ async function processRun(claim) {
     if (state.gone) return;
 
     if (state.stop) {
-      // Confirm the stop. The portal decides what it means: cancelled, paused or retried.
+      // Confirm the stop. The portal decides what it means: cancelled, paused or retried. The
+      // tokens go with it: a stopped run is still priced from what it used.
       await uploadRequestLog();
-      const answer = await complete({ status: "CANCELLED", internalCostCents: state.internalCostCents });
+      const answer = await complete({
+        status: "CANCELLED",
+        internalCostCents: state.internalCostCents,
+        tokens: result.tokens,
+        model: result.model,
+        provider: result.provider,
+        coverage: result.coverage,
+      });
       log("stopped", { run: run.id, kind: state.stop.kind, status: answer?.status });
       return;
     }
