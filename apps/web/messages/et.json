@@ -1712,8 +1712,7 @@
       "contents": {
         "0": "Kõik, mis kuulub Pentesti",
         "1": "Mõju tõendamine: agendid võivad muuta enda loodud objekte ja need tagasi võtta",
-        "2": "Ainult teie selgesõnalisel nõusolekul andmeid muutvateks testideks",
-        "3": "Koos avaldatud aruandega link, et leppida meiega kokku kõne selle üle"
+        "2": "Ainult teie selgesõnalisel nõusolekul andmeid muutvateks testideks"
       }
     },
     "onRequest": {

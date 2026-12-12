@@ -1712,8 +1712,7 @@
       "contents": {
         "0": "Alt i Pentest",
         "1": "Bevis for konsekvens: agenterne må ændre objekter, de selv opretter, og sætte dem tilbage",
-        "2": "Kun med dit udtrykkelige samtykke til test, der ændrer data",
-        "3": "Sammen med den frigivne rapport et link til at planlægge et opkald med os om den"
+        "2": "Kun med dit udtrykkelige samtykke til test, der ændrer data"
       }
     },
     "onRequest": {

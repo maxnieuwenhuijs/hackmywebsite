@@ -1712,8 +1712,7 @@
       "contents": {
         "0": "Alles aus dem Pentest",
         "1": "Nachweis der Auswirkung: Die Agenten dürfen selbst angelegte Objekte verändern und setzen sie wieder zurück",
-        "2": "Nur mit Ihrer ausdrücklichen Zustimmung für Tests, die Daten verändern",
-        "3": "Mit dem freigegebenen Bericht ein Link, um ein Gespräch mit uns darüber zu planen"
+        "2": "Nur mit Ihrer ausdrücklichen Zustimmung für Tests, die Daten verändern"
       }
     },
     "onRequest": {

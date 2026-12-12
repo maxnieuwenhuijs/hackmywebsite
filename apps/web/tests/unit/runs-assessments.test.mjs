@@ -2,6 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { register } from "node:module";
 
 // The app's TypeScript files import each other without an extension. Node needs one.
@@ -94,18 +95,28 @@ test("the Quick scan is never sold as passive: its copy says read-only checks wi
   }
 });
 
-test("no test waits for an expert review, and the Deep card names the call", () => {
+test("no test waits for an expert review, and no card or guide promises a review or a call", () => {
   assert.deepEqual(PACKAGES.map((entry) => [entry.tier, entry.expertReview, needsExpertReview(entry.tier)]), [
     ["RECON", false, false],
     ["PENTEST", false, false],
     ["DEEP", false, false],
   ]);
   assert.equal(needsExpertReview("deep"), false, "only the exact tier");
-  const deep = packageForTier("DEEP");
-  assert.ok(!deep.contents.some((line) => /reviews every finding/i.test(line)), "the Deep card promises no review");
-  assert.ok(deep.contents.includes("With the released report, a link to plan a call with us about it"));
   for (const entry of PACKAGES) {
-    assert.ok(!entry.contents.some((line) => /review/i.test(line)), `${entry.tier}: no review is promised`);
+    assert.ok(!entry.contents.some((line) => /review|\bcall\b/i.test(line)), `${entry.tier}: no review and no call is promised`);
+  }
+  // The texts of the cards and the guides, in English and Dutch (the guides exist in no other language).
+  const promise = /expert|review|beoordel|\bcall\b|gesprek|doorneemt|talk the report/i;
+  for (const locale of ["en", "nl"]) {
+    const messages = JSON.parse(readFileSync(new URL(`../../messages/${locale}.json`, import.meta.url), "utf8"));
+    const lines = [];
+    const walk = (value, path) => {
+      if (value && typeof value === "object") for (const [key, inner] of Object.entries(value)) walk(inner, `${path}.${key}`);
+      else lines.push([path, String(value)]);
+    };
+    walk(messages.packages, "packages");
+    for (const key of ["choosePackage", "onlineShop", "saas", "beforeLaunch"]) walk(messages.guides.items[key], `guides.items.${key}`);
+    for (const [path, line] of lines) assert.doesNotMatch(line, promise, `${locale} ${path}`);
   }
 });
 

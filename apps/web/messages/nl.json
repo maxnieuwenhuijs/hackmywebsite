@@ -1712,8 +1712,7 @@
       "contents": {
         "0": "Alles uit de Pentest",
         "1": "Bewijs van impact: de agents mogen objecten wijzigen die ze zelf aanmaken, en zetten ze daarna terug",
-        "2": "Alleen met jouw uitdrukkelijke toestemming voor tests die gegevens wijzigen",
-        "3": "Bij het vrijgegeven rapport een link om een gesprek met ons erover in te plannen"
+        "2": "Alleen met jouw uitdrukkelijke toestemming voor tests die gegevens wijzigen"
       }
     },
     "onRequest": {
@@ -2752,7 +2751,7 @@
         "takeaways": {
           "0": "Snelle scan ({quick}): brengt de site in kaart en doet lichte controles met lezende verzoeken.",
           "1": "Pentest ({pentest}): de volledige agent-swarm test de site actief, zonder gegevens te wijzigen.",
-          "2": "Deep (vanaf {deep}): als de Pentest, plus bewijs van impact met jouw toestemming en een beoordeling door een expert.",
+          "2": "Deep (vanaf {deep}): als de Pentest, plus bewijs van impact met jouw toestemming.",
           "3": "Alle drie eindigen in een verzegeld rapport met bewijs en oplossingen."
         },
         "sections": {
@@ -2785,22 +2784,16 @@
                   "3": "Mag objecten wijzigen die de agents zelf aanmaken, en zet ze daarna terug, alleen met jouw uitdrukkelijke toestemming"
                 },
                 "3": {
-                  "0": "Beoordeling door een expert uit ons team",
-                  "1": "Nee",
-                  "2": "Nee",
-                  "3": "Ja, elke bevinding voordat het rapport wordt vrijgegeven"
-                },
-                "4": {
                   "0": "Gebruikelijke looptijd zodra hij start",
                   "1": "{quickTime}",
                   "2": "{pentestTime}",
-                  "3": "{deepTime}, daarna de beoordeling"
+                  "3": "{deepTime}"
                 },
-                "5": {
+                "4": {
                   "0": "Resultaat",
                   "1": "Verzegeld rapport",
                   "2": "Verzegeld rapport",
-                  "3": "Verzegeld rapport, en een link om er een gesprek met ons over in te plannen"
+                  "3": "Verzegeld rapport"
                 }
               }
             },
@@ -2839,8 +2832,7 @@
             "title": "Kies Deep als",
             "list": {
               "0": "Een zwakke plek in je site ernstig zou zijn: geld, gevoelige gegevens of veel klanten.",
-              "1": "Je bewijs wilt van wat een aanvaller echt zou kunnen doen, niet alleen dat er een deur openstaat.",
-              "2": "Je wilt dat een expert uit ons team elke bevinding beoordeelt en het rapport met je doorneemt."
+              "1": "Je bewijs wilt van wat een aanvaller echt zou kunnen doen, niet alleen dat er een deur openstaat."
             },
             "after": {
               "0": "Voor een Deep-test is jouw uitdrukkelijke toestemming nodig voor tests die gegevens wijzigen. De agents wijzigen alleen objecten die ze zelf hebben aangemaakt, en zetten ze daarna terug."
@@ -3057,7 +3049,7 @@
             "title": "Welk pakket voor een webwinkel?",
             "p": {
               "0": "Een webwinkel heeft accounts, bestellingen en klantgegevens, dus een Pentest ({pentest}) is de gebruikelijke keuze. Hij test actief toegangsbeheer, injectie, sessies, API’s en bedrijfslogica, zonder gegevens in je winkel te wijzigen.",
-              "1": "Een Snelle scan ({quick}) is een eerste blik op wat de winkel toont. Een Deep-test (vanaf {deep}) voegt bewijs van impact toe op objecten die de agents zelf aanmaken, met jouw toestemming, en een beoordeling van elke bevinding door een expert."
+              "1": "Een Snelle scan ({quick}) is een eerste blik op wat de winkel toont. Een Deep-test (vanaf {deep}) voegt bewijs van impact toe op objecten die de agents zelf aanmaken, met jouw toestemming."
             },
             "after": {
               "0": "[Vergelijk de drie pakketten](/guides/quick-scan-vs-pentest-vs-deep)."
@@ -3158,7 +3150,7 @@
           "3": {
             "title": "Welk pakket voor een webapp?",
             "p": {
-              "0": "Voor een product met accounts en een API is de Pentest ({pentest}) de gebruikelijke keuze: de volledige agent-swarm, zonder gegevens te wijzigen. Kies Deep (vanaf {deep}) als je bewijs van impact wilt en een beoordeling van elke bevinding door een expert, bijvoorbeeld voordat een grote klant tekent."
+              "0": "Voor een product met accounts en een API is de Pentest ({pentest}) de gebruikelijke keuze: de volledige agent-swarm, zonder gegevens te wijzigen. Kies Deep (vanaf {deep}) als je bewijs van impact wilt, bijvoorbeeld voordat een grote klant tekent."
             },
             "after": {
               "0": "[Vergelijk de pakketten](/guides/quick-scan-vs-pentest-vs-deep)."
@@ -3361,7 +3353,7 @@
             "list": {
               "0": "Een nieuwe site met accounts, bestellingen of klantgegevens: een Pentest ({pentest}) voor de lancering.",
               "1": "Vooral content en geen logins: een Snelle scan ({quick}).",
-              "2": "Veel op het spel, of een klant die bewijs van impact wil: Deep (vanaf {deep}). Reken de beoordeling door de expert mee in je planning.",
+              "2": "Veel op het spel, of een klant die bewijs van impact wil: Deep (vanaf {deep}).",
               "3": "Na de livegang of een migratie: een Snelle scan van het live adres."
             },
             "after": {

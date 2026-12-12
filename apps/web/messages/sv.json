@@ -1712,8 +1712,7 @@
       "contents": {
         "0": "Allt i Pentest",
         "1": "Bevis på påverkan: agenterna får ändra objekt som de själva skapar och återställa dem",
-        "2": "Bara med ditt uttryckliga samtycke för tester som ändrar data",
-        "3": "Med den släppta rapporten, en länk för att boka ett samtal med oss om den"
+        "2": "Bara med ditt uttryckliga samtycke för tester som ändrar data"
       }
     },
     "onRequest": {

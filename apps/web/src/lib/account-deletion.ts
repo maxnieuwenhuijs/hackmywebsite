@@ -365,7 +365,7 @@ export async function exportAccountData(userId: string) {
     kind: "hackmywebsite.ai account export",
     version: 1,
     exportedAt: new Date().toISOString(),
-    note: "Amounts are in US cents. Reports are sealed to the customer's report key and are not part of this export; findings and report content are not either.",
+    note: "Amounts are in euro cents. Reports are sealed to the customer's report key and are not part of this export; findings and report content are not either.",
     account: user,
     domains,
     ownershipProofs: proofs,

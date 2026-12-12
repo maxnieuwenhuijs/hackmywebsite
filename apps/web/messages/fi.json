@@ -1712,8 +1712,7 @@
       "contents": {
         "0": "Kaikki, mitä Pentest sisältää",
         "1": "Todiste vaikutuksesta: agentit voivat muuttaa itse luomiaan objekteja ja palauttaa ne",
-        "2": "Vain nimenomaisella suostumuksellasi tietoja muuttaviin testeihin",
-        "3": "Luovutetun raportin mukana linkki, jolla voit sopia kanssamme puhelun siitä"
+        "2": "Vain nimenomaisella suostumuksellasi tietoja muuttaviin testeihin"
       }
     },
     "onRequest": {

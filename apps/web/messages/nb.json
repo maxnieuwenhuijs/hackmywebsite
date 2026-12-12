@@ -1712,8 +1712,7 @@
       "contents": {
         "0": "Alt i Pentest",
         "1": "Bevis på konsekvenser: agentene kan endre objekter de lager selv, og tilbakestille dem",
-        "2": "Bare med ditt uttrykkelige samtykke til tester som endrer data",
-        "3": "Med den frigitte rapporten får du en lenke for å avtale en samtale med oss om den"
+        "2": "Bare med ditt uttrykkelige samtykke til tester som endrer data"
       }
     },
     "onRequest": {

@@ -1712,8 +1712,7 @@
       "contents": {
         "0": "Everything in the Pentest",
         "1": "Proof of impact: the agents may change objects they create themselves, and revert them",
-        "2": "Only with your explicit consent for tests that change data",
-        "3": "With the released report, a link to plan a call with us about it"
+        "2": "Only with your explicit consent for tests that change data"
       }
     },
     "onRequest": {
@@ -2752,7 +2751,7 @@
         "takeaways": {
           "0": "Quick scan ({quick}): maps the site and runs light checks with read-only requests.",
           "1": "Pentest ({pentest}): the full agent swarm actively tests the site, without changing data.",
-          "2": "Deep (from {deep}): as Pentest, plus proof of impact with your consent and an expert review.",
+          "2": "Deep (from {deep}): as Pentest, plus proof of impact with your consent.",
           "3": "All three end in a sealed report with proof and fixes."
         },
         "sections": {
@@ -2785,22 +2784,16 @@
                   "3": "May change objects the agents create themselves, and revert them, only with your explicit consent"
                 },
                 "3": {
-                  "0": "Review by an expert from our team",
-                  "1": "No",
-                  "2": "No",
-                  "3": "Yes, every finding before the report is released"
-                },
-                "4": {
                   "0": "Usual run time once it starts",
                   "1": "{quickTime}",
                   "2": "{pentestTime}",
-                  "3": "{deepTime}, then the review"
+                  "3": "{deepTime}"
                 },
-                "5": {
+                "4": {
                   "0": "Result",
                   "1": "Sealed report",
                   "2": "Sealed report",
-                  "3": "Sealed report, and a link to plan a call with us about it"
+                  "3": "Sealed report"
                 }
               }
             },
@@ -2839,8 +2832,7 @@
             "title": "Choose Deep when",
             "list": {
               "0": "A weakness in your site would be serious: money, sensitive data or many customers.",
-              "1": "You want proof of what an attacker could really do, not only that a door is open.",
-              "2": "You want an expert from our team to review every finding and to talk the report through with you."
+              "1": "You want proof of what an attacker could really do, not only that a door is open."
             },
             "after": {
               "0": "A Deep test needs your explicit consent for tests that change data. The agents only change objects they created themselves, and revert them."
@@ -3057,7 +3049,7 @@
             "title": "Which package for a shop?",
             "p": {
               "0": "A shop has accounts, orders and customer data, so a Pentest ({pentest}) is the usual choice. It actively tests access control, injection, sessions, APIs and business logic, without changing data in your shop.",
-              "1": "A Quick scan ({quick}) is a first look at what the shop exposes. A Deep test (from {deep}) adds proof of impact on objects the agents create themselves, with your consent, and an expert review of every finding."
+              "1": "A Quick scan ({quick}) is a first look at what the shop exposes. A Deep test (from {deep}) adds proof of impact on objects the agents create themselves, with your consent."
             },
             "after": {
               "0": "[Compare the three packages](/guides/quick-scan-vs-pentest-vs-deep)."
@@ -3158,7 +3150,7 @@
           "3": {
             "title": "Which package for a web app?",
             "p": {
-              "0": "For a product with accounts and an API, the Pentest ({pentest}) is the usual choice: the full agent swarm, without changing data. Choose Deep (from {deep}) when you want proof of impact and an expert review of every finding, for example before a large customer signs."
+              "0": "For a product with accounts and an API, the Pentest ({pentest}) is the usual choice: the full agent swarm, without changing data. Choose Deep (from {deep}) when you want proof of impact, for example before a large customer signs."
             },
             "after": {
               "0": "[Compare the packages](/guides/quick-scan-vs-pentest-vs-deep)."
@@ -3361,7 +3353,7 @@
             "list": {
               "0": "A new site with accounts, orders or customer data: a Pentest ({pentest}) before launch.",
               "1": "Mostly content and no logins: a Quick scan ({quick}).",
-              "2": "High stakes, or a customer who wants proof of impact: Deep (from {deep}). Count the expert review into your planning.",
+              "2": "High stakes, or a customer who wants proof of impact: Deep (from {deep}).",
               "3": "After go-live or a migration: a Quick scan of the live address."
             },
             "after": {

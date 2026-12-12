@@ -1712,8 +1712,7 @@
       "contents": {
         "0": "Vše z balíčku Pentest",
         "1": "Důkaz dopadu: agenti smějí měnit objekty, které sami vytvoří, a vrátit je zpět",
-        "2": "Jen s vaším výslovným souhlasem s testy, které mění data",
-        "3": "S uvolněnou zprávou odkaz pro naplánování hovoru s námi"
+        "2": "Jen s vaším výslovným souhlasem s testy, které mění data"
       }
     },
     "onRequest": {
