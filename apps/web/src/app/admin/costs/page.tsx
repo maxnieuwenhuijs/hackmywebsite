@@ -275,15 +275,10 @@ export default async function AdminCostsPage() {
         <div className="mt-5">
           <CostCalculator
             models={AI_MODELS}
-            defaultModelId={DEFAULT_CALC_MODEL_ID}
+            standardModelId={DEFAULT_CALC_MODEL_ID}
             eliteModelId={PREMIUM_MODEL}
             defaultRate={configuredRate}
-            packages={PACKAGES.map((entry) => ({
-              tier: entry.tier,
-              name: entry.name,
-              priceCents: entry.priceCents,
-              elitePriceCents: entry.premium?.priceCents,
-            }))}
+            packages={PACKAGES.map((entry) => ({ tier: entry.tier, name: entry.name, priceCents: entry.priceCents }))}
           />
         </div>
       </section>
