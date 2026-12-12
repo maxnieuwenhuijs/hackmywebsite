@@ -14,12 +14,12 @@ import {
   usdToEurCents,
   type AiModel,
 } from "@/lib/ai-costs";
-import { formatEur } from "@/lib/pricing";
+import { MARKUP, formatEur } from "@/lib/pricing";
 import { Icon } from "@/components/icon";
 import { maybeT } from "@/components/admin/i18n";
 import { useT } from "@/i18n/client";
 
-type PackageOption = { tier: string; name: string; priceCents: number };
+type PackageOption = { tier: string; name: string; priceCents: number; elitePriceCents?: number };
 
 const INPUT =
   "mt-1.5 w-full rounded-[2px] border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-blue-700";
@@ -33,11 +33,14 @@ function numberFrom(value: string): number {
 export function CostCalculator({
   models,
   defaultModelId,
+  eliteModelId,
   defaultRate,
   packages,
 }: {
   models: AiModel[];
   defaultModelId: string;
+  /** The model the Elite variant runs, so its rows are priced with that model. */
+  eliteModelId: string;
   defaultRate: number;
   packages: PackageOption[];
 }) {
@@ -51,6 +54,7 @@ export function CostCalculator({
   const [cacheTokens, setCacheTokens] = useState("20000000");
   const [rate, setRate] = useState(String(defaultRate));
   const model = models.find((entry) => entry.id === modelId) ?? models[0];
+  const eliteModel = models.find((entry) => entry.id === eliteModelId) ?? null;
   const band = { min: String(TARGET_FACTOR_MIN), max: String(TARGET_FACTOR_MAX) };
   // The note of a model comes from src/lib/ai-costs.ts in English; the messages hold it per language.
   const note = maybeT(t, `modelNote.${model.id.replaceAll(".", "_")}`) ?? model.note ?? null;
@@ -65,17 +69,51 @@ export function CostCalculator({
     const usd = tokenCostUsd(tokens, model);
     const fx = Number(rate) > 0.5 && Number(rate) < 1.5 ? Number(rate) : defaultRate;
     const eurCents = usdToEurCents(usd, fx);
+    const eliteEurCents = eliteModel ? usdToEurCents(tokenCostUsd(tokens, eliteModel), fx) : null;
     const atTen = recommendedPriceCents(eurCents, TARGET_FACTOR_MIN);
     const atTwelve = recommendedPriceCents(eurCents, TARGET_FACTOR_MAX);
-    const packageRows = packages.map((entry) => {
-      const factor = markupFactor(entry.priceCents, eurCents);
-      return { ...entry, factor, margin: marginCents(entry.priceCents, eurCents) };
+
+    type Row = {
+      key: string;
+      name: string;
+      elite: boolean;
+      priceCents: number;
+      roomCents: number;
+      costCents: number;
+      factor: number | null;
+      margin: number;
+    };
+    const row = (entry: PackageOption, priceCents: number, costCents: number, elite: boolean): Row => ({
+      key: `${entry.tier}-${elite ? "elite" : "standard"}`,
+      name: entry.name,
+      elite,
+      priceCents,
+      roomCents: Math.floor(priceCents / MARKUP),
+      costCents,
+      factor: markupFactor(priceCents, costCents),
+      margin: marginCents(priceCents, costCents),
     });
-    return { tokens, usd, fx, eurCents, atTen, atTwelve, packageRows };
-  }, [inputTokens, outputTokens, cacheTokens, model, rate, defaultRate, packages]);
+    const packageRows: Row[] = [];
+    for (const entry of packages) {
+      packageRows.push(row(entry, entry.priceCents, eurCents, false));
+      if (entry.elitePriceCents && eliteEurCents !== null) {
+        packageRows.push(row(entry, entry.elitePriceCents, eliteEurCents, true));
+      }
+    }
+    return { tokens, usd, fx, eurCents, eliteEurCents, atTen, atTwelve, packageRows };
+  }, [inputTokens, outputTokens, cacheTokens, model, eliteModel, rate, defaultRate, packages]);
+
+  const factorTone = (factor: number | null) =>
+    factor === null
+      ? "text-slate-500"
+      : factor < TARGET_FACTOR_MIN
+        ? "text-red-700"
+        : factor > TARGET_FACTOR_MAX
+          ? "text-amber-700"
+          : "text-emerald-700";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       <div>
         <div className="text-sm leading-6 text-slate-600">
           <p>{t("intro")}</p>
@@ -134,6 +172,15 @@ export function CostCalculator({
                 model: model.label,
               })}
             </p>
+            {eliteModel && result.eliteEurCents !== null ? (
+              <p className="mt-1.5 text-[11px] leading-4 text-slate-500">
+                {t("eliteLine", {
+                  model: eliteModel.label,
+                  amount: formatEur(result.eliteEurCents),
+                  factor: result.eurCents > 0 ? formatFactor(result.eliteEurCents / result.eurCents) : tc("notAvailable"),
+                })}
+              </p>
+            ) : null}
           </div>
           <div className="rounded-[2px] border border-slate-200 bg-slate-50 p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("priceAt", band)}</p>
@@ -143,41 +190,46 @@ export function CostCalculator({
         </div>
 
         <div className="overflow-x-auto rounded-[2px] border border-slate-200">
-          <table className="w-full min-w-[520px] text-left text-sm">
+          <table className="w-full min-w-[680px] text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">
               <tr>
                 <th className="px-3 py-2.5">{t("package")}</th>
-                <th className="px-3 py-2.5">{t("price")}</th>
-                <th className="px-3 py-2.5">{t("factor")}</th>
-                <th className="px-3 py-2.5">{t("margin")}</th>
+                <th className="px-3 py-2.5 text-right">{t("price")}</th>
+                <th className="px-3 py-2.5 text-right" title={t("roomHint")}>{t("room")}</th>
+                <th className="px-3 py-2.5 text-right">{t("cost")}</th>
+                <th className="px-3 py-2.5 text-right">{t("factor")}</th>
+                <th className="px-3 py-2.5 text-right">{t("margin")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {result.packageRows.map((entry) => {
-                const factor = entry.factor;
-                const tone =
-                  factor === null
-                    ? "text-slate-500"
-                    : factor < TARGET_FACTOR_MIN
-                      ? "text-red-700"
-                      : factor > TARGET_FACTOR_MAX
-                        ? "text-amber-700"
-                        : "text-emerald-700";
-                return (
-                  <tr key={entry.tier}>
-                    <td className="px-3 py-2.5 text-slate-800">{entry.name}</td>
-                    <td className="px-3 py-2.5 font-mono text-slate-700">{formatEur(entry.priceCents)}</td>
-                    <td className={`px-3 py-2.5 font-mono ${tone}`}>{factor === null || !Number.isFinite(factor) ? tc("notAvailable") : formatFactor(factor)}</td>
-                    <td className="px-3 py-2.5 font-mono text-slate-700">{formatEur(entry.margin)}</td>
-                  </tr>
-                );
-              })}
+              {result.packageRows.map((entry) => (
+                <tr key={entry.key} className={entry.elite ? "bg-blue-50/40" : undefined}>
+                  <td className="px-3 py-2.5">
+                    <span className="flex items-center gap-1.5 text-slate-800">
+                      {entry.name}
+                      {entry.elite ? (
+                        <span className="rounded-[2px] border border-blue-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-blue-700">
+                          {t("eliteChip")}
+                        </span>
+                      ) : null}
+                    </span>
+                  </td>
+                  <td className="px-3 py-2.5 text-right font-mono text-slate-700">{formatEur(entry.priceCents)}</td>
+                  <td className="px-3 py-2.5 text-right font-mono text-slate-500">{formatEur(entry.roomCents)}</td>
+                  <td className="px-3 py-2.5 text-right font-mono text-slate-700">{formatEur(entry.costCents)}</td>
+                  <td className={`px-3 py-2.5 text-right font-mono ${factorTone(entry.factor)}`}>
+                    {entry.factor === null || !Number.isFinite(entry.factor) ? tc("notAvailable") : formatFactor(entry.factor)}
+                  </td>
+                  <td className="px-3 py-2.5 text-right font-mono text-slate-700">{formatEur(entry.margin)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
         <div className="text-xs leading-5 text-slate-500">
           <p>{t("legendBand", band)}</p>
           <p>{t("legendTones")}</p>
+          <p>{t("legendRoom", { markup: String(MARKUP) })}</p>
         </div>
       </div>
     </div>
