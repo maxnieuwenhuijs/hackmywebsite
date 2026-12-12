@@ -552,15 +552,17 @@ export default async function HomePage() {
                       ))}
                     </ul>
                     <div className="mt-auto pt-10">
+                      {/* Plain links, not <Link>: /start keeps the package in a cookie, and the router would
+                          fetch a <Link> before anybody clicks it. A cookie is only set by a click. */}
                       <div className="group-has-[.elite-check:checked]:hidden">
-                        <Link className={CARD_BUTTON} href={startPath(entry.tier)} data-start-package={entry.tier}>
+                        <a className={CARD_BUTTON} href={startPath(entry.tier)} data-start-package={entry.tier}>
                           {t("pricing.start")}
-                        </Link>
+                        </a>
                       </div>
                       <div className="hidden group-has-[.elite-check:checked]:block">
-                        <Link className={CARD_BUTTON} href={startPath(entry.tier, true)} data-start-package={`${entry.tier}-elite`}>
+                        <a className={CARD_BUTTON} href={startPath(entry.tier, true)} data-start-package={`${entry.tier}-elite`}>
                           {t("pricing.startElite")}
-                        </Link>
+                        </a>
                       </div>
                     </div>
                   </div>

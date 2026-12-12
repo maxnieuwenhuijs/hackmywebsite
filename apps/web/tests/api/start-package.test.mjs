@@ -24,11 +24,11 @@ after(async () => {
 });
 
 /** One request to /start as a fresh visitor: where it sends them and the cookie it sets, if any. */
-async function start(query) {
+async function start(query, headers = {}) {
   const client = new Client();
-  const response = await client.fetch(`/start${query}`);
+  const response = await client.fetch(`/start${query}`, { headers });
   const cookie = (response.headers.getSetCookie?.() ?? []).find((line) => line.startsWith(`${COOKIE}=`)) ?? null;
-  return { client, status: response.status, location: response.headers.get("location"), cookie };
+  return { client, status: response.status, location: response.headers.get("location"), cookie, cache: response.headers.get("cache-control") };
 }
 
 test("a Start button with a package leads to the order page with that package", async () => {
@@ -41,6 +41,8 @@ test("a Start button with a package leads to the order page with that package", 
   assert.match(pentest.cookie, /;\s*SameSite=lax/i);
   assert.match(pentest.cookie, /;\s*Path=\//i);
   assert.match(pentest.cookie, new RegExp(`;\\s*Max-Age=${WEEK_SECONDS}(;|$)`, "i"));
+  // An answer with one visitor's cookie is never kept by a cache between the site and the next visitor.
+  assert.equal(pentest.cache, "no-store");
 
   // The Dutch word in the address works too, and so does the name of the tier.
   assert.equal((await start("?pakket=deep")).location, "/assessments/new?tier=DEEP");
@@ -56,6 +58,19 @@ test("a Start button without a package, or with a made-up one, asks nothing and 
     assert.equal(plain.location, "/assessments/new", query);
     assert.equal(plain.cookie, null, query);
   }
+});
+
+test("a link that is fetched before anybody clicks it sets no cookie", async () => {
+  // A browser that loads a link ahead says so. The request is sent on like any other, and keeps nothing.
+  for (const headers of [{ "sec-purpose": "prefetch" }, { "sec-purpose": "prefetch;prerender" }, { purpose: "prefetch" }, { "x-moz": "prefetch" }, { "next-router-prefetch": "1" }]) {
+    const ahead = await start("?package=pentest&premium=1", headers);
+    assert.equal(ahead.status, 307, JSON.stringify(headers));
+    assert.equal(ahead.location, "/assessments/new?tier=PENTEST&premium=1", JSON.stringify(headers));
+    assert.equal(ahead.cookie, null, JSON.stringify(headers));
+    assert.equal(ahead.cache, "no-store");
+  }
+  // The click itself, also when the router of the site makes the request, does.
+  assert.match((await start("?package=pentest", { rsc: "1" })).cookie, /^hmw_package=PENTEST;/);
 });
 
 test("a visitor who is not signed in sees the package and its price next to the sign-in form", async () => {
