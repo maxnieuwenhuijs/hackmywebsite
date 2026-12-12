@@ -50,7 +50,9 @@ export function cleanFeeCents(tier: string | null | undefined, premium = false):
   return premium ? ELITE_CLEAN_FEE_CENTS[key] : CLEAN_FEE_CENTS[key];
 }
 
-// A clean credit above this is reviewed by hand before it is paid out. The Elite Quick scan's\n// credit (the Elite price minus its clean fee) must stay automatic, so the threshold sits above it.\nexport const CLEAN_REVIEW_THRESHOLD_CENTS = 30_000;
+// A clean credit above this is reviewed by hand before it is paid out. The Elite Quick scan's
+// credit (the Elite price minus its clean fee) must stay automatic, so the threshold sits above it.
+export const CLEAN_REVIEW_THRESHOLD_CENTS = 30_000;
 export const CREDIT_EXPIRY_DAYS = 42;
 /** Days after a top-up on which we remind the customer that its credit will expire. */
 export const CREDIT_REMINDER_DAYS = [30, 38];
