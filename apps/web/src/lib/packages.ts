@@ -70,7 +70,7 @@ export const PACKAGES: TestPackage[] = [
     fromPrice: false,
     expertReview: false,
     premium: {
-      priceCents: 34_900,
+      priceCents: 36_100,
       model: PREMIUM_MODEL,
       label: "Elite agents",
     },
@@ -90,7 +90,7 @@ export const PACKAGES: TestPackage[] = [
     fromPrice: false,
     expertReview: false,
     premium: {
-      priceCents: 139_000,
+      priceCents: 143_600,
       model: PREMIUM_MODEL,
       label: "Elite agents",
     },
@@ -109,7 +109,7 @@ export const PACKAGES: TestPackage[] = [
     fromPrice: true,
     expertReview: false, // gate retired 2026-12-10: a Deep report is released as soon as it is ready
     premium: {
-      priceCents: 349_000,
+      priceCents: 361_100,
       model: PREMIUM_MODEL,
       label: "Elite agents",
     },

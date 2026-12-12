@@ -734,7 +734,7 @@ async function runSwarmScanOnce({
   );
   let initial = null;
   try {
-    initial = runner.startScan({ id: runId, url, budgetUsd, mode, aggressive });
+    initial = runner.startScan({ id: runId, url, budgetUsd, mode, aggressive, premium: run?.premium === true });
   } catch (error) {
     cleanup();
     const message = `scan adapter: starting the scan failed: ${messageOf(error)}`;
