@@ -38,7 +38,9 @@ export function CostCalculator({
 }) {
   const t = useT("admin.calculator");
   const [factor, setFactor] = useState(String(MARKUP));
-  // The fee covers the run's whole internal budget (the rule in src/lib/pricing.ts), so the\n  // default is a full budget; a lower share models a run that stops early.\n  const [share, setShare] = useState("100");
+  // The fee covers the run's whole internal budget (the rule in src/lib/pricing.ts), so the
+  // default is a full budget; a lower share models a run that stops early.
+  const [share, setShare] = useState("100");
   const [rate, setRate] = useState(String(defaultRate));
   // The mix of a run, as ratios: 10 input, 5 output and 20 cache-read tokens.
   const [inputTokens, setInputTokens] = useState("10000000");
