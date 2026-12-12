@@ -144,14 +144,16 @@ export default async function AdminCostsPage() {
     const tokens = { input: run.inputTokens, output: run.outputTokens, cacheRead: run.cacheReadTokens };
     // The worker's report freezes the provider cost. Older or mock runs have only the
     // metered internal cost, which is not token-derived; the table marks that fallback.
+    // A stored 0 is "no report", not a free run: a run without token counts would otherwise show a
+    // factor of n/a. Fall back to the metered internal cost, which the page's footnote promises.
+    const knownUsd = run.apiCostUsdCents && run.apiCostUsdCents > 0 ? run.apiCostUsdCents : null;
+    const knownEur = run.apiCostEurCents && run.apiCostEurCents > 0 ? run.apiCostEurCents : null;
     const usdCents =
-      run.apiCostUsdCents ??
-      (model && tokenTotal > 0 ? Math.round(tokenCostUsd(tokens, model) * 100) : null);
+      knownUsd ?? (model && tokenTotal > 0 ? Math.round(tokenCostUsd(tokens, model) * 100) : null);
     const eurCents =
-      run.apiCostEurCents ??
-      (usdCents !== null ? usdToEurCents(usdCents / 100, run.aiUsdEurRate ?? configuredRate) : null);
+      knownEur ?? (usdCents !== null ? usdToEurCents(usdCents / 100, run.aiUsdEurRate ?? configuredRate) : null);
     const fromTokens = usdCents !== null;
-    const costCents = eurCents ?? run.internalCostCents;
+    const costCents = eurCents ?? (run.internalCostCents > 0 ? run.internalCostCents : null);
     return {
       ...base,
       tokens: tokenTotal,
