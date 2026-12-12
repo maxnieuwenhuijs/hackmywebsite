@@ -153,7 +153,7 @@ export default async function AdminCostsPage() {
     const eurCents =
       knownEur ?? (usdCents !== null ? usdToEurCents(usdCents / 100, run.aiUsdEurRate ?? configuredRate) : null);
     const fromTokens = usdCents !== null;
-    const costCents = eurCents ?? (run.internalCostCents > 0 ? run.internalCostCents : null);
+    const costCents = eurCents ?? run.internalCostCents;
     return {
       ...base,
       tokens: tokenTotal,
