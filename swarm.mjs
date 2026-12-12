@@ -677,7 +677,13 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
       try { evt = JSON.parse(line); } catch { continue; }
       lastEvent = Date.now();
       if (evt.type === 'status' && evt.phase === 'step_end') {
-        const c = costOf(evt.usage || {});
+        const usage = evt.usage || {};
+        const c = costOf(usage);
+        // Token counts per engagement: the admin table shows them and the portal prices them.
+        state.tokens = state.tokens || { input: 0, output: 0, cacheRead: 0 };
+        state.tokens.input += Number(usage.inputTokens || 0);
+        state.tokens.output += Number(usage.outputTokens || 0);
+        state.tokens.cacheRead += Number(usage.cacheReadTokens || 0);
         rec.spentUsd += c;
         rec.steps = evt.step || rec.steps + 1;
         state.spentUsd = (state.spentUsd || 0) + c;
@@ -1003,6 +1009,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
     id, url, host, budgetUsd, mode, aggressive: !!aggressive, consent: consent || null,
     allowWrite: !!aggressive, status: 'running', phase: 'swarm', swarm: true,
     startedAt: Date.now(), endedAt: null, spentUsd: 0, steps: 0, rounds: 0,
+    tokens: { input: 0, output: 0, cacheRead: 0 },
     agents: {}, findings: 0, dossier: 0, previousScanId: prior?.scanId || null,
   };
   save(dir, state);
