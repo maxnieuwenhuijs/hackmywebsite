@@ -67,7 +67,7 @@ export const AI_MODELS: AiModel[] = [
 ];
 
 /** The model the calculator starts on: the one the owner is evaluating. */
-export const DEFAULT_CALC_MODEL_ID = "orca/orcacyber-ultra-1.0";
+export const DEFAULT_CALC_MODEL_ID = "orca/orcacyber-flash-1.0";
 
 /** The markup range the owner wants to protect: cheaper than 10x is too thin, above 12.5x is above the current rule. */
 export const TARGET_FACTOR_MIN = 10;

@@ -44,9 +44,11 @@ export function CostCalculator({
   const t = useT("admin.calculator");
   const tc = useT("admin.common");
   const [modelId, setModelId] = useState(defaultModelId);
-  const [inputTokens, setInputTokens] = useState("5000000");
-  const [outputTokens, setOutputTokens] = useState("500000");
-  const [cacheTokens, setCacheTokens] = useState("0");
+  // What a full swarm run really uses: about twenty dollars of Flash tokens at the internal budget.
+  // The panel below shows this assumption, so nobody reads the number as a measured cost.
+  const [inputTokens, setInputTokens] = useState("10000000");
+  const [outputTokens, setOutputTokens] = useState("5000000");
+  const [cacheTokens, setCacheTokens] = useState("20000000");
   const [rate, setRate] = useState(String(defaultRate));
   const model = models.find((entry) => entry.id === modelId) ?? models[0];
   const band = { min: String(TARGET_FACTOR_MIN), max: String(TARGET_FACTOR_MAX) };
@@ -124,6 +126,14 @@ export function CostCalculator({
             <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("apiCost")}</p>
             <p className="mt-1 font-mono text-2xl text-slate-900">{formatUsdCents(Math.round(result.usd * 100))}</p>
             <p className="mt-1 font-mono text-sm text-slate-600">{t("rateLine", { amount: formatEur(result.eurCents), rate: result.fx.toFixed(2) })}</p>
+            <p className="mt-2 text-[11px] leading-4 text-slate-500">
+              {t("assumption", {
+                input: result.tokens.input.toLocaleString(),
+                output: result.tokens.output.toLocaleString(),
+                cache: result.tokens.cacheRead.toLocaleString(),
+                model: model.label,
+              })}
+            </p>
           </div>
           <div className="rounded-[2px] border border-slate-200 bg-slate-50 p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-500">{t("priceAt", band)}</p>

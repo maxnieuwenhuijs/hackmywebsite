@@ -5126,7 +5126,8 @@
         "orca/orcacyber-flash-1_0": "The agent model used before Ultra; kept for comparison with existing runs.",
         "deepseek-flash": "Peak-rate reference from pricing.deepseek.json."
       },
-      "apiCost": "API cost",
+      "apiCost": "Estimated API spend",
+      "assumption": "{input} in · {output} out · {cache} cache-read · {model}",
       "rateLine": "{amount} · rate {rate}",
       "priceAt": "Price at {min}x / {max}x",
       "atFactor": "{amount} at {factor}x",
