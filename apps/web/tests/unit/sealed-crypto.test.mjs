@@ -287,7 +287,7 @@ test("in the frame on the page a link to a section of the report points at the f
     assert.ok(performance.now() - started < 3_000, `searched ${slow.length} characters in ${Math.round(performance.now() - started)} ms`);
     assert.equal(out.split("about:srcdoc#").length - 1, slow.split('href="#p"').length - 1);
   }
-  // the print copy keeps the report's own links: a PDF turns those into links inside the document
+  // the print copy keeps the report's own links: nobody clicks in it
   assert.ok(hardenReportHtml(report).includes('<a href="#plan">Plan</a>'));
   assert.ok(!hardenReportHtml(report).includes("about:srcdoc"));
 });

@@ -406,7 +406,8 @@ const SECTION_HREF = /^(<a[^>]*?\shref\s*=\s*["']?)#/i;
  * refuses to be framed, and the reader is left with an empty frame. Written out as the frame's own address, the
  * same link scrolls inside the report. A <base> cannot do this here: the frame also inherits the content policy
  * of the portal page, which refuses one.
- * Only the address of such a link changes; the print copy keeps the report's own links, which a PDF needs.
+ * Only the address of such a link changes. The print copy stays as hardenReportHtml() makes it: nobody clicks
+ * in it, so it keeps the links the report has.
  */
 export function previewReportHtml(html: string): string {
   const guarded = hardenReportHtml(html);
