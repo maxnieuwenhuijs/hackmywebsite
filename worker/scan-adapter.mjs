@@ -820,6 +820,8 @@ async function runSwarmScanOnce({
 
   const coverage = coverageOf(scanFile?.goalProgress, lastRawCoverage);
   coverage.complete = complete;
+  // The swarm's own coverage map: routes, claimed and finished cells, and who found new surface.
+  if (scanFile?.coverage && typeof scanFile.coverage === 'object') coverage.swarm = scanFile.coverage;
 
   return {
     findings: finalFindings,
