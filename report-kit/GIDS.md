@@ -9,7 +9,8 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
 | `hackmywebsite-report.css` | Alle opmaak: kleuren (altijd licht), onderdelen, animaties, telefoon, print |
 | `hackmywebsite-report.js` | Risicokaart, filters, inklappen, tooltips, kopieerknoppen. Leest alles uit de HTML |
 | `voorbeeld.html` | Compleet werkend rapport met verzonnen gegevens. **Dit is het sjabloon** |
-| `bundle.mjs` | Voegt CSS en JS samen tot één deelbaar HTML-bestand |
+| `story.mjs` | De intro waarmee elk rapport opent: leest de feiten uit het rapport en kiest de scènes |
+| `bundle.mjs` | Voegt CSS en JS samen tot één deelbaar HTML-bestand en zet de intro ervoor |
 | `GIDS.md` | Dit bestand: werkwijze, schrijfregels en de prompt |
 
 ## Werkwijze in vier stappen
@@ -20,10 +21,12 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
    ```bash
    node report-kit/bundle.mjs scans/<scan-id>/rapport.src.html scans/<scan-id>/rapport.html
    ```
+   De bundel maakt ook de intro, uit het rapport zoals het er dan staat.
 4. **Controleren** met de lijst onderaan. Pas daarna delen.
 
 ## De opbouw (vast, in deze volgorde)
 
+0. **Intro:** een korte samenvatting in beeld die meebeweegt met het scrollen. Wordt automatisch gemaakt, zie hieronder.
 1. **Bovenbalk:** merk, navigatie en afdrukken.
 2. **Kop:** het eindoordeel in maximaal acht woorden, drie korte zinnen uitleg en twee knoppen.
 3. **Overzicht:** één rode melding (alleen bij kritiek of hoog), drie cijfers en een ernstbalk.
@@ -34,6 +37,48 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
 8. **Volgende stap:** een donker blok met de eerste klus.
 
 **Minder is meer.** Voeg geen extra secties, kaarten of grafieken toe. Twijfel je of iets erin moet, zet het dan in een inklapblok of laat het weg.
+
+## De intro: samenvatting in beeld
+
+Elk rapport opent met een paar schermen die meebewegen met het scrollen: welke site, hoeveel punten, het oordeel, de belangrijkste punten, wat goed ging en waar je begint. Daarna schuift het rapport zelf erover. Rechtsboven staat altijd "Sla over".
+
+- **De intro zegt niets nieuws.** Elk getal, elke titel en elk label komt uit het rapport eronder, in de taal van dat rapport. Klopt het rapport niet met zichzelf (het cijfer zegt 12, de lijst heeft er 11), dan komt er geen intro.
+- **Schrijf hem niet zelf.** Het blok tussen `<!-- story:start -->` en `<!-- story:end -->` wordt gemaakt door `story.mjs`. `report_kit_build.mjs` en `bundle.mjs` doen dat vanzelf. Met de hand kan ook: `node report-kit/story.mjs rapport.src.html`.
+- **Wit met blauw**, net als het rapport. De ernst kleurt alleen iets kleins: een stip, een streep of het teken in het schild.
+- **Niet overdrijven** geldt hier ook: geen eigen woorden, geen alarm dat het rapport niet zegt.
+
+### Welke scène en welke animatie wanneer
+
+De regels staan op één plek: `RULES` bovenin `story.mjs`. Verander daar een getal en elk rapport volgt.
+
+| Scène | Komt | Kiest uit |
+|---|---|---|
+| De site | altijd | De naam wordt getypt. Langer dan 28 tekens: hij staat er meteen |
+| Het aantal | altijd | 0 punten: alleen het getal. Tot en met 12: grote tegels. Tot en met 60: kleine tegels. Meer: balken per ernst |
+| Het oordeel | altijd | Zie de tabel hieronder |
+| De aanvalsketen | alleen met een bewezen keten | Hoogstens 4 stappen, de rest als "en nog N" |
+| Belangrijkste eerst | vanaf 1 punt | 1, 2 of 3 kaarten: de eerste punten van het rapport |
+| Wat goed ging | alleen als er aanvallen zijn afgeslagen | Hoogstens 3 bij naam, hoogstens 6 pijlen die op het schild stuiten |
+| Het stappenplan | alleen als er klussen zijn | Drie fasen met het aantal klussen, en de eerste klus |
+| Naar het rapport | altijd | Het rapport schuift over de intro |
+
+| Zwaarste ernst in het rapport | Beeld van het oordeel |
+|---|---|
+| kritiek, minstens één bevestigd of deels bevestigd | Schild met een scheur, drie ringen |
+| kritiek, alleen vermoedelijk | Schild met uitroepteken (geen scheur: het is niet aangetoond) |
+| hoog | Schild met uitroepteken, één tot drie ringen |
+| middel | Schild met uitroepteken, een ring bij veel punten |
+| laag, of alleen info | Schild met vinkje |
+| geen punten | Schild met vinkje en stralen |
+
+Hoeveel ringen er zijn en hoe snel ze gaan, hangt af van het aantal punten met de zwaarste ernst. Kritiek: sterker vanaf 1 en 2 punten. Hoog: vanaf 3 en 6. Middel: vanaf 5 en 12. Laag: vanaf 8 en 20.
+
+### Zo beweegt hij
+
+- In een browser met scroll-tijdlijnen doet CSS alles. Er is geen script nodig, dus de intro werkt ook in het voorbeeld in het portaal, waar scripts uit staan.
+- In een andere browser stuurt het script van de kit hetzelfde getal aan.
+- Kan geen van beide, of wil de lezer minder beweging, dan staan de scènes stil onder elkaar als samenvatting.
+- Bij afdrukken valt de intro weg.
 
 ## Schrijven in gewone taal
 
@@ -123,6 +168,10 @@ De **titel** is een uitkomst in gewone taal ("De verzendlijst van je nieuwsbrief
 | `[data-term]` met `#woord-<id>` | Vakterm met tooltip uit de woordenlijst |
 | `[data-print]` | Afdrukken. Alle inklapblokken gaan eerst open |
 | `.code-wrap > pre.code` | Bewijs met kopieerknop. Kleuren: `c-bad`, `c-ok`, `c-key`, `c-mute` |
+| `section.story[data-story]` | De intro. `data-tone` is de zwaarste ernst, `data-level` de sterkte (1 tot 3). Gemaakt door `story.mjs`, niet met de hand |
+| `.story__scene[data-scene][data-variant]` | Eén scène van de intro en de gekozen variant |
+| `[data-in]`, `[data-story-count]` | Onderdeel van een scène dat in beeld komt, en een getal van de intro dat optelt |
+| `[data-notice="coverage"]` | De melding dat de test niet alles heeft nagelopen. De intro neemt de titel over |
 
 ## Prompt om een rapport te laten schrijven
 
@@ -167,6 +216,8 @@ Harde regels:
   aantallen tokens van de scan.
 - Voeg geen secties, kaarten of grafieken toe die niet in voorbeeld.html
   staan. Minder is meer.
+- Laat het blok tussen story:start en story:end weg. Die intro wordt bij het
+  bundelen gemaakt uit jouw rapport.
 
 Geef daarna een lijst van wat je hebt samengevoegd of weggelaten, en waarom.
 ```
@@ -178,6 +229,7 @@ Geef daarna een lijst van wat je hebt samengevoegd of weggelaten, en waarom.
 - [ ] Geen bedrag voor de scan of een pakket: geen dollars, geen punten, geen tokens.
 - [ ] Elke `data-term` heeft een `id="woord-..."` in de woordenlijst.
 - [ ] De aantallen kloppen: kop, cijfers, ernstbalk, filters, "Alle N bevindingen" en het stappenplan.
+- [ ] De intro staat erboven en zegt hetzelfde als het rapport: aantal, oordeel en eerste klus.
 - [ ] Elke `.ref` en elke `data-open` wijst naar een bestaand punt.
 - [ ] Geopend op een telefoon: niets schuift horizontaal.
-- [ ] Afdrukvoorbeeld: alles klapt open en de bovenbalk verdwijnt.
+- [ ] Afdrukvoorbeeld: alles klapt open, de bovenbalk en de intro verdwijnen.

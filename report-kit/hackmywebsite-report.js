@@ -21,6 +21,9 @@
    [data-print]           prints; every <details> opens first
    .code-wrap             gets a copy button
    a[href="#id"]          also opens the closed <details> around its target
+   [data-story]           the scroll intro in front of the report (written by story.mjs);
+                          its scenes are [data-scene] with --s0 and --sk in their style,
+                          [data-story-count="12"] counts up when its scene comes by
    ========================================================================== */
 (() => {
   'use strict';
@@ -360,12 +363,15 @@
     const sections = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
     let queued = false;
 
+    // The report starts where the intro ends: the bar counts from there.
+    const story = $('[data-story]');
     const update = () => {
       queued = false;
+      const from = story ? Math.max(0, story.offsetTop + story.offsetHeight + (parseFloat(getComputedStyle(story).marginBottom) || 0)) : 0;
       const max = root.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const ratio = max > from ? Math.min(1, Math.max(0, (window.scrollY - from) / (max - from))) : 0;
       progress?.style.setProperty('--progress', ratio.toFixed(4));
-      bar?.classList.toggle('is-scrolled', window.scrollY > 8);
+      bar?.classList.toggle('is-scrolled', window.scrollY - from > 8);
 
       const line = window.innerHeight * 0.3;
       let active = -1;
@@ -486,6 +492,57 @@
     });
   }
 
+  /* ---- story: the scroll intro in front of the report -------------------- */
+  // Where the browser has scroll timelines, CSS moves the intro and this only starts the numbers.
+  // In other browsers this also tells the CSS how far the reader has scrolled (--sp, 0 to 1).
+  function initStory() {
+    const story = $('[data-story]');
+    if (!story || reduceMotion) return; // the still summary: the markup already holds every number
+    const cssDriven = Boolean(window.CSS?.supports?.('animation-timeline: view(block 0px)'));
+    const scenes = $$('[data-scene]', story).map((el) => ({
+      from: parseFloat(el.style.getPropertyValue('--s0')) || 0,
+      gain: parseFloat(el.style.getPropertyValue('--sk')) || 1,
+      counters: $$('[data-story-count]', el),
+      counted: false,
+    }));
+    let queued = false;
+    let last = -1;
+
+    // A number counts up once, on the clock, so it always ends on the real number.
+    const countUp = (el) => {
+      const target = Number(el.dataset.storyCount) || 0;
+      if (target < 2) return;
+      const duration = Math.min(1300, 500 + target * 24);
+      let start = 0;
+      const frame = (now) => {
+        if (!start) start = now;
+        const k = Math.min(1, (now - start) / duration);
+        el.textContent = number.format(k < 1 ? Math.round(target * (1 - Math.pow(1 - k, 3))) : target);
+        if (k < 1) requestAnimationFrame(frame);
+      };
+      el.textContent = number.format(0);
+      requestAnimationFrame(frame);
+    };
+
+    const update = () => {
+      queued = false;
+      const rect = story.getBoundingClientRect();
+      const span = rect.height - window.innerHeight;
+      const p = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;
+      if (!cssDriven && Math.abs(p - last) > 0.0002) story.style.setProperty('--sp', p.toFixed(4));
+      last = p;
+      scenes.forEach((scene) => {
+        if (scene.counted || (p - scene.from) * scene.gain < 0.05) return;
+        scene.counted = true;
+        scene.counters.forEach(countUp);
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+
   /* ---- boot -------------------------------------------------------------- */
   const findings = readFindings();
   initMeters();
@@ -498,6 +555,7 @@
   initJumps();
   initTerms();
   initCopy();
+  initStory();
   window.vsReady = true;
 
   const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;

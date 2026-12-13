@@ -8,6 +8,7 @@ import { translateHtml, langByCode } from './i18n.mjs';
 import { translateJson } from './translate-json.mjs';
 import { EXTRA_STEP, PACKAGE_HEADLINE, titleWithoutAmount, withoutAmounts, withoutCostNotes, withoutScanCosts } from './no-amounts.mjs';
 import { enrichFindings } from './intel.mjs';
+import { withStory } from './report-kit/story.mjs';
 
 const HERE = import.meta.dirname;
 const dir = process.argv[2];
@@ -505,7 +506,7 @@ const budgetLimitHtml = budgetExhausted
   : '';
 const limitsHtml = (c.limits || []).map((l) => `<li><svg class="i i--sm" aria-hidden="true"><use href="#i-help"/></svg><div><b>${esc(l.title)}</b><span>${esc(l.text)}</span></div></li>`).join('\n              ') + budgetLimitHtml;
 const budgetNotice = budgetExhausted
-  ? `<div style="border:1px solid #F59E0B;background:#FFFBEB;padding:16px 20px;margin:0 0 24px;border-radius:2px;font-size:14px;line-height:1.65;color:#78350F"><b>${esc(BUDGET_COPY.limitTitle)}.</b> ${esc(BUDGET_COPY.notice)}</div>`
+  ? `<div data-notice="coverage" style="border:1px solid #F59E0B;background:#FFFBEB;padding:16px 20px;margin:0 0 24px;border-radius:2px;font-size:14px;line-height:1.65;color:#78350F"><b>${esc(BUDGET_COPY.limitTitle)}.</b> ${esc(BUDGET_COPY.notice)}</div>`
   : '';
 const glossHtml = glossary.map((g) => `<div id="woord-${g.id}"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('\n              ');
 
@@ -1188,5 +1189,16 @@ if (/<<span|&lt;span class="term"/.test(localized)) {
   console.error('Refusing to write report: glossary markup is malformed. A term was inserted inside an HTML tag.');
   process.exit(1);
 }
-fs.writeFileSync(out, localized, 'utf8');
-console.log(JSON.stringify({ src: out, lang: LANG, findings: findings.length, urgent, klein, terms: usedTermIds.size }, null, 2));
+// Every report opens with its scroll intro (report-kit/story.mjs). The intro only repeats what the report
+// under it says, in the language of that report. If it cannot be made, the report goes out without it
+// rather than not at all.
+let page = localized;
+let story = true;
+try {
+  page = withStory(localized, { expect: { total: findings.length, counts } });
+} catch (error) {
+  story = false;
+  console.error('Report written without its intro: ' + (error && error.message ? error.message : String(error)));
+}
+fs.writeFileSync(out, page, 'utf8');
+console.log(JSON.stringify({ src: out, lang: LANG, findings: findings.length, urgent, klein, terms: usedTermIds.size, story }, null, 2));

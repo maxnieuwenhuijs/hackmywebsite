@@ -94,6 +94,13 @@ test("a scan by one agent becomes a report: with its proof, without empty boxes,
 
   assert.match(html, /<meta name="color-scheme" content="only light">/);
   assert.doesNotMatch(html, /prefers-color-scheme|data-theme/, "no dark mode, and no button for it");
+
+  // The report opens with its scroll intro (report-kit/story.mjs): one point is high, so that is its tone.
+  assert.match(html, /<section class="story" data-story data-tone="hoog" data-level="1" aria-label="Samenvatting in beeld"/);
+  assert.ok(html.indexOf("<!-- story:end -->") < html.indexOf('<header class="topbar">'), "the intro stands in front of the report");
+  assert.match(html, /<span data-story-count="2">2<\/span>/, "with the number of points of the report under it");
+  assert.deepEqual([...html.matchAll(/class="story__scene" data-scene="([a-z]+)"/g)].map((match) => match[1]), ["intro", "count", "verdict", "spotlight", "plan", "outro"], "no scene for repelled attacks: this scan has none");
+  assert.ok(html.includes("@keyframes story-progress") && html.includes("function initStory"), "and its styles and script are inside the file");
 });
 
 // --------------------------------------------------------------- the languages
@@ -109,7 +116,9 @@ function fixedTexts(dir, lang) {
   // --force: no audit, because what this report says is no real text.
   const built = spawnSync(process.execPath, [path.join(REPO_ROOT, "report_kit_build.mjs"), dir, "--lang", lang, "--force"], { cwd: REPO_ROOT, env: { ...process.env, ...offline(dir) }, encoding: "utf8" });
   assert.equal(built.status, 0, built.stderr);
+  assert.match(built.stdout, /"story": true/, `the ${lang} report has its intro`);
   const html = fs.readFileSync(path.join(dir, `rapport.${lang}.src.html`), "utf8").replace(/<!--[\s\S]*?-->|<(script|style|pre|code)\b[\s\S]*?<\/\1>/g, "");
+  assert.match(html, new RegExp(`<html lang="${lang}">[\\s\\S]*<section class="story" data-story `), "its words are among the fixed texts that are checked");
   return [...html.matchAll(/\b(?:aria-label|title|alt|content|data-label-open|data-label-closed|data-x-labels|data-y-labels)="([^"]*)"|>([^<>]+)</g)]
     .map(([, attribute, text]) => (attribute ?? text).replace(/\s+/g, " ").trim())
     .filter((text) => /\p{L}{2,}/u.test(text) && !/Qx|\/qx/.test(text));
