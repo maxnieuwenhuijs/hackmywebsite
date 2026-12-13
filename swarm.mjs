@@ -41,7 +41,10 @@ const RATES = {
 function costFor(which, usage) {
   const rates = RATES[which] || RATES.flash;
   const u = usage || {};
-  if (!rates) return costOf(usage);
+  if (!rates) {
+    console.error(`[swarm] no rates for ${which}; falling back to the process pricing`);
+    return costOf(usage);
+  }
   return (
     ((Number(u.inputTokens) || 0) * rates.input
       + (Number(u.outputTokens) || 0) * rates.output
@@ -51,6 +54,10 @@ function costFor(which, usage) {
 /** dshLaunch() with this agent's model patch, and the previous environment restored. */
 function dshLaunchFor(which) {
   const patch = PATCH_FILES[which];
+  if (!patch || !fs.existsSync(patch)) {
+    console.error(`[swarm] model patch for ${which} is missing (${patch}); the agent runs the default model`);
+    return dshLaunch();
+  }
   const previous = process.env.DSH_EXTRA_PATCHES;
   if (patch) process.env.DSH_EXTRA_PATCHES = patch;
   try {
@@ -798,6 +805,9 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
         rec.spentUsd += c;
         rec.steps = evt.step || rec.steps + 1;
         state.spentUsd = (state.spentUsd || 0) + c;
+        // The lanes stop on their own exploration cap; the gate's reserved spend must not count
+        // against it, or the gate's own pass would shorten the scan it is judging.
+        if (role.id !== 'overseer') state.exploreSpentUsd = (state.exploreSpentUsd || 0) + c;
         state.steps = (state.steps || 0) + 1;
         save(dir, state);
         emit({ type: 'cost', state, agent: rec });
@@ -807,7 +817,7 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
         }
         // The exploration cap keeps the Overseer's reserved budget untouched; only the
         // gate itself may spend into the reserved part of the budget.
-        if (maxSpendUsd && state.spentUsd >= maxSpendUsd) {
+        if (maxSpendUsd && (state.exploreSpentUsd || 0) >= maxSpendUsd) {
           rec.error = 'exploration budget cap reached - budget reserved for the Overseer';
           killTree(child);
         } else if (state.spentUsd >= state.budgetUsd) {
@@ -1119,7 +1129,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   const state = {
     id, url, host, budgetUsd, mode, aggressive: !!aggressive, premium: !!premium, consent: consent || null,
     allowWrite: !!aggressive, status: 'running', phase: 'swarm', swarm: true,
-    startedAt: Date.now(), endedAt: null, spentUsd: 0, steps: 0, rounds: 0,
+    startedAt: Date.now(), endedAt: null, spentUsd: 0, exploreSpentUsd: 0, steps: 0, rounds: 0,
     tokens: { input: 0, output: 0, cacheRead: 0 },
     agents: {}, findings: 0, dossier: 0, previousScanId: prior?.scanId || null,
   };
@@ -1186,7 +1196,9 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     const remainingUsd = Math.max(0, budgetUsd - (state.spentUsd || 0));
     const share = passLabel === 'mid-run' ? OVERSEER_MID_RUN_SHARE : 1;
     const wantedUsd = Math.max(OVERSEER_MIN_SLICE_USD, overseerReserveUsd * share);
-    const sliceUsd = Math.max(OVERSEER_MIN_SLICE_USD, Math.min(wantedUsd, remainingUsd || wantedUsd));
+    const sliceUsd = remainingUsd > 0
+      ? Math.max(OVERSEER_MIN_SLICE_USD, Math.min(wantedUsd, remainingUsd))
+      : OVERSEER_MIN_SLICE_USD;
     state.phase = `overseer-${passLabel}`;
     save(dir, state);
     // Every verdict and the summary land in these files; the message only carries a sentence.
@@ -1238,7 +1250,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     const worker = async () => {
       while (queue.length) {
         if (cancelled.has(runKey)) break;
-        if (state.spentUsd >= exploreCapUsd) break;
+        if ((state.exploreSpentUsd || 0) >= exploreCapUsd) break;
         if (Object.keys(state.agents).length >= agentCap) break;
         const job = queue.shift();
         // A previous Overseer pass may have terminated this role: it does not work again.
@@ -1293,7 +1305,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     const next = survivors.concat(retries)
       .filter((job) => !(state.penalizedRoles || []).includes(job.role.id));
     if (!next.length) break;
-    if (state.spentUsd >= exploreCapUsd) break;
+    if ((state.exploreSpentUsd || 0) >= exploreCapUsd) break;
     active = next;
   }
 
@@ -1328,8 +1340,9 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     retriesRun: state.retriesRun,
     dossierEntries: readDossier(dir).length,
     retryOutcomes: ['clean', 'no-report', 'test-failed'],
-    overseerReserveFraction: OVERSEER_SLICE,
-    exploreBudgetFraction: EXPLORE_BUDGET_FRACTION,
+    overseerReserveFraction: Number(split.overseer.toFixed(4)),
+    exploreBudgetFraction: Number(split.explore.toFixed(4)),
+    exploreSpentUsd: Number((state.exploreSpentUsd || 0).toFixed(4)),
     exploreCapUsd: Number(exploreCapUsd.toFixed(4)),
     overseerReserveUsd: Number(overseerReserveUsd.toFixed(4)),
     overseerPasses: state.overseer?.runs || 0,
