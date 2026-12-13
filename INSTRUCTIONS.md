@@ -605,7 +605,7 @@ Local portal:
 4. Click **PDF** to download the printed version.
 5. Click **RAPPORT** to open the report in the browser.
 
-The HTML download includes the styling, report data and advice in one file. It does not need the scan folder to open. Webfonts may still load from Google when you are online; the content and layout work without that request.
+The HTML download includes the styling, report data and advice in one file. It does not need the scan folder to open. The title font is inside the file. The other webfonts may still load from Google when you are online; the content and layout work without that request.
 
 ### 7.12 Second-opinion verification
 

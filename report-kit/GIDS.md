@@ -10,7 +10,8 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
 | `hackmywebsite-report.js` | Risicokaart, filters, inklappen, tooltips, kopieerknoppen. Leest alles uit de HTML |
 | `voorbeeld.html` | Compleet werkend rapport met verzonnen gegevens. **Dit is het sjabloon** |
 | `story.mjs` | De intro waarmee elk rapport opent: leest de feiten uit het rapport en kiest de scènes |
-| `bundle.mjs` | Voegt CSS en JS samen tot één deelbaar HTML-bestand en zet de intro ervoor |
+| `bundle.mjs` | Voegt CSS, JS en het lettertype samen tot één deelbaar HTML-bestand en zet de intro ervoor |
+| `fonts/` | Het lettertype van de titels (Fraunces, dat van de site), met zijn licentie. Gaat mee in elk rapport |
 | `GIDS.md` | Dit bestand: werkwijze, schrijfregels en de prompt |
 
 ## Werkwijze in vier stappen
@@ -44,7 +45,7 @@ Elk rapport opent met een paar schermen die meebewegen met het scrollen: welke s
 
 - **De intro zegt niets nieuws.** Elk getal, elke titel en elk label komt uit het rapport eronder, in de taal van dat rapport. Klopt het rapport niet met zichzelf (het cijfer zegt 12, de lijst heeft er 11), dan komt er geen intro.
 - **Schrijf hem niet zelf.** Het blok tussen `<!-- story:start -->` en `<!-- story:end -->` wordt gemaakt door `story.mjs`. `report_kit_build.mjs` en `bundle.mjs` doen dat vanzelf. Met de hand kan ook: `node report-kit/story.mjs rapport.src.html`.
-- **De stijl van de homepage.** Wit met een lichte blauwe tint, titels in de schreefletter van de site, dunne lijnen en rechte hoeken. Het blauw van het logo tekent het schild, de grote getallen en de kleine kopjes. De ernst kleurt alleen iets kleins: een blokje, een stip of het teken in het schild.
+- **De stijl van de homepage.** Wit met een lichte blauwe tint, titels in de schreefletter van de site, dunne lijnen en rechte hoeken. Die letter zit in het rapport zelf: het portaal haalt niets van buiten op, en een gedownload rapport heeft er geen internet voor nodig. Het blauw van het logo tekent het schild, de grote getallen en de kleine kopjes. De ernst kleurt alleen iets kleins: een blokje, een stip of het teken in het schild.
 - **Rustig.** Geen grote gekleurde vlakken en geen zware schaduw. Een getal is gewone tekst in één kleur: er ligt niets overheen, dus er wordt nooit een cijfer afgesneden.
 - **Niet overdrijven** geldt hier ook: geen eigen woorden, geen alarm dat het rapport niet zegt.
 

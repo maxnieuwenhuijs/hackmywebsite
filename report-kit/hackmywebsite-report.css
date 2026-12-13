@@ -10,6 +10,20 @@
    7 print and reduced motion
    ========================================================================== */
 
+/* The title face of the site travels with the report: the portal shows a report without loading
+   anything from outside, and a downloaded report needs no network for it. bundle.mjs puts the file
+   into the page itself.
+   Fraunces: Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces).
+   This Font Software is licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+   (the full text is in the kit: fonts/LICENSE-fraunces.txt). */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/fraunces-latin.woff2") format("woff2");
+}
+
 /* 1. tokens =============================================================== */
 :root {
   /* A report is always light, also where the visitor's device or browser prefers dark. "only" keeps a

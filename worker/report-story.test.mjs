@@ -254,7 +254,9 @@ test("the intro wears the look of the homepage: its display face for titles, squ
   assert.doesNotMatch(story, /var\(--r-(md|lg|xl)\)/, "corners are the small ones of the homepage");
   // a severity colours a small square or dot, never a surface
   assert.doesNotMatch(story, /--tint|--edge/);
-  assert.match(fs.readFileSync(path.join(KIT, "voorbeeld.html"), "utf8"), /family=Fraunces:wght@400;500;600&amp;/, "the page loads the weights the titles use");
+  // the display face travels with the report (bundle.mjs writes the file into the page), in every weight the titles use
+  assert.match(css, /@font-face \{\n  font-family: "Fraunces";\n  font-style: normal;\n  font-weight: 400 700;\n  font-display: swap;\n  src: url\("fonts\/fraunces-latin\.woff2"\) format\("woff2"\);\n\}/);
+  assert.doesNotMatch(fs.readFileSync(path.join(KIT, "voorbeeld.html"), "utf8"), /family=Fraunces/, "so the page does not ask Google for it");
 });
 
 test("the intro is drawn in the blue of the logo: the shield, the big number and the small labels", () => {
@@ -308,10 +310,13 @@ test("the bundler gives a kit report its intro, and renews one that no longer fi
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hmw-report-story-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   for (const name of ["hackmywebsite-report.css", "hackmywebsite-report.js"]) fs.copyFileSync(path.join(KIT, name), path.join(dir, name));
+  fs.cpSync(path.join(KIT, "fonts"), path.join(dir, "fonts"), { recursive: true });
+  let said = "";
   const bundle = (html) => {
     fs.writeFileSync(path.join(dir, "in.html"), html);
     const done = spawnSync(process.execPath, [path.join(KIT, "bundle.mjs"), path.join(dir, "in.html"), path.join(dir, "out.html")], { encoding: "utf8" });
     assert.equal(done.status, 0, done.stderr);
+    said = done.stderr;
     return fs.readFileSync(path.join(dir, "out.html"), "utf8");
   };
 
@@ -320,6 +325,22 @@ test("the bundler gives a kit report its intro, and renews one that no longer fi
   assert.doesNotMatch(fresh, /<link rel="stylesheet" href="hackmywebsite-report\.css">|<script src="hackmywebsite-report\.js">/, "style and script are inside the file");
   assert.ok(fresh.includes(".story__stage") && fresh.includes("initStory"), "with the styles and the script of the intro");
   assert.deepEqual(factsFromHtml(fresh).counts, factsFromHtml(bare).counts, "the inlined script and stylesheet are no part of the facts");
+
+  // The title face is inside the file as well: the portal shows a report without loading anything from outside.
+  const face = fresh.match(/src: url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\) format\("woff2"\);/);
+  assert.ok(face, "the font is written into the page");
+  const font = fs.readFileSync(path.join(KIT, "fonts", "fraunces-latin.woff2"));
+  assert.ok(Buffer.from(face[1], "base64").equals(font), "byte for byte the file of the kit");
+  assert.ok(font.equals(fs.readFileSync(path.join(REPO_ROOT, "apps", "web", "public", "fonts", "v1", "fraunces-latin.woff2"))), "which is the face the site itself serves");
+  assert.doesNotMatch(fresh, /url\("fonts\//, "no address of a file beside the report is left");
+  assert.equal(said, "", "and the bundler has nothing to warn about");
+  assert.ok(fs.existsSync(path.join(KIT, "fonts", "LICENSE-fraunces.txt")), "the licence of the font is in the kit");
+  // A kit without its font file still gives a report: a title then falls back to the reader's own serif.
+  fs.renameSync(path.join(dir, "fonts"), path.join(dir, "fonts-away"));
+  const without = bundle(bare);
+  assert.match(said, /the font fonts\/fraunces-latin\.woff2 is missing/);
+  assert.ok(without.includes('url("fonts/fraunces-latin.woff2")') && without.includes(STORY_START), "the report is whole, only the face is not in it");
+  fs.renameSync(path.join(dir, "fonts-away"), path.join(dir, "fonts"));
 
   // the verdict of the report was rewritten after its intro was made
   const title = /(<h1 id="titel"[^>]*>)[^<]*/;
