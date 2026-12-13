@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Parola raportului dvs.",
       "decrypting": "Se decriptează...",
       "open": "Deschideți raportul sigilat",
-      "footer": "Decriptarea are loc în acest browser. Parola dvs. nu este trimisă niciodată la server. Este verificată mai întâi cu cheia dvs., deci o greșeală de tastare nu consumă codul."
+      "footer": "Decriptarea are loc în acest browser. Parola dvs. nu este trimisă niciodată la server. Este verificată mai întâi cu cheia dvs., deci o greșeală de tastare nu consumă codul.",
+      "download": "Descărcați"
     }
   },
   "home": {

@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Your report passphrase",
       "decrypting": "Decrypting...",
       "open": "Open sealed report",
-      "footer": "Decryption happens in this browser. Your passphrase is never sent to the server. It is checked against your key first, so a typo does not use up the code."
+      "footer": "Decryption happens in this browser. Your passphrase is never sent to the server. It is checked against your key first, so a typo does not use up the code.",
+      "download": "Download"
     }
   },
   "home": {

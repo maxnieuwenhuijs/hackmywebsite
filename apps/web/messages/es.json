@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Tu frase de contraseña del informe",
       "decrypting": "Descifrando...",
       "open": "Abrir el informe sellado",
-      "footer": "El descifrado se hace en este navegador. Tu frase de contraseña nunca se envía al servidor. Primero se comprueba con tu clave, así que un error al escribir no consume el código."
+      "footer": "El descifrado se hace en este navegador. Tu frase de contraseña nunca se envía al servidor. Primero se comprueba con tu clave, así que un error al escribir no consume el código.",
+      "download": "Descargar"
     }
   },
   "home": {

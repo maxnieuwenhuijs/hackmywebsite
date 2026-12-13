@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Teie aruande parool",
       "decrypting": "Dekrüpteerimine...",
       "open": "Ava pitseeritud aruanne",
-      "footer": "Dekrüpteerimine toimub selles brauseris. Teie parooli ei saadeta kunagi serverisse. Seda kontrollitakse esmalt teie võtme vastu, seega trükiviga ei kuluta koodi."
+      "footer": "Dekrüpteerimine toimub selles brauseris. Teie parooli ei saadeta kunagi serverisse. Seda kontrollitakse esmalt teie võtme vastu, seega trükiviga ei kuluta koodi.",
+      "download": "Laadi alla"
     }
   },
   "home": {

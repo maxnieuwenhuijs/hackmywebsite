@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "La passphrase del tuo report",
       "decrypting": "Decifratura in corso...",
       "open": "Apri il report sigillato",
-      "footer": "La decifratura avviene in questo browser. La tua passphrase non viene mai inviata al server. Viene prima verificata con la tua chiave, così un errore di battitura non consuma il codice."
+      "footer": "La decifratura avviene in questo browser. La tua passphrase non viene mai inviata al server. Viene prima verificata con la tua chiave, così un errore di battitura non consuma il codice.",
+      "download": "Scarica"
     }
   },
   "home": {

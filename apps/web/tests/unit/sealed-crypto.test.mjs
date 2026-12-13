@@ -19,6 +19,7 @@ import {
   parseRecoveryKit,
   passphraseOpensKey,
   passphraseStrength,
+  previewReportHtml,
   unlockPrivateKey,
 } from "../../src/app/delivery/_lib/report-crypto.ts";
 import * as mirror from "../support/crypto.mjs";
@@ -257,6 +258,38 @@ test("the content policy is the first thing in a report that is shown or printed
   assert.ok(noDoctype.startsWith(`<!doctype html><meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}">`));
   const commentFirst = hardenReportHtml("<!-- hi --><!doctype html><p>x</p>");
   assert.ok(commentFirst.startsWith("<!doctype html><meta http-equiv=\"Content-Security-Policy\""));
+});
+
+test("in the frame on the page a link to a section of the report points at the frame itself", () => {
+  // "#plan" would otherwise start from the address of the portal page, and the frame would try to load the portal.
+  const report = [
+    '<!doctype html><html><body>',
+    '<nav><a href="#plan">Plan</a><a class="x" data-href="#no" href=\'#top\'>Top</a><A\n  HREF = "#Bevindingen" title="t">B</A><a href=#kort>K</a></nav>',
+    '<svg><use href="#i-check"/></svg><a href="https://example.com/#plan">out</a><a href="page.html#plan">other</a><abbr href="#no">x</abbr>',
+    '<h2 id="plan">Plan</h2><p>Zie href="#plan" in de tekst.</p>',
+    "</body></html>",
+  ].join("");
+  const shown = previewReportHtml(report);
+  assert.ok(shown.startsWith(`<!doctype html><meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}">`), "behind the same guard");
+  for (const link of ['<a href="about:srcdoc#plan">Plan</a>', `<a class="x" data-href="#no" href='about:srcdoc#top'>Top</a>`, '<A\n  HREF = "about:srcdoc#Bevindingen" title="t">B</A>', "<a href=about:srcdoc#kort>K</a>"]) {
+    assert.ok(shown.includes(link), link);
+  }
+  // nothing else changes: icons, links that leave the report, other elements, plain text
+  for (const kept of ['<use href="#i-check"/>', '<a href="https://example.com/#plan">out</a>', '<a href="page.html#plan">other</a>', '<abbr href="#no">x</abbr>', '<p>Zie href="#plan" in de tekst.</p>', '<h2 id="plan">Plan</h2>']) {
+    assert.ok(shown.includes(kept), kept);
+  }
+  assert.equal(shown.split("about:srcdoc#").length - 1, 4);
+  assert.equal(previewReportHtml(shown).split("about:srcdoc#").length - 1, 4, "a link that already points at the frame is left alone");
+  // a report shaped to make the search slow costs no more time than its length
+  for (const slow of ["<a href ".repeat(400_000), `${"<a href ".repeat(400_000)}>`, `${"<a x".repeat(200_000)}>${"<a href=\"#p\">".repeat(50_000)}`]) {
+    const started = performance.now();
+    const out = previewReportHtml(`<!doctype html>${slow}`);
+    assert.ok(performance.now() - started < 3_000, `searched ${slow.length} characters in ${Math.round(performance.now() - started)} ms`);
+    assert.equal(out.split("about:srcdoc#").length - 1, slow.split('href="#p"').length - 1);
+  }
+  // the print copy keeps the report's own links: a PDF turns those into links inside the document
+  assert.ok(hardenReportHtml(report).includes('<a href="#plan">Plan</a>'));
+  assert.ok(!hardenReportHtml(report).includes("about:srcdoc"));
 });
 
 test("a report is shown light, also an older one that goes dark with the computer", () => {

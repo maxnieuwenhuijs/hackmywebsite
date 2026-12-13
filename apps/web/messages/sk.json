@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Vaše heslo k správe",
       "decrypting": "Dešifruje sa...",
       "open": "Otvoriť zapečatenú správu",
-      "footer": "Dešifrovanie prebieha v tomto prehliadači. Vaše heslo sa nikdy neposiela na server. Najprv sa overí voči vášmu kľúču, takže preklep kód nespotrebuje."
+      "footer": "Dešifrovanie prebieha v tomto prehliadači. Vaše heslo sa nikdy neposiela na server. Najprv sa overí voči vášmu kľúču, takže preklep kód nespotrebuje.",
+      "download": "Stiahnuť"
     }
   },
   "home": {

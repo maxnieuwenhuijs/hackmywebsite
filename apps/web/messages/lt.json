@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Jūsų ataskaitos slaptafrazė",
       "decrypting": "Iššifruojama...",
       "open": "Atidaryti užantspauduotą ataskaitą",
-      "footer": "Iššifravimas vyksta šioje naršyklėje. Jūsų slaptafrazė niekada nesiunčiama į serverį. Pirmiausia ji patikrinama pagal jūsų raktą, todėl rašybos klaida kodo nesunaudoja."
+      "footer": "Iššifravimas vyksta šioje naršyklėje. Jūsų slaptafrazė niekada nesiunčiama į serverį. Pirmiausia ji patikrinama pagal jūsų raktą, todėl rašybos klaida kodo nesunaudoja.",
+      "download": "Atsisiųsti"
     }
   },
   "home": {

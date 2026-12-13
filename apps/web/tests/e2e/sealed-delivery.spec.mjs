@@ -10,7 +10,7 @@ import { signIn, trackPageErrors } from "../support/browser.mjs";
 import { disconnect, prisma } from "../support/db.mjs";
 import { TEST } from "../support/env.mjs";
 import { createCustomer, createSealedReport, uniqueEmail } from "../support/factories.mjs";
-import { appErrors, hydrated, nextButton, reportFrame, stepHeading, submitDeliveryForm } from "../support/journey.mjs";
+import { appErrors, hydrated, nextButton, openReportDownloads, reportFrame, stepHeading, submitDeliveryForm } from "../support/journey.mjs";
 import { waitForMail } from "../support/mail.mjs";
 import { customerWithReport, deliveryMail, hostileReportHtml, kitFile } from "../support/sealed.mjs";
 
@@ -53,10 +53,15 @@ test.describe("delivery page", () => {
     expect(answer.request.postDataJSON(), "only the code goes to the server").toEqual({ code: report.code });
     await expect(page.getByText(`Report decrypted for ${report.domain.hostname}`)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/1 of 5 downloads used/)).toBeVisible();
-    await expect(page.getByTestId("bundle-sha256")).toHaveText(report.bundle.sha256);
     await expect(reportFrame(page).getByRole("heading", { level: 1 })).toContainText("Sealed test report");
     await expect(page.locator('iframe[title^="Sealed report for"]')).toHaveAttribute("sandbox", "");
     expect(unlocks.length).toBe(1);
+    // The opened report fills the window: the page under it is out of reach, and the bar holds the buttons.
+    await expect(page.locator("[data-report-viewer]")).toBeVisible();
+    expect(await page.evaluate(() => document.querySelector("main > a")?.closest("[inert]") !== null), "the page under the report cannot be reached").toBe(true);
+    // The downloads sit behind one button, with the hash of the sealed bundle.
+    await openReportDownloads(page);
+    await expect(page.getByTestId("bundle-sha256")).toHaveText(report.bundle.sha256);
     // Next to the download buttons, one plain sentence: the file on the device is no longer protected (K26).
     await expect(page.getByTestId("download-note")).toHaveText(
       "A downloaded HTML or ZIP file is no longer protected once it is on your device: it is not encrypted, and the safeguards of this preview do not apply to it.",
@@ -68,6 +73,25 @@ test.describe("delivery page", () => {
     const [zip] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "ZIP", exact: true }).click()]);
     expect(zip.suggestedFilename()).toBe("hackmywebsite-report.zip");
     expect(appErrors(errors)).toEqual([]);
+  });
+
+  test("a link in the report to one of its own sections scrolls inside the report", async ({ page, context }) => {
+    // Every report of the kit has such links: the bar with its sections, and the link that skips its intro.
+    const plaintext = `<!doctype html><title>Sections</title><h1>Sealed test report ${randomUUID()}</h1><a id="jump" href="#plan">Plan</a><div style="height:3000px"></div><h2 id="plan">Plan section</h2><div style="height:3000px"></div>`;
+    const report = await customerWithReport({ prefix: "sealed-sections", plaintext });
+    await signIn(context, report.user.email);
+    await page.goto(`/delivery/${report.token}`);
+    const answer = await submitDeliveryForm(page, { code: report.code, passphrase: report.passphrase });
+    expect(answer.status).toBe(200);
+    const frame = reportFrame(page);
+    await expect(frame.getByRole("heading", { level: 1 })).toContainText("Sealed test report");
+    await expect(frame.locator("#plan")).not.toBeInViewport();
+    await frame.locator("#jump").click();
+    await expect(frame.locator("#plan"), "the section is scrolled to").toBeInViewport();
+    await expect(frame.getByRole("heading", { level: 1 }), "the frame still holds the report, not a page of the portal").toContainText("Sealed test report");
+    const inner = page.frames().find((candidate) => candidate !== page.mainFrame());
+    expect(inner?.url(), "the frame did not load another address").toMatch(/^about:srcdoc/);
+    expect(new URL(page.url()).pathname).toBe(`/delivery/${report.token}`);
   });
 
   test("passphrase typos are caught in the browser: no request, no unlock used, then one unlock for the right one", async ({ page, context }) => {
@@ -392,7 +416,9 @@ test.describe("run page", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Open your report.");
     const answer = await submitDeliveryForm(page, { code: fresh.code, passphrase: report.passphrase });
     expect(answer.status).toBe(200);
-    await expect(page.getByTestId("bundle-sha256"), "the delivery page shows the same hash as the card").toHaveText(report.bundle.sha256, { timeout: 30_000 });
+    await expect(page.getByText(`Report decrypted for ${report.domain.hostname}`)).toBeVisible({ timeout: 30_000 });
+    await openReportDownloads(page);
+    await expect(page.getByTestId("bundle-sha256"), "the delivery page shows the same hash as the card").toHaveText(report.bundle.sha256);
     await page.goto(runPage);
     await expect(card.getByText("4 of 5 downloads left", { exact: false })).toBeVisible();
 

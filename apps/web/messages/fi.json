@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Raporttisi tunnuslause",
       "decrypting": "Puretaan salausta...",
       "open": "Avaa sinetöity raportti",
-      "footer": "Salauksen purku tapahtuu tässä selaimessa. Tunnuslausettasi ei koskaan lähetetä palvelimelle. Se tarkistetaan ensin avaintasi vasten, joten kirjoitusvirhe ei kuluta koodia."
+      "footer": "Salauksen purku tapahtuu tässä selaimessa. Tunnuslausettasi ei koskaan lähetetä palvelimelle. Se tarkistetaan ensin avaintasi vasten, joten kirjoitusvirhe ei kuluta koodia.",
+      "download": "Lataa"
     }
   },
   "home": {

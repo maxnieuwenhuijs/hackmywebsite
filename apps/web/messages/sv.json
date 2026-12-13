@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Din rapportlösenfras",
       "decrypting": "Dekrypterar...",
       "open": "Öppna förseglad rapport",
-      "footer": "Dekrypteringen sker i den här webbläsaren. Din lösenfras skickas aldrig till servern. Den kontrolleras först mot din nyckel, så ett skrivfel förbrukar inte koden."
+      "footer": "Dekrypteringen sker i den här webbläsaren. Din lösenfras skickas aldrig till servern. Den kontrolleras först mot din nyckel, så ett skrivfel förbrukar inte koden.",
+      "download": "Ladda ner"
     }
   },
   "home": {

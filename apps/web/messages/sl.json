@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Vaše geslo poročila",
       "decrypting": "Dešifriranje...",
       "open": "Odpri zapečateno poročilo",
-      "footer": "Dešifriranje poteka v tem brskalniku. Vaše geslo se nikoli ne pošlje na strežnik. Najprej se preveri z vašim ključem, zato tipkarska napaka ne porabi kode."
+      "footer": "Dešifriranje poteka v tem brskalniku. Vaše geslo se nikoli ne pošlje na strežnik. Najprej se preveri z vašim ključem, zato tipkarska napaka ne porabi kode.",
+      "download": "Prenesi"
     }
   },
   "home": {

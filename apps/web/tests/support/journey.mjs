@@ -370,6 +370,16 @@ export function reportFrame(page) {
 }
 
 /**
+ * An opened report fills the window. Its downloads (HTML, ZIP) and the facts about them (the hash, the
+ * key, the sentence about a downloaded file) sit behind the Download button of the bar: open that panel.
+ */
+export async function openReportDownloads(page) {
+  const button = page.getByRole("button", { name: "Download", exact: true });
+  if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+  await page.getByTestId("download-note").waitFor();
+}
+
+/**
  * Click "Email me a new code" on the run page as the signed-in owner and read the
  * new mail. Returns { message, code, link, token }. A report gets at most six new
  * codes per hour.

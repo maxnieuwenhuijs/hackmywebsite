@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "A sua frase-passe do relatório",
       "decrypting": "A desencriptar...",
       "open": "Abrir relatório selado",
-      "footer": "A desencriptação acontece neste navegador. A sua frase-passe nunca é enviada para o servidor. Primeiro é verificada com a sua chave, por isso um erro de escrita não gasta o código."
+      "footer": "A desencriptação acontece neste navegador. A sua frase-passe nunca é enviada para o servidor. Primeiro é verificada com a sua chave, por isso um erro de escrita não gasta o código.",
+      "download": "Transferir"
     }
   },
   "home": {

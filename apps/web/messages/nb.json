@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Rapportpassfrasen din",
       "decrypting": "Dekrypterer...",
       "open": "Åpne forseglet rapport",
-      "footer": "Dekrypteringen skjer i denne nettleseren. Passfrasen din sendes aldri til serveren. Den sjekkes mot nøkkelen din først, så en skrivefeil bruker ikke opp koden."
+      "footer": "Dekrypteringen skjer i denne nettleseren. Passfrasen din sendes aldri til serveren. Den sjekkes mot nøkkelen din først, så en skrivefeil bruker ikke opp koden.",
+      "download": "Last ned"
     }
   },
   "home": {

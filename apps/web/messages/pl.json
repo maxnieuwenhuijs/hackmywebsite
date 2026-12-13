@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Twoje hasło do raportu",
       "decrypting": "Odszyfrowywanie...",
       "open": "Otwórz zapieczętowany raport",
-      "footer": "Odszyfrowanie odbywa się w tej przeglądarce. Twoje hasło nigdy nie jest wysyłane na serwer. Najpierw jest sprawdzane z Twoim kluczem, więc literówka nie zużywa kodu."
+      "footer": "Odszyfrowanie odbywa się w tej przeglądarce. Twoje hasło nigdy nie jest wysyłane na serwer. Najpierw jest sprawdzane z Twoim kluczem, więc literówka nie zużywa kodu.",
+      "download": "Pobierz"
     }
   },
   "home": {

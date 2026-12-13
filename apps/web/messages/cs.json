@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Vaše heslo ke zprávám",
       "decrypting": "Dešifruje se...",
       "open": "Otevřít zapečetěnou zprávu",
-      "footer": "Dešifrování probíhá v tomto prohlížeči. Vaše heslo se nikdy neposílá na server. Nejprve se ověří proti vašemu klíči, takže překlep kód nespotřebuje."
+      "footer": "Dešifrování probíhá v tomto prohlížeči. Vaše heslo se nikdy neposílá na server. Nejprve se ověří proti vašemu klíči, takže překlep kód nespotřebuje.",
+      "download": "Stáhnout"
     }
   },
   "home": {

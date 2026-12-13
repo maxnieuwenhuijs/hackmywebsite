@@ -1,14 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
+import { Logo } from "@/components/logo";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import type { UnlockRefusal } from "@/lib/report-bundle";
 import { cryptoText } from "@/app/delivery/_lib/crypto-text";
 import {
   ReportCryptoError,
   hardenReportHtml,
+  previewReportHtml,
   openSealedReport,
   parseRecoveryKit,
   unlockPrivateKey,
@@ -88,6 +90,43 @@ export function DeliveryUnlock({
   // The answer to one correct code is kept here, so anything that goes wrong after it
   // (a typo, a wrong kit) can be retried without spending another unlock.
   const unlocked = useRef<{ code: string; data: UnlockResponse } | null>(null);
+  // The opened report: the downloads and the facts about them sit behind one button.
+  const [menu, setMenu] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const shown = useMemo(() => (result ? previewReportHtml(result.html) : ""), [result]);
+
+  // An opened report takes the whole window. The page under it does not scroll along and cannot be
+  // reached with the keyboard, so the only things in reach are the bar and the report.
+  useEffect(() => {
+    const box = stage.current;
+    if (!result || !box) return;
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    const hidden: Element[] = [];
+    for (let node: Element = box; node.parentElement && node !== document.body; node = node.parentElement) {
+      for (const other of Array.from(node.parentElement.children)) {
+        if (other !== node && !other.hasAttribute("inert")) {
+          other.setAttribute("inert", "");
+          hidden.push(other);
+        }
+      }
+    }
+    box.focus();
+    return () => {
+      root.style.overflow = overflow;
+      hidden.forEach((other) => other.removeAttribute("inert"));
+    };
+  }, [result]);
+
+  useEffect(() => {
+    if (!menu) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenu(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [menu]);
 
   async function loadKit(file: File | undefined) {
     setKit(null);
@@ -252,54 +291,76 @@ export function DeliveryUnlock({
   }
 
   if (result) {
+    const used = t("downloadsUsed", { downloads: result.downloads, max: result.maxDownloads, date: f.dateTime(result.expiresAt) });
     return (
-      <div>
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="min-w-0">
-              <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                {t("decryptedFor", { host: result.host })}
+      <div ref={stage} tabIndex={-1} data-report-viewer className="fixed inset-0 z-[60] flex h-dvh flex-col bg-white outline-none motion-safe:animate-swarm-in">
+        <div className="relative z-20 flex shrink-0 items-center gap-2 border-b border-slate-200 bg-white px-3 py-2 sm:gap-3 sm:px-5">
+          {/* The way back to the portal: the page under the report cannot be reached while it is open. */}
+          <Link href="/" aria-label="hackmywebsite.ai" className="flex shrink-0 rounded-[2px] p-1.5 hover:bg-slate-100">
+            <Logo markOnly />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+              {/* a phone has room for the name of the site, not for the whole sentence */}
+              <span className="truncate sm:hidden">{result.host}</span>
+              <span className="hidden truncate sm:inline">{t("decryptedFor", { host: result.host })}</span>
+            </p>
+            <p className="mt-0.5 hidden truncate ps-3.5 text-xs text-slate-500 sm:block">{used}</p>
+          </div>
+          <button type="button" onClick={printPdf} aria-label={t("print")} className={`${BTN_SECONDARY} shrink-0 px-2.5 py-2 text-sm`}>
+            <Icon name="picture_as_pdf" size={16} />
+            <span className="hidden sm:inline">{t("print")}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMenu((open) => !open)}
+            aria-expanded={menu}
+            aria-controls="report-downloads"
+            className={`${BTN_PRIMARY} shrink-0 px-3 py-2 text-sm`}
+          >
+            <Icon name="download" size={16} />
+            {t("download")}
+            <Icon name={menu ? "expand_less" : "expand_more"} size={16} />
+          </button>
+        </div>
+        {error ? (
+          <p role="alert" className="shrink-0 border-b border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 sm:px-5">
+            {error}
+          </p>
+        ) : null}
+        {menu ? (
+          <div className="absolute inset-0 z-10" onClick={() => setMenu(false)}>
+            <div
+              id="report-downloads"
+              onClick={(event) => event.stopPropagation()}
+              className="absolute end-2 top-[3.75rem] w-[min(26rem,calc(100vw-1rem))] rounded-[2px] border border-slate-200 bg-white p-4 shadow-[0_24px_48px_-20px_rgba(15,23,42,0.35)] sm:end-5"
+            >
+              <div className="flex gap-2">
+                <button type="button" onClick={download} className={`${BTN_PRIMARY} flex-1 px-3 py-2.5 text-sm`}>
+                  <Icon name="download" size={16} />
+                  HTML
+                </button>
+                <button type="button" onClick={() => void downloadZip()} className={`${BTN_SECONDARY} flex-1 px-3 py-2.5 text-sm`}>
+                  <Icon name="folder_zip" size={16} />
+                  ZIP
+                </button>
+              </div>
+              <p className="mt-3 text-xs leading-5 text-slate-500" data-testid="download-note">
+                {t("downloadNote")}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
-                {t("downloadsUsed", { downloads: result.downloads, max: result.maxDownloads, date: f.dateTime(result.expiresAt) })}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={download} className={`${BTN_PRIMARY} px-3 py-2 text-sm`}>
-                <Icon name="download" size={16} />
-                HTML
-              </button>
-              <button type="button" onClick={() => void downloadZip()} className={`${BTN_SECONDARY} px-3 py-2 text-sm`}>
-                <Icon name="folder_zip" size={16} />
-                ZIP
-              </button>
-              <button type="button" onClick={printPdf} className={`${BTN_SECONDARY} px-3 py-2 text-sm`}>
-                <Icon name="picture_as_pdf" size={16} />
-                {t("print")}
-              </button>
+              <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500 sm:hidden">{used}</p>
+              <dl className="mt-3 grid gap-x-4 gap-y-1 border-t border-slate-100 pt-3 text-xs sm:grid-cols-[auto_1fr]">
+                <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("bundleSha")}</dt>
+                <dd className="break-all font-mono text-[11px] text-slate-600" data-testid="bundle-sha256">{result.sha256}</dd>
+                <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("reportKey")}</dt>
+                <dd className="font-mono text-[11px] text-slate-600">{result.keyId}</dd>
+              </dl>
+              <p className="mt-3 text-xs leading-5 text-slate-500">{t("matched")}</p>
             </div>
           </div>
-          <dl className="mt-4 grid gap-3 border-t border-slate-100 pt-4 text-xs sm:grid-cols-[auto_1fr] sm:gap-x-4">
-            <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("bundleSha")}</dt>
-            <dd className="break-all font-mono text-[11px] text-slate-600" data-testid="bundle-sha256">{result.sha256}</dd>
-            <dt className="font-semibold uppercase tracking-[0.06em] text-slate-500">{t("reportKey")}</dt>
-            <dd className="font-mono text-[11px] text-slate-600">{result.keyId}</dd>
-          </dl>
-          <p className="mt-3 text-xs leading-5 text-slate-500">
-            {t("matched")}
-          </p>
-          <p className="mt-2 text-xs leading-5 text-slate-500" data-testid="download-note">
-            {t("downloadNote")}
-          </p>
-          {error ? <p role="alert" className="mt-3 rounded-[2px] border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">{error}</p> : null}
-        </div>
-        <iframe
-          title={t("frameTitle", { host: result.host })}
-          sandbox=""
-          srcDoc={hardenReportHtml(result.html)}
-          className="mt-5 h-[70vh] w-full rounded-[2px] border border-slate-200 bg-white"
-        />
+        ) : null}
+        <iframe title={t("frameTitle", { host: result.host })} sandbox="" srcDoc={shown} className="min-h-0 w-full flex-1 border-0 bg-white" />
       </div>
     );
   }

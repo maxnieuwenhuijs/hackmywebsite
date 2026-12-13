@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Az Ön jelentésjelmondata",
       "decrypting": "Visszafejtés...",
       "open": "Lezárt jelentés megnyitása",
-      "footer": "A visszafejtés ebben a böngészőben történik. A jelmondatát soha nem küldjük el a szervernek. Először a kulcsához ellenőrizzük, így egy elgépelés nem használja el a kódot."
+      "footer": "A visszafejtés ebben a böngészőben történik. A jelmondatát soha nem küldjük el a szervernek. Először a kulcsához ellenőrizzük, így egy elgépelés nem használja el a kódot.",
+      "download": "Letöltés"
     }
   },
   "home": {

@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Votre phrase secrète de rapport",
       "decrypting": "Déchiffrement...",
       "open": "Ouvrir le rapport scellé",
-      "footer": "Le déchiffrement a lieu dans ce navigateur. Votre phrase secrète n’est jamais envoyée au serveur. Elle est d’abord vérifiée avec votre clé, une faute de frappe ne consomme donc pas le code."
+      "footer": "Le déchiffrement a lieu dans ce navigateur. Votre phrase secrète n’est jamais envoyée au serveur. Elle est d’abord vérifiée avec votre clé, une faute de frappe ne consomme donc pas le code.",
+      "download": "Télécharger"
     }
   },
   "home": {

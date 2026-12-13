@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Din rapportadgangssætning",
       "decrypting": "Dekrypterer...",
       "open": "Åbn forseglet rapport",
-      "footer": "Dekrypteringen sker i denne browser. Din adgangssætning sendes aldrig til serveren. Den tjekkes først mod din nøgle, så en tastefejl bruger ikke koden."
+      "footer": "Dekrypteringen sker i denne browser. Din adgangssætning sendes aldrig til serveren. Den tjekkes først mod din nøgle, så en tastefejl bruger ikke koden.",
+      "download": "Download"
     }
   },
   "home": {

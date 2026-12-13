@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Je rapportwachtwoordzin",
       "decrypting": "Ontsleutelen...",
       "open": "Verzegeld rapport openen",
-      "footer": "Het ontsleutelen gebeurt in deze browser. Je wachtwoordzin wordt nooit naar de server gestuurd. Hij wordt eerst met je sleutel gecontroleerd, dus een typefout kost geen code."
+      "footer": "Het ontsleutelen gebeurt in deze browser. Je wachtwoordzin wordt nooit naar de server gestuurd. Hij wordt eerst met je sleutel gecontroleerd, dus een typefout kost geen code.",
+      "download": "Downloaden"
     }
   },
   "home": {

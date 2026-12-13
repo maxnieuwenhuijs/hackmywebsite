@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Rapor parolanız",
       "decrypting": "Şifre çözülüyor...",
       "open": "Mühürlü raporu açın",
-      "footer": "Şifre çözme bu tarayıcıda yapılır. Parolanız asla sunucuya gönderilmez. Önce anahtarınıza karşı kontrol edilir, bu yüzden bir yazım hatası kodu harcamaz."
+      "footer": "Şifre çözme bu tarayıcıda yapılır. Parolanız asla sunucuya gönderilmez. Önce anahtarınıza karşı kontrol edilir, bu yüzden bir yazım hatası kodu harcamaz.",
+      "download": "İndir"
     }
   },
   "home": {

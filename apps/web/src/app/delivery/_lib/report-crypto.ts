@@ -391,3 +391,40 @@ export function hardenReportHtml(html: string): string {
   if (doctype) return `${doctype[0]}${guard}${html.slice(doctype[0].length)}`;
   return `<!doctype html>${guard}${html}`;
 }
+
+/** The address of a report that is shown in a srcdoc frame. */
+const FRAME_ADDRESS = "about:srcdoc";
+/** Where an <a ...> tag of the report starts. */
+const LINK_OPEN = /<a(?=\s)/gi;
+/** Such a tag that points at one of the report's own sections: href="#plan". */
+const SECTION_HREF = /^(<a[^>]*?\shref\s*=\s*["']?)#/i;
+
+/**
+ * The guarded report for the frame on the page (not for printing).
+ * A report in a srcdoc frame inherits the address of this portal page, so the browser reads a link to one of the
+ * report's own sections ("#plan") as a link to the portal and tries to load that inside the frame. The portal
+ * refuses to be framed, and the reader is left with an empty frame. Written out as the frame's own address, the
+ * same link scrolls inside the report. A <base> cannot do this here: the frame also inherits the content policy
+ * of the portal page, which refuses one.
+ * Only the address of such a link changes; the print copy keeps the report's own links, which a PDF needs.
+ */
+export function previewReportHtml(html: string): string {
+  const guarded = hardenReportHtml(html);
+  // Tag by tag, and never back over text that was already read: a report holds content of the tested website,
+  // and one that was shaped to be slow to search must not cost the browser more time than its length.
+  const opening = new RegExp(LINK_OPEN.source, LINK_OPEN.flags);
+  let out = "";
+  let done = 0;
+  for (let open = opening.exec(guarded); open; open = opening.exec(guarded)) {
+    const close = guarded.indexOf(">", open.index);
+    if (close < 0) break; // no tag closes after this point
+    const tag = guarded.slice(open.index, close + 1);
+    const pointed = tag.replace(SECTION_HREF, `$1${FRAME_ADDRESS}#`);
+    if (pointed !== tag) {
+      out += guarded.slice(done, open.index) + pointed;
+      done = close + 1;
+    }
+    opening.lastIndex = close + 1;
+  }
+  return out + guarded.slice(done);
+}

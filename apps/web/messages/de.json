@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Ihre Berichts-Passphrase",
       "decrypting": "Wird entschlüsselt...",
       "open": "Versiegelten Bericht öffnen",
-      "footer": "Die Entschlüsselung erfolgt in diesem Browser. Ihre Passphrase wird nie an den Server gesendet. Sie wird zuerst gegen Ihren Schlüssel geprüft, sodass ein Tippfehler den Code nicht verbraucht."
+      "footer": "Die Entschlüsselung erfolgt in diesem Browser. Ihre Passphrase wird nie an den Server gesendet. Sie wird zuerst gegen Ihren Schlüssel geprüft, sodass ein Tippfehler den Code nicht verbraucht.",
+      "download": "Herunterladen"
     }
   },
   "home": {

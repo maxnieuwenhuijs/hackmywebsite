@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Vaša lozinka izvješća",
       "decrypting": "Dešifriranje...",
       "open": "Otvori zapečaćeno izvješće",
-      "footer": "Dešifriranje se odvija u ovom pregledniku. Vaša lozinka nikada se ne šalje poslužitelju. Najprije se provjerava prema vašem ključu, pa tipfeler ne troši kod."
+      "footer": "Dešifriranje se odvija u ovom pregledniku. Vaša lozinka nikada se ne šalje poslužitelju. Najprije se provjerava prema vašem ključu, pa tipfeler ne troši kod.",
+      "download": "Preuzmi"
     }
   },
   "home": {

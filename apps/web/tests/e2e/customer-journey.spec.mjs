@@ -43,6 +43,7 @@ import {
   nextButton,
   patientWorker,
   queueAssessment,
+  openReportDownloads,
   reportFrame,
   reportHtml,
   requestNewDeliveryCode,
@@ -740,13 +741,15 @@ test.describe("customer journey", () => {
     expect(unlock.body.key?.keyId, "the signed-in owner gets their locked key with the ciphertext").toBe(state.keyId);
     await expect(page.getByText(`Report decrypted for ${customer.host}`)).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText(/1 of 5 downloads used/)).toBeVisible();
-    await expect(page.getByTestId("bundle-sha256")).toHaveText(state.sealed.sha256);
     await expect(reportFrame(page).getByText(state.marker), "the decrypted report shows the worker's marker").toBeVisible();
     await expect(reportFrame(page).getByRole("heading", { level: 1 })).toHaveText(`Assessment report for ${customer.host}`);
     const preview = page.locator('iframe[title^="Sealed report for"]');
     await expect(preview, "the preview is a sandbox with nothing allowed").toHaveAttribute("sandbox", "");
     expect(await preview.getAttribute("srcdoc")).toMatch(/^<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'/);
 
+    // The downloads and the hash of the sealed bundle sit behind the Download button of the bar.
+    await openReportDownloads(page);
+    await expect(page.getByTestId("bundle-sha256")).toHaveText(state.sealed.sha256);
     const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "HTML", exact: true }).click()]);
     expect(download.suggestedFilename()).toBe("hackmywebsite-report.html");
     expect(fs.readFileSync(await download.path(), "utf8"), "the download is the report exactly as the worker sealed it").toBe(state.sealed.plaintext);

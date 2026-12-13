@@ -1270,7 +1270,8 @@
       "passphrasePlaceholder": "Jūsu ziņojuma paroles frāze",
       "decrypting": "Atšifrē...",
       "open": "Atvērt aizzīmogoto ziņojumu",
-      "footer": "Atšifrēšana notiek šajā pārlūkā. Jūsu paroles frāze nekad netiek nosūtīta uz serveri. Vispirms tā tiek pārbaudīta pret jūsu atslēgu, tāpēc drukas kļūda neizlieto kodu."
+      "footer": "Atšifrēšana notiek šajā pārlūkā. Jūsu paroles frāze nekad netiek nosūtīta uz serveri. Vispirms tā tiek pārbaudīta pret jūsu atslēgu, tāpēc drukas kļūda neizlieto kodu.",
+      "download": "Lejupielādēt"
     }
   },
   "home": {

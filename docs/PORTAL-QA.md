@@ -974,7 +974,7 @@ Status: works.
 ### K26. The report contains content taken from the tested website. Is it safe to preview, print and download?
 Preview: yes, it sits in a locked frame that cannot run scripts, send forms or load anything from outside. Print / PDF: yes, from a second locked frame with the same rules; if the browser refuses you read "This browser blocked printing from the page. Download the HTML and print that file." Download (HTML or ZIP): you get the report exactly as it was sealed, without these protections, and the page says so next to the buttons: "A downloaded HTML or ZIP file is no longer protected once it is on your device: it is not encrypted, and the safeguards of this preview do not apply to it."
 
-Proof: `src/app/delivery/_lib/report-crypto.ts` > `hardenReportHtml`; `src/components/delivery-unlock.tsx` > `printPdf`, `download`. Test: `tests/e2e/sealed-delivery.spec.mjs` > "nothing in it runs, loads or submits: not in the preview and not when printing" and "the signed-in owner opens the report with code and passphrase, and sees the hash of the sealed bundle" (the sentence next to the download buttons).
+Proof: `src/app/delivery/_lib/report-crypto.ts` > `hardenReportHtml` and `previewReportHtml` (the preview: the same guard, and links to the report's own sections stay inside the frame); `src/components/delivery-unlock.tsx` > `printPdf`, `download`. Test: `tests/e2e/sealed-delivery.spec.mjs` > "nothing in it runs, loads or submits: not in the preview and not when printing" and "the signed-in owner opens the report with code and passphrase, and sees the hash of the sealed bundle" (the sentence next to the download buttons).
 
 Status: works.
 
