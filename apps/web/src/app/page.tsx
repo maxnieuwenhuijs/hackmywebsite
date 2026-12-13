@@ -437,11 +437,11 @@ export default async function HomePage() {
       <section className="flex min-h-[90svh] flex-col justify-center border-b border-slate-200 bg-white py-28 sm:py-36">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
-            <div className="mt-4 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-              <h2 className="font-display max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">
+            <div className="mx-auto mt-4 max-w-2xl text-center" data-team-intro>
+              <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
                 {t("team.title")}
               </h2>
-              <p className="max-w-md text-base leading-7 text-slate-600">
+              <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-slate-600">
                 {t("team.text")}
               </p>
             </div>
