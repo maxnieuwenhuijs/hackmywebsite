@@ -285,7 +285,7 @@ export default async function NewAssessmentPage({
       <label className={`mt-3 flex cursor-pointer items-start gap-4 p-4 ${CHOICE_ELITE}`} data-elite>
         <span className={CORNER_LABEL} data-elite-badge>
           <Icon name="network_intelligence" size={13} className="opacity-90" />
-          {tAll("packages.elite.badge")}
+          Elite
         </span>
         <input name="premium" type="checkbox" value="on" defaultChecked={premium} className={`elite-check ${CHOICE_INPUT}`} />
         <span className="min-w-0">

@@ -504,7 +504,7 @@ export default async function HomePage() {
             <div className="relative mt-8 max-w-2xl rounded-[2px] border border-blue-200 bg-blue-50/60 p-4">
               <span className={CORNER_LABEL} data-elite-badge>
                 <Icon name="network_intelligence" size={13} className="opacity-90" />
-                {tp.t("elite.badge")}
+                Elite
               </span>
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
                 <input id="pricing-elite" type="checkbox" className="elite-check mt-0.5" />
