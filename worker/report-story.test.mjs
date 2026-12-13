@@ -54,11 +54,11 @@ test("the rules pick the scenes from what the report holds", () => {
   // nothing found: no cards, no plan, a calm picture
   const clean = planStory(facts());
   assert.deepEqual([clean.tone, clean.level], ["schoon", 1]);
-  assert.deepEqual(scenesOf(clean), ["intro:typed", "count:zero", "verdict:clean", "outro:rise"]);
+  assert.deepEqual(scenesOf(clean), ["intro:line", "count:zero", "verdict:clean", "outro:rise"]);
 
   // everything a report can hold
   const full = planStory(facts({ sevs: ["kritiek", ...many("hoog", 4), ...many("laag", 8)], good: 4, tasks: [2, 3, 1], chain: 5 }));
-  assert.deepEqual(scenesOf(full), ["intro:typed", "count:tiles-sm", "verdict:alarm", "chain:steps", "spotlight:trio", "good:guard", "plan:phases", "outro:rise"]);
+  assert.deepEqual(scenesOf(full), ["intro:line", "count:tiles-sm", "verdict:alarm", "chain:steps", "spotlight:trio", "good:guard", "plan:phases", "outro:rise"]);
 
   // a scene comes only when the report has something for it
   assert.equal(sceneOf(planStory(facts({ sevs: ["middel"] })), "good"), undefined);
@@ -88,8 +88,8 @@ test("the number of findings decides how they are counted, and how many get a ca
   assert.deepEqual([0, 1, RULES.tiles.large, RULES.tiles.large + 1, RULES.tiles.small, RULES.tiles.small + 1, 400].map(count), ["zero", "tiles-lg", "tiles-lg", "tiles-sm", "tiles-sm", "bars", "bars"]);
   const cards = (n) => sceneOf(planStory(facts({ sevs: many("laag", n) })), "spotlight");
   assert.deepEqual([0, 1, 2, 3, 40].map(cards), [undefined, "solo", "duo", "trio", "trio"]);
-  assert.equal(sceneOf(planStory(facts({ host: "a".repeat(RULES.typedHost) })), "intro"), "typed");
-  assert.equal(sceneOf(planStory(facts({ host: "a".repeat(RULES.typedHost + 1) })), "intro"), "plain", "a long name is not typed out letter by letter");
+  assert.equal(sceneOf(planStory(facts({ host: "a".repeat(RULES.longHost) })), "intro"), "line");
+  assert.equal(sceneOf(planStory(facts({ host: "a".repeat(RULES.longHost + 1) })), "intro"), "wrap", "a long name is set smaller and may run over two lines");
 });
 
 test("the scenes share the scroll in order and without gaps, and the report slides over the last one", () => {
@@ -220,6 +220,41 @@ test("stylesheet and script ask the browser the same question, so exactly one of
   assert.ok(js.includes(`supports?.('${question}')`), "the script only takes over where CSS cannot");
   assert.match(css, /@media print \{\n  \.story \{ display: none !important; \}/, "print: the report without its intro");
   assert.doesNotMatch(css, /prefers-color-scheme|data-theme/, "a report is always light");
+});
+
+test("a number of the intro is plain text: nothing is laid over it and nothing cuts it", () => {
+  const story = css.slice(css.indexOf("/* 8. story: the scroll intro"));
+  assert.ok(story.length > 1000, "the intro has its own part of the stylesheet");
+  // a colour gradient painted through the digits only reaches as far as their box, and cut them off
+  assert.doesNotMatch(story, /background-clip|text-fill-color/, "no gradient is painted through text");
+  const rule = (selector) => {
+    const from = story.indexOf(`\n${selector} {`);
+    assert.ok(from >= 0, selector);
+    return story.slice(from, story.indexOf("}", from));
+  };
+  for (const selector of [".story__num", ".story__phase-count strong"]) {
+    const body = rule(selector);
+    assert.doesNotMatch(body, /overflow|clip-path|mask/, `${selector} is not clipped`);
+    const font = body.match(/font: \d+ [^/;]+\/([\d.]+)(px)? /);
+    assert.ok(font, `${selector} sets its own line`);
+    const height = font[2] ? Number(font[1]) / parseFloat(body.match(/font: \d+ (?:clamp\()?(\d+)px/)[1]) : Number(font[1]);
+    assert.ok(height >= 1.05, `${selector} has a line at least as high as its digits (${height})`);
+  }
+  // the one thing that is wiped in keeps room around its letters inside the mask
+  assert.match(rule(".story__name"), /padding: \.16em \.1em \.2em;/);
+});
+
+test("the intro wears the look of the homepage: its display face for titles, square corners, no loud colour", () => {
+  const story = css.slice(css.indexOf("/* 8. story: the scroll intro"));
+  for (const selector of [".story__title", ".story__host", ".story__first b"]) {
+    const from = story.indexOf(`\n${selector} {`);
+    assert.ok(from >= 0, selector);
+    assert.match(story.slice(from, story.indexOf("}", from)), /var\(--font-display\)/, `${selector} is set in the display face`);
+  }
+  assert.doesNotMatch(story, /var\(--r-(md|lg|xl)\)/, "corners are the small ones of the homepage");
+  // a severity colours a small square or dot, never a surface
+  assert.doesNotMatch(story, /--tint|--edge/);
+  assert.match(fs.readFileSync(path.join(KIT, "voorbeeld.html"), "utf8"), /family=Fraunces:wght@400;500;600&amp;/, "the page loads the weights the titles use");
 });
 
 test("the still summary is the same for a browser without scroll timelines and for a reader who wants less motion", () => {

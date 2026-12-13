@@ -44,7 +44,8 @@ Elk rapport opent met een paar schermen die meebewegen met het scrollen: welke s
 
 - **De intro zegt niets nieuws.** Elk getal, elke titel en elk label komt uit het rapport eronder, in de taal van dat rapport. Klopt het rapport niet met zichzelf (het cijfer zegt 12, de lijst heeft er 11), dan komt er geen intro.
 - **Schrijf hem niet zelf.** Het blok tussen `<!-- story:start -->` en `<!-- story:end -->` wordt gemaakt door `story.mjs`. `report_kit_build.mjs` en `bundle.mjs` doen dat vanzelf. Met de hand kan ook: `node report-kit/story.mjs rapport.src.html`.
-- **Wit met blauw**, net als het rapport. De ernst kleurt alleen iets kleins: een stip, een streep of het teken in het schild.
+- **De stijl van de homepage.** Wit en lichtgrijs, titels in de schreefletter van de site, dunne lijnen, rechte hoeken en één blauw. De ernst kleurt alleen iets kleins: een blokje, een stip of het teken in het schild.
+- **Rustig.** Geen grote gekleurde vlakken, geen kleurverloop en geen zware schaduw. Een getal is gewone tekst in inkt: er ligt niets overheen, dus er wordt nooit een cijfer afgesneden.
 - **Niet overdrijven** geldt hier ook: geen eigen woorden, geen alarm dat het rapport niet zegt.
 
 ### Welke scène en welke animatie wanneer
@@ -53,8 +54,8 @@ De regels staan op één plek: `RULES` bovenin `story.mjs`. Verander daar een ge
 
 | Scène | Komt | Kiest uit |
 |---|---|---|
-| De site | altijd | De naam wordt getypt. Langer dan 28 tekens: hij staat er meteen |
-| Het aantal | altijd | 0 punten: alleen het getal. Tot en met 12: grote tegels. Tot en met 60: kleine tegels. Meer: balken per ernst |
+| De site | altijd | De naam staat groot op één regel. Langer dan 28 tekens: kleiner, en hij mag over twee regels lopen |
+| Het aantal | altijd | 0 punten: alleen het getal. Tot en met 12: een blokje per punt, groot. Tot en met 60: een blokje per punt, klein. Meer: de balk per ernst uit het overzicht |
 | Het oordeel | altijd | Zie de tabel hieronder |
 | De aanvalsketen | alleen met een bewezen keten | Hoogstens 4 stappen, de rest als "en nog N" |
 | Belangrijkste eerst | vanaf 1 punt | 1, 2 of 3 kaarten: de eerste punten van het rapport |

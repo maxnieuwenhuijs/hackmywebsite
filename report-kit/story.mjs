@@ -34,7 +34,7 @@ export const RULES = Object.freeze({
   goodShown: 3,     // at most this many repelled attacks are named
   arrows: 6,        // at most this many arrows bounce off the shield
   chainShown: 4,    // at most this many steps of a proven attack are named
-  typedHost: 28,    // a longer host name is shown at once instead of typed out
+  longHost: 28,     // a longer host name is set smaller and may run over two lines
   // How long a scene lasts, in screens of scrolling.
   // The outro is half a screen of its own plus the one screen in which the report slides over the stage.
   weight: { intro: 0.8, count: 1, verdict: 1.15, chain: 1.1, spotlight: 1.2, good: 1, plan: 1.1, outro: 1.5 },
@@ -235,7 +235,7 @@ export function planStory(facts) {
   const confirmedCritical = facts.findings.some((f) => f.sev === 'kritiek' && f.status !== 'vermoedelijk');
   const verdict = tone === 'kritiek' && !confirmedCritical ? 'breach' : RULES.verdict[tone];
 
-  const scenes = [{ id: 'intro', variant: facts.host.length > RULES.typedHost ? 'plain' : 'typed' }];
+  const scenes = [{ id: 'intro', variant: facts.host.length > RULES.longHost ? 'wrap' : 'line' }];
   scenes.push({ id: 'count', variant: total === 0 ? 'zero' : total <= RULES.tiles.large ? 'tiles-lg' : total <= RULES.tiles.small ? 'tiles-sm' : 'bars' });
   scenes.push({ id: 'verdict', variant: verdict });
   if (facts.chain) scenes.push({ id: 'chain', variant: 'steps' });
@@ -271,9 +271,7 @@ const MARKS = {
 };
 const VERDICT_MARK = { alarm: 'crack', breach: 'alert', watch: 'alert', calm: 'check', clean: 'check' };
 const ICON = {
-  arrow: '<svg class="story__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
-  down: '<svg class="story__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg>',
-  chev: '<svg class="story__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  skip: '<svg class="story__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>',
   zap: '<svg class="story__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>',
   check: '<svg class="story__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
   help: '<svg class="story__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.7"/><path d="M12 17h.01"/></svg>',
@@ -315,14 +313,15 @@ function sceneIntro(facts, scene) {
     const y = 50 + Math.sin((angle - 90) * Math.PI / 180) * radius;
     return `<b style="--x:${round(x, 1)}%;--y:${round(y, 1)}%;--d:${round(angle / 360, 3)}"></b>`;
   }).join('');
-  const chars = [...facts.host].length;
+  // the name is set as large as its length allows: a letter of the display face is about 0.6 of its size wide
+  const fit = round(1 / (Math.max(4, [...facts.host].length) * 0.6), 4);
   // "Report · date": on a phone each part gets its own line
   const eyebrow = facts.eyebrow.split(' · ').map((part) => `<span>${esc(part)}</span>`).join('<i> · </i>');
   return `    <div class="story__scene" data-scene="intro" data-variant="${scene.variant}" style="--s0:${scene.s0};--sk:${scene.gain}">
       <div class="story__radar" aria-hidden="true"><span></span><span></span><span></span><i></i>${blips}</div>
-      <div class="story__copy" style="--chars:${chars};--fit:${round(1 / ((chars + 2) * 0.62), 4)}">
+      <div class="story__copy" style="--fit:${fit}">
         ${facts.eyebrow ? `<p class="story__eyebrow">${eyebrow}</p>` : ''}
-        <p class="story__host"><svg class="story__prompt" viewBox="0 0 14 24" aria-hidden="true"><path d="m3 5 8 7-8 7"/></svg><span class="story__typed"><span class="story__typed-text">${esc(facts.host)}</span><i class="story__caret" aria-hidden="true"></i></span></p>
+        <p class="story__host"><span class="story__name">${esc(facts.host)}</span></p>
         ${facts.mode ? `<p class="story__mode">${esc(facts.mode)}</p>` : ''}
       </div>
     </div>`;
@@ -350,7 +349,7 @@ function sceneCount(facts, scene) {
   }
   return `    <div class="story__scene" data-scene="count" data-variant="${scene.variant}" style="--s0:${scene.s0};--sk:${scene.gain}">
       <div class="story__copy">
-        <p class="story__num" data-in="scale" style="${win(0.04, 0.24)}"><span data-story-count="${total}">${total}</span></p>
+        <p class="story__num" data-in style="${win(0.04, 0.24)}"><span data-story-count="${total}">${total}</span></p>
         <p class="story__label" data-in style="${win(0.1, 0.3)}">${esc(facts.findingsLabel)}</p>
       </div>${picture}${legend}
       ${facts.incomplete ? `<p class="story__note" data-in style="${win(0.62, 0.74)}">${esc(facts.incomplete)}</p>` : ''}
@@ -390,11 +389,10 @@ function sceneChain(facts, scene, { copy }) {
 function sceneSpotlight(facts, scene, { copy }) {
   const shown = facts.findings.slice(0, RULES.spotlight);
   const rest = facts.findings.length - shown.length;
-  const tilt = [-2, 1.5, -1];
   return `    <div class="story__scene" data-scene="spotlight" data-variant="${scene.variant}" style="--s0:${scene.s0};--sk:${scene.gain}">
-      <p class="story__eyebrow" data-in style="${win(0.04, 0.18)}">${esc(copy.top)}</p>
+      <p class="story__title story__title--sm" data-in style="${win(0.04, 0.18)}">${esc(copy.top)}</p>
       <ul class="story__cards" data-n="${shown.length}">
-        ${shown.map((f, i) => `<li class="story__card" data-sev="${f.sev}" data-in="card" style="${win(0.1 + i * 0.13, 0.3 + i * 0.13)};--tilt:${tilt[i % tilt.length]}deg">
+        ${shown.map((f, i) => `<li class="story__card" data-sev="${f.sev}" data-in="card" style="${win(0.1 + i * 0.13, 0.3 + i * 0.13)}">
           <span class="story__card-num" aria-hidden="true">${String(f.n).padStart(2, '0')}</span>
           <b class="story__card-title">${esc(f.title)}</b>
           ${f.where ? `<code class="story__card-where">${esc(f.where)}</code>` : ''}
@@ -419,7 +417,7 @@ function sceneGood(facts, scene, { copy }) {
   return `    <div class="story__scene" data-scene="good" data-variant="${scene.variant}" style="--s0:${scene.s0};--sk:${scene.gain}">
       <div class="story__guard" aria-hidden="true" data-in="none" style="${win(0.02, 0.2)}">${shieldSvg('check')}${shots}</div>
       <div class="story__copy">
-        <p class="story__num story__num--sm" data-in="scale" style="${win(0.06, 0.24)}"><span data-story-count="${facts.good.value}">${facts.good.value}</span></p>
+        <p class="story__num story__num--sm" data-in style="${win(0.06, 0.24)}"><span data-story-count="${facts.good.value}">${facts.good.value}</span></p>
         ${facts.good.note ? `<p class="story__label" data-in style="${win(0.1, 0.28)}">${esc(facts.good.note)}</p>` : ''}
         <ul class="story__checks">
           ${shown.map((title, i) => `<li data-in style="${win(0.3 + i * 0.08, 0.44 + i * 0.08)}">${ICON.check}<span>${esc(title)}</span></li>`).join('\n          ')}
@@ -451,7 +449,7 @@ function sceneOutro(facts, scene, { copy }) {
   return `    <div class="story__scene" data-scene="outro" data-variant="${scene.variant}" style="--s0:${scene.s0};--sk:${scene.gain}">
       <div class="story__copy">
         <p class="story__title" data-in style="${win(0.04, 0.2)}">${esc(copy.full)}</p>
-        <p class="story__down" aria-hidden="true" data-in style="${win(0.1, 0.26)}">${ICON.down}</p>
+        <p class="story__mouse" aria-hidden="true" data-in style="${win(0.1, 0.26)}"><i></i></p>
       </div>
     </div>`;
 }
@@ -466,10 +464,10 @@ export function renderStory(facts, plan = planStory(facts)) {
     <div class="story__segs" aria-hidden="true">${plan.scenes.map((scene) => `<i style="--s0:${scene.s0};--sk:${scene.gain};--w:${scene.weight}"></i>`).join('')}</div>
     <div class="story__bar">
       <span class="story__brand">${brand}</span>
-      <a class="story__skip" href="#top">${esc(copy.skip)}${ICON.arrow}</a>
+      <a class="story__skip" href="#top">${esc(copy.skip)}${ICON.skip}</a>
     </div>
 ${plan.scenes.map((scene) => SCENES[scene.id](facts, scene, { plan, copy })).join('\n')}
-    <p class="story__hint" aria-hidden="true">${esc(copy.scroll)}${ICON.chev}</p>
+    <p class="story__hint" aria-hidden="true">${esc(copy.scroll)}<span class="story__mouse"><i></i></span></p>
   </div>
 </section>`;
 }
