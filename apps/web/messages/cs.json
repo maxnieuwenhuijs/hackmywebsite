@@ -1250,9 +1250,10 @@
       "decryptedFor": "Zpráva pro {host} dešifrována",
       "downloadsUsed": "Použito {downloads} z {max} stažení. Kód vyprší {date}.",
       "print": "Tisk / PDF",
+      "fullscreen": "Celá obrazovka",
       "bundleSha": "SHA-256 zapečetěného balíčku",
       "reportKey": "Klíč ke zprávám",
-      "matched": "Zapečetěný balíček před otevřením odpovídal tomuto otisku. Náhled níže nemůže spouštět skripty ani nic načítat zvenčí.",
+      "matched": "Zapečetěný balíček před otevřením odpovídal tomuto otisku. Náhled níže spouští jen vlastní kód zprávy a nic nenačítá zvenčí.",
       "downloadNote": "Stažený soubor HTML nebo ZIP už ve vašem zařízení není chráněn: není šifrovaný a ochrany tohoto náhledu se na něj nevztahují.",
       "frameTitle": "Zapečetěná zpráva pro {host}",
       "localCode": "Místní doručovací kód: {code}",
@@ -1737,7 +1738,6 @@
     },
     "elite": {
       "title": "Vyzkoušejte naše nejnovější agenty Elite",
-      "badge": "Prémium",
       "note": "Pracují důkladněji a na každý úkol spotřebují víc tokenů, proto je cena vyšší."
     },
     "yours": "Váš balíček"

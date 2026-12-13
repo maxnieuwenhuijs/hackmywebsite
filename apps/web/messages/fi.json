@@ -1250,9 +1250,10 @@
       "decryptedFor": "Raportin salaus purettu kohteelle {host}",
       "downloadsUsed": "{downloads} / {max} latausta käytetty. Koodi vanhenee {date}.",
       "print": "Tulosta / PDF",
+      "fullscreen": "Koko näyttö",
       "bundleSha": "Sinetöidyn paketin SHA-256",
       "reportKey": "Raporttiavain",
-      "matched": "Sinetöity paketti vastasi tätä tiivistettä ennen avaamista. Alla oleva esikatselu ei voi ajaa skriptejä eikä ladata mitään ulkopuolelta.",
+      "matched": "Sinetöity paketti vastasi tätä tiivistettä ennen avaamista. Alla oleva esikatselu ajaa vain raportin omaa koodia eikä lataa mitään ulkopuolelta.",
       "downloadNote": "Ladattu HTML- tai ZIP-tiedosto ei ole enää suojattu, kun se on laitteellasi: se ei ole salattu, eivätkä tämän esikatselun suojaukset koske sitä.",
       "frameTitle": "Kohteen {host} sinetöity raportti",
       "localCode": "Paikallinen toimituskoodi: {code}",
@@ -1737,7 +1738,6 @@
     },
     "elite": {
       "title": "Kokeile uusimpia Elite-agenttejamme",
-      "badge": "Premium",
       "note": "Ne työskentelevät perusteellisemmin ja käyttävät enemmän tokeneita tehtävää kohden, joten hinta on korkeampi."
     },
     "yours": "Pakettisi"

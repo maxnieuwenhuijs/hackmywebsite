@@ -76,8 +76,8 @@ Hoeveel ringen er zijn en hoe snel ze gaan, hangt af van het aantal punten met d
 
 ### Zo beweegt hij
 
-- In een browser met scroll-tijdlijnen doet CSS alles. Er is geen script nodig, dus de intro werkt ook in het voorbeeld in het portaal, waar scripts uit staan.
-- In een andere browser stuurt het script van de kit hetzelfde getal aan.
+- In een browser met scroll-tijdlijnen doet CSS alles. Er is geen script nodig, dus de intro werkt ook als het portaal het rapport stil toont, zonder scripts.
+- In een andere browser stuurt het script van de kit hetzelfde getal aan. Ook in het portaal: daar draait de eigen code van het rapport.
 - Kan geen van beide, of wil de lezer minder beweging, dan staan de scènes stil onder elkaar als samenvatting.
 - Bij afdrukken valt de intro weg.
 

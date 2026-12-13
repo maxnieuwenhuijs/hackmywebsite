@@ -744,7 +744,7 @@ test.describe("customer journey", () => {
     await expect(reportFrame(page).getByText(state.marker), "the decrypted report shows the worker's marker").toBeVisible();
     await expect(reportFrame(page).getByRole("heading", { level: 1 })).toHaveText(`Assessment report for ${customer.host}`);
     const preview = page.locator('iframe[title^="Sealed report for"]');
-    await expect(preview, "the preview is a sandbox with nothing allowed").toHaveAttribute("sandbox", "");
+    await expect(preview, "the preview runs only the report's own scripts, in an origin of its own").toHaveAttribute("sandbox", "allow-scripts allow-modals");
     expect(await preview.getAttribute("srcdoc")).toMatch(/^<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'/);
 
     // The downloads and the hash of the sealed bundle sit behind the Download button of the bar.

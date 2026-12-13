@@ -1250,9 +1250,10 @@
       "decryptedFor": "{host} ataskaita iššifruota",
       "downloadsUsed": "Panaudota atsisiuntimų: {downloads} iš {max}. Kodas nustoja galioti {date}.",
       "print": "Spausdinti / PDF",
+      "fullscreen": "Visas ekranas",
       "bundleSha": "Užantspauduoto paketo SHA-256",
       "reportKey": "Ataskaitos raktas",
-      "matched": "Prieš atidarant užantspauduotas paketas atitiko šią maišos reikšmę. Toliau pateikta peržiūra negali vykdyti scenarijų ar įkelti nieko iš išorės.",
+      "matched": "Prieš atidarant užantspauduotas paketas atitiko šią maišos reikšmę. Toliau pateikta peržiūra vykdo tik pačios ataskaitos kodą ir nieko neįkelia iš išorės.",
       "downloadNote": "Atsisiųstas HTML ar ZIP failas jūsų įrenginyje nebėra apsaugotas: jis neužšifruotas, o šios peržiūros apsaugos jam netaikomos.",
       "frameTitle": "{host} užantspauduota ataskaita",
       "localCode": "Vietinis pristatymo kodas: {code}",
@@ -1737,7 +1738,6 @@
     },
     "elite": {
       "title": "Išbandykite naujausius mūsų Elite agentus",
-      "badge": "Premium",
       "note": "Jie dirba kruopščiau ir kiekvienai užduočiai sunaudoja daugiau žetonų, todėl kaina didesnė."
     },
     "yours": "Jūsų paketas"

@@ -8,9 +8,11 @@ import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import type { UnlockRefusal } from "@/lib/report-bundle";
 import { cryptoText } from "@/app/delivery/_lib/crypto-text";
 import {
+  FRAME_PRINT_MESSAGE,
+  REPORT_FRAME_SANDBOX,
   ReportCryptoError,
   hardenReportHtml,
-  previewReportHtml,
+  stillReportHtml,
   openSealedReport,
   parseRecoveryKit,
   unlockPrivateKey,
@@ -93,7 +95,17 @@ export function DeliveryUnlock({
   // The opened report: the downloads and the facts about them sit behind one button.
   const [menu, setMenu] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
-  const shown = useMemo(() => (result ? previewReportHtml(result.html) : ""), [result]);
+  // The preview runs the report's own code, so its intro, its buttons and its risk map work as in the downloaded
+  // file. A report that tries to leave its frame (a refresh, a link) is shown again as a still page, without any
+  // script. A still report cannot help its own links, so they are written out to stay inside the report.
+  const previewFrame = useRef<HTMLIFrameElement>(null);
+  const loads = useRef(0);
+  const [still, setStill] = useState(false);
+  const [frameKey, setFrameKey] = useState(0);
+  const shown = useMemo(() => {
+    if (!result) return "";
+    return still ? stillReportHtml(result.html) : hardenReportHtml(result.html);
+  }, [result, still]);
 
   // An opened report takes the whole window. The page under it does not scroll along and cannot be
   // reached with the keyboard, so the only things in reach are the bar and the report.
@@ -196,6 +208,9 @@ export function DeliveryUnlock({
 
       // 3. Decrypt in this browser. Nothing is shown unless every check passes.
       const opened = await openSealedReport({ envelope: data.envelope, ciphertext: data.ciphertext, sha256: data.sha256, privateKey });
+      loads.current = 0;
+      setStill(false);
+      setFrameKey((key) => key + 1);
       setResult({
         html: opened.text,
         bytes: opened.bytes,
@@ -264,13 +279,35 @@ export function DeliveryUnlock({
     downloadBlob(blob, `${base}.zip`);
   }
 
+  /** The first load is the report. Another one means it left its own page: show it again, still. */
+  function frameLoaded() {
+    loads.current += 1;
+    if (loads.current === 1) return;
+    loads.current = 0;
+    setStill(true);
+    setFrameKey((key) => key + 1);
+  }
+
+  /** The report fills the screen, as it does on its own. Esc gives the page back. */
+  function fullscreen() {
+    void previewFrame.current?.requestFullscreen().catch(() => undefined);
+  }
+
   /**
-   * Print from a frame that cannot run scripts. The report is input from a scanned site:
+   * The preview prints itself, with its own scripts: every finding open and the risk map drawn. This page cannot
+   * reach into that frame (it has an origin of its own), so it asks.
+   *
+   * A still report prints from a second frame that cannot run scripts. The report is input from a scanned site:
    * it is never written into a window that shares this page's origin with scripts on.
    */
   function printPdf() {
     if (!result) return;
     setError(null);
+    const preview = previewFrame.current?.contentWindow;
+    if (!still && preview) {
+      preview.postMessage(FRAME_PRINT_MESSAGE, "*");
+      return;
+    }
     document.querySelectorAll("iframe[data-report-print]").forEach((old) => old.remove());
     const frame = document.createElement("iframe");
     frame.setAttribute("sandbox", "allow-same-origin allow-modals");
@@ -312,6 +349,18 @@ export function DeliveryUnlock({
             <Icon name="picture_as_pdf" size={16} />
             <span className="hidden sm:inline">{t("print")}</span>
           </button>
+          {/* Without the bar and the browser around it. A phone has no room for the button, and little to win. */}
+          {typeof document !== "undefined" && document.fullscreenEnabled ? (
+            <button
+              type="button"
+              onClick={fullscreen}
+              aria-label={t("fullscreen")}
+              title={t("fullscreen")}
+              className={`${BTN_SECONDARY} shrink-0 px-2.5 py-2 text-sm max-sm:hidden`}
+            >
+              <Icon name="fullscreen" size={16} />
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={() => setMenu((open) => !open)}
@@ -360,7 +409,18 @@ export function DeliveryUnlock({
             </div>
           </div>
         ) : null}
-        <iframe title={t("frameTitle", { host: result.host })} sandbox="" srcDoc={shown} className="min-h-0 w-full flex-1 border-0 bg-white" />
+        {/* The rest of the window is the report: it scrolls there as it does on its own, intro and all. */}
+        <iframe
+          key={frameKey}
+          ref={previewFrame}
+          title={t("frameTitle", { host: result.host })}
+          sandbox={still ? "" : REPORT_FRAME_SANDBOX}
+          allow={still ? undefined : "clipboard-write"}
+          srcDoc={shown}
+          onLoad={frameLoaded}
+          data-report-frame={still ? "still" : "live"}
+          className="min-h-0 w-full flex-1 border-0 bg-white"
+        />
       </div>
     );
   }

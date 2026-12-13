@@ -17,7 +17,7 @@ import { holdHost, holdIndex, queueSnapshot } from "@/lib/queue";
 import { reportLanguage } from "@/lib/report-languages";
 import { reportKeyFor } from "@/lib/run-lifecycle";
 import { paymentProvider } from "@/lib/stripe-payments";
-import { CHOICE, CHOICE_INPUT } from "@/lib/ui";
+import { CHOICE, CHOICE_ELITE, CHOICE_INPUT, CORNER_LABEL } from "@/lib/ui";
 import { walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
 import { MoreInfo } from "@/components/portal/more-info";
@@ -282,16 +282,14 @@ export default async function NewAssessmentPage({
           );
         })}
       </div>
-      <label className={`mt-3 flex cursor-pointer items-start gap-4 p-4 ${CHOICE}`} data-elite>
+      <label className={`mt-3 flex cursor-pointer items-start gap-4 p-4 ${CHOICE_ELITE}`} data-elite>
+        <span className={CORNER_LABEL} data-elite-badge>
+          <Icon name="network_intelligence" size={13} className="opacity-90" />
+          Elite
+        </span>
         <input name="premium" type="checkbox" value="on" defaultChecked={premium} className={`elite-check ${CHOICE_INPUT}`} />
         <span className="min-w-0">
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="text-sm font-semibold text-slate-900">{tAll("packages.elite.title")}</span>
-            <span className="inline-flex items-center gap-1 rounded-[2px] bg-blue-700 px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-4 tracking-[0.08em] text-white" data-elite-badge>
-              <Icon name="workspace_premium" size={13} />
-              {tAll("packages.elite.badge")}
-            </span>
-          </span>
+          <span className="block pe-24 text-sm font-semibold text-slate-900">{tAll("packages.elite.title")}</span>
           <span className="mt-0.5 block text-xs leading-5 text-slate-600">{tAll("packages.elite.note")}</span>
         </span>
       </label>

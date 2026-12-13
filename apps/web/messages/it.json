@@ -1250,9 +1250,10 @@
       "decryptedFor": "Report decifrato per {host}",
       "downloadsUsed": "{downloads} di {max} download usati. Il codice scade il {date}.",
       "print": "Stampa / PDF",
+      "fullscreen": "Schermo intero",
       "bundleSha": "SHA-256 del pacchetto sigillato",
       "reportKey": "Chiave del report",
-      "matched": "Il pacchetto sigillato corrispondeva a questo hash prima di essere aperto. L’anteprima qui sotto non può eseguire script né caricare nulla dall’esterno.",
+      "matched": "Il pacchetto sigillato corrispondeva a questo hash prima di essere aperto. L’anteprima qui sotto esegue solo il codice del report stesso e non carica nulla dall’esterno.",
       "downloadNote": "Un file HTML o ZIP scaricato non è più protetto una volta sul tuo dispositivo: non è cifrato e le protezioni di questa anteprima non si applicano.",
       "frameTitle": "Report sigillato per {host}",
       "localCode": "Codice di consegna locale: {code}",
@@ -1737,7 +1738,6 @@
     },
     "elite": {
       "title": "Prova i nostri agenti Elite più recenti",
-      "badge": "Premium",
       "note": "Lavorano più a fondo e usano più token per ogni attività, perciò il prezzo è più alto."
     },
     "yours": "Il tuo pacchetto"

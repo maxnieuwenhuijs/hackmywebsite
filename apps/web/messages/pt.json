@@ -1250,9 +1250,10 @@
       "decryptedFor": "Relatório desencriptado para {host}",
       "downloadsUsed": "{downloads} de {max} transferências usadas. O código expira em {date}.",
       "print": "Imprimir / PDF",
+      "fullscreen": "Ecrã inteiro",
       "bundleSha": "SHA-256 do pacote selado",
       "reportKey": "Chave de relatório",
-      "matched": "O pacote selado correspondia a este hash antes de ser aberto. A pré-visualização abaixo não pode executar scripts nem carregar nada do exterior.",
+      "matched": "O pacote selado correspondia a este hash antes de ser aberto. A pré-visualização abaixo só executa o código do próprio relatório e não carrega nada do exterior.",
       "downloadNote": "Um ficheiro HTML ou ZIP transferido deixa de estar protegido quando está no seu dispositivo: não está encriptado e as salvaguardas desta pré-visualização não se aplicam.",
       "frameTitle": "Relatório selado de {host}",
       "localCode": "Código de entrega local: {code}",
@@ -1737,7 +1738,6 @@
     },
     "elite": {
       "title": "Experimente os nossos agentes Elite mais recentes",
-      "badge": "Premium",
       "note": "Trabalham mais a fundo e usam mais tokens por tarefa, por isso o preço é mais alto."
     },
     "yours": "O seu pacote"

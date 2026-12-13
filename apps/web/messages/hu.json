@@ -1250,9 +1250,10 @@
       "decryptedFor": "A(z) {host} jelentése visszafejtve",
       "downloadsUsed": "{max} letöltésből {downloads} felhasználva. A kód lejár: {date}.",
       "print": "Nyomtatás / PDF",
+      "fullscreen": "Teljes képernyő",
       "bundleSha": "A lezárt csomag SHA-256 értéke",
       "reportKey": "Jelentéskulcs",
-      "matched": "A lezárt csomag a megnyitás előtt egyezett ezzel a hash értékkel. Az alábbi előnézet nem futtathat szkripteket, és nem tölthet be semmit kívülről.",
+      "matched": "A lezárt csomag a megnyitás előtt egyezett ezzel a hash értékkel. Az alábbi előnézet csak a jelentés saját kódját futtatja, és semmit nem tölt be kívülről.",
       "downloadNote": "Egy letöltött HTML- vagy ZIP-fájl már nem védett, ha az eszközén van: nincs titkosítva, és az előnézet védelmei nem vonatkoznak rá.",
       "frameTitle": "A(z) {host} lezárt jelentése",
       "localCode": "Helyi átadási kód: {code}",
@@ -1737,7 +1738,6 @@
     },
     "elite": {
       "title": "Próbálja ki legújabb Elite ügynökeinket",
-      "badge": "Prémium",
       "note": "Alaposabban dolgoznak, és feladatonként több tokent használnak, ezért az ár magasabb."
     },
     "yours": "Az Ön csomagja"

@@ -5,11 +5,16 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createPublicKey } from "node:crypto";
+import { createHash, createPublicKey } from "node:crypto";
 import fs from "node:fs";
 import {
+  FRAME_HELPER,
+  FRAME_HELPER_HASH,
+  FRAME_PRINT_MESSAGE,
   KDF_ITERATIONS,
   REPORT_CSP,
+  REPORT_FRAME_SANDBOX,
+  REPORT_SCRIPT_HASHES,
   RSA_MODULUS_BITS,
   ReportCryptoError,
   buildRecoveryKit,
@@ -19,7 +24,7 @@ import {
   parseRecoveryKit,
   passphraseOpensKey,
   passphraseStrength,
-  previewReportHtml,
+  stillReportHtml,
   unlockPrivateKey,
 } from "../../src/app/delivery/_lib/report-crypto.ts";
 import * as mirror from "../support/crypto.mjs";
@@ -260,8 +265,9 @@ test("the content policy is the first thing in a report that is shown or printed
   assert.ok(commentFirst.startsWith("<!doctype html><meta http-equiv=\"Content-Security-Policy\""));
 });
 
-test("in the frame on the page a link to a section of the report points at the frame itself", () => {
-  // "#plan" would otherwise start from the address of the portal page, and the frame would try to load the portal.
+test("on the still page a link to a section of the report points at the frame itself", () => {
+  // No script runs there to keep such a link inside the report. "#plan" would start from the address of the portal
+  // page, and the frame would try to load the portal.
   const report = [
     '<!doctype html><html><body>',
     '<nav><a href="#plan">Plan</a><a class="x" data-href="#no" href=\'#top\'>Top</a><A\n  HREF = "#Bevindingen" title="t">B</A><a href=#kort>K</a></nav>',
@@ -269,7 +275,7 @@ test("in the frame on the page a link to a section of the report points at the f
     '<h2 id="plan">Plan</h2><p>Zie href="#plan" in de tekst.</p>',
     "</body></html>",
   ].join("");
-  const shown = previewReportHtml(report);
+  const shown = stillReportHtml(report);
   assert.ok(shown.startsWith(`<!doctype html><meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}">`), "behind the same guard");
   for (const link of ['<a href="about:srcdoc#plan">Plan</a>', `<a class="x" data-href="#no" href='about:srcdoc#top'>Top</a>`, '<A\n  HREF = "about:srcdoc#Bevindingen" title="t">B</A>', "<a href=about:srcdoc#kort>K</a>"]) {
     assert.ok(shown.includes(link), link);
@@ -279,15 +285,15 @@ test("in the frame on the page a link to a section of the report points at the f
     assert.ok(shown.includes(kept), kept);
   }
   assert.equal(shown.split("about:srcdoc#").length - 1, 4);
-  assert.equal(previewReportHtml(shown).split("about:srcdoc#").length - 1, 4, "a link that already points at the frame is left alone");
+  assert.equal(stillReportHtml(shown).split("about:srcdoc#").length - 1, 4, "a link that already points at the frame is left alone");
   // a report shaped to make the search slow costs no more time than its length
   for (const slow of ["<a href ".repeat(400_000), `${"<a href ".repeat(400_000)}>`, `${"<a x".repeat(200_000)}>${"<a href=\"#p\">".repeat(50_000)}`]) {
     const started = performance.now();
-    const out = previewReportHtml(`<!doctype html>${slow}`);
+    const out = stillReportHtml(`<!doctype html>${slow}`);
     assert.ok(performance.now() - started < 3_000, `searched ${slow.length} characters in ${Math.round(performance.now() - started)} ms`);
     assert.equal(out.split("about:srcdoc#").length - 1, slow.split('href="#p"').length - 1);
   }
-  // the print copy keeps the report's own links: nobody clicks in it
+  // the live preview and the print copy keep the report's own links: a script of ours handles them, or nobody clicks
   assert.ok(hardenReportHtml(report).includes('<a href="#plan">Plan</a>'));
   assert.ok(!hardenReportHtml(report).includes("about:srcdoc"));
 });
@@ -299,10 +305,33 @@ test("a report is shown light, also an older one that goes dark with the compute
   assert.ok(hardened.endsWith(`<html data-theme="light">${report}`));
 });
 
-test("the content policy allows nothing but inline styles and embedded images", () => {
+test("the content policy allows the report's own scripts, inline styles and embedded images, and nothing else", () => {
   assert.match(REPORT_CSP, /default-src 'none'/);
   assert.match(REPORT_CSP, /form-action 'none'/);
   assert.match(REPORT_CSP, /base-uri 'none'/);
-  assert.doesNotMatch(REPORT_CSP, /script-src|unsafe-eval|https?:|\*/);
+  assert.doesNotMatch(REPORT_CSP, /unsafe-eval|unsafe-hashes|strict-dynamic|'self'|https?:|\*|blob:/);
   assert.ok(!REPORT_CSP.includes('"'), "safe inside a double-quoted attribute");
+  // Scripts: only these, each by the hash of its text. No inline script or handler of a scanned site matches one.
+  const scripts = REPORT_CSP.split("; ").find((directive) => directive.startsWith("script-src "));
+  assert.deepEqual(scripts.split(" ").slice(1), [...REPORT_SCRIPT_HASHES, FRAME_HELPER_HASH].map((hash) => `'${hash}'`));
+  for (const hash of REPORT_SCRIPT_HASHES) assert.match(hash, /^sha256-[A-Za-z0-9+/]{43}=$/);
+  assert.equal(new Set(REPORT_SCRIPT_HASHES).size, REPORT_SCRIPT_HASHES.length);
+});
+
+test("our own script in front of a report is the one the policy names, and only prints when the page asks", () => {
+  assert.equal(FRAME_HELPER_HASH, `sha256-${createHash("sha256").update(FRAME_HELPER, "utf8").digest("base64")}`);
+  assert.ok(FRAME_HELPER.includes("e.source===parent"), "a message from anywhere else is ignored");
+  assert.ok(FRAME_HELPER.includes(`"${FRAME_PRINT_MESSAGE}"`));
+  assert.doesNotMatch(FRAME_HELPER, /fetch|XMLHttpRequest|postMessage|location|cookie|storage|open\(/i);
+  const hardened = hardenReportHtml("<!doctype html><html><head><script>x()</script></head><body>x</body></html>");
+  assert.ok(hardened.startsWith(`<!doctype html><meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}"><meta name="referrer" content="no-referrer"><script>${FRAME_HELPER}</script><html data-theme="light">`));
+});
+
+test("the preview frame runs scripts in an origin of its own, and may not open, submit or move anything", () => {
+  const flags = REPORT_FRAME_SANDBOX.split(" ");
+  assert.ok(flags.includes("allow-scripts"));
+  assert.ok(!flags.includes("allow-same-origin"), "with both, a script could lift the sandbox off its own frame");
+  for (const flag of ["allow-popups", "allow-top-navigation", "allow-top-navigation-by-user-activation", "allow-forms", "allow-downloads", "allow-popups-to-escape-sandbox"]) {
+    assert.ok(!flags.includes(flag), flag);
+  }
 });
