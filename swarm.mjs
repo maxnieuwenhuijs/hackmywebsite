@@ -13,6 +13,7 @@ import { randomUUID } from 'node:crypto';
 import { costOf, bus } from './runner.mjs';
 import { dshLaunch } from './dsh-runtime.mjs';
 import { priorContext, priorPayload } from './handoff.mjs';
+import { readCoverageLog, coverageState, gapsFor, noveltyByAgent } from './coverage.mjs';
 
 const HERE = import.meta.dirname;
 const ROOT = path.resolve(HERE, '..');
@@ -361,18 +362,61 @@ You succeed when you return at least one verdict with a reproduced request/respo
   },
 ];
 
+/** The rival team: a second discovery team that may only take unclaimed surface. */
+export const RIVAL_ROLES = [
+  {
+    id: 'rival-api',
+    title: 'Rival API specialist',
+    weight: 12,
+    brief: `You are the rival team. Do NOT walk the primary team's path: take only surface that is still
+unclaimed on the coverage map.
+- Start from the gaps for your lens, not from the board's story.
+- API surface is yours: auth on every method, idempotency, version prefixes, mass assignment,
+  rate limits, GraphQL introspection and batching.
+- Claim each cell before you probe it, and mark it done with the evidence that proved it.
+You succeed when you confirm a finding on a cell nobody else claimed.`,
+    success: (j) => (j?.findings || []).some((f) => /CONFIRMED/i.test(String(f.status || ''))),
+    angles: [
+      'version prefixes and deprecated endpoints: /api/v1 next to /api/v2, and the ones the JS does not mention',
+      'mass assignment on every writable object, plus idempotency keys and method overrides',
+      'GraphQL introspection, batching and aliases; then the fields the schema hides',
+      'rate limits and lockout on the endpoints that matter, measured rather than assumed',
+      'error handling: stack traces, debug fields and internal headers that leak the API shape',
+    ],
+  },
+  {
+    id: 'rival-flow',
+    title: 'Rival flow and chain specialist',
+    weight: 12,
+    brief: `You are the rival team. Do NOT walk the primary team's path: take only unclaimed surface.
+- Chains are yours: how one small gap becomes another, then money, data or admin.
+- Follow business flows end to end: order, payment, invite, reset, export, deletion.
+- Claim each cell before you probe it, and mark it done with the evidence that proved it.
+You succeed when you confirm a finding on a cell nobody else claimed.`,
+    success: (j) => (j?.findings || []).some((f) => /CONFIRMED/i.test(String(f.status || ''))),
+    angles: [
+      'state transitions: can a step be skipped, replayed or reversed to reach a stronger role or a paid object',
+      'cross-tenant and ownership moves through export, sharing and invite flows',
+      'race the confirmation steps: two requests in parallel on the last state change',
+      'the seams between features: the export of a private object, the webhook of an internal event',
+      'the shortest chain from an unauthenticated page to a stored object that another user reads',
+    ],
+  },
+];
+
 /**
  * Budget-aware roster ladder. Returns role ids WITHOUT the Overseer; startSwarm always adds the
  * Overseer on top. Core below $8, recon has its own six-role shape, and the standard eight-role
  * pentest roster only grows into the full ten-role roster on aggressive runs from $18.
  */
-export function selectRoster({ mode = 'swarm', aggressive = false, budgetUsd = 0 } = {}) {
+export function selectRoster({ mode = 'swarm', aggressive = false, budgetUsd = 0, rival = false } = {}) {
   const budget = Number(budgetUsd) || 0;
+  const withRival = (list) => (rival ? [...list, ...RIVAL_ROLES.map((role) => role.id)] : list);
   const core = ['mapper', 'authz', 'injector'];
-  if (budget < 8) return core;
-  if (mode === 'recon') return ['mapper', 'frontend', 'api', 'cloud', 'authz', 'injector'];
+  if (budget < 8) return withRival(core);
+  if (mode === 'recon') return withRival(['mapper', 'frontend', 'api', 'cloud', 'authz', 'injector']);
   const standard = ['mapper', 'frontend', 'api', 'cloud', 'authz', 'session', 'injector', 'logic'];
-  return (aggressive && budget >= 18) ? [...standard, 'exploiter', 'chain'] : standard;
+  return withRival((aggressive && budget >= 18) ? [...standard, 'exploiter', 'chain'] : standard);
 }
 
 /** Tier label for state.rosterTier: core | recon | standard | full. */
@@ -407,6 +451,55 @@ function readOverseerJson(dir) {
     penalties: [], terminated: [], lastAt: null,
   };
 }
+function coveragePath(dir) {
+  return path.join(dir, 'coverage.jsonl');
+}
+function readCoverage(dir) {
+  const rows = readCoverageLog(coveragePath(dir));
+  return { rows, state: coverageState(rows) };
+}
+/** The untested cells for this role's lens, most valuable first. */
+function laneGaps(dir, roleId, limit = 8) {
+  try {
+    return gapsFor(readCoverage(dir).state, roleId, limit);
+  } catch {
+    return [];
+  }
+}
+/** Routes a lane proved it touched become part of the map for everyone else. */
+function ingestRoutes(dir, report, agentId) {
+  if (!report) return;
+  const found = new Set();
+  const routes = report?.coverage?.routes;
+  if (Array.isArray(routes)) for (const route of routes) found.add(String(route));
+  const tested = Array.isArray(report?.tested) ? report.tested : [];
+  for (const line of tested) {
+    const text = String(line);
+    const method = text.match(/\b(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+(\/[^\s,;)]+)/i);
+    if (method) found.add(method[1]);
+    const bare = text.match(/^\s*(\/[^\s,;)]+)/);
+    if (bare) found.add(bare[1]);
+  }
+  const known = new Set(readCoverage(dir).state.routes.keys());
+  const fresh = [];
+  for (const route of found) {
+    const clean = route.split('?')[0].slice(0, 180);
+    if (!clean.startsWith('/') || known.has(clean)) continue;
+    known.add(clean);
+    fresh.push(JSON.stringify({ op: 'route', route: clean, agent: agentId, at: new Date().toISOString() }));
+  }
+  if (fresh.length) fs.appendFileSync(coveragePath(dir), fresh.join('\n') + '\n', 'utf8');
+}
+/** How much new surface this agent claimed: its place on the scoreboard. */
+function recordNovelty(dir, rec) {
+  try {
+    const novelty = noveltyByAgent(readCoverage(dir).rows);
+    rec.novelty = novelty[rec.id] || 0;
+  } catch {
+    rec.novelty = 0;
+  }
+}
+
 function readDossier(dir) {
   try {
     return fs.readFileSync(path.join(dir, 'dossier.jsonl'), 'utf8').split('\n').filter(Boolean).map((line) => {
@@ -574,6 +667,14 @@ ${ctx.mode === 'recon'
 - Stay in your lane: another agent owns that area. Post a lead instead.
 - Budget slice: $${ctx.sliceUsd.toFixed(2)}. The portal kills you when it is spent.
 
+${ctx.gaps && ctx.gaps.length ? `## Untested surface for your lens
+Nobody has tested these cells yet. Claim one before you probe it, work it, then mark it done with
+the evidence:
+  node coverage.mjs claim /path class
+  node coverage.mjs done /path class --evidence "what proved it"
+${ctx.gaps.map((gap) => `- ${gap.route} - ${gap.class}${gap.claimedBy ? ` (claimed by ${gap.claimedBy})` : ''}`).join('\n')}
+If this list runs out, register what you find: node coverage.mjs route /path
+` : ''}
 ## Persistence
 - Use your full slice. A clean first pass is not a stop signal.
 - Keep a short checklist of untested routes, parameters, methods and roles, and work it down.
@@ -754,13 +855,19 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
   const prompt = rolePrompt(role, {
     url: state.url, host: state.host, aggressive: state.aggressive, mode: state.mode,
     sliceUsd, retry, angle, history, pass, findings, scanDir: dir,
+    gaps: role.id === 'overseer' ? [] : laneGaps(dir, role.id),
   });
 
   let child;
   try {
     const launch = state.premium ? dshLaunchFor(gateModel) : dshLaunch();
     child = spawn(launch.command, launch.args, {
-      cwd: HERE, env: { ...env, ...launch.env }, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'],
+      cwd: HERE,
+      env: {
+        ...env, ...launch.env,
+        HMW_COVERAGE: coveragePath(dir), HMW_AGENT: rec.id, HMW_ROLE: role.id,
+      },
+      windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'],
     });
   } catch (err) {
     rec.status = 'failed'; rec.error = String(err.message || err);
@@ -1156,18 +1263,31 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   // swarm is the engine for every mode; the roster ladder depends on mode, aggression and
   // budget. The Overseer is on every roster but never in the concurrent queue: it runs its own
   // reserved-budget passes and can terminate agents between rounds.
+  const rivalTeam = process.env.HMW_RIVAL_TEAM === '1';
   const rosterTier = rosterTierFor({ mode, aggressive: !!aggressive, budgetUsd });
-  const baseRoleIds = selectRoster({ mode, aggressive: !!aggressive, budgetUsd });
-  const roster = baseRoleIds.map((roleId) => ROLES.find((r) => r.id === roleId)).filter(Boolean);
+  const baseRoleIds = selectRoster({ mode, aggressive: !!aggressive, budgetUsd, rival: rivalTeam });
+  const roster = baseRoleIds
+    .map((roleId) => ROLES.find((r) => r.id === roleId) || RIVAL_ROLES.find((r) => r.id === roleId))
+    .filter(Boolean);
   const overseerRole = ROLES.find((r) => r.id === 'overseer') || null;
   if (overseerRole && !roster.includes(overseerRole)) roster.push(overseerRole);
   const exploreRoles = roster.filter((r) => r.id !== 'overseer');
   const split = budgetSplit(!!premium);
   // Dynamic shares: the exploration part is split by role weight; the Overseer keeps its share.
-  const weightTotal = exploreRoles.reduce((sum, role) => sum + (Number(role.weight) || 0), 0) || 1;
+  // The two teams split the exploration budget by team, then by role weight inside each team.
+  // The rival only exists when it has a real share; with no rival the primary keeps all of it.
+  const RIVAL_SHARE = 0.3;
+  const rivalIds = new Set(rivalTeam ? RIVAL_ROLES.map((role) => role.id) : []);
+  const primaryRoles = exploreRoles.filter((role) => !rivalIds.has(role.id));
+  const rivalRoles = exploreRoles.filter((role) => rivalIds.has(role.id));
+  const primaryWeight = primaryRoles.reduce((sum, role) => sum + (Number(role.weight) || 0), 0) || 1;
+  const rivalWeight = rivalRoles.reduce((sum, role) => sum + (Number(role.weight) || 0), 0) || 1;
   const exploreShares = {};
   for (const role of exploreRoles) {
-    exploreShares[role.id] = ((Number(role.weight) || 0) / weightTotal) * split.explore;
+    const isRival = rivalIds.has(role.id);
+    const teamWeight = isRival ? rivalWeight : primaryWeight;
+    const teamShare = rivalRoles.length ? (isRival ? RIVAL_SHARE : 1 - RIVAL_SHARE) : 1;
+    exploreShares[role.id] = ((Number(role.weight) || 0) / teamWeight) * split.explore * teamShare;
   }
   const rosterWeights = { ...exploreShares, ...(overseerRole ? { overseer: split.overseer } : {}) };
   state.rosterTier = rosterTier;
@@ -1175,6 +1295,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   state.exploreRoster = exploreRoles.map((r) => r.id);
   state.rosterWeights = rosterWeights;
   state.activeRoles = exploreRoles.length;
+  state.rivalTeam = rivalTeam ? { roles: [...rivalIds], share: RIVAL_SHARE } : null;
   state.overseerReserveFraction = split.overseer;
   state.overseer = {
     runs: 0,
@@ -1265,6 +1386,9 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
           retry: job.retry || 0, angle: job.angle || null, history: priorHistory,
           maxSpendUsd: exploreCapUsd,
         });
+        ingestRoutes(dir, report, rec.id);
+        recordNovelty(dir, rec);
+        save(dir, state);
         if (report) {
           state.findings = mergeReport(dir, report, {
             role: rec.role, agent: rec.id, round: rec.round, retry: rec.retry,
@@ -1315,6 +1439,19 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     await runOverseerPass('final');
   }
   state.findings = (readFindings(dir).findings || []).length;
+  try {
+    const coverage = readCoverage(dir);
+    const cells = [...coverage.state.cells.values()];
+    state.coverage = {
+      routes: coverage.state.routes.size,
+      cells: cells.length,
+      done: cells.filter((cell) => cell.state === 'done').length,
+      claimed: cells.filter((cell) => cell.state !== 'done').length,
+      novelty: noveltyByAgent(coverage.rows),
+    };
+  } catch {
+    state.coverage = { routes: 0, cells: 0, done: 0, claimed: 0, novelty: {} };
+  }
 
   if (cancelled.has(runKey)) state.status = 'CANCELLED';
   state.status = state.status === 'running' ? 'COMPLETE' : state.status;
@@ -1344,6 +1481,8 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     exploreBudgetFraction: Number(split.explore.toFixed(4)),
     exploreSpentUsd: Number((state.exploreSpentUsd || 0).toFixed(4)),
     exploreCapUsd: Number(exploreCapUsd.toFixed(4)),
+    rivalTeam: state.rivalTeam,
+    coverage: state.coverage,
     overseerReserveUsd: Number(overseerReserveUsd.toFixed(4)),
     overseerPasses: state.overseer?.runs || 0,
     overseerVerdicts: state.overseer?.verdicts || { proven: 0, partial: 0, rejected: 0, unaudited: 0 },
