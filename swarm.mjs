@@ -101,6 +101,13 @@ function budgetSplit(premium) {
 }
 const EXPLORE_BUDGET_FRACTION = 1 - OVERSEER_SLICE;
 const OVERSEER_MID_RUN_SHARE = 0.4;
+// The rival team can prove itself instead of being trusted up front: a small probe share for the
+// first rounds, then promote if its confirmed findings per dollar keep up with the primary team,
+// or drop it and give the budget back. Calibrated on the Quick scan benchmarks: the API-rich target
+// scored 0.67x the primary rate (kept), the content site 0.34x (dropped).
+const AUTO_RIVAL_PROBE_SHARE = 0.12;
+const AUTO_RIVAL_RATE_FLOOR = 0.6;
+const AUTO_RIVAL_MIN_CONFIRMED = 2;
 const OVERSEER_MIN_SLICE_USD = 0.15;
 const OVERSEER_TERMINATED_ERROR = 'terminated by the Overseer: unproven or fabricated claim';
 
@@ -458,6 +465,25 @@ function readCoverage(dir) {
   const rows = readCoverageLog(coveragePath(dir));
   return { rows, state: coverageState(rows) };
 }
+/** Confirmed findings and dollars per team, for the adaptive rival decision. */
+function teamYield(dir, state) {
+  const findings = readFindings(dir).findings || [];
+  const isRival = (agent) => String(agent || '').startsWith('rival-');
+  const confirmed = findings.filter((finding) => /CONFIRMED/i.test(String(finding.status || '')));
+  const spent = { rival: 0, primary: 0 };
+  for (const rec of Object.values(state.agents || {})) {
+    if (!rec || !rec.role) continue;
+    if (rec.role.startsWith('rival-')) spent.rival += Number(rec.spentUsd || 0);
+    else if (rec.role !== 'overseer') spent.primary += Number(rec.spentUsd || 0);
+  }
+  return {
+    rivalConfirmed: confirmed.filter((finding) => isRival(finding.agent)).length,
+    primaryConfirmed: confirmed.filter((finding) => !isRival(finding.agent)).length,
+    rivalSpent: spent.rival,
+    primarySpent: spent.primary,
+  };
+}
+
 /** The untested cells for this role's lens, most valuable first. */
 function laneGaps(dir, roleId, limit = 8) {
   try {
@@ -1263,7 +1289,10 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   // swarm is the engine for every mode; the roster ladder depends on mode, aggression and
   // budget. The Overseer is on every roster but never in the concurrent queue: it runs its own
   // reserved-budget passes and can terminate agents between rounds.
-  const rivalTeam = process.env.HMW_RIVAL_TEAM === '1';
+  const rivalMode = process.env.HMW_RIVAL_TEAM === '1'
+    ? 'always'
+    : (process.env.HMW_RIVAL_TEAM === 'auto' ? 'auto' : 'off');
+  const rivalTeam = rivalMode !== 'off';
   const rosterTier = rosterTierFor({ mode, aggressive: !!aggressive, budgetUsd });
   const baseRoleIds = selectRoster({ mode, aggressive: !!aggressive, budgetUsd, rival: rivalTeam });
   const roster = baseRoleIds
@@ -1277,6 +1306,8 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   // The two teams split the exploration budget by team, then by role weight inside each team.
   // The rival only exists when it has a real share; with no rival the primary keeps all of it.
   const RIVAL_SHARE = 0.3;
+  // In auto mode the rival starts on a probe share and earns the rest.
+  const rivalShare = rivalMode === 'auto' ? AUTO_RIVAL_PROBE_SHARE : RIVAL_SHARE;
   const rivalIds = new Set(rivalTeam ? RIVAL_ROLES.map((role) => role.id) : []);
   const primaryRoles = exploreRoles.filter((role) => !rivalIds.has(role.id));
   const rivalRoles = exploreRoles.filter((role) => rivalIds.has(role.id));
@@ -1286,7 +1317,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   for (const role of exploreRoles) {
     const isRival = rivalIds.has(role.id);
     const teamWeight = isRival ? rivalWeight : primaryWeight;
-    const teamShare = rivalRoles.length ? (isRival ? RIVAL_SHARE : 1 - RIVAL_SHARE) : 1;
+    const teamShare = rivalRoles.length ? (isRival ? rivalShare : 1 - rivalShare) : 1;
     exploreShares[role.id] = ((Number(role.weight) || 0) / teamWeight) * split.explore * teamShare;
   }
   const rosterWeights = { ...exploreShares, ...(overseerRole ? { overseer: split.overseer } : {}) };
@@ -1295,7 +1326,8 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   state.exploreRoster = exploreRoles.map((r) => r.id);
   state.rosterWeights = rosterWeights;
   state.activeRoles = exploreRoles.length;
-  state.rivalTeam = rivalTeam ? { roles: [...rivalIds], share: RIVAL_SHARE } : null;
+  state.rivalTeam = rivalTeam ? { roles: [...rivalIds], share: rivalShare, mode: rivalMode } : null;
+  if (rivalMode === 'auto') state.rivalDecision = { mode: 'probe', share: rivalShare, at: new Date().toISOString() };
   state.overseerReserveFraction = split.overseer;
   state.overseer = {
     runs: 0,
@@ -1426,8 +1458,36 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     }
 
     // Terminated roles are cut from the next round even if this round still queued them.
-    const next = survivors.concat(retries)
+    let next = survivors.concat(retries)
       .filter((job) => !(state.penalizedRoles || []).includes(job.role.id));
+
+    // The adaptive rival: give it two rounds to prove itself, then promote or drop it.
+    if (rivalMode === 'auto' && round >= 2 && state.rivalDecision?.mode === 'probe') {
+      const yieldNow = teamYield(dir, state);
+      const rivalRate = yieldNow.rivalConfirmed / Math.max(0.01, yieldNow.rivalSpent);
+      const primaryRate = yieldNow.primaryConfirmed / Math.max(0.01, yieldNow.primarySpent);
+      const promote = yieldNow.rivalConfirmed >= AUTO_RIVAL_MIN_CONFIRMED
+        && rivalRate >= AUTO_RIVAL_RATE_FLOOR * primaryRate;
+      if (promote) {
+        const remainingFraction = Math.max(0, (exploreCapUsd - (state.exploreSpentUsd || 0)) / Math.max(0.01, exploreCapUsd));
+        for (const role of rivalRoles) {
+          exploreShares[role.id] = (Number(role.weight) || 0) / rivalWeight * split.explore * RIVAL_SHARE * remainingFraction;
+        }
+        state.rivalDecision = {
+          mode: 'promoted', share: RIVAL_SHARE, at: new Date().toISOString(),
+          rivalConfirmed: yieldNow.rivalConfirmed, rivalRate: Number(rivalRate.toFixed(2)),
+          primaryRate: Number(primaryRate.toFixed(2)),
+        };
+      } else {
+        next = next.filter((job) => !rivalIds.has(job.role.id));
+        state.rivalDecision = {
+          mode: 'dropped', share: 0, at: new Date().toISOString(),
+          rivalConfirmed: yieldNow.rivalConfirmed, rivalRate: Number(rivalRate.toFixed(2)),
+          primaryRate: Number(primaryRate.toFixed(2)),
+        };
+      }
+      save(dir, state);
+    }
     if (!next.length) break;
     if ((state.exploreSpentUsd || 0) >= exploreCapUsd) break;
     active = next;
@@ -1482,6 +1542,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     exploreSpentUsd: Number((state.exploreSpentUsd || 0).toFixed(4)),
     exploreCapUsd: Number(exploreCapUsd.toFixed(4)),
     rivalTeam: state.rivalTeam,
+    rivalDecision: state.rivalDecision || null,
     coverage: state.coverage,
     overseerReserveUsd: Number(overseerReserveUsd.toFixed(4)),
     overseerPasses: state.overseer?.runs || 0,

@@ -79,6 +79,30 @@ The rival's roles carry different lenses (`api-auth, api-versioning, graphql` an
 One gate judges both teams with the same proof bar. Competition is on the lanes, never on the
 judge: see `docs/overseer-competition.md`.
 
+### Adaptive mode (`HMW_RIVAL_TEAM=auto`)
+
+Benchmarks on two targets showed the rival is not a free win: on an API-rich site it added 27%
+confirmed findings, on a content site it cost the primary 22% of its confirmed findings and gave
+almost nothing back. So `auto` lets the rival earn its share:
+
+```ini
+# /etc/hmw/worker.env
+HMW_RIVAL_TEAM=auto
+```
+
+1. **Probe.** The rival starts with **12%** of the exploration budget instead of 30%.
+2. **Decide after round 2.** Compare each team's confirmed findings per dollar spent:
+   `rivalConfirmed / rivalSpent` against `primaryConfirmed / primarySpent`.
+   - **Promote** to 30% (scaled to the budget that is left) when the rival has at least **2**
+     confirmed findings and its rate is at least **0.6x** the primary's.
+   - **Drop** it otherwise: the rival roles leave the queue and the budget goes back to the
+     primary team.
+3. **Record it.** `scan.json` → `rivalDecision`:
+   `{ mode: probe|promoted|dropped, rivalConfirmed, rivalRate, primaryRate, share }`.
+
+The calibration comes from the two Quick scan benchmarks: the API-rich target scored 0.67x (kept),
+the content site 0.34x (dropped).
+
 ## 7. Reading the telemetry
 
 `scan.json` ends with:
