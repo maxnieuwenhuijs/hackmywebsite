@@ -397,7 +397,7 @@ async function loadScanEngine() {
     startScan: (args) => {
       // startSwarm runs the whole engagement; the adapter follows the same bus and files.
       swarm
-        .startSwarm({ id: args.id, url: args.url, budgetUsd: args.budgetUsd, aggressive: Boolean(args.aggressive), mode: "swarm" })
+        .startSwarm({ id: args.id, url: args.url, budgetUsd: args.budgetUsd, aggressive: Boolean(args.aggressive), premium: Boolean(args.premium), mode: "swarm" })
         .catch((error) => log("swarm start failed", { run: args.id, error: error instanceof Error ? error.message : String(error) }));
     },
     stopScan: (id) => swarm.stopSwarm(id) || runner.stopScan(id),

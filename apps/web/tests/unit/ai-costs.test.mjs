@@ -3,6 +3,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import {
   AI_MODELS,
   DEFAULT_USD_EUR_RATE,
@@ -28,16 +29,36 @@ const flash = modelFor("orca/orcacyber-flash-1.0");
 
 // ------------------------------------------------------------------- models
 
-test("the Orca Ultra rates are the published 5/10 USD per million", () => {
+test("the Orca Ultra rates are the published 5/10 USD per million, and 0.75 for cache read", () => {
   assert.ok(ultra);
   assert.equal(ultra.inputUsdPerMillion, 5);
   assert.equal(ultra.outputUsdPerMillion, 10);
-  assert.equal(ultra.cacheReadUsdPerMillion, null);
+  assert.equal(ultra.cacheReadUsdPerMillion, 0.75);
   assert.equal(ultra.contextTokens, 1_000_000);
   assert.match(ultra.sourceUrl ?? "", /orcarouter\.ai/);
   assert.ok(AI_MODELS.some((model) => model.id === "orca/orcacyber-flash-1.0"));
   assert.equal(modelFor("does-not-exist"), null);
   assert.equal(modelFor(null), null);
+});
+
+test("a model costs here what the worker's own pricing file says", () => {
+  // The worker counts a run's cost with pricing.*.json at the root of the repository. An estimate on other rates
+  // is wrong for every run: Ultra's cache read once stood at the input rate here, nearly seven times too high.
+  for (const [file, id] of [
+    ["pricing.orca-ultra.json", "orca/orcacyber-ultra-1.0"],
+    ["pricing.orca-flash.json", "orca/orcacyber-flash-1.0"],
+    ["pricing.deepseek.json", "deepseek-flash"],
+  ]) {
+    const pricing = JSON.parse(fs.readFileSync(new URL(`../../../../${file}`, import.meta.url), "utf8"));
+    const model = modelFor(id);
+    assert.equal(pricing.model, id, file);
+    assert.ok(model, `${id} is not a model of the cost tool`);
+    assert.deepEqual(
+      { input: model.inputUsdPerMillion, output: model.outputUsdPerMillion, cacheRead: model.cacheReadUsdPerMillion },
+      pricing.ratesPerMillion,
+      file,
+    );
+  }
 });
 
 // -------------------------------------------------------------------- costs
@@ -49,9 +70,10 @@ test("token cost is input and output at their own rates", () => {
   assert.equal(tokenCostUsd({ input: 0, output: 0, cacheRead: 0 }, ultra), 0);
 });
 
-test("cache read uses the input rate when the provider publishes no cache rate", () => {
-  assert.equal(tokenCostUsd({ input: 0, output: 0, cacheRead: 1_000_000 }, ultra), 5);
+test("cache read costs its own rate, and the input rate only when the provider publishes none", () => {
+  assert.equal(tokenCostUsd({ input: 0, output: 0, cacheRead: 1_000_000 }, ultra), 0.75);
   assert.equal(tokenCostUsd({ input: 0, output: 0, cacheRead: 1_000_000 }, flash), 0.15);
+  assert.equal(tokenCostUsd({ input: 0, output: 0, cacheRead: 1_000_000 }, { ...ultra, cacheReadUsdPerMillion: null }), 5);
 });
 
 test("negative and non-finite token counts cannot make a run cheaper", () => {

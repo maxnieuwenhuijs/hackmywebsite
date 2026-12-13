@@ -8,6 +8,7 @@ import { TEST } from "../support/env.mjs";
 import { waitForApp } from "../support/http.mjs";
 
 let home = "";
+let homeHtml = "";
 
 function textOf(html) {
   return html
@@ -23,15 +24,136 @@ before(async () => {
   await waitForApp();
   const response = await fetch(`${TEST.appUrl}/`);
   assert.equal(response.status, 200);
-  home = textOf(await response.text());
+  homeHtml = await response.text();
+  home = textOf(homeHtml);
 });
 
-test("the hero text is unchanged", () => {
-  assert.match(home, /You gotta hack yourself/);
-  assert.match(home, /before they wreck yourself\./);
-  assert.match(home, /Cause they'll be bad for your health/);
-  assert.match(home, /They come real stealth, dropping swarms on your \.coms/);
-  assert.match(home, /Sounding no alarms/);
+/** Every block of structured data on a page, as one list of things. */
+function structuredData(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(([, json]) => {
+    const data = JSON.parse(json);
+    return data["@graph"] ?? [data];
+  });
+}
+
+test("the hero says what the service is, with the line the site is named after above it", () => {
+  // One headline that names the service, and one sentence with the lowest price and whose site it is for.
+  assert.equal(textOf(homeHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]).trim(), "Have your website tested by AI agents, before a hacker does it.");
+  assert.match(home, /A security test at a fixed price, from €249 ?\. Only your own site, and only you read the report\./);
+  // The line stays, small and above the headline, marked as English for a screen reader on a page in another language.
+  assert.match(homeHtml, /<p lang="en"[^>]*data-hero-line[^>]*>\s*You gotta hack yourself before they wreck yourself\.\s*<\/p>/);
+  assert.ok(homeHtml.indexOf("data-hero-line") < homeHtml.indexOf("<h1"), "the line comes before the headline");
+  // The rest of the verse is gone: it said nothing about the service.
+  for (const gone of ["bad for your health", "dropping swarms", "Sounding no alarms"]) assert.ok(!home.includes(gone), gone);
+  // Two buttons: the packages, and how a test goes. Neither sends a visitor to a sign-in form.
+  assert.match(homeHtml, /<a[^>]*href="#pricing"[^>]*data-hero-packages[^>]*>View the packages<\/a>/);
+  assert.match(homeHtml, /<a[^>]*href="#how"[^>]*data-hero-how[^>]*>See how a test goes/);
+  assert.equal(homeHtml.match(/<title>([^<]*)<\/title>/)[1], "Security test for your website by AI agents | hackmywebsite.ai");
+});
+
+test("a Start button on a price card names its package, with and without Elite", () => {
+  for (const address of ["/start?package=quick-scan", "/start?package=pentest", "/start?package=deep"]) {
+    assert.ok(homeHtml.includes(`href="${address}"`), address);
+    assert.ok(homeHtml.includes(`href="${address}&amp;premium=1"`), `${address} with Elite`);
+  }
+  // Above the prices a button leads to them: a visitor picks a package before signing in.
+  const choose = [...homeHtml.matchAll(/<a[^>]*data-cta="packages"[^>]*>/g)].map(([tag]) => tag);
+  assert.ok(choose.length >= 2, `${choose.length} buttons`);
+  for (const tag of choose) assert.match(tag, /href="#pricing"/);
+  assert.match(home, /Choose your package/);
+  // The block that sent a visitor past four sections to the prices is gone.
+  for (const gone of ["View prices", "Now it is your site's turn"]) assert.ok(!home.includes(gone), gone);
+});
+
+test("under the prices one sentence says what a test costs at most", () => {
+  assert.match(home, /You pay the package price up front, excluding VAT, and a test never costs more\. If you stop a test early or we find nothing, the rest goes back to your balance\./);
+});
+
+test("a quote is asked at one address, which is on the page as text with the phone number", () => {
+  const quote = homeHtml.match(/<a[^>]*data-quote="true"[^>]*>/)[0];
+  assert.match(quote, /href="mailto:info@hackmywebsite\.ai\?subject=Larger%20or%20recurring%20tests"/);
+  // Someone without a mail program on this computer can still copy the address or call.
+  const contact = homeHtml.match(/<p[^>]*data-quote-contact[^>]*>([\s\S]*?)<\/p>/)[1];
+  assert.match(textOf(contact), /info@hackmywebsite\.ai/);
+  assert.match(contact, /href="tel:\+31\d{9}"/);
+});
+
+test("a customer is given one address on every public page", async () => {
+  for (const path of ["/", "/nl", "/sample-report", "/guides", "/login", "/abuse", "/legal/terms", "/legal/privacy", "/legal/cookies"]) {
+    const html = path === "/" ? homeHtml : await (await fetch(`${TEST.appUrl}${path}`)).text();
+    const addresses = new Set(html.match(/[a-z0-9.-]+@hackmywebsite\.ai/g) ?? []);
+    // The abuse address is for a stranger who sees traffic: a second address on purpose.
+    for (const address of addresses) assert.ok(["info@hackmywebsite.ai", "abuse@hackmywebsite.ai"].includes(address), `${path}: ${address}`);
+  }
+});
+
+test("the homepage tells a search engine who we are, what we sell and what people ask", async () => {
+  const things = structuredData(homeHtml);
+  const of = (type) => things.filter((thing) => thing["@type"] === type);
+  const [organization] = of("Organization");
+  assert.equal(organization.name, "hackmywebsite.ai");
+  assert.equal(organization.email, "info@hackmywebsite.ai");
+  assert.equal(organization.address.addressCountry, "NL");
+  const [service] = of("Service");
+  assert.equal(service.name, "Website security test");
+  assert.equal(service.provider["@id"], organization["@id"]);
+  // One offer per package, at the price of the portal, in euros and before VAT.
+  assert.deepEqual(service.offers.map((offer) => [offer.name, offer.price ?? null, offer.priceSpecification.minPrice ?? null, offer.priceCurrency]), [
+    ["Quick scan", 249, null, "EUR"],
+    ["Pentest", 990, null, "EUR"],
+    ["Deep", null, 2490, "EUR"],
+  ]);
+  for (const offer of service.offers) {
+    assert.equal(offer.priceSpecification.valueAddedTaxIncluded, false, offer.name);
+    assert.match(offer.url, /\/start\?package=(quick-scan|pentest|deep)$/, offer.name);
+  }
+  // The questions are the ones a visitor can read on the page, with the same answers.
+  const [faq] = of("FAQPage");
+  assert.ok(faq.mainEntity.length >= 5, `${faq.mainEntity.length} questions`);
+  for (const { name, acceptedAnswer } of faq.mainEntity) {
+    assert.ok(home.includes(name), name);
+    assert.ok(acceptedAnswer.text.length > 20 && !/\{[a-zA-Z]+\}/.test(acceptedAnswer.text), name);
+  }
+  // In Dutch on the Dutch page.
+  const dutch = structuredData(await (await fetch(`${TEST.appUrl}/nl`)).text());
+  assert.equal(dutch.find((thing) => thing["@type"] === "Service").name, "Beveiligingstest voor websites");
+  assert.equal(dutch.find((thing) => thing["@type"] === "Service").inLanguage, "nl");
+});
+
+test("a shared link gets a picture in the language of the page", async () => {
+  const head = (html, property) => html.match(new RegExp(`<meta (?:property|name)="${property}" content="([^"]*)"`))?.[1];
+  for (const [path, locale] of [["/", "en"], ["/nl", "nl"], ["/de", "de"], ["/nl/guides", "nl"], ["/sample-report", "en"]]) {
+    const html = path === "/" ? homeHtml : await (await fetch(`${TEST.appUrl}${path}`)).text();
+    const image = head(html, "og:image");
+    assert.ok(image?.endsWith(`/og/${locale}.png`), `${path}: ${image}`);
+    assert.equal(head(html, "og:image:width"), "1200", path);
+    assert.equal(head(html, "og:image:height"), "630", path);
+    assert.equal(head(html, "twitter:card"), "summary_large_image", path);
+    const picture = await fetch(new URL(new URL(image).pathname, TEST.appUrl));
+    assert.equal(picture.status, 200, `${path}: the picture is served`);
+    assert.equal(picture.headers.get("content-type"), "image/png", path);
+  }
+});
+
+test("a page loads its fonts and flags from this site, and says so in its policy", async () => {
+  const response = await fetch(`${TEST.appUrl}/`);
+  const policy = response.headers.get("content-security-policy");
+  assert.match(policy, /(^|; )default-src 'self'(;|$)/);
+  assert.match(policy, /(^|; )font-src 'self' data:(;|$)/);
+  assert.match(policy, /(^|; )object-src 'none'(;|$)/);
+  assert.match(policy, /(^|; )frame-ancestors 'none'(;|$)/);
+  assert.doesNotMatch(policy, /googleapis|gstatic|pages\.dev/);
+  for (const path of ["/", "/login", "/guides", "/sample-report", "/legal/cookies"]) {
+    const html = path === "/" ? homeHtml : await (await fetch(`${TEST.appUrl}${path}`)).text();
+    assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|react-circle-flags\.pages\.dev/, path);
+    assert.match(html, /<link[^>]*href="\/fonts\/v1\/fonts\.css"/, path);
+  }
+  for (const [file, type] of [["/fonts/v1/fonts.css", /^text\/css/], ["/fonts/v1/inter-latin.woff2", /^font\/woff2/], ["/flags/v1/nl.svg", /^image\/svg\+xml/]]) {
+    const asset = await fetch(`${TEST.appUrl}${file}`);
+    assert.equal(asset.status, 200, file);
+    assert.match(asset.headers.get("content-type"), type, file);
+    assert.equal(asset.headers.get("cache-control"), "public, max-age=31536000, immutable", file);
+  }
 });
 
 test("the homepage sells the packages the portal sells, at the same prices", () => {

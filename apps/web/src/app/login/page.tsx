@@ -9,18 +9,37 @@ import { StepCard } from "@/components/portal/step-flow";
 import { devFlag } from "@/lib/dev-flags";
 import { SIGN_IN_LIMITS, SIGN_IN_LINK_MINUTES, normalizeAddress } from "@/lib/email-core";
 import { appBaseUrl, emailMode, supportEmail } from "@/lib/email-sender";
+import { PACKAGES, packageForTier, priceForTier } from "@/lib/packages";
+import type { PackageChoice } from "@/lib/packages";
+import { hrefFor } from "@/lib/page-languages";
 import { sessionLimits } from "@/lib/session-core";
 import { currentSession } from "@/lib/sessions";
 import { SIGN_IN_CODES_PER_IP, SIGN_IN_CODE_LOCK_MINUTES } from "@/lib/sign-in-code-core";
 import { BTN_PRIMARY } from "@/lib/ui";
 import { LanguagePicker } from "@/components/language-picker";
-import { getT } from "@/i18n/server";
+import { getI18n, getT } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
+import { priceLabelText } from "../(portal)/run-status";
 import { DEFAULT_RETURN_PATH, returnPathFromUrl, safeReturnPath } from "./return-path";
 import { CODE_INPUT } from "./two-factor/frame";
 
 export async function generateMetadata() {
   return { title: (await getT("login"))("metaTitle") };
+}
+
+/** The page a "Start" button of the public site leads to (src/app/start/route.ts). */
+const ORDER_PAGE = "/assessments/new";
+
+/**
+ * What a visitor picked on the public site before being asked to sign in, or null when this sign-in
+ * did not start at a "Start" button. The page to return to carries it: "/assessments/new?tier=PENTEST".
+ */
+function startChoice(next: string | null): PackageChoice | null {
+  if (!next) return null;
+  const [path, query = ""] = next.split("?");
+  if (path !== ORDER_PAGE) return null;
+  const params = new URLSearchParams(query);
+  return { tier: packageForTier(params.get("tier"))?.tier ?? null, premium: params.get("premium") === "1" };
 }
 export const dynamic = "force-dynamic";
 
@@ -261,7 +280,11 @@ export default async function LoginPage({
   const codeForm = magic && typed !== null;
   const perAddress = SIGN_IN_LIMITS.perAddress;
   const t = await getT("login");
-  const tAll = await getT();
+  const { locale, t: tAll, f } = await getI18n();
+  // A visitor who pressed "Start" has not come to sign in: the page says where the test starts, and
+  // shows the package that was picked. Anyone else gets the sign-in page of the portal.
+  const start = startChoice(next);
+  const picked = start?.tier ? PACKAGES.find((entry) => entry.tier === start.tier) : undefined;
   // Only when there is no newer news: a mail that is on its way, or an error.
   const ended = sent || error ? null : await endedLine(t);
   const nextField = next ? <input type="hidden" name="next" value={next} /> : null;
@@ -390,20 +413,50 @@ export default async function LoginPage({
     </>
   );
 
-  return (
-    <main className="mx-auto grid min-h-[80vh] max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1fr_420px] lg:items-center">
-      <section>
-        <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
-          <Logo />
+  const pickedBlock = picked ? (
+    <div className="mt-6 max-w-md rounded-[2px] border border-blue-200 bg-blue-50/60 p-4" data-picked-package={picked.tier}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{tAll("packages.yours")}</p>
+        <Link className="text-xs font-medium text-blue-700 hover:underline" href={hrefFor(locale, "/#pricing")}>
+          {t("start.change")}
         </Link>
-        {/* On a phone the second screen is the card alone. */}
-        <div className={sent ? "max-lg:hidden" : undefined}>
-          <p className="mt-16 text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{t("eyebrow")}</p>
-          <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-[-0.04em] text-slate-900 sm:text-6xl">
-            {t("title")}
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-7 text-slate-600">
-            {t("intro")}
+      </div>
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="text-base font-semibold text-slate-900">
+          {tAll(`packages.${picked.tier}.name`)}
+          {start?.premium ? " Elite" : ""}
+        </p>
+        <p className="text-sm text-slate-600">
+          <span className="font-mono text-base font-medium text-slate-900">
+            {priceLabelText(tAll, f, { priceCents: priceForTier(picked.tier, start?.premium ?? false), fromPrice: picked.fromPrice })}
+          </span>{" "}
+          {tAll("home.pricing.exVat")}
+        </p>
+      </div>
+    </div>
+  ) : null;
+
+  // On a phone the order is: what this page is, the form, and only then the explanation. On a wide
+  // screen the two text blocks stand left of the card, as one column.
+  return (
+    <main className="mx-auto flex min-h-[80vh] max-w-6xl flex-col gap-y-8 px-6 py-10 lg:grid lg:grid-cols-[1fr_420px] lg:items-center lg:gap-12 lg:py-20">
+      <section className="contents lg:block">
+        <div className="order-1">
+          <Link className="flex w-fit" href="/" aria-label="hackmywebsite.ai">
+            <Logo />
+          </Link>
+          {/* On a phone the second screen is the card alone. */}
+          <div className={sent ? "max-lg:hidden" : undefined}>
+            <p className="mt-10 text-xs font-semibold uppercase tracking-[0.06em] text-blue-700 lg:mt-16">{start ? t("start.eyebrow") : t("eyebrow")}</p>
+            <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-[-0.04em] text-slate-900 sm:text-6xl" data-sign-in-title={start ? "start" : "portal"}>
+              {start ? t("start.title") : t("title")}
+            </h1>
+            {pickedBlock}
+          </div>
+        </div>
+        <div className={`order-3 ${sent ? "max-lg:hidden" : ""}`}>
+          <p className="max-w-md text-base leading-7 text-slate-600 lg:mt-6">
+            {start ? t("start.intro") : t("intro")}
           </p>
           <div className="mt-10 grid max-w-md gap-4 text-sm text-slate-600">
             {[
@@ -433,7 +486,7 @@ export default async function LoginPage({
         flow="sign-in"
         id={sent ? "code" : "address"}
         step={sent ? 2 : 1}
-        className="lg:min-h-[38rem]"
+        className="order-2 lg:min-h-[38rem]"
         top={
           <div className="flex min-h-9 items-center justify-between gap-3">
             {sent ? (
@@ -446,7 +499,7 @@ export default async function LoginPage({
                 {tAll("portal.steps.back")}
               </Link>
             ) : (
-              <h2 className="text-lg font-semibold text-slate-900">{t("signIn")}</h2>
+              <h2 className="text-lg font-semibold text-slate-900">{start ? t("start.card") : t("signIn")}</h2>
             )}
             <div className="flex items-center gap-2">
               {dev ? (

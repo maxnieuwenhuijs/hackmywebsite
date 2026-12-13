@@ -13,6 +13,7 @@ import { createTranslator } from "@/i18n/translator";
 import { guideCard, guideScreens, guideValues, hasGuideText, loadGuide, type GuideSection } from "@/lib/guide-content";
 import { GUIDES_PATH, guideByKey, guideBySlug, guidePath, plainText, type Guide } from "@/lib/guides";
 import { hrefFor, pageAlternates, pageUrl } from "@/lib/page-languages";
+import { shareImages } from "@/lib/share-image";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { guide, locale, content } = page;
   // The address of the language shown, and the addresses of the languages that have this guide.
   const alternates = pageAlternates(locale, guidePath(guide));
+  const images = shareImages(locale, (await getT("home"))("hero.title"));
   return {
     title: `${content.metaTitle} | ${SITE_NAME}`,
     description: content.metaDescription,
@@ -46,8 +48,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: guide.published,
       modifiedTime: guide.updated,
+      images,
     },
-    twitter: { card: "summary", title: content.metaTitle, description: content.metaDescription },
+    twitter: { card: "summary_large_image", title: content.metaTitle, description: content.metaDescription, images },
   };
 }
 

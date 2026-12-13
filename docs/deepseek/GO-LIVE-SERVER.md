@@ -190,7 +190,7 @@ Fill these values; leave the rest at the template defaults. Comments in the temp
 | `ALLOW_DEV_*`, `DEMO_MODE`, `RATE_LIMIT_DISABLED` | `0` |
 | `RESEND_API_KEY` | real key after the domain is verified |
 | `EMAIL_FROM` | `hackmywebsite.ai <no-reply@hackmywebsite.ai>` (must be a verified Resend sender) |
-| `SUPPORT_EMAIL` | `hello@hackmywebsite.ai` |
+| `SUPPORT_EMAIL` | `info@hackmywebsite.ai` (the one address a customer is given, the same as on the site) |
 | `RESEND_WEBHOOK_SECRET` | set after registering the webhook (see Phase 6) |
 | `CRON_SECRET` | generated secret |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | **empty** for tomorrow |

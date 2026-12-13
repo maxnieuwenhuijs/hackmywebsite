@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { LOCALE_COOKIE, isLocale, splitLocalePath, type Locale } from "@/i18n/config";
+import { LOCALE_COOKIE, isLocale, prefixLocale, splitLocalePath, type Locale } from "@/i18n/config";
 
 // Keeps the layout in the language of the page.
 //
@@ -23,7 +23,8 @@ export function LocaleSync({ shown, visitor }: { shown: Locale; visitor: Locale 
 
   useEffect(() => {
     const cookie = new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=([^;]+)`).exec(document.cookie)?.[1];
-    const expected = splitLocalePath(pathname).locale ?? (isLocale(cookie) ? cookie : visitor);
+    // prefixLocale: an address with a language in front that does not exist is shown in that language too.
+    const expected = splitLocalePath(pathname).locale ?? prefixLocale(pathname) ?? (isLocale(cookie) ? cookie : visitor);
     if (expected === shown) {
       asked.current = null;
       return;

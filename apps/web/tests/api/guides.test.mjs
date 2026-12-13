@@ -267,8 +267,9 @@ test("the homepage and the sample report have an address in every language", asy
   }
   assert.match((await page("/ar")).html, /<html lang="ar" dir="rtl"/);
   assert.match(textOf((await page("/nl")).html), /Gidsen en toepassingen\./);
-  // The brand lines of the hero stay English in every language.
-  assert.match(textOf((await page("/nl")).html), /You gotta hack yourself/);
+  // The line the site is named after stays English in every language; the headline under it is translated.
+  assert.match(textOf((await page("/nl")).html), /You gotta hack yourself before they wreck yourself\./);
+  assert.match(textOf((await page("/nl")).html), /Laat je website testen door AI-agents, voordat een hacker het doet\./);
 });
 
 test("a Dutch page links to Dutch pages", async () => {
@@ -332,9 +333,9 @@ test("a language code in front of any other page is not an address", async () =>
   for (const path of ["/nl/login", "/nl/start", "/nl/abuse", "/nl/dashboard", "/nl/admin", "/nl/pricing", "/xx/guides", "/nl/nl/guides", "/NL/guides"]) {
     assert.equal((await page(path)).status, 404, path);
   }
-  // The pages themselves are where they always were (/start sends a signed-out visitor on to sign in).
+  // The pages themselves are where they always were (/start sends a visitor on to the order page).
   for (const path of ["/login", "/abuse"]) assert.equal((await page(path)).status, 200, path);
-  assert.ok([200, 307].includes((await page("/start")).status), "/start");
+  assert.equal((await page("/start")).status, 307, "/start");
 });
 
 test("the address decides the language, before the cookie and the browser", async () => {

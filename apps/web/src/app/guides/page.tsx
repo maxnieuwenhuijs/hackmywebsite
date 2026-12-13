@@ -9,19 +9,22 @@ import { getI18n, getLocale, getT } from "@/i18n/server";
 import { guideCard, guideValues, hasGuideText } from "@/lib/guide-content";
 import { GUIDES, GUIDES_PATH, GUIDE_KINDS, guidePath } from "@/lib/guides";
 import { hrefFor, pageAlternates, pageUrl } from "@/lib/page-languages";
+import { shareImages } from "@/lib/share-image";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT("guides");
   const title = t("metaTitle");
   const description = t("metaDescription");
-  const alternates = pageAlternates(await getLocale(), GUIDES_PATH);
+  const locale = await getLocale();
+  const alternates = pageAlternates(locale, GUIDES_PATH);
+  const images = shareImages(locale, (await getT("home"))("hero.title"));
   return {
     title: `${title} | ${SITE_NAME}`,
     description,
     alternates,
-    openGraph: { title, description, url: alternates.canonical, siteName: SITE_NAME, type: "website" },
-    twitter: { card: "summary", title, description },
+    openGraph: { title, description, url: alternates.canonical, siteName: SITE_NAME, type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 

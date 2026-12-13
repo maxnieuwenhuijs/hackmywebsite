@@ -8,7 +8,7 @@ import { uniqueEmail } from "../support/factories.mjs";
 test("the homepage renders and the agent cards respond to a click", async ({ page }) => {
   const errors = trackPageErrors(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("You gotta hack yourself");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Have your website tested by AI agents");
   await page.getByRole("button", { name: "Injector" }).click();
   await expect(page.getByRole("button", { name: "Injector" })).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("region", { name: "Injector" })).toContainText("The stress tester");

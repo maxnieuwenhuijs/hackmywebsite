@@ -4,8 +4,8 @@
 // Pure and without imports on purpose: the browser loads it with the window, and the unit tests
 // load it directly (tests/unit/chat.test.mjs).
 
-/** Where a question goes that the chat cannot answer. */
-export const CONTACT_EMAIL = "hello@hackmywebsite.ai";
+/** Where a question goes that the chat cannot answer: the address of src/lib/company.ts (a unit test holds the two together). */
+export const CONTACT_EMAIL = "info@hackmywebsite.ai";
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`;
 
 /** Characters in one question. */
@@ -58,7 +58,7 @@ export type AnswerLine = { mark: string; parts: AnswerPart[] };
 
 // [label](/path), the mail address, or an address of this site. The character in front of a bare
 // path is part of the match, so "and/or" and "example.com/start" are not read as links.
-const LINKS = /\[([^\][\n]{1,80})\]\(([^()\s]{1,200})\)|(hello@hackmywebsite\.ai)|(^|[\s("'])((?:https?:\/\/(?:www\.)?hackmywebsite\.ai)?\/[a-z][a-z0-9/-]*)/gi;
+const LINKS = /\[([^\][\n]{1,80})\]\(([^()\s]{1,200})\)|(info@hackmywebsite\.ai)|(^|[\s("'])((?:https?:\/\/(?:www\.)?hackmywebsite\.ai)?\/[a-z][a-z0-9/-]*)/gi;
 
 function partsOf(line: string): AnswerPart[] {
   const parts: AnswerPart[] = [];

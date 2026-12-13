@@ -58,7 +58,7 @@ test("queueEmail sends a house-style mail at once and removes the body afterward
 
   // Footer: support address and the public abuse contact, in both parts.
   for (const part of [message.text, message.html]) {
-    assert.match(part, /hello@hackmywebsite\.ai/);
+    assert.match(part, /info@hackmywebsite\.ai/);
     assert.match(part, /abuse@/);
     assert.ok(part.includes(`${TEST.appUrl}/abuse`));
   }

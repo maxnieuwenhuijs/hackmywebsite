@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { PACKAGES } from "@/lib/packages";
+import { PACKAGES, PREMIUM_MODEL } from "@/lib/packages";
 import { formatEur } from "@/lib/pricing";
 import {
   AI_MODELS,
@@ -275,7 +275,8 @@ export default async function AdminCostsPage() {
         <div className="mt-5">
           <CostCalculator
             models={AI_MODELS}
-            defaultModelId={DEFAULT_CALC_MODEL_ID}
+            standardModelId={DEFAULT_CALC_MODEL_ID}
+            eliteModelId={PREMIUM_MODEL}
             defaultRate={configuredRate}
             packages={PACKAGES.map((entry) => ({ tier: entry.tier, name: entry.name, priceCents: entry.priceCents }))}
           />

@@ -39,10 +39,10 @@ export const AI_MODELS: AiModel[] = [
     provider: "OrcaRouter",
     inputUsdPerMillion: 5,
     outputUsdPerMillion: 10,
-    cacheReadUsdPerMillion: null,
+    cacheReadUsdPerMillion: 0.75,
     contextTokens: 1_000_000,
     sourceUrl: "https://www.orcarouter.ai/nl/models/orca/orcacyber-ultra-1.0",
-    note: "The model these prices are built on. Cache-read has no published rate; the estimate bills it at the input rate.",
+    note: "The model these prices are built on. Cache-read is $0.75 per million, as the worker's pricing.orca-ultra.json records.",
   },
   {
     id: "orca/orcacyber-flash-1.0",
@@ -67,7 +67,7 @@ export const AI_MODELS: AiModel[] = [
 ];
 
 /** The model the calculator starts on: the one the owner is evaluating. */
-export const DEFAULT_CALC_MODEL_ID = "orca/orcacyber-ultra-1.0";
+export const DEFAULT_CALC_MODEL_ID = "orca/orcacyber-flash-1.0";
 
 /** The markup range the owner wants to protect: cheaper than 10x is too thin, above 12.5x is above the current rule. */
 export const TARGET_FACTOR_MIN = 10;

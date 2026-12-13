@@ -73,7 +73,7 @@ export function appBaseUrl(): string {
 }
 
 export function supportEmail(): string {
-  return (process.env.SUPPORT_EMAIL || "hello@hackmywebsite.ai").trim();
+  return (process.env.SUPPORT_EMAIL || COMPANY.email).trim();
 }
 
 function mailFrom(): string {

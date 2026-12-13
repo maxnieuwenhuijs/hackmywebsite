@@ -15,7 +15,15 @@ const ALLOWED = [
   /^favicon\.ico$/,
   /^(icon|apple-touch-icon)[\w.-]*\.(png|svg)$/,
   /^site\.webmanifest$/,
-  /^fonts\/[\w.-]+\.woff2$/,
+  // The fonts and the round flags of the language picker, fetched by scripts/fetch-site-assets.mjs, with the
+  // licences they come under. tests/unit/site-assets.test.mjs holds the folders to what the site names.
+  /^fonts\/v\d+\/[a-z0-9-]+\.woff2$/,
+  /^fonts\/v\d+\/fonts\.css$/,
+  /^fonts\/v\d+\/LICENSE-[a-z-]+\.txt$/,
+  /^flags\/v\d+\/[a-z]{2}\.svg$/,
+  /^flags\/v\d+\/LICENSE\.txt$/,
+  // The picture of a shared link, one per language (src/lib/share-image.ts), drawn by scripts/make-share-images.mjs.
+  /^og\/[a-z]{2}\.png$/,
   // Frames of the homepage scroll film: images only, never reports or data.
   /^scroll\/journey(-mobile)?\/\d{3}\.webp$/,
   // The logo mark in the header of every mail (src/lib/email-core.ts).

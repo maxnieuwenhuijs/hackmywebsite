@@ -196,6 +196,16 @@ export function ScrollFilm({
     else run();
   }
 
+  // "Skip": straight to whatever follows the film on the page.
+  function skip() {
+    stopAuto();
+    const next = wrapRef.current?.nextElementSibling;
+    if (!(next instanceof HTMLElement)) return;
+    const to = window.scrollY + next.getBoundingClientRect().top;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.scrollTo(0, to);
+    else glide(window.scrollY, to, 700, ease);
+  }
+
   // The user's own scrolling always wins over the automatic run.
   useEffect(() => {
     if (!auto) return;
@@ -270,15 +280,21 @@ export function ScrollFilm({
             <span className="h-2 w-[3px] animate-bounce rounded-full bg-slate-400" />
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => (auto ? stopAuto() : startAuto())}
-          className="absolute bottom-6 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 rounded-[2px] border border-slate-200/80 bg-white/80 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur transition-opacity hover:bg-white"
+        {/* Play by itself, or leave the film behind. Both are there for as long as the film runs. */}
+        <div
+          className="absolute inset-x-0 bottom-6 z-10 flex flex-wrap items-center justify-center gap-2 px-4 transition-opacity"
           style={{ opacity: progress > 0.002 && progress < 0.97 ? 1 : 0, pointerEvents: progress > 0.002 && progress < 0.97 ? "auto" : "none" }}
+          data-scroll-controls
         >
-          <span className="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">{auto ? "pause" : "play_arrow"}</span>
-          {auto ? t("pause") : t("play")}
-        </button>
+          <button type="button" onClick={() => (auto ? stopAuto() : startAuto())} className="inline-flex items-center gap-2 rounded-[2px] border border-slate-200/80 bg-white/80 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur hover:bg-white">
+            <span className="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">{auto ? "pause" : "play_arrow"}</span>
+            {auto ? t("pause") : t("play")}
+          </button>
+          <button type="button" onClick={skip} className="inline-flex items-center gap-2 rounded-[2px] border border-slate-200/80 bg-white/80 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur hover:bg-white" data-skip-film>
+            {t("skip")}
+            <span className="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">keyboard_double_arrow_down</span>
+          </button>
+        </div>
         {captions.map((c, index) => {
           const ramp = Math.min(0.025, (c.to - c.from) / 3);
           const fadeIn = (progress - (c.from - ramp)) / ramp;

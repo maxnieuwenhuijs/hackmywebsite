@@ -29,7 +29,7 @@ import {
 } from "../../src/lib/email-core.ts";
 import { isLocalDeployment } from "../../src/lib/dev-flags.ts";
 
-const BRAND = { supportEmail: "hello@hackmywebsite.ai", abuseEmail: "abuse@hackmywebsite.ai", abuseUrl: "https://app.example.com/abuse" };
+const BRAND = { supportEmail: "info@hackmywebsite.ai", abuseEmail: "abuse@hackmywebsite.ai", abuseUrl: "https://app.example.com/abuse" };
 const EM_DASH = String.fromCharCode(0x2014);
 
 test("escapeHtml neutralises markup and quotes", () => {
@@ -198,7 +198,7 @@ test("the template escapes every value and puts the code first in the text part"
   assert.ok(html.indexOf("Requested by") < html.indexOf("482913"), "the first paragraph explains before the code is shown");
 
   for (const part of [html, text]) {
-    assert.ok(part.includes("hello@hackmywebsite.ai"));
+    assert.ok(part.includes("info@hackmywebsite.ai"));
     assert.ok(part.includes("abuse@hackmywebsite.ai"));
     assert.ok(part.includes("https://app.example.com/abuse"));
     assert.ok(part.includes("Evidence and report content are never sent by mail"));

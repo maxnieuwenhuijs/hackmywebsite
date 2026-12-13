@@ -17,6 +17,49 @@ import { priorContext, priorPayload } from './handoff.mjs';
 const HERE = import.meta.dirname;
 const ROOT = path.resolve(HERE, '..');
 const SCANS = path.join(HERE, 'scans');
+// An Elite run keeps the lanes on Flash and puts the gate on Ultra: each agent needs its own model
+// patch, and the cost meter needs that model's rates. Both files live in the repository.
+const PATCH_FILES = {
+  flash: path.join(HERE, 'worker', 'model-orca-flash.patch.yml'),
+  ultra: path.join(HERE, 'worker', 'model-orca-ultra.patch.yml'),
+};
+function readRates(file) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const rates = parsed && parsed.ratesPerMillion;
+    if (!rates) return null;
+    return { input: Number(rates.input) || 0, output: Number(rates.output) || 0, cacheRead: Number(rates.cacheRead) || 0 };
+  } catch {
+    return null;
+  }
+}
+const RATES = {
+  flash: readRates(path.join(HERE, 'pricing.orca-flash.json')),
+  ultra: readRates(path.join(HERE, 'pricing.orca-ultra.json')),
+};
+/** The token cost of one step for the model that agent runs. */
+function costFor(which, usage) {
+  const rates = RATES[which] || RATES.flash;
+  const u = usage || {};
+  if (!rates) return costOf(usage);
+  return (
+    ((Number(u.inputTokens) || 0) * rates.input
+      + (Number(u.outputTokens) || 0) * rates.output
+      + (Number(u.cacheReadTokens) || 0) * rates.cacheRead) / 1_000_000
+  );
+}
+/** dshLaunch() with this agent's model patch, and the previous environment restored. */
+function dshLaunchFor(which) {
+  const patch = PATCH_FILES[which];
+  const previous = process.env.DSH_EXTRA_PATCHES;
+  if (patch) process.env.DSH_EXTRA_PATCHES = patch;
+  try {
+    return dshLaunch();
+  } finally {
+    if (previous === undefined) delete process.env.DSH_EXTRA_PATCHES;
+    else process.env.DSH_EXTRA_PATCHES = previous;
+  }
+}
 const DSH_EXE = 'C:\\Users\\maxni\\AppData\\Local\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe';
 const DSH_CLI = 'C:\\Users\\maxni\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\app.asar\\dsh\\node_modules\\@deepseek-ai\\dsh-desktop-host\\lib\\cli.js';
 const DSH_HOME = path.join(ROOT, '.dsh-home');
@@ -38,6 +81,16 @@ const STALL_MS = 12 * 60 * 1000;
 // room left to re-prove the claims the other agents made. A mid-run pass may spend at most
 // a share of that reserve; the rest stays for the final pass.
 const OVERSEER_SLICE = 0.15;
+// An Elite run prices the gate's budget m times the normal slice (m = 4): the package costs
+// (0.85 + 0.15 * m) times the base price, the lanes keep exactly their normal money, and the gate
+// gets a larger share of the larger budget for the stronger model.
+const ELITE_GATE_MULTIPLIER = 4;
+function budgetSplit(premium) {
+  if (!premium) return { overseer: OVERSEER_SLICE, explore: 1 - OVERSEER_SLICE };
+  const gate = ELITE_GATE_MULTIPLIER * OVERSEER_SLICE;
+  const total = (1 - OVERSEER_SLICE) + gate;
+  return { overseer: gate / total, explore: (1 - OVERSEER_SLICE) / total };
+}
 const EXPLORE_BUDGET_FRACTION = 1 - OVERSEER_SLICE;
 const OVERSEER_MID_RUN_SHARE = 0.4;
 const OVERSEER_MIN_SLICE_USD = 0.15;
@@ -616,6 +669,8 @@ Rules for the contract:
 /** Run one agent round. Resolves with its parsed report. */
 function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0, angle = null, history = '',
   pass = null, findings = [], maxSpendUsd = null, tag = null }) {
+  // An Elite engagement burns the same tokens on Flash for the lanes and only the gate on Ultra.
+  const gateModel = state.premium && role.id === 'overseer' ? 'ultra' : 'flash';
   const agentId = tag || (retry ? `${role.id}-r${round}-retry${retry}` : `${role.id}-r${round}`);
   const agentDir = path.join(dir, 'agents', agentId);
   fs.mkdirSync(agentDir, { recursive: true });
@@ -640,7 +695,7 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
 
   let child;
   try {
-    const launch = dshLaunch();
+    const launch = state.premium ? dshLaunchFor(gateModel) : dshLaunch();
     child = spawn(launch.command, launch.args, {
       cwd: HERE, env: { ...env, ...launch.env }, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'],
     });
@@ -678,7 +733,7 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
       lastEvent = Date.now();
       if (evt.type === 'status' && evt.phase === 'step_end') {
         const usage = evt.usage || {};
-        const c = costOf(usage);
+        const c = state.premium ? costFor(gateModel, usage) : costOf(usage);
         // Token counts per engagement: the admin table shows them and the portal prices them.
         state.tokens = state.tokens || { input: 0, output: 0, cacheRead: 0 };
         state.tokens.input += Number(usage.inputTokens || 0);
@@ -994,7 +1049,7 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
   };
 }
 
-export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode = 'swarm' }) {
+export async function startSwarm({ id, url, budgetUsd, aggressive, consent, premium = false, mode = 'swarm' }) {
   const runKey = String(id);
   cancelled.delete(runKey);
   const dir = path.join(SCANS, id);
@@ -1006,7 +1061,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
   const prior = priorPayload(host, id);
   const priorHistory = priorContext(host, id);
   const state = {
-    id, url, host, budgetUsd, mode, aggressive: !!aggressive, consent: consent || null,
+    id, url, host, budgetUsd, mode, aggressive: !!aggressive, premium: !!premium, consent: consent || null,
     allowWrite: !!aggressive, status: 'running', phase: 'swarm', swarm: true,
     startedAt: Date.now(), endedAt: null, spentUsd: 0, steps: 0, rounds: 0,
     tokens: { input: 0, output: 0, cacheRead: 0 },
@@ -1041,19 +1096,20 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
   const overseerRole = ROLES.find((r) => r.id === 'overseer') || null;
   if (overseerRole && !roster.includes(overseerRole)) roster.push(overseerRole);
   const exploreRoles = roster.filter((r) => r.id !== 'overseer');
-  // Dynamic shares: the exploration 85% is split by role weight; the Overseer keeps its 15%.
+  const split = budgetSplit(!!premium);
+  // Dynamic shares: the exploration part is split by role weight; the Overseer keeps its share.
   const weightTotal = exploreRoles.reduce((sum, role) => sum + (Number(role.weight) || 0), 0) || 1;
   const exploreShares = {};
   for (const role of exploreRoles) {
-    exploreShares[role.id] = ((Number(role.weight) || 0) / weightTotal) * EXPLORE_BUDGET_FRACTION;
+    exploreShares[role.id] = ((Number(role.weight) || 0) / weightTotal) * split.explore;
   }
-  const rosterWeights = { ...exploreShares, ...(overseerRole ? { overseer: OVERSEER_SLICE } : {}) };
+  const rosterWeights = { ...exploreShares, ...(overseerRole ? { overseer: split.overseer } : {}) };
   state.rosterTier = rosterTier;
   state.roster = roster.map((r) => r.id);
   state.exploreRoster = exploreRoles.map((r) => r.id);
   state.rosterWeights = rosterWeights;
   state.activeRoles = exploreRoles.length;
-  state.overseerReserveFraction = OVERSEER_SLICE;
+  state.overseerReserveFraction = split.overseer;
   state.overseer = {
     runs: 0,
     verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0 },
@@ -1063,8 +1119,8 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, mode
   // Bigger budgets buy more parallel pressure and more total agent attempts. Exploration may
   // spend at most EXPLORE_BUDGET_FRACTION of the budget; the rest is the Overseer's gate reserve.
   const { maxConcurrent, agentCap } = capacityFor(budgetUsd);
-  const exploreCapUsd = budgetUsd * EXPLORE_BUDGET_FRACTION;
-  const overseerReserveUsd = budgetUsd * OVERSEER_SLICE;
+  const exploreCapUsd = budgetUsd * split.explore;
+  const overseerReserveUsd = budgetUsd * split.overseer;
 
   // One Overseer pass: judge the findings on the table, re-prove what it can, and enforce its
   // verdicts in findings.json. Runs outside the concurrent queue, with reserved budget.

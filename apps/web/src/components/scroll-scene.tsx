@@ -55,7 +55,7 @@ export function ScrollScene({
   const curtainRef = useRef<HTMLDivElement>(null);
   const washRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
-  const playRef = useRef<HTMLButtonElement>(null);
+  const controlsRef = useRef<HTMLDivElement>(null);
   const captionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const pinRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const captionsRef = useRef(captions);
@@ -148,10 +148,10 @@ export function ScrollScene({
         hintRef.current.style.opacity = String(o);
         hintRef.current.style.transform = `translateY(${(1 - o) * 10}px)`;
       }
-      if (playRef.current) {
+      if (controlsRef.current) {
         const on = p > 0.002 && p < 0.97;
-        playRef.current.style.opacity = on ? "1" : "0";
-        playRef.current.style.pointerEvents = on ? "auto" : "none";
+        controlsRef.current.style.opacity = on ? "1" : "0";
+        controlsRef.current.style.pointerEvents = on ? "auto" : "none";
       }
     }
 
@@ -268,8 +268,18 @@ export function ScrollScene({
     window.clearTimeout(restRef.current);
     setAuto(false);
   }
+  // "Skip": straight to whatever follows the scene on the page. The story is long, and a visitor
+  // who came for the prices or the explanation must not have to scroll through all of it.
+  function skip() {
+    stopAuto();
+    const next = wrapRef.current?.nextElementSibling;
+    if (!(next instanceof HTMLElement)) return;
+    const to = window.scrollY + next.getBoundingClientRect().top;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.scrollTo(0, to);
+    else glide(window.scrollY, to, 700, smooth);
+  }
   // When the story has played out it rests on its last frame for a moment, then moves on to
-  // whatever follows the scene on the page (the call to action), so nobody is left on an end frame.
+  // whatever follows the scene on the page, so nobody is left on an end frame.
   function moveOn() {
     restRef.current = window.setTimeout(() => {
       const next = wrapRef.current?.nextElementSibling;
@@ -346,16 +356,22 @@ export function ScrollScene({
             <span className="h-2 w-[3px] animate-bounce rounded-full bg-slate-400" />
           </span>
         </div>
-        <button
-          ref={playRef}
-          type="button"
-          onClick={() => (auto ? stopAuto() : startAuto())}
-          className="absolute bottom-6 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 rounded-[2px] border border-slate-200/80 bg-white/80 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur transition-opacity hover:bg-white"
+        {/* Play by itself, or leave the story behind. Both are there for as long as the story runs. */}
+        <div
+          ref={controlsRef}
+          className="absolute inset-x-0 bottom-6 z-10 flex flex-wrap items-center justify-center gap-2 px-4 transition-opacity"
           style={{ opacity: 0, pointerEvents: "none" }}
+          data-scroll-controls
         >
-          <span className="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">{auto ? "pause" : "play_arrow"}</span>
-          {auto ? t("pause") : t("play")}
-        </button>
+          <button type="button" onClick={() => (auto ? stopAuto() : startAuto())} className="inline-flex items-center gap-2 rounded-[2px] border border-slate-200/80 bg-white/80 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur hover:bg-white">
+            <span className="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">{auto ? "pause" : "play_arrow"}</span>
+            {auto ? t("pause") : t("play")}
+          </button>
+          <button type="button" onClick={skip} className="inline-flex items-center gap-2 rounded-[2px] border border-slate-200/80 bg-white/80 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur hover:bg-white" data-skip-film>
+            {t("skip")}
+            <span className="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">keyboard_double_arrow_down</span>
+          </button>
+        </div>
 
         {captions.map((c, index) => {
           const right = c.side === "right";

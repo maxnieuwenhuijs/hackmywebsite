@@ -117,6 +117,16 @@ export function splitLocalePath(pathname: string): { locale: Locale | null; path
   return { locale: null, path: pathname };
 }
 
+/**
+ * The language in front of an address that is not a language address: "/nl/nothing-here" and
+ * "/nl/login" give "nl". Such an address is not found, and the page that says so is shown in the
+ * language that was asked for. No page of ours starts with a language code (a unit test checks it).
+ */
+export function prefixLocale(pathname: string): Locale | null {
+  const match = /^\/([a-z]{2})(?:\/|$)/.exec(pathname);
+  return match && isLocale(match[1]) ? match[1] : null;
+}
+
 /** The address of a page in a language: "/nl/guides/x" for Dutch, "/guides/x" for English. */
 export function localePath(locale: Locale, path: string): string {
   if (locale === DEFAULT_LOCALE || !isLocalizedPath(path)) return path;

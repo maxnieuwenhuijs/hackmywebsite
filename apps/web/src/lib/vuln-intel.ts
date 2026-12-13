@@ -18,7 +18,7 @@ const HIBP_URL = "https://haveibeenpwned.com/api/v3/breaches";
 // Have I Been Pwned asks API clients to identify themselves. The feed needs no key for this call.
 const HIBP_HEADERS: Record<string, string> = {
   accept: "application/json",
-  "user-agent": "hackmywebsite.ai intel page (hello@hackmywebsite.ai)",
+  "user-agent": "hackmywebsite.ai intel page (info@hackmywebsite.ai)",
 };
 
 const REQUEST_TIMEOUT_MS = 8_000;

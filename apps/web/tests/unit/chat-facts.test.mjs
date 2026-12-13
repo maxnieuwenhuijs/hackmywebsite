@@ -31,6 +31,7 @@ const { chatFacts, packageNames } = await import("../../src/lib/chat-facts.ts");
 const { systemPrompt } = await import("../../src/lib/chat-core.ts");
 const { CONTACT_EMAIL, CHAT_PAGES, chatPage } = await import("../../src/lib/chat-shared.ts");
 const { PACKAGES, formatPrice } = await import("../../src/lib/packages.ts");
+const { COMPANY } = await import("../../src/lib/company.ts");
 const { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS, MARKUP, MIN_TOPUP_CENTS } = await import("../../src/lib/pricing.ts");
 
 const facts = chatFacts();
@@ -49,6 +50,12 @@ test("the facts cover what the window says it can answer", () => {
     assert.match(facts, subject);
   }
   assert.ok(facts.includes(CONTACT_EMAIL));
+});
+
+test("the chat names the one address the site gives a customer", () => {
+  // chat-shared.ts is read by the browser, so it writes the address out: this holds it to src/lib/company.ts.
+  assert.equal(CONTACT_EMAIL, COMPANY.email);
+  for (const other of ["hello@hackmywebsite.ai", "support@hackmywebsite.ai"]) assert.ok(!facts.includes(other), other);
 });
 
 test("the facts are whole sentences: no placeholder left open and no text that is missing", () => {
@@ -76,8 +83,9 @@ test("every page the facts and the rules name can be linked to", () => {
 
 test("every page an answer may link to exists", () => {
   const app = new URL("../../src/app/", import.meta.url);
+  // A page, or a route that sends the visitor on (/start hands the chosen package to the order page).
   for (const page of CHAT_PAGES) {
-    const found = ["", "(portal)/"].some((group) => fs.existsSync(new URL(`${group}${page.slice(1)}/page.tsx`, app)));
+    const found = ["", "(portal)/"].some((group) => ["page.tsx", "route.ts"].some((file) => fs.existsSync(new URL(`${group}${page.slice(1)}/${file}`, app))));
     assert.ok(found, page);
   }
 });
