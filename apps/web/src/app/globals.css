@@ -166,6 +166,20 @@
   font-feature-settings: normal;
 }
 
+/* The Elite choice: a thicker edge in a blue gradient, like the main buttons. A gradient edge needs
+   the fill as a background layer too: white, and light blue once the box is ticked. */
+@utility elite-edge {
+  --elite-fill: #ffffff;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--elite-fill), var(--elite-fill)) padding-box,
+    linear-gradient(to right, #2563eb, #60a5fa) border-box;
+
+  &:has(:checked) {
+    --elite-fill: #eff6ff;
+  }
+}
+
 /* A block that answers the pointer: it rises a hair and casts a soft shadow. Only where a real
    pointer hovers, and without the rise for people who asked for less motion. */
 @utility card-lift {

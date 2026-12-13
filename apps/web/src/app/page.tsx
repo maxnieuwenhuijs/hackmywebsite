@@ -25,7 +25,7 @@ import {
   SEVERITY_STYLE,
   severityCounts,
 } from "@/lib/sample-report";
-import { BTN_PRIMARY, CORNER_LABEL } from "@/lib/ui";
+import { BTN_PRIMARY } from "@/lib/ui";
 import { leaveAddressWithoutText } from "@/i18n/page";
 import { getI18n, getLocale, getT } from "@/i18n/server";
 import { guideCard, guideValues, hasGuideText } from "@/lib/guide-content";
@@ -501,15 +501,11 @@ export default async function HomePage() {
             </p>
           </Reveal>
           <Reveal delay={80}>
-            <div className="relative mt-8 max-w-2xl rounded-[2px] border border-blue-200 bg-blue-50/60 p-4">
-              <span className={CORNER_LABEL} data-elite-badge>
-                <Icon name="network_intelligence" size={13} className="opacity-90" />
-                Elite
-              </span>
+            <div className="elite-edge mt-8 max-w-2xl rounded-[2px] p-4" data-elite-box>
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
                 <input id="pricing-elite" type="checkbox" className="elite-check mt-0.5" />
                 <span>
-                  <span className="block pe-24 font-semibold text-slate-900">{tp.t("elite.title")}</span>
+                  <span className="block font-semibold text-slate-900">{tp.t("elite.title")}</span>
                   <span className="mt-1 block text-xs leading-5 text-slate-600">{tp.t("elite.note")}</span>
                 </span>
               </label>
