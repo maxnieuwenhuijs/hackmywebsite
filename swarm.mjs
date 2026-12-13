@@ -626,6 +626,16 @@ function readVerdictLines(file) {
   return [...byId.values()];
 }
 
+/** The summary/penalties/thoughts block the gate stored through verdict.mjs --meta. */
+function readOverseerMeta(file) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 function overseerPrompt(role, ctx) {
   const pass = ctx.pass === 'mid-run' ? 'MID-RUN AUDIT' : 'FINAL GATE';
   const findings = Array.isArray(ctx.findings) ? ctx.findings : [];
@@ -688,11 +698,16 @@ One line per finding: <findingId>|<PROVEN|PARTIAL|REJECTED>|<why>|<reproduced>
 - It appends, so run it as often as you need; every finding gets exactly one line in the end.
 - A finding without a line is unaudited and is deleted from the report.
 
-Then end your message with ONE small fenced json block (it holds no verdicts):
+Then record the summary with the same tool. It validates the JSON and stores it, so a broken
+block is refused at once and you can fix it:
+  node ${VERDICT_TOOL} --meta <<'EOF'
 {"overseer":{"penalties":[{"agent":"authz-r2","reason":"...","terminate":true}],
 "summary":"one paragraph the owner could read"},
 "thoughts":["short human thought","second thought"],
 "tested":["METHOD /path - status - what it proved"]}
+EOF
+If it prints "invalid JSON", correct the block and run it again. End your message with one short
+sentence; the JSON lives in the file, not in the message.
 
 Rules for the contract:
 - One line for EVERY finding listed above. Leaving one out deletes it from the report: that is
@@ -1174,19 +1189,30 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     const sliceUsd = Math.max(OVERSEER_MIN_SLICE_USD, Math.min(wantedUsd, remainingUsd || wantedUsd));
     state.phase = `overseer-${passLabel}`;
     save(dir, state);
-    // Every verdict the gate records lands in this file; the message only carries the summary.
+    // Every verdict and the summary land in these files; the message only carries a sentence.
     const verdictFile = path.join(dir, `overseer-verdicts-${passLabel}.jsonl`);
+    const metaFile = path.join(dir, `overseer-meta-${passLabel}.json`);
     try { fs.rmSync(verdictFile, { force: true }); } catch {}
+    try { fs.rmSync(metaFile, { force: true }); } catch {}
     const { rec, report } = await runAgent({
       id, dir, state, role: overseerRole, round: state.rounds || 1, sliceUsd,
-      env: { ...env, HMW_VERDICTS: verdictFile }, emit,
+      env: { ...env, HMW_VERDICTS: verdictFile, HMW_OVERSEER_META: metaFile }, emit,
       retry: 0, angle: null, history: priorHistory,
       pass: passLabel, findings: current, tag: `overseer-${passLabel}`,
     });
     const verdictLines = readVerdictLines(verdictFile);
-    // The file is the authority; the parsed message is the fallback for a gate that ignored it.
-    const effectiveReport = verdictLines.length
-      ? { ...(report || {}), overseer: { ...((report && report.overseer) || {}), verdicts: verdictLines } }
+    const meta = readOverseerMeta(metaFile);
+    // The files are the authority; the parsed message is the fallback for a gate that ignored them.
+    const effectiveReport = (verdictLines.length || meta)
+      ? {
+        ...(report || {}),
+        ...(meta || {}),
+        overseer: {
+          ...((report && report.overseer) || {}),
+          ...((meta && meta.overseer) || {}),
+          ...(verdictLines.length ? { verdicts: verdictLines } : {}),
+        },
+      }
       : report;
     const gateError = verdictLines.length
       ? null
