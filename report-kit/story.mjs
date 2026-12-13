@@ -407,12 +407,16 @@ function sceneGood(facts, scene, { copy }) {
   const shown = facts.good.items.slice(0, RULES.goodShown);
   const rest = facts.good.items.length - shown.length;
   const arrows = Math.min(facts.good.value, RULES.arrows);
-  const angles = [-156, -24, 148, 32, -92, 96];
+  // Where an attack comes from, in degrees (0 is from the right, -90 from above). Never through the text:
+  // under the shield on an upright screen (narrow), to the right of it on a wide one.
+  const narrow = [-152, -34, -104, 3, -177, -70];
+  const wide = [-158, 148, -98, 102, 176, -128];
   const span = 0.4 / arrows;
   const shots = Array.from({ length: arrows }, (_, i) => {
     const from = 0.1 + i * span;
     const to = from + Math.max(span, 0.12);
-    return `<i style="--ang:${angles[i]}deg;${win(from, to)}"></i><b style="--ang:${angles[i]}deg;${win(to - 0.01, to + 0.1)}"></b>`;
+    const side = `--ang-n:${narrow[i]}deg;--ang-w:${wide[i]}deg`;
+    return `<i style="${side};${win(from, to)}"></i><b style="${side};${win(to - 0.01, to + 0.1)}"></b>`;
   }).join('');
   return `    <div class="story__scene" data-scene="good" data-variant="${scene.variant}" style="--s0:${scene.s0};--sk:${scene.gain}">
       <div class="story__guard" aria-hidden="true" data-in="none" style="${win(0.02, 0.2)}">${shieldSvg('check')}${shots}</div>

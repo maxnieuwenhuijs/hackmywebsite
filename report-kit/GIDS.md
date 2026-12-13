@@ -44,8 +44,8 @@ Elk rapport opent met een paar schermen die meebewegen met het scrollen: welke s
 
 - **De intro zegt niets nieuws.** Elk getal, elke titel en elk label komt uit het rapport eronder, in de taal van dat rapport. Klopt het rapport niet met zichzelf (het cijfer zegt 12, de lijst heeft er 11), dan komt er geen intro.
 - **Schrijf hem niet zelf.** Het blok tussen `<!-- story:start -->` en `<!-- story:end -->` wordt gemaakt door `story.mjs`. `report_kit_build.mjs` en `bundle.mjs` doen dat vanzelf. Met de hand kan ook: `node report-kit/story.mjs rapport.src.html`.
-- **De stijl van de homepage.** Wit en lichtgrijs, titels in de schreefletter van de site, dunne lijnen, rechte hoeken en één blauw. De ernst kleurt alleen iets kleins: een blokje, een stip of het teken in het schild.
-- **Rustig.** Geen grote gekleurde vlakken, geen kleurverloop en geen zware schaduw. Een getal is gewone tekst in inkt: er ligt niets overheen, dus er wordt nooit een cijfer afgesneden.
+- **De stijl van de homepage.** Wit met een lichte blauwe tint, titels in de schreefletter van de site, dunne lijnen en rechte hoeken. Het blauw van het logo tekent het schild, de grote getallen en de kleine kopjes. De ernst kleurt alleen iets kleins: een blokje, een stip of het teken in het schild.
+- **Rustig.** Geen grote gekleurde vlakken en geen zware schaduw. Een getal is gewone tekst in één kleur: er ligt niets overheen, dus er wordt nooit een cijfer afgesneden.
 - **Niet overdrijven** geldt hier ook: geen eigen woorden, geen alarm dat het rapport niet zegt.
 
 ### Welke scène en welke animatie wanneer
@@ -59,7 +59,7 @@ De regels staan op één plek: `RULES` bovenin `story.mjs`. Verander daar een ge
 | Het oordeel | altijd | Zie de tabel hieronder |
 | De aanvalsketen | alleen met een bewezen keten | Hoogstens 4 stappen, de rest als "en nog N" |
 | Belangrijkste eerst | vanaf 1 punt | 1, 2 of 3 kaarten: de eerste punten van het rapport |
-| Wat goed ging | alleen als er aanvallen zijn afgeslagen | Hoogstens 3 bij naam, hoogstens 6 pijlen die op het schild stuiten |
+| Wat goed ging | alleen als er aanvallen zijn afgeslagen | Hoogstens 3 bij naam, hoogstens 6 pijlen die op het schild stuiten. Een pijl komt nooit door de tekst: van boven en opzij als de tekst onder het schild staat, van links als hij ernaast staat |
 | Het stappenplan | alleen als er klussen zijn | Drie fasen met het aantal klussen, en de eerste klus |
 | Naar het rapport | altijd | Het rapport schuift over de intro |
 

@@ -257,6 +257,39 @@ test("the intro wears the look of the homepage: its display face for titles, squ
   assert.match(fs.readFileSync(path.join(KIT, "voorbeeld.html"), "utf8"), /family=Fraunces:wght@400;500;600&amp;/, "the page loads the weights the titles use");
 });
 
+test("the intro is drawn in the blue of the logo: the shield, the big number and the small labels", () => {
+  const story = css.slice(css.indexOf("/* 8. story: the scroll intro"));
+  const rule = (selector) => {
+    const from = story.indexOf(`\n${selector} {`);
+    assert.ok(from >= 0, selector);
+    return story.slice(from, story.indexOf("}", from));
+  };
+  assert.match(rule(".story"), /--st-accent: var\(--logo-blue\);/);
+  for (const selector of [".story__num", ".story__eyebrow"]) assert.match(rule(selector), /color: var\(--st-accent\)/, `${selector} is blue`);
+  assert.match(rule(".story__shield, .story__guard"), /color: rgb\(var\(--blue\)\)/, "the shield is drawn in blue");
+  assert.match(rule(".story__stage"), /background: radial-gradient\([^;]*#FFFFFF 0%[^;]*#E6EEFF 100%\);/, "the stage is white, with the blue in its edges");
+  // the tone of the verdict stays on the mark in the shield: the shield itself never turns red
+  assert.match(rule(".story__mark"), /stroke: rgb\(var\(--tone\)\)/);
+  assert.doesNotMatch(rule(".story__shield, .story__guard"), /--tone/);
+});
+
+test("an attack never flies through the text: not from below on an upright screen, not from the right on a wide one", () => {
+  const story = renderStory(facts({ sevs: ["laag"], good: 9, tasks: [1, 0, 0] }));
+  const shots = [...story.matchAll(/<i style="--ang-n:(-?\d+)deg;--ang-w:(-?\d+)deg;/g)].map((match) => [Number(match[1]), Number(match[2])]);
+  assert.equal(shots.length, RULES.arrows, "as many attacks as the rules allow");
+  // an angle is where the attack comes from: 0 is from the right, 90 from below, -90 from above
+  const rad = (deg) => (deg * Math.PI) / 180;
+  for (const [narrow, wide] of shots) {
+    assert.ok(Math.sin(rad(narrow)) < 0.1, `${narrow} degrees does not come from below, where the text is on an upright screen`);
+    assert.ok(Math.cos(rad(wide)) < 0.1, `${wide} degrees does not come from the right, where the text is on a wide screen`);
+  }
+  assert.equal(new Set(shots.map(([narrow]) => narrow)).size, shots.length, "each from its own side");
+  assert.equal(new Set(shots.map(([, wide]) => wide)).size, shots.length);
+  const guard = css.slice(css.indexOf("/* 8. story: the scroll intro"));
+  assert.match(guard, /\.story__guard b \{ --ang: var\(--ang-n\);/, "upright is the rule");
+  assert.match(guard, /\.story__guard i, \.story__guard b \{ --ang: var\(--ang-w\); \}/, "wide is the exception");
+});
+
 test("the still summary is the same for a browser without scroll timelines and for a reader who wants less motion", () => {
   const block = (opening) => {
     const from = css.lastIndexOf(opening);

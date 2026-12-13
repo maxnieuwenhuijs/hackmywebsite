@@ -1095,10 +1095,11 @@ details[open] > p { animation: rise .3s var(--ease); }
      stacked as a still summary.
    While the last scene shows, the report itself slides up over the stage.
 
-   The look is the homepage's: white and soft grey, ink, serif titles, thin lines, square
-   corners and one blue. A severity only colours small things (a square, a dot, the mark in
-   the shield), never the stage. Numbers are plain ink text: nothing is laid over them and
-   nothing clips them. */
+   The look is the homepage's: white with a tint of the logo's blue, serif titles, thin lines
+   and square corners. That one blue draws the lines of the drawings, the big numbers and the
+   small labels. A severity only colours small things (a square, a dot, the mark in the
+   shield), never the stage. Numbers are plain text in one colour: nothing is laid over them
+   and nothing clips them. */
 @property --sp { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --sq { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --t { syntax: "<number>"; inherits: true; initial-value: 0; }
@@ -1109,9 +1110,9 @@ details[open] > p { animation: rise .3s var(--ease); }
 @keyframes story-ring { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes story-sweep { to { transform: rotate(360deg); } }
 @keyframes story-blip {
-  0% { opacity: 1; box-shadow: 0 0 0 0 rgba(59, 130, 246, .35); }
-  30% { opacity: .9; box-shadow: 0 0 0 9px rgba(59, 130, 246, 0); }
-  70%, 100% { opacity: .3; box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+  0% { opacity: 1; box-shadow: 0 0 0 0 rgba(21, 93, 252, .35); }
+  30% { opacity: .9; box-shadow: 0 0 0 9px rgba(21, 93, 252, 0); }
+  70%, 100% { opacity: .35; box-shadow: 0 0 0 0 rgba(21, 93, 252, 0); }
 }
 /* the name of the site is wiped in from the left, the way a line is written */
 @keyframes story-wipe {
@@ -1130,6 +1131,9 @@ details[open] > p { animation: rise .3s var(--ease); }
   --st-text: #475569;
   --blue: 21, 93, 252;
   --tone: 21, 93, 252;
+  /* a thin line and a soft surface with the blue in them */
+  --st-line: #D3E2FC;
+  --st-fill: #EEF4FF;
   --pad-x: clamp(20px, 5vw, 64px);
   position: relative;
   height: calc(var(--len, 6) * 100vh);
@@ -1175,12 +1179,12 @@ details[open] > p { animation: rise .3s var(--ease); }
   overflow: hidden;
   overflow: clip;
   isolation: isolate;
-  background: radial-gradient(120% 85% at 50% 40%, #FFFFFF 0%, #FFFFFF 30%, #F8FAFC 68%, #F1F5F9 100%);
+  background: radial-gradient(120% 85% at 50% 40%, #FFFFFF 0%, #FFFFFF 24%, #F3F7FF 60%, #E6EEFF 100%);
 }
 
 /* fixed parts of the stage */
 .story__segs { position: absolute; z-index: 3; top: 10px; left: var(--pad-x); right: var(--pad-x); display: flex; gap: 4px; }
-.story__segs i { flex: var(--w, 1) 1 0; height: 2px; overflow: hidden; border-radius: 1px; background: rgba(15, 23, 42, .08); }
+.story__segs i { flex: var(--w, 1) 1 0; height: 2px; overflow: hidden; border-radius: 1px; background: rgba(var(--blue), .14); }
 .story__segs i::after {
   content: "";
   display: block;
@@ -1208,7 +1212,7 @@ details[open] > p { animation: rise .3s var(--ease); }
   align-items: center;
   gap: 8px;
   padding: 7px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--st-line);
   border-radius: var(--r-sm);
   background: rgba(255, 255, 255, .8);
   color: var(--ink-2);
@@ -1219,7 +1223,7 @@ details[open] > p { animation: rise .3s var(--ease); }
   backdrop-filter: blur(8px);
   transition: background-color .15s, border-color .15s;
 }
-.story__skip:hover { border-color: var(--line-strong); background: #FFFFFF; }
+.story__skip:hover { border-color: rgba(var(--blue), .5); background: #FFFFFF; color: var(--st-accent); }
 .story__icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .story__hint {
   position: absolute;
@@ -1238,8 +1242,8 @@ details[open] > p { animation: rise .3s var(--ease); }
   pointer-events: none;
 }
 /* the outline of a mouse with its wheel, as under the film on the homepage */
-.story__mouse { display: flex; justify-content: center; flex: none; width: 22px; height: 34px; padding-top: 7px; border: 1px solid var(--line-strong); border-radius: 11px; }
-.story__mouse i { width: 3px; height: 7px; border-radius: 2px; background: var(--faint); animation: story-nudge 1.6s ease-in-out infinite; }
+.story__mouse { display: flex; justify-content: center; flex: none; width: 22px; height: 34px; padding-top: 7px; border: 1px solid rgba(var(--blue), .45); border-radius: 11px; }
+.story__mouse i { width: 3px; height: 7px; border-radius: 2px; background: var(--st-accent); animation: story-nudge 1.6s ease-in-out infinite; }
 
 /* a scene: comes in over its first tenth, leaves over its last */
 .story__scene {
@@ -1284,19 +1288,19 @@ details[open] > p { animation: rise .3s var(--ease); }
 
 /* text: titles in the display serif, everything else in the report's own sans */
 .story__copy { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.6vmin, 14px); max-width: 100%; }
-.story__eyebrow { font: 600 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.story__eyebrow { font: 600 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--st-accent); }
 .story__eyebrow i { font-style: normal; }
 .story__title { max-width: 22ch; font: 600 clamp(25px, 4.6vmin, 42px)/1.16 var(--font-display); letter-spacing: -.022em; text-wrap: balance; }
 .story__title--sm { max-width: 30ch; font-size: clamp(21px, 3.4vmin, 30px); line-height: 1.22; }
 .story__lede { max-width: 46ch; font: 400 clamp(15px, 2.1vmin, 17px)/1.65 var(--font); color: var(--st-text); text-wrap: pretty; }
 .story__label { font: 500 clamp(15px, 2.2vmin, 18px)/1.4 var(--font); color: var(--st-text); }
 .story__more, .story__note { font: 400 13px/20px var(--font); color: var(--muted); }
-/* a number: ink, in the sans, with a line of its own height so no digit is ever cut */
+/* a number: the blue of the logo, in the sans, with a line of its own height so no digit is ever cut */
 .story__num {
   font: 600 clamp(48px, 10vmin, 80px)/1.1 var(--font);
   letter-spacing: -.035em;
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
+  color: var(--st-accent);
 }
 .story__num--sm { font-size: clamp(40px, 7.4vmin, 60px); }
 
@@ -1312,7 +1316,7 @@ details[open] > p { animation: rise .3s var(--ease); }
   opacity: calc(1 - var(--sq) * .7);
   transform: scale(calc(1 + var(--sq) * .3));
 }
-.story__radar span { position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 50%; animation: story-ring 1.2s var(--ease) both; }
+.story__radar span { position: absolute; inset: 0; border: 1px solid rgba(var(--blue), .16); border-radius: 50%; animation: story-ring 1.2s var(--ease) both; }
 .story__radar span:nth-child(2) { inset: 17%; animation-delay: .12s; }
 .story__radar span:nth-child(3) { inset: 34%; animation-delay: .24s; }
 .story__radar i {
@@ -1320,7 +1324,7 @@ details[open] > p { animation: rise .3s var(--ease); }
   inset: 0;
   border-radius: 50%;
   /* a soft beam: it fades on both sides, so no hard edge turns around */
-  background: conic-gradient(from 0deg, rgba(var(--blue), 0) 0deg, rgba(var(--blue), 0) 270deg, rgba(var(--blue), .06) 338deg, rgba(var(--blue), 0) 360deg);
+  background: conic-gradient(from 0deg, rgba(var(--blue), 0) 0deg, rgba(var(--blue), 0) 270deg, rgba(var(--blue), .1) 338deg, rgba(var(--blue), 0) 360deg);
   animation: story-sweep 9s linear infinite;
 }
 .story__radar b {
@@ -1331,7 +1335,7 @@ details[open] > p { animation: rise .3s var(--ease); }
   height: 6px;
   margin: -3px 0 0 -3px;
   border-radius: 50%;
-  background: #3B82F6;
+  background: rgb(var(--blue));
   opacity: 0;
   animation: story-blip 9s linear calc(var(--d) * 9s) infinite;
 }
@@ -1392,8 +1396,17 @@ details[open] > p { animation: rise .3s var(--ease); }
 .story__legend li::before { content: ""; width: 8px; height: 8px; border-radius: var(--r-sm); background: var(--c); }
 .story__legend b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* scene: the verdict, and the shield of what went well. Line drawings in ink */
-.story__shield, .story__guard { position: relative; flex: none; width: var(--size); height: var(--size); color: var(--ink); }
+/* scene: the verdict, and the shield of what went well. Line drawings in the blue of the logo */
+.story__shield, .story__guard { position: relative; flex: none; width: var(--size); height: var(--size); color: rgb(var(--blue)); }
+/* a soft light behind the shield */
+.story__shield::before, .story__guard::before {
+  content: "";
+  position: absolute;
+  inset: -36%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--blue), .12) 0%, rgba(var(--blue), .05) 44%, rgba(var(--blue), 0) 70%);
+  opacity: var(--te);
+}
 .story__shield { --size: clamp(100px, 25vmin, 164px); }
 .story__guard { --size: clamp(96px, 23vmin, 156px); --tone: 5, 150, 105; }
 .story__shield svg, .story__guard svg {
@@ -1405,9 +1418,9 @@ details[open] > p { animation: rise .3s var(--ease); }
   stroke-width: .5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 14px 22px rgba(15, 23, 42, .08));
+  filter: drop-shadow(0 14px 22px rgba(var(--blue), .16));
 }
-.story__shield-fill { fill: #FFFFFF; fill-opacity: var(--te); stroke: none; }
+.story__shield-fill { fill: var(--st-fill); fill-opacity: var(--te); stroke: none; }
 /* the dash is a little longer than the outline, so the two ends of the line always meet */
 .story__shield-line { stroke-dasharray: 1.03px 1px; stroke-dashoffset: calc((1 - var(--te)) * 1.03px); }
 .story__mark {
@@ -1423,7 +1436,7 @@ details[open] > p { animation: rise .3s var(--ease); }
 .story__ring {
   position: absolute;
   inset: 12%;
-  border: 1px solid rgba(var(--blue), .35);
+  border: 1px solid rgba(var(--blue), .5);
   border-radius: 50%;
   opacity: 0;
   animation: story-pulse 3.6s cubic-bezier(.2, .6, .35, 1) calc(var(--j) * 1.2s) infinite;
@@ -1433,7 +1446,7 @@ details[open] > p { animation: rise .3s var(--ease); }
   position: absolute;
   inset: -55%;
   border-radius: 50%;
-  background: repeating-conic-gradient(from 0deg, rgba(var(--blue), .07) 0deg 5deg, rgba(var(--blue), 0) 5deg 24deg);
+  background: repeating-conic-gradient(from 0deg, rgba(var(--blue), .11) 0deg 5deg, rgba(var(--blue), 0) 5deg 24deg);
   -webkit-mask-image: radial-gradient(circle, transparent 26%, #000 34%, transparent 68%);
   mask-image: radial-gradient(circle, transparent 26%, #000 34%, transparent 68%);
   opacity: var(--te);
@@ -1446,7 +1459,7 @@ details[open] > p { animation: rise .3s var(--ease); }
   gap: 8px;
   margin-top: 6px;
   padding: 5px 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--st-line);
   border-radius: var(--r-sm);
   background: var(--surface);
   font: 500 13px/20px var(--font);
@@ -1463,14 +1476,14 @@ details[open] > p { animation: rise .3s var(--ease); }
   align-items: center;
   gap: 14px;
   padding: 12px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--st-line);
   border-radius: var(--r-sm);
   background: var(--surface);
 }
-.story__chain li + li::before { content: ""; position: absolute; left: 29px; top: -9px; width: 1px; height: 9px; background: var(--line-strong); }
-.story__node { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); color: var(--ink); font: 600 12px/1 var(--font); font-variant-numeric: tabular-nums; }
+.story__chain li + li::before { content: ""; position: absolute; left: 29px; top: -9px; width: 1px; height: 9px; background: rgba(var(--blue), .45); }
+.story__node { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid rgba(var(--blue), .5); border-radius: 50%; background: var(--surface); color: var(--st-accent); font: 600 12px/1 var(--font); font-variant-numeric: tabular-nums; }
 .story__step { display: grid; min-width: 0; }
-.story__step em { font: 600 11px/16px var(--font); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.story__step em { font: 600 11px/16px var(--font); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--st-accent); }
 .story__step b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font: 600 15px/22px var(--font); }
 
 /* scene: the most important findings, on the homepage's cards */
@@ -1482,32 +1495,33 @@ details[open] > p { animation: rise .3s var(--ease); }
   align-items: start;
   gap: 4px 12px;
   padding: 16px 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--st-line);
   border-radius: var(--r-sm);
   background: var(--surface);
-  box-shadow: 0 20px 40px -34px rgba(15, 23, 42, .4);
+  box-shadow: 0 20px 40px -32px rgba(var(--blue), .55);
   text-align: left;
 }
-.story__card-num { grid-row: 1 / span 3; font: 500 12px/24px var(--font); letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--faint); }
+.story__card-num { grid-row: 1 / span 3; font: 500 12px/24px var(--font); letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--st-accent); }
 .story__card-title { font: 600 clamp(15px, 2.1vmin, 18px)/1.35 var(--font); letter-spacing: -.01em; color: var(--ink); }
 .story__card-where { overflow: hidden; font: 400 12px/18px var(--mono); color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
 .story__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font: 500 12px/16px var(--font); }
-.story__sev { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2); }
+.story__sev { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--st-line); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2); }
 .story__sev::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
 .story__status { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
 .story__status .story__icon { width: 13px; height: 13px; }
 
-/* scene: what went well. Attacks fly in and stop at the shield */
+/* scene: what went well. Attacks fly in and stop at the shield. They come from where no text is:
+   from above and the sides when the text is under the shield, from the left when it is beside it */
 .story__guard i,
-.story__guard b { --t: clamp(0, calc((var(--sq) - var(--a)) * var(--g)), 1); position: absolute; left: 50%; top: 50%; }
+.story__guard b { --ang: var(--ang-n); --t: clamp(0, calc((var(--sq) - var(--a)) * var(--g)), 1); position: absolute; left: 50%; top: 50%; }
 .story__guard i {
   width: calc(var(--size) * .4);
   height: 2px;
   margin-top: -1px;
   border-radius: 1px;
-  background: linear-gradient(90deg, #94A3B8, rgba(148, 163, 184, 0));
+  background: linear-gradient(90deg, rgba(var(--blue), .75), rgba(var(--blue), 0));
   transform-origin: 0 50%;
-  transform: rotate(var(--ang)) translateX(calc(var(--size) * (.5 + (1 - var(--t)) * 1.4)));
+  transform: rotate(var(--ang)) translateX(calc(var(--size) * (.56 + (1 - var(--t)) * 1.1)));
   opacity: calc(min(1, var(--t) * 6) * min(1, calc((1 - var(--t)) * 14)));
 }
 .story__guard b {
@@ -1531,22 +1545,22 @@ details[open] > p { animation: rise .3s var(--ease); }
   align-items: center;
   gap: 10px 12px;
   padding: 14px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--st-line);
   border-radius: var(--r-sm);
   background: var(--surface);
 }
-.story__phase-num { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--muted); font: 600 12px/1 var(--font); font-variant-numeric: tabular-nums; }
+.story__phase-num { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid rgba(var(--blue), .5); border-radius: var(--r-sm); color: var(--st-accent); font: 600 12px/1 var(--font); font-variant-numeric: tabular-nums; }
 .story__phases li > b { font: 600 clamp(15px, 2.2vmin, 17px)/1.3 var(--font); letter-spacing: -.01em; }
 .story__phase-count { display: inline-flex; align-items: baseline; gap: 6px; }
 .story__phase-count strong { font: 600 20px/28px var(--font); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
 .story__phase-count em { font: 400 13px/20px var(--font); font-style: normal; color: var(--muted); }
-.story__phase-bar { grid-column: 1 / -1; height: 2px; overflow: hidden; border-radius: 1px; background: var(--line); }
-.story__phase-bar i { display: block; height: 100%; background: var(--line-hover); transform-origin: 0 50%; transform: scaleX(calc(var(--v) * var(--te))); }
-/* where you start is the one thing in blue */
+.story__phase-bar { grid-column: 1 / -1; height: 2px; overflow: hidden; border-radius: 1px; background: rgba(var(--blue), .14); }
+.story__phase-bar i { display: block; height: 100%; background: rgba(var(--blue), .5); transform-origin: 0 50%; transform: scaleX(calc(var(--v) * var(--te))); }
+/* where you start is the one thing in full blue */
 .story__phases li:first-child .story__phase-num { border-color: var(--st-accent); background: var(--st-accent); color: #FFFFFF; }
 .story__phases li:first-child .story__phase-bar i { background: var(--st-accent); }
 .story__first { display: grid; gap: 6px; }
-.story__first span { font: 600 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.story__first span { font: 600 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--st-accent); }
 .story__first b { font: 600 clamp(20px, 3.2vmin, 28px)/1.25 var(--font-display); letter-spacing: -.02em; }
 
 /* wide screens: picture and text side by side, cards and phases in a row */
@@ -1555,6 +1569,7 @@ details[open] > p { animation: rise .3s var(--ease); }
   [data-scene="verdict"] .story__copy, [data-scene="good"] .story__copy { align-items: flex-start; }
   .story__shield { --size: clamp(140px, 26vmin, 200px); }
   .story__guard { --size: clamp(132px, 24vmin, 188px); }
+  .story__guard i, .story__guard b { --ang: var(--ang-w); }
 }
 @media (min-width: 900px) {
   .story__cards[data-n="3"], .story__phases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
