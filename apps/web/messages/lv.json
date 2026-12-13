@@ -1726,6 +1726,7 @@
     },
     "elite": {
       "title": "Izmēģiniet mūsu jaunākos Elite aģentus",
+      "badge": "Premium",
       "note": "Tie strādā pamatīgāk un katram uzdevumam izmanto vairāk tokenu, tāpēc cena ir augstāka."
     }
   },

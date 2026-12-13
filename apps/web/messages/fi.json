@@ -1726,6 +1726,7 @@
     },
     "elite": {
       "title": "Kokeile uusimpia Elite-agenttejamme",
+      "badge": "Premium",
       "note": "Ne työskentelevät perusteellisemmin ja käyttävät enemmän tokeneita tehtävää kohden, joten hinta on korkeampi."
     }
   },

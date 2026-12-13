@@ -1726,6 +1726,7 @@
     },
     "elite": {
       "title": "Vyzkoušejte naše nejnovější agenty Elite",
+      "badge": "Prémium",
       "note": "Pracují důkladněji a na každý úkol spotřebují víc tokenů, proto je cena vyšší."
     }
   },

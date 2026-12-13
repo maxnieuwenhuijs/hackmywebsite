@@ -1726,6 +1726,7 @@
     },
     "elite": {
       "title": "Testen Sie unsere neuesten Elite-Agenten",
+      "badge": "Premium",
       "note": "Diese Agenten arbeiten gründlicher und verbrauchen pro Aufgabe mehr Tokens, deshalb ist der Preis höher."
     }
   },

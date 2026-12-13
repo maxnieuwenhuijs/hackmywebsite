@@ -1726,6 +1726,7 @@
     },
     "elite": {
       "title": "Próbálja ki legújabb Elite ügynökeinket",
+      "badge": "Prémium",
       "note": "Alaposabban dolgoznak, és feladatonként több tokent használnak, ezért az ár magasabb."
     }
   },

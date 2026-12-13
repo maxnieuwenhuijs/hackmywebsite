@@ -268,7 +268,13 @@ export default async function NewAssessmentPage({
       <label className={`mt-3 flex cursor-pointer items-start gap-4 p-4 ${CHOICE}`} data-elite>
         <input name="premium" type="checkbox" value="on" defaultChecked={premium} className={`elite-check ${CHOICE_INPUT}`} />
         <span className="min-w-0">
-          <span className="block text-sm font-semibold text-slate-900">{tAll("packages.elite.title")}</span>
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-sm font-semibold text-slate-900">{tAll("packages.elite.title")}</span>
+            <span className="inline-flex items-center gap-1 rounded-[2px] bg-blue-700 px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-4 tracking-[0.08em] text-white" data-elite-badge>
+              <Icon name="workspace_premium" size={13} />
+              {tAll("packages.elite.badge")}
+            </span>
+          </span>
           <span className="mt-0.5 block text-xs leading-5 text-slate-600">{tAll("packages.elite.note")}</span>
         </span>
       </label>

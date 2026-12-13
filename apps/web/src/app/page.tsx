@@ -441,7 +441,13 @@ export default async function HomePage() {
               <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
                 <input id="pricing-elite" type="checkbox" className="elite-check mt-0.5" />
                 <span>
-                  <span className="font-semibold text-slate-900">{tp.t("elite.title")}</span>
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-semibold text-slate-900">{tp.t("elite.title")}</span>
+                    <span className="inline-flex items-center gap-1 rounded-[2px] bg-blue-700 px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-4 tracking-[0.08em] text-white" data-elite-badge>
+                      <Icon name="workspace_premium" size={13} />
+                      {tp.t("elite.badge")}
+                    </span>
+                  </span>
                   <span className="mt-1 block text-xs leading-5 text-slate-600">{tp.t("elite.note")}</span>
                 </span>
               </label>

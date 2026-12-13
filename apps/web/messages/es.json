@@ -1726,6 +1726,7 @@
     },
     "elite": {
       "title": "Prueba nuestros agentes Elite más recientes",
+      "badge": "Premium",
       "note": "Trabajan más a fondo y usan más tokens por tarea, por eso el precio es más alto."
     }
   },
