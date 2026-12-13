@@ -518,7 +518,8 @@ check('the five new specialists show their distinct lanes in prompt form',
 // ---------- startSwarm source wiring (the gate must survive the scaling) ----------
 const swarmSource = fs.readFileSync(path.join(HERE, 'swarm.mjs'), 'utf8');
 const wiringChecks = {
-  'roster selection via selectRoster': swarmSource.includes('const baseRoleIds = selectRoster({ mode, aggressive: !!aggressive, budgetUsd });'),
+  'roster selection via selectRoster': swarmSource.includes('selectRoster({ mode, aggressive: !!aggressive, budgetUsd, rival: rivalTeam })')
+    && swarmSource.includes('const baseRoleIds = selectRoster('),
   'dynamic slice from the role share': swarmSource.includes('const share = exploreShares[job.role.id] || 0;')
     && swarmSource.includes('Math.max(0.15, budgetUsd * share)')
     && swarmSource.includes('Math.max(0.12, budgetUsd * share * RETRY_SLICE_FACTOR)'),
@@ -531,9 +532,10 @@ const wiringChecks = {
   'final pass invoked': swarmSource.includes("await runOverseerPass('final');"),
   'final pass before COMPLETE': swarmSource.indexOf("runOverseerPass('final')") >= 0
     && swarmSource.indexOf("runOverseerPass('final')") < swarmSource.indexOf("state.status = state.status === 'running' ? 'COMPLETE'"),
-  'exploration capped at 0.85': swarmSource.includes('const exploreCapUsd = budgetUsd * EXPLORE_BUDGET_FRACTION;'),
+  'exploration capped at 0.85': swarmSource.includes('const exploreCapUsd = budgetUsd * split.explore;')
+    && swarmSource.includes('return { overseer: OVERSEER_SLICE, explore: 1 - OVERSEER_SLICE };'),
   'penalized roles cut from the next round': swarmSource.includes('.filter((job) => !(state.penalizedRoles || []).includes(job.role.id));'),
-  'overseer verdicts applied by applyOverseerReport': swarmSource.includes('const result = applyOverseerReport(dir, state, report, {'),
+  'overseer verdicts applied by applyOverseerReport': swarmSource.includes('const result = applyOverseerReport(dir, state, effectiveReport, {'),
   'roster tier, dynamic weights and active count persisted': swarmSource.includes('state.rosterTier = rosterTier;')
     && swarmSource.includes('state.rosterWeights = rosterWeights;')
     && swarmSource.includes('state.activeRoles = exploreRoles.length;'),
