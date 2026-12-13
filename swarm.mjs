@@ -594,6 +594,38 @@ treated as SUSPECTED and does not prove impact. The Overseer will test whether t
 }
 
 /** The Overseer's brief: judge the swarm, reproduce the claims, gate the report. */
+const VERDICT_TOOL = path.join(HERE, 'verdict.mjs');
+
+/** The verdicts the gate recorded, one JSON line each, deduplicated by finding id. */
+function readVerdictLines(file) {
+  let raw = '';
+  try {
+    raw = fs.readFileSync(file, 'utf8');
+  } catch {
+    return [];
+  }
+  const byId = new Map();
+  for (const line of raw.split('\n')) {
+    if (!line.trim()) continue;
+    let row = null;
+    try {
+      row = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    const findingId = String(row?.findingId || '').trim();
+    const verdict = String(row?.verdict || '').toUpperCase();
+    if (!findingId || !['PROVEN', 'PARTIAL', 'REJECTED', 'UNAUDITED'].includes(verdict)) continue;
+    byId.set(findingId, {
+      findingId,
+      verdict,
+      why: String(row?.why || ''),
+      reproduced: String(row?.reproduced || ''),
+    });
+  }
+  return [...byId.values()];
+}
+
 function overseerPrompt(role, ctx) {
   const pass = ctx.pass === 'mid-run' ? 'MID-RUN AUDIT' : 'FINAL GATE';
   const findings = Array.isArray(ctx.findings) ? ctx.findings : [];
@@ -644,26 +676,35 @@ ${PROOF_LAW}
 - Budget slice: $${ctx.sliceUsd.toFixed(2)}. Spend it on the highest-severity claims first.
 
 ## Output contract
-End with ONE fenced json block, exactly this shape:
-{"overseer":{"verdicts":[{"findingId":"F-01","title":"...","verdict":"PROVEN|PARTIAL|REJECTED",
-"why":"what you re-proved or what failed","reproduced":"raw request line + status + body excerpt from a call YOU made"},
-{"findingId":"F-02","title":"...","verdict":"REJECTED","why":"...","reproduced":"..."}],
-"penalties":[{"agent":"authz-r2","reason":"...","terminate":true}],
+Record every verdict with the verdict tool. It writes to the file the harness reads, so no verdict
+is lost to one long, broken JSON block:
+  node ${VERDICT_TOOL} --batch <<'EOF'
+F-01|PROVEN|what you re-proved, one line|GET /path - 200 - raw body fragment from YOUR call
+F-02|PARTIAL|what is missing, one line|
+F-03|REJECTED|what fell apart, one line|
+EOF
+One line per finding: <findingId>|<PROVEN|PARTIAL|REJECTED>|<why>|<reproduced>
+- The tool prints "accepted N, rejected M". Fix every rejected line and run it again.
+- It appends, so run it as often as you need; every finding gets exactly one line in the end.
+- A finding without a line is unaudited and is deleted from the report.
+
+Then end your message with ONE small fenced json block (it holds no verdicts):
+{"overseer":{"penalties":[{"agent":"authz-r2","reason":"...","terminate":true}],
 "summary":"one paragraph the owner could read"},
 "thoughts":["short human thought","second thought"],
 "tested":["METHOD /path - status - what it proved"]}
 
 Rules for the contract:
-- One verdict for EVERY finding listed above. A finding you leave out is unaudited and is deleted
-  from the report. That is not mercy, it is neglect.
+- One line for EVERY finding listed above. Leaving one out deletes it from the report: that is
+  not mercy, it is neglect.
 - PROVEN only when your own replay produced the claimed observable result. PARTIAL when the
   mechanism is real but impact or scope is not reproduced: name the missing step in "why"; the
   report will mark it SUSPECTED. REJECTED when it does not reproduce or your probe contradicts it.
-- "reproduced" must be copied from a tool result in this pass. No reproduction means no PROVEN.
+- <reproduced> must be copied from a tool result in this pass. No reproduction means no PROVEN.
 - penalties: only for an agent that claimed something unproven or exaggerated it. terminate: true
   for a fabricated or knowingly overstated claim; that agent does not work this engagement again.
-- Finish with the JSON block even if you are nearly out of budget. A pass without a report leaves
-  every finding unaudited and leaves the deterministic verifier alone on the gate.`;
+- Judge in as many batches as the list needs: the verdict file takes them all. Keep the final
+  JSON small; the verdicts live in the file, not in the message.`;
 }
 
 /** Run one agent round. Resolves with its parsed report. */
@@ -1133,15 +1174,24 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     const sliceUsd = Math.max(OVERSEER_MIN_SLICE_USD, Math.min(wantedUsd, remainingUsd || wantedUsd));
     state.phase = `overseer-${passLabel}`;
     save(dir, state);
+    // Every verdict the gate records lands in this file; the message only carries the summary.
+    const verdictFile = path.join(dir, `overseer-verdicts-${passLabel}.jsonl`);
+    try { fs.rmSync(verdictFile, { force: true }); } catch {}
     const { rec, report } = await runAgent({
-      id, dir, state, role: overseerRole, round: state.rounds || 1, sliceUsd, env, emit,
+      id, dir, state, role: overseerRole, round: state.rounds || 1, sliceUsd,
+      env: { ...env, HMW_VERDICTS: verdictFile }, emit,
       retry: 0, angle: null, history: priorHistory,
       pass: passLabel, findings: current, tag: `overseer-${passLabel}`,
     });
-    const gateError = report
-      ? 'Overseer returned a report without usable verdicts'
-      : (rec.error || 'Overseer produced no report');
-    const result = applyOverseerReport(dir, state, report, {
+    const verdictLines = readVerdictLines(verdictFile);
+    // The file is the authority; the parsed message is the fallback for a gate that ignored it.
+    const effectiveReport = verdictLines.length
+      ? { ...(report || {}), overseer: { ...((report && report.overseer) || {}), verdicts: verdictLines } }
+      : report;
+    const gateError = verdictLines.length
+      ? null
+      : (report ? 'Overseer returned a report without usable verdicts' : (rec.error || 'Overseer produced no report'));
+    const result = applyOverseerReport(dir, state, effectiveReport, {
       pass: passLabel, agent: rec.id, round: state.rounds || 1, error: gateError,
     });
     state.dossier = readDossier(dir).length;
