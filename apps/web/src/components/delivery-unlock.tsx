@@ -7,6 +7,8 @@ import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import type { UnlockRefusal } from "@/lib/report-bundle";
 import { cryptoText } from "@/app/delivery/_lib/crypto-text";
 import {
+  FRAME_PRINT_MESSAGE,
+  REPORT_FRAME_SANDBOX,
   ReportCryptoError,
   hardenReportHtml,
   openSealedReport,
@@ -88,6 +90,12 @@ export function DeliveryUnlock({
   // The answer to one correct code is kept here, so anything that goes wrong after it
   // (a typo, a wrong kit) can be retried without spending another unlock.
   const unlocked = useRef<{ code: string; data: UnlockResponse } | null>(null);
+  // The preview runs the report's own code, so its buttons and its risk map work as in the downloaded file. A report
+  // that tries to leave its frame (a refresh, a link) is shown again as a still page, without any script.
+  const previewFrame = useRef<HTMLIFrameElement>(null);
+  const loads = useRef(0);
+  const [still, setStill] = useState(false);
+  const [frameKey, setFrameKey] = useState(0);
 
   async function loadKit(file: File | undefined) {
     setKit(null);
@@ -157,6 +165,9 @@ export function DeliveryUnlock({
 
       // 3. Decrypt in this browser. Nothing is shown unless every check passes.
       const opened = await openSealedReport({ envelope: data.envelope, ciphertext: data.ciphertext, sha256: data.sha256, privateKey });
+      loads.current = 0;
+      setStill(false);
+      setFrameKey((key) => key + 1);
       setResult({
         html: opened.text,
         bytes: opened.bytes,
@@ -225,13 +236,35 @@ export function DeliveryUnlock({
     downloadBlob(blob, `${base}.zip`);
   }
 
+  /** The first load is the report. Another one means it left its own page: show it again, still. */
+  function frameLoaded() {
+    loads.current += 1;
+    if (loads.current === 1) return;
+    loads.current = 0;
+    setStill(true);
+    setFrameKey((key) => key + 1);
+  }
+
+  /** The report fills the screen, as it does on its own. Esc gives the page back. */
+  function fullscreen() {
+    void previewFrame.current?.requestFullscreen().catch(() => undefined);
+  }
+
   /**
-   * Print from a frame that cannot run scripts. The report is input from a scanned site:
+   * The preview prints itself, with its own scripts: every finding open and the risk map drawn. This page cannot
+   * reach into that frame (it has an origin of its own), so it asks.
+   *
+   * A still report prints from a second frame that cannot run scripts. The report is input from a scanned site:
    * it is never written into a window that shares this page's origin with scripts on.
    */
   function printPdf() {
     if (!result) return;
     setError(null);
+    const preview = previewFrame.current?.contentWindow;
+    if (!still && preview) {
+      preview.postMessage(FRAME_PRINT_MESSAGE, "*");
+      return;
+    }
     document.querySelectorAll("iframe[data-report-print]").forEach((old) => old.remove());
     const frame = document.createElement("iframe");
     frame.setAttribute("sandbox", "allow-same-origin allow-modals");
@@ -278,6 +311,12 @@ export function DeliveryUnlock({
                 <Icon name="picture_as_pdf" size={16} />
                 {t("print")}
               </button>
+              {typeof document !== "undefined" && document.fullscreenEnabled ? (
+                <button type="button" onClick={fullscreen} className={`${BTN_SECONDARY} px-3 py-2 text-sm`}>
+                  <Icon name="fullscreen" size={16} />
+                  {t("fullscreen")}
+                </button>
+              ) : null}
             </div>
           </div>
           <dl className="mt-4 grid gap-3 border-t border-slate-100 pt-4 text-xs sm:grid-cols-[auto_1fr] sm:gap-x-4">
@@ -294,12 +333,20 @@ export function DeliveryUnlock({
           </p>
           {error ? <p role="alert" className="mt-3 rounded-[2px] border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">{error}</p> : null}
         </div>
-        <iframe
-          title={t("frameTitle", { host: result.host })}
-          sandbox=""
-          srcDoc={hardenReportHtml(result.html)}
-          className="mt-5 h-[70vh] w-full rounded-[2px] border border-slate-200 bg-white"
-        />
+        {/* As wide and as tall as the window, so the report reads as it does on its own. */}
+        <div className="relative left-1/2 mt-5 w-[calc(100vw-2rem)] max-w-[1280px] -translate-x-1/2">
+          <iframe
+            key={frameKey}
+            ref={previewFrame}
+            title={t("frameTitle", { host: result.host })}
+            sandbox={still ? "" : REPORT_FRAME_SANDBOX}
+            allow={still ? undefined : "clipboard-write"}
+            srcDoc={hardenReportHtml(result.html)}
+            onLoad={frameLoaded}
+            data-report-frame={still ? "still" : "live"}
+            className="block h-[calc(100dvh-4rem)] min-h-[32rem] w-full rounded-[2px] border border-slate-200 bg-white"
+          />
+        </div>
       </div>
     );
   }

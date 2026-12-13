@@ -373,20 +373,74 @@ function safeJson(value: string): unknown {
 // ------------------------------------------------------------ hostile markup
 
 /**
- * A decrypted report is input from a scanned website and is treated as hostile.
- * This policy rides inside the document, in front of everything else:
- * no scripts, no network, no forms, no frames. Inline styles and embedded images stay.
+ * The scripts a report may run in the preview: the report's own code, nothing else. A browser runs an inline script
+ * only when the sha256 of its text is on this list, so a script that a scanned site got into a report never runs.
+ * A report has three scripts: one in its head (from report-kit/voorbeeld.html), the report kit
+ * (report-kit/hackmywebsite-report.js, inlined by report-kit/bundle.mjs) and one at the end (report_kit_build.mjs).
+ * Earlier versions stay on the list, so a report sealed before keeps working. A change to one of those scripts needs
+ * its new hash here: worker/report-frame.test.mjs builds a report and fails until it is.
  */
-export const REPORT_CSP =
-  "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; form-action 'none'; base-uri 'none'";
+export const REPORT_SCRIPT_HASHES = [
+  // the script in the head: 2026-12-10 (657a41f), 2026-12-09 (abc8ec4)
+  "sha256-Y2DlndXu2GOYO2S8vY1GfnPyM+O2PAmFf6B+MP7m3gg=",
+  "sha256-AimMkkcva0Gf0U3KAmY4Hsx45CkH/+evegvAno1Ja24=",
+  // the report kit: 2026-12-10 (657a41f), 2026-12-09 (abc8ec4), 2026-11-13 (d8a8fa4), 2026-11-12 (d243b46)
+  "sha256-fLOfI3Z8nQJMpBx4O655xBlDOvQO2ZePbp3XoON1LxQ=",
+  "sha256-CaAmTkj8lYN6Yq6169NE/UDxKtUQi7H0tjj9pZb1/tk=",
+  "sha256-9RZegKYBJ3fzTW0Nat73rEyIcWz8NBA6iHFBDZtdokk=",
+  "sha256-9RoPgqlh15I5Ce+hIC59S06ERdPXIvQr6YldK3s1hNs=",
+  // the script at the end, that shows the real numbers when printing: unchanged since 2026-11-12
+  "sha256-Y1AYlCTlAjbe7cIoTFRJurmMLRCHKv3+TQS6koh4Hs4=",
+] as const;
 
 /**
- * The same report with the policy injected as the first thing the parser sees. For display and print only.
- * Always light: an older report goes dark with the computer, unless its <html> says otherwise. The parser adds the
- * attribute of our <html> to the one of the report.
+ * Our own script in front of the report. The report has no address of its own in the frame (about:srcdoc), and the
+ * page cannot reach into a frame of another origin, so it helps the report with three things.
+ * FRAME_HELPER_HASH is its sha256.
+ */
+export const FRAME_HELPER = [
+  // Print / PDF of the page asks the frame to print: every finding opens first.
+  'addEventListener("message",function(e){if(e.source===parent&&e.data==="hmw:print"){document.querySelectorAll("details").forEach(function(d){d.open=true});print()}});',
+  // A link to a place in the report scrolls there. The browser would read "#plan" as an address of the page around
+  // the frame, and leave the report. (The kit opens the finding around the place first: it listens on the document.)
+  'addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href^="#"]\');if(!a||e.defaultPrevented)return;e.preventDefault();try{var id=decodeURIComponent(a.getAttribute("href").slice(1)),t=id&&document.getElementById(id);if(t)t.scrollIntoView();else if(!id||id==="top")scrollTo(0,0)}catch(x){}});',
+  // The kit writes the open finding in the address bar. A frame without an address of its own refuses that: let it.
+  '(function(){var r=history.replaceState;history.replaceState=function(){try{return r.apply(history,arguments)}catch(x){}}})();',
+].join("");
+export const FRAME_HELPER_HASH = "sha256-h9nq+TVCyoIkHFwjjlqrRYP0/tgT8+sqX4Di3fteG1c=";
+/** What the page sends the frame to print it. */
+export const FRAME_PRINT_MESSAGE = "hmw:print";
+
+/**
+ * A decrypted report is input from a scanned website and is treated as hostile.
+ * This policy rides inside the document, in front of everything else: only the report's own scripts (by hash),
+ * no network, no forms, no frames. Inline styles and embedded images stay.
+ */
+export const REPORT_CSP = [
+  "default-src 'none'",
+  `script-src ${[...REPORT_SCRIPT_HASHES, FRAME_HELPER_HASH].map((hash) => `'${hash}'`).join(" ")}`,
+  "style-src 'unsafe-inline'",
+  "img-src data:",
+  "font-src data:",
+  "media-src data:",
+  "form-action 'none'",
+  "base-uri 'none'",
+].join("; ");
+
+/**
+ * The frame the preview shows a report in. It runs scripts (the policy lets only the report's own run) and may open
+ * the print dialog. It never gets allow-same-origin: the report has an origin of its own, so it cannot reach this
+ * page, its cookies or its storage, and it cannot open windows, submit forms or move the page.
+ */
+export const REPORT_FRAME_SANDBOX = "allow-scripts allow-modals";
+
+/**
+ * The same report with the policy injected as the first thing the parser sees, and then our frame script.
+ * For display and print only. Always light: an older report goes dark with the computer, unless its <html> says
+ * otherwise. The parser adds the attribute of our <html> to the one of the report.
  */
 export function hardenReportHtml(html: string): string {
-  const guard = `<meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}"><meta name="referrer" content="no-referrer"><html data-theme="light">`;
+  const guard = `<meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}"><meta name="referrer" content="no-referrer"><script>${FRAME_HELPER}</script><html data-theme="light">`;
   const doctype = html.match(/^\uFEFF?\s*<!doctype[^>]*>/i);
   if (doctype) return `${doctype[0]}${guard}${html.slice(doctype[0].length)}`;
   return `<!doctype html>${guard}${html}`;

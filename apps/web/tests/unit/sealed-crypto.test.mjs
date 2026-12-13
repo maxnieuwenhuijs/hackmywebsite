@@ -5,11 +5,16 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createPublicKey } from "node:crypto";
+import { createHash, createPublicKey } from "node:crypto";
 import fs from "node:fs";
 import {
+  FRAME_HELPER,
+  FRAME_HELPER_HASH,
+  FRAME_PRINT_MESSAGE,
   KDF_ITERATIONS,
   REPORT_CSP,
+  REPORT_FRAME_SANDBOX,
+  REPORT_SCRIPT_HASHES,
   RSA_MODULUS_BITS,
   ReportCryptoError,
   buildRecoveryKit,
@@ -266,10 +271,33 @@ test("a report is shown light, also an older one that goes dark with the compute
   assert.ok(hardened.endsWith(`<html data-theme="light">${report}`));
 });
 
-test("the content policy allows nothing but inline styles and embedded images", () => {
+test("the content policy allows the report's own scripts, inline styles and embedded images, and nothing else", () => {
   assert.match(REPORT_CSP, /default-src 'none'/);
   assert.match(REPORT_CSP, /form-action 'none'/);
   assert.match(REPORT_CSP, /base-uri 'none'/);
-  assert.doesNotMatch(REPORT_CSP, /script-src|unsafe-eval|https?:|\*/);
+  assert.doesNotMatch(REPORT_CSP, /unsafe-eval|unsafe-hashes|strict-dynamic|'self'|https?:|\*|blob:/);
   assert.ok(!REPORT_CSP.includes('"'), "safe inside a double-quoted attribute");
+  // Scripts: only these, each by the hash of its text. No inline script or handler of a scanned site matches one.
+  const scripts = REPORT_CSP.split("; ").find((directive) => directive.startsWith("script-src "));
+  assert.deepEqual(scripts.split(" ").slice(1), [...REPORT_SCRIPT_HASHES, FRAME_HELPER_HASH].map((hash) => `'${hash}'`));
+  for (const hash of REPORT_SCRIPT_HASHES) assert.match(hash, /^sha256-[A-Za-z0-9+/]{43}=$/);
+  assert.equal(new Set(REPORT_SCRIPT_HASHES).size, REPORT_SCRIPT_HASHES.length);
+});
+
+test("our own script in front of a report is the one the policy names, and only prints when the page asks", () => {
+  assert.equal(FRAME_HELPER_HASH, `sha256-${createHash("sha256").update(FRAME_HELPER, "utf8").digest("base64")}`);
+  assert.ok(FRAME_HELPER.includes("e.source===parent"), "a message from anywhere else is ignored");
+  assert.ok(FRAME_HELPER.includes(`"${FRAME_PRINT_MESSAGE}"`));
+  assert.doesNotMatch(FRAME_HELPER, /fetch|XMLHttpRequest|postMessage|location|cookie|storage|open\(/i);
+  const hardened = hardenReportHtml("<!doctype html><html><head><script>x()</script></head><body>x</body></html>");
+  assert.ok(hardened.startsWith(`<!doctype html><meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}"><meta name="referrer" content="no-referrer"><script>${FRAME_HELPER}</script><html data-theme="light">`));
+});
+
+test("the preview frame runs scripts in an origin of its own, and may not open, submit or move anything", () => {
+  const flags = REPORT_FRAME_SANDBOX.split(" ");
+  assert.ok(flags.includes("allow-scripts"));
+  assert.ok(!flags.includes("allow-same-origin"), "with both, a script could lift the sandbox off its own frame");
+  for (const flag of ["allow-popups", "allow-top-navigation", "allow-top-navigation-by-user-activation", "allow-forms", "allow-downloads", "allow-popups-to-escape-sandbox"]) {
+    assert.ok(!flags.includes(flag), flag);
+  }
 });

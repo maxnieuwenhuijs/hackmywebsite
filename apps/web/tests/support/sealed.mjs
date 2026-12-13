@@ -1,6 +1,9 @@
 // Helpers for the sealed-report tests (tests/api/sealed-*, tests/e2e/sealed-*).
 
+import { spawnSync } from "node:child_process";
 import { createHash, createHmac, randomUUID } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { recoveryKitFor } from "./crypto.mjs";
 import { prisma } from "./db.mjs";
@@ -95,7 +98,7 @@ export function hostileReportHtml({ marker, beacon }) {
   return [
     "<!doctype html>",
     '<html lang="en"><head><meta charset="utf-8"><title>Hostile report</title>',
-    `<meta http-equiv="refresh" content="1;url=${beacon}/refresh">`,
+    `<meta http-equiv="refresh" content="2;url=${beacon}/refresh">`,
     `<link rel="stylesheet" href="${beacon}/style.css">`,
     `<style>body { background: url("${beacon}/background.png"); }</style>`,
     `<script>try { top.document.title = "PWNED"; top.__pwned = "script"; } catch (error) {} fetch("${beacon}/script-fetch");</script>`,
@@ -109,6 +112,43 @@ export function hostileReportHtml({ marker, beacon }) {
     `<svg onload="top.__pwned = 'svg'"><script>top.__pwned = "svg-script";</script></svg>`,
     "</body></html>",
   ].join("\n");
+}
+
+const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..", "..", "..");
+
+/**
+ * A report as the worker makes it: report_kit_build.mjs writes it, report-kit/bundle.mjs puts the kit's style and
+ * script inside. Five findings, one of each severity, in Dutch. Built offline, in a folder of its own.
+ */
+export function kitReportHtml() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "hmw-kit-report-"));
+  try {
+    fs.cpSync(path.join(REPO_ROOT, "report-kit"), path.join(root, "report-kit"), { recursive: true });
+    const dir = path.join(root, "scans", "scan-e2e");
+    fs.mkdirSync(dir, { recursive: true });
+    const severities = [["critical", "kritiek"], ["high", "hoog"], ["medium", "middel"], ["low", "laag"], ["info", "info"]];
+    const findings = severities.map(([severity], i) => ({ title: `Point ${i + 1}`, severity, status: "CONFIRMED", request: "GET /x", response: "HTTP 200", evidence: "seen", impact: "i", rootCause: "r", fix: "f" }));
+    const written = severities.map(([, sev], i) => ({ src_n: [i + 1], title: `Bevinding ${i + 1}`, where: "/x", sev, status: "bevestigd", status_note: "", ease: 5 - i, impact: 5 - i, lede: "Wat er mis is.", risk: "Wat het betekent.", fix: "Wat je doet.", fix_steps: ["Een stap."], proof: "Het bewijs." }));
+    const job = { title: "Een taak", text: "Begin hier.", refs: [1], effort: "klein" };
+    const files = {
+      "scan.json": { id: "scan-e2e", url: "https://example.com", host: "example.com", startedAt: Date.UTC(2026, 11, 10, 12), status: "COMPLETE", budgetUsd: 10, spentUsd: 2, steps: 5, mode: "pentest" },
+      "findings.json": { findings, tested: [] },
+      "verification.json": { phase: "copy", builtAt: new Date(Date.UTC(2026, 11, 10, 13)).toISOString(), summary: { supported: 5, partial: 0, unsupported: 0 }, findings: [] },
+      "content.nl.json": { verdict_title: "Het oordeel", verdict_lede: "Kort gezegd.", alert_title: "", alert_text: "", findings: written, plan: { vandaag: [job], week: [job], maand: [job] }, good: [], limits: [], glossary: [] },
+      "advice.nl.json": { headline: "Advies", summary: "Samengevat.", limits: "Grenzen.", model: "test", items: [] },
+    };
+    for (const [name, value] of Object.entries(files)) fs.writeFileSync(path.join(dir, name), JSON.stringify(value));
+    // Offline: no model, and --force skips the audit of what the report says.
+    const env = { ...process.env, HOME: dir, USERPROFILE: dir, DEEPSEEK_API_KEY: "", DEEPSEEK_BASE_URL: "http://127.0.0.1:9" };
+    const built = spawnSync(process.execPath, [path.join(REPO_ROOT, "report_kit_build.mjs"), dir, "--lang", "nl", "--force"], { cwd: REPO_ROOT, env, encoding: "utf8" });
+    if (built.status !== 0) throw new Error(`report_kit_build.mjs failed: ${built.stderr}`);
+    const output = path.join(dir, "rapport.nl.html");
+    const bundled = spawnSync(process.execPath, [path.join(REPO_ROOT, "report-kit", "bundle.mjs"), path.join(dir, "rapport.nl.src.html"), output], { cwd: REPO_ROOT, encoding: "utf8" });
+    if (bundled.status !== 0) throw new Error(`bundle.mjs failed: ${bundled.stderr}`);
+    return fs.readFileSync(output, "utf8");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 }
 
 /**

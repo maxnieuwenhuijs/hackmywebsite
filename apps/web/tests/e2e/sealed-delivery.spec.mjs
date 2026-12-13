@@ -12,7 +12,7 @@ import { TEST } from "../support/env.mjs";
 import { createCustomer, createSealedReport, uniqueEmail } from "../support/factories.mjs";
 import { appErrors, hydrated, nextButton, reportFrame, stepHeading, submitDeliveryForm } from "../support/journey.mjs";
 import { waitForMail } from "../support/mail.mjs";
-import { customerWithReport, deliveryMail, hostileReportHtml, kitFile } from "../support/sealed.mjs";
+import { customerWithReport, deliveryMail, hostileReportHtml, kitFile, kitReportHtml } from "../support/sealed.mjs";
 
 test.afterAll(async () => {
   await disconnect();
@@ -55,7 +55,7 @@ test.describe("delivery page", () => {
     await expect(page.getByText(/1 of 5 downloads used/)).toBeVisible();
     await expect(page.getByTestId("bundle-sha256")).toHaveText(report.bundle.sha256);
     await expect(reportFrame(page).getByRole("heading", { level: 1 })).toContainText("Sealed test report");
-    await expect(page.locator('iframe[title^="Sealed report for"]')).toHaveAttribute("sandbox", "");
+    await expect(page.locator('iframe[title^="Sealed report for"]')).toHaveAttribute("sandbox", "allow-scripts allow-modals");
     expect(unlocks.length).toBe(1);
     // Next to the download buttons, one plain sentence: the file on the device is no longer protected (K26).
     await expect(page.getByTestId("download-note")).toHaveText(
@@ -139,7 +139,7 @@ test.describe("delivery page", () => {
 test.describe("a report shaped by a hostile website", () => {
   const beacon = "http://hostile-beacon.e2e.invalid";
 
-  test("nothing in it runs, loads or submits: not in the preview and not when printing", async ({ page, context }) => {
+  test("nothing in it runs, loads, submits or leaves the frame: not in the preview and not when printing", async ({ page, context }) => {
     const marker = `HOSTILE-${randomUUID()}`;
     const customer = await createCustomer({ email: uniqueEmail("sealed-hostile"), verifiedDomain: true, reportKeyPassphrase: `hostile ${randomUUID()}` });
     const report = await createSealedReport({ user: customer.user, domain: customer.domain, key: customer.key, plaintext: hostileReportHtml({ marker, beacon }) });
@@ -174,19 +174,23 @@ test.describe("a report shaped by a hostile website", () => {
     const frame = reportFrame(page);
     await expect(frame.locator("#marker"), "the report itself is shown").toHaveText(marker);
 
-    // The preview: a sandbox with nothing allowed, and our content policy in front of the report.
+    // The preview runs scripts, in an origin of its own, and our content policy in front of the report lets only the
+    // report kit's run, by hash. The script and the event handlers of this report are not among them.
     const preview = page.locator('iframe[title^="Sealed report for"]');
-    await expect(preview).toHaveAttribute("sandbox", "");
-    expect(await preview.getAttribute("srcdoc")).toMatch(/^<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'/);
+    await expect(preview).toHaveAttribute("sandbox", "allow-scripts allow-modals");
+    expect(await preview.getAttribute("srcdoc")).toMatch(/^<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/);
     // A click on the form and on the link inside the report goes nowhere.
     await frame.locator("#send").click({ timeout: 5_000 }).catch(() => undefined);
     await frame.locator("#out").click({ timeout: 5_000 }).catch(() => undefined);
-    // Longer than the one-second refresh the report asks for.
-    await page.waitForTimeout(2_500);
-    await expect(frame.locator("#marker"), "the frame did not navigate away").toHaveText(marker);
+    // The report asks for a refresh after two seconds, to the beacon. The browser refuses that address, and the page
+    // sees the frame leave the report: it shows the report again as a still page, without any script.
+    await page.waitForTimeout(3_500);
+    await expect(preview).toHaveAttribute("data-report-frame", "still");
+    await expect(preview).toHaveAttribute("sandbox", "");
+    await expect(frame.locator("#marker"), "the report is back").toHaveText(marker);
     expect(new URL(page.url()).pathname).toBe(`/delivery/${report.token}`);
 
-    // Print: a second frame that may open the print dialog and nothing else. No new window.
+    // Print of a still report: a second frame that may open the print dialog and nothing else. No new window.
     await page.getByRole("button", { name: "Print / PDF" }).click();
     const printFrame = page.locator("iframe[data-report-print]");
     await expect(printFrame).toHaveCount(1);
@@ -206,6 +210,70 @@ test.describe("a report shaped by a hostile website", () => {
     for (const refusal of refusedByTheBrowser) {
       expect(refusal, "whatever the report tried to load was stopped by the content policy").toMatch(/csp/i);
     }
+  });
+});
+
+test.describe("a report made by the worker", () => {
+  test("works in the preview as the downloaded file does: risk map, filters, open all, print and full screen", async ({ page, context }) => {
+    const report = await customerWithReport({ prefix: "sealed-kit", plaintext: kitReportHtml() });
+    await signIn(context, report.user.email);
+    const errors = trackPageErrors(page);
+    await page.goto(`/delivery/${report.token}`);
+    const answer = await submitDeliveryForm(page, { code: report.code, passphrase: report.passphrase });
+    expect(answer.status).toBe(200);
+    const preview = page.locator('iframe[title^="Sealed report for"]');
+    await expect(preview).toHaveAttribute("sandbox", "allow-scripts allow-modals");
+    const frame = reportFrame(page);
+
+    // The risk map is drawn by the report's own script: five by five cells, a marker per finding.
+    await expect(frame.locator(".matrix__cell")).toHaveCount(25, { timeout: 15_000 });
+    await expect(frame.locator(".matrix .marker")).toHaveCount(5);
+
+    // "Ernstig" keeps the critical and the high finding, "Alle" brings the rest back.
+    const findings = frame.locator("details[data-finding]");
+    await expect(findings).toHaveCount(5);
+    await frame.locator('[data-filter="ernstig"]').click();
+    await expect(frame.locator('[data-filter="ernstig"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(frame.locator("details[data-finding]:not(.is-filtered-out)")).toHaveCount(2);
+    await frame.locator('[data-filter="alle"]').click();
+    await expect(frame.locator("details[data-finding].is-filtered-out")).toHaveCount(0);
+
+    // A menu link and a "read" button move inside the report: the frame stays on it, and stays live.
+    const inner = await (await preview.elementHandle()).contentFrame();
+    await frame.locator('.topnav a[href="#kaart"]').click();
+    await expect.poll(() => inner.evaluate(() => scrollY), "the menu link scrolled the report").toBeGreaterThan(200);
+    await frame.locator("[data-open]").first().click();
+    await expect(frame.locator("details[data-finding][open]")).toHaveCount(1);
+    await expect(preview).toHaveAttribute("data-report-frame", "live");
+    expect(inner.url()).toBe("about:srcdoc");
+
+    // Open all, and close all again.
+    const openAll = frame.locator("[data-expand-all]");
+    await openAll.click();
+    await expect(frame.locator("details[data-finding]:not([open])")).toHaveCount(0);
+    await openAll.click();
+    await expect(frame.locator("details[data-finding][open]")).toHaveCount(0);
+
+    // Print / PDF on the page: the report prints itself, every finding open. The report's own button prints too.
+    await inner.evaluate(() => {
+      window.print = () => document.documentElement.setAttribute("data-printed", String(document.querySelectorAll("details[data-finding]:not([open])").length));
+    });
+    await page.getByRole("button", { name: "Print / PDF" }).click();
+    await expect(frame.locator("html"), "printed, with every finding open").toHaveAttribute("data-printed", "0");
+    await inner.evaluate(() => document.documentElement.removeAttribute("data-printed"));
+    await frame.locator("[data-print]").first().click();
+    await expect(frame.locator("html")).toHaveAttribute("data-printed", /\d/);
+    await expect(page.locator("iframe[data-report-print]")).toHaveCount(0);
+
+    // Full screen: the report fills the screen.
+    await page.getByRole("button", { name: "Full screen" }).click();
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement?.getAttribute("title") ?? null)).toMatch(/^Sealed report for/);
+    await page.evaluate(() => document.exitFullscreen());
+
+    await expect(preview, "nothing made it leave its page").toHaveAttribute("data-report-frame", "live");
+    // The report links its web fonts. The preview loads nothing from outside, so it refuses them: that is all.
+    const fonts = (line) => line.includes("the stylesheet 'https://fonts.googleapis.com/");
+    expect(appErrors(errors).filter((line) => !fonts(line))).toEqual([]);
   });
 });
 
