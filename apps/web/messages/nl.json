@@ -1402,7 +1402,7 @@
     },
     "hero": {
       "how": "Bekijk hoe een test verloopt",
-      "title": "Laat je website testen door AI-agents, voordat een hacker het doet.",
+      "title": "Laat je website testen door AI-agents, voordat hackers het doen.",
       "text": "Een beveiligingstest tegen een vaste prijs, vanaf {price}. Alleen jouw eigen site, en alleen jij leest het rapport.",
       "packages": "Bekijk de pakketten",
       "service": "Beveiligingstest voor websites"
