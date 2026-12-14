@@ -29,6 +29,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { createRequestLog } from "./request-log.mjs";
 import { runSwarmScan } from "./scan-adapter.mjs";
+import { swarmEngineArgs } from "./engine-start.mjs";
 import { buildReportHtml as buildRealReportHtml } from "./report-pipeline.mjs";
 
 const WEB = (process.env.HMW_WEB_URL || "http://localhost:3123").replace(/\/+$/, "");
@@ -385,8 +386,9 @@ async function stopEgressProxy(proxy) {
 
 /**
  * The engine the adapter drives. Only the runner is imported for its bus and its readers; with
- * `HMW_SCAN_ENGINE=swarm` the start/stop calls go to the swarm (ten lanes plus the in-run
- * Overseer), which writes the same scan files and emits on the same bus.
+ * `HMW_SCAN_ENGINE=swarm` the start/stop calls go to the swarm (its roster depends on the run's
+ * mode: six read-only lanes for a Quick scan, eight for a Pentest), which writes the same scan
+ * files and emits on the same bus.
  */
 async function loadScanEngine() {
   const runner = await import("../runner.mjs");
@@ -396,8 +398,10 @@ async function loadScanEngine() {
     ...runner,
     startScan: (args) => {
       // startSwarm runs the whole engagement; the adapter follows the same bus and files.
+      // swarmEngineArgs() forwards the run's mode ('recon' | 'pentest') and never the old
+      // hard-coded 'swarm', which made the swarm pick the Pentest roster for every Quick scan.
       swarm
-        .startSwarm({ id: args.id, url: args.url, budgetUsd: args.budgetUsd, aggressive: Boolean(args.aggressive), premium: Boolean(args.premium), mode: "swarm" })
+        .startSwarm(swarmEngineArgs(args))
         .catch((error) => log("swarm start failed", { run: args.id, error: error instanceof Error ? error.message : String(error) }));
     },
     stopScan: (id) => swarm.stopSwarm(id) || runner.stopScan(id),
