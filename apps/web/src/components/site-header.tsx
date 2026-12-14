@@ -27,7 +27,10 @@ export async function SiteHeader() {
           <Link className="hidden text-slate-500 hover:text-slate-900 lg:block" href={href("/guides")}>
             {t("guides")}
           </Link>
-          <Link className="hidden text-slate-500 hover:text-slate-900 lg:block" href={href("/referral")}>
+          <Link
+            className="hidden rounded-[2px] border border-slate-300 px-3 py-1.5 text-slate-700 hover:border-blue-600 hover:text-blue-700 lg:block"
+            href={href("/referral")}
+          >
             {t("referral")}
           </Link>
           <a className="hidden text-slate-500 hover:text-slate-900 lg:block" href={href("/#pricing")}>

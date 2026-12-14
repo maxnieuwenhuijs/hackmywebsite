@@ -12,6 +12,7 @@ import { durationBand } from "@/lib/assessments";
 import { COMPANY } from "@/lib/company";
 import { ON_REQUEST, PACKAGES, PRICE_CURRENCY, formatPrice, packagePriceCents, startPath } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
+import { FEE_PCT } from "@/lib/referrals";
 import type { PackageTier } from "@/lib/packages";
 import { scannerAddressForTags } from "@/lib/scanner-address";
 import { SwarmRoles } from "@/components/swarm-roles";
@@ -234,6 +235,9 @@ export default async function HomePage() {
   const lowest = Math.min(...PACKAGES.map((entry) => entry.priceCents));
   // One address for a quote, with the subject in the visitor's language.
   const quoteHref = `mailto:${COMPANY.email}?subject=${encodeURIComponent(tp.t("onRequest.mailSubject"))}`;
+  // The referral band near the end of the page reuses the referral page's copy (translated in every language).
+  const tr = await getT("referral");
+  const referralMail = `mailto:${COMPANY.email}?subject=${encodeURIComponent(tr("mailSubject"))}`;
   const url = pageUrl(locale, "/");
   const metaDescription = (await getT("meta"))("description");
   const faq = FAQ_KEYS.map((key) => ({ question: t(`faq.${key}.q`), answer: t(`faq.${key}.a`, faqValues) }));
@@ -830,6 +834,33 @@ export default async function HomePage() {
             <Cta label={start} className="mt-12">
               <ChatLink className={QUIET_LINK}>{t("final.talk")}</ChatLink>
             </Cta>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-slate-50 py-16 sm:py-20" data-referral-band>
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 lg:flex-row lg:items-center">
+          <Reveal>
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{tr("eyebrow")}</p>
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+                {tr("title", { pct: String(FEE_PCT) })}
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{tr("intro", { pct: String(FEE_PCT) })}</p>
+            </div>
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link className={BTN_PRIMARY} href={href("/referral")}>
+                {tr("howLink")}
+              </Link>
+              <a
+                className="text-sm font-medium text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline"
+                href={referralMail}
+              >
+                {tr("cta")}
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>
