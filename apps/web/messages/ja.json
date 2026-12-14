@@ -90,7 +90,16 @@
       "privacy": "プライバシー",
       "cookies": "Cookie",
       "all": "法的文書の一覧"
-    }
+    },
+    "cookieChoice": "Cookie の設定"
+  },
+  "consent": {
+    "label": "Cookie の選択",
+    "title": "この訪問を集計してもよいですか？",
+    "text": "同意いただいた場合、Google Analytics で訪問を集計し、どの広告やサイトから訪問があったかを記憶します。そのために Cookie が必要です。同意がなければ Cookie は設定されず、どちらの場合もサイトは同じように動作します。",
+    "allow": "許可する",
+    "decline": "拒否する",
+    "more": "Cookie に関する声明を読む"
   },
   "chat": {
     "title": "ご質問はこちら",

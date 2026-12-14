@@ -90,7 +90,16 @@
       "privacy": "Integritet",
       "cookies": "Kakor",
       "all": "Alla juridiska dokument"
-    }
+    },
+    "cookieChoice": "Kakinställningar"
+  },
+  "consent": {
+    "label": "Val av kakor",
+    "title": "Får vi räkna med det här besöket?",
+    "text": "Efter ett ja räknar vi besök med Google Analytics och kommer ihåg via vilken annons eller webbplats ett besök kom. Det kräver kakor. Utan ett ja sätts de inte, och webbplatsen fungerar likadant i båda fallen.",
+    "allow": "Tillåt",
+    "decline": "Avböj",
+    "more": "Läs kakförklaringen"
   },
   "chat": {
     "title": "Frågor?",

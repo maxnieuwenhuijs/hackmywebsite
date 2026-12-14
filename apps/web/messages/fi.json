@@ -90,7 +90,16 @@
       "privacy": "Tietosuoja",
       "cookies": "Evästeet",
       "all": "Kaikki oikeudelliset asiakirjat"
-    }
+    },
+    "cookieChoice": "Evästeasetukset"
+  },
+  "consent": {
+    "label": "Evästevalinta",
+    "title": "Saammeko laskea tämän käynnin mukaan?",
+    "text": "Kyllä-vastauksen jälkeen laskemme käynnit Google Analyticsilla ja muistamme, minkä mainoksen tai sivuston kautta käynti tuli. Siihen tarvitaan evästeitä. Ilman kyllä-vastausta niitä ei aseteta, ja sivusto toimii kummassakin tapauksessa samalla tavalla.",
+    "allow": "Salli",
+    "decline": "Hylkää",
+    "more": "Lue evästeseloste"
   },
   "chat": {
     "title": "Kysyttävää?",

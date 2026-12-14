@@ -90,7 +90,16 @@
       "privacy": "Privatumas",
       "cookies": "Slapukai",
       "all": "Visi teisiniai dokumentai"
-    }
+    },
+    "cookieChoice": "Slapukų nustatymai"
+  },
+  "consent": {
+    "label": "Slapukų pasirinkimas",
+    "title": "Ar galime įskaičiuoti šį apsilankymą?",
+    "text": "Gavę sutikimą, skaičiuojame apsilankymus su „Google Analytics“ ir įsimename, per kurią reklamą ar svetainę apsilankymas atėjo. Tam reikalingi slapukai. Be sutikimo jie nenustatomi, o svetainė abiem atvejais veikia vienodai.",
+    "allow": "Leisti",
+    "decline": "Atmesti",
+    "more": "Skaityti slapukų pareiškimą"
   },
   "chat": {
     "title": "Turite klausimų?",

@@ -19,6 +19,8 @@ const nav = [
   ["/admin/verifications", "verifications", "verified_user"],
   ["/admin/payments", "payments", "payments"],
   ["/admin/costs", "costs", "savings"],
+  ["/admin/origins", "origins", "travel_explore"],
+  ["/admin/analytics", "analytics", "ads_click"],
   ["/admin/email", "email", "mail"],
   ["/admin/workers", "workers", "precision_manufacturing"],
   ["/admin/egress", "egress", "dns"],

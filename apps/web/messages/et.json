@@ -90,7 +90,16 @@
       "privacy": "Privaatsus",
       "cookies": "Küpsised",
       "all": "Kõik õigusdokumendid"
-    }
+    },
+    "cookieChoice": "Küpsiste seaded"
+  },
+  "consent": {
+    "label": "Küpsiste valik",
+    "title": "Kas tohime selle külastuse kokku lugeda?",
+    "text": "Pärast jah-vastust loendame külastusi Google Analyticsiga ja jätame meelde, millise reklaami või saidi kaudu külastus tuli. Selleks on vaja küpsiseid. Ilma jah-vastuseta neid ei seata ja sait töötab mõlemal juhul ühtemoodi.",
+    "allow": "Luba",
+    "decline": "Keeldu",
+    "more": "Loe küpsiste avaldust"
   },
   "chat": {
     "title": "Küsimusi?",

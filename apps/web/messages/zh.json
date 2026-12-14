@@ -90,7 +90,16 @@
       "privacy": "隐私",
       "cookies": "Cookie",
       "all": "全部法律文件"
-    }
+    },
+    "cookieChoice": "Cookie 设置"
+  },
+  "consent": {
+    "label": "Cookie 选择",
+    "title": "可以统计这次访问吗？",
+    "text": "在您同意后，我们会使用 Google Analytics 统计访问量，并记住访问是通过哪个广告或网站而来。这需要使用 Cookie。未经同意不会设置 Cookie，无论如何网站的功能都相同。",
+    "allow": "允许",
+    "decline": "拒绝",
+    "more": "阅读 Cookie 声明"
   },
   "chat": {
     "title": "有问题？",

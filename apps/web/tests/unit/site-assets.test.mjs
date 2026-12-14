@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { LANGUAGES, LOCALES } from "../../src/i18n/config.ts";
+import { CONSENT_COOKIE, CONSENT_DAYS, ORIGIN_COOKIE, ORIGIN_DAYS } from "../../src/lib/consent.ts";
 import { cookiesEn } from "../../src/lib/legal/cookies.en.ts";
 import { cookiesNl } from "../../src/lib/legal/cookies.nl.ts";
 import { PACKAGE_CHOICE_COOKIE, PACKAGE_CHOICE_DAYS } from "../../src/lib/packages.ts";
@@ -81,13 +82,18 @@ test("every language has a picture for a shared link, 1200 by 630", () => {
   assert.deepEqual(fs.readdirSync(inPublic("/og")).sort(), LOCALES.map((locale) => `${locale}.png`).sort());
 });
 
-test("the cookie statement names the cookie of the chosen package and no file of another party", () => {
+test("the cookie statement names the cookie of the chosen package, the cookies for statistics, and no font or flag of another party", () => {
   for (const text of [cookiesNl, cookiesEn]) {
     const all = JSON.stringify(text);
     assert.ok(all.includes(PACKAGE_CHOICE_COOKIE));
     assert.ok(all.includes(`${PACKAGE_CHOICE_DAYS} `), "how long the cookie lasts");
+    // The answer about cookies for statistics, and the cookies a yes allows (owner decision of 14 December 2026).
+    for (const cookie of [CONSENT_COOKIE, ORIGIN_COOKIE, "_ga"]) assert.ok(all.includes(cookie), cookie);
+    assert.ok(all.includes(`${ORIGIN_DAYS} `), "how long the origin cookie lasts");
+    assert.equal(CONSENT_DAYS, 180, "the statement says six months");
+    assert.match(all, /Google Analytics/);
     // The two hosts the site no longer asks for a file.
-    assert.doesNotMatch(all, /Google|pages\.dev/);
+    assert.doesNotMatch(all, /Google Fonts|googleapis|gstatic|pages\.dev/);
   }
 });
 
@@ -98,21 +104,27 @@ const { default: nextConfig } = await import("../../next.config.ts");
 const rules = await nextConfig.headers();
 const headerOf = (source, key) => rules.find((rule) => rule.source === source)?.headers.find((header) => header.key === key)?.value;
 
-test("the content security policy lets a page load from this site only", () => {
+test("the content security policy lets a page load from this site, and from Google Analytics for a visitor who agreed", () => {
   const policy = headerOf("/:path*", "Content-Security-Policy");
   assert.ok(policy);
   const directives = new Map(policy.split("; ").map((part) => [part.split(" ")[0], part.split(" ").slice(1)]));
   assert.deepEqual(directives.get("default-src"), ["'self'"]);
-  assert.deepEqual(directives.get("script-src"), ["'self'", "'unsafe-inline'"], "no eval and no other host in a build");
-  assert.deepEqual(directives.get("connect-src"), ["'self'", "blob:"]);
+  // The tag of Google Analytics is the one script of another host (owner decision of 14 December 2026). It is
+  // loaded only after a yes to the cookies for statistics (src/components/consent.tsx).
+  assert.deepEqual(directives.get("script-src"), ["'self'", "'unsafe-inline'", "https://*.googletagmanager.com"], "no eval in a build, and no other host than the tag");
+  assert.deepEqual(directives.get("connect-src"), ["'self'", "blob:", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"]);
+  assert.deepEqual(directives.get("img-src"), ["'self'", "data:", "blob:", "https://*.google-analytics.com", "https://*.googletagmanager.com"]);
   assert.deepEqual(directives.get("font-src"), ["'self'", "data:"]);
+  assert.deepEqual(directives.get("style-src"), ["'self'", "'unsafe-inline'"]);
+  assert.deepEqual(directives.get("frame-src"), ["'self'"]);
   assert.deepEqual(directives.get("object-src"), ["'none'"]);
   assert.deepEqual(directives.get("base-uri"), ["'self'"]);
   assert.deepEqual(directives.get("frame-ancestors"), ["'none'"]);
-  // Paying is a form that ends on Stripe's checkout page: the only other host in the whole policy.
+  // Paying is a form that ends on Stripe's checkout page.
   assert.deepEqual(directives.get("form-action"), ["'self'", "https://checkout.stripe.com"]);
-  const hosts = [...directives.values()].flat().filter((source) => /^[a-z]+:\/\/|\./.test(source));
-  assert.deepEqual(hosts, ["https://checkout.stripe.com"]);
+  // Every other host in the whole policy: Stripe's checkout and the three of Google Analytics, nothing more.
+  const hosts = new Set([...directives.values()].flat().filter((source) => /^[a-z]+:\/\/|\./.test(source)));
+  assert.deepEqual([...hosts].sort(), ["https://*.analytics.google.com", "https://*.google-analytics.com", "https://*.googletagmanager.com", "https://checkout.stripe.com"]);
   assert.ok(![...directives.values()].flat().includes("*"));
 });
 

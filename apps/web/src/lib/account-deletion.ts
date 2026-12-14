@@ -707,6 +707,9 @@ export async function completeDeletion(deletionId: string, now: Date = new Date(
           files: files.length,
           unreadableBundleKeys: unreadable.length,
         };
+        // Through which advertisement or site the account came (src/lib/signup-origin.ts): the privacy statement
+        // keeps it as long as the account exists. The counts per day hold no account and stay.
+        await tx.userOrigin.deleteMany({ where: { userId: user.id } });
 
         const tax = { legalBasis: TAX_LAW, retainUntil: taxUntil };
         const security = { legalBasis: SECURITY, retainUntil: securityUntil };

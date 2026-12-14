@@ -734,10 +734,26 @@ Pages:
 | `/admin/customers` | customers, balance, hold, activity |
 | `/admin/verifications` | verification method, status, expiry and manual approval |
 | `/admin/payments` | top-ups and payment state |
+| `/admin/origins` | where visitors come from: visits per channel, source, campaign and first page, and the new accounts and customers that followed |
+| `/admin/analytics` | what Google sends: visits from Google Ads and Google search per day, campaign and search term, and whether the Google Analytics tag is on |
 | `/admin/email` | email outbox, flush and retry |
 | `/admin/workers` | worker status, leases, egress and current runs, register a worker and replace its token |
 | `/admin/egress` | pool, assignments, traffic, quarantine and release |
 | `/admin/audit` | audit log |
+
+### Visitor origin and Google Analytics
+
+The portal counts where visitors come from itself (`src/lib/visit-log.ts`). A person who opens a public page from outside the site adds one to the counter of that day, origin and page. The origin is read from the address (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, or the click id Google Ads adds) and otherwise from the page that sent the visitor. Nothing about the visitor is kept: no address, no browser, no cookie. A visitor who comes twice is two visits. The portal, the console and addresses with a secret in them are never counted.
+
+The origin of a new account is taken when its sign-in mail is asked for and written at the first sign-in (`src/lib/signup-origin.ts`). It comes from the `hmw_origin` cookie of a visitor who agreed to the cookies for statistics, or from an advertisement or site that led straight to the sign-in page. Without either the account is in the row "Not known".
+
+In Google Ads, give every campaign this suffix on its final address, so a visit carries its campaign and search term:
+
+```text
+utm_source=google&utm_medium=cpc&utm_campaign=<campaign name>&utm_term={keyword}
+```
+
+Google Analytics 4 is optional and needs consent. With `GA_MEASUREMENT_ID` set, a visitor of a public page is asked once; only after a yes the Google tag is loaded, and only on public pages (`src/components/consent.tsx`). In the Analytics property, keep "Page changes based on browser history events" switched off under Enhanced measurement: the site sends every page view itself, so a page of the portal is never reported. The cookie statement and the privacy statement describe all of this; change them together with the code.
 
 ### Cancel a run
 

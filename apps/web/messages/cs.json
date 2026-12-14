@@ -90,7 +90,16 @@
       "privacy": "Soukromí",
       "cookies": "Cookies",
       "all": "Všechny právní dokumenty"
-    }
+    },
+    "cookieChoice": "Nastavení souborů cookie"
+  },
+  "consent": {
+    "label": "Volba souborů cookie",
+    "title": "Můžeme tuto návštěvu započítat?",
+    "text": "Po souhlasu počítáme návštěvy pomocí Google Analytics a pamatujeme si, přes kterou reklamu nebo web návštěva přišla. K tomu jsou potřeba soubory cookie. Bez souhlasu se neukládají a web funguje v obou případech stejně.",
+    "allow": "Povolit",
+    "decline": "Odmítnout",
+    "more": "Prohlášení o souborech cookie"
   },
   "chat": {
     "title": "Otázky?",

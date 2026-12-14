@@ -90,7 +90,16 @@
       "privacy": "Zasebnost",
       "cookies": "Piškotki",
       "all": "Vsi pravni dokumenti"
-    }
+    },
+    "cookieChoice": "Nastavitve piškotkov"
+  },
+  "consent": {
+    "label": "Izbira piškotkov",
+    "title": "Ali smemo ta obisk prišteti?",
+    "text": "Po privolitvi štejemo obiske z Google Analytics in si zapomnimo, prek katerega oglasa ali spletnega mesta je obisk prišel. Za to so potrebni piškotki. Brez privolitve se ne nastavijo, spletno mesto pa v obeh primerih deluje enako.",
+    "allow": "Dovoli",
+    "decline": "Zavrni",
+    "more": "Izjava o piškotkih"
   },
   "chat": {
     "title": "Vprašanja?",

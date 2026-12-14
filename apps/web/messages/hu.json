@@ -90,7 +90,16 @@
       "privacy": "Adatvédelem",
       "cookies": "Sütik",
       "all": "Minden jogi dokumentum"
-    }
+    },
+    "cookieChoice": "Sütibeállítások"
+  },
+  "consent": {
+    "label": "Sütiválasztás",
+    "title": "Beleszámíthatjuk ezt a látogatást?",
+    "text": "Igen válasz után a Google Analytics segítségével számoljuk a látogatásokat, és megjegyezzük, melyik hirdetésen vagy webhelyen keresztül érkezett egy látogatás. Ehhez sütikre van szükség. Igen nélkül nem kerülnek elhelyezésre, és a webhely mindkét esetben ugyanúgy működik.",
+    "allow": "Engedélyezés",
+    "decline": "Elutasítás",
+    "more": "A sütinyilatkozat elolvasása"
   },
   "chat": {
     "title": "Kérdése van?",
