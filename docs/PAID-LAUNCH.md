@@ -1,11 +1,15 @@
 # Full go-live: what is ready, what is missing, and the order
 
-Status: **2026-12-10: the worker runs on the server and is registered; the portal still runs the
-previous build; the first real run is the next step.** The owner asked to go fully live: portal,
-real worker and payments. This file records the state, what is still missing, and the order. The
-preview runbook is [`deepseek/GO-LIVE-SERVER.md`](deepseek/GO-LIVE-SERVER.md) and the app contract is
-[`../deploy/README.md`](../deploy/README.md); where they say "preview, no payments, no worker", this
-file is the paid-launch variant.
+Status: **2026-12-14: LIVE.** Stripe runs on live keys (`rk_live_...`) with a configured webhook
+secret, the portal answers 200 on all public pages, the worker runs as the systemd service
+`hmw-worker`, and scan traffic leaves from the scan address `95.211.87.72` (uid policy route,
+`scripts/worker-egress-route.sh`). Four real runs were processed: three encrypted report bundles were
+delivered, including one Elite run on Orca **Ultra**; every run measured the scan address as its
+source. mitmproxy now logs every agent request. What remains is the business side: a standing abuse
+rota and marketing. The preview runbook is [`deepseek/GO-LIVE-SERVER.md`](deepseek/GO-LIVE-SERVER.md)
+and the app contract is [`../deploy/README.md`](../deploy/README.md); where they say "preview, no
+payments, no worker", this file is the paid-launch variant.
+
 
 ## 1. Ready in the repository
 
@@ -16,14 +20,13 @@ file is the paid-launch variant.
 - [x] **The worker host is set up and running (2026-12-10, 11:45 UTC).** On the LeaseWeb server
       (`s146123`, Ubuntu 24.04, user `hmw`) the checkout is at `1abbe22` and Node `24.24.0`, the DSH
       CLI (`0.2.2-rc.1`, headless profile on the DeepSeek default), nuclei `v3.11.1` with 14,727
-      templates are installed under `~/`. The worker runs from a tmux session `hmw-worker` with a
-      restart loop (`~/run-worker.sh`, log `~/hmw-worker.log`), is registered in the portal database
-      as `leaseweb-worker` with its source address **`95.211.87.72/32`** in an ACTIVE egress pool, and
-      answers `POST /api/worker/claim` with `200 {"run":null}`. Its heartbeat (`Worker.lastSeenAt`)
-      updates every few seconds.
-      Still open on the host: the systemd unit is installed but not enabled and Chromium is not
-      installed, both because `sudo` needs a password on this host; the userland setup bridges that
-      for HTTP scans and the HTML report.
+      templates are installed, plus Chromium and the mitmproxy request-log proxy. The worker runs as
+      the systemd service `hmw-worker` (enabled, `/etc/hmw/worker.env`, HOME `/var/lib/hmw`) and is
+      registered in the portal database as `leaseweb-worker` with source address
+      **`95.211.87.72/32`** in an ACTIVE egress pool; `POST /api/worker/claim` answers
+      `200 {"run":null}` and the heartbeat updates every few seconds. The host policy-routes the
+      worker user's traffic via the scan gateway so targets see `95.211.87.72`, never the website
+      address.
 - [x] Real scan adapter in the worker: `worker/scan-adapter.mjs` (single agent via `runner.mjs`, or the
       ten-lane swarm via `swarm.mjs` with `HMW_SCAN_ENGINE=swarm`), `worker/report-pipeline.mjs`
       (gated report, fails closed), wired in `worker/worker.mjs`.
