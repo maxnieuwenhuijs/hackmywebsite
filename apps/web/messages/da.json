@@ -90,7 +90,16 @@
       "privacy": "Privatliv",
       "cookies": "Cookies",
       "all": "Alle juridiske dokumenter"
-    }
+    },
+    "cookieChoice": "Cookieindstillinger"
+  },
+  "consent": {
+    "label": "Cookievalg",
+    "title": "Må vi tælle dette besøg med?",
+    "text": "Efter et ja tæller vi besøg med Google Analytics og husker, hvilken annonce eller hvilket websted et besøg kom fra. Det kræver cookies. Uden et ja bliver de ikke sat, og webstedet fungerer ens i begge tilfælde.",
+    "allow": "Tillad",
+    "decline": "Afvis",
+    "more": "Læs cookieerklæringen"
   },
   "chat": {
     "title": "Spørgsmål?",

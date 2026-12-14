@@ -90,7 +90,16 @@
       "privacy": "Prywatność",
       "cookies": "Cookies",
       "all": "Wszystkie dokumenty prawne"
-    }
+    },
+    "cookieChoice": "Ustawienia plików cookie"
+  },
+  "consent": {
+    "label": "Wybór plików cookie",
+    "title": "Czy możemy policzyć tę wizytę?",
+    "text": "Po zgodzie liczymy wizyty za pomocą Google Analytics i zapamiętujemy, z jakiej reklamy lub strony pochodzi wizyta. Do tego potrzebne są pliki cookie. Bez zgody nie są zapisywane, a strona działa tak samo w obu przypadkach.",
+    "allow": "Zezwól",
+    "decline": "Odrzuć",
+    "more": "Oświadczenie o plikach cookie"
   },
   "chat": {
     "title": "Pytania?",

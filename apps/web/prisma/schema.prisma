@@ -146,6 +146,7 @@ model User {
   emailChangeRequests EmailChangeRequest[]
   accountDeletions    AccountDeletion[]
   testOrders          TestOrder[]
+  origin              UserOrigin?
 }
 
 model Account {
@@ -1192,4 +1193,58 @@ model CreditNote {
   @@index([invoiceId])
   @@index([stripeRefundId])
   @@index([userId, issuedAt])
+}
+
+// Where visitors come from, counted per day (src/lib/visit-log.ts). One row per day and per origin: a
+// landing adds one to its counter. No visitor, no address and no cookie is kept, so a row says how many
+// came from where, never who. `landing` is one of the public pages, never an address with a secret in it.
+model VisitDay {
+  id       String   @id @default(cuid())
+  day      DateTime @db.Date
+  // sha256 of channel, source, medium, campaign, term and landing: the key of the counter.
+  keyHash  String   @db.Char(64)
+  channel  String   @db.VarChar(24)
+  source   String   @db.VarChar(64)
+  medium   String   @db.VarChar(32)
+  campaign String   @db.VarChar(96)
+  term     String   @db.VarChar(96)
+  landing  String   @db.VarChar(128)
+  visits   Int      @default(0)
+
+  @@unique([day, keyHash])
+  @@index([day, channel])
+}
+
+// The origin a browser showed when a sign-in mail was asked for (src/lib/signup-origin.ts). It waits here
+// for the first sign-in of that address and becomes the UserOrigin of the new account. The address itself
+// is not kept: the key is a keyed hash of it. A row is removed when it is used, or after 14 days.
+model SignupOrigin {
+  emailHash String   @id @db.Char(64)
+  channel   String   @db.VarChar(24)
+  source    String   @db.VarChar(64)
+  medium    String   @db.VarChar(32)
+  campaign  String   @db.VarChar(96)
+  term      String   @db.VarChar(96)
+  landing   String   @db.VarChar(128)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// Where a new account came from: written once, at its first sign-in, from the SignupOrigin of its address.
+// An account without a row signed up before this was measured, or its origin did not reach the sign-in page.
+model UserOrigin {
+  userId    String   @id
+  channel   String   @db.VarChar(24)
+  source    String   @db.VarChar(64)
+  medium    String   @db.VarChar(32)
+  campaign  String   @db.VarChar(96)
+  term      String   @db.VarChar(96)
+  landing   String   @db.VarChar(128)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([channel, createdAt])
+  @@index([createdAt])
 }

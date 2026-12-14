@@ -90,7 +90,16 @@
       "privacy": "Privatnost",
       "cookies": "Kolačići",
       "all": "Svi pravni dokumenti"
-    }
+    },
+    "cookieChoice": "Postavke kolačića"
+  },
+  "consent": {
+    "label": "Odabir kolačića",
+    "title": "Smijemo li ubrojiti ovaj posjet?",
+    "text": "Nakon pristanka brojimo posjete pomoću Google Analyticsa i pamtimo putem kojeg je oglasa ili stranice posjet došao. Za to su potrebni kolačići. Bez pristanka se ne postavljaju, a stranica radi jednako u oba slučaja.",
+    "allow": "Dopusti",
+    "decline": "Odbij",
+    "more": "Izjava o kolačićima"
   },
   "chat": {
     "title": "Pitanja?",

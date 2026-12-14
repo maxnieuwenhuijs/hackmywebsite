@@ -90,7 +90,16 @@
       "privacy": "Privātums",
       "cookies": "Sīkdatnes",
       "all": "Visi juridiskie dokumenti"
-    }
+    },
+    "cookieChoice": "Sīkdatņu iestatījumi"
+  },
+  "consent": {
+    "label": "Sīkdatņu izvēle",
+    "title": "Vai drīkstam ieskaitīt šo apmeklējumu?",
+    "text": "Pēc piekrišanas mēs skaitām apmeklējumus ar Google Analytics un atceramies, caur kuru reklāmu vai vietni apmeklējums nācis. Tam nepieciešamas sīkdatnes. Bez piekrišanas tās netiek iestatītas, un vietne abos gadījumos darbojas vienādi.",
+    "allow": "Atļaut",
+    "decline": "Noraidīt",
+    "more": "Lasīt sīkdatņu paziņojumu"
   },
   "chat": {
     "title": "Jautājumi?",

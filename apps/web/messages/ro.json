@@ -90,7 +90,16 @@
       "privacy": "Confidențialitate",
       "cookies": "Cookie-uri",
       "all": "Toate documentele juridice"
-    }
+    },
+    "cookieChoice": "Setări cookie-uri"
+  },
+  "consent": {
+    "label": "Alegerea cookie-urilor",
+    "title": "Putem număra această vizită?",
+    "text": "După un da, numărăm vizitele cu Google Analytics și reținem prin ce anunț sau site a venit o vizită. Pentru aceasta sunt necesare cookie-uri. Fără un da nu sunt plasate, iar site-ul funcționează la fel în ambele cazuri.",
+    "allow": "Permite",
+    "decline": "Refuză",
+    "more": "Declarația privind cookie-urile"
   },
   "chat": {
     "title": "Întrebări?",

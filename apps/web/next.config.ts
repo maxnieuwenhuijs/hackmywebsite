@@ -26,17 +26,25 @@ function stripeStandIn(): string {
 //   fonts and media a sealed report carries inside it (its frame inherits this policy and adds a
 //   stricter one of its own, REPORT_CSP in src/app/delivery/_lib/report-crypto.ts).
 // - form-action names Stripe: paying is a form on our site that ends on Stripe's checkout page.
-// - A service that adds a script or a picture of another host (an analytics script, a chat widget)
-//   must be added here, or the browser blocks it.
+// - A service that adds a script or a picture of another host (a chat widget) must be added here, or
+//   the browser blocks it.
+// - Google Analytics is the one such service (owner decision of 14 December 2026). Its tag is loaded
+//   only for a visitor who agreed to it, and only on public pages (src/components/consent.tsx), but
+//   the policy is one text for every visitor, so the hosts of the tag are named here: its script
+//   (script-src), where it reports to (connect-src) and the picture it reports with (img-src).
 // - In development React and Turbopack need eval and a websocket for live reload.
+const ANALYTICS_SCRIPT = "https://*.googletagmanager.com";
+const ANALYTICS_REPORT = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+const ANALYTICS_PICTURE = "https://*.google-analytics.com https://*.googletagmanager.com";
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ""} ${ANALYTICS_SCRIPT}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: ${ANALYTICS_PICTURE}`,
   "font-src 'self' data:",
   "media-src 'self' data:",
-  `connect-src 'self' blob:${development ? " ws: wss:" : ""}`,
+  `connect-src 'self' blob:${development ? " ws: wss:" : ""} ${ANALYTICS_REPORT}`,
   "worker-src 'self'",
   "frame-src 'self'",
   "object-src 'none'",

@@ -90,7 +90,16 @@
       "privacy": "Datenschutz",
       "cookies": "Cookies",
       "all": "Alle rechtlichen Dokumente"
-    }
+    },
+    "cookieChoice": "Cookie-Einstellungen"
+  },
+  "consent": {
+    "label": "Cookie-Auswahl",
+    "title": "Dürfen wir diesen Besuch mitzählen?",
+    "text": "Nach einem Ja zählen wir Besuche mit Google Analytics und merken uns, über welche Anzeige oder Website ein Besuch kam. Dafür sind Cookies nötig. Ohne ein Ja werden sie nicht gesetzt, und die Website funktioniert in beiden Fällen gleich.",
+    "allow": "Erlauben",
+    "decline": "Ablehnen",
+    "more": "Cookie-Erklärung lesen"
   },
   "chat": {
     "title": "Fragen?",

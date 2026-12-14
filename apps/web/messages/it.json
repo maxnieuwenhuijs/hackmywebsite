@@ -90,7 +90,16 @@
       "privacy": "Privacy",
       "cookies": "Cookie",
       "all": "Tutti i documenti legali"
-    }
+    },
+    "cookieChoice": "Impostazioni dei cookie"
+  },
+  "consent": {
+    "label": "Scelta dei cookie",
+    "title": "Possiamo contare questa visita?",
+    "text": "Dopo un sì, contiamo le visite con Google Analytics e ricordiamo tramite quale annuncio o sito è arrivata una visita. Per questo servono dei cookie. Senza un sì non vengono impostati, e il sito funziona allo stesso modo in entrambi i casi.",
+    "allow": "Consenti",
+    "decline": "Rifiuta",
+    "more": "Informativa sui cookie"
   },
   "chat": {
     "title": "Domande?",

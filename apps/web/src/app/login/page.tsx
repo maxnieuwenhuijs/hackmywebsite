@@ -15,12 +15,14 @@ import { hrefFor } from "@/lib/page-languages";
 import { sessionLimits } from "@/lib/session-core";
 import { currentSession } from "@/lib/sessions";
 import { SIGN_IN_CODES_PER_IP, SIGN_IN_CODE_LOCK_MINUTES } from "@/lib/sign-in-code-core";
+import { originForSignIn, rememberSignupOrigin } from "@/lib/signup-origin";
 import { BTN_PRIMARY } from "@/lib/ui";
 import { LanguagePicker } from "@/components/language-picker";
 import { getI18n, getT } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
 import { priceLabelText } from "../(portal)/run-status";
 import { DEFAULT_RETURN_PATH, returnPathFromUrl, safeReturnPath } from "./return-path";
+import { OriginField } from "./origin-field";
 import { CODE_INPUT } from "./two-factor/frame";
 
 export async function generateMetadata() {
@@ -107,6 +109,8 @@ async function loginAction(formData: FormData) {
   const next = safeReturnPath(formData.get("next"));
   const email = normalizeAddress(formData.get("email"));
   if (!email) redirect(loginUrl({ error: "email" }, next));
+  // Where this browser came from, for the account this sign-in may make (src/lib/signup-origin.ts).
+  await rememberSignupOrigin(email, formData.get("origin"));
 
   if (emailMode() === "resend") {
     const failure = await mailLink(email, next);
@@ -288,6 +292,8 @@ export default async function LoginPage({
   // Only when there is no newer news: a mail that is on its way, or an error.
   const ended = sent || error ? null : await endedLine(t);
   const nextField = next ? <input type="hidden" name="next" value={next} /> : null;
+  // What this request shows about where the visitor came from: an advertisement, another site, or nothing.
+  const origin = await originForSignIn();
 
   const alert = error ? (
     <div role="alert" className="mt-5 flex gap-3 rounded-[2px] border border-red-200 bg-red-50 p-4 text-sm text-red-800">
@@ -317,6 +323,7 @@ export default async function LoginPage({
       {alert}
       <form action={loginAction} className="mt-6">
         {nextField}
+        <OriginField value={origin} />
         <label className="text-xs font-medium text-slate-700" htmlFor="email">
           {t("workEmail")}
         </label>

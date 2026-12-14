@@ -16,6 +16,7 @@ import { SESSION_COOKIE_SECONDS } from "@/lib/session-core";
 import { noteActivity, readSession, startSession } from "@/lib/sessions";
 import { rememberSignInCode, takeSignInCode } from "@/lib/sign-in-code";
 import { newSignInCode } from "@/lib/sign-in-code-core";
+import { claimSignupOrigin } from "@/lib/signup-origin";
 import { staffRoleFor, type StaffRole } from "@/lib/staff-roles";
 
 // Sign-in.
@@ -301,6 +302,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const email = normalizeAddress(user.email);
         if (!id || !email) return null;
         const account = await bootstrapAccount(id, email);
+        // A new account gets the origin that waited for its address (src/lib/signup-origin.ts). Never in the way.
+        await claimSignupOrigin(id, email);
         // Remember the language this person signed in with (mail and the sealed report use it).
         const chosen = await requestLocaleOrNull();
         if (chosen) await saveUserLocale(id, chosen).catch(() => undefined);

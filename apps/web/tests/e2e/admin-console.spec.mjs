@@ -36,6 +36,8 @@ const PAGES = [
   ["Verifications", "/admin/verifications", false],
   ["Payments", "/admin/payments", false],
   ["Costs & margin", "/admin/costs", false],
+  ["Visitor origin", "/admin/origins", true],
+  ["Google", "/admin/analytics", true],
   ["Email", "/admin/email", false],
   ["Workers", "/admin/workers", false],
   ["Egress", "/admin/egress", true],

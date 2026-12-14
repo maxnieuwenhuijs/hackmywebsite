@@ -90,7 +90,16 @@
       "privacy": "Gizlilik",
       "cookies": "Çerezler",
       "all": "Tüm yasal belgeler"
-    }
+    },
+    "cookieChoice": "Çerez ayarları"
+  },
+  "consent": {
+    "label": "Çerez seçimi",
+    "title": "Bu ziyareti sayabilir miyiz?",
+    "text": "Evet yanıtından sonra ziyaretleri Google Analytics ile sayar ve bir ziyaretin hangi reklam veya site üzerinden geldiğini hatırlarız. Bunun için çerezler gerekir. Evet yanıtı olmadan çerezler yerleştirilmez ve site her iki durumda da aynı şekilde çalışır.",
+    "allow": "İzin ver",
+    "decline": "Reddet",
+    "more": "Çerez bildirimini oku"
   },
   "chat": {
     "title": "Sorunuz mu var?",

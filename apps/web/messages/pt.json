@@ -90,7 +90,16 @@
       "privacy": "Privacidade",
       "cookies": "Cookies",
       "all": "Todos os documentos legais"
-    }
+    },
+    "cookieChoice": "Definições de cookies"
+  },
+  "consent": {
+    "label": "Escolha de cookies",
+    "title": "Podemos contar esta visita?",
+    "text": "Depois de um sim, contamos as visitas com o Google Analytics e guardamos através de que anúncio ou site chegou uma visita. Para isso são necessários cookies. Sem um sim não são colocados, e o site funciona da mesma forma nos dois casos.",
+    "allow": "Permitir",
+    "decline": "Recusar",
+    "more": "Declaração de cookies"
   },
   "chat": {
     "title": "Dúvidas?",

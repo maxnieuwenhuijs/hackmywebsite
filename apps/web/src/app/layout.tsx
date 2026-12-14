@@ -8,12 +8,15 @@ import { GLOBAL_CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
 import { getLocale, getT, getVisitorLocale } from "@/i18n/server";
 import { chatProvider } from "@/lib/chat-core";
 import { COMPANY as COMPANY_DETAILS } from "@/lib/company";
+import { measurementIdFrom } from "@/lib/consent";
 import { hrefFor } from "@/lib/page-languages";
 import { shareImages } from "@/lib/share-image";
 import { FIRST_FONTS, FONTS_URL } from "@/lib/site-assets";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { countLanding } from "@/lib/visit-log";
 import { ChatHost } from "@/components/chat/chat-host";
 import { ChatLink } from "@/components/chat/chat-link";
+import { Consent, ConsentLink } from "@/components/consent";
 import { LocaleSync } from "@/components/locale-sync";
 import { Logo } from "@/components/logo";
 
@@ -61,6 +64,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const locale = await getLocale();
   const visitor = await getVisitorLocale();
   const t = await getT("footer");
+  // Where this visitor came from, as a count without a visitor (src/lib/visit-log.ts).
+  await countLanding();
+  // Google Analytics is used only where its measurement id is set, and only for a visitor who agreed
+  // (src/components/consent.tsx). Without the id there is no question, no cookie and no tag.
+  const measurementId = measurementIdFrom(process.env.GA_MEASUREMENT_ID);
   return (
     <html lang={locale} dir={directionOf(locale)}>
       <head>
@@ -75,6 +83,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           {children}
           {/* The window behind every "Questions?". Without a key it opens with the mail button only. */}
           <ChatHost available={chatProvider() !== null} />
+          {measurementId ? <Consent measurementId={measurementId} /> : null}
         </I18nProvider>
         <LocaleSync shown={locale} visitor={visitor} />
         <footer className="border-t border-slate-200 bg-white print:hidden">
@@ -132,6 +141,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   {t(`legal.${key}`)}
                 </Link>
               ))}
+              {/* An answer about cookies can be changed here at any time. */}
+              {measurementId ? <ConsentLink className="hover:text-slate-900">{t("cookieChoice")}</ConsentLink> : null}
             </nav>
           </div>
         </footer>

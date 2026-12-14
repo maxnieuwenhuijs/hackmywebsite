@@ -70,6 +70,7 @@ curl -fsS https://app.example.com/api/health
 - Stripe: `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`, both (see Stripe). There is no publishable key.
 - `ABUSE_EMAIL`, `ABUSE_PHONE` and `ABUSE_OFFICER_NAME` (see Abuse contact)
 - `DEEPSEEK_API_KEY` for the chat behind "Questions?". Without it the window only offers the mail button. Optional: `CHAT_DAILY_LIMIT` (500 questions a day, 0 switches the chat off) and `CHAT_MODEL`.
+- `GA_MEASUREMENT_ID` for Google Analytics 4, optional. With it, visitors of the public pages are asked for consent and the tag is loaded only after a yes. Without it there is no question and nothing of Google in any page.
 - `TRUSTED_PROXY_HOPS=1`
 - `ALLOW_DEV_LOGIN=0`
 - `ALLOW_DEV_ADMIN=0`

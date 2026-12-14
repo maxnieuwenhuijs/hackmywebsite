@@ -90,7 +90,16 @@
       "privacy": "Personvern",
       "cookies": "Informasjonskapsler",
       "all": "Alle juridiske dokumenter"
-    }
+    },
+    "cookieChoice": "Innstillinger for informasjonskapsler"
+  },
+  "consent": {
+    "label": "Valg av informasjonskapsler",
+    "title": "Kan vi telle med dette besøket?",
+    "text": "Etter et ja teller vi besøk med Google Analytics og husker hvilken annonse eller hvilket nettsted et besøk kom fra. Det krever informasjonskapsler. Uten et ja blir de ikke satt, og nettstedet fungerer likt i begge tilfeller.",
+    "allow": "Tillat",
+    "decline": "Avslå",
+    "more": "Les erklæringen om informasjonskapsler"
   },
   "chat": {
     "title": "Spørsmål?",

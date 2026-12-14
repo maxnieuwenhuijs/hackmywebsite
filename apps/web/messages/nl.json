@@ -90,7 +90,16 @@
       "privacy": "Privacy",
       "cookies": "Cookies",
       "all": "Alle juridische documenten"
-    }
+    },
+    "cookieChoice": "Cookie-instellingen"
+  },
+  "consent": {
+    "label": "Cookiekeuze",
+    "title": "Mogen we dit bezoek meetellen?",
+    "text": "Na een ja tellen we bezoeken met Google Analytics en onthouden we via welke advertentie of site een bezoek kwam. Daar zijn cookies voor nodig. Zonder ja worden ze niet geplaatst, en de site werkt hoe dan ook hetzelfde.",
+    "allow": "Toestaan",
+    "decline": "Weigeren",
+    "more": "Lees de cookieverklaring"
   },
   "chat": {
     "title": "Vragen?",
@@ -3906,6 +3915,8 @@
         "verifications": "Verificaties",
         "payments": "Betalingen",
         "costs": "Kosten en marge",
+        "origins": "Herkomst bezoekers",
+        "analytics": "Google",
         "email": "Mail",
         "workers": "Workers",
         "egress": "Bronadressen",
@@ -5183,6 +5194,141 @@
       "margin": "Marge",
       "legendBand": "Groen valt binnen de band van {min}x tot {max}x.",
       "legendTones": "Rood is te dun. Amber ligt boven de band: meer marge, maar mogelijk te duur voor de klant."
+    },
+    "origins": {
+      "eyebrow": "Marketing",
+      "title": "Waar bezoekers vandaan komen.",
+      "lead": "Bezoeken aan de openbare pagina's per site, zoekmachine of advertentie die ze stuurde, en wat ervan kwam: nieuwe accounts, betalende klanten en wat ze betaalden.",
+      "none": "(geen)",
+      "period": {
+        "label": "Periode",
+        "days": "{days} dagen"
+      },
+      "stats": {
+        "visits": "Bezoeken",
+        "visitsNote": "Gemiddeld {perDay} per dag",
+        "accounts": "Nieuwe accounts",
+        "accountsNote": "{known} met een bekende herkomst",
+        "customers": "Betalende klanten",
+        "customersNote": "Onder de nieuwe accounts van deze periode",
+        "paid": "Betaald",
+        "paidNote": "Door die klanten tot nu toe"
+      },
+      "how": {
+        "noVisitor": "Dit zijn de eigen tellingen van de site. Van een bezoeker wordt niets bewaard: geen adres, geen browser, geen cookie. Een bezoek is dus een binnenkomst, en wie twee keer komt telt als twee bezoeken.",
+        "counted": "Een bezoek telt als iemand van buiten de site een openbare pagina opent. Pagina's van het portaal en de console, programma's die zichzelf noemen en pagina's die een browser vooraf ophaalt tellen niet mee.",
+        "accounts": "De herkomst van een account wordt vastgelegd als de inlogmail wordt aangevraagd: uit de cookie van een bezoeker die akkoord ging met de cookies voor statistieken, of uit een advertentie of site die rechtstreeks naar de inlogpagina leidde. Zonder een van beide is de herkomst niet bekend en staat het account in de rij \"Niet bekend\".",
+        "utc": "Dagen zijn in UTC, en de periode eindigt vandaag."
+      },
+      "empty": {
+        "title": "Nog geen bezoeken geteld",
+        "text": "Het tellen begint bij de eerste persoon die van buiten de site een openbare pagina opent."
+      },
+      "perDay": {
+        "heading": "Bezoeken per dag",
+        "help": "De laatste {days} dagen, in UTC. Wijs een kolom aan, of ga erheen met de Tab-toets, voor het getal.",
+        "series": "Bezoeken",
+        "table": "Toon deze cijfers als tabel",
+        "day": "Dag"
+      },
+      "channels": {
+        "heading": "Per kanaal",
+        "help": "Hoeveel bezoeken elke ingang opleverde, en wat ervan kwam."
+      },
+      "sources": {
+        "heading": "Per bron en campagne",
+        "help": "De herkomsten met de meeste bezoeken. Een campagne is de utm_campaign van een advertentie of een getagde link."
+      },
+      "landings": {
+        "heading": "Waar een bezoek begint",
+        "help": "De eerste pagina van een bezoek."
+      },
+      "recent": {
+        "heading": "Nieuwste accounts",
+        "help": "De nieuwste accounts met een bekende herkomst, met de zoekterm van de advertentie als die er was.",
+        "none": "Geen nieuw account met een bekende herkomst in deze periode."
+      },
+      "columns": {
+        "channel": "Kanaal",
+        "visits": "Bezoeken",
+        "share": "Aandeel",
+        "accounts": "Nieuwe accounts",
+        "customers": "Betalend",
+        "paid": "Betaald",
+        "source": "Bron",
+        "medium": "Medium",
+        "campaign": "Campagne",
+        "page": "Pagina",
+        "account": "Account",
+        "origin": "Herkomst",
+        "term": "Zoekterm"
+      },
+      "channel": {
+        "google_ads": "Google Ads",
+        "paid": "Andere advertenties",
+        "google_organic": "Google zoeken",
+        "search": "Andere zoekmachines",
+        "ai": "AI-assistenten",
+        "social": "Sociale media",
+        "email": "E-mail",
+        "referral": "Andere sites",
+        "direct": "Direct",
+        "unknown": "Niet bekend"
+      }
+    },
+    "analytics": {
+      "eyebrow": "Marketing",
+      "title": "Wat Google ons brengt.",
+      "lead": "Bezoeken via Google Ads en via Google zoeken, geteld door de site zelf, met de accounts en klanten die volgden. Google Analytics toont meer detail voor de bezoekers die daarmee akkoord gingen.",
+      "tag": {
+        "heading": "Google Analytics",
+        "on": "Tag aan",
+        "off": "Tag uit",
+        "onText": "De tag staat aan voor metings-ID {id}. Hij wordt alleen geladen voor een bezoeker die ja zei op de cookies voor statistieken, en alleen op openbare pagina's: het portaal en rapportlinks worden nooit doorgegeven.",
+        "offText": "De tag staat uit omdat {name} op deze omgeving niet is ingesteld. Er wordt geen vraag over cookies gesteld en er wordt niets van Google geladen.",
+        "difference": "Een bezoeker die de cookies weigert staat wel in de cijfers op deze pagina en niet in Google Analytics, dus de twee tonen nooit hetzelfde getal.",
+        "open": "Open Google Analytics"
+      },
+      "stats": {
+        "adsVisits": "Bezoeken via Google Ads",
+        "adsVisitsNote": "{accounts, plural, one {# nieuw account} other {# nieuwe accounts}}",
+        "adsPaid": "Betaald na een advertentie",
+        "adsPaidNote": "{customers, plural, one {Door # klant} other {Door # klanten}}",
+        "organicVisits": "Bezoeken via Google zoeken",
+        "organicVisitsNote": "{accounts, plural, one {# nieuw account} other {# nieuwe accounts}}",
+        "organicPaid": "Betaald na een zoekopdracht",
+        "organicPaidNote": "{customers, plural, one {Door # klant} other {Door # klanten}}"
+      },
+      "how": {
+        "cost": "Wat een klik kostte staat in Google Ads, niet hier. Leg het betaalde bedrag van een campagne naast de kosten daar.",
+        "ads": "Een bezoek komt van Google Ads als het adres de klik-ID van Google bevat (gclid), of utm_source=google met utm_medium=cpc. De campagne en de zoekterm zijn utm_campaign en utm_term: geef elke campagne dat achtervoegsel in Google Ads, anders staan de bezoeken in de rij \"(geen)\".",
+        "organic": "Een bezoek komt van Google zoeken als de zoekpagina van Google het stuurde en het adres niets anders zegt. Google geeft niet door waarop is gezocht."
+      },
+      "empty": {
+        "title": "Nog niets van Google",
+        "text": "Het eerste bezoek via een Google-advertentie of via Google zoeken verschijnt hier."
+      },
+      "perDay": {
+        "heading": "Bezoeken via Google per dag"
+      },
+      "series": {
+        "ads": "Google Ads",
+        "organic": "Google zoeken"
+      },
+      "campaigns": {
+        "heading": "Google Ads per campagne",
+        "help": "De utm_campaign van het adres van de advertentie.",
+        "none": "Geen bezoek via een Google-advertentie in deze periode."
+      },
+      "terms": {
+        "heading": "Google Ads per zoekterm",
+        "help": "De utm_term van het adres van de advertentie: het zoekwoord dat de advertentie liet zien."
+      },
+      "organic": {
+        "heading": "Google zoeken per eerste pagina",
+        "help": "De pagina waarop een bezoeker via Google zoeken binnenkwam.",
+        "none": "Geen bezoek via Google zoeken in deze periode."
+      }
     },
     "customers": {
       "eyebrow": "Klanten",

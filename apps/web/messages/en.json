@@ -90,7 +90,16 @@
       "privacy": "Privacy",
       "cookies": "Cookies",
       "all": "All legal documents"
-    }
+    },
+    "cookieChoice": "Cookie settings"
+  },
+  "consent": {
+    "label": "Cookie choice",
+    "title": "May we count this visit?",
+    "text": "After a yes, we count visits with Google Analytics and remember through which advertisement or site a visit came. That takes cookies. Without a yes they are not set, and the site works the same either way.",
+    "allow": "Allow",
+    "decline": "Decline",
+    "more": "Read the cookie statement"
   },
   "chat": {
     "title": "Questions?",
@@ -3906,6 +3915,8 @@
         "verifications": "Verifications",
         "payments": "Payments",
         "costs": "Costs & margin",
+        "origins": "Visitor origin",
+        "analytics": "Google",
         "email": "Email",
         "workers": "Workers",
         "egress": "Egress",
@@ -5183,6 +5194,141 @@
       "margin": "Margin",
       "legendBand": "Green is inside the band of {min}x to {max}x.",
       "legendTones": "Red is too thin. Amber is above the band: more margin, but perhaps too expensive for the customer."
+    },
+    "origins": {
+      "eyebrow": "Marketing",
+      "title": "Where visitors come from.",
+      "lead": "Visits to the public pages by the site, search engine or advertisement that sent them, and what became of them: new accounts, paying customers and what they paid.",
+      "none": "(none)",
+      "period": {
+        "label": "Period",
+        "days": "{days} days"
+      },
+      "stats": {
+        "visits": "Visits",
+        "visitsNote": "{perDay} a day on average",
+        "accounts": "New accounts",
+        "accountsNote": "{known} with a known origin",
+        "customers": "Paying customers",
+        "customersNote": "Among the new accounts of this period",
+        "paid": "Paid",
+        "paidNote": "By those customers so far"
+      },
+      "how": {
+        "noVisitor": "These are the site's own counts. Nothing about a visitor is kept: no address, no browser, no cookie. So a visit is a landing, and a visitor who comes twice is two visits.",
+        "counted": "A visit is counted when a person opens a public page from outside the site. Pages of the portal and the console, programs that name themselves and pages a browser fetches ahead of a click are not counted.",
+        "accounts": "The origin of an account is taken when its sign-in mail is asked for: from the cookie of a visitor who agreed to the cookies for statistics, or from an advertisement or site that led straight to the sign-in page. Without either the origin is not known, and the account is in the row \"Not known\".",
+        "utc": "Days are in UTC, and the period ends today."
+      },
+      "empty": {
+        "title": "No visits counted yet",
+        "text": "Counting starts with the first person who opens a public page from outside the site."
+      },
+      "perDay": {
+        "heading": "Visits per day",
+        "help": "The last {days} days, in UTC. Point at a column, or move to it with the Tab key, for its figure.",
+        "series": "Visits",
+        "table": "Show these figures as a table",
+        "day": "Day"
+      },
+      "channels": {
+        "heading": "By channel",
+        "help": "How many visits each way in brought, and what became of them."
+      },
+      "sources": {
+        "heading": "By source and campaign",
+        "help": "The origins with the most visits. A campaign is the utm_campaign of an advertisement or a tagged link."
+      },
+      "landings": {
+        "heading": "Where a visit begins",
+        "help": "The first page of a visit."
+      },
+      "recent": {
+        "heading": "Latest new accounts",
+        "help": "The newest accounts with a known origin, with the search term of the advertisement when there was one.",
+        "none": "No new account with a known origin in this period."
+      },
+      "columns": {
+        "channel": "Channel",
+        "visits": "Visits",
+        "share": "Share",
+        "accounts": "New accounts",
+        "customers": "Paying",
+        "paid": "Paid",
+        "source": "Source",
+        "medium": "Medium",
+        "campaign": "Campaign",
+        "page": "Page",
+        "account": "Account",
+        "origin": "Origin",
+        "term": "Search term"
+      },
+      "channel": {
+        "google_ads": "Google Ads",
+        "paid": "Other advertisements",
+        "google_organic": "Google search",
+        "search": "Other search engines",
+        "ai": "AI assistants",
+        "social": "Social media",
+        "email": "Email",
+        "referral": "Other sites",
+        "direct": "Direct",
+        "unknown": "Not known"
+      }
+    },
+    "analytics": {
+      "eyebrow": "Marketing",
+      "title": "What Google sends us.",
+      "lead": "Visits from Google Ads and from Google search, counted by the site itself, with the accounts and customers that followed. Google Analytics has more detail for the visitors who agreed to it.",
+      "tag": {
+        "heading": "Google Analytics",
+        "on": "Tag on",
+        "off": "Tag off",
+        "onText": "The tag is on for measurement id {id}. It is loaded only for a visitor who said yes to the cookies for statistics, and only on public pages: the portal and report links are never reported.",
+        "offText": "The tag is off because {name} is not set on this deployment. No question about cookies is asked and nothing of Google is loaded.",
+        "difference": "A visitor who declines the cookies is in the figures on this page and not in Google Analytics, so the two never show the same number.",
+        "open": "Open Google Analytics"
+      },
+      "stats": {
+        "adsVisits": "Visits from Google Ads",
+        "adsVisitsNote": "{accounts, plural, one {# new account} other {# new accounts}}",
+        "adsPaid": "Paid after an advertisement",
+        "adsPaidNote": "{customers, plural, one {By # customer} other {By # customers}}",
+        "organicVisits": "Visits from Google search",
+        "organicVisitsNote": "{accounts, plural, one {# new account} other {# new accounts}}",
+        "organicPaid": "Paid after a search",
+        "organicPaidNote": "{customers, plural, one {By # customer} other {By # customers}}"
+      },
+      "how": {
+        "cost": "What a click cost is in Google Ads, not here. Set the paid amount of a campaign against its cost there.",
+        "ads": "A visit is from Google Ads when its address carries the click id Google adds (gclid), or utm_source=google with utm_medium=cpc. The campaign and the search term are utm_campaign and utm_term: give every campaign that suffix in Google Ads, or its visits are in the row \"(none)\".",
+        "organic": "A visit is from Google search when Google's search page sent it and the address says nothing else. Google does not pass on what was searched for."
+      },
+      "empty": {
+        "title": "Nothing from Google yet",
+        "text": "The first visit from a Google advertisement or from Google search shows up here."
+      },
+      "perDay": {
+        "heading": "Visits from Google per day"
+      },
+      "series": {
+        "ads": "Google Ads",
+        "organic": "Google search"
+      },
+      "campaigns": {
+        "heading": "Google Ads by campaign",
+        "help": "The utm_campaign of the advertisement's address.",
+        "none": "No visit from a Google advertisement in this period."
+      },
+      "terms": {
+        "heading": "Google Ads by search term",
+        "help": "The utm_term of the advertisement's address: the keyword that showed the advertisement."
+      },
+      "organic": {
+        "heading": "Google search by first page",
+        "help": "The page a visitor from Google search landed on.",
+        "none": "No visit from Google search in this period."
+      }
     },
     "customers": {
       "eyebrow": "Customers",

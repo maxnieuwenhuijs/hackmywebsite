@@ -90,7 +90,16 @@
       "privacy": "Privacidad",
       "cookies": "Cookies",
       "all": "Todos los documentos legales"
-    }
+    },
+    "cookieChoice": "Configuración de cookies"
+  },
+  "consent": {
+    "label": "Elección de cookies",
+    "title": "¿Podemos contar esta visita?",
+    "text": "Tras un sí, contamos las visitas con Google Analytics y recordamos a través de qué anuncio o sitio llegó una visita. Para eso hacen falta cookies. Sin un sí no se instalan, y el sitio funciona igual en ambos casos.",
+    "allow": "Permitir",
+    "decline": "Rechazar",
+    "more": "Leer la declaración de cookies"
   },
   "chat": {
     "title": "¿Preguntas?",
