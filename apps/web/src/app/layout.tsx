@@ -40,8 +40,8 @@ const LEGAL_LINKS = [
   { key: "all", href: "/legal" },
 ] as const;
 
-/** A column heading of the footer: small, in the blue of the logo. Arabic keeps its letters joined. */
-const FOOTER_HEAD = "text-xs font-semibold uppercase tracking-[0.08em] text-blue-600 rtl:tracking-normal";
+/** A column heading of the footer: small and grey, as the owner liked it in the old footer. Arabic keeps its letters joined. */
+const FOOTER_HEAD = "text-xs font-semibold uppercase tracking-[0.06em] text-slate-400 rtl:tracking-normal";
 const FOOTER_LINK = "w-fit text-sm text-slate-600 transition-colors hover:text-blue-700";
 
 /** A column of links under a small heading. Not a nav of its own: the menu of the site is the one in the header. */
