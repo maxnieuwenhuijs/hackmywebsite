@@ -11,9 +11,9 @@ model through to the worker.
 - The customer sees a short explanation that Elite agents work more thoroughly and use more tokens per
   task, so the price is higher. No token counts or provider costs are shown.
 - Prices when Elite is ticked (excluding VAT):
-  - Quick scan **€349** instead of €249
-  - Pentest **€1.390** instead of €990
-  - Deep **€3.490** instead of €2.490
+  - Quick scan **€361** instead of €249
+  - Pentest **€1,436** instead of €990
+  - Deep **€3,611** instead of €2,490
 - A clean Elite result keeps the Elite clean fee of its package (2026-12-10): **€100 / €150 / €300**
   for Quick scan / Pentest / Deep, against €50 / €100 / €200 on Flash
   (`ELITE_CLEAN_FEE_CENTS` and `cleanFeeCents(tier, premium)` in `src/lib/pricing.ts`); the rest of
@@ -28,17 +28,23 @@ model through to the worker.
 
 ## How the prices were set
 
-The Quick scan is measured: Ultra cost $30.17 for a comparable run, which at 12.5x is about €347,
-rounded to €349. The Pentest and Deep Elite prices are the same **40% uplift** provisionally, until
-those scopes are benchmarked on their own. Do not treat them as measured margins.
+An Elite run is not flat Ultra: the swarm keeps every lane on Flash and puts only the final gate on
+Ultra with gate multiplier 4 (swarm.mjs), so the uplift is (1 - 0.15) + 0.15 x 4 = **1.45** on every
+package, rounded to whole euros: €361 / €1,436 / €3,611. The unit test premium.test.mjs holds
+that derivation against swarm.mjs. The earlier flat-Ultra proposal of €349 and a 40% uplift is
+history, kept in [ORCA-BENCHMARK-2026-12-09.md](ORCA-BENCHMARK-2026-12-09.md) and
+[COST-MODEL.md](COST-MODEL.md); those figures are not the shipped prices.
 
 ## Still open
 
-- The real worker adapter must switch to the Ultra profile when `claim.premium` is true and report
-  tokens/model back. The admin cost tool (`/admin/costs`) then shows the premium run's real margin.
+- Done (2026-12-13): the worker switches per claim (worker/scan-adapter.mjs) and the swarm
+  gives the lanes Flash and the gate Ultra (swarm.mjs); it reports the model and the
+  worker-metered cost, and the live Elite run of 2026-12-13 ran orca/orcacyber-ultra-1.0. The
+  portal's token estimate on /admin/costs prices every token at the reported model, so for an
+  Elite run it is an upper bound; internalCostCents is the real cost and the settlement uses it.
 - The final Overseer gate failure was repaired on 2026-12-09: the model had written invalid JSON
   (`"why","reproduced"`), not failed to answer. The parser now repairs that; replaying the captured
   final report on a scan copy gave a passing gate with 47 verdicts. A fresh Ultra run must still confirm
   it end to end before an Elite run is sold.
 - The code and the `premium_agents` migration are deployed (2026-12-09). The worker claim carries
-  `premium` and `requestedModel`; the real adapter still has to select the Ultra profile from it.
+  `premium` and `requestedModel`; the worker selects the model per run from those fields.

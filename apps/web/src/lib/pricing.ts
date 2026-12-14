@@ -30,11 +30,12 @@ export const CLEAN_FEE_CENTS: Record<CleanFeeTier, number> = { RECON: 5_000, PEN
 
 /**
  * Elite agents cost more, so a clean Elite run keeps a higher fee: at least €100, and the run's
- * own cap rounded up to the next €50.
+ * own cap rounded up to the next €50. The cap follows the Elite price (the base price x 1.45:
+ * lanes on Flash, the gate on Ultra) divided by the markup.
  *
- *   Quick scan  cap €27.92  -> €100
- *   Pentest     cap €111.20 -> €150
- *   Deep        cap €279.20 -> €300
+ *   Quick scan  cap €28.88  -> €100
+ *   Pentest     cap €114.88 -> €150
+ *   Deep        cap €288.88 -> €300
  */
 export const ELITE_CLEAN_FEE_CENTS: Record<CleanFeeTier, number> = { RECON: 10_000, PENTEST: 15_000, DEEP: 30_000 };
 

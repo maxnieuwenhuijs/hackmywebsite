@@ -124,6 +124,10 @@ function aiUsageUpdate(run: Run, report: AiReport): Prisma.RunUpdateManyMutation
   const modelId = report.model ?? run.aiModel ?? undefined;
   if (report.model) data.aiModel = report.model;
   if (report.provider) data.aiProvider = report.provider;
+  // For an Elite run the worker reports the gate's model (Ultra) for the whole run, but only the
+  // gate runs Ultra: the lanes stay on Flash. This token estimate therefore prices every token at
+  // the reported model and is an upper bound for Elite runs; the worker-metered internalCostCents
+  // is the real cost and the settlement uses that.
   const model = modelFor(modelId);
   const tokens = report.tokens ?? (run.inputTokens + run.outputTokens + run.cacheReadTokens > 0
     ? { input: run.inputTokens, output: run.outputTokens, cacheRead: run.cacheReadTokens }

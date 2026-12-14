@@ -15,9 +15,14 @@ refund = charge − keep                     (credit to the balance, 42 days; ab
 
 | Package | Price Flash | Keep Flash | Refund Flash | Price Elite | Keep Elite | Refund Elite |
 |---|---:|---:|---:|---:|---:|---:|
-| Quick scan (`RECON`) | €249 | €50 | €199 | €349 | €100 | €249 |
-| Pentest (`PENTEST`) | €990 | €100 | €890 | €1,390 | €150 | €1,240 |
-| Deep (`DEEP`) | €2,490 | €200 | €2,290 | €3,490 | €300 | €3,190 |
+| Quick scan (`RECON`) | €249 | €50 | €199 | €361 | €100 | €261 |
+| Pentest (`PENTEST`) | €990 | €100 | €890 | €1,436 | €150 | €1,286 |
+| Deep (`DEEP`) | €2,490 | €200 | €2,290 | €3,611 | €300 | €3,311 |
+
+The Elite price is the base price x 1.45: an Elite run keeps the lanes on Flash and puts the final
+gate on Ultra with gate multiplier 4 (swarm.mjs), so the uplift is (1 - 0.15) + 0.15 x 4 = 1.45,
+rounded to whole euros. packages.ts is the source of the prices and the unit test
+premium.test.mjs holds that derivation against swarm.mjs.
 
 ## 2. How the number is calculated
 
@@ -31,9 +36,9 @@ fee = max(floor, cap rounded up to the next €50)     floor = €50 (Flash) or 
 
 | Package | cap Flash | fee Flash | cap Elite | fee Elite |
 |---|---:|---:|---:|---:|
-| Quick scan | €19.92 | **€50** (floor) | €27.92 | **€100** (floor) |
-| Pentest | €79.20 | **€100** | €111.20 | **€150** |
-| Deep | €199.20 | **€200** | €279.20 | **€300** |
+| Quick scan | €19.92 | **€50** (floor) | €28.88 | **€100** (floor) |
+| Pentest | €79.20 | **€100** | €114.88 | **€150** |
+| Deep | €199.20 | **€200** | €288.88 | **€300** |
 
 Two properties the unit test `apps/web/tests/unit/money-pricing.test.mjs` holds:
 

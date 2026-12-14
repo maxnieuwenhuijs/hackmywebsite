@@ -1,5 +1,11 @@
 # OrcaRouter model benchmark - Flash vs Ultra (2026-12-09, corrected)
 
+**Status 2026-12-14 (read first):** this benchmark compares *flat* Ultra with flat Flash. The shipped
+Elite design does not run flat Ultra: the swarm keeps the lanes on Flash and puts only the final gate
+on Ultra (gate multiplier 4, swarm.mjs), which is why the Elite price is 1.45x the package
+(€361 / €1,436 / €3,611) rather than the €349/40% figures used further down. Those figures are kept
+as the measurement history of the flat-Ultra experiment.
+
 Target: `https://reislastminute.nl`, with the owner's authorization. Same scope, same roster tier
 (standard, 8 lanes), same swarm settings (`mode: swarm`, `aggressive: false`), same DSH version
 (`0.2.2-rc.1`) and the same prompts. Only the model and the budget arm differed.
