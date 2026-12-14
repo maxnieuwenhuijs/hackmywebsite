@@ -3,6 +3,7 @@ import type { Prisma, Run, RunAuthorization, RunStatus, Worker } from "@prisma/c
 import { prisma } from "@/lib/db";
 import { isPublishableRange } from "@/lib/abuse-contact";
 import { audit } from "@/lib/audit";
+import { sanitizeWorkerMetrics } from "@/lib/capacity";
 import { notify, type NotifyInput } from "@/lib/notifications";
 import { createDeliveryForBundle, removeBundleFile, validateBundleUpload, writeBundleFile } from "@/lib/report-bundle";
 import {
@@ -301,11 +302,26 @@ async function startGate(run: Run, now: Date): Promise<Gate> {
  * Hand the oldest run that may start to this worker. Answers { run: null } when
  * there is nothing to do, with a reason when the worker itself is the cause.
  * `demo` is for the in-process demo worker, which sends no traffic and needs no egress.
+ * `hostMetrics` is the optional numbers block of the claim body (worker/host-metrics.mjs).
  */
-export async function claimNextRun(worker: Worker, options: { demo?: boolean; scannerUserAgent?: unknown } = {}) {
+export async function claimNextRun(
+  worker: Worker,
+  options: { demo?: boolean; scannerUserAgent?: unknown; hostMetrics?: unknown } = {},
+) {
   const now = new Date();
   // The User-Agent this worker's scanner sends. Kept with the run for abuse replies.
   const scannerUserAgent = cleanScannerUserAgent(options.scannerUserAgent);
+  // Host metrics ride on every claim, a busy one included: they feed the capacity view on
+  // /admin/workers. Nonsense is dropped, never refused, so an old worker still gets its runs.
+  const hostMetrics = sanitizeWorkerMetrics(options.hostMetrics);
+  if (hostMetrics) {
+    await quietly("host metrics", () =>
+      prisma.worker.updateMany({
+        where: { id: worker.id, status: { not: "DISABLED" } },
+        data: { hostMetrics: hostMetrics as unknown as Prisma.InputJsonObject, hostMetricsAt: now },
+      }),
+    );
+  }
   await enforceStopDeadlines(now);
   await recoverExpiredLeases(now);
 
@@ -481,6 +497,9 @@ export async function heartbeatRun(worker: Worker, runId: string, body: unknown,
   const input = isPlainObject(body) ? body : {};
   const version = shortText(input.version, 100);
   const observedIp = shortText(input.egressIp, 64);
+  // Optional host numbers (worker/host-metrics.mjs). Bad ones are ignored: a heartbeat is
+  // never refused for its metrics, and an older worker sends none at all.
+  const hostMetrics = sanitizeWorkerMetrics(input.host);
   const run = await ownedRun(worker, runId);
   assertWorking(run);
   const now = new Date();
@@ -498,7 +517,13 @@ export async function heartbeatRun(worker: Worker, runId: string, body: unknown,
   }
   await prisma.worker.updateMany({
     where: { id: worker.id, status: { not: "DISABLED" } },
-    data: { lastSeenAt: now, status: "ONLINE", ...(version ? { version } : {}), ...(egress.measured ? { egressLastSeenAt: now } : {}) },
+    data: {
+      lastSeenAt: now,
+      status: "ONLINE",
+      ...(version ? { version } : {}),
+      ...(egress.measured ? { egressLastSeenAt: now } : {}),
+      ...(hostMetrics ? { hostMetrics: hostMetrics as unknown as Prisma.InputJsonObject, hostMetricsAt: now } : {}),
+    },
   });
 
   const fresh = (await prisma.run.findUnique({ where: { id: run.id } })) ?? run;

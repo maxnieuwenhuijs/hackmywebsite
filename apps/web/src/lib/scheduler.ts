@@ -74,6 +74,13 @@ export const JOBS = {
     intervalEnv: "ABUSE_ALERT_INTERVAL_MS",
     defaultMs: 5 * MINUTE,
   },
+  opsAlerts: {
+    label: "Mail the operations desk when the worker pool runs out of capacity or a worker stops",
+    load: () => import("@/lib/ops-alerts"),
+    fn: "runOpsAlertJob",
+    intervalEnv: "OPS_ALERT_INTERVAL_MS",
+    defaultMs: 5 * MINUTE,
+  },
   accounts: {
     label: "Complete account deletions after their 7 days of cooling-off",
     load: () => import("@/lib/account-deletion"),

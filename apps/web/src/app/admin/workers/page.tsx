@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin, staffCan } from "@/lib/authz";
 import { STAFF_ROLE_LABELS } from "@/lib/staff-roles";
 import { prisma } from "@/lib/db";
+import { capacityConfig, capacityTotals, sanitizeWorkerMetrics, workerCapacity, workerSilent } from "@/lib/capacity";
 import { WORKER_LIVE_MS, egressTables, egressVerdict, isWorkerLive } from "@/lib/queue";
 import { workerPepperConfigured } from "@/lib/worker-auth";
 import { Icon } from "@/components/icon";
@@ -11,6 +12,7 @@ import { getT } from "@/i18n/server";
 import type { Translate } from "@/i18n/translator";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import { setWorkerStatusAction, updateWorkerEgressAction } from "./actions";
+import { CapacityPanel } from "./capacity-panel";
 import { RegisterWorkerForm, RotateTokenForm } from "./worker-forms";
 
 export const dynamic = "force-dynamic";
@@ -75,7 +77,7 @@ export default async function AdminWorkersPage({
   const can = staffCan(admin.role);
   const query = await searchParams;
   const now = new Date();
-  const [workers, tables] = await Promise.all([
+  const [workers, tables, working, queuedRuns] = await Promise.all([
     prisma.worker.findMany({
       orderBy: { name: "asc" },
       include: {
@@ -88,6 +90,8 @@ export default async function AdminWorkersPage({
       },
     }),
     egressTables(),
+    prisma.run.groupBy({ by: ["workerId"], where: { status: { in: ["RUNNING", "REPORTING"] } }, _count: { _all: true } }),
+    prisma.run.count({ where: { status: "QUEUED" } }),
   ]);
   const live = workers.filter((worker) => isWorkerLive(worker, now)).length;
   const named = workers.find((worker) => worker.name === query.worker)?.name ?? null;
@@ -108,6 +112,41 @@ export default async function AdminWorkersPage({
   }
   /** Live and able to take a run: what a customer's queue text counts as a scanner that is online. */
   const ready = workers.filter((worker) => isWorkerLive(worker, now) && blocker(worker) === null).length;
+
+  // Capacity: the host numbers each worker sent (validated again on read, an old worker has
+  // none) against the worker's declared run limit, summed over the pool and compared with the queue.
+  const capacityConfigForPage = capacityConfig();
+  const activeByWorker = new Map<string, number>();
+  for (const row of working) {
+    if (row.workerId) activeByWorker.set(row.workerId, row._count._all);
+  }
+  const metricsByWorker = new Map(workers.map((worker) => [worker.id, sanitizeWorkerMetrics(worker.hostMetrics)]));
+  const capacityWorkers = workers.map((worker) => ({
+    id: worker.id,
+    name: worker.name,
+    status: worker.status,
+    lastSeenAt: worker.lastSeenAt,
+    capabilities: worker.capabilities,
+    activeRuns: activeByWorker.get(worker.id) ?? 0,
+  }));
+  const totals = capacityTotals(capacityWorkers, metricsByWorker, queuedRuns, { now, config: capacityConfigForPage });
+  const capacityRows = workers.map((worker, index) => {
+    const source = capacityWorkers[index];
+    const metrics = metricsByWorker.get(worker.id) ?? null;
+    const capacity = workerCapacity(source, metrics, capacityConfigForPage);
+    return {
+      id: worker.id,
+      name: worker.name,
+      status: worker.status,
+      lastSeenAt: worker.lastSeenAt,
+      metrics,
+      metricsAt: worker.hostMetricsAt,
+      activeRuns: source.activeRuns,
+      capacity,
+      // A silent worker is down even while its old numbers still sit on the row.
+      verdict: workerSilent(source, now) ? ("worker down" as const) : capacity.verdict,
+    };
+  });
 
   return (
     <div>
@@ -142,6 +181,8 @@ export default async function AdminWorkersPage({
         <p>{t("more.data")}</p>
         <p>{t("more.online")}</p>
       </MoreInfo>
+
+      <CapacityPanel rows={capacityRows} totals={totals} now={now} />
 
       <div className="mt-8 space-y-4">
         {workers.length === 0 ? (

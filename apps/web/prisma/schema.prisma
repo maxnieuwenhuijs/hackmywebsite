@@ -374,6 +374,11 @@ model Worker {
   status       WorkerStatus @default(OFFLINE)
   version      String?
   capabilities Json?
+  // Host metrics the worker sends with every claim and heartbeat, after validation by
+  // src/lib/capacity.ts (worker/host-metrics.mjs collects them). Null on older workers or
+  // after a bad report: the capacity view then falls back to the declared capabilities.
+  hostMetrics  Json?
+  hostMetricsAt DateTime?
   egressPeer   String?
   egressIp     String?
   egressRange  String?

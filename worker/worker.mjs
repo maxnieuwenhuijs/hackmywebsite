@@ -28,6 +28,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { createRequestLog } from "./request-log.mjs";
+import { collectHostMetrics } from "./host-metrics.mjs";
 import { runSwarmScan } from "./scan-adapter.mjs";
 import { swarmEngineArgs } from "./engine-start.mjs";
 import { buildReportHtml as buildRealReportHtml } from "./report-pipeline.mjs";
@@ -445,7 +446,7 @@ async function processRun(claim) {
   async function beat() {
     const egressIp = await observeEgress();
     try {
-      const answer = await post(`/api/worker/runs/${run.id}/heartbeat`, { version: VERSION, ...(egressIp ? { egressIp } : {}) });
+      const answer = await post(`/api/worker/runs/${run.id}/heartbeat`, { version: VERSION, ...(egressIp ? { egressIp } : {}), host: collectHostMetrics() });
       read(answer);
       return answer;
     } catch (error) {
@@ -629,7 +630,7 @@ async function loop() {
   while (!stopping) {
     let claim = null;
     try {
-      claim = await post("/api/worker/claim", { scannerUserAgent: SCANNER_USER_AGENT });
+      claim = await post("/api/worker/claim", { scannerUserAgent: SCANNER_USER_AGENT, host: collectHostMetrics() });
     } catch (error) {
       log("claim failed", { error: error instanceof Error ? error.message : String(error) });
     }
