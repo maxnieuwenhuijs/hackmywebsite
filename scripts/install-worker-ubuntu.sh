@@ -78,6 +78,11 @@ check_all() {
   else echo "scan directory:  MISSING ($HMW_REPO/scans)"; failed=1; fi
   if id "$HMW_USER" >/dev/null 2>&1; then echo "worker user:     $HMW_USER"; else echo "worker user:     MISSING ($HMW_USER)"; failed=1; fi
   if [ -f /etc/hmw/worker.env ]; then echo "worker env:      /etc/hmw/worker.env (mode $(stat -c '%a' /etc/hmw/worker.env))"; else echo "worker env:      MISSING (/etc/hmw/worker.env)"; failed=1; fi
+  if [ -x "$HMW_STATE/.venvs/mit/bin/mitmdump" ]; then
+    echo "mitmproxy:       $HMW_STATE/.venvs/mit/bin/mitmdump"
+  else
+    echo "mitmproxy:       missing (optional: the full request log needs it; scans still run)"
+  fi
   echo
   if [ "$failed" -ne 0 ]; then die "the worker host is not ready (see MISSING above)"; fi
   echo "The worker host is ready. Next: fill /etc/hmw/worker.env, register the worker on /admin/workers, then 'systemctl start hmw-worker'."
@@ -102,7 +107,7 @@ apt-get install -y --no-install-recommends \
   libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 \
   libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 2>/dev/null \
   || apt-get install -y --no-install-recommends \
-  ca-certificates curl gnupg git unzip jq build-essential libnss3 libatk1.0-0 libatk-bridge2.0-0 \
+  ca-certificates curl gnupg git unzip jq build-essential python3-venv libnss3 libatk1.0-0 libatk-bridge2.0-0 \
   libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0
 
 # ------------------------------------------------------------------------- node
@@ -223,6 +228,26 @@ install -d -m 750 -o "$HMW_USER" -g "$HMW_USER" "$HMW_STATE/.dsh"
 # writable by the worker user, so the directory gets its own owner.
 if [ -d "$HMW_REPO" ]; then
   install -d -m 750 -o "$HMW_USER" -g "$HMW_USER" "$HMW_REPO/scans"
+fi
+
+
+# ------------------------------------------------------------------ mitmproxy
+# The worker starts one mitmdump per scan as the logging proxy (worker/egress-proxy.py): every
+# request the agents send (probe.mjs, curl, nuclei through worker/bin/nuclei, raw sockets) lands in
+# the run's request log. Without it the worker still scans, but the log only has probe.mjs rows.
+log "mitmproxy (request-log proxy)"
+if [ ! -x "$HMW_STATE/.venvs/mit/bin/mitmdump" ]; then
+  install -d -m 750 -o "$HMW_USER" -g "$HMW_USER" "$HMW_STATE/.venvs"
+  python3 -m venv "$HMW_STATE/.venvs/mit"
+  "$HMW_STATE/.venvs/mit/bin/pip" install --quiet --upgrade pip
+  "$HMW_STATE/.venvs/mit/bin/pip" install --quiet mitmproxy \
+    || warn "mitmproxy install failed (the worker keeps scanning; the full request log stays off)"
+  chown -R "$HMW_USER:$HMW_USER" "$HMW_STATE/.venvs"
+fi
+if [ -x "$HMW_STATE/.venvs/mit/bin/mitmdump" ]; then
+  echo "mitmdump: $("$HMW_STATE/.venvs/mit/bin/mitmdump" --version 2>&1 | head -1)"
+else
+  warn "mitmdump missing: the request log falls back to probe.mjs only"
 fi
 if [ ! -f /etc/hmw/worker.env ]; then
   if [ -f "$HMW_REPO/deploy/worker.env.example" ]; then

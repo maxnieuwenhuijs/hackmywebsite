@@ -139,6 +139,12 @@ Then:
 3. register the host on `/admin/workers` and its source address on `/admin/egress`,
 4. `systemctl enable --now hmw-worker` and watch `journalctl -u hmw-worker -f`.
 
+
+The installer also adds **mitmproxy** in a venv at `/var/lib/hmw/.venvs/mit`. The worker starts one
+`mitmdump` per scan as the request-log proxy (`worker/egress-proxy.py`), so probe.mjs, curl, nuclei
+(through the `worker/bin/nuclei` shim) and raw sockets all end up in the run's request log. It is
+fail-open: without mitmproxy the worker still scans and the log falls back to probe.mjs rows. Set
+`HMW_EGRESS_PROXY=0` to switch the proxy off. Keep `/var/lib/hmw/.venvs` owned by the worker user.
 The script installs the **worker** host; the portal host needs only Docker and Compose. The nuclei
 command in `prompts/pentest.md` is portable now: on Linux it runs `nuclei` from PATH with
 `$HMW_NUCLEI_TEMPLATES`, and the legacy Windows path is kept for the current laptop worker.
