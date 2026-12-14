@@ -93,7 +93,12 @@
       "referral": "Soovitustingimused",
       "all": "Kõik õigusdokumendid"
     },
-    "cookieChoice": "Küpsiste seaded"
+    "cookieChoice": "Küpsiste seaded",
+    "heads": {
+      "product": "Toode",
+      "help": "Abi",
+      "legal": "Õigusteave"
+    }
   },
   "consent": {
     "label": "Küpsiste valik",

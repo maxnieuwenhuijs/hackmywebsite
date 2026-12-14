@@ -93,7 +93,12 @@
       "referral": "Referral terms",
       "all": "All legal documents"
     },
-    "cookieChoice": "Cookie settings"
+    "cookieChoice": "Cookie settings",
+    "heads": {
+      "product": "Product",
+      "help": "Help",
+      "legal": "Legal"
+    }
   },
   "consent": {
     "label": "Cookie choice",

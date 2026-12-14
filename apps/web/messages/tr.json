@@ -93,7 +93,12 @@
       "referral": "Yönlendirme koşulları",
       "all": "Tüm yasal belgeler"
     },
-    "cookieChoice": "Çerez ayarları"
+    "cookieChoice": "Çerez ayarları",
+    "heads": {
+      "product": "Ürün",
+      "help": "Yardım",
+      "legal": "Yasal"
+    }
   },
   "consent": {
     "label": "Çerez seçimi",

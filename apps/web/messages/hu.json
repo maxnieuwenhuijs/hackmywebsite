@@ -93,7 +93,12 @@
       "referral": "Ajánlói feltételek",
       "all": "Minden jogi dokumentum"
     },
-    "cookieChoice": "Sütibeállítások"
+    "cookieChoice": "Sütibeállítások",
+    "heads": {
+      "product": "Termék",
+      "help": "Súgó",
+      "legal": "Jogi információk"
+    }
   },
   "consent": {
     "label": "Sütiválasztás",

@@ -93,7 +93,12 @@
       "referral": "紹介規約",
       "all": "法的文書の一覧"
     },
-    "cookieChoice": "Cookie の設定"
+    "cookieChoice": "Cookie の設定",
+    "heads": {
+      "product": "製品",
+      "help": "ヘルプ",
+      "legal": "法的情報"
+    }
   },
   "consent": {
     "label": "Cookie の選択",

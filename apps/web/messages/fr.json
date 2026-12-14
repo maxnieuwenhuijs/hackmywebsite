@@ -93,7 +93,12 @@
       "referral": "Conditions de parrainage",
       "all": "Tous les documents juridiques"
     },
-    "cookieChoice": "Paramètres des cookies"
+    "cookieChoice": "Paramètres des cookies",
+    "heads": {
+      "product": "Produit",
+      "help": "Aide",
+      "legal": "Juridique"
+    }
   },
   "consent": {
     "label": "Choix des cookies",

@@ -93,7 +93,12 @@
       "referral": "Zasady programu poleceń",
       "all": "Wszystkie dokumenty prawne"
     },
-    "cookieChoice": "Ustawienia plików cookie"
+    "cookieChoice": "Ustawienia plików cookie",
+    "heads": {
+      "product": "Produkt",
+      "help": "Pomoc",
+      "legal": "Informacje prawne"
+    }
   },
   "consent": {
     "label": "Wybór plików cookie",

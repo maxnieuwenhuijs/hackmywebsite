@@ -93,7 +93,12 @@
       "referral": "Ieteikumu noteikumi",
       "all": "Visi juridiskie dokumenti"
     },
-    "cookieChoice": "Sīkdatņu iestatījumi"
+    "cookieChoice": "Sīkdatņu iestatījumi",
+    "heads": {
+      "product": "Produkts",
+      "help": "Palīdzība",
+      "legal": "Juridiskā informācija"
+    }
   },
   "consent": {
     "label": "Sīkdatņu izvēle",

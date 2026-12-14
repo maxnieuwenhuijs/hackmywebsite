@@ -93,7 +93,12 @@
       "referral": "Suositteluehdot",
       "all": "Kaikki oikeudelliset asiakirjat"
     },
-    "cookieChoice": "Evästeasetukset"
+    "cookieChoice": "Evästeasetukset",
+    "heads": {
+      "product": "Tuote",
+      "help": "Tuki",
+      "legal": "Lakiasiat"
+    }
   },
   "consent": {
     "label": "Evästevalinta",

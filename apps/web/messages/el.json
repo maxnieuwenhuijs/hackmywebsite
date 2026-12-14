@@ -93,7 +93,12 @@
       "referral": "Όροι παραπομπών",
       "all": "Όλα τα νομικά έγγραφα"
     },
-    "cookieChoice": "Ρυθμίσεις cookies"
+    "cookieChoice": "Ρυθμίσεις cookies",
+    "heads": {
+      "product": "Προϊόν",
+      "help": "Βοήθεια",
+      "legal": "Νομικά"
+    }
   },
   "consent": {
     "label": "Επιλογή cookies",

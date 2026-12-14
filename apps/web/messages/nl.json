@@ -93,7 +93,12 @@
       "referral": "Verwijzingsvoorwaarden",
       "all": "Alle juridische documenten"
     },
-    "cookieChoice": "Cookie-instellingen"
+    "cookieChoice": "Cookie-instellingen",
+    "heads": {
+      "product": "Product",
+      "help": "Hulp",
+      "legal": "Juridisch"
+    }
   },
   "consent": {
     "label": "Cookiekeuze",

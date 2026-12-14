@@ -93,7 +93,12 @@
       "referral": "Rekomendacijų sąlygos",
       "all": "Visi teisiniai dokumentai"
     },
-    "cookieChoice": "Slapukų nustatymai"
+    "cookieChoice": "Slapukų nustatymai",
+    "heads": {
+      "product": "Produktas",
+      "help": "Pagalba",
+      "legal": "Teisinė informacija"
+    }
   },
   "consent": {
     "label": "Slapukų pasirinkimas",

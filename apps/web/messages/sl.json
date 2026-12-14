@@ -93,7 +93,12 @@
       "referral": "Pogoji priporočil",
       "all": "Vsi pravni dokumenti"
     },
-    "cookieChoice": "Nastavitve piškotkov"
+    "cookieChoice": "Nastavitve piškotkov",
+    "heads": {
+      "product": "Izdelek",
+      "help": "Pomoč",
+      "legal": "Pravno"
+    }
   },
   "consent": {
     "label": "Izbira piškotkov",

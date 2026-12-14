@@ -93,7 +93,12 @@
       "referral": "Uvjeti preporuka",
       "all": "Svi pravni dokumenti"
     },
-    "cookieChoice": "Postavke kolačića"
+    "cookieChoice": "Postavke kolačića",
+    "heads": {
+      "product": "Proizvod",
+      "help": "Pomoć",
+      "legal": "Pravno"
+    }
   },
   "consent": {
     "label": "Odabir kolačića",

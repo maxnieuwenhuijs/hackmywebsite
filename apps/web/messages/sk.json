@@ -93,7 +93,12 @@
       "referral": "Podmienky odporúčaní",
       "all": "Všetky právne dokumenty"
     },
-    "cookieChoice": "Nastavenia súborov cookie"
+    "cookieChoice": "Nastavenia súborov cookie",
+    "heads": {
+      "product": "Produkt",
+      "help": "Pomoc",
+      "legal": "Právne informácie"
+    }
   },
   "consent": {
     "label": "Voľba súborov cookie",

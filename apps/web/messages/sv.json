@@ -93,7 +93,12 @@
       "referral": "Värvningsvillkor",
       "all": "Alla juridiska dokument"
     },
-    "cookieChoice": "Kakinställningar"
+    "cookieChoice": "Kakinställningar",
+    "heads": {
+      "product": "Produkt",
+      "help": "Hjälp",
+      "legal": "Juridiskt"
+    }
   },
   "consent": {
     "label": "Val av kakor",

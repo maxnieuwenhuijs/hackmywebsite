@@ -93,7 +93,12 @@
       "referral": "推荐条款",
       "all": "全部法律文件"
     },
-    "cookieChoice": "Cookie 设置"
+    "cookieChoice": "Cookie 设置",
+    "heads": {
+      "product": "产品",
+      "help": "帮助",
+      "legal": "法律信息"
+    }
   },
   "consent": {
     "label": "Cookie 选择",

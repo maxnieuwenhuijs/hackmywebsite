@@ -93,7 +93,12 @@
       "referral": "Condiții de referral",
       "all": "Toate documentele juridice"
     },
-    "cookieChoice": "Setări cookie-uri"
+    "cookieChoice": "Setări cookie-uri",
+    "heads": {
+      "product": "Produs",
+      "help": "Ajutor",
+      "legal": "Informații legale"
+    }
   },
   "consent": {
     "label": "Alegerea cookie-urilor",

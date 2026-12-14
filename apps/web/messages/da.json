@@ -93,7 +93,12 @@
       "referral": "Henvisningsbetingelser",
       "all": "Alle juridiske dokumenter"
     },
-    "cookieChoice": "Cookieindstillinger"
+    "cookieChoice": "Cookieindstillinger",
+    "heads": {
+      "product": "Produkt",
+      "help": "Hjælp",
+      "legal": "Juridisk"
+    }
   },
   "consent": {
     "label": "Cookievalg",

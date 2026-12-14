@@ -93,7 +93,12 @@
       "referral": "Termos de referência",
       "all": "Todos os documentos legais"
     },
-    "cookieChoice": "Definições de cookies"
+    "cookieChoice": "Definições de cookies",
+    "heads": {
+      "product": "Produto",
+      "help": "Ajuda",
+      "legal": "Jurídico"
+    }
   },
   "consent": {
     "label": "Escolha de cookies",

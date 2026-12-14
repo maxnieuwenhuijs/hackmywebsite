@@ -93,7 +93,12 @@
       "referral": "Condiciones de referidos",
       "all": "Todos los documentos legales"
     },
-    "cookieChoice": "Configuración de cookies"
+    "cookieChoice": "Configuración de cookies",
+    "heads": {
+      "product": "Producto",
+      "help": "Ayuda",
+      "legal": "Legal"
+    }
   },
   "consent": {
     "label": "Elección de cookies",

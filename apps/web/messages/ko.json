@@ -93,7 +93,12 @@
       "referral": "추천 약관",
       "all": "모든 법적 문서"
     },
-    "cookieChoice": "쿠키 설정"
+    "cookieChoice": "쿠키 설정",
+    "heads": {
+      "product": "제품",
+      "help": "도움말",
+      "legal": "법적 고지"
+    }
   },
   "consent": {
     "label": "쿠키 선택",
