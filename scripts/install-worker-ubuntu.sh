@@ -238,10 +238,21 @@ fi
 log "mitmproxy (request-log proxy)"
 if [ ! -x "$HMW_STATE/.venvs/mit/bin/mitmdump" ]; then
   install -d -m 750 -o "$HMW_USER" -g "$HMW_USER" "$HMW_STATE/.venvs"
-  python3 -m venv "$HMW_STATE/.venvs/mit"
-  "$HMW_STATE/.venvs/mit/bin/pip" install --quiet --upgrade pip
-  "$HMW_STATE/.venvs/mit/bin/pip" install --quiet mitmproxy \
-    || warn "mitmproxy install failed (the worker keeps scanning; the full request log stays off)"
+  rm -rf "$HMW_STATE/.venvs/mit"
+  # --without-pip also works when ensurepip/python3-venv is not installed; get-pip fills pip in.
+  python3 -m venv --without-pip "$HMW_STATE/.venvs/mit" \
+    || warn "venv creation failed; the request log stays on probe.mjs only"
+  if [ -x "$HMW_STATE/.venvs/mit/bin/python" ] && [ ! -x "$HMW_STATE/.venvs/mit/bin/pip" ]; then
+    if curl -fsSL --max-time 60 https://bootstrap.pypa.io/get-pip.py -o "$HMW_STATE/.venvs/get-pip.py"; then
+      "$HMW_STATE/.venvs/mit/bin/python" "$HMW_STATE/.venvs/get-pip.py" --no-warn-script-location >/dev/null 2>&1 || true
+    fi
+    rm -f "$HMW_STATE/.venvs/get-pip.py"
+  fi
+  if [ -x "$HMW_STATE/.venvs/mit/bin/pip" ]; then
+    "$HMW_STATE/.venvs/mit/bin/pip" install --quiet --upgrade pip >/dev/null 2>&1 || true
+    "$HMW_STATE/.venvs/mit/bin/pip" install --quiet mitmproxy \
+      || warn "mitmproxy install failed (the worker keeps scanning; the full request log stays off)"
+  fi
   chown -R "$HMW_USER:$HMW_USER" "$HMW_STATE/.venvs"
 fi
 if [ -x "$HMW_STATE/.venvs/mit/bin/mitmdump" ]; then
