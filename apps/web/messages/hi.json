@@ -73,7 +73,7 @@
     "tagline": "केवल अनुमति प्राप्त जाँचें। जाँच शुरू होने से पहले स्वामित्व सत्यापित किया जाता है।",
     "pricing": "कीमतें",
     "guides": "गाइड",
-    "referral": "Referral programme",
+    "referral": "रेफ़रल प्रोग्राम",
     "start": "शुरू करें",
     "signIn": "साइन इन करें",
     "reportAbuse": "दुरुपयोग की रिपोर्ट करें",
@@ -90,7 +90,7 @@
       "terms": "शर्तें",
       "privacy": "गोपनीयता",
       "cookies": "कुकीज़",
-      "referral": "Referral terms",
+      "referral": "रेफ़रल की शर्तें",
       "all": "सभी कानूनी दस्तावेज़"
     },
     "cookieChoice": "कुकी सेटिंग्स"
@@ -138,7 +138,7 @@
     "signIn": "साइन इन करें",
     "start": "शुरू करें",
     "intel": "खतरे",
-    "referral": "Referral",
+    "referral": "रेफ़र करें",
     "menu": "मेन्यू"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "रेफ़रल प्रोग्राम | hackmywebsite.ai",
+    "metaDescription": "किसी वेबसाइट मालिक को hackmywebsite.ai पर रेफ़र करें और उनके पहले 12 महीनों में हर पेड टेस्ट पर हमें जो मिलता है उसका {pct}% कमाएँ। देखें यह कैसे काम करता है, आप कितना कमाते हैं और कैसे जुड़ते हैं।",
+    "eyebrow": "रेफ़रल प्रोग्राम",
+    "title": "वेबसाइट रेफ़र करें। {pct}% कमाएँ।",
+    "intro": "क्या आप किसी ऐसी कंपनी को जानते हैं जिसकी वेबसाइट की जाँच होनी चाहिए? उसे अपना निजी लिंक भेजें। अगर वह पेड टेस्ट ऑर्डर करती है, तो आप उसके पहले 12 महीनों में हर टेस्ट पर हमें मिलने वाली रकम का {pct}% कमाते हैं।",
+    "cta": "अपना लिंक पाने के लिए हमें मेल करें",
+    "mailSubject": "रेफ़रल प्रोग्राम",
+    "howLink": "देखें यह कैसे काम करता है",
+    "termsLink": "रेफ़रल की शर्तें पढ़ें",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "यह कैसे काम करता है",
+      "intro": "आपके शेयर किए लिंक से लेकर आपके खाते में भुगतान तक, पाँच कदमों में।",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "हम आपका निजी लिंक बनाते हैं",
+          "text": "हमें मेल करें और हम आपको रेफ़रर के रूप में दर्ज करेंगे। आपको hackmywebsite.ai/r/<code> के रूप में एक या अधिक लिंक मिलेंगे। हर लिंक पर उसका अपना लेबल हो सकता है, जैसे कोई न्यूज़लेटर या कोई ग्राहक।"
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "आपका विज़िटर लिंक खोलता है",
+          "text": "लिंक इस साइट का कुकी (hmw_ref) {days} दिनों के लिए सेट करता है, ताकि हम देख सकें कि विज़िट आपके ज़रिए आई है। विज़िटर खाता बनाने से पहले जो पहला मान्य लिंक खोलता है, वही गिना जाता है।"
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "नया ग्राहक खाता बनाता है और ऑर्डर करता है",
+          "text": "जब कोई विज़िटर उस ब्राउज़र में नया खाता बनाता है और टेस्ट ऑर्डर करता है, तो खाता आपके नाम दर्ज होता है। जो खाते पहले से थे वे नहीं गिने जाते, और आपके अपने ईमेल पते वाला खाता भी नहीं।"
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "पहले {months} महीनों में हर पेड टेस्ट पर आप कमाते हैं",
+          "text": "जो हर टेस्ट दर्ज खाता भुगतान करता है और उसके पहले पेड टेस्ट के {months} कैलेंडर महीनों के भीतर निपटाया जाता है, वह आपको कमीशन देता है। पहला पेड टेस्ट गिना जाता है और समय शुरू करता है।"
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "हम हर महीने {min} से भुगतान करते हैं",
+          "text": "जब कम से कम {min} का कमीशन बकाया हो, तो हम उस महीने बैंक ट्रांसफ़र से भुगतान करते हैं। हम हर भुगतान का ब्योरा आपको ईमेल करते हैं; हमारी टीम हर रेफ़रर के लिए वही ब्योरा रखती है।"
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "आप कितना कमाते हैं",
+      "intro": "कमीशन एक टेस्ट की शुद्ध प्राप्त आय का {pct}% है, VAT को छोड़कर। सामान्य टेस्ट में यह वास्तव में ली गई कीमत का {pct}% होता है:",
+      "package": "पैकेज",
+      "price": "कीमत",
+      "fee": "आपका कमीशन",
+      "early": "जो टेस्ट जल्दी खत्म होता है या रोका जाता है, उसका शुल्क किए गए काम के हिसाब से होता है, कीमत तक। आप उस रकम का {pct}% कमाते हैं।",
+      "note": "उदाहरण VAT को छोड़कर हैं। Deep टेस्ट {deep} से शुरू होता है; बड़े दायरे का समझौता माँग पर होता है, और कमीशन ली गई कीमत के साथ चलता है।",
+      "cleanTitle": "साफ़ टेस्ट",
+      "cleanIntro": "जब टेस्ट साफ़ नतीजे के साथ लौटता है, तो ग्राहक सिर्फ़ पैकेज की तय रकम चुकाता है। कमीशन उस तय रकम का {pct}% है जो हम रखते हैं:",
+      "cleanFeeFlash": "तय रकम (Flash)",
+      "yourFeeFlash": "आपका कमीशन (Flash)",
+      "cleanFeeElite": "तय रकम (Elite)",
+      "yourFeeElite": "आपका कमीशन (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "नियम",
+      "intro": "संक्षिप्त रूप। रेफ़रल की शर्तें पूरा समझौता हैं।",
+      "newCustomers": "सिर्फ़ नए ग्राहक। आपका लिंक खुलने पर जो खाता पहले से मौजूद था, वह कभी आपके नाम नहीं गिना जाता।",
+      "firstLink": "पहला मान्य लिंक गिना जाता है। खाता बनते समय ही एक बार दर्ज होता है; बाद का लिंक या बाद की विज़िट इसे नहीं बदलती।",
+      "oneReferrer": "हर खाते के लिए एक रेफ़रर। एक खाता सिर्फ़ एक ही रेफ़रर को कमीशन दे सकता है।",
+      "selfReferral": "स्वयं को रेफ़र करना शामिल नहीं है। आपके जैसे ही ईमेल पते वाला खाता आपके नाम नहीं गिना जाता, और आपकी अपनी खरीदारी से कभी कमीशन नहीं मिलता।",
+      "paidTests": "सिर्फ़ पेड टेस्ट से कमाई होती है। विफल, बिना नतीजे वाला, माफ़ किया गया या मुफ़्त टेस्ट कुछ नहीं देता, और बैलेंस का टॉप-अप भी नहीं।",
+      "vat": "VAT आधार से बाहर है। कमीशन VAT रहित रकम का {pct}% है।",
+      "window": "अवधि खाते के पहले पेड टेस्ट से {months} कैलेंडर महीने है। वह पहला पेड टेस्ट गिना जाता है और समय शुरू करता है; उन महीनों के बाद निपटाया गया टेस्ट कुछ नहीं देता।",
+      "correction": "जो कमीशन अभी तक नहीं दिया गया है, उसे हम ठीक या रद्द कर सकते हैं, उदाहरण के लिए जब टेस्ट का भुगतान वापस किया जाए, उलटा जाए या उस पर आपत्ति हो, या जब किसी लिंक का भ्रामक तरीके से इस्तेमाल हुआ हो।"
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "भुगतान",
+      "monthly": "हम महीने में एक बार भुगतान करते हैं। भुगतान तब होता है जब कम से कम {min} का कमीशन बकाया हो; कम रकम बकाया रहती है और किसी बाद के महीने में दी जाती है।",
+      "manual": "हम हाथ से बैंक ट्रांसफ़र से भुगतान करते हैं। अपने कमीशन पर टैक्स की ज़िम्मेदारी आपकी है; अगर आप VAT के लिए पंजीकृत हैं, तो भुगतान के लिए कानून के अनुसार हमें इनवॉइस या रसीद भेजें।",
+      "overview": "जब हम भुगतान करते हैं, तो हम आपको ईमेल से भुगतान का ब्योरा भेजते हैं: रकम, तरीका, संदर्भ और वे कमीशन जो उसमें शामिल हैं। हमारी टीम हर रेफ़रर के लिए वही ब्योरा रखती है।",
+      "terms": "पूरे नियम रेफ़रल की शर्तों में पढ़ें"
     },
     "faq": {
-      "title": "Questions",
+      "title": "सवाल",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "भुगतान कब मिलेगा?",
+        "a": "महीने में एक बार, जब कम से कम {min} का कमीशन बकाया हो। हम बैंक ट्रांसफ़र से भुगतान करते हैं और आपको ईमेल से भुगतान का ब्योरा भेजते हैं: रकम, तरीका, संदर्भ और वे कमीशन जो उसमें शामिल हैं।"
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "नया ग्राहक कौन गिना जाता है?",
+        "a": "कोई ऐसा व्यक्ति जो आपका लिंक खोलने के बाद नया खाता बनाता है। जो खाते पहले से थे वे नहीं गिने जाते, और आपके जैसे ही ईमेल पते वाला खाता भी नहीं।"
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "साफ़ टेस्ट क्या है, और उससे क्या कमाई होती है?",
+        "a": "टेस्ट तब साफ़ गिना जाता है जब कवरेज पूरा था, मध्यम या उससे ऊपर कुछ भी पुष्ट नहीं हुआ और उच्च या गंभीर स्तर पर कुछ भी संदेहास्पद नहीं है। तब ग्राहक सिर्फ़ पैकेज की तय रकम चुकाता है, और आप उसका {pct}% कमाते हैं; ऊपर के टेबल रकमें दिखाते हैं।"
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "मेरा लिंक कितने समय तक गिना जाता है?",
+        "a": "लिंक कुकी (hmw_ref) को {days} दिनों के लिए सेट करता है, और खाता बनते समय दर्ज होता है। खाते के पहले पेड टेस्ट के {months} कैलेंडर महीनों के भीतर निपटाया गया हर पेड टेस्ट आपको कमीशन देता है।"
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "क्या मुझे VAT में पंजीकृत होना ज़रूरी है?",
+        "a": "नहीं। अगर आप VAT के लिए पंजीकृत हैं, तो भुगतान के लिए कानून के अनुसार हमें इनवॉइस या रसीद भेजें। अपने कमीशन पर टैक्स की ज़िम्मेदारी आपकी है।"
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "क्या अपनी ही कंपनी को रेफ़र करना मान्य है?",
+        "a": "नहीं। स्वयं को रेफ़र करना शामिल नहीं है: आपके जैसे ही ईमेल पते वाला खाता आपके नाम नहीं गिना जाता, और आपकी अपनी खरीदारी से कभी कमीशन नहीं मिलता।"
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "कैसे जुड़ें",
+      "before": "मेल करें",
+      "after": "और हम आपका रेफ़रर और आपके लिंक बनाएँगे। लिंक हम आपको ईमेल करेंगे। इस पेज पर कोई फ़ॉर्म और कोई साइन-अप नहीं है।"
     }
   }
 }

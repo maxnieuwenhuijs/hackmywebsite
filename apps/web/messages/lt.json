@@ -73,7 +73,7 @@
     "tagline": "Tik leistini vertinimai. Nuosavybė patikrinama prieš pradedant testą.",
     "pricing": "Kainos",
     "guides": "Gidai",
-    "referral": "Referral programme",
+    "referral": "Rekomendacijų programa",
     "start": "Pradėti",
     "signIn": "Prisijungti",
     "reportAbuse": "Pranešti apie piktnaudžiavimą",
@@ -90,7 +90,7 @@
       "terms": "Sąlygos",
       "privacy": "Privatumas",
       "cookies": "Slapukai",
-      "referral": "Referral terms",
+      "referral": "Rekomendacijų sąlygos",
       "all": "Visi teisiniai dokumentai"
     },
     "cookieChoice": "Slapukų nustatymai"
@@ -138,7 +138,7 @@
     "signIn": "Prisijungti",
     "start": "Pradėti",
     "intel": "Grėsmės",
-    "referral": "Referral",
+    "referral": "Rekomenduoti",
     "menu": "Meniu"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Rekomendacijų programa | hackmywebsite.ai",
+    "metaDescription": "Rekomenduokite svetainės savininką hackmywebsite.ai ir uždirbkite {pct}% to, ką gauname už kiekvieną mokamą testą per pirmus 12 mėnesių. Sužinokite, kaip tai veikia, ką uždirbate ir kaip prisijungti.",
+    "eyebrow": "Rekomendacijų programa",
+    "title": "Rekomenduokite svetainę. Uždirbkite {pct}%.",
+    "intro": "Pažįstate įmonę, kurios svetainę verta išbandyti? Nusiųskite jai savo asmeninę nuorodą. Jei ji užsakys mokamą testą, uždirbsite {pct}% to, ką už jį gauname, už kiekvieną testą per pirmus 12 mėnesių.",
+    "cta": "Parašykite mums dėl savo nuorodos",
+    "mailSubject": "Rekomendacijų programa",
+    "howLink": "Sužinokite, kaip tai veikia",
+    "termsLink": "Perskaitykite rekomendacijų sąlygas",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Kaip tai veikia",
+      "intro": "Nuo nuorodos, kurią dalijatės, iki išmokėjimo į jūsų sąskaitą, per penkis žingsnius.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Sukuriame jūsų asmeninę nuorodą",
+          "text": "Parašykite mums ir užregistruosime jus kaip rekomenduotoją. Gausite vieną ar daugiau nuorodų formatu hackmywebsite.ai/r/<code>. Kiekviena nuoroda gali turėti savo žymą, pavyzdžiui, naujienlaiškį arba klientą."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Jūsų lankytojas atidaro nuorodą",
+          "text": "Nuoroda nustato šios svetainės slapuką (hmw_ref) {days} dienų, kad matytume, jog apsilankymas atėjo per jus. Skaičiuojama pirmoji galiojanti nuoroda, kurią lankytojas atidaro prieš sukurdamas paskyrą."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Naujas klientas susikuria paskyrą ir užsako",
+          "text": "Kai lankytojas toje naršyklėje susikuria naują paskyrą ir užsako testą, paskyra priskiriama jums. Paskyros, kurios jau egzistavo, neskaičiuojamos, kaip ir paskyra su jūsų pačių el. pašto adresu."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Uždirbate už kiekvieną mokamą testą per pirmus {months} mėnesių",
+          "text": "Kiekvienas testas, kurį apmoka priskirta paskyra ir kuris atsiskaitomas per {months} kalendorinius mėnesius nuo pirmo jos mokamo testo, jums atneša atlygį. Pirmas mokamas testas skaičiuojamas ir pradeda terminą."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Išmokame kas mėnesį nuo {min}",
+          "text": "Kai mokėtina ne mažiau kaip {min} atlygių, išmokame juos tą mėnesį banko pavedimu. Kiekvieno išmokėjimo apžvalgą siunčiame jums el. paštu; mūsų komanda veda tą pačią apžvalgą kiekvienam rekomenduotojui."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Ką uždirbate",
+      "intro": "Atlygis yra {pct}% grynųjų gautų testų pajamų, be PVM. Už įprastą testą tai {pct}% faktiškai priskaičiuotos kainos:",
+      "package": "Paketas",
+      "price": "Kaina",
+      "fee": "Jūsų atlygis",
+      "early": "Testas, kuris baigiasi anksčiau arba sustabdomas, apmokestinamas už atliktą darbą, ne daugiau nei kaina. Uždirbate {pct}% tos sumos.",
+      "note": "Pavyzdžiai be PVM. Deep testas prasideda nuo {deep}; didesnė apimtis derinama pagal užklausą, o atlygis seka priskaičiuotą kainą.",
+      "cleanTitle": "Švarus testas",
+      "cleanIntro": "Kai testas grįžta švarus, klientas moka tik fiksuotą paketo sumą. Atlygis yra {pct}% fiksuotos sumos, kurią pasiliekame:",
+      "cleanFeeFlash": "Fiksuota suma (Flash)",
+      "yourFeeFlash": "Jūsų atlygis (Flash)",
+      "cleanFeeElite": "Fiksuota suma (Elite)",
+      "yourFeeElite": "Jūsų atlygis (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Taisyklės",
+      "intro": "Trumpoji versija. Rekomendacijų sąlygos yra visa sutartis.",
+      "newCustomers": "Tik nauji klientai. Paskyra, kuri jau egzistavo atidarius jūsų nuorodą, niekada nepriskiriama jums.",
+      "firstLink": "Skaičiuojama pirmoji galiojanti nuoroda. Priskyrimas įvyksta vieną kartą, paskyros sukūrimo momentu; vėlesnė nuoroda ar vėlesnis apsilankymas to nekeičia.",
+      "oneReferrer": "Vienas rekomenduotojas vienai paskyrai. Paskyra gali atnešti atlygį tik vienam rekomenduotojui.",
+      "selfReferral": "Savirekomendacija neleidžiama. Paskyra su tuo pačiu el. pašto adresu kaip jūsų nepriskiriama jums, o jūsų pačių pirkiniai niekada neatneša atlygio.",
+      "paidTests": "Uždirbama tik iš mokamų testų. Nepavykęs, be rezultato, atleistas nuo mokesčio arba nemokamas testas nieko neatneša, kaip ir kredito papildymas.",
+      "vat": "PVM neįtraukiamas į bazę. Atlygis yra {pct}% sumos be PVM.",
+      "window": "Terminas yra {months} kalendorinių mėnesių nuo pirmo mokamo paskyros testo. Tas pirmas mokamas testas skaičiuojamas ir pradeda terminą; testas, atsiskaitytas po tų mėnesių, nieko neatneša.",
+      "correction": "Galime ištaisyti arba anuliuoti dar neišmokėtą atlygį, pavyzdžiui, kai mokėjimas už testą grąžinamas, atšaukiamas arba ginčijamas, arba kai nuoroda buvo panaudota klaidinamai."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Išmokėjimai",
+      "monthly": "Išmokame kartą per mėnesį. Išmokama, kai mokėtina ne mažiau kaip {min} atlygių; mažesnės sumos lieka mokėtinos ir išmokamos vėlesnį mėnesį.",
+      "manual": "Išmokame rankiniu būdu banko pavedimu. Už savo atlygio mokesčius atsakote patys; jei esate PVM mokėtojas, išmokėjimui mums siunčiate sąskaitą faktūrą arba kvitą, kaip reikalauja įstatymai.",
+      "overview": "Kai išmokame, el. paštu siunčiame jums išmokėjimo apžvalgą: sumą, būdą, referenciją ir atlygius, kuriuos ji apmoka. Mūsų komanda veda tą pačią apžvalgą kiekvienam rekomenduotojui.",
+      "terms": "Perskaitykite visas taisykles rekomendacijų sąlygose"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Klausimai",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Kada gausiu išmoką?",
+        "a": "Kartą per mėnesį, kai mokėtina ne mažiau kaip {min} atlygių. Mokame banko pavedimu ir el. paštu siunčiame išmokėjimo apžvalgą: sumą, būdą, referenciją ir atlygius, kuriuos ji apmoka."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Kas laikomas nauju klientu?",
+        "a": "Žmogus, kuris atidaręs jūsų nuorodą susikuria naują paskyrą. Paskyros, kurios jau egzistavo, neskaičiuojamos, kaip ir paskyra su tuo pačiu el. pašto adresu kaip jūsų."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Kas yra švarus testas ir ką už jį uždirbu?",
+        "a": "Testas laikomas švariu, kai aprėptis buvo pilna, nieko nepatvirtinta vidutiniu ar aukštesniu lygiu ir niekas neįtariama aukštu ar kritiniu lygiu. Klientas tada moka tik fiksuotą paketo sumą, o jūs uždirbate {pct}% jos; sumas rodo lentelės aukščiau."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Kiek laiko galioja mano nuoroda?",
+        "a": "Nuoroda nustato slapuką (hmw_ref) {days} dienų, o priskyrimas įvyksta kuriant paskyrą. Kiekvienas mokamas testas, atsiskaitytas per {months} kalendorinius mėnesius nuo pirmo mokamo paskyros testo, atneša jums atlygį."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Ar turiu būti PVM mokėtojas?",
+        "a": "Ne. Jei esate PVM mokėtojas, išmokėjimui mums siunčiate sąskaitą faktūrą arba kvitą, kaip reikalauja įstatymai. Už savo atlygio mokesčius atsakote patys."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Ar galiu rekomenduoti savo įmonę?",
+        "a": "Ne. Savirekomendacija neleidžiama: paskyra su tuo pačiu el. pašto adresu kaip jūsų nepriskiriama jums, o jūsų pačių pirkiniai niekada neatneša atlygio."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Kaip prisijungti",
+      "before": "Parašykite",
+      "after": "ir sukursime jūsų rekomenduotoją bei nuorodas. Nuorodas atsiųsime el. paštu. Šiame puslapyje nėra formos ir registracijos."
     }
   }
 }

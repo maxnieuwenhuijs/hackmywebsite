@@ -73,7 +73,7 @@
     "tagline": "Само разрешени тестове. Собствеността се проверява преди старта на теста.",
     "pricing": "Цени",
     "guides": "Ръководства",
-    "referral": "Referral programme",
+    "referral": "Програма за препоръки",
     "start": "Начало",
     "signIn": "Вход",
     "reportAbuse": "Сигнал за злоупотреба",
@@ -90,7 +90,7 @@
       "terms": "Условия",
       "privacy": "Поверителност",
       "cookies": "Бисквитки",
-      "referral": "Referral terms",
+      "referral": "Условия за препоръки",
       "all": "Всички правни документи"
     },
     "cookieChoice": "Настройки за бисквитки"
@@ -138,7 +138,7 @@
     "signIn": "Вход",
     "start": "Начало",
     "intel": "Заплахи",
-    "referral": "Referral",
+    "referral": "Препоръки",
     "menu": "Меню"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Програма за препоръки | hackmywebsite.ai",
+    "metaDescription": "Препоръчайте собственик на сайт на hackmywebsite.ai и спечелете {pct}% от това, което получаваме за всеки платен тест през първите му 12 месеца. Вижте как работи, какво печелите и как да се включите.",
+    "eyebrow": "Програма за препоръки",
+    "title": "Препоръчайте сайт. Спечелете {pct}%.",
+    "intro": "Познавате фирма, чийто сайт трябва да бъде тестван? Изпратете ѝ своя личен линк. Ако поръча платен тест, печелите {pct}% от това, което получаваме за него, за всеки тест през първите ѝ 12 месеца.",
+    "cta": "Пишете ни за вашия линк",
+    "mailSubject": "Програма за препоръки",
+    "howLink": "Вижте как работи",
+    "termsLink": "Прочетете условията за препоръки",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Как работи",
+      "intro": "От линка, който споделяте, до изплащане по вашата сметка, в пет стъпки.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Създаваме вашия личен линк",
+          "text": "Пишете ни и ви регистрираме като препоръчващ. Получавате един или повече линкове във формата hackmywebsite.ai/r/<code>. Всеки линк може да има собствен етикет, например бюлетин или клиент."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Вашият посетител отваря линка",
+          "text": "Линкът поставя бисквитка на този сайт (hmw_ref) за {days} дни, за да видим, че посещението е дошло чрез вас. Брои се първият валиден линк, който посетителят отвори преди да създаде профил."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Нов клиент създава профил и поръчва",
+          "text": "Когато посетител създаде нов профил в този браузър и поръча тест, профилът се приписва на вас. Профили, които вече са съществували, не се броят, нито профил с вашия собствен имейл адрес."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Печелите от всеки платен тест през първите {months} месеца",
+          "text": "Всеки тест, който приписаният профил плати и който бъде уреден в рамките на {months} календарни месеца от първия му платен тест, ви носи възнаграждение. Първият платен тест се брои и започва срока."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Изплащаме всеки месец от {min}",
+          "text": "Когато дължимите възнаграждения са поне {min}, ги изплащаме този месец с банков превод. Изпращаме ви по имейл обобщението на всяко изплащане; екипът ни води същото обобщение за всеки препоръчващ."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Какво печелите",
+      "intro": "Възнаграждението е {pct}% от нетните получени приходи от тест, без ДДС. При обикновен тест това е {pct}% от действително начислената цена:",
+      "package": "Пакет",
+      "price": "Цена",
+      "fee": "Вашето възнаграждение",
+      "early": "Тест, който приключи по-рано или бъде спрян, се таксува за свършената работа, до цената. Печелите {pct}% от тази сума.",
+      "note": "Примерите са без ДДС. Тест Deep започва от {deep}; по-голям обхват се договаря при поискване, а възнаграждението следва начислената цена.",
+      "cleanTitle": "Чист тест",
+      "cleanIntro": "Когато тестът се върне чист, клиентът плаща само фиксираната сума на пакета. Възнаграждението е {pct}% от фиксираната сума, която задържаме:",
+      "cleanFeeFlash": "Фиксирана сума (Flash)",
+      "yourFeeFlash": "Вашето възнаграждение (Flash)",
+      "cleanFeeElite": "Фиксирана сума (Elite)",
+      "yourFeeElite": "Вашето възнаграждение (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Правилата",
+      "intro": "Кратката версия. Условията за препоръки са пълното споразумение.",
+      "newCustomers": "Само нови клиенти. Профил, който вече е съществувал при отварянето на вашия линк, никога не ви се приписва.",
+      "firstLink": "Брои се първият валиден линк. Приписването става веднъж, в момента на създаване на профила; по-късен линк или по-късно посещение не го променят.",
+      "oneReferrer": "Един препоръчващ на профил. Профил може да донесе възнаграждение само на един препоръчващ.",
+      "selfReferral": "Самопрепоръчването е изключено. Профил със същия имейл адрес като вашия не ви се приписва, а собствените ви покупки никога не носят възнаграждение.",
+      "paidTests": "Печели се само от платени тестове. Неуспешен, безрезултатен, опростен или безплатен тест не носи нищо, както и зареждане на кредит.",
+      "vat": "ДДС е извън базата. Възнаграждението е {pct}% от сумата без ДДС.",
+      "window": "Срокът е {months} календарни месеца от първия платен тест на профила. Този първи платен тест се брои и започва срока; тест, уреден след тези месеци, не носи нищо.",
+      "correction": "Можем да коригираме или анулираме възнаграждение, което още не е изплатено, например когато плащане за теста бъде възстановено, сторнирано или оспорено, или когато линк е бил използван по подвеждащ начин."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Изплащания",
+      "monthly": "Изплащаме веднъж месечно. Изплащане се прави, когато дължимите възнаграждения са поне {min}; по-малките суми остават дължими и се изплащат в по-късен месец.",
+      "manual": "Изплащаме ръчно с банков превод. Вие отговаряте за данъците върху възнаграждението си; ако сте регистрирани по ДДС, изпращате ни фактура или разписка за изплащането, както изисква законът.",
+      "overview": "Когато изплащаме, ви изпращаме по имейл обобщение на изплащането: сумата, метода, референцията и възнагражденията, които покрива. Екипът ни води същото обобщение за всеки препоръчващ.",
+      "terms": "Прочетете пълните правила в условията за препоръки"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Въпроси",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Кога получавам плащане?",
+        "a": "Веднъж месечно, когато дължимите възнаграждения са поне {min}. Плащаме с банков превод и ви изпращаме по имейл обобщение на изплащането: сумата, метода, референцията и възнагражденията, които покрива."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Кой се брои за нов клиент?",
+        "a": "Човек, който създаде нов профил, след като е отворил вашия линк. Профили, които вече са съществували, не се броят, нито профил със същия имейл адрес като вашия."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Какво е чист тест и какво печеля от него?",
+        "a": "Тестът се брои за чист, когато покритието е било пълно, нищо не е потвърдено на средно или по-високо ниво и нищо не е заподозряно на високо или критично ниво. Клиентът тогава плаща само фиксираната сума на пакета, а вие печелите {pct}% от нея; таблиците по-горе показват сумите."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Колко дълго се брои моят линк?",
+        "a": "Линкът поставя бисквитката (hmw_ref) за {days} дни, а приписването става при създаването на профила. Всеки платен тест, уреден в рамките на {months} календарни месеца от първия платен тест на профила, ви носи възнаграждение."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Трябва ли да съм регистриран по ДДС?",
+        "a": "Не. Ако сте регистрирани по ДДС, изпращате ни фактура или разписка за изплащането, както изисква законът. Вие отговаряте за данъците върху възнаграждението си."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Мога ли да препоръчам собствената си фирма?",
+        "a": "Не. Самопрепоръчването е изключено: профил със същия имейл адрес като вашия не ви се приписва, а собствените ви покупки никога не носят възнаграждение."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Как да се включите",
+      "before": "Пишете на",
+      "after": "и ще създадем вашия препоръчващ и вашите линкове. Линковете ви изпращаме по имейл. На тази страница няма формуляр и няма регистрация."
     }
   }
 }

@@ -7163,7 +7163,7 @@
         },
         "2": {
           "title": "Je bezoeker opent de link",
-          "text": "De link plaatst een first-party cookie (hmw_ref) voor {days} dagen, zodat wij kunnen zien dat het bezoek via jou kwam. De eerste geldige link die een bezoeker opent voordat hij een account aanmaakt, telt."
+          "text": "De link plaatst een cookie van deze site (hmw_ref) voor {days} dagen, zodat wij kunnen zien dat het bezoek via jou kwam. De eerste geldige link die een bezoeker opent voordat hij een account aanmaakt, telt."
         },
         "3": {
           "title": "Een nieuwe klant maakt een account aan en bestelt",
@@ -7189,15 +7189,17 @@
       "note": "De voorbeelden zijn exclusief btw. Een Deep-test begint bij {deep}; een grotere omvang spreken we apart af, en de vergoeding volgt de prijs die in rekening wordt gebracht.",
       "cleanTitle": "Een schone test",
       "cleanIntro": "Komt een test schoon terug, dan betaalt de klant alleen de clean fee van het pakket. De vergoeding is {pct}% van de clean fee die wij houden:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "De clean fees zijn {flashQuick} / {flashPentest} / {flashDeep} op Flash en {eliteQuick} / {elitePentest} / {eliteDeep} op Elite, voor Snelle scan, Pentest en Deep. De vergoeding is {pct}% daarvan."
+      "cleanFeeFlash": "Clean fee op Flash",
+      "yourFeeFlash": "Jouw vergoeding op Flash",
+      "cleanFeeElite": "Clean fee op Elite",
+      "yourFeeElite": "Jouw vergoeding op Elite"
     },
     "rules": {
       "title": "De regels",
       "intro": "De korte versie. De verwijzingsvoorwaarden zijn de volledige afspraak.",
       "newCustomers": "Alleen nieuwe klanten. Een account dat al bestond toen je link werd geopend, wordt nooit aan jou toegerekend.",
       "firstLink": "De eerste geldige link telt. Toerekening gebeurt één keer, op het moment dat het account wordt aangemaakt; een latere link of een later bezoek verandert dat niet.",
+      "oneReferrer": "Eén verwijzer per account. Een account kan maar voor één verwijzer een vergoeding opleveren.",
       "selfReferral": "Zelfverwijzing is uitgesloten. Een account met hetzelfde e-mailadres als het jouwe wordt niet aan jou toegerekend, en je eigen aankopen leveren nooit een vergoeding op.",
       "paidTests": "Alleen betaalde tests leveren iets op. Een test die mislukt, zonder bruikbaar resultaat eindigt, wordt kwijtgescholden of gratis is, levert niets op, en een opwaardering van tegoed ook niet.",
       "vat": "Btw valt buiten de grondslag. De vergoeding is {pct}% van het bedrag exclusief btw.",

@@ -73,7 +73,7 @@
     "tagline": "Лише авторизовані перевірки. Володіння перевіряється до початку запуску.",
     "pricing": "Ціни",
     "guides": "Посібники",
-    "referral": "Referral programme",
+    "referral": "Реферальна програма",
     "start": "Почати",
     "signIn": "Увійти",
     "reportAbuse": "Повідомити про зловживання",
@@ -90,7 +90,7 @@
       "terms": "Умови",
       "privacy": "Конфіденційність",
       "cookies": "Файли cookie",
-      "referral": "Referral terms",
+      "referral": "Умови реферальної програми",
       "all": "Усі юридичні документи"
     },
     "cookieChoice": "Налаштування файлів cookie"
@@ -138,7 +138,7 @@
     "signIn": "Увійти",
     "start": "Почати",
     "intel": "Загрози",
-    "referral": "Referral",
+    "referral": "Реферали",
     "menu": "Меню"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Реферальна програма | hackmywebsite.ai",
+    "metaDescription": "Рекомендуйте власника сайту hackmywebsite.ai і заробляйте {pct}% від того, що ми отримуємо за кожен оплачений тест протягом його перших 12 місяців. Дізнайтеся, як це працює, скільки ви заробляєте та як долучитися.",
+    "eyebrow": "Реферальна програма",
+    "title": "Рекомендуйте сайт. Заробляйте {pct}%.",
+    "intro": "Знаєте компанію, чий сайт варто перевірити? Надішліть їй своє особисте посилання. Якщо вона замовить оплачений тест, ви заробляєте {pct}% від того, що ми отримуємо за нього, за кожен тест протягом її перших 12 місяців.",
+    "cta": "Напишіть нам, щоб отримати посилання",
+    "mailSubject": "Реферальна програма",
+    "howLink": "Дізнайтеся, як це працює",
+    "termsLink": "Прочитайте умови реферальної програми",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Як це працює",
+      "intro": "Від посилання, яким ви ділитеся, до виплати на ваш рахунок, у п’ять кроків.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Ми створюємо ваше особисте посилання",
+          "text": "Напишіть нам, і ми зареєструємо вас як реферера. Ви отримаєте одне або кілька посилань у формі hackmywebsite.ai/r/<code>. Кожне посилання може мати власну мітку, наприклад розсилку або клієнта."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Ваш відвідувач відкриває посилання",
+          "text": "Посилання встановлює cookie цього сайту (hmw_ref) на {days} днів, щоб ми бачили, що візит прийшов через вас. Зараховується перше дійсне посилання, яке відвідувач відкриє до створення облікового запису."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Новий клієнт реєструється та замовляє",
+          "text": "Коли відвідувач створює новий обліковий запис у цьому браузері та замовляє тест, запис приписується вам. Записи, які вже існували, не зараховуються, як і запис із вашою власною електронною адресою."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Ви заробляєте на кожному оплаченому тесті протягом перших {months} місяців",
+          "text": "Кожен тест, який сплачує приписаний обліковий запис і який розраховується протягом {months} календарних місяців від його першого оплаченого тесту, приносить вам винагороду. Перший оплачений тест зараховується й запускає строк."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Ми виплачуємо щомісяця від {min}",
+          "text": "Коли належить щонайменше {min} винагород, ми виплачуємо їх того місяця банківським переказом. Зведення кожної виплати ми надсилаємо вам електронною поштою; наша команда веде таке саме зведення щодо кожного реферера."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Скільки ви заробляєте",
+      "intro": "Винагорода становить {pct}% чистого отриманого доходу від тесту, без ПДВ. Для звичайного тесту це {pct}% фактично виставленої ціни:",
+      "package": "Пакет",
+      "price": "Ціна",
+      "fee": "Ваша винагорода",
+      "early": "Тест, що завершився раніше або який зупинили, оплачується за виконану роботу, не більше ціни. Ви заробляєте {pct}% цієї суми.",
+      "note": "Приклади без ПДВ. Тест Deep починається від {deep}; більший обсяг узгоджується на запит, а винагорода йде за виставленою ціною.",
+      "cleanTitle": "Чистий тест",
+      "cleanIntro": "Коли тест повертається чистим, клієнт платить лише фіксовану суму пакета. Винагорода становить {pct}% фіксованої суми, яку ми залишаємо собі:",
+      "cleanFeeFlash": "Фіксована сума (Flash)",
+      "yourFeeFlash": "Ваша винагорода (Flash)",
+      "cleanFeeElite": "Фіксована сума (Elite)",
+      "yourFeeElite": "Ваша винагорода (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Правила",
+      "intro": "Коротка версія. Умови реферальної програми і є повною угодою.",
+      "newCustomers": "Лише нові клієнти. Обліковий запис, що існував на момент відкриття вашого посилання, ніколи не приписується вам.",
+      "firstLink": "Зараховується перше дійсне посилання. Приписування відбувається один раз, у момент створення облікового запису; пізніше посилання чи пізніший візит цього не змінюють.",
+      "oneReferrer": "Один реферер на обліковий запис. Обліковий запис може принести винагороду лише одному рефереру.",
+      "selfReferral": "Самопосилання виключене. Обліковий запис з тією ж електронною адресою, що й у вас, не приписується вам, а ваші власні покупки ніколи не приносять винагороди.",
+      "paidTests": "Заробіток дають лише оплачені тести. Невдалий, безрезультатний, скасований або безкоштовний тест не дає нічого, як і поповнення кредиту.",
+      "vat": "ПДВ поза межами бази. Винагорода становить {pct}% суми без ПДВ.",
+      "window": "Строк становить {months} календарних місяців від першого оплаченого тесту облікового запису. Цей перший оплачений тест зараховується й запускає строк; тест, розрахований після цих місяців, не дає нічого.",
+      "correction": "Ми можемо виправити або анулювати винагороду, яку ще не виплачено, наприклад коли оплату за тест повертають, скасовують або оскаржують, або коли посилання використано оманливим чином."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Виплати",
+      "monthly": "Ми виплачуємо раз на місяць. Виплата відбувається, коли належить щонайменше {min} винагород; менші суми залишаються належними і виплачуються наступного місяця.",
+      "manual": "Ми виплачуємо вручну банківським переказом. Ви самі відповідаєте за податки зі своєї винагороди; якщо ви платник ПДВ, надсилаєте нам для виплати рахунок-фактуру або квитанцію, як вимагає закон.",
+      "overview": "Коли ми виплачуємо, то надсилаємо вам електронною поштою зведення виплати: суму, спосіб, реквізит і винагороди, які вона покриває. Наша команда веде таке саме зведення щодо кожного реферера.",
+      "terms": "Прочитайте повні правила в умовах реферальної програми"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Запитання",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Коли я отримаю виплату?",
+        "a": "Раз на місяць, коли належить щонайменше {min} винагород. Ми платимо банківським переказом і надсилаємо вам електронною поштою зведення виплати: суму, спосіб, реквізит і винагороди, які вона покриває."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Хто вважається новим клієнтом?",
+        "a": "Той, хто створює новий обліковий запис після відкриття вашого посилання. Облікові записи, що вже існували, не зараховуються, як і запис із тією ж електронною адресою, що й у вас."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Що таке чистий тест і скільки на ньому заробляю?",
+        "a": "Тест вважається чистим, коли покриття було повним, нічого не підтверджено на середньому чи вищому рівні й нічого не підозрюється на високому чи критичному рівні. Клієнт тоді платить лише фіксовану суму пакета, а ви заробляєте {pct}% від неї; суми показано в таблицях вище."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Як довго діє моє посилання?",
+        "a": "Посилання встановлює cookie (hmw_ref) на {days} днів, а приписування відбувається під час створення облікового запису. Кожен оплачений тест, розрахований протягом {months} календарних місяців від першого оплаченого тесту облікового запису, приносить вам винагороду."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Чи потрібно мені бути платником ПДВ?",
+        "a": "Ні. Якщо ви платник ПДВ, надсилаєте нам для виплати рахунок-фактуру або квитанцію, як вимагає закон. Ви самі відповідаєте за податки зі своєї винагороди."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Чи можу я рекомендувати власну компанію?",
+        "a": "Ні. Самопосилання виключене: обліковий запис із тією ж електронною адресою, що й у вас, не приписується вам, а ваші власні покупки ніколи не приносять винагороди."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Як долучитися",
+      "before": "Напишіть на",
+      "after": "і ми створимо вашого реферера та ваші посилання. Посилання надішлемо вам електронною поштою. На цій сторінці немає форми й реєстрації."
     }
   }
 }

@@ -225,6 +225,7 @@ const COUNTED_PAGES = [
   /^\/legal\/[a-z-]{1,40}$/,
   /^\/abuse$/,
   /^\/intel$/,
+  /^\/referral$/,
 ];
 
 /**

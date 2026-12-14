@@ -73,7 +73,7 @@
     "tagline": "Tikai pilnvaroti novērtējumi. Īpašumtiesības tiek pārbaudītas pirms testa sākuma.",
     "pricing": "Cenas",
     "guides": "Ceļveži",
-    "referral": "Referral programme",
+    "referral": "Ieteikumu programma",
     "start": "Sākt",
     "signIn": "Pierakstīties",
     "reportAbuse": "Ziņot par ļaunprātīgu izmantošanu",
@@ -90,7 +90,7 @@
       "terms": "Noteikumi",
       "privacy": "Privātums",
       "cookies": "Sīkdatnes",
-      "referral": "Referral terms",
+      "referral": "Ieteikumu noteikumi",
       "all": "Visi juridiskie dokumenti"
     },
     "cookieChoice": "Sīkdatņu iestatījumi"
@@ -138,7 +138,7 @@
     "signIn": "Pierakstīties",
     "start": "Sākt",
     "intel": "Draudi",
-    "referral": "Referral",
+    "referral": "Ieteikt",
     "menu": "Izvēlne"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Ieteikumu programma | hackmywebsite.ai",
+    "metaDescription": "Iesakiet tīmekļa vietnes īpašnieku hackmywebsite.ai un nopelniet {pct}% no tā, ko saņemam par katru apmaksātu testu viņa pirmajos 12 mēnešos. Uzziniet, kā tas darbojas, ko nopelnāt un kā pievienoties.",
+    "eyebrow": "Ieteikumu programma",
+    "title": "Iesakiet vietni. Nopelniet {pct}%.",
+    "intro": "Vai pazīstat uzņēmumu, kura tīmekļa vietne būtu jāpārbauda? Nosūtiet tam savu personīgo saiti. Ja tas pasūta apmaksātu testu, jūs nopelnāt {pct}% no tā, ko par to saņemam, par katru testu tā pirmajos 12 mēnešos.",
+    "cta": "Rakstiet mums pēc savas saites",
+    "mailSubject": "Ieteikumu programma",
+    "howLink": "Uzziniet, kā tas darbojas",
+    "termsLink": "Lasiet ieteikumu noteikumus",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Kā tas darbojas",
+      "intro": "No saites, ko kopīgojat, līdz izmaksai jūsu kontā, piecos soļos.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Mēs izveidojam jūsu personīgo saiti",
+          "text": "Rakstiet mums, un mēs reģistrēsim jūs kā ieteicēju. Jūs saņemsiet vienu vai vairākas saites formā hackmywebsite.ai/r/<code>. Katrai saitei var būt sava etiķete, piemēram, biļetens vai klients."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Jūsu apmeklētājs atver saiti",
+          "text": "Saite iestata šīs vietnes sīkdatni (hmw_ref) uz {days} dienām, lai mēs redzētu, ka apmeklējums nāca caur jums. Skaitās pirmā derīgā saite, ko apmeklētājs atver pirms konta izveides."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Jauns klients izveido kontu un pasūta",
+          "text": "Kad apmeklētājs šajā pārlūkā izveido jaunu kontu un pasūta testu, konts tiek attiecināts uz jums. Konti, kas jau pastāvēja, neskaitās, un arī konts ar jūsu paša e-pasta adresi neskaitās."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Jūs nopelnāt par katru apmaksātu testu pirmajos {months} mēnešos",
+          "text": "Katrs tests, ko attiecinātais konts apmaksā un kas tiek norēķināts {months} kalendāro mēnešu laikā no tā pirmā apmaksātā testa, jums dod atlīdzību. Pirmais apmaksātais tests skaitās un sāk termiņu."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Mēs izmaksājam katru mēnesi no {min}",
+          "text": "Kad jāmaksā vismaz {min} atlīdzību, mēs tās izmaksājam tajā mēnesī ar bankas pārskaitījumu. Katras izmaksas kopsavilkumu nosūtām jums pa e-pastu; mūsu komanda uztur tādu pašu kopsavilkumu katram ieteicējam."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Ko jūs nopelnāt",
+      "intro": "Atlīdzība ir {pct}% no testa neto saņemtajiem ieņēmumiem, bez PVN. Par parastu testu tas ir {pct}% no faktiski iekasētās cenas:",
+      "package": "Pakete",
+      "price": "Cena",
+      "fee": "Jūsu atlīdzība",
+      "early": "Tests, kas beidzas agri vai tiek apturēts, tiek iekasēts par paveikto darbu, līdz cenai. Jūs nopelnāt {pct}% no šīs summas.",
+      "note": "Piemēri ir bez PVN. Deep tests sākas no {deep}; lielāks apjoms tiek saskaņots pēc pieprasījuma, un atlīdzība seko iekasētajai cenai.",
+      "cleanTitle": "Tīrs tests",
+      "cleanIntro": "Kad tests atgriežas tīrs, klients maksā tikai fiksēto paketes summu. Atlīdzība ir {pct}% no fiksētās summas, ko paturam:",
+      "cleanFeeFlash": "Fiksēta summa (Flash)",
+      "yourFeeFlash": "Jūsu atlīdzība (Flash)",
+      "cleanFeeElite": "Fiksēta summa (Elite)",
+      "yourFeeElite": "Jūsu atlīdzība (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Noteikumi",
+      "intro": "Īsā versija. Ieteikumu noteikumi ir pilnīgs līgums.",
+      "newCustomers": "Tikai jauni klienti. Konts, kas jau pastāvēja, kad tika atvērta jūsu saite, nekad netiek attiecināts uz jums.",
+      "firstLink": "Skaitās pirmā derīgā saite. Attiecināšana notiek vienreiz, konta izveides brīdī; vēlāka saite vai vēlāks apmeklējums to nemaina.",
+      "oneReferrer": "Viens ieteicējs vienam kontam. Konts var nest atlīdzību tikai vienam ieteicējam.",
+      "selfReferral": "Pašieteikums ir izslēgts. Konts ar tādu pašu e-pasta adresi kā jums netiek attiecināts uz jums, un jūsu pašu pirkumi nekad nedod atlīdzību.",
+      "paidTests": "Atlīdzību dod tikai apmaksāti testi. Neveiksmīgs, bezrezultāta, atlaists vai bezmaksas tests neko nedod, un arī kredīta papildināšana neko nedod.",
+      "vat": "PVN ir ārpus bāzes. Atlīdzība ir {pct}% no summas bez PVN.",
+      "window": "Termiņš ir {months} kalendārie mēneši no konta pirmā apmaksātā testa. Šis pirmais apmaksātais tests skaitās un sāk termiņu; tests, kas norēķināts pēc šiem mēnešiem, neko nedod.",
+      "correction": "Mēs varam izlabot vai anulēt atlīdzību, kas vēl nav izmaksāta, piemēram, ja maksājums par testu tiek atmaksāts, atsaukts vai apstrīdēts, vai ja saite ir izmantota maldinoši."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Izmaksas",
+      "monthly": "Mēs izmaksājam reizi mēnesī. Izmaksa tiek veikta, kad jāmaksā vismaz {min} atlīdzību; mazākas summas paliek jāmaksā un tiek izmaksātas vēlākā mēnesī.",
+      "manual": "Mēs izmaksājam manuāli ar bankas pārskaitījumu. Jūs pats atbildat par nodokļiem no savas atlīdzības; ja esat PVN maksātājs, izmaksai mums nosūtāt rēķinu vai kvīti, kā to prasa likums.",
+      "overview": "Kad izmaksājam, mēs nosūtām jums pa e-pastu izmaksas kopsavilkumu: summu, metodi, atsauci un atlīdzības, ko tā apmaksā. Mūsu komanda uztur tādu pašu kopsavilkumu katram ieteicējam.",
+      "terms": "Lasiet pilnos noteikumus ieteikumu noteikumos"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Jautājumi",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Kad es saņemšu izmaksu?",
+        "a": "Reizi mēnesī, kad jāmaksā vismaz {min} atlīdzību. Mēs maksājam ar bankas pārskaitījumu un nosūtām jums pa e-pastu izmaksas kopsavilkumu: summu, metodi, atsauci un atlīdzības, ko tā apmaksā."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Kas skaitās jauns klients?",
+        "a": "Kāds, kas pēc jūsu saites atvēršanas izveido jaunu kontu. Konti, kas jau pastāvēja, neskaitās, un arī konts ar tādu pašu e-pasta adresi kā jums neskaitās."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Kas ir tīrs tests, un ko es ar to nopelnu?",
+        "a": "Tests skaitās tīrs, ja pārklājums bija pilnīgs, nekas netika apstiprināts vidējā vai augstākā līmenī un nekas netiek turēts aizdomās augstā vai kritiskā līmenī. Klients tad maksā tikai fiksēto paketes summu, un jūs nopelnāt {pct}% no tās; summas rāda tabulas augstāk."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Cik ilgi skaitās mana saite?",
+        "a": "Saite iestata sīkdatni (hmw_ref) uz {days} dienām, un attiecināšana notiek, kad konts tiek izveidots. Katrs apmaksāts tests, kas norēķināts {months} kalendāro mēnešu laikā no konta pirmā apmaksātā testa, jums dod atlīdzību."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Vai man jābūt PVN maksātājam?",
+        "a": "Nē. Ja esat PVN maksātājs, izmaksai mums nosūtāt rēķinu vai kvīti, kā to prasa likums. Jūs pats atbildat par nodokļiem no savas atlīdzības."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Vai es varu ieteikt savu uzņēmumu?",
+        "a": "Nē. Pašieteikums ir izslēgts: konts ar tādu pašu e-pasta adresi kā jums netiek attiecināts uz jums, un jūsu pašu pirkumi nekad nedod atlīdzību."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Kā pievienoties",
+      "before": "Rakstiet",
+      "after": "un mēs izveidosim jūsu ieteicēju un jūsu saites. Saites nosūtīsim pa e-pastu. Šajā lapā nav veidlapas un nav reģistrācijas."
     }
   }
 }

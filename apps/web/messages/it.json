@@ -73,7 +73,7 @@
     "tagline": "Solo analisi autorizzate. La proprietà viene verificata prima dell’avvio di un test.",
     "pricing": "Prezzi",
     "guides": "Guide",
-    "referral": "Referral programme",
+    "referral": "Programma di referral",
     "start": "Inizia",
     "signIn": "Accedi",
     "reportAbuse": "Segnala un abuso",
@@ -90,7 +90,7 @@
       "terms": "Condizioni",
       "privacy": "Privacy",
       "cookies": "Cookie",
-      "referral": "Referral terms",
+      "referral": "Condizioni di referral",
       "all": "Tutti i documenti legali"
     },
     "cookieChoice": "Impostazioni dei cookie"
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Programma di referral | hackmywebsite.ai",
+    "metaDescription": "Presenta un proprietario di sito a hackmywebsite.ai e guadagna il {pct}% di quello che riceviamo per ogni test pagato nei suoi primi 12 mesi. Scopri come funziona, quanto guadagni e come partecipare.",
+    "eyebrow": "Programma di referral",
+    "title": "Presenta un sito. Guadagna il {pct}%.",
+    "intro": "Conosci un’azienda il cui sito dovrebbe essere testato? Mandale il tuo link personale. Se ordina un test pagato, guadagni il {pct}% di quello che riceviamo per quel test, per ogni test dei suoi primi 12 mesi.",
+    "cta": "Scrivici per il tuo link",
+    "mailSubject": "Programma di referral",
+    "howLink": "Scopri come funziona",
+    "termsLink": "Leggi le condizioni di referral",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Come funziona",
+      "intro": "Dal link che condividi al pagamento sul tuo conto, in cinque passaggi.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Creiamo il tuo link personale",
+          "text": "Scrivici e ti registriamo come referrer. Ricevi uno o più link nella forma hackmywebsite.ai/r/<code>. Ogni link può avere una sua etichetta, per esempio una newsletter o un cliente."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Il tuo visitatore apre il link",
+          "text": "Il link imposta un cookie di questo sito (hmw_ref) per {days} giorni, così vediamo che la visita è arrivata da te. Il primo link valido che un visitatore apre prima di creare un account è quello che conta."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Un nuovo cliente crea un account e ordina",
+          "text": "Quando un visitatore crea un nuovo account in quel browser e ordina un test, l’account ti viene attribuito. Gli account che esistevano già non contano, e nemmeno un account con il tuo stesso indirizzo email."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Guadagni su ogni test pagato nei primi {months} mesi",
+          "text": "Ogni test che l’account attribuito paga e che viene regolato entro {months} mesi di calendario dal suo primo test pagato ti fa guadagnare una commissione. Il primo test pagato conta e fa partire il termine."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Paghiamo ogni mese a partire da {min}",
+          "text": "Quando sono dovuti almeno {min} di commissioni, paghiamo quel mese con bonifico. Ti inviamo per email il riepilogo di ogni pagamento; il nostro team tiene lo stesso riepilogo per ogni referrer."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Quanto guadagni",
+      "intro": "La commissione è il {pct}% dei ricavi netti ricevuti per un test, esclusa l’IVA. Su un test normale è il {pct}% del prezzo effettivamente addebitato:",
+      "package": "Pacchetto",
+      "price": "Prezzo",
+      "fee": "La tua commissione",
+      "early": "Un test che termina prima o che viene fermato viene addebitato per il lavoro svolto, fino al prezzo. Guadagni il {pct}% di quell’importo.",
+      "note": "Gli esempi sono esclusa IVA. Un test Deep parte da {deep}; un ambito più ampio si concorda su richiesta e la commissione segue il prezzo addebitato.",
+      "cleanTitle": "Un test pulito",
+      "cleanIntro": "Quando un test torna pulito, il cliente paga solo l’importo fisso del pacchetto. La commissione è il {pct}% dell’importo fisso che tratteniamo:",
+      "cleanFeeFlash": "Importo fisso (Flash)",
+      "yourFeeFlash": "La tua commissione (Flash)",
+      "cleanFeeElite": "Importo fisso (Elite)",
+      "yourFeeElite": "La tua commissione (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Le regole",
+      "intro": "La versione breve. Le condizioni di referral sono l’accordo completo.",
+      "newCustomers": "Solo nuovi clienti. Un account che esisteva già quando è stato aperto il tuo link non ti viene mai attribuito.",
+      "firstLink": "Conta il primo link valido. L’attribuzione avviene una volta sola, al momento della creazione dell’account; un link o una visita successivi non la cambiano.",
+      "oneReferrer": "Un referrer per account. Un account può generare commissione per un solo referrer.",
+      "selfReferral": "L’autoreferral è escluso. Un account con il tuo stesso indirizzo email non ti viene attribuito e i tuoi acquisti non generano mai commissioni.",
+      "paidTests": "Solo i test pagati generano commissioni. Un test fallito, senza esito, condonato o gratuito non genera nulla, e nemmeno una ricarica di credito.",
+      "vat": "L’IVA è fuori dalla base. La commissione è il {pct}% dell’importo al netto dell’IVA.",
+      "window": "Il periodo è di {months} mesi di calendario dal primo test pagato dell’account. Quel primo test pagato conta e fa partire il termine; un test regolato dopo quei mesi non genera nulla.",
+      "correction": "Possiamo correggere o annullare una commissione non ancora pagata, per esempio quando un pagamento per il test viene rimborsato, stornato o contestato, o quando un link è stato usato in modo ingannevole."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Pagamenti",
+      "monthly": "Paghiamo una volta al mese. Un pagamento avviene quando sono dovuti almeno {min} di commissioni; gli importi inferiori restano dovuti e vengono pagati in un mese successivo.",
+      "manual": "Paghiamo manualmente con bonifico bancario. Sei responsabile delle imposte sulla tua commissione; se sei soggetto a IVA ci invii una fattura o una ricevuta per il pagamento, come richiede la legge.",
+      "overview": "Quando paghiamo, ti inviamo per email un riepilogo del pagamento: l’importo, il metodo, il riferimento e le commissioni che paga. Il nostro team tiene lo stesso riepilogo per ogni referrer.",
+      "terms": "Leggi le regole complete nelle condizioni di referral"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Domande",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Quando vengo pagato?",
+        "a": "Una volta al mese, quando sono dovuti almeno {min} di commissioni. Paghiamo con bonifico e ti inviamo per email il riepilogo del pagamento: l’importo, il metodo, il riferimento e le commissioni che paga."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Che cosa conta come nuovo cliente?",
+        "a": "Chi crea un nuovo account dopo aver aperto il tuo link. Gli account che esistevano già non contano, e nemmeno un account con il tuo stesso indirizzo email."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Che cos’è un test pulito e quanto ci guadagno?",
+        "a": "Un test conta come pulito quando la copertura era completa, nulla è stato confermato di livello medio o superiore e nulla è sospettato di livello alto o critico. Il cliente paga allora solo l’importo fisso del pacchetto e tu guadagni il {pct}% di quello; le tabelle sopra mostrano gli importi."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Per quanto tempo conta il mio link?",
+        "a": "Il link imposta il cookie (hmw_ref) per {days} giorni e l’attribuzione avviene quando l’account viene creato. Ogni test pagato regolato entro {months} mesi di calendario dal primo test pagato dell’account ti fa guadagnare una commissione."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Devo essere soggetto a IVA?",
+        "a": "No. Se sei soggetto a IVA ci invii una fattura o una ricevuta per il pagamento, come richiede la legge. Sei responsabile delle imposte sulla tua commissione."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Posso presentare la mia azienda?",
+        "a": "No. L’autoreferral è escluso: un account con il tuo stesso indirizzo email non ti viene attribuito e i tuoi acquisti non generano mai commissioni."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Come partecipare",
+      "before": "Scrivi a",
+      "after": "e creiamo il tuo referrer e i tuoi link. Ti inviamo i link per email. In questa pagina non c’è alcun modulo né registrazione."
     }
   }
 }

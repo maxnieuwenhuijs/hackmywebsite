@@ -73,7 +73,7 @@
     "tagline": "承諾済みの評価のみ。テスト開始前に所有を確認します。",
     "pricing": "料金",
     "guides": "ガイド",
-    "referral": "Referral programme",
+    "referral": "紹介プログラム",
     "start": "始める",
     "signIn": "ログイン",
     "reportAbuse": "不正利用を報告",
@@ -90,7 +90,7 @@
       "terms": "利用規約",
       "privacy": "プライバシー",
       "cookies": "Cookie",
-      "referral": "Referral terms",
+      "referral": "紹介規約",
       "all": "法的文書の一覧"
     },
     "cookieChoice": "Cookie の設定"
@@ -138,7 +138,7 @@
     "signIn": "ログイン",
     "start": "始める",
     "intel": "脅威情報",
-    "referral": "Referral",
+    "referral": "紹介",
     "menu": "メニュー"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "紹介プログラム | hackmywebsite.ai",
+    "metaDescription": "ウェブサイトのオーナーを hackmywebsite.ai に紹介して、最初の 12 か月間に支払われたテストごとに当社が受け取る金額の {pct}% を稼ぎましょう。仕組み、報酬、参加方法をご覧ください。",
+    "eyebrow": "紹介プログラム",
+    "title": "ウェブサイトを紹介して、{pct}% を稼ぎましょう。",
+    "intro": "テストすべきウェブサイトがある企業をご存じですか？その企業にあなたの専用リンクを送ってください。有料のテストを注文すると、最初の 12 か月間のすべてのテストについて、当社が受け取る金額の {pct}% を稼げます。",
+    "cta": "リンクを受け取るにはメールでご連絡ください",
+    "mailSubject": "紹介プログラム",
+    "howLink": "仕組みを見る",
+    "termsLink": "紹介規約を読む",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "仕組み",
+      "intro": "共有するリンクから口座へのお支払いまで、5 つのステップです。",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "専用リンクを作成します",
+          "text": "メールでご連絡いただければ、紹介者として登録します。hackmywebsite.ai/r/<code> の形式のリンクを 1 つ以上お渡しします。リンクごとにラベルを付けられます（例: ニュースレターやクライアント）。"
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "訪問者がリンクを開きます",
+          "text": "リンクはこのサイトの Cookie（hmw_ref）を {days} 日間設定し、訪問があなた経由であることを記録します。訪問者がアカウントを作成する前に開いた最初の有効なリンクが対象になります。"
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "新規のお客様が登録して注文します",
+          "text": "訪問者がそのブラウザで新しいアカウントを作成しテストを注文すると、そのアカウントはあなたに帰属します。すでに存在していたアカウントは対象外で、あなた自身のメールアドレスを使うアカウントも対象外です。"
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "最初の {months} か月間のすべての有料テストで報酬が発生します",
+          "text": "帰属したアカウントが支払い、その最初の有料テストから {months} か月以内に精算されるすべてのテストで、報酬が発生します。最初の有料テストが対象となり、期間の起点になります。"
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "毎月 {min} からお支払いします",
+          "text": "報酬が合計 {min} 以上になると、その月に銀行振込でお支払いします。各支払いの明細をメールでお送りします。当社チームも紹介者ごとに同じ明細を管理しています。"
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "報酬",
+      "intro": "報酬は、テストの純受取収益（消費税を除く）の {pct}% です。通常のテストでは、実際に請求された価格の {pct}% になります:",
+      "package": "パッケージ",
+      "price": "価格",
+      "fee": "あなたの報酬",
+      "early": "早期に終了したテストや停止したテストは、価格を上限として作業分が請求されます。その金額の {pct}% が報酬になります。",
+      "note": "例は消費税を除きます。Deep テストは {deep} から始まり、より広い範囲はご相談のうえ決め、報酬は請求額に応じて決まります。",
+      "cleanTitle": "問題なしのテスト",
+      "cleanIntro": "テストが問題なしの結果で終わった場合、お客様はパッケージの定額のみをお支払いになります。報酬は、当社が保持する定額の {pct}% です:",
+      "cleanFeeFlash": "定額（Flash）",
+      "yourFeeFlash": "あなたの報酬（Flash）",
+      "cleanFeeElite": "定額（Elite）",
+      "yourFeeElite": "あなたの報酬（Elite）"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "ルール",
+      "intro": "概要です。紹介規約が完全な合意となります。",
+      "newCustomers": "新規のお客様のみ。リンクを開いた時点ですでに存在していたアカウントは、あなたに帰属しません。",
+      "firstLink": "最初の有効なリンクが対象です。帰属はアカウント作成時に一度だけ行われ、後から開いたリンクや再訪問で変わることはありません。",
+      "oneReferrer": "1 アカウントにつき紹介者は 1 人です。1 つのアカウントが報酬を生むのは 1 人の紹介者だけです。",
+      "selfReferral": "自己紹介は対象外です。あなたと同じメールアドレスのアカウントは帰属せず、ご自身の購入で報酬が発生することはありません。",
+      "paidTests": "報酬は有料テストのみが対象です。失敗、結果なし、免除、無料のテストでは発生せず、残高のチャージでも発生しません。",
+      "vat": "消費税は基準額に含まれません。報酬は消費税を除いた金額の {pct}% です。",
+      "window": "期間はアカウントの最初の有料テストから {months} か月間です。最初の有料テストが対象となり期間が始まり、その期間後に精算されたテストでは報酬は発生しません。",
+      "correction": "まだ支払われていない報酬は、修正または取り消すことがあります。たとえば、テストの支払いが返金・取り消し・異議の対象になった場合や、リンクが誤解を招く形で使われた場合です。"
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "お支払い",
+      "monthly": "お支払いは月に一度です。報酬が合計 {min} 以上になった時点でお支払いします。それ未満の金額は保留され、翌月以降に支払われます。",
+      "manual": "銀行振込で手動でお支払いします。報酬にかかる税金はお客様のご負担です。消費税の課税事業者の場合は、法律の定めに従い、お支払いのための請求書または領収書を当社にお送りください。",
+      "overview": "お支払いの際には、支払いの明細をメールでお送りします。金額、方法、参照番号、その支払いが対象とする報酬です。当社チームも紹介者ごとに同じ明細を管理しています。",
+      "terms": "詳しいルールは紹介規約をご覧ください"
     },
     "faq": {
-      "title": "Questions",
+      "title": "よくある質問",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "報酬はいつ支払われますか？",
+        "a": "月に一度、報酬が合計 {min} 以上になった時点でお支払いします。銀行振込で支払い、支払いの明細（金額、方法、参照番号、対象の報酬）をメールでお送りします。"
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "新規のお客様とは？",
+        "a": "あなたのリンクを開いた後に新しいアカウントを作成した人です。すでに存在していたアカウントは対象外で、あなたと同じメールアドレスのアカウントも対象外です。"
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "問題なしのテストとは？その報酬は？",
+        "a": "カバレッジが完全で、中程度以上の重大度で何も確認されておらず、高または重大と疑われるものもない場合、そのテストは問題なしとみなされます。お客様はパッケージの定額のみを支払い、あなたはその {pct}% を受け取ります。金額は上の表のとおりです。"
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "リンクはどのくらい有効ですか？",
+        "a": "リンクは Cookie（hmw_ref）を {days} 日間設定し、アカウント作成時に帰属します。アカウントの最初の有料テストから {months} か月以内に精算されるすべての有料テストで報酬が発生します。"
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "消費税の課税事業者である必要はありますか？",
+        "a": "いいえ。消費税の課税事業者の場合は、法律の定めに従い、お支払いのための請求書または領収書を当社にお送りください。報酬にかかる税金はお客様のご負担です。"
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "自分の会社を紹介できますか？",
+        "a": "いいえ。自己紹介は対象外です。あなたと同じメールアドレスのアカウントは帰属せず、ご自身の購入で報酬が発生することはありません。"
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "参加方法",
+      "before": "メールで",
+      "after": "までご連絡ください。紹介者とリンクを作成し、リンクをメールでお送りします。このページにフォームや登録はありません。"
     }
   }
 }

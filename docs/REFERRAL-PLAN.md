@@ -98,6 +98,20 @@ fee base    = clean run: keepCents (the clean fee kept, also while a credit is u
   `privacy.en.ts` / `privacy.nl.ts`, referral terms at `/legal/referral-terms`
   (`src/lib/legal/referral-terms.en.ts` / `.nl.ts`, linked from the footer), and the partner e-mail
   template.
+- **Public information page** (done 2026-12-14): `/referral` (`src/app/referral/page.tsx`,
+  messages namespace `referral`, translated in all 31 languages) is the page a prospective referrer
+  reads. It says: refer a website owner and earn 20%; how it works in five steps (personal link,
+  `hmw_ref` cookie for 90 days, new customer signs up, fee on every paid test within 12 months of
+  the first, monthly payout from €50 by bank transfer); what you earn with examples for each
+  package (20% of the price, or 20% of the clean fee kept: €10/€25/€55 on Flash, €20/€34/€78 on
+  Elite); the rules (new customers only, first valid link at account creation, one referrer per
+  account, self-referral and existing accounts excluded, no fee on failed/inconclusive/waived/free
+  tests or top-ups, VAT outside the base, fees can be corrected or voided before payout); payouts;
+  and how to join by mailing info@hackmywebsite.ai (there is no form). It has an FAQ and links to
+  `/legal/referral-terms`; the header and the footer link it. The example amounts come from
+  `packages.ts`, `pricing.ts` and `referrals.ts` (`FEE_PCT`, `PAYOUT_MIN_CENTS`,
+  `REFERRAL_COOKIE_DAYS`, `REFERRAL_WINDOW_MONTHS`), not from the texts. The legal text renderer
+  cannot carry a hyperlink, so `/legal/referral-terms` does not link back to `/referral`.
 - **Tests**: `tests/unit/referrals.test.mjs` (attribution: first touch, self-referral, existing
   customer; fee math: normal, clean, Deep clean, partial, cancelled, refunded; fee reversed on
   refund); admin page and route tests following the existing patterns.

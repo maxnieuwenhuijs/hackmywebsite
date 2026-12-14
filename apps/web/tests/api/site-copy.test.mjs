@@ -79,7 +79,7 @@ test("a quote is asked at one address, which is on the page as text with the pho
 });
 
 test("a customer is given one address on every public page", async () => {
-  for (const path of ["/", "/nl", "/sample-report", "/guides", "/login", "/abuse", "/legal/terms", "/legal/privacy", "/legal/cookies", "/legal/referral-terms"]) {
+  for (const path of ["/", "/nl", "/sample-report", "/guides", "/login", "/abuse", "/referral", "/legal/terms", "/legal/privacy", "/legal/cookies", "/legal/referral-terms"]) {
     const html = path === "/" ? homeHtml : await (await fetch(`${TEST.appUrl}${path}`)).text();
     const addresses = new Set(html.match(/[a-z0-9.-]+@hackmywebsite\.ai/g) ?? []);
     // The abuse address is for a stranger who sees traffic: a second address on purpose.
@@ -143,7 +143,7 @@ test("a page loads its fonts and flags from this site, and says so in its policy
   assert.match(policy, /(^|; )object-src 'none'(;|$)/);
   assert.match(policy, /(^|; )frame-ancestors 'none'(;|$)/);
   assert.doesNotMatch(policy, /googleapis|gstatic|pages\.dev/);
-  for (const path of ["/", "/login", "/guides", "/sample-report", "/legal/cookies"]) {
+  for (const path of ["/", "/login", "/guides", "/sample-report", "/referral", "/legal/cookies"]) {
     const html = path === "/" ? homeHtml : await (await fetch(`${TEST.appUrl}${path}`)).text();
     assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|react-circle-flags\.pages\.dev/, path);
     assert.match(html, /<link[^>]*href="\/fonts\/v1\/fonts\.css"/, path);
@@ -187,7 +187,7 @@ test("the honest version of the sealing promise is there", () => {
 });
 
 test("no em dash and no emoji in the public copy", async () => {
-  for (const path of ["/", "/sample-report", "/abuse", "/login"]) {
+  for (const path of ["/", "/sample-report", "/abuse", "/login", "/referral"]) {
     const page = textOf(await (await fetch(`${TEST.appUrl}${path}`)).text());
     assert.ok(!page.includes("—"), `em dash on ${path}`);
     assert.doesNotMatch(page, /\p{Extended_Pictographic}/u, `emoji on ${path}`);
@@ -232,6 +232,79 @@ test("the referral programme has its terms, its cookie and its privacy entry, an
   for (const page of [terms, dutch, cookies, privacy]) {
     assert.ok(!page.includes("—"), "no em dash in the referral documents");
     assert.doesNotMatch(page, /\p{Extended_Pictographic}/u, "no emoji in the referral documents");
+  }
+});
+
+test("the referral page tells a prospective referrer what the programme pays and how to join", async () => {
+  const html = await (await fetch(`${TEST.appUrl}/referral`)).text();
+  const page = textOf(html);
+  // A public page of its own: its title, description and canonical address, and nothing that keeps a search engine out.
+  assert.match(html, /<title>Referral programme \| hackmywebsite\.ai<\/title>/);
+  assert.match(html, /<meta name="description" content="Refer a website owner to hackmywebsite\.ai and earn 20% /);
+  assert.match(html, /<link rel="canonical" href="https:\/\/hackmywebsite\.ai\/referral"\/?>/);
+  assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/);
+  // The header and the footer link it.
+  assert.match(homeHtml, /href="\/referral">Referral<\/a>/);
+  assert.match(textOf(homeHtml), /Referral programme/);
+  // The promise, and a mailto call to action; the page itself has no form.
+  assert.match(page, /Refer a website owner\. Earn 20%\./);
+  assert.match(page, /Know a business whose website should be tested\? Send them your personal link\./);
+  assert.equal((html.match(/data-referral-cta/g) ?? []).length, 2, "a mailto button in the hero and in the join section");
+  assert.match(html, /href="mailto:info@hackmywebsite\.ai\?subject=Referral%20programme"/);
+  assert.match(html, /href="\/legal\/referral-terms"/);
+  assert.match(page, /There is no form and no sign-up on this page\./);
+  // The steps: the personal link, the cookie, a new customer, 12 months, and a payout from €50 by bank transfer.
+  for (const pattern of [
+    /hackmywebsite\.ai\/r\/<code>/,
+    /hmw_ref/,
+    /90 days/,
+    /12 calendar months/,
+    /at least €50/,
+    /bank transfer/,
+    /A new customer signs up and orders/,
+  ]) {
+    assert.match(page, pattern);
+  }
+  // What you earn: 20% of the price on a normal test, and 20% of the clean fee on a clean one.
+  assert.match(page, /Quick scan €249 €49\.80/);
+  assert.match(page, /Pentest €990 €198/);
+  assert.match(page, /Deep €2,490 €498/);
+  assert.match(page, /Quick scan €50 €10 €100 €20/);
+  assert.match(page, /Pentest €125 €25 €170 €34/);
+  assert.match(page, /Deep €275 €55 €390 €78/);
+  // The rules: new customers only, one referrer per account, self-referral excluded, VAT outside the base.
+  for (const pattern of [/New customers only\./, /One referrer per account\./, /Self-referral is excluded\./, /Only paid tests earn\./, /VAT is outside the base\./]) {
+    assert.match(page, pattern);
+  }
+  // The FAQ is marked up for search engines, and its questions are the ones on the page.
+  const faq = structuredData(html).find((thing) => thing["@type"] === "FAQPage");
+  assert.ok(faq && faq.mainEntity.length >= 4, "the FAQ is structured data");
+  for (const { name, acceptedAnswer } of faq.mainEntity) {
+    assert.ok(page.includes(name), name);
+    assert.ok(acceptedAnswer.text.length > 20 && !/\{[a-zA-Z]+\}/.test(acceptedAnswer.text), name);
+  }
+  // No em dash and no emoji on it.
+  assert.ok(!page.includes("—"), "no em dash");
+  assert.doesNotMatch(html, /\p{Extended_Pictographic}/u, "no emoji");
+
+  // The Dutch page is Dutch, with the same tables in Dutch currency.
+  const dutchHtml = await (await fetch(`${TEST.appUrl}/referral`, { headers: { cookie: "hmw-locale=nl" } })).text();
+  const dutch = textOf(dutchHtml);
+  assert.match(dutchHtml, /<title>Verwijzingsprogramma \| hackmywebsite\.ai<\/title>/);
+  assert.match(dutch, /Verwijs een website-eigenaar\. Verdien 20%\./);
+  assert.match(dutch, /Mail ons voor je link/);
+  assert.match(dutch, /Snelle scan € 249 € 49,80/);
+  assert.match(dutch, /Pentest € 990 € 198/);
+  assert.match(dutch, /Deep € 2\.490 € 498/);
+  assert.match(dutch, /Snelle scan € 50 € 10 € 100 € 20/);
+  assert.match(dutch, /Pentest € 125 € 25 € 170 € 34/);
+  assert.match(dutch, /Deep € 275 € 55 € 390 € 78/);
+  for (const pattern of [/Alleen nieuwe klanten\./, /Eén verwijzer per account\./, /Zelfverwijzing is uitgesloten\./, /Alleen betaalde tests leveren iets op\./, /Btw valt buiten de grondslag\./, /minstens € 50/, /bankoverschrijving/]) {
+    assert.match(dutch, pattern);
+  }
+  assert.match(dutchHtml, /href="\/legal\/referral-terms"/);
+  for (const english of [/Refer a website owner/, /How it works/, /New customers only/, /When do I get paid/]) {
+    assert.doesNotMatch(dutch, english);
   }
 });
 

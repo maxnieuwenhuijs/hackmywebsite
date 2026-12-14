@@ -30,7 +30,7 @@ function money(f: Formatters, cents: number): string {
 }
 
 const STEP_KEYS = ["1", "2", "3", "4", "5"] as const;
-const RULE_KEYS = ["newCustomers", "firstLink", "selfReferral", "paidTests", "vat", "window", "correction"] as const;
+const RULE_KEYS = ["newCustomers", "firstLink", "oneReferrer", "selfReferral", "paidTests", "vat", "window", "correction"] as const;
 const FAQ_KEYS = ["when", "newCustomer", "clean", "window", "vat", "own"] as const;
 
 export default async function ReferralPage() {

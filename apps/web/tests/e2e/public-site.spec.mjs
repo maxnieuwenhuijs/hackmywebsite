@@ -130,7 +130,7 @@ test("the public pages load nothing from another site and break no rule of the p
   });
   for (const family of ["Inter", "Fraunces", "Material Symbols Outlined"]) expect(fonts).toContain(family);
 
-  for (const path of ["/", "/login", "/start?package=pentest", "/guides", "/sample-report", "/intel", "/pricing", "/abuse", "/legal/terms", "/legal/privacy", "/legal/cookies", "/legal/referral-terms", "/ru", "/el", "/ar", "/ja", "/hi"]) {
+  for (const path of ["/", "/login", "/start?package=pentest", "/guides", "/sample-report", "/intel", "/referral", "/pricing", "/abuse", "/legal/terms", "/legal/privacy", "/legal/cookies", "/legal/referral-terms", "/ru", "/el", "/ar", "/ja", "/hi"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     expect(await policy.found(), path).toEqual([]);

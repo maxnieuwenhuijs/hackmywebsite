@@ -73,7 +73,7 @@
     "tagline": "Μόνο εξουσιοδοτημένες αξιολογήσεις. Η ιδιοκτησία επαληθεύεται πριν ξεκινήσει ένας έλεγχος.",
     "pricing": "Τιμές",
     "guides": "Οδηγοί",
-    "referral": "Referral programme",
+    "referral": "Πρόγραμμα παραπομπών",
     "start": "Ξεκινήστε",
     "signIn": "Σύνδεση",
     "reportAbuse": "Αναφορά κατάχρησης",
@@ -90,7 +90,7 @@
       "terms": "Όροι",
       "privacy": "Απόρρητο",
       "cookies": "Cookies",
-      "referral": "Referral terms",
+      "referral": "Όροι παραπομπών",
       "all": "Όλα τα νομικά έγγραφα"
     },
     "cookieChoice": "Ρυθμίσεις cookies"
@@ -138,7 +138,7 @@
     "signIn": "Σύνδεση",
     "start": "Ξεκινήστε",
     "intel": "Απειλές",
-    "referral": "Referral",
+    "referral": "Παραπομπές",
     "menu": "Μενού"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Πρόγραμμα παραπομπών | hackmywebsite.ai",
+    "metaDescription": "Συστήστε έναν ιδιοκτήτη ιστότοπου στο hackmywebsite.ai και κερδίστε {pct}% από ό,τι λαμβάνουμε για κάθε πληρωμένο τεστ στους πρώτους 12 μήνες του. Δείτε πώς λειτουργεί, τι κερδίζετε και πώς συμμετέχετε.",
+    "eyebrow": "Πρόγραμμα παραπομπών",
+    "title": "Συστήστε έναν ιστότοπο. Κερδίστε {pct}%.",
+    "intro": "Γνωρίζετε μια επιχείρηση της οποίας ο ιστότοπος θα έπρεπε να δοκιμαστεί; Στείλτε της τον προσωπικό σας σύνδεσμο. Αν παραγγείλει ένα πληρωμένο τεστ, κερδίζετε {pct}% από ό,τι λαμβάνουμε γι’ αυτό, για κάθε τεστ στους πρώτους 12 μήνες της.",
+    "cta": "Γράψτε μας για τον σύνδεσμό σας",
+    "mailSubject": "Πρόγραμμα παραπομπών",
+    "howLink": "Δείτε πώς λειτουργεί",
+    "termsLink": "Διαβάστε τους όρους παραπομπών",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Πώς λειτουργεί",
+      "intro": "Από τον σύνδεσμο που μοιράζεστε έως την πληρωμή στον λογαριασμό σας, σε πέντε βήματα.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Δημιουργούμε τον προσωπικό σας σύνδεσμο",
+          "text": "Γράψτε μας και θα σας εγγράψουμε ως παραπομπέα. Λαμβάνετε έναν ή περισσότερους συνδέσμους στη μορφή hackmywebsite.ai/r/<code>. Κάθε σύνδεσμος μπορεί να έχει τη δική του ετικέτα, για παράδειγμα ένα newsletter ή έναν πελάτη."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Ο επισκέπτης σας ανοίγει τον σύνδεσμο",
+          "text": "Ο σύνδεσμος τοποθετεί ένα cookie αυτού του ιστότοπου (hmw_ref) για {days} ημέρες, ώστε να βλέπουμε ότι η επίσκεψη ήρθε μέσω εσάς. Μετράει ο πρώτος έγκυρος σύνδεσμος που ανοίγει ένας επισκέπτης πριν δημιουργήσει λογαριασμό."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Ένας νέος πελάτης δημιουργεί λογαριασμό και παραγγέλνει",
+          "text": "Όταν ένας επισκέπτης δημιουργήσει νέο λογαριασμό σε αυτό το πρόγραμμα περιήγησης και παραγγείλει ένα τεστ, ο λογαριασμός αποδίδεται σε εσάς. Λογαριασμοί που υπήρχαν ήδη δεν μετράνε, ούτε ένας λογαριασμός με τη δική σας διεύθυνση email."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Κερδίζετε από κάθε πληρωμένο τεστ στους πρώτους {months} μήνες",
+          "text": "Κάθε τεστ που πληρώνει ο αποδοθέντας λογαριασμός και που διακανονίζεται εντός {months} ημερολογιακών μηνών από το πρώτο του πληρωμένο τεστ σάς φέρνει αμοιβή. Το πρώτο πληρωμένο τεστ μετράει και ξεκινά την προθεσμία."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Πληρώνουμε κάθε μήνα από {min}",
+          "text": "Όταν οφείλονται τουλάχιστον {min} σε αμοιβές, τις πληρώνουμε εκείνον τον μήνα με τραπεζική μεταφορά. Σας στέλνουμε με email τη σύνοψη κάθε πληρωμής· η ομάδα μας τηρεί την ίδια σύνοψη για κάθε παραπομπέα."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Τι κερδίζετε",
+      "intro": "Η αμοιβή είναι {pct}% των καθαρών εσόδων που λαμβάνουμε για ένα τεστ, χωρίς ΦΠΑ. Σε ένα κανονικό τεστ είναι {pct}% της τιμής που χρεώνεται πραγματικά:",
+      "package": "Πακέτο",
+      "price": "Τιμή",
+      "fee": "Η αμοιβή σας",
+      "early": "Ένα τεστ που τελειώνει νωρίτερα ή διακόπτεται χρεώνεται για τη δουλειά που έγινε, έως την τιμή. Κερδίζετε {pct}% αυτού του ποσού.",
+      "note": "Τα παραδείγματα είναι χωρίς ΦΠΑ. Ένα τεστ Deep ξεκινά από {deep}· μεγαλύτερη έκταση συμφωνείται κατόπιν αιτήματος και η αμοιβή ακολουθεί την τιμή που χρεώνεται.",
+      "cleanTitle": "Ένα καθαρό τεστ",
+      "cleanIntro": "Όταν ένα τεστ επιστρέψει καθαρό, ο πελάτης πληρώνει μόνο το σταθερό ποσό του πακέτου. Η αμοιβή είναι {pct}% του σταθερού ποσού που κρατάμε:",
+      "cleanFeeFlash": "Σταθερό ποσό (Flash)",
+      "yourFeeFlash": "Η αμοιβή σας (Flash)",
+      "cleanFeeElite": "Σταθερό ποσό (Elite)",
+      "yourFeeElite": "Η αμοιβή σας (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Οι κανόνες",
+      "intro": "Η σύντομη εκδοχή. Οι όροι παραπομπών είναι η πλήρης συμφωνία.",
+      "newCustomers": "Μόνο νέοι πελάτες. Λογαριασμός που υπήρχε ήδη όταν άνοιξε ο σύνδεσμός σας δεν αποδίδεται ποτέ σε εσάς.",
+      "firstLink": "Μετράει ο πρώτος έγκυρος σύνδεσμος. Η απόδοση γίνεται μία φορά, τη στιγμή της δημιουργίας του λογαριασμού· μεταγενέστερος σύνδεσμος ή επίσκεψη δεν την αλλάζει.",
+      "oneReferrer": "Ένας παραπομπέας ανά λογαριασμό. Ένας λογαριασμός μπορεί να φέρει αμοιβή σε έναν μόνο παραπομπέα.",
+      "selfReferral": "Η αυτοπαραπομπή αποκλείεται. Λογαριασμός με την ίδια διεύθυνση email όπως η δική σας δεν αποδίδεται σε εσάς και οι αγορές σας δεν φέρνουν ποτέ αμοιβή.",
+      "paidTests": "Μόνο τα πληρωμένα τεστ φέρνουν αμοιβή. Αποτυχημένο, χωρίς αποτέλεσμα, διαγραμμένο ή δωρεάν τεστ δεν φέρνει τίποτα, ούτε η φόρτιση υπολοίπου.",
+      "vat": "Ο ΦΠΑ βρίσκεται εκτός βάσης. Η αμοιβή είναι {pct}% του ποσού χωρίς ΦΠΑ.",
+      "window": "Η προθεσμία είναι {months} ημερολογιακοί μήνες από το πρώτο πληρωμένο τεστ του λογαριασμού. Αυτό το πρώτο πληρωμένο τεστ μετράει και ξεκινά την προθεσμία· τεστ που διακανονίζεται μετά από αυτούς τους μήνες δεν φέρνει τίποτα.",
+      "correction": "Μπορούμε να διορθώσουμε ή να ακυρώσουμε μια αμοιβή που δεν έχει ακόμη πληρωθεί, για παράδειγμα όταν μια πληρωμή για το τεστ επιστρέφεται, ανατρέπεται ή αμφισβητείται, ή όταν ένας σύνδεσμος χρησιμοποιήθηκε με παραπλανητικό τρόπο."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Πληρωμές",
+      "monthly": "Πληρώνουμε μία φορά τον μήνα. Πληρωμή γίνεται όταν οφείλονται τουλάχιστον {min} σε αμοιβές· μικρότερα ποσά παραμένουν οφειλόμενα και πληρώνονται σε επόμενο μήνα.",
+      "manual": "Πληρώνουμε χειροκίνητα με τραπεζική μεταφορά. Είστε υπεύθυνοι για τους φόρους της αμοιβής σας· αν είστε υπόχρεοι ΦΠΑ, μας στέλνετε τιμολόγιο ή απόδειξη για την πληρωμή, όπως απαιτεί ο νόμος.",
+      "overview": "Όταν πληρώνουμε, σας στέλνουμε με email μια σύνοψη της πληρωμής: το ποσό, τον τρόπο, την αναφορά και τις αμοιβές που πληρώνει. Η ομάδα μας τηρεί την ίδια σύνοψη για κάθε παραπομπέα.",
+      "terms": "Διαβάστε τους πλήρεις κανόνες στους όρους παραπομπών"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Ερωτήσεις",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Πότε πληρώνομαι;",
+        "a": "Μία φορά τον μήνα, όταν οφείλονται τουλάχιστον {min} σε αμοιβές. Πληρώνουμε με τραπεζική μεταφορά και σας στέλνουμε με email τη σύνοψη της πληρωμής: το ποσό, τον τρόπο, την αναφορά και τις αμοιβές που πληρώνει."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Ποιος θεωρείται νέος πελάτης;",
+        "a": "Κάποιος που δημιουργεί νέο λογαριασμό αφού ανοίξει τον σύνδεσμό σας. Λογαριασμοί που υπήρχαν ήδη δεν μετράνε, ούτε ένας λογαριασμός με την ίδια διεύθυνση email όπως η δική σας."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Τι είναι ένα καθαρό τεστ και τι κερδίζω από αυτό;",
+        "a": "Ένα τεστ θεωρείται καθαρό όταν η κάλυψη ήταν πλήρης, τίποτα δεν επιβεβαιώθηκε σε μεσαίο ή υψηλότερο επίπεδο και τίποτα δεν υπάρχει υποψία σε υψηλό ή κρίσιμο επίπεδο. Ο πελάτης πληρώνει τότε μόνο το σταθερό ποσό του πακέτου και εσείς κερδίζετε {pct}% από αυτό· οι πίνακες παραπάνω δείχνουν τα ποσά."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Πόσο καιρό μετράει ο σύνδεσμός μου;",
+        "a": "Ο σύνδεσμος τοποθετεί το cookie (hmw_ref) για {days} ημέρες και η απόδοση γίνεται όταν δημιουργείται ο λογαριασμός. Κάθε πληρωμένο τεστ που διακανονίζεται εντός {months} ημερολογιακών μηνών από το πρώτο πληρωμένο τεστ του λογαριασμού σάς φέρνει αμοιβή."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Πρέπει να είμαι υπόχρεος ΦΠΑ;",
+        "a": "Όχι. Αν είστε υπόχρεοι ΦΠΑ, μας στέλνετε τιμολόγιο ή απόδειξη για την πληρωμή, όπως απαιτεί ο νόμος. Είστε υπεύθυνοι για τους φόρους της αμοιβής σας."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Μπορώ να συστήσω τη δική μου εταιρεία;",
+        "a": "Όχι. Η αυτοπαραπομπή αποκλείεται: λογαριασμός με την ίδια διεύθυνση email όπως η δική σας δεν αποδίδεται σε εσάς και οι αγορές σας δεν φέρνουν ποτέ αμοιβή."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Πώς συμμετέχετε",
+      "before": "Γράψτε στο",
+      "after": "και δημιουργούμε τον παραπομπέα σας και τους συνδέσμους σας. Σας στέλνουμε τους συνδέσμους με email. Σε αυτή τη σελίδα δεν υπάρχει φόρμα ούτε εγγραφή."
     }
   }
 }

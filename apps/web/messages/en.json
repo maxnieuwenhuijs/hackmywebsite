@@ -7163,7 +7163,7 @@
         },
         "2": {
           "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "text": "The link sets a cookie of this site (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
         },
         "3": {
           "title": "A new customer signs up and orders",
@@ -7188,16 +7188,18 @@
       "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
       "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
       "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of the package. The fee is {pct}% of the clean fee we keep:",
+      "cleanFeeFlash": "Clean fee on Flash",
+      "yourFeeFlash": "Your fee on Flash",
+      "cleanFeeElite": "Clean fee on Elite",
+      "yourFeeElite": "Your fee on Elite"
     },
     "rules": {
       "title": "The rules",
       "intro": "The short version. The referral terms are the full agreement.",
       "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
       "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
+      "oneReferrer": "One referrer per account. An account can earn a fee for one referrer only.",
       "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
       "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
       "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",

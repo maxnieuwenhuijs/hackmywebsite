@@ -127,12 +127,25 @@ Amounts and dates arrive already formatted for the locale; do not write a curren
 | `tax.reverseCharge.*` | 1 |
 | `tax.vat.*` | 1 |
 
-## Later additions (not part of phase 1b)
+## Referral programme copy (14 December 2026)
 
-- `footer.legal.referral` (2026-12-14): the footer link to the referral terms at `/legal/referral-terms`.
-  `en.json` has "Referral terms" and `nl.json` has "Verwijzingsvoorwaarden"; the other 29 files carry
-  the English text until a translator localises it. It follows the same rule as the keys above: keep
-  any `{placeholder}` exactly as in English.
+The public `/referral` page and the links to it and to the legal referral terms, translated in all
+31 locale files. Keep every `{placeholder}` exactly as in English: `{pct}`, `{days}`, `{months}`,
+`{min}` and `{deep}` are filled in by the page from the referral, package and clean-fee constants
+(`src/app/referral/page.tsx`), so do not write an amount next to them.
+
+| Group | Keys | What it is |
+|---|---|---|
+| `referral.*` | 65 | The public `/referral` page: hero, five steps, example fees, rules, payouts, FAQ and how to join. |
+| `siteHeader.referral` | 1 | The header link to `/referral`. |
+| `footer.referral` | 1 | The footer link to `/referral`. |
+| `footer.legal.referral` | 1 | The footer link to the legal terms at `/legal/referral-terms`. |
+
+The amounts in the examples (20% of each price, 20% of each clean fee, the €50 payout minimum) and
+the 90-day cookie and 12-month window come from the code (`packages.ts`, `pricing.ts`,
+`referrals.ts`), not from these texts. The referral terms themselves are a legal document and live
+in `src/lib/legal/referral-terms.en.ts` and `.nl.ts`; the other languages read the English legal
+text with the language note on the page.
 
 ## New keys of the intel feed (public /intel page and the run-page badges)
 

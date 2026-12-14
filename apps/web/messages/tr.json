@@ -73,7 +73,7 @@
     "tagline": "Yalnızca yetkili değerlendirmeler. Sahiplik, çalışma başlamadan önce doğrulanır.",
     "pricing": "Fiyatlar",
     "guides": "Rehberler",
-    "referral": "Referral programme",
+    "referral": "Yönlendirme programı",
     "start": "Başlayın",
     "signIn": "Giriş yapın",
     "reportAbuse": "Kötüye kullanım bildirin",
@@ -90,7 +90,7 @@
       "terms": "Koşullar",
       "privacy": "Gizlilik",
       "cookies": "Çerezler",
-      "referral": "Referral terms",
+      "referral": "Yönlendirme koşulları",
       "all": "Tüm yasal belgeler"
     },
     "cookieChoice": "Çerez ayarları"
@@ -138,7 +138,7 @@
     "signIn": "Giriş yapın",
     "start": "Başlayın",
     "intel": "Tehditler",
-    "referral": "Referral",
+    "referral": "Yönlendir",
     "menu": "Menü"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Yönlendirme programı | hackmywebsite.ai",
+    "metaDescription": "Bir web sitesi sahibini hackmywebsite.ai'ye yönlendirin ve ilk 12 ayındaki her ödenen test için aldığımız tutarın {pct}%'ini kazanın. Nasıl çalıştığını, ne kazandığınızı ve nasıl katılacağınızı görün.",
+    "eyebrow": "Yönlendirme programı",
+    "title": "Bir web sitesi önerin. {pct}% kazanın.",
+    "intro": "Web sitesi test edilmesi gereken bir işletme biliyor musunuz? Onlara kişisel bağlantınızı gönderin. Ödenen bir test sipariş ederlerse, ilk 12 aylarında her test için bunun karşılığında aldığımız tutarın {pct}%'ini kazanırsınız.",
+    "cta": "Bağlantınız için bize yazın",
+    "mailSubject": "Yönlendirme programı",
+    "howLink": "Nasıl çalıştığını görün",
+    "termsLink": "Yönlendirme koşullarını okuyun",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Nasıl çalışır",
+      "intro": "Paylaştığınız bağlantıdan hesabınıza yapılan ödemeye, beş adımda.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Kişisel bağlantınızı oluşturuyoruz",
+          "text": "Bize yazın, sizi yönlendiren olarak kaydedelim. hackmywebsite.ai/r/<code> biçiminde bir veya birden fazla bağlantı alırsınız. Her bağlantının kendi etiketi olabilir, örneğin bir bülten veya bir müşteri."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Ziyaretçiniz bağlantıyı açar",
+          "text": "Bağlantı, ziyaretin sizin aracılığınızla geldiğini görebilmemiz için bu sitenin çerezini (hmw_ref) {days} gün boyunca ayarlar. Bir ziyaretçinin hesap oluşturmadan önce açtığı ilk geçerli bağlantı sayılır."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Yeni bir müşteri kaydolur ve sipariş verir",
+          "text": "Bir ziyaretçi o tarayıcıda yeni bir hesap oluşturur ve bir test sipariş ederse, hesap size atfedilir. Daha önce var olan hesaplar sayılmaz; sizin kendi e-posta adresinizi kullanan bir hesap da sayılmaz."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "İlk {months} ay içindeki her ödenen testten kazanırsınız",
+          "text": "Atfedilen hesabın ödediği ve ilk ödenen testinden itibaren {months} takvim ayı içinde hesaplaşılan her test size bir komisyon kazandırır. İlk ödenen test sayılır ve süreyi başlatır."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Her ay {min} tutarından itibaren ödeme yaparız",
+          "text": "En az {min} komisyon borcu doğduğunda, o ay banka havalesiyle öderiz. Her ödemenin dökümünü size e-postayla göndeririz; ekibimiz her yönlendiren için aynı dökümü tutar."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Ne kazanırsınız",
+      "intro": "Komisyon, bir testin net alınan gelirinin {pct}%'idir, KDV hariç. Normal bir testte bu, gerçekten tahsil edilen fiyatın {pct}%'idir:",
+      "package": "Paket",
+      "price": "Fiyat",
+      "fee": "Komisyonunuz",
+      "early": "Erken biten veya durdurulan bir test, fiyatı aşmamak üzere yapılan iş için faturalandırılır. Bu tutarın {pct}%'ini kazanırsınız.",
+      "note": "Örnekler KDV hariçtir. Bir Deep testi {deep} tutarından başlar; daha geniş kapsam talep üzerine kararlaştırılır ve komisyon tahsil edilen fiyatı izler.",
+      "cleanTitle": "Temiz bir test",
+      "cleanIntro": "Bir test temiz döndüğünde, müşteri yalnızca paketin sabit tutarını öder. Komisyon, aldığımız sabit tutarın {pct}%'idir:",
+      "cleanFeeFlash": "Sabit tutar (Flash)",
+      "yourFeeFlash": "Komisyonunuz (Flash)",
+      "cleanFeeElite": "Sabit tutar (Elite)",
+      "yourFeeElite": "Komisyonunuz (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Kurallar",
+      "intro": "Kısa versiyon. Yönlendirme koşulları tam anlaşmadır.",
+      "newCustomers": "Yalnızca yeni müşteriler. Bağlantınız açıldığında zaten var olan bir hesap size hiçbir zaman atfedilmez.",
+      "firstLink": "İlk geçerli bağlantı sayılır. Atfetme bir kez, hesap oluşturulduğu anda yapılır; sonraki bir bağlantı veya ziyaret bunu değiştirmez.",
+      "oneReferrer": "Hesap başına bir yönlendiren. Bir hesap yalnızca tek bir yönlendirene komisyon kazandırabilir.",
+      "selfReferral": "Kendini yönlendirme hariçtir. Sizinkiyle aynı e-posta adresine sahip bir hesap size atfedilmez ve kendi alımlarınız hiçbir zaman komisyon kazandırmaz.",
+      "paidTests": "Yalnızca ödenen testler kazandırır. Başarısız, sonuçsuz, bağışlanmış veya ücretsiz bir test hiçbir şey kazandırmaz; bakiye yüklemesi de kazandırmaz.",
+      "vat": "KDV matrahın dışındadır. Komisyon, KDV hariç tutarın {pct}%'idir.",
+      "window": "Süre, hesabın ilk ödenen testinden itibaren {months} takvim ayıdır. Bu ilk ödenen test sayılır ve süreyi başlatır; bu aylardan sonra hesaplaşılan bir test hiçbir şey kazandırmaz.",
+      "correction": "Henüz ödenmemiş bir komisyonu düzeltebilir veya iptal edebiliriz; örneğin testin ödemesi iade edildiğinde, geri alındığında veya itiraz edildiğinde ya da bir bağlantı yanıltıcı bir şekilde kullanıldığında."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Ödemeler",
+      "monthly": "Ayda bir ödeme yaparız. En az {min} komisyon borcu doğduğunda ödeme yapılır; daha küçük tutarlar borç olarak kalır ve sonraki bir ayda ödenir.",
+      "manual": "Manuel olarak banka havalesiyle öderiz. Komisyonunuzun vergilerinden siz sorumlusunuz; KDV mükellefiyseniz, ödeme için bize yasanın gerektirdiği şekilde bir fatura veya makbuz gönderirsiniz.",
+      "overview": "Ödeme yaptığımızda, size ödemenin dökümünü e-postayla göndeririz: tutar, yöntem, referans ve ödemenin kapsadığı komisyonlar. Ekibimiz her yönlendiren için aynı dökümü tutar.",
+      "terms": "Tam kuralları yönlendirme koşullarında okuyun"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Sorular",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Ne zaman ödeme alırım?",
+        "a": "Ayda bir, en az {min} komisyon borcu doğduğunda. Banka havalesiyle öderiz ve size ödemenin dökümünü e-postayla göndeririz: tutar, yöntem, referans ve ödemenin kapsadığı komisyonlar."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Yeni müşteri kim sayılır?",
+        "a": "Bağlantınızı açtıktan sonra yeni bir hesap oluşturan biri. Daha önce var olan hesaplar sayılmaz; sizinkiyle aynı e-posta adresine sahip bir hesap da sayılmaz."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Temiz test nedir ve ondan ne kazanırım?",
+        "a": "Bir test, kapsam tamamlandıysa, orta veya daha yüksek düzeyde hiçbir şey doğrulanmadıysa ve yüksek veya kritik düzeyde hiçbir şeyden şüphelenilmiyorsa temiz sayılır. Müşteri o zaman yalnızca paketin sabit tutarını öder ve siz bunun {pct}%'ini kazanırsınız; yukarıdaki tablolar tutarları gösterir."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Bağlantım ne kadar süre sayılır?",
+        "a": "Bağlantı, çerezi (hmw_ref) {days} gün boyunca ayarlar ve atfetme hesap oluşturulduğunda yapılır. Hesabın ilk ödenen testinden itibaren {months} takvim ayı içinde hesaplaşılan her ödenen test size komisyon kazandırır."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "KDV mükellefi olmam gerekiyor mu?",
+        "a": "Hayır. KDV mükellefiyseniz, ödeme için bize yasanın gerektirdiği şekilde bir fatura veya makbuz gönderirsiniz. Komisyonunuzun vergilerinden siz sorumlusunuz."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Kendi şirketimi yönlendirebilir miyim?",
+        "a": "Hayır. Kendini yönlendirme hariçtir: sizinkiyle aynı e-posta adresine sahip bir hesap size atfedilmez ve kendi alımlarınız hiçbir zaman komisyon kazandırmaz."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Nasıl katılırsınız",
+      "before": "Şu adrese yazın:",
+      "after": "ve yönlendireninizi ve bağlantılarınızı oluşturalım. Bağlantıları size e-postayla göndeririz. Bu sayfada form veya kayıt yoktur."
     }
   }
 }

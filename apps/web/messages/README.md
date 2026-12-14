@@ -72,7 +72,7 @@ Keys are nested by page or component, for example:
 
 - `meta`, `footer`, `siteHeader`, `languagePicker`: shared chrome.
 - `home`, `scrollFilm`, `swarmRoles`, `reviews`: the homepage.
-- `login`, `confirmAddress`, `abuse`, `delivery`, `sampleReport`, `intel`: public pages.
+- `login`, `confirmAddress`, `abuse`, `delivery`, `sampleReport`, `intel`, `referral`: public pages.
 - `guides`: the guides page and the guides themselves (`guides.items.<key>`, one per page under
   `/guides`). See "Guides" below.
 - `packages`, `tiers`: names, summaries and contents of the packages.

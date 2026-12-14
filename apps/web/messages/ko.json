@@ -73,7 +73,7 @@
     "tagline": "승인된 평가만 진행합니다. 실행 전에 소유권을 확인합니다.",
     "pricing": "가격",
     "guides": "가이드",
-    "referral": "Referral programme",
+    "referral": "추천 프로그램",
     "start": "시작하기",
     "signIn": "로그인",
     "reportAbuse": "악용 신고",
@@ -90,7 +90,7 @@
       "terms": "약관",
       "privacy": "개인정보",
       "cookies": "쿠키",
-      "referral": "Referral terms",
+      "referral": "추천 약관",
       "all": "모든 법적 문서"
     },
     "cookieChoice": "쿠키 설정"
@@ -138,7 +138,7 @@
     "signIn": "로그인",
     "start": "시작하기",
     "intel": "위협 정보",
-    "referral": "Referral",
+    "referral": "추천",
     "menu": "메뉴"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "추천 프로그램 | hackmywebsite.ai",
+    "metaDescription": "웹사이트 소유자를 hackmywebsite.ai에 추천하고 첫 12개월 동안의 모든 유료 테스트마다 저희가 받는 금액의 {pct}%를 버세요. 작동 방식, 수익, 참여 방법을 확인하세요.",
+    "eyebrow": "추천 프로그램",
+    "title": "웹사이트를 추천하고 {pct}%를 버세요.",
+    "intro": "테스트가 필요한 웹사이트가 있는 회사를 알고 계신가요? 그 회사에 내 개인 링크를 보내세요. 유료 테스트를 주문하면 첫 12개월 동안의 모든 테스트에 대해 저희가 받는 금액의 {pct}%를 법니다.",
+    "cta": "링크를 받으려면 이메일로 문의하세요",
+    "mailSubject": "추천 프로그램",
+    "howLink": "작동 방식 보기",
+    "termsLink": "추천 약관 읽기",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "작동 방식",
+      "intro": "공유하는 링크부터 계좌로 받는 지급까지, 다섯 단계입니다.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "개인 링크를 만들어 드립니다",
+          "text": "이메일로 연락하시면 추천인으로 등록해 드립니다. hackmywebsite.ai/r/<code> 형식의 링크를 하나 이상 받게 됩니다. 각 링크에는 뉴스레터나 고객사처럼 고유한 라벨을 붙일 수 있습니다."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "방문자가 링크를 엽니다",
+          "text": "링크는 이 사이트의 쿠키(hmw_ref)를 {days}일 동안 설정해 방문이 내 소개로 왔음을 기록합니다. 방문자가 계정을 만들기 전에 연 첫 번째 유효한 링크가 기준이 됩니다."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "새 고객이 가입하고 주문합니다",
+          "text": "방문자가 그 브라우저에서 새 계정을 만들고 테스트를 주문하면 계정이 내게 귀속됩니다. 이미 있던 계정은 인정되지 않으며, 내 이메일 주소를 쓰는 계정도 인정되지 않습니다."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "첫 {months}개월 동안의 모든 유료 테스트에서 수익이 발생합니다",
+          "text": "귀속된 계정이 결제하고, 그 계정의 첫 유료 테스트로부터 {months}개월 이내에 정산되는 모든 테스트가 수수료를 발생시킵니다. 첫 유료 테스트가 포함되며 기간이 시작됩니다."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "매달 {min}부터 지급합니다",
+          "text": "수수료가 {min} 이상 쌓이면 그 달에 계좌이체로 지급합니다. 각 지급의 내역을 이메일로 보내 드리고, 저희 팀도 추천인별로 같은 내역을 관리합니다."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "얼마를 버나요",
+      "intro": "수수료는 테스트의 순수령 수익(부가가치세 제외)의 {pct}%입니다. 일반 테스트에서는 실제 청구된 가격의 {pct}%입니다:",
+      "package": "패키지",
+      "price": "가격",
+      "fee": "내 수수료",
+      "early": "일찍 끝나거나 중단된 테스트는 가격을 한도로 작업한 만큼 청구됩니다. 그 금액의 {pct}%를 법니다.",
+      "note": "예시는 부가가치세를 제외한 금액입니다. Deep 테스트는 {deep}부터 시작하며, 더 넓은 범위는 요청에 따라 협의하고 수수료는 청구 금액을 따릅니다.",
+      "cleanTitle": "깨끗한 테스트",
+      "cleanIntro": "테스트가 깨끗한 결과로 돌아오면 고객은 패키지의 정해진 금액만 냅니다. 수수료는 저희가 유지하는 정해진 금액의 {pct}%입니다:",
+      "cleanFeeFlash": "정해진 금액(Flash)",
+      "yourFeeFlash": "내 수수료(Flash)",
+      "cleanFeeElite": "정해진 금액(Elite)",
+      "yourFeeElite": "내 수수료(Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "규칙",
+      "intro": "요약입니다. 추천 약관이 전체 계약입니다.",
+      "newCustomers": "새 고객만 해당합니다. 링크를 열었을 때 이미 있던 계정은 내게 귀속되지 않습니다.",
+      "firstLink": "첫 번째 유효한 링크가 기준입니다. 귀속은 계정이 만들어지는 순간 한 번만 이루어지며, 나중의 링크나 재방문으로 바뀌지 않습니다.",
+      "oneReferrer": "계정당 추천인은 한 명입니다. 한 계정은 한 명의 추천인에게만 수수료를 발생시킵니다.",
+      "selfReferral": "자기 추천은 제외됩니다. 내 이메일 주소와 같은 계정은 귀속되지 않으며, 내 구매로는 수수료가 발생하지 않습니다.",
+      "paidTests": "유료 테스트만 수수료가 발생합니다. 실패, 결과 없음, 면제, 무료 테스트는 수수료가 없고 크레딧 충전도 마찬가지입니다.",
+      "vat": "부가가치세는 기준 금액에서 제외됩니다. 수수료는 부가가치세를 뺀 금액의 {pct}%입니다.",
+      "window": "기간은 계정의 첫 유료 테스트로부터 {months}개월입니다. 첫 유료 테스트가 포함되며 기간이 시작되고, 그 기간이 지난 뒤 정산된 테스트는 수수료가 없습니다.",
+      "correction": "아직 지급되지 않은 수수료는 정정하거나 무효화할 수 있습니다. 예를 들어 테스트 결제가 환불, 취소, 분쟁 대상이 되었거나 링크가 오해를 부르는 방식으로 사용된 경우입니다."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "지급",
+      "monthly": "지급은 한 달에 한 번입니다. 수수료가 {min} 이상이면 지급합니다. 그보다 적은 금액은 계속 쌓이며 다음 달에 함께 지급합니다.",
+      "manual": "수동으로 계좌이체해 지급합니다. 수수료에 대한 세금은 본인이 책임집니다. 부가가치세를 신고하는 사업자라면 법에서 요구하는 대로 지급을 위한 청구서나 영수증을 저희에게 보내 주세요.",
+      "overview": "지급할 때 지급 내역을 이메일로 보내 드립니다. 금액, 방법, 참조 번호, 지급 대상 수수료입니다. 저희 팀도 추천인별로 같은 내역을 관리합니다.",
+      "terms": "전체 규칙은 추천 약관에서 확인하세요"
     },
     "faq": {
-      "title": "Questions",
+      "title": "자주 묻는 질문",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "언제 지급받나요?",
+        "a": "한 달에 한 번, 수수료가 {min} 이상이면 지급합니다. 계좌이체로 지급하고 지급 내역(금액, 방법, 참조 번호, 지급 대상 수수료)을 이메일로 보내 드립니다."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "새 고객은 누구인가요?",
+        "a": "링크를 연 뒤 새 계정을 만드는 사람입니다. 이미 있던 계정은 인정되지 않으며, 내 이메일 주소와 같은 계정도 인정되지 않습니다."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "깨끗한 테스트는 무엇이고, 그로 얼마를 버나요?",
+        "a": "커버리지가 완전했고, 중간 이상 등급에서 확인된 것이 없고, 높음이나 심각 등급에서 의심되는 것도 없으면 깨끗한 테스트로 봅니다. 고객은 패키지의 정해진 금액만 내고, 나는 그 {pct}%를 법니다. 금액은 위 표에 나와 있습니다."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "내 링크는 얼마나 오래 유효한가요?",
+        "a": "링크는 쿠키(hmw_ref)를 {days}일 동안 설정하고, 계정이 만들어질 때 귀속됩니다. 계정의 첫 유료 테스트로부터 {months}개월 이내에 정산되는 모든 유료 테스트가 수수료를 발생시킵니다."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "부가가치세 사업자여야 하나요?",
+        "a": "아니요. 부가가치세를 신고하는 사업자라면 법에서 요구하는 대로 지급을 위한 청구서나 영수증을 저희에게 보내 주세요. 수수료에 대한 세금은 본인이 책임집니다."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "제 회사를 추천할 수 있나요?",
+        "a": "아니요. 자기 추천은 제외됩니다. 내 이메일 주소와 같은 계정은 귀속되지 않으며, 내 구매로는 수수료가 발생하지 않습니다."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "참여 방법",
+      "before": "이메일",
+      "after": "로 연락하시면 추천인과 링크를 만들어 드립니다. 링크는 이메일로 보내 드립니다. 이 페이지에는 양식이나 가입 절차가 없습니다."
     }
   }
 }

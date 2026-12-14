@@ -73,7 +73,7 @@
     "tagline": "Nur autorisierte Prüfungen. Das Eigentum wird vor dem Start eines Laufs geprüft.",
     "pricing": "Preise",
     "guides": "Ratgeber",
-    "referral": "Referral programme",
+    "referral": "Empfehlungsprogramm",
     "start": "Starten",
     "signIn": "Anmelden",
     "reportAbuse": "Missbrauch melden",
@@ -90,7 +90,7 @@
       "terms": "AGB",
       "privacy": "Datenschutz",
       "cookies": "Cookies",
-      "referral": "Referral terms",
+      "referral": "Empfehlungsbedingungen",
       "all": "Alle rechtlichen Dokumente"
     },
     "cookieChoice": "Cookie-Einstellungen"
@@ -138,7 +138,7 @@
     "signIn": "Anmelden",
     "start": "Starten",
     "intel": "Bedrohungslage",
-    "referral": "Referral",
+    "referral": "Empfehlen",
     "menu": "Menü"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Empfehlungsprogramm | hackmywebsite.ai",
+    "metaDescription": "Empfehlen Sie eine Website an hackmywebsite.ai weiter und verdienen Sie {pct}% von dem, was wir für jeden bezahlten Test in den ersten 12 Monaten erhalten. So funktioniert es, das verdienen Sie und so machen Sie mit.",
+    "eyebrow": "Empfehlungsprogramm",
+    "title": "Empfehlen Sie eine Website. Verdienen Sie {pct}%.",
+    "intro": "Kennen Sie ein Unternehmen, dessen Website getestet werden sollte? Schicken Sie ihm Ihren persönlichen Link. Bestellt es einen bezahlten Test, verdienen Sie {pct}% von dem, was wir dafür erhalten, für jeden Test in seinen ersten 12 Monaten.",
+    "cta": "Schreiben Sie uns für Ihren Link",
+    "mailSubject": "Empfehlungsprogramm",
+    "howLink": "So funktioniert es",
+    "termsLink": "Lesen Sie die Empfehlungsbedingungen",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "So funktioniert es",
+      "intro": "Von dem Link, den Sie teilen, bis zur Auszahlung auf Ihrem Konto: fünf Schritte.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Wir erstellen Ihren persönlichen Link",
+          "text": "Schreiben Sie uns, dann richten wir Sie als Empfehler ein. Sie erhalten einen oder mehrere Links in der Form hackmywebsite.ai/r/<code>. Jeder Link kann eine eigene Bezeichnung tragen, zum Beispiel einen Newsletter oder einen Kunden."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Ihr Besucher öffnet den Link",
+          "text": "Der Link setzt ein Cookie dieser Website (hmw_ref) für {days} Tage, damit wir sehen, dass der Besuch über Sie kam. Der erste gültige Link, den ein Besucher vor dem Anlegen eines Kontos öffnet, zählt."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Ein neuer Kunde legt ein Konto an und bestellt",
+          "text": "Legt ein Besucher in diesem Browser ein neues Konto an und bestellt er einen Test, wird das Konto Ihnen zugerechnet. Konten, die schon bestanden, zählen nicht, und ein Konto mit Ihrer eigenen E-Mail-Adresse ebenfalls nicht."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Sie verdienen an jedem bezahlten Test in den ersten {months} Monaten",
+          "text": "Jeder Test, den das zugerechnete Konto bezahlt und der innerhalb von {months} Kalendermonaten nach seinem ersten bezahlten Test abgerechnet wird, bringt Ihnen eine Vergütung. Der erste bezahlte Test zählt und startet die Frist."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Wir zahlen jeden Monat ab {min} aus",
+          "text": "Sobald mindestens {min} an Vergütungen fällig sind, zahlen wir in diesem Monat per Überweisung aus. Die Übersicht zu jeder Auszahlung senden wir Ihnen per E-Mail; unser Team führt dieselbe Übersicht für jeden Empfehler."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Das verdienen Sie",
+      "intro": "Die Vergütung beträgt {pct}% der netto erhaltenen Einnahmen eines Tests, ohne MwSt. Bei einem normalen Test sind das {pct}% des tatsächlich berechneten Preises:",
+      "package": "Paket",
+      "price": "Preis",
+      "fee": "Ihre Vergütung",
+      "early": "Ein Test, der früher endet oder gestoppt wird, wird für die geleistete Arbeit berechnet, bis zum Preis. Sie verdienen {pct}% dieses Betrags.",
+      "note": "Die Beispiele sind ohne MwSt. Ein Deep-Test beginnt bei {deep}; ein größerer Umfang wird auf Anfrage vereinbart, und die Vergütung folgt dem berechneten Preis.",
+      "cleanTitle": "Ein sauberes Ergebnis",
+      "cleanIntro": "Fällt ein Test sauber aus, zahlt der Kunde nur den festen Betrag des Pakets. Die Vergütung beträgt {pct}% des festen Betrags, den wir behalten:",
+      "cleanFeeFlash": "Fester Betrag (Flash)",
+      "yourFeeFlash": "Ihre Vergütung (Flash)",
+      "cleanFeeElite": "Fester Betrag (Elite)",
+      "yourFeeElite": "Ihre Vergütung (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Die Regeln",
+      "intro": "Die Kurzfassung. Die Empfehlungsbedingungen sind die vollständige Vereinbarung.",
+      "newCustomers": "Nur neue Kunden. Ein Konto, das schon bestand, als Ihr Link geöffnet wurde, wird Ihnen nie zugerechnet.",
+      "firstLink": "Der erste gültige Link zählt. Die Zurechnung erfolgt einmal, im Moment der Kontoerstellung; ein späterer Link oder ein späterer Besuch ändert daran nichts.",
+      "oneReferrer": "Ein Empfehler pro Konto. Ein Konto kann nur für einen Empfehler eine Vergütung verdienen.",
+      "selfReferral": "Selbstempfehlungen sind ausgeschlossen. Ein Konto mit derselben E-Mail-Adresse wie Ihre wird Ihnen nicht zugerechnet, und Ihre eigenen Käufe bringen nie eine Vergütung.",
+      "paidTests": "Nur bezahlte Tests bringen etwas. Ein fehlgeschlagener, ergebnisloser, erlassener oder kostenloser Test bringt nichts, und eine Aufladung von Guthaben ebenfalls nicht.",
+      "vat": "Die MwSt. liegt außerhalb der Bemessungsgrundlage. Die Vergütung beträgt {pct}% des Betrags ohne MwSt.",
+      "window": "Die Frist beträgt {months} Kalendermonate ab dem ersten bezahlten Test des Kontos. Dieser erste bezahlte Test zählt und startet die Frist; ein Test, der danach abgerechnet wird, bringt nichts.",
+      "correction": "Wir können eine noch nicht ausgezahlte Vergütung korrigieren oder für ungültig erklären, etwa wenn eine Zahlung für den Test erstattet, zurückgebucht oder bestritten wird oder wenn ein Link irreführend verwendet wurde."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Auszahlungen",
+      "monthly": "Wir zahlen einmal im Monat aus. Ausgezahlt wird, sobald mindestens {min} an Vergütungen fällig sind; kleinere Beträge bleiben fällig und werden mit einem späteren Monat ausgezahlt.",
+      "manual": "Wir zahlen manuell per Überweisung aus. Sie sind für die Steuern auf Ihre Vergütung selbst verantwortlich; sind Sie umsatzsteuerpflichtig, senden Sie uns für die Auszahlung eine Rechnung oder Quittung, wie es das Gesetz verlangt.",
+      "overview": "Bei einer Auszahlung senden wir Ihnen eine Übersicht: den Betrag, die Methode, die Referenz und die Vergütungen, die damit bezahlt werden. Unser Team führt dieselbe Übersicht für jeden Empfehler.",
+      "terms": "Lesen Sie die vollständigen Regeln in den Empfehlungsbedingungen"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Fragen",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Wann werde ich bezahlt?",
+        "a": "Einmal im Monat, sobald mindestens {min} an Vergütungen fällig sind. Wir zahlen per Überweisung und senden Ihnen die Übersicht der Auszahlung: den Betrag, die Methode, die Referenz und die Vergütungen, die damit bezahlt werden."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Was zählt als neuer Kunde?",
+        "a": "Wer ein neues Konto anlegt, nachdem er Ihren Link geöffnet hat. Konten, die schon bestanden, zählen nicht, und ein Konto mit derselben E-Mail-Adresse wie Ihre ebenfalls nicht."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Was ist ein sauberes Ergebnis, und was verdiene ich daran?",
+        "a": "Ein Test gilt als sauber, wenn die Abdeckung vollständig war, nichts ab mittlerer Stufe bestätigt wurde und nichts als hoch oder kritisch vermutet wird. Der Kunde zahlt dann nur den festen Betrag des Pakets, und Sie verdienen {pct}% davon; die Tabellen oben zeigen die Beträge."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Wie lange zählt mein Link?",
+        "a": "Der Link setzt das Cookie (hmw_ref) für {days} Tage, und die Zurechnung erfolgt beim Anlegen des Kontos. Jeder bezahlte Test, der innerhalb von {months} Kalendermonaten nach dem ersten bezahlten Test des Kontos abgerechnet wird, bringt Ihnen eine Vergütung."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Muss ich umsatzsteuerpflichtig sein?",
+        "a": "Nein. Sind Sie umsatzsteuerpflichtig, senden Sie uns für die Auszahlung eine Rechnung oder Quittung, wie es das Gesetz verlangt. Sie sind für die Steuern auf Ihre Vergütung selbst verantwortlich."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Kann ich mein eigenes Unternehmen empfehlen?",
+        "a": "Nein. Selbstempfehlungen sind ausgeschlossen: Ein Konto mit derselben E-Mail-Adresse wie Ihre wird Ihnen nicht zugerechnet, und Ihre eigenen Käufe bringen nie eine Vergütung."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "So machen Sie mit",
+      "before": "Schreiben Sie",
+      "after": "und wir erstellen Ihren Empfehler und Ihre Links. Die Links senden wir Ihnen per E-Mail. Auf dieser Seite gibt es kein Formular und keine Anmeldung."
     }
   }
 }

@@ -73,7 +73,7 @@
     "tagline": "Len oprávnené testy. Vlastníctvo overujeme pred spustením testu.",
     "pricing": "Cenník",
     "guides": "Návody",
-    "referral": "Referral programme",
+    "referral": "Program odporúčaní",
     "start": "Začať",
     "signIn": "Prihlásiť sa",
     "reportAbuse": "Nahlásiť zneužitie",
@@ -90,7 +90,7 @@
       "terms": "Podmienky",
       "privacy": "Súkromie",
       "cookies": "Cookies",
-      "referral": "Referral terms",
+      "referral": "Podmienky odporúčaní",
       "all": "Všetky právne dokumenty"
     },
     "cookieChoice": "Nastavenia súborov cookie"
@@ -138,7 +138,7 @@
     "signIn": "Prihlásiť sa",
     "start": "Začať",
     "intel": "Hrozby",
-    "referral": "Referral",
+    "referral": "Odporúčanie",
     "menu": "Ponuka"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Program odporúčaní | hackmywebsite.ai",
+    "metaDescription": "Odporučte vlastníka webu službe hackmywebsite.ai a získajte {pct}% z toho, čo dostaneme za každý platený test v jeho prvých 12 mesiacoch. Pozrite sa, ako to funguje, čo získate a ako sa zapojiť.",
+    "eyebrow": "Program odporúčaní",
+    "title": "Odporučte web. Získajte {pct}%.",
+    "intro": "Poznáte firmu, ktorej web by sa mal otestovať? Pošlite jej svoj osobný odkaz. Keď si objedná platený test, získate {pct}% z toho, čo zaň dostaneme, za každý test v jej prvých 12 mesiacoch.",
+    "cta": "Napíšte nám pre svoj odkaz",
+    "mailSubject": "Program odporúčaní",
+    "howLink": "Pozrite sa, ako to funguje",
+    "termsLink": "Prečítajte si podmienky odporúčaní",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Ako to funguje",
+      "intro": "Od odkazu, ktorý zdieľate, k výplate na váš účet, v piatich krokoch.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Vytvoríme vám osobný odkaz",
+          "text": "Napíšte nám a zaregistrujeme vás ako odporúčajúceho. Dostanete jeden alebo viac odkazov v tvare hackmywebsite.ai/r/<code>. Každý odkaz môže mať vlastné označenie, napríklad newsletter alebo klienta."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Váš návštevník otvorí odkaz",
+          "text": "Odkaz nastaví cookie tejto stránky (hmw_ref) na {days} dní, aby sme videli, že návšteva prišla od vás. Počíta sa prvý platný odkaz, ktorý návštevník otvorí pred vytvorením účtu."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Nový zákazník si vytvorí účet a objedná",
+          "text": "Keď návštevník v tomto prehliadači vytvorí nový účet a objedná test, účet sa priradí vám. Účty, ktoré už existovali, sa nepočítajú, ani účet s vašou vlastnou e-mailovou adresou."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Získavate z každého plateného testu v prvých {months} mesiacoch",
+          "text": "Každý test, ktorý priradený účet zaplatí a ktorý je vyrovnaný do {months} kalendárnych mesiacov od jeho prvého plateného testu, vám prinesie odmenu. Prvý platený test sa počíta a spúšťa lehotu."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Vyplácame každý mesiac od {min}",
+          "text": "Keď je splatných aspoň {min} odmien, vyplatíme ich ten mesiac bankovým prevodom. Prehľad každej výplaty vám pošleme e-mailom; náš tím vedie rovnaký prehľad pre každého odporúčajúceho."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Čo získate",
+      "intro": "Odmena je {pct}% čistých prijatých príjmov z testu, bez DPH. Pri bežnom teste je to {pct}% skutočne účtovanej ceny:",
+      "package": "Balík",
+      "price": "Cena",
+      "fee": "Vaša odmena",
+      "early": "Test, ktorý skončí skôr alebo je zastavený, sa účtuje za vykonanú prácu, najviac do ceny. Získate {pct}% tejto sumy.",
+      "note": "Príklady sú bez DPH. Test Deep začína na {deep}; väčší rozsah sa dohaduje na požiadanie a odmena nasleduje účtovanú cenu.",
+      "cleanTitle": "Čistý test",
+      "cleanIntro": "Keď test vráti čistý výsledok, zákazník zaplatí len pevnú sumu balíka. Odmena je {pct}% pevnej sumy, ktorú si ponecháme:",
+      "cleanFeeFlash": "Pevná suma (Flash)",
+      "yourFeeFlash": "Vaša odmena (Flash)",
+      "cleanFeeElite": "Pevná suma (Elite)",
+      "yourFeeElite": "Vaša odmena (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Pravidlá",
+      "intro": "Krátka verzia. Podmienky odporúčaní sú úplnou dohodou.",
+      "newCustomers": "Iba noví zákazníci. Účet, ktorý existoval už pri otvorení vášho odkazu, vám nikdy nebude priradený.",
+      "firstLink": "Počíta sa prvý platný odkaz. Priradenie prebehne raz, v okamihu vytvorenia účtu; neskorší odkaz alebo návšteva ho nezmení.",
+      "oneReferrer": "Jeden odporúčajúci na účet. Účet môže odmenu priniesť len jednému odporúčajúcemu.",
+      "selfReferral": "Odporúčanie seba samého je vylúčené. Účet s rovnakou e-mailovou adresou, akú máte vy, vám nebude priradený a vaše vlastné nákupy nikdy neprinesú odmenu.",
+      "paidTests": "Získava sa len z platených testov. Neúspešný, bezvýsledný, odpustený alebo bezplatný test neprinesie nič, rovnako ako dobitie kreditu.",
+      "vat": "DPH je mimo základu. Odmena je {pct}% sumy bez DPH.",
+      "window": "Lehota je {months} kalendárnych mesiacov od prvého plateného testu účtu. Tento prvý platený test sa počíta a spúšťa lehotu; test vyrovnaný po týchto mesiacoch neprinesie nič.",
+      "correction": "Môžeme opraviť alebo zrušiť odmenu, ktorá ešte nebola vyplatená, napríklad keď je platba za test vrátená, stornovaná alebo spochybnená, alebo keď bol odkaz použitý zavádzajúcim spôsobom."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Výplaty",
+      "monthly": "Vyplácame raz mesačne. Výplata sa vykoná, keď je splatných aspoň {min} odmien; menšie sumy zostávajú splatné a vyplatia sa v neskoršom mesiaci.",
+      "manual": "Vyplácame ručne bankovým prevodom. Za dane zo svojej odmeny zodpovedáte sami; ak ste platiteľom DPH, pošlete nám pre výplatu faktúru alebo potvrdenie, ako vyžaduje zákon.",
+      "overview": "Keď vyplácame, pošleme vám e-mailom prehľad výplaty: sumu, spôsob, referenciu a odmeny, ktoré vypláca. Náš tím vedie rovnaký prehľad pre každého odporúčajúceho.",
+      "terms": "Prečítajte si úplné pravidlá v podmienkach odporúčaní"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Otázky",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Kedy dostanem zaplatené?",
+        "a": "Raz mesačne, keď je splatných aspoň {min} odmien. Platíme bankovým prevodom a pošleme vám e-mailom prehľad výplaty: sumu, spôsob, referenciu a odmeny, ktoré vypláca."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Čo je nový zákazník?",
+        "a": "Niekto, kto po otvorení vášho odkazu vytvorí nový účet. Účty, ktoré už existovali, sa nepočítajú, ani účet s rovnakou e-mailovou adresou, akú máte vy."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Čo je čistý test a čo z neho získam?",
+        "a": "Test sa počíta ako čistý, keď bolo pokrytie úplné, nič nebolo potvrdené na strednej alebo vyššej úrovni a nič nie je podozrivé na vysokej alebo kritickej úrovni. Zákazník potom zaplatí len pevnú sumu balíka a vy získate {pct}% z nej; sumy ukazujú tabuľky vyššie."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Ako dlho sa môj odkaz počíta?",
+        "a": "Odkaz nastaví cookie (hmw_ref) na {days} dní a priradenie prebehne pri vytvorení účtu. Každý platený test vyrovnaný do {months} kalendárnych mesiacov od prvého plateného testu účtu vám prinesie odmenu."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Musím byť platiteľom DPH?",
+        "a": "Nie. Ak ste platiteľom DPH, pošlete nám pre výplatu faktúru alebo potvrdenie, ako vyžaduje zákon. Za dane zo svojej odmeny zodpovedáte sami."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Môžem odporučiť vlastnú firmu?",
+        "a": "Nie. Odporúčanie seba samého je vylúčené: účet s rovnakou e-mailovou adresou, akú máte vy, vám nebude priradený a vaše vlastné nákupy nikdy neprinesú odmenu."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Ako sa zapojiť",
+      "before": "Napíšte na",
+      "after": "a vytvoríme vám odporúčajúceho a vaše odkazy. Odkazy vám pošleme e-mailom. Na tejto stránke nie je žiadny formulár ani registrácia."
     }
   }
 }

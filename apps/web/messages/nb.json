@@ -73,7 +73,7 @@
     "tagline": "Bare godkjente vurderinger. Eierskap bekreftes før en kjøring starter.",
     "pricing": "Priser",
     "guides": "Guider",
-    "referral": "Referral programme",
+    "referral": "Henvisningsprogram",
     "start": "Kom i gang",
     "signIn": "Logg inn",
     "reportAbuse": "Meld misbruk",
@@ -90,7 +90,7 @@
       "terms": "Vilkår",
       "privacy": "Personvern",
       "cookies": "Informasjonskapsler",
-      "referral": "Referral terms",
+      "referral": "Henvisningsvilkår",
       "all": "Alle juridiske dokumenter"
     },
     "cookieChoice": "Innstillinger for informasjonskapsler"
@@ -138,7 +138,7 @@
     "signIn": "Logg inn",
     "start": "Kom i gang",
     "intel": "Trusler",
-    "referral": "Referral",
+    "referral": "Henvis",
     "menu": "Meny"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Henvisningsprogram | hackmywebsite.ai",
+    "metaDescription": "Anbefal en nettsideeier til hackmywebsite.ai og tjen {pct}% av det vi mottar for hver betalte test i deres første 12 måneder. Se hvordan det fungerer, hva du tjener og hvordan du blir med.",
+    "eyebrow": "Henvisningsprogram",
+    "title": "Anbefal en nettside. Tjen {pct}%.",
+    "intro": "Kjenner du en bedrift hvis nettside burde blitt testet? Send dem din personlige lenke. Bestiller de en betalt test, tjener du {pct}% av det vi mottar for den, for hver test i deres første 12 måneder.",
+    "cta": "Send oss en e-post for lenken din",
+    "mailSubject": "Henvisningsprogram",
+    "howLink": "Se hvordan det fungerer",
+    "termsLink": "Les henvisningsvilkårene",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Slik fungerer det",
+      "intro": "Fra lenken du deler til en utbetaling på kontoen din, i fem trinn.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Vi lager din personlige lenke",
+          "text": "Send oss en e-post, så registrerer vi deg som henviser. Du får én eller flere lenker i formen hackmywebsite.ai/r/<code>. Hver lenke kan ha sin egen etikett, for eksempel et nyhetsbrev eller en kunde."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Besøkende din åpner lenken",
+          "text": "Lenken setter en cookie fra dette nettstedet (hmw_ref) i {days} dager, slik at vi ser at besøket kom via deg. Den første gyldige lenken en besøkende åpner før en konto opprettes, er den som teller."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "En ny kunde oppretter en konto og bestiller",
+          "text": "Når en besøkende oppretter en ny konto i den nettleseren og bestiller en test, tilskrives kontoen deg. Kontoer som allerede fantes, teller ikke, og det gjør heller ikke en konto med din egen e-postadresse."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Du tjener på hver betalte test de første {months} månedene",
+          "text": "Hver test som den tilskrevne kontoen betaler for og som gjøres opp innen {months} kalendermåneder etter dens første betalte test, gir deg en provisjon. Den første betalte testen teller og starter fristen."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Vi betaler ut hver måned fra {min}",
+          "text": "Når minst {min} i provisjoner forfaller, betaler vi ut den måneden via bankoverføring. Vi sender deg oversikten over hver utbetaling; teamet vårt fører samme oversikt for hver henviser."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Hva du tjener",
+      "intro": "Provisjonen er {pct}% av de netto mottatte inntektene for en test, eksklusive mva. For en vanlig test er det {pct}% av prisen som faktisk belastes:",
+      "package": "Pakke",
+      "price": "Pris",
+      "fee": "Din provisjon",
+      "early": "En test som avsluttes tidlig eller stoppes, belastes for arbeidet som er gjort, opp til prisen. Du tjener {pct}% av det beløpet.",
+      "note": "Eksemplene er eksklusive mva. En Deep-test starter på {deep}; et større omfang avtales på forespørsel, og provisjonen følger prisen som belastes.",
+      "cleanTitle": "En ren test",
+      "cleanIntro": "Når en test kommer tilbake ren, betaler kunden bare det faste beløpet for pakken. Provisjonen er {pct}% av det faste beløpet vi beholder:",
+      "cleanFeeFlash": "Fast beløp (Flash)",
+      "yourFeeFlash": "Din provisjon (Flash)",
+      "cleanFeeElite": "Fast beløp (Elite)",
+      "yourFeeElite": "Din provisjon (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Reglene",
+      "intro": "Den korte versjonen. Henvisningsvilkårene er den fullstendige avtalen.",
+      "newCustomers": "Bare nye kunder. En konto som allerede fantes da lenken din ble åpnet, tilskrives aldri deg.",
+      "firstLink": "Den første gyldige lenken teller. Tilskrivningen skjer én gang, i det øyeblikket kontoen opprettes; en senere lenke eller et senere besøk endrer ikke det.",
+      "oneReferrer": "Én henviser per konto. En konto kan bare gi provisjon til én henviser.",
+      "selfReferral": "Selvhenvisning er utelukket. En konto med samme e-postadresse som din tilskrives ikke deg, og dine egne kjøp gir aldri en provisjon.",
+      "paidTests": "Bare betalte tester gir noe. En mislykket, resultatløs, ettergitt eller gratis test gir ingenting, og det gjør heller ikke en påfylling av kreditt.",
+      "vat": "Mva ligger utenfor grunnlaget. Provisjonen er {pct}% av beløpet eksklusive mva.",
+      "window": "Perioden er {months} kalendermåneder fra kontoens første betalte test. Den første betalte testen teller og starter fristen; en test som gjøres opp etter de månedene, gir ingenting.",
+      "correction": "Vi kan rette eller annullere en provisjon som ennå ikke er betalt ut, for eksempel når en betaling for testen tilbakebetales, tilbakeføres eller bestrides, eller når en lenke har blitt brukt på en misvisende måte."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Utbetalinger",
+      "monthly": "Vi betaler ut én gang i måneden. Det betales ut når minst {min} i provisjoner forfaller; mindre beløp står som forfalt og betales ut med en senere måned.",
+      "manual": "Vi betaler ut manuelt via bankoverføring. Du er selv ansvarlig for skatten på provisjonen din; er du mva-registrert, sender du oss en faktura eller kvittering for utbetalingen, slik loven krever.",
+      "overview": "Når vi betaler ut, sender vi deg en oversikt over utbetalingen: beløpet, metoden, referansen og provisjonene den betaler. Teamet vårt fører samme oversikt for hver henviser.",
+      "terms": "Les de fullstendige reglene i henvisningsvilkårene"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Spørsmål",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Når får jeg betalt?",
+        "a": "Én gang i måneden, når minst {min} i provisjoner forfaller. Vi betaler via bankoverføring og sender deg oversikten over utbetalingen: beløpet, metoden, referansen og provisjonene den betaler."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Hva regnes som en ny kunde?",
+        "a": "Noen som oppretter en ny konto etter å ha åpnet lenken din. Kontoer som allerede fantes, teller ikke, og det gjør heller ikke en konto med samme e-postadresse som din."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Hva er en ren test, og hva tjener jeg på den?",
+        "a": "En test regnes som ren når dekningen var fullstendig, ingenting ble bekreftet på middels nivå eller høyere og ingenting er mistenkt på høyt eller kritisk nivå. Kunden betaler da bare det faste beløpet for pakken, og du tjener {pct}% av det; tabellene ovenfor viser beløpene."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Hvor lenge teller lenken min?",
+        "a": "Lenken setter cookien (hmw_ref) i {days} dager, og tilskrivningen skjer når kontoen opprettes. Hver betalte test som gjøres opp innen {months} kalendermåneder etter kontoens første betalte test, gir deg en provisjon."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Må jeg være mva-registrert?",
+        "a": "Nei. Er du mva-registrert, sender du oss en faktura eller kvittering for utbetalingen, slik loven krever. Du er selv ansvarlig for skatten på provisjonen din."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Kan jeg henvise mitt eget firma?",
+        "a": "Nei. Selvhenvisning er utelukket: en konto med samme e-postadresse som din tilskrives ikke deg, og dine egne kjøp gir aldri en provisjon."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Slik blir du med",
+      "before": "Send en e-post til",
+      "after": "så lager vi henviseren din og lenkene dine. Vi sender deg lenkene på e-post. Det er ikke noe skjema og ingen påmelding på denne siden."
     }
   }
 }

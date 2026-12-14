@@ -73,7 +73,7 @@
     "tagline": "Doar evaluări autorizate. Proprietatea este verificată înainte de pornirea unui test.",
     "pricing": "Prețuri",
     "guides": "Ghiduri",
-    "referral": "Referral programme",
+    "referral": "Program de referral",
     "start": "Începeți",
     "signIn": "Autentificare",
     "reportAbuse": "Raportați un abuz",
@@ -90,7 +90,7 @@
       "terms": "Termeni",
       "privacy": "Confidențialitate",
       "cookies": "Cookie-uri",
-      "referral": "Referral terms",
+      "referral": "Condiții de referral",
       "all": "Toate documentele juridice"
     },
     "cookieChoice": "Setări cookie-uri"
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Program de referral | hackmywebsite.ai",
+    "metaDescription": "Recomandați un proprietar de site către hackmywebsite.ai și câștigați {pct}% din ce primim pentru fiecare test plătit în primele 12 luni. Aflați cum funcționează, cât câștigați și cum participați.",
+    "eyebrow": "Program de referral",
+    "title": "Recomandați un site. Câștigați {pct}%.",
+    "intro": "Cunoașteți o afacere al cărei site ar trebui testat? Trimiteți-i linkul dumneavoastră personal. Dacă comandă un test plătit, câștigați {pct}% din ce primim pentru el, pentru fiecare test din primele 12 luni.",
+    "cta": "Scrieți-ne pentru linkul dumneavoastră",
+    "mailSubject": "Program de referral",
+    "howLink": "Vedeți cum funcționează",
+    "termsLink": "Citiți condițiile de referral",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Cum funcționează",
+      "intro": "De la linkul pe care îl partajați la o plată în contul dumneavoastră, în cinci pași.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Vă creăm linkul personal",
+          "text": "Scrieți-ne și vă înregistrăm ca referrer. Primiți unul sau mai multe linkuri de forma hackmywebsite.ai/r/<code>. Fiecare link poate avea propria etichetă, de exemplu un newsletter sau un client."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Vizitatorul dumneavoastră deschide linkul",
+          "text": "Linkul plasează un cookie al acestui site (hmw_ref) timp de {days} zile, ca să vedem că vizita a venit prin dumneavoastră. Primul link valid pe care un vizitator îl deschide înainte de a crea un cont este cel care contează."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Un client nou își creează un cont și comandă",
+          "text": "Când un vizitator creează un cont nou în acel browser și comandă un test, contul vă este atribuit. Conturile care existau deja nu contează, nici un cont cu propria adresă de e-mail."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Câștigați la fiecare test plătit în primele {months} luni",
+          "text": "Fiecare test pe care contul atribuit îl plătește și care este decontat în termen de {months} luni calendaristice de la primul său test plătit vă aduce un comision. Primul test plătit contează și pornește termenul."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Plătim lunar, de la {min}",
+          "text": "Când sunt datorate cel puțin {min} din comisioane, plătim în acea lună prin transfer bancar. Vă trimitem prin e-mail rezumatul fiecărei plăți; echipa noastră păstrează același rezumat pentru fiecare referrer."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Cât câștigați",
+      "intro": "Comisionul este {pct}% din veniturile nete primite pentru un test, fără TVA. La un test normal, aceasta este {pct}% din prețul facturat efectiv:",
+      "package": "Pachet",
+      "price": "Preț",
+      "fee": "Comisionul dumneavoastră",
+      "early": "Un test care se încheie mai devreme sau care este oprit este facturat pentru munca prestată, până la preț. Câștigați {pct}% din această sumă.",
+      "note": "Exemplele sunt fără TVA. Un test Deep începe de la {deep}; un domeniu mai larg se stabilește la cerere, iar comisionul urmează prețul facturat.",
+      "cleanTitle": "Un test curat",
+      "cleanIntro": "Când un test se întoarce curat, clientul plătește doar suma fixă a pachetului. Comisionul este {pct}% din suma fixă pe care o păstrăm:",
+      "cleanFeeFlash": "Sumă fixă (Flash)",
+      "yourFeeFlash": "Comisionul dumneavoastră (Flash)",
+      "cleanFeeElite": "Sumă fixă (Elite)",
+      "yourFeeElite": "Comisionul dumneavoastră (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Regulile",
+      "intro": "Versiunea scurtă. Condițiile de referral sunt acordul complet.",
+      "newCustomers": "Doar clienți noi. Un cont care exista deja când a fost deschis linkul dumneavoastră nu vă este niciodată atribuit.",
+      "firstLink": "Contează primul link valid. Atribuirea se face o singură dată, în momentul creării contului; un link sau o vizită ulterioară nu o schimbă.",
+      "oneReferrer": "Un singur referrer pe cont. Un cont poate aduce comision unui singur referrer.",
+      "selfReferral": "Autoreferralul este exclus. Un cont cu aceeași adresă de e-mail ca a dumneavoastră nu vă este atribuit, iar achizițiile dumneavoastră nu aduc niciodată comision.",
+      "paidTests": "Doar testele plătite aduc comision. Un test eșuat, fără rezultat, scutit sau gratuit nu aduce nimic, nici o reîncărcare de credit.",
+      "vat": "TVA se află în afara bazei. Comisionul este {pct}% din suma fără TVA.",
+      "window": "Perioada este de {months} luni calendaristice de la primul test plătit al contului. Acel prim test plătit contează și pornește termenul; un test decontat după acele luni nu aduce nimic.",
+      "correction": "Putem corecta sau anula un comision care nu a fost încă plătit, de exemplu când o plată pentru test este rambursată, stornată sau contestată, sau când un link a fost folosit în mod înșelător."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Plăți",
+      "monthly": "Plătim o dată pe lună. O plată se face când sunt datorate cel puțin {min} din comisioane; sumele mai mici rămân datorate și se plătesc într-o lună ulterioară.",
+      "manual": "Plătim manual prin transfer bancar. Dumneavoastră răspundeți de taxele pe comisionul dumneavoastră; dacă sunteți plătitor de TVA, ne trimiteți o factură sau o chitanță pentru plată, cum cere legea.",
+      "overview": "Când plătim, vă trimitem prin e-mail un rezumat al plății: suma, metoda, referința și comisioanele pe care le plătește. Echipa noastră păstrează același rezumat pentru fiecare referrer.",
+      "terms": "Citiți regulile complete în condițiile de referral"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Întrebări",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Când primesc plata?",
+        "a": "O dată pe lună, când sunt datorate cel puțin {min} din comisioane. Plătim prin transfer bancar și vă trimitem prin e-mail rezumatul plății: suma, metoda, referința și comisioanele pe care le plătește."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Ce înseamnă un client nou?",
+        "a": "Cineva care creează un cont nou după ce a deschis linkul dumneavoastră. Conturile care existau deja nu contează, nici un cont cu aceeași adresă de e-mail ca a dumneavoastră."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Ce este un test curat și ce câștig din el?",
+        "a": "Un test contează ca fiind curat atunci când acoperirea a fost completă, nimic nu a fost confirmat la nivel mediu sau mai mare și nimic nu este suspectat la nivel ridicat sau critic. Clientul plătește atunci doar suma fixă a pachetului, iar dumneavoastră câștigați {pct}% din aceasta; tabelele de mai sus arată sumele."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Cât timp contează linkul meu?",
+        "a": "Linkul plasează cookie-ul (hmw_ref) pentru {days} zile, iar atribuirea are loc la crearea contului. Fiecare test plătit care este decontat în {months} luni calendaristice de la primul test plătit al contului vă aduce un comision."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Trebuie să fiu plătitor de TVA?",
+        "a": "Nu. Dacă sunteți plătitor de TVA, ne trimiteți o factură sau o chitanță pentru plată, cum cere legea. Dumneavoastră răspundeți de taxele pe comisionul dumneavoastră."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Pot recomanda propria mea companie?",
+        "a": "Nu. Autoreferralul este exclus: un cont cu aceeași adresă de e-mail ca a dumneavoastră nu vă este atribuit, iar achizițiile dumneavoastră nu aduc niciodată comision."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Cum participați",
+      "before": "Scrieți la",
+      "after": "și vă creăm referrerul și linkurile. Vă trimitem linkurile prin e-mail. Pe această pagină nu există formular și nici înregistrare."
     }
   }
 }

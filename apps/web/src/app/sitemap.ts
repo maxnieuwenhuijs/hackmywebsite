@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...versions("/", { changeFrequency: "weekly", priority: 1 }),
     ...versions("/sample-report", { changeFrequency: "monthly", priority: 0.8 }),
+    ...versions("/referral", { changeFrequency: "monthly", priority: 0.7 }),
     ...versions(GUIDES_PATH, { lastModified: latest, changeFrequency: "weekly", priority: 0.8 }),
     ...guides.flatMap((guide) =>
       versions(guidePath(guide), { lastModified: guide.updated, changeFrequency: "monthly", priority: 0.7 }, (locale) => guideScreens(guide, locale)),

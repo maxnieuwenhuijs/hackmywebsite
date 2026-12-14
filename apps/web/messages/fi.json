@@ -73,7 +73,7 @@
     "tagline": "Vain valtuutettuja arviointeja. Omistajuus varmennetaan ennen ajon alkua.",
     "pricing": "Hinnat",
     "guides": "Oppaat",
-    "referral": "Referral programme",
+    "referral": "Suositteluohjelma",
     "start": "Aloita",
     "signIn": "Kirjaudu",
     "reportAbuse": "Ilmoita väärinkäytöstä",
@@ -90,7 +90,7 @@
       "terms": "Ehdot",
       "privacy": "Tietosuoja",
       "cookies": "Evästeet",
-      "referral": "Referral terms",
+      "referral": "Suositteluehdot",
       "all": "Kaikki oikeudelliset asiakirjat"
     },
     "cookieChoice": "Evästeasetukset"
@@ -138,7 +138,7 @@
     "signIn": "Kirjaudu",
     "start": "Aloita",
     "intel": "Uhat",
-    "referral": "Referral",
+    "referral": "Suosittele",
     "menu": "Valikko"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "Suositteluohjelma | hackmywebsite.ai",
+    "metaDescription": "Suosittele verkkosivun omistajaa hackmywebsite.ai:lle ja ansaitse {pct}% siitä, mitä saamme jokaisesta maksetusta testistä hänen ensimmäisten 12 kuukautensa aikana. Katso, miten se toimii, mitä ansaitset ja miten liityt mukaan.",
+    "eyebrow": "Suositteluohjelma",
+    "title": "Suosittele sivustoa. Ansaitse {pct}%.",
+    "intro": "Tunnetko yrityksen, jonka verkkosivu pitäisi testata? Lähetä heille henkilökohtainen linkkisi. Jos he tilaavat maksetun testin, ansaitset {pct}% siitä, mitä saamme siitä, jokaisesta testistä heidän ensimmäisten 12 kuukautensa aikana.",
+    "cta": "Lähetä meille viesti linkkiäsi varten",
+    "mailSubject": "Suositteluohjelma",
+    "howLink": "Katso, miten se toimii",
+    "termsLink": "Lue suositteluehdot",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "Näin se toimii",
+      "intro": "Jakamastasi linkistä maksuun tililläsi, viidessä vaiheessa.",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "Luomme henkilökohtaisen linkkisi",
+          "text": "Lähetä meille viesti, niin rekisteröimme sinut suosittelijaksi. Saat yhden tai useamman linkin muodossa hackmywebsite.ai/r/<code>. Jokaisella linkillä voi olla oma nimikkeensä, esimerkiksi uutiskirje tai asiakas."
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "Kävijäsi avaa linkin",
+          "text": "Linkki asettaa tämän sivuston evästeen (hmw_ref) {days} päiväksi, jotta näemme, että käynti tuli sinun kauttasi. Ensimmäinen kelvollinen linkki, jonka kävijä avaa ennen tilin luomista, ratkaisee."
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "Uusi asiakas luo tilin ja tilaa",
+          "text": "Kun kävijä luo uuden tilin siinä selaimessa ja tilaa testin, tili yhdistetään sinuun. Tilit, jotka olivat jo olemassa, eivät kelpaa, eikä myöskään tili, jolla on oma sähköpostiosoitteesi."
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "Ansaitset jokaisesta maksetusta testistä ensimmäisten {months} kuukauden aikana",
+          "text": "Jokainen testi, jonka yhdistetty tili maksaa ja joka selvitetään {months} kalenterikuukauden kuluessa sen ensimmäisestä maksetusta testistä, tuo sinulle palkkion. Ensimmäinen maksettu testi lasketaan ja käynnistää ajan."
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "Maksamme joka kuukausi alkaen {min}",
+          "text": "Kun palkkioita on erääntynyt vähintään {min}, maksamme ne sinä kuukautena pankkisiirrolla. Lähetämme sinulle sähköpostitse jokaisen maksun yhteenvedon; tiimimme pitää samaa yhteenvetoa jokaisesta suosittelijasta."
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "Mitä ansaitset",
+      "intro": "Palkkio on {pct}% testin nettomääräisistä saaduista tuloista, ilman ALV:tä. Tavallisesta testistä se on {pct}% todella veloitetusta hinnasta:",
+      "package": "Paketti",
+      "price": "Hinta",
+      "fee": "Palkkiosi",
+      "early": "Testi, joka päättyy aikaisin tai pysäytetään, veloitetaan tehdystä työstä, enintään hinnan verran. Ansaitset {pct}% siitä summasta.",
+      "note": "Esimerkit ovat ilman ALV:tä. Deep-testi alkaa {deep}; suurempi laajuus sovitaan pyynnöstä, ja palkkio seuraa veloitettua hintaa.",
+      "cleanTitle": "Puhdas testi",
+      "cleanIntro": "Kun testi palaa puhtaana, asiakas maksaa vain paketin kiinteän summan. Palkkio on {pct}% siitä kiinteästä summasta, jonka pidämme:",
+      "cleanFeeFlash": "Kiinteä summa (Flash)",
+      "yourFeeFlash": "Palkkiosi (Flash)",
+      "cleanFeeElite": "Kiinteä summa (Elite)",
+      "yourFeeElite": "Palkkiosi (Elite)"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "Säännöt",
+      "intro": "Lyhyt versio. Suositteluehdot ovat koko sopimus.",
+      "newCustomers": "Vain uudet asiakkaat. Tiliä, joka oli jo olemassa, kun linkkisi avattiin, ei koskaan yhdistetä sinuun.",
+      "firstLink": "Ensimmäinen kelvollinen linkki ratkaisee. Yhdistäminen tapahtuu kerran, tilin luomishetkellä; myöhempi linkki tai myöhempi käynti ei muuta sitä.",
+      "oneReferrer": "Yksi suosittelija per tili. Tili voi tuoda palkkion vain yhdelle suosittelijalle.",
+      "selfReferral": "Itsesuosittelu on poissuljettua. Tiliä, jolla on sama sähköpostiosoite kuin sinulla, ei yhdistetä sinuun, eivätkä omat ostoksesi tuo koskaan palkkiota.",
+      "paidTests": "Vain maksetut testit tuovat palkkion. Epäonnistunut, tulokseton, luovuttu tai ilmainen testi ei tuo mitään, eikä myöskään saldon lisäys.",
+      "vat": "ALV jää perustan ulkopuolelle. Palkkio on {pct}% summasta ilman ALV:tä.",
+      "window": "Aika on {months} kalenterikuukautta tilin ensimmäisestä maksetusta testistä. Se ensimmäinen maksettu testi lasketaan ja käynnistää ajan; testi, joka selvitetään noiden kuukausien jälkeen, ei tuo mitään.",
+      "correction": "Voimme korjata tai mitätöidä palkkion, jota ei ole vielä maksettu, esimerkiksi kun testin maksu palautetaan, perutaan tai kiistetään, tai kun linkkiä on käytetty harhaanjohtavasti."
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "Maksut",
+      "monthly": "Maksamme kerran kuukaudessa. Maksu tehdään, kun palkkioita on erääntynyt vähintään {min}; pienemmät summat jäävät erääntyneiksi ja maksetaan myöhempänä kuukautena.",
+      "manual": "Maksamme manuaalisesti pankkisiirrolla. Vastuut palkkiosi veroista itse; jos olet arvonlisäverovelvollinen, lähetä meille maksua varten lasku tai kuitti, kuten laki vaatii.",
+      "overview": "Kun maksamme, lähetämme sinulle sähköpostitse yhteenvedon maksusta: summan, tavan, viitteen ja palkkiot, jotka se maksaa. Tiimimme pitää samaa yhteenvetoa jokaisesta suosittelijasta.",
+      "terms": "Lue täydelliset säännöt suositteluehdoista"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Kysymykset",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "Milloin saan maksun?",
+        "a": "Kerran kuukaudessa, kun palkkioita on erääntynyt vähintään {min}. Maksamme pankkisiirrolla ja lähetämme sinulle sähköpostitse yhteenvedon maksusta: summan, tavan, viitteen ja palkkiot, jotka se maksaa."
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "Kuka lasketaan uudeksi asiakkaaksi?",
+        "a": "Joku, joka luo uuden tilin avattuaan linkkisi. Tilit, jotka olivat jo olemassa, eivät kelpaa, eikä tili, jolla on sama sähköpostiosoite kuin sinulla."
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "Mikä on puhdas testi, ja mitä ansaitsen siitä?",
+        "a": "Testi lasketaan puhtaaksi, kun kattavuus oli täydellinen, mitään ei vahvistettu keskitasolla tai sitä korkeammalla eikä mitään epäillä korkealla tai kriittisellä tasolla. Asiakas maksaa silloin vain paketin kiinteän summan, ja sinä ansaitset {pct}% siitä; taulukot yllä näyttävät summat."
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "Kuinka kauan linkkini on voimassa?",
+        "a": "Linkki asettaa evästeen (hmw_ref) {days} päiväksi, ja yhdistäminen tapahtuu, kun tili luodaan. Jokainen maksettu testi, joka selvitetään {months} kalenterikuukauden kuluessa tilin ensimmäisestä maksetusta testistä, tuo sinulle palkkion."
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "Pitääkö minun olla arvonlisäverovelvollinen?",
+        "a": "Ei. Jos olet arvonlisäverovelvollinen, lähetä meille maksua varten lasku tai kuitti, kuten laki vaatii. Vastuut palkkiosi veroista itse."
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "Voinko suositella omaa yritystäni?",
+        "a": "Et. Itsesuosittelu on poissuljettua: tiliä, jolla on sama sähköpostiosoite kuin sinulla, ei yhdistetä sinuun, eivätkä omat ostoksesi tuo koskaan palkkiota."
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "Miten liityt mukaan",
+      "before": "Lähetä viesti",
+      "after": "niin luomme suosittelijasi ja linkkisi. Lähetämme linkit sähköpostitse. Tällä sivulla ei ole lomaketta eikä ilmoittautumista."
     }
   }
 }

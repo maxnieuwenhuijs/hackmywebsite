@@ -73,7 +73,7 @@
     "tagline": "仅进行经授权的评估。测试开始前会验证所有权。",
     "pricing": "价格",
     "guides": "指南",
-    "referral": "Referral programme",
+    "referral": "推荐计划",
     "start": "开始",
     "signIn": "登录",
     "reportAbuse": "举报滥用",
@@ -90,7 +90,7 @@
       "terms": "条款",
       "privacy": "隐私",
       "cookies": "Cookie",
-      "referral": "Referral terms",
+      "referral": "推荐条款",
       "all": "全部法律文件"
     },
     "cookieChoice": "Cookie 设置"
@@ -138,7 +138,7 @@
     "signIn": "登录",
     "start": "开始",
     "intel": "威胁情报",
-    "referral": "Referral",
+    "referral": "推荐",
     "menu": "菜单"
   },
   "notFound": {
@@ -2667,104 +2667,106 @@
     }
   },
   "referral": {
-    "metaTitle": "Referral programme | hackmywebsite.ai",
-    "metaDescription": "Refer a website owner to hackmywebsite.ai and earn {pct}% of what we receive for every paid test in their first 12 months. See how it works, what you earn and how to join.",
-    "eyebrow": "Referral programme",
-    "title": "Refer a website owner. Earn {pct}%.",
-    "intro": "Know a business whose website should be tested? Send them your personal link. When they order a paid test, you earn {pct}% of what we receive for it, for every test in their first 12 months.",
-    "cta": "Mail us for your link",
-    "mailSubject": "Referral programme",
-    "howLink": "See how it works",
-    "termsLink": "Read the referral terms",
+    "metaTitle": "推荐计划 | hackmywebsite.ai",
+    "metaDescription": "向 hackmywebsite.ai 推荐一位网站所有者，并在其前 12 个月内每笔付费测试中赚取我们所收金额的 {pct}%。了解运作方式、您能赚多少以及如何加入。",
+    "eyebrow": "推荐计划",
+    "title": "推荐一个网站，赚取 {pct}%。",
+    "intro": "您认识需要测试网站的商家吗？把您的专属链接发给他们。当他们订购付费测试时，您可就其前 12 个月内的每笔测试赚取我们所收金额的 {pct}%。",
+    "cta": "发邮件给我们，获取您的链接",
+    "mailSubject": "推荐计划",
+    "howLink": "查看运作方式",
+    "termsLink": "阅读推荐条款",
     "how": {
-      "title": "How it works",
-      "intro": "From the link you share to a payout in your account, in five steps.",
+      "title": "运作方式",
+      "intro": "从您分享的链接到您账户中的付款，共五个步骤。",
       "steps": {
         "1": {
-          "title": "We create your personal link",
-          "text": "Mail us and we set you up as a referrer. You get one or more links in the form hackmywebsite.ai/r/<code>. Each link can carry its own label, for example a newsletter or a client."
+          "title": "我们创建您的专属链接",
+          "text": "发邮件给我们，我们将为您登记为推荐人。您会收到一个或多个格式为 hackmywebsite.ai/r/<code> 的链接。每个链接都可以有自己的标签，例如某份通讯或某个客户。"
         },
         "2": {
-          "title": "Your visitor opens the link",
-          "text": "The link sets a first-party cookie (hmw_ref) for {days} days, so we can see that the visit came through you. The first valid link a visitor opens before creating an account is the one that counts."
+          "title": "访客打开链接",
+          "text": "链接会设置本站的 cookie（hmw_ref），有效期为 {days} 天，以便我们看到这次访问来自您。访客在创建账户之前打开的第一个有效链接才算数。"
         },
         "3": {
-          "title": "A new customer signs up and orders",
-          "text": "When a visitor creates a new account in that browser and orders a test, the account is attributed to you. Accounts that already existed do not count, and neither does an account that uses your own email address."
+          "title": "新客户注册并下单",
+          "text": "当访客在该浏览器中创建新账户并订购测试时，该账户就归属于您。已经存在的账户不算，使用您本人电子邮件地址的账户也不算。"
         },
         "4": {
-          "title": "You earn on every paid test in the first {months} months",
-          "text": "Every test the attributed account pays for and that is settled within {months} calendar months of its first paid test earns you a fee. The first paid test counts and starts the clock."
+          "title": "在前 {months} 个月内的每笔付费测试中，您都能赚取佣金",
+          "text": "归属账户支付并在其首笔付费测试后 {months} 个日历月内结算的每笔测试，都会为您带来佣金。首笔付费测试计入并开始计时。"
         },
         "5": {
-          "title": "We pay out every month from {min}",
-          "text": "When at least {min} in fees is due, we pay that month by bank transfer. We mail you the overview of each payout; our team keeps the same overview for each referrer."
+          "title": "我们每月从 {min} 起付款",
+          "text": "当应付佣金达到 {min} 时，我们会在当月通过银行转账支付。我们会通过电子邮件把每笔付款的明细发给您；我们的团队也为每位推荐人保留同样的明细。"
         }
       }
     },
     "earn": {
-      "title": "What you earn",
-      "intro": "The fee is {pct}% of the net received revenue of a test, excluding VAT. On a normal test that is {pct}% of the price actually charged:",
-      "package": "Package",
-      "price": "Price",
-      "fee": "Your fee",
-      "early": "A test that ends early or is stopped is charged for the work done, up to the price. You earn {pct}% of that amount.",
-      "note": "The examples exclude VAT. A Deep test starts at {deep}; a larger scope is agreed on request, and the fee follows the price charged.",
-      "cleanTitle": "A clean test",
-      "cleanIntro": "When a test comes back clean, the customer pays only the clean fee of its package. The fee is {pct}% of the clean fee we keep:",
-      "flash": "Flash",
-      "elite": "Elite",
-      "cleanNote": "The clean fees are {flashQuick} / {flashPentest} / {flashDeep} on Flash and {eliteQuick} / {elitePentest} / {eliteDeep} on Elite, for Quick scan, Pentest and Deep. The fee is {pct}% of that amount."
+      "title": "您能赚多少",
+      "intro": "佣金为测试净收到收入（不含增值税）的 {pct}%。普通测试为实际收取价格的 {pct}%：",
+      "package": "套餐",
+      "price": "价格",
+      "fee": "您的佣金",
+      "early": "提前结束或被停止的测试按已完成的工作收费，最高不超过价格。您可赚取该金额的 {pct}%。",
+      "note": "示例不含增值税。Deep 测试起价为 {deep}；更大范围可另行商定，佣金随实际收取的价格而定。",
+      "cleanTitle": "无问题测试",
+      "cleanIntro": "当测试结果无问题时，客户只需支付套餐的固定金额。佣金为我们所保留固定金额的 {pct}%：",
+      "cleanFeeFlash": "固定金额（Flash）",
+      "yourFeeFlash": "您的佣金（Flash）",
+      "cleanFeeElite": "固定金额（Elite）",
+      "yourFeeElite": "您的佣金（Elite）"
     },
     "rules": {
-      "title": "The rules",
-      "intro": "The short version. The referral terms are the full agreement.",
-      "newCustomers": "New customers only. An account that already existed when your link was opened is never attributed to you.",
-      "firstLink": "The first valid link counts. Attribution happens once, at the moment the account is created; a later link or a later visit does not change it.",
-      "selfReferral": "Self-referral is excluded. An account with the same email address as yours is not attributed to you, and your own purchases never earn a fee.",
-      "paidTests": "Only paid tests earn. A failed, inconclusive, waived or free test earns nothing, and neither does a top-up of credit.",
-      "vat": "VAT is outside the base. The fee is {pct}% of the amount excluding VAT.",
-      "window": "The window is {months} calendar months from the first paid test of the account. That first paid test counts and starts the clock; a test settled after those months earns nothing.",
-      "correction": "We can correct or void a fee that has not yet been paid out, for example when a payment for the test is refunded, reversed or disputed, or when a link was used in a misleading way."
+      "title": "规则",
+      "intro": "简要版本。推荐条款是完整协议。",
+      "newCustomers": "仅限新客户。在您打开链接时已经存在的账户，永远不会归属于您。",
+      "firstLink": "以第一个有效链接为准。归属只在创建账户时发生一次；之后的链接或访问不会改变它。",
+      "oneReferrer": "每个账户只有一位推荐人。一个账户只能为一位推荐人产生佣金。",
+      "selfReferral": "自我推荐除外。与您使用同一电子邮件地址的账户不会归属于您，您本人的购买也永远不会产生佣金。",
+      "paidTests": "只有付费测试才产生佣金。失败、无结果、免除或免费的测试不产生佣金，充值余额也不产生佣金。",
+      "vat": "增值税不计入基数。佣金为不含增值税金额的 {pct}%。",
+      "window": "期限为该账户首笔付费测试起的 {months} 个日历月。首笔付费测试计入并开始计时；在该期限之后结算的测试不产生佣金。",
+      "correction": "对于尚未支付的佣金，我们可以更正或作废，例如测试付款被退款、撤销或发生争议，或者链接被以误导方式使用时。"
     },
     "payout": {
-      "title": "Payouts",
-      "monthly": "We pay out once a month. A payout is made when at least {min} in fees is due; smaller amounts stay due and are paid with a later month.",
-      "manual": "We pay manually by bank transfer. You are responsible for the taxes on your fee; if you are registered for VAT, you send us an invoice or receipt for the payout as the law requires.",
-      "overview": "When we pay out, we mail you an overview of the payout: the amount, the method, the reference and the fees it pays. Our team keeps the same overview for each referrer.",
-      "terms": "Read the full rules in the referral terms"
+      "title": "付款",
+      "monthly": "我们每月付款一次。应付佣金达到 {min} 时才会付款；不足的金额继续累计，并在之后的月份支付。",
+      "manual": "我们通过银行转账手动付款。您需自行负责佣金的税务；如果您是增值税纳税人，请按法律规定向我们发送付款所需的发票或收据。",
+      "overview": "付款时，我们会通过电子邮件把付款明细发给您：金额、方式、参考号以及这笔付款所包含的佣金。我们的团队也为每位推荐人保留同样的明细。",
+      "terms": "在推荐条款中阅读完整规则"
     },
     "faq": {
-      "title": "Questions",
+      "title": "常见问题",
       "when": {
-        "q": "When do I get paid?",
-        "a": "Once a month, when at least {min} in fees is due. We pay by bank transfer and mail you the overview of the payout: the amount, the method, the reference and the fees it pays."
+        "q": "我什么时候能收到付款？",
+        "a": "每月一次，当应付佣金达到 {min} 时付款。我们通过银行转账支付，并通过电子邮件把付款明细（金额、方式、参考号以及所包含的佣金）发给您。"
       },
       "newCustomer": {
-        "q": "What counts as a new customer?",
-        "a": "Someone who creates a new account after opening your link. Accounts that already existed do not count, and neither does an account with the same email address as yours."
+        "q": "什么算新客户？",
+        "a": "打开您的链接后创建新账户的人。已经存在的账户不算，与您使用同一电子邮件地址的账户也不算。"
       },
       "clean": {
-        "q": "What is a clean test, and what do I earn on it?",
-        "a": "A test counts as clean when the coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. The customer then pays only the clean fee of the package, and you earn {pct}% of that; the tables above show the amounts."
+        "q": "什么是无问题测试？我能赚多少？",
+        "a": "当覆盖完整、没有确认中等或更高严重级别的问题、也没有怀疑高或严重级别的问题时，测试被视为无问题。客户此时只需支付套餐的固定金额，您可赚取其中的 {pct}%；上表列出了金额。"
       },
       "window": {
-        "q": "How long does my link count?",
-        "a": "The link sets the cookie (hmw_ref) for {days} days, and attribution happens when the account is created. Every paid test that is settled within {months} calendar months of the account's first paid test earns you a fee."
+        "q": "我的链接有效期多久？",
+        "a": "链接会设置 cookie（hmw_ref），有效期为 {days} 天，归属在创建账户时发生。账户首笔付费测试后 {months} 个日历月内结算的每笔付费测试都会为您带来佣金。"
       },
       "vat": {
-        "q": "Do I need to be registered for VAT?",
-        "a": "No. If you are registered for VAT, you send us an invoice or receipt for the payout as the law requires. You are responsible for the taxes on your fee."
+        "q": "我必须是增值税纳税人吗？",
+        "a": "不是。如果您是增值税纳税人，请按法律规定向我们发送付款所需的发票或收据。您需自行负责佣金的税务。"
       },
       "own": {
-        "q": "Can I refer my own company?",
-        "a": "No. Self-referral is excluded: an account with the same email address as yours is not attributed to you, and your own purchases never earn a fee."
+        "q": "我可以推荐自己的公司吗？",
+        "a": "不可以。自我推荐除外：与您使用同一电子邮件地址的账户不会归属于您，您本人的购买也永远不会产生佣金。"
       }
     },
     "join": {
-      "title": "How to join",
-      "before": "Mail",
-      "after": "and we create your referrer and your link(s). We mail you the links. There is no form and no sign-up on this page."
+      "title": "如何加入",
+      "before": "请发送邮件至",
+      "after": "，我们会为您创建推荐人和链接。我们会通过电子邮件把链接发给您。本页面没有表单，也无需注册。"
     }
   }
 }
