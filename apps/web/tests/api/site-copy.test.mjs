@@ -243,9 +243,10 @@ test("the referral page tells a prospective referrer what the programme pays and
   assert.match(html, /<meta name="description" content="Refer a website owner to hackmywebsite\.ai and earn 20% /);
   assert.match(html, /<link rel="canonical" href="https:\/\/hackmywebsite\.ai\/referral"\/?>/);
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/);
-  // The header and the footer link it.
-  assert.match(homeHtml, /href="\/referral">Referral<\/a>/);
+  // The footer links it; the header deliberately has no referral entry (keep the header quiet).
+  assert.match(homeHtml, /href="\/referral"/);
   assert.match(textOf(homeHtml), /Referral programme/);
+  assert.doesNotMatch(homeHtml, /href="\/referral"[^>]*>Referral<\/a>/, "the header has no referral link");
   // The promise, and a mailto call to action; the page itself has no form.
   assert.match(page, /Refer a website owner\. Earn 20%\./);
   assert.match(page, /Know a business whose website should be tested\? Send them your personal link\./);

@@ -108,7 +108,7 @@ fee base    = clean run: keepCents (the clean fee kept, also while a credit is u
   account, self-referral and existing accounts excluded, no fee on failed/inconclusive/waived/free
   tests or top-ups, VAT outside the base, fees can be corrected or voided before payout); payouts;
   and how to join by mailing info@hackmywebsite.ai (there is no form). It has an FAQ and links to
-  `/legal/referral-terms`; the header and the footer link it. The example amounts come from
+  `/legal/referral-terms`; the footer links it and the header deliberately has no referral entry. The example amounts come from
   `packages.ts`, `pricing.ts` and `referrals.ts` (`FEE_PCT`, `PAYOUT_MIN_CENTS`,
   `REFERRAL_COOKIE_DAYS`, `REFERRAL_WINDOW_MONTHS`), not from the texts. The legal text renderer
   cannot carry a hyperlink, so `/legal/referral-terms` does not link back to `/referral`.

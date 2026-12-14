@@ -129,7 +129,7 @@ Amounts and dates arrive already formatted for the locale; do not write a curren
 
 ## Referral programme copy (14 December 2026)
 
-The public `/referral` page and the links to it and to the legal referral terms, translated in all
+The public `/referral` page, the footer link to it and the link to the legal referral terms, translated in all
 31 locale files. Keep every `{placeholder}` exactly as in English: `{pct}`, `{days}`, `{months}`,
 `{min}` and `{deep}` are filled in by the page from the referral, package and clean-fee constants
 (`src/app/referral/page.tsx`), so do not write an amount next to them.
@@ -137,7 +137,6 @@ The public `/referral` page and the links to it and to the legal referral terms,
 | Group | Keys | What it is |
 |---|---|---|
 | `referral.*` | 65 | The public `/referral` page: hero, five steps, example fees, rules, payouts, FAQ and how to join. |
-| `siteHeader.referral` | 1 | The header link to `/referral`. |
 | `footer.referral` | 1 | The footer link to `/referral`. |
 | `footer.legal.referral` | 1 | The footer link to the legal terms at `/legal/referral-terms`. |
 
