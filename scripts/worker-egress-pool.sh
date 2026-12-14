@@ -244,7 +244,7 @@ register_worker() {
     log "worker row $name points at $ip"
   fi
   if [ "$(sql "select count(*) from EgressPool where cidr='$ip/32';")" = "0" ]; then
-    run "insert into EgressPool (id,cidr,region,provider,status,ptr,notes) values ('$(new_id)','$ip/32','Amsterdam','LeaseWeb Netherlands B.V.','ACTIVE',NULL,'Pool address for worker instance $i; PTR still to be requested');"
+    run "insert into EgressPool (id,cidr,region,provider,status,ptr,notes) values ('$(new_id)','$ip/32','Amsterdam','LeaseWeb Netherlands B.V.','ACTIVE','scan0$i.hackmywebsite.ai','Pool address for worker instance $i; PTR scan0$i.hackmywebsite.ai');"
     log "egress pool $ip/32 created"
   fi
 }
@@ -288,7 +288,7 @@ setup() {
   done
   verify
   echo
-  warn "PTR records for the new addresses are still open at LeaseWeb (scan02..scan08); not needed for the portal."
+  log "PTR: scan0N.hackmywebsite.ai for 95.211.87.(71+N) (set at LeaseWeb, checked 2026-12-14; not needed by the portal)."
 }
 
 routes_only() {

@@ -1,12 +1,15 @@
 # Full go-live: what is ready, what is missing, and the order
 
 Status: **2026-12-14: LIVE.** Stripe runs on live keys (`rk_live_...`) with a configured webhook
-secret, the portal answers 200 on all public pages, the worker runs as the systemd service
-`hmw-worker`, and scan traffic leaves from the scan address `95.211.87.72` (uid policy route,
-`scripts/worker-egress-route.sh`). Four real runs were processed: three encrypted report bundles were
-delivered, including one Elite run on Orca **Ultra**; every run measured the scan address as its
-source. mitmproxy now logs every agent request. What remains is the business side: a standing abuse
-rota and marketing. The preview runbook is [`deepseek/GO-LIVE-SERVER.md`](deepseek/GO-LIVE-SERVER.md)
+secret, the portal answers 200 on all public pages, the worker pool runs as the systemd services
+`hmw-worker` (instance 1) and `hmw-worker@2`..`@8`: one scan each from `95.211.87.72`..`.79`, with PTR
+`scan01.hackmywebsite.ai`..`scan08.hackmywebsite.ai`, every scan leaving from its own address (per-user
+policy routing, `scripts/worker-egress-pool.sh`). Six real runs were processed: five encrypted report
+bundles delivered, including one Elite run on Orca **Ultra** on 13 December and two Quick scans (Flash,
+77 and 63 findings, both COMPLETE) on 14 December; every run measured its assigned scan address as its
+source. mitmproxy logs every agent request. The referral programme and the higher clean fees were
+deployed on 2026-12-14. What remains is the business side: a standing abuse rota, the lawyer's review
+of the referral terms and marketing. The preview runbook is [`deepseek/GO-LIVE-SERVER.md`](deepseek/GO-LIVE-SERVER.md)
 and the app contract is [`../deploy/README.md`](../deploy/README.md); where they say "preview, no
 payments, no worker", this file is the paid-launch variant.
 
@@ -53,13 +56,13 @@ unchanged and the caps still cover a recon run.
 | # | Blocker | Status |
 |---|---|---|
 | 1 | Server access | **Done.** SSH as `hmw@5.79.121.17`; the public name stays behind Cloudflare. |
-| 2 | Worker programs and host | **Done (userland).** Node `24.24.0`, DSH `0.2.2-rc.1` (headless profile on the DeepSeek default), nuclei `v3.11.1` with 14,727 templates, worker in tmux with a restart loop. Chromium and the systemd unit need `sudo` (which asks a password on this host). |
-| 3 | Worker registration and egress | **Done on the host (2026-12-10 12:30 UTC).** The worker is registered with the **scan address** `95.211.87.72/32` (never the website address `5.79.121.17`); claim answers `200 {"run":null}`. Scan traffic must leave from that address: both IPs are on `eno1`, the scan gateway is `95.211.87.126`, and `scripts/worker-egress-route.sh apply` (root) policy-routes the worker user out via the scan address; verify with the script before a run. Verified: uid rule + table 100 send the worker user out via `95.211.87.126` with source `95.211.87.72` (observed egress `95.211.87.72`), `hmw-egress-route` is enabled, the worker restarted on `ced4650` and claims `200`. The PTR of `95.211.87.72` is `scan01.hackmywebsite.ai` (checked 2026-12-10). Still open: the abuse-desk readiness (`EGRESS-PLAN.md`). The portal measures the source address on every heartbeat and ends a run inconclusive on a mismatch, so a wrong route cannot send scan traffic from the website address. |
-| 4 | Stripe | **Test mode is set on the server** (`sk_test_...`). Live keys are the later step. |
-| 5 | Portal build | **Open.** The running containers are the previous build (`699873c`): the legal pages, `/intel` and the per-package clean fee are not live yet. `docker compose build` on the server publishes them; the database migrations are already at `20261209170000_premium_agents`. |
-| 6 | Abuse desk | **Open.** Monitored mailbox and phone, 24/7 reachability and sign-off (`ABUSE-RESPONSE.md`, `PROVIDER-AUP-LEASEWEB.md`). Required before scan traffic is advertised. |
-| 7 | Legal content | **Open.** The texts are in the repo; check the company details before a paid order. |
-| 8 | First controlled run | **Next.** Queue one test (Stripe test card) against a domain we control, then watch `~/hmw-worker.log` on the server and the run page. |
+| 2 | Worker programs and host | **Done.** Node `24.24.0`, DSH `0.2.2-rc.5`, nuclei `v3.11.1`, Google Chrome 159, mitmproxy 12.3.1; systemd `hmw-worker` for the main worker and `hmw-worker@2..8` for the pool, each with its own Linux user (`hmw2`..`hmw8`), DSH home, run directory and policy route. |
+| 3 | Worker registration and egress | **Done (2026-12-14).** The pool is registered with the scan addresses `95.211.87.72/32`..`.79/32` (never the website address `5.79.121.17`), each with an ACTIVE `EgressPool` row and PTR `scan01`..`scan08.hackmywebsite.ai` (checked 2026-12-14); gateway `95.211.87.126`. All eight addresses are on `eno1`; each worker user has its own routing table (uid rules 100 and 302..308). `scripts/worker-egress-pool.sh verify` shows what each user leaves from. The portal measures the source address on every heartbeat and ends a run inconclusive on a mismatch; six real runs have measured their assigned address. Still open: the abuse-desk readiness (`EGRESS-PLAN.md`). |
+| 4 | Stripe | **Live.** Stripe runs on live keys (`rk_live_...`) with a configured webhook secret; payments and top-ups are recorded in `Payment`, `Wallet` and `LedgerEntry`. |
+| 5 | Portal build | **Live.** The containers are rebuilt on the latest build; migrations up to `20261214150000_referral_program` are applied (referral programme, worker host metrics, visitor origin). |
+| 6 | Abuse desk | **Configured; rota open.** `ABUSE_EMAIL` and `ABUSE_PHONE` are set and `/abuse` answers 200; the 24/7 rota sign-off (`ABUSE-RESPONSE.md`, `PROVIDER-AUP-LEASEWEB.md`) is still to be arranged. |
+| 7 | Legal content | **Live, check open.** `/legal/terms`, `/legal/privacy`, `/legal/cookies` and `/legal/referral-terms` return 200; the company details still need a final check before a paid order. |
+| 8 | First controlled run | **Done (2026-12-10..14).** Six real runs; five reports delivered in the portal. On 14 December two Quick scans (Flash, recon roster) on www.ikmaakwebbys.nl and www.poortgenoten.nl delivered 565 kB (77 findings) and 501 kB (63 findings) reports, both COMPLETE. |
 ## 3. Order of work
 
 1. **Portal deploy.** On the server checkout 1abbe22 (done), docker compose --env-file

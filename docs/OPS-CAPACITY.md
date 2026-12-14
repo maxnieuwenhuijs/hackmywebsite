@@ -163,5 +163,5 @@ sudo bash scripts/worker-egress-pool.sh verify   # what each user leaves from, a
 The instance-to-address map is `/etc/hmw/pool-ips.conf` (one `instance address` per line; instance 1 is
 the main worker). Every instance 2..N runs as its own Linux user (`hmw2`..`hmwN`) with a policy route
 for that user, its own DSH home and run directory, a systemd unit `hmw-worker@N`, and an `EgressPool`
-row of `<address>/32` in the portal. PTR records for the new addresses are requested at the provider;
-the portal's egress check does not need them.
+row of `<address>/32` in the portal. PTR records are set: `scan02`..`scan08.hackmywebsite.ai` for
+95.211.87.73..79 (checked 2026-12-14); the portal's egress check does not need them.
