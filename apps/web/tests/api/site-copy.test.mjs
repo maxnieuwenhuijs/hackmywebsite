@@ -218,6 +218,17 @@ test("the price cards are in the visitor's language, Elite included", async () =
   }
 });
 
+test("the homepage introduces the whole team, led by the Overseer", () => {
+  // The sentences themselves are held against swarm.mjs in tests/unit/home-team.test.mjs.
+  for (const name of ["Mapper", "Access", "Injector", "Impact", "Frontend", "API", "Cloud", "Session", "Logic", "Overseer"]) {
+    assert.match(home, new RegExp(`\\b${name}\\b`), `${name} on the homepage`);
+  }
+  assert.match(home, /The lead agent/);
+  assert.match(home, /Repeats every high and critical finding with its own requests/);
+  assert.match(home, /Only reads: it never changes anything on your site/);
+  assert.match(home, /A finding it rejects never reaches your report\./);
+});
+
 test("the ways to prove ownership carry the names the portal uses", () => {
   for (const name of ["DNS record", "File on the site", "Meta tag", "Role mailbox", "Signed authorization"]) {
     assert.ok(home.includes(name), `method name missing on the homepage: ${name}`);

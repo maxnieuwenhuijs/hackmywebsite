@@ -1543,39 +1543,69 @@
     "agents": {
       "mapper": {
         "tag": "Izlūks",
-        "text": "Atrod katru lapu, formu un slēptu ieeju jūsu vietnē, lai pārējā komanda precīzi zinātu, kur meklēt.",
+        "when": "Katrā testā",
+        "text": "Atrod katru lapu, formu un slēptu ieeju jūsu vietnē, lai pārējā komanda precīzi zinātu, kur meklēt. Sāk ar to, ko jūsu vietne rāda ikvienam, piemēram, ar vietnes karti un kodu, ko ielādē jūsu lapas, un izmēģina adreses, uz kurām nenorāda neviena izvēlne. Viss atrastais nonāk kopīgajā dēlī, ko lasa pārējie aģenti.",
         "steps": {
           "0": "Pārlūko lapas, skriptus un vietnes kartes",
           "1": "Uzskaita formas, parametrus un API maršrutus",
-          "2": "Publicē karti kopīgajā dēlī"
+          "2": "Atzīmē, kurām lapām vajadzīga pieteikšanās",
+          "3": "Publicē karti kopīgajā dēlī"
         }
       },
       "access": {
         "tag": "Slēdzeņu pārbaudītājs",
-        "text": "Pārbauda, vai kāds var iekļūt tur, kur nevajadzētu: citu klientu datos, administratora lapās vai vecās sesijās.",
+        "when": "Katrā testā",
+        "text": "Pārbauda, vai kāds var iekļūt tur, kur nevajadzētu: citu klientu datos, administratora lapās vai vecās sesijās. Izmēģina to, ko izmēģinātu ziņkārīgs klients vai svešinieks, piemēram, nomaina skaitli adresē vai atver lapu bez pieteikšanās. Tas saņem lielāko daļu komandas darba, jo nopietnas datu noplūdes visbiežāk sākas šeit.",
         "steps": {
           "0": "Apmaina kontu un ierakstu ID",
           "1": "Izsauc aizsargātus maršrutus bez sesijas",
-          "2": "Atkārto vecus un beigušos tokenus"
+          "2": "Atver administratora lapas bez pieteikšanās",
+          "3": "Atkārto vecus un beigušos tokenus"
         }
       },
       "injector": {
         "tag": "Slodzes pārbaudītājs",
-        "text": "Aizpilda katru lauku ar ievadi, ko jūsu vietne negaida, un vēro, vai tā salūzt vai atklāj pārāk daudz.",
+        "when": "Katrā testā",
+        "text": "Aizpilda katru lauku ar ievadi, ko jūsu vietne negaida, un vēro, vai tā salūzt vai atklāj pārāk daudz. Iet cauri formām un parametriem, ko atrada Mapper, un uzskaita, ko jau ir izmēģinājis. Dīvaina kļūda ir tikai norāde, līdz pieprasījums un atbilde uz to pierāda problēmu.",
         "steps": {
           "0": "Testē formas, galvenes un vaicājuma parametrus",
           "1": "Meklē SQL, skriptu un veidņu injekcijas",
-          "2": "Paliek jūsu dotās piekrišanas robežās"
+          "2": "Izmēģina failu ceļus un citu serveru adreses",
+          "3": "Paliek jūsu dotās piekrišanas robežās"
         }
       },
       "impact": {
         "tag": "Pierādījumu veidotājs",
-        "text": "Parāda, ko uzbrucējs patiešām varētu izdarīt ar vājo vietu, lai jūs zinātu, kuras problēmas novērst vispirms.",
+        "when": "Deep testā",
+        "text": "Parāda, ko uzbrucējs patiešām varētu izdarīt ar vājo vietu, lai jūs zinātu, kuras problēmas novērst vispirms. Savieno atsevišķus atradumus vienā ceļā, no ieejas līdz tam, ko varētu iegūt. Ar jūsu piekrišanu tas pierāda kaitējumu uz testa objektiem, ko izveido pats, un atceļ katru izmaiņu.",
         "steps": {
           "0": "Savieno atradumus uzbrukuma ceļā",
           "1": "Izmēra, kas ir atklāts",
-          "2": "Pievieno pieprasījumu, atbildi un labojumu"
+          "2": "Maina tikai savus testa objektus un atjauno tos",
+          "3": "Pievieno pieprasījumu, atbildi un labojumu"
         }
+      }
+    },
+    "more": {
+      "title": "Un vēl citi speciālisti",
+      "text": "Kopā ar viņiem strādā arī citi aģenti, katrs pie savas jūsu vietnes daļas.",
+      "agents": {
+        "frontend": "Kods, ko jūsu vietne sūta pārlūkprogrammai",
+        "api": "API aiz jūsu lapām",
+        "cloud": "Serveri, iestatījumi un faili ap jūsu vietni",
+        "session": "Pieteikšanās, paroles atjaunošana un sesijas",
+        "logic": "Cenas, atlaides un soļu secība"
+      }
+    },
+    "overseer": {
+      "tag": "Vadošais aģents",
+      "text": "Overseer vada komandu un nevienam netic uz vārda. Tas salīdzina to, ko apgalvo pārējie aģenti, ar to, ko jūsu vietne patiešām atbildēja. Atradums, ko tas noraida, nekad nenonāk jūsu ziņojumā.",
+      "steps": {
+        "0": "Patur daļu budžeta sev, lai pārbaudei vienmēr paliktu vieta",
+        "1": "Atkārto katru augsta un kritiska līmeņa atradumu ar saviem pieprasījumiem",
+        "2": "Tikai lasa: nekad neko nemaina jūsu vietnē",
+        "3": "Novērtē katru atradumu: pierādīts, daļēji pierādīts vai noraidīts",
+        "4": "Izslēdz no testa aģentu, kas apgalvo vairāk, nekā spēj pierādīt"
       }
     }
   },

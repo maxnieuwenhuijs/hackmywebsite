@@ -1543,39 +1543,69 @@
     "agents": {
       "mapper": {
         "tag": "De verkenner",
-        "text": "Vindt elke pagina, elk formulier en elke verborgen ingang op je site, zodat de rest van het team precies weet waar ze moeten zoeken.",
+        "when": "In elke test",
+        "text": "Vindt elke pagina, elk formulier en elke verborgen ingang op je site, zodat de rest van het team precies weet waar ze moeten zoeken. Hij begint bij wat je site aan iedereen laat zien, zoals de sitemap en de code die je pagina’s laden, en probeert adressen waar geen menu naar verwijst. Alles wat hij vindt, komt op een gedeeld bord dat de andere agents lezen.",
         "steps": {
           "0": "Doorzoekt pagina’s, scripts en sitemaps",
           "1": "Zet formulieren, parameters en API-routes op een rij",
-          "2": "Plaatst de kaart op het gedeelde bord"
+          "2": "Noteert welke pagina’s een login vragen",
+          "3": "Plaatst de kaart op het gedeelde bord"
         }
       },
       "access": {
         "tag": "De slotentester",
-        "text": "Controleert of iemand binnen kan komen waar dat niet mag: in gegevens van andere klanten, beheerpagina’s of oude sessies.",
+        "when": "In elke test",
+        "text": "Controleert of iemand binnen kan komen waar dat niet mag: in gegevens van andere klanten, beheerpagina’s of oude sessies. Hij probeert wat een nieuwsgierige klant of een vreemde zou proberen, zoals een nummer in een adres veranderen of een pagina openen zonder in te loggen. Hij krijgt het grootste deel van het werk van het team, want ernstige lekken beginnen meestal hier.",
         "steps": {
           "0": "Verwisselt account- en record-ID’s",
           "1": "Roept beveiligde routes aan zonder sessie",
-          "2": "Speelt oude en verlopen tokens opnieuw af"
+          "2": "Opent beheerpagina’s zonder in te loggen",
+          "3": "Speelt oude en verlopen tokens opnieuw af"
         }
       },
       "injector": {
         "tag": "De stresstester",
-        "text": "Vult elk veld met invoer die je site niet verwacht, en kijkt of er iets breekt of te veel wordt prijsgegeven.",
+        "when": "In elke test",
+        "text": "Vult elk veld met invoer die je site niet verwacht, en kijkt of er iets breekt of te veel wordt prijsgegeven. Hij werkt de formulieren en parameters af die de Mapper vond, en houdt bij wat hij heeft geprobeerd. Een vreemde foutmelding is alleen een aanwijzing, tot een verzoek en het antwoord erop het probleem bewijzen.",
         "steps": {
           "0": "Test formulieren, headers en queryparameters",
           "1": "Zoekt naar SQL-, script- en template-injectie",
-          "2": "Blijft binnen de toestemming die je gaf"
+          "2": "Probeert bestandspaden en adressen van andere servers",
+          "3": "Blijft binnen de toestemming die je gaf"
         }
       },
       "impact": {
         "tag": "De bewijsbouwer",
-        "text": "Laat zien wat een aanvaller echt met een zwakke plek kan doen, zodat je weet welke problemen je eerst moet oplossen.",
+        "when": "In een Deep-test",
+        "text": "Laat zien wat een aanvaller echt met een zwakke plek kan doen, zodat je weet welke problemen je eerst moet oplossen. Hij koppelt losse bevindingen aan elkaar tot één pad, van de weg naar binnen tot wat er buitgemaakt kan worden. Met jouw toestemming bewijst hij de schade op testobjecten die hij zelf aanmaakt, en zet hij elke wijziging terug.",
         "steps": {
           "0": "Koppelt bevindingen aan elkaar tot een aanvalspad",
           "1": "Meet wat er bloot ligt",
-          "2": "Voegt het verzoek, het antwoord en de oplossing toe"
+          "2": "Wijzigt alleen zijn eigen testobjecten, en zet ze terug",
+          "3": "Voegt het verzoek, het antwoord en de oplossing toe"
         }
+      }
+    },
+    "more": {
+      "title": "En meer specialisten",
+      "text": "Andere agents werken met hen mee, elk aan een eigen deel van je site.",
+      "agents": {
+        "frontend": "De code die je site naar de browser stuurt",
+        "api": "De API achter je pagina’s",
+        "cloud": "De servers, instellingen en bestanden rond je site",
+        "session": "Logins, wachtwoordherstel en sessies",
+        "logic": "Prijzen, kortingen en de volgorde van stappen"
+      }
+    },
+    "overseer": {
+      "tag": "De leidende agent",
+      "text": "De Overseer leidt het team en gelooft niemand op zijn woord. Hij legt wat de andere agents beweren naast wat je site echt antwoordde. Een bevinding die hij afwijst, komt nooit in je rapport.",
+      "steps": {
+        "0": "Houdt een deel van het budget apart, zodat er altijd ruimte is om te controleren",
+        "1": "Herhaalt elke hoge en kritieke bevinding met zijn eigen verzoeken",
+        "2": "Leest alleen: hij wijzigt nooit iets op je site",
+        "3": "Beoordeelt elke bevinding: bewezen, deels bewezen of afgewezen",
+        "4": "Haalt een agent uit de test die meer beweert dan hij kan bewijzen"
       }
     }
   },

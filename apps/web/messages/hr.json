@@ -1543,39 +1543,69 @@
     "agents": {
       "mapper": {
         "tag": "Izviđač",
-        "text": "Pronalazi svaku stranicu, obrazac i skriveni ulaz na vašoj stranici, kako bi ostatak tima točno znao gdje tražiti.",
+        "when": "U svakom testu",
+        "text": "Pronalazi svaku stranicu, obrazac i skriveni ulaz na vašoj stranici, kako bi ostatak tima točno znao gdje tražiti. Kreće od onoga što vaša stranica pokazuje svima, poput mape stranica i koda koji vaše stranice učitavaju, i isprobava adrese na koje ne vodi nijedan izbornik. Sve što pronađe stavlja na zajedničku ploču koju čitaju ostali agenti.",
         "steps": {
           "0": "Pretražuje stranice, skripte i mape stranica",
           "1": "Popisuje obrasce, parametre i API rute",
-          "2": "Objavljuje kartu na zajedničkoj ploči"
+          "2": "Bilježi koje stranice zahtijevaju prijavu",
+          "3": "Objavljuje kartu na zajedničkoj ploči"
         }
       },
       "access": {
         "tag": "Ispitivač brava",
-        "text": "Provjerava može li netko ući tamo gdje ne bi smio: u podatke drugih kupaca, administratorske stranice ili stare sesije.",
+        "when": "U svakom testu",
+        "text": "Provjerava može li netko ući tamo gdje ne bi smio: u podatke drugih kupaca, administratorske stranice ili stare sesije. Isprobava ono što bi isprobao znatiželjan kupac ili neznanac, poput promjene broja u adresi ili otvaranja stranice bez prijave. Dobiva najveći dio posla u timu jer ozbiljna curenja podataka najčešće počinju ovdje.",
         "steps": {
           "0": "Zamjenjuje ID-jeve računa i zapisa",
           "1": "Poziva zaštićene rute bez sesije",
-          "2": "Ponovno šalje stare i istekle tokene"
+          "2": "Otvara administratorske stranice bez prijave",
+          "3": "Ponovno šalje stare i istekle tokene"
         }
       },
       "injector": {
         "tag": "Ispitivač otpornosti",
-        "text": "Popunjava svako polje unosom koji vaša stranica ne očekuje i prati hoće li se pokvariti ili otkriti previše.",
+        "when": "U svakom testu",
+        "text": "Popunjava svako polje unosom koji vaša stranica ne očekuje i prati hoće li se pokvariti ili otkriti previše. Prolazi kroz obrasce i parametre koje je pronašao Mapper i bilježi što je već isprobao. Neobična pogreška samo je trag dok zahtjev i odgovor na njega ne dokažu problem.",
         "steps": {
           "0": "Testira obrasce, zaglavlja i parametre upita",
           "1": "Provjerava SQL, skriptne i predloške injekcije",
-          "2": "Ostaje u granicama suglasnosti koju ste dali"
+          "2": "Isprobava putanje datoteka i adrese drugih poslužitelja",
+          "3": "Ostaje u granicama suglasnosti koju ste dali"
         }
       },
       "impact": {
         "tag": "Graditelj dokaza",
-        "text": "Pokazuje što bi napadač zaista mogao učiniti sa slabom točkom, kako biste znali koje probleme prvo popraviti.",
+        "when": "U Deep testu",
+        "text": "Pokazuje što bi napadač zaista mogao učiniti sa slabom točkom, kako biste znali koje probleme prvo popraviti. Povezuje zasebne nalaze u jedan put, od ulaza do onoga što bi se moglo odnijeti. Uz vašu suglasnost dokazuje štetu na testnim objektima koje sam izradi i poništava svaku promjenu.",
         "steps": {
           "0": "Povezuje nalaze u put napada",
           "1": "Mjeri što je izloženo",
-          "2": "Prilaže zahtjev, odgovor i popravak"
+          "2": "Mijenja samo svoje testne objekte i vraća ih u prvotno stanje",
+          "3": "Prilaže zahtjev, odgovor i popravak"
         }
+      }
+    },
+    "more": {
+      "title": "I još specijalista",
+      "text": "Uz njih rade i drugi agenti, svaki na svom dijelu vaše stranice.",
+      "agents": {
+        "frontend": "Kod koji vaša stranica šalje pregledniku",
+        "api": "API iza vaših stranica",
+        "cloud": "Poslužitelji, postavke i datoteke oko vaše stranice",
+        "session": "Prijave, ponovno postavljanje lozinke i sesije",
+        "logic": "Cijene, popusti i redoslijed koraka"
+      }
+    },
+    "overseer": {
+      "tag": "Glavni agent",
+      "text": "Overseer vodi tim i nikome ne vjeruje na riječ. Ono što ostali agenti tvrde uspoređuje s onim što je vaša stranica stvarno odgovorila. Nalaz koji odbije nikada ne stiže u vaše izvješće.",
+      "steps": {
+        "0": "Zadržava dio proračuna za sebe, kako bi uvijek bilo mjesta za provjeru",
+        "1": "Ponavlja svaki visoki i kritični nalaz vlastitim zahtjevima",
+        "2": "Samo čita: nikada ništa ne mijenja na vašoj stranici",
+        "3": "Ocjenjuje svaki nalaz: dokazan, djelomično dokazan ili odbijen",
+        "4": "Isključuje iz testa agenta koji tvrdi više nego što može dokazati"
       }
     }
   },

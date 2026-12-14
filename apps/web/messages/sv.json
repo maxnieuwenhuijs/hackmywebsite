@@ -1543,39 +1543,69 @@
     "agents": {
       "mapper": {
         "tag": "Spanaren",
-        "text": "Hittar varje sida, varje formulär och varje dold ingång på din webbplats, så att resten av teamet vet exakt var de ska leta.",
+        "when": "I varje test",
+        "text": "Hittar varje sida, varje formulär och varje dold ingång på din webbplats, så att resten av teamet vet exakt var de ska leta. Den börjar med det som din webbplats visar för alla, som webbplatskartan och koden som dina sidor laddar, och provar adresser som ingen meny länkar till. Allt den hittar hamnar på en gemensam tavla som de andra agenterna läser.",
         "steps": {
           "0": "Går igenom sidor, skript och webbplatskartor",
           "1": "Listar formulär, parametrar och API-rutter",
-          "2": "Lägger upp kartan på den gemensamma tavlan"
+          "2": "Noterar vilka sidor som kräver inloggning",
+          "3": "Lägger upp kartan på den gemensamma tavlan"
         }
       },
       "access": {
         "tag": "Låstestaren",
-        "text": "Kontrollerar om någon kan ta sig in där de inte ska: till andra kunders data, adminsidor eller gamla sessioner.",
+        "when": "I varje test",
+        "text": "Kontrollerar om någon kan ta sig in där de inte ska: till andra kunders data, adminsidor eller gamla sessioner. Den provar det som en nyfiken kund eller en främling skulle prova, som att ändra ett nummer i en adress eller öppna en sida utan att logga in. Den får den största delen av teamets arbete, eftersom allvarliga läckor oftast börjar här.",
         "steps": {
           "0": "Byter konto- och post-ID:n",
           "1": "Anropar skyddade rutter utan session",
-          "2": "Spelar upp gamla och utgångna tokens igen"
+          "2": "Öppnar adminsidor utan att logga in",
+          "3": "Spelar upp gamla och utgångna tokens igen"
         }
       },
       "injector": {
         "tag": "Stresstestaren",
-        "text": "Fyller varje fält med indata som din webbplats inte väntar sig och ser om den går sönder eller avslöjar för mycket.",
+        "when": "I varje test",
+        "text": "Fyller varje fält med indata som din webbplats inte väntar sig och ser om den går sönder eller avslöjar för mycket. Agenten går igenom formulären och parametrarna som Mapper hittade och håller räkning på vad den har provat. Ett konstigt fel är bara ett spår tills en förfrågan och svaret på den bevisar problemet.",
         "steps": {
           "0": "Testar formulär, headers och frågeparametrar",
           "1": "Letar efter SQL-, skript- och mallinjektion",
-          "2": "Håller sig inom det samtycke du gav"
+          "2": "Provar filsökvägar och adresser till andra servrar",
+          "3": "Håller sig inom det samtycke du gav"
         }
       },
       "impact": {
         "tag": "Bevisbyggaren",
-        "text": "Visar vad en angripare verkligen skulle kunna göra med en svag punkt, så att du vet vilka problem du ska åtgärda först.",
+        "when": "I ett Deep-test",
+        "text": "Visar vad en angripare verkligen skulle kunna göra med en svag punkt, så att du vet vilka problem du ska åtgärda först. Den kopplar ihop separata fynd till en enda väg, från ingången till det som skulle kunna stjälas. Med ditt samtycke bevisar den skadan på testobjekt som den själv skapar, och återställer varje ändring.",
         "steps": {
           "0": "Kedjar ihop fynd till en attackväg",
           "1": "Mäter vad som exponeras",
-          "2": "Bifogar förfrågan, svaret och åtgärden"
+          "2": "Ändrar bara sina egna testobjekt och återställer dem",
+          "3": "Bifogar förfrågan, svaret och åtgärden"
         }
+      }
+    },
+    "more": {
+      "title": "Och fler specialister",
+      "text": "Andra agenter arbetar vid sidan av dem, var och en med sin egen del av din webbplats.",
+      "agents": {
+        "frontend": "Koden som din webbplats skickar till webbläsaren",
+        "api": "API:t bakom dina sidor",
+        "cloud": "Servrarna, inställningarna och filerna runt din webbplats",
+        "session": "Inloggningar, lösenordsåterställningar och sessioner",
+        "logic": "Priser, rabatter och ordningen på stegen"
+      }
+    },
+    "overseer": {
+      "tag": "Den ledande agenten",
+      "text": "Overseer leder teamet och tar ingen på orden. Den jämför det som de andra agenterna påstår med det som din webbplats verkligen svarade. Ett fynd som den avvisar når aldrig din rapport.",
+      "steps": {
+        "0": "Sparar en del av budgeten åt sig själv, så att det alltid finns utrymme att kontrollera",
+        "1": "Upprepar varje högt och kritiskt fynd med sina egna förfrågningar",
+        "2": "Läser bara: den ändrar aldrig något på din webbplats",
+        "3": "Bedömer varje fynd: bevisat, delvis bevisat eller avvisat",
+        "4": "Tar bort en agent från testet när den påstår mer än den kan bevisa"
       }
     }
   },

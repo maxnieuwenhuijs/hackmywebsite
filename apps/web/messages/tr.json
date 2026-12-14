@@ -1543,39 +1543,69 @@
     "agents": {
       "mapper": {
         "tag": "Keşifçi",
-        "text": "Sitenizdeki her sayfayı, formu ve gizli girişi bulur; böylece ekibin geri kalanı tam olarak nereye bakacağını bilir.",
+        "when": "Her testte",
+        "text": "Sitenizdeki her sayfayı, formu ve gizli girişi bulur; böylece ekibin geri kalanı tam olarak nereye bakacağını bilir. Sitenizin herkese gösterdiklerinden, örneğin site haritasından ve sayfalarınızın yüklediği koddan başlar ve hiçbir menünün bağlantı vermediği adresleri dener. Bulduğu her şey, diğer ajanların okuduğu ortak bir panoya konur.",
         "steps": {
           "0": "Sayfaları, betikleri ve site haritalarını tarar",
           "1": "Formları, parametreleri ve API yollarını listeler",
-          "2": "Haritayı ortak panoya koyar"
+          "2": "Hangi sayfaların giriş gerektirdiğini not eder",
+          "3": "Haritayı ortak panoya koyar"
         }
       },
       "access": {
         "tag": "Kilit testçisi",
-        "text": "Birinin girmemesi gereken yerlere girip giremeyeceğini kontrol eder: diğer müşterilerin verileri, yönetim sayfaları veya eski oturumlar.",
+        "when": "Her testte",
+        "text": "Birinin girmemesi gereken yerlere girip giremeyeceğini kontrol eder: diğer müşterilerin verileri, yönetim sayfaları veya eski oturumlar. Meraklı bir müşterinin ya da bir yabancının deneyeceği şeyleri dener: bir adresteki numarayı değiştirmek veya giriş yapmadan bir sayfayı açmak gibi. Ekibin işinden en büyük payı o alır, çünkü ciddi sızıntılar en sık burada başlar.",
         "steps": {
           "0": "Hesap ve kayıt kimliklerini değiştirir",
           "1": "Korumalı yolları oturum olmadan çağırır",
-          "2": "Eski ve süresi dolmuş belirteçleri yeniden dener"
+          "2": "Yönetim sayfalarını giriş yapmadan açar",
+          "3": "Eski ve süresi dolmuş belirteçleri yeniden dener"
         }
       },
       "injector": {
         "tag": "Dayanıklılık testçisi",
-        "text": "Her alanı sitenizin beklemediği girdilerle doldurur ve sitenin bozulup bozulmadığını veya fazla bilgi verip vermediğini izler.",
+        "when": "Her testte",
+        "text": "Her alanı sitenizin beklemediği girdilerle doldurur ve sitenin bozulup bozulmadığını veya fazla bilgi verip vermediğini izler. Mapper'ın bulduğu formları ve parametreleri tek tek ele alır ve neleri denediğinin hesabını tutar. Garip bir hata, bir istek ve ona verilen yanıt sorunu kanıtlayana kadar yalnızca bir ipucudur.",
         "steps": {
           "0": "Formları, başlıkları ve sorgu parametrelerini test eder",
           "1": "SQL, betik ve şablon enjeksiyonunu kontrol eder",
-          "2": "Verdiğiniz onayın sınırları içinde kalır"
+          "2": "Dosya yollarını ve başka sunucuların adreslerini dener",
+          "3": "Verdiğiniz onayın sınırları içinde kalır"
         }
       },
       "impact": {
         "tag": "Kanıt oluşturucu",
-        "text": "Bir saldırganın zayıf bir noktayla gerçekte ne yapabileceğini gösterir; böylece hangi sorunları önce düzelteceğinizi bilirsiniz.",
+        "when": "Deep testinde",
+        "text": "Bir saldırganın zayıf bir noktayla gerçekte ne yapabileceğini gösterir; böylece hangi sorunları önce düzelteceğinizi bilirsiniz. Ayrı bulguları, içeri girilen yerden ele geçirilebilecek şeylere kadar tek bir yolda birleştirir. Onayınızla, zararı kendi oluşturduğu test nesneleri üzerinde kanıtlar ve her değişikliği geri alır.",
         "steps": {
           "0": "Bulguları bir saldırı yolunda birleştirir",
           "1": "Neyin açıkta olduğunu ölçer",
-          "2": "İsteği, yanıtı ve çözümü ekler"
+          "2": "Yalnızca kendi test nesnelerini değiştirir ve geri alır",
+          "3": "İsteği, yanıtı ve çözümü ekler"
         }
+      }
+    },
+    "more": {
+      "title": "Ve daha fazla uzman",
+      "text": "Onların yanında başka ajanlar da çalışır, her biri sitenizin ayrı bir bölümünde.",
+      "agents": {
+        "frontend": "Sitenizin tarayıcıya gönderdiği kod",
+        "api": "Sayfalarınızın arkasındaki API",
+        "cloud": "Sitenizin çevresindeki sunucular, ayarlar ve dosyalar",
+        "session": "Girişler, parola sıfırlamaları ve oturumlar",
+        "logic": "Fiyatlar, indirimler ve adımların sırası"
+      }
+    },
+    "overseer": {
+      "tag": "Lider ajan",
+      "text": "Overseer ekibi yönetir ve kimsenin sözüyle yetinmez. Diğer ajanların iddialarını, sitenizin gerçekte verdiği yanıtla karşılaştırır. Reddettiği bir bulgu raporunuza asla girmez.",
+      "steps": {
+        "0": "Bütçenin bir kısmını kendine ayırır, böylece kontrol için her zaman yer kalır",
+        "1": "Her yüksek ve kritik bulguyu kendi istekleriyle tekrarlar",
+        "2": "Yalnızca okur: sitenizde hiçbir şeyi asla değiştirmez",
+        "3": "Her bulguyu değerlendirir: kanıtlanmış, kısmen kanıtlanmış veya reddedilmiş",
+        "4": "Kanıtlayabileceğinden fazlasını iddia eden bir ajanı testten çıkarır"
       }
     }
   },

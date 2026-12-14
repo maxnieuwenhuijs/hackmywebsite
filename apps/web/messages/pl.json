@@ -1543,39 +1543,69 @@
     "agents": {
       "mapper": {
         "tag": "Zwiadowca",
-        "text": "Znajduje każdą stronę, formularz i ukryte wejście w Twojej witrynie, aby reszta zespołu wiedziała dokładnie, gdzie szukać.",
+        "when": "W każdym teście",
+        "text": "Znajduje każdą stronę, formularz i ukryte wejście w Twojej witrynie, aby reszta zespołu wiedziała dokładnie, gdzie szukać. Zaczyna od tego, co Twoja witryna pokazuje każdemu, na przykład od mapy witryny i kodu, który ładują Twoje strony, i próbuje adresów, do których nie prowadzi żadne menu. Wszystko, co znajdzie, trafia na wspólną tablicę, którą czytają pozostali agenci.",
         "steps": {
           "0": "Przegląda strony, skrypty i mapy witryny",
           "1": "Wypisuje formularze, parametry i trasy API",
-          "2": "Umieszcza mapę na wspólnej tablicy"
+          "2": "Zapisuje, które strony wymagają logowania",
+          "3": "Umieszcza mapę na wspólnej tablicy"
         }
       },
       "access": {
         "tag": "Tester zamków",
-        "text": "Sprawdza, czy ktoś może dostać się tam, gdzie nie powinien: do danych innych klientów, stron administracyjnych lub starych sesji.",
+        "when": "W każdym teście",
+        "text": "Sprawdza, czy ktoś może dostać się tam, gdzie nie powinien: do danych innych klientów, stron administracyjnych lub starych sesji. Próbuje tego, czego spróbowałby ciekawski klient lub ktoś obcy, na przykład zmienić numer w adresie albo otworzyć stronę bez logowania. Dostaje największą część pracy zespołu, bo poważne wycieki danych najczęściej zaczynają się tutaj.",
         "steps": {
           "0": "Podmienia identyfikatory kont i rekordów",
           "1": "Wywołuje chronione trasy bez sesji",
-          "2": "Ponownie używa starych i wygasłych tokenów"
+          "2": "Otwiera strony administracyjne bez logowania",
+          "3": "Ponownie używa starych i wygasłych tokenów"
         }
       },
       "injector": {
         "tag": "Tester odporności",
-        "text": "Wypełnia każde pole danymi, których Twoja strona się nie spodziewa, i obserwuje, czy coś się psuje lub zdradza za dużo.",
+        "when": "W każdym teście",
+        "text": "Wypełnia każde pole danymi, których Twoja strona się nie spodziewa, i obserwuje, czy coś się psuje lub zdradza za dużo. Przechodzi po kolei przez formularze i parametry, które znalazł Mapper, i zapisuje, co już wypróbował. Dziwny błąd to tylko trop, dopóki żądanie i odpowiedź na nie nie udowodnią problemu.",
         "steps": {
           "0": "Testuje formularze, nagłówki i parametry zapytań",
           "1": "Sprawdza wstrzykiwanie SQL, skryptów i szablonów",
-          "2": "Działa w granicach udzielonej przez Ciebie zgody"
+          "2": "Próbuje ścieżek plików i adresów innych serwerów",
+          "3": "Działa w granicach udzielonej przez Ciebie zgody"
         }
       },
       "impact": {
         "tag": "Twórca dowodów",
-        "text": "Pokazuje, co atakujący naprawdę mógłby zrobić ze słabym punktem, abyś wiedział, które problemy naprawić najpierw.",
+        "when": "W teście Deep",
+        "text": "Pokazuje, co atakujący naprawdę mógłby zrobić ze słabym punktem, abyś wiedział, które problemy naprawić najpierw. Łączy pojedyncze ustalenia w jedną ścieżkę, od punktu wejścia po to, co można by ukraść. Za Twoją zgodą udowadnia szkody na obiektach testowych, które sam tworzy, i cofa każdą zmianę.",
         "steps": {
           "0": "Łączy ustalenia w ścieżkę ataku",
           "1": "Mierzy, co jest odsłonięte",
-          "2": "Dołącza żądanie, odpowiedź i poprawkę"
+          "2": "Zmienia tylko własne obiekty testowe i przywraca je",
+          "3": "Dołącza żądanie, odpowiedź i poprawkę"
         }
+      }
+    },
+    "more": {
+      "title": "I więcej specjalistów",
+      "text": "Obok nich pracują inni agenci, każdy nad własną częścią Twojej strony.",
+      "agents": {
+        "frontend": "Kod, który Twoja strona wysyła do przeglądarki",
+        "api": "API za Twoimi stronami",
+        "cloud": "Serwery, ustawienia i pliki wokół Twojej strony",
+        "session": "Logowanie, resetowanie haseł i sesje",
+        "logic": "Ceny, rabaty i kolejność kroków"
+      }
+    },
+    "overseer": {
+      "tag": "Agent prowadzący",
+      "text": "Overseer prowadzi zespół i nikomu nie wierzy na słowo. Porównuje to, co twierdzą inni agenci, z tym, co naprawdę odpowiedziała Twoja strona. Ustalenie, które odrzuci, nigdy nie trafi do Twojego raportu.",
+      "steps": {
+        "0": "Zachowuje część budżetu dla siebie, aby zawsze było miejsce na sprawdzanie",
+        "1": "Powtarza każde wysokie i krytyczne ustalenie własnymi żądaniami",
+        "2": "Tylko czyta: nigdy niczego nie zmienia na Twojej stronie",
+        "3": "Ocenia każde ustalenie: udowodnione, częściowo udowodnione lub odrzucone",
+        "4": "Wyłącza agenta z testu, gdy ten twierdzi więcej, niż może udowodnić"
       }
     }
   },
