@@ -1589,6 +1589,10 @@
     "more": {
       "title": "E mais especialistas",
       "text": "Outros agentes trabalham ao lado deles, cada um numa parte própria do seu site.",
+      "when": {
+        "every": "Em cada teste",
+        "pentestDeep": "Num Pentest e num teste Deep"
+      },
       "agents": {
         "frontend": "O código que o seu site envia para o navegador",
         "api": "A API por detrás das suas páginas",

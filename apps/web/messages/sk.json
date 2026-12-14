@@ -1589,6 +1589,10 @@
     "more": {
       "title": "A ďalší špecialisti",
       "text": "Popri nich pracujú ďalší agenti, každý na vlastnej časti vášho webu.",
+      "when": {
+        "every": "V každom teste",
+        "pentestDeep": "V testoch Pentest a Deep"
+      },
       "agents": {
         "frontend": "Kód, ktorý váš web posiela do prehliadača",
         "api": "API za vašimi stránkami",
