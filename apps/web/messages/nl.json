@@ -73,6 +73,7 @@
     "tagline": "Alleen geautoriseerde tests. Eigendom wordt gecontroleerd voordat een test start.",
     "pricing": "Prijzen",
     "guides": "Gidsen",
+    "referral": "Verwijzingsprogramma",
     "start": "Starten",
     "signIn": "Inloggen",
     "reportAbuse": "Misbruik melden",
@@ -137,6 +138,7 @@
     "signIn": "Inloggen",
     "start": "Starten",
     "intel": "Dreigingsinformatie",
+    "referral": "Verwijzen",
     "menu": "Menu"
   },
   "notFound": {
@@ -7139,6 +7141,107 @@
       "auth-tokens": "Inlogtokens",
       "browser-user-agent-details": "Browsergegevens",
       "education-levels": "Opleidingsniveaus"
+    }
+  },
+  "referral": {
+    "metaTitle": "Verwijzingsprogramma | hackmywebsite.ai",
+    "metaDescription": "Verwijs een website-eigenaar naar hackmywebsite.ai en verdien {pct}% van wat wij ontvangen voor elke betaalde test in de eerste 12 maanden. Zo werkt het, wat je verdient en hoe je meedoet.",
+    "eyebrow": "Verwijzingsprogramma",
+    "title": "Verwijs een website-eigenaar. Verdien {pct}%.",
+    "intro": "Ken je een bedrijf waarvan de website getest zou moeten worden? Stuur ze je persoonlijke link. Bestellen ze een betaalde test, dan verdien je {pct}% van wat wij daarvoor ontvangen, voor elke test in hun eerste 12 maanden.",
+    "cta": "Mail ons voor je link",
+    "mailSubject": "Verwijzingsprogramma",
+    "howLink": "Zo werkt het",
+    "termsLink": "Lees de verwijzingsvoorwaarden",
+    "how": {
+      "title": "Zo werkt het",
+      "intro": "Van de link die je deelt tot een uitbetaling op je rekening, in vijf stappen.",
+      "steps": {
+        "1": {
+          "title": "Wij maken je persoonlijke link",
+          "text": "Mail ons en wij richten je in als verwijzer. Je krijgt een of meer links in de vorm hackmywebsite.ai/r/<code>. Elke link kan een eigen label krijgen, bijvoorbeeld een nieuwsbrief of een klant."
+        },
+        "2": {
+          "title": "Je bezoeker opent de link",
+          "text": "De link plaatst een first-party cookie (hmw_ref) voor {days} dagen, zodat wij kunnen zien dat het bezoek via jou kwam. De eerste geldige link die een bezoeker opent voordat hij een account aanmaakt, telt."
+        },
+        "3": {
+          "title": "Een nieuwe klant maakt een account aan en bestelt",
+          "text": "Maakt een bezoeker in die browser een nieuw account aan en bestelt hij een test, dan wordt het account aan jou toegerekend. Accounts die al bestonden tellen niet, en een account met jouw eigen e-mailadres ook niet."
+        },
+        "4": {
+          "title": "Je verdient aan elke betaalde test in de eerste {months} maanden",
+          "text": "Elke test die het toegerekende account betaalt en die binnen {months} kalendermaanden na de eerste betaalde test wordt afgerekend, levert je een vergoeding op. Die eerste betaalde test telt mee en start de periode."
+        },
+        "5": {
+          "title": "Wij betalen elke maand uit vanaf {min}",
+          "text": "Staat er minstens {min} aan vergoedingen open, dan betalen wij die maand per bankoverschrijving uit. Het overzicht van elke uitbetaling mailen wij je; ons team houdt hetzelfde overzicht per verwijzer bij."
+        }
+      }
+    },
+    "earn": {
+      "title": "Wat je verdient",
+      "intro": "De vergoeding is {pct}% van de netto ontvangen omzet van een test, exclusief btw. Bij een gewone test is dat {pct}% van de prijs die daadwerkelijk in rekening wordt gebracht:",
+      "package": "Pakket",
+      "price": "Prijs",
+      "fee": "Jouw vergoeding",
+      "early": "Een test die vroegtijdig eindigt of die wordt gestopt, wordt afgerekend op het geleverde werk, tot de prijs. Je verdient {pct}% van dat bedrag.",
+      "note": "De voorbeelden zijn exclusief btw. Een Deep-test begint bij {deep}; een grotere omvang spreken we apart af, en de vergoeding volgt de prijs die in rekening wordt gebracht.",
+      "cleanTitle": "Een schone test",
+      "cleanIntro": "Komt een test schoon terug, dan betaalt de klant alleen de clean fee van het pakket. De vergoeding is {pct}% van de clean fee die wij houden:",
+      "flash": "Flash",
+      "elite": "Elite",
+      "cleanNote": "De clean fees zijn {flashQuick} / {flashPentest} / {flashDeep} op Flash en {eliteQuick} / {elitePentest} / {eliteDeep} op Elite, voor Snelle scan, Pentest en Deep. De vergoeding is {pct}% daarvan."
+    },
+    "rules": {
+      "title": "De regels",
+      "intro": "De korte versie. De verwijzingsvoorwaarden zijn de volledige afspraak.",
+      "newCustomers": "Alleen nieuwe klanten. Een account dat al bestond toen je link werd geopend, wordt nooit aan jou toegerekend.",
+      "firstLink": "De eerste geldige link telt. Toerekening gebeurt één keer, op het moment dat het account wordt aangemaakt; een latere link of een later bezoek verandert dat niet.",
+      "selfReferral": "Zelfverwijzing is uitgesloten. Een account met hetzelfde e-mailadres als het jouwe wordt niet aan jou toegerekend, en je eigen aankopen leveren nooit een vergoeding op.",
+      "paidTests": "Alleen betaalde tests leveren iets op. Een test die mislukt, zonder bruikbaar resultaat eindigt, wordt kwijtgescholden of gratis is, levert niets op, en een opwaardering van tegoed ook niet.",
+      "vat": "Btw valt buiten de grondslag. De vergoeding is {pct}% van het bedrag exclusief btw.",
+      "window": "De periode is {months} kalendermaanden vanaf de eerste betaalde test van het account. Die eerste betaalde test telt mee en start de periode; een test die daarna wordt afgerekend, levert niets op.",
+      "correction": "Wij mogen een vergoeding die nog niet is uitbetaald corrigeren of ongeldig verklaren, bijvoorbeeld wanneer een betaling voor de test wordt terugbetaald, teruggedraaid of betwist, of wanneer een link op een misleidende manier is gebruikt."
+    },
+    "payout": {
+      "title": "Uitbetalingen",
+      "monthly": "Wij betalen één keer per maand uit. Er wordt uitbetaald wanneer er minstens {min} aan vergoedingen openstaat; kleinere bedragen blijven openstaan en worden met een latere maand uitgekeerd.",
+      "manual": "Wij betalen handmatig uit per bankoverschrijving. Je bent zelf verantwoordelijk voor de belasting over je vergoeding; ben je btw-plichtig, dan stuur je ons voor de uitbetaling een factuur of kwitantie zoals de wet vereist.",
+      "overview": "Bij een uitbetaling mailen wij je een overzicht: het bedrag, de methode, de referentie en de vergoedingen die ermee worden betaald. Ons team houdt hetzelfde overzicht per verwijzer bij.",
+      "terms": "Lees de volledige regels in de verwijzingsvoorwaarden"
+    },
+    "faq": {
+      "title": "Vragen",
+      "when": {
+        "q": "Wanneer krijg ik uitbetaald?",
+        "a": "Eén keer per maand, wanneer er minstens {min} aan vergoedingen openstaat. Wij betalen per bankoverschrijving en mailen je het overzicht van de uitbetaling: het bedrag, de methode, de referentie en de vergoedingen die ermee worden betaald."
+      },
+      "newCustomer": {
+        "q": "Wat telt als een nieuwe klant?",
+        "a": "Iemand die een nieuw account aanmaakt nadat hij je link heeft geopend. Accounts die al bestonden tellen niet, en een account met hetzelfde e-mailadres als het jouwe ook niet."
+      },
+      "clean": {
+        "q": "Wat is een schone test, en wat verdien ik daaraan?",
+        "a": "Een test telt als schoon wanneer de dekking compleet was, niets op medium of hoger is bevestigd en niets op high of critical wordt vermoed. De klant betaalt dan alleen de clean fee van het pakket, en jij verdient {pct}% daarvan; de tabellen hierboven tonen de bedragen."
+      },
+      "window": {
+        "q": "Hoelang telt mijn link?",
+        "a": "De link plaatst de cookie (hmw_ref) voor {days} dagen, en de toerekening gebeurt wanneer het account wordt aangemaakt. Elke betaalde test die binnen {months} kalendermaanden na de eerste betaalde test van het account wordt afgerekend, levert je een vergoeding op."
+      },
+      "vat": {
+        "q": "Moet ik btw-plichtig zijn?",
+        "a": "Nee. Ben je btw-plichtig, dan stuur je ons voor de uitbetaling een factuur of kwitantie zoals de wet vereist. Je bent zelf verantwoordelijk voor de belasting over je vergoeding."
+      },
+      "own": {
+        "q": "Kan ik mijn eigen bedrijf verwijzen?",
+        "a": "Nee. Zelfverwijzing is uitgesloten: een account met hetzelfde e-mailadres als het jouwe wordt niet aan jou toegerekend, en je eigen aankopen leveren nooit een vergoeding op."
+      }
+    },
+    "join": {
+      "title": "Zo doe je mee",
+      "before": "Mail",
+      "after": "en wij maken je verwijzer en je link(s) aan. Je krijgt de links per e-mail. Er is geen formulier en geen aanmelding op deze pagina."
     }
   }
 }
