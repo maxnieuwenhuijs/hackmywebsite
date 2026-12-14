@@ -90,7 +90,7 @@ Implemented: the tiers and the budget range ($50 to $10,000) are in `src/lib/ass
 Implemented in `src/lib/wallet.ts`, `src/lib/pricing.ts`, `src/lib/stripe-payments.ts` and `src/lib/stripe-core.ts`:
 
 - The charge for a run is `min(cap, ceil(internal cost x 12.5))`. Complete, partial and cancelled runs are metered. Failed and inconclusive runs cost nothing, and so does a stop for an abuse complaint when no valid authorization is on file.
-- A clean result keeps the clean fee of the package and model (2026-12-10: €50/€100/€200 on Flash, €100/€150/€300 on Elite, see [`CLEAN-FEE-PER-PACKAGE.md`](CLEAN-FEE-PER-PACKAGE.md)) and credits the rest back. A credit above €250 waits for a staff decision on `/admin/payments`.
+- A clean result keeps the clean fee of the package and model (2026-12-10: €50/€125/€275 on Flash, €100/€170/€390 on Elite, see [`CLEAN-FEE-PER-PACKAGE.md`](CLEAN-FEE-PER-PACKAGE.md)) and credits the rest back. A credit above €300 waits for a staff decision on `/admin/payments`.
 - Credit lots are used first in, first out and expire after 42 days. Credit that is held for an open run does not expire. Reminders go out on day 30 and day 38. The `credits` job runs hourly.
 - Every mutation locks the wallet row first, so two requests for one customer cannot spend the same credit.
 - Refunds of unused credit, refunds made at Stripe, refunds that fail later and card disputes are handled, and staff can make a manual adjustment with a reason. `/admin/payments` also checks that every wallet adds up.

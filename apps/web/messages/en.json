@@ -89,6 +89,7 @@
       "terms": "Terms",
       "privacy": "Privacy",
       "cookies": "Cookies",
+      "referral": "Referral terms",
       "all": "All legal documents"
     },
     "cookieChoice": "Cookie settings"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "What if nothing is found?",
-        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €250."
+        "a": "A result counts as clean when coverage was complete, nothing was confirmed at medium or higher and nothing is suspected at high or critical. You then pay only the package's clean fee (from €50): the rest of the price is credited back to your balance at once, or after a check by our team when it is more than €300."
       },
       "fails": {
         "q": "What if the run fails?",
@@ -3651,7 +3652,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Clean result credit is being checked",
-      "body": "The assessment of {host} came back clean. The credit of {credit} is above €250, so our team checks it before it is added. You get a message when that is decided, and you do not need to do anything."
+      "body": "The assessment of {host} came back clean. The credit of {credit} is above €300, so our team checks it before it is added. You get a message when that is decided, and you do not need to do anything."
     },
     "walletCreditKept": {
       "title": "Released credit stays valid until {date}",
@@ -3954,6 +3955,7 @@
         "email": "Email",
         "workers": "Workers",
         "egress": "Egress",
+        "referrals": "Referrals",
         "audit": "Audit"
       },
       "signOut": "Sign out",
@@ -6320,7 +6322,7 @@
       },
       "reviews": {
         "heading": "Clean results waiting for a decision",
-        "help": "For a clean result we keep the clean fee of the run's package and credit the rest back. A credit above €250 is not applied until someone here approves it.",
+        "help": "For a clean result we keep the clean fee of the run's package and credit the rest back. A credit above €300 is not applied until someone here approves it.",
         "more": {
           "unused": "An approved credit becomes unused credit of the top-ups that paid for the run. When the customer wants it back on their card, make a normal refund of such a top-up in the list below ({action}), up to the amount shown there as unused.",
           "approver": "Approving a credit above {threshold} waits for a second approver, like any money action of that size."

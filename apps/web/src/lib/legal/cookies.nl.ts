@@ -2,9 +2,10 @@ import type { LegalText } from "./types";
 
 // Every cookie named here is one the code sets: the Auth.js session cookies (src/auth.ts), hmw_signin_to
 // (src/app/login/page.tsx), hmw_signin (src/lib/sign-in-code.ts), hmw-locale (src/i18n/config.ts), hmw_package
-// (src/app/start/route.ts), the staff cookies (src/lib/staff-2fa.ts), and hmw_consent and hmw_origin
-// (src/lib/consent.ts, set by src/components/consent.tsx). _ga and _ga_<code> are set by the Google tag, which
-// that component loads only after a yes.
+// (src/app/start/route.ts), the staff cookies (src/lib/staff-2fa.ts), hmw_ref (src/app/r/[code] and
+// src/lib/referrals.ts: the referral link code, 90 days, set only when a referral link is opened), and
+// hmw_consent and hmw_origin (src/lib/consent.ts, set by src/components/consent.tsx). _ga and _ga_<code> are
+// set by the Google tag, which that component loads only after a yes.
 // The fonts, icons and flags are files of the site itself (src/lib/site-assets.ts). The content security
 // policy lets a page load from this site and from Google Analytics only (next.config.ts): keep the article on
 // other parties true to that.
@@ -32,7 +33,7 @@ export const cookiesNl: LegalText = {
       title: "De cookies die wij plaatsen",
       clauses: [
         {
-          text: "Functionele cookies plaatsen wij altijd. Zonder deze cookies kun je niet inloggen, of onthoudt de site je taal, je gekozen pakket of je antwoord over cookies niet.",
+          text: "Functionele cookies plaatsen wij altijd. Zonder deze cookies kun je niet inloggen, onthoudt de site je taal, je gekozen pakket of je antwoord over cookies niet, en kan een nieuw account niet worden gekoppeld aan de verwijzer via wiens link je kwam.",
           table: {
             head: ["Cookie", "Waarvoor", "Hoe lang"],
             rows: [
@@ -44,6 +45,7 @@ export const cookiesNl: LegalText = {
               ["hmw-locale", "Onthoudt de taal die je in de taalkiezer hebt gekozen.", "1 jaar"],
               ["hmw_package", "Onthoudt het pakket dat je op de site hebt gekozen, zodat je het na het inloggen niet opnieuw hoeft te kiezen.", "Maximaal 7 dagen, of tot je de test bestelt"],
               ["hmw_consent", "Onthoudt je antwoord op de vraag over cookies voor statistieken, zodat wij die één keer stellen.", "6 maanden"],
+              ["hmw_ref", "Onthoudt via welke verwijzingslink je kwam. Maak je in deze browser een nieuw account aan, dan wordt dat account aan de verwijzer (de persoon van wie je de link opende) toegerekend en krijgt die de afgesproken verwijzingsvergoeding. De cookie bevat de code van de link, niet wie je bent. Wij plaatsen hem alleen als je een verwijzingslink opent (een adres in de vorm hackmywebsite.ai/r/...), en gebruiken hem niet voor advertenties.", "90 dagen"],
             ],
           },
         },
@@ -65,7 +67,7 @@ export const cookiesNl: LegalText = {
     {
       title: "Wanneer wij toestemming vragen",
       clauses: [
-        "Voor cookies die strikt nodig zijn om een dienst te leveren waar je zelf om vraagt, is volgens de Telecommunicatiewet geen toestemming nodig. Onze functionele cookies vallen daaronder.",
+        "Voor cookies die strikt nodig zijn om een dienst te leveren waar je zelf om vraagt, is volgens de Telecommunicatiewet geen toestemming nodig. Onze functionele cookies vallen daaronder. De cookie hmw_ref is in die zin functioneel: wij plaatsen hem alleen als je een verwijzingslink opent, en alleen om een nieuw account aan de verwijzer toe te rekenen.",
         "Voor de cookies voor statistieken vragen wij eerst je toestemming, met een vraag onder aan de openbare pagina's. Ja en nee zijn elk één klik. Tot je ja zegt, wordt er niets van Google Analytics geladen en worden die cookies niet geplaatst. Je kunt je antwoord altijd wijzigen met 'Cookie-instellingen' onder aan elke pagina. Trek je je toestemming in, dan verwijderen wij die cookies.",
       ],
     },

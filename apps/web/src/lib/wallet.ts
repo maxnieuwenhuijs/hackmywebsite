@@ -23,6 +23,7 @@ import {
   planLotExpiry,
 } from "@/lib/pricing";
 import type { SettlementStatus } from "@/lib/pricing";
+import { referralFeeBaseCents, referralFeeForRun } from "@/lib/referrals";
 import { reportLanguage } from "@/lib/report-languages";
 
 // The wallet: every cent that moves, moves here.
@@ -813,8 +814,13 @@ export type SettleRunResult = {
  * A repeat, or a run that was already finished, returns settled: false and moves no money.
  *
  * chargedCents is what the customer pays for the run after a credit that was applied
- * now. A clean-result credit above €250 is not applied: it becomes a Refund row with
+ * now. A clean-result credit above €300 is not applied: it becomes a Refund row with
  * status pending_review and the full charge stands until an admin decides.
+ *
+ * A referred account (User.referrerId, src/lib/referrals.ts) also gets one ReferralFee row in
+ * the same transaction: 20% of the clean fee that was kept on a clean run, 20% of the net charge
+ * on a normal run, nothing on a zero charge; nothing on a run outside the 12 months after the
+ * account's first paid run. The customer's charge and the ledger rows do not change for it.
  *
  * The run row gets: status, chargedCents, internalCostCents, cleanCert (COMPLETE only),
  * finishedAt, heartbeatAt, leaseExpiresAt null and whatever runData carries. Everything
@@ -857,8 +863,9 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
     // A free retest of a Pentest or a Deep test, queued before that offer ended (retests.ts), has no hold: it releases
     // nothing and costs nothing, so its settlement writes no ledger row and leaves the wallet as it is.
     const free = Boolean(current.retestOfRunId);
-    // The clean fee is the package's own: the Quick scan keeps €50, the Pentest €100, the Deep
-    // €200 (Elite: €100, €150, €300), because a clean run may spend its whole internal cap.
+    // The clean fee is the package's own: the Quick scan keeps €50, the Pentest €125, the Deep
+    // €275 (Elite: €100, €170, €390), because a clean run may spend its whole internal cap.
+    // The values live in pricing.ts (CLEAN_FEE_CENTS / ELITE_CLEAN_FEE_CENTS, cleanFeeCents()).
     const cleanFee = cleanFeeCents(current.tier, current.premium);
     const plan = computeSettlement({
       status: input.status as SettlementStatus,
@@ -972,6 +979,66 @@ export async function settleRun(input: SettleRunInput): Promise<SettleRunResult>
       },
       { kind: "CLEAN_CREDIT", amountCents: plan.cleanCreditCents, runId: current.id, meta: { ...meta, keptCents: plan.keepCents } },
     ]);
+
+    // Referral fee (src/lib/referrals.ts): one row per run, written in this same transaction, so the
+    // fee and the charge stand or fall together. A clean run pays 20% of the clean fee that is kept
+    // (plan.keepCents, not the package price: a clean Pentest or Deep run waits for the clean-credit
+    // review with the full charge standing), a normal run 20% of the net charge, and nothing on a
+    // zero, waived, free, failed or inconclusive run. The first paid run stamps referralFirstPaidAt
+    // and starts the 12-month window; a run outside it earns nothing. The customer's charge and the
+    // ledger rows above are not changed by any of this.
+    const referred = await tx.user.findUnique({
+      where: { id: current.userId },
+      select: { email: true, referrerId: true, referralLinkId: true, referralFirstPaidAt: true, referrer: { select: { email: true } } },
+    });
+    if (referred?.referrerId) {
+      const decision = referralFeeForRun({
+        referrerId: referred.referrerId,
+        referrerEmail: referred.referrer?.email ?? null,
+        userEmail: referred.email,
+        baseCents: referralFeeBaseCents(plan),
+        firstPaidAt: referred.referralFirstPaidAt,
+        paidAt: finishedAt,
+      });
+      if (decision.firstPaidAt) {
+        // Compare-and-set on null: the first paid run is the one that starts the window, whatever else lands at once.
+        await tx.user.updateMany({
+          where: { id: current.userId, referralFirstPaidAt: null },
+          data: { referralFirstPaidAt: decision.firstPaidAt },
+        });
+      }
+      if (decision.eligible && decision.feeCents > 0) {
+        // runId is unique: one fee per run, and a repeated or racing settlement can never add a second.
+        await tx.referralFee.upsert({
+          where: { runId: current.id },
+          update: {},
+          create: {
+            referrerId: referred.referrerId,
+            runId: current.id,
+            userId: current.userId,
+            linkId: referred.referralLinkId ?? null,
+            baseCents: decision.baseCents,
+            feeCents: decision.feeCents,
+            status: "PENDING",
+          },
+        });
+        await audit({
+          actor: "system",
+          action: "referral.fee",
+          target: `run:${current.id}`,
+          userId: current.userId,
+          meta: {
+            referrerId: referred.referrerId,
+            linkId: referred.referralLinkId ?? null,
+            baseCents: decision.baseCents,
+            feeCents: decision.feeCents,
+          },
+          tx,
+          ip: null,
+          userAgent: null,
+        });
+      }
+    }
 
     if (plan.reviewCreditCents > 0) {
       const review = await tx.refund.create({

@@ -32,11 +32,12 @@ const COMPANY: { key: "company" | "location" | "email" | "phone" | "kvk" | "vat"
   { key: "vat", value: COMPANY_DETAILS.vat },
 ];
 
-// The legal links of the footer: the three a visitor looks for, and the overview with all of them.
+// The legal links of the footer: the three a visitor looks for, the referral terms for partners, and the overview with all of them.
 const LEGAL_LINKS = [
   { key: "terms", href: "/legal/terms" },
   { key: "privacy", href: "/legal/privacy" },
   { key: "cookies", href: "/legal/cookies" },
+  { key: "referral", href: "/legal/referral-terms" },
   { key: "all", href: "/legal" },
 ] as const;
 

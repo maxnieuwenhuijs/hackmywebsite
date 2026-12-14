@@ -79,7 +79,7 @@ test("a quote is asked at one address, which is on the page as text with the pho
 });
 
 test("a customer is given one address on every public page", async () => {
-  for (const path of ["/", "/nl", "/sample-report", "/guides", "/login", "/abuse", "/legal/terms", "/legal/privacy", "/legal/cookies"]) {
+  for (const path of ["/", "/nl", "/sample-report", "/guides", "/login", "/abuse", "/legal/terms", "/legal/privacy", "/legal/cookies", "/legal/referral-terms"]) {
     const html = path === "/" ? homeHtml : await (await fetch(`${TEST.appUrl}${path}`)).text();
     const addresses = new Set(html.match(/[a-z0-9.-]+@hackmywebsite\.ai/g) ?? []);
     // The abuse address is for a stranger who sees traffic: a second address on purpose.
@@ -194,10 +194,51 @@ test("no em dash and no emoji in the public copy", async () => {
   }
 });
 
+test("the referral programme has its terms, its cookie and its privacy entry, and the footer links them", async () => {
+  // The terms are a legal document of /legal, reachable from the footer and from the overview.
+  assert.match(textOf(homeHtml), /Referral terms/);
+  const overview = textOf(await (await fetch(`${TEST.appUrl}/legal`)).text());
+  assert.match(overview, /Referral terms/);
+  assert.match(overview, /href="\/legal\/referral-terms"/);
+  const terms = textOf(await (await fetch(`${TEST.appUrl}/legal/referral-terms`)).text());
+  for (const pattern of [
+    /Referral terms/,
+    /20% of the net received revenue/,
+    /excluding VAT/,
+    /clean fee we keep of that test's package/,
+    /20% of the clean fee/,
+    /Only new customers count/,
+    /12 calendar months from the first paid test/,
+    /self-referral/,
+    /at least €50/,
+    /once a month/,
+    /hmw_ref/,
+  ]) {
+    assert.match(terms, pattern);
+  }
+  // The Dutch text is the one that decides, and the page says so in Dutch.
+  const dutch = textOf(await (await fetch(`${TEST.appUrl}/legal/referral-terms`, { headers: { cookie: "hmw-locale=nl" } })).text());
+  for (const pattern of [/Verwijzingsvoorwaarden/, /20% van de netto ontvangen omzet/, /12 kalendermaanden/, /minstens €50/, /zelfverwijzing/]) {
+    assert.match(dutch, pattern);
+  }
+  // The cookie statement names hmw_ref in the functional cookies; the privacy statement names the programme.
+  const cookies = textOf(await (await fetch(`${TEST.appUrl}/legal/cookies`)).text());
+  assert.match(cookies, /hmw_ref/);
+  assert.match(cookies, /90 days/);
+  assert.match(cookies, /hackmywebsite\.ai\/r\/\.\.\./);
+  const privacy = textOf(await (await fetch(`${TEST.appUrl}/legal/privacy`)).text());
+  assert.match(privacy, /The referral programme/);
+  assert.match(privacy, /payout records/);
+  for (const page of [terms, dutch, cookies, privacy]) {
+    assert.ok(!page.includes("—"), "no em dash in the referral documents");
+    assert.doesNotMatch(page, /\p{Extended_Pictographic}/u, "no emoji in the referral documents");
+  }
+});
+
 test("money and stop claims say what the code does", async () => {
   // The clean-result rule keeps a fixed amount per package: it is not one flat fee. One note under the packages names them all.
   assert.doesNotMatch(home, /flat [€$]50/i);
-  assert.match(home, /\* If we find nothing, you pay only: Quick scan €50 · Pentest €100 · Deep €200\. The rest goes back to your balance\./);
+  assert.match(home, /\* If we find nothing, you pay only: Quick scan €50 · Pentest €125 · Deep €275\. The rest goes back to your balance\./);
   // Unused budget goes back to the balance, which expires: it does not simply "stay".
   assert.doesNotMatch(home, /stays on your account/i);
   assert.match(home, /42 days/);
@@ -211,8 +252,8 @@ test("the price cards are in the visitor's language, Elite included", async () =
   const dutch = textOf(await (await fetch(`${TEST.appUrl}/nl`)).text());
   assert.match(dutch, /Probeer onze nieuwste Elite-agents/);
   assert.match(dutch, /Starten met Elite/);
-  assert.match(dutch, /\* Vinden we niets, dan betaal je alleen: Snelle scan € 50 · Pentest € 100 · Deep € 200\./);
-  assert.match(dutch, /\* Vinden we niets, dan betaal je alleen: Snelle scan € 100 · Pentest € 150 · Deep € 300\./);
+  assert.match(dutch, /\* Vinden we niets, dan betaal je alleen: Snelle scan € 50 · Pentest € 125 · Deep € 275\./);
+  assert.match(dutch, /\* Vinden we niets, dan betaal je alleen: Snelle scan € 100 · Pentest € 170 · Deep € 390\./);
   for (const english of [/Try our latest/i, /Start (with )?Elite/i, /Elite prices/i, /we keep/i, /find nothing/i]) {
     assert.doesNotMatch(dutch, english);
   }

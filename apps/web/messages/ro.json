@@ -89,6 +89,7 @@
       "terms": "Termeni",
       "privacy": "Confidențialitate",
       "cookies": "Cookie-uri",
+      "referral": "Referral terms",
       "all": "Toate documentele juridice"
     },
     "cookieChoice": "Setări cookie-uri"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Ce se întâmplă dacă nu se găsește nimic?",
-        "a": "Un rezultat este considerat curat când acoperirea a fost completă, nu s-a confirmat nimic de nivel mediu sau mai mare și nu există suspiciuni de nivel ridicat sau critic. Atunci plătiți doar o sumă fixă pe pachet (de la 50 €): restul prețului este creditat înapoi în sold imediat sau după o verificare a echipei noastre, dacă depășește 250 €."
+        "a": "Un rezultat este considerat curat când acoperirea a fost completă, nu s-a confirmat nimic de nivel mediu sau mai mare și nu există suspiciuni de nivel ridicat sau critic. Atunci plătiți doar o sumă fixă pe pachet (de la 50 €): restul prețului este creditat înapoi în sold imediat sau după o verificare a echipei noastre, dacă depășește 300 €."
       },
       "fails": {
         "q": "Ce se întâmplă dacă testul eșuează?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Creditul pentru rezultat curat este în verificare",
-      "body": "Evaluarea pentru {host} a avut un rezultat curat. Creditul de {credit} depășește 250 EUR, așa că echipa noastră îl verifică înainte de a-l adăuga. Primiți un mesaj când se decide și nu trebuie să faceți nimic."
+      "body": "Evaluarea pentru {host} a avut un rezultat curat. Creditul de {credit} depășește 300 EUR, așa că echipa noastră îl verifică înainte de a-l adăuga. Primiți un mesaj când se decide și nu trebuie să faceți nimic."
     },
     "walletCreditKept": {
       "title": "Creditul eliberat rămâne valabil până pe {date}",

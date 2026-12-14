@@ -89,6 +89,7 @@
       "terms": "Tingimused",
       "privacy": "Privaatsus",
       "cookies": "Küpsised",
+      "referral": "Referral terms",
       "all": "Kõik õigusdokumendid"
     },
     "cookieChoice": "Küpsiste seaded"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Mis siis, kui midagi ei leita?",
-        "a": "Tulemus loetakse puhtaks, kui katvus oli täielik, midagi ei kinnitatud keskmisel või kõrgemal tasemel ja midagi ei kahtlustata kõrgel või kriitilisel tasemel. Siis maksate ainult paketi kindla summa (alates 50 €): ülejäänud hind kantakse kohe teie saldole tagasi või pärast meie meeskonna kontrolli, kui see on üle 250 €."
+        "a": "Tulemus loetakse puhtaks, kui katvus oli täielik, midagi ei kinnitatud keskmisel või kõrgemal tasemel ja midagi ei kahtlustata kõrgel või kriitilisel tasemel. Siis maksate ainult paketi kindla summa (alates 50 €): ülejäänud hind kantakse kohe teie saldole tagasi või pärast meie meeskonna kontrolli, kui see on üle 300 €."
       },
       "fails": {
         "q": "Mis siis, kui käivitus ebaõnnestub?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Puhta tulemuse krediiti kontrollitakse",
-      "body": "Domeeni {host} hindamise tulemus oli puhas. Krediit summas {credit} on üle 250 €, seega kontrollib meie meeskond seda enne lisamist. Saate teate, kui otsus on tehtud, ja te ei pea midagi tegema."
+      "body": "Domeeni {host} hindamise tulemus oli puhas. Krediit summas {credit} on üle 300 €, seega kontrollib meie meeskond seda enne lisamist. Saate teate, kui otsus on tehtud, ja te ei pea midagi tegema."
     },
     "walletCreditKept": {
       "title": "Vabastatud krediit kehtib kuni {date}",

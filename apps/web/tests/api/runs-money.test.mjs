@@ -119,12 +119,12 @@ test("a PARTIAL result is never clean: the clean mark and the credit exist for C
   assert.ok(!(await runPage(partial)).includes("Clean result"));
 });
 
-test("a clean credit above €250 waits for staff, the full charge stands until then, and the run page says the credit is under review", async () => {
+test("a clean credit above €300 waits for staff, the full charge stands until then, and the run page says the credit is under review", async () => {
   await drainQueue();
   const since = Date.now();
   const customer = await sealed("runs-review", { tier: "PENTEST" });
 
-  // A completed Pentest is charged its price, €990.00. Clean would keep its €100.00 clean fee and credit €890.00: above €250.
+  // A completed Pentest is charged its price, €990.00. Clean would keep its €125.00 clean fee and credit €865.00: above €300.
   const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 3200, coverage: { complete: true }, findings: [] });
   assert.deepEqual(done.body, { status: "COMPLETE", chargedCents: 99_000, bundleId: customer.upload.body.bundleId });
   const run = await runRow(customer.runId);
@@ -132,16 +132,16 @@ test("a clean credit above €250 waits for staff, the full charge stands until 
   const wallet = await walletOf(customer.user.id);
   assert.deepEqual([wallet.balanceCents, wallet.heldCents], [0, 0]);
   const review = await prisma.refund.findFirstOrThrow({ where: { runId: customer.runId, reason: "clean_result" } });
-  assert.deepEqual([review.status, review.amountCents], ["pending_review", 89_000]);
+  assert.deepEqual([review.status, review.amountCents], ["pending_review", 86_500]);
   assert.deepEqual(kinds(await ledgerOf(customer.runId)), [["HOLD", -99_000], ["RELEASE", 99_000], ["CHARGE", -99_000]]);
 
   const page = await runPage(customer);
   assert.ok(page.includes("Credit under review"), "the chip");
-  assert.ok(page.includes("The credit of €890.00 is under review: a credit above €250.00 is checked by our team before it is added."));
+  assert.ok(page.includes("The credit of €865.00 is under review: a credit above €300.00 is checked by our team before it is added."));
   assert.ok(page.includes("Until that is decided the charge of €990.00 stands."));
   assert.ok(!page.includes("Credited back"));
   const mail = await waitForMail({ to: customer.user.email, subject: "Clean result credit is being checked", since });
-  assert.match(mail.text, /€890\.00/);
+  assert.match(mail.text, /€865\.00/);
 });
 
 test("the moment the report is ready, the customer gets exactly one mail and one notice: the delivery mail with the code", async () => {

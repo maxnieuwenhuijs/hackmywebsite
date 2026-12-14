@@ -89,6 +89,7 @@
       "terms": "Condições",
       "privacy": "Privacidade",
       "cookies": "Cookies",
+      "referral": "Referral terms",
       "all": "Todos os documentos legais"
     },
     "cookieChoice": "Definições de cookies"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "E se não for encontrado nada?",
-        "a": "Um resultado conta como limpo quando a cobertura foi completa, nada foi confirmado com gravidade média ou superior e nada é suspeito com gravidade alta ou crítica. Nesse caso paga apenas um valor fixo por pacote (a partir de €50): o resto do preço volta de imediato para o seu saldo, ou depois de uma verificação da nossa equipa quando for mais de €250."
+        "a": "Um resultado conta como limpo quando a cobertura foi completa, nada foi confirmado com gravidade média ou superior e nada é suspeito com gravidade alta ou crítica. Nesse caso paga apenas um valor fixo por pacote (a partir de €50): o resto do preço volta de imediato para o seu saldo, ou depois de uma verificação da nossa equipa quando for mais de €300."
       },
       "fails": {
         "q": "E se a execução falhar?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Crédito por resultado limpo em análise",
-      "body": "A avaliação de {host} teve um resultado limpo. O crédito de {credit} é superior a € 250, por isso a nossa equipa verifica-o antes de o adicionar. Recebe uma mensagem quando for decidido, e não precisa de fazer nada."
+      "body": "A avaliação de {host} teve um resultado limpo. O crédito de {credit} é superior a € 300, por isso a nossa equipa verifica-o antes de o adicionar. Recebe uma mensagem quando for decidido, e não precisa de fazer nada."
     },
     "walletCreditKept": {
       "title": "O crédito libertado mantém-se válido até {date}",

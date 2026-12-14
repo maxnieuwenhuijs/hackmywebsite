@@ -24,7 +24,7 @@ export const cookiesEn: LegalText = {
       title: "The cookies we set",
       clauses: [
         {
-          text: "Functional cookies are always set. Without them you cannot sign in, or the site does not remember your language, the package you chose or your answer about cookies.",
+          text: "Functional cookies are always set. Without them you cannot sign in, the site does not remember your language, the package you chose or your answer about cookies, and a new account cannot be linked to the referrer whose link brought the visitor.",
           table: {
             head: ["Cookie", "What it is for", "How long"],
             rows: [
@@ -36,6 +36,7 @@ export const cookiesEn: LegalText = {
               ["hmw-locale", "Remembers the language you chose in the language picker.", "1 year"],
               ["hmw_package", "Remembers the package you chose on the site, so you do not have to choose it again after you sign in.", "7 days at most, or until you order the test"],
               ["hmw_consent", "Remembers your answer to the question about cookies for statistics, so we ask it once.", "6 months"],
+              ["hmw_ref", "Remembers the referral link you came through. When you create a new account in this browser, that account is attributed to the referrer (the person whose link you opened), who then receives the agreed referral fee. The cookie holds the code of the link, not who you are. We set it only when you open a referral link (an address of the form hackmywebsite.ai/r/...), and we do not use it for advertising.", "90 days"],
             ],
           },
         },
@@ -57,7 +58,7 @@ export const cookiesEn: LegalText = {
     {
       title: "When we ask for consent",
       clauses: [
-        "Cookies that are strictly necessary to deliver a service you ask for yourself need no consent under the Dutch Telecommunications Act (Telecommunicatiewet) and the ePrivacy Directive. Our functional cookies are of that kind.",
+        "Cookies that are strictly necessary to deliver a service you ask for yourself need no consent under the Dutch Telecommunications Act (Telecommunicatiewet) and the ePrivacy Directive. Our functional cookies are of that kind. The hmw_ref cookie is functional in that sense: we set it only when you open a referral link, and only to attribute a new account to the referrer.",
         "For the cookies for statistics we ask your consent first, with a question at the bottom of the public pages. Yes and no are one click each. Until you say yes, nothing of Google Analytics is loaded and those cookies are not set. You can change your answer at any time with 'Cookie settings' at the bottom of every page. If you withdraw your consent, we remove those cookies.",
       ],
     },

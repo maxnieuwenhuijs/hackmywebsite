@@ -118,7 +118,7 @@ export function guideValues(f: Formatters, bands: Translate): Record<GuideValueN
     elitePentest: price(priceForTier("PENTEST", true)),
     eliteDeep: price(priceForTier("DEEP", true)),
     // The guides say "you pay at most {cleanFee}", so they quote the highest fee of the
-    // packages (Deep): with one flat fee per package (2026-12-10) the lower packages pay less.
+    // packages (Deep: €275 on Flash and €390 on Elite since 2026-12-14): the lower packages pay less.
     cleanFee: price(CLEAN_FEE_CENTS.DEEP),
     eliteCleanFee: price(ELITE_CLEAN_FEE_CENTS.DEEP),
     cleanReview: price(CLEAN_REVIEW_THRESHOLD_CENTS),

@@ -89,6 +89,7 @@
       "terms": "Podmínky",
       "privacy": "Soukromí",
       "cookies": "Cookies",
+      "referral": "Referral terms",
       "all": "Všechny právní dokumenty"
     },
     "cookieChoice": "Nastavení souborů cookie"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Co když se nic nenajde?",
-        "a": "Výsledek je čistý, když bylo pokrytí úplné, nic nebylo potvrzeno se střední nebo vyšší závažností a nic není podezřelé s vysokou nebo kritickou závažností. Pak zaplatíte jen pevnou částku podle balíčku (od €50): zbytek ceny se vám hned vrátí na zůstatek, nebo po kontrole naším týmem, pokud jde o víc než €250."
+        "a": "Výsledek je čistý, když bylo pokrytí úplné, nic nebylo potvrzeno se střední nebo vyšší závažností a nic není podezřelé s vysokou nebo kritickou závažností. Pak zaplatíte jen pevnou částku podle balíčku (od €50): zbytek ceny se vám hned vrátí na zůstatek, nebo po kontrole naším týmem, pokud jde o víc než €300."
       },
       "fails": {
         "q": "Co když test selže?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Kredit za čistý výsledek se kontroluje",
-      "body": "Test {host} skončil čistým výsledkem. Kredit {credit} je vyšší než 250 €, proto ho náš tým před připsáním zkontroluje. O rozhodnutí vás budeme informovat a nemusíte nic dělat."
+      "body": "Test {host} skončil čistým výsledkem. Kredit {credit} je vyšší než 300 €, proto ho náš tým před připsáním zkontroluje. O rozhodnutí vás budeme informovat a nemusíte nic dělat."
     },
     "walletCreditKept": {
       "title": "Uvolněný kredit platí do {date}",

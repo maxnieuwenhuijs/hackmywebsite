@@ -24,6 +24,7 @@ const nav = [
   ["/admin/email", "email", "mail"],
   ["/admin/workers", "workers", "precision_manufacturing"],
   ["/admin/egress", "egress", "dns"],
+  ["/admin/referrals", "referrals", "link"],
   ["/admin/audit", "audit", "policy"],
 ] as const;
 

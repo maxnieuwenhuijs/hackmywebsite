@@ -89,6 +89,7 @@
       "terms": "Voorwaarden",
       "privacy": "Privacy",
       "cookies": "Cookies",
+      "referral": "Verwijzingsvoorwaarden",
       "all": "Alle juridische documenten"
     },
     "cookieChoice": "Cookie-instellingen"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Wat als er niets wordt gevonden?",
-        "a": "Een resultaat telt als schoon wanneer de dekking volledig was, niets van niveau middel of hoger is bevestigd en niets van niveau hoog of kritiek wordt vermoed. Je betaalt dan alleen een vast bedrag per pakket (vanaf €50): de rest van de prijs gaat meteen terug naar je saldo, of na controle door ons team wanneer het meer is dan €250."
+        "a": "Een resultaat telt als schoon wanneer de dekking volledig was, niets van niveau middel of hoger is bevestigd en niets van niveau hoog of kritiek wordt vermoed. Je betaalt dan alleen een vast bedrag per pakket (vanaf €50): de rest van de prijs gaat meteen terug naar je saldo, of na controle door ons team wanneer het meer is dan €300."
       },
       "fails": {
         "q": "Wat als de test mislukt?",
@@ -3651,7 +3652,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Tegoed bij schoon resultaat wordt gecontroleerd",
-      "body": "De test van {host} had een schoon resultaat. Het tegoed van {credit} is meer dan € 250, dus ons team controleert het eerst. Je krijgt een bericht als er een besluit is, en je hoeft niets te doen."
+      "body": "De test van {host} had een schoon resultaat. Het tegoed van {credit} is meer dan € 300, dus ons team controleert het eerst. Je krijgt een bericht als er een besluit is, en je hoeft niets te doen."
     },
     "walletCreditKept": {
       "title": "Vrijgegeven tegoed blijft geldig tot {date}",
@@ -3954,6 +3955,7 @@
         "email": "Mail",
         "workers": "Workers",
         "egress": "Bronadressen",
+        "referrals": "Verwijzingen",
         "audit": "Audit"
       },
       "signOut": "Uitloggen",
@@ -6320,7 +6322,7 @@
       },
       "reviews": {
         "heading": "Schone resultaten die wachten op een besluit",
-        "help": "Bij een schoon resultaat houden we de clean fee van het pakket van de test en schrijven we de rest terug. Een credit boven €250 wordt pas toegepast als iemand hier het goedkeurt.",
+        "help": "Bij een schoon resultaat houden we de clean fee van het pakket van de test en schrijven we de rest terug. Een credit boven €300 wordt pas toegepast als iemand hier het goedkeurt.",
         "more": {
           "unused": "Een goedgekeurd tegoed wordt ongebruikt tegoed van de opwaarderingen die de test betaalden. Wil de klant het terug op de kaart, doe dan een gewone terugbetaling van zo'n opwaardering in de lijst hieronder ({action}), tot het bedrag dat daar als ongebruikt staat.",
           "approver": "Een tegoed boven {threshold} goedkeuren wacht op een tweede goedkeurder, net als elke geldactie van die grootte."

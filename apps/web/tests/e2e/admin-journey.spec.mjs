@@ -11,7 +11,7 @@
 // Mail is read from the fake Resend server, payments go through the fake Stripe
 // server, and the scanner is played by this test through the real worker API, with
 // the token staff were shown once. The customer acts through the portal's own pages
-// and forms. The one thing arranged in the database is the clean result above €250
+// and forms. The one thing arranged in the database is the clean result above €300
 // that waits for a decision (the money area's fixture).
 //
 // The steps run in one serial chain: a failure shows exactly where the journey breaks
@@ -427,7 +427,7 @@ test.describe("staff journey", () => {
     expect(appErrors(errors)).toEqual([]);
   });
 
-  test("5. payments: the top-up is listed, part of it goes back to the card, a correction with a reason is applied, the books add up, and a clean result above €250 is approved by a second admin", async ({ page, context, browser }) => {
+  test("5. payments: the top-up is listed, part of it goes back to the card, a correction with a reason is applied, the books add up, and a clean result above €300 is approved by a second admin", async ({ page, context, browser }) => {
     await asStaff(context);
     const errors = trackPageErrors(page);
     const filtered = `/admin/payments?q=${encodeURIComponent(customer.email)}`;
@@ -473,22 +473,22 @@ test.describe("staff journey", () => {
     await expect(page.getByRole("region", { name: "Books check" })).toContainText("These wallets add up");
     await assertBooks(state.userId, "after the refund and the correction");
 
-    // A clean result whose credit is above €250 waits for a decision (arranged with the money area's fixture).
+    // A clean result whose credit is above €300 waits for a decision (arranged with the money area's fixture).
     const waitingCredit = await cleanCreditAwaitingReview({ userId: state.userId, domain: state.domain });
-    expect(waitingCredit.creditCents).toBe(80_000);
+    expect(waitingCredit.creditCents).toBe(72_500);
     await page.goto(filtered);
     const reviews = page.getByRole("region", { name: "Clean results waiting for a decision" });
     const review = reviews.getByRole("listitem").filter({ hasText: customer.email });
-    await expect(review).toContainText(`€800.00 credit for ${customer.host}`);
+    await expect(review).toContainText(`€725.00 credit for ${customer.host}`);
     await expect(review).toContainText("charged €1,000.00");
     expect((await walletOf()).balanceCents, "nothing is credited before the decision").toBe(19_500);
     await review.getByRole("button", { name: "Approve credit" }).click(SUBMIT);
-    // €800 is above €100: the staff member of the story asks, and a second person with the Admin role approves (S3d).
+    // €725 is above €100: the staff member of the story asks, and a second person with the Admin role approves (S3d).
     await expect(page).toHaveURL(/\/admin\/payments\?ok=approval-requested$/);
     await expect(page.locator('[data-notice="ok"] p')).toHaveText("Waiting for a second approver.");
     expect((await walletOf()).balanceCents, "nothing is credited before the second approver").toBe(19_500);
     const approval = await prisma.moneyApproval.findFirstOrThrow({ where: { refundId: waitingCredit.refund.id, status: "pending" } });
-    expect([approval.kind, approval.amountCents, approval.requestedBy]).toEqual(["clean_credit", 80_000, staff.actor]);
+    expect([approval.kind, approval.amountCents, approval.requestedBy]).toEqual(["clean_credit", 72_500, staff.actor]);
     didAs("money.approval.request", `approval:${approval.id}`);
     await page.goto(filtered);
     const approvals = (on) => on.getByRole("region", { name: "Money actions waiting for a second approver" }).getByRole("listitem").filter({ hasText: customer.email });
@@ -513,7 +513,7 @@ test.describe("staff journey", () => {
       staff.actor,
       `admin:${TEST.adminEmail}`,
     ]);
-    expect((await walletOf()).balanceCents).toBe(19_500 + 80_000);
+    expect((await walletOf()).balanceCents).toBe(19_500 + 72_500);
     expect(await prisma.notification.count({ where: { userId: state.userId, title: "Clean result credit added" } })).toBe(1);
     await page.goto(filtered);
     await expect(page.getByRole("region", { name: "Clean results waiting for a decision" }).getByRole("listitem").filter({ hasText: customer.email })).toHaveCount(0);

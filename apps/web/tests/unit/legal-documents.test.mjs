@@ -14,6 +14,8 @@ import { disclaimerEn } from "../../src/lib/legal/disclaimer.en.ts";
 import { disclaimerNl } from "../../src/lib/legal/disclaimer.nl.ts";
 import { privacyEn } from "../../src/lib/legal/privacy.en.ts";
 import { privacyNl } from "../../src/lib/legal/privacy.nl.ts";
+import { referralTermsEn } from "../../src/lib/legal/referral-terms.en.ts";
+import { referralTermsNl } from "../../src/lib/legal/referral-terms.nl.ts";
 import { termsEn } from "../../src/lib/legal/terms.en.ts";
 import { termsNl } from "../../src/lib/legal/terms.nl.ts";
 import { testingAuthorisationEn } from "../../src/lib/legal/testing-authorisation.en.ts";
@@ -28,6 +30,7 @@ const DOCUMENTS = {
   privacy: [privacyNl, privacyEn],
   cookies: [cookiesNl, cookiesEn],
   disclaimer: [disclaimerNl, disclaimerEn],
+  "referral-terms": [referralTermsNl, referralTermsEn],
 };
 
 /** What kind of clause this is, and how many list items or table cells it has. */
@@ -119,4 +122,69 @@ test("the agreement has a version and a day it took effect", () => {
   assert.match(AGREEMENT_VERSION, /^\d+\.\d+$/);
   assert.match(AGREEMENT_EFFECTIVE, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(!Number.isNaN(new Date(`${AGREEMENT_EFFECTIVE}T12:00:00Z`).getTime()));
+});
+
+// The referral programme: 20% of net received revenue, 20% of the clean fee on a clean run, new
+// customers only within 12 months from the first paid test, and a monthly payout from €50.
+test("the referral terms state the fee rule, the window, the exclusions and the payout", () => {
+  const flat = (text) => [...strings(text)].map(([, value]) => value).join(" ");
+  const en = flat(referralTermsEn);
+  const nl = flat(referralTermsNl);
+  for (const pattern of [
+    /20% of the net received revenue/,
+    /excluding VAT/,
+    /clean fee we keep of that test's package/,
+    /20% of the clean fee/,
+    /clean fee/,
+    /12 calendar months from the first paid test/,
+    /Only new customers count/,
+    /self-referral/,
+    /hackmywebsite\.ai\/r\/<code>/,
+    /hmw_ref/,
+    /90 days/,
+    /once a month/,
+    /at least €50/,
+    /manually/,
+    /never attributed to that referrer/,
+    /employee, agent or partner/,
+    /No fee is due on a test that costs nothing/,
+  ]) {
+    assert.match(en, pattern, `referral terms (en) lacks ${pattern}`);
+  }
+  for (const pattern of [
+    /20% van de netto ontvangen omzet/,
+    /exclusief btw/,
+    /20% van de clean fee/,
+    /12 kalendermaanden vanaf de eerste betaalde test/,
+    /Alleen nieuwe klanten tellen/,
+    /zelfverwijzing/,
+    /hackmywebsite\.ai\/r\/<code>/,
+    /hmw_ref/,
+    /90 dagen/,
+    /één keer per maand/,
+    /minstens €50/,
+    /handmatig/,
+    /nooit aan die verwijzer toegerekend/,
+    /geen werknemer, agent of partner/,
+    /Geen vergoeding is verschuldigd over een test die niets kost/,
+  ]) {
+    assert.match(nl, pattern, `verwijzingsvoorwaarden (nl) lacks ${pattern}`);
+  }
+});
+
+test("the cookie statement names hmw_ref and the privacy statement the referral programme", () => {
+  const flat = (text) => [...strings(text)].map(([, value]) => value).join(" ");
+  for (const [name, text] of [["cookies en", cookiesEn], ["cookies nl", cookiesNl]]) {
+    const body = flat(text);
+    assert.match(body, /hmw_ref/, `${name}: the cookie`);
+    assert.match(body, /hackmywebsite\.ai\/r\/\.\.\./, `${name}: where the cookie is set`);
+    assert.match(body, /90 (days|dagen)/, `${name}: how long the cookie lasts`);
+    assert.match(body, /new account|nieuw account/, `${name}: what the cookie is for`);
+  }
+  for (const [name, text] of [["privacy en", privacyEn], ["privacy nl", privacyNl]]) {
+    const body = flat(text);
+    assert.match(body, /referrer|verwijzer/, `${name}: the referrer`);
+    assert.match(body, /payout|uitbetalingsgegevens/, `${name}: payout records`);
+    assert.match(body, /name and email address|naam en e-mailadres/, `${name}: the referrer's name and email`);
+  }
 });

@@ -94,6 +94,12 @@ export const privacyEn: LegalText = {
                 "The counts and the origin of an account: legitimate interest, knowing which advertisements and sites bring customers. Google Analytics: your consent, which you can withdraw at any time",
                 "The counts hold no personal data and are kept. The origin of an account: as long as the account exists. Google Analytics: 14 months at most.",
               ],
+              [
+                "The referral programme",
+                "Of a referrer: name and email address, the referral links, the clicks on them (moment and type of browser, and a keyed hash of the IP address), the accounts and tests attributed, the fee due and the payout records (amount, date, method and reference). Of a customer who came in through a referral link: the referrer through which the account came, and the moments of the first paid test.",
+                "Performance of the agreement with the referrer; for the attribution of a new account, the legitimate interest of rewarding the referrer who brought the customer",
+                "For the duration of the referral programme and as long as needed for the payout and accounting records.",
+              ],
             ],
           },
         },

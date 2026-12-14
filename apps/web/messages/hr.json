@@ -89,6 +89,7 @@
       "terms": "Uvjeti",
       "privacy": "Privatnost",
       "cookies": "Kolačići",
+      "referral": "Referral terms",
       "all": "Svi pravni dokumenti"
     },
     "cookieChoice": "Postavke kolačića"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Što ako se ništa ne pronađe?",
-        "a": "Rezultat se smatra čistim kada je pokrivenost bila potpuna, ništa nije potvrđeno na srednjoj ili višoj razini i ništa se ne sumnja na visokoj ili kritičnoj razini. Tada plaćate samo fiksni iznos po paketu (od €50): ostatak cijene odmah se vraća na vaš saldo ili nakon provjere našeg tima ako je riječ o više od €250."
+        "a": "Rezultat se smatra čistim kada je pokrivenost bila potpuna, ništa nije potvrđeno na srednjoj ili višoj razini i ništa se ne sumnja na visokoj ili kritičnoj razini. Tada plaćate samo fiksni iznos po paketu (od €50): ostatak cijene odmah se vraća na vaš saldo ili nakon provjere našeg tima ako je riječ o više od €300."
       },
       "fails": {
         "q": "Što ako test ne uspije?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Kredit za čisti rezultat se provjerava",
-      "body": "Test za {host} završio je čistim rezultatom. Kredit od {credit} veći je od 250 €, pa ga naš tim provjerava prije nego što se doda. Kada se odluči, dobit ćete poruku i ne morate ništa poduzimati."
+      "body": "Test za {host} završio je čistim rezultatom. Kredit od {credit} veći je od 300 €, pa ga naš tim provjerava prije nego što se doda. Kada se odluči, dobit ćete poruku i ne morate ništa poduzimati."
     },
     "walletCreditKept": {
       "title": "Oslobođeni kredit vrijedi do {date}",

@@ -89,6 +89,7 @@
       "terms": "Condizioni",
       "privacy": "Privacy",
       "cookies": "Cookie",
+      "referral": "Referral terms",
       "all": "Tutti i documenti legali"
     },
     "cookieChoice": "Impostazioni dei cookie"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "E se non viene trovato nulla?",
-        "a": "Un risultato è pulito quando la copertura è stata completa, nulla è stato confermato a livello medio o superiore e nulla è sospetto a livello alto o critico. In quel caso paghi solo un importo fisso per pacchetto (da €50): il resto del prezzo viene riaccreditato subito sul tuo saldo, oppure dopo un controllo del nostro team se supera €250."
+        "a": "Un risultato è pulito quando la copertura è stata completa, nulla è stato confermato a livello medio o superiore e nulla è sospetto a livello alto o critico. In quel caso paghi solo un importo fisso per pacchetto (da €50): il resto del prezzo viene riaccreditato subito sul tuo saldo, oppure dopo un controllo del nostro team se supera €300."
       },
       "fails": {
         "q": "E se il test fallisce?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Credito da risultato pulito in verifica",
-      "body": "La valutazione di {host} ha dato un risultato pulito. Il credito di {credit} supera i 250 €, quindi il nostro team lo controlla prima di aggiungerlo. Riceverai un messaggio quando sarà deciso, e non devi fare nulla."
+      "body": "La valutazione di {host} ha dato un risultato pulito. Il credito di {credit} supera i 300 €, quindi il nostro team lo controlla prima di aggiungerlo. Riceverai un messaggio quando sarà deciso, e non devi fare nulla."
     },
     "walletCreditKept": {
       "title": "Il credito liberato resta valido fino al {date}",

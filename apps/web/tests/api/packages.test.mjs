@@ -399,7 +399,7 @@ test("a clean Quick scan keeps €50: the rest of the price comes back to the ba
   const customer = await claimed("pkg-charge-clean");
   const done = await worker.complete(customer.runId, { status: "COMPLETE", internalCostCents: 240, coverage: { complete: true }, findings: [] });
   assert.deepEqual([done.body.status, done.body.chargedCents], ["COMPLETE", 5_000]);
-  // The credit of €199.00 is not above €250, so it is added at once.
+  // The credit of €199.00 is not above €300, so it is added at once.
   assert.deepEqual(kinds(await ledgerOfRun(customer.runId)), [["HOLD", -24_900], ["RELEASE", 24_900], ["CHARGE", -24_900], ["CLEAN_CREDIT", 19_900]]);
   assert.equal((await walletOf(customer.user.id)).balanceCents, 19_900);
   const page = textOf(await (await customer.client.get(`/assessments/${customer.runId}`)).text());

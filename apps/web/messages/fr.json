@@ -89,6 +89,7 @@
       "terms": "Conditions",
       "privacy": "Confidentialité",
       "cookies": "Cookies",
+      "referral": "Referral terms",
       "all": "Tous les documents juridiques"
     },
     "cookieChoice": "Paramètres des cookies"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Et si rien n’est trouvé ?",
-        "a": "Un résultat est considéré comme sans problème quand la couverture est complète, que rien n’est confirmé au niveau moyen ou plus et que rien n’est soupçonné au niveau élevé ou critique. Vous payez alors seulement un montant fixe par formule (à partir de 50 €) : le reste du prix est recrédité sur votre solde immédiatement, ou après une vérification par notre équipe s’il dépasse 250 €."
+        "a": "Un résultat est considéré comme sans problème quand la couverture est complète, que rien n’est confirmé au niveau moyen ou plus et que rien n’est soupçonné au niveau élevé ou critique. Vous payez alors seulement un montant fixe par formule (à partir de 50 €) : le reste du prix est recrédité sur votre solde immédiatement, ou après une vérification par notre équipe s’il dépasse 300 €."
       },
       "fails": {
         "q": "Et si le test échoue ?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Crédit de résultat sans problème en cours de vérification",
-      "body": "L’évaluation de {host} s’est terminée par un résultat sans problème. Le crédit de {credit} est supérieur à 250 €, notre équipe le vérifie donc avant de l’ajouter. Vous recevrez un message dès que la décision sera prise, et vous n’avez rien à faire."
+      "body": "L’évaluation de {host} s’est terminée par un résultat sans problème. Le crédit de {credit} est supérieur à 300 €, notre équipe le vérifie donc avant de l’ajouter. Vous recevrez un message dès que la décision sera prise, et vous n’avez rien à faire."
     },
     "walletCreditKept": {
       "title": "Le crédit libéré reste valable jusqu’au {date}",

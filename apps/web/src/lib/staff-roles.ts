@@ -148,6 +148,16 @@ export const STAFF_ACTIONS = {
 
   // Staff accounts.
   "staff.2fa.reset": "ADMIN",
+
+  // Referrals (docs/REFERRAL-PLAN.md, src/app/admin/referrals): adding a partner, creating and
+  // deactivating a link, mailing the partner, marking a payout paid and voiding a fee. Ops runs
+  // them like the other operational and money actions; no referral action is a read.
+  "referral.add": "OPS",
+  "referral.link": "OPS",
+  "referral.link_off": "OPS",
+  "referral.payout": "OPS",
+  "referral.fee_void": "OPS",
+  "referral.mail": "OPS",
 } as const satisfies Record<string, StaffRole>;
 
 export type StaffAction = keyof typeof STAFF_ACTIONS;
@@ -216,6 +226,12 @@ export const STAFF_ACTION_LABELS: Record<StaffAction, string> = {
   "account.delete.override": "Overriding the refund rule of a deletion",
   "account.delete.cancel": "Cancelling a deletion",
   "staff.2fa.reset": "Resetting the second factor of another staff member",
+  "referral.add": "Adding a referral partner",
+  "referral.link": "Creating a referral link",
+  "referral.link_off": "Deactivating a referral link",
+  "referral.payout": "Marking a referral payout paid",
+  "referral.fee_void": "Voiding a referral fee",
+  "referral.mail": "Mailing a referral partner",
 };
 
 // ---------------------------------------------------------------- the second approver

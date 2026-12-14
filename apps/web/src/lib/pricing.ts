@@ -15,29 +15,40 @@ export const MAX_TOPUP_CENTS = 10_000_000;
 export const TOPUP_PRESETS = [5_000, 20_000, 50_000, 100_000, 250_000];
 /**
  * What we keep of a clean result, per package (2026-12-10: one fee per package, not one for
- * every test). The owner's rule: the fee covers the run's whole internal budget (the price of
- * packages.ts divided by MARKUP), because a clean run may spend its entire cap before the final
- * gate, rounded up to the next €50 and never below €50.
+ * every test; 2026-12-14: raised to fund the 20% referral fee, decision A).
  *
- *   Quick scan  cap €19.92  -> €50
- *   Pentest     cap €79.20  -> €100
- *   Deep        cap €199.20 -> €200
+ * The fee has to cover two things at once:
+ *  1. the run's whole internal budget (the price of packages.ts divided by MARKUP), because a
+ *     clean run may spend its entire cap before the final gate;
+ *  2. the referral fee of 20% of the clean fee we keep, and at least €20 left over after it.
+ *
+ * The owner's rule: a fee is a multiple of €5, never below the floor (€50 on Flash, €100 on
+ * Elite), and after the referral fee at least €20 of margin over the cap remains:
+ *
+ *   fee >= (cap + €20) / 0.80, rounded up to the next €5
+ *   margin after 20% referral = 0.80 x fee - cap
+ *
+ *   Package     cap      fee    after 20% referral   margin
+ *   Quick scan  €19.92   €50    €40.00              €20.08
+ *   Pentest     €79.20   €125   €100.00             €20.80
+ *   Deep        €199.20  €275   €220.00             €20.80
  */
 export type CleanFeeTier = "RECON" | "PENTEST" | "DEEP";
 
 /** The clean fee of a package on the Flash agents. */
-export const CLEAN_FEE_CENTS: Record<CleanFeeTier, number> = { RECON: 5_000, PENTEST: 10_000, DEEP: 20_000 };
+export const CLEAN_FEE_CENTS: Record<CleanFeeTier, number> = { RECON: 5_000, PENTEST: 12_500, DEEP: 27_500 };
 
 /**
  * Elite agents cost more, so a clean Elite run keeps a higher fee: at least €100, and the run's
- * own cap rounded up to the next €50. The cap follows the Elite price (the base price x 1.45:
- * lanes on Flash, the gate on Ultra) divided by the markup.
+ * own cap plus the €20 margin, divided by 0.80 and rounded up to the next €5. The cap follows the
+ * Elite price (the base price x 1.45: lanes on Flash, the gate on Ultra) divided by the markup.
  *
- *   Quick scan  cap €28.88  -> €100
- *   Pentest     cap €114.88 -> €150
- *   Deep        cap €288.88 -> €300
+ *   Package     cap       fee    after 20% referral   margin
+ *   Quick scan  €28.88    €100   €80.00              €51.12  (floor)
+ *   Pentest     €114.88   €170   €136.00             €21.12
+ *   Deep        €288.88   €390   €312.00             €23.12
  */
-export const ELITE_CLEAN_FEE_CENTS: Record<CleanFeeTier, number> = { RECON: 10_000, PENTEST: 15_000, DEEP: 30_000 };
+export const ELITE_CLEAN_FEE_CENTS: Record<CleanFeeTier, number> = { RECON: 10_000, PENTEST: 17_000, DEEP: 39_000 };
 
 /**
  * The clean fee of one run: its package (Run.tier) and model (Run.premium). A tier from before the
@@ -179,8 +190,8 @@ export type Settlement = {
  * before it started has no cost and pays nothing. FAILED and INCONCLUSIVE cost nothing, and so
  * does a run whose charge is waived (an abuse stop without valid authorization).
  * A clean COMPLETE result keeps min(charge, cleanFeeCents) and credits the rest: at once when
- * the credit is at most €250, after admin review above that. The fee is per package and model
- * (cleanFeeCents(): €50/€100/€200 on Flash, €100/€150/€300 on Elite), and the caller passes it in,
+ * the credit is at most €300, after admin review above that. The fee is per package and model
+ * (cleanFeeCents(): €50/€125/€275 on Flash, €100/€170/€390 on Elite), and the caller passes it in,
  * because a Run knows its tier and whether it used the Elite agents.
  *
  * `free` is a free retest of a Pentest or a Deep test that was queued before that offer ended (retests.ts):

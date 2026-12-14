@@ -8,6 +8,8 @@ import { disclaimerEn } from "./disclaimer.en";
 import { disclaimerNl } from "./disclaimer.nl";
 import { privacyEn } from "./privacy.en";
 import { privacyNl } from "./privacy.nl";
+import { referralTermsEn } from "./referral-terms.en";
+import { referralTermsNl } from "./referral-terms.nl";
 import { termsEn } from "./terms.en";
 import { termsNl } from "./terms.nl";
 import { testingAuthorisationEn } from "./testing-authorisation.en";
@@ -20,10 +22,10 @@ import { AGREEMENT_EFFECTIVE, AGREEMENT_VERSION } from "./version";
 // English text, with a note that says so.
 //
 // The first four are the agreement a customer accepts with every order, by the statement of
-// src/lib/authorization.ts, and share one version (version.ts). The other three inform and bind nobody to
+// src/lib/authorization.ts, and share one version (version.ts). The other four inform and bind nobody to
 // anything, so each carries a version of its own.
 
-export type LegalSlug = "terms" | "testing-authorisation" | "acceptable-use" | "data-processing" | "privacy" | "cookies" | "disclaimer";
+export type LegalSlug = "terms" | "testing-authorisation" | "acceptable-use" | "data-processing" | "privacy" | "cookies" | "disclaimer" | "referral-terms";
 
 export type LegalDoc = {
   slug: LegalSlug;
@@ -44,9 +46,10 @@ export const LEGAL_DOCS: LegalDoc[] = [
   { slug: "testing-authorisation", icon: "verified_user", ...agreement },
   { slug: "acceptable-use", icon: "rule", ...agreement },
   { slug: "data-processing", icon: "handshake", ...agreement },
-  { slug: "privacy", icon: "shield_person", version: "1.2", effective: "2026-12-14", agreement: false },
-  { slug: "cookies", icon: "cookie", version: "1.3", effective: "2026-12-14", agreement: false },
+  { slug: "privacy", icon: "shield_person", version: "1.3", effective: "2026-12-14", agreement: false },
+  { slug: "cookies", icon: "cookie", version: "1.4", effective: "2026-12-14", agreement: false },
   { slug: "disclaimer", icon: "info", version: "1.0", effective: "2026-12-10", agreement: false },
+  { slug: "referral-terms", icon: "sell", version: "1.0", effective: "2026-12-14", agreement: false },
 ];
 
 /** The documents a customer accepts with every order, in the order the statement names them. */
@@ -60,6 +63,7 @@ const TEXTS: Record<LegalSlug, Record<LegalLanguage, LegalText>> = {
   privacy: { nl: privacyNl, en: privacyEn },
   cookies: { nl: cookiesNl, en: cookiesEn },
   disclaimer: { nl: disclaimerNl, en: disclaimerEn },
+  "referral-terms": { nl: referralTermsNl, en: referralTermsEn },
 };
 
 /** The document of an address like /legal/<slug>, or undefined when there is none. */

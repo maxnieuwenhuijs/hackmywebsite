@@ -89,6 +89,7 @@
       "terms": "Noteikumi",
       "privacy": "Privātums",
       "cookies": "Sīkdatnes",
+      "referral": "Referral terms",
       "all": "Visi juridiskie dokumenti"
     },
     "cookieChoice": "Sīkdatņu iestatījumi"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Ko darīt, ja nekas netiek atrasts?",
-        "a": "Rezultāts skaitās tīrs, ja pārklājums bija pilnīgs, nekas netika apstiprināts vidējā vai augstākā līmenī un nekas nav aizdomās augstā vai kritiskā līmenī. Tad jūs maksājat tikai fiksētu summu atkarībā no paketes (no €50): pārējā cenas daļa uzreiz tiek atgriezta jūsu atlikumā vai pēc mūsu komandas pārbaudes, ja tā ir vairāk nekā €250."
+        "a": "Rezultāts skaitās tīrs, ja pārklājums bija pilnīgs, nekas netika apstiprināts vidējā vai augstākā līmenī un nekas nav aizdomās augstā vai kritiskā līmenī. Tad jūs maksājat tikai fiksētu summu atkarībā no paketes (no €50): pārējā cenas daļa uzreiz tiek atgriezta jūsu atlikumā vai pēc mūsu komandas pārbaudes, ja tā ir vairāk nekā €300."
       },
       "fails": {
         "q": "Ko darīt, ja tests neizdodas?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Kredīts par tīru rezultātu tiek pārbaudīts",
-      "body": "Domēna {host} testa rezultāts ir tīrs. Kredīts {credit} pārsniedz 250 €, tāpēc pirms pievienošanas to pārbauda mūsu komanda. Kad būs pieņemts lēmums, jūs saņemsiet ziņu, un jums nekas nav jādara."
+      "body": "Domēna {host} testa rezultāts ir tīrs. Kredīts {credit} pārsniedz 300 €, tāpēc pirms pievienošanas to pārbauda mūsu komanda. Kad būs pieņemts lēmums, jūs saņemsiet ziņu, un jums nekas nav jādara."
     },
     "walletCreditKept": {
       "title": "Atbrīvotais kredīts ir derīgs līdz {date}",

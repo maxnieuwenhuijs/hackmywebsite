@@ -89,6 +89,7 @@
       "terms": "Sąlygos",
       "privacy": "Privatumas",
       "cookies": "Slapukai",
+      "referral": "Referral terms",
       "all": "Visi teisiniai dokumentai"
     },
     "cookieChoice": "Slapukų nustatymai"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "O jei nieko nerandama?",
-        "a": "Rezultatas laikomas švariu, kai apimtis buvo pilna, nepatvirtinta nieko vidutinio ar aukštesnio lygio ir neįtariama nieko aukšto ar kritinio lygio. Tada mokate tik fiksuotą paketo sumą (nuo 50 €): likusi kainos dalis iš karto grąžinama į jūsų balansą arba, jei ji didesnė nei 250 €, po mūsų komandos patikros."
+        "a": "Rezultatas laikomas švariu, kai apimtis buvo pilna, nepatvirtinta nieko vidutinio ar aukštesnio lygio ir neįtariama nieko aukšto ar kritinio lygio. Tada mokate tik fiksuotą paketo sumą (nuo 50 €): likusi kainos dalis iš karto grąžinama į jūsų balansą arba, jei ji didesnė nei 300 €, po mūsų komandos patikros."
       },
       "fails": {
         "q": "O jei testas nepavyksta?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Kreditas už švarų rezultatą tikrinamas",
-      "body": "Domeno {host} testo rezultatas švarus. Jūsų {credit} kreditas yra didesnis nei 250 €, todėl prieš pridedant jį tikrina mūsų komanda. Kai bus nuspręsta, gausite žinutę, o jums nieko daryti nereikia."
+      "body": "Domeno {host} testo rezultatas švarus. Jūsų {credit} kreditas yra didesnis nei 300 €, todėl prieš pridedant jį tikrina mūsų komanda. Kai bus nuspręsta, gausite žinutę, o jums nieko daryti nereikia."
     },
     "walletCreditKept": {
       "title": "Atlaisvintas kreditas galioja iki {date}",

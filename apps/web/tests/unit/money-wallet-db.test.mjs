@@ -523,7 +523,7 @@ test("a clean result: we keep €50 and the rest of the price comes back at once
     ["CLEAN_CREDIT", 19_900],
   ]);
   assert.equal(state.lots[0].remainingCents, 19_900);
-  assert.equal(state.refunds.length, 0, "nothing waits for review: €199.00 is not above €250");
+  assert.equal(state.refunds.length, 0, "nothing waits for review: €199.00 is not above €300");
 
   await settle(run, { status: "COMPLETE", internalCostCents: 240, clean: true });
   const told = noticesFor(user.id, "clean_credit");
@@ -569,7 +569,7 @@ test("staff cannot decide a clean credit on their own account, by id or by addre
   assert.equal(decided.refund.status, "approved");
 });
 
-test("a clean credit above €250 waits for review: approve adds it, and only once", async () => {
+test("a clean credit above €300 waits for review: approve adds it, and only once", async () => {
   const { user, domain } = await customer({ balanceCents: 100_000 });
   const run = await hold(user, domain, 100_000);
   const result = await settle(run, { status: "COMPLETE", internalCostCents: 8000, clean: true });
@@ -589,7 +589,7 @@ test("a clean credit above €250 waits for review: approve adds it, and only on
   await settle(run, { status: "COMPLETE", internalCostCents: 8000, clean: true });
   const waiting = noticesFor(user.id, "clean_credit_review");
   assert.deepEqual(waiting.map((notice) => [notice.title, notice.email]), [["Clean result credit is being checked", true]], "told once that it waits");
-  assert.ok(waiting[0].body.includes("The credit of €950.00 is above €250, so our team checks it before it is added."), waiting[0].body);
+  assert.ok(waiting[0].body.includes("The credit of €950.00 is above €300, so our team checks it before it is added."), waiting[0].body);
   assert.deepEqual(noticesFor(user.id, "clean_credit"), [], "nothing is called credited before it is");
 
   const decided = await wallet.decideCleanCredit({ refundId: review.id, approve: true, actor: "admin:test@e2e.test", note: "coverage checked" });

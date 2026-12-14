@@ -89,6 +89,7 @@
       "terms": "Koşullar",
       "privacy": "Gizlilik",
       "cookies": "Çerezler",
+      "referral": "Referral terms",
       "all": "Tüm yasal belgeler"
     },
     "cookieChoice": "Çerez ayarları"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Hiçbir şey bulunmazsa ne olur?",
-        "a": "Kapsam tamamsa, orta veya daha yüksek seviyede hiçbir şey doğrulanmadıysa ve yüksek veya kritik seviyede hiçbir şeyden şüphelenilmiyorsa sonuç temiz sayılır. Bu durumda yalnızca pakete göre sabit bir tutar ödersiniz (€50'den başlar): fiyatın geri kalanı hemen bakiyenize iade edilir, €250'den fazlaysa ekibimizin kontrolünden sonra."
+        "a": "Kapsam tamamsa, orta veya daha yüksek seviyede hiçbir şey doğrulanmadıysa ve yüksek veya kritik seviyede hiçbir şeyden şüphelenilmiyorsa sonuç temiz sayılır. Bu durumda yalnızca pakete göre sabit bir tutar ödersiniz (€50'den başlar): fiyatın geri kalanı hemen bakiyenize iade edilir, €300'den fazlaysa ekibimizin kontrolünden sonra."
       },
       "fails": {
         "q": "Test başarısız olursa ne olur?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Temiz sonuç kredisi kontrol ediliyor",
-      "body": "{host} testi temiz sonuçlandı. {credit} tutarındaki kredi €250 sınırının üzerinde olduğu için eklenmeden önce ekibimiz tarafından kontrol ediliyor. Karar verildiğinde size bir mesaj gelir ve sizin bir şey yapmanız gerekmez."
+      "body": "{host} testi temiz sonuçlandı. {credit} tutarındaki kredi €300 sınırının üzerinde olduğu için eklenmeden önce ekibimiz tarafından kontrol ediliyor. Karar verildiğinde size bir mesaj gelir ve sizin bir şey yapmanız gerekmez."
     },
     "walletCreditKept": {
       "title": "Serbest kalan kredi {date} tarihine kadar geçerli",

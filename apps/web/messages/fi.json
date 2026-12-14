@@ -89,6 +89,7 @@
       "terms": "Ehdot",
       "privacy": "Tietosuoja",
       "cookies": "Evästeet",
+      "referral": "Referral terms",
       "all": "Kaikki oikeudelliset asiakirjat"
     },
     "cookieChoice": "Evästeasetukset"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Entä jos mitään ei löydy?",
-        "a": "Tulos katsotaan puhtaaksi, kun kattavuus oli täydellinen, mitään keskitason tai sitä vakavampaa ei vahvistettu eikä mitään korkean tai kriittisen tason epäillä. Silloin maksat vain pakettikohtaisen kiinteän summan (alkaen 50 €): loput hinnasta hyvitetään saldoosi heti, tai tiimimme tarkistuksen jälkeen, jos summa ylittää 250 €."
+        "a": "Tulos katsotaan puhtaaksi, kun kattavuus oli täydellinen, mitään keskitason tai sitä vakavampaa ei vahvistettu eikä mitään korkean tai kriittisen tason epäillä. Silloin maksat vain pakettikohtaisen kiinteän summan (alkaen 50 €): loput hinnasta hyvitetään saldoosi heti, tai tiimimme tarkistuksen jälkeen, jos summa ylittää 300 €."
       },
       "fails": {
         "q": "Entä jos ajo epäonnistuu?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Puhtaan tuloksen hyvitystä tarkistetaan",
-      "body": "Kohteen {host} arvioinnin tulos oli puhdas. Hyvitys ({credit}) on yli 250 €, joten tiimimme tarkistaa sen, ennen kuin se lisätään. Saat viestin, kun asia on päätetty, eikä sinun tarvitse tehdä mitään."
+      "body": "Kohteen {host} arvioinnin tulos oli puhdas. Hyvitys ({credit}) on yli 300 €, joten tiimimme tarkistaa sen, ennen kuin se lisätään. Saat viestin, kun asia on päätetty, eikä sinun tarvitse tehdä mitään."
     },
     "walletCreditKept": {
       "title": "Vapautettu saldo on voimassa {date} asti",

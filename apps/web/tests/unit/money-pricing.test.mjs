@@ -225,20 +225,20 @@ test("an Elite clean result keeps the Elite fee of its package", () => {
   });
   const pentest = computeSettlement({ status: "COMPLETE", budgetCents: 143_600, internalCostCents: 240, clean: true, cleanFeeCents: ELITE_CLEAN_FEE_CENTS.PENTEST });
   assert.equal(pentest.keepCents, ELITE_CLEAN_FEE_CENTS.PENTEST);
-  assert.equal(pentest.reviewCreditCents, 128_600);
+  assert.equal(pentest.reviewCreditCents, 126_600);
 });
 
 test("the clean fee is per package and per model", () => {
-  // Flash agents: Quick scan €50, Pentest €100, Deep €200.
+  // Flash agents: Quick scan €50, Pentest €125, Deep €275 (2026-12-14: raised to fund the 20% referral fee).
   assert.equal(cleanFeeCents("RECON"), 5_000);
-  assert.equal(cleanFeeCents("PENTEST"), 10_000);
-  assert.equal(cleanFeeCents("DEEP"), 20_000);
-  // Elite agents: €100, €150, €300.
+  assert.equal(cleanFeeCents("PENTEST"), 12_500);
+  assert.equal(cleanFeeCents("DEEP"), 27_500);
+  // Elite agents: €100, €170, €390.
   assert.equal(cleanFeeCents("RECON", true), 10_000);
-  assert.equal(cleanFeeCents("PENTEST", true), 15_000);
-  assert.equal(cleanFeeCents("DEEP", true), 30_000);
-  assert.deepEqual(CLEAN_FEE_CENTS, { RECON: 5_000, PENTEST: 10_000, DEEP: 20_000 });
-  assert.deepEqual(ELITE_CLEAN_FEE_CENTS, { RECON: 10_000, PENTEST: 15_000, DEEP: 30_000 });
+  assert.equal(cleanFeeCents("PENTEST", true), 17_000);
+  assert.equal(cleanFeeCents("DEEP", true), 39_000);
+  assert.deepEqual(CLEAN_FEE_CENTS, { RECON: 5_000, PENTEST: 12_500, DEEP: 27_500 });
+  assert.deepEqual(ELITE_CLEAN_FEE_CENTS, { RECON: 10_000, PENTEST: 17_000, DEEP: 39_000 });
   // A tier from before the packages, or one we do not know, gets the Quick-scan fee.
   for (const tier of ["LEGACY", null, undefined, ""]) {
     assert.equal(cleanFeeCents(tier), 5_000, `Flash ${String(tier)}`);
@@ -253,10 +253,11 @@ test("every clean fee covers the internal budget of its own package, on Flash an
   for (const entry of PACKAGES) {
     for (const premium of [false, true]) {
       const cap = internalCapCents(priceForTier(entry.tier, premium));
-      assert.ok(
-        cleanFeeCents(entry.tier, premium) >= cap,
-        `${entry.tier} ${premium ? "Elite" : "Flash"}: the fee ${cleanFeeCents(entry.tier, premium)} must cover the cap ${cap}`,
-      );
+      const fee = cleanFeeCents(entry.tier, premium);
+      assert.ok(fee >= cap, `${entry.tier} ${premium ? "Elite" : "Flash"}: the fee ${fee} must cover the cap ${cap}`);
+      // Decision A (2026-12-14): after the 20% referral fee at least €20 of margin over the cap stays.
+      const margin = (fee * 80) / 100 - cap;
+      assert.ok(margin >= 2_000, `${entry.tier} ${premium ? "Elite" : "Flash"}: margin ${margin} after the 20% referral fee is below €20`);
     }
   }
 });
@@ -271,7 +272,7 @@ test("a clean Pentest and a clean Deep test keep their package's fee and the res
       review: pentest.reviewCreditCents,
       net: pentest.netChargeCents,
     },
-    { gross: 99_000, keep: 10_000, credit: 0, review: 89_000, net: 99_000 },
+    { gross: 99_000, keep: 12_500, credit: 0, review: 86_500, net: 99_000 },
   );
   const deep = computeSettlement({ status: "COMPLETE", budgetCents: 249_000, internalCostCents: 19_920, clean: true, cleanFeeCents: cleanFeeCents("DEEP") });
   assert.deepEqual(
@@ -282,7 +283,7 @@ test("a clean Pentest and a clean Deep test keep their package's fee and the res
       review: deep.reviewCreditCents,
       net: deep.netChargeCents,
     },
-    { gross: 249_000, keep: 20_000, credit: 0, review: 229_000, net: 249_000 },
+    { gross: 249_000, keep: 27_500, credit: 0, review: 221_500, net: 249_000 },
   );
 });
 

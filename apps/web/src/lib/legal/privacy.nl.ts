@@ -99,6 +99,12 @@ export const privacyNl: LegalText = {
                 "De tellingen en de herkomst van een account: gerechtvaardigd belang, weten welke advertenties en sites klanten opleveren. Google Analytics: je toestemming, die je altijd kunt intrekken",
                 "De tellingen bevatten geen persoonsgegevens en blijven bewaard. De herkomst van een account: zolang het account bestaat. Google Analytics: maximaal 14 maanden.",
               ],
+              [
+                "Het verwijzingsprogramma",
+                "Van een verwijzer: naam en e-mailadres, de verwijzingslinks, de kliks daarop (moment en soort browser, en een gehashte sleutel van het IP-adres), de toegerekende accounts en tests, de verschuldigde vergoeding en de uitbetalingsgegevens (bedrag, datum, methode en referentie). Van een klant die via een verwijzingslink kwam: de verwijzer via wie het account kwam, en de momenten van de eerste betaalde test.",
+                "Uitvoering van de overeenkomst met de verwijzer; voor het toerekenen van een nieuw account het gerechtvaardigd belang om de verwijzer te belonen die de klant bracht",
+                "Zolang het verwijzingsprogramma loopt en zo lang als nodig is voor de uitbetalings- en boekhoudgegevens.",
+              ],
             ],
           },
         },

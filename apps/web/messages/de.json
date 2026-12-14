@@ -89,6 +89,7 @@
       "terms": "AGB",
       "privacy": "Datenschutz",
       "cookies": "Cookies",
+      "referral": "Referral terms",
       "all": "Alle rechtlichen Dokumente"
     },
     "cookieChoice": "Cookie-Einstellungen"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Was, wenn nichts gefunden wird?",
-        "a": "Ein Ergebnis gilt als sauber, wenn die Abdeckung vollständig war, nichts ab mittlerer Stufe bestätigt wurde und nichts als hoch oder kritisch vermutet wird. Sie zahlen dann nur einen festen Betrag je Paket (ab €50): Der Rest des Preises wird Ihrem Guthaben sofort gutgeschrieben, oder nach einer Prüfung durch unser Team, wenn es mehr als €250 sind."
+        "a": "Ein Ergebnis gilt als sauber, wenn die Abdeckung vollständig war, nichts ab mittlerer Stufe bestätigt wurde und nichts als hoch oder kritisch vermutet wird. Sie zahlen dann nur einen festen Betrag je Paket (ab €50): Der Rest des Preises wird Ihrem Guthaben sofort gutgeschrieben, oder nach einer Prüfung durch unser Team, wenn es mehr als €300 sind."
       },
       "fails": {
         "q": "Was, wenn der Lauf fehlschlägt?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Gutschrift für sauberes Ergebnis wird geprüft",
-      "body": "Die Prüfung von {host} hatte ein sauberes Ergebnis. Die Gutschrift von {credit} liegt über 250 €, daher kontrolliert unser Team sie, bevor sie gebucht wird. Sie erhalten eine Nachricht, sobald entschieden ist, und müssen nichts tun."
+      "body": "Die Prüfung von {host} hatte ein sauberes Ergebnis. Die Gutschrift von {credit} liegt über 300 €, daher kontrolliert unser Team sie, bevor sie gebucht wird. Sie erhalten eine Nachricht, sobald entschieden ist, und müssen nichts tun."
     },
     "walletCreditKept": {
       "title": "Freigegebenes Guthaben bleibt bis {date} gültig",

@@ -44,14 +44,14 @@ test("the Elite switch changes the price cards, their Start buttons and the foot
   const elite = page.locator('[data-start-package="PENTEST-elite"]');
   await expect(plain).toBeVisible();
   await expect(elite).toBeHidden();
-  await expect(note.locator("span:visible")).toHaveText("* If we find nothing, you pay only: Quick scan €50 · Pentest €100 · Deep €200. The rest goes back to your balance.");
+  await expect(note.locator("span:visible")).toHaveText("* If we find nothing, you pay only: Quick scan €50 · Pentest €125 · Deep €275. The rest goes back to your balance.");
 
   await page.locator("#pricing-elite").check();
   await expect(plain).toBeHidden();
   await expect(elite).toBeVisible();
   await expect(elite).toHaveAttribute("href", "/start?package=pentest&premium=1");
   // The footnote names the amounts of the Elite agents, not those of the standard ones.
-  await expect(note.locator("span:visible")).toHaveText("* If we find nothing, you pay only: Quick scan €100 · Pentest €150 · Deep €300. The rest goes back to your balance.");
+  await expect(note.locator("span:visible")).toHaveText("* If we find nothing, you pay only: Quick scan €100 · Pentest €170 · Deep €390. The rest goes back to your balance.");
 
   await elite.click();
   await expect(page).toHaveURL(/\/login\?next=/);
@@ -130,7 +130,7 @@ test("the public pages load nothing from another site and break no rule of the p
   });
   for (const family of ["Inter", "Fraunces", "Material Symbols Outlined"]) expect(fonts).toContain(family);
 
-  for (const path of ["/", "/login", "/start?package=pentest", "/guides", "/sample-report", "/intel", "/pricing", "/abuse", "/legal/terms", "/legal/privacy", "/legal/cookies", "/ru", "/el", "/ar", "/ja", "/hi"]) {
+  for (const path of ["/", "/login", "/start?package=pentest", "/guides", "/sample-report", "/intel", "/pricing", "/abuse", "/legal/terms", "/legal/privacy", "/legal/cookies", "/legal/referral-terms", "/ru", "/el", "/ar", "/ja", "/hi"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     expect(await policy.found(), path).toEqual([]);

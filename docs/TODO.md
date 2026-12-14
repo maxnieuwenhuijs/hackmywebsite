@@ -370,13 +370,14 @@ The portal tests were written on 2026-12-02 and live in `apps/web/tests` (see it
 - [ ] API access for customers.
 - [ ] Multilingual report delivery.
 - [ ] More granular agent activity and proof preview.
-- [ ] Referral program (planned 2026-12-14, `docs/REFERRAL-PLAN.md`): in the admin a referrer is
-      added with a **name and e-mail** and gets **referral link(s)** to hand out; visits through a
-      link attribute the account, and each paid run of that account produces a fee line (20% of net
-      received revenue excl. VAT; clean runs: 20% of the clean fee; Deep clean exception or a raised
-      Deep clean fee). Admin overview per referrer (clicks, sign-ups, paid runs, net revenue, fee
-      due, payout status) with CSV export, payout mails, cookie statement and referral terms.
-      Open decisions: 12 months or first order only; Deep clean rule; payout minimum/cadence.
+- [x] Referral program (built 2026-12-14, `docs/REFERRAL-PLAN.md`): admin adds a referrer by
+      **name and e-mail** and generates **referral link(s)** (`/r/<code>`); a new account is attributed
+      from the link, and each paid run writes a fee line at 20% of net received revenue (clean runs:
+      20% of the clean fee kept; clean fees raised to EUR 50/125/275 and EUR 100/170/390). Admin
+      overview with clicks, sign-ups, paid runs, net revenue, fee due, payout status and CSV; link and
+      payout mails; referral terms, cookie statement and privacy updated. Follow-ups: automatic void
+      when a charge is refunded or a clean credit is declined; the referral terms need a lawyer's
+      review before launch.
 - [ ] Analytics dashboard for the customer.
 - [ ] Automated retest of fixed findings.
 - [ ] Customer data-leak check (C of `docs/INTEL-PLAN.md`): paid HIBP/vendor lookup of the customer's

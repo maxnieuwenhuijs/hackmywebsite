@@ -59,7 +59,7 @@ test("an empty wallet explains itself and promises only what is true", async () 
   // The clean-result rule as cleanFeeCents and computeSettlement apply it (src/lib/pricing.ts): the fee is per package.
   assert.match(
     page.text,
-    /When a run comes back clean, we keep the package's clean fee \(from €50\) and credit the rest back to your balance\. A credit above €250 is checked by our team before it is added\./,
+    /When a run comes back clean, we keep the package's clean fee \(from €50\) and credit the rest back to your balance\. A credit above €300 is checked by our team before it is added\./,
   );
   assert.match(
     page.text,

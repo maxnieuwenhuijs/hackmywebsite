@@ -89,6 +89,7 @@
       "terms": "Vilkår",
       "privacy": "Personvern",
       "cookies": "Informasjonskapsler",
+      "referral": "Referral terms",
       "all": "Alle juridiske dokumenter"
     },
     "cookieChoice": "Innstillinger for informasjonskapsler"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Hva om ingenting blir funnet?",
-        "a": "Et resultat regnes som rent når dekningen var fullstendig, ingenting ble bekreftet på middels eller høyere nivå og ingenting er mistenkt på høyt eller kritisk nivå. Da betaler du bare et fast beløp per pakke (fra €50): resten av prisen føres tilbake til saldoen din med en gang, eller etter en sjekk av teamet vårt når det er mer enn €250."
+        "a": "Et resultat regnes som rent når dekningen var fullstendig, ingenting ble bekreftet på middels eller høyere nivå og ingenting er mistenkt på høyt eller kritisk nivå. Da betaler du bare et fast beløp per pakke (fra €50): resten av prisen føres tilbake til saldoen din med en gang, eller etter en sjekk av teamet vårt når det er mer enn €300."
       },
       "fails": {
         "q": "Hva om kjøringen mislykkes?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Kreditt for rent resultat blir sjekket",
-      "body": "Vurderingen av {host} ga et rent resultat. Kreditten på {credit} er over 250 €, så teamet vårt sjekker den før den legges til. Du får en melding når det er avgjort, og du trenger ikke gjøre noe."
+      "body": "Vurderingen av {host} ga et rent resultat. Kreditten på {credit} er over 300 €, så teamet vårt sjekker den før den legges til. Du får en melding når det er avgjort, og du trenger ikke gjøre noe."
     },
     "walletCreditKept": {
       "title": "Frigitt kreditt gjelder til {date}",

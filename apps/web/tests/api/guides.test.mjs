@@ -154,7 +154,7 @@ test("the prices in a guide are the prices the portal sells", async () => {
   const text = textOf((await page("/guides/quick-scan-vs-pentest-vs-deep")).html);
   for (const price of ["€249", "€990", "from €2,490"]) assert.ok(text.includes(price), `${price} on the package guide`);
   // The guides quote the highest clean-result fee of the packages, the one of Deep (guideValues in src/lib/guide-content.ts).
-  assert.match(text, /at most €200\b/);
+  assert.match(text, /at most €275\b/);
   assert.doesNotMatch(text, /\$\d/, "no dollar amount");
 });
 
@@ -300,7 +300,7 @@ test("a Dutch guide shows no unfilled placeholder, no message key, no em dash, a
     assert.doesNotMatch(text, /\p{Extended_Pictographic}/u, `emoji on ${path}`);
   }
   const text = textOf((await page("/nl/guides/quick-scan-vs-pentest-vs-deep")).html);
-  for (const price of [/€\s249\b/, /€\s990\b/, /vanaf €\s2\.490\b/, /maximaal €\s200\b/]) assert.match(text, price, `${price} on the Dutch package guide`);
+  for (const price of [/€\s249\b/, /€\s990\b/, /vanaf €\s2\.490\b/, /maximaal €\s275\b/]) assert.match(text, price, `${price} on the Dutch package guide`);
   assert.doesNotMatch(text, /\$\d/, "no dollar amount");
 });
 

@@ -89,6 +89,7 @@
       "terms": "Villkor",
       "privacy": "Integritet",
       "cookies": "Kakor",
+      "referral": "Referral terms",
       "all": "Alla juridiska dokument"
     },
     "cookieChoice": "Kakinställningar"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Vad händer om inget hittas?",
-        "a": "Ett resultat räknas som rent när täckningen var fullständig, inget bekräftades på medel eller högre och inget misstänks på hög eller kritisk nivå. Då betalar du bara ett fast belopp per paket (från €50): resten av priset krediteras ditt saldo direkt, eller efter en kontroll av vårt team om det är mer än €250."
+        "a": "Ett resultat räknas som rent när täckningen var fullständig, inget bekräftades på medel eller högre och inget misstänks på hög eller kritisk nivå. Då betalar du bara ett fast belopp per paket (från €50): resten av priset krediteras ditt saldo direkt, eller efter en kontroll av vårt team om det är mer än €300."
       },
       "fails": {
         "q": "Vad händer om körningen misslyckas?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Kredit för rent resultat kontrolleras",
-      "body": "Testet av {host} gav ett rent resultat. Krediten på {credit} är över 250 €, så vårt team kontrollerar den innan den läggs till. Du får ett meddelande när beslutet är fattat, och du behöver inte göra något."
+      "body": "Testet av {host} gav ett rent resultat. Krediten på {credit} är över 300 €, så vårt team kontrollerar den innan den läggs till. Du får ett meddelande när beslutet är fattat, och du behöver inte göra något."
     },
     "walletCreditKept": {
       "title": "Frisläppt kredit gäller till {date}",

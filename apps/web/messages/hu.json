@@ -89,6 +89,7 @@
       "terms": "Feltételek",
       "privacy": "Adatvédelem",
       "cookies": "Sütik",
+      "referral": "Referral terms",
       "all": "Minden jogi dokumentum"
     },
     "cookieChoice": "Sütibeállítások"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Mi van, ha semmit sem találnak?",
-        "a": "Egy eredmény tisztának számít, ha a lefedettség teljes volt, semmi sem igazolódott közepes vagy magasabb súlyossággal, és nincs gyanított magas vagy kritikus probléma. Ilyenkor csak a csomaghoz tartozó fix összeget fizeti (€50-tól): az ár többi részét azonnal visszaírjuk az egyenlegére, €250 felett pedig csapatunk ellenőrzése után."
+        "a": "Egy eredmény tisztának számít, ha a lefedettség teljes volt, semmi sem igazolódott közepes vagy magasabb súlyossággal, és nincs gyanított magas vagy kritikus probléma. Ilyenkor csak a csomaghoz tartozó fix összeget fizeti (€50-tól): az ár többi részét azonnal visszaírjuk az egyenlegére, €300 felett pedig csapatunk ellenőrzése után."
       },
       "fails": {
         "q": "Mi van, ha a futtatás meghiúsul?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "A tiszta eredmény jóváírását ellenőrizzük",
-      "body": "A(z) {host} vizsgálata tiszta eredményt hozott. A jóváírás összege {credit}, ez több mint 250 EUR, ezért csapatunk ellenőrzi, mielőtt hozzáadja az egyenlegéhez. Üzenetet kap a döntésről, és semmit sem kell tennie."
+      "body": "A(z) {host} vizsgálata tiszta eredményt hozott. A jóváírás összege {credit}, ez több mint 300 EUR, ezért csapatunk ellenőrzi, mielőtt hozzáadja az egyenlegéhez. Üzenetet kap a döntésről, és semmit sem kell tennie."
     },
     "walletCreditKept": {
       "title": "A felszabadult egyenleg eddig érvényes: {date}",

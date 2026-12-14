@@ -413,8 +413,8 @@ export async function heldRun({ userId, domain, budgetCents = 5000, tier = "RECO
   return run;
 }
 
-/** The clean fee per package, for the fixture below. Mirrors CLEAN_FEE_CENTS in src/lib/pricing.ts. */
-const CLEAN_FEE = { RECON: 5_000, PENTEST: 10_000, DEEP: 20_000 };
+/** The clean fee per package, for the fixture below. Mirrors CLEAN_FEE_CENTS in src/lib/pricing.ts (2026-12-14). */
+const CLEAN_FEE = { RECON: 5_000, PENTEST: 12_500, DEEP: 27_500 };
 
 /**
  * The state settleRun() leaves behind for a clean COMPLETE run of package `tier` (Deep by

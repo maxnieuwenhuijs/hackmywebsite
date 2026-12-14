@@ -89,6 +89,7 @@
       "terms": "Regulamin",
       "privacy": "Prywatność",
       "cookies": "Cookies",
+      "referral": "Referral terms",
       "all": "Wszystkie dokumenty prawne"
     },
     "cookieChoice": "Ustawienia plików cookie"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Co, jeśli nic nie zostanie znalezione?",
-        "a": "Wynik uznajemy za czysty, gdy pokrycie było pełne, nic nie zostało potwierdzone na poziomie średnim lub wyższym i nic nie jest podejrzewane na poziomie wysokim lub krytycznym. Płacisz wtedy tylko stałą kwotę za dany pakiet (od €50): reszta ceny wraca na Twoje saldo od razu, a gdy przekracza €250, po sprawdzeniu przez nasz zespół."
+        "a": "Wynik uznajemy za czysty, gdy pokrycie było pełne, nic nie zostało potwierdzone na poziomie średnim lub wyższym i nic nie jest podejrzewane na poziomie wysokim lub krytycznym. Płacisz wtedy tylko stałą kwotę za dany pakiet (od €50): reszta ceny wraca na Twoje saldo od razu, a gdy przekracza €300, po sprawdzeniu przez nasz zespół."
       },
       "fails": {
         "q": "Co, jeśli test się nie powiedzie?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Zwrot za czysty wynik jest sprawdzany",
-      "body": "Test {host} zakończył się czystym wynikiem. Zwrot w kwocie {credit} przekracza 250 €, więc nasz zespół sprawdzi go przed dodaniem do salda. Otrzymasz wiadomość, gdy zapadnie decyzja, i nie musisz nic robić."
+      "body": "Test {host} zakończył się czystym wynikiem. Zwrot w kwocie {credit} przekracza 300 €, więc nasz zespół sprawdzi go przed dodaniem do salda. Otrzymasz wiadomość, gdy zapadnie decyzja, i nie musisz nic robić."
     },
     "walletCreditKept": {
       "title": "Zwolnione środki pozostają ważne do {date}",

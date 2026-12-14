@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { cookies } from "next/headers";
 import { isLocale } from "@/i18n/config";
 import { requestLocaleOrNull, saveUserLocale } from "@/lib/user-locale";
 import NextAuth, { AuthError, CredentialsSignin } from "next-auth";
@@ -17,6 +18,7 @@ import { noteActivity, readSession, startSession } from "@/lib/sessions";
 import { rememberSignInCode, takeSignInCode } from "@/lib/sign-in-code";
 import { newSignInCode } from "@/lib/sign-in-code-core";
 import { claimSignupOrigin } from "@/lib/signup-origin";
+import { REFERRAL_COOKIE, attributionDecision, normalizeReferralCode } from "@/lib/referrals";
 import { staffRoleFor, type StaffRole } from "@/lib/staff-roles";
 
 // Sign-in.
@@ -111,6 +113,64 @@ async function accountForProvenAddress(email: string) {
   const now = new Date();
   const user = await prisma.user.upsert({ where: { email }, update: { emailVerified: now }, create: { email, emailVerified: now } });
   return { id: user.id, email, name: user.name, firstSignIn: !known };
+}
+
+/** The hmw_ref cookie of this request, normalised, or "" when there is none (or no cookie context). */
+async function referralCodeFromCookie(): Promise<string> {
+  try {
+    return normalizeReferralCode((await cookies()).get(REFERRAL_COOKIE)?.value) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * A new account gets the referrer of the link that was clicked in its browser before the sign-in
+ * (src/lib/referrals.ts: the pure attribution rule). Runs once, only when the account was created by
+ * this sign-in: an existing account is never attributed, and a second sign-in never replaces the
+ * referrer the account already has (the update is a compare-and-set on referrerId null). The referral
+ * programme must never stand between somebody and a sign-in: every failure here is only a warning.
+ */
+async function claimReferralAttribution(userId: string, email: string, isNewAccount: boolean) {
+  try {
+    if (!isNewAccount) return;
+    const code = await referralCodeFromCookie();
+    if (!code) return;
+    const link = await prisma.referralLink.findUnique({
+      where: { code },
+      select: { id: true, code: true, referrerId: true, active: true, referrer: { select: { id: true, email: true, status: true } } },
+    });
+    const user = await prisma.user.findUnique({ where: { id: userId }, select: { email: true, referrerId: true } });
+    if (!user) return;
+    const decision = attributionDecision({
+      newAccount: true,
+      userEmail: user.email || email,
+      cookieCode: code,
+      existingReferrerId: user.referrerId,
+      link,
+    });
+    if (!decision.attribute || !decision.referrerId || !decision.linkId) {
+      if (decision.reason === "self-referral") {
+        await audit({ actor: "system", action: "referral.self_refused", target: `user:${userId}`, userId, meta: { code } });
+      }
+      return;
+    }
+    const claimed = await prisma.user.updateMany({
+      where: { id: userId, referrerId: null },
+      data: { referrerId: decision.referrerId, referralLinkId: decision.linkId, referredAt: new Date() },
+    });
+    if (claimed.count === 1) {
+      await audit({
+        actor: "system",
+        action: "referral.attributed",
+        target: `user:${userId}`,
+        userId,
+        meta: { referrerId: decision.referrerId, linkId: decision.linkId },
+      });
+    }
+  } catch (error) {
+    console.warn(`[referral] attribution failed: ${error instanceof Error ? error.message : "unknown error"}`);
+  }
 }
 
 // ---------------------------------------------------------------- the sign-in mail
@@ -238,13 +298,15 @@ if (devFlag("ALLOW_DEV_LOGIN")) {
       async authorize(credentials) {
         const email = normalizeAddress(credentials?.email);
         if (!email) return null;
+        const known = await prisma.user.findUnique({ where: { email }, select: { id: true } });
         const user = await prisma.user.upsert({
           where: { email },
           update: { emailVerified: new Date() },
           create: { email, emailVerified: new Date() },
         });
         // Wallet, role and name are set in the jwt callback, the same way as for a magic link.
-        return { id: user.id, email: user.email, name: user.name };
+        const answer = { id: user.id, email: user.email, name: user.name, firstSignIn: !known };
+        return answer;
       },
     }),
   );
@@ -304,6 +366,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const account = await bootstrapAccount(id, email);
         // A new account gets the origin that waited for its address (src/lib/signup-origin.ts). Never in the way.
         await claimSignupOrigin(id, email);
+        // A NEW account gets the referrer of the hmw_ref cookie (src/lib/referrals.ts); an existing
+        // account is never attributed again. Never in the way of a sign-in.
+        const isNewAccount = Boolean(isNewUser || (user as { firstSignIn?: boolean }).firstSignIn);
+        await claimReferralAttribution(id, email, isNewAccount);
         // Remember the language this person signed in with (mail and the sealed report use it).
         const chosen = await requestLocaleOrNull();
         if (chosen) await saveUserLocale(id, chosen).catch(() => undefined);
@@ -316,7 +382,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           userId: id,
           meta: {
             method: provider?.provider === "dev" ? "dev" : provider?.provider === "mail-code" ? "mail_code" : "magic_link",
-            firstSignIn: Boolean(isNewUser || (user as { firstSignIn?: boolean }).firstSignIn),
+            firstSignIn: isNewAccount,
           },
         });
         session.id = id;

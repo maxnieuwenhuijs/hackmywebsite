@@ -89,6 +89,7 @@
       "terms": "Pogoji",
       "privacy": "Zasebnost",
       "cookies": "Piškotki",
+      "referral": "Referral terms",
       "all": "Vsi pravni dokumenti"
     },
     "cookieChoice": "Nastavitve piškotkov"
@@ -1355,7 +1356,7 @@
       },
       "clean": {
         "q": "Kaj, če ne najdete ničesar?",
-        "a": "Rezultat šteje kot čist, ko je bila pokritost popolna, nič ni bilo potrjeno na srednji ali višji stopnji in nič ni sumljivo na visoki ali kritični stopnji. Takrat plačate samo fiksni znesek glede na paket (od 50 €): preostanek cene se takoj vrne na vaše stanje ali po preverjanju naše ekipe, če gre za več kot 250 €."
+        "a": "Rezultat šteje kot čist, ko je bila pokritost popolna, nič ni bilo potrjeno na srednji ali višji stopnji in nič ni sumljivo na visoki ali kritični stopnji. Takrat plačate samo fiksni znesek glede na paket (od 50 €): preostanek cene se takoj vrne na vaše stanje ali po preverjanju naše ekipe, če gre za več kot 300 €."
       },
       "fails": {
         "q": "Kaj, če test ne uspe?",
@@ -2333,7 +2334,7 @@
     },
     "walletCleanResultCheck": {
       "title": "Dobropis za čist rezultat se preverja",
-      "body": "Preizkus domene {host} je dal čist rezultat. Dobropis v višini {credit} presega 250 €, zato ga naša ekipa preveri, preden ga dodamo. Ko bo odločeno, prejmete sporočilo in vam ni treba storiti ničesar."
+      "body": "Preizkus domene {host} je dal čist rezultat. Dobropis v višini {credit} presega 300 €, zato ga naša ekipa preveri, preden ga dodamo. Ko bo odločeno, prejmete sporočilo in vam ni treba storiti ničesar."
     },
     "walletCreditKept": {
       "title": "Sproščeno dobroimetje velja do {date}",

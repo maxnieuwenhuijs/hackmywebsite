@@ -2,6 +2,9 @@
 
 Status: **plan only, not run**. Date: 2026-12-10.
 
+**Update 2026-12-14:** the clean fees are now EUR 50/125/275 (Flash) and EUR 100/170/390 (Elite),
+see [`CLEAN-FEE-PER-PACKAGE.md`](CLEAN-FEE-PER-PACKAGE.md); the EUR 50/100 figures below are historical.
+
 **Update, later on 2026-12-10:** the flat €50/€100 clean fee became a fee per package and model:
 Quick scan €50/€100, Pentest €100/€150, Deep €200/€300 (Flash/Elite). See
 [`CLEAN-FEE-PER-PACKAGE.md`](CLEAN-FEE-PER-PACKAGE.md). The questions and decision rules below stay

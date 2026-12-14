@@ -105,6 +105,18 @@ enum AccountStatus {
   DELETED
 }
 
+// Referral programme (docs/REFERRAL-PLAN.md, src/lib/referrals.ts).
+enum ReferrerStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum ReferralFeeStatus {
+  PENDING
+  PAID
+  VOID
+}
+
 model User {
   id            String    @id @default(cuid())
   name          String?
@@ -122,6 +134,13 @@ model User {
   // The language of the portal for this account (one of src/i18n/config.ts), for mail and the sealed report.
   // Set from the hmw-locale cookie at sign-in and when the language picker changes it. Null: English.
   locale        String?   @db.VarChar(8)
+  // Referral programme (src/lib/referrals.ts): the partner this account was attributed to, set once when
+  // the account was created from the hmw_ref cookie and never overwritten. referralFirstPaidAt is the
+  // first settled run with a positive net charge: the referral fee window runs 12 months from it.
+  referrerId            String?
+  referralLinkId        String?
+  referredAt            DateTime?
+  referralFirstPaidAt   DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
@@ -147,6 +166,12 @@ model User {
   accountDeletions    AccountDeletion[]
   testOrders          TestOrder[]
   origin              UserOrigin?
+  referrer            Referrer?     @relation(fields: [referrerId], references: [id], onDelete: SetNull)
+  referralLink        ReferralLink? @relation(fields: [referralLinkId], references: [id], onDelete: SetNull)
+  referralFees        ReferralFee[]
+
+  @@index([referrerId])
+  @@index([referralFirstPaidAt])
 }
 
 model Account {
@@ -1252,4 +1277,108 @@ model UserOrigin {
 
   @@index([channel, createdAt])
   @@index([createdAt])
+}
+
+// ---------------------------------------------------------------- referral programme
+
+// A referral partner: added by an admin with name and e-mail, gets a code and one or more links.
+// E-mail is stored in lower case and unique; code is unique. feePct is stored (default 20) for a later
+// per-partner rate; the fee maths uses the fixed FEE_PCT in src/lib/referrals.ts.
+model Referrer {
+  id        String         @id @default(cuid())
+  name      String
+  email     String         @unique
+  code      String         @unique
+  feePct    Int            @default(20)
+  status    ReferrerStatus @default(ACTIVE)
+  note      String?        @db.Text
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  links    ReferralLink[]
+  fees     ReferralFee[]
+  payouts  ReferralPayout[]
+  users    User[]
+}
+
+// One link of a referrer: /r/<code>. A referrer can have several (campaign labels); deactivating a link
+// stops new clicks and attribution without touching what was already earned.
+model ReferralLink {
+  id         String   @id @default(cuid())
+  referrerId String
+  code       String   @unique
+  label      String?  @db.VarChar(80)
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  referrer Referrer        @relation(fields: [referrerId], references: [id], onDelete: Cascade)
+  clicks   ReferralClick[]
+  fees     ReferralFee[]
+  users    User[]
+
+  @@index([referrerId])
+  @@index([active])
+}
+
+// One visit to an active link (GET /r/<code>). The visitor's address is never stored: ipHash is an
+// HMAC-SHA256 of it with the server secret. userAgent is capped at 300 characters. No visitor id, no cookie.
+model ReferralClick {
+  id        String   @id @default(cuid())
+  linkId    String
+  ipHash    String   @db.Char(64)
+  userAgent String?  @db.VarChar(300)
+  at        DateTime @default(now())
+
+  link ReferralLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+
+  @@index([linkId, at])
+  @@index([at])
+}
+
+// One referral fee for one settled run, written inside wallet.settleRun's transaction so it is atomic
+// with the charge. baseCents is the clean fee kept on a clean result, else the net charge; feeCents is
+// floor(FEE_PCT% of baseCents). runId is unique (one fee per run) and deliberately has no foreign key to
+// Run: deleting an account deletes its runs (S3a) and the fee ledger must stay for the payout records.
+// userId and linkId are references, not personal data of the referrer.
+model ReferralFee {
+  id         String            @id @default(cuid())
+  referrerId String
+  runId      String            @unique
+  userId     String
+  linkId     String?
+  baseCents  Int
+  feeCents   Int
+  status     ReferralFeeStatus @default(PENDING)
+  payoutId   String?
+  createdAt  DateTime          @default(now())
+  voidedAt   DateTime?
+  note       String?           @db.Text
+
+  referrer Referrer         @relation(fields: [referrerId], references: [id], onDelete: Restrict)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  link     ReferralLink?    @relation(fields: [linkId], references: [id], onDelete: SetNull)
+  payout   ReferralPayout?  @relation(fields: [payoutId], references: [id], onDelete: SetNull)
+
+  @@index([referrerId, status])
+  @@index([referrerId, createdAt])
+  @@index([payoutId])
+  @@index([userId])
+}
+
+// A payout to a referrer, marked paid by an admin with method and reference. The fee rows it pays point
+// at it (ReferralFee.payoutId, status PAID). No bank details are stored: method and reference are text.
+model ReferralPayout {
+  id          String   @id @default(cuid())
+  referrerId  String
+  amountCents Int
+  method      String   @db.VarChar(60)
+  reference   String   @db.VarChar(140)
+  paidAt      DateTime
+  createdAt   DateTime @default(now())
+  note        String?  @db.Text
+
+  referrer Referrer     @relation(fields: [referrerId], references: [id], onDelete: Restrict)
+  fees     ReferralFee[]
+
+  @@index([referrerId, paidAt])
 }

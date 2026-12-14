@@ -127,6 +127,13 @@ Amounts and dates arrive already formatted for the locale; do not write a curren
 | `tax.reverseCharge.*` | 1 |
 | `tax.vat.*` | 1 |
 
+## Later additions (not part of phase 1b)
+
+- `footer.legal.referral` (2026-12-14): the footer link to the referral terms at `/legal/referral-terms`.
+  `en.json` has "Referral terms" and `nl.json` has "Verwijzingsvoorwaarden"; the other 29 files carry
+  the English text until a translator localises it. It follows the same rule as the keys above: keep
+  any `{placeholder}` exactly as in English.
+
 ## New keys of the intel feed (public /intel page and the run-page badges)
 
 18 new keys, translated in every locale file on 10 December 2026. Keep every `{placeholder}` and ICU
