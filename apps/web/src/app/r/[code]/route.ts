@@ -55,7 +55,10 @@ async function activeLinkOf(code: string) {
 export async function GET(request: Request, { params }: { params: Promise<{ code: string }> }) {
   const { code: raw } = await params;
   const code = normalizeReferralCode(raw);
-  // A relative Location: behind the proxy request.url carries the internal bind address (0.0.0.0:3000),\n  // so an absolute redirect built from it sent visitors to an unreachable host. The browser resolves\n  // a relative Location against the public origin it already reached.\n  const home = "/";
+  // A relative Location: behind the proxy request.url carries the internal bind address (0.0.0.0:3000),
+  // so an absolute redirect built from it sent visitors to an unreachable host. The browser resolves
+  // a relative Location against the public origin it already reached.
+  const home = "/";
   if (!code) return new NextResponse(null, { status: 302, headers: { Location: home, "Cache-Control": "no-store" } });
 
   const link = await activeLinkOf(code);
