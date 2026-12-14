@@ -149,3 +149,19 @@ body, which an older portal ignores. The portal tolerates workers that send no m
 5. Open `/admin/workers` and check the Capacity section: slots, free slots and the numbers
    should follow the host. Send one test by setting the queue over capacity or stopping a
    worker, or run the job from the internal route (`POST /api/internal/jobs/opsAlerts`).
+
+## One egress address per worker instance
+
+With several public addresses, each pool instance gets its own address so every run leaves from the
+address the portal assigned to it (one concurrent run per address).
+
+```bash
+sudo bash scripts/worker-egress-pool.sh setup    # addresses, users, routes, pools, systemd instances
+sudo bash scripts/worker-egress-pool.sh verify   # what each user leaves from, and the worker rows
+```
+
+The instance-to-address map is `/etc/hmw/pool-ips.conf` (one `instance address` per line; instance 1 is
+the main worker). Every instance 2..N runs as its own Linux user (`hmw2`..`hmwN`) with a policy route
+for that user, its own DSH home and run directory, a systemd unit `hmw-worker@N`, and an `EgressPool`
+row of `<address>/32` in the portal. PTR records for the new addresses are requested at the provider;
+the portal's egress check does not need them.
