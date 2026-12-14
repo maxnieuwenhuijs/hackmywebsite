@@ -17,6 +17,7 @@
 | `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` | the **fallback** model/provider reported when no OrcaRouter key is configured (default `deepseek-flash` / `deepseek`); ignored for Orca runs |
 | `AI_USD_EUR_RATE` | EUR per USD, for the cap → budget conversion (default 0.92) |
 | `HMW_SCAN_MAX_MS` | safety ceiling for one scan (default 6 hours) |
+| `HMW_RIVAL_TEAM` | `off` (default, no rival) · `auto` (adaptive: rival lanes start on a 12% probe, promoted or dropped) · `1` (always). The production worker sets `auto` |
 
 ## Mode and roster: Quick scan or Pentest
 
@@ -31,8 +32,8 @@ The claim carries the run's `mode` (`RECON` or `PENTEST`). The adapter normalise
 | `pentest` (Pentest, Deep) | eight lanes: the six above plus session and logic | "ACTIVE PENTEST, read-only on state" (ten lanes with `exploiter`/`chain` on aggressive runs from $18) |
 
 The ladder is budget-aware: below $8 every mode gets the three core lanes (mapper, authz,
-injector). With the default adaptive rival team (`HMW_RIVAL_TEAM=auto`) two rival lanes
-(`rival-api`, `rival-flow`) may join on top.
+injector). With the rival team on (`HMW_RIVAL_TEAM=auto` on the production worker; the code default is off) two rival lanes
+(`rival-api`, `rival-flow`) join every roster on top: in `auto` mode they start on a 12% probe share and are promoted to the full rival share or dropped, in `1` mode they are in from the start; `off` (unset) leaves them out.
 
 Never pass the literal `"swarm"` as the mode: `selectRoster` treats anything that is not `recon` as
 the Pentest roster. Until 2026-12-14 the worker did exactly that, so every live Quick scan ran the
