@@ -1543,39 +1543,69 @@
     "agents": {
       "mapper": {
         "tag": "Spejderen",
-        "text": "Finder alle sider, formularer og skjulte indgange på dit site, så resten af holdet ved præcis, hvor de skal kigge.",
+        "when": "I hver test",
+        "text": "Finder alle sider, formularer og skjulte indgange på dit site, så resten af holdet ved præcis, hvor de skal kigge. Den starter med det, dit site viser alle, som sitemappet og den kode, dine sider indlæser, og prøver adresser, som ingen menu linker til. Alt, hvad den finder, kommer op på en fælles tavle, som de andre agenter læser.",
         "steps": {
           "0": "Gennemgår sider, scripts og sitemaps",
           "1": "Lister formularer, parametre og API-ruter",
-          "2": "Lægger kortet op på den fælles tavle"
+          "2": "Noterer, hvilke sider der kræver login",
+          "3": "Lægger kortet op på den fælles tavle"
         }
       },
       "access": {
         "tag": "Låsetesteren",
-        "text": "Tjekker, om nogen kan komme ind, hvor de ikke burde: i andre kunders data, admin-sider eller gamle sessioner.",
+        "when": "I hver test",
+        "text": "Tjekker, om nogen kan komme ind, hvor de ikke burde: i andre kunders data, admin-sider eller gamle sessioner. Den prøver det, en nysgerrig kunde eller en fremmed ville prøve, som at ændre et tal i en adresse eller åbne en side uden at logge ind. Den får den største del af holdets arbejde, fordi alvorlige læk oftest begynder her.",
         "steps": {
           "0": "Bytter konto- og post-ID'er",
           "1": "Kalder beskyttede ruter uden session",
-          "2": "Genafspiller gamle og udløbne tokens"
+          "2": "Åbner admin-sider uden at logge ind",
+          "3": "Genafspiller gamle og udløbne tokens"
         }
       },
       "injector": {
         "tag": "Stresstesteren",
-        "text": "Udfylder hvert felt med input, dit site ikke forventer, og ser, om det går i stykker eller afslører for meget.",
+        "when": "I hver test",
+        "text": "Udfylder hvert felt med input, dit site ikke forventer, og ser, om det går i stykker eller afslører for meget. Den arbejder sig igennem de formularer og parametre, Mapper fandt, og holder styr på, hvad den har prøvet. En mærkelig fejl er kun et spor, indtil en forespørgsel og svaret på den beviser problemet.",
         "steps": {
           "0": "Tester formularer, headers og query-parametre",
           "1": "Tjekker for SQL-, script- og template-injection",
-          "2": "Holder sig inden for det samtykke, du gav"
+          "2": "Prøver filstier og adresser på andre servere",
+          "3": "Holder sig inden for det samtykke, du gav"
         }
       },
       "impact": {
         "tag": "Bevisbyggeren",
-        "text": "Viser, hvad en angriber reelt kunne gøre med et svagt punkt, så du ved, hvilke problemer du skal løse først.",
+        "when": "I en Deep-test",
+        "text": "Viser, hvad en angriber reelt kunne gøre med et svagt punkt, så du ved, hvilke problemer du skal løse først. Den kæder enkelte fund sammen til én vej, fra indgangen til det, der kunne stjæles. Med dit samtykke beviser den skaden på testobjekter, som den selv opretter, og ruller hver ændring tilbage.",
         "steps": {
           "0": "Kæder fund sammen til en angrebsvej",
           "1": "Måler, hvad der er eksponeret",
-          "2": "Vedhæfter forespørgslen, svaret og løsningen"
+          "2": "Ændrer kun sine egne testobjekter og ruller ændringerne tilbage",
+          "3": "Vedhæfter forespørgslen, svaret og løsningen"
         }
+      }
+    },
+    "more": {
+      "title": "Og flere specialister",
+      "text": "Andre agenter arbejder side om side med dem, hver på sin egen del af dit site.",
+      "agents": {
+        "frontend": "Den kode, dit site sender til browseren",
+        "api": "API'et bag dine sider",
+        "cloud": "Servere, indstillinger og filer omkring dit site",
+        "session": "Logins, nulstilling af adgangskoder og sessioner",
+        "logic": "Priser, rabatter og rækkefølgen af trin"
+      }
+    },
+    "overseer": {
+      "tag": "Den ledende agent",
+      "text": "Overseer leder holdet og tager ikke noget for gode varer. Den holder det, de andre agenter påstår, op mod det, dit site faktisk svarede. Et fund, den afviser, kommer aldrig med i din rapport.",
+      "steps": {
+        "0": "Holder en del af budgettet til sig selv, så der altid er plads til at tjekke",
+        "1": "Gentager hvert højt og kritisk fund med sine egne forespørgsler",
+        "2": "Læser kun: den ændrer aldrig noget på dit site",
+        "3": "Vurderer hvert fund: bevist, delvist bevist eller afvist",
+        "4": "Tager en agent ud af testen, når den påstår mere, end den kan bevise"
       }
     }
   },

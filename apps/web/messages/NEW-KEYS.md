@@ -176,3 +176,22 @@ Search engines read each language at its own address: `/nl/guides/<slug>` is the
 the English one stays at `/guides/<slug>` (`messages/README.md`, "Language addresses"). A language
 gets the address of a guide, a place in the sitemap and an `hreflang` line the moment its file has
 that guide: nothing else has to be switched on. Until then its address leads to the English one.
+
+# The agent team on the homepage (14 December 2026)
+
+The team section of the homepage describes every agent at more length, names the other specialists
+and introduces the Overseer, the lead agent. Translated in all 31 locale files, because the homepage
+is. `tests/unit/home-team.test.mjs` holds these sentences against `swarm.mjs` and checks that every
+locale file has all of them.
+
+| Group | Keys | What changed |
+|---|---|---|
+| `swarmRoles.agents.<id>.text` | 4 | Two more sentences after the first one, which stayed as it was. |
+| `swarmRoles.agents.<id>.when` | 4 | New: in which tests the agent works. |
+| `swarmRoles.agents.<id>.steps.2` | 4 | New step; the old third step moved to `steps.3`. |
+| `swarmRoles.more.*` | 7 | New: the other specialists (Frontend, API, Cloud, Session, Logic). |
+| `swarmRoles.overseer.*` | 7 | New: the Overseer, its tag, its text and five steps. |
+
+Never translate the agent names (`messages/README.md`, "Never translate"). If the swarm changes
+what an agent does or which test it runs in (`ROLES` and `selectRoster` in `swarm.mjs`), change
+these sentences with it.

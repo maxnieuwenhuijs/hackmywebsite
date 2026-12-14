@@ -1543,39 +1543,69 @@
     "agents": {
       "mapper": {
         "tag": "Luuraja",
-        "text": "Leiab teie saidilt iga lehe, vormi ja peidetud sissepääsu, et ülejäänud meeskond teaks täpselt, kust otsida.",
+        "when": "Igas testis",
+        "text": "Leiab teie saidilt iga lehe, vormi ja peidetud sissepääsu, et ülejäänud meeskond teaks täpselt, kust otsida. Ta alustab sellest, mida teie sait kõigile näitab, näiteks saidikaardist ja koodist, mida teie lehed laadivad, ning proovib aadresse, millele ükski menüü ei viita. Kõik, mida ta leiab, läheb ühisele tahvlile, mida teised agendid loevad.",
         "steps": {
           "0": "Läbib lehed, skriptid ja saidikaardid",
           "1": "Loetleb vormid, parameetrid ja API-marsruudid",
-          "2": "Postitab kaardi ühisele tahvlile"
+          "2": "Märgib üles, millised lehed nõuavad sisselogimist",
+          "3": "Postitab kaardi ühisele tahvlile"
         }
       },
       "access": {
         "tag": "Lukutestija",
-        "text": "Kontrollib, kas keegi pääseb sinna, kuhu ei tohiks: teiste klientide andmetesse, halduslehtedele või vanadesse seanssidesse.",
+        "when": "Igas testis",
+        "text": "Kontrollib, kas keegi pääseb sinna, kuhu ei tohiks: teiste klientide andmetesse, halduslehtedele või vanadesse seanssidesse. Ta proovib seda, mida prooviks uudishimulik klient või võõras, näiteks muuta aadressis numbrit või avada lehte sisse logimata. Ta saab meeskonna tööst suurima osa, sest tõsised andmelekked algavad kõige sagedamini just siit.",
         "steps": {
           "0": "Vahetab konto- ja kirje-ID-sid",
           "1": "Kutsub kaitstud marsruute ilma seansita",
-          "2": "Kasutab uuesti vanu ja aegunud tõendeid"
+          "2": "Avab halduslehti ilma sisselogimiseta",
+          "3": "Kasutab uuesti vanu ja aegunud tõendeid"
         }
       },
       "injector": {
         "tag": "Koormustestija",
-        "text": "Täidab iga välja sisendiga, mida teie sait ei oota, ja jälgib, kas see läheb katki või paljastab liiga palju.",
+        "when": "Igas testis",
+        "text": "Täidab iga välja sisendiga, mida teie sait ei oota, ja jälgib, kas see läheb katki või paljastab liiga palju. Ta käib läbi vormid ja parameetrid, mille Mapper leidis, ning peab arvet selle üle, mida ta on proovinud. Kummaline veateade on vaid vihje, kuni päring ja selle vastus probleemi tõendavad.",
         "steps": {
           "0": "Testib vorme, päiseid ja päringuparameetreid",
           "1": "Otsib SQL-, skripti- ja mallisüstimist",
-          "2": "Püsib teie antud nõusoleku piires"
+          "2": "Proovib failiteid ja teiste serverite aadresse",
+          "3": "Püsib teie antud nõusoleku piires"
         }
       },
       "impact": {
         "tag": "Tõendi ehitaja",
-        "text": "Näitab, mida ründaja nõrga kohaga päriselt teha saaks, et teaksite, milliseid probleeme esimesena parandada.",
+        "when": "Deep testis",
+        "text": "Näitab, mida ründaja nõrga kohaga päriselt teha saaks, et teaksite, milliseid probleeme esimesena parandada. Ta seob eraldi leiud üheks teeks, sissepääsust kuni selleni, mida saaks varastada. Teie nõusolekul tõendab ta kahju testobjektidel, mille ta ise loob, ning võtab iga muudatuse tagasi.",
         "steps": {
           "0": "Seob leiud ründeteeks",
           "1": "Mõõdab, mis on avatud",
-          "2": "Lisab päringu, vastuse ja paranduse"
+          "2": "Muudab ainult oma testobjekte ja võtab muudatused tagasi",
+          "3": "Lisab päringu, vastuse ja paranduse"
         }
+      }
+    },
+    "more": {
+      "title": "Ja veel spetsialiste",
+      "text": "Nendega koos töötavad ka teised agendid, igaüks oma osaga teie saidist.",
+      "agents": {
+        "frontend": "Kood, mille teie sait brauserile saadab",
+        "api": "API teie lehtede taga",
+        "cloud": "Serverid, seaded ja failid teie saidi ümber",
+        "session": "Sisselogimised, parooli lähtestamine ja seansid",
+        "logic": "Hinnad, allahindlused ja sammude järjekord"
+      }
+    },
+    "overseer": {
+      "tag": "Juhtagent",
+      "text": "Overseer juhib meeskonda ega usu kedagi lihtsalt sõna peale. Ta võrdleb seda, mida teised agendid väidavad, sellega, mida teie sait tegelikult vastas. Leid, mille ta tagasi lükkab, ei jõua kunagi teie aruandesse.",
+      "steps": {
+        "0": "Hoiab osa eelarvest endale, et kontrollimiseks oleks alati ruumi",
+        "1": "Kordab iga kõrge ja kriitilise taseme leidu oma päringutega",
+        "2": "Ainult loeb: ta ei muuda teie saidil kunagi midagi",
+        "3": "Hindab iga leidu: tõendatud, osaliselt tõendatud või tagasi lükatud",
+        "4": "Eemaldab testist agendi, kes väidab rohkem, kui suudab tõendada"
       }
     }
   },

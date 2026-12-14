@@ -1543,39 +1543,69 @@
     "agents": {
       "mapper": {
         "tag": "L’esploratore",
-        "text": "Trova ogni pagina, modulo e ingresso nascosto del tuo sito, così il resto del team sa esattamente dove guardare.",
+        "when": "In ogni test",
+        "text": "Trova ogni pagina, modulo e ingresso nascosto del tuo sito, così il resto del team sa esattamente dove guardare. Parte da ciò che il tuo sito mostra a chiunque, come la sitemap e il codice che caricano le tue pagine, e prova indirizzi a cui nessun menu rimanda. Tutto ciò che trova finisce su una bacheca condivisa che gli altri agenti leggono.",
         "steps": {
           "0": "Esplora pagine, script e sitemap",
           "1": "Elenca moduli, parametri e route API",
-          "2": "Pubblica la mappa sulla bacheca condivisa"
+          "2": "Annota quali pagine richiedono il login",
+          "3": "Pubblica la mappa sulla bacheca condivisa"
         }
       },
       "access": {
         "tag": "Il collaudatore delle serrature",
-        "text": "Verifica se qualcuno può entrare dove non dovrebbe: nei dati di altri clienti, nelle pagine di amministrazione o in vecchie sessioni.",
+        "when": "In ogni test",
+        "text": "Verifica se qualcuno può entrare dove non dovrebbe: nei dati di altri clienti, nelle pagine di amministrazione o in vecchie sessioni. Prova ciò che proverebbe un cliente curioso o un estraneo, come cambiare un numero in un indirizzo o aprire una pagina senza fare il login. Riceve la parte più grande del lavoro del team, perché è qui che più spesso iniziano le fughe di dati gravi.",
         "steps": {
           "0": "Scambia ID di account e di record",
           "1": "Chiama route protette senza sessione",
-          "2": "Riutilizza token vecchi e scaduti"
+          "2": "Apre pagine di amministrazione senza login",
+          "3": "Riutilizza token vecchi e scaduti"
         }
       },
       "injector": {
         "tag": "Lo stress tester",
-        "text": "Riempie ogni campo con input che il tuo sito non si aspetta e osserva se si rompe o rivela troppo.",
+        "when": "In ogni test",
+        "text": "Riempie ogni campo con input che il tuo sito non si aspetta e osserva se si rompe o rivela troppo. Passa in rassegna uno per uno i moduli e i parametri trovati dal Mapper, e tiene il conto di ciò che ha provato. Uno strano errore è solo una pista finché una richiesta e la sua risposta non dimostrano il problema.",
         "steps": {
           "0": "Testa moduli, header e parametri di query",
           "1": "Cerca injection SQL, di script e di template",
-          "2": "Resta entro il consenso che hai dato"
+          "2": "Prova percorsi di file e indirizzi di altri server",
+          "3": "Resta entro il consenso che hai dato"
         }
       },
       "impact": {
         "tag": "Il costruttore di prove",
-        "text": "Mostra cosa potrebbe fare davvero un attaccante con un punto debole, così sai quali problemi risolvere per primi.",
+        "when": "In un test Deep",
+        "text": "Mostra cosa potrebbe fare davvero un attaccante con un punto debole, così sai quali problemi risolvere per primi. Collega singoli risultati in un unico percorso, dal punto d’ingresso a ciò che si potrebbe rubare. Con il tuo consenso dimostra il danno su oggetti di test che crea lui stesso, e annulla ogni modifica.",
         "steps": {
           "0": "Concatena i risultati in un percorso di attacco",
           "1": "Misura cosa è esposto",
-          "2": "Allega la richiesta, la risposta e la soluzione"
+          "2": "Modifica solo i propri oggetti di test, e poi li ripristina",
+          "3": "Allega la richiesta, la risposta e la soluzione"
         }
+      }
+    },
+    "more": {
+      "title": "E altri specialisti",
+      "text": "Altri agenti lavorano al loro fianco, ognuno su una propria parte del tuo sito.",
+      "agents": {
+        "frontend": "Il codice che il tuo sito invia al browser",
+        "api": "L’API dietro le tue pagine",
+        "cloud": "I server, le impostazioni e i file intorno al tuo sito",
+        "session": "Login, reimpostazione delle password e sessioni",
+        "logic": "Prezzi, sconti e l’ordine dei passaggi"
+      }
+    },
+    "overseer": {
+      "tag": "L’agente capo",
+      "text": "L’Overseer guida il team e non crede a nessuno sulla parola. Confronta ciò che affermano gli altri agenti con ciò che il tuo sito ha risposto davvero. Un risultato che respinge non arriva mai nel tuo report.",
+      "steps": {
+        "0": "Tiene per sé una parte del budget, così c’è sempre spazio per controllare",
+        "1": "Ripete ogni risultato alto o critico con le proprie richieste",
+        "2": "Legge soltanto: non modifica mai nulla sul tuo sito",
+        "3": "Giudica ogni risultato: dimostrato, dimostrato in parte o respinto",
+        "4": "Toglie un agente dal test quando afferma più di quanto possa dimostrare"
       }
     }
   },

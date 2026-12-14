@@ -1543,39 +1543,69 @@
     "agents": {
       "mapper": {
         "tag": "Der Kundschafter",
-        "text": "Findet jede Seite, jedes Formular und jeden versteckten Eingang Ihrer Website, damit der Rest des Teams genau weiß, wo er suchen muss.",
+        "when": "In jedem Test",
+        "text": "Findet jede Seite, jedes Formular und jeden versteckten Eingang Ihrer Website, damit der Rest des Teams genau weiß, wo er suchen muss. Er beginnt bei dem, was Ihre Website jedem zeigt, etwa der Sitemap und dem Code, den Ihre Seiten laden, und probiert Adressen aus, auf die kein Menü verweist. Alles, was er findet, kommt auf eine gemeinsame Tafel, die die anderen Agenten lesen.",
         "steps": {
           "0": "Durchsucht Seiten, Skripte und Sitemaps",
           "1": "Listet Formulare, Parameter und API-Routen auf",
-          "2": "Stellt die Karte auf die gemeinsame Tafel"
+          "2": "Notiert, welche Seiten eine Anmeldung erfordern",
+          "3": "Stellt die Karte auf die gemeinsame Tafel"
         }
       },
       "access": {
         "tag": "Der Schlosstester",
-        "text": "Prüft, ob jemand dorthin gelangt, wo er nicht hin darf: in Daten anderer Kunden, Admin-Seiten oder alte Sitzungen.",
+        "when": "In jedem Test",
+        "text": "Prüft, ob jemand dorthin gelangt, wo er nicht hin darf: in Daten anderer Kunden, Admin-Seiten oder alte Sitzungen. Er probiert aus, was ein neugieriger Kunde oder ein Fremder ausprobieren würde, etwa eine Zahl in einer Adresse ändern oder eine Seite öffnen, ohne sich anzumelden. Er bekommt den größten Anteil an der Arbeit des Teams, weil schwere Datenlecks am häufigsten hier beginnen.",
         "steps": {
           "0": "Tauscht Konto- und Datensatz-IDs aus",
           "1": "Ruft geschützte Routen ohne Sitzung auf",
-          "2": "Spielt alte und abgelaufene Tokens erneut ab"
+          "2": "Öffnet Admin-Seiten ohne Anmeldung",
+          "3": "Spielt alte und abgelaufene Tokens erneut ab"
         }
       },
       "injector": {
         "tag": "Der Belastungstester",
-        "text": "Füllt jedes Feld mit Eingaben, die Ihre Website nicht erwartet, und beobachtet, ob sie abstürzt oder zu viel preisgibt.",
+        "when": "In jedem Test",
+        "text": "Füllt jedes Feld mit Eingaben, die Ihre Website nicht erwartet, und beobachtet, ob sie abstürzt oder zu viel preisgibt. Er arbeitet die Formulare und Parameter ab, die der Mapper gefunden hat, und zählt mit, was er schon ausprobiert hat. Eine seltsame Fehlermeldung ist nur ein Hinweis, bis eine Anfrage und ihre Antwort das Problem beweisen.",
         "steps": {
           "0": "Testet Formulare, Header und Abfrageparameter",
           "1": "Prüft auf SQL-, Skript- und Template-Injection",
-          "2": "Bleibt im Rahmen Ihrer Zustimmung"
+          "2": "Probiert Dateipfade und Adressen anderer Server aus",
+          "3": "Bleibt im Rahmen Ihrer Zustimmung"
         }
       },
       "impact": {
         "tag": "Der Beweisführer",
-        "text": "Zeigt, was ein Angreifer mit einer Schwachstelle wirklich anrichten könnte, damit Sie wissen, welche Probleme Sie zuerst beheben sollten.",
+        "when": "In einem Deep-Test",
+        "text": "Zeigt, was ein Angreifer mit einer Schwachstelle wirklich anrichten könnte, damit Sie wissen, welche Probleme Sie zuerst beheben sollten. Er verbindet einzelne Befunde zu einem Pfad, vom Einstieg bis zu dem, was gestohlen werden könnte. Mit Ihrer Zustimmung weist er den Schaden an Testobjekten nach, die er selbst anlegt, und setzt jede Änderung wieder zurück.",
         "steps": {
           "0": "Verknüpft Befunde zu einem Angriffspfad",
           "1": "Misst, was offengelegt ist",
-          "2": "Fügt Anfrage, Antwort und Lösung bei"
+          "2": "Ändert nur seine eigenen Testobjekte und setzt sie zurück",
+          "3": "Fügt Anfrage, Antwort und Lösung bei"
         }
+      }
+    },
+    "more": {
+      "title": "Und weitere Spezialisten",
+      "text": "Andere Agenten arbeiten mit ihnen zusammen, jeder an einem eigenen Teil Ihrer Website.",
+      "agents": {
+        "frontend": "Der Code, den Ihre Website an den Browser sendet",
+        "api": "Die API hinter Ihren Seiten",
+        "cloud": "Die Server, Einstellungen und Dateien rund um Ihre Website",
+        "session": "Anmeldung, Zurücksetzen des Passworts und Sitzungen",
+        "logic": "Preise, Rabatte und die Reihenfolge der Schritte"
+      }
+    },
+    "overseer": {
+      "tag": "Der leitende Agent",
+      "text": "Der Overseer leitet das Team und glaubt niemandem aufs Wort. Er vergleicht, was die anderen Agenten behaupten, mit dem, was Ihre Website wirklich geantwortet hat. Ein Befund, den er verwirft, kommt nie in Ihren Bericht.",
+      "steps": {
+        "0": "Behält einen Teil des Budgets für sich, damit immer Raum zum Prüfen bleibt",
+        "1": "Wiederholt jeden hohen und kritischen Befund mit seinen eigenen Anfragen",
+        "2": "Liest nur: Er ändert nie etwas an Ihrer Website",
+        "3": "Bewertet jeden Befund: bewiesen, teilweise bewiesen oder verworfen",
+        "4": "Nimmt einen Agenten aus dem Test, wenn er mehr behauptet, als er beweisen kann"
       }
     }
   },

@@ -164,7 +164,8 @@ language: the page turns them into the address of the language it is shown in.
 ## Never translate
 
 - hackmywebsite.ai and email addresses.
-- The agent names: Mapper, Access, Injector, Impact, Overseer.
+- The agent names: Mapper, Access, Injector, Impact, Overseer, and the specialists Frontend, API,
+  Cloud, Session and Logic (the last five are in the code, not in these files).
 - The tier names Recon, Pentest, Deep (the Quick scan package name may be translated).
 - The brand lines of the homepage hero ("You gotta hack yourself / before they wreck yourself."
   and the rap lines under it). They are not in these files and stay English everywhere.
