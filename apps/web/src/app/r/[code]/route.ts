@@ -55,11 +55,11 @@ async function activeLinkOf(code: string) {
 export async function GET(request: Request, { params }: { params: Promise<{ code: string }> }) {
   const { code: raw } = await params;
   const code = normalizeReferralCode(raw);
-  const home = new URL("/", request.url);
-  if (!code) return NextResponse.redirect(home, 302);
+  // A relative Location: behind the proxy request.url carries the internal bind address (0.0.0.0:3000),\n  // so an absolute redirect built from it sent visitors to an unreachable host. The browser resolves\n  // a relative Location against the public origin it already reached.\n  const home = "/";
+  if (!code) return new NextResponse(null, { status: 302, headers: { Location: home, "Cache-Control": "no-store" } });
 
   const link = await activeLinkOf(code);
-  if (!link) return NextResponse.redirect(home, 302);
+  if (!link) return new NextResponse(null, { status: 302, headers: { Location: home, "Cache-Control": "no-store" } });
 
   const { ip, userAgent } = requestMetaFrom(request);
   try {
@@ -77,7 +77,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
     keepExisting = Boolean(await activeLinkOf(existingCode));
   }
 
-  const response = NextResponse.redirect(new URL("/start", request.url), 302);
+  const response = new NextResponse(null, { status: 302, headers: { Location: "/start", "Cache-Control": "no-store" } });
   if (!keepExisting) {
     response.cookies.set(REFERRAL_COOKIE, link.code, referralCookieOptions(process.env.NODE_ENV === "production"));
   }
