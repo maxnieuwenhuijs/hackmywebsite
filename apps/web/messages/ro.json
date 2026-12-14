@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "Cercetașul",
-        "text": "Găsește fiecare pagină, formular și intrare ascunsă de pe site, ca restul echipei să știe exact unde să caute.",
+        "when": "În fiecare test",
+        "text": "Găsește fiecare pagină, formular și intrare ascunsă de pe site, ca restul echipei să știe exact unde să caute. Pornește de la ce arată site-ul dvs. oricui, cum ar fi sitemap-ul și codul pe care îl încarcă paginile, și încearcă adrese spre care nu duce niciun meniu. Tot ce găsește ajunge pe un panou comun, pe care îl citesc ceilalți agenți.",
         "steps": {
           "0": "Parcurge pagini, scripturi și sitemap-uri",
           "1": "Listează formulare, parametri și rute API",
-          "2": "Publică harta pe panoul comun"
+          "2": "Notează ce pagini cer autentificare",
+          "3": "Publică harta pe panoul comun"
         }
       },
       "access": {
         "tag": "Testerul de încuietori",
-        "text": "Verifică dacă cineva poate intra unde nu ar trebui: în datele altor clienți, în paginile de administrare sau în sesiuni vechi.",
+        "when": "În fiecare test",
+        "text": "Verifică dacă cineva poate intra unde nu ar trebui: în datele altor clienți, în paginile de administrare sau în sesiuni vechi. Încearcă ce ar încerca un client curios sau un străin, cum ar fi să schimbe un număr dintr-o adresă sau să deschidă o pagină fără autentificare. Primește cea mai mare parte din munca echipei, pentru că scurgerile grave de date încep cel mai des aici.",
         "steps": {
           "0": "Schimbă ID-urile de cont și de înregistrare",
           "1": "Apelează rute protejate fără sesiune",
-          "2": "Reutilizează tokenuri vechi și expirate"
+          "2": "Deschide pagini de administrare fără autentificare",
+          "3": "Reutilizează tokenuri vechi și expirate"
         }
       },
       "injector": {
         "tag": "Testerul de rezistență",
-        "text": "Completează fiecare câmp cu date la care site-ul nu se așteaptă și urmărește dacă se strică sau dezvăluie prea mult.",
+        "when": "În fiecare test",
+        "text": "Completează fiecare câmp cu date la care site-ul nu se așteaptă și urmărește dacă se strică sau dezvăluie prea mult. Ia pe rând formularele și parametrii găsiți de Mapper și ține evidența a ceea ce a încercat. O eroare ciudată este doar o pistă până când o cerere și răspunsul la ea dovedesc problema.",
         "steps": {
           "0": "Testează formulare, antete și parametri de interogare",
           "1": "Caută injecții SQL, de script și de șablon",
-          "2": "Rămâne în limitele acordului dat de dvs."
+          "2": "Încearcă căi de fișiere și adrese ale altor servere",
+          "3": "Rămâne în limitele acordului dat de dvs."
         }
       },
       "impact": {
         "tag": "Constructorul de dovezi",
-        "text": "Arată ce ar putea face cu adevărat un atacator cu un punct slab, ca să știți ce probleme să remediați mai întâi.",
+        "when": "Într-un test Deep",
+        "text": "Arată ce ar putea face cu adevărat un atacator cu un punct slab, ca să știți ce probleme să remediați mai întâi. Leagă constatările separate într-un singur traseu, de la punctul de intrare până la ce s-ar putea lua. Cu acordul dvs., dovedește paguba pe obiecte de test pe care le creează singur și anulează fiecare modificare.",
         "steps": {
           "0": "Leagă constatările într-un traseu de atac",
           "1": "Măsoară ce este expus",
-          "2": "Atașează cererea, răspunsul și remedierea"
+          "2": "Modifică doar propriile obiecte de test și le readuce la starea inițială",
+          "3": "Atașează cererea, răspunsul și remedierea"
         }
+      }
+    },
+    "more": {
+      "title": "Și alți specialiști",
+      "text": "Alături de ei lucrează și alți agenți, fiecare pe propria parte din site-ul dvs.",
+      "when": {
+        "every": "În fiecare test",
+        "pentestDeep": "În testele Pentest și Deep"
+      },
+      "agents": {
+        "frontend": "Codul pe care site-ul dvs. îl trimite browserului",
+        "api": "API-ul din spatele paginilor dvs.",
+        "cloud": "Serverele, setările și fișierele din jurul site-ului dvs.",
+        "session": "Autentificări, resetări de parolă și sesiuni",
+        "logic": "Prețuri, reduceri și ordinea pașilor"
+      }
+    },
+    "overseer": {
+      "tag": "Agentul principal",
+      "text": "Overseer conduce echipa și nu crede pe nimeni pe cuvânt. Compară ce susțin ceilalți agenți cu ce a răspuns de fapt site-ul dvs. O constatare pe care o respinge nu ajunge niciodată în raportul dvs.",
+      "steps": {
+        "0": "Păstrează o parte din buget pentru sine, ca să existe mereu loc pentru verificare",
+        "1": "Repetă cu propriile cereri fiecare constatare ridicată și critică",
+        "2": "Doar citește: pe site-ul dvs. nu modifică niciodată nimic",
+        "3": "Evaluează fiecare constatare: dovedită, dovedită parțial sau respinsă",
+        "4": "Scoate din test un agent care susține mai mult decât poate dovedi"
       }
     }
   },

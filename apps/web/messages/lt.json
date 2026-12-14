@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "Žvalgas",
-        "text": "Suranda kiekvieną jūsų svetainės puslapį, formą ir paslėptą įėjimą, kad likusi komanda tiksliai žinotų, kur ieškoti.",
+        "when": "Kiekviename teste",
+        "text": "Suranda kiekvieną jūsų svetainės puslapį, formą ir paslėptą įėjimą, kad likusi komanda tiksliai žinotų, kur ieškoti. Pradeda nuo to, ką jūsų svetainė rodo bet kam, pavyzdžiui, nuo svetainės žemėlapio ir kodo, kurį įkelia jūsų puslapiai, ir išbando adresus, į kuriuos nėra nuorodų jokiame meniu. Viskas, ką jis randa, patenka į bendrą lentą, kurią skaito kiti agentai.",
         "steps": {
           "0": "Naršo puslapius, scenarijus ir svetainės žemėlapius",
           "1": "Surašo formas, parametrus ir API maršrutus",
-          "2": "Paskelbia žemėlapį bendroje lentoje"
+          "2": "Pažymi, kuriems puslapiams reikia prisijungti",
+          "3": "Paskelbia žemėlapį bendroje lentoje"
         }
       },
       "access": {
         "tag": "Spynų tikrintojas",
-        "text": "Tikrina, ar kas nors gali patekti ten, kur neturėtų: į kitų klientų duomenis, administravimo puslapius ar senas sesijas.",
+        "when": "Kiekviename teste",
+        "text": "Tikrina, ar kas nors gali patekti ten, kur neturėtų: į kitų klientų duomenis, administravimo puslapius ar senas sesijas. Išbando tai, ką išbandytų smalsus klientas ar nepažįstamasis, pavyzdžiui, pakeičia skaičių adrese arba atidaro puslapį neprisijungęs. Jam tenka didžiausia komandos darbo dalis, nes rimti duomenų nutekėjimai dažniausiai prasideda čia.",
         "steps": {
           "0": "Keičia paskyrų ir įrašų ID",
           "1": "Kreipiasi į apsaugotus maršrutus be sesijos",
-          "2": "Pakartotinai naudoja senus ir nebegaliojančius žetonus"
+          "2": "Atidaro administravimo puslapius neprisijungęs",
+          "3": "Pakartotinai naudoja senus ir nebegaliojančius žetonus"
         }
       },
       "injector": {
         "tag": "Apkrovos tikrintojas",
-        "text": "Užpildo kiekvieną lauką duomenimis, kurių jūsų svetainė nesitiki, ir stebi, ar ji nesugenda ar neatskleidžia per daug.",
+        "when": "Kiekviename teste",
+        "text": "Užpildo kiekvieną lauką duomenimis, kurių jūsų svetainė nesitiki, ir stebi, ar ji nesugenda ar neatskleidžia per daug. Iš eilės tikrina formas ir parametrus, kuriuos rado Mapper, ir fiksuoja, ką jau išbandė. Keista klaida yra tik užuomina, kol užklausa ir atsakymas į ją neįrodo problemos.",
         "steps": {
           "0": "Testuoja formas, antraštes ir užklausos parametrus",
           "1": "Tikrina SQL, scenarijų ir šablonų injekcijas",
-          "2": "Laikosi jūsų duoto sutikimo ribų"
+          "2": "Išbando failų kelius ir kitų serverių adresus",
+          "3": "Laikosi jūsų duoto sutikimo ribų"
         }
       },
       "impact": {
         "tag": "Įrodymų kūrėjas",
-        "text": "Parodo, ką užpuolikas iš tikrųjų galėtų padaryti pasinaudojęs silpna vieta, kad žinotumėte, kurias problemas taisyti pirmiausia.",
+        "when": "Deep teste",
+        "text": "Parodo, ką užpuolikas iš tikrųjų galėtų padaryti pasinaudojęs silpna vieta, kad žinotumėte, kurias problemas taisyti pirmiausia. Sujungia atskirus radinius į vieną kelią, nuo patekimo į vidų iki to, ką būtų galima pasiimti. Su jūsų sutikimu jis įrodo žalą naudodamas testinius objektus, kuriuos sukuria pats, ir atšaukia kiekvieną pakeitimą.",
         "steps": {
           "0": "Sujungia radinius į atakos kelią",
           "1": "Įvertina, kas atskleista",
-          "2": "Prideda užklausą, atsakymą ir sprendimą"
+          "2": "Keičia tik savo testinius objektus ir atkuria jų pradinę būseną",
+          "3": "Prideda užklausą, atsakymą ir sprendimą"
         }
+      }
+    },
+    "more": {
+      "title": "Ir daugiau specialistų",
+      "text": "Kartu su jais dirba ir kiti agentai, kiekvienas savoje jūsų svetainės dalyje.",
+      "when": {
+        "every": "Kiekviename teste",
+        "pentestDeep": "Pentest ir Deep testuose"
+      },
+      "agents": {
+        "frontend": "Kodas, kurį jūsų svetainė siunčia naršyklei",
+        "api": "API už jūsų puslapių",
+        "cloud": "Serveriai, nustatymai ir failai aplink jūsų svetainę",
+        "session": "Prisijungimai, slaptažodžių atkūrimas ir sesijos",
+        "logic": "Kainos, nuolaidos ir žingsnių tvarka"
+      }
+    },
+    "overseer": {
+      "tag": "Vyriausiasis agentas",
+      "text": "Overseer vadovauja komandai ir niekam netiki vien žodžiu. Jis lygina tai, ką teigia kiti agentai, su tuo, ką jūsų svetainė iš tikrųjų atsakė. Radinys, kurį jis atmeta, niekada nepatenka į jūsų ataskaitą.",
+      "steps": {
+        "0": "Pasilieka dalį biudžeto sau, kad patikrinimams jo visada užtektų",
+        "1": "Pakartoja kiekvieną aukšto ir kritinio lygio radinį savo užklausomis",
+        "2": "Tik skaito: niekada nieko nekeičia jūsų svetainėje",
+        "3": "Įvertina kiekvieną radinį: įrodytas, iš dalies įrodytas arba atmestas",
+        "4": "Pašalina iš testo agentą, kuris teigia daugiau, nei gali įrodyti"
       }
     }
   },

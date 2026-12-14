@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "El explorador",
-        "text": "Encuentra cada página, formulario y entrada oculta de tu sitio, para que el resto del equipo sepa exactamente dónde mirar.",
+        "when": "En cada prueba",
+        "text": "Encuentra cada página, formulario y entrada oculta de tu sitio, para que el resto del equipo sepa exactamente dónde mirar. Empieza por lo que tu sitio muestra a cualquiera, como el sitemap y el código que cargan tus páginas, y prueba direcciones a las que no enlaza ningún menú. Todo lo que encuentra va a un tablero compartido que leen los demás agentes.",
         "steps": {
           "0": "Recorre páginas, scripts y sitemaps",
           "1": "Enumera formularios, parámetros y rutas de API",
-          "2": "Publica el mapa en el tablero compartido"
+          "2": "Anota qué páginas piden iniciar sesión",
+          "3": "Publica el mapa en el tablero compartido"
         }
       },
       "access": {
         "tag": "El probador de cerraduras",
-        "text": "Comprueba si alguien puede entrar donde no debe: en datos de otros clientes, páginas de administración o sesiones antiguas.",
+        "when": "En cada prueba",
+        "text": "Comprueba si alguien puede entrar donde no debe: en datos de otros clientes, páginas de administración o sesiones antiguas. Prueba lo que probaría un cliente curioso o un desconocido, como cambiar un número en una dirección o abrir una página sin iniciar sesión. Se lleva la parte más grande del trabajo del equipo, porque es aquí donde más a menudo empiezan las fugas de datos graves.",
         "steps": {
           "0": "Intercambia ID de cuentas y de registros",
           "1": "Llama a rutas protegidas sin sesión",
-          "2": "Reutiliza tokens antiguos y caducados"
+          "2": "Abre páginas de administración sin iniciar sesión",
+          "3": "Reutiliza tokens antiguos y caducados"
         }
       },
       "injector": {
         "tag": "El probador de resistencia",
-        "text": "Rellena cada campo con datos que tu sitio no espera y observa si se rompe o revela demasiado.",
+        "when": "En cada prueba",
+        "text": "Rellena cada campo con datos que tu sitio no espera y observa si se rompe o revela demasiado. Recorre uno a uno los formularios y parámetros que encontró el Mapper, y lleva la cuenta de lo que ha probado. Un error extraño es solo una pista hasta que una petición y su respuesta demuestren el problema.",
         "steps": {
           "0": "Prueba formularios, cabeceras y parámetros de consulta",
           "1": "Busca inyección de SQL, de scripts y de plantillas",
-          "2": "Se mantiene dentro del consentimiento que diste"
+          "2": "Prueba rutas de archivos y direcciones de otros servidores",
+          "3": "Se mantiene dentro del consentimiento que diste"
         }
       },
       "impact": {
         "tag": "El constructor de pruebas",
-        "text": "Muestra lo que un atacante podría hacer de verdad con un punto débil, para que sepas qué problemas arreglar primero.",
+        "when": "En una prueba Deep",
+        "text": "Muestra lo que un atacante podría hacer de verdad con un punto débil, para que sepas qué problemas arreglar primero. Une hallazgos sueltos en una sola ruta, desde el punto de entrada hasta lo que se podría robar. Con tu consentimiento, demuestra el daño en objetos de prueba que crea él mismo, y deshace cada cambio.",
         "steps": {
           "0": "Encadena hallazgos en una ruta de ataque",
           "1": "Mide lo que está expuesto",
-          "2": "Adjunta la petición, la respuesta y la solución"
+          "2": "Solo cambia sus propios objetos de prueba, y luego los revierte",
+          "3": "Adjunta la petición, la respuesta y la solución"
         }
+      }
+    },
+    "more": {
+      "title": "Y más especialistas",
+      "text": "Otros agentes trabajan junto a ellos, cada uno en su propia parte de tu sitio.",
+      "when": {
+        "every": "En cada prueba",
+        "pentestDeep": "En un Pentest y una prueba Deep"
+      },
+      "agents": {
+        "frontend": "El código que tu sitio envía al navegador",
+        "api": "La API detrás de tus páginas",
+        "cloud": "Los servidores, la configuración y los archivos alrededor de tu sitio",
+        "session": "Inicio de sesión, restablecimiento de contraseñas y sesiones",
+        "logic": "Precios, descuentos y el orden de los pasos"
+      }
+    },
+    "overseer": {
+      "tag": "El agente principal",
+      "text": "El Overseer dirige el equipo y no se fía de la palabra de nadie. Compara lo que afirman los demás agentes con lo que tu sitio respondió de verdad. Un hallazgo que rechaza nunca llega a tu informe.",
+      "steps": {
+        "0": "Guarda una parte del presupuesto para sí, para que siempre haya margen para comprobar",
+        "1": "Repite cada hallazgo alto o crítico con sus propias peticiones",
+        "2": "Solo lee: nunca cambia nada en tu sitio",
+        "3": "Juzga cada hallazgo: probado, probado en parte o rechazado",
+        "4": "Saca a un agente de la prueba cuando afirma más de lo que puede demostrar"
       }
     }
   },

@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "The scout",
-        "text": "Finds every page, form and hidden entrance on your site, so the rest of the team knows exactly where to look.",
+        "when": "In every test",
+        "text": "Finds every page, form and hidden entrance on your site, so the rest of the team knows exactly where to look. It starts from what your site shows anyone, such as the sitemap and the code your pages load, and tries addresses that no menu links to. Everything it finds goes on a shared board that the other agents read.",
         "steps": {
           "0": "Crawls pages, scripts and sitemaps",
           "1": "Lists forms, parameters and API routes",
-          "2": "Posts the map to the shared board"
+          "2": "Notes which pages need a login",
+          "3": "Posts the map to the shared board"
         }
       },
       "access": {
         "tag": "The lock tester",
-        "text": "Checks whether someone can get in where they should not: into other customers' data, admin pages or old sessions.",
+        "when": "In every test",
+        "text": "Checks whether someone can get in where they should not: into other customers' data, admin pages or old sessions. It tries what a curious customer or a stranger would try, such as changing a number in an address or opening a page without logging in. It gets the largest share of the team's work, because serious leaks most often start here.",
         "steps": {
           "0": "Swaps account and record IDs",
           "1": "Calls protected routes without a session",
-          "2": "Replays old and expired tokens"
+          "2": "Opens admin pages without logging in",
+          "3": "Replays old and expired tokens"
         }
       },
       "injector": {
         "tag": "The stress tester",
-        "text": "Fills every field with input your site does not expect, and watches whether it breaks or gives away too much.",
+        "when": "In every test",
+        "text": "Fills every field with input your site does not expect, and watches whether it breaks or gives away too much. It works through the forms and parameters the Mapper found, and keeps count of what it has tried. A strange error is only a lead until a request and its answer prove the problem.",
         "steps": {
           "0": "Tests forms, headers and query parameters",
           "1": "Checks for SQL, script and template injection",
-          "2": "Stays within the consent you gave"
+          "2": "Tries file paths and addresses of other servers",
+          "3": "Stays within the consent you gave"
         }
       },
       "impact": {
         "tag": "The proof builder",
-        "text": "Shows what an attacker could really do with a weak spot, so you know which problems to fix first.",
+        "when": "In a Deep test",
+        "text": "Shows what an attacker could really do with a weak spot, so you know which problems to fix first. It links separate findings into one path, from the way in to what could be taken. With your consent, it proves the damage on test objects it creates itself, and puts every change back.",
         "steps": {
           "0": "Chains findings into an attack path",
           "1": "Measures what is exposed",
-          "2": "Attaches the request, the response and the fix"
+          "2": "Changes only its own test objects, and reverts them",
+          "3": "Attaches the request, the response and the fix"
         }
+      }
+    },
+    "more": {
+      "title": "And more specialists",
+      "text": "Other agents work alongside them, each on its own part of your site.",
+      "when": {
+        "every": "In every test",
+        "pentestDeep": "In a Pentest and a Deep test"
+      },
+      "agents": {
+        "frontend": "The code your site sends to the browser",
+        "api": "The API behind your pages",
+        "cloud": "The servers, settings and files around your site",
+        "session": "Logins, password resets and sessions",
+        "logic": "Prices, discounts and the order of steps"
+      }
+    },
+    "overseer": {
+      "tag": "The lead agent",
+      "text": "The Overseer leads the team and takes nobody's word for it. It checks what the other agents claim against what your site really answered. A finding it rejects never reaches your report.",
+      "steps": {
+        "0": "Keeps part of the budget for itself, so there is always room to check",
+        "1": "Repeats every high and critical finding with its own requests",
+        "2": "Only reads: it never changes anything on your site",
+        "3": "Judges each finding: proven, partly proven or rejected",
+        "4": "Takes an agent off the test when it claims more than it can prove"
       }
     }
   },

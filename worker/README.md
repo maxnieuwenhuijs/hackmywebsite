@@ -9,7 +9,7 @@
 | Variable | Meaning |
 |---|---|
 | `HMW_SCAN_ADAPTER` | `swarm` (default, real) or `mock` |
-| `HMW_SCAN_ENGINE` | `agent` (default: one DSH agent via `runner.mjs`) or `swarm` (ten lanes plus the in-run Overseer via `swarm.mjs`) |
+| `HMW_SCAN_ENGINE` | `agent` (default: one DSH agent via `runner.mjs`) or `swarm` (the swarm via `swarm.mjs`: six read-only lanes for a Quick scan, eight for a Pentest, plus the in-run Overseer; the roster follows the run's mode and the budget, see below) |
 | `HMW_REPORT_LANG` | report language when the run carries none (default `en`) |
 | `DSH_HOME` | the DSH home with the profiles and `.credentials.yaml` (default `%USERPROFILE%\.dsh`) |
 | `ORCAROUTER_API_KEY` | the OrcaRouter key; normally stored in `~/.dsh/.credentials.yaml`, not exported. It is what enables the Orca models below |
@@ -17,6 +17,29 @@
 | `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` | the **fallback** model/provider reported when no OrcaRouter key is configured (default `deepseek-flash` / `deepseek`); ignored for Orca runs |
 | `AI_USD_EUR_RATE` | EUR per USD, for the cap → budget conversion (default 0.92) |
 | `HMW_SCAN_MAX_MS` | safety ceiling for one scan (default 6 hours) |
+| `HMW_RIVAL_TEAM` | `off` (default, no rival) · `auto` (adaptive: rival lanes start on a 12% probe, promoted or dropped) · `1` (always). The production worker sets `auto` |
+
+## Mode and roster: Quick scan or Pentest
+
+The claim carries the run's `mode` (`RECON` or `PENTEST`). The adapter normalises it to
+`recon` / `pentest` and the worker's swarm wrapper forwards it to `startSwarm()` through
+`worker/engine-start.mjs` (`swarmEngineArgs`). The swarm picks its roster from it
+(`swarm.mjs selectRoster`):
+
+| Run mode | Roster (plus the Overseer) | Brief |
+|---|---|---|
+| `recon` (Quick scan) | six lanes: mapper, frontend, api, cloud, authz, injector | "RECON. Read-only by design" and GET/HEAD/OPTIONS only |
+| `pentest` (Pentest, Deep) | eight lanes: the six above plus session and logic | "ACTIVE PENTEST, read-only on state" (ten lanes with `exploiter`/`chain` on aggressive runs from $18) |
+
+The ladder is budget-aware: below $8 every mode gets the three core lanes (mapper, authz,
+injector). With the rival team on (`HMW_RIVAL_TEAM=auto` on the production worker; the code default is off) two rival lanes
+(`rival-api`, `rival-flow`) join every roster on top: in `auto` mode they start on a 12% probe share and are promoted to the full rival share or dropped, in `1` mode they are in from the start; `off` (unset) leaves them out.
+
+Never pass the literal `"swarm"` as the mode: `selectRoster` treats anything that is not `recon` as
+the Pentest roster. Until 2026-12-14 the worker did exactly that, so every live Quick scan ran the
+eight-lane Pentest assignment instead of the six read-only recon lanes the package promises;
+`engine-start.mjs` now forwards the run's mode, and `engine-start.test.mjs` holds the recon/pentest
+mapping against `selectRoster` itself.
 
 ## The model of a run: Flash or Ultra
 

@@ -269,7 +269,7 @@ test("the homepage and the sample report have an address in every language", asy
   assert.match(textOf((await page("/nl")).html), /Gidsen en toepassingen\./);
   // The line the site is named after stays English in every language; the headline under it is translated.
   assert.match(textOf((await page("/nl")).html), /You gotta hack yourself before they wreck yourself\./);
-  assert.match(textOf((await page("/nl")).html), /Laat je website testen door AI-agents, voordat een hacker het doet\./);
+  assert.match(textOf((await page("/nl")).html), /Laat je website testen door AI-agents, voordat hackers het doen\./);
 });
 
 test("a Dutch page links to Dutch pages", async () => {

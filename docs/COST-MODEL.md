@@ -83,8 +83,10 @@ roughly 4.7x Flash). At the same $8 customer price Ultra ran out of tokens and h
 Overseer pass. The first Ultra arms were invalid because the benchmark meter used $5/M for cache read
 instead of the published $0.75/M; see [`ORCA-BENCHMARK-2026-12-09.md`](ORCA-BENCHMARK-2026-12-09.md).
 
-Consequence: Ultra is usable but expensive per finding. A premium checkbox is defensible at roughly
-**€349** for the Quick scan (12.5x of the measured €27.76 Ultra cost), not at 6.25x the current price.
+Consequence: Ultra is usable but expensive per finding, so the shipped Elite design keeps the lanes on
+Flash and puts only the final gate on Ultra (gate multiplier 4 in swarm.mjs): the price uplift is
+**1.45x** on every package (€361 for the Quick scan). That is what packages.ts sells; the flat-Ultra
+€349 estimate below is the earlier proposal.
 The final Overseer pass still has to succeed for a sellable report. **Keep Flash as the default and do
 not change the public prices until the premium path and its final gate are built and tested.**
 

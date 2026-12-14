@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "Speideren",
-        "text": "Finner hver side, hvert skjema og hver skjult inngang på nettstedet ditt, så resten av teamet vet nøyaktig hvor de skal lete.",
+        "when": "I hver test",
+        "text": "Finner hver side, hvert skjema og hver skjult inngang på nettstedet ditt, så resten av teamet vet nøyaktig hvor de skal lete. Den starter med det nettstedet ditt viser alle, som nettstedskartet og koden sidene dine laster inn, og prøver adresser som ingen meny lenker til. Alt den finner, havner på en felles tavle som de andre agentene leser.",
         "steps": {
           "0": "Går gjennom sider, skript og nettstedskart",
           "1": "Lister opp skjemaer, parametere og API-ruter",
-          "2": "Legger kartet på den felles tavlen"
+          "2": "Noterer hvilke sider som krever innlogging",
+          "3": "Legger kartet på den felles tavlen"
         }
       },
       "access": {
         "tag": "Låstesteren",
-        "text": "Sjekker om noen kan komme inn der de ikke skal: i andre kunders data, på adminsider eller i gamle økter.",
+        "when": "I hver test",
+        "text": "Sjekker om noen kan komme inn der de ikke skal: i andre kunders data, på adminsider eller i gamle økter. Den prøver det en nysgjerrig kunde eller en fremmed ville prøvd, som å endre et tall i en adresse eller åpne en side uten å logge inn. Den får den største delen av teamets arbeid, fordi alvorlige datalekkasjer oftest starter her.",
         "steps": {
           "0": "Bytter konto- og post-ID-er",
           "1": "Kaller beskyttede ruter uten økt",
-          "2": "Spiller av gamle og utløpte tokener på nytt"
+          "2": "Åpner adminsider uten å logge inn",
+          "3": "Spiller av gamle og utløpte tokener på nytt"
         }
       },
       "injector": {
         "tag": "Belastningstesteren",
-        "text": "Fyller hvert felt med inndata nettstedet ditt ikke forventer, og ser om det bryter sammen eller avslører for mye.",
+        "when": "I hver test",
+        "text": "Fyller hvert felt med inndata nettstedet ditt ikke forventer, og ser om det bryter sammen eller avslører for mye. Den går gjennom skjemaene og parameterne som Mapper fant, og holder rede på hva den har prøvd. En merkelig feil er bare et spor inntil en forespørsel og svaret på den beviser problemet.",
         "steps": {
           "0": "Tester skjemaer, headere og spørreparametere",
           "1": "Ser etter SQL-, skript- og malinjeksjon",
-          "2": "Holder seg innenfor samtykket du ga"
+          "2": "Prøver filstier og adresser til andre servere",
+          "3": "Holder seg innenfor samtykket du ga"
         }
       },
       "impact": {
         "tag": "Bevisbyggeren",
-        "text": "Viser hva en angriper faktisk kunne gjort med et svakt punkt, så du vet hvilke problemer du bør rette først.",
+        "when": "I en Deep-test",
+        "text": "Viser hva en angriper faktisk kunne gjort med et svakt punkt, så du vet hvilke problemer du bør rette først. Den kobler enkeltfunn sammen til én vei, fra inngangen til det som kunne blitt hentet ut. Med ditt samtykke beviser den skaden på testobjekter den lager selv, og tilbakestiller hver endring.",
         "steps": {
           "0": "Kobler funn sammen til en angrepsvei",
           "1": "Måler hva som er eksponert",
-          "2": "Legger ved forespørselen, svaret og løsningen"
+          "2": "Endrer bare sine egne testobjekter, og tilbakestiller dem",
+          "3": "Legger ved forespørselen, svaret og løsningen"
         }
+      }
+    },
+    "more": {
+      "title": "Og flere spesialister",
+      "text": "Andre agenter jobber ved siden av dem, hver med sin egen del av nettstedet ditt.",
+      "when": {
+        "every": "I hver test",
+        "pentestDeep": "I en Pentest og en Deep-test"
+      },
+      "agents": {
+        "frontend": "Koden nettstedet ditt sender til nettleseren",
+        "api": "API-et bak sidene dine",
+        "cloud": "Serverne, innstillingene og filene rundt nettstedet ditt",
+        "session": "Innlogginger, tilbakestilling av passord og økter",
+        "logic": "Priser, rabatter og rekkefølgen på stegene"
+      }
+    },
+    "overseer": {
+      "tag": "Den ledende agenten",
+      "text": "Overseer leder teamet og tar ingen på ordet. Den sammenligner det de andre agentene påstår, med det nettstedet ditt faktisk svarte. Et funn den avviser, kommer aldri i rapporten din.",
+      "steps": {
+        "0": "Setter av en del av budsjettet til seg selv, så det alltid er rom for kontroll",
+        "1": "Gjentar alle høye og kritiske funn med egne forespørsler",
+        "2": "Leser bare: den endrer aldri noe på nettstedet ditt",
+        "3": "Vurderer hvert funn: bevist, delvis bevist eller avvist",
+        "4": "Tar en agent som påstår mer enn den kan bevise, ut av testen"
       }
     }
   },

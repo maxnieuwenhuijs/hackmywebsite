@@ -3,6 +3,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { PACKAGES, PREMIUM_MODEL, packageForTier, premiumForTier, priceForTier } from "../../src/lib/packages.ts";
 
 test("every package has an Elite option priced above the normal package", () => {
@@ -33,5 +34,20 @@ test("every package declares its Elite slot", () => {
   for (const entry of PACKAGES) {
     assert.ok(entry.premium, entry.tier);
     assert.ok(packageForTier(entry.tier));
+  }
+});
+// The Elite price is not a free number: it is the base price times the swarm's own budget split
+// ((1 - OVERSEER_SLICE) + OVERSEER_SLICE * ELITE_GATE_MULTIPLIER, which keeps the lanes on Flash and
+// the gate on Ultra), rounded to whole euros. Reading swarm.mjs here keeps the two halves in step.
+test("the Elite price follows the swarm's gate multiplier", () => {
+  const source = fs.readFileSync(new URL("../../../../swarm.mjs", import.meta.url), "utf8");
+  const slice = Number(/const OVERSEER_SLICE = ([0-9.]+)/.exec(source)?.[1]);
+  const gate = Number(/const ELITE_GATE_MULTIPLIER = ([0-9.]+)/.exec(source)?.[1]);
+  assert.ok(Number.isFinite(slice) && slice > 0 && slice < 1, "OVERSEER_SLICE found in swarm.mjs");
+  assert.ok(Number.isFinite(gate) && gate > 1, "ELITE_GATE_MULTIPLIER found in swarm.mjs");
+  const uplift = 1 - slice + slice * gate;
+  assert.ok(Math.abs(uplift - 1.45) < 1e-9, `the Elite uplift is ${uplift}`);
+  for (const entry of PACKAGES) {
+    assert.equal(entry.premium.priceCents, Math.round((entry.priceCents * uplift) / 100) * 100, entry.tier);
   }
 });

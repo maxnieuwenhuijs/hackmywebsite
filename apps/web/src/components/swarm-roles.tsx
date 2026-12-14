@@ -5,6 +5,8 @@ import { Icon } from "@/components/icon";
 import { useT } from "@/i18n/client";
 
 // Names stay in English (they are the agents' names); the rest comes from messages (swarmRoles).
+// What each one does is in swarm.mjs (ROLES): Access is the authz lane, Impact the exploiter and chain
+// lanes, which only run in a Deep test. The Overseer and the other specialists are in swarm-team.tsx.
 const AGENTS = [
   { id: "mapper", icon: "travel_explore", name: "Mapper" },
   { id: "access", icon: "key", name: "Access" },
@@ -17,6 +19,8 @@ const WIDE = "(min-width: 64rem)";
 // The fixed site header is 64px tall: a role that is scrolled stays below it, with some room.
 const HEADER_SPACE = 80;
 // The arrow keys, Home and End move the focus between the roles; Enter or Space opens one.
+// Each role has four steps in the messages (swarmRoles.agents.<id>.steps).
+const STEPS = [0, 1, 2, 3];
 const STEP_KEYS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 
 /**
@@ -152,9 +156,14 @@ export function SwarmRoles() {
                     {item.name}
                   </p>
                   <p className="max-w-md text-sm leading-6 text-slate-600 lg:mt-3">{t(`agents.${item.id}.text`)}</p>
+                  {/* In which tests this agent works. */}
+                  <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-blue-700">
+                    <Icon name="schedule" size={14} />
+                    {t(`agents.${item.id}.when`)}
+                  </p>
                 </div>
                 <ol className="space-y-2 lg:space-y-3">
-                  {[0, 1, 2].map((i) => (
+                  {STEPS.map((i) => (
                     <li
                       key={i}
                       style={{ animationDelay: `${140 + i * 120}ms` }}

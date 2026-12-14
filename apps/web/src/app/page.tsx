@@ -15,6 +15,7 @@ import { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
 import type { PackageTier } from "@/lib/packages";
 import { scannerAddressForTags } from "@/lib/scanner-address";
 import { SwarmRoles } from "@/components/swarm-roles";
+import { MoreSpecialists, Overseer } from "@/components/swarm-team";
 import { ReviewMarquee } from "@/components/review-marquee";
 import { ScrollFilm } from "@/components/scroll-film";
 import { ScrollScene } from "@/components/scroll-scene";
@@ -210,6 +211,7 @@ export default async function HomePage() {
   const tf = await getI18n("scrollFilm");
   const tp = await getI18n("packages");
   const tb = await getI18n("tiers.bands");
+  const team = await getT("swarmRoles");
   const scannerAddress = await scannerAddressForTags();
   const price = (cents: number) => priceIn(f, cents);
   // What each package costs when nothing is found, for the note under the packages.
@@ -450,6 +452,13 @@ export default async function HomePage() {
             <ClientMessages namespaces={["swarmRoles"]}>
               <SwarmRoles />
             </ClientMessages>
+          </Reveal>
+          {/* The rest of the team: the specialists that work next to these four, and the Overseer that leads them. */}
+          <Reveal delay={60}>
+            <MoreSpecialists t={team} />
+          </Reveal>
+          <Reveal delay={60}>
+            <Overseer t={team} />
           </Reveal>
           <Reveal delay={120}>
             <Cta label={choose} href={PRICING} className="mt-12">

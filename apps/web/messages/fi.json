@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "Tiedustelija",
-        "text": "Löytää sivustosi jokaisen sivun, lomakkeen ja piilotetun sisäänkäynnin, jotta muu tiimi tietää tarkalleen, mistä etsiä.",
+        "when": "Jokaisessa testissä",
+        "text": "Löytää sivustosi jokaisen sivun, lomakkeen ja piilotetun sisäänkäynnin, jotta muu tiimi tietää tarkalleen, mistä etsiä. Se aloittaa siitä, mitä sivustosi näyttää kaikille, kuten sivukartasta ja koodista, jonka sivusi lataavat, ja kokeilee osoitteita, joihin mikään valikko ei linkitä. Kaikki, mitä se löytää, menee yhteiselle taululle, jota muut agentit lukevat.",
         "steps": {
           "0": "Käy läpi sivut, skriptit ja sivukartat",
           "1": "Luettelee lomakkeet, parametrit ja API-reitit",
-          "2": "Julkaisee kartan yhteiselle taululle"
+          "2": "Merkitsee, mitkä sivut vaativat kirjautumisen",
+          "3": "Julkaisee kartan yhteiselle taululle"
         }
       },
       "access": {
         "tag": "Lukkojen testaaja",
-        "text": "Tarkistaa, pääseekö joku sinne, minne ei pitäisi: muiden asiakkaiden tietoihin, hallintasivuille tai vanhoihin istuntoihin.",
+        "when": "Jokaisessa testissä",
+        "text": "Tarkistaa, pääseekö joku sinne, minne ei pitäisi: muiden asiakkaiden tietoihin, hallintasivuille tai vanhoihin istuntoihin. Se kokeilee sitä, mitä utelias asiakas tai tuntematon ihminen kokeilisi, kuten numeron vaihtamista osoitteessa tai sivun avaamista kirjautumatta. Se saa suurimman osan tiimin työstä, koska vakavat tietovuodot alkavat useimmiten juuri täältä.",
         "steps": {
           "0": "Vaihtaa tili- ja tietuetunnisteita",
           "1": "Kutsuu suojattuja reittejä ilman istuntoa",
-          "2": "Toistaa vanhoja ja vanhentuneita tunnisteita"
+          "2": "Avaa hallintasivuja ilman kirjautumista",
+          "3": "Toistaa vanhoja ja vanhentuneita tunnisteita"
         }
       },
       "injector": {
         "tag": "Rasitustestaaja",
-        "text": "Täyttää jokaisen kentän syötteellä, jota sivustosi ei odota, ja katsoo, hajoaako se tai paljastaako se liikaa.",
+        "when": "Jokaisessa testissä",
+        "text": "Täyttää jokaisen kentän syötteellä, jota sivustosi ei odota, ja katsoo, hajoaako se tai paljastaako se liikaa. Se käy läpi lomakkeet ja parametrit, jotka Mapper löysi, ja pitää kirjaa siitä, mitä se on kokeillut. Outo virhe on vain vihje, kunnes pyyntö ja siihen saatu vastaus todistavat ongelman.",
         "steps": {
           "0": "Testaa lomakkeet, otsakkeet ja kyselyparametrit",
           "1": "Etsii SQL-, skripti- ja templaatti-injektioita",
-          "2": "Pysyy antamasi suostumuksen rajoissa"
+          "2": "Kokeilee tiedostopolkuja ja muiden palvelimien osoitteita",
+          "3": "Pysyy antamasi suostumuksen rajoissa"
         }
       },
       "impact": {
         "tag": "Todisteiden rakentaja",
-        "text": "Näyttää, mitä hyökkääjä voisi oikeasti tehdä heikolla kohdalla, jotta tiedät, mitkä ongelmat korjata ensin.",
+        "when": "Deep-testissä",
+        "text": "Näyttää, mitä hyökkääjä voisi oikeasti tehdä heikolla kohdalla, jotta tiedät, mitkä ongelmat korjata ensin. Se yhdistää erilliset havainnot yhdeksi poluksi, sisäänpääsystä siihen, mitä voitaisiin viedä. Suostumuksellasi se todistaa vahingon testiobjekteilla, jotka se luo itse, ja palauttaa jokaisen muutoksen ennalleen.",
         "steps": {
           "0": "Ketjuttaa havainnot hyökkäyspoluksi",
           "1": "Mittaa, mitä on paljastunut",
-          "2": "Liittää mukaan pyynnön, vastauksen ja korjauksen"
+          "2": "Muuttaa vain omia testiobjektejaan ja palauttaa ne",
+          "3": "Liittää mukaan pyynnön, vastauksen ja korjauksen"
         }
+      }
+    },
+    "more": {
+      "title": "Ja lisää asiantuntijoita",
+      "text": "Niiden rinnalla työskentelee muita agentteja, kukin oman osansa parissa sivustostasi.",
+      "when": {
+        "every": "Jokaisessa testissä",
+        "pentestDeep": "Pentest- ja Deep-testeissä"
+      },
+      "agents": {
+        "frontend": "Koodi, jonka sivustosi lähettää selaimelle",
+        "api": "API sivujesi takana",
+        "cloud": "Palvelimet, asetukset ja tiedostot sivustosi ympärillä",
+        "session": "Kirjautumiset, salasanan palautukset ja istunnot",
+        "logic": "Hinnat, alennukset ja vaiheiden järjestys"
+      }
+    },
+    "overseer": {
+      "tag": "Johtava agentti",
+      "text": "Overseer johtaa tiimiä eikä luota kenenkään pelkkään sanaan. Se vertaa muiden agenttien väitteitä siihen, mitä sivustosi oikeasti vastasi. Havainto, jonka se hylkää, ei koskaan päädy raporttiisi.",
+      "steps": {
+        "0": "Pitää osan budjetista itsellään, jotta tarkistamiselle on aina tilaa",
+        "1": "Toistaa jokaisen korkean ja kriittisen tason havainnon omilla pyynnöillään",
+        "2": "Vain lukee: se ei koskaan muuta mitään sivustollasi",
+        "3": "Arvioi jokaisen havainnon: todistettu, osittain todistettu tai hylätty",
+        "4": "Poistaa testistä agentin, joka väittää enemmän kuin pystyy todistamaan"
       }
     }
   },

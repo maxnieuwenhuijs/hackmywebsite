@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "Izvidnik",
-        "text": "Najde vsako stran, obrazec in skrit vhod na vašem spletnem mestu, da preostala ekipa natančno ve, kje iskati.",
+        "when": "V vsakem testu",
+        "text": "Najde vsako stran, obrazec in skrit vhod na vašem spletnem mestu, da preostala ekipa natančno ve, kje iskati. Začne pri tem, kar vaše spletno mesto pokaže vsakomur, na primer pri zemljevidu strani in kodi, ki jo nalagajo vaše strani, in preizkuša naslove, na katere ne vodi noben meni. Vse, kar najde, zapiše na skupno tablo, ki jo berejo drugi agenti.",
         "steps": {
           "0": "Pregleda strani, skripte in zemljevide strani",
           "1": "Popiše obrazce, parametre in poti API",
-          "2": "Objavi zemljevid na skupni tabli"
+          "2": "Zabeleži, katere strani zahtevajo prijavo",
+          "3": "Objavi zemljevid na skupni tabli"
         }
       },
       "access": {
         "tag": "Preizkuševalec ključavnic",
-        "text": "Preveri, ali lahko kdo pride tja, kamor ne bi smel: do podatkov drugih strank, skrbniških strani ali starih sej.",
+        "when": "V vsakem testu",
+        "text": "Preveri, ali lahko kdo pride tja, kamor ne bi smel: do podatkov drugih strank, skrbniških strani ali starih sej. Poskuša to, kar bi poskusila radovedna stranka ali neznana oseba, na primer spremeniti številko v naslovu ali odpreti stran brez prijave. Dobi največji delež dela ekipe, ker se resna uhajanja podatkov najpogosteje začnejo prav tukaj.",
         "steps": {
           "0": "Zamenja ID-je računov in zapisov",
           "1": "Kliče zaščitene poti brez seje",
-          "2": "Ponovno uporabi stare in potekle žetone"
+          "2": "Odpira skrbniške strani brez prijave",
+          "3": "Ponovno uporabi stare in potekle žetone"
         }
       },
       "injector": {
         "tag": "Preizkuševalec obremenitve",
-        "text": "Vsako polje napolni z vnosi, ki jih vaše spletno mesto ne pričakuje, in opazuje, ali se zlomi ali izda preveč.",
+        "when": "V vsakem testu",
+        "text": "Vsako polje napolni z vnosi, ki jih vaše spletno mesto ne pričakuje, in opazuje, ali se zlomi ali izda preveč. Obdela obrazce in parametre, ki jih je našel Mapper, in vodi evidenco o tem, kaj je že poskusil. Nenavadna napaka je le namig, dokler težave ne dokažeta zahteva in odgovor nanjo.",
         "steps": {
           "0": "Testira obrazce, glave in parametre poizvedb",
           "1": "Preveri vbrizgavanje SQL, skript in predlog",
-          "2": "Ostane v mejah soglasja, ki ste ga dali"
+          "2": "Preizkuša poti do datotek in naslove drugih strežnikov",
+          "3": "Ostane v mejah soglasja, ki ste ga dali"
         }
       },
       "impact": {
         "tag": "Graditelj dokazov",
-        "text": "Pokaže, kaj bi napadalec res lahko naredil s šibko točko, da veste, katere težave odpraviti najprej.",
+        "when": "V testu Deep",
+        "text": "Pokaže, kaj bi napadalec res lahko naredil s šibko točko, da veste, katere težave odpraviti najprej. Ločene ugotovitve poveže v eno pot, od vhoda do tega, kar bi se dalo ukrasti. Z vašim soglasjem dokaže škodo na testnih objektih, ki jih ustvari sam, in vsako spremembo povrne.",
         "steps": {
           "0": "Poveže ugotovitve v pot napada",
           "1": "Izmeri, kaj je izpostavljeno",
-          "2": "Priloži zahtevo, odgovor in rešitev"
+          "2": "Spreminja samo svoje testne objekte in jih povrne",
+          "3": "Priloži zahtevo, odgovor in rešitev"
         }
+      }
+    },
+    "more": {
+      "title": "In še več specialistov",
+      "text": "Ob njih delajo tudi drugi agenti, vsak na svojem delu vašega spletnega mesta.",
+      "when": {
+        "every": "V vsakem testu",
+        "pentestDeep": "V testih Pentest in Deep"
+      },
+      "agents": {
+        "frontend": "Koda, ki jo vaše spletno mesto pošlje brskalniku",
+        "api": "API za vašimi stranmi",
+        "cloud": "Strežniki, nastavitve in datoteke okoli vašega spletnega mesta",
+        "session": "Prijave, ponastavitve gesel in seje",
+        "logic": "Cene, popusti in vrstni red korakov"
+      }
+    },
+    "overseer": {
+      "tag": "Vodilni agent",
+      "text": "Overseer vodi ekipo in nikomur ne verjame na besedo. To, kar trdijo drugi agenti, primerja s tem, kar je vaše spletno mesto res odgovorilo. Ugotovitev, ki jo zavrne, nikoli ne pride v vaše poročilo.",
+      "steps": {
+        "0": "Zadrži del proračuna zase, da vedno ostane prostor za preverjanje",
+        "1": "Ponovi vsako visoko in kritično ugotovitev s svojimi zahtevami",
+        "2": "Samo bere: na vašem spletnem mestu nikoli ničesar ne spremeni",
+        "3": "Oceni vsako ugotovitev: dokazana, delno dokazana ali zavrnjena",
+        "4": "Odstrani agenta iz testa, ko trdi več, kot lahko dokaže"
       }
     }
   },

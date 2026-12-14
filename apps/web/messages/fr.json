@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "L’éclaireur",
-        "text": "Trouve chaque page, formulaire et entrée cachée de votre site, pour que le reste de l’équipe sache exactement où chercher.",
+        "when": "Dans chaque test",
+        "text": "Trouve chaque page, formulaire et entrée cachée de votre site, pour que le reste de l’équipe sache exactement où chercher. Il part de ce que votre site montre à tout le monde, comme le sitemap et le code que chargent vos pages, et essaie des adresses vers lesquelles aucun menu ne renvoie. Tout ce qu’il trouve va sur un tableau partagé que les autres agents lisent.",
         "steps": {
           "0": "Parcourt les pages, scripts et sitemaps",
           "1": "Recense les formulaires, paramètres et routes d’API",
-          "2": "Publie la carte sur le tableau partagé"
+          "2": "Note les pages qui demandent une connexion",
+          "3": "Publie la carte sur le tableau partagé"
         }
       },
       "access": {
         "tag": "Le testeur de serrures",
-        "text": "Vérifie si quelqu’un peut entrer là où il ne devrait pas : dans les données d’autres clients, les pages d’administration ou d’anciennes sessions.",
+        "when": "Dans chaque test",
+        "text": "Vérifie si quelqu’un peut entrer là où il ne devrait pas : dans les données d’autres clients, les pages d’administration ou d’anciennes sessions. Il essaie ce qu’un client curieux ou un inconnu essaierait, comme changer un numéro dans une adresse ou ouvrir une page sans se connecter. Il reçoit la plus grande part du travail de l’équipe, car c’est ici que les fuites de données graves commencent le plus souvent.",
         "steps": {
           "0": "Échange les identifiants de compte et d’enregistrement",
           "1": "Appelle des routes protégées sans session",
-          "2": "Rejoue des jetons anciens et expirés"
+          "2": "Ouvre les pages d’administration sans connexion",
+          "3": "Rejoue des jetons anciens et expirés"
         }
       },
       "injector": {
         "tag": "Le testeur de résistance",
-        "text": "Remplit chaque champ avec des saisies inattendues pour votre site, et observe s’il plante ou en révèle trop.",
+        "when": "Dans chaque test",
+        "text": "Remplit chaque champ avec des saisies inattendues pour votre site, et observe s’il plante ou en révèle trop. Il passe en revue, un par un, les formulaires et paramètres trouvés par le Mapper, et tient le compte de ce qu’il a essayé. Une erreur étrange n’est qu’une piste, jusqu’à ce qu’une requête et sa réponse prouvent le problème.",
         "steps": {
           "0": "Teste les formulaires, en-têtes et paramètres de requête",
           "1": "Recherche les injections SQL, de script et de template",
-          "2": "Reste dans les limites du consentement que vous avez donné"
+          "2": "Essaie des chemins de fichiers et des adresses d’autres serveurs",
+          "3": "Reste dans les limites du consentement que vous avez donné"
         }
       },
       "impact": {
         "tag": "Le constructeur de preuves",
-        "text": "Montre ce qu’un attaquant pourrait réellement faire d’un point faible, pour que vous sachiez quels problèmes corriger en premier.",
+        "when": "Dans un test Deep",
+        "text": "Montre ce qu’un attaquant pourrait réellement faire d’un point faible, pour que vous sachiez quels problèmes corriger en premier. Il relie des constats isolés en un seul chemin, du point d’entrée jusqu’à ce qui pourrait être volé. Avec votre consentement, il prouve les dégâts sur des objets de test qu’il crée lui-même, et annule chaque modification.",
         "steps": {
           "0": "Enchaîne les constats en un scénario d’attaque",
           "1": "Mesure ce qui est exposé",
-          "2": "Joint la requête, la réponse et la correction"
+          "2": "Modifie seulement ses propres objets de test, puis les rétablit",
+          "3": "Joint la requête, la réponse et la correction"
         }
+      }
+    },
+    "more": {
+      "title": "Et d’autres spécialistes",
+      "text": "D’autres agents travaillent à leurs côtés, chacun sur sa propre partie de votre site.",
+      "when": {
+        "every": "Dans chaque test",
+        "pentestDeep": "Dans un Pentest et un test Deep"
+      },
+      "agents": {
+        "frontend": "Le code que votre site envoie au navigateur",
+        "api": "L’API derrière vos pages",
+        "cloud": "Les serveurs, réglages et fichiers autour de votre site",
+        "session": "Connexions, réinitialisations de mot de passe et sessions",
+        "logic": "Prix, remises et ordre des étapes"
+      }
+    },
+    "overseer": {
+      "tag": "L’agent principal",
+      "text": "L’Overseer dirige l’équipe et ne croit personne sur parole. Il compare ce que les autres agents affirment avec ce que votre site a vraiment répondu. Un constat qu’il rejette n’arrive jamais dans votre rapport.",
+      "steps": {
+        "0": "Garde pour lui une partie du budget, pour qu’il reste toujours de quoi vérifier",
+        "1": "Reproduit chaque constat élevé ou critique avec ses propres requêtes",
+        "2": "Lit seulement : il ne modifie jamais rien sur votre site",
+        "3": "Juge chaque constat : prouvé, partiellement prouvé ou rejeté",
+        "4": "Retire un agent du test quand il affirme plus qu’il ne peut prouver"
       }
     }
   },

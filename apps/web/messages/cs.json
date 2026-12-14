@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "Průzkumník",
-        "text": "Najde každou stránku, formulář i skrytý vstup na vašem webu, aby zbytek týmu přesně věděl, kam se dívat.",
+        "when": "V každém testu",
+        "text": "Najde každou stránku, formulář i skrytý vstup na vašem webu, aby zbytek týmu přesně věděl, kam se dívat. Začíná tím, co váš web ukáže komukoli, například mapou webu a kódem, který vaše stránky načítají, a zkouší adresy, na které neodkazuje žádné menu. Vše, co najde, umístí na sdílenou nástěnku, kterou čtou ostatní agenti.",
         "steps": {
           "0": "Prochází stránky, skripty a mapy webu",
           "1": "Sepisuje formuláře, parametry a API cesty",
-          "2": "Zveřejní mapu na sdílené nástěnce"
+          "2": "Zaznamenává, které stránky vyžadují přihlášení",
+          "3": "Zveřejní mapu na sdílené nástěnce"
         }
       },
       "access": {
         "tag": "Tester zámků",
-        "text": "Ověřuje, zda se někdo nedostane tam, kam nemá: k datům jiných zákazníků, na administrátorské stránky nebo do starých relací.",
+        "when": "V každém testu",
+        "text": "Ověřuje, zda se někdo nedostane tam, kam nemá: k datům jiných zákazníků, na administrátorské stránky nebo do starých relací. Zkouší to, co by zkusil zvědavý zákazník nebo cizí člověk, například změnit číslo v adrese nebo otevřít stránku bez přihlášení. Dostává největší díl práce týmu, protože vážné úniky dat nejčastěji začínají právě tady.",
         "steps": {
           "0": "Zaměňuje ID účtů a záznamů",
           "1": "Volá chráněné cesty bez relace",
-          "2": "Znovu použije staré a prošlé tokeny"
+          "2": "Otevírá administrátorské stránky bez přihlášení",
+          "3": "Znovu použije staré a prošlé tokeny"
         }
       },
       "injector": {
         "tag": "Zátěžový tester",
-        "text": "Vyplní každé pole vstupy, které váš web nečeká, a sleduje, zda se nerozbije nebo neprozradí příliš mnoho.",
+        "when": "V každém testu",
+        "text": "Vyplní každé pole vstupy, které váš web nečeká, a sleduje, zda se nerozbije nebo neprozradí příliš mnoho. Prochází formuláře a parametry, které našel Mapper, a vede si přehled o tom, co už vyzkoušel. Podivná chyba je jen stopa, dokud problém neprokáže požadavek a odpověď na něj.",
         "steps": {
           "0": "Testuje formuláře, hlavičky a parametry dotazů",
           "1": "Hledá SQL, skriptové a šablonové injekce",
-          "2": "Drží se v mezích vašeho souhlasu"
+          "2": "Zkouší cesty k souborům a adresy jiných serverů",
+          "3": "Drží se v mezích vašeho souhlasu"
         }
       },
       "impact": {
         "tag": "Tvůrce důkazů",
-        "text": "Ukáže, co by útočník se slabým místem skutečně mohl udělat, abyste věděli, které problémy opravit nejdřív.",
+        "when": "V testu Deep",
+        "text": "Ukáže, co by útočník se slabým místem skutečně mohl udělat, abyste věděli, které problémy opravit nejdřív. Spojuje jednotlivé nálezy do jedné cesty, od místa vstupu až k tomu, co by se dalo ukrást. S vaším souhlasem prokáže škodu na testovacích objektech, které si sám vytvoří, a každou změnu vrátí zpět.",
         "steps": {
           "0": "Spojuje nálezy do cesty útoku",
           "1": "Měří, co je odhaleno",
-          "2": "Přikládá požadavek, odpověď a opravu"
+          "2": "Mění jen své vlastní testovací objekty a změny vrací zpět",
+          "3": "Přikládá požadavek, odpověď a opravu"
         }
+      }
+    },
+    "more": {
+      "title": "A další specialisté",
+      "text": "Vedle nich pracují další agenti, každý na své části vašeho webu.",
+      "when": {
+        "every": "V každém testu",
+        "pentestDeep": "V testech Pentest a Deep"
+      },
+      "agents": {
+        "frontend": "Kód, který váš web posílá do prohlížeče",
+        "api": "API za vašimi stránkami",
+        "cloud": "Servery, nastavení a soubory kolem vašeho webu",
+        "session": "Přihlášení, obnova hesla a relace",
+        "logic": "Ceny, slevy a pořadí kroků"
+      }
+    },
+    "overseer": {
+      "tag": "Vedoucí agent",
+      "text": "Overseer vede tým a nikomu nic nevěří na slovo. Porovnává, co tvrdí ostatní agenti, s tím, co váš web skutečně odpověděl. Nález, který zamítne, se nikdy nedostane do vaší zprávy.",
+      "steps": {
+        "0": "Nechává si část rozpočtu pro sebe, aby vždy zbylo místo na kontrolu",
+        "1": "Opakuje každý vysoký a kritický nález vlastními požadavky",
+        "2": "Jen čte: na vašem webu nikdy nic nemění",
+        "3": "Posuzuje každý nález: prokázaný, částečně prokázaný nebo zamítnutý",
+        "4": "Vyřadí agenta z testu, když tvrdí víc, než dokáže prokázat"
       }
     }
   },

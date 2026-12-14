@@ -34,8 +34,10 @@ export type TestPackage = {
    */
   expertReview: boolean;
   /**
-   * The optional Elite-agent variant of this package (2026-12-09). The Quick-scan price is measured;
-   * the larger tiers use the same 40% uplift provisionally until they are benchmarked on their own scope.
+   * The optional Elite-agent variant of this package (2026-12-09). An Elite run keeps the lanes on
+   * Flash and puts the final gate on Ultra with gate multiplier 4 (swarm.mjs), so the price is
+   * (1 - 0.15) + 0.15 x 4 = 1.45 times the normal price, rounded to whole euros. The unit test
+   * premium.test.mjs holds that derivation against swarm.mjs.
    */
   premium: PremiumOption | null;
   summary: string;

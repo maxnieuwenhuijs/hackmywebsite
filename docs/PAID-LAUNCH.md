@@ -11,6 +11,19 @@ and the app contract is [`../deploy/README.md`](../deploy/README.md); where they
 payments, no worker", this file is the paid-launch variant.
 
 
+## Known defect, fixed 2026-12-14: Quick scans ran the Pentest roster
+
+The worker's swarm wrapper passed `mode: "swarm"` to `startSwarm()` instead of the run's mode, and
+`selectRoster()` treats anything that is not `recon` as the eight-lane Pentest roster with its
+"ACTIVE PENTEST" brief. Every live Quick scan therefore ran the Pentest assignment (eight lanes and
+possibly rival lanes) instead of the promised six read-only lanes (GET, HEAD and OPTIONS only); the
+reports of the four test runs on reislastminute.nl came from that roster. All four runs belong to the
+owner's own account (`info@hackmywebsite.ai`), so no third-party customer was affected. Fixed in
+`worker/engine-start.mjs` (+ `engine-start.test.mjs`): the run's `mode` is forwarded, the old `"swarm"`
+value can only fall back to the read-only recon roster. A worker restart picks it up. The Quick
+scans also came with the pentest roster's larger budget split; the pricing and clean-fee rules are
+unchanged and the caps still cover a recon run.
+
 ## 1. Ready in the repository
 
 - [x] Portal code, legal pages and the order-to-legal tie-up: branch `claude/homepage-landing-portal-01d8b2`

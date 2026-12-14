@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "O batedor",
-        "text": "Encontra todas as páginas, formulários e entradas escondidas do seu site, para que o resto da equipa saiba exatamente onde procurar.",
+        "when": "Em cada teste",
+        "text": "Encontra todas as páginas, formulários e entradas escondidas do seu site, para que o resto da equipa saiba exatamente onde procurar. Começa pelo que o seu site mostra a qualquer pessoa, como o sitemap e o código que as suas páginas carregam, e experimenta endereços para onde nenhum menu leva. Tudo o que encontra vai para um quadro partilhado que os outros agentes leem.",
         "steps": {
           "0": "Percorre páginas, scripts e sitemaps",
           "1": "Lista formulários, parâmetros e rotas de API",
-          "2": "Publica o mapa no quadro partilhado"
+          "2": "Anota as páginas que exigem início de sessão",
+          "3": "Publica o mapa no quadro partilhado"
         }
       },
       "access": {
         "tag": "O testador de fechaduras",
-        "text": "Verifica se alguém consegue entrar onde não devia: nos dados de outros clientes, em páginas de administração ou em sessões antigas.",
+        "when": "Em cada teste",
+        "text": "Verifica se alguém consegue entrar onde não devia: nos dados de outros clientes, em páginas de administração ou em sessões antigas. Experimenta o que um cliente curioso ou um desconhecido experimentaria, como mudar um número num endereço ou abrir uma página sem iniciar sessão. Fica com a maior fatia do trabalho da equipa, porque é aqui que as fugas de dados graves começam com mais frequência.",
         "steps": {
           "0": "Troca IDs de contas e de registos",
           "1": "Chama rotas protegidas sem sessão",
-          "2": "Reutiliza tokens antigos e expirados"
+          "2": "Abre páginas de administração sem iniciar sessão",
+          "3": "Reutiliza tokens antigos e expirados"
         }
       },
       "injector": {
         "tag": "O testador de esforço",
-        "text": "Preenche cada campo com dados que o seu site não espera e observa se falha ou revela demasiado.",
+        "when": "Em cada teste",
+        "text": "Preenche cada campo com dados que o seu site não espera e observa se falha ou revela demasiado. Percorre um a um os formulários e parâmetros que o Mapper encontrou, e mantém a conta do que já experimentou. Um erro estranho é apenas uma pista, até que um pedido e a respetiva resposta provem o problema.",
         "steps": {
           "0": "Testa formulários, cabeçalhos e parâmetros de consulta",
           "1": "Procura injeção de SQL, scripts e templates",
-          "2": "Fica dentro do consentimento que deu"
+          "2": "Experimenta caminhos de ficheiros e endereços de outros servidores",
+          "3": "Fica dentro do consentimento que deu"
         }
       },
       "impact": {
         "tag": "O construtor de provas",
-        "text": "Mostra o que um atacante poderia realmente fazer com um ponto fraco, para que saiba que problemas corrigir primeiro.",
+        "when": "Num teste Deep",
+        "text": "Mostra o que um atacante poderia realmente fazer com um ponto fraco, para que saiba que problemas corrigir primeiro. Liga conclusões isoladas num único caminho, desde o ponto de entrada até ao que poderia ser roubado. Com o seu consentimento, prova o dano em objetos de teste que ele próprio cria, e desfaz cada alteração.",
         "steps": {
           "0": "Encadeia conclusões num caminho de ataque",
           "1": "Mede o que está exposto",
-          "2": "Anexa o pedido, a resposta e a correção"
+          "2": "Altera apenas os seus próprios objetos de teste, e reverte-os",
+          "3": "Anexa o pedido, a resposta e a correção"
         }
+      }
+    },
+    "more": {
+      "title": "E mais especialistas",
+      "text": "Outros agentes trabalham ao lado deles, cada um numa parte própria do seu site.",
+      "when": {
+        "every": "Em cada teste",
+        "pentestDeep": "Num Pentest e num teste Deep"
+      },
+      "agents": {
+        "frontend": "O código que o seu site envia para o navegador",
+        "api": "A API por detrás das suas páginas",
+        "cloud": "Os servidores, as definições e os ficheiros à volta do seu site",
+        "session": "Início de sessão, reposição da palavra-passe e sessões",
+        "logic": "Preços, descontos e a ordem dos passos"
+      }
+    },
+    "overseer": {
+      "tag": "O agente principal",
+      "text": "O Overseer lidera a equipa e não acredita na palavra de ninguém. Compara o que os outros agentes afirmam com o que o seu site respondeu de facto. Uma conclusão que rejeita nunca chega ao seu relatório.",
+      "steps": {
+        "0": "Guarda uma parte do orçamento para si, para que haja sempre margem para verificar",
+        "1": "Repete cada conclusão alta ou crítica com os seus próprios pedidos",
+        "2": "Só lê: nunca altera nada no seu site",
+        "3": "Avalia cada conclusão: provada, provada em parte ou rejeitada",
+        "4": "Retira um agente do teste quando ele afirma mais do que consegue provar"
       }
     }
   },

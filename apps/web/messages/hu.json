@@ -1552,39 +1552,73 @@
     "agents": {
       "mapper": {
         "tag": "A felderítő",
-        "text": "Megtalál minden oldalt, űrlapot és rejtett bejáratot az oldalán, így a csapat többi tagja pontosan tudja, hol keressen.",
+        "when": "Minden tesztben",
+        "text": "Megtalál minden oldalt, űrlapot és rejtett bejáratot az oldalán, így a csapat többi tagja pontosan tudja, hol keressen. Abból indul ki, amit az oldala bárkinek megmutat, például az oldaltérképből és az oldalai által betöltött kódból, és olyan címeket is kipróbál, amelyekre egyetlen menü sem mutat. Minden, amit talál, egy közös táblára kerül, amelyet a többi ügynök olvas.",
         "steps": {
           "0": "Bejárja az oldalakat, szkripteket és oldaltérképeket",
           "1": "Listázza az űrlapokat, paramétereket és API-útvonalakat",
-          "2": "Kiteszi a térképet a közös táblára"
+          "2": "Feljegyzi, mely oldalakhoz kell bejelentkezés",
+          "3": "Kiteszi a térképet a közös táblára"
         }
       },
       "access": {
         "tag": "A zártesztelő",
-        "text": "Ellenőrzi, hogy be lehet-e jutni oda, ahová nem szabadna: más ügyfelek adataihoz, adminoldalakra vagy régi munkamenetekbe.",
+        "when": "Minden tesztben",
+        "text": "Ellenőrzi, hogy be lehet-e jutni oda, ahová nem szabadna: más ügyfelek adataihoz, adminoldalakra vagy régi munkamenetekbe. Azt próbálja ki, amit egy kíváncsi ügyfél vagy egy idegen próbálna, például átír egy számot egy címben, vagy bejelentkezés nélkül nyit meg egy oldalt. A csapat munkájának legnagyobb része rá jut, mert a komoly adatszivárgások leggyakrabban itt kezdődnek.",
         "steps": {
           "0": "Felcseréli a fiók- és rekordazonosítókat",
           "1": "Munkamenet nélkül hív védett útvonalakat",
-          "2": "Régi és lejárt tokeneket játszik vissza"
+          "2": "Bejelentkezés nélkül nyit meg adminoldalakat",
+          "3": "Régi és lejárt tokeneket játszik vissza"
         }
       },
       "injector": {
         "tag": "A terhelési tesztelő",
-        "text": "Minden mezőt olyan bevitellel tölt ki, amire az oldala nem számít, és figyeli, hogy összeomlik-e, vagy túl sokat árul-e el.",
+        "when": "Minden tesztben",
+        "text": "Minden mezőt olyan bevitellel tölt ki, amire az oldala nem számít, és figyeli, hogy összeomlik-e, vagy túl sokat árul-e el. Sorra veszi az űrlapokat és paramétereket, amelyeket a Mapper talált, és nyilvántartja, mit próbált már ki. Egy furcsa hiba csak nyom, amíg egy kérés és a rá adott válasz be nem bizonyítja a problémát.",
         "steps": {
           "0": "Teszteli az űrlapokat, fejléceket és lekérdezési paramétereket",
           "1": "SQL-, szkript- és sabloninjektálást keres",
-          "2": "Az Ön által adott hozzájárulás keretein belül marad"
+          "2": "Fájlútvonalakat és más szerverek címeit próbálja ki",
+          "3": "Az Ön által adott hozzájárulás keretein belül marad"
         }
       },
       "impact": {
         "tag": "A bizonyítékgyűjtő",
-        "text": "Megmutatja, mit tehetne valójában egy támadó egy gyenge ponttal, így tudja, mely problémákat javítsa először.",
+        "when": "Deep tesztben",
+        "text": "Megmutatja, mit tehetne valójában egy támadó egy gyenge ponttal, így tudja, mely problémákat javítsa először. A különálló megállapításokat egyetlen útvonallá fűzi össze, a bejutás módjától addig, amit el lehetne vinni. Az Ön hozzájárulásával a kárt olyan tesztobjektumokon bizonyítja, amelyeket maga hoz létre, és minden módosítást visszavon.",
         "steps": {
           "0": "A megállapításokat támadási útvonallá fűzi",
           "1": "Felméri, mi érhető el",
-          "2": "Csatolja a kérést, a választ és a javítást"
+          "2": "Csak a saját tesztobjektumait módosítja, és visszaállítja őket",
+          "3": "Csatolja a kérést, a választ és a javítást"
         }
+      }
+    },
+    "more": {
+      "title": "És további specialisták",
+      "text": "Mellettük más ügynökök is dolgoznak, mindegyik az oldala egy külön részén.",
+      "when": {
+        "every": "Minden tesztben",
+        "pentestDeep": "Pentest és Deep tesztekben"
+      },
+      "agents": {
+        "frontend": "A kód, amelyet az oldala a böngészőnek küld",
+        "api": "Az oldalai mögötti API",
+        "cloud": "Az oldala körüli szerverek, beállítások és fájlok",
+        "session": "Bejelentkezések, jelszó-visszaállítások és munkamenetek",
+        "logic": "Árak, kedvezmények és a lépések sorrendje"
+      }
+    },
+    "overseer": {
+      "tag": "A vezető ügynök",
+      "text": "Az Overseer vezeti a csapatot, és senki szavára nem hagyatkozik. Összeveti, amit a többi ügynök állít, azzal, amit az oldala valójában válaszolt. Az általa elutasított megállapítás soha nem kerül a jelentésébe.",
+      "steps": {
+        "0": "A keret egy részét megtartja magának, hogy mindig maradjon hely az ellenőrzésre",
+        "1": "Minden magas és kritikus megállapítást a saját kéréseivel ismétel meg",
+        "2": "Csak olvas: soha semmit nem módosít az oldalán",
+        "3": "Minden megállapítást minősít: bizonyított, részben bizonyított vagy elutasított",
+        "4": "Kivonja a tesztből azt az ügynököt, amely többet állít, mint amennyit bizonyítani tud"
       }
     }
   },
