@@ -108,7 +108,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 <Logo />
               </Link>
               <p className="mt-5 flex max-w-xs items-start gap-2.5 text-sm leading-6 text-slate-600">
-                <Icon name="verified_user" size={18} className="mt-0.5 shrink-0 text-blue-600" />
+                <Icon name="verified_user" size={18} className="mt-0.5 shrink-0 text-slate-600" />
                 {t("tagline")}
               </p>
             </div>
@@ -153,7 +153,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 {COMPANY.map(({ key, icon, value, href }) => (
                   <div key={key} className="flex items-start gap-2.5">
                     <dt className="sr-only">{t(`company.${key}`)}</dt>
-                    <Icon name={icon} size={17} className="mt-0.5 shrink-0 text-blue-600" />
+                    <Icon name={icon} size={17} className="mt-0.5 shrink-0 text-slate-600" />
                     <dd className="min-w-0 break-words text-slate-600">
                       {/* The name, the address and the number read left to right, also on an Arabic page. */}
                       {href && value ? (
