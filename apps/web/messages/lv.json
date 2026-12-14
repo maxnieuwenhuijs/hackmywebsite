@@ -1589,6 +1589,10 @@
     "more": {
       "title": "Un vēl citi speciālisti",
       "text": "Kopā ar viņiem strādā arī citi aģenti, katrs pie savas jūsu vietnes daļas.",
+      "when": {
+        "every": "Katrā testā",
+        "pentestDeep": "Pentest un Deep testos"
+      },
       "agents": {
         "frontend": "Kods, ko jūsu vietne sūta pārlūkprogrammai",
         "api": "API aiz jūsu lapām",

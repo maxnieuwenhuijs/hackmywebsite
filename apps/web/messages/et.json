@@ -1589,6 +1589,10 @@
     "more": {
       "title": "Ja veel spetsialiste",
       "text": "Nendega koos töötavad ka teised agendid, igaüks oma osaga teie saidist.",
+      "when": {
+        "every": "Igas testis",
+        "pentestDeep": "Pentest- ja Deep testides"
+      },
       "agents": {
         "frontend": "Kood, mille teie sait brauserile saadab",
         "api": "API teie lehtede taga",

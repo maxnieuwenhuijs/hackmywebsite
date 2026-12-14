@@ -1589,6 +1589,10 @@
     "more": {
       "title": "그 밖의 전문 에이전트",
       "text": "다른 에이전트도 함께 일하며, 각자 사이트의 한 부분을 맡습니다.",
+      "when": {
+        "every": "모든 테스트에서",
+        "pentestDeep": "Pentest와 Deep 테스트에서"
+      },
       "agents": {
         "frontend": "사이트가 브라우저로 보내는 코드",
         "api": "페이지 뒤의 API",

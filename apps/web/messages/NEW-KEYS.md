@@ -190,6 +190,7 @@ locale file has all of them.
 | `swarmRoles.agents.<id>.when` | 4 | New: in which tests the agent works. |
 | `swarmRoles.agents.<id>.steps.2` | 4 | New step; the old third step moved to `steps.3`. |
 | `swarmRoles.more.*` | 7 | New: the other specialists (Frontend, API, Cloud, Session, Logic). |
+| `swarmRoles.more.when.*` | 2 | New (same day, after the worker forwards the run's mode): in which tests the specialists work. `every` repeats the cards' "In every test"; `pentestDeep` is for Session and Logic. |
 | `swarmRoles.overseer.*` | 7 | New: the Overseer, its tag, its text and five steps. |
 
 Never translate the agent names (`messages/README.md`, "Never translate"). If the swarm changes

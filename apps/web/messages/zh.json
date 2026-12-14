@@ -1589,6 +1589,10 @@
     "more": {
       "title": "还有更多专业智能体",
       "text": "其他智能体与它们一起工作，各自负责您网站的一部分。",
+      "when": {
+        "every": "在每次测试中",
+        "pentestDeep": "在 Pentest 和 Deep 测试中"
+      },
       "agents": {
         "frontend": "您的网站发送给浏览器的代码",
         "api": "页面背后的 API",

@@ -1589,6 +1589,10 @@
     "more": {
       "title": "Og flere specialister",
       "text": "Andre agenter arbejder side om side med dem, hver på sin egen del af dit site.",
+      "when": {
+        "every": "I hver test",
+        "pentestDeep": "I en Pentest og en Deep-test"
+      },
       "agents": {
         "frontend": "Den kode, dit site sender til browseren",
         "api": "API'et bag dine sider",

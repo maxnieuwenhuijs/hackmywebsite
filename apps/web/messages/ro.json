@@ -1589,6 +1589,10 @@
     "more": {
       "title": "Și alți specialiști",
       "text": "Alături de ei lucrează și alți agenți, fiecare pe propria parte din site-ul dvs.",
+      "when": {
+        "every": "În fiecare test",
+        "pentestDeep": "În testele Pentest și Deep"
+      },
       "agents": {
         "frontend": "Codul pe care site-ul dvs. îl trimite browserului",
         "api": "API-ul din spatele paginilor dvs.",
