@@ -42,8 +42,8 @@ DBPASS="$(python3 -c "import sys,urllib.parse as u;print(u.urlparse(sys.argv[1])
 DBNAME="$(python3 -c "import sys,urllib.parse as u;print(u.urlparse(sys.argv[1]).path.lstrip('/'))" "$DBURL")"
 PEPPER="$(grep -E '^WORKER_TOKEN_PEPPER=' "$ENVF" | head -1 | cut -d= -f2- | tr -d '"')"
 
-sql() { docker exec -i deploy-db-1 mariadb -u"$DBUSER" -p"$DBPASS" "$DBNAME" -N -B -e "$1"; }
-run() { docker exec -i deploy-db-1 mariadb -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "$1"; }
+sql() { docker exec deploy-db-1 mariadb -u"$DBUSER" -p"$DBPASS" "$DBNAME" -N -B -e "$1" </dev/null; }
+run() { docker exec deploy-db-1 mariadb -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "$1" </dev/null; }
 new_id() { python3 -c 'import uuid;print("c"+uuid.uuid4().hex[:24])'; }
 new_token() { python3 -c 'import secrets;print("hmw_wk_"+secrets.token_urlsafe(32))'; }
 token_hash() { python3 -c 'import hashlib,sys;print(hashlib.sha256((sys.argv[1]+":"+sys.argv[2]).encode()).hexdigest())' "$1" "$PEPPER"; }
@@ -152,9 +152,15 @@ write_env() {
 }
 
 setup_routes() {
-  local i ip uid table prio
-  while read -r i ip _; do
-    case "$i" in ''|'#'*) continue ;; esac
+  local i ip table prio line
+  local -a map_lines
+  mapfile -t map_lines < <(grep -vE '^[[:space:]]*(#|$)' "$MAP_FILE")
+  for line in "${map_lines[@]}"; do
+    read -r i ip _ <<< "$line"
+    if ! id "hmw$i" >/dev/null 2>&1; then
+      warn "user hmw$i does not exist yet; instance $i skipped (run setup first)"
+      continue
+    fi
     ip link show "$IFACE" >/dev/null 2>&1 || die "interface $IFACE missing"
     if ! ip -4 addr show "$IFACE" | grep -q " $ip/"; then
       ip addr add "$ip/$PREFIX" dev "$IFACE" || { warn "could not add $ip"; continue; }
@@ -172,7 +178,7 @@ setup_routes() {
       ip rule add uidrange "$(id -u "hmw$i")-$(id -u "hmw$i")" lookup "$table" priority "$prio"
     fi
     log "route for hmw$i via $ip (table $table)"
-  done < "$MAP_FILE"
+  done
 }
 
 install_units() {
@@ -263,15 +269,17 @@ setup() {
   pool_group
   local templates; templates="$(shared_paths)"
   local created=()
-  local i ip token
-  while read -r i ip _; do
-    case "$i" in ''|'#'*) continue ;; esac
+  local i ip token line
+  local -a map_lines
+  mapfile -t map_lines < <(grep -vE '^[[:space:]]*(#|$)' "$MAP_FILE")
+  for line in "${map_lines[@]}"; do
+    read -r i ip _ <<< "$line"
     ensure_user "$i"
     seed_dsh "$i"
     token="$(write_env "$i" "$ip" "$templates")"
     register_worker "$i" "$ip" "$token"
     created+=("$i:$ip")
-  done < "$MAP_FILE"
+  done
   setup_routes
   install_units
   systemctl enable --now hmw-egress-pool >/dev/null 2>&1 || systemctl restart hmw-egress-pool
@@ -295,15 +303,17 @@ verify() {
   log "policy rules"
   ip rule show
   log "per user egress"
-  local i ip
-  while read -r i ip _; do
-    case "$i" in ''|'#'*) continue ;; esac
+  local i ip line
+  local -a map_lines
+  mapfile -t map_lines < <(grep -vE '^[[:space:]]*(#|$)' "$MAP_FILE")
+  for line in "${map_lines[@]}"; do
+    read -r i ip _ <<< "$line"
     if id "hmw$i" >/dev/null 2>&1; then
       printf 'hmw%s -> ' "$i"
       runuser -u "hmw$i" -- curl -fsS --max-time 10 https://api.ipify.org 2>/dev/null || echo "(no answer)"
       echo "    expected $ip"
     fi
-  done < "$MAP_FILE"
+  done
   log "workers"
   sql "select name,status,egressIp,egressRange,timestampdiff(second,lastSeenAt,now()) from Worker order by name;"
   log "instances"
