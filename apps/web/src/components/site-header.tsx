@@ -27,6 +27,9 @@ export async function SiteHeader() {
           <Link className="hidden text-slate-500 hover:text-slate-900 lg:block" href={href("/guides")}>
             {t("guides")}
           </Link>
+          <Link className="hidden text-slate-500 hover:text-slate-900 lg:block" href={href("/referral")}>
+            {t("referral")}
+          </Link>
           <a className="hidden text-slate-500 hover:text-slate-900 lg:block" href={href("/#pricing")}>
             {t("pricing")}
           </a>
@@ -45,6 +48,7 @@ export async function SiteHeader() {
               { href: href("/sample-report"), label: t("sampleReport") },
               { href: href("/intel"), label: t("intel") },
               { href: href("/guides"), label: t("guides") },
+              { href: href("/referral"), label: t("referral") },
               { href: href("/#pricing"), label: t("pricing") },
               { href: "/login", label: t("signIn") },
             ]}

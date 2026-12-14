@@ -103,6 +103,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               <Link className="hover:text-slate-900" href={hrefFor(locale, "/guides")}>
                 {t("guides")}
               </Link>
+              <Link className="hover:text-slate-900" href={hrefFor(locale, "/referral")}>
+                {t("referral")}
+              </Link>
               <Link className="hover:text-slate-900" href="/start">
                 {t("start")}
               </Link>
