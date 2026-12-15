@@ -1713,6 +1713,25 @@
       "change": "Ändern"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Demo ansehen",
+    "intro": "Melden Sie sich mit den Daten an, die Sie von uns erhalten haben. Sie sehen einen echten Test mit geänderten Angaben.",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "errors": {
+      "wrong": "Der Benutzername oder das Passwort stimmt nicht.",
+      "rate": "Zu viele Versuche. Warten Sie {minutes} Minuten und versuchen Sie es erneut.",
+      "unavailable": "Die Demo ist gerade nicht verfügbar."
+    },
+    "banner": "Demokonto. Sie können alles ansehen, aber nichts bestellen oder ändern.",
+    "refused": "Das geht im Demokonto nicht. Sie können alles ansehen, aber nichts bestellen oder ändern.",
+    "report": {
+      "ready": "Bereit zum Ansehen",
+      "body": "Einen echten Bericht versiegeln wir mit Ihrem eigenen Schlüssel: Nur Sie können ihn öffnen. Dieses Beispiel öffnet sich sofort.",
+      "open": "Bericht öffnen"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Anmeldeadresse bestätigen | hackmywebsite.ai",
     "eyebrow": "Anmeldeadresse",

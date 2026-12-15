@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { RedirectType, redirect } from "next/navigation";
-import { requireUser } from "@/lib/authz";
+import { requireWriter } from "@/lib/authz";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { requestMeta } from "@/lib/request-meta";
 import { addDomain, confirmEmailCode, devVerify, findOwnDomain, removeDomain, sendEmailCode, switchMailboxByOwner, verifyPublished } from "@/lib/verification";
@@ -33,7 +33,7 @@ async function ownDomain(userId: string, formData: FormData) {
 }
 
 export async function addDomainAction(formData: FormData) {
-  const user = await requireUser();
+  const user = await requireWriter();
   if (!checkRateLimit({ key: `domain-add:${user.id}`, limit: 20, windowMs: TEN_MINUTES }).allowed) back(null, { error: "rate" });
   const result = await addDomain({ user, hostname: formData.get("hostname"), meta: await requestMeta() });
   if (!result.ok) back(null, { error: result.error });
@@ -43,7 +43,7 @@ export async function addDomainAction(formData: FormData) {
 
 /** "Check now" for DNS, file and meta, and the code form of the role-mailbox method. */
 export async function verifyDomainAction(formData: FormData) {
-  const user = await requireUser();
+  const user = await requireWriter();
   const domain = await ownDomain(user.id, formData);
   if (!domain) back(null, { error: "domain" });
   const method = String(formData.get("method") || "");
@@ -76,7 +76,7 @@ export async function verifyDomainAction(formData: FormData) {
 
 /** Mail a code to one role mailbox of the domain. The code itself never comes back to the browser. */
 export async function sendEmailCodeAction(formData: FormData) {
-  const user = await requireUser();
+  const user = await requireWriter();
   const domain = await ownDomain(user.id, formData);
   if (!domain) back(null, { error: "domain" });
   if (!checkRateLimit({ key: `email-code:${user.id}`, limit: 10, windowMs: TEN_MINUTES }).allowed) back(domain.id, { method: "email", error: "rate" });
@@ -92,7 +92,7 @@ export async function sendEmailCodeAction(formData: FormData) {
  * staff switch it on. Off holds for every account that holds the host.
  */
 export async function switchMailboxAction(formData: FormData) {
-  const user = await requireUser();
+  const user = await requireWriter();
   const domain = await ownDomain(user.id, formData);
   if (!domain) back(null, { error: "domain" });
   if (!checkRateLimit({ key: `mailbox-switch:${user.id}`, limit: 20, windowMs: TEN_MINUTES }).allowed) back(domain.id, { method: "email", error: "rate" });
@@ -109,7 +109,7 @@ export async function switchMailboxAction(formData: FormData) {
  * Refused while an assessment for the domain is open. Proofs and authorization records are kept.
  */
 export async function removeDomainAction(formData: FormData) {
-  const user = await requireUser();
+  const user = await requireWriter();
   const domain = await ownDomain(user.id, formData);
   if (!domain) back(null, { error: "domain" });
   if (formData.get("confirm") !== "remove") back(domain.id, { remove: "confirm" });

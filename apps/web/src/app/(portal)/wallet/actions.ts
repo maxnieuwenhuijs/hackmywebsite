@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireUser } from "@/lib/authz";
+import { requireWriter } from "@/lib/authz";
 import { notify } from "@/lib/notifications";
 import { parseTopupAmount } from "@/lib/pricing";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -11,7 +11,7 @@ import { topUpDev } from "@/lib/wallet";
 import { getLocale } from "@/i18n/server";
 
 export async function topUpAction(formData: FormData) {
-  const user = await requireUser();
+  const user = await requireWriter();
   // An account whose deletion is scheduled takes no new money (S3a): staff decide what happens to what is there.
   if (user.status !== "ACTIVE") redirect("/wallet?error=deletion");
   const limit = checkRateLimit({ key: `topup:${user.id}`, limit: 10, windowMs: 10 * 60 * 1000 });

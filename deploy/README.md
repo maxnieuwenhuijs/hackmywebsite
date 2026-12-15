@@ -58,6 +58,7 @@ curl -fsS https://app.example.com/api/health
 - The `migrate` service runs `prisma migrate deploy` before the web container starts.
 - Background jobs run on timers inside the web process: mail retries, stuck runs and stop orders, credit expiry, lapsed verifications and retention. No cron entry is needed. If you want to run a job from outside, call `POST /api/internal/jobs/<email|runs|credits|verification|retention>` with the header `x-cron-secret: <CRON_SECRET>`.
 - Two volumes hold files that are not in the database: `report-data` (the sealed reports, `/app/data/reports`) and `authorization-data` (uploaded signed authorizations, `/app/data/authorizations`). See Backups.
+- The demo account (`/demo`, see `apps/web/README.md`) reads `demo/pack.json` and `demo/report.html` in the `report-data` volume. To put them there, from `deploy`: `tar -C <folder of both files> -cf - pack.json report.html | docker compose --env-file .env.production exec -T web sh -c "mkdir -p /app/data/reports/demo && tar -xmf - -C /app/data/reports/demo"`. The `m` gives the files the time of the copy, which is how the portal sees that they are new.
 
 ## Production settings
 

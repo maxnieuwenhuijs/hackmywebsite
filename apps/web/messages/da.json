@@ -1713,6 +1713,25 @@
       "change": "Skift"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Se demoen",
+    "intro": "Log ind med de oplysninger, du har fået af os. Du ser en rigtig test med ændrede oplysninger.",
+    "username": "Brugernavn",
+    "password": "Adgangskode",
+    "errors": {
+      "wrong": "Brugernavnet eller adgangskoden er ikke rigtig.",
+      "rate": "For mange forsøg. Vent {minutes} minutter, og prøv igen.",
+      "unavailable": "Demoen er ikke tilgængelig lige nu."
+    },
+    "banner": "Demokonto. Du kan se alt, men ikke bestille eller ændre noget.",
+    "refused": "Det kan du ikke i demokontoen. Du kan se alt, men ikke bestille eller ændre noget.",
+    "report": {
+      "ready": "Klar til at se",
+      "body": "En rigtig rapport forsegler vi med din egen nøgle: kun du kan åbne den. Dette eksempel åbner med det samme.",
+      "open": "Åbn rapporten"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Bekræft en loginadresse | hackmywebsite.ai",
     "eyebrow": "Loginadresse",

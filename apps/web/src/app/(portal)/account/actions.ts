@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { cancelDeletion, requestDeletion } from "@/lib/account-deletion";
-import { requireUser } from "@/lib/authz";
+import { requireWriter } from "@/lib/authz";
 import { customerActor } from "@/lib/audit";
 import { cancelEmailChange, requestEmailChange, type RequestRefusal } from "@/lib/email-change";
 
@@ -29,14 +29,14 @@ const REFUSALS: Record<RequestRefusal, string> = {
 };
 
 export async function askEmailChangeAction(formData: FormData) {
-  const user = await requireUser();
+  const user = await requireWriter();
   const result = await requestEmailChange({ userId: user.id, newEmail: formData.get("newEmail"), source: "customer", actor: customerActor(user.email) });
   revalidatePath("/account");
   redirect(result.ok ? "/account?ok=email-requested" : `/account?error=${REFUSALS[result.reason]}`);
 }
 
 export async function withdrawEmailChangeAction() {
-  const user = await requireUser();
+  const user = await requireWriter();
   const result = await cancelEmailChange({ userId: user.id, actor: customerActor(user.email), by: "customer" });
   revalidatePath("/account");
   redirect(result.ok ? "/account?ok=email-cancelled" : "/account?error=email-none");
@@ -44,7 +44,7 @@ export async function withdrawEmailChangeAction() {
 
 /** "Delete account": scheduled 7 days ahead, with a mail to the account address. Pressing twice is one request. */
 export async function askDeletionAction(formData: FormData) {
-  const user = await requireUser();
+  const user = await requireWriter();
   if (formData.get("confirm") !== "on") redirect("/account?error=delete-confirm");
   const result = await requestDeletion({ userId: user.id, source: "customer", actor: customerActor(user.email) });
   revalidatePath("/account");
@@ -54,7 +54,7 @@ export async function askDeletionAction(formData: FormData) {
 
 /** Cancel the scheduled deletion, signed in, before its date. */
 export async function withdrawDeletionAction() {
-  const user = await requireUser();
+  const user = await requireWriter();
   const result = await cancelDeletion({ userId: user.id, actor: customerActor(user.email), by: "customer" });
   revalidatePath("/account");
   redirect(result.ok ? "/account?ok=delete-cancelled" : "/account?error=delete-none");

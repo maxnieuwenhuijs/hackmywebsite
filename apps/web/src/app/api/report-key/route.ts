@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/authz";
+import { isDemoEmail } from "@/lib/demo-account-core";
 import { checkRateLimit, getRequestIp, rateLimitResponse } from "@/lib/rate-limit";
 import { saveReportKey } from "@/lib/report-bundle";
 
@@ -16,6 +17,8 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  // The shared demo account changes nothing (requireWriter does the same for the forms of the portal).
+  if (isDemoEmail(user.email)) return NextResponse.json({ error: "The demo account cannot change anything." }, { status: 403 });
   const limit = checkRateLimit({
     key: `report-key:${user.id}:${getRequestIp(request)}`,
     limit: 10,

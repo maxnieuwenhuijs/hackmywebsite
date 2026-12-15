@@ -1713,6 +1713,25 @@
       "change": "Muuda"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Vaadake demot",
+    "intro": "Logige sisse andmetega, mille saite meilt. Näete päris testi, mille andmeid on muudetud.",
+    "username": "Kasutajanimi",
+    "password": "Parool",
+    "errors": {
+      "wrong": "Kasutajanimi või parool ei ole õige.",
+      "rate": "Liiga palju katseid. Oodake {minutes} minutit ja proovige uuesti.",
+      "unavailable": "Demo ei ole praegu saadaval."
+    },
+    "banner": "Demokonto. Saate kõike vaadata, kuid ei saa midagi tellida ega muuta.",
+    "refused": "Demokontol see ei õnnestu. Saate kõike vaadata, kuid ei saa midagi tellida ega muuta.",
+    "report": {
+      "ready": "Valmis vaatamiseks",
+      "body": "Päris aruande pitseerime teie enda võtmega: ainult teie saate selle avada. See näide avaneb kohe.",
+      "open": "Ava aruanne"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Kinnita sisselogimisaadress | hackmywebsite.ai",
     "eyebrow": "Sisselogimisaadress",

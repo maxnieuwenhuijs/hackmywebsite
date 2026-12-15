@@ -1713,6 +1713,25 @@
       "change": "Keisti"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Peržiūrėkite demonstraciją",
+    "intro": "Prisijunkite duomenimis, kuriuos gavote iš mūsų. Matysite tikrą testą su pakeistais duomenimis.",
+    "username": "Naudotojo vardas",
+    "password": "Slaptažodis",
+    "errors": {
+      "wrong": "Naudotojo vardas arba slaptažodis neteisingas.",
+      "rate": "Per daug bandymų. Palaukite {minutes} min. ir bandykite dar kartą.",
+      "unavailable": "Demonstracija šiuo metu nepasiekiama."
+    },
+    "banner": "Demonstracinė paskyra. Galite viską peržiūrėti, bet negalite nieko užsakyti ar pakeisti.",
+    "refused": "Demonstracinėje paskyroje to padaryti negalima. Galite viską peržiūrėti, bet negalite nieko užsakyti ar pakeisti.",
+    "report": {
+      "ready": "Paruošta peržiūrai",
+      "body": "Tikrą ataskaitą užantspauduojame jūsų raktu: ją atidaryti galite tik jūs. Šis pavyzdys atsidaro iš karto.",
+      "open": "Atidaryti ataskaitą"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Patvirtinkite prisijungimo adresą | hackmywebsite.ai",
     "eyebrow": "Prisijungimo adresas",

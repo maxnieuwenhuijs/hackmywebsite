@@ -1713,6 +1713,25 @@
       "change": "Mainīt"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Apskatiet demonstrāciju",
+    "intro": "Pierakstieties ar datiem, ko saņēmāt no mums. Jūs redzēsiet īstu testu ar mainītiem datiem.",
+    "username": "Lietotājvārds",
+    "password": "Parole",
+    "errors": {
+      "wrong": "Lietotājvārds vai parole nav pareiza.",
+      "rate": "Pārāk daudz mēģinājumu. Uzgaidiet {minutes} minūtes un mēģiniet vēlreiz.",
+      "unavailable": "Demonstrācija pašlaik nav pieejama."
+    },
+    "banner": "Demonstrācijas konts. Jūs varat apskatīt visu, bet neko nevarat pasūtīt vai mainīt.",
+    "refused": "Demonstrācijas kontā tas nav iespējams. Jūs varat apskatīt visu, bet neko nevarat pasūtīt vai mainīt.",
+    "report": {
+      "ready": "Gatavs apskatei",
+      "body": "Īstu ziņojumu mēs aizzīmogojam ar jūsu pašu atslēgu: to varat atvērt tikai jūs. Šis piemērs atveras uzreiz.",
+      "open": "Atvērt ziņojumu"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Apstipriniet pierakstīšanās adresi | hackmywebsite.ai",
     "eyebrow": "Pierakstīšanās adrese",

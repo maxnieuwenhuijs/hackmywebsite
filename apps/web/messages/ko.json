@@ -1713,6 +1713,25 @@
       "change": "변경"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "데모 보기",
+    "intro": "저희가 드린 정보로 로그인하세요. 내용 일부를 바꾼 실제 테스트를 볼 수 있습니다.",
+    "username": "사용자 이름",
+    "password": "비밀번호",
+    "errors": {
+      "wrong": "사용자 이름 또는 비밀번호가 맞지 않습니다.",
+      "rate": "시도 횟수가 너무 많습니다. {minutes}분 후에 다시 시도하세요.",
+      "unavailable": "지금은 데모를 이용할 수 없습니다."
+    },
+    "banner": "데모 계정입니다. 모두 볼 수 있지만 주문하거나 변경할 수는 없습니다.",
+    "refused": "데모 계정에서는 할 수 없습니다. 모두 볼 수 있지만 주문하거나 변경할 수는 없습니다.",
+    "report": {
+      "ready": "바로 볼 수 있음",
+      "body": "실제 보고서는 본인의 키로 봉인되어 본인만 열 수 있습니다. 이 예시는 바로 열립니다.",
+      "open": "보고서 열기"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "로그인 주소 확인 | hackmywebsite.ai",
     "eyebrow": "로그인 주소",

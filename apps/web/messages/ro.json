@@ -1713,6 +1713,25 @@
       "change": "Schimbați"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Vedeți demo-ul",
+    "intro": "Autentificați-vă cu datele primite de la noi. Veți vedea un test real cu date modificate.",
+    "username": "Nume de utilizator",
+    "password": "Parolă",
+    "errors": {
+      "wrong": "Numele de utilizator sau parola nu sunt corecte.",
+      "rate": "Prea multe încercări. Așteptați {minutes} minute și încercați din nou.",
+      "unavailable": "Demo-ul nu este disponibil momentan."
+    },
+    "banner": "Cont demo. Puteți vedea tot, dar nu puteți comanda sau modifica nimic.",
+    "refused": "Acest lucru nu este posibil în contul demo. Puteți vedea tot, dar nu puteți comanda sau modifica nimic.",
+    "report": {
+      "ready": "Gata de vizualizat",
+      "body": "Un raport real îl sigilăm cu propria dvs. cheie: doar dvs. îl puteți deschide. Acest exemplu se deschide imediat.",
+      "open": "Deschideți raportul"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Confirmați o adresă de autentificare | hackmywebsite.ai",
     "eyebrow": "Adresă de autentificare",

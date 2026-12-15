@@ -141,7 +141,8 @@ export function maskSecrets(text: string): string {
 
 /** A test of the customer who asks. Nothing of what it found is in it. */
 export type ChatTest = { package: string; elite: boolean; status: string; host: string; createdAt: Date };
-export type ChatCustomer = { id: string; tests: ChatTest[] };
+/** `id` is what the limits per account count. Null for the shared demo account: its visitors count per address only. */
+export type ChatCustomer = { id: string | null; tests: ChatTest[] };
 
 /** The only rows of the database a question reads: this account's own latest tests, and no finding or report of them. */
 export function ownTestsQuery(userId: string) {
@@ -372,8 +373,8 @@ export async function answerChat(request: Request, deps: ChatDeps): Promise<Resp
 
   const over =
     overLimit({ key: `chat:address-day:${address}`, ...CHAT_LIMITS.addressDay }) ??
-    (customer && overLimit({ key: `chat:account-minute:${customer.id}`, ...CHAT_LIMITS.accountMinute })) ??
-    (customer && overLimit({ key: `chat:account-day:${customer.id}`, ...CHAT_LIMITS.accountDay }));
+    (customer?.id ? overLimit({ key: `chat:account-minute:${customer.id}`, ...CHAT_LIMITS.accountMinute }) : null) ??
+    (customer?.id ? overLimit({ key: `chat:account-day:${customer.id}`, ...CHAT_LIMITS.accountDay }) : null);
   if (over) return over;
   // Last, so that questions which are refused anyway do not use it up for the others.
   if (overLimit({ key: "chat:site-day", limit: provider.siteDay, windowMs: DAY })) {

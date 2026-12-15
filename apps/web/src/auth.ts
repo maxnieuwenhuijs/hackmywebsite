@@ -9,9 +9,12 @@ import Resend from "next-auth/providers/resend";
 import { DEFAULT_RETURN_PATH, returnPathFromUrl } from "@/app/login/return-path";
 import { adminActor, audit, customerActor } from "@/lib/audit";
 import { prisma } from "@/lib/db";
+import { ensureDemoAccount } from "@/lib/demo-account";
+import { DEMO_SIGN_IN_LIMIT, demoCredentialsOk, isDemoEmail } from "@/lib/demo-account-core";
 import { devFlag } from "@/lib/dev-flags";
 import { SIGN_IN_LIMITS, SIGN_IN_LINK_MINUTES, normalizeAddress } from "@/lib/email-core";
 import { emailMode, sendSignInEmail } from "@/lib/email-sender";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { requestMetaFrom } from "@/lib/request-meta";
 import { SESSION_COOKIE_SECONDS } from "@/lib/session-core";
 import { noteActivity, readSession, startSession } from "@/lib/sessions";
@@ -49,6 +52,14 @@ export class SignInMailError extends AuthError {
 export class SignInCodeError extends CredentialsSignin {
   constructor(reason: "wrong" | "locked" | "rate") {
     super(`The sign-in code was refused (${reason})`);
+    this.code = reason;
+  }
+}
+
+/** Why the demo name and password did not sign anyone in. The demo page turns `code` into a message. */
+export class DemoSignInError extends CredentialsSignin {
+  constructor(reason: "wrong" | "rate" | "unavailable") {
+    super(`The demo sign-in was refused (${reason})`);
     this.code = reason;
   }
 }
@@ -288,6 +299,23 @@ if (emailMode() === "resend") {
   );
 }
 
+// The shared demo account (src/lib/demo-account.ts): its name and password, typed on /demo.
+providers.push(
+  Credentials({
+    id: "demo",
+    name: "Demo account",
+    credentials: { username: { label: "Username" }, password: { label: "Password", type: "password" } },
+    async authorize(credentials, request) {
+      const ip = requestMetaFrom(request).ip ?? "unknown";
+      if (!checkRateLimit({ key: `demo-sign-in:${ip}`, ...DEMO_SIGN_IN_LIMIT }).allowed) throw new DemoSignInError("rate");
+      if (!demoCredentialsOk(credentials?.username, credentials?.password)) throw new DemoSignInError("wrong");
+      const account = await ensureDemoAccount();
+      if (!account) throw new DemoSignInError("unavailable");
+      return account;
+    },
+  }),
+);
+
 // Local deployments only (dev-flags): sign in as any address without mail.
 if (devFlag("ALLOW_DEV_LOGIN")) {
   providers.push(
@@ -332,6 +360,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         console.warn(`[auth] sign-in code refused: ${error.code}`);
         return;
       }
+      if (error instanceof DemoSignInError) {
+        console.warn(`[auth] demo sign-in refused: ${error.code}`);
+        return;
+      }
       const name = error instanceof AuthError ? error.type : error.name;
       if (name === "Verification") {
         console.warn("[auth] a sign-in link was opened again or after it expired");
@@ -364,15 +396,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const email = normalizeAddress(user.email);
         if (!id || !email) return null;
         const account = await bootstrapAccount(id, email);
-        // A new account gets the origin that waited for its address (src/lib/signup-origin.ts). Never in the way.
-        await claimSignupOrigin(id, email);
-        // A NEW account gets the referrer of the hmw_ref cookie (src/lib/referrals.ts); an existing
-        // account is never attributed again. Never in the way of a sign-in.
         const isNewAccount = Boolean(isNewUser || (user as { firstSignIn?: boolean }).firstSignIn);
-        await claimReferralAttribution(id, email, isNewAccount);
-        // Remember the language this person signed in with (mail and the sealed report use it).
-        const chosen = await requestLocaleOrNull();
-        if (chosen) await saveUserLocale(id, chosen).catch(() => undefined);
+        // The demo account is shared: nobody who signs in to it says where it came from or which language it has.
+        if (!isDemoEmail(email)) {
+          // A new account gets the origin that waited for its address (src/lib/signup-origin.ts). Never in the way.
+          await claimSignupOrigin(id, email);
+          // A NEW account gets the referrer of the hmw_ref cookie (src/lib/referrals.ts); an existing
+          // account is never attributed again. Never in the way of a sign-in.
+          await claimReferralAttribution(id, email, isNewAccount);
+          // Remember the language this person signed in with (mail and the sealed report use it).
+          const chosen = await requestLocaleOrNull();
+          if (chosen) await saveUserLocale(id, chosen).catch(() => undefined);
+        }
         // One row per completed sign-in, with the caller's address and browser (audit() reads them
         // from the request). Written before the session exists: no row, no sign-in.
         await audit({
@@ -381,7 +416,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           target: `user:${id}`,
           userId: id,
           meta: {
-            method: provider?.provider === "dev" ? "dev" : provider?.provider === "mail-code" ? "mail_code" : "magic_link",
+            method:
+              provider?.provider === "dev" || provider?.provider === "demo"
+                ? provider.provider
+                : provider?.provider === "mail-code" ? "mail_code" : "magic_link",
             firstSignIn: isNewAccount,
           },
         });
@@ -415,6 +453,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       const token = ("token" in message ? message.token : null) as SessionToken | null;
       const id = typeof token?.id === "string" ? token.id : typeof token?.sub === "string" ? token.sub : null;
       if (!id) return;
+      // The demo account is shared: signing out ends this visitor's session only, and the others stay.
+      if (typeof token?.email === "string" && isDemoEmail(token.email)) {
+        if (typeof token.sid === "string") await prisma.session.deleteMany({ where: { sessionToken: token.sid, userId: id } });
+        await audit({ actor: actorFor(token.email), action: "auth.sign_out", target: `user:${id}`, userId: id, meta: { scope: "this session" } });
+        return;
+      }
       const revoked = await prisma.user.updateMany({ where: { id }, data: { sessionsValidFrom: new Date() } });
       if (revoked.count === 0) return;
       await prisma.session.deleteMany({ where: { userId: id } });

@@ -1713,6 +1713,25 @@
       "change": "更改"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "查看演示",
+    "intro": "请使用我们提供给您的信息登录。您将看到一次真实的测试，其中的信息已更改。",
+    "username": "用户名",
+    "password": "密码",
+    "errors": {
+      "wrong": "用户名或密码不正确。",
+      "rate": "尝试次数过多。请等待 {minutes} 分钟后重试。",
+      "unavailable": "演示目前无法使用。"
+    },
+    "banner": "演示账户。您可以查看所有内容，但不能下单或更改任何内容。",
+    "refused": "演示账户无法执行此操作。您可以查看所有内容，但不能下单或更改任何内容。",
+    "report": {
+      "ready": "可以查看",
+      "body": "真实报告会用您自己的密钥封存：只有您能打开。此示例可直接打开。",
+      "open": "打开报告"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "确认登录地址 | hackmywebsite.ai",
     "eyebrow": "登录地址",

@@ -1713,6 +1713,25 @@
       "change": "Wijzig"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Bekijk de demo",
+    "intro": "Log in met de gegevens die je van ons hebt gekregen. Je ziet een echte test met aangepaste gegevens.",
+    "username": "Gebruikersnaam",
+    "password": "Wachtwoord",
+    "errors": {
+      "wrong": "De gebruikersnaam of het wachtwoord klopt niet.",
+      "rate": "Te veel pogingen. Wacht {minutes} minuten en probeer het opnieuw.",
+      "unavailable": "De demo is nu even niet beschikbaar."
+    },
+    "banner": "Demo-account. Je kunt alles bekijken, maar niets bestellen of wijzigen.",
+    "refused": "Dat kan niet in het demo-account. Je kunt alles bekijken, maar niets bestellen of wijzigen.",
+    "report": {
+      "ready": "Klaar om te bekijken",
+      "body": "Een echt rapport verzegelen we met je eigen sleutel: alleen jij kunt het openen. Dit voorbeeld open je zo.",
+      "open": "Rapport openen"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Inlogadres bevestigen | hackmywebsite.ai",
     "eyebrow": "Inlogadres",

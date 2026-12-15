@@ -194,6 +194,16 @@ The internal cost and the multiplier are never shown to a customer.
 - The decrypted HTML is treated as hostile input: it is shown in a sandboxed frame with a content security policy injected in front of it. The same holds for the print copy. The customer can download the HTML, a ZIP with the HTML and a manifest, or print to PDF.
 - Only hashes of codes and links are stored. A notification never carries a link or a code.
 
+### Demo account
+
+`/demo` signs a visitor in to one shared account (`demo@hackmywebsite.ai`) with a name and a password, to look around in the portal. It shows one finished test of demosite.com with its report. Nothing links to the page and it is `noindex`: whoever is to see the demo gets the address.
+
+- It looks at everything and changes nothing. `requireWriter()` (`src/lib/authz.ts`) refuses every form of the portal, and the API routes that change something refuse it themselves. A new form uses `requireWriter()`, not `requireUser()`: `tests/unit/demo-account.test.mjs` fails otherwise.
+- No mail ever leaves for it, it can never be staff, and signing out ends the session of that visitor only.
+- What it shows stands on the server and never in this repository: `pack.json` (`runId`, `findings`, `thoughts`) and `report.html` in `REPORT_STORAGE_DIR/demo`. Without them the sign-in says that the demo is not available. The first demo sign-in makes the account and its test (`src/lib/demo-account.ts`); a newer `pack.json` is taken over at the next one.
+- Everybody with the demo password can read that report. Put an anonymised one there, never the report of a customer.
+- The password is stored as a hash in `src/lib/demo-account-core.ts`.
+
 ## Mail
 
 Every mail goes through `src/lib/email-sender.ts`, in one house template: `queueEmail()` for everything except the sign-in mail, which `sendSignInEmail()` sends at once. The outbox (`EmailOutbox`) gives each queued mail five attempts, with waits of 1, 5, 15 and 60 minutes. A mail with an expiry is never sent late. A newer mail with the same dedupe key replaces an older unsent one. The body is removed as soon as the mail has left. The sign-in mail is tried once, and its link and code are never stored.

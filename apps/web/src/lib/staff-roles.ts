@@ -46,10 +46,13 @@ export function listedAddresses(value: string | null | undefined): string[] {
     .filter(Boolean);
 }
 
+/** The shared demo account (DEMO_EMAIL in src/lib/demo-account-core.ts) is never staff, whatever a list says. */
+const NEVER_STAFF = "demo@hackmywebsite.ai";
+
 /** The staff role of an address: the highest list it is on, or null for a customer. */
 export function staffRoleFor(email: string | null | undefined, env: Env = process.env): StaffRole | null {
   const wanted = (email || "").trim().toLowerCase();
-  if (!wanted) return null;
+  if (!wanted || wanted === NEVER_STAFF) return null;
   for (const role of ["ADMIN", "OPS", "SUPPORT"] as const) {
     if (listedAddresses(env[STAFF_ROLE_LISTS[role]]).includes(wanted)) return role;
   }

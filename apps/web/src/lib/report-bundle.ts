@@ -4,6 +4,7 @@ import path from "node:path";
 import { prisma } from "@/lib/db";
 import { Prisma } from "@prisma/client";
 import { audit, customerActor } from "@/lib/audit";
+import { DEMO_EMAIL } from "@/lib/demo-account-core";
 import { devFlag, isLocalDeployment } from "@/lib/dev-flags";
 import { SCRUBBED_TEXT } from "@/lib/email-core";
 import { queueEmail } from "@/lib/email-sender";
@@ -869,7 +870,8 @@ const REPORT_RETENTION_DAYS = 90;
  * stopped being stored, and the sealed report with its ciphertext and stored findings
  * 90 days after the run ended (as the portal and the data processing agreement say).
  * A deletion request removes a report sooner. Mail bodies are scrubbed by the mail
- * module's own job.
+ * module's own job. The test of the shared demo account (src/lib/demo-account.ts) is nobody's
+ * data and keeps its findings.
  *
  * Files without a row, and rows without a file, are reported so a person can look.
  */
@@ -915,12 +917,14 @@ export async function runRetention(): Promise<RetentionResult> {
     purgedReports += removed.count;
     if (stale.length < 200) break;
   }
+  const demo = await prisma.user.findUnique({ where: { email: DEMO_EMAIL }, select: { id: true } });
+  const endedRun = { finishedAt: { lt: reportCutoff }, ...(demo ? { userId: { not: demo.id } } : {}) };
   const cleared = await prisma.run.updateMany({
-    where: { finishedAt: { lt: reportCutoff }, findings: { not: Prisma.DbNull } },
+    where: { ...endedRun, findings: { not: Prisma.DbNull } },
     data: { findings: Prisma.DbNull },
   });
   clearedFindings += cleared.count;
-  const oldRuns = await prisma.run.findMany({ where: { finishedAt: { lt: reportCutoff } }, select: { id: true } });
+  const oldRuns = await prisma.run.findMany({ where: endedRun, select: { id: true } });
   if (oldRuns.length) {
     await prisma.runBriefing.updateMany({
       where: { runId: { in: oldRuns.map((run) => run.id) }, findings: { not: Prisma.DbNull } },

@@ -1713,6 +1713,25 @@
       "change": "Promijeni"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Pogledajte demo",
+    "intro": "Prijavite se podacima koje ste dobili od nas. Vidjet ćete pravi test s izmijenjenim podacima.",
+    "username": "Korisničko ime",
+    "password": "Lozinka",
+    "errors": {
+      "wrong": "Korisničko ime ili lozinka nisu točni.",
+      "rate": "Previše pokušaja. Pričekajte {minutes} minuta i pokušajte ponovno.",
+      "unavailable": "Demo trenutačno nije dostupan."
+    },
+    "banner": "Demo račun. Možete pogledati sve, ali ne možete ništa naručiti ni promijeniti.",
+    "refused": "To nije moguće u demo računu. Možete pogledati sve, ali ne možete ništa naručiti ni promijeniti.",
+    "report": {
+      "ready": "Spremno za pregled",
+      "body": "Pravo izvješće pečatimo vašim vlastitim ključem: možete ga otvoriti samo vi. Ovaj primjer otvara se odmah.",
+      "open": "Otvori izvješće"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Potvrda adrese za prijavu | hackmywebsite.ai",
     "eyebrow": "Adresa za prijavu",
