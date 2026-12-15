@@ -1,6 +1,7 @@
 // Helpers for the admin-area tests.
 //
 // - listAdminRoutes()        every page and route handler under /admin, read from the filesystem
+// - listConsolePages()       the pages the menu of the console leads to, read the same way
 // - forgedTrees(), forgedGet()  the partial-render request that asks Next.js for a page without its layout
 // - captureForms(), replayForm() take a server-action form from a page one identity can see and
 //                              post it with another identity's cookies
@@ -53,6 +54,20 @@ export function listAdminRoutes() {
     }
   }
   return routes.sort((a, b) => a.pattern.localeCompare(b.pattern));
+}
+
+/** Where a role without the right is sent: a page under /admin that is no place of the menu. */
+const OFF_MENU = new Set(["/admin/not-allowed"]);
+
+/**
+ * The pages the menu of the console leads to: the overview, and every folder directly under
+ * src/app/admin with a page of its own. Read from the filesystem, so the tests of the menu
+ * follow a page that is added or removed, and need no list of their own to keep up.
+ */
+export function listConsolePages() {
+  return listAdminRoutes()
+    .filter((route) => route.kind === "page" && /^\/admin(\/[^/[]+)?$/.test(route.pattern) && !OFF_MENU.has(route.pattern))
+    .map((route) => route.pattern);
 }
 
 /** Every "use server" module under src/app/admin, with the source of each exported action. */

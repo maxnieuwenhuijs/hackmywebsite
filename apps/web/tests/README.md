@@ -90,7 +90,7 @@ The stack prints its log to the terminal. When it is started in the background w
 | `worker.mjs` | `WorkerClient`: claim, heartbeat, egress, events, control, progress, upload, requestLog, complete, each from the worker's own source address (`x-forwarded-for`, see "The stack") |
 | `queue.mjs` | `drainQueue()`, `expireLease(runId)` |
 | `browser.mjs` | Playwright helpers: `signIn(context, email, { secondFactor })`, `trackPageErrors(page)` |
-| `admin.mjs` | The console: `adminClient(email)`, `opsClient()`, `supportClient()` (signed in, past the second factor), route and action lists, forged requests, `captureForms` and `replayForm` to post one identity's form with another identity's cookies, and fixtures |
+| `admin.mjs` | The console: `adminClient(email)`, `opsClient()`, `supportClient()` (signed in, past the second factor), route and action lists, `listConsolePages()` (the pages the menu leads to, read from the filesystem: the browser tests of the menu follow it, so a new console page needs no change in a test), forged requests, `captureForms` and `replayForm` to post one identity's form with another identity's cookies, and fixtures |
 | `mail-area.mjs`, `money.mjs`, `runs.mjs`, `sealed.mjs`, `verify.mjs`, `journey.mjs` | Helpers of one area: fixtures, form helpers and drivers for the fake servers |
 
 ## Rules that keep the suite reliable

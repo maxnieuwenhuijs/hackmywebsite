@@ -21,7 +21,7 @@
 import fs from "node:fs";
 import { randomBytes, randomUUID } from "node:crypto";
 import { expect as baseExpect, test } from "@playwright/test";
-import { captureForms, checkOverview, freeFixtureCidr, pickForm, replayForm } from "../support/admin.mjs";
+import { captureForms, checkOverview, freeFixtureCidr, listConsolePages, pickForm, replayForm } from "../support/admin.mjs";
 import { signIn, trackPageErrors } from "../support/browser.mjs";
 import { sealForKey } from "../support/crypto.mjs";
 import { disconnect, prisma } from "../support/db.mjs";
@@ -250,7 +250,8 @@ test.describe("staff journey", () => {
     // Who is signed in is shown once (the shell has a second copy for a phone, hidden at this width).
     await expect(page.getByText("Signed in as")).toBeVisible();
     await expect(page.getByText(staff.email, { exact: true }).filter({ visible: true })).toHaveCount(1);
-    await expect(page.getByRole("navigation", { name: "Operations" }).getByRole("link")).toHaveCount(11);
+    // The whole menu: every role reads every page of the console, the forms follow the role.
+    await expect(page.getByRole("navigation", { name: "Operations" }).getByRole("link")).toHaveCount(listConsolePages().length);
     state.staffCookies = await sessionCookies(context);
     expect(state.staffCookies.some((cookie) => cookie.name.includes("session-token"))).toBe(true);
 

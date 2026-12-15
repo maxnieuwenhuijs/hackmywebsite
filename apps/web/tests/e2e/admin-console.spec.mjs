@@ -2,9 +2,10 @@
 // reaches none, the way out is in reach on a phone, and the abuse desk and the egress
 // controls work with a mouse and a keyboard the way the runbook describes.
 
+import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { createAuthorizedRun, createFixturePool } from "../support/admin.mjs";
+import { createAuthorizedRun, createFixturePool, listConsolePages } from "../support/admin.mjs";
 import { signIn, trackPageErrors } from "../support/browser.mjs";
 import { disconnect, prisma } from "../support/db.mjs";
 import { TEST } from "../support/env.mjs";
@@ -28,31 +29,31 @@ test.afterAll(async () => {
   await disconnect();
 });
 
-const PAGES = [
-  ["Overview", "/admin", true],
-  ["Abuse desk", "/admin/abuse", true],
-  ["Runs", "/admin/runs", false],
-  ["Customers", "/admin/customers", true],
-  ["Verifications", "/admin/verifications", false],
-  ["Payments", "/admin/payments", false],
-  ["Costs & margin", "/admin/costs", false],
-  ["Visitor origin", "/admin/origins", true],
-  ["Google", "/admin/analytics", true],
-  ["Email", "/admin/email", false],
-  ["Workers", "/admin/workers", false],
-  ["Egress", "/admin/egress", true],
-  ["Audit", "/admin/audit", true],
-];
+// The pages of the console are read from the filesystem and the names of the menu from the
+// messages, so a page that is added is walked here too, without a list in this file to keep up.
+const PAGES = listConsolePages();
+const LABELS = Object.values(JSON.parse(fs.readFileSync(new URL("../../messages/en.json", import.meta.url), "utf8")).admin.shell.nav);
+// The console pages that other areas built: runs, verifications, money, mail and the scanners.
+const OTHER_AREAS = new Set(["/admin/runs", "/admin/verifications", "/admin/payments", "/admin/costs", "/admin/email", "/admin/workers"]);
 
 test("an admin reaches every page of the console from the menu", async ({ page, context }) => {
   await signIn(context, TEST.adminEmail);
   await page.goto("/admin");
   const nav = page.getByRole("navigation", { name: "Operations" });
-  await expect(nav.getByRole("link")).toHaveCount(PAGES.length);
   await expect(page.locator("[data-dev-banner]")).toContainText("ALLOW_DEV_LOGIN");
 
+  // Every name of the menu is one link, and together they lead to every page of the console and nowhere else.
+  const menu = [];
+  for (const label of LABELS) {
+    const link = nav.getByRole("link", { name: label, exact: true });
+    await expect(link, `the menu has one link called "${label}"`).toHaveCount(1);
+    menu.push([label, await link.getAttribute("href")]);
+  }
+  expect(menu.map(([, url]) => url).sort(), "the menu leads to every page under src/app/admin, and only there").toEqual([...PAGES].sort());
+  await expect(nav.getByRole("link"), "no link in the menu without a name from the messages").toHaveCount(menu.length);
+
   const foreign = [];
-  for (const [label, url, mine] of PAGES) {
+  for (const [label, url] of menu) {
     const errors = trackPageErrors(page);
     await nav.getByRole("link", { name: label, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${url}$`));
@@ -62,7 +63,7 @@ test("an admin reaches every page of the console from the menu", async ({ page, 
     await page.waitForLoadState("networkidle");
     const problems = appErrors(errors);
     // Pages of the other areas are opened here too. Their console errors are reported, not judged.
-    if (mine) expect(problems, `${url} logs no errors`).toEqual([]);
+    if (!OTHER_AREAS.has(url)) expect(problems, `${url} logs no errors`).toEqual([]);
     else if (problems.length) foreign.push(`${url}: ${problems[0]}`);
     await shot(page, `page-${label.toLowerCase().replaceAll(" ", "-")}`);
     page.removeAllListeners("console");
