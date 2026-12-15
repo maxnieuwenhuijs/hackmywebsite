@@ -114,14 +114,18 @@ const tested = (data.tested || []).slice(0, 60);
 const writes = (data.writeActions || []).map((w) => ({ method: w.method, url: w.url, effect: w.effect, reverted: w.reverted }));
 
 const verifiedByIndex = new Map((verification?.findings || []).map((f) => [Number(f.index), f]));
-const verificationLines = (data.findings || []).map((f, i) => {
-  const v = verifiedByIndex.get(i + 1);
-  if (!v) return `- [${i + 1}] ${f.title}: GEEN TWEEDE MENING; schrijf als vermoedelijk of laat weg`;
+/** The verification line for one source finding, by its 1-based number. */
+function verificationLineFor(n) {
+  const f = (data.findings || [])[n - 1];
+  if (!f) return '';
+  const v = verifiedByIndex.get(n);
+  if (!v) return `- [${n}] ${f.title}: GEEN TWEEDE MENING; schrijf als vermoedelijk of laat weg`;
   const flagLine = v.earnedFlags && v.earnedFlags.length
     ? `; door het doel teruggegeven testflag: ${v.earnedFlags.join(', ')}`
     : '; geen door het doel teruggegeven testflag (niet als bewijs noemen)';
-  return `- [${i + 1}] ${v.title}: verdict=${v.verdict}; verplichte status=${v.recommendedStatus}${v.verdict !== 'supported' ? '; noem expliciet wat niet is aangetoond' : ''}${flagLine}`;
-}).join('\n');
+  return `- [${n}] ${v.title}: verdict=${v.verdict}; verplichte status=${v.recommendedStatus}${v.verdict !== 'supported' ? '; noem expliciet wat niet is aangetoond' : ''}${flagLine}`;
+}
+const verificationLines = (data.findings || []).map((f, i) => verificationLineFor(i + 1)).join('\n');
 
 const prompt = `Je schrijft een beveiligingsrapport in het ${LANG_INFO.ai.toUpperCase()} voor de eigenaar van een website.
 ${LANG === 'nl' ? '' : `CRITICAL LANGUAGE RULE: every string value in the JSON must be written in ${LANG_INFO.ai}. Do not write Dutch in titles, lede, risk, fix, cause, solution, note, plan, good, limits, glossary or next_text. Translate all of it.`}
@@ -208,6 +212,133 @@ Regels:
 - Noem nooit wat de scan, een pakket of hackmywebsite.ai kost: geen budget, bedrag, valuta,
   punten, credits of aantallen tokens van de scan. Een bedrag uit het bewijs van de site zelf,
   zoals een prijs of een factuur, mag wel.`;
+
+// A report with many findings cannot be one JSON answer: the model's output limit cuts it off and
+// a truncated answer is no JSON at all, so the whole gate blocked (a 200-finding pentest did
+// exactly that). Above this threshold the findings are written in batches and the summary
+// separately, then merged.
+const REPORT_CHUNK = Math.max(5, Math.min(60, Number(process.env.REPORT_AI_CHUNK || 20)));
+const allFindings = data.findings || [];
+
+const WRITER_HEAD = `Je schrijft een beveiligingsrapport in het ${LANG_INFO.ai.toUpperCase()} voor de eigenaar van een website.
+${LANG === 'nl' ? '' : `CRITICAL LANGUAGE RULE: every string value in the JSON must be written in ${LANG_INFO.ai}. Do not write Dutch in titles, lede, risk, fix, cause, solution, note, plan, good, limits, glossary or next_text. Translate all of it.`}
+De eigenaar is geen beveiligingsexpert. Schrijf op taalniveau B1: korte zinnen (maximaal 20 woorden),
+je-vorm, actief, concreet. Nooit een em dash, nooit emoji's.
+
+Doel: ${scan.url}
+Scan: ${scan.id}, ${scan.steps} stappen, modus ${scan.mode || 'pentest'}.`;
+
+const FINDING_ITEM_SHAPE = `{
+   "src_n": [1],
+   "title": "uitkomst in gewone taal, geen techniek, max 10 woorden",
+   "where": "de plek, bijvoorbeeld /admin/alerts",
+   "sev": "kritiek|hoog|middel|laag|info",
+   "status": "bevestigd|vermoedelijk|deels_bevestigd",
+   "status_note": "alleen bij deels_bevestigd: wat is bevestigd en wat is vermoedelijk?",
+   "ease": 1,
+   "impact": 1,
+   "lede": "Wat is er aan de hand? 1 tot 3 zinnen",
+   "risk": "Wat kan er misgaan? 1 tot 3 zinnen, noem de AVG bij persoonsgegevens",
+   "fix": "Wat moet er gebeuren? 1 tot 3 zinnen, met hoe je het test",
+   "cause": "technische oorzaak, 1 zin",
+   "solution": "technische oplossing, 1 zin",
+   "note": "beoordelingszin: waarom deze schade en dit gemak"
+ }`;
+
+const FINDING_RULES = `- "src_n" is het nummer (of de nummers) van de bronbevinding(en) die je samenvat. Verzin geen
+  nummers en sla geen bevinding over: elke bronbevinding moet in precies één item voorkomen.
+  Voeg je twee punten samen, zet dan beide nummers in src_n.
+- Status: gebruik "deels_bevestigd" als de technische toegang of het gedrag is bevestigd,
+  maar de impact of data-exposure niet. Zet in "status_note" precies wat bevestigd is en
+  wat niet. Gebruik "bevestigd" alleen als het hele punt is aangetoond, inclusief impact.
+  Gebruik "vermoedelijk" als ook de technische observatie niet is herhaald.
+- De verificatie hierboven is leidend. Gebruik nooit "bevestigd" als de verplichte status
+  anders is. Bij deels_bevestigd en vermoedelijk is status_note verplicht.
+- Claim bij deels_bevestigd/vermoedelijk nooit een resultaat in de lede of risk. Schrijf
+  "kan", "mogelijk" of "niet aangetoond" in dezelfde zin. Nooit "geeft een downloadbare
+  bon terug" of vergelijkbare resultaatclaims als de impact niet is aangetoond.
+- Bij verdict partial: beschrijf alleen wat is aangetoond (toegang of gedrag) en zeg
+  expliciet dat de impact of data-exposure niet is aangetoond. Bij verdict unsupported:
+  status vermoedelijk en geen resultaatclaims.
+- Noem HMW-flags nooit in de tekst. Een flag telt alleen als bewijs als de verificatie
+  hem als earned noemt.
+- Als de bron zegt dat er geen echte klantdata is opgehaald, noem dat in risk en status_note.
+- Rate limiting: als de bron een 429-reeks laat zien, zeg niet dat er geen limiter is.
+  Benoem een omzeiling alleen als de bron die laat zien.
+- Schade (impact): kritiek=5, hoog=4, middel=3, laag=2, info=1.
+- Gemak (ease): begin 5 bij access-control/auth/pii, 4 bij injection/misconfig, 3 anders.
+  Geen inlog nodig: +1 (max 5). Wel inlog nodig: -1. Vermoedelijk: -1.
+- Verzin niets. Staat het niet in de bron, laat het weg.
+- Masker persoonsgegevens al in je tekst: es***@live.nl. Nooit tokens of wachtwoorden.
+- Noem nooit wat de scan, een pakket of hackmywebsite.ai kost: geen budget, bedrag, valuta,
+  punten, credits of aantallen tokens van de scan. Een bedrag uit het bewijs van de site zelf,
+  zoals een prijs of een factuur, mag wel.`;
+
+function batchPrompt(start, end) {
+  const slice = evidence.slice(start, end);
+  const lines = [];
+  for (let n = start + 1; n <= end; n += 1) lines.push(verificationLineFor(n));
+  return `${WRITER_HEAD}
+
+BEVINDINGEN ${start + 1} TOT EN MET ${end} (bron, gebruik alleen wat hier staat):
+${JSON.stringify(slice, null, 1)}
+
+VERIFICATIE TWEEDE MENING (leidend; onafhankelijke controle op de ruwe tool-output):
+${lines.join('\n') || '- geen verificatie beschikbaar: schrijf alles als vermoedelijk en claim geen resultaat'}
+
+Lever ALLEEN geldige JSON, geen uitleg eromheen, in exact deze vorm:
+{
+ "findings": [${FINDING_ITEM_SHAPE}]
+}
+
+Regels:
+${FINDING_RULES}`;
+}
+
+function summaryPrompt() {
+  const digest = allFindings
+    .map((f, i) => {
+      const v = verifiedByIndex.get(i + 1);
+      return `- [${i + 1}] (${String(f.severity || 'info')}) ${String(f.title || '')} — verplichte status ${v?.recommendedStatus || 'vermoedelijk'} (verdict ${v?.verdict || 'geen tweede mening'})`;
+    })
+    .join('\n');
+  return `${WRITER_HEAD}
+
+Er zijn ${allFindings.length} bevindingen. Elke bevinding is al in een apart deel beschreven; gebruik deze lijst voor het eindoordeel en het stappenplan. Verzin geen nummers:
+${digest}
+
+GETEST EN GOED AFGESLAGEN (voor sectie "Wat goed gaat"):
+${JSON.stringify(tested.slice(0, 30))}
+
+${writes.length ? 'GEWIJZIGDE TESTOBJECTEN (alleen jouw eigen testdata):\n' + JSON.stringify(writes) : ''}
+
+Lever ALLEEN geldige JSON, geen uitleg eromheen, in exact deze vorm:
+{
+ "verdict_title": "max 8 woorden, het eindoordeel",
+ "verdict_lede": "3 korte zinnen uitleg",
+ "alert_title": "kort, alleen bij kritiek of hoog, anders leeg",
+ "alert_text": "1 of 2 zinnen",
+ "plan": {
+   "vandaag": [{"title": "werkwoord vooraan", "text": "max 2 zinnen", "refs": [1], "effort": "klein|middel|groot"}],
+   "week": [],
+   "maand": []
+ },
+ "good": [{"title": "wat goed ging", "text": "1 zin", "proof": "kort bewijs in mono"}],
+ "limits": [{"title": "grens", "text": "1 zin"}],
+ "glossary": [{"id": "term", "term": "Term", "def": "uitleg in gewone taal"}],
+ "next_title": "de eerste klus",
+ "next_text": "1 of 2 zinnen"
+}
+
+Regels:
+- "refs" in het stappenplan zijn nummers van de bevindingen uit de lijst hierboven (de [n]-nummers). Verzin geen nummers.
+- Voeg punten met dezelfde oorzaak samen tot een klus in het stappenplan.
+- vandaag = kritiek en hoog, week = middel en klein werk, maand = de rest.
+- Elke vakterm die je in lopende tekst gebruikt, krijgt een item in glossary met hetzelfde id.
+- Verzin niets. Staat het niet in de bron, laat het weg.
+- Noem nooit wat de scan, een pakket of hackmywebsite.ai kost: geen budget, bedrag, valuta,
+  punten, credits of aantallen tokens van de scan.`;
+}
 
 let attempts = 0;
 
@@ -326,16 +457,58 @@ function clampToVerification(json) {
   return json;
 }
 
-(async () => {
-  let result = await runModel(prompt);
+function sumUsage(list) {
+  const total = { prompt_tokens: 0, completion_tokens: 0, prompt_cache_hit_tokens: 0, prompt_cache_miss_tokens: 0 };
+  for (const usage of list) {
+    if (!usage) continue;
+    for (const key of Object.keys(total)) total[key] += Number(usage[key] || 0);
+  }
+  return total;
+}
+
+async function ask(promptText, label) {
+  let result = await runModel(promptText);
   if (!result.json) {
     // one retry: a truncated or chatty reply should not cost the whole language
-    console.error('first attempt returned no JSON, retrying once');
-    result = await runModel(prompt, '\n\nIMPORTANT: return ONLY the JSON object. No prose, no markdown fence.');
+    console.error(`first attempt returned no JSON (${label}), retrying once`);
+    result = await runModel(promptText, '\n\nIMPORTANT: return ONLY the JSON object. No prose, no markdown fence.');
   }
-  if (!result.json) {
-    console.error('DeepSeek did not return valid report JSON after 2 attempts');
-    process.exit(1);
+  return result;
+}
+
+(async () => {
+  let result;
+  if (allFindings.length > REPORT_CHUNK) {
+    // The report is written in parts: one answer with every finding is truncated by the output
+    // limit, and a truncated answer is no JSON at all (then the whole gate blocks).
+    const parts = [];
+    for (let start = 0; start < allFindings.length; start += REPORT_CHUNK) {
+      const end = Math.min(allFindings.length, start + REPORT_CHUNK);
+      const part = await ask(batchPrompt(start, end), `findings ${start + 1}-${end}`);
+      if (!part.json || !Array.isArray(part.json.findings)) {
+        console.error(`DeepSeek did not return valid findings JSON for ${start + 1}-${end}`);
+        process.exit(1);
+      }
+      parts.push(part);
+    }
+    const summary = await ask(summaryPrompt(), 'summary');
+    if (!summary.json || typeof summary.json !== 'object') {
+      console.error('DeepSeek did not return valid summary JSON');
+      process.exit(1);
+    }
+    result = {
+      json: { ...summary.json, findings: parts.flatMap((part) => part.json.findings) },
+      spent: parts.reduce((sum, part) => sum + part.spent, summary.spent),
+      usage: sumUsage([...parts.map((part) => part.usage), summary.usage]),
+      model: summary.model,
+    };
+    console.log(`report_ai: ${allFindings.length} findings in ${parts.length} batches + summary`);
+  } else {
+    result = await ask(prompt, 'report');
+    if (!result.json) {
+      console.error('DeepSeek did not return valid report JSON after 2 attempts');
+      process.exit(1);
+    }
   }
   if (LANG !== 'nl') {
     // The writer sometimes keeps Dutch when the prompt is Dutch. A dedicated JSON
