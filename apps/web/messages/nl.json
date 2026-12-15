@@ -1053,6 +1053,7 @@
         "severity": "Ernst",
         "all": "Alles",
         "noMatches": "Geen bevindingen met deze filter.",
+        "locked": "De leveringscode is niet meer geldig. Vraag hierboven een nieuwe code aan om het verzegelde rapport te openen.",
         "title": "Live bevindingen",
         "subtitle": "Het bewijs staat in het verzegelde eindrapport.",
         "found": "{count} gevonden",

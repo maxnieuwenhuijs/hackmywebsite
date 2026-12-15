@@ -1053,6 +1053,7 @@
         "severity": "Severity",
         "all": "All",
         "noMatches": "No findings match this filter.",
+        "locked": "The delivery code is no longer valid. Request a new code above to open the sealed report.",
         "title": "Live findings",
         "subtitle": "The evidence is in the sealed final report.",
         "found": "{count} found",

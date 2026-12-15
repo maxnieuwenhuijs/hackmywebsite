@@ -19,6 +19,7 @@ import { FindingIcon } from "@/components/finding-icon";
 import { findingKind } from "@/lib/finding-kinds";
 import { enrichRunFindings, formatPercent, type EnrichedFinding } from "@/lib/vuln-intel";
 import { FinalReportCard } from "@/components/portal/final-report-card";
+import { finalReportState } from "@/lib/report-bundle";
 import { SwarmThinking } from "@/components/portal/swarm-thinking";
 import { FindingsControls } from "@/components/portal/findings-controls";
 import { IconLines, MoreInfo } from "@/components/portal/more-info";
@@ -254,6 +255,11 @@ export default async function AssessmentDetailPage({
   const open = isOpenStatus(run.status);
   const working = isWorkingStatus(run.status);
   const waiting = open && !working;
+  // The live findings belong to the 48-hour delivery window. Once the code expired (or was used up
+  // or locked), they disappear from the page and the sealed report plus a new code are the way in.
+  const reportState = await finalReportState(run.id, user.id);
+  const deliveryActive = reportState?.delivery?.state === "active";
+  const showLiveFindings = open || deliveryActive;
   const stop = run.stopRequestedAt ? parseStopReason(run.stopReason) : null;
   const stopDeadline = run.stopRequestedAt ? new Date(run.stopRequestedAt.getTime() + STOP_GRACE_MS) : null;
   const band = durationBand(run.customerBudgetCents);
@@ -402,6 +408,7 @@ export default async function AssessmentDetailPage({
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_380px]">
         <section className="space-y-6">
+          {showLiveFindings ? (
           <div className="rounded-[2px] border border-slate-200 bg-white">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
               {/* The heading stays two levels under the card: the e2e helpers find the card from it. */}
@@ -483,6 +490,15 @@ export default async function AssessmentDetailPage({
               </div>
             )}
           </div>
+          ) : (
+            <div className="rounded-[2px] border border-slate-200 bg-white p-5">
+              <div className="flex items-center gap-2">
+                <Icon name="lock" size={17} className="shrink-0 text-blue-700" />
+                <h2 className="text-sm font-semibold text-slate-900">{t("findings.title")}</h2>
+              </div>
+              <p className="mt-2 text-sm leading-6 text-slate-500">{t("findings.locked")}</p>
+            </div>
+          )}
 
           <div className="rounded-[2px] border border-slate-200 bg-white">
             <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-4">
@@ -505,7 +521,7 @@ export default async function AssessmentDetailPage({
                         {title ? <span className="text-xs font-semibold uppercase tracking-[0.06em] text-blue-700">{seq}</span> : null}
                       </div>
                       {summary ? <p className="mt-2 text-sm leading-6 text-slate-600">{summary}</p> : null}
-                      {Array.isArray(briefing.findings) && briefing.findings.length > 0 ? (
+                      {showLiveFindings && Array.isArray(briefing.findings) && briefing.findings.length > 0 ? (
                         <div className="mt-3 flex flex-wrap gap-2">
                           {(briefing.findings as Array<{ title?: string; severity?: string }>).slice(0, 6).map((finding, index) => (
                             <span key={`${briefing.id}-${index}`} className="rounded-[2px] border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] text-slate-600">
