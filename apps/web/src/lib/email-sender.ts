@@ -2,6 +2,7 @@ import type { EmailOutbox, Prisma } from "@prisma/client";
 import { abuseEmail } from "@/lib/abuse-contact";
 import { COMPANY } from "@/lib/company";
 import { prisma } from "@/lib/db";
+import { isDemoEmail } from "@/lib/demo-account-core";
 import { devFlag, isLocalDeployment } from "@/lib/dev-flags";
 import {
   CLAIM_STALE_MS,
@@ -179,8 +180,10 @@ type AttemptResult = { outcome: RowOutcome; throttled: boolean };
 
 const SCRUB = { html: "", text: SCRUBBED_TEXT } as const;
 
-async function isSuppressed(address: string) {
-  return prisma.emailSuppression.findUnique({ where: { email: address.toLowerCase() } });
+/** An address we do not mail: it bounced or complained before, or it is the shared demo account, which has no mailbox. */
+async function isSuppressed(address: string): Promise<{ reason: string } | null> {
+  if (isDemoEmail(address)) return { reason: "demo account" };
+  return prisma.emailSuppression.findUnique({ where: { email: address.toLowerCase() }, select: { reason: true } });
 }
 
 /**

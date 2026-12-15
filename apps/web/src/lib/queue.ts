@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { DEMO_EMAIL } from "@/lib/demo-account-core";
 import { devFlag } from "@/lib/dev-flags";
 import {
   DURATION_BANDS,
@@ -129,6 +130,8 @@ async function bandMedians(): Promise<Map<string, number>> {
       status: { in: ["COMPLETE", "PARTIAL"] },
       startedAt: { not: null },
       finishedAt: { gte: new Date(Date.now() - 90 * DAY_MS) },
+      // The test of the shared demo account never ran here: its times say nothing about a real one.
+      user: { OR: [{ email: null }, { email: { not: DEMO_EMAIL } }] },
     },
     select: { customerBudgetCents: true, startedAt: true, finishedAt: true },
     orderBy: { finishedAt: "desc" },

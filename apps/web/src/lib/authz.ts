@@ -5,6 +5,7 @@ import { loginPathFor, safeReturnPath } from "@/app/login/return-path";
 import { auth } from "@/auth";
 import { adminActor, audit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
+import { DEMO_READ_ONLY_PATH, isDemoEmail } from "@/lib/demo-account-core";
 import { getDevAdmin } from "@/lib/dev-admin";
 import { DEFAULT_STAFF_PATH, challengePath, secondFactorState, setupPath, type SecondFactorState } from "@/lib/staff-2fa";
 import { STAFF_ACTIONS, actionAllowed, staffRoleFor, type StaffAction, type StaffRole } from "@/lib/staff-roles";
@@ -13,6 +14,9 @@ import { STAFF_ACTIONS, actionAllowed, staffRoleFor, type StaffAction, type Staf
 //
 // getSessionUser()       the signed-in account with its wallet, or null
 // requireUser()          the same, or a redirect to /login
+// requireWriter()        the same, for every server action that changes something: the shared demo
+//                        account may look at everything and change nothing, and goes back to the
+//                        dashboard, which says why (src/lib/demo-account-core.ts)
 // requireAdmin()         a staff identity past its second factor, with its role, or /login for a
 //                        signed-out visitor and a 404 for a customer. Staff that have not entered
 //                        their second factor yet are sent to /login/two-factor (src/lib/staff-2fa.ts).
@@ -91,6 +95,13 @@ async function loginPath(): Promise<string> {
 export async function requireUser() {
   const user = await getSessionUser();
   if (!user) redirect(await loginPath());
+  return user;
+}
+
+/** The signed-in account, for anything that changes something. The shared demo account is refused. */
+export async function requireWriter() {
+  const user = await requireUser();
+  if (isDemoEmail(user.email)) redirect(DEMO_READ_ONLY_PATH);
   return user;
 }
 

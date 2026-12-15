@@ -1712,6 +1712,25 @@
       "change": "Změnit"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Prohlédněte si demo",
+    "intro": "Přihlaste se údaji, které jste od nás dostali. Uvidíte skutečný test s upravenými údaji.",
+    "username": "Uživatelské jméno",
+    "password": "Heslo",
+    "errors": {
+      "wrong": "Uživatelské jméno nebo heslo není správné.",
+      "rate": "Příliš mnoho pokusů. Počkejte {minutes} minut a zkuste to znovu.",
+      "unavailable": "Demo teď není k dispozici."
+    },
+    "banner": "Demo účet. Můžete si prohlédnout všechno, ale nemůžete nic objednat ani změnit.",
+    "refused": "V demo účtu to nejde. Můžete si prohlédnout všechno, ale nemůžete nic objednat ani změnit.",
+    "report": {
+      "ready": "Připraveno k prohlédnutí",
+      "body": "Skutečnou zprávu zapečetíme vaším vlastním klíčem: otevřete ji jen vy. Tento příklad se otevře hned.",
+      "open": "Otevřít zprávu"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Potvrzení přihlašovací adresy | hackmywebsite.ai",
     "eyebrow": "Přihlašovací adresa",

@@ -1712,6 +1712,25 @@
       "change": "Vaihda"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Katso demo",
+    "intro": "Kirjaudu tiedoilla, jotka sait meiltä. Näet oikean testin, jonka tietoja on muutettu.",
+    "username": "Käyttäjätunnus",
+    "password": "Salasana",
+    "errors": {
+      "wrong": "Käyttäjätunnus tai salasana ei ole oikein.",
+      "rate": "Liian monta yritystä. Odota {minutes} minuuttia ja yritä uudelleen.",
+      "unavailable": "Demo ei ole juuri nyt käytettävissä."
+    },
+    "banner": "Demotili. Voit katsoa kaikkea, mutta et voi tilata tai muuttaa mitään.",
+    "refused": "Se ei onnistu demotilillä. Voit katsoa kaikkea, mutta et voi tilata tai muuttaa mitään.",
+    "report": {
+      "ready": "Valmis katsottavaksi",
+      "body": "Oikean raportin sinetöimme omalla avaimellasi: vain sinä voit avata sen. Tämä esimerkki avautuu heti.",
+      "open": "Avaa raportti"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Vahvista kirjautumisosoite | hackmywebsite.ai",
     "eyebrow": "Kirjautumisosoite",

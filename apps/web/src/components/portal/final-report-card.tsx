@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireUser } from "@/lib/authz";
+import { requireWriter } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { finalReportState, reissueDeliveryForOwner, type FinalReportState } from "@/lib/report-bundle";
 import { getI18n, getT } from "@/i18n/server";
@@ -21,7 +21,7 @@ import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 /** "Email me a new code". Ownership comes from the session, never from the form. */
 async function reissueAction(formData: FormData) {
   "use server";
-  const user = await requireUser();
+  const user = await requireWriter();
   const runId = String(formData.get("runId") || "");
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(runId)) redirect("/assessments");
   const result = await reissueDeliveryForOwner({ runId, userId: user.id, email: user.email });
@@ -205,6 +205,22 @@ function MailLine({ state, t }: { state: FinalReportState; t: Translate }) {
     <p className="mt-2 text-xs leading-5 text-slate-500" data-mail-status={mail.status}>
       {text}
     </p>
+  );
+}
+
+/** The same card for the test of the shared demo account: its report is there for every demo visitor (src/app/demo/report/route.ts). */
+export async function DemoReportCard() {
+  const [t, demo] = await Promise.all([getT("portal.finalReport"), getT("demo.report")]);
+  return (
+    <div id="final-report" data-final-report-card="demo" className="rounded-[2px] border border-slate-200 bg-white p-5">
+      <Title>{t("title")}</Title>
+      <p className="mt-3"><Chip tone="ok">{demo("ready")}</Chip></p>
+      <p className="mt-3 text-sm leading-6 text-slate-500">{demo("body")}</p>
+      <a className={`${BTN_PRIMARY} mt-4 px-3 py-2 text-xs`} href="/demo/report" target="_blank" rel="noopener">
+        <Icon name="lock_open" size={15} />
+        {demo("open")}
+      </a>
+    </div>
   );
 }
 

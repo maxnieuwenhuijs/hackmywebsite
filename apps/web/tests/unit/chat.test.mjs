@@ -321,6 +321,12 @@ test("an account gets its questions a day too", async () => {
   assert.equal((await ask({ ip: "198.51.100.200" }, { customer })).status, 429);
 });
 
+test("the shared demo account is many people: each has the questions of their own address", async () => {
+  const customer = customerWith(null);
+  const { limit } = CHAT_LIMITS.accountMinute;
+  for (let i = 0; i <= limit; i += 1) assert.equal((await ask({ ip: `203.0.113.${i + 1}` }, { customer })).status, 200, `visitor ${i + 1}`);
+});
+
 test("the site as a whole has a number of questions a day: after those there is the mail button", async () => {
   const env = { ...ENV, CHAT_DAILY_LIMIT: "3" };
   for (let i = 0; i < 3; i += 1) assert.equal((await ask({ ip: `203.0.113.${i + 1}` }, { env })).status, 200);

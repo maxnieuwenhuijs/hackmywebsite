@@ -1,4 +1,5 @@
 import { getSessionUser } from "@/lib/authz";
+import { DEMO_READ_ONLY_PATH, isDemoEmail } from "@/lib/demo-account-core";
 import { authorizationRecordPdf } from "@/lib/authorization-letter";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { requestMetaFrom } from "@/lib/request-meta";
@@ -89,6 +90,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const user = await getSessionUser();
   if (!user) return seeOther("/login");
   if (!sameOrigin(request)) return new Response("Forbidden", { status: 403 });
+  // The shared demo account changes nothing (requireWriter does the same for the forms of the portal).
+  if (isDemoEmail(user.email)) return seeOther(DEMO_READ_ONLY_PATH);
 
   const { id } = await params;
   // Another account's domain and a domain this account removed are both "not in your account".

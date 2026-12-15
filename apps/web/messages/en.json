@@ -1712,6 +1712,25 @@
       "change": "Change"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "See the demo",
+    "intro": "Sign in with the details you got from us. You see a real test with its details changed.",
+    "username": "Username",
+    "password": "Password",
+    "errors": {
+      "wrong": "The username or the password is not right.",
+      "rate": "Too many tries. Wait {minutes} minutes and try again.",
+      "unavailable": "The demo is not available right now."
+    },
+    "banner": "Demo account. You can look at everything, but you cannot order or change anything.",
+    "refused": "That does not work in the demo account. You can look at everything, but you cannot order or change anything.",
+    "report": {
+      "ready": "Ready to view",
+      "body": "We seal a real report with your own key: only you can open it. This example opens right away.",
+      "open": "Open the report"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Confirm a sign-in address | hackmywebsite.ai",
     "eyebrow": "Sign-in address",

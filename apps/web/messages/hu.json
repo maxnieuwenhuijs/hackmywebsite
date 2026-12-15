@@ -1712,6 +1712,25 @@
       "change": "Módosítás"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Nézze meg a demót",
+    "intro": "Jelentkezzen be a tőlünk kapott adatokkal. Egy valódi tesztet lát, módosított adatokkal.",
+    "username": "Felhasználónév",
+    "password": "Jelszó",
+    "errors": {
+      "wrong": "A felhasználónév vagy a jelszó nem helyes.",
+      "rate": "Túl sok próbálkozás. Várjon {minutes} percet, és próbálja újra.",
+      "unavailable": "A demó most nem érhető el."
+    },
+    "banner": "Demófiók. Mindent megnézhet, de semmit sem rendelhet vagy módosíthat.",
+    "refused": "Ez a demófiókban nem lehetséges. Mindent megnézhet, de semmit sem rendelhet vagy módosíthat.",
+    "report": {
+      "ready": "Megtekinthető",
+      "body": "A valódi jelentést az Ön saját kulcsával zárjuk le: csak Ön nyithatja meg. Ez a példa azonnal megnyílik.",
+      "open": "Jelentés megnyitása"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Bejelentkezési cím megerősítése | hackmywebsite.ai",
     "eyebrow": "Bejelentkezési cím",

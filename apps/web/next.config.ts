@@ -71,6 +71,11 @@ const versionedAssetHeaders = [{ key: "Cache-Control", value: "public, max-age=3
 // paths never passes its address on to another site, or to our own next page.
 const secretLinkHeaders = [{ key: "Referrer-Policy", value: "no-referrer" }];
 
+// The report of the demo account is a page by itself (src/app/demo/report/route.ts). "sandbox" gives it what the
+// frame of a customer's report has (REPORT_FRAME_SANDBOX in src/app/delivery/_lib/report-crypto.ts): an origin of
+// its own, so it cannot reach the portal. It stands here because these headers win from those of a route.
+const demoReportHeaders = [{ key: "Content-Security-Policy", value: `${contentSecurityPolicy}; sandbox allow-scripts allow-modals` }];
+
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
@@ -94,6 +99,7 @@ const nextConfig: NextConfig = {
       // Later rules win for the same header name.
       { source: "/delivery/:path*", headers: secretLinkHeaders },
       { source: "/login/:path*", headers: secretLinkHeaders },
+      { source: "/demo/report", headers: demoReportHeaders },
       { source: "/fonts/:path*", headers: versionedAssetHeaders },
       { source: "/flags/:path*", headers: versionedAssetHeaders },
     ];

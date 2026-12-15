@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { RedirectType, redirect } from "next/navigation";
 import { audit, customerActor } from "@/lib/audit";
-import { requireUser } from "@/lib/authz";
+import { requireWriter } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { availableWalletCents, getTier, isOpenStatus } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION } from "@/lib/authorization";
@@ -51,7 +51,7 @@ async function forgetPackageChoice() {
 
 export async function createAssessmentAction(formData: FormData) {
   const refuse: (code: string) => never = (code) => refuseForm(code, formData);
-  const user = await requireUser();
+  const user = await requireWriter();
   // An account whose deletion is scheduled queues no new run (S3a).
   if (user.status !== "ACTIVE") refuse("deletion");
 
@@ -179,7 +179,7 @@ export async function createAssessmentAction(formData: FormData) {
  * the work done.
  */
 export async function cancelAssessmentAction(formData: FormData) {
-  const user = await requireUser();
+  const user = await requireWriter();
   const runId = String(formData.get("runId") || "");
   const run = runId ? await prisma.run.findFirst({ where: { id: runId, userId: user.id }, select: { id: true } }) : null;
   if (!run) redirect("/assessments");

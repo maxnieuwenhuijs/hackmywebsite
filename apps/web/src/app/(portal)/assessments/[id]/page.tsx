@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { supportEmail } from "@/lib/email-sender";
 import { CLEAN_REVIEW_THRESHOLD_CENTS, cleanFeeCents } from "@/lib/pricing";
 import { durationBand, isOpenStatus, isWorkingStatus, parseStopReason, planThresholds, spendPct } from "@/lib/assessments";
+import { isDemoEmail } from "@/lib/demo-account-core";
 import { packageForTier } from "@/lib/packages";
 import { reportLanguageName } from "@/lib/report-languages";
 import { meterCents } from "@/lib/retests";
@@ -18,7 +19,7 @@ import { Icon } from "@/components/icon";
 import { FindingIcon } from "@/components/finding-icon";
 import { findingKind } from "@/lib/finding-kinds";
 import { enrichRunFindings, formatPercent, type EnrichedFinding } from "@/lib/vuln-intel";
-import { FinalReportCard } from "@/components/portal/final-report-card";
+import { DemoReportCard, FinalReportCard } from "@/components/portal/final-report-card";
 import { finalReportState } from "@/lib/report-bundle";
 import { SwarmThinking } from "@/components/portal/swarm-thinking";
 import { FindingsControls } from "@/components/portal/findings-controls";
@@ -259,7 +260,9 @@ export default async function AssessmentDetailPage({
   // or locked), they disappear from the page and the sealed report plus a new code are the way in.
   const reportState = await finalReportState(run.id, user.id);
   const deliveryActive = reportState?.delivery?.state === "active";
-  const showLiveFindings = open || deliveryActive;
+  // The test of the demo account has no delivery: it shows what a customer sees during those hours.
+  const demo = isDemoEmail(user.email);
+  const showLiveFindings = demo || open || deliveryActive;
   const stop = run.stopRequestedAt ? parseStopReason(run.stopReason) : null;
   const stopDeadline = run.stopRequestedAt ? new Date(run.stopRequestedAt.getTime() + STOP_GRACE_MS) : null;
   const band = durationBand(run.customerBudgetCents);
@@ -310,7 +313,8 @@ export default async function AssessmentDetailPage({
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-linear-to-r from-blue-600 to-blue-500 transition-all duration-700" style={{ width: `${spentPct}%` }} /></div>
         <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-700">
           <Icon name={statusIcon(run)} size={18} className="mt-0.5 shrink-0 text-blue-700" />
-          <span>{statusSentence(run, live, t, tq, (key) => sentenceCase(root(`portal.assessments.queue.${key}`), f.intl))}</span>
+          {/* Nothing was mailed for the test of the demo account: its report opens right here. */}
+          <span>{demo ? root("demo.report.ready") : statusSentence(run, live, t, tq, (key) => sentenceCase(root(`portal.assessments.queue.${key}`), f.intl))}</span>
         </p>
         <MoreInfo className="mt-3" label={t("explainer.title")}>
           <IconLines
@@ -329,7 +333,7 @@ export default async function AssessmentDetailPage({
       {/* The next step: the place in the queue while the run waits, the report once it has ended. */}
       {open ? null : (
         <div className="mt-6">
-          <FinalReportCard runId={run.id} userId={user.id} />
+          {demo ? <DemoReportCard /> : <FinalReportCard runId={run.id} userId={user.id} />}
         </div>
       )}
 

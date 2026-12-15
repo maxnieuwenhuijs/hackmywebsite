@@ -3,11 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { safeReturnPath } from "@/app/login/return-path";
-import { requireUser } from "@/lib/authz";
+import { requireWriter } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 
 export async function markNotificationsRead() {
-  const user = await requireUser();
+  const user = await requireWriter();
   await prisma.notification.updateMany({ where: { userId: user.id, readAt: null }, data: { readAt: new Date() } });
   revalidatePath("/notifications");
   revalidatePath("/dashboard");
@@ -20,7 +20,7 @@ const isId = (value: unknown): value is string => typeof value === "string" && v
  * the count in the menu belong to the layout of every portal page, so the whole layout is drawn again.
  */
 export async function markNotificationRead(id: string) {
-  const user = await requireUser();
+  const user = await requireWriter();
   if (!isId(id)) return;
   await prisma.notification.updateMany({ where: { id, userId: user.id, readAt: null }, data: { readAt: new Date() } });
   revalidatePath("/", "layout");
@@ -32,7 +32,7 @@ export async function markNotificationRead(id: string) {
  * nowhere leads to the list, where it now shows as read.
  */
 export async function openNotification(id: string) {
-  const user = await requireUser();
+  const user = await requireWriter();
   const notification = isId(id) ? await prisma.notification.findFirst({ where: { id, userId: user.id }, select: { href: true } }) : null;
   if (notification) await prisma.notification.updateMany({ where: { id, userId: user.id, readAt: null }, data: { readAt: new Date() } });
   revalidatePath("/", "layout");

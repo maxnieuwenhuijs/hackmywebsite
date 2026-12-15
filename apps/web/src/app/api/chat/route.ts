@@ -2,6 +2,7 @@ import { getSessionUser } from "@/lib/authz";
 import { answerChat, ownTestsQuery, type ChatCustomer } from "@/lib/chat-core";
 import { chatFacts, packageNames } from "@/lib/chat-facts";
 import { prisma } from "@/lib/db";
+import { isDemoEmail } from "@/lib/demo-account-core";
 import { packageName } from "@/lib/packages";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ async function customer(): Promise<ChatCustomer | null> {
   if (!user) return null;
   const runs = await prisma.run.findMany(ownTestsQuery(user.id));
   return {
-    id: user.id,
+    id: isDemoEmail(user.email) ? null : user.id,
     tests: runs.map((run) => ({ package: packageName(run.tier), elite: run.premium, status: run.status, host: run.host, createdAt: run.createdAt })),
   };
 }

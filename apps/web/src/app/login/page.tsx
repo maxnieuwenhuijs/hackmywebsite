@@ -6,6 +6,7 @@ import { auth, signIn, SignInCodeError, SignInMailError } from "@/auth";
 import { Icon } from "@/components/icon";
 import { Logo } from "@/components/logo";
 import { StepCard } from "@/components/portal/step-flow";
+import { isDemoEmail } from "@/lib/demo-account-core";
 import { devFlag } from "@/lib/dev-flags";
 import { SIGN_IN_LIMITS, SIGN_IN_LINK_MINUTES, normalizeAddress } from "@/lib/email-core";
 import { appBaseUrl, emailMode, supportEmail } from "@/lib/email-sender";
@@ -109,6 +110,8 @@ async function loginAction(formData: FormData) {
   const next = safeReturnPath(formData.get("next"));
   const email = normalizeAddress(formData.get("email"));
   if (!email) redirect(loginUrl({ error: "email" }, next));
+  // The shared demo account has no mailbox: it signs in with its name and password.
+  if (isDemoEmail(email)) redirect("/demo");
   // Where this browser came from, for the account this sign-in may make (src/lib/signup-origin.ts).
   await rememberSignupOrigin(email, formData.get("origin"));
 

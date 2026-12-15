@@ -1712,6 +1712,25 @@
       "change": "Ändra"
     }
   },
+  "demo": {
+    "metaTitle": "Demo | hackmywebsite.ai",
+    "title": "Se demon",
+    "intro": "Logga in med uppgifterna du har fått av oss. Du ser ett riktigt test med ändrade uppgifter.",
+    "username": "Användarnamn",
+    "password": "Lösenord",
+    "errors": {
+      "wrong": "Användarnamnet eller lösenordet stämmer inte.",
+      "rate": "För många försök. Vänta {minutes} minuter och försök igen.",
+      "unavailable": "Demon är inte tillgänglig just nu."
+    },
+    "banner": "Demokonto. Du kan titta på allt, men inte beställa eller ändra något.",
+    "refused": "Det går inte i demokontot. Du kan titta på allt, men inte beställa eller ändra något.",
+    "report": {
+      "ready": "Redo att visas",
+      "body": "En riktig rapport förseglar vi med din egen nyckel: bara du kan öppna den. Det här exemplet öppnas direkt.",
+      "open": "Öppna rapporten"
+    }
+  },
   "confirmAddress": {
     "metaTitle": "Bekräfta en inloggningsadress | hackmywebsite.ai",
     "eyebrow": "Inloggningsadress",
