@@ -306,6 +306,10 @@ const findings = (c.findings || []).map((f, i) => {
 });
 findings.sort((a, b) => (b.zone - a.zone) || ((SEV_RANK[a.sev] ?? 9) - (SEV_RANK[b.sev] ?? 9)) || (b.ease - a.ease));
 findings.forEach((f, i) => { f.n = i + 1; origToNew.set(f._orig, i + 1); });
+// A merged finding covers several findings of the scan, and the plan may name any of them: each leads to it.
+findings.forEach((f) => f._refs.forEach((n) => { if (!origToNew.has(n)) origToNew.set(n, f.n); }));
+// The points a task of the plan solves: each once, the most urgent first. A number no point covers is left out.
+const pointsOf = (task) => [...new Set([].concat(task.refs ?? []).map((n) => origToNew.get(Number(n))).filter(Boolean))].sort((a, b) => a - b);
 
 // ---------- threat intelligence (CISA KEV + FIRST EPSS) ----------
 // Fail-open: intel.mjs bounds every request (8s), caches on disk (data/intel, 6h)
@@ -486,8 +490,8 @@ const phase = (num, title, sub, tasks) => `
             <li class="task">
               <p class="task__title"><span class="task__letter" aria-hidden="true">${String.fromCharCode(65 + ti)}</span>${esc(task.title)}</p>
               <p class="task__text">${withTerms(task.text)}</p>
-              <p class="task__meta">Lost op
-                ${(task.refs || []).map((r) => `<button class="ref" type="button" data-open="${origToNew.get(Number(r)) || 1}" aria-label="Bekijk punt ${origToNew.get(Number(r)) || 1}">${origToNew.get(Number(r)) || 1}</button>`).join(' ')}
+              <p class="task__meta">${pointsOf(task).length ? 'Lost op' : ''}
+                ${pointsOf(task).map((n) => `<button class="ref" type="button" data-open="${n}" aria-label="Bekijk punt ${n}">${n}</button>`).join(' ')}
                 <span class="task__effort">Moeite: ${esc(task.effort || 'middel')}</span>
               </p>
             </li>`).join('') : '<li class="task"><p class="task__text">Niets nodig.</p></li>'}

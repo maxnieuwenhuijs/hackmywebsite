@@ -111,13 +111,18 @@ const point = (severity, status, n) => ({
   written: { src_n: [n], title: `Qx ${n}`, where: "/qx", sev: { critical: "kritiek", high: "hoog", medium: "middel", low: "laag", info: "info" }[severity], status, status_note: "Qx", ease: n, impact: n, lede: "Qx", risk: "Qx", fix: "Qx", cause: "Qx", solution: "Qx", note: "Qx" },
 });
 
-/** The fixed texts of a report in this language: what one reads or hears, without code and without "Qx". */
-function fixedTexts(dir, lang) {
+/** The report maker by itself, on a scan folder that already holds the texts of the model. */
+function makeReport(dir, lang) {
   // --force: no audit, because what this report says is no real text.
   const built = spawnSync(process.execPath, [path.join(REPO_ROOT, "report_kit_build.mjs"), dir, "--lang", lang, "--force"], { cwd: REPO_ROOT, env: { ...process.env, ...offline(dir) }, encoding: "utf8" });
   assert.equal(built.status, 0, built.stderr);
   assert.match(built.stdout, /"story": true/, `the ${lang} report has its intro`);
-  const html = fs.readFileSync(path.join(dir, `rapport.${lang}.src.html`), "utf8").replace(/<!--[\s\S]*?-->|<(script|style|pre|code)\b[\s\S]*?<\/\1>/g, "");
+  return fs.readFileSync(path.join(dir, `rapport.${lang}.src.html`), "utf8");
+}
+
+/** The fixed texts of a report in this language: what one reads or hears, without code and without "Qx". */
+function fixedTexts(dir, lang) {
+  const html = makeReport(dir, lang).replace(/<!--[\s\S]*?-->|<(script|style|pre|code)\b[\s\S]*?<\/\1>/g, "");
   assert.match(html, new RegExp(`<html lang="${lang}">[\\s\\S]*<section class="story" data-story `), "its words are among the fixed texts that are checked");
   return [...html.matchAll(/\b(?:aria-label|title|alt|content|data-label-open|data-label-closed|data-x-labels|data-y-labels)="([^"]*)"|>([^<>]+)</g)]
     .map(([, attribute, text]) => (attribute ?? text).replace(/\s+/g, " ").trim())
@@ -160,6 +165,34 @@ test("a text of the report is translated once, as a whole, and what a site answe
   assert.equal(translateHtml("<button>Alle <b>3</b></button>", "it"), "<button>Tutti <b>3</b></button>");
   assert.equal(translateHtml("<p>Alle pagine manca un controllo.</p>", "it"), "<p>Alle pagine manca un controllo.</p>", "an Italian sentence of the model");
   assert.equal(translateHtml('<pre class="code">Datum</pre><i data-sev="kritiek">Datum</i>', "fr"), '<pre class="code">Datum</pre><i data-sev="kritiek">Date</i>');
+});
+
+// -------------------------------------------------------------- the step plan
+
+test("the step plan leads to the right point, also when the report merged findings", (t) => {
+  // Five findings become three points: 4 went into 2, and 5 into 1. The plan of the model names the findings.
+  const found = [point("medium", "bevestigd", 3), point("high", "bevestigd", 4), point("low", "bevestigd", 2), point("high", "bevestigd", 4), point("medium", "bevestigd", 3)];
+  const written = [[1, 5], [2, 4], [3]].map((src_n) => ({ ...found[src_n[0] - 1].written, title: `Qx ${src_n.join(" and ")}`, src_n }));
+  const job = (refs) => ({ title: "Qx", text: "Qx", refs, effort: "klein" });
+  const dir = makeScanDir(t, {
+    "scan.json": SCAN,
+    "findings.json": { findings: found.map((entry) => entry.source), tested: [] },
+    "content.nl.json": { verdict_title: "Qx", verdict_lede: "Qx", findings: written, plan: { vandaag: [job([2, 4])], week: [job([3, 5, "1", 5])], maand: [job([9]), job()] } },
+  });
+  const html = makeReport(dir, "nl");
+  const points = [...html.matchAll(/<details class="finding" id="punt-\d+" data-finding data-n="(\d+)"[\s\S]*?<span class="finding__title">([^<]*)</g)].map(([, n, title]) => `${n}: ${title}`);
+  assert.deepEqual(points, ["1: Qx 2 and 4", "2: Qx 1 and 5", "3: Qx 3"], "the points of the report, by urgency");
+
+  const tasks = [...html.matchAll(/<p class="task__meta">([\s\S]*?)<\/p>/g)].map(([, line]) => ({
+    solves: line.includes("Lost op"),
+    points: [...line.matchAll(/data-open="(\d+)" aria-label="Bekijk punt (\d+)">(\d+)<\/button>/g)].map(([, opens, label, shown]) => new Set([opens, label, shown]).size === 1 ? Number(opens) : "not the same number"),
+  }));
+  assert.deepEqual(tasks, [
+    { solves: true, points: [1] },
+    { solves: true, points: [2, 3] },
+    { solves: false, points: [] },
+    { solves: false, points: [] },
+  ], "every point once, and a number that is in no point leads nowhere");
 });
 
 // ------------------------------------------------------------ saying too much
