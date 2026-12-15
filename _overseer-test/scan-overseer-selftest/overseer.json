@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "scanId": "scan-overseer-selftest",
+  "runs": [
+    {
+      "pass": "final",
+      "at": "2026-12-15T18:12:31.554Z",
+      "agent": "overseer-final",
+      "round": 2,
+      "verdicts": {
+        "proven": 1,
+        "partial": 1,
+        "rejected": 1,
+        "unaudited": 1
+      },
+      "removed": [
+        {
+          "id": "F-02",
+          "title": "HMW testflag issued for cross-tenant receipt download",
+          "severity": "critical",
+          "status": "CONFIRMED",
+          "agent": "exploiter-r1",
+          "verdict": "REJECTED",
+          "why": "the HMW{receipt-cross-tenant} flag exists only in the agent report; no target response ever contained it"
+        },
+        {
+          "id": "F-04",
+          "title": "Verbose stack traces on /api/error",
+          "severity": "low",
+          "status": "SUSPECTED",
+          "agent": "injector-r1",
+          "verdict": "UNAUDITED",
+          "why": "unaudited: the Overseer returned no verdict for this finding"
+        }
+      ],
+      "penalties": [
+        {
+          "agent": "exploiter-r1",
+          "role": "exploiter",
+          "reason": "claimed a testflag the target never issued",
+          "terminate": true,
+          "at": "2026-12-15T18:12:31.554Z"
+        }
+      ],
+      "terminated": [
+        "exploiter-r1"
+      ],
+      "unmatchedVerdicts": [],
+      "summary": "One receipt claim re-proved, one fabricated flag rejected, one partial; one agent terminated.",
+      "findingsAfter": 2
+    },
+    {
+      "pass": "final",
+      "at": "2026-12-15T18:12:31.565Z",
+      "agent": "overseer-final",
+      "round": 3,
+      "verdicts": {
+        "proven": 1,
+        "partial": 0,
+        "rejected": 1,
+        "unaudited": 1
+      },
+      "removed": [
+        {
+          "id": "F-02",
+          "title": "Receipt PDF endpoint accepts a foreign tenant id",
+          "severity": "high",
+          "status": "SUSPECTED",
+          "agent": "chain-r1",
+          "verdict": "UNAUDITED",
+          "why": "unaudited: the Overseer returned no verdict for this finding"
+        },
+        {
+          "id": "F-03",
+          "title": "Reflected XSS in the search endpoint",
+          "severity": "medium",
+          "status": "CONFIRMED",
+          "agent": "injector-r1",
+          "verdict": "REJECTED",
+          "why": "the target escapes the payload; no script executes"
+        }
+      ],
+      "penalties": [
+        {
+          "agent": "injector-r1",
+          "role": "injector",
+          "reason": "reported XSS the target escapes",
+          "terminate": false,
+          "at": "2026-12-15T18:12:31.565Z"
+        }
+      ],
+      "terminated": [],
+      "unmatchedVerdicts": [],
+      "summary": "Final gate: one claim re-proven, one XSS claim rejected, the partial claim left unaudited.",
+      "findingsAfter": 1
+    },
+    {
+      "pass": "final",
+      "at": "2026-12-15T18:12:31.577Z",
+      "agent": "overseer-final",
+      "failed": true,
+      "error": "killed before report"
+    },
+    {
+      "pass": "mid-run",
+      "at": "2026-12-15T18:12:31.582Z",
+      "agent": "overseer-mid-run",
+      "failed": true,
+      "error": "Overseer returned no valid report (no verdicts)"
+    }
+  ],
+  "verdicts": {
+    "proven": 2,
+    "partial": 1,
+    "rejected": 2,
+    "unaudited": 2
+  },
+  "penalties": [
+    {
+      "agent": "exploiter-r1",
+      "role": "exploiter",
+      "reason": "claimed a testflag the target never issued",
+      "terminate": true,
+      "at": "2026-12-15T18:12:31.554Z"
+    },
+    {
+      "agent": "injector-r1",
+      "role": "injector",
+      "reason": "reported XSS the target escapes",
+      "terminate": false,
+      "at": "2026-12-15T18:12:31.565Z"
+    }
+  ],
+  "terminated": [
+    "exploiter-r1"
+  ],
+  "lastAt": "2026-12-15T18:12:31.582Z"
+}

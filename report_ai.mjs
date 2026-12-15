@@ -184,6 +184,8 @@ Regels:
 - "src_n" is het nummer (of de nummers) van de bronbevinding(en) die je samenvat. Verzin geen
   nummers en sla geen bevinding over: elke bronbevinding moet in precies één item voorkomen.
   Voeg je twee punten samen, zet dan beide nummers in src_n.
+- Twee bronbevindingen over hetzelfde endpoint en dezelfde oorzaak zijn samen één item: zet
+  beide nummers in src_n. Maak geen tweede item voor dezelfde plek met hetzelfde probleem.
 - Status: gebruik "deels_bevestigd" als de technische toegang of het gedrag is bevestigd,
   maar de impact of data-exposure niet. Zet in "status_note" precies wat bevestigd is en
   wat niet. Gebruik "bevestigd" alleen als het hele punt is aangetoond, inclusief impact.
@@ -248,6 +250,8 @@ const FINDING_ITEM_SHAPE = `{
 const FINDING_RULES = `- "src_n" is het nummer (of de nummers) van de bronbevinding(en) die je samenvat. Verzin geen
   nummers en sla geen bevinding over: elke bronbevinding moet in precies één item voorkomen.
   Voeg je twee punten samen, zet dan beide nummers in src_n.
+- Twee bronbevindingen over hetzelfde endpoint en dezelfde oorzaak zijn samen één item: zet
+  beide nummers in src_n. Maak geen tweede item voor dezelfde plek met hetzelfde probleem.
 - Status: gebruik "deels_bevestigd" als de technische toegang of het gedrag is bevestigd,
   maar de impact of data-exposure niet. Zet in "status_note" precies wat bevestigd is en
   wat niet. Gebruik "bevestigd" alleen als het hele punt is aangetoond, inclusief impact.

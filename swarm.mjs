@@ -1012,6 +1012,38 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
   });
 }
 
+/**
+ * Two lanes that find the same hole write it down in their own words. The same endpoint plus a
+ * title that shares most of its content words is the same finding; merging it keeps the report
+ * and the Overseer pass from judging one claim a dozen times. Words every finding uses
+ * ("unauthenticated", "leak", "data") are ignored; a shared rare word counts.
+ */
+const NEAR_DUPLICATE_OVERLAP = 0.35;
+const TITLE_STOP_WORDS = new Set([
+  'the', 'and', 'for', 'with', 'from', 'that', 'this', 'are', 'was', 'not', 'has', 'have', 'unauth',
+  'unauthenticated', 'without', 'authentication', 'anonymous', 'via', 'all', 'can', 'but', 'its',
+  'their', 'into', 'over', 'more', 'than', 'only', 'one', 'two', 'three', 'after', 'before', 'while',
+  'when', 'which', 'what', 'who', 'how', 'does', 'did', 'is', 'in', 'on', 'of', 'to', 'a', 'an', 'at',
+  'by', 'or', 'as', 'be', 'it', 'no', 'also', 'still', 'exposes', 'exposed', 'exposure', 'disclosure',
+  'leaks', 'leak', 'leaked', 'open', 'public', 'full', 'complete', 'entire', 'data', 'using', 'use',
+  'read', 'reads', 'returns', 'return',
+]);
+const severityRank = (value) => ({ critical: 5, high: 4, medium: 3, low: 2, info: 1 })[String(value || '').toLowerCase()] || 0;
+const endpointKeyOf = (finding) => String(finding?.endpoint || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const titleTokens = (title) => new Set(String(title || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 3 && !TITLE_STOP_WORDS.has(w)));
+const titleOverlap = (a, b) => {
+  let shared = 0;
+  for (const word of a) if (b.has(word)) shared += 1;
+  return shared / Math.min(a.size, b.size, 12) || 0;
+};
+const nearDuplicateScore = (a, b) => {
+  if (!endpointKeyOf(a) || endpointKeyOf(a) !== endpointKeyOf(b)) return 0;
+  const ta = titleTokens(a.title);
+  const tb = titleTokens(b.title);
+  if (ta.size < 3 || tb.size < 3) return 0;
+  return titleOverlap(ta, tb);
+};
+
 /** Merge one agent's report into the engagement findings file. */
 export function mergeReport(dir, report, meta = {}) {
   const prev = readFindings(dir);
@@ -1029,17 +1061,43 @@ export function mergeReport(dir, report, meta = {}) {
   };
   const map = new Map();
   for (const f of prev.findings || []) map.set(key(f), f);
+  const findNearDuplicate = (finding) => {
+    let best = null;
+    let bestScore = 0;
+    for (const [candidateKey, candidate] of map) {
+      const score = nearDuplicateScore(candidate, finding);
+      if (score > bestScore) {
+        bestScore = score;
+        best = candidateKey;
+      }
+    }
+    return bestScore >= NEAR_DUPLICATE_OVERLAP ? best : null;
+  };
   for (const f of (report?.findings || [])) {
     if (!f || !f.title) continue;
-    const old = map.get(key(f));
     const next = normalizeEvidence(f);
     // attribution: the Overseer must know which agent made which claim
     if (meta.agent && !next.agent) next.agent = meta.agent;
-    map.set(key(f), {
+    let target = key(f);
+    const exact = map.get(target);
+    // The same hole in other words: same endpoint, title mostly the same claim. It is merged
+    // into the existing finding instead of becoming a second row; the first title, the first
+    // reporter and the stronger severity stay, and the merged titles are kept for review.
+    const near = exact ? null : findNearDuplicate(f);
+    if (near) target = near;
+    const old = map.get(target);
+    const merged = {
       ...old,
       ...next,
+      ...(near ? { title: old.title, agent: old.agent || next.agent } : {}),
       evidence: { ...(old?.evidence || {}), ...(next.evidence || {}) },
-    });
+    };
+    if (old) {
+      merged.severity = severityRank(next.severity) > severityRank(old.severity) ? next.severity : old.severity;
+      if (String(old.status || '').toUpperCase() === 'CONFIRMED') merged.status = old.status;
+      if (near) merged.duplicates = [...new Set([...(old.duplicates || []), next.title])].slice(0, 12);
+    }
+    map.set(target, merged);
   }
   const out = {
     ...prev,

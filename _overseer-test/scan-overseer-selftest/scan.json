@@ -1,0 +1,9 @@
+{
+  "id": "scan-overseer-selftest",
+  "url": "https://selftest.example",
+  "host": "selftest.example",
+  "status": "running",
+  "mode": "swarm",
+  "aggressive": true,
+  "budgetUsd": 4
+}
