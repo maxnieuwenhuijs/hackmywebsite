@@ -15,7 +15,7 @@ import { buildReportHtml } from "./report-pipeline.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 const STEP_IDS = ["evidence_build", "verify_claims", "report_ai", "verify_claims_copy", "advisor", "report_kit_build", "bundle"];
-const DEFAULT_TIMEOUTS = [60_000, 120_000, 300_000, 120_000, 120_000, 60_000, 60_000];
+const DEFAULT_TIMEOUTS = [60_000, 120_000, 1_200_000, 120_000, 120_000, 60_000, 60_000];
 // the typesetter (report-kit/pdf.mjs --embed) runs after the seven gated steps and never blocks
 const PDF_TIMEOUT = 60_000;
 const REPORT = '<!doctype html><html><body><h1>sealed report</h1></body></html>';

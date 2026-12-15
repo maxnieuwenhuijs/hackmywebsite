@@ -6,7 +6,7 @@
 //
 //   1. node evidence_build.mjs <scanDir>                                       60 s
 //   2. node verify_claims.mjs <scanDir>                                       120 s
-//   3. node report_ai.mjs <scanDir> --lang <lang>                             300 s  (needs DEEPSEEK_API_KEY)
+//   3. node report_ai.mjs <scanDir> --lang <lang>                            1200 s  (needs DEEPSEEK_API_KEY)
 //   4. node verify_claims.mjs <scanDir> --copy --lang <lang>                  120 s  (the gate)
 //   5. node advisor.mjs <scanDir> --lang <lang>                               120 s
 //   6. node report_kit_build.mjs <scanDir> --lang <lang>                       60 s  (refuses without a fresh passing copy audit)
