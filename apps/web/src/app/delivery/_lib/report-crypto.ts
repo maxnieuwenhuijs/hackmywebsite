@@ -386,7 +386,7 @@ export const REPORT_SCRIPT_HASHES = [
   "sha256-AimMkkcva0Gf0U3KAmY4Hsx45CkH/+evegvAno1Ja24=",
   // the report kit: 2026-12-15 (its PDF button hands out the document of the report), 2026-12-13 (29bab70, with the
   // scroll intro), 2026-12-10 (657a41f), 2026-12-09 (abc8ec4), 2026-11-13 (d8a8fa4), 2026-11-12 (d243b46)
-  "sha256-ZUp7ImsY3to4sJzX79Iq6y6xWz8L9+1cMZTBKTwE1iI=",
+  "sha256-V5eF5p5QrJZXL/T55uK4xTpWIKaJZI6G9VgXAliQkVk=",
   "sha256-a5XzI/9k4mhQkbweM2YKO6JPz0TJjHX5zYI4TpKtMa4=",
   "sha256-fLOfI3Z8nQJMpBx4O655xBlDOvQO2ZePbp3XoON1LxQ=",
   "sha256-CaAmTkj8lYN6Yq6169NE/UDxKtUQi7H0tjj9pZb1/tk=",
@@ -410,10 +410,11 @@ export const FRAME_HELPER = [
   // The kit writes the open finding in the address bar. A frame without an address of its own refuses that: let it.
   '(function(){var r=history.replaceState;history.replaceState=function(){try{return r.apply(history,arguments)}catch(x){}}})();',
   // The report's own "save as PDF" button asks the page for the PDF document: a frame like this one may not hand
-  // out a file. It says one fixed word, only after a real click, and nothing of the report goes along.
-  'addEventListener("click",function(e){if(e.isTrusted&&e.target.closest&&e.target.closest("[data-print]")){e.preventDefault();e.stopImmediatePropagation();parent.postMessage("hmw:pdf","*")}},true);',
+  // out a file. It says one fixed word, only after a real click, and nothing of the report goes along. Only in a
+  // frame: a report that is a page by itself (the demo report) has no page to ask, and its button prints.
+  'addEventListener("click",function(e){if(parent!==self&&e.isTrusted&&e.target.closest&&e.target.closest("[data-print]")){e.preventDefault();e.stopImmediatePropagation();parent.postMessage("hmw:pdf","*")}},true);',
 ].join("");
-export const FRAME_HELPER_HASH = "sha256-D1xggZ4tNR2k871fXmSn4SEWv51VNovT5Ru/prgBfhY=";
+export const FRAME_HELPER_HASH = "sha256-32iHfe8MeCBekVjeDNzWg1pSeUhnKNVbofZ3mibiSD8=";
 /** What the page sends the frame to print it. */
 export const FRAME_PRINT_MESSAGE = "hmw:print";
 /** What the frame sends the page when the report's own "save as PDF" button is clicked. The only word it ever says. */

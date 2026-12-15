@@ -6,6 +6,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import { createRequire } from "node:module";
+import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { signIn, trackPageErrors } from "../support/browser.mjs";
 import { disconnect, prisma } from "../support/db.mjs";
@@ -375,6 +376,42 @@ test.describe("a report with its PDF document", () => {
     const fonts = (line) => line.includes("the stylesheet 'https://fonts.googleapis.com/");
     expect(appErrors(errors).filter((line) => !fonts(line))).toEqual([]);
   });
+});
+
+test.describe("the report of the demo account", () => {
+  // A page by itself (/demo/report), under the same guard as a customer's report and in a sandbox of its own,
+  // but without a page around it that can hand out a file. Its own PDF button must still do something: it prints.
+  const file = path.join(TEST.reportStorageDir, "demo", "report.html");
+  let kept = null;
+  test.beforeAll(() => {
+    kept = fs.existsSync(file) ? fs.readFileSync(file) : null;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+  });
+  test.afterAll(() => {
+    if (kept) fs.writeFileSync(file, kept);
+    else fs.rmSync(file, { force: true });
+  });
+
+  for (const [what, pdf] of [["a report without a PDF document", false], ["a report with one, which this page may not hand out", true]]) {
+    test(`its own PDF button prints: ${what}`, async ({ page, context }) => {
+      fs.writeFileSync(file, kitReportHtml({ pdf }));
+      await signIn(context, "demo@hackmywebsite.ai");
+      let downloads = 0;
+      page.on("download", () => {
+        downloads += 1;
+      });
+      const response = await page.goto("/demo/report");
+      expect(response.headers()["content-security-policy"]).toContain("sandbox allow-scripts allow-modals");
+      await expect(page.locator(".matrix__cell"), "the report's own scripts run").toHaveCount(25, { timeout: 15_000 });
+      expect(await page.locator('script[type="application/pdf"]').count()).toBe(pdf ? 1 : 0);
+      await page.evaluate(() => {
+        window.print = () => document.documentElement.setAttribute("data-printed", String(document.querySelectorAll("details[data-finding]:not([open])").length));
+      });
+      await page.locator("[data-print]").first().click();
+      await expect(page.locator("html"), "printed").toHaveAttribute("data-printed", /\d/);
+      expect(downloads, "no file left the page").toBe(0);
+    });
+  }
 });
 
 test.describe("report key page", () => {

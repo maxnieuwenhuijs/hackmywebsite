@@ -361,11 +361,13 @@
      A report can carry its own PDF: an A4 document the typesetter set from this
      report (report-kit/pdf.mjs) and put at the end of the file as data that a
      browser never runs. The last such block is the one. Returns false when
-     there is none, or when this page may not hand out a file (a frame without
-     an address of its own, like the preview of the portal, which does it itself). */
+     there is none, or when this page may not hand out a file: a frame without
+     an address of its own (the preview of the portal, which does it itself) and
+     a page on the web that is locked in a sandbox (it has no origin: "null"). */
   function savePdf() {
     const block = Array.from(document.querySelectorAll('script#hmw-pdf[type="application/pdf"]')).pop();
     if (!block || location.protocol === 'about:') return false;
+    if (/^https?:$/.test(location.protocol) && window.origin === 'null') return false;
     try {
       const data = atob(block.textContent.trim());
       if (data.slice(0, 5) !== '%PDF-') return false;

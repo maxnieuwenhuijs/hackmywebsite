@@ -329,7 +329,8 @@ test("our own script in front of a report is the one the policy names, only prin
   // click, and before the report's own code gets the click. Nothing of the report goes along.
   const says = `parent.postMessage("${REPORT_PDF_MESSAGE}","*")`;
   assert.equal(FRAME_HELPER.split(says).length, 2, "exactly once");
-  assert.ok(FRAME_HELPER.includes(`function(e){if(e.isTrusted&&e.target.closest&&e.target.closest("[data-print]")){e.preventDefault();e.stopImmediatePropagation();${says}}},true)`));
+  // Only in a frame (parent!==self): a report that is a page by itself, the demo report, keeps its own button.
+  assert.ok(FRAME_HELPER.includes(`function(e){if(parent!==self&&e.isTrusted&&e.target.closest&&e.target.closest("[data-print]")){e.preventDefault();e.stopImmediatePropagation();${says}}},true)`));
   assert.doesNotMatch(FRAME_HELPER.replace(says, ""), /fetch|XMLHttpRequest|postMessage|location|cookie|storage|open\(/i);
   const hardened = hardenReportHtml("<!doctype html><html><head><script>x()</script></head><body>x</body></html>");
   assert.ok(hardened.startsWith(`<!doctype html><meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}"><meta name="referrer" content="no-referrer"><script>${FRAME_HELPER}</script><html data-theme="light">`));
